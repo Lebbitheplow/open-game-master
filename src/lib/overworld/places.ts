@@ -266,12 +266,16 @@ export function normalizeDirection(raw: unknown): PlaceDirection | null {
 }
 
 // move_party's distance, one of the listed values whatever its case or
-// spacing; anything else is no distance.
+// spacing, and a count of days ("three days"), which is what the longest one
+// says; anything else is no distance.
 export function normalizeDistance(raw: unknown): PlaceDistance | null {
   if (typeof raw !== "string") {
     return null;
   }
   const folded = raw.toLowerCase().replace(/[\s_-]+/g, " ").trim();
+  if (/^(?:about )?(?:two|three|four|five|six|seven|eight|nine|ten|[2-9]|\d{2,3}|many|a few|some) (?:days|weeks)$/.test(folded)) {
+    return "several days";
+  }
   return (PLACE_DISTANCES as readonly string[]).includes(folded) ? (folded as PlaceDistance) : null;
 }
 

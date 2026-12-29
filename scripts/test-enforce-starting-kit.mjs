@@ -365,6 +365,83 @@ await test("a request claiming gear outside its class kit without the gold to bu
   assert.equal(legal.sheet.ac, 19);
 });
 
+// Arc run, F4. A Life cleric posted through the API in the chain mail his own
+// kit offers, with no kitChoices, was refused: "That gear costs 90 gp beyond
+// the starting kit". No line was answered, so every line read as the book's
+// first option, and the message never named the option it wanted.
+const KIT_CLERIC = {
+  ...LEGAL_FIGHTER,
+  name: "Tobin",
+  race: "human",
+  class: "cleric",
+  subclass: "Life Domain",
+  background: "acolyte",
+  abilities: { str: 15, dex: 11, con: 14, int: 9, wis: 16, cha: 13 },
+  maxHp: 10,
+  ac: 18,
+  hitDice: { die: "d8", total: 1, spent: 0 },
+  proficiencies: {
+    saves: ["wis", "cha"],
+    skills: ["insight", "religion", "history", "medicine"],
+    expertise: [],
+    languages: ["Common", "Elvish", "Dwarvish", "Celestial"],
+    tools: [],
+    armor: ["light", "medium", "shields"],
+    weapons: ["simple"],
+  },
+  equipment: [{ name: "Mace", qty: 1 }, { name: "Chain Mail", qty: 1 }, { name: "Shield", qty: 1 }],
+  features: [],
+  spellcasting: { ability: "wis", slots: { 1: { max: 2, used: 0 } }, prepared: ["Bless", "Cure Wounds", "Healing Word", "Guiding Bolt"], known: [], cantrips: ["Sacred Flame", "Guidance", "Light"] },
+};
+
+await test("a request that made no kit choice is read from the gear it carries: each line takes the option the sheet holds", () => {
+  const cleric = kits.classKitFor("cleric");
+  // The run's hero as posted: a hill dwarf (trained with warhammers) of the Life Domain.
+  const tobin = [
+    { name: "Warhammer", qty: 1 }, { name: "Chain Mail", qty: 1 }, { name: "Light Crossbow", qty: 1 }, { name: "Crossbow Bolts", qty: 20 },
+    { name: "Backpack", qty: 1 }, { name: "Blanket", qty: 1 }, { name: "Candle", qty: 10 }, { name: "Tinderbox", qty: 1 }, { name: "Alms Box", qty: 1 },
+    { name: "Block of Incense", qty: 2 }, { name: "Censer", qty: 1 }, { name: "Vestments", qty: 1 }, { name: "Rations (1 day)", qty: 2 }, { name: "Waterskin", qty: 1 },
+    { name: "Shield", qty: 1 }, { name: "Holy Symbol", qty: 1 },
+  ];
+  const trained = { armor: ["light", "medium", "shields"], weapons: ["simple", "warhammers"], subclass: "Life Domain" };
+  assert.deepEqual(kits.kitChoicesFromGear(cleric, tobin, trained), { options: [1, 2, 0, 0, 0], picks: ["Holy Symbol"] });
+  // An explorer's pack and a simple weapon in place of the crossbow.
+  const other = [{ name: "Mace", qty: 1 }, { name: "Leather", qty: 1 }, { name: "Handaxe", qty: 1 }, { name: "Bedroll", qty: 1 }, { name: "Mess Kit", qty: 1 }, { name: "Torch", qty: 10 }, { name: "Backpack", qty: 1 }, { name: "Reliquary (holy symbol)", qty: 1 }];
+  assert.deepEqual(kits.kitChoicesFromGear(cleric, other, trained), { options: [0, 1, 1, 1, 0], picks: ["Handaxe", "Reliquary (holy symbol)"] });
+  // Nothing carried, or nothing of a line: the book's first, as before.
+  assert.deepEqual(kits.kitChoicesFromGear(cleric, [], trained).options, [0, 0, 0, 0, 0]);
+  // An option the character may not take is never read off its gear.
+  assert.deepEqual(kits.kitChoicesFromGear(cleric, tobin, { armor: ["light", "medium", "shields"], weapons: ["simple"], subclass: "Light Domain" }).options, [0, 0, 0, 0, 0]);
+  // Choices a request did send are the request's, whatever it carries.
+  const sent = kits.startingKitFor(srd.findClass("cleric"), { options: [0, 0, 0, 0, 0], picks: [] }, "Life Domain", "Cleric", tobin);
+  assert.deepEqual(sent.choices.options, [0, 0, 0, 0, 0]);
+});
+
+await test("a Life cleric posted in his kit's chain mail with no kit choices is admitted, with the choice recorded and the purse whole", async () => {
+  const posted = await atTable(KIT_CLERIC);
+  assert.equal(posted.status, 201, posted.error);
+  assert.equal(posted.sheet.gold, 15, "the acolyte's purse, with nothing spent on the kit's own armor");
+  // The choice read off the gear is kept with the library character, where
+  // the builder reopens it.
+  const library = await throughLibrary(KIT_CLERIC);
+  assert.equal(library.status, 201, library.error);
+  assert.deepEqual(library.character.sheet.kitChoices?.options, [0, 2, 0, 0, 0]);
+  assert.equal(library.sheet.gold, 15);
+});
+
+await test("a purse the gear overran names the kit option that would have paid for it, and the choice to send", async () => {
+  // The choices sent take scale mail; the sheet carries the chain mail.
+  const other = await atTable({ ...KIT_CLERIC, kitChoices: { options: [0, 0, 0, 0, 0], picks: [] } });
+  assert.equal(other.status, 400);
+  assert.match(other.error, /costs 75 gp beyond the starting kit/);
+  assert.match(other.error, /Chain Mail is free as the Cleric's starting equipment "chain mail \(if proficient\)", in place of "scale mail": send kitChoices with options\[1\] set to 2/);
+  // A cleric with no heavy armor is told why the option is not theirs.
+  const untrained = await atTable({ ...KIT_CLERIC, subclass: "Light Domain" });
+  assert.equal(untrained.status, 400);
+  assert.match(untrained.error, /Chain Mail is the Cleric's starting equipment "chain mail \(if proficient\)", which goes only to a character trained for it/);
+  assert.equal(untrained.sheet, null);
+});
+
 await test("a library character stored before class kits keeps its gear when it comes to the table", async () => {
   // Written the way the old builder wrote a barbarian: the training loadout.
   const built = builder.build({ ...HERO, class: "barbarian", chosenSkills: ["athletics", "survival"] }).sheet;

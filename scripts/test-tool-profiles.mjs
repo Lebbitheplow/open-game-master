@@ -411,6 +411,11 @@ await test("a small model, sized by its server, plays on the short rules: no rul
     { call: "start_encounter", args: { enemies: [{ monster: "goblin", count: 1 }] } },
     { content: "A goblin snarls and circles you. What do you do?" },
   ];
+  // Every d20 lands on 10, so the goblin's arrow misses the hero's armor. Left
+  // to chance, a critical hit drops the only hero there is: the table plays
+  // their death saves out, and the fight this test reads is over.
+  const rolledBefore = globalThis.__odmScriptedDie;
+  globalThis.__odmScriptedDie = (sides) => (sides === 20 ? 10 : null);
   requests.length = 0;
   let turn = await playTurn(campaign.id);
   assert.equal(turn.status, "done", `the first turn finished (${turn.status}): ${turn.error ?? ""}`);
@@ -435,6 +440,7 @@ await test("a small model, sized by its server, plays on the short rules: no rul
   assert.match(state, /Goblin[^\n]*\[enemyId=[^\]]+\] healthy/, "the goblin's health in a word");
   assert.ok(!/Goblin[^\n]*\[enemyId=[^\]]+\] HP \d/.test(state), "no hit points for a small model to repeat");
   assert.ok(!/\[roll:[0-9a-f-]{36}\]/.test(state), "no dice markers in the transcript it reads");
+  globalThis.__odmScriptedDie = rolledBefore;
 });
 
 await test("a tool never offered still runs when called by name", async () => {

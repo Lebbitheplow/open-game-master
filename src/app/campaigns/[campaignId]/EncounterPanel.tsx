@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, ChevronRight, Crown, Shield, Skull, Swords, Wind } from "lucide-react";
+import { ChevronDown, ChevronRight, Crown, Flag, Shield, Skull, Swords, Wind } from "lucide-react";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
@@ -11,6 +11,7 @@ import { DmInitiativePanel } from "@/app/campaigns/[campaignId]/DmInitiativePane
 import { offSide, SideBadge } from "@/app/campaigns/[campaignId]/SideBadge";
 import { ConditionChip, type FaceLookup } from "@/app/campaigns/[campaignId]/BoardChrome";
 import { enemyFace } from "@/lib/enemy-face-logic";
+import { unnumbered } from "@/lib/dm/encounter-logic";
 import { enemyStanding } from "@/lib/dm/gm-tracker-logic";
 import { TakenOutStrip, TakeOutButton, useTakeOut } from "@/app/campaigns/[campaignId]/TakeOutOfFight";
 import { useLeaving } from "@/app/campaigns/[campaignId]/useLeaving";
@@ -175,7 +176,7 @@ export function EncounterPanel({
                         className="flex w-full items-center gap-1 text-xs text-stone-500 hover:text-stone-300"
                       >
                         <ChevronDown className="size-3.5" />
-                        {group.members[0].name.replace(/\s+\d+$/, "")} ·{" "}
+                        {unnumbered(group.members[0].name).base} ·{" "}
                         {t("{standing} of {total} standing", { standing: standing.length, total: group.members.length })}
                       </button>
                     </li>,
@@ -206,11 +207,15 @@ export function EncounterPanel({
                     className={cn("rounded-full", !standing.length && "grayscale")}
                   />
                   <span className="truncate">
-                    {group.members[0].name.replace(/\s+\d+$/, "")} x{group.members.length}
+                    {unnumbered(group.members[0].name).base} x{group.members.length}
                   </span>
                   <span className="shrink-0 rounded border border-stone-700 px-1 text-[10px] text-stone-500">
                     {t("CR {cr}", { cr: crLabel(group.members[0].cr) })}
                   </span>
+                  {/* A folded mob whose leader the viewer may see keeps the mark. */}
+                  {standing.some((member) => member.leader) ? (
+                    <Flag className="size-3 shrink-0 text-amber-300" aria-label={t("Leader")} data-enemy-leader="group" />
+                  ) : null}
                 </span>
                 <span className="ml-2 shrink-0 text-[10px] text-stone-500">
                   {t("{standing} standing", { standing: standing.length })}
@@ -297,13 +302,11 @@ export function EncounterPanel({
                       a troll lies at 0 until its turn (src/lib/dm/regeneration.ts). */}
                   {enemy.status === "fled"
                     ? t("fled")
-                    : enemy.knockedOut
-                      ? t("knocked out", { context: "table.hand.target.knockedOut" })
-                      : enemy.regenerating
-                        ? enemy.regenerating.stopped
-                          ? t("down, burning")
-                          : t("down, regenerating")
-                        : healthStateLabel(t, enemy.health)}
+                    : enemy.regenerating && !enemy.knockedOut
+                      ? enemy.regenerating.stopped
+                        ? t("down, burning")
+                        : t("down, regenerating")
+                      : healthStateLabel(t, enemy.health, enemy.knockedOut)}
                 </span>
                 {enemy.regenerating ? (
                   <span
@@ -329,6 +332,21 @@ export function EncounterPanel({
                     className="motion-pop ml-1.5 max-w-[9rem] shrink truncate rounded-full border border-violet-500/50 bg-violet-950/30 px-2 py-0.5 text-[10px] text-violet-200"
                   >
                     {enemy.phase}
+                  </span>
+                ) : null}
+                {/* It leads this side (encounter-view.ts): for the party once they know,
+                    for the seat running the fight always, dashed while they do not. */}
+                {enemy.leader && enemy.status === "alive" ? (
+                  <span
+                    data-enemy-leader={enemy.leaderUnfound ? "unfound" : "known"}
+                    title={enemy.leaderUnfound ? t("It leads this side. The party has not found that out: no player's screen marks it.") : t("It leads this side.")}
+                    className={cn(
+                      "motion-pop ml-1.5 inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[10px]",
+                      enemy.leaderUnfound ? "border-dashed border-stone-600 text-stone-400" : "border-amber-500/50 bg-amber-950/30 text-amber-200",
+                    )}
+                  >
+                    <Flag className="size-3" aria-hidden="true" />
+                    {enemy.leaderUnfound ? t("Leader, unfound") : t("Leader")}
                   </span>
                 ) : null}
                 {/* DM only: publicEncounter attaches these for the seat that

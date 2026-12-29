@@ -5,6 +5,7 @@ import { borrowerReactors, companionReactors, gmTurnCompanion, gmTurnDominated, 
 import { ChevronDown, CircleHelp, SlidersHorizontal } from "lucide-react";
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { CSSProperties, Dispatch, RefObject, SetStateAction } from "react";
+import { flushSync } from "react-dom";
 import { cn } from "@/lib/cn";
 import { useLocale, useT, useTp } from "@/lib/locale";
 import { castRefusalLine } from "@/lib/battlemap/cast-refusal-words";
@@ -26,7 +27,7 @@ import { HandSuggestContext } from "@/app/campaigns/[campaignId]/HandSuggestMark
 import { useHints } from "@/lib/hints-pref";
 import { useSuggest } from "@/app/campaigns/[campaignId]/useSuggest";
 import { deadAllyTargets, handTargets } from "@/app/campaigns/[campaignId]/handTargets";
-import { useHandCoversBoard } from "@/app/campaigns/[campaignId]/useDocked";
+import { useHandCoversBoard, usePhone } from "@/app/campaigns/[campaignId]/useDocked";
 import { holdPendingCards, useHandChoices, useHandPending } from "@/app/campaigns/[campaignId]/useHandChoices";
 import { deriveHand, waitingHand, type HandCard, type HandGearContext } from "@/lib/battlemap/hand";
 import { cardDisplayName } from "@/lib/battlemap/hand-display";
@@ -59,7 +60,7 @@ import {
 } from "@/lib/battlemap/hand-play";
 import type { HandShare } from "@/lib/battlemap/hand-intent";
 import { offeredBoardControl, type BoardControl, type BoardPanel } from "@/lib/addons/board-bridge";
-import { describePick, hasPick, pickHint } from "@/lib/battlemap/hand-area";
+import { areaForHost, describePick, hasPick, pickHint } from "@/lib/battlemap/hand-area";
 import { holdSentReactions, reactionAim, reactionCards, reactionStrips, withReactions, offTurnReactionCards } from "@/lib/battlemap/hand-react";
 import { cardTargets, resolvePicks, suggestMoves, suggestionMarks, type AimPools, type SuggestedCard, type SuggestionMark } from "@/lib/battlemap/hand-suggest";
 import { mountableSteeds } from "@/lib/battlemap/hand-mount-logic";
@@ -74,6 +75,7 @@ import type { InputKind } from "@/lib/campaign-types";
 import type { Floor } from "@/lib/db/campaigns";
 import type { PublicEncounter } from "@/lib/db/encounter-view";
 import { turnHeldLine, useTurnHeld } from "@/app/campaigns/[campaignId]/TurnHoldNote";
+import { turnAnsweringLine, useTurnAnswering } from "@/app/campaigns/[campaignId]/TurnAnswering";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { prefersReducedMotion } from "@/lib/effects-mode";
 import { turnWords } from "@/lib/battlemap/turn-words";
@@ -84,6 +86,10 @@ import { turnWords } from "@/lib/battlemap/turn-words";
 // the box is always there to type in instead.
 
 const COLLAPSED_KEY = "odm:hand-collapsed";
+// The phone desk's drawer keeps its own fold: a card played there puts the
+// Hand away for the story above it, which says nothing of the cards on the
+// board's dock (Hand.tsx drawer).
+const TABLE_COLLAPSED_KEY = "odm:hand-collapsed-table";
 const STORE_EVENT = "odm-hand-store";
 // The committed card's beats, in step with hand.css and hand-motion.css: the
 // card has left the fan by LEFT_MS, and its face-up copy has played, waited
@@ -104,6 +110,7 @@ const SHARE_UNIT_KEY: Record<NonNullable<HandCard["shares"]>["unit"], string> = 
   dart: "dart",
   ray: "ray",
   beam: "beam",
+  strike: "strike",
   creature: "creature",
 };
 
@@ -188,9 +195,11 @@ function HandInner({
   composerRef,
   trackAmmo,
   leaving,
+  inDesk = false,
   edges,
   feet,
   unseen,
+  reactors,
   drops,
   mounts,
   board,
@@ -221,6 +230,9 @@ function HandInner({
   trackAmmo?: boolean;
   // The fight is over and the mount is about to go: the fan folds away (FOLD_MS).
   leaving?: boolean;
+  // The Hand is drawn in the desk's row, not in a slot on the staged board or
+  // the board's dock (Composer.tsx): on a phone that is the Table tab's drawer.
+  inDesk?: boolean;
   // The board's verdict from this character to each enemy (cover, flanking),
   // keyed by enemy id; absent off the map.
   edges?: Record<string, TargetEdge>;
@@ -230,6 +242,9 @@ function HandInner({
   // Who on the board this character has no line of sight to
   // (PlayerMapView.unseen): a reaction that needs its creature seen is not dealt.
   unseen?: string[];
+  // The same two for the person's other characters who may react
+  // (PlayerMapView.reactors), each from where they stand.
+  reactors?: PlayerMapView["reactors"];
   // What lies on the board, and who rides what (issue #424): the gear cards'
   // Pick up and Dismount.
   drops?: PlayerMapView["drops"];
@@ -313,8 +328,12 @@ function HandInner({
   // The feet from an area the character keeps are read only from a host that
   // says it sends them (src/lib/capabilities.ts ownZoneFeet).
   const zoneFeet = hostOffers(capabilities, "ownZoneFeet");
-  const hostFeet = useMemo(() => feetForHost(feet, zoneFeet), [feet, zoneFeet]);
-  const ownFeet = sheet?.userId === meUserId ? hostFeet : undefined;
+  // One the Hand shows in the viewer's own character's place (a companion, a
+  // second hero) is measured from where they stand.
+  const standsElsewhere = sheet ? reactors?.[sheet.id] : undefined;
+  const hostFeet = useMemo(() => feetForHost(standsElsewhere?.feet ?? feet, zoneFeet), [standsElsewhere, feet, zoneFeet]);
+  const ownFeet = standsElsewhere || sheet?.userId === meUserId ? hostFeet : undefined;
+  const ownUnseen = standsElsewhere?.unseen ?? unseen;
   // Everyone a redirect may turn a blow onto, friend or foe (Misdirection).
   const creatures = useMemo(
     () => handTargets(t, encounter.enemies, sheets, sheet?.id, undefined, encounter.sides),
@@ -325,13 +344,13 @@ function HandInner({
     () =>
       sheet && turn
         ? holdSentReactions(
-            reactionCards(t, sheet, turn, hits ?? [], sheets, reactionsOnly ? sheet.name : t("you"), hostFeet, encounter.lastSaves, ownFeet ? creatures : undefined, ownFeet && unseen ? new Set(unseen) : undefined, spells),
+            reactionCards(t, sheet, turn, hits ?? [], sheets, reactionsOnly ? sheet.name : t("you"), hostFeet, encounter.lastSaves, ownFeet ? creatures : undefined, ownFeet && ownUnseen ? new Set(ownUnseen) : undefined, spells),
             reactionsSent,
             sheet.id,
             t,
           )
         : [],
-    [sheet, turn, hits, sheets, reactionsOnly, reactionsSent, hostFeet, encounter.lastSaves, ownFeet, creatures, unseen, spells, t],
+    [sheet, turn, hits, sheets, reactionsOnly, reactionsSent, hostFeet, encounter.lastSaves, ownFeet, creatures, ownUnseen, spells, t],
   );
   // A player's other characters hit while this one acts (a person playing
   // several heroes), and the companions they play: their reactions too, each
@@ -351,6 +370,14 @@ function HandInner({
               ].map((other) => ({
                 sheet: other,
                 turn: turnFromEncounter(encounter, other, { myTurn: false, currentName: floorName }),
+                // Absent from an older host: every card is dealt, as before.
+                ...(reactors?.[other.id]
+                  ? {
+                      feet: feetForHost(reactors[other.id].feet, zoneFeet),
+                      unseen: new Set(reactors[other.id].unseen),
+                      foes: handTargets(t, encounter.enemies, sheets, other.id, undefined, encounter.sides),
+                    }
+                  : {}),
               })),
               hits ?? [],
               sheets,
@@ -361,7 +388,7 @@ function HandInner({
             t,
           )
         : [],
-    [sheet, hits, sheets, meUserId, multiCharacter, encounter, floorName, companionsReact, runsTable, reactionsSent, t],
+    [sheet, hits, sheets, meUserId, multiCharacter, encounter, floorName, companionsReact, runsTable, reactionsSent, reactors, zoneFeet, t],
   );
   // The allies Sleep or Hypnotic Pattern holds, for the Wake card: only from
   // a host that resolves it (src/lib/capabilities.ts shakeAwake), with the
@@ -388,9 +415,12 @@ function HandInner({
                     .map((entry) => ({ id: entry.id, name: entry.name, ...(ownFeet?.[entry.id] !== undefined ? { feet: ownFeet[entry.id] } : {}) })),
                 }
               : {}),
+            // The Study card (issue 1501, step 5): the server's word that
+            // the enemy in sight is a group nobody has read for a leader.
+            ...(encounter.leaderUnread ? { unreadFoes: true } : {}),
           }
         : undefined,
-    [sheet, sheets, drops, mounts, wakes, mounting, ownFeet],
+    [sheet, sheets, drops, mounts, wakes, mounting, ownFeet, encounter.leaderUnread],
   );
   // A host too old to catch the creatures in a laid blast keeps its blasts
   // aimed at one enemy (src/lib/capabilities.ts handBlasts).
@@ -407,7 +437,14 @@ function HandInner({
   // Magic ammunition on a weapon's card: a host that does not read the pick
   // would fire ordinary arrows, so the card does not offer it there.
   const magicAmmo = hostOffers(capabilities, "magicAmmo");
+  const flurryAims = hostOffers(capabilities, "flurryAims");
+  const cubeStorms = hostOffers(capabilities, "cubeStorms");
+  // A host whose Flame Tongue always burns has no word to light it by.
+  const kindles = hostOffers(capabilities, "kindledWeapons");
   const turnHeld = useTurnHeld(encounter);
+  // Their own move is still with the GM: only the End turn card waits
+  // (TurnAnswering.tsx); the rest of the hand plays on.
+  const turnAnswering = useTurnAnswering(sheet?.id);
   const squareLight = hostOffers(capabilities, "handSquareLight");
   const cards = useMemo(() => {
     if (!sheet || !turn) return [];
@@ -417,13 +454,17 @@ function HandInner({
     // The light on the square is read only from a host that says it sends it
     // (src/lib/capabilities.ts handSquareLight).
     const ownBoard = sheet.userId === meUserId ? boardFactsForHost(board, squareLight) : undefined;
-    const dealt = [...othersReactions, ...holdPendingCards(t, withReactions(reactions, deriveHand(sheet, turn, { spells, trackAmmo, gear, blasts, summons, items, magicAmmo, board: ownBoard }, t, locale)), waiting)];
+    const dealt = [...othersReactions, ...holdPendingCards(t, withReactions(reactions, deriveHand(sheet, turn, { spells, trackAmmo, gear, blasts, summons, items, magicAmmo, kindles, board: ownBoard }, t, locale)), waiting)].map((card) => (card.area ? { ...card, area: areaForHost(card.area, cubeStorms) } : card));
     // Their End Turn is in and the move waits on a watcher's stop
     // (turn-hold.ts): the turn takes nothing more but a reaction, and every
     // other card says why, End turn's own included.
     const ending = turnHeld?.characterId === sheet.id ? turnHeldLine(turnHeld, true, t) : null;
-    return ending ? dealt.map((card) => (card.cost === "reaction" ? card : { ...card, disabled: ending })) : dealt;
-  }, [sheet, turn, reactions, othersReactions, reactionsOnly, spells, trackAmmo, gear, blasts, summons, items, magicAmmo, waiting, board, meUserId, turnHeld, squareLight, t, locale]);
+    if (ending) {
+      return dealt.map((card) => (card.cost === "reaction" ? card : { ...card, disabled: ending }));
+    }
+    const answering = turnAnswering ? turnAnsweringLine(t) : null;
+    return answering ? dealt.map((card) => (card.intent.card === "basic" && card.intent.action === "end-turn" ? { ...card, disabled: answering } : card)) : dealt;
+  }, [sheet, turn, reactions, othersReactions, reactionsOnly, spells, trackAmmo, gear, blasts, summons, items, magicAmmo, flurryAims, cubeStorms, kindles, waiting, board, meUserId, turnHeld, turnAnswering, squareLight, t, locale]);
 
   // Cards that spend one thing (spell slots, ki, superiority dice, gear, the
   // basic actions) gather under one card each (issue 528, hand-groups.ts).
@@ -466,14 +507,31 @@ function HandInner({
   const notice = liveNotice(noticeEntry, noticeKey);
   const noticeRef = useRef<HTMLParagraphElement>(null);
 
+  // A card's beat belongs to the page it played on: unmounting takes its timer.
+  useEffect(() => () => window.clearTimeout(playedTimer.current), []);
+
+  // The phone's Table tab is the drawer: the desk's Hand folds itself into one
+  // strip after a card, so the answer it drew can be read, and waits there
+  // until the reader opens it. The board's dock keeps its cards (inDesk is the
+  // desk).
+  const drawer = usePhone() && inDesk;
+  const foldKey = drawer ? TABLE_COLLAPSED_KEY : COLLAPSED_KEY;
   // Put away until the reader says otherwise where the open cards would leave
   // them no board; once they have shown or hidden the Hand, that choice holds.
   const covers = useHandCoversBoard();
-  const collapsed = useSyncExternalStore(subscribeStore, () => readFlag(COLLAPSED_KEY, covers), () => false);
+  const collapsed = useSyncExternalStore(subscribeStore, () => readFlag(foldKey, covers), () => false);
   // Once per account, like the tours (issue #306): only a definite "not
   // finished" from the account shows it unasked.
   const tutorialFinished = useTourFinished(HAND_TUTORIAL_ID);
   const [tutorialAsked, setTutorialAsked] = useState(false);
+  // What a card's beat reads when it ends, not the render that started it:
+  // whether the reader is at the Hand again by then (a card raised or read, a
+  // group or the other cards open, the Hand being customized, its help asked
+  // for), which keeps it out, and whether it is still the drawer's.
+  const beatEnd = useRef({ busy: false, drawer: false });
+  useEffect(() => {
+    beatEnd.current = { busy: Boolean(pickedId || readId || openGroupId || moreOpen || arranging || tutorialAsked), drawer };
+  }, [pickedId, readId, openGroupId, moreOpen, arranging, tutorialAsked, drawer]);
   const showTutorial = !boardNative && !collapsed && (tutorialAsked || (tutorialFinished === false && myTurn));
 
   // A card that stopped being playable (the turn moved on) drops out of aim.
@@ -496,7 +554,7 @@ function HandInner({
   const deadTargets = useMemo(() => deadAllyTargets(sheets, sheet?.id, encounter.sides), [sheets, sheet?.id, encounter.sides]);
   // A redirect's creature may be friend or foe, the acting hero too when the
   // card is another hero's (reactionPicks leaves out the holder and the attacker).
-  const redirects = picked?.pickWithin !== undefined;
+  const redirects = picked?.pickWithin !== undefined || picked?.pickOf !== undefined;
   const pickable = useMemo(() => (redirects ? [...enemyTargets, ...partyTargets] : enemyTargets), [redirects, enemyTargets, partyTargets]);
 
   // A tap on the board while a card is raised arrives as the HUD's own
@@ -579,6 +637,23 @@ function HandInner({
       card?.focus({ preventScroll: true });
     });
   }, [pickedId, clearAim]);
+
+  // The fan folds away once: the hand-fold button and the drawer after a card
+  // both play it, and the flag follows the animation so the cards leave before
+  // the strip takes their place. A reader who asked for less motion gets the
+  // fold at once, as the button always gave it.
+  const foldFan = useCallback(() => {
+    if (prefersReducedMotion()) {
+      writeFlag(foldKey, true);
+      return;
+    }
+    if (folding) return;
+    setFolding(true);
+    window.setTimeout(() => {
+      writeFlag(foldKey, true);
+      setFolding(false);
+    }, FOLD_MS);
+  }, [foldKey, folding]);
 
   // Escape lets an aimed card go even when the keyboard is in no element: the
   // pressed card can be redrawn under the pointer (a search's fan) after the
@@ -680,10 +755,10 @@ function HandInner({
       say(t("Nothing in your hand can be played right now."));
       return;
     }
-    if (collapsed) writeFlag(COLLAPSED_KEY, false);
+    if (collapsed) writeFlag(foldKey, false);
     setNoticeEntry(null);
     void askCoach({ mode: "fight", characterId: sheet.id, moves });
-  }, [sheet, cards, pools, conditions, collapsed, askCoach, say, t, undeclared]);
+  }, [sheet, cards, pools, conditions, collapsed, foldKey, askCoach, say, t, undeclared]);
 
   const pick = useCallback(
     (card: HandCard, native = false) => {
@@ -753,6 +828,7 @@ function HandInner({
   const commit = useCallback(async () => {
     if (!picked || !sheet || sending || commitBusy.current) return;
     if (picked.intent.card === "basic" && picked.intent.action === "end-turn" && turnHeld?.characterId === sheet.id) { say(turnHeldLine(turnHeld, true, t)); return; }
+    if (picked.intent.card === "basic" && picked.intent.action === "end-turn" && turnAnswering) { say(turnAnsweringLine(t)); return; }
     if (inputBlocked && picked.cost !== "reaction" && picked.intent.card !== "reaction") { say(blockedReason); return; }
     if (!handReady(picked, aim, choices)) { say(picked.asks === "trigger" && !choices.trigger?.trim() ? t("Name the trigger first.") : picked.summon && !choices.choice ? t("Choose the creature first.") : t("Pick a target or an area first.")); return; }
     if (picked.compose) {
@@ -847,22 +923,36 @@ function HandInner({
       setRiderIds([]);
       // The board's sentence has done its work as the pick; it is not sent twice.
       if (boardName) setInput("");
+      // At once, not at React's next chance: on a device busy past the whole
+      // beat both timers are due together, and the end of it would still read
+      // this card's group as open and leave the drawer out.
       window.setTimeout(() => {
-        clearAim();
-        // A card played from a group goes home with it: End turn and the
-        // attacks are in the main hand.
-        setOpenGroupId(null);
+        flushSync(() => {
+          clearAim();
+          // A card played from a group goes home with it: End turn and the
+          // attacks are in the main hand.
+          setOpenGroupId(null);
+        });
       }, LEFT_MS);
       // A second card played inside the first one's beat takes the stage over.
       window.clearTimeout(playedTimer.current);
-      playedTimer.current = window.setTimeout(() => setPlayed(null), PLAYED_MS);
+      playedTimer.current = window.setTimeout(() => {
+        setPlayed(null);
+        // The drawer waits again once the card just played has left, so the
+        // reply it drew has the story to itself.
+        if (!drawer || beatEnd.current.busy) return;
+        // The board was opened meanwhile: its cards stay out, and the fold is
+        // only noted for the desk.
+        if (beatEnd.current.drawer) foldFan();
+        else writeFlag(foldKey, true);
+      }, PLAYED_MS);
     } catch {
       say(t("Could not reach the server.", { context: "table.unreachable" }));
     } finally {
       commitBusy.current = false;
       setSending(false);
     }
-  }, [picked, raised, sheet, sending, sentence, campaignId, aim, attachedRiders, choices, signature, setPending, onReactionSent, boardName, setInput, clearAim, say, toComposer, inputBlocked, blockedReason, boardNative, turnHeld, t, suggestAsking, clearSuggest, noticeKey]);
+  }, [picked, raised, sheet, sending, sentence, campaignId, aim, attachedRiders, choices, signature, setPending, onReactionSent, boardName, setInput, clearAim, say, toComposer, inputBlocked, blockedReason, boardNative, turnHeld, turnAnswering, t, suggestAsking, clearSuggest, noticeKey, drawer, foldKey, foldFan]);
 
   const nativePanel = useMemo<BoardPanel | null>(() => {
     if (!boardNative) return null;
@@ -915,7 +1005,7 @@ function HandInner({
   }, [campaignId, sheet?.id, signature]);
 
   useEffect(() => {
-    window.dispatchEvent(new CustomEvent(HAND_BOARD_STATUS_EVENT, { detail: { campaignId, sending: sending && !boardSwap, notice: notice || (waiting ? t("Waiting for the DM to resolve {name}.", { name: waiting.name }) : ""), panel: nativePanel, signature: nativeSignature } }));
+    window.dispatchEvent(new CustomEvent(HAND_BOARD_STATUS_EVENT, { detail: { campaignId, sending: sending && !boardSwap, notice: notice || (waiting ? t("Waiting for the GM to resolve {name}.", { name: waiting.name }) : ""), panel: nativePanel, signature: nativeSignature } }));
   }, [campaignId, sending, boardSwap, notice, waiting, nativePanel, nativeSignature, t]);
 
   useEffect(() => {
@@ -979,7 +1069,7 @@ function HandInner({
       if (inputBlocked) { say(blockedReason); return; }
       setBoardNative(detail.nativeChoices === true);
       boardTarget.current = targets.some(target => target.id === detail.targetId) ? detail.targetId! : null;
-      writeFlag(COLLAPSED_KEY, false);
+      writeFlag(foldKey, false);
       setArranging(false);
       setNoticeEntry(null);
       if (detail.action === "attack" || detail.action === "cast") {
@@ -1003,7 +1093,7 @@ function HandInner({
     };
     window.addEventListener(HAND_BOARD_ACTION_EVENT, receive);
     return () => window.removeEventListener(HAND_BOARD_ACTION_EVENT, receive);
-  }, [campaignId, sending, inputBlocked, blockedReason, targets, cards, signature, resetChoices, say, sheet?.id, t, locale]);
+  }, [campaignId, sending, inputBlocked, blockedReason, targets, cards, signature, resetChoices, say, sheet?.id, t, locale, foldKey]);
 
   useEffect(() => {
     if (!boardCommit) return;
@@ -1022,7 +1112,7 @@ function HandInner({
   // the same handler a board action does (above).
   const chooseSuggested = (entry: SuggestedCard<HandTargetChip>, play: boolean) => {
     if (sending || commitBusy.current || boardRequest.current) { say(t("Please wait for the current action.")); return; }
-    if (collapsed) writeFlag(COLLAPSED_KEY, false);
+    if (collapsed) writeFlag(foldKey, false);
     setReadId(null);
     setNoticeEntry(null);
     setBoardNative(false);
@@ -1072,7 +1162,7 @@ function HandInner({
   // A group held only by the turn reads like a waiting card: at full strength.
   const groupWaiting = (group: HandGroup) => Boolean(group.disabled) && group.cards.every((card) => !card.disabled || isWaiting(card));
   const openGroupCard = (group: HandGroup) => {
-    if (collapsed) writeFlag(COLLAPSED_KEY, false);
+    if (collapsed) writeFlag(foldKey, false);
     clearAim();
     setNoticeEntry(null);
     setOpenGroupId(group.id);
@@ -1111,6 +1201,10 @@ function HandInner({
       className="hand"
       data-tour="battle-hand"
       data-tutorial={showTutorial ? "true" : undefined}
+      // The strip a phone folds the Hand to, and whether it is this hero's
+      // turn on it (hand.css).
+      data-folded={collapsed ? "true" : undefined}
+      data-mine={myTurn ? "true" : undefined}
       data-group-open={openGroup ? "true" : undefined}
       // The aim panel is up: on the board the Hand holds it to its share
       // and scrolls (world.css).
@@ -1172,7 +1266,7 @@ function HandInner({
             <button
               type="button"
               onClick={() => {
-                if (collapsed) writeFlag(COLLAPSED_KEY, false);
+                if (collapsed) writeFlag(foldKey, false);
                 setTutorialAsked(true);
               }}
               aria-label={t("How the hand works")}
@@ -1185,7 +1279,7 @@ function HandInner({
             <button
               type="button"
               onClick={() => {
-                if (collapsed) writeFlag(COLLAPSED_KEY, false);
+                if (collapsed) writeFlag(foldKey, false);
                 clearAim();
                 setArranging(true);
                 setMoreOpen(true);
@@ -1201,18 +1295,11 @@ function HandInner({
               type="button"
               onClick={() => {
                 clearAim();
-                const still = prefersReducedMotion();
-                if (collapsed || still) {
-                  writeFlag(COLLAPSED_KEY, !collapsed);
+                if (collapsed) {
+                  writeFlag(foldKey, false);
                   return;
                 }
-                if (folding) return;
-                // The fan folds away first; the flag follows once it has.
-                setFolding(true);
-                window.setTimeout(() => {
-                  writeFlag(COLLAPSED_KEY, true);
-                  setFolding(false);
-                }, FOLD_MS);
+                foldFan();
               }}
               aria-expanded={!collapsed}
               aria-label={collapsed ? t("Show your hand") : t("Hide your hand")}
@@ -1249,7 +1336,7 @@ function HandInner({
           onPick={(card) => {
             // The aim bar that sends it lives in the fan's space: a put-away
             // hand comes back out for it.
-            if (collapsed) writeFlag(COLLAPSED_KEY, false);
+            if (collapsed) writeFlag(foldKey, false);
             pick(card);
           }}
         />

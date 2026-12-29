@@ -9,8 +9,7 @@
 // The block is the SRD creature the sheet or pet is, by its name (every
 // form, summon and pet is one: beast-forms.ts, summon-forms.ts, pet-build.ts).
 // The run is the board's, measured as a character's own (mt-fb-charge.ts
-// runToward): the sheet's own walk this turn, and for a pet its owner's (it
-// stands with its owner, pet-place.ts). With no board, the call's `charged`.
+// runToward): the walker's own this turn, a pet's from its own token. With no board, the call's `charged`.
 //
 // Once a turn: the first hit of the trait's attack after the run. A Pounce's
 // bonus attack (a warhorse's second hooves) opens on the creature it struck

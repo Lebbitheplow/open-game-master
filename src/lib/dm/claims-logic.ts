@@ -11,11 +11,12 @@ import { z } from "zod";
 import { replyJsonObject } from "../reply-json-logic.ts";
 import { DELIVERIES, type Delivery } from "./delivery-logic.ts";
 import type { Speaker } from "./speech.ts";
-import { QUOTE, QUOTE_OPEN, quotedText, speakerMatchers } from "./speech-prose.ts";
+import { QUOTE, QUOTE_OPEN, quotedText, speakerMatchers, tagCarriesOn } from "./speech-prose.ts";
 import { namesPattern, textKey, WORD_CHAR, words } from "../language/text-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { DEED_KINDS, type DeedKind } from "./companion-values-logic.ts";
 import { BOND_MOVES, bondClaim, bondKindLine, type BondClaim } from "./story-moves-logic.ts";
+import { kneelsOnly, measureFigure, tellsWhatIsLeft, withinTheHour } from "./claim-facts-logic.ts";
 import { ARC_MARKER } from "./tool-text.ts";
 import { cutPieces, enoughLeft, speechMarkLeft, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
 
@@ -26,6 +27,10 @@ export const CLAIM_KINDS = ["hit", "miss", "dies", "downed", "amount", "cast", "
 // someone, a search or a recollection is no deed a sneak's watchers could
 // catch, and is left to the rules the narrator already has.
 export const ATTEMPT_SKILLS = ["stealth", "athletics", "acrobatics", "sleight_of_hand"] as const;
+// And a blow struck out of a fight, which a fight's dice decide: "I kill the
+// courier" was told as done with no encounter, no attack and no roll (issue
+// 1687). Beside the skills, not one of them: no check stands for an attack.
+const SETTLED_BY = [...ATTEMPT_SKILLS, "attack"] as const;
 export type ClaimKind = (typeof CLAIM_KINDS)[number];
 
 export const ROLL_ASK_CHECKS = ["skill", "ability", "save", "initiative"] as const;
@@ -65,7 +70,7 @@ export type NarrationClaim =
   | BondClaim
   // A party character's risky deed the narration settles now, by id, name
   // and the skill that decides it (issue 1226).
-  | { kind: "settled"; character: string; name: string; skill: (typeof ATTEMPT_SKILLS)[number]; quote: string }
+  | { kind: "settled"; character: string; name: string; skill: (typeof SETTLED_BY)[number]; quote: string }
   // The party now somewhere other than the map's location, as the narration
   // names the place (issue 1315).
   | { kind: "arrived"; place: string; quote: string }
@@ -139,6 +144,10 @@ export type ReaderGate = {
   // correction for time told with no clock is unspent: a night slept or an
   // afternoon waited in prose alone, which no sheet and no sky learns of.
   clock?: boolean;
+  // Or something did pass an hour and more this turn, and the one correction
+  // for days told over it is unspent (time-short-logic.ts): the hours the
+  // passage tells, held to the clock's own.
+  hours?: boolean;
 };
 
 // One read of a passage: the kinds it was asked and the claims that
@@ -196,6 +205,8 @@ export function claimKindsFor(gate: ReaderGate): ClaimKind[] {
   }
   if (gate.clock) {
     kinds.push("rested", "elapsed");
+  } else if (gate.hours) {
+    kinds.push("elapsed");
   }
   return kinds;
 }
@@ -203,7 +214,7 @@ export function claimKindsFor(gate: ReaderGate): ClaimKind[] {
 const KIND_LINES: Record<Exclude<ClaimKind, "bond">, string> = {
   // Narrow on purpose: a claim here sends the narrator back to the dice, so
   // the ordinary and the unsettled are listed as no claim.
-  settled: `{"kind":"settled","actor":PARTY_REF,"skill":"stealth"|"athletics"|"acrobatics"|"sleight_of_hand","quote":Q}: unlike a bare attempt, the narration says how it ends: something a party character tries that could go either way is done or has failed, now. Getting past, around or away from someone who could see or hear them, or hiding from them (stealth); climbing, jumping, swimming, breaking or forcing something (athletics); balancing or tumbling (acrobatics); picking a lock or a pocket, palming something, disarming a trap (sleight_of_hand). "you", in any language, counts as that character. The ending is often told through the watchers or the place, not the try: "none of them turn to see you move", "ohne dass sie dich bemerken", "you reach the tents unseen", "you pull yourself over the top". Also when the narration tells the try as made and says its ending is still undecided ("your attempt to stay unseen has not yet resolved"): that ending is owed to a roll too. quote is those words. Never for: walking, talking, looking, waiting or anything else nothing could stop; a scene that stops before the try is made ("you creep toward the tent. What do you do?"); what anyone outside the party does.`,
+  settled: `{"kind":"settled","actor":PARTY_REF,"skill":"stealth"|"athletics"|"acrobatics"|"sleight_of_hand"|"attack","quote":Q}: unlike a bare attempt, the narration says how it ends: something a party character tries that could go either way is done or has failed, now. Getting past, around or away from someone who could see or hear them, or hiding from them (stealth); climbing, jumping, swimming, breaking or forcing something (athletics); balancing or tumbling (acrobatics); picking a lock or a pocket, palming something, disarming a trap (sleight_of_hand). Striking, stabbing, shooting, seizing by force or killing a person or creature that could fight back or get away, told as landed or missed (attack): "your blade opens the courier's throat", "you drag the sentry down"; never one already helpless, bound, asleep or down, a sparring or training blow, or an attack only threatened. "you", in any language, counts as that character. The ending is often told through the watchers or the place, not the try: "none of them turn to see you move", "ohne dass sie dich bemerken", "you reach the tents unseen", "you pull yourself over the top". Also when the narration tells the try as made and says its ending is still undecided ("your attempt to stay unseen has not yet resolved"): that ending is owed to a roll too. quote is those words. Never for: walking, talking, looking, waiting or anything else nothing could stop; a scene that stops before the try is made ("you creep toward the tent. What do you do?"); what anyone outside the party does.`,
   // Narrow on purpose too: a claim here sends the narrator back to move_party.
   // The place is often not named at all ("the other side", "the pasture beyond
   // the bridge"): the narrator of issue 1315 told the party crossing the brook
@@ -292,13 +303,22 @@ function namedDone(names: readonly string[]): RegExp | null {
     : null;
 }
 
+// "Turn" as a movement, not the combat turn: "Grusha finishes the turn of the
+// axe through the last of them" ended her turn with 30 feet still to walk
+// (arc run 2026-12-26, F48), where the two rounds before, worded otherwise,
+// had waited for her. A turn "of" something, or one made toward something,
+// is the swing or the pivot.
+const TURN_AS_MOTION = /^\s+(?:of|towards?)\b/i;
+
 export function englishEndsTurn(text: string, names: readonly string[] = []): boolean {
   const named = namedDone(names);
   return [...text.matchAll(ENGLISH_ENDS_TURN), ...(named ? text.matchAll(named) : [])].some((match) => {
     const before = text.slice(0, match.index);
     const clause = before.slice(Math.max(...[".", "!", "?", ";", ",", "\n"].map((mark) => before.lastIndexOf(mark))) + 1);
-    const asks = /^[^.!;\n]*\?/.test(text.slice(match.index + match[0].length));
-    return !asks && !ENGLISH_NOT_YET.test(clause);
+    const after = text.slice(match.index + match[0].length);
+    const asks = /^[^.!;\n]*\?/.test(after);
+    const motion = /turn$/i.test(match[0]) && TURN_AS_MOTION.test(after);
+    return !asks && !motion && !ENGLISH_NOT_YET.test(clause);
   });
 }
 
@@ -542,7 +562,7 @@ const claimSchema = z.discriminatedUnion("kind", [
     .refine((claim) => Boolean(claim.ref || claim.name)),
   z.object({ kind: z.literal("deed"), actor: z.string().min(1).max(120), deed: z.enum(DEED_KINDS), quote: quoteField }),
   z.object({ kind: z.literal("bond"), move: z.enum(BOND_MOVES), by: z.string().min(1).max(120), to: z.string().min(1).max(120), quote: quoteField }),
-  z.object({ kind: z.literal("settled"), actor: z.string().min(1).max(120), skill: z.enum(ATTEMPT_SKILLS), quote: quoteField }),
+  z.object({ kind: z.literal("settled"), actor: z.string().min(1).max(120), skill: z.enum(SETTLED_BY), quote: quoteField }),
   // A model writes null for a place the narration does not name: the arrival
   // still counts, and the correction quotes the narration instead.
   z.object({ kind: z.literal("arrived"), place: z.string().trim().max(120).nullable().optional(), quote: quoteField }),
@@ -603,10 +623,17 @@ export type ClaimContext = {
 // is a weapon, not Old Pike.
 export function namedSpeakers(text: string, speakers: ReadonlyMap<string, Speaker>): Map<string, Speaker> {
   const prose = text.replace(QUOTE, " ");
+  // Read against the whole list, as the lines themselves are (speech.ts
+  // attributeSpeech): a word two listed names share stands for neither. Each
+  // read alone, "Corl" in the prose named the tracked Corl and the plan's
+  // "Ferryman Corl" both, the reader was offered the two and gave the line to
+  // the one with no row, who was then registered as a second person (arc run
+  // 2026-12-26, F207).
+  const matchers = new Map(speakerMatchers([...speakers.values()]).map((matcher) => [matcher.speaker, matcher]));
   return new Map(
     [...speakers].filter(([, speaker]) => {
-      const [{ pattern, short }] = speakerMatchers([speaker]);
-      return [...prose.matchAll(pattern)].some((found) => !short.has(textKey(found[0])) || /^\p{Lu}/u.test(found[0]));
+      const matcher = matchers.get(speaker);
+      return matcher !== undefined && [...prose.matchAll(matcher.pattern)].some((found) => !matcher.short.has(textKey(found[0])) || /^\p{Lu}/u.test(found[0]));
     }),
   );
 }
@@ -616,14 +643,38 @@ function listedNamed(speakers: ReadonlyMap<string, Speaker>, name: string): Spea
   return [...speakers.values()].find((speaker) => [speaker.name, ...(speaker.aliases ?? [])].some((known) => textKey(known) === textKey(name)));
 }
 
-// The quoted line a speaker claim's quote comes from, when exactly one line
-// of the passage holds it. A quote copied with the line's own quotation
-// marks («…», as small local models do) stands for the words inside them.
-function speakerLine(text: string, quote: string): string | null {
+// The quoted lines a speaker claim's quote comes from. A quote copied with
+// the line's own quotation marks («…», as small local models do) stands for
+// the words inside them. One line holds it: that line. Several do: the one
+// that is the quote word for word, when there is one ("It is a ward," beside two longer
+// lines that open on the same words; the claim was dropped, and the hero's
+// line went to somebody else: arc run 2026-12-26, F206). None does: the
+// halves of a line its tag splits, when the quote is those halves joined
+// ("Two vials of healing draught," she says again, "and tinctures..."),
+// which the reader copies as the one sentence it is.
+function speakerLines(text: string, quote: string): string[] {
   const [marked] = quote.trim().matchAll(QUOTE);
   const words = marked?.[0] === quote.trim() ? quotedText(marked) : quote;
-  const lines = [...text.matchAll(QUOTE)].map(quotedText).filter((line) => squash(line).includes(squash(words)));
-  return lines.length === 1 ? lines[0] : null;
+  const quotes = [...text.matchAll(QUOTE)].map((match) => ({ line: quotedText(match), start: match.index, end: match.index + match[0].length }));
+  const holding = [...new Set(quotes.map((entry) => entry.line).filter((line) => squash(line).includes(squash(words))))];
+  if (holding.length === 1) {
+    return holding;
+  }
+  if (holding.length > 1) {
+    const whole = holding.filter((line) => squash(line) === squash(words));
+    return whole.length === 1 ? whole : [];
+  }
+  for (let from = 0; from + 1 < quotes.length; from += 1) {
+    let to = from;
+    while (to + 1 < quotes.length && tagCarriesOn(text.slice(quotes[to].end, quotes[to + 1].start))) {
+      to += 1;
+      const halves = quotes.slice(from, to + 1).map((entry) => entry.line);
+      if (squash(halves.join(" ")) === squash(words)) {
+        return halves;
+      }
+    }
+  }
+  return [];
 }
 
 // The second person, in the table's languages: the reader is told that
@@ -676,6 +727,54 @@ export function coinFigure(quote: string, value: number): boolean {
   return new RegExp(`${word(COIN_NOUNS)}|${word(COIN_METALS)}(?=\\s*(?:[.,;:!?]|$))`, "iu").test(quote) && !new RegExp(word(HARM_STEMS), "iu").test(quote);
 }
 
+// Whether the place an arrival names is the one the map already has: by its
+// longer words, so an article or a part of the place makes no other place of
+// it. A campaign's opening scene told "The ferry touches the Harrowmere
+// wharf" with the map at "Harrowmere wharf"; the reader filed an arrival at
+// "the Harrowmere wharf", the two texts differed by the article, and the
+// first turn of the campaign was sent back for a move to where it stood (full
+// arc run 2026-12-26). "The wharf" and "the wharf's far end" are the wharf
+// too; "the far side" and "the bell chamber" are not.
+const placeWords = (name: string) => squash(name).split(" ").filter((word) => word.length >= 4);
+export function samePlace(place: string, location: string): boolean {
+  if (squash(place) === squash(location)) {
+    return true;
+  }
+  const named = placeWords(place);
+  const here = placeWords(location);
+  if (!named.length || !here.length) {
+    return false;
+  }
+  return named.every((word) => here.includes(word)) || here.every((word) => named.includes(word));
+}
+
+// A place the narration only shows from where the party stands, or has them
+// heading for, is no arrival: "The passage opens ahead into a wider, lower
+// chamber, and the pulse is louder there", "beyond it is the bell chamber",
+// "turning the boat toward the lake's centre" were each filed as one, and
+// each sent a turn back to move_party for a room nobody had entered (the
+// redraft after the last one lost a check's answer, same run). The reader is
+// told so and files them anyway, so the quote is held to it here: words of
+// sight or heading, in a sentence where nobody of the party moves. "They take
+// it together, and the antechamber opens ahead of them" has them moving and
+// stays an arrival. English phrasings; any other quote is the reader's alone.
+const SEEN_OR_HEADED = /\bopens?\s+(?:up\s+)?ahead\b|\b(?:lies?|waits?|stands?|looms?)\s+ahead\b|\bbeyond\s+(?:it|them|that|this|the\s+\p{L}+)\s+(?:is|lies|stands|waits|opens)\b|\btowards?\b|\bin\s+the\s+distance\b|\bcomes?\s+into\s+(?:view|sight)\b|\bcan\s+(?:see|make\s+out)\b/iu;
+const PARTY_MOVES = /\b(?:they|you|we|the\s+party|everyone|all\s+(?:two|three|four|five|six|seven|eight)(?:\s+of\s+them)?)\s+(?:all\s+|both\s+|then\s+|now\s+)?(?:take|go|walk|climb|step|cross|follow|descend|come|file|move|pass|wade|row|ride|reach|enter|arrive|emerge|push|head|make\s+(?:their|your|our)\s+way)s?\b/iu;
+
+// `names`: the party's characters. A sentence that names one of them may be
+// their arrival ("Grusha leads them toward the door and through it"), so the
+// claim stays the reader's, as it was.
+export function onlySeen(text: string, quote: string, names: readonly string[] = []): boolean {
+  if (!SEEN_OR_HEADED.test(quote)) {
+    return false;
+  }
+  const key = squash(quote);
+  const holding = (text.match(/[^.!?\n]+[.!?]*/g) ?? []).filter((sentence) => squash(sentence).includes(key) || key.includes(squash(sentence)));
+  const heroes = names.flatMap((name) => words(name).slice(0, 1)).filter((name) => name.length >= 3).map((name) => squash(name));
+  const named = (sentence: string) => squash(sentence).split(" ").some((word) => heroes.includes(word));
+  return !(holding.length ? holding : [quote]).some((sentence) => PARTY_MOVES.test(sentence) || named(sentence));
+}
+
 // The claims that may act: shaped as their kind, asked for, quoting the
 // narration word for word, and naming only refs, spells, skills and
 // abilities the engine knows. Anything else is dropped, so an invented
@@ -693,7 +792,10 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
     const quote = squash(claim.quote);
     const inNarration = text.includes(quote);
     // A bond may quote the players' words; every other kind the narration.
-    if (!asked.has(claim.kind) || (!inNarration && claim.kind !== "bond")) {
+    // A speaker's quote is held to the passage's own quoted lines below
+    // (speakerLines), where the halves of a line its tag splits may be
+    // copied as the one sentence they are.
+    if (!asked.has(claim.kind) || (!inNarration && claim.kind !== "bond" && claim.kind !== "speaker")) {
       continue;
     }
     switch (claim.kind) {
@@ -724,6 +826,10 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
         // "Mira crumples, unconscious" stood with Mira at 30 of 30 hit
         // points (audit of 2026-12-06, A12; engine-boundary.ts ruleClaims
         // rules it against the sheet).
+        // Someone brought to a knee is still up (claim-facts-logic.ts).
+        if (claim.kind === "downed" && kneelsOnly(claim.quote)) {
+          break;
+        }
         if (context.creatureRefs.has(claim.target)) {
           kept.push(claim);
         } else if (context.partyKeys?.has(claim.target)) {
@@ -731,7 +837,7 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
         }
         break;
       case "amount":
-        if (!experienceFigure(claim.quote, claim.value) && !coinFigure(claim.quote, claim.value)) {
+        if (!experienceFigure(claim.quote, claim.value) && !coinFigure(claim.quote, claim.value) && !measureFigure(claim.quote, claim.value)) {
           kept.push(claim);
         }
         break;
@@ -743,7 +849,7 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
       // stopping the fight does.
       case "turn_over":
       case "fight_end":
-        if (!quoteAsks(context.text, claim.quote)) {
+        if (!quoteAsks(context.text, claim.quote) && !(claim.kind === "turn_over" && tellsWhatIsLeft(claim.quote))) {
           kept.push(claim);
         }
         break;
@@ -795,7 +901,7 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
       // ("Do you cross to the pasture?").
       case "arrived": {
         const place = claim.place?.trim() ?? "";
-        if (!quoteAsks(context.text, claim.quote) && !(place && context.location && squash(place) === squash(context.location))) {
+        if (!quoteAsks(context.text, claim.quote) && !(place && context.location && samePlace(place, context.location)) && !onlySeen(context.text, claim.quote, [...context.party.values()])) {
           kept.push({ kind: "arrived", place, quote: claim.quote });
         }
         break;
@@ -809,7 +915,7 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
         }
         break;
       case "elapsed":
-        if (claim.hours >= 1 && !quoteAsks(context.text, claim.quote)) {
+        if (claim.hours >= 1 && !quoteAsks(context.text, claim.quote) && !(claim.hours <= 1 && withinTheHour(claim.quote))) {
           kept.push({ kind: "elapsed", hours: Math.round(claim.hours), quote: claim.quote });
         }
         break;
@@ -832,8 +938,7 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
         const named = claim.name ? listedNamed(context.speakers, claim.name) : undefined;
         const speaker = (claim.ref ? context.speakers.get(claim.ref) : undefined) ?? named;
         const proposed: Speaker | undefined = !speaker && claim.name && !claim.ref ? { kind: "npc", id: "", name: claim.name, proposed: true } : undefined;
-        const line = speaker || proposed ? speakerLine(context.text, claim.quote) : null;
-        if (line && (speaker || proposed)) {
+        for (const line of speaker || proposed ? speakerLines(context.text, claim.quote) : []) {
           kept.push({ kind: "speaker", line, speaker: (speaker ?? proposed) as Speaker, ...(claim.how ? { how: claim.how } : {}) });
         }
         break;

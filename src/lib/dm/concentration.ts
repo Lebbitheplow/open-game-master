@@ -1,4 +1,5 @@
 import { concentrationFeat } from "@/lib/srd/feat-combat";
+import { extendedRounds } from "@/lib/dm/mt-srd-metamagic-logic";
 import { bladesongConcentrationBonus } from "@/lib/dm/ar-ws-bladesong";
 import { concentrationAdvantage } from "@/lib/dm/genre-a-cyberpunk-defenses";
 import { holdsGenreFeature } from "@/lib/srd/genre-b-combat";
@@ -57,12 +58,13 @@ function writeConcentration(
   concentratingOn: string | null,
   reason: string,
   slotLevel?: number | null,
+  extended?: boolean,
 ) {
   // A new spell starts its clock: the spell's own duration from the slot it
   // was cast from, counted down by src/lib/dm/concentration-clock.ts.
   const patch = {
     concentratingOn,
-    ...(concentratingOn ? { concentrationRounds: concentrationRoundsFor(concentratingOn, sheet.userId, slotLevel) } : {}),
+    ...(concentratingOn ? { concentrationRounds: extended ? extendedRounds(sheet, concentrationRoundsFor(concentratingOn, sheet.userId, slotLevel)) : concentrationRoundsFor(concentratingOn, sheet.userId, slotLevel) } : {}),
   };
   const updated = patchSheet(sheet.id, patch);
   const entry = insertSheetAudit({
@@ -105,6 +107,10 @@ export function setConcentration(
   spell: string,
   // The slot it was cast from: a higher one can hold it longer (Hex).
   slotLevel?: number | null,
+  // A sorcerer's own cast: Extended Spell paid for it doubles how long it can
+  // be held (mt-srd-metamagic.ts). A feature or an item held while the points
+  // wait for the next spell takes nothing of them.
+  extended?: boolean,
 ): { displaced: string | null; failedCasting: string | null } {
   const sheet = getSheetById(sheetId);
   if (!sheet) {
@@ -115,7 +121,7 @@ export function setConcentration(
   // concentration all through its casting, so another concentration spell
   // makes it fail (long-casting-logic.ts).
   const casting = castingHeldBy(sheet, displaced);
-  writeConcentration(campaign, turnId, sheet, spell, `casting ${spell}`, slotLevel);
+  writeConcentration(campaign, turnId, sheet, spell, `casting ${spell}`, slotLevel, extended);
   if (displaced) {
     endHeldSpell(campaign, sheet, displaced, casting, `${spell} was cast, and it takes concentration`);
   }

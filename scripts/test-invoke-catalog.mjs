@@ -128,6 +128,7 @@ const routedBySet = new Set([
   ...namedList("src/lib/dm/explore-tools.ts", "EXPLORE_TOOL_NAMES"),
 ]);
 
+const { restUntilOf } = await import("../src/lib/dm/rest-until-logic.ts");
 test("the tool scan actually found the tools", () => {
   // A regex that quietly matches nothing would make every check below pass.
   assert.ok(aiToolNames.size > 40, `only found ${aiToolNames.size} tool names`);
@@ -544,7 +545,15 @@ const FOR_A_PERSON_ONLY = {
   show_handout: ["imagePath"],
   add_companion: ["background", "skills"],
   // The console's Kind picker; the storyteller names the kind in variant.
-  cast_buff: ["kind"],
+  // And its "Cast it again" for a spell still running (cast-again-logic.ts):
+  // the storyteller casts it again when the caster's player asks, which the
+  // server reads from their words, so the field costs its window nothing.
+  cast_buff: ["kind", "renew"],
+  // Who was ready before the fight began. The storyteller says it with
+  // take_action ready before the fight opens (object-actions.ts readyAction),
+  // a call it already knows: a field here took the room a 16K window needs
+  // for the shop tools (scripts/test-tool-profiles.mjs).
+  start_encounter: ["readied"],
   // A pop scare a person ticks and gives its sound. A model is shown neither:
   // the server makes its scare from a picture and a startling sting, so the
   // fields cost a local model's window nothing (src/lib/dm/scare-logic.ts).
@@ -828,7 +837,10 @@ const OMITTED_ON_PURPOSE = {
   // A pet's own check (issue 1219): a person at the console rolls it as
   // "Something else" with the pet's d20 and bonus, read off its block; the
   // model names the pet and the server reads the block for it.
-  request_roll: ["advantageSource", "seenIn", "petName"],
+  // Only the AI's repeated try at a task is held to the DC the task had
+  // (src/lib/dm/check-memory-logic.ts), so only it says what made the task
+  // harder; a person at the console sets the DC they rule.
+  request_roll: ["advantageSource", "seenIn", "petName", "harder"],
   // The light on what a check by sight looks at, where it is not the light
   // the roller stands in (src/lib/dm/place-light.ts rollerLight). Only the
   // model is held to naming the sense in the dark; a person at the console
@@ -849,6 +861,10 @@ const OMITTED_ON_PURPOSE = {
   // save (SRD 5.1, Cover). A person sees the board and rules that cover as
   // they set the DC; the model, which cannot point, names the square.
   apply_hazard: ["fromX", "fromY"],
+  // The players' word that they march on past 8 hours, asked of the AI GM
+  // alone (world-tools.ts unaskedForcedMarch): a person running the table has
+  // asked them already, and their leg marches as it is sent.
+  travel: ["forcedMarch"],
 };
 
 function formOmissions(entry) {
@@ -1267,6 +1283,16 @@ test("pc_attack's Made with, travel's Days and damage_object's Blows ask for the
   assert.match(read("src/lib/use-capabilities.ts"), /features\?: \{[^}]*actionParts\?: boolean/);
 });
 
+// An older host drops take_rest's until and rests from the hour it is.
+test("take_rest's Rest until asks for the host, and reads the words its placeholder shows", () => {
+  const field = adjudication("take_rest").fields.find((entry) => entry.name === "until");
+  assert.ok(field, "take_rest has no Rest until field");
+  assert.equal(fieldForHost(field, () => true)?.name, "until");
+  assert.equal(fieldForHost(field, () => false), null);
+  assert.match(read("src/lib/use-capabilities.ts"), /features\?: \{[^}]*restUntil\?: boolean/);
+  assert.ok(restUntilOf(field.placeholder, 6)?.daybreak, field.placeholder);
+});
+
 // Magic ammunition (G18): an older host strips pc_attack's ammo unread and
 // fires ordinary arrows, so the console asks for the host.
 test("pc_attack's Ammunition asks for the host", () => {
@@ -1348,6 +1374,7 @@ test("the rules audit's new console fields ask for the host", () => {
     ["cast_at_player", "petName", "petSaves"],
     ["heal", "petName", "petHealing"],
     ["use_spell_slot", "onNpc", "castOnNpc"],
+    ["use_resource", "onNpc", "featureOnNpc"],
     ["take_action", "petName", "familiarHelp"],
     ["apply_hazard", "enemyIds", "enemyHazards"],
     ["apply_hazard", "minutes", "frigidWater"],

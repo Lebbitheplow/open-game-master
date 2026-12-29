@@ -9,6 +9,9 @@
 // (enemy-actions.ts, which pays for the action), and the turn the engine
 // plays for a leader nobody played (rally-turn.ts).
 //
+// A leader the party had not found gives itself away by calling: each hero
+// who hears it may catch who called (step 5, leader.ts noticeRally).
+//
 // Imported by enemy-actions, so it must not import encounter-tools,
 // map-tools or rally-turn.
 
@@ -17,7 +20,9 @@ import type { DmTurn } from "@/lib/db/dm-turns";
 import { markEnemyRallied, setEnemyBroken, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { rollEnemySave } from "@/lib/dm/forced-save";
 import { isDefeated } from "@/lib/dm/knockout";
+import { noticeRally } from "@/lib/dm/leader";
 import { moraleSide } from "@/lib/dm/morale";
+import { sideLeadWays } from "@/lib/dm/lead-ways";
 import { RALLY_DC, rallyHelp, rallyPlan, rallyRefusal, rallyReport, type RallyCreature, type RallyPlan, type RallyRoll } from "@/lib/dm/rally-logic";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { silenceAround } from "@/lib/dm/zone-rules";
@@ -48,6 +53,7 @@ function rallySide(campaign: Campaign, rows: readonly EncounterEnemy[], rallier:
     id: enemy.id,
     name: enemy.displayName,
     cr: enemy.cr,
+    leads: enemy.leads === true,
     standing: !isDefeated(enemy),
     broken: enemy.broken === true,
     rallied: enemy.rallied === true,
@@ -60,7 +66,8 @@ function rallySide(campaign: Campaign, rows: readonly EncounterEnemy[], rallier:
 // The AI's calls are held to the leader; a person running the table is not
 // (src/lib/dm/ai-boundary.ts).
 export function rallyOpen(campaign: Campaign, turn: Pick<DmTurn, "actor">, encounter: Pick<Encounter, "id" | "sides">, rallier: EncounterEnemy): RallyPlan {
-  return rallyPlan(rallySide(campaign, moraleSide(encounter), rallier), rallier.id, turn.actor === "ai");
+  const rows = moraleSide(encounter);
+  return rallyPlan(rallySide(campaign, rows, rallier), rallier.id, turn.actor === "ai", sideLeadWays(encounter, rows).falls);
 }
 
 export type Rallied = { leader: string; help: number; rolled: RallyRoll[]; report: string };
@@ -68,9 +75,9 @@ export type Rallied = { leader: string; help: number; rolled: RallyRoll[]; repor
 // The rally itself. `spend` pays for the action, called once the rally is
 // known to reach someone and before a die is thrown: a refusal spends
 // nothing.
-export function rallyBy(campaign: Campaign, turn: DmTurn, encounter: Pick<Encounter, "id" | "sides">, rallier: EncounterEnemy, spend: () => void): Rallied | ToolError {
+export function rallyBy(campaign: Campaign, turn: DmTurn, encounter: Encounter, rallier: EncounterEnemy, spend: () => void): Rallied | ToolError {
   const rows = moraleSide(encounter);
-  const plan = rallyPlan(rallySide(campaign, rows, rallier), rallier.id, turn.actor === "ai");
+  const plan = rallyPlan(rallySide(campaign, rows, rallier), rallier.id, turn.actor === "ai", sideLeadWays(encounter, rows).falls);
   const named = (id: string | null) => rows.find((row) => row.id === id)?.displayName ?? null;
   if (!plan.ok) {
     return rallyRefusal(rallier.displayName, plan.why, named(plan.leader));
@@ -92,5 +99,9 @@ export function rallyBy(campaign: Campaign, turn: DmTurn, encounter: Pick<Encoun
     return [{ name: enemy.displayName, total: save.total, back: save.success }];
   });
   const unheard = plan.unheard.flatMap((id) => named(id) ?? []);
-  return { leader: rallier.displayName, help, rolled, report: rallyReport(rallier.displayName, help, rolled, unheard) };
+  // Said in the same result, the one time it happens: who caught the caller,
+  // or that nobody did and the leader stays unnamed.
+  const noticed = noticeRally(campaign, encounter, rallier);
+  const report = rallyReport(rallier.displayName, help, rolled, unheard);
+  return { leader: rallier.displayName, help, rolled, report: noticed ? `${report} ${noticed.note}` : report };
 }

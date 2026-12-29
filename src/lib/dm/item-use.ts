@@ -28,6 +28,10 @@ import { carriedItemsMatching } from "@/lib/dm/item-logic";
 import { resolveRollExpression, type RollArgs } from "@/lib/dm/rolls";
 import { itemSpellCast, itemSpellsOfRow, type ItemSpellCast } from "@/lib/srd/item-spells";
 import { itemBarrier } from "@/lib/srd/item-barrier";
+import { commandWordProblem } from "@/lib/dm/command-word";
+import { kindleUse } from "@/lib/dm/kindle-item";
+import { silenceAround } from "@/lib/dm/zone-rules";
+import { userSpellNumbers } from "@/lib/srd/item-user-numbers";
 // The credits live in the database on the server (src/lib/db/item-cast-credits.ts).
 import "@/lib/db/item-cast-credits";
 import { dropItemCast, recordItemCast, spellDrawnMark, takeItemCast, type ItemCast } from "@/lib/srd/item-cast-credit";
@@ -217,7 +221,7 @@ export function chargedItemUse(
   // well is a guess: "healing" with a Staff of Healing and a potion in the
   // pack. Nothing is spent on a guess.
   const matching = carriedItemsMatching(sheet.equipment, itemName);
-  const magicMatches = matching.filter((item) => chargeRuleOf(item) || itemSpellsOfRow(item).length || itemPowersOf(item));
+  const magicMatches = matching.filter((item) => chargeRuleOf(item) || itemSpellsOfRow(item).length || itemPowersOf(item) || gearDefOfRow(item)?.weapon?.kindles);
   if (magicMatches.length && matching.length > 1) {
     return {
       error: `"${itemName}" could mean ${matching.map((item) => item.name).join(" or ")}; name the item exactly. Nothing was spent.`,
@@ -229,6 +233,12 @@ export function chargedItemUse(
     return null;
   }
   const rule = chargeRuleOf(carried);
+  // A Flame Tongue is lit and put out (kindle-item.ts). A workshop blade that
+  // burns and also has charges, spells or a power is lit when none is named.
+  const more = Boolean(rule || itemSpellsOfRow(carried).length || itemPowersOf(carried));
+  if (gearDefOfRow(carried)?.weapon?.kindles && !(more && (spell?.trim() || charges !== undefined))) {
+    return kindleUse(campaign, turnId, sheet, carried, dryRun);
+  }
   // An item with no charges casts at will: the spell named, or the one spell
   // it has (an Elemental Gem's conjure elemental, a Hat of Disguise's
   // disguise self). One that casts several is asked which.
@@ -270,7 +280,7 @@ export function chargedItemUse(
       refused: "rules",
     };
   }
-  const barrier = itemBarrier(sheet, carried);
+  const barrier = itemBarrier(sheet, carried) ?? commandWordProblem(sheet, carried, silenceAround(campaign.id, sheet.id));
   if (barrier) {
     return { error: barrier, refused: "rules" };
   }
@@ -435,6 +445,8 @@ export function chargedItemUse(
   // nothing, and the item's text says what happens instead.
   const check = cast?.check && !("failed" in math && math.failed) ? rollCastCheck(campaign, sheet, cast.check, checkSaid("item_check", { from: itemUsed(carried), named: true })) : null;
   const casts = cast && !("failed" in math && math.failed) && (!check || check.success) ? cast : null;
+  // An item with no save DC or attack bonus of its own uses its wielder's.
+  const own = casts && !casts.dc && !casts.attackBonus ? userSpellNumbers(sheet) : null;
   if (casts) {
     // What comes back if the cast never happens. A last charge's die that took the
     // item has fallen for the table to see, and is not taken back.
@@ -444,6 +456,7 @@ export function chargedItemUse(
       spell: casts.spell,
       level: casts.level,
       item: carried.name,
+      ...own,
       ...(casts.dc ? { saveDc: casts.dc } : {}),
       ...(casts.attackBonus ? { attackBonus: casts.attackBonus } : {}),
       ...(fellToDie || !(given > 0 || destroyed) ? {} : { paid: { row: carried, ...(destroyed ? {} : { charges: given }) } }),
@@ -454,7 +467,9 @@ export function chargedItemUse(
     }
   }
   const most = rule ? chargeMax(rule) : 0;
-  const numbers = (entry: ItemSpellCast) => [entry.dc ? `save DC ${entry.dc}` : "", entry.attackBonus ? `spell attack +${entry.attackBonus}` : ""].filter(Boolean).join(", ");
+  const saveDc = casts ? (casts.dc ?? own?.saveDc) : undefined;
+  const attackBonus = casts ? (casts.attackBonus ?? own?.attackBonus) : undefined;
+  const numbers = () => [saveDc ? `save DC ${saveDc}` : "", attackBonus ? `spell attack +${attackBonus}` : ""].filter(Boolean).join(", ");
   return {
     ok: true,
     used: carried.name,
@@ -470,7 +485,7 @@ export function chargedItemUse(
     ...(rule?.daily ? { power: rule.daily } : {}),
     ...(refuel ? { recovered: `one spent level ${refuel} spell slot` } : {}),
     ...(casts
-      ? { spellCast: casts.spell, spellLevel: casts.level, ...(casts.dc ? { saveDc: casts.dc } : {}), ...(casts.attackBonus ? { attackBonus: casts.attackBonus } : {}) }
+      ? { spellCast: casts.spell, spellLevel: casts.level, ...(saveDc ? { saveDc } : {}), ...(attackBonus ? { attackBonus } : {}) }
       : cast
         ? { spellCast: false }
         : {}),
@@ -493,7 +508,7 @@ export function chargedItemUse(
         ? `${ABILITY_WORD[cast.check.ability]} check ${check.total} against DC ${cast.check.dc}: ${check.success ? "a success" : `a failure, and ${cast.spell} is not cast. Narrate what the item's text says a failure does`}.`
         : "",
       casts
-        ? `${sheet.name} casts ${casts.spell} at level ${casts.level} from ${carried.name}${numbers(casts) ? ` (${numbers(casts)})` : ""}. Resolve it now with the spell's own tool (aoe_damage, cast_at_enemy, heal, cast_buff) naming the spell: that cast spends no slot and uses the item's numbers.`
+        ? `${sheet.name} casts ${casts.spell} at level ${casts.level} from ${carried.name}${numbers() ? ` (${numbers()})` : ""}. Resolve it now with the spell's own tool (aoe_damage, cast_at_enemy, heal, cast_buff) naming the spell: that cast spends no slot and uses the item's numbers.`
         : cast
           ? ""
           : studied ?? "No spell slot is spent. Resolve what the item does with the tool for it (aoe_damage, apply_damage, set_condition, heal) and narrate it.",

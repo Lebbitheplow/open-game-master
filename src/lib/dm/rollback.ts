@@ -1,3 +1,4 @@
+import { forgetKeptState } from "@/lib/dm/kept-state";
 import { sweepAwayFromRestored } from "@/lib/db/departures";
 import { getDatabase, nowIso } from "@/lib/db/core";
 import { forgetCampaignItemCasts } from "@/lib/db/item-cast-credits";
@@ -13,6 +14,7 @@ import {
 } from "@/lib/db/snapshots";
 import { rollbackWarnings, type RollbackScope } from "@/lib/dm/rollback-logic";
 import { resetChapterMemory } from "@/lib/dm/chapter-close";
+import { startChapterUpkeep } from "@/lib/dm/chapter-upkeep";
 import { floorWithoutDeparted } from "@/lib/dm/departed-floor";
 import { requestDmTurn } from "@/lib/dm/loop";
 import { lineAwaitsGm } from "@/lib/dm/ooc-question";
@@ -260,9 +262,16 @@ function rollbackNow(
     db.prepare(
       `UPDATE chapters
        SET status = 'open', seq_end = NULL, title = '', summary = '',
-           highlights_json = '[]', embedding = NULL, updated_at = ?
+           highlights_json = '[]', embedding = NULL, upkeep = '', updated_at = ?
        WHERE campaign_id = ? AND chapter_index = ?`,
     ).run(nowIso(), campaignId, targetChapterIndex);
+    // The chapter before it keeps its record, but the rewind point this
+    // restores may have been taken before that chapter's facts and its arc
+    // refresh landed (chapter-upkeep.ts, 'kept'): they are owed again.
+    db.prepare(`UPDATE chapters SET upkeep = 'summary' WHERE campaign_id = ? AND chapter_index = ? AND upkeep = 'kept'`).run(
+      campaignId,
+      targetChapterIndex - 1,
+    );
     restoreSnapshot(campaignId, snapshot.payload);
     // A player who has left the table since stays gone (issue 997).
     sweepAwayFromRestored(campaignId);
@@ -279,6 +288,9 @@ function rollbackNow(
 
   deleteBoundarySnapshotsAfter(campaignId, targetChapterIndex);
   resetChapterMemory(campaignId);
+  // The next prompt tells the state as it stands again, not as what changed
+  // since the turns this undid (kept-state.ts).
+  forgetKeptState(campaignId);
   tableWaitRewound(campaignId);
   setDmStatus(campaignId, "idle");
 
@@ -297,5 +309,8 @@ function rollbackNow(
     chapterIndex: targetChapterIndex,
     boundarySeq: boundary,
   });
+  // What the chapter before this one owes again (see above) is written
+  // behind play, as at any close.
+  startChapterUpkeep(campaignId);
   return { ok: true, corrections };
 }

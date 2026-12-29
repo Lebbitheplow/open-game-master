@@ -39,6 +39,10 @@ export type CampaignSeats = {
   // Absent for every campaign that is not a shared workshop.
   coAuthorUserIds?: readonly string[];
   dmMode: DmMode;
+  // The lead of an AI-run table plays their own campaign unspoiled (issue
+  // 1688, gameSettings.playUnspoiled): they keep steering and stop reading
+  // the GM's side. Absent or false everywhere else.
+  unspoiled?: boolean;
 };
 
 // The seats alone, for the rules that only need to know who is running the
@@ -51,17 +55,22 @@ export type DmSeats = Pick<CampaignSeats, "dmMode" | "humanDmUserId" | "assistan
 
 export type ViewerCaps = {
   role: ViewerRole;
-  // The story's secret spine: dmOutline, storyArc, the context trace, and
-  // DM-only facts. In an AI campaign the party lead holds this, because the
-  // lead is who steers the AI. In a human-DM campaign the lead is just a
-  // player and only the DM holds it.
+  // Sees the GM's side: dmOutline, storyArc, the context trace, DM-only
+  // facts, the untold news, the cast not met, the world's hidden truths, the
+  // prep, and a roll made for the GM. In an AI campaign the party lead holds
+  // this, because the lead is who steers the AI, unless they play unspoiled
+  // (below). In a human-DM campaign the lead is just a player and only the
+  // DM holds it. This is the ONE answer every projection of a secret reads;
+  // steersStory says who may act, never who may read.
   secretStory: boolean;
   // Real enemy hit points, AC and stat blocks, rather than health words.
   enemyNumbers: boolean;
   // The battle map without fog of war.
   fullMap: boolean;
-  // Story authority: floor control, lead directions, arc edits, force-ending
-  // an encounter. Follows secretStory for the same reason.
+  // Story authority: floor control, lead directions, corrections,
+  // force-ending an encounter. Whoever holds secretStory holds this; a lead
+  // who plays unspoiled holds this alone, so the table still has someone to
+  // unstick it.
   steersStory: boolean;
   // The tier above secretStory: what the storyteller keeps even from the
   // lead who steers an AI table (an NPC's act and its motive, who is open to
@@ -123,7 +132,7 @@ const PLAYER_CAPS = {
   countsInParty: true,
 } as const;
 
-export function capsForRole(role: ViewerRole, mode: DmMode): ViewerCaps {
+export function capsForRole(role: ViewerRole, mode: DmMode, unspoiled = false): ViewerCaps {
   if (role === "ai") {
     return {
       role,
@@ -158,8 +167,13 @@ export function capsForRole(role: ViewerRole, mode: DmMode): ViewerCaps {
     // lead is a player again: the secrets are the DM's, and "Direct" (a note
     // aimed at the AI) has nothing to aim at. Either way the lead plays a
     // character, so the storyteller's own secrets are never theirs.
+    //
+    // Playing unspoiled (issue 1688) splits the two: the lead keeps every
+    // control that keeps the table running and reads the table as any other
+    // player does. It is this one line, and every secret's projection asks
+    // secretStory, so no screen or route decides it again.
     const steers = mode === "ai";
-    return { ...PLAYER_CAPS, role, secretStory: steers, steersStory: steers };
+    return { ...PLAYER_CAPS, role, secretStory: steers && !unspoiled, steersStory: steers };
   }
   return { ...PLAYER_CAPS, role };
 }
@@ -202,7 +216,7 @@ export function withoutStorytellerSecrets<T extends { secret?: StorytellerSecret
 }
 
 export function viewerCaps(seats: CampaignSeats, userId: string): ViewerCaps {
-  return capsForRole(viewerRoleFor(seats, userId), seats.dmMode);
+  return capsForRole(viewerRoleFor(seats, userId), seats.dmMode, seats.unspoiled === true);
 }
 
 // The role the server uses when it builds the AI DM's prompt.
@@ -275,7 +289,7 @@ export type RollAccess = "full" | "redacted" | "hidden";
 
 export function rollAccessFor(
   roll: RollView,
-  caps: Pick<ViewerCaps, "adjudicates" | "steersStory"> & Partial<Pick<ViewerCaps, "storytellerSecrets">>,
+  caps: Pick<ViewerCaps, "adjudicates" | "secretStory"> & Partial<Pick<ViewerCaps, "storytellerSecrets">>,
   // The sheets this viewer owns; a "self" roll is theirs to see.
   ownedCharacterIds: string[] = [],
 ): RollAccess {
@@ -289,8 +303,10 @@ export function rollAccessFor(
   if (roll.visibility === "secret") {
     return caps.storytellerSecrets === true || (roll.characterId !== null && ownedCharacterIds.includes(roll.characterId)) ? "full" : "hidden";
   }
-  // Whoever is adjudicating rolled it, or asked for it: they see everything.
-  if (caps.adjudicates || caps.steersStory) {
+  // Whoever is adjudicating rolled it, or reads the GM's side: they see
+  // everything. A lead who plays unspoiled is neither, so an enemy's
+  // initiative or save reaches them as it reaches any player (issue 1688).
+  if (caps.adjudicates || caps.secretStory) {
     return "full";
   }
   if (roll.visibility === "blind") {

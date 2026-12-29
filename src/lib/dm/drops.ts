@@ -12,7 +12,11 @@ import { publishEncounter } from "@/lib/dm/enemy-damage";
 import { applyPcDamage } from "@/lib/dm/pc-damage";
 import { openFall } from "@/lib/dm/last-hit";
 import { sourceDamage } from "@/lib/dm/roll-card";
-import { sheetTarget, thrownSaid } from "@/lib/roll-parts";
+import { keptTarget, sheetTarget, thrownSaid } from "@/lib/roll-parts";
+import { isPetToken } from "@/lib/battlemap/pet-ref";
+import { layPetCondition } from "@/lib/dm/pet-condition-lay";
+import { petOfRef } from "@/lib/dm/pet-on-board";
+import { hurtPet } from "@/lib/dm/pet-tools";
 import { fallSource } from "@/lib/roll-sources";
 import { fallingDamageDice } from "@/lib/srd/hazards";
 
@@ -44,10 +48,10 @@ export function settleDrops(campaign: Campaign, turn?: DmTurn): string[] {
   const enemiesById = new Map(listEnemies(encounter.id).map((enemy) => [enemy.id, enemy]));
   const footprintOf = footprintLookup(enemiesById);
   const falling = listStandings(map.id).filter((token) => {
-    if ((token.kind !== "pc" && token.kind !== "enemy") || token.movement === "fly") {
+    if ((token.kind !== "pc" && token.kind !== "enemy" && !isPetToken(token)) || token.movement === "fly") {
       return false;
     }
-    const conditions = token.kind === "pc" ? (getSheetById(token.refId)?.conditions ?? []) : (enemiesById.get(token.refId)?.conditions ?? []);
+    const conditions = conditionsOn(token, enemiesById);
     if (heldAloft(conditions)) {
       return false;
     }
@@ -98,7 +102,7 @@ export function fallIntoPit(campaign: Campaign, refIds: readonly string[], turn?
     if (!refIds.includes(token.refId) || token.movement === "fly" || (token.kind === "enemy" && enemiesById.get(token.refId)?.status !== "alive")) {
       return false;
     }
-    const conditions = token.kind === "pc" ? (getSheetById(token.refId)?.conditions ?? []) : (enemiesById.get(token.refId)?.conditions ?? []);
+    const conditions = conditionsOn(token, enemiesById);
     return !heldAloft(conditions) && inPit(map.terrain, map.width, map.height, token, footprintOf(token));
   });
   if (!falling.length) {
@@ -129,6 +133,9 @@ export function pushedIntoPit(campaign: Campaign, refId: string, from: XY, turn?
   const footprint = footprintLookup(new Map(listEnemies(map.encounterId).map((enemy) => [enemy.id, enemy])))(token);
   return inPit(map.terrain, map.width, map.height, from, footprint) ? [] : fallIntoPit(campaign, [refId], turn);
 }
+
+const conditionsOn = (token: { kind: string; refId: string }, enemiesById: Map<string, { conditions: string[] }>): string[] =>
+  token.kind === "pc" ? (getSheetById(token.refId)?.conditions ?? []) : (enemiesById.get(token.refId)?.conditions ?? petOfRef(token.refId)?.pet.conditions ?? []);
 
 function fall(
   campaign: Campaign,
@@ -161,6 +168,19 @@ function fall(
     }
     const hurt = typeof outcome.fall === "string" ? ` (${outcome.fall})` : "";
     return `${enemy.displayName} falls ${feet} feet into the chasm at ${where}${hurt} and is out of the fight.`;
+  }
+  const own = petOfRef(token.refId);
+  if (own) {
+    // A pet out of the fight for good would be a bond ended by a ledge: it
+    // takes the fall, and makes its way back to its owner's side
+    // (pet-token.ts settlePetTokens).
+    const rolled = sourceDamage(campaign, turn, fallSource(), { characterId: own.owner.id, targets: [keptTarget("pet", own.pet)] }, thrownSaid("fall", fallingDamageDice(feet), { type: "bludgeoning", at: feet }));
+    const hurt = hurtPet(campaign, own.owner, own.pet, { parts: [{ amount: rolled.total, type: "bludgeoning" }], magical: false });
+    const left = petOfRef(token.refId)?.pet;
+    if (left && left.hp > 0) {
+      layPetCondition(campaign, own.owner, left, { condition: "prone", magical: false });
+    }
+    return `${own.pet.name} falls ${feet} feet into the ${into} at ${where}: ${Number(hurt.damage) || 0} bludgeoning${typeof hurt.vanished === "string" ? `. ${hurt.vanished}` : pitFeet ? ", prone at the bottom." : `, and makes its way back up to ${own.owner.name}.`}`;
   }
   const sheet = getSheetById(token.refId);
   if (!sheet) {

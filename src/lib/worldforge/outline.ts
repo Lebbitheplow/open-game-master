@@ -126,7 +126,7 @@ export function readOutlineReply(reply: Raw | null, doc: Pick<WorldDoc, "types">
     const basis = str(row.basis, 80);
     const reserved = reservedCreature(name, basis, summary);
     if (reserved) {
-      left.push(`“${name}” was left out: it reads as a ${reserved}, which is not a creature ODM makes. Ask for a creature from the SRD or an original one.`);
+      left.push(`“${name}” was left out: it reads as a ${reserved}, which is not a creature Open Game Master makes. Ask for a creature from the SRD or an original one.`);
       continue;
     }
     if (!fresh(name)) continue;

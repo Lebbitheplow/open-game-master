@@ -138,7 +138,7 @@ export function handleDispelMagic(
   let ward: string | null = null;
   if (encounter) {
     const near = { encounterId: encounter.id, casterId: caster.id, targetId: input.target.id, targetName: holder.name, facts: spellFactsFor(input.spell, authors) };
-    const reach = spellReachProblem({ ...near, casterName: caster.name });
+    const reach = spellReachProblem({ ...near, casterName: caster.name, dispels: true });
     if (reach) {
       return reach;
     }
@@ -184,6 +184,14 @@ export function handleDispelMagic(
       ended.push(...entry.conditions);
       endedKeys.add(entry.key);
       lines.push(`${entry.spell} (level ${level}) ends.`);
+      continue;
+    }
+    // Imprisonment: "A dispel magic spell can end the spell only if it is cast
+    // as a 9th-level spell." No check makes up for a lower slot.
+    const least = spellMechanicsFor({ spell: entry.spell, userIds: authors })?.mech.dispelLevel ?? 0;
+    if (slotLevel < least) {
+      kept.push(...entry.conditions);
+      lines.push(`${entry.spell} holds: only a Dispel Magic cast from a slot of level ${least} ends it.`);
       continue;
     }
     const dc = 10 + level;

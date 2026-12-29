@@ -129,7 +129,22 @@ export function fitItemName(text: string): string {
     return bare;
   }
   const first = bare.split(/,?\s+or\s+/i)[0].trim() || bare;
-  return fitName(first, ITEM_NAME_MAX);
+  // A thing the story names and then describes ("a sealed glass jar with a
+  // thin blue flame inside, labelled in a quartermaster's hand") is called by
+  // what stands before the pause (arc run 2026-12-28, #25).
+  const pause = first.length > ITEM_NAME_MAX ? /^(.{8,79}?)\s*(?:[,;:]|\s[\u2013\u2014-]\s)/u.exec(first)?.[1] : undefined;
+  return fitName(pause ?? first, ITEM_NAME_MAX);
+}
+
+// How much of what an item was called, past its name, is kept with it.
+export const ITEM_DETAIL_MAX = 300;
+
+// The name a thing goes by on the sheet, and the whole of what it was called
+// when that was longer than a name: kept beside it, never cut off.
+export function namedThing(text: string): { name: string; detail?: string } {
+  const whole = text.trim().replace(/\s+/g, " ");
+  const name = fitItemName(whole);
+  return name === whole ? { name } : { name, detail: whole.length > ITEM_DETAIL_MAX ? fitName(whole, ITEM_DETAIL_MAX) : whole };
 }
 
 const featPicksSchema = z.object({
@@ -283,6 +298,13 @@ export const equipmentItemSchema = z.object({
   // the moment it comes back to them (src/lib/dm/mutation-math.ts
   // handedOverRow). Absent on every other row.
   attunedBy: z.string().trim().max(80).optional(),
+  // A Flame Tongue lit by its command word (src/lib/dm/kindle-item.ts), until
+  // it is put out, dropped or sheathed. Absent on every other row.
+  ablaze: z.literal(true).optional(),
+  // On a worn cursed suit remove curse has freed (Demon Armor,
+  // src/lib/srd/cursed-items.ts): it may be taken off, and the mark goes with
+  // it. Absent on every other row.
+  curseLifted: z.literal(true).optional(),
   // A warlock's pact weapon (SRD 5.1, Pact of the Blade): "conjured:<the
   // warlock's sheet id>" for the weapon the pact made, which exists only
   // while the pact holds it there; "bonded" for a magic weapon the ritual
@@ -338,6 +360,9 @@ export const equipmentItemSchema = z.object({
     )
     .max(5)
     .optional(),
+  // The spells a wizard copied into this spare book out of their own
+  // (src/lib/dm/spare-book.ts). Absent on every other row.
+  copiedSpells: z.array(z.string().trim().min(1).max(80)).max(200).optional(),
   // A spell this item cast that is still running, with the numbers it was cast
   // with: its later effects use them, not the user's own
   // (src/lib/srd/item-cast-credit.ts runningItemSpell).
@@ -399,6 +424,9 @@ export const equipmentItemSchema = z.object({
   // price (a gem, an art object, loot the model invents): its sale and a
   // material component read it (src/lib/dm/trade-value.ts).
   worth: z.number().positive().max(100000).optional(),
+  // The whole of what it was called, for a thing whose name was longer than a
+  // name (namedThing): the label on the jar, the seal on the letter.
+  detail: z.string().trim().max(ITEM_DETAIL_MAX).optional(),
   // The spell a spell scroll holds, by the name the spell lists use; what
   // reading it casts (src/lib/dm/consumables.ts).
   spell: z.string().trim().min(1).max(80).optional(),
@@ -890,6 +918,10 @@ export const wildShapeSchema = z
     // shrugs off. Rows stored before these fields lack them and read as a
     // beast with none.
     type: z.string().trim().max(30).optional(),
+    // Its size, which is the space the token fills, and the names of its
+    // traits (src/lib/srd/block-traits.ts).
+    size: z.string().trim().max(12).optional(),
+    traitNames: z.array(z.string().trim().max(60)).max(12).optional(),
     cr: z.number().min(0).max(30).optional(),
     saves: z.array(z.enum(["str", "dex", "con", "int", "wis", "cha"])).max(6).optional(),
     // The skills its block lists with their printed bonuses, and its special
@@ -953,6 +985,9 @@ export const petSchema = z.object({
   // A familiar its owner dismissed into its pocket dimension (Find
   // Familiar): kept, out of reach, until called back (src/lib/dm/pet-pocket.ts).
   pocketed: z.boolean().optional(),
+  // It keeps a square of its own away from its owner (sent ahead, left on
+  // guard) instead of following at their heel (src/lib/dm/pet-walk.ts).
+  away: z.boolean().optional(),
 });
 export type SheetPet = z.infer<typeof petSchema>;
 

@@ -10,24 +10,18 @@
 // A UVTT wall is a LINE, drawn on the boundary between two tiles. An ODM
 // wall is a TILE. Converting the naive way (mark the tile each line passes
 // through) destroys any corridor exactly one tile wide: the walls on both
-// sides round into the corridor itself and it disappears.
-//
-// So this reads the geometry the way the format means it. Each segment
-// blocks the tile EDGES it lies along, and then the solid rock is found by
-// flooding inward from outside the map: every tile the flood can reach
-// without crossing a blocked edge is outside the building, and becomes wall.
-// Everything it cannot reach is enclosed space, and becomes floor. Corridors
-// survive at their true width, and rooms keep the size they were drawn.
-//
-// A map with no enclosing wall is refused rather than guessed at, because
-// the flood would reach every tile and hand back a solid block of rock.
+// sides round into the corridor itself and it disappears. uvtt-walls.ts reads
+// the lines as lines, finds the ground they close off, and only then decides
+// which tiles are wall; this file reads and bounds what the file says, and
+// words what the GM should know.
 //
 // Pure by design: no DB, no I/O, no image decoding. The caller hands the
 // picture to the existing upload route and gives this the geometry, so
 // scripts/test-map-uvtt.mjs can drive the whole conversion on fixtures with
 // no filesystem. The impure rim is src/lib/db/prepared-maps.ts.
 
-import { TERRAIN, tileIndex, type AmbientLight, type MapLight } from "@/lib/battlemap/types";
+import { layGround, newTrace, traceWall, type Portal } from "@/lib/battlemap/uvtt-walls";
+import { TERRAIN, type AmbientLight, type MapLight } from "@/lib/battlemap/types";
 import type { MapTheme } from "@/lib/battlemap/generate";
 
 // Bigger than any generated map (MAP_SIZE caps at 24x18), because an
@@ -38,10 +32,6 @@ export const UVTT_SIZE = { min: 4, max: 64 } as const;
 // Enough for a lantern-lit dungeon, few enough that the lighting pass stays
 // the cheap thing it is (src/lib/battlemap/los.ts).
 export const UVTT_MAX_LIGHTS = 24;
-
-// Above this share of the board reached from outside, the drawing had no
-// enclosing wall and the result would be a slab of rock.
-const OPEN_MAP_RATIO = 0.9;
 
 // What converting one file may cost. The file is somebody else's, and the
 // work used to follow its coordinates rather than the board: one wall a
@@ -54,6 +44,8 @@ const OPEN_MAP_RATIO = 0.9;
 export const UVTT_MAX_POINTS = 50_000;
 const UVTT_MAX_COORDINATE = 1_000_000;
 const UVTT_MAX_STEPS = 1_000_000;
+// As many openings as walls could be drawn around on the largest board.
+export const UVTT_MAX_PORTALS = 5_000;
 
 export type UvttPoint = { x: number; y: number };
 
@@ -68,7 +60,7 @@ export type UvttFile = {
   };
   line_of_sight?: UvttPoint[][];
   objects_line_of_sight?: UvttPoint[][];
-  portals?: Array<{ position?: UvttPoint; closed?: boolean }>;
+  portals?: Array<{ position?: UvttPoint; bounds?: UvttPoint[]; closed?: boolean }>;
   lights?: Array<{ position?: UvttPoint; range?: number }>;
   environment?: { baked_lighting?: boolean; ambient_light?: string };
   // The map art, base64. Deliberately typed but never read here: the caller
@@ -95,216 +87,19 @@ function isPoint(value: unknown): value is UvttPoint {
   return Boolean(point) && Number.isFinite(point?.x) && Number.isFinite(point?.y);
 }
 
-// Blocked tile edges. "v:x:y" is the vertical edge on grid line x beside row
-// y, so it separates tiles (x-1,y) and (x,y); "h:x:y" is the horizontal edge
-// on grid line y above column x, separating (x,y-1) and (x,y).
-type Edges = Set<string>;
-
-const vertical = (x: number, y: number) => `v:${x}:${y}`;
-const horizontal = (x: number, y: number) => `h:${x}:${y}`;
-
-// The stretch of the segment a-b that lies inside the box [minX, maxX] x
-// [minY, maxY], as the fractions of the way from a to b where it enters and
-// leaves (Liang-Barsky), or null when the segment misses the box.
-function spanInBox(
-  a: UvttPoint,
-  b: UvttPoint,
-  minX: number,
-  minY: number,
-  maxX: number,
-  maxY: number,
-): [number, number] | null {
-  const dx = b.x - a.x;
-  const dy = b.y - a.y;
-  let enter = 0;
-  let leave = 1;
-  for (const [p, q] of [
-    [-dx, a.x - minX],
-    [dx, maxX - a.x],
-    [-dy, a.y - minY],
-    [dy, maxY - a.y],
-  ]) {
-    if (p === 0) {
-      if (q < 0) {
-        return null;
-      }
-      continue;
-    }
-    const t = q / p;
-    if (p < 0) {
-      if (t > leave) {
-        return null;
-      }
-      enter = Math.max(enter, t);
-    } else {
-      if (t < enter) {
-        return null;
-      }
-      leave = Math.min(leave, t);
-    }
-  }
-  return [enter, leave];
-}
-
-// Blocks the tile edges the segment lies along and returns the loop turns it
-// took, which stay within the board's size however far the segment runs.
-function blockSegment(edges: Edges, a: UvttPoint, b: UvttPoint, width: number, height: number): number {
-  const dx = b.x - a.x;
-  const dy = b.y - a.y;
-  const flat = 1e-6;
-
-  const addVertical = (x: number, y: number) => {
-    if (x >= 0 && x <= width && y >= 0 && y < height) {
-      edges.add(vertical(x, y));
-    }
-  };
-  const addHorizontal = (x: number, y: number) => {
-    if (x >= 0 && x < width && y >= 0 && y <= height) {
-      edges.add(horizontal(x, y));
-    }
-  };
-
-  // The common case by far: walls drawn along the grid, which the format
-  // stores exactly, so these need no sampling and lose nothing. Only the
-  // stretch that can land on the board is walked; the edges past it were
-  // always thrown away.
-  if (Math.abs(dx) < flat) {
-    const x = Math.round(a.x);
-    const from = Math.max(0, Math.floor(Math.min(a.y, b.y)));
-    const to = Math.min(height, Math.ceil(Math.max(a.y, b.y)));
-    for (let y = from; y < to; y += 1) {
-      addVertical(x, y);
-    }
-    return Math.max(0, to - from);
-  }
-  if (Math.abs(dy) < flat) {
-    const y = Math.round(a.y);
-    const from = Math.max(0, Math.floor(Math.min(a.x, b.x)));
-    const to = Math.min(width, Math.ceil(Math.max(a.x, b.x)));
-    for (let x = from; x < to; x += 1) {
-      addHorizontal(x, y);
-    }
-    return Math.max(0, to - from);
-  }
-
-  // A diagonal wall has no exact tile-edge equivalent, so it is walked and
-  // every grid line it crosses is blocked. The result is a staircase, which
-  // is the only thing a square grid can say about a diagonal.
-  //
-  // Only the samples over the board and a tile of margin are taken: a
-  // sample beyond that can only block an edge off the board, which the
-  // checks above throw away. They are the very samples the whole walk would
-  // take, so the staircase comes out the same however far the wall runs.
-  const steps = Math.max(2, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) * 16));
-  const span = spanInBox(a, b, -1, -1, width + 1, height + 1);
-  if (!span) {
-    return 0;
-  }
-  const sample = (step: number) => {
-    const t = step / steps;
-    return { x: Math.floor(a.x + dx * t), y: Math.floor(a.y + dy * t) };
-  };
-  // A step either side of the span, so rounding never drops its ends.
-  const first = Math.max(1, Math.floor(span[0] * steps) - 1);
-  const last = Math.min(steps, Math.ceil(span[1] * steps) + 1);
-  let previous = sample(first - 1);
-  for (let step = first; step <= last; step += 1) {
-    const cell = sample(step);
-    if (cell.x !== previous.x) {
-      addVertical(Math.max(cell.x, previous.x), previous.y);
-    }
-    if (cell.y !== previous.y) {
-      addHorizontal(cell.x, Math.max(cell.y, previous.y));
-    }
-    previous = cell;
-  }
-  return last - first + 1;
-}
-
-// Every tile reachable from outside the map without crossing a wall. These
-// are the ones that are not inside anything, which is the definition of
-// solid rock in a terrain string.
-function floodExterior(edges: Edges, width: number, height: number): Set<number> {
-  const outside = new Set<number>();
-  const queue: Array<{ x: number; y: number }> = [];
-  const enter = (x: number, y: number) => {
-    const index = tileIndex(width, x, y);
-    if (!outside.has(index)) {
-      outside.add(index);
-      queue.push({ x, y });
-    }
-  };
-
-  // Step in from each edge of the board wherever the boundary is not walled.
-  for (let y = 0; y < height; y += 1) {
-    if (!edges.has(vertical(0, y))) {
-      enter(0, y);
-    }
-    if (!edges.has(vertical(width, y))) {
-      enter(width - 1, y);
-    }
-  }
-  for (let x = 0; x < width; x += 1) {
-    if (!edges.has(horizontal(x, 0))) {
-      enter(x, 0);
-    }
-    if (!edges.has(horizontal(x, height))) {
-      enter(x, height - 1);
-    }
-  }
-
-  while (queue.length) {
-    const { x, y } = queue.shift() as { x: number; y: number };
-    if (x > 0 && !edges.has(vertical(x, y))) {
-      enter(x - 1, y);
-    }
-    if (x < width - 1 && !edges.has(vertical(x + 1, y))) {
-      enter(x + 1, y);
-    }
-    if (y > 0 && !edges.has(horizontal(x, y))) {
-      enter(x, y - 1);
-    }
-    if (y < height - 1 && !edges.has(horizontal(x, y + 1))) {
-      enter(x, y + 1);
-    }
-  }
-  return outside;
-}
-
-// A door only means something if it joins two open tiles. One punched into
-// the middle of a slab of rock is decoration, and the import says how many
-// it had to leave out rather than drawing them anyway.
-function placeDoors(
-  tiles: string[],
-  width: number,
-  height: number,
-  portals: UvttFile["portals"],
-): number {
-  let placed = 0;
-  for (const portal of portals ?? []) {
-    if (!isPoint(portal.position)) {
-      continue;
-    }
-    const x = Math.min(width - 1, Math.max(0, Math.floor(portal.position.x)));
-    const y = Math.min(height - 1, Math.max(0, Math.floor(portal.position.y)));
-    const index = tileIndex(width, x, y);
-    if (tiles[index] !== TERRAIN.wall) {
-      continue;
-    }
-    const open = (ox: number, oy: number) =>
-      ox >= 0 &&
-      oy >= 0 &&
-      ox < width &&
-      oy < height &&
-      tiles[tileIndex(width, ox, oy)] !== TERRAIN.wall;
-    const throughX = open(x - 1, y) && open(x + 1, y);
-    const throughY = open(x, y - 1) && open(x, y + 1);
-    if (throughX || throughY) {
-      tiles[index] = TERRAIN.door;
-      placed += 1;
-    }
-  }
-  return placed;
+// The openings the file lists beside its walls, moved onto the board. A
+// portal that is not `closed` lets light through and is a window: Dungeondraft
+// writes one for "block light" unticked, and Foundry's importer reads it so.
+// A file that says neither means a door.
+function readPortals(file: UvttFile, origin: UvttPoint): Portal[] {
+  const shift = (point: UvttPoint) => ({ x: point.x - origin.x, y: point.y - origin.y });
+  const near = (point: UvttPoint) => Math.abs(point.x) <= UVTT_MAX_COORDINATE && Math.abs(point.y) <= UVTT_MAX_COORDINATE;
+  return (Array.isArray(file.portals) ? file.portals : []).flatMap((portal) => {
+    const [a, b] = Array.isArray(portal?.bounds) ? portal.bounds : [];
+    const ends: Portal["ends"] = isPoint(a) && isPoint(b) && near(a) && near(b) ? [shift(a), shift(b)] : null;
+    const position = isPoint(portal?.position) && near(portal.position) ? shift(portal.position) : null;
+    return ends || position ? [{ ends, position, door: portal.closed !== false }] : [];
+  });
 }
 
 function readLights(file: UvttFile, width: number, height: number, origin: UvttPoint): MapLight[] {
@@ -353,7 +148,7 @@ export function parseUvtt(file: unknown): UvttOutcome {
     ? (source.resolution?.map_origin as UvttPoint)
     : { x: 0, y: 0 };
 
-  const edges: Edges = new Set();
+  const trace = newTrace(width, height);
   const walls = [...(source.line_of_sight ?? []), ...(source.objects_line_of_sight ?? [])].filter(
     (line): line is UvttPoint[] => Array.isArray(line),
   );
@@ -364,7 +159,6 @@ export function parseUvtt(file: unknown): UvttOutcome {
     };
   }
   let segments = 0;
-  let work = 0;
   for (const line of walls) {
     const points = line.filter(isPoint).map((point) => ({ x: point.x - origin.x, y: point.y - origin.y }));
     if (points.some((point) => Math.abs(point.x) > UVTT_MAX_COORDINATE || Math.abs(point.y) > UVTT_MAX_COORDINATE)) {
@@ -373,9 +167,9 @@ export function parseUvtt(file: unknown): UvttOutcome {
       };
     }
     for (let i = 0; i + 1 < points.length; i += 1) {
-      work += blockSegment(edges, points[i], points[i + 1], width, height);
+      traceWall(trace, points[i], points[i + 1]);
       segments += 1;
-      if (work > UVTT_MAX_STEPS) {
+      if (trace.work > UVTT_MAX_STEPS) {
         return { error: "That file has far more wall geometry than a map this size can hold." };
       }
     }
@@ -384,34 +178,12 @@ export function parseUvtt(file: unknown): UvttOutcome {
     return { error: "That map has no wall geometry, so there would be nothing to stop anyone." };
   }
 
-  const outside = floodExterior(edges, width, height);
-  const tileCount = width * height;
-  if (outside.size > tileCount * OPEN_MAP_RATIO) {
-    return {
-      error:
-        "The walls in that file do not enclose anything, so every tile reads as open air. Import the picture as a backdrop and paint the walls onto it.",
-    };
+  const portals = readPortals(source, origin);
+  if (portals.length > UVTT_MAX_PORTALS) {
+    return { error: "That file has far more wall geometry than a map this size can hold." };
   }
-
-  const tiles = new Array<string>(tileCount);
-  for (let index = 0; index < tileCount; index += 1) {
-    tiles[index] = outside.has(index) ? TERRAIN.wall : TERRAIN.floor;
-  }
-
-  // The border is the edge of the world, not scenery: the fog projection and
-  // the movement code both assume a token cannot walk off it, which is the
-  // same promise the generator makes (src/lib/battlemap/generate.ts).
-  for (let x = 0; x < width; x += 1) {
-    tiles[tileIndex(width, x, 0)] = TERRAIN.wall;
-    tiles[tileIndex(width, x, height - 1)] = TERRAIN.wall;
-  }
-  for (let y = 0; y < height; y += 1) {
-    tiles[tileIndex(width, 0, y)] = TERRAIN.wall;
-    tiles[tileIndex(width, width - 1, y)] = TERRAIN.wall;
-  }
-
-  const doorsWanted = (source.portals ?? []).length;
-  const doorsPlaced = placeDoors(tiles, width, height, source.portals);
+  const ground = layGround(trace, portals);
+  const { tiles } = ground;
   const lights = readLights(source, width, height, origin);
   const openTiles = tiles.filter((tile) => tile !== TERRAIN.wall).length;
   if (!openTiles) {
@@ -421,9 +193,32 @@ export function parseUvtt(file: unknown): UvttOutcome {
   const notes: string[] = [
     "The walls the rules use are the ones read out of the file, not the ones in the picture. Check them and paint any the import missed.",
   ];
-  if (doorsWanted > doorsPlaced) {
+  if (ground.open) {
+    notes.push("The ground outside the walls is open to walk on. If it should be solid rock, paint it as wall.");
+  }
+  if (ground.thickened) {
     notes.push(
-      `${doorsWanted - doorsPlaced} of ${doorsWanted} doors did not land between two open tiles and were left out. Paint them in where they belong.`,
+      `The file draws its walls between squares and a wall here fills one, so ${ground.thickened} square${ground.thickened === 1 ? "" : "s"} beside the lines became wall, door or window.`,
+    );
+  }
+  if (ground.wallsLost) {
+    notes.push(
+      `${ground.wallsLost} square${ground.wallsLost === 1 ? "" : "s"} of wall stood between two passages one square wide and ${ground.wallsLost === 1 ? "was" : "were"} left out, since filling either would close it.`,
+    );
+  }
+  if (ground.windows) {
+    notes.push(
+      `${ground.windows} window${ground.windows === 1 ? "" : "s"} came across as low wall: seen through, not walked through. If one is really a gate or an archway, paint a door there.`,
+    );
+  }
+  if (ground.windowsLost) {
+    notes.push(
+      `${ground.windowsLost} window${ground.windowsLost === 1 ? " looks" : "s look"} onto solid wall or the edge of the map and ${ground.windowsLost === 1 ? "was" : "were"} left as wall.`,
+    );
+  }
+  if (ground.doorsLost) {
+    notes.push(
+      `${ground.doorsLost} of ${ground.doorsLost + ground.doors} doors did not land between two open tiles and were left out. Paint them in where they belong.`,
     );
   }
   if (lights.length) {

@@ -2,6 +2,7 @@ import { campaignSeats, getFloor, setFloor, type Campaign, type Floor } from "@/
 import { listEnemies, saveEncounter, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { canEnemyAct, enemyActedThisRound } from "@/lib/dm/can-act";
 import { coverInEffect } from "@/lib/dm/delegation";
+import { keepsAside } from "@/lib/dm/legendary-logic";
 import { hasHumanDm } from "@/lib/dm/viewer";
 import { publishPersisted } from "@/lib/events";
 
@@ -57,7 +58,7 @@ export function holdForEnemies(campaign: Campaign | null, encounter: Encounter, 
   const enemies = new Map(listEnemies(encounter.id).map((enemy) => [enemy.id, enemy]));
   const due = [...new Set(enemyIds)].filter((id) => {
     const enemy = enemies.get(id);
-    return Boolean(enemy && canEnemyAct({ enemy, encounter, kind: "action" }).ok);
+    return Boolean(enemy && !keepsAside(encounter, id) && canEnemyAct({ enemy, encounter, kind: "action" }).ok);
   });
   noteLostTurns(encounter, enemyIds, enemies);
   // Added to, never replaced: the enemies an earlier pass left due are owed

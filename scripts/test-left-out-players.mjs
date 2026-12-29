@@ -15,7 +15,8 @@ import { suite } from "./lib/enforce-harness.mjs";
 import { call, fakeModel, reply } from "./lib/enforce-narrator.mjs";
 
 const { test, finish } = suite("test-left-out-players");
-const { leftOut, leftOutPrompt } = await import("../src/lib/dm/left-out-logic.ts");
+const { leftOut, leftOutPrompt, passedOverNote } = await import("../src/lib/dm/left-out-logic.ts");
+const { listActiveFacts } = await import("../src/lib/db/facts.ts");
 const { insertCampaignMessage, listRecentMessages } = await import("../src/lib/db/messages.ts");
 const { allocateSeq } = await import("../src/lib/db/campaigns.ts");
 const { startDmTurn } = await import("../src/lib/dm/turn.ts");
@@ -58,6 +59,28 @@ const say = (sheet, content) =>
   insertCampaignMessage({ campaignId: world.campaignId, seq: allocateSeq(world.campaignId), authorType: "player", userId: sheet.userId, characterId: sheet.id, content });
 const told = () => listRecentMessages(world.campaignId, 10).findLast((entry) => entry.authorType === "dm")?.content ?? "";
 
+// Arc run 2026-12-26, turn c5bf3f: the telling followed Pip down the stair on
+// his Stealth roll, and two other heroes' moves got no word and no roll.
+await test("A deed told at some length and passed over is owed its outcome; a hero a call was made for is answered by it; a deed in a few words is told with the scene.", () => {
+  const stair = "Pip does not make a sound on the stairs, but the Wardenless is not watching the stair-head. As his foot finds the black water at the bottom, the automaton turns its head toward the sound of the bell.";
+  const pip = { name: "Pip Tansy", content: "Pip creeps down the scriptorium stair to time the Wardenless's patrol. (Stealth)", spoken: false };
+  const tobin = { name: "Tobin Brackenhelm", content: 'Tobin hangs the hammer on his belt, lays his freed hand on Pip\'s curls and casts Guidance on him. "Go softly, little brother."', spoken: false };
+  const ilvane = { name: "Ilvane Merrow", content: "Ilvane sends Mage Hand along the far wall under the waterline to feel for the cut's edges and how wide it is.", spoken: false };
+  const grusha = { name: "Grusha Ashtusk", content: "Grusha waits at the stair-head.", spoken: false };
+  assert.deepEqual(leftOut(stair, [pip, tobin, ilvane, grusha], STOP), [tobin, ilvane]);
+  assert.deepEqual(leftOut(stair, [pip, tobin, ilvane, grusha], STOP, ["Tobin Brackenhelm"]), [ilvane], "the cast the turn made for Tobin is his answer");
+  // Put back from the draft the turn took away (draft-keep-logic.ts), Ilvane's find answers her.
+  assert.deepEqual(leftOut(`Ilvane's Mage Hand traces the far wall and finds the cut.\n${stair}`, [pip, tobin, ilvane, grusha], STOP, ["Tobin Brackenhelm"]), []);
+  const asked = leftOutPrompt([tobin, ilvane]);
+  assert.match(asked, /^\[System\] Your narration stands, and it passes over what Tobin Brackenhelm and Ilvane Merrow did or said this turn:/);
+  assert.match(asked, /what comes of it for each of them, naming each of them\./);
+  // Said aloud only: the words the live table of 2026-12-12 was tuned on.
+  assert.match(leftOutPrompt([BRAKK]), /passes over what Brakk said this turn:/);
+  const note = passedOverNote([tobin, ilvane], 300);
+  assert.ok(note.startsWith('Last turn\'s narration passed over Tobin Brackenhelm ("Tobin hangs the hammer') && note.includes("Ilvane Merrow") && note.length <= 300, note);
+  assert.equal(passedOverNote([], 300), null);
+});
+
 await test("Two players act, the telling answers one: it stands, the storyteller is asked once for what the other is owed, and the table reads both", async () => {
   const first = "Vex moves past the barrels of grain and notices a smear of soot on a wall panel.";
   const second = "In the lobby Mara tells Brakk the relic is her grandmother's silver bell.";
@@ -98,6 +121,17 @@ await test("Asked once only: an addition that still passes a player over stands"
   await startDmTurn(world.campaignId);
   assert.equal(model.served(), 2, "the model was sent back twice");
   assert.ok(told().includes("rattles"), told());
+  // Still passed over, and this turn can no longer be asked: the GM is told
+  // next turn whose post got no answer, and the note is gone the turn after.
+  const noted = () => listActiveFacts(world.campaignId).filter((fact) => fact.fact.startsWith("Last turn's narration passed over"));
+  assert.equal(noted().length, 1, "nobody is told that Brakk's question got no answer");
+  assert.ok(noted()[0].fact.includes("Brakk") && noted()[0].fact.includes("who else took a room"), noted()[0].fact);
+  model.script([reply({ text: "\"Only the tinker,\" Mara tells Brakk, \"and he left at dawn.\"" })]);
+  model.claims([]);
+  say(vex, "I leave the hatch be.");
+  await startDmTurn(world.campaignId);
+  assert.match(JSON.stringify(model.requests[0].messages), /Last turn's narration passed over Brakk/, "the next turn's prompt does not say whose post was passed over");
+  assert.equal(noted().length, 0, "the note outlived the turn it was written for");
 });
 
 await test("Left alone: a telling that names both, a deed the telling passes over, and table talk beside a move", async () => {

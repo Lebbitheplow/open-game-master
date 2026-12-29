@@ -5,6 +5,7 @@ import { noteFactionsHeard } from "@/lib/dm/factions-heard";
 import { realmTagFor } from "@/lib/realms/realm-here";
 import {
   classifyCandidate,
+  foundingFactKept,
   factVisibleTo,
   normalizeSubject,
   parseKnownBy,
@@ -131,6 +132,18 @@ export function retireFacts(campaignId: string, ids: string[]): number {
   const retire = getDatabase().prepare(
     `UPDATE world_facts SET status = 'superseded', updated_at = ?
      WHERE campaign_id = ? AND id = ? AND status = 'active' AND pinned = 0`,
+  );
+  const now = nowIso();
+  return getDatabase().transaction(() => ids.reduce((count, id) => count + retire.run(now, campaignId, id).changes, 0))();
+}
+
+// News no longer true to what the table has played (news-logic.ts newsStands),
+// or overtaken before anyone heard it: it is never told and leaves the record.
+// Only what the party has not heard.
+export function retireUntoldNews(campaignId: string, ids: readonly string[]): number {
+  const retire = getDatabase().prepare(
+    `UPDATE world_facts SET status = 'retired', updated_at = ?
+     WHERE campaign_id = ? AND id = ? AND news = 1 AND known_by = 'dm' AND pinned = 0`,
   );
   const now = nowIso();
   return getDatabase().transaction(() => ids.reduce((count, id) => count + retire.run(now, campaignId, id).changes, 0))();
@@ -324,11 +337,14 @@ export function recordExtractedFacts(
       // ("Kara lost the key" and "Kara means to return" are both true), and
       // the facts the call was shown, since it says itself which of those to
       // retire (src/lib/dm/fact-consolidation-logic.ts).
+      // And the subject's founding fact, who they are or where it lies,
+      // unless this one speaks of the same matter (fact-logic.ts).
+      const founding = foundingFactKept(candidate, existing);
       supersedeSubject(
         campaignId,
         candidate.category,
         normalizeSubject(candidate.subject),
-        [...(options.shownIds ?? []), ...inserted.map((fact) => fact.id)],
+        [...(options.shownIds ?? []), ...inserted.map((fact) => fact.id), ...(founding ? [founding] : [])],
       );
     }
     inserted.push(

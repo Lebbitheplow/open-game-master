@@ -24,6 +24,8 @@ import { textKey } from "@/lib/language/text-logic";
 import { castingOf, completedCastingOf } from "@/lib/dm/long-casting-logic";
 import type { CharacterSheet, EquipmentItem } from "@/lib/schemas/sheet";
 import { itemBarrier } from "@/lib/srd/item-barrier";
+import { commandWordProblem } from "@/lib/dm/command-word";
+import { userSpellNumbers } from "@/lib/srd/item-user-numbers";
 import { spellDrawnMark } from "@/lib/srd/item-cast-credit";
 import { chargeMax, chargeRuleOf, chargesLeft, chargesShort } from "@/lib/srd/item-charge-rules";
 import { linesNamed } from "@/lib/srd/item-row";
@@ -146,7 +148,7 @@ export function itemCastHeld({ entry, scroll }: Pick<ItemCastRow, "entry" | "scr
   return !scroll && !entry.bonusAction && !entry.asAction && castingCost(fact.castingTime) === null;
 }
 
-function gatesFor(sheet: CharacterSheet, turn: HandTurn, row: ItemCastRow, fact: SpellFact, cost: HandCost, done: boolean, factsOf: ScrollFactsOf, t: T): Gate[] {
+function gatesFor(sheet: CharacterSheet, turn: HandTurn, row: ItemCastRow, fact: SpellFact, cost: HandCost, done: boolean, factsOf: ScrollFactsOf, t: T, silence: string | null): Gate[] {
   const { item, entry, scroll } = row;
   const paid = done || new Set(turn.marks ?? []).has(spellDrawnMark(entry.spell));
   const held = castingOf(sheet);
@@ -167,7 +169,7 @@ function gatesFor(sheet: CharacterSheet, turn: HandTurn, row: ItemCastRow, fact:
   return [
     // The engine will not guess between them (item-use.ts).
     named.length > 1 ? reason(t("\"{item}\" could mean {names}; name the item exactly. Nothing was spent.", { item: item.name, names: named.map((line) => line.name).join(t(" or ")) })) : null,
-    reason(itemBarrier(sheet, item)),
+    reason(itemBarrier(sheet, item) ?? commandWordProblem(sheet, item, silence)),
     standing,
     casting,
     // A reaction spell answers its trigger through use_reaction, which no action
@@ -190,6 +192,7 @@ export function itemSpellCards(sheet: CharacterSheet, turn: HandTurn, riders: Co
     const long = itemCastHeld(row, fact);
     const done = long && Boolean(completedCastingOf(sheet, entry.spell));
     const count = chargeCount(item);
+    const own = scroll || entry.dc || entry.attackBonus ? null : userSpellNumbers(sheet);
     const card = spellCard(sheet, turn, riders, entry.spell, fact, options, {
       ring: item.name,
       // No modifier of its own: a healing spell heals with the one the DC
@@ -200,12 +203,12 @@ export function itemSpellCards(sheet: CharacterSheet, turn: HandTurn, riders: Co
         spell: entry.spell,
         level: entry.level,
         // "using your spell save DC" where the item names none of its own.
-        saveDc: entry.dc ?? spellSaveDcFor(sheet, entry.spell) ?? undefined,
-        attackBonus: entry.attackBonus ?? spellAttackFor(sheet, entry.spell) ?? undefined,
+        saveDc: entry.dc ?? own?.saveDc ?? spellSaveDcFor(sheet, entry.spell) ?? undefined,
+        attackBonus: entry.attackBonus ?? own?.attackBonus ?? spellAttackFor(sheet, entry.spell) ?? undefined,
       },
       holds: long && Boolean(turn.table) && !done,
       free: done,
-      gates: gatesFor(sheet, turn, row, fact, cost, done, factsOf, t),
+      gates: gatesFor(sheet, turn, row, fact, cost, done, factsOf, t, options.board?.silence?.by ?? null),
       item: {
         id: `spell:item:${textKey(item.name)}:${textKey(entry.spell)}`,
         name: scroll ? t("Scroll: {spell}", { spell: entry.spell }) : t("{item}: {spell}", { item: item.name, spell: entry.spell }),

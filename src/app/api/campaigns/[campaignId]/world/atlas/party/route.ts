@@ -1,4 +1,4 @@
-import { isErrorResponse, requireMember, requireStoryAuthority, steersStory } from "@/lib/campaign-api";
+import { isErrorResponse, requireMember, requireGmSide, seesGmSide } from "@/lib/campaign-api";
 import { hideFromParty, partyAtlasChanged, partyAtlasFor, showToParty } from "@/lib/db/party-atlas";
 import { getWorldDoc } from "@/lib/db/world-forge";
 import { publishEphemeral } from "@/lib/events";
@@ -20,7 +20,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ cam
   if (isErrorResponse(context)) {
     return context;
   }
-  return Response.json(partyAtlasFor(campaignId, context.user.id, steersStory(context)));
+  return Response.json(partyAtlasFor(campaignId, context.user.id, seesGmSide(context)));
 }
 
 function changed(campaignId: string) {
@@ -33,7 +33,7 @@ function changed(campaignId: string) {
 // hidden; with it, the map is on the party's Atlas.
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -64,7 +64,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
 // "Hide from the party": { mapId }. Nothing else changes.
 export async function DELETE(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }

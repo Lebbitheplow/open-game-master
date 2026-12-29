@@ -2,7 +2,7 @@ import { z } from "zod";
 import { wordedCard } from "@/lib/dm/roll-card";
 import { initiativeParts } from "@/lib/roll-parts";
 import { allocateSeq, campaignSeats, countPartySlots, type Campaign } from "@/lib/db/campaigns";
-import { createSheet, listSheets, markSheetAsCompanion, recordFormerSheetIds, setCompanionCommander } from "@/lib/db/sheets";
+import { createSheet, getSheetById, listSheets, markSheetAsCompanion, recordFormerSheetIds, setCompanionCommander } from "@/lib/db/sheets";
 import { defaultCommander } from "@/lib/dm/companion-command";
 import { createCompanionUser, deleteCompanionUser } from "@/lib/db/users";
 import {
@@ -69,6 +69,8 @@ import {
 import { badArguments, toolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { unknownSheetRef } from "@/lib/dm/rolls";
+import { goneSummon } from "@/lib/dm/summon-gone";
+import { removeSummon } from "@/lib/dm/summon-store";
 import { ALIGNMENT_CODES, VALUES_PARAMETER, valuesArgSchema } from "@/lib/dm/companion-values-logic";
 import { setCompanionValues } from "@/lib/db/companion-conscience";
 import { seedAgenda } from "@/lib/dm/companion-agenda";
@@ -719,11 +721,22 @@ export function handleDismissCompanion(
     sheets.find((candidate) => candidate.id === args.characterId) ??
     sheets.find((candidate) => textKey(candidate.name) === needle) ??
     null;
+  // The steed that just fell is what the call asked for already.
+  const gone = sheet && getSheetById(sheet.id) ? null : goneSummon(campaign.id, args.characterId);
+  if (gone) {
+    return { ok: true, dismissed: gone.name, note: `${gone.name} had already disappeared, so there was nothing left to dismiss. Narrate on.` };
+  }
   if (!sheet) {
     return unknownSheetRef("characterId", args.characterId, sheets);
   }
   if (!sheet.isCompanion) {
     return { error: `${sheet.name} is a player's character and cannot be dismissed.`, retry: true };
+  }
+  // A creature a spell called goes as its spell ends: its rider is set down,
+  // and it is nobody who left the party.
+  if (sheet.summon) {
+    removeSummon(campaign, sheet);
+    return { ok: true, dismissed: sheet.name, note: `${sheet.name} disappears; its sheet is gone. Narrate it.` };
   }
   removeCompanion(campaign, sheet, args.reason);
 

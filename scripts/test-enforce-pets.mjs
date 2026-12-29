@@ -48,8 +48,9 @@ await test("A story pet named for an SRD creature takes its stat block and fight
   const wolf = pet(world, hero);
   assert.deepEqual([wolf.form, wolf.hp, wolf.ac, wolf.speed], ["Wolf", 11, 13, 40]);
   assert.match(out.result.attacks, /Bite/);
-  // A 15 hits AC 13; the bite's 2d4 rolls 3 and 3, plus 2.
-  world.dice(15, 3, 3, 20);
+  // Its owner stands beside the target: Pack Tactics, two d20s. The 15 hits
+  // AC 13; the bite's 2d4 rolls 3 and 3, plus 2.
+  world.dice(15, 2, 3, 3);
   const bite = await world.invoke("pet_attack", { characterId: hero.id, targetEnemyId: dummy.id });
   world.clearDice();
   assert.equal(bite.ok, true, bite.error);
@@ -284,7 +285,8 @@ await test("A familiar makes its own check from its form: the owl's Perception i
   const bound = await world.invoke("summon_pet", { characterId: wizard.id, kind: "familiar", form: "owl" });
   assert.equal(bound.ok, true, bound.error);
   const before = listRecentRolls(world.campaignId, 50).length;
-  world.dice(10);
+  // Keen Hearing and Sight: advantage, two d20s.
+  world.dice(10, 4);
   const out = await world.invoke("request_roll", { characterId: wizard.id, petName: pet(world, wizard).name, kind: "skill_check", skill: "perception", dc: 13 });
   world.clearDice();
   assert.equal(out.ok, true, out.error);
@@ -302,7 +304,8 @@ await test("A Beast Master's wolf adds the ranger's proficiency bonus to the ski
   const ranger = world.addHero({ class: "ranger", subclass: "Beast Master", level: 3, maxHp: 28 });
   const bound = await world.invoke("summon_pet", { characterId: ranger.id, kind: "beast_companion", form: "wolf" });
   assert.equal(bound.ok, true, bound.error);
-  world.dice(10);
+  // Keen Hearing and Smell: advantage, two d20s.
+  world.dice(10, 4);
   const listed = await world.invoke("request_roll", { characterId: ranger.id, petName: "wolf", kind: "skill_check", skill: "perception" });
   world.dice(10);
   const unlisted = await world.invoke("request_roll", { characterId: ranger.id, petName: "wolf", kind: "skill_check", skill: "athletics" });

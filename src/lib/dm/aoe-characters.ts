@@ -5,7 +5,10 @@
 // pets beside each character make their own saves. Split from
 // aoe-damage.ts, which rolls the blast once and calls this with it.
 
+import { petRef, petRefParts } from "@/lib/battlemap/pet-ref";
+import { randomUUID } from "node:crypto";
 import { actionUsed, effectUsed, namedUsed, saveSaid } from "@/lib/roll-parts";
+import { cursedPart } from "@/lib/dm/creature-spell-hit";
 import { maskKeepsOut } from "@/lib/dm/genre-cc-a-drones";
 import { zoneRowFor } from "@/lib/battlemap/zones-spells";
 import { droneEvades } from "@/lib/dm/genre-cc-a-drones";
@@ -18,12 +21,16 @@ import type { AoeSpellPlan } from "@/lib/dm/aoe-spell";
 import { partsTaken, partsTotal, type DamagePart } from "@/lib/dm/aoe-parts";
 import type { EnemyUse } from "@/lib/dm/enemy-casting";
 import { rollCharacterSave } from "@/lib/dm/forced-save";
+import { asPartOfAHit } from "@/lib/dm/acting-party";
+import { openEffect } from "@/lib/dm/last-hit";
 import { recordDamage } from "@/lib/dm/last-save";
+import { harmSource, UNNAMED_HARM } from "@/lib/roll-sources";
 import { applyDmMutation } from "@/lib/dm/mutations";
 import { applyPcDamage } from "@/lib/dm/pc-damage";
 import { handleSetCondition } from "@/lib/dm/set-condition";
+import { HEIGHTENED_LINE } from "@/lib/dm/mt-srd-metamagic-logic";
 import { getFoe } from "@/lib/dm/sheet-foe";
-import { afterEnemySave } from "@/lib/dm/spell-riders";
+import { afterEnemySave, layOnEnemy, turnEndMark } from "@/lib/dm/spell-riders";
 import type { spellConditionMeta } from "@/lib/dm/spell-effects";
 import { defenseRiders } from "@/lib/srd/feature-effects";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -39,6 +46,10 @@ export function aoeOnCharacters(input: {
   campaign: Campaign;
   turn: DmTurn;
   pcTargets: CharacterSheet[];
+  // The pets the area holds on squares of their own (pet-ref.ts), and whether
+  // one beside its owner is held with them (aoe-damage.ts).
+  petRefs?: readonly string[];
+  petAtHeel?: (refId: string) => boolean;
   plan: AoeSpellPlan | null;
   enemyUse: EnemyUse | null;
   // What a failed save lays, recorded with the spell and caster.
@@ -56,6 +67,8 @@ export function aoeOnCharacters(input: {
   sheetsById: Map<string, CharacterSheet>;
   // The cover each character has against the area's origin, for a DEX save.
   coverOf?: (refId: string) => number;
+  // The one creature Heightened Spell gives disadvantage (aoe-damage.ts).
+  heightenedId?: string | null;
   // The condition the caller named for an effect with no spell and no
   // creature (a net, a gas), with its rounds: aoe-damage.ts lays it on the
   // characters who failed, and the pets beside them take it the same way.
@@ -63,6 +76,8 @@ export function aoeOnCharacters(input: {
 }): Array<Record<string, unknown>> {
   const { campaign, turn, pcTargets, plan, enemyUse, conditionMeta, ability, halfOnSave, blast, sheets, sheetsById } = input;
   const results: Array<Record<string, unknown>> = [];
+  // The one throw of the area's damage, shared by everybody it catches.
+  const throwId = randomUUID();
   for (const sheet of pcTargets) {
     // Sculpt Spells: the evoker's chosen allies succeed and take nothing.
     if (plan?.sculpted.includes(sheet.id)) {
@@ -106,7 +121,7 @@ export function aoeOnCharacters(input: {
         school: input.spell ? spellSchoolFor(input.spell, spellAuthorsFor(campaign)) : null,
       }),
       enemyUse?.enemy ?? null,
-      null,
+      input.heightenedId === sheet.id ? { advantage: "disadvantage", reason: HEIGHTENED_LINE } : null,
       false,
       { cover: input.coverOf?.(sheet.id) ?? 0, ...(input.spell ? { area: input.spell } : {}) },
     );
@@ -131,6 +146,12 @@ export function aoeOnCharacters(input: {
           bound.push(condition);
         }
       }
+      // The spell's save at the end of each of their turns (Weird), as on an
+      // enemy it catches (spell-riders.ts layAreaConditions).
+      const mark = bound.length ? turnEndMark(plan.mech?.condition, { spell: plan.spell, casterId: plan.caster.id, slotLevel: plan.slotLevel }, sheet.id) : null;
+      if (mark) {
+        layOnEnemy(sheet.id, [mark]);
+      }
     }
     // Evasion: on a Dexterity save for half, a made save takes nothing and a
     // failed one takes half. Only for DEX saves against effects that would
@@ -143,25 +164,33 @@ export function aoeOnCharacters(input: {
       halfOnSave &&
       (evasive || defenseRiders({ class: sheet.class, level: sheet.level, features: sheet.features }).evasion);
     const taken = partsTaken(blast, evasion ? (success ? "none" : "half") : success ? (halfOnSave ? "half" : "none") : evasive ? "half" : "full");
-    const damageTaken = partsTotal(taken);
+    // Bestow Curse's die on a spell of the creature that cursed them.
+    const cursed = input.spell && partsTotal(taken) > 0 ? cursedPart(campaign, turn, enemyUse, sheet) : null;
+    const damageTaken = partsTotal(taken) + (cursed?.amount ?? 0);
     const row: Record<string, unknown> = {
       target: sheet.name,
       ...(careful ? { careful: `${plan?.caster.name}'s Careful Spell: they succeed on the save.` } : save.autoFailed ? { autoFailed: save.notes.join("; ") } : { save: save.total }),
       success,
       damage: damageTaken,
+      ...(input.heightenedId === sheet.id ? { heightened: HEIGHTENED_LINE } : {}),
       ...(evasion ? { evasion: success ? "no damage" : "half damage" } : {}),
       ...(bound.length ? { conditionApplied: bound.join(", ") } : {}),
       ...(refused.length ? { conditionRefused: refused.join(" ") } : {}),
       ...(immune && enemyUse ? { immune: immuneLine(sheet.name, enemyUse) } : {}),
     };
     const hpBefore = getSheetById(sheet.id)?.currentHp ?? sheet.currentHp;
-    const landing = taken.filter((entry) => entry.amount > 0);
+    const parts: DamagePart[] = cursed ? [...taken, cursed] : taken;
+    const landing = parts.filter((entry) => entry.amount > 0);
     const reason = (input.reason ?? "area effect").slice(0, 200);
     // Two types are one wound, each meeting its own defences. Landed one type
     // at a time, the second was a hit at 0 hit points: a death-save failure no
     // blow earned, no massive damage where the whole would kill, and a second
     // concentration save for the one spell.
-    const blows: Array<Record<string, unknown>> =
+    // On record as one effect with the creature that rolled it, for the
+    // reactions to damage taken and to a creature's damage roll
+    // (last-hit.ts openEffect), so apply_damage keeps none of its own.
+    const effect = landing.length ? openEffect(campaign.id, sheet.id) : null;
+    const blows: Array<Record<string, unknown>> = asPartOfAHit(() =>
       landing.length > 1
         ? [
             applyPcDamage(campaign, turn.id, getSheetById(sheet.id) ?? sheet, {
@@ -188,7 +217,14 @@ export function aoeOnCharacters(input: {
               sheets,
               sheetsById,
             ).result,
-          );
+          ),
+    );
+    effect?.close({
+      raw: damageTaken,
+      type: landing.length > 1 ? "" : (landing[0]?.type ?? ""),
+      by: harmSource(input.spell, reason, UNNAMED_HARM),
+      ...(enemyUse?.enemy ? { dealer: { id: enemyUse.enemy.id, name: enemyUse.enemy.displayName, rolled: input.total, throwId } } : {}),
+    });
     for (const applied of blows) {
       if (typeof applied.hp === "string") {
         row.hp = applied.hp;
@@ -261,39 +297,49 @@ export function aoeOnCharacters(input: {
     }
     results.push(row);
   }
-  // Their pets stand with them (ruling D2), so an area that caught a
-  // character caught their familiar or companion too, each making its own
-  // save (pet-save.ts). Not a spell that names its targets (Chain
-  // Lightning's four): only an area. Every character above left one row, in
-  // order, sculpted and masked ones included: the evoker's choice and the
-  // mask spare the character, not the creature beside them.
+  // The pets it holds, each making its own save (pet-save.ts): those found on
+  // its squares, and one beside a character it caught. Not one beside the
+  // targets of a spell that names them (Chain Lightning's four). Every
+  // character above left one row, in order, sculpted and masked ones
+  // included: the evoker's choice and the mask spare the character, not the
+  // creature beside them, whose row rides on theirs. A pet out on its own has
+  // a row of its own.
   const area = !input.spell || Boolean(spellAreaShape(input.spell, spellAuthorsFor(campaign)));
-  if (area) {
-    pcTargets.forEach((sheet, index) => {
-      const pets = areaOnPets({
-        campaign,
-        turn,
-        owner: sheet,
-        ability,
-        dc: input.dc,
-        halfOnSave,
-        blast,
-        magical: Boolean(input.spell) || Boolean(enemyUse?.magical),
-        // The area by the GM's own words for it, the spell it is, the
-        // creature's use, or the engine's name for one nothing names.
-        said: saveSaid("vs", input.reason !== undefined ? namedUsed(input.reason.slice(0, 120)) : (input.spell ?? (enemyUse ? actionUsed({ name: enemyUse.name }) : effectUsed("the_area")))),
-        spell: input.spell,
-        // What a failure lays, as on the character beside them.
-        lays: {
-          spell: plan?.conditions.length && conditionMeta ? { conditions: plan.conditions, meta: conditionMeta } : null,
-          use: plan ? null : enemyUse,
-          named: input.named ?? null,
-        },
-      });
-      if (pets && results[index]) {
-        results[index].pets = pets;
-      }
+  const held = new Set(input.petRefs ?? []);
+  const strike = (owner: CharacterSheet, caught: (refId: string) => boolean) =>
+    areaOnPets({
+      campaign,
+      turn,
+      owner,
+      caught: (pet) => caught(petRef(owner.id, pet.name)),
+      ability,
+      dc: input.dc,
+      halfOnSave,
+      blast,
+      magical: Boolean(input.spell) || Boolean(enemyUse?.magical),
+      // The area by the GM's own words for it, the spell it is, the
+      // creature's use, or the engine's name for one nothing names.
+      said: saveSaid("vs", input.reason !== undefined ? namedUsed(input.reason.slice(0, 120)) : (input.spell ?? (enemyUse ? actionUsed({ name: enemyUse.name }) : effectUsed("the_area")))),
+      spell: input.spell,
+      // What a failure lays, as on the character beside them.
+      lays: {
+        spell: plan?.conditions.length && conditionMeta ? { conditions: plan.conditions, meta: conditionMeta } : null,
+        use: plan ? null : enemyUse,
+        named: input.named ?? null,
+      },
     });
+  pcTargets.forEach((sheet, index) => {
+    const pets = strike(sheet, (refId) => held.has(refId) || (area && (input.petAtHeel?.(refId) ?? true)));
+    if (pets && results[index]) {
+      results[index].pets = pets;
+    }
+  });
+  const alone = new Set([...held].flatMap((refId) => petRefParts(refId)?.ownerId ?? []).filter((id) => !pcTargets.some((sheet) => sheet.id === id)));
+  for (const ownerId of alone) {
+    const owner = getSheetById(ownerId);
+    for (const { pet, ...row } of (owner ? strike(owner, (refId) => held.has(refId)) : null) ?? []) {
+      results.push({ target: pet, owner: owner?.name, ...row });
+    }
   }
   return results;
 }

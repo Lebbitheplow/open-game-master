@@ -1,9 +1,10 @@
+import { fitWords } from "@/lib/srd/encounter-math";
 import { dominationOrderOf, otherSide } from "@/lib/dm/combat-sides-logic";
 import { FIGHT_CAST_NOTE } from "@/lib/dm/foe-carry-logic";
 import { layStandingWards } from "@/lib/dm/genre-gh-wards";
 import { hiddenNow } from "@/lib/dm/board-hidden";
 import { cannotBeSurprised } from "@/lib/dm/surprise-guard";
-import { resolveCombatant, sheetsOnSide, sideOf, standingOn, type Combatant } from "@/lib/dm/combatant";
+import { allyRowIds, resolveCombatant, sheetsOnSide, sideOf, standingOn, type Combatant } from "@/lib/dm/combatant";
 import { attacksLeft, budgetApplies, type TurnBudget } from "@/lib/dm/action-budget";
 import { turnStillOwes } from "@/lib/dm/turn-budget";
 import { turnAllSpent } from "@/lib/dm/turn-spent";
@@ -37,7 +38,6 @@ import {
   createEncounter,
   endEncounter,
   getActiveEncounter,
-  getEncounter,
   getLatestEndedEncounter,
   insertEnemy,
   listEnemies,
@@ -47,6 +47,7 @@ import {
   orderEntryId,
   type OrderEntry,
   setEncounterAway,
+  setEncounterEndReason,
 } from "@/lib/db/encounters";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { feralInstinctOpening } from "@/lib/dm/mt-srd-barbarian";
@@ -54,6 +55,14 @@ import { getRoll } from "@/lib/db/rolls";
 import { recordRoll } from "@/lib/dm/roll-record";
 import { initiativeParts } from "@/lib/roll-parts";
 import { getLatestDmMessage, insertCampaignMessage, listRecentMessages } from "@/lib/db/messages";
+import { getDmStatus } from "@/lib/dm/status";
+import { turnRequested } from "@/lib/dm/turn-requested";
+import { endTurnAnsweringLine, ownLineWaiting } from "@/lib/dm/own-line-waits-logic";
+import { turnEndLine, type TurnEndReason } from "@/lib/dm/turn-end-reason-logic";
+import { keepDeeds } from "@/lib/dm/fight-deeds";
+import { keptDeed, keptForGm, keptForTable } from "@/lib/dm/kept-deeds";
+import { alliesFieldedNote, alliesHandedLine, allyHoldsLine, foeEndTurnRefusal } from "@/lib/dm/ally-turn-logic";
+import { getNpcById } from "@/lib/db/npcs";
 import { closeStandInTurn, getDmTurn, listOpenPendingRolls, listPendingForTurn, openStandInTurn, saveDmTurn, setPendingAttack, type DmTurn } from "@/lib/db/dm-turns";
 import { currentTurnId, runInTurnScope } from "@/lib/dm/job-control";
 import { endTurnToolLine, endTurnWaitsLine, attackRollWithPlayer } from "@/lib/dm/open-roll-logic";
@@ -61,17 +70,17 @@ import { rollExpression } from "@/lib/dice";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
 import { computeSheetDerived } from "@/lib/srd";
 import { fitStandIns, fittedLine, hostilesNotIn, unknownMonsterRefusal } from "@/lib/dm/cast-foes";
-import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
+import { fightOverRefusal, noFightRefusal } from "@/lib/dm/cast-foes-scene";
 import { notInFightLine } from "@/lib/dm/cast-foes-logic";
 import { repeatedWave } from "@/lib/dm/repeated-wave";
 import { fightingParty, keepThePeople, MAX_COMBATANTS, rosterBudget } from "@/lib/dm/party-budget";
 import { suggestEnemies } from "@/lib/bestiary";
 import { paintFightingCast } from "@/lib/dm/fight-portraits";
-import { arrivalSounds, carriedIndexes, enemyRequestSchema, enterHidden, fieldedStats, groupInitiatives, ledIndexes, pairLine, resolveEnemyRequests, UNSEEN_SPAWN_NOTE } from "@/lib/dm/encounter-spawn";
+import { arrivalSounds, carriedIndexes, enemyRequestSchema, enterHidden, fieldedCopies, fieldedStats, groupInitiatives, ledIndexes, pairLine, resolveEnemyRequests, UNSEEN_SPAWN_NOTE } from "@/lib/dm/encounter-spawn";
 import { linkPairs, onOwnToken, seatFreedMounts, takingOwnTurn, unseatLedMounts } from "@/lib/dm/enemy-riders";
 import { arrivalsFor, unknownReturning } from "@/lib/dm/foe-return";
 import { fieldPartyNpcs, partyNpcRows } from "@/lib/dm/party-npcs-fight";
-import { isKnockedOut } from "@/lib/dm/knockout";
+import { foeHealth, isKnockedOut } from "@/lib/dm/knockout";
 import { BUILDING_SIDES, MAX_OPENINGS, holdsBuilding } from "@/lib/battlemap/building";
 import { fieldSheetFoes, sheetFoeIds, turnedFoes } from "@/lib/dm/sheet-foes";
 import { askShares, conductGate } from "@/lib/dm/party-conduct";
@@ -79,9 +88,10 @@ import { registerFightStarter } from "@/lib/dm/turncoat";
 import { askThoseTheOpeningLeft } from "@/lib/dm/fight-opening-ask";
 import { releaseGrapplesHeldByAny } from "@/lib/dm/grapple";
 import { hasHumanDm } from "@/lib/dm/viewer";
-import { decideAmbush, rollOpeningInitiative } from "@/lib/dm/encounter-open";
+import { carryHides, decideAmbush, readyForTheFight, rollOpeningInitiative } from "@/lib/dm/encounter-open";
+import { textKey } from "@/lib/language/text-logic";
+import { sceneFromWord } from "@/lib/dm/scene-word-logic";
 import { heldRollUserIds, seatHolds } from "@/lib/dice/held-rolls";
-import { healthState } from "@/lib/bestiary/health";
 import {
   advanceOrder,
   buildOrder,
@@ -121,7 +131,7 @@ import {
 import { enemyFalls } from "@/lib/dm/enemy-fall";
 import { rallyTurn } from "@/lib/dm/rally-turn";
 import { searchTurn } from "@/lib/dm/enemy-search-turn";
-import { enemyCallOutOfTurn, onItsOwnTurn } from "@/lib/dm/enemy-turn-order";
+import { enemyCallOutOfTurn, enemyTurnRefusal, onItsOwnTurn } from "@/lib/dm/enemy-turn-order";
 import { forgetEnemyTurns } from "@/lib/dm/enemy-turn-logic";
 import { approachTurn, fleeTurn } from "@/lib/dm/enemy-flight";
 import { brokenTurn } from "@/lib/dm/morale-turn";
@@ -159,11 +169,11 @@ import {
 import { incapacitatedBy, isIncapacitated } from "@/lib/dm/condition-logic";
 import { spellTurnHold } from "@/lib/srd/condition-effect-queries";
 import { attackLine, attackStopOf, standStillLine, stillFromStop, tableName, type StandStill } from "@/lib/dm/turn-lines-logic";
-import { endTurnSaves, startTurnConditions, tickEncounterConditions, turnHoldKeys } from "@/lib/dm/condition-tick";
+import { endTurnSaves, tickEncounterConditions } from "@/lib/dm/condition-tick";
 import { endTurns } from "@/lib/dm/turn-end";
 import { isHeldPark, registerNamedHeldRunner, runHeld } from "@/lib/dm/held-call";
 import { BACKSTOP_CALL, backstopWaiting } from "@/lib/dm/backstop-calls";
-import { turnStartEffects } from "@/lib/dm/turn-start-effects";
+import { beginFirstTurns, beginTurnsOf, carryStoredSaves, costLostTurns } from "@/lib/dm/turns-begin";
 import { castingTurnBudget } from "@/lib/dm/long-casting";
 import { endEncounterTool, endTurnTool, enemyAttackTool, startEncounterTool, type ToolDef } from "@/lib/dm/encounter-tool-defs";
 import { RUN_PREPARED_ENCOUNTER, runPreparedEncounter } from "@/lib/dm/prepared-encounter-tool";
@@ -178,11 +188,11 @@ import { getBattleMapForEncounter, getTokenByRef, listHiddenRefIds, resetRoundBu
 import { tilesApart } from "@/lib/dm/board-reach";
 
 import { initLegendaryPools } from "@/lib/dm/legendary-tools";
+import { LEGENDARY_NOTE, legendaryOfferLine, openLegendaryOffer, spendLegendaryLeft } from "@/lib/dm/legendary-offer";
 import { settleLegendaryFollowUp } from "@/lib/dm/legendary-purchase";
-import { lairCountPassed } from "@/lib/dm/legendary-logic";
+import { keepsAside, lairCountPassed } from "@/lib/dm/legendary-logic";
 import { publishTitleCard } from "@/lib/dm/scene-state";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { PET_REACTION_PREFIX, VIGILANT_PREFIX } from "@/lib/srd/authored-effects-more";
 import { handleCastAtEnemyTargets } from "@/lib/dm/cast-at-enemy-targets";
 import { beginHeldTurn, enemiesAhead, enemiesAheadOf, startHeldTurn } from "@/lib/dm/held-turn";
 import { heldMoveLine, holdMoveForWatch } from "@/lib/dm/turn-hold";
@@ -193,7 +203,8 @@ import { ENEMY_TURNS_CUE, enemiesDue, enemiesOwedTurn, holdForEnemies, noteLostT
 import { closeHitsAtTurnEnd } from "@/lib/dm/last-hit";
 import { recordEnemyTurnEnds } from "@/lib/dm/last-save";
 import { approachForCompanion } from "@/lib/dm/companion-approach";
-import { badArguments, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
+import { tacticsLine } from "@/lib/dm/tactics-logic";
+import { toolError, badArguments, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { swallowTurnEnd } from "@/lib/dm/swallow";
 import { beamTurnEnd } from "@/lib/dm/witch-bolt";
@@ -280,6 +291,9 @@ const startArgsSchema = z.object({
   // whole fight was refused.
   surprised: z.preprocess((value) => (value === "none" || value === "enemies" || value === "party" ? value : undefined), z.enum(["none", "enemies", "party"]).optional()),
   ambush: z.preprocess((value) => (value === "enemies" || value === "party" ? value : undefined), z.enum(["enemies", "party"]).optional()),
+  // Heroes who were ready before the fight began (encounter-open.ts
+  // readyForTheFight). Anything that is no list of names is none given.
+  readied: z.preprocess((value) => (Array.isArray(value) ? value.filter((entry) => typeof entry === "string").slice(0, 12) : undefined), z.array(z.string()).optional()),
   scene: z.string().max(40).optional(),
   // Feet between the party and the nearest enemy as the fight opens. A
   // value that is no distance (null, "", 0 from a weak tool caller) is the
@@ -348,9 +362,9 @@ function handleStartEncounter(
     };
   }
   const args = parsed.args;
-  if (args.scene !== undefined && !sceneIds().includes(args.scene)) {
-    return { error: `Unknown scene "${args.scene}"; use one of: ${sceneIds().join(", ")}.`, retry: true };
-  }
+  // A word that is no scene never refuses the fight (scene-word-logic.ts).
+  const sceneRead = sceneFromWord(args.scene, sceneIds());
+  args.scene = sceneRead.scene;
   if (args.building && args.scene !== undefined && !holdsBuilding(args.scene)) {
     return {
       error: `A building is drawn on outdoor ground, and scene "${args.scene}" is already indoors or underground. Leave scene out, or name the ground outside the building.`,
@@ -447,7 +461,7 @@ function handleStartEncounter(
   const { evaluation, ceiling, stagedXp, tooDeadly } = rosterBudget(campaign, partyLevels, standingRoster);
   if (tooDeadly) {
     return {
-      error: `Too deadly for this party: adjusted XP ${stagedXp} vs an allowed ceiling of ${ceiling} (difficulty ${campaign.difficulty}). Use fewer or weaker enemies.${keepThePeople(campaign, partyLevels, standingRoster)} Good picks for this world: ${suggestionLines(campaign, sheets)}.`,
+      error: `Too deadly for this party: adjusted XP ${stagedXp} vs an allowed ceiling of ${ceiling} (difficulty ${campaign.difficulty}). Use fewer or weaker enemies.${fitWords(partyLevels, ceiling, { asked: standingRoster.filter((entry) => !entry.led).length })}${keepThePeople(campaign, partyLevels, standingRoster)} Good picks for this world: ${suggestionLines(campaign, sheets)}.`,
       retry: true,
     };
   }
@@ -475,6 +489,12 @@ function handleStartEncounter(
   for (const { index, name } of numbered.renames) {
     names[carriedAt[index]] = name;
   }
+  // Each one's kit (encounter-spawn.ts fieldedCopies), before anything names
+  // it: the weapon a copy drew is part of its name.
+  const copies = fieldedCopies(rows.map((entry, index) => ({ entry, name: names[index], carried: Boolean(arrivals.carries[index]) })));
+  copies.forEach((copy, index) => {
+    names[index] = copy.name;
+  });
   // Enemy initiative rolls silently at spawn, once for each group of
   // identical creatures (encounter-spawn.ts); players roll on request. One
   // back from an earlier fight is no member of a group here and rolls alone.
@@ -492,7 +512,7 @@ function handleStartEncounter(
       slug: entry.slug,
       displayName: names[index],
       initiative: initiatives[index],
-      stats: fieldedStats(entry, Boolean(carry)),
+      stats: fieldedStats(entry, Boolean(carry), copies[index].stats),
       ...(entry.npcId ? { npcId: entry.npcId } : {}),
       race: entry.race,
       gender: entry.gender,
@@ -512,7 +532,7 @@ function handleStartEncounter(
   } else if (args.surprised === "party") {
     // Alert: a character with the feat cannot be surprised while conscious.
     encounter.surprisedIds = sheets
-      .filter((sheet) => !cannotBeSurprised(sheet, enemies))
+      .filter((sheet) => !cannotBeSurprised(getSheetById(sheet.id) ?? sheet, enemies))
       .map((sheet) => sheet.id);
   } else if (args.ambush) {
     // One lying knocked out lies in wait for nobody.
@@ -598,6 +618,14 @@ function handleStartEncounter(
     args.building ? undefined : args.scene,
   );
 
+  // What the heroes did before the fight carries into it (encounter-open.ts):
+  // a hide that beats the foes' passive Perception, and a readied action,
+  // which is advantage on the initiative rolled below.
+  const startsHidden = carryHides(campaign, enemies.filter((enemy) => !isKnockedOut(enemy)), sheets, encounter.surprisedIds);
+  const readyRefs = new Set((args.readied ?? []).map((ref) => textKey(ref)));
+  // Named on the call (the console's field), or ready already by a Ready
+  // taken before the fight (object-actions.ts readyAction).
+  const ready = readyForTheFight(campaign, sheets.filter((sheet) => readyRefs.has(textKey(sheet.id)) || readyRefs.has(textKey(sheet.name))), encounter.surprisedIds, sheets);
   // The AI's fight rolls its initiative now, for every character whose dice
   // the server rolls, so the fight opens in this same call; a player who
   // holds their own dice is asked, as at the console.
@@ -610,6 +638,7 @@ function handleStartEncounter(
           (characterId, total) => recordInitiativeRoll(campaign.id, characterId, total),
         )
       : null;
+  const deedsKept = actor === "ai" ? keepDeeds(campaign, getActiveEncounter(campaign.id) ?? encounter, sheets) : null;
   const asked = opening ? opening.waiting : [...sheets, ...against];
   const rollList = asked
     .map((sheet) => `${sheet.name} (characterId=${sheet.id})`)
@@ -645,10 +674,18 @@ function handleStartEncounter(
     ...(allies.length
       ? {
           allies: allies.map((ally) => ({ enemyId: ally.id, name: ally.displayName, ac: ally.ac, hp: `${ally.currentHp}/${ally.maxHp}`, ...(ally.conditions.length ? { conditions: ally.conditions.join(", ") } : {}) })),
-          alliesNote: `${allies.map((ally) => ally.displayName).join(", ")} travel with the party and stand on its side of the board, with initiative and a token: foes may strike them, and on their turns you play them with the enemy tools against the foes (a prisoner in bonds does nothing). Each chooses for themselves whether and whom to strike, as you judge them, heeding orders like a call to hold. A turn you leave unplayed, they hold; the server never swings for them. If one falls, their record follows when the fight ends. One the story left behind earlier is not here: send npc_state withParty false for them (for a prisoner, heldBy whoever holds them now) so no later fight fields them.`,
+          alliesNote: alliesFieldedNote(
+            allies.map((ally) => ally.displayName),
+            allies.filter((ally) => !keepsAside(encounter, ally.id) && !ally.conditions.length).map((ally) => ally.displayName),
+            allies.filter((ally) => keepsAside(encounter, ally.id)).map((ally) => ally.displayName),
+          ),
         }
       : {}),
     ...(again && "note" in again ? { again: again.note } : {}),
+    // How its creatures fight, where their author said (tactics-logic.ts):
+    // the game state of this turn was built before the fight existed, and
+    // the enemies may act in it.
+    ...(tacticsLine(enemies) ? { tactics: tacticsLine(enemies) } : {}),
     // Hostile, here, and left out of the roster: said while the opening is
     // still to be told (issue 1567).
     ...(outside.length ? { notInThisFight: notInFightLine(outside) } : {}),
@@ -660,7 +697,14 @@ function handleStartEncounter(
     ...(placed ? { formation: placed.formation } : {}),
     ...(placed?.distance ? { distance: placed.distance } : {}),
     ...(placed?.building ? { building: placed.building } : {}),
+    // The place's own features on the board, and who opened where they said
+    // (battlemap/place-features-logic.ts, declared-positions-logic.ts).
+    ...(placed?.features ? { boardFeatures: placed.features } : {}),
+    ...(placed?.positions ? { positions: placed.positions } : {}),
     ...(ambushLines.length ? { ambush: ambushLines.join(" ") } : {}),
+    ...(sceneRead.note ? { scene: sceneRead.note } : {}),
+    ...(startsHidden.length ? { startsHidden: startsHidden.join(" ") } : {}),
+    ...(ready.length ? { readied: `${ready.join(", ")} ${ready.length === 1 ? "was" : "were"} ready before the fight began: initiative with advantage, which the roll's card says.` } : {}),
     ...(awaySheets.length
       ? { absent: `${awaySheets.map((sheet) => sheet.name).join(", ")}: not at this fight, with no initiative and no token. When the story brings one here, ${actor === "ai" ? "call request_roll kind=initiative for them" : "ask for their initiative"} and they join the order and the board.` }
       : {}),
@@ -669,6 +713,7 @@ function handleStartEncounter(
           surprise: `Surprised: ${surprisedNames.join(", ")}. The server skips their turns for the first round. Narrate the ambush landing.`,
         }
       : {}),
+    ...(deedsKept ? { kept: deedsKept } : {}),
     ...(opening?.rolled.length ? { initiative: opening.rolled.join(", ") } : {}),
     ...(opening && !asked.length
       ? { next: opening.note ?? "Every initiative is in; combat has begun." }
@@ -956,9 +1001,14 @@ function placeInitiativeRoll(
   saveEncounter(encounter);
   const campaign = getCampaignById(campaignId);
   setInitiativeFloor(campaign, encounter);
+  if (campaign && !beginFirstTurns(campaign, encounter, enemies)) {
+    return `Combat begins. Initiative order: ${describeOrder(encounter)}. What the first turns brought ended the fight at once: narrate that.${FIGHT_CAST_NOTE}`;
+  }
   // Enemies ahead of the first character: a person plays them before the
   // floor opens (src/lib/dm/enemies-due.ts).
-  holdForEnemies(campaign, encounter, first.enemiesPassed);
+  // The ones who can still act, read now their turns have begun: the first
+  // turns may have dropped one.
+  const due = holdForEnemies(campaign, encounter, first.enemiesPassed);
   publishEncounter(campaignId);
   if (campaign) {
     for (const passedCharacterId of first.pcsPassed) {
@@ -969,7 +1019,7 @@ function placeInitiativeRoll(
     }
   }
 
-  const actFirst = first.enemiesPassed
+  const actFirst = due
     .map((enemyId) => enemiesById.get(enemyId)?.displayName)
     .filter(Boolean);
   const current = encounter.order[encounter.turnIndex];
@@ -1009,7 +1059,10 @@ function openAfterAmbush(
   saveEncounter(encounter);
   const campaign = getCampaignById(campaignId);
   setInitiativeFloor(campaign, encounter);
-  holdForEnemies(campaign, encounter, [...ambushers.map((enemy) => enemy.id), ...first.enemiesPassed]);
+  if (campaign && !beginFirstTurns(campaign, encounter, enemies, true)) {
+    return `Combat begins. Initiative order: ${describeOrder(encounter)}. The party was surprised, and what the first turns brought ended the fight at once: narrate that.`;
+  }
+  const due = holdForEnemies(campaign, encounter, [...ambushers.map((enemy) => enemy.id), ...first.enemiesPassed]);
   publishEncounter(campaignId);
   if (campaign) {
     for (const passedCharacterId of first.pcsPassed) {
@@ -1017,13 +1070,14 @@ function openAfterAmbush(
     }
   }
   const current = encounter.order[encounter.turnIndex];
-  const names = ambushers.map((enemy) => enemy.displayName);
+  const names = ambushers.filter((enemy) => due.includes(enemy.id)).map((enemy) => enemy.displayName);
   const ahead = first.enemiesPassed
+    .filter((enemyId) => due.includes(enemyId))
     .map((enemyId) => enemiesById.get(enemyId)?.displayName)
     .filter(Boolean);
-  return `Combat begins. Initiative order: ${describeOrder(encounter)}. The party was surprised and lost round 1: ${
-    names.join(" and ")
-  } ${names.length === 1 ? "acts" : "each act"} now, call enemy_attack for each.${
+  return `Combat begins. Initiative order: ${describeOrder(encounter)}. The party was surprised and lost round 1${
+    names.length ? `: ${names.join(" and ")} ${names.length === 1 ? "acts" : "each act"} now, call enemy_attack for each.` : "."
+  }${
     ahead.length
       ? ` ${ahead.join(" and ")} ${ahead.length === 1 ? "comes" : "come"} before ${current?.name} in the order and ${ahead.length === 1 ? "acts" : "act"} a second time, for round 2.`
       : ""
@@ -1158,7 +1212,7 @@ function handleDamageEnemy(
       ok: true,
       name: enemy.displayName,
       hp: `${enemy.currentHp}/${enemy.maxHp}`,
-      health: healthState(enemy.currentHp, enemy.maxHp),
+      health: foeHealth(enemy),
       note: "That damage was already applied when the roll resolved; nothing more to apply. Narrate from this state.",
     };
   }
@@ -1237,6 +1291,7 @@ function handleEndEncounter(
     const outcome = raw && typeof raw === "object" ? endArgsSchema.shape.outcome.safeParse((raw as Record<string, unknown>).outcome) : null;
     args = { outcome: outcome?.success ? outcome.data : undefined };
   }
+  const reason = typeof args.reason === "string" ? args.reason.trim() : "";
   // A foe lying knocked out is beaten, not standing (issue #667: the fight
   // read as a truce, paid half and marked the beaten foe fled).
   const fought = listEnemies(encounter.id);
@@ -1249,12 +1304,19 @@ function handleEndEncounter(
   // Its creatures let go of whoever they held: none of them is in reach
   // once the fight is over (grapple.ts releaseGrapplesHeldByAny).
   releaseGrapplesHeldByAny(campaign, listEnemies(encounter.id).map((enemy) => enemy.id));
+  const finished = finishEncounter(campaign, turn, encounter, outcome, sheets, sheetsById);
+  // How it ended is the only word the record has for a foe left alive: the
+  // reason was read and dropped, so a villain bound by a rite was exported
+  // as alive after a victory and nothing more (arc run 2026-12-26, F209).
+  if (reason) {
+    setEncounterEndReason(encounter.id, reason);
+  }
   return {
     ok: true,
     ...(inferred
       ? { note: `Outcome "${args.outcome ?? ""}" was not recognized; recorded as ${outcome}.` }
       : {}),
-    ...finishEncounter(campaign, turn, encounter, outcome, sheets, sheetsById),
+    ...finished,
     ...(standing.length
       ? { survivors: `${standing.join(" and ")} left this fight alive. Tell the table how it ended for them (they ran, they yielded, both sides stopped), as your reason has it: none of them is dead, so tell no bodies of theirs.` }
       : {}),
@@ -1320,7 +1382,7 @@ function handleEndTurn(
 ): ToolResult {
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter || !encounter.orderReady) {
-    return { error: "No active encounter with a locked initiative order.", retry: true };
+    return fightOverRefusal(campaign.id) ?? { error: "No active encounter with a locked initiative order.", retry: true };
   }
   let args: z.infer<typeof endTurnArgsSchema>;
   try {
@@ -1330,6 +1392,13 @@ function handleEndTurn(
   }
   const sheet = resolveSheetRef(args.characterId, sheets, sheetsById);
   if (!sheet) {
+    // An ally's turn is the GM's to end (she holds back); a foe's is not
+    // ended at all. Both answered "Unknown characterId" with a list of the
+    // heroes, and the ally's turn was lost (arc run 2026-12-26, F156).
+    const row = resolveEnemyRef(encounter.id, args.characterId);
+    if (row && row.status === "alive") {
+      return endAllyTurn(turn, encounter, row);
+    }
     return unknownSheetRef("characterId", args.characterId, sheets);
   }
   // Ending a turn is the one thing its owner can always do: a character
@@ -1401,6 +1470,9 @@ function handleEndTurn(
         refused: "rules",
       };
     }
+    if (!turnStuck(campaign)) {
+      noteTurnEndReason(turn.id, sheet.id, endsInWords ? "word" : "spent");
+    }
   }
   markTurnResolved(turn, sheet.id);
   finishPassBeforeMove(campaign);
@@ -1452,6 +1524,8 @@ function handleEndTurn(
     saveEncounter(live);
   }
   const names = acting.map((enemy) => enemy.displayName);
+  // The ones at the party's side of their own will, told apart from the foes.
+  const handedAllies = allyRowIds(now, acting);
   // A pass that waits for its enemies to turn the round over lands on the
   // next round's turn (issue 713). Those enemies are the last of this round,
   // not the first of the next: told "the guard acts before Jason ... It is
@@ -1462,6 +1536,9 @@ function handleEndTurn(
   const nextRound = encounter.round + (wraps ? 1 : 0);
   const cue = turn.actor === "ai" ? ` ${ENEMY_TURNS_CUE}` : "";
   const one = names.length === 1;
+  const legendary = turn.actor === "ai" ? legendaryOfferLine(now) : null;
+  const deed = turn.actor === "ai" && next?.kind === "pc" ? keptDeed(campaign.id, next.characterId) : null;
+  const keptNext = deed && next ? keptForGm(next.name, deed) : null;
   const enemiesLine = !names.length
     ? ""
     : wraps
@@ -1473,11 +1550,73 @@ function handleEndTurn(
     round: encounter.round,
     ...(wraps ? { nextRound } : {}),
     ...(acting.length
-      ? { enemiesToAct: acting.map((enemy) => ({ enemyId: enemy.id, name: enemy.displayName })) }
+      ? { enemiesToAct: acting.map((enemy) => ({ enemyId: enemy.id, name: enemy.displayName, ...(handedAllies.has(enemy.id) ? { ally: true } : {}) })) }
       : {}),
-    note: `${sheet.name}'s turn is over.${dyingNote(advanced.dyingPassed)}${enemiesLine}${wraps && names.length ? "" : ` It is now ${next?.name}'s turn (round ${nextRound}).`}`,
+    note: `${sheet.name}'s turn is over.${dyingNote(advanced.dyingPassed)}${legendary ? ` ${legendary}` : ""}${enemiesLine}${turn.actor === "ai" ? alliesHandedLine(acting.filter((enemy) => handedAllies.has(enemy.id)).map((enemy) => enemy.displayName)) : ""}${wraps && names.length ? "" : ` It is now ${next?.name}'s turn (round ${nextRound}).`}${keptNext ? ` ${keptNext}` : ""}`,
   };
 }
+
+// end_turn for a creature of the fight that is no sheet: an ally at the
+// party's side holds back, by the GM's choice; her action for the round is
+// used, so the server's own play of the turn finds nothing left to do and
+// says nothing. A foe is refused, with what to do instead.
+function endAllyTurn(turn: DmTurn, encounter: Encounter, row: EncounterEnemy): ToolResult {
+  if (!allyRowIds(encounter, [row]).has(row.id)) {
+    return { error: foeEndTurnRefusal(row.displayName), retry: true };
+  }
+  // The AI plays a creature on its own turn only, as with its attack.
+  const early = enemyTurnRefusal(encounter, row, turn);
+  if (early) {
+    return early;
+  }
+  const allowed = canEnemyAct({ enemy: row, encounter, kind: "action" });
+  if (!allowed.ok) {
+    return allowed.reason === "already_acted"
+      ? { ok: true, name: row.displayName, note: `${row.displayName} has already acted this round: their turn is over.` }
+      : toolError(allowed);
+  }
+  markEnemyActed(encounter, row.id);
+  saveEncounter(encounter);
+  return { ok: true, name: row.displayName, held: true, note: `${allyHoldsLine(row.displayName, "held")} Say why in the story; their turn is over.` };
+}
+
+// The GM had a friend who kept aside strike (enemy_attack, from the AI's turn
+// or the console): they have joined the fight, and take their turns from now.
+function noteAllyJoins(campaign: Campaign, rawArguments: string, result: ToolResult) {
+  const encounter = result.error ? null : getActiveEncounter(campaign.id);
+  if (!encounter?.legendary.aside?.length) {
+    return;
+  }
+  let ref: unknown;
+  try {
+    ref = (JSON.parse(rawArguments || "{}") as { enemyId?: unknown }).enemyId;
+  } catch {
+    return;
+  }
+  const row = typeof ref === "string" ? resolveEnemyRef(encounter.id, ref) : null;
+  if (row && keepsAside(encounter, row.id)) {
+    encounter.legendary.aside = encounter.legendary.aside.filter((id) => id !== row.id);
+    saveEncounter(encounter);
+  }
+}
+
+// Why an ally's turn nobody played is no attack (ally-turn-logic.ts), or null
+// for one the server plays as it does a foe's: a plain attack on the foe
+// their wits pick. The table's ruling after an arc in which three allies held
+// back in every round of every fight, because the GM always chose to
+// (arc run 2026-12-28): a friend at the party's side takes part. An order to
+// hold is still heard: the GM ends that turn with end_turn (endAllyTurn).
+function allyKeepsOut(live: Encounter, enemy: EncounterEnemy, name: string): string[] | null {
+  if (keepsAside(live, enemy.id)) {
+    return [];
+  }
+  const state = enemy.npcId ? getNpcById(enemy.npcId)?.state : undefined;
+  return state?.disarmed || state?.custody === "captive" || !enemy.stats.attacks.some((attack) => !attack.bonusAction) ? [allyHoldsLine(name, "unarmed")] : null;
+}
+
+// An ally this badly hurt strikes from where they stand and walks into
+// nothing, as a person would.
+const ALLY_STAYS_AT = 0.25;
 
 // pc_attack's endTurn: the player said the attack ends their turn
 // (src/lib/dm/pc-attack-approach.ts). Once the attack resolved, or the walk
@@ -1581,8 +1720,11 @@ function partsToSendAgain(result: ToolResult): number[] {
 // action and movement are all spent (src/lib/dm/turn.ts): the pointer moves
 // after the narration, as for a turn end_turn resolved, and the backstop
 // plays the enemies it passes (advanceAfterTurn).
-export function resolveTurnFromPlayerWords(turn: DmTurn, sheetId: string) {
+export function resolveTurnFromPlayerWords(turn: DmTurn, sheetId: string, why?: TurnEndReason) {
   markTurnResolved(turn, sheetId);
+  if (why) {
+    noteTurnEndReason(turn.id, sheetId, why);
+  }
 }
 
 // ---- dispatch ----
@@ -1690,7 +1832,9 @@ function encounterCall(
       // The backstop calls handleEnemyAttack directly; the model's call waits
       // for the enemy's turn (src/lib/dm/enemy-turn-order.ts).
       const early = enemyCallOutOfTurn(campaign.id, turn, rawArguments, "enemyId");
-      return { result: early ? early : handleEnemyAttack(campaign, turn, rawArguments, sheets, sheetsById) };
+      const struck = early ? early : handleEnemyAttack(campaign, turn, rawArguments, sheets, sheetsById);
+      noteAllyJoins(campaign, rawArguments, struck);
+      return { result: struck };
     }
     case "move_token":
       return { result: handleMoveToken(campaign, rawArguments, sheets, sheetsById, turn) };
@@ -1870,7 +2014,7 @@ function finishPass(campaign: Campaign, landOn?: string, named: string[] = []): 
   }
   const current = encounter.order[encounter.turnIndex];
   if (current) {
-    tableNote(campaign, `${dyingNote(stillDying(campaign.id, dying)).trim()}${stillDying(campaign.id, dying).length ? " " : ""}It is now ${current.name}'s turn (round ${encounter.round}).`, "cue-battle");
+    tableNote(campaign, `${dyingNote(stillDying(campaign.id, dying)).trim()}${stillDying(campaign.id, dying).length ? " " : ""}It is now ${current.name}'s turn (round ${encounter.round}).${keptNote(campaign, current)}`, "cue-battle");
   }
   for (const characterId of saves) {
     rollDeathSave(campaign, characterId);
@@ -1989,6 +2133,10 @@ function advancePointer(
   // creature's own turn (src/lib/dm/last-hit.ts). Not the rest of a pass,
   // which ends nobody's turn, nor a second step of the same move.
   if (leaving && !options?.rest && !options?.chained) {
+    // Their first turn is over, and with it what they had said they do in it.
+    if (leaving.kind === "pc" && encounter.legendary.kept) {
+      delete encounter.legendary.kept[leaving.characterId];
+    }
     closeHitsAtTurnEnd(campaign.id, encounter, leaving);
   }
   const acts = (entry: OrderEntry) => entryActs(entry, enemiesById, encounter.surprisedIds);
@@ -2020,7 +2168,7 @@ function advancePointer(
     next.turnIndex,
     (entry) => {
       const enemy = entry.kind === "enemy" ? enemiesById.get(entry.enemyId) : undefined;
-      return Boolean(enemy && canEnemyAct({ enemy, encounter, kind: "action" }).ok);
+      return Boolean(enemy && !keepsAside(encounter, enemy.id) && canEnemyAct({ enemy, encounter, kind: "action" }).ok);
     },
     (entry) => entry.kind === "pc" && dyingNames([entry.characterId]).length > 0,
   );
@@ -2061,7 +2209,8 @@ function advancePointer(
   // can free them; their next turns come when the pointer reaches them.
   const preWrapEnemies = wraps ? beforeWrap.filter((id) => enemiesById.has(id)) : [];
   noteLostTurns(encounter, preWrapEnemies, enemiesById);
-  const handedOut = next.enemiesPassed.filter((id) => starting.includes(id) && !preWrapEnemies.includes(id));
+  // Nor a friend at the party's side who is no fighter: nobody waits for them.
+  const handedOut = next.enemiesPassed.filter((id) => starting.includes(id) && !preWrapEnemies.includes(id) && !keepsAside(encounter, id));
   // The dying this walk passes who save now: not the ones after an enemy
   // still to act, nor the ones the rest of a stopped walk passes.
   const savesNow = next.pcsPassed.filter((id) => starting.includes(id) && !waits.dying.includes(id));
@@ -2107,6 +2256,10 @@ function advancePointer(
   } else if (!options?.chained) {
     delete encounter.legendary.lairDue;
   }
+  // Read before the turns now starting give the legendary actions back.
+  if (!options?.chained) {
+    openLegendaryOffer(encounter, enemiesById.values(), leaving, handedOut);
+  }
   encounter.turnIndex = next.turnIndex;
   // The action economy belongs to whoever was acting; the next combatant
   // starts clean (src/lib/dm/action-budget.ts). What the turn that is ending
@@ -2120,44 +2273,14 @@ function advancePointer(
   } else {
     delete encounter.legendary.endedTurn;
   }
-  // The character landed on after enemies this walk hands out, who act
-  // first: their turn begins once those enemies have acted
-  // (src/lib/dm/held-turn.ts). Until then their spent reaction stays spent
-  // and what lasts until the start of their turn holds, so a Shield cast
-  // against those enemies no longer runs on through the character's turn.
-  const landingEntry = encounter.order[next.turnIndex];
-  const heldTurn =
-    !stop &&
-    landingEntry?.kind === "pc" &&
-    handedOut.some((id) => {
-      const enemy = enemiesById.get(id);
-      return Boolean(enemy && canEnemyAct({ enemy, encounter, kind: "action" }).ok);
-    })
-      ? landingEntry.characterId
-      : null;
-  // A reaction comes back at the start of its owner's turn, and what lasted
-  // until that turn (Dodge, Shield) ends with it.
-  // Vigilant Defender's per-turn reactions ("vigilant:<id>:<mover>") come
-  // back with the defender's own turn too.
-  const startsNow = starting.filter((id) => id !== heldTurn);
-  encounter.reactionsUsed = encounter.reactionsUsed.filter(
-    (id) => !startsNow.includes(id) && !startsNow.some((owner) => id.startsWith(`${VIGILANT_PREFIX}${owner}:`) || id.startsWith(`${PET_REACTION_PREFIX}${owner}:`)),
-  );
-  const { lostTurns } = startTurnConditions(campaign, encounter, starting, endedTurn, heldTurn ? [heldTurn] : []);
-  if (heldTurn) {
-    encounter.legendary.turnStart = heldTurn;
-  }
-  // What the turns now starting bring, posted as one table note
-  // (src/lib/dm/turn-start-effects.ts).
-  turnStartEffects(campaign, encounter, starting, enemiesById, [...turnEnd.lines, ...swallowEnd, ...(beamEnd ? [beamEnd] : [])]);
-  // What holds the enemies walked past now that their turns have begun,
-  // read after what their turns' starts lay: the saves at the next move are
-  // against these only.
-  if (encounter.legendary.walked.length) {
-    encounter.legendary.walkedHolds = turnHoldKeys(campaign, encounter.id, encounter.legendary.walked);
-  } else {
-    delete encounter.legendary.walkedHolds;
-  }
+  const lostTurns = beginTurnsOf(campaign, encounter, {
+    starting,
+    landing: stop ? null : landingId,
+    handedOut,
+    enemiesById,
+    endedTurn,
+    endedLines: [...turnEnd.lines, ...swallowEnd, ...(beamEnd ? [beamEnd] : [])],
+  });
   if (wraps) {
     encounter.round += 1;
     // Surprise costs exactly one turn, so it is spent by the time round 1
@@ -2188,30 +2311,9 @@ function advancePointer(
       publishBattleMapUpdate(campaign.id);
     }
   }
-  // An enemy handed its turn while it could not act lost that turn, though
-  // what held it may end as the turn landed on begins (condition-tick.ts):
-  // a stun of one round from that character's turn has cost the turn it was
-  // meant to cost, and the creature does not take it once freed. Marked now
-  // the round the turn belongs to is the encounter's.
-  for (const id of lostTurns.filter((each) => handedOut.includes(each))) {
-    markEnemyActed(encounter, id);
-    encounter.legendary.lost = [...new Set([...(encounter.legendary.lost ?? []), id])];
-  }
-  // The saves rolled in this move write the encounter row themselves (a
-  // Legendary Resistance spent, the failed save legendary_resist answers);
-  // the row this move saves must carry them. Resistances only ever go down
-  // in a fight, so the lower count is the true one; the actions are this
-  // move's own (a creature whose turn began refilled them here).
-  const stored = getEncounter(encounter.id);
-  if (stored) {
-    for (const [id, pool] of Object.entries(stored.legendary.pools)) {
-      const own = encounter.legendary.pools[id];
-      encounter.legendary.pools[id] = own ? { ...own, resistances: Math.min(own.resistances, pool.resistances) } : pool;
-    }
-    if (stored.legendary.failedSave) {
-      encounter.legendary.failedSave = stored.legendary.failedSave;
-    }
-  }
+  // Marked now the round the turn belongs to is the encounter's.
+  costLostTurns(encounter, lostTurns, handedOut);
+  carryStoredSaves(encounter);
   // A caster in the middle of a spell of a minute or more starts the turn
   // with its action already gone to the casting, stored now so the board's
   // pips and GAME STATE show it before anything is spent (long-casting.ts).
@@ -2302,7 +2404,7 @@ function advancePointer(
   if (typeof options?.announce === "function") {
     // The lair's count passed is said as on the plain line, which the
     // console's end_turn posted before it took this one.
-    tableNote(campaign, `${options.announce(landedOn, dyingNote(stillDying(campaign.id, dyingPassed)))}${lairOpen(encounter) ? LAIR_NOTE : ""}${owedNote}`, "cue-battle");
+    tableNote(campaign, `${options.announce(landedOn, dyingNote(stillDying(campaign.id, dyingPassed)))}${lairOpen(encounter) ? LAIR_NOTE : ""}${owedNote}${keptNote(campaign, landedOn)}`, "cue-battle");
   } else if (options?.announce !== false) {
     // A stopped walk's next turn is the next round's.
     announceTurn(campaign, encounter, `${lairOpen(encounter) ? LAIR_NOTE : ""}${owedNote}`, dyingNote(stillDying(campaign.id, dyingPassed)), encounter.round + (stop ? 1 : 0));
@@ -2467,13 +2569,14 @@ function playSkippedEnemyNow(
     }
     return allowed.reason === "surprised" ? [standStillLine(name, { why: "surprised" })] : [];
   }
-  // An NPC travelling with the party (src/lib/dm/party-npcs-fight.ts) is a
-  // person, not a monster: whether they strike is the narrator's to play,
-  // and an order to hold is heard. A turn nobody played, they hold rather
-  // than the server swinging for them.
-  if (enemy.npcId && sideOf(live, "enemy", enemy.id, enemy) === "party") {
-    return [standStillLine(name, { why: "other" })];
+  // An NPC at the party's side (src/lib/dm/party-npcs-fight.ts) fights beside
+  // it as the turn below plays anyone, unless something keeps them out.
+  const ally = Boolean(enemy.npcId) && sideOf(live, "enemy", enemy.id, enemy) === "party";
+  const keptOut = ally ? allyKeepsOut(live, enemy, name) : null;
+  if (keptOut) {
+    return keptOut;
   }
+  const stay = ally && enemy.currentHp <= enemy.maxHp * ALLY_STAYS_AT;
   // Turned, fleeing Fear or told to flee, it spends its turn running: its
   // attack was played here and refused, so it stood still (issue #621).
   const fled = fleeTurn(campaign, turn, enemy, sheets, sheetsById);
@@ -2547,7 +2650,9 @@ function playSkippedEnemyNow(
   // the server played only ever swung an attack, so a dragon the storyteller
   // skipped never breathed. Not for a creature lashing out in Confusion or
   // under a Dominate spell's order, which says whom it attacks.
-  const special = forced ? null : playStandInSpecial(campaign, turn, enemy.id, ranked, name, sheets, sheetsById);
+  // A person's turn is a plain attack: what else their block holds is spent
+  // when the GM plays it.
+  const special = forced || ally ? null : playStandInSpecial(campaign, turn, enemy.id, ranked, name, sheets, sheetsById);
   if (special) {
     // The recharge it spent shows on the GM's Hand and the tracker at once.
     publishEncounter(campaign.id);
@@ -2566,7 +2671,7 @@ function playSkippedEnemyNow(
       JSON.stringify({ enemyId: enemy.id, targetCharacterId: targetId, ...(attack ? { attack } : {}) }),
       sheets,
       sheetsById,
-      { anySide: Boolean(lash), pickAttack: true },
+      { anySide: Boolean(lash), pickAttack: true, ...(stay ? { stay: true } : {}) },
     );
     const targetName = resolveCombatant(campaign.id, live, targetId)?.name ?? foes.find((foe) => foe.id === targetId)?.name ?? sheetsById.get(targetId)?.name ?? "a hero";
     if (!result.error) {
@@ -2587,7 +2692,7 @@ function playSkippedEnemyNow(
       return lines;
     }
     const stop = attackStopOf(result.stop);
-    if (stop === "target") {
+    if (stop === "target" || (stay && (stop === "held" || stop === "reach" || stop === "range" || stop === "sight"))) {
       continue;
     }
     const still: StandStill = stop
@@ -2603,7 +2708,7 @@ function playSkippedEnemyNow(
     lines.push(standStillLine(name, still));
     return lines;
   }
-  return [...lines, standStillLine(name, { why: "no_target" })];
+  return [...lines, stay ? allyHoldsLine(name, "out_of_reach") : standStillLine(name, { why: "no_target" })];
 }
 
 // The auto-act fallback: enemies the model skipped this turn take their
@@ -2650,6 +2755,16 @@ export function autoActSkippedEnemies(
   }
   postSkippedNote(campaign, turn, notes, play);
   return rest;
+}
+
+// What the GM left of the legendary actions a hero's turn's end offered
+// (legendary-offer.ts), played and said to the table. A person at the console
+// takes them from their Hand's cards; "play the rest for me" plays them here.
+function playLegendaryLeft(campaign: Campaign, turn: DmTurn) {
+  const sheets = fieldedSheets(campaign);
+  for (const line of spendLegendaryLeft(campaign, turn, sheets, new Map(sheets.map((sheet) => [sheet.id, sheet])))) {
+    tableNote(campaign, `${LEGENDARY_NOTE} ${line}`, "cue-battle");
+  }
 }
 
 function postSkippedNote(campaign: Campaign, turn: DmTurn, notes: string[], play: boolean) {
@@ -2745,6 +2860,14 @@ function advanceAfterNarration(campaign: Campaign, turn?: DmTurn) {
   if (!encounter || !encounter.orderReady || encounter.id !== combat.encounterId) {
     return;
   }
+  // The legendary actions offered as the last hero's turn ended and not
+  // taken come first: that turn's end is before anyone else's.
+  if (turn) {
+    playLegendaryLeft(campaign, turn);
+    if (!refreshFight(campaign, encounter)) {
+      return;
+    }
+  }
   // The enemies a pass outside this turn left due, which the model may have
   // played: the backstop plays the rest, and the turn they held up begins.
   if (turn && enemiesDue(encounter).length) {
@@ -2792,7 +2915,12 @@ function advanceAfterNarration(campaign: Campaign, turn?: DmTurn) {
     // with what waited for the enemies it handed over (issue 713).
     const live = getActiveEncounter(campaign.id);
     if (live && !finishPass(campaign, undefined, handoff.dying ?? [])) {
-      announceTurn(campaign, live, lairOpen(live) ? LAIR_NOTE : "", dyingNote(stillDying(campaign.id, handoff.dying ?? [])));
+      const ended = turn.resolvedCharacterIds.flatMap((id) => {
+        const why = takeTurnEndReason(turn.id, id);
+        const name = why ? live.order.find((entry) => entry.kind === "pc" && entry.characterId === id)?.name : undefined;
+        return why && name ? [turnEndLine(name, why)] : [];
+      })[0];
+      announceTurn(campaign, live, lairOpen(live) ? LAIR_NOTE : "", `${ended ? ` ${ended}` : ""}${dyingNote(stillDying(campaign.id, handoff.dying ?? []))}`);
     }
     // The turn they led to is one its owner cannot take: it is ended below,
     // now. A wake alone could find nothing posted since this turn's
@@ -2848,7 +2976,8 @@ function advanceAfterNarration(campaign: Campaign, turn?: DmTurn) {
   if (!refreshFight(campaign, encounter)) {
     return;
   }
-  const moved = advancePointer(campaign, encounter);
+  const why = resolved && !stuck ? takeTurnEndReason(turn?.id, current.characterId) : null;
+  const moved = advancePointer(campaign, encounter, why ? { announce: turnEndsAnnounce(current, why) } : undefined);
   if (!moved || moved.ended) {
     return;
   }
@@ -2908,6 +3037,8 @@ function followTurn(campaign: Campaign, turn?: DmTurn) {
   if (wakeForNextTurn(campaign) || !turn) {
     return;
   }
+  // Nobody is woken to be offered the legendary action this pass opened.
+  playLegendaryLeft(campaign, turn);
   const encounter = getActiveEncounter(campaign.id);
   if (encounter && enemiesDue(encounter).length) {
     playEnemiesDue(campaign, turn);
@@ -2919,7 +3050,7 @@ function followTurn(campaign: Campaign, turn?: DmTurn) {
 
 // Whether the turn rests on a player character who cannot take it (down,
 // incapacitated, surprised), read fresh.
-function turnStuck(campaign: Campaign): boolean {
+export function turnStuck(campaign: Campaign): boolean {
   const encounter = getActiveEncounter(campaign.id);
   const current = encounter?.orderReady ? encounter.order[encounter.turnIndex] : undefined;
   if (!encounter || current?.kind !== "pc") {
@@ -3033,6 +3164,37 @@ function endsTurnAnnounce(from: OrderEntry): PassAnnounce {
   return (next, dying) => passTurnLine(`${from.name} ends their turn.`, from, next, dying);
 }
 
+// A hero's turn that ended with no End turn pressed says which of the two
+// other ways it ended (turn-end-reason-logic.ts): before, the table read only
+// "It is now Ilvane's turn" and could not tell why Grusha's was over with
+// movement left (arc run 2026-12-26, F48).
+function turnEndsAnnounce(from: OrderEntry, why: TurnEndReason): PassAnnounce {
+  return (next, dying) => passTurnLine(turnEndLine(from.name, why), from, next, dying);
+}
+
+// Why the turn a DM turn resolved ended, kept until its pass is said. In
+// memory only: a restart between the narration and the pass costs the reason
+// and nothing else.
+const turnEndReasons = new Map<string, { sheetId: string; why: TurnEndReason }>();
+const REASONS_KEPT = 50;
+
+function noteTurnEndReason(turnId: string, sheetId: string, why: TurnEndReason) {
+  turnEndReasons.delete(turnId);
+  turnEndReasons.set(turnId, { sheetId, why });
+  if (turnEndReasons.size > REASONS_KEPT) {
+    turnEndReasons.delete([...turnEndReasons.keys()][0]);
+  }
+}
+
+function takeTurnEndReason(turnId: string | undefined, sheetId: string): TurnEndReason | null {
+  const kept = turnId ? turnEndReasons.get(turnId) : undefined;
+  if (!turnId || !kept || kept.sheetId !== sheetId) {
+    return null;
+  }
+  turnEndReasons.delete(turnId);
+  return kept.why;
+}
+
 // The names of the characters among these who roll a death save as the turn
 // passes them (src/lib/dm/death.ts rollDeathSave): at 0 HP, neither stable
 // nor dead.
@@ -3074,8 +3236,14 @@ function dyingNote(names: string[]): string {
 function announceTurn(campaign: Campaign, encounter: Encounter, extra = "", dying = "", round = encounter.round) {
   const current = encounter.order[encounter.turnIndex];
   if (current) {
-    tableNote(campaign, `${dying ? `${dying.trim()} ` : ""}It is now ${current.name}'s turn (round ${round}).${extra}`, "cue-battle");
+    tableNote(campaign, `${dying ? `${dying.trim()} ` : ""}It is now ${current.name}'s turn (round ${round}).${extra}${keptNote(campaign, current)}`, "cue-battle");
   }
+}
+
+// What the player whose turn it now is said they do as the fight broke out
+// (kept-deeds.ts), on whichever line says the turn is theirs.
+function keptNote(campaign: Campaign, entry: OrderEntry): string {
+  return entry.kind === "pc" ? keptForTable(campaign.id, entry.characterId) : "";
 }
 
 function tableNote(campaign: Campaign, content: string, glyph: SystemGlyph) {
@@ -3320,8 +3488,10 @@ function nearestTo(sheetId: string, encounterId: string, enemies: EncounterEnemy
 // runs as a turn of its own (fight-events.ts asEventTurn), so an event it
 // brings on goes back with the round it began.
 // "held": the move waits on a watcher's stop (src/lib/dm/turn-hold.ts).
-export function endOwnTurn(campaignId: string, userId: string): boolean | "held" {
-  return asEventTurn(campaignId, () => endOwnTurnNow(campaignId, userId));
+// `why`: the turn ended with no End Turn pressed (the walk that spent the
+// last of it, battle-map/move), and its line says so.
+export function endOwnTurn(campaignId: string, userId: string, why?: TurnEndReason): boolean | "held" {
+  return asEventTurn(campaignId, () => endOwnTurnNow(campaignId, userId, why));
 }
 
 // The held move, once its stop has closed (turn-hold.ts runHeldMove).
@@ -3332,7 +3502,7 @@ export function endHeldOwnTurn(campaignId: string, characterId: string): boolean
   });
 }
 
-function endOwnTurnNow(campaignId: string, userId: string): boolean | "held" {
+function endOwnTurnNow(campaignId: string, userId: string, why?: TurnEndReason): boolean | "held" {
   const campaign = getCampaignById(campaignId);
   const encounter = getActiveEncounter(campaignId);
   if (!campaign || !encounter || !encounter.orderReady) {
@@ -3358,16 +3528,33 @@ function endOwnTurnNow(campaignId: string, userId: string): boolean | "held" {
   if (attackRollWithPlayer(listOpenPendingRolls(campaignId), current.characterId, fightNow(encounter))) {
     return false;
   }
+  // Their own move is still with the GM (own-line-waits-logic.ts): ended
+  // now, the reply that answers it would find the turn gone.
+  if (ownMoveWithGm(campaignId, current.characterId)) {
+    return false;
+  }
   // A watcher who could answer a save this move rolls: the move waits on
   // their choice (src/lib/dm/turn-hold.ts).
   if (holdMoveForWatch(campaign, encounter, current.characterId)) {
     return "held";
   }
-  return passOwnTurn(campaign, current.characterId);
+  return passOwnTurn(campaign, current.characterId, why);
+}
+
+// Whether the hero's own move since the GM last narrated is still waiting on
+// a GM reply that is owed or running. With no reply on its way (a person
+// runs the table, or the reply failed and the table reads its retry line)
+// nothing is being answered, and End turn is taken as before: a hold with
+// nothing to end it would lock the player in.
+export function ownMoveWithGm(campaignId: string, characterId: string): boolean {
+  if (getDmStatus(campaignId) === "idle" && !turnRequested(campaignId)) {
+    return false;
+  }
+  return ownLineWaiting(listRecentMessages(campaignId, 50), characterId) !== null;
 }
 
 // The move off a character's turn as their End Turn makes it.
-function passOwnTurn(campaign: Campaign, characterId: string): boolean {
+function passOwnTurn(campaign: Campaign, characterId: string, why?: TurnEndReason): boolean {
   const encounter = getActiveEncounter(campaign.id);
   const current = encounter?.orderReady ? encounter.order[encounter.turnIndex] : undefined;
   if (!encounter || current?.kind !== "pc" || current.characterId !== characterId) {
@@ -3383,7 +3570,7 @@ function passOwnTurn(campaign: Campaign, characterId: string): boolean {
   // again (idledOut). The pass below saves it.
   delete encounter.legendary.idle;
   const holder = turnHolder(campaign.id);
-  const moved = advancePointer(campaign, encounter, { announce: endsTurnAnnounce(current) });
+  const moved = advancePointer(campaign, encounter, { announce: why ? turnEndsAnnounce(current, why) : endsTurnAnnounce(current) });
   if (!moved) {
     return false;
   }
@@ -3432,6 +3619,9 @@ export function endTurnRefusal(campaignId: string, userId: string): string {
     if (withPlayer && !enemiesOwedTurn(encounter).length && !ahead.length) {
       return endTurnWaitsLine(withPlayer);
     }
+    if (!enemiesOwedTurn(encounter).length && !ahead.length && ownMoveWithGm(campaignId, current.characterId)) {
+      return endTurnAnsweringLine(current.name);
+    }
     const waiting = owedNamesForTable(encounter, ahead);
     if (waiting.length) {
       const one = waiting.length === 1;
@@ -3449,6 +3639,12 @@ export function handOnEnemyTurns(campaign: Campaign, turn: DmTurn, play: boolean
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter || !encounter.orderReady) {
     return "No fight is running.";
+  }
+  if (play) {
+    playLegendaryLeft(campaign, turn);
+    if (!refreshFight(campaign, encounter)) {
+      return null;
+    }
   }
   const due = encounter.legendary.due ?? [];
   delete encounter.legendary.due;

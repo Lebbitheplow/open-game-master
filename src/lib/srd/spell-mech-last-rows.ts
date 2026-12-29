@@ -35,10 +35,10 @@ export const SRD_LAST_ROWS: Record<string, SpellMech> = {
   // (src/lib/srd/condition-effects-last.ts) that the engine reads.
   "freedom of movement": { resolution: "buff", buff: { condition: "freedom of movement", target: "ally", rounds: HOUR } },
   "spider climb": { resolution: "buff", buff: { condition: "spider climb", target: "ally", rounds: HOUR } },
-  "water walk": { resolution: "buff", buff: { condition: "water walk", target: "allies", rounds: HOUR } },
+  "water walk": { resolution: "buff", buff: { condition: "water walk", target: "allies", rounds: HOUR }, targets: { count: 10 } },
   // Up to ten willing creatures breathe underwater for 24 hours; the
   // condition is the one a Potion of Water Breathing lays, which drowning reads.
-  "water breathing": { resolution: "buff", buff: { condition: "water breathing", target: "allies", rounds: 24 * HOUR } },
+  "water breathing": { resolution: "buff", buff: { condition: "water breathing", target: "allies", rounds: 24 * HOUR }, targets: { count: 10 } },
   jump: { resolution: "buff", buff: { condition: "jumping", target: "ally", rounds: MINUTE } },
   "see invisibility": { resolution: "buff", buff: { condition: "see invisibility", target: "self", rounds: HOUR } },
   // Read by src/lib/language/understands-logic.ts: what a hero under them
@@ -57,7 +57,8 @@ export const SRD_LAST_ROWS: Record<string, SpellMech> = {
     buff: { condition: "invisible", target: "self", rounds: HOUR },
     note: "An illusory double appears where the caster stands; the invisibility ends if they attack or cast a spell.",
   },
-  "wind walk": { resolution: "buff", buff: { condition: "wind walk", target: "allies", rounds: 8 * HOUR } },
+  // "You and up to ten willing creatures".
+  "wind walk": { resolution: "buff", buff: { condition: "wind walk", target: "allies", rounds: 8 * HOUR, withCaster: true }, targets: { count: 11 } },
 
   // Areas the board holds (src/lib/battlemap/zones-spells.ts); the spell
   // itself is cast with use_spell_slot at atX/atY.
@@ -107,8 +108,16 @@ export const SRD_LAST_ROWS: Record<string, SpellMech> = {
   },
   imprisonment: {
     resolution: "save", save: "wis", noDamage: true,
-    condition: { name: "imprisoned" },
-    note: "The chosen prison (burial, chaining, hedged prison, minimus containment, slumber) is the caster's to narrate; the creature is out of the fight until the spell is dispelled.",
+    condition: {
+      name: "imprisoned (burial)",
+      variants: ["imprisoned (burial)", "imprisoned (chaining)", "imprisoned (hedged prison)", "imprisoned (minimus containment)", "imprisoned (slumber)"],
+      // Chains restrain and sleep is unconsciousness; the other three shut
+      // the creature away where nothing reaches it.
+      choices: { chaining: ["restrained"], slumber: ["unconscious"] },
+    },
+    sparesSaved: true,
+    dispelLevel: 9,
+    note: "Pass condition: burial, hedged prison or minimus containment (shut away: no actions, and nothing can target it), chaining (restrained, and it cannot move or be moved, but it still acts and can be attacked) or slumber (asleep, and it cannot be awoken). A creature that saves is immune to this caster's Imprisonment. Only a 9th-level Dispel Magic ends it.",
   },
   maze: {
     resolution: "save", save: "int", noDamage: true,

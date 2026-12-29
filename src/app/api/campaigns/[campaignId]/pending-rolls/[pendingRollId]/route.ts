@@ -32,6 +32,11 @@ const submitSchema = z.union([
       .max(120),
   }),
   z.object({ fallback: z.literal("digital") }),
+  // The answer to the ask before an opportunity attack, for a client that
+  // sends every card's answer here: strike false lets it go. The card's own
+  // door is the opportunity route beside this one; a client that knew only
+  // this door could not say no (arc run 2026-12-26, F83).
+  z.object({ strike: z.boolean() }),
 ]);
 
 // A player (or, for the digital fallback, the owner) resolves a parked
@@ -80,6 +85,9 @@ export async function POST(
   }
   // A screen that knows nothing of Portent shows this roll as one to type in:
   // the server throws it, so the table is never left on a refused answer.
+  if ("strike" in parsed.data && pending.parkedFor !== "opportunity") {
+    return Response.json({ error: t("Invalid roll submission.") }, { status: 400 });
+  }
   const isFallback = "fallback" in parsed.data || pending.parkedFor === "foretold";
   const isRoller = pending.userId === context.user.id;
   // Whoever runs the story can force the digital fallback when a player is
@@ -91,10 +99,13 @@ export async function POST(
   }
 
   // The ask before an opportunity attack holds no dice. A screen that knows
-  // nothing of it draws it as a roll, and whatever it sends is a Strike, the
-  // swing the clock would take (opportunity-ask-timer.ts).
+  // nothing of it draws it as a roll, and what it sends is a Strike, the
+  // swing the clock would take (opportunity-ask-timer.ts), unless it says
+  // strike: false.
   if (pending.parkedFor === "opportunity") {
-    const struck = await answerOpportunityAsk(context.campaign, pending, { strike: true });
+    // Only the character's own player lets it go, as on the card's route.
+    const strike = !("strike" in parsed.data) || parsed.data.strike || !isRoller;
+    const struck = await answerOpportunityAsk(context.campaign, pending, { strike });
     return struck ? Response.json(forSeat(context, landedBody(struck))) : Response.json({ error: "That roll was already resolved." }, { status: 409 });
   }
 

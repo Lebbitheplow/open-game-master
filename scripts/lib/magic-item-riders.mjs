@@ -23,7 +23,12 @@
 //   onHit        a save the creature hit makes or takes a condition: { vs
 //                (creature types), save (ability), dc, condition }
 //   wounds       a hit wounds the creature once per turn (Sword of Wounding)
+//   kindles      its extra dice ride only while it is lit, a bonus action and
+//                its command word (src/lib/dm/kindle-item.ts)
 //   oath         the Oathbow's sworn enemy (src/lib/dm/oathbow.ts)
+//   finish       destroys a creature of these types the hit leaves at so many
+//                hit points or fewer (src/lib/dm/gear-finish.ts): { vs,
+//                hpAtMost, onNatural20, save: { ability, dc }, frightens }
 // cursed: attuning curses the wearer, and the attunement cannot be ended
 //   (nor the item set aside) until remove curse or similar magic.
 // armor:
@@ -33,6 +38,13 @@
 //   proficientAnyway  worn as if trained (Elven Chain)
 //   critProof         a critical hit against the wearer is a normal hit
 //                     (Adamantine Armor)
+//   rangedAc          more AC against ranged attacks (Arrow-Catching Shield)
+//   cannotDoff        once worn it stays on until remove curse (Demon Armor)
+
+// Items whose text holds a command word for something other than what use_item
+// spends on them: the orb's spells need none once it is controlled ("speak its
+// command word" is how it is mastered), and the staff speaks to a tree.
+export const SPEAKS_FOR_LESS = new Set(["orb of dragonkind", "staff of the woodlands"]);
 
 const d = (dice, type, extra = {}) => ({ dice, type, ...extra });
 
@@ -52,7 +64,7 @@ export const GEAR_RIDERS = {
       extra: [d("1d8", "weapon", { ranged: true }), d("1d8", "weapon", { ranged: true, vs: ["giant"] })],
     },
   },
-  "flame tongue": { weapon: { extra: [d("2d6", "fire")] } },
+  "flame tongue": { weapon: { kindles: true, extra: [d("2d6", "fire")] } },
   "frost brand": { weapon: { extra: [d("1d6", "cold")] } },
   // "When you hit a giant with it, the giant takes an extra 2d6 damage of
   // the weapon's type and must succeed on a DC 15 Strength saving throw or
@@ -62,12 +74,23 @@ export const GEAR_RIDERS = {
   "holy avenger": { weapon: { bonus: 3, extra: [d("2d10", "radiant", { vs: ["fiend", "undead"] })] } },
   "javelin of lightning": { weapon: {} },
   "luck blade": { weapon: { bonus: 1 } },
-  "mace of disruption": { weapon: { extra: [d("2d6", "radiant", { vs: ["fiend", "undead"] })] } },
+  // "If the target has 25 hit points or fewer after taking this damage, it
+  // must succeed on a DC 15 Wisdom saving throw or be destroyed. On a
+  // successful save, the creature becomes frightened of you".
+  "mace of disruption": {
+    weapon: {
+      extra: [d("2d6", "radiant", { vs: ["fiend", "undead"] })],
+      finish: { vs: ["fiend", "undead"], hpAtMost: 25, save: { ability: "wis", dc: 15 }, frightens: true },
+    },
+  },
   "mace of smiting": {
     weapon: {
       bonus: 1,
       bonusVs: { types: ["construct"], bonus: 3 },
       critExtra: [d("2d6", "bludgeoning"), d("2d6", "bludgeoning", { vs: ["construct"] })],
+      // "If a construct has 25 hit points or fewer after taking this damage,
+      // it is destroyed."
+      finish: { vs: ["construct"], hpAtMost: 25, onNatural20: true },
     },
   },
   "mace of terror": { weapon: {} },
@@ -99,8 +122,8 @@ export const GEAR_RIDERS = {
   "armor of invulnerability": { armor: {} },
   "armor of resistance": { armor: {} },
   "armor of vulnerability": { armor: {}, cursed: true },
-  "arrow-catching shield": { armor: {} },
-  "demon armor": { armor: { bonus: 1 }, cursed: true },
+  "arrow-catching shield": { armor: { rangedAc: 2 } },
+  "demon armor": { armor: { bonus: 1, cannotDoff: true }, cursed: true },
   "dragon scale mail": { armor: {} },
   "dwarven plate": { armor: { bonus: 2 } },
   "elven chain": { armor: { bonus: 1, proficientAnyway: true } },
@@ -249,6 +272,12 @@ const ARMOR_DEFAULTS = {
   shield: "Shield",
 };
 const titled = (text) => text.replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
+
+// Charges spent as part of a hit, which take no action of their own: "When you
+// hit with a melee attack using it, you can expend up to 3 of its charges"
+// (Staff of Striking), "On a hit ... you can expend 1 charge" (Staff of
+// Withering).
+export const SPENT_ON_A_HIT = new Set(["staff of striking", "staff of withering"]);
 
 export function categoryBase(category) {
   const match = /^(weapon|armor)\s*\((.+)\)\s*$/i.exec(String(category ?? "").trim());

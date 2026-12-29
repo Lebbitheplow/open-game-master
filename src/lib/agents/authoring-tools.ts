@@ -1,7 +1,7 @@
 // Workshop authoring over MCP: a GM's own AI client (Claude Code, Codex, any
 // MCP client connected under Settings > Connected agents) drafts a monster,
-// a spell, an item, a feat, a roll table, a lore entry or a WorldForge entry
-// into a workshop the GM owns.
+// a spell, an item, a feat, a roll table, a lore entry, a WorldForge entry,
+// or a link or a timeline event of its world, into a workshop the GM owns.
 //
 // Each tool is the editor's own route, called as the GM
 // (src/lib/agents/workbench.ts), so it runs the same zod schemas and the
@@ -16,6 +16,9 @@
 //     entry another author has open is refused until they close it, and an
 //     update names what it was written over (base), so the route refuses a
 //     save over another author's newer one with the same 409 an editor gets;
+//   - for a link or a timeline event, which the world's route reads through
+//     a floor that drops what it cannot read without a word, the refusals
+//     that floor leaves unsaid (authoring-world-logic.ts);
 //   - the drafted-by-a-model provenance on whatever is saved
 //     (src/lib/provenance/provenance-logic.ts; the ai-draft tag on a lore or
 //     WorldForge entry, which keeps no data of its own), and the
@@ -50,9 +53,11 @@ import { baseRefusal, refusalText, savedText, turnRefusal, workshopRefusal, type
 import { activeCoauthorIds, lastEdit, roleInWorkshop, shelfOwnerFor } from "@/lib/db/workshop-coauthors";
 import { workshopClaims } from "@/lib/workshop/editing-claims";
 import { claimKey, type ClaimKind } from "@/lib/workshop/editing-claims-logic";
+import { eventProblem, eventRow, eventSavedText, eventsRead, linkProblem, linkRow, linkSavedText, linksRead, type WorldRows } from "@/lib/agents/authoring-world-logic";
 import { boundResultText } from "@/lib/agents/agent-results";
 import type { ConnectionGrant } from "@/lib/agents/grants";
 import { WORLD_LORE_CATEGORIES } from "@/lib/dm/world-lore-logic";
+import { LINK_LABELS, VERACITIES } from "@/lib/worldforge/model";
 import { ID, pick, seg, type Args, type WorkbenchTool } from "@/lib/agents/workbench-kit";
 
 const OPEN_OBJECT = { type: "object", additionalProperties: true } as const;
@@ -100,10 +105,41 @@ function savedAtOf(workshopId: string, what: string, row: Record<string, unknown
   return typeof row.updatedAt === "string" ? row.updatedAt : "";
 }
 
+// The world as the link and event checks read it.
+function worldRowsOf(workshopId: string): WorldRows {
+  const { doc, entities } = worldView(workshopId);
+  return { links: doc.links, events: doc.events, calendars: doc.calendars, names: new Map(entities.map((entity) => [entity.ref, entity.name])) };
+}
+
+// A link or an event is a row of the world's document, not a record the
+// editors hold one at a time, so there is no turn to wait for: the row's
+// own base is what keeps another author's change (ops.ts).
+function rowGuard(problem: (args: Args, world: WorldRows, shared: boolean) => string | null) {
+  return (grant: ConnectionGrant, args: Args) => {
+    const refused = ownWorkshop(grant, args);
+    if (refused) return refused;
+    const workshopId = String(args.workshopId);
+    return problem(args, worldRowsOf(workshopId), activeCoauthorIds(workshopId).length > 0);
+  };
+}
+
+const rowIdCheck = (a: Args) =>
+  a.id === undefined || (typeof a.id === "string" && ID.test(a.id)) ? null : JSON.stringify({ error: "id is the row's id as odm_workshop_drafts lists it.", field: "id", retry: true, saved: null });
+
+// One row saved as the editor saves it: a row operation against the base
+// the agent read (null: a new row, or an update in a workshop of one).
+const rowOp = (slice: "links" | "events", row: Record<string, unknown>, a: Args) => ({
+  ops: { [slice]: { upsert: [{ row: { ...row, ...(typeof a.id === "string" ? { id: a.id } : {}) }, base: typeof a.base === "string" ? a.base : null }], remove: [] } },
+});
+
+const rowBaseProp = (what: string) => ({ base: { type: "string", description: `With an id: the base odm_workshop_drafts (what: ${what}) gave for this row when you read it. A change another author made since is then refused, never written over. A shared workshop needs it.` } });
+
 const LIST_KEYS: Record<string, string> = { monsters: "monsters", spells: "entries", items: "entries", feats: "entries", tables: "tables", lore: "entries" };
 
 // The read, with each entry's savedAt: what an update sends as its base.
 function withSavedAt(text: string, args: Args): string {
+  if (args.what === "links") return boundResultText(linksRead(text, args.about));
+  if (args.what === "events") return boundResultText(eventsRead(text, args.about));
   const key = LIST_KEYS[String(args.what)];
   if (!key) return boundResultText(text);
   try {
@@ -189,8 +225,12 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
     name: "odm_workshop_drafts",
     scope: "read",
     description:
-      "Read what a workshop you own or co-author holds, to draft beside it or update it: what is monsters (your bestiary), spells, items or feats (your homebrew shelf), tables (its roll tables), lore (its lore entries) or world (its WorldForge, whose types[].id is the typeId a new entry takes). Entries come back in the shape the drafting tool for their kind sends (odm_draft_monster, odm_draft_homebrew, odm_draft_roll_table, odm_draft_lore, odm_draft_world_entry), each with its savedAt: in a shared workshop an update sends it as base.",
-    properties: { ...workshopIdProp, what: { type: "string", enum: ["monsters", "spells", "items", "feats", "tables", "lore", "world"] } },
+      "Read what a workshop you own or co-author holds, to draft beside it or update it: what is monsters (your bestiary), spells, items or feats (your homebrew shelf), tables (its roll tables), lore (its lore entries), world (its WorldForge, whose types[].id is the typeId a new entry takes), links (the world's links between entries, each end by ref and name) or events (its Timeline, with the calendars a year may count in). Entries come back in the shape the drafting tool for their kind sends (odm_draft_monster, odm_draft_homebrew, odm_draft_roll_table, odm_draft_lore, odm_draft_world_entry, odm_draft_world_link, odm_draft_world_event), each with its savedAt (a link or an event: its base): in a shared workshop an update sends it as base.",
+    properties: {
+      ...workshopIdProp,
+      what: { type: "string", enum: ["monsters", "spells", "items", "feats", "tables", "lore", "world", "links", "events"] },
+      about: { type: "string", description: "With links or events: an entry's ref, to read only the links that touch it or the events that name it." },
+    },
     required: ["workshopId", "what"],
     method: "GET",
     guard: ownWorkshop,
@@ -210,8 +250,11 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
           return `/api/campaigns/${id}/lore?for=model`;
         case "world":
           return `/api/campaigns/${id}/world`;
+        case "links":
+        case "events":
+          return `/api/campaigns/${id}/world?lean=1`;
         default:
-          throw new Error("what is one of monsters, spells, items, feats, tables, lore or world.");
+          throw new Error("what is one of monsters, spells, items, feats, tables, lore, world, links or events.");
       }
     },
   },
@@ -343,6 +386,7 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
       tags: { type: "array", items: { type: "string" } },
       fields: OPEN_OBJECT,
       hiddenTruth: { type: "string" },
+      say: { type: "string", maxLength: 80, description: "How the name is said, like \"shoo-LAN\"." },
       unheard: { type: "boolean", description: "A new faction or god only: the party has not heard of it yet, so no player sees it until the story names it or the GM shows it in Factions." },
       base: { ...OPEN_OBJECT, description: "With ref, in a shared workshop: the entry's fields as odm_workshop_drafts showed them (name, article, aliases, tags, fields, hiddenTruth). A field another author changed since is kept, and a field you both changed is refused with theirs." },
     },
@@ -360,12 +404,63 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
       const sent = Array.isArray(a.tags) ? a.tags.filter((tag): tag is string => typeof tag === "string") : null;
       const existing = sent === null && typeof a.ref === "string" ? worldView(String(a.workshopId)).entities.find((entity) => entity.ref === a.ref) : null;
       return {
-        ...pick(a, ["typeId", "name", "article", "aliases", "fields", "hiddenTruth", ...(a.ref ? ["base"] : [])]),
+        ...pick(a, ["typeId", "name", "article", "aliases", "fields", "hiddenTruth", "say", ...(a.ref ? ["base"] : [])]),
         tags: withAiTag(sent ?? existing?.tags ?? []),
         ...(a.unheard === true && !a.ref ? { hidden: true } : {}),
         canon: "draft",
       };
     },
     ...answers("world", (a) => Boolean(a.ref)),
+  },
+  {
+    name: "odm_draft_world_link",
+    scope: "campaigns",
+    description:
+      "Create or update a link between two WorldForge entries of the workshop, as the entry page's Links saves it: from stands to to as label says (\"Mira\" \"member of\" \"The Saltcoats\"). from and to are entries' refs (odm_workshop_drafts what: world). label is free words; the world's own are " +
+      LINK_LABELS.join(", ") +
+      ". A family, rank or alliance label reads back from the other end by itself (parent of as child of), so say it once. veracity: known (common knowledge, the default), hidden (true, but the world does not know) or believed (the world thinks so, and it is not true). rank is a member's standing, on a member of link only. With id it changes that link, keeping what you leave out. A link has no draft state: it is part of the workshop's world once saved.",
+    properties: {
+      ...workshopIdProp,
+      id: { type: "string", description: "Update this link (its id from odm_workshop_drafts what: links). Left out, a new one is made." },
+      ...rowBaseProp("links"),
+      from: { type: "string", description: "The first entry's ref, like \"npc:...\"." },
+      to: { type: "string", description: "The second entry's ref." },
+      label: { type: "string", maxLength: 60 },
+      veracity: { type: "string", enum: [...VERACITIES] },
+      oneway: { type: "boolean", description: "Shown on the first entry only, never read back from the second." },
+      rank: { type: "string", maxLength: 60 },
+    },
+    required: ["workshopId"],
+    method: "PATCH",
+    check: rowIdCheck,
+    guard: rowGuard(linkProblem),
+    path: (a) => `/api/campaigns/${seg(a.workshopId)}/world?lean=1`,
+    body: (a) => rowOp("links", linkRow(typeof a.id === "string" ? worldView(String(a.workshopId)).doc.links.find((link) => link.id === a.id) : undefined, a), a),
+    shape: linkSavedText,
+    refusal: (status: number, text: string) => refusalText(status, text),
+  },
+  {
+    name: "odm_draft_world_event",
+    scope: "campaigns",
+    description:
+      "Create or update an event on the workshop's WorldForge Timeline, as the Timeline saves it. title names it; body tells it; era is the age it falls in, in the world's words; when is its year, { calendarId, yearNum } counted in one of the world's calendars (odm_workshop_drafts what: events lists them) or { year } said in words; refs are the refs of the entries it names, which then show it on their pages. With id it changes that event, keeping what you leave out. Every event this tool writes is saved as a draft (canon: draft), so the storyteller does not treat it as established until the GM makes it canon.",
+    properties: {
+      ...workshopIdProp,
+      id: { type: "string", description: "Update this event (its id from odm_workshop_drafts what: events). Left out, a new one is made." },
+      ...rowBaseProp("events"),
+      title: { type: "string", maxLength: 120 },
+      body: { type: "string" },
+      era: { type: "string", maxLength: 60 },
+      when: { type: "object", properties: { calendarId: { type: "string" }, yearNum: { type: "number" }, year: { type: "string", maxLength: 40 } }, additionalProperties: false },
+      refs: { type: "array", items: { type: "string" } },
+    },
+    required: ["workshopId"],
+    method: "PATCH",
+    check: rowIdCheck,
+    guard: rowGuard(eventProblem),
+    path: (a) => `/api/campaigns/${seg(a.workshopId)}/world?lean=1`,
+    body: (a) => rowOp("events", eventRow(typeof a.id === "string" ? worldView(String(a.workshopId)).doc.events.find((event) => event.id === a.id) : undefined, a), a),
+    shape: eventSavedText,
+    refusal: (status: number, text: string) => refusalText(status, text),
   },
 ];

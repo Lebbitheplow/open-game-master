@@ -63,6 +63,16 @@ export function turnLedger(campaignId: string, turnId: string, key: string): Rec
   return payload?.result ?? null;
 }
 
+// Whether what a turn's ledger said under this key was taken back with the
+// turn. A turn with no such line (another campaign's, after a copy) took
+// nothing back.
+export function ledgerTakenBack(campaignId: string, turnId: string, key: string): boolean {
+  const rows = getDatabase()
+    .prepare(`SELECT reverted_at FROM turn_changes WHERE campaign_id = ? AND turn_id = ? AND kind = 'ledger' AND json_extract(payload_json, '$.key') = ?`)
+    .all(campaignId, turnId, key) as Array<{ reverted_at: string | null }>;
+  return rows.length > 0 && rows.every((row) => row.reverted_at !== null);
+}
+
 export function writeTurnLedger(campaignId: string, turnId: string, key: string, result: Record<string, unknown>) {
   recordTurnChange(campaignId, turnId, "ledger", { key, result, line: "" });
 }

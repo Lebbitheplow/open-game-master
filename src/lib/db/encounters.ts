@@ -24,6 +24,8 @@ import { isConditionNamed } from "@/lib/srd/feature-names";
 import { pickedGender } from "@/lib/actor-sex-logic";
 import { drainedBlock } from "@/lib/srd/creature-drain-logic";
 import { keepNew, keepRow } from "@/lib/db/turn-rows";
+import { isCompanyJob, type CompanyJob } from "@/lib/worldforge/company";
+import { leadWays, saysLeadWays, type LeadWays } from "@/lib/dm/lead-ways-logic";
 
 // Server-authoritative combat state. Enemy HP lives here and changes ONLY
 // through the encounter tools; the AI DM narrates from tool results, never
@@ -139,6 +141,9 @@ export type Encounter = {
   // (src/lib/dm/foe-return.ts, issue #667). Null while it runs, and on a
   // fight that ended before it was kept.
   endedInstant: number | null;
+  // How it ended, in the words end_encounter's reason gave; "" when none
+  // were given, and on a fight the server closed itself.
+  endReason: string;
   // The place the party stood at when it began (locations.id); null at a
   // table with no place on record, and on a fight from before it was kept.
   locationId: string | null;
@@ -217,6 +222,14 @@ export type EncounterEnemy = {
   // src/lib/dm/rally.ts): it rolled to turn back once, and no later rally
   // asks it again, whichever way that roll went.
   rallied?: true;
+  // Its prepared fight names it the side's leader (morale-logic.ts leaderOf
+  // reads it before any challenge rating). Set as the fight opens and never
+  // after.
+  leads?: true;
+  // Its job in its side, when its prepared fight was filled from a usual
+  // company (issue 1500, src/lib/dm/intent.ts standoffAttack). Set as the
+  // fight opens and never after.
+  job?: CompanyJob;
   createdAt: string;
   updatedAt: string;
 };
@@ -244,6 +257,7 @@ type EncounterRow = {
   legendary_json: string | null;
   summary_json: string | null;
   ended_instant?: number | null;
+  end_reason?: string | null;
   location_id?: string | null;
   turn_since?: number | null;
   created_at: string;
@@ -277,6 +291,8 @@ type EnemyRow = {
   led_by_enemy_id?: string | null;
   broken?: number | null;
   rallied?: number | null;
+  leads?: number | null;
+  company_job?: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -350,6 +366,7 @@ function mapEncounter(row: EncounterRow): Encounter {
     summary: row.summary,
     summaryCard: parseJson<EncounterSummary | null>(row.summary_json ?? "null", null),
     endedInstant: typeof row.ended_instant === "number" ? row.ended_instant : null,
+    endReason: row.end_reason ?? "",
     locationId: row.location_id || null,
     ...(typeof row.turn_since === "number" ? { turnSince: row.turn_since } : {}),
     createdAt: row.created_at,
@@ -402,6 +419,8 @@ function mapEnemy(row: EnemyRow): EncounterEnemy {
     ...(row.led_by_enemy_id === SLOT_OWED ? { slotOwed: true as const } : row.led_by_enemy_id ? { ledBy: row.led_by_enemy_id } : {}),
     ...(row.broken ? { broken: true as const } : {}),
     ...(row.rallied ? { rallied: true as const } : {}),
+    ...(row.leads ? { leads: true as const } : {}),
+    ...(isCompanyJob(row.company_job) ? { job: row.company_job } : {}),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -478,6 +497,23 @@ export function getActiveEncounter(campaignId: string): Encounter | null {
     )
     .get(campaignId) as EncounterRow | undefined;
   return row ? mapEncounter(row) : null;
+}
+
+// The fight's ammunition tally alone, for a writer that holds no fresh copy
+// of the whole encounter (src/lib/dm/ally-thrown.ts marks a thrown weapon in
+// the middle of an attack, whose other steps save the turn's budget).
+export function setEncounterAmmoSpent(id: string, tally: Encounter["ammoSpent"]) {
+  getDatabase().prepare(`UPDATE encounters SET ammo_spent_json = ?, updated_at = ? WHERE id = ?`).run(JSON.stringify(tally), nowIso(), id);
+}
+
+// When the campaign's last fight ended, or null when it has had none: what
+// a roll is older or newer than (src/lib/dm/encounter-open.ts carryHides
+// reads a hide made since).
+export function getLastFightEndTime(campaignId: string): string | null {
+  const row = getDatabase()
+    .prepare(`SELECT updated_at FROM encounters WHERE campaign_id = ? AND status = 'ended' ORDER BY updated_at DESC LIMIT 1`)
+    .get(campaignId) as { updated_at?: string } | undefined;
+  return row?.updated_at ?? null;
 }
 
 // The fight that closed last, for a call that arrives after the server has
@@ -620,6 +656,49 @@ export function getEncounterNote(encounterId: string): string {
   return row?.prepared_note ?? "";
 }
 
+// What the party has read of who leads the enemy side (issue 1501, step 5,
+// src/lib/dm/leader-logic.ts): '' for nothing, an enemy's id, or '-' and a
+// count for a side they read and found leaderless (readNobody). Apart from saveEncounter for the
+// reason setEncounterSides is.
+export function setEncounterLeaderRead(encounterId: string, read: string) {
+  keepRow("encounters", encounterId);
+  getDatabase()
+    .prepare(`UPDATE encounters SET leader_read = ?, updated_at = ? WHERE id = ?`)
+    .run(read, nowIso(), encounterId);
+}
+
+export function getEncounterLeaderRead(encounterId: string): string {
+  const row = getDatabase().prepare(`SELECT leader_read FROM encounters WHERE id = ?`).get(encounterId) as
+    | { leader_read?: string | null }
+    | undefined;
+  return row?.leader_read ?? "";
+}
+
+// How the enemy side is led, as its prepared fight said (issue 1500, step
+// 4, src/lib/dm/lead-ways-logic.ts): the answers as JSON, or '' for a fight
+// that says none. Apart from saveEncounter for the reason setEncounterSides
+// is.
+export function setEncounterLeadWays(encounterId: string, ways: LeadWays) {
+  keepRow("encounters", encounterId);
+  getDatabase()
+    .prepare(`UPDATE encounters SET lead_ways = ?, updated_at = ? WHERE id = ?`)
+    .run(saysLeadWays(ways) ? JSON.stringify(leadWays(ways)) : "", nowIso(), encounterId);
+}
+
+export function getEncounterLeadWays(encounterId: string): LeadWays {
+  const row = getDatabase().prepare(`SELECT lead_ways FROM encounters WHERE id = ?`).get(encounterId) as
+    | { lead_ways?: string | null }
+    | undefined;
+  if (!row?.lead_ways) {
+    return {};
+  }
+  try {
+    return leadWays(JSON.parse(row.lead_ways));
+  } catch {
+    return {};
+  }
+}
+
 export function setEncounterSummary(encounterId: string, summary: EncounterSummary, line: string) {
   keepRow("encounters", encounterId);
   getDatabase()
@@ -634,6 +713,14 @@ export function endEncounter(id: string, outcome: string, endedInstant?: number)
   getDatabase()
     .prepare(`UPDATE encounters SET status = 'ended', outcome = ?, ended_instant = COALESCE(?, ended_instant), updated_at = ? WHERE id = ?`)
     .run(outcome.slice(0, 60), endedInstant ?? null, nowIso(), id);
+}
+
+// The story's words for how a fight ended, kept with it once it is over.
+export const END_REASON_MAX = 300;
+
+export function setEncounterEndReason(id: string, reason: string) {
+  keepRow("encounters", id);
+  getDatabase().prepare(`UPDATE encounters SET end_reason = ? WHERE id = ?`).run(reason.trim().slice(0, END_REASON_MAX), id);
 }
 
 // The size on a mount's block, for its rider's row.
@@ -758,6 +845,22 @@ export function slainFoeNames(campaignId: string, since: string): string[] {
       `SELECT enemy.display_name AS name FROM encounter_enemies enemy
        JOIN encounters fight ON fight.id = enemy.encounter_id
        WHERE fight.campaign_id = ? AND fight.kind = 'fight' AND fight.updated_at >= ? AND enemy.status = 'dead'`,
+    )
+    .all(campaignId, since) as Array<{ name: string }>;
+  return rows.map((row) => row.name);
+}
+
+// The foes of the fights that ended since `since` and were worth
+// experience, by the names they fought under: what a later award's reason is
+// read against, so a fight the server paid is not paid again under its foes'
+// names (src/lib/dm/story-xp.ts). An ally on the board is worth none and is
+// not among them.
+export function listPaidFoeNames(campaignId: string, since: string): string[] {
+  const rows = getDatabase()
+    .prepare(
+      `SELECT enemy.display_name AS name FROM encounter_enemies enemy
+       JOIN encounters fight ON fight.id = enemy.encounter_id
+       WHERE fight.campaign_id = ? AND fight.kind = 'fight' AND fight.status = 'ended' AND fight.updated_at >= ? AND enemy.xp > 0`,
     )
     .all(campaignId, since) as Array<{ name: string }>;
   return rows.map((row) => row.name);
@@ -962,6 +1065,23 @@ export function markEnemyRallied(enemyId: string) {
   getDatabase()
     .prepare(`UPDATE encounter_enemies SET rallied = 1, updated_at = ? WHERE id = ?`)
     .run(nowIso(), enemyId);
+}
+
+// The one enemy its prepared fight names the leader (template-apply.ts):
+// the mark on it, and off every other row of the fight, so a side has one.
+export function nameEnemyLeader(encounterId: string, enemyId: string) {
+  keepRow("encounter_enemies", enemyId);
+  getDatabase()
+    .prepare(`UPDATE encounter_enemies SET leads = CASE WHEN id = ? THEN 1 ELSE 0 END, updated_at = ? WHERE encounter_id = ? AND (id = ? OR leads = 1)`)
+    .run(enemyId, nowIso(), encounterId, enemyId);
+}
+
+// The job a creature's prepared fight gives it (template-apply.ts).
+export function setEnemyJob(enemyId: string, job: CompanyJob) {
+  keepRow("encounter_enemies", enemyId);
+  getDatabase()
+    .prepare(`UPDATE encounter_enemies SET company_job = ?, updated_at = ? WHERE id = ?`)
+    .run(job, nowIso(), enemyId);
 }
 
 // Whether the table has seen what a disguised creature really is

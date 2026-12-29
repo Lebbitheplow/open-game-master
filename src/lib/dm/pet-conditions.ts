@@ -16,9 +16,11 @@
 // Must not import pet-tools.ts, pet-save.ts or enemy-damage.ts:
 // condition-tick.ts calls here on the clock path.
 
+import { withWithstood } from "@/lib/dm/spell-withstood";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { patchSheetAudited } from "@/lib/dm/audited-patch";
+import { conditionEndLine } from "@/lib/dm/condition-end-logic";
 import {
   endInstancesBoundTo,
   instanceIdentity,
@@ -94,7 +96,7 @@ function tickPet(campaign: Campaign, owner: CharacterSheet, pet: SheetPet, by: n
   let conditions = tick.conditions;
   let meta = tick.meta;
   for (const name of tick.expired) {
-    lines.push(`${pet.name} is no longer ${name} (the effect ran its course).`);
+    lines.push(conditionEndLine(pet.name, name, metaOf(pet)[name]));
   }
   // One effect, one save, as a character's (condition-tick.ts
   // tickSheetConditions): what one source laid with the same save ends on
@@ -108,11 +110,11 @@ function tickPet(campaign: Campaign, owner: CharacterSheet, pet: SheetPet, by: n
     const holds = (instance: ConditionMeta) => instanceIdentity(instance) === listed.key && instance.saveEnds?.dc === listed.dc;
     // Fear's save comes only out of the caster's sight, Dreadful Aspect's only
     // far from it (unseen-save.ts), as a creature's and a character's do. The
-    // pet has no token: it looks from its owner's square (pet-place.ts), with
-    // its own conditions and its block's senses. It saved at every end of its
+    // pet looks from its own square (pet-place.ts), with its own conditions
+    // and its block's senses. It saved at every end of its
     // owner's turn, a wolf in plain sight of the caster shaking off Fear as
     // readily as one behind a wall.
-    const looker = { id: petPlaceOf(owner), name: pet.name, conditions, ownSenses: petSenses(campaign, pet) };
+    const looker = { id: petPlaceOf(owner, pet), name: pet.name, conditions, ownSenses: petSenses(campaign, pet) };
     const held = options.encounterId ? saveHoldAtTurnEnd(options.encounterId, looker, instancesOf(meta[listed.name]).find(holds)) : null;
     if (held === "first") {
       meta = markTurnEnded(meta, listed.name, holds);
@@ -146,7 +148,7 @@ function tickPet(campaign: Campaign, owner: CharacterSheet, pet: SheetPet, by: n
     const shown = save.total ?? "an automatic failure";
     if (save.success) {
       const removed = removeConditionInstances(conditions, meta, listed.name, holds);
-      ({ conditions, meta } = removed);
+      ({ conditions, meta } = withWithstood(campaign, removed.conditions, removed.meta, holding));
       lines.push(
         removed.ended
           ? `${pet.name} shakes off ${listed.name} (${ability.toUpperCase()} save ${shown} vs DC ${listed.dc}).`

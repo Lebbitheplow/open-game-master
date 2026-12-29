@@ -9,6 +9,7 @@ import { lorePictureText } from "@/lib/lore-picture-logic";
 import { findNamed, textKey } from "@/lib/language/text-logic";
 import { originKey } from "@/lib/worldforge/import-merge";
 import { olderText } from "@/lib/worldforge/account";
+import { sayOf } from "@/lib/worldforge/say";
 import { LIMITS, factionTypeFor, godType, isLoreDeity, newId, parseRef, readEntry, refOf, remapDoc, settleGodName, typeFor, type Entry, type WorldDoc, type WorldType } from "@/lib/worldforge/model";
 
 // "Make this a god characters can worship": a lore entry about a god turned
@@ -181,14 +182,19 @@ export function godFromLore(campaignId: string, ref: string, join = ""): EntityR
       article,
       hiddenTruth,
       notes,
+      // A god already here keeps how its own name is said.
+      say: sayOf(before) || sayOf(entity.entry),
       fields: { ...carried, ...before.fields },
       aliases,
       tags: [],
+      // A culture's usual company does not become a god's: a god keeps none
+      // (src/lib/worldforge/company.ts keepsCompany).
+      company: undefined,
       bindings: [...before.bindings, ...entity.entry.bindings.filter((binding) => !before.bindings.some((own) => own.kind === binding.kind && own.ref === binding.ref))],
     });
     // Everything that pointed at the lore entry points at the god: links both
     // ways, dates, secrets and who knows them, pins and regions.
-    const moved = remapDoc(doc, (value) => (value === ref ? now : value));
+    const moved = remapDoc(doc, (value) => (value === ref ? now : value), (id) => id);
     moved.entries[now] = entry;
     const seen = new Set<string>();
     moved.links = moved.links.filter((link) => {

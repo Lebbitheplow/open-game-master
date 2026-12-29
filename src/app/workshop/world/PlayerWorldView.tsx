@@ -1,12 +1,13 @@
 "use client";
 
 import { Loader2 } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { LoreBody } from "@/app/workshop/lore/LoreFields";
-import type { PlayerWorld } from "@/lib/worldforge/player-view-logic";
+import { SayLine } from "@/components/SayLine";
 import { useT, useTp } from "@/lib/locale";
 import { placeStateLabel } from "@/app/campaigns/[campaignId]/PlaceStateChip";
+import { usePlayerWorld } from "./usePlayerWorld";
 
 // "View as a player" in WorldForge: the world as an ordinary player of this
 // table receives it, built on the server from the players' own projections
@@ -15,27 +16,8 @@ import { placeStateLabel } from "@/app/campaigns/[campaignId]/PlaceStateChip";
 export function PlayerWorldView({ campaignId, refreshKey }: { campaignId: string; refreshKey: number }) {
   const t = useT();
   const tp = useTp();
-  const [world, setWorld] = useState<PlayerWorld | null>(null);
-  const [error, setError] = useState("");
+  const { world, error } = usePlayerWorld(campaignId, refreshKey);
   const [open, setOpen] = useState<string | null>(null);
-  useEffect(() => {
-    let stopped = false;
-    fetch(`/api/campaigns/${campaignId}/world/player-view`)
-      .then(async (response) => {
-        const payload = (await response.json().catch(() => ({}))) as PlayerWorld & { error?: string };
-        if (stopped) return;
-        if (!response.ok || !payload.lore) {
-          setError(payload.error ?? t("The players' view could not be read."));
-          return;
-        }
-        setError("");
-        setWorld(payload);
-      })
-      .catch(() => !stopped && setError(t("Could not reach the server. Try again.")));
-    return () => {
-      stopped = true;
-    };
-  }, [campaignId, refreshKey, t]);
 
   if (error) return <p role="alert" className="text-xs text-red-400">{error}</p>;
   if (!world) {
@@ -66,7 +48,8 @@ export function PlayerWorldView({ campaignId, refreshKey }: { campaignId: string
                   {entry.title}
                 </button>
                 {open === entry.id ? (
-                  <div className="reveal border-t border-stone-800 px-2.5 py-2">
+                  <div className="reveal space-y-1 border-t border-stone-800 px-2.5 py-2">
+                    <SayLine say={entry.say} />
                     <LoreBody entry={entry} targets={[]} />
                   </div>
                 ) : null}
@@ -93,6 +76,7 @@ export function PlayerWorldView({ campaignId, refreshKey }: { campaignId: string
         ) : (
           <Empty text={t("The party has learned none of the world's secrets yet.")} />
         )}
+        {left(world.toldSecrets, tp("{n} secret is known to some characters only.", "{n} secrets are known to some characters only.", { count: world.toldSecrets, n: world.toldSecrets }))}
         {left(world.openSecrets, tp("{n} secret is still hidden from them.", "{n} secrets are still hidden from them.", { count: world.openSecrets, n: world.openSecrets }))}
       </Section>
 

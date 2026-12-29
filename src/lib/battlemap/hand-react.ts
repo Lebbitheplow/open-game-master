@@ -12,13 +12,17 @@
 //
 // Pure; scripts/test-hand-engine.mjs drives it.
 import { heldSituational, SITUATIONAL_AC } from "@/lib/srd/situational-bonus";
+import { petRef } from "@/lib/battlemap/pet-ref";
 import { zoneFeetKey } from "@/lib/battlemap/zone-feet";
-import { casterStateProblem, componentProblem, focusProblem } from "@/lib/dm/cast-rules";
+import { castComponents, casterStateProblem, grantedCastOf } from "@/lib/dm/cast-rules";
+import { catchProblem } from "@/lib/dm/mt-srd-monk";
 import { beforeFailedSave, deflectionCastProblem } from "@/lib/dm/ar-ws-deflection-mark";
 import type { PublicLastHit, PublicSave } from "@/lib/db/encounter-view";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { bundledSpellFacts } from "@/lib/srd/spell-facts";
 import { gateHolds, heldAuthored, type AuthoredReaction } from "@/lib/srd/authored-effects";
+import { acBreakdownFor } from "@/lib/srd";
+import { formSees, formTakesFeatures } from "@/lib/srd/form-sees";
 
 type ReactionDoes = AuthoredReaction["does"];
 import {
@@ -175,14 +179,15 @@ function spellReaction(
     { type: "spell", rules: typeof rules === "function" ? rules(level) : rules, resource: free?.free ? free.line : slot ? slotLine(slot, t) : t("No slots"), icon: { kind: "spell", key: spell, family: null }, ...spellFace(spell, target), ...(target !== "none" && facts?.range.kind === "feet" ? { range: reachLabel(facts.range.feet, t) } : {}), ...answering(hit) },
   );
   const problem = (refusal: ToolError | null): Gate => (refusal ? { reason: refusal.error, spent: false } : null);
-  const fallen = droppedByThisHit(sheet, hit) && reactionTimingOf(published) === "answers";
+  const fallen = judgedAsStood(sheet, hit) && reactionTimingOf(published) === "answers";
   return gated(
     card,
     fallen ? stoodGate(sheet, turn, hit, t) : standingGate(sheet, turn, "reaction", t),
     problem(casterStateProblem(sheet)),
     // Arcane Deflection's price bars a reaction spell too (ar-ws-deflection-mark.ts).
     problem(deflectionCastProblem(sheet, spell, facts?.level)),
-    problem(componentProblem(sheet, facts) ?? focusProblem(sheet, facts)),
+    // Its components as this caster makes them (hand-spells.ts asks the same).
+    problem(castComponents(sheet, facts, grantedCastOf(sheet, spell, facts)).problem),
     free?.free || slot ? null : { reason: free?.spent ?? t("{name} has no spell slot left for {spell}.", { name: sheet.name, spell }), spent: true },
     costGate("reaction", turn, fallen ? asTheyStood(sheet, hit) : sheet, spell, t),
   );
@@ -211,7 +216,7 @@ function ringReactions(
   hit: PublicLastHit,
   idTail = "",
 ): HandCard[] {
-  const fallen = droppedByThisHit(sheet, hit) && reactionTimingOf(spell) === "answers";
+  const fallen = judgedAsStood(sheet, hit) && reactionTimingOf(spell) === "answers";
   const facts = bundledSpellFacts(spell);
   const slug = (name: string) => textKey(name).replace(/\s+/g, "-");
   return ringSpells(sheet)
@@ -248,24 +253,30 @@ function ringReactions(
 // acting, and the Hand follows the one acting. Each card names its hero and
 // carries them as its actor, and its id is the hero's own, so it never
 // stands in for the acting hero's card of the same name.
+//
+// `feet` and `unseen` are that hero's own, from where they stand
+// (PlayerMapView.reactors, reaction-sight.ts), and `foes` everyone a redirect
+// may turn a blow onto. Left out, the engine judges.
+type ReactingHero = { sheet: CharacterSheet; turn: HandTurn; feet?: Record<string, number>; unseen?: Unseen; foes?: Array<{ id: string }> };
+
 export function offTurnReactionCards(
   ...args:
-    | [t: Translator, heroes: Array<{ sheet: CharacterSheet; turn: HandTurn }>, hits: PublicLastHit[], party: Array<Pick<CharacterSheet, "id" | "name">>, saves?: PublicSave[]]
+    | [t: Translator, heroes: ReactingHero[], hits: PublicLastHit[], party: Array<Pick<CharacterSheet, "id" | "name">>, saves?: PublicSave[]]
     // Upstream's suites call the plain form without a translator.
-    | [heroes: Array<{ sheet: CharacterSheet; turn: HandTurn }>, hits: PublicLastHit[], party: Array<Pick<CharacterSheet, "id" | "name">>, saves?: PublicSave[]]
+    | [heroes: ReactingHero[], hits: PublicLastHit[], party: Array<Pick<CharacterSheet, "id" | "name">>, saves?: PublicSave[]]
 ): HandCard[] {
   // Both call shapes: the components pass the translator first, the plain
   // form reads the dictionary's English.
   const withT = typeof args[0] === "function";
   const t = (withT ? args[0] : enT) as Translator;
   const [heroes, hits, party, saves] = (withT ? args.slice(1) : args) as [
-    Array<{ sheet: CharacterSheet; turn: HandTurn }>,
+    ReactingHero[],
     PublicLastHit[],
     Array<Pick<CharacterSheet, "id" | "name">>,
     PublicSave[]?,
   ];
-  return heroes.flatMap(({ sheet, turn }) =>
-    reactionCards(t, sheet, turn, hits, party, sheet.name, undefined, saves ?? []).map((card) => ({
+  return heroes.flatMap(({ sheet, turn, feet, unseen, foes }) =>
+    reactionCards(t, sheet, turn, hits, party, sheet.name, feet, saves ?? [], foes, unseen).map((card) => ({
       ...card,
       id: `${card.id}@${sheet.id}`,
       actor: { id: sheet.id, name: sheet.name },
@@ -324,7 +335,7 @@ export function reactionCards(
   // agoLabel pattern), the plain form reads the dictionary's English.
   const withT = typeof args[0] === "function";
   const t = (withT ? args[0] : enT) as Translator;
-  const [sheet, turn, hits, party, selfWord, feet, saves, foes, unseen, spells] = (withT ? args.slice(1) : args) as [
+  const [asPlayed, turn, hits, party, selfWord, feet, saves, foes, unseen, spells] = (withT ? args.slice(1) : args) as [
     CharacterSheet,
     HandTurn,
     PublicLastHit[],
@@ -336,6 +347,10 @@ export function reactionCards(
     Unseen?,
     Record<string, SpellFact>?,
   ];
+  // A character Polymorph made a sheep has a sheep's reactions: none of these
+  // but the ones another's word gives (reaction-gate.ts lostToFormRefusal).
+  const sheet = formSees(asPlayed);
+  const formOnly = formTakesFeatures(asPlayed);
   const self = selfWord ?? t("you");
   const saveList = saves ?? [];
   // A creature the board does not show this character at all (fog, out of
@@ -363,19 +378,20 @@ export function reactionCards(
     prompt: string,
     rules: string,
     target: HandTarget = "none",
-    more: { icon?: HandCard["icon"]; fallen?: boolean; gate?: Gate; range?: string; pickWithin?: number; choice?: HandCard["choice"] } = {},
+    // `as`: a second card of the same reaction, under its own id and name.
+    more: { icon?: HandCard["icon"]; fallen?: boolean; gate?: Gate; range?: string; pickWithin?: number; pickOf?: string[]; pickAny?: number; choice?: HandCard["choice"]; as?: { id: string; name: string; engineName: string } } = {},
   ) => {
     if (answered(hit, name)) return;
     const card = base(
       t,
-      `${textKey(name).replace(/\s+/g, "-")}:${hit.characterId}${tail(hit)}`,
-      name,
+      `${more.as?.id ?? textKey(name).replace(/\s+/g, "-")}:${hit.characterId}${tail(hit)}`,
+      more.as?.name ?? name,
       prompt,
       target,
       aimedIntent({ card: "reaction", feature: name }, hit),
-      { rules, ...(more.icon ? { icon: more.icon } : {}), ...(more.range ? { range: more.range } : {}), ...(more.pickWithin ? { pickWithin: more.pickWithin } : {}), ...(more.choice ? { choice: more.choice } : {}), ...answering(hit) },
+      { rules, ...(more.icon ? { icon: more.icon } : {}), ...(more.range ? { range: more.range } : {}), ...(more.pickWithin ? { pickWithin: more.pickWithin } : {}), ...(more.pickOf ? { pickOf: more.pickOf } : {}), ...(more.pickAny ? { pickAny: more.pickAny } : {}), ...(more.as ? { engineName: more.as.engineName, icon: { kind: "feature" as const, key: name, family: null } } : {}), ...(more.choice ? { choice: more.choice } : {}), ...answering(hit) },
     );
-    const fallen = more.fallen ?? (droppedByThisHit(sheet, hit) && reactionTimingOf(name) === "answers");
+    const fallen = more.fallen ?? (judgedAsStood(sheet, hit) && reactionTimingOf(name) === "answers");
     cards.push(
       gated(
         card,
@@ -423,7 +439,7 @@ export function reactionCards(
       "",
       spells,
     );
-    if (shield) cards.push(shield);
+    if (shield) cards.push(coversLater(shield));
     cards.push(
       ...ringReactions(
         t,
@@ -434,11 +450,16 @@ export function reactionCards(
         shieldable.length > 1 ? t("+5 AC against these attacks: every swing the +5 beats misses.") : t("+5 AC against the attack that hit: a swing the +5 beats misses."),
         "none",
         shieldable[0],
-      ),
+      ).map(coversLater),
     );
   }
   for (const hit of mine) {
     const prompt = what(t, hit, self);
+    // The words answer a roll against the bard as one against a friend: "a
+    // creature that you can see within 60 feet of you".
+    if (cutsWithWords(sheet, hit, unseenMap, feet)) {
+      feature(hit, "Cutting Words", prompt, cuttingRules(hit, t), "none", { range: reachLabel(CUTTING_WORDS_FT, t) });
+    }
     if (hit.source === "attack") {
       if (holdsFeature(sheet, "uncanny dodge") && !hidden(unseenMap, hit.attackerId)) {
         feature(hit, "Uncanny Dodge", prompt, t("Halve the damage of the attack that hit you."));
@@ -446,6 +467,18 @@ export function reactionCards(
       // A spell's ranged attack throws no missile (reaction-tools.ts deflectMissiles).
       if (hit.ranged && !hit.spell && holdsFeature(sheet, "deflect missiles")) {
         feature(hit, "Deflect Missiles", prompt, t("Take 1d10 + DEX + monk level off a ranged weapon hit."));
+        // "you can spend 1 ki point to make a ranged attack with the weapon or
+        // piece of ammunition you just caught, as part of the same reaction":
+        // the same reaction aimed at a creature, which use_reaction throws the
+        // missile back at when the damage came to 0 (reaction-tools.ts
+        // throwBack) and keeps the ki when it did not.
+        if (counterLeft("ki") && catchProblem(sheet, hit.attack) === null) {
+          feature(hit, "Deflect Missiles", prompt, t("Take 1d10 + DEX + monk level off a ranged weapon hit. If nothing is left of it, throw the missile at a creature for 1 ki: DEX to hit, your Martial Arts die."), "enemy", {
+            range: t("{range}/{long} ft", { range: 20, long: 60 }),
+            as: { id: "deflect-missiles-throw", name: t("Deflect Missiles: throw it back"), engineName: "Deflect Missiles: throw it back" },
+            pickAny: 60,
+          });
+        }
       }
       // Lucky (src/lib/dm/feat-reactions.ts lucky): a luck point and no
       // reaction, so the card stays open once the reaction is spent.
@@ -477,13 +510,19 @@ export function reactionCards(
       for (const held of subclassReactions(t, sheet, hit, "self", feet, unseenMap)) {
         // A redirect needs someone else beside the holder to take the blow. With
         // no foes or distances given, it is open and the engine judges.
-        const beside = !held.pickWithin || !foes || !feet || pickableFoes(foes, held.pickWithin, { characterId: hit.characterId, attackerId: hit.attackerId, attacker: hit.attacker }, feet).length > 0;
+        // A host that reads the board itself says exactly whom.
+        const beside = held.pickOf ? held.pickOf.length > 0 : !held.pickWithin || !foes || !feet || pickableFoes(foes, held.pickWithin, { characterId: hit.characterId, attackerId: hit.attackerId, attacker: hit.attacker }, feet).length > 0;
         feature(hit, held.name, prompt, held.rules, held.target, {
           fallen: held.fallen && sheet.currentHp <= 0,
           range: held.range,
           pickWithin: held.pickWithin,
+          pickOf: held.pickOf,
           ...(held.choice ? { choice: held.choice } : {}),
-          gate: beside ? null : { reason: t("No other creature stands within {feet} feet of {name} to take the hit.", { feet: held.pickWithin ?? 0, name: sheet.name }), spent: false },
+          gate: beside
+            ? null
+            : held.pickOf && (!held.pickWithin || !foes || !feet || pickableFoes(foes, held.pickWithin, { characterId: hit.characterId, attackerId: hit.attackerId, attacker: hit.attacker }, feet).length > 0)
+              ? { reason: t("No other creature stands where it could take the hit."), spent: false }
+              : { reason: t("No other creature stands within {feet} feet of {name} to take the hit.", { feet: held.pickWithin ?? 0, name: sheet.name }), spent: false },
         });
       }
     }
@@ -648,8 +687,8 @@ export function reactionCards(
   // A ward of Bastion of Law the character carries, spent off an open blow (hand-ar-ws-ward.ts).
   cards.push(...wardCards(sheet, turn, hits));
   // The move a Glamour bard's mantle lends (hand-feature-doors.ts).
-  cards.push(...mantleStrideCards(sheet, turn));
-  return cards;
+  cards.push(...mantleStrideCards(sheet, turn, t));
+  return formOnly ? cards.filter((card) => card.intent?.card !== "reaction" || card.id === "reaction:commanders-strike" || card.id === "reaction:mantle-of-inspiration") : cards;
 }
 
 // A save made against a creature on Intelligence, Wisdom or Charisma, the one
@@ -658,12 +697,17 @@ function madeMentalSave(save: PublicSave): boolean {
   return (save.kind ?? "save") === "save" && save.success !== false && ["int", "wis", "cha"].includes(save.ability);
 }
 
+// Shield is offered once, on the earliest hit, and answers those after it.
+const coversLater = (card: HandCard): HandCard => (card.answers ? { ...card, answers: { ...card.answers, andLater: true } } : card);
+
 // A card answered as the holder stood when the hit landed, as the engine asks
 // it (src/lib/dm/reaction-gate.ts reactingSheet): open to one that very hit
 // dropped, and shut to one stunned or down before it. An older host sends no
 // standing, and the card is open as before.
-function droppedByThisHit(sheet: CharacterSheet, hit: PublicLastHit): boolean {
-  return hit.characterId === sheet.id && sheet.currentHp <= 0;
+// One it left up but held (a ghoul's paralysis, Shocking Grasp) is asked the
+// same way.
+function judgedAsStood(sheet: CharacterSheet, hit: PublicLastHit): boolean {
+  return hit.characterId === sheet.id && (sheet.currentHp <= 0 || Boolean(hit.stood?.up));
 }
 
 // The conditions that switch reactions off (slowed) are read as they stood
@@ -679,22 +723,38 @@ function stoodGate(sheet: CharacterSheet, turn: HandTurn, hit: PublicLastHit, t:
 }
 
 
+// Cutting Words with a die left, against a hit or a creature's damage roll
+// with no attack before it, whose maker the bard can see within 60 feet and
+// whom words can touch (reaction-tools.ts cuttingWords).
+const CUTTING_WORDS_FT = 60;
+
+function cutsWithWords(sheet: CharacterSheet, hit: PublicLastHit, unseen?: Unseen, feet?: Record<string, number>): boolean {
+  const bardic = sheet.resources.bardic_inspiration;
+  const maker = hit.source === "attack" ? hit.attackerId : hit.dealer?.id;
+  return holdsFeature(sheet, "cutting words") && (bardic?.max ?? 0) > (bardic?.used ?? 0) && Boolean(maker) && !hit.deafToWords && !hidden(unseen, maker ?? null) && inReach(feet, maker, CUTTING_WORDS_FT);
+}
+
+const cuttingRules = (hit: PublicLastHit, t: Translator) =>
+  hit.source === "attack" ? t("Spend a Bardic Inspiration die off the roll or the damage.") : t("Spend a Bardic Inspiration die off the damage.");
+
 // The reactions the character holds that answer a hit on an ally: Cutting
 // Words with a die left, Protection, and the subclass reactions for an ally.
 // The cards above offer these, and the actions route takes words typed as a
 // reaction for an ally's hit only when one of them covers it (that call reads
 // the length alone, so its translator rides last, English by default).
-export function allyReactions(sheet: CharacterSheet, hit: PublicLastHit, feet?: Record<string, number>, unseen?: Unseen, t: Translator = enT): Array<{ name: string; rules: string; range: string }> {
-  if (hit.characterId === sheet.id || !hit.hit || hit.source !== "attack") return [];
-  // Cutting Words and Protection: "a creature (that) you can see" attacks.
+export function allyReactions(asPlayed: CharacterSheet, hit: PublicLastHit, feet?: Record<string, number>, unseen?: Unseen, t: Translator = enT): Array<{ name: string; rules: string; range: string }> {
+  const sheet = formSees(asPlayed);
+  if (formTakesFeatures(asPlayed)) return [];
+  if (hit.characterId === sheet.id || !hit.hit) return [];
+  const words = cutsWithWords(sheet, hit, unseen, feet) ? [{ name: "Cutting Words", rules: cuttingRules(hit, t), range: reachLabel(CUTTING_WORDS_FT, t) }] : [];
+  if (hit.source !== "attack") return words;
+  // Protection: "a creature you can see" attacks.
   const attackerSeen = !hidden(unseen, hit.attackerId);
-  const bardic = sheet.resources.bardic_inspiration;
   return [
-    ...(holdsFeature(sheet, "cutting words") && attackerSeen && (bardic?.max ?? 0) > (bardic?.used ?? 0)
-      ? [{ name: "Cutting Words", rules: t("Spend a Bardic Inspiration die off the roll or the damage."), range: reachLabel(60, t) }]
-      : []),
-    // Protection: "a target other than you that is within 5 feet of you".
-    ...(holdsFeature(sheet, "protection") && attackerSeen && inReach(feet, hit.characterId, 5) ? [{ name: "Protection", rules: t("Impose disadvantage on the attack: it is rolled again."), range: reachLabel(5, t) }] : []),
+    ...words,
+    // Protection: "a target other than you that is within 5 feet of you. You
+    // must be wielding a shield."
+    ...(holdsFeature(sheet, "protection") && attackerSeen && Boolean(acBreakdownFor(sheet).shieldName) && inReach(feet, hit.characterId, 5) ? [{ name: "Protection", rules: t("Impose disadvantage on the attack: it is rolled again."), range: reachLabel(5, t) }] : []),
     ...subclassReactions(t, sheet, hit, "ally", feet, unseen).map((held) => ({ name: held.name, rules: held.rules, range: held.range })),
   ];
 }
@@ -804,8 +864,8 @@ function subclassReactions(
   whose: "self" | "ally",
   feet?: Record<string, number>,
   unseen?: Unseen,
-): Array<{ name: string; rules: string; target: HandTarget; range: string; fallen?: boolean; pickWithin?: number; choice?: HandCard["choice"] }> {
-  const out: Array<{ name: string; rules: string; target: HandTarget; range: string; fallen?: boolean; pickWithin?: number; choice?: HandCard["choice"] }> = [];
+): Array<{ name: string; rules: string; target: HandTarget; range: string; fallen?: boolean; pickWithin?: number; pickOf?: string[]; choice?: HandCard["choice"] }> {
+  const out: Array<{ name: string; rules: string; target: HandTarget; range: string; fallen?: boolean; pickWithin?: number; pickOf?: string[]; choice?: HandCard["choice"] }> = [];
   for (const held of heldAuthored(sheet)) {
     for (const reaction of held.entry.reactions ?? []) {
       if ((reaction.usedBy ?? "holder") !== "holder" || !gateHolds(reaction.gate, sheet, held)) continue;
@@ -821,9 +881,11 @@ function subclassReactions(
         const state = sheet.resources[pool.id];
         if (!state || state.max - state.used < (pool.amount ?? 1)) continue;
       }
+      // One paid with a spell slot (Song of Defense), and none left.
+      if (pool && "slot" in pool && !lowestSlot(sheet, 1)) continue;
       const does = reaction.does;
       const typed = (types?: string[]) => !types?.length || types.includes(hit.type);
-      if (does.kind === "resist_instance" && does.bond && !(sheet.pets ?? []).some((pet) => pet.kind === does.bond && pet.hp > 0)) continue;
+      if (does.kind === "resist_instance" && does.bond && !(sheet.pets ?? []).some((pet) => pet.kind === does.bond && pet.hp > 0 && inReach(feet, petRef(sheet.id, pet.name), does.rangeFt))) continue;
       const answers =
         whose === "self"
           ? (does.kind === "reduce" && does.who !== "ally" && typed(does.types)) ||
@@ -861,7 +923,12 @@ function subclassReactions(
       }
       // A strike back with a reach reaches the attacker, as the engine measures it
       // (authored-reactions.ts strike_back): a card for one 25 feet off was refused.
+      // Shadowy Dodge: "an attack roll against you without advantage".
+      if (does.kind === "disadv_vs_hit" && does.notVsAdvantage && hit.advantaged) continue;
       if (does.kind === "strike_back" && !inReach(feet, hit.attackerId, reach)) continue;
+      // The tail of Form of the Beast answers a creature within 10 feet: a card
+      // for an archer across the field was refused.
+      if (does.kind === "ac_vs_hit" && !inReach(feet, hit.attackerId, does.attackerWithinFt)) continue;
       // Instinctive Charm sways an attacker within its 30 feet.
       const charm = does.kind === "redirect" && Boolean(does.save);
       if (charm && !inReach(feet, hit.attackerId, reach)) continue;
@@ -872,7 +939,7 @@ function subclassReactions(
       // engine finds on the board (redirect-target.ts), so its card asks
       // for nobody.
       const misdirects = does.kind === "redirect" && !charm;
-      const target: HandTarget = does.kind === "strike_back" || misdirects ? "enemy" : whose === "ally" ? "ally" : "none";
+      const target: HandTarget = does.kind === "strike_back" || misdirects || (charm && (hit.turnsOnto?.length ?? 1) > 1) ? "enemy" : whose === "ally" ? "ally" : "none";
       // A redirect lands on a creature beside the holder (use_reaction's 5 feet),
       // Instinctive Charm reaches the attacker, a melee strike back has no
       // reach of its own on record, and Shadow Martyr's only bar is seeing
@@ -897,6 +964,10 @@ function subclassReactions(
         // Asked by what it does to the hit, as the engine asks it (reaction-tools.ts).
         fallen: timingOfDoes(does) === "answers",
         ...(misdirects ? { pickWithin: REDIRECT_FT } : {}),
+        // With the board read by the server: who gives cover, or who among the
+        // creatures equally close the attacker may turn on. One creature
+        // closest to it is the engine's to find, and nobody is asked.
+        ...(does.kind === "redirect" && hit.turnsOnto && (misdirects || hit.turnsOnto.length !== 1) ? { pickOf: hit.turnsOnto } : {}),
         // Glorious Defense: the miss "lets you attack", so the card asks. The
         // attack comes first, as most paladins take it (ruling R6).
         ...(does.kind === "ac_vs_hit" && does.strikeOnMiss
@@ -921,6 +992,12 @@ function markedBy(sheet: CharacterSheet, mark: string, attackerId: string | null
 // for is offered, and the engine judges it, as inReach does; so does whether it
 // stands between the attacker and the holder, which the Hand cannot see.
 export function reactionPicks<T extends { id: string }>(card: HandCard, foes: T[], feet?: Record<string, number>): T[] {
+  if (card.pickAny !== undefined) {
+    return foes.filter((foe) => !((feet?.[foe.id] ?? 0) > card.pickAny!));
+  }
+  if (card.pickOf) {
+    return foes.filter((foe) => card.pickOf?.includes(foe.id));
+  }
   return card.pickWithin === undefined ? foes : pickableFoes(foes, card.pickWithin, card.answers, feet);
 }
 
@@ -941,7 +1018,7 @@ export function reactionAim(
   // The card's own id, without the hero another character's card names
   // (offTurnReactionCards); that hero is `sheetId` here.
   const id = card.id.split("@")[0];
-  if (card.pickWithin !== undefined) {
+  if (card.pickWithin !== undefined || card.pickOf || card.pickAny !== undefined) {
     return null;
   }
   // Commander's Strike's target is the player's pick, and so is the creature a

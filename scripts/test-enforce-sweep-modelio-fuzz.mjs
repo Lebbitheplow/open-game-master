@@ -13,8 +13,10 @@
 //   empty-optional        "" for an optional number or choice as if left out, or a retry naming it
 //   one-for-list          one value where a list is asked     the same, or a retry naming it
 //   list-for-one          a list where one value is asked     the same, or a retry naming it
-//   id-dropped-char       an id with its last character gone  a retry that names the field or
-//   id-case-changed       an id in the other case             lists who there is; never ok
+//   id-of-nobody          an id that is nobody's              a retry that names the field or
+//                                                             lists who there is; never ok
+//   id-dropped-char       an id with its last character gone  the record it can only mean, or
+//   id-case-changed       an id in the other case             that retry
 //   ...-beside-a-good-one a list of one good id and a bad one never ok with the bad one dropped
 //   name-for-id           the name where the id is asked      the same record, or a retry
 //   extra-key             a key the tool does not take        the same

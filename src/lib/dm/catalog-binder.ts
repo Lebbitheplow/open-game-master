@@ -108,6 +108,7 @@ export const BINDER_ADJUDICATIONS: CatalogEntry[] = [
           { value: "failed", label: "Failed" },
         ],
       },
+      { name: "reward", label: "Promised pay", kind: "text", placeholder: "50 gp each from Mira", help: "Say \"each\" for a sum to every hero; without it the sum is shared. Pay it from the quest log when it is earned.", host: { feature: "questPay" } },
       {
         name: "visibility",
         label: "Who reads it",

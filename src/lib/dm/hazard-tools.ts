@@ -1,3 +1,4 @@
+import { blowWeightAfter } from "@/lib/dm/blow-weight-logic";
 import { z } from "zod";
 import { fallResistances } from "@/lib/dm/genre-a-cyberpunk-defenses";
 import { genreFall } from "@/lib/srd/genre-b-combat";
@@ -394,7 +395,10 @@ function resolveHazard(
           }),
         );
       }
-      return { name: sheet.name, damage: rolled.total, ...applied };
+      // How bad the landing was, in words, as an enemy's blow says it
+      // (blow-weight-logic.ts): the figures are never restated.
+      const weight = blowWeightAfter(sheet.name, sheet.currentHp, applied);
+      return { name: sheet.name, damage: rolled.total, ...applied, ...(weight ? { weight } : {}) };
     });
     return {
       ok: true,

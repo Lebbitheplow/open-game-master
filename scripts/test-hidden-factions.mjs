@@ -156,12 +156,12 @@ await test("walking into a town does not tell the party of one by what the simul
   shiftFactionPower(world.campaignId, god.id, 2, `Off-screen, ${GOD} grew stronger.`);
   insertFact({ campaignId: world.campaignId, category: "npc", subject: "Quiet Ona", fact: `Quiet Ona left the Reed Court for the ${FACTION}.`, knownBy: "dm", source: "simulation", news: true });
   shiftFactionPower(world.campaignId, known.id, 2, "Off-screen, The Reed Court grew stronger.");
-  const heard = hearNewsOnArrival(world.campaign(), town, null);
+  const heard = hearNewsOnArrival(world.campaign(), town, null).news;
   assert.deepEqual(heard, ["The Reed Court grew stronger."]);
   assert.deepEqual([getFaction(god.id).hidden, getFaction(hand.id).hidden], [true, true]);
   // Kept for the GM, and told like any other once the party knows of it.
   updateFaction(god.id, { hidden: false });
-  assert.deepEqual(hearNewsOnArrival(world.campaign(), town, null), [`${GOD} grew stronger.`]);
+  assert.deepEqual(hearNewsOnArrival(world.campaign(), town, null).news, [`${GOD} grew stronger.`]);
 });
 
 await test("a place it holds reads as held, and by whom is not said until the party hears", async () => {

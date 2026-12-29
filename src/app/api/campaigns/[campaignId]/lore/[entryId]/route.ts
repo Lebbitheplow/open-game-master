@@ -1,4 +1,4 @@
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { deleteLoreEntry, getLoreEntry, updateLoreEntry } from "@/lib/db/lore";
 import { dropLoreAttachment, ingestLoreAttachment } from "@/lib/dm/lore-attachments";
 import {
@@ -29,7 +29,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 async function requireEntry(campaignId: string, entryId: string, t: ReturnType<typeof requestT>) {
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }

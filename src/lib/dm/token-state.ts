@@ -9,7 +9,9 @@ import { getActiveBoard, getActiveEncounter, listEnemies, patchEnemyConditions }
 import { getBattleMapForEncounter, listTokens, setTokenMovement } from "@/lib/db/battle-maps";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
+import { squeezedAt } from "@/lib/battlemap/movement";
 import { flyingSpeedOf, type BattleToken } from "@/lib/battlemap/types";
+import { footprintLookup, occupiedTiles } from "@/lib/battlemap/view";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 import { containsPhrase } from "@/lib/language/text-logic";
 import { aloftByMagic, cannotStayAloft } from "@/lib/dm/flight-logic";
@@ -109,3 +111,32 @@ export function markSqueezing(campaignId: string, enemyId: string, squeezing: bo
   patchEnemyConditions(enemy.id, conditions, enemy.conditionMeta);
 }
 const SQUEEZING = "squeezing";
+
+// The same for the party's own: a rider, a druid as a bear, a summoned wolf
+// wherever its last move or its new shape left it.
+export function settleSqueezing(campaignId: string) {
+  const board = getActiveBoard(campaignId);
+  const map = board ? getBattleMapForEncounter(board.id) : null;
+  if (!board || !map) {
+    return;
+  }
+  const tokens = listTokens(map.id);
+  const enemies = new Map(listEnemies(board.id).map((enemy) => [enemy.id, enemy]));
+  const footprintOf = footprintLookup(enemies);
+  for (const token of tokens) {
+    const sheet = token.kind === "pc" ? getSheetById(token.refId) : null;
+    const footprint = sheet ? footprintOf(token) : 1;
+    const held = Boolean(sheet?.conditions.includes(SQUEEZING));
+    if (!sheet || (footprint === 1 && !held)) {
+      continue;
+    }
+    const squeezed = squeezedAt(map.terrain, map.width, map.height, occupiedTiles(map, tokens, token, footprintOf), token, footprint);
+    if (squeezed === held) {
+      continue;
+    }
+    const updated = patchSheet(sheet.id, { conditions: squeezed ? [...sheet.conditions, SQUEEZING] : sheet.conditions.filter((entry) => entry !== SQUEEZING) });
+    if (updated) {
+      publishPersisted(campaignId, "sheet_updated", { sheet: updated });
+    }
+  }
+}

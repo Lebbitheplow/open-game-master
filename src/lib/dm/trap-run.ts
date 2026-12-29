@@ -39,10 +39,11 @@ export function springTrapOn(
   // An attack roll is an attack roll (SRD 5.1): a natural 1 misses, a
   // natural 20 hits and is a critical hit, whose hit dice are rolled twice.
   // The AC is the one every other attack on the character faces (a pinned
-  // AC, Shield, a beast form, the table's effects: ac-effects.ts).
+  // AC, Shield, a beast form, the table's effects: ac-effects.ts). A missile it looses is a ranged attack (Poison
+  // Darts: "Each dart makes a ranged attack").
   let crit = false;
   if (trap.attackBonus !== undefined) {
-    const ac = acWithEffects(campaign.id, sheet());
+    const ac = acWithEffects(campaign.id, sheet(), null, trap.volley !== undefined);
     const sign = trap.attackBonus >= 0 ? "+" : "-";
     // The trap's own roll: it is named in front, and the character is its
     // target, not its roller.

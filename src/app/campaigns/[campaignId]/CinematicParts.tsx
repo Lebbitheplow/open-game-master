@@ -3,7 +3,7 @@
 import { isOocAnswer } from "@/lib/dm/ooc-question";
 import { CardReturnedNote } from "@/app/campaigns/[campaignId]/CardReturnedNote";
 import type { playerLineWords as PlayerLineWords, translateSystemNote as TranslateSystemNote } from "@/app/campaigns/[campaignId]/MessageParts";
-import { extraTurnTag, litOrderRows, pointerOrderIndex } from "@/lib/battlemap/initiative-rows";
+import { extraTurnTag, litOrderRows, pointerOrderIndex, ribbonName } from "@/lib/battlemap/initiative-rows";
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { EyeOff } from "lucide-react";
 import { GameIcon } from "@/components/ui/GameIcon";
@@ -179,22 +179,13 @@ export function InitiativeRibbon({
               <button type="button" className="cine-ribbon-face" onClick={onOpen} aria-label={current ? t("{name}, their turn", { name: entry.name }) : entry.name} aria-current={current ? "step" : undefined} data-no-motion>
                 <TokenFace candidates={facesFor(entry, sheets, encounter.enemies, genre)} name={entry.name} enemy={entry.kind === "enemy"} className="cine-ribbon-img" />
               </button>
-              <span className="cine-ribbon-name">{shortName(entry.name)}</span>
+              <span className="cine-ribbon-name">{ribbonName(entry.name)}</span>
             </li>
           );
         })}
       </ol>
     </div>
   );
-}
-
-function shortName(name: string): string {
-  const trimmed = name.trim();
-  const words = trimmed.split(/\s+/);
-  if (words.length <= 1 || trimmed.length <= 8) return trimmed;
-  // "Salt-Glass Husk 2" keeps its number; "Thane Ordwin" keeps his first name.
-  const last = words[words.length - 1];
-  return /^\d+$/.test(last) ? `${words[words.length - 2]} ${last}` : words[0];
 }
 
 // ---- the party down the left ----
@@ -576,6 +567,14 @@ function useFollowBottom(signature: string) {
   return { logRef, flowRef, onScroll, away, unseen, jump };
 }
 
+
+// A line said aloud is stored inside its quotation marks (speech.ts
+// spokenLine), and the chronicle sets every player's line in marks of its
+// own: the stored pair is taken off, or the line read “"Louder, lass!"”.
+function withoutOwnQuotes(words: string): string {
+  return /^"[^"“”«»„]*"$/.test(words) ? words.slice(1, -1) : words;
+}
+
 export function TabletopChronicle({
   messages,
   rolls,
@@ -708,7 +707,7 @@ export function TabletopChronicle({
             if (message.authorType === "player") {
               const line = (
                 <p key={message.id} className="cine-chronicle-line">
-                  {t("{name}: “{content}”", { name: nameOf(message), content: (playerWords ? playerWords(t, locale, message) : message.content).trim() })}
+                  {t("{name}: “{content}”", { name: nameOf(message), content: withoutOwnQuotes((playerWords ? playerWords(t, locale, message) : message.content).trim()) })}
                 </p>
               );
               // A card the GM never carried out says so here too (issue 570).

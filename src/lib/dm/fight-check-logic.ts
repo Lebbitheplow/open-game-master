@@ -33,3 +33,18 @@ export function fightActionRefusal(check: FightCheck, who: string, ownTurn: bool
   }
   return null;
 }
+
+// A skill check request_roll did roll for a character on their own turn,
+// with the turn's action still theirs. The roll is free on purpose: lore
+// recalled, a thing noticed and a save are all rolled this way. But a deed
+// rolled the same way cost nothing either: a rite spoken each round of a
+// fight was a free check, told as the round's work, with the action still
+// there to spend (arc run 2026-12-26). The answer says the check was free and
+// names the door for a deed that takes the action (SRD 5.1, Improvising an
+// Action), so the GM can tell which of the two it rolled.
+export function freeCheckNote(check: FightCheck, who: string, ownTurn: boolean, actionUnspent: boolean): string | null {
+  if (!ownTurn || !actionUnspent || check.kind !== "skill_check") {
+    return null;
+  }
+  return `This check spent no action: ${who} still has theirs this turn. Knowing or noticing something costs none. A deed that takes the action (a rite spoken, a lever pulled, a thing forced) is take_action with action "improvise", which rolls the check and spends it.`;
+}

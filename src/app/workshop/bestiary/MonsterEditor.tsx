@@ -10,6 +10,9 @@ import { ui } from "@/lib/ui";
 import { Select } from "@/components/ui/Select";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { Field } from "@/app/workshop/kit";
+import { MONSTER_TACTICS_MAX } from "@/lib/dm/tactics-logic";
+import { LeadWaysFields } from "@/app/workshop/LeadWaysFields";
+import { saysLeadWays } from "@/lib/dm/lead-ways-logic";
 import { MAX_SWINGS, MONSTER_NAME_MAX, type MonsterDraft, type MonsterReadout } from "@/lib/bestiary/monster-draft";
 import { crLabel } from "@/lib/bestiary/derive-cr";
 import {
@@ -181,6 +184,7 @@ export function MonsterEditor({
   // Phases and regional effects: only where the host keeps them, since an
   // older one's block check drops both unread (capabilities.ts bossPhases).
   const phased = hostOffers(useCapabilities(), "bossPhases");
+  const offersLeadWays = hostOffers(useCapabilities(), "leadWays");
   const phasesFold = phased ? fold("phases", t("Phases"), "cue-battle", <PhasesEditor draft={draft} onChange={onDraft} />) : null;
   const regionalFold = phased ? fold("regional", t("Regional effects"), "tab-map", <RegionalEditor draft={draft} onChange={onDraft} />) : null;
 
@@ -270,6 +274,33 @@ export function MonsterEditor({
     </Field>
   );
 
+  // How it fights, for the storyteller: a fight of this creature that
+  // nobody prepared has no notes to say it in (src/lib/dm/tactics-logic.ts).
+  const tactics = (
+    <Field
+      as="label"
+      label={t("How it fights")}
+      hint={t("For the storyteller, while this creature is in a fight. Players never see it. A prepared fight's own notes are read instead of it.")}
+    >
+      <textarea
+        value={draft.stats.tactics ?? ""}
+        onChange={(event) => setStats({ tactics: event.target.value.slice(0, MONSTER_TACTICS_MAX) })}
+        rows={2}
+        maxLength={MONSTER_TACTICS_MAX}
+        data-monster-tactics=""
+        placeholder={t("Shoots from cover, goes for whoever is casting, and runs when cornered.")}
+        className={cn(ui.input, "resize-y")}
+      />
+    </Field>
+  );
+
+  // How a side it leads is led, for the engine (lead-ways-logic.ts). An
+  // older host drops the field unread, so the pickers wait for one that
+  // keeps it.
+  const leading = offersLeadWays ? (
+    <LeadWaysFields of="creature" value={draft.stats.leadWays} onChange={(next) => setStats({ leadWays: saysLeadWays(next) ? next : undefined })} />
+  ) : null;
+
   const rating = readout ? (
     <>
       <SectionHead title={t("The rating the numbers support")} glyph="rest-xp" className="mb-0" />
@@ -346,6 +377,8 @@ export function MonsterEditor({
             {regionalFold}
             {extraDamage}
             {description}
+            {tactics}
+            {leading}
           </div>
         </div>
         {rating}
@@ -375,6 +408,8 @@ export function MonsterEditor({
       {printedBlock}
       {extraDamage}
       {description}
+      {tactics}
+      {leading}
       {rating}
       {footer}
     </div>

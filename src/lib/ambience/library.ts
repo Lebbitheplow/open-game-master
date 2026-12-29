@@ -128,7 +128,8 @@ export function shippedPins(): Record<string, TrackCredit & { sha256?: string }>
 }
 
 // A file's bytes, hashed once per size and time it was written: readLock
-// asks only of files whose lock credit and shipped pin disagree.
+// asks only of files whose lock credit and shipped pin disagree, and
+// carriesTune of the beds (35 MB as shipped).
 const hashes = new Map<string, { stamp: string; sha256: string }>();
 function fileSha256(file: string): string | null {
   const full = path.join(libraryRoot(), file);
@@ -156,6 +157,24 @@ function shippedFileHere(file: string, entry: TrackCredit): boolean {
   if (!pin?.sha256) return false;
   if (pin.url === entry.url && pin.author === entry.author && pin.license === entry.license && pin.title === entry.title) return false;
   return fileSha256(file) === pin.sha256;
+}
+
+// Whether a bed's file may be a song, which the player then never plays under
+// the music (catalog.ts bedUnderMusic). Of the shipped recordings the catalog
+// says which are music. A file the table put there itself, under a new name
+// or over a shipped one, is nearly always a song it likes, and nothing in it
+// says otherwise, so it counts as one. Judged by its bytes, since the lock
+// and the manifest go on naming the recording it replaced.
+export function carriesTune(track: Pick<InstalledTrack, "cueId" | "file">): boolean {
+  const cue = cueById(track.cueId);
+  if (cue?.layer !== "bed") return false;
+  if (cue.tune) return true;
+  const pin = shippedPins()[track.file];
+  if (pin?.sha256) return fileSha256(track.file) !== pin.sha256;
+  // The project's own scripts make and take only room tone for a bed
+  // (scripts/lib/ambience-gate.mjs, ambience-prompts.mjs).
+  const origin = readLock()[track.file]?.origin;
+  return origin !== "fetched" && origin !== "generated";
 }
 
 // What the lock file itself holds, or null when there is none: every track

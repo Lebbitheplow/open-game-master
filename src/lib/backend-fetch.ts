@@ -110,7 +110,7 @@ export async function fetchBackend(url: string, init: RequestInit): Promise<Resp
       sameServer && hops < MAX_BACKEND_REDIRECTS && (response.status === 307 || response.status === 308);
     if (!followed) {
       throw new BackendRefusal(
-        `The backend at ${url} redirected the request elsewhere, which ODM does not follow. Use the address the server itself answers on.`,
+        `The backend at ${url} redirected the request elsewhere, which Open Game Master does not follow. Use the address the server itself answers on.`,
       );
     }
     current = next!;

@@ -355,8 +355,10 @@ await test("out of a fight: a missing ritual name and a missing form are asked f
   expect(await ai(world, "complete_beat", { beat: 1 }), "retry", /no story arc/);
   // A lift the character attempts and cannot make.
   expect(await ai(world, "lift", { characterId: kara.id, weightLb: 2000 }), "rules", /does not mo/);
-  // Ready is for a fight.
-  expect(await ai(world, "take_action", { characterId: kara.id, action: "ready", trigger: "when the door opens" }), "rules", /no active fight/);
+  // Ready before a fight is being ready for it: taken, not refused
+  // (object-actions.ts readyAction, arc run F141).
+  expect(await ai(world, "take_action", { characterId: kara.id, action: "ready", trigger: "when the door opens" }), "ok");
+  world.patch(kara.id, { conditions: [], conditionMeta: {} });
   await fightDummies(world, 1, { heroFaces: { [kara.id]: 20 } });
   // Downtime in a fight.
   expect(await ai(world, "downtime", { days: 1, characterId: kara.id, activity: "research", topic: "the old keep" }), "rules", /end the fight first/);
@@ -370,11 +372,7 @@ await test("in a fight: options riding an attack the character lacks or cannot u
   const mage = world.addHero(wizard(5));
   const [first, second] = await fightDummies(world, 2, { heroFaces: { [kara.id]: 20, [brute.id]: 19, [mage.id]: 18 } });
   await turnTo(world, kara.id);
-  // An option the character does not have, on a legal attack.
-  expect(await aiEncounter(world, "pc_attack", { characterId: kara.id, targetEnemyId: first.id, weapon: "Longsword", hurlThroughHell: true }, kara), "retry", /attack without hurlThroughHell/);
-  // P3 too: a maneuver the rules know that they never picked; a name nobody knows is fixed from their picks.
-  expect(await aiEncounter(world, "pc_attack", { characterId: kara.id, targetEnemyId: first.id, weapon: "Longsword", maneuver: "Precision Attack" }, kara), "retry", /knows no maneuver "Precision Attack"\. They have no maneuver picks\. They can make the attack without it\./);
-  expect(await aiEncounter(world, "pc_attack", { characterId: kara.id, targetEnemyId: first.id, weapon: "Longsword", maneuver: "Precisoin Atack" }, kara), "retry", /No maneuver called "Precisoin Atack" is known/);
+  // An option the character does not have is left off and the attack made (test-enforce-forgiving-calls).
   // An option this attack does not meet.
   expect(await aiEncounter(world, "pc_attack", { characterId: kara.id, targetEnemyId: first.id, weapon: "Light Crossbow", nonlethal: true }, kara), "retry", /this one is ranged/);
   // A multi-target feature with one target it cannot take.

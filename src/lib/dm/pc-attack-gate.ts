@@ -17,10 +17,10 @@ import type { ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { READIED_WORDS, RELEASE_TOOLS, readiedHeld } from "@/lib/dm/readied-kinds";
 import type { PcAttackArgs } from "@/lib/dm/pc-attack";
 import { inspirationProblem, strokeOfLuckProblem } from "@/lib/dm/attack-features";
-import { hasOpenHandTechnique, HURLED, hurlProblem } from "@/lib/dm/attack-onhit";
+import { awayWords } from "@/lib/dm/swallow";
+import { hasOpenHandTechnique, hurlProblem } from "@/lib/dm/attack-onhit";
 import { giantKillerOpen } from "@/lib/dm/reaction-attacks";
 import { conditionBlocksReactions } from "@/lib/srd/condition-effects";
-import { conditionUntargetable } from "@/lib/srd/condition-effect-queries";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { toolError, type ToolError } from "@/lib/dm/tool-errors";
 import { houndAttackRefusal } from "@/lib/dm/ar-ws-hound-quarry";
@@ -149,16 +149,11 @@ export function gatePcAttack(input: {
     const standing = standingFoesLine(campaign.id, encounter);
     return { refused: { error: `${enemy.displayName} is already ${enemy.status}.${standing ? ` Still standing: ${standing}.` : ""} Ask the player which living ${isSheetFoe(enemy) ? "foe" : "enemy"} to target instead.`, retry: true } };
   }
-  // Resilient Sphere: nothing reaches in (condition-effects untargetable).
-  const sealed = conditionUntargetable(enemy.conditions);
-  if (sealed) {
-    return { refused: { error: `${enemy.displayName} is ${sealed}: sealed in force, it cannot be attacked from outside until the spell ends. Nothing was spent; pick another target.`, refused: "rules" } };
-  }
-  if (enemy.conditions.includes("banished")) {
-    return { refused: { error: `${enemy.displayName} is banished to another plane and cannot be attacked until the spell ends. Pick another target.`, refused: "rules" } };
-  }
-  if (enemy.conditions.includes(HURLED)) {
-    return { refused: { error: `${enemy.displayName} is being hurled through the lower planes and cannot be attacked until it returns at the end of the warlock's next turn. Pick another target.`, refused: "rules" } };
+  // Hurled through hell, banished, sealed in a sphere: out of reach, whoever
+  // makes the attack (swallow.ts awayWords).
+  const away = awayWords(enemy.displayName, enemy.conditions);
+  if (away) {
+    return { refused: { error: `${away} Nothing was spent; pick another target.`, refused: "rules" } };
   }
   // The spends a declared option needs, asked before anything is spent.
   const optionProblem: ToolError | null =

@@ -16,7 +16,7 @@
 // ranger whose sheet does not carry the drake's stat block as a feature.
 //
 // A summon's reaction is spent under its own sheet id, as a character's is.
-// A pet has no place in the order (D2: it stands with its owner), so its
+// A pet has no place in the order (it acts on its owner's turn), so its
 // reaction is kept under a key of its own that the owner's turn gives back
 // (held-turn.ts withoutReactionsOf): taking it leaves the owner's reaction
 // theirs. A new reaction of a summoned creature or a pet is a branch here.
@@ -139,11 +139,11 @@ export function petReaction(ctx: Ctx): ToolResult | null {
       refused: "rules",
     };
   }
-  // A pet stands with its owner (pet-place.ts): the 30 feet is measured from
-  // the ranger's place to the creature that made the hit.
-  if (budget.ownerId !== sheet.id && !withinFeet(encounter.id, petPlaceOf(sheet), budget.ownerId, INFUSED_REACH_FEET)) {
+  // The 30 feet is measured from the drake to the creature that made the hit,
+  // its ranger's own hits included once it stands apart from them.
+  if (!withinFeet(encounter.id, petPlaceOf(sheet, drake), budget.ownerId, INFUSED_REACH_FEET)) {
     const hitter = getSheetById(budget.ownerId)?.name ?? "The attacker";
-    return { error: `${hitter} is beyond ${INFUSED_REACH_FEET} feet of ${drake.name}, who stands with ${sheet.name}. Nothing was spent.`, refused: "rules" };
+    return { error: `${hitter} is beyond ${INFUSED_REACH_FEET} feet of ${drake.name}. Nothing was spent.`, refused: "rules" };
   }
   const essence = drake.immune?.trim() || "fire";
   const out: Record<string, unknown> = {};

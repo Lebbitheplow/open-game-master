@@ -71,7 +71,7 @@ export default {
             if (!lit) unlit.push(stepId);
           }
           // A few of the rewritten steps, as they stand, for the review.
-          if (["to-table", "create", "outline", "atlas", "list"].includes(stepId) && ["the hub", "WorldForge", "Bestiary"].includes(name)) {
+          if (["to-table", "create", "outline", "atlas", "health", "list"].includes(stepId) && ["the hub", "WorldForge", "Bestiary"].includes(name)) {
             await untilStill(page);
             await t.shot(`${name === "the hub" ? "hub" : name.toLowerCase()}-${stepId}`);
           }

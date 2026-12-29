@@ -40,6 +40,7 @@ import { publishEncounter } from "@/lib/dm/enemy-damage";
 import { sideOf } from "@/lib/dm/combatant";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { isConditionNamed } from "@/lib/srd/feature-names";
+import { unattuned } from "@/lib/srd/death-attunement";
 import { CANDLE, ELEGY_MARK, SWARMED } from "@/lib/srd/genre-cc-a-conditions";
 import { EXIT, JURY_RIGGED, PARLEY } from "@/lib/dm/genre-cc-a-fixer";
 import { reactionMove } from "@/lib/dm/authored-reactions-more";
@@ -178,7 +179,9 @@ function riteCompleted(ctx: SpendContext): Resolution {
     return { error: `${target.name} died ${since} minutes ago; ${ctx.spend.name} reaches only an ally dead within the minute. Nothing was spent.`, refused: "rules" };
   }
   const conditions = target.conditions.filter((entry) => !isConditionNamed(entry, "unconscious"));
-  patchSheetAudited(ctx.campaign.id, target.id, { currentHp: 1, deathSaves: { successes: 0, failures: 0, stable: false, dead: false }, conditions }, { kind: "heal", reason: `${ctx.spend.name} by ${ctx.sheet.name}`, delta: { hp: 1 } });
+  // Attunement ended with their death (src/lib/srd/death-attunement.ts).
+  const equipment = unattuned(target.equipment, target.id);
+  patchSheetAudited(ctx.campaign.id, target.id, { currentHp: 1, deathSaves: { successes: 0, failures: 0, stable: false, dead: false }, conditions, ...(equipment ? { equipment } : {}) }, { kind: "heal", reason: `${ctx.spend.name} by ${ctx.sheet.name}`, delta: { hp: 1 } });
   return { result: { applied: [`${ctx.spend.name}: ${target.name} is sung back to life at 1 hit point; no material component is spent.`] } };
 }
 

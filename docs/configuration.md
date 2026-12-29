@@ -50,9 +50,11 @@ falls through to the env var.
 | `DM_LEAN_TOOLS` | per model | Unset, the profile is chosen as `DM_TOOL_PROFILE` describes, and the trimmed set is also used when the model catalog says the model takes no tool calls. `1` always trims, `0` never does |
 | `DM_HISTORY_MAX_TOKENS` | `8192` | The most transcript a turn's prompt carries, however large the window (at least 512). The shares the rules, state and chapters leave unused pass to the transcript up to this ceiling; older play is what the chapter summaries and `recall_story` are for |
 | `DM_THINKING` | per model | Unset, tool-deciding calls ask for thinking unless the model catalog says the model does not reason. `0` never asks, `1` always does |
-| `DM_TURN_WARMUP` | on | After a turn that changes the next turn's rules or tools (a fight begins or ends, a companion joins), a local llama.cpp-style narrator is sent that first message ahead, so the next turn does not read the whole prompt again. It gives way to any turn on the same server. `0` turns it off |
+| `DM_THINKING_BUDGET` | `4096` | The most tokens a call may think. A llama-server whose model has a thinking switch is sent it with each thinking call, with the words that end the thought, and goes on to its answer; any local narrator whose thought streams past it is stopped and asked once more without thinking, told to decide. `0` sets no cap. See [Reasoning budget and latency](text-backends.md#reasoning-budget-and-latency) |
+| `DM_TURN_WARMUP` | on | After each turn a narrator whose server has shown it keeps a slot for the table (llama-server with `--slot-save-path` or with two slots or more; see [The prompt cache](text-backends.md#the-prompt-cache)) is sent what the next turn's prompt opens with (the rules, a fight's rules, the game state as it stands and the transcript so far), asking for one token, so the turn itself reads only the date and the new lines. A table still in its lobby has its rules read once a hero sits at it, on a server with `--slot-save-path` and while no other table there has played in the last half hour. Any other custom address is sent the rules alone, when they change. It gives way to any turn on the same server. `0` turns it off |
 | `ENEMY_HIT_POINTS` | rolled | Each enemy rolls its stat block's hit dice as it enters a fight, so the copies of one creature differ. `average` fields every one at the block's printed number |
 | `ENEMY_MORALE` | rolled | When a side's leader falls, half of it is down, or its last creature is badly hurt, each survivor rolls a Wisdom save, and one that fails breaks: it runs or yields. `steady` tests nobody's nerve, for a harness that scripts what each enemy does |
+| `TIMESKIP_ENCOUNTERS` | rolled | At a table with the living world on, each four hours the party rests, waits or travels may bring something that finds them, and the clock stops there: the rest or the road can go on afterwards. `none` keeps those hours quiet on every table of the server |
 | `DM_PROMPT_SNAPSHOTS` | on | A llama-server started with `--slot-save-path` has each rules and tools prompt saved to its disk once and restored instead of read again (a fight's start and end, a server restart, another table's turn); see [The prompt cache](text-backends.md#the-prompt-cache). `0` leaves the server's flag unused |
 | `DM_MOMENT_AFTER_HISTORY` | — | `1` sends the turn-to-turn part of GAME STATE (the fight, recent rolls, retrieved lore) after the transcript instead of in the system message, so a server that caches the prompt's start (llama-server) reuses the whole history between turns. Off by default: the default local model then skipped rolls it should have asked for |
 | `DM_COMPACT_THRESHOLD` | `120` | Messages before history compaction begins (lower to test) |
@@ -372,7 +374,9 @@ most twenty seconds).
 `.ogg`, `.opus`, `.m4a` and `.wav` all work) and rescan from the admin panel
 or run `npm run fetch-ambience -- --manifest`. It is never overwritten, it is
 credited as locally supplied, and it stays out of the pack: the licence is
-then yours to stand behind. A track cut to loop (most game soundtracks are)
+then yours to stand behind. A file of your own under a room's name is taken
+for a song, so it goes quiet while the scene's music plays and comes back
+after; the shipped room tones play on under the music. A track cut to loop (most game soundtracks are)
 can say where: `LOOPSTART` with `LOOPLENGTH` or `LOOPEND`, in samples, as Ogg
 or Opus comments or mp3 ID3 `TXXX` tags, or a WAV's `smpl` loop. Whenever the
 track repeats, the first lap plays the intro and every later one jumps from

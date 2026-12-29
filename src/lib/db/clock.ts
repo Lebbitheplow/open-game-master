@@ -12,7 +12,7 @@ import { afflictionClockTick } from "@/lib/dm/afflictions";
 import { poisonClockTick } from "@/lib/dm/affliction-poisons";
 import { hitDiseaseClockTick } from "@/lib/dm/hit-disease";
 import { fireCalendarEvents } from "@/lib/dm/calendar-fire";
-import { tickClockConditions } from "@/lib/dm/condition-tick";
+import { tickClockConditions, type ClockSpare } from "@/lib/dm/condition-tick";
 import { commandedHourlySaves } from "@/lib/dm/ar-ws-command-hours";
 import { settleInfusions } from "@/lib/dm/infuse-item";
 import { oathsAtDawn } from "@/lib/dm/oathbow";
@@ -29,6 +29,7 @@ import {
   advance,
   clampInstant,
   normalizeClock,
+  toldInstant,
   type AdvanceUnit,
   type CalendarDefinition,
   type CampaignClock,
@@ -58,6 +59,10 @@ export function setClock(campaignId: string, clock: CampaignClock) {
     .run(JSON.stringify(clock), campaignId);
 }
 
+// How long the choosing of hit dice after a short rest stays open while the
+// clock only moves by itself.
+const SHORT_REST_CHOICE_MINUTES = 30;
+
 // Moving the clock forward, read and written in one place so two engines
 // advancing it at once (a rest finishing while the world ticks) cannot both
 // write from the same stale instant.
@@ -73,7 +78,11 @@ export function advanceClock(
   // upkeepAtDawns); only they are fed by it.
   // `resting`: the time is a rest (take_rest), when no new light is lit
   // (carried-light-clock.ts).
-  options: { meal?: boolean; lifestyle?: Record<string, number>; resting?: boolean } = {},
+  // `automatic`: the minutes a move or a scene took, passed by the server
+  // with nobody saying so (src/lib/dm/scene-time.ts). They leave the choosing
+  // of hit dice after a short rest open, and do not count down what the turn
+  // they belong to has only just laid (ClockSpare).
+  options: { meal?: boolean; lifestyle?: Record<string, number>; resting?: boolean; onTheRoad?: boolean; automatic?: ClockSpare } = {},
 ): { clock: CampaignClock; minutes: number; deathSaves: string[]; hourSaves: string[] } | ToolError {
   const current = getClock(campaignId);
   const moved = advance(current.instant, amount, unit);
@@ -81,8 +90,21 @@ export function advanceClock(
     return moved;
   }
   const clock = { ...current, instant: moved.instant };
-  // Time moving on closes the choosing of hit dice after a short rest.
-  delete clock.shortRest;
+  // Time moving on closes the choosing of hit dice after a short rest: time
+  // the story named, not the few minutes a scene takes by itself, or the
+  // window shut on a player in the turn after the rest.
+  if (!options.automatic) {
+    delete clock.shortRest;
+    delete clock.byItself;
+  } else {
+    // Kept apart from told time (calendar.ts toldInstant).
+    clock.byItself = (current.byItself ?? 0) + moved.minutes;
+    // Half an hour of scenes after the rest, and its hit dice are spent or
+    // left: the choice does not stay open for the rest of the day.
+    if (clock.byItself >= SHORT_REST_CHOICE_MINUTES) {
+      delete clock.shortRest;
+    }
+  }
   const fed = options.meal ? mealAtTable(campaignId, current.supplies ?? {}, current.waterRation) : null;
   if (fed) {
     clock.supplies = fed;
@@ -127,10 +149,11 @@ export function advanceClock(
   // the same time twice.
   let deathSaves: string[] = [];
   if (!getActiveEncounter(campaignId)) {
-    tickEffectMinutes(campaignId, moved.minutes);
+    const spare = options.automatic;
+    tickEffectMinutes(campaignId, moved.minutes, spare ? (effect) => effect.createdAt >= spare.since : undefined);
     const campaign = getCampaignById(campaignId);
     if (campaign) {
-      deathSaves = tickClockConditions(campaign, moved.minutes, current.instant);
+      deathSaves = tickClockConditions(campaign, moved.minutes, current.instant, spare);
     }
     // A Ring of Regeneration's d6 for every ten minutes (regeneration-ring.ts).
     regenerationClock(campaignId, current.instant, moved.instant);
@@ -146,7 +169,7 @@ export function advanceClock(
   // The same clock burns torches down and brings the calendar's days round
   // (docs/vtt-parity-implementation-plan.md 7.2 and 7.3): the lights the
   // party carries, on the board and off it, then the board's own.
-  burnCarriedLights(campaignId, current.instant, moved.instant, options.resting === true);
+  burnCarriedLights(campaignId, current.instant, moved.instant, options);
   gutterBurntLights(campaignId, moved.instant);
   // And ends the hour of an Arcane Abeyance bead (ar-ws-bead-store.ts).
   fadeBeads(campaignId, moved.instant);
@@ -235,7 +258,8 @@ export function rewindTurnClock(campaignId: string, turnId: string): ClockRewind
 // Setting the date by hand, which only a DM does and only to start a campaign
 // somewhere other than day one, or to correct a drift.
 export function setClockInstant(campaignId: string, instant: Instant): CampaignClock {
-  const current = getClock(campaignId);
+  const { byItself: _was, ...current } = getClock(campaignId);
+  void _was;
   const clock = { ...current, instant: clampInstant(instant) };
   setClock(campaignId, clock);
   return clock;
@@ -292,11 +316,12 @@ export function recordRestEnds(campaignId: string, characterIds: string[]) {
   setClock(campaignId, { ...current, restEnds });
 }
 
-// Whether this character's last rest ended at the clock's instant now: no
-// time has passed since it.
+// Whether this character's last rest ended where the clock stands now: no
+// time has been told since it (the minutes a scene takes by itself are not
+// counted, or a choice made "as the rest ends" came too late a turn on).
 export function justRested(campaignId: string, characterId: string): boolean {
   const clock = getClock(campaignId);
-  return clock.restEnds?.[characterId] === clock.instant;
+  return clock.restEnds?.[characterId] === toldInstant(clock);
 }
 
 // The pace the party travels at, until they stop (src/lib/dm/check-tools.ts
@@ -322,6 +347,22 @@ export function setArrival(campaignId: string, arrival: CampaignClock["arrival"]
   const { arrival: _was, ...rest } = getClock(campaignId);
   void _was;
   setClock(campaignId, arrival ? { ...rest, arrival } : rest);
+}
+
+// The long rest something broke into and what it had left, or (null) none
+// (src/lib/dm/rest-plan.ts).
+export function setBrokenRest(campaignId: string, broken: CampaignClock["brokenRest"] | null) {
+  const { brokenRest: _was, ...rest } = getClock(campaignId);
+  void _was;
+  setClock(campaignId, broken ? { ...rest, brokenRest: broken } : rest);
+}
+
+// Where the march set out and how far it has come, or (null) nowhere
+// (src/lib/dm/march-place.ts).
+export function setMarchSetOut(campaignId: string, setOut: CampaignClock["setOut"] | null) {
+  const { setOut: _was, ...rest } = getClock(campaignId);
+  void _was;
+  setClock(campaignId, setOut ? { ...rest, setOut } : rest);
 }
 
 // A stretch of travel that just ended and who travelled it, kept for the

@@ -344,12 +344,9 @@ export const RO_RANGER_B = {
       summon: () => {
         assert.equal(summon.ok, true, summon.error);
         assert.equal(cost?.actionUsed, true, `summoning the drake in a fight cost ${brief(cost, 120)}`);
-        // Maintainer ruling D2 (gap study wave 2): "A pet has no token: it
-        // stands with its owner, so a range between a pet and its owner always
-        // holds and a range from the pet is measured from the owner's place."
-        // The check asked for a token of the drake's own; the ruling is that
-        // it has none.
-        assert.ok(!tokens.some((entry) => /drake|ember|pet/i.test(entry)), `D2: the drake stands with its ranger, no token of its own: tokens ${tokens}`);
+        // Maintainer ruling 2026-12-28, in place of D2: a pet stands on a
+        // square of its own (pet-token.ts).
+        assert.equal(tokens.filter((entry) => /^pet:/i.test(entry)).length, 1, `the drake has one token of its own: tokens ${tokens}`);
         assert.equal(gone, 0, "the drake at 0 hit points is still out");
         assert.equal(drakes, 1, "a second summoning left two drakes");
       },

@@ -14,7 +14,8 @@ import { textKey } from "@/lib/language/text-logic";
 import { countedTools } from "../tool-count-logic";
 import { splitToolGrants, toolLabel } from "@/lib/srd/tool-choices";
 import { contentName } from "@/lib/content/names";
-import { builderSpeaks } from "@/lib/i18n/translate";
+import { isPoolKind } from "@/lib/srd/workshop-pools";
+import { builderSpeaks, translateContext } from "@/lib/i18n/translate";
 import { optionFeatureName, optionKindRule, optionPicksSpells, optionReqWords } from "@/lib/srd/options";
 import { contentSlug } from "@/lib/help";
 import { useLocale, useT, useTp } from "@/lib/locale";
@@ -168,11 +169,13 @@ export function ClassChoices({
         // line on every card told a player nothing about Gust or Mold Earth.
         const spells = optionPicksSpells(slot.kind);
         const rule = optionKindRule(slot.kind);
+        const localize = locale === "zh" && !isPoolKind(slot.kind);
+        const optionWord = (name: string) => localize ? translateContext(locale, name, "builder.class.option") : name;
         return (
         <StepPanel
           key={slot.kind}
           anchor="options"
-          title={t("{label} (pick {total})", { label: slot.label, total: slot.total })}
+          title={t("{label} (pick {total})", { label: optionWord(slot.label), total: slot.total })}
           help={
             <>
               {slot.remaining > 0 ? (
@@ -186,9 +189,9 @@ export function ClassChoices({
                   .{" "}
                 </span>
               ) : null}
-              {rule ? `${rule} ` : null}
+              {rule ? `${localize ? t(rule) : rule} ` : null}
               {spells
-                ? "Tap the info button on any one to read the spell."
+                ? t("Tap the info button on any one to read the spell.")
                 : t(" These are real abilities your character gets. Tap the info button on any one to read what it does.")}
             </>
           }
@@ -201,6 +204,10 @@ export function ClassChoices({
               // Not open yet (a level the class has not reached): shown, and
               // closed, as the level-up shows it. One already chosen can
               // still be let go.
+              const label = spells && localize ? contentName("spells", option.n, locale) : optionWord(option.n);
+              const description = localize ? t(option.d) : option.d;
+              const needs = optionReqWords(option);
+              const requirement = needs ? optionWord(needs) : "";
               const notYet = selected ? undefined : derived.optionUnmet?.[optionFeatureName(slot.kind, option.n)];
               return (
                 <div key={option.n} className={cn(optionCard(selected), "flex items-start gap-1", splitCard, notYet && "opacity-60")}>
@@ -213,21 +220,21 @@ export function ClassChoices({
                     // spell's name (a Legerdemain cantrip).
                     className="min-h-10 grow text-left disabled:cursor-not-allowed"
                   >
-                    <span className="block text-xs">{option.n}</span>
-                    {notYet || optionReqWords(option) || !spells ? (
+                    <span className="block text-xs">{label}</span>
+                    {notYet || requirement || !spells ? (
                       <span className="block text-sm text-stone-500">
-                        {notYet ? t("Not yet: {reason}", { reason: notYet }) + " " : optionReqWords(option) ? t("Requires {req}. ", { req: optionReqWords(option) ?? "" }) : ""}
-                        {spells ? "" : option.d}
+                        {notYet ? t("Not yet: {reason}", { reason: notYet }) + " " : requirement ? t("Requires {req}. ", { req: requirement }) : ""}
+                        {spells ? "" : description}
                       </span>
                     ) : null}
                   </button>
                   {spells ? (
-                    <InfoButton label={option.n} note={option.d} reference={{ kind: "spells", slug: contentSlug(option.n), name: option.n }} />
+                    <InfoButton label={label} note={description} reference={{ kind: "spells", slug: contentSlug(option.n), name: option.n }} />
                   ) : (
                     <InfoButton
-                      label={option.n}
-                      meta={optionReqWords(option) ? t("Requires {req}", { req: optionReqWords(option) ?? "" }) : undefined}
-                      text={option.d}
+                      label={label}
+                      meta={requirement ? t("Requires {req}", { req: requirement }) : undefined}
+                      text={description}
                     />
                   )}
                 </div>
@@ -245,11 +252,11 @@ export function ClassChoices({
         <StepPanel
           key={`${slot.classId}|${slot.label}`}
           anchor="options"
-          title={`${slot.label} (pick 1)`}
+          title={t("{label} (pick 1)", { label: slot.label })}
           help={
             <>
               {slot.chosen ? null : <span className="text-amber-300">{t("1 still to choose. ")}</span>}
-              {slot.subclass} asks for this. Each option gives your character what its card says.
+              {t("{subclass} asks for this. Each option gives your character what its card says.", { subclass: slot.subclass })}
             </>
           }
         >

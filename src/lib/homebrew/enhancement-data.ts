@@ -29,7 +29,7 @@ export type EnhanceTarget = (typeof ENHANCE_TARGETS)[number];
 
 // The kinds of effect an enhancement may add: an item's, less a score set
 // outright (a belt's or a headband's whole magic, not an addition).
-const ENHANCE_EFFECT_KINDS = new Set<MagicItemEffect["kind"]>([
+export const ENHANCE_EFFECT_KINDS = new Set<MagicItemEffect["kind"]>([
   "ac_bonus", "ac_unarmored", "save_bonus", "resistance", "immunity", "condition_immunity",
   "spell_attack_bonus", "spell_dc_bonus", "spell_save_advantage", "speed", "weapon_rider", "situational",
 ]);

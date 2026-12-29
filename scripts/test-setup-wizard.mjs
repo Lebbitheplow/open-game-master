@@ -43,6 +43,14 @@ try {
     assert.equal(logic.normalizeBaseUrl("http://127.0.0.1:8001/v1/chat/completions"), "http://127.0.0.1:8001/v1");
     assert.equal(logic.normalizeBaseUrl("https://openrouter.ai/api/v1/models"), "https://openrouter.ai/api/v1");
     assert.equal(logic.normalizeBaseUrl("   "), "");
+    // A hosted service's name typed alone goes over https, since the key goes
+    // with it; a home server or a port of its own stays on http.
+    assert.equal(logic.normalizeBaseUrl("api.example.com"), "https://api.example.com/v1");
+    assert.equal(logic.normalizeBaseUrl("api.example.com/openai/v1"), "https://api.example.com/openai/v1");
+    assert.equal(logic.normalizeBaseUrl("http://api.example.com"), "http://api.example.com/v1");
+    assert.equal(logic.normalizeBaseUrl("llm.example.com:8001"), "http://llm.example.com:8001/v1");
+    assert.equal(logic.normalizeBaseUrl("192.168.1.20"), "http://192.168.1.20/v1");
+    assert.equal(logic.normalizeBaseUrl("gamingpc"), "http://gamingpc/v1");
     assert.equal(logic.modelsUrl("http://box:1234"), "http://box:1234/v1/models");
   });
 
@@ -148,6 +156,12 @@ try {
     for (const provider of logic.KEY_PROVIDERS.filter((entry) => entry.baseUrl)) {
       assert.equal(logic.normalizeBaseUrl(provider.baseUrl), provider.baseUrl, provider.id);
       assert.equal(logic.storySourceForUrl(provider.baseUrl), provider.id, provider.id);
+    }
+    // The page where a key is made is linked as it is: no provider's link
+    // carries a tag that tells it who sent the reader.
+    for (const provider of logic.KEY_PROVIDERS.filter((entry) => entry.keyUrl)) {
+      const link = new URL(provider.keyUrl);
+      assert.equal(link.search + link.hash, "", provider.id);
     }
     assert.equal(logic.KEY_PROVIDERS.at(-1).id, "other");
   });

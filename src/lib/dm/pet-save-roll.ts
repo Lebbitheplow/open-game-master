@@ -9,7 +9,6 @@ import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { recordRoll } from "@/lib/dm/roll-record";
 import { forcedSaveParts, keptTarget, saveParts, type SaveSaid } from "@/lib/roll-parts";
-import { getSheetById } from "@/lib/db/sheets";
 import { d20Expression, rollExpression } from "@/lib/dice";
 import type { SaveAbility } from "@/lib/bestiary/statblock";
 import { saveModFor } from "@/lib/bestiary/enemy-numbers";
@@ -18,7 +17,8 @@ import { proficiencyBonus } from "@/lib/srd";
 import { findShapeForm } from "@/lib/srd/beast-forms";
 import { sensesFromBlock, type Senses } from "@/lib/srd/senses";
 import type { CharacterSheet, SheetPet } from "@/lib/schemas/sheet";
-import { saveAuraBeside } from "@/lib/dm/aura";
+import { petSaveAura } from "@/lib/dm/aura";
+import { petRef } from "@/lib/battlemap/pet-ref";
 import type { ForcedSave } from "@/lib/dm/forced-save";
 import { blockSaveMods, drakeSaveMods, hasEvasion, petSaveShape, PET_SAVE_ABILITIES, PLAIN_SAVE_MODS, type PetSaveBlock, type PetSaveMods } from "@/lib/dm/pet-save-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
@@ -82,7 +82,7 @@ export type PetSave = ForcedSave & { evasion: boolean };
 
 // The pet's save, rolled and shown as a dice card. The pet stands in its
 // owner's square, so a paladin's aura that reaches the owner, or the owner's
-// own, covers it (aura.ts saveAuraBeside).
+// own, covers it (aura.ts petSaveAura).
 export function rollPetSave(
   campaign: Campaign,
   turn: DmTurn | null,
@@ -100,7 +100,7 @@ export function rollPetSave(
   if (shape.autoFail) {
     return { success: false, total: null, autoFailed: true, notes: shape.notes, evasion };
   }
-  const aura = saveAuraBeside(campaign.id, getSheetById(owner.id) ?? owner);
+  const aura = petSaveAura(campaign.id, petRef(owner.id, pet.name));
   const expression = `${d20Expression(shape.bonus + (aura?.bonus ?? 0), shape.advantage)}${shape.diceSuffix}`;
   // Tagged as an ally's save, as the pet's attack is tagged as an ally's
   // attack (pet-tools.ts), for what a watcher sets on the party's rolls.

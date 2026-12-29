@@ -406,6 +406,14 @@ html[data-effects="low"] .board-view:focus > .board-keys-strip { animation-name:
 .board-keys-card dt .kbd-key { min-width: 1.15rem; padding: 0 0.25rem; font-size: 10px; }
 .board-keys-card dd { color: #c9c6db; }
 
+/* The line beside the board's End turn that says why it waits. It lies on
+   the map, which is night by day too, so it keeps night glass and night ink:
+   the theme's amber turns dark by day and could not be read on its plate. */
+.board-endturn-note {
+  border: 1px solid rgba(212, 171, 58, 0.3);
+  background: rgba(13, 11, 28, 0.9);
+  color: #f4e0a6;
+}
 .board-glass {
   border: 1px solid rgba(107, 99, 148, 0.3);
   background: rgba(13, 11, 28, 0.85);

@@ -14,8 +14,8 @@ import { listSheets } from "@/lib/db/sheets";
 import { guardOutcomes } from "@/lib/dm/engine-boundary";
 import { liveStateFor, readClaims, speakerRoster } from "@/lib/dm/claims";
 import { commonWords, textKey } from "@/lib/language/text-logic";
-import { attributeSpeech, confirmedNewcomer, hasQuotedLine, linesOf, mergeLines, spokenClaim, storedSpeaker, taggedLines, unlistedSpeakerLines, type Speaker, type SpokenLine } from "@/lib/dm/speech";
-import { keyOf } from "@/lib/dm/speech-prose";
+import { attributeSpeech, confirmedNewcomer, hasQuotedLine, linesOf, linesTheWordsSettle, mergeLines, spokenClaim, storedSpeaker, taggedLines, unlistedSpeakerLines, type Speaker, type SpokenLine } from "@/lib/dm/speech";
+import { keyOf, introducedNames } from "@/lib/dm/speech-prose";
 import { withoutSpokenMarks } from "@/lib/language/spoken-logic";
 
 // How many of the latest messages commonWords reads: a fixed window, so its
@@ -145,7 +145,8 @@ export function modelTextLines(campaign: Table, written: string, read: readonly 
   // reader's to give only to a person its paragraph names: offered a scene
   // with a companion in it, the reader put "The heir. Give us the fragment"
   // on him, after "The lead cultist raises a hand" (issue 965).
-  const reading = read.length && hasQuotedLine(text) ? structuralReading(campaign) : null;
+  const introduced = campaign.gameSettings.tableLanguage === "english" && hasQuotedLine(text) ? introducedNames(text) : [];
+  const reading = (read.length || introduced.length) && hasQuotedLine(text) ? structuralReading(campaign) : null;
   // A newcomer the reader named is theirs only once the prose agrees
   // (speech.ts confirmedNewcomer). The check above is not asked of them: it
   // keeps a stranger's line off a listed person, and a newcomer the prose
@@ -182,10 +183,21 @@ export function modelTextLines(campaign: Table, written: string, read: readonly 
     }
     return [{ line, speaker: sheet ? { kind: "pc", id: sheet.id, name: sheet.name } : storedSpeaker(speaker) }];
   }).filter((entry) => entry.speaker.proposed || !guessed(entry));
+  // Where the paragraph names one of two people of the world, it is theirs.
+  const settledByWords = reading ? linesTheWordsSettle(text, resolved.filter((entry) => !entry.speaker.proposed), reading.speakers, reading.options) : new Map<string, Speaker>();
+  const given = resolved.map((entry) => {
+    const speaker = settledByWords.get(entry.line);
+    return speaker ? { ...entry, speaker: storedSpeaker(speaker) } : entry;
+  });
   // A confirmed newcomer's other lines, the ones the prose carries on to them
   // ("...," says Tomas. He nods. "..."), read with them known, so every line
   // of theirs lands with their face and voice.
-  const newcomers = [...new Map(resolved.filter((entry) => entry.speaker.proposed).map((entry) => [textKey(entry.speaker.name), entry.speaker])).values()];
+  // Someone the prose itself introduces ("a grey-haired man named Osric") needs
+  // no reader to be somebody: one that said nothing of him left an innkeeper's
+  // first lines in the story's own voice (issue 1679).
+  const known = new Set(reading?.speakers.flatMap((speaker) => [speaker.name, ...(speaker.aliases ?? [])]).map(textKey));
+  const met = introduced.filter((name) => !known.has(textKey(name)) && !getNpcByName(campaign.id, name)).map((name): Speaker => ({ kind: "npc", id: "", name, proposed: true }));
+  const newcomers = [...new Map([...resolved.map((entry) => entry.speaker).filter((speaker) => speaker.proposed), ...met].map((speaker) => [textKey(speaker.name), speaker])).values()];
   const theirs =
     reading && newcomers.length
       ? linesOf(attributeSpeech(text, [...reading.speakers, ...newcomers], reading.options)).filter((entry) => newcomers.some((newcomer) => textKey(newcomer.name) === textKey(entry.speaker.name)))
@@ -193,7 +205,7 @@ export function modelTextLines(campaign: Table, written: string, read: readonly 
   const stored = seated(
     campaign,
     mergeLines(
-      mergeLines(resolved, theirs.map((entry) => ({ line: entry.line, speaker: { ...entry.speaker, proposed: true } }))),
+      mergeLines(given, theirs.map((entry) => ({ line: entry.line, speaker: { ...entry.speaker, proposed: true } }))),
       modelWordLines(campaign, text, reading ?? undefined),
     ),
   );

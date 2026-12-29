@@ -75,7 +75,7 @@ export default function CampaignPage({
   // and the browser has a moment, not beside the table's own download. The
   // lobby brings the character builder with it, and fetched at once it made
   // whoever steers the story wait on it before their table could be used.
-  const mayPrep = state.campaign?.status === "active" && Boolean(state.caps?.steersStory);
+  const mayPrep = state.campaign?.status === "active" && Boolean(state.caps?.secretStory);
   useEffect(() => {
     if (!mayPrep) return;
     const preload = () => void loadLobby();
@@ -180,7 +180,7 @@ function CampaignScreen({ state, refresh, table }: { state: CampaignState; refre
   // builder sits on the backdrop, as it did as a page of its own.
   useCoversBackdrop(!character);
   const campaignId = state.campaign?.id ?? "";
-  const mayPrep = state.campaign?.status === "active" && Boolean(state.caps?.steersStory);
+  const mayPrep = state.campaign?.status === "active" && Boolean(state.caps?.secretStory);
   const prepOpen = mayPrep && query.get("view") === "prep";
   const openPrep = useCallback(() => pushView(`/campaigns/${campaignId}?view=prep`), [campaignId]);
   // Back to the lobby or the table, from the prep view or the builder.

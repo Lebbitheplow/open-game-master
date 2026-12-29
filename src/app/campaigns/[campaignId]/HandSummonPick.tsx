@@ -136,7 +136,7 @@ export function HandSummonPick({
         <PillChoice
           label={t("Kind")}
           values={kinds.map((kind) => kind.value)}
-          chosen={summonKind(card, choices.kind)}
+          chosen={summonKind(card, choices.kind, picked)}
           show={(value) => kinds.find((kind) => kind.value === value)?.label ?? value}
           onPick={(value) => onKind?.(value)}
         />

@@ -108,6 +108,11 @@ The app handles this per request, so you do not configure it on the server:
   asks for no thinking in so many words. A model that thinks by default (Qwen3.5 on a
   stock llama-server) otherwise spent the whole 4,096-token reply of the setup call
   thinking and wrote nothing.
+- The calls that plan the story arc also carry a JSON schema of the reply they
+  expect (`response_format` with a `json_schema`; `format` on Ollama), which
+  llama.cpp turns into a grammar, so a plan cannot come back as broken JSON. A
+  server that refuses the field is asked again without it and is not sent it
+  again until Open Game Master restarts; nothing needs setting up either way.
 - A model the catalog says does not reason is not asked to think (it would only sample
   cooler for nothing). The Context panel's "Fitted to this model" lines say when that
   happened.
@@ -117,7 +122,16 @@ The app handles this per request, so you do not configure it on the server:
 ### Reasoning budget and latency
 
 Left uncapped, a reasoning-enabled decision call can occasionally spiral for minutes
-on a hard turn. Cap the reasoning budget on the server to roughly 1024-2048 tokens
+on a hard turn: one call of a recorded campaign thought all 16,384 tokens of its
+reply and said nothing, six minutes. Open Game Master caps every thinking call at
+4,096 tokens (`DM_THINKING_BUDGET`; `0` for none), where only a runaway meets it. A
+llama-server whose model has a thinking switch (Qwen, Gemma) is sent that budget
+with each call, with the words that end the thought, and goes on to its answer in
+the same call; the request's budget replaces the server's own for that call, so set
+`DM_THINKING_BUDGET` to the smaller number if you want one. On any local server a
+thought that streams past the budget is stopped and the call asked once more without
+thinking, told to decide. A model that thinks by effort (gpt-oss) keeps its server's
+own budget: cap it there at roughly 1024-2048 tokens
 (llama-server's `--reasoning-budget`, or the equivalent key in the preset INI).
 Expect the tradeoff: before 0.30.2, tool-decision calls ran about 50-100s and a full
 turn about 1.5-3 minutes on a single local GPU, combat and multi-tool turns at the
@@ -178,8 +192,11 @@ A server that keeps what it has read does not read it again at all:
   end, after the server restarts, and when another table has had the slot.
   Measured on the BC-250 with gpt-oss-20b: 0.6 seconds to save, 0.6 to 0.8 to
   restore, against 88 to 105 seconds to read the same 33K to 37K tokens. A
-  snapshot is about 450 to 490 MB there, and the app keeps at most six per
-  model in that folder, writing over the one used longest ago. With this flag
+  snapshot is about 450 to 490 MB there, and the app keeps at most six of the
+  rules per model in that folder, writing over the one used longest ago, and at
+  most two of the story (below) for a server that loses checkpoints: eight files
+  a model at most, and no table has more than three of them (its rules in and out
+  of a fight, and its story). With this flag
   the app also sends a table's turns to one slot and its helper calls to
   another, so a helper call never takes the turn's prompt (it did, about once a
   session, and that turn read everything again).
@@ -191,11 +208,48 @@ A hybrid model (Qwen3.5, 3.6 and 4) can only go back to a checkpoint made while 
 prompt was read, and llama-server throws a slot's oldest away first: the one at the
 end of the rules. Its default keeps enough of them. A machine short of memory that
 keeps few (`--ctx-checkpoints`; 63 MB each on Qwen4 35B) loses that one in a turn of
-several calls, and the next turn reads everything again. The app notices, once, and
-from then on puts the rules back from a snapshot after each turn, so such a server
+several calls, and the next turn reads everything again. The app notices, once (it asks
+how much was kept, and stops the request when that is nothing and it has a snapshot to
+put back), and from then on puts the rules back from a snapshot after each turn, so such a server
 wants `--slot-save-path` too. What held on the BC-250 with Qwen4 35B at IQ2_XXS is
 [the 16 GB command](#the-16-gb-tier-qwen4-35b-a3b); more slots or more checkpoints
 ran it out of memory.
+
+After each turn the app also reads ahead, on a server that has shown it keeps a
+slot for the table. The app asks every custom address once, with the two requests
+it already made to find the flag above, and the server qualifies when it answers
+either of them as llama-server does: it refuses a made-up slot action by name
+(`POST /slots/0?action=probe` answered `400` with "Invalid action", which is a
+server started with `--slot-save-path`), or its `/props` reports `total_slots` of
+two or more. Nothing else decides it: not the host, not the model's name, and not
+`DM_PROMPT_SNAPSHOTS`. A custom address that answers neither way (another server,
+a hosted service, a llama-server with one slot and no save path) is sent the
+prompt in the order it always had and nothing ahead but the rules when they
+change. The question is answered before a table's first prompt is built, so the
+first turn after the app starts already has its order.
+
+While the table reads, such a narrator is
+sent what the next turn's prompt opens with, as far as it is known (the rules, a
+fight's rules, the game state as it stands and the transcript up to the GM's last
+reply), asking for one token. The server's checkpoint then stands where the turn's own
+first call goes on from, so that call reads the date, what the players' newest lines
+bring up and the lines themselves: a few hundred tokens where it read 7,500 to 24,000
+on a recorded campaign. A turn that changed the state (a hero hurt, a purchase, a step
+of the plan met) leaves it standing as the narrator read it: the lines that changed are
+told after the transcript, under a heading that says they hold over the state above.
+Once they pass 700 tokens, when a chapter's close or a long evening has the transcript
+begin on another line, and when a fight begins or ends, the state is written afresh and
+read again by this request, behind play. Over the 237 prompts sent ahead in a recorded
+campaign that is 0.6 million tokens to read in place of 2.4 million. For a server that
+loses checkpoints the snapshot is put back before the read-ahead, and a second one, of
+the story, is written after a read-ahead that had more than 4,000 tokens to read (about
+one turn in five), so the turns that follow go on from it; a turn whose prompt opens on what that file holds has it put back before
+its first call, after a restart or another table's turn. A table still in its
+lobby has its rules read once a hero sits at it, on a server with
+`--slot-save-path` and while no other table on that server has played in the last
+half hour; a table that goes back to its lobby, ends or is deleted is read ahead
+no more, and what the app noted of its prompt (marks, never text) is dropped.
+`DM_TURN_WARMUP=0` turns the read-ahead off; the prompt keeps its order.
 
 `DM_PROMPT_SNAPSHOTS=0` leaves the flag unused.
 
@@ -659,7 +713,7 @@ outright. That is handled rather than fatal: the 400 names the field, ODM
 drops it and retries, and the turn lands with its tool calls intact. The
 dropped field is remembered for that model for the life of the process, so
 the one wasted round trip is paid once rather than on every turn; a sampling
-profile of **ODM default** with no per-role temperature avoids it entirely.
+profile of **Built-in default** with no per-role temperature avoids it entirely.
 
 **The GPT-6 line** reasons by default, and on Chat Completions that cannot
 be combined with function tools. No route is chosen from a model's name,

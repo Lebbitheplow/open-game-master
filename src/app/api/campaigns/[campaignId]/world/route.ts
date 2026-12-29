@@ -1,9 +1,10 @@
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { compressedJson } from "@/lib/compressed-json";
 import { followPins } from "@/lib/db/atlas-region";
 import { cardsUsing } from "@/lib/db/card-secrets";
 import { getLocation } from "@/lib/db/locations";
 import { partyAtlasChanged } from "@/lib/db/party-atlas";
+import { partyWebChanged } from "@/lib/db/player-world";
 import { patchWorldDoc, worldAnswerFor, worldCounts } from "@/lib/db/world-forge";
 import { publishEphemeral } from "@/lib/events";
 import { recordSaved } from "@/lib/workshop/record-guard";
@@ -29,7 +30,7 @@ const worldPatchSchema = z.looseObject({
 // ?counts=1 answers with the hub card's numbers only.
 export async function GET(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -53,7 +54,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ camp
 // where it stood before.
 export async function PATCH(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -64,6 +65,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ ca
   const { conflicts, before, doc } = patchWorldDoc(campaignId, parsed.data);
   const region = followPins(campaignId, before, doc);
   partyAtlasChanged(campaignId, before);
+  partyWebChanged(campaignId, before);
   publishEphemeral(campaignId, "world_updated", { at: Date.now() });
   // Each realm whose Region map a bound pin moved a place on is drawn again
   // at every seat (issue 1352).

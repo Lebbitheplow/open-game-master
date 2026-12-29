@@ -53,6 +53,10 @@ export type TableWaitInput = {
   // When the window opened (the narration landed), so a post made while the
   // DM was still writing does not start a clock that has mostly run out.
   openedAt: number;
+  // The seats whose posts the last narration read (seatKey), and when it
+  // landed: who has just been answered, and whose posts it overtook.
+  heard?: ReadonlySet<string>;
+  narratedAt?: number;
   seconds: number;
   now: number;
 };
@@ -64,7 +68,8 @@ export type TableWaitDecision = {
   // nothing is shown or waited on, however many characters they field.
   gathering: boolean;
   // The held turn should run now: there is something to answer, and either
-  // nobody present is left or the time is up.
+  // nobody present is left, the time is up, or the story went past the posts
+  // of those it has yet to answer (overtaken below).
   fire: boolean;
   // Epoch milliseconds, or null while nothing has been posted.
   deadline: number | null;
@@ -91,6 +96,24 @@ export function clampWaitSeconds(seconds: unknown): number {
     return TABLE_WAIT_DEFAULT_SECONDS;
   }
   return Math.min(TABLE_WAIT_MAX_SECONDS, Math.max(TABLE_WAIT_MIN_SECONDS, Math.round(value)));
+}
+
+// Whether the posts in are ones the story went past, with nobody left to wait
+// for who has not just been answered. A spotlight's answer, or a clock that
+// ran out, starts a turn that reads some of the table; what the others post
+// while it is written belongs to the next beat, and that beat held them for
+// the very hero the story had just answered: three posts lay unread for
+// minutes behind the one player who had already spoken (arc run 2026-12-28,
+// #26). They are answered at once instead.
+// Only somebody the last beat did not hear can call for it, so a player who
+// posts again while the GM writes never runs ahead of the table, and only
+// when no more are waited on than have posted.
+function overtaken(input: TableWaitInput, waitingOn: readonly TableSeat[], posted: ReadonlyMap<string, TableSeat>, keyOf: (seat: TableSeat) => string): boolean {
+  const { heard, narratedAt } = input;
+  if (!heard?.size || narratedAt === undefined || !waitingOn.length || waitingOn.length > posted.size) {
+    return false;
+  }
+  return waitingOn.every((seat) => heard.has(keyOf(seat))) && input.posts.some((post) => post.at < narratedAt && !heard.has(keyOf(post)));
 }
 
 export function decideTableWait(input: TableWaitInput): TableWaitDecision {
@@ -140,7 +163,7 @@ export function decideTableWait(input: TableWaitInput): TableWaitDecision {
   // as a post of theirs speaks for the party.
   const people = new Set([...input.present, ...acted.values(), ...passed.values()].map((seat) => seat.userId));
   const gathering = people.size >= 2;
-  const fire = deadline !== null && (!gathering || waitingOn.length === 0 || input.now >= deadline);
+  const fire = deadline !== null && (!gathering || waitingOn.length === 0 || input.now >= deadline || overtaken(input, waitingOn, acted, keyOf));
   return {
     view: { waitingOn, answered, deadline: deadline === null ? null : new Date(deadline).toISOString() },
     gathering,

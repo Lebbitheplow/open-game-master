@@ -66,6 +66,10 @@ process.env.ENEMY_HIT_POINTS ??= "average";
 // creature that broke would run from the attack a suite scripted for it. A
 // suite about morale sets ENEMY_MORALE to "rolled".
 process.env.ENEMY_MORALE ??= "steady";
+// Nor does anything find the party while it rests, waits or walks
+// (src/lib/dm/world-tick.ts rollDisturbance), which breaks the hours off
+// there. The suite about it sets TIMESKIP_ENCOUNTERS to "rolled".
+process.env.TIMESKIP_ENCOUNTERS ??= "none";
 // Nor a storyteller dialled by accident (issue 414): with nothing named, a
 // campaign copies the shipped default backend, the llama-server address
 // 127.0.0.1:8001, so a suite that queued a DM turn without a fake model of
@@ -345,8 +349,10 @@ export async function openWorld(options = {}) {
     const heroes = fieldedSheets(campaign()).filter((sheet) => !sheet.deathSaves?.dead);
     const stealth = args.ambush === "enemies" ? count : args.ambush === "party" ? heroes.length : 0;
     // One initiative die for each group of identical creatures, an entry
-    // and its count (SRD 5.1, Initiative: src/lib/dm/encounter-spawn.ts).
-    dice(new Array(enemies.length).fill(enemyFace));
+    // and its count (SRD 5.1, Initiative: src/lib/dm/encounter-spawn.ts); the
+    // mounts an entry rides are a group of their own, unless their riders
+    // control them and they share the riders' count.
+    dice(new Array(enemies.length + enemies.filter((enemy) => enemy.mount && !enemy.controlled).length).fill(enemyFace));
     dice(new Array(stealth).fill(null));
     // A hero rolling with advantage (Feral Instinct) throws two d20s, so the
     // face goes in once per die, or the next hero rolls for real.

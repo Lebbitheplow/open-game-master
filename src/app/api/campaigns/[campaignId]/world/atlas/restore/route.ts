@@ -1,4 +1,4 @@
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { restoreToAtlas } from "@/lib/db/atlas-edit";
 import { worldAnswerFor } from "@/lib/db/world-forge";
 import { publishEphemeral } from "@/lib/events";
@@ -18,7 +18,7 @@ const restoreSchema = z.object({ undo: z.string().optional() });
 // them; `skipped` says what stayed out and why.
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }

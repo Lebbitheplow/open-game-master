@@ -314,7 +314,7 @@ export function latestRoll(campaignId: string, among: number, fits: (roll: Store
 // the dice were thrown (src/lib/dm/viewer.ts explains why).
 export function listRollsVisibleTo(
   campaignId: string,
-  caps: Pick<ViewerCaps, "adjudicates" | "steersStory"> & Partial<Pick<ViewerCaps, "storytellerSecrets">>,
+  caps: Pick<ViewerCaps, "adjudicates" | "secretStory"> & Partial<Pick<ViewerCaps, "storytellerSecrets">>,
   ownedCharacterIds: string[],
   limit = 20,
 ): Array<StoredRoll | ReturnType<typeof redactRoll<StoredRoll>>> {

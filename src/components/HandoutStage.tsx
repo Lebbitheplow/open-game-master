@@ -3,6 +3,7 @@
 import { Download, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
+import { useT } from "@/lib/locale";
 import { Markdown } from "@/components/ui/Markdown";
 import { Scroll } from "@/components/ui/Scroll";
 import type { HandoutShown } from "@/lib/scene/state";
@@ -37,6 +38,7 @@ export function HandoutStage({
   // The DM's take-down; players fold locally.
   onDismiss: (id: string) => Promise<void>;
 }) {
+  const t = useT();
   const [folded, setFolded] = useState<string | null>(null);
   const [entry, setEntry] = useState<LoreEntryView | null>(null);
   // The binder entry this stage last finished asking for, found or not: the
@@ -92,6 +94,8 @@ export function HandoutStage({
     return null;
   }
   const style = handout.style;
+  // One kept to some readers travels without its title (publishHandout).
+  const title = (handout.audience && entry?.title) || handout.title;
   const image = handout.imagePath ?? entry?.imagePath ?? "";
   const body = [handout.body, loreId ? (entry?.writtenBody ?? entry?.body) : ""].filter(Boolean).join("\n\n");
   const roll = async (expression: string) => {
@@ -106,9 +110,9 @@ export function HandoutStage({
 
   const paper = (
     <>
-      {style === "parchment" ? <span className="found-stamp">Found</span> : null}
+      {style === "parchment" ? <span className="found-stamp">{t("Found")}</span> : null}
       <h2 className={cn("font-display", style === "notice" ? "text-center text-2xl uppercase tracking-[0.14em]" : "text-xl")}>
-        {handout.title}
+        {title}
       </h2>
       {image ? (
         // eslint-disable-next-line @next/next/no-img-element
@@ -119,10 +123,10 @@ export function HandoutStage({
         <p className={cn("mt-4 text-[11px] italic opacity-80", style === "notice" ? "text-center" : "")}>{handout.caption}</p>
       ) : null}
       <div className="mt-4 flex items-center justify-between">
-        <span className="wax-seal">From the GM</span>
+        <span className="wax-seal">{t("From the GM")}</span>
         {entry?.attachmentPath ? (
           <a href={entry.attachmentPath} target="_blank" rel="noreferrer" className="text-[11px] underline">
-            Open the pages
+            {t("Open the pages")}
           </a>
         ) : null}
       </div>
@@ -130,14 +134,14 @@ export function HandoutStage({
   );
 
   return (
-    <div className="fixed inset-0 z-[55] flex items-center justify-center p-4 sm:p-8" role="dialog" aria-label={handout.title}>
+    <div className="fixed inset-0 z-[55] flex items-center justify-center p-4 sm:p-8" role="dialog" aria-label={title}>
       {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- a click on the backdrop folds the handout away; Escape does the same from the keyboard (the keydown listener above) */}
       <div className="handout-scrim-in absolute inset-0 bg-stone-950/80" onClick={() => setFolded(handout.id)} />
       <div className={cn("handout-in relative max-h-[90vh] w-full overflow-y-auto", style === "image" ? "max-w-4xl" : "max-w-2xl")}>
         {style === "image" ? (
           image ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={image} alt={handout.title} className="mx-auto max-h-[80vh] rounded-lg object-contain shadow-elev-1" />
+            <img src={image} alt={title} className="mx-auto max-h-[80vh] rounded-lg object-contain shadow-elev-1" />
           ) : null
         ) : style === "parchment" ? (
           // The rollers overhang the paper, so the scroll keeps a gutter.
@@ -156,7 +160,7 @@ export function HandoutStage({
           <a
             href={image}
             download
-            aria-label="Download"
+            aria-label={t("Download")}
             className="rounded-md border border-stone-700 bg-stone-950/80 p-2 text-stone-400 hover:text-stone-100"
           >
             <Download className="size-4" />
@@ -168,13 +172,13 @@ export function HandoutStage({
             onClick={() => void onDismiss(handout.id)}
             className="rounded-md border border-amber-700 bg-amber-950/60 px-2 py-1.5 text-xs text-amber-100"
           >
-            Take it down
+            {t("Take it down")}
           </button>
         ) : null}
         <button
           type="button"
           onClick={() => setFolded(handout.id)}
-          aria-label="Fold away"
+          aria-label={t("Fold away")}
           className="rounded-md border border-stone-700 bg-stone-950/80 p-2 text-stone-400 hover:text-stone-100"
         >
           <X className="size-4" />

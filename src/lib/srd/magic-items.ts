@@ -59,6 +59,10 @@ export type MagicItemEffect =
   | { kind: "ac_bonus"; amount: number }
   // AC only while wearing no armor and no shield (Bracers of Defense).
   | { kind: "ac_unarmored"; amount: number }
+  // An armor class to use in place of the wearer's own while no armor is worn
+  // (Robe of the Archmagi: "your base Armor Class is 15 + your Dexterity
+  // modifier"). A base, never a bonus: the best one held counts.
+  | { kind: "ac_base"; base: number }
   // Flat bonus to every saving throw (Cloak/Ring of Protection).
   | { kind: "save_bonus"; amount: number }
   // Sets an ability score to `score` if it is not already higher
@@ -223,6 +227,9 @@ export function magicItemNamed(name: string): MagicItemDef | null {
 export type MagicItemRiders = {
   acBonus: number;
   acUnarmoredBonus: number;
+  // The armor classes worn items give in place of the wearer's own, each
+  // before Dexterity (acBreakdownFor takes the best).
+  acBases: Array<{ base: number; source: string }>;
   saveBonus: number;
   // Ability -> the highest score any worn item sets it to.
   abilitySet: Partial<Record<Ability, number>>;
@@ -310,6 +317,9 @@ function addEffect(riders: MagicItemRiders, effect: MagicItemEffect, name: strin
     case "ac_unarmored":
       riders.acUnarmoredBonus = Math.max(riders.acUnarmoredBonus, effect.amount);
       return true;
+    case "ac_base":
+      riders.acBases.push({ base: effect.base, source: name });
+      return true;
     case "save_bonus":
       riders.saveBonus += effect.amount;
       return true;
@@ -360,6 +370,7 @@ export function magicItemRiders(equipment: WornMagicItem[], wearer?: Wearer): Ma
   const riders: MagicItemRiders = {
     acBonus: 0,
     acUnarmoredBonus: 0,
+    acBases: [],
     saveBonus: 0,
     abilitySet: {},
     abilityIncreases: [],

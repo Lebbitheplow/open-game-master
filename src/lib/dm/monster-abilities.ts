@@ -413,7 +413,9 @@ export function enemyHpCap(enemy: { maxHp: number; conditions: string[]; conditi
 
 const TRAIT_FLAGS = {
   magicResistance: /^magic resistance\b/i,
-  packTactics: /^pack tactics\b/i,
+  // Pack Hunter is the name the workshop's own drafts give it
+  // (creature-draft-logic.ts), with the same rule under it.
+  packTactics: /^pack (?:tactics\b|hunter\b.*\badvantage on an attack roll\b)/i,
   nimbleEscape: /^nimble escape\b/i,
   // A bonus action that moves it up to its speed toward a hostile creature
   // (the SRD orc): its Dash as a bonus action (enemy-actions.ts, issue #621).
@@ -442,4 +444,4 @@ export function hasTrait(stats: { traits?: string[] } | undefined, flag: TraitFl
 
 // Trait names statblock.ts keeps whatever the cap on trait lines, because
 // the engine reads them.
-export const ENGINE_TRAIT_NAMES = /^(magic resistance|pack tactics|nimble escape|sunlight (?:sensitivity|weakness|hypersensitivity)|undead fortitude|(?:[a-z'-]+ )?regeneration|magic weapons?|legendary resistance|spellcasting|innate spellcasting|keen (?:sight|hearing|smell|senses|scent)|(?:acid|cold|fire|force|lightning|necrotic|poison|psychic|radiant|thunder) absorption|immutable form|limited magic immunity|martial advantage|surprise attack|turn(?:ing)? (?:resistance|defiance|immunity|vulnerability)|turning(?=:))\b/i;
+export const ENGINE_TRAIT_NAMES = /^(magic resistance|pack (?:tactics|hunter)|ambusher|assassinate|nimble escape|sunlight (?:sensitivity|weakness|hypersensitivity)|undead fortitude|(?:[a-z'-]+ )?regeneration|magic weapons?|legendary resistance|spellcasting|innate spellcasting|keen (?:sight|hearing|smell|senses|scent)|(?:acid|cold|fire|force|lightning|necrotic|poison|psychic|radiant|thunder) absorption|immutable form|limited magic immunity|martial advantage|surprise attack|turn(?:ing)? (?:resistance|defiance|immunity|vulnerability)|turning(?=:))\b/i;

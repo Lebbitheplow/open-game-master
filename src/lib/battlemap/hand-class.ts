@@ -9,13 +9,14 @@
 import { hasMessage, type Locale } from "@/lib/i18n/translate";
 import { holdsDeathOrGlory } from "@/lib/dm/genre-death-or-glory";
 import { racialNaturalWeapon } from "@/lib/srd/racial-weapons";
-import { spendAttack } from "@/lib/dm/action-budget";
+import { spendAttack, UNARMED_HIT } from "@/lib/dm/action-budget";
+import { QUIVERING, QUIVERING_KI } from "@/lib/dm/quivering-logic";
 import { translate } from "@/lib/messages-logic";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
 const enT: T = (key, vars) => translate("en", key, vars);
 import { hasOpenHandTechnique, hurlProblem, OPEN_HAND_NOT_FLURRY } from "@/lib/dm/attack-choice-rules";
-import { inspirationProblem, strokeOfLuckProblem } from "@/lib/dm/attack-features";
+import { inspirationProblem, strokeOfLuckProblem, swingBasis } from "@/lib/dm/attack-features";
 import { weaponAttackProfile, type AttackProfile } from "@/lib/dm/attack-logic";
 import { dmgWithType } from "@/lib/battlemap/hand";
 import { handsRuling, longRangeTilesOf } from "@/lib/dm/attack-rules";
@@ -33,8 +34,10 @@ import type { SrdWeapon } from "@/lib/srd/weapons";
 import {
   budgetOf,
   costGate,
+  failedSaveGate,
   gated,
   handsRulingReason,
+  rerollGate,
   standingGate,
   type Gate,
   type HandAttackOption,
@@ -224,7 +227,6 @@ export function bonusStrikeCards(
   t: T = enT,
 ): HandCard[] {
   const derived = computeSheetDerived(sheet);
-  const profs = sheet.proficiencies.weapons;
   const cards: HandCard[] = [];
   const standing = standingGate(sheet, turn, "bonus", t);
   // A two-handed weapon is not swung at all with a shield on the arm, as
@@ -251,10 +253,11 @@ export function bonusStrikeCards(
     feat: { shape?: (profile: AttackProfile) => AttackProfile; refusal: string } | null = null,
     engineFeature?: string,
   ): HandCard => {
+    const basis = swingBasis(sheet, { displayName: weapon, srd, unarmed: srd === null }, derived);
     const made = weaponAttackProfile(
-      derived,
-      profs,
-      { displayName: weapon, srd, unarmed: srd === null },
+      basis.derived,
+      basis.weapons,
+      basis.resolved,
       { riders, martialArts: martialArtsApplies(sheet), worn: magicItemRiders(sheet.equipment, sheet).weaponRiders },
     );
     const profile = feat?.shape ? feat.shape(made) : made;
@@ -264,7 +267,7 @@ export function bonusStrikeCards(
     // action's cards read them (hand-attack-lines.ts): a raging Frenzy card
     // left the Rage bonus out.
     const line = attackDamageLine({ sheet, turn, profile, riders, kind: "weapon" });
-    const rolled = attackRollLine(sheet, profile.toHit, aura, profile);
+    const rolled = attackRollLine(sheet, profile.toHit, aura, profile, undefined, t);
     const notes = [...line.notes, ...rolled.notes];
     const card: HandCard = {
       id: `attack:${textKey(weapon)}:${bonusAttack.replace(/\s+/g, "-")}${key ? `:${key}` : ""}`,
@@ -423,10 +426,14 @@ export function fastHandsCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT
 }
 
 // Flurry of Blows: 1 ki and the bonus action, after the Attack action, for
-// two unarmed strikes (use_resource Ki, variant "flurry of blows"). Once
-// bought, the strikes are played with the Unarmed strike card, which the
-// engine's spendAttack pays from the flurry.
-export function kiCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT): HandCard[] {
+// two unarmed strikes. Played at a creature it is both of them, each shown as
+// the Unarmed strike card shows one (`unarmed`), with the Open Hand rider asked
+// once for the two. A strike left over (the creature fell to the first) is
+// played with the Unarmed strike card, which the engine's spendAttack pays
+// from the flurry. With no `unarmed` (an older host) the card only spends the
+// ki, as it does for a monk who may heal in a strike's place (Hand of
+// Healing): they say which strike is which.
+export function kiCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT, unarmed: HandCard | null = null): HandCard[] {
   // A ki counter is a monk's (Ki, monk 2), and Flurry of Blows comes with it.
   const ki = sheet.resources.ki;
   if (!ki) {
@@ -434,7 +441,8 @@ export function kiCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT): Hand
   }
   const left = kiLeft(sheet) ?? 0;
   const bought = (turn.flurryStrikes ?? 0) > 0;
-  const card: HandCard = {
+  const strikes = holds(sheet, "hand of healing") ? null : unarmed;
+  const plain: HandCard = {
     id: "feature:ki:flurry",
     type: "feature",
     name: t("Flurry of Blows", { context: "table.hand.action" }),
@@ -442,7 +450,7 @@ export function kiCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT): Hand
     cost: "bonus",
     range: t("5 ft"),
     dice: t("2 unarmed strikes"),
-    roll: t("then play Unarmed strike"),
+    roll: strikes ? strikes.roll : t("then play Unarmed strike"),
     rules: t("After the Attack action: two unarmed strikes as a bonus action."),
     resource: t("Ki {left}/{max} · 1 ki", { left, max: ki.max }),
     condition: "",
@@ -460,6 +468,24 @@ export function kiCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT): Hand
     pool: "ki",
     intent: { card: "feature", resourceId: "ki", variant: "flurry of blows" },
   };
+  // Aimed at an enemy only here: the ki cards below are made like the plain one.
+  const card: HandCard = strikes
+    ? {
+        ...plain,
+        range: strikes.range,
+        target: "enemy" as const,
+        toHit: strikes.toHit,
+        ...(strikes.toHitDice ? { toHitDice: strikes.toHitDice } : {}),
+        ...(strikes.rollAdvantage ? { rollAdvantage: strikes.rollAdvantage } : {}),
+        ...(strikes.shot ? { shot: strikes.shot } : {}),
+        damage: strikes.damage,
+        damageType: strikes.damageType,
+        shares: { count: 2, unit: "strike" as const, stack: true },
+        ...(hasOpenHandTechnique(sheet)
+          ? { options: OPEN_HAND_OPTIONS.map((option) => ({ id: option.id, label: t(option.labelKey), note: t(option.noteKey), group: "openHand", disabled: null })) }
+          : {}),
+      }
+    : plain;
   const afterAttack: Gate =
     turn.attacksMade > 0 || bought
       ? null
@@ -472,5 +498,96 @@ export function kiCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT): Hand
       costGate("bonus", turn, sheet, "Flurry of Blows", t),
       afterAttack,
     ),
+    ...kiFeatureCards(sheet, turn, plain, { left, max: ki.max }, t),
   ];
+}
+
+// The monk's features that spend ki through use_resource with nothing else on
+// the Hand for them: Diamond Soul's reroll, Empty Body, and Quivering Palm's
+// two moments (the ki on the hit, and the action that ends the vibrations).
+// Each is shut by what its spend refuses (feature-spends.ts, srd-feature-spends.ts).
+function kiFeatureCards(sheet: CharacterSheet, turn: HandTurn, like: HandCard, ki: { left: number; max: number }, t: T): HandCard[] {
+  const make = (name: string, id: string, price: number, parts: Partial<HandCard>): HandCard => ({
+    ...like,
+    id: `feature:ki:${id}`,
+    name: t(name),
+    engineName: name,
+    range: t("Self", { context: "table.hand.range.self" }),
+    dice: "",
+    roll: t("no roll", { context: "table.hand.roll.none" }),
+    resource: price ? t("Ki {left}/{max} · {price} ki", { ...ki, price }) : "",
+    icon: { kind: "feature", key: name, family: "class-monk" },
+    melee: false,
+    intent: { card: "feature", resourceId: "ki", variant: textKey(name) },
+    ...parts,
+  });
+  const kiGate = (name: string, price: number): Gate =>
+    ki.left >= price ? null : { reason: t("{feature} takes {price} ki and {name} has {left}. Ki comes back after a rest.", { feature: t(name), price, name: sheet.name, left: ki.left }), spent: true };
+  const cards: HandCard[] = [];
+  if (holdsFeature(sheet, "diamond soul")) {
+    cards.push(
+      gated(
+        make("Diamond Soul", "diamond-soul", 1, { cost: "free", rules: t("Reroll a saving throw you just failed and take the second result.") }),
+        rerollGate(sheet, turn, t),
+        kiGate("Diamond Soul", 1),
+        failedSaveGate("Diamond Soul", turn),
+      ),
+    );
+  }
+  if (holdsFeature(sheet, "empty body")) {
+    cards.push(
+      gated(
+        make("Empty Body", "empty-body", 4, { type: "ward", cost: "action", target: "self", condition: "invisible", rules: t("Invisible for 1 minute, with resistance to all damage but force.") }),
+        standingGate(sheet, turn, "action", t),
+        kiGate("Empty Body", 4),
+        costGate("action", turn, sheet, "Empty Body", t),
+      ),
+    );
+  }
+  if (holdsFeature(sheet, "quivering palm")) {
+    const palm = "Quivering Palm";
+    const hit = (turn.marks ?? []).filter((mark) => mark.startsWith(UNARMED_HIT)).map((mark) => mark.slice(UNARMED_HIT.length));
+    cards.push(
+      gated(
+        make(palm, "quivering-palm", QUIVERING_KI, {
+          cost: "free",
+          range: "",
+          target: "enemy",
+          aimAmong: hit,
+          rules: t("On a creature your unarmed strike just hit: set lethal vibrations in its body, which wait until you end them."),
+          intent: { card: "feature", resourceId: palm },
+        }),
+        standingGate(sheet, turn, "free", t),
+        kiGate(palm, QUIVERING_KI),
+        hit.length ? null : { reason: t("Quivering Palm rides an unarmed strike that hits: land one this turn first."), spent: false },
+      ),
+    );
+    if (turn.vibrating) {
+      const derived = computeSheetDerived(sheet);
+      const dc = 8 + derived.proficiencyBonus + derived.abilityMods.wis;
+      cards.push(
+        gated(
+          make(palm, "quivering-palm:end", 0, {
+            name: t("Quivering Palm: end the vibrations"),
+            engineName: "Quivering Palm: end the vibrations",
+            type: "spell",
+            cost: "action",
+            range: "",
+            target: "enemy",
+            aimHolds: QUIVERING,
+            dice: t("{dice}, {ability} save", { dice: "10d10 necrotic", ability: "CON" }),
+            roll: t("no attack"),
+            damage: "10d10",
+            damageType: "necrotic",
+            save: { ability: "CON", dc },
+            rules: t("It drops to 0 hit points on a failed save, or takes 10d10 necrotic damage on a success."),
+            intent: { card: "feature", resourceId: palm },
+          }),
+          standingGate(sheet, turn, "action", t),
+          costGate("action", turn, sheet, palm, t),
+        ),
+      );
+    }
+  }
+  return cards;
 }

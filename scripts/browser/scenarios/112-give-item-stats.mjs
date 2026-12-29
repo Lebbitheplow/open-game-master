@@ -113,6 +113,8 @@ const scenario = {
         await t.tap(give);
         const name = page.getByLabel("Name", { exact: true }).locator("visible=true").first();
         await eventually(async () => (await name.inputValue().catch(() => "")) === item, { timeoutMs: 30_000, label: `the workshop's item editor named ${item}, in the app` });
+        // The editor opens first; the address is tidied a moment after.
+        await eventually(async () => !(await t.url()).searchParams.has("item"), { label: "the item taken from the address" }).catch(() => undefined);
         const where = await t.url();
         check(where.pathname.startsWith("/workshop/") && !where.searchParams.has("item"), `the app is in the workshop, the item taken from its address (${where.pathname}${where.search})`);
         await untilStill(page);

@@ -23,10 +23,13 @@ import type { CharacterSheet, EquipmentItem } from "@/lib/schemas/sheet";
 import { wearingIsExplicit } from "@/lib/srd/armor";
 import { healsByEntry, healsOf, itemTags } from "@/lib/srd/item-tags";
 import { textKey } from "@/lib/language/text-logic";
+import { commandWordProblem } from "@/lib/dm/command-word";
+import { gearDefOfRow } from "@/lib/srd/magic-gear";
 import {
   budgetOf,
   costGate,
   gated,
+  signed,
   standingGate,
   type Gate,
   type HandCard,
@@ -36,6 +39,8 @@ import {
   type HandTurn,
 } from "@/lib/battlemap/hand-core";
 import type { HandGearAction } from "@/lib/battlemap/hand-intent";
+import { LEADER_DC } from "@/lib/dm/leader-logic";
+import { computeSheetDerived } from "@/lib/srd";
 
 // A pick of more than this many rows is cut to the first ones: the pills
 // sit in the aim bar, and a pack's whole contents is not a choice.
@@ -179,7 +184,7 @@ function interactionGate(result: SpendResult, who: string, what: string, t: T): 
 }
 
 // `walled`: who beside this character a wall stands between (HandBoardFacts).
-export function gearCards(sheet: CharacterSheet, turn: HandTurn, context: HandGearContext = {}, walled: readonly string[] = [], t: T = enT): HandCard[] {
+export function gearCards(sheet: CharacterSheet, turn: HandTurn, context: HandGearContext = {}, walled: readonly string[] = [], t: T = enT, silence: string | null = null, kindles = true): HandCard[] {
   const standing = standingGate(sheet, turn, "action", t);
   const free = standingGate(sheet, turn, "free", t);
   const interaction = interactionCost(sheet, turn, t);
@@ -308,6 +313,29 @@ export function gearCards(sheet: CharacterSheet, turn: HandTurn, context: HandGe
     );
   }
 
+  // A Flame Tongue in hand, lit or put out by its command word: a bonus action
+  // (use_item, src/lib/dm/kindle-item.ts).
+  for (const blade of held.filter((item) => kindles && item.attuned && gearDefOfRow(item)?.weapon?.kindles)) {
+    const mute = commandWordProblem(sheet, blade, silence);
+    cards.push(
+      gated(
+        card(
+          `kindle:${textKey(blade.name)}`,
+          blade.ablaze ? t("Put out {name}", { name: blade.name }) : t("Light {name}", { name: blade.name }),
+          "use",
+          "bonus",
+          blade.ablaze ? t("A bonus action and its command word: the flames go out.") : t("A bonus action and its command word: every hit burns until you put it out, drop it or put it away."),
+          { kind: "item", key: blade.name, family: "item-gear" },
+          { intent: { card: "gear", action: "use", bonus: true }, choice: pick(t("Item"), [rowPick(blade)]) },
+          t,
+        ),
+        mute ? { reason: mute, spent: false } : null,
+        standingGate(sheet, turn, "bonus", t),
+        costGate("bonus", turn, sheet, "speaking a command word", t),
+      ),
+    );
+  }
+
   // A potion, drunk or poured down an ally's throat: an action (use_item).
   const potions = once(equipment.filter(isPotion), (item) => item.name);
   if (potions.length) {
@@ -391,6 +419,32 @@ export function gearCards(sheet: CharacterSheet, turn: HandTurn, context: HandGe
         },
         standing,
         costGate("action", turn, sheet, "shaking them awake", t),
+      ),
+    );
+  }
+  // Study: only while the enemy in sight is a group the party has not read
+  // for a leader. The card is dealt whether or not there is one to find, so
+  // holding it tells nobody that there is (issue 1501, step 5,
+  // src/lib/dm/leader.ts). It aims at nothing: the study is of the group.
+  if (context.unreadFoes) {
+    const derived = computeSheetDerived(sheet);
+    cards.push(
+      gated(
+        {
+          ...BLANK,
+          id: "basic:study",
+          type: "basic",
+          name: t("Study"),
+          cost: "action",
+          dice: t("Insight {mod}", { mod: signed(derived.skills.insight ?? derived.abilityMods.wis) }),
+          roll: t("skill check"),
+          rules: t("An action: an Insight check, DC {dc}, to tell who leads the enemy. A success marks the leader for the whole party.", { dc: LEADER_DC }),
+          icon: { kind: "action", key: "search" },
+          target: "none",
+          intent: { card: "basic", action: "study" },
+        },
+        standing,
+        costGate("action", turn, sheet, "studying the enemy", t),
       ),
     );
   }

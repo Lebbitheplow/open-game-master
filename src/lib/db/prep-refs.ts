@@ -94,7 +94,7 @@ export function renamePrepRefs(campaignId: string, renames: PrepRenames, only?: 
       });
       // A reinforcement wave names its creatures too (fight-event-logic.ts):
       // left on the old name, add_enemies refused the wave mid-fight.
-      let wavesTouched = false;
+      let extrasTouched = false;
       const extras = parseJson<Record<string, unknown>>(fight.extras_json ?? "{}", {});
       const events = Array.isArray(extras.events)
         ? (extras.events as Array<Record<string, unknown>>).map((event) => ({
@@ -107,7 +107,7 @@ export function renamePrepRefs(campaignId: string, renames: PrepRenames, only?: 
                         enemies: (action.enemies as Array<Record<string, unknown>>).map((arrival) => {
                           const to = renamedLine(monster, arrival?.monster);
                           if (!to) return arrival;
-                          wavesTouched = true;
+                          extrasTouched = true;
                           return { ...arrival, monster: to };
                         }),
                       }
@@ -116,13 +116,23 @@ export function renamePrepRefs(campaignId: string, renames: PrepRenames, only?: 
               : event?.actions,
           }))
         : extras.events;
+      // So does a job (encounter-template-logic.ts jobFor): on the old name,
+      // the line it was given to had none.
+      const jobs = Array.isArray(extras.jobs)
+        ? (extras.jobs as Array<Record<string, unknown>>).map((entry) => {
+            const to = renamedLine(monster, entry?.monster);
+            if (!to) return entry;
+            extrasTouched = true;
+            return { ...entry, monster: to };
+          })
+        : extras.jobs;
       if (touched) {
         db.prepare(`UPDATE encounter_templates SET enemies_json = ? WHERE id = ?`).run(JSON.stringify(enemies), fight.id);
       }
-      if (wavesTouched) {
-        db.prepare(`UPDATE encounter_templates SET extras_json = ? WHERE id = ?`).run(JSON.stringify({ ...extras, events }), fight.id);
+      if (extrasTouched) {
+        db.prepare(`UPDATE encounter_templates SET extras_json = ? WHERE id = ?`).run(JSON.stringify({ ...extras, events, jobs }), fight.id);
       }
-      if (touched || wavesTouched) {
+      if (touched || extrasTouched) {
         changed += 1;
       }
     }

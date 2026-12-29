@@ -108,6 +108,23 @@ test("the same deed lands differently on different people", () => {
   assert.ok(onMercenary < 0, `expected mercy to grate on the mercenary, got ${onMercenary}`);
 });
 
+// arc run 2026-12-28, #18: a gift given at 23 against DC 15, a "strong"
+// outcome, cost the giver 4 approval.
+test("a roll that won somebody round never costs approval, whatever their nature; it counts for half with someone who does not care for it", () => {
+  const spec = beatSpec("gift");
+  for (const value of [-3, -2, -1]) {
+    const personality = { ...blank.personality, [spec.axis]: spec.axisSign < 0 ? -value : value };
+    assert.equal(beatAlignment(spec, personality), value, "the staged nature does not run against the gift");
+    for (const outcome of ["weak", "strong"]) {
+      const cold = beatDelta("gift", outcome, { ...blank, personality });
+      const warm = beatDelta("gift", outcome, blank);
+      assert.ok(cold > 0, `${outcome} at ${value} moved approval by ${cold}`);
+      assert.ok(cold < warm, `${outcome} at ${value} counted as much as with anybody (${cold} of ${warm})`);
+    }
+    assert.ok(beatDelta("gift", "miss", { ...blank, personality }) <= 0, "a gift turned down warmed them");
+  }
+});
+
 test("courage impresses the bold and unsettles the timid", () => {
   const onMercenary = beatDelta("courage", null, { ...blank, personality: mercenary });
   const onHealer = beatDelta("courage", null, { ...blank, personality: healer });

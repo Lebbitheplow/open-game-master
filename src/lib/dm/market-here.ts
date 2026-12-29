@@ -1,9 +1,10 @@
-import { getCurrentLocation, listLocations } from "@/lib/db/locations";
+import { getHeroPlace } from "@/lib/db/hero-place";
+import { listLocations } from "@/lib/db/locations";
 import { listShopsAt } from "@/lib/db/shops";
 import { placeTree } from "@/lib/overworld/places";
 import { sceneHoldsSettlement } from "@/lib/overworld/settlement";
 
-// Whether a costly material component can be bought where the party stands
+// Whether a costly material component can be bought where the caster stands
 // (issue 1352): the purse buys one at a shop, or in a settlement where the
 // trade is, and nowhere else. A diamond for Revivify is not for sale at the
 // bottom of a crypt, nor a rod for Plane Shift on the open sea.
@@ -15,8 +16,8 @@ import { sceneHoldsSettlement } from "@/lib/overworld/settlement";
 // so does a table with no place yet: nothing says there is no market there.
 //
 // Returns the name of the place with no market, or null where one is.
-export function noMarketHere(campaignId: string): string | null {
-  const current = getCurrentLocation(campaignId);
+export function noMarketHere(campaignId: string, sheetId?: string): string | null {
+  const current = getHeroPlace(campaignId, sheetId);
   if (!current) {
     return null;
   }

@@ -18,6 +18,7 @@ import {
   authoredSaveTraits,
   authoredSaveProficiencies,
 } from "@/lib/srd/authored-effects";
+import { blockHasTrait, type BlockWearer } from "@/lib/srd/block-traits";
 import { holdsFeature } from "@/lib/srd/feature-names";
 import { studiedRaises } from "@/lib/srd/studied-books";
 import { listedAgainst, type SaveAgainst } from "@/lib/dm/roll-about";
@@ -31,7 +32,7 @@ import { infusionWorn, type InfusionMark } from "@/lib/srd/infusions";
 type Ability = "str" | "dex" | "con" | "int" | "wis" | "cha";
 type FeatureLike = { name: string; source?: string; classId?: string };
 
-export type TraitSheet = {
+export type TraitSheet = BlockWearer & {
   race?: string;
   class?: string;
   subclass?: string;
@@ -107,9 +108,9 @@ export function heldSaveTraits(sheet: TraitSheet): SaveTrait[] {
     out.push({ roll: "save", against: ["charmed", "paralyzed"], note: "Duergar Resilience: advantage on saves against being charmed or paralyzed" });
     out.push({ roll: "save", schools: ["illusion"], note: "Duergar Resilience: advantage on saves against illusions" });
   }
-  // Magic Resistance (a serpentfolk): advantage on every save against a
-  // spell or other magical effect.
-  if (holdsFeature(sheet, "magic resistance")) {
+  // Magic Resistance (a serpentfolk, a summoned unicorn): advantage on every
+  // save against a spell or other magical effect.
+  if (holdsFeature(sheet, "magic resistance") || blockHasTrait(sheet, /^magic resistance\b/i)) {
     out.push({ roll: "save", magical: true, note: "Magic Resistance: advantage on saves against spells and other magical effects" });
   }
   if (holdsFeature(sheet, "gnome cunning")) {

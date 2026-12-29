@@ -11,6 +11,7 @@ import type { ItemTag } from "@/lib/schemas/item-tags";
 import { compositeGearNamed } from "@/lib/srd/magic-gear";
 import { gearWeaponFor } from "@/lib/srd/gear-weapons";
 import { isKeepsake } from "@/lib/srd/keepsakes";
+import { misfitTags } from "@/lib/srd/item-tag-fit";
 
 // Pure consumable knowledge for the use_item tool: healing potion tiers,
 // generic consumable detection, and ammunition lookup. Database-free so
@@ -182,6 +183,9 @@ const MONEY_NAMES = [
     "iu",
   ),
   new RegExp(String.raw`^\d+\s*(?:${ENGLISH}|${GERMAN}|${SPANISH})$`, "iu"),
+  // Two metals counted together: "copper and two silver pieces", "a handful of
+  // copper and two silver" (arc run 2026-12-28, #65: granted as a thing).
+  new RegExp(String.raw`^(?:(?:${COUNTING}|${AGED})\s+){0,4}(?:${ENGLISH})(?:\s+(?:coins?|pieces?))?(?:\s*(?:,|&|and)\s*(?:(?:${COUNTING}|${AGED})\s+){1,4}(?:${ENGLISH})(?:\s+(?:coins?|pieces?))?)+$`, "iu"),
   new RegExp(String.raw`^(?:\d+\s*(?:${CODES})(?:\s*(?:,|\+|&|and|und|et|y)\s*|\s+|$))+$`, "iu"),
 ];
 // One coin under such a word, with no count, is a thing somebody found:
@@ -253,3 +257,29 @@ export function srdNameFor(srdName: string | undefined, what: string, itemName?:
 export function sentItemTags(item: Pick<TaggedItem, "name" | "srdName">, tags: ItemTag[] | undefined, spell: string | undefined): ItemTag[] | undefined {
   return tags ?? (spell?.trim() && !itemRow(item) ? ["consumable", "scroll"] : undefined);
 }
+
+// The tags an item is stored with, of those the model sent, and the ones left
+// off because they do not fit the thing its name says it is
+// (src/lib/srd/item-tag-fit.ts): a coil of tarred rope sent as a "rod", the
+// listed tag nearest the word the model could not write. The AI's calls
+// only: a person at the console picks a tag from the list on purpose.
+export function fittingTags(item: Pick<TaggedItem, "name" | "srdName">, tags: ItemTag[] | undefined, ai: boolean): { tags: ItemTag[] | undefined; leftOff: ItemTag[] } {
+  const leftOff = ai && tags?.length ? misfitTags(item.srdName ? [item.name, item.srdName] : [item.name], tags) : [];
+  return leftOff.length ? { tags: tags?.filter((tag) => !leftOff.includes(tag)), leftOff } : { tags, leftOff };
+}
+
+// What the tool's answer says of tags left off, so the model knows what the
+// item was stored as and how to say it is that kind after all.
+export function leftOffNote(name: string, leftOff: readonly ItemTag[]): string {
+  const tags = leftOff.map((tag) => `"${tag}"`).join(", ");
+  return `Stored without the tag ${tags}: nothing called "${name}" is one in any item list. If it truly is, say so in its name.`;
+}
+
+// What a grant's answer says of an item taken as a plain story thing because
+// the call said nothing of what it is. It used to be refused until the call
+// came again with srdName or tags, and a small model sent the same call back
+// each time: a signet ring, a journal, a letter and the brass anchor a whole
+// act turned on were each told as found and reached no pack (arc run
+// 2026-12-26, F53, F114, F119, F170).
+export const PLAIN_ITEM_NOTE =
+  "Kept as a story item with no rules of its own. If it is more (a potion, a scroll, a light, food, ammunition, a focus), say which with reveal_item: srdName or tags.";

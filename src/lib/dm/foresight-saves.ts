@@ -27,7 +27,7 @@ import { channelSaveReach } from "@/lib/dm/feature-spends";
 import { exposureShrug } from "@/lib/dm/hazard-tools";
 import { pickNaturalAttack } from "@/lib/dm/natural-attack";
 import { findPet } from "@/lib/dm/pet-tools";
-import { QUIVERING } from "@/lib/dm/srd-feature-spends";
+import { QUIVERING } from "@/lib/dm/quivering-logic";
 import { unwillingSaveFor } from "@/lib/dm/hostile-buffs";
 import { formationPartyIds } from "@/lib/dm/roster";
 import { canonicalCondition } from "@/lib/dm/set-condition";

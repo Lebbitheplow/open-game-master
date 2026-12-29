@@ -317,12 +317,18 @@ await test("The party outside the fight's own questions does not change: fielded
 });
 
 // A fight with Cora away, the turn on Bram, and what is on her sheet right now.
+// The pointer handed to one of them, their turn begun: a goblin that won the
+// initiative holds the first turn until it has acted (held-turn.ts).
+function turnTo(id) {
+  const encounter = world.encounter();
+  encounter.turnIndex = encounter.order.findIndex((entry) => entry.characterId === id);
+  delete encounter.legendary.turnStart;
+  saveEncounter(encounter);
+}
 async function coraAway(extra = {}) {
   await kit.endFight();
   opensWithout({ absent: [cora.name], ...extra });
-  const encounter = world.encounter();
-  encounter.turnIndex = encounter.order.findIndex((entry) => entry.characterId === bram.id);
-  saveEncounter(encounter);
+  turnTo(bram.id);
   return world.enemies()[0];
 }
 const rollCount = () => listRecentRolls(world.campaignId, 500).length;
@@ -419,9 +425,7 @@ await test("lair_action names nobody, so it has no path to someone away.", () =>
 await test("Preserve Life heals who is in reach: a named target away is refused, and one away is passed over when it spreads.", async () => {
   const life = world.addHero({ name: "Lena", class: "cleric", level: 2, subclass: "Life Domain", maxHp: 30, features: klass("cleric", "Channel Divinity (1/rest)", "Channel Divinity: Preserve Life") });
   await coraAway();
-  const encounter = world.encounter();
-  encounter.turnIndex = encounter.order.findIndex((entry) => entry.characterId === life.id);
-  saveEncounter(encounter);
+  turnTo(life.id);
   world.patch(cora.id, { currentHp: 5 });
   world.patch(bram.id, { currentHp: 5 });
   kit.place(life.id, 5, 5);

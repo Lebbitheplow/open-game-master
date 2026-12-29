@@ -43,7 +43,8 @@ import type { SaveAbility } from "@/lib/bestiary/statblock";
 import { allyCreatureSaveAura, allySaveAura } from "@/lib/dm/aura";
 import { allyInitiativeAura } from "@/lib/dm/divine-auras";
 import { genreBSaveAuras } from "@/lib/dm/genre-b-auras";
-import { mergeAdvantage, removeConditions, rollDerivation } from "@/lib/dm/condition-logic";
+import { instancesOf, mergeAdvantage, removeConditions, rollDerivation, type ConditionMetaMap } from "@/lib/dm/condition-logic";
+import { endSpentConcentration } from "@/lib/dm/concentration-upkeep";
 import { effectOutcome, rollEffectExtras } from "@/lib/dm/effect-tools";
 import { resolveRollExpression, type RollArgs } from "@/lib/dm/rolls";
 import { listedAgainst, type SaveAgainst } from "@/lib/dm/roll-about";
@@ -194,6 +195,20 @@ export function spendRollCarriers(campaignId: string, sheetId: string, spent: st
     delta: { resource: carriers.map(carrierWords).join(" and "), spent: 1 },
     actor: actor ?? (currentTurnId() ? "dm" : "player"),
   });
+  // A spell whose die the roll spent has ended (SRD 5.1, Guidance: "The
+  // spell then ends"; Resistance the same), and its caster's concentration
+  // with it. The die left the target and the caster went on concentrating
+  // until the clock next moved: two scenes on, a cleric was still
+  // "concentrating on Guidance" and his Bless was held up for it (arc run
+  // 2026-12-26, #15).
+  const before = sheet.conditionMeta as ConditionMetaMap | undefined;
+  const spellBorne = sheet.conditions.some(
+    (held) => carriers.some((carrier) => isConditionNamed(held, carrier)) && instancesOf(before?.[held]).some((instance) => Boolean(instance.spell)),
+  );
+  const table = spellBorne ? getCampaignById(campaignId) : null;
+  if (table) {
+    endSpentConcentration(table, []);
+  }
   // Baseline Readings is the party's one advantage: spent by one, it is gone
   // from them all (genre-a-horror-holds.ts).
   if (carriers.some((carrier) => isConditionNamed(carrier, BASELINE_READINGS))) {
@@ -543,11 +558,25 @@ export function rollCharacterSave(
   };
 }
 
+// A trait that prints advantage on saves against a condition: Brave, Dark
+// Devotion, Fey Ancestry (SRD 5.1), and the "Stubborn" the workshop's own
+// drafts carry (creature-draft-logic.ts). Nothing read them, so a knight's
+// save against a fear spell was one plain die. One that holds only while or
+// when something is so stays the GM's.
+const SAVES_AGAINST = /\badvantage on (?:all )?saving throws (?:against|to resist)\b([^.]*)/i;
+
+function traitResists(stats: { traits?: string[]; fullTraits?: string[] }, condition: string): boolean {
+  return [...(stats.fullTraits ?? []), ...(stats.traits ?? [])].some((line) => {
+    const against = SAVES_AGAINST.exec(line)?.[1] ?? "";
+    return !/\b(?:while|when|if|unless)\b/i.test(line) && against.toLowerCase().split(/[^a-z]+/).includes(condition);
+  });
+}
+
 // Black Flag prints resistance to a condition (advantage on a save against
 // it) and, for a giant's prone, vulnerability (disadvantage). The lean a
 // save against these conditions gets.
 export function conditionSaveLean(
-  stats: { conditionResist?: string; conditionVulnerable?: string },
+  stats: { conditionResist?: string; conditionVulnerable?: string; traits?: string[]; fullTraits?: string[] },
   against: string | string[] | undefined,
 ): Array<"advantage" | "disadvantage"> {
   const wanted = (Array.isArray(against) ? against : against ? [against] : []).map((name) => name.trim().toLowerCase().replace(/\s+\d+$/, "")).filter(Boolean);
@@ -558,7 +587,7 @@ export function conditionSaveLean(
   const resisted = listed(stats.conditionResist);
   const vulnerable = listed(stats.conditionVulnerable);
   return [
-    ...(wanted.some((name) => resisted.includes(name)) ? ["advantage" as const] : []),
+    ...(wanted.some((name) => resisted.includes(name) || traitResists(stats, name)) ? ["advantage" as const] : []),
     ...(wanted.some((name) => vulnerable.includes(name)) ? ["disadvantage" as const] : []),
   ];
 }

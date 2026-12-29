@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { MAX_DROP_FEET, MIN_DROP_FEET } from "@/lib/battlemap/drop-logic";
-import { isErrorResponse, requirePrepAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requirePrepSight } from "@/lib/campaign-api";
 import { MAP_THEMES } from "@/lib/battlemap/generate";
 import { normalizeStamp } from "@/lib/battlemap/stamp";
 import { normalizeShape } from "@/lib/battlemap/tools";
@@ -100,7 +100,7 @@ export async function PATCH(
 ) {
   const { campaignId, mapId } = await params;
   const t = requestT(request);
-  const context = await requirePrepAuthority(campaignId);
+  const context = await requirePrepSight(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -209,7 +209,7 @@ export async function POST(
 ) {
   const { campaignId, mapId } = await params;
   const t = requestT(request);
-  const context = await requirePrepAuthority(campaignId);
+  const context = await requirePrepSight(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -239,7 +239,7 @@ export async function DELETE(
 ) {
   const { campaignId, mapId } = await params;
   const t = requestT(request);
-  const context = await requirePrepAuthority(campaignId);
+  const context = await requirePrepSight(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }

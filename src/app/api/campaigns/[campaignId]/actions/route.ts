@@ -5,6 +5,7 @@ import { questLogReadScope } from "@/lib/language/text-logic";
 import { z } from "zod";
 import { ACTION_MAX_CHARS, formatCount, textLength } from "@/lib/text-limits";
 import { requestT } from "@/lib/request-locale";
+import { contentName } from "@/lib/content/names";
 import { castRefusalLine } from "@/lib/battlemap/cast-refusal-words";
 import type { Locale } from "@/lib/messages-logic";
 import { resolveActionCharacter } from "@/lib/player-characters";
@@ -30,6 +31,7 @@ import { aiTurnNamedBySeat, commandedSheet, dominatedRefusal, gmCompanionReactor
 import { openHits } from "@/lib/dm/last-hit";
 import { activePublicEncounter } from "@/lib/db/encounter-view";
 import { allyReactions } from "@/lib/battlemap/hand-react";
+import { sightForReaction } from "@/lib/dm/reaction-sight";
 import { aiTurnRefusal } from "@/lib/workshop/test-seats-logic";
 import type { ActKind } from "@/lib/dm/can-act";
 import { heroFell } from "@/lib/characters/fallen-logic";
@@ -64,6 +66,7 @@ import { isSecretActionBody, secretActionResponse } from "@/lib/dm/secret-action
 import { answerReactionStopWithCard } from "@/lib/dm/reaction-stop";
 import { answerWatch } from "@/lib/dm/foresight-release";
 import { lineForTable } from "@/lib/dm/story-translation";
+import { ASIDE_INTENT, ASIDE_MAX_CHARS, asideProblem } from "@/lib/dm/fight-aside-logic";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -143,7 +146,7 @@ function kindOfIntent(intent: MessageIntent): ActKind {
     // A shield's action, a draw's object interaction or a free drop: the
     // tool charges the right one; here only whether they may act at all.
     case "gear":
-      return intent.action === "use" ? "action" : "free";
+      return intent.action === "use" ? (intent.bonus ? "bonus" : "action") : "free";
   }
 }
 
@@ -157,6 +160,7 @@ function kindOfIntent(intent: MessageIntent): ActKind {
 //   surprised, the first round       → table.hand.gate.surprised
 //   no_initiative                    → table.hand.gate.noInitiative
 //   not_your_turn                    → table.hand.gate.notYourTurn
+//   a weapon the hero does not carry  → its own words
 //   the reaction spent (action-budget, what = the feature or "The reaction")
 //                                    → table.hand.gate.reactionSpent
 // The cast guard's own refusals (a raging caster, untrained armor, the
@@ -205,6 +209,14 @@ function engineRefusalKey(error: string, kind: ActKind, name: string, what: stri
     if (who) {
       return t("It is {who}'s turn, not {name}'s. Off their own turn a character can only use their reaction. What they declared waits for their turn.", { who: who === "someone else" ? t("someone else") : who, name });
     }
+  }
+  // intent-check.ts weaponMissing, in pc-attack-profile.ts notCarriedLine's words.
+  const missing = /^ carries no (.+)\. (?:Their weapons: (.+)|They carry no weapon)\.$/.exec(error.startsWith(name) ? error.slice(name.length) : "");
+  if (missing) {
+    const weapon = contentName("items", missing[1], locale);
+    return missing[2]
+      ? t("{name} carries no {weapon}. Their weapons: {weapons}.", { name, weapon, weapons: missing[2].split(", ").map((own) => contentName("items", own, locale)).join(", ") })
+      : t("{name} carries no {weapon}, and no other weapon.", { name, weapon });
   }
   const reactionSpent = `${name} has already used their reaction; it comes back at the start of their next turn. ${what} does not happen.`;
   if (error === reactionSpent) {
@@ -418,11 +430,12 @@ export async function POST(
     // Any hero's open hit once let words through for a hero with nothing to
     // answer: the hit must be on them, or on an ally a reaction they hold
     // covers, as the Hand reads it (hand-react.ts allyReactions).
+    const sight = reactor && encounterNow ? sightForReaction(encounterNow, reactor) : {};
     const hitOpen =
       reactor !== null &&
       encounterNow !== null &&
       (openHits(campaignId, reactor.id).length > 0 ||
-        (activePublicEncounter(campaignId)?.lastHits ?? []).some((hit) => hit.characterId !== reactor.id && allyReactions(reactor, hit).length > 0));
+        (activePublicEncounter(campaignId)?.lastHits ?? []).some((hit) => hit.characterId !== reactor.id && allyReactions(reactor, hit, sight.feet, sight.unseen).length > 0));
     if (!reactor || !encounterNow || !hitOpen) {
       return Response.json(
         { error: `No hit is open for ${reactor?.name ?? "that character"} to answer now. Send it as the hero whose turn it is, or as table talk.` },
@@ -440,6 +453,48 @@ export async function POST(
   // The GM playing a companion's turn holds that turn: the floor names the
   // companion, not them.
   if (!reactionOffTurn && !(playsCompanion && kind !== "ooc") && !canAct(floor, user.id, kind)) {
+    // A short line said out of turn in a fight (fight-aside-logic.ts): shown
+    // to the table, spending nothing, waking no GM turn of its own. While the
+    // fight's turns run only: a hold the lead or the storyteller keeps for
+    // talk is not somebody else's turn.
+    const encounterNow = getActiveEncounter(campaignId);
+    const turnsRunning = floor.mode === "initiative" || (floor.mode === "hold" && combatOwnsFloor(floor) && (encounterNow?.legendary.due?.length ?? 0) > 0);
+    if (kind === "say" && !parsed.data.intent && !parsed.data.reaction && turnsRunning && encounterNow) {
+      if (heroFell(acting)) {
+        return Response.json({ error: fallenRefusal(t, acting.name), floor }, { status: 409 });
+      }
+      const problem = asideProblem({
+        inFight: encounterNow.order.some((entry) => entry.kind === "pc" && entry.characterId === acting.id) && !encounterNow.awayIds.includes(acting.id),
+        currentHp: acting.currentHp,
+        conditions: acting.conditions,
+        length: textLength(line.content),
+      });
+      if (problem) {
+        const error =
+          problem === "long"
+            ? t("A line said out of turn is a short one: up to {max} characters, and this one has {length}. Shorten it, or say the rest on {name}'s turn.", { max: formatCount(ASIDE_MAX_CHARS, t.locale), length: formatCount(textLength(line.content), t.locale), name: acting.name })
+            : problem === "not_in_fight"
+              ? t("{name} is not in this fight. Use OOC for table talk.", { name: acting.name })
+              : problem === "down"
+                ? t("{name} is at 0 HP and cannot speak. Use OOC for table talk.", { name: acting.name })
+                : t("{name} cannot speak right now. Use OOC for table talk.", { name: acting.name });
+        return Response.json({ error, floor, ...(problem === "long" ? { maxChars: ASIDE_MAX_CHARS } : {}) }, { status: 409 });
+      }
+      claimNarrationSeq(campaignId);
+      const seq = allocateSeq(campaignId);
+      const said = insertCampaignMessage({
+        campaignId,
+        seq,
+        authorType: "player",
+        userId: user.id,
+        characterId: acting.id,
+        content: spokenLine(line.content),
+        original: line.original ? { content: spokenLine(line.original.content), locale: line.original.locale } : null,
+        intent: { ...ASIDE_INTENT },
+      });
+      publishWithSeq(campaignId, seq, "message_added", { message: said });
+      return Response.json({ messageId: said.id, aside: true }, { status: 202 });
+    }
     if (floor.mode === "hold") {
       // The enemies hold the floor only while some are still owed a turn
       // (src/lib/dm/enemies-due.ts); a hold over a fight with none due is

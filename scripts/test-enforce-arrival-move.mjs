@@ -18,6 +18,7 @@ import { call, fakeModel, reply } from "./lib/enforce-narrator.mjs";
 
 const { test, finish } = suite("test-enforce-arrival-move");
 const { getCurrentLocation } = await import("../src/lib/db/locations.ts");
+const { listActiveFacts } = await import("../src/lib/db/facts.ts");
 const { unmovedArrivalPrompt } = await import("../src/lib/dm/engine-boundary.ts");
 const { runRenarrate } = await import("../src/lib/dm/renarrate.ts");
 const { runContinueScene } = await import("../src/lib/dm/continue-scene.ts");
@@ -62,7 +63,10 @@ await test("The reported turn: the crossing told with no move is held back and s
   assert.equal(model.served(), 3);
   assert.equal(getCurrentLocation(world.campaignId)?.name, PASTURE, "the map did not follow the crossing");
   assert.ok(dm?.content.includes(after), `the telling after the move did not reach the table: ${dm?.content}`);
-  assert.ok(!dm?.content.includes(quote), `the arrival told with no move reached the table: ${dm?.content}`);
+  // The move made the crossing true, so the first telling stands in front of
+  // what followed it: nothing the turn told is lost to the correction (arc run
+  // 2026-12-26, src/lib/dm/draft-keep-logic.ts).
+  assert.ok(dm?.content.startsWith(told), `the crossing the move made true was lost: ${dm?.content}`);
 });
 
 await test("Not there yet: told again without the arrival, the party stays where the map has them.", async () => {
@@ -80,16 +84,45 @@ await test("Not there yet: told again without the arrival, the party stays where
   assert.ok(dm?.content.includes(retold), `the retelling did not stand: ${dm?.content}`);
 });
 
-await test("Sent back once only: a reply that tells the arrival again with no move is not read for it again, and stands.", async () => {
+const arrivalNotes = () => listActiveFacts(world.campaignId).filter((fact) => /^unmoved arrival from/.test(fact.subject));
+const lastPrompt = () => model.requests.at(-1)?.messages.map((message) => String(message.content ?? "")).join("\n") ?? "";
+
+await test("Sent back once only: a reply that tells the arrival again with no move stands; it is read once more as the turn ends, and the next turn's GM reads one note that names move_party and the place.", async () => {
   await atSignpost();
   const told = "Gemeinsam überquert ihr den Bach, und schon steht ihr vor der blauen Bank.";
   const retold = "Ihr steht nun auf der Weide, gleich neben der blauen Bank.";
   model.script([reply({ text: told }), reply({ text: retold })]);
-  model.claims([{ for: "überquert ihr den Bach", claims: [arrived("steht ihr vor der blauen Bank")] }, { for: "gleich neben", claims: [arrived("Ihr steht nun auf der Weide", PASTURE)] }]);
+  const again = { for: "gleich neben", claims: [arrived("Ihr steht nun auf der Weide", PASTURE)] };
+  model.claims([{ for: "überquert ihr den Bach", claims: [arrived("steht ihr vor der blauen Bank")] }, again, again, again]);
   const dm = await model.turn(world, CROSS, mira.id, mira.userId);
   assert.equal(model.served(), 2, "the model was sent back twice");
-  assert.equal(askedArrival().length, 1, "the retelling was read for an arrival again");
   assert.ok(dm?.content.includes(retold), `the second telling did not stand: ${dm?.content}`);
+  const [note] = arrivalNotes();
+  assert.ok(note, "no note was left for the arrival the turn could no longer correct");
+  assert.equal(note.knownBy, "dm");
+  assert.match(note.fact, /had the party reach Weide \("Ihr steht nun auf der Weide"\), but nothing moved them: the map still has them at Der Wegweiser\. If they are there, call move_party with that place before anything else/);
+  // The next turn reads it, and a move answers it.
+  model.script([reply({ text: "Der Wind streicht über das Gras." })]);
+  model.claims([]);
+  await model.turn(world, "Ich sehe mich um.", mira.id, mira.userId);
+  assert.match(lastPrompt(), /had the party reach Weide/);
+  assert.equal(arrivalNotes().length, 0, "a note lasts the one exchange it was written for");
+});
+
+await test("The turn's last reply, which no correction can follow, tells an arrival: the note is written, and a move made since takes it out of the prompt.", async () => {
+  await atSignpost();
+  const busy = Array.from({ length: 3 }, (_, at) => reply({ calls: [call("record_event", { characterId: mira.id, kind: "story", summary: `Mira hielt Ausschau, Moment ${at + 1} am Bach ${Date.now()}.` })] }));
+  const last = "Ihr überquert die Holzbrücke und steht auf der Weide, die blaue Bank vor euch.";
+  model.script([...busy, reply({ text: last })]);
+  const stands = { for: "steht auf der Weide", claims: [arrived("steht auf der Weide", PASTURE)] };
+  model.claims([stands, stands, stands]);
+  await model.turn(world, "Ich halte Ausschau.", mira.id, mira.userId);
+  assert.equal(arrivalNotes().length, 1, "the last reply's arrival left no note");
+  assert.ok((await world.invoke("move_party", { name: PASTURE, visionClear: false, layoutDescription: "Eine Weide mit einer blauen Bank." })).ok);
+  model.script([reply({ text: "Die Bank ist kalt vom Tau." })]);
+  model.claims([]);
+  await model.turn(world, "Ich setze mich.", mira.id, mira.userId);
+  assert.doesNotMatch(lastPrompt(), /had the party reach/, "the note outlived the move it asked for");
 });
 
 await test("A reply that moves the party is never read for an arrival: its arrival is the map's.", async () => {

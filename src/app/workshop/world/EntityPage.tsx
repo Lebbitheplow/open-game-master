@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Brush, Contact, ExternalLink, EyeOff, Globe2, Lock, Pencil, Plus, ScrollText, Theater, Trash2, X } from "lucide-react";
+import { ArrowLeft, Brush, Contact, ExternalLink, Eye, EyeOff, Globe2, Lock, Pencil, Plus, ScrollText, Theater, Trash2, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
@@ -21,6 +21,7 @@ import { EntityEditor } from "./EntityEditor";
 import { BoundRecords } from "./BoundRecords";
 import { PlaceBattleMaps, type OpenPrep } from "./PlaceBattleMaps";
 import { PlayFields } from "./PlayFields";
+import { UsualCompany } from "./UsualCompany";
 import { PlaceStanding } from "./PlaceStanding";
 import type { CodexAsk } from "./table-place";
 import type { OpenSystem } from "./WorldForgePanel";
@@ -28,6 +29,7 @@ import { LinkEditor } from "./LinkEditor";
 import { EntityAvatar, SHELF_SYSTEMS, TypeChip, typeOf } from "./world-ui";
 import { PaintPanel, usePaintJobs } from "./PaintJobs";
 import { useT } from "@/lib/locale";
+import { SayLine } from "@/components/SayLine";
 import { useWorkshopShare } from "@/app/workshop/coauthors/share-context";
 import { useEditingHold } from "@/app/workshop/coauthors/useEditingHold";
 import { EditingNotice, LastEdited } from "@/app/workshop/coauthors/EditingNotice";
@@ -243,6 +245,7 @@ export function EntityPage({
       </button>
       {link.veracity === "hidden" ? <Lock className="size-3 text-red-400" aria-label={t("Hidden truth")} /> : null}
       {link.veracity === "believed" ? <Theater className="size-3 text-violet-300" aria-label={t("False belief")} /> : null}
+      {atTable && link.partyKnows ? <Eye className="size-3 text-sky-300" aria-label={t("The party knows")} /> : null}
       {link.oneway ? <span className="text-[10px] text-stone-500" title={t("One way: how {name} sees it, not returned", { name: "" })}>{t("one way")}</span> : null}
       {!reverse ? (
         <>
@@ -294,6 +297,7 @@ export function EntityPage({
             <TypeChip type={type} />
             {entity.entry.canon !== "canon" ? <span className="rounded-md border border-stone-600 px-1.5 py-0.5 text-[10px] uppercase tracking-[0.12em] text-stone-400">{entity.entry.canon}</span> : null}
           </div>
+          <SayLine say={entity.entry.say} />
           {entity.aliases.length ? <p className="text-xs text-stone-400">{t("Also called {list}", { list: entity.aliases.join(", ") })}</p> : null}
           {folders.length ? <p className="text-[11px] text-stone-500">{folders.map((folder) => folder.name).join(" / ")}</p> : null}
           {lifeLine ? <p className="text-xs text-stone-400">{lifeLine}</p> : null}
@@ -452,6 +456,7 @@ export function EntityPage({
         loreOnly={entity.shelf === "lore" && type.loreCategory === "magic" && !entity.bound.some((record) => record.kind === "item" && record.found)}
         onOpenSystem={onOpenSystem}
       />
+      <UsualCompany campaignId={campaignId} entity={entity} api={api} />
       {entity.shelf === "location" && onOpenPrep ? <PlaceBattleMaps campaignId={campaignId} entity={entity} api={api} onOpenPrep={onOpenPrep} /> : null}
 
       {fieldLines(type, entity.entry, doc.calendars, true).length ? (
@@ -481,6 +486,7 @@ export function EntityPage({
             entities={entities}
             from={entity}
             link={linking === "new" ? null : linking}
+            atTable={atTable}
             onCancel={() => setLinking(null)}
             onSave={(link) => saveLinks([...doc.links.filter((entry) => entry.id !== link.id), link])}
           />

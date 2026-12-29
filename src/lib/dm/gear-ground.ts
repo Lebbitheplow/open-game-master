@@ -7,6 +7,8 @@ import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter, getEnemy, type Encounter } from "@/lib/db/encounters";
 import { getTokenByRef } from "@/lib/db/battle-maps";
 import { getCurrentLocation } from "@/lib/db/locations";
+import { listRecentMessages } from "@/lib/db/messages";
+import { listRecentAudit } from "@/lib/db/sheet-audit";
 import { getSheetById } from "@/lib/db/sheets";
 import {
   insertDroppedItem,
@@ -33,8 +35,9 @@ import { outOfHand } from "@/lib/dm/fallen-gear-logic";
 import { capacityProblem } from "@/lib/dm/load-rules";
 import { toolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { storeBudget } from "@/lib/dm/turn-budget";
-import type { CharacterSheet, EquipmentItem } from "@/lib/schemas/sheet";
-import { textKey } from "@/lib/language/text-logic";
+import { fitItemName, type CharacterSheet, type EquipmentItem } from "@/lib/schemas/sheet";
+import { textKey, containsPhrase } from "@/lib/language/text-logic";
+import { isNarration } from "@/lib/dm/ooc-question";
 import { magicItemNamed } from "@/lib/srd/magic-items";
 
 // ---- the ground ----
@@ -200,6 +203,32 @@ function findGround(candidates: Array<{ item: DroppedItem; apart: number | null 
   return candidates.filter((entry) => named.has(entry.item.item)).sort((a, b) => (a.apart ?? 0) - (b.apart ?? 0))[0] ?? null;
 }
 
+// How many of the GM's last passages may have laid a thing down.
+const LAID_WITHIN = 3;
+
+// Whether the story itself put a thing here: one of the GM's last passages
+// names it, and nobody has been given one since. The player's own words are
+// not enough: a sword only they mention was never there.
+function laidByStory(campaignId: string, ref: string): boolean {
+  const told = listRecentMessages(campaignId, 40).filter(isNarration).slice(-LAID_WITHIN);
+  if (!told.some((line) => containsPhrase(line.content, ref))) {
+    return false;
+  }
+  const since = Date.parse(told[0].createdAt);
+  return !listRecentAudit(campaignId, 60).some((entry) => entry.kind === "grant_item" && Date.parse(entry.createdAt) >= since && textKey(String(entry.delta.name ?? "")) === textKey(ref));
+}
+
+// The grant a refused pick-up stands for, where the story laid the thing
+// down: the caller runs it as grant_item (invoke-dispatch.ts), under that
+// tool's own gates and offers. A refusal that only said to call grant_item
+// was read by a live 35B, which told the player the sword was gone all the
+// same (issue 1690).
+const storyLaid = new WeakMap<ToolResult, { characterId: string; item: string; qty: number; reason: string }>();
+
+export function grantForPickUp(refused: ToolResult) {
+  return storyLaid.get(refused) ?? null;
+}
+
 export function pickUp(
   campaign: Campaign,
   turn: DmTurn | null,
@@ -213,7 +242,20 @@ export function pickUp(
   const found = findGround(candidates, ref);
   if (!found) {
     const lying = candidates.map((entry) => entry.item.item.name);
-    return retry(`Nothing called "${ref}" lies where ${sheet.name} can reach it.${lying.length ? ` On the ground here: ${lying.join(", ")}.` : ""}`);
+    // The ground holds only what somebody dropped through the server. A thing
+    // the story laid there (a dead raider's sword) is on no list, and a model
+    // told only that nothing lay there told the player so (issue 1690). One
+    // that is on the list, out of reach, is never granted a second time.
+    const elsewhere = linesNamed(listDroppedItems(campaign.id).map((entry) => entry.item), ref).length > 0;
+    const refused = retry(
+      `Nothing called "${ref}" lies where ${sheet.name} can reach it.${lying.length ? ` On the ground here: ${lying.join(", ")}.` : ""}${
+        elsewhere ? "" : " The server lists only what a character or an enemy dropped. If the story has already put it here for the taking (on a body, on a table), grant_item gives it to them: call that, and never tell them it is not there."
+      }`,
+    );
+    if (!encounter && !elsewhere && turn?.actor === "ai" && laidByStory(campaign.id, ref)) {
+      storyLaid.set(refused, { characterId: sheet.id, item: ref, qty, reason: reason || `Picked up ${ref}` });
+    }
+    return refused;
   }
   let budget: TurnBudget | null = null;
   let cost = "";
@@ -320,7 +362,7 @@ export function enemyHandles(
         x: token?.x ?? null,
         y: token?.y ?? null,
         place: placeName(campaign.id),
-        item: { name: itemName.slice(0, 80), qty, ...facts },
+        item: { name: fitItemName(itemName), qty, ...facts },
         droppedBy: enemy.displayName,
       });
     }

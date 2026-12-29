@@ -52,6 +52,7 @@ import { badArguments, toolError, type ToolError, type ToolResult } from "@/lib/
 import { hasDestination, planActionWalk, walkActionPlan, type ActionWalk } from "@/lib/dm/action-walk";
 import { fittedText } from "@/lib/dm/fitted-text";
 import { shakeAwake } from "@/lib/dm/shake-awake";
+import { studyFoes } from "@/lib/dm/leader";
 import { conditionBlocksDash } from "@/lib/srd/condition-effect-queries";
 import { hitDiceLeft } from "@/lib/srd/hit-dice-left";
 
@@ -136,7 +137,7 @@ export const actionTools: ToolDef[] = [
           skill: { type: "string", description: "Search: perception (the default) or investigation. Improvise: the character's skill." },
           ability: { type: "string", enum: [...ABILITIES], description: "Improvise: an ability instead of a skill. Escape from manacles: dex slips, str breaks." },
           contestSkill: { type: "string", description: "Improvise: the creature's opposing skill or ability, if unusual." },
-          difficulty: { type: "string", enum: [...DIFFICULTY_TIERS], description: "Improvise: the DC; needed with no creature." },
+          difficulty: { type: "string", enum: [...DIFFICULTY_TIERS], description: "Improvise, search: the DC; needed with no creature." },
           condition: { type: "string", enum: [...IMPROVISED_CONDITIONS], description: "Improvise: what a win does to the creature." },
           damage: { type: "string", enum: [...IMPROVISED_DAMAGE], description: "Improvise: a win's damage, with damageType: 1d10 a falling shelf, 4d10 a cave-in." },
           damageType: { type: "string" },
@@ -145,7 +146,7 @@ export const actionTools: ToolDef[] = [
             type: "string",
             description: "Use an Object only: a carried object (consumables are use_item). Manacles or Thieves' Tools on a target bind, unlock or pick; captors out of a fight send Manacles and targetCharacterId alone.",
           },
-          scene: { type: "string", description: "Improvise (required): the thing used, in the narration's words." },
+          scene: { type: "string", description: "Improvise: the thing used, in the narration's words." },
           enemyId: {
             type: "string",
             description: "An enemy's Dash, Disengage, Dodge, Escape, Wake, Search or Rally: its exact enemyId from GAME STATE. Omit characterId; with Manacles it binds targetCharacterId.",
@@ -605,10 +606,15 @@ export function handleTakeAction(
       return readyAction(campaign, sheet, args.trigger, inFight, { spend: () => spend() }, args.readied ?? "attack");
     case "search": {
       const skill = args.skill ?? "perception";
+      // With Insight, the hero studies the enemy for its leader (issue 1501,
+      // step 5, leader.ts): what the Hand's Study card sends.
+      if (skill === "insight") {
+        return studyFoes(campaign, turn, sheet, encounter, () => spend());
+      }
       if (skill !== "perception" && skill !== "investigation") {
         return { error: `Search is a Perception or an Investigation check, not ${skill}. Nothing was spent.`, retry: true };
       }
-      return searchAction(campaign, turn, sheet, skill, { spend: () => spend() });
+      return searchAction(campaign, turn, sheet, skill, { spend: () => spend() }, { difficulty: args.difficulty, reason: args.reason });
     }
     case "use_object":
       // Manacles put on, opened or picked (manacles.ts), a lever or a wheel of

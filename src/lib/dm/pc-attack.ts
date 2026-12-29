@@ -1,3 +1,5 @@
+import { rageDeclaredFirst } from "@/lib/dm/declared-first";
+import { ridersInTheirFields, withoutOptionsLacked } from "@/lib/dm/pc-attack-riders";
 import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
 import { seatHolds } from "@/lib/dice/held-rolls";
 import { swearOath } from "@/lib/dm/oathbow";
@@ -24,6 +26,7 @@ import { spendManeuverDie } from "@/lib/dm/maneuver-die";
 import { strikeDamage } from "@/lib/dm/pc-attack-damage";
 import { FRENZIED } from "@/lib/dm/frenzy";
 import { ADVANTAGE_SOURCES, BONUS_ATTACKS, RECKLESS } from "@/lib/dm/pc-attack-options";
+import { ADVANTAGE_FIELD } from "@/lib/dm/roll-args";
 import { parkPcAttack, throwForChoice } from "@/lib/dm/pc-attack-parked";
 import { markAffinityCast } from "@/lib/dm/affinity-cast";
 import { planPcAttack, type AttackPlan } from "@/lib/dm/pc-attack-plan";
@@ -146,12 +149,12 @@ export const pcAttackTool: ToolDef = {
               luck: {
                 type: "boolean",
                 description:
-                  "Lucky: spend a luck point for an extra d20 on this roll, the best kept. The server checks the feat and spends the point.",
+                  "Lucky: spend a luck point for an extra d20 on this roll, the best kept. The server spends the point.",
               },
               stunShot: {
                 type: "boolean",
                 description:
-                  "Stunning Sniper feat: stun on a ranged critical hit instead of doubling the damage. The player's choice before the roll; the server checks the feat.",
+                  "Stunning Sniper feat: stun on a ranged critical hit instead of doubling the damage. The player's choice before the roll.",
               },
               charged: {
                 type: "boolean",
@@ -161,7 +164,7 @@ export const pcAttackTool: ToolDef = {
               powerAttack: {
                 type: "boolean",
                 description:
-                  "The accuracy-for-damage trade: -5 to hit for +10 damage (Great Weapon Master, Sharpshooter). Great Weapon Master takes a heavy melee weapon, Sharpshooter a ranged one; Level Up's Powerful Attacker and Deadeye too. The player's choice before the roll; the server checks the feat and the weapon.",
+                  "The accuracy-for-damage trade: -5 to hit for +10 damage (Great Weapon Master, Sharpshooter). Great Weapon Master takes a heavy melee weapon, Sharpshooter a ranged one; Level Up's Powerful Attacker and Deadeye too. The player's choice before the roll.",
               },
               reckless: {
                 type: "boolean",
@@ -226,6 +229,10 @@ export const pcAttackTool: ToolDef = {
                 description:
                   "An attack-roll spell's slot level (Guiding Bolt, Scorching Ray); omit for the spell's own level. The server spends the slot. Each Eldritch Blast beam or Scorching Ray ray is its own entry in attacks, all from one casting.",
               },
+              overchannel: {
+                type: "boolean",
+                description: "As on cast_at_enemy.",
+              },
               maneuver: {
                 type: "string",
                 description:
@@ -266,7 +273,7 @@ export const pcAttackArgsSchema = z.object({
   spell: z.string().max(80).optional(),
   damage: z.string().max(30).optional(),
   damageType: z.string().max(30).optional(),
-  advantage: z.enum(["none", "advantage", "disadvantage"]).optional(),
+  advantage: ADVANTAGE_FIELD,
   improvised: z.coerce.boolean().optional(),
   twoHanded: z.coerce.boolean().optional(),
   offHand: z.coerce.boolean().optional(),
@@ -309,6 +316,11 @@ export const pcAttackArgsSchema = z.object({
   // takes a strike the ki paid for even while the Attack action has a swing
   // left, so the player's one swing and then a flurry is that.
   flurryStrike: z.coerce.boolean().optional(),
+  // Its push waits for the flurry's last strike at the same creature
+  // (attack-rest.ts pushWaits); set by the parts loop, not by a caller.
+  pushWaits: z.coerce.boolean().optional(),
+  // A wizard's Overchannel on an attack-roll spell (caster-features.ts).
+  overchannel: z.coerce.boolean().optional(),
   // Attack-roll spells: the slot level cast from.
   level: z.coerce.number().int().min(1).max(9).optional(),
 });
@@ -327,7 +339,25 @@ export const PC_ATTACK_PARKED = "_parked";
 // before the sword swings), as the server's dice make the parts in turn.
 export const PC_ATTACK_WAITS = "_waitsOnChoice";
 
+// The pc_attack door: a rage the attacker's player declared first is
+// entered before the attack is read (declared-first.ts), and the result
+// says so, refused or not.
 export function handlePcAttack(
+  campaign: Campaign,
+  turn: DmTurn,
+  rawArguments: string,
+  sheets: CharacterSheet[],
+  sheetsById: Map<string, CharacterSheet>,
+  realDiceUserIds: Set<string>,
+  toolCallId: string | null,
+  engine: { anySide?: boolean; reactionAttack?: boolean; mayWait?: boolean } = {},
+): ToolResult {
+  const ragedFirst = engine.reactionAttack ? null : rageDeclaredFirst(campaign, turn, rawArguments, sheets, sheetsById);
+  const result = attackAsAsked(campaign, turn, rawArguments, sheets, sheetsById, realDiceUserIds, toolCallId, engine);
+  return ragedFirst ? { ...result, enteredFirst: ragedFirst } : result;
+}
+
+function attackAsAsked(
   campaign: Campaign,
   turn: DmTurn,
   rawArguments: string,
@@ -365,7 +395,25 @@ export function handlePcAttack(
   if (!sheet) {
     return unknownSheetRef("characterId", parsed.data.characterId, sheets);
   }
-  const args: PcAttackArgs = pounceArgs(parsed.data, sheet, encounter);
+  // An option the character does not have (a manoeuvre nobody taught them) is
+  // left off, said, and the attack goes on.
+  const { args, left } = withoutOptionsLacked<PcAttackArgs>(sheet, ridersInTheirFields(pounceArgs(parsed.data, sheet, encounter)));
+  const result = attackAsRead(campaign, turn, encounter, sheet, args, sheets, sheetsById, realDiceUserIds, toolCallId, engine);
+  return left && !result.error && !result[PC_ATTACK_PARKED] ? { ...result, leftOut: left } : result;
+}
+
+function attackAsRead(
+  campaign: Campaign,
+  turn: DmTurn,
+  encounter: Encounter,
+  sheet: CharacterSheet,
+  args: PcAttackArgs,
+  sheets: CharacterSheet[],
+  sheetsById: Map<string, CharacterSheet>,
+  realDiceUserIds: Set<string>,
+  toolCallId: string | null,
+  engine: { anySide?: boolean; reactionAttack?: boolean; mayWait?: boolean },
+): ToolResult {
   // Swallowed: from inside, only the creature that swallowed them
   // (src/lib/dm/swallow.ts).
   const inside = swallowCover({ kind: "sheet", id: sheet.id }, { kind: "enemy", id: resolveEnemyRef(encounter.id, args.targetEnemyId)?.id ?? args.targetEnemyId });

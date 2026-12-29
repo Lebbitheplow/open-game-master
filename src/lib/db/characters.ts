@@ -14,6 +14,7 @@ import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import { XP_THRESHOLDS, levelForXp } from "@/lib/srd";
 import { subclassExtrasFor } from "@/lib/db/subclass-extras";
 import { populateFeaturesForClasses } from "@/lib/srd/features";
+import { holdsFormerSpellName, withCurrentSpellNames } from "@/lib/characters/former-spell-names";
 import { normalizeSpellcasting } from "@/lib/srd/spell-lists";
 import { storedGender } from "@/lib/gender";
 import { repairedWeight } from "@/lib/content/item-weights";
@@ -128,6 +129,7 @@ function withRepairedWeights(sheet: CreateSheetInput): CreateSheetInput {
 }
 
 function mapCharacter(row: LibraryRow): LibraryCharacter {
+  const sheet = withRepairedWeights(withKeyedFeatChoices(withStoredGender(withSplitCantrips(parseJson(row.sheet_json, {} as CreateSheetInput)))));
   return {
     id: row.id,
     userId: row.user_id,
@@ -139,7 +141,8 @@ function mapCharacter(row: LibraryRow): LibraryCharacter {
     background: row.background,
     level: row.level,
     xp: row.xp,
-    sheet: withRepairedWeights(withKeyedFeatChoices(withStoredGender(withSplitCantrips(parseJson(row.sheet_json, {} as CreateSheetInput))))),
+    // Saved while the bundled spells still went by a wizard's name.
+    sheet: holdsFormerSpellName(row.sheet_json) ? withCurrentSpellNames(sheet) : sheet,
     workshopId: row.workshop_id ?? "",
     offered: Boolean(row.workshop_id) && row.offered_to_table === 1,
     pregenOriginId: row.pregen_origin_id ?? "",

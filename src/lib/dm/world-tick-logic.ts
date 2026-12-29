@@ -221,7 +221,9 @@ export type TickResult = {
 export function tickWorld(
   state: WorldTickState,
   worldArcs: WorldArc[],
-  options: { inEncounter: boolean; moved?: boolean; peaked?: boolean },
+  // `holds`: whether a world arc stands at the brink (world-arc-logic.ts
+  // standsAtBrink) and does not roll for its last rung.
+  options: { inEncounter: boolean; moved?: boolean; peaked?: boolean; holds?: (arc: WorldArc) => boolean },
   rng: Rng,
   config: TickConfig = DEFAULT_TICK_CONFIG,
 ): TickResult {
@@ -268,6 +270,10 @@ export function tickWorld(
       return arc;
     }
     const waited = (next.arcWaits[arc.id] ?? 0) + 1;
+    if (options.holds?.(arc)) {
+      next.arcWaits[arc.id] = waited;
+      return arc;
+    }
     if (roll() < worldArcChance(arc, waited, config)) {
       const result = advanceWorldArc(arc);
       next.arcWaits[arc.id] = 0;
@@ -297,12 +303,13 @@ export function tickWorldQuietly(
   ticks: number,
   rng: Rng,
   config: TickConfig = DEFAULT_TICK_CONFIG,
+  holds?: (arc: WorldArc) => boolean,
 ): TickResult {
   let current: TickResult = { state, worldArcs, reachedRungs: [] };
   const all: Array<{ arc: WorldArc; rung: string }> = [];
   for (let index = 0; index < Math.max(1, Math.min(ticks, 12)); index += 1) {
     const before = current.state.sparks;
-    current = tickWorld(current.state, current.worldArcs, { inEncounter: true }, rng, config);
+    current = tickWorld(current.state, current.worldArcs, { inEncounter: true, holds }, rng, config);
     // inEncounter suppresses the encounter engine; drop any surprise spark
     // the quiet tick generated and keep only world sparks.
     current.state.sparks = [
@@ -329,39 +336,64 @@ const TIMESKIP_OPENING: Record<TimeskipKind, string> = {
   wait: "While the party waited, something found them",
 };
 
+// Which of the stretches something finds the party in, counted from 0, or
+// null for a quiet passage of time.
 export function timeskipDisturbance(
-  kind: TimeskipKind,
   stretches: number,
   pace: CombatPace | undefined,
   rng: Rng,
   // The realm's danger, as dangerTickConfig reads it (issue 1352).
   danger = 100,
-): string | null {
+): number | null {
   const chance = scaleByDanger(TIMESKIP_ENCOUNTER_PERMILLE[pace ?? "balanced"], danger);
   const count = Math.max(0, Math.min(stretches, 12));
   for (let index = 0; index < count; index += 1) {
     if (Math.floor(rng() * 1000) < chance) {
-      const when = count > 1 ? ` (in the ${ordinal(index + 1)} of ${count} four-hour stretches)` : "";
-      return [
-        `${TIMESKIP_OPENING[kind]}${when}: the server rolled it, so do not narrate this stretch as quiet.`,
-        "Choose what fits the place and the hour: somewhere guarded or indoors it is likelier a noise, a visitor or a thief than an assault; in the wild, a beast, raiders or a patrol.",
-        "Whoever kept watch sees it coming; those asleep wake to it, surprised if it is hostile and nobody watched.",
-        "Stop the stretch there and play it out with the table: give the characters on stage their turn, and open start_encounter only if violence breaks out.",
-        // The rest's benefits are already applied when this is read, and a
-        // second long rest inside 24 hours is refused, so the note never asks
-        // the narrator to undo or redo it.
-        ...(kind === "rest" ? ["The rest's benefits stand: keep the interruption under an hour, which does not undo a long rest (SRD 5.1, Long Rest)."] : []),
-      ].join(" ");
+      return index;
     }
   }
   return null;
 }
 
-function ordinal(value: number): string {
-  return value === 1 ? "first" : value === 2 ? "second" : value === 3 ? "third" : `${value}th`;
+// The minutes into the time asked for at which it happens: somewhere in its
+// own stretch, on a step of the clock the table can say (`step`: 10 minutes,
+// or a whole hour on the road), and never at the very start or the very end.
+export function disturbedAfter(input: { index: number; stretches: number; minutes: number; step: number; rng: Rng }): number {
+  const { index, minutes, step, rng } = input;
+  const long = minutes / Math.max(1, Math.min(input.stretches, 12));
+  const at = Math.round((long * (index + rng())) / step) * step;
+  return Math.max(step, Math.min(Math.floor((minutes - 1) / step) * step, at));
+}
+
+// What the narrator is told of it. The clock has stopped at that minute
+// (`after`, with `left` still to go): it used to run the whole rest first and
+// then tell of something in the second of three stretches, so a night broken
+// at midnight was played at dawn, healed and rested (arc run 2026-12-28, #33).
+// `left` 0: the time ran to its end and it happens there.
+export function disturbanceNote(kind: TimeskipKind, after: string, left: string | null): string {
+  return [
+    `${TIMESKIP_OPENING[kind]}${left ? ` after ${after}, and the clock stopped there` : ` as those ${after} ended`}: the server rolled it, so do not narrate this stretch as quiet.`,
+    "Choose what fits the place and the hour: somewhere guarded or indoors it is likelier a noise, a visitor or a thief than an assault; in the wild, a beast, raiders or a patrol.",
+    "Whoever kept watch sees it coming; those asleep wake to it, surprised if it is hostile and nobody watched.",
+    "Play it out with the table: give the characters on stage their turn, and open start_encounter only if violence breaks out.",
+    // An interruption of under an hour does not undo a long rest (SRD 5.1,
+    // Long Rest), so the rest goes on from where it was broken.
+    ...(kind === "rest" && left ? [`Nobody has the rest's benefits yet: ${left} of it are left. If they settle again within the hour, take_rest long goes on for those and then gives them.`] : []),
+    ...(kind === "wait" && left ? [`${left} of the wait are left: pass_time again if they go on waiting.`] : []),
+  ].join(" ");
 }
 
 // Sparks are consumed the moment a turn's prompt carried them.
 export function drainSparks(state: WorldTickState): WorldTickState {
   return { ...state, sparks: [] };
+}
+
+// What a turn's prompt takes from the queue. Word of the off-screen world
+// needs someone to bring it: while the party stands where no word reaches (a
+// flooded tunnel, the deep wood; src/lib/world/news-logic.ts wordReaches) a
+// world spark waits in the queue instead of asking the GM to "let word of it
+// reach the party" there. The other sparks are the scene's own and go at once.
+export function takeSparks(state: WorldTickState, wordReaches: boolean): { sparks: Spark[]; state: WorldTickState } {
+  const waiting = wordReaches ? [] : state.sparks.filter((spark) => spark.kind === "world");
+  return { sparks: state.sparks.filter((spark) => !waiting.includes(spark)), state: { ...drainSparks(state), sparks: waiting } };
 }

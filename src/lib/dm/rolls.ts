@@ -1,5 +1,8 @@
+import { idMeant } from "@/lib/dm/id-copy-logic";
 import type { LentRoll } from "@/lib/srd/genre-a-lent";
+import { GLIB_NOTE, glibFloor } from "@/lib/srd/glib-tongue";
 import { juryRigged } from "@/lib/dm/genre-cc-a-fixer";
+import { partyKeen } from "@/lib/dm/party-traits-logic";
 import { listedAgainst, named } from "@/lib/dm/roll-about";
 import { LUCK_SPEND, computeAbilityScore, INSPIRATION_SPEND, toolProficiencyBonus } from "@/lib/dm/roll-riders";
 import { saveAuraRiders, type GenreSaveAura } from "@/lib/dm/genre-b-aura-logic";
@@ -821,7 +824,7 @@ function resolveUnfloored(
     ...(exhaustion.note ? [exhaustion.note] : []),
     ...riders.inspirationNotes,
     ...effects.notes,
-    ...(helped ? ["spends the Help their ally gave them: advantage"] : []),
+    ...(helped ? [extras?.helper ? `with ${extras.helper.name}'s help: advantage (the Help they gave is spent)` : "spends the Help their ally gave them: advantage"] : []),
     ...(untrainedHelper ? [`${untrainedHelper}'s Help gives nothing here: they are not trained with ${args.tool}`] : []),
     ...riders.notes,
     ...(bond ? [bond.note] : []),
@@ -875,8 +878,11 @@ function resolveUnfloored(
     // The feats' check riders: an expertise die, an advantage, a doubled
     // proficiency (src/lib/srd/feat-combat.ts).
     const featRider = featCheckRider(sheet, skill.id, { about: named(args.about), creature: named(args.creature) });
+    // A wolf's nose, on a druid in its shape or a conjured one (party-traits.ts).
+    const keen = skill.id === "perception" ? partyKeen(sheet, named(args.by)) : null;
     const finalAdvantage = mergeAdvantage([
       advantage,
+      ...(keen ? ["advantage" as const] : []),
       ...(armorStealth || sunlit || veiled || dimSight ? ["disadvantage" as const] : []),
       ...(featRider?.advantage ? ["advantage" as const] : []),
     ]);
@@ -907,7 +913,7 @@ function resolveUnfloored(
     // Silver Tongue, Ear for Deceit: a skill's own floor (authored-effects-more.ts).
     // Starry Form's Dragon: a floor on every Intelligence and Wisdom check.
     // Ear for Deceit's floor holds only on a check about a lie (args.about).
-    const floor = Math.max(reliable ? 10 : 0, mightFloor ?? 0, authoredCheckFloor(sheet, skill.id, checkAbility, named(args.about)), calculated ? 20 : 0);
+    const floor = Math.max(reliable ? 10 : 0, mightFloor ?? 0, authoredCheckFloor(sheet, skill.id, checkAbility, named(args.about)), glibFloor(sheet, checkAbility), calculated ? 20 : 0);
     // Reroll (Lucky) comes before floor (Reliable Talent): the 1 is rerolled,
     // then the surviving face is raised to 10 if still low.
     const d20Mods = `${lucky ? "r1" : ""}${floor > 1 ? `f${floor}` : ""}`;
@@ -921,9 +927,11 @@ function resolveUnfloored(
       ...(sightRot ? [`sight rot: -${sightRot} on a check that relies on sight`] : []),
       ...(checkAbility !== skill.ability ? [`a ${checkAbility.toUpperCase()} (${skill.name}) check: ${checkAbility.toUpperCase()} in place of ${skill.ability.toUpperCase()}, the skill's proficiency kept`] : []),
       ...(reliable ? ["Reliable Talent: a d20 face below 10 counts as 10"] : []),
+      ...(glibFloor(sheet, checkAbility) ? [GLIB_NOTE] : []),
       ...(calculated ? ["Difference Engine Mind: the calculated answer, the d20 counted as a 20"] : []),
       ...(armorStealth ? ["their armor imposes disadvantage on Stealth"] : []),
       ...(featRider ? [featRider.note] : []),
+      ...(keen ? [keen] : []),
       ...((veiledBy && !veiled) || (spares && bySight && extras?.light === "dim") ? [`${spares}: dim light costs their Perception nothing`] : []),
       ...(sunlit ? ["Sunlight Sensitivity: disadvantage on Perception in direct sunlight"] : []),
       ...(veiled ? [veiled] : []),
@@ -1013,12 +1021,14 @@ function resolveUnfloored(
     // with among them. Only skill checks read it, so a rogue's thieves'
     // tools check on a 2 stayed a 2.
     const reliable = Boolean(tool) && Boolean((defense as { reliableTalent?: boolean }).reliableTalent);
-    const floor = Math.max(reliable ? 10 : 0, mightFloor ?? 0);
+    const glib = args.kind === "ability_check" ? glibFloor(sheet, args.ability) : 0;
+    const floor = Math.max(reliable ? 10 : 0, mightFloor ?? 0, glib);
     const abilityNotes = [
       ...(conditionNotes ?? []),
       ...(halfBonus && !tool ? [`half proficiency on ability checks: +${halfBonus}`] : []),
       ...(tool ? [tool.note] : []),
       ...(reliable ? ["Reliable Talent: a d20 face below 10 counts as 10"] : []),
+      ...(glib ? [GLIB_NOTE] : []),
       ...(auraBonus && extras?.saveNote ? [extras.saveNote] : []),
       ...(extras?.effectNote ? [extras.effectNote] : []),
       ...(mightFloor ? ["Indomitable Might: the check totals at least their Strength score"] : []),
@@ -1100,7 +1110,8 @@ export function customRollIsCheck(args: Pick<RollArgs, "kind" | "expression" | "
 }
 
 // Finds the sheet a model-supplied character reference points at: exact id
-// first, then case-insensitive name (models often send names).
+// first, then case-insensitive name (models often send names), then an id
+// copied wrong that can be only one of theirs (id-copy-logic.ts).
 export function resolveSheetRef(
   requested: string | undefined,
   sheets: CharacterSheet[],
@@ -1113,6 +1124,7 @@ export function resolveSheetRef(
   return (
     sheetsById.get(trimmed) ??
     sheets.find((entry) => textKey(entry.name) === textKey(trimmed)) ??
+    sheetsById.get(idMeant(trimmed, sheets.map((entry) => entry.id)) ?? "") ??
     null
   );
 }

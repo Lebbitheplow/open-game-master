@@ -26,18 +26,78 @@ export function shouldCloseChapter(
   messageCount: number,
   beatsCompleted: number,
   arcExhausted: boolean,
-  options: { min: number; max: number; beatsRequired: number },
+  // `length` is the chapter measured in rounds of the table rather than posts
+  // (chapter-close.ts playLength); the floor reads it where it is known.
+  options: { min: number; max: number; beatsRequired: number; length?: number },
 ): boolean {
   if (messageCount >= options.max) {
     return true;
   }
-  if (messageCount < options.min) {
+  if ((options.length ?? messageCount) < options.min) {
     return false;
   }
   if (arcExhausted && beatsCompleted >= 1) {
     return true;
   }
   return beatsCompleted >= options.beatsRequired;
+}
+
+// ---- moments a chapter does not close in ----
+//
+// A full campaign's chapters 6, 8 and 10 each closed inside a running fight
+// (arc run of 2026-12-26): one at the size cap, one when the judge said a
+// beat had landed, one on a quota filled turns before. The recap was written
+// before its subject had happened, the chapter's XP and the world's step
+// landed between two blows, and the table waited for all of it. An automatic
+// close waits for the moment the table is in the middle of to end; what the
+// chapter has earned stays counted, so it closes at the end of the turn that
+// ends the moment.
+
+// What the table is in the middle of, most binding first.
+export type CloseHold = "fight" | "roll" | "question" | "aftermath" | "scene" | "rest";
+
+export type TableMoment = {
+  // A fight is running.
+  fight: boolean;
+  // A player still owes dice the story waits on.
+  rollOwed: boolean;
+  // The GM handed the floor to named players and waits for their answer, or
+  // its last line put a choice to the party.
+  questionOpen: boolean;
+  // A fight ended and the players have not posted since.
+  aftermath?: boolean;
+  // A split party: the other group is owed the next reply.
+  sceneCutDue: boolean;
+  // A short rest whose hit dice are still being chosen.
+  restOpen: boolean;
+};
+
+export function closeHold(moment: TableMoment): CloseHold | null {
+  if (moment.fight) return "fight";
+  if (moment.rollOwed) return "roll";
+  if (moment.questionOpen) return "question";
+  if (moment.aftermath) return "aftermath";
+  if (moment.sceneCutDue) return "scene";
+  if (moment.restOpen) return "rest";
+  return null;
+}
+
+// Whether a hold still keeps a chapter of this length open. A fight is held
+// past the size cap, since the cap is exactly where chapter 6 was cut, but
+// not for ever: a fight nobody ends must not stop chapters for good. The
+// short moments (a roll, a question, a scene cut, a rest) clear within a
+// turn or two and only delay a close the story earned; at the cap the
+// chapter closes as it always has, so a GM who asks a formal question every
+// turn still gets chapters.
+export function holdStands(
+  hold: CloseHold | null,
+  messageCount: number,
+  limits: { max: number; fightOverrun: number },
+): boolean {
+  if (!hold) {
+    return false;
+  }
+  return messageCount < (hold === "fight" ? limits.max + limits.fightOverrun : limits.max);
 }
 
 // Whether a beat that just landed counts toward the chapter's quota. Two

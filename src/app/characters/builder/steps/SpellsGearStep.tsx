@@ -10,6 +10,7 @@ import { anyListPickRefusal, anyListTiles, builderAnyListGroup } from "@/lib/srd
 import { GameTerm } from "@/components/ui/GameTerm";
 import { cn } from "@/lib/cn";
 import { useLocale, useT, useTp } from "@/lib/locale";
+import { interpolate, translateContext } from "@/lib/i18n/translate";
 import { contentName } from "@/lib/content/names";
 import { builderSpeaks } from "@/lib/i18n/translate";
 import { OWNS_ESCAPE } from "@/lib/owned-escape";
@@ -33,6 +34,7 @@ import { useRovingGroup } from "../roving";
 import type { BuilderState } from "../useBuilderState";
 import { fillSpells } from "../quickBuild";
 import { spellOnSavedList, spellShortageLines, spellSupplyOf } from "../spellSupply";
+import { preparedCapLine } from "../casting";
 import { capLines, castingNumbers, swapChoices, swapInList, swapQuestion, type PendingSwap } from "../spellDesk";
 import { StepPanel, inputClass } from "./shared";
 import { textKey } from "@/lib/language/text-logic";
@@ -65,7 +67,7 @@ export function SpellsGearStep({
     purse: derived.purse,
     keepsStoredGear: state.keepsStoredGear,
     backgroundId: background?.id,
-    backgroundName: background?.name ?? "chosen",
+    backgroundName: background?.name ?? translateContext(locale, "chosen", "builder.purse"),
     backgroundPurse: background?.purse ?? 0,
     classId: klass?.id ?? "",
     className: klass ? contentName("classes", klass.name, locale) : "character",
@@ -270,11 +272,17 @@ export function SpellsSection({
   const spellCap = spellAdvice?.count ?? null;
   const bookCap = spellbookAdvice;
   // The working behind a prepared caster's count, said with the limit.
-  const limitWhy = spellAdvice?.formula ? `: ${spellAdvice.formula}` : "";
+  const limitWhy = locale === "zh" && spellAdvice?.sum
+    ? `：${preparedCapLine(contentName("classes", klass.name, locale), spellAdvice.sum, spellAdvice.count, t)}`
+    : spellAdvice?.formula ? `: ${spellAdvice.formula}` : "";
   const wizard = spellStyle === "spellbook";
   // A wizard fills the book first, then prepares from it.
   const [phase, setPhase] = useState<"book" | "prepare">("book");
-  const [limitNote, setLimitNote] = useState("");
+  const [note, setNote] = useState<{ text: string; locale: typeof locale }>();
+  const limitNote = note?.locale === locale ? note.text : "";
+  function setLimitNote(text: string) {
+    setNote(text ? { text, locale } : undefined);
+  }
   // A tap on a spell while its list is full asks which spell it replaces
   // (backlog F13), instead of refusing it; the tile tapped gets focus back
   // if the swap is called off.
@@ -310,6 +318,7 @@ export function SpellsSection({
   // list is in (until then every pick would look off it).
   const onClassList = (name: string) => poolByName.has(textKey(name));
   const className = klass.name.toLowerCase();
+  const classLabel = locale === "zh" ? contentName("classes", klass.name, locale) : className;
   const levelOfName = (name: string) => poolByName.get(textKey(name))?.level ?? spellLevelOf(name);
   const isArcanum = (level: number | null) => level !== null && arcanumLevels.includes(level);
   // The arcanum already chosen at a level, other than `name`.
@@ -426,7 +435,8 @@ export function SpellsSection({
       setBookPrepared((current) => current.filter((entry) => textKey(entry) !== textKey(out)));
     }
     setSwap(null);
-    setLimitNote(`Swapped ${out} out for ${into}.`);
+    const swapText = locale === "zh" ? t : interpolate;
+    setLimitNote(swapText("Swapped {out} out for {into}.", { out: noticeName(out), into: noticeName(into) }));
     focusTile(into);
   }
 
@@ -436,14 +446,16 @@ export function SpellsSection({
       return;
     }
     if (keptForNamed(name)) {
-      setLimitNote(`Your subclass's Spellcasting teaches ${requiredCantrip}: choose it as one of your cantrips, then ${name} if there is room.`);
+      setLimitNote(t("Your subclass's Spellcasting teaches {required}: choose it as one of your cantrips, then {name} if there is room.", {
+        required: noticeName(requiredCantrip ?? ""), name: noticeName(name),
+      }));
       return;
     }
     if (cantripCap !== null && chosenCantrips.length >= cantripCap) {
       if (offerSwap("cantrip", name)) {
         return;
       }
-      setLimitNote(tp("You already know {count} cantrip. Remove one to choose {name}.", "You already know {count} cantrips. Remove one to choose {name}.", { count: cantripCap, name }));
+      setLimitNote(tp("You already know {count} cantrip. Remove one to choose {name}.", "You already know {count} cantrips. Remove one to choose {name}.", { count: cantripCap, name: noticeName(name) }));
       return;
     }
     setCantrips((current) => [...current, name]);
@@ -458,7 +470,9 @@ export function SpellsSection({
     if (isArcanum(level) && level !== null) {
       const held = arcanumAt(level, name);
       if (held) {
-        setLimitNote(`${arcanumName(klass.id, level)} teaches one spell of level ${level}, and ${held} is yours. Remove it to choose ${name}.`);
+        setLimitNote(t("{feature} teaches one spell of level {level}, and {held} is yours. Remove it to choose {name}.", {
+          feature: arcanumLabel(level), level, held: noticeName(held), name: noticeName(name),
+        }));
         return;
       }
       setSpells((current) => [...current, name]);
@@ -479,8 +493,8 @@ export function SpellsSection({
       }
       setLimitNote(
         wizard
-          ? t("Your spellbook starts with {count} spells. Remove one to write in {name}.", { count: cap, name })
-          : t("You already have {count} {label}{why}. Remove one to choose {name}.", { count: cap, label: spellAdvice?.label ?? t("spells"), why: limitWhy, name }),
+          ? t("Your spellbook starts with {count} spells. Remove one to write in {name}.", { count: cap, name: noticeName(name) })
+          : t("You already have {count} {label}{why}. Remove one to choose {name}.", { count: cap, label: locale === "zh" && spellAdvice ? t(spellAdvice.label) : spellAdvice?.label ?? t("spells"), why: limitWhy, name: noticeName(name) }),
       );
       return;
     }
@@ -500,7 +514,7 @@ export function SpellsSection({
       if (offerSwap("prepared", name)) {
         return;
       }
-      setLimitNote(t("You can prepare {count} spells{why}. Unprepare one to prepare {name}.", { count: spellCap, why: limitWhy, name }));
+      setLimitNote(t("You can prepare {count} spells{why}. Unprepare one to prepare {name}.", { count: spellCap, why: limitWhy, name: noticeName(name) }));
       return;
     }
     setBookPrepared((current) => [...current, name]);
@@ -573,10 +587,10 @@ export function SpellsSection({
       return undefined;
     }
     if (level === 0) {
-      return cantripsFull ? t("Cantrips full", { context: "sheet.spells.cantripsFull" }) : keptForNamed(name) ? `${requiredCantrip} first` : undefined;
+      return cantripsFull ? t("Cantrips full", { context: "sheet.spells.cantripsFull" }) : keptForNamed(name) ? t("{required} first", { required: noticeName(requiredCantrip ?? "") }) : undefined;
     }
     if (isArcanum(level) && level !== null) {
-      return arcanumAt(level, name) ? "Arcanum chosen" : undefined;
+      return arcanumAt(level, name) ? (locale === "zh" ? t("Arcanum chosen") : "Arcanum chosen") : undefined;
     }
     if (listFull) {
       // Picks to trade, and the two schools turn every one away: the rule
@@ -604,7 +618,15 @@ export function SpellsSection({
     .filter((name) => !anyChosenKeys.has(textKey(name)));
   const spellLabel = (name: string, source?: string) => {
     const display = displayName(pack, "spells", name);
-    return display === name ? contentName("spells", { name, source }, locale) : display;
+    // A summary or swap has just the name. Recover its source here too:
+    // a homebrew spell may have the same name as a printed one.
+    const origin = locale === "zh" ? source ?? poolByName.get(textKey(name))?.source ?? lookups.get(textKey(name))?.source : source;
+    return display === name ? contentName("spells", { name, source: origin }, locale) : display;
+  };
+  const noticeName = (name: string) => locale === "zh" ? spellLabel(name) : name;
+  const arcanumLabel = (level?: number) => {
+    const name = arcanumName(klass.id, level);
+    return locale === "zh" ? t(name) : name;
   };
   const tiles: SpellTile[] = names.flatMap((name): SpellTile[] => {
     const row = poolByName.get(textKey(name)) ?? lookups.get(textKey(name));
@@ -709,7 +731,7 @@ export function SpellsSection({
           },
         ]
       : []),
-    ...(arcanumLevels.length ? [{ label: arcanumName(klass.id), value: chosenArcanum.length, max: arcanumLevels.length }] : []),
+    ...(arcanumLevels.length ? [{ label: arcanumLabel(), value: chosenArcanum.length, max: arcanumLevels.length }] : []),
   ];
 
   // The desk's header (backlog F13): the numbers the build math table
@@ -757,7 +779,7 @@ export function SpellsSection({
     loading || listRule.third
       ? []
       : spellShortageLines({
-          className,
+          className: classLabel,
           supply: spellSupplyOf(pool, maxSpellLevel, [...racialCantrips, ...featSpells.cantrips, ...featSpells.spells, ...subclassSpells]),
           cantripCap,
           listCap: wizard ? bookCap : spellCap,
@@ -775,10 +797,10 @@ export function SpellsSection({
           <GameTerm id="cantrip">{t("Cantrips", { context: "sheet.spells.cantrips" })}</GameTerm>
           {t(" are small spells you know for good and cast as often as you like. ")}
           {spellStyle === "known"
-            ? t("A {class} knows a fixed set of spells, always ready to cast with a spell slot. You can swap one each time you level up.", { class: className })
+            ? t("A {class} knows a fixed set of spells, always ready to cast with a spell slot. You can swap one each time you level up.", { class: classLabel })
             : wizard
               ? t("A wizard writes spells in a spellbook, then prepares some of them to cast. Fill the book first, then choose what is prepared. In play you change what is prepared after a long rest.")
-              : t("A {class} can prepare any spell on the {class} list. Choose what you start with prepared; in play you change them after a long rest.", { class: className })}{" "}
+              : t("A {class} can prepare any spell on the {class} list. Choose what you start with prepared; in play you change them after a long rest.", { class: classLabel })}{" "}
           {t("Tap a spell to choose it; ⓘ reads it first.")}
         </>
       }
@@ -854,13 +876,13 @@ export function SpellsSection({
           swap ? (
             <SwapPrompt
               question={swapQuestion(
-                swap,
+                locale === "zh" ? { ...swap, name: spellLabel(swap.name) } : swap,
                 swap.kind === "cantrip" ? t("Cantrips full", { context: "sheet.spells.cantripsFull" }) : swap.kind === "prepared" ? t("Prepared list full") : listFullText,
                 t,
               )}
               candidates={candidatesFor(swap.kind, swap.name)}
               into={swap.name}
-              label={(name) => contentName("spells", displayName(pack, "spells", name), locale)}
+              label={(name) => locale === "zh" ? spellLabel(name) : contentName("spells", displayName(pack, "spells", name), locale)}
               onSwap={doSwap}
               onCancel={cancelSwap}
             />
@@ -884,7 +906,7 @@ export function SpellsSection({
             </span>
           ) : null
         }
-        searchLabel={anyGroup ? t("Find a {class} spell", { class: className }) : undefined}
+        searchLabel={anyGroup ? t("Find a {class} spell", { class: classLabel }) : undefined}
       />
       {anyGroup ? (
         <div className="mt-3">

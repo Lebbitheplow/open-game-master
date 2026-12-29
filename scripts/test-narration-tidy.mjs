@@ -727,4 +727,11 @@ check("a paragraph repeated word for word is cut, whatever the window, and nothi
   assert.deepEqual(withoutRepeatedParagraphs([nebel], [nebel]), [nebel]);
 });
 
+check("the table's tidy takes the engine's words out of the story and leaves an out-of-character answer whole", () => {
+  const story = "Ilvane's fire bolt does not leave her hand — the table says it is no longer her turn to act, and a spell cast off her own turn is refused, not fumbled. Nothing was tried, and no slot was spent.\n\nThe gallery holds its breath.";
+  assert.deepEqual(tableNarrationParts([story], [], "english"), ["Ilvane's fire bolt does not leave her hand.\n\nThe gallery holds its breath."]);
+  const answer = "(ooc) The Mage Armor from this morning was still running, so no slot was spent for it.";
+  assert.match(tableNarrationParts([answer], [], "english")[0], /no slot was spent for it\.$/);
+});
+
 console.log(`narration tidy: ${passed} checks passed`);

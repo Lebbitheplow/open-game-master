@@ -1,9 +1,12 @@
+import { saysOnShelf } from "@/lib/worldforge/say";
 import { keepPartyFields } from "@/lib/worldforge/party-atlas";
 import { secretsSaved, usedSecrets } from "@/lib/db/card-secrets";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { createNpcFromDraft, deleteNpc, getNpcById, listNpcs, renameNpc, setNpcPlace, setNpcPortrait, updateNpcFromDraft } from "@/lib/db/npcs";
 import { getLocation, getLocationByName, insertKnownLocation, listLocations, renameLocation, setLocationLayout, setLocationParent } from "@/lib/db/locations";
 import { getParty } from "@/lib/db/party";
+import { listSheets } from "@/lib/db/sheets";
+import { keepToldFields, secretToldTo } from "@/lib/worldforge/secret-reach";
 import type { FactionKind } from "@/lib/dm/faction-ranks-logic";
 import { deleteFaction, getFaction, insertFaction, listFactions, updateFaction } from "@/lib/db/factions";
 import { deleteLoreEntry, getLoreEntry, insertLoreEntry, listLoreEntries, updateLoreEntry } from "@/lib/db/lore";
@@ -11,6 +14,8 @@ import { draftFrom, normalizeNpcDraft } from "@/lib/npcs/forge";
 import { isUploadedImagePath } from "@/lib/uploads";
 import { LORE_BODY_MAX, type WorldLoreCategory, type WorldLoreEntry } from "@/lib/dm/world-lore-logic";
 import { applyRowOps, type DocOps } from "@/lib/worldforge/ops";
+import { keptSilences } from "@/lib/worldforge/health";
+import { silencedIds } from "@/lib/worldforge/silence";
 import { keepRegionFields } from "@/lib/worldforge/atlas-frame";
 import {
   SLICES,
@@ -39,6 +44,8 @@ import { editableOf, mergeAgainst, type Editable, type EntryConflict } from "@/l
 import { keptAfterWrite, keptList, patchFor, type KeptEntity, type KeptImport } from "@/lib/worldforge/import-kept";
 import { originKey } from "@/lib/worldforge/import-merge";
 import { entriesBoundTo, resolveBinding, type BoundRecord } from "@/lib/db/world-bindings";
+import { companyRefFound, companyView, type CompanyView } from "@/lib/db/world-company";
+import { companyOf, keepsCompany, readCompany } from "@/lib/worldforge/company";
 import { byName, textKey } from "@/lib/language/text-logic";
 import { forgetRecordVersions, keepRecordVersion } from "@/lib/db/record-versions";
 
@@ -70,6 +77,9 @@ export type WorldEntity = {
   // The playable records the entry links to, resolved for this table
   // (src/lib/db/world-bindings.ts). Empty for an entry with no links.
   bound: BoundRecord[];
+  // A faction's or a culture's usual company, each creature found for this
+  // table (src/lib/db/world-company.ts). Empty for an entry with none.
+  company: CompanyView[];
   // A Cast member's faction and home as play reads them, and the bigger
   // place a place is part of, beside the World links that speak to them
   // (src/lib/worldforge/play-fields.ts). Empty for every other shelf, and
@@ -114,12 +124,16 @@ export function saveWorldDoc(campaignId: string, doc: WorldDoc) {
 // whole slice is still taken (an older client, a script), and replaces the
 // stored one. `moveFolder` re-homes the entries of a deleted folder.
 export function patchWorldDoc(campaignId: string, patch: Record<string, unknown>): { doc: WorldDoc; conflicts: string[]; before: WorldDoc } {
-  const before = getWorldDoc(campaignId);
-  // The editor saw secrets worked out in play as known (withPlayLearned), so
-  // its row operations are read against that same view, and the marks of
-  // play are settled again before the document is kept.
+  // The editor saw the world without what points at a deleted record
+  // (worldView), so that is what its row operations are read against. Read
+  // against the stored rows, a secret whose lore entry had been deleted
+  // looked changed by someone else, and no save of it was ever taken.
+  const stored = getWorldDoc(campaignId);
+  const before = pruneDoc(stored, new Set(worldEntities(campaignId, stored).map((entity) => entity.ref)));
+  // It saw secrets worked out in play as known too (withPlayLearned); the
+  // marks of play are settled again before the document is kept.
   const inPlay = playLearnedSecrets(campaignId, before);
-  let doc = withPlayLearned(campaignId, getWorldDoc(campaignId));
+  let doc = withPlayLearned(campaignId, structuredClone(before));
   let conflicts: string[] = [];
   if (patch.ops && typeof patch.ops === "object" && !Array.isArray(patch.ops)) {
     const applied = applyRowOps(doc, patch.ops as DocOps);
@@ -142,10 +156,24 @@ export function patchWorldDoc(campaignId: string, patch: Record<string, unknown>
   // And whether a map is on the party's Atlas is shown only by its own
   // reviewed step (src/lib/db/party-atlas.ts); a save may still hide one.
   doc = keepPartyFields(before, doc);
+  // And who a secret was told to is the reveal's alone (revealSecret).
+  doc = keepToldFields(before, doc);
+  closeUntoldLore(before, doc);
   moveFiledLore(campaignId, before, doc);
   doc = settlePlayLearned(campaignId, doc, inPlay);
   saveWorldDoc(campaignId, doc);
   return { doc, conflicts, before };
+}
+
+// A secret told to some characters and then deleted leaves the entry they
+// read it in with no record of who may read it. It goes back to the GM's
+// alone rather than open to the table: the rest of the party was never told.
+function closeUntoldLore(before: WorldDoc, doc: WorldDoc) {
+  const kept = new Set(doc.secrets.map((secret) => secret.id));
+  for (const secret of before.secrets) {
+    const entry = !kept.has(secret.id) && secretToldTo(secret).length ? parseRef(secret.revealedAs) : null;
+    if (entry?.shelf === "lore") updateLoreEntry(entry.id, { visibility: "dm" });
+  }
 }
 
 // A lore type given another lore category (the Types view) takes the lore
@@ -253,7 +281,7 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
   const entry = (ref: string) => doc.entries[ref] ?? readEntry({});
   const factionNames = new Map(listFactions(campaignId).map((faction) => [faction.id, faction.name]));
   const places = listLocations(campaignId);
-  const out: Array<Omit<WorldEntity, "bound" | "inPlay" | "kept">> = [];
+  const out: Array<Omit<WorldEntity, "bound" | "company" | "inPlay" | "kept">> = [];
   // What play holds for each Cast member, as records where it can.
   const held = new Map<string, Partial<Record<PlayField, { ref: string; name: string } | null>>>();
   const placeByName = new Map(places.map((place) => [textKey(place.name), place]));
@@ -341,6 +369,7 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
     .map((entity) => ({
       ...entity,
       bound: entity.entry.bindings.map((binding) => resolveBinding(campaignId, binding)),
+      company: companyView(campaignId, companyOf(entity.entry)),
       inPlay:
         entity.shelf === "npc" ? playAdapters({ links: linksFrom.get(entity.ref) ?? [] }, entity.ref, held.get(entity.ref)!, names)
         : entity.shelf === "location" ? playAdapters({ links: linksFrom.get(entity.ref) ?? [] }, entity.ref, held.get(entity.ref)!, names, PLACE_FIELDS)
@@ -398,12 +427,31 @@ export function worldView(campaignId: string): { doc: WorldDoc; entities: WorldE
   return { doc: shown, entities };
 }
 
+// The view the editor is answered with: worldView, with each World Health
+// silence whose finding is gone forgotten (src/lib/worldforge/silence.ts),
+// in the answer and in the stored document alike. Here and nowhere else,
+// because this is where the whole world is in hand, every entry with its
+// row's columns, exactly as the editor's own list is worked out from it: a
+// save sees one slice or one entry, and a finding it could not see would
+// lose its silence. Every save the editor makes is answered from here, so
+// the stored list is settled as often as it changes.
+export function editorView(campaignId: string): { doc: WorldDoc; entities: WorldEntity[] } {
+  const view = worldView(campaignId);
+  if (!view.doc.silences.length) return view;
+  const kept = keptSilences(view.doc, view.entities);
+  if (kept.length === view.doc.silences.length) return view;
+  const stays = silencedIds(kept);
+  const stored = getWorldDoc(campaignId);
+  saveWorldDoc(campaignId, { ...stored, silences: stored.silences.filter((silence) => stays.has(silence.id)) });
+  return { doc: { ...view.doc, silences: kept }, entities: view.entities };
+}
+
 // What the world routes send (audit WF-24): the view without the
 // document's entries, which every entity already carries as its `entry`.
 // They were a third of a big world's answer, sent twice. The client puts
 // them back (src/app/workshop/world/useWorld.ts fromAnswer).
 export function worldAnswer(campaignId: string): { doc: Omit<WorldDoc, "entries">; entities: WorldEntity[] } {
-  const { doc, entities } = worldView(campaignId);
+  const { doc, entities } = editorView(campaignId);
   const sent: Partial<WorldDoc> = { ...doc };
   delete sent.entries;
   return { doc: sent as Omit<WorldDoc, "entries">, entities };
@@ -414,7 +462,7 @@ export function worldAnswer(campaignId: string): { doc: Omit<WorldDoc, "entries"
 // (src/app/workshop/world/useWorld.ts), else the whole view, which the
 // app's screens compiled before 0.29.0 read the entries from.
 export function worldAnswerFor(request: Request, campaignId: string): ReturnType<typeof worldAnswer> | ReturnType<typeof worldView> {
-  return new URL(request.url).searchParams.get("lean") === "1" ? worldAnswer(campaignId) : worldView(campaignId);
+  return new URL(request.url).searchParams.get("lean") === "1" ? worldAnswer(campaignId) : editorView(campaignId);
 }
 
 function ownedBy(campaignId: string, ref: string): boolean {
@@ -438,7 +486,7 @@ export type EntityPatch = {
   // A faction or a god the party has not heard of yet, said as it is made;
   // Factions shows it to them or hides it again.
   hidden?: boolean;
-} & Partial<Pick<Entry, "typeId" | "folderId" | "canon" | "article" | "hiddenTruth" | "notes" | "fields" | "bindings">>;
+} & Partial<Pick<Entry, "typeId" | "folderId" | "canon" | "article" | "hiddenTruth" | "notes" | "fields" | "bindings" | "say" | "company">>;
 
 export type EntityResult = { entity: WorldEntity } | { error: string; status?: number; conflicts?: EntryConflict[]; entity?: WorldEntity };
 
@@ -560,6 +608,10 @@ export function nextEntry(doc: WorldDoc, ref: string, patch: EntityPatch): Entry
     article: patch.article ?? before.article,
     hiddenTruth: patch.hiddenTruth ?? before.hiddenTruth,
     notes: patch.notes ?? before.notes,
+    say: patch.say ?? before.say,
+    // Read off the row as it is now: an entry that became a god, or a lore
+    // entry filed out of Cultures, keeps no company to field.
+    company: keepsCompany(shelf, { deity: Boolean(type.god), category: shelf === "lore" ? getLoreEntry(id)?.category : undefined }) ? (patch.company === undefined ? before.company : readCompany(patch.company)) : undefined,
     fields,
     aliases: shelf === "npc" ? [] : cleanList(patch.aliases, 8, 80) ?? before.aliases,
     tags: shelf === "npc" || shelf === "location" ? cleanList(patch.tags, 8, 40) ?? before.tags : [],
@@ -581,6 +633,12 @@ const UNUSABLE: Record<Binding["kind"], string> = {
   encounter: "That encounter is not one of this table's prepared encounters.",
 };
 function unusableLink(campaignId: string, shelf: Shelf | undefined, before: Entry | undefined, patch: EntityPatch): Failure | null {
+  if (patch.company !== undefined) {
+    const had = new Set(companyOf(before).map((row) => row.ref));
+    for (const row of readCompany(patch.company)) {
+      if (!had.has(row.ref) && !companyRefFound(campaignId, row.ref)) return { error: UNUSABLE.monster, status: 400 };
+    }
+  }
   if (patch.bindings === undefined) return null;
   const had = new Set((before?.bindings ?? []).map((binding) => `${binding.kind}|${binding.ref}`));
   for (const binding of readBindings(patch.bindings)) {
@@ -614,11 +672,13 @@ export function createWorldEntity(campaignId: string, sent: { typeId?: unknown; 
     article: input.article,
     hiddenTruth: input.hiddenTruth,
     notes: input.notes,
+    say: input.say,
     fields: input.fields,
     aliases: input.aliases,
     tags: input.tags,
     portrait: input.portrait,
     bindings: input.bindings,
+    company: input.company,
   });
   saveWorldDoc(campaignId, doc);
   return entityOf(campaignId, doc, made.ref);
@@ -850,6 +910,13 @@ export function loreAliasesOf(campaignId: string, doc?: WorldDoc): Map<string, s
   return out;
 }
 
+// How each record of one shelf is said, by the record's id, for the routes
+// that answer with the shelf's own records (src/lib/worldforge/say.ts).
+// Empty for a campaign with no WorldForge.
+export function saysOf(campaignId: string, shelf: Shelf): Map<string, string> {
+  return hasWorldDoc(campaignId) ? saysOnShelf(getWorldDoc(campaignId).entries, shelf) : new Map();
+}
+
 // How many things the workshop's WorldForge holds beyond its records, for
 // the hub card.
 export function worldCounts(campaignId: string): { entries: number; links: number; events: number; secrets: number; maps: number } {
@@ -859,16 +926,37 @@ export function worldCounts(campaignId: string): { entries: number; links: numbe
 
 // ---- a secret told to the party ----
 
+// The player characters a secret can be told to: the party's own heroes.
+// An ally the GM plays reads nothing, so it is not one of them.
+export function tellableCharacters(campaignId: string): Array<{ id: string; name: string }> {
+  return listSheets(campaignId)
+    .filter((sheet) => !sheet.isCompanion)
+    .map((sheet) => ({ id: sheet.id, name: sheet.name }));
+}
+
+// The characters asked for, each one of this party's; null when one is not.
+function partyCharacters(campaignId: string, asked: readonly string[]): string[] | null {
+  const party = new Set(tellableCharacters(campaignId).map((sheet) => sheet.id));
+  const ids = [...new Set(asked)];
+  return ids.every((id) => party.has(id)) ? ids : null;
+}
+
 // "Reveal to the party" at a table (audit WF-10): the words the story
 // authority chose become a lore entry the whole table reads, and the secret
 // is marked learned with the record of when and where it was told. All of it
 // is this campaign's own copy: a world brought in from a workshop was copied
 // (src/lib/db/content-import.ts), so the workshop's secret is not touched.
 // One reveal per secret; a second is refused with the first entry named.
+//
+// `characters`: told to these characters only. The entry is the same one,
+// read by whoever plays them (src/lib/db/world-publication.ts loreStanding),
+// the secret records them, and the party as a whole still does not know:
+// tellSecret tells more of them, or the rest.
 export function revealSecret(
   campaignId: string,
   secretId: string,
   told: { title: string; body: string; category?: WorldLoreCategory },
+  characters: readonly string[] = [],
 ): { secret: Secret; entry: WorldLoreEntry } | Failure {
   const doc = getWorldDoc(campaignId);
   const secret = doc.secrets.find((entry) => entry.id === secretId);
@@ -876,8 +964,45 @@ export function revealSecret(
   if (secret.revealedAs && getLoreEntry(parseRef(secret.revealedAs)?.id ?? "")?.campaignId === campaignId) {
     return { error: "The party has already been told this one.", status: 409 };
   }
-  const entry = insertLoreEntry({ campaignId, category: told.category ?? "other", title: told.title, body: told.body, tags: [], visibility: "party" });
-  const revealed: Secret = { ...secret, partyKnows: true, revealedAt: new Date().toISOString(), revealedAs: refOf("lore", entry.id) };
+  // A secret the party knows already, by its switch or by play, is nobody's
+  // to be told in private: the words would be read by all of them.
+  if (characters.length && (secret.partyKnows || playLearnedSecrets(campaignId, doc).has(secretId))) {
+    return { error: "The party has already been told this one.", status: 409 };
+  }
+  const toldTo = partyCharacters(campaignId, characters);
+  if (!toldTo) return { error: "Pick characters of this party.", status: 400 };
+  const made = insertLoreEntry({ campaignId, category: told.category ?? "other", title: told.title, body: told.body, tags: [], visibility: "party" });
+  const { toldTo: _before, ...rest } = secret;
+  void _before;
+  const revealed: Secret = { ...rest, partyKnows: toldTo.length === 0, revealedAt: new Date().toISOString(), revealedAs: refOf("lore", made.id), ...(toldTo.length ? { toldTo } : {}) };
   saveWorldDoc(campaignId, { ...doc, secrets: doc.secrets.map((row) => (row.id === secretId ? revealed : row)) });
-  return { secret: revealed, entry };
+  // Read again: who reads the entry follows the secret just saved.
+  return { secret: revealed, entry: getLoreEntry(made.id) ?? made };
+}
+
+// A secret some characters were told, told to more of them or (null) to the
+// rest: the same lore entry widens, and with the rest told the secret is the
+// party's. Refused for a secret nobody was told one by one.
+export function tellSecret(campaignId: string, secretId: string, to: readonly string[] | null): { secret: Secret; entry: WorldLoreEntry } | Failure {
+  const doc = getWorldDoc(campaignId);
+  const secret = doc.secrets.find((entry) => entry.id === secretId);
+  if (!secret) return { error: "No such secret in this world.", status: 404 };
+  const entry = getLoreEntry(parseRef(secret.revealedAs)?.id ?? "");
+  if (!secret.toldTo?.length || entry?.campaignId !== campaignId) {
+    return { error: "Nobody has been told this one yet. Reveal it first.", status: 409 };
+  }
+  const { toldTo: known, ...rest } = secret;
+  let next: Secret;
+  if (!to) {
+    next = { ...rest, partyKnows: true, revealedAt: new Date().toISOString() };
+  } else {
+    const more = partyCharacters(campaignId, to);
+    if (!more?.length) return { error: "Pick characters of this party.", status: 400 };
+    next = { ...rest, toldTo: [...new Set([...known, ...more])] };
+  }
+  // An entry taken back to the GM's eyes since is told again with it. The
+  // secret still keeps it to those who were told, so this opens it no wider.
+  if (entry.visibility === "dm") updateLoreEntry(entry.id, { visibility: "party" });
+  saveWorldDoc(campaignId, { ...doc, secrets: doc.secrets.map((row) => (row.id === secretId ? next : row)) });
+  return { secret: next, entry: getLoreEntry(entry.id) ?? entry };
 }

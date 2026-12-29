@@ -402,11 +402,13 @@ await test("Flurry of Blows strikes are unarmed strikes even when a part names t
   assert.equal(world.sheet(monk.id).resources.ki.used, 1);
 
   // A list that leaves a paid Flurry strike unmade says so at the top (live:
-  // the turn ended on it); the strike that settles it clears the line.
-  const lone = await stage(monk, 1);
-  const half = await agentTurn(monk, "Kara strikes twice, then a Flurry of Blows.", [
+  // the turn ended on it); the strike that settles it clears the line. The
+  // strike stays owed because the player gave it to a creature the call has
+  // not aimed at (src/lib/dm/attack-rest.ts).
+  const lone = await stage(monk, 2);
+  const half = await agentTurn(monk, `Kara strikes twice, then a Flurry of Blows: one at ${lone[0].displayName}, one at ${lone[1].displayName}.`, [
     ["pc_attack", { characterId: monk.id, attacks: [part(lone[0]), part(lone[0]), part(lone[0], { feature: "Flurry of Blows" })] }],
-    ["pc_attack", { characterId: monk.id, attacks: [part(lone[0], { feature: "Flurry of Blows" })] }],
+    ["pc_attack", { characterId: monk.id, attacks: [part(lone[1], { feature: "Flurry of Blows" })] }],
   ]);
   assert.match(String(half[0].result.owed), /^1 Flurry of Blows strike paid for and not yet made/, JSON.stringify(half[0].result).slice(-300));
   assert.equal(half[1].result.owed, undefined, JSON.stringify(half[1].result).slice(-300));
@@ -437,8 +439,19 @@ await test("Flurry of Blows strikes are unarmed strikes even when a part names t
   const owed = await agentTurn(monk, "Kara strikes twice and flurries, then swings the staff.", [
     ["pc_attack", { characterId: monk.id, attacks: [part(foe), part(foe), part(foe, { feature: "Flurry of Blows" }), part(foe, { weapon: "Quarterstaff" })] }],
   ]);
-  const last = owed[0].result.attacks.at(-1);
-  assert.match(String(last.error), /still has 1 Flurry of Blows strike paid for/, JSON.stringify(last).slice(0, 300));
+  // The staff has no swing left, and the flurry's second strike is made by
+  // the same call: the refusal does not ask for it again.
+  const [staff, second] = owed[0].result.attacks.slice(-2);
+  assert.match(String(staff.error), /attack/i, JSON.stringify(staff).slice(0, 300));
+  assert.doesNotMatch(String(staff.error), /still has/, JSON.stringify(staff).slice(0, 300));
+  assert.equal(second.weapon, "Unarmed strike", JSON.stringify(second).slice(0, 300));
+  assert.equal(owed[0].result.owed, undefined);
+  // Kept for the player to place, it is still asked for.
+  const [near, far] = await stage(monk, 2);
+  const kept = await agentTurn(monk, `Kara strikes twice and flurries at ${near.displayName} and ${far.displayName}.`, [
+    ["pc_attack", { characterId: monk.id, attacks: [part(near), part(near), part(near, { feature: "Flurry of Blows" }), part(near, { weapon: "Quarterstaff" })] }],
+  ]);
+  assert.match(String(kept[0].result.attacks.at(-1).error), /still has 1 Flurry of Blows strike paid for/, JSON.stringify(kept[0].result.attacks.at(-1)).slice(0, 300));
 });
 
 await test("Swift Quiver: one bonus action buys two attacks, and no third", async () => {
@@ -537,8 +550,8 @@ await test("An older flat pc_attack call, one attack with its target, still reso
 });
 
 await test("Saved state parses: a turn saved mid-flurry (one strike paid and owed) plays its strike without a second ki", async () => {
-  const enemies = await stage(monk, 1);
-  const first = await agentTurn(monk, "Kara strikes twice and flurries once.", [
+  const enemies = await stage(monk, 2);
+  const first = await agentTurn(monk, `Kara strikes twice and flurries, keeping one strike for ${enemies[1].displayName}.`, [
     ["pc_attack", { characterId: monk.id, attacks: [part(enemies[0]), part(enemies[0]), part(enemies[0], { feature: "Flurry of Blows" })] }],
   ]);
   assert.deepEqual(errorsOf(first[0].result.attacks), []);
@@ -553,10 +566,10 @@ await test("Saved state parses: a turn saved mid-flurry (one strike paid and owe
 
 await test("Saved state parses: an open casting and a granted action saved mid-turn play on without a second slot or use", async () => {
   const roundTrip = () => kit.saveEncounter({ ...world.encounter(), turnBudget: JSON.parse(JSON.stringify(world.encounter().turnBudget)) });
-  let enemies = await stage(wizard, 1);
+  let enemies = await stage(wizard, 2);
   const slot = () => world.sheet(wizard.id).spellcasting.slots[2].used;
   const ray = (extra = {}) => part(enemies[0], { spell: "Scorching Ray", level: 2, ...extra });
-  const opened = await agentTurn(wizard, "Iris looses the first ray.", [["pc_attack", { characterId: wizard.id, attacks: [ray()] }]]);
+  const opened = await agentTurn(wizard, `Iris looses the first ray and keeps ${enemies[1].displayName} in mind.`, [["pc_attack", { characterId: wizard.id, attacks: [ray()] }]]);
   assert.equal(opened[0].result.error, undefined, JSON.stringify(opened[0].result).slice(0, 300));
   assert.ok(openCastOf(world.encounter().turnBudget, "Scorching Ray")?.left === 2, `the stored budget holds the casting: ${JSON.stringify(world.encounter().turnBudget)}`);
   roundTrip();
@@ -702,8 +715,12 @@ await test("Travel: back-to-back legs are one day's march and reach the forced-m
     await world.invoke("pass_time", { amount: 24, unit: "hours" });
     const long = await world.invoke("travel", { hours: 24, pace: "normal", characterIds: [fighter.id] });
     assert.notEqual(long.result.forcedMarch, false, "24 hours of marching is a forced march");
-    const mixed = await world.invoke("travel", { days: 2, hours: 8, pace: "normal" });
-    assert.equal(typeof mixed.error, "string", "days and hours together are refused");
+    // Hours beside days are how long they walk each day; miles beside days
+    // are two answers to one question, and no day holds 18 hours and a night.
+    for (const args of [{ days: 2, miles: 8 }, { days: 2, hours: 18 }]) {
+      const mixed = await world.invoke("travel", { ...args, pace: "normal" });
+      assert.equal(typeof mixed.error, "string", `${JSON.stringify(args)} was taken`);
+    }
   } finally {
     Math.random = random;
     world.patch(fighter.id, { exhaustion: 0, currentHp: world.sheet(fighter.id).maxHp });

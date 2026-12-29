@@ -26,6 +26,11 @@ export function addPlayColumns(db: SqliteDatabase) {
     // back to a later fight has had the time since to come to and to rest
     // (issue #667, src/lib/dm/foe-return.ts). NULL while it runs.
     ["ended_instant", `INTEGER`],
+    // How the fight ended in the story's words, as end_encounter's reason
+    // gave it ("the rite sealed it beneath the chapel"). The call took the
+    // words and kept none of them, so a foe left alive at a victory read as
+    // nothing at all in the record (arc run 2026-12-26, F209).
+    ["end_reason", `TEXT NOT NULL DEFAULT ''`],
     // Where the party stood as the board was laid (locations.id), so a fight
     // can still be told by its place once the party has moved on. NULL on a
     // row from before it was kept, and at a table with no place on record.
@@ -62,6 +67,21 @@ export function addPlayColumns(db: SqliteDatabase) {
     // getEncounterNote and setEncounterNote: it is never part of the
     // Encounter a client's view is drawn from.
     ["prepared_note", `TEXT NOT NULL DEFAULT ''`],
+    // What the party has read of who leads the enemy side (issue 1501, step
+    // 5, src/lib/dm/leader-logic.ts): '' for nothing yet, the id of the
+    // creature they found to lead it, or '-' and how many were in sight once
+    // they read the side and nobody leads it. On the fight's own row, so it ends and reverts with
+    // the fight. Read and written only by getEncounterLeaderRead and
+    // setEncounterLeaderRead, never by saveEncounter, so a handler holding a
+    // stale Encounter cannot take back what a hero found.
+    ["leader_read", `TEXT NOT NULL DEFAULT ''`],
+    // How the enemy side is led, as its prepared fight said (issue 1500,
+    // step 4, src/lib/dm/lead-ways-logic.ts): JSON, or '' for a fight that
+    // says nothing. Copied when the fight was deployed, as its notes are, so
+    // a plan edited in the workshop since does not change a fight already
+    // running. Read and written only by getEncounterLeadWays and
+    // setEncounterLeadWays; no client's view and no prompt carries it.
+    ["lead_ways", `TEXT NOT NULL DEFAULT ''`],
     // Once-a-turn and once-a-round marks of features off the turn budget
     // (Grim Harvest, Keeper of Souls, Form of the Beast's bite), as
     // {key: stamp} (src/lib/dm/turn-marks.ts). In the database, so a restart
@@ -221,6 +241,14 @@ export function addPlayColumns(db: SqliteDatabase) {
     // whether the rally turned it back or not. Beside `broken` and written
     // alone for the same reason.
     ["rallied", `INTEGER NOT NULL DEFAULT 0`],
+    // The prepared fight it came from names it the side's leader (issue 1501,
+    // ruling 3: "the creature with the highest challenge rating in the group,
+    // unless a prepared fight names one"; src/lib/dm/template-apply.ts).
+    ["leads", `INTEGER NOT NULL DEFAULT 0`],
+    // Its job in its side, from the usual company its prepared fight was
+    // filled from (issue 1500, part 2; src/lib/dm/template-apply.ts): one of
+    // src/lib/worldforge/company.ts COMPANY_JOBS, or '' for none.
+    ["company_job", `TEXT NOT NULL DEFAULT ''`],
   ]);
   db.exec(`
     CREATE INDEX IF NOT EXISTS idx_encounter_enemies_npc ON encounter_enemies(campaign_id, npc_id);
@@ -312,6 +340,11 @@ export function addPlayColumns(db: SqliteDatabase) {
     ["embedding", `BLOB`],
     // The in-world date the chapter closed on, for the timeline.
     ["clock_label", `TEXT NOT NULL DEFAULT ''`],
+    // The clock's moment it closed on, in minutes (src/lib/dm/calendar.ts
+    // Instant): what places the chapter among the world's years
+    // (src/lib/worldforge/chapter-dates.ts). NULL on a chapter closed
+    // before it was kept, which no label can be read back into a moment.
+    ["clock_instant", `INTEGER`],
   ]);
 
   addColumns("world_facts", [
@@ -397,6 +430,9 @@ export function addPlayColumns(db: SqliteDatabase) {
   addColumns("lore_entries", [["priority", `INTEGER NOT NULL DEFAULT 0`]]);
   addColumns("world_facts", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
   addColumns("quests", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
+  // What a quest pays and what of it is paid (src/lib/dm/quest-reward-logic.ts
+  // QuestReward), '' for one that promised nothing.
+  addColumns("quests", [["reward_json", `TEXT NOT NULL DEFAULT ''`]]);
   addColumns("calendar_events", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
   addColumns("factions", [["realm_ids_json", `TEXT NOT NULL DEFAULT '[]'`]]);
   // Ranks and gods (src/lib/dm/faction-ranks-logic.ts): a faction's kind

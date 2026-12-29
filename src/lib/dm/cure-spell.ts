@@ -6,10 +6,13 @@
 //   Greater Restoration: one level of exhaustion, or charmed, petrified,
 //     one curse, or one reduction to the hit point maximum. At a table with
 //     the Level Up add-on one level of fatigue or strife is one more choice.
+//     Contact Other Plane's insanity is one more it ends, by that spell's own
+//     text ("A greater restoration spell cast on you ends this effect").
 //   Remove Curse: every curse (Bestow Curse's "cursed (...)" among them).
 // This module imports mutations (for the slot spend) through its caller's
 // cast function and must never be imported by it.
 
+import { INSANE } from "@/lib/dm/spell-self";
 import { allocateSeq, type Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter } from "@/lib/db/encounters";
@@ -66,7 +69,7 @@ export function curePlan(
   // only where the add-on is played (src/lib/srd/level-up-logic.ts), and after
   // everything the spell's own text lists.
   const lifts = cures.conditions.includes("exhaustion") ? [...cures.conditions, ...LEVEL_TRACKS] : cures.conditions;
-  const offered = lifts.filter((entry) => !word || entry === word || (entry === "cursed" && isCurse(word)));
+  const offered = lifts.filter((entry) => !word || entry === word || (entry === "cursed" && isCurse(word)) || (entry === INSANE && /^insan|contact other plane/.test(word)));
   const held = offered.map(heldFor).filter((found) => found.length);
   const chosen = cures.all ? held.flat() : (held[0] ?? []).slice(0, 1);
   return {
@@ -127,17 +130,17 @@ export function castCure(
   // (src/lib/srd/cursed-items.ts).
   const word = (input.variant ?? "").trim();
   const curse = cures.conditions.includes("cursed") && (cures.all || (!plan.conditions.length && !plan.exhaustion && (!word || isCurse(word))));
-  const unbound = curse ? breakCursedAttunements(fresh.equipment) : { equipment: fresh.equipment, broken: [] as string[] };
+  const unbound = curse ? breakCursedAttunements(fresh.equipment) : { equipment: fresh.equipment, broken: [] as string[], freed: [] as string[] };
   const tracks = plan.conditions.flatMap((name) => trackOf(name) ?? []);
   const outright = plan.conditions.filter((name) => !trackOf(name));
-  const ended = [...outright, ...tracks.map(({ track }) => `one level of ${track}`), ...(plan.exhaustion ? ["one level of exhaustion"] : []), ...unbound.broken.map((name) => `the attunement to ${name} (its curse stays with the item)`)];
+  const ended = [...outright, ...tracks.map(({ track }) => `one level of ${track}`), ...(plan.exhaustion ? ["one level of exhaustion"] : []), ...unbound.broken.map((name) => `the attunement to ${name} (its curse stays with the item)`), ...unbound.freed.map((name) => `the hold of ${name}, which can be taken off now`)];
   if (ended.length) {
     const cleared = removeConditions(fresh.conditions, fresh.conditionMeta, outright);
     const patch: FullPatchSheetInput = {
       conditions: tracks.reduce((held, { track, level }) => withTrackLevel(held, track, level - 1), cleared.conditions),
       conditionMeta: cleared.meta,
       ...(plan.exhaustion ? exhaustionPatch(fresh, (fresh.exhaustion ?? 0) - 1) : {}),
-      ...(unbound.broken.length ? { equipment: unbound.equipment } : {}),
+      ...(unbound.broken.length || unbound.freed.length ? { equipment: unbound.equipment } : {}),
     };
     const updated = patchSheet(fresh.id, patch);
     const entry = insertSheetAudit({

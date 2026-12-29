@@ -1,5 +1,6 @@
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { getContentDb } from "@/lib/content/db";
+import { withCurrentEntrySpells } from "@/lib/characters/former-spell-names";
 import { repairedWeight } from "@/lib/content/item-weights";
 import { gearFromHomebrewData, itemGrowthOf } from "@/lib/homebrew/gear";
 import { grownGear } from "@/lib/homebrew/item-growth";
@@ -49,7 +50,7 @@ type HomebrewRow = {
 };
 
 function mapEntry(row: HomebrewRow): HomebrewEntry {
-  const data = parseJson<Record<string, unknown>>(row.data_json, {});
+  const data = withCurrentEntrySpells(row.kind, row.data_json, parseJson<Record<string, unknown>>(row.data_json, {}));
   return {
     id: row.id,
     userId: row.user_id,

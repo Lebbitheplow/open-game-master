@@ -41,7 +41,7 @@ import { featSpellGrants, freeCastFeatures, heldFeatSpellNames, withFeatSpells }
 import { chosenFightingStyles, fightingStyleChoices, newStyleFits } from "@/lib/srd/feature-effects";
 import { styleSlotFeatures } from "@/lib/srd/style-slots";
 import {
-  bundledSubclassName,
+  canonicalSubclassName,
   expertiseAllowed,
   expertiseSlotsFor,
   populateFeaturesForClasses,
@@ -267,8 +267,11 @@ export function buildLevelUp(
   const multiclass = classes.length > 1;
 
   // ---- the subclass ----
-  const wantedSubclass = (request.subclass ?? "").trim();
-  if (wantedSubclass && textKey(wantedSubclass) !== textKey(leveled.subclass)) {
+  // By the table's own name on both sides (features.ts
+  // canonicalSubclassName), so a level that names the subclass the sheet
+  // holds in another spelling is not read as a second choice.
+  const wantedSubclass = canonicalSubclassName(klass.id, request.subclass ?? "", context.subclassExtras);
+  if (wantedSubclass && textKey(wantedSubclass) !== textKey(canonicalSubclassName(klass.id, leveled.subclass ?? "", context.subclassExtras))) {
     if (leveled.subclass) {
       return refuse(
         `${sheet.name} is a ${leveled.subclass}; a subclass is chosen once and later levels build on it.`,
@@ -283,7 +286,7 @@ export function buildLevelUp(
     if (!context.subclassOffered(klass.id, wantedSubclass)) {
       return refuse(`${wantedSubclass} is not a subclass of the ${klass.name}; pick one from that class's list.`);
     }
-    leveled.subclass = bundledSubclassName(klass.id, wantedSubclass) ?? wantedSubclass;
+    leveled.subclass = wantedSubclass;
   }
 
   // ---- improvements and feats ----

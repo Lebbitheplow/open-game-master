@@ -1,5 +1,7 @@
 // One of the model's calls carried out: its arguments read, the gates asked,
 // the handler run, and the turn parked where a player's dice are owed.
+import { settleBoard } from "@/lib/dm/board-settle";
+import { adoptPetName } from "@/lib/dm/pet-name";
 import { saidAloud } from "@/lib/dm/ooc-question";
 import { parseJson } from "@/lib/db/core";
 import type { DmTurn } from "@/lib/db/dm-turns";
@@ -33,6 +35,8 @@ import { dismissCompanion } from "@/lib/dm/companion-dismissal";
 import { getActiveEncounter, listEnemies } from "@/lib/db/encounters";
 import { ENCOUNTER_NAMES, linesOf, MUTATION_NAMES, type TurnContext } from "@/lib/dm/turn-context";
 import { ROLL_RESULT_NOTE } from "@/lib/dm/turn-roll-answers";
+import { directCardKey } from "@/lib/dm/turn-cards";
+import { alreadySpent } from "@/lib/dm/typed-features";
 import { modelCallArguments, oneCastingCall } from "@/lib/dm/turn-tools";
 
 // Marks a call that parked for a player's physical dice: its tool result
@@ -70,6 +74,11 @@ export async function answerModelCall(
       enemies: fight ? listEnemies(fight.id).filter((enemy) => enemy.status === "alive").map((enemy) => ({ id: enemy.id, name: enemy.displayName })) : [],
     });
   }
+  // A feature the engine spent for the player's own words, called again.
+  const spent = toolCall.name === "use_resource" && !toolCall.engine && !directCardKey(toolCall.id) ? alreadySpent(context, turn.conversation, toolCall.rawArguments) : null;
+  if (spent) {
+    return spent;
+  }
   let result: ToolResult;
   try {
     result = await resolveModelCall(context, turn, toolCall);
@@ -100,6 +109,16 @@ export async function answerModelCall(
 // itself (a restart's "send it again only if it did not happen") must run
 // when it is sent again, and dice that land start the turn's run anew.
 const refusedCalls = new WeakMap<DmTurn, Map<string, ToolError>>();
+
+// A call the loop carries out itself (a move, a scene cut, a person put on
+// the roster, a beat closed: turn.ts) changes the game as much as one run
+// above, and never passed through answerModelCall: a purchase refused for a
+// hero "not in this scene" was sent again after the move_party its refusal
+// asked for, and was answered from memory (arc run 2026-12-26, turn f9810f).
+// Every such call that goes through forgets the refusals here.
+export function forgetRefusals(turn: DmTurn): void {
+  refusedCalls.delete(turn);
+}
 
 export async function resolveModelCall(
   context: TurnContext,
@@ -158,6 +177,7 @@ export async function resolveModelCall(
     return routed.refusal;
   }
   const { name, rawArguments } = routed;
+  adoptPetName(campaign, rawArguments, sheets, sheetsById);
   // At a table in another language, the words of the character this call
   // names are read once before the gates below run (src/lib/dm/player-word.ts).
   if (!toolCall.engine) {
@@ -184,7 +204,7 @@ export async function resolveModelCall(
     // Fling and Swallow have no other call to make them (issue 685).
     const fightBefore = getActiveEncounter(campaign.id)?.id ?? null;
     // Held so a roll inside it may wait on its player (src/lib/dm/held-call.ts).
-    const result =
+    const applied =
       name === "legendary_action" && playsWhole(gated.args)
         ? await dispatchAdjudication(name, gated.args, { campaign, turn, sheets, sheetsById, realDiceUserIds, toolCallId: toolCall.id ?? null, engine: toolCall.engine })
         : runHeld(campaign, turn, { name, rawArguments: gated.args, toolCallId: toolCall.id ?? null }, () =>
@@ -193,6 +213,8 @@ export async function resolveModelCall(
               toolCallId: toolCall.id ?? null,
             }).result,
           );
+    const { notes } = settleBoard(campaign.id);
+    const result = notes.length ? { ...applied, petsOnTheWay: notes } : applied;
     if (!("error" in result)) {
       turn.encounterCount += 1;
     }

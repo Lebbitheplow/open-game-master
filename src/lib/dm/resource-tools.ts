@@ -1,7 +1,11 @@
+import { inShortRestWindow, justRested } from "@/lib/db/clock";
+import { listRecentAudit } from "@/lib/db/sheet-audit";
+import { currentTurnId } from "@/lib/dm/job-control";
 import { breathAugment } from "@/lib/dm/mt-mr-dragon";
+import { rollsCanWait } from "@/lib/dm/after-roll";
 import { genreCounterHeal, genreStimTemp } from "@/lib/dm/genre-a-heals";
 import { healDiceFloor } from "@/lib/dm/genre-a-cyberpunk-programs";
-import { recoverSlotLevels, regainedLine } from "@/lib/dm/genre-a-slots";
+import { regainedLine, slotsBackFrom } from "@/lib/dm/genre-a-slots";
 import type { Campaign } from "@/lib/db/campaigns";
 import { shadowInvisibility, shadowLightProblem } from "@/lib/dm/one-with-shadows";
 import { getSheetById } from "@/lib/db/sheets";
@@ -11,6 +15,8 @@ import { rollOwnDice } from "@/lib/dm/character-roll";
 import { dicedParts, dieParts, dieSaid, featureUsed, healedTarget, itemUsed, type WordedParts } from "@/lib/roll-parts";
 import { computeSheetDerived } from "@/lib/srd";
 import { formulaMods } from "@/lib/srd/proficiency";
+import { sensedBeings } from "@/lib/dm/sense-beings";
+import { DIVINE_SENSE } from "@/lib/dm/sense-beings-logic";
 import { ELEMENTAL_WILD_SHAPE_COST, elementalWildShape, wildShapeUse, type WildShapeAsk } from "@/lib/dm/wild-shape-use";
 import { RAGE_FIRST, withoutRageFirst } from "@/lib/dm/mt-srd-barbarian";
 import { targetReachProblem } from "@/lib/dm/mt-srd-reach";
@@ -286,6 +292,22 @@ function computeFontOfMagic(
 
 type PoolState = CharacterSheet["resources"][string];
 
+// Whether the short rest of this turn, or the one that ended at the clock's
+// present instant, spent this slot-recovery feature for this character: its
+// audited write carries the slots and the counter together.
+function recoveredByRestJustTaken(campaignId: string, characterId: string, resourceId: string): boolean {
+  const turnId = currentTurnId();
+  const rested = justRested(campaignId, characterId);
+  return listRecentAudit(campaignId, 80).some(
+    (entry) =>
+      entry.characterId === characterId &&
+      entry.kind === "rest_short" &&
+      (rested || (turnId !== null && entry.turnId === turnId)) &&
+      Boolean((entry.delta.resources as Record<string, unknown> | undefined)?.[resourceId]) &&
+      entry.delta.spellcasting !== undefined,
+  );
+}
+
 // What pays for a use: the pool itself or, with no use left, a pool that
 // pays for one instead (Breath of the Dragon's 2 ki, or five sorcery
 // points) or a spell slot of a level the row names;
@@ -533,6 +555,10 @@ export function computeUseResource(
         return priced;
       }
       metamagicPoints = priced.points;
+      // Chosen on the roll that missed, where the player's rolls can wait for it.
+      if (textKey(option.n) === "seeking spell" && rollsCanWait(sheet)) {
+        return { error: `Seeking Spell is spent once a spell attack has missed: the roll offers it to ${sheet.name}'s player then. Cast the spell. Nothing was spent.`, retry: true };
+      }
       // One option a spell (mt-srd-metamagic.ts).
       const second = secondOptionProblem(sheet, option.n);
       if (second) {
@@ -618,6 +644,23 @@ export function computeUseResource(
   }
   const payment = slotPays ? { fallback: null } : payForUse(sheet, def, state, cost);
   if ("error" in payment) {
+    // The rest just taken used this feature itself (rest-tools.ts
+    // applySlotRecovery): the slots are back and the use is spent, which is
+    // what the call wanted. Refused as "0/1 left ... not available", the
+    // storyteller was told a thing that had happened was not done (arc run
+    // 2026-12-26, F52).
+    const byRest = def.effect.kind === "recover_slots" ? recoveredByRestJustTaken(campaign.id, sheet.id, def.id) : null;
+    if (byRest) {
+      return {
+        patch: {},
+        result: {
+          ok: true,
+          resource: def.displayName,
+          alreadyDone: `The rest just taken used ${sheet.name}'s ${def.displayName} itself: the slots it returns are back, and the use is spent. Nothing more to do; narrate it as done.`,
+          left: `${left}/${state.max}`,
+        },
+      };
+    }
     return payment;
   }
   const paid = payment.fallback;
@@ -1012,9 +1055,11 @@ export function computeUseResource(
     case "recover_slots": {
       // Overmind, The Tomb Provides: the spend gives the slots back itself
       // (src/lib/dm/genre-a-slots.ts), or is refused with nothing spent.
-      if (def.effect.now) {
+      // So does one that belongs to a short rest, inside the rest just taken:
+      // its player was offered it there (rest-tools.ts applySlotRecovery).
+      if (def.effect.now || inShortRestWindow(campaign.id, sheet.id) || justRested(campaign.id, sheet.id)) {
         const budget = def.effect.levels(fxLevel, derived.abilityMods);
-        const back = sheet.spellcasting ? recoverSlotLevels(sheet.spellcasting.slots, budget, { maxLevel: def.effect.maxLevel, most: def.effect.most }) : null;
+        const back = slotsBackFrom(def, sheet);
         if (!back?.regained.length || !sheet.spellcasting) {
           return { error: `${sheet.name} has no spent spell slot ${def.displayName} can give back with ${budget} slot level${budget === 1 ? "" : "s"}. Nothing was spent.`, refused: "rules" };
         }
@@ -1030,6 +1075,8 @@ export function computeUseResource(
       };
     }
     case "narrative":
-      return outcome;
+      // Divine Sense is answered from the record, not left to the telling
+      // (sense-beings.ts).
+      return def.id === "divine_sense" ? { ...outcome, result: { ...outcome.result, senses: sensedBeings(campaign, sheet, DIVINE_SENSE) } } : outcome;
   }
 }

@@ -3,6 +3,7 @@
 import { Minus, Plus, X } from "lucide-react";
 import { useState } from "react";
 import { InfoButton } from "@/components/ui/InfoDialog";
+import { contentName } from "@/lib/content/names";
 import { contentSlug } from "@/lib/help";
 import { formatPrice } from "@/lib/srd/currency";
 import { damageWords } from "@/lib/dm/damage-logic";
@@ -109,7 +110,7 @@ export default function GearReceipt({ receipt, itemLabel }: { receipt: ReceiptVi
                   <div className="flex items-start gap-1">
                     <span className="min-w-0 break-words text-stone-200">
                       {shown}
-                      {shown !== row.name ? <span className="ml-1 text-stone-500">({row.name})</span> : null}
+                      {shown !== row.name && (locale !== "zh" || shown !== contentName("items", row.name, locale)) ? <span className="ml-1 text-stone-500">({row.name})</span> : null}
                     </span>
                     {homebrew ? null : (
                       <InfoButton

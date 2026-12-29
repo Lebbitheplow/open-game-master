@@ -25,7 +25,7 @@ import { normalizeAway, normalizeCame, normalizeCut, normalizeParting, type Part
 
 // What a carried row says about how its holder wears it, and what is read
 // again from the workshop entry on every sheet read. None of it is the item's.
-const WORN_FIELDS = ["equipped", "heldGuess", "layered", "attuned", "attuning", "gear", "enhanced"] as const;
+const WORN_FIELDS = ["equipped", "heldGuess", "layered", "attuned", "attuning", "curseLifted", "ablaze", "gear", "enhanced"] as const;
 
 // A line of the shared pack is the carried row without how it was worn: a
 // wand keeps its charges, an infused shield its infusion, a workshop sword the
@@ -52,6 +52,10 @@ export type PartyState = {
   // The rank gifts already given (giftKey), so a rank lost and won back
   // gives nothing twice.
   rankGifts: string[];
+  // The hoards the server has left the party, by act (hoard-logic.ts
+  // actHoardKey), each with the turn it was found on, so an act pays once and
+  // a turn taken back gives its hoard back to the act.
+  hoards: Array<{ key: string; turnId: string }>;
   // The blessings and curses ranks laid, so each is lifted with its rank.
   rankEffects: RankEffect[];
   // The common purse, in copper (src/lib/srd/currency.ts). Separate from
@@ -91,6 +95,11 @@ export type PartyState = {
   cut: PartyCut | null;
   came: PartyCame | null;
   parting: PartyParting | null;
+  // The places, by id, that a move made while the party was split: where
+  // only some of them ever went. Taken off the map again when the split is
+  // undone as a mistake (party-split.ts settlePartyMove), and forgotten when
+  // the party comes together any other way.
+  made: string[];
 };
 
 export const PARTY_ITEM_NAME_MAX = 80;
@@ -107,6 +116,7 @@ export function emptyParty(): PartyState {
     favour: {},
     patrons: {},
     rankGifts: [],
+    hoards: [],
     rankEffects: [],
     copper: 0,
     inventory: [],
@@ -122,6 +132,7 @@ export function emptyParty(): PartyState {
     cut: null,
     came: null,
     parting: null,
+    made: [],
   };
 }
 
@@ -134,7 +145,7 @@ export function emptyParty(): PartyState {
 // standing would say that something is there.
 export function publicParty(party: PartyState, hidden: ReadonlySet<string>): PartyState {
   const reputation = Object.fromEntries(Object.entries(party.reputation ?? {}).filter(([id]) => !hidden.has(id)));
-  return { ...party, reputation, favour: {}, rankGifts: [], rankEffects: [], reputationMovedAt: {}, factionReview: null };
+  return { ...party, reputation, favour: {}, rankGifts: [], hoards: [], rankEffects: [], reputationMovedAt: {}, factionReview: null };
 }
 
 // Anything unreadable reads as an empty party rather than throwing: a corrupt
@@ -151,6 +162,12 @@ export function normalizeParty(raw: unknown): PartyState {
     favour: normalizeFavour(record.favour),
     patrons: normalizePatrons(record.patrons),
     rankGifts: Array.isArray(record.rankGifts) ? [...new Set(record.rankGifts.filter((key): key is string => typeof key === "string" && key.length <= 260))].slice(-400) : [],
+    hoards: Array.isArray(record.hoards)
+      ? record.hoards.flatMap((entry: unknown) => {
+          const { key, turnId } = (entry ?? {}) as Record<string, unknown>;
+          return typeof key === "string" && key ? [{ key: key.slice(0, 80), turnId: typeof turnId === "string" ? turnId : "" }] : [];
+        }).slice(-200)
+      : [],
     rankEffects: normalizeRankEffects(record.rankEffects),
     copper: Math.max(0, Math.round(Number(record.copper) || 0)),
     inventory: Array.isArray(record.inventory)
@@ -173,6 +190,7 @@ export function normalizeParty(raw: unknown): PartyState {
     cut: normalizeCut(record.cut),
     came: normalizeCame(record.came),
     parting: normalizeParting(record.parting),
+    made: Array.isArray(record.made) ? [...new Set((record.made as unknown[]).map((id) => String(id)).filter(Boolean))].slice(0, 12) : [],
   };
 }
 

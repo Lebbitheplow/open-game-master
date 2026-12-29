@@ -1,4 +1,5 @@
 import { parseFightSetup, portableSetup } from "@/lib/workshop/fight-setup-logic";
+import { loreStanding } from "@/lib/db/world-publication";
 import { normalizeFactionKind, normalizeRanks, normalizeValues } from "@/lib/dm/faction-ranks-logic";
 import { storyForBundle } from "@/lib/db/workshop-bundle-story";
 import { privateSourceOf, privateSourceOfEntries } from "@/lib/db/private-sources";
@@ -16,6 +17,7 @@ import { bundleRefOf, type OriginKind } from "@/lib/db/content-origins";
 import { getCommonWorkshop } from "@/lib/db/workshop-common";
 import { worldForBundle } from "@/lib/db/world-forge-bundle";
 import { getWorldDoc, hasWorldDoc } from "@/lib/db/world-forge";
+import { companyOf } from "@/lib/worldforge/company";
 import type { Binding } from "@/lib/worldforge/model";
 import { normalizeStock } from "@/lib/db/shops";
 import { clampMarkup } from "@/lib/dm/shop-logic";
@@ -40,7 +42,7 @@ import { isWorkshop, normalizeTargetParty } from "@/lib/workshop/kind";
 import { portableEntryData, portableSheet, portableStatBlock, shelfForBundle, type ShelfReport } from "@/lib/db/workshop-bundle-shelf";
 import { exportMapAddonView } from "@/lib/db/map-addon-view-bundle";
 import { travellingEntryData } from "@/lib/db/species-picture-travel";
-import { portableLabels, portableRoster, stringsIn } from "@/lib/db/workshop-bundle-refs";
+import { portableExtras, portableLabels, portableRoster, stringsIn } from "@/lib/db/workshop-bundle-refs";
 import { realmsForBundle, regionForBundle } from "@/lib/db/workshop-bundle-realms";
 import { themesForBundle } from "@/lib/db/workshop-bundle-themes";
 import { priorityFromColumn } from "@/lib/dm/lore-keys-logic";
@@ -350,6 +352,7 @@ export function exportWorkshopBundle(
       : [];
   });
 
+  const toldLore = loreStanding(workshopId).told;
   const loreRows = allRows(
     `SELECT id, category, title, body, tags_json, pinned, visibility, image_path, style, realm_id, priority FROM lore_entries WHERE campaign_id = ? ORDER BY created_at, rowid`,
     workshopId,
@@ -362,7 +365,8 @@ export function exportWorkshopBundle(
 
   // What the World entries link to travels with them (src/lib/worldforge/model.ts Binding).
   const worldDoc = hasWorldDoc(workshopId) ? getWorldDoc(workshopId) : null;
-  const bound = worldDoc ? Object.values(worldDoc.entries).flatMap((entry) => entry.bindings) : [];
+  // A usual company's creatures are used as a linked stat block is.
+  const bound = worldDoc ? Object.values(worldDoc.entries).flatMap((entry): Binding[] => [...entry.bindings, ...companyOf(entry).map((row) => ({ kind: "monster" as const, ref: row.ref }))]) : [];
   const boundHomebrew = (kind: Binding["kind"]) =>
     bound.filter((binding) => binding.kind === kind && binding.ref.startsWith("homebrew:") && !binding.ref.startsWith("homebrew:@")).map((binding) => binding.ref.slice("homebrew:".length));
   const tableRows = allRows(`SELECT id, name, entries_json, no_replacement FROM roll_tables WHERE campaign_id = ?`, workshopId).sort(rowsByName);
@@ -408,7 +412,7 @@ export function exportWorkshopBundle(
       ...mapRows.map((row) => str(row.notes)),
       ...allRows(`SELECT notes FROM overworld_maps WHERE campaign_id = ?`, workshopId).map((row) => str(row.notes)),
       getHouseRulesText(workshopId),
-      ...(worldDoc ? Object.values(worldDoc.entries).map((entry) => stringsIn({ ...entry, bindings: [] }).join("\n")) : []),
+      ...(worldDoc ? Object.values(worldDoc.entries).map((entry) => stringsIn({ ...entry, bindings: [], company: [] }).join("\n")) : []),
     ],
   });
   const shelfById = new Map(listHomebrew(campaign.ownerUserId).map((entry) => [entry.id, entry]));
@@ -427,7 +431,9 @@ export function exportWorkshopBundle(
       title: str(row.title),
       body: str(row.body),
       tags: parseJson<string[]>(str(row.tags_json, "[]"), []),
-      visibility: str(row.visibility) === "dm" ? ("dm" as const) : ("party" as const),
+      // An entry only some characters were told in is no party's elsewhere:
+      // the characters stay behind (src/lib/worldforge/model.ts remapDoc).
+      visibility: str(row.visibility) === "dm" || toldLore.has(str(row.id)) ? ("dm" as const) : ("party" as const),
       pinned: Number(row.pinned) === 1,
       image: loadImage(row.image_path, budget),
       // How it is dressed (docs/vtt-parity-implementation-plan.md 5.6).
@@ -510,7 +516,7 @@ export function exportWorkshopBundle(
           width: number(map.width),
           height: number(map.height),
         },
-        extras: parseJson<Record<string, unknown>>(str(row.extras_json, "{}"), {}),
+        extras: portableExtras(parseJson<Record<string, unknown>>(str(row.extras_json, "{}"), {})),
         // The moment a test of it was saved to start from (issue 685): a
         // scenario travels with the fight it opens, without the author's
         // library characters' ids and names (portableSetup).

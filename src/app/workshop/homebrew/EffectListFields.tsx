@@ -31,6 +31,14 @@ const EFFECT_LABELS: Record<MagicItemEffect["kind"], string> = {
   ...MORE_EFFECT_LABELS,
 };
 
+// What one row's picker holds: the kinds its list may carry, less the one an
+// older host would drop as it saves (capabilities.ts itemBaseAc), and always
+// the kind the row already is.
+export function effectChoices(kinds: readonly MagicItemEffect["kind"][], own: MagicItemEffect["kind"], baseAc: boolean): MagicItemEffect["kind"][] {
+  const offered = kinds.filter((kind) => kind !== "ac_base" || baseAc);
+  return offered.includes(own) ? offered : [...offered, own];
+}
+
 export function EffectListFields({
   effects,
   onChange,
@@ -41,6 +49,7 @@ export function EffectListFields({
   kinds?: readonly MagicItemEffect["kind"][];
 }) {
   const t = useT();
+  const baseAc = hostOffers(useCapabilities(), "itemBaseAc");
   const update = (index: number, next: MagicItemEffect) =>
     onChange(effects.map((effect, at) => (at === index ? next : effect)));
   return (
@@ -51,7 +60,7 @@ export function EffectListFields({
             <Select<MagicItemEffect["kind"]>
               value={effect.kind}
               label={t("Effect kind")}
-              options={kinds.map((kind) => ({ value: kind, label: t(EFFECT_LABELS[kind]) }))}
+              options={effectChoices(kinds, effect.kind, baseAc).map((kind) => ({ value: kind, label: t(EFFECT_LABELS[kind]) }))}
               onChange={(kind) => update(index, startingEffect(kind))}
             />
           </span>
@@ -114,13 +123,13 @@ export function EffectListFields({
 }
 
 // The item form's block: the list under its heading and the rule it keeps.
-export function ItemEffectsBlock({ effects, onChange }: { effects: MagicItemEffect[]; onChange: (next: MagicItemEffect[]) => void }) {
+export function ItemEffectsBlock({ effects, onChange, kinds }: { effects: MagicItemEffect[]; onChange: (next: MagicItemEffect[]) => void; kinds?: readonly MagicItemEffect["kind"][] }) {
   const t = useT();
   return (
     <div className="space-y-1.5 text-sm">
       <SectionHead title={t("Standing effects")} glyph="cue-arcane" className="mb-1" />
       <FieldLabel>{t("The engine applies these while the item is worn, and attuned if it needs it")}</FieldLabel>
-      <EffectListFields effects={effects} onChange={onChange} />
+      <EffectListFields effects={effects} kinds={kinds} onChange={onChange} />
     </div>
   );
 }

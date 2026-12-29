@@ -29,18 +29,23 @@ export function addSheetCondition(
   campaign: Campaign,
   sheet: CharacterSheet,
   condition: string,
-  lasts: { rounds: number } | { untilTurnOf: string } | { untilTurnEndOf: string },
+  // Null: until something takes it off (an order to the undead, undead-command.ts).
+  lasts: { rounds: number } | { untilTurnOf: string } | { untilTurnEndOf: string } | null,
   source?: string,
   // The Stealth total a Hide was made with (src/lib/dm/enemy-search.ts).
   stealth?: number,
 ) {
-  if (sheet.conditions.some((entry) => entry.toLowerCase() === condition)) {
+  // Written onto the sheet as it stands: the caller's was often read before
+  // its action or reaction was spent, and gave back the invisibility or the
+  // camouflage that spend had just ended (Dodge, Shield).
+  const now = getSheetById(sheet.id) ?? sheet;
+  if (now.conditions.some((entry) => entry.toLowerCase() === condition)) {
     return;
   }
   const meta = { ...lasts, ...(source?.trim() ? { source: source.trim().slice(0, 80) } : {}), ...(stealth !== undefined ? { stealth } : {}) };
   const updated = patchSheet(sheet.id, {
-    conditions: [...sheet.conditions, condition],
-    conditionMeta: { ...sheet.conditionMeta, [condition]: meta },
+    conditions: [...now.conditions, condition],
+    conditionMeta: { ...now.conditionMeta, [condition]: meta },
   });
   if (updated) {
     publishPersisted(campaign.id, "sheet_updated", { sheet: updated });

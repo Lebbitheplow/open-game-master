@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { yieldToMicrophone } from "@/lib/media-level";
 import { MonoResampler } from "@/lib/session-upload/resample-logic";
 import type { UploadView } from "@/lib/session-upload/service";
 import { createUpload, sendPiece, uploadAction } from "@/app/campaigns/[campaignId]/session-upload-client";
@@ -81,6 +82,7 @@ export class SessionRecorder {
   async start(): Promise<void> {
     this.update({ status: "starting", error: "" });
     try {
+      yieldToMicrophone();
       this.stream = await navigator.mediaDevices.getUserMedia({
         // The whole table, not one voice at a headset: echo cancelling
         // would carve the room's voices out as echoes.

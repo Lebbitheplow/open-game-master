@@ -169,7 +169,7 @@ await test("With the player's own dice, a Vicious Weapon's natural 20 still adds
 
 await test("A Flame Tongue's 2d6 on an opportunity attack is fire damage: a creature immune to fire takes only the sword's slashing.", async () => {
   const [enemy] = await stage(fighter);
-  world.patch(fighter.id, { equipment: [{ name: "Flame Tongue", qty: 1, attuned: true }] });
+  world.patch(fighter.id, { equipment: [{ name: "Flame Tongue", qty: 1, attuned: true, ablaze: true }] });
   kit.setEnemy(enemy.id, { stats: { immune: "fire" } });
   world.clearDice();
   world.dice(15, 4, 3, 3);
@@ -328,8 +328,11 @@ await test("Open Hand Technique rides only a Flurry of Blows strike, and only fo
   assert.equal(plain.ok, false, "an Attack action swing took Open Hand Technique");
   assert.equal(has(kit.enemy(enemy.id).conditions, "prone"), false);
   const [other] = await stage(fighter);
-  const refused = await kit.swing(fighter.id, other.id, [15, 3], { openHand: "prone" });
-  assert.equal(refused.ok, false);
+  // One who was never taught it swings without it, and is told so.
+  const without = await kit.swing(fighter.id, other.id, [15, 3], { openHand: "prone" });
+  assert.equal(without.ok, true, without.error);
+  assert.match(without.result.leftOut, /does not have Open Hand Technique: the attack was made without it/);
+  assert.equal(has(kit.enemy(other.id).conditions, "prone"), false);
 });
 
 await test("A declared Stroke of Luck with the use already spent is refused before the roll.", async () => {

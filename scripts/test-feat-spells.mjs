@@ -304,7 +304,7 @@ test("a sheet stored with the misreadings is mended, and one without them is lef
 // long rest, "at will" taught nothing, and a feat that raised no score cast
 // with whatever ability the player happened to name.
 const { populateResources, resourceDef } = await import("../src/lib/srd/class-resources.ts");
-const { freeCastCounter } = await import("../src/lib/dm/caster-features.ts");
+const { freeCastCounter } = await import("../src/lib/dm/slotless-casts-logic.ts");
 test("a free cast that comes back on a short rest, a spell cast at will, and a named casting ability", () => {
   const short = featSpellSpec("You can cast misty step once per short rest without a spell slot. Intelligence is your spellcasting ability for this spell.");
   assert.deepEqual(short.fixedSpells, ["misty step"]);

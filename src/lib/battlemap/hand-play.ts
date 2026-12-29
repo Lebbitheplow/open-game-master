@@ -129,15 +129,18 @@ export function aimUnseen(card: HandCard, aim: Pick<HandAim, "kind" | "sight"> |
 
 // The chips a raised card offers among those given: a sight-bound card leaves
 // out the creatures its holder cannot see (aimUnseen).
-export function seenChips<T extends Pick<HandAim, "kind" | "sight" | "conditions">>(card: HandCard, chips: T[]): T[] {
-  return card.sight || card.aimHolds ? chips.filter((chip) => !aimUnseen(card, chip) && !aimLacks(card, chip)) : chips;
+export function seenChips<T extends Pick<HandAim, "id" | "kind" | "sight" | "conditions">>(card: HandCard, chips: T[]): T[] {
+  return card.sight || card.aimHolds || card.aimAmong ? chips.filter((chip) => !aimUnseen(card, chip) && !aimLacks(card, chip)) : chips;
 }
 
 // Why a card that reaches only a creature holding a condition (HandCard.
 // aimHolds: Alter Memories' charmed creature) cannot be aimed at this one,
 // or null. The engine judges whose charm it is; the aim bar offers only the
 // creatures the board shows holding the condition at all.
-export function aimLacks(card: HandCard, aim: Pick<HandAim, "kind" | "conditions"> | null): string | null {
+export function aimLacks(card: HandCard, aim: Pick<HandAim, "id" | "kind" | "conditions"> | null): string | null {
+  if (card.aimAmong && aim?.kind === "enemy" && !card.aimAmong.includes(aim.id)) {
+    return `${card.name} does not reach that creature now.`;
+  }
   if (!card.aimHolds || aim?.kind !== "enemy") return null;
   return (aim.conditions ?? []).some((entry) => isConditionNamed(entry, card.aimHolds!)) ? null : `${card.name} reaches only a creature that is ${card.aimHolds}.`;
 }
@@ -408,7 +411,8 @@ export function composeSentence(
     // A pool is spent by amount; the blank is where the player says how much.
     const picked = chosenLabel(card, choices, true);
     const named = `${card.engineName ?? card.name}${picked ? ` (${picked})` : ""}`;
-    return card.compose ? `I use ${named}${where} for  ${card.unit ?? "hit points"}.` : `I use ${named}${where}${how}.`;
+    const options = (choices.options ?? []).map((id) => OPTION_CLAUSE[id]).join("");
+    return card.compose ? `I use ${named}${where} for  ${card.unit ?? "hit points"}.` : `I use ${named}${where}${how}.${options}`;
   }
   if (intent.card === "rider") {
     return `I use ${intent.rider} on my next hit.`;
@@ -432,6 +436,9 @@ export function composeSentence(
       case "hand":
         return `I hand my ${item} to ${who || "my ally"}.`;
       case "use":
+        if (card.id.startsWith("gear:kindle:")) {
+          return `I speak the command word of my ${item}.`;
+        }
         if (card.id === "gear:consume") {
           return aim && aim.kind !== "self" ? `I use my ${item} on ${who}.` : `I use my ${item}.`;
         }
@@ -479,6 +486,8 @@ export function composeSentence(
       return `I try to stabilize ${who || "my dying ally"}.`;
     case "wake":
       return `I shake ${who || "my ally"} awake.`;
+    case "study":
+      return "I study the enemy to tell who leads them.";
     case "dismount":
       return "I dismount.";
     case "mount": {
@@ -566,7 +575,7 @@ export function composeDisplaySentence(
     const how = card.cost === "bonus" ? ` ${t("as a bonus action")}` : "";
     const picked = chosenLabel(card, choices);
     const named = `${displayCard}${picked ? ` (${picked})` : ""}`;
-    return card.compose ? t("I use {named}{where} for  {unit}.", { named, where, unit: t(card.unit ?? "hit points") }) : t("I use {named}{where}{how}.", { named, where, how });
+    return card.compose ? t("I use {named}{where} for  {unit}.", { named, where, unit: t(card.unit ?? "hit points") }) : t("I use {named}{where}{how}.", { named, where, how }) + (choices.options ?? []).map((id) => ` ${t(OPTION_CLAUSE[id].trim())}`).join("");
   }
   if (intent.card === "rider") return t("I use {rider} on my next hit.", { rider: displayCard });
   if (intent.card === "monster") return "";
@@ -585,6 +594,9 @@ export function composeDisplaySentence(
       case "hand":
         return t("I hand my {item} to {who}.", { item, who: who || t("my ally") });
       case "use":
+        if (card.id.startsWith("gear:kindle:")) {
+          return t("I speak the command word of my {item}.", { item });
+        }
         if (card.id === "gear:consume") {
           return aim && aim.kind !== "self" ? t("I use my {item} on {who}.", { who, item }) : t("I use my {item}.", { item });
         }
@@ -634,6 +646,8 @@ export function composeDisplaySentence(
       return t("I try to stabilize {who}.", { who: who || t("my dying ally") });
     case "wake":
       return t("I shake {who} awake.", { who: who || t("my ally") });
+    case "study":
+      return t("I study the enemy to tell who leads them.");
     case "dismount":
       return t("I dismount.");
     case "mount": {
@@ -675,7 +689,7 @@ export function intentBody(
   const smiting = riders.find((rider) => rider.intent.card === "rider" && rider.intent.rider === "Divine Smite")?.intent;
   const smite = smiting?.card === "rider" ? smiting.slotLevel : undefined;
   const attack =
-    (card.intent.card === "attack" || card.ridden) && (chosen.length || (card.intent.card === "attack" && card.intent.attack) || smite)
+    (card.intent.card === "attack" || card.ridden || card.options) && (chosen.length || (card.intent.card === "attack" && card.intent.attack) || smite)
       ? { attack: { ...(card.intent.card === "attack" ? card.intent.attack : {}), ...args, ...(smite ? { smite } : {}) } }
       : {};
   const trigger = card.asks === "trigger" && choices.trigger?.trim() ? { trigger: choices.trigger.trim() } : {};

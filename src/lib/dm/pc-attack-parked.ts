@@ -5,6 +5,7 @@
 // parked rolls in between. Nothing here decides a rule: a rule lives in the
 // stages, so it reaches both dice paths or neither.
 
+import { TURNS_OVER } from "@/lib/dm/turn-call-logic";
 import { swingFacts } from "@/lib/dm/mt-mr-offers";
 import { getCampaignById } from "@/lib/db/campaigns";
 import { createPendingRoll, dicePreferencesOf, getDmTurn, publicPendingRoll, type PendingAttack, type PendingRoll } from "@/lib/db/dm-turns";
@@ -90,7 +91,7 @@ export function throwForChoice(plan: AttackPlan, strike: Strike, toolCallId: str
   const critRange = record.critRange ?? 20;
   const thrown = shiftedThrow(plan, strike, ac, critRange);
   const options = gm ? gmSituationalOptions(fresh, { kind: "attack", outcome: thrown, ac, spent: [] }) : [
-    ...afterAttackOptions(fresh, { outcome: thrown, ac, critRange, spent: record.luck ? ["lucky"] : [], reactionFree: reactionFreeFor(campaign.id, fresh.id), melee: record.melee === true && record.ranged !== true, weapon: record.weaponAttack === true, wrathDice: rollsWrathDice(record.damageExpression, record.damageType, record.riders), swing: swingFacts(campaign.id, fresh, record) }),
+    ...afterAttackOptions(fresh, { outcome: thrown, ac, critRange, spent: record.luck ? ["lucky"] : [], reactionFree: reactionFreeFor(campaign.id, fresh.id), melee: record.melee === true && record.ranged !== true, weapon: record.weaponAttack === true, spell: record.kind === "spell", wrathDice: rollsWrathDice(record.damageExpression, record.damageType, record.riders), swing: swingFacts(campaign.id, fresh, record) }),
     // A wizard or a War cleric beside them may answer the miss, a
     // graviturgist a weapon's hit (after-roll.ts).
     ...allyChoicesFor(campaign.id, fresh, { kind: "attack", outcome: thrown, ac, critRange, weapon: record.weaponAttack === true }),
@@ -279,7 +280,7 @@ function blowSentences(scene: SwingScene, ask: DamageAsk, out: Record<string, un
       : `The server already applied this ${dealt} damage${byType} to ${scene.enemy.displayName} (now ${now}).`,
   ];
   if (out.encounterOver) {
-    parts.push(`The encounter ended: ${String(out.outcome)}. XP was awarded automatically.`);
+    parts.push(`The encounter ended: ${String(out.outcome)}. XP was awarded automatically. ${TURNS_OVER}`);
   }
   parts.push(...notes.map((note) => `${note}.`), ...outcomeLines(out), ...sideLines(out));
   parts.push(`Do NOT call apply_damage for this ${ask.half ? "miss" : "hit"}; narrate from this state, in words: no hit points and no damage figure.`);

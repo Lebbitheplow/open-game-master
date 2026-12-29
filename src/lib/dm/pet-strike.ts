@@ -10,12 +10,13 @@
 // advantage. Any attack that hits the creature is a critical hit if the
 // attacker is within 5 feet"; prone, restrained, the Dodge), and each
 // attack's own rider ("must succeed on a DC 10 Constitution saving throw or
-// be paralyzed for 1 minute"). The pet stands in its owner's square (ruling
-// D2, pet-place.ts): the reach, the light and the cover are its owner's. Its
-// AC, its conditions, its save (pet-save-roll.ts), its damage door
+// be paralyzed for 1 minute"). The reach, the light and the cover are
+// read to the square the pet stands on (pet-place.ts), and its AC, its conditions, its save (pet-save-roll.ts), its damage door
 // (pet-tools.ts hurtPet) and the condition a failed save lays
 // (pet-condition-lay.ts) are its own.
 
+import type { EnemyUse } from "@/lib/dm/enemy-casting";
+import { creatureDrinks, creatureSpellHitPet } from "@/lib/dm/creature-spell-hit";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getEnemy, type EncounterEnemy } from "@/lib/db/encounters";
@@ -37,7 +38,8 @@ import { enemyOpportunityRiders } from "@/lib/dm/opportunity-strike";
 import { petCreatureType } from "@/lib/dm/pet-build";
 import { layPetCondition } from "@/lib/dm/pet-condition-lay";
 import { petDamageShare } from "@/lib/dm/pet-save-logic";
-import { rollPetSave } from "@/lib/dm/pet-save-roll";
+import { petSenses, rollPetSave } from "@/lib/dm/pet-save-roll";
+import { petPlaceOf } from "@/lib/dm/pet-place";
 import { findPet, hurtPet, noPet } from "@/lib/dm/pet-tools";
 import { incomingConditionMeta } from "@/lib/dm/set-condition";
 import { spendEnemyRiders } from "@/lib/dm/spell-retort";
@@ -67,6 +69,10 @@ export function strikePet(input: {
   distance: number | null;
   cover: number;
   requested: AdvantageState;
+  // What the creature's own traits give (enemy-swing-odds.ts creatureTraitOdds).
+  own?: { sources: AdvantageState[]; notes: string[]; crit: boolean };
+  // The spell this attack is cast as, for what its hit leaves (creature-spell-hit.ts).
+  use?: EnemyUse;
 }): ToolResult {
   const { campaign, turn, enemy, owner } = input;
   const first = findPet(getSheetById(owner.id) ?? owner, input.petName);
@@ -74,15 +80,15 @@ export function strikePet(input: {
     return noPet(owner, input.petName);
   }
   const name = first.name;
-  // The pet stands where its owner does: the same light and the same line.
+  const place = petPlaceOf(owner, first);
   const sight = attackSight({
     campaignId: campaign.id,
     encounterId: input.encounterId,
     attacker: { refId: enemy.id, senses: enemySenses(enemy) },
-    target: { refId: owner.id, senses: { darkvision: 0, blindsight: 0, tremorsense: 0, truesight: 0, devilsSight: 0 } },
+    target: { refId: place, senses: petSenses(campaign, first) },
   });
   const light = lightOnAttack(sight, { attacker: enemy.displayName, target: name });
-  const attackerSenses = sensesReaching(input.encounterId, { refId: enemy.id, senses: enemySenses(enemy) }, { refId: owner.id });
+  const attackerSenses = sensesReaching(input.encounterId, { refId: enemy.id, senses: enemySenses(enemy) }, { refId: place });
   const rows: Array<Record<string, unknown>> = [];
   for (const swing of input.swings) {
     const pet = currentPet(owner.id, name);
@@ -106,6 +112,7 @@ export function strikePet(input: {
       attackerType: enemy.stats.type,
       targetSeesAttacker: sight?.targetSees !== false,
     });
+    context.notes.push(...(input.own?.notes ?? []));
     if (swing.underwater) {
       context.notes.push(swing.underwater);
     }
@@ -118,6 +125,7 @@ export function strikePet(input: {
       ...context.sources,
       ...light.sources,
       ...own.sources,
+      ...(input.own?.sources ?? []),
       ...(effect.advantage ? ["advantage" as const] : []),
       ...(effect.disadvantage || swing.underwater ? ["disadvantage" as const] : []),
     ]);
@@ -135,7 +143,7 @@ export function strikePet(input: {
       rows.push({ attack: attack.name, rolled: toHit.total, vsAc: ac, hit: false, ...(context.notes.length ? { situation: context.notes.join("; ") } : {}) });
       continue;
     }
-    const crit = toHit.crit === "nat20" || context.autoCrit;
+    const crit = toHit.crit === "nat20" || context.autoCrit || input.own?.crit === true;
     const variants = campaign.gameSettings.variantRules;
     const damage = rollExpression(
       crit ? critDamageExpression(attack.damage, 0, { powerfulCritical: variants.powerfulCritical, multiplyNumeric: variants.criticalDamageMods }) : attack.damage,
@@ -149,12 +157,15 @@ export function strikePet(input: {
       landing: null,
     });
     const blow = blowByType(attack, damage, crit);
-    const magical = hasTrait(enemy.stats, "magicWeapons") || Boolean(attack.magical);
-    const { ok: _ok, pet: _name, ...landed } = hurtPet(campaign, getSheetById(owner.id) ?? owner, pet, { parts: blow.parts ?? [{ amount: blow.amount, type: blow.type }], magical });
+    const magical = hasTrait(enemy.stats, "magicWeapons") || Boolean(attack.magical) || Boolean(attack.spellAttack);
+    const { ok: _ok, pet: _name, ...landed } = hurtPet(campaign, getSheetById(owner.id) ?? owner, pet, { parts: blow.parts ?? [{ amount: blow.amount, type: blow.type }], magical, crit });
     void _ok;
     void _name;
     const rider = attack.onHit ? landRider(campaign, turn, owner, enemy, attack, attack.onHit, name) : null;
-    rows.push({ attack: attack.name, rolled: toHit.total, vsAc: ac, hit: true, ...(crit ? { crit: true } : {}), ...(context.notes.length ? { situation: context.notes.join("; ") } : {}), ...landed, ...(rider ?? {}) });
+    const struck = input.use ? currentPet(owner.id, name) : null;
+    const spelled = input.use && struck && struck.hp > 0 ? creatureSpellHitPet(campaign, input.use, owner, struck) : {};
+    const drunk = input.use ? creatureDrinks(campaign, input.use, Number(landed.damage) || 0) : null;
+    rows.push({ attack: attack.name, rolled: toHit.total, vsAc: ac, hit: true, ...(crit ? { crit: true } : {}), ...(context.notes.length ? { situation: context.notes.join("; ") } : {}), ...landed, ...(rider ?? {}), ...spelled, ...(drunk ? { spellEffect: drunk } : {}) });
   }
   const after = currentPet(owner.id, name);
   return {

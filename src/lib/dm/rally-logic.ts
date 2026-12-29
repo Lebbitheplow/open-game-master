@@ -9,7 +9,8 @@
 //
 // Pure: no database and no dice, so scripts/test-rally-logic.mjs loads it
 // directly.
-import { leaderOf, MORALE_DC } from "@/lib/dm/morale-logic";
+import type { LeadFalls } from "@/lib/dm/lead-ways-logic";
+import { leaderNow, MORALE_DC } from "@/lib/dm/morale-logic";
 import type { ToolError } from "@/lib/dm/tool-errors";
 
 // The save a rallied creature makes: the Wisdom save that broke it, against
@@ -38,13 +39,17 @@ export type RallyCreature = {
   broken: boolean;
   rallied: boolean;
   hears: boolean;
+  // Its prepared fight names it the leader (EncounterEnemy.leads).
+  leads?: boolean;
 };
 
 // The creature that may rally the side: its leader, while it stands and its
 // own nerve holds ("a leader or officer who held"). Null for a side with no
-// leader, and for one whose leader is down or has broken.
-export function rallyLeader(side: ReadonlyArray<Pick<RallyCreature, "id" | "cr" | "standing" | "broken">>): string | null {
-  const leaderId = leaderOf(side);
+// leader, and for one whose leader is down or has broken. `falls`: where the
+// side's author said the next one takes over (lead-ways-logic.ts), the one
+// who did may rally too.
+export function rallyLeader(side: ReadonlyArray<Pick<RallyCreature, "id" | "cr" | "standing" | "broken" | "leads">>, falls?: LeadFalls): string | null {
+  const leaderId = leaderNow(side, falls);
   return side.find((creature) => creature.id === leaderId && creature.standing && !creature.broken)?.id ?? null;
 }
 
@@ -71,9 +76,11 @@ export type RallyPlan =
 // `held`: the caller is the AI, which is held to the leader. A person
 // running the table keeps a free hand over who calls (an officer, a
 // sergeant), as with the other rules the engine holds only the model to.
-export function rallyPlan(side: readonly RallyCreature[], rallierId: string, held: boolean): RallyPlan {
+// `falls`: what the side's author said happens when its leader falls; with
+// "next" the leader is whoever took over.
+export function rallyPlan(side: readonly RallyCreature[], rallierId: string, held: boolean, falls?: LeadFalls): RallyPlan {
   const rallier = side.find((creature) => creature.id === rallierId);
-  const leader = rallyLeader(side);
+  const leader = rallyLeader(side, falls);
   const barred = (why: RallyBar): RallyPlan => ({ ok: false, why, leader });
   if (!rallier || !rallier.standing) {
     return barred("not_leader");
@@ -81,7 +88,7 @@ export function rallyPlan(side: readonly RallyCreature[], rallierId: string, hel
   if (held && rallier.broken) {
     return barred("broken");
   }
-  if (held && leaderOf(side) !== rallier.id) {
+  if (held && leaderNow(side, falls) !== rallier.id) {
     return barred("not_leader");
   }
   const broken = side.filter((creature) => creature.standing && creature.broken && creature.id !== rallier.id);
@@ -143,10 +150,13 @@ export function rallyReport(leaderName: string, help: number, rolled: readonly R
 
 // The line the table reads when the engine plays the rally for a leader
 // whose turn nobody played: who called, and how it went, with no numbers.
-export function rallyLine(leaderName: string, rolled: readonly RallyRoll[]): string {
+// `leaderName`: null for a leader the party has not found (issue 1501, step
+// 5, leader-logic.ts), whose call the table hears without being told whose
+// it was.
+export function rallyLine(leaderName: string | null, rolled: readonly RallyRoll[]): string {
   const back = rolled.filter((entry) => entry.back).map((entry) => entry.name);
   const stayed = rolled.filter((entry) => !entry.back).map((entry) => entry.name);
-  const parts = [`${leaderName} rallies its side.`];
+  const parts = [leaderName ? `${leaderName} rallies its side.` : "A voice among the enemy calls its side back."];
   if (back.length) {
     parts.push(`${listed(back)} ${back.length === 1 ? "turns" : "turn"} back to fight.`);
   }

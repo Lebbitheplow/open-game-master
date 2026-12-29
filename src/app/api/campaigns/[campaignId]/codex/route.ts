@@ -1,4 +1,4 @@
-import { isErrorResponse, requireMember, seesStorytellerSecrets, steersStory } from "@/lib/campaign-api";
+import { isErrorResponse, requireMember, seesStorytellerSecrets, seesGmSide } from "@/lib/campaign-api";
 import { readCodex } from "@/lib/codex/codex";
 
 export const runtime = "nodejs";
@@ -14,7 +14,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ camp
   if (isErrorResponse(context)) {
     return context;
   }
-  const steers = steersStory(context);
+  const steers = seesGmSide(context);
   return Response.json({
     ...readCodex(context.campaign, { userId: context.user.id, steersStory: steers, storyteller: seesStorytellerSecrets(context) }),
     curates: steers,

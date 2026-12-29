@@ -3,14 +3,15 @@
 // type and met by the creature's resistances before applyEnemyDamage lands
 // it. Split from enemy-damage.ts, which re-exports it.
 
+import { TURNS_OVER } from "@/lib/dm/turn-call-logic";
 import { resolveTargetFoe } from "@/lib/dm/sheet-foe";
+import { foeHealth } from "@/lib/dm/knockout";
 import { textKey } from "@/lib/language/text-logic";
 import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter, getEnemy, patchEnemyHp, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { listSheets } from "@/lib/db/sheets";
 import { getDmTurn, type DmTurn, type PendingRoll } from "@/lib/db/dm-turns";
 import { landRoll, type StoredRoll } from "@/lib/db/rolls";
-import { healthState } from "@/lib/bestiary/health";
 import { withActor } from "@/lib/dm/acting-party";
 import { fallLines } from "@/lib/dm/foe-falls";
 import { resistsAllDamage } from "@/lib/dm/condition-logic";
@@ -174,7 +175,7 @@ export function landTypedParts(input: {
           ok: true,
           name: enemy.displayName,
           hp: `${enemy.currentHp}/${enemy.maxHp}`,
-          health: healthState(enemy.currentHp, enemy.maxHp),
+          health: foeHealth(enemy),
           damageApplied: 0,
         };
   if ("error" in applied) {
@@ -186,7 +187,7 @@ export function landTypedParts(input: {
     applied = {
       ...applied,
       hp: `${healed.currentHp}/${healed.maxHp}`,
-      health: healthState(healed.currentHp, healed.maxHp),
+      health: foeHealth(healed),
       absorbed: healed.currentHp - after.currentHp,
     };
   }
@@ -310,6 +311,7 @@ export function endingOf(applied: Record<string, unknown>): Record<string, unkno
   return applied.encounterOver
     ? {
         encounterOver: true,
+        ...(applied.turnsOver ? { turnsOver: applied.turnsOver } : {}),
         outcome: applied.outcome,
         ...(applied.xpAwarded ? { xpAwarded: applied.xpAwarded } : {}),
         ...(applied.stillStanding ? { stillStanding: applied.stillStanding } : {}),
@@ -366,7 +368,7 @@ export function applyPendingDamageRoll(pending: PendingRoll, roll: StoredRoll): 
   ];
   parts.push(...fallLines(applied));
   if (applied.encounterOver) {
-    parts.push(`The encounter ended: ${String(applied.outcome)}. XP was awarded automatically.`);
+    parts.push(`The encounter ended: ${String(applied.outcome)}. XP was awarded automatically. ${TURNS_OVER}`);
   }
   parts.push(...sideLines(applied));
   parts.push("Do NOT call apply_damage for this hit; narrate from this state, in words: no hit points and no damage figure.");

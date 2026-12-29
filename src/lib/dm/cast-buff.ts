@@ -8,6 +8,12 @@
 // Split out of cast-tools.ts, which re-exports it. Imports mutations (for
 // the slot spend) and must never be imported by it.
 
+import { handlePcAttack } from "@/lib/dm/pc-attack";
+import { spellNamesAt } from "@/lib/dm/cast-asked";
+import { linesThisTurn } from "@/lib/dm/player-word";
+import { castDeclared } from "@/lib/dm/slotless-cast-logic";
+import { castAgainProblem } from "@/lib/dm/cast-again-logic";
+import { clearSpellConditionsByName } from "@/lib/dm/concentration";
 import { heldActionNamed } from "@/lib/srd/workshop-actions";
 import { recordCast } from "@/lib/dm/last-save";
 import { shareSpell } from "@/lib/dm/pet-command";
@@ -37,7 +43,7 @@ import { lifetimeAtSlot } from "@/lib/dm/spell-effects";
 import { withTempHpClaim, type ConditionMeta, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { healDeathHook } from "@/lib/dm/death";
 import { neutralizeOnePoison, neutralizesPoison } from "@/lib/dm/poison-neutralize";
-import { castToNoEffect, spellReachProblem, spellWardOn } from "@/lib/dm/cast-reach";
+import { castToNoEffect, spellReachProblemAll, spellWardOn } from "@/lib/dm/cast-reach";
 import { castShares } from "@/lib/srd/spell-mechanics";
 import { castRedirect } from "@/lib/dm/cast-redirect";
 import { passageRuleFor } from "@/lib/realms/passage-logic";
@@ -50,11 +56,13 @@ import { castSummon } from "@/lib/dm/summon-cast";
 import { commandsUndead, commandUndead } from "@/lib/dm/undead-command";
 import { castFindFamiliar, isFindFamiliar } from "@/lib/dm/familiar-cast";
 import { castShapeAtEnemy, enemyShapeSpellFor } from "@/lib/dm/enemy-polymorph";
+import { unnamedRecipients } from "@/lib/dm/buff-party";
+import { makeRoom } from "@/lib/dm/mount-space";
 import { allyRowRefusal, allyRowsOf, layBuffOnRows } from "@/lib/dm/cast-buff-allies";
 import { unwillingResist } from "@/lib/dm/hostile-buffs";
 import { badArguments, holdingHint, invalidArguments, noneNamed, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { heldByCompanion } from "@/lib/dm/companion-question";
-import { zoneArgsSchema } from "@/lib/dm/zone-args";
+import { zoneArgsSchema, zonePlacement } from "@/lib/dm/zone-args";
 import { textKey } from "@/lib/language/text-logic";
 import { isNamed, nameChoice } from "@/lib/srd/feature-names";
 import { castsSpells } from "@/lib/srd";
@@ -71,6 +79,8 @@ const VARIANT_TEMP_HP: Record<string, string> = {
 };
 
 // Spells that mark one creature: the extra die rides only against it.
+// More than any table seats.
+const ANY_NUMBER = 99;
 const MARKS = new Set(["hunter's mark", "hexing"]);
 
 const castBuffSchema = z.object({
@@ -91,9 +101,14 @@ const castBuffSchema = z.object({
   // A summoning ritual (Find Familiar, Unseen Servant, Phantom Steed) cast as
   // one: no slot, ten minutes longer.
   ritual: z.boolean().optional(),
+  // What its caster calls the creature it makes ("Ledger" for an imp).
+  name: z.string().trim().max(60).optional(),
   // What a Find Steed or Find Familiar creature is instead of its own kind
   // (SRD 5.1: celestial, fey or fiend, the caster's choice).
   kind: z.enum(["celestial", "fey", "fiend"]).optional(),
+  // Cast it though it still runs on the target from this caster
+  // (cast-again-logic.ts).
+  renew: z.boolean().optional(),
   reason: z.string().optional(),
   // Where a buff that leaves something on the board appears (Spiritual
   // Weapon's weapon, issue 659): the Hand's board pick carried these, and
@@ -112,6 +127,15 @@ function withKind(kind: string | undefined, variant: string | undefined): string
 // guard, which lays the area (src/lib/dm/zone-cast.ts).
 function placementArgs(args: { atX?: number; atY?: number; towardX?: number; towardY?: number }) {
   return Object.fromEntries((["atX", "atY", "towardX", "towardY"] as const).flatMap((key) => (args[key] === undefined ? [] : [[key, args[key]]])));
+}
+
+// The creatures a summoning names, whose side the called ones come to: the
+// caster in the list only says who casts.
+function summonBeside(campaign: Campaign, args: z.infer<typeof castBuffSchema>, casterId: string, sheets: CharacterSheet[], sheetsById: Map<string, CharacterSheet>): string[] {
+  const encounter = args.targetEnemyId ? getActiveEncounter(campaign.id) : null;
+  const foe = encounter ? resolveTargetFoe(campaign.id, encounter, args.targetEnemyId!) : null;
+  const friends = (args.targetCharacterIds ?? []).map((ref) => resolveSheetRef(ref, sheets, sheetsById)?.id);
+  return [foe?.id, ...friends].filter((id): id is string => Boolean(id) && id !== casterId);
 }
 
 export function handleCastBuff(
@@ -215,13 +239,13 @@ export function handleCastBuff(
   if (summoning) {
     return castSummon(
       campaign,
-      { caster: sheet, spell: summoning, castAs, level: args.level, variant: withKind(args.kind, args.variant), count: args.count, mix: args.mix, ritual: args.ritual, reason: args.reason },
+      { caster: sheet, spell: summoning, castAs, level: args.level, variant: withKind(args.kind, args.variant), count: args.count, mix: args.mix, ritual: args.ritual, name: args.name, reason: args.reason, at: zonePlacement(args).at, besideRefs: summonBeside(campaign, args, sheet.id, sheets, sheetsById) },
       (cast) => applyDmMutation(campaign, turn.id, "use_spell_slot", JSON.stringify(cast), sheets, sheetsById).result,
     );
   }
   // Find Familiar binds a pet once the casting is paid (familiar-cast.ts).
   if (isFindFamiliar(engine)) {
-    return castFindFamiliar(campaign, { caster: sheet, castAs, variant: withKind(args.kind, args.variant), level: args.level, ritual: args.ritual, reason: args.reason, sheets, sheetsById }, (cast) =>
+    return castFindFamiliar(campaign, { caster: sheet, castAs, variant: withKind(args.kind, args.variant), level: args.level, name: args.name, ritual: args.ritual, reason: args.reason, sheets, sheetsById }, (cast) =>
       applyDmMutation(campaign, turn.id, "use_spell_slot", JSON.stringify(cast), sheets, sheetsById).result,
     );
   }
@@ -300,7 +324,16 @@ export function handleCastBuff(
   // the caster's side (cast-buff-allies.ts); any other buff given an enemy
   // would land on the caster instead, so it is refused unspent.
   const marking = MARKS.has(resolvedMech.mech.buff?.condition ?? "");
-  const allies = allyRowsOf(campaign.id, sheet.id, marking ? [] : [...(args.targetCharacterIds ?? []), ...(args.targetEnemyId ? [args.targetEnemyId] : [])]);
+  // A spell that makes something which strikes as it is cast (Spiritual
+  // Weapon, Arcane Sword: `withActivation`) names the creature it strikes
+  // here, and the strike is made with the casting below. Arc run F189: the
+  // enemy was refused, the weapon was laid with no attack, and the table was
+  // told the strike would cost an action later.
+  const strikeWith = marking ? null : (conditionEffectsFor(resolvedMech.mech.buff?.condition ?? "")?.grantedAttack ?? null);
+  const strikes = strikeWith?.withActivation ? strikeWith : null;
+  const fightNow = strikes && args.targetEnemyId ? getActiveEncounter(campaign.id) : null;
+  const struck = fightNow && args.targetEnemyId ? resolveTargetFoe(campaign.id, fightNow, args.targetEnemyId) : null;
+  const allies = allyRowsOf(campaign.id, sheet.id, marking ? [] : [...(args.targetCharacterIds ?? []), ...(args.targetEnemyId && !struck ? [args.targetEnemyId] : [])]);
   const sheetRefs = (marking ? (args.targetCharacterIds ?? []) : allies.rest).filter((ref) => ref !== args.targetEnemyId);
   if (args.targetEnemyId && !marking && allies.rest.includes(args.targetEnemyId)) {
     return {
@@ -370,6 +403,21 @@ export function handleCastBuff(
   // Resolve the recipients: self-only spells ignore stray targets.
   const targetSheets: CharacterSheet[] = [];
   const targetRows = buff.target === "self" ? [] : allies.rows;
+  // The range as this caster casts it (Distant Spell, mt-srd-metamagic.ts).
+  const printed = factsAsCast(sheet, spellFactsFor(args.spell, authors));
+  const facts = printed && buff.withinFeet && printed.range.kind === "self" ? { ...printed, range: { ...printed.range, areaFeet: buff.withinFeet } } : printed;
+  const granted = grantedCastOf(sheet, args.spell, spellFactsFor(args.spell, authors));
+  // Nobody named, for a spell worded for several: the party (buff-party.ts).
+  const namedIds = sheetRefs.flatMap((ref) => resolveSheetRef(ref, sheets, sheetsById)?.id ?? []);
+  const unnamed =
+    targetRows.length || granted?.selfOnly || condition === "polymorphed" || namedIds.length < sheetRefs.length
+      ? []
+      : unnamedRecipients(campaign, sheet, resolvedMech.name, namedIds, buff, (one) =>
+          !encounterNow || !spellReachProblemAll({ encounterId: encounterNow.id, casterId: sheet.id, casterName: sheet.name, facts, targets: [{ id: one.id, name: one.name }] }),
+        );
+  if (unnamed.length) {
+    sheetRefs.splice(0, sheetRefs.length, ...unnamed);
+  }
   if (buff.target === "self" || (!sheetRefs.length && !targetRows.length)) {
     targetSheets.push(sheet);
   } else {
@@ -390,9 +438,11 @@ export function handleCastBuff(
       targetSheets.push(sheet);
     }
   }
+  if (buff.withCaster && !targetSheets.some((target) => target.id === sheet.id)) {
+    targetSheets.push(sheet);
+  }
   // SRD 5.1, Armor of Shadows: "You can cast mage armor on yourself at
   // will": an invocation's self-only spell lands on the warlock alone.
-  const granted = grantedCastOf(sheet, args.spell, spellFactsFor(args.spell, authors));
   const selfOnly = granted?.selfOnly;
   if (selfOnly && (targetRows.length || targetSheets.some((target) => target.id !== sheet.id))) {
     return {
@@ -414,13 +464,18 @@ export function handleCastBuff(
         casterLevel: sheet.level,
       })
     : null;
-  // The range, and the creatures, as this caster casts it: Distant Spell,
-  // and Twinned Spell's second creature for a spell that takes one
-  // (mt-srd-metamagic.ts).
-  const facts = factsAsCast(sheet, spellFactsFor(args.spell, authors));
-  const own = buff.target === "self" ? 1 : (shares ?? (buff.target === "ally" ? 1 : 6));
+  // Twinned Spell's second creature for a spell that takes one
+  // (mt-srd-metamagic.ts). "Any number of creatures" (Beacon of Hope) and "each
+  // creature you choose" (Pass without Trace, Holy Aura) have no count.
+  const own = buff.target === "self" ? 1 : (shares ?? (buff.target === "ally" ? 1 : ANY_NUMBER));
   const most = own + (buff.target === "self" ? 0 : twinExtra(sheet, { facts, shares: own, slotLevel: plannedSlot ?? null }));
   if (targetSheets.length + targetRows.length > most) {
+    if (unnamed.length) {
+      return {
+        error: `${resolvedMech.name} from a level ${plannedSlot ?? resolvedMech.spellLevel} slot reaches ${most} creature${most === 1 ? "" : "s"}, nobody was named, and ${unnamed.length} are in reach: ${targetSheets.map((target) => target.name).join(", ")}. Name the ${most} in targetCharacterIds; ask the player which, unless they said. Nothing was spent.`,
+        retry: true,
+      };
+    }
     return {
       error: `${resolvedMech.name} from a level ${plannedSlot ?? resolvedMech.spellLevel} slot affects at most ${most} creature${most === 1 ? "" : "s"}; ${targetSheets.length + targetRows.length} were named. Name ${most} or fewer, or cast it from a higher slot. Ask the player which. Nothing was spent.`,
       retry: true,
@@ -453,16 +508,42 @@ export function handleCastBuff(
   // targeted all the same, and the spell does nothing to them.
   const warded = new Map<string, string>();
   if (encounterNow) {
-    for (const target of [...targetSheets, ...targetRows.map((row) => ({ id: row.id, name: row.displayName }))]) {
+    const named = [...targetSheets, ...targetRows.map((row) => ({ id: row.id, name: row.displayName }))];
+    // Every creature named, in one answer (cast-reach.ts spellReachProblemAll).
+    const reach = spellReachProblemAll({ encounterId: encounterNow.id, casterId: sheet.id, casterName: sheet.name, facts, targets: named });
+    if (reach) {
+      return reach;
+    }
+    for (const target of named) {
       const near = { encounterId: encounterNow.id, casterId: sheet.id, targetId: target.id, targetName: target.name, facts };
-      const reach = spellReachProblem({ ...near, casterName: sheet.name });
-      if (reach) {
-        return reach;
-      }
       const ward = spellWardOn(near);
       if (ward) {
         warded.set(target.id, ward);
       }
+    }
+  }
+
+  // Still running on everyone named, from this caster: said, not paid for
+  // twice (cast-again-logic.ts). Asked only of a casting that spends a slot:
+  // a cantrip, a ritual and an at-will casting cost nothing to repeat, a
+  // mark moves, a new form is a new spell, and temporary hit points are
+  // cast again once they are gone.
+  // Nor of a casting the caster's own player asked for this turn, in words
+  // or by a card: playing it again is their choice to make.
+  const askedFor = () => castDeclared(spellNamesAt(campaign, resolvedMech.name), linesThisTurn(campaign.id, sheet.id), campaign.gameSettings.tableLanguage);
+  if (!args.renew && resolvedMech.spellLevel >= 1 && !asRitual && !granted && !marking && !polymorphForm && !buff.tempHp && !VARIANT_TEMP_HP[condition.toLowerCase()] && !askedFor()) {
+    const again = castAgainProblem({
+      caster: sheet,
+      spell: resolvedMech.name,
+      condition,
+      slotLevel: plannedSlot,
+      targets: [
+        ...targetSheets.map((target) => ({ name: target.name, conditions: target.conditions, conditionMeta: target.conditionMeta as ConditionMetaMap })),
+        ...targetRows.map((row) => ({ name: row.displayName, conditions: row.conditions, conditionMeta: row.conditionMeta as ConditionMetaMap })),
+      ],
+    });
+    if (again) {
+      return { error: again, refused: "rules" };
     }
   }
 
@@ -538,6 +619,9 @@ export function handleCastBuff(
     ...(slotLevel ? { slotLevel } : {}),
     ...(quarry ? { quarry: quarry.id } : {}),
   };
+  if (buff.onlyLatest) {
+    clearSpellConditionsByName(campaign, resolvedMech.name, sheet.userId, sheet.id);
+  }
   const applied: string[] = [];
   const neutralized: string[] = [];
   for (const target of targetSheets) {
@@ -580,6 +664,7 @@ export function handleCastBuff(
         }),
       });
       if (shaped) {
+        makeRoom(campaign.id, target.id);
         publishPersisted(campaign.id, "sheet_updated", { sheet: shaped });
       }
     }
@@ -630,6 +715,21 @@ export function handleCastBuff(
     return { error: `${resolvedMech.name} landed on no valid target.`, retry: true };
   }
 
+  // The strike that comes with the casting, at the creature named: the
+  // attack the spell's later bonus action repeats, made now at no further
+  // cost (pc-attack-profile.ts grantedWithActivation). Made inside this call,
+  // it never waits on a player's dice (pc-attack.ts `mayWait`).
+  const firstStrike =
+    strikes && struck && applied.includes(sheet.name)
+      ? handlePcAttack(campaign, turn, JSON.stringify({ characterId: sheet.id, targetEnemyId: struck.id, weapon: strikes.name, reason: (args.reason ?? "").slice(0, 200) }), sheets, sheetsById, new Set(), null)
+      : null;
+  const later = strikes ? `on later turns the strike is ${strikes.bonusAction ? "a bonus action" : "an action"}, never more (pc_attack, weapon '${strikes.name}')` : "";
+  const strikeNote = !strikes
+    ? null
+    : firstStrike
+      ? `The first strike was made with the casting; ${later}.`
+      : `${strikes.name} may strike once as part of this casting, at no further cost: pc_attack with weapon '${strikes.name}' and the targetEnemyId, this turn; ${later}.`;
+
   // Share Spells: a spell the Beast Master cast on themselves lands on their
   // companion too (src/lib/dm/pet-command.ts shareSpell).
   const shared = targetSheets.some((target) => target.id === sheet.id) && !warded.has(sheet.id) ? shareSpell(campaign, sheet, condition) : null;
@@ -643,6 +743,8 @@ export function handleCastBuff(
     ...(noEffect ? { noEffect } : {}),
     ...(neutralized.length ? { poisonNeutralized: neutralized } : {}),
     ...(quarry ? { quarry: quarry.displayName } : {}),
+    ...(firstStrike ? { firstStrike } : {}),
+    ...(strikeNote ? { strike: strikeNote } : {}),
     ...(maxHpGain ? { hitPoints: `+${maxHpGain} to the maximum and current hit points of each` } : {}),
     ...(polymorphForm
       ? {
@@ -666,6 +768,10 @@ export function handleCastBuff(
     ...(cast.cost ? { cost: cast.cost } : {}),
     ...(cast.slot ? { slot: cast.slot } : {}),
     ...(cast.droppedConcentration ? { droppedConcentration: cast.droppedConcentration } : {}),
+    // A weapon put away to free a hand for the casting (cast-guard.ts).
+    ...(cast.stowed ? { stowed: cast.stowed } : {}),
+    ...(cast.hiding ? { hiding: cast.hiding } : {}),
+    ...(unnamed.length > 1 ? { chosen: "Nobody was named, so the spell took in the party in its reach." } : {}),
     ...(cast.metamagic ? { metamagic: cast.metamagic } : {}),
     // The receipt of a ritual the table reads under the passage (ritual-outcome.ts).
     ...(cast.ritualOutcome ? { ritualOutcome: cast.ritualOutcome } : {}),

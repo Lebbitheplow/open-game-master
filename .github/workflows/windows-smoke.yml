@@ -23,7 +23,7 @@ jobs:
   build:
     name: windows build
     runs-on: windows-2025-vs2026
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
@@ -54,15 +54,16 @@ jobs:
   # slow one ran out its 30 on 0.35.0 with every test still passing, so the
   # limit leaves room for a slow runner and still stops a hung test. By 0.39
   # the first share ran 34 to 38 minutes on usual runners, and one ran out its
-  # 40 with all 423 of its files passed, so the limit is 55.
+  # 40 with all 423 of its files passed, so the limit is 55. By 0.51.1 it
+  # took 49 of them, so there are four shares.
   tests:
-    name: windows tests (${{ matrix.shard }}/3)
+    name: windows tests (${{ matrix.shard }}/4)
     runs-on: windows-2025-vs2026
     timeout-minutes: 55
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        shard: [1, 2, 3, 4]
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
@@ -77,4 +78,4 @@ jobs:
         run: npm ci
 
       - name: Tests
-        run: npm test -- --shard=${{ matrix.shard }}/3
+        run: npm test -- --shard=${{ matrix.shard }}/4

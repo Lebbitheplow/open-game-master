@@ -11,6 +11,7 @@
 // Before this every one of them fell to use_reaction's last branch: the
 // reaction was spent and the effect was "resolved from its own text".
 
+import { petPlaceOf } from "@/lib/dm/pet-place";
 import { wordedCard } from "@/lib/dm/roll-card";
 import { dieSaid, featureParts, featureUsed, foeTarget, ownDieParts, recordedNote, recordedUsed, rolledAgainParts, saveSaid, sheetTarget } from "@/lib/roll-parts";
 import { bothBonded, teleportBeside } from "@/lib/dm/protective-bond";
@@ -51,6 +52,7 @@ import { bindsWorthResisting } from "@/lib/dm/legendary-logic";
 import { answerKey, answerLabel, answeredBy, attackerFoeId, carryCuts, critTurnsNormal, cutBlow, freshLastHit, openHits, plainOfReroll, rerollAttacker, type LastHit, type SwingRecord } from "@/lib/dm/last-hit";
 import { vowedFoe } from "@/lib/srd/vow-of-enmity";
 import { ENTROPIC_EDGE, reachAtLevel } from "@/lib/dm/reaction-kinds";
+import { backInTheSaddle, petBackPatch, petDropped, sameNamed, sparedHp } from "@/lib/dm/pet-spared";
 import { answerSave, kindOf, MENTAL, openSaves, openTriggers, recordTrigger, savedIt, type LastSave, damageDealtBy } from "@/lib/dm/last-save";
 import { applyPcDamage, blowDefenses, meetDefenses } from "@/lib/dm/pc-damage";
 import { ownTurnOf } from "@/lib/dm/held-turn";
@@ -370,7 +372,7 @@ function savedAgainst(ctx: Ctx, name: string, rangeFt: number | undefined): { sa
 // damage the pet just took, so half of it comes back to the pet. Null when the
 // reaction answers the holder's own hit instead. The thirty feet between the
 // two are not measured: a pet has no place on the board (handed off).
-function resistPetDamage(ctx: Ctx, name: string, types: string[], label: string): ToolResult | ToolError | null {
+function resistPetDamage(ctx: Ctx, name: string, types: string[], label: string, rangeFt: number): ToolResult | ToolError | null {
   // The pet named by petName, or by the variant its card sends.
   const named = (ctx.args.petName ?? ctx.args.variant ?? "").trim();
   const own = freshLastHit(ctx.campaign.id, ctx.sheet.id, (hit) => hit.source === "attack" && !answeredBy(hit, label));
@@ -386,12 +388,24 @@ function resistPetDamage(ctx: Ctx, name: string, types: string[], label: string)
     return { error: `${name} answers ${types.join(", ")} damage; the hit on ${record.petName} was ${type}. Nothing was spent.`, refused: "rules" };
   }
   const now = getSheetById(ctx.sheet.id) ?? ctx.sheet;
-  const pet = (now.pets ?? []).find((entry) => textKey(entry.name) === textKey(record.petName ?? ""));
+  const pet = sameNamed(now.pets ?? [], record.petName ?? "");
+  const dealt = record.damage?.amount ?? 0;
+  // The damage took it, and half of it would not have: it never dropped.
+  if (record.gone && !pet) {
+    const left = sparedHp(record.gone.pet, dealt);
+    reactionPatch(ctx.campaign, ctx.turn.id, now.id, petBackPatch(now, record.gone, left), `${name}: ${record.petName} resists the damage`);
+    const seated = backInTheSaddle(ctx.campaign, now, record.gone);
+    answerSave(ctx.campaign.id, record.id, label);
+    return { applied: `${record.petName} resists this ${type || "damage"} and does not drop: HP ${left}/${record.gone.pet.maxHp}.${seated ? ` ${now.name} never fell, and is still mounted on it.` : ""}` };
+  }
   if (!pet) {
     return { error: `${ctx.sheet.name}'s ${record.petName} is no longer with them. Nothing was spent.`, refused: "rules" };
   }
+  const fight = getActiveEncounter(ctx.campaign.id);
+  if (fight && !withinFeet(fight.id, now.id, petPlaceOf(now, pet), rangeFt)) {
+    return { error: `${pet.name} is beyond ${rangeFt} feet of ${now.name}. Nothing was spent.`, refused: "rules" };
+  }
   // Resistance halves the damage, rounded down: what it took less that half comes back.
-  const dealt = record.damage?.amount ?? 0;
   const back = dealt - Math.floor(dealt / 2);
   const hp = Math.min(pet.maxHp, pet.hp + back);
   reactionPatch(ctx.campaign, ctx.turn.id, now.id, { pets: now.pets.map((entry) => (entry === pet ? { ...entry, hp } : entry)) }, `${name}: ${pet.name} resists the damage`);
@@ -729,11 +743,10 @@ function resolve(ctx: Ctx, found: Found): ToolResult | ToolError {
       if (does.bond && target.id !== ctx.sheet.id) {
         return { error: `${reaction.name} covers only ${ctx.sheet.name} and their ${does.bond}, not ${target.name}. Nothing was spent.`, refused: "rules" };
       }
-      if (does.bond && !(ctx.sheet.pets ?? []).some((pet) => pet.kind === does.bond && pet.hp > 0)) {
+      if (does.bond && !(ctx.sheet.pets ?? []).some((pet) => pet.kind === does.bond && pet.hp > 0) && !petDropped(ctx.campaign.id, ctx.sheet.id)) {
         return { error: `${reaction.name} needs ${ctx.sheet.name}'s ${does.bond} up and out, and it is not: summon_pet first. Nothing was spent.`, refused: "rules" };
       }
-      // A bond's range to the pet always holds: the pet stands with its owner
-      // (pet-place.ts, ruling D2), so only an ally's distance is measured.
+      // An ally's distance, or the bond's own pet's (resistPetDamage).
       if (encounter && target.id !== ctx.sheet.id && !withinFeet(encounter.id, ctx.sheet.id, target.id, does.rangeFt)) {
         return { error: `${target.name} is beyond ${does.rangeFt} feet of ${ctx.sheet.name}. Nothing was spent.`, refused: "rules" };
       }
@@ -741,8 +754,12 @@ function resolve(ctx: Ctx, found: Found): ToolResult | ToolError {
       // trigger (last-save.ts, pet-tools.ts), when the call names the pet or the
       // holder has no hit of their own open.
       if (does.bond) {
-        const pet = resistPetDamage(ctx, reaction.name, does.types, label);
+        const pet = resistPetDamage(ctx, reaction.name, does.types, label, does.rangeFt);
         if (pet) return pet;
+        const near = (ctx.sheet.pets ?? []).filter((entry) => entry.kind === does.bond && entry.hp > 0);
+        if (encounter && near.length && !near.some((entry) => withinFeet(encounter.id, ctx.sheet.id, petPlaceOf(ctx.sheet, entry), does.rangeFt))) {
+          return { error: `${near[0].name} is beyond ${does.rangeFt} feet of ${ctx.sheet.name}. Nothing was spent.`, refused: "rules" };
+        }
       }
       const hit = lastHitOn(ctx, target, label);
       if ("error" in hit) return hit;
@@ -1185,7 +1202,7 @@ function resolve(ctx: Ctx, found: Found): ToolResult | ToolError {
       const settled = settle(ctx, hit.record, hit.record.swings.map((entry, at) => (at === hit.index ? { ...entry, hit: false, raw: 0 } : entry)), label);
       // The attack now targets that creature: its roll meets their AC.
       const swingerId = hit.record.attacker.kind === "enemy" ? hit.record.attacker.id : null;
-      const meets = blowLandsOn(ctx.campaign.id, target, swing, swingerId ? getEnemy(swingerId) : null);
+      const meets = blowLandsOn(ctx.campaign.id, target, swing, swingerId ? getEnemy(swingerId) : null, swing.ranged ?? hit.record.ranged);
       if (!meets.lands || swing.raw < 1) {
         publishEncounter(ctx.campaign.id);
         return { applied: `The attack turns onto ${target.name} and misses (${swing.total} against AC ${meets.ac}): ${settled.given} hit points come back to ${covered.name}.` };

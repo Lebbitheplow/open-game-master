@@ -13,6 +13,7 @@
 // it at the creature attacked (chargedBudget, called by attack-swing.ts), so the
 // next walk is a new run. Everything that asks whether a character charged goes
 // through chargedFeet (src/lib/srd/mt-fb-run.ts).
+import { petRefParts } from "@/lib/battlemap/pet-ref";
 import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
 import { getActiveEncounter, type Encounter } from "@/lib/db/encounters";
 import type { TurnBudget } from "@/lib/dm/action-budget";
@@ -37,8 +38,19 @@ export function noteRun(campaignId: string, sheet: CharacterSheet, from: { x: nu
   storeBudget(encounter, { ...budget, oncePerTurn: [...budget.oncePerTurn, `${RUN_FROM}${from.x},${from.y}`] });
 }
 
+// A pet's run is its own (pet-walk.ts), kept on its owner's turn beside
+// theirs, from where it first set off.
+const PET_RAN = "pet-ran:";
+
+export function notePetRun(encounter: Encounter, owner: CharacterSheet, petRefId: string, from: { x: number; y: number }) {
+  const budget = budgetFor(encounter, owner.id, attacksAllowedFor(owner), conditionTurnShape(owner.conditions));
+  if (budget && !budget.oncePerTurn.some((key) => key.startsWith(`${PET_RAN}${petRefId}|`))) {
+    storeBudget(encounter, { ...budget, oncePerTurn: [...budget.oncePerTurn, `${PET_RAN}${petRefId}|${from.x},${from.y}`] });
+  }
+}
+
 // How many feet nearer the creature the run brought its owner.
-function runFeet(encounter: Encounter, ownerId: string, enemyId: string, run: string | undefined): number {
+function runFeet(encounter: Encounter, ownerId: string, enemyId: string, run: string | undefined, mark = RUN_FROM): number {
   const map = getBattleMapForEncounter(encounter.id);
   const mover = map ? getTokenByRef(map.id, ownerId) : null;
   const target = map ? getTokenByRef(map.id, enemyId) : null;
@@ -48,7 +60,7 @@ function runFeet(encounter: Encounter, ownerId: string, enemyId: string, run: st
   if (!run) {
     return 0;
   }
-  const [x, y] = run.slice(RUN_FROM.length).split(",").map(Number);
+  const [x, y] = run.slice(mark.length).split(",").map(Number);
   const before = tilesApart({ ...mover, x, y }, target);
   return Math.max(0, before - tilesApart(mover, target)) * 5;
 }
@@ -68,9 +80,20 @@ export function chargedBudget(encounter: Encounter, budget: TurnBudget, enemyId:
 // Read before the swing lands (the damage riders fold before the roll), so
 // the run under way counts as chargedBudget will record it.
 export function runToward(encounter: Encounter, ownerId: string, enemyId: string): number {
-  const budget = encounter.turnBudget && encounter.turnBudget.ownerId === ownerId ? encounter.turnBudget : null;
+  const pet = petRefParts(ownerId);
+  const map = pet ? getBattleMapForEncounter(encounter.id) : null;
+  // A drake under its rider runs where they run.
+  if (pet && map && getTokenByRef(map.id, ownerId)?.refId !== ownerId) {
+    return runToward(encounter, pet.ownerId, enemyId);
+  }
+  const holder = pet?.ownerId ?? ownerId;
+  const budget = encounter.turnBudget && encounter.turnBudget.ownerId === holder ? encounter.turnBudget : null;
   if (!budget) {
     return 0;
+  }
+  if (pet) {
+    const mark = `${PET_RAN}${ownerId}|`;
+    return runFeet(encounter, ownerId, enemyId, budget.oncePerTurn.find((key) => key.startsWith(mark)), mark);
   }
   const run = budget.oncePerTurn.find((key) => key.startsWith(RUN_FROM));
   return Math.max(chargedFeet(budget.oncePerTurn, enemyId), run ? runFeet(encounter, ownerId, enemyId, run) : 0);

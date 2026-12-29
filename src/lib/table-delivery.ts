@@ -49,6 +49,7 @@
 //   and sent as it sounds (src/lib/language/spoken-logic.ts); the players
 //   whose heroes followed it, and the seats that hold the story's secrets,
 //   are sent its words beside the message, and in the draft in its place.
+import { calledNames } from "@/lib/dm/encounter-logic";
 import { campaignSeats, capsFor, getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import { spokenWordsOf, type CampaignMessage } from "@/lib/db/messages";
 import { getRoll } from "@/lib/db/rolls";
@@ -304,7 +305,8 @@ function unseenOf(campaignId: string): { names: string[]; ids: ReadonlySet<strin
     ...enemies.filter((enemy) => !names.has(enemy.id)).map((enemy) => enemy.displayName),
     ...listSheets(campaignId).map((sheet) => sheet.name),
   ];
-  return { names: namesToHide([...names.values()], shown), ids: new Set(names.keys()) };
+  // What a telling calls it: "Goblin 3" gives Goblin 3, spear away as well.
+  return { names: namesToHide([...names.values()].flatMap(calledNames), shown.flatMap(calledNames)), ids: new Set(names.keys()) };
 }
 
 // What a seat reads outside the event stream (a page's first load, the

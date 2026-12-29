@@ -253,5 +253,7 @@ export const ADDED = [
     aliases: [alias, `Figurine of Wondrous Power, ${figurine}`],
     noWear: true,
     charges: { max, regainDays: days },
+    // "If you use an action to speak the command word and throw the figurine".
+    spoken: true,
   })),
 ];

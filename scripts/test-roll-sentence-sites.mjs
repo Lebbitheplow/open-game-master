@@ -94,7 +94,8 @@
 // src/lib/roll-words.ts cardLine). One `reason` is not a card's: the one
 // written straight into what a call that takes a reason of its own is
 // handed (OWN_REASON: why a blow's damage lands, why advantage was
-// claimed).
+// claimed, what the caller said a check was for, kept to know the same check
+// again).
 //
 // A file is listed under `moved` only when every roll in it has moved. A
 // family's file that still holds another family's roll (the save a
@@ -454,7 +455,7 @@ function schemaField(node) {
 // is handed is that call's. Any other, in a moved file, is counted: one
 // handed to a door or to a wrapper of one, held in an object first, or
 // spread.
-const OWN_REASON = new Set(["applyPcDamage", "hurtSteed", "claimedAdvantage"]);
+const OWN_REASON = new Set(["applyPcDamage", "hurtSteed", "claimedAdvantage", "creatureClaim", "settleCheck"]);
 function handedElsewhere(node) {
   const literal = node.parent;
   const call = literal && ts.isObjectLiteralExpression(literal) ? literal.parent : null;

@@ -5,7 +5,7 @@ import { similarityOf } from "@/lib/embeddings";
 import { canonAdmits } from "@/lib/worldforge/canon";
 import { activateLore, orderPinned, planLorePicks, type KeyText, type WorldLinkEnds, type WorldName } from "@/lib/dm/lore-keys-logic";
 import { selectLore, type LoreMoment } from "@/lib/dm/lore-selection";
-import { loreExcerpt, renderLoreBlock, type LoreTrace, type WorldLoreEntry } from "@/lib/dm/world-lore-logic";
+import { loreExcerpt, renderLoreBlock, type WorldLoreEntry } from "@/lib/dm/world-lore-logic";
 import { computeIdf, lexicalScore } from "@/lib/dm/fusion-logic";
 import { clipKeepingEnds } from "@/lib/dm/ask-logic";
 import type { TableLanguage } from "@/lib/schemas/game-settings";
@@ -71,8 +71,17 @@ export function loreForTurn(input: {
   // The entry as the block shows it, for the ones it shows whole (pinned and
   // picked): the turn rolls their [[dice]] (src/lib/db/inline-rolls.ts).
   show?: (entry: WorldLoreEntry) => WorldLoreEntry;
-}): { text: string; trace: LoreTrace } {
+  // Only what rides whatever is said: the pinned entries, nothing picked.
+  pinnedOnly?: boolean;
+}): ReturnType<typeof renderLoreBlock> {
   const { lore, moment, language } = input;
+  if (input.pinnedOnly) {
+    return renderLoreBlock({
+      pinned: orderPinned(lore.map(({ entry }) => entry).filter((entry) => entry.pinned)).map(input.show ?? ((entry: WorldLoreEntry) => entry)),
+      picked: [],
+      budget: input.budget,
+    });
+  }
   const world = worldKeys(input.campaignId);
   const entries = lore.map(({ entry }) => entry);
   const byId = new Map(entries.map((entry) => [entry.id, entry]));

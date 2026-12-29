@@ -1,4 +1,4 @@
-import { isErrorResponse, requireMember, steersStory } from "@/lib/campaign-api";
+import { isErrorResponse, requireMember, seesGmSide } from "@/lib/campaign-api";
 import { newsForSeat } from "@/lib/world/news";
 
 export const runtime = "nodejs";
@@ -14,6 +14,6 @@ export async function GET(request: Request, { params }: { params: Promise<{ camp
   if (isErrorResponse(context)) {
     return context;
   }
-  const secrets = steersStory(context);
+  const secrets = seesGmSide(context);
   return Response.json({ items: newsForSeat(campaignId, secrets), canShare: secrets });
 }

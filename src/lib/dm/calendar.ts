@@ -376,23 +376,27 @@ export function daysBetween(from: Instant, to: Instant): number {
   return Math.floor((clampInstant(to) - clampInstant(from)) / MINUTES_PER_DAY);
 }
 
-// "3 days", "4 hours", "20 minutes". Chooses the largest unit that is not a
-// lie, so a rest of exactly a week reads as a week.
+const counted = (count: number, unit: string) => `${count} ${unit}${count === 1 ? "" : "s"}`;
+
+// "3 days", "4 hours", "20 minutes": the largest unit that is not a lie, so a
+// rest of exactly a week reads as a week. Two hours and more that end on no
+// unit are told in all of theirs ("14 hours 21 minutes"): a night waited out
+// until first light read "861 minutes".
 export function describeDuration(minutes: number): string {
   const value = Math.max(0, Math.round(minutes));
-  if (value >= MINUTES_PER_DAY * 7 && value % (MINUTES_PER_DAY * 7) === 0) {
-    const weeks = value / (MINUTES_PER_DAY * 7);
-    return `${weeks} ${weeks === 1 ? "week" : "weeks"}`;
+  const week = MINUTES_PER_DAY * 7;
+  if (value >= week && value % week === 0) {
+    return counted(value / week, "week");
   }
-  if (value >= MINUTES_PER_DAY && value % MINUTES_PER_DAY === 0) {
-    const days = value / MINUTES_PER_DAY;
-    return `${days} ${days === 1 ? "day" : "days"}`;
+  if (value < 2 * MINUTES_PER_HOUR && value !== MINUTES_PER_HOUR) {
+    return counted(value, "minute");
   }
-  if (value >= MINUTES_PER_HOUR && value % MINUTES_PER_HOUR === 0) {
-    const hours = value / MINUTES_PER_HOUR;
-    return `${hours} ${hours === 1 ? "hour" : "hours"}`;
-  }
-  return `${value} ${value === 1 ? "minute" : "minutes"}`;
+  const parts: Array<[number, string]> = [
+    [Math.floor(value / MINUTES_PER_DAY), "day"],
+    [Math.floor((value % MINUTES_PER_DAY) / MINUTES_PER_HOUR), "hour"],
+    [value % MINUTES_PER_HOUR, "minute"],
+  ];
+  return parts.filter(([count]) => count > 0).map(([count, unit]) => counted(count, unit)).join(" ");
 }
 
 // What a campaign stores. The definition rides alongside the instant so a
@@ -401,6 +405,11 @@ export function describeDuration(minutes: number): string {
 export type CampaignClock = {
   calendar: CalendarDefinition;
   instant: Instant;
+  // The minutes the clock has moved by itself (a scene's few minutes, a walk
+  // between places: src/lib/dm/scene-time.ts) since time was last told by a
+  // rest, a journey, pass_time or the GM's own hand. Whatever asks "has time
+  // passed since?" reads toldInstant, so those minutes are not taken for it.
+  byItself?: number;
   // The sky, rolled by src/lib/dm/sky.ts when the clock crosses a dawn or a
   // long leg passes; null until the first roll (src/lib/srd/weather.ts).
   weather: Weather | null;
@@ -417,6 +426,16 @@ export type CampaignClock = {
   // reverts the form when it passes (src/lib/db/clock.ts).
   shapeEnds?: Record<string, Instant>;
 } & MarchState & BetweenState;
+
+// Where the clock stood when time was last told: its instant less the
+// minutes it has since moved by itself. "No time has passed since the rest
+// ended" (a choice made as a rest ends), "since the players were asked about
+// the forced march", "since the leg ridden aboard ended" all mean told time:
+// read against the bare instant, the two minutes of the scene in which the
+// question was asked made every answer come too late.
+export function toldInstant(clock: Pick<CampaignClock, "instant" | "byItself">): Instant {
+  return clock.instant - (clock.byItself ?? 0);
+}
 
 // A character benefits from one long rest in any 24 hours (SRD 5.1, Long
 // Rest), measured from the end of one to the end of the next: a party that
@@ -537,6 +556,7 @@ export function normalizeClock(raw: unknown): CampaignClock {
   return {
     calendar,
     instant: clampInstant(Number(record.instant) || 0),
+    ...(Number(record.byItself) > 0 ? { byItself: Math.min(clampInstant(Number(record.instant) || 0), Math.round(Number(record.byItself))) } : {}),
     weather: normalizeWeather(record.weather),
     ...(longRests ? { longRests } : {}),
     ...(restEnds ? { restEnds } : {}),

@@ -1,9 +1,10 @@
+import { chainMasterLines } from "@/lib/dm/chain-master";
 import { proficiencyBonusOf } from "@/lib/srd/proficiency";
 import { BEAST_FORMS, SHAPE_FORMS, beastFormsHolding, findBeastForm, findShapeForm, formatCr, wildShapeCapsFor, type BeastForm } from "@/lib/srd/beast-forms";
 import { isNamed } from "@/lib/srd/feature-names";
 import { featureChoiceOf } from "@/lib/srd/features";
 import { classLevelFor } from "@/lib/srd/multiclass";
-import { creatureDefenses, familiarOffer, familiarFormsHolding, findFamiliarForm, FAMILIAR_FORMS } from "@/lib/srd/familiar-forms";
+import { creatureDefenses, familiarOffer, familiarFormsHolding, defaultFamiliarKind, familiarNote, findFamiliarForm, FAMILIAR_FORMS } from "@/lib/srd/familiar-forms";
 import type { PetFormCatalogue } from "@/lib/dm/pet-form-logic";
 import { findSummonForm } from "@/lib/srd/summon-forms";
 import { creatureAttackOf, type CreatureAttack } from "@/lib/srd/creature-attacks";
@@ -80,7 +81,7 @@ function hasDrakeFeature(sheet: CharacterSheet): boolean {
 // profileSignals), which before opened only once a pet existed.
 // Pact of the Chain is the same: the boon's familiar, its chain-only forms
 // and its attack, and the Voice and Investment of the Chain Master
-// invocations, did nothing until Find Familiar was cast, and nothing said so.
+// invocations (chain-master.ts), wait on Find Familiar, and nothing said so.
 export function owedBondLines(sheet: CharacterSheet): string[] {
   const lines: string[] = [];
   const pets = sheet.pets ?? [];
@@ -95,7 +96,8 @@ export function owedBondLines(sheet: CharacterSheet): string[] {
       `  Pact of the Chain: no familiar is bound to ${sheet.name} yet. At the next calm moment ask the player whether they cast Find Familiar (a ritual: an hour and 10 gp of incense) and in which form (an imp, quasit, pseudodragon or sprite as well as the usual), then cast it with cast_buff, the form in variant, before narrating it.`,
     );
   }
-  return lines;
+  // What the chain's invocations make of a familiar that is out.
+  return [...lines, ...chainMasterLines(sheet)];
 }
 
 // The ranger's own level, which a companion's hit points follow; a sheet
@@ -193,8 +195,8 @@ export function buildPet(
   args: {
     kind: SheetPet["kind"];
     form: string;
-    // A familiar's celestial, fey or fiend (the caster's choice); celestial
-    // when none is named.
+    // A familiar's celestial, fey or fiend (the caster's choice); the form's
+    // own kind, else celestial, when none is named.
     creatureType?: SheetPet["creatureType"];
     name?: string;
     essence?: string;
@@ -232,13 +234,13 @@ export function buildPet(
       name: args.name?.trim() || form.form,
       kind: "familiar",
       form: form.form,
-      creatureType: args.creatureType ?? "celestial",
+      creatureType: args.creatureType ?? defaultFamiliarKind(form),
       hp: form.hp,
       maxHp: form.maxHp,
       ac: form.ac,
       speed: form.speed,
       attacks: form.attacks,
-      notes: `${form.notes} A familiar acts on its own but cannot attack${form.chainOnly ? "" : " (Pact of the Chain forms can)"}; the owner can see through its senses as an action.`,
+      notes: familiarNote(form),
       ...creatureDefenses(form),
     };
   }

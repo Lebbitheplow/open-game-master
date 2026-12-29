@@ -893,7 +893,7 @@
    "uses": 1,
    "ability": null,
    "recharge": "long",
-   "guidance": "Evard's black tentacles once without a spell slot; casting it gives temporary hit points equal to the warlock level and damage can't break the concentration on it. Cast it with its own tool and the cast spends the use (no use_resource call).",
+   "guidance": "Black Tentacles once without a spell slot; casting it gives temporary hit points equal to the warlock level and damage can't break the concentration on it. Cast it with its own tool and the cast spends the use (no use_resource call).",
    "passive": true
   },
   {

@@ -17,13 +17,17 @@ import type { DmTurn } from "@/lib/db/dm-turns";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { EnemyStats, SaveAbility } from "@/lib/bestiary/statblock";
 import { recordRoll } from "@/lib/dm/roll-record";
+import { petKeen } from "@/lib/dm/party-traits";
+import { named } from "@/lib/dm/roll-about";
 import { checkParts, checkSaid, keptTarget, saidCheckParts } from "@/lib/roll-parts";
 import { d20Expression, rollExpression } from "@/lib/dice";
 import { findTableMonster } from "@/lib/bestiary/homebrew-monsters";
 import { findShapeForm } from "@/lib/srd/beast-forms";
 import { findSkill, proficiencyBonus } from "@/lib/srd";
 import { mergeAdvantage, rollDerivation } from "@/lib/dm/condition-logic";
-import { creatureCheckMod, contestOpponent, rollContest } from "@/lib/dm/roll-gates";
+import { ladderReading, outcomeMeans } from "@/lib/dm/check-outcome-logic";
+import { strictnessShift } from "@/lib/dm/safety-logic";
+import { creatureCheckMod, contestedBy, rollContest } from "@/lib/dm/roll-gates";
 import { drakeCheckMod } from "@/lib/dm/pet-save-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { findPet, noPet } from "@/lib/dm/pet-tools";
@@ -32,7 +36,7 @@ import { textKey } from "@/lib/language/text-logic";
 import type { ToolResult } from "@/lib/dm/tool-errors";
 
 // The pet's bonus on the check, and where it was read from.
-function petCheckMod(campaign: Campaign, owner: CharacterSheet, pet: CharacterSheet["pets"][number], skill: string | null, ability: SaveAbility): { mod: number; from: string } {
+export function petCheckMod(campaign: Campaign, owner: CharacterSheet, pet: CharacterSheet["pets"][number], skill: string | null, ability: SaveAbility): { mod: number; from: string } {
   if (pet.kind === "drake") {
     return { mod: drakeCheckMod(ability), from: "its drake block" };
   }
@@ -90,16 +94,24 @@ export function rollPetCheck(campaign: Campaign, turn: DmTurn | null, owner: Cha
   // as for a character's (roll-gates.ts rollContest).
   let dc = args.dc;
   let contest: string | null = null;
+  let unknown: string | null = null;
   if (args.againstEnemyId || args.againstMonster) {
-    const opponent = contestOpponent(campaign, { enemyId: args.againstEnemyId, monster: args.againstMonster });
-    if ("error" in opponent) {
-      return opponent;
+    const found = contestedBy(campaign, args, turn?.actor === "ai");
+    if ("error" in found) {
+      return found;
     }
-    const rolled = rollContest(campaign, turn, opponent, { ...(skill ? { skill } : {}), ability, contestSkill: args.contestSkill });
-    dc = rolled.dc;
-    contest = `${rolled.name}'s ${rolled.skill}: ${rolled.total}`;
+    dc = found.dc ?? dc;
+    unknown = found.note ?? null;
+    const opponent = found.opponent;
+    if (opponent) {
+      const rolled = rollContest(campaign, turn, opponent, { ...(skill ? { skill } : {}), ability, contestSkill: args.contestSkill });
+      dc = rolled.dc;
+      contest = `${rolled.name}'s ${rolled.skill}: ${rolled.total}`;
+    }
   }
-  const advantage = mergeAdvantage([...derivation.sources, ...(args.advantage && args.advantage !== "none" ? [args.advantage] : [])]);
+  // Its own keen senses (party-traits.ts): an owl's hearing and sight.
+  const keen = skill === "perception" ? petKeen(campaign, owner, pet, named(args.by)) : null;
+  const advantage = mergeAdvantage([...derivation.sources, ...(keen ? ["advantage" as const] : []), ...(args.advantage && args.advantage !== "none" ? [args.advantage] : [])]);
   const { mod, from } = petCheckMod(campaign, owner, pet, skill, ability);
   const outcome = rollExpression(d20Expression(mod, advantage), undefined, { purpose: { roller: "hero", kind: "check", who: pet.name } });
   recordRoll({
@@ -115,14 +127,20 @@ export function rollPetCheck(campaign: Campaign, turn: DmTurn | null, owner: Cha
     // Thrown here, on the server's dice.
     landing: null,
   });
+  // What a miss gives and must not be told as, as a hero's check says it.
+  const means = dc !== undefined ? outcomeMeans({ check: { skill, ability }, success: outcome.total >= dc, missesBefore: 0, guardsBeat: false }) : null;
   return {
     ok: true,
     pet: pet.name,
     total: outcome.total,
     dice: outcome.terms,
     ...(dc !== undefined ? { dc, success: outcome.total >= dc } : {}),
+    ...(means ? { means } : {}),
+    // Sent with no difficulty, it is read against the ladder, as a hero's is.
+    ...(dc === undefined && turn?.actor === "ai" ? { ladder: ladderReading(outcome.total, strictnessShift(campaign.gameSettings.gm?.strictness ?? "standard")) } : {}),
     ...(contest ? { contest } : {}),
-    ...(derivation.notes.length ? { conditionEffects: derivation.notes } : {}),
+    ...(unknown ? { againstNote: unknown } : {}),
+    ...(derivation.notes.length || keen ? { conditionEffects: [...derivation.notes, ...(keen ? [keen] : [])] } : {}),
     note: `${pet.name}'s check from ${from}.`,
   };
 }

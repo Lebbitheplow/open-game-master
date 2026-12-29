@@ -19,6 +19,8 @@ import type { EntryInput, UpdateOutcome } from "./useWorld";
 import { typeOf } from "./world-ui";
 import { KeptValueText } from "./ImportKept";
 import { useLocale, useT } from "@/lib/locale";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { SAY_LABEL, SAY_MAX } from "@/lib/worldforge/say";
 
 // Editing one entry: what its own record holds (name, its line or its text,
 // aliases, tags, picture) and what WorldForge adds (type, folder, canon, the
@@ -116,6 +118,7 @@ export function EntityEditor({
   const chosenType = doc.types.find((entry) => entry.id === draft.typeId) ?? type;
   const sameShelf = doc.types.filter((entry) => entry.shelf === entity.shelf);
   const shortRow = entity.shelf === "npc" || entity.shelf === "faction";
+  const offersSay = hostOffers(useCapabilities(), "entrySay");
 
   const setField = (def: FieldDef, value: FieldValue | undefined) =>
     setDraft((current) => {
@@ -269,6 +272,13 @@ export function EntityEditor({
       ) : null}
       <div className="grid gap-3 @lg:grid-cols-2">
         {field(t("Name"), <input className={ui.input} maxLength={80} value={draft.name} onChange={(event) => set("name", event.target.value)} required />)}
+        {offersSay
+          ? field(
+              t(SAY_LABEL),
+              <input className={ui.input} maxLength={SAY_MAX} placeholder={t("shoo-LAN")} value={draft.say} onChange={(event) => set("say", event.target.value)} data-testid="entry-say-input" />,
+              t("Optional. Shown small under the name on the entry's own page, and told to the GM for when someone asks."),
+            )
+          : null}
         {field(
           t("Type name"),
           <Select

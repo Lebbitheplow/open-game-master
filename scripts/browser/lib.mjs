@@ -82,6 +82,8 @@ export async function startServer({ tree, dbPath, key, port, log }) {
     // And of steady nerve (src/lib/dm/morale.ts): a scenario scripts what each
     // enemy does next, which a creature that broke and ran would not do.
     ENEMY_MORALE: "steady",
+    // And nights nothing breaks into (src/lib/dm/world-tick.ts).
+    TIMESKIP_ENCOUNTERS: process.env.TIMESKIP_ENCOUNTERS ?? "none",
     // Nor this machine's .env.server (its models, utility models and keys):
     // an empty value above falls back to that file, so OPENAI_API_KEY ""
     // could not keep a key out. The server reads no file at all.
@@ -112,6 +114,100 @@ export async function startServer({ tree, dbPath, key, port, log }) {
         child.kill("SIGTERM");
         setTimeout(() => child.kill("SIGKILL"), 5_000).unref();
       }),
+  };
+}
+
+// A stand-in storyteller for a table's AI GM: an OpenAI-compatible server on
+// a free port that answers every call with one short passage and no tool
+// call, streamed when the caller asks for a stream. Point a table at `url`
+// through its story settings (customBaseUrl). While `hold()` is on, a call
+// waits unanswered until `release()`, which is how a scenario looks at a
+// table in the middle of the GM's reply; `asked` counts the calls, so a
+// scenario can also say that no turn began. `opens`: one tool call it makes
+// first, { name, arguments }, the first time a turn offers it that tool.
+export async function standInNarrator({ passage = "The goblin shifts its grip on the knife and watches for an opening.", opens = null } = {}) {
+  const port = await freePort();
+  const state = { asked: 0 };
+  const waiting = new Set();
+  let holding = false;
+  let toOpen = opens;
+  const answer = (res, stream, call = null) => {
+    if (res.destroyed) return;
+    if (call) {
+      const toolCall = { id: "call_stand_in", type: "function", function: { name: call.name, arguments: JSON.stringify(call.arguments) } };
+      if (stream) {
+        res.writeHead(200, { "Content-Type": "text/event-stream" });
+        res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: { tool_calls: [{ index: 0, ...toolCall }] }, finish_reason: null }] })}\n\n`);
+        res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: "tool_calls" }] })}\n\n`);
+        res.end("data: [DONE]\n\n");
+        return;
+      }
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ choices: [{ index: 0, message: { role: "assistant", content: "", tool_calls: [toolCall] }, finish_reason: "tool_calls" }] }));
+      return;
+    }
+    if (stream) {
+      res.writeHead(200, { "Content-Type": "text/event-stream" });
+      res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: { content: passage }, finish_reason: null }] })}\n\n`);
+      res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: "stop" }] })}\n\n`);
+      res.end("data: [DONE]\n\n");
+      return;
+    }
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ choices: [{ index: 0, message: { role: "assistant", content: passage }, finish_reason: "stop" }] }));
+  };
+  const server = http.createServer((req, res) => {
+    const chunks = [];
+    req.on("data", (chunk) => chunks.push(chunk));
+    req.on("end", () => {
+      if (!req.url?.endsWith("/chat/completions")) {
+        res.writeHead(404).end();
+        return;
+      }
+      let stream = false;
+      let call = null;
+      try {
+        const body = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+        stream = Boolean(body.stream);
+        if (toOpen && body.tools?.some((tool) => tool.function?.name === toOpen.name)) {
+          call = toOpen;
+          toOpen = null;
+        }
+      } catch {
+        // A body that is no JSON gets the plain answer.
+      }
+      state.asked += 1;
+      if (!holding || call) {
+        answer(res, stream, call);
+        return;
+      }
+      const held = { res, stream };
+      waiting.add(held);
+      res.on("close", () => waiting.delete(held));
+    });
+  });
+  await new Promise((resolve) => server.listen(port, "127.0.0.1", resolve));
+  return {
+    url: `http://127.0.0.1:${port}/v1`,
+    state,
+    // Calls now waiting on release().
+    waiting: () => waiting.size,
+    hold: () => {
+      holding = true;
+    },
+    release: () => {
+      holding = false;
+      for (const call of [...waiting]) {
+        waiting.delete(call);
+        answer(call.res, call.stream);
+      }
+    },
+    close: () => {
+      for (const call of waiting) call.res.destroy();
+      waiting.clear();
+      server.close();
+      server.closeAllConnections?.();
+    },
   };
 }
 
@@ -559,6 +655,26 @@ export async function openPanelTab(t, tab, { timeoutMs = 30_000 } = {}) {
   await eventually(() => row.count(), { label: `${tab} under More` });
   await t.tap(row);
   return "more";
+}
+
+// The phone desk's Hand waits in a strip after a card; the name over its
+// left end takes no touch, so a tap there opens it. A desktop hand is open.
+export async function openHand(t) {
+  const { page, root } = t;
+  const hand = page
+    .locator(`${root}.session-compose-hand .hand[data-folded]`)
+    .locator("visible=true")
+    .first();
+  if (!(await hand.count())) return;
+  const box = await hand.locator(".hand-head").first().boundingBox();
+  if (!box) return;
+  const at = { x: box.x + 16, y: box.y + box.height / 2 };
+  if (t.touch) await page.touchscreen.tap(at.x, at.y);
+  else await page.mouse.click(at.x, at.y);
+  await eventually(
+    async () => (await page.locator(`${root}.session-compose-hand .hand[data-folded]`).count()) === 0,
+    { label: "the Hand open" },
+  );
 }
 
 // Opens one of the table settings' named groups (src/app/campaigns/

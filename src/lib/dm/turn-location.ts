@@ -1,6 +1,8 @@
 // The party moved or the place it stands in described: update_location and
 // move_party.
-import { getClock, setArrival, setTravelPace } from "@/lib/db/clock";
+import { noteMove } from "@/lib/dm/scene-time";
+import { getClock, setArrival, setMarchSetOut, setTravelPace } from "@/lib/db/clock";
+import { filedAtSetOut } from "@/lib/dm/march-place";
 import { HOME_REALM } from "@/lib/realms/realm-logic";
 import { discoverRealm, getRealmByName } from "@/lib/db/realms";
 import { arrivalAllows, crossingNeeded } from "@/lib/dm/realm-travel";
@@ -12,7 +14,8 @@ import { heldNarrationSeq } from "@/lib/dm/narration-slot";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { imageProducerReady } from "@/lib/image-generate";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
-import { followersOf, isUnnamedPlace, noteWalk, planPartyMove, settlePartyMove } from "@/lib/dm/party-split";
+import { errandMove, followersOf, isUnnamedPlace, noteWalk, planPartyMove, settlePartyMove } from "@/lib/dm/party-split";
+import { shopsFollowMove } from "@/lib/dm/shop-place";
 import { ridingAboard } from "@/lib/dm/march-state";
 import { enqueueLocationMap } from "@/lib/dm/maps";
 import {
@@ -90,6 +93,12 @@ export function handleLocationCall(
     ? args.connections.map(String).slice(0, 12)
     : undefined;
   const visionClear = args.visionClear === true;
+  // A camp two days down the road is not the place they set out from
+  // (march-place.ts). A person at the console knows where the party is.
+  const misfiled = byPerson ? null : filedAtSetOut(campaign.id, { tool: toolName, name: typeof args.name === "string" ? args.name.trim() : "", layout: layoutDescription ?? "" });
+  if (misfiled) {
+    return misfiled;
+  }
 
   let location;
   let previousLayout = "";
@@ -105,6 +114,7 @@ export function handleLocationCall(
   let peopled: string | null = null;
   // What the party heard walking in (src/lib/world/news.ts), told once here.
   let heardNews: string[] = [];
+  let seenHere: string[] = [];
   // The places this call made, and the one the party set out from, for
   // where a new place lands on the region map.
   const madeIds: string[] = [];
@@ -113,11 +123,17 @@ export function handleLocationCall(
   // them to a place with no kind of its own (#929).
   let leftBed: string | null = null;
   let split = "";
+  // Why a move of some of the party took everyone (same-site.ts).
+  let oneScene = "";
   // The scene left one group of a split party for another (issue 951):
   // nobody walked from the last place to this one.
   let cutTo = false;
   // Things lying aboard what the party travels on, carried along.
   let carried = 0;
+  // Whether the whole party walked in, and from where: peopling a new place
+  // and hearing its news wait until the place is filed and has its kind.
+  let wholeParty = false;
+  let previousId: string | null = null;
   if (toolName === "move_party") {
     const name = typeof args.name === "string" ? args.name.trim() : "";
     if (!name) {
@@ -132,7 +148,16 @@ export function handleLocationCall(
     // without the field; it is one tool now, see dmTurnTools.) A person who
     // picked "Who goes" meant it, so theirs splits the party wherever it
     // stands.
-    const move = previous || byPerson ? planPartyMove(campaign, args.characterIds, name, previous?.name ?? "", byPerson) : null;
+    //
+    // An errand in the same town, a room of the same house, a doorway: nobody
+    // parts over it (same-site.ts). The scene stays and holds both, or goes
+    // with everyone.
+    const errand = previous && !byPerson ? errandMove(campaign, args.characterIds, { name: onRecord?.name ?? name, partOf, distance, scene }, previous.name) : null;
+    if (errand && !errand.goes) {
+      return { ok: true, location: previous?.name ?? name, note: `Recorded. ${errand.note}` };
+    }
+    oneScene = errand?.note ?? "";
+    const move = previous || byPerson ? planPartyMove(campaign, errand?.all ?? args.characterIds, name, previous?.name ?? "", byPerson) : null;
     cutTo = Boolean(move) && !move?.outcome.followed;
     // Another realm is reached by a crossing, never by a step (issue 1352):
     // a place across the sea or on another plane needs the arrival a
@@ -199,6 +224,9 @@ export function handleLocationCall(
     // stealth on a normal-pace march, and two turns stalled). The next
     // travel sets a pace again. Not a cut to the others of a split party,
     // and not a move aboard a vessel still under way.
+    if (movedToNewLocation && getClock(campaign.id).setOut) {
+      setMarchSetOut(campaign.id, null);
+    }
     if (movedToNewLocation && previous && !cutTo && args.aboard !== true && getClock(campaign.id).travelPace) {
       setTravelPace(campaign.id, null);
     }
@@ -208,42 +236,15 @@ export function handleLocationCall(
       onRecord?.id === location.id &&
       onRecord.layoutDescription.trim() !== "" &&
       !layoutDescription?.trim();
-    // Somewhere unwritten, with the world simulation on, gets its people
-    // before the model narrates it (docs/vtt-parity-implementation-plan.md
-    // 12.1). Anywhere already peopled is left as it was, and so is a place
-    // whose kind holds no settlement: a dungeon, a forest, the open sea
-    // (src/lib/overworld/settlement.ts UNSETTLED_SCENES). The kind is the
-    // one this call sends, else the one the place already has.
-    const kind = scene ?? location.ambience?.bed;
-    // Only a place the whole party walks into: where some of them slip off
-    // to while the others stay (the mill's office, a warehouse down the
-    // quay) is a spot in the scene, not a village, and nor is the scene
-    // cutting between two groups an arrival. A live table's rogue went
-    // through the office door, the server recorded the parting itself, and
-    // "Office" was written up as a village of a hundred roofs with six
-    // people and two shops; so was the stand-in place it left the others at
-    // (2026-12-12).
-    const wholeParty = !move || (!move.outcome.split && !move.outcome.wasSplit);
-    if (movedToNewLocation && wholeParty && !isUnnamedPlace(location.name) && campaign.gameSettings.worldSimulation && !location.layoutDescription.trim() && !placeIsWritten(campaign, location)) {
-      if (sceneHoldsSettlement(kind)) {
-        const outcome = populateSettlement(campaign, location, {});
-        if (!("error" in outcome)) {
-          peopled = `The server peopled ${location.name}: ${outcome.npcs} people and ${outcome.shops} shops, now in GAME STATE; generate_settlement is not needed.`;
-        }
-        location = getCurrentLocation(campaign.id) ?? location;
-      } else {
-        // A coast or a riverbank is wild until someone says a village stands
-        // on it: the one call that peoples it is named, with its terrain.
-        const terrain = villageTerrainOf(kind);
-        peopled = terrain ? `Nobody lives at ${location.name} by the server's record: it is ${kind} country. If a village or a town stands here, call generate_settlement (terrain "${terrain}") before you narrate its people.` : null;
-      }
-    }
-    // The whole party walking in sees what has happened to the place, and
-    // where people live, hears the news (src/lib/world/news.ts). By code: the
-    // storyteller reads what they heard as party facts, not from this call.
-    if (movedToNewLocation && wholeParty && !cutTo) {
-      heardNews = hearNewsOnArrival(campaign, location, previous?.id ?? null);
-    }
+    // Only a place the whole party walks into is an arrival: where some of
+    // them slip off to while the others stay (the mill's office, a warehouse
+    // down the quay) is a spot in the scene, and nor is the scene cutting
+    // between two groups one. A live table's rogue went through the office
+    // door, the server recorded the parting itself, and "Office" was written
+    // up as a village of a hundred roofs with six people and two shops; so
+    // was the stand-in place it left the others at (2026-12-12).
+    wholeParty = !move || (!move.outcome.split && !move.outcome.wasSplit);
+    previousId = previous?.id ?? null;
     // Keep the old area linked to the new one so routes stay consistent. A
     // cut is no route: the two groups may be a day's ride apart.
     if (previous && previous.id !== location.id && !cutTo) {
@@ -265,9 +266,14 @@ export function handleLocationCall(
     publishPersisted(campaign.id, "campaign_updated", { scene: location.name });
     // Who is where now is kept, the table is told, and a companion holding a
     // plan to slip away may take the moment (issue 563).
-    split = move ? settlePartyMove(campaign, { ...move, to: location.name }) : "";
+    split = move ? settlePartyMove(campaign, { ...move, to: location.name }, onRecord ? null : location.id) : "";
     if (movedToNewLocation && previous && !cutTo) {
       noteWalk(campaign.id, previous.name);
+      // The walk takes its time (scene-time.ts): not a step below decks of a
+      // vessel under way, whose hours are the journey's.
+      if (args.aboard !== true) {
+        noteMove(campaign, { from: previous, to: location, partOf, distance, byPerson });
+      }
     }
   } else {
     previousLayout = getCurrentLocation(campaign.id)?.layoutDescription ?? "";
@@ -288,6 +294,7 @@ export function handleLocationCall(
     setOutFrom,
     distance,
     hasBearing: Boolean(direction || distance),
+    kind: scene ?? (location.ambience?.bed || null),
   });
   location = filed.location ?? location;
   const filedNote = filed.note;
@@ -302,6 +309,10 @@ export function handleLocationCall(
   // walked nobody over a border, and a step below decks leaves the ship where
   // the GM put it.
   const arrived = movedToNewLocation && !cutTo && args.aboard !== true;
+  // Once the place is filed, which says what town it is in.
+  if (arrived && !byPerson && setOutFrom) {
+    shopsFollowMove(campaign, setOutFrom, location);
+  }
   const borderNote = arrived ? settleArrival(campaign.id, { fromId: setOutFrom, toId: location.id }) : "";
 
   // The kind of place is its sound: stored as the place's bed, so the
@@ -310,6 +321,40 @@ export function handleLocationCall(
     const ambience = { bed: scene, music: location.ambience?.music ?? "" };
     setLocationLinks(location.id, { ambience });
     location = { ...location, ambience };
+  }
+
+  // Peopling and news come last: both read which bigger place this one is
+  // part of and what kind of place it is, and both were read before either
+  // was stored. A new room was then a place of its own that "may be a town":
+  // nine rooms under a lake each heard the fishing fleet's news (run of
+  // 2026-12-26).
+  if (toolName === "move_party" && movedToNewLocation && wholeParty) {
+    // Somewhere unwritten, with the world simulation on, gets its people
+    // before the model narrates it (docs/vtt-parity-implementation-plan.md
+    // 12.1). Anywhere already peopled is left as it was, and so is a place
+    // whose kind holds no settlement: a dungeon, a forest, the open sea
+    // (src/lib/overworld/settlement.ts UNSETTLED_SCENES).
+    const kind = location.ambience?.bed;
+    if (!isUnnamedPlace(location.name) && campaign.gameSettings.worldSimulation && !location.layoutDescription.trim() && !placeIsWritten(campaign, location)) {
+      if (sceneHoldsSettlement(kind)) {
+        const outcome = populateSettlement(campaign, location, {});
+        if (!("error" in outcome)) {
+          peopled = `The server peopled ${outcome.place.name}: ${outcome.npcs} people and ${outcome.shops} shops, now in GAME STATE; generate_settlement is not needed.`;
+        }
+        location = getCurrentLocation(campaign.id) ?? location;
+      } else {
+        // A coast or a riverbank is wild until someone says a village stands
+        // on it: the one call that peoples it is named, with its terrain.
+        const terrain = villageTerrainOf(kind);
+        peopled = terrain ? `Nobody lives at ${location.name} by the server's record: it is ${kind} country. If a village or a town stands here, call generate_settlement (terrain "${terrain}") before you narrate its people.` : null;
+      }
+    }
+    // The whole party walking in sees what has happened to the place, and
+    // where people come and go, hears the news (src/lib/world/news.ts). The
+    // table reads it in its own line; the storyteller gets it below.
+    if (!cutTo) {
+      ({ news: heardNews, seen: seenHere } = hearNewsOnArrival(campaign, location, previousId));
+    }
   }
 
   publishPersisted(campaign.id, "location_updated", { location });
@@ -348,7 +393,9 @@ export function handleLocationCall(
       borderNote +
       (carried ? ` ${carried} thing(s) lying aboard came along and lie here now.` : "") +
       (split ? ` ${split}` : "") +
-      (heardNews.length ? ` Word the party hears here, to tell in the scene: ${heardNews.join(" ")}` : "") +
+      (oneScene ? ` ${oneScene}` : "") +
+      (seenHere.length ? ` What has become of this place since they knew it, for them to see: ${seenHere.join(" ")}` : "") +
+      (heardNews.length ? ` Word the party hears here (the table has read it; let the people of the place speak of it, without reading it out again): ${heardNews.join(" ")}` : "") +
       sceneNote,
     // Consumed by advance() as the chapter-break and inline-map signals,
     // then stripped before the result reaches the model.

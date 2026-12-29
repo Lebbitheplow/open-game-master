@@ -375,6 +375,58 @@ test("a subclass waits for its level and belongs to its class", () => {
   refused({ ...FIGHTER, subclass: "Life Domain" }, { level: 3 });
 });
 
+// Arc run 2026-12-28, #38: made through the sheet route at 4th with the
+// standard array and "+2 Strength" taken, a hero played on with the improvement
+// counted against their level and the old score.
+test("an improvement recorded beside the scores from before it is put in them", () => {
+  const at4 = { level: 4 };
+  // The array 15 14 13 12 10 8 with the human's +1 on each.
+  const array = { str: 16, dex: 15, con: 14, int: 13, wis: 11, cha: 9 };
+  const base = { ...FIGHTER, maxHp: 36, subclass: "Champion", abilities: array };
+  const olderBuilder = { variant: true, cantrips: true };
+  const plain = taken({ ...base, asiChoices: [{ mode: "plus2", ability: "str" }] }, { ...at4, olderBuilder });
+  assert.equal(plain.abilities.str, 18);
+  assert.equal(taken({ ...base, asiChoices: [{ mode: "plus1x2", abilities: ["dex", "cha"] }] }, { ...at4, olderBuilder }).abilities.dex, 16);
+  // Already in: left as sent.
+  assert.equal(taken({ ...base, abilities: { ...array, str: 18 }, asiChoices: [{ mode: "plus2", ability: "str" }] }, { ...at4, olderBuilder }).abilities.str, 18);
+  // The builder of today sends them in the scores: a buy with points left over
+  // may look like a whole one, and is what the player made.
+  const cheap = { ...array, str: 14 };
+  assert.equal(taken({ ...base, abilities: cheap, asiChoices: [{ mode: "plus2", ability: "str" }] }, at4).abilities.str, 14);
+});
+
+test("a shield is the druid's kit's shield, whichever name it is sent under", () => {
+  const DRUID = {
+    ...WIZARD, name: "Isk", race: "human", class: "druid", background: "sage", racialChoices: undefined,
+    abilities: { str: 9, dex: 14, con: 15, int: 11, wis: 16, cha: 13 }, maxHp: 10,
+    proficiencies: { ...FIGHTER.proficiencies, saves: [], skills: ["arcana", "history", "nature", "perception"], languages: ["Common", "Elvish", "Dwarvish", "Giant"], tools: ["herbalism kit"] },
+    spellcasting: { ability: "wis", slots: {}, prepared: ["Entangle"], known: [], cantrips: ["Druidcraft", "Produce Flame"] },
+  };
+  for (const name of ["Shield", "Wooden Shield"]) {
+    const kit = { ...DRUID, equipment: [{ name, qty: 1 }, { name: "Scimitar", qty: 1 }, { name: "Leather Armor", qty: 1 }] };
+    assert.equal(taken(kit).gold, 10, `${name} is the kit's own`);
+  }
+});
+
+test("a warlock of the Chain holds the spell the pact teaches, whether or not the request wrote it", () => {
+  const WARLOCK = {
+    ...WIZARD, name: "Ode", race: "human", class: "warlock", subclass: "The Fiend", racialChoices: undefined,
+    abilities: { str: 9, dex: 14, con: 15, int: 11, wis: 13, cha: 16 }, maxHp: 24,
+    proficiencies: { ...WIZARD.proficiencies, skills: ["arcana", "history", "deception", "investigation"], languages: ["Common", "Elvish", "Dwarvish", "Giant"] },
+    equipment: [], features: [
+      { name: "Pact Boon: Pact of the Chain", source: "choice" },
+      { name: "Eldritch Invocation: Agonizing Blast", source: "choice" },
+      { name: "Eldritch Invocation: Devil's Sight", source: "choice" },
+    ],
+    spellcasting: { ability: "cha", slots: {}, prepared: [], known: ["Hex", "Hellish Rebuke", "Misty Step", "Suggestion"], cantrips: ["Eldritch Blast", "Mage Hand"] },
+  };
+  const known = (sheet) => taken(sheet, { level: 3 }).spellcasting.known;
+  assert.deepEqual(known(WARLOCK).filter((name) => name === "Find Familiar"), ["Find Familiar"]);
+  assert.equal(known({ ...WARLOCK, spellcasting: { ...WARLOCK.spellcasting, known: [...WARLOCK.spellcasting.known, "Find Familiar"] } }).length, 5, "written once, over the class's own four");
+  const blade = WARLOCK.features.map((feature) => (feature.name.startsWith("Pact Boon") ? { ...feature, name: "Pact Boon: Pact of the Blade" } : feature));
+  assert.ok(!known({ ...WARLOCK, features: blade }).includes("Find Familiar"));
+});
+
 test("improvements by class, and what an older sheet is owed", () => {
   assert.deepEqual([4, 6, 8, 12, 14, 16, 19].map((level) => crossedAsiLevels(level - 1, level, "fighter").length), [1, 1, 1, 1, 1, 1, 1]);
   assert.deepEqual(crossedAsiLevels(9, 10, "rogue"), [10]);

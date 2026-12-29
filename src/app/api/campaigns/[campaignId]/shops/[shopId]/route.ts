@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requirePrepAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requirePrepSight } from "@/lib/campaign-api";
 import { getClock } from "@/lib/db/clock";
 import { getLocation } from "@/lib/db/locations";
 import { deleteShop, getShop, normalizeStock, shopRefProblem, stockLineSchema, updateShop, type ShopInput } from "@/lib/db/shops";
@@ -32,7 +32,7 @@ const patchSchema = z.object({
 
 export async function PATCH(request: Request, { params }: { params: Promise<{ campaignId: string; shopId: string }> }) {
   const { campaignId, shopId } = await params;
-  const context = await requirePrepAuthority(campaignId);
+  const context = await requirePrepSight(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -77,7 +77,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ ca
 
 export async function DELETE(_request: Request, { params }: { params: Promise<{ campaignId: string; shopId: string }> }) {
   const { campaignId, shopId } = await params;
-  const context = await requirePrepAuthority(campaignId);
+  const context = await requirePrepSight(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }

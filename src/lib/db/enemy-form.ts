@@ -61,3 +61,13 @@ export function writeEnemyPhase(enemyId: string, stats: EnemyStats, maxHp: numbe
     .prepare(`UPDATE encounter_enemies SET stat_json = ?, ac = ?, max_hp = ?, updated_at = ? WHERE id = ?`)
     .run(JSON.stringify(stats), stats.ac, maxHp, nowIso(), enemyId);
 }
+
+// The block and the name of a copy whose kit changed hands (the prize a
+// prepared fight's named leader takes: src/lib/dm/kit.ts passPrize). Its
+// hit points and armor are no part of a weapon and stay as they are.
+export function setEnemyKit(enemyId: string, stats: EnemyStats, displayName: string) {
+  keepRow("encounter_enemies", enemyId);
+  getDatabase()
+    .prepare(`UPDATE encounter_enemies SET stat_json = ?, display_name = ?, updated_at = ? WHERE id = ?`)
+    .run(JSON.stringify(stats), displayName.trim().slice(0, 80), nowIso(), enemyId);
+}

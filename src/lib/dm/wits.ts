@@ -15,6 +15,7 @@ import { incapacitatedBy, instancesOf, type ConditionMetaMap } from "@/lib/dm/co
 import { charmedBy } from "@/lib/dm/enemy-profile";
 import { enemyMoveBudget } from "@/lib/dm/enemy-speed";
 import { standingLeader, witsOf, type AimHold, type Wits } from "@/lib/dm/intent";
+import { sideLeadWays } from "@/lib/dm/lead-ways";
 import { isDefeated } from "@/lib/dm/knockout";
 import { swallowerBetween, swallowerIn } from "@/lib/dm/swallow-logic";
 import { conditionUntargetable } from "@/lib/srd/condition-effect-queries";
@@ -30,10 +31,12 @@ export function leaderOfFoes(encounter: Fight, rows: readonly EncounterEnemy[]):
     side.map((enemy) => ({
       id: enemy.id,
       cr: enemy.cr,
+      leads: enemy.leads === true,
       standing: !isDefeated(enemy),
       broken: enemy.broken === true,
       helpless: incapacitatedBy(enemy.conditions) !== null,
     })),
+    sideLeadWays(encounter, side).falls,
   );
   return side.find((enemy) => enemy.id === leader) ?? null;
 }

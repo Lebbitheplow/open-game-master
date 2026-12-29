@@ -199,7 +199,7 @@ export const AUTHORED_READERS: Record<string, { file: string; call: string }> = 
   // Issue 474's (Among the Dead, the eagle totem, Hex Warrior).
   ward_vs: { file: "src/lib/dm/enemy-attack.ts", call: "authoredWardSave(" },
   oa_disadv: { file: "src/lib/dm/opportunity.ts", call: 'activeAuthored(sheet, "oa_disadv")' },
-  weapon_ability: { file: "src/lib/dm/pc-attack-profile.ts", call: "hexWarriorSwing(" },
+  weapon_ability: { file: "src/lib/dm/attack-features.ts", call: "hexWarriorSwing(sheet, resolved, derived)" },
   // Its Appendix B (features no engine read).
   darkvision: { file: "src/lib/dm/attack-light.ts", call: "authoredDarkvisionFeet(" },
   damage_ability: { file: "src/lib/dm/attack-damage-riders.ts", call: "authoredDamageAbility(" },

@@ -100,3 +100,16 @@ export function markClockMovesReverted(campaignId: string, turnId: string) {
     .prepare(`UPDATE clock_moves SET reverted_at = ? WHERE campaign_id = ? AND turn_id = ? AND reverted_at IS NULL`)
     .run(nowIso(), campaignId, turnId);
 }
+
+// Where the clock stood at a moment already played, by when it was: what the
+// first move after it found. Null when nothing has moved it since.
+export function instantAt(campaignId: string, at: string): Instant | null {
+  const row = getDatabase()
+    .prepare(
+      `SELECT turn_id, before_json, after_instant, seq FROM clock_moves
+       WHERE campaign_id = ? AND created_at >= ? AND reverted_at IS NULL
+       ORDER BY rowid ASC LIMIT 1`,
+    )
+    .get(campaignId, at) as MoveRow | undefined;
+  return row ? asMove(row).before.instant : null;
+}

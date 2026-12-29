@@ -1,3 +1,4 @@
+import type { SetAsideDraft } from "./draft-keep-logic.ts";
 import type { ArcTrace } from "./arc-relevance.ts";
 import type { LoreTrace } from "./world-lore-logic.ts";
 import { withoutStorytellerSecrets, type StorytellerSecret, type ViewerCaps } from "./viewer.ts";
@@ -141,6 +142,9 @@ export type ContextTrace = {
   // taken off (src/lib/model-client.ts toolsDropped): narration with nothing
   // to call. Absent when every call kept its tools.
   toolsDropped?: number;
+  // The drafts the turn has taken back so far (draft-keep-logic.ts), kept on
+  // its row so a turn that waits on a player's dice still has them.
+  drafts?: SetAsideDraft[];
   // What the turn changed for the table's model, one line each (issue #383,
   // src/lib/dm/model-tuning-logic.ts). Absent when nothing was changed.
   tuning?: string[];
@@ -148,7 +152,8 @@ export type ContextTrace = {
   // historyEnd) may be dropped oldest first when a later call must be fitted
   // again, and the turn's own calls and results start at promptMessages
   // (src/lib/dm/request-fit.ts). Absent on turns taken before it was kept.
-  // answersEnd: in a fight the round's state stands at historyEnd and the
+  // answersEnd: for a narrator that keeps what it read, the round's state
+  // (out of a fight, the few lines of right now) stands at historyEnd and the
   // lines the turn answers follow it, up to here; no fit drops either.
   shape?: { historyStart: number; historyEnd: number; answersEnd?: number; promptMessages: number };
   // Which tools the turn's calls were offered (src/lib/dm/tool-profiles.ts):
@@ -581,6 +586,62 @@ export function fitHistory(entries: HistoryEntry[], allowanceTokens: number, ste
     }
   }
   return { kept, dropped: entries.length - kept.length, tokens, clipped };
+}
+
+// The steady cut for a narrator whose next prompt is sent ahead when a turn
+// ends (src/lib/dm/turn-ahead.ts). That prompt holds the transcript up to the
+// GM's last reply and nothing after it; the turn's own holds the players' new
+// lines and what only the turn says as well. For the two to begin the
+// transcript on the same line, the cut is decided on what both know:
+// - `settled`: how many of the entries stood when the GM last spoke. The cut
+//   is taken on those alone, and never reaches into the lines after them.
+// - `cutTokens`: the room the cut is decided in, which the caller works out
+//   with a fixed share for what follows the transcript, whatever it really
+//   takes.
+// - `fitTokens`: the room there really is, with what really follows.
+// While what follows and the new lines stay within the share, the lines kept
+// fit beside them with the room the turn's own calls need still free. Past
+// the share they take that room first; only when the lines kept, the new
+// lines and what follows no longer fit the window at all is a step more
+// dropped, and another, until they do: the prompt must fit, so there the
+// turn's transcript begins later than the one sent ahead and the turn reads
+// it itself. With nothing left to drop, the plain cut from the newest line
+// takes over.
+export function fitHistoryAhead(
+  entries: HistoryEntry[],
+  allowanceTokens: number,
+  room: { cutTokens: number; fitTokens: number; settled: number },
+): HistoryFit & { clipped: boolean } {
+  const plain = () => fitHistory(entries, Math.max(0, Math.min(allowanceTokens, room.fitTokens)));
+  if (allowanceTokens < 1_024) {
+    return plain();
+  }
+  const costs = entries.map((entry) => estimateTokens(entry.text));
+  const total = costs.reduce((sum, cost) => sum + cost, 0);
+  const settled = Math.max(0, Math.min(entries.length, room.settled));
+  const stood = costs.slice(0, settled).reduce((sum, cost) => sum + cost, 0);
+  const step = Math.min(HISTORY_CUT_STEP_TOKENS, 2 ** Math.floor(Math.log2(allowanceTokens / 2)));
+  const most = Math.max(allowanceTokens, Math.floor(Math.min(room.cutTokens - STEADY_TURN_TOKENS, allowanceTokens + step) / 512) * 512);
+  const startFor = (cut: number) => {
+    let start = 0;
+    let gone = 0;
+    while (start < settled && gone < cut) {
+      gone += costs[start];
+      start += 1;
+    }
+    return { start, gone };
+  };
+  let cut = Math.ceil(Math.max(0, stood - most) / step) * step;
+  let at = startFor(cut);
+  while (total - at.gone > room.fitTokens && at.start < settled) {
+    cut += step;
+    at = startFor(cut);
+  }
+  const kept = entries.slice(at.start);
+  if (total - at.gone > room.fitTokens || !kept.some((entry) => entry.gm)) {
+    return plain();
+  }
+  return { kept, dropped: at.start, tokens: total - at.gone, clipped: false };
 }
 
 // The note at the head of a transcript that had lines left out for room, so

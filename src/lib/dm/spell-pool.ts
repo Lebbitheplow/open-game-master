@@ -7,6 +7,7 @@
 //
 // Imports nothing that imports the cast tools.
 
+import { extendedMeta } from "@/lib/dm/mt-srd-metamagic-logic";
 import { wordedCard } from "@/lib/dm/roll-card";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter, saveEncounter, type EncounterEnemy } from "@/lib/db/encounters";
@@ -63,7 +64,7 @@ export function withPoolLeft(budget: TurnBudget, spell: string, left: number): T
 export function sleepPool(
   campaign: Campaign,
   encounterId: string,
-  caster: Pick<CharacterSheet, "id" | "name">,
+  caster: Pick<CharacterSheet, "id" | "name" | "conditions">,
   enemy: EncounterEnemy,
   spell: string,
   pool: NonNullable<SpellMech["hitPointPool"]>,
@@ -114,7 +115,7 @@ export function sleepPool(
   const landed = laySpellConditionsOnEnemy(
     enemy.id,
     [pool.condition],
-    poolConditionMeta(pool, input.source),
+    extendedMeta(caster, poolConditionMeta(pool, input.source)),
   );
   keep(rolled - enemy.currentHp);
   if (landed.length) {

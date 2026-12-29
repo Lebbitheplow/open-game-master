@@ -137,12 +137,18 @@ export function healSourceNamed(said: readonly string[], sheets: readonly Holder
 }
 
 // The retry a heal gets for healing that is an item's, a feature's or a
-// spell's: the tool that spends it, with the arguments to send.
-export function healElsewhere(source: HealSource, target: { id: string }, amount?: number): ToolError {
+// spell's: the tool that spends it, with the arguments to send. A target of
+// `npc` is someone with no sheet, by the name the call gave: told only to
+// send dice, a model healing a wounded traveller with Lay on Hands sent
+// "10" as dice, was refused again, and left them bleeding (issue 1681).
+export function healElsewhere(source: HealSource, target: { id: string } | { npc: string }, amount?: number): ToolError {
   const who = `characterId "${source.holder.id ?? source.holder.name}"`;
-  const onto = source.holder.id === target.id ? "" : `, targetCharacterId "${target.id}"`;
+  const onto = "npc" in target ? `, targetCharacterId "${target.npc}"` : source.holder.id === target.id ? "" : `, targetCharacterId "${target.id}"`;
   switch (source.kind) {
     case "item":
+      if ("npc" in target) {
+        return { error: `${source.holder.name} carries ${source.item}, and ${target.npc} has no sheet: call remove_item with ${who} and item "${source.item}" to use it up, then tell what it does for ${target.npc}, with no figure. Nothing was used yet.`, retry: true };
+      }
       return { error: `${source.holder.name} carries ${source.item}, and its healing comes from using it up: call use_item with ${who}, item "${source.item}"${onto}. Nothing was healed.`, retry: true };
     case "resource":
       return {
@@ -150,6 +156,9 @@ export function healElsewhere(source: HealSource, target: { id: string }, amount
         retry: true,
       };
     case "spell":
+      if ("npc" in target) {
+        return { error: `${source.spell} is a spell ${source.holder.name} holds, and ${target.npc} has no sheet: call use_spell_slot with ${who}, spell "${source.spell}", onNpc "${target.npc}". Nothing was healed.`, retry: true };
+      }
       return {
         error: `${source.spell} is a spell ${source.holder.name} holds: call heal with spell "${source.spell}" and casterId "${source.holder.id ?? source.holder.name}", no dice or amount, and the server spends the slot and rolls it. Nothing was healed.`,
         retry: true,

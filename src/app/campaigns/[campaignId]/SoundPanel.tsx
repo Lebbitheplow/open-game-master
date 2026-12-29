@@ -111,11 +111,13 @@ function LayerRow({ layer, ambience }: { layer: AmbienceLayerName; ambience: Amb
           <div className="sound-take truncate">
             {noFile
               ? t("No audio for this cue on this server")
-              : take
-                ? `${take.title}${takes.length > 1 ? ` · ${t("take {n} of {total}", { n: snapshot.take, total: takes.length })}` : ""}${repeating ? ` · ${t("on repeat")}` : ""}`
-                : cue
-                  ? cue.blurb
-                  : t("Nothing is playing here.")}
+              : snapshot.hushed
+                ? t("Silent while the music plays")
+                : take
+                  ? `${take.title}${takes.length > 1 ? ` · ${t("take {n} of {total}", { n: snapshot.take, total: takes.length })}` : ""}${repeating ? ` · ${t("on repeat")}` : ""}`
+                  : cue
+                    ? cue.blurb
+                    : t("Nothing is playing here.")}
           </div>
         </div>
         {canRepeat ? (
@@ -412,7 +414,7 @@ export function SoundDialog({
 // table menu: "Sound: Rain, Tavern music", or why there is none.
 export function soundSummary(t: T, ambience: AmbienceAudio): { quiet: boolean; playing: string; tip: string } {
   const quiet = ambience.muted || !ambience.unlocked;
-  const bed = ambience.state.bed ? cueById(ambience.state.bed)?.label : null;
+  const bed = ambience.state.bed && !ambience.playing.bed.hushed ? cueById(ambience.state.bed)?.label : null;
   const music = ambience.state.music ? cueById(ambience.state.music)?.label : null;
   const playing = [bed, music ? t("{name} music", { name: music }) : null].filter(Boolean).join(", ");
   const tip = !ambience.installed

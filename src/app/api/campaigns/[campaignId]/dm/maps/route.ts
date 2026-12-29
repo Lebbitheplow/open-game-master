@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { isErrorResponse, requirePrepAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requirePrepSight } from "@/lib/campaign-api";
 import { MAP_SIZE, MAP_THEMES } from "@/lib/battlemap/generate";
 import { sceneIds } from "@/lib/ambience/catalog";
-import { UVTT_MAX_POINTS, UVTT_SIZE } from "@/lib/battlemap/uvtt";
+import { UVTT_MAX_POINTS, UVTT_MAX_PORTALS } from "@/lib/battlemap/uvtt";
 import { isBackdropPath } from "@/lib/battlemap/backdrop";
 import { skinById } from "@/lib/battlemap/skins";
 import {
@@ -59,10 +59,9 @@ const importSchema = z.object({
   file: z.object({
     resolution: z.object({
       map_origin: z.object({ x: z.number(), y: z.number() }).optional(),
-      map_size: z.object({
-        x: z.number().min(UVTT_SIZE.min).max(UVTT_SIZE.max),
-        y: z.number().min(UVTT_SIZE.min).max(UVTT_SIZE.max),
-      }),
+      // Not bounded here: the converter refuses a size it cannot run before
+      // it does any work, and says which sizes it can.
+      map_size: z.object({ x: z.number(), y: z.number() }),
       pixels_per_grid: z.number().optional(),
     }),
     // Bounded so a hand-built payload cannot ask the converter to walk a
@@ -78,9 +77,18 @@ const importSchema = z.object({
       .array(z.array(z.object({ x: z.number(), y: z.number() })).max(UVTT_MAX_POINTS))
       .max(4000)
       .optional(),
+    // Doors and windows. A field left out here is stripped before the
+    // converter sees it: without `bounds` it cannot tell which wall an
+    // opening is in, and without `closed` a window reads as a door.
     portals: z
-      .array(z.object({ position: z.object({ x: z.number(), y: z.number() }).optional() }))
-      .max(500)
+      .array(
+        z.object({
+          position: z.object({ x: z.number(), y: z.number() }).optional(),
+          bounds: z.array(z.object({ x: z.number(), y: z.number() })).max(16).optional(),
+          closed: z.boolean().optional(),
+        }),
+      )
+      .max(UVTT_MAX_PORTALS)
       .optional(),
     lights: z
       .array(
@@ -114,7 +122,7 @@ export async function GET(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requirePrepAuthority(campaignId, request);
+  const context = await requirePrepSight(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -127,7 +135,7 @@ export async function POST(
 ) {
   const { campaignId } = await params;
   const t = requestT(request);
-  const context = await requirePrepAuthority(campaignId, request);
+  const context = await requirePrepSight(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }

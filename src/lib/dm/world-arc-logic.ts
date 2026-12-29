@@ -1,6 +1,6 @@
 import { stripReasoningArtifacts } from "../story-prompt.ts";
 import { readPlaceStateKind, type PlaceStateKind } from "../world/place-state-logic.ts";
-import { textKey } from "../language/text-logic.ts";
+import { namesPattern, textKey } from "../language/text-logic.ts";
 
 // Pure world-arc logic, kept free of alias imports so node test scripts
 // (scripts/test-world-arcs.mjs) can load it directly.
@@ -106,6 +106,15 @@ export function normalizeRungPlaces(raw: unknown, rungCount: number): RungPlace[
   return out;
 }
 
+// Whether a thread's driver is one of these people: the driver is written as
+// a name, with what they are after a comma or in a clause of its own ("Varn
+// Holst, the last Warden"). A company that outlives its leader ("the cult of
+// Varn Holst") is not the person.
+export function drivenBy(arc: Pick<WorldArc, "driver">, names: readonly string[]): boolean {
+  const driver = textKey(arc.driver.split(/[,;:(]|\s[\u2013\u2014-]\s/u)[0] ?? "");
+  return Boolean(driver) && names.some((name) => textKey(name) === driver);
+}
+
 // The effects of the rung an arc has just reached.
 export function rungPlaceEffects(arc: WorldArc): RungPlace[] {
   // An arc built by hand in a test or an older store may carry none.
@@ -200,6 +209,46 @@ export function advanceWorldArc(arc: WorldArc): {
     arc: { ...arc, rung, status },
     reachedRung: arc.rungs[rung],
   };
+}
+
+// The last rung is "what happens if nobody ever stops it". While somebody is
+// stopping it, it does not happen by dice: an arc one step from its end holds
+// there while the party opposes it, or while it is the story's own antagonist
+// the played story has yet to settle (`storysOwn`, judged by the caller). The
+// run of 2026-12-26 read "the bell shatters, the Tidefather rises" as news
+// while the party rowed out to the finale.
+export function standsAtBrink(arc: WorldArc, storysOwn: boolean): boolean {
+  return arc.status !== "resolved" && arc.rung === arc.rungs.length - 2 && (arc.stance === "opposing" || storysOwn);
+}
+
+// The generation pass is told to keep the party out of every rung; a rung
+// that names a player's hero anyway ("Pip hears rumours of a boat crew that
+// vanished with his pay") is dropped, since it decides what a hero does or
+// learns off screen. A hero is found by full name or first name, as written.
+// Place effects move with their rungs, and an arc left with too few rungs to
+// climb is dropped.
+export function withoutHeroRungs(arcs: WorldArc[], heroNames: readonly string[]): WorldArc[] {
+  const names = heroNames.flatMap((name) => [name.trim(), name.trim().split(/\s+/u)[0]]).filter((name) => name.length >= 3);
+  if (!names.length) {
+    return arcs;
+  }
+  const named = namesPattern(names, "u");
+  return arcs.flatMap((arc) => {
+    const kept = arc.rungs.map((rung, index) => ({ rung, index })).filter((entry) => !named.test(entry.rung));
+    if (kept.length === arc.rungs.length) {
+      return [arc];
+    }
+    if (kept.length < MIN_RUNGS) {
+      return [];
+    }
+    const moved = new Map(kept.map((entry, index) => [entry.index, index]));
+    return [{
+      ...arc,
+      rungs: kept.map((entry) => entry.rung),
+      rung: Math.min(arc.rung, kept.length - 1),
+      places: (arc.places ?? []).flatMap((effect) => (moved.has(effect.rung) ? [{ ...effect, rung: moved.get(effect.rung)! }] : [])),
+    }];
+  });
 }
 
 // Chapter-close stance judgments from the arc refresh pass. Ignoring or

@@ -1,5 +1,7 @@
-import { isErrorResponse, requireMember, requireStoryAuthority, steersStory } from "@/lib/campaign-api";
+import { isErrorResponse, requireMember, requireStoryAuthority, seesGmSide } from "@/lib/campaign-api";
 import { insertFaction, listFactions } from "@/lib/db/factions";
+import { saysOf } from "@/lib/db/world-forge";
+import { withSay } from "@/lib/worldforge/say";
 import { listNpcs } from "@/lib/db/npcs";
 import { getParty } from "@/lib/db/party";
 import { listSheets } from "@/lib/db/sheets";
@@ -27,13 +29,16 @@ export async function GET(
   if (isErrorResponse(context)) {
     return context;
   }
-  const dm = steersStory(context);
+  const dm = seesGmSide(context);
   const party = getParty(campaignId);
   const npcs = listNpcs(campaignId).filter((npc) => !npc.archived);
   const sheets = listSheets(campaignId).filter((sheet) => !sheet.isCompanion);
   // The reader's own characters, and one lent to them to play.
   const mine = new Set(sheets.filter((sheet) => whisperReaders(sheet).includes(context.user.id)).map((sheet) => sheet.id));
-  const factions = listFactions(campaignId).filter((faction) => dm || !faction.hidden).map((faction) => factionView(faction, { party, npcs, sheets, dm, mine }));
+  // How a faction's or a god's name is said, for the row that is its own
+  // (src/lib/worldforge/say.ts).
+  const says = saysOf(campaignId, "faction");
+  const factions = listFactions(campaignId).filter((faction) => dm || !faction.hidden).map((faction) => withSay(factionView(faction, { party, npcs, sheets, dm, mine }), says));
   return Response.json({ factions });
 }
 

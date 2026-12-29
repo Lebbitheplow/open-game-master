@@ -208,6 +208,18 @@ await test("A newcomer the narration names speaks as themselves once the prose a
   assert.deepEqual(wrong.speech, []);
 });
 
+// Issue 1679: the reader said nothing of an innkeeper the narration introduced
+// by name, and his first lines were told in the story's own voice.
+await test("A newcomer the narration introduces by name speaks as themselves though the reader left them out.", async () => {
+  model.pointAt(later);
+  model.script([reply({ text: "The innkeeper — a broad, grey-haired man named Osric Penn who has run this place for years — wipes a mug and looks at Pell.\n\n“Take it off my hands, you mean.” He sets the mug down. “That’s not mine to give.”" })]);
+  model.claims([[]]);
+  const message = await model.turn(later, "I ask about the bounty.");
+  const osric = npcs.getNpcByName(later.campaignId, "Osric Penn");
+  assert.ok(osric, "he is among the people the table knows");
+  assert.deepEqual((message.speech ?? []).map((entry) => [entry.line, entry.speaker.id]), [["Take it off my hands, you mean.", osric.id], ["That’s not mine to give.", osric.id]]);
+});
+
 await test("Lines already in the transcript find their speaker once the table knows them, and a stored line keeps its own.", async () => {
   castForSeat(later.campaignId, true);
   const old = later.say("dm", "Old Brannoc squints at you. “Haven’t seen your face before.” He spits.");
@@ -217,7 +229,8 @@ await test("Lines already in the transcript find their speaker once the table kn
     seq: (await import("../src/lib/db/campaigns.ts")).allocateSeq(later.campaignId),
     authorType: "dm",
     content: "“Out,” says Old Brannoc. “And take Pell with you.”",
-    speech: [{ line: "And take Pell with you.", speaker: { kind: "npc", id: "someone", name: "Someone Else" } }],
+    // Stored under someone the passage names, as every reading stores a line.
+    speech: [{ line: "And take Pell with you.", speaker: { kind: "npc", id: "someone", name: "Pell the Elder" } }],
   });
   const brannoc = npcs.upsertNpc({ campaignId: later.campaignId, name: "Old Brannoc" });
   await until(() => (messages.getCampaignMessage(old.id).speech ?? []).length > 0);
@@ -225,7 +238,7 @@ await test("Lines already in the transcript find their speaker once the table kn
   await until(() => (messages.getCampaignMessage(kept.id).speech ?? []).length > 1);
   assert.deepEqual(
     messages.getCampaignMessage(kept.id).speech.map((entry) => `${entry.speaker.name}: ${entry.line}`),
-    ["Someone Else: And take Pell with you.", "Old Brannoc: Out,"],
+    ["Pell the Elder: And take Pell with you.", "Old Brannoc: Out,"],
     "the stored speaker stands; only the line nobody spoke is read",
   );
 
@@ -247,6 +260,85 @@ await test("Lines already in the transcript find their speaker once the table kn
   assert.equal(await rereadSpeakers(later.campaignId), 0, "a second read finds nothing more");
 });
 
+await test("A line stored under a person its passage never names is nobody's again, and is read like any other.", async () => {
+  // The run's passage (arc run 2026-12-26, F206): a hero's own lines stored
+  // under the dead mentor whose planned name began with the hero's.
+  const hero = later.addHero({ name: "Ilvane Merrow", class: "wizard", level: 3 });
+  const maerin = { kind: "npc", id: "gone-row", name: "Ilvane's mentor Maerin (deceased)" };
+  const corl = npcs.upsertNpc({ campaignId: later.campaignId, name: "Corl", gender: "Male" });
+  const seq = async () => (await import("../src/lib/db/campaigns.ts")).allocateSeq(later.campaignId);
+  const ward = messages.insertCampaignMessage({
+    campaignId: later.campaignId,
+    seq: await seq(),
+    authorType: "dm",
+    content: "Ilvane's light catches the sigil rings set into the ceiling beams. “It is a ward,” she says, and her voice is very steady in the dark. “Not a haunting. Osseth bound something beneath the chapel with this ring.”",
+    speech: [
+      { line: "It is a ward,", speaker: maerin },
+      { line: "Not a haunting. Osseth bound something beneath the chapel with this ring.", speaker: maerin },
+    ],
+  });
+  // A line whose speaker the passage does name is left as it is stored,
+  // whoever the words around it point to, and so is a line of another take.
+  const shore = messages.insertCampaignMessage({
+    campaignId: later.campaignId,
+    seq: await seq(),
+    authorType: "dm",
+    content: "Ilvane cuts straight to Corl, the old ferryman. Corl looks at her. “Three. Since the bell stopped.”",
+    speech: [
+      { line: "Three. Since the bell stopped.", speaker: { kind: "npc", id: "second-row", name: "Ferryman Corl" } },
+      { line: "A line of a take the table never read.", speaker: maerin },
+    ],
+  });
+  assert.equal(await rereadSpeakers(later.campaignId), 1);
+  assert.deepEqual(messages.getCampaignMessage(ward.id).speech, [], "the hero's lines are no longer the mentor's; a party character is given none by a re-read");
+  assert.deepEqual(messages.getCampaignMessage(shore.id).speech.map((entry) => entry.speaker.name), ["Ferryman Corl", "Ilvane's mentor Maerin (deceased)"]);
+  assert.equal(await rereadSpeakers(later.campaignId), 0, "a second read finds nothing more");
+  assert.ok(hero.id && corl.id);
+});
+
+await test("A planned person the table already tracks under a shorter name is that person: no second row, and the planned name is theirs.", async () => {
+  // The run's pair (arc run 2026-12-26, F207): the table met "Hobb", the
+  // plan then named "Ferryman Hobb", the reader gave him a line by that name
+  // and a second person was registered.
+  const table = await openWorld({ gameSettings: { ttsEnabled: false } });
+  model.pointAt(table);
+  const hero = table.addHero({ name: "Pip Tansy", class: "rogue", level: 3 });
+  const hobb = npcs.upsertNpc({ campaignId: table.campaignId, name: "Hobb", gender: "Male", trait: "A weathered old ferryman who has rowed this lake for forty years." });
+  setStoryArc(
+    table.campaignId,
+    normalizeStoryArc({
+      premise: "A drowned bell rings again.",
+      beats: [{ text: "Cross the lake.", status: "active", act: 1 }, { text: "Go under.", act: 1 }],
+      cast: [
+        { name: "Ferryman Hobb", role: "the town's ferryman and reluctant ally", agenda: "Row his dead son back across." },
+        { name: "Young Hobb", role: "Hobb's young son, who walked into the water", agenda: "Be found." },
+      ],
+    }),
+  );
+  const people = () => npcs.listNpcs(table.campaignId).map((npc) => npc.name).sort();
+  // The reader names him as the plan does; the line is the tracked Hobb's.
+  model.script([reply({ text: "Hobb looks at the lake and then back. “Three. Since the bell stopped.”" })]);
+  model.claims([[{ kind: "speaker", name: "Ferryman Hobb", quote: "Three. Since the bell stopped." }]]);
+  const told = await model.turn(table, "Who has gone in?", hero.id);
+  assert.deepEqual(told.speech, [{ line: "Three. Since the bell stopped.", speaker: { kind: "npc", id: hobb.id, name: "Hobb" } }]);
+  assert.deepEqual(people(), ["Hobb"]);
+  const offered = model.readerRequests.at(-1).messages[1].content;
+  assert.match(offered, /for Hobb \(also: Ferryman Hobb\)/, "one speaker, with the planned name as another name of his");
+  assert.doesNotMatch(offered, /plan:\w+" for Ferryman Hobb/);
+  // The narrator registering the planned name updates the one row and links it to the plan.
+  const set = await table.invoke("set_npc", { name: "Ferryman Hobb", location: "the wharf" });
+  assert.equal(set.result?.npc, "Hobb", set.error);
+  const row = npcs.getNpcByName(table.campaignId, "Ferryman Hobb");
+  assert.deepEqual([row.id, row.location, row.aliases, Boolean(row.arcCastId)], [hobb.id, "the wharf", ["Ferryman Hobb"], true]);
+  assert.equal(row.agency.goals.ambition, "Row his dead son back across.", "the plan's agenda is his");
+  // Somebody the record does not call that is somebody else.
+  const son = await table.invoke("set_npc", { name: "Young Hobb", gender: "Male" });
+  assert.equal(son.result?.npc, "Young Hobb", son.error);
+  assert.deepEqual(people(), ["Hobb", "Young Hobb"]);
+  model.pointAt(world);
+  table.close();
+});
+
 await test("A person's prose is read from its words: structure at every table, pronouns at an English one.", () => {
   const text = "Marla looks up. She smiles. “Sit.”";
   assert.deepEqual(personLines(world.campaign(), text), [], "an Italian table follows no English pronoun");
@@ -256,6 +348,40 @@ await test("A person's prose is read from its words: structure at every table, p
   const venn = npcs.upsertNpc({ campaignId: english.campaignId, name: "Marla Venn", gender: "Female" });
   assert.deepEqual(personLines(english.campaign(), text), [{ line: "Sit.", speaker: { kind: "npc", id: venn.id, name: "Marla Venn" } }]);
   assert.deepEqual(personLines(english.campaign(), "No one speaks."), []);
+});
+
+await test("A paragraph that names one person keeps their lines from another the reader guessed, and a stranger's second line stays the stranger's.", async () => {
+  const table = await openWorld({ gameSettings: { ttsEnabled: false } });
+  const hero = table.addHero({ name: "Sarnivax", class: "fighter", level: 3 });
+  const thessaly = npcs.upsertNpc({ campaignId: table.campaignId, name: "Thessaly", gender: "Female" });
+  const ibbeth = npcs.upsertNpc({ campaignId: table.campaignId, name: "Ibbeth", gender: "Female" });
+  const quill = npcs.upsertNpc({ campaignId: table.campaignId, name: "Mother Quill", gender: "Female" });
+  model.pointAt(table);
+  const told = async (text, claims) => {
+    model.script([reply({ text })]);
+    model.claims([claims.map(([ref, quote]) => ({ kind: "speaker", ref, quote }))]);
+    return said(await model.turn(table, "I listen.", hero.id));
+  };
+  // The run's own passages (arc run 2026-12-28, #78).
+  assert.deepEqual(
+    await told(
+      'Thessaly watches the tiefling not write what she knows, and her jaw sets a little. "You asked me what the lamp did when it went," she says, and she is looking at Sarnivax now, not Ibbeth. "I will tell you the rest of it."',
+      [[ibbeth.id, "You asked me what the lamp did"], [ibbeth.id, "I will tell you the rest of it"]],
+    ),
+    ["Thessaly: You asked me what the lamp did when it went,", "Thessaly: I will tell you the rest of it."],
+  );
+  assert.deepEqual(
+    await told('The keeper waits, hands folded on the cloth. "Well?" she says. "What does a jar like yours cost?"', [[quill.id, "What does a jar like yours cost"]]),
+    [],
+    "the keeper's second line is not a teacher's who is elsewhere",
+  );
+  // The reader's word stands where the paragraph names its person too.
+  assert.deepEqual(
+    await told('Thessaly looks at Ibbeth. "I will tell you," she says.', [[ibbeth.id, "I will tell you"]]),
+    ["Ibbeth: I will tell you,"],
+  );
+  model.pointAt(world);
+  table.close();
 });
 
 await test("A narrated passage spoken as one person has no lines of anyone's; an agent's keeps the reader's; a person's is read from its words.", () => {

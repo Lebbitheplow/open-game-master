@@ -64,6 +64,14 @@ export default {
     const table = ids.splitLineTables[viewport];
     await page.addInitScript(plant);
     if (app) await page.evaluate(plant);
+    // A host with a model to ask: Suggest stands in the message box's row
+    // whenever the GM is not at work, and gives its place to the GM's status.
+    await page.route("**/api/capabilities**", async (route) => {
+      const response = await route.fetch();
+      const body = await response.json().catch(() => ({}));
+      if (body.story) body.story = { ...body.story, configured: true, reachable: true };
+      await route.fulfill({ response, json: body });
+    });
     const send = (type, payload) => page.evaluate(([name, data]) => window.__story.send(name, data), [type, payload]);
     const openTable = async () => {
       await t.open(`/campaigns/${table}`);
@@ -72,6 +80,8 @@ export default {
       await log.waitFor({ state: "visible", timeout: 30_000 });
       return log;
     };
+
+    const boxHeight = async () => (await page.locator(`${root}[data-tour="composer-modes"]`).locator("visible=true").first().boundingBox()).height;
 
     const inBothThemes = async (what) => {
       for (const theme of ["light", "dark"]) {
@@ -101,6 +111,8 @@ export default {
         pane.scrollTop += top - (box.top + box.height / 2) + 4;
       }, markTop);
       await sleep(200);
+      check((await page.locator(`${root}.session-status`).locator("visible=true").count()) === 1, "the GM's status stands where Suggest was");
+      const boxBefore = await boxHeight();
       const before = await topOf(log, MARK);
       // Every frame from the landing on: a jump put right a moment later is
       // still a jump.
@@ -131,6 +143,14 @@ export default {
       });
       const row = log.locator(`[data-message-id="${id}"]`);
       await row.waitFor({ state: "attached", timeout: 10_000 });
+      // The apps read the host's answer before the stand-in above was in place
+      // and keep it for half a minute: the website speaks for both.
+      if (!app) {
+        const suggest = page.locator(`${root}[data-suggest-ask]`).locator("visible=true");
+        await eventually(() => suggest.count(), { label: "Suggest back in its place" });
+        const boxAfter = await boxHeight();
+        check(Math.abs(boxAfter - boxBefore) <= 1, `the message box is as tall with Suggest as with the GM's status (${boxBefore} and ${boxAfter})`);
+      }
       const entrance = await row.locator(".session-dm").evaluate((el) => getComputedStyle(el).animationName);
       await sleep(900);
       const tops = await page.evaluate(() => {

@@ -153,6 +153,12 @@ export const TAIL_CONDITION_EFFECTS: ConditionEffectRow[] = [
     summary: "Regenerate: 1 hit point back at the start of each of its turns.",
   },
   {
+    // The floor is glib-tongue.ts's, on every Charisma check (rolls.ts).
+    id: "glibness",
+    match: ["glibness"],
+    summary: "Glibness: a d20 below 15 counts as 15 on their Charisma checks, and magic that would tell whether they speak the truth says they do.",
+  },
+  {
     id: "mind_blank",
     match: ["mind blank"],
     summary: "Mind Blank: immune to psychic damage and to being charmed.",

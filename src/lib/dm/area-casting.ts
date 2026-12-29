@@ -20,16 +20,22 @@ import { getBattleMapForEncounter } from "@/lib/db/battle-maps";
 import type { SpellZone } from "@/lib/battlemap/zones";
 import { zoneRowFor, type ZoneNamed } from "@/lib/battlemap/zones-spells";
 import { budgetApplies } from "@/lib/dm/action-budget";
-import { areaProblem, creaturesInBlast, creaturesInLaidZone, spellAreaShape, type AreaShape } from "@/lib/dm/aoe-shape";
+import { areaProblem, creaturesInBlast, creaturesInLaidZone, spellAreaShape, type AreaShape, type Standing } from "@/lib/dm/aoe-shape";
+import { areaAtSlot } from "@/lib/battlemap/area-shape";
+import { petRefParts } from "@/lib/battlemap/pet-ref";
 import type { XY } from "@/lib/battlemap/types";
+import { layPlayersArea, zoneAreaShape, type LaidArea } from "@/lib/dm/area-lay";
+import { sculptedIds } from "@/lib/dm/caster-features";
+import { sideOf } from "@/lib/dm/combatant";
+import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { openCastOf, withOpenCast, type OpenCast } from "@/lib/dm/cast-rules";
 import { textKey } from "@/lib/language/text-logic";
 import { currentCombatantId, storeBudget } from "@/lib/dm/turn-budget";
 import { liveZones, saveZones, publishZones } from "@/lib/dm/zone-store";
 import type { ToolError } from "@/lib/dm/tool-errors";
-import { spellFactsFor, spellMechanicsFor } from "@/lib/content";
+import { spellFactsFor, spellMechanicsFor, spellSchoolFor } from "@/lib/content";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
-import { factsAsCast } from "@/lib/dm/mt-srd-metamagic";
+import { carefulIds, factsAsCast } from "@/lib/dm/mt-srd-metamagic";
 
 type Target = { id: string; name: string };
 
@@ -165,12 +171,13 @@ export function boardCatch(input: {
   runsAs?: string;
   slotLevel?: number | null;
   placement: { at?: XY; toward?: XY };
-}): { caught: { enemyIds: string[]; characterIds: string[] } | ToolError | null; blast: AreaShape | null } | null {
+}): { caught: Standing | ToolError | null; blast: AreaShape | null } | null {
   const named = { spell: input.spell, ...(input.runsAs ? { runsAs: input.runsAs } : {}) };
   if (!boardCatchesCast(input.authors, input.caster.id, named)) {
     return null;
   }
-  const blast = spellAreaShape(input.spell, input.authors);
+  const printed = spellAreaShape(input.spell, input.authors);
+  const blast = printed ? areaAtSlot(printed, input.slotLevel) : null;
   if (blast) {
     // Measured as this caster casts it (Distant Spell: mt-srd-metamagic.ts).
     const range = factsAsCast(getSheetById(input.caster.id), spellFactsFor(input.spell, input.authors))?.range;
@@ -194,6 +201,59 @@ export function boardCatch(input: {
     blast: null,
     caught: creaturesInLaidZone({ encounterId: input.encounterId, casterId: input.caster.id, label: input.spell, spell: named, slotLevel: input.slotLevel, ...input.placement }),
   };
+}
+
+// A player's area whose call names its creatures, laid on the board
+// (area-lay.ts). Null where the board does not decide it: no board, a spell
+// with no area, a wall or an area that starts at its caster and lasts.
+export function layNamedArea(campaign: Campaign, encounter: Encounter, input: {
+  caster: CharacterSheet;
+  spell: string;
+  named: ZoneNamed;
+  slotLevel: number | null;
+  enemies: Array<{ id: string; displayName: string }>;
+  characters: Array<{ id: string; name: string }>;
+  // The pets it names on squares of their own, by board ref (pet-ref.ts).
+  pets?: Array<{ id: string; name: string }>;
+  placement: { at?: XY; toward?: XY };
+  // The placement is the one the player's card picked (card-aim.ts).
+  chosen?: boolean;
+  spared?: string[];
+}): LaidArea | ToolError | null {
+  const authors = spellAuthorsFor(campaign);
+  const row = zoneRowFor(input.named);
+  const printed = row ? zoneAreaShape(input.named) : spellAreaShape(input.spell, authors);
+  if (!printed) {
+    return null;
+  }
+  const facts = factsAsCast(input.caster, spellFactsFor(input.spell, authors));
+  const side = (kind: "enemy" | "sheet", id: string) => sideOf(encounter, kind, id) === "party";
+  const everyone = [
+    ...input.enemies.map((enemy) => ({ id: enemy.id, name: enemy.displayName, friend: side("enemy", enemy.id) })),
+    ...input.characters.map((sheet) => ({ id: sheet.id, name: sheet.name, friend: side("sheet", sheet.id) })),
+    ...(input.pets ?? []).map((pet) => ({ ...pet, friend: side("sheet", pet.id) })),
+  ];
+  const area = { ...areaAtSlot(printed, input.slotLevel), self: printed.self || facts?.range.kind === "self" };
+  // The caster of an area that starts at them is never in it.
+  const caught = everyone.filter((entry) => !(area.self && entry.id === input.caster.id));
+  const level = input.slotLevel ?? facts?.level ?? 1;
+  return layPlayersArea({
+    encounter,
+    caster: { id: input.caster.id, name: input.caster.name },
+    label: input.spell,
+    area,
+    rangeFeet: facts?.range.kind === "feet" ? facts.range.feet : null,
+    foes: caught.filter((entry) => !entry.friend),
+    friends: caught.filter((entry) => entry.friend),
+    placement: input.placement,
+    chosen: input.chosen,
+    catchesAll: !row || Boolean(row.catchesWhenLaid),
+    // A pet has no place on the casting's list of the spared: it makes its save.
+    spares: (all) => {
+      const ids = all.filter((id) => !petRefParts(id));
+      return [...sculptedIds(input.caster, spellSchoolFor(input.spell, authors), level, ids, input.spared), ...carefulIds(input.caster, ids, input.spared)];
+    },
+  });
 }
 
 // The first creature of an aoe_damage call the held area may not strike now.

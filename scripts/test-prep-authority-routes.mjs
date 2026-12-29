@@ -72,7 +72,7 @@ const as = (user) => {
 };
 
 as(lead);
-const created = await call(campaignsRoute, "POST", { title: "The Salt Road", gameSettings: { dmMode: "ai" } });
+const created = await call(campaignsRoute, "POST", { title: "The Salt Road", gameSettings: { dmMode: "ai", playUnspoiled: false } });
 assert.equal(created.status, 201, JSON.stringify(created.json));
 const campaignId = created.json.campaign.id;
 getDatabase()

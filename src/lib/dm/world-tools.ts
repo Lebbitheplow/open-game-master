@@ -1,3 +1,4 @@
+import { clockTimeOf, minutesUntil } from "@/lib/dm/scene-time-logic";
 import { turnLedger, writeTurnLedger } from "@/lib/dm/turn-marks";
 import { authoredPaceFactor } from "@/lib/srd/authored-effects";
 import { z } from "zod";
@@ -20,9 +21,12 @@ import {
   treasureTierForCr,
 } from "@/lib/srd/treasure";
 import type { ObjectMaterial, ObjectSize } from "@/lib/srd/objects";
-import { damageObject } from "@/lib/dm/object-damage";
+import { damageObject, type ObjectOdds } from "@/lib/dm/object-damage";
 import { CONVEYANCES, forcedMarchSaveDc, forcedMarchSpan, NORMAL_TRAVEL_HOURS, paceEffect, sailsThroughTheNight, travelLeg, vesselMph, type TravelPace } from "@/lib/srd/travel";
-import { tickWorldTimeskip } from "@/lib/dm/world-tick";
+import { rollDisturbance, tickWorldTimeskip } from "@/lib/dm/world-tick";
+import { disturbanceNote } from "@/lib/dm/world-tick-logic";
+import { planRest } from "@/lib/dm/rest-until-logic";
+import { skyMomentOf } from "@/lib/dm/sun-logic";
 import { pactMoment } from "@/lib/dm/pacts";
 import { readUneaseTells } from "@/lib/dm/conscience-voice";
 import { NATURAL_TERRAINS } from "@/lib/dm/roll-about";
@@ -34,10 +38,11 @@ import { publishTitleCard } from "@/lib/dm/scene-state";
 import { handleApplyHazard } from "@/lib/dm/hazard-tools";
 import { describeWeather, weatherExposure, weatherTravelFactor } from "@/lib/srd/weather";
 import type { Weather } from "@/lib/scene/state";
-import { advance, ADVANCE_UNITS, describeDuration, describeInstant, restMinutes } from "@/lib/dm/calendar";
-import { passRestingDays, restingDaysLine, restingDaysResult } from "@/lib/dm/rest-benefits";
+import { advance, ADVANCE_UNITS, describeDuration, describeInstant, MINUTES_PER_DAY, restMinutes, toldInstant } from "@/lib/dm/calendar";
+import { longRestCountsFrom, passRestingDays, restingDaysLine, restingDaysResult } from "@/lib/dm/rest-benefits";
 import { handleTakeRest } from "@/lib/dm/rest-tools";
 import { insertCampaignMessage } from "@/lib/db/messages";
+import { marchedOn } from "@/lib/dm/march-place";
 import { planCrossing, settleCrossing } from "@/lib/dm/realm-travel";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
@@ -145,7 +150,7 @@ export const worldTools: ToolDef[] = [
     function: {
       name: "damage_object",
       description:
-        "Resolve blows at an inanimate object (a door, a chest, a rope, a window) against the DMG object table: give its name, material and size, or an explicit ac and hp. Out of a fight, blows strikes again and again until it breaks. Objects are immune to poison and psychic damage. A Wall of Ice is struck a section at a time: name it 'Wall of Ice' and give the section, 10 feet each. The server uses a section's AC 12 and 30 HP, doubles fire, and when it breaks opens its squares and lays the frigid air. A net holding a creature is 'Net' (its ground id if two): 5 slashing frees it.",
+        "Resolve blows at an inanimate object (a door, a chest, a rope, a window) against the DMG object table: give its name, material and size, or an explicit ac and hp. Out of a fight a character strikes until it breaks; the time passes. Objects are immune to poison and psychic damage. A Wall of Ice is struck a section at a time: name it 'Wall of Ice' and give the section, 10 feet each. The server uses a section's AC 12 and 30 HP, doubles fire, and when it breaks opens its squares and lays the frigid air. A net holding a creature is 'Net' (its ground id if two): 5 slashing frees it.",
       parameters: {
         type: "object",
         additionalProperties: false,
@@ -168,7 +173,7 @@ export const worldTools: ToolDef[] = [
             type: "integer",
             minimum: 1,
             maximum: MAX_BLOWS,
-            description: `Blows struck one after another out of a fight, stopping when it breaks; ${MAX_BLOWS} to strike until it does. Default: 1.`,
+            description: "1 for a single blow when something presses. Default: until it breaks, out of a fight.",
           },
           reason: { type: "string", description: "Short note on what is being broken." },
         },
@@ -181,7 +186,7 @@ export const worldTools: ToolDef[] = [
     function: {
       name: "travel",
       description:
-        "Resolve overland travel: a journey of several days in one call (days), or one stretch of marching (hours or miles). Each day is the pace's 8 hours and the night's camp, a rest by take_rest's rules. Hours marched past 8 in a day are a forced march (a failed save is a level of exhaustion); hours riding aboard are not. Snow or a storm slows the march; a fast pace is -5 passive Perception; only a slow pace allows stealth, so Stealth checks are refused at a normal or fast pace. It moves no one on the map: when the leg ends somewhere the story names, that place is a move_party call.",
+        "Resolve overland travel: a journey of several days in one call (days), or one stretch (hours or miles). A day is at most 8 hours, those already walked counted, and the night's camp, a rest by take_rest's rules. Hours past 8 are a forced march (a failed save is a level of exhaustion); hours riding aboard are not. Snow or a storm slows the march; a fast pace is -5 passive Perception; only a slow pace allows stealth: Stealth checks are refused at any other. It moves no one on the map: when the leg ends somewhere the story names, that place is a move_party call.",
       parameters: {
         type: "object",
         additionalProperties: false,
@@ -190,12 +195,12 @@ export const worldTools: ToolDef[] = [
             type: "integer",
             minimum: 1,
             maximum: MAX_TRAVEL_DAYS,
-            description: "A journey of this many days: each day 8 hours on the road, each night in camp. Give this, hours or miles.",
+            description: "Give this, hours or miles.",
           },
-          hours: { type: "integer", description: "Hours on the road for one stretch; the server adds the hours already marched that day. A halt between legs is take_rest or pass_time." },
+          hours: { type: "integer", description: "Hours on the road; with days, the hours walked each day. A halt is take_rest or pass_time." },
           miles: {
             type: "number",
-            description: "Miles to cover instead of hours, up to one day's leg. The server works out the hours from the pace, ground and weather.",
+            description: "Miles instead of hours, up to one day's leg. The server works out the hours.",
           },
           terrain: {
             type: "string",
@@ -206,13 +211,14 @@ export const worldTools: ToolDef[] = [
           pace: {
             type: "string",
             enum: ["fast", "normal", "slow"],
-            description: "Travel pace. Default: 'normal'.",
+            description: "Default: 'normal'.",
           },
           aboard: {
             type: "string",
             enum: [...CONVEYANCES],
-            description: "What the travellers ride in, if not on foot or horse. Riders aboard are not marching (no forced march); a boat makes its own speed at any pace; big ships sail through the night on a journey of days.",
+            description: "What the travellers ride in, if not on foot or horse. Riders aboard are not marching (no forced march); a boat makes its own speed at any pace; big ships sail on through the night.",
           },
+          forcedMarch: { type: "boolean", description: "The players, told the price, chose to march past 8 hours." },
           characterIds: {
             type: "array",
             items: { type: "string" },
@@ -233,7 +239,7 @@ export const worldTools: ToolDef[] = [
     function: {
       name: "pass_time",
       description:
-        "Move the in-world clock forward when nothing else accounts for the time (waiting out a storm, a long conversation); a night's sleep is take_rest. Pass all the time the story tells. Travel, rests and downtime already advance the clock themselves, so do not call it alongside them. Time only moves forward.",
+        "Move the in-world clock forward (waiting until an hour, hours of talk or work); a night's sleep is take_rest. Travel, rests and downtime move the clock themselves. Time only moves forward.",
       parameters: {
         type: "object",
         additionalProperties: false,
@@ -244,11 +250,12 @@ export const worldTools: ToolDef[] = [
             enum: ["minutes", "hours", "days", "weeks"],
             description: "Unit of the amount. Default: 'hours'.",
           },
+          until: { type: "string", description: "Or the clock time to wait until: '23:00'." },
           water: WATER_PROPERTY,
           meal: MEAL_PROPERTY,
           reason: { type: "string", description: "Short note on what filled the time." },
         },
-        required: ["amount"],
+        required: [],
       },
     },
   },
@@ -472,6 +479,30 @@ export function handleRollTreasure(
 
 // A character's own attack against an object's AC, and damage the object
 // keeps between blows when it is named (src/lib/dm/object-damage.ts).
+//
+// Out of a fight, a character at a named object works until it breaks
+// (SRD 5.1, Objects: "given enough time and the right tools, characters can
+// destroy any destructible object"). One blow used to be the whole attempt
+// unless the call asked for more: a half-orc with a crowbar, no foe near and
+// all the time in the world, missed a small brass thing once (11 against AC
+// 19) and the table was told "the metal was not made to break" (arc run
+// 2026-12-26, F171). Now a few blows are rolled for real, and what is left
+// gives way after the time the rest of the work takes, which the clock
+// moves by. It fails outright only when the weapon cannot harm the object
+// at all (damage it is immune to, a threshold above the hardest blow, a net
+// that only a blade cuts). `blows` is the GM's way to say something presses:
+// 1 is a single blow. In a fight nothing changes: a blow a call, on a turn.
+
+// How many blows are rolled for real before the rest is told as time: more
+// than this drew a roll card each and decided nothing the time does not.
+const WORKED_BLOWS = 5;
+// A round a blow (SRD 5.1, The Order of Combat: a round is 6 seconds).
+const BLOW_SECONDS = 6;
+// The longest the work runs by itself. Past an hour it is the players'
+// choice to spend the day on it, so the GM is told how long it looks and
+// nothing more is struck.
+const WORK_MINUTES_MOST = 60;
+
 export function handleDamageObject(
   rawArguments: string,
   campaign: Campaign | null = null,
@@ -483,28 +514,46 @@ export function handleDamageObject(
   } catch {
     return damageObject(campaign, turn, rawArguments);
   }
-  if (typeof raw !== "object" || raw === null || Array.isArray(raw) || !("blows" in raw)) {
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) {
     return damageObject(campaign, turn, rawArguments);
   }
-  const blows = z.coerce.number().int().min(1).max(MAX_BLOWS).safeParse(raw.blows);
+  const sent = raw as Record<string, unknown>;
+  const named = typeof sent.name === "string" && Boolean(sent.name.trim());
+  // With time to spare: a character, a named object, no fight, and no word
+  // from the GM that it is one blow.
+  const withTime = !("blows" in sent) && named && typeof sent.characterId === "string" && Boolean(sent.characterId.trim()) && campaign !== null && !getActiveEncounter(campaign.id);
+  if (!("blows" in sent) && !withTime) {
+    return damageObject(campaign, turn, rawArguments);
+  }
+  const blows = withTime ? { success: true as const, data: WORKED_BLOWS } : z.coerce.number().int().min(1).max(MAX_BLOWS).safeParse(sent.blows);
   if (!blows.success) {
     return { error: `blows is how many blows to strike, 1 to ${MAX_BLOWS}.`, retry: true };
   }
-  const blow = Object.fromEntries(Object.entries(raw).filter(([key]) => key !== "blows"));
+  const blow = Object.fromEntries(Object.entries(sent).filter(([key]) => key !== "blows"));
   if (blows.data === 1) {
     return damageObject(campaign, turn, JSON.stringify(blow));
   }
-  if (typeof blow.name !== "string" || !blow.name.trim()) {
+  if (!named) {
     return { error: "Several blows strike the same object: name it, so its damage adds up between them. Nothing was rolled.", retry: true };
   }
   if (campaign && getActiveEncounter(campaign.id)) {
     return { error: "In a fight each blow is one of the character's attacks: one blow a call, on their turn. Nothing was rolled.", retry: true };
   }
+  // What the blows can do at all, asked before the first is struck: a thing
+  // the weapon cannot harm is told so, with no roll card for a blow that
+  // could never count.
+  const odds = withTime ? damageObject(campaign, turn, JSON.stringify(blow), true) : null;
+  // An answer with no odds in it is the whole answer: the call was at fault,
+  // or the object is already broken and there is nothing to strike.
+  if (odds && !odds.odds) {
+    return odds;
+  }
+  const reading = (odds?.odds ?? null) as ObjectOdds | null;
   const struck: Record<string, unknown>[] = [];
   // Damage the object is immune to never adds up: one blow says so, and
   // nineteen more drew nineteen roll cards of nothing.
   let immune = false;
-  for (let count = 0; count < blows.data; count += 1) {
+  for (let count = 0; count < (reading && !reading.canHarm ? 1 : blows.data); count += 1) {
     const result = damageObject(campaign, turn, JSON.stringify(blow));
     struck.push(result);
     immune = result.immune === true;
@@ -516,17 +565,64 @@ export function handleDamageObject(
   if (typeof last.error === "string") {
     return struck.length === 1 ? last : { ...last, blows: struck };
   }
+  const kept = last.damageTaken !== undefined ? { damageTaken: last.damageTaken, hpLeft: last.hpLeft } : {};
+  if (!withTime || !campaign || !reading) {
+    return {
+      ok: true,
+      blows: struck,
+      broken: last.broken === true,
+      ...kept,
+      note:
+        last.broken === true
+          ? `It breaks on blow ${struck.length}. Narrate the blows and it giving way.`
+          : immune
+            ? "It is immune to that damage, so no blow of it can break it. Narrate it holding."
+            : `${struck.length} blows and it still stands. Narrate the effort.`,
+    };
+  }
+  if (!reading.canHarm) {
+    return {
+      ok: true,
+      blows: struck,
+      broken: false,
+      ...kept,
+      note: `No amount of this can break it: ${reading.why}. Narrate it holding, and that it will take another way (another tool, another kind of force, a key).`,
+    };
+  }
+  // The blows it would still take, by what one comes to on average.
+  const hpLeft = last.broken === true ? 0 : Number(last.hpLeft ?? reading.hpLeft);
+  const more = hpLeft > 0 ? Math.ceil(hpLeft / Math.max(reading.perBlow, 0.01)) : 0;
+  const minutes = Math.max(1, Math.ceil(((struck.length + more) * BLOW_SECONDS) / 60));
+  if (minutes > WORK_MINUTES_MOST) {
+    return {
+      ok: true,
+      blows: struck,
+      broken: false,
+      ...kept,
+      note: `It can be broken this way, but at this rate it is about ${describeDuration(minutes)} of work. Nothing more was struck and no time passed: tell the players how long it looks, and let them choose (pass_time for the hours, then strike again).`,
+    };
+  }
+  // What is left gives way: the same door the blows came through, so the
+  // board, a wall's section or a net is settled as a last blow settles it.
+  const gave = more > 0 ? damageObject(campaign, turn, JSON.stringify({ name: sent.name, section: sent.section, bound: sent.bound, damage: String(Math.max(hpLeft, Number(sent.threshold) || 0, 1) * 4), damageType: reading.type || "bludgeoning" })) : last;
+  // Blows that broke it as they were rolled took a few breaths, and no clock
+  // moves for those: only the work past them is time the table is told of.
+  const passed = more > 0 ? handlePassTime(campaign, turn?.id ?? "", JSON.stringify({ amount: minutes, unit: "minutes", reason: String(sent.reason ?? "").trim() || `breaking ${String(sent.name).trim()}` }), listSheets(campaign.id)) : null;
+  const clock = passed && typeof passed.error !== "string" ? { passed: passed.passed, now: passed.now } : {};
   return {
     ok: true,
     blows: struck,
-    broken: last.broken === true,
-    ...(last.damageTaken !== undefined ? { damageTaken: last.damageTaken, hpLeft: last.hpLeft } : {}),
+    broken: gave.broken === true,
+    damageTaken: gave.damageTaken,
+    hpLeft: gave.hpLeft,
+    ...(Array.isArray(gave.notes) && gave !== last ? { notes: gave.notes } : {}),
+    ...clock,
     note:
-      last.broken === true
-        ? `It breaks on blow ${struck.length}. Narrate the blows and it giving way.`
-        : immune
-          ? "It is immune to that damage, so no blow of it can break it. Narrate it holding."
-          : `${struck.length} blows and it still stands. Narrate the effort.`,
+      gave.broken !== true
+        ? `${struck.length} blows and it still stands. Narrate the effort.`
+        : more > 0
+          ? `With nothing pressing they keep at it, and it breaks after about ${describeDuration(minutes)} of work. Narrate the effort and it giving way${"now" in clock ? "; the clock has moved" : ""}.`
+          : `It breaks on blow ${struck.length}. Narrate the blows and it giving way.`,
   };
 }
 
@@ -552,11 +648,8 @@ const travelSchema = z.object({
   // kind, a new one is a sea route, and a pass or a portal is charted from
   // the realms screen. Kept for a caller that knows the way it means.
   by: z.enum(["sea", "road", "portal"]).optional(),
-  // The players chose to march on past 8 hours in a day (unaskedForcedMarch
-  // below). Offered to nobody, as `by` is (the 48K tool budget), and named to
-  // nobody either: a model on llama-server can send only the fields its
-  // schema lists, so the players' word is taken from the turn it comes in.
-  // Kept for a caller that knows the table chose (the dice sweep).
+  // The players, told the price, chose to march on past 8 hours in a day
+  // (unaskedForcedMarch below).
   forcedMarch: z.boolean().optional(),
 });
 
@@ -575,8 +668,10 @@ function tableNote(campaign: Campaign, content: string) {
 }
 
 const passTimeSchema = z.object({
-  amount: z.coerce.number().int().min(1).max(10000),
+  amount: z.coerce.number().int().min(1).max(10000).optional(),
   unit: z.enum(ADVANCE_UNITS).default("hours"),
+  // A clock time to wait until, in place of an amount ("23:00").
+  until: fittedText(20).optional(),
   water: z.enum(["plenty", "half", "none"]).optional(),
   meal: mealArg.optional(),
   reason: fittedText(200).optional(),
@@ -591,10 +686,10 @@ const passTimeSchema = z.object({
 // "Revert this turn" (audit/revert-turn): the turn's moves are kept
 // (src/lib/db/clock-moves.ts), and the revert puts the instant back with the
 // sheet changes the time made, all audited (issue #622).
-// "1 hour passes", "10 minutes pass": describeDuration names one unit, so
-// its count alone says whether the verb is singular.
+// "1 hour passes", "10 minutes pass", "3 hours 20 minutes pass": singular
+// only for one of one unit.
 function passVerb(minutes: number): string {
-  return Number.parseInt(describeDuration(minutes), 10) === 1 ? "passes" : "pass";
+  return [1, 60, MINUTES_PER_DAY, 7 * MINUTES_PER_DAY].some((unit) => unit === Math.round(minutes)) ? "passes" : "pass";
 }
 
 export function handlePassTime(
@@ -607,10 +702,20 @@ export function handlePassTime(
   try {
     args = passTimeSchema.parse(JSON.parse(rawArguments || "{}"));
   } catch (error) {
-    const refused = badArguments(`Invalid arguments: pass_time needs an amount and a unit.`, error, rawArguments);
+    const refused = badArguments(`Invalid arguments: pass_time needs an amount and a unit, or until with a clock time.`, error, rawArguments);
     return { ...refused, error: `${refused.error}${mealRefused(rawArguments) ? ` ${MEAL_REFUSAL}` : ""}` };
   }
-  const span = advance(0, args.amount, args.unit);
+  // "Wait until 11 at night" is a clock time, and the sum to it is the
+  // server's: asked for hours, a storyteller told to wait until evening slept
+  // the party at once instead (arc run 2026-12-26, #27).
+  const untilMinute = args.until?.trim() ? clockTimeOf(args.until) : null;
+  if (args.until?.trim() && untilMinute === null) {
+    return { error: `pass_time's until is a clock time such as "23:00" or "6am"; "${args.until.trim()}" is not one. Send it again, or an amount and a unit. Nothing moved: the clock is as it was.`, retry: true };
+  }
+  if (untilMinute === null && args.amount === undefined) {
+    return { error: `pass_time needs an amount (with a unit), or until with a clock time such as "23:00". Nothing moved: the clock is as it was.`, retry: true };
+  }
+  const span = untilMinute !== null ? advance(0, minutesUntil(getClock(campaign.id).instant, untilMinute), "minutes") : advance(0, args.amount ?? 1, args.unit);
   if ("error" in span) {
     return span;
   }
@@ -628,13 +733,21 @@ export function handlePassTime(
     setWaterRation(campaign.id, args.water);
   }
   const before = getClock(campaign.id);
+  // Whether something finds them while they wait is asked first, so the clock
+  // stops where it happens and the rest of the wait is theirs to go on with
+  // (arc run 2026-12-28, #33). A wait of days is not cut into pieces: what
+  // comes, comes as it ends. The off-screen world moves once per four hours,
+  // the same rate travel uses.
+  const stretches = Math.min(24, Math.floor(span.minutes / (4 * 60)));
+  const found = stretches > 0 ? rollDisturbance(campaign.id, { minutes: span.minutes, stretches, step: 60 }) : null;
+  const waited = found !== null && span.minutes <= MINUTES_PER_DAY ? found : span.minutes;
   // Every character's lifestyle is charged for the dawns below, so those
   // dawns feed whoever keeps one up.
   const lifestyle = Object.fromEntries(listSheets(campaign.id).map((sheet) => [sheet.id, 0]));
   // A whole day waited out is a day slept through: each ends in the night's
   // long rest for the party (rest-benefits.ts), with no more time and no
   // second lifestyle. A night alone is take_rest.
-  const moved = passRestingDays(campaign, turnId, sheets, span.minutes, { meal: Boolean(args.meal), lifestyle }, args.reason?.trim() || "the days waited out");
+  const moved = passRestingDays(campaign, turnId, sheets, waited, { meal: Boolean(args.meal), lifestyle }, args.reason?.trim() || "the days waited out");
   if ("error" in moved) {
     return moved;
   }
@@ -646,10 +759,10 @@ export function handlePassTime(
   const living = dawns
     ? listSheets(campaign.id).map((sheet) => chargeLifestyle(campaign, sheet.id, dawns)?.line).filter((line): line is string => Boolean(line))
     : [];
-  // A stretch of time is a timeskip: the off-screen world moves once per
-  // four hours, the same rate travel uses.
   const ticks = Math.min(24, Math.floor(moved.minutes / (4 * 60)));
-  const disturbed = ticks > 0 ? tickWorldTimeskip(campaign.id, ticks, "wait") : null;
+  if (ticks > 0) {
+    tickWorldTimeskip(campaign.id, ticks);
+  }
   // The sky moves with the clock: a new day rolls new weather.
   const sky = refreshSky(campaign.id, { before, minutes: moved.minutes });
   tableNote(
@@ -668,7 +781,7 @@ export function handlePassTime(
     // A commanded undead's hourly save (ar-ws-command-hours.ts), rolled the same way.
     ...(moved.hourSaves.length ? { hourlySaves: moved.hourSaves } : {}),
     // Something found the party while the time passed (world-tick-logic.ts).
-    ...(disturbed ? { disturbed } : {}),
+    ...(found !== null ? { disturbed: disturbanceNote("wait", describeDuration(waited), waited < span.minutes ? describeDuration(span.minutes - waited) : null) } : {}),
   };
 }
 
@@ -704,8 +817,12 @@ export function handleTravel(
       ? { error: "No traveller: characterIds names nobody at this table. Use characterIds from GAME STATE, or leave it out for the whole party. Nothing moved: the clock and the march are as they were.", retry: true }
       : { error: "Nobody at this table can travel: it has no characters yet. Nothing moved: the clock and the march are as they were.", refused: "rules" };
   }
-  if (args.days !== undefined && (args.hours !== undefined || args.miles !== undefined)) {
-    return { error: "travel takes days, hours or miles: one of them. Nothing moved: the clock and the march are as they were.", retry: true };
+  if (args.days !== undefined && args.miles !== undefined) {
+    return { error: "travel takes days (with hours, how long they walk each day), hours or miles. Nothing moved: the clock and the march are as they were.", retry: true };
+  }
+  const restHours = restMinutes(nightRest(campaign), campaign.gameSettings.variantRules.restVariant) / 60;
+  if (args.days !== undefined && args.hours !== undefined && args.hours + restHours > 24) {
+    return { error: `${args.hours} hours on the road each day leave no ${describeDuration(restHours * 60)} for the night's rest. Send days with ${24 - restHours} hours or fewer. Nothing moved: the clock and the march are as they were.`, retry: true };
   }
   // A crossing to another realm, or the rest of one under way (issue 1352,
   // src/lib/dm/realm-travel.ts): its days run through the same day-and-camp
@@ -722,7 +839,9 @@ export function handleTravel(
     const { to: _to, realm: _realm, by: _by, hours: _hours, miles: _miles, ...rest } = args;
     void [_to, _realm, _by, _hours, _miles];
     const voyage = travelDays(campaign, turn, { ...rest, days: crossing.days, aboard: crossing.aboard ?? args.aboard }, travellers, sheets, sheetsById);
-    const travelled = typeof voyage.days === "number" ? voyage.days : 0;
+    // The miles of the days sailed, and of the hours of a day something cut
+    // short.
+    const travelled = roadHours(voyage) / dayOnTheRoad(campaign, crossing.aboard ?? args.aboard);
     const settled = settleCrossing(campaign, crossing, travelled);
     return {
       ...voyage,
@@ -737,6 +856,44 @@ export function handleTravel(
   return travelStretch(campaign, turn, args, travellers, sheets, sheetsById);
 }
 
+// The rest a camp of the road holds: the long one, or a short where a long
+// rest is longer than the night (Gritty Realism's week).
+function nightRest(campaign: Campaign): "long" | "short" {
+  return restMinutes("long", campaign.gameSettings.variantRules.restVariant) <= CAMP_MINUTES ? "long" : "short";
+}
+
+// The hours of a day under way. A ship crewed to stand watches sails on
+// through the evening and the night (src/lib/srd/travel.ts
+// sailsThroughTheNight): each day is under way for the hours the night's rest
+// leaves, and the rest is taken aboard while she sails on. A walked day, a
+// wagon's or a rowboat's is 8 hours.
+function dayOnTheRoad(campaign: Campaign, aboard: z.infer<typeof travelSchema>["aboard"]): number {
+  const restHours = restMinutes(nightRest(campaign), campaign.gameSettings.variantRules.restVariant) / 60;
+  return sailsThroughTheNight(aboard) ? Math.max(NORMAL_TRAVEL_HOURS, Math.floor(24 - restHours)) : NORMAL_TRAVEL_HOURS;
+}
+
+function roadHours(journey: ToolResult): number {
+  const legs = Array.isArray(journey.legs) ? (journey.legs as ToolResult[]) : [];
+  return legs.reduce((sum, leg) => sum + (typeof leg.hours === "number" ? leg.hours : 0), 0);
+}
+
+// The hours each traveller can still walk today with none of them on a
+// forced march, `most` at the outside.
+function hoursLeftToday(travellers: readonly CharacterSheet[], clock: ReturnType<typeof getClock>, most: number): number {
+  let hours = most;
+  for (const sheet of travellers) {
+    const earlier = (clock.marched ?? []).filter((leg) => leg.ids.includes(sheet.id));
+    while (hours > 0) {
+      const span = forcedMarchSpan(earlier, clock.instant + hours * 60, hours, clock.longRests?.[sheet.id]);
+      if (span.to < span.from) {
+        break;
+      }
+      hours -= 1;
+    }
+  }
+  return hours;
+}
+
 function travelDays(
   campaign: Campaign,
   turn: DmTurn,
@@ -746,57 +903,74 @@ function travelDays(
   sheetsById: Map<string, CharacterSheet>,
 ): ToolResult {
   const variant = campaign.gameSettings.variantRules.restVariant;
-  const night = restMinutes("long", variant) <= CAMP_MINUTES ? "long" : "short";
-  // A ship crewed to stand watches sails on through the evening and the
-  // night (src/lib/srd/travel.ts sailsThroughTheNight): each day is under way
-  // for the hours the night's rest leaves, and the rest is taken aboard while
-  // she sails on. A walked day, a wagon's or a rowboat's is 8 hours.
+  const night = nightRest(campaign);
   const sailing = sailsThroughTheNight(args.aboard);
-  const restHours = restMinutes(night, variant) / 60;
-  const dayHours = sailing ? Math.max(NORMAL_TRAVEL_HOURS, Math.floor(24 - restHours)) : NORMAL_TRAVEL_HOURS;
-  const nightMiles = sailing ? Math.round((vesselMph(args.aboard) ?? 0) * restHours * 2) / 2 : 0;
+  const rest = restMinutes(night, variant);
+  const dayHours = sailing ? dayOnTheRoad(campaign, args.aboard) : (args.hours ?? NORMAL_TRAVEL_HOURS);
+  const nightMiles = sailing ? Math.round((vesselMph(args.aboard) ?? 0) * (rest / 60) * 2) / 2 : 0;
   const legs: ToolResult[] = [];
   const nights: ToolResult[] = [];
-  for (let count = 1; count <= args.days; count += 1) {
+  // The evening in camp, then the night's rest to the next morning. The world
+  // and the sky move with the evening as with pass_time. A ship under sail
+  // spent the evening in the day's leg. False when the journey stops there.
+  const camp = (minutes: number): boolean => {
+    if (!sailing && minutes > rest) {
+      const dusk = getClock(campaign.id);
+      const evening = advanceClock(campaign.id, minutes - rest, "minutes", { resting: true });
+      if ("error" in evening) {
+        return false;
+      }
+      tickWorldTimeskip(campaign.id, Math.max(1, Math.floor(evening.minutes / (4 * 60))));
+      refreshSky(campaign.id, { before: dusk, minutes: evening.minutes });
+    }
+    // Only the travellers camp: whoever stayed behind rests on their own.
+    const slept = handleTakeRest(campaign, turn.id, JSON.stringify({ kind: night, reason: sailing ? "the night aboard" : "the night's camp" }), travellers, sheetsById, null, true);
+    nights.push(sailing && typeof slept.error !== "string" ? { ...slept, sailedOn: nightMiles } : slept);
+    return typeof slept.error !== "string" && typeof slept.disturbed !== "string";
+  };
+  // The first day is what is left of today: a party that had walked an hour
+  // that morning was sent eight more, refused as a forced march, and then
+  // marched it on the call sent again (arc run 2026-12-28, #14). The camp
+  // after a day cut short runs to the morning.
+  const today = args.aboard || args.forcedMarch || dayHours > NORMAL_TRAVEL_HOURS ? dayHours : hoursLeftToday(travellers, getClock(campaign.id), dayHours);
+  let onTheRoad = true;
+  // The players chose to push on for the days this call names, at the price
+  // they were told: it holds from one day to the next until a save fails.
+  let chosen = false;
+  if (today < 1) {
+    onTheRoad = camp(minutesToMorning(campaign, travellers, rest));
+  }
+  for (let count = 1; onTheRoad && count <= args.days; count += 1) {
+    const hours = count === 1 && today >= 1 ? today : dayHours;
     // The meal is the journey's first: it covers one dawn, not one a day.
-    const leg = travelStretch(campaign, turn, { ...args, hours: dayHours, meal: count === 1 ? args.meal : undefined }, travellers, sheets, sheetsById);
+    const leg = travelStretch(campaign, turn, { ...args, hours, meal: count === 1 ? args.meal : undefined }, travellers, sheets, sheetsById, chosen);
     legs.push(leg);
+    chosen = args.forcedMarch === true && leg.forcedMarch === true && !(leg.results as Array<{ failed?: boolean }> | undefined)?.some((entry) => entry.failed);
     // Something that finds the party on the road or in camp stops the
     // journey there: the table plays it out before the road goes on.
     // So does a forced march a failed save halted: the players choose there.
     if (typeof leg.error === "string" || typeof leg.disturbed === "string" || leg.halted === true || count === args.days) {
       break;
     }
-    // The evening in camp, then the night's rest to the next morning. The
-    // world and the sky move with the evening as with pass_time. A ship
-    // under sail spent the evening in the day's leg.
-    if (!sailing) {
-      const dusk = getClock(campaign.id);
-      const evening = advanceClock(campaign.id, CAMP_MINUTES - restMinutes(night, variant), "minutes");
-      if ("error" in evening) {
-        break;
-      }
-      tickWorldTimeskip(campaign.id, Math.floor(evening.minutes / (4 * 60)));
-      refreshSky(campaign.id, { before: dusk, minutes: evening.minutes });
-    }
-    // Only the travellers camp: whoever stayed behind rests on their own.
-    const rest = handleTakeRest(campaign, turn.id, JSON.stringify({ kind: night, reason: sailing ? "the night aboard" : "the night's camp" }), travellers, sheetsById);
-    nights.push(sailing && typeof rest.error !== "string" ? { ...rest, sailedOn: nightMiles } : rest);
-    if (typeof rest.error === "string" || typeof rest.disturbed === "string") {
-      break;
-    }
+    onTheRoad = camp(hours < dayHours ? minutesToMorning(campaign, travellers, rest) : (24 - hours) * 60);
   }
   // A first day refused moved nothing: its refusal is the answer.
-  if (legs.length === 1 && typeof legs[0].error === "string") {
+  if (legs.length === 1 && !nights.length && typeof legs[0].error === "string") {
     return legs[0];
   }
-  // A day a failed save halted was not travelled whole.
+  // A day a failed save halted, or something cut short, was not travelled whole.
   const haltedLeg = legs.find((leg) => leg.halted === true);
-  const travelled = legs.filter((leg) => typeof leg.error !== "string" && leg.halted !== true).length;
+  const travelled = legs.filter((leg) => typeof leg.error !== "string" && leg.halted !== true && leg.stoppedAfter === undefined).length;
   const stopped = [...legs, ...nights].find((result) => typeof result.error === "string");
   const disturbed = [...legs, ...nights].map((result) => result.disturbed).find((note): note is string => typeof note === "string");
   // "1 night", never "1 nights".
   const nightsTold = nights.length === 1 ? "1 night" : `${nights.length} nights, each`;
+  const shorter =
+    today < 1
+      ? " They had walked their 8 hours today, so they camped first."
+      : today < dayHours
+        ? ` The first day was ${today} hour${today === 1 ? "" : "s"}: they had walked the rest of its 8 already.`
+        : "";
   return {
     ok: true,
     days: travelled,
@@ -804,16 +978,25 @@ function travelDays(
     nights,
     ...(disturbed ? { disturbed } : {}),
     ...(haltedLeg ? { halted: true } : {}),
-    note: haltedLeg && !disturbed
+    note: `${haltedLeg && !disturbed
       ? `The journey stopped on day ${legs.length} of ${args.days}: ${typeof haltedLeg.note === "string" ? haltedLeg.note : "a failed save halted the forced march."} The rest of the road is a new travel call once the players have chosen.`
       : disturbed
-      ? `The journey stopped after ${travelled} of ${args.days} days, ${nights.length} ${nights.length === 1 ? "night" : "nights"} in camp: something found the party (disturbed). Narrate what was travelled up to it, then play it out; the rest of the road is a new travel call afterwards.`
+      ? `The journey stopped after ${travelled} of ${args.days} whole days, ${nights.length} ${nights.length === 1 ? "night" : "nights"} in camp: something found the party (disturbed). Narrate what was travelled up to it, then play it out; the rest of the road is a new travel call afterwards.`
       : typeof stopped?.error === "string"
         ? `The journey stopped after ${travelled} of ${args.days} days: ${stopped.error} Narrate what was travelled.`
         : sailing
           ? `${args.days} days aboard the ${args.aboard}, under way day and night: ${nightsTold} with a ${night} rest aboard while she sailed on ${nightMiles} miles more. Narrate the voyage from the legs and the nights.`
-          : `${args.days} days on the road, ${nightsTold} in camp with a ${night} rest. Narrate the journey from the legs and the nights.`,
+          : `${args.days} days on the road, ${nightsTold} in camp with a ${night} rest. Narrate the journey from the legs and the nights.`}${shorter}`,
   };
+}
+
+// The camp after a day's walk that ended early, to first light: long enough
+// for the night's rest, and for it to count.
+function minutesToMorning(campaign: Campaign, travellers: CharacterSheet[], rest: number): number {
+  const clock = getClock(campaign.id);
+  const sunrise = skyMomentOf(clock).sun.sunrise;
+  const ids = travellers.map((sheet) => sheet.id);
+  return planRest({ start: clock.instant, length: rest, until: { minute: sunrise * 60, daybreak: true }, countsFrom: longRestCountsFrom(campaign.id, ids, 0), helps: true }).minutes;
 }
 
 // A leg the AI sends past a traveller's 8 hours of marching today, with no
@@ -825,14 +1008,11 @@ function travelDays(
 // (play-test 2026-12-19). A person running the table is not held, nor a
 // leg ridden aboard.
 //
-// The players' word is the turn that follows: a leg refused here goes
-// through when it comes again in a later turn with the clock where it
-// stood, since the table has spoken in between. It was first a field the
-// model was to send back (forcedMarch), which the default local model
-// cannot do: llama-server holds a call to the fields its schema lists, and
-// gpt-oss-20b answered the players' "we push on" three times of three with
-// the same leg and no field, so the march the table chose was refused for
-// good. A restart forgets the question, and it is asked once more.
+// The players' word is `forcedMarch`, and it is taken once the price has been
+// put to them in an earlier turn with the clock where it stood. The call sent
+// again used to be their word by itself: "Seven hours a day" was answered
+// with the same refused leg, eight forced hours and two failed saves (arc run
+// 2026-12-28, #14). A restart forgets the question, and it is asked once more.
 //
 // The answer stays on record until the clock moves: a leg held for a
 // player's own dice is run again from its start (held-call.ts), and with
@@ -841,6 +1021,13 @@ function travelDays(
 // (forcedHourSaves) is the same question put by the road itself, so it is
 // recorded here too and the players' "we push on" is not asked twice.
 const marchesAsked = new Map<string, { instant: number; turnId: string }>();
+
+// Whether the question was put in this turn and nothing has moved since: the
+// road is the players' to choose, and what is cast for it waits on them.
+export function marchAskedIn(campaignId: string, turnId: string): boolean {
+  const asked = marchesAsked.get(campaignId);
+  return asked?.turnId === turnId && asked.instant === toldInstant(getClock(campaignId));
+}
 
 function unaskedForcedMarch(
   campaignId: string,
@@ -851,7 +1038,7 @@ function unaskedForcedMarch(
   legHours: number,
   legMinutes: number,
 ): ToolResult | null {
-  if (turn.actor !== "ai" || args.aboard || args.forcedMarch === true) {
+  if (turn.actor !== "ai" || args.aboard) {
     return null;
   }
   const end = before.instant + legMinutes;
@@ -869,10 +1056,19 @@ function unaskedForcedMarch(
     return null;
   }
   const asked = marchesAsked.get(campaignId);
-  if (asked && asked.instant === before.instant && asked.turnId !== turn.id) {
+  // By told time (calendar.ts toldInstant): the minutes of the scene in
+  // which the players answered are not the clock having moved on.
+  const told = Boolean(asked && asked.instant === toldInstant(before) && asked.turnId !== turn.id);
+  if (told && args.forcedMarch === true) {
     return null;
   }
-  marchesAsked.set(campaignId, { instant: before.instant, turnId: turn.id });
+  if (told) {
+    return {
+      error: `This leg is a forced march: ${past} hour${past === 1 ? "" : "s"} of it past 8 today. The players were told its price last turn. If their newest posts choose to push on, send this call again with forcedMarch true; if they stop or camp, a shorter leg or take_rest. Nothing moved: the clock and the march are as they were.`,
+      retry: true,
+    };
+  }
+  marchesAsked.set(campaignId, { instant: toldInstant(before), turnId: turn.id });
   const left = Math.max(0, legHours - past);
   // With the day's 8 hours already marched there is no shorter leg to offer
   // ("stop after no more marching"). Naming a destination is not the choice,
@@ -881,7 +1077,7 @@ function unaskedForcedMarch(
   // as a GM would before a march that can kill.
   const choices = left ? `camp first (take_rest), stop after ${left} hour${left === 1 ? "" : "s"}, or push on` : "camp first (take_rest) or push on";
   return {
-    error: `This leg is a forced march: the travellers have marched ${marched} hours today, and ${legHours} more would take ${past} hour${past === 1 ? "" : "s"} past 8, each a Constitution save that costs a level of exhaustion on a failure, and the march halts at the first one failed. Nothing moved: the clock and the march are as they were. Tell the players that price and ask whether they ${choices}; the choice is theirs, so end this reply on the question. Once they answer that they push on, send this call again and it goes through.`,
+    error: `This leg is a forced march: the travellers have marched ${marched} hours today, and ${legHours} more would take ${past} hour${past === 1 ? "" : "s"} past 8, each a Constitution save that costs a level of exhaustion on a failure, and the march halts at the first one failed. Nothing moved: the clock and the march are as they were. Tell the players that price and ask whether they ${choices}; the choice is theirs, so end this reply on the question. Once they answer that they push on, send this call again with forcedMarch true.`,
     retry: true,
   };
 }
@@ -974,6 +1170,8 @@ function travelStretch(
   travellers: CharacterSheet[],
   sheets: CharacterSheet[],
   sheetsById: Map<string, CharacterSheet>,
+  // A later day of a forced march the players chose (travelDays).
+  chosen = false,
 ): ToolResult {
   // Aboard a vessel the party makes her speed, with no fast-pace penalty
   // and no slow-pace stealth (SRD 5.1, Mounts and Vehicles): her pace is a
@@ -1016,7 +1214,7 @@ function travelStretch(
   // Asked before the water is set, so a refused leg moves nothing: its
   // ration stayed on the clock though the refusal said nothing had moved,
   // and "plenty" on a leg that never happened cleared a shortage.
-  const asked = unaskedForcedMarch(campaign.id, turn, args, travellers, before, legHours, leg.minutes);
+  const asked = chosen ? null : unaskedForcedMarch(campaign.id, turn, args, travellers, before, legHours, leg.minutes);
   if (asked) {
     return asked;
   }
@@ -1035,14 +1233,29 @@ function travelStretch(
     setWaterRation(campaign.id, args.water);
   }
 
+  // Whether something finds them on the road is asked before the clock moves:
+  // the leg ends there, with the miles walked so far (arc run 2026-12-28,
+  // #33). A forced march has rolled its hours' saves by now, so what finds
+  // that one waits at its end.
+  const wholeLeg = leg;
+  const found = rollDisturbance(campaign.id, { minutes: leg.minutes, stretches: Math.max(1, Math.round(legHours / 4)), step: 60 });
+  if (found !== null && found < leg.minutes && !march) {
+    const upTo = travelLeg({ pace, terrain, hours: found / 60, weatherFactor, paceFactor, ...(mph ? { mph } : {}) });
+    if (!("error" in upTo)) {
+      leg = upTo;
+      legHours = upTo.hours;
+    }
+  }
+  const cutShort = leg.minutes < wholeLeg.minutes && found !== null;
+  const disturbed = found === null ? null : disturbanceNote("journey", describeDuration(leg.minutes), cutShort ? describeDuration(wholeLeg.minutes - leg.minutes) : null);
   // A journey is a timeskip: the off-screen world moves roughly once per
   // four hours on the road (world arcs, NPC goals; zero model calls).
-  const disturbed = tickWorldTimeskip(campaign.id, Math.max(1, Math.round(legHours / 4)), "journey");
+  tickWorldTimeskip(campaign.id, Math.max(1, Math.round(legHours / 4)));
 
   // The hours the party spent on the road are hours the world spent too, so
   // the clock moves with them. Before this the in-world date never changed
   // no matter how far anyone walked.
-  const moved = advanceClock(campaign.id, leg.minutes, "minutes", { meal: Boolean(args.meal) });
+  const moved = advanceClock(campaign.id, leg.minutes, "minutes", { meal: Boolean(args.meal), onTheRoad: args.land !== "underdark" });
   const now = "error" in moved ? "" : describeInstant(moved.clock.calendar, moved.clock.instant);
   // The hours past 8 this leg adds to each traveller's day (SRD 5.1, Forced
   // March), counted with the legs they marched before it that day: a hero
@@ -1140,6 +1353,11 @@ function travelStretch(
         ? "A slow pace lets the party travel stealthily if they wish."
         : "A normal pace carries no perception penalty, and like a fast one it allows no stealth: Stealth checks are refused until the march ends.";
 
+  // Where the map has them after it, for the whole party's walk
+  // (march-place.ts). A crossing between realms lands them itself.
+  const afoot = listSheets(campaign.id).filter((sheet) => !sheet.summon);
+  const mapNote = !getClock(campaign.id).journey && afoot.every((sheet) => travellers.some((traveller) => traveller.id === sheet.id)) ? marchedOn(campaign.id, leg.miles) : "";
+
   const minutesOnRoad = "error" in moved ? null : moved.minutes;
   if (extra <= 0) {
     journeyNote(campaign, minutesOnRoad, args.reason, now);
@@ -1148,12 +1366,13 @@ function travelStretch(
       pace,
       ...(args.aboard ? { aboard: args.aboard } : {}),
       hours: legHours,
+      ...(cutShort ? { stoppedAfter: describeDuration(leg.minutes), hoursAsked } : {}),
       forcedMarch: false,
       passivePerceptionMod: effect.passivePerceptionMod,
       ...(now ? { now } : {}),
       ...weatherOutcome,
       ...(disturbed ? { disturbed } : {}),
-      note: `${args.aboard ? `Riding aboard the ${args.aboard} is not marching: these hours add nothing to a forced march.` : "A day within 8 hours of marching; no exhaustion."} ${paceNote}${weatherNotes.length ? ` ${weatherNotes.join(" ")}` : ""}`,
+      note: `${args.aboard ? `Riding aboard the ${args.aboard} is not marching: these hours add nothing to a forced march.` : "A day within 8 hours of marching; no exhaustion."} ${paceNote}${weatherNotes.length ? ` ${weatherNotes.join(" ")}` : ""}${mapNote}`,
     };
   }
 
@@ -1205,9 +1424,9 @@ function travelStretch(
     ...(disturbed ? { disturbed } : {}),
     note:
       (halted
-        ? `Forced march halted: at hour ${8 + forced.to} of the day's march (DC ${dc}) ${worn.join(", ")} failed the save and gained a level of exhaustion (server-applied).${exhaustionDeaths(results)} The march stopped there, after ${legHours} of the ${hoursAsked} hours asked for: ${left} hour${left === 1 ? "" : "s"} of the road ${left === 1 ? "is" : "are"} left. Narrate the march up to the halt, then ask the players whether they camp (take_rest) or push on; the choice is theirs, so end this reply on the question. Once they answer that they push on, a new travel call goes through.`
+        ? `Forced march halted: at hour ${8 + forced.to} of the day's march (DC ${dc}) ${worn.join(", ")} failed the save and gained a level of exhaustion (server-applied).${exhaustionDeaths(results)} The march stopped there, after ${legHours} of the ${hoursAsked} hours asked for: ${left} hour${left === 1 ? "" : "s"} of the road ${left === 1 ? "is" : "are"} left. Narrate the march up to the halt, then ask the players whether they camp (take_rest) or push on; the choice is theirs, so end this reply on the question. Once they answer that they push on, send a new travel call with forcedMarch true.`
         : worn.length
           ? `Forced march (the day's march reaches ${8 + forced.to} hours, one save for each hour past 8, up to DC ${dc}): ${worn.join(", ")} failed and gained a level of exhaustion for each failed hour (server-applied).${exhaustionDeaths(results)}`
-          : `Forced march (the day's march reaches ${8 + forced.to} hours, one save for each hour past 8, up to DC ${dc}): everyone holds up.`) + ` ${paceNote}${weatherNotes.length ? ` ${weatherNotes.join(" ")}` : ""}`,
+          : `Forced march (the day's march reaches ${8 + forced.to} hours, one save for each hour past 8, up to DC ${dc}): everyone holds up.`) + ` ${paceNote}${weatherNotes.length ? ` ${weatherNotes.join(" ")}` : ""}${mapNote}`,
   };
 }

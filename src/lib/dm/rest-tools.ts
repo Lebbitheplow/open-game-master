@@ -9,23 +9,28 @@ import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { publishWithSeq } from "@/lib/events";
 import { computeSheetDerived } from "@/lib/srd";
-import { rechargeOf, resourceDef, resourceLevel } from "@/lib/srd/class-resources";
+import { rechargeOf, resourceDef } from "@/lib/srd/class-resources";
 import {
   defaultShortRestDice,
   settleAttuning,
   shortRestResourcePatch,
 } from "@/lib/dm/rest-logic";
 import { resolveSheetRef } from "@/lib/dm/rolls";
-import { tickWorldTimeskip } from "@/lib/dm/world-tick";
+import { rollDisturbance, tickWorldTimeskip } from "@/lib/dm/world-tick";
+import { disturbanceNote } from "@/lib/dm/world-tick-logic";
+import { courseOfRest, courseWords } from "@/lib/dm/rest-plan";
 import { departureNote, departureOpenings } from "@/lib/dm/departure";
 import { pactMoment } from "@/lib/dm/pacts";
 import { readUneaseTells } from "@/lib/dm/conscience-voice";
-import { advanceClock, getClock, inShortRestWindow, openShortRestWindow, recordRestEnds, setTravelPace } from "@/lib/db/clock";
+import { advanceClock, getClock, inShortRestWindow, openShortRestWindow, recordRestEnds, setBrokenRest, setTravelPace } from "@/lib/db/clock";
 import { meanwhileMinutes, spendMeanwhile } from "@/lib/dm/party-split";
 import { getDmTurn } from "@/lib/db/dm-turns";
 import { claimWindowRestDice, partyChefDie, partySongOfRestDie, playerChoosesHitDice, spendHitDice, windowRestDice } from "@/lib/dm/hit-dice";
+import { healCeiling } from "@/lib/dm/afflictions";
+import { hitDiceLeft } from "@/lib/srd/hit-dice-left";
+import { aiPlaysSheet } from "@/lib/dm/companion-command";
 import { declaredThisTurn, firstWordThisTurnAt, lastNarration, wordsThisTurn } from "@/lib/dm/player-word";
-import { asksAboutHitDice, hitDiceInWords } from "@/lib/dm/hit-dice-words-logic";
+import { asksAboutHitDice, asksForRecovery, hitDiceInWords } from "@/lib/dm/hit-dice-words-logic";
 import { playerIdOf } from "@/lib/lent-character-logic";
 import { listAuditSince } from "@/lib/db/sheet-audit";
 import { MEAL_PROPERTY, MEAL_REFUSAL, mealArg, mealRefused } from "@/lib/dm/supplies-logic";
@@ -33,14 +38,17 @@ import { chargeLifestyle } from "@/lib/dm/lifestyle";
 import { dawnsBetween } from "@/lib/dm/item-charges";
 import { refreshSky } from "@/lib/dm/sky";
 import { publishTitleCard } from "@/lib/dm/scene-state";
+import type { DayPart } from "@/lib/scene/state";
 import { describeDuration, describeInstant, restMinutes } from "@/lib/dm/calendar";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { authoredRestTempHp } from "@/lib/dm/authored-turns";
-import { auditRest, grantLongRest, restlessIds, whoGainsLongRest } from "@/lib/dm/rest-benefits";
+import { auditRest, grantLongRest, longRestCountsFrom, restlessIds, whoGainsLongRest } from "@/lib/dm/rest-benefits";
+import { clockTimeFrom } from "@/lib/dm/scene-time-logic";
 import { NIGHTMARE_REST } from "@/lib/dm/nightmare-curse-logic";
 import { argumentsRefusal, type ToolResult } from "@/lib/dm/tool-errors";
+import { fittedText } from "@/lib/dm/fitted-text";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
-import { recoverSlotLevels, regainedLine } from "@/lib/dm/genre-a-slots";
+import { regainedLine, slotsBackFrom } from "@/lib/dm/genre-a-slots";
 import { talkingCure } from "@/lib/dm/genre-b-mystery-rest";
 
 // The rest engine: short rests spend hit dice with real server rolls, long
@@ -76,6 +84,7 @@ export const takeRestTool: ToolDef = {
             required: ["characterId", "dice"],
           },
         },
+        until: { type: "string", description: "When it ends, if the players said: 'first light', '06:00'." },
         meal: MEAL_PROPERTY,
         reason: { type: "string", description: "The rest, in a few words." },
       },
@@ -86,11 +95,22 @@ export const takeRestTool: ToolDef = {
 
 export const restTools: ToolDef[] = [takeRestTool];
 
+// The card a long rest ends on, by the part of the day it ended in.
+const REST_CARD_TITLE: Record<DayPart, string> = {
+  dawn: "Dawn",
+  morning: "Dawn",
+  day: "Afternoon",
+  dusk: "Dusk",
+  evening: "Evening",
+  night: "Night",
+};
+
 const restArgsSchema = z.object({
   kind: z.enum(["short", "long"]),
   spend: z
     .array(z.object({ characterId: z.string(), dice: z.number().int().min(1).max(20) }))
     .optional(),
+  until: fittedText(40).optional(),
   meal: mealArg.optional(),
   reason: z.string().optional(),
 });
@@ -119,6 +139,7 @@ function parseRestArgs(rawArguments: string): z.infer<typeof restArgsSchema> | n
       kind: z.enum(["short", "long"]),
       characterId: z.string().optional(),
       dice: z.coerce.number().int().min(1).max(20).optional(),
+      until: fittedText(40).optional(),
       meal: mealArg.optional(),
       reason: z.string().optional(),
     })
@@ -130,6 +151,7 @@ function parseRestArgs(rawArguments: string): z.infer<typeof restArgsSchema> | n
         flat.data.characterId && flat.data.dice
           ? [{ characterId: flat.data.characterId, dice: flat.data.dice }]
           : undefined,
+      until: flat.data.until,
       meal: flat.data.meal,
       reason: flat.data.reason,
     };
@@ -261,6 +283,8 @@ export function handleTakeRest(
   sheets: CharacterSheet[],
   sheetsById: Map<string, CharacterSheet>,
   vessel: VesselRest | null = null,
+  // The night's camp of a journey of days (world-tools.ts travelDays).
+  camp = false,
 ): ToolResult {
   if (getActiveEncounter(campaign.id)) {
     return { error: "The party cannot rest during combat. End the encounter first.", refused: "rules" };
@@ -293,7 +317,7 @@ export function handleTakeRest(
     const inVessel = sanctuaryShortRest(sheets);
     if (inVessel) {
       const inside = new Set(inVessel.inside);
-      const out = handleTakeRest(campaign, turnId, rawArguments, sheets.filter((sheet) => inside.has(sheet.id)), new Map([...sheetsById].filter(([id]) => inside.has(id))), inVessel);
+      const out = handleTakeRest(campaign, turnId, rawArguments, sheets.filter((sheet) => inside.has(sheet.id)), new Map([...sheetsById].filter(([id]) => inside.has(id))), inVessel, camp);
       return "error" in out ? out : {
         ...out,
         sanctuaryVessel: `Inside the genie's vessel ten minutes give the benefit of a short rest, and each Hit Die spent there restores the warlock's proficiency bonus more.${inVessel.outside.length ? ` ${inVessel.outside.join(", ")} stayed outside: they only waited, and rest once the vessel is left.` : ""}`,
@@ -312,9 +336,27 @@ export function handleTakeRest(
   // characters after hours with the others. A rest that fits in the time it
   // was away was taken then, so it passes none now: a night with one group
   // and then "we slept too" from the other was two nights on the one clock.
-  const meanwhile = !vessel && meanwhileMinutes(campaign.id) >= restMinutes(args.kind, variant);
-  const endsAt = meanwhile ? starts.instant : starts.instant + restMinutes(args.kind, variant);
-  const { resting, unaffected } = args.kind === "long" ? whoGainsLongRest(campaign.id, sheets, endsAt) : { resting: [], unaffected: [] };
+  const length = restMinutes(args.kind, variant);
+  const meanwhile = !vessel && meanwhileMinutes(campaign.id) >= length;
+  // When it ends: its hours from now, or the hour the players named
+  // (rest-plan.ts). Refused before anything moves.
+  const course = vessel || meanwhile ? { minutes: vessel ? Math.min(vessel.minutes, length) : length, waited: 0 } : courseOfRest(campaign, turnId, args, sheets, camp);
+  if ("error" in course) {
+    return course;
+  }
+  // Something may find them in the night, and it is asked first, so the clock
+  // stops there: the rest used to run to its end, heal everyone and only then
+  // be told of as broken (arc run 2026-12-28, #33). What had been broken once
+  // is slept through to its end.
+  const disturbed =
+    args.kind === "long" && !meanwhile && !("goesOn" in course)
+      ? rollDisturbance(campaign.id, { minutes: course.minutes, stretches: Math.min(3, Math.max(1, Math.round((course.minutes - course.waited) / 160))) + Math.floor(course.waited / 240), step: course.minutes > 180 ? 60 : 10 })
+      : null;
+  if (disturbed !== null) {
+    return breakOffRest(campaign, sheets, course.minutes, disturbed, Boolean(args.meal));
+  }
+  const endsAt = meanwhile ? starts.instant : starts.instant + course.minutes;
+  const { resting, unaffected, tooSoon } = args.kind === "long" ? whoGainsLongRest(campaign.id, sheets, endsAt) : { resting: [], unaffected: [], tooSoon: [] };
 
   // The night watch of a long rest is a companion's opening (issue 503): one
   // holding a plan to slip away, or to strike once the party is weak enough,
@@ -335,7 +377,7 @@ export function handleTakeRest(
   // realism, five minutes and an hour under the heroic option. Those two
   // settings existed only as a line in the prompt until there was a clock to
   // count against (src/lib/dm/calendar.ts).
-  const restedMinutes = vessel ? Math.min(vessel.minutes, restMinutes(args.kind, variant)) : restMinutes(args.kind, variant);
+  const restedMinutes = course.minutes;
   // A party at rest is no longer on the march.
   setTravelPace(campaign.id, null);
   // A long rest charges the resters' lifestyle for its dawns (below), so
@@ -347,12 +389,16 @@ export function handleTakeRest(
   if (meanwhile) {
     spendMeanwhile(campaign.id, restedMinutes);
   }
+  setBrokenRest(campaign.id, null);
   // The death saves those hours rolled for the dying (condition-tick.ts):
   // the GM narrates the rest from this result, and without them told a
   // character who died in the night that they still lay dying at dawn.
   const deathSaves = "error" in clockAfter ? [] : clockAfter.deathSaves;
-  const restedFor = describeDuration(restedMinutes);
-  const passed = meanwhile ? `They took the ${restedFor} while the scene was elsewhere, so no more time passed.` : `${restedFor} passed.`;
+  // The rest's own hours, and the time in camp before them said apart.
+  const restedFor = describeDuration(restedMinutes - course.waited);
+  const why = courseWords(course, args.kind, length);
+  const passed = meanwhile ? `They took the ${restedFor} while the scene was elsewhere, so no more time passed.` : `${describeDuration(restedMinutes)} passed.${why ? ` ${why}` : ""}`;
+  const inCamp = course.waited > 0 ? ` after ${describeDuration(course.waited)} in camp` : "";
   const nowReads =
     "error" in clockAfter
       ? ""
@@ -368,17 +414,6 @@ export function handleTakeRest(
   // The rakshasa's curse: no benefit from finishing a short rest either
   // (nightmare-curse-logic.ts), so no hit dice, uses, slots or temporary hit
   // points for the cursed; a long rest's night is whoGainsLongRest's to deny.
-  const restless = args.kind === "short" ? restlessIds(sheets) : new Set<string>();
-  const benefiting = sheets.filter((sheet) => !restless.has(sheet.id));
-  if (args.kind === "short") {
-    for (const stale of benefiting) {
-      const sheet = getSheetById(stale.id);
-      if (sheet && !sheet.deathSaves?.dead && holdsDestructiveWrath(sheet)) {
-        spendWrath(campaign.id, sheet.id);
-      }
-    }
-  }
-
   if (args.kind === "long") {
     // The night's benefits, shared with the days of downtime and waiting
     // (rest-benefits.ts): HP, slots, half the hit dice, a level of
@@ -388,10 +423,26 @@ export function handleTakeRest(
     const living = dawnsBetween(starts.instant, endsAt)
       ? resting.map((id) => chargeLifestyle(campaign, id, dawnsBetween(starts.instant, endsAt))?.line).filter((line): line is string => Boolean(line))
       : [];
+    // Hours of rest that cannot count as a long rest are a short rest all the
+    // same (it is an hour of the same quiet): whoever is kept from the long
+    // rest only by the one-in-24-hours rule gets the short rest's benefits.
+    // Before, eight hours in bed gave them nothing at all, three nights
+    // running: no feature back, no hit dice, "not resting now" (arc run
+    // 2026-12-26, #28). And they are told from which hour a long rest counts.
+    const early = tooSoon.length && restedMinutes >= restMinutes("short", variant) ? giveShortRest(campaign, turnId, args.spend, sheets.filter((sheet) => tooSoon.includes(sheet.id)), sheetsById, reason) : null;
+    const earlyNames = (early ? sheets : []).filter((sheet) => tooSoon.includes(sheet.id)).map((sheet) => sheet.name);
+    const nowAt = "error" in clockAfter ? endsAt : clockAfter.clock.instant;
+    const countsFrom = early ? longRestCountsFrom(campaign.id, tooSoon, restMinutes("long", variant)) : nowAt;
+    const fromWhen = countsFrom <= nowAt ? "now" : clockTimeFrom(starts.calendar, nowAt, countsFrom);
+    const others = unaffected.filter((line) => !earlyNames.some((name) => line.startsWith(`${name} (`)));
     tableNote(
       campaign,
-      `The party takes a long rest (${restedFor})${nowReads ? `. It is now ${nowReads}` : ""}.${
-        unaffected.length ? ` No benefit from it for ${unaffected.join("; ")}.` : ""
+      `The party takes a long rest (${restedFor})${inCamp}${nowReads ? `. It is now ${nowReads}` : ""}.${
+        others.length ? ` No benefit from it for ${others.join("; ")}.` : ""
+      }${
+        early
+          ? ` Too soon for another long rest for ${earlyNames.join(", ")} (one in 24 hours): the hours count as a short rest for them. A long rest begun ${fromWhen === "now" ? "from now on" : `at ${fromWhen} or later`} will count.`
+          : ""
       }${[...omens, ...portents].length ? ` ${[...omens, ...portents].join("; ")}.` : ""}`,
       "rest-long",
     );
@@ -399,15 +450,20 @@ export function handleTakeRest(
     // arcs, NPC goals), with results landing as DM-only facts and sparks.
     // A rest taken while the scene was elsewhere moved no clock: that night
     // has had its timeskip and its dawn already.
-    const disturbed = meanwhile ? null : tickWorldTimeskip(campaign.id, 3, "rest");
     if (!meanwhile) {
+      tickWorldTimeskip(campaign.id, 3 + Math.floor(course.waited / 240));
       // A new day: the sky rolls again and the dawn card wipes the screen.
-      refreshSky(campaign.id, { minutes: "error" in clockAfter ? 0 : clockAfter.minutes });
-      publishTitleCard(campaign.id, {
-        title: "Dawn",
-        ...(nowReads ? { subtitle: nowReads } : {}),
-        tone: "dawn",
-      });
+      const sky = refreshSky(campaign.id, { minutes: "error" in clockAfter ? 0 : clockAfter.minutes });
+      // For a rest somebody gained from, and named for the hour it ended in:
+      // the card read "Dawn" over a rest that ended at four in the afternoon,
+      // and over one that had restored nobody (arc run 2026-12-26, F94, F203).
+      if (rested.length) {
+        publishTitleCard(campaign.id, {
+          title: REST_CARD_TITLE[sky?.dayPart ?? "dawn"],
+          ...(nowReads ? { subtitle: nowReads } : {}),
+          tone: "dawn",
+        });
+      }
     }
     return {
       ok: true,
@@ -419,19 +475,156 @@ export function handleTakeRest(
       ...(living.length ? { lifestyle: living } : {}),
       ...(leaving.length ? { companionsLeft: leaving } : {}),
       ...(unaffected.length ? { unaffected: unaffected.join("; ") } : {}),
+      ...(early
+        ? {
+            shortRestInstead: `${earlyNames.join(", ")}: too soon for another long rest (one in 24 hours), so these ${restedFor} count as a short rest for them.`,
+            ...shortRestGainsResult(early),
+            longRestFrom:
+              fromWhen === "now"
+                ? "A long rest begun from now on will count for them: take_rest long."
+                : `A long rest begun at ${fromWhen} or later will count for them (${describeDuration(countsFrom - nowAt)} from now). To wait until then and rest: pass_time {"until":"${clockTimeFrom(starts.calendar, nowAt, countsFrom, true)}"}, then take_rest long.`,
+          }
+        : {}),
       ...(omens.length ? { omens } : {}),
       ...(portents.length ? { portents } : {}),
       ...(deathSaves.length ? { deathSaves } : {}),
       restedFor,
       ...(nowReads ? { now: nowReads } : {}),
-      // Something found the party in the night (world-tick-logic.ts).
-      ...(disturbed ? { disturbed } : {}),
       note: rested.length
         ? `For those who rested, HP and spell slots are fully restored, half the hit dice returned, one level of exhaustion is gone, and any spells a caster chose to prepare are now prepared. ${passed} Narrate it.`
-        : `${passed} Nobody gained the rest's benefits (a character needs at least 1 hit point when it begins, and gains from one long rest in 24 hours). Narrate the time passing.`,
+        : early
+          ? `${passed} Nobody gained a long rest's benefits: it was too soon after the last one. Those under shortRestInstead got a short rest's from it. The table has read all of that, and from when a long rest will count: tell the hours as they pass, with no word of what they count as.`
+          : `${passed} Nobody gained the rest's benefits (a character needs at least 1 hit point when it begins, and gains from one long rest in 24 hours). Narrate the time passing.`,
     };
   }
 
+  const gains = giveShortRest(campaign, turnId, args.spend, sheets, sheetsById, reason);
+  const { waiting, restless } = gains;
+
+  tableNote(
+    campaign,
+    `${vessel ? "Inside the genie's vessel, the party takes" : "The party takes"} a short rest (${restedFor})${inCamp}${nowReads ? `. It is now ${nowReads}` : ""}.`,
+    "rest-short",
+  );
+  return {
+    ok: true,
+    kind: "short",
+    restedFor,
+    ...(meanwhile ? { meanwhile: passed } : {}),
+    ...(deathSaves.length ? { deathSaves } : {}),
+    ...(nowReads ? { now: nowReads } : {}),
+    results: gains.results.length ? gains.results : waiting.length ? "No hit dice spent by the server." : "Nobody needed to spend hit dice.",
+    ...shortRestGainsResult(gains),
+    ...(restless.size ? { noBenefit: `${sheets.filter((sheet) => restless.has(sheet.id)).map((sheet) => sheet.name).join(", ")} (${NIGHTMARE_REST})` } : {}),
+    ...(attuned.length ? { attuned } : {}),
+    note: `${why ? `${why} ` : ""}Narrate the breather from these real numbers.`,
+  };
+}
+
+// Something finds the party in the night, `after` minutes into the rest: the
+// clock stops there, nobody has the rest's benefits, and what is left of it
+// waits on the clock for them to lie down again (rest-plan.ts goesOn).
+function breakOffRest(campaign: Campaign, sheets: CharacterSheet[], minutes: number, after: number, meal: boolean): ToolResult {
+  const before = getClock(campaign.id);
+  setTravelPace(campaign.id, null);
+  const lifestyle = Object.fromEntries(sheets.map((sheet) => [sheet.id, 0]));
+  const moved = advanceClock(campaign.id, after, "minutes", { meal, lifestyle, resting: true });
+  if ("error" in moved) {
+    return moved;
+  }
+  const dawns = dawnsBetween(before.instant, moved.clock.instant);
+  const living = dawns ? sheets.map((sheet) => chargeLifestyle(campaign, sheet.id, dawns)?.line).filter((line): line is string => Boolean(line)) : [];
+  const left = describeDuration(minutes - after);
+  setBrokenRest(campaign.id, { at: moved.clock.instant, left: minutes - after });
+  tickWorldTimeskip(campaign.id, Math.max(1, Math.round(after / 240)));
+  refreshSky(campaign.id, { before, minutes: moved.minutes });
+  const now = describeInstant(moved.clock.calendar, moved.clock.instant);
+  tableNote(campaign, `The party's rest is broken after ${describeDuration(after)}, with ${left} of it left. It is now ${now}.`, "rest-long");
+  return {
+    ok: true,
+    kind: "long",
+    interrupted: true,
+    rested: [],
+    restedFor: describeDuration(after),
+    left,
+    now,
+    ...(living.length ? { lifestyle: living } : {}),
+    ...(moved.deathSaves.length ? { deathSaves: moved.deathSaves } : {}),
+    disturbed: disturbanceNote("rest", describeDuration(after), left),
+    note: "The rest is broken off, not over: narrate up to what found them, and stop there.",
+  };
+}
+
+// What a short rest gave, as the tool's result tells it: who still chooses
+// their hit dice, what came back and from which feature.
+function shortRestGainsResult(gains: ShortRestGains): Record<string, unknown> {
+  const { results, waiting, leftToPlayers, refilled, recovered, offered, resilience, songDie, chefDie } = gains;
+  return {
+    ...(waiting.length
+      ? {
+          choosing: waiting.map((sheet) => sheet.name),
+          choosingNote: `${waiting.map((sheet) => sheet.name).join(", ")} choose${waiting.length === 1 ? "s" : ""} how many hit dice to spend: on their own sheet, or tell you a number, and then you send take_rest kind short with spend for them, which spends them inside this rest with no more time passing. Never request_roll a hit die. Wait for the spend's result before narrating their healing.`,
+        }
+      : {}),
+    ...(leftToPlayers.length
+      ? { notSpent: `${leftToPlayers.join(", ")}: the player chooses their own hit dice and has not said a number this turn, so the spend list was not used for them. Once they say how many, send take_rest kind short with spend again: it spends them inside this rest.` }
+      : {}),
+    // By feature (arc run 2026-12-26, F52): told only who, the storyteller
+    // went on to spend the very feature the rest had just used.
+    ...(refilled.length ? { resourcesRefilled: refilled } : {}),
+    // Only for a rest where somebody spent a Hit Die: the song adds to that.
+    ...(chefDie && results.some((row) => typeof row.diceSpent === "number")
+      ? { chef: `Chef: everyone who spent a Hit Die regained an extra 1${chefDie} from the meal.` }
+      : {}),
+    ...(songDie && results.some((row) => typeof row.diceSpent === "number")
+      ? {
+          songOfRest: `Song of Rest: everyone who spent a Hit Die regained an extra 1${songDie}.`,
+        }
+      : {}),
+    ...(recovered.length ? { slotsRecovered: recovered, slotsRecoveredNote: "The rest used these features itself: do not call use_resource for them." } : {}),
+    ...(offered.length ? { recoveryOffered: offered, recoveryOfferedNote: "Once a day, and theirs to keep for later: ask whether they use it on this rest. On a yes send use_resource for it, which gives the slots back inside this rest." } : {}),
+    ...(resilience.length ? { restTempHp: resilience } : {}),
+  };
+}
+
+type ShortRestGains = {
+  results: Array<Record<string, unknown>>;
+  waiting: CharacterSheet[];
+  leftToPlayers: string[];
+  refilled: string[];
+  recovered: string[];
+  // A once-a-day recovery left to the player whose character has it.
+  offered: string[];
+  resilience: string[];
+  restless: Set<string>;
+  songDie: ReturnType<typeof partySongOfRestDie>;
+  chefDie: ReturnType<typeof partyChefDie>;
+};
+
+// A short rest's benefits for `sheets`, the clock already moved: hit dice,
+// the features that come back, slots recovered. take_rest short gives them to
+// the party, and take_rest long to whoever it was too soon for.
+function giveShortRest(
+  campaign: Campaign,
+  turnId: string,
+  spend: z.infer<typeof restArgsSchema>["spend"],
+  sheets: CharacterSheet[],
+  sheetsById: Map<string, CharacterSheet>,
+  reason: string,
+): ShortRestGains {
+  // A held Destructive Wrath ends with the rest that gives the use back
+  // (its uses come back below).
+  // The rakshasa's curse: no benefit from finishing a short rest either
+  // (nightmare-curse-logic.ts), so no hit dice, uses, slots or temporary hit
+  // points for the cursed; a long rest's night is whoGainsLongRest's to deny.
+  const restless = restlessIds(sheets);
+  const benefiting = sheets.filter((sheet) => !restless.has(sheet.id));
+  for (const stale of benefiting) {
+    const sheet = getSheetById(stale.id);
+    if (sheet && !sheet.deathSaves?.dead && holdsDestructiveWrath(sheet)) {
+      spendWrath(campaign.id, sheet.id);
+    }
+  }
   // Short rest: hit dice per character. The player chooses how many (SRD
   // 5.1, Short Rest): a character whose player is at the table spends them
   // on their own sheet once the rest is over (src/lib/dm/hit-dice.ts). The
@@ -449,17 +642,27 @@ export function handleTakeRest(
   const choosers = standing.filter((sheet) => !restless.has(sheet.id) && playerChoosesHitDice(campaign.id, sheet));
   const chooses = (id: string) => choosers.some((sheet) => sheet.id === id);
   const plan = new Map<string, number>();
+  // The dice a player at the table named this turn, by character.
+  const spoken = new Map<string, number>();
   const leftToPlayers: string[] = [];
-  if (args.spend?.length) {
-    for (const entry of args.spend) {
+  if (spend?.length) {
+    for (const entry of spend) {
       const sheet = resolveSheetRef(entry.characterId, sheets, sheetsById);
       if (!sheet || restless.has(sheet.id)) {
         continue;
       }
       if (chooses(sheet.id) && !humanDm) {
-        // Theirs to choose; once this rest has opened their window, the
-        // number they say goes in a second call (spendInRestWindow).
-        leftToPlayers.push(sheet.name);
+        // Theirs to choose. A number their player said in this very turn is
+        // spent in this call, once the rest has opened their window (below),
+        // by the test a second call would apply (spendInRestWindow): the
+        // storyteller's first take_rest carried the number, was told "the
+        // spend list was not used", and sent the rest again (arc run
+        // 2026-12-26, F151). Unsaid, it waits for them.
+        if (declaredThisTurn(campaign.id, sheet.id)) {
+          spoken.set(sheet.id, entry.dice);
+        } else {
+          leftToPlayers.push(sheet.name);
+        }
         continue;
       }
       plan.set(sheet.id, entry.dice);
@@ -509,8 +712,30 @@ export function handleTakeRest(
   }
   // The players still choosing: their window stays open until the clock
   // moves again.
-  const waiting = choosers.filter((sheet) => !plan.has(sheet.id));
-  openShortRestWindow(campaign.id, waiting.map((sheet) => sheet.id));
+  const unspent = choosers.filter((sheet) => !plan.has(sheet.id));
+  openShortRestWindow(campaign.id, unspent.map((sheet) => sheet.id));
+  // The dice a player named this turn, spent inside the window just opened:
+  // theirs to roll, with the song's and the meal's die the rest owes them.
+  for (const [sheetId, requested] of spoken) {
+    const sheet = getSheetById(sheetId);
+    if (!sheet) {
+      continue;
+    }
+    const extra = windowRestDice(campaign.id, sheet);
+    const spent = spendHitDice({ campaign, turnId, sheetId, requested, ...extra, reason, requestedBy: "dm", mayWait: true });
+    if ("error" in spent) {
+      results.push({ name: sheet.name, note: spent.error });
+      continue;
+    }
+    claimWindowRestDice(campaign.id, sheetId, extra);
+    results.push({ name: spent.name, diceSpent: spent.diceSpent, healed: spent.healed, hp: spent.hp });
+  }
+  // Still to choose: whoever has spent nothing yet. One who has may spend
+  // more on their sheet while the window is open.
+  // Nor is anyone asked who has nothing to choose: at full hit points or with
+  // no die left (arc run 2026-12-28, #32: a party at full health was asked
+  // how many hit dice each of them spends).
+  const waiting = unspent.filter((sheet) => !spoken.has(sheet.id) && hitDiceLeft(sheet) > 0 && sheet.currentHp < healCeiling(campaign.id, sheet));
   recordRestEnds(campaign.id, standing.map((sheet) => sheet.id));
   // Short-recharge resources (Ki, Second Wind, Action Surge...) refill for
   // everyone, hit dice spent or not.
@@ -523,53 +748,22 @@ export function handleTakeRest(
     const resourcePatch = shortRestResourcePatch(sheet);
     if (resourcePatch) {
       auditRest(campaign, turnId, sheet, "rest_short", resourcePatch, reason);
-      refilled.push(sheet.name);
+      const back = Object.entries(resourcePatch.resources ?? {})
+        .filter(([id, state]) => state.used < (sheet.resources?.[id]?.used ?? 0))
+        .map(([id]) => resourceDef(id)?.displayName ?? id);
+      if (resourcePatch.spellcasting) {
+        back.push(sheet.spellcasting?.pact ? "pact slots" : "spell slots");
+      }
+      refilled.push(back.length ? `${sheet.name}: ${back.join(", ")}` : sheet.name);
     }
   }
   // Arcane Recovery / Natural Recovery: a wizard or druid gets slots back on
   // a short rest, once per day, spending the tracked use.
-  const recovered = applySlotRecovery(campaign, turnId, benefiting, reason);
+  const { recovered, offered } = applySlotRecovery(campaign, turnId, benefiting, reason);
   // Talking Cure: an alienist counsels a companion through the rest (genre-b-mystery-rest.ts).
   const resilience = [...authoredRestTempHp(campaign, benefiting.map((sheet) => sheet.id)), ...talkingCure(campaign, turnId, benefiting.map((sheet) => sheet.id))];
 
-  tableNote(
-    campaign,
-    `${vessel ? "Inside the genie's vessel, the party takes" : "The party takes"} a short rest (${restedFor})${nowReads ? `. It is now ${nowReads}` : ""}.`,
-    "rest-short",
-  );
-  return {
-    ok: true,
-    kind: "short",
-    restedFor,
-    ...(meanwhile ? { meanwhile: passed } : {}),
-    ...(deathSaves.length ? { deathSaves } : {}),
-    ...(nowReads ? { now: nowReads } : {}),
-    results: results.length ? results : waiting.length ? "No hit dice spent by the server." : "Nobody needed to spend hit dice.",
-    ...(waiting.length
-      ? {
-          choosing: waiting.map((sheet) => sheet.name),
-          choosingNote: `${waiting.map((sheet) => sheet.name).join(", ")} choose${waiting.length === 1 ? "s" : ""} how many hit dice to spend: on their own sheet, or tell you a number, and then you send take_rest kind short with spend for them, which spends them inside this rest with no more time passing. Never request_roll a hit die. Wait for the spend's result before narrating their healing.`,
-        }
-      : {}),
-    ...(leftToPlayers.length
-      ? { notSpent: `${leftToPlayers.join(", ")}: the player chooses their own hit dice, so the spend list was not used for them. Once they say how many, send take_rest kind short with spend again: it spends them inside this rest.` }
-      : {}),
-    ...(refilled.length ? { resourcesRefilled: refilled } : {}),
-    // Only for a rest where somebody spent a Hit Die: the song adds to that.
-    ...(chefDie && results.some((row) => typeof row.diceSpent === "number")
-      ? { chef: `Chef: everyone who spent a Hit Die regained an extra 1${chefDie} from the meal.` }
-      : {}),
-    ...(songDie && results.some((row) => typeof row.diceSpent === "number")
-      ? {
-          songOfRest: `Song of Rest: everyone who spent a Hit Die regained an extra 1${songDie}.`,
-        }
-      : {}),
-    ...(recovered.length ? { slotsRecovered: recovered } : {}),
-    ...(restless.size ? { noBenefit: `${sheets.filter((sheet) => restless.has(sheet.id)).map((sheet) => sheet.name).join(", ")} (${NIGHTMARE_REST})` } : {}),
-    ...(attuned.length ? { attuned } : {}),
-    ...(resilience.length ? { restTempHp: resilience } : {}),
-    note: "Narrate the breather from these real numbers.",
-  };
+  return { results, waiting, leftToPlayers, refilled, recovered, offered, resilience, restless, songDie, chefDie };
 }
 
 
@@ -604,19 +798,26 @@ function settleAttunements(
 
 // Arcane Recovery and Natural Recovery: returns expended slots totalling
 // half the character's level, lowest slots first and never 6th or higher,
-// spending the once-per-day use.
+// spending the once-per-day use. "You can choose expended spell slots to
+// recover" (SRD 5.1): a player at the table chooses, in their words this turn
+// or afterwards by use_resource; an hour's breather used to spend the day's
+// one use on a single 1st-level slot (arc run 2026-12-28, #32). The rest uses
+// it by itself for a character with no player here, and always for a counter
+// that comes back with every short rest, which costs them nothing.
 function applySlotRecovery(
   campaign: Campaign,
   turnId: string,
   sheets: CharacterSheet[],
   reason: string,
-): string[] {
+): { recovered: string[]; offered: string[] } {
   const recovered: string[] = [];
+  const offered: string[] = [];
   for (const stale of sheets) {
     const sheet = getSheetById(stale.id);
     if (!sheet?.spellcasting || sheet.deathSaves?.dead) {
       continue;
     }
+    const theirs = playerChoosesHitDice(campaign.id, sheet) && !aiPlaysSheet(campaign, sheet);
     // Every counter whose effect returns slots on a short rest: Arcane and
     // Natural Recovery, The Net Remembers, Nanite Reserve (genre-a-slots.ts).
     let live = sheet;
@@ -626,15 +827,17 @@ function applySlotRecovery(
       if (!state || state.used >= state.max || !def || def.effect.kind !== "recover_slots" || def.effect.now || !live.spellcasting) {
         continue;
       }
-      // Multiclass: Arcane/Natural Recovery reads the wizard/druid levels.
-      const budget = def.effect.levels(resourceLevel(def, live), computeSheetDerived(live).abilityMods);
-      const back = recoverSlotLevels(live.spellcasting.slots, budget, { maxLevel: def.effect.maxLevel, most: def.effect.most });
-      if (!back.regained.length) {
+      const back = slotsBackFrom(def, live);
+      if (!back?.regained.length) {
         continue;
       }
       // A counter that comes back on a short rest (Psi Font's "on a short
       // rest", every one) is given back by the very rest that spends it.
       const everyRest = rechargeOf(def, live) === "short";
+      if (!everyRest && theirs && !asksForRecovery(wordsThisTurn(campaign.id, live.id), def.displayName)) {
+        offered.push(`${sheet.name} (${def.displayName}): would give back ${regainedLine(back.regained)}`);
+        continue;
+      }
       const patch = {
         spellcasting: { ...live.spellcasting, slots: back.slots },
         resources: { ...live.resources, [id]: { max: state.max, used: everyRest ? state.used : state.used + 1 } },
@@ -644,5 +847,5 @@ function applySlotRecovery(
       recovered.push(`${sheet.name} (${def.displayName}): ${regainedLine(back.regained)}`);
     }
   }
-  return recovered;
+  return { recovered, offered };
 }

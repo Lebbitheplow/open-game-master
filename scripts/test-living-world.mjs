@@ -143,6 +143,36 @@ test("a rung's place effect is kept from the generation JSON", () => {
   ]);
 });
 
+// The run of 2026-12-26: "Pip hears rumours of a boat crew that vanished on a
+// calm night with his pay" and "Tobin's old temple bells crack" as rungs of
+// what the WORLD does.
+test("a rung that names a player's hero is dropped, and place effects move with their rungs", () => {
+  const [arc] = arcs.normalizeWorldArcs([
+    {
+      name: "The Smuggler's Wake",
+      rungs: [
+        "Pip hears rumours of a boat crew that vanished on a calm night with his pay.",
+        "The cove is nearly dry; a smuggling vessel rests above the waterline.",
+        "Town folk avoid the cove route.",
+        "The cove dries completely.",
+      ],
+      places: [{ rung: 0, place: "Dried Cove", state: null, reveal: true }, { rung: 3, place: "Dried Cove", state: "abandoned" }],
+    },
+  ]);
+  const [kept] = arcs.withoutHeroRungs([arc], ["Pip Tansy", "Tobin Brackenhelm"]);
+  assert.equal(kept.rungs.length, 3);
+  assert.ok(kept.rungs.every((rung) => !/Pip/.test(rung)));
+  assert.deepEqual(kept.places.map((effect) => [effect.rung, effect.state]), [[2, "abandoned"]]);
+  // Nobody named: the arc as it was.
+  assert.deepEqual(arcs.withoutHeroRungs([arc], ["Grusha Ashtusk"]), [arc]);
+  // A name is a name as written: a hero called Rose does not take "the lake rose".
+  const [lake] = arcs.normalizeWorldArcs([{ name: "The Thinning Ward", rungs: ["The lake rose three inches overnight.", "Fish prices double.", "Three households leave."] }]);
+  assert.deepEqual(arcs.withoutHeroRungs([lake], ["Rose Thorn"]), [lake]);
+  // Too few rungs left to climb: no arc.
+  const [short] = arcs.normalizeWorldArcs([{ name: "The Cracked Bells", rungs: ["Tobin's old temple bells crack.", "The order sends a lay-priest.", "The shore is sealed."] }]);
+  assert.deepEqual(arcs.withoutHeroRungs([short], ["Tobin Brackenhelm"]), []);
+});
+
 test("an arc with no places still parses, with none", () => {
   const [arc] = arcs.normalizeWorldArcs([{ name: "Quiet", rungs: RUNGS }]);
   assert.deepEqual(arc.places, []);
@@ -189,6 +219,65 @@ test("arriving hears every word about the place and the latest from elsewhere", 
   const ids = news.newsHeardOnArrival(facts, { name: "Millbrook", parentName: null, partNames: ["Old Mill"] });
   assert.deepEqual(ids, ["n2", "n1", "n6", "n5", "n4"]);
   assert.deepEqual(news.newsHeardOnArrival(facts, { name: "Elsewhere", parentName: null, partNames: [] }, 0), []);
+});
+
+// The places of the run of 2026-12-26, where nine of eleven "Word reaches
+// you" lines landed under a lake.
+const HARROWMERE = ["harbour", "town", "dungeon", "town", "market", "market", null];
+const DROWNED_QUARTER = [null, "dungeon", null, "ruins", "dungeon", "dungeon", "temple", "dungeon", "cave"];
+
+test("word reaches a street, a market, a harbour and a tavern, and a building only inside a settlement", () => {
+  const at = (kind, treeKinds, more = {}) => news.wordReaches({ kind, isPart: true, treeKinds, treeHasShop: false, ...more });
+  assert.equal(at("market", HARROWMERE), true, "Harrowmere market row");
+  assert.equal(at("harbour", HARROWMERE), true, "Harrowmere waterfront");
+  assert.equal(at("temple", HARROWMERE), true, "a temple in the town");
+  assert.equal(at(null, HARROWMERE), true, "a house in the town nobody gave a kind");
+  // Under the ferry house: part of the town, and a dungeon.
+  assert.equal(at("dungeon", HARROWMERE), false, "The Cut Passage");
+  // The drowned quarter has no street and no shop.
+  assert.equal(at("dungeon", DROWNED_QUARTER), false, "The Side Passage");
+  assert.equal(at("cave", DROWNED_QUARTER), false, "The Cistern Stair");
+  assert.equal(at(null, DROWNED_QUARTER), false, "Scriptorium Stairs");
+  assert.equal(at("temple", DROWNED_QUARTER), false, "Chapel Antechamber");
+  assert.equal(at("temple", [null, "ruins", "temple"]), false, "The Dry Nave");
+  assert.equal(at("ruins", [null, "ruins"]), false, "The Drowned Chapel");
+  // A shop makes a settlement of a place whose kinds say nothing.
+  assert.equal(at("keep", ["keep", null], { treeHasShop: true }), true);
+  // A place of its own: a tavern on the road has travellers, a lone temple
+  // has none on record, and one nobody gave a kind may be a town, as before.
+  const own = (kind, treeKinds = [kind]) => news.wordReaches({ kind, isPart: false, treeKinds, treeHasShop: false });
+  assert.equal(own("tavern"), true);
+  assert.equal(own("temple"), false);
+  assert.equal(own(null), true);
+  assert.equal(own(null, [null, "ruins"]), false, "The lake, whose only part is a ruin");
+  assert.equal(own("forest"), false);
+});
+
+test("an arrival, a climb out of the cellars, and a walk across town hear different things", () => {
+  assert.deepEqual(news.newsArrival({ sameSettlement: false, reachesHere: true, reachedBefore: false }), { local: true, elsewhere: "latest" });
+  // The wild shows what happened there and tells nothing else.
+  assert.deepEqual(news.newsArrival({ sameSettlement: false, reachesHere: false, reachedBefore: true }), { local: true, elsewhere: "none" });
+  // Down into the cellars of the town the party is in: nothing.
+  assert.deepEqual(news.newsArrival({ sameSettlement: true, reachesHere: false, reachedBefore: true }), { local: false, elsewhere: "none" });
+  // Back up among people.
+  assert.deepEqual(news.newsArrival({ sameSettlement: true, reachesHere: true, reachedBefore: false }), { local: false, elsewhere: "latest" });
+  // From the inn to the market.
+  assert.deepEqual(news.newsArrival({ sameSettlement: true, reachesHere: true, reachedBefore: true }), { local: false, elsewhere: "fresh" });
+});
+
+test("a walk across town hears only what is newer than the party's last news", () => {
+  const facts = [fact("n1"), fact("n2", { knownBy: "party", heardAt: "2026-12-13T00:00:00.000Z" }), fact("n4"), fact("n9", { news: false })];
+  assert.deepEqual(news.freshNews(facts).map((entry) => entry.id), ["n4"]);
+  // A party that has heard nothing yet hears what there is.
+  assert.deepEqual(news.freshNews([fact("n1"), fact("n4")]).map((entry) => entry.id), ["n1", "n4"]);
+});
+
+test("the table's line tells the news it counts", () => {
+  const one = news.newsLineText('Off-screen, "The Pulling Tide" advanced: Three fishing boats fail to return');
+  assert.equal(one, '"The Pulling Tide" advanced: Three fishing boats fail to return.');
+  assert.equal(news.arrivalNewsLine("Harrowmere", [one]), `Word reaches you in Harrowmere: ${one}`);
+  assert.equal(news.arrivalNewsLine("Harrowmere", [one, "Dried Cove is now abandoned."]), `Word reaches you in Harrowmere, 2 pieces of news: ${one} Dried Cove is now abandoned.`);
+  assert.ok(news.newsLineText(`Off-screen, ${"word ".repeat(80)}`).length <= 241);
 });
 
 test("a player's feed holds only what the party heard, the GM's all of it", () => {

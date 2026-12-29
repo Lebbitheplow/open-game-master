@@ -7,20 +7,79 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { withSide } from "@/lib/dm/combat-sides-logic";
 import { getCurrentLocation } from "@/lib/db/locations";
 import { textKey } from "@/lib/language/text-logic";
-import { getNpcById, listNpcs, setNpcState } from "@/lib/db/npcs";
-import { insertEnemy, setEncounterSides, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
+import { resolveMonster } from "@/lib/bestiary";
+import { getNpcById, listNpcs, setNpcState, type Npc } from "@/lib/db/npcs";
+import { listRecentMessages } from "@/lib/db/messages";
+import { insertEnemy, saveEncounter, setEncounterSides, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { lastAppearanceOfNpc, latestAppearance } from "@/lib/db/foe-history";
 import { groupInitiatives, resolveEnemyRequests, type ResolvedEnemyRequest } from "@/lib/dm/encounter-spawn";
 import { arrivalsFor } from "@/lib/dm/foe-return";
+import { personIsHere } from "@/lib/dm/cast-foes-logic";
 import { KNOCKED_OUT } from "@/lib/dm/knockout";
 import { partyFollowers } from "@/lib/dm/npc-state-logic";
 import { sheetNamesById } from "@/lib/db/sheets";
-import { allyField, foeStateAfterFight, stateAfterFight } from "@/lib/dm/party-npcs-fight-logic";
-import { MAX_COMBATANTS } from "@/lib/dm/party-budget";
+import { allyBlockAt, allyField, foeStateAfterFight, MOST_FRIENDS, roleBlockServes, spokenOf, stateAfterFight, UNARMED_ALLY_BLOCK, type AllyField } from "@/lib/dm/party-npcs-fight-logic";
+import { MAX_COMBATANTS, partyLevelsFor } from "@/lib/dm/party-budget";
+import { plannedEntry } from "@/lib/dm/planned-foes";
+import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 
-// Every tracked NPC following the party, on the board on its side. NPCs the
-// fight already has (one named among the foes) are left where the caller put
-// them. Rows carry no XP: nobody earns anything for an ally.
+// How far back a scene's own words reach: the last posts before the fight.
+const SCENE_POSTS = 8;
+
+// The friends the scene has beside the party who do not travel with it: at
+// the party's place in the record, friendly, and spoken of as the fight
+// opened. Being in the same town is not being in the room, so the place
+// alone fields nobody.
+function friendsHere(campaign: Campaign, encounter: Encounter, npcs: readonly Npc[], place: string): Set<string> {
+  const scene = [encounter.summary, ...listRecentMessages(campaign.id, SCENE_POSTS).filter((post) => post.authorType !== "system").map((post) => post.content)].filter(Boolean);
+  const cast = npcs.map((npc) => ({ npc, names: [npc.name, ...npc.aliases] }));
+  return new Set(
+    spokenOf(cast, scene)
+      .filter(({ person, as }) => person.npc.attitude === "friendly" && personIsHere({ names: as, location: person.npc.location }, place, scene.join("\n")))
+      .slice(0, MOST_FRIENDS)
+      .map(({ person }) => person.npc.id),
+  );
+}
+
+// The block an ally fights with. `joins`: they take their turns; a friend
+// who only happens to be there, with no fighter's trade, keeps out of it
+// until the GM has them act.
+function allyEntry(campaign: Campaign, npc: Npc, field: AllyField, travels: boolean, level: number): { entry: ResolvedEnemyRequest; joins: boolean } | null {
+  const authors = { userIds: spellAuthorsFor(campaign) };
+  const own = npc.statBlock ? resolveEnemyRequests(campaign.gameSettings, [{ monster: npc.name }], authors.userIds, campaign.id) : null;
+  if (own && "resolved" in own && own.resolved[0]?.npcId === npc.id) {
+    return { entry: own.resolved[0], joins: field.block === null && own.resolved[0].slug !== UNARMED_ALLY_BLOCK };
+  }
+  const plain = (block: string) => {
+    const outcome = resolveEnemyRequests(campaign.gameSettings, [{ monster: block, name: npc.name }]);
+    return "resolved" in outcome ? outcome.resolved[0] : undefined;
+  };
+  if (field.block) {
+    const entry = plain(field.block);
+    return entry ? { entry, joins: false } : null;
+  }
+  // Somebody the plan made a creature for is that creature on either side.
+  const planned = plannedEntry(campaign.id, { monster: npc.name, name: npc.name });
+  if (planned) {
+    return { entry: planned, joins: true };
+  }
+  const trade = npc.role ? resolveMonster(npc.role, campaign.gameSettings, authors) : null;
+  const fighter = trade !== null && trade.slug !== UNARMED_ALLY_BLOCK;
+  // A passer-by is what their trade says; somebody the story counts on
+  // stands as firmly as the party's level asks of anyone beside it.
+  if (!travels && !npc.arcCastId) {
+    const entry = trade ? { slug: trade.slug, name: npc.name, stats: trade.stats } : plain(UNARMED_ALLY_BLOCK);
+    return entry ? { entry, joins: fighter } : null;
+  }
+  const ladder = plain(allyBlockAt(level)) ?? plain("guard");
+  const entry = ladder && trade && fighter && roleBlockServes(trade.stats, ladder.stats, level) ? { slug: trade.slug, name: npc.name, stats: trade.stats } : ladder;
+  return entry ? { entry, joins: travels || fighter } : null;
+}
+
+// Every tracked NPC following the party, and every friend the scene has
+// beside it, on the board on its side. NPCs the fight already has (one named
+// among the foes) are left where the caller put them. Rows carry no XP:
+// nobody earns anything for an ally.
 export function fieldPartyNpcs(campaign: Campaign, encounter: Encounter, taken: ReadonlySet<string>): EncounterEnemy[] {
   const npcs = listNpcs(campaign.id).filter((npc) => !npc.archived && !npc.companionSheetId);
   const following = new Set(
@@ -31,29 +90,34 @@ export function fieldPartyNpcs(campaign: Campaign, encounter: Encounter, taken: 
   );
   // Only who is where the fight is: one left behind when the party split
   // does not take the board.
-  const here = textKey(getCurrentLocation(campaign.id)?.name ?? "");
-  const fielded: Array<{ entry: ResolvedEnemyRequest; field: NonNullable<ReturnType<typeof allyField>> }> = [];
-  for (const npc of npcs) {
-    const elsewhere = here !== "" && npc.location.trim() !== "" && textKey(npc.location) !== here;
-    if (!following.has(npc.id) || elsewhere || taken.has(npc.id) || fielded.length >= MAX_COMBATANTS) {
+  const place = getCurrentLocation(campaign.id)?.name ?? "";
+  const here = textKey(place);
+  const friends = friendsHere(campaign, encounter, npcs, place);
+  const levels = partyLevelsFor(campaign);
+  const level = Math.max(1, Math.floor(levels.reduce((sum, each) => sum + each, 0) / Math.max(1, levels.length)));
+  const fielded: Array<{ entry: ResolvedEnemyRequest; field: AllyField; joins: boolean }> = [];
+  // Those who travel with the party first: a full board leaves out a
+  // bystander, never the captain.
+  for (const npc of [...npcs.filter((each) => following.has(each.id)), ...npcs.filter((each) => !following.has(each.id) && friends.has(each.id))]) {
+    const travels = following.has(npc.id);
+    const elsewhere = travels && here !== "" && npc.location.trim() !== "" && textKey(npc.location) !== here;
+    if (elsewhere || taken.has(npc.id) || fielded.length >= MAX_COMBATANTS) {
       continue;
     }
     const field = allyField(npc.state);
     if (!field) {
       continue;
     }
-    const own = npc.statBlock ? resolveEnemyRequests(campaign.gameSettings, [{ monster: npc.name }], undefined, campaign.id) : null;
-    const outcome = own && "resolved" in own && own.resolved[0]?.npcId === npc.id
-      ? own
-      : resolveEnemyRequests(campaign.gameSettings, [{ monster: field.block, name: npc.name }]);
-    const entry = "resolved" in outcome ? outcome.resolved[0] : undefined;
-    if (!entry) {
+    const stands = allyEntry(campaign, npc, field, travels, level);
+    if (!stands) {
       continue;
     }
+    const { entry, joins } = stands;
     const last = entry.returning ? null : lastAppearanceOfNpc(campaign.id, npc.id);
     fielded.push({
       entry: { ...entry, name: npc.name, npcId: npc.id, group: undefined, ...(last ? { returning: latestAppearance(last.id)?.id ?? last.id } : {}) },
       field,
+      joins,
     });
   }
   if (!fielded.length) {
@@ -90,6 +154,12 @@ export function fieldPartyNpcs(campaign: Campaign, encounter: Encounter, taken: 
   });
   encounter.sides = sides;
   setEncounterSides(encounter.id, sides);
+  // One bound or senseless loses their turns as any creature does.
+  const aside = rows.filter((_, index) => !fielded[index].joins && !fielded[index].field.conditions.length).map((row) => row.id);
+  if (aside.length) {
+    encounter.legendary.aside = aside;
+    saveEncounter(encounter);
+  }
   return rows;
 }
 

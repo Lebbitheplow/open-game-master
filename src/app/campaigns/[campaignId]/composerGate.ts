@@ -30,6 +30,7 @@ export function composerGate(
     enemyTurns = false,
     playsTurn = false,
     actingId = "",
+    aside = false,
   }: {
   floor: Floor;
   sheets: CharacterSheet[];
@@ -49,6 +50,9 @@ export function composerGate(
   // The character this player is acting as. Under "All active" a spotlight
   // names heroes, so one of theirs it does not name waits (issue 1185).
   actingId?: string;
+  // The host takes a short line said out of turn in a fight
+  // (src/lib/dm/fight-aside-logic.ts), and this player has a hero in it.
+  aside?: boolean;
 }) {
   const exempt = isFloorExempt(kind);
   // A hero who fell answers nothing: the spotlight names the living, so a
@@ -65,10 +69,13 @@ export function composerGate(
       Boolean(floor.characterIds?.length && actingId && !floor.characterIds.includes(actingId)));
   // Held responses: the lead has not opened the floor after the last DM
   // narration.
-  const holdBlocked = floor.mode === "hold" && !exempt;
+  // A short line may be said while somebody else acts in a fight, or while
+  // the enemies take their turns: Say stays open, and says what it is.
+  const offTurn = floor.mode === "initiative" && !floor.userIds.includes(meUserId) && !playsTurn;
+  const asideOpen = aside && kind === "say" && (offTurn || (floor.mode === "hold" && floor.next.mode === "initiative" && enemyTurns));
+  const holdBlocked = floor.mode === "hold" && !exempt && !asideOpen;
   // Combat: only the current-turn player acts; everyone else waits.
-  const initiativeBlocked =
-    floor.mode === "initiative" && !floor.userIds.includes(meUserId) && !playsTurn && !exempt;
+  const initiativeBlocked = offTurn && !exempt && !asideOpen;
   const heldSpotlightNames =
     floor.mode === "hold" && floor.next.mode === "spotlight"
       ? living
@@ -105,7 +112,9 @@ export function composerGate(
           : kind === "do"
             ? t("What does {name} do?", { name: myName })
             : kind === "say"
-              ? t("What does {name} say?", { name: myName })
+              ? asideOpen && !narrationBlocked && !lentSheet
+                ? t("Not your turn: {name} can still say a short line. It spends nothing.", { name: myName })
+                : t("What does {name} say?", { name: myName })
               : kind === "narrate"
                 ? t("Narrate the scene. The server still rolls every die.")
                 : kind === "ooc"
@@ -113,5 +122,5 @@ export function composerGate(
                   : leadPrivate
                     ? t("Tell the GM privately what to do with the next turn")
                     : t("Steer the story: a direction the GM must weave in");
-  return { inputBlocked, placeholder, spotlighted, heldSpotlightNames };
+  return { inputBlocked, placeholder, spotlighted, heldSpotlightNames, asideOpen: asideOpen && !inputBlocked };
 }

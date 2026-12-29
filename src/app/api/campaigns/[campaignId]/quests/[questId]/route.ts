@@ -1,8 +1,12 @@
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireStoryAuthority, seesGmSide } from "@/lib/campaign-api";
+import { getCampaignById } from "@/lib/db/campaigns";
 import { deleteQuest, getQuest, updateQuest } from "@/lib/db/quests";
 import { editQuest } from "@/lib/db/quest-arc";
-import { normalizeObjectives, normalizeQuestStatus, QUEST_STATUSES, type QuestStatus } from "@/lib/dm/quest-logic";
+import { normalizeObjectives, normalizeQuestStatus, questsVisibleTo, QUEST_STATUSES, type QuestStatus } from "@/lib/dm/quest-logic";
+import { payQuestReward, questForView } from "@/lib/dm/quest-reward";
+import { promisedAgain, readReward } from "@/lib/dm/quest-reward-logic";
 import { publishEphemeral } from "@/lib/events";
+import { requestT } from "@/lib/request-locale";
 import { questBodySchema } from "@/lib/schemas/quest";
 
 export const runtime = "nodejs";
@@ -14,7 +18,9 @@ async function requireQuest(campaignId: string, questId: string) {
     return context;
   }
   const quest = getQuest(questId);
-  if (!quest || quest.campaignId !== campaignId) {
+  // A quest this seat is not shown is answered as if there were none: a lead
+  // who plays unspoiled is told of no hidden one (issue 1688).
+  if (!quest || quest.campaignId !== campaignId || !questsVisibleTo([quest], seesGmSide(context)).length) {
     return Response.json({ error: "Quest not found." }, { status: 404 });
   }
   return quest;
@@ -47,9 +53,21 @@ export async function PATCH(
   if (raw.visibility === "dm" || raw.visibility === "party") {
     patch.visibility = raw.visibility;
   }
-  const updated = editQuest(questId, patch);
+  if (raw.reward?.trim()) {
+    const promise = readReward(raw.reward);
+    if (!promise) {
+      return Response.json({ error: requestT(request)("Write the pay as an amount of coin, like \"50 gp each from Mira\".") }, { status: 400 });
+    }
+    patch.reward = promisedAgain(quest.reward, promise);
+  }
+  const edited = editQuest(questId, patch);
+  const campaign = raw.pay ? getCampaignById(campaignId) : null;
+  if (campaign) {
+    payQuestReward(campaign, questId);
+  }
+  const updated = campaign ? getQuest(questId) : edited;
   publishEphemeral(campaignId, "quests_updated", { at: Date.now() });
-  return Response.json({ quest: updated });
+  return Response.json({ quest: updated ? questForView(updated) : null });
 }
 
 export async function DELETE(

@@ -20,8 +20,9 @@ export function exportReaderFor(context: MemberContext, wantsGmCopy: boolean): E
   const caps = capsFor(context);
   return {
     userId: context.user.id,
-    steersStory: caps.steersStory,
-    gmCopy: wantsGmCopy && caps.steersStory,
+    // The GM's copy is the GM's side: not a lead's who plays unspoiled.
+    steersStory: caps.secretStory,
+    gmCopy: wantsGmCopy && caps.secretStory,
     storytellerSecrets: seesStorytellerSecrets(context),
     fullMap: caps.fullMap,
   };

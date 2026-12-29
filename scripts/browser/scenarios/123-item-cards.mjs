@@ -7,7 +7,7 @@
 // page can see: the cards and the section tabs on a real table, read by axe in the
 // day and night themes, at phone width. The lead runs these tables and plays at them,
 // so a card resolves as it is played.
-import { axeViolations, check, eventually, untilStill } from "../lib.mjs";
+import { axeViolations, check, eventually, openHand, untilStill } from "../lib.mjs";
 
 const WAND = "Wand of Magic Missiles";
 const MISSILE = `${WAND}: Magic Missile`;
@@ -26,7 +26,16 @@ const scenario = {
     const groupCard = (key) => page.locator(`${root}button.hand-group-card[data-group-id="group:${key}"]`).locator("visible=true").first();
     const back = page.locator(`${root}.hand-back`).locator("visible=true");
     const tab = (name) => page.locator(hand).getByRole("tab", { name }).locator("visible=true").first();
-    const openGroup = async (key) => {
+    const openGroup = async (key, afterPlay = false) => {
+      // A card just played folds the phone's drawer after its beat: wait for
+      // that fold before opening the group it left behind.
+      if (afterPlay && viewport === "phone") {
+        await eventually(
+          () => page.locator(`${root}.session-compose-hand [aria-label="Your hand"][data-folded]`).locator("visible=true").count(),
+          { label: "the Hand folded after the card" },
+        );
+      }
+      await openHand(t);
       await eventually(() => groupCard(key).count(), { timeoutMs: 30_000, label: `the ${key} group` });
       await t.tap(groupCard(key));
       await eventually(() => back.count(), { label: `the ${key} group open` });
@@ -67,6 +76,18 @@ const scenario = {
       await t.tap(aimBar.getByRole("group", { name: "Targets" }).getByRole("button", { name: /Goblin/ }).first());
       const commit = aimBar.getByRole("button", { name, exact: true }).first();
       await eventually(() => commit.isEnabled(), { label: `${name}'s button` });
+      // A phone busy for the whole of the card's beat: its timers are all due
+      // together when it comes back, and the drawer must fold all the same.
+      if (viewport === "phone") {
+        await page.evaluate(() => {
+          const stall = new MutationObserver(() => {
+            if (!document.querySelector(".hand-played")) return;
+            stall.disconnect();
+            for (const end = performance.now() + 1500; performance.now() < end; );
+          });
+          stall.observe(document.body, { childList: true, subtree: true });
+        });
+      }
       const played = page.waitForResponse((response) => response.url().endsWith(`/api/campaigns/${tableId}/actions`) && response.request().method() === "POST", { timeout: 30_000 });
       played.catch(() => {});
       await t.tap(commit);
@@ -145,7 +166,7 @@ const scenario = {
     // inside it again once it has.
     await eventually(async () => (await back.count()) === 0, { timeoutMs: 15_000, label: "the group shut after the card" });
     await untilStill(page);
-    await openGroup("items");
+    await openGroup("items", true);
     await openTab(new RegExp(WAND));
     await eventually(async () => (await card(MISSILE).innerText()).includes("Charges 4/7"), { timeoutMs: 20_000, label: "the count on the card falling" });
     await eventually(async () => /action/i.test(((await card(MISSILE).getAttribute("aria-label")) ?? "").replace(/^[^,]*, Action/, "")), { timeoutMs: 15_000, label: "greyed for the action spent" });

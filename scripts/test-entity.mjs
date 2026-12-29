@@ -6,13 +6,19 @@
 import assert from "node:assert/strict";
 import {
   FUZZY_THRESHOLD,
+  givesName,
   levenshtein,
   matchEntity,
   mergeAliases,
   nameSimilarity,
   normalizeName,
+  sameByStoryTitle,
+  sameUnderTitle,
   tokensOf,
+  underEpithet,
+  withoutDeadNote,
 } from "../src/lib/dm/entity-logic.ts";
+import { commonWords } from "../src/lib/language/text-logic.ts";
 
 let passed = 0;
 function test(name, fn) {
@@ -145,6 +151,86 @@ test("mergeAliases dedupes on the normalized form and bounds growth", () => {
   assert.deepEqual(mergeAliases(["Marla"], "  "), ["Marla"]);
   const many = Array.from({ length: 12 }, (_, index) => `Name${index}`);
   assert.equal(mergeAliases(many, "Overflow").length, 12);
+});
+
+test("a tracked name with a title beside it is the same person when the record calls them that, and only then", () => {
+  // The run's pair (arc run 2026-12-26, F207), with Corl's own trait.
+  const corl = { name: "Corl", described: "A weathered old ferryman who has rowed this lake for forty years; quiet, economical with words, and grieving." };
+  const same = (name, described = "") => sameUnderTitle({ name, described }, corl);
+  assert.ok(same("Ferryman Corl"));
+  assert.ok(same("ferryman corl"), "case aside");
+  assert.ok(sameUnderTitle({ name: "Corl the ferryman", described: "" }, { name: "Corl", described: "the old ferryman of the lake" }), "the role after the name, each word of it in his own line");
+  assert.ok(!same("Corl the ferryman"), "a word his line never uses is no title of his");
+  assert.ok(sameUnderTitle(corl, { name: "Ferryman Corl", described: "" }), "either way round");
+  // Somebody else: nothing in Corl's own line calls him that.
+  assert.ok(!same("Young Corl", "Corl's young son, who walked into the water"), "what is said of the longer name proves nothing");
+  assert.ok(!same("Jorin Corl"));
+  assert.ok(!same("Captain Corl"));
+  assert.ok(!same("Corl"), "the same name is the exact tier's, not a title");
+  assert.ok(!same("Ferryman"), "a title alone names nobody");
+  assert.ok(!same("Ferryman Corlan"));
+  assert.ok(!same("Corl Ferryman Aldous"), "the name is not at one end");
+  // A relative named in a line is written with a capital: never a title.
+  assert.ok(!sameUnderTitle({ name: "Sabine Hollis", described: "" }, { name: "Hollis", described: "brother of Sabine, is the whole watch" }));
+  // The shorter name's own words are what count, whichever side it is on.
+  assert.ok(sameUnderTitle({ name: "Hobb", described: "the ferryman who rows the evening crossing" }, { name: "Ferryman Hobb", described: "" }));
+  assert.ok(!sameUnderTitle({ name: "Hobb", described: "" }, { name: "Ferryman Hobb", described: "a ferryman" }));
+  // Another language reads the same way where it writes common nouns small.
+  assert.ok(sameUnderTitle({ name: "Il traghettatore Corl", described: "" }, { name: "Corl", described: "il vecchio traghettatore del lago" }));
+  assert.ok(!sameUnderTitle({ name: "Fährmann Corl", described: "" }, { name: "Corl", described: "Ein alter Fährmann am See" }), "nouns with capitals: left to the lead, as before");
+});
+
+test("a whole name with where they belong after it is the same person, and a bare first name is not enough", () => {
+  assert.ok(underEpithet("Sergeant Thessaly of the Third Lamp", "Sergeant Thessaly"));
+  assert.ok(underEpithet("Hessa Thorn of the Cartography Guild", "Hessa Thorn"));
+  assert.ok(sameUnderTitle({ name: "Hessa Thorn", described: "" }, { name: "Hessa Thorn of the Cartography Guild", described: "" }));
+  assert.ok(underEpithet("Marla Venn von der Mühle", "Marla Venn"));
+  for (const [longer, shorter] of [
+    ["Mother Quill's Student", "Mother Quill"],
+    ["Bruno the smith", "Bruno"],
+    ["Uomo armato del mulino", "Uomo armato"],
+    ["The Guard of the East Gate", "The Guard"],
+    ["Sabine Hollis Marrow", "Sabine Hollis"],
+    ["Hessa Thornwood of the Guild", "Hessa Thorn"],
+  ]) {
+    assert.ok(!underEpithet(longer, shorter), `${longer} / ${shorter}`);
+  }
+});
+
+test("a title the story says as a common word names the same person, unless a line about either tells them apart", () => {
+  const common = commonWords(["The captain signs the order. A young drover counts the mother of all storms, and the sergeant nods where the reeds and the reed grow."]);
+  const same = (tracked, said, trackedLine = "", saidLine = "") => sameByStoryTitle({ name: tracked, described: trackedLine }, { name: said, described: saidLine }, common);
+  assert.ok(same("Captain Ibbeth", "Ibbeth", "Former garrison commander of the Third Lamp; signs everything in her own hand"));
+  assert.ok(same("Sergeant Thessaly", "Thessaly", "", "keeps the holdout banner lit"));
+  assert.ok(same("Ibbeth", "Captain Ibbeth"), "nothing known of the one with the bare name");
+  assert.ok(!same("Corl", "Young Corl", "a weathered old ferryman"), "a described Corl is not the young one");
+  assert.ok(!same("Young Corl", "Corl", "Corl's young son, who walked into the water"));
+  assert.ok(!same("Sabine Hollis", "Hollis"), "no common word");
+  assert.ok(!same("Mother Quill's Student", "Mother Quill"));
+  assert.ok(!same("Brother Reed", "Reed"), "a common word is no name");
+});
+
+test("somebody gives their own name in so many words, and nobody else's", () => {
+  const said = "My name is Cael. Cael Ordry,";
+  assert.ok(givesName(said, "Cael"));
+  assert.ok(givesName(said, "Cael Ordry"));
+  assert.ok(givesName("I'm Tamsin Roe, and you are late.", "Tamsin Roe"));
+  assert.ok(givesName("Ich heiße Jorin. Setzt euch.", "Jorin"));
+  assert.ok(givesName("Je m’appelle Élodie.", "Élodie"));
+  assert.ok(!givesName("I am looking for Cael Ordry.", "Cael Ordry"));
+  assert.ok(!givesName("I am Cael Ordry's sister.", "Cael Ordry"));
+  assert.ok(!givesName("His name was Cael Ordry.", "Cael Ordry"));
+  assert.ok(!givesName("I am tired,", "Cael"));
+});
+
+test("a note after a name that says they are dead is their condition, never part of the name", () => {
+  assert.deepEqual(withoutDeadNote("Ilvane's mentor Maerin (deceased)"), { name: "Ilvane's mentor Maerin", dead: true });
+  assert.deepEqual(withoutDeadNote("Old Fenwick [Dead]"), { name: "Old Fenwick", dead: true });
+  assert.deepEqual(withoutDeadNote("  Maerin  ( late ) "), { name: "Maerin", dead: true });
+  // Any other note is how the table tells two people apart, and stays.
+  for (const name of ["Marla Venn", "Bram (the younger)", "Guard (2)", "The Late Shift", "Deceased", "(deceased)", "Maerin (deceased) Vale"]) {
+    assert.deepEqual(withoutDeadNote(name), { name, dead: false }, name);
+  }
 });
 
 console.log(`test-entity: ${passed} tests passed`);

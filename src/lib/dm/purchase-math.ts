@@ -6,7 +6,7 @@ import { grantItemMath, removeItemMath } from "@/lib/dm/mutation-math";
 import type { Outcome } from "@/lib/dm/resource-tools";
 import { keepsFullValue, listPriceCp, saleValueCp, tradeTotalCp } from "@/lib/dm/trade-value";
 import { addCopper, formatCopper, formatPrice, purseCopper } from "@/lib/srd/currency";
-import type { CharacterSheet } from "@/lib/schemas/sheet";
+import { namedThing, type CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { alreadyInPack, notCarried } from "@/lib/dm/item-logic";
 import { isTableGearName } from "@/lib/db/homebrew";
@@ -58,19 +58,20 @@ export function computePurchase(
       };
     }
     const paid = addCopper(purse, -totalCp).purse;
-    const items = grantItemMath(sheet.equipment, args.item.slice(0, 80), args.qty, { srdName: args.srdName, tags: args.tags, spell: args.spell, ...(listCp === null && price > 0 ? { worth: price } : {}) });
+    const called = namedThing(args.item);
+    const items = grantItemMath(sheet.equipment, called.name, args.qty, { detail: called.detail, srdName: args.srdName, tags: args.tags, spell: args.spell, ...(listCp === null && price > 0 ? { worth: price } : {}) });
     return {
       patch: { gold: paid.gold, copper: paid.copper, equipment: items.equipment },
       result: {
         ok: true,
-        bought: args.item,
+        bought: called.name,
         qty: args.qty,
         paid: formatPrice(totalCp),
         priced,
         gold: paid.gold,
         note: alreadyInPack(sheet.name, true),
       },
-      event: `Bought ${args.item}${args.qty > 1 ? ` x${args.qty}` : ""} for ${formatPrice(totalCp)}.`,
+      event: `Bought ${called.name}${args.qty > 1 ? ` x${args.qty}` : ""} for ${formatPrice(totalCp)}.`,
     };
   }
   const removal = removeItemMath(sheet.equipment, args.item, args.qty);

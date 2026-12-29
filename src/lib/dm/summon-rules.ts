@@ -4,6 +4,7 @@
 // block it keeps if it turns hostile, and the line GAME STATE prints. Pure.
 
 import type { AttackProfile } from "@/lib/dm/attack-logic";
+import { partyTrait } from "@/lib/dm/party-traits-logic";
 import type { EnemyStats } from "@/lib/bestiary/statblock";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { SheetSummon } from "@/lib/schemas/summon";
@@ -42,7 +43,7 @@ export function summonAttackProfile(
   return naturalAttackProfile(attack, {
     weapon: `${summon.form} ${attack.name}`,
     note: `${summon.form}'s own attack (summoned by ${summon.spell})`,
-    magical: /\bMagic Weapons\b/i.test(summon.traits),
+    magical: partyTrait({ summon }, "magicWeapons"),
   });
 }
 

@@ -19,7 +19,7 @@ import { listEnemies, type EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
 import { coverBetween, hasLineOfSight } from "@/lib/battlemap/los";
 import { blockedLines } from "@/lib/battlemap/sight-lines";
-import { chebyshev } from "@/lib/battlemap/types";
+import { chebyshev, TERRAIN, tileIndex } from "@/lib/battlemap/types";
 import { conditionSeesInvisible } from "@/lib/srd/condition-effect-queries";
 import { normalizeClock } from "@/lib/dm/calendar";
 import { sheetSize } from "@/lib/srd";
@@ -53,15 +53,70 @@ function lightlyObscuredByNature(campaign: Campaign, map: { outdoors?: boolean; 
 // the viewer's own token, so the Hand shuts its Hide cards in these words;
 // before it the cards were open on a lit, open field and the engine refused.
 // `plain`: the verdict with no Vanish, for the Hide that must pay for it.
-export function hideRefusal(campaign: Campaign, encounterId: string, sheet: CharacterSheet, options: { plain?: boolean } = {}): ToolError | null {
+// `spots`: the refusal names the nearest squares out of sight, for the GM's
+// call (the Hand's card has no coordinates to show a player).
+export function hideRefusal(campaign: Campaign, encounterId: string, sheet: CharacterSheet, options: { plain?: boolean; spots?: boolean } = {}): ToolError | null {
   const watcher = seenClearlyDespiteTraits(campaign, encounterId, sheet);
   // Vanish: "Hide ... even in plain sight" while a use is left (src/lib/srd/genre-b-mystery.ts).
   if (watcher && !options.plain && vanishesInPlainSight(sheet)) {
     return null;
   }
   return watcher
-    ? { error: `${sheet.name} cannot hide: ${watcher} sees them clearly. They move out of its sight, behind cover or into darkness first, then hide.`, refused: "rules" }
+    ? { error: `${sheet.name} cannot hide: ${watcher} sees them clearly. They move out of its sight, behind cover or into darkness first, then hide.${options.spots ? hidingSpotWords(encounterId, sheet) : ""}`, refused: "rules" }
     : null;
+}
+
+// How far around the hider a spot is looked for: a turn's walk.
+const SPOT_TILES = 6;
+const SPOTS_NAMED = 3;
+
+// The nearest open squares where no watcher has a clear line to the hider:
+// behind a wall or with cover between. By the board's walls and cover alone,
+// which is what a move can change; darkness and a larger creature's screen
+// are read when the Hide is tried there.
+export function hidingSpotsNear(encounterId: string, sheetId: string): Array<{ x: number; y: number; tiles: number }> {
+  const map = getBattleMapForEncounter(encounterId);
+  const hider = map ? getTokenByRef(map.id, sheetId) : null;
+  if (!map || !hider) {
+    return [];
+  }
+  const taken = new Set(listStandings(map.id).filter((token) => token.id !== hider.id).map((token) => `${token.x},${token.y}`));
+  const watchers = listEnemies(encounterId)
+    .filter((enemy) => enemy.status === "alive" && !enemy.conditions.some((name) => name.toLowerCase() === "blinded"))
+    .flatMap((enemy) => {
+      const token = getTokenByRef(map.id, enemy.id);
+      return token ? [token] : [];
+    });
+  const spots: Array<{ x: number; y: number; tiles: number }> = [];
+  for (let y = Math.max(0, hider.y - SPOT_TILES); y <= Math.min(map.height - 1, hider.y + SPOT_TILES); y += 1) {
+    for (let x = Math.max(0, hider.x - SPOT_TILES); x <= Math.min(map.width - 1, hider.x + SPOT_TILES); x += 1) {
+      if ((x === hider.x && y === hider.y) || taken.has(`${x},${y}`) || map.terrain[tileIndex(map.width, x, y)] === TERRAIN.wall) {
+        continue;
+      }
+      const unseen = watchers.every(
+        (token) => !hasLineOfSight(map.terrain, map.width, token.x, token.y, x, y) || coverBetween(map.terrain, map.width, map.height, token.x, token.y, x, y) > 0,
+      );
+      // A square nobody can walk to is no hiding place: it must be in the
+      // hider's own sight, round a corner at most.
+      if (unseen && hasLineOfSight(map.terrain, map.width, hider.x, hider.y, x, y)) {
+        spots.push({ x, y, tiles: chebyshev(hider.x, hider.y, x, y) });
+      }
+    }
+  }
+  return spots.sort((a, b) => a.tiles - b.tiles || a.y - b.y || a.x - b.x).slice(0, SPOTS_NAMED);
+}
+
+// The same as the refusal says it (arc run F185: refused twice, the GM walked
+// the rogue beside a pillar still in view, having no way to know which square
+// the pillar hid).
+function hidingSpotWords(encounterId: string, sheet: CharacterSheet): string {
+  const spots = hidingSpotsNear(encounterId, sheet.id);
+  if (!getBattleMapForEncounter(encounterId)) {
+    return "";
+  }
+  return spots.length
+    ? ` Nearest squares out of every foe's sight: ${spots.map((spot) => `(${spot.x},${spot.y}), ${spot.tiles * 5} ft away`).join("; ")}.`
+    : ` No square within ${SPOT_TILES * 5} feet is out of every foe's sight.`;
 }
 
 // The name of a watcher who sees this character clearly and whom no trait

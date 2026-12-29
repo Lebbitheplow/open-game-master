@@ -96,16 +96,12 @@ const asAi = async (name, args) => {
   return invokeEngine(world.campaign(), { kind: "ai", turnId: turn.id }, { name, args });
 };
 
-await test("A contested check the AI must send again throws no die for the creature: a Perception check in a dark cave that names no sense is refused with no bandit Stealth thrown, and the call sent again throws the bandit's die once, beside the character's.", async () => {
+await test("A contested check the AI must send again throws no die for the creature: one that names the creature as the roller, or nobody, is refused with no bandit Stealth thrown, and the call sent again throws the bandit's die once, beside the character's.", async () => {
   const sneak = world.addHero({ class: "rogue", level: 3, abilities: { wis: 12 }, proficiencies: profs({ skills: ["perception"] }) });
   const cave = upsertCurrentLocation({ campaignId: world.campaignId, name: "Bandit Cave", layoutDescription: "a damp cavern under the hill" });
   setLocationLinks(cave.id, { ambience: { bed: "cave", music: "" } });
   const seen = new Set(contestRolls().map((roll) => roll.id));
   const before = seen.size;
-  const asked = await asAi("request_roll", { characterId: sneak.id, kind: "skill_check", skill: "perception", againstMonster: "bandit", reason: "the camp's sentry" });
-  assert.equal(asked.ok, false, "a Perception check in dim light that named no sense was rolled");
-  assert.match(asked.error, /Nothing was rolled/);
-  assert.equal(contestRolls().length, before, "the refused call threw the bandit's Stealth all the same");
   // The creature named as the one rolling, or no one: refused before any
   // die, saying the creature's side is the server's.
   for (const characterId of ["Bandit", undefined]) {

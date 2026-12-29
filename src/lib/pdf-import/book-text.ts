@@ -17,13 +17,18 @@ export async function readBookText(file: File | Blob, onPage?: (done: number, to
   try {
     const pages: ReadPage[] = [];
     let chars = 0;
-    for (let n = 1; n <= book.head.pageCount && chars < PDF_TEXT_MAX; n += 1) {
+    const take = (page: ReadPage) => {
       // Only the words are needed here; pictures and panels are let go.
-      const page = await book.readPage(n);
       pages.push({ ...page, pictures: [] });
       chars += page.runs.reduce((sum, run) => sum + run.s.length + 1, 0);
+    };
+    for (let n = 1; n <= book.head.pageCount && chars < PDF_TEXT_MAX; n += 1) {
+      const page = await book.readPage(n);
+      if (page) take(page);
       onPage?.(n, book.head.pageCount);
     }
+    (await book.heldPages()).forEach(take);
+    pages.sort((a, b) => a.n - b.n);
     const blocks = layoutBlocks(pages, book.fonts);
     return blocks
       .map((block) => (block.kind === "heading" ? `\n${block.text.replace(/\*\*/g, "")}` : block.text.replace(/\*\*/g, "")))

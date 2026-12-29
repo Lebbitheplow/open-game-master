@@ -29,6 +29,7 @@ const { table: world } = await freshTable();
 const characters = await import("../src/lib/db/characters.ts");
 const { finalizeNewCompanion } = await import("../src/lib/dm/companion-tools.ts");
 const { createSheetSchema } = await import("../src/lib/schemas/sheet.ts");
+const { linkSheetToLibrary } = await import("../src/lib/db/sheets.ts");
 
 // Line endings as git wrote them: a Windows checkout reads CRLF.
 const read = (path) => fs.readFileSync(new URL(`../${path}`, import.meta.url), "utf8").replace(/\r\n/g, "\n");
@@ -222,11 +223,90 @@ await test("a later save writes the companion's progress back to the entry it is
   assert.equal(characters.getCharacter(gmTable.sheet(isolde.id).libraryCharacterId).sheet.gold, 77);
 });
 
+// A campaign ends by two doors (src/lib/dm/campaign-end.ts): the settings'
+// End the campaign, for the owner or the GM, and the party lead's answer
+// when the story has reached its end. Each is walked here on a table of its
+// own, through its route, with a kept companion and a player's hero that
+// have both earned gold since they were last saved: a door that marked the
+// campaign ended and sent nothing home would lose a whole story's progress.
+async function tableToEnd(companion) {
+  const { table } = await freshTable();
+  const entry = characters.createCharacter(table.owner.id, 1, built(companion), "companion");
+  const joined = await call(CREATE, "POST", table.owner, { libraryCharacterId: entry.id }, {}, table);
+  assert.equal(joined.status, 201, JSON.stringify(joined.json));
+  const hero = table.sheets().find((sheet) => !sheet.isCompanion && sheet.userId === table.owner.id);
+  const heroEntry = characters.createCharacter(table.owner.id, 1, built(hero.name));
+  linkSheetToLibrary(hero.id, heroEntry.id);
+  table.patch(hero.id, { gold: 45 });
+  table.patch(seated(companion, table).id, { gold: 120 });
+  const goldAtHome = () => [characters.getCharacter(entry.id).sheet.gold, characters.getCharacter(heroEntry.id).sheet.gold];
+  const atStart = goldAtHome();
+  assert.notDeepEqual(atStart, [120, 45], "nothing goes home while the story is still played");
+  return { table, goldAtHome, atStart };
+}
+
 await test("the campaign's end writes a kept companion's progress back, as it does a player's", async () => {
   gmTable.patch(isolde.id, { gold: 120 });
   assert.ok(characters.syncProgressToLibrary(isolde.id), "a companion's sheet syncs to the entry it is kept as");
   assert.equal(characters.getCharacter(gmTable.sheet(isolde.id).libraryCharacterId).sheet.gold, 120);
-  assert.match(read("src/app/api/campaigns/[campaignId]/route.ts"), /if \(sheet\.libraryCharacterId\) \{\n\s+syncProgressToLibrary\(sheet\.id\);/);
+
+  const { table, goldAtHome } = await tableToEnd("Sefa");
+  const ended = await call("campaigns/[campaignId]", "PATCH", table.owner, { status: "ended" }, {}, table);
+  assert.equal(ended.status, 200, JSON.stringify(ended.json));
+  assert.equal(table.campaign().status, "ended");
+  assert.deepEqual(goldAtHome(), [120, 45], "End the campaign in the settings sends both home");
+});
+
+await test("the lead ending the story where it has reached its end writes a kept companion's progress back too", async () => {
+  const { table, goldAtHome, atStart } = await tableToEnd("Odalys");
+  const { setStoryArc } = await import("../src/lib/db/campaigns.ts");
+  const { normalizeStoryArc, restSaga, storyRests } = await import("../src/lib/dm/arc-logic.ts");
+  const ENDING = "campaigns/[campaignId]/arc/ending";
+  const early = await call(ENDING, "POST", table.owner, { answer: "end" }, {}, table);
+  assert.equal(early.status, 409, "a story still in play is not ended by this door");
+  assert.equal(table.campaign().status, "active");
+  assert.deepEqual(goldAtHome(), atStart);
+
+  // A saga of one act, played out and at rest: the state the lead is asked in.
+  const played = restSaga(normalizeStoryArc({
+    premise: "A bell rings under the lake.",
+    stakes: "The shore empties, night by night.",
+    antagonist: "The thing under the bell.",
+    finale: "The party settles its fate at the altar.",
+    beats: [
+      { text: "The party finds the way down to the drowned chapel.", status: "done", act: 1 },
+      { text: "The party binds the thing under the bell.", status: "done", act: 1 },
+    ],
+    saga: {
+      title: "The Drowned Bell",
+      plannedActs: 1,
+      sagaIndex: 1,
+      sketches: [{ act: 1, title: "The Quiet Shore", milestone: "The thing is bound.", boss: null, allies: [], hooks: [], status: "done" }],
+      finaleBoss: null,
+      priorSagas: [],
+    },
+    cast: [],
+    events: [],
+    subArcs: [],
+  }), 0);
+  assert.equal(storyRests(played), true, "the fixture is a story at its end");
+  setStoryArc(table.campaignId, played);
+  const ended = await call(ENDING, "POST", table.owner, { answer: "end" }, {}, table);
+  assert.equal(ended.status, 200, JSON.stringify(ended.json));
+  assert.equal(table.campaign().status, "ended");
+  assert.deepEqual(goldAtHome(), [120, 45], "End the story here sends both home");
+});
+
+await test("every door that marks a campaign ended is the one that sends progress home", () => {
+  // Nothing but endCampaign may write the ended status: a third door added
+  // beside it would close the table and keep what the party earned.
+  const writers = fs
+    .readdirSync(new URL("../src", import.meta.url), { recursive: true })
+    .map((name) => `src/${String(name).split("\\").join("/")}`)
+    .filter((file) => /\.tsx?$/.test(file) && /setCampaignStatus\([^)]*"ended"\)/.test(read(file)));
+  assert.deepEqual(writers, ["src/lib/dm/campaign-end.ts"]);
+  const route = read("src/app/api/campaigns/[campaignId]/route.ts");
+  assert.match(route, /if \(nextStatus === "ended"\) \{\n\s+endCampaign\(campaignId\);\n\s+\} else \{\n\s+setCampaignStatus\(campaignId, nextStatus\);/, "the settings' status change never writes ended itself");
 });
 
 await test("only whoever runs the story keeps a companion, and only a lasting one", async () => {

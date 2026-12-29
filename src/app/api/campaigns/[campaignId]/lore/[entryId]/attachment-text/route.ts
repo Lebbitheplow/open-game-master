@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { getLoreEntry } from "@/lib/db/lore";
 import { feedsRules, ingestLoreAttachment } from "@/lib/dm/lore-attachments";
 import { BOOK_TEXT_MAX } from "@/lib/pdf-import/reading";
@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 // which the entry's passages are read again for the rules search.
 
 async function entryFor(campaignId: string, entryId: string) {
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) return context;
   const entry = getLoreEntry(entryId);
   if (!entry || entry.campaignId !== campaignId || !entry.attachmentPath) {

@@ -26,6 +26,8 @@
 // words are (turn-end-words-logic.ts, item-claims-logic.ts NUMBER_WORDS),
 // with English read at every table.
 
+import { containsPhrase } from "../language/text-logic.ts";
+
 const L = "\\p{L}\\p{N}_";
 const at = (body: string) => new RegExp(`(?<![${L}])(?:${body})(?![${L}])`, "iu");
 
@@ -181,4 +183,16 @@ export function asksAboutHitDice(text: string, language: string): boolean {
   const nouns = [language, "english"].flatMap((name) => (WORDS[name] ? [WORDS[name].noun] : []));
   const named = at(nouns.join("|"));
   return (text.match(/[^.!?\n]+[.!?]*/g) ?? []).some((sentence) => (sentence.includes("?") || sentence.includes("¿")) && named.test(sentence));
+}
+
+// "Ilvane studies her spellbook to recover a slot", or the feature by its
+// name: a player using their once-a-day recovery on this rest. Said to be
+// kept for later, it is kept.
+const RECOVERS_SLOTS = /\b(?:recover|regain|restore|get|win|bring|take)(?:s|ing)?\b[^.!?\n]{0,40}\b(?:spell )?slots?\b/i;
+const KEEPS_IT = /\b(?:saves?|saving|keeps?|keeping|holds?|holding|skips?|not|no|without|later|don.?t|doesn.?t|won.?t)\b/i;
+
+// A question ("Can I use Arcane Recovery now?") is one for the storyteller
+// to answer, and the answer is theirs to say yes to.
+export function asksForRecovery(words: string, feature: string): boolean {
+  return (words.match(/[^.!?\n]+[.!?]?/g) ?? []).some((sentence) => !sentence.endsWith("?") && (containsPhrase(sentence, feature) || RECOVERS_SLOTS.test(sentence)) && !KEEPS_IT.test(sentence));
 }

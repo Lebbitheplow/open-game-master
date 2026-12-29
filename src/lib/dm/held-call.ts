@@ -55,7 +55,7 @@ import type { ThrownRoll } from "@/lib/dm/after-roll-logic";
 import type { ToolResult } from "@/lib/dm/tool-errors";
 import { DiceTapeCursor, nextChoice, nextDecided } from "@/lib/dm/held-call-logic";
 import type { OpportunityAsk, OpportunityChoice } from "@/lib/dm/opportunity-ask-logic";
-import { settleAfterCall } from "@/lib/dm/ar-ws-after-call";
+import { beforeCall, settleAfterCall } from "@/lib/dm/ar-ws-after-call";
 import type { RollTag } from "@/lib/dice-script-logic";
 import type { WatchSay } from "@/lib/dm/watch-line";
 
@@ -396,6 +396,7 @@ export function runHeld<T>(campaign: Campaign, turn: DmTurn, call: HeldCallSpec,
     getDatabase().transaction(() => {
       try {
         // And what the call left for its end (ar-ws-after-call.ts).
+        beforeCall(trial);
         result = settleAfterCall(trial, run());
       } catch (error) {
         if (!(error instanceof HeldRollParked) || (!trial.park && !trial.watchStop)) {

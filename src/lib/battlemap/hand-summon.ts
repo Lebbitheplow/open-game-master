@@ -26,7 +26,8 @@
 // scripts/test-summon-picker.mjs holds it to the engine's own counts.
 import type { SummonCatalogue } from "@/lib/srd/summon-spells";
 import { lowestSlot, type HandCard, type HandChoice, type HandSummon, type SpellFact } from "@/lib/battlemap/hand-core";
-import { casterStateProblem, componentProblem, focusProblem, materialPlan } from "@/lib/dm/cast-rules";
+import { castComponents, casterStateProblem, grantCastsFree, grantedCastOf, materialPlan } from "@/lib/dm/cast-rules";
+import { freeCastCounter, signatureCounter } from "@/lib/dm/slotless-casts-logic";
 import { deflectionCastProblem } from "@/lib/dm/ar-ws-deflection-mark";
 import { castingOf, completedCastingOf } from "@/lib/dm/long-casting-logic";
 import { bundledSpellFacts } from "@/lib/srd/spell-facts";
@@ -81,7 +82,7 @@ export function summonPick(catalogue: SummonCatalogue | undefined, slotLevel: nu
       fallback: "",
     },
     summon: {
-      forms: Object.fromEntries(forms.map((form) => [form.name, { counts: form.counts[slot], ...(byRating ? { group: t("CR {cr}", { cr: crText(form.cr) }) } : {}) }])),
+      forms: Object.fromEntries(forms.map((form) => [form.name, { counts: form.counts[slot], ...(byRating ? { group: t("CR {cr}", { cr: crText(form.cr) }) } : {}), ...(kinds?.includes(form.type) ? { kind: form.type } : {}) }])),
       ...(kinds ? { kinds: kinds.map((kind) => ({ value: kind, label: summonKindLabel(kind, t) })) } : {}),
       ...(catalogue.perTarget && budget ? { mix: { budget, cost: catalogue.perTarget.cost } } : {}),
     },
@@ -96,11 +97,12 @@ export function summonCount(card: Pick<HandCard, "summon">, form: string | null 
   return picked !== undefined && counts.includes(picked) ? picked : counts[counts.length - 1];
 }
 
-// The kind picked, else the engine's own first (Find Steed's celestial).
-export function summonKind(card: Pick<HandCard, "summon">, picked?: string): string | null {
+// The kind picked, else the one the form already is (an imp, a fiend), else
+// the engine's own first (Find Steed's celestial).
+export function summonKind(card: Pick<HandCard, "summon">, picked?: string, form?: string | null): string | null {
   const kinds = card.summon?.kinds;
   if (!kinds?.length) return null;
-  return kinds.some((kind) => kind.value === picked) ? picked! : kinds[0].value;
+  return kinds.some((kind) => kind.value === picked) ? picked! : ((form && card.summon?.forms[form]?.kind) || kinds[0].value);
 }
 
 // A per-target casting's forms with a number each, as cast_buff's mix: only
@@ -168,7 +170,7 @@ export function summonIntent(card: Pick<HandCard, "summon">, choices: SummonChoi
   }
   const form = pickedForm(card, choices.form);
   if (!form) return {};
-  const kind = summonKind(card, choices.kind);
+  const kind = summonKind(card, choices.kind, form);
   const count = summonCount(card, form, choices.count);
   return { variant: kind ? `${kind} ${form}` : form, ...(count ? { count } : {}) };
 }
@@ -285,8 +287,19 @@ export type SummonDoorRow = {
 // Hand's are (useHandSpells), the bundled ones until then.
 function castBlocked(sheet: CharacterSheet, spell: string, inFight: boolean, slotLevel: number, fetched: SpellFact | undefined): string | null {
   const facts = fetched?.facts ?? bundledSpellFacts(spell);
-  const material = materialPlan(sheet, facts, { inFight, slotLevel });
-  return (casterStateProblem(sheet) ?? deflectionCastProblem(sheet, facts?.name ?? spell, facts?.level) ?? componentProblem(sheet, facts) ?? focusProblem(sheet, facts) ?? ("error" in material ? material : null))?.error ?? null;
+  // The components and the material as this caster needs them (cast-rules.ts).
+  const made = castComponents(sheet, facts, grantedCastOf(sheet, spell, facts), undefined, { handsFree: !inFight });
+  const material = materialPlan(sheet, made.facts, { inFight, slotLevel });
+  return (casterStateProblem(sheet) ?? deflectionCastProblem(sheet, facts?.name ?? spell, facts?.level) ?? made.problem ?? ("error" in material ? material : null))?.error ?? null;
+}
+
+// A casting something pays for in place of a slot: a Signature Spell, a feat's
+// or a feature's free use (cast-guard.ts spends them in this order).
+function castsFree(sheet: CharacterSheet, spell: string, fetched: SpellFact | undefined): boolean {
+  const facts = fetched?.facts ?? bundledSpellFacts(spell);
+  if (signatureCounter(sheet, facts, undefined) || freeCastCounter(sheet, spell, facts, undefined)) return true;
+  const grant = grantedCastOf(sheet, spell, facts);
+  return grant?.slot === "free" && grantCastsFree(sheet, grant, facts, undefined);
 }
 
 export function summonDoorRows(
@@ -318,7 +331,8 @@ export function summonDoorRows(
       rows.push({ ...base, state: "finish", slotLevel: done.slotLevel, ritual: done.ritual, pick: summonPick(catalogue, done.slotLevel ?? level, t), disabled: null, blocked: null });
       continue;
     }
-    const slot = lowestSlot(sheet, level)?.level ?? null;
+    const free = castsFree(sheet, spell, spells[textKey(spell)]);
+    const slot = free ? null : (lowestSlot(sheet, level)?.level ?? null);
     const ritual = !inFight && Boolean(catalogue.ritual);
     rows.push({
       ...base,
@@ -326,7 +340,7 @@ export function summonDoorRows(
       slotLevel: slot,
       ritual,
       pick: inFight ? null : summonPick(catalogue, slot ?? level, t),
-      disabled: slot === null ? t("No spell slot of level {level} or higher is left{ritual}.", { level, ritual: ritual ? t("; it can still be cast as a ritual") : "" }) : null,
+      disabled: slot === null && !free ? t("No spell slot of level {level} or higher is left{ritual}.", { level, ritual: ritual ? t("; it can still be cast as a ritual") : "" }) : null,
       blocked: castBlocked(sheet, spell, inFight, slot ?? level, spells[textKey(spell)]),
     });
   }

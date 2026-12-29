@@ -17,6 +17,7 @@
 // dispatchAdjudication. The engine's own paths call the handlers directly,
 // and the console and the party lead keep their free hand.
 
+import { unsaidKinds } from "@/lib/srd/item-families";
 import { coinMove, formatPrice, purseCopper } from "@/lib/srd/currency";
 import { splitParts } from "@/lib/dm/action-parts-logic";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -31,10 +32,14 @@ import { isValidExpression } from "@/lib/dice";
 import { spellFactsFor, spellMechanicsFor } from "@/lib/content";
 import { contentName } from "@/lib/content/names";
 import { localeOfTableLanguage } from "@/lib/i18n/locale";
+import { castUnasked } from "@/lib/dm/cast-unasked";
 import { slotRedirect } from "@/lib/dm/cast-redirect";
 import { castSpell } from "@/lib/dm/cast-guard";
 import { spellHeldProblem } from "@/lib/dm/cast-rules";
+import { treasureCall } from "@/lib/dm/hoard";
+import { questPayRefusal } from "@/lib/dm/quest-reward";
 import { resolveSheetRef } from "@/lib/dm/rolls";
+import { strangerNamed } from "@/lib/dm/feature-on-npc";
 import { healElsewhere, healSourceNamed } from "@/lib/dm/sheet-name-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { sourceDamage, wordedCard } from "@/lib/dm/roll-card";
@@ -60,7 +65,9 @@ import { gearFromHomebrewData } from "@/lib/homebrew/item-data";
 import { unrevealedLine } from "@/lib/dm/mutation-math";
 import { enemyHoldsItem } from "@/lib/dm/gear-ground";
 import { listAuditSince } from "@/lib/db/sheet-audit";
+import { foePaidAlready, storyAwardGate } from "@/lib/dm/story-xp";
 import { textKey } from "@/lib/language/text-logic";
+import { stems } from "@/lib/language/language";
 import { conditionUsed, effectUsed, foeTarget, healingOnParts, keptTarget, namedUsed, rollAbility, rollSkill, saveSaid, sheetTarget, thrownSaid, unnamedTarget, unseenTarget, type RollTarget } from "@/lib/roll-parts";
 
 export type GateContext = {
@@ -79,6 +86,8 @@ export type GateContext = {
 export type GateOutcome = { args: string } | { result: ToolResult };
 
 const SAVE_ABILITIES = new Set(["str", "dex", "con", "int", "wis", "cha"]);
+
+const CASTING = new Set(["cast_buff", "cast_at_enemy", "cast_area", "use_spell_slot"]);
 
 const NUMBER_TOOLS = new Set(["apply_damage", "heal", "damage_enemy", "split_damage", "damage_pet"]);
 
@@ -136,6 +145,14 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
       return { result: looked };
     }
   }
+  // Nor does a hero cast what nobody asked for (cast-unasked.ts).
+  if (CASTING.has(name) && typeof args.spell === "string") {
+    const caster = String((typeof args.casterId === "string" ? args.casterId : args.characterId) ?? "");
+    const unasked = castUnasked(ctx.campaign, ctx.turn, resolveSheetRef(caster, [...ctx.sheetsById.values()], ctx.sheetsById) ?? undefined, args.spell);
+    if (unasked) {
+      return { result: unasked };
+    }
+  }
   switch (name) {
     case "apply_damage":
       return number(ctx, args, "damage", String(args.characterId ?? ""));
@@ -150,6 +167,13 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
       const elsewhere = healNamedElsewhere(ctx, args);
       if (elsewhere) {
         return { result: elsewhere };
+      }
+      // Someone with no sheet has no hit points to restore, and the handler
+      // says so (mutations.ts): dice thrown first were shown to the table for
+      // a healing that was then refused.
+      const ref = String(args.characterId ?? "");
+      if (!args.petName && !resolveSheetRef(ref, [...ctx.sheetsById.values()], ctx.sheetsById) && !getEnemy(ref) && strangerNamed(ctx.campaign.id, ref)) {
+        return { args: rawArguments };
       }
       // A spell name nobody knows and no list of the caster's holds is the
       // handler's to refuse, with that list (heal-spell.ts): no dice are
@@ -201,19 +225,21 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
     // A won fight's experience is the server's (fightXpTwice below).
     case "award_xp":
     case "party_award": {
-      const twice = fightXpTwice(ctx, name, args);
-      return twice ? { result: twice } : { args: rawArguments };
+      const twice = fightXpTwice(ctx, name, args) ?? questPayRefusal(ctx.campaign, ctx.turn, name, args, ctx.sheetsById);
+      // Then by the foes' names, and sized by level (story-xp.ts).
+      return twice ? { result: twice } : storyAwardGate(ctx, name, args, rawArguments);
     }
     // Loot answers a find, never a look or a count of one's own purse; a party
     // moves when a player says it goes (player-word.ts).
     case "roll_treasure":
     case "move_party": {
       const held = name === "roll_treasure" ? lootLookedOnly(ctx.campaign.id, ctx.turn) : moveUnstated(ctx.campaign.id, ctx.turn, String(args.name ?? ""));
-      return held ? { result: held } : { args: rawArguments };
+      const left = held ?? (name === "roll_treasure" ? treasureCall(ctx.campaign, ctx.turn, args) : null);
+      return left ? { result: left } : { args: rawArguments };
     }
     // Coin a purse does not hold is not paid (coinShort below).
     case "modify_gold": {
-      const short = coinShort(ctx, args);
+      const short = coinShort(ctx, args) ?? questPayRefusal(ctx.campaign, ctx.turn, name, args, ctx.sheetsById) ?? samePurseTwice(ctx, args);
       return short ? { result: short } : { args: rawArguments };
     }
     // A question about a thing or a feature uses neither up
@@ -235,13 +261,14 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
 // Second Wind unspent, the slot unspent (audit of 2026-12-06, B6). The words
 // are the reason and a `spell` that is no spell the server knows.
 function healNamedElsewhere(ctx: GateContext, args: Record<string, unknown>): ToolError | null {
-  const target = ctx.sheetsById.get(String(args.characterId ?? ""));
+  const ref = String(args.characterId ?? "").trim();
+  const target = resolveSheetRef(ref, [...ctx.sheetsById.values()], ctx.sheetsById) ?? null;
   const said = [args.spell, args.reason].flatMap((value) => (typeof value === "string" && value.trim() ? [value.trim()] : []));
-  if (!target || !said.length || args.petName) {
+  if (!ref || !said.length || args.petName) {
     return null;
   }
   const healer = ctx.sheetsById.get(String((typeof args.casterId === "string" ? args.casterId : args.healerId) ?? ""));
-  const sheets = [...new Set([...(healer ? [healer] : []), target, ...ctx.sheetsById.values()])];
+  const sheets = [...new Set([...(healer ? [healer] : []), ...(target ? [target] : []), ...ctx.sheetsById.values()])];
   const authors = spellAuthorsFor(ctx.campaign);
   // The words are the table's language's, and the sheet's names English: a
   // heal whose reason was "Лечение ран" healed with no slot spent (issue 1568).
@@ -252,7 +279,7 @@ function healNamedElsewhere(ctx: GateContext, args: Record<string, unknown>): To
     (spell) => spellMechanicsFor({ spell, userIds: authors })?.mech.resolution === "heal",
     (kind, name) => contentName(kind, name, locale),
   );
-  return source ? healElsewhere(source, target, Number(args.amount) >= 1 ? Number(args.amount) : undefined) : null;
+  return source ? healElsewhere(source, target ?? { npc: ref }, Number(args.amount) >= 1 ? Number(args.amount) : undefined) : null;
 }
 
 // A fight's own experience awarded again. The server shares out what a fight
@@ -283,6 +310,16 @@ const FIGHT_SHARE = /^encounter (?:victory$|ended: )/;
 const SHARES_ASKED = 64;
 const sharesAsked = new Set<string>();
 
+// Whether an award the reply sent beside a roll is for a fight already paid: no
+// roll's result makes that one due, so it is answered as paid at once and not
+// "send it again" with the calls that wait on the roll (turn.ts).
+export function awardAlreadyPaid(ctx: GateContext, name: string, args: Record<string, unknown>): boolean {
+  if (name !== "award_xp" && name !== "party_award") {
+    return false;
+  }
+  return FIGHT_WORDS.test(String(args.reason ?? "")) ? Boolean(fightXpTwice(ctx, name, args)) : Boolean(foePaidAlready(ctx, name, args));
+}
+
 function fightXpTwice(ctx: GateContext, name: string, args: Record<string, unknown>): ToolError | null {
   const ids = new Set(Array.isArray(args.characterIds) ? args.characterIds.map(String) : []);
   const amount = Number(args.xp ?? args.amount ?? 0);
@@ -301,10 +338,11 @@ function fightXpTwice(ctx: GateContext, name: string, args: Record<string, unkno
   // and nothing said to send it again.
   const spoils = name === "party_award" && (Number(args.gold) || (typeof args.item === "string" && args.item.trim())) ? " Nothing in this call was handed out: send party_award again without xp to give its gold and its item." : "";
   if (FIGHT_WORDS.test(String(args.reason ?? ""))) {
-    return {
-      error: `${told} Do not award it again: narrate it. Award XP only for something other than the fight (a quest, a deed), with a reason that names that and not the fight.${spoils}`,
-      retry: true,
-    };
+    const error = `${told} Do not award it again: narrate it. Award XP only for something other than the fight (a quest, a deed), with a reason that names that and not the fight.${spoils}`;
+    // A call with nothing else in it is over, not one to mend: answered
+    // "retry", the same fight's experience was sent again reworded, reply
+    // after reply (arc run 2026-12-28, #69).
+    return spoils ? { error, retry: true } : { error, refused: "rules" };
   }
   if (!shared.some((entry) => Number(entry.delta.amount ?? 0) === amount) || sharesAsked.has(last.id)) {
     return null;
@@ -350,6 +388,48 @@ function coinShort(ctx: GateContext, args: Record<string, unknown>): ToolError |
   return {
     error: `${sheet.name} has ${formatPrice(held)} and cannot pay ${formatPrice(-move.copper)}. Nothing changed. Tell it as coming up short: the price is not met. Only if the coin is taken from them, not paid (a theft, a seizure), send the ${formatPrice(held)} they have.`,
     refused: "rules",
+  };
+}
+
+// The same find paid a second time (arc run 2026-12-26, F117). A hero found
+// 28 gp "from a hidden compartment behind the drowned shelves"; a turn later
+// their player counted the purse aloud, and the GM paid "the hidden
+// compartment behind the drowned shelves: six platinum pieces" on top. The
+// look-only gate (player-word.ts lookedOnly) holds a gain only while every
+// player only looks, and three others had acted. So a gain whose reason
+// names what an earlier gain of the same hero named, in another turn of the
+// last half hour, is asked about once: another sum from another source goes
+// through with additional (the tool's own field), and the same find is
+// already in the purse. Reasons are compared by their stems in the table's
+// language; a reason of one or two words names nothing to compare.
+const SAME_FIND_WINDOW_MS = 30 * 60 * 1000;
+const SAME_FIND_STEMS = 3;
+const SAME_FIND_SHARE = 0.6;
+
+function samePurseTwice(ctx: GateContext, args: Record<string, unknown>): ToolError | null {
+  const move = coinMove(args.delta, args.coins);
+  const sheet = resolveSheetRef(String(args.characterId ?? ""), [...ctx.sheetsById.values()], ctx.sheetsById);
+  const why = typeof args.reason === "string" ? args.reason : "";
+  if (!sheet || "problem" in move || move.copper <= 0 || args.additional === true || !why.trim()) {
+    return null;
+  }
+  const language = ctx.campaign.gameSettings.tableLanguage;
+  const mine = new Set(stems(why, language));
+  const since = new Date(Date.now() - SAME_FIND_WINDOW_MS).toISOString();
+  const before = listAuditSince(ctx.campaign.id, since).filter(
+    (entry) => entry.kind === "modify_gold" && !entry.revertedAt && entry.characterId === sheet.id && entry.turnId !== ctx.turn.id && Number(entry.delta.copper ?? 0) > 0,
+  );
+  const same = before.findLast((entry) => {
+    const theirs = new Set(stems(entry.reason, language));
+    const shared = [...mine].filter((stem) => theirs.has(stem)).length;
+    return shared >= SAME_FIND_STEMS && shared >= Math.min(mine.size, theirs.size) * SAME_FIND_SHARE;
+  });
+  if (!same) {
+    return null;
+  }
+  return {
+    error: `${sheet.name} was already paid for this a moment ago: ${formatPrice(Number(same.delta.copper ?? 0))} ("${same.reason.slice(0, 120)}"). The purse holds it, and counting or telling it again pays nothing: nothing changed. Only if this is another sum from a different source, send it again with additional true.`,
+    retry: true,
   };
 }
 
@@ -405,19 +485,45 @@ function itemFacts(ctx: GateContext, name: string, args: Record<string, unknown>
   const spell = typeof args.spell === "string" ? args.spell : undefined;
   const tags = sentItemTags({ name: itemName, srdName }, Array.isArray(args.tags) ? listedItemTags(args.tags) : undefined, spell) ?? carried?.tags;
   const item = { name: itemName, ...(srdName ? { srdName } : {}), ...(tags ? { tags } : {}) };
-  // handle_item takes no spell: a scroll it cannot say, grant_item does. A
-  // purchase says all of it, so goods no list has are bought in one call:
+  // handle_item takes no spell: a scroll it cannot say, grant_item does.
+  const grants = name !== "handle_item";
+  // A name no list knows, sent with nothing said of what it is, is a plain
+  // story thing: it is taken as one on the first call, and the tool's answer
+  // says so (item-logic.ts PLAIN_ITEM_NOTE). Asked for instead, a small model
+  // sent the same call back until the turn ran out: a signet ring, two
+  // papers and the brass anchor an act turned on were each told as found and
+  // reached no pack (arc run 2026-12-26, F53, F114, F119, F170). Only a
+  // purchase is still asked, and only for what no default can say: the price
+  // of goods no list prices. Goods bought are sent whole in one purchase:
   // sent to grant_item and modify_gold, a stall's wares became two offers,
   // and the coin was taken with no goods (issue 1317).
-  const grants = name !== "handle_item";
-  if (!tags && !srdName && !itemRow(item) && !isTableGearName(ctx.campaign.id, itemName)) {
-    const loot = name === "purchase"
-      ? ", or, for goods no list has, tags naming what it is (tags [] when none fits) and price, the gold each agreed, in this same purchase"
-      : ", or, for loot no list has, tags naming what it is (tags [] when none fits)";
-    const scroll = grants ? "; a spell scroll names its spell in spell" : "; a spell scroll is granted with grant_item, its spell in spell";
+  const unknown = !tags && !srdName && !itemRow(item) && !isTableGearName(ctx.campaign.id, itemName);
+  if (unknown && name === "purchase" && !(Number(args.price) > 0)) {
     return {
       result: {
-        error: `${name}: send it again with srdName, the SRD or pack item "${itemName}" is by its English name${loot}${scroll}. No item the game knows has that name. Nothing changed yet.`,
+        error: `purchase: no list prices "${itemName}", so send it again with price, the gold each agreed (and srdName, when it is an SRD or pack item by another name). Nothing changed yet.`,
+        retry: true,
+      },
+    };
+  }
+  // What a foe lets fall is its own gear, a weapon or armor far more often
+  // than a keepsake, and a blade picked up as a plain thing cuts nothing: it
+  // is still asked what it is.
+  if (unknown && name === "handle_item") {
+    return {
+      result: {
+        error: `${name}: send it again with srdName, the SRD or pack item "${itemName}" is by its English name, or, for loot no list has, tags naming what it is (tags [] when none fits); a spell scroll is granted with grant_item, its spell in spell. No item the game knows has that name. Nothing changed yet.`,
+        retry: true,
+      },
+    };
+  }
+  // A thing that calls itself a scroll and names no spell is still asked for
+  // it: taken as a plain thing, a "Spell Scroll of Cure Wounds" would cast
+  // nothing when read. Its name is read only to ask, never to make it one.
+  if (unknown && !spell?.trim() && SCROLL_NAMED.test(itemName)) {
+    return {
+      result: {
+        error: `${name}: ${grants ? "send it again with" : "grant it with grant_item, naming"} the spell "${itemName}" holds in spell, as the spell lists name it; a scroll the party cannot read yet is granted unidentified. Nothing changed yet.`,
         retry: true,
       },
     };
@@ -431,6 +537,17 @@ function itemFacts(ctx: GateContext, name: string, args: Record<string, unknown>
     return {
       result: {
         error: `${name}: send it again with srdName naming the potion's kind (${HEALING_POTIONS.join(", ")}): its kind sets what it heals. Nothing changed yet.`,
+        retry: true,
+      },
+    };
+  }
+  // One name for several items (item-families.ts): which it is sets what it
+  // does, and only the GM knows.
+  const kinds = entry() ? null : unsaidKinds(item);
+  if (kinds) {
+    return {
+      result: {
+        error: `${name}: send it again saying which ${itemName} it is, for its kind sets what it does: ${kinds.join(", ")}. Put that name in ${name === "reveal_item" ? "revealedName" : "item"}, or in srdName beside a name of the table's own${name === "grant_item" ? "; one the party cannot tell yet is granted unidentified" : ""}. Nothing changed yet.`,
         retry: true,
       },
     };
@@ -449,6 +566,9 @@ function itemFacts(ctx: GateContext, name: string, args: Record<string, unknown>
   return { args: rawArguments };
 }
 
+// A name that says it is a spell scroll, in the lists' own words for one.
+const SCROLL_NAMED = /(?<![\p{L}])(?:spell scroll|scroll of)(?![\p{L}])/iu;
+
 function heldSpell(entry: ReturnType<typeof tableItemEntry>): string | undefined {
   return entry ? gearFromHomebrewData(entry.name, entry.data)?.scrollSpell : undefined;
 }
@@ -463,7 +583,7 @@ function claimSource(args: Record<string, unknown>, rawArguments: string): GateO
   if ((args.advantage === "advantage" || args.advantage === "disadvantage") && reason && args.advantageSource === undefined) {
     return {
       result: {
-        error: `The ${args.advantage} claimed for "${reason.slice(0, 80)}" names no advantageSource. Send advantageSource 'other' if it is a circumstance of the fiction the server cannot see, or leave the ${args.advantage} out: the server applies conditions, cover, light, range, Help, flanking, spells, Inspiration and features itself. Nothing was rolled.`,
+        error: `The ${args.advantage} claimed for "${reason.slice(0, 80)}" names no advantageSource. Send advantageSource 'help' if an ally helps with a check (named in advantageReason), 'other' if it is a circumstance of the fiction the server cannot see, or leave the ${args.advantage} out: the server applies conditions, cover, light, range, flanking, spells, Inspiration and features itself. Nothing was rolled.`,
         retry: true,
       },
     };

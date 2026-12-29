@@ -47,6 +47,7 @@ import { offSide, SideBadge } from "@/app/campaigns/[campaignId]/SideBadge";
 import { MyDiceButton } from "@/app/campaigns/[campaignId]/MyDiceDialog";
 import { DiceLookButton } from "@/components/DiceLookEditor";
 import { ExtraFeatAsk } from "@/app/campaigns/[campaignId]/ExtraFeatAsk";
+import { CreatureNameDialog, creaturesToName, type NamedCreature } from "@/app/campaigns/[campaignId]/CreatureNameDialog";
 import { LeadEditDialog } from "@/app/campaigns/[campaignId]/LeadEditDialog";
 import type { CampaignMember } from "@/lib/campaign-types";
 import type { Note } from "@/lib/db/notes";
@@ -424,6 +425,9 @@ export function PartyPanel({
       setSwitching("");
     }
   }
+  // The pet or steed being named, and whether this host can (pet-name.ts).
+  const [naming, setNaming] = useState<NamedCreature | null>(null);
+  const namesPets = hostOffers(capabilities, "petNames");
   // Who is being asked about on their way out, and a departed player's
   // character open in Adjust from the Gone list.
   const [leaving, setLeaving] = useState<LeaveTarget | null>(null);
@@ -452,7 +456,7 @@ export function PartyPanel({
   // dialog owned by this panel is closed, body pointer-events must be back;
   // a stranded pointer-events:none makes the whole page unclickable.
   const anyDialogOpen = Boolean(
-    editingSheetId || viewingSheetId || croppingSheetId || notesSheetId || buildingCompanion || leaving || goneSheet,
+    editingSheetId || viewingSheetId || croppingSheetId || notesSheetId || buildingCompanion || leaving || goneSheet || naming,
   );
   useEffect(() => {
     if (!anyDialogOpen && document.body.style.pointerEvents === "none") {
@@ -649,6 +653,10 @@ export function PartyPanel({
                   campaignId && lendSeats && !sheet.isCompanion && !borrowerOf(sheet) && canLend(sheet, sheets, members, lendSeats, meUserId)
                     ? () => setLendingSheetId((open) => (open === sheet.id ? "" : sheet.id))
                     : undefined
+                }
+                creatures={creaturesToName(sheet)}
+                onNameCreature={
+                  campaignId && namesPets && (steersStory || mine || myOwn.some((own) => own.id === sheet.summon?.casterId)) ? setNaming : undefined
                 }
                 onLeave={campaignId && leaveSeats && mine && !sheet.isCompanion && meUserId !== leaveSeats.ownerUserId ? () => setLeaving(leaveTargetFor(meUserId)) : undefined}
                 onRemove={
@@ -1122,6 +1130,7 @@ export function PartyPanel({
         </Suspense>
       ) : null}
 
+      {campaignId ? <CreatureNameDialog campaignId={campaignId} creature={naming} onClose={() => setNaming(null)} /> : null}
       {tradingWith && mySheet ? (
         <TradeDialog campaignId={campaignId} me={mySheet} them={tradingWith} onClose={() => setTradingWithId("")} />
       ) : null}

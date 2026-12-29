@@ -30,6 +30,7 @@ import {
   normalizeDrawings,
   type MapDrawing,
 } from "@/lib/battlemap/scene";
+import { petRefParts } from "@/lib/battlemap/pet-ref";
 import { isEmptyMapSkin, normalizeMapSkin, type MapSkin } from "@/lib/battlemap/skins";
 import { normalizeSpellZones, withZoneWalls, type SpellZone } from "@/lib/battlemap/zones";
 import { normalizeFound } from "@/lib/battlemap/unseen";
@@ -642,9 +643,29 @@ export function getTokenByRef(mapId: string, refId: string): BattleToken | null 
   if (row) {
     return mapToken(row);
   }
+  // A pet with no token of its own (a drake under its rider, one called this
+  // moment) is where its owner is.
+  const owner = petRefParts(refId)?.ownerId;
+  if (owner) {
+    return getTokenByRef(mapId, owner);
+  }
   const riderId = carriedRider(mapId, refId);
   const shared = riderId ? (select.get(mapId, riderId) as TokenRow | undefined) : undefined;
   return shared ? mapToken(shared) : null;
+}
+
+// The tokens of a character's pets on a board (battlemap/pet-ref.ts), read by
+// their own squares: a pet standing in its owner's has none.
+export function petTokensOf(mapId: string, ownerId: string): BattleToken[] {
+  return listTokens(mapId).filter((token) => petRefParts(token.refId)?.ownerId === ownerId);
+}
+
+// A pet's token follows its record's new name.
+export function renamePetToken(mapId: string, from: string, to: string, name: string) {
+  keepRowsWhere("battle_tokens", "map_id = ? AND ref_id = ?", [mapId, from]);
+  getDatabase()
+    .prepare(`UPDATE battle_tokens SET ref_id = ?, name = ?, updated_at = ? WHERE map_id = ? AND ref_id = ?`)
+    .run(to, name.slice(0, 80), nowIso(), mapId, from);
 }
 
 // The rider an independent mount carries at this map's table, read only
@@ -844,7 +865,9 @@ function pairTokenRefs(starting: string[]): string[] {
 // (a Thief's Reflexes, an ambusher's own turn after the one it was owed)
 // brings its own.
 export function resetTurnBudgets(mapId: string, starting: string[]) {
-  const refIds = pairTokenRefs(starting);
+  // A pet moves on its owner's turn, and walks again as that turn starts.
+  const pets = listTokens(mapId).flatMap((token) => (starting.includes(petRefParts(token.refId)?.ownerId ?? "") ? [token.refId] : []));
+  const refIds = [...pairTokenRefs(starting), ...pets];
   if (!refIds.length) {
     return;
   }

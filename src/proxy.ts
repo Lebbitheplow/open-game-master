@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { allowedAppOrigin, appCorsHeaders, extraAppOrigins, isPreflight } from "@/lib/app-cors";
 import { describeLimit, judgeBody } from "@/lib/body-limits";
-import { maintenanceState } from "@/lib/maintenance";
+import { heldForMove, maintenanceState } from "@/lib/maintenance";
 import { ISOLATION_HEADERS, pagesIsolated } from "@/lib/page-isolation";
 import {
   PORTAL_LOGOUT_PATH,
@@ -122,6 +122,13 @@ export function proxy(request: NextRequest) {
         response.cookies.set(name, "", { path: "/", maxAge: 0 });
       }
     }
+  } else if (heldForMove(request.method, pathname)) {
+    // Only this world is on hold: a host visited through the portal, above,
+    // is somebody else's.
+    response = NextResponse.json(
+      { error: "This world is being moved to another device. Join again once its host has it open there." },
+      { status: 503, headers: { "Retry-After": "60" } },
+    );
   } else {
     response = NextResponse.next();
   }

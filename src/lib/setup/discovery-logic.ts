@@ -67,7 +67,11 @@ export function normalizeBaseUrl(input: string): string {
     return "";
   }
   if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(text)) {
-    text = `http://${text}`;
+    // A hosted service's name typed alone ("api.example.com") is reached
+    // over https: the person's key goes with every request. A server at home
+    // or on a port of its own speaks http unless told otherwise.
+    const plain = `http://${text}`;
+    text = isPrivateBackendHost(plain) || /^[^/]*:\d+/.test(text) ? plain : `https://${text}`;
   }
   text = text.replace(/\/+$/, "").replace(/\/chat\/completions$/i, "").replace(/\/models$/i, "").replace(/\/+$/, "");
   return /\/v\d+$/.test(text) ? text : `${text}/v1`;

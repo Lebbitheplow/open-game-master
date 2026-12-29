@@ -57,6 +57,11 @@ await test("a line through several parts finds the weights it was built from, an
   assert.ok(pushes[0] > pushes[1]);
 });
 
+await test("a plain +1, +2 or +3 weapon reads as the rarity SRD 5.1 prints for it: uncommon, rare, very rare", () => {
+  const blade = (bonus) => readItem({ desc: "A blade.", itemKind: "magic_item", weapon: { category: "martial", kind: "melee", damage: "1d8 slashing", base: "Longsword" }, weaponRiders: { bonus } }, "Blade");
+  assert.deepEqual([1, 2, 3].map((bonus) => itemReadRarity(blade(bonus), BALANCE_BASELINES.items)), ["uncommon", "rare", "very rare"]);
+});
+
 await test("an area catches creatures by its shape and size: a 20-foot sphere four, a 60-foot cone six, a 100-foot line four", () => {
   assert.equal(areaTargets("sphere", 20), 4);
   assert.equal(areaTargets("cone", 60), 6);

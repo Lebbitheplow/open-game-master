@@ -1,5 +1,6 @@
 import { getDatabase, parseJson } from "@/lib/db/core";
 import { listRaces } from "@/lib/content";
+import { withCurrentEntrySpells } from "@/lib/characters/former-spell-names";
 import { packRaceOptions, speciesRulesOf, srdRaceFor } from "@/lib/content/race-options";
 import { libraryLabels } from "@/lib/db/homebrew";
 import type { SpeciesRules } from "@/lib/srd/race-id";
@@ -23,7 +24,7 @@ function workshopRow(id: string) {
     .prepare(`SELECT id, name, data_json FROM homebrew_entries WHERE id = ? AND kind = 'race'`)
     .get(id.slice("homebrew:".length)) as { id: string; name: string; data_json: string } | undefined;
   return row
-    ? { slug: id, name: row.name, documentSlug: "homebrew", document: "Homebrew", data: parseJson<Record<string, unknown>>(row.data_json, {}) }
+    ? { slug: id, name: row.name, documentSlug: "homebrew", document: "Homebrew", data: withCurrentEntrySpells("race", row.data_json, parseJson<Record<string, unknown>>(row.data_json, {})) }
     : null;
 }
 

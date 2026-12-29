@@ -105,7 +105,11 @@ export function probes(rig, shared) {
     "ward-recharge": async () => {
       await warded();
       await hurt(abj(), 10, "fire");
-      assert.equal((await mageArmor(abj())).ok, true);
+      // The Mage Armor already on them is cast again on purpose (renew): an
+      // unprompted recast of a spell still running is refused unspent
+      // (cast-again-logic.ts).
+      const again = await call("cast_buff", { characterId: abj().id, spell: "Mage Armor", targetCharacterIds: [abj().id], renew: true });
+      assert.equal(again.ok, true, again.error);
       assert.equal(counter(abj(), "sub_arcane_ward").used, 8, "a 1st-level abjuration spell gives back 2");
     },
     "projected-ward": async () => {

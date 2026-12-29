@@ -43,7 +43,7 @@ export function arriveAtFight(campaignId: string, encounter: Encounter, sheet: C
   );
   if (spot) {
     insertToken({ mapId: map.id, campaignId, kind: "pc", refId: sheet.id, name: sheet.name, x: spot.x, y: spot.y, ...carriedLightFields(campaignId, sheet, map) });
-    seatMountedParty(campaignId, map.id);
+    seatMountedParty(map.id);
     publishBattleMapUpdate(campaignId);
   }
 }

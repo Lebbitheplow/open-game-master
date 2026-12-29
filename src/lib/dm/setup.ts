@@ -15,11 +15,12 @@ import { stripReasoningArtifacts } from "@/lib/story-prompt";
 import { requestDmMessage } from "@/lib/dm/model";
 import { partyStoryOf, partyStorySetupLines } from "@/lib/dm/party-story";
 import { backgroundWords, callingWords, raceWords } from "@/lib/sheet-words";
+import { heroLine } from "@/lib/dm/arc-story-logic";
 import { defaultClock } from "@/lib/dm/calendar";
 import { getClock, setClockInstant } from "@/lib/db/clock";
-import { getCurrentLocation, upsertCurrentLocation } from "@/lib/db/locations";
+import { fileUnderPlace, getCurrentLocation, upsertCurrentLocation } from "@/lib/db/locations";
 import { placeArrival } from "@/lib/db/overworld-arrival";
-import { OPENING_FIELDS_RULE, OPENING_FIELDS_SHAPE, openingInstant, openingPlace, openingSeason, openingTime } from "@/lib/dm/opening-logic";
+import { OPENING_FIELDS_RULE, OPENING_FIELDS_SHAPE, openingInstant, openingSeason, openingSpot, openingTime } from "@/lib/dm/opening-logic";
 
 // Where the table's own premise starts the party, the opening scene this pass
 // writes starts them there (issue 1319). The pass was handed the premise as
@@ -42,7 +43,10 @@ export async function runStorySetup(campaignId: string) {
   const preset = presetFor(settingHere(campaign));
   const sheets = listSheets(campaignId);
   const party = sheets
-    .map((sheet) => `- ${sheet.name}: level ${sheet.level} ${raceWords(sheet)} ${callingWords(sheet)}, background ${backgroundWords(sheet) || "unknown"}${sheet.hopes ? `; their player hopes the story holds: ${sheet.hopes}` : ""}`)
+    // With their pronouns and their backstory: given neither, the seed of a
+    // full campaign made a woman of the colleague a hero's backstory calls
+    // "he", and every plan after it kept her (2026-12-26).
+    .map((sheet) => `- ${heroLine({ name: sheet.name, gender: sheet.gender ?? "" })}: level ${sheet.level} ${raceWords(sheet)} ${callingWords(sheet)}, background ${backgroundWords(sheet) || "unknown"}${sheet.backstory ? `; backstory, to be kept as written: ${sheet.backstory.replace(/\s+/g, " ").trim().slice(0, 400)}` : ""}${sheet.hopes ? `; their player hopes the story holds: ${sheet.hopes}` : ""}`)
     .join("\n");
 
   const worldHints = [
@@ -171,10 +175,22 @@ export function openStoryAt(campaignId: string, opening: Record<string, unknown>
       publishPersisted(campaignId, "clock_changed", { clock: setClockInstant(campaignId, instant) });
     }
   }
-  const place = openingPlace(opening.startPlace);
-  if (place && !getCurrentLocation(campaignId)) {
-    const location = upsertCurrentLocation({ campaignId, name: place });
-    placeArrival(campaignId, { locationId: location.id, fromId: null, newIds: [location.id] });
+  const spot = openingSpot(opening.startPlace, opening.startTown);
+  if (spot && !getCurrentLocation(campaignId)) {
+    let location = upsertCurrentLocation({ campaignId, name: spot.place });
+    const newIds = [location.id];
+    // The spot is stored with its town above it, as move_party's partOf
+    // files a place: the town is made unvisited, since the party stands in
+    // one of its parts.
+    const filed = spot.town ? fileUnderPlace(campaignId, location.id, spot.town) : null;
+    if (filed && !("error" in filed)) {
+      location = filed.location;
+      if (filed.created) {
+        newIds.push(filed.parent.id);
+        publishPersisted(campaignId, "location_updated", { location: filed.parent });
+      }
+    }
+    placeArrival(campaignId, { locationId: location.id, fromId: null, newIds });
     publishPersisted(campaignId, "location_updated", { location });
   }
 }

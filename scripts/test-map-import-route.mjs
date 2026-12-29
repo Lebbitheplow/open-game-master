@@ -79,6 +79,34 @@ await test("a Universal VTT export still imports through the same door", async (
   assert.ok(!response.json.map.tags.includes("dungeon"));
 });
 
+await test("a Universal VTT export's doors and windows reach the converter", async () => {
+  // Two rooms sharing a wall, the way exporters write one: the wall line
+  // stops at each opening, and the opening is listed on its own. The request
+  // schema once kept only `position`, which lost every door in the file.
+  const response = await importMap({
+    resolution: { map_size: { x: 12, y: 9 } },
+    line_of_sight: [
+      [{ x: 6, y: 3 }, { x: 6, y: 1 }, { x: 1, y: 1 }, { x: 1, y: 8 }, { x: 6, y: 8 }, { x: 6, y: 7 }],
+      [{ x: 6, y: 1 }, { x: 11, y: 1 }, { x: 11, y: 8 }, { x: 6, y: 8 }],
+      [{ x: 6, y: 4 }, { x: 6, y: 6 }],
+    ],
+    portals: [
+      { position: { x: 6, y: 3.5 }, bounds: [{ x: 6, y: 3 }, { x: 6, y: 4 }], closed: true },
+      { position: { x: 6, y: 6.5 }, bounds: [{ x: 6, y: 6 }, { x: 6, y: 7 }], closed: false },
+    ],
+  });
+  assert.equal(response.status, 200, JSON.stringify(response.json));
+  const { terrain } = response.json.map;
+  assert.equal([...terrain].filter((tile) => tile === "+").length, 1, `one door: ${terrain}`);
+  assert.equal([...terrain].filter((tile) => tile === "|").length, 1, `one window: ${terrain}`);
+});
+
+await test("a Universal VTT map too big to run is refused with the sizes that work", async () => {
+  const response = await importMap({ resolution: { map_size: { x: 73, y: 55 } }, line_of_sight: [] });
+  assert.equal(response.status, 422);
+  assert.match(response.json.error, /73 by 55 tiles.*between 4 and 64/);
+});
+
 await test("a One Page Dungeon past the request's bounds is refused before it is read", async () => {
   const rooms = Array.from({ length: 1001 }, (_, i) => ({ x: i % 40, y: Math.floor(i / 40), w: 1, h: 1 }));
   assert.equal((await importMap({ ...dungeonFile, rects: rooms })).status, 400);

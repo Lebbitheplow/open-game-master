@@ -15,11 +15,10 @@ import { PERSONA_ENTRY_MAX, type Persona } from "@/lib/schemas/sheet";
 import { ui } from "@/lib/ui";
 import OptionPicker, { type PickerGroup } from "./OptionPicker";
 
-// A saved line can be free text. For newly enabled catalogs, require
-// the suggestion context so "Attack" stays as its author wrote it.
-function suggestionName(locale: Locale, line: string, t: ReturnType<typeof useT>) {
-  if (!personaSpeaks(locale)) return line;
-  return locale === "zh" ? t(line, { context: "builder.persona.suggestion" }) : translateContext(locale, line, "builder.persona.suggestion");
+// Only a registered suggestion can be translated. A player's own line may
+// match an unrelated menu label such as "Attack".
+function suggestionName(locale: Locale, line: string) {
+  return personaSpeaks(locale) ? translateContext(locale, line, "builder.persona.suggestion") : line;
 }
 
 // The two ids the picker holds that are not suggestions.
@@ -60,7 +59,7 @@ export function PersonalityFields({
         const groups: PickerGroup[] = [
           {
             label: suggestions.fromBackground && backgroundName ? t("Suggested for {background}", { background: backgroundName }) : t("Suggestions"),
-            options: list.map((line) => ({ id: line, name: suggestionName(locale, line, t) })),
+            options: list.map((line) => ({ id: line, name: suggestionName(locale, line) })),
           },
           {
             label: null,
@@ -98,7 +97,7 @@ export function PersonalityFields({
                 maxLength={PERSONA_ENTRY_MAX}
                 // eslint-disable-next-line jsx-a11y/no-autofocus -- the focus moves in only when the player just picked writing their own and the box is still empty
                 autoFocus={writing[key] && current === ""}
-                placeholder={suggestionName(locale, list[0] ?? "", t)}
+                placeholder={suggestionName(locale, list[0] ?? "")}
                 aria-label={t("{field}, in your own words", { field: t(PERSONA_LABELS[key]) })}
                 className={cn(ui.input, "reveal mt-2 min-h-10 w-full")}
               />
@@ -124,7 +123,7 @@ export function PersonaLines({ persona }: { persona?: Partial<Persona> | null })
       {given.map((key) => (
         <div key={key}>
           <dt className="text-xs uppercase tracking-wide text-stone-500">{t(PERSONA_LABELS[key])}</dt>
-          <dd className="font-serif leading-relaxed text-stone-300">{suggestionName(locale, persona?.[key] ?? "", t)}</dd>
+          <dd className="font-serif leading-relaxed text-stone-300">{suggestionName(locale, persona?.[key] ?? "")}</dd>
         </div>
       ))}
     </dl>

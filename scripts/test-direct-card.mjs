@@ -422,10 +422,14 @@ await test("A Grease card laid on a square is cast by the engine, which catches 
   assert.equal(world.sheet(vex.id).spellcasting.slots[1].used, 1, "one slot");
 });
 
-await test("Off the battle map, or aimed at one creature with no square, a blast stays with the model; a lasting area laid on a square does too.", () => {
+await test("Off the battle map a blast stays with the model; aimed at one creature with no square, on the board, it names that creature and the server lays it.", () => {
   const card = { card: "spell", spell: "Fireball", slotLevel: 3, targetKind: "enemy", targetId: "goblin-1" };
   assert.equal(directCardCall({ ...card, atX: 4, atY: 4 }, vex.id, { inFight: true, resolution: "save", area: true }), null, "no board: the DM's word places it");
-  assert.equal(directCardCall(card, vex.id, { inFight: true, resolution: "save", area: true, blast: "point" }), null, "no square picked");
+  assert.deepEqual(
+    directCardCall(card, vex.id, { inFight: true, resolution: "save", area: true, blast: "point" }),
+    { name: "aoe_damage", args: { casterCharacterId: vex.id, spell: "Fireball", level: 3, enemyIds: ["goblin-1"] } },
+    "no square picked: the server lays it over the creature the card aims at",
+  );
   assert.deepEqual(
     directCardCall({ ...card, atX: 4, atY: 4 }, vex.id, { inFight: true, resolution: "save", area: true, blast: "point" }),
     { name: "aoe_damage", args: { casterCharacterId: vex.id, spell: "Fireball", level: 3, atX: 4, atY: 4 } },
@@ -892,6 +896,34 @@ await test("A spell card at a foe beyond the spell's range is refused as it is p
     await new Promise((resolve) => setTimeout(resolve, 20));
   }
   world.clearDice();
+});
+
+// Arc run 2026-12-26, turn e9557f: four first cards, a fight opened on one
+// hero's turn, and two calls for the others refused, 273 seconds in all.
+await test("The call that opens a fight is told whose queued card counts now and whose wait.", async () => {
+  const { cardsAtFightStart } = await import("../src/lib/dm/direct-card-logic.ts");
+  const cards = [
+    { characterId: "pip", name: "Pip Tansy" },
+    { characterId: "grusha", name: "Grusha Ashtusk" },
+    { characterId: "ilvane", name: "Ilvane Merrow" },
+    { characterId: "tobin", name: "Tobin Brackenhelm" },
+    { characterId: "pip", name: "Pip Tansy" },
+  ];
+  assert.equal(
+    cardsAtFightStart(cards, { kind: "pc", characterId: "ilvane", name: "Ilvane Merrow" }),
+    "It is Ilvane Merrow's turn: only Ilvane Merrow's card counts now. The cards of Pip Tansy, Grusha Ashtusk, Tobin Brackenhelm wait for their own turns: call nothing for them now, it would be refused.",
+  );
+  assert.match(cardsAtFightStart(cards, { kind: "enemy", name: "The Undertow" }), /^It is The Undertow's turn, so no card played before the fight counts yet\. The cards of Pip Tansy, Grusha Ashtusk, Ilvane Merrow, Tobin Brackenhelm wait/);
+  // With enemies due before the first hero the pointer already rests on that
+  // hero, but the turn is the enemies': the note names them as the engine's
+  // own turn check does, and no hero's card counts yet (turn-owner.ts).
+  const { ENEMY_TURN_NAME, turnOwner } = await import("../src/lib/dm/turn-owner.ts");
+  const held = turnOwner({ orderReady: true, turnIndex: 0, order: [{ kind: "pc", characterId: "ilvane", name: "Ilvane Merrow" }], legendary: { due: ["e1"] } });
+  assert.deepEqual(held.enemies, ["e1"]);
+  assert.match(cardsAtFightStart(cards, { kind: "enemy", name: ENEMY_TURN_NAME }), /^It is the enemy's turn, so no card played before the fight counts yet\. The cards of Pip Tansy, Grusha Ashtusk, Ilvane Merrow, Tobin Brackenhelm wait/);
+  assert.equal(cardsAtFightStart([{ characterId: "ilvane", name: "Ilvane Merrow" }], { kind: "pc", characterId: "ilvane", name: "Ilvane Merrow" }), null, "the one card played is the one whose turn it is");
+  assert.equal(cardsAtFightStart(cards, null), null, "initiative is still out");
+  assert.equal(cardsAtFightStart([], { kind: "pc", characterId: "ilvane", name: "Ilvane Merrow" }), null);
 });
 
 model.close();

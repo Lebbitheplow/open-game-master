@@ -1,6 +1,7 @@
 import { textKey } from "@/lib/language/text-logic";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { parseNpcState, partyFollowers } from "@/lib/dm/npc-state-logic";
+import { samePlaceName } from "@/lib/overworld/place-name-logic";
 import { placeTree } from "@/lib/overworld/places";
 import type { GeneratedImage } from "@/lib/types";
 
@@ -123,7 +124,15 @@ export function getLocationByName(campaignId: string, name: string): CampaignLoc
     ...places.map((location) => ({ name: location.name, location })),
     ...places.flatMap((location) => location.aliases.map((alias) => ({ name: alias, location }))),
   ];
-  return names.find((entry) => textKey(entry.name) === wanted)?.location ?? null;
+  const exact = names.find((entry) => textKey(entry.name) === wanted)?.location;
+  if (exact || !wanted) {
+    return exact ?? null;
+  }
+  // Then by a name that only leaves out, or adds, what kind of place it is
+  // (place-name-logic.ts): "the third lamp" is the "Tower of the Third Lamp" on
+  // record. One place only.
+  const loose = [...new Set(names.filter((entry) => samePlaceName(entry.name, name)).map((entry) => entry.location))];
+  return loose.length === 1 ? loose[0] : null;
 }
 
 export function listLocations(campaignId: string): CampaignLocation[] {
@@ -500,6 +509,41 @@ export function setLocationLinks(
       locationId,
     );
   }
+}
+
+// What points at a place by name or by id, let go before the place itself is
+// deleted (src/lib/db/world-forge.ts deleteWorldEntity): its name wherever
+// another place lists it as a way out, and the lines of the transcript that
+// linked its map. For a place that was never part of the story (one a
+// mistaken split made, src/lib/dm/party-split.ts); the caller has checked
+// that nothing stands on it. False when it is the place the party is at, or
+// gone.
+export function unlinkLocation(campaignId: string, locationId: string): boolean {
+  const location = getLocation(locationId);
+  if (!location || location.campaignId !== campaignId || location.isCurrent) {
+    return false;
+  }
+  const db = getDatabase();
+  const now = nowIso();
+  db.transaction(() => {
+    for (const other of listLocations(campaignId)) {
+      if (other.id !== locationId && other.connections.some((name) => textKey(name) === textKey(location.name))) {
+        db.prepare(`UPDATE locations SET connections_json = ?, updated_at = ? WHERE id = ?`).run(
+          JSON.stringify(other.connections.filter((name) => textKey(name) !== textKey(location.name))),
+          now,
+          other.id,
+        );
+      }
+    }
+    db.prepare(`UPDATE campaign_messages SET location_id = NULL WHERE campaign_id = ? AND location_id = ?`).run(campaignId, locationId);
+    // And where a passage says the scene stood as it was told
+    // (schema/campaign-columns.ts told_at_location_id): the Codex and the
+    // export pass over an id that names no place, but a row should not keep
+    // pointing at one that is gone.
+    db.prepare(`UPDATE campaign_messages SET told_at_location_id = NULL WHERE campaign_id = ? AND told_at_location_id = ?`).run(campaignId, locationId);
+    db.prepare(`UPDATE dm_turns SET location_id = NULL WHERE campaign_id = ? AND location_id = ?`).run(campaignId, locationId);
+  })();
+  return true;
 }
 
 // A generated place's description, written only when the place had none

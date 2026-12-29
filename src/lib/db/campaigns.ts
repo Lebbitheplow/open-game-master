@@ -25,6 +25,7 @@ import { packFor } from "@/lib/worlds/preset";
 import { seedPackRealms } from "@/lib/db/pack-realms";
 import { closeStreamsForCampaign } from "@/lib/live-streams";
 import { dropDmQueue } from "@/lib/dm/queue";
+import { forgetTurnsAhead } from "@/lib/dm/turn-ahead";
 import { forgetDiceTable } from "@/lib/db/dice-scripts";
 import { publicParty, type PartyState } from "@/lib/dm/party-logic";
 import { hiddenFactionIds } from "@/lib/db/factions";
@@ -478,6 +479,8 @@ export function deleteCampaign(campaignId: string) {
   // and turns still waiting for it are not run against rows that are gone.
   closeStreamsForCampaign(campaignId);
   dropDmQueue(campaignId);
+  // And what was noted of the prompts sent ahead of its turns.
+  forgetTurnsAhead(campaignId);
 }
 
 export function listCampaignsForUser(userId: string): CampaignSummary[] {
@@ -736,6 +739,12 @@ export function setCampaignStatus(campaignId: string, status: CampaignStatus) {
   getDatabase()
     .prepare(`UPDATE campaigns SET status = ?, updated_at = ? WHERE id = ?`)
     .run(status, nowIso(), campaignId);
+  // A table that ended or went back to its lobby is no longer read ahead of
+  // its turns, and nothing noted of them outlives its play
+  // (src/lib/dm/turn-ahead.ts).
+  if (status !== "active") {
+    forgetTurnsAhead(campaignId);
+  }
 }
 
 export function updateGameSettings(
@@ -1014,6 +1023,9 @@ export function campaignSeats(campaign: Campaign): CampaignSeats {
     assistantDmUserId: campaign.assistantDmUserId,
     ...(campaign.kind === "workshop" ? { coAuthorUserIds: activeCoauthorIds(campaign.id) } : {}),
     dmMode: campaign.gameSettings.dmMode,
+    // A workshop is prep: its owner reads all of it whatever the setting
+    // says (a bundle or a copy can carry one in).
+    unspoiled: campaign.kind !== "workshop" && campaign.gameSettings.playUnspoiled,
   };
 }
 

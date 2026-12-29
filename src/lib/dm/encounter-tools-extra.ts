@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { fightOverRefusal } from "@/lib/dm/cast-foes-scene";
 import { conditionGrantedImmunity } from "@/lib/srd/condition-effect-queries";
 import type { Campaign } from "@/lib/db/campaigns";
 import { releaseLostPins } from "@/lib/dm/grappler-pin";
@@ -133,7 +134,7 @@ export function handleEnemyFlees(
 ): ToolResult {
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return { error: "No active encounter: enemy_flees works only in a fight.", retry: true };
+    return fightOverRefusal(campaign.id) ?? { error: "No active encounter: enemy_flees works only in a fight.", retry: true };
   }
   let args: z.infer<typeof enemyRefArgsSchema>;
   try {
@@ -280,7 +281,7 @@ function handleEnemyCondition(
 ): ToolResult {
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return { error: "No active encounter: an enemy's condition is set only in a fight.", retry: true };
+    return fightOverRefusal(campaign.id) ?? { error: "No active encounter: an enemy's condition is set only in a fight.", retry: true };
   }
   let args: z.infer<typeof enemyRefArgsSchema>;
   try {

@@ -22,7 +22,7 @@ import { currentTableWait } from "@/lib/dm/table-wait";
 import { getAmbience } from "@/lib/db/ambience";
 import { captureBoundarySnapshot } from "@/lib/db/snapshots";
 import { listRecentCampaignEvents } from "@/lib/db/character-events";
-import { libraryRolesFor, syncProgressToLibrary } from "@/lib/db/characters";
+import { libraryRolesFor } from "@/lib/db/characters";
 import { activePublicEncounter } from "@/lib/db/encounter-view";
 import { listNotesVisibleTo } from "@/lib/db/notes";
 import { listOpenPendingRolls, publicPendingRoll } from "@/lib/db/dm-turns";
@@ -51,7 +51,7 @@ import { requestDmTurn } from "@/lib/dm/loop";
 import { openPreStoryTies } from "@/lib/dm/known-before";
 import { hasHumanDm, isPrimaryDm, lobbyBlocker, narratorIsAi } from "@/lib/dm/viewer";
 import { auditEntryForViewer, sheetForViewer } from "@/lib/dm/sheet-view";
-import { enqueueDmJob, resumeDmQueue, runningDmJob } from "@/lib/dm/queue";
+import { enqueueDmJob, runningDmJob } from "@/lib/dm/queue";
 import { runStorySetup } from "@/lib/dm/setup";
 import { generateStoryArc } from "@/lib/dm/arc";
 import { getDmStatus } from "@/lib/dm/status";
@@ -62,13 +62,14 @@ import { tableBreakOn } from "@/lib/dm/table-break";
 import { tableTimerOn } from "@/lib/dm/table-timer";
 import { curtainOn } from "@/lib/dm/table-curtain";
 import { sessionHoldOn } from "@/lib/dm/session-hold";
+import { storyEndingOn } from "@/lib/dm/story-ending";
+import { endCampaign } from "@/lib/dm/campaign-end";
 import { latestEventOfType, publishPersisted, publishWithSeq } from "@/lib/events";
 import type { HandoutShown, TitleCard } from "@/lib/scene/state";
 import { narrationAudioFor } from "@/lib/tts";
 import { tableAuthors, workshopClassesFor } from "@/lib/db/homebrew";
 import { testFightSource } from "@/lib/db/test-fights";
 import { isPlaytest } from "@/lib/workshop/kind";
-import { SESSION_REASON } from "@/lib/dm/session-hold-logic";
 import { translate } from "@/lib/messages-logic";
 
 export const runtime = "nodejs";
@@ -239,7 +240,7 @@ export async function GET(
     auditLog: record.auditLog,
     // A place hidden until the party gets there is the story's alone
     // (src/lib/overworld/place-visibility.ts).
-    locations: caps.steersStory ? listLocations(campaignId) : placesShownToPlayers(listLocations(campaignId)),
+    locations: caps.secretStory ? listLocations(campaignId) : placesShownToPlayers(listLocations(campaignId)),
     chapters: listChaptersForSnapshot(campaignId),
     notes: listNotesVisibleTo(campaignId, user.id, caps.steersStory),
     characterEvents: listRecentCampaignEvents(campaignId, 30),
@@ -287,6 +288,9 @@ export async function GET(
     // Between sessions: which one ended, when and by whom
     // (src/lib/dm/session-hold.ts); null while the table plays.
     sessionHold: sessionHoldOn(campaignId),
+    // The story has reached its end and its lead is asked whether it stops
+    // here or goes on (src/lib/dm/story-ending.ts): the lead's alone.
+    storyEnding: isLead(context) ? storyEndingOn(campaign) : null,
     titleCard: (latestEventOfType(campaignId, ["title_card"])?.payload as TitleCard | null) ?? null,
     // What this seat may see and do, so the client never re-derives it from
     // ids and never shows a control the server would refuse.
@@ -391,20 +395,13 @@ export async function PATCH(
     }
   }
 
-  setCampaignStatus(campaignId, nextStatus);
-  publishPersisted(campaignId, "campaign_updated", { status: nextStatus });
-
-  // Campaign over: write durable progression back to each player's library
-  // character (level, XP, gold, gear, spells; never HP or conditions).
+  // Campaign over: every seat flips to ended and each sheet's progress goes
+  // home to its library character (src/lib/dm/campaign-end.ts).
   if (nextStatus === "ended") {
-    // Ended between sessions: nothing waits for a next one, so the queue
-    // is let go (src/lib/dm/session-hold.ts).
-    resumeDmQueue(campaignId, SESSION_REASON);
-    for (const sheet of listSheets(campaignId)) {
-      if (sheet.libraryCharacterId) {
-        syncProgressToLibrary(sheet.id);
-      }
-    }
+    endCampaign(campaignId);
+  } else {
+    setCampaignStatus(campaignId, nextStatus);
+    publishPersisted(campaignId, "campaign_updated", { status: nextStatus });
   }
 
   // Kick off the adventure: a table note the DM answers with the opening

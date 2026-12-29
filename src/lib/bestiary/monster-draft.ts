@@ -13,6 +13,8 @@ import {
   checkSpecials,
   checkSpellcasting,
 } from "@/lib/bestiary/block-check";
+import { creatureTactics } from "@/lib/dm/tactics-logic";
+import { leadWays, saysLeadWays } from "@/lib/dm/lead-ways-logic";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { HOMEBREW_NAME_MAX } from "@/lib/schemas/homebrew";
 import { checkPhases } from "@/lib/bestiary/phase-logic";
@@ -243,6 +245,10 @@ export function checkMonsterDraft(raw: unknown): DraftCheck {
       ? { lairOptions: source.lairOptions.map((line) => text(line, FULL_TRAIT_MAX)).filter(Boolean).slice(0, 8) }
       : {}),
     ...(regional ? { regional } : {}),
+    // How it fights, for the storyteller (src/lib/dm/tactics-logic.ts).
+    ...(creatureTactics(source.tactics) ? { tactics: creatureTactics(source.tactics) } : {}),
+    // How a side it leads is led, for the engine (src/lib/dm/lead-ways-logic.ts).
+    ...(saysLeadWays(leadWays(source.leadWays)) ? { leadWays: leadWays(source.leadWays) } : {}),
     ...(phased.phases.length ? { phases: phased.phases } : {}),
     // Black Flag's condition resistances, kept by a copy (forced-save.ts).
     ...(text(source.conditionResist, RESIST_MAX) ? { conditionResist: text(source.conditionResist, RESIST_MAX) } : {}),

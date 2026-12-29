@@ -48,6 +48,21 @@ async function stage() {
 }
 const hp = () => world.sheet(hero.id).currentHp;
 
+// ---- an attack asked for as a roll ----
+
+await test("An attack rolled against a creature out of a fight is sent to start_encounter, and in one to pc_attack (issue 1686).", async () => {
+  await kit.endFight();
+  const ask = { characterId: hero.id, kind: "attack", againstMonster: "Dorran", advantage: "advantage", advantageSource: "other", advantageReason: "asleep", reason: "a blade across a sleeping sentry's throat" };
+  const quiet = await aiTurn()("request_roll", ask);
+  assert.equal(quiet.ok, false);
+  assert.match(quiet.error, /attack on Dorran starts a fight, even on someone asleep.*start_encounter/);
+  assert.doesNotMatch(quiet.error, /contest/);
+  await stage();
+  const fighting = await aiTurn()("request_roll", ask);
+  assert.equal(fighting.ok, false);
+  assert.match(fighting.error, /pc_attack/);
+});
+
 // ---- damage and healing ----
 
 await test("The AI's bare damage number is refused and the hit points stay.", async () => {
@@ -525,7 +540,9 @@ await test("The AI's award of a won fight's XP the server already shared out is 
     ["party_award", { characterIds: [hero.id], xp: share, reason: "Victoire sur les gobelins" }],
   ]) {
     const refused = await call(name, args);
-    assert.equal(refused.retry, true, `${name} ${JSON.stringify(args)}: ${JSON.stringify(refused)}`);
+    // The same amount for no named reason may be for something else, so it is
+    // asked about; the fight itself is over, and nothing is left to send.
+    assert.equal(args.reason === "Belohnung" ? refused.retry : refused.refused === "rules", true, `${name} ${JSON.stringify(args)}: ${JSON.stringify(refused)}`);
     assert.match(refused.error, /already/);
     assert.equal(xp(), before, "no experience was added twice");
   }
@@ -566,7 +583,7 @@ await test("An award of the fight share's own amount that names no fight is aske
   assert.equal(xp(), before + share);
   // The fight itself, in that amount or any other, is refused however often it is sent.
   for (const reason of ["Sieg über die Goblins", "the battle at the bridge"]) {
-    assert.equal((await call("party_award", { characterIds: [hero.id], xp: share, reason })).retry, true, reason);
+    assert.equal((await call("party_award", { characterIds: [hero.id], xp: share, reason })).refused, "rules", reason);
   }
   assert.equal(xp(), before + share);
   // The next fight's share is asked about anew.
@@ -596,11 +613,11 @@ await test("A share undone in the sheet log is no share: the GM may then award t
   const xp = () => world.sheet(hero.id).xp;
   const before = xp();
   const named = await aiTurn()("party_award", { characterIds: [world.sheet(hero.id).name], xp: won.share + 5, reason: "for defeating the goblins" });
-  assert.equal(named.retry, true, JSON.stringify(named));
+  assert.equal(named.refused, "rules", JSON.stringify(named));
   assert.equal(xp(), before);
   const truce = await wonFight("truce");
   const half = await aiTurn()("party_award", { characterIds: [hero.id], xp: 40, reason: "for ending the fight with words" });
-  assert.equal(half.retry, true, JSON.stringify(half));
+  assert.equal(half.refused, "rules", JSON.stringify(half));
   assert.match(half.error, /encounter ended: truce/);
   // The party lead undoes the server's share: the GM may then award the fight itself.
   const { revertAuditEntry } = await import("../src/lib/sheet-undo.ts");
@@ -632,7 +649,7 @@ await test("An award whose reason only looks like a fight word stands: an errand
   }
   assert.equal(world.sheet(hero.id).xp, before + share * 3 + 45);
   for (const reason of ["victory over the goblins", "a victorious stand at the gate", "Sieg über die Goblins", "siegreicher Kampf am Tor", "nach dem Siege"]) {
-    assert.equal((await call("party_award", { characterIds: [hero.id], xp: share + 40, reason })).retry, true, reason);
+    assert.equal((await call("party_award", { characterIds: [hero.id], xp: share + 40, reason })).refused, "rules", reason);
   }
 });
 

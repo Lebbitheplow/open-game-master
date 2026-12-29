@@ -277,7 +277,7 @@ export default function EquipmentSection({
             className="flex items-center gap-2 rounded-md border border-amber-800/70 bg-amber-950/30 px-3 py-1.5 text-xs text-amber-100 hover:bg-amber-950/60 disabled:opacity-60 motion-press"
           >
             {purse.wealth.busy ? <Loader2 className="size-3.5 animate-spin" /> : <Dices className="size-3.5" />}
-            Roll starting wealth ({purse.wealth.dice})
+            {t("Roll starting wealth ({dice})", { dice: purse.wealth.dice })}
           </button>
         ) : null}
         {/* The receipt's foot carries the coin left when there is one. */}

@@ -4,6 +4,8 @@
 // hand. Pure normalisation and the prompt block; storage is db/quests.ts.
 
 import { containsPhrase, textKey } from "../language/text-logic.ts";
+import { formatPrice } from "../srd/currency.ts";
+import { paidTo, rewardDue, rewardText, type QuestReward } from "./quest-reward-logic.ts";
 
 export const QUEST_STATUSES = ["active", "done", "failed", "hidden"] as const;
 export type QuestStatus = (typeof QUEST_STATUSES)[number];
@@ -22,6 +24,9 @@ export type Quest = {
   sourceRef: string;
   // "party" for the quest log everyone reads, "dm" for the DM's own list.
   visibility: "party" | "dm";
+  // What it pays, and what of that is paid; null for a quest that promised
+  // nothing.
+  reward: QuestReward | null;
   createdAt: string;
   updatedAt: string;
 };
@@ -130,19 +135,36 @@ export function settledObjectives(objectives: QuestObjective[], status: QuestSta
 
 export const DM_ONLY_MARK = "[GM only] ";
 
+// What a quest pays, on its line of the prompt: nothing for one that promised
+// no coin, or whose promise is paid.
+function promiseLine(quest: Quest, heroIds: readonly string[]): string {
+  if (!quest.reward?.copper) {
+    return "";
+  }
+  const due = rewardDue(quest.reward, heroIds);
+  if (heroIds.length && !due.size) {
+    return quest.status === "active" ? ` {pays ${rewardText(quest.reward)}: paid}` : "";
+  }
+  const paid = heroIds.reduce((sum, id) => sum + paidTo(quest.reward!, id), 0);
+  return ` {pays ${rewardText(quest.reward)}${paid ? `, ${formatPrice(paid)} of it paid` : ""}${quest.status === "done" ? "; done, and the server pays the rest when they meet whoever owes it" : ""}}`;
+}
+
 // The quest block the model reads: active party quests with their ticks,
 // then the DM's own with a mark. Bounded so it never crowds the turn.
-export function renderQuestsForPrompt(quests: Quest[], budget = 1_200): string {
+export function renderQuestsForPrompt(quests: Quest[], budget = 1_200, heroIds: readonly string[] = []): string {
   const lines: string[] = [];
   let used = 0;
   for (const quest of quests) {
-    if (quest.status !== "active") {
+    // A finished quest leaves the list once it has paid; one still owed for
+    // stays, so the GM knows who owes it and that the server pays it.
+    const pay = promiseLine(quest, heroIds);
+    if (quest.status !== "active" && !(quest.status === "done" && pay)) {
       continue;
     }
     const ticks = quest.objectives.length
       ? ` (${quest.objectives.map((objective) => `${objective.done ? "[x]" : "[ ]"} ${objective.text}`).join("; ")})`
       : "";
-    const line = `- ${quest.visibility === "dm" ? DM_ONLY_MARK : ""}${quest.title}${ticks}`;
+    const line = `- ${quest.visibility === "dm" ? DM_ONLY_MARK : ""}${quest.title}${ticks}${pay}`;
     if (used + line.length > budget) {
       break;
     }

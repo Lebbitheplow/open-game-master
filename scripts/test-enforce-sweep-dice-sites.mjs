@@ -265,7 +265,9 @@ row("request_roll.save.in_fight", "request_roll", "fight", (c) => ({ characterId
 row("pc_attack.weapon", "pc_attack", "fight", (c) => ({ characterId: c.heroId, targetEnemyId: c.enemyId, weapon: "Longsword" }));
 row("pc_attack.spell", "pc_attack", "fight", (c) => ({ characterId: c.heroId, targetEnemyId: c.enemyId, spell: "Fire Bolt" }));
 row("cast_at_enemy.save_spell", "cast_at_enemy", "fight", (c) => ({ characterId: c.heroId, targetEnemyId: c.enemyId, spell: "Sacred Flame" }));
-row("damage_object.weapon", "damage_object", "out", (c) => ({ name: "a door", material: "wood", size: "medium", characterId: c.heroId, weapon: "Longsword", reason: "breaking in" }));
+// One blow (blows: 1): with time to spare a character works at an object
+// until it breaks, several attacks and the time between them in one call.
+row("damage_object.weapon", "damage_object", "out", (c) => ({ name: "a door", material: "wood", size: "medium", characterId: c.heroId, weapon: "Longsword", blows: 1, reason: "breaking in" }));
 row("opportunity.enemy_walks_off", "move_token", "fight-enemy-turn", (c) => ({ token: c.enemyId, x: 5, y: 12, reason: "it runs" }));
 // A creature fleeing the fight draws the same swing as its walk (enemy_flees, PR #930).
 row("opportunity.enemy_flees", "enemy_flees", "fight-enemy-turn", (c) => ({ enemyId: c.enemyId, reason: "it runs" }));
@@ -1067,6 +1069,7 @@ const SITES = {
   "lib/workshop/fight-sim-logic.ts#roll": "F the fight simulator's seeded dice, at no table (src/lib/workshop/fight-sim-logic.ts)",
   "app/workshop/print/RollableText.tsx#Roll": "F a printed block's to-hit or damage rolled in prep, at no table, shown only to its author (src/app/workshop/print/RollableText.tsx)",
   "lib/dm/action-common.ts#rollEnemyContest": "F the creature's side of a contest",
+  "lib/dm/kit.ts#lot": "F the lot a copy draws its weapon by as it enters a fight, and the one that names the prize's holder; no character's d20 (test-enforce-kit-and-prize.mjs)",
   "lib/dm/encounter-spawn.ts#fieldedStats": "F a creature's hit dice, rolled for its hit points as it enters a fight (test-enforce-rolled-hit-points.mjs)",
   "lib/dm/advance-tick.ts#tickAdvances": "F d100",
   "lib/dm/regeneration-ring.ts#ringHeals": "F a Ring of Regeneration's d6 for every ten minutes the clock moves (test-audit1115-rests.mjs R06): the item's healing dice, not a throw of the wearer",
@@ -1108,7 +1111,9 @@ const SITES = {
   "lib/dm/encounter-tools.ts#ensureInitiativeProgress": "H",
   // A foe's blow the Cloud Rune turned onto another creature, its damage rolled for them.
   "lib/dm/cloud-rune.ts#landTurnedBlow": "F",
-  "lib/dm/enemy-attack.ts#handleEnemyAttack": "F", "lib/dm/enemy-fall.ts#enemyFalls": "F", "lib/dm/enemy-hit-rows.ts#resolveRowOnHit": "F",
+  // Half of a creature's Acid Arrow on a miss: its own damage dice.
+  "lib/dm/creature-spell-hit.ts#creatureSplash": "F",
+  "lib/dm/enemy-attack.ts#attackRoutine": "F", "lib/dm/enemy-fall.ts#enemyFalls": "F", "lib/dm/enemy-hit-rows.ts#resolveRowOnHit": "F",
   "lib/dm/enemy-hit.ts#resolveOnHit": "F", "lib/dm/enemy-strike.ts#enemyStrikesEnemy": "F",
   "lib/dm/feat-reactions.ts#lucky": "H the Lucky feat's d20 against an attacker", "lib/dm/feat-reactions.ts#reservesRecovery": "D a hit die",
   "lib/dm/feat-reactions.ts#secondChance": "F the attacker's d20 that a halfling's Second Chance makes it roll again",
@@ -1124,10 +1129,12 @@ const SITES = {
   "lib/dm/item-charges.ts#rechargeAtDawn": "F", "lib/dm/item-charges.ts#spendChargesMath": "H the d20 on an item's last charge",
   "lib/dm/mount-combat.ts#strikeMount": "F", "lib/dm/natural-onhit.ts#resolveNaturalOnHit": "D", "lib/dm/npc-agency.ts#advanceNpcAgency": "F", "lib/dm/npc-agency.ts#changeSides": "F",
   // A dead Cast creature's regional effects fading, rolled once where nobody sees it (regional-marks.ts).
+  // The save of somebody the server keeps no sheet for (test-enforce-story-saves.mjs).
+  "lib/dm/story-saves.ts#rollStorySave": "F", "lib/dm/story-saves.ts#rollStoryCast": "D Dream's 3d6 and a glyph's 5d8 on a person of the story",
   "lib/dm/regional-marks.ts#settleRegionalMarks": "F the days a creature's regional effects take to fade",
   "lib/dm/object-damage.ts#damageObject": "F the damage the GM names for an object, which no character's roll dealt",
   "lib/dm/opportunity-sides.ts#enemiesStrikeWalker": "F", "lib/dm/opportunity.ts#resolveOpportunityAttacks": "F",
-  "lib/dm/opportunity-pets.ts#strikePetsOnWalk": "F",
+  "lib/dm/opportunity-pets.ts#strikePetOnWalk": "F",
   "lib/dm/pet-strike.ts#strikePet": "F", "lib/dm/pet-strike.ts#landRider": "F",
   "lib/dm/pc-attack-resolve.ts#throwToHit": "H",
   "lib/dm/pet-tools.ts#handlePetAttack": "H a bound creature's attack, which its player rolls",

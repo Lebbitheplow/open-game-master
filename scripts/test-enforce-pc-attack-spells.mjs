@@ -309,6 +309,43 @@ await test("With no square named the weapon appears beside the nearest foe in ra
   assert.ok(Math.max(Math.abs(moved.origin.x - 12), Math.abs(moved.origin.y - 5)) <= 1, "the weapon did not appear beside the foe it struck");
 });
 
+// Arc run F189: the cleric's Spiritual Weapon went through cast_buff with a
+// square, no attack was rolled on the turn it was cast, and the table was
+// told "the weapon waits; striking with it is his action". SRD 5.1: "When
+// you cast the spell, you can make a melee spell attack against a creature
+// within 5 feet of the weapon. ... As a bonus action on your turn, you can
+// move the weapon up to 20 feet and repeat the attack."
+await test("Spiritual Weapon cast at a creature strikes it with the casting, for the one bonus action; the result says what later strikes cost.", async () => {
+  const [enemy] = await stage(cleric);
+  kit.place(enemy.id, 5, 10);
+  const before = kit.enemy(enemy.id).currentHp;
+  world.clearDice();
+  world.dice(15, 6);
+  const cast = await world.invoke("cast_buff", { characterId: cleric.id, spell: "Spiritual Weapon", targetEnemyId: enemy.id });
+  world.clearDice();
+  assert.equal(cast.ok, true, cast.error);
+  assert.ok(cast.result.firstStrike, JSON.stringify(cast.result).slice(0, 400));
+  assert.ok(kit.enemy(enemy.id).currentHp < before, "the first strike dealt nothing");
+  assert.match(cast.result.strike, /The first strike was made with the casting; on later turns the strike is a bonus action, never more \(pc_attack, weapon 'Spiritual Weapon'\)\./);
+  const budget = world.encounter().turnBudget;
+  assert.equal(budget.bonusUsed, true);
+  assert.equal(budget.actionUsed, false, "the strike took the cleric's action");
+  const [laid] = weaponZone();
+  assert.ok(Math.max(Math.abs(laid.origin.x - 5), Math.abs(laid.origin.y - 10)) <= 1, "the weapon is not beside the creature it struck");
+  // The casting's strike is one strike: a second this turn needs a bonus action that is spent.
+  const second = await kit.swing(cleric.id, enemy.id, [15, 3], { weapon: "Spiritual Weapon" });
+  assert.equal(second.ok, false);
+});
+
+await test("Cast with nobody named, the result says the weapon may strike now and what it costs later.", async () => {
+  const [enemy] = await stage(cleric);
+  kit.place(enemy.id, 5, 10);
+  const cast = await world.invoke("cast_buff", { characterId: cleric.id, spell: "Spiritual Weapon" });
+  assert.equal(cast.ok, true, cast.error);
+  assert.equal(cast.result.firstStrike, undefined);
+  assert.match(cast.result.strike, /may strike once as part of this casting, at no further cost: pc_attack with weapon 'Spiritual Weapon' and the targetEnemyId, this turn; on later turns the strike is a bonus action, never more/);
+});
+
 await test("A weapon named beyond its 60 feet is refused before anything is spent.", async () => {
   await stage(cleric);
   const slots = JSON.stringify(world.sheet(cleric.id).spellcasting.slots);
@@ -327,7 +364,8 @@ await test("Recasting leaves one weapon on the board, and the weapon leaves it w
   kit.place(enemy.id, 5, 12);
   await world.invoke("cast_buff", { characterId: cleric.id, spell: "Spiritual Weapon", atX: 5, atY: 11 });
   nextRound();
-  const again = await world.invoke("cast_buff", { characterId: cleric.id, spell: "Spiritual Weapon", atX: 6, atY: 11 });
+  // Cast again while the first still floats: the console says so (renew).
+  const again = await world.invoke("cast_buff", { characterId: cleric.id, spell: "Spiritual Weapon", atX: 6, atY: 11, renew: true });
   assert.equal(again.ok, true, again.error);
   assert.equal(weaponZone().length, 1);
   world.patch(cleric.id, { conditions: [], conditionMeta: {} });

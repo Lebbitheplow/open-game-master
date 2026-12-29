@@ -191,7 +191,7 @@ export const castBuffTool: ToolDef = {
         variant: {
           type: "string",
           description:
-            "A spell's choice, or the creature made ('wolf'). Enlarge or Reduce, Protection from Energy's damage type, Enhance Ability's effect, Fire Shield's warm or chill, a form; Animate Dead 'skeleton', 'reassert control zombie' or 'command' (bonus action), Find Steed 'fey warhorse', Find Familiar 'fiend owl' (celestial when no kind is named), Animate Objects 'tiny'.",
+            "A spell's choice, or the creature made ('wolf'). Enlarge or Reduce, Protection from Energy's damage type, Enhance Ability's effect, Fire Shield's warm or chill, a form; Animate Dead 'skeleton', 'reassert control zombie' or 'command' (bonus action), Find Steed 'fey warhorse', Find Familiar 'fiend owl', Animate Objects 'tiny'.",
         },
         count: {
           type: "integer",
@@ -221,6 +221,7 @@ export const castBuffTool: ToolDef = {
           type: "string",
           description: "Dispel Magic only: the spell to end when the target holds several; omit to end them all.",
         },
+        name: { type: "string", description: "The summoned creature's own name." },
         reason: { type: "string", description: "Short in-fiction cause." },
         ...BUFF_ZONE_ARGS,
       },

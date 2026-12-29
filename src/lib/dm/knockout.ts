@@ -4,6 +4,7 @@
 // hit points with the unconscious condition, sourced "knocked out"; that
 // pair is what every reader asks. Pure, database-free.
 
+import { healthState } from "@/lib/bestiary/health";
 import type { ConditionMetaMap } from "@/lib/dm/condition-logic";
 
 export const KNOCKED_OUT = "knocked out";
@@ -24,6 +25,18 @@ export function isKnockedOut(enemy: EnemyShape): boolean {
   return enemy.conditions.some(
     (entry) => entry.trim().toLowerCase() === "unconscious" && meta[entry]?.source === KNOCKED_OUT,
   );
+}
+
+// How a creature stands, for the storyteller: the health word (health.ts)
+// reads 0 hit points as "dead", and an answer said that beside "knockedOut:
+// true" for a priest the party had spared, who was then told as slain (arc
+// run 2026-12-28, #28). Alive at 0 is knocked out, or down (a troll that will
+// rise, a character on the foes' side dying).
+export function foeHealth(enemy: EnemyShape & { maxHp: number }): string {
+  if (isKnockedOut(enemy)) {
+    return KNOCKED_OUT;
+  }
+  return enemy.status === "alive" && enemy.currentHp <= 0 ? "down" : healthState(enemy.currentHp, enemy.maxHp);
 }
 
 // Out of the fight: dead, fled, or knocked out. What victory counts.

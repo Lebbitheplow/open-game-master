@@ -150,7 +150,7 @@ check("the shipped llama.cpp default is classified local", () => {
   assert.equal(endpointKind("http://127.0.0.1:8001/v1"), "local");
   assert.equal(endpointKind("http://localhost:11434/v1"), "local");
   assert.equal(endpointKind("http://host.docker.internal:8001/v1"), "local");
-  assert.equal(endpointKind("https://llama.lebbi.org/v1"), "local");
+  assert.equal(endpointKind("https://llama.example.com/v1"), "local");
 });
 
 check("vendor hosts are recognised", () => {

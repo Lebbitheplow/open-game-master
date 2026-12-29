@@ -47,7 +47,7 @@ export function chargeForHit(encounter: Parameters<typeof enemyTurnEntry>[0], en
 // The blow with the charge's extra dice: of the weapon's own type they fold
 // into its dice (doubled on a critical like the rest), another type rides as
 // a part of its own, meeting its own resistance.
-export function withChargeDice(attack: EnemyAttack, trait: ChargeTrait): EnemyAttack {
+export function withChargeDice(attack: EnemyAttack, trait: Pick<ChargeTrait, "extra">): EnemyAttack {
   if (!trait.extra) {
     return attack;
   }

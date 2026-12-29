@@ -16,6 +16,7 @@ import { useShare } from "@/components/share/useShare";
 import { useShareCampaign } from "@/components/share/share-context";
 import { capitalized, handoutCard } from "@/lib/share/specs-logic";
 import { useT } from "@/lib/locale";
+import { SayLine } from "@/components/SayLine";
 
 // One entry in the campaign's binder list, and the "Mentioned in" line
 // under an opened entry (docs/vtt-parity-implementation-plan.md 5.4).
@@ -31,6 +32,7 @@ export function MentionedIn({
   entryId: string;
   onOpen: (target: LoreLinkTarget) => void;
 }) {
+  const t = useT();
   const [mentions, setMentions] = useState<LoreMention[] | null>(null);
   useEffect(() => {
     let cancelled = false;
@@ -51,7 +53,7 @@ export function MentionedIn({
   }
   return (
     <p className="flex flex-wrap items-center gap-1 text-[11px] text-stone-500">
-      Mentioned in
+      {t("Mentioned in")}
       {mentions.map((mention) => (
         <button
           key={`${mention.kind}-${mention.id}`}
@@ -102,12 +104,14 @@ export function LoreEntryRow({
   const where = useShareCampaign();
   // Only what the whole party can read is shared: an entry for the GM's eyes
   // never becomes a picture, and handoutCard cuts its secret blocks.
-  const shareable = entry.visibility === "party" && !entry.audience?.length;
+  // An entry kept to some characters may have nobody reading it now (an
+  // empty list), which is still not the party.
+  const shareable = entry.visibility === "party" && !entry.audience;
   // The same doors the opened entry shows as buttons, for a right-click, a
   // long press or the kebab, so an entry can be pinned without opening it.
   const items: ContextMenuItem[] = [
-    { id: "read", label: expanded ? "Close" : "Read", glyph: "system-lore", onSelect: () => setExpanded((current) => !current) },
-    ...(onShow ? [{ id: "show", label: "Show this now", glyph: "tab-handout", onSelect: onShow }] : []),
+    { id: "read", label: expanded ? t("Close") : t("Read"), glyph: "system-lore", onSelect: () => setExpanded((current) => !current) },
+    ...(onShow ? [{ id: "show", label: t("Show this now"), glyph: "tab-handout", onSelect: onShow }] : []),
     ...(shareable
       ? [
           {
@@ -127,10 +131,10 @@ export function LoreEntryRow({
       : []),
     ...(steersStory
       ? [
-          { id: "edit", label: "Edit", glyph: "ui-edit", onSelect: onEdit },
-          { id: "pin", label: entry.pinned ? "Unpin" : "Pin", glyph: "ui-pin", onSelect: onPin },
-          { id: "duplicate", label: "Duplicate", glyph: "ui-duplicate", onSelect: onDuplicate },
-          { id: "delete", label: "Delete", glyph: "ui-delete", tone: "danger" as const, separated: true, onSelect: onDelete },
+          { id: "edit", label: t("Edit"), glyph: "ui-edit", onSelect: onEdit },
+          { id: "pin", label: entry.pinned ? t("Unpin") : t("Pin"), glyph: "ui-pin", onSelect: onPin },
+          { id: "duplicate", label: t("Duplicate"), glyph: "ui-duplicate", onSelect: onDuplicate },
+          { id: "delete", label: t("Delete"), glyph: "ui-delete", tone: "danger" as const, separated: true, onSelect: onDelete },
         ]
       : []),
   ];
@@ -146,7 +150,7 @@ export function LoreEntryRow({
         <GameIcon icon={{ kind: "glyph", key: entry.visibility === "dm" ? "quest-hidden" : "system-lore" }} size="size-7" />
         {entry.pinned ? <Pin className="size-3 shrink-0 text-amber-400" /> : null}
         {entry.visibility === "dm" ? <EyeOff className="size-3 shrink-0 text-violet-300" /> : null}
-        {entry.audience?.length ? <Users className="size-3 shrink-0 text-sky-300" /> : null}
+        {entry.audience ? <Users className="size-3 shrink-0 text-sky-300" /> : null}
         <span className="min-w-0 flex-1 truncate text-sm font-medium text-stone-200">
           {entry.title}
         </span>
@@ -157,6 +161,7 @@ export function LoreEntryRow({
       {shareDialog}
       {expanded ? (
         <div className="reveal mt-2 space-y-2">
+          <SayLine say={entry.say} className="-mt-1.5 pl-9" />
           <LoreBody entry={entry} targets={targets} onLink={onLink} dmView={steersStory} campaignId={campaignId} />
           {entry.tags.length ? (
             <p className="reveal text-[11px] text-stone-500">{entry.tags.join(" · ")}</p>
@@ -168,7 +173,7 @@ export function LoreEntryRow({
               onClick={onShow}
               className={cn(ui.btnSecondary, "h-9")}
             >
-              <Presentation className="size-3.5" /> Show this now
+              <Presentation className="size-3.5" /> {t("Show this now")}
             </button>
           ) : null}
           {steersStory && onPictureChanged ? <LorePaint campaignId={campaignId} entry={entry} onPictureChanged={onPictureChanged} /> : null}

@@ -30,7 +30,7 @@ import { genreBHealed } from "@/lib/dm/genre-b-spell-hits";
 import { mendedHide } from "@/lib/dm/genre-b-post-apocalyptic-beast";
 import { allocateSeq, type Campaign } from "@/lib/db/campaigns";
 import { recordCast } from "@/lib/dm/last-save";
-import { endHealCures } from "@/lib/dm/heal-cures";
+import { endHealCures, endPetCures } from "@/lib/dm/heal-cures";
 // The credits live in the database on the server (src/lib/db/item-cast-credits.ts).
 import "@/lib/db/item-cast-credits";
 import { itemCastNumbers, runningItemSpell } from "@/lib/srd/item-cast-credit";
@@ -41,7 +41,7 @@ import { rollOwnDiceStored } from "@/lib/dm/character-roll";
 import { dicedParts, sheetTarget, spellUsed } from "@/lib/roll-parts";
 import { authoredHealMax } from "@/lib/srd/authored-economy";
 import { noteHealingRoll } from "@/lib/dm/ar-ws-empowered-healing";
-import { castingAbilityMod, healAdditions, healModifier } from "@/lib/dm/heal-bonus";
+import { castingAbilityMod, discipleOfLife, healAdditions, healModifier } from "@/lib/dm/heal-bonus";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { openJoinerBonds } from "@/lib/dm/party-bonds";
 import { computeSheetDerived, spellSaveDcFor } from "@/lib/srd";
@@ -54,10 +54,12 @@ import { castToNoEffect, spellReachProblem, spellWardOn } from "@/lib/dm/cast-re
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { spellHeldProblem } from "@/lib/dm/cast-rules";
 import { handleStabilize } from "@/lib/dm/stabilize";
+import { unattuned } from "@/lib/srd/death-attunement";
 import { effectiveMaxHp, removeConditions } from "@/lib/dm/condition-logic";
 import { wakeConditions } from "@/lib/dm/vitals-logic";
 import { describeMinutes, minutesSinceDeath } from "@/lib/dm/revival";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
+import { storeBudget } from "@/lib/dm/turn-budget";
 import { toolError, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { holdsFeature } from "@/lib/srd/feature-names";
@@ -96,9 +98,10 @@ export function castHealingSpell(
     reason: string;
     // The casting a heal list's entries share (action-parts-logic.ts).
     casting?: OneCasting;
-    // The target stands in for a pet of its owner (pet-heal.ts): the reach
-    // is the owner's, and nothing below writes to the owner's sheet.
-    pet?: boolean;
+    // The target stands in for a pet of its owner (pet-heal.ts): its
+    // place on the board, which the reach is measured to. Nothing below
+    // writes to the owner's sheet.
+    pet?: string;
   },
   cast: Cast,
 ): HealSpellOutcome | null {
@@ -139,8 +142,8 @@ export function castHealingSpell(
   // Reach first: nothing is spent on a creature the spell cannot reach.
   const encounter = getActiveEncounter(campaign.id);
   let ward: string | null = null;
-  if (encounter && target.id !== caster.id) {
-    const near = { encounterId: encounter.id, casterId: caster.id, targetId: target.id, targetName: target.name, facts };
+  if (encounter && (input.pet || target.id !== caster.id)) {
+    const near = { encounterId: encounter.id, casterId: caster.id, targetId: input.pet ?? target.id, targetName: target.name, facts };
     const reach = spellReachProblem({ ...near, casterName: caster.name });
     if (reach) {
       return reach;
@@ -227,18 +230,28 @@ export function castHealingSpell(
   recordCast(campaign.id, { id: caster.id, name: caster.name }, name, slotLevel ?? 0, [target.id]);
   // What it ends besides (Heal's and Mass Heal's blindness, deafness and
   // diseases: heal-cures.ts).
-  const ended = mech?.cures ? endHealCures(campaign, turnId, { caster, target, spell: name, cures: mech.cures }) : [];
+  const ended = !mech?.cures
+    ? []
+    : input.pet
+      ? endPetCures(campaign, turnId, { caster, owner: target, pet: target.name, spell: name, cures: mech.cures })
+      : endHealCures(campaign, turnId, { caster, target, spell: name, cures: mech.cures });
   const ends = ended.length ? ` It also ends ${ended.join(", ")} on ${target.name}.` : "";
+  // Life's features on a spell of a set number (one of dice: below).
+  const disciple = discipleOfLife(caster, slotLevel);
+  const blessing = () => (input.pet || target.id !== caster.id ? blessedHealer(campaign, caster, name, slotLevel, Boolean(paid.continuing), casting) : null);
+  const lifeNote = () => [disciple ? `Disciple of Life +${disciple}` : null, blessing()].filter(Boolean).join(", ");
   if (mech?.healPool) {
     // What is left of the pool bounds this share (cast-guard.ts open casts).
     const amount = typeof paid.uses === "number" ? paid.uses : (input.amount ?? 0);
-    return { amount, note: `${name}: ${amount} of its ${mech.healPool} hit points.${ends}` };
+    const life = lifeNote();
+    return { amount: amount + disciple, note: `${name}: ${amount} of its ${mech.healPool} hit points.${life ? ` ${life}.` : ""}${ends}` };
   }
   const shared = `${paid.continuing ? ` ${String(paid.continuing)}` : paid.shares ? ` ${String(paid.shares)}` : ""}${paid.metamagic ? ` ${String(paid.metamagic)}` : ""}`;
 
   if (mech?.healing) {
     const amount = mech.healing.flat + (mech.healing.perSlotLevel ?? 0) * Math.max(0, slotLevel - facts.level);
-    return { amount, note: `${name}: ${amount} hit points.${shared}${ends}` };
+    const life = lifeNote();
+    return { amount: amount + disciple, note: `${name}: ${amount} hit points.${life ? ` ${life}.` : ""}${shared}${ends}` };
   }
   if (!readable) {
     return { amount: input.amount ?? 0, note: `${name}: ${input.amount} hit points as sent.${shared}` };
@@ -304,16 +317,9 @@ export function castHealingSpell(
     markRegenerating(campaign, target.id, name, caster.id);
     riders.push(`${mech.regainEachTurn} more at the start of each of their turns for an hour`);
   }
-  // Blessed Healer (Life 6): healing another creature with a slot heals the
-  // cleric 2 + the slot's level.
-  if (slotLevel >= 1 && (input.pet || target.id !== caster.id) && holdsFeature(caster, "blessed healer")) {
-    const self = getSheetById(caster.id) ?? caster;
-    // Through the healing door (regain.ts): a cursed or chilled cleric
-    // regains nothing.
-    const regained = self.currentHp > 0 ? regainHitPoints(campaign, null, self, 2 + slotLevel, "Blessed Healer") : 0;
-    if (regained > 0) {
-      riders.push(`Blessed Healer: ${caster.name} regains ${regained}`);
-    }
+  const blessed = blessing();
+  if (blessed) {
+    riders.push(blessed);
   }
   // Spell Breaker (Arcana 6): one spell of the slot's level or lower ends.
   const broken = input.pet ? null : spellBreaker(campaign, caster, target.id, slotLevel);
@@ -337,6 +343,33 @@ export function castHealingSpell(
     amount: Math.max(1, amount),
     note: `${name}: ${scaled?.note ?? expression}${riders.length ? ` (${riders.join(", ")})` : ""}, ${Math.max(1, amount)} hit points.${shared}`,
   };
+}
+
+// Blessed Healer (Life 6): "When you cast a spell of 1st level or higher that
+// restores hit points to a creature other than you, you regain hit points equal
+// to 2 + the spell's level." Once for the casting, whoever else it heals: given
+// for each creature, a Mass Healing Word on six healed the cleric six times.
+// A list out of a fight keeps it on its casting, a fight on the turn's budget.
+function blessedHealer(campaign: Campaign, caster: CharacterSheet, spell: string, slotLevel: number, continuing: boolean, casting: OneCasting | undefined): string | null {
+  if (slotLevel < 1 || !holdsFeature(caster, "blessed healer")) {
+    return null;
+  }
+  const encounter = getActiveEncounter(campaign.id);
+  const budget = encounter?.turnBudget ?? null;
+  const mark = `blessed-healer|${textKey(spell)}`;
+  if (casting?.paid ? casting.blessed : continuing && budget?.oncePerTurn.includes(mark)) {
+    return null;
+  }
+  if (casting?.paid) {
+    casting.blessed = true;
+  } else if (encounter && budget && !budget.oncePerTurn.includes(mark)) {
+    storeBudget(encounter, { ...budget, oncePerTurn: [...budget.oncePerTurn, mark] });
+  }
+  const self = getSheetById(caster.id) ?? caster;
+  // Through the healing door (regain.ts): a cursed or chilled cleric regains
+  // nothing.
+  const regained = self.currentHp > 0 ? regainHitPoints(campaign, null, self, 2 + slotLevel, "Blessed Healer") : 0;
+  return regained > 0 ? `Blessed Healer: ${caster.name} regains ${regained}` : null;
 }
 
 // A spell with no mechanics row heals only when its own text says it
@@ -446,15 +479,8 @@ export function returnToLife(
   // SRD 5.1, Attunement: "A creature's attunement to an item ends if ... the
   // creature dies." Back among the living they attune again with a short
   // rest; carried through, a revived hero's cloak still gave its +1.
-  const unattuned = before.equipment.some((item) => item.attuned || item.attuning)
-    ? before.equipment.map((item) => {
-        const { attuned: _held, attuning: _waiting, ...rest } = item;
-        void _held;
-        void _waiting;
-        return rest;
-      })
-    : null;
-  const patch = { deathSaves: null, currentHp: hp, conditions, conditionMeta: woke.conditionMeta, ...(lifted ? { exhaustion } : {}), ...(unattuned ? { equipment: unattuned } : {}) };
+  const letGo = unattuned(before.equipment, fresh.id);
+  const patch = { deathSaves: null, currentHp: hp, conditions, conditionMeta: woke.conditionMeta, ...(lifted ? { exhaustion } : {}), ...(letGo ? { equipment: letGo } : {}) };
   const updated = patchSheet(fresh.id, patch);
   const entry = insertSheetAudit({
     campaignId: campaign.id,

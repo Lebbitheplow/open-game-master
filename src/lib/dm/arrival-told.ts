@@ -1,0 +1,51 @@
+// An arrival the narration that stands told with nothing moving the party,
+// on a reply no correction could follow (src/lib/dm/engine-boundary.ts
+// unmovedArrivalNote): the next turn's GM reads one note, as for a fight the
+// story started with no encounter behind it (src/lib/dm/fight-told.ts).
+
+import type { Campaign } from "@/lib/db/campaigns";
+import type { DmTurn } from "@/lib/db/dm-turns";
+import { insertFact, listActiveFacts, setFactStatus } from "@/lib/db/facts";
+import { getCurrentLocation } from "@/lib/db/locations";
+import type { NarrationClaim } from "@/lib/dm/claims-logic";
+import { UNMOVED_ARRIVAL, unmovedArrivalNote } from "@/lib/dm/engine-boundary";
+import { normalizeSubject } from "@/lib/dm/fact-logic";
+import { publishEphemeral } from "@/lib/events";
+
+const subjectFor = (here: string) => normalizeSubject(`${UNMOVED_ARRIVAL} ${here}`);
+
+function isArrivalNote(subject: string): boolean {
+  return subject.startsWith(normalizeSubject(UNMOVED_ARRIVAL));
+}
+
+// Whether a fact is the note below for a place the party has since left: a
+// move made since (by the GM, by the console, by the players parting) is the
+// move it asks for, and the prompt leaves it out (turn-open.ts).
+export function arrivalNoteAnswered(campaignId: string, subject: string): boolean {
+  if (!isArrivalNote(subject)) {
+    return false;
+  }
+  const here = getCurrentLocation(campaignId)?.name;
+  return !here || subjectFor(here) !== subject;
+}
+
+// A note lasts the one exchange it was written for: each end of a turn
+// retires the one before, and writes a new one only for an arrival this
+// turn's narration told.
+export function noteUnmovedArrival(campaign: Campaign, turn: Pick<DmTurn, "id">, arrival: Extract<NarrationClaim, { kind: "arrived" }> | null): boolean {
+  let changed = false;
+  for (const fact of listActiveFacts(campaign.id).filter((entry) => isArrivalNote(entry.subject))) {
+    setFactStatus(fact.id, "retired");
+    changed = true;
+  }
+  const here = arrival ? getCurrentLocation(campaign.id)?.name : undefined;
+  if (arrival && here) {
+    insertFact({ campaignId: campaign.id, category: "party", subject: `${UNMOVED_ARRIVAL} ${here}`, fact: unmovedArrivalNote(arrival, here), knownBy: "dm", source: "manual" });
+    console.warn(`[arrival-told] turn ${turn.id}: the story had the party arrive somewhere with no move_party on a reply that could no longer make it; the GM reads a note next turn`);
+    changed = true;
+  }
+  if (changed) {
+    publishEphemeral(campaign.id, "facts_updated", {});
+  }
+  return Boolean(arrival && here);
+}

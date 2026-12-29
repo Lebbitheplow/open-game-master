@@ -134,7 +134,7 @@ await test("A workshop wand holds its charges on the sheet, spends them on its s
   assert.equal(over.ok, false, "the wand spent charges it did not have");
 });
 
-await test("A workshop item spell given a Save DC of 0 keeps no DC of its own, so its save is never DC 0 or 1.", async () => {
+await test("A workshop item spell given a Save DC of 0 keeps no DC of its own, so its save is its user's and never DC 0 or 1.", async () => {
   // The form's empty DC once read 0; the schema's clamp kept a 0 as DC 1.
   const entry = await brew("Hollow Wand", {
     itemKind: "magic_item",
@@ -146,7 +146,8 @@ await test("A workshop item spell given a Save DC of 0 keeps no DC of its own, s
   kit.freshTurn();
   const cast = await kit.onTurnOf(keeper.id, () => world.invoke("use_item", { characterId: keeper.id, item: "Hollow Wand", spell: "Burning Hands" }));
   assert.equal(cast.ok, true, cast.error);
-  assert.equal(cast.result.saveDc, undefined, `the wand's Burning Hands was saved against at DC ${cast.result.saveDc}`);
+  // SRD 5.1, Spells: one with no spellcasting ability casts at 8 + proficiency.
+  assert.equal(cast.result.saveDc, 8 + 3, `the wand's Burning Hands was saved against at DC ${cast.result.saveDc}`);
 });
 
 await test("A workshop circlet that casts at will and needs attunement casts nothing for someone not attuned to it.", async () => {

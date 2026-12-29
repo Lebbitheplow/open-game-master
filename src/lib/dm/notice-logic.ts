@@ -10,7 +10,7 @@
 import { isConditionNamed } from "../srd/feature-names.ts";
 import { paceEffect, type TravelPace } from "../srd/travel.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
-import { sunLight, type SkyMoment } from "./sun-logic.ts";
+import { sunLight, type SkyMoment, type SunLight } from "./sun-logic.ts";
 
 export type Light = "bright" | "dim" | "dark";
 
@@ -82,7 +82,7 @@ export const PLACE_KIND_OF_SCENE: Readonly<Record<string, PlaceKind | null>> = {
 const ENGLISH_UNDERGROUND =
   /\b(caves?|caverns?|grotto|dungeons?|crypts?|catacombs?|tombs?|barrows?|mines?|tunnels?|sewers?|underdark|undercity|cellars?|vaults?|burrows?|warrens?|depths|underground|subterranean|oubliette)\b/i;
 const ENGLISH_INDOORS =
-  /\b(inns?|taverns?|alehouse|pub|house|home|halls?|rooms?|chambers?|shops?|store|smithy|forge|temples?|shrines?|chapel|church|cathedral|library|keep|castle|palace|manor|mansion|towers?|guildhall|guild|barracks|warehouse|mill|stables?|cottage|hut|cabin|lodge|office|study|kitchen|prison|jail|hovel|brothel|bathhouse|theatre|theater|academy|monastery|abbey|court|throne room)\b/i;
+  /\b(inns?|taverns?|alehouse|pub|house|home|halls?|rooms?|chambers?|shops?|store|smithy|forge|temples?|shrines?|chapel|church|cathedral|library|keep|castle|palace|manor|mansion|towers?|guildhall|guild|barracks|warehouse|mill|stables?|cottage|hut|cabin|lodge|office|study|kitchen|prison|jail|hovel|brothel|bathhouse|theatre|theater|academy|monastery|abbey|court|throne room|apothecary|bakery|brewery|workshop|parlou?r|bedroom|bedchamber|attic|loft|infirmary|scriptorium)\b/i;
 const ENGLISH_OUTDOORS =
   /\b(roads?|highway|forests?|woods?|woodland|fields?|plains?|hills?|mountains?|river|lake|coast|shore|beach|swamp|marsh|bog|desert|tundra|valley|meadow|camp|campsite|clearing|garden|courtyard|square|market|streets?|alley|bridge|trail|path|pass|wilds?|wilderness|jungle|glade|grove|ruins?|graveyard|cemetery|farm|village|docks?|harbou?r|deck|sea|ocean|rooftops?|outdoors|outside|open air)\b/i;
 
@@ -99,6 +99,59 @@ export function englishPlaceKind(text: string): PlaceKind | null {
   return null;
 }
 
+// The sounds of a settlement say where a place is, not whether it has a
+// roof: a widow's house and an apothecary are filed under "town" and
+// "market", the nearest sounds there are. Read as "outdoors" they made a
+// lamp-lit room the night sky's darkness, and a search of it failed with no
+// dice in front of the table (arc run 2026-12-26, #18). For these the
+// place's own words are read first, where the table's language lets them be.
+const SETTLED_SCENES: ReadonlySet<string> = new Set(["town", "city", "market", "harbour"]);
+
+// An indoor place nobody keeps lit, by its own words at an English table: the
+// name of somewhere left to itself, or a layout that says no light burns.
+const ENGLISH_LEFT_DARK = /\b(abandoned|derelict|deserted|ruined|drowned|flooded|sunken)\b/i;
+const ENGLISH_UNLIT = /\b(unlit|lightless|pitch[- ]?black|pitch[- ]?dark|no light|without (?:a )?light|in (?:total |utter |complete )?darkness)\b/i;
+
+function saidUnlit(place: PlaceRead | null | undefined, language?: TableLanguage): boolean {
+  return language === "english" && Boolean(place) && (ENGLISH_LEFT_DARK.test(place?.name ?? "") || ENGLISH_UNLIT.test(place?.description ?? ""));
+}
+
+// What the end of a place's name says it is, where its sound says otherwise:
+// a keep's yard has the keep's sound and no roof, and the top of a ridge
+// climbed out of a cave is the open sky (full arc run 2026-12-28, #30).
+const ENGLISH_OPEN_AIR_HEAD =
+  /\b(?:(?:[a-z]+)?yard|bailey|ridge|(?:ridge|hill|mountain|cliff)[ -]?top|summit|battlements?|ramparts?|parapet|roof(?:[ -]?top)?|terrace|overlook|clearing)$/i;
+// Where a name stops naming the place and begins to say where it lies.
+const ENGLISH_NAME_TAIL = /(?:\s*[,(]|\s+(?:of|above|over|at|on|by|near|outside|in|behind|before|beyond|between|east|west|north|south)\b).*$/i;
+// Under a cave's or a dungeon's sound only the plainest of them: a terrace or
+// a clearing of the deep is still the deep.
+const ENGLISH_UNDER_THE_SKY = /\b(?:(?:ridge|hill|mountain|cliff)[ -]?top|summit|battlements?|ramparts?|roof[ -]?top|courtyard|graveyard|churchyard)$/i;
+// And rooms with ground over them, under a sound of the open (ruins) or none
+// (arcane): "The Passage Under the Lamp", "A buried amphitheater of glass",
+// "Beneath the waystation's floor, ...". A camp under a cliff is no room, and
+// a layout that only mentions what lies beneath it opens on something else.
+const ENGLISH_ROOM_BELOW = /\b(?:chambers?|halls?|rooms?|passages?|corridors?|galler(?:y|ies)|sanctums?|stairs?)\s+(?:beneath|under|underneath|below)\b/i;
+const ENGLISH_BURIED =
+  /^\s*(?:(?:an?|the)\s+(?:\w+\s+){0,2}?(?:buried|underground|subterranean)\s+(?:\w+\s+){0,2}?(?:chamber|hall|room|passage|gallery|sanctum|amphitheat(?:er|re)|temple|library|city)\b|(?:deep\s+|far\s+)?(?:beneath|under|underneath|below)\s+[^.,:;]*\b(?:floors?|floorboards|ground|surface|streets?|foundations?)\s*,)/i;
+
+function openAirByName(name: string, underground: boolean): boolean {
+  const head = name.replace(ENGLISH_NAME_TAIL, "").trim();
+  return !/\b(?:beneath|under|underneath|below|buried)\b/i.test(name) && (underground ? ENGLISH_UNDER_THE_SKY : ENGLISH_OPEN_AIR_HEAD).test(head);
+}
+
+// Lights that burn in a place by its own layout, sentence by sentence, a
+// sentence that takes them back passed over ("its lantern long out").
+const LAMPS = "lamps?|lanterns?|torch(?:es)?|candles?|braziers?|sconces?|fires?|flames?|coals|jars|crystals?|runes?";
+const ENGLISH_LIT = new RegExp(
+  `\\blit (?:\\w+ ){0,2}(?:by|with)\\b|\\b(?:${LAMPS})\\b[^.;]{0,30}\\b(?:burns?|burning|glows?|glowing|flickers?|flickering|gutters?|guttering)\\b|\\b(?:burning|glowing|flickering|lit)\\s+(?:\\w+\\s+)?(?:${LAMPS})\\b|\\b(?:lines?|pillars?|pools?) of (?:\\w+ )?(?:lamp|fire|candle|torch)-?light\\b`,
+  "i",
+);
+const ENGLISH_LIT_DENIED = /\b(?:no|not|never|nothing|none|out|cold|dead|unlit|extinguished|once|if|would)\b/i;
+
+function saidLit(place: PlaceRead | null | undefined, language?: TableLanguage): boolean {
+  return language === "english" && (place?.description ?? "").split(/(?<=[.!?;])\s+/).some((sentence) => ENGLISH_LIT.test(sentence) && !ENGLISH_LIT_DENIED.test(sentence));
+}
+
 // The place off the board, as its scene, its prepared map and (at an English
 // table) its words settle it. No location recorded: the party is taken to be
 // under the sky. Null where nothing settles it.
@@ -108,10 +161,23 @@ export function placeKindOf(place: PlaceRead | null | undefined, language?: Tabl
   if (!place || place.outdoors === true) {
     return "outdoors";
   }
+  const byScene = place.scene ? PLACE_KIND_OF_SCENE[place.scene] ?? null : null;
+  if (language === "english" && place.outdoors !== false) {
+    if (openAirByName(place.name ?? "", byScene === "underground")) {
+      return "outdoors";
+    }
+    if (byScene !== "indoors" && (ENGLISH_ROOM_BELOW.test(place.name ?? "") || ENGLISH_BURIED.test(place.description ?? ""))) {
+      return "underground";
+    }
+  }
   // A bed that is no scene (a sound picked for the place, "wind", "night")
   // has no row, and settles nothing.
   const words = language === "english" ? (englishPlaceKind(place.name ?? "") ?? englishPlaceKind(place.description ?? "")) : null;
-  return (place.scene ? PLACE_KIND_OF_SCENE[place.scene] : null) ?? words ?? (place.outdoors === false ? "indoors" : null);
+  // Under a settlement's sound, the place's own name says whether it is a
+  // building or a cellar; the layout is not asked, since a street's names its
+  // houses.
+  const named = language === "english" && place.scene && SETTLED_SCENES.has(place.scene) ? englishPlaceKind(place.name ?? "") : null;
+  return (named === "outdoors" ? null : named) ?? byScene ?? words ?? (place.outdoors === false ? "indoors" : null);
 }
 
 // The light off the board. A light the DM names wins; then the place: an
@@ -131,15 +197,50 @@ export function offBoardLight(input: {
   }
   const kind = placeKindOf(input.place, input.language);
   if (kind === "underground") {
-    return "dark";
+    // Jars that burn blue on every wall are light enough to see by, dimly.
+    return saidLit(input.place, input.language) ? "dim" : "dark";
   }
   if (kind === "indoors") {
-    return "bright";
+    // Where people live or work it is lit, unless the place says otherwise.
+    return saidUnlit(input.place, input.language) ? "dark" : "bright";
   }
   if (kind === "outdoors") {
-    return sunLight(input.sky);
+    // A settlement's streets at night have lamps and lit windows: dim, where
+    // the open country is dark.
+    const sun = sunLight(input.sky);
+    return sun === "dark" && input.place?.scene && SETTLED_SCENES.has(input.place.scene) ? "dim" : sun;
   }
   return null;
+}
+
+// What stands over the party, for the line the storyteller reads about the
+// sky (src/lib/dm/prompt.ts): the kind of place, or under the sea.
+export type SkyOver = PlaceKind | "underwater";
+
+export function skyOverPlace(place: PlaceRead | null | undefined, language?: TableLanguage): SkyOver | null {
+  return place?.scene === "underwater" && place.outdoors !== true ? "underwater" : placeKindOf(place, language);
+}
+
+// The words after the date in that line. Under the open sky (or where nothing
+// settles it) the hour's light and the weather, which the engine applies to
+// checks there. Under ground there is neither: "It is daylight. Weather:
+// mild, a low grey overcast" was told in a flooded tunnel under a lake, and
+// the narration let daylight in through the brick (arc run 2026-12-26, #19).
+// Under a roof both are outside.
+export function skyWords(over: SkyOver | null | undefined, sun: SunLight, weather: string): string {
+  const outside = sun === "dark" ? "dark" : sun === "dim" ? "twilight" : "daylight";
+  if (over === "underground") {
+    return "Underground: no sky and no weather reach here, and it is dark where nothing is lit.";
+  }
+  if (over === "underwater") {
+    return `Underwater: no weather reaches here; above the water it is ${outside}.`;
+  }
+  if (over === "indoors") {
+    return `Indoors; outside it is ${outside}.${weather ? ` ${weather}` : ""}`;
+  }
+  return `${
+    sun === "dark" ? "It is dark; light sources, darkvision and stealth apply." : sun === "dim" ? "It is twilight: dim light under the open sky." : "It is daylight."
+  }${weather ? ` ${weather} The server enforces it: Perception, sight, ranged attacks and travel already account for the sky; narrate it, never restate the numbers.` : ""}`;
 }
 
 // The light a character sees by: their own lit torch or lantern brightens
@@ -163,6 +264,22 @@ export function lightHangsOnSense(light: Light | null | undefined, skill: string
     return skill === "perception" || skill === "investigation";
   }
   return light === "dim" && skill === "perception" && !spared;
+}
+
+// The sense a check is made by when the call names none and the light decides
+// it (lightHangsOnSense). It was sent back to be named, six times in one
+// campaign, for a question the light answers by itself (arc run 2026-12-28,
+// #76): in dim light the roller looks, with the disadvantage that costs; in
+// darkness they see nothing, and hear and feel their way.
+export function senseInLight(light: Light | null | undefined): "sight" | "hearing" {
+  return light === "dark" ? "hearing" : "sight";
+}
+
+// What the answer says of the sense taken for the call.
+export function senseTaken(name: string, light: Light | null | undefined): string {
+  return light === "dark"
+    ? `${name} stands in darkness and sees nothing there, so this was rolled by hearing and touch: tell only what can be heard, felt or smelled. If what they look at is lit, send the check with by 'sight' and seenIn.`
+    : `${name} stands in dim light, so this was rolled by sight, at disadvantage. By ear, send by 'hearing'.`;
 }
 
 // The march's own penalty to every passive Perception, by sight or by ear

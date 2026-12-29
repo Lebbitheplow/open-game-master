@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { fightOverRefusal } from "@/lib/dm/cast-foes-scene";
 import { dominatorOf, isDominationSpell } from "@/lib/dm/combat-sides-logic";
 import { patchEnemyConditions } from "@/lib/db/encounters";
 import { instancesOf, packInstances, type ConditionMetaMap } from "@/lib/dm/condition-logic";
@@ -68,7 +69,7 @@ export function handleDeclareIntent(
 ): ToolResult {
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return { error: "No active encounter: declare_intent works only in a fight.", retry: true };
+    return fightOverRefusal(campaign.id) ?? { error: "No active encounter: declare_intent works only in a fight.", retry: true };
   }
   let args: z.infer<typeof declareIntentArgsSchema>;
   try {

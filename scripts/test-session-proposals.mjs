@@ -163,7 +163,7 @@ const { updateStorySettings, getCampaignById, allocateSeq } = await import("../s
 const { setUserAdmin } = await import("../src/lib/db/users.ts");
 const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
 const { endSession, startSession } = await import("../src/lib/dm/session-hold.ts");
-const { createWorldEntity, worldView, patchWorldDoc } = await import("../src/lib/db/world-forge.ts");
+const { createWorldEntity, worldView, patchWorldDoc, revealSecret } = await import("../src/lib/db/world-forge.ts");
 const { readSession, applyProposals } = await import("../src/lib/dm/session-proposals.ts");
 const { claimProposalRun, finishProposalRun, endedSessions } = await import("../src/lib/db/session-proposals.ts");
 const { getParty } = await import("../src/lib/db/party.ts");
@@ -177,6 +177,10 @@ assert.ok(!("error" in ivo), JSON.stringify(ivo));
 const guard = createWorldEntity(campaignId, { typeId: typeOf("faction"), name: "Harbour Guard" });
 assert.ok(!("error" in guard), JSON.stringify(guard));
 patchWorldDoc(campaignId, { ops: { secrets: { upsert: [{ row: { id: "sec1", title: "Ivo is in debt to the Order", subject: "", notes: "", knownBy: [], partyKnows: false }, base: null }], remove: [] } } });
+// And one that a single character was told.
+patchWorldDoc(campaignId, { ops: { secrets: { upsert: [{ row: { id: "sec2", title: "The bell rings for the drowned", subject: "", notes: "", knownBy: [], partyKnows: false }, base: null }], remove: [] } } });
+const told = revealSecret(campaignId, "sec2", { title: "The bell", body: "It rings for the drowned." }, [world.addHero({ class: "fighter", level: 1 }).id]);
+assert.ok(!("error" in told), JSON.stringify(told));
 for (const line of LINES) {
   const seq = allocateSeq(campaignId);
   insertCampaignMessage({ campaignId, seq, authorType: line.who === "Storyteller" ? "dm" : "player", content: line.text });
@@ -202,6 +206,7 @@ await test("an ended session is found with its stretch of the table, and read th
   const prompt = JSON.stringify(asked?.messages ?? []);
   assert.match(prompt, /Sela Marrow/);
   assert.match(prompt, /1\. Ivo is in debt to the Order/, "the secrets are offered by number");
+  assert.doesNotMatch(prompt, /The bell rings for the drowned/, "one told to a character is not offered as the party's");
   claimProposalRun(campaignId, 1);
   finishProposalRun(campaignId, 1, outcome);
 });
@@ -242,6 +247,20 @@ await test("applying the ticked proposals, edited, writes them through the world
   assert.equal(after.find((proposal) => proposal.kind === "new" && proposal.name === "Tidewarden's Key").status, "open", "an unticked proposal stays open");
   const linked = worldView(campaignId).doc.links.find((link) => link.label === "enemy of");
   assert.ok(linked, "the link joined the new entry to Ivo");
+});
+
+await test("a secret told to one character since the session was read is not told to everyone by applying it", async () => {
+  const { getProposalRun, saveProposals } = await import("../src/lib/db/session-proposals.ts");
+  const run = getProposalRun(campaignId, 1);
+  const learned = run.proposals.find((proposal) => proposal.kind === "secret");
+  saveProposals(campaignId, 1, [...run.proposals, { ...learned, id: "late", secretId: "sec2", status: "open" }]);
+  const outcome = applyProposals(campaign(), 1, [{ id: "late" }]);
+  assert.equal(outcome.applied.length, 0);
+  assert.match(outcome.failed[0]?.why ?? "", /told to some characters only/);
+  const secret = worldView(campaignId).doc.secrets.find((entry) => entry.id === "sec2");
+  assert.equal(secret.partyKnows, false);
+  assert.equal(secret.toldTo.length, 1);
+  saveProposals(campaignId, 1, run.proposals);
 });
 
 await test("a model that does not answer gives the names the session says instead", async () => {

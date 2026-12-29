@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { PLACE_CAUSE_CHARACTERS_MAX, PLACE_STATES, PLACE_WHY_MAX } from "@/lib/world/place-state-logic";
 import { changePlace } from "@/lib/world/place-changes";
 import { getFaction } from "@/lib/db/factions";
@@ -29,7 +29,7 @@ const bodySchema = z.object({
 // clock take, so the place's history, the news and the map follow alike.
 export async function PUT(request: Request, { params }: { params: Promise<{ campaignId: string; locationId: string }> }) {
   const { campaignId, locationId } = await params;
-  const context = await requireStoryAuthority(campaignId, request);
+  const context = await requireGmSide(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }

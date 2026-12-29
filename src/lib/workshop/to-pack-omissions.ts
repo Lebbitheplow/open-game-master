@@ -1,5 +1,6 @@
 import type { WorkshopBundle } from "@/lib/workshop/bundle";
 import { VARIANT_RULE_LABELS } from "@/lib/rulesets/logic";
+import { companyOf } from "@/lib/worldforge/company";
 import { typeFor, type BindingKind } from "@/lib/worldforge/model";
 import type { Carried } from "@/lib/workshop/to-pack";
 import type { BundleWorld } from "@/lib/workshop/to-pack-world";
@@ -206,6 +207,13 @@ export function packOmissions(bundle: WorkshopBundle, world: BundleWorld, carrie
     label: "Links to playable records",
     reason: "A World entry's link to its stat block, item, battle map or encounter needs the record beside it, so it stays in the workshop bundle.",
     assets: all.flatMap((row) => row.entry.bindings.map((binding) => `${row.name}: ${BINDING_WORDS[binding.kind]}`)),
+  });
+  add({
+    key: "company",
+    group: "scenario",
+    label: "Usual companies",
+    reason: "Whom a faction or a culture brings to a fight names creatures by their stat blocks, which a pack does not carry. It stays in the workshop bundle.",
+    assets: all.filter((row) => companyOf(row.entry).length).map((row) => row.name),
   });
   add({
     key: "tables",

@@ -17,18 +17,19 @@
 import type { EnemyAttack, EnemyStats } from "@/lib/bestiary/statblock";
 import { deriveCr } from "@/lib/bestiary/derive-cr";
 import { resolveAttackWeapon, weaponAttackProfile } from "@/lib/dm/attack-logic";
+import { swingBasis } from "@/lib/dm/attack-features";
 import { enemyStatsFromSummon, sheetCreatureType } from "@/lib/dm/summon-rules";
 import { attacksAllowedFor } from "@/lib/dm/turn-budget";
-import { acBreakdownFor, computeSheetDerived, sheetSize as lineageSize } from "@/lib/srd";
+import { acBreakdownFor, computeSheetDerived, sheetSize as srdSheetSize } from "@/lib/srd";
 import { combatRiders } from "@/lib/srd/feature-effects";
 import { magicItemRiders } from "@/lib/srd/magic-items";
 import { martialArtsApplies } from "@/lib/dm/pc-attack-options";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
 // ODM keeps no size on a sheet: the race says it, or the size its lineage
-// let the player pick (srd sheetSize).
-export function sheetSize(sheet: Pick<CharacterSheet, "race" | "features">): string {
-  return lineageSize(sheet);
+// let the player pick, or the form or creature it stands as (srd sheetSize).
+export function sheetSize(sheet: Pick<CharacterSheet, "race" | "features"> & Partial<Pick<CharacterSheet, "wildShape" | "summon">>): string {
+  return srdSheetSize(sheet);
 }
 
 // The best weapon the sheet carries as the block's attack, or an unarmed
@@ -40,7 +41,8 @@ function weaponAttack(sheet: CharacterSheet, derived: ReturnType<typeof computeS
     });
     // Swung as pc_attack swings it: a worn item's bonus (a pair of wraps,
     // Bracers of Archery) and Martial Arts only out of armor.
-    const profile = weaponAttackProfile(derived, sheet.proficiencies.weapons, resolved, {
+    const basis = swingBasis(sheet, resolved, derived);
+    const profile = weaponAttackProfile(basis.derived, basis.weapons, basis.resolved, {
       riders: combatRiders(sheet),
       martialArts: martialArtsApplies(sheet),
       worn: magicItemRiders(sheet.equipment, sheet).weaponRiders,

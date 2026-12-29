@@ -232,7 +232,7 @@ await test("a bundle written before Markets still reads, and a hand-edited one s
 
 // ---- the campaign import (step 3) ----
 
-const created = await call(campaignsRoute, "POST", { title: "The Saltmarch table", gameSettings: { dmMode: "ai" } });
+const created = await call(campaignsRoute, "POST", { title: "The Saltmarch table", gameSettings: { dmMode: "ai", playUnspoiled: false } });
 assert.equal(created.status, 201, JSON.stringify(created.json));
 const campaignId = created.json.campaign.id;
 db.prepare(`INSERT INTO campaign_members (campaign_id, user_id, role, ready, joined_at) VALUES (?, ?, 'player', 0, ?)`).run(campaignId, player.id, nowIso());

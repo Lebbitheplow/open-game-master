@@ -124,8 +124,8 @@ export const WORLD_ADJUDICATIONS: CatalogEntry[] = [
     category: "world",
     summary: "Hours, miles or whole days on the road at a pace, with the distance covered and the forced-march saves that come with it.",
     fields: [
-      { name: "days", label: "Days", kind: "number", min: 1, max: 30, help: "A journey of whole days: 8 hours on the road each, and a night's rest between them. Or give hours or miles.", host: { feature: "actionParts" } },
-      { name: "hours", label: "Or hours", kind: "number", min: 1, max: 48, help: "One stretch of marching." },
+      { name: "days", label: "Days", kind: "number", min: 1, max: 30, help: "A journey of whole days, 8 hours on the road each (or the hours below), and a night's rest between them. Or give hours or miles.", host: { feature: "actionParts" } },
+      { name: "hours", label: "Or hours", kind: "number", min: 1, max: 48, help: "One stretch of marching, or how long they walk each day of the journey." },
       { name: "miles", label: "Or miles", kind: "number", min: 1, max: 200, help: "The server works out the hours the pace and the ground need." },
       { name: "terrain", label: "Ground", kind: "select", options: [{ value: "normal", label: "Normal" }, { value: "difficult", label: "Difficult (half the distance)" }] },
       // Natural Explorer reads the land crossed against a ranger's favored
@@ -309,7 +309,7 @@ export const WORLD_ADJUDICATIONS: CatalogEntry[] = [
     category: "world",
     summary: "Moves the in-world clock forward. Travel and rests move it themselves.",
     fields: [
-      { name: "amount", label: "How much", kind: "number", required: true, min: 1, max: 10000 },
+      { name: "amount", label: "How much", kind: "number", min: 1, max: 10000 },
       {
         name: "unit",
         label: "Of",
@@ -321,6 +321,7 @@ export const WORLD_ADJUDICATIONS: CatalogEntry[] = [
           { value: "weeks", label: "weeks" },
         ],
       },
+      { name: "until", label: "Or until", kind: "text", placeholder: "23:00", help: "A time of day to wait until, in place of an amount." },
       { name: "water", label: "Water to be found", kind: "select", options: [{ value: "plenty", label: "Plenty" }, { value: "half", label: "Half (DC 15 CON a day)" }, { value: "none", label: "None" }], help: "Holds until set to plenty.", variant: "supplies" },
       MEAL_FIELD,
       REASON,
@@ -358,7 +359,7 @@ export const WORLD_ADJUDICATIONS: CatalogEntry[] = [
       { name: "ac", label: "Its armor class", kind: "number", min: 1, max: 30, help: "Overrides the material's." },
       { name: "hp", label: "Its hit points", kind: "number", min: 1, max: 1000, help: "Overrides the size's." },
       { name: "threshold", label: "Damage threshold", kind: "number", min: 1, max: 100, help: "A castle wall's or a ship's: a blow below it does nothing." },
-      { name: "blows", label: "Blows", kind: "number", min: 1, max: 20, help: "Struck again and again until it breaks or the blows run out; a named object only, outside a fight.", host: { feature: "actionParts" } },
+      { name: "blows", label: "Blows", kind: "number", min: 1, max: 20, help: "Outside a fight a character keeps at a named object until it breaks, and the time passes. 1 for a single blow, or the most to strike.", host: { feature: "actionParts" } },
       REASON,
     ],
   },

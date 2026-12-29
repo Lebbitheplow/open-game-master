@@ -58,6 +58,7 @@ import { TERRAIN, TILE_FEET } from "@/lib/battlemap/types";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
 import { footprintDistance } from "@/lib/battlemap/footprint";
 
+import { PetMoverPicker, usePetMoves } from "@/app/campaigns/[campaignId]/PetMoves";
 import { useAreaAim } from "@/app/campaigns/[campaignId]/BoardAreaAim";
 import { BoardMoveNotes, useMoveNotes } from "@/app/campaigns/[campaignId]/BoardMoveNotes";
 import type { FxEvent } from "@/lib/battlemap/fx-plan";
@@ -73,6 +74,8 @@ import { boardHudGates } from "@/lib/battlemap/hand-hud";
 import { effectiveMaxHp } from "@/lib/dm/condition-logic";
 import type { PublicEncounter } from "@/lib/db/encounter-view";
 import { TurnHoldNote, turnHeldLine, useTurnHeld } from "@/app/campaigns/[campaignId]/TurnHoldNote";
+import { TurnAnsweringNote, turnAnsweringLine, useTurnAnswering } from "@/app/campaigns/[campaignId]/TurnAnswering";
+import { TURN_END_RULE } from "@/lib/dm/turn-end-reason-logic";
 import type { CameraEvent, SceneState } from "@/lib/scene/state";
 import { SkyLayer } from "@/components/SkyLayer";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -134,13 +137,16 @@ const PING_MS = 2600;
 const NO_FX: FxEvent[] = [];
 const NOOP = () => {};
 // The turn's own buttons in the board's corner: End turn, and Undo move beside
-// it. A finger's height on a narrow board, the old size where there is room.
+// it. After a walk on a phone they ran from one edge of the map to the other,
+// over the squares a finger needs: there Undo is its arrow alone, a finger's
+// square, and the old size returns where the board is wide (@md).
 const TURN_BUTTON =
-  "motion-press min-h-10 rounded-lg border border-[rgba(107,99,148,0.5)] bg-[rgba(13,11,28,0.9)] px-3 py-1.5 text-[#e9e6f4] shadow-elev-1 hover:border-[rgba(212,171,58,0.6)] hover:text-[#f9ecc8] disabled:opacity-50 @md:min-h-0";
+  "motion-press size-10 shrink-0 justify-center rounded-lg border border-[rgba(107,99,148,0.5)] bg-[rgba(13,11,28,0.9)] p-0 text-[#e9e6f4] shadow-elev-1 hover:border-[rgba(212,171,58,0.6)] hover:text-[#f9ecc8] disabled:opacity-50 @md:size-auto @md:min-h-0 @md:px-3 @md:py-1.5";
 // End turn is the one gold button on a board: it is what a turn comes to, and
 // no card or banner beside the board repeats it (SessionView.tsx boardEndsTurn).
+// On a phone it breaks into two lines so the map stays in view.
 const END_TURN_BUTTON =
-  "board-endturn-key motion-press theme-key theme-key-primary min-h-10 rounded-lg border px-4 py-1.5 shadow-elev-2 disabled:opacity-50";
+  "board-endturn-key motion-press theme-key theme-key-primary min-h-10 shrink-0 rounded-lg border px-2 py-0.5 shadow-elev-2 disabled:opacity-50 @md:px-4 @md:py-1.5";
 
 // `refId` and `name` only when the token is a mounted pair's and the one
 // the dial is working on is the mount under its rider.
@@ -378,16 +384,18 @@ export function BattleMapPanel({
   const moveNotes = useMoveNotes();
   // A walk, a long jump, or a walk dragging the creature held, the squares
   // the move still reaches, and the arc of a jump just made (BoardMoveModes.tsx).
-  const { moveMode, setMoveMode, gridView, leap, moveBody, landed } = useBoardMoveModes(view);
+  // Whoever the board walks: the player's character, or the pet they picked.
+  const { pets, pet: movingPet, moveView, pickPet, moveBody: petBody } = usePetMoves(view);
+  const { moveMode, setMoveMode, gridView, leap, moveBody, landed } = useBoardMoveModes(moveView);
   // A tap on a square only aims the walk: the ruler holds the path and its
   // cost, and a second tap on the same square makes it. A stray click while
   // the camera is being moved is then not a step taken. The aim belongs to
   // the board, the square the figure stands on and the move mode, so a
   // change to any of them simply makes it stale.
   const [pendingMove, setPendingMove] = useState<{ key: string; x: number; y: number } | null>(null);
-  const mover = view.tokens.find((token) => token.id === view.myTokenId);
-  const pendingKey = `${view.mapId}:${mover?.x},${mover?.y}:${moveMode}`;
-  const livePending = view.reachable.length > 0 && pendingMove?.key === pendingKey ? pendingMove : null;
+  const mover = view.tokens.find((token) => token.id === moveView.myTokenId);
+  const pendingKey = `${view.mapId}:${mover?.id}:${mover?.x},${mover?.y}:${moveMode}`;
+  const livePending = moveView.reachable.length > 0 && pendingMove?.key === pendingKey ? pendingMove : null;
   // The aim as an addon's board view is told it, so it can mark the square.
   const moveAim = useMemo(() => (livePending ? { x: livePending.x, y: livePending.y } : null), [livePending]);
 
@@ -438,6 +446,8 @@ export function BattleMapPanel({
   const [endingTurn, setEndingTurn] = useState(false);
   // The End Turn is in and the move waits on a watcher's stop (turn-hold.ts).
   const turnHeld = useTurnHeld(encounter);
+  // The acting hero's own move is still with the GM (TurnAnswering.tsx).
+  const turnAnswering = useTurnAnswering(encounter?.acting?.id);
   const turnKey = view.turn ? `${view.turn.tokenId}:${view.turn.round}` : "";
   const [seenTurn, setSeenTurn] = useState(turnKey);
   const [bannerKey, setBannerKey] = useState<string | null>(null);
@@ -516,7 +526,7 @@ export function BattleMapPanel({
   }, [view, genre, share, shareWhere, t]);
 
   const scene = view.board === "scene";
-  const canMove = view.reachable.length > 0;
+  const canMove = moveView.reachable.length > 0;
 
   const tokensById = useMemo(
     () => new Map(view.tokens.map((token) => [token.id, token])),
@@ -609,13 +619,13 @@ export function BattleMapPanel({
   }
 
   async function moveTo(x: number, y: number) {
-    const start = view.tokens.find((token) => token.id === view.myTokenId);
+    const start = view.tokens.find((token) => token.id === moveView.myTokenId);
     // A walker's step onto what looks like the drop is one off the edge: an
     // unseen platform the party has not found may hold them, or they fall
     // the map's depth (src/lib/dm/drops.ts). The board lights the square in
     // red (battleMapCanyon.tsx BrinkStep); this asks before it is taken. A
     // flyer hovers over the drop, so nothing is asked of one.
-    const flying = view.myTokenId ? view.tokenElevation[view.myTokenId] === "flying" : false;
+    const flying = moveView.myTokenId ? view.tokenElevation[moveView.myTokenId] === "flying" : false;
     if (
       !flying &&
       view.terrain[y * view.width + x] === TERRAIN.chasm &&
@@ -626,7 +636,7 @@ export function BattleMapPanel({
     ) {
       return;
     }
-    const moved = await post("/battle-map/move", { x, y, ...moveBody });
+    const moved = await post("/battle-map/move", { x, y, ...moveBody, ...petBody });
     if (moved) {
       setHover(null);
       landed(start ? { x: start.x, y: start.y } : null, { x, y });
@@ -721,7 +731,7 @@ export function BattleMapPanel({
   const ruler = useMemo(() => {
     // Whoever is being measured: the piece the DM picked up, or the player's
     // own character. Not while a spell's area is being aimed.
-    const fromId = held ?? view.myTokenId;
+    const fromId = held ?? moveView.myTokenId;
     // An aimed walk holds the ruler where it was aimed, whatever the pointer
     // does next; on a phone, with no hover, it is the only ruler there is.
     const to = livePending ?? hover;
@@ -733,8 +743,8 @@ export function BattleMapPanel({
       // A jump die may carry the jump as far as its best face (Mirthful Leaps).
       return jumpRulerFor(view, fromId, to, view.moves.jumpFeet + (view.moves.jumpDie ?? 0), t);
     }
-    return rulerFor(view, fromId, to, held === null, held === null && moveMode === "drag" ? view.moves?.drag?.factor ?? 1 : 1, t);
-  }, [hover, livePending, held, view, aimingArea, moveMode, t]);
+    return rulerFor(held === null ? moveView : view, fromId, to, held === null, held === null && moveMode === "drag" ? view.moves?.drag?.factor ?? 1 : 1, t);
+  }, [hover, livePending, held, view, moveView, aimingArea, moveMode, t]);
 
   // Who may be aimed at while a target is being chosen, nearest first, with
   // the distance the table would count (a diagonal is one square).
@@ -897,7 +907,7 @@ export function BattleMapPanel({
     if (!token) {
       return;
     }
-    const mayDrag = canDirect || (token.id === view.myTokenId && canMove);
+    const mayDrag = canDirect || (token.id === moveView.myTokenId && canMove);
     if (!mayDrag) {
       return;
     }
@@ -946,7 +956,7 @@ export function BattleMapPanel({
     }
     // The DM's own character on its turn walks, as a player's does (a test
     // fight a person runs, issue 553); every other figure the DM places.
-    if (canDirect && !(canMove && drag.tokenId === view.myTokenId)) {
+    if (canDirect && !(canMove && drag.tokenId === moveView.myTokenId)) {
       void board({ do: "place", tokenId: drag.tokenId, x, y });
     } else {
       // Carrying the figure there is deliberate: the drop is the move.
@@ -964,13 +974,14 @@ export function BattleMapPanel({
     setTargeting(null);
     setAimHoverId(null);
     setPendingMove(null);
+    pickPet(null);
     setPlateTokenId(null);
     setPlatePinned(false);
     setHudTokenId(null);
     setTeleporting(null);
     setHeld(null);
     setNativeSelection(null);
-  }, []);
+  }, [pickPet]);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") cancelInteraction();
@@ -1191,9 +1202,16 @@ export function BattleMapPanel({
       setHudTokenId((current) => (current === tokenId ? null : tokenId));
       return;
     }
+    if (tokenId === view.myTokenId && movingPet) {
+      pickPet(null);
+    }
     if (tokenId === view.myTokenId && onCompose) {
       setHudTokenId((current) => (current === tokenId ? null : tokenId));
       return;
+    }
+    // Their own familiar or companion: it walks next, until it is tapped again.
+    if (pets.some((pet) => pet.tokenId === tokenId)) {
+      pickPet(movingPet?.tokenId === tokenId ? null : tokenId);
     }
     // Anybody else's figure: a click or tap holds its plate open, and a
     // second one on the same figure lets it go. (On a desktop the hover has
@@ -1343,7 +1361,7 @@ export function BattleMapPanel({
   const option = (value: string, label = value) => ({ value, label, disabled: null });
   const toolsPanel: BoardPanel = { title: t("Battlefield tools"), lines: [t("Choose a tool, then close this panel to use it on the battlefield."), t("Left drag orbits; middle drag pans; wheel zooms. WASD/arrows pan, 0 fits, Esc cancels. While drawing, left drag makes a mark."), ...(liveMeasure?.caught.length ? [t("Caught: {names}", { names: liveMeasure.caught.map(entry => entry.name).join(", ") })] : []), ...(error ? [error] : [])], controls: [
     ...(!canDirect && !scene ? [{ id: "follow-turn" as const, label: t("Keep current turn in view: {state}", { state: followTurn ? t("on", { context: "board.state.on" }) : t("off", { context: "board.state.off" }) }), disabled: null }] : []),
-    choose("view", t("Board view"), addonView ? boardViewKey(addonView) : "", [option("", t("ODM Board")), ...offeredViews.map(entry => option(boardViewKey(entry), entry.title))]),
+    choose("view", t("Board view"), addonView ? boardViewKey(addonView) : "", [option("", t("The built-in board")), ...offeredViews.map(entry => option(boardViewKey(entry), entry.title))]),
     ...(meUserId && multiCharacter !== "off" && sheets.filter(sheet => sheet.userId === meUserId && !sheet.isCompanion).length > 1 ? [choose("play-as", t("Playing as"), playingSheet(sheets, meUserId, activeSheetId)?.id ?? "", sheets.filter(sheet => sheet.userId === meUserId && !sheet.isCompanion).map(sheet => option(sheet.id, sheet.name)))] : []),
     ...(canDirect ? [choose("tool", t("Tool"), tool, [option("handle", t("Move pieces")), option("place", t("Put something down")), option("measure", t("Measure an area")), option("point", t("Point at a tile")), ...(canDraw ? [option("draw", t("Draw on the board"))] : [])])] : [{ id: "point" as const, label: t("Point at a tile: {state}", { state: pointing ? t("on", { context: "board.state.on" }) : t("off", { context: "board.state.off" }) }), disabled: null }, ...(canDraw ? [{ id: "draw" as const, label: t("Drawing: {state}", { state: drawing ? t("on", { context: "board.state.on" }) : t("off", { context: "board.state.off" }) }), disabled: null }] : [])]),
     ...(canDirect && tool === "place" ? [choose("place-kind", t("Place", { context: "board.tools.placeTitle" }), placeKind, (Object.keys(ADHOC_LABEL_KEYS) as AdhocTokenKind[]).map(value => option(value, value === "npc" ? t("Person") : t("Object")))), { id: "place-name" as const, label: t("Name"), disabled: null, input: { value: placeName } }, { id: "place-hidden" as const, label: t("Hidden from players: {state}", { state: placeHidden ? t("yes") : t("no", { context: "board.state.no" }) }), disabled: null }] : []),
@@ -1383,10 +1401,10 @@ export function BattleMapPanel({
     stats: [myTurn ? t("{feet} ft left", { feet: view.budgetLeft * TILE_FEET }) : "", mySheet ? t("HP {hp}/{max} · AC {ac}", { hp: mySheet.currentHp, max: effectiveMaxHp(mySheet), ac: mySheet.ac }) : "",
       myTurn && turnBudget ? t("Action {action} · Bonus {bonus} · Reaction {reaction}", { action: turnBudget.action ? t("ready", { context: "board.hud.budget.actionReady" }) : t("spent", { context: "board.hud.budget.actionSpent" }), bonus: turnBudget.bonus ? t("ready", { context: "board.hud.budget.bonusReady" }) : t("spent", { context: "board.hud.budget.bonusSpent" }), reaction: turnBudget.reaction ? t("ready", { context: "board.hud.budget.reactionReady" }) : t("spent", { context: "board.hud.budget.reactionSpent" }) }) : "",
       encounter?.orderReady ? t("Order: {names}", { names: encounter.order.map(entry => entry.name).join(" → ") }) : ""].filter(Boolean),
-    hint: [hudHint ?? (handAim?.active ? t("Choose the card's target on the board or in your hand, then play the card.") : cameraLocked ? t("The DM is steering the view") : boardHintText(t, { canDirect, tool, teleporting: Boolean(teleporting), held: Boolean(held), liveOrigin: Boolean(liveOrigin), pointing, drawing, targeting: Boolean(targeting), canMove, moveAimed: Boolean(livePending), scene, budgetLeft: view.budgetLeft, hasToken: Boolean(view.myTokenId) })), moveModeHint(t, moveMode, view.moves), areaAim.hint].filter(Boolean).join("\n"),
+    hint: [hudHint ?? (handAim?.active ? t("Choose the card's target on the board or in your hand, then play the card.") : cameraLocked ? t("The GM is steering the view") : boardHintText(t, { canDirect, tool, teleporting: Boolean(teleporting), held: Boolean(held), liveOrigin: Boolean(liveOrigin), pointing, drawing, targeting: Boolean(targeting), canMove, moveAimed: Boolean(livePending), scene, budgetLeft: moveView.budgetLeft, hasToken: Boolean(view.myTokenId) })), moveModeHint(t, moveMode, view.moves), areaAim.hint].filter(Boolean).join("\n"),
     notices: [...moveNotes.notes.map(note => note.text), ...(fieldRoll ? [fieldRoll.label] : []), ...(handStatus?.notice ? [handStatus.notice] : []), ...(areaAim.caught.length ? [t("Area catches: {names}", { names: areaAim.caught.join(", ") })] : []), ...(liveMeasure?.caught.length ? [t("Measured: {names}", { names: liveMeasure.caught.map(entry => entry.name).join(", ") })] : [])], error, pending: busy || endingTurn || Boolean(handStatus?.sending),
     controls: prompt && tokensById.has(prompt.tokenId) ? [{ id: "prompt-submit", label: t("Apply"), disabled: null }, { id: "prompt-cancel", label: t("Cancel input"), disabled: null }] : [
-      ...(myTurn && !scene && !targeting ? [{ id: "end-turn" as const, label: t("End turn"), disabled: endingTurn ? t("Ending turn…") : turnHeld ? turnHeldLine(turnHeld, true, t) : null }] : []),
+      ...(myTurn && !scene && !targeting ? [{ id: "end-turn" as const, label: t("End turn"), disabled: endingTurn ? t("Ending turn…") : turnHeld ? turnHeldLine(turnHeld, true, t) : turnAnswering ? turnAnsweringLine(t) : null }] : []),
       ...(undoFeet !== null && !targeting ? [{ id: "undo-move" as const, label: t("Undo {feet} ft", { feet: undoFeet }), disabled: null }] : []),
       ...(!cameraLocked ? [{ id: "fit" as const, label: t("Fit board"), disabled: null }] : []),
       ...(canDirect ? [{ id: "camera-pull" as const, label: t("Bring everyone here"), disabled: null }, { id: "camera-lock" as const, label: t("Lock view"), disabled: null }, { id: "camera-free" as const, label: t("Free view"), disabled: null }] : []),
@@ -1799,6 +1817,15 @@ export function BattleMapPanel({
           // The maximum the engine heals to: exhaustion 4 halves it, an
           // Amulet of Health raises it (condition-logic.ts effectiveMaxHp).
           hp={mySheet ? { current: mySheet.currentHp, max: effectiveMaxHp(mySheet) } : null}
+          // The order above the board names the turn already, and the enlarged
+          // tabletop's title does not (its heading says the round), so it keeps
+          // the heading.
+          headed={!orderAbove || expanded}
+          // Above the board the order is not in the margin the pips and the
+          // plate step under, and only there does the GM's timer at the top
+          // centre push the HUD down.
+          crowded={!orderAbove}
+          timed={orderAbove && Boolean(tableTimer)}
         />
       ) : null}
       {!scene && bannerKey ? (
@@ -1830,7 +1857,7 @@ export function BattleMapPanel({
           a row along the bottom when a column would not fit (board.css). */}
       <div className="board-corner">
       {myTurn && !scene && !targeting ? (
-        <div data-native-board-occluder className="board-endturn absolute bottom-2 right-11 z-10 flex items-center gap-1.5">
+        <div data-native-board-occluder className="board-endturn absolute bottom-2 right-11 z-10 flex items-center gap-2 @md:gap-1.5">
           {/* Beside End turn, as a tactics game offers the step back before
               the unit acts: only while the last walk can be taken back. */}
           {undoFeet !== null ? (
@@ -1843,19 +1870,23 @@ export function BattleMapPanel({
               className={cn(TURN_BUTTON, "motion-pop inline-flex items-center gap-1.5")}
             >
               <Undo2 className="size-3.5" aria-hidden="true" />
-              <span className="board-undo-word block font-display text-[10px] font-semibold uppercase tracking-[0.16em]">{t("Undo move")}</span>
+              <span className="board-undo-word hidden font-display text-[10px] font-semibold uppercase tracking-[0.16em] @md:block">{t("Undo move")}</span>
             </button>
           ) : null}
           <button
             type="button"
             onClick={() => void endTurn()}
-            disabled={endingTurn || Boolean(turnHeld)}
-            aria-busy={turnHeld ? true : undefined}
+            disabled={endingTurn || Boolean(turnHeld) || turnAnswering}
+            aria-busy={turnHeld || turnAnswering ? true : undefined}
+            title={t(TURN_END_RULE)}
             className={END_TURN_BUTTON}
           >
-            <span className="block font-display text-xs font-semibold uppercase tracking-[0.12em]">{turnHeld ? t("Ending turn…") : t("End turn")}</span>
+            {/* Its longest word and no less than 6.2em: "Terminar turno" breaks
+                between its words, and the Chinese is not broken letter by letter. */}
+            <span className="block w-min min-w-[6.2em] text-center font-display text-(length:--text-caps) font-semibold uppercase leading-[1.2] tracking-[0.04em] @md:w-auto @md:min-w-0 @md:text-xs @md:leading-4 @md:tracking-[0.12em]">{turnHeld ? t("Ending turn…") : t("End turn")}</span>
           </button>
-          {turnHeld ? <TurnHoldNote held={turnHeld} mine className="max-w-56 rounded bg-black/60 px-2 py-1" /> : null}
+          {turnHeld ? <TurnHoldNote held={turnHeld} mine className="board-endturn-note min-w-0 max-w-56 rounded px-2 py-1" /> : null}
+          {turnAnswering && !turnHeld ? <TurnAnsweringNote className="board-endturn-note min-w-0 max-w-56 rounded px-2 py-1" /> : null}
         </div>
       ) : null}
       {/* Camera controls: corner buttons for everyone, the DM's pull and
@@ -1910,9 +1941,10 @@ export function BattleMapPanel({
           onOption={setViewOption}
           pointer
         />
+        {!canDirect && !areaAim.active && myToken ? <PetMoverPicker me={myToken.name} pets={pets} picked={movingPet?.tokenId ?? null} onPick={pickPet} /> : null}
         <BoardMoveHints
           moveMode={moveMode}
-          moves={!canDirect && canMove && !areaAim.active ? view.moves : undefined}
+          moves={!canDirect && canMove && !areaAim.active ? moveView.moves : undefined}
           onMode={setMoveMode}
           areaHint={areaAim.hint}
           caught={areaAim.caught}
@@ -1930,7 +1962,7 @@ export function BattleMapPanel({
             canMove,
             moveAimed: Boolean(livePending),
             scene,
-            budgetLeft: view.budgetLeft,
+            budgetLeft: moveView.budgetLeft,
             hasToken: Boolean(view.myTokenId),
           })}
         </p>

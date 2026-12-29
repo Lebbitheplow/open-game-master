@@ -80,14 +80,18 @@ export const pictureSchema = z.object({
   pw: z.number().int().min(0).max(100_000),
   ph: z.number().int().min(0).max(100_000),
   hash: z.string().regex(/^[0-9a-f]{0,32}$/),
-  // A page drawn as lines rather than pasted in as a picture (a vector
-  // map): the page itself was rendered to make it.
+  // Rendered from the page where it stands: a page drawn as lines rather
+  // than pasted in as a picture (a vector map), a map stored in tiles, or a
+  // scan stored in layers.
   drawn: z.boolean().default(false),
   // A scanned page: one picture of the whole page, the words a hidden text
   // layer over it. `of` names that page picture when this one is a part of
-  // it cut out where no words are (the art and maps a scan holds).
+  // it where no words are (the art and maps a scan holds).
   scan: z.boolean().default(false),
   of: z.string().regex(/^[a-z0-9_-]{1,40}$/i).optional(),
+  // Squares ruled over the picture in lines of the page's own, in page
+  // points from the picture's corner (map-grid-logic.ts ruledGrid).
+  grid: z.object({ cell: size.min(1), x: size, y: size }).optional(),
 });
 export type Picture = z.infer<typeof pictureSchema>;
 
@@ -98,6 +102,10 @@ export const pageSchema = z.object({
   runs: z.array(runSchema).max(MAX_RUNS_PER_PAGE),
   boxes: z.array(boxSchema).max(MAX_BOXES_PER_PAGE).default([]),
   pictures: z.array(pictureSchema).max(MAX_IMAGES_PER_PAGE).default([]),
+  // Set when a font on the page does not say which letters its shapes stand
+  // for (coded-font-logic.ts): "shapes" when they were told by their look,
+  // "lost" when some could not be and their text was left out.
+  lettering: z.enum(["shapes", "lost"]).optional(),
 });
 export type ReadPage = z.infer<typeof pageSchema>;
 

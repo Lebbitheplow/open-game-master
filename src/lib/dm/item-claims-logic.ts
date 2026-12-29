@@ -27,9 +27,9 @@
 import { stemmerWords, stems, stopWordsFor } from "../language/language.ts";
 import { containsPhrase, textKey, words } from "../language/text-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
-import { coinMove } from "../srd/currency.ts";
+import { coinMove, formatPrice } from "../srd/currency.ts";
 import { baseName, lineNamed } from "../srd/item-row.ts";
-import { hasItemTag, type TaggedItem } from "../srd/item-tags.ts";
+import { hasItemTag, itemRow, type TaggedItem } from "../srd/item-tags.ts";
 import { FACT_MAX_CHARS } from "./fact-logic.ts";
 import type { ItemClaim } from "./item-read-logic.ts";
 import { declaringWords } from "./player-word-logic.ts";
@@ -44,7 +44,9 @@ export type ItemCall = { name: string; args: Record<string, unknown>; result: Re
 // things for the whole party (a hoard rolled and split, a night's rations).
 // `item` is absent for a move that names nothing: out, the food and drink a
 // rest or the road eats; in, whatever downtime finished.
-type ItemMove = { who: string; way: "in" | "out"; money: boolean; item?: string };
+// `copper`: how much coin a call moved, where the call itself says (a
+// purchase prices its own goods, a hoard is rolled).
+type ItemMove = { who: string; way: "in" | "out"; money: boolean; item?: string; copper?: number };
 
 const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
 
@@ -116,7 +118,7 @@ export function itemMoves(calls: readonly ItemCall[]): ItemMove[] {
       case "modify_gold": {
         const move = coinMove(call.args.delta, call.args.coins);
         if ("copper" in move && move.copper !== 0) {
-          moves.push({ who, way: move.copper > 0 ? "in" : "out", money: true });
+          moves.push({ who, way: move.copper > 0 ? "in" : "out", money: true, copper: Math.abs(move.copper) });
         }
         break;
       }
@@ -173,7 +175,7 @@ function sameLine(line: string, sent: string): boolean {
 // gave them something, the one of the same name first and any other after it
 // (the narrator's "soot-stained ledger" is granted as a "Charred Ledger"),
 // each call answering one gain.
-export function unrecordedItems(claims: readonly ItemClaim[], calls: readonly ItemCall[], eaten: Eaten = eatenByName): ItemClaim[] {
+export function unrecordedItems(claims: readonly ItemClaim[], calls: readonly ItemCall[], eaten: Eaten = eatenByName, told: { text: string; language: TableLanguage } | null = null): ItemClaim[] {
   const moves = itemMoves(calls);
   const mine = (move: ItemMove, claim: ItemClaim) => move.who === "*" || move.who === claim.character;
   const spent = new Set<ItemMove>();
@@ -204,8 +206,14 @@ export function unrecordedItems(claims: readonly ItemClaim[], calls: readonly It
   for (const claim of unique) {
     const way = claim.change === "gains" ? "in" : "out";
     if (claim.copper !== undefined) {
-      if (!moves.some((move) => move.money && move.way === way && mine(move, claim))) {
+      const coin = moves.filter((move) => move.money && move.way === way && mine(move, claim));
+      if (!coin.length) {
         open.push(claim);
+      } else {
+        const short = told ? shortGain(claim, coin, unique, told) : null;
+        if (short !== null) {
+          open.push({ ...claim, moved: short });
+        }
       }
     } else if (claim.change === "gains") {
       if (!recorded.has(claim)) {
@@ -216,6 +224,73 @@ export function unrecordedItems(claims: readonly ItemClaim[], calls: readonly It
     }
   }
   return open;
+}
+
+// Coin told as gained above what the turn's calls moved (arc run 2026-12-26,
+// F113: "a purse of coins, thirty-eight gold pieces", and modify_gold gave
+// 28). The read had it right ("38 gp"); the claim was called recorded because
+// coin had moved the same way, whatever the amount. The copper the calls did
+// move, when the claim is such a shortfall; null otherwise.
+//
+// Held to what is certain, so a correct turn is never sent back:
+//   - one coin gain read for the character, in one coin ("38 gp"), and every
+//     call that paid them says how much (a hoard rolled or a sale does not);
+//   - the amount told is written in the narration, in digits or in words,
+//     and the amount moved is not. "Fifty gold a head, half now: twenty-five
+//     each" tells the 25 that moved, and is no shortfall whatever a reader
+//     makes of the fifty.
+function shortGain(claim: ItemClaim, coin: readonly ItemMove[], claims: readonly ItemClaim[], told: { text: string; language: TableLanguage }): number | null {
+  if (claim.change !== "gains" || claim.copper === undefined) {
+    return null;
+  }
+  const gains = claims.filter((other) => other.character === claim.character && other.change === "gains" && other.copper !== undefined);
+  const amount = /^\s*(\d+)\s*(pp|gp|ep|sp|cp)\s*$/i.exec(claim.item);
+  if (gains.length !== 1 || !amount || coin.some((move) => move.copper === undefined || move.who === "*")) {
+    return null;
+  }
+  const moved = coin.reduce((sum, move) => sum + (move.copper ?? 0), 0);
+  if (moved >= claim.copper) {
+    return null;
+  }
+  const count = Number(amount[1]);
+  const each = claim.copper / count;
+  const movedCount = moved / each;
+  const written = (value: number) => Number.isInteger(value) && writesNumber(told.text, value, told.language);
+  return written(count) && !written(movedCount) ? moved : null;
+}
+
+const ENGLISH_ONES = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const ENGLISH_TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+
+// A number under a thousand as English writes it out, or null.
+function englishNumber(value: number): string | null {
+  if (!Number.isInteger(value) || value < 1 || value > 999) {
+    return null;
+  }
+  const under = (rest: number) => (rest < 20 ? ENGLISH_ONES[rest] : `${ENGLISH_TENS[Math.floor(rest / 10)]}${rest % 10 ? ` ${ENGLISH_ONES[rest % 10]}` : ""}`);
+  const hundreds = Math.floor(value / 100);
+  const rest = value % 100;
+  return [hundreds ? `${ENGLISH_ONES[hundreds]} hundred` : "", rest ? under(rest) : ""].filter(Boolean).join(" ");
+}
+
+// Whether a text writes a number: in digits, in English words ("thirty-eight",
+// "thirty eight", "a hundred and five" aside), or in the table language's
+// own words for the small and round numbers the tables below hold.
+export function writesNumber(text: string, value: number, language: TableLanguage): boolean {
+  // "thirty-eight" is two words here, as "thirty eight" is.
+  const said = words(text.replace(/[-\u2010\u2011\u2013]/g, " ")).map(textKey);
+  if (said.includes(String(value))) {
+    return true;
+  }
+  const flat = ` ${said.join(" ")} `;
+  // "one hundred five", "a hundred and five" and the forms between.
+  const spelled = englishNumber(value);
+  const forms = spelled ? [spelled, spelled.replace(" hundred ", " hundred and ")].flatMap((form) => [form, form.replace(/^one hundred/, "a hundred")]) : [];
+  if (forms.some((form) => flat.includes(` ${form} `))) {
+    return true;
+  }
+  const own = NUMBER_WORDS[language]?.[value] ?? Object.entries(ROUND_WORDS[language] ?? {}).find(([, round]) => round === value)?.[0];
+  return Boolean(own && said.includes(textKey(own)));
 }
 
 // A hand-off sent in the same reply as the roll that decides it (issue 1165).
@@ -272,18 +347,53 @@ function movesHands(call: Pick<ItemCall, "name" | "args">): boolean {
   }
 }
 
-// The answer each held hand-off of one reply gets, by its place in the reply.
-export function handOffsBesideRolls(calls: ReadonlyArray<Pick<ItemCall, "name" | "args">>): Map<number, ToolError> {
-  const held = new Map<number, ToolError>();
-  const roll = calls.find(decidesHandOff);
-  if (!roll) {
-    return held;
+// Who a value of a call names: a hero's id, or null for a value that names no
+// hero of the table. The turn hands in its own reading (turn.ts); by itself
+// a value is taken as written.
+export type WhoIs = (value: string) => string | null;
+const asWritten: WhoIs = (value) => textKey(value) || null;
+
+// The heroes a call is about, by the fields the tools name them in.
+function heroesOf(call: Pick<ItemCall, "args">, who: WhoIs): string[] {
+  const { characterId, characterIds, to, from } = call.args;
+  const named = [characterId, to, from, ...(Array.isArray(characterIds) ? characterIds : [characterIds])];
+  return named.flatMap((value) => (typeof value === "string" ? (who(value) ?? []) : []));
+}
+
+// Whether a roll can decide another call of the same reply. A roll decides
+// what its own hero gets or does. Sarnivax listening at a door held back the
+// medallion Isk took off a hook, twice, and a check among the lamp sellers
+// held back the potion Wren paid for elsewhere (arc run 2026-12-28, #23). So
+// a call about other heroes alone runs whatever this roll says. One that
+// names nobody is about the whole table, as is a roll that names no roller,
+// and there the roll holds. So does a social roll over a call that names the
+// same person: a quartermaster won over by one hero hands the key to another.
+export function rollDecides(roll: Pick<ItemCall, "name" | "args">, call: Pick<ItemCall, "name" | "args">, who: WhoIs = asWritten): boolean {
+  const rollers = heroesOf(roll, who);
+  const theirs = heroesOf(call, who);
+  if (!rollers.length || !theirs.length || theirs.some((hero) => rollers.includes(hero))) {
+    return true;
   }
+  const person = roll.args.npc ?? roll.args.subject;
+  return typeof person === "string" && Object.values(call.args).some((value) => typeof value === "string" && containsPhrase(value, person));
+}
+
+// A call that waits for rolls of its own reply: which ones, by their place in
+// the reply, and what it is told when one of them does not come off.
+export type WaitingCall = { rolls: number[]; answer: ToolError };
+
+// The hand-offs of one reply that wait for a roll in it, by their place.
+export function handOffsBesideRolls(calls: ReadonlyArray<Pick<ItemCall, "name" | "args">>, who?: WhoIs): Map<number, WaitingCall> {
+  const held = new Map<number, WaitingCall>();
   calls.forEach((call, at) => {
-    if (movesHands(call)) {
+    const rolls = movesHands(call) ? calls.flatMap((roll, place) => (decidesHandOff(roll) && rollDecides(roll, call, who) ? [place] : [])) : [];
+    if (rolls.length) {
       held.set(at, {
-        error: `Nothing changed: ${call.name} was sent in the same reply as ${roll.name}, whose result decides whether this happens, before that result was known. Narrate from the result; if the thing or the coin still changes hands, send ${call.name} again then.`,
-        retry: true,
+        rolls,
+        answer: {
+          error: `Nothing changed: ${call.name} was sent in the same reply as ${calls[rolls[0]].name}, whose result decides whether this happens, before that result was known. Narrate from the result; if the thing or the coin still changes hands, send ${call.name} again then.`,
+          retry: true,
+        },
       });
     }
   });
@@ -309,7 +419,7 @@ export function coinBesidePurchases(calls: ReadonlyArray<Pick<ItemCall, "name" |
   return held;
 }
 
-export type EngineItemCall = { name: "remove_item" | "use_item" | "handle_item" | "modify_gold"; args: Record<string, unknown> };
+export type EngineItemCall = { name: "remove_item" | "use_item" | "handle_item" | "modify_gold" | "grant_item"; args: Record<string, unknown> };
 
 // Whether a player's words name the carried line: every word of its name
 // (without its trailing note, by stem, so "one of my rations" names "Rations
@@ -350,7 +460,7 @@ export function wordsNameHead(said: string, line: string, language: TableLanguag
 // languages whose tables read their own words of a turn's end too
 // (turn-end-words-logic.ts); English is read at every table, as a player may
 // write it anywhere. Index is the number.
-const NUMBER_WORDS: Partial<Record<TableLanguage, readonly string[]>> = {
+export const NUMBER_WORDS: Partial<Record<TableLanguage, readonly string[]>> = {
   english: ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"],
   german: ["", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"],
   french: ["", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze"],
@@ -491,7 +601,10 @@ export function tradeHalves(claims: readonly ItemClaim[]): Set<ItemClaim> {
 const VERB: Record<ItemClaim["change"], string> = { gains: "gains", gives: "hands over", uses: "uses up", loses: "loses" };
 
 function claimLine(claim: ItemClaim): string {
-  return `${claim.name} ${VERB[claim.change]} ${claim.qty && claim.qty > 1 ? `${claim.qty} ` : ""}${claim.item} ("${claim.quote.slice(0, 160)}")`;
+  // Coin told above what moved names both amounts: which is right is the
+  // narrator's to say, and it cannot without them.
+  const short = claim.moved !== undefined ? `, and the calls of this turn moved ${formatPrice(claim.moved)}` : "";
+  return `${claim.name} ${VERB[claim.change]} ${claim.qty && claim.qty > 1 ? `${claim.qty} ` : claim.again ? "another " : ""}${claim.item}${short} ("${claim.quote.slice(0, 160)}")`;
 }
 
 // The modify_gold that credits coin a character gained in the story: an
@@ -507,13 +620,29 @@ function claimLine(claim: ItemClaim): string {
 // find: the second look asks whether they have the coin, and a purse the
 // narration only counts ("your twelve gold") answers yes.
 export function foundCoin(claim: ItemClaim, input: { told: string; language: TableLanguage; purse: number }): EngineItemCall | null {
-  if (claim.change !== "gains" || !claim.confirmed || !claim.copper || claim.copper <= 0) {
+  // Coin a call already paid in another amount is the narrator's to square:
+  // credited here, the purse would hold both.
+  if (claim.change !== "gains" || !claim.confirmed || !claim.copper || claim.copper <= 0 || claim.moved !== undefined) {
     return null;
   }
   if (claim.copper === input.purse || !wordsCount(claim.item.match(/\d+/g) ?? [], "", input.told, input.language)) {
     return null;
   }
   return { name: "modify_gold", args: { characterId: claim.character, coins: `+${claim.item.trim()}`, reason: "Gained in the story" } };
+}
+
+// The grant_item that puts a thing the story gave a character on their sheet:
+// one the second look confirmed they have, that nobody of the party already
+// carries (that one changes hands, and its giver's side is still open). A
+// plain story thing only: what a list knows (a magic sword, a potion) is the
+// narrator's to give, since its numbers come with it. grant_item itself turns
+// down coin named as a thing, and offers instead of giving at a table where
+// the player says yes to every change.
+export function foundThing(claim: ItemClaim, carried: ReadonlyArray<{ name: string }>): EngineItemCall | null {
+  if (claim.change !== "gains" || !claim.confirmed || claim.copper !== undefined || claim.carried || itemRow({ name: claim.item }) || lineNamed(carried, claim.item) >= 0) {
+    return null;
+  }
+  return { name: "grant_item", args: { characterId: claim.character, items: [{ item: claim.item, ...(claim.qty && claim.qty > 1 ? { qty: claim.qty } : {}) }], reason: "Taken in the story" } };
 }
 
 // What sends the narrator back, once a turn, for the claims the engine does
@@ -523,12 +652,22 @@ export function foundCoin(claim: ItemClaim, input: { told: string; language: Tab
 // fakeEncounterPrompt) the narrator may answer that nothing changed hands: it
 // alone knows whether the ledger was taken or only held out.
 export function unrecordedItemsPrompt(open: readonly ItemClaim[]): string {
+  // A copy written on a hero's own paper was sent back as that paper
+  // changing hands, and granted as "a clean page of paper" (arc run
+  // 2026-12-26, F136): the story's finished rite reached a pack as a shop
+  // good. Said only where a carried thing is handed on.
+  const made = open.some((claim) => claim.carried && claim.change === "gives")
+    ? " A thing made from what they carry (a letter written on their paper, a copy of a text) is a new thing: grant it under the name the story gives it, and use up what it was made of."
+    : "";
+  const short = open.some((claim) => claim.moved !== undefined)
+    ? " Where an amount told is more than the calls moved, the purse holds what the calls moved: tell that amount, or, if the amount told is the right one, move the rest with modify_gold."
+    : "";
   return `[System] Your narration moves things that no tool moved this turn, so the sheets the table reads still show them as they were:
 ${open
   .slice(0, 6)
   .map((claim) => `- ${claimLine(claim)}`)
   .join("\n")}
-Make each one real with its tool now, then narrate the moment again from the results: grant_item for a thing gained (a gift, loot, something picked up and kept); remove_item for a thing given to someone outside the party, taken or destroyed; handle_item with action hand for a thing passed to a party member; use_item for something eaten, drunk or used up; purchase for a sale or a buy, the goods and the coin in one call (never grant_item or remove_item beside modify_gold); modify_gold when only coins move. If nothing changed hands (it was only offered, shown or asked for), call no tool and give the same narration again.`;
+Make each one real with its tool now, then narrate the moment again from the results: grant_item for a thing gained (a gift, loot, something picked up and kept); remove_item for a thing given to someone outside the party, taken or destroyed; handle_item with action hand for a thing passed to a party member; use_item for something eaten, drunk or used up; purchase for a sale or a buy, the goods and the coin in one call (never grant_item or remove_item beside modify_gold); modify_gold when only coins move.${made}${short} If nothing changed hands (it was only offered, shown or asked for), call no tool and give the same narration again.`;
 }
 
 // The notes a turn leaves the GM for what is still open when it ends, as

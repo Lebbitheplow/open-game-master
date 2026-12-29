@@ -12,12 +12,15 @@ import { hasWorldDoc, worldView } from "@/lib/db/world-forge";
 import { listPrepCards } from "@/lib/db/prep-cards";
 import { getCampaignById } from "@/lib/db/campaigns";
 import { bestPassage } from "@/lib/dm/passage";
+import { isTurnNote } from "@/lib/dm/turn-notes";
 import { placementOf } from "@/lib/dm/prep-logic";
 import { parseRef, typeFor } from "@/lib/worldforge/model";
 import { canonAdmits, canonMeaning, eventLine, secretStanding } from "@/lib/worldforge/canon";
 import { fieldLines } from "@/lib/worldforge/time";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
 import { accountOf } from "@/lib/worldforge/account";
+import { secretReach } from "@/lib/worldforge/secret-reach";
+import { sheetNamesById } from "@/lib/db/sheets";
 
 // search_lore: the DM's world-knowledge search. One query runs against
 // every canon source at once: the lead's world lore entries, the
@@ -210,7 +213,7 @@ export async function handleSearchLore(
   const factCategories = category === "any" ? null : (FACT_CATEGORY_MAP[category] ?? null);
   const factRows = db
     .prepare(
-      `SELECT id, category, subject, fact, embedding FROM world_facts
+      `SELECT id, category, subject, fact, known_by, embedding FROM world_facts
        WHERE campaign_id = ? AND status = 'active'`,
     )
     .all(campaignId) as Array<{
@@ -218,9 +221,13 @@ export async function handleSearchLore(
     category: string;
     subject: string;
     fact: string;
+    known_by: string;
     embedding: Buffer | null;
   }>;
   for (const row of factRows) {
+    if (isTurnNote({ subject: row.subject, knownBy: row.known_by })) {
+      continue;
+    }
     if (factCategories && !factCategories.includes(row.category)) {
       continue;
     }
@@ -368,7 +375,9 @@ function worldForgeCandidates(campaignId: string, category: string): LoreCandida
     }
   }
   // Secrets, each saying where it stands with the party: one it has learned
-  // is established for it, the rest are the DM's alone.
+  // is established for it, one told to some characters is theirs alone, the
+  // rest are the DM's alone.
+  const heroes = doc.secrets.some((secret) => secretReach(secret) === "some") ? sheetNamesById(campaignId) : new Map<string, string>();
   for (const secret of doc.secrets) {
     const subject = parseRef(secret.subject);
     if (category !== "any" && !(subject && inCategory(subject.shelf))) {
@@ -380,7 +389,7 @@ function worldForgeCandidates(campaignId: string, category: string): LoreCandida
       id: `world-secret:${secret.id}`,
       source: "worldforge secret",
       ref: `${secret.title}${about ? ` (about ${about})` : ""}`,
-      text: `${secretStanding(secret)}.${secret.notes ? ` ${secret.notes}` : ""}${knowers ? ` Known by ${knowers}.` : ""}`.slice(0, TEXT_CLIP),
+      text: `${secretStanding(secret, (id) => heroes.get(id) ?? "")}.${secret.notes ? ` ${secret.notes}` : ""}${knowers ? ` Known by ${knowers}.` : ""}`.slice(0, TEXT_CLIP),
       haystack: `${secret.title} ${about} ${secret.notes} ${knowers}`,
       embedding: null,
     });

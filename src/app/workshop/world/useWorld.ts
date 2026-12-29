@@ -67,6 +67,9 @@ export function useWorld(campaignId: string) {
   // Slice saves sent or waiting, in order, and the chain they wait on.
   const pending = useRef<Array<{ ops: DocOps }>>([]);
   const queue = useRef<Promise<unknown>>(Promise.resolve());
+  // How many changes the server has answered. A read of the world that was
+  // on its way while one was answered may hold the world from before it.
+  const answered = useRef(0);
   // The server's state with every save still waiting laid over it.
   const withPending = useCallback(
     (state: WorldState): WorldState => pending.current.reduce((current, entry) => ({ ...current, doc: applyRowOps(current.doc, entry.ops).doc }), state),
@@ -75,10 +78,17 @@ export function useWorld(campaignId: string) {
 
   useEffect(() => {
     let cancelled = false;
+    const before = answered.current;
     // A big world comes packed and is unpacked here (src/lib/packed-json.ts).
     readLoad<Answer>(t, fetch(lean, { headers: { [PACKED_JSON_HEADER]: "gzip" } }).then(unpackJson), t("The world")).then((outcome) => {
       if (cancelled) return;
       settle(outcome);
+      // Older than a save answered since it was asked for: shown, it put a
+      // moved pin back and had the next edit of it refused. Read again.
+      if (outcome.payload && answered.current !== before) {
+        setReload((value) => value + 1);
+        return;
+      }
       // A reload while saves are still waiting keeps them laid over it.
       if (outcome.payload) setWorld(withPending(fromAnswer(outcome.payload)));
     });
@@ -120,6 +130,8 @@ export function useWorld(campaignId: string) {
         if (response.status === 409 && Array.isArray(payload.conflicts)) return { ...payload, conflicted: true } as Record<string, unknown>;
         return null;
       }
+      // A request that names no method only reads.
+      if (init.method) answered.current += 1;
       return payload as Record<string, unknown>;
     } catch {
       setError("The server could not be reached.");
@@ -248,8 +260,20 @@ export function useWorld(campaignId: string) {
   // entry for the players, made on the server in one step (world/secrets/
   // [secretId]/reveal). Answers the entry made, or null with `error` said.
   const reveal = useCallback(
-    async (secretId: string, told: { title: string; body: string; show: boolean }) => {
+    async (secretId: string, told: { title: string; body: string; show: boolean; characters?: string[] }) => {
       const payload = await send(`${base}/secrets/${encodeURIComponent(secretId)}/reveal?lean=1`, { method: "POST", body: JSON.stringify(told) });
+      if (!payload || !payload.entry) return null;
+      setWorld(withPending(fromAnswer(payload as unknown as Answer)));
+      return payload.entry as { id: string; title: string };
+    },
+    [base, send, withPending],
+  );
+
+  // A secret some characters were told, told to more of them or ("party") to
+  // the rest: the same entry, opened wider (the same route).
+  const tell = useCallback(
+    async (secretId: string, to: string[] | "party") => {
+      const payload = await send(`${base}/secrets/${encodeURIComponent(secretId)}/reveal?lean=1`, { method: "POST", body: JSON.stringify({ tell: to }) });
       if (!payload || !payload.entry) return null;
       setWorld(withPending(fromAnswer(payload as unknown as Answer)));
       return payload.entry as { id: string; title: string };
@@ -331,7 +355,7 @@ export function useWorld(campaignId: string) {
     [base, send, refresh],
   );
 
-  return { campaignId, world, realms, loaded, loadError, error, saving, refresh, patch, create, update, remove, importFile, ai, reveal, readRegion, region, makeForPlace, settleKept, atlasStep, party, clearError: () => setError("") };
+  return { campaignId, world, realms, loaded, loadError, error, saving, refresh, patch, create, update, remove, importFile, ai, reveal, tell, readRegion, region, makeForPlace, settleKept, atlasStep, party, clearError: () => setError("") };
 }
 
 export type WorldApi = ReturnType<typeof useWorld>;

@@ -88,11 +88,11 @@ export function SheetGearRow({
   const weaponHint = !isWeapon
     ? undefined
     : weaponLocked
-      ? "Drawing or stowing a weapon happens on your own turn; it is not your turn."
+      ? t("Drawing or stowing a weapon happens on your own turn; it is not your turn.")
       : guessStands(sheet.equipment)
-        ? "Nobody has said which weapon is out yet, so the first change is free."
+        ? t("Nobody has said which weapon is out yet, so the first change is free.")
         : inCombat
-          ? "Drawing or stowing a weapon takes your free object interaction, on your own turn."
+          ? t("Drawing or stowing a weapon takes your free object interaction, on your own turn.")
           : undefined;
   // A wand, staff or rod is held too, and sits with the weapons on the
   // paperdoll's In hand place: its button reads as theirs do.
@@ -154,10 +154,10 @@ export function SheetGearRow({
         </span>
       ) : null}
       {status.attuning ? (
-        <span className="motion-pop shrink-0 rounded-full border border-sky-800/60 px-1.5 text-[10px] text-sky-300" title={t("Attuning takes a short rest; the next rest completes it.")}>
+        <span className="motion-pop shrink-0 rounded-full border border-sky-800/60 px-1.5 text-[10px] text-sky-300" title={status.attunesLater ? t("Attuning takes a short rest focused on one item, so this one waits for a rest after the next.") : t("Attuning takes a short rest; the next rest completes it.")}>
           {/* A phone's row has no room for the whole sentence beside a name; the sheet's item chip above says it in full. */}
           <span className="sm:hidden">{t("attuning")}</span>
-          <span className="hidden sm:inline">{t("attunes at the next rest")}</span>
+          <span className="hidden sm:inline">{status.attunesLater ? t("attunes at a later rest") : t("attunes at the next rest")}</span>
         </span>
       ) : null}
       {status.cursed ? (
@@ -169,7 +169,7 @@ export function SheetGearRow({
       {isWornGear(item) ? (
       <button
         type="button"
-        disabled={busy || armorLocked || shieldLocked || weaponLocked || wornLocked || dead}
+        disabled={busy || armorLocked || shieldLocked || weaponLocked || wornLocked || dead || status.stuckOn}
         aria-busy={busy}
         aria-label={
           inHand
@@ -181,6 +181,8 @@ export function SheetGearRow({
         title={
           dead
             ? t("{name} is dead and cannot change what they wear or are attuned to.", { name: sheet.name })
+            : status.stuckOn
+              ? t("{item} is cursed: {name} cannot take it off until remove curse or similar magic is cast on them.", { item: shownName, name: sheet.name })
             : weaponHint
               ? weaponHint
               : tack && !inCombat
@@ -192,8 +194,8 @@ export function SheetGearRow({
                 armorChangeMinutes(sheet.equipment, { [item.name]: { equipped: !worn } }).lines.join(" ") || undefined
               : !isArmor
                 ? wornLocked
-                  ? "Putting something on or taking it off happens on your own turn; it is not your turn."
-                  : "Putting something on or taking it off takes your free object interaction, on your own turn."
+                  ? t("Putting something on or taking it off happens on your own turn; it is not your turn.")
+                  : t("Putting something on or taking it off takes your free object interaction, on your own turn.")
                 : isShield
                   ? shieldLocked
                     ? t("A shield takes your action, on your own turn; it is not your turn.")

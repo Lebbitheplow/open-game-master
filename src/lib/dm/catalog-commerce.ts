@@ -7,9 +7,9 @@ import type { CatalogEntry } from "@/lib/dm/catalog-types";
 export const COMMERCE_ADJUDICATIONS: CatalogEntry[] = [
   {
     name: "generate_settlement",
-    label: "Populate this place",
+    label: "Populate this town",
     category: "world",
-    summary: "Invent the people, shops, rumours and a hook for the party's current place.",
+    summary: "Invent the people, shops, rumours and a hook for the village or town the party is in.",
     fields: [
       { name: "size", label: "Size", kind: "select", options: [
         { value: "thorp", label: "Thorp" },
