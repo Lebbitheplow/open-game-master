@@ -53,8 +53,11 @@ export type SiteBond = "within" | "around" | "beside";
 // under, never of the two themselves: "The Road to Veydra" is not Veydra.
 const ARTICLES = new Set(["the", "a", "an", "der", "die", "das", "le", "la", "les", "el", "los", "las", "il", "lo", "gli", "o", "os", "as", "de", "het", "den", "det"]);
 
+// Written against its word in French and Italian: "L'Échoppe de Marla".
+const ELIDED = /^\s*l['’](?=\p{L})/iu;
+
 export function bareName(name: string): string {
-  const parts = words(name).map(textKey);
+  const parts = words(name.replace(ELIDED, "")).map(textKey);
   return (parts.length > 1 && ARTICLES.has(parts[0]) ? parts.slice(1) : parts).join(" ");
 }
 
