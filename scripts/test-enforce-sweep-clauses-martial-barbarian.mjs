@@ -469,6 +469,43 @@ const rageBonus = (level) => (level >= 16 ? 4 : level >= 9 ? 3 : 2);
     assert.deepEqual(sheet(who).features.filter((feature) => feature.name.startsWith("Storm Aura")).map((feature) => feature.name), ["Storm Aura (Sea)"]);
   });
 
+  // The environment is the sheet's choice. With none chosen the engine
+  // refuses a bare Storm Aura, so its card is shut and says what to choose;
+  // with one chosen, a variant that names another is refused. A spend beside
+  // a choice it does not read (Bottled Respite beside the genie's kind) is
+  // taken either way, and its card stays open.
+  await test("Storm Aura's card is shut until a Storm Environment is chosen, as use_resource refuses it; a variant does not change the chosen one; Bottled Respite stays open with no genie's kind chosen.", async () => {
+    const { deriveHand, FRESH_TURN } = await import("../src/lib/battlemap/hand.ts");
+    const card = (who, id) => deriveHand(sheet(who), { ...FRESH_TURN, table: { round: 1, orderReady: true, acting: { id: who.id, name: sheet(who).name }, surprised: { acting: [], reacting: [] } } }, {}).find((entry) => entry.id === id);
+    const bare = hero("barbarian", "Path of the Storm Herald", 5, AXE);
+    await stage(bare);
+    rage(bare);
+    const shut = card(bare, "feature:authored:storm-aura");
+    assert.match(shut?.disabled ?? "", /takes .*Storm Environment, and none is chosen yet\./, "open with no environment chosen");
+    assert.equal(shut.spent, false);
+    const refused = await spend(bare, "Storm Aura");
+    assert.equal(refused.ok, false, "taken with no environment chosen");
+    assert.match(refused.error ?? "", /Nothing was spent\./);
+    assert.ok(!budget().bonusUsed, "the refusal took the bonus action");
+
+    const desert = await herald(5, "desert");
+    const [enemy] = await stage(desert);
+    rage(desert);
+    assert.equal(card(desert, "feature:authored:storm-aura")?.disabled ?? null, null, "shut with an environment chosen");
+    const sea = await spend(desert, "Storm Aura", { variant: "sea", targetEnemyId: enemy.id });
+    assert.equal(sea.ok, false, "a Desert herald's aura was played as Sea");
+    assert.match(sea.error ?? "", /changes only when they gain a barbarian level.*Nothing was spent\./);
+    assert.ok(!has(desert, "storm aura (sea)"), "the refused aura was laid");
+    const own = await spend(desert, "Storm Aura", { variant: "desert" });
+    assert.equal(own.ok, true, own.error);
+
+    const genie = hero("warlock", "The Genie", 5);
+    await stage(genie);
+    assert.equal(card(genie, "feature:sub_genies_vessel")?.disabled ?? null, null, "Bottled Respite shut with no kind chosen");
+    const respite = await spend(genie, "Bottled Respite");
+    assert.equal(respite.ok, true, respite.error);
+  });
+
   await probe("storm-aura-wakes-with-rage", async () => {
     const desert = await herald(20, "desert");
     const [enemy] = await stage(desert);

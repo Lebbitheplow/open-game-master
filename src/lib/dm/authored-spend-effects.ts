@@ -1174,6 +1174,11 @@ function stormAura(ctx: SpendContext): Resolution {
   if (!kind) {
     return { error: "Storm Aura takes the environment as the variant: desert, sea or tundra, the one chosen when the barbarian took Storm Aura (use_resource 'Storm Environment' sets it on the sheet). Nothing was spent.", retry: true };
   }
+  // The environment is the sheet's: a variant that names another one does not
+  // change it for a rage (it "changes only when you gain a barbarian level").
+  if (chosen && kind !== chosen) {
+    return { error: `${ctx.sheet.name}'s ${ctx.held.feature} is ${ctx.held.choice}, and it changes only when they gain a ${ctx.held.classId} level: the level-up offers the change. Nothing was spent.`, refused: "rules" };
+  }
   const encounter = getActiveEncounter(ctx.campaign.id);
   const amount = formula(ctx, STORM_AURA[kind]);
   const condition = `storm aura (${kind})`;
