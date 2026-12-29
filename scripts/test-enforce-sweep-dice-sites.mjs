@@ -1069,6 +1069,7 @@ const SITES = {
   "lib/workshop/fight-sim-logic.ts#roll": "F the fight simulator's seeded dice, at no table (src/lib/workshop/fight-sim-logic.ts)",
   "app/workshop/print/RollableText.tsx#Roll": "F a printed block's to-hit or damage rolled in prep, at no table, shown only to its author (src/app/workshop/print/RollableText.tsx)",
   "lib/dm/action-common.ts#rollEnemyContest": "F the creature's side of a contest",
+  "lib/dm/kit.ts#lot": "F the lot a copy draws its weapon by as it enters a fight, and the one that names the prize's holder; no character's d20 (test-enforce-kit-and-prize.mjs)",
   "lib/dm/encounter-spawn.ts#fieldedStats": "F a creature's hit dice, rolled for its hit points as it enters a fight (test-enforce-rolled-hit-points.mjs)",
   "lib/dm/advance-tick.ts#tickAdvances": "F d100",
   "lib/dm/regeneration-ring.ts#ringHeals": "F a Ring of Regeneration's d6 for every ten minutes the clock moves (test-audit1115-rests.mjs R06): the item's healing dice, not a throw of the wearer",

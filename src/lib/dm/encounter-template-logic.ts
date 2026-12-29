@@ -7,6 +7,7 @@
 // (src/lib/dm/invoke.ts), so what the DM saves and what they type into the
 // live form can never read differently.
 
+import { copyNamed } from "@/lib/dm/encounter-logic";
 import { textKey } from "../language/text-logic.ts";
 import { describeFightEvent, normalizeFightEvents, type FightEvent } from "./fight-event-logic.ts";
 import { isCompanyJob, type CompanyJob } from "../worldforge/company.ts";
@@ -679,7 +680,7 @@ export function matchSlots<T extends { id: string; slug: string; displayName: st
     const wanted = textKey(slot.monster);
     const free = enemies.filter((candidate) => !used.has(candidate.id));
     const enemy =
-      free.find((candidate) => textKey(candidate.displayName) === label) ??
+      free.find((candidate) => copyNamed(candidate.displayName, label)) ??
       free.find((candidate) => textKey(candidate.slug) === wanted || textKey(candidate.displayName) === wanted);
     if (enemy) {
       used.add(enemy.id);

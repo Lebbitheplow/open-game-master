@@ -15,6 +15,7 @@
 
 import { isPetToken, petRefParts } from "@/lib/battlemap/pet-ref";
 import { idMeant } from "@/lib/dm/id-copy-logic";
+import { copyNamed } from "@/lib/dm/encounter-logic";
 import { getEnemy, listEnemies, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import {
@@ -136,7 +137,7 @@ export function resolveCombatant(campaignId: string, encounter: Encounter | null
   }
   const wanted = textKey(trimmed);
   const enemies = encounter ? listEnemies(encounter.id) : [];
-  const living = enemies.find((entry) => entry.status === "alive" && textKey(entry.displayName) === wanted);
+  const living = enemies.find((entry) => entry.status === "alive" && copyNamed(entry.displayName, wanted));
   if (living && encounter) {
     return enemyCombatant(encounter, living);
   }
@@ -144,7 +145,7 @@ export function resolveCombatant(campaignId: string, encounter: Encounter | null
   if (named) {
     return sheetCombatant(encounter, getSheetById(named.id) ?? named);
   }
-  const fallen = enemies.find((entry) => textKey(entry.displayName) === wanted);
+  const fallen = enemies.find((entry) => copyNamed(entry.displayName, wanted));
   if (fallen && encounter) {
     return enemyCombatant(encounter, fallen);
   }

@@ -28,6 +28,7 @@ import { synthesizeStats } from "@/lib/bestiary/synthesize";
 import { madeUpFoeStats } from "@/lib/bestiary/made-up-foe";
 import { encounterCeiling, evaluateEncounter, fitWords } from "@/lib/srd/encounter-math";
 import { nameArrivals, spliceIntoOrder, unnumbered } from "@/lib/dm/encounter-logic";
+import { fieldKit } from "@/lib/dm/kit";
 import { findSpawnTiles } from "@/lib/battlemap/tactics";
 import { occupiedTiles } from "@/lib/battlemap/view";
 import { enemyFootprint } from "@/lib/battlemap/footprint";
@@ -176,12 +177,30 @@ function toldLook(request: EnemyRequest): { race?: string; gender?: Gender } {
 // ENEMY_HIT_POINTS=average fields everyone at the block's number, as before
 // (the test suites, which queue their dice in the order the engine throws
 // them and count a goblin's 7 hit points down).
-export function fieldedStats(entry: ResolvedEnemyRequest, carried: boolean): EnemyStats {
+function fieldedStats(entry: ResolvedEnemyRequest, carried: boolean): EnemyStats {
   if (carried || entry.npcId || entry.sheetFoe || serverEnv("ENEMY_HIT_POINTS") === "average") {
     return entry.stats;
   }
   const total = rollExpression(hitDiceText(hitDiceOf(entry.stats))).total;
   return { ...entry.stats, maxHp: hitPointsFromRoll(entry.stats, total) };
+}
+
+// Every creature of a fight as it is fielded: its block with its own hit
+// points rolled (above), and its kit drawn where its author armed its kind
+// with more than the block prints (issue 1500; src/lib/dm/kit.ts), which
+// also puts the weapon in its name. `name` is the one it was numbered
+// under. Kit is for a creature new to the story's fights, as rolled hit
+// points are: one come back is as it left, and a Cast NPC or a character
+// fighting from a sheet carries arms of their own.
+export function fieldedCopies(arrivals: ReadonlyArray<{ entry: ResolvedEnemyRequest; name: string; carried: boolean }>): Array<{ stats: EnemyStats; name: string }> {
+  return fieldKit(
+    arrivals.map(({ entry, name, carried }) => ({
+      stats: fieldedStats(entry, carried),
+      name,
+      group: `${entry.slug}:${textKey(entry.name)}`,
+      fresh: !carried && !entry.npcId && !entry.sheetFoe,
+    })),
+  );
 }
 
 // One initiative roll for each group of identical creatures: "The GM makes
@@ -668,8 +687,12 @@ export function handleAddEnemies(
       }
     }
   }
-  const nameOf = (arrival: (typeof arriving)[number]) =>
+  const numberedAs = (arrival: (typeof arriving)[number]) =>
     arrival.carry ? carriedNames[carriedHere.indexOf(arrival)] : freshNames[freshHere.indexOf(arrival)];
+  // Each one's own hit points and kit, before anything names it: the weapon
+  // a copy drew is part of the name its initiative is recorded under.
+  const copies = fieldedCopies(arriving.map((arrival) => ({ entry: arrival.entry, name: numberedAs(arrival), carried: Boolean(arrival.carry) })));
+  const nameOf = (arrival: (typeof arriving)[number]) => copies[arriving.indexOf(arrival)].name;
   // Enemy initiative rolls silently at spawn, like start_encounter: once
   // for each group of identical creatures. One back from an earlier fight
   // is no member of a group here and rolls alone.
@@ -686,7 +709,7 @@ export function handleAddEnemies(
       slug: arrival.entry.slug,
       displayName: nameOf(arrival),
       initiative: initiatives[index],
-      stats: fieldedStats(arrival.entry, Boolean(arrival.carry)),
+      stats: copies[index].stats,
       ...(arrival.entry.npcId ? { npcId: arrival.entry.npcId } : {}),
       race: arrival.entry.race,
       gender: arrival.entry.gender,

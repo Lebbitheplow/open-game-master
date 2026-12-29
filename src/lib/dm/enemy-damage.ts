@@ -33,7 +33,7 @@ import { recoverAmmo } from "@/lib/dm/ammo-tally";
 import { alliesTakeBack } from "@/lib/dm/ally-thrown";
 import { clearSpellConditionsByName } from "@/lib/dm/concentration";
 import { spellEffectsOnEnemyDamage } from "@/lib/dm/spell-effects";
-import { enemyDamageMath, fightOverLine } from "@/lib/dm/encounter-logic";
+import { copyNamed, enemyDamageMath, fightOverLine } from "@/lib/dm/encounter-logic";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { damageAdjust, removeConditions, resistsAllDamage } from "@/lib/dm/condition-logic";
@@ -105,7 +105,7 @@ export function resolveEnemyRef(encounterId: string, ref: string): EncounterEnem
     return direct;
   }
   const enemies = listEnemies(encounterId);
-  const named = enemies.find((enemy) => textKey(enemy.displayName) === textKey(trimmed));
+  const named = enemies.find((enemy) => copyNamed(enemy.displayName, textKey(trimmed)));
   if (named) {
     return named;
   }

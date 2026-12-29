@@ -76,7 +76,7 @@ import { repeatedWave } from "@/lib/dm/repeated-wave";
 import { fightingParty, keepThePeople, MAX_COMBATANTS, rosterBudget } from "@/lib/dm/party-budget";
 import { suggestEnemies } from "@/lib/bestiary";
 import { paintFightingCast } from "@/lib/dm/fight-portraits";
-import { arrivalSounds, carriedIndexes, enemyRequestSchema, enterHidden, fieldedStats, groupInitiatives, ledIndexes, pairLine, resolveEnemyRequests, UNSEEN_SPAWN_NOTE } from "@/lib/dm/encounter-spawn";
+import { arrivalSounds, carriedIndexes, enemyRequestSchema, enterHidden, fieldedCopies, groupInitiatives, ledIndexes, pairLine, resolveEnemyRequests, UNSEEN_SPAWN_NOTE } from "@/lib/dm/encounter-spawn";
 import { linkPairs, onOwnToken, seatFreedMounts, takingOwnTurn, unseatLedMounts } from "@/lib/dm/enemy-riders";
 import { arrivalsFor, unknownReturning } from "@/lib/dm/foe-return";
 import { fieldPartyNpcs, partyNpcRows } from "@/lib/dm/party-npcs-fight";
@@ -489,6 +489,12 @@ function handleStartEncounter(
   for (const { index, name } of numbered.renames) {
     names[carriedAt[index]] = name;
   }
+  // Each one's own hit points and kit (encounter-spawn.ts fieldedCopies),
+  // before anything names it: the weapon a copy drew is part of its name.
+  const copies = fieldedCopies(rows.map((entry, index) => ({ entry, name: names[index], carried: Boolean(arrivals.carries[index]) })));
+  copies.forEach((copy, index) => {
+    names[index] = copy.name;
+  });
   // Enemy initiative rolls silently at spawn, once for each group of
   // identical creatures (encounter-spawn.ts); players roll on request. One
   // back from an earlier fight is no member of a group here and rolls alone.
@@ -506,7 +512,7 @@ function handleStartEncounter(
       slug: entry.slug,
       displayName: names[index],
       initiative: initiatives[index],
-      stats: fieldedStats(entry, Boolean(carry)),
+      stats: copies[index].stats,
       ...(entry.npcId ? { npcId: entry.npcId } : {}),
       race: entry.race,
       gender: entry.gender,
