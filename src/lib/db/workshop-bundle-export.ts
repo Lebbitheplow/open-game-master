@@ -42,7 +42,7 @@ import { isWorkshop, normalizeTargetParty } from "@/lib/workshop/kind";
 import { portableEntryData, portableSheet, portableStatBlock, shelfForBundle, type ShelfReport } from "@/lib/db/workshop-bundle-shelf";
 import { exportMapAddonView } from "@/lib/db/map-addon-view-bundle";
 import { travellingEntryData } from "@/lib/db/species-picture-travel";
-import { portableLabels, portableRoster, stringsIn } from "@/lib/db/workshop-bundle-refs";
+import { portableExtras, portableLabels, portableRoster, stringsIn } from "@/lib/db/workshop-bundle-refs";
 import { realmsForBundle, regionForBundle } from "@/lib/db/workshop-bundle-realms";
 import { themesForBundle } from "@/lib/db/workshop-bundle-themes";
 import { priorityFromColumn } from "@/lib/dm/lore-keys-logic";
@@ -516,7 +516,7 @@ export function exportWorkshopBundle(
           width: number(map.width),
           height: number(map.height),
         },
-        extras: parseJson<Record<string, unknown>>(str(row.extras_json, "{}"), {}),
+        extras: portableExtras(parseJson<Record<string, unknown>>(str(row.extras_json, "{}"), {})),
         // The moment a test of it was saved to start from (issue 685): a
         // scenario travels with the fight it opens, without the author's
         // library characters' ids and names (portableSetup).

@@ -207,5 +207,26 @@ await test("A company travels in a workshop bundle by its creatures' names and l
   assert.ok(landed.company.every((row) => row.ref.startsWith("homebrew:") && ![spear, slinger, warden].some((monster) => row.ref.includes(monster.id))), "a row still points at the other server's creature");
 });
 
+await test("A prepared fight's jobs and its reinforcements travel in a bundle with the creatures they are for.", async () => {
+  const { getDatabase } = await import("../src/lib/db/core.ts");
+  const enemies = [{ monster: ref(spear), count: 3 }, { monster: ref(slinger), count: 2 }];
+  const extras = {
+    jobs: [{ monster: ref(slinger), job: "ranged" }],
+    events: [{ trigger: { kind: "round", round: 2 }, actions: [{ kind: "reinforce", enemies: [{ monster: ref(warden), count: 1 }], at: "any" }] }],
+  };
+  const now = new Date().toISOString();
+  getDatabase().prepare(`INSERT INTO encounter_templates (id, campaign_id, name, enemies_json, battlefield, map_json, notes, extras_json, created_by_user_id, created_at, updated_at) VALUES ('ford-fight', ?, 'At the ford', ?, '', '{}', '', ?, ?, ?, ?)`).run(shop, JSON.stringify(enemies), JSON.stringify(extras), author.id, now, now);
+  const out = exportWorkshopBundle(shop, { name: "Marching world", blurb: "A world with its troops.", inspiredBy: "Original work", shelf: "used" });
+  assert.ok(out.bundle, out.error);
+  const read = readBundle(JSON.stringify(out.bundle));
+  assert.ok(!("error" in read), read.error);
+  const { workshopId } = importWorkshopBundle(stranger.id, read.bundle);
+  const landed = getDatabase().prepare(`SELECT enemies_json, extras_json FROM encounter_templates WHERE campaign_id = ? AND name = 'At the ford'`).get(workshopId);
+  const line = JSON.parse(landed.enemies_json)[1].monster;
+  const plan = JSON.parse(landed.extras_json);
+  assert.equal(jobFor(plan, line), "ranged", `${line} lost its job: ${landed.extras_json}`);
+  assert.ok(!landed.extras_json.includes("homebrew:"), "the reinforcements name the other server's creature");
+});
+
 world.close();
 finish();
