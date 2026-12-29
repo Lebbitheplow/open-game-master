@@ -2,10 +2,10 @@
 // tab's Timeline ends with a band of the story's closed chapters, in the
 // order they were played: each with its number and title, the day it closed
 // on where one was recorded, and its act. A chapter's row opens its summary.
+// "Open in Story" turns to the Story tab with that chapter open there.
 // "Keep as an event" writes a draft event from the chapter's title and
 // summary and opens it for editing; saved, the chapter reads "Kept as an
 // event" and offers no second copy. A workshop's Timeline has no band.
-// "Open in Story" on a chapter turns to the Story tab with that chapter open.
 import { check, eventually, openPanelTab, untilStill } from "../lib.mjs";
 
 export default {
