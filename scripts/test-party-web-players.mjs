@@ -296,6 +296,18 @@ await test("a mark tells every seat the web changed; a change the party cannot s
   assert.equal(heard.some((chunk) => chunk.includes("world_updated")), false, "the world's own ping is still the story's seats' alone");
 });
 
+await test("someone the GM hides from the players' Codex is named in the web no more: a tie to them casts a blank ring", async () => {
+  const { setCodexMark } = await import("../src/lib/db/codex.ts");
+  setCodexMark(id, "person", ivo.id, { hidden: true });
+  const hidden = await asked(seat.player);
+  const text = JSON.stringify(hidden.json);
+  for (const held of ["Ivo Vance", ivo.id, "spouse of"]) assert.equal(text.includes(held), false, `"${held}" is nowhere in the answer`);
+  const seen = await call(playerViewRoute, "GET", undefined, { campaignId: id });
+  assert.deepEqual(seen.json.people.map((row) => row.name), ["Mira Vance"], "and the GM's view as a player says the same");
+  setCodexMark(id, "person", ivo.id, { hidden: false });
+  assert.equal(JSON.stringify((await asked(seat.player)).json).includes("Ivo Vance"), true, "shown again");
+});
+
 await test("a table whose party has learned no tie is answered no link, ring or line", async () => {
   const quiet = await openWorld({ gameSettings: { dmMode: "human" } });
   const route = await quiet.route("campaigns/[campaignId]/world/party-web");
