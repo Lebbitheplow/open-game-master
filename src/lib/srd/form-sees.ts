@@ -1,3 +1,10 @@
+// Whether a form has taken the character's own features, feats and lineage
+// (formSees below): under Polymorph, Animal Shapes or True Polymorph, not
+// under Wild Shape or Shapechange.
+export function formTakesFeatures(sheet: { wildShape?: { kind?: "wildshape" | "polymorph"; keepsTraining?: boolean } | null }): boolean {
+  return sheet.wildShape?.kind === "polymorph" && !sheet.wildShape.keepsTraining;
+}
+
 // The creature a transformed character is, for every number read from the
 // sheet (SRD 5.1): the creature of Polymorph, Animal Shapes or True
 // Polymorph has none of the character's proficiencies, features, feats or
@@ -22,7 +29,7 @@ export function formSees<T extends {
   }
   // Wild Shape and Shapechange keep the character's saving throw
   // proficiencies and gain the form's (an adult dragon's Dexterity save).
-  if (shape.kind !== "polymorph" || shape.keepsTraining) {
+  if (!formTakesFeatures(sheet)) {
     return shape.saves?.length && sheet.proficiencies
       ? { ...sheet, proficiencies: { ...sheet.proficiencies, saves: [...new Set([...sheet.proficiencies.saves, ...shape.saves])] } }
       : sheet;

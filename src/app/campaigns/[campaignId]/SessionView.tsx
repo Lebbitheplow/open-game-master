@@ -1749,6 +1749,7 @@ export function SessionView({
                     edges={state.battleMap?.edges}
                     feet={state.battleMap?.feet}
                     unseen={state.battleMap?.unseen}
+                    reactors={state.battleMap?.reactors}
                     drops={state.battleMap?.drops}
                     mounts={state.battleMap?.mounts}
                     board={state.battleMap?.self}

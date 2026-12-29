@@ -22,7 +22,7 @@ import { rerollsFailedSave, standingForReroll } from "@/lib/dm/save-reroll-logic
 import { listOpenPendingRolls } from "@/lib/db/dm-turns";
 import { attackCardWaitsLine, attackRollWithPlayer } from "@/lib/dm/open-roll-logic";
 import { landingGivesWay } from "@/lib/dm/pet-spared";
-import { reactionRefusal } from "@/lib/dm/reaction-gate";
+import { lostToFormRefusal, reactionRefusal } from "@/lib/dm/reaction-gate";
 import { spendsNoReaction } from "@/lib/dm/reaction-kinds";
 import { reactsForAnother, timingOfUseReaction } from "@/lib/dm/reaction-tools";
 import { listSheets } from "@/lib/db/sheets";
@@ -276,6 +276,10 @@ export function intentRefusal(
   // its card answers: one that answers the blow that dropped them, or is
   // taken as they drop (Necrotic Husk, Stone's Endurance), is open to a hero
   // at 0, where a bare canAct refused every card a fallen hero's Hand offers.
+  const formLost = intent.card === "reaction" ? lostToFormRefusal(sheet, intent.feature ?? "The reaction") : null;
+  if (formLost) {
+    return formLost.error;
+  }
   // Lucky is no reaction (reaction-kinds.ts spendsNoReaction): use_reaction
   // judges it alone, and its card stays open after the reaction is spent.
   const noReaction = intent.card === "reaction" && spendsNoReaction(intent.feature ?? "");

@@ -18,6 +18,8 @@ import { freshLastHit } from "@/lib/dm/last-hit";
 import { reactionTimingOf, type ReactionTiming } from "@/lib/dm/reaction-kinds";
 import { conditionBlocksReactions } from "@/lib/srd/condition-effects";
 import { toolError, type ToolError } from "@/lib/dm/tool-errors";
+import { formTakesFeatures } from "@/lib/srd/form-sees";
+import { isNamed } from "@/lib/srd/feature-names";
 
 export type { ReactionTiming } from "@/lib/dm/reaction-kinds";
 
@@ -52,6 +54,21 @@ export function reactingSheet(
 function beforeWhatItLaid(campaignId: string, sheet: CharacterSheet): CharacterSheet {
   const laid = freshLastHit(campaignId, sheet.id)?.swings.flatMap((swing) => (swing.hit ? (swing.laid?.laid ?? []) : [])) ?? [];
   return laid.length ? { ...sheet, conditions: sheet.conditions.filter((name) => !laid.includes(name)) } : sheet;
+}
+
+// The reactions a creature takes whatever it is: an opportunity attack, and
+// the ones another's word gives it (Commander's Strike, a mantle's move).
+const ANYBODYS = ["opportunity attack", "attack of opportunity", "commander's strike", "maneuvering attack", "mantle of inspiration"];
+
+// A form that took the character's features (Polymorph, SRD 5.1: "The
+// target's game statistics, including mental ability scores, are replaced")
+// took its reactions with them: a rogue who is a sheep has no Uncanny Dodge.
+// The Hand's cards ask the same (hand-react.ts reactionCards).
+export function lostToFormRefusal(sheet: CharacterSheet, label: string): ToolError | null {
+  if (!formTakesFeatures(sheet) || isNamed(label, ...ANYBODYS)) {
+    return null;
+  }
+  return { error: `${sheet.name} is ${sheet.wildShape?.form ? `a ${sheet.wildShape.form}` : "in another form"} for now, and has only what that form has: no ${label.trim()} until it ends. Nothing was spent.`, refused: "rules" };
 }
 
 // The refusal for a reaction the character cannot take, or null. The timing

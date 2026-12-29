@@ -30,6 +30,7 @@ import { aiTurnNamedBySeat, commandedSheet, dominatedRefusal, gmCompanionReactor
 import { openHits } from "@/lib/dm/last-hit";
 import { activePublicEncounter } from "@/lib/db/encounter-view";
 import { allyReactions } from "@/lib/battlemap/hand-react";
+import { sightForReaction } from "@/lib/dm/reaction-sight";
 import { aiTurnRefusal } from "@/lib/workshop/test-seats-logic";
 import type { ActKind } from "@/lib/dm/can-act";
 import { heroFell } from "@/lib/characters/fallen-logic";
@@ -419,11 +420,12 @@ export async function POST(
     // Any hero's open hit once let words through for a hero with nothing to
     // answer: the hit must be on them, or on an ally a reaction they hold
     // covers, as the Hand reads it (hand-react.ts allyReactions).
+    const sight = reactor && encounterNow ? sightForReaction(encounterNow, reactor) : {};
     const hitOpen =
       reactor !== null &&
       encounterNow !== null &&
       (openHits(campaignId, reactor.id).length > 0 ||
-        (activePublicEncounter(campaignId)?.lastHits ?? []).some((hit) => hit.characterId !== reactor.id && allyReactions(reactor, hit).length > 0));
+        (activePublicEncounter(campaignId)?.lastHits ?? []).some((hit) => hit.characterId !== reactor.id && allyReactions(reactor, hit, sight.feet, sight.unseen).length > 0));
     if (!reactor || !encounterNow || !hitOpen) {
       return Response.json(
         { error: `No hit is open for ${reactor?.name ?? "that character"} to answer now. Send it as the hero whose turn it is, or as table talk.` },

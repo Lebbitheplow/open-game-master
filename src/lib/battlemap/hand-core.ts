@@ -247,11 +247,16 @@ export type HandCard = {
   // The hit a reaction card answers (hand-react.ts): the character hit, the
   // hit's id when the host gives one, and who made it. Its aim is fixed by
   // it (reactionAim), not picked.
-  answers?: { characterId: string; hitId?: string; attackerId: string | null; attacker: string };
+  // `andLater`: it covers every hit after that one too (Shield's +5).
+  answers?: { characterId: string; hitId?: string; attackerId: string | null; attacker: string; andLater?: true };
   // A reaction whose creature the player picks, from those this near the holder
   // other than the attacker (Misdirection): no aim is fixed by the hit
   // (reactionPicks).
   pickWithin?: number;
+  // The very creatures a redirect may turn the blow onto, as the server reads
+  // the board (PublicLastHit.turnsOnto): the player picks one of these. Absent
+  // from an older host, and when the board leaves nothing to pick.
+  pickOf?: string[];
   // A reaction aimed at any enemy this near the holder, the attacker too (a
   // caught missile thrown back): the player's pick, not the hit's attacker.
   pickAny?: number;
