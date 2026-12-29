@@ -26,6 +26,8 @@ import {
   promisesChange,
   withinAnAnswer,
 } from "@/lib/dm/ooc-question";
+import { lastResults, takeBackResults } from "@/lib/dm/ooc-results";
+import { readTakeBack, resultsBlock, takenBackPrompt } from "@/lib/dm/ooc-results-logic";
 import { refusedNoteFor } from "@/lib/dm/refused-calls";
 import { extractToolCalls } from "@/lib/dm/rolls";
 import { setDmStatus } from "@/lib/dm/status";
@@ -71,7 +73,17 @@ export async function answerOutOfCharacter(
     // What the engine refused last turn is no secret from the table, and the
     // question is often about it ("why was Guidance refused?").
     const refused = refusedNoteFor(campaignId);
-    const messages: DmTurn["conversation"] = [...conversation, { role: "user", content: refused ? `${OOC_ANSWER_INSTRUCTION}\n${refused}` : OOC_ANSWER_INSTRUCTION }];
+    // The last results, which the answer may take back one of (ooc-results.ts).
+    const results = lastResults(campaignId);
+    const messages: DmTurn["conversation"] = [...conversation, { role: "user", content: [OOC_ANSWER_INSTRUCTION, refused, resultsBlock(results)].filter(Boolean).join("\n") }];
+    const ownTurn = (held: DmTurn | null): DmTurn => {
+      if (held) {
+        return held;
+      }
+      const opened = createDmTurn(campaignId, messages);
+      options.bind(opened.id);
+      return opened;
+    };
     let answer = "";
     let failure = "";
     let reminded = false;
@@ -96,8 +108,23 @@ export async function answerOutOfCharacter(
         failure = ((await error.json().catch(() => null)) as { error?: string } | null)?.error ?? "";
         break;
       }
-      const text = stripToolText(extractStoryText(message?.content)).trim();
+      const { marks, text } = readTakeBack(stripToolText(extractStoryText(message?.content)).trim());
       const calls = last ? [] : extractToolCalls(message?.tool_calls);
+      let taken = "";
+      if (marks.length) {
+        turn = ownTurn(turn);
+        const { done, refused: kept } = takeBackResults(campaign, results, marks);
+        taken = takenBackPrompt(done, kept);
+        if (!calls.length && last) {
+          // No call left to say it in: the answer as written, or the server's.
+          answer = text || (done.length ? `Taken back: ${done.join("; ")}.` : `Not taken back: ${kept.join("; ")}.`);
+          break;
+        }
+      }
+      if (!calls.length && taken) {
+        messages.push({ role: "assistant", content: text || "(taking a result back)" }, { role: "user", content: taken });
+        continue;
+      }
       if (!calls.length) {
         answer = text;
         // Promised and not made: asked once to make it, or to say who can.
@@ -108,10 +135,7 @@ export async function answerOutOfCharacter(
         }
         break;
       }
-      if (!turn) {
-        turn = createDmTurn(campaignId, messages);
-        options.bind(turn.id);
-      }
+      turn = ownTurn(turn);
       messages.push({ role: "assistant", content: text, tool_calls: message?.tool_calls });
       for (const sent of calls) {
         let result: ToolResult;
@@ -125,6 +149,9 @@ export async function answerOutOfCharacter(
           }
         }
         messages.push({ role: "tool", ...(sent.id ? { tool_call_id: sent.id } : {}), content: JSON.stringify(result) });
+      }
+      if (taken) {
+        messages.push({ role: "user", content: taken });
       }
       turn.conversation = messages;
       turn.callIndex = made + 1;

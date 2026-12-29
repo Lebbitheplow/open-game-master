@@ -57,7 +57,9 @@ export function undoConflictWarnings(
   return warnings;
 }
 
-export function revertAuditEntry(campaign: Campaign, entry: SheetAuditEntry, by?: UndoBy): UndoOutcome {
+// `actor`: the GM, when its out-of-character answer took the result back
+// (src/lib/dm/ooc-results.ts).
+export function revertAuditEntry(campaign: Campaign, entry: SheetAuditEntry, by?: UndoBy, actor: "lead" | "dm" = "lead"): UndoOutcome {
   if (entry.revertedAt) {
     return { ok: false, error: "That change was already undone." };
   }
@@ -93,7 +95,7 @@ export function revertAuditEntry(campaign: Campaign, entry: SheetAuditEntry, by?
       campaignId: campaign.id,
       characterId: entry.characterId,
       turnId: entry.turnId,
-      actor: "lead",
+      actor,
       kind: "undo",
       delta: restore as Record<string, unknown>,
       reason: `Undid ${entry.kind}${entry.reason ? ` (${entry.reason})` : ""}`,
