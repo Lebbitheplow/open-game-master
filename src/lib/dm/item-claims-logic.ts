@@ -425,7 +425,7 @@ export function wordsNameHead(said: string, line: string, language: TableLanguag
 // languages whose tables read their own words of a turn's end too
 // (turn-end-words-logic.ts); English is read at every table, as a player may
 // write it anywhere. Index is the number.
-const NUMBER_WORDS: Partial<Record<TableLanguage, readonly string[]>> = {
+export const NUMBER_WORDS: Partial<Record<TableLanguage, readonly string[]>> = {
   english: ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"],
   german: ["", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"],
   french: ["", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze"],

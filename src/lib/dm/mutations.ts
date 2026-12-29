@@ -137,6 +137,7 @@ import { badArguments, invalidArguments, toolError, type ToolError, type ToolRes
 import { worthProblem } from "@/lib/dm/trade-value";
 import { PLAIN_ITEM_NOTE, coinGrantProblem, findCarriedItem, fittingTags, leftOffNote, notCarried, sentItemTags, srdNameFor } from "@/lib/dm/item-logic";
 import { lightCarriedLight } from "@/lib/dm/light-timers";
+import { stillToBuy } from "@/lib/dm/purchase-count";
 import { isTableGearName } from "@/lib/db/homebrew";
 import { freeSlotsLine, spentSlotRefusal } from "@/lib/dm/cast-rules";
 import { textKey } from "@/lib/language/text-logic";
@@ -1623,7 +1624,7 @@ function dmMutation(
           summary: outcome.event,
         });
       }
-      return { result: fitted.leftOff.length ? { ...outcome.result, tags: leftOffNote(itemName, fitted.leftOff) } : outcome.result };
+      return { result: { ...outcome.result, ...(fitted.leftOff.length ? { tags: leftOffNote(itemName, fitted.leftOff) } : {}), ...(action === "buy" ? stillToBuy(campaign, sheet, itemName) : {}) } };
     }
     case "use_resource": {
       const unasked = characterCallUnasked(campaign.id, getDmTurn(turnId), rawArguments, "characterId");

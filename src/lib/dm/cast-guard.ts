@@ -718,7 +718,7 @@ export function castSpell(
   }
   // Out of a fight a missing component is bought, where something is sold
   // (src/lib/dm/market-here.ts).
-  const noMarket = inFight || !materialComponents(castFacts).length ? null : noMarketHere(campaign.id);
+  const noMarket = inFight || !materialComponents(castFacts).length ? null : noMarketHere(campaign.id, sheet.id);
   const material = input.revives && warriorOfTheGods(input.revives)
     ? ({ kind: "none" } as const)
     : materialPlan(sheet, castFacts, { inFight, noMarket, units: input.units, slotLevel: input.level ?? facts?.level ?? null });

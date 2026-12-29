@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { hasPrepAuthority, isErrorResponse, requireMember, requirePrepAuthority, steersStory } from "@/lib/campaign-api";
-import { getCurrentLocation, listLocations } from "@/lib/db/locations";
+import { getHeroPlace } from "@/lib/db/hero-place";
+import { listLocations } from "@/lib/db/locations";
 import { listNpcs } from "@/lib/db/npcs";
 import { insertShop, listShops, normalizeStock, shopRefProblem, shopAtHand, stockLineSchema } from "@/lib/db/shops";
 import { SIZE_MARKUP, stockFromPool } from "@/lib/dm/shop-logic";
@@ -25,13 +26,15 @@ export async function GET(request: Request, { params }: { params: Promise<{ camp
   if (isErrorResponse(context)) {
     return context;
   }
-  const here = getCurrentLocation(campaignId);
+  // Where the viewer's own hero stands: in a split party that is not always
+  // where the scene is (src/lib/db/hero-place.ts).
+  const viewerId = getSheetForUser(campaignId, context.user.id)?.id ?? null;
+  const here = getHeroPlace(campaignId, viewerId);
   const dm = steersStory(context);
   const prep = hasPrepAuthority(context);
   const shops = dm ? listShops(campaignId) : listShops(campaignId).filter((shop) => shopAtHand(campaignId, shop, here));
-  const viewerId = getSheetForUser(campaignId, context.user.id)?.id ?? null;
   return Response.json({
-    // standsHere: whether the shop is where the party is now, which is where
+    // standsHere: whether the shop is where the viewer's hero is now, which is where
     // its counter trades (the trade route asks the same). Only a viewer who
     // steers the story is shown a shop elsewhere, to prep it, and the shops
     // the party can reach come first.
@@ -78,7 +81,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   if (problem) {
     return Response.json({ error: problem }, { status: 400 });
   }
-  const place = body.locationId ? listLocations(campaignId).find((location) => location.id === body.locationId) : getCurrentLocation(campaignId);
+  const here = getHeroPlace(campaignId, getSheetForUser(campaignId, context.user.id)?.id);
+  const place = body.locationId ? listLocations(campaignId).find((location) => location.id === body.locationId) : here;
   const size = (["hamlet", "village", "town", "city"] as const).includes(body.size as "village") ? (body.size as keyof typeof SIZE_MARKUP) : "village";
   // A shelf written by hand, or a bare one, is the shop's prepared shelf; a
   // shop stocked from the pack rerolls from it.
@@ -92,7 +96,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
     keeperNpcId: body.keeperNpcId,
     buys: body.buys,
     restockDays: body.restockDays,
-    stock: written ?? stockFromPool(stockPool(body.kind, context.campaign.gameSettings.levelUp), size),
+    stock: written ?? stockFromPool(stockPool(body.kind, context.campaign.gameSettings.levelUp, body.name), size),
     preparedStock: written,
     markup: body.markup ?? SIZE_MARKUP[size],
     restockedAt: getClock(campaignId).instant,
@@ -100,7 +104,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   publishEphemeral(campaignId, "shops_updated", { at: Date.now() });
   // A shop opened where the party stands is open to them now: the chat
   // says so, as it does for one the AI DM opens.
-  if (place && place.id === getCurrentLocation(campaignId)?.id) {
+  if (place && place.id === here?.id) {
     announceShop(campaignId, shop);
   }
   return Response.json({ shop: shopView(shop) });

@@ -14,6 +14,7 @@ import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { imageProducerReady } from "@/lib/image-generate";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
 import { errandMove, followersOf, isUnnamedPlace, noteWalk, planPartyMove, settlePartyMove } from "@/lib/dm/party-split";
+import { shopsFollowMove } from "@/lib/dm/shop-place";
 import { ridingAboard } from "@/lib/dm/march-state";
 import { enqueueLocationMap } from "@/lib/dm/maps";
 import {
@@ -296,6 +297,10 @@ export function handleLocationCall(
   // walked nobody over a border, and a step below decks leaves the ship where
   // the GM put it.
   const arrived = movedToNewLocation && !cutTo && args.aboard !== true;
+  // Once the place is filed, which says what town it is in.
+  if (arrived && !byPerson && setOutFrom) {
+    shopsFollowMove(campaign, setOutFrom, location);
+  }
   const borderNote = arrived ? settleArrival(campaign.id, { fromId: setOutFrom, toId: location.id }) : "";
 
   // The kind of place is its sound: stored as the place's bed, so the
