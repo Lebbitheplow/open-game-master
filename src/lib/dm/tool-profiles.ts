@@ -414,6 +414,12 @@ export const COMPACT_OMITS: Record<string, string[]> = {
   // goods is refused by the gate naming both (ai-gate.ts itemFacts), and the
   // retry that sends them is read.
   purchase: ["items[].tags", "items[].spell"],
+  // The players' yes to a forced march, and when a rest ends: with them a
+  // shop turn's group no longer fitted the 16K core. The refusal that puts the
+  // march's price to the table names the first, and the server reads the
+  // second off the players' own posts (rest-plan.ts).
+  travel: ["forcedMarch"],
+  take_rest: ["until"],
 };
 
 // Arguments only a table with a pet can use (ProfileSignals.pets): a call to

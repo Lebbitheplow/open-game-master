@@ -66,6 +66,10 @@ process.env.ENEMY_HIT_POINTS ??= "average";
 // creature that broke would run from the attack a suite scripted for it. A
 // suite about morale sets ENEMY_MORALE to "rolled".
 process.env.ENEMY_MORALE ??= "steady";
+// Nor does anything find the party while it rests, waits or walks
+// (src/lib/dm/world-tick.ts rollDisturbance), which breaks the hours off
+// there. The suite about it sets TIMESKIP_ENCOUNTERS to "rolled".
+process.env.TIMESKIP_ENCOUNTERS ??= "none";
 // Nor a storyteller dialled by accident (issue 414): with nothing named, a
 // campaign copies the shipped default backend, the llama-server address
 // 127.0.0.1:8001, so a suite that queued a DM turn without a fake model of

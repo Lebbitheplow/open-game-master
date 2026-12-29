@@ -376,23 +376,27 @@ export function daysBetween(from: Instant, to: Instant): number {
   return Math.floor((clampInstant(to) - clampInstant(from)) / MINUTES_PER_DAY);
 }
 
-// "3 days", "4 hours", "20 minutes". Chooses the largest unit that is not a
-// lie, so a rest of exactly a week reads as a week.
+const counted = (count: number, unit: string) => `${count} ${unit}${count === 1 ? "" : "s"}`;
+
+// "3 days", "4 hours", "20 minutes": the largest unit that is not a lie, so a
+// rest of exactly a week reads as a week. Two hours and more that end on no
+// unit are told in all of theirs ("14 hours 21 minutes"): a night waited out
+// until first light read "861 minutes".
 export function describeDuration(minutes: number): string {
   const value = Math.max(0, Math.round(minutes));
-  if (value >= MINUTES_PER_DAY * 7 && value % (MINUTES_PER_DAY * 7) === 0) {
-    const weeks = value / (MINUTES_PER_DAY * 7);
-    return `${weeks} ${weeks === 1 ? "week" : "weeks"}`;
+  const week = MINUTES_PER_DAY * 7;
+  if (value >= week && value % week === 0) {
+    return counted(value / week, "week");
   }
-  if (value >= MINUTES_PER_DAY && value % MINUTES_PER_DAY === 0) {
-    const days = value / MINUTES_PER_DAY;
-    return `${days} ${days === 1 ? "day" : "days"}`;
+  if (value < 2 * MINUTES_PER_HOUR && value !== MINUTES_PER_HOUR) {
+    return counted(value, "minute");
   }
-  if (value >= MINUTES_PER_HOUR && value % MINUTES_PER_HOUR === 0) {
-    const hours = value / MINUTES_PER_HOUR;
-    return `${hours} ${hours === 1 ? "hour" : "hours"}`;
-  }
-  return `${value} ${value === 1 ? "minute" : "minutes"}`;
+  const parts: Array<[number, string]> = [
+    [Math.floor(value / MINUTES_PER_DAY), "day"],
+    [Math.floor((value % MINUTES_PER_DAY) / MINUTES_PER_HOUR), "hour"],
+    [value % MINUTES_PER_HOUR, "minute"],
+  ];
+  return parts.filter(([count]) => count > 0).map(([count, unit]) => counted(count, unit)).join(" ");
 }
 
 // What a campaign stores. The definition rides alongside the instant so a

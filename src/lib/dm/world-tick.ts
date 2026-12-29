@@ -26,12 +26,12 @@ import {
   takeSparks,
   tickWorld,
   tickWorldQuietly,
+  disturbedAfter,
   timeskipDisturbance,
   type Spark,
   type StoryMark,
   type TickConfig,
   type TickResult,
-  type TimeskipKind,
 } from "@/lib/dm/world-tick-logic";
 
 // The impure rim around world-tick-logic.ts: reads/writes the per-campaign
@@ -165,18 +165,11 @@ export function tickWorldState(campaignId: string, options: { moved?: boolean; p
 
 // Timeskips (long rest, travel): several quiet world ticks at once plus a
 // round of NPC goal advancement, so time passing means the world moved.
-// `kind` names a stretch the party lives through (a rest, a journey, a
-// wait): its hours also roll for something finding the party, returned as
-// the note the narrator plays out (timeskipDisturbance). Null otherwise.
-export function tickWorldTimeskip(campaignId: string, ticks: number, kind?: TimeskipKind): string | null {
-  let disturbed: string | null = null;
+export function tickWorldTimeskip(campaignId: string, ticks: number): void {
   try {
     const campaign = getCampaignById(campaignId);
     if (!campaign?.gameSettings.worldSimulation) {
-      return null;
-    }
-    if (kind && !getActiveEncounter(campaignId)) {
-      disturbed = timeskipDisturbance(kind, ticks, campaign.gameSettings.combatPace, Math.random, dangerHere(campaignId));
+      return;
     }
     const result = tickWorldQuietly(
       parseTickState(getWorldTickJson(campaignId)),
@@ -191,7 +184,19 @@ export function tickWorldTimeskip(campaignId: string, ticks: number, kind?: Time
   } catch (error) {
     console.error("[world-tick] timeskip failed", error);
   }
-  return disturbed;
+}
+
+// Whether something finds the party in the time it is about to spend (a rest,
+// a leg on the road, a wait), and after how many of those minutes. Asked
+// before the clock moves, so the clock stops where it happens. Null for a
+// quiet stretch, in a fight, and at a table without the living world.
+export function rollDisturbance(campaignId: string, input: { minutes: number; stretches: number; step?: number }): number | null {
+  const campaign = getCampaignById(campaignId);
+  if (!campaign?.gameSettings.worldSimulation || getActiveEncounter(campaignId) || (process.env.TIMESKIP_ENCOUNTERS ?? "").trim().toLowerCase() === "none") {
+    return null;
+  }
+  const index = timeskipDisturbance(input.stretches, campaign.gameSettings.combatPace, Math.random, dangerHere(campaignId));
+  return index === null ? null : disturbedAfter({ index, stretches: input.stretches, minutes: input.minutes, step: input.step ?? 10, rng: Math.random });
 }
 
 // Pending sparks are consumed on read: the caller is about to put them in a

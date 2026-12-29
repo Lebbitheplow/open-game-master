@@ -81,9 +81,9 @@ await test("a realm's danger scales the road's odds and the per-turn encounter d
   assert.deepEqual(wild.surprise, config.surprise, "danger moved the story's surprise dice");
   // A d1000 of 100 is under 80 balanced odds at danger 200, not at 100.
   const roll = () => 0.1;
-  assert.equal(tick.timeskipDisturbance("journey", 1, "balanced", roll), null);
-  assert.match(tick.timeskipDisturbance("journey", 1, "balanced", roll, 200), /something found the party/);
-  assert.equal(tick.timeskipDisturbance("journey", 12, "frequent", () => 0, 0), null, "a realm of no danger still rolled trouble");
+  assert.equal(tick.timeskipDisturbance(1, "balanced", roll), null);
+  assert.equal(tick.timeskipDisturbance(1, "balanced", roll, 200), 0);
+  assert.equal(tick.timeskipDisturbance(12, "frequent", () => 0, 0), null, "a realm of no danger still rolled trouble");
 });
 
 await test("a realm's own pack and look are the setting while the party is there; none leaves the campaign's as it was", () => {

@@ -11,6 +11,9 @@ import { characterSenses } from "@/lib/dm/attack-light";
 import { squareLight } from "@/lib/dm/square-light";
 import { campaignLanguage } from "@/lib/db/campaigns";
 import { getClock } from "@/lib/db/clock";
+import { turnClockMinutes } from "@/lib/db/clock-moves";
+import { toldInstant } from "@/lib/dm/calendar";
+import { currentTurnId } from "@/lib/dm/job-control";
 import { getCurrentLocation } from "@/lib/db/locations";
 import { getPreparedMap } from "@/lib/db/prepared-maps";
 import { skyMomentAt } from "@/lib/dm/sun-logic";
@@ -58,12 +61,31 @@ export function offBoardAmbient(campaignId: string, named: Light | null = null, 
     return null;
   }
   const clock = getClock(campaignId);
-  return offBoardLight({
-    sky: skyMomentAt(clock.calendar, hourAt ?? clock.instant),
-    named,
-    place: currentPlace(campaignId),
-    language: campaignLanguage(campaignId),
-  });
+  const place = currentPlace(campaignId);
+  const language = campaignLanguage(campaignId);
+  const lightAt = (instant: number) => offBoardLight({ sky: skyMomentAt(clock.calendar, instant), named, place, language });
+  const march = named || hourAt !== undefined ? [] : hoursJustMarched(campaignId, clock);
+  return march.length ? commonest(march.map(lightAt)) : lightAt(hourAt ?? clock.instant);
+}
+
+// The hours of the march this very turn made, while the party is still on it:
+// what a scout looks for "as we walk" is looked for along the way. The clock
+// stands at the march's end, and eight hours that began before noon failed
+// their lookout for the dark they ended in (full arc run 2026-12-28, #52).
+// The next turn is played where the march ended, in the light there.
+function hoursJustMarched(campaignId: string, clock: ReturnType<typeof getClock>): number[] {
+  const turnId = currentTurnId();
+  const leg = clock.travelPace ? clock.marched?.at(-1) : undefined;
+  if (!turnId || !leg || leg.end !== toldInstant(clock)) {
+    return [];
+  }
+  const minutes = Math.min(leg.minutes, turnClockMinutes(campaignId, turnId));
+  return Array.from({ length: Math.floor(minutes / 60) }, (_, hour) => leg.end - minutes + hour * 60 + 30);
+}
+
+function commonest(lights: Array<Light | null>): Light | null {
+  const count = (light: Light | null) => lights.filter((entry) => entry === light).length;
+  return lights.reduce((best, light) => (count(light) > count(best) ? light : best), lights[0]);
 }
 
 // What stands over the party, for the storyteller's sky line: the board's
@@ -127,7 +149,12 @@ export function lightOffers(campaignId: string, sheet: CharacterSheet): string {
       offers.push(`${other.name} knows Light: use_spell_slot {"characterId":"${other.id}","spell":"Light"} casts it`);
     }
   }
-  return offers.length ? ` If the story has a light burning, the engine has none: ${offers.slice(0, 3).join("; ")}. Send that first, and the dark lifts for everyone with them.` : "";
+  // The caravan's lanterns are nobody's sheet: their light is the answer's
+  // own field (full arc run 2026-12-28, #30).
+  const others = ` Lamps or a fire that others here keep light it too: seenIn "dim".`;
+  return offers.length
+    ? ` If the story has a light burning, the engine has none: ${offers.slice(0, 3).join("; ")}. Send that first, when that hero's player has said so, and the dark lifts for everyone with them.${others}`
+    : others;
 }
 
 // The light on a character's own square of the battle map as they see by

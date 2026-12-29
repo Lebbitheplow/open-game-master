@@ -238,7 +238,9 @@ export function passRestingDays(
   const days: RestingDays = { rested: [], unaffected: [], afflictions: [], omens: [], portents: [], restTempHp: [] };
   let first = true;
   const step = (span: number) => {
-    const moved = advanceClock(campaign.id, span, "minutes", { meal: first && options.meal, lifestyle: options.lifestyle });
+    // Whole days waited out are days in camp, slept through: nobody burns a
+    // torch an hour for a week of them (carried-light-clock.ts).
+    const moved = advanceClock(campaign.id, span, "minutes", { meal: first && options.meal, lifestyle: options.lifestyle, resting: nights > 0 });
     first = false;
     if (!("error" in moved)) {
       deathSaves.push(...moved.deathSaves);

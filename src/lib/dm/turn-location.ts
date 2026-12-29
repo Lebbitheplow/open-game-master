@@ -1,7 +1,8 @@
 // The party moved or the place it stands in described: update_location and
 // move_party.
 import { noteMove } from "@/lib/dm/scene-time";
-import { getClock, setArrival, setTravelPace } from "@/lib/db/clock";
+import { getClock, setArrival, setMarchSetOut, setTravelPace } from "@/lib/db/clock";
+import { filedAtSetOut } from "@/lib/dm/march-place";
 import { HOME_REALM } from "@/lib/realms/realm-logic";
 import { discoverRealm, getRealmByName } from "@/lib/db/realms";
 import { arrivalAllows, crossingNeeded } from "@/lib/dm/realm-travel";
@@ -91,6 +92,12 @@ export function handleLocationCall(
     ? args.connections.map(String).slice(0, 12)
     : undefined;
   const visionClear = args.visionClear === true;
+  // A camp two days down the road is not the place they set out from
+  // (march-place.ts). A person at the console knows where the party is.
+  const misfiled = byPerson ? null : filedAtSetOut(campaign.id, { tool: toolName, name: typeof args.name === "string" ? args.name.trim() : "", layout: layoutDescription ?? "" });
+  if (misfiled) {
+    return misfiled;
+  }
 
   let location;
   let previousLayout = "";
@@ -204,6 +211,9 @@ export function handleLocationCall(
     // stealth on a normal-pace march, and two turns stalled). The next
     // travel sets a pace again. Not a cut to the others of a split party,
     // and not a move aboard a vessel still under way.
+    if (movedToNewLocation && getClock(campaign.id).setOut) {
+      setMarchSetOut(campaign.id, null);
+    }
     if (movedToNewLocation && previous && !cutTo && args.aboard !== true && getClock(campaign.id).travelPace) {
       setTravelPace(campaign.id, null);
     }

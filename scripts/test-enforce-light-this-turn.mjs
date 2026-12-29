@@ -76,6 +76,9 @@ await test("a level of exhaustion gained earlier in the turn puts disadvantage o
   const day = Math.floor(getClock(world.campaignId).instant / 1440) + 1;
   setClockInstant(world.campaignId, day * 1440 + 6 * 60);
   await world.invoke("set_weather", { sky: "clear", temperature: "mild", wind: "calm" });
+  // The price is put to the players first (test-enforce-forced-march-asked).
+  model.script([reply({ calls: [call("travel", { hours: 9, pace: "normal" })] }), reply({ text: "Eight hours, or push on into the ninth?" })]);
+  await model.turn(world, "Kara marches the whole day and on.", kara.id, kara.userId);
   model.script([
     reply({ calls: [call("travel", { hours: 9, pace: "normal", forcedMarch: true })] }),
     reply({ calls: [call("request_roll", { characterId: kara.id, kind: "skill_check", skill: "survival", dc: 10 })] }),
@@ -87,7 +90,7 @@ await test("a level of exhaustion gained earlier in the turn puts disadvantage o
   Math.random = () => 0.5;
   world.dice(1, 15, 5);
   try {
-    await model.turn(world, "Kara marches the whole day and on, then looks for tracks.", kara.id, kara.userId);
+    await model.turn(world, "She pushes on through the ninth hour, then looks for tracks.", kara.id, kara.userId);
   } finally {
     Math.random = random;
     world.clearDice();

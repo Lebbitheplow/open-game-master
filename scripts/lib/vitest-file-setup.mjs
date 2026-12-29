@@ -12,6 +12,9 @@ process.env.ENEMY_HIT_POINTS ??= "average";
 // Nor a morale save when a side is losing (src/lib/dm/morale.ts), for the
 // same reason: its dice, and the attack a creature that ran no longer makes.
 process.env.ENEMY_MORALE ??= "steady";
+// Nor something finding the party in the hours of a rest, a wait or a road
+// (src/lib/dm/world-tick.ts rollDisturbance): it breaks them off there.
+process.env.TIMESKIP_ENCOUNTERS ??= "none";
 // Nor the embedding model: the first lore entry saved began a download into
 // the suite's scratch directory, and one still running when the suite removed
 // that directory failed the whole run. Keyword search stands in, as it does

@@ -66,6 +66,11 @@ const lines = [
   "Wolf goes down; The goblin boss jumps clear and lands on its feet.",
   "Riding Horse goes down; Bram jumps clear and lands on their feet.",
   "Riding Horse goes down and Bram falls with it.",
+  "3 hours 20 minutes pass: They wait. It is now Firstday 3 Thaw, year 1492, morning, spring.",
+  "The party takes a long rest (8 hours) after 5 hours 21 minutes in camp. It is now Firstday 3 Thaw, year 1492, morning, spring.",
+  "The party takes a short rest (1 hour) after 2 hours in camp. It is now Firstday 3 Thaw, year 1492, morning, spring.",
+  "The party's rest is broken after 3 hours, with 5 hours of it left. It is now Firstday 3 Thaw, year 1492, morning, spring.",
+  "The party travels for 6 hours 40 minutes: Toward the pass. It is now Firstday 3 Thaw, year 1492, morning, spring.",
 ];
 
 test("an English table reads every system line exactly as the server wrote it", () => {

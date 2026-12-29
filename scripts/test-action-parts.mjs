@@ -715,8 +715,12 @@ await test("Travel: back-to-back legs are one day's march and reach the forced-m
     await world.invoke("pass_time", { amount: 24, unit: "hours" });
     const long = await world.invoke("travel", { hours: 24, pace: "normal", characterIds: [fighter.id] });
     assert.notEqual(long.result.forcedMarch, false, "24 hours of marching is a forced march");
-    const mixed = await world.invoke("travel", { days: 2, hours: 8, pace: "normal" });
-    assert.equal(typeof mixed.error, "string", "days and hours together are refused");
+    // Hours beside days are how long they walk each day; miles beside days
+    // are two answers to one question, and no day holds 18 hours and a night.
+    for (const args of [{ days: 2, miles: 8 }, { days: 2, hours: 18 }]) {
+      const mixed = await world.invoke("travel", { ...args, pace: "normal" });
+      assert.equal(typeof mixed.error, "string", `${JSON.stringify(args)} was taken`);
+    }
   } finally {
     Math.random = random;
     world.patch(fighter.id, { exhaustion: 0, currentHp: world.sheet(fighter.id).maxHp });

@@ -140,6 +140,10 @@ export type ReaderGate = {
   // correction for time told with no clock is unspent: a night slept or an
   // afternoon waited in prose alone, which no sheet and no sky learns of.
   clock?: boolean;
+  // Or something did pass an hour and more this turn, and the one correction
+  // for days told over it is unspent (time-short-logic.ts): the hours the
+  // passage tells, held to the clock's own.
+  hours?: boolean;
 };
 
 // One read of a passage: the kinds it was asked and the claims that
@@ -197,6 +201,8 @@ export function claimKindsFor(gate: ReaderGate): ClaimKind[] {
   }
   if (gate.clock) {
     kinds.push("rested", "elapsed");
+  } else if (gate.hours) {
+    kinds.push("elapsed");
   }
   return kinds;
 }

@@ -124,8 +124,8 @@ export const WORLD_ADJUDICATIONS: CatalogEntry[] = [
     category: "world",
     summary: "Hours, miles or whole days on the road at a pace, with the distance covered and the forced-march saves that come with it.",
     fields: [
-      { name: "days", label: "Days", kind: "number", min: 1, max: 30, help: "A journey of whole days: 8 hours on the road each, and a night's rest between them. Or give hours or miles.", host: { feature: "actionParts" } },
-      { name: "hours", label: "Or hours", kind: "number", min: 1, max: 48, help: "One stretch of marching." },
+      { name: "days", label: "Days", kind: "number", min: 1, max: 30, help: "A journey of whole days, 8 hours on the road each (or the hours below), and a night's rest between them. Or give hours or miles.", host: { feature: "actionParts" } },
+      { name: "hours", label: "Or hours", kind: "number", min: 1, max: 48, help: "One stretch of marching, or how long they walk each day of the journey." },
       { name: "miles", label: "Or miles", kind: "number", min: 1, max: 200, help: "The server works out the hours the pace and the ground need." },
       { name: "terrain", label: "Ground", kind: "select", options: [{ value: "normal", label: "Normal" }, { value: "difficult", label: "Difficult (half the distance)" }] },
       // Natural Explorer reads the land crossed against a ranger's favored

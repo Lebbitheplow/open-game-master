@@ -873,6 +873,10 @@ export const SERVER_FEATURES = {
   // kindle-item.ts). An older host's blade always burns and use_item refuses
   // it, so the Hand deals no "Light" card there.
   kindledWeapons: true,
+  // When a rest ends (take_rest `until`, rest-plan.ts). An older host drops
+  // the field unread and rests from the hour it is, so the GM's Rest form
+  // leaves "Rest until" out there.
+  restUntil: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

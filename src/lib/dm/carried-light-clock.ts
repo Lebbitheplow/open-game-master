@@ -1,9 +1,12 @@
 import { getActiveBattleMap, sheetDarkvisionTiles } from "@/lib/battlemap/view";
-import { listSheets } from "@/lib/db/sheets";
+import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { patchSheetAudited } from "@/lib/dm/audited-patch";
-import { burningSource, lightIn, putOutIn } from "@/lib/dm/carried-light-logic";
-import { burnOutLight } from "@/lib/dm/light-timers";
+import { burningSource, lightIn, litLight, putOutIn } from "@/lib/dm/carried-light-logic";
+import { burnOutLight, shedLight } from "@/lib/dm/light-timers";
 import { offBoardAmbient } from "@/lib/dm/place-light";
+import { elsewhereBySheet } from "@/lib/dm/party-split";
+import { tableNote } from "@/lib/dm/between-io";
+import { getCampaignById } from "@/lib/db/campaigns";
 import { MINUTES_PER_DAY } from "@/lib/dm/calendar";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { isConditionNamed } from "@/lib/srd/feature-names";
@@ -18,32 +21,114 @@ import { isConditionNamed } from "@/lib/srd/feature-names";
 // Off the board the server keeps the light as the party would:
 //  - put out where the place is in bright light as the time begins, keeping
 //    the burn it has left;
-//  - lit in a place dark at every hour (an unlit dungeon or cave) by each
-//    living, waking bearer who cannot see in the dark, and the next lit as
-//    one gutters, unless the time is a rest. A party walking at night under
-//    the sky, or sleeping, lights nothing new; what is already lit burns on.
+//  - one light kept for each group in a place dark at every hour (an unlit
+//    dungeon or cave), by a living, waking bearer who cannot see in the dark,
+//    and the next lit as it gutters, unless the time is a rest or the road.
+//    Every such bearer used to light their own, and the road out of a sealed
+//    chamber counted as the chamber: three torches went in one wait and more
+//    on the next day's march (full arc run 2026-12-28, #87). A party walking
+//    at night under the sky, or sleeping, lights nothing new; what is already
+//    lit burns on.
+// And the table is told what was lit for them and what burned out: the torches
+// were gone from the packs with no word of it.
 //
-// `resting`: the time is a short or long rest (take_rest).
-export function burnCarriedLights(campaignId: string, from: number, to: number, resting = false) {
-  const offBoard = !getActiveBattleMap(campaignId);
-  const ambient = offBoard ? offBoardAmbient(campaignId, null, from) : null;
-  // Noon of the day the time began: a place dark then is dark at every hour.
-  const darkAllDay = offBoard && !resting && offBoardAmbient(campaignId, null, Math.floor(from / MINUTES_PER_DAY) * MINUTES_PER_DAY + 720) === "dark";
-  for (const stale of listSheets(campaignId)) {
-    const found = burningSource(stale.equipment);
-    if (!found || found.source.minutes <= 0 || stale.deathSaves?.dead) {
-      continue;
+// `resting`: the time is a rest, or days waited out. `onTheRoad`: it is a
+// march, which has left the place on record.
+export function burnCarriedLights(campaignId: string, from: number, to: number, passing: { resting?: boolean; onTheRoad?: boolean } = {}) {
+  const sheets = listSheets(campaignId).filter((sheet) => !sheet.deathSaves?.dead);
+  if (getActiveBattleMap(campaignId)) {
+    for (const sheet of sheets) {
+      burnOutLight(campaignId, sheet.id, to);
     }
-    const keepsLit = darkAllDay && seesByTheLight(stale);
-    const changed = ambient === "bright" ? putOutIn(stale.equipment, from) : keepsLit ? lightIn(stale.equipment, from) : null;
-    if (changed) {
-      patchSheetAudited(campaignId, stale.id, { equipment: changed }, {
+    return;
+  }
+  const told: Told = { lit: [], burnt: [] };
+  if (offBoardAmbient(campaignId, null, from) === "bright") {
+    putOutInTheLight(campaignId, sheets, from);
+  }
+  // Noon of the day the time began: a place dark then is dark at every hour.
+  const kept = !passing.resting && !passing.onTheRoad && offBoardAmbient(campaignId, null, Math.floor(from / MINUTES_PER_DAY) * MINUTES_PER_DAY + 720) === "dark";
+  const elsewhere = elsewhereBySheet(campaignId, sheets);
+  for (const place of new Set(sheets.map((sheet) => elsewhere.get(sheet.id) ?? ""))) {
+    const group = sheets.filter((sheet) => (elsewhere.get(sheet.id) ?? "") === place).map((sheet) => sheet.id);
+    burnGroup(campaignId, group, from, to, kept, told);
+  }
+  tellLights(campaignId, told);
+}
+
+type Told = { lit: string[]; burnt: string[] };
+
+function putOutInTheLight(campaignId: string, sheets: readonly CharacterSheet[], now: number) {
+  for (const sheet of sheets) {
+    const found = burningSource(sheet.equipment);
+    const changed = putOutIn(sheet.equipment, now);
+    if (found && changed) {
+      patchSheetAudited(campaignId, sheet.id, { equipment: changed }, {
         kind: "use_item",
-        reason: `${found.lamp.name} ${ambient === "bright" ? "put out in the light" : "lit in the dark"}`,
-        delta: { item: found.lamp.name, lit: ambient !== "bright" },
+        reason: `${found.lamp.name} put out in the light`,
+        delta: { item: found.lamp.name, lit: false },
       });
     }
-    burnOutLight(campaignId, stale.id, to, keepsLit ? () => true : undefined);
+  }
+}
+
+// One group's lights from `from` to `to`. `kept`: they stand in a dark they
+// keep a light in, so when the last lit one gutters the next is lit.
+function burnGroup(campaignId: string, group: readonly string[], from: number, to: number, kept: boolean, told: Told) {
+  const now = (id: string) => getSheetById(id);
+  // Until when the group has light: the whole time for one that never burns
+  // down (a Light spell, an everburning torch).
+  let lightUntil = from;
+  const lit: string[] = [];
+  for (const id of group) {
+    const sheet = now(id);
+    const burning = sheet ? litLight(sheet.equipment) : null;
+    if (burning) {
+      lit.push(id);
+      lightUntil = Math.max(lightUntil, Math.min(to, burning.endsAt));
+    } else if (sheet && shedLight(sheet).radius > 0) {
+      lightUntil = to;
+    }
+  }
+  for (const id of lit) {
+    burnt(told, now(id)?.name ?? "", burnOutLight(campaignId, id, to));
+  }
+  if (!kept) {
+    return;
+  }
+  // Whoever carried the last light first, then the others in turn.
+  for (const id of [...lit, ...group.filter((entry) => !lit.includes(entry))]) {
+    const sheet = now(id);
+    if (lightUntil >= to || !sheet || !seesByTheLight(sheet)) {
+      continue;
+    }
+    const equipment = lightIn(sheet.equipment, lightUntil);
+    const lamp = burningSource(sheet.equipment)?.lamp.name;
+    if (!equipment || !lamp) {
+      continue;
+    }
+    patchSheetAudited(campaignId, id, { equipment }, { kind: "use_item", reason: `${lamp} lit in the dark`, delta: { item: lamp, lit: true } });
+    told.lit.push(`${lamp} (${sheet.name})`);
+    let last = lightUntil;
+    burnt(told, sheet.name, burnOutLight(campaignId, id, to, (at) => {
+      last = at;
+      return true;
+    }));
+    lightUntil = litLight(now(id)?.equipment ?? []) ? to : last;
+  }
+}
+
+function burnt(told: Told, name: string, items: readonly string[]) {
+  for (const item of new Set(items)) {
+    const count = items.filter((entry) => entry === item).length;
+    told.burnt.push(`${item}${count > 1 ? ` x${count}` : ""} (${name})`);
+  }
+}
+
+function tellLights(campaignId: string, told: Told) {
+  const campaign = told.lit.length || told.burnt.length ? getCampaignById(campaignId) : null;
+  if (campaign) {
+    tableNote(campaign, [told.lit.length ? `Lit in the dark: ${told.lit.join(", ")}.` : "", told.burnt.length ? `Burned out: ${told.burnt.join(", ")}.` : ""].filter(Boolean).join(" "), "system-party");
   }
 }
 
