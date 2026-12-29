@@ -210,10 +210,15 @@ export function payQuestReward(campaign: Campaign, questId: string, turnId: stri
     close(quest);
     return due;
   }
-  const paid = move(campaign, due, `Paid for ${quest.title}`, turnId);
+  // A quest the GM keeps to themselves pays only by their own hand, and what
+  // the players read of it, on their sheets or at the table, is the coin.
+  const secret = quest.visibility === "dm";
+  const paid = move(campaign, due, secret ? "Gained in the story" : `Paid for ${quest.title}`, turnId);
   save(quest, withPaid(quest.reward, paid, { turnId: turnId ?? "", day: today(campaign.id) }));
   close(getQuest(questId));
-  tell(campaign, quest, paid);
+  if (!secret) {
+    tell(campaign, quest, paid);
+  }
   return paid;
 }
 
@@ -281,7 +286,9 @@ export function settleQuestPay(campaign: Campaign, turn: Pick<DmTurn, "id">, spe
     }
     const last = { turnId: turn.id, day };
     let reward = withPaid(quest.reward ?? { copper: 0, each: false, from: "", paid: {} }, payments, last);
-    const missed = party.filter((sheet) => !payments.has(sheet.id));
+    // Sharing it out names the quest at the table, so a secret one is only
+    // counted.
+    const missed = quest.visibility === "party" ? party.filter((sheet) => !payments.has(sheet.id)) : [];
     if (missed.length && payments.size === 1) {
       // One purse was handed what the whole party earned. A sum promised to
       // each reaches the others too, from whoever paid; any other is shared.
@@ -308,7 +315,7 @@ export function settleQuestPay(campaign: Campaign, turn: Pick<DmTurn, "id">, spe
     save(quest, reward);
   }
   for (const quest of listQuests(campaign.id)) {
-    if (quest.status === "done" && quest.reward?.copper && giverHere(campaign, quest.reward, speakers)) {
+    if (quest.status === "done" && quest.visibility === "party" && quest.reward?.copper && giverHere(campaign, quest.reward, speakers)) {
       payQuestReward(campaign, quest.id, turn.id);
     } else {
       close(quest);

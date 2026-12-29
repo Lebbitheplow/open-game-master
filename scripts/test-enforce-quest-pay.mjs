@@ -16,7 +16,8 @@ const { renderQuestsForPrompt } = await import("../src/lib/dm/quest-logic.ts");
 const { parseQuestCheck, questSteps, renderQuestSteps } = await import("../src/lib/dm/quest-check-logic.ts");
 const { listMessagesPage } = await import("../src/lib/db/messages.ts");
 const { listOpenItemProposals } = await import("../src/lib/db/item-proposals.ts");
-const { settleQuestPay } = await import("../src/lib/dm/quest-reward.ts");
+const { listRecentAudit } = await import("../src/lib/db/sheet-audit.ts");
+const { payQuestReward, settleQuestPay } = await import("../src/lib/dm/quest-reward.ts");
 const model = await fakeModel();
 
 const VOSS = "Lamp-Warden Aldric Voss";
@@ -207,6 +208,19 @@ await test("pay the GM offers each player is the quest's pay, and is not offered
   settleQuestPay(shared.world.campaign(), engine.turn(), []);
   assert.deepEqual(listOpenItemProposals(shared.world.campaignId).map((offer) => [offer.characterId, JSON.parse(offer.argsJson).coins]), shared.heroes.map((hero) => [hero.id, "+50 gp"]));
   assert.deepEqual(Object.values(shared.quest().reward.paid), [5000, 5000, 5000, 5000]);
+});
+
+await test("a quest on the GM's side of the log pays nobody by itself, and its name reaches no player", async () => {
+  const { world, heroes, purses, quest, notes } = await table();
+  insertQuest({ campaignId: world.campaignId, title: "Unmask the Duke", status: "done", objectives: [], visibility: "dm", reward: { copper: 10000, each: true, from: "", paid: {} } });
+  settleQuestPay(world.campaign(), { id: "t1" }, []);
+  assert.deepEqual(purses(), [10, 10, 10, 10]);
+  // Paid out by the GM's own hand, the coin comes and the name does not.
+  payQuestReward(world.campaign(), quest().id);
+  assert.deepEqual(purses(), [110, 110, 110, 110]);
+  const history = listRecentAudit(world.campaignId, 20).map((entry) => entry.reason);
+  assert.equal([...notes(), ...history].filter((line) => /Duke/.test(line)).length, 0, [...notes(), ...history].join(" | "));
+  assert.equal(world.sheet(heroes[0].id).gold, 110);
 });
 
 await test("a person writes a quest's pay in the log and pays it out from there, and a copied campaign pays nothing twice", async () => {

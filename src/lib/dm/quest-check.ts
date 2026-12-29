@@ -175,7 +175,7 @@ export async function checkQuests(campaignId: string, chapter: ClosedChapter): P
     // A job done for nobody in particular pays as it is finished; one with a
     // giver waits until the party meets them (quest-reward.ts settleQuestPay).
     for (const quest of listQuests(campaignId)) {
-      if (quest.status === "done" && quest.reward?.copper && !quest.reward.from) {
+      if (quest.status === "done" && quest.visibility === "party" && quest.reward?.copper && !quest.reward.from) {
         payQuestReward(campaign, quest.id);
       }
     }
