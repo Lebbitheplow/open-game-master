@@ -27,12 +27,16 @@ import { scoreChaptersByKeywords } from "@/lib/dm/recall-logic";
 import { fitChaptersToBudget } from "@/lib/dm/chapter-lod";
 import { computeBudgets } from "@/lib/dm/context-budget";
 import { describeSheet } from "@/lib/dm/prompt";
+import { itemText } from "@/lib/dm/item-summary";
+import { rowName } from "@/lib/srd/item-row";
+import type { EquipmentItem } from "@/lib/schemas/sheet";
 import { CHARS_PER_TOKEN } from "@/lib/dm/context-budget";
 import { chronicleSystemLine } from "@/lib/chronicle-logic";
 import type { CampaignMessage } from "@/lib/db/messages";
 import {
   OMITTED_MARK,
   clampQuestion,
+  clipKeepingEnds,
   parseAskJson,
   recentTranscript,
   transcriptPassages,
@@ -349,6 +353,33 @@ function backgroundRecord(request: AskRequest, everyone: boolean): string[] {
   return evidence;
 }
 
+// The whole text of each magic item the question names, among what the asker
+// carries. The sheet's Equipment line is written for the narrator's prompt,
+// which every turn pays for, so it keeps one sentence of an item's text
+// (item-summary.ts itemSentence). A question about an item turns on the
+// rest: asked whether a carried Agile Armor raised a Dexterity cap, the model
+// had only "less bulky than its nonmagical version" and answered that the
+// item's description says nothing of a cap (issue 1668). An ask is one call
+// about one question, so it can carry the text whole. By the name on the
+// sheet or the row's own (a "+1" aside), a few items at most, and a long
+// text keeps its ends.
+const ASKED_ITEMS_MAX = 3;
+const ASKED_ITEM_CHARS = 1_500;
+
+function askedItemTexts(equipment: readonly EquipmentItem[], question: string): string[] {
+  // A set: two lines of one item read its text once.
+  const texts = new Set<string>();
+  for (const item of equipment) {
+    // The name the player reads on the sheet, or the row's own.
+    const named = containsPhrase(question, item.name) || containsPhrase(question, rowName(item));
+    const text = named && texts.size < ASKED_ITEMS_MAX ? itemText(item) : null;
+    if (text) {
+      texts.add(`${item.name}: ${clipKeepingEnds(text, ASKED_ITEM_CHARS)}`);
+    }
+  }
+  return [...texts];
+}
+
 // Assembles what the asker is allowed to know. Every list here is either
 // public to the party or owned by the asker; `planEvidence` is what
 // ask-plan.ts read for a seat runAsk allowed the plan scope (what that seat
@@ -374,6 +405,17 @@ async function assembleEvidence(
         `[sheet] Your character, exactly as the server has them:\n${describeSheet(sheet, "you", {
           encumbrance: campaign?.gameSettings.variantRules.encumbrance,
         })}`,
+      );
+    }
+  }
+
+  // A rules question about an item the asker carries reads its text too,
+  // though it reads no sheet.
+  if (scope === "sheet" || scope === "rules" || scope === "auto") {
+    const texts = askedItemTexts(getSheetForUser(campaignId, request.userId)?.equipment ?? [], question);
+    if (texts.length) {
+      evidence.push(
+        `[sheet] The whole rules text of the items the question names, among those your character carries (an Equipment line gives one sentence of each):\n${texts.join("\n")}`,
       );
     }
   }

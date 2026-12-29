@@ -55,26 +55,45 @@ function effectWords(effect: MagicItemEffect): string {
   }
 }
 
-// The first sentence of a magic item's text: the content pack's row, else
-// the bundled SRD 5.1 book's page (src/lib/rulebook/catalog-rows.ts), so a
-// table with no pack still tells the model what a Bag of Holding does
-// instead of calling it "magic". The pack marks italics with underscores and
-// the book with asterisks; both are dropped, as the model reads them as text.
-function itemSentence(name: string): string | null {
+// A magic item's text, whole, on one line: the content pack's row, else the
+// bundled SRD 5.1 book's page (src/lib/rulebook/catalog-rows.ts). The pack
+// marks italics with underscores and the book with asterisks; both are
+// dropped, as the model reads them as text.
+function rowText(name: string): string {
   const wanted = textKey(name);
   const row =
     // By its own name, whatever it needs: the hero holds it already.
     searchItems({ q: name.trim(), kind: "magic_item", limit: 5, unoffered: true }).find((item) => textKey(item.name) === wanted) ??
     bundledItemRows(name.trim()).find((item) => textKey(item.name) === wanted);
-  const desc = String(row?.data?.desc ?? "")
+  return String(row?.data?.desc ?? "")
     .replace(/(\*+|_+)(?=\S)([^*_]+?)(?<=\S)\1/g, "$2")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+// The first sentence of that text, so a table with no pack still tells the
+// model what a Bag of Holding does instead of calling it "magic".
+function itemSentence(name: string): string | null {
+  const desc = rowText(name);
   if (!desc) {
     return null;
   }
   const first = desc.split(/(?<=[.!?])\s+/)[0] ?? desc;
   return first.length > 160 ? `${first.slice(0, 157)}...` : first;
+}
+
+// The whole text of the published magic item a carried line is, for a reader
+// that asks about that item (src/lib/dm/ask.ts): the line above is one
+// sentence of it, and the rule a question turns on is often a later one.
+// Agile Armor's first sentence says it is less bulky; its second and third
+// are the Dexterity caps (issue 1668). Null for an ordinary item, a workshop
+// entry (not the published item it may share a name with) and a line nobody
+// has identified, whose row is the party's secret.
+export function itemText(item: EquipmentItem): string | null {
+  if (isWorkshopRow(item) || item.identified === false) {
+    return null;
+  }
+  return rowText(rowName(item)) || null;
 }
 
 // "Flame Tongue: longsword, +2d6 fire; attuned, worn" or null for an
