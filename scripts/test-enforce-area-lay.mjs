@@ -6,12 +6,13 @@ import assert from "node:assert/strict";
 import "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { caster, closeTables, enemyOf, FIGHTER } from "./lib/enforce-spell-kit.mjs";
-import { board } from "./lib/enforce-zones.mjs";
+import { board, holdTurn } from "./lib/enforce-zones.mjs";
 
 const { test, finish } = suite("test-enforce-area-lay");
 const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
 const { allocateSeq } = await import("../src/lib/db/campaigns.ts");
 const { directCardCalls } = await import("../src/lib/dm/intent-logic.ts");
+const { optionFeatureName } = await import("../src/lib/srd/options.ts");
 const { directContextFor } = await import("../src/lib/dm/direct-context.ts");
 
 const DRUID = { name: "Wren", ...caster("druid", "wis", ["Call Lightning", "Sleet Storm"], [], 9) };
@@ -66,6 +67,18 @@ await test("A card shared between two soldiers with no square picked is the serv
   const intent = { card: "spell", spell: "Call Lightning", slotLevel: 3, targetKind: "enemy", targetId: enemies[0].id, targetName: enemies[0].displayName, shares: enemies.map((e) => ({ id: e.id, name: e.displayName, count: 1 })) };
   const calls = directCardCalls(intent, sheets[0].id, directContextFor(world.campaignId, intent, [], sheets[0].id));
   assert.deepEqual(calls, [{ name: "aoe_damage", args: { casterCharacterId: sheets[0].id, spell: "Call Lightning", level: 3, enemyIds: enemies.map((e) => e.id) } }]);
+});
+
+await test("Heightened Spell burdens the soldier the player named, not another who stands in the Fireball too.", async () => {
+  const { world, sheets: [vex], enemies } = await board([{ name: "Vex", ...caster("sorcerer", "cha", ["Fireball"], [], 9) }], { 0: { x: 1, y: 4 }, e0: { x: 11, y: 5 }, e1: { x: 12, y: 5 } }, { count: 2 });
+  world.patch(vex.id, { features: [...world.sheet(vex.id).features, { name: optionFeatureName("metamagic", "Heightened Spell"), source: "class" }] });
+  holdTurn(world, vex.id);
+  const paid = await world.invoke("use_resource", { characterId: vex.id, resource: "sorcery_points", variant: "Heightened Spell" });
+  assert.equal(paid.ok, true, paid.error);
+  const out = await world.invoke("aoe_damage", { casterCharacterId: vex.id, spell: "Fireball", level: 3, enemyIds: [enemies[1].id] });
+  assert.equal(out.ok, true, out.error);
+  assert.deepEqual(struck(out), names(enemies));
+  assert.deepEqual(out.result.results.filter((row) => row.heightened).map((row) => row.target), [enemies[1].displayName]);
 });
 
 await test("A Fireball at a soldier beside a friend is laid so the friend is outside it, and an unnamed soldier in it is caught and told.", async () => {

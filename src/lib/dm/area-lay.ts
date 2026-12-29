@@ -173,11 +173,17 @@ export function layPlayersArea(input: {
     const takes = (id: string) => (area.choose || !input.catchesAll ? named.has(id) : named.has(id) || extra.friends.includes(id) || extra.foes.includes(id) || input.spares([id]).includes(id));
     const out = [...foes, ...friends].filter((entry) => !caught.ids.has(entry.id));
     const more = [...extra.friends, ...extra.foes].map(nameOf);
+    // The creatures named keep the call's order, ahead of whoever else stands
+    // there: Heightened Spell and Radiant Soul fall on the first of them
+    // (aoe-damage.ts), who is the one the player aimed at.
+    const order = [...foes, ...friends].map((entry) => entry.id);
+    const placeOf = (id: string) => (order.includes(id) ? order.indexOf(id) : order.length);
+    const taken = (ids: string[]) => ids.filter(takes).sort((a, b) => placeOf(a) - placeOf(b));
     const where = caught.place.at ? ` centred on (${caught.place.at.x}, ${caught.place.at.y})` : "";
     const size = `${area.feet}-foot ${area.shape}`;
     return {
-      enemyIds: caught.enemyIds.filter(takes),
-      characterIds: caught.characterIds.filter(takes),
+      enemyIds: taken(caught.enemyIds),
+      characterIds: taken(caught.characterIds),
       petRefs: caught.petRefs.filter(takes),
       echoes: input.catchesAll ? caught.echoes : [],
       ...(moved ? caught.place : {}),
