@@ -18,6 +18,7 @@ const { costGate, failedSaveGate } = await import("../src/lib/battlemap/hand-cor
 const { deriveHand, FRESH_TURN } = await import("../src/lib/battlemap/hand.ts");
 const { spellTargetWords } = await import("../src/lib/battlemap/spell-glyph-logic.ts");
 const { mrCardGate } = await import("../src/lib/battlemap/mt-mr-hand.ts");
+const { previewRows } = await import("../src/lib/battlemap/hand-play.ts");
 const { ringBarrier } = await import("../src/lib/srd/spell-storing.ts");
 const { castFirstReason } = await import("../src/lib/dm/ar-ws-tempest-logic.ts");
 const { canEnemyAct } = await import("../src/lib/dm/can-act.ts");
@@ -186,6 +187,15 @@ test("the closed sets a card reads by key are in every catalog", () => {
     ...[DICE_HAND_HINTS, DICE_HAND_SHORT, DICE_HAND_WORDS, ROLL_GROUP_HINTS, ROLL_GROUP_WORDS].flatMap((set) => Object.values(set)),
   ];
   for (const locale of LOCALES) for (const key of keys) assert.ok(catalogs[locale].messages[key], `${locale} carries "${key}"`);
+});
+
+test("a card's bubble names the damage's kind, not the verb to type", () => {
+  for (const locale of LOCALES) {
+    const line = catalogs[locale].contexts.Type?.["table.hand.preview.type"];
+    assert.ok(line, `${locale} carries "Type" for a card's bubble`);
+    const rows = previewRows({ damageType: "fire" }, null, undefined, undefined, tFor(locale), locale);
+    assert.ok(rows.some((row) => row.key === line), `${locale}: ${rows.map((row) => row.key).join(", ")}`);
+  }
 });
 
 test("the dice a player enters and who sees a secret roll", () => {

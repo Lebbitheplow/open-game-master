@@ -26444,7 +26444,8 @@
     "Type": {
       "table.hand.tutorial.typeTag": "Тип",
       "workshop.option": "Тип",
-      "workshop.bestiary.attack.type": "Тип"
+      "workshop.bestiary.attack.type": "Тип",
+      "table.hand.preview.type": "Тип"
     },
     "Undercommon": {
       "workshop.option": "Подземный",

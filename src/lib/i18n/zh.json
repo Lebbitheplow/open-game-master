@@ -17255,7 +17255,8 @@
     },
     "Type": {
       "table.hand.tutorial.typeTag": "类型",
-      "workshop.bestiary.attack.type": "类型"
+      "workshop.bestiary.attack.type": "类型",
+      "table.hand.preview.type": "类型"
     },
     "Damage": {
       "board.hud.damage": "伤害"

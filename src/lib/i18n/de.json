@@ -16864,7 +16864,8 @@
     },
     "Type": {
       "table.hand.tutorial.typeTag": "Tippen",
-      "workshop.bestiary.attack.type": "Art"
+      "workshop.bestiary.attack.type": "Art",
+      "table.hand.preview.type": "Art"
     },
     "Damage": {
       "board.hud.damage": "Schaden zufügen"

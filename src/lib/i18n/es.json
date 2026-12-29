@@ -16828,7 +16828,8 @@
     },
     "Type": {
       "table.hand.tutorial.typeTag": "Escribir",
-      "workshop.bestiary.attack.type": "Tipo"
+      "workshop.bestiary.attack.type": "Tipo",
+      "table.hand.preview.type": "Tipo"
     },
     "Damage": {
       "board.hud.damage": "Dañar"

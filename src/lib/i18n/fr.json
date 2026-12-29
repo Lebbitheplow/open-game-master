@@ -16828,7 +16828,8 @@
     },
     "Type": {
       "table.hand.tutorial.typeTag": "Écrire",
-      "workshop.bestiary.attack.type": "Type de dégâts"
+      "workshop.bestiary.attack.type": "Type de dégâts",
+      "table.hand.preview.type": "Type"
     },
     "Damage": {
       "board.hud.damage": "Blesser"
