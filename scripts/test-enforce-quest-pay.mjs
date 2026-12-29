@@ -180,6 +180,18 @@ await test("where the table approves what reaches it, a quest's pay is an offer 
   assert.equal(listOpenItemProposals(world.campaignId).length, 4, "offered once each");
 });
 
+await test("pay the hero has already spent is not handed to the others out of nothing", async () => {
+  const { world, heroes, purses } = await table();
+  insertQuest({ campaignId: world.campaignId, title: "The Veydra Contract", objectives });
+  const engine = await aiEngine(world);
+  const paid = await engine.invoke("modify_gold", { characterId: heroes[0].id, delta: 150, reason: "The Veydra contract's promised pay" });
+  assert.equal(paid.ok, true, paid.error);
+  // Spent at a stall while the turn was still being told.
+  world.patch(heroes[0].id, { gold: 30, copper: 0 });
+  settleQuestPay(world.campaign(), engine.turn(), []);
+  assert.deepEqual(purses(), [7.5, 17.5, 17.5, 17.5], "what is left of the pay is shared, and no more");
+});
+
 await test("a person writes a quest's pay in the log and pays it out from there, and a copied campaign pays nothing twice", async () => {
   const { world, users, purses, quest } = await table();
   const quests = await world.route("campaigns/[campaignId]/quests");

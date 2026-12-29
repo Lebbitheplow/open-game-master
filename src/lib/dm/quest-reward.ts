@@ -17,7 +17,7 @@ import { publishEphemeral } from "@/lib/events";
 import { localeOfTableLanguage } from "@/lib/i18n/locale";
 import { stems } from "@/lib/language/language";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { coinMove, COPPER_PER_GOLD, formatPrice } from "@/lib/srd/currency";
+import { coinMove, COPPER_PER_GOLD, formatPrice, purseCopper } from "@/lib/srd/currency";
 
 // The coin half of a quest's pay (quest-reward-logic.ts says why). Three
 // doors, and one count behind them:
@@ -249,7 +249,9 @@ export function settleQuestPay(campaign: Campaign, turn: Pick<DmTurn, "id">, spe
       // One purse was handed what the whole party earned. A sum promised to
       // each reaches the others too, from whoever paid; any other is shared.
       const [[holder, copper]] = [...payments];
-      const shares = reward.copper && reward.each && copper <= reward.copper ? new Map([...rewardDue(reward, ids)].map(([id, owed]) => [id, Math.min(owed, copper)] as const).filter(([id]) => id !== holder)) : evenShares(payments, ids);
+      // What they have spent of it since is gone; the rest is shared.
+      const inHand = Math.min(copper, purseCopper(party.find((sheet) => sheet.id === holder)!));
+      const shares = reward.copper && reward.each && copper <= reward.copper ? new Map([...rewardDue(reward, ids)].map(([id, owed]) => [id, Math.min(owed, copper)] as const).filter(([id]) => id !== holder)) : evenShares(new Map([[holder, inHand]]), ids);
       const moved = move(campaign, shares, `The party's pay for ${quest.title}, shared`, turn.id);
       reward = withPaid(reward, moved, last);
       const t = tableT(campaign);
