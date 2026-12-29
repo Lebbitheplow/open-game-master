@@ -4550,6 +4550,7 @@
     "lib/dm/typed-feature-logic.ts#\\b": [["english-extra",11,"a player's own words for using, asking about or not using a class feature, in English, Dutch, French, German, Italian, Portuguese, Russian and Spanish; in another language, or for a phrase missed here, the line goes to the GM as every line did before (typed-feature-logic.ts)"]],
     "lib/overworld/place-name-logic.ts#str-list": [["english-extra",5,"the articles a place's name opens with in the table languages; one missed here leaves two spellings two places, as before"]],
     "lib/overworld/filing-logic.ts#str-list": [["key",3,"ambience scene ids"],["english-extra",6,"the words for a road in the languages the app is written in, beside a place's scene, which serves every language: a road holds none of the places along it (isRoadName); a miss files the place as before"]],
+    "lib/dm/turn-player-tools.ts#str-eq": [["key",1,"a conversation message's role (engine vocabulary)"]],
     "lib/dm/place-filing.ts#str-key": [["key",1,"an ambience scene id"]]
   }
 }
