@@ -177,25 +177,30 @@ function toldLook(request: EnemyRequest): { race?: string; gender?: Gender } {
 // ENEMY_HIT_POINTS=average fields everyone at the block's number, as before
 // (the test suites, which queue their dice in the order the engine throws
 // them and count a goblin's 7 hit points down).
-function fieldedStats(entry: ResolvedEnemyRequest, carried: boolean): EnemyStats {
+// `stats`: the block the copy fights with, when its kit was drawn
+// (fieldedCopies below); its hit dice are the entry's either way.
+export function fieldedStats(entry: ResolvedEnemyRequest, carried: boolean, stats: EnemyStats = entry.stats): EnemyStats {
   if (carried || entry.npcId || entry.sheetFoe || serverEnv("ENEMY_HIT_POINTS") === "average") {
-    return entry.stats;
+    return stats;
   }
-  const total = rollExpression(hitDiceText(hitDiceOf(entry.stats))).total;
-  return { ...entry.stats, maxHp: hitPointsFromRoll(entry.stats, total) };
+  const total = rollExpression(hitDiceText(hitDiceOf(stats))).total;
+  return { ...stats, maxHp: hitPointsFromRoll(stats, total) };
 }
 
-// Every creature of a fight as it is fielded: its block with its own hit
-// points rolled (above), and its kit drawn where its author armed its kind
-// with more than the block prints (issue 1500; src/lib/dm/kit.ts), which
-// also puts the weapon in its name. `name` is the one it was numbered
-// under. Kit is for a creature new to the story's fights, as rolled hit
-// points are: one come back is as it left, and a Cast NPC or a character
-// fighting from a sheet carries arms of their own.
+// Every creature of a fight with its kit drawn, where its author armed its
+// kind with more than the block prints (issue 1500; src/lib/dm/kit.ts),
+// which also puts the weapon in its name. `name` is the one it was numbered
+// under. Drawn before the group's initiative die, because the weapon is part
+// of the name the initiative is recorded under; each copy's hit points are
+// still rolled after it, as it is made (fieldedStats above), so the dice
+// fall in the order they always did. Kit is for a creature new to the
+// story's fights, as rolled hit points are: one come back is as it left,
+// and a Cast NPC or a character fighting from a sheet carries arms of their
+// own.
 export function fieldedCopies(arrivals: ReadonlyArray<{ entry: ResolvedEnemyRequest; name: string; carried: boolean }>): Array<{ stats: EnemyStats; name: string }> {
   return fieldKit(
     arrivals.map(({ entry, name, carried }) => ({
-      stats: fieldedStats(entry, carried),
+      stats: entry.stats,
       name,
       group: `${entry.slug}:${textKey(entry.name)}`,
       fresh: !carried && !entry.npcId && !entry.sheetFoe,
@@ -689,8 +694,8 @@ export function handleAddEnemies(
   }
   const numberedAs = (arrival: (typeof arriving)[number]) =>
     arrival.carry ? carriedNames[carriedHere.indexOf(arrival)] : freshNames[freshHere.indexOf(arrival)];
-  // Each one's own hit points and kit, before anything names it: the weapon
-  // a copy drew is part of the name its initiative is recorded under.
+  // Each one's kit, before anything names it: the weapon a copy drew is part
+  // of the name its initiative is recorded under.
   const copies = fieldedCopies(arriving.map((arrival) => ({ entry: arrival.entry, name: numberedAs(arrival), carried: Boolean(arrival.carry) })));
   const nameOf = (arrival: (typeof arriving)[number]) => copies[arriving.indexOf(arrival)].name;
   // Enemy initiative rolls silently at spawn, like start_encounter: once
@@ -709,7 +714,7 @@ export function handleAddEnemies(
       slug: arrival.entry.slug,
       displayName: nameOf(arrival),
       initiative: initiatives[index],
-      stats: copies[index].stats,
+      stats: fieldedStats(arrival.entry, Boolean(arrival.carry), copies[index].stats),
       ...(arrival.entry.npcId ? { npcId: arrival.entry.npcId } : {}),
       race: arrival.entry.race,
       gender: arrival.entry.gender,
