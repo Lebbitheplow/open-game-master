@@ -316,11 +316,13 @@ export const FIGHT_CAST_NOTE =
 // (issue #1094): asked afterwards where the others had gone, the storyteller
 // had no record of whom it had fought, and counted the fallen back in among
 // the missing. A long rout is named by its first few and a count.
-export function lastFightLine(fallen: readonly string[], shown = 8): string {
+// `paid`: the server paid the fight's experience as it ended. Unsaid, the next
+// scenes' replies sent it again and again, each refused (arc run 2026-12-28).
+export function lastFightLine(fallen: readonly string[], { shown = 8, paid = false }: { shown?: number; paid?: boolean } = {}): string {
   if (!fallen.length) {
     return "";
   }
   const named = fallen.slice(0, shown).join(", ");
   const more = fallen.length > shown ? ` and ${fallen.length - shown} more` : "";
-  return `Fell in the last fight (GM only): ${named}${more}. Whoever else the story showed there was never in that fight: where they are now is yours to tell, once, and to keep to.`;
+  return `Fell in the last fight (GM only${paid ? "; XP paid" : ""}): ${named}${more}. Whoever else the story showed there was never in that fight: where they are now is yours to tell, once, and to keep to.`;
 }

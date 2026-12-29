@@ -149,6 +149,7 @@ import { noteUnrecordedDeeds } from "@/lib/dm/deed-claims";
 import { recordDeclaredDeeds, settleStoryMoves } from "@/lib/dm/story-moves-settle";
 import { itemsReadable, openItems, readItemMoves, settleItemClaims, standingClaims } from "@/lib/dm/item-claims";
 import { coinBesidePurchases, handOffsBesideRolls, rollingBeat, unrecordedItemsPrompt } from "@/lib/dm/item-claims-logic";
+import { awardAlreadyPaid } from "@/lib/dm/ai-gate";
 import { callsAfterRoll, decidingRolls, heldForRoll, rollPassed, waitsForRoll } from "@/lib/dm/roll-order-logic";
 import type { ItemClaim } from "@/lib/dm/item-read-logic";
 import { exchangeWords } from "@/lib/dm/story-moves";
@@ -1731,13 +1732,16 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // below, which ran such a call before the roll whatever their order; a
     // held call ticks no waypoint. Read under the names the engine reads.
     const heldAfterRoll = new Map<object, ToolError>();
-    for (const [at, error] of callsAfterRoll(
-      toolCalls.map((toolCall) => {
-        const merged = mergedCallText(toolCall.name, toolCall.rawArguments);
-        return { name: merged.name, args: argsObject(merged.rawArguments) };
-      }),
-      (name) => Boolean(getNpcByName(campaignId, name)),
-    )) {
+    const sentCalls = toolCalls.map((toolCall) => {
+      const merged = mergedCallText(toolCall.name, toolCall.rawArguments);
+      return { name: merged.name, args: argsObject(merged.rawArguments) };
+    });
+    for (const [at, error] of callsAfterRoll(sentCalls, (name) => Boolean(getNpcByName(campaignId, name)))) {
+      // An award for a fight already paid waits on no roll: its own answer
+      // says so, where "send it again then" had it sent again.
+      if (awardAlreadyPaid({ campaign, turn, sheetsById }, sentCalls[at].name, sentCalls[at].args)) {
+        continue;
+      }
       heldAfterRoll.set(toolCalls[at], error);
       refused.add(toolCalls[at]);
     }
