@@ -24,6 +24,8 @@ await test("The run's told transformations are caught, whoever else the passage 
     "Wren pads the edge of the chamber on wolf paws, breathing in the cold.",
     "Wren folds down into the shape of a brown bear and shoulders the door aside.",
     "Wren becomes a wolf between one breath and the next.",
+    "Wren folds her body into the shape of a wolf.",
+    "Wren turns herself into a wolf.",
   ]) {
     assert.ok(told(line), line);
   }
@@ -43,6 +45,8 @@ await test("A shape left, wished for, refused, spoken of or worn by someone else
     "The witch turns into a wolf and Wren steps back.",
     "\"Wren turns into a wolf when she is cross,\" says Isk.",
     "Wren moves like a wolf through the reeds.",
+    "Wren turns the goblin into a wolf.",
+    "Wren lifts her staff and turns Isk into a giant ape.",
   ]) {
     assert.equal(told(line), null, line);
   }

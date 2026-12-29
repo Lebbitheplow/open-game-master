@@ -52,6 +52,10 @@ const LEAVING = /\b(?:out of|from|sheds?|shedding|leaves?|leaving|no longer|back
 
 // Someone else's clause begun before the change.
 const OTHERS = /(?:\b(?:as|while|when|where|until|and|but|before|after)|[;,:])\s+(?:the|an?|his|her|their|its|\p{Lu}\p{L}+)\b/u;
+// Somebody else changed by them, between the verb and "into": "Wren turns the
+// goblin into a wolf" is her Polymorph. "Folds her body into" is her own.
+const SOMEBODY = /\b(?:him|her|it|them|the|an?|one|another|each|his|their|its)\b(?!\s+(?:own\s+)?(?:body|shape|form|frame|limbs|bones|skin|flesh)\b)/iu;
+const NAMED = /\s\p{Lu}/u;
 
 // Where a reply has one of these druids in a beast's shape: who, which beast,
 // and the sentence. English only: the shapes of the phrase are English ones.
@@ -79,7 +83,8 @@ export function formTold(narration: string, druids: readonly { id: string; name:
     // before it: "Wren steps back as the witch turns into a wolf".
     const before = change ? sentence.slice(0, change.index) : "";
     const at = named ? before.search(new RegExp(`\\b${escaped(who.name)}\\b`, "iu")) : 0;
-    const turned = change && at >= 0 && !OTHERS.test(before.slice(at + (named ? who.name.length : 0))) ? change : null;
+    const between = change ? change[0].slice(0, Math.max(0, change[0].search(/\binto\b/iu))) : "";
+    const turned = change && !SOMEBODY.test(between) && !NAMED.test(between) && at >= 0 && !OTHERS.test(before.slice(at + (named ? who.name.length : 0))) ? change : null;
     const hit = own ?? paws ?? turned;
     if (!hit || (LEAVING.test(sentence.slice(0, hit.index + hit[0].length)) && !(turned && /\binstead\b/i.test(turned[0])))) {
       continue;
