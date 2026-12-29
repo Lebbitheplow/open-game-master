@@ -31,7 +31,6 @@ import { affinityCastType } from "@/lib/srd/dragon-ancestor";
 import { heldAtWill, rechargeOf, resourceLevel, type ResourceDef, resourceName, sheetResourceDef } from "@/lib/srd/class-resources";
 import { resourceDisplayName, resourceGuidance } from "@/lib/srd/class-resources-fr";
 import { conditionWord } from "@/lib/battlemap/hand-display";
-import { contentName } from "@/lib/content/names";
 import { damageTypeWord } from "@/lib/dm/damage-logic";
 import { psionicOptions } from "@/lib/dm/option-costs";
 import { ACTION_SURGED, WEAPON_HIT } from "@/lib/dm/action-budget";
