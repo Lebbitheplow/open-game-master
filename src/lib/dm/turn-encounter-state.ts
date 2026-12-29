@@ -10,6 +10,7 @@ import { getCampaignById } from "@/lib/db/campaigns";
 import { describeConditionDuration, incapacitatedBy } from "@/lib/dm/condition-logic";
 import { canAct } from "@/lib/dm/can-act";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
+import { keptDeed, keptForGm } from "@/lib/dm/kept-deeds";
 import { awaitingPlayerState, characterHeld } from "@/lib/dm/player-word";
 import { hitIdOf, openHits } from "@/lib/dm/last-hit";
 import { aiPlaysSheet } from "@/lib/dm/companion-command";
@@ -95,6 +96,7 @@ export function buildEncounterState(campaignId: string, sheets: CharacterSheet[]
     movementLeft: encounter.orderReady ? movementLeft(campaignId, encounter, sheets) : null,
     ...awaitingPlayerState(campaignId),
     holding: characterHeld(campaignId)?.name ?? null,
+    ...keptForState(campaignId, encounter),
     ...openHitsForState(campaignId, encounter, sheets),
     ...(due.length
       ? {
@@ -156,6 +158,13 @@ export function buildEncounterState(campaignId: string, sheets: CharacterSheet[]
     ...downInWaterForState(encounter, sheets, board),
     map: buildMapText(encounter.id, sheets, allies),
   };
+}
+
+// What the hero now up said they do as the fight broke out (kept-deeds.ts).
+function keptForState(campaignId: string, encounter: Encounter): { keptDeed?: string } {
+  const current = encounter.orderReady ? encounter.order[encounter.turnIndex] : undefined;
+  const deed = current?.kind === "pc" ? keptDeed(campaignId, current.characterId) : null;
+  return deed && current ? { keptDeed: keptForGm(current.name, deed) } : {};
 }
 
 // The turn line of a character who can no longer act on it, or null.

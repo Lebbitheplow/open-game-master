@@ -82,6 +82,10 @@ export type LegendaryState = {
   // (party-npcs-fight.ts): on the board and in the order, owed no turn, until
   // the GM has one strike.
   aside?: string[];
+  // What the players said their heroes do in the post that set the fight off,
+  // for each hero's first turn (kept-deeds.ts): the ids of their messages, by
+  // character.
+  kept?: Record<string, string[]>;
   // What the last pass left for once the enemies it walked past have gone
   // (issue 713, src/lib/dm/encounter-logic.ts passWaits): the death saves
   // of the dying after them, and, with `wrap`, the rest of the walk from
@@ -196,6 +200,9 @@ export function normalizeLegendaryState(raw: unknown): LegendaryState {
   }
   const acted = (record.acted && typeof record.acted === "object" ? record.acted : null) as Record<string, unknown> | null;
   const abilities = normalizeAbilityLedgers(record.abilities);
+  const kept = Object.entries(record.kept && typeof record.kept === "object" ? (record.kept as Record<string, unknown>) : {})
+    .map(([id, ids]) => [id, stringList(ids)] as const)
+    .filter(([, ids]) => ids.length);
   const handoff = (record.handoff && typeof record.handoff === "object" ? record.handoff : null) as Record<string, unknown> | null;
   const heldMove = (record.heldMove && typeof record.heldMove === "object" ? record.heldMove : null) as Record<string, unknown> | null;
   const bonus = (record.bonus && typeof record.bonus === "object" ? record.bonus : null) as Record<string, unknown> | null;
@@ -240,6 +247,7 @@ export function normalizeLegendaryState(raw: unknown): LegendaryState {
     ...(stringList(record.due).length ? { due: stringList(record.due) } : {}),
     ...(stringList(record.lost).length ? { lost: stringList(record.lost) } : {}),
     ...(stringList(record.lostSaid).length ? { lostSaid: stringList(record.lostSaid) } : {}),
+    ...(kept.length ? { kept: Object.fromEntries(kept) } : {}),
     ...(stringList(record.aside).length ? { aside: stringList(record.aside) } : {}),
     ...(rest && (rest.wrap === true || stringList(rest.dying).length)
       ? { rest: { ...(rest.wrap === true ? { wrap: true as const } : {}), ...(stringList(rest.dying).length ? { dying: stringList(rest.dying) } : {}) } }

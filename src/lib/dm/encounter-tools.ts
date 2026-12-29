@@ -59,6 +59,8 @@ import { getDmStatus } from "@/lib/dm/status";
 import { turnRequested } from "@/lib/dm/turn-requested";
 import { endTurnAnsweringLine, ownLineWaiting } from "@/lib/dm/own-line-waits-logic";
 import { turnEndLine, type TurnEndReason } from "@/lib/dm/turn-end-reason-logic";
+import { keepDeeds } from "@/lib/dm/fight-deeds";
+import { keptDeed, keptForGm, keptForTable } from "@/lib/dm/kept-deeds";
 import { alliesFieldedNote, alliesHandedLine, allyHoldsLine, foeEndTurnRefusal } from "@/lib/dm/ally-turn-logic";
 import { getNpcById } from "@/lib/db/npcs";
 import { closeStandInTurn, getDmTurn, listOpenPendingRolls, listPendingForTurn, openStandInTurn, saveDmTurn, setPendingAttack, type DmTurn } from "@/lib/db/dm-turns";
@@ -631,6 +633,7 @@ function handleStartEncounter(
           (characterId, total) => recordInitiativeRoll(campaign.id, characterId, total),
         )
       : null;
+  const deedsKept = actor === "ai" ? keepDeeds(campaign, getActiveEncounter(campaign.id) ?? encounter, sheets) : null;
   const asked = opening ? opening.waiting : [...sheets, ...against];
   const rollList = asked
     .map((sheet) => `${sheet.name} (characterId=${sheet.id})`)
@@ -705,6 +708,7 @@ function handleStartEncounter(
           surprise: `Surprised: ${surprisedNames.join(", ")}. The server skips their turns for the first round. Narrate the ambush landing.`,
         }
       : {}),
+    ...(deedsKept ? { kept: deedsKept } : {}),
     ...(opening?.rolled.length ? { initiative: opening.rolled.join(", ") } : {}),
     ...(opening && !asked.length
       ? { next: opening.note ?? "Every initiative is in; combat has begun." }
@@ -1528,6 +1532,8 @@ function handleEndTurn(
   const cue = turn.actor === "ai" ? ` ${ENEMY_TURNS_CUE}` : "";
   const one = names.length === 1;
   const legendary = turn.actor === "ai" ? legendaryOfferLine(now) : null;
+  const deed = turn.actor === "ai" && next?.kind === "pc" ? keptDeed(campaign.id, next.characterId) : null;
+  const keptNext = deed && next ? keptForGm(next.name, deed) : null;
   const enemiesLine = !names.length
     ? ""
     : wraps
@@ -1541,7 +1547,7 @@ function handleEndTurn(
     ...(acting.length
       ? { enemiesToAct: acting.map((enemy) => ({ enemyId: enemy.id, name: enemy.displayName, ...(handedAllies.has(enemy.id) ? { ally: true } : {}) })) }
       : {}),
-    note: `${sheet.name}'s turn is over.${dyingNote(advanced.dyingPassed)}${legendary ? ` ${legendary}` : ""}${enemiesLine}${turn.actor === "ai" ? alliesHandedLine(acting.filter((enemy) => handedAllies.has(enemy.id)).map((enemy) => enemy.displayName)) : ""}${wraps && names.length ? "" : ` It is now ${next?.name}'s turn (round ${nextRound}).`}`,
+    note: `${sheet.name}'s turn is over.${dyingNote(advanced.dyingPassed)}${legendary ? ` ${legendary}` : ""}${enemiesLine}${turn.actor === "ai" ? alliesHandedLine(acting.filter((enemy) => handedAllies.has(enemy.id)).map((enemy) => enemy.displayName)) : ""}${wraps && names.length ? "" : ` It is now ${next?.name}'s turn (round ${nextRound}).`}${keptNext ? ` ${keptNext}` : ""}`,
   };
 }
 
@@ -2003,7 +2009,7 @@ function finishPass(campaign: Campaign, landOn?: string, named: string[] = []): 
   }
   const current = encounter.order[encounter.turnIndex];
   if (current) {
-    tableNote(campaign, `${dyingNote(stillDying(campaign.id, dying)).trim()}${stillDying(campaign.id, dying).length ? " " : ""}It is now ${current.name}'s turn (round ${encounter.round}).`, "cue-battle");
+    tableNote(campaign, `${dyingNote(stillDying(campaign.id, dying)).trim()}${stillDying(campaign.id, dying).length ? " " : ""}It is now ${current.name}'s turn (round ${encounter.round}).${keptNote(campaign, current)}`, "cue-battle");
   }
   for (const characterId of saves) {
     rollDeathSave(campaign, characterId);
@@ -2122,6 +2128,10 @@ function advancePointer(
   // creature's own turn (src/lib/dm/last-hit.ts). Not the rest of a pass,
   // which ends nobody's turn, nor a second step of the same move.
   if (leaving && !options?.rest && !options?.chained) {
+    // Their first turn is over, and with it what they had said they do in it.
+    if (leaving.kind === "pc" && encounter.legendary.kept) {
+      delete encounter.legendary.kept[leaving.characterId];
+    }
     closeHitsAtTurnEnd(campaign.id, encounter, leaving);
   }
   const acts = (entry: OrderEntry) => entryActs(entry, enemiesById, encounter.surprisedIds);
@@ -2389,7 +2399,7 @@ function advancePointer(
   if (typeof options?.announce === "function") {
     // The lair's count passed is said as on the plain line, which the
     // console's end_turn posted before it took this one.
-    tableNote(campaign, `${options.announce(landedOn, dyingNote(stillDying(campaign.id, dyingPassed)))}${lairOpen(encounter) ? LAIR_NOTE : ""}${owedNote}`, "cue-battle");
+    tableNote(campaign, `${options.announce(landedOn, dyingNote(stillDying(campaign.id, dyingPassed)))}${lairOpen(encounter) ? LAIR_NOTE : ""}${owedNote}${keptNote(campaign, landedOn)}`, "cue-battle");
   } else if (options?.announce !== false) {
     // A stopped walk's next turn is the next round's.
     announceTurn(campaign, encounter, `${lairOpen(encounter) ? LAIR_NOTE : ""}${owedNote}`, dyingNote(stillDying(campaign.id, dyingPassed)), encounter.round + (stop ? 1 : 0));
@@ -3221,8 +3231,14 @@ function dyingNote(names: string[]): string {
 function announceTurn(campaign: Campaign, encounter: Encounter, extra = "", dying = "", round = encounter.round) {
   const current = encounter.order[encounter.turnIndex];
   if (current) {
-    tableNote(campaign, `${dying ? `${dying.trim()} ` : ""}It is now ${current.name}'s turn (round ${round}).${extra}`, "cue-battle");
+    tableNote(campaign, `${dying ? `${dying.trim()} ` : ""}It is now ${current.name}'s turn (round ${round}).${extra}${keptNote(campaign, current)}`, "cue-battle");
   }
+}
+
+// What the player whose turn it now is said they do as the fight broke out
+// (kept-deeds.ts), on whichever line says the turn is theirs.
+function keptNote(campaign: Campaign, entry: OrderEntry): string {
+  return entry.kind === "pc" ? keptForTable(campaign.id, entry.characterId) : "";
 }
 
 function tableNote(campaign: Campaign, content: string, glyph: SystemGlyph) {

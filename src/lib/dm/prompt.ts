@@ -231,6 +231,9 @@ export type DmEncounterState = {
   // stand (src/lib/dm/player-word.ts characterHeld); optional for a state
   // built before it existed.
   holding?: string | null;
+  // What the hero now up said they do as the fight broke out, kept for this
+  // turn (src/lib/dm/kept-deeds.ts).
+  keptDeed?: string;
   // The enemies a pass made outside the model's turn left owed their turns
   // before the current character's (src/lib/dm/enemies-due.ts); absent when
   // none are. The pass's table note names them too
@@ -1570,6 +1573,9 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
             ? `Waiting on ${name}'s player: they only spoke in character, and talking costs no action. Let whoever they spoke to answer in the story, then ask what ${name} does; the server refuses any action or end_turn for ${name} until they say.`
             : `Waiting on ${name}'s player: they have not declared an action this turn. Set the scene and ask what ${name} does; the server refuses any action or end_turn for ${name} until they do.`,
         );
+      }
+      if (encounter.keptDeed) {
+        lines.push(encounter.keptDeed);
       }
       if (encounter.holding) {
         const name = encounter.holding;
