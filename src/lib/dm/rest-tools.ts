@@ -84,7 +84,7 @@ export const takeRestTool: ToolDef = {
             required: ["characterId", "dice"],
           },
         },
-        until: { type: "string", description: "When it ends, if the players said: 'first light' or '06:00'. The server waits first, then rests." },
+        until: { type: "string", description: "When it ends, if the players said: 'first light', '06:00'." },
         meal: MEAL_PROPERTY,
         reason: { type: "string", description: "The rest, in a few words." },
       },

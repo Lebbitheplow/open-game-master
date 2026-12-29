@@ -186,7 +186,7 @@ export const worldTools: ToolDef[] = [
     function: {
       name: "travel",
       description:
-        "Resolve overland travel: a journey of several days in one call (days), or one stretch of marching (hours or miles). A day is at most 8 hours, those already walked counted, and the night's camp, a rest by take_rest's rules. Hours past 8 are a forced march (a failed save is a level of exhaustion); hours riding aboard are not. Snow or a storm slows the march; a fast pace is -5 passive Perception; only a slow pace allows stealth, so Stealth checks are refused at a normal or fast pace. It moves no one on the map: when the leg ends somewhere the story names, that place is a move_party call.",
+        "Resolve overland travel: a journey of several days in one call (days), or one stretch (hours or miles). A day is at most 8 hours, those already walked counted, and the night's camp, a rest by take_rest's rules. Hours past 8 are a forced march (a failed save is a level of exhaustion); hours riding aboard are not. Snow or a storm slows the march; a fast pace is -5 passive Perception; only a slow pace allows stealth: Stealth checks are refused at any other. It moves no one on the map: when the leg ends somewhere the story names, that place is a move_party call.",
       parameters: {
         type: "object",
         additionalProperties: false,
@@ -195,12 +195,12 @@ export const worldTools: ToolDef[] = [
             type: "integer",
             minimum: 1,
             maximum: MAX_TRAVEL_DAYS,
-            description: "A journey of this many days, each night in camp. Give this, hours or miles.",
+            description: "Give this, hours or miles.",
           },
-          hours: { type: "integer", description: "Hours on the road for one stretch, or with days the hours walked each day. A halt between legs is take_rest or pass_time." },
+          hours: { type: "integer", description: "Hours on the road; with days, the hours walked each day. A halt is take_rest or pass_time." },
           miles: {
             type: "number",
-            description: "Miles to cover instead of hours, up to one day's leg. The server works out the hours from the pace, ground and weather.",
+            description: "Miles instead of hours, up to one day's leg. The server works out the hours.",
           },
           terrain: {
             type: "string",
@@ -211,14 +211,14 @@ export const worldTools: ToolDef[] = [
           pace: {
             type: "string",
             enum: ["fast", "normal", "slow"],
-            description: "Travel pace. Default: 'normal'.",
+            description: "Default: 'normal'.",
           },
           aboard: {
             type: "string",
             enum: [...CONVEYANCES],
-            description: "What the travellers ride in, if not on foot or horse. Riders aboard are not marching (no forced march); a boat makes its own speed at any pace; big ships sail through the night on a journey of days.",
+            description: "What the travellers ride in, if not on foot or horse. Riders aboard are not marching (no forced march); a boat makes its own speed at any pace; big ships sail on through the night.",
           },
-          forcedMarch: { type: "boolean", description: "The players, told the price of marching past 8 hours, chose to push on." },
+          forcedMarch: { type: "boolean", description: "The players, told the price, chose to march past 8 hours." },
           characterIds: {
             type: "array",
             items: { type: "string" },

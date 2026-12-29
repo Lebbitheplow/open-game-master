@@ -41,7 +41,7 @@ const WORDS: Partial<Record<TableLanguage, RestWords>> = {
     daybreak: "(?:the\\s+)?(?:first\\s+light|dawn|day\\s?break|sun\\s?rise|sun[- ]?up|(?:next\\s+)?morning|day\\s?light)",
     until: "until|till|til|'til|through\\s+to",
     night: "(?:for|through|out)\\s+the\\s+night(?!['’])|overnight|the\\s+night\\s+through|(?:a|the)\\s+(?:full\\s+|whole\\s+|good\\s+)?night'?s\\s+(?:rest|sleep|camp)|sleep\\s+the\\s+night",
-    rest: "rest|rests|resting|sleep|sleeps|sleeping|camp|camps|camping|bed|beds|bedrolls?|nap|naps|breather|turn(?:s|ing)?\\s+in(?=\\s*(?:[.,;!?]|$)|\\s+(?:for|early|now))|overnight|lie\\s+down|lay\\s+down",
+    rest: "rest|rests|rested|resting|sleep|sleeps|sleeping|camp|camps|camping|bed|beds|bedding|bedrolls?|nap|naps|breather|turn(?:s|ing)?\\s+in(?=\\s*(?:[.,;!?]|$)|\\s+(?:for|early|now))|overnight|lie\\s+down|lay\\s+down",
     not: "not|never|no|cannot|can't|don't|won't|without|instead\\s+of|rather\\s+than",
   },
   german: {
