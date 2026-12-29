@@ -1144,11 +1144,14 @@ const STILL_HELD = new RegExp(
 );
 const NOT_HELD = /\b(?:not|no longer|never|isn['’]t|aren['’]t|as if|as though|like|if|until|unless|almost|nearly|no)\b/iu;
 
+const FOE_WORDS: ReadonlySet<string> = new Set("he she it they him her them one two three both all creature creatures foe foes enemy enemies figure figures beast beasts monster monsters soldier soldiers man men woman women guard guards".split(" "));
+
 export function foesHeldInWords(text: string, live: LiveState | null, language: TableLanguage): Contradiction[] {
   const standing = (live?.enemies ?? []).filter((enemy) => enemy.status === "alive" && enemy.hp > 0);
   if (language !== "english" || !standing.length || standing.some((enemy) => enemy.bound || enemy.heldBy)) {
     return [];
   }
+  const foes = standing.flatMap((enemy) => words(enemy.name).filter((name) => name.length >= 3)).map(textKey).filter((name) => name !== "the");
   const party = (live?.party ?? []).flatMap((member) => words(member.name).filter((name) => name.length >= 3).slice(0, 1)).map(textKey);
   const found: Contradiction[] = [];
   for (const sentence of text.match(/[^.!?\n]+[.!?]*/g) ?? []) {
@@ -1158,6 +1161,13 @@ export function foesHeldInWords(text: string, live: LiveState | null, language: 
     }
     // Whoever the clause is about: one of the party is not a foe held.
     const clause = sentence.slice(0, held.index).split(/[,;:\u2014]/).at(-1) ?? "";
+    // "The lake is frozen" and "the village is still asleep" are the scene's:
+    // a state told of something has to be told of a foe, by a word of its name
+    // or by a word that stands for one.
+    const about = textKey(clause.trim() ? clause : sentence.slice(0, held.index)).split(" ");
+    if (/^(?:stands?|is|are|remains?|lies|still|left|sits?)\b/i.test(held[0]) && !about.some((word) => FOE_WORDS.has(word) || foes.some((name) => word.startsWith(name)))) {
+      continue;
+    }
     if (NOT_HELD.test(clause) || party.some((name) => textKey(clause).split(" ").includes(name))) {
       continue;
     }

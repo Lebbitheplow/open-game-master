@@ -953,6 +953,8 @@ test("a pause, a denial, a hero, a thing said and a scene with no foe are no hel
     "\"The hold took,\" Ode says, and does not believe it.",
     "The Warden's cracked face catches the pillar's light and holds it.",
     "Vigil holds the flank.",
+    "The lake is frozen from bank to bank, and the boats sit where the ice caught them.",
+    "Above the yard the village is still asleep.",
   ]) {
     assert.deepEqual(foesHeldInWords(sentence, curatorFree, "english"), [], sentence);
   }
