@@ -160,7 +160,8 @@ export type AttackRecord = PendingAttack & {
   // hit whose damage the player rolls hands the queue on to that damage roll
   // (queueMovedTo, its id), whose record then holds the queue and its results;
   // `toolCallId` is the call's, which the damage roll does not carry.
-  queue?: { characterId: string; parts: Record<string, unknown>[]; toolCallId?: string | null };
+  // `from` is the first queued part's place in the call.
+  queue?: { characterId: string; parts: Record<string, unknown>[]; from?: number; toolCallId?: string | null };
   queuedResults?: Record<string, unknown>[];
   queueMovedTo?: string;
   critGear?: { suffix: string; typed: Array<{ dice: string; type: string }>; notes: string[] };

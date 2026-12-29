@@ -176,32 +176,28 @@ await test("Guiding Bolt through pc_attack spends a 1st level slot", async () =>
 });
 
 await test("Eldritch Blast fires two beams at 5th level from one action", async () => {
-  // One turn, the warlock's own: both beams come from the one action.
+  // One turn, the warlock's own: both beams come from the one action, and
+  // from the one call that names it.
   const { world, sheets: [hexer], first } = await table([warlock(5)]);
-  for (const beam of [1, 2]) {
-    world.dice(15, 5);
-    const out = await world.invokeAsIs("pc_attack", {
-      characterId: hexer.id, enemyId: first.id, targetEnemyId: first.id, spell: "Eldritch Blast", damage: "1d10",
-    });
-    world.clearDice();
-    assert.equal(out.ok, true, `beam ${beam}: ${out.error}`);
-  }
+  world.dice(15, 5, 15, 5);
+  const out = await world.invokeAsIs("pc_attack", {
+    characterId: hexer.id, enemyId: first.id, targetEnemyId: first.id, spell: "Eldritch Blast", damage: "1d10",
+  });
+  world.clearDice();
+  assert.equal(out.ok, true, out.error);
+  assert.deepEqual(out.result.attacks?.map((beam) => beam.hit), [true, true], JSON.stringify(out.result).slice(0, 300));
 });
 
 await test("a 5th level warlock has two beams and no third, and each beam is its own attack roll", async () => {
   const { world, sheets: [hexer], first } = await table([warlock(5)]);
-  const rolls = [];
-  for (const beam of [1, 2]) {
-    world.diceLog();
-    world.dice(15, 5);
-    const out = await world.invokeAsIs("pc_attack", {
-      characterId: hexer.id, enemyId: first.id, targetEnemyId: first.id, spell: "Eldritch Blast", damage: "1d10",
-    });
-    rolls.push(sided(world.diceLog(), 20).length);
-    world.clearDice();
-    assert.equal(out.ok, true, `beam ${beam}: ${out.error}`);
-  }
-  assert.deepEqual(rolls, [1, 1], "one d20 a beam");
+  world.diceLog();
+  world.dice(15, 5, 15, 5);
+  const out = await world.invokeAsIs("pc_attack", {
+    characterId: hexer.id, enemyId: first.id, targetEnemyId: first.id, spell: "Eldritch Blast", damage: "1d10",
+  });
+  assert.equal(sided(world.diceLog(), 20).length, 2, "one d20 a beam");
+  world.clearDice();
+  assert.equal(out.ok, true, out.error);
   world.dice(15, 5);
   const third = await world.invokeAsIs("pc_attack", {
     characterId: hexer.id, enemyId: first.id, targetEnemyId: first.id, spell: "Eldritch Blast", damage: "1d10",

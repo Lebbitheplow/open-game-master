@@ -20,6 +20,8 @@ import { BEAD_SLOT, isBeadSlot } from "@/lib/srd/ar-ws-conjured";
 import { PART_LISTS } from "@/lib/dm/action-parts-logic";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { asideNote } from "@/lib/dm/fight-aside-logic";
+import { matchResource } from "@/lib/srd/class-resources";
+import { isNamed } from "@/lib/srd/feature-names";
 import type { SpellMech } from "@/lib/srd/spell-mech-types";
 import { lastingAreaCall, riderArgs, selfBuffCall, summonCall, utilityCall } from "@/lib/dm/direct-card-logic";
 
@@ -81,6 +83,31 @@ export function isStoredCast(intent: MessageIntent): boolean {
   return (intent.card === "spell" || intent.card === "reaction") && Boolean(intent.spell && intent.item);
 }
 
+const KI_TECHNIQUES = ["Flurry of Blows", "Patient Defense", "Step of the Wind"];
+
+// The counter a feature card spends. The Hand names it; a card that names the
+// feature alone ("Divine Sense") was nobody's to resolve, so its use was told
+// and never spent (arc run 2026-12-28, #95). A ki technique is the variant of
+// the ki it spends.
+export function cardCounter(intent: MessageIntent): { resource: string; variant?: string } | null {
+  if (intent.resourceId) {
+    return { resource: intent.resourceId, ...(intent.variant ? { variant: intent.variant } : {}) };
+  }
+  const feature = intent.card === "feature" ? intent.feature : undefined;
+  if (!feature) {
+    return null;
+  }
+  if (isNamed(feature, ...KI_TECHNIQUES)) {
+    return { resource: "ki", variant: feature };
+  }
+  const def = matchResource(feature);
+  return def ? { resource: def.id, ...(intent.variant ? { variant: intent.variant } : {}) } : null;
+}
+
+// A Flurry of Blows card that names the creature it strikes.
+export const isFlurryAt = (intent: MessageIntent): boolean =>
+  intent.card === "feature" && intent.targetKind === "enemy" && Boolean(intent.targetId) && isNamed(cardCounter(intent)?.variant ?? "", "Flurry of Blows");
+
 // The tools that resolve a card. Empty for a card with nothing to resolve.
 export function intentTools(intent: MessageIntent): string[] {
   switch (intent.card) {
@@ -91,7 +118,7 @@ export function intentTools(intent: MessageIntent): string[] {
       return SPELL_TOOLS;
     case "feature":
       // Arcane Abeyance's bead is filled by a casting (directCardCall).
-      return intent.resourceId && isBeadSlot(intent.resourceId) ? ["use_spell_slot"] : ["use_resource"];
+      return intent.resourceId && isBeadSlot(intent.resourceId) ? ["use_spell_slot"] : isFlurryAt(intent) ? ["pc_attack", "use_resource"] : ["use_resource"];
     case "basic":
       return intent.action === "end-turn"
         ? ["end_turn"]
@@ -321,7 +348,7 @@ export function directCardCall(intent: MessageIntent, characterId: string, conte
           return null;
       }
     }
-    case "feature":
+    case "feature": {
       // A feature spent by amount (Lay on Hands) is finished in the composer
       // and posts no card, so a card here carries every choice.
       // Arcane Abeyance's card names the spell for the bead: the casting that
@@ -330,7 +357,17 @@ export function directCardCall(intent: MessageIntent, characterId: string, conte
       if (intent.resourceId && isBeadSlot(intent.resourceId)) {
         return intent.variant ? { name: "use_spell_slot", args: { characterId, spell: intent.variant, storeIn: BEAD_SLOT } } : null;
       }
-      return intent.resourceId ? { name: "use_resource", args: { characterId, resource: intent.resourceId, ...variant, ...targetArgs(intent) } } : null;
+      const counter = cardCounter(intent);
+      if (inFight && isFlurryAt(intent)) {
+        // Both strikes, at the creatures the card names: the ki and the bonus
+        // action are spent with the first (pc-attack-parts.ts). One creature is
+        // one entry, and the server makes the other strike (attack-rest.ts).
+        const strikes = intent.shares?.length ? intent.shares.flatMap((share) => Array.from({ length: share.count }, () => share.id)) : [intent.targetId];
+        const { openHand } = intent.attack ?? {};
+        return { name: "pc_attack", args: { characterId, attacks: strikes.map((targetEnemyId) => ({ targetEnemyId, feature: "Flurry of Blows", ...(openHand ? { openHand } : {}) })) } };
+      }
+      return counter ? { name: "use_resource", args: { characterId, resource: counter.resource, ...(counter.variant ? { variant: counter.variant } : {}), ...targetArgs(intent) } } : null;
+    }
     case "basic": {
       const bonus = intent.bonus ? { bonus: true } : {};
       switch (intent.action) {
@@ -570,7 +607,7 @@ export function directCardCalls(intent: MessageIntent, characterId: string, cont
   }
   // The creatures of the player's choice for an area feature: one use_resource
   // naming them all, the aimed one alone when no other was added.
-  if (intent.card === "feature" && intent.targetKind === "enemy" && intent.shares?.length) {
+  if (intent.card === "feature" && intent.targetKind === "enemy" && intent.shares?.length && !isFlurryAt(intent)) {
     const call = directCardCall({ ...intent, shares: undefined }, characterId, context);
     return call ? [{ ...call, args: { ...call.args, targetEnemyIds: intent.shares!.map((share) => share.id) } }] : null;
   }

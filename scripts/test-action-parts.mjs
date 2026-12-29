@@ -402,11 +402,13 @@ await test("Flurry of Blows strikes are unarmed strikes even when a part names t
   assert.equal(world.sheet(monk.id).resources.ki.used, 1);
 
   // A list that leaves a paid Flurry strike unmade says so at the top (live:
-  // the turn ended on it); the strike that settles it clears the line.
-  const lone = await stage(monk, 1);
-  const half = await agentTurn(monk, "Kara strikes twice, then a Flurry of Blows.", [
+  // the turn ended on it); the strike that settles it clears the line. The
+  // strike stays owed because the player gave it to a creature the call has
+  // not aimed at (src/lib/dm/attack-rest.ts).
+  const lone = await stage(monk, 2);
+  const half = await agentTurn(monk, `Kara strikes twice, then a Flurry of Blows: one at ${lone[0].displayName}, one at ${lone[1].displayName}.`, [
     ["pc_attack", { characterId: monk.id, attacks: [part(lone[0]), part(lone[0]), part(lone[0], { feature: "Flurry of Blows" })] }],
-    ["pc_attack", { characterId: monk.id, attacks: [part(lone[0], { feature: "Flurry of Blows" })] }],
+    ["pc_attack", { characterId: monk.id, attacks: [part(lone[1], { feature: "Flurry of Blows" })] }],
   ]);
   assert.match(String(half[0].result.owed), /^1 Flurry of Blows strike paid for and not yet made/, JSON.stringify(half[0].result).slice(-300));
   assert.equal(half[1].result.owed, undefined, JSON.stringify(half[1].result).slice(-300));
@@ -537,8 +539,8 @@ await test("An older flat pc_attack call, one attack with its target, still reso
 });
 
 await test("Saved state parses: a turn saved mid-flurry (one strike paid and owed) plays its strike without a second ki", async () => {
-  const enemies = await stage(monk, 1);
-  const first = await agentTurn(monk, "Kara strikes twice and flurries once.", [
+  const enemies = await stage(monk, 2);
+  const first = await agentTurn(monk, `Kara strikes twice and flurries, keeping one strike for ${enemies[1].displayName}.`, [
     ["pc_attack", { characterId: monk.id, attacks: [part(enemies[0]), part(enemies[0]), part(enemies[0], { feature: "Flurry of Blows" })] }],
   ]);
   assert.deepEqual(errorsOf(first[0].result.attacks), []);
@@ -553,10 +555,10 @@ await test("Saved state parses: a turn saved mid-flurry (one strike paid and owe
 
 await test("Saved state parses: an open casting and a granted action saved mid-turn play on without a second slot or use", async () => {
   const roundTrip = () => kit.saveEncounter({ ...world.encounter(), turnBudget: JSON.parse(JSON.stringify(world.encounter().turnBudget)) });
-  let enemies = await stage(wizard, 1);
+  let enemies = await stage(wizard, 2);
   const slot = () => world.sheet(wizard.id).spellcasting.slots[2].used;
   const ray = (extra = {}) => part(enemies[0], { spell: "Scorching Ray", level: 2, ...extra });
-  const opened = await agentTurn(wizard, "Iris looses the first ray.", [["pc_attack", { characterId: wizard.id, attacks: [ray()] }]]);
+  const opened = await agentTurn(wizard, `Iris looses the first ray and keeps ${enemies[1].displayName} in mind.`, [["pc_attack", { characterId: wizard.id, attacks: [ray()] }]]);
   assert.equal(opened[0].result.error, undefined, JSON.stringify(opened[0].result).slice(0, 300));
   assert.ok(openCastOf(world.encounter().turnBudget, "Scorching Ray")?.left === 2, `the stored budget holds the casting: ${JSON.stringify(world.encounter().turnBudget)}`);
   roundTrip();

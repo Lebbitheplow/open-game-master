@@ -217,7 +217,7 @@ export function unknownCombatantRef(campaignId: string, encounter: Encounter | n
   return outsiderRefusal(campaignId, encounter, ref, tail) ?? unknownRef(field, ref, encounter ? foesStanding(campaignId, encounter) : [], words);
 }
 
-function foesStanding(campaignId: string, encounter: Encounter): { id: string; name: string }[] {
+export function foesStanding(campaignId: string, encounter: Encounter): { id: string; name: string }[] {
   return combatantsOf(campaignId, encounter)
     .filter((combatant) => !combatantDefeated(combatant) && (combatant.kind === "enemy" || combatant.side === "foe"))
     .map((combatant) => ({ id: combatant.id, name: combatant.name }));

@@ -109,6 +109,7 @@ const SHARE_UNIT_KEY: Record<NonNullable<HandCard["shares"]>["unit"], string> = 
   dart: "dart",
   ray: "ray",
   beam: "beam",
+  strike: "strike",
   creature: "creature",
 };
 
@@ -419,6 +420,7 @@ function HandInner({
   // Magic ammunition on a weapon's card: a host that does not read the pick
   // would fire ordinary arrows, so the card does not offer it there.
   const magicAmmo = hostOffers(capabilities, "magicAmmo");
+  const flurryAims = hostOffers(capabilities, "flurryAims");
   const cubeStorms = hostOffers(capabilities, "cubeStorms");
   // A host whose Flame Tongue always burns has no word to light it by.
   const kindles = hostOffers(capabilities, "kindledWeapons");
@@ -445,7 +447,7 @@ function HandInner({
     }
     const answering = turnAnswering ? turnAnsweringLine(t) : null;
     return answering ? dealt.map((card) => (card.intent.card === "basic" && card.intent.action === "end-turn" ? { ...card, disabled: answering } : card)) : dealt;
-  }, [sheet, turn, reactions, othersReactions, reactionsOnly, spells, trackAmmo, gear, blasts, summons, items, magicAmmo, cubeStorms, kindles, waiting, board, meUserId, turnHeld, turnAnswering, squareLight, t, locale]);
+  }, [sheet, turn, reactions, othersReactions, reactionsOnly, spells, trackAmmo, gear, blasts, summons, items, magicAmmo, flurryAims, cubeStorms, kindles, waiting, board, meUserId, turnHeld, turnAnswering, squareLight, t, locale]);
 
   // Cards that spend one thing (spell slots, ki, superiority dice, gear, the
   // basic actions) gather under one card each (issue 528, hand-groups.ts).

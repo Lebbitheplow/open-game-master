@@ -29,7 +29,7 @@ import { listSheets } from "@/lib/db/sheets";
 import { withHitAim } from "@/lib/dm/last-hit";
 import { freshBudget, spendAction } from "@/lib/dm/action-budget";
 import { castSpell } from "@/lib/dm/cast-guard";
-import { directCardCalls, isStoredCast, type MessageIntent } from "@/lib/dm/intent-logic";
+import { directCardCalls, isFlurryAt, isStoredCast, type MessageIntent } from "@/lib/dm/intent-logic";
 import { directContextFor } from "@/lib/dm/direct-context";
 import { spellReachProblem } from "@/lib/dm/cast-reach";
 import { factsAsCast } from "@/lib/dm/mt-srd-metamagic";
@@ -70,7 +70,9 @@ const NO_HOOKS = { record: () => {}, publish: () => {} };
 // and a ranger whose Distant Strike carries them to the foe, are the tool's
 // to work out.
 function outOfReach(campaign: Campaign, encounter: ReturnType<typeof getActiveEncounter>, sheet: CharacterSheet, intent: MessageIntent): string | null {
-  if (intent.card !== "attack" || intent.targetKind !== "enemy" || !intent.targetId || !encounter?.orderReady || !ownTurnOf(encounter, sheet.id)) {
+  // A Flurry of Blows card strikes unarmed, as the Unarmed strike card does.
+  const flurry = isFlurryAt(intent);
+  if ((intent.card !== "attack" && !flurry) || intent.targetKind !== "enemy" || !intent.targetId || !encounter?.orderReady || !ownTurnOf(encounter, sheet.id)) {
     return null;
   }
   if (holdsFeature(sheet, "Distant Strike")) {
@@ -83,7 +85,7 @@ function outOfReach(campaign: Campaign, encounter: ReturnType<typeof getActiveEn
   const built = buildAttackProfile(
     campaign.id,
     sheet,
-    { ...(intent.attack ?? {}), ...(intent.weapon ? { weapon: intent.weapon } : {}), ...(intent.offHand ? { offHand: true } : {}), ...(intent.item ? { ammo: intent.item } : {}) },
+    { ...(intent.attack ?? {}), ...(intent.weapon ? { weapon: intent.weapon } : flurry ? { weapon: "unarmed strike" } : {}), ...(intent.offHand ? { offHand: true } : {}), ...(intent.item ? { ammo: intent.item } : {}) },
     { apart: tilesBetween(encounter.id, sheet.id, found.id), ownTurn: true },
   );
   if ("error" in built || built.conjured) {
