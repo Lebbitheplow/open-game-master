@@ -3,6 +3,8 @@ import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getLoreEntry, listLoreEntries } from "@/lib/db/lore";
 import { getQuest, insertQuest, listQuests } from "@/lib/db/quests";
+import { rewardNote } from "@/lib/dm/quest-reward";
+import { promisedAgain, readReward } from "@/lib/dm/quest-reward-logic";
 import { editQuest } from "@/lib/db/quest-arc";
 import { publishEphemeral } from "@/lib/events";
 import { DM_ONLY_MARK, garbledObjectives, normalizeObjectives, tickObjective, type Quest, type QuestObjective, type QuestStatus } from "@/lib/dm/quest-logic";
@@ -60,19 +62,20 @@ export const binderTools: ToolDef[] = [
     function: {
       name: "set_quest",
       description:
-        "Write or update a quest in the party's log: a title, its objectives as short lines, and a status. Call it when the party takes on a task the arc did not already list.",
+        "Write or update a quest in the party's log, when they take on a task the arc does not list.",
       parameters: {
         type: "object",
         additionalProperties: false,
         properties: {
           quest: { type: "string", description: "The quest to change, by its title in GAME STATE; omit to add one." },
-          title: { type: "string", description: "What the quest is called; a new quest needs it." },
+          title: { type: "string", description: "A new quest needs it." },
           objectives: {
             type: "array",
             items: { type: "string" },
             description: "The steps, one line each. Replaces the list; a step restated word for word keeps its tick.",
           },
           status: { type: "string", enum: ["active", "done", "failed"], description: "Default: 'active'." },
+          reward: { type: "string", description: "Coin promised: '50 gp each from Mira'. Shared without 'each'." },
         },
         required: [],
       },
@@ -260,6 +263,7 @@ const questSchema = z.object({
     .optional(),
   status: z.enum(["active", "done", "failed", "hidden"]).optional(),
   visibility: z.enum(["party", "dm"]).optional(),
+  reward: z.string().trim().max(200).optional(),
 });
 
 export function handleSetQuest(campaign: Campaign, rawArguments: string): ToolResult {
@@ -271,6 +275,10 @@ export function handleSetQuest(campaign: Campaign, rawArguments: string): ToolRe
   }
   // A list with filler lines in it (quest-logic.ts garbledObjectives) is no
   // restatement of a quest that has its steps: they stand as they were.
+  const promise = args.reward ? readReward(args.reward) : null;
+  if (args.reward && !promise) {
+    return { error: `The reward "${args.reward.slice(0, 80)}" names no coin. Write it like "50 gp each from Mira"; a thing promised goes in the objectives. Nothing changed.`, retry: true };
+  }
   const garbled = garbledObjectives(args.objectives);
   const unread = (quest: Quest) => garbled && quest.objectives.length > 0;
   // A quest marked done reads with its steps done wherever it is read
@@ -282,6 +290,7 @@ export function handleSetQuest(campaign: Campaign, rawArguments: string): ToolRe
       ...(args.objectives && !unread(quest) ? { objectives: normalizeObjectives(args.objectives, quest.objectives) } : {}),
       ...(args.status ? { status: args.status as QuestStatus } : {}),
       ...(args.visibility ? { visibility: args.visibility } : {}),
+      ...(promise ? { reward: promisedAgain(quest.reward, promise) } : {}),
     });
   const quest = questFor(campaign.id, args);
   if (quest) {
@@ -290,7 +299,8 @@ export function handleSetQuest(campaign: Campaign, rawArguments: string): ToolRe
     }
     const updated = update(quest, true);
     questsChanged(campaign.id);
-    return { ok: true, quest: updated, ...(unread(quest) ? { note: UNREAD_OBJECTIVES_NOTE } : {}) };
+    const notes = [unread(quest) ? UNREAD_OBJECTIVES_NOTE : null, updated ? rewardNote(updated) : null].filter(Boolean);
+    return { ok: true, quest: updated, ...(notes.length ? { note: notes.join(" ") } : {}) };
   }
   if (!args.title) {
     return { error: "A new quest needs a title.", retry: true };
@@ -321,6 +331,7 @@ export function handleSetQuest(campaign: Campaign, rawArguments: string): ToolRe
     status: (args.status as QuestStatus) ?? "active",
     visibility: args.visibility ?? "party",
     source: "dm",
+    reward: promise ? promisedAgain(null, promise) : null,
   });
   questsChanged(campaign.id);
   return { ok: true, quest: added };
@@ -373,7 +384,8 @@ export function handleTickObjective(campaign: Campaign, rawArguments: string): T
   const allDone = objectives.length > 0 && objectives.every((objective) => objective.done);
   const updated = editQuest(quest.id, { objectives, ...(allDone ? { status: "done" as const } : {}) });
   questsChanged(campaign.id);
-  return { ok: true, quest: updated, complete: allDone };
+  const pay = allDone && updated ? rewardNote(updated) : null;
+  return { ok: true, quest: updated, complete: allDone, ...(pay ? { note: pay } : {}) };
 }
 
 // The quest log refetches on this, as it does for the Quests panel's own

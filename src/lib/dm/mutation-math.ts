@@ -6,6 +6,7 @@ import { textKey } from "../language/text-logic.ts";
 import { lineNamed } from "../srd/item-row.ts";
 import { bundlesAsRounds, carriedAsRounds } from "../srd/ammo-bundles.ts";
 import type { ItemTag } from "@/lib/schemas/item-tags";
+import { fitItemName } from "@/lib/schemas/sheet";
 import { itemRow } from "@/lib/srd/item-tags";
 
 export type SlotState = { max: number; used: number };
@@ -246,7 +247,7 @@ export function removeItemMath<Row extends EquipmentRow>(equipment: Row[], name:
 // What a tool says an item is, beyond its name: its tags, its worth, a
 // scroll's spell, and its own weight (a row the party's pack kept: taken
 // out without it, an item no table weighs weighed nothing).
-export type ItemFacts = { srdName?: string; tags?: ItemTag[]; worth?: number; spell?: string; weight?: number };
+export type ItemFacts = { srdName?: string; tags?: ItemTag[]; worth?: number; spell?: string; weight?: number; detail?: string };
 
 function itemFacts(facts: ItemFacts): ItemFacts {
   return {
@@ -255,6 +256,7 @@ function itemFacts(facts: ItemFacts): ItemFacts {
     ...(facts.worth ? { worth: facts.worth } : {}),
     ...(facts.spell ? { spell: facts.spell } : {}),
     ...(facts.weight ? { weight: facts.weight } : {}),
+    ...(facts.detail ? { detail: facts.detail } : {}),
   };
 }
 
@@ -336,7 +338,7 @@ export function revealItemMath(
     return null;
   }
   const from = equipment[index].name;
-  const to = (revealedName ?? "").trim().slice(0, 80) || from;
+  const to = fitItemName(revealedName ?? "") || from;
   // Only a mystery is renamed. A story item nothing was said of may be said
   // to be what it is (its row or its tags), under the name it has: a pebble
   // is never revealed into a Staff of Power.

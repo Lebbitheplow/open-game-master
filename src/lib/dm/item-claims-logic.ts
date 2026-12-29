@@ -29,7 +29,7 @@ import { containsPhrase, textKey, words } from "../language/text-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { coinMove, formatPrice } from "../srd/currency.ts";
 import { baseName, lineNamed } from "../srd/item-row.ts";
-import { hasItemTag, type TaggedItem } from "../srd/item-tags.ts";
+import { hasItemTag, itemRow, type TaggedItem } from "../srd/item-tags.ts";
 import { FACT_MAX_CHARS } from "./fact-logic.ts";
 import type { ItemClaim } from "./item-read-logic.ts";
 import { declaringWords } from "./player-word-logic.ts";
@@ -419,7 +419,7 @@ export function coinBesidePurchases(calls: ReadonlyArray<Pick<ItemCall, "name" |
   return held;
 }
 
-export type EngineItemCall = { name: "remove_item" | "use_item" | "handle_item" | "modify_gold"; args: Record<string, unknown> };
+export type EngineItemCall = { name: "remove_item" | "use_item" | "handle_item" | "modify_gold" | "grant_item"; args: Record<string, unknown> };
 
 // Whether a player's words name the carried line: every word of its name
 // (without its trailing note, by stem, so "one of my rations" names "Rations
@@ -460,7 +460,7 @@ export function wordsNameHead(said: string, line: string, language: TableLanguag
 // languages whose tables read their own words of a turn's end too
 // (turn-end-words-logic.ts); English is read at every table, as a player may
 // write it anywhere. Index is the number.
-const NUMBER_WORDS: Partial<Record<TableLanguage, readonly string[]>> = {
+export const NUMBER_WORDS: Partial<Record<TableLanguage, readonly string[]>> = {
   english: ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"],
   german: ["", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"],
   french: ["", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze"],
@@ -629,6 +629,20 @@ export function foundCoin(claim: ItemClaim, input: { told: string; language: Tab
     return null;
   }
   return { name: "modify_gold", args: { characterId: claim.character, coins: `+${claim.item.trim()}`, reason: "Gained in the story" } };
+}
+
+// The grant_item that puts a thing the story gave a character on their sheet:
+// one the second look confirmed they have, that nobody of the party already
+// carries (that one changes hands, and its giver's side is still open). A
+// plain story thing only: what a list knows (a magic sword, a potion) is the
+// narrator's to give, since its numbers come with it. grant_item itself turns
+// down coin named as a thing, and offers instead of giving at a table where
+// the player says yes to every change.
+export function foundThing(claim: ItemClaim, carried: ReadonlyArray<{ name: string }>): EngineItemCall | null {
+  if (claim.change !== "gains" || !claim.confirmed || claim.copper !== undefined || claim.carried || itemRow({ name: claim.item }) || lineNamed(carried, claim.item) >= 0) {
+    return null;
+  }
+  return { name: "grant_item", args: { characterId: claim.character, items: [{ item: claim.item, ...(claim.qty && claim.qty > 1 ? { qty: claim.qty } : {}) }], reason: "Taken in the story" } };
 }
 
 // What sends the narrator back, once a turn, for the claims the engine does

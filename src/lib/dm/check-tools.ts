@@ -1,3 +1,4 @@
+import { unnoticedNote } from "@/lib/dm/check-outcome-logic";
 import { recordRoll } from "@/lib/dm/roll-record";
 import { checkParts, checkSaid, saidCheckParts, sheetTarget } from "@/lib/roll-parts";
 import { dungeonDelverNotices, hasDungeonDelver } from "@/lib/srd/feat-combat";
@@ -667,7 +668,7 @@ export function handleCheckNotice(
     note: seenThrough.length
       ? `${seenThrough.join(" ")} Tell no one else: play the act on as before, and let those players decide what to do with it.`
       : anyNoticed
-      ? `${noticedBy.join(", ")} notice${noticedBy.length === 1 ? "s" : ""} it (passive ${sense} vs DC ${dc.dc}); ${missedBy.length ? `${missedBy.join(", ")} do not` : "everyone catches it"}. Reveal it only to those who noticed.`
-      : `No one notices it: ${whyMissed}. Keep it hidden; do not describe it.`,
+      ? `${noticedBy.join(", ")} notice${noticedBy.length === 1 ? "s" : ""} it (passive ${sense} vs DC ${dc.dc}); ${missedBy.length ? `${missedBy.join(", ")} do not` : "everyone catches it"}. Tell those who noticed outright what it is and where, and nobody else.`
+      : unnoticedNote({ sense, dc: dc.dc, why: whyMissed, missedBy, hidden: contest?.name ?? null }),
   };
 }

@@ -183,6 +183,9 @@ const MONEY_NAMES = [
     "iu",
   ),
   new RegExp(String.raw`^\d+\s*(?:${ENGLISH}|${GERMAN}|${SPANISH})$`, "iu"),
+  // Two metals counted together: "copper and two silver pieces", "a handful of
+  // copper and two silver" (arc run 2026-12-28, #65: granted as a thing).
+  new RegExp(String.raw`^(?:(?:${COUNTING}|${AGED})\s+){0,4}(?:${ENGLISH})(?:\s+(?:coins?|pieces?))?(?:\s*(?:,|&|and)\s*(?:(?:${COUNTING}|${AGED})\s+){1,4}(?:${ENGLISH})(?:\s+(?:coins?|pieces?))?)+$`, "iu"),
   new RegExp(String.raw`^(?:\d+\s*(?:${CODES})(?:\s*(?:,|\+|&|and|und|et|y)\s*|\s+|$))+$`, "iu"),
 ];
 // One coin under such a word, with no count, is a thing somebody found:

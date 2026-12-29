@@ -4,6 +4,7 @@ import { campaignSeats, getCampaignById, latestSeq, setStoryArc } from "@/lib/db
 import { getOpenChapter, listChapters, setChapterAct } from "@/lib/db/chapters";
 import { slainFoeNames } from "@/lib/db/encounters";
 import { awardActMilestone } from "@/lib/dm/story-xp";
+import { leaveActHoard } from "@/lib/dm/hoard";
 import { listQuests, retireArcQuests } from "@/lib/db/quests";
 import { hasHumanDm, narratorIsAi } from "@/lib/dm/viewer";
 import { getLatestDmMessage, listMessagesInSeqRange } from "@/lib/db/messages";
@@ -1724,6 +1725,9 @@ async function announceActs(
     if (milestone) {
       noteAtTable(campaignId, milestone);
     }
+    // And what the act left to find, where its boss did not already leave it
+    // (src/lib/dm/hoard.ts).
+    leaveActHoard(campaignId, "", ended.act, ended.sagaIndex);
   }
   if (transition.began) {
     const began = transition.began;

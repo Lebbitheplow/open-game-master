@@ -154,7 +154,7 @@ export function MarketPanel({
   const genre = useEquipmentGenre();
   const t = useT();
   const [shops, setShops] = useState<ShopView[] | null>(null);
-  const [here, setHere] = useState<{ id: string; name: string } | null>(null);
+  const [here, setHere] = useState<{ id: string; name: string; apart?: boolean } | null>(null);
   const [places, setPlaces] = useState<Named[]>([]);
   const [keepers, setKeepers] = useState<Named[]>([]);
   const [canPrep, setCanPrep] = useState(isDm);
@@ -184,7 +184,7 @@ export function MarketPanel({
 
   useEffect(() => {
     let cancelled = false;
-    readLoad<{ shops?: ShopView[]; here?: { id: string; name: string } | null; places?: Named[]; keepers?: Named[]; canPrep?: boolean }>(t,
+    readLoad<{ shops?: ShopView[]; here?: { id: string; name: string; apart?: boolean } | null; places?: Named[]; keepers?: Named[]; canPrep?: boolean }>(t,
       fetch(`/api/campaigns/${campaignId}/shops`),
       t("The market"),
     ).then((outcome) => {
@@ -557,7 +557,9 @@ export function MarketPanel({
             ) : mySheet && shop.standsHere === false ? (
               <p data-shop-away="" className="text-pretty text-[11px] leading-snug text-stone-500">
                 {shop.locationName
-                  ? t("The party is not at {place}. Its shelf is for looking until they get there.", { place: shop.locationName })
+                  ? here?.apart
+                    ? t("{name} is not at {place}. Its shelf is for looking until they get there.", { name: mySheet.name, place: shop.locationName })
+                    : t("The party is not at {place}. Its shelf is for looking until they get there.", { place: shop.locationName })
                   : t("This shop has no place yet. Its shelf is for looking until it opens where the party is.")}
               </p>
             ) : mySheet && shop.yourHaggle !== null ? (

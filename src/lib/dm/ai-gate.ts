@@ -36,6 +36,8 @@ import { castUnasked } from "@/lib/dm/cast-unasked";
 import { slotRedirect } from "@/lib/dm/cast-redirect";
 import { castSpell } from "@/lib/dm/cast-guard";
 import { spellHeldProblem } from "@/lib/dm/cast-rules";
+import { treasureCall } from "@/lib/dm/hoard";
+import { questPayRefusal } from "@/lib/dm/quest-reward";
 import { resolveSheetRef } from "@/lib/dm/rolls";
 import { healElsewhere, healSourceNamed } from "@/lib/dm/sheet-name-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
@@ -215,7 +217,7 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
     // A won fight's experience is the server's (fightXpTwice below).
     case "award_xp":
     case "party_award": {
-      const twice = fightXpTwice(ctx, name, args);
+      const twice = fightXpTwice(ctx, name, args) ?? questPayRefusal(ctx.campaign, ctx.turn, name, args, ctx.sheetsById);
       // Then by the foes' names, and sized by level (story-xp.ts).
       return twice ? { result: twice } : storyAwardGate(ctx, name, args, rawArguments);
     }
@@ -224,11 +226,12 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
     case "roll_treasure":
     case "move_party": {
       const held = name === "roll_treasure" ? lootLookedOnly(ctx.campaign.id, ctx.turn) : moveUnstated(ctx.campaign.id, ctx.turn, String(args.name ?? ""));
-      return held ? { result: held } : { args: rawArguments };
+      const left = held ?? (name === "roll_treasure" ? treasureCall(ctx.campaign, ctx.turn, args) : null);
+      return left ? { result: left } : { args: rawArguments };
     }
     // Coin a purse does not hold is not paid (coinShort below).
     case "modify_gold": {
-      const short = coinShort(ctx, args) ?? samePurseTwice(ctx, args);
+      const short = coinShort(ctx, args) ?? questPayRefusal(ctx.campaign, ctx.turn, name, args, ctx.sheetsById) ?? samePurseTwice(ctx, args);
       return short ? { result: short } : { args: rawArguments };
     }
     // A question about a thing or a feature uses neither up

@@ -877,6 +877,10 @@ export const SERVER_FEATURES = {
   // the field unread and rests from the hour it is, so the GM's Rest form
   // leaves "Rest until" out there.
   restUntil: true,
+  // A quest keeps the coin promised for it and pays it once, to every hero:
+  // `reward` and `pay` on a quest's POST and PATCH (quest-reward-logic.ts). An
+  // older host drops both unread, so the log offers neither there.
+  questPay: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

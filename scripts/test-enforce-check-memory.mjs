@@ -124,7 +124,14 @@ await test("What a miss means, by the kind of check, and when the same question 
   assert.match(outcomeMeans({ check: { skill: "stealth" }, success: false, missesBefore: 0, guardsBeat: false }), /A miss costs something now: seen or heard.*apply_hazard or apply_damage for harm, pass_time for time lost/);
   assert.match(outcomeMeans({ check: { skill: "persuasion" }, success: false, missesBefore: 0, guardsBeat: false }), /the person is not moved\. Show their answer/);
   assert.match(outcomeMeans({ check: { skill: "athletics" }, success: false, missesBefore: 0, guardsBeat: false, group: true }), /^A failed group check costs the group something now/);
-  assert.equal(outcomeMeans({ check: { skill: "arcana" }, success: true, missesBefore: 3, guardsBeat: true }), null);
+  // A success states a fact (arc run 2026-12-28, #57); a deed's or a word's
+  // success is what happens next, and needs no line of its own.
+  const hit = (skill, untold) => outcomeMeans({ check: { skill }, success: true, missesBefore: 3, guardsBeat: true, untold });
+  assert.match(hit("perception"), /^A success: they find something\. State outright what it is and where.*not that they would have to look closer\.$/);
+  assert.match(hit("nature"), /^A success\..*state outright one new fact/);
+  assert.match(hit("insight", "If it fits here, X."), /what the person wants, fears or keeps back.* If it fits here, X\.$/);
+  assert.equal(hit("stealth"), null);
+  assert.equal(hit("persuasion", "If it fits here, X."), null);
   assert.match(outcomeMeans({ check: { skill: "arcana" }, success: false, missesBefore: 1, guardsBeat: false }), /This is the second miss at the same question: do not ask for the same check again unless something has changed\. Offer another way\.$/);
   assert.match(outcomeMeans({ check: { skill: "arcana" }, success: false, missesBefore: 2, guardsBeat: false }), /This is miss 3 at the same question: it is not rolled again\. The story does not stop here: they get through at a price/);
   assert.match(outcomeMeans({ check: { skill: "arcana" }, success: false, missesBefore: 0, guardsBeat: true }), /stands in the way of the story's current beat, and a miss must not close it\. The story does not stop here/);
@@ -155,7 +162,7 @@ await test("F194: the rite at DC 20, DC 20, then sent at 25 is rolled at 20, and
   assert.equal(third.success, true);
   assert.match(third.dcNote, /^rolled at DC 20, not the 25 sent/);
   assert.equal(lastRoll().dc, 20, "the roll on record carries the DC it was judged at");
-  assert.equal(third.means, undefined);
+  assert.match(third.means, /^A success\. If they were working something, it works/);
 });
 
 await test("With what made it harder said, the higher DC stands, and the table is told why.", async () => {
@@ -221,6 +228,37 @@ await test("F57: a failed group check names a price, and its repeated try keeps 
 
 await test("The tries are rewound with the chapter they were made in.", () => {
   assert.ok(CAMPAIGN_SNAPSHOT_COLUMNS.includes("check_memory_json"));
+});
+
+// Turn b2d1fc of the run: 26, 24 and 13 at the depot, all successes, and the
+// table was told the song was "something the party will have to walk closer to
+// hear".
+await test("#57: a find is a fact, and the storyteller is handed the plan's own nearest clue for it, or its next step", async () => {
+  const { insertStoryClue, setStoryClueDelivered } = await import("../src/lib/db/story-clues.ts");
+  const { setStoryArc } = await import("../src/lib/db/campaigns.ts");
+  setStoryArc(world.campaignId, { premise: "The Waste wakes.", stakes: "All water.", acts: 1, beats: [{ act: 1, text: "Follow the seam.", status: "active", waypoints: [{ kind: "place", text: "The depot's flooded cellar", done: false }] }, { act: 1, text: "Go on east.", status: "pending" }] });
+  const search = () => rolled("What grew over the depot's walls?", tobin, { skill: "perception", difficulty: "hard", reason: "Tobin studies the lattice grown over the depot walls" }, 20);
+  assert.match((await search()).means, /^A success: they find something\..*let it point the way to the story's next step: "The depot's flooded cellar"\.$/);
+  const cave = insertStoryClue(world.campaignId, { revelationId: "r1", text: "A drowned bell rings in the well", target: null });
+  const wall = insertStoryClue(world.campaignId, { revelationId: "r1", text: "The lattice on the depot walls grew from Mother Quill's song", target: null });
+  assert.ok((await search()).means.endsWith(`make it this prepared clue, then story_mark it: "${wall.text}" [clue ${wall.id}].`));
+  for (const clue of [cave, wall]) setStoryClueDelivered(world.campaignId, clue.id, new Date().toISOString(), "told");
+  assert.doesNotMatch((await search()).means, /prepared clue/);
+});
+
+// Turn 698af1: nobody noticed the Curator, and the table read a paragraph on
+// "a figure" in the fourth niche.
+await test("#56: what nobody noticed is answered with what stays untold, from whom, and what to tell instead", async () => {
+  const { unnoticedNote } = await import("../src/lib/dm/check-outcome-logic.ts");
+  await world.invoke("set_npc", { name: "The Curator", attitude: "hostile", trait: "Bronze armor, seven lamps under her skin." });
+  world.dice(20);
+  const missed = (await world.invoke("check_notice", { sense: "perception", againstMonster: "The Curator", light: "bright", reason: "The Curator waits in the fourth niche" })).result;
+  world.clearDice();
+  assert.deepEqual(missed.noticedBy, []);
+  assert.match(missed.note, /^No one notices The Curator: .*The Curator is hidden from Ilvane Merrow, Tobin Brackenhelm: leave them out of the narration altogether\. No figure, no shape, no voice.*Tell the scene as it looks without them\..*request_roll perception, DC \d+/);
+  const plain = (await world.invoke("check_notice", { dc: 30, reason: "a draught behind the shelves" })).result;
+  assert.match(plain.note, /It is hidden from .*unnamed and undescribed, with no hint that something was overlooked/);
+  assert.match(unnoticedNote({ sense: "insight", dc: 14, why: "every passive insight is under DC 14", missedBy: ["Pip"], hidden: "Marla" }), /No one sees through Marla.*Pip takes it as it was said/);
 });
 
 model.close();

@@ -2,7 +2,7 @@ import { campaignSeats, getCampaignById, latestSeq } from "@/lib/db/campaigns";
 import { listChapters } from "@/lib/db/chapters";
 import { listMessagesInSeqRange } from "@/lib/db/messages";
 import { editQuest } from "@/lib/db/quest-arc";
-import { insertQuest, listQuests } from "@/lib/db/quests";
+import { getQuest, insertQuest, listQuests } from "@/lib/db/quests";
 import { currentAct, sagaComplete } from "@/lib/dm/arc-logic";
 import { GUESS_IS_NOT_EVENT } from "@/lib/dm/fact-logic";
 import { tableT } from "@/lib/dm/lend-character";
@@ -10,6 +10,8 @@ import { withLanguage } from "@/lib/dm/table-language-logic";
 import { requestDmMessage } from "@/lib/dm/model";
 import { normalizeObjectives, tickObjective } from "@/lib/dm/quest-logic";
 import { jobAlreadyLogged, parseQuestCheck, questSteps, renderQuestSteps } from "@/lib/dm/quest-check-logic";
+import { payQuestReward, promiseReward } from "@/lib/dm/quest-reward";
+import { readReward } from "@/lib/dm/quest-reward-logic";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { objectiveUnproven } from "@/lib/dm/story-evidence-logic";
 import { passageLines, playSince, storyRecord, unseenPlaces } from "@/lib/dm/story-evidence";
@@ -28,10 +30,11 @@ import { stripReasoningArtifacts } from "@/lib/story-prompt";
 // whose steps are all ticked reads done. With no model, or a reply that
 // cannot be read, no quest changes.
 
-const QUEST_CHECK_SYSTEM = `You keep the quest log of a D&D campaign true to its story. You are given the party's open quests with their open steps, numbered, and what the story has told: the chapters so far, the chapter that just closed, and how it ended. Reply with ONLY a strict JSON object, no code fences, shaped exactly: {"done": [{"step": int, "quote": string}], "taken": {"title": string, "goal": string}|null}
+const QUEST_CHECK_SYSTEM = `You keep the quest log of a D&D campaign true to its story. You are given the party's open quests with their open steps, numbered, and what the story has told: the chapters so far, the chapter that just closed, and how it ended. Reply with ONLY a strict JSON object, no code fences, shaped exactly: {"done": [{"step": int, "quote": string}], "taken": {"title": string, "goal": string, "pay": string}|null, "promised": [{"step": int, "pay": string}]}
 
 done: the steps the story shows as finished, at any time so far, each with a sentence or two copied word for word from the play given to you that tells of it happening. A step you cannot quote is not finished. A step is finished when what it asks for has happened, however it came about: found, learned, delivered, settled, or made impossible to need because the party resolved it another way. Working toward a step is not the step, and neither is planning it, being offered it or hearing of it. An act or a chapter ending finishes no quest by itself. ${GUESS_IS_NOT_EVENT} Reply [] when none is.
-taken: one job somebody asked of the party in the chapter that just closed and the party agreed to take, when it is on no quest listed above: a short title, and as goal one line saying what is to be done, for whom, and what was promised for it. null when there is none, when the party did not agree, or when a listed quest already covers it.`;
+taken: one job somebody asked of the party in the chapter that just closed and the party agreed to take, when it is on no quest listed above: a short title, and as goal one line saying what is to be done, for whom, and what was promised for it; and as pay the coin promised for it, as the story gave it and by whom ("50 gp each from Mira", or "200 gp from Mira" for a sum to share), or "" when no coin was named. null when there is none, when the party did not agree, or when a listed quest already covers it.
+promised: for a listed quest with no pay beside it, the number of any step of it and the coin somebody has promised the party for it, written the same way. Only an amount the story names; coin already handed over counts as part of it. Reply [] when there is none.`;
 
 const CHAPTERS_BEFORE = 8;
 const CHAPTER_BEFORE_CHARS = 300;
@@ -129,6 +132,7 @@ export async function checkQuests(campaignId: string, chapter: ClosedChapter): P
     const t = tableT(campaign);
     const ticked: string[] = [];
     const finished: string[] = [];
+    let promised = false;
     const byQuest = new Map<string, string[]>();
     for (const { at } of claims.filter((claim) => claim.missing === null)) {
       const step = steps[at];
@@ -159,15 +163,36 @@ export async function checkQuests(campaignId: string, chapter: ClosedChapter): P
       }
     }
 
+    // A promise the story made and nobody wrote on its quest.
+    for (const { step, pay } of check.promised) {
+      const quest = getQuest(steps[step].questId);
+      const promise = readReward(pay);
+      if (quest && promise && !quest.reward?.copper) {
+        promiseReward(campaign, quest.id, promise);
+        promised = true;
+      }
+    }
+    // A job done for nobody in particular pays as it is finished; one with a
+    // giver waits until the party meets them (quest-reward.ts settleQuestPay).
+    for (const quest of listQuests(campaignId)) {
+      if (quest.status === "done" && quest.reward?.copper && !quest.reward.from) {
+        payQuestReward(campaign, quest.id);
+      }
+    }
+
     let added: string | null = null;
     const job = check.taken;
     const all = listQuests(campaignId);
     if (job && !jobAlreadyLogged(job, all, campaign.gameSettings.tableLanguage) && all.filter((quest) => quest.status === "active").length < QUEST_LIMIT) {
-      insertQuest({ campaignId, title: job.title, objectives: normalizeObjectives([job.goal]), source: "dm", visibility: "party" });
+      const pay = readReward(job.pay) ?? readReward(job.goal);
+      const quest = insertQuest({ campaignId, title: job.title, objectives: normalizeObjectives([job.goal]), source: "dm", visibility: "party" });
+      if (pay) {
+        promiseReward(campaign, quest.id, pay);
+      }
       added = job.title;
       noteAtTable(campaignId, t("New quest: {title}.", { title: job.title }));
     }
-    if (ticked.length || finished.length || added) {
+    if (ticked.length || finished.length || added || promised) {
       publishEphemeral(campaignId, "quests_updated", { at: Date.now() });
     }
     return { ticked, finished, added };

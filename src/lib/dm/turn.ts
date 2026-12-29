@@ -143,6 +143,7 @@ import { takeBackItemCast } from "@/lib/dm/item-use";
 import { drawStopsCast, intentAnswered, intentCorrection, isStoredCast, returnedCardNote, unresolvedCards } from "@/lib/dm/intent-logic";
 import { claimBeat } from "@/lib/dm/arc";
 import { markActiveBeat, settleEarlyTicks, tickWaypointsFromCalls } from "@/lib/dm/waypoint-tick";
+import { settleQuestPay } from "@/lib/dm/quest-reward";
 import { enforceEngineBoundary } from "@/lib/dm/narration-guard";
 import { noteUnstartedFight, settleFightTold } from "@/lib/dm/fight-told";
 import { UNWRITTEN, type SpokenWords } from "@/lib/language/spoken-logic";
@@ -153,6 +154,7 @@ import { rejoinIfSaid } from "@/lib/dm/party-rejoin";
 import { noteUnrecordedDeeds } from "@/lib/dm/deed-claims";
 import { recordDeclaredDeeds, settleStoryMoves } from "@/lib/dm/story-moves-settle";
 import { itemsReadable, openItems, readItemMoves, settleItemClaims, standingClaims } from "@/lib/dm/item-claims";
+import { salesInPieces } from "@/lib/dm/sale-pieces";
 import { coinBesidePurchases, handOffsBesideRolls, type WaitingCall, rollDecides, rollingBeat, unrecordedItemsPrompt } from "@/lib/dm/item-claims-logic";
 import { callsAfterRoll, heldForRoll, rollPassed, waitsForRoll } from "@/lib/dm/roll-order-logic";
 import type { ItemClaim } from "@/lib/dm/item-read-logic";
@@ -2721,7 +2723,8 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       const merged = mergedCallText(toolCall.name, toolCall.rawArguments);
       return { name: merged.name, args: argsObject(merged.rawArguments) };
     });
-    const handOffsHeld = coinBesidePurchases(replyCalls);
+    const sellerSaid = (id: string) => turnLines(context, turn).filter((line) => line.name === context.sheetsById.get(id)?.name).map((line) => line.content).join("\n");
+    const handOffsHeld = new Map([...salesInPieces(campaign, replyCalls, turnCalls(turn.conversation, []), sellerSaid), ...coinBesidePurchases(replyCalls)]);
     const handOffsBesideRoll = handOffsBesideRolls(replyCalls, whoIs);
     // What waits for rolls of this reply is carried out by the server once
     // those have all come back a success, in the order sent, and refused as it
@@ -3262,6 +3265,11 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   postHeldAutoFails(turn.id);
   finalize(context, turn, failed, spoken);
   if (!failed) {
+    // Pay for a quest is counted on it and shared, and a finished quest pays
+    // what it owes when whoever promised it is there (quest-reward.ts).
+    if (turn.actor === "ai") {
+      settleQuestPay(campaign, turn, spoken.map((entry) => entry.speaker.name));
+    }
     giveCardsBack(campaignId, unresolved, callsMade);
     setJobStage("closing_chapter");
     await maybeCloseChapter(campaignId, { beatCompleted, beatGated });

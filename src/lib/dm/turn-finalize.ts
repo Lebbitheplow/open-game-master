@@ -63,6 +63,7 @@ import { spentTurn, turnLeft } from "@/lib/dm/turn-left";
 import { withoutWrongTurnCalls } from "@/lib/dm/turn-call-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { fightNames, getActiveEncounter } from "@/lib/db/encounters";
+import { markToldLines } from "@/lib/dm/split-told";
 import { settleTableWait } from "@/lib/dm/table-wait";
 import { wakeDm } from "@/lib/dm/wake";
 import { dmTurnTools, dmTurnTuning } from "@/lib/dm/turn-tools";
@@ -206,6 +207,8 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
     handleLocationCall(context.campaign, "move_party", JSON.stringify(owedMove), false, true);
   }
   clearParting(campaignId);
+  // What this reply already played out of theirs is not played again.
+  markToldLines(context.campaign, turn, content);
 
   const lastPlayerInput = playerLinesSinceDm(campaignId).findLast((line) => claimed === null || line.seq < claimed);
   const questRead = lastPlayerInput && !lastPlayerInput.intent && !saidAloud(lastPlayerInput.content) && !lastPlayerInput.content.startsWith("(ooc)")
@@ -338,11 +341,12 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
   // and if they are the whole table the next turn wakes at once.
   // Not while the backstop waits: the turn that would wake would find this
   // one still open (resumeBackstop wakes it).
+  const owesOthers = sceneOwesReply(context.campaign);
   if (backstopHeld) {
     // Woken by resumeBackstop once the pass is done.
   } else if (settleTableWait(campaignId)) {
     wakeDm(campaignId);
-  } else if (sceneOwesReply(context.campaign)) {
+  } else if (owesOthers) {
     // A move by someone elsewhere in a split party waited while this reply
     // was written (issue 951): the next turn cuts to them.
     wakeDm(campaignId);
@@ -376,7 +380,12 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
   forgetToolsSent(turn.id);
   // A fight begun or ended, or a companion who joined, changes the next
   // turn's first message: the narrator reads it now, while the table reads.
-  warmNextTurnFor(campaignId);
+  // Not when the turn that follows cuts to others of a split party: it opens
+  // at another place, and this one's scene read ahead is a read thrown away
+  // in front of it (arc run 2026-12-28, #77).
+  if (!owesOthers) {
+    warmNextTurnFor(campaignId);
+  }
 }
 
 // The next turn's first call as the table stands now, sent ahead when the

@@ -25,6 +25,8 @@ import {
   fullPatchSheetSchema,
   type CharacterSheet,
   type FullPatchSheetInput,
+  fitItemName,
+  namedThing,
 } from "@/lib/schemas/sheet";
 import {
   COPPER_PURSE_MAX,
@@ -138,6 +140,7 @@ import { badArguments, invalidArguments, toolError, type ToolError, type ToolRes
 import { worthProblem } from "@/lib/dm/trade-value";
 import { PLAIN_ITEM_NOTE, coinGrantProblem, findCarriedItem, fittingTags, leftOffNote, notCarried, sentItemTags, srdNameFor } from "@/lib/dm/item-logic";
 import { lightCarriedLight } from "@/lib/dm/light-timers";
+import { stillToBuy } from "@/lib/dm/purchase-count";
 import { isTableGearName } from "@/lib/db/homebrew";
 import { freeSlotsLine, spentSlotRefusal } from "@/lib/dm/cast-rules";
 import { textKey } from "@/lib/language/text-logic";
@@ -706,7 +709,7 @@ export function offerArgsRefusal(campaign: Campaign, toolName: string, input: un
   if (toolName === "modify_gold") {
     return goldInAnotherCoin(args, "No offer was made.");
   }
-  const name = (args.item ?? "").trim().slice(0, 80);
+  const name = fitItemName(args.item ?? "");
   if (!name || !(toolName === "grant_item" || (toolName === "purchase" && args.action === "buy"))) {
     return null;
   }
@@ -1322,7 +1325,9 @@ function dmMutation(
       };
     }
     case "grant_item": {
-      const name = (args.item ?? "").trim().slice(0, 80);
+      // A thing described at length keeps a name a line can hold, and the rest
+      // of the words beside it (schemas/sheet.ts namedThing).
+      const { name, detail } = namedThing(args.item ?? "");
       if (!name) {
         return { result: { error: "grant_item needs an item name.", retry: true } };
       }
@@ -1358,7 +1363,7 @@ function dmMutation(
       const component = args.worth === undefined && !listed.srdName ? componentWorthFor(name) : null;
       const worth = args.worth ?? component?.gp;
       const componentNote = component ? `worth ${component.gp} gp: the SRD price of the component of ${component.spells.join(", ")}` : "";
-      const math = grantItemMath(sheet.equipment, name, args.qty ?? 1, { identified: known, ...listed, tags, worth, ...scroll });
+      const math = grantItemMath(sheet.equipment, name, args.qty ?? 1, { identified: known, ...listed, tags, worth, detail, ...scroll });
       const noRoom = grantProblem(sheet.name, sheet.equipment, math.equipment, name) ?? capacityProblem(sheet, math.equipment, name);
       if (noRoom) {
         return { result: noRoom };
@@ -1624,7 +1629,7 @@ function dmMutation(
           summary: outcome.event,
         });
       }
-      return { result: fitted.leftOff.length ? { ...outcome.result, tags: leftOffNote(itemName, fitted.leftOff) } : outcome.result };
+      return { result: { ...outcome.result, ...(fitted.leftOff.length ? { tags: leftOffNote(itemName, fitted.leftOff) } : {}), ...(action === "buy" ? stillToBuy(campaign, sheet, itemName) : {}) } };
     }
     case "use_resource": {
       const unasked = characterCallUnasked(campaign.id, getDmTurn(turnId), rawArguments, "characterId");

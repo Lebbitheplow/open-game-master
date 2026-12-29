@@ -17,6 +17,7 @@ import { currentTurnId } from "@/lib/dm/job-control";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { fightingParty } from "@/lib/dm/party-budget";
 import { comingTo } from "@/lib/dm/party-rejoin-logic";
+import { oneSceneMove, type OneScene } from "@/lib/dm/same-site";
 import {
   awayIdsOf,
   cutDue,
@@ -246,14 +247,18 @@ export function clearParting(campaignId: string) {
 // (turn.ts, the arrival check).
 export function partingOwed(campaign: Campaign): { name: string; characterIds: string[] } | null {
   const now = partingNow(campaign);
-  return now?.to && !getActiveEncounter(campaign.id) ? { name: now.to, characterIds: now.goes.map((sheet) => sheet.id) } : null;
+  if (!now?.to || getActiveEncounter(campaign.id)) {
+    return null;
+  }
+  const characterIds = now.goes.map((sheet) => sheet.id);
+  // An errand in the same town, or a doorway, was one scene (same-site.ts):
+  // the server parts nobody over it either.
+  const present = [...now.stays, ...now.goes].map((sheet) => sheet.id);
+  return oneSceneMove(campaign, { to: now.to, partOf: "", distance: null, goers: characterIds, present }) ? null : { name: now.to, characterIds };
 }
 
-// One move_party read against who is where, before the place changes. Null
-// when the whole party is together and stays so: nothing to keep.
-export function planPartyMove(campaign: Campaign, refs: unknown, to: string, from: string, byPerson: boolean): PartyMove | null {
-  const party = members(campaign);
-  const away = getParty(campaign.id).away;
+// Who a move_party names, as ids: none for a move of everyone in the scene.
+function whoGoes(campaign: Campaign, party: readonly CharacterSheet[], refs: unknown, to: string, from: string, byPerson: boolean): { named: string[]; all: boolean } {
   const wanted = Array.isArray(refs) ? refs.filter((ref): ref is string => typeof ref === "string").map((ref) => ref.trim()) : [];
   // "everyone" is the whole party in play, wherever each of them is: the one
   // call that puts a split party together (party-split-logic.ts EVERYONE).
@@ -262,7 +267,24 @@ export function planPartyMove(campaign: Campaign, refs: unknown, to: string, fro
   // The AI's move of "everyone", in a turn whose players parted the party
   // (readParting): a move of those who go.
   const parting = byPerson || said.length || samePlaceName(to, from) ? null : partingNow(campaign);
-  const named = parting ? parting.goes.map((sheet) => sheet.id) : said;
+  return { named: parting ? parting.goes.map((sheet) => sheet.id) : said, all };
+}
+
+// A move of some of those in the scene to a place that is part of where they
+// are: nobody parts (same-site.ts). Null for any other move.
+export function errandMove(campaign: Campaign, refs: unknown, to: { name: string; partOf: string; distance: string | null; scene?: string }, from: string): OneScene | null {
+  const party = members(campaign);
+  const { named } = whoGoes(campaign, party, refs, to.name, from, false);
+  const present = inScene(getParty(campaign.id).away, party).map((sheet) => sheet.id);
+  return named.length ? oneSceneMove(campaign, { to: to.name, partOf: to.partOf, distance: to.distance, scene: to.scene, goers: named, present }) : null;
+}
+
+// One move_party read against who is where, before the place changes. Null
+// when the whole party is together and stays so: nothing to keep.
+export function planPartyMove(campaign: Campaign, refs: unknown, to: string, from: string, byPerson: boolean): PartyMove | null {
+  const party = members(campaign);
+  const away = getParty(campaign.id).away;
+  const { named, all } = whoGoes(campaign, party, refs, to, from, byPerson);
   if (!away.length && !named.length) {
     return null;
   }
