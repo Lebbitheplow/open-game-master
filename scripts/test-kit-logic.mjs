@@ -97,6 +97,32 @@ test("the weapons a text names: whole names, either number, first named first, a
   assert.deepEqual(names(kitNamed("Sie tragen Spear und Mace, nie mehr.", [scimitar])), ["Spear", "Mace"]);
 });
 
+test("a weapon's name used for what a creature does arms nobody", () => {
+  for (const text of [
+    "They dart from cover to cover, and maul the weakest.",
+    "Darts in, stabs, and darts out again.",
+    "Whips its allies into a frenzy.",
+    "Flails wildly when hurt.",
+    "It spears whoever stands alone.",
+    "Rushes in to club the leader first.",
+    "They will sling anything they can lift, then dart away.",
+  ]) {
+    assert.deepEqual(names(kitNamed(text, [scimitar, shortbow])), [], text);
+  }
+  // The same words as things, however the list is written.
+  for (const [text, wanted] of [
+    ["Clubs, spears, a few slings.", ["Club", "Spear", "Sling"]],
+    ["Slings from the ridge, then clubs up close.", ["Sling", "Club"]],
+    ["Throws darts from cover, keeps a whip for the hounds", ["Dart", "Whip"]],
+    ["One flail, two mauls and a lance", ["Flail", "Maul", "Lance"]],
+    ["Armed with darts; the chief has a spear in each hand.", ["Dart", "Spear"]],
+    ["They dart from cover to cover with a dart in hand.", ["Dart"]],
+    ["Club or spear", ["Club", "Spear"]],
+  ]) {
+    assert.deepEqual(names(kitNamed(text, [scimitar, shortbow])), wanted, text);
+  }
+});
+
 test("a weapon takes the place of the block's weapon of its own kind, and of nothing else", () => {
   assert.equal(attackReplaced([scimitar, shortbow], weapon("Spear")), scimitar);
   assert.equal(attackReplaced([scimitar, shortbow], weapon("Sling")), shortbow);

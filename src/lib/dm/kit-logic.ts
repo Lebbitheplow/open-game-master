@@ -10,7 +10,8 @@
 // words. Each weapon of the SRD's table it names that the block does not
 // already print as an attack is a weapon its copies may carry ("armed with
 // whatever came to hand: clubs, spears, a few slings, and one longsword").
-// No word of the text is read but those names, as preferred-attack-logic.ts
+// No word of the text is read but those names (and, beside the few that are
+// verbs too, whether they are used as one), as preferred-attack-logic.ts
 // reads it for the attacks a creature reaches for, so a text in any
 // language is read alike, and a block that names no such weapon fights as
 // printed: a creature from the books costs nothing and changes nothing.
@@ -52,6 +53,31 @@ const average = (dice: string) => {
 // An attack's name without the tag a block prints in brackets or a "+1".
 const bareName = (name: string) => name.replace(/\([^)]*\)/g, " ").replace(/^\s*[+-]\d+\s+/, "").trim();
 
+// The weapons whose names are also what a creature does ("they dart from
+// cover to cover, and maul the weakest"): said so, the word arms nobody.
+// English alone has the trouble, since the table's names are English.
+const DOING = new Set(["club", "dart", "flail", "lance", "maul", "sling", "spear", "whip"]);
+const DOER = /(?:^|\s)(?:they|it|he|she|who|will|would|can|could|may|might|must|never|always|often)\s+$/i;
+const DONE_TO = /^\s+(?:the|a|an|its|their|his|her|them|him|it|any|anyone|anybody|everyone|whoever|wildly|blindly|madly)\b/i;
+const CLAUSE_OPENS = /(?:^|[.;:!?]|\b(?:and|then))\s*$/i;
+const MOVES_OFF = /^\s+(?:away|back|out|off|in|into|between|through|past|around|about|behind|forward|from cover to)\b/i;
+
+// Where a text names the weapon as a thing, offsets into the text.
+function weaponOffsets(text: string, weapon: Pick<SrdWeapon, "name">): number[] {
+  const forms = pluralForms(weapon.name);
+  const key = textKey(weapon.name);
+  if (!DOING.has(key)) {
+    return forms.flatMap((form) => phraseOffsets(text, form));
+  }
+  return [...text.matchAll(namesPattern(forms, "giu"))].flatMap((match) => {
+    const before = text.slice(0, match.index);
+    const after = text.slice(match.index + match[0].length);
+    const infinitive = textKey(match[0]) === key && /\bto\s+$/i.test(before);
+    const done = DOER.test(before) || infinitive || DONE_TO.test(after) || (CLAUSE_OPENS.test(before) && MOVES_OFF.test(after));
+    return done ? [] : [match.index];
+  });
+}
+
 // The weapons an author's text names, first named first, each once: whole,
 // in the singular or the plural ("slings" is the Sling), never the weapon
 // whose name only holds the word ("club" is no Greatclub). One the block
@@ -63,7 +89,7 @@ export function kitNamed(text: string, attacks: ReadonlyArray<Pick<EnemyAttack, 
   }
   const printed = new Set(attacks.map((attack) => textKey(bareName(attack.name))));
   return KIT_WEAPONS.map((weapon, index) => {
-    const offsets = pluralForms(weapon.name).flatMap((form) => phraseOffsets(text, form));
+    const offsets = weaponOffsets(text, weapon);
     return { weapon, index, at: offsets.length ? Math.min(...offsets) : -1 };
   })
     .filter((entry) => entry.at >= 0 && !printed.has(textKey(entry.weapon.name)))
