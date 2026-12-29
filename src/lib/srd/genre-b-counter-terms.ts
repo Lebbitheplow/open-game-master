@@ -17,6 +17,8 @@ type Terms = {
   passive?: boolean;
   // The holder's state a use asks for (src/lib/srd/counter-rules.ts counterGate).
   requires?: "below_half";
+  // Used only in a fight (counterGate, the card's shut reason and the tool's refusal).
+  fightOnly?: boolean;
 };
 
 const GENRE_B_COUNTER_TERMS: Record<string, Terms> = {
@@ -50,6 +52,10 @@ const GENRE_B_COUNTER_TERMS: Record<string, Terms> = {
   steampunk_overpressure_valve: { upgrades: [{ match: "Perpetual Motion", uses: 2 }] },
   steampunk_catalyst_stone: { upgrades: [{ match: "Improved Catalyst", uses: 3 }] },
   steampunk_overclock: { upgrades: [{ match: "Fourth Gadget", uses: 2 }] },
+  // Used on the holder's own turn in a fight: the cantrip a surge moves to
+  // the bonus action is the turn's (src/lib/dm/resource-turn.ts castMarkCharge).
+  post_apocalyptic_surge_of_change: { fightOnly: true },
+  steampunk_surge_casting: { fightOnly: true },
 };
 
 // The terms one generated row takes, its own upgrade lines kept.

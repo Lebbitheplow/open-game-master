@@ -2212,7 +2212,8 @@
    "uses": 1,
    "ability": "wis",
    "recharge": "long",
-   "guidance": "Casting an enchantment spell of 1st level or higher as a bonus action instead of an action. Spend it with use_resource on their turn; the next such spell they cast this turn then takes the bonus action."
+   "guidance": "Casting an enchantment spell of 1st level or higher as a bonus action instead of an action. Spend it with use_resource on their turn; the next such spell they cast this turn then takes the bonus action.",
+   "fightOnly": true
   },
   {
    "id": "sub_cauterizing_flames",
