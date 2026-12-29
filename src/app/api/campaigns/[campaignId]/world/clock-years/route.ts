@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { listChapters } from "@/lib/db/chapters";
 import { getClock } from "@/lib/db/clock";
 import { getClockYears, setClockYears } from "@/lib/db/clock-years";
@@ -28,7 +28,7 @@ function answer(campaignId: string) {
 
 export async function GET(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId, request);
+  const context = await requireGmSide(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -48,7 +48,7 @@ const settingSchema = z.object({
 export async function PUT(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
   const t = requestT(request);
-  const context = await requireStoryAuthority(campaignId, request);
+  const context = await requireGmSide(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -64,7 +64,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ camp
 // Back to no setting: every chapter returns to the band.
 export async function DELETE(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId, request);
+  const context = await requireGmSide(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }

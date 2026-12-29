@@ -406,4 +406,19 @@ for (const locale of ["fr", "es", "de", "zh", "tr", "ru"]) {
   assert.notEqual(transcript, log, `${locale} names Story's Log and Transcript tabs alike: ${log}`);
 }
 
+// The app is Open Game Master and the seat is the GM.
+// No catalog says the old name or the old title, but for the
+// book's own title and the invite code's prefix. The bundled backgrounds and
+// the picture models' notes are shown as written.
+{
+  const OLD = /(?<![\p{L}_-])(?:ODM|DMs?)(?![\p{L}_-])|Dungeon Master(?!['’]s Guide)|Мастер подземелий|Zindan Efendisi|地下城主(?!指南)/u;
+  const read = (file) => JSON.parse(fs.readFileSync(new URL(`../src/lib/${file}`, import.meta.url), "utf8"));
+  const shown = (value) => (typeof value === "string" ? [value] : value && typeof value === "object" ? Object.entries(value).flatMap(([key, entry]) => (key.startsWith("_") ? [] : shown(entry))) : []);
+  for (const file of [...["fr", "es", "de", "zh", "tr", "ru"].map((locale) => `i18n/${locale}.json`), "srd/backgrounds.json", "image-models/verified.json"]) {
+    // Spanish names the book as its own tables print it.
+    const lines = shown(read(file)).map((line) => line.replace(/Guía del (?:DM|Dungeon Master)/g, ""));
+    assert.deepEqual(lines.filter((line) => OLD.test(line)).map((line) => line.slice(0, 120)), [], `${file} still says the old name`);
+  }
+}
+
 console.log("test-i18n-gettext: all assertions and catalog placeholder checks passed");

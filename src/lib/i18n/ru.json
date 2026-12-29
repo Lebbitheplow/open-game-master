@@ -3438,7 +3438,7 @@
     "Every line has a known weight.": "Вес каждой строки известен.",
     "Every link drawn as a web, a family tree read off the family words, and a chain of command read off the chain words. Switch to what people believe to see the world as the players will hear it.": "Все связи показаны как сеть; родственные отношения образуют родословную, а подчинение — иерархию. Переключитесь на представления жителей, чтобы увидеть мир таким, каким о нём услышат игроки.",
     "Every melee weapon hit you land deals an extra 1d8 radiant damage, with no spell slot needed.": "Каждое ваше попадание рукопашным оружием причиняет дополнительно 1d8 урона излучением без расходования ячейки заклинания.",
-    "Every model Open Game Master can paint with on ComfyUI. Times are per picture once the model is loaded, timed with its own portrait, creature and scene prompts at 1024 px; the first picture after switching models also loads it from disk. Add a model's files to ComfyUI, then Refresh.": "Все модели, с которыми ODM может создавать изображения через ComfyUI. Время указано на одно изображение после загрузки модели; замеры проводятся по штатным запросам ODM для портретов, существ и сцен с разрешением 1024 px. Первая картинка после смены модели также требует загрузки с диска. Добавьте файлы модели в ComfyUI и нажмите «Обновить».",
+    "Every model Open Game Master can paint with on ComfyUI. Times are per picture once the model is loaded, timed with its own portrait, creature and scene prompts at 1024 px; the first picture after switching models also loads it from disk. Add a model's files to ComfyUI, then Refresh.": "Все модели, с которыми Open Game Master может создавать изображения через ComfyUI. Время указано на одно изображение после загрузки модели; замеры проводятся по штатным запросам Open Game Master для портретов, существ и сцен с разрешением 1024 px. Первая картинка после смены модели также требует загрузки с диска. Добавьте файлы модели в ComfyUI и нажмите «Обновить».",
     "Every name the world uses has an entry.": "Для каждого имени, встречающегося в мире, есть запись.",
     "Every number and how it is made appears here once your hero has a class, an ancestry, a background and six scores.": "Здесь появятся все числа и их расчёты, когда у героя будут класс, происхождение, предыстория и шесть значений характеристик.",
     "Every number on the sheet and how it is made": "Все числа листа персонажа и расчёт каждого из них",
@@ -3590,7 +3590,7 @@
     "Fast Hands: a bonus action.": "Быстрые руки: бонусное действие.",
     "Fast answers sooner at a premium price; the default keeps today's speed and cost.": "Fast отвечает быстрее за дополнительную плату; режим по умолчанию сохраняет нынешнюю скорость и стоимость.",
     "Fast answers sooner for about twice the price per token (2x to 2.5x of a Codex or Claude plan's usage, paid from usage credits on Claude). It applies to every campaign this setting serves.": "Fast отвечает быстрее примерно за двойную цену за токен (в 2x–2.5x больше расхода лимита плана Codex или Claude; у Claude списываются кредиты использования). Применяется ко всем кампаниям с этой настройкой.",
-    "Fast is offered on OpenAI's own API (api.openai.com). Other OpenAI-compatible servers, OpenRouter and local models have no Fast tier Open Game Master can ask for.": "Fast доступен в собственном API OpenAI (api.openai.com). Другие OpenAI-совместимые серверы, OpenRouter и локальные модели не имеют режима Fast, который ODM мог бы запросить.",
+    "Fast is offered on OpenAI's own API (api.openai.com). Other OpenAI-compatible servers, OpenRouter and local models have no Fast tier Open Game Master can ask for.": "Fast доступен в собственном API OpenAI (api.openai.com). Другие OpenAI-совместимые серверы, OpenRouter и локальные модели не имеют режима Fast, который Open Game Master мог бы запросить.",
     "Fastest": "Быстрее всего",
     "Fate rattles in the cup…": "Судьба гремит в стаканчике…",
     "Favored by the Gods": "Любимчик богов",
@@ -4477,7 +4477,7 @@
     "In play": "Игра идёт",
     "In so far: {list}": "Уже бросили: {list}",
     "In spellbook": "В книге заклинаний",
-    "In the Open Game Master repository on that computer, run the setup once. It asks for the token above.": "В репозитории ODM на этом компьютере один раз выполните настройку. Скрипт запросит токен выше.",
+    "In the Open Game Master repository on that computer, run the setup once. It asks for the token above.": "В репозитории Open Game Master на этом компьютере один раз выполните настройку. Скрипт запросит токен выше.",
     "In the lobby": "В лобби",
     "In use": "Используется",
     "In use: {fallback}, the server's start-up setting (.env.server or its built-in default). Type here to replace it.": "Используется: {fallback}, параметр запуска сервера (.env.server или встроенное значение). Введите здесь новое значение, чтобы заменить его.",
@@ -4908,8 +4908,8 @@
     "Lenient": "Снисходительный",
     "Leopard": "Леопард",
     "Less": "Меньше",
-    "Let an agent you already have, Claude Code, Codex, opencode, Grok Build or Pi, narrate the tables on its own sign-in. It is started with none of its own tools: the only thing it can touch is the table's rules engine, turn by turn, under the same rules and caps as the built-in storyteller. Open Game Master never asks for or stores its password or key.": "Позвольте уже установленному агенту — Claude Code, Codex, opencode, Grok Build или Pi — самостоятельно вести повествование, используя свою авторизацию. Он запускается без собственных инструментов: ему доступен только игровой движок правил, ход за ходом, с теми же ограничениями, что и у встроенного рассказчика. ODM никогда не запрашивает и не сохраняет его пароль или ключ.",
-    "Let an agent you already have, Claude Code, Codex, opencode, Grok Build, Pi or the Antigravity CLI, narrate the tables on its own sign-in. It is started with none of its own tools: the only thing it can touch is the table's rules engine, turn by turn, under the same rules and caps as the built-in storyteller. ODM never asks for or stores its password or key.": "Позвольте уже установленному агенту — Claude Code, Codex, opencode, Grok Build, Pi или Antigravity CLI — вести игры с использованием собственной авторизации. Агент запускается без собственных инструментов: он может обращаться только к игровому движку правил, ход за ходом, с теми же правилами и ограничениями, что у встроенного ИИ-мастера. ODM не запрашивает и не хранит его пароль или ключ.",
+    "Let an agent you already have, Claude Code, Codex, opencode, Grok Build or Pi, narrate the tables on its own sign-in. It is started with none of its own tools: the only thing it can touch is the table's rules engine, turn by turn, under the same rules and caps as the built-in storyteller. Open Game Master never asks for or stores its password or key.": "Позвольте уже установленному агенту — Claude Code, Codex, opencode, Grok Build или Pi — самостоятельно вести повествование, используя свою авторизацию. Он запускается без собственных инструментов: ему доступен только игровой движок правил, ход за ходом, с теми же ограничениями, что и у встроенного рассказчика. Open Game Master никогда не запрашивает и не сохраняет его пароль или ключ.",
+    "Let an agent you already have, Claude Code, Codex, opencode, Grok Build, Pi or the Antigravity CLI, narrate the tables on its own sign-in. It is started with none of its own tools: the only thing it can touch is the table's rules engine, turn by turn, under the same rules and caps as the built-in storyteller. ODM never asks for or stores its password or key.": "Позвольте уже установленному агенту — Claude Code, Codex, opencode, Grok Build, Pi или Antigravity CLI — вести игры с использованием собственной авторизации. Агент запускается без собственных инструментов: он может обращаться только к игровому движку правил, ход за ходом, с теми же правилами и ограничениями, что у встроенного ИИ-мастера. Open Game Master не запрашивает и не хранит его пароль или ключ.",
     "Let another player play them": "Передать управление другому игроку",
     "Let anyone act": "Разрешить действовать всем",
     "Let characters take levels in a second or third class at level-up (5e multiclassing, prerequisites enforced)": "Разрешить при повышении уровня получать уровни второго или третьего класса (мультиклассирование 5e с проверкой требований)",
@@ -5779,7 +5779,7 @@
     "No class chosen": "Класс не выбран",
     "No class here fits that exactly; every class is in the grid below.": "Ни один класс здесь не подходит точно под этот выбор; все классы представлены в таблице ниже.",
     "No close matches to review. New ones appear here as the GM names people.": "Нет похожих записей для проверки. Новые появятся здесь, когда мастер упомянет персонажей.",
-    "No content pack on this server: your own homebrew, Open Game Master's feats and backgrounds, and the bundled SRD's spells, magic items, species and subclasses are what you can start from.": "На сервере нет набора материалов. Вы можете использовать собственный авторский контент, черты и предыстории ODM, а также заклинания, магические предметы, виды существ и подклассы из встроенной SRD.",
+    "No content pack on this server: your own homebrew, Open Game Master's feats and backgrounds, and the bundled SRD's spells, magic items, species and subclasses are what you can start from.": "На сервере нет набора материалов. Вы можете использовать собственный авторский контент, черты и предыстории Open Game Master, а также заклинания, магические предметы, виды существ и подклассы из встроенной SRD.",
     "No cookies or tracking technologies.": "Без файлов cookie и технологий отслеживания.",
     "No copy is made.": "Копия не создаётся.",
     "No copy was made. Check the connection and try again.": "Копия не создана. Проверьте соединение и повторите попытку.",
@@ -5993,8 +5993,8 @@
     "Not found at this table any more": "Больше не найдено в этой игре",
     "Not found.": "Не найдено.",
     "Not in a campaign yet.": "Пока не участвует в кампании.",
-    "Not in the catalog, and its name does not say it paints. Open Game Master will try it as a picture model.": "Нет в каталоге, а по названию нельзя определить, что это генератор изображений. ODM попробует использовать её как модель изображений.",
-    "Not in the catalog; Open Game Master will try it as typed.": "Нет в каталоге; ODM попробует использовать введённое имя.",
+    "Not in the catalog, and its name does not say it paints. Open Game Master will try it as a picture model.": "Нет в каталоге, а по названию нельзя определить, что это генератор изображений. Open Game Master попробует использовать её как модель изображений.",
+    "Not in the catalog; Open Game Master will try it as typed.": "Нет в каталоге; Open Game Master попробует использовать введённое имя.",
     "Not in the list": "Нет в списке",
     "Not in whole: {list}": "Перенесено не полностью: {list}",
     "Not installed": "Не установлено",
@@ -6278,7 +6278,6 @@
     "Number colour": "Цвет цифр",
     "Number outline": "Контур цифр",
     "Numbers": "Числа",
-    "ODM Board": "Игровое поле ODM",
     "OK": "ОК",
     "OOC": "Вне роли",
     "OOC is the safe channel for that discussion: it never wakes the GM, and it still works while the floor is locked during narration. Sometimes the GM puts one player in the spotlight and waits for them, and a banner will tell you when that is why you cannot act.": "Для такого обсуждения безопасно использовать внеигровой канал: он не вызывает Мастера и работает даже тогда, когда ход заблокирован во время повествования. Иногда Мастер сосредоточивается на одном игроке и ждёт именно его; баннер сообщит, если из-за этого вы временно не можете действовать.",
@@ -9277,7 +9276,6 @@
     "The AI services this campaign plays with, chosen by whoever runs the story.": "ИИ-сервисы этой кампании, выбранные ведущим истории.",
     "The Cast": "Действующие лица",
     "The Courtier": "Придворный",
-    "The DM is steering the view": "Мастер подземелий управляет обзором",
     "The Dungeon Master's Guide, as far as the SRD opens it: hazards to run and every magic item.": "«Руководство Мастера» в пределах открытых материалов SRD: опасности и все магические предметы.",
     "The GM": "Мастер",
     "The GM adds another red string to the murder board…": "Мастер добавляет красную нить на доску расследования…",
@@ -9777,7 +9775,7 @@
     "The preview of what the board turns into when imported into a campaign: lore, quests, prepared fights, GM notes and the story arc.": "Предварительный обзор того, во что превратится доска после импорта в кампанию: сведения о мире, задания, подготовленные бои, заметки Мастера и сюжетная арка.",
     "The printed block": "Блок правил из печатного источника",
     "The probe request failed without an answer.": "Пробный запрос завершился без ответа.",
-    "The program answered without calling Open Game Master's tool, so it cannot run a table.": "Программа ответила, не вызвав инструмент ODM, поэтому она не может вести игру за столом.",
+    "The program answered without calling Open Game Master's tool, so it cannot run a table.": "Программа ответила, не вызвав инструмент Open Game Master, поэтому она не может вести игру за столом.",
     "The program did not answer.": "Программа не ответила.",
     "The program stopped after the tool call.": "Программа остановилась после вызова инструмента.",
     "The program's own default": "Режим программы по умолчанию",
@@ -10070,7 +10068,7 @@
     "This Storyboard writes the campaign's story arc, and AI Story Setup is on. When the adventure begins, Story Setup writes its own premise, opening scene and secret outline. It is given your arc to build from, but its opening can still differ from the one you prepared. Turn it off to begin from your imported story; the AI still narrates.": "Эта раскадровка задаёт сюжетную арку кампании, а настройка истории ИИ включена. При старте приключения ИИ создаст собственную завязку, начальную сцену и тайный план. Он учтёт вашу арку, но начало может отличаться от подготовленного. Отключите настройку истории ИИ, чтобы начать с импортированного сюжета; ИИ продолжит вести повествование.",
     "This account is scheduled for deletion on {date}. Everything it owns goes with it.": "Удаление этой учётной записи запланировано на {date}. Все принадлежащие ей данные также будут удалены.",
     "This account will be permanently deleted on {date}. Until then everything still works, and you can call it off.": "Эта учётная запись будет безвозвратно удалена {date}. До этого момента всё продолжит работать, и вы сможете отменить удаление.",
-    "This agent program has no Fast setting Open Game Master can choose.": "У этой программы-агента нет настройки Fast, которую ODM мог бы выбрать.",
+    "This agent program has no Fast setting Open Game Master can choose.": "У этой программы-агента нет настройки Fast, которую Open Game Master мог бы выбрать.",
     "This ally joins the party as a character you play from the GM console. In combat their turn waits for you: act for them, then end the turn. They start at the party's level.": "Этот союзник присоединится к отряду как персонаж, которым вы управляете через консоль Мастера. В бою его ход будет ждать вас: выполните действия за него и завершите ход. Он начнёт на уровне отряда.",
     "This ally joins the party as an AI companion the GM plays. They start at the party's level.": "Этот союзник присоединится к отряду как ИИ-спутник под управлением Мастера. Он начнёт на уровне отряда.",
     "This answer cites nothing on file. Treat it as a starting point and check it against a book before it settles anything at the table.": "В ответе нет ссылок на имеющиеся материалы. Считайте его отправной точкой и сверьтесь с книгой, прежде чем применять его за игровым столом.",
@@ -10131,7 +10129,7 @@
     "This needs {need}, and this server has none set up. The other ways in here work without it.": "Для этого требуется {need}, но на сервере это не настроено. Остальными способами можно воспользоваться и без него.",
     "This outline is too close to the number colour to see, so the dice leave it out.": "Цвет контура слишком близок к цвету цифр, поэтому на кубиках он не отображается.",
     "This page is written in plain language and is not legal advice. If you run a public or commercial server, get advice that fits your situation.": "Страница написана понятным языком и не является юридической консультацией. При запуске публичного или коммерческого сервера обратитесь за консультацией с учётом ваших обстоятельств.",
-    "This page was opened at {url}, which is not HTTPS, and the receiver only talks to Open Game Master over HTTPS. Open Settings through the server's HTTPS address, then connect again, so the receiver file names that address.": "Эта страница открыта по адресу {url}, который не использует HTTPS, а приёмник общается с ODM только по HTTPS. Откройте настройки через HTTPS-адрес сервера, затем подключитесь снова, чтобы файл приёмника использовал правильный адрес.",
+    "This page was opened at {url}, which is not HTTPS, and the receiver only talks to Open Game Master over HTTPS. Open Settings through the server's HTTPS address, then connect again, so the receiver file names that address.": "Эта страница открыта по адресу {url}, который не использует HTTPS, а приёмник общается с Open Game Master только по HTTPS. Откройте настройки через HTTPS-адрес сервера, затем подключитесь снова, чтобы файл приёмника использовал правильный адрес.",
     "This passage was not read aloud. {reason}": "Этот отрывок не был озвучен. {reason}",
     "This photo is used as-is.": "Эта фотография будет использована без изменений.",
     "This photo is used as-is; no portrait is painted for you.": "Эта фотография будет использована без изменений; портрет не будет создан автоматически.",
@@ -24657,7 +24655,7 @@
       "tour": "Слева показаны портреты, хиты и классы всех героев; текущий участник хода подсвечен. Нажмите на карточку, чтобы открыть отряд."
     },
     "Every model Open Game Master can paint with on ComfyUI. Times are per picture once the model is loaded, timed with its own portrait, creature and scene prompts at 1024 px; the first picture after switching models also loads it from disk. Add a model's files to ComfyUI, then Refresh.": {
-      "admin.comfy.intro": "Все модели, с помощью которых ODM может создавать изображения в ComfyUI. Время указано для одной картинки после загрузки модели и измерено на собственных запросах ODM для портретов, существ и сцен в разрешении 1024 пикселя. При первой генерации после смены модели она также загружается с диска. Добавьте файлы модели в ComfyUI, затем нажмите «Обновить»."
+      "admin.comfy.intro": "Все модели, с помощью которых Open Game Master может создавать изображения в ComfyUI. Время указано для одной картинки после загрузки модели и измерено на собственных запросах Open Game Master для портретов, существ и сцен в разрешении 1024 пикселя. При первой генерации после смены модели она также загружается с диска. Добавьте файлы модели в ComfyUI, затем нажмите «Обновить»."
     },
     "Every other tab": {
       "tour": "Все остальные вкладки"
@@ -29451,7 +29449,7 @@
       "workshop.system": "Нет атак и дополнительного урона за раунд: на своём ходу это чудовище ничего не будет делать."
     },
     "No content pack on this server: your own homebrew, Open Game Master's feats and backgrounds, and the bundled SRD's spells, magic items, species and subclasses are what you can start from.": {
-      "workshop.option": "На сервере нет набора материалов. Вы можете использовать собственный авторский контент, черты и предыстории ODM, а также заклинания, магические предметы, виды существ и подклассы из встроенной SRD."
+      "workshop.option": "На сервере нет набора материалов. Вы можете использовать собственный авторский контент, черты и предыстории Open Game Master, а также заклинания, магические предметы, виды существ и подклассы из встроенной SRD."
     },
     "No damage and no condition: a failed save costs nothing.": {
       "workshop.system": "Нет урона и состояния: провал спасброска не имеет последствий."
