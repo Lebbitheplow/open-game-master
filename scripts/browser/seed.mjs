@@ -7207,6 +7207,40 @@ const townWordTables = {};
   }
 }
 
+// Words said as a fight breaks out (195-kept-deeds): two heroes and a friend
+// of theirs in one room, no fight yet, and Corin's post already waiting. The
+// scenario sends Wren's, and the storyteller opens the fight on both.
+const keptTables = {};
+{
+  const { upsertCurrentLocation } = await import("../../src/lib/db/locations.ts");
+  const { upsertNpc } = await import("../../src/lib/db/npcs.ts");
+  const PLACE = "The Glass Scriptorium";
+  const FRIEND = "Mother Quill";
+  const CORIN_SAYS = "I attack the goblin with my longsword before it reaches her!";
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Before the Bell (${viewport})`,
+      description: "A goblin in a scriptorium, and someone to stand in front of.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 5,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) throw new Error(`could not seat the second player at ${table.title}: ${seated.error}`);
+    campaigns.setCampaignStatus(table.id, "active");
+    const wren = sheets.createSheet(table.id, world.owner.id, 5, heroInput({ name: "Wren Hale", class: "fighter", level: 5 }));
+    const corin = sheets.createSheet(table.id, player.id, 5, heroInput({ name: "Corin Vale", class: "fighter", level: 5 }));
+    upsertCurrentLocation({ campaignId: table.id, name: PLACE, layoutDescription: "Long tables of green glass under a high window." });
+    upsertNpc({ campaignId: table.id, name: FRIEND, attitude: "friendly", location: PLACE });
+    const post = (entry) => messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), ...entry });
+    post({ authorType: "dm", speech: [], content: "Mother Quill lays her pen down. Behind her the far door bursts, and a goblin comes over the tables with a knife." });
+    post({ authorType: "player", userId: player.id, characterId: corin.id, content: CORIN_SAYS });
+    keptTables[viewport] = { id: table.id, wren: wren.id, corin: corin.id, friend: FRIEND, corinSays: CORIN_SAYS };
+  }
+}
+
 // The arc card's long heading (194-arc-card-heading): a story plan with
 // planned events, whose heading "Planned events (may never fire)" is wider
 // than the narrow desktop panel. One table a viewport.
@@ -7253,6 +7287,7 @@ const ids = {
   storyEndTables,
   flowTables,
   townWordTables,
+  keptTables,
   arcCardTables,
   intentTables,
   canyonTables,
@@ -7545,6 +7580,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(formTables).map(([viewport, table]) => [table.id, `Form Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(enemyMoves).map(([viewport, table]) => [table.id, `Enemy Moves Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(dominate).flatMap(([viewport, table]) => [[table.id, `Dominate Table (${viewport})`], [table.heldId, `Held Table (${viewport})`]])),
+    ...Object.fromEntries(Object.entries(keptTables).map(([viewport, table]) => [table.id, `Before the Bell (${viewport})`])),
     ...Object.fromEntries(Object.values(flowTables).flatMap((parts) => Object.values(parts).map((table) => [table.id, table.title]))),
   },
   systemLine,
@@ -7552,6 +7588,9 @@ const ids = {
   oocAnswer,
   paragraphs: paragraphs.map((text) => text.replace(/[*_]/g, "")),
 };
+// The cast of a table just seeded is sent on the next tick (dm/cast.ts):
+// let the last ones go before the file is copied and closed.
+await new Promise((resolve) => setImmediate(resolve));
 getDatabase().pragma("wal_checkpoint(TRUNCATE)");
 fs.copyFileSync(process.env.SQLITE_DB_PATH, path.join(out, "world.sqlite"));
 fs.writeFileSync(path.join(out, "key"), process.env.DB_ENCRYPTION_KEY);

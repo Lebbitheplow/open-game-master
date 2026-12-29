@@ -17,6 +17,7 @@ import type { Combatant } from "@/lib/dm/combatant";
 import { reachesThisTurn } from "@/lib/dm/enemy-approach";
 import { enemyAttackProfile } from "@/lib/dm/enemy-profile";
 import { rankAims, type RankedAim } from "@/lib/dm/intent";
+import { keepsAside } from "@/lib/dm/legendary-logic";
 import { aimHold, unseenAim, walkTiles, witsIn } from "@/lib/dm/wits";
 
 // `foes`: who it may go for, already narrowed to those standing against it
@@ -34,6 +35,7 @@ export function rankFoes(campaign: Campaign, encounter: Encounter, enemy: Encoun
         id: foe.id,
         at: token ? spotOf(token) : null,
         ...aimHold(enemy, foe.kind === "sheet" ? foe.sheet : foe.enemy),
+        aside: keepsAside(encounter, foe.id),
         unseen: unseenAim(foe.kind, sheet ? foe.sheet.conditions : foe.enemy.conditions),
         hp: sheet ? foe.sheet.currentHp : foe.enemy.currentHp,
         maxHp: sheet ? foe.sheet.maxHp : foe.enemy.maxHp,

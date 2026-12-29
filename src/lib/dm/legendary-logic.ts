@@ -551,6 +551,13 @@ export function legendaryOpening(
   return { key, taken, refusal: null };
 }
 
+// A friend at the party's side who is no fighter (party-npcs-fight.ts): the
+// pass walks by them, nobody is asked, or woken, to play them, and a foe the
+// server plays goes for anyone else first (intent.ts rankAims).
+export function keepsAside(fight: { legendary: Pick<LegendaryState, "aside"> }, id: string): boolean {
+  return fight.legendary.aside?.includes(id) ?? false;
+}
+
 // The offer once this creature has taken its action at that turn's end.
 export function offerTaken(offer: LegendaryOffer | undefined, enemyId: string): LegendaryOffer | undefined {
   return offer?.ids.includes(enemyId) ? { ...offer, ids: offer.ids.filter((id) => id !== enemyId), used: [...(offer.used ?? []), enemyId] } : offer;

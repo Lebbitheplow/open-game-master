@@ -454,7 +454,7 @@ function schemaField(node) {
 // is handed is that call's. Any other, in a moved file, is counted: one
 // handed to a door or to a wrapper of one, held in an object first, or
 // spread.
-const OWN_REASON = new Set(["applyPcDamage", "hurtSteed", "claimedAdvantage"]);
+const OWN_REASON = new Set(["applyPcDamage", "hurtSteed", "claimedAdvantage", "creatureClaim"]);
 function handedElsewhere(node) {
   const literal = node.parent;
   const call = literal && ts.isObjectLiteralExpression(literal) ? literal.parent : null;

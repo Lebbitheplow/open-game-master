@@ -168,7 +168,9 @@ export type AimSpot = { x: number; y: number; footprint?: Footprint };
 // What keeps a creature from an aim (src/lib/dm/wits.ts aimHold). `barred`:
 // no attack of its can be made at them (it is charmed by them, they are in
 // another creature's belly). `feared`: it will not walk closer to them.
-export type AimHold = { barred?: boolean; feared?: boolean };
+// `aside`: they are in the room and not in the fight (legendary-logic.ts
+// keepsAside).
+export type AimHold = { barred?: boolean; feared?: boolean; aside?: boolean };
 // `barred`: it can strike none of these this turn.
 export type RankedAim = { id: string; tiles: number | null; barred?: true };
 
@@ -240,6 +242,11 @@ const hurt = (aim: Aim) => typeof aim.hp === "number" && typeof aim.maxHp === "n
 // One it cannot strike (AimHold) comes last, and one it fears counts so
 // while they are out of its reach from where it stands.
 //
+// Nor does it pick one who keeps out of the fighting while anyone who fights
+// is there to be struck: a friend of the scene with four hit points was shot
+// dead by the first arrow of the fight, with nobody having chosen it. The GM
+// can still send a blow at them.
+//
 // A creature it cannot see is ranked only when nobody it can see is left: it
 // would have to guess where they are (SRD 5.1). No dice and no clock: the
 // same fight gives the same answer to every caller.
@@ -264,7 +271,9 @@ export function rankAims(
   const cannot = (entry: Weighed) => entry.aim.barred === true || (entry.aim.feared === true && entry.tiles !== null && entry.tiles > reach);
   const open = weighed.filter((entry) => !cannot(entry));
   const seen = open.filter((entry) => !entry.aim.unseen);
-  const pool = (seen.length ? seen : open).sort(nearer);
+  const among = (seen.length ? seen : open).sort(nearer);
+  const fighting = among.filter((entry) => !entry.aim.aside);
+  const pool = fighting.length ? fighting : among;
   if (actor.wits === "ordinary") {
     const walk = (actor.moveTiles ?? enemySpeedTiles(actor)) + reach;
     const beside = pool.filter((entry) => entry.tiles !== null && entry.tiles <= 1);
@@ -281,6 +290,7 @@ export function rankAims(
   }
   return [
     ...pool.map((entry) => ({ id: entry.aim.id, tiles: entry.tiles })),
+    ...(pool === fighting ? among.filter((entry) => entry.aim.aside).map((entry) => ({ id: entry.aim.id, tiles: entry.tiles })) : []),
     ...weighed.filter(cannot).sort(nearer).map((entry) => ({ id: entry.aim.id, tiles: entry.tiles, barred: true as const })),
   ];
 }

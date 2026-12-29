@@ -40,7 +40,7 @@ export function keepDeeds(campaign: Campaign, encounter: Encounter, sheets: read
       seq,
       authorType: "system",
       glyph: "cue-battle",
-      content: `The fight goes by turns now. Kept for their own turn: ${later.map(({ sheet, deed }) => `${sheet.name}, “${deed}”`).join("; ")}`,
+      content: `The fight goes by turns now. Kept for their own turn (say go when it comes): ${later.map(({ sheet, deed }) => `${sheet.name}, “${deed}”`).join("; ")}`,
     });
     publishWithSeq(campaign.id, seq, "message_added", { message });
   }

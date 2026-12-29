@@ -370,6 +370,13 @@ await test("a friend the scene has beside the party has a token on its side; one
   assert.deepEqual(fight.legendary.aside, [row("Mother Quill").id]);
   const { holdForEnemies } = await import("../src/lib/dm/enemies-due.ts");
   assert.deepEqual(holdForEnemies(world.campaign(), world.encounter(), [row("Mother Quill").id]), []);
+  // Nor does the wolf the server plays go for her, close as she is, while a
+  // fighter stands: the blow nobody chose killed her in the first round.
+  const { rankFoes } = await import("../src/lib/dm/wits-turn.ts");
+  const { standingOn } = await import("../src/lib/dm/combatant.ts");
+  const ranked = rankFoes(world.campaign(), world.encounter(), row("Wolf"), standingOn(world.campaignId, world.encounter(), "party")).map((aim) => aim.id);
+  assert.equal(ranked.at(-1), row("Mother Quill").id, "she is the last it would go for");
+  assert.ok(ranked.length > 1);
   // Until the GM has her strike: from then on she takes her turns.
   const tokenOf = (name) => listTokens(getBattleMapForEncounter(fight.id).id).find((token) => token.refId === row(name).id);
   moveToken(tokenOf("Mother Quill").id, 8, 8, 0);

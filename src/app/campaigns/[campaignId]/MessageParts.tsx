@@ -390,6 +390,12 @@ export function translateSystemNote(t: T, raw: string, calendar?: CalendarDefini
     t("Skipped enemy turns resolve automatically:"),
   );
   out = out.replace(/^Legendary action:/, () => t("Legendary action:"));
+  // What a player had said as the fight broke out, kept for their turn
+  // (src/lib/dm/kept-deeds.ts); their own words between the marks stay theirs.
+  out = out.replace(/^The fight goes by turns now\. Kept for their own turn \(say go when it comes\):/, () => t("The fight goes by turns now. Kept for their own turn (say go when it comes):"));
+  out = out.replace(/Kept from before the fight: “([^”]*)” Say go to do it, or say something else\./, (_, deed) =>
+    t("Kept from before the fight: “{deed}” Say go to do it, or say something else.", { deed }),
+  );
   // Death saves (src/lib/dm/death.ts)
   out = out.replace(
     /([^.\s\n][^.\n]*?) death save: rolled (\d+), (natural 20|success|failure)(?: \(([^)]+)\))?\./g,

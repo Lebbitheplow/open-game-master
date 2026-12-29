@@ -23,7 +23,7 @@ const { onPersonsTurn } = await import("../src/lib/dm/invoke.ts");
 const { endOwnTurn, handOnEnemyTurns } = await import("../src/lib/dm/encounter-tools.ts");
 const { enemyActionsView } = await import("../src/lib/dm/enemy-actions-view.ts");
 const { activePublicEncounter } = await import("../src/lib/db/encounter-view.ts");
-const { setEncounterSides } = await import("../src/lib/db/encounters.ts");
+const { saveEncounter, setEncounterSides } = await import("../src/lib/db/encounters.ts");
 const route = await world.route("campaigns/[campaignId]/dm/bestiary");
 const params = { campaignId: world.campaignId };
 
@@ -88,6 +88,11 @@ function serverPlays(enemy, face) {
   world.dice(...new Array(80).fill(face));
   assert.equal(endOwnTurn(world.campaignId, world.owner.id), true, "Scout's turn ended");
   assert.ok((world.encounter().legendary.due ?? []).includes(enemy.id), "the creature's turn is due");
+  // Nothing of a legendary action as Scout's turn ends: that is
+  // scripts/test-enforce-legendary-offer.mjs, and this is about the breath.
+  const fight = world.encounter();
+  delete fight.legendary.offer;
+  saveEncounter(fight);
   const campaign = world.campaign();
   const refused = onPersonsTurn(campaign, (turn) => handOnEnemyTurns(campaign, turn, true));
   world.clearDice();

@@ -72,9 +72,9 @@ export default {
     await untilStill(page).catch(() => undefined);
     await t.shot("misdirection-resolved");
 
-    // Off their turn the board's distances are the acting hero's, so they do not
-    // judge the pick: both other goblins and Brom are offered, not the attacker
-    // nor Vex, and the goblin beside Vex takes the blow.
+    // Off their turn the pick is judged from where Vex stands, not the acting
+    // hero: the goblin beside Vex alone, not the attacker, nor Brom and the
+    // goblin beside him, whom the server would refuse. It takes the blow.
     const off = ids.bench2[t.viewport].misdirectionOff;
     const offState = async () => await (await api.get(`${base}/api/campaigns/${off.id}`)).json();
     const offBefore = await offState();
@@ -94,7 +94,7 @@ export default {
     const offPicks = hand.locator('[role="group"][aria-label="Targets"]').locator("visible=true").first();
     await eventually(() => offPicks.isVisible(), { timeoutMs: 20_000, label: "the creatures to pick from, off turn" });
     const offered = offPicks.getByRole("button");
-    check((await offered.count()) === 3, `both other goblins and Brom are offered (${await offPicks.innerText()})`);
+    check((await offered.count()) === 1, `only the goblin beside Vex is offered (${await offPicks.innerText()})`);
     check(!(await offPicks.innerText()).includes(nameOf(off.striker)), "not the attacker");
     check(!(await offPicks.innerText()).includes(off.vex.name), "not Vex, whose hit it answers");
     await t.shot("misdirection-off-turn");

@@ -2,6 +2,7 @@ import { campaignSeats, getFloor, setFloor, type Campaign, type Floor } from "@/
 import { listEnemies, saveEncounter, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { canEnemyAct, enemyActedThisRound } from "@/lib/dm/can-act";
 import { coverInEffect } from "@/lib/dm/delegation";
+import { keepsAside } from "@/lib/dm/legendary-logic";
 import { hasHumanDm } from "@/lib/dm/viewer";
 import { publishPersisted } from "@/lib/events";
 
@@ -98,12 +99,6 @@ export function noteLostTurns(
   if (lost.length) {
     encounter.legendary.lost = [...new Set([...(encounter.legendary.lost ?? []), ...lost])];
   }
-}
-
-// A friend at the party's side who is no fighter (party-npcs-fight.ts): the
-// pass walks by them, and nobody is asked, or woken, to play them.
-export function keepsAside(encounter: Pick<Encounter, "legendary">, id: string): boolean {
-  return encounter.legendary.aside?.includes(id) ?? false;
 }
 
 export function enemiesDue(encounter: Encounter): string[] {
