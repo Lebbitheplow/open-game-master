@@ -128,9 +128,9 @@ export function getLocationByName(campaignId: string, name: string): CampaignLoc
   if (exact || !wanted) {
     return exact ?? null;
   }
-  // Then by what the name says without its article and the word for what kind
-  // of place it is (place-name-logic.ts): "the third lamp" is the "Tower of the
-  // Third Lamp" on record. One place only.
+  // Then by a name that only leaves out, or adds, what kind of place it is
+  // (place-name-logic.ts): "the third lamp" is the "Tower of the Third Lamp" on
+  // record. One place only.
   const loose = [...new Set(names.filter((entry) => samePlaceName(entry.name, name)).map((entry) => entry.location))];
   return loose.length === 1 ? loose[0] : null;
 }

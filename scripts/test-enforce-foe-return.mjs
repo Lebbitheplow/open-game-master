@@ -381,8 +381,8 @@ await test("Issue #1094: a fight's start says to place the scene's others, its s
   assert.equal(world.encounter(), null, "the last foe down ends the fight");
 
   const after = lastFightBlock(world.campaign(), false);
-  assert.match(after, /^Fell in the last fight \(GM only\): Raider 1, Raider 2\. Whoever else the story showed there was never in that fight: where they are now is yours to tell, once, and to keep to\.$/);
-  assert.ok((await gameState()).includes("Fell in the last fight (GM only): Raider 1, Raider 2."), "the storyteller reads it once the fight is over");
+  assert.match(after, /^Fell in the last fight \(GM only; XP paid\): Raider 1, Raider 2\. Whoever else the story showed there was never in that fight: where they are now is yours to tell, once, and to keep to\.$/);
+  assert.ok((await gameState()).includes("Fell in the last fight (GM only; XP paid): Raider 1, Raider 2."), "the storyteller reads it once the fight is over");
   later(25);
   assert.equal(lastFightBlock(world.campaign(), false), "", "a day later it is the story's own past");
   // The running summary is told to keep who was where, and how many: at a

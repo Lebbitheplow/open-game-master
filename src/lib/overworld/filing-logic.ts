@@ -43,8 +43,6 @@ export function isRoadName(name: string): boolean {
   return at >= 0 && words.length > at + 1 && (!FIRST_AS_LAST.includes(words[at]) || ROAD_TO.includes(words[at + 1]));
 }
 
-type FiledPlace = { id: string; name: string; parentName?: string | null; kind: string | null };
-
 // Why `child` cannot be part of `parent`, or null when it can. `apart`: the
 // call gives the child a way or a distance of its own. `parts` are the other
 // places already filed under the parent, and `under` what the parent itself is

@@ -191,8 +191,9 @@ export function sameUnderTitle(a: { name: string; described: string }, b: { name
   return extra.every((token) => said.has(token));
 }
 
-// Whether `longer` is `shorter` with an epithet after it: the whole shorter
-// name, then words that open in lower case. The plan had "Hessa Thorn of the
+// Whether `longer` is `shorter` with where they belong after it: the whole
+// shorter name, then words that open in lower case and end on a name of their
+// own ("The Reed Court board" is not "The Reed Court"). The plan had "Hessa Thorn of the
 // Cartography Guild" and the table "Hessa Thorn", listed as two speakers with
 // one short word between them, so neither was given it (arc run 2026-12-28,
 // #79). The shorter one must be a whole name, two words beside an article or a
@@ -204,7 +205,7 @@ export function underEpithet(longer: string, shorter: string): boolean {
   const long = longer.trim().split(/\s+/);
   const short = shorter.trim().split(/\s+/);
   const whole = short.filter((word, index) => index > 0 || word.replace(/[^\p{L}]/gu, "").length > 3);
-  if (whole.length < 2 || !whole.every((word) => /^\p{Lu}/u.test(word)) || long.length <= short.length || !/^\p{Ll}/u.test(long[short.length])) {
+  if (whole.length < 2 || !whole.every((word) => /^\p{Lu}/u.test(word)) || long.length <= short.length || !/^\p{Ll}/u.test(long[short.length]) || !/^\p{Lu}/u.test(long.at(-1)!)) {
     return false;
   }
   return short.every((word, index) => textKey(word) === textKey(long[index]));

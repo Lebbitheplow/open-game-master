@@ -25,13 +25,20 @@ const OF: readonly string[] = ["of", "van", "von", "des", "der", "de", "du", "d"
 
 const withoutArticle = (words: string[]): string[] => (words.length > 1 && ARTICLES.includes(words[0]) ? words.slice(1) : words);
 
-function bareName(name: string): string {
+// The name after "tower of", or null where it does not open that way.
+function namedAfterKind(name: string): string | null {
   const words = withoutArticle(textKey(name).split(" "));
-  const bare = words.length > 2 && KINDS.includes(words[0]) && OF.includes(words[1]) ? withoutArticle(words.slice(2)) : words;
-  return bare.join(" ");
+  return words.length > 2 && KINDS.includes(words[0]) && OF.includes(words[1]) ? withoutArticle(words.slice(2)).join(" ") : null;
 }
 
+// One of the two says what the place is and the other does not. An article
+// alone ties no names together, here as everywhere (test-whole-names.mjs):
+// "Rusty Anchor" is not "The Rusty Anchor". Nor do two kinds: the tower of a
+// town is not the town.
 export function samePlaceName(a: string, b: string): boolean {
-  const one = bareName(a);
-  return one !== "" && one === bareName(b);
+  const [one, other] = [namedAfterKind(a), namedAfterKind(b)];
+  if ((one === null) === (other === null)) {
+    return false;
+  }
+  return (one ?? other) === withoutArticle(textKey(one === null ? a : b).split(" ")).join(" ");
 }

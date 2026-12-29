@@ -78,7 +78,6 @@ await test("The reader is offered each person once, however the plan names them.
 await test("One place under its bare name and its whole one is one place; a part of it is a place of its own.", async () => {
   for (const [a, b] of [
     ["the third lamp", "Tower of the Third Lamp"],
-    ["The Dusk Road", "Dusk-Road"],
     ["La tour du Sel", "le sel"],
     ["City of Veydra", "Veydra"],
   ]) {
@@ -91,6 +90,8 @@ await test("One place under its bare name and its whole one is one place; a part
     ["Port of Veydra", "Veydra"],
     ["Tower of the Third Lamp", "Tower of the Fourth Lamp"],
     ["The Tower", "The City"],
+    ["The Dusk Road", "Dusk-Road"],
+    ["Tower of Veydra", "City of Veydra"],
   ]) {
     assert.ok(!samePlaceName(a, b), `${a} / ${b}`);
   }
