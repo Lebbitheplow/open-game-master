@@ -15,6 +15,7 @@ import {
 import { restandLeader } from "@/lib/dm/leader-stand";
 import { passPrize } from "@/lib/dm/kit";
 import { placeCarried } from "@/lib/dm/carried";
+import { fieldRolledItems } from "@/lib/dm/rolled-items";
 import { seatBigFoes, seatMountedParty } from "@/lib/dm/mount-space";
 import { insertNote } from "@/lib/db/notes";
 import { nearestOpenTile } from "@/lib/battlemap/paint";
@@ -126,6 +127,16 @@ export function applyTemplateExtras(campaign: Campaign, userId: string, template
       if (enemy && placeCarried(campaign, enemy, override.items ?? [])) {
         carrying = true;
       }
+    }
+    // And what the rest are found with (issue 1500, step 2;
+    // rolled-items.ts): thrown here for a prepared fight, not as its
+    // creatures were made, so the author's word wins. One they placed
+    // anything on is passed over, and the leader they named is the leader.
+    // A Cast NPC has things of their own, and one come back from an earlier
+    // fight is as that fight left it.
+    const fresh = listEnemies(encounter.id).flatMap((enemy) => (enemy.npcId || enemy.carriedFrom ? [] : [enemy.id]));
+    if (fieldRolledItems(campaign, encounter.id, fresh)) {
+      carrying = true;
     }
   }
   // Each creature's job in the side (issue 1500, part 2), by the roster line

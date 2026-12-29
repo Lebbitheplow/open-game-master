@@ -121,6 +121,10 @@ export type DispatchContext = {
   aiCall?: boolean;
   // The server's own call (ai-gate.ts GateContext.engine).
   engine?: boolean;
+  // A start_encounter that opens a fight a person prepared
+  // (encounter-templates.ts deployTemplate), as the storyteller's
+  // run_prepared_encounter says of its own (encounter-tools.ts).
+  prepared?: boolean;
 };
 
 export async function dispatchAdjudication(
@@ -249,6 +253,7 @@ function engineCall(
     return applyEncounterCall(campaign, turn, name, rawArguments, sheets, sheetsById, {
       realDiceUserIds: context.realDiceUserIds,
       toolCallId: context.toolCallId ?? null,
+      ...(context.prepared ? { prepared: true } : {}),
     }).result;
   }
 
