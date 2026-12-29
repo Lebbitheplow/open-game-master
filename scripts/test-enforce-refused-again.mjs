@@ -163,7 +163,9 @@ await test("Second Wind with no use left, sent three times: the second and third
   const wind = () => call("use_resource", { characterId: bram.id, resource: "second_wind", reason: "catching his breath" });
   model.script([reply({ calls: [wind()] }), reply({ calls: [wind()] }), reply({ calls: [wind()] }), reply({ text: "Bram is spent, and his breath comes ragged." })]);
   model.claims([]);
-  await model.turn(world, "I use Second Wind.", bram.id, bram.userId);
+  // Not "I use Second Wind": the engine would send that use itself, for the
+  // player's own words, and this is about a model that sends it three times.
+  await model.turn(world, "I dig for one more second wind.", bram.id, bram.userId);
   const [first, second, third] = answers();
   assert.equal(first.refused, "rules", JSON.stringify(first));
   assert.doesNotMatch(first.error, SAME);
