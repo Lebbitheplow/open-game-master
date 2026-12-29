@@ -1,6 +1,9 @@
 import { isKnockedOut } from "@/lib/dm/knockout";
 import { enemyAcWithEffects } from "@/lib/dm/ac-effects";
 import { type LastSave } from "@/lib/dm/last-save";
+import { cuttingWordsImmunity } from "@/lib/dm/mt-srd-reach";
+import { getSheetById } from "@/lib/db/sheets";
+import { holdsRedirect, redirectTakers } from "@/lib/dm/redirect-target";
 import { triggerRecords } from "@/lib/dm/reaction-triggers";
 import type { TriggerRecordView } from "@/lib/srd/trigger-table";
 import { defaultSide, type CombatSide } from "@/lib/dm/combat-sides-logic";
@@ -311,6 +314,14 @@ export type PublicLastHit = {
   // The creature that rolled an effect's damage (its spell, its breath), when
   // the player may know it: what Cutting Words answers with no attack made.
   dealer?: { id: string; name: string };
+  // Cutting Words does nothing to the creature that made it: it cannot hear
+  // the bard, or cannot be charmed (SRD 5.1). Absent from an older host.
+  deafToWords?: true;
+  // It was rolled with advantage (Shadowy Dodge answers no such attack).
+  advantaged?: true;
+  // Whom a redirect the character holds (Misdirection, Instinctive Charm)
+  // may turn it onto, by id; absent when they hold none, or from an older host.
+  turnsOnto?: string[];
   // The hit named above was a spell's attack (ICE Pick answers no other).
   spell?: boolean;
   // Whether any swing hit, and how many did.
@@ -400,11 +411,15 @@ function actingView(encounter: Encounter, hidden: Set<string>, showNumbers: bool
   };
 }
 
-function lastHitView(record: LastHit, hidden: Set<string>, showNumbers: boolean): PublicLastHit {
+function lastHitView(encounter: Encounter, record: LastHit, hidden: Set<string>, showNumbers: boolean, enemies: EncounterEnemy[]): PublicLastHit {
+  // Whose roll a bard's words would answer (reaction-tools.ts cuttingWords).
+  const maker = enemies.find((enemy) => enemy.id === (record.source === "attack" ? record.attacker.id : record.dealer?.id));
   const attackerId = record.attacker.id;
   const index = heaviestHit(record.swings);
   const answered = index >= 0 ? record.swings[index] : null;
   const critical = record.swings[heaviestHit(record.swings, (swing) => critTurnsNormal(record, swing))];
+  const holder = record.source === "attack" ? getSheetById(record.characterId) : null;
+  const onto = holder && holdsRedirect(holder) ? redirectTakers(encounter.campaignId, encounter, holder, { id: attackerId, name: record.attacker.name }) : null;
   return {
     id: hitIdOf(record),
     characterId: record.characterId,
@@ -419,6 +434,9 @@ function lastHitView(record: LastHit, hidden: Set<string>, showNumbers: boolean)
     ...(answered?.flags?.spell ? { spell: true } : {}),
     source: record.source,
     ...(record.dealer && (showNumbers || !hidden.has(record.dealer.id)) ? { dealer: { id: record.dealer.id, name: record.dealer.name } } : {}),
+    ...(maker && cuttingWordsImmunity(maker) ? { deafToWords: true as const } : {}),
+    ...(answered?.advantage === "advantage" ? { advantaged: true as const } : {}),
+    ...(onto ? { turnsOnto: onto.filter((id) => showNumbers || !hidden.has(id)) } : {}),
     hit: record.source === "fall" || record.source === "effect" || record.swings.some((swing) => swing.hit),
     hits: record.swings.filter((swing) => swing.hit).length,
     damage: answered?.raw ?? 0,
@@ -610,7 +628,7 @@ export function publicEncounter(
     ...actingView(encounter, hidden, showNumbers),
     ...(showNumbers ? dmTurnView(encounter, enemies) : {}),
     ...(options.lastHits?.length
-      ? { lastHits: options.lastHits.map((record) => lastHitView(record, hidden, showNumbers)) }
+      ? { lastHits: options.lastHits.map((record) => lastHitView(encounter, record, hidden, showNumbers, enemies)) }
       : {}),
     ...sidesView(encounter, enemies, hidden, showNumbers),
     ...takenOutView(encounter.id, showNumbers),

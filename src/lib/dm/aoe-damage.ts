@@ -500,6 +500,8 @@ export function handleAoeDamage(
     args.saveAbility = prepared.save ?? args.saveAbility;
     args.dc = prepared.dc ?? args.dc;
     corrections.push(...prepared.corrections);
+    // What paying for it adds (the caster given away) is said after these.
+    const said = prepared.corrections.length;
     // Sleep and Color Spray ask for no save: a pool of hit points (below).
     if (!prepared.hitPointPool && (!args.saveAbility || !args.dc) && (enemyTargets.length || pcTargets.length)) {
       return { error: `${prepared.enemy.displayName}'s block gives ${prepared.name} no save and DC; send saveAbility and dc with it. Nothing was spent.`, retry: true };
@@ -542,12 +544,14 @@ export function handleAoeDamage(
     }
     if (prepared.hitPointPool) {
       const pooled = enemySpellPool(campaign, turn, prepared, { sheets: pcTargets, enemies: enemyTargets });
+      corrections.push(...prepared.corrections.slice(said));
       return corrections.length && !("error" in pooled) ? { ...pooled, corrected: corrections } : pooled;
     }
     const waits = prepared.commit();
     if (waits) {
       return waits;
     }
+    corrections.push(...prepared.corrections.slice(said));
   }
   // Every branch above has set the save and the DC by now, or caught nobody
   // who would roll against them (an enemy's Darkness laid on empty ground).

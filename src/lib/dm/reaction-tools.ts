@@ -41,7 +41,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { spellEngineName, spellFactsFor } from "@/lib/content";
 import { addSheetCondition } from "@/lib/dm/action-common";
 import { tilesBetween } from "@/lib/dm/attack-spatial";
-import { reactionRefusal } from "@/lib/dm/reaction-gate";
+import { lostToFormRefusal, reactionRefusal } from "@/lib/dm/reaction-gate";
 import { devotedGuard } from "@/lib/dm/devoted-guard";
 import { petReaction, summonReaction } from "@/lib/dm/summon-reactions";
 import { hawkReaction } from "@/lib/dm/spirit-totem-hawk";
@@ -698,6 +698,10 @@ function useReaction(
 ): ToolResult {
   const encounter = getActiveEncounter(campaign.id);
   const feature = args.feature.trim();
+  const formLost = lostToFormRefusal(sheet, feature);
+  if (formLost) {
+    return formLost;
+  }
   // Lucky against an attack spends a luck point and no reaction: a reaction
   // already used, or a condition that bars reactions, refused it, so the
   // point could not be spent where the feat allows it.

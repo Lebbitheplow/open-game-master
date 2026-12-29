@@ -67,6 +67,7 @@ import { effectOutcome } from "@/lib/dm/effect-tools";
 import { hasTrait } from "@/lib/dm/monster-abilities";
 import { allyBeside } from "@/lib/dm/side-allies";
 import { targetSwingMarks } from "@/lib/dm/enemy-swing-odds";
+import { BY_ATTACK, givenAway } from "@/lib/dm/enemy-given-away";
 import { enfeebledBlow, measureRetort, spellRetort, spendEnemyRiders } from "@/lib/dm/spell-retort";
 import { joinRetorts, riderMarkOf, type WaitingAnswer } from "@/lib/dm/retort-logic";
 import { gripsHeldBy, swallowMark } from "@/lib/dm/swallow";
@@ -361,6 +362,7 @@ export function resolveOpportunityAttacks(
       purpose: { roller: "enemy", kind: "attack", who: enemy.displayName },
     });
     spendEnemyRiders(enemy, own.riders);
+    givenAway(enemy.id, BY_ATTACK);
     const hitRoll = recordRoll({
       campaignId: campaign.id,
       characterId: null,

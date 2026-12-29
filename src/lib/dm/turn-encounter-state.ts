@@ -2,6 +2,7 @@
 import { mountOf, riderOf } from "@/lib/dm/enemy-riders";
 import { tokenFootprint } from "@/lib/dm/board-reach";
 import { legendaryLairLines } from "@/lib/dm/legendary-tools";
+import { legendaryOfferLine } from "@/lib/dm/legendary-offer";
 import { defaultSide } from "@/lib/dm/combat-sides-logic";
 import { allyRowIds, combatantsOf, nerveBroken } from "@/lib/dm/combatant";
 import { manualTraits } from "@/lib/dm/monster-traits";
@@ -9,6 +10,8 @@ import { getCampaignById } from "@/lib/db/campaigns";
 import { describeConditionDuration, incapacitatedBy } from "@/lib/dm/condition-logic";
 import { canAct } from "@/lib/dm/can-act";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
+import { ownTurnOf } from "@/lib/dm/held-turn";
+import { keptDeed, keptForGm } from "@/lib/dm/kept-deeds";
 import { awaitingPlayerState, characterHeld } from "@/lib/dm/player-word";
 import { hitIdOf, openHits } from "@/lib/dm/last-hit";
 import { aiPlaysSheet } from "@/lib/dm/companion-command";
@@ -49,6 +52,7 @@ export function buildEncounterState(campaignId: string, sheets: CharacterSheet[]
   const board = getBattleMapForEncounter(encounter.id);
   // For the line of an enemy the genre draws in disguise (reveal-tools.ts).
   const genre = getCampaignById(campaignId)?.genre;
+  const legendary = legendaryOfferLine(encounter);
   const lair = encounter.legendary.lair ? legendaryLairLines(enemies) : [];
   // The bonus swing the acting hero's Attack action earned (issue 966): told
   // here, the turn's end waits for it rather than the narration's say-so.
@@ -88,9 +92,12 @@ export function buildEncounterState(campaignId: string, sheets: CharacterSheet[]
     // The printed lair options lair_action takes by number: a block's own
     // list never reaches its traits whole.
     ...(lair.length ? { lairOptions: lair.map((line, at) => `${at + 1}. ${line}`) } : {}),
+    // The legendary action a hero's turn's end just opened (legendary-offer.ts).
+    ...(legendary ? { legendaryOffer: legendary } : {}),
     movementLeft: encounter.orderReady ? movementLeft(campaignId, encounter, sheets) : null,
     ...awaitingPlayerState(campaignId),
     holding: characterHeld(campaignId)?.name ?? null,
+    ...keptForState(campaignId, encounter, sheets),
     ...openHitsForState(campaignId, encounter, sheets),
     ...(due.length
       ? {
@@ -152,6 +159,14 @@ export function buildEncounterState(campaignId: string, sheets: CharacterSheet[]
     ...downInWaterForState(encounter, sheets, board),
     map: buildMapText(encounter.id, sheets, allies),
   };
+}
+
+// What the hero now up said they do as the fight broke out (kept-deeds.ts).
+// "Play it now" waits, as the turn does, for the enemies before them.
+function keptForState(campaignId: string, encounter: Encounter, sheets: CharacterSheet[]): { keptDeed?: string } {
+  const up = sheets.find((sheet) => ownTurnOf(encounter, sheet.id));
+  const deed = up ? keptDeed(campaignId, up.id) : null;
+  return up && deed ? { keptDeed: keptForGm(up.name, deed) } : {};
 }
 
 // The turn line of a character who can no longer act on it, or null.

@@ -78,11 +78,14 @@ export type LegendaryState = {
   // is said once, not every round (issue 1544). Cleared for one who can act
   // again.
   lostSaid?: string[];
-  // The allies at the party's side whose last played turn struck a foe
-  // (encounter-tools.ts allyTurnUnplayed): a turn of theirs the GM leaves is
-  // played as that choice again. One never played, or last held back with
-  // end_turn, is not here and holds.
-  allyStruck?: string[];
+  // The friends at the party's side who are no fighters
+  // (party-npcs-fight.ts): on the board and in the order, owed no turn, until
+  // the GM has one strike.
+  aside?: string[];
+  // What the players said their heroes do in the post that set the fight off,
+  // for each hero's first turn (kept-deeds.ts): the ids of their messages, by
+  // character.
+  kept?: Record<string, string[]>;
   // What the last pass left for once the enemies it walked past have gone
   // (issue 713, src/lib/dm/encounter-logic.ts passWaits): the death saves
   // of the dying after them, and, with `wrap`, the rest of the walk from
@@ -148,7 +151,17 @@ export type LegendaryState = {
   // openAfterAmbush): each has no reaction to an attack made before their
   // own lost turn (can-act.ts isSurprised). Cleared as round 2 turns over.
   ambushed?: string[];
+  // A hero's turn just ended and these creatures may answer it with a
+  // legendary action (legendary-offer.ts): the GM is offered it, and the
+  // server spends what the GM leaves.
+  offer?: LegendaryOffer;
 };
+
+// `after`: whose turn ended. `ids`: who may still take one. `used`: who took
+// one at this end of a turn. `spare`: a creature whose own turn comes next,
+// with the actions it had left of the round now over: SRD 5.1 gives them back
+// at the start of its turn, and the hero's turn ended before that.
+export type LegendaryOffer = { after: string; ids: string[]; used?: string[]; spare?: Record<string, number> };
 
 export type LegendaryPurchaseRecord = {
   action: string;
@@ -187,6 +200,9 @@ export function normalizeLegendaryState(raw: unknown): LegendaryState {
   }
   const acted = (record.acted && typeof record.acted === "object" ? record.acted : null) as Record<string, unknown> | null;
   const abilities = normalizeAbilityLedgers(record.abilities);
+  const kept = Object.entries(record.kept && typeof record.kept === "object" ? (record.kept as Record<string, unknown>) : {})
+    .map(([id, ids]) => [id, stringList(ids)] as const)
+    .filter(([, ids]) => ids.length);
   const handoff = (record.handoff && typeof record.handoff === "object" ? record.handoff : null) as Record<string, unknown> | null;
   const heldMove = (record.heldMove && typeof record.heldMove === "object" ? record.heldMove : null) as Record<string, unknown> | null;
   const bonus = (record.bonus && typeof record.bonus === "object" ? record.bonus : null) as Record<string, unknown> | null;
@@ -231,7 +247,8 @@ export function normalizeLegendaryState(raw: unknown): LegendaryState {
     ...(stringList(record.due).length ? { due: stringList(record.due) } : {}),
     ...(stringList(record.lost).length ? { lost: stringList(record.lost) } : {}),
     ...(stringList(record.lostSaid).length ? { lostSaid: stringList(record.lostSaid) } : {}),
-    ...(stringList(record.allyStruck).length ? { allyStruck: stringList(record.allyStruck) } : {}),
+    ...(kept.length ? { kept: Object.fromEntries(kept) } : {}),
+    ...(stringList(record.aside).length ? { aside: stringList(record.aside) } : {}),
     ...(rest && (rest.wrap === true || stringList(rest.dying).length)
       ? { rest: { ...(rest.wrap === true ? { wrap: true as const } : {}), ...(stringList(rest.dying).length ? { dying: stringList(rest.dying) } : {}) } }
       : {}),
@@ -271,6 +288,25 @@ export function normalizeLegendaryState(raw: unknown): LegendaryState {
       ? { endedTurn: record.endedTurn as TurnBudget }
       : {}),
     ...(stringList(record.ambushed).length ? { ambushed: stringList(record.ambushed) } : {}),
+    ...offerOf(record.offer),
+  };
+}
+
+function offerOf(raw: unknown): { offer?: LegendaryOffer } {
+  const offer = (raw && typeof raw === "object" ? raw : null) as Record<string, unknown> | null;
+  if (!offer || typeof offer.after !== "string") {
+    return {};
+  }
+  const spare = Object.fromEntries(
+    Object.entries((offer.spare && typeof offer.spare === "object" ? offer.spare : {}) as Record<string, unknown>).flatMap(([id, left]) => (Number(left) > 0 ? [[id, Number(left)]] : [])),
+  );
+  return {
+    offer: {
+      after: offer.after,
+      ids: stringList(offer.ids),
+      ...(stringList(offer.used).length ? { used: stringList(offer.used) } : {}),
+      ...(Object.keys(spare).length ? { spare } : {}),
+    },
   };
 }
 
@@ -474,13 +510,20 @@ export function legendaryOpening(
     round: number;
     onPointer: boolean;
     actedThisRound: boolean;
-    legendary: Pick<LegendaryState, "acted" | "opportunities" | "handoff" | "due">;
+    legendary: Pick<LegendaryState, "acted" | "opportunities" | "handoff" | "due" | "offer">;
   },
   enemy: { id: string; displayName: string },
-): { key: string; taken: string[]; refusal: ToolError | null } {
+): { key: string; taken: string[]; refusal: ToolError | null; spare?: number } {
   const begun = Boolean(moment.legendary.handoff?.enemyIds.includes(enemy.id) || moment.legendary.due?.includes(enemy.id));
   const acted = moment.legendary.acted?.round === moment.round ? moment.legendary.acted.ids : [];
   const running = begun && moment.actedThisRound && acted.at(-1) === enemy.id;
+  // The hero's turn that ended just before its own is another creature's too:
+  // with one or two heroes at the table that end is most of a round's chances,
+  // and it was refused as the creature's own turn.
+  const spare = begun && !moment.actedThisRound && moment.legendary.offer?.ids.includes(enemy.id) ? moment.legendary.offer.spare?.[enemy.id] : undefined;
+  if (spare) {
+    return { key: legendaryMomentKey(moment.turn, moment.round, moment.legendary), taken: [], refusal: null, spare };
+  }
   if (moment.onPointer || (begun && !moment.actedThisRound) || running) {
     return {
       key: "",
@@ -506,6 +549,18 @@ export function legendaryOpening(
     };
   }
   return { key, taken, refusal: null };
+}
+
+// A friend at the party's side who is no fighter (party-npcs-fight.ts): the
+// pass walks by them, nobody is asked, or woken, to play them, and a foe the
+// server plays goes for anyone else first (intent.ts rankAims).
+export function keepsAside(fight: { legendary: Pick<LegendaryState, "aside"> }, id: string): boolean {
+  return fight.legendary.aside?.includes(id) ?? false;
+}
+
+// The offer once this creature has taken its action at that turn's end.
+export function offerTaken(offer: LegendaryOffer | undefined, enemyId: string): LegendaryOffer | undefined {
+  return offer?.ids.includes(enemyId) ? { ...offer, ids: offer.ids.filter((id) => id !== enemyId), used: [...(offer.used ?? []), enemyId] } : offer;
 }
 
 export function spendResistance(pool: LegendaryPool): LegendaryPool | null {

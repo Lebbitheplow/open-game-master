@@ -204,6 +204,10 @@
     "lib/dm/requested-save.ts": {
       "count": 1,
       "why": "finds the foe whose turn it is, on the pointer or in the pass before a held turn, which it asks of legendary.turnStart and passEnemies itself; it never says a character's turn is their own"
+    },
+    "lib/dm/kept-deeds.ts": {
+      "count": 1,
+      "why": "finds the words kept for the hero whose place the pointer is at, for the line that announces their turn and for what their player has said, both also while the enemies before them act; the act's own door refuses the held turn, and GAME STATE's order to play the deed asks ownTurnOf (turn-encounter-state.ts)"
     }
   }
 }

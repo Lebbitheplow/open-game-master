@@ -17,9 +17,9 @@ import { listEffects } from "@/lib/db/active-effects";
 import { applyField, resolveField } from "@/lib/dm/effects-logic";
 import { getActiveBoard, getActiveEncounter, getEnemy, listEnemies, type Encounter, orderEntryId } from "@/lib/db/encounters";
 import { listDroppedItems } from "@/lib/db/dropped-items";
-import { characterFootprint, spaceOf, tilesApart, tokenFootprint } from "@/lib/dm/board-reach";
-import { ownZoneFeet } from "@/lib/dm/zone-reach";
-import { unseenByConditions } from "@/lib/dm/authored-saves";
+import { characterFootprint, spaceOf, tokenFootprint } from "@/lib/dm/board-reach";
+import { reactorSight } from "@/lib/dm/reaction-sight";
+import { playsReactionsOf } from "@/lib/player-characters";
 import { speedFor } from "@/lib/srd";
 import { wearsBodyArmor, wearsMediumOrHeavyArmor } from "@/lib/srd/authored-effects";
 import { authoredDarkvisionFeet, attackTurnSpeed, standUpTiles } from "@/lib/srd/authored-effects-more";
@@ -45,7 +45,6 @@ import {
 } from "@/lib/db/battle-maps";
 import {
   darkvisionTilesFromText,
-  hasLineOfSightBetween,
   perceivesToken,
   visibleTiles,
   type Viewer,
@@ -761,29 +760,18 @@ export function buildPlayerMapView(
     ...(sheet && myToken && encounter.kind === "fight"
       ? { sight: targetSight({ campaignId, encounterId: encounter.id, characterId: sheet.id, enemyIds: tokens.filter((token) => token.kind === "enemy" && (!token.hidden || fullVision)).map((token) => token.refId) }) }
       : {}),
-    ...(sheet && myToken && encounter.kind === "fight"
+    ...(encounter.kind === "fight"
       ? (() => {
-          // Measured on the stored tokens, footprints and all, as withinFeet
-          // measures them; only those this viewer is shown.
+          // Only those this viewer is shown (reaction-sight.ts).
           const shown = new Set(shownTokens.map((token) => token.id));
-          const others = tokens.filter((token) => token.id !== myToken.id && shown.has(token.id));
-          // Sight as the engine reads it for a reaction (authored-saves.ts
-          // reactionUnseen): the line of sight, and the conditions (a blinded
-          // character, an invisible creature), which hiding does not join.
-          const sight = sightTerrainFor(map);
-          const blocked = (token: (typeof others)[number]) => {
-            const other = enemiesById.get(token.refId) ?? sheetsById.get(token.refId);
-            return Boolean(other && unseenByConditions(encounter.id, sheet, other, { hidden: false }));
-          };
-          return {
-            // With them, the feet from an area the character keeps on the
-            // board to each creature and to themselves (zone-reach.ts).
-            feet: { ...Object.fromEntries(others.map((token) => [token.refId, tilesApart(myToken, token) * 5])), ...ownZoneFeet(encounter, sheet, [sheet.id, ...others.map((token) => token.refId)]) },
-            unseen: others
-              .filter((token) => token.x >= 0 && token.y >= 0 && token.x < map.width && token.y < map.height)
-              .filter((token) => blocked(token) || !hasLineOfSightBetween(sight, map.width, spaceOf(myToken), spaceOf(token)))
-              .map((token) => token.refId),
-          };
+          const sightOf = (reactor: CharacterSheet) => reactorSight(encounter, reactor, { map, tokens }, (token) => shown.has(token.id));
+          // The other characters this person answers hits for, each measured
+          // from where they stand: `feet` is this view's own character's.
+          const beside = [...sheetsById.values()].flatMap((other) => {
+            const measured = other.id !== sheet?.id && playsReactionsOf(other, userId, gmSees) ? sightOf(other) : null;
+            return measured ? [[other.id, measured] as const] : [];
+          });
+          return { ...(sheet && myToken ? sightOf(sheet) : {}), ...(beside.length ? { reactors: Object.fromEntries(beside) } : {}) };
         })()
       : {}),
     ...(gmSees

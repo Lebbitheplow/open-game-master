@@ -21,6 +21,7 @@ import { nearestNpcHint } from "@/lib/dm/npc-logic";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { resolveSubject } from "@/lib/dm/relationship-subject";
 import type { Opponent } from "@/lib/dm/roll-gates";
+import { plannedOpponent } from "@/lib/dm/planned-foes";
 import { deceptionFromNature } from "@/lib/dm/scheme-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import type { ToolError } from "@/lib/dm/tool-errors";
@@ -48,7 +49,9 @@ export function trackedOpponent(campaign: Campaign, rawName: string, sheets: Cha
   if (own) {
     return { name: subject.name, stats: own.stats, conditions: [] };
   }
-  const ordinary = (subject.npc?.role ? resolveMonster(subject.npc.role, campaign.gameSettings, authors) : null) ?? resolveMonster(ORDINARY_PERSON_BLOCK, campaign.gameSettings, authors);
+  // Somebody the plan names as a foe is the creature a fight would field.
+  const planned = plannedOpponent(campaign, subject.name);
+  const ordinary = planned ?? (subject.npc?.role ? resolveMonster(subject.npc.role, campaign.gameSettings, authors) : null) ?? resolveMonster(ORDINARY_PERSON_BLOCK, campaign.gameSettings, authors);
   const stats = (ordinary?.stats ?? {}) as EnemyStats;
   return {
     name: subject.name,

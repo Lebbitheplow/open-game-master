@@ -37,7 +37,7 @@ export type AimPools<T extends HandAim> = {
 export function cardTargets<T extends HandAim>(card: HandCard, pools: AimPools<T>): T[] {
   if (card.target === "enemy") {
     // A redirect's creature may be friend or foe (hand-react.ts reactionPicks).
-    const pickable = card.pickWithin !== undefined ? [...pools.enemies, ...pools.party] : pools.enemies;
+    const pickable = card.pickWithin !== undefined || card.pickOf ? [...pools.enemies, ...pools.party] : pools.enemies;
     return seenChips(card, reactionPicks(card, pickable, card.actor ? undefined : pools.feet));
   }
   if (card.target === "ally") {

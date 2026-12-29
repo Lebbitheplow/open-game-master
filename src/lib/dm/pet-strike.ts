@@ -69,6 +69,8 @@ export function strikePet(input: {
   distance: number | null;
   cover: number;
   requested: AdvantageState;
+  // What the creature's own traits give (enemy-swing-odds.ts creatureTraitOdds).
+  own?: { sources: AdvantageState[]; notes: string[]; crit: boolean };
   // The spell this attack is cast as, for what its hit leaves (creature-spell-hit.ts).
   use?: EnemyUse;
 }): ToolResult {
@@ -110,6 +112,7 @@ export function strikePet(input: {
       attackerType: enemy.stats.type,
       targetSeesAttacker: sight?.targetSees !== false,
     });
+    context.notes.push(...(input.own?.notes ?? []));
     if (swing.underwater) {
       context.notes.push(swing.underwater);
     }
@@ -122,6 +125,7 @@ export function strikePet(input: {
       ...context.sources,
       ...light.sources,
       ...own.sources,
+      ...(input.own?.sources ?? []),
       ...(effect.advantage ? ["advantage" as const] : []),
       ...(effect.disadvantage || swing.underwater ? ["disadvantage" as const] : []),
     ]);
@@ -139,7 +143,7 @@ export function strikePet(input: {
       rows.push({ attack: attack.name, rolled: toHit.total, vsAc: ac, hit: false, ...(context.notes.length ? { situation: context.notes.join("; ") } : {}) });
       continue;
     }
-    const crit = toHit.crit === "nat20" || context.autoCrit;
+    const crit = toHit.crit === "nat20" || context.autoCrit || input.own?.crit === true;
     const variants = campaign.gameSettings.variantRules;
     const damage = rollExpression(
       crit ? critDamageExpression(attack.damage, 0, { powerfulCritical: variants.powerfulCritical, multiplyNumeric: variants.criticalDamageMods }) : attack.damage,

@@ -80,8 +80,8 @@ export function enemyStrikesEnemy(
     bonus?: boolean;
     // The swing Haste's extra action buys (enemy-actions.ts).
     haste?: boolean;
-    // It attacks from where it stands and never walks in (an ally nobody
-    // played, encounter-tools.ts allyTurnUnplayed).
+    // It attacks from where it stands and never walks in (a badly hurt
+    // ally nobody played, encounter-tools.ts ALLY_STAYS_AT).
     stay?: boolean;
     // One swing made with its reaction, off its turn (Infectious Fury's
     // forced attack, mt-fb-spend.ts): its action and its turn are untouched.

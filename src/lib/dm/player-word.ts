@@ -34,6 +34,7 @@ import { listEnemies } from "@/lib/db/encounters";
 import { getCurrentLocation } from "@/lib/db/locations";
 import { ridingAboard } from "@/lib/dm/march-state";
 import { movedUnstatedRefusal, statesNoGoing, lookedOnlyRefusal, lookedLootRefusal, namesPlace, onlyLooks, onlyLooksOver, askedDeedRefusal, askedSpendRefusal, askedSwayRefusal, deedCheck, heldOff, heldOffRefusal, heldRefusal, onlyAsked, onlyAskedAbout, onlySpoke, readPlayerWord, spokenDeedRefusal, unaskedRefusal, type PlayerWord } from "@/lib/dm/player-word-logic";
+import { keptLines } from "@/lib/dm/kept-deeds";
 import { keptWordReading, readWords } from "@/lib/dm/player-word-read";
 import { LEAD_NOTE_PREFIX } from "@/lib/campaign-types";
 import { ENGLISH_ENDS_TURN, englishEndsTurn } from "@/lib/dm/claims-logic";
@@ -52,6 +53,18 @@ import { textKey, words as wordsOf } from "@/lib/language/text-logic";
 // while a turn narrates is (turn.ts cardsToSettle).
 function ownWordsSinceDm(campaignId: string, characterId: string, until?: string) {
   return wordsSinceDm(campaignId, until).filter((message) => message.characterId === characterId);
+}
+
+// The same lines whole, for what a fight's opening keeps of them.
+export function linesSinceDm(campaignId: string, characterId: string): CampaignMessage[] {
+  return ownWordsSinceDm(campaignId, characterId);
+}
+
+// And, on a hero's first turn of a fight, what their player said as it broke
+// out (kept-deeds.ts), while they have said nothing newer.
+function ownWordsNow(campaignId: string, characterId: string, until?: string) {
+  const since = ownWordsSinceDm(campaignId, characterId, until);
+  return since.length ? since : keptLines(campaignId, characterId);
 }
 
 // Every line since the DM last spoke. An out-of-character answer in between
@@ -112,7 +125,7 @@ export function sentMeanwhile(campaignId: string, characterId: string, turnId: s
 // in another language the words are read by the utility model first
 // (prepareWordFor).
 export function playerWord(campaignId: string, characterId: string, until?: string): PlayerWord {
-  const lines = ownWordsSinceDm(campaignId, characterId, until);
+  const lines = ownWordsNow(campaignId, characterId, until);
   if (!lines.length) {
     return readPlayerWord([], { fightStartedAt: null, english: true, names: [], read: null });
   }
@@ -435,6 +448,18 @@ export async function prepareWordFor(campaign: Campaign, actor: Pick<DmTurn, "ac
       await readWords(campaign, lines.map((line) => line.content).join("\n\n"));
     }
   }
+  // What each player said their hero does as the fight breaks out, which its
+  // opening keeps for their turns (fight-deeds.ts).
+  if (name === "start_encounter") {
+    const said = new Map<string, string[]>();
+    for (const line of wordsSinceDm(campaign.id)) {
+      if (line.characterId && !line.intent?.card) {
+        said.set(line.characterId, [...(said.get(line.characterId) ?? []), line.content]);
+      }
+    }
+    await Promise.all([...said.values()].map((lines) => lines.join("\n\n")).filter((text) => text.trim()).map((text) => readWords(campaign, text)));
+    return;
+  }
   const encounter = getActiveEncounter(campaign.id);
   const current = encounter?.orderReady && encounter.kind !== "scene" ? encounter.order[encounter.turnIndex] : null;
   if (current?.kind !== "pc" || !current.characterId) {
@@ -454,7 +479,7 @@ export async function prepareWordFor(campaign: Campaign, actor: Pick<DmTurn, "ac
   if (!refs.some((ref) => resolveSheetRef(ref, [sheet], new Map([[sheet.id, sheet]])))) {
     return;
   }
-  const text = ownWordsSinceDm(campaign.id, sheet.id)
+  const text = ownWordsNow(campaign.id, sheet.id)
     .filter((line) => !line.intent?.card)
     .map((line) => line.content)
     .join("\n\n");
@@ -481,7 +506,9 @@ export function lastNarration(campaignId: string): { content: string; createdAt:
 // card it came on: what a tool reads to tell whether the player asked for
 // what the call does (cast-buff.ts: a spell cast again).
 export function linesThisTurn(campaignId: string, characterId: string, until?: string): Array<{ content: string; intent?: CampaignMessage["intent"] | null }> {
-  return ownWordsSinceDm(campaignId, characterId, until).map((message) => ({ content: message.content, intent: message.intent ?? null }));
+  const since = ownWordsSinceDm(campaignId, characterId, until);
+  const kept = keptLines(campaignId, characterId).filter((message) => !since.some((line) => line.id === message.id));
+  return [...kept, ...since].map((message) => ({ content: message.content, intent: message.intent ?? null }));
 }
 
 // What the character's player wrote since the DM last spoke, table talk

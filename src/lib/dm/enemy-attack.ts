@@ -31,7 +31,6 @@ import type { Campaign } from "@/lib/db/campaigns";
 import {
   getActiveEncounter,
   getEnemy,
-  patchEnemyConditions,
   recordEncounterTarget,
   saveEncounter,
 } from "@/lib/db/encounters";
@@ -54,6 +53,8 @@ import { hasteActionOpen, slowedOut } from "@/lib/dm/enemy-actions";
 import { heldTurnRefusal } from "@/lib/dm/flee-logic";
 import { brokenRefusal } from "@/lib/dm/morale";
 import { aimAtHero } from "@/lib/dm/enemy-found";
+import { BY_ATTACK, givenAway } from "@/lib/dm/enemy-given-away";
+import { aimableFoes, rankFoes } from "@/lib/dm/wits-turn";
 import { enemyTurnEntry, rangedBackstop, recordEnemyTurn, routineAttacksLeft } from "@/lib/dm/enemy-turn-logic";
 import { attackHold, spellAttackHold } from "@/lib/dm/spell-planes";
 import { reachThroughProblem } from "@/lib/dm/zone-rules";
@@ -70,7 +71,8 @@ import { preferredSwing } from "@/lib/dm/preferred-attack";
 import { alternativeBlow, attackNamed, charmedBy, enemyAttackProfile, pastRangedLimit, plannedSwings, swingMode, type EnemyAttackProfile } from "@/lib/dm/enemy-profile";
 import { publishFx, tokenPosition } from "@/lib/dm/fx";
 import { hasTrait, multiattackAbilities } from "@/lib/dm/monster-abilities";
-import { enemySwingOdds, hasFeatureNamed } from "@/lib/dm/enemy-swing-odds";
+import { creatureTraitOdds, enemySwingOdds, hasFeatureNamed } from "@/lib/dm/enemy-swing-odds";
+import { creatureClaim } from "@/lib/dm/first-strike";
 import { openLastHit } from "@/lib/dm/last-hit";
 import { authoredAfterHit } from "@/lib/dm/authored-hooks";
 import { authoredWardSave } from "@/lib/dm/ar-wbf-warlock-ward";
@@ -85,13 +87,13 @@ import { swimsFrom } from "@/lib/battlemap/types";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { badArguments, invalidArguments, noneNamed, toolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
-import { ADVANTAGE_SOURCES, claimedAdvantage } from "@/lib/dm/pc-attack-options";
+import { ADVANTAGE_SOURCES } from "@/lib/dm/pc-attack-options";
 import { unknownSheetRef } from "@/lib/dm/rolls";
 import { mountTargetProblem, strikeMount } from "@/lib/dm/mount-combat";
 import { petTargetProblem, strikePet } from "@/lib/dm/pet-strike";
 import { creatureUnderwaterSwing } from "@/lib/dm/pet-underwater";
 import { riderTakesIt } from "@/lib/dm/ar-wbf-feat-doors";
-import { enemySpellAttack } from "@/lib/dm/enemy-casting";
+import { enemySpellAttack, type EnemyUse } from "@/lib/dm/enemy-casting";
 import { gripsHeldBy, swallowCover, swallowMark, swallowRefusal } from "@/lib/dm/swallow";
 import { landSwing, landWaits, reactionCouldTurn } from "@/lib/dm/retort-wait";
 import { swallowActionOf } from "@/lib/dm/swallow-logic";
@@ -182,7 +184,72 @@ function spendLegendaryStrike(encounter: { legendary: { strikes?: string[] } }, 
   }
 }
 
+// What one call of the routine did, for what follows it (handleEnemyAttack):
+// who swung, the line its attack gave it away with, and a casting of several
+// attack rolls with the one it was thrown at.
+type Made = {
+  by?: string;
+  gaveAway?: string;
+  cast?: Rays;
+  at?: string;
+};
+type Rays = { use: EnemyUse; attack: EnemyAttack; count: number };
+type Engine = { anySide?: boolean; pickAttack?: boolean; stay?: boolean; rays?: Rays };
+
 export function handleEnemyAttack(
+  campaign: Campaign,
+  turn: DmTurn,
+  rawArguments: string,
+  sheets: CharacterSheet[],
+  sheetsById: Map<string, CharacterSheet>,
+  engine: Omit<Engine, "rays"> = {},
+): ToolResult {
+  const made: Made = {};
+  const result = attackRoutine(campaign, turn, rawArguments, sheets, sheetsById, engine, made);
+  const swings = swingsOf(result);
+  if (!made.by || result.error || result.heldBySlow || (swings && !swings.some((swing) => !swing.skipped))) {
+    return result;
+  }
+  // Attacking gives the attacker away, hit or miss, whatever it struck at
+  // (enemy-given-away.ts).
+  const shown = made.gaveAway ?? givenAway(made.by, BY_ATTACK);
+  return { ...(shown ? { gaveAway: shown } : {}), ...result, ...(made.cast && swings ? raysLeft(campaign, turn, made, made.cast, made.cast.count - swings.length, sheets, sheetsById) : {}) };
+}
+
+function swingsOf(result: ToolResult): Array<Record<string, unknown>> | null {
+  return Array.isArray(result.swings) ? (result.swings as Array<Record<string, unknown>>) : null;
+}
+
+// A ray whose target already fell goes at the next foe the caster can strike
+// from where it stands, whom its wits would pick (SRD 5.1, Scorching Ray:
+// "You can hurl them at one target or several"). One casting, already paid.
+function raysLeft(campaign: Campaign, turn: DmTurn, made: Made, cast: Rays, count: number, sheets: CharacterSheet[], sheetsById: Map<string, CharacterSheet>): Record<string, unknown> {
+  let left = count;
+  const restAt: ToolResult[] = [];
+  const fight = getActiveEncounter(campaign.id);
+  const caster = getEnemy(cast.use.enemy.id);
+  if (left <= 0 || !fight || caster?.status !== "alive") {
+    return {};
+  }
+  const aims = rankFoes(campaign, fight, caster, aimableFoes(campaign, fight, caster).filter((foe) => foe.kind === "sheet" && foe.id !== made.at));
+  for (const { id } of aims) {
+    if (left <= 0 || getEnemy(caster.id)?.status !== "alive") {
+      break;
+    }
+    const out = attackRoutine(campaign, turn, JSON.stringify({ enemyId: caster.id, targetCharacterId: id, spell: cast.use.name }), sheets, sheetsById, { stay: true, rays: { ...cast, count: left } }, {});
+    const thrown = out.error ? 0 : (swingsOf(out)?.length ?? 0);
+    if (thrown) {
+      left -= thrown;
+      restAt.push(out);
+    }
+  }
+  return {
+    ...(restAt.length ? { restAt } : {}),
+    ...(left > 0 ? { raysUnspent: `${left} more of ${cast.use.name}'s ${cast.count} attacks had nobody left to strike from there.` } : {}),
+  };
+}
+
+function attackRoutine(
   campaign: Campaign,
   turn: DmTurn,
   rawArguments: string,
@@ -194,10 +261,12 @@ export function handleEnemyAttack(
   // Confusion's lash-out, a legendary strike) makes its first one instead of
   // being refused for want of a name (issue #666: a confused goblin with a
   // scimitar and a shortbow never lashed out).
-  // `stay`: it attacks from where it stands and never walks in (an ally
-  // nobody played, encounter-tools.ts allyTurnUnplayed): out of reach, the
+  // `stay`: it attacks from where it stands and never walks in (a badly
+  // hurt ally nobody played, encounter-tools.ts ALLY_STAYS_AT): out of reach, the
   // attack is refused with the stop a held ground gives.
-  engine: { anySide?: boolean; pickAttack?: boolean; stay?: boolean } = {},
+  // `rays`: what is left of a casting already paid for, at its next target.
+  engine: Engine,
+  made: Made,
 ): ToolResult {
   // An answer still waiting on the reaction to an earlier hit lands before
   // this attack: the attack is done after the hit, so a reaction's moment has
@@ -227,6 +296,7 @@ export function handleEnemyAttack(
   if (!found) {
     return unknownEnemyRef(encounter.id, "enemyId", args.enemyId);
   }
+  made.by = found.id;
   // A Swallow action (the behir's, the remorhaz's, a toad's, the
   // tarrasque's): one bite at a creature it grapples, which a hit swallows
   // (src/lib/dm/swallow.ts). The bite is the swing, the swallow its rider.
@@ -240,7 +310,7 @@ export function handleEnemyAttack(
   }
   // An attack-roll spell: its use was checked and is paid as a casting
   // (its action, a slot, a legendary action), not as a swing.
-  const cast = args.spell ? enemySpellAttack(campaign, found, args.spell, args.targetCharacterId) : null;
+  const cast = engine.rays ?? (args.spell ? enemySpellAttack(campaign, found, args.spell, args.targetCharacterId) : null);
   if (cast && "error" in cast) {
     return cast;
   }
@@ -369,7 +439,7 @@ export function handleEnemyAttack(
     }
     // The claim is held to the rule the character path holds
     // (enemy-swing-odds.ts), and one set aside is said back with the strike.
-    const claim = claimedAdvantage({ requested: args.advantage, source: args.advantageSource, reason: args.advantageReason, byAi: turn.actor === "ai" });
+    const claim = creatureClaim({ requested: args.advantage, source: args.advantageSource, reason: args.advantageReason, byAi: turn.actor === "ai", attacker: found, targetName: aimed.name, ...creatureTraitOdds(campaign.id, encounter.id, found, aimed) });
     const struck = enemyStrikesEnemy(campaign, turn, found, aimed.enemy, {
       ...(args.attack ? { attack: args.attack } : {}),
       advantage: claim.requested,
@@ -507,8 +577,14 @@ export function handleEnemyAttack(
   const preferred = !named && !lash ? preferredSwing(encounter, found, target.id, actionAttacks, reaches) : null;
   // The one swing the server picks when it plays the turn: a lash-out's is
   // a melee attack (SRD 5.1, Confusion), any other its first.
+  // Nobody named one and its routine cannot get to the target this turn: the
+  // bow it holds, as the server's own play of the turn shoots it
+  // (backstopAttack). The attack was refused, the GM told of a creature
+  // holding still, and the server then shot from the crossbow it knew about.
+  const shoots = !named && !preferred && !single && !engine.stay ? backstopAttack(campaign, encounter.id, found, target.id) : undefined;
   const picked =
     preferred ??
+    (shoots ? attackNamed(actionAttacks, shoots) : null) ??
     (!named && single && engine.pickAttack && actionAttacks.length > 1
       ? (lash ? actionAttacks.find((attack) => enemyAttackProfile(attack, found.stats.traits ?? []).melee) : null) ?? actionAttacks[0]
       : null);
@@ -521,7 +597,14 @@ export function handleEnemyAttack(
   }
   // Of several routines, the one whose swings land from here this turn
   // (enemy-profile.ts plannedSwings).
-  const planned = plannedSwings(found.stats, bonus ? attacks : actionAttacks, asked, { single, rollCount: (dice) => rollExpression(dice).total, reaches });
+  // A casting makes the attack rolls its spell prints, all in this one call.
+  const planned = cast
+    ? Array.from({ length: engine.rays?.count ?? cast.use.attacks ?? 1 }, () => cast.attack)
+    : plannedSwings(found.stats, bonus ? attacks : actionAttacks, asked, { single, rollCount: (dice) => rollExpression(dice).total, reaches });
+  if (cast && !engine.rays && planned.length > 1) {
+    made.cast = { use: cast.use, attack: cast.attack, count: planned.length };
+    made.at = args.targetMount || args.targetPet ? undefined : target.id;
+  }
   if (hasteSwing && planned.some((attack) => attack.spellAttack)) {
     return { error: `Haste's extra action is one weapon attack, and ${found.displayName}'s ${planned[0].name} is a spell attack. Nothing was spent.`, refused: "rules" };
   }
@@ -545,8 +628,13 @@ export function handleEnemyAttack(
   if (spatial.blocked) {
     // Where the walk left it and what its walk drew: dropped here, the model
     // heard of neither though the token had moved (issue #666).
+    // The attack asked for cannot get there and one it holds can, from where
+    // the walk left it: named, so the turn is played now and not told as a
+    // creature that waits.
+    const instead = !engine.stay && !single && spatial.blocked.stop === "reach" ? backstopAttack(campaign, encounter.id, enemy, target.id) : undefined;
     return {
       ...spatial.blocked,
+      ...(instead ? { error: spatial.blocked.error.replace(/ Use a ranged option.*$/, ` Its ${instead} reaches them from there: call enemy_attack again with attack "${instead}" before you tell its turn.`) } : {}),
       ...(spatial.movedTo ? { movedTo: spatial.movedTo } : {}),
       ...(spatial.opportunityAttacks?.length ? { opportunityAttacks: spatial.opportunityAttacks } : {}),
     };
@@ -617,7 +705,7 @@ export function handleEnemyAttack(
   // to the target may have spent a character's reaction on this same row.
   // A spell's casting pays as a casting does (its slot, its action or the
   // legendary action that bought it), before the row is read.
-  const waits = cast?.use.commit();
+  const waits = engine.rays ? null : cast?.use.commit();
   if (waits) {
     return waits;
   }
@@ -656,7 +744,7 @@ export function handleEnemyAttack(
       if (!mode) {
         return { attack, skipped: `${what} is out of this attack's reach` };
       }
-      const past = mode.ranged ? pastRangedLimit(found.stats.traits, attack, shots) : null;
+      const past = mode.ranged && !cast ? pastRangedLimit(found.stats.traits, attack, shots) : null;
       if (past) {
         return { attack, skipped: past };
       }
@@ -669,10 +757,17 @@ export function handleEnemyAttack(
       return { attack: blow, ranged: mode.ranged, ...(water?.disadvantage && water.note ? { underwater: water.note } : {}) };
     });
   };
-  const requested = () => claimedAdvantage({ requested: args.advantage, source: args.advantageSource, reason: args.advantageReason, byAi: turn.actor === "ai" }).requested;
+  // The advantage a call at the pet or the mount claims, and what the
+  // creature's own traits give (enemy-swing-odds.ts creatureTraitOdds): both
+  // stand in their owner's place.
+  const claimBeside = () => {
+    const own = creatureTraitOdds(campaign.id, encounter.id, standing, target);
+    const claim = creatureClaim({ requested: args.advantage, source: args.advantageSource, reason: args.advantageReason, byAi: turn.actor === "ai", attacker: standing, targetName: target.name, ...own });
+    return { requested: claim.requested, own: { ...own, notes: [...(claim.requested === "none" && claim.note ? [claim.note] : []), ...own.notes] } };
+  };
   // At the pet: its own AC, conditions, save and hit points (pet-strike.ts).
   if (args.targetPet) {
-    return strikePet({ campaign, turn, encounterId: encounter.id, enemy: standing, owner: target, petName: args.targetPet, swings: swingsBeside(`${target.name}'s ${args.targetPet}`), distance: spatial.distance, cover, requested: requested(), ...(cast ? { use: cast.use } : {}) });
+    return strikePet({ campaign, turn, encounterId: encounter.id, enemy: standing, owner: target, petName: args.targetPet, swings: swingsBeside(`${target.name}'s ${args.targetPet}`), distance: spatial.distance, cover, ...claimBeside(), ...(cast ? { use: cast.use } : {}) });
   }
   // At the mount: its own AC, hit points and Dodge (mount-combat.ts). The
   // rider's own wards and reactions answer attacks on the rider only.
@@ -686,7 +781,7 @@ export function handleEnemyAttack(
       swings: swingsBeside(`${target.name}'s mount`),
       distance: spatial.distance,
       cover,
-      requested: requested(),
+      ...claimBeside(),
       sheets,
       sheetsById,
     });
@@ -748,6 +843,15 @@ export function handleEnemyAttack(
       if (!now || now.status !== "alive" || now.currentHp <= 0) {
         fallen = `${enemy.displayName} fell to what answered its earlier swing and makes no more attacks`;
       }
+      // Its first swing gave it away: the next is not made from hiding.
+      const shown = lastSwing && !fallen ? givenAway(standing.id, BY_ATTACK) : null;
+      const seen = shown ? getEnemy(standing.id) : null;
+      if (shown && seen) {
+        made.gaveAway = shown;
+        standing.conditions = seen.conditions;
+        standing.conditionMeta = seen.conditionMeta;
+        weighing = seen.conditions;
+      }
     }
     if (fallen) {
       swings.push({ attack: attack.name, skipped: fallen });
@@ -772,7 +876,7 @@ export function handleEnemyAttack(
       swings.push({ attack: attack.name, skipped: `${target.name} is out of this attack's reach` });
       return;
     }
-    const past = mode.ranged ? pastRangedLimit(standing.stats.traits, plannedAttack, shots) : null;
+    const past = mode.ranged && !cast ? pastRangedLimit(standing.stats.traits, plannedAttack, shots) : null;
     if (past) {
       swings.push({ attack: attack.name, skipped: past });
       return;
@@ -1216,29 +1320,18 @@ export function handleEnemyAttack(
   hitLog.afterWaiting(retaliationWaits);
   notes.push(...retaliation.result);
 
-  // Attacking from hiding gives the attacker away, hit or miss (SRD 5.1,
-  // Unseen Attackers and Targets), as a character's attack does
-  // (pc-attack.ts): a hidden enemy kept its advantage swing after swing, and
-  // a lurker the GM kept off the players' board stayed off it while it
-  // struck (its figure follows the condition, src/lib/db/hide-watch.ts).
-  const hider = getEnemy(standing.id);
-  const gaveAway = Boolean(hider && hider.conditions.some((entry) => isConditionNamed(entry, "hidden")));
-  if (hider && gaveAway) {
-    patchEnemyConditions(hider.id, hider.conditions.filter((entry) => !isConditionNamed(entry, "hidden")));
-  }
   const names = [...new Set(planned.map((attack) => attack.name))];
   const weight = dropped ? null : blowWeightOf(target.name, takenTotal, targetHp);
   // Set inside the routine's callback, where the checker cannot follow it.
   const landed = fell as { note: string; dead?: true } | null;
   return {
-    ...(gaveAway ? { gaveAway: `${standing.displayName} attacked from hiding: no longer hidden, and on the players' board now.` } : {}),
     attack: names.join(", "),
     vsAc: targetAc(),
     target: target.name,
     ...(spatial.opportunityAttacks?.length
       ? { opportunityAttacks: spatial.opportunityAttacks }
       : {}),
-    ...(planned.length > 1 ? { multiattack: planned.map((attack) => attack.name).join(", ") } : {}),
+    ...(planned.length > 1 && !cast ? { multiattack: planned.map((attack) => attack.name).join(", ") } : {}),
     swings,
     hit: swings.some((entry) => entry.hit),
     ...(totalDamage > 0 ? { totalDamage: takenTotal, damageType: [...damageTypes].join("/") } : {}),

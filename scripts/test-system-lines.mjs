@@ -109,4 +109,15 @@ test("a halted turn's notice, once retried, reads in the table's language, and i
   assert.match(odd, /something odd\./);
 });
 
+test("words kept from before a fight, and a legendary action, are said in the reader's language around the player's own", () => {
+  const marked = (key, vars = {}) => `[${key.replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? name)}]`;
+  const kept = "It is now Isk's turn (round 1). Kept from before the fight: “I cast Hex on the captain.” Say go to do it, or say something else.";
+  assert.equal(translateSystemNote(en, kept), kept);
+  assert.match(translateSystemNote(marked, kept), /\[Kept from before the fight: “I cast Hex on the captain\.” Say go to do it, or say something else\.\]$/);
+  const opened = "The fight goes by turns now. Kept for their own turn (say go when it comes): Isk, “I cast Hex on the captain.”";
+  assert.equal(translateSystemNote(en, opened), opened);
+  assert.equal(translateSystemNote(marked, opened), "[The fight goes by turns now. Kept for their own turn (say go when it comes):] Isk, “I cast Hex on the captain.”");
+  assert.match(translateSystemNote(marked, "Legendary action: The Curator strikes Isk."), /^\[Legendary action:\] /);
+});
+
 console.log(`system lines: ${passed} checks passed`);

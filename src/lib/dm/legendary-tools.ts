@@ -35,6 +35,7 @@ import {
   legendaryOpening,
   legendaryProfile,
   legendaryPurchase,
+  offerTaken,
   pickLairOption,
   refillActions,
   spendLegendaryAction,
@@ -263,7 +264,8 @@ export function handleLegendaryAction(campaign: Campaign, rawArguments: string, 
     return opening.refusal;
   }
   const { key, taken } = opening;
-  const pool: LegendaryPool = encounter.legendary.pools[enemy.id] ?? freshPool(profile);
+  const full: LegendaryPool = encounter.legendary.pools[enemy.id] ?? freshPool(profile);
+  const pool: LegendaryPool = opening.spare ? { ...full, actions: opening.spare } : full;
   const outcome = spendLegendaryAction(pool, profile, args.action);
   if (!outcome.ok) {
     return toolError(outcome);
@@ -284,8 +286,12 @@ export function handleLegendaryAction(campaign: Campaign, rawArguments: string, 
   if (ownRefusal) {
     return ownRefusal;
   }
-  encounter.legendary.pools[enemy.id] = outcome.pool;
+  // Paid from the round now over, before its own turn gave them back.
+  encounter.legendary.pools[enemy.id] = opening.spare ? full : outcome.pool;
   encounter.legendary.opportunities = { key, ids: [...taken, enemy.id] };
+  if (encounter.legendary.offer) {
+    encounter.legendary.offer = offerTaken(encounter.legendary.offer, enemy.id);
+  }
   const purchase = legendaryPurchase(enemy.stats, outcome.action, route);
   const attack = purchase.kind === "attack" ? purchase.attack : null;
   const ability = purchase.kind === "ability" ? purchase.ability : null;
@@ -334,7 +340,7 @@ export function handleLegendaryAction(campaign: Campaign, rawArguments: string, 
     enemy: enemy.displayName,
     action: outcome.action.name,
     text: outcome.action.text,
-    remaining: outcome.pool.actions,
+    remaining: opening.spare ? full.actions : outcome.pool.actions,
     ...(routes.length > 1 && route ? { played: route.use } : {}),
     ...made,
     ...(next ? { next } : {}),

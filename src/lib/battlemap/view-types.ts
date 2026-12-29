@@ -170,6 +170,12 @@ export type PlayerMapView = {
   // seen (Runic Shield, Cutting Words) is not dealt for them. Absent off the
   // map and from older hosts, and every card is dealt as before.
   unseen?: string[];
+  // The same two for each other character whose reactions this viewer plays
+  // (their other heroes, one they stand in for, a companion), by character id:
+  // `feet` measures from one square, and a second hero across the room was
+  // dealt Protection for a friend 40 feet away. Absent from an older host,
+  // and their cards are dealt as before.
+  reactors?: Record<string, { feet: Record<string, number>; unseen: string[] }>;
   // The engine's verdicts on the viewer's own square: a Hide refused there,
   // the Silence it stands in (hand-core.ts HandBoardFacts). The Hand shuts
   // those cards in the engine's words. Absent with no token of their own.

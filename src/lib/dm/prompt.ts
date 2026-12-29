@@ -231,6 +231,9 @@ export type DmEncounterState = {
   // stand (src/lib/dm/player-word.ts characterHeld); optional for a state
   // built before it existed.
   holding?: string | null;
+  // What the hero now up said they do as the fight broke out, kept for this
+  // turn (src/lib/dm/kept-deeds.ts).
+  keptDeed?: string;
   // The enemies a pass made outside the model's turn left owed their turns
   // before the current character's (src/lib/dm/enemies-due.ts); absent when
   // none are. The pass's table note names them too
@@ -249,6 +252,7 @@ export type DmEncounterState = {
   // A lair fight's printed options, numbered as lair_action takes them
   // (src/lib/dm/legendary-tools.ts); absent when the lair prints none.
   lairOptions?: string[];
+  legendaryOffer?: string;
   enemies: Array<{
     enemyId: string;
     name: string;
@@ -1543,6 +1547,9 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
       if (encounter.lairOptions) {
         lines.push(`Lair options (lair_action by number): ${encounter.lairOptions.join(" ")}`);
       }
+      if (encounter.legendaryOffer) {
+        lines.push(encounter.legendaryOffer);
+      }
       // Their turns come first: asking the current character's player now
       // would leave them to the backstop.
       if (encounter.enemiesDue) {
@@ -1569,6 +1576,9 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
             ? `Waiting on ${name}'s player: they only spoke in character, and talking costs no action. Let whoever they spoke to answer in the story, then ask what ${name} does; the server refuses any action or end_turn for ${name} until they say.`
             : `Waiting on ${name}'s player: they have not declared an action this turn. Set the scene and ask what ${name} does; the server refuses any action or end_turn for ${name} until they do.`,
         );
+      }
+      if (encounter.keptDeed) {
+        lines.push(encounter.keptDeed);
       }
       if (encounter.holding) {
         const name = encounter.holding;
