@@ -28,7 +28,7 @@ import { getActiveBattleMap } from "@/lib/battlemap/view";
 import { normalizeClock } from "@/lib/dm/calendar";
 import { getClock } from "@/lib/db/clock";
 import { lightHangsOnSense, senseInLight, senseTaken, sightPassiveShift, unawareReason } from "@/lib/dm/notice-logic";
-import { boardLightFor, lightForSheet, lightOffers, offBoardAmbient, rollerLight } from "@/lib/dm/place-light";
+import { boardLightFor, lightForSheet, offBoardAmbient, rollerLight } from "@/lib/dm/place-light";
 import { unlitLightNote } from "@/lib/dm/light-timers";
 import { dimLightSpares } from "@/lib/dm/dim-sight";
 import { contestedBy, marchStealthProblem, rollContest } from "@/lib/dm/roll-gates";

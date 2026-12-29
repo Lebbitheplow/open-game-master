@@ -137,7 +137,7 @@ export const actionTools: ToolDef[] = [
           skill: { type: "string", description: "Search: perception (the default) or investigation. Improvise: the character's skill." },
           ability: { type: "string", enum: [...ABILITIES], description: "Improvise: an ability instead of a skill. Escape from manacles: dex slips, str breaks." },
           contestSkill: { type: "string", description: "Improvise: the creature's opposing skill or ability, if unusual." },
-          difficulty: { type: "string", enum: [...DIFFICULTY_TIERS], description: "Improvise, search: the DC; improvise needs it with no creature." },
+          difficulty: { type: "string", enum: [...DIFFICULTY_TIERS], description: "Improvise, search: the DC; needed with no creature." },
           condition: { type: "string", enum: [...IMPROVISED_CONDITIONS], description: "Improvise: what a win does to the creature." },
           damage: { type: "string", enum: [...IMPROVISED_DAMAGE], description: "Improvise: a win's damage, with damageType: 1d10 a falling shelf, 4d10 a cave-in." },
           damageType: { type: "string" },

@@ -229,6 +229,8 @@ export function fieldValue(tool, field, fixtures) {
 
 const garble = {
   "dropped-char": (id) => id.slice(0, -1),
+  // Too far from any id to be a slip of one.
+  "of-nobody": (id) => `${id.slice(0, -12)}000000000000`,
   "case-changed": (id) => (id.toUpperCase() === id ? id.toLowerCase() : id.toUpperCase()),
 };
 
@@ -358,8 +360,9 @@ export function judge(slip, { got, from, omitted, asTrue, inert = false }, fixtu
       // the row says nothing about how its id is read.
       if (inert) return { verdict: "indeterminate", code: "inert-field", why: `${slip.field} changes nothing in this call` };
       if (got.kind === "ok") {
-        // An id in another case that reaches the same record is the same id.
-        if (slip.slip.startsWith("id-case-changed") && sameOutcome(got, from)) return { verdict: "pass" };
+        // An id in another case, or a character short of the one record it
+        // can mean (id-copy-logic.ts idMeant), that reaches it is that id.
+        if ((slip.slip.startsWith("id-case-changed") || slip.slip.startsWith("id-dropped-char")) && sameOutcome(got, from)) return { verdict: "pass" };
         // The result says which id matched nobody (aoe_damage's
         // unmatchedTargets, #742): dropped, but not in silence.
         if (slip.bent && JSON.stringify(got.result ?? "").includes(`"${slip.bent}"`)) return { verdict: "pass" };

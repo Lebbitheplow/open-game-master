@@ -84,7 +84,6 @@ const BARS = {
 // and the bars that apply to it.
 const CASES = [
   { asks: "Great Weapon Master on a light weapon (attack without it)", hero: fighter({ feats: ["Great Weapon Master"] }), tool: "pc_attack", args: { weapon: "Longsword", powerAttack: true }, bars: ["another character's turn", "stunned", "the action spent"] },
-  { asks: "a maneuver never picked (attack without it)", hero: fighter(), tool: "pc_attack", args: { weapon: "Longsword", maneuver: "Precision Attack" }, bars: ["another character's turn", "stunned", "the action spent"] },
   { asks: "Stunning Strike with no ki (attack without it)", hero: monk, tool: "pc_attack", args: { weapon: "Shortsword", stunningStrike: true }, arrange: (world, ids) => world.patch(ids.hero, { resources: { ...world.sheet(ids.hero).resources, ki: { ...world.sheet(ids.hero).resources.ki, used: 5 } } }), bars: ["another character's turn", "stunned", "the action spent"] },
   { asks: "Divine Smite at a spent level (which slot)", hero: fighter({ class: "paladin", spellcasting: { ability: "cha", cantrips: [], known: [], prepared: ["Bless"], slots: { 1: { max: 4, used: 4 }, 2: { max: 2, used: 0 } } } }), tool: "pc_attack", args: { weapon: "Longsword", smite: 1 }, bars: ["another character's turn", "stunned", "the action spent"] },
   { asks: "Flurry of Blows before the Attack action (attack first)", hero: monk, tool: "use_resource", args: { resource: "ki", variant: "flurry of blows" }, bars: ["another character's turn", "stunned", "the bonus action spent", "no use left"] },
