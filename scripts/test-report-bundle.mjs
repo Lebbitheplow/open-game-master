@@ -25,11 +25,11 @@ const realLog = console.log;
 console.log = () => {};
 log.installServerLog();
 
-const PLAYER = { isAdmin: false, atTable: true, leadOrDm: false, steersStory: false, storytellerSecrets: false };
-const AI_LEAD = { isAdmin: false, atTable: true, leadOrDm: true, steersStory: true, storytellerSecrets: false };
-const HUMAN_DM = { isAdmin: false, atTable: true, leadOrDm: true, steersStory: true, storytellerSecrets: true };
-const HUMAN_LEAD = { isAdmin: false, atTable: true, leadOrDm: true, steersStory: false, storytellerSecrets: false };
-const ADMIN = { isAdmin: true, atTable: false, leadOrDm: false, steersStory: false, storytellerSecrets: false };
+const PLAYER = { isAdmin: false, atTable: true, leadOrDm: false, secretStory: false, storytellerSecrets: false };
+const AI_LEAD = { isAdmin: false, atTable: true, leadOrDm: true, secretStory: true, storytellerSecrets: false };
+const HUMAN_DM = { isAdmin: false, atTable: true, leadOrDm: true, secretStory: true, storytellerSecrets: true };
+const HUMAN_LEAD = { isAdmin: false, atTable: true, leadOrDm: true, secretStory: false, storytellerSecrets: false };
+const ADMIN = { isAdmin: true, atTable: false, leadOrDm: false, secretStory: false, storytellerSecrets: false };
 const ALL = { setup: true, pageErrors: true, turnTimings: true, serverLog: true, transcript: true, turnRecords: true };
 
 const ids = (viewer) => bundle.offeredParts(viewer).map((part) => part.id);

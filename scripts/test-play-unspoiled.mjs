@@ -30,6 +30,8 @@ const { insertFaction } = await import("../src/lib/db/factions.ts");
 const { insertCalendarEvent } = await import("../src/lib/db/calendar-events.ts");
 const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
 const { insertShop } = await import("../src/lib/db/shops.ts");
+const { offeredParts } = await import("../src/lib/report-bundle.ts");
+const { tableReportViewer } = await import("../src/lib/report-bundle-server.ts");
 const { refOf } = await import("../src/lib/worldforge/model.ts");
 const { normalizeStoryArc } = await import("../src/lib/dm/arc-logic.ts");
 const { insertStoryClue } = await import("../src/lib/db/story-clues.ts");
@@ -387,6 +389,15 @@ await test("with it on, the lead gives a voice to the people the party knows and
   const unmet = await call(lead, "PUT", VOICES, { body: { key: `npc:${quell.id}`, voice } });
   assert.equal(unmet.status, 404, "one not met is answered as no one");
   assert.deepEqual(marks(unmet.text), []);
+});
+
+await test("with it on, a problem report made by the lead does not offer what the narrator did", async () => {
+  const offered = () => offeredParts(tableReportViewer({ campaign: world.campaign(), user: { ...lead, isAdmin: true } })).map((part) => part.id);
+  assert.ok(!offered().includes("turnRecords"), "the tool calls and the prompt's trace show the secret story's shape");
+  assert.ok(offered().includes("turnTimings"), "the timings hold no secret and still go in");
+  await setSwitch(false);
+  assert.ok(offered().includes("turnRecords"), "with it off the lead may include them");
+  await setSwitch(true);
 });
 
 await test("with it on, the lead still runs the table", async () => {

@@ -32,7 +32,7 @@ export function tableReportViewer(context: MemberContext): ReportViewer {
     isAdmin: Boolean(context.user.isAdmin),
     atTable: true,
     leadOrDm: isLead(context) || caps.role === "dm",
-    steersStory: caps.steersStory,
+    secretStory: caps.secretStory,
     storytellerSecrets: caps.storytellerSecrets,
   };
 }
@@ -41,7 +41,7 @@ export const ADMIN_REPORT_VIEWER: ReportViewer = {
   isAdmin: true,
   atTable: false,
   leadOrDm: false,
-  steersStory: false,
+  secretStory: false,
   storytellerSecrets: false,
 };
 
