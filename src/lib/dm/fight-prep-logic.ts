@@ -18,20 +18,26 @@
 import { fightNoteLine } from "@/lib/dm/encounter-template-logic";
 import { creatureTactics, tacticsLine } from "@/lib/dm/tactics-logic";
 import { readCompanyTactics } from "@/lib/worldforge/company";
+import { leadWays, saysLeadWays, type LeadWays } from "@/lib/dm/lead-ways-logic";
 
 // Whose fight it is, as the fight's own row keeps it: the name and the text
 // as they stood when the fight began, so a page edited in the workshop since
 // does not change a fight already running (as its notes do not).
-export type FightSource = { name: string; tactics: string };
+// `tactics` is "" for a people that says nothing of how it fights, and
+// `leadWays` is left out for one that says nothing of how it is led (issue
+// 1500, step 4's faction and culture answers; lead-ways.ts reads them).
+export type FightSource = { name: string; tactics: string; leadWays?: LeadWays };
 
 const SOURCE_NAME_MAX = 80;
 
-// From whatever was stored or resolved; null unless it says how they fight.
+// From whatever was stored or resolved; null unless it says how they fight
+// or how they are led.
 export function readFightSource(value: unknown): FightSource | null {
   const raw = value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
   const name = typeof raw.name === "string" ? raw.name.replace(/\s+/g, " ").trim().slice(0, SOURCE_NAME_MAX).trimEnd() : "";
   const tactics = readCompanyTactics(raw.tactics);
-  return name && tactics ? { name, tactics } : null;
+  const ways = leadWays(raw.leadWays);
+  return name && (tactics || saysLeadWays(ways)) ? { name, tactics, ...(saysLeadWays(ways) ? { leadWays: ways } : {}) } : null;
 }
 
 // The line as the storyteller reads it. It names whose way of fighting this
@@ -56,7 +62,7 @@ export function fightPrep(note: string, creatures: readonly Fighting[], source: 
   if (own) {
     return { from: "creatures", line: own };
   }
-  return source ? { from: "source", line: sourceTacticsLine(source) } : { from: "none", line: "" };
+  return source?.tactics ? { from: "source", line: sourceTacticsLine(source) } : { from: "none", line: "" };
 }
 
 // The words the engine reads for one creature's habits, from the same

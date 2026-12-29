@@ -7,7 +7,7 @@ import type { TemplateEnemy, TemplateJob } from "@/lib/dm/encounter-template-log
 import { partyLevelsFor } from "@/lib/dm/party-budget";
 import { fillFromCompany } from "@/lib/workshop/company-logic";
 import type { FitWant } from "@/lib/workshop/fit-fight-logic";
-import { companyOf, companyTacticsOf, keepsCompany } from "@/lib/worldforge/company";
+import { companyLeadWaysOf, companyOf, companyTacticsOf, keepsCompany } from "@/lib/worldforge/company";
 import { readFightSource, type FightSource } from "@/lib/dm/fight-prep-logic";
 import { parseRef } from "@/lib/worldforge/model";
 import { byName } from "@/lib/language/text-logic";
@@ -37,11 +37,12 @@ function sourceOf(campaignId: string, ref: string): CompanySource | null {
 
 // Whose fight a prepared fight says it is (its plan's `source`), with how
 // they fight: null when the ref names no faction or culture of this table
-// any more, or one that says nothing of how it fights.
+// any more, or one that says nothing of how it fights or is led.
 export function fightSource(campaignId: string, ref: string): FightSource | null {
   if (!ref || !hasWorldDoc(campaignId)) return null;
   const source = sourceOf(campaignId, ref);
-  return source ? readFightSource({ name: source.name, tactics: companyTacticsOf(getWorldDoc(campaignId).entries[ref]) }) : null;
+  const entry = source ? getWorldDoc(campaignId).entries[ref] : null;
+  return source ? readFightSource({ name: source.name, tactics: companyTacticsOf(entry), leadWays: companyLeadWaysOf(entry) }) : null;
 }
 
 export function companySources(campaignId: string): CompanySource[] {

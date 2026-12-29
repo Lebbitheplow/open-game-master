@@ -16,8 +16,10 @@
 // that leads, and on a prepared fight (encounter-template-logic.ts
 // TemplateExtras.leadWays), copied to the fight's row when it is deployed.
 // The nearest one that says a thing wins, answer by answer: the fight over
-// the creature. A faction and a culture come after those two in the same
-// list once a fight knows its faction (the issue's "nearest source").
+// the creature. A faction or a culture says them on its own page
+// (src/lib/worldforge/company.ts companyLeadWaysSlot), as its people's
+// default: a fight that names it reads those after the two above
+// (lead-ways.ts sideLeadWays).
 //
 // Only the engine reads these. Nothing here is sent to the storyteller.
 //

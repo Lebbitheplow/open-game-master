@@ -268,7 +268,9 @@ export function runPreparedEncounter(
   // With neither, how the faction or culture it names fights
   // (fight-prep-logic.ts): the same one text the game state will hold.
   const { tactics, ...begun } = asFielded(started, fight?.id);
-  const source = fight && !note && !tactics ? getEncounterSource(fight.id) : null;
+  const named = fight && !note && !tactics ? getEncounterSource(fight.id) : null;
+  // A people named only for how it is led says nothing here.
+  const source = named?.tactics ? named : null;
   return {
     ...begun,
     prepared: template.name,

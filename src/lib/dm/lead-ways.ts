@@ -7,16 +7,19 @@
 // leader-side.ts: it must not import morale.ts, the view, or anything that
 // publishes.
 
-import { getEncounterLeadWays, type EncounterEnemy } from "@/lib/db/encounters";
+import { getEncounterLeadWays, getEncounterSource, type EncounterEnemy } from "@/lib/db/encounters";
 import { nearestLeadWays, type LeadWays } from "@/lib/dm/lead-ways-logic";
 import { leaderOf } from "@/lib/dm/morale-logic";
 
 // `side`: every enemy fighting against the party, fallen ones included
 // (combatant.ts foeRows), so the creature asked is morale's own leader as
 // the side was fielded. The fight's word first, then that creature's own
-// block: its own, and not a shape a spell holds it in.
+// block: its own, and not a shape a spell holds it in. Last, the faction or
+// culture the fight names as its own (fight-prep-logic.ts FightSource), as
+// its page said when the fight began: a people's default, for whatever the
+// two nearer ones leave unsaid.
 export function sideLeadWays(encounter: { id: string }, side: readonly EncounterEnemy[]): LeadWays {
   const fielded = leaderOf(side.map((enemy) => ({ id: enemy.id, cr: enemy.cr, leads: enemy.leads === true })));
   const leader = side.find((enemy) => enemy.id === fielded);
-  return nearestLeadWays([getEncounterLeadWays(encounter.id), leader ? (leader.stats.polymorphedFrom?.stats ?? leader.stats).leadWays : null]);
+  return nearestLeadWays([getEncounterLeadWays(encounter.id), leader ? (leader.stats.polymorphedFrom?.stats ?? leader.stats).leadWays : null, getEncounterSource(encounter.id)?.leadWays]);
 }

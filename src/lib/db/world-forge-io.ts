@@ -15,7 +15,7 @@ import type { ForgeApplied } from "@/lib/worldforge/forge";
 import { FORGE_APPLY } from "@/lib/worldforge/forge-reading";
 import { appendLine } from "@/lib/worldforge/session-proposals-logic";
 import { accountInRow } from "@/lib/worldforge/account";
-import { companyOf, companyTacticsOf } from "@/lib/worldforge/company";
+import { companyLeadWaysOf, companyOf, companyTacticsOf } from "@/lib/worldforge/company";
 import { sayOf } from "@/lib/worldforge/say";
 import { firstSentence, readWorldForge, writeWorldForge, type ExportRecord, type WorldImport } from "@/lib/worldforge/format";
 import { GOD_TYPE_ID, LIMITS, LINK_LABELS, isPlaceBinding, newId, parseRef, readEntry, refOf, remapDoc, settleGodName, withoutTableMarks, type Binding, type Entry, type PlaceBindingKind, type WorldDoc, type WorldType } from "@/lib/worldforge/model";
@@ -144,6 +144,7 @@ function overlayValues(entry: Entry): Values {
     bindings: entry.bindings,
     company: companyOf(entry),
     tactics: companyTacticsOf(entry),
+    leadWays: companyLeadWaysOf(entry),
     ...fieldValues(entry.fields),
   };
 }
