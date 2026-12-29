@@ -1,6 +1,7 @@
 // One of the model's calls carried out: its arguments read, the gates asked,
 // the handler run, and the turn parked where a player's dice are owed.
 import { settleBoard } from "@/lib/dm/board-settle";
+import { adoptPetName } from "@/lib/dm/pet-name";
 import { saidAloud } from "@/lib/dm/ooc-question";
 import { parseJson } from "@/lib/db/core";
 import type { DmTurn } from "@/lib/db/dm-turns";
@@ -169,6 +170,7 @@ export async function resolveModelCall(
     return routed.refusal;
   }
   const { name, rawArguments } = routed;
+  adoptPetName(campaign, rawArguments, sheets, sheetsById);
   // At a table in another language, the words of the character this call
   // names are read once before the gates below run (src/lib/dm/player-word.ts).
   if (!toolCall.engine) {

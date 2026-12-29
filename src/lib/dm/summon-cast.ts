@@ -40,6 +40,8 @@ export type SummonCastArgs = {
   mix?: SummonMixEntry[];
   // Cast as a ritual: no slot, ten minutes longer (the cast guard asks).
   ritual?: boolean;
+  // What the caster calls it: Vigil for a warhorse.
+  name?: string;
   reason?: string;
   // Where they are called to: a square, or a creature by its id
   // (summon-place.ts). The reason and the player's words may say it too.
@@ -176,6 +178,7 @@ export function castSummon(
         slotLevel: spentLevel,
         initiative: spell.beforeCaster ? "before" : spell.initiative,
         place,
+        ...(args.name?.trim() ? { name: args.name.trim() } : {}),
         ...(spell.conditions?.length ? { conditions: spell.conditions } : {}),
         ...(durable ? { tempHp: durableHp } : {}),
         overrides: {

@@ -92,6 +92,7 @@ import { listMembers } from "@/lib/db/campaigns";
 import { listSheets } from "@/lib/db/sheets";
 import { landWaits } from "@/lib/dm/retort-wait";
 import { settleBoard } from "@/lib/dm/board-settle";
+import { adoptPetName } from "@/lib/dm/pet-name";
 
 const MUTATIONS = new Set<string>(MUTATION_TOOL_NAMES);
 const ENCOUNTERS = new Set<string>(ENCOUNTER_TOOL_NAMES);
@@ -183,6 +184,7 @@ async function dispatchCall(
   }
   // "false" sent as a string is false (src/lib/dm/arg-coerce.ts).
   const coerced = strictBooleanArgs(sentArguments);
+  adoptPetName(campaign, coerced, sheets, sheetsById);
   // A connected agent program is held to its player's words as the AI is
   // (src/lib/dm/player-word.ts); at a table in another language they are
   // read once first.

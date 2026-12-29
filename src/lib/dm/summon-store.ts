@@ -86,6 +86,8 @@ export type SpawnInput = {
   // Overrides a spell writes onto the block (Find Steed's Intelligence 6,
   // Phantom Steed's speed, the Arcane Hand's hit points).
   overrides?: { int?: number; speed?: number; hp?: number; ac?: number; level?: number };
+  // The name the caster gives it, instead of its form's.
+  name?: string;
   // Where the caster called them to (summon-place.ts); beside the caster
   // when nobody said.
   place?: SummonPlace | null;
@@ -96,7 +98,7 @@ export type SpawnInput = {
 export function spawnSummons(campaign: Campaign, caster: CharacterSheet, input: SpawnInput): CharacterSheet[] {
   const { form, record } = input;
   const existingNames = listSheets(campaign.id).map((sheet) => sheet.name);
-  const wanted = Array.from({ length: input.count }, () => form.name);
+  const wanted = Array.from({ length: input.count }, () => input.name ?? form.name);
   // Numbered on from whatever of its kind is already at the table, so a
   // third wolf called up later is Wolf 3 and not a second "Wolf" (issue 98).
   const { names } = nameArrivals(existingNames, wanted);

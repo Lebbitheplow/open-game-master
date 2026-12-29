@@ -869,6 +869,10 @@ export const SERVER_FEATURES = {
   // kindle-item.ts). An older host's blade always burns and use_item refuses
   // it, so the Hand deals no "Light" card there.
   kindledWeapons: true,
+  // A pet or a steed named by its player (PATCH /sheet/pet,
+  // src/lib/dm/pet-name.ts). An older host has no such route, so a party
+  // card's menu leaves "Rename" out there.
+  petNames: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

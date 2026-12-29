@@ -153,6 +153,7 @@ import { harmSource, UNNAMED_HARM } from "@/lib/roll-sources";
 import { easeTrack, tracksPlayed } from "@/lib/dm/level-up-tracks";
 import { namedTrack } from "@/lib/srd/level-up-logic";
 import { makeRoom } from "@/lib/dm/mount-space";
+import { renameCreature, renameInFight } from "@/lib/dm/pet-name";
 import { earnsExperience } from "@/lib/dm/story-xp-logic";
 
 
@@ -416,6 +417,7 @@ export const mutationTools: ToolDef[] = [
     "Set who a character is in the story (a feat, a curse's ability score); never a level, HP, XP, AC, gold or conditions: heal, apply_damage, party_award, modify_gold and set_condition move those. A modifier to one of them for a while goes through set_effect. Include ONLY the fields that change.",
     {
       name: { type: "string", description: "Their new name, when the story gives them one." },
+      petName: { type: "string", description: "With name: the pet of theirs that takes it." },
       race: { type: "string", description: "Their race by its SRD or pack name in English ('Hill Dwarf'), as after a reincarnation." },
       background: { type: "string", description: "Their background by its SRD or pack name in English ('Acolyte')." },
       alignment: { type: "string", description: `One of ${ALIGNMENT_CODES.join(", ")}.` },
@@ -2530,6 +2532,18 @@ function dmMutation(
         return { result: toolError(folded) };
       }
       rawArgs = folded.args;
+      // A pet is on its owner's sheet, and so is its name (pet-name.ts).
+      if (typeof rawArgs.petName === "string" && rawArgs.petName.trim()) {
+        if (typeof rawArgs.name !== "string") {
+          return { result: { error: "Say the pet's new name in name.", retry: true } };
+        }
+        const renamed = renameCreature(campaign, sheet, rawArgs.petName, rawArgs.name);
+        const pets = getSheetById(sheet.id)?.pets ?? sheet.pets;
+        if (!("error" in renamed) && pets.some((pet, index) => pet.name !== sheet.pets[index]?.name)) {
+          audit(campaign, turnId, sheet, "update_sheet", { petName: renamed.was, name: renamed.name }, reason, { pets });
+        }
+        return { result: "error" in renamed ? toolError(renamed) : { ok: true, renamed: `${renamed.was} is ${renamed.name} now, on the sheet and to every tool.` } };
+      }
       const parsedPatch = updateSheetPatchSchema.safeParse(rawArgs);
       if (!parsedPatch.success) {
         const issue = parsedPatch.error.issues[0];
@@ -2613,6 +2627,7 @@ function dmMutation(
       if (gifted.ok) delete patch.feats;
       Object.assign(patch, gifted.ok ? gifted.patch : {}, named === null ? {} : { maxHp: named });
       patchSheet(sheet.id, patch);
+      if (patch.name) renameInFight(campaign.id, sheet.id, patch.name);
       audit(
         campaign,
         turnId,

@@ -4,7 +4,7 @@ import { BEAST_FORMS, SHAPE_FORMS, beastFormsHolding, findBeastForm, findShapeFo
 import { isNamed } from "@/lib/srd/feature-names";
 import { featureChoiceOf } from "@/lib/srd/features";
 import { classLevelFor } from "@/lib/srd/multiclass";
-import { creatureDefenses, familiarOffer, familiarFormsHolding, findFamiliarForm, FAMILIAR_FORMS } from "@/lib/srd/familiar-forms";
+import { creatureDefenses, familiarOffer, familiarFormsHolding, defaultFamiliarKind, familiarNote, findFamiliarForm, FAMILIAR_FORMS } from "@/lib/srd/familiar-forms";
 import type { PetFormCatalogue } from "@/lib/dm/pet-form-logic";
 import { findSummonForm } from "@/lib/srd/summon-forms";
 import { creatureAttackOf, type CreatureAttack } from "@/lib/srd/creature-attacks";
@@ -195,8 +195,8 @@ export function buildPet(
   args: {
     kind: SheetPet["kind"];
     form: string;
-    // A familiar's celestial, fey or fiend (the caster's choice); celestial
-    // when none is named.
+    // A familiar's celestial, fey or fiend (the caster's choice); the form's
+    // own kind, else celestial, when none is named.
     creatureType?: SheetPet["creatureType"];
     name?: string;
     essence?: string;
@@ -234,13 +234,13 @@ export function buildPet(
       name: args.name?.trim() || form.form,
       kind: "familiar",
       form: form.form,
-      creatureType: args.creatureType ?? "celestial",
+      creatureType: args.creatureType ?? defaultFamiliarKind(form),
       hp: form.hp,
       maxHp: form.maxHp,
       ac: form.ac,
       speed: form.speed,
       attacks: form.attacks,
-      notes: `${form.notes} A familiar acts on its own but cannot attack${form.chainOnly ? "" : " (Pact of the Chain forms can)"}; the owner can see through its senses as an action.`,
+      notes: familiarNote(form),
       ...creatureDefenses(form),
     };
   }

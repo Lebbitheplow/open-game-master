@@ -98,6 +98,8 @@ const castBuffSchema = z.object({
   // A summoning ritual (Find Familiar, Unseen Servant, Phantom Steed) cast as
   // one: no slot, ten minutes longer.
   ritual: z.boolean().optional(),
+  // What its caster calls the creature it makes ("Ledger" for an imp).
+  name: z.string().trim().max(60).optional(),
   // What a Find Steed or Find Familiar creature is instead of its own kind
   // (SRD 5.1: celestial, fey or fiend, the caster's choice).
   kind: z.enum(["celestial", "fey", "fiend"]).optional(),
@@ -234,13 +236,13 @@ export function handleCastBuff(
   if (summoning) {
     return castSummon(
       campaign,
-      { caster: sheet, spell: summoning, castAs, level: args.level, variant: withKind(args.kind, args.variant), count: args.count, mix: args.mix, ritual: args.ritual, reason: args.reason, at: zonePlacement(args).at, besideRefs: summonBeside(campaign, args, sheet.id, sheets, sheetsById) },
+      { caster: sheet, spell: summoning, castAs, level: args.level, variant: withKind(args.kind, args.variant), count: args.count, mix: args.mix, ritual: args.ritual, name: args.name, reason: args.reason, at: zonePlacement(args).at, besideRefs: summonBeside(campaign, args, sheet.id, sheets, sheetsById) },
       (cast) => applyDmMutation(campaign, turn.id, "use_spell_slot", JSON.stringify(cast), sheets, sheetsById).result,
     );
   }
   // Find Familiar binds a pet once the casting is paid (familiar-cast.ts).
   if (isFindFamiliar(engine)) {
-    return castFindFamiliar(campaign, { caster: sheet, castAs, variant: withKind(args.kind, args.variant), level: args.level, ritual: args.ritual, reason: args.reason, sheets, sheetsById }, (cast) =>
+    return castFindFamiliar(campaign, { caster: sheet, castAs, variant: withKind(args.kind, args.variant), level: args.level, name: args.name, ritual: args.ritual, reason: args.reason, sheets, sheetsById }, (cast) =>
       applyDmMutation(campaign, turn.id, "use_spell_slot", JSON.stringify(cast), sheets, sheetsById).result,
     );
   }

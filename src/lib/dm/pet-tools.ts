@@ -29,6 +29,7 @@ import { petBlock, petPounceKey, pounceOpen, withChargeAttack } from "@/lib/dm/p
 import { landBlow } from "@/lib/dm/pc-attack-damage";
 import { badArguments, noneNamed, toolError, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { swallowCoverError } from "@/lib/dm/swallow";
+import { unnamed } from "@/lib/dm/pet-name-logic";
 import { buildPet, defenseWords, DRAKE_ESSENCES, petCreatureType } from "@/lib/dm/pet-build";
 import { attackContext, incapacitatedBy, mergeAdvantage, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { charmedBy } from "@/lib/dm/enemy-profile";
@@ -85,7 +86,7 @@ export const petTools: ToolDef[] = [
           creatureType: {
             type: "string",
             enum: ["celestial", "fey", "fiend"],
-            description: "kind=familiar only, instead of beast. Default: celestial.",
+            description: "kind=familiar only, instead of beast. Default: the form's own, else celestial.",
           },
           essence: {
             type: "string",
@@ -193,7 +194,7 @@ export function noPet(sheet: CharacterSheet, petName?: string): ToolError {
   }
   return {
     error: `${sheet.name} has no bound creature${petName ? ` called "${petName}"` : ""}.${
-      held.length ? ` Their creatures: ${held.join(", ")}.` : " They have none."
+      held.length ? ` Their creatures: ${held.join(", ")}.${petName ? " If one of them goes by that name, name it first: update_sheet with petName and name." : ""}` : " They have none."
     }`,
     retry: true,
   };
@@ -264,6 +265,12 @@ export function handleSummonPet(
   const paid = cost ? cost.commit() : [];
   const fresh = getSheetById(sheet.id) ?? sheet;
   const remaining = fresh.pets.filter((pet) => pet.kind !== built.kind || built.kind === "other");
+  // Find Familiar cast again re-shapes the same spirit, and it keeps the name
+  // it was given.
+  const before = built.kind === "familiar" && !args.name ? fresh.pets.find((pet) => pet.kind === "familiar" && !unnamed(pet)) : undefined;
+  if (before) {
+    built.name = before.name;
+  }
   const pets = [...remaining, built];
   // Bond of Fang and Scale: the ranger resists the essence summoned with.
   const features = built.kind === "drake" && built.immune ? essenceChoice(fresh, built.immune) : null;

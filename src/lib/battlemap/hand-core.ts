@@ -274,9 +274,10 @@ export const CHOSEN_CREATURES: HandShares = { count: 12, unit: "creature", stack
 // engine brings when no number is picked), and the challenge rating it is
 // listed under when the spell calls by rating ("CR 1/4").
 export type HandSummon = {
-  forms: Record<string, { counts: number[]; group?: string }>;
+  // `kind`: the one of the kinds below the form already is (an imp, a fiend).
+  forms: Record<string, { counts: number[]; group?: string; kind?: string }>;
   // The kinds the creature may be instead of its own (Find Steed's
-  // celestial, fey or fiend), the first being the engine's default.
+  // celestial, fey or fiend); with none picked, the form's own, else the first.
   kinds?: Array<{ value: string; label: string }>;
   // A spell whose targets each take their own form (Animate Dead, Animate
   // Objects): the budget the forms share at this slot, and each one's cost.
