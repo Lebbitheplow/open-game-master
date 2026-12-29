@@ -1,7 +1,7 @@
 import { isPetToken } from "@/lib/battlemap/pet-ref";
 import { petOfRef, petStandsAble } from "@/lib/dm/pet-on-board";
 import { movePet } from "@/lib/dm/pet-walk";
-import { copyNamed } from "@/lib/dm/encounter-logic";
+import { calledNames, copyNamed } from "@/lib/dm/encounter-logic";
 import { pushImmune } from "@/lib/srd/genre-b-steampunk-moves";
 import { fightOverRefusal } from "@/lib/dm/cast-foes-scene";
 import { mountMoved, wentWithMount } from "@/lib/dm/mount-moved";
@@ -397,12 +397,12 @@ function resolveAnyToken(
   // board is no piece, and is asked again with the names there are
   // (unknownCombatant).
   const named = [
-    ...enemies.map((enemy) => ({ name: enemy.displayName, token: () => getTokenByRef(map.id, enemy.id) })),
+    ...enemies.map((enemy) => ({ names: calledNames(enemy.displayName), token: () => getTokenByRef(map.id, enemy.id) })),
     ...listTokens(map.id)
       .filter((token) => token.kind !== "pc" && token.kind !== "enemy")
-      .map((token) => ({ name: token.name, token: () => token })),
+      .map((token) => ({ names: [token.name] as [string], token: () => token })),
   ];
-  return findNamed(named, trimmed, (entry) => [entry.name])?.token() ?? null;
+  return findNamed(named, trimmed, (entry) => entry.names)?.token() ?? null;
 }
 
 // A name the board holds no single token for: the names it does hold.

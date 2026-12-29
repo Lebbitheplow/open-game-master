@@ -149,6 +149,52 @@ await test("the storyteller names the copy it sees, with or without its weapon, 
   assert.notEqual(old.attack, "Scimitar", JSON.stringify(old).slice(0, 300));
 });
 
+await test("a player's line, the board and a hidden copy's secret go by the name without the weapon too", async () => {
+  await start([{ monster: "Ash Raider", count: 3 }]);
+  const [first, second] = side();
+  const { base, number } = unnumbered(second.displayName);
+  const short = `${base} ${number}`;
+  const hero = listSheets(world.campaignId)[0];
+  // Turning the walk down and naming the foe is a turn taken, as it is for a
+  // foe that shows no weapon.
+  world.say("dm", "Who does it fall to?");
+  world.say("player", `I won't move, longsword on ${short}.`, hero);
+  const { playerWord } = await import("../src/lib/dm/player-word.ts");
+  assert.equal(playerWord(world.campaignId, hero.id).declares, true, JSON.stringify(playerWord(world.campaignId, hero.id)));
+  kit.openField();
+  const { handleTeleportToken } = await import("../src/lib/dm/map-tools.ts");
+  const { sheets, sheetsById } = context();
+  const jumped = handleTeleportToken(world.campaign(), JSON.stringify({ token: short, x: 6, y: 8 }), sheets, sheetsById);
+  assert.ok(!jumped.error, `${short} is on the board and could not be moved: ${jumped.error}`);
+  assert.deepEqual([kit.token(second.id).x, kit.token(second.id).y], [6, 8]);
+  // Hidden from the table, it is not named by either name.
+  const { setTokenHidden } = await import("../src/lib/db/battle-maps.ts");
+  const { hiddenFromSeat } = await import("../src/lib/table-delivery.ts");
+  setTokenHidden(kit.token(second.id).id, true);
+  const now = new Date(Date.now() + 1000).toISOString();
+  const seen = JSON.stringify(hiddenFromSeat(world.campaignId, false, [{ type: "text", content: `${short} waits in the reeds. ${second.displayName} draws breath.`, createdAt: now }]));
+  assert.ok(!seen.includes(short), `the table reads of the hidden copy: ${seen}`);
+  const shown = JSON.stringify(hiddenFromSeat(world.campaignId, false, [{ type: "text", content: `${first.displayName} shouts.`, createdAt: now }]));
+  assert.ok(shown.includes(first.displayName), shown);
+});
+
+await test("a spear lying in the scene is a thing to use, though a copy that shows a spear is in the fight", async () => {
+  await start([{ monster: "Ash Raider", count: 6 }]);
+  const armed = side().find((enemy) => enemy.stats.kit.weapon === "Spear");
+  assert.ok(armed);
+  kit.openField();
+  const hero = listSheets(world.campaignId).find((sheet) => sheet.name === "Sword");
+  kit.place(hero.id, 9, 4);
+  kit.place(armed.id, 10, 4);
+  const { order } = world.encounter();
+  kit.saveEncounter({ ...world.encounter(), order: [...order.filter((entry) => entry.characterId === hero.id), ...order.filter((entry) => entry.characterId !== hero.id)] });
+  kit.giveTurn(hero.id);
+  world.say("dm", "A broken spear juts from the mud at your feet.");
+  world.say("player", "I kick the broken spear up into its face.", hero);
+  const out = await call("take_action", { characterId: hero.id, action: "improvise", scene: "the spear", targetEnemyId: armed.id, reason: "kicks the spear into its face", skill: "athletics", damage: "1d10", damageType: "piercing", distanceFt: 5 });
+  assert.equal(out.ok, true, out.error);
+});
+
 await test("reinforcements draw their own, and those already fighting keep what they hold", async () => {
   await start([{ monster: "Ash Raider", count: 2 }]);
   const before = new Map(side().map((enemy) => [enemy.id, enemy.displayName]));

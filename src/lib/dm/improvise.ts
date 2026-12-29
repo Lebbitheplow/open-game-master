@@ -21,6 +21,7 @@
 //   - A win lays the effect: a condition from improvise-logic.ts, and damage
 //     the server rolls.
 
+import { unnumbered } from "@/lib/dm/encounter-logic";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getEnemy, listEnemies, type Encounter } from "@/lib/db/encounters";
@@ -101,7 +102,10 @@ export type SceneCheck = {
 // the fight's creatures. Their names are never asked of the narration, and
 // never stand for the thing used (improvise-logic.ts readScene).
 function presentNames(encounter: Encounter, sheets: readonly CharacterSheet[]): string[] {
-  return [...sheets.map((entry) => entry.name), ...encounter.order.map((entry) => entry.name), ...listEnemies(encounter.id).map((enemy) => enemy.displayName)];
+  // Without the weapon a copy shows: "the fallen spear" is a thing of the
+  // scene, and in Goblin 3, spear's name it was struck from the words.
+  const foes = [...encounter.order.map((entry) => entry.name), ...listEnemies(encounter.id).map((enemy) => enemy.displayName)];
+  return [...sheets.map((entry) => entry.name), ...foes.map((name) => unnumbered(name).base)];
 }
 
 // What the character's sheet holds that an improvised action may use with no
