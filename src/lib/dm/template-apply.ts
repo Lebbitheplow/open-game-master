@@ -3,7 +3,7 @@ import { deployPreparedMap } from "@/lib/dm/map-library";
 import { applyStudioMap } from "@/lib/dm/map-studio";
 import type { EncounterTemplate } from "@/lib/db/encounter-templates";
 import { allocateSeq } from "@/lib/db/campaigns";
-import { getActiveEncounter, nameEnemyLeader, patchEnemyIdentity, setEncounterLeadWays, setEncounterNote, type EncounterEnemy } from "@/lib/db/encounters";
+import { getActiveEncounter, listEnemies, nameEnemyLeader, patchEnemyIdentity, setEncounterLeadWays, setEncounterNote, type EncounterEnemy } from "@/lib/db/encounters";
 import {
   getBattleMapForEncounter,
   getTokenByRef,
@@ -64,6 +64,24 @@ export function applyTemplateMap(campaign: Campaign, template: EncounterTemplate
     scene: settings.scene ?? undefined,
   });
   return "error" in applied ? applied.error : null;
+}
+
+// The start's own list of the fight's creatures, as the plan left them: a
+// name or hit points the plan overrides, and the weapon of a copy whose
+// prize went to the leader, were told as the lots had first thrown them.
+export function asFielded(started: Record<string, unknown>, encounterId: string | undefined): Record<string, unknown> {
+  const fielded = new Map(encounterId ? listEnemies(encounterId).map((enemy) => [enemy.id, enemy]) : []);
+  const told = Array.isArray(started.enemies) ? (started.enemies as Array<Record<string, unknown>>) : null;
+  if (!told || !fielded.size) {
+    return started;
+  }
+  return {
+    ...started,
+    enemies: told.map((row) => {
+      const enemy = typeof row.enemyId === "string" ? fielded.get(row.enemyId) : undefined;
+      return enemy ? { ...row, name: enemy.displayName, hp: `${enemy.currentHp}/${enemy.maxHp}` } : row;
+    }),
+  };
 }
 
 // Placements, hidden enemies, overrides, the DM's note and the fight's
@@ -158,7 +176,6 @@ export function applyTemplateExtras(campaign: Campaign, userId: string, template
       }
       publishBattleMapUpdate(campaign.id);
     }
-    publishEncounter(campaign.id);
   }
   // Its leader stands where it leads from, on the board as the plan now has
   // it: the opening's own trade came before the leader was named above and
@@ -166,9 +183,14 @@ export function applyTemplateExtras(campaign: Campaign, userId: string, template
   const laid = encounter ? getBattleMapForEncounter(encounter.id) : null;
   if (encounter && laid) {
     const fixed = new Set(extras.placements.flatMap((placement) => matched.get(placement.slot)?.id ?? []));
-    if (restandLeader(encounter, laid, fixed)) {
+    if (restandLeader(encounter, laid, fixed) || named) {
       publishBattleMapUpdate(campaign.id);
     }
+  }
+  // Every screen drew the fight as it was made: who leads it, and what each
+  // copy is called once the prize has changed hands, are told now.
+  if (encounter && (hasBoardWork || named || extras.leadWays)) {
+    publishEncounter(campaign.id);
   }
   const lines = describeExtras(extras, template.enemies);
   if (lines.length) {

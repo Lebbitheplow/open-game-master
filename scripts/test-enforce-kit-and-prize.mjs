@@ -33,6 +33,7 @@ const { endEncounter, listEnemies, patchEnemyHp } = await import("../src/lib/db/
 const { getBattleMapForEncounter, listTokens } = await import("../src/lib/db/battle-maps.ts");
 const { createHomebrewMonster } = await import("../src/lib/bestiary/homebrew-monsters.ts");
 const { draftFromCr } = await import("../src/lib/bestiary/monster-draft.ts");
+const { subscribe } = await import("../src/lib/events.ts");
 const { autoEndOnVictory } = await import("../src/lib/dm/enemy-damage.ts");
 const { unnumbered } = await import("../src/lib/dm/encounter-logic.ts");
 const { weaponNamed } = await import("../src/lib/srd/weapons.ts");
@@ -184,6 +185,35 @@ await test("a prepared fight's named leader holds the prize, whoever the lot gav
     assert.equal(raiders.filter((enemy) => enemy.stats.kit.prize).length, 1);
     assert.deepEqual(world.encounter().order.filter((entry) => entry.kind === "enemy").map((entry) => entry.name).sort(), raiders.map((enemy) => enemy.displayName).sort());
     close();
+  }
+});
+
+await test("the storyteller and every screen are told the copies as the plan left them, not as the lots fell", async () => {
+  const seen = [];
+  const stop = subscribe(world.campaignId, (chunk) => seen.push(chunk), world.owner.id);
+  try {
+    for (let round = 0; round < 5; round += 1) {
+      const template = insertEncounterTemplate({
+        campaignId: world.campaignId,
+        name: `Named ${round}`,
+        enemies: [{ monster: "Ash Raider", count: 4 }],
+        battlefield: "",
+        map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null },
+        notes: "",
+        extras: { leader: { slot: 1 }, ...(round === 4 ? { overrides: [{ slot: 0, name: "Red Mara", hp: 30 }] } : {}) },
+        createdByUserId: world.owner.id,
+      });
+      const ran = await call("run_prepared_encounter", { name: template.name });
+      const rows = side();
+      assert.deepEqual(ran.enemies.map((row) => [row.enemyId, row.name, row.hp]), rows.map((enemy) => [enemy.id, enemy.displayName, `${enemy.currentHp}/${enemy.maxHp}`]), `round ${round}`);
+      const last = seen.filter((chunk) => /^event: encounter_updated$/m.test(chunk)).at(-1);
+      for (const enemy of rows) {
+        assert.ok(last.includes(JSON.stringify(enemy.displayName)), `round ${round}: a screen was never told of ${enemy.displayName}`);
+      }
+      close();
+    }
+  } finally {
+    stop();
   }
 });
 
