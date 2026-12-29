@@ -9,7 +9,7 @@
 // and two failed saves (full arc run 2026-12-28, #14).
 import assert from "node:assert/strict";
 import { call as route } from "./lib/enforce-campaign.mjs";
-import { openWorld } from "./lib/enforce-world.mjs";
+import { clearDice, dice, openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { aiEngine, call, fakeModel, reply, settleQueue } from "./lib/enforce-narrator.mjs";
 
@@ -242,6 +242,37 @@ await test("a journey of days stops at the forced march a failed save halted, wi
   assert.equal(journey.result.nights.length, 0);
   assert.match(journey.result.note, /^The journey stopped on day 1 of 2: Forced march halted/);
   assert.equal(marched(world, clock), 60, "the one hour marched");
+});
+
+// The choice was made for the days it named, and it holds until a save fails:
+// the road used to stop at the second dawn with "nothing moved" and ask again.
+await test("days of forced march the players chose go on until a save fails", async () => {
+  const world = await openWorld({ gameSettings: { ttsEnabled: false, worldSimulation: false } });
+  const kara = world.addHero({ name: "Kara", class: "fighter", level: 5, maxHp: 50, abilities: { str: 14, dex: 12, con: 20, int: 10, wis: 10, cha: 10 } });
+  await world.invoke("set_weather", { sky: "clear", temperature: "mild", wind: "calm" });
+  const day = Math.floor(getClock(world.campaignId).instant / 1440) + 1;
+  setClockInstant(world.campaignId, day * 1440 + 7 * 60);
+  const ai = await aiEngine(world);
+  const road = { days: 3, hours: 9, pace: "normal", forcedMarch: true };
+  const rolled = (...faces) => {
+    clearDice();
+    dice(...faces);
+    return ai.invoke("travel", road);
+  };
+  assert.match(String((await rolled()).error), /forced march/, "the price is told first");
+  ai.fresh();
+  const held = await rolled(20, 20, 20);
+  assert.equal(held.result.days, 3, held.result.note);
+  assert.equal(world.sheet(kara.id).exhaustion ?? 0, 0);
+  // A failed save ends what was chosen: the next day's march is asked again.
+  setClockInstant(world.campaignId, (day + 5) * 1440 + 7 * 60);
+  ai.fresh();
+  await rolled();
+  ai.fresh();
+  const failed = await rolled(1);
+  assert.equal(failed.result.days, 1, failed.result.note);
+  assert.match(failed.result.note, /ask whether they/);
+  clearDice();
 });
 
 // A seat on its own dice: the leg parks on the player's save and is run
