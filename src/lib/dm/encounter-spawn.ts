@@ -47,7 +47,7 @@ import { plannedEntry } from "@/lib/dm/planned-foes";
 import type { PlannedFoe } from "@/lib/dm/planned-foes-logic";
 import { fightingParty, keepThePeople, MAX_COMBATANTS, partyLevelsFor } from "@/lib/dm/party-budget";
 import { atTheFight } from "@/lib/dm/fight-away-logic";
-import { companionInRoster } from "@/lib/dm/one-body";
+import { doubleInRoster } from "@/lib/dm/one-body";
 import { arrivalsFor, minutesSinceFight, returningRow, STILL_ABOUT_MINUTES, survivorNamed, unknownReturning } from "@/lib/dm/foe-return";
 import { initLegendaryPools } from "@/lib/dm/legendary-tools";
 import { isDefeated } from "@/lib/dm/knockout";
@@ -607,11 +607,11 @@ export function handleAddEnemies(
     // With each field zod refused and why (#875).
     return argumentsRefusal('Invalid add_enemies arguments. Send {"enemies":[{"monster":"goblin","count":2}]}.', addArgsSchema, rawArguments);
   }
-  const double = companionInRoster(campaign, args.enemies);
+  const outcome = resolveEnemyRequests(campaign.gameSettings, args.enemies, spellAuthorsFor(campaign), campaign.id);
+  const double = doubleInRoster(campaign, outcome);
   if (double) {
     return double;
   }
-  const outcome = resolveEnemyRequests(campaign.gameSettings, args.enemies, spellAuthorsFor(campaign), campaign.id);
   if ("unknownMonster" in outcome) {
     return unknownMonsterRefusal(campaign.id, outcome.unknownMonster, args.enemies.length);
   }

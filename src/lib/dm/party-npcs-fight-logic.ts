@@ -90,13 +90,18 @@ export function allyField(state: NpcState): AllyField | null {
 }
 
 // What the fight left an NPC who fought on the party's side as, for their
-// record (npc_state): killed, knocked out, or as they were.
+// record (npc_state): killed, knocked out, back on their feet, or as they
+// were. Healed in the fight and still down in the record, they fell again as
+// the next one opened.
 export function stateAfterFight(state: NpcState, row: { status: string; currentHp: number }): NpcState {
   if (row.status === "dead") {
     return { ...state, condition: "dead" };
   }
   if (row.status === "alive" && row.currentHp <= 0) {
     return { ...state, condition: "unconscious" };
+  }
+  if (row.status === "alive" && state.condition === "unconscious") {
+    return { ...state, condition: "up" };
   }
   return state;
 }

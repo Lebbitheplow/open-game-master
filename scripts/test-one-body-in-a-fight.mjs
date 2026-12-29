@@ -14,6 +14,9 @@ const encounters = await import("../src/lib/db/encounters.ts");
 const { getBattleMapForEncounter, listTokens } = await import("../src/lib/db/battle-maps.ts");
 const { patchSheet } = await import("../src/lib/db/sheets.ts");
 const { sideOf } = await import("../src/lib/dm/combatant.ts");
+const { companionNpcFor } = await import("../src/lib/db/companion-npcs.ts");
+const { companionDeparture, saveDeparture } = await import("../src/lib/db/companion-departures.ts");
+const { buildPet } = await import("../src/lib/dm/pet-build.ts");
 
 const NAME = "Corwin Hale";
 
@@ -132,6 +135,119 @@ await test("two different people of one first name both take the field", async (
   assert.deepEqual(bodies().tokens, ["enemy"]);
   assert.deepEqual(bodies("Corwin Marsh").tokens, ["pc"]);
   assert.equal(sideOf(encounters.getEncounter(fight.id), "enemy", bodies().rows[0].id), "party");
+});
+
+const start = (world, enemies) => world.invoke("start_encounter", { enemies });
+
+await test("he is found under the other ways a roster can name him: as the monster, and as the row he fought on before", async () => {
+  const { world, recruit, wolvesDie } = await table({ withParty: false });
+  await world.beginFight([{ monster: "wolf" }, { monster: "guard", name: NAME }]);
+  const row = world.enemies().find((enemy) => enemy.displayName === NAME);
+  await wolvesDie();
+  assert.ok((await recruit()).ok);
+  for (const asked of [{ monster: NAME }, { monster: "guard", returning: row.id }]) {
+    const opened = await start(world, [{ monster: "wolf" }, asked]);
+    assert.equal(opened.ok, false, JSON.stringify(asked));
+    assert.match(opened.error, /travels with the party/, JSON.stringify(asked));
+    assert.equal(world.encounter(), null);
+  }
+});
+
+await test("nor is the GM told to send a name the engine then refuses: a guest no stat block answers to", async () => {
+  const { world, recruit } = await table({ npc: false });
+  assert.ok((await recruit("Odalind Vay")).ok);
+  const opened = await start(world, [{ monster: "Odalind Vay" }]);
+  assert.match(opened.error ?? "", /travels with the party/);
+});
+
+await test("a hero of the party is no creature of the fight either, nor is a hero's beast", async () => {
+  const { world } = await table({ npc: false });
+  const [tamsin] = world.sheets();
+  world.patch(tamsin.id, { pets: [buildPet(world.sheet(tamsin.id), { kind: "other", form: "Mastiff", name: "Brann" })] });
+  assert.match((await start(world, [{ monster: "guard", name: "Osric" }])).error ?? "", /Osric is a player's character/);
+  assert.match((await start(world, [{ monster: "mastiff", name: "Brann" }])).error ?? "", /Brann goes with Tamsin/);
+});
+
+await test("a beast the Cast has a record of stands beside its owner once", async () => {
+  const { world, bodies } = await table({ npc: false });
+  upsertNpc({ campaignId: world.campaignId, name: "Brann", attitude: "friendly" });
+  handleNpcState(world.campaign(), JSON.stringify({ name: "Brann", withParty: true }));
+  const [tamsin] = world.sheets();
+  world.patch(tamsin.id, { pets: [buildPet(world.sheet(tamsin.id), { kind: "other", form: "Mastiff", name: "Brann" })] });
+  await world.beginFight([{ monster: "wolf" }]);
+  assert.deepEqual(bodies("Brann").tokens, ["npc"], "the token its owner's sheet puts down");
+  assert.deepEqual(bodies("Brann").rows, []);
+});
+
+await test("a companion who turned on the party is fielded by name as their own sheet, and by no other creature's block", async () => {
+  const turned = async () => {
+    const at = await table({ npc: false });
+    assert.ok((await at.recruit("Vesh", "party")).ok);
+    const vesh = at.world.sheets().find((sheet) => sheet.name === "Vesh");
+    const npc = companionNpcFor(vesh);
+    saveDeparture(npc.id, { ...companionDeparture(npc.id), turned: { response: "confront", at: 0 } });
+    return { ...at, vesh };
+  };
+  const reskinned = await start((await turned()).world, [{ monster: "guard", name: "Vesh" }]);
+  assert.match(reskinned.error ?? "", /send monster "Vesh"/);
+  const { world, bodies, vesh } = await turned();
+  const opened = await start(world, [{ monster: "Vesh", name: "Vesh" }]);
+  assert.ok(opened.ok, opened.error);
+  assert.deepEqual(bodies("Vesh").tokens, ["pc"]);
+  assert.deepEqual(bodies("Vesh").rows, []);
+  assert.equal(sideOf(world.encounter(), "pc", vesh.id), "foe");
+});
+
+await test("a companion who fell may rise as something else", async () => {
+  const { world, recruit } = await table({ npc: false });
+  assert.ok((await recruit("Dace", "party")).ok);
+  const dace = world.sheets().find((sheet) => sheet.name === "Dace");
+  patchSheet(dace.id, { currentHp: 0, deathSaves: { ...dace.deathSaves, dead: true } });
+  const opened = await start(world, [{ monster: "zombie", name: "Dace" }]);
+  assert.ok(opened.ok, opened.error);
+});
+
+await test("a guest called only Guard keeps no guard out of a fight, nor do guards on the board keep the party's Guard off it", async () => {
+  const guest = await table({ npc: false });
+  assert.ok((await guest.recruit("Guard")).ok);
+  const opened = await start(guest.world, [{ monster: "guard" }]);
+  assert.ok(opened.ok, opened.error);
+  const friend = await table({ npc: false });
+  upsertNpc({ campaignId: friend.world.campaignId, name: "Guard", attitude: "friendly" });
+  handleNpcState(friend.world.campaign(), JSON.stringify({ name: "Guard", withParty: true }));
+  await friend.world.beginFight([{ monster: "guard", count: 2 }]);
+  const fight = friend.world.encounter();
+  const beside = friend.world.enemies().filter((row) => sideOf(fight, "enemy", row.id) === "party");
+  assert.equal(beside.length, 1, "the friend stands with the party");
+});
+
+await test("the same person is given no second sheet: not as a guest twice, and not as a member while a guest", async () => {
+  const { world, recruit } = await table();
+  rememberNpcAlias(getNpcByName(world.campaignId, NAME).id, "Hale of the Watch");
+  assert.ok((await recruit()).ok);
+  assert.match((await recruit()).error ?? "", /at this table already/);
+  assert.match((await recruit("Hale of the Watch")).error ?? "", /at this table already/);
+  assert.match((await recruit(NAME, "party")).error ?? "", /dismiss_companion/);
+  const guest = world.sheets().find((sheet) => sheet.name === NAME);
+  assert.ok((await world.invoke("dismiss_companion", { characterId: guest.id })).ok);
+  assert.ok((await recruit(NAME, "party")).ok, "and a member once the guest is sent off");
+  assert.match((await recruit(NAME, "party")).error ?? "", /at this table already/);
+  assert.equal(world.sheets().filter((sheet) => sheet.name === NAME).length, 1);
+});
+
+await test("a guest beaten senseless is senseless in his record, and one brought round is on his feet in it", async () => {
+  const { world, recruit, wolvesDie } = await table();
+  const fought = async (name, after) => {
+    assert.ok((await recruit(name)).ok);
+    await world.beginFight([{ monster: "wolf" }]);
+    patchSheet(world.sheets().find((sheet) => sheet.name === name).id, { currentHp: after });
+    await wolvesDie();
+    return getNpcByName(world.campaignId, NAME).state.condition;
+  };
+  assert.equal(await fought(NAME, 0), "unconscious");
+  assert.equal(await fought(NAME, 5), "up");
+  rememberNpcAlias(getNpcByName(world.campaignId, NAME).id, "Hale of the Watch");
+  assert.equal(await fought("Hale of the Watch", 0), "unconscious", "under an alias too");
 });
 
 finish();

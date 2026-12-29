@@ -4796,7 +4796,8 @@
     "lib/dm/whereabouts.ts#partial": [["identity",1,"whoever a speaker holds, by the whole name in heldBy against the speaker's names and aliases"]],
     "lib/dm/whereabouts.ts#helper": [["search",1,"alreadyThere: the whole names of one settlement's places in a person's recorded place, free text; a miss records where they were last heard"]],
     "lib/dm/one-body.ts#whole": [["identity",6,"one person's row, sheet and roster entry told as the same, by whole name or alias (textKey), an alias two of the Cast share being nobody's"]],
-    "lib/dm/one-body.ts#fallback": [["identity",1,"one person's row, sheet and roster entry told as the same, by whole name or alias (textKey), an alias two of the Cast share being nobody's"]],
+    "lib/dm/one-body.ts#fallback": [["identity",2,"one person's row, sheet and roster entry told as the same, by whole name or alias (textKey), an alias two of the Cast share being nobody's"]],
+    "lib/dm/one-body.ts#partial": [["key",1,"which field the roster's outcome carries (resolved, unknownMonster)"]],
     "lib/dm/one-body.ts#first": [["identity",1,"one person's row, sheet and roster entry told as the same, by whole name or alias (textKey), an alias two of the Cast share being nobody's"]],
     "lib/db/npc-story-names.ts#fallback": [["identity",1,"getNpcByName: the person under a title or a name they gave themselves, when nobody has the name as written"]],
     "lib/db/npc-story-names.ts#partial": [["identity",1,"introducedInStory: a stored passage still holds the line in which a person gave their name; the speaker is an id"]]

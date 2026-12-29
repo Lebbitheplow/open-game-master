@@ -18,7 +18,7 @@ import { personIsHere } from "@/lib/dm/cast-foes-logic";
 import { KNOCKED_OUT } from "@/lib/dm/knockout";
 import { partyFollowers } from "@/lib/dm/npc-state-logic";
 import { sheetNamesById } from "@/lib/db/sheets";
-import { castWithSheets } from "@/lib/dm/one-body";
+import { castWithSheets, namedForKind } from "@/lib/dm/one-body";
 import { allyBlockAt, allyField, foeStateAfterFight, MOST_FRIENDS, roleBlockServes, spokenOf, stateAfterFight, UNARMED_ALLY_BLOCK, type AllyField } from "@/lib/dm/party-npcs-fight-logic";
 import { MAX_COMBATANTS, partyLevelsFor } from "@/lib/dm/party-budget";
 import { plannedEntry } from "@/lib/dm/planned-foes";
@@ -93,8 +93,13 @@ export function fieldPartyNpcs(campaign: Campaign, encounter: Encounter, taken: 
   );
   const onSheets = castWithSheets(campaign.id, npcs);
   // A row of their name with no link to them (a name two of the Cast answer
-  // to, one back from the dead) is them on the board already.
-  const shown = new Set(listEnemies(encounter.id).map((row) => textKey(row.displayName)));
+  // to, one back from the dead) is them on the board already. A guard who is
+  // only "Guard" is not the party's friend of that name.
+  const shown = new Set(
+    listEnemies(encounter.id)
+      .filter((row) => !namedForKind(campaign, { slug: row.slug, name: row.displayName }))
+      .map((row) => textKey(row.displayName)),
+  );
   // Only who is where the fight is: one left behind when the party split
   // does not take the board.
   const place = getCurrentLocation(campaign.id)?.name ?? "";

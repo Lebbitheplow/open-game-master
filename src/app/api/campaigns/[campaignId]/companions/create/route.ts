@@ -9,7 +9,7 @@ import { listSheets } from "@/lib/db/sheets";
 import { storyNameOf } from "@/lib/characters/story-name";
 import { libraryCompanionsOfCampaign } from "@/lib/db/companion-npcs";
 import { finalizeNewCompanion, lastingCompanionProblem } from "@/lib/dm/companion-tools";
-import { standsInFight } from "@/lib/dm/one-body";
+import { companionAlready, standsInFight } from "@/lib/dm/one-body";
 import { requestDmTurn } from "@/lib/dm/loop";
 import { admitSheet, refusal } from "@/lib/characters/admit";
 import { olderBuilderOf } from "@/lib/srd/legality/older-builder";
@@ -119,9 +119,13 @@ export async function POST(
       { status: 409 },
     );
   }
-  // Somebody of the story who stands in the running fight already would be on
-  // the board twice (src/lib/dm/one-body.ts).
+  // Nor does a companion built here share a person with one who already
+  // travels along, or with somebody of the story who stands in the running
+  // fight: they would be on the board twice (src/lib/dm/one-body.ts).
   const joining = "sheet" in parsed.data ? parsed.data.sheet.name : (from?.name ?? "");
+  if (companionAlready(campaignId, joining)) {
+    return Response.json({ error: requestT(request)("{name} is already at this table.", { name: joining }) }, { status: 409 });
+  }
   if (standsInFight(campaign, joining)) {
     return Response.json({ error: requestT(request)("{name} is already in this fight. They can join the party once it is over.", { name: joining }) }, { status: 409 });
   }

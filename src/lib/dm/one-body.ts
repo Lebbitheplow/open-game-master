@@ -4,15 +4,20 @@
 // (party-npcs-fight.ts), and as an arrival the storyteller names
 // (encounter-spawn.ts). A lasting companion's sheet is linked to its NPC row;
 // a guest's is not (companion-npcs.ts), so a guest whose record also said
-// "with the party" took the field twice, once by each. These say whether two
-// of the doors lead to the same person. Must not import encounter-tools,
-// encounter-spawn or companion-tools (they import this).
+// "with the party" took the field twice, once by each. A hero's beast has a
+// token of its own from its owner's sheet (pet-token.ts), and is the same
+// again. These say whether two of the doors lead to the same person. Must not
+// import encounter-tools, encounter-spawn or companion-tools (they import
+// this).
 
 import { resolveMonster } from "@/lib/bestiary";
 import type { Campaign } from "@/lib/db/campaigns";
+import { companionDeparture } from "@/lib/db/companion-departures";
+import { companionNpcFor } from "@/lib/db/companion-npcs";
 import { getActiveEncounter, listEnemies, type EncounterEnemy } from "@/lib/db/encounters";
 import { listNpcs } from "@/lib/db/npcs";
 import { listSheets } from "@/lib/db/sheets";
+import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -34,44 +39,83 @@ export function personNamed<P extends Person>(cast: readonly P[], name: string):
   return byAlias.length === 1 ? byAlias[0] : null;
 }
 
-// Those of the Cast who have a character sheet at this table: the sheet
-// stands for them in a fight, or stays away for them. A creature a spell
-// made is nobody of the Cast, whatever it is called.
+// Those of the Cast whom a character sheet at this table puts on the board:
+// their own, or their owner's for a hero's beast. The sheet stands for them in
+// a fight, or stays away for them. A creature a spell made is nobody of the
+// Cast, whatever it is called.
 export function castWithSheets(campaignId: string, cast: readonly Person[]): Set<string> {
   return new Set(
-    listSheets(campaignId).flatMap((sheet) => {
-      const npc = sheet.summon ? null : personNamed(cast, sheet.name);
-      return npc ? [npc.id] : [];
-    }),
+    listSheets(campaignId).flatMap((sheet) =>
+      [...(sheet.summon ? [] : [sheet.name]), ...sheet.pets.map((pet) => pet.name)].flatMap((name) => personNamed(cast, name)?.id ?? []),
+    ),
   );
 }
 
-// A roster that names a companion or guest of the party as one of its
-// creatures would put a second figure of them on the board. Refused before
-// anything is created; null when it names none. One who fights against the
-// party as their own sheet (sheet-foes.ts) is asked for by `monster` and is
-// not this.
-export function companionInRoster(
-  campaign: Pick<Campaign, "id">,
-  requests: ReadonlyArray<{ monster: string; name?: string; count?: number }>,
+// Whether a creature's name is only what its kind is called ("Guard"), which
+// makes it nobody in particular.
+export function namedForKind(campaign: Campaign, creature: { slug: string; name: string }): boolean {
+  const kind = resolveMonster(creature.slug, campaign.gameSettings, { userIds: spellAuthorsFor(campaign) });
+  return [kind?.baseName, kind?.reskinName, creature.slug].some((name) => textKey(name ?? "") === textKey(creature.name));
+}
+
+// Who a sheet at this table already puts on the board, with what the GM is
+// told of them. The dead put nobody there: they may rise as something else.
+function standOnSheets(campaignId: string): Array<{ name: string; told: string }> {
+  return listSheets(campaignId).flatMap((sheet) => {
+    const pets = sheet.pets.map((pet) => ({ name: pet.name, told: `${pet.name} goes with ${sheet.name} and has a place of its own on the board` }));
+    if (sheet.summon || sheet.deathSaves?.dead) {
+      return pets;
+    }
+    const own = `a character sheet of their own (characterId=${sheet.id})`;
+    const told = setAgainstParty(sheet)
+      ? `${sheet.name} fights against the party as ${own}: send monster "${sheet.name}" for them, with no other creature's block`
+      : sheet.isCompanion
+        ? `${sheet.name} travels with the party on ${own} and fights as that`
+        : `${sheet.name} is a player's character with ${own}`;
+    return [{ name: sheet.name, told }, ...pets];
+  });
+}
+
+// A companion who turned on the party, or came back against it, is asked for
+// by `monster` and fights as their own sheet (sheet-foes.ts).
+function setAgainstParty(sheet: CharacterSheet): boolean {
+  const npc = sheet.isCompanion ? companionNpcFor(sheet) : null;
+  const departure = npc ? companionDeparture(npc.id) : null;
+  return Boolean(departure?.turned || departure?.gone);
+}
+
+type RosterEntry = { slug: string; name: string; npcId?: string; group?: number; sheetFoe?: unknown };
+
+// A roster that names as one of its creatures somebody a sheet already puts on
+// the board would put a second figure of them there. Read from what the roster
+// resolved to, so a name sent as `monster`, a person's own stat block and a
+// row back from an earlier fight are all found. Refused before anything is
+// created; null when it names none. A group under a shared label is nobody in
+// particular.
+export function doubleInRoster(
+  campaign: Campaign,
+  outcome: { resolved: readonly RosterEntry[] } | { unknownMonster: string } | { unknownReturning: string } | { badMount: string },
 ): ToolError | null {
-  const companions = listSheets(campaign.id).filter((sheet) => sheet.isCompanion && !sheet.summon);
-  if (!companions.length) {
+  const entries: readonly RosterEntry[] =
+    "resolved" in outcome ? outcome.resolved : "unknownMonster" in outcome ? [{ slug: "", name: outcome.unknownMonster }] : [];
+  const standing = entries.length ? standOnSheets(campaign.id) : [];
+  if (!standing.length) {
     return null;
   }
   const cast = listNpcs(campaign.id);
-  const personOf = (name: string) => personNamed(cast, name)?.id ?? "";
-  for (const request of requests) {
-    const name = request.name?.trim() ?? "";
-    if (!name || (request.count ?? 1) !== 1) {
+  const byPerson = new Map(standing.flatMap((entry) => {
+    const person = personNamed(cast, entry.name);
+    return person ? [[person.id, entry] as const] : [];
+  }));
+  for (const entry of entries) {
+    if (entry.sheetFoe || (entry.group !== undefined && entries.filter((other) => other.group === entry.group).length > 1)) {
       continue;
     }
-    const person = personOf(name);
-    const same = (sheet: CharacterSheet) => textKey(sheet.name) === textKey(name) || (person !== "" && personOf(sheet.name) === person);
-    const sheet = companions.find(same);
-    if (sheet) {
+    const wanted = textKey(entry.name);
+    const found = standing.find((one) => textKey(one.name) === wanted) ?? byPerson.get(entry.npcId ?? personNamed(cast, entry.name)?.id ?? "");
+    if (found && !namedForKind(campaign, entry)) {
       return {
-        error: `${sheet.name} travels with the party on a character sheet of their own (characterId=${sheet.id}) and fights as that, so a creature under their name would be a second one of them. Send the list again without them. Nobody was fielded.`,
+        error: `${found.told}, so a creature under their name would be a second one of them. Send the list again without it; somebody who only looks like them goes under a name that tells the two apart. Nobody was fielded.`,
         retry: true,
       };
     }
@@ -79,10 +123,28 @@ export function companionInRoster(
   return null;
 }
 
+// The living companion or guest at this table who is this person already, or
+// null: a second sheet would be a second one of them, and take over the row
+// behind the first.
+export function companionAlready(campaignId: string, name: string): CharacterSheet | null {
+  const cast = listNpcs(campaignId);
+  const wanted = textKey(name);
+  const person = personNamed(cast, name)?.id;
+  return (
+    listSheets(campaignId).find(
+      (sheet) =>
+        sheet.isCompanion &&
+        !sheet.summon &&
+        !sheet.deathSaves?.dead &&
+        (textKey(sheet.name) === wanted || (person !== undefined && personNamed(cast, sheet.name)?.id === person)),
+    ) ?? null
+  );
+}
+
 // The row of the running fight that is this person already, or null: linked
 // to them in the Cast, or under their very name where that is not merely the
-// name of a kind of creature ("Guard").
-export function standsInFight(campaign: Pick<Campaign, "id" | "gameSettings">, name: string): EncounterEnemy | null {
+// name of a kind of creature.
+export function standsInFight(campaign: Campaign, name: string): EncounterEnemy | null {
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
     return null;
@@ -97,7 +159,7 @@ export function standsInFight(campaign: Pick<Campaign, "id" | "gameSettings">, n
       if (row.npcId) {
         return row.npcId === person?.id;
       }
-      return textKey(row.displayName) === wanted && textKey(resolveMonster(row.slug, campaign.gameSettings)?.baseName ?? row.slug) !== wanted;
+      return textKey(row.displayName) === wanted && !namedForKind(campaign, { slug: row.slug, name });
     }) ?? null
   );
 }
