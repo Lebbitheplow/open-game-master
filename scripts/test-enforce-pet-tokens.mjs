@@ -312,6 +312,29 @@ await test("The GM's hand: dragged by itself it stays there, dragged with its ow
   at.world.close();
 });
 
+await test("Named where a hero goes, the pet is the one attacked, hurt, healed, asked for a check and sent to help.", async () => {
+  const at = await atTable({ foe: { x: 4, y: 4 } });
+  place(at.world, at.ref, 3, 4);
+  const hp = () => at.pet()?.hp;
+  const full = hp();
+  at.world.dice(18, 1, 18, 1);
+  const swing = await at.world.invoke("enemy_attack", { enemyId: at.foe.id, targetCharacterId: "Ledger" });
+  at.world.clearDice();
+  assert.equal(swing.ok, true, swing.error);
+  assert.ok(hp() < full, "the swing missed the pet's hit points");
+  at.world.patch(at.ode.id, { pets: [{ ...at.pet(), hp: 5 }] });
+  assert.equal((await at.world.invoke("apply_damage", { characterId: "Ledger", amount: 2, type: "force", reason: "a fall" })).ok, true);
+  assert.equal(hp(), 3);
+  assert.equal((await at.world.invoke("heal", { characterId: "ledger", amount: 4, reason: "a potion" })).ok, true);
+  assert.ok(hp() > 3);
+  const look = await at.world.invoke("request_roll", { characterId: "Ledger", kind: "skill_check", skill: "perception", dc: 10, reason: "a look round" });
+  assert.equal(look.ok, true, look.error);
+  const help = await at.world.invoke("take_action", { characterId: "Ledger", action: "help", targetEnemyId: at.foe.id });
+  assert.equal(help.ok, true, help.error);
+  assert.equal(at.world.sheet(at.ode.id).currentHp, 30, "its owner paid for it");
+  at.world.close();
+});
+
 await test("Renamed in the fight, the same figure goes on under its new name; the name said by the table finds it.", async () => {
   const at = await atTable();
   const id = at.token().id;
