@@ -53,6 +53,7 @@ import {
   handleShowTitle,
   handleTravel,
 } from "@/lib/dm/world-tools";
+import { onTheWay } from "@/lib/dm/way-there";
 import { handleSendWhisper } from "@/lib/dm/whispers";
 import {
   handleDismissHandout,
@@ -304,7 +305,7 @@ function engineCall(
     case "roll_treasure":
       return handleRollTreasure(campaign, turn, rawArguments, sceneSheets(campaign.id, sheets), sheetsById);
     case "travel": {
-      const travelled = handleTravel(campaign, turn, rawArguments, sceneSheets(campaign.id, sheets), sheetsById);
+      const travelled = onTheWay(campaign.id, rawArguments, handleTravel(campaign, turn, rawArguments, sceneSheets(campaign.id, sheets), sheetsById));
       // A crossing that reached the far shore lands the party there itself
       // (issue 1352): the arrival is the server's, through the same gated
       // move a move_party call makes, so a small model that forgets the

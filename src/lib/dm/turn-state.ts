@@ -23,6 +23,7 @@ import { peakImportanceByChapter } from "@/lib/db/scene-chunks";
 import { listMessagesPage, listRecentMessages, toldMessages, type CampaignMessage } from "@/lib/db/messages";
 import { storyRouteKey } from "@/lib/dm/model";
 import { planningCalibration } from "@/lib/dm/token-calibration";
+import { notedOn } from "@/lib/dm/fact-age";
 import { fightNoteAnswered } from "@/lib/dm/fight-told";
 import { arrivalNoteAnswered } from "@/lib/dm/arrival-told";
 import { textKey } from "@/lib/language/text-logic";
@@ -307,6 +308,8 @@ export function turnPromptState(campaign: Campaign, history: CampaignMessage[], 
         fact: fact.fact,
         pinned: fact.pinned,
         knownBy: fact.knownBy,
+        ...(fact.source === "simulation" ? { offScreen: true } : {}),
+        ...notedOn(campaign, fact),
       })),
     directorNotes: said.directorNotes,
     conversation: said.conversation,
