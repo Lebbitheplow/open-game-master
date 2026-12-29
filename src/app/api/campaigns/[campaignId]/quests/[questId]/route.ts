@@ -6,6 +6,7 @@ import { normalizeObjectives, normalizeQuestStatus, QUEST_STATUSES, type QuestSt
 import { payQuestReward, questForView } from "@/lib/dm/quest-reward";
 import { promisedAgain, readReward } from "@/lib/dm/quest-reward-logic";
 import { publishEphemeral } from "@/lib/events";
+import { requestT } from "@/lib/request-locale";
 import { questBodySchema } from "@/lib/schemas/quest";
 
 export const runtime = "nodejs";
@@ -53,7 +54,7 @@ export async function PATCH(
   if (raw.reward?.trim()) {
     const promise = readReward(raw.reward);
     if (!promise) {
-      return Response.json({ error: "Write the pay as an amount of coin, like \"50 gp each from Mira\"." }, { status: 400 });
+      return Response.json({ error: requestT(request)("Write the pay as an amount of coin, like \"50 gp each from Mira\".") }, { status: 400 });
     }
     patch.reward = promisedAgain(quest.reward, promise);
   }

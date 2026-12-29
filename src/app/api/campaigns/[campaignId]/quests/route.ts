@@ -4,6 +4,7 @@ import { normalizeObjectives, normalizeQuestStatus, questsVisibleTo } from "@/li
 import { questForView } from "@/lib/dm/quest-reward";
 import { promisedAgain, readReward } from "@/lib/dm/quest-reward-logic";
 import { publishEphemeral } from "@/lib/events";
+import { requestT } from "@/lib/request-locale";
 import { questBodySchema } from "@/lib/schemas/quest";
 
 export const runtime = "nodejs";
@@ -43,7 +44,7 @@ export async function POST(
   }
   const promise = raw.reward?.trim() ? readReward(raw.reward) : null;
   if (raw.reward?.trim() && !promise) {
-    return Response.json({ error: "Write the pay as an amount of coin, like \"50 gp each from Mira\"." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Write the pay as an amount of coin, like \"50 gp each from Mira\".") }, { status: 400 });
   }
   const quest = insertQuest({
     campaignId,
