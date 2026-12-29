@@ -35,7 +35,8 @@ import { requestDmMessage, storyRouteKey } from "@/lib/dm/model";
 import { turnRulesMessage } from "@/lib/dm/prompt";
 import { createHash } from "node:crypto";
 import { REUSED_AT_LEAST_TOKENS, SNAPSHOT_ACTION_TIMEOUT_MS, askPromptSlots, keepPromptAhead, keepPromptHead, keepsPromptSlots, keepsPromptSnapshots, notePromptForgotten, notePromptReuse, promptHeadKey, promptInDoubt, readyPromptHead, storySnapshotKey, type NarratorAddress } from "@/lib/dm/prompt-snapshot";
-import { digestsOf, fightRulesOf, forgetTurnsAhead, lastAhead, noteSentAhead, opensOn, readAheadMarks, slotsAhead, storiesSaved, turnParted } from "@/lib/dm/turn-ahead";
+import { digestsOf, fightRulesOf, forgetTurnsAhead, noteSentAhead, opensOn, readAheadMarks, slotsAhead, storiesSaved, turnParted } from "@/lib/dm/turn-ahead";
+import { keepStateBuiltAhead } from "@/lib/dm/kept-state";
 import { getDmStatus } from "@/lib/dm/status";
 import { relationshipRosterForPrompt } from "@/lib/dm/relationship-tools";
 import { endpointKind } from "@/lib/dm/sampling-logic";
@@ -419,10 +420,6 @@ function sendAhead(campaignId: string, settings: StorySettings, next: NextTurnCa
       }
     }, WATCH_MS);
     watch.unref?.();
-    // Whether the state stands as it stood when the table was last read
-    // ahead: this prompt goes on from that one.
-    const before = lastAhead().get(campaignId);
-    const steady = Boolean(prefix && before && before.key === key && opensOn(prefix, before.digests));
     // What the request reads once it is known whether the table has a slot
     // of its own: without one (more tables at play than the server has slots
     // for, or its slots left undriven) the state and the transcript would
@@ -460,6 +457,8 @@ function sendAhead(campaignId: string, settings: StorySettings, next: NextTurnCa
       const messages = [...(sent ?? [{ role: "system" as const, content: rules }]), { role: "user" as const, content: WAITING_NOTE }];
       if (sent && digests) {
         noteSentAhead(campaignId, digests);
+        // The turn that follows stands on the state this one was built on.
+        keepStateBuiltAhead(campaignId);
       }
       const ask = (onPromptKept?: (tokens: number) => void) =>
         requestDmMessage(settings, messages, {
@@ -494,11 +493,10 @@ function sendAhead(campaignId: string, settings: StorySettings, next: NextTurnCa
           if (sent && digests) {
             readAheadMarks().set(campaignId, mark);
             slotsAhead().set(campaignId, { key, digests });
-            lastAhead().set(campaignId, { key, digests });
             const cached = result.usage?.cachedInputTokens;
             notePromptReuse(address, campaignId, cached);
             const read = result.usage?.inputTokens === undefined || cached === undefined ? undefined : result.usage.inputTokens - cached;
-            if ((await keepPromptAhead(address, campaignId, key, { readTokens: read, cachedTokens: cached, fight: fightRulesOf(sent), steady })) === "story") {
+            if ((await keepPromptAhead(address, campaignId, key, { readTokens: read, cachedTokens: cached, fight: fightRulesOf(sent) })) === "story") {
               storiesSaved().set(campaignId, { key, digests });
             }
           } else {

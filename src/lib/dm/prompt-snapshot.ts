@@ -24,8 +24,7 @@
 //     message (below) has it put back after each turn, while the table reads;
 //   - after a turn the next one's prompt is read ahead as far as it is known
 //     (src/lib/dm/turn-ahead.ts), and for such a server the slot is saved
-//     again when that took much reading while the state stood as it did a
-//     turn before, so the file follows the story.
+//     again when that took much reading, so the file follows the story.
 //
 // A model with a recurrent state (Qwen4, and hybrids like it) cannot drop the
 // end of a prompt: llama-server goes back only to a checkpoint it made on the
@@ -91,17 +90,16 @@ const STORE_SETTING = "promptSnapshots";
 // A call that reused less than this of a restored prompt restored the wrong
 // one: the file is forgotten and written again.
 export const REUSED_AT_LEAST_TOKENS = 1_000;
-// A read-ahead that read more than this past its snapshot, with the state
-// standing as it stood a turn before, has the slot saved again. A save
-// writes more than a gigabyte (1.2 to 1.4 GB for a 60K-token prompt, two
-// seconds). With the state before the transcript, a read-ahead after a turn
-// that changed it reads the state and the whole transcript, which is past
-// this on most turns of ordinary play: saved each time, the file would be
-// written on two turns of three and serve none, since the next change makes
-// it stale. So it is written when the state has stood still for a turn (a
-// talk, a run of questions): the turns that follow go on from it and read
-// only their own lines. About one turn in five, and one in four or five
-// while the state keeps standing, as the transcript grows.
+// A read-ahead that read more than this past its snapshot has the slot saved
+// again. A save writes more than a gigabyte (1.2 to 1.6 GB for a 60K-token
+// prompt, two seconds), so not each time: every fourth or fifth turn as the
+// transcript grows, and when the state was written afresh. The next read-ahead
+// goes on from the file, since a turn that changes the state leaves it standing
+// and tells the change after the transcript (kept-state-logic.ts). Before that
+// a file was stale at the next change, and was written only once the state had
+// stood still for a turn: 106 of 237 read-aheads in the arc run of 2026-12-28
+// found nothing changed and no file, and read the state and the transcript
+// again from the end of the rules, 20 minutes in all.
 const RESAVE_AFTER_TOKENS = 4_000;
 
 type Narrator = {
@@ -578,8 +576,8 @@ export function storySnapshotKey(key: string, campaignId: string): string {
 // its end, and is marked as put back, so the turn's first call goes on from
 // it instead of restoring a file. What is saved: the rules' snapshot when
 // none serves (the request then read from the rules on, or all of it); for a
-// server that forgets, the story's when the request had much to read and
-// went on from the read-ahead before it (`steady`, see RESAVE_AFTER_TOKENS).
+// server that forgets, the story's when the request had much to read
+// (RESAVE_AFTER_TOKENS).
 // `cachedTokens`: what the request reused. Only one that read from the first
 // token on leaves the checkpoint at the end of the rules for certain: one
 // that went on from what a turn left may have lost it, so its slot is saved
@@ -590,7 +588,7 @@ export async function keepPromptAhead(
   address: NarratorAddress,
   campaignId: string,
   key: string,
-  read: { readTokens?: number; cachedTokens?: number; fight?: string; steady?: boolean },
+  read: { readTokens?: number; cachedTokens?: number; fight?: string },
 ): Promise<"rules" | "story" | null> {
   const narrator = knownNarrator(address);
   if (!narrator?.actions) {
@@ -612,7 +610,7 @@ export async function keepPromptAhead(
   // end of the rules to a long transcript's.
   if (forgets(narrator) ? clean && !snapshotServes(rules, undefined) : !rules) {
     saved = (await writeSnapshot(narrator, slot, key, made)) ? "rules" : null;
-  } else if (forgets(narrator) && read.steady && (read.readTokens ?? 0) > RESAVE_AFTER_TOKENS) {
+  } else if (forgets(narrator) && (read.readTokens ?? 0) > RESAVE_AFTER_TOKENS) {
     saved = (await writeSnapshot(narrator, slot, story, { clean: true, story: true, ...(fight ? { fight } : {}) }, key)) ? "story" : null;
   }
   if (narrator.holds.get(slot) === key) {

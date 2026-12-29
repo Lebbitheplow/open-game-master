@@ -235,12 +235,15 @@ reply), asking for one token. The server's checkpoint then stands where the turn
 first call goes on from, so that call reads the date, what the players' newest lines
 bring up and the lines themselves: a few hundred tokens where it read 7,500 to 24,000
 on a recorded campaign. A turn that changed the state (a hero hurt, a purchase, a step
-of the plan met) has the state and the transcript read again by this request, behind
-play, and not by the next turn. For a server that loses checkpoints the snapshot is
-put back before the read-ahead, and a second one, of the story, is written after a
-read-ahead that had more than 4,000 tokens to read while the state stood as it did a
-turn before (a run of talk, about one turn in five), so the turns that follow go on
-from it; a turn whose prompt opens on what that file holds has it put back before
+of the plan met) leaves it standing as the narrator read it: the lines that changed are
+told after the transcript, under a heading that says they hold over the state above.
+Once they pass 700 tokens, when a chapter's close or a long evening has the transcript
+begin on another line, and when a fight begins or ends, the state is written afresh and
+read again by this request, behind play. Over the 237 prompts sent ahead in a recorded
+campaign that is 0.6 million tokens to read in place of 2.4 million. For a server that
+loses checkpoints the snapshot is put back before the read-ahead, and a second one, of
+the story, is written after a read-ahead that had more than 4,000 tokens to read (about
+one turn in five), so the turns that follow go on from it; a turn whose prompt opens on what that file holds has it put back before
 its first call, after a restart or another table's turn. A table still in its
 lobby has its rules read once a hero sits at it, on a server with
 `--slot-save-path` and while no other table on that server has played in the last

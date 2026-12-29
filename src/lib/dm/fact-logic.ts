@@ -49,6 +49,9 @@ export type FactLike = {
   fact: string;
   pinned: boolean;
   knownBy: FactKnownBy;
+  // The engine's own note on the last turn, which lasts one exchange
+  // (turn-state.ts).
+  passing?: boolean;
 };
 
 // What a character says is only what they said (issue 1314). The calls that
@@ -259,6 +262,11 @@ export const PER_CATEGORY_CAP = 6;
 // canon, and not the table's to be told.
 export const CHARACTER_FACT_MARK = " (private: only their player knows this)";
 
+// A fact as the sheet says it.
+export function factLine(fact: FactLike): string {
+  return `- [${CATEGORY_LABELS[fact.category]}] ${fact.subject ? `${fact.subject}: ` : ""}${fact.fact}${Array.isArray(fact.knownBy) ? CHARACTER_FACT_MARK : ""}`;
+}
+
 // Renders the fact sheet for GAME STATE: pinned facts always survive, the
 // rest fill per-category slots newest-first until the character budget runs
 // out. DM-only facts come back as a separate block so the prompt can flag
@@ -273,9 +281,7 @@ export function renderFactsForPrompt(facts: FactLike[]): {
   const perCategory = new Map<string, number>();
 
   const push = (fact: FactLike) => {
-    const line = `- [${CATEGORY_LABELS[fact.category]}] ${
-      fact.subject ? `${fact.subject}: ` : ""
-    }${fact.fact}${Array.isArray(fact.knownBy) ? CHARACTER_FACT_MARK : ""}`;
+    const line = factLine(fact);
     if (!fact.pinned) {
       const used = perCategory.get(fact.category) ?? 0;
       if (used >= PER_CATEGORY_CAP || line.length > budget) {
