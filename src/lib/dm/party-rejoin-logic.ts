@@ -1,4 +1,4 @@
-import { narratedPart, spokenAside, type PartyGroup, type SceneLine } from "@/lib/dm/party-split-logic";
+import { heardOf, narratedPart, spokenAside, type PartyGroup, type SceneLine } from "@/lib/dm/party-split-logic";
 import { containsPhrase, textKey, words as wordsOf } from "@/lib/language/text-logic";
 
 // A split party coming back together, read from the players' own words (arc
@@ -33,7 +33,7 @@ const acts = (line: SceneLine) => line.authorType === "player" && !line.content.
 // The lines of those elsewhere that still wait on an answer: written since
 // the scene left their group.
 export function waitingElsewhere<T extends SceneLine>(away: readonly PartyGroup[], history: readonly T[]): T[] {
-  const heard = new Map(away.flatMap((group) => group.ids.map((id) => [id, group.heard] as const)));
+  const heard = new Map(away.flatMap((group) => group.ids.map((id) => [id, heardOf(group, id)] as const)));
   return history.filter((line) => {
     const since = line.characterId ? heard.get(line.characterId) : undefined;
     return since !== undefined && acts(line) && line.seq > since;

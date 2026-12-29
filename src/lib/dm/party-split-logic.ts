@@ -29,7 +29,20 @@ export type PartyGroup = {
   heard: number;
   // The clock's instant, in minutes, when the scene left them.
   left: number;
+  // The newest line of each that the reply which left them had already played
+  // out (split-told.ts), by id. Absent while there is none.
+  told?: Record<string, number>;
 };
+
+// The newest line of one of them that has had its answer.
+export function heardOf(group: PartyGroup, id: string): number {
+  return Math.max(group.heard, group.told?.[id] ?? 0);
+}
+
+function normalizeTold(raw: unknown, ids: readonly string[]): Pick<PartyGroup, "told"> {
+  const told = Object.fromEntries(Object.entries(raw && typeof raw === "object" ? raw : {}).flatMap(([id, seq]) => (ids.includes(id) && whole(seq) ? [[id, whole(seq)]] : [])));
+  return Object.keys(told).length ? { told } : {};
+}
 
 // The last time the scene took in someone from elsewhere.
 export type PartyCut = {
@@ -71,7 +84,7 @@ export function normalizeAway(raw: unknown): PartyGroup[] {
     const ids = [...new Set((entry.ids as unknown[]).map((id) => String(id)))].filter((id) => id && !seen.has(id)).slice(0, 12);
     ids.forEach((id) => seen.add(id));
     if (ids.length) {
-      groups.push({ place: String(entry.place ?? "").trim().slice(0, PLACE_MAX), ids, heard: whole(entry.heard), left: whole(entry.left) });
+      groups.push({ place: String(entry.place ?? "").trim().slice(0, PLACE_MAX), ids, heard: whole(entry.heard), left: whole(entry.left), ...normalizeTold(entry.told, ids) });
     }
   }
   return groups.slice(0, MAX_PARTY_GROUPS);
@@ -224,7 +237,7 @@ export function moveGroups(input: MoveInput): MoveOutcome {
     const waiting = samePlace(group.place, input.to);
     const out = waiting ? group.ids : group.ids.filter((id) => goes.has(id) || comes.has(id));
     if (out.length) {
-      out.forEach((id) => (arrived[id] = group.heard));
+      out.forEach((id) => (arrived[id] = heardOf(group, id)));
       lefts.push(group.left);
       if (!waiting) {
         origins.add(group.place);
@@ -282,7 +295,7 @@ export function cutLive(history: readonly SceneLine[], cut: PartyCut | null): cu
 // are read after the note that told the cut, so they are the newest lines and
 // every reader of "what is new since the GM spoke" finds them there.
 export function sceneLines<T extends SceneLine>(history: readonly T[], away: readonly PartyGroup[], cut: PartyCut | null): { lines: T[]; held: T[] } {
-  const heard = new Map(away.flatMap((group) => group.ids.map((id) => [id, group.heard] as const)));
+  const heard = new Map(away.flatMap((group) => group.ids.map((id) => [id, heardOf(group, id)] as const)));
   const held: T[] = [];
   const rest: T[] = [];
   for (const line of history) {
@@ -838,7 +851,7 @@ export function partingBlock(parting: PartyParting, present: readonly Named[]): 
   return [
     `By the players' own words the party parts ways this turn: ${nameList(stays.map((sheet) => sheet.name))} ${stays.length === 1 ? "does" : "do"} not go with ${nameList(goes.map((sheet) => sheet.name))}.`,
     `When ${goes.length === 1 ? "that one goes" : "they go"} anywhere, your first call is move_party with the place and characterIds ${JSON.stringify(goes.map((sheet) => sheet.id))}: the server keeps ${nameList(stays.map((sheet) => sheet.name))} where they are.`,
-    "Narrate only those who go; the scene comes back to the others when they act.",
+    "Unless its answer says nobody has parted, narrate only those who go; the scene comes back to the others when they act.",
   ].join(" ");
 }
 

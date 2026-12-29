@@ -13,7 +13,7 @@ import { heldNarrationSeq } from "@/lib/dm/narration-slot";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { imageProducerReady } from "@/lib/image-generate";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
-import { followersOf, isUnnamedPlace, noteWalk, planPartyMove, settlePartyMove } from "@/lib/dm/party-split";
+import { errandMove, followersOf, isUnnamedPlace, noteWalk, planPartyMove, settlePartyMove } from "@/lib/dm/party-split";
 import { ridingAboard } from "@/lib/dm/march-state";
 import { enqueueLocationMap } from "@/lib/dm/maps";
 import {
@@ -114,6 +114,8 @@ export function handleLocationCall(
   // them to a place with no kind of its own (#929).
   let leftBed: string | null = null;
   let split = "";
+  // Why a move of some of the party took everyone (same-site.ts).
+  let oneScene = "";
   // The scene left one group of a split party for another (issue 951):
   // nobody walked from the last place to this one.
   let cutTo = false;
@@ -137,7 +139,16 @@ export function handleLocationCall(
     // without the field; it is one tool now, see dmTurnTools.) A person who
     // picked "Who goes" meant it, so theirs splits the party wherever it
     // stands.
-    const move = previous || byPerson ? planPartyMove(campaign, args.characterIds, name, previous?.name ?? "", byPerson) : null;
+    //
+    // An errand in the same town, a room of the same house, a doorway: nobody
+    // parts over it (same-site.ts). The scene stays and holds both, or goes
+    // with everyone.
+    const errand = previous && !byPerson ? errandMove(campaign, args.characterIds, { name: onRecord?.name ?? name, partOf, distance, scene }, previous.name) : null;
+    if (errand && !errand.goes) {
+      return { ok: true, location: previous?.name ?? name, note: `Recorded. ${errand.note}` };
+    }
+    oneScene = errand?.note ?? "";
+    const move = previous || byPerson ? planPartyMove(campaign, errand?.all ?? args.characterIds, name, previous?.name ?? "", byPerson) : null;
     cutTo = Boolean(move) && !move?.outcome.followed;
     // Another realm is reached by a crossing, never by a step (issue 1352):
     // a place across the sea or on another plane needs the arrival a
@@ -365,6 +376,7 @@ export function handleLocationCall(
       borderNote +
       (carried ? ` ${carried} thing(s) lying aboard came along and lie here now.` : "") +
       (split ? ` ${split}` : "") +
+      (oneScene ? ` ${oneScene}` : "") +
       (heardNews.length ? ` Word the party hears here (the table has read it; let the people of the place speak of it, without reading it out again): ${heardNews.join(" ")}` : "") +
       sceneNote,
     // Consumed by advance() as the chapter-break and inline-map signals,

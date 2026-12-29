@@ -38,6 +38,16 @@ function nameWords(name: string): string[] {
   return words.length ? [...new Set([words[0], words[words.length - 1]])] : [];
 }
 
+// Whether a telling plays out a character's line: it names them and holds two
+// of the line's own words (split-told.ts). Stricter than `answered` below: a
+// line taken for told is never answered again.
+export function lineToldIn(narration: string, line: Pick<TurnLine, "name" | "content">, stopWords: ReadonlySet<string>): boolean {
+  const told = new Set(textKey(narration).split(WORD_BREAK));
+  const toldKeys = new Set(keyWords(narration, stopWords));
+  const own = new Set(nameWords(line.name));
+  return nameWords(line.name).some((word) => told.has(word)) && keyWords(line.content, stopWords).filter((word) => !own.has(word) && toldKeys.has(word)).length >= 2;
+}
+
 // What was said aloud this turn that the telling answers neither by the
 // speaker's name nor by a word of the line, when it answers at least one
 // other who acted: a telling that takes up nobody's line (a scene told over
