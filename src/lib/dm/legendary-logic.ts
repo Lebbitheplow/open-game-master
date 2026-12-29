@@ -78,11 +78,10 @@ export type LegendaryState = {
   // is said once, not every round (issue 1544). Cleared for one who can act
   // again.
   lostSaid?: string[];
-  // The allies at the party's side whose last played turn struck a foe
-  // (encounter-tools.ts allyTurnUnplayed): a turn of theirs the GM leaves is
-  // played as that choice again. One never played, or last held back with
-  // end_turn, is not here and holds.
-  allyStruck?: string[];
+  // The friends at the party's side who are no fighters
+  // (party-npcs-fight.ts): on the board and in the order, owed no turn, until
+  // the GM has one strike.
+  aside?: string[];
   // What the last pass left for once the enemies it walked past have gone
   // (issue 713, src/lib/dm/encounter-logic.ts passWaits): the death saves
   // of the dying after them, and, with `wrap`, the rest of the walk from
@@ -241,7 +240,7 @@ export function normalizeLegendaryState(raw: unknown): LegendaryState {
     ...(stringList(record.due).length ? { due: stringList(record.due) } : {}),
     ...(stringList(record.lost).length ? { lost: stringList(record.lost) } : {}),
     ...(stringList(record.lostSaid).length ? { lostSaid: stringList(record.lostSaid) } : {}),
-    ...(stringList(record.allyStruck).length ? { allyStruck: stringList(record.allyStruck) } : {}),
+    ...(stringList(record.aside).length ? { aside: stringList(record.aside) } : {}),
     ...(rest && (rest.wrap === true || stringList(rest.dying).length)
       ? { rest: { ...(rest.wrap === true ? { wrap: true as const } : {}), ...(stringList(rest.dying).length ? { dying: stringList(rest.dying) } : {}) } }
       : {}),

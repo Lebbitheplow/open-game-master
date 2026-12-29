@@ -10,7 +10,10 @@
 // other turns it reached for end_turn with her id, was told the id was
 // unknown, and her turn was lost (arc run 2026-12-26, F79, F86, F156, F161,
 // F166). These are her own words. They appear only while an ally is in the
-// fight, so a table without one reads nothing new.
+// fight, so a table without one reads nothing new. Offered "hold back" beside
+// every attack, the model held every ally back in every round of an arc, at
+// the cost of a call each (arc run 2026-12-28), so holding is said as the
+// exception it is, and a turn left is one they strike on.
 //
 // Pure, no "@/" imports.
 
@@ -23,12 +26,28 @@ const listed = (names: readonly string[]) => (names.length <= 1 ? names.join("")
 // `after`: what follows their turns, said here when no foe's line says it.
 export function alliesDueLine(allies: readonly Named[], before: string, after = ""): string {
   const one = allies.length === 1;
-  return `${listed(allies.map(tagged))} ${one ? "fights" : "fight"} beside the party, of their own will, and ${one ? "takes a turn" : "take their turns"} before ${before}. Play ${one ? "it" : "each"} as that person would act: enemy_attack with their enemyId against a foe (the foe's enemyId as targetCharacterId), or end_turn with their enemyId as characterId when they hold back. A turn you leave, they do as on the last one you played: strike a foe already within reach if they struck then (never walking in), hold back otherwise; never narrate a turn you leave.${after}`;
+  return `${listed(allies.map(tagged))} ${one ? "fights" : "fight"} beside the party, of their own will, and ${one ? "takes a turn" : "take their turns"} before ${before}. They take part: enemy_attack with their enemyId against a foe (the foe's enemyId as targetCharacterId), or leave it and they make a plain attack of their own after your narration, so never narrate a turn you leave. end_turn with their enemyId as characterId holds them back for that turn: only for one ordered to hold, or who would not fight.${after}`;
+}
+
+// What start_encounter's result says of who stands beside the party.
+// `aside`: friends of the scene who are no fighters. Whoever is in neither
+// list is bound or senseless.
+export function alliesFieldedNote(every: readonly string[], fighting: readonly string[], aside: readonly string[]): string {
+  return [
+    `${listed(every)} ${every.length === 1 ? "stands" : "stand"} on the party's side of the board with a token and initiative: foes may strike them.`,
+    fighting.length
+      ? `${listed(fighting)} ${fighting.length === 1 ? "takes" : "take"} part: on their turn play them with enemy_attack against a foe, or leave it and they make a plain attack of their own (a prisoner in bonds does nothing). end_turn with their enemyId holds them back that turn, when someone orders it.`
+      : "",
+    aside.length ? `${listed(aside)} ${aside.length === 1 ? "keeps" : "keep"} out of the fighting until you play them with enemy_attack.` : "",
+    "If one falls, their record follows when the fight ends. One the story left behind earlier is not here: send npc_state withParty false for them (for a prisoner, heldBy whoever holds them now) so no later fight fields them.",
+  ]
+    .filter(Boolean)
+    .join(" ");
 }
 
 // The Sides entry of an ally: how she is played and how she is targeted.
 export function allySidesEntry(ally: Named): string {
-  return `${tagged(ally)} is an ALLY at the party's side of their own will, controlled by nobody: on their turn enemy_attack takes a foe's enemyId as targetCharacterId, or end_turn with characterId=${ally.enemyId} holds them back; a foe's enemy_attack takes ${ally.enemyId} as targetCharacterId, and the party's buffs reach them (cast_buff targetCharacterIds)`;
+  return `${tagged(ally)} is an ALLY at the party's side of their own will, controlled by nobody: on their turn enemy_attack takes a foe's enemyId as targetCharacterId; a foe's enemy_attack takes ${ally.enemyId} as targetCharacterId, and the party's buffs reach them (cast_buff targetCharacterIds)`;
 }
 
 // Under the foes' count: who else is in the fight, and on which side.
@@ -39,7 +58,7 @@ export function alliesRosterLine(names: readonly string[]): string {
 // What end_turn's result adds for the allies the pass handed over.
 export function alliesHandedLine(names: readonly string[]): string {
   return names.length
-    ? ` ${listed(names)} ${names.length === 1 ? "fights" : "fight"} beside the party: play ${names.length === 1 ? "them" : "each"} against the foes with enemy_attack, or end_turn with their enemyId to hold back.`
+    ? ` ${listed(names)} ${names.length === 1 ? "fights" : "fight"} beside the party: play ${names.length === 1 ? "them" : "each"} against the foes with enemy_attack, or leave it and they strike on their own.`
     : "";
 }
 

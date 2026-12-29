@@ -194,8 +194,8 @@ export function handleEnemyAttack(
   // Confusion's lash-out, a legendary strike) makes its first one instead of
   // being refused for want of a name (issue #666: a confused goblin with a
   // scimitar and a shortbow never lashed out).
-  // `stay`: it attacks from where it stands and never walks in (an ally
-  // nobody played, encounter-tools.ts allyTurnUnplayed): out of reach, the
+  // `stay`: it attacks from where it stands and never walks in (a badly
+  // hurt ally nobody played, encounter-tools.ts ALLY_STAYS_AT): out of reach, the
   // attack is refused with the stop a held ground gives.
   engine: { anySide?: boolean; pickAttack?: boolean; stay?: boolean } = {},
 ): ToolResult {

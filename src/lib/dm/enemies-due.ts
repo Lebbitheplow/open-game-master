@@ -57,7 +57,7 @@ export function holdForEnemies(campaign: Campaign | null, encounter: Encounter, 
   const enemies = new Map(listEnemies(encounter.id).map((enemy) => [enemy.id, enemy]));
   const due = [...new Set(enemyIds)].filter((id) => {
     const enemy = enemies.get(id);
-    return Boolean(enemy && canEnemyAct({ enemy, encounter, kind: "action" }).ok);
+    return Boolean(enemy && !keepsAside(encounter, id) && canEnemyAct({ enemy, encounter, kind: "action" }).ok);
   });
   noteLostTurns(encounter, enemyIds, enemies);
   // Added to, never replaced: the enemies an earlier pass left due are owed
@@ -98,6 +98,12 @@ export function noteLostTurns(
   if (lost.length) {
     encounter.legendary.lost = [...new Set([...(encounter.legendary.lost ?? []), ...lost])];
   }
+}
+
+// A friend at the party's side who is no fighter (party-npcs-fight.ts): the
+// pass walks by them, and nobody is asked, or woken, to play them.
+export function keepsAside(encounter: Pick<Encounter, "legendary">, id: string): boolean {
+  return encounter.legendary.aside?.includes(id) ?? false;
 }
 
 export function enemiesDue(encounter: Encounter): string[] {
