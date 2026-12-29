@@ -8,6 +8,7 @@ import { layMap, onTurnOf } from "./enforce-spells.mjs";
 import { table } from "./enforce-spell-kit.mjs";
 
 const maps = await import("../../src/lib/db/battle-maps.ts");
+const { placedByHand } = await import("../../src/lib/dm/pet-token.ts");
 const encounters = await import("../../src/lib/db/encounters.ts");
 const { getDatabase } = await import("../../src/lib/db/core.ts");
 const { handOnEnemyTurns, skipCurrentTurn } = await import("../../src/lib/dm/encounter-tools.ts");
@@ -46,9 +47,12 @@ export function tokenOf(world, refId) {
   return map ? maps.getTokenByRef(map.id, refId) : null;
 }
 
+// Set down as the GM's hand does it: a pet at the heel of a character comes
+// with them (pet-token.ts placedByHand).
 export function place(world, refId, x, y) {
   const token = tokenOf(world, refId);
   maps.moveToken(token.id, x, y, 0);
+  placedByHand(mapOf(world), maps.getToken(token.id));
 }
 
 // The spell areas on the board as the engine stores them.

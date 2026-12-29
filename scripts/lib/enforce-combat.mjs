@@ -67,6 +67,7 @@ export async function combatKit(world) {
   const { getDatabase } = await import("../../src/lib/db/core.ts");
   const encounters = await import("../../src/lib/db/encounters.ts");
   const maps = await import("../../src/lib/db/battle-maps.ts");
+  const { placedByHand } = await import("../../src/lib/dm/pet-token.ts");
   const tools = await import("../../src/lib/dm/encounter-tools.ts");
   const { onPersonsTurn } = await import("../../src/lib/dm/invoke.ts");
   const rolls = await import("../../src/lib/db/rolls.ts");
@@ -125,13 +126,15 @@ export async function combatKit(world) {
     return maps.getTokenByRef(map().id, refId);
   }
 
-  // Puts a token down without spending movement.
+  // Puts a token down without spending movement, as the GM's hand does it: a
+  // pet at the heel of a character comes with them (pet-token.ts).
   function place(refId, x, y, moved = 0) {
     const found = token(refId);
     if (!found) {
       throw new Error(`no token for ${refId}`);
     }
     maps.moveToken(found.id, x, y, moved);
+    placedByHand(map(), maps.getToken(found.id));
     return token(refId);
   }
 

@@ -1,3 +1,6 @@
+import { isPetToken } from "@/lib/battlemap/pet-ref";
+import { petOfRef, petStandsAble } from "@/lib/dm/pet-on-board";
+import { movePet } from "@/lib/dm/pet-walk";
 import { pushImmune } from "@/lib/srd/genre-b-steampunk-moves";
 import { mountMoved, wentWithMount } from "@/lib/dm/mount-moved";
 import { pushedFromSaddle } from "@/lib/dm/pc-rider-push";
@@ -271,7 +274,7 @@ export function createBattleMapForEncounter(
     return created;
   })();
   // A rider needs the mount's space, not the one square they were given.
-  seatMountedParty(campaign.id, map.id);
+  seatMountedParty(map.id);
   publishBattleMapUpdate(campaign.id);
   // The tool promises the board places them at the distance asked, so a
   // distance past the board's edge is said out loud: range and movement run
@@ -329,7 +332,7 @@ export const setMovementTool: ToolDef = {
       type: "object",
       additionalProperties: false,
       properties: {
-        token: { type: "string", description: "Character or enemy name or id, exactly as shown on the battle map in GAME STATE." },
+        token: { type: "string", description: "Character, pet or enemy name or id, exactly as shown on the battle map in GAME STATE." },
         movement: { type: "string", enum: ["walk", "fly", "burrow"] },
         reason: { type: "string", description: "Short in-fiction cause." },
       },
@@ -681,6 +684,15 @@ function walkedPart(path: Array<{ x: number; y: number }>, landing: { x: number;
   return at >= 0 ? path.slice(0, at + 1) : path;
 }
 
+function scoutScene(campaign: Campaign, scene: Encounter, rawArguments: string): ToolResult | null {
+  const map = getBattleMapForEncounter(scene.id);
+  try {
+    return map ? movePet(campaign, scene, map, moveArgsSchema.parse(JSON.parse(rawArguments || "{}"))) : null;
+  } catch {
+    return null;
+  }
+}
+
 export function handleMoveToken(
   campaign: Campaign,
   rawArguments: string,
@@ -694,6 +706,12 @@ export function handleMoveToken(
   legendaryMove?: { tiles: number; provokes: boolean; fly: boolean },
 ): ToolResult {
   const encounter = getActiveEncounter(campaign.id);
+  // A pet is sent about a scene's board too: that is what scouting is.
+  const stage = encounter ? null : getActiveBoard(campaign.id);
+  const scouted = stage ? scoutScene(campaign, stage, rawArguments) : null;
+  if (scouted) {
+    return scouted;
+  }
   if (!encounter) {
     return { error: "No active encounter: there is no board to move tokens on. Call start_encounter first, or move the party with move_party.", retry: true };
   }
@@ -716,6 +734,11 @@ export function handleMoveToken(
   const mindMoved = moveMind(campaign, encounter, map, args);
   if (mindMoved) {
     return mindMoved;
+  }
+  // A familiar, a companion, a drake or a story pet on its own feet (pet-walk.ts).
+  const petMoved = movePet(campaign, encounter, map, args);
+  if (petMoved) {
+    return petMoved;
   }
   const resolved = resolveMoveTarget(map, encounter.id, args.token, sheets, sheetsById);
   if (!resolved) {
@@ -1455,10 +1478,14 @@ export function allyAdjacentToEnemy(
 
 // An ally standing up: on the attacker's side, above 0 hit points, alive,
 // and not incapacitated.
-function allyCanThreaten(token: { kind: string; refId: string }, encounter: Encounter | null, side: CombatSide): boolean {
+function allyCanThreaten(token: Pick<BattleToken, "kind" | "refId">, encounter: Encounter | null, side: CombatSide): boolean {
   if (token.kind === "enemy") {
     const enemy = getEnemy(token.refId);
     return Boolean(encounter && enemy && enemy.status === "alive" && !isIncapacitated(enemy.conditions) && sideOf(encounter, "enemy", enemy.id, enemy) === side);
+  }
+  if (isPetToken(token)) {
+    const pet = petOfRef(token.refId)?.pet;
+    return Boolean(pet && petStandsAble(pet) && (!encounter || sideOf(encounter, "sheet", token.refId) === side));
   }
   if (token.kind !== "pc") {
     return false;

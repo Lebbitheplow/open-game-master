@@ -11,6 +11,7 @@ import { footprintLookup, occupiedTiles } from "@/lib/battlemap/view";
 import { getBattleMap, getBattleMapForEncounter, getTokenByRef, listTokens, placeToken } from "@/lib/db/battle-maps";
 import { getActiveBoard, listEnemies } from "@/lib/db/encounters";
 import { mountingAnchor, noRoomToMount, seatRiders } from "@/lib/dm/mount-space-logic";
+import { settlePetTokens } from "@/lib/dm/pet-token";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { publishEphemeral } from "@/lib/events";
 
@@ -77,7 +78,7 @@ export function makeRoom(campaignId: string, sheetId: string) {
 // was given a square, and anyone who fills more (on a Large mount, in a Large
 // form, a summoned horse) needs four. They take the nearest space that holds
 // them (mount-space-logic.ts seatRiders).
-export function seatMountedParty(campaignId: string, mapId: string) {
+export function seatMountedParty(mapId: string) {
   const map = getBattleMap(mapId);
   if (!map) {
     return;
@@ -86,10 +87,13 @@ export function seatMountedParty(campaignId: string, mapId: string) {
   const footprint = footprintLookup(new Map(listEnemies(map.encounterId).map((enemy) => [enemy.id, enemy])));
   const large = new Set(tokens.filter((token) => token.kind === "pc" && footprint(token) > 1).map((token) => token.id));
   if (!large.size) {
+    settlePetTokens(map);
     return;
   }
   const standing = tokens.map((token) => ({ id: token.id, x: token.x, y: token.y, footprint: footprint(token) }));
   for (const move of seatRiders(map.terrain, map.width, map.height, standing, large)) {
     placeToken(move.id, move.x, move.y);
   }
+  // Their pets last, beside where each has ended up (pet-token.ts).
+  settlePetTokens(map);
 }

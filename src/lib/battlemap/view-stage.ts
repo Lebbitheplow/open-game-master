@@ -48,6 +48,9 @@ type CharacterHolder = Holder & {
   currentHp: number;
 };
 
+export const petStageRows = (pet: Partial<Holder>, nameOf: (id: string) => string | null, t: T = enRowsT): StageRow[] =>
+  conditionStageRows({ ...pet, conditions: pet.conditions ?? [] } as Holder, nameOf, t);
+
 export function characterStageRows(sheet: CharacterHolder, nameOf: (id: string) => string | null, t: T = enRowsT): StageRow[] {
   const tp = pluralOf(t);
   const rows = conditionStageRows(sheet, nameOf, t);

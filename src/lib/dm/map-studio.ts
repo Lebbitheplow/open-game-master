@@ -182,7 +182,7 @@ export function applyStudioMap(campaign: Campaign, settings: StudioSettings): St
   restandTokens({ ...map, width: generated.width, height: generated.height }, generated);
   // Everyone was restood on one square; a rider needs the mount's space on
   // the new ground (issue 1055).
-  seatMountedParty(campaign.id, map.id);
+  seatMountedParty(map.id);
   clearExplored(map.id);
   publishBattleMapUpdate(campaign.id);
   return { ok: true, seed };
@@ -302,7 +302,7 @@ export function openScene(
       ...carriedLightFields(campaign.id, sheet, map),
     })),
   );
-  seatMountedParty(campaign.id, map.id);
+  seatMountedParty(map.id);
   publishBattleMapUpdate(campaign.id);
   return { ok: true, seed, encounterId: encounter.id };
 }

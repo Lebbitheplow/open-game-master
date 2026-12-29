@@ -9,11 +9,11 @@
 // "constructs or undead"). The spell's own text decides it, so a potion or
 // Goodberry mends a skeleton and Cure Wounds does not.
 //
-// The pet stands in its owner's square (ruling D2, pet-place.ts): a healing
-// spell's reach is measured to the owner, through the same casting the heal
-// tool runs for a character (heal-spell.ts castHealingSpell), and the hit
+// A healing spell's reach is measured to the pet's own square (pet-place.ts),
+// through the same casting the heal tool runs for a character (heal-spell.ts castHealingSpell), and the hit
 // points land on the pet, never past its maximum.
 
+import { petPlaceOf } from "@/lib/dm/pet-place";
 import { maxHpRiders, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { allocateSeq, type Campaign } from "@/lib/db/campaigns";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
@@ -91,7 +91,7 @@ export function healPet(
     if (textKey(facts?.runsAs ?? name) === "spare the dying") {
       return { error: `${pet.name} makes no death saves, so Spare the Dying has nothing to stop: heal it with hit points instead. Nothing was spent.`, retry: true };
     }
-    // The casting reaches the owner's square, and the pet's own conditions
+    // The casting reaches the pet's square, and the pet's own conditions
     // (Beacon of Hope's maximum, Circle of Mortality's 0 hit points) and
     // hit points are what the spell reads of its target.
     const standIn: CharacterSheet = {
@@ -108,7 +108,7 @@ export function healPet(
     const outcome = castHealingSpell(
       campaign,
       turnId,
-      { target: standIn, caster: input.caster ?? owner, spell: input.spell, level: input.level, amount: input.amount, reason: input.reason, casting: input.casting, pet: true },
+      { target: standIn, caster: input.caster ?? owner, spell: input.spell, level: input.level, amount: input.amount, reason: input.reason, casting: input.casting, pet: petPlaceOf(owner, pet) },
       cast,
     );
     if (outcome && "error" in outcome) {

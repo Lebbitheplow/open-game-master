@@ -197,7 +197,7 @@ export async function resolveModelCall(
     // Fling and Swallow have no other call to make them (issue 685).
     const fightBefore = getActiveEncounter(campaign.id)?.id ?? null;
     // Held so a roll inside it may wait on its player (src/lib/dm/held-call.ts).
-    const result =
+    const applied =
       name === "legendary_action" && playsWhole(gated.args)
         ? await dispatchAdjudication(name, gated.args, { campaign, turn, sheets, sheetsById, realDiceUserIds, toolCallId: toolCall.id ?? null, engine: toolCall.engine })
         : runHeld(campaign, turn, { name, rawArguments: gated.args, toolCallId: toolCall.id ?? null }, () =>
@@ -206,7 +206,8 @@ export async function resolveModelCall(
               toolCallId: toolCall.id ?? null,
             }).result,
           );
-    settleBoard(campaign.id);
+    const { notes } = settleBoard(campaign.id);
+    const result = notes.length ? { ...applied, petsOnTheWay: notes } : applied;
     if (!("error" in result)) {
       turn.encounterCount += 1;
     }

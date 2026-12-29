@@ -873,6 +873,10 @@ export const SERVER_FEATURES = {
   // src/lib/dm/pet-name.ts). An older host has no such route, so a party
   // card's menu leaves "Rename" out there.
   petNames: true,
+  // A familiar, a companion or a drake has a token of its own: the view's
+  // `pets` says where its player may send it, and the move route takes `pet`
+  // (src/lib/dm/pet-walk.ts).
+  petTokens: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

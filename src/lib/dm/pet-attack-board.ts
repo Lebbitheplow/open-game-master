@@ -1,6 +1,6 @@
 // What the board says about a pet's own attack (pet_attack, pet-tools.ts),
-// read from its owner's square (ruling D2, pet-place.ts) as the hero's own
-// attack from that square reads it (pc-attack-situation.ts): the light and
+// read from its own square (pet-place.ts) as a hero's attack from there is
+// (pc-attack-situation.ts): the light and
 // the pet's own senses (SRD 5.1, Unseen Attackers and Targets: "When you
 // attack a target that you can't see, you have disadvantage on the attack
 // roll ... When a creature can't see you, you have advantage on attack rolls
@@ -50,7 +50,7 @@ export function petAttackBoard(input: {
   feetTo: number | null;
 }): PetAttackBoard {
   const { campaign, encounterId, pet, enemy } = input;
-  const place = petPlaceOf({ id: input.ownerId });
+  const place = petPlaceOf({ id: input.ownerId }, pet);
   const senses = petSenses(campaign, pet);
   const sight = attackSight({ campaignId: campaign.id, encounterId, attacker: { refId: place, senses }, target: { refId: enemy.id, senses: enemySenses(enemy) } });
   const light = lightOnAttack(sight, { attacker: pet.name, target: enemy.displayName });
@@ -60,7 +60,7 @@ export function petAttackBoard(input: {
   // Its own block's Pack Tactics and Sunlight Sensitivity, as a foe's swing
   // reads them (enemy-swing-odds.ts): its owner beside the target is the ally.
   const owner = getSheetById(input.ownerId);
-  const pack = owner !== null && petTrait(campaign, owner, pet, "packTactics") && allyBeside(encounterId, { kind: "sheet", id: `pet ${pet.name}` }, enemy.id);
+  const pack = owner !== null && petTrait(campaign, owner, pet, "packTactics") && allyBeside(encounterId, { kind: "sheet", id: place }, enemy.id);
   const sunlit = owner !== null && petTrait(campaign, owner, pet, "sunlightSensitivity") && inDirectSunlight(campaign.id);
   return {
     sources: [...light.sources, ...(longRange || crowded || sunlit ? ["disadvantage" as const] : []), ...(pack ? ["advantage" as const] : [])],

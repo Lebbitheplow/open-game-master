@@ -9,8 +9,8 @@
 //
 // take_action with the owner's characterId and the familiar's petName: the
 // familiar's own action, once in its owner's turn (a pet acts on its owner's
-// turn here, ruling D2), the owner's action untouched, and the same Help the
-// companion lays, within 5 feet of the owner's square.
+// turn here), the owner's action untouched, and the same Help the companion
+// lays, against a creature within 5 feet of where the familiar has got to.
 
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter } from "@/lib/db/encounters";
@@ -53,7 +53,7 @@ export function familiarAction(
   const fight = encounter && (encounter.status ?? "active") === "active" && (encounter.kind ?? "fight") === "fight" ? encounter : null;
   const budget = fight ? budgetFor(fight, owner.id, attacksAllowedFor(owner), conditionTurnShape(owner.conditions)) : null;
   if (fight && !budget) {
-    return { error: `${pet.name} acts on ${owner.name}'s turn, standing with them, and it is not their turn. Nothing was spent.`, refused: "rules" };
+    return { error: `${pet.name} acts on ${owner.name}'s turn, and it is not their turn. Nothing was spent.`, refused: "rules" };
   }
   const claimed = budget ? claimOncePerTurn(budget, familiarActionKey(pet.name)) : null;
   if (budget && !claimed) {
@@ -62,6 +62,9 @@ export function familiarAction(
   const help = petHelp(campaign, owner, pet, { targetCharacterId: args.targetCharacterId, targetEnemyId: args.targetEnemyId });
   if ("error" in help) {
     return help;
+  }
+  if (help.gone) {
+    return { ok: true, note: help.lay() };
   }
   if (fight && claimed) {
     storeBudget(getActiveEncounter(campaign.id) ?? fight, claimed);

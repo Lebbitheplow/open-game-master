@@ -12,6 +12,7 @@
 //
 // Pure; scripts/test-hand-engine.mjs drives it.
 import { heldSituational, SITUATIONAL_AC } from "@/lib/srd/situational-bonus";
+import { petRef } from "@/lib/battlemap/pet-ref";
 import { zoneFeetKey } from "@/lib/battlemap/zone-feet";
 import { castComponents, casterStateProblem, grantedCastOf } from "@/lib/dm/cast-rules";
 import { catchProblem } from "@/lib/dm/mt-srd-monk";
@@ -856,7 +857,7 @@ function subclassReactions(
       }
       const does = reaction.does;
       const typed = (types?: string[]) => !types?.length || types.includes(hit.type);
-      if (does.kind === "resist_instance" && does.bond && !(sheet.pets ?? []).some((pet) => pet.kind === does.bond && pet.hp > 0)) continue;
+      if (does.kind === "resist_instance" && does.bond && !(sheet.pets ?? []).some((pet) => pet.kind === does.bond && pet.hp > 0 && inReach(feet, petRef(sheet.id, pet.name), does.rangeFt))) continue;
       const answers =
         whose === "self"
           ? (does.kind === "reduce" && does.who !== "ally" && typed(does.types)) ||

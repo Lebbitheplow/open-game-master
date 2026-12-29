@@ -48,6 +48,7 @@ import { rowName } from "@/lib/srd/item-row";
 import { holdsFeature } from "@/lib/srd/feature-names";
 import { independentMountOf, summonedSteed } from "@/lib/dm/mount-link";
 import { leaveFightAsMount, standBesideRider } from "@/lib/dm/summon-store";
+import { petRef } from "@/lib/battlemap/pet-ref";
 import { tilesApart } from "@/lib/dm/board-reach";
 import { spaceToMount, takeMountSpace } from "@/lib/dm/mount-space";
 import { enemyGetsDown, enemyMountsUp, enemyNamedAsRider } from "@/lib/dm/enemy-mounting";
@@ -193,7 +194,10 @@ export function handleMountUp(
   // The creature they called up, by its name (mount-link.ts): Find Steed's
   // steed is the mount, not a second horse of the same name.
   const steed = drake || args.customName ? null : summonedSteed(campaign.id, sheet, args.mount ?? "");
-  const apart = steed ? steedOutOfReach(campaign.id, sheet, steed) : null;
+  // What carries them has a token to be measured to: the creature's, or the
+  // drake's own (pet-token.ts).
+  const carrier = steed ? { ref: steed.id, name: steed.name } : drake ? { ref: petRef(sheet.id, drake.name), name: drake.name } : null;
+  const apart = carrier ? steedOutOfReach(campaign.id, sheet, carrier) : null;
   if (apart) {
     return apart;
   }
@@ -227,7 +231,7 @@ export function handleMountUp(
   // The pair fills the mount's space on the board (issue 1055): with no room
   // for it around the rider's square the mount is refused before anything
   // is spent.
-  const space = spaceToMount(campaign.id, sheet, checked.state, steed?.id);
+  const space = spaceToMount(campaign.id, sheet, checked.state, carrier?.ref);
   if (space && "error" in space) {
     return space;
   }
@@ -273,11 +277,11 @@ export function handleMountUp(
 // and Dismounting). A creature with a sheet stands on the board, so the
 // distance can be read; off the board, or with either one not on it, nothing
 // is measured and the GM judges it.
-function steedOutOfReach(campaignId: string, rider: CharacterSheet, steed: CharacterSheet): ToolError | null {
+function steedOutOfReach(campaignId: string, rider: CharacterSheet, steed: { ref: string; name: string }): ToolError | null {
   const encounter = getActiveEncounter(campaignId);
   const map = encounter ? getBattleMapForEncounter(encounter.id) : null;
   const from = map ? getTokenByRef(map.id, rider.id) : null;
-  const to = map ? getTokenByRef(map.id, steed.id) : null;
+  const to = map ? getTokenByRef(map.id, steed.ref) : null;
   if (!from || !to || tilesApart(from, to) <= 1) {
     return null;
   }

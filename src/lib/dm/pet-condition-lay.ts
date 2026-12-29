@@ -18,7 +18,8 @@ import { getEnemy } from "@/lib/db/encounters";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { publishPersisted } from "@/lib/events";
 import type { SaveAbility } from "@/lib/bestiary/statblock";
-import { conditionAuraBeside } from "@/lib/dm/aura";
+import { allyConditionAura } from "@/lib/dm/aura";
+import { petRef } from "@/lib/battlemap/pet-ref";
 import { addConditionInstance, durationArgsFor, type ConditionMeta, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { petrifiedRefusal } from "@/lib/dm/damage-logic";
 import type { EnemyUse } from "@/lib/dm/enemy-casting";
@@ -55,7 +56,7 @@ export function petConditionImmunity(campaign: Campaign, owner: CharacterSheet, 
   if (warded) {
     return `${warded} makes it immune`;
   }
-  const aura = conditionAuraBeside(campaign.id, getSheetById(owner.id) ?? owner, wanted);
+  const aura = allyConditionAura(campaign.id, { id: petRef(owner.id, pet.name) }, wanted);
   return aura ? `${aura} protects it` : null;
 }
 

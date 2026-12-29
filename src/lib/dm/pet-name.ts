@@ -10,9 +10,10 @@
 // call goes through.
 
 import type { Campaign } from "@/lib/db/campaigns";
-import { getBattleMapForEncounter, renameTokenByRef } from "@/lib/db/battle-maps";
+import { petRef } from "@/lib/battlemap/pet-ref";
+import { getBattleMapForEncounter, renamePetToken, renameTokenByRef } from "@/lib/db/battle-maps";
 import { activePublicEncounter } from "@/lib/db/encounter-view";
-import { getActiveEncounter, listEnemies, saveEncounter } from "@/lib/db/encounters";
+import { getActiveBoard, getActiveEncounter, listEnemies, saveEncounter } from "@/lib/db/encounters";
 import { listRecentMessages } from "@/lib/db/messages";
 import { getMounts, setMount } from "@/lib/db/mounts";
 import { getSheetById, listSheets, patchSheet } from "@/lib/db/sheets";
@@ -81,6 +82,14 @@ function writeName(campaign: Campaign, owner: CharacterSheet, pet: SheetPet, nam
     }
     encounter.reactionsUsed = encounter.reactionsUsed.map((mark) => (mark.includes(owner.id) ? renamedMark(mark, pet.name, name) : mark));
     saveEncounter(encounter);
+  }
+  // Its token answers to its name (src/lib/battlemap/pet-ref.ts), so it is
+  // renamed with it rather than cleared away and set down afresh.
+  const board = getActiveBoard(campaign.id);
+  const map = board ? getBattleMapForEncounter(board.id) : null;
+  if (map) {
+    renamePetToken(map.id, petRef(owner.id, pet.name), petRef(owner.id, name), name);
+    publishEphemeral(campaign.id, "battle_map_updated", {});
   }
   publishSheet(campaign.id, owner.id);
 }

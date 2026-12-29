@@ -1,4 +1,5 @@
 import { recordRoll } from "@/lib/dm/roll-record";
+import { petsNoticing } from "@/lib/dm/pet-notice";
 import { partyKeen } from "@/lib/dm/party-traits-logic";
 import { checkParts, checkSaid, saidCheckParts, sheetTarget } from "@/lib/roll-parts";
 import { dungeonDelverNotices, hasDungeonDelver } from "@/lib/srd/feat-combat";
@@ -534,6 +535,7 @@ export function handleCheckNotice(
   const ambient = offBoardAmbient(campaign.id, args.light ?? null);
   const noticedBy: string[] = [];
   const noticers: CharacterSheet[] = [];
+  const petOwners: string[] = [];
   const missedBy: string[] = [];
   const shifts: string[] = [];
   // Those who miss before any passive score is compared: each has a line in
@@ -541,6 +543,14 @@ export function handleCheckNotice(
   let countedOut = 0;
   for (const sheet of targets) {
     const fresh = getSheetById(sheet.id) ?? sheet;
+    // Their creatures notice by their own senses, whatever their owner does.
+    if (sense === "perception") {
+      const seen = petsNoticing(campaign, fresh, { dc: dc.dc, by: args.by, ambient, weather: weather.disadvantage });
+      noticedBy.push(...seen.map((name) => `${name} (${sheet.name}'s)`));
+      if (seen.length) {
+        petOwners.push(fresh.id);
+      }
+    }
     // The dead and the unconscious notice nothing.
     const unaware = unawareReason(fresh);
     if (unaware) {
@@ -633,7 +643,7 @@ export function handleCheckNotice(
         againstEnemyId: typeof args.againstEnemyId === "string" ? args.againstEnemyId : undefined,
         aboutDoors: args.about === "traps_and_secret_doors",
         reason: typeof args.reason === "string" ? args.reason : "",
-        noticerIds: noticers.map((sheet) => sheet.id),
+        noticerIds: [...new Set([...noticers.map((sheet) => sheet.id), ...petOwners])],
       })
     : [];
   return {

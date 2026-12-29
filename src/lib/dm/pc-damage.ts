@@ -331,7 +331,7 @@ export function applyPcDamage(
   }
   const blowTypes = input.parts?.length ? input.parts.map((part) => part.type).join(" ") : (input.type ?? "");
   // A troll's form stops healing for a turn after acid or fire (party-traits.ts).
-  sheet = stopPartyRegeneration(campaign, sheet, adjusted.amount, blowTypes);
+  sheet = stopPartyRegeneration(sheet, adjusted.amount, blowTypes);
   // Wild Shape: the beast's hit points take the blow first. While the form
   // holds, the druid's own sheet is untouched and no death hook fires; when
   // it breaks, only the excess carries through into the rest of this same

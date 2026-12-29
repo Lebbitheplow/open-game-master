@@ -16,6 +16,7 @@ const hero = world.addHero({ class: "fighter", level: LEVEL });
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const encounters = await import("../src/lib/db/encounters.ts");
 const maps = await import("../src/lib/db/battle-maps.ts");
+const { placedByHand } = await import("../src/lib/dm/pet-token.ts");
 const campaignsDb = await import("../src/lib/db/campaigns.ts");
 
 // A new fight against a fresh dummy, so no test inherits what the last one
@@ -45,7 +46,9 @@ function dress(patch) {
 
 const place = (refId, x, y) => {
   const map = kit.board();
-  maps.placeToken(maps.getTokenByRef(map.id, refId).id, x, y);
+  const token = maps.getTokenByRef(map.id, refId);
+  maps.placeToken(token.id, x, y);
+  placedByHand(map, maps.getToken(token.id));
 };
 const line = (name) => world.sheet(hero.id).equipment.find((item) => item.name === name);
 const tracking = (on) => campaignsDb.updateGameSettings(world.campaignId, { variantRules: { ...world.campaign().gameSettings.variantRules, ammunition: on } });

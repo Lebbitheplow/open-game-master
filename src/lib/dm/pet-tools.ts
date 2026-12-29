@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { petFeetTo, petReachProblem } from "@/lib/dm/pet-place";
+import { petAttackFeet, petFeetTo, petPlaceOf } from "@/lib/dm/pet-place";
+import { petCloses } from "@/lib/dm/pet-walk";
 import { fortitudeAnswers, petTrait } from "@/lib/dm/party-traits";
 import { recordTrigger } from "@/lib/dm/last-save";
 import { resolveTargetFoe } from "@/lib/dm/sheet-foe";
@@ -74,7 +75,7 @@ export const petTools: ToolDef[] = [
     function: {
       name: "summon_pet",
       description:
-        "Summon or bond a creature a feature grants: kind familiar (Find Familiar), beast_companion (Beast Master), drake (Drakewarden, its essence) or other (a story pet: a stat block's name, or hp and ac). A pet has no token: it stands with its owner, so its reach is measured from the owner's square. A story pet with no stat block cannot attack. A familiar takes a Find Familiar form (an owl, a cat, a raven; an imp, quasit, pseudodragon or sprite with Pact of the Chain); a Beast Master companion is a Medium or smaller beast of CR 1/4 or lower. A story pet named for an SRD or workshop creature (mastiff, wolf) takes that stat block, and fights with it when its CR is within what a druid of the owner's level could become. The server checks the feature and attaches the pet to their sheet. Call it BEFORE narrating the summon.",
+        "Summon or bond a creature a feature grants: kind familiar (Find Familiar), beast_companion (Beast Master), drake (Drakewarden, its essence) or other (a story pet: a stat block's name, or hp and ac). It has its own token, which follows its owner; move_token sends it elsewhere. A story pet with no stat block cannot attack. A familiar takes a Find Familiar form (an owl, a cat, a raven; an imp, quasit, pseudodragon or sprite with Pact of the Chain); a Beast Master companion is a Medium or smaller beast of CR 1/4 or lower. A story pet named for an SRD or workshop creature (mastiff, wolf) takes that stat block, and fights with it when its CR is within what a druid of the owner's level could become. The server checks the feature and attaches the pet to their sheet. Call it BEFORE narrating the summon.",
       parameters: {
         type: "object",
         additionalProperties: false,
@@ -332,9 +333,9 @@ export function handlePetAttack(
       error:
         pet.kind === "familiar"
           ? // It told the model the familiar delivers touch spells, which the
-            // engine never does: a familiar has no square on the board, and a
-            // touch spell is measured from its caster (issue 659).
-            `${pet.name} is an ordinary familiar and cannot attack (only Pact of the Chain forms fight). It can scout and lend its senses instead; the server measures a touch spell from its caster, not from the familiar.`
+            // engine never does: a touch spell is measured from its caster
+            // (issue 659).
+            `${pet.name} is an ordinary familiar and cannot attack (only Pact of the Chain forms fight). It can scout (move_token by its name), Help (take_action with petName) and lend its senses instead; the server measures a touch spell from its caster, not from the familiar.`
           : `${pet.name} has no attacks on record, so it cannot attack.`,
       refused: "rules",
     };
@@ -348,7 +349,7 @@ export function handlePetAttack(
     return { error: "pet_attack needs a living targetEnemyId from GAME STATE.", retry: true };
   }
   // A creature inside a swallower is out of the pet's reach (swallow.ts).
-  // The pet has no square of its own, so it strikes from outside.
+  // The pet strikes from outside.
   const inside = swallowCoverError(null, enemy.id);
   if (inside) {
     return inside;
@@ -371,12 +372,6 @@ export function handlePetAttack(
       ? noneNamed(`${pet.name} has no attack called`, args.attack, names)
       : { error: `${pet.name} has several attacks; name one: ${names.join(", ")}.`, retry: true };
   }
-  // The pet stands with its owner (pet-place.ts, ruling D2): its reach is
-  // measured from the owner's square.
-  const tooFar = petReachProblem(encounter.id, sheet, pet.name, attack, { id: enemy.id, name: enemy.displayName });
-  if (tooFar) {
-    return tooFar;
-  }
   // SRD 5.1, Charmed: "can't attack the charmer".
   if (charmedBy(pet.conditions ?? [], (pet.conditionMeta ?? {}) as ConditionMetaMap, enemy.id)) {
     return { error: `${pet.name} is charmed by ${enemy.displayName} and cannot attack it. Nothing was spent.`, refused: "rules" };
@@ -384,10 +379,22 @@ export function handlePetAttack(
   if (attack.proneTargetsOnly && !enemy.conditions.includes("prone")) {
     return { error: `${pet.name}'s ${attack.name} strikes only a prone creature, and ${enemy.displayName} is not prone. Nothing was spent.`, refused: "rules" };
   }
-  // The pet's Charge, Pounce or Trampling Charge after a run straight at the
-  // target, its owner's walk (the pet stands with its owner): the extra dice
-  // on the blow, the save once it lands (party-charge.ts).
-  const run = pounce ? null : partyChargeFor({ encounter, budget: turnNow, block: petBlock(pet), attack: attack.name, who: pet.name, walkerId: sheet.id, enemyId: enemy.id, claimed: args.charged === true });
+  // Last, once nothing else refuses it: the pet goes to its quarry with the
+  // movement it has left (pet-walk.ts), as the table says "Ledger flies over
+  // and stings it" in one breath.
+  const closed = petCloses(campaign, encounter, sheet, pet, { id: enemy.id, name: enemy.displayName }, petAttackFeet(attack), attack.name);
+  if (closed && "error" in closed) {
+    return closed;
+  }
+  if (closed?.gone) {
+    return { ok: true, attack: `${pet.name}: ${attack.name}`, hit: false, moved: closed.moved, note: `${pet.name} never made the attack, and nothing was spent.` };
+  }
+  const moved = closed ? { moved: closed.moved } : {};
+  const place = petPlaceOf(sheet, pet);
+  // The pet's Charge, Pounce or Trampling Charge after its own run straight at
+  // the target (its rider's, for a drake that carries one): the extra dice on
+  // the blow, the save once it lands (party-charge.ts).
+  const run = pounce ? null : partyChargeFor({ encounter, budget: turnNow, block: petBlock(pet), attack: attack.name, who: pet.name, walkerId: place, enemyId: enemy.id, claimed: args.charged === true });
   const swung = run ? withChargeAttack(attack, run) : attack;
 
   // Both sides' conditions as they meet this attacker (SRD 5.1, Conditions),
@@ -398,10 +405,10 @@ export function handlePetAttack(
   // unconscious one is a critical hit; one warded by Protection from Evil
   // and Good turns a fiend or fey familiar's strike, by the kind the caster
   // made it (pet-build.ts petCreatureType). Only the warding spells counted.
-  const feetTo = petFeetTo(encounter.id, sheet, enemy.id);
+  const feetTo = petFeetTo(encounter.id, sheet, pet, enemy.id);
   const ranged = Boolean(attack.range) && !(attack.thrown && feetTo !== null && feetTo <= (attack.reach ?? 5));
   // The light, its senses, the target's cover and the bow's range, read from
-  // its owner's square as the hero's attack reads them (pet-attack-board.ts).
+  // its square as a hero's attack reads them (pet-attack-board.ts).
   const board = petAttackBoard({ campaign, encounterId: encounter.id, ownerId: sheet.id, pet, enemy, attack, ranged, feetTo });
   const incoming = attackContext({
     attackerConditions: pet.conditions ?? [],
@@ -414,7 +421,7 @@ export function handlePetAttack(
     targetSeesAttacker: board.targetSeesAttacker,
   });
   incoming.notes.push(...board.notes);
-  // Its owner's water is its own (pet-underwater.ts): a bite without a
+  // Under water (pet-underwater.ts): a bite without a
   // swimming speed at disadvantage, a shot past normal range a miss.
   const water = petUnderwaterSwing(campaign, sheet.id, pet, { attack: attack.name, ranged, beyondNormal: ranged && feetTo !== null && feetTo > (attack.range ?? feetTo) });
   if (water?.note) {
@@ -423,7 +430,7 @@ export function handlePetAttack(
   if (water?.misses) {
     const economy = charge.commit();
     commandPet(campaign, sheet.id, pet.name);
-    return { ok: true, attack: `${pet.name}: ${attack.name}`, hit: false, missed: water.note, economy };
+    return { ok: true, attack: `${pet.name}: ${attack.name}`, hit: false, missed: water.note, ...moved, economy };
   }
   const advantage = mergeAdvantage([...incoming.sources, ...board.sources, ...(water?.disadvantage ? ["disadvantage" as const] : [])]);
   // Tagged as an ally's attack, so a foretold number a watch stop armed for
@@ -468,6 +475,7 @@ export function handlePetAttack(
       rolled: hitOutcome.total,
       vsAc,
       hit: false,
+      ...moved,
       ...(parry ? { reaction: parry.note } : {}),
       ...(incoming.notes.length ? { situation: incoming.notes.join("; ") } : {}),
       economy,
@@ -532,7 +540,7 @@ export function handlePetAttack(
     : [];
   // The charge is spent on this hit (a kill too); its save, push and pounce.
   const charged = run
-    ? partyChargeAfterHit(campaign, turn, { attacker: { kind: "pet", sheetId: sheet.id, name: pet.name }, ownerId: sheet.id, pusherId: sheet.id, who: pet.name, enemyId: enemy.id, trait: run, bonusCall: "pet_attack attack" })
+    ? partyChargeAfterHit(campaign, turn, { attacker: { kind: "pet", sheetId: sheet.id, name: pet.name }, ownerId: sheet.id, pusherId: place, who: pet.name, enemyId: enemy.id, trait: run, bonusCall: "pet_attack attack" })
     : [];
   return {
     ok: true,
@@ -540,6 +548,7 @@ export function handlePetAttack(
     rolled: hitOutcome.total,
     vsAc,
     hit: true,
+    ...moved,
     ...(crit ? { crit: true } : {}),
     ...applied,
     ...(onHit.length ? { onHit } : {}),

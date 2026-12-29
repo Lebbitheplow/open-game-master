@@ -967,6 +967,9 @@ export const petSchema = z.object({
   // A familiar its owner dismissed into its pocket dimension (Find
   // Familiar): kept, out of reach, until called back (src/lib/dm/pet-pocket.ts).
   pocketed: z.boolean().optional(),
+  // It keeps a square of its own away from its owner (sent ahead, left on
+  // guard) instead of following at their heel (src/lib/dm/pet-walk.ts).
+  away: z.boolean().optional(),
 });
 export type SheetPet = z.infer<typeof petSchema>;
 

@@ -8,6 +8,7 @@ import fs from "node:fs";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { combatKit, TRAINED } from "./lib/enforce-combat.mjs";
+import { petRef } from "../src/lib/battlemap/pet-ref.ts";
 import { readPage, rowOfBlock } from "./lib/srd-bestiary.mjs";
 
 const { test, finish } = suite("test-audit1115-monsters");
@@ -768,7 +769,8 @@ await test("E15 a creature with Magic Weapons strikes a dominated walker's resis
   assert.equal(kit.enemy(walker.id).currentHp, 34, "magical: the resistance does not halve it");
 });
 
-// Kara's pet walks with her (pet-place.ts: a pet has no token of its own).
+// Kara's pet walks after her from a square of its own (pet-walk.ts), here the
+// one beside her that the goblin reaches.
 const GREY = { name: "Grey", kind: "beast_companion", form: "wolf", hp: 11, maxHp: 11, ac: 13, speed: 40, attacks: [], notes: "" };
 const HOOT = { name: "Hoot", kind: "familiar", form: "owl", hp: 1, maxHp: 1, ac: 11, speed: 5, fly: 60, attacks: [], notes: "Fly 60 ft.; darkvision 120 ft.; Flyby, Keen Hearing and Sight." };
 
@@ -780,6 +782,7 @@ async function petWalk(pet) {
   kit.place(kara.id, 5, 5);
   kit.place(bram.id, 15, 15);
   kit.place(goblin.id, 6, 5);
+  kit.place(petRef(kara.id, pet.name), 5, 6);
   kit.giveTurn(kara.id);
   const disengage = await world.invoke("take_action", { characterId: kara.id, action: "disengage" });
   assert.equal(disengage.ok, true, disengage.error);
@@ -872,19 +875,20 @@ await test("E18 a druid in an owl's form flying out of a goblin's reach keeps th
 });
 
 // E19: the party's own Pounce, Charge and Trampling Charge. A goblin 25 feet
-// east of Kara, on her own turn.
+// east of Kara, on her own turn; 30 for a Large runner, whose own space takes
+// up the square before it (board-reach.ts).
 const { findBeastForm, wildShapeRecord } = await import("../src/lib/srd/beast-forms.ts");
 const { findSummonForm } = await import("../src/lib/srd/summon-forms.ts");
 const { summonRecord } = await import("../src/lib/dm/summon-rules.ts");
 const { spawnSummons } = await import("../src/lib/dm/summon-store.ts");
 
-async function goblinAhead() {
+async function goblinAhead(x = 10) {
   await kit.endFight();
   await kit.fight(1, { heroFaces: { [kara.id]: 19, [bram.id]: 18 } });
   const [goblin] = world.enemies();
   kit.place(kara.id, 5, 5);
   kit.place(bram.id, 15, 15);
-  kit.place(goblin.id, 10, 5);
+  kit.place(goblin.id, x, 5);
   return goblin;
 }
 
@@ -899,7 +903,7 @@ function summoned(name, spell) {
 }
 
 await test("E19 Kara in a tiger's form who runs 20 feet at a goblin and claws it knocks it prone on a failed DC 13 STR save, then bites as the bonus action, once", async () => {
-  const goblin = await goblinAhead();
+  const goblin = await goblinAhead(11);
   world.patch(kara.id, { wildShape: wildShapeRecord(findBeastForm("Tiger"), { kind: "wildshape", abilities: { str: 17, dex: 15, con: 14 } }) });
   kit.giveTurn(kara.id);
   await walkTo(world.owner, 9, 5);
@@ -930,7 +934,7 @@ await test("E19 Kara in a tiger's form who runs 20 feet at a goblin and claws it
 });
 
 await test("E19 the tiger standing beside the goblin knocks nobody down; with no board, the run is the call's word", async () => {
-  const goblin = await goblinAhead();
+  const goblin = await goblinAhead(11);
   world.patch(kara.id, { wildShape: wildShapeRecord(findBeastForm("Tiger"), { kind: "wildshape", abilities: { str: 17, dex: 15, con: 14 } }) });
   kit.place(kara.id, 9, 5);
   kit.giveTurn(kara.id);
@@ -952,7 +956,7 @@ await test("E19 the tiger standing beside the goblin knocks nobody down; with no
 });
 
 await test("E19 an elk Conjure Animals called charges 20 feet and rams for its extra 2d6, the goblin knocked prone on a failed DC 13 STR save", async () => {
-  const goblin = await goblinAhead();
+  const goblin = await goblinAhead(11);
   const elk = summoned("Elk", "Conjure Animals");
   const ran = await world.invoke("move_token", { token: elk.id, x: 9, y: 6 });
   assert.equal(ran.ok, true, ran.error);
@@ -966,7 +970,7 @@ await test("E19 an elk Conjure Animals called charges 20 feet and rams for its e
 });
 
 await test("E19 a Find Steed warhorse's Trampling Charge knocks the goblin prone, and its second hooves attack is the bonus action", async () => {
-  const goblin = await goblinAhead();
+  const goblin = await goblinAhead(11);
   const horse = summoned("Warhorse", "Find Steed");
   await world.invoke("move_token", { token: horse.id, x: 9, y: 6 });
   // Hooves 2d6 + 4 at 3 and 3; the DC 14 STR save comes up 1.

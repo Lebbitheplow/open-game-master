@@ -137,8 +137,10 @@ export async function dispatchAdjudication(
   // A romance rung the call moves, up or down, is told to the table here,
   // at the one door the AI's turn and a person's console share (issue 640).
   const result = await watchRungs(context.campaign, name, () => dispatchCall(name, sentArguments, ready));
-  settleBoard(context.campaign.id);
-  return landed.length ? { ...result, answersLanded: landed } : result;
+  // Their owners' creatures come along (pet-walk.ts), and what that drew is
+  // told with the call that drew it.
+  const { notes } = settleBoard(context.campaign.id);
+  return landed.length || notes.length ? { ...result, ...(landed.length ? { answersLanded: landed } : {}), ...(notes.length ? { petsOnTheWay: notes } : {}) } : result;
 }
 
 async function dispatchCall(

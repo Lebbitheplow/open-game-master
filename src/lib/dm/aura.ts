@@ -136,11 +136,10 @@ export function allySaveAura(
   return { bonus: extra, note: best.note };
 }
 
-// Aura of Protection over a creature that shares this character's square:
-// their mount (mount-area.ts) or their pet, which stands with them (ruling
-// D2, pet-place.ts). "You or a friendly creature within 10 feet of you"
-// (SRD 5.1): the character's own aura while they are a conscious paladin, or
-// the best of another's that reaches their square, never the sum.
+// Aura of Protection over the mount in this character's square
+// (mount-area.ts). "You or a friendly creature within 10 feet of you" (SRD
+// 5.1): the character's own aura while they are a conscious paladin, or the
+// best of another's that reaches their square, never the sum.
 export function saveAuraBeside(campaignId: string, holder: CharacterSheet): AuraSaveBonus | null {
   const own = auraGranted(holder) ? defenseRiders({ class: holder.class, level: holder.level, features: holder.features }, computeSheetDerived(holder).abilityMods).saveBonus : 0;
   const other = allySaveAura(campaignId, holder);
@@ -151,15 +150,10 @@ export function saveAuraBeside(campaignId: string, holder: CharacterSheet): Aura
   return { bonus, note: other ? other.note : `${holder.name}'s aura: +${own} on saving throws` };
 }
 
-// The condition a paladin's aura keeps off a creature in this character's
-// square (their pet, ruling D2): the character's own Aura of Courage or
-// Devotion while they are a conscious paladin, or another's that reaches the
-// square. Null when none does.
-export function conditionAuraBeside(campaignId: string, holder: CharacterSheet, condition: string): string | null {
-  const wanted = condition.trim().toLowerCase();
-  const own = auraGranted(holder) ? auraConditionImmunities(holder).find((entry) => entry.condition === wanted) : undefined;
-  return own ? `${holder.name}'s ${own.because}` : allyConditionAura(campaignId, holder, wanted);
-}
+// The same over a pet, measured to its own square (pet-place.ts): its owner
+// is one of the paladins who may cover it. Aura of Courage's and of
+// Devotion's cover of a pet is allyConditionAura with the same ref.
+export const petSaveAura = (campaignId: string, petRefId: string): AuraSaveBonus | null => bestSaveAura(campaignId, { id: petRefId });
 
 // The conditions an ally's aura keeps off this character right now (Aura of
 // Courage: frightened; Aura of Devotion: charmed), with whose aura it is.

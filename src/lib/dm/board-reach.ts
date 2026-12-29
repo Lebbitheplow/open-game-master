@@ -3,11 +3,13 @@
 // feet of it, not 10 feet from its top-left anchor. An enemy's size is read
 // from its stat block; a character on a mount fills the mount's space
 // (issue 1055), one in another form the form's, and a summoned creature its
-// own; anyone else on foot and an NPC take one square, as the movement
+// own, as does a pet on its owner's sheet; anyone else on foot and an NPC take one square, as the movement
 // occupancy already has it (src/lib/battlemap/view.ts footprintLookup). The geometry itself is pure and lives in
 // src/lib/battlemap/footprint.ts. Must not import encounter-tools, map-tools
 // or attack-spatial: they call in here.
 
+import { isPetToken } from "@/lib/battlemap/pet-ref";
+import { petFootprint } from "@/lib/dm/pet-on-board";
 import { getEnemy } from "@/lib/db/encounters";
 import { getMounts } from "@/lib/db/mounts";
 import { getSheetById } from "@/lib/db/sheets";
@@ -55,6 +57,9 @@ export function characterFootprint(sheetId: string): Footprint {
 export function tokenFootprint(token: Pick<BattleToken, "kind" | "refId">): Footprint {
   if (token.kind === "pc") {
     return characterFootprint(token.refId);
+  }
+  if (isPetToken(token)) {
+    return petFootprint(token.refId);
   }
   return token.kind === "enemy" ? enemyFootprint(getEnemy(token.refId)) : 1;
 }

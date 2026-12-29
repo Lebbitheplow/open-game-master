@@ -39,6 +39,8 @@ import { breakConcentration, clearSpellConditionsByName } from "@/lib/dm/concent
 import { laySpellConditionsOnEnemy } from "@/lib/dm/spell-effects";
 import { sourceDamage } from "@/lib/dm/roll-card";
 import { fallSource } from "@/lib/roll-sources";
+import { isPetToken } from "@/lib/battlemap/pet-ref";
+import { petOfRef } from "@/lib/dm/pet-on-board";
 import { layPetCondition } from "@/lib/dm/pet-condition-lay";
 import { rollPetSave } from "@/lib/dm/pet-save-roll";
 
@@ -60,7 +62,7 @@ const prone = (conditions: string[]) => conditions.some((entry) => entry.toLower
 function groundedIn(map: BattleMap, cells: number[]): BattleToken[] {
   const inside = new Set(cells);
   return listStandings(map.id).filter(
-    (token) => (token.kind === "pc" || token.kind === "enemy") && token.movement !== "fly" && inside.has(tileIndex(map.width, token.x, token.y)),
+    (token) => (token.kind === "pc" || token.kind === "enemy" || isPetToken(token)) && token.movement !== "fly" && inside.has(tileIndex(map.width, token.x, token.y)),
   );
 }
 
@@ -97,6 +99,17 @@ export function quakeShake(campaign: Campaign, map: BattleMap, zone: SpellZone, 
         }
         continue;
       }
+      // A pet on the shaking ground: its own DEX save or prone.
+      const own = petOfRef(token.refId);
+      if (own) {
+        if (own.pet.hp > 0 && !prone(own.pet.conditions ?? [])) {
+          const save = rollPetSave(campaign, turn, own.owner, own.pet, { ability: "dex", dc, magical: true, said: saveSaid("vs", zone.spell) });
+          if (!save.success && !("error" in layPetCondition(campaign, own.owner, own.pet, { condition: "prone", magical: true }))) {
+            lines.push(`${own.pet.name} is knocked prone by ${zone.spell}.`);
+          }
+        }
+        continue;
+      }
       const sheet = getSheetById(token.refId);
       if (!sheet || sheet.deathSaves?.dead) {
         continue;
@@ -108,18 +121,6 @@ export function quakeShake(campaign: Campaign, map: BattleMap, zone: SpellZone, 
           if (!("error" in laid)) {
             lines.push(`${sheet.name} is knocked prone by ${zone.spell}.`);
           }
-        }
-      }
-      // The pets in their square are on the same ground (ruling D2), unless
-      // they fly: each its own DEX save or prone (pet-condition-lay.ts).
-      for (const pet of getSheetById(sheet.id)?.pets ?? []) {
-        if (pet.hp <= 0 || pet.pocketed || pet.fly || prone(pet.conditions ?? [])) {
-          continue;
-        }
-        const owner = getSheetById(sheet.id) ?? sheet;
-        const save = rollPetSave(campaign, turn, owner, pet, { ability: "dex", dc, magical: true, said: saveSaid("vs", zone.spell) });
-        if (!save.success && !("error" in layPetCondition(campaign, owner, pet, { condition: "prone", magical: true }))) {
-          lines.push(`${pet.name} is knocked prone by ${zone.spell}.`);
         }
       }
       const standing = getSheetById(sheet.id);

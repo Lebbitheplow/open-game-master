@@ -4,8 +4,8 @@
 // caught a familiar or a companion was apply_damage with petName and a
 // number the GM chose.
 //
-//   areaOnPets: an area that catches a character catches their pets, which
-//     stand with them (ruling D2, pet-place.ts): aoe_damage, for a player's
+//   areaOnPets: an area that holds a pet's square, or its owner with the pet
+//     at their heel (aoe-damage.ts says which): aoe_damage, for a player's
 //     area spell, a monster's breath or area, a trap or a falling ceiling
 //     (src/lib/dm/aoe-characters.ts).
 //   castAtPet: a save forced on the pet alone, by an enemy's spell or
@@ -13,12 +13,12 @@
 //     (src/lib/dm/cast-at-player.ts).
 //
 // The save is the pet's own (pet-save-roll.ts): its block's bonus, its
-// state, Magic Resistance, and a paladin's Aura of Protection over its
-// owner's square. What it leaves lands through apply_damage's own pet path
+// state, Magic Resistance, and a paladin's Aura of Protection over it. What it leaves lands through apply_damage's own pet path
 // (pet-tools.ts hurtPet): resistances, immunities, a familiar's vanishing. A
 // failed save's condition is laid on the pet as on a character
 // (pet-condition-lay.ts) and ends on the pet's clock (pet-conditions.ts).
 
+import { petPlaceOf } from "@/lib/dm/pet-place";
 import { shrinkPetMaximum, speakDeathAtPet, unmovedByWord, wordOfDeath } from "@/lib/dm/creature-word";
 import { withstoodMark, withstoodProblem } from "@/lib/dm/spell-withstood";
 import { actionUsed, effectUsed, foeTarget, keptTarget, namedUsed, saveSaid, type SaveSaid } from "@/lib/roll-parts";
@@ -74,14 +74,14 @@ export type AreaLays = {
 
 const laysAny = (lays: AreaLays | undefined) => Boolean(lays?.spell?.conditions.length || lays?.use?.condition || lays?.use?.failBy || lays?.named);
 
-// An area that caught this character caught their pets beside them (ruling
-// D2): each makes the area's save, takes what it leaves and, on a failure,
-// what it lays. Null when the owner has no pet standing or the area neither
-// hurts nor lays anything.
+// This character's pets that an area `caught`: each makes the area's save,
+// takes what it leaves and, on a failure, what it lays. Null when it holds
+// none of them, or neither hurts nor lays anything.
 export function areaOnPets(input: {
   campaign: Campaign;
   turn: DmTurn;
   owner: CharacterSheet;
+  caught: (pet: SheetPet) => boolean;
   ability: SaveAbility;
   dc: number;
   halfOnSave: boolean;
@@ -101,7 +101,7 @@ export function areaOnPets(input: {
   }
   const owner = getSheetById(input.owner.id) ?? input.owner;
   // A familiar in its pocket dimension is not in the area (pet-pocket.ts).
-  const standing = owner.pets.filter((pet) => pet.hp > 0 && !pet.pocketed);
+  const standing = owner.pets.filter((pet) => pet.hp > 0 && !pet.pocketed && input.caught(pet));
   if (!standing.length) {
     return null;
   }
@@ -194,9 +194,9 @@ export function castAtPet(campaign: Campaign, turn: DmTurn, args: CastAtPetArgs,
     if (withstood) {
       return withstood;
     }
-    // A Globe of Invulnerability or an Antimagic Field around the owner's
-    // square holds the pet beside them too (zone-rules.ts).
-    ward = spellWardOn({ encounterId: prepared.enemy.encounterId, casterId: prepared.enemy.id, targetId: owner.id, targetName: pet.name, facts: args.spell ? spellFactsFor(args.spell, authors) : null });
+    // A Globe of Invulnerability or an Antimagic Field around the pet's
+    // square (zone-rules.ts).
+    ward = spellWardOn({ encounterId: prepared.enemy.encounterId, casterId: prepared.enemy.id, targetId: petPlaceOf(owner, pet), targetName: pet.name, facts: args.spell ? spellFactsFor(args.spell, authors) : null });
     use = prepared;
   }
   // Hideous Laughter at a wolf or an owl (Intelligence 4 or less): cast, spent, no effect.

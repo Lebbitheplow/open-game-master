@@ -34,7 +34,7 @@ export function fortitudeAnswers(blow: { types: string; crit?: boolean }): boole
 
 // The damage that stops a Regeneration (a troll's acid or fire), kept until
 // the start of its own turn as on a foe. Returns the sheet as it stands.
-export function stopPartyRegeneration(campaign: Campaign, sheet: CharacterSheet, dealt: number, types: string): CharacterSheet {
+export function stopPartyRegeneration(sheet: CharacterSheet, dealt: number, types: string): CharacterSheet {
   const stoppers = dealt > 0 ? (partyRegeneration(sheet)?.stoppedBy ?? []) : [];
   if (!stoppers.some((type) => types.toLowerCase().includes(type)) || sheet.conditions.includes(REGENERATION_STOPPED)) {
     return sheet;

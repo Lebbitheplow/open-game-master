@@ -34,7 +34,7 @@ import { textKey } from "@/lib/language/text-logic";
 import type { ToolResult } from "@/lib/dm/tool-errors";
 
 // The pet's bonus on the check, and where it was read from.
-function petCheckMod(campaign: Campaign, owner: CharacterSheet, pet: CharacterSheet["pets"][number], skill: string | null, ability: SaveAbility): { mod: number; from: string } {
+export function petCheckMod(campaign: Campaign, owner: CharacterSheet, pet: CharacterSheet["pets"][number], skill: string | null, ability: SaveAbility): { mod: number; from: string } {
   if (pet.kind === "drake") {
     return { mod: drakeCheckMod(ability), from: "its drake block" };
   }
