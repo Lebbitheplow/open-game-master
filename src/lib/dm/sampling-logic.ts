@@ -208,6 +208,8 @@ const DROPPABLE_PARAMS = new Set([
   "reasoning_budget_tokens",
   "reasoning_budget_message",
   "stream_options",
+  // Asked of a llama-server alone (model-client.ts onPromptKept).
+  "return_progress",
   // Sent as "none" on the GPT-6 models whose tools need it; a model the
   // table is wrong about names it in its 400 and loses it here.
   "reasoning_effort",

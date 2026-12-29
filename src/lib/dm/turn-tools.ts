@@ -209,7 +209,12 @@ function turnToolDefinitions(
     // library and pictures all on, they left a 48K window 1,223 tokens above
     // the trimmed profile's floor, under the 1,500 scripts/test-prompt-
     // window.mjs keeps for the next rules fix (gap sweep 2026-11-09).
-    ...(campaign.storyArc && !(leanTools && inEncounter) ? [completeBeatTool] : []),
+    // A table still in its lobby has no arc yet, and has one by its first
+    // turn (arc.ts generateStoryArc): the list is read ahead while the heroes
+    // are chosen (turn-warmup.ts), and without this tool in it the opening
+    // turn read all 61,000 tokens again, two minutes of the five before the
+    // first scene (2026-12-28).
+    ...((campaign.storyArc || campaign.status === "lobby") && !(leanTools && inEncounter) ? [completeBeatTool] : []),
     ...checkTools,
     ...hazardTools,
     // The map itself changing, while one is up (shift-ground.ts). The trimmed

@@ -61,7 +61,9 @@ import { compactTurnTools, dmTurnTools, dmTurnToolTokens, dmTurnTuning, measureT
 import { returnStaleCards } from "@/lib/dm/turn-cards";
 import { loadContext, type TurnContext } from "@/lib/dm/turn-context";
 import { noteTurnOpens, rememberTurnPrompt } from "@/lib/dm/turn-ahead";
-import { turnPromptState } from "@/lib/dm/turn-state";
+import { stateToKeep, turnPromptState, type TurnSaid } from "@/lib/dm/turn-state";
+import { keepState } from "@/lib/dm/kept-state";
+import { CHANGES_IN_TURN_TOKENS } from "@/lib/dm/kept-state-logic";
 import { askNarratorSlots, narratorKeepsTableSlot } from "@/lib/dm/turn-warmup";
 
 // What a turn started over by Retry carries from the prompt it replaces
@@ -301,8 +303,9 @@ export async function openTurn(
   }
   // The state as the table stands (src/lib/dm/turn-state.ts), with what only
   // this turn has.
-  const promptState: DmGameState = turnPromptState(campaign, history, context, {
+  const said: TurnSaid = {
     oocOnly,
+    changesTokens: CHANGES_IN_TURN_TOKENS,
     toolTokens,
     retrieval,
     standingRetrieval,
@@ -328,12 +331,17 @@ export async function openTurn(
       content: whisper.content,
     })),
     leavingNotes,
-  });
+  };
+  const promptState: DmGameState = turnPromptState(campaign, history, context, said);
   // The GM reads its own passages as it told them, the words of a line in
   // another language among them.
   const conversation = buildDmMessages(promptState, toldMessages(history));
   // Whether it opens on what was sent ahead of it (src/lib/dm/turn-ahead.ts).
   noteTurnOpens(campaignId, conversation);
+  // An answer out of character leaves the state the turns stand on alone.
+  if (!oocOnly) {
+    keepState(campaignId, stateToKeep(campaign, history, context, said, promptState));
+  }
   if (oocOnly) {
     await answerOutOfCharacter(
       campaign,

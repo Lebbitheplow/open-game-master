@@ -170,7 +170,11 @@ export async function settleQueue(campaignId, ms = 30_000) {
 // the chat requests, in model.slotLog. model.slots says what the test wants
 // of it next: restart() empties the slots as a restarted server's are,
 // loseFiles() forgets the files, restoreAfter(ms) keeps a restore waiting on
-// its slot, and cached is what each reply reports reused. With noSlotSave it
+// its slot, and cached is what each reply reports reused. With progress set to
+// a function, a request that asks for it (return_progress) is told first how
+// much was kept, what the function answers; with nothing kept its reply takes
+// 20 seconds, as a long read would, and model.slots.stopped counts the ones
+// hung up on meanwhile. With noSlotSave it
 // was started without --slot-save-path: it has the slots and not the actions.
 //
 // fakeModel({ counts: { share: 0.7 } }) is a llama-server that renders a
@@ -195,7 +199,7 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
   const counted = [];
   let script = [];
   const slotLog = [];
-  const slotState = { files: new Set(), restarted: false, cached: 20_000 };
+  const slotState = { files: new Set(), restarted: false, cached: 20_000, progress: null, stopped: 0 };
   let served = 0;
   const requests = [];
   let readerScript = [];
@@ -232,7 +236,9 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
       entry.held.then(() => sse(res, { ...entry, held: null }));
       return;
     }
-    res.writeHead(200, { "Content-Type": "text/event-stream" });
+    if (!res.headersSent) {
+      res.writeHead(200, { "Content-Type": "text/event-stream" });
+    }
     const deltas = [];
     if (entry.thinking) {
       deltas.push({ reasoning_content: entry.thinking });
@@ -573,6 +579,19 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
         return;
       }
       if (body.stream) {
+        const kept = body.return_progress && slotState.progress ? slotState.progress(body) : null;
+        if (kept !== null) {
+          res.writeHead(200, { "Content-Type": "text/event-stream" });
+          res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: { role: "assistant", content: null }, finish_reason: null }], prompt_progress: { total: 30_000, cache: kept, processed: kept, time_ms: 0 } })}\n\n`);
+          const reading = setTimeout(() => sse(res, entry), kept < 1_000 ? 20_000 : 0);
+          res.on("close", () => {
+            if (!res.writableEnded) {
+              clearTimeout(reading);
+              slotState.stopped += 1;
+            }
+          });
+          return;
+        }
         sse(res, entry);
         return;
       }
@@ -692,6 +711,12 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
       files: () => [...slotState.files],
       set cached(tokens) {
         slotState.cached = tokens;
+      },
+      set progress(answer) {
+        slotState.progress = answer;
+      },
+      get stopped() {
+        return slotState.stopped;
       },
       // The prompt's size as the server reports it. A table's estimate is
       // scaled to this figure (src/lib/dm/token-calibration.ts), so a test of

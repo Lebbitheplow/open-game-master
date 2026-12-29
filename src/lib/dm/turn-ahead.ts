@@ -31,8 +31,10 @@
 //
 // This module only keeps the notes; it imports nothing of the turn. A note
 // holds no word of a prompt, only a digest of each message: the state it
-// would otherwise keep is the GM's alone and would outlive its table.
+// would otherwise keep is the GM's alone. (The words the next prompts stand on
+// are kept-state.ts's, and are forgotten with these.)
 import { createHash } from "node:crypto";
+import { forgetKeptState } from "@/lib/dm/kept-state";
 import { THIS_FIGHT_HEADING } from "@/lib/prompt-boundary";
 import { serverEnv } from "@/lib/server-env";
 
@@ -47,7 +49,6 @@ declare global {
   var __odmTurnsRead: Map<string, string> | undefined;
   var __odmStoriesSaved: Map<string, AheadNote> | undefined;
   var __odmSlotsAhead: Map<string, AheadNote> | undefined;
-  var __odmLastAhead: Map<string, AheadNote> | undefined;
 }
 
 // Whether each table's last turn was built in a way that can be sent ahead.
@@ -85,13 +86,6 @@ export function storiesSaved() {
 // it: a read-ahead that goes on from that needs nothing put back.
 export function slotsAhead() {
   return (globalThis.__odmSlotsAhead ??= new Map<string, AheadNote>());
-}
-
-// And what each table was last sent ahead and read, kept across its turns:
-// a read-ahead that goes on from it found the state standing as it stood a
-// turn ago, which is when the story's snapshot is worth writing.
-export function lastAhead() {
-  return (globalThis.__odmLastAhead ??= new Map<string, AheadNote>());
 }
 
 const textOf = (message: Said | undefined) => (typeof message?.content === "string" ? message.content : "");
@@ -156,9 +150,10 @@ export function turnParted(campaignId: string): boolean {
 // A table that ended, was deleted or went back to its lobby: nothing of its
 // turns is kept, and nothing is read ahead for it until a turn has run again.
 export function forgetTurnsAhead(campaignId: string): void {
-  for (const store of [aheadable(), sentAhead(), parted(), readAheadMarks(), storiesSaved(), slotsAhead(), lastAhead()]) {
+  for (const store of [aheadable(), sentAhead(), parted(), readAheadMarks(), storiesSaved(), slotsAhead()]) {
     store.delete(campaignId);
   }
+  forgetKeptState(campaignId);
 }
 
 // The fight's rules a prefix carries after the rules, if any.
