@@ -152,6 +152,7 @@ import { openEffect } from "@/lib/dm/last-hit";
 import { harmSource, UNNAMED_HARM } from "@/lib/roll-sources";
 import { easeTrack, tracksPlayed } from "@/lib/dm/level-up-tracks";
 import { namedTrack } from "@/lib/srd/level-up-logic";
+import { earnsExperience } from "@/lib/dm/story-xp-logic";
 
 
 // DM stat authority: the model changes sheets ONLY through these tools.
@@ -643,6 +644,15 @@ export function audit(
   publishPersisted(campaign.id, "sheet_audit", { entry, characterName: sheet.name });
 }
 
+// An award sent to steeds and summoned creatures alone (earnsExperience).
+function noShareFor(creatures: readonly CharacterSheet[]): ToolError {
+  const makers = [...new Set(creatures.map((creature) => creature.summon?.casterName).filter(Boolean))];
+  return {
+    error: `${creatures.map((creature) => creature.name).join(", ")}: a creature a spell or a feature made takes no experience and no share. Award it to the heroes${makers.length ? ` (${makers.join(", ")} brought ${creatures.length === 1 ? "it" : "them"})` : ""}, or narrate on. Nothing changed.`,
+    refused: "rules",
+  };
+}
+
 function publishSheet(campaign: Campaign, sheetId: string) {
   const updated = patchSheet(sheetId, {});
   if (updated) {
@@ -827,12 +837,19 @@ function dmMutation(
   // the level-up hooks and the character events are the same ones a run of
   // separate calls would have written.
   if (toolName === "party_award") {
-    const targets = (args.characterIds ?? [])
+    const listed = (args.characterIds ?? [])
       .map(resolve)
       .filter((entry): entry is CharacterSheet => entry !== null);
-    if (!targets.length) {
+    if (!listed.length) {
       return { result: { error: "No valid characterIds from GAME STATE.", retry: true } };
     }
+    // A steed or a summoned creature takes no share of the experience, nor of
+    // the coin, so the party's is divided among the party.
+    const targets = listed.filter(earnsExperience);
+    if (!targets.length) {
+      return { result: noShareFor(listed) };
+    }
+    const noShare = listed.filter((entry) => !earnsExperience(entry)).map((entry) => entry.name);
     // Every part is judged before any part is handed out, so a refused
     // purse does not leave the experience behind it awarded.
     const bounds =
@@ -930,7 +947,7 @@ function dmMutation(
     }
     // An award whose experience the chapter had no room for says so beside
     // the spoils it did hand out.
-    return { result: { ok: true, awarded: awarded.join("; "), ...(refused.length ? { refused } : {}), ...(args.sized && !(xp > 0) ? { note: args.sized } : {}), ...experience } };
+    return { result: { ok: true, awarded: awarded.join("; "), ...(refused.length ? { refused } : {}), ...(args.sized && !(xp > 0) ? { note: args.sized } : {}), ...(noShare.length ? { noShare } : {}), ...experience } };
   }
 
   if (toolName === "award_xp") {
@@ -957,8 +974,13 @@ function dmMutation(
       return { result: { error: "No valid characterIds from GAME STATE.", retry: true } };
     }
     // The dead take no part in the game, its experience included.
-    const targets = named.filter((sheet) => !sheet.deathSaves?.dead);
-    const dead = named.filter((sheet) => sheet.deathSaves?.dead).map((sheet) => sheet.name);
+    const heroes = named.filter(earnsExperience);
+    if (!heroes.length) {
+      return { result: noShareFor(named) };
+    }
+    const noShare = named.filter((sheet) => !earnsExperience(sheet)).map((sheet) => sheet.name);
+    const targets = heroes.filter((sheet) => !sheet.deathSaves?.dead);
+    const dead = heroes.filter((sheet) => sheet.deathSaves?.dead).map((sheet) => sheet.name);
     if (!targets.length) {
       return {
         result: {
@@ -1013,6 +1035,7 @@ function dmMutation(
         ...(args.sized ? { note: args.sized } : {}),
         to: targets.map((sheet) => sheet.name),
         ...(dead.length ? { skippedDead: dead } : {}),
+        ...(noShare.length ? { noShare } : {}),
         ...(levelUps.length ? { levelUpAvailable: levelUps } : {}),
         ...(companionLevelUps.length ? { companionLevelUps } : {}),
       },

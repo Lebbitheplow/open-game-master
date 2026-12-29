@@ -33,6 +33,7 @@ import { listSheets } from "@/lib/db/sheets";
 import { milestoneXp } from "@/lib/srd/encounter-math";
 import { XP_THRESHOLDS } from "@/lib/srd";
 import { applyDmMutation } from "@/lib/dm/mutations";
+import { earnsExperience } from "@/lib/dm/story-xp-logic";
 
 // Chapter-close milestone XP: each surviving character gains a slice of the
 // XP gap toward their next level.
@@ -41,7 +42,7 @@ function awardChapterMilestoneXp(campaignId: string, chapterIndex: number) {
   if (!campaign) {
     return;
   }
-  const sheets = listSheets(campaignId).filter((sheet) => !sheet.deathSaves?.dead);
+  const sheets = listSheets(campaignId).filter((sheet) => earnsExperience(sheet) && !sheet.deathSaves?.dead);
   if (!sheets.length) {
     return;
   }
