@@ -217,6 +217,7 @@ import { COMPANION_TOOL_NAMES } from "@/lib/dm/companion-tools";
 import { getActiveEncounter, listEnemies } from "@/lib/db/encounters";
 import { turnAllSpent } from "@/lib/dm/turn-spent";
 import { answerLandedCards } from "@/lib/dm/turn-roll-answers";
+import { mendReply } from "@/lib/dm/known-ids";
 import { answerModelCall, CARDS_OUT, forgetRefusals, PARKED, resolveModelCall, WATCH_HELD } from "@/lib/dm/turn-resolve";
 import { argsObject, calledToolNames, companionQuestionTurn, ENCOUNTER_NAMES, linesOf, loadContext, MUTATION_NAMES, playerLinesSinceDm, proseOnlyTools, recentGmNarrations, recentRollsShown, rememberToolsSent, turnCalls, type TurnContext, turnLines, turnRolls } from "@/lib/dm/turn-context";
 import { bindTurn, type CarriedTurn, haltOpeningTurn, type OpeningTurn, openTurn } from "@/lib/dm/turn-open";
@@ -1428,6 +1429,8 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // So does a reply that is only the card line the model read under the
     // player's words, or another line of the server's, copied back (issue
     // 900): asked again, it narrates.
+    // An id copied a letter off is put right before anything reads the calls.
+    mendReply(campaignId, message, sheets);
     const replyText = extractReplyText(message?.content);
     const onlyStrayJson = (text: string) => {
       const xml = salvageXmlToolCalls(text);
@@ -1980,7 +1983,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // The newest question wins, in a reply and in a turn: a second one was
     // answered "Floor updated" and changed nothing.
     if (inputCalls.length && !fightOwnsFloor(campaignId)) {
-      const named = inputCalls.map((inputCall) => parseSpotlightSheets(inputCall.rawArguments, sheets, sheetsById)).findLast((entry) => entry !== null);
+      const named = inputCalls.map((inputCall) => parseSpotlightSheets(inputCall.rawArguments, sheets, sheetsById)).findLast((entry) => entry?.sheets.length);
       if (named) {
         const floor = spotlightOn(named.sheets, named.prompt, campaign.gameSettings.multiCharacter === "all_active");
         const before: Floor = asked?.before ?? getFloor(campaignId);
@@ -2006,7 +2009,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       }
       switch (toolCall.name) {
         case "request_player_input":
-          return playerInputResult(spotlightSet, inFight, narrateNow);
+          return playerInputResult(spotlightSet, inFight, narrateNow, parseSpotlightSheets(inputCalls.find((call) => call === toolCall)?.rawArguments ?? "", sheets, sheetsById));
         case "generate_image":
           return { ok: true, note: "The picture is queued with this turn." };
         case "move_party":

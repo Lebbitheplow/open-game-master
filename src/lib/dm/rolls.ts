@@ -1,3 +1,4 @@
+import { idMeant } from "@/lib/dm/id-copy-logic";
 import type { LentRoll } from "@/lib/srd/genre-a-lent";
 import { GLIB_NOTE, glibFloor } from "@/lib/srd/glib-tongue";
 import { juryRigged } from "@/lib/dm/genre-cc-a-fixer";
@@ -1104,7 +1105,8 @@ export function customRollIsCheck(args: Pick<RollArgs, "kind" | "expression" | "
 }
 
 // Finds the sheet a model-supplied character reference points at: exact id
-// first, then case-insensitive name (models often send names).
+// first, then case-insensitive name (models often send names), then an id
+// copied wrong that can be only one of theirs (id-copy-logic.ts).
 export function resolveSheetRef(
   requested: string | undefined,
   sheets: CharacterSheet[],
@@ -1117,6 +1119,7 @@ export function resolveSheetRef(
   return (
     sheetsById.get(trimmed) ??
     sheets.find((entry) => textKey(entry.name) === textKey(trimmed)) ??
+    sheetsById.get(idMeant(trimmed, sheets.map((entry) => entry.id)) ?? "") ??
     null
   );
 }

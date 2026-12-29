@@ -76,7 +76,7 @@ import { partyNpcRows, settleFoeNpcs, settlePartyNpcs } from "@/lib/dm/party-npc
 import { shiftEnemyPhase } from "@/lib/dm/enemy-phase";
 import { hostilesNotIn, outsiderRefusal, takenOutLine } from "@/lib/dm/cast-foes";
 import { neverFoughtLine, partyPrevailed } from "@/lib/dm/cast-foes-logic";
-import { idWithBlockDropped } from "@/lib/dm/id-copy-logic";
+import { idMeant } from "@/lib/dm/id-copy-logic";
 import { moraleAfterBlow } from "@/lib/dm/morale";
 import { endOrders } from "@/lib/dm/undead-command";
 
@@ -107,8 +107,8 @@ export function resolveEnemyRef(encounterId: string, ref: string): EncounterEnem
   if (named) {
     return named;
   }
-  const copied = enemies.filter((enemy) => idWithBlockDropped(trimmed, enemy.id));
-  return copied.length === 1 ? copied[0] : null;
+  const meant = idMeant(trimmed, enemies.map((enemy) => enemy.id));
+  return enemies.find((enemy) => enemy.id === meant) ?? null;
 }
 
 

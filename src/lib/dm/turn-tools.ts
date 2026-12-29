@@ -34,6 +34,7 @@ import { listQuests } from "@/lib/db/quests";
 import type { ModelTuning } from "@/lib/dm/model-tuning-logic";
 import { oneCasting, PART_LISTS } from "@/lib/dm/action-parts-logic";
 import { doorArgs, type DoorField } from "@/lib/dm/arg-coerce";
+import { mendedArguments } from "@/lib/dm/known-ids";
 import { sideAllyInList } from "@/lib/dm/cast-buff-allies";
 import { namesEveryone } from "@/lib/dm/party-split-logic";
 import { listSheets } from "@/lib/db/sheets";
@@ -676,7 +677,7 @@ export function modelCallArguments(
   // (held-turn.ts ownTurnOf).
   const fight = getActiveEncounter(campaign.id);
   const actor = fight ? sheets.find((sheet) => ownTurnOf(fight, sheet.id)) : undefined;
-  return doorArgs(rawArguments, {
+  return doorArgs(mendedArguments(campaign.id, rawArguments, sheets), {
     ...toolFields(campaign, name),
     sheets,
     alsoNames: (key, ref, args) => sideAllyInList(campaign.id, name, key, ref, args) || namesEveryone(name, key, ref),

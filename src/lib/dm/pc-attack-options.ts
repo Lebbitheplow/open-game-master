@@ -8,6 +8,7 @@
 import { FEAT_BONUS_ATTACK_RULES, featBonusAttack, featBonusAttackHint } from "@/lib/srd/feat-combat";
 import { GREAT_WEAPON_MASTER_READY } from "@/lib/srd/feat-combat";
 import { holdsFeat } from "@/lib/srd/feat-effects";
+import { z } from "zod";
 import type { Advantage } from "@/lib/dice";
 import type { TurnBudget } from "@/lib/dm/action-budget";
 import { wieldsOnlyMonkWeapons } from "@/lib/dm/mt-srd-monk";
@@ -332,6 +333,15 @@ export function claimHordeBreaker(budget: TurnBudget): TurnBudget {
 // (src/lib/dm/help-claim.ts).
 export const ADVANTAGE_SOURCES = ["condition", "cover", "light", "range", "help", "flanking", "feature", "spell", "inspiration", "other"] as const;
 export type AdvantageSource = (typeof ADVANTAGE_SOURCES)[number];
+
+// A call's `advantage`. A source written there ("other", beside the same word
+// in advantageSource) says neither for nor against, so nothing is claimed; it
+// cost the call its roll (arc run 2026-12-28, #76). The server reads what it
+// knows of the moment either way.
+export const ADVANTAGE_FIELD = z.preprocess(
+  (value) => ((ADVANTAGE_SOURCES as readonly unknown[]).includes(value) ? "none" : value),
+  z.enum(["none", "advantage", "disadvantage"]).optional(),
+);
 
 // What the server reads each source from, said back with a claim it sets
 // aside: on a check or save (request_roll) and on an attack. A full

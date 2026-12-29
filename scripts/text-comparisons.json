@@ -39,6 +39,7 @@
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
+    "lib/dm/enemy-attack.ts#str-eq": [["english-source", 1, "the English entry name Multiattack a model writes as the attack; a miss is refused with the attacks it has"]],
     "lib/dm/arc-story-logic.ts#str-eq": [["key",3,"the stored gender ids (Female, Male, Nonbinary: engine vocabulary), and fixed patterns over a name as written (its capitalised words, a number closing a foe's name)"]],
     "lib/dm/place-light.ts#str-eq": [["key",1,"a spell's SRD name keyed by textKey, place kinds and scene ids (engine vocabulary)"]],
     "lib/dm/scene-time-logic.ts#re-affix": [["key",1,"a clock time's own format in a tool argument (am, pm, noon, midnight) and the engine's tool names and skill ids"]],
@@ -305,7 +306,8 @@
     "app/campaigns/[campaignId]/GmTableBar.tsx#str-eq": [["key",1,"the timer kind this device stored for its last pick (engine vocabulary)"]],
     "app/campaigns/[campaignId]/TvInitiative.tsx#str-key": [["key",1,"health states as the engine names them (engine vocabulary)"]],
     "app/campaigns/[campaignId]/order-faces.ts#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
-    "lib/dm/id-copy-logic.ts#toLowerCase": [["key",2,"record ids (uuids) compared block by block, case aside"]],
+    "lib/dm/id-copy-logic.ts#[a-z]": [["key",4,"a record's id (a uuid) as it stands in a call's arguments, letters and digits in dash-separated blocks; taken for an id only when it is within three characters of one on record"]],
+    "lib/dm/id-copy-logic.ts#toLowerCase": [["key",4,"record ids (uuids) compared block by block or by edit distance, case aside"]],
     "lib/dm/opening-logic.ts#str-key": [["key",2,"the season and time-of-day tables the setup reply's fixed English choices are read from, keyed by those words: the reply's own vocabulary, never text a person writes"]],
     "lib/dm/opening-logic.ts#str-list": [["key",1,"the season and time-of-day words the setup pass is asked for as fixed English choices, with the near words a model writes for them (fall, noon, midnight): the reply's own vocabulary"]],
     "lib/dm/opening-logic.ts#toLowerCase": [["key",1,"the season and the time of day the setup pass is asked for as fixed English choices (\"autumn\", \"dusk\"), lowercased to read them: the reply's own vocabulary, never text a person writes"]],
@@ -2436,7 +2438,7 @@
     "lib/dm/refused-calls-logic.ts#str-list": [["key",2,"the argument keys a tool call names its actor under (characterId, casterId, healerId, enemyId) and the thing it is about (resource, feature, spell): the tools' own field names, the same at every table"]],
     "lib/dm/trade-value.ts#str-eq": [["key",1,"the content pack's item category field: a shield takes a shield's rarity for its bonus"]],
     "lib/dm/trap-escape.ts#toLowerCase": [["key",4,"condition labels (engine vocabulary)"]],
-    "lib/dm/pc-attack-riders.ts#str-list": [["english-extra",1,"the placeholder words a model fills an unused maneuver field with; a miss only refuses the swing to be sent again"],["english-extra", 6, "the English names of riders that have a field of their own or are the server's to apply, read in a tool argument the model filled; a miss leaves the refusal as it was"]],
+    "lib/dm/pc-attack-riders.ts#str-list": [["english-extra",2,"the placeholder words a model fills an unused maneuver field with, and the smite it writes there; a miss only refuses the swing to be sent again"],["english-extra", 6, "the English names of riders that have a field of their own or are the server's to apply, read in a tool argument the model filled; a miss leaves the refusal as it was"]],
     "lib/dm/manacles.ts#toUpperCase": [["display",1,"a reply sentence's first letter, shown"]],
     "lib/dm/manacles.ts#str-list": [["display",1,"the size names, shown in a refusal"]],
     "lib/dm/manacles.ts#str-eq": [["key",4,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary); the catalogue row's own name"]],
