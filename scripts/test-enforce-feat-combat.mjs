@@ -298,12 +298,11 @@ await test("Foe Slayer on a spell attack leaves the turn the cast wrote: the act
   const [enemy] = await stage(favoredMage, { apart: 3 });
   const slots = () => world.sheet(favoredMage.id).spellcasting.slots[2].used;
   const spent = slots();
-  const first = await kit.swing(favoredMage.id, enemy.id, [15, 3, 3], { spell: "Scorching Ray" });
-  assert.equal(first.ok, true, first.error);
+  const cast = await kit.swing(favoredMage.id, enemy.id, [15, 3, 3, 15, 3, 3, 15, 3, 3], { spell: "Scorching Ray" });
+  assert.equal(cast.ok, true, cast.error);
   assert.ok(marks().includes("foe-slayer") && marks().includes("spell:levelled"), JSON.stringify(marks()));
-  const second = await kit.swing(favoredMage.id, enemy.id, [15, 3, 3], { spell: "Scorching Ray" });
-  assert.equal(second.ok, true, second.error);
-  assert.ok(!(second.result.conditionEffects ?? []).some((line) => /Foe Slayer/.test(line)), JSON.stringify(second.result.conditionEffects));
+  const tellFoeSlayer = cast.result.attacks.map((ray) => (ray.conditionEffects ?? []).some((line) => /Foe Slayer/.test(line)));
+  assert.deepEqual(tellFoeSlayer, [true, false, false], JSON.stringify(cast.result.attacks.map((ray) => ray.conditionEffects)));
   assert.equal(slots() - spent, 1, "one casting, one slot");
 });
 

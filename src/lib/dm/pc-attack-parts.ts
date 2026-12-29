@@ -42,6 +42,7 @@ import { applyDmMutation } from "@/lib/dm/mutations";
 import { COPY_OF, pushWaits, restLine, restOf } from "@/lib/dm/attack-rest";
 import { handlePcAttack, PC_ATTACK_PARKED, PC_ATTACK_WAITS, pcAttackArgsSchema, targetLeftOut } from "@/lib/dm/pc-attack";
 import { gatePcAttack } from "@/lib/dm/pc-attack-gate";
+import { strikesPaidFor } from "@/lib/dm/pc-attack-spend";
 import { resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
 import { getFoe } from "@/lib/dm/sheet-foe";
 import { badArguments, invalidArguments, type ToolResult } from "@/lib/dm/tool-errors";
@@ -181,6 +182,10 @@ function makeParts(
       // creature is down, and restLine says what is left.
       stopped.add(part[COPY_OF]);
       continue;
+    }
+    const owed = failed && before ? parts.slice(at + 1).filter((entry) => entry[COPY_OF] !== undefined && partKind(before, entry).kind === "flurry").length : 0;
+    if (owed && before) {
+      result.error = String(result.error).replace(strikesPaidFor(before.name, owed), "");
     }
     const sheet = failed ? null : getSheetById(sheetId);
     if (sheet) {

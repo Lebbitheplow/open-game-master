@@ -439,8 +439,19 @@ await test("Flurry of Blows strikes are unarmed strikes even when a part names t
   const owed = await agentTurn(monk, "Kara strikes twice and flurries, then swings the staff.", [
     ["pc_attack", { characterId: monk.id, attacks: [part(foe), part(foe), part(foe, { feature: "Flurry of Blows" }), part(foe, { weapon: "Quarterstaff" })] }],
   ]);
-  const last = owed[0].result.attacks.at(-1);
-  assert.match(String(last.error), /still has 1 Flurry of Blows strike paid for/, JSON.stringify(last).slice(0, 300));
+  // The staff has no swing left, and the flurry's second strike is made by
+  // the same call: the refusal does not ask for it again.
+  const [staff, second] = owed[0].result.attacks.slice(-2);
+  assert.match(String(staff.error), /attack/i, JSON.stringify(staff).slice(0, 300));
+  assert.doesNotMatch(String(staff.error), /still has/, JSON.stringify(staff).slice(0, 300));
+  assert.equal(second.weapon, "Unarmed strike", JSON.stringify(second).slice(0, 300));
+  assert.equal(owed[0].result.owed, undefined);
+  // Kept for the player to place, it is still asked for.
+  const [near, far] = await stage(monk, 2);
+  const kept = await agentTurn(monk, `Kara strikes twice and flurries at ${near.displayName} and ${far.displayName}.`, [
+    ["pc_attack", { characterId: monk.id, attacks: [part(near), part(near), part(near, { feature: "Flurry of Blows" }), part(near, { weapon: "Quarterstaff" })] }],
+  ]);
+  assert.match(String(kept[0].result.attacks.at(-1).error), /still has 1 Flurry of Blows strike paid for/, JSON.stringify(kept[0].result.attacks.at(-1)).slice(0, 300));
 });
 
 await test("Swift Quiver: one bonus action buys two attacks, and no third", async () => {
