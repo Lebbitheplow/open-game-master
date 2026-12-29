@@ -40,8 +40,6 @@ await test("A deciding roll passed only when its answer says so: a failure, a re
   assert.equal(logic.rollPassed({ ok: true, npc: "Vesh", attitude: "friendly" }), false, "a reaction roll has no pass or fail");
   assert.equal(logic.rollPassed({ ok: true, total: 14 }), false, "a roll with no DC decides nothing by itself");
   assert.equal(logic.rollPassed(undefined), false);
-  const calls = [{ name: "grant_item", args: {} }, { name: "request_roll", args: { kind: "skill_check" } }, { name: "record_event", args: {} }, { name: "social_check", args: {} }, { name: "relationship_beat", args: { beat: "helped" } }];
-  assert.deepEqual(logic.decidingRolls(calls), [1, 3]);
 });
 
 await test("What comes after a check, a social roll or a charming beat waits; what comes before it, or beside a passive check, initiative or a deed, runs.", () => {
@@ -74,9 +72,34 @@ await test("What comes after a check, a social roll or a charming beat waits; wh
   assert.deepEqual(held([{ name: "request_roll", args: { kind: "initiative" } }, move]), [], "initiative decides an order");
   assert.deepEqual(held([{ name: "pc_attack", args: {} }, move]), []);
   assert.deepEqual(held([move, { name: "party_award", args: { xp: 50 } }]), []);
-  const [error] = logic.callsAfterRoll([roll, move], () => false).values();
+  const [{ answer: error, rolls }] = logic.callsAfterRoll([roll, move], () => false).values();
+  assert.deepEqual(rolls, [0]);
   assert.equal(error.retry, true);
   assert.equal(error.error, "Nothing changed: move_party was sent in the same reply as request_roll, whose result decides whether this happens, before that result was known. Narrate from the result; if it still happens, send move_party again then.");
+});
+
+// arc run 2026-12-28, #23: Sarnivax's ear at the door held the medallion Isk
+// took off its hook, twice, and his question to the lamp sellers held the
+// potion Wren bought elsewhere.
+await test("A roll holds what its own hero does and what the whole table does; a call about other heroes alone is not its business.", () => {
+  const held = (calls, who) => [...logic.callsAfterRoll(calls, () => true, who).entries()].map(([at, entry]) => [at, entry.rolls]);
+  const listens = { name: "request_roll", args: { kind: "skill_check", skill: "perception", characterId: "sarnivax" } };
+  const deed = (characterId) => ({ name: "record_event", args: { characterId, kind: "discovery" } });
+  const award = (...characterIds) => ({ name: "party_award", args: { characterIds, xp: 50 } });
+  assert.deepEqual(held([listens, deed("isk"), deed("sarnivax")]), [[2, [0]]]);
+  assert.deepEqual(held([listens, award("isk", "wren"), award("isk", "sarnivax")]), [[2, [0]]], "an award he shares in waits");
+  assert.deepEqual(held([listens, { name: "tick_objective", args: { objective: "Find the way down" } }]), [[1, [0]]], "the quest is the whole table's");
+  assert.deepEqual(held([{ name: "request_roll", args: { kind: "skill_check" } }, deed("isk")]), [[1, [0]]], "a roll that names nobody may be anybody's");
+  // Each call waits for the rolls that decide it, and no others.
+  const sneaks = { name: "request_roll", args: { kind: "skill_check", skill: "stealth", characterId: "isk" } };
+  assert.deepEqual(held([listens, sneaks, deed("isk"), deed("sarnivax")]), [[2, [1]], [3, [0]]]);
+  assert.deepEqual(held([{ name: "group_check", args: { characterIds: ["isk", "ode"] } }, deed("ode"), deed("wren")]), [[1, [0]]]);
+  // Read as the turn reads them: a name and an id are one hero.
+  const who = (value) => ({ sarnivax: "s", "Sarnivax Vael": "s", isk: "i" })[value] ?? null;
+  assert.deepEqual(held([listens, deed("Sarnivax Vael"), deed("isk")], who), [[1, [0]]]);
+  assert.deepEqual(held([listens, deed("nobody anyone knows")], who), [[1, [0]]], "a name nobody bears holds, as before");
+  // How a stranger takes to the party says nothing of what it has earned.
+  assert.deepEqual(held([{ name: "npc_reaction", args: { name: "The Rod-Bearer" } }, award("isk")]), []);
 });
 
 // ---- whole turns ----
@@ -185,6 +208,28 @@ await test("A thing found, sent before the check that reads it, is granted once 
   world.clearDice();
   assert.equal(answers(model.requests[1]).get(sent[0].id)?.error, undefined, JSON.stringify([...answers(model.requests[1]).values()]).slice(0, 900));
   assert.equal(has(), true, "the find was not granted though the check passed");
+});
+
+await test("What another hero takes in the same reply is theirs whatever the roll says, and is not sent again.", async () => {
+  const isk = world.addHero({ name: "Isk Tamarin", class: "monk", level: 1 });
+  const medal = (characterId, item) => call("grant_item", { characterId, items: [{ item, tags: [] }], reason: "taken off the hook beside the sealed door" });
+  const sent = [
+    call("request_roll", { kind: "skill_check", skill: "perception", characterId: kaia.id, dc: 15, by: "hearing", reason: "Kaia puts her ear to the bronze door" }),
+    medal("Isk Tamarin", "Bronze Medallion"),
+    medal(kaia.id, "Brass Lamp-Key"),
+  ];
+  model.script([reply({ calls: sent }), reply({ text: "Nothing stirs behind the door, and the medallion is cold in Isk's palm." })]);
+  model.claims([]);
+  world.dice(2);
+  await model.turn(world, "I listen at the door while Isk takes the medallion.", kaia.id, kaia.userId);
+  world.clearDice();
+  const told = answers(model.requests[1]);
+  const has = (id, name) => world.sheet(id).equipment.some((line) => line.name === name);
+  assert.equal(told.get(sent[0].id)?.success, false);
+  assert.equal(told.get(sent[1].id)?.error, undefined, JSON.stringify(told.get(sent[1].id)));
+  assert.equal(has(isk.id, "Bronze Medallion"), true, "Isk did not get the medallion");
+  assert.match(String(told.get(sent[2].id)?.error), /^Nothing changed: grant_item was sent in the same reply as request_roll/, "the roller's own find did not wait");
+  assert.equal(has(kaia.id, "Brass Lamp-Key"), false);
 });
 
 await test("Sent before the roll, an arrival runs: the party arrives, then listens.", async () => {

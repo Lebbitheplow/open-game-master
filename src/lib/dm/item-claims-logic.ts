@@ -347,18 +347,53 @@ function movesHands(call: Pick<ItemCall, "name" | "args">): boolean {
   }
 }
 
-// The answer each held hand-off of one reply gets, by its place in the reply.
-export function handOffsBesideRolls(calls: ReadonlyArray<Pick<ItemCall, "name" | "args">>): Map<number, ToolError> {
-  const held = new Map<number, ToolError>();
-  const roll = calls.find(decidesHandOff);
-  if (!roll) {
-    return held;
+// Who a value of a call names: a hero's id, or null for a value that names no
+// hero of the table. The turn hands in its own reading (turn.ts); by itself
+// a value is taken as written.
+export type WhoIs = (value: string) => string | null;
+const asWritten: WhoIs = (value) => textKey(value) || null;
+
+// The heroes a call is about, by the fields the tools name them in.
+function heroesOf(call: Pick<ItemCall, "args">, who: WhoIs): string[] {
+  const { characterId, characterIds, to, from } = call.args;
+  const named = [characterId, to, from, ...(Array.isArray(characterIds) ? characterIds : [characterIds])];
+  return named.flatMap((value) => (typeof value === "string" ? (who(value) ?? []) : []));
+}
+
+// Whether a roll can decide another call of the same reply. A roll decides
+// what its own hero gets or does. Sarnivax listening at a door held back the
+// medallion Isk took off a hook, twice, and a check among the lamp sellers
+// held back the potion Wren paid for elsewhere (arc run 2026-12-28, #23). So
+// a call about other heroes alone runs whatever this roll says. One that
+// names nobody is about the whole table, as is a roll that names no roller,
+// and there the roll holds. So does a social roll over a call that names the
+// same person: a quartermaster won over by one hero hands the key to another.
+export function rollDecides(roll: Pick<ItemCall, "name" | "args">, call: Pick<ItemCall, "name" | "args">, who: WhoIs = asWritten): boolean {
+  const rollers = heroesOf(roll, who);
+  const theirs = heroesOf(call, who);
+  if (!rollers.length || !theirs.length || theirs.some((hero) => rollers.includes(hero))) {
+    return true;
   }
+  const person = roll.args.npc ?? roll.args.subject;
+  return typeof person === "string" && Object.values(call.args).some((value) => typeof value === "string" && containsPhrase(value, person));
+}
+
+// A call that waits for rolls of its own reply: which ones, by their place in
+// the reply, and what it is told when one of them does not come off.
+export type WaitingCall = { rolls: number[]; answer: ToolError };
+
+// The hand-offs of one reply that wait for a roll in it, by their place.
+export function handOffsBesideRolls(calls: ReadonlyArray<Pick<ItemCall, "name" | "args">>, who?: WhoIs): Map<number, WaitingCall> {
+  const held = new Map<number, WaitingCall>();
   calls.forEach((call, at) => {
-    if (movesHands(call)) {
+    const rolls = movesHands(call) ? calls.flatMap((roll, place) => (decidesHandOff(roll) && rollDecides(roll, call, who) ? [place] : [])) : [];
+    if (rolls.length) {
       held.set(at, {
-        error: `Nothing changed: ${call.name} was sent in the same reply as ${roll.name}, whose result decides whether this happens, before that result was known. Narrate from the result; if the thing or the coin still changes hands, send ${call.name} again then.`,
-        retry: true,
+        rolls,
+        answer: {
+          error: `Nothing changed: ${call.name} was sent in the same reply as ${calls[rolls[0]].name}, whose result decides whether this happens, before that result was known. Narrate from the result; if the thing or the coin still changes hands, send ${call.name} again then.`,
+          retry: true,
+        },
       });
     }
   });
