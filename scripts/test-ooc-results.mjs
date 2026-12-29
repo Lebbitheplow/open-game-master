@@ -97,7 +97,7 @@ await test("A bolt the GM agrees was wrong is given back, by the GM's own answer
   const first = model.requests[0].messages.at(-1).content;
   assert.ok(first.startsWith(OOC_ANSWER_INSTRUCTION));
   assert.match(first, new RegExp(`${mark} Isk: a glass bolt[^;]*\\(hit points ${full} to ${struck}`));
-  assert.match(model.requests[1].messages.at(-1).content, /^\[System\] Taken back: Isk: a glass bolt/);
+  assert.match(model.requests[1].messages.at(-1).content, /^\[System\] On the results named: Taken back: Isk: a glass bolt/);
   assert.equal(hp(isk.id), full);
   assert.equal(hp(wren.id), wrenAt, "only the one result went back");
   assert.equal(lastLine(), "(ooc) The bolt never reached you: Isk has those 12 hit points back.");
