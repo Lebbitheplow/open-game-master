@@ -418,7 +418,16 @@ button:hover > .rail-glyph { filter: none; opacity: 1; }
   background: rgba(20, 15, 38, 0.7);
   font-size: 0.74rem;
   color: var(--color-stone-400);
+  /* Suggest takes this place when the GM is done: as tall as a pill, and on a
+     phone cut to fit where that pill fits, or the box changes height under the
+     story each time the GM finishes. */
+  min-height: 2.5rem;
 }
+@media (max-width: 639px) {
+  .session-status { flex: 1 1 5.5rem; min-width: 0; max-width: max-content; white-space: nowrap; }
+  .session-status > .live-in { overflow: hidden; text-overflow: ellipsis; }
+}
+@media (min-width: 640px) { .session-status { min-height: 2rem; } }
 .session-deskbtn {
   display: inline-flex;
   width: 2.5rem;

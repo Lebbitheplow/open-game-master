@@ -124,6 +124,8 @@ export default {
         check(!row.text.includes("partyKnows") && !row.text.includes('"veracity"'), `${row.url} carries a mark or a truth`);
       }
       check(!sent.some((row) => /\/world(\?|$)/.test(row.url) || row.url.includes("/world/player-view")), "the player's page never asked for the world's document");
+      // The app's player is signed in with a token this request does not carry.
+      if (app) await signIn(context, base, ids.player, ids.password);
       const refused = await context.request.get(`${table}/world`);
       check(refused.status() === 403, `the player's world request answered ${refused.status()}`);
 

@@ -5,6 +5,7 @@ import { borrowerReactors, companionReactors, gmTurnCompanion, gmTurnDominated, 
 import { ChevronDown, CircleHelp, SlidersHorizontal } from "lucide-react";
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { CSSProperties, Dispatch, RefObject, SetStateAction } from "react";
+import { flushSync } from "react-dom";
 import { cn } from "@/lib/cn";
 import { useLocale, useT, useTp } from "@/lib/locale";
 import { castRefusalLine } from "@/lib/battlemap/cast-refusal-words";
@@ -922,11 +923,16 @@ function HandInner({
       setRiderIds([]);
       // The board's sentence has done its work as the pick; it is not sent twice.
       if (boardName) setInput("");
+      // At once, not at React's next chance: on a device busy past the whole
+      // beat both timers are due together, and the end of it would still read
+      // this card's group as open and leave the drawer out.
       window.setTimeout(() => {
-        clearAim();
-        // A card played from a group goes home with it: End turn and the
-        // attacks are in the main hand.
-        setOpenGroupId(null);
+        flushSync(() => {
+          clearAim();
+          // A card played from a group goes home with it: End turn and the
+          // attacks are in the main hand.
+          setOpenGroupId(null);
+        });
       }, LEFT_MS);
       // A second card played inside the first one's beat takes the stage over.
       window.clearTimeout(playedTimer.current);

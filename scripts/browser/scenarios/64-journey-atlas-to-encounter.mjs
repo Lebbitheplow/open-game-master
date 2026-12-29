@@ -158,16 +158,41 @@ export default {
       await eventually(async () => Boolean(await pinOf()), { label: "a pin saved in the middle" });
       const pinButton = surface.getByRole("button", { name: /^A pin$/ }).first();
       await pinButton.focus();
+      // The page reads the world again after each save it hears of. One such
+      // reading, begun before the second move and answered after it, showed
+      // the pin back where it stood, and the next edit was refused as changed
+      // by someone else (2026-12-29, on a slow server). Held here to be late.
+      const worldPath = (url) => url.pathname.endsWith(`/campaigns/${shopId}/world`);
+      let release;
+      const released = new Promise((resolve) => (release = resolve));
+      let held = false;
+      const holdOne = async (route) => {
+        if (route.request().method() !== "GET" || !route.request().url().includes("lean=1") || held) return route.fallback();
+        held = true;
+        const response = await route.fetch();
+        await released;
+        return route.fulfill({ response }).catch(() => undefined);
+      };
+      // The readings the map and the new pin asked for come first.
+      await page.waitForTimeout(1_500);
+      await page.route(worldPath, holdOne);
       await page.keyboard.press("Shift+ArrowRight");
+      await eventually(() => held, { label: "the page reading the world after the first move" });
+      const saved = page.waitForResponse((response) => response.request().method() === "PATCH" && worldPath(new URL(response.url())), { timeout: 20_000 });
       await page.keyboard.press("Shift+ArrowRight");
-      await eventually(async () => Math.abs((await pinOf()).x - 0.6) < 1e-6, { label: "the arrow keys moved the pin across" });
+      await saved;
+      // Typed at once: a quarter of a second later the page reads it again
+      // for the second move, and shows it right either way.
+      release();
+      await page.waitForTimeout(40);
       const card = page.locator(`${root}[data-tour="world-atlas-card"]`).locator("visible=true").first();
       const down = card.getByLabel("Pin: down (percent)");
       await down.focus();
       await page.keyboard.press("ControlOrMeta+a");
       await page.keyboard.type("30");
       await page.keyboard.press("Enter");
-      await eventually(async () => Math.abs((await pinOf()).y - 0.3) < 1e-6, { label: "the typed number moved the pin down" });
+      await eventually(async () => Math.abs((await pinOf()).y - 0.3) < 1e-6 && Math.abs((await pinOf()).x - 0.6) < 1e-6, { label: "the typed number moved the pin down, and the arrow keys across" });
+      await page.unroute(worldPath, holdOne);
       await press(page, card.getByRole("button", { name: "Pick an entry" }));
       const find = card.getByRole("textbox", { name: "Find the entry it stands for" });
       await find.focus();

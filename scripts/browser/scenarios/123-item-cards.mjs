@@ -76,6 +76,18 @@ const scenario = {
       await t.tap(aimBar.getByRole("group", { name: "Targets" }).getByRole("button", { name: /Goblin/ }).first());
       const commit = aimBar.getByRole("button", { name, exact: true }).first();
       await eventually(() => commit.isEnabled(), { label: `${name}'s button` });
+      // A phone busy for the whole of the card's beat: its timers are all due
+      // together when it comes back, and the drawer must fold all the same.
+      if (viewport === "phone") {
+        await page.evaluate(() => {
+          const stall = new MutationObserver(() => {
+            if (!document.querySelector(".hand-played")) return;
+            stall.disconnect();
+            for (const end = performance.now() + 1500; performance.now() < end; );
+          });
+          stall.observe(document.body, { childList: true, subtree: true });
+        });
+      }
       const played = page.waitForResponse((response) => response.url().endsWith(`/api/campaigns/${tableId}/actions`) && response.request().method() === "POST", { timeout: 30_000 });
       played.catch(() => {});
       await t.tap(commit);
