@@ -228,6 +228,9 @@ const GM_SIDE = [
   ["PATCH", "campaigns/[campaignId]/factions/[factionId]", { params: { factionId: court.id }, body: {} }],
   ["DELETE", "campaigns/[campaignId]/factions/[factionId]", { params: { factionId: cabal.id } }],
   ["PUT", "campaigns/[campaignId]/places/[locationId]", { params: { locationId: lair.id }, body: { kind: "destroyed" } }],
+  ["POST", "campaigns/[campaignId]/codex/rename", { body: { kind: "person", id: quell.id, to: "Corin" } }],
+  ["DELETE", "campaigns/[campaignId]/codex/rename/[renameId]", { params: { renameId: "x" } }],
+  ["PATCH", "campaigns/[campaignId]/codex/[kind]/[entryId]", { params: { kind: "person", entryId: quell.id }, body: { shown: true } }],
 ];
 
 const readAll = async (user) => {

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requireStoryAuthority, seesStorytellerSecrets } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide, seesStorytellerSecrets } from "@/lib/campaign-api";
 import { applyRename, previewRename } from "@/lib/codex/rename";
 import { MAX_RENAME, RENAME_GROUPS } from "@/lib/codex/rename-logic";
 
@@ -25,7 +25,7 @@ const bodySchema = z.object({
 // places of the world.
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId, request);
+  const context = await requireGmSide(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
