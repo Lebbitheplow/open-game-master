@@ -131,6 +131,8 @@ import {
   type TurnHead,
 } from "@/lib/dm/turn-warmup";
 import { askedCheckPrompt, askedCheckRolls, checksAskedUnrolled } from "@/lib/dm/asked-check-logic";
+import { formsAsked, formUnmade } from "@/lib/dm/form-told";
+import { formToldPrompt } from "@/lib/dm/form-told-logic";
 import { castToolHint, storedCastHint, unpaidCastPrompt } from "@/lib/dm/slotless-cast-logic";
 import { storerHolding } from "@/lib/srd/spell-storing";
 import { castAsked } from "@/lib/dm/cast-asked";
@@ -1072,6 +1074,8 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   // The same single shot for a spell a reply cast with nothing behind it,
   // which its caster's player asked for (issue 570).
   let castNudged = false;
+  // And for a druid told in a beast's shape that no Wild Shape made.
+  let formNudged = false;
   // And for a thing or money the reply moved with no tool behind it, which
   // the engine does not settle itself (issue 1097, item-claims-logic.ts).
   let itemNudged = false;
@@ -1587,7 +1591,18 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     if (askedRolls.length) {
       askedCheckNudged = true;
     }
-    const salvagedCalls = [...xmlSalvage.calls, ...writtenSalvage.calls, ...jsonSalvage.calls, ...salvage.calls, ...proseRolls.calls, ...askedRolls];
+    // A Wild Shape a druid's player declared with its beast, which no call
+    // made: the server makes it, ahead of what the reply sends, so what
+    // follows is the wolf's (form-told.ts).
+    const askedForms: ParsedToolCall[] =
+      !finalCall && toolsLeft
+        ? formsAsked(campaign, turnCalls(turn.conversation, structuredCalls), (id) => linesOf(context, turn, id).filter((line) => !line.intent?.card).map((line) => line.content)).map((asked, at) => ({
+            id: `asked-form-${turn.callIndex}-${at}`,
+            name: "use_resource",
+            rawArguments: JSON.stringify({ characterId: asked.characterId, resource: "Wild Shape", form: asked.form }),
+          }))
+        : [];
+    const salvagedCalls = [...askedForms, ...xmlSalvage.calls, ...writtenSalvage.calls, ...jsonSalvage.calls, ...salvage.calls, ...proseRolls.calls, ...askedRolls];
     const visibleText = proseRolls.text;
     const echoedToolCalls = salvagedCalls.length
       ? [
@@ -1599,7 +1614,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
           })),
         ]
       : message?.tool_calls;
-    const toolCalls = [...extractToolCalls(message?.tool_calls), ...salvagedCalls];
+    const toolCalls = [...askedForms, ...extractToolCalls(message?.tool_calls), ...salvagedCalls.slice(askedForms.length)];
     // Only an action this table's turn can be offered is run. The lists
     // below sort calls by name alone, so without this a model could reach a
     // tool the table's settings had taken off its list (pictures switched
@@ -2432,6 +2447,24 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         const owedTool = castToolHint(owedMech, castFillsArea(campaign, owed.spell, owedMech));
         const owedRing = storerHolding(context.sheetsById.get(owed.casterId)?.equipment ?? [], owed.spell);
         turn.conversation.push({ role: "user", content: unpaidCastPrompt(owed, owedRing ? storedCastHint(owedRing, owed.spell, owedTool) : owedTool) });
+        saveDmTurn(turn);
+        continue;
+      }
+      // A druid told in a beast's shape with no Wild Shape made is still on
+      // two feet to every rule (form-told-logic.ts): held back once, to make
+      // the change or tell the scene without it.
+      const unmade = !finalCall && toolsLeft && !formNudged && narration && turn.narrationParts[turn.narrationParts.length - 1] === narration ? formUnmade(campaign, turnCalls(turn.conversation, toolCalls), narration) : null;
+      if (unmade) {
+        formNudged = true;
+        holdBack({ quotes: [unmade.quote], ruledFor: calledAs([unmade.id]), deed: true });
+        turn.conversation.push({
+          role: "assistant",
+          ...carried,
+          content: visibleText || "",
+          tool_calls: echoedToolCalls,
+        });
+        answerRanAbove(fightOwnsFloor(campaignId), false);
+        turn.conversation.push({ role: "user", content: formToldPrompt(unmade, unmade.left) });
         saveDmTurn(turn);
         continue;
       }
