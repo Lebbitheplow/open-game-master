@@ -4,11 +4,13 @@
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
-import { aiEngine } from "./lib/enforce-narrator.mjs";
+import { aiEngine, call, fakeModel, reply } from "./lib/enforce-narrator.mjs";
 
 const { test, finish } = suite("test-arc2-road");
 const { getClock, setClockInstant } = await import("../src/lib/db/clock.ts");
 const { getCurrentLocation } = await import("../src/lib/db/locations.ts");
+
+const model = await fakeModel();
 
 const OLD_CAMP = "A ring of salt boulders around a dead fire, thirty feet across.";
 const NEW_CAMP = "A shelf of black glass above the shore, a lean-to of driftwood at its back.";
@@ -73,6 +75,56 @@ await test("an hour's walk, a place with another name and a person at the consol
   assert.equal(getClock(named.world.campaignId).setOut ?? null, null, "the next walk counts from here");
   const person = await twoCamps([8]);
   assert.equal((await person.world.invoke("move_party", { name: "Salt Ring Camp", layoutDescription: OLD_CAMP, visionClear: false })).ok, true);
+});
+
+// The evening of a day's march, a druid with Pass without Trace ready.
+async function duskOnTheRoad() {
+  const { world, wren, isk } = await twoCamps([8]);
+  model.pointAt(world);
+  world.patch(wren.id, {
+    exhaustion: 0,
+    equipment: [{ name: "Component pouch", qty: 1 }],
+    spellcasting: { ability: "wis", cantrips: [], slots: { 1: { max: 4, used: 0 }, 2: { max: 3, used: 0 } }, known: ["Pass without Trace", "Longstrider"], prepared: ["Pass without Trace", "Longstrider"] },
+  });
+  return { world, wren, isk };
+}
+const unseen = (wren, isk, more = {}) => call("cast_buff", { ...more, characterId: wren.id, spell: "Pass without Trace", targetCharacterIds: [wren.id, isk.id] });
+const march = call("travel", { hours: 6, pace: "slow", reason: "on through the dark" });
+const used = (world, wren) => world.sheet(wren.id).spellcasting.slots["2"].used;
+
+await test("a spell cast for a march the players have not chosen is given back with the refusal", async () => {
+  const { world, wren, isk } = await duskOnTheRoad();
+  model.script([reply({ calls: [unseen(wren, isk), march] }), reply({ text: "Night comes down. Do you camp, or push on?" })]);
+  await model.turn(world, "Wren lays Pass without Trace over the group and we slip on through the dark.", wren.id, wren.userId);
+  const [cast, refused] = model.results(model.requests[1]).map((row) => row.result);
+  assert.equal(cast.ok, true, JSON.stringify(cast));
+  assert.match(refused.error, /forced march/);
+  assert.match(refused.error, /Pass without Trace \(Wren\), cast this turn for the road, was taken back/);
+  assert.equal(used(world, wren), 0, "the slot is whole");
+  assert.equal(world.sheet(wren.id).concentratingOn ?? null, null);
+  assert.deepEqual([...world.sheet(wren.id).conditions, ...world.sheet(isk.id).conditions], []);
+});
+
+await test("cast after the refusal it is held once, and sent again for something here and now it is cast", async () => {
+  const { world, wren, isk } = await duskOnTheRoad();
+  model.script([reply({ calls: [march] }), reply({ calls: [unseen(wren, isk)] }), reply({ calls: [unseen(wren, isk, { reason: "hiding from the riders on the ridge now" })] }), reply({ text: "The dark folds over you. Do you camp, or push on?" })]);
+  await model.turn(world, "We slip on through the dark, Pass without Trace over all of us.", wren.id, wren.userId);
+  const [, held] = model.results(model.requests[2]).map((row) => row.result);
+  assert.equal(held.retry, true, JSON.stringify(held));
+  assert.match(held.error, /The march has not begun/);
+  assert.match(held.error, /Nothing was cast/);
+  assert.equal(used(world, wren), 1, "the second send is the storyteller's word that it was for here and now");
+});
+
+await test("a march the server runs keeps the spell cast for it", async () => {
+  const { world, wren, isk } = await duskOnTheRoad();
+  setClockInstant(world.campaignId, (Math.floor(getClock(world.campaignId).instant / 1440) + 1) * 1440 + 9 * 60);
+  model.script([reply({ calls: [unseen(wren, isk), call("travel", { hours: 1, pace: "slow" })] }), reply({ text: "An hour of soft ground, and nobody sees you pass." })]);
+  await model.turn(world, "Wren casts Pass without Trace and we set out.", wren.id, wren.userId);
+  const [cast, walked] = model.results(model.requests[1]).map((row) => row.result);
+  assert.equal(cast.ok, true, JSON.stringify(cast));
+  assert.equal(typeof walked.error, "undefined", JSON.stringify(walked));
+  assert.equal(used(world, wren), 1);
 });
 
 finish();

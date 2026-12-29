@@ -1018,6 +1018,13 @@ function minutesToMorning(campaign: Campaign, travellers: CharacterSheet[], rest
 // recorded here too and the players' "we push on" is not asked twice.
 const marchesAsked = new Map<string, { instant: number; turnId: string }>();
 
+// Whether the question was put in this turn and nothing has moved since: the
+// road is the players' to choose, and what is cast for it waits on them.
+export function marchAskedIn(campaignId: string, turnId: string): boolean {
+  const asked = marchesAsked.get(campaignId);
+  return asked?.turnId === turnId && asked.instant === toldInstant(getClock(campaignId));
+}
+
 function unaskedForcedMarch(
   campaignId: string,
   turn: DmTurn,

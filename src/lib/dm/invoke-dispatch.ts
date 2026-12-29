@@ -52,7 +52,9 @@ import {
   handleSetWeather,
   handleShowTitle,
   handleTravel,
+  marchAskedIn,
 } from "@/lib/dm/world-tools";
+import { roadCastHeld, takeBackRoadCasts } from "@/lib/dm/journey-casts";
 import { handleSendWhisper } from "@/lib/dm/whispers";
 import {
   handleDismissHandout,
@@ -255,7 +257,10 @@ function engineCall(
       );
     case "cast_buff": {
       const unasked = characterCallUnasked(campaign.id, turn, rawArguments, "characterId");
-      return unasked ?? conductGate(campaign, name, rawArguments) ?? handleCastBuff(campaign, turn, rawArguments, sheets, sheetsById);
+      // A march the players have not chosen yet is no road to cast for
+      // (journey-casts.ts).
+      const held = marchAskedIn(campaign.id, turn.id) ? roadCastHeld(campaign, turn, rawArguments) : null;
+      return unasked ?? conductGate(campaign, name, rawArguments) ?? held ?? handleCastBuff(campaign, turn, rawArguments, sheets, sheetsById);
     }
     // "Everyone" is everyone in the scene while the party is split up (issue
     // 951): a rest, a group check, what there is to notice, a hoard and a
@@ -305,6 +310,9 @@ function engineCall(
       return handleRollTreasure(campaign, turn, rawArguments, sceneSheets(campaign.id, sheets), sheetsById);
     case "travel": {
       const travelled = handleTravel(campaign, turn, rawArguments, sceneSheets(campaign.id, sheets), sheetsById);
+      if (typeof travelled.error === "string" && (travelled.refused || marchAskedIn(campaign.id, turn.id))) {
+        return { ...travelled, error: `${travelled.error}${takeBackRoadCasts(campaign, turn, sceneSheets(campaign.id, sheets))}` };
+      }
       // A crossing that reached the far shore lands the party there itself
       // (issue 1352): the arrival is the server's, through the same gated
       // move a move_party call makes, so a small model that forgets the
