@@ -5,19 +5,21 @@
 // The window a held turn answers opens where the last AI turn began reading
 // the transcript, so a post made while the DM was still writing counts for
 // the next turn rather than waking a follow-up the moment the narration
-// lands. That point is kept in memory; after a restart the latest narration
-// stands in for it.
+// lands. That point is kept in memory; after a restart it is read back from
+// the row of the turn that did the reading (rememberWhatWasRead).
 //
 // Passes are persisted table_pass events, so the agent webhook state
 // (src/lib/agents/webhooks.ts) can read a pass the same way it reads a post.
 import { campaignSeats, getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import { getDatabase, nowIso } from "@/lib/db/core";
+import { latestReadingTurnAt } from "@/lib/db/dm-turns";
 import { getLatestDmMessage } from "@/lib/db/messages";
 import { listSheets } from "@/lib/db/sheets";
 import { fieldedSheets } from "@/lib/dm/roster";
 import { heroFell } from "@/lib/characters/fallen-logic";
 import { playerIdOf } from "@/lib/lent-character-logic";
 import { coverInEffect } from "@/lib/dm/delegation";
+import { UNBUILT_TURN_MARK } from "@/lib/dm/agent-mark";
 import { getDmStatus } from "@/lib/dm/status";
 import { hasHumanDm } from "@/lib/dm/viewer";
 import { wakeDm } from "@/lib/dm/wake";
@@ -435,6 +437,39 @@ export function passTable(campaignId: string, userId: string, characterId?: stri
   return { ok: true, fire: settleTableWait(campaignId) };
 }
 
+// How old a line may be and still be answered as the server starts. The turn
+// is asked for so a line sent just before the process went is not left under
+// an idle GM; a day covers an app closed overnight. A line older than that
+// belongs to a table nobody is sitting at: on a server of many campaigns the
+// first boot would otherwise spend a model turn on each one left that way, and
+// the player's next post asks for the turn as it always has.
+export const LOST_TURN_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+
+// What the last turn read is memory, so a restart took it, and the window
+// opened at the last narration again: a move a turn had read before it failed,
+// or before the lead stopped it, passed for a fresh one whose clock had long
+// run out, and every start of the server played it again by itself, a new
+// notice under it each time and Retry refused. The turn's own row says when it
+// began, and the lines posted by then are the ones it read.
+function rememberWhatWasRead(campaignId: string) {
+  const entry = memory(campaignId);
+  const beganAt = entry.readSeq === undefined ? latestReadingTurnAt(campaignId, UNBUILT_TURN_MARK) : null;
+  if (!beganAt) {
+    return;
+  }
+  const read = getDatabase()
+    .prepare(`SELECT MAX(seq) AS seq FROM campaign_messages WHERE campaign_id = ? AND created_at <= ?`)
+    .get(campaignId, beganAt) as { seq: number | null };
+  entry.readSeq = read.seq ?? undefined;
+}
+
+function lastMoveAt(campaignId: string): number {
+  const row = getDatabase()
+    .prepare(`SELECT created_at AS createdAt FROM campaign_messages WHERE campaign_id = ? AND author_type = 'player' ORDER BY seq DESC LIMIT 1`)
+    .get(campaignId) as { createdAt: string } | undefined;
+  return row ? Date.parse(row.createdAt) : 0;
+}
+
 // After a restart the timers are gone: re-read every waiting table once so
 // a deadline that passed while the server was down fires now.
 export function rearmTableWaits(): number {
@@ -443,6 +478,10 @@ export function rearmTableWaits(): number {
     .all() as Array<{ id: string }>;
   let woken = 0;
   for (const row of rows) {
+    rememberWhatWasRead(row.id);
+    if (Date.now() - lastMoveAt(row.id) > LOST_TURN_MAX_AGE_MS) {
+      continue;
+    }
     if (settleTableWait(row.id, Date.now(), true)) {
       wakeDm(row.id);
       woken += 1;

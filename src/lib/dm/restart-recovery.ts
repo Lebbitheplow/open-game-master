@@ -25,7 +25,7 @@ import { dmQueueDepth, enqueueDmJob } from "@/lib/dm/queue";
 import { REACTION_POWER } from "@/lib/dm/reaction-stop";
 import { restoreXCardPauses } from "@/lib/dm/safety";
 import { restoreTableBreaks, tableBreakOn } from "@/lib/dm/table-break";
-import { waitsForTable } from "@/lib/dm/table-wait";
+import { LOST_TURN_MAX_AGE_MS, waitsForTable } from "@/lib/dm/table-wait";
 import { restoreSessionHolds, sessionHoldOn } from "@/lib/dm/session-hold";
 import { resumeSessionUploads } from "@/lib/session-upload/job";
 import { resumeSessionRecaps } from "@/lib/dm/session-recap";
@@ -270,14 +270,7 @@ function restoreWaitingNarrations() {
 // And only a line no turn has read: one posted before the newest AI turn
 // began was in that turn's prompt, and a turn that then failed has its
 // notice and Retry, while one that answered in private owes nothing more.
-// How old a line may be and still be answered at boot. The turn is asked for
-// so a line sent just before the process went is not left under an idle GM;
-// a day covers an app closed overnight. A line older than that belongs to a
-// table nobody is sitting at: on a server of many campaigns the first boot
-// would otherwise spend a model turn on each one left that way, and the
-// player's next post asks for the turn as it always has.
-const LOST_TURN_MAX_AGE_MS = 24 * 60 * 60 * 1000;
-
+// And not one older than a day (table-wait.ts LOST_TURN_MAX_AGE_MS).
 function lostItsTurn(campaignId: string): boolean {
   const campaign = getCampaignById(campaignId);
   if (!campaign || !runsAiTurns(campaign) || tableBreakOn(campaignId) || sessionHoldOn(campaignId) || waitsForTable(campaign)) {
