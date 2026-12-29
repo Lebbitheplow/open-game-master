@@ -53,7 +53,12 @@ export default {
       const quill = (encounter.enemies ?? []).find((row) => row.displayName === table.friend || row.name === table.friend);
       check(quill, `${table.friend} is in the fight (${JSON.stringify((encounter.enemies ?? []).map((row) => row.displayName ?? row.name))})`);
       await eventually(async () => ((await (await api.get(`${campaign}/battle-map`)).json()).view?.tokens ?? []).some((token) => token.refId === quill.id), { timeoutMs: 30_000, label: `${table.friend}'s token on the board` });
-      if (phone) await openPanelTab(t, "battle");
+      if (phone) {
+        // Battle comes out of More once the page knows of the fight, which is
+        // after the server does: opened in between, More no longer held it.
+        await eventually(() => page.locator(`${root}[data-tour="tab-battle"]`).locator("visible=true").count(), { timeoutMs: 30_000, label: "the battle tab in the bottom bar" });
+        await openPanelTab(t, "battle");
+      }
       // The fight's title card plays over the table as it opens.
       const title = page.getByText(/^roll initiative$/i).locator("visible=true");
       await eventually(async () => (await title.count()) === 0, { timeoutMs: 30_000, label: "the title card gone" });
