@@ -226,6 +226,10 @@ export type StoryRecord = {
   // The GM is reporting the beat right now (complete_beat): its reply is the
   // answer to the players' last posts, though it is not in the play yet.
   answering?: boolean;
+  // A person runs this table, often out loud. They may never put the party on
+  // the map, so their telling that it came somewhere counts as the record does;
+  // and the players may never post, so their telling on is the answer.
+  spoken?: boolean;
   // When the stretch being judged began.
   since: string;
   language: TableLanguage;
@@ -308,7 +312,7 @@ function quoteStands(found: FoundQuote | null, quote: string, kind: WaypointKind
     if (!told || (answer ? !speaksOf(answer.content, about, record.language, beat) : !record.answering)) {
       return "only wanted";
     }
-  } else if (told && found.closing && !record.play.some((line) => line.who === "Player" && line.seq > found.line.seq)) {
+  } else if (told && found.closing && !record.play.some((line) => (line.who === "Player" || record.spoken) && line.seq > found.line.seq)) {
     // The closing lines the table has not answered yet may be the ones that
     // put the choice to them, with a question mark or without.
     return "not answered";
@@ -317,8 +321,8 @@ function quoteStands(found: FoundQuote | null, quote: string, kind: WaypointKind
   // step was written with: "Speak with Garrick" shares his name with the scene
   // he talks in, and no second word. Somebody the GM never registered is
   // known by the step alone: its name is what stands behind its first word.
-  if (kind === "npc") {
-    const people = peopleNamedIn(about, record);
+  if (kind === "npc" || kind === "place") {
+    const people = kind === "npc" ? peopleNamedIn(about, record) : [];
     const name = stems(words(head(about)).slice(1).join(" "), record.language);
     const said = new Set(stems(found.passage, record.language));
     if (people.length ? people.some((person) => person.names.some((known) => containsPhrase(found.passage, known))) : name.length > 0 && name.every((stem) => said.has(stem))) {
@@ -340,7 +344,7 @@ export function stepUnproven(step: { kind: WaypointKind; text: string; beat?: st
   }
   if (step.kind === "place") {
     const stands = found && !found.asked && found.line.who === "GM" ? found.passage : "";
-    return placeProven(step, stands, record) ? null : "not there";
+    return placeProven(step, stands, record) || (record.spoken && quoteStands(found, quote, "place", step.text, step.beat ?? "", record) === null) ? null : "not there";
   }
   if (step.kind === "npc") {
     const people = peopleNamedIn(step.text, record);

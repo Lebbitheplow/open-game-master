@@ -104,6 +104,20 @@ test("a place counts when the party's record has it there, not when it is seen f
   assert.equal(stepUnproven(inside, "the interior opens up in front of them: jars standing open on every step", { ...yard, play: [...yard.play, entered] }), null, "told of the inside, from a place that is part of it, it counts");
 });
 
+test("where a person runs the table out loud, with no map and no posts, their telling is the record", () => {
+  const steps = [
+    [{ kind: "place", text: "Reach Oakhollow" }, "You come down into Oakhollow as the lamps are lit"],
+    [{ kind: "narrative", text: "The mayor hands over the ledger" }, "the mayor gives you the ledger with both hands"],
+  ];
+  const play = [gm(40, "You come down into Oakhollow as the lamps are lit."), gm(41, "At last the mayor gives you the ledger with both hands."), gm(42, "Outside, the rain has stopped.")];
+  for (const [step, quote] of steps) {
+    assert.equal(stepUnproven(step, quote, record({ play, spoken: true })), null, step.text);
+    assert.notEqual(stepUnproven(step, quote, record({ play })), null, "the server's GM moves the party and is answered");
+  }
+  assert.equal(stepUnproven(steps[0][0], "", record({ play, spoken: true })), "not there", "never without a line");
+  assert.equal(stepUnproven(steps[1][0], steps[1][1], record({ play: play.slice(0, 2), spoken: true })), "not answered", "nor on the line just told");
+});
+
 test("a person, a thing and a foe are proved by the engine's own record, or by the line that tells it", () => {
   const talk = { kind: "npc", text: "Captain Ibbeth, dismantling the tower" };
   const people = [{ names: ["Ibbeth", "Captain Ibbeth"], met: "2026-12-28T11", heard: "2026-12-28T09" }];

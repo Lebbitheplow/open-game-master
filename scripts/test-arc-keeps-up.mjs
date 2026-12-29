@@ -580,6 +580,8 @@ try {
     passage(1);
     await maybeCloseChapter(spoken.id, { beatCompleted: false });
     assert.equal(closed(spoken.id), 1, "and what the GM tells after it closes the chapter: nobody types a post here");
+    const { storyRecord } = await import("../src/lib/dm/story-evidence.ts");
+    assert.equal(storyRecord(getCampaignById(spoken.id), [], "").spoken, true, "their telling is the record of where the party stands (test-story-evidence.mjs)");
 
     // A session uploaded to a table the AI runs is beats alone too.
     const uploaded = table("Uploaded", harrowmere());

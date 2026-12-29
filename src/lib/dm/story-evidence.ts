@@ -1,5 +1,5 @@
 import type { Campaign } from "@/lib/db/campaigns";
-import { latestSeq } from "@/lib/db/campaigns";
+import { campaignSeats, latestSeq } from "@/lib/db/campaigns";
 import { listEndedFights, listEnemies } from "@/lib/db/encounters";
 import { listLocations } from "@/lib/db/locations";
 import { listMessagesInSeqRange, listRecentMessages } from "@/lib/db/messages";
@@ -7,6 +7,7 @@ import { listNpcs } from "@/lib/db/npcs";
 import { listSheets } from "@/lib/db/sheets";
 import { foeRows } from "@/lib/dm/combatant";
 import { choicesInARow, type PlayLine, type StoryRecord } from "@/lib/dm/story-evidence-logic";
+import { hasHumanDm } from "@/lib/dm/viewer";
 import { passagesForSteps, passagesOf, type RecordPassage } from "@/lib/dm/waypoint-logic";
 
 // The records a claim about the story is checked against
@@ -52,6 +53,7 @@ export function storyRecord(campaign: Campaign, play: readonly PlayLine[], since
     people: listNpcs(campaign.id).map((npc) => ({ names: [npc.name, ...npc.aliases], met: npc.metAt, heard: npc.heardAt })),
     held: listSheets(campaign.id).flatMap((sheet) => sheet.equipment.map((item) => item.name)),
     beaten: beatenFoes(campaign.id, since),
+    spoken: hasHumanDm(campaignSeats(campaign)),
     since,
     language: campaign.gameSettings.tableLanguage,
   };
