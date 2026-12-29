@@ -93,6 +93,15 @@ await test("One casting takes as many as it holds: two names on a first-level Ch
   assert.match(both.result.saves[1], /Oda SAVED/);
 });
 
+await test("The dead make no save: Suggestion on a slain guard is refused, and nothing is spent.", async () => {
+  const { world, id } = await scene(REED);
+  assert.equal((await world.invoke("npc_state", { name: "Brother Reed", condition: "dead" })).ok, true);
+  const out = await world.invoke("use_spell_slot", { characterId: id, spell: "Suggestion", onNpc: "Brother Reed" });
+  assert.equal(out.ok, false);
+  assert.match(out.error, /Brother Reed is dead/);
+  assert.equal(slots(world, id, 2), 0);
+});
+
 await test("Hold Person does not take a creature that is no humanoid, and nothing is spent.", async () => {
   const { world, id } = await scene({ name: "Ash", statBlock: "wolf" });
   const out = await world.invoke("use_spell_slot", { characterId: id, spell: "Hold Person", onNpc: "Ash" });

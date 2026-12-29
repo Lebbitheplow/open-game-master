@@ -6,12 +6,13 @@ import assert from "node:assert/strict";
 import "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { caster, closeTables, enemyOf, FIGHTER } from "./lib/enforce-spell-kit.mjs";
-import { board } from "./lib/enforce-zones.mjs";
+import { board, holdTurn } from "./lib/enforce-zones.mjs";
 
 const { test, finish } = suite("test-enforce-area-lay");
 const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
 const { allocateSeq } = await import("../src/lib/db/campaigns.ts");
 const { directCardCalls } = await import("../src/lib/dm/intent-logic.ts");
+const { optionFeatureName } = await import("../src/lib/srd/options.ts");
 const { directContextFor } = await import("../src/lib/dm/direct-context.ts");
 
 const DRUID = { name: "Wren", ...caster("druid", "wis", ["Call Lightning", "Sleet Storm"], [], 9) };
@@ -68,6 +69,18 @@ await test("A card shared between two soldiers with no square picked is the serv
   assert.deepEqual(calls, [{ name: "aoe_damage", args: { casterCharacterId: sheets[0].id, spell: "Call Lightning", level: 3, enemyIds: enemies.map((e) => e.id) } }]);
 });
 
+await test("Heightened Spell burdens the soldier the player named, not another who stands in the Fireball too.", async () => {
+  const { world, sheets: [vex], enemies } = await board([{ name: "Vex", ...caster("sorcerer", "cha", ["Fireball"], [], 9) }], { 0: { x: 1, y: 4 }, e0: { x: 11, y: 5 }, e1: { x: 12, y: 5 } }, { count: 2 });
+  world.patch(vex.id, { features: [...world.sheet(vex.id).features, { name: optionFeatureName("metamagic", "Heightened Spell"), source: "class" }] });
+  holdTurn(world, vex.id);
+  const paid = await world.invoke("use_resource", { characterId: vex.id, resource: "sorcery_points", variant: "Heightened Spell" });
+  assert.equal(paid.ok, true, paid.error);
+  const out = await world.invoke("aoe_damage", { casterCharacterId: vex.id, spell: "Fireball", level: 3, enemyIds: [enemies[1].id] });
+  assert.equal(out.ok, true, out.error);
+  assert.deepEqual(struck(out), names(enemies));
+  assert.deepEqual(out.result.results.filter((row) => row.heightened).map((row) => row.target), [enemies[1].displayName]);
+});
+
 await test("A Fireball at a soldier beside a friend is laid so the friend is outside it, and an unnamed soldier in it is caught and told.", async () => {
   const { world, sheets, enemies } = await board([WIZARD, SARN], { 0: { x: 1, y: 4 }, 1: { x: 9, y: 4 }, e0: { x: 10, y: 4 }, e1: { x: 13, y: 4 } }, { count: 2 });
   const out = await world.invoke("aoe_damage", { casterCharacterId: sheets[0].id, spell: "Fireball", level: 3, enemyIds: [enemies[0].id], atX: 10, atY: 4 });
@@ -75,6 +88,35 @@ await test("A Fireball at a soldier beside a friend is laid so the friend is out
   assert.deepEqual(struck(out), names(enemies));
   assert.match(said(out), /moved Fireball.*without Sarnivax/);
   assert.match(said(out), new RegExp(`${enemies[1].displayName} stands in`));
+});
+
+await test("A Fireball at one goblin of a pack with no square is centred on it and takes the pack, not shaved down to the one named.", async () => {
+  const { world, sheets, enemies } = await board([WIZARD, SARN], { 0: { x: 1, y: 4 }, 1: { x: 1, y: 8 }, e0: { x: 14, y: 4 }, e1: { x: 15, y: 4 }, e2: { x: 14, y: 5 }, e3: { x: 16, y: 4 } }, { count: 4 });
+  const out = await world.invoke("aoe_damage", { casterCharacterId: sheets[0].id, spell: "Fireball", level: 3, enemyIds: [enemies[0].id] });
+  assert.equal(out.ok, true, out.error);
+  assert.deepEqual(struck(out), names(enemies));
+  assert.match(said(out), /caught too/);
+});
+
+await test("A square is not moved off a friend at the price of another foe it held, nor when the player's own card picked it.", async () => {
+  const at = { 0: { x: 1, y: 4 }, 1: { x: 11, y: 4 }, e0: { x: 14, y: 4 }, e1: { x: 10, y: 4 } };
+  const shot = { spell: "Fireball", level: 3, atX: 12, atY: 4 };
+  const { world, sheets, enemies } = await board([WIZARD, SARN], at, { count: 2 });
+  const out = await world.invoke("aoe_damage", { ...shot, casterCharacterId: sheets[0].id, enemyIds: [enemies[0].id] });
+  assert.equal(out.ok, true, out.error);
+  assert.deepEqual(struck(out), [...names(enemies), "Sarnivax"].sort());
+  assert.match(said(out), /Sarnivax and .* caught too/);
+
+  const own = await board([WIZARD, SARN], { ...at, e1: { x: 20, y: 0 } }, { count: 2 });
+  const [ode] = own.sheets;
+  insertCampaignMessage({ seq: allocateSeq(own.world.campaignId),
+    campaignId: own.world.campaignId, authorType: "player", userId: own.world.sheet(ode.id).userId, characterId: ode.id, content: "I cast Fireball there.",
+    intent: { card: "spell", spell: "Fireball", slotLevel: 3, targetKind: "enemy", targetId: own.enemies[0].id, targetName: own.enemies[0].displayName, atX: 12, atY: 4 },
+  });
+  const meant = await own.world.invoke("aoe_damage", { ...shot, casterCharacterId: ode.id, enemyIds: [own.enemies[0].id] });
+  assert.equal(meant.ok, true, meant.error);
+  assert.deepEqual(struck(meant), [own.enemies[0].displayName, "Sarnivax"].sort());
+  assert.doesNotMatch(said(meant), /server moved/);
 });
 
 await test("A cone that cannot reach its foe without burning a friend asks the player first; named with the foe, the friend burns.", async () => {

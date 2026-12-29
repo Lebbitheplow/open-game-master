@@ -123,11 +123,12 @@ await test("Heightened Spell on an area: one creature it catches saves at disadv
   assert.equal(two.success, true, "the second creature saves as it would");
   assert.equal(two.heightened, undefined);
   assert.ok(!sheetOf(sorcerer).conditions.some((entry) => entry.startsWith("metamagic")), "the points bought one spell");
-  // Two characters caught, one of them on the other side: it is the foe's.
+  // Two characters named, one of them on the other side: it is the foe's, and
+  // not the goblin's who stands in the fire too, unnamed and hardier.
   moveToSide(world.campaign(), hero.id, "foe");
   await pay("Heightened Spell");
-  const caught = ok(await sameTurn("aoe_damage", { casterCharacterId: sorcerer.id, spell: "Fireball", level: 3, characterIds: [friend.id, hero.id] }, 3, 3, 3, 3, 3, 3, 3, 3, 19, 19, 2));
-  assert.deepEqual(caught.results.map((entry) => [entry.success, Boolean(entry.heightened)]), [[true, false], [false, true]], JSON.stringify(caught.results));
+  const caught = ok(await sameTurn("aoe_damage", { casterCharacterId: sorcerer.id, spell: "Fireball", level: 3, characterIds: [friend.id, hero.id] }, 3, 3, 3, 3, 3, 3, 3, 3, 19, 19, 2, 19));
+  assert.deepEqual(caught.results.map((entry) => [entry.target, entry.success, Boolean(entry.heightened)]), [[first.displayName, true, false], [hero.name, false, true], [friend.name, true, false]], JSON.stringify(caught.results));
 });
 
 await test("Heightened Spell on an area that catches nobody yet waits for the first creature that saves against it", async () => {

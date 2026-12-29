@@ -7,10 +7,12 @@
 //   - with a square picked, the area is laid there and catches who stands in
 //     it. A creature named outside it is left out, and the answer says so. If
 //     a friend nobody named would burn and a placement beside it holds the
-//     same foes without them, that one is used;
+//     same foes, named or not, without them, that one is used. Not on a square
+//     the player's own card picked: they saw who stood in it;
 //   - with none picked, the area goes where it holds everyone named, or every
-//     foe named when it cannot hold the friends as well, with as few other
-//     creatures in it as the squares allow;
+//     foe named when it cannot hold the friends as well: centred on the first
+//     of them, or as near to that as keeps it off a friend. Another foe beside
+//     them is caught as at any table, never aimed around;
 //   - an area that misses the foes it names is refused, and so is one that
 //     can only be laid over a friend nobody named: that is the player's call.
 //
@@ -22,8 +24,11 @@ import { zoneRowFor, type ZoneNamed } from "@/lib/battlemap/zones-spells";
 import { getBattleMapForEncounter, listStandings } from "@/lib/db/battle-maps";
 import { getEnemy, type Encounter } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
+import { isPetToken, petRefParts } from "@/lib/battlemap/pet-ref";
 import { areaProblem, beyondRange, feetFromCaster, standingIn } from "@/lib/dm/aoe-shape";
 import { sideOf } from "@/lib/dm/combatant";
+import { petOfRef } from "@/lib/dm/pet-on-board";
+import { tilesApart } from "@/lib/dm/board-reach";
 import type { ToolError } from "@/lib/dm/tool-errors";
 
 type Named = { id: string; name: string };
@@ -31,6 +36,8 @@ type Named = { id: string; name: string };
 export type LaidArea = {
   enemyIds: string[];
   characterIds: string[];
+  // The pets it holds on squares of their own, by board ref (pet-ref.ts).
+  petRefs: string[];
   echoes: string[];
   // Where the server put it, when it picked or moved the point itself.
   at?: XY;
@@ -51,7 +58,7 @@ export function zoneAreaShape(spell: ZoneNamed): AreaShape | null {
 }
 
 type Placement = { at?: XY; toward?: XY };
-type Caught = { place: Placement; enemyIds: string[]; characterIds: string[]; echoes: string[]; ids: Set<string> };
+type Caught = { place: Placement; enemyIds: string[]; characterIds: string[]; petRefs: string[]; echoes: string[]; ids: Set<string> };
 
 const listed = (names: string[]) => (names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : (names[0] ?? ""));
 
@@ -76,6 +83,8 @@ export function layPlayersArea(input: {
   foes: Named[];
   friends: Named[];
   placement: Placement;
+  // The placement is the one on the player's own card (card-aim.ts).
+  chosen?: boolean;
   // Whether the area does anything to a creature standing in it as it is laid
   // (a Web does not): one that does catches the unnamed as well.
   catchesAll: boolean;
@@ -98,15 +107,22 @@ export function layPlayersArea(input: {
     return null;
   }
   const casterAt = casterToken ? { x: casterToken.x, y: casterToken.y } : null;
-  const nameOf = (id: string) => getEnemy(id)?.displayName ?? getSheetById(id)?.name ?? id;
-  const isFriend = (id: string) => friends.some((entry) => entry.id === id) || (Boolean(getSheetById(id)) && !getSheetById(id)?.deathSaves?.dead) || (Boolean(getEnemy(id)) && sideOf(encounter, "enemy", id) === "party");
+  const nameOf = (id: string) => getEnemy(id)?.displayName ?? getSheetById(id)?.name ?? petOfRef(id)?.pet.name ?? id;
+  const isFriend = (id: string) => friends.some((entry) => entry.id === id) || (Boolean(getSheetById(id)) && !getSheetById(id)?.deathSaves?.dead) || (Boolean(getEnemy(id)) && sideOf(encounter, "enemy", id) === "party") || (Boolean(petOfRef(id)) && sideOf(encounter, "sheet", id) === "party");
+  // Whoever names a character names the pet at their side with them.
   const named = new Set([...foes, ...friends].map((entry) => entry.id));
+  for (const token of tokens) {
+    const owner = isPetToken(token) ? tokenOf(petRefParts(token.refId)?.ownerId ?? "") : null;
+    if (owner && named.has(owner.refId) && tilesApart(token, owner) <= 1) {
+      named.add(token.refId);
+    }
+  }
 
   const caughtAt = (place: Placement): Caught | null => {
     const cells = blastCells(map, area, { caster: casterAt, ...place });
     if (!cells) return null;
     const inside = standingIn(map.width, tokens, new Set(cells), { skip: area.self ? input.caster.id : null, spareParty: false });
-    return { place, ...inside, ids: new Set([...inside.enemyIds, ...inside.characterIds]) };
+    return { place, ...inside, ids: new Set([...inside.enemyIds, ...inside.characterIds, ...inside.petRefs]) };
   };
   // The creatures nobody named that one placement would catch as well.
   const strangers = (caught: Caught) => {
@@ -114,7 +130,7 @@ export function layPlayersArea(input: {
     const extra = [...caught.ids].filter((id) => !named.has(id));
     const close = extra.filter(isFriend);
     const spared = new Set(input.spares([...friends.map((entry) => entry.id), ...close]));
-    return { friends: close.filter((id) => !spared.has(id)), foes: extra.filter((id) => !isFriend(id) && Boolean(getEnemy(id))) };
+    return { friends: close.filter((id) => !spared.has(id)), foes: extra.filter((id) => !isFriend(id) && Boolean(getEnemy(id) ?? petOfRef(id))) };
   };
   const holds = (caught: Caught, wanted: Named[]) => wanted.every((entry) => caught.ids.has(entry.id));
 
@@ -137,8 +153,7 @@ export function layPlayersArea(input: {
     const far = (at: XY) => Math.hypot(at.x - near.x, at.y - near.y);
     return out.sort((a, b) => far(a) - far(b)).map((at) => ({ at }));
   };
-  // The placement that holds them all with the fewest friends in it, then
-  // the fewest other creatures.
+  // The placement that holds them all with the fewest friends in it.
   const best = (wanted: Named[], near?: XY): Caught | null => {
     let found: { caught: Caught; cost: number } | null = null;
     for (const place of placements(tokenOf(wanted[0].id)!, near)) {
@@ -146,7 +161,7 @@ export function layPlayersArea(input: {
       if (!caught || !holds(caught, wanted)) continue;
       const extra = strangers(caught);
       const keptOut = friends.filter((entry) => !wanted.includes(entry) && caught.ids.has(entry.id)).length;
-      const cost = (extra.friends.length * 100 + keptOut) * 100 + extra.foes.length;
+      const cost = extra.friends.length * 100 + keptOut;
       if (!found || cost < found.cost) found = { caught, cost };
       if (!cost) break;
     }
@@ -158,11 +173,18 @@ export function layPlayersArea(input: {
     const takes = (id: string) => (area.choose || !input.catchesAll ? named.has(id) : named.has(id) || extra.friends.includes(id) || extra.foes.includes(id) || input.spares([id]).includes(id));
     const out = [...foes, ...friends].filter((entry) => !caught.ids.has(entry.id));
     const more = [...extra.friends, ...extra.foes].map(nameOf);
+    // The creatures named keep the call's order, ahead of whoever else stands
+    // there: Heightened Spell and Radiant Soul fall on the first of them
+    // (aoe-damage.ts), who is the one the player aimed at.
+    const order = [...foes, ...friends].map((entry) => entry.id);
+    const placeOf = (id: string) => (order.includes(id) ? order.indexOf(id) : order.length);
+    const taken = (ids: string[]) => ids.filter(takes).sort((a, b) => placeOf(a) - placeOf(b));
     const where = caught.place.at ? ` centred on (${caught.place.at.x}, ${caught.place.at.y})` : "";
     const size = `${area.feet}-foot ${area.shape}`;
     return {
-      enemyIds: caught.enemyIds.filter(takes),
-      characterIds: caught.characterIds.filter(takes),
+      enemyIds: taken(caught.enemyIds),
+      characterIds: taken(caught.characterIds),
+      petRefs: caught.petRefs.filter(takes),
       echoes: input.catchesAll ? caught.echoes : [],
       ...(moved ? caught.place : {}),
       notes: [
@@ -196,11 +218,12 @@ export function layPlayersArea(input: {
         retry: true,
       };
     }
-    if (strangers(caught).friends.length && hit.length === wanted.length) {
-      const beside = best([...foes, ...friends].filter((entry) => caught.ids.has(entry.id)), at);
+    const inIt = strangers(caught);
+    if (!input.chosen && inIt.friends.length && hit.length === wanted.length) {
+      const beside = best([...[...foes, ...friends].filter((entry) => caught.ids.has(entry.id)), ...inIt.foes.map((id) => ({ id, name: nameOf(id) }))], at);
       if (beside && !strangers(beside).friends.length) {
         const laid = answer(beside, true, wanted);
-        const from = strangers(caught).friends.map(nameOf);
+        const from = inIt.friends.map(nameOf);
         return { ...laid, notes: [`The server moved ${label}${beside.place.at ? ` to (${beside.place.at.x}, ${beside.place.at.y})` : ""}, where it holds the same creatures without ${listed(from)}.`, ...laid.notes] };
       }
     }

@@ -24,6 +24,8 @@ await test("The run's told transformations are caught, whoever else the passage 
     "Wren pads the edge of the chamber on wolf paws, breathing in the cold.",
     "Wren folds down into the shape of a brown bear and shoulders the door aside.",
     "Wren becomes a wolf between one breath and the next.",
+    "Wren folds her body into the shape of a wolf.",
+    "Wren turns herself into a wolf.",
   ]) {
     assert.ok(told(line), line);
   }
@@ -43,6 +45,8 @@ await test("A shape left, wished for, refused, spoken of or worn by someone else
     "The witch turns into a wolf and Wren steps back.",
     "\"Wren turns into a wolf when she is cross,\" says Isk.",
     "Wren moves like a wolf through the reeds.",
+    "Wren turns the goblin into a wolf.",
+    "Wren lifts her staff and turns Isk into a giant ape.",
   ]) {
     assert.equal(told(line), null, line);
   }
@@ -56,6 +60,11 @@ await test("The player's own words name the shape: the feature and one beast wit
   assert.equal(asked("Wild Shape: wolf or black bear, whichever is quicker."), null);
   assert.equal(asked("Wild Shape: Dire Wolf!"), null);
   assert.equal(asked("The wolf looks at Wren. She waits."), null);
+  // What waits for something is not done yet, and would cost a use.
+  assert.equal(asked("If he comes at me I use Wild Shape into a wolf."), null);
+  assert.equal(asked("I creep closer. Once we are inside I'll use Wild Shape to become a wolf."), null);
+  assert.equal(formAsked(["Wenn er angreift, nutze ich Wild Shape: Wolf."], { feature: ["Wild Shape"], forms: FORMS, open: OPEN, language: "german" }), null);
+  assert.equal(asked("I look round. I use Wild Shape. I become a wolf."), "Wolf");
   assert.equal(formNamed("a dire wolf", FORMS, "english"), "Dire Wolf");
 });
 

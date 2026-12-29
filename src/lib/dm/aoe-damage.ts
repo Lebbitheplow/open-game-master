@@ -246,6 +246,8 @@ export function handleAoeDamage(
   // misses the foes it names is refused before anything is spent. A held area
   // coming again strikes the creatures named where they stand.
   const laidNotes: string[] = [];
+  // Whom the call named, where the board then caught others beside them.
+  const aimedAt = new Set<string>();
   // Only friends named for a spell whose card aims at a foe: the card's own
   // aim is the player's, and is read off it (card-aim.ts).
   if (named && !enemyTargets.length && pcTargets.length && args.spell && args.casterCharacterId && !args.casterEnemyId) {
@@ -261,6 +263,9 @@ export function handleAoeDamage(
   }
   const laidBy = named && args.spell && args.casterCharacterId && !args.casterEnemyId ? resolveSheetRef(args.casterCharacterId, sheets, sheetsById) : null;
   if (laidBy && args.spell && engineSpell && !freeRepeatOf(campaign, laidBy.id, args.spell)) {
+    const placement = zonePlacement(args);
+    const picked = cardAimOf(campaign.id, laidBy.id, args.spell)?.at;
+    const map = getBattleMapForEncounter(encounter.id);
     const laid = layNamedArea(campaign, encounter, {
       caster: getSheetById(laidBy.id) ?? laidBy,
       spell: args.spell,
@@ -268,7 +273,10 @@ export function handleAoeDamage(
       slotLevel: args.level ?? null,
       enemies: enemyTargets,
       characters: pcTargets,
-      placement: zonePlacement(args),
+      // One with no square of its own (a ridden drake) is where its owner is.
+      pets: petTargets.filter((ref) => map && getTokenByRef(map.id, ref)?.refId === ref).map((ref) => ({ id: ref, name: petOfRef(ref)?.pet.name ?? ref })),
+      placement,
+      chosen: Boolean(picked && placement.at && picked.x === placement.at.x && picked.y === placement.at.y),
       spared: args.sparedCharacterIds,
     });
     if (laid && "error" in laid) {
@@ -276,10 +284,12 @@ export function handleAoeDamage(
     }
     if (laid) {
       caughtByArea = true;
+      [...enemyTargets, ...pcTargets].forEach((entry) => aimedAt.add(entry.id));
       echoesCaught = laid.echoes;
       laidNotes.push(...laid.notes);
       enemyTargets.splice(0, enemyTargets.length);
       pcTargets.splice(0, pcTargets.length);
+      petTargets.splice(0, petTargets.length, ...laid.petRefs);
       for (const id of [...laid.enemyIds, ...laid.characterIds]) {
         addRef(id);
       }
@@ -792,7 +802,8 @@ export function handleAoeDamage(
   };
   // Heightened Spell paid for this cast: "give one target of the spell
   // disadvantage on its first saving throw made against the spell"
-  // (mt-srd-metamagic.ts). One of the caster's foes if it caught any.
+  // (mt-srd-metamagic.ts). One of the caster's foes if it caught any, and of
+  // those one the player named before whoever else stands in the area.
   const heightenedId = (() => {
     const caster = plan && !plan.noSave ? getSheetById(plan.caster.id) : null;
     if (!plan || !caster || repeating || !metamagicPaid(caster).heightened) {
@@ -805,7 +816,8 @@ export function handleAoeDamage(
         .map((sheet) => ({ id: sheet.id, maxHp: sheet.maxHp, foe: hostileTo(encounter, { kind: "sheet", id: caster.id }, { kind: "sheet", id: sheet.id }) })),
     ];
     const foes = savers.filter((entry) => entry.foe);
-    const one = heightenedOne(foes.length ? foes : savers, !caughtByArea);
+    const aimed = foes.filter((entry) => aimedAt.has(entry.id));
+    const one = aimed.length ? heightenedOne(aimed, true) : heightenedOne(foes.length ? foes : savers, !caughtByArea);
     return one && heightenedSave(campaign, caster.id).disadvantage ? one : null;
   })();
   // Enemy saves roll silently from stat blocks; results ride the table.
@@ -1017,10 +1029,12 @@ export function handleAoeDamage(
   // (src/lib/dm/aoe-characters.ts).
   // The pets it catches: those it was found or said to hold, and with none
   // said, one at the heel of a character it caught, where the placement the
-  // call names holds it too and the spell affects its kind.
+  // call names holds it too and the spell affects its kind. One ridden has
+  // no square of its own, and is caught with its rider.
   const atHeel = (refId: string): boolean => {
-    const found = petTargets.length || caughtByArea ? null : petOfRef(refId);
-    const token = found && map ? getTokenByRef(map.id, refId) : null;
+    const token = map ? getTokenByRef(map.id, refId) : null;
+    const ridden = Boolean(token) && token?.refId !== refId;
+    const found = (petTargets.length || caughtByArea) && !ridden ? null : petOfRef(refId);
     const leader = found && map ? getTokenByRef(map.id, found.owner.id) : null;
     if (!found || (areaTypes?.length && !areaTypes.some((wanted) => textKey(petCreatureType(found.pet)).includes(textKey(wanted))))) {
       return false;
