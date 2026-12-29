@@ -22,7 +22,7 @@
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { cutPieces } from "./quote-logic.ts";
 
-const SENTENCE = /[^.!?\n]+(?:[.!?]+["'”’)\]]*)?\s*|\s+/gu;
+const SENTENCE = /[^.!?\n]+(?:[.!?]+["'”’)\]*_]*)?\s*|\s+/gu;
 const SPEECH_MARK = /["“”„«»]/;
 const OUT_OF_CHARACTER = /^[\s*_(>[]*ooc\b/i;
 
@@ -44,10 +44,40 @@ const ENGINE_WORDS = new RegExp(
     "\\bholds the others for now\\b",
     "\\bthe (?:server|engine) (?:has |had |already )?(?:resolved|rolled|recorded|tracked|enforced|applied|treats|blocks|records|tracks|enforces|resolves|applies)\\b",
     "\\bthe game state\\b",
+    // The next group is from the full arc run of 2026-12-28 (#64, #71): the
+    // GM's working notes, the sheet's and the rulebook's words, and a turn
+    // order read out as one.
+    "^[\\s*_]*(?:now,? )?let me (?!know\\b)\\p{L}+",
+    "^[\\s*_]*(?:the fight is paid|now,? (?:for )?the aftermath|the table is reading|the party is split)(?=[.:!]|$)",
+    "\\bon (?:her|his|their|the|your) spell list\\b",
+    "\\bhas no such spell\\b",
+    "\\b(?:STR|DEX|CON|INT|WIS|CHA) (?:save|check|saving throw)s?\\b",
+    "\\btoo soon (?:since|to count)\\b[^.!?\\n]*\\b(?:rest|sleep)\\b",
+    "\\bcounts? as an? (?:short|long) rest\\b",
+    "\\bfull long rest\\b",
+    "\\bserver of the\\b",
+    "\\bfor an? \\p{L}+ of (?:her|his|their|your) level\\b",
+    "\\bact before [^.!?\\n]{1,40}\\bturn\\b",
+    "\\bturn resolves\\b",
+    "\\bwas declared but\\b",
+    "\\bspell was never cast\\b",
+    "\\bnothing (?:(?:was|is|has been) )?spent(?=[.,!]|$)",
+    "\\b(?:is|are) (?:still )?(?:indifferent|hostile|friendly) to the party\\b",
   ].join("|"),
-  "i",
+  "iu",
 );
 
+// Words of the engine's inside a sentence that is otherwise the story's: they
+// go and the sentence stays.
+const TUCKED_IN: readonly [RegExp, string][] = [
+  // "at twenty-five on the stealth ladder he crosses the last hundred yards"
+  [/(?<!\p{L})at [\p{L}\d-]+ on the \p{L}+ ladder,? /giu, ""],
+  // "She is indifferent to them, guarded, and she has no reason yet ..."
+  [/(?<!\p{L})(is|are) (?:still )?(?:indifferent|hostile|friendly) to (?:them|you|the party), (?=\p{L}+(?:,| and))/giu, "$1 "],
+];
+
+// A clause this long told something before the engine's words began.
+const STORY_WORDS = 7;
 const DASH = /\s*[\u2014\u2013]\s*/;
 const END = /[.!?]+["'”’)\]]*\s*$/;
 
@@ -56,6 +86,19 @@ const END = /[.!?]+["'”’)\]]*\s*$/;
 function toldWithout(sentence: string): string {
   const tail = /\s*$/.exec(sentence)?.[0] ?? "";
   const body = sentence.slice(0, sentence.length - tail.length);
+  // The story ran on into it: "The road runs flat and grey for the first hour
+  // of the march, and then the server of the day stops them: ...".
+  const from = ENGINE_WORDS.exec(body)?.index ?? 0;
+  const turn = [...body.slice(0, from).matchAll(/[,;:] (?:and |but )?(?:then )?|\s*[\u2014\u2013]\s*/gu)].at(-1);
+  const head = turn && /^[;:]|(?:and|but|then) $/.test(turn[0]) ? body.slice(0, turn.index) : "";
+  if ((head.match(/\p{L}+/gu)?.length ?? 0) >= STORY_WORDS && !DASH.test(body)) {
+    return `${head}.${tail}`;
+  }
+  // Both halves of "Wren has no such spell, no Fog Cloud on her list" are the
+  // sheet's; the second alone could be a guest list's.
+  if (/\bhas no such spell\b/i.test(body)) {
+    return tail;
+  }
   const parts = body.split(DASH);
   const kept = parts.filter((part) => !ENGINE_WORDS.test(part));
   if (!kept.length || kept.length === parts.length || !kept.join("").trim()) {
@@ -72,17 +115,21 @@ function toldWithout(sentence: string): string {
 }
 
 export function withoutEngineTalk(text: string, language: TableLanguage): string {
-  if (language !== "english" || !ENGINE_WORDS.test(text)) {
+  if (language !== "english") {
     return text;
   }
   const paragraphs = text.split(/(\n{2,})/);
   const out = paragraphs.map((paragraph) => {
-    if (OUT_OF_CHARACTER.test(paragraph) || !ENGINE_WORDS.test(paragraph)) {
+    if (OUT_OF_CHARACTER.test(paragraph)) {
       return paragraph;
     }
     let told = "";
     for (const piece of cutPieces(paragraph, SENTENCE)) {
-      told += ENGINE_WORDS.test(piece.text) && !SPEECH_MARK.test(piece.text) ? toldWithout(piece.text) : piece.text;
+      const said = SPEECH_MARK.test(piece.text) ? piece.text : TUCKED_IN.reduce((sentence, [words, left]) => sentence.replace(words, left), piece.text);
+      told += ENGINE_WORDS.test(said) && !SPEECH_MARK.test(said) ? toldWithout(said) : said;
+    }
+    if (told === paragraph) {
+      return paragraph;
     }
     return told.replace(/^[ \t]+/, "").replace(/[ \t]{2,}/g, " ").trimEnd();
   });

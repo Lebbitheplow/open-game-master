@@ -64,6 +64,53 @@ check("the story's own maps, rolls, tables and servers stay", () => {
   }
 });
 
+check("the GM's notes, the sheet's words and a turn order read out go (full arc run 2026-12-28, #64)", () => {
+  const story = "The yard is quiet, and the banner over the eastern quarters still burns.";
+  for (const told of [
+    "Let me place them properly in the new area and tick what's been accomplished.",
+    "The fight is paid. Now the aftermath.",
+    "The table is reading.",
+    "Nothing was spent.",
+    "Soldier 1, Soldier 3, and Soldier 4 all act before Isk's turn resolves. Let me resolve them in order.",
+    "The rest was too soon to count as a full night's sleep, so the eight hours count as a short rest.",
+    "It is too soon since the last long rest — the eight hours count as a short rest, and each of you chooses how many hit dice you spend on your own sheet, or tell me a number; a full long rest will count again from the next night on.",
+    "The party is split: Ode, Isk and Wren at the monastery and the market row.",
+    "Wren has no such spell — no Fog Cloud on her list, and nothing in the druid's pack that thins or thickens the air.",
+  ]) {
+    assert.equal(tidy(`${told} ${story}`), story, told);
+    assert.equal(tidy(`${story} ${told}`), story, told);
+  }
+});
+
+check("a sentence that tells the story as well keeps what it tells", () => {
+  for (const [told, left] of [
+    ["The road runs flat and grey for the first hour of the march, and then the server of the day stops them: the clock stands at eight in the morning, and a full day's march from here would run an hour past the eight-hour mark.", "The road runs flat and grey for the first hour of the march."],
+    ["At twenty-five on the stealth ladder he crosses the last hundred yards.", "he crosses the last hundred yards."],
+    ["She is indifferent to them, guarded, and she has no reason yet to hand over a year of work.", "She is guarded, and she has no reason yet to hand over a year of work."],
+    ["She is still hostile to the party as a whole — she has no reason to trust the people who came up out of the fog with blood on them — but she stands aside for Sarnivax.", "She has no reason to trust the people who came up out of the fog with blood on them — but she stands aside for Sarnivax."],
+    ["Wren's wild shape is refused — a dire wolf is too big for a druid of her level.", "Wren's wild shape is refused."],
+    ["Pass without Trace did not take — the lattice opened and she climbed, but the spell was never cast.", "Pass without Trace did not take."],
+    ["**The party is split: Sarnivax in the tent; Isk in the passage under it.** What do they do?", "What do they do?"],
+  ]) {
+    assert.equal(tidy(told), left, told);
+  }
+});
+
+check("story that only sounds like a note stays", () => {
+  for (const told of [
+    "The ferryman runs a finger down the page: her name is not on the list.",
+    "\"Let me through,\" Ode says, and the sentry does not move.",
+    "The innkeeper is friendly to them, and to anyone else with coin.",
+    "She saves her strength for the climb.",
+    "It is too soon to say whether the fever has broken.",
+    "Every coin was spent before the bell rang.",
+    "The party is split over it, and nobody sleeps well.",
+    "They rest a while, and the long road waits.",
+  ]) {
+    assert.equal(tidy(told), told, told);
+  }
+});
+
 check("an out-of-character answer may speak of the rules", () => {
   const told = "(ooc) You're right: the Mage Armor from this morning was still running, so no slot was spent for the second casting once it is put back.\n\nThe gallery is quiet.";
   assert.equal(tidy(told), told);
