@@ -7,6 +7,8 @@ import { getActiveEncounter, listEnemies, orderEntryId } from "@/lib/db/encounte
 import { budgetApplies } from "@/lib/dm/action-budget";
 import { listCastNpcs, npcNamedIn } from "@/lib/db/npcs";
 import { listFactions } from "@/lib/db/factions";
+import { listRecentMessages } from "@/lib/db/messages";
+import { listRollsSince } from "@/lib/db/rolls";
 import { getSheetById } from "@/lib/db/sheets";
 import { grappledBy } from "@/lib/dm/drag";
 import { justRested } from "@/lib/db/clock";
@@ -23,6 +25,7 @@ import {
   collectExchanges,
   guardOutcomes,
   normalizeSpellName,
+  type EarlierSwing,
   type GuardMessage,
   type LiveState,
   type ResolvedOutcomes,
@@ -82,6 +85,28 @@ export function leveledSpellNames(): ReadonlySet<string> {
 
 // The running fight's enemies as they stand now, after every call this
 // turn made: what a tool-less kill or a refused attack is checked against.
+// The swings the server rolled since the GM's last narration was stored: the
+// enemies it played itself when their turn was skipped (encounter-tools.ts
+// advanceAfterTurn), after the story they belong to was already told. Telling
+// one now is telling what happened: the Curator's slam on Isk, 23 damage by the
+// table note above the turn, was sent back twice as a blow nobody rolled (full
+// arc run 2026-12-28).
+function swingsSinceTold(campaignId: string, encounter: NonNullable<ReturnType<typeof getActiveEncounter>>): EarlierSwing[] {
+  const told = listRecentMessages(campaignId, 40).findLast((message) => message.authorType === "dm");
+  const since = told && told.createdAt > encounter.createdAt ? told.createdAt : encounter.createdAt;
+  const enemies = new Map(listEnemies(encounter.id).map((enemy) => [enemy.id, enemy.displayName]));
+  const thrown = listRollsSince(campaignId, since).flatMap((roll) => {
+    const target = roll.targetEnemyId ? enemies.get(roll.targetEnemyId) : roll.characterId ? getSheetById(roll.characterId)?.name : undefined;
+    return target && roll.attacker?.kind === "enemy" && (roll.kind === "attack" || roll.kind === "damage") ? [{ roll, target, by: roll.attacker.name }] : [];
+  });
+  // An enemy's attack row holds no verdict: it hit when its damage follows.
+  return thrown.map((swing, at) => {
+    const next = thrown[at + 1];
+    const hit = swing.roll.kind === "damage" || (next?.roll.kind === "damage" && next.by === swing.by && next.target === swing.target);
+    return { target: swing.target, by: swing.by, hit, ...(swing.roll.kind === "damage" ? { damage: swing.roll.total } : {}) };
+  });
+}
+
 export function liveStateFor(campaignId: string): LiveState | null {
   const encounter = getActiveEncounter(campaignId);
   if (!encounter) {
@@ -91,6 +116,7 @@ export function liveStateFor(campaignId: string): LiveState | null {
   // from an earlier turn says nothing about this one.
   const current = encounter.orderReady ? encounter.order[encounter.turnIndex] : undefined;
   const struck = current && budgetApplies(encounter.turnBudget, orderEntryId(current), encounter.round) ? encounter.turnBudget.struck : undefined;
+  const untold = swingsSinceTold(campaignId, encounter);
   // Who of the party holds a foe in a grapple, for a grapple the prose
   // breaks with no escape rolled (engine-boundary.ts brokenGrapples).
   const holders = encounter.order.flatMap((entry) => (entry.kind === "pc" && entry.characterId ? [{ id: entry.characterId, name: entry.name }] : []));
@@ -106,7 +132,7 @@ export function liveStateFor(campaignId: string): LiveState | null {
         ...(holder ? { heldBy: holder.name } : {}),
       };
     }),
-    ...(struck?.length ? { struck } : {}),
+    ...(struck?.length || untold.length ? { struck: [...(struck ?? []), ...untold] } : {}),
     // The party's fighters, so a blow the prose lands on one of them is
     // checked like a blow on an enemy (engine-boundary.ts unrolledBlowOn).
     // With their hit points, so a drop the prose alone tells of one of them

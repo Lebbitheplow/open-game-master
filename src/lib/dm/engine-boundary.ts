@@ -13,6 +13,7 @@
 // mutates mechanical state; a detection at most costs one corrective model call.
 
 import type { NarrationClaim } from "./claims-logic.ts";
+import { ownSwing } from "./claim-facts-logic.ts";
 import type { MadeRoll } from "./rolls.ts";
 import { FIGHT_BEGUN_NOTE, RIGHT_NOW_HEADING, THIS_FIGHT_HEADING, THIS_MOMENT_HEADING, THIS_ROUND_HEADING, THIS_TURN_HEADING } from "../prompt-boundary.ts";
 import { textKey, WORD_CHAR, words } from "../language/text-logic.ts";
@@ -122,7 +123,8 @@ export type LiveEnemy = { id: string; name: string; hp: number; maxHp: number; s
 // The attacks the acting combatant's turn rolled before this DM reply
 // (action-budget.ts TurnBudget.struck): a player's later word in the same
 // turn gets narration that may recall them ("your blade already bit").
-export type EarlierSwing = { target: string; hit: boolean; damage?: number };
+// `by`: who swung, where the record says.
+export type EarlierSwing = { target: string; hit: boolean; damage?: number; by?: string };
 // `party`: the characters fighting for the party, by sheet id and name. A
 // blow the prose lands on one of them with no enemy call behind it is no
 // blow (issue 931: the guard's round-1 hit on the hero was told again as new
@@ -164,6 +166,15 @@ export type ResolvedOutcomes = {
   // The party's fighters in a running fight, by the key a creature is given
   // (normalizeCreatureName), with their sheet id and name (LiveState.party).
   party?: Map<string, { id: string; display: string; hp?: number; out?: boolean }>;
+  // Everyone who rolled an attack this turn, by their key: a claim that files
+  // one of them as the target of their own swing is no blow on them
+  // (claim-facts-logic.ts ownSwing).
+  strikers?: Set<string>;
+  // Whether a result of this turn made creatures save (a burst, a breath): who
+  // it did not reach was never attacked, so nobody missed them.
+  area?: boolean;
+  // Prose is judged by English phrasings at an English table only.
+  english?: boolean;
 };
 
 function parseJsonObject(raw: unknown): Record<string, unknown> | null {
@@ -462,6 +473,14 @@ export function resolveOutcomes(
   const spends: ResolvedOutcomes["spends"] = [];
   const refusedTargets: string[] = [];
   const targeted = new Set<string>();
+  const strikers = new Set<string>();
+  const strikes = (name: unknown) => {
+    const key = typeof name === "string" ? normalizeCreatureName(name, language) : "";
+    if (key.length >= 3) {
+      strikers.add(key);
+    }
+  };
+  let area = false;
   let toolResultCount = 0;
 
   // A call carrying a declaration's parts is read part by part, each as the
@@ -506,6 +525,13 @@ export function resolveOutcomes(
     }
     walkCreatures(result, creatures, language);
     walkTargets(result, targeted, language);
+    // enemy_attack's answer names only the target; the call names who swung.
+    if (exchange.name === "enemy_attack") {
+      strikes(live?.enemies.find((enemy) => enemy.id === args.enemyId)?.name);
+    } else {
+      strikes(result.attacker);
+    }
+    area ||= exchange.name === "aoe_damage" || Array.isArray(result.saves);
     // An opportunity attack a walk drew is said as a line, not a record
     // (opportunity.ts: "Goblin 1 takes an opportunity attack as Lament
     // Greaves pulls away and misses (8 vs AC 19)."): the walker it struck at
@@ -563,6 +589,7 @@ export function resolveOutcomes(
   // attacked is ruled on those alone.
   const fromReply = new Set(attacks.keys());
   for (const swing of live?.struck ?? []) {
+    strikes(swing.by);
     const key = normalizeCreatureName(swing.target, language);
     if (key.length < 3 || fromReply.has(key)) {
       continue;
@@ -675,6 +702,9 @@ export function resolveOutcomes(
     toolResultCount,
     touched,
     ...(party.size ? { party } : {}),
+    strikers,
+    area,
+    english: language === "english",
   };
 }
 
@@ -740,7 +770,33 @@ function namesakesStanding(creature: CreatureFact): string | null {
   return `${names.join(" and ")} ${judged.length === 1 ? "is" : "are"}`;
 }
 
-export function ruleClaims(claims: readonly NarrationClaim[], outcomes: ResolvedOutcomes): Contradiction[] {
+// The claims without the blows that were never told on anyone (full arc run
+// 2026-12-28): an attacker filed as the target of their own swing, somebody a
+// burst did not reach filed as missed, and what a hit failed to do besides (a
+// stun held off, a push that did not take) filed as the hit missing.
+function toldBlows(claims: readonly NarrationClaim[], outcomes: ResolvedOutcomes): NarrationClaim[] {
+  const landed = new Set(claims.flatMap((claim) => (claim.kind === "hit" ? [claim.target] : [])));
+  const fighters = [...[...outcomes.creatures.values()].map((creature) => creature.display), ...[...(outcomes.party?.values() ?? [])].map((member) => member.display)];
+  return claims.filter((claim) => {
+    if (claim.kind !== "hit" && claim.kind !== "miss") {
+      return true;
+    }
+    if (outcomes.english && outcomes.strikers?.has(claim.target)) {
+      const display = outcomes.creatures.get(claim.target)?.display ?? outcomes.party?.get(claim.target)?.display ?? claim.target;
+      if (ownSwing(claim.quote, display, fighters)) {
+        return false;
+      }
+    }
+    const attack = outcomes.attacks.get(claim.target);
+    if (claim.kind === "miss" && attack?.hit && !attack.refused && landed.has(claim.target)) {
+      return false;
+    }
+    return !(claim.kind === "miss" && !attack && outcomes.area);
+  });
+}
+
+export function ruleClaims(told: readonly NarrationClaim[], outcomes: ResolvedOutcomes): Contradiction[] {
+  const claims = toldBlows(told, outcomes);
   const found: Contradiction[] = [];
   const seen = new Set<string>();
   const add = (contradiction: Contradiction) => {
@@ -1160,7 +1216,7 @@ function unrolledBlowOn(target: string, outcomes: ResolvedOutcomes): string | nu
 // The first blow the prose alone resolved, and whether it fell on one of the
 // party (an enemy's blow, whose tool is enemy_attack) rather than on a foe.
 export function unrolledBlowAt(claims: readonly NarrationClaim[], outcomes: ResolvedOutcomes): { quote: string; onParty: boolean } | null {
-  for (const claim of claims) {
+  for (const claim of toldBlows(claims, outcomes)) {
     if ((claim.kind === "hit" || claim.kind === "miss") && !outcomes.attacks.has(claim.target) && unrolledBlowOn(claim.target, outcomes)) {
       return { quote: claim.quote, onParty: !outcomes.creatures.has(claim.target) && Boolean(outcomes.party?.has(claim.target)) };
     }
