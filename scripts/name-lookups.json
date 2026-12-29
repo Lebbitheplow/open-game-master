@@ -9,6 +9,7 @@
     "authoring": "the workshop's and WorldForge's authoring tools, which read what an author writes as they go"
   },
   "sites": {
+    "lib/dm/rest-until-logic.ts#partial": [["pattern",5,"fixed words for the morning, for a night and for resting in a player's sentence or a call's reason (when a rest ends): no record is named"]],
     "lib/dm/planned-foes-logic.ts#helper": [["search",1,"a monster name a GM sends, read against the foes the story's plan names (plannedFoeNamed): a boss by its name's own words, a fight step by the words it would be ticked by; a miss answers unknown monster as before, a wrong hit fields the plan's creature under the GM's name for it"]],
     "lib/dm/planned-foes-logic.ts#fallback": [["search",1,"a monster name a GM sends, read against the foes the story's plan names (plannedFoeNamed): a boss by its name's own words, a fight step by the words it would be ticked by; a miss answers unknown monster as before, a wrong hit fields the plan's creature under the GM's name for it"]],
     "lib/dm/planned-foes-logic.ts#first": [["search",1,"a monster name a GM sends, read against the foes the story's plan names (plannedFoeNamed): a boss by its name's own words, a fight step by the words it would be ticked by; a miss answers unknown monster as before, a wrong hit fields the plan's creature under the GM's name for it"]],

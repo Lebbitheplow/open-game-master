@@ -6,6 +6,11 @@
 // between-state.ts is. Every field is optional and bounded; a clock written
 // before them reads as nobody on the march and nothing struck.
 
+// How long a broken-off rest waits to go on (brokenRest). SRD 5.1, Resting:
+// an interruption of under an hour of fighting or walking does not undo a long
+// rest, and the same hour is what the table has to come back to it.
+export const REST_GOES_ON_MINUTES = 60;
+
 export type MarchState = {
   // The pace the party is marching at, set by travel and cleared when they
   // stop (a rest, pass_time). check_notice reads it: a fast pace is -5 to
@@ -29,6 +34,14 @@ export type MarchState = {
   // die is spent, `fed` those whose die from a Chef's meal is. Closed the
   // moment the clock moves again.
   shortRest?: { ids: string[]; sung: string[]; fed?: string[] };
+  // A long rest something broke into (world-tick-logic.ts): the instant it
+  // was broken off and the minutes it had left. take_rest long within the
+  // hour goes on for those (rest-plan.ts). Gone once a rest ends.
+  brokenRest?: { at: number; left: number };
+  // Where the party's march set out and the miles walked since: the place
+  // the map still has them at until move_party names where the road ended
+  // (march-place.ts). Gone once they move.
+  setOut?: { placeId: string; miles: number };
   // Each named object by its name in lower case: the damage it has taken,
   // so a door struck twice remembers the first blow, and what the first call
   // naming it decided it is, so a later call that names no material or size
@@ -154,6 +167,15 @@ export function normalizeMarch(record: Record<string, unknown>): MarchState {
   const ids = (list: unknown) =>
     Array.isArray(list) ? list.filter((id): id is string => typeof id === "string" && id.length <= 80).slice(0, 20) : [];
   const shortRest = restRaw && ids(restRaw.ids).length ? { ids: ids(restRaw.ids), sung: ids(restRaw.sung), fed: ids(restRaw.fed) } : undefined;
+  const brokenRaw = record.brokenRest as { at?: unknown; left?: unknown } | null | undefined;
+  const brokenAt = bounded(brokenRaw?.at, 0, Number.MAX_SAFE_INTEGER);
+  const brokenLeft = bounded(brokenRaw?.left, 1, 14 * 24 * 60);
+  const brokenRest = brokenAt !== undefined && brokenLeft !== undefined ? { at: brokenAt, left: brokenLeft } : undefined;
+  const setOutRaw = record.setOut as { placeId?: unknown; miles?: unknown } | null | undefined;
+  const setOut =
+    typeof setOutRaw?.placeId === "string" && setOutRaw.placeId && setOutRaw.placeId.length <= 80 && Number(setOutRaw.miles) > 0
+      ? { placeId: setOutRaw.placeId, miles: Math.min(100_000, Number(setOutRaw.miles)) }
+      : undefined;
   const marched = (Array.isArray(record.marched) ? record.marched : [])
     .map((leg: { end?: unknown; minutes?: unknown; ids?: unknown; carried?: unknown } | null) => ({
       end: bounded(leg?.end, 0, Number.MAX_SAFE_INTEGER),
@@ -222,6 +244,8 @@ export function normalizeMarch(record: Record<string, unknown>): MarchState {
     ...(waterRation ? { waterRation } : {}),
     ...(mealAtDawn ? { mealAtDawn } : {}),
     ...(shortRest ? { shortRest } : {}),
+    ...(brokenRest ? { brokenRest } : {}),
+    ...(setOut ? { setOut } : {}),
     ...(objects ? { objects } : {}),
     ...(marched.length ? { marched } : {}),
     ...(heatEntries.length ? { heat: Object.fromEntries(heatEntries) } : {}),

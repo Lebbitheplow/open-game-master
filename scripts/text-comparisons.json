@@ -39,6 +39,10 @@
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
+    "lib/dm/world-tick.ts#str-eq": [["key",1,"the TIMESKIP_ENCOUNTERS setting's own value (\"none\"): server configuration, no player text"]],
+    "lib/dm/world-tick.ts#toLowerCase": [["key",1,"the TIMESKIP_ENCOUNTERS setting's own value (\"none\"): server configuration, no player text"]],
+    "lib/dm/rest-until-logic.ts#str-alt": [["english-extra",2,"when a rest ends and whether one is asked for, in the players' newest words and the call's own reason (rest-until-logic.ts): fixed words for the morning, for a night and for resting in English, German, French and Spanish, with what denies them; a miss rests the plain hours from now, as before, and a long rest nobody gains from is refused only at a table whose words are read"]],
+    "lib/dm/rest-until-logic.ts#RegExp i": [["english-extra",2,"when a rest ends and whether one is asked for, in the players' newest words and the call's own reason (rest-until-logic.ts): fixed words for the morning, for a night and for resting in English, German, French and Spanish, with what denies them; a miss rests the plain hours from now, as before, and a long rest nobody gains from is refused only at a table whose words are read"]],
     "lib/dm/arc-story-logic.ts#str-eq": [["key",3,"the stored gender ids (Female, Male, Nonbinary: engine vocabulary), and fixed patterns over a name as written (its capitalised words, a number closing a foe's name)"]],
     "lib/dm/place-light.ts#str-eq": [["key",1,"a spell's SRD name keyed by textKey, place kinds and scene ids (engine vocabulary)"]],
     "lib/dm/scene-time-logic.ts#re-affix": [["key",1,"a clock time's own format in a tool argument (am, pm, noon, midnight) and the engine's tool names and skill ids"]],
@@ -3992,7 +3996,7 @@
     "app/characters/builder/steps/ClassChoices.tsx#str-split": [["display", 1, "display-only tool grant category splitting in ClassChoices.tsx"]],
     "app/campaigns/[campaignId]/CardReturnedNote.tsx#re-word": [["display", 2, "display-only translation of DB-stored English reach/range refusal lines in CardReturnedNote.tsx"]],
     "app/campaigns/[campaignId]/MessageParts.tsx#\\b": [["display", 2, "display-only calendar year/day boundary in translateCalendarClause"]],
-    "app/campaigns/[campaignId]/MessageParts.tsx#re-word": [["display",89,"display-only translation of DB-stored English system note and player action templates"],["display",9,"Known stored system-note templates, marker-qualified joins and fixed plural count words; display only, literal names/backstories preserved; no engine facts inferred."]],
+    "app/campaigns/[campaignId]/MessageParts.tsx#re-word": [["display",90,"display-only translation of DB-stored English system note and player action templates"],["display",9,"Known stored system-note templates, marker-qualified joins and fixed plural count words; display only, literal names/backstories preserved; no engine facts inferred."]],
     "app/campaigns/[campaignId]/MessageParts.tsx#re-affix": [["display", 1, "display-only plural suffix stripping for duration unit translation in MessageParts.tsx"]],
     "app/campaigns/[campaignId]/MessageParts.tsx#str-startsWith": [["display", 1, "display-only: whether the split and the joining lines came back in English (no translation for them), so the server's own sentence is shown"]],
     "app/campaigns/[campaignId]/MessageParts.tsx#str-eq": [["display",27,"display-only translation of DB-stored English system note and player action templates"],["display",1,"Known stored system-note templates, marker-qualified joins and fixed plural count words; display only, literal names/backstories preserved; no engine facts inferred."]],

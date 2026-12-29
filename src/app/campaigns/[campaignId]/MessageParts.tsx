@@ -334,17 +334,27 @@ export function translateSystemNote(t: T, raw: string, calendar?: CalendarDefini
   // automatically:" is in every catalog (and is read further down for all of
   // them), so French read "The party travels for 3 jours" through this.
   if (hasMessage(t.locale, "The party travels for {duration}")) {
-    out = out.replace(/^The party travels(?: for (\d+(?:\.\d+)? (?:minutes?|hours?|days?|weeks?)))?(?=[:.])/, (_, duration) => duration ? t("The party travels for {duration}", { duration: translateDuration(t, duration) }) : t("The party travels"));
+    out = out.replace(/^The party travels(?: for (\d+(?:\.\d+)? (?:minutes?|hours?|days?|weeks?)(?: \d+ (?:minutes?|hours?|days?))*))?(?=[:.])/, (_, duration) => duration ? t("The party travels for {duration}", { duration: translateDuration(t, duration) }) : t("The party travels"));
     out = out.replace(/^Skipped enemy turns resolve automatically:/, () => t("Skipped enemy turns resolve automatically:"));
   }
-  out = out.replace(/^The party takes a short rest \(([^)]+)\)/, (_, dur) =>
-    t("The party takes a short rest ({duration})", { duration: translateDuration(t, dur) }),
+  // " after 5 hours in camp": the wait before a rest that ends when the
+  // players said it should (rest-tools.ts).
+  out = out.replace(/^The party takes a short rest \(([^)]+)\)(?: after (\d[^.()]*) in camp)?/, (_, dur, wait) =>
+    wait
+      ? t("The party takes a short rest ({duration}) after {wait} in camp", { duration: translateDuration(t, dur), wait: translateDuration(t, wait) })
+      : t("The party takes a short rest ({duration})", { duration: translateDuration(t, dur) }),
   );
   out = out.replace(/^Inside the genie's vessel, the party takes a short rest \(([^)]+)\)/, (_, dur) =>
     t("Inside the genie's vessel, the party takes a short rest ({duration})", { duration: translateDuration(t, dur) }),
   );
-  out = out.replace(/^The party takes a long rest \(([^)]+)\)/, (_, dur) =>
-    t("The party takes a long rest ({duration})", { duration: translateDuration(t, dur) }),
+  out = out.replace(/^The party takes a long rest \(([^)]+)\)(?: after (\d[^.()]*) in camp)?/, (_, dur, wait) =>
+    wait
+      ? t("The party takes a long rest ({duration}) after {wait} in camp", { duration: translateDuration(t, dur), wait: translateDuration(t, wait) })
+      : t("The party takes a long rest ({duration})", { duration: translateDuration(t, dur) }),
+  );
+  // Something found them in the night (rest-tools.ts breakOffRest).
+  out = out.replace(/^The party's rest is broken after (\d[^.,]*), with (\d[^.,]*) of it left\./, (_, dur, left) =>
+    t("The party's rest is broken after {duration}, with {left} of it left.", { duration: translateDuration(t, dur), left: translateDuration(t, left) }),
   );
   out = out.replace(/ No benefit from it for ([^.\n]+)\./g, (_, who) =>
     ` ${t("No benefit from it for {who}.", { who })}`,
@@ -352,7 +362,7 @@ export function translateSystemNote(t: T, raw: string, calendar?: CalendarDefini
   // pass_time writes "1 hour passes" and "10 minutes pass" (world-tools.ts
   // passVerb), with the reason after a colon or none: the verb is kept as
   // written, so English reads the server's own line.
-  out = out.replace(/^(\d+ (?:week|weeks|day|days|hour|hours|minute|minutes)) (passes|pass)([:.]) /, (_, dur, verb, stop) => {
+  out = out.replace(/^(\d+ (?:week|weeks|day|days|hour|hours|minute|minutes)(?: \d+ (?:day|days|hour|hours|minute|minutes))*) (passes|pass)([:.]) /, (_, dur, verb, stop) => {
     const duration = translateDuration(t, dur);
     const said = stop === ":"
       ? verb === "passes" ? t("{duration} passes:", { duration }) : t("{duration} pass:", { duration })

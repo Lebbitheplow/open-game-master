@@ -74,6 +74,14 @@ function wordsSinceDm(campaignId: string, until?: string) {
   );
 }
 
+// Everything the players wrote since the DM last spoke, table talk aside, for
+// what the table asks for together (a rest and when it ends, rest-plan.ts).
+export function partyWordsThisTurn(campaignId: string): string {
+  return wordsSinceDm(campaignId)
+    .map((message) => message.content)
+    .join("\n");
+}
+
 // Whether the character's player sent another move after the DM turn that
 // began at `since` (issue 1103): a card from the Hand, or a line that is more
 // than speech. The reply under way never read it, so that reply ends nothing

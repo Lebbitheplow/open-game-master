@@ -349,6 +349,22 @@ export function setArrival(campaignId: string, arrival: CampaignClock["arrival"]
   setClock(campaignId, arrival ? { ...rest, arrival } : rest);
 }
 
+// The long rest something broke into and what it had left, or (null) none
+// (src/lib/dm/rest-plan.ts).
+export function setBrokenRest(campaignId: string, broken: CampaignClock["brokenRest"] | null) {
+  const { brokenRest: _was, ...rest } = getClock(campaignId);
+  void _was;
+  setClock(campaignId, broken ? { ...rest, brokenRest: broken } : rest);
+}
+
+// Where the march set out and how far it has come, or (null) nowhere
+// (src/lib/dm/march-place.ts).
+export function setMarchSetOut(campaignId: string, setOut: CampaignClock["setOut"] | null) {
+  const { setOut: _was, ...rest } = getClock(campaignId);
+  void _was;
+  setClock(campaignId, setOut ? { ...rest, setOut } : rest);
+}
+
 // A stretch of travel that just ended and who travelled it, kept for the
 // day after it (src/lib/srd/travel.ts forcedMarchSpan). `carried`: ridden
 // aboard a vehicle, no hour of it marched.

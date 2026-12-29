@@ -15,6 +15,8 @@ import {
   surpriseChance,
   tickWorld,
   tickWorldQuietly,
+  disturbanceNote,
+  disturbedAfter,
   timeskipDisturbance,
   TIMESKIP_ENCOUNTER_PERMILLE,
   worldArcChance,
@@ -345,29 +347,37 @@ test("combat pace: the spark asks for a fight at a frequent table and for a way 
 test("a rest, a journey or a wait rolls each four-hour stretch for something finding the party, at the table's pace", () => {
   const always = () => 0;
   const never = () => 0.999;
-  assert.equal(timeskipDisturbance("rest", 3, "balanced", never), null, "a quiet night stays quiet");
-  assert.equal(timeskipDisturbance("rest", 0, "balanced", always), null, "no stretch, no roll");
-  const night = timeskipDisturbance("rest", 3, "balanced", always);
-  assert.match(night, /While the party rested/);
-  assert.match(night, /first of 3/);
+  assert.equal(timeskipDisturbance(3, "balanced", never), null, "a quiet night stays quiet");
+  assert.equal(timeskipDisturbance(0, "balanced", always), null, "no stretch, no roll");
+  assert.equal(timeskipDisturbance(3, "balanced", always), 0, "the first stretch");
+  let rolls = 0;
+  assert.equal(timeskipDisturbance(3, "balanced", () => ((rolls += 1) === 2 ? 0 : 0.999)), 1, "the second stretch");
+  // Where in the hours it falls: inside its own stretch, on a step the table
+  // can say, never at the start or the very end.
+  assert.equal(disturbedAfter({ index: 1, stretches: 3, minutes: 480, step: 60, rng: () => 0.5 }), 240);
+  assert.equal(disturbedAfter({ index: 0, stretches: 3, minutes: 480, step: 60, rng: always }), 60);
+  assert.equal(disturbedAfter({ index: 2, stretches: 3, minutes: 480, step: 60, rng: never }), 420);
+  assert.equal(disturbedAfter({ index: 0, stretches: 1, minutes: 60, step: 10, rng: () => 0.5 }), 30, "an hour's rest is broken in its hour");
+  const night = disturbanceNote("rest", "2 hours", "6 hours");
+  assert.match(night, /While the party rested, something found them after 2 hours, and the clock stopped there/);
   assert.match(night, /kept watch/);
   assert.match(night, /start_encounter only if violence/);
-  assert.match(night, /benefits stand/);
-  const road = timeskipDisturbance("journey", 2, "balanced", always);
-  assert.match(road, /On the road/);
-  assert.doesNotMatch(road, /benefits stand/, "only a rest talks of the rest");
+  assert.match(night, /Nobody has the rest's benefits yet: 6 hours of it are left/);
+  const road = disturbanceNote("journey", "8 hours", null);
+  assert.match(road, /On the road, something found the party as those 8 hours ended/);
+  assert.doesNotMatch(road, /benefits/, "only a rest talks of the rest");
   // The roll is d1000 under the pace's permille, per stretch.
   const just = (value) => () => value / 1000;
-  assert.ok(timeskipDisturbance("wait", 1, "balanced", just(TIMESKIP_ENCOUNTER_PERMILLE.balanced - 1)));
-  assert.equal(timeskipDisturbance("wait", 1, "balanced", just(TIMESKIP_ENCOUNTER_PERMILLE.balanced)), null);
-  assert.ok(timeskipDisturbance("wait", 1, "frequent", just(100)), "frequent fights: likelier");
-  assert.equal(timeskipDisturbance("wait", 1, "rare", just(50)), null, "rare fights: less likely");
+  assert.equal(timeskipDisturbance(1, "balanced", just(TIMESKIP_ENCOUNTER_PERMILLE.balanced - 1)), 0);
+  assert.equal(timeskipDisturbance(1, "balanced", just(TIMESKIP_ENCOUNTER_PERMILLE.balanced)), null);
+  assert.equal(timeskipDisturbance(1, "frequent", just(100)), 0, "frequent fights: likelier");
+  assert.equal(timeskipDisturbance(1, "rare", just(50)), null, "rare fights: less likely");
   // Seeded over many nights: about 1 - (1 - 0.08)^3, roughly 22%.
   let seed = 7;
   const rng = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
   let hit = 0;
   for (let index = 0; index < 4000; index += 1) {
-    hit += timeskipDisturbance("rest", 3, "balanced", rng) ? 1 : 0;
+    hit += timeskipDisturbance(3, "balanced", rng) === null ? 0 : 1;
   }
   assert.ok(hit / 4000 > 0.17 && hit / 4000 < 0.27, `about a fifth of nights: ${hit / 4000}`);
 });

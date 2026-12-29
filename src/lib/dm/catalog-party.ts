@@ -594,6 +594,8 @@ export const PARTY_ADJUDICATIONS: CatalogEntry[] = [
           { value: "long", label: "Long rest" },
         ],
       },
+      // An older host drops it unread, and the night would end at midnight.
+      { name: "until", label: "Rest until", kind: "text", placeholder: "first light", help: "A time of day such as 06:00, or first light: they wait in camp first, then rest. Leave blank to rest now.", host: { feature: "restUntil" } },
       {
         name: "spend",
         label: "Hit dice to spend",
