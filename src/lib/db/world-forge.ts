@@ -48,6 +48,7 @@ import { companyRefFound, companyView, type CompanyView } from "@/lib/db/world-c
 import { companyOf, keepsCompany, readCompany, readCompanyTactics } from "@/lib/worldforge/company";
 import { byName, textKey } from "@/lib/language/text-logic";
 import { forgetRecordVersions, keepRecordVersion } from "@/lib/db/record-versions";
+import { rulerReader, type RulerHere } from "@/lib/world/ruler";
 
 // The workshop's WorldForge: one document beside the records it describes
 // (src/lib/worldforge/model.ts says why). Everything that writes a record
@@ -285,6 +286,10 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
   // What play holds for each Cast member, as records where it can.
   const held = new Map<string, Partial<Record<PlayField, { ref: string; name: string } | null>>>();
   const placeByName = new Map(places.map((place) => [textKey(place.name), place]));
+  const placeNames = new Map(places.map((place) => [place.id, place.name]));
+  // Who rules each place (src/lib/world/ruler.ts): its own "ruled by" link,
+  // a bigger place's, or the kingdom painted under it.
+  const rulerAt = rulerReader(campaignId, doc.links);
   // The places filed under each place, found once: asking every place for
   // its parts by reading the whole list was a place squared in a big world.
   const partsOf = new Map<string, string[]>();
@@ -322,6 +327,7 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
         ...(place.hidden ? { hidden: true } : {}),
         partOf: place.parentName ?? "",
         parts: (partsOf.get(textKey(place.name)) ?? []).join(", "),
+        ...ruledFacts(rulerAt(place.id), placeNames),
       },
       realmId: place.realmId ?? "",
     });
@@ -377,6 +383,18 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
       kept: keptList(doc, entity, doc.origins?.[originKey("entries", entity.ref)], (binding) => resolveBinding(campaignId, binding).name || "a record no longer here"),
     }))
     .sort(byName);
+}
+
+// Who rules a place, as its entry says it: the ruler, and where the answer
+// comes from when it is not the place's own link, so the author knows which
+// entry or which kingdom to change. Nothing for a place nobody rules.
+function ruledFacts(ruler: RulerHere | null, placeNames: ReadonlyMap<string, string>): Record<string, string> {
+  if (!ruler) return {};
+  return {
+    ruledBy: ruler.faction.name,
+    ...(ruler.from === "above" ? { ruledWithin: placeNames.get(ruler.placeId) ?? "" } : {}),
+    ...(ruler.from === "kingdom" ? { ruledOnMap: ruler.kingdom } : {}),
+  };
 }
 
 // A place's other names, as one list. Its row keeps the names the table

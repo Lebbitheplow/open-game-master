@@ -403,6 +403,9 @@ export type DmGameState = {
     // Whose land this is and what the region map draws close by (issue 1590,
     // src/lib/db/overworld-here.ts); none while nobody has drawn on it.
     regionLines?: string[];
+    // Who rules here, by name (src/lib/world/ruler.ts): absent where nobody
+    // has said, and for a ruler the party has not heard of.
+    ruledBy?: string;
     // What has happened to this place and the places its routes lead to
     // (src/lib/world/place-changes.ts placeStateLinesFor); none on most tables.
     placeLines?: string[];
@@ -1558,7 +1561,7 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   }
   if (state.currentLocation) {
     const location = state.currentLocation;
-    const lines = [`Current location: ${location.name}${location.partOf ? ` (part of ${location.partOf})` : ""}`];
+    const lines = [`Current location: ${location.name}${location.partOf ? ` (part of ${location.partOf})` : ""}${location.ruledBy ? `, ruled by ${location.ruledBy}` : ""}`];
     if (location.realmLine) {
       lines.push(location.realmLine);
     }

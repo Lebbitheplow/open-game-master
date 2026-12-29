@@ -634,10 +634,10 @@ function writeBundleRows(
       secretIds,
     );
 
-    if (bundle.overworld && insertBundleOverworld(workshop.id, bundle.overworld, ids.locations, regionBackdrop, now)) {
+    if (bundle.overworld && insertBundleOverworld(workshop.id, bundle.overworld, ids.locations, regionBackdrop, now, undefined, ids.factions)) {
       copied += 1;
     }
-    copied += writeBundleRealmMaps(workshop.id, realms, lands.realmFor, ids.locations, realmBackdrops, now);
+    copied += writeBundleRealmMaps(workshop.id, realms, lands.realmFor, ids.locations, realmBackdrops, now, ids.factions);
     const ways = writeBundleCrossings(workshop.id, bundle.crossings ?? [], lands.realmFor, lands.landed);
     copied += ways.written;
     droppedLinks += ways.dropped;

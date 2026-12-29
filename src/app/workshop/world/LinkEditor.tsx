@@ -10,6 +10,7 @@ import { LINK_LABELS, VERACITIES, veracityLabel, newId, type Veracity, type Worl
 import type { WorldEntity } from "@/lib/db/world-forge";
 import { EntityAvatar, EntityPicker, typeOf } from "./world-ui";
 import { playFieldOf } from "@/lib/worldforge/play-fields";
+import { isRulerTie } from "@/lib/world/ruler-logic";
 import { useT } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { servesWord, tieKind } from "@/lib/worldforge/group-ties";
@@ -140,6 +141,13 @@ export function LinkEditor({
           {from.shelf === "location" && playFieldOf(label, target.shelf, "location") ? (
             <p className="text-[11px] text-stone-500 @lg:col-span-2" data-testid="world-link-play-note">
               {t("The region map keeps its own Part of for {name}. This link sets it when you choose it under In play on this entry.", { name: from.name })}
+            </p>
+          ) : null}
+          {isRulerTie(label, from.shelf, target.shelf) ? (
+            <p className="text-[11px] text-stone-500 @lg:col-span-2" data-testid="world-link-ruler-note">
+              {veracity === "believed"
+                ? t("A false belief names no ruler: the law of this place stays whoever truly rules it.")
+                : t("The ruler is the law in this place and in the places that are part of it, unless one of them names its own ruler.")}
             </p>
           ) : null}
           <label className="flex items-center gap-2 text-xs text-stone-400">

@@ -896,6 +896,10 @@ export const SERVER_FEATURES = {
   // overworld route. An older host drops them unread, so the tool is not
   // offered there.
   kingdoms: true,
+  // Who rules a kingdom (the factions design, step 2): `kingdomRuler` on the
+  // overworld route, and `ruler` and `rulerName` on each kingdom it answers.
+  // An older host drops the first unread, so the picker is not offered there.
+  kingdomRulers: true,
   // A long text read a part at a time, and notes on entries the world has
   // (src/lib/worldforge/forge-reading.ts): `reading` on the forge's tools and
   // `notes` on its apply. An older host drops both, so the page sends it one

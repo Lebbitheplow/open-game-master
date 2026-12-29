@@ -3367,6 +3367,8 @@
     "lib/worldforge/web.ts#localeCompare": [["key",1,"link labels, entry refs"]],
     "lib/worldforge/web.ts#str-eq": [["key",8,"link labels (fixed choice)"]],
     "lib/worldforge/group-ties.ts#str-eq": [["key",1,"the kinds of tie, a link's veracity and the shelf of its ends (fixed choice)"]],
+    "lib/db/world-links.ts#toUpperCase": [["key",1,"each casing of a fixed link word's first four letters, to search the stored document for it whatever case its author used; the links found are then matched by textKey"]],
+    "lib/world/ruler-logic.ts#str-eq": [["key",6,"a link's veracity, the shelf of its ends and the two fixed link words (fixed choice)"]],
     "lib/worldforge/web.ts#toLowerCase": [["key",2,"link labels, entry refs"]],
     "lib/worlds/art.ts#.normalize(": [["key",1,"pack art keys, data URL format, file name"]],
     "lib/worlds/art.ts#[a-z]": [["key",4,"pack art keys, data URL format, file name"]],

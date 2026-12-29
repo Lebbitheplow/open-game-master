@@ -56,6 +56,7 @@ import { placeTree } from "@/lib/overworld/places";
 import { placeStateLinesFor } from "@/lib/world/place-changes";
 import { narratorKeepsPromptStart, narratorKeepsTableSlot } from "@/lib/dm/turn-warmup";
 import { regionLinesFor } from "@/lib/db/overworld-here";
+import { rulerNameHere } from "@/lib/world/ruler";
 import { npcRosterForPrompt } from "@/lib/dm/social-tools";
 import { worldForPrompt } from "@/lib/dm/world-prompt";
 import { relationshipRosterForPrompt, romanceEnabled } from "@/lib/dm/relationship-tools";
@@ -119,6 +120,9 @@ export function turnPromptState(campaign: Campaign, history: CampaignMessage[], 
   const knownTree = placeTree(knownPlaces);
   const currentParentId = currentLocation ? knownTree.parentOf.get(currentLocation.id) : null;
   const currentPartOf = currentParentId ? (knownPlaces.find((place) => place.id === currentParentId)?.name ?? "") : "";
+  // Who rules here, in a word on the location's own line (the factions
+  // design, step 2): nothing where nobody has said.
+  const ruledBy = currentLocation ? rulerNameHere(campaignId) : "";
   // The party's realm on a table of several, null on a table of one (issue
   // 1352): memory of other realms stays out of the prompt, and the realm's
   // own setting and ways onward come in. Null changes nothing below.
@@ -265,6 +269,7 @@ export function turnPromptState(campaign: Campaign, history: CampaignMessage[], 
           partOf: currentPartOf,
           ...(scope !== null ? { realmLine: realmLineFor(campaignId, scope) } : {}),
           regionLines: regionLinesFor(campaignId),
+          ...(ruledBy ? { ruledBy } : {}),
           // What has happened here and where the routes lead (the living
           // world): only places that have a state, so most tables send none.
           placeLines: placeStateLinesFor(campaignId),

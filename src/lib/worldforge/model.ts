@@ -439,6 +439,19 @@ const CATEGORY_TYPES: WorldType[] = [
   { id: "t_religion", name: "Religion", color: "#c27c6a", shelf: "lore", loreCategory: "religion", fields: [] },
 ];
 
+// The default Location type's free-text field on how a place is ruled ("a
+// council of five", "by right of conquest"): the author's own words, shown
+// and told as they are, and read by no rule of the game. Until a place could
+// name its ruler it was labelled "Ruled by"; that label now belongs to the
+// tie the game reads (a "ruled by" link to a faction, or the kingdom painted
+// under the place: src/lib/world/ruler-logic.ts), so the field is "How it is
+// ruled". A world kept before the change still stores the old label: it is
+// read as the new one (readType), the id and every entry's text as they
+// were. A label its author changed is theirs and is left alone.
+export const RULE_FIELD_ID = "f_ruler";
+export const RULE_FIELD_NAME = "How it is ruled";
+const RULE_FIELD_NAME_BEFORE = "Ruled by";
+
 const field = (id: string, name: string, kind: FieldKind, extra: Partial<FieldDef> = {}): FieldDef => ({
   id, name, kind, options: [], authorOnly: false, role: "", ...extra,
 });
@@ -468,7 +481,7 @@ export const isLoreDeity = (type: Pick<WorldType, "id" | "name" | "shelf">): boo
 export function defaultTypes(): WorldType[] {
   return [
     { id: "t_character", name: "Character", color: "#c44444", shelf: "npc", loreCategory: "other", fields: [field("f_born", "Born", "year", { role: "birth" }), field("f_died", "Died", "year", { role: "death" }), field("f_species", "Species", "text")] },
-    { id: "t_location", name: "Location", color: "#3d9e9e", shelf: "location", loreCategory: "geography", fields: [field("f_population", "Population", "number"), field("f_ruler", "Ruled by", "text")] },
+    { id: "t_location", name: "Location", color: "#3d9e9e", shelf: "location", loreCategory: "geography", fields: [field("f_population", "Population", "number"), field(RULE_FIELD_ID, RULE_FIELD_NAME, "text")] },
     { id: "t_faction", name: "Faction", color: "#c9a84c", shelf: "faction", loreCategory: "factions", fields: [field("f_founded", "Founded", "year"), field("f_seat", "Seat of power", "text")] },
     godType(),
     { id: "t_artifact", name: "Artifact", color: "#a090e0", shelf: "lore", loreCategory: "magic", fields: [field("f_maker", "Made by", "text")] },
@@ -619,7 +632,9 @@ function readType(value: unknown): WorldType | null {
     color: color(raw.color),
     shelf,
     loreCategory: oneOf(raw.loreCategory, LORE_CATEGORIES, "other"),
-    fields: uniqueById(list(raw.fields, LIMITS.fieldsPerType).map(readField).filter((f): f is FieldDef => f !== null)),
+    fields: uniqueById(list(raw.fields, LIMITS.fieldsPerType).map(readField).filter((f): f is FieldDef => f !== null)).map((def) =>
+      shelf === "location" && def.id === RULE_FIELD_ID && def.name === RULE_FIELD_NAME_BEFORE ? { ...def, name: RULE_FIELD_NAME } : def,
+    ),
     ...(shelf === "faction" && raw.god === true ? { god: true as const } : {}),
   };
 }

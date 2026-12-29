@@ -3,7 +3,8 @@
 // stroke, and names a second. The key under the map lists both, the party's
 // first, and a tapped town says whose land it stands on. The tools and the
 // key pass axe by night and by day, and every button is finger sized on a
-// phone. A seated player reads the borders and has no tools. Taking one off
+// phone. The lead says who rules the first (factions step 2): the key says
+// so to everyone. A seated player reads the borders and has no tools. Taking one off
 // asks first. Last, a full Azgaar JSON export brings its own states by name.
 import { axeViolations, check, eventually, hydrated, newContext, openPanelTab, settle, signIn, untilStill } from "../lib.mjs";
 
@@ -111,6 +112,17 @@ const scenario = {
     const key = visible(page.locator(`${root}[data-testid="region-kingdoms"]`));
     await eventually(async () => /Kingdom of Vell\s*the party is here[\s\S]*Dorn/.test((await key.textContent().catch(() => "")) ?? ""), { label: "the key names both, the party's first" });
 
+    // Who rules it: chosen from the table's factions, kept on the kingdom,
+    // and said in the key.
+    await t.tap(tools.getByRole("button", { name: "Kingdom of Vell", exact: true }));
+    const ruler = tools.getByRole("button", { name: "Who rules Kingdom of Vell" });
+    await eventually(() => ruler.count(), { label: "the ruler asked for" });
+    check(/Nobody named/.test((await ruler.textContent()) ?? ""), "no ruler until one is named");
+    await t.tap(ruler);
+    await t.tap(visible(page.getByRole("menuitemradio", { name: "the Crown of Vell", exact: true })));
+    await eventually(async () => Boolean((await stored()).kingdoms.list.find((kingdom) => kingdom.name === "Kingdom of Vell")?.ruler), { label: "the ruler kept" });
+    await eventually(async () => /Kingdom of Vell\s*ruled by the Crown of Vell\s*the party is here/.test((await key.textContent().catch(() => "")) ?? ""), { label: "the key names the ruler" });
+
     if (touch) {
       const small = await tools.locator("button").evaluateAll((nodes) => nodes.map((node) => ({ name: node.textContent, height: node.getBoundingClientRect().height })).filter((node) => node.height < 40));
       check(!small.length, `finger sized: ${JSON.stringify(small)}`);
@@ -147,7 +159,7 @@ const scenario = {
       await settle(seat);
       await openPanelTab({ ...t, page: seat, root: "", app: false, tap: (locator) => locator.click() }, "map");
       const shown = visible(seat.locator('[data-testid="region-kingdoms"]'));
-      await eventually(async () => /Kingdom of Vell[\s\S]*Dorn/.test((await shown.textContent().catch(() => "")) ?? ""), { timeoutMs: 30_000, label: "the player's key" });
+      await eventually(async () => /Kingdom of Vell\s*ruled by the Crown of Vell[\s\S]*Dorn/.test((await shown.textContent().catch(() => "")) ?? ""), { timeoutMs: 30_000, label: "the player's key, with who rules" });
       check(!(await seat.getByRole("button", { name: "Kingdoms" }).locator("visible=true").count()), "a player has no Kingdoms tool");
       await visible(seat.locator('[data-tour="region-canvas"] canvas')).scrollIntoViewIfNeeded();
       await untilStill(seat).catch(() => undefined);

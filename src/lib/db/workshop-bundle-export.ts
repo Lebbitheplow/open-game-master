@@ -657,11 +657,12 @@ export function exportWorkshopBundle(
   // home realm's as `overworld`, every other realm's on its own entry, and
   // the crossings between them (src/lib/db/workshop-bundle-realms.ts).
   const image = (relPath: unknown) => loadImage(relPath, budget);
+  const factionIndex = indexOf(factionRows);
   const [region] = allRows(`SELECT * FROM overworld_maps WHERE campaign_id = ?`, workshopId);
   if (region) {
-    bundle.overworld = regionForBundle(region, locationIndex, image);
+    bundle.overworld = regionForBundle(region, locationIndex, image, factionIndex);
   }
-  Object.assign(bundle, realmsForBundle(workshopId, locationIndex, image));
+  Object.assign(bundle, realmsForBundle(workshopId, locationIndex, image, factionIndex));
 
   // The board last, because its arrows have to become indexes into the
   // array that is being built, and that array has to exist first.
@@ -697,7 +698,6 @@ export function exportWorkshopBundle(
     };
   });
   // The clues and clocks after the board, since they point into it.
-  const factionIndex = indexOf(factionRows);
   // A clue on a secret a card uses names both: the card is what a server
   // from before the link finds it by.
   const cardOfSecret = new Map(bundle.storyboard.flatMap((beat, index): Array<[string, number]> => (beat.links.secret ? [[beat.links.secret, index]] : [])));

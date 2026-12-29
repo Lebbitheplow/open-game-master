@@ -15,7 +15,13 @@ import { brushTiles, MAX_STROKES } from "@/lib/overworld/paint";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
 
-export type Kingdom = { id: string; name: string; color: string };
+// `ruler` is the faction that rules the land (a faction's id), absent while
+// nobody has said: the painted kingdom is the land itself, so who rules it
+// is said here and no place entry is made for it. A place inside can name
+// its own ruler, which wins there (src/lib/world/ruler-logic.ts).
+// `rulerName` is only in what a screen is sent (src/lib/db/overworld.ts
+// overworldView), never stored.
+export type Kingdom = { id: string; name: string; color: string; ruler?: string; rulerName?: string };
 // `grid` is "" until some land is claimed.
 export type OverworldKingdoms = { list: Kingdom[]; grid: string };
 
@@ -55,6 +61,11 @@ function colorOf(raw: unknown, list: readonly Kingdom[]): string {
   return typeof raw === "string" && /^#[0-9a-f]{6}$/i.test(raw) ? raw.toLowerCase() : nextColor(list);
 }
 
+function rulerOf(raw: unknown): { ruler?: string } {
+  const ruler = typeof raw === "string" ? raw.trim().slice(0, 64) : "";
+  return ruler ? { ruler } : {};
+}
+
 const blank = (width: number, height: number) => NO_KINGDOM.repeat(width * height);
 
 // Anything in, kingdoms that fit this map out. Applied at every boundary: the
@@ -73,7 +84,7 @@ export function normalizeKingdoms(raw: unknown, width: number, height: number): 
     if (!name || id.length !== 1 || !IDS.includes(id) || list.some((other) => other.id === id)) {
       continue;
     }
-    list.push({ id, name, color: colorOf(kingdom.color, list) });
+    list.push({ id, name, color: colorOf(kingdom.color, list), ...rulerOf(kingdom.ruler) });
     if (list.length >= KINGDOM_LIMITS.count) {
       break;
     }
@@ -114,6 +125,40 @@ export function nameKingdom(
     return null;
   }
   return { ...kingdoms, list: [...kingdoms.list, { id, name, color: nextColor(kingdoms.list) }] };
+}
+
+// Who rules a kingdom's land: a faction's id, or "" for nobody said. `null`
+// when the kingdom is no longer on the map.
+export function ruleKingdom(kingdoms: OverworldKingdoms, id: string, ruler: string): OverworldKingdoms | null {
+  if (!kingdoms.list.some((kingdom) => kingdom.id === id)) {
+    return null;
+  }
+  return {
+    ...kingdoms,
+    list: kingdoms.list.map((kingdom) =>
+      kingdom.id === id ? { id: kingdom.id, name: kingdom.name, color: kingdom.color, ...rulerOf(ruler) } : kingdom,
+    ),
+  };
+}
+
+// The same kingdoms where their rulers have other ids (a copy into another
+// campaign, a bundle): `to` answers what a ruler became there, or null for
+// one that did not come along, whose land is then nobody's to rule yet.
+export function moveKingdomRulers(raw: unknown, to: (ruler: string) => string | null): unknown {
+  const source = (raw ?? {}) as { list?: unknown };
+  if (!Array.isArray(source.list)) {
+    return raw;
+  }
+  return {
+    ...source,
+    list: source.list.map((entry) => {
+      const kingdom = (entry ?? {}) as Record<string, unknown>;
+      if (typeof kingdom.ruler !== "string" || !kingdom.ruler) return entry;
+      const { ruler, ...rest } = kingdom;
+      const moved = to(ruler);
+      return moved ? { ...rest, ruler: moved } : rest;
+    }),
+  };
 }
 
 // The kingdom goes and its land is nobody's.

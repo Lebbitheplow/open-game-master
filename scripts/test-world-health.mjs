@@ -299,6 +299,18 @@ test("between groups with no people: an alliance has its member group, and a lie
   assert.deepEqual(empty([link("l2", "faction:v", "serves", "faction:l", { first: true })]), ["The Alliance", "The Guild", "The Liege", "The Vassal"]);
 });
 
+test("ruling a place gives a group no people: \"ruled by\" is a tie the game reads, not a word for belonging", () => {
+  const entries = [faction("c", "The Crown"), place("v", "Vessen")];
+  const empty = (links) => names(worldHealth(world({ links }), entries), "empty-faction");
+  assert.deepEqual(empty([]), ["The Crown"]);
+  // Who rules here (src/lib/world/ruler-logic.ts) reads these two; a crown
+  // with a land and nobody in it is still a loose end.
+  assert.deepEqual(empty([link("l1", "location:v", "ruled by", "faction:c")]), ["The Crown"]);
+  assert.deepEqual(empty([link("l1", "faction:c", "rules", "location:v")]), ["The Crown"]);
+  const before = worldHealth(world({ links: [] }), entries).counts;
+  assert.deepEqual(worldHealth(world({ links: [link("l1", "location:v", "ruled by", "faction:c")] }), entries).counts, before, "the link raises no finding of its own");
+});
+
 test("a world at the document's caps is read in one pass", () => {
   const cast = [];
   const links = [];
