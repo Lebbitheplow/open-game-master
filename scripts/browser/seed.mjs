@@ -3239,6 +3239,76 @@ const witchBolt = {};
     witchBolt[viewport] = { id: table.id, wizard: wizard.id, goblin: goblin.id };
   }
 }
+// Flurry of Blows (scenario flurry-card): per viewport, an Open Hand monk's
+// turn with the Attack action made, a goblin on either side.
+const FLURRY_TITLE = "Flurry Table";
+const flurryTables = {};
+{
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  const encounterRows = await import("../../src/lib/db/encounters.ts");
+  const maps = await import("../../src/lib/db/battle-maps.ts");
+  const { initiativeFloorFor } = await import("../../src/lib/dm/encounter-tools.ts");
+  const { freshBudget } = await import("../../src/lib/dm/action-budget.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `${FLURRY_TITLE} (${viewport})`,
+      description: "A monk between two goblins.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 5,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    campaigns.setCampaignStatus(table.id, "active");
+    const monk = sheets.createSheet(
+      table.id,
+      world.owner.id,
+      5,
+      heroInput({
+        name: "Isk Tollan",
+        class: "monk",
+        subclass: "Way of the Open Hand",
+        level: 5,
+        maxHp: 38,
+        abilities: { dex: 18, wis: 16, con: 14 },
+        equipment: [],
+      }),
+    );
+    const started = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: world.owner.id }, {
+      name: "start_encounter",
+      args: { enemies: [{ monster: "goblin", count: 2 }] },
+    });
+    if (!started.ok) {
+      throw new Error(`the flurry table's fight did not start: ${started.error}`);
+    }
+    const encounter = encounterRows.getActiveEncounter(table.id);
+    const place = encounter.order.findIndex((entry) => entry.characterId === monk.id);
+    const round = Math.max(2, encounter.round);
+    encounterRows.saveEncounter({
+      ...encounter,
+      orderReady: true,
+      round,
+      turnIndex: place,
+      turnBudget: { ...freshBudget({ ownerId: monk.id, round }), actionUsed: true, attacksMade: 2, attacksAllowed: 2 },
+      legendary: { ...encounter.legendary, due: [] },
+    });
+    campaigns.setFloor(table.id, initiativeFloorFor(table.id) ?? { mode: "open" });
+    const goblins = encounterRows.listEnemies(encounter.id);
+    // Neither goes down to two strikes, so both are always made.
+    getDatabase().prepare("UPDATE encounter_enemies SET max_hp = 200, current_hp = 200 WHERE encounter_id = ?").run(encounter.id);
+    const board = maps.getBattleMapForEncounter(encounter.id);
+    if (board) {
+      maps.setBattleMapTerrain(board.id, ".".repeat(board.width * board.height));
+      getDatabase().prepare("UPDATE battle_maps SET doors_json = '{}' WHERE id = ?").run(board.id);
+      const put = (refId, x, y) => maps.moveToken(maps.getTokenByRef(board.id, refId).id, x, y, 0);
+      put(monk.id, 6, 6);
+      goblins.forEach((goblin, index) => put(goblin.id, 5 + index * 2, 6));
+    }
+    messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "dm", speech: [], content: "The goblins close in from both sides. It is Isk's turn." });
+    flurryTables[viewport] = { id: table.id, monk: monk.id, goblins: goblins.map((goblin) => ({ id: goblin.id, name: goblin.displayName })) };
+  }
+}
+
 // Tides of Chaos (scenario tides-of-chaos-card): per viewport, a Wild Magic
 // sorcerer's turn in a fight with the feature's one use still there.
 const tidesOfChaos = {};
@@ -7323,6 +7393,7 @@ const ids = {
   qualityTurnIds,
   spellbook,
   witchBolt,
+  flurryTables,
   tidesOfChaos,
   speciesSpells,
   noticeTables,
@@ -7517,6 +7588,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(afterRiderTables).map(([viewport, table]) => [table.id, `${AFTER_RIDER_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(allyTables).map(([viewport, table]) => [table.id, `${ALLY_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(flashTables).map(([viewport, table]) => [table.id, `${FLASH_TITLE} (${viewport})`])),
+    ...Object.fromEntries(Object.entries(flurryTables).map(([viewport, table]) => [table.id, `${FLURRY_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(touchTables).map(([viewport, table]) => [table.id, `${TOUCH_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(featureActionTables).map(([viewport, table]) => [table.id, `${FEATURE_ACTION_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(evolvingTables).map(([viewport, table]) => [table.id, `${EVOLVING_TITLE} (${viewport})`])),

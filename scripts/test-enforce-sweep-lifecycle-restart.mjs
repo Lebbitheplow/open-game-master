@@ -154,6 +154,7 @@ const REGISTRY = {
   "held-call.ts:__odmNamedHeldRunners": { kind: PLUMBING, what: "the runners of calls the server makes itself (the backstop's creature turns), registered at load: a restart registers them again" },
   "held-call.ts:__odmWatchAnswered": { kind: PLUMBING, what: "the next held call is a stop's own, already answered; a restart's taken flag answers the calls a stop held (turn.ts resumeDmTurn)" },
   "ar-ws-after-call.ts:waiting": { kind: PLUMBING, what: "one call's scratch: what a held call left for its own end, landed or dropped inside that call's transaction, never across calls" },
+  "ar-ws-after-call.ts:stood": { kind: PLUMBING, what: "one call's scratch: how the table stood as a held call began, read once as the same call ends" },
   "turn-context.ts:toolsSentByTurn": { kind: PLUMBING, what: "the tools a running turn was sent" },
   "turn-tools.ts:toolFieldsByName": { kind: PLUMBING, what: "a cache of each tool's parameter shapes for the argument door, built again from the tool catalogue when empty" },
   "feature-action-answering.ts:answering": { kind: PLUMBING, what: "one call's scratch: the workshop reaction use_reaction is answering, marked and cleared inside that call, so the cast guard lets only it through" },

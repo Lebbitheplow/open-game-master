@@ -426,10 +426,14 @@ export function fastHandsCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT
 }
 
 // Flurry of Blows: 1 ki and the bonus action, after the Attack action, for
-// two unarmed strikes (use_resource Ki, variant "flurry of blows"). Once
-// bought, the strikes are played with the Unarmed strike card, which the
-// engine's spendAttack pays from the flurry.
-export function kiCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT): HandCard[] {
+// two unarmed strikes. Played at a creature it is both of them, each shown as
+// the Unarmed strike card shows one (`unarmed`), with the Open Hand rider asked
+// once for the two. A strike left over (the creature fell to the first) is
+// played with the Unarmed strike card, which the engine's spendAttack pays
+// from the flurry. With no `unarmed` (an older host) the card only spends the
+// ki, as it does for a monk who may heal in a strike's place (Hand of
+// Healing): they say which strike is which.
+export function kiCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT, unarmed: HandCard | null = null): HandCard[] {
   // A ki counter is a monk's (Ki, monk 2), and Flurry of Blows comes with it.
   const ki = sheet.resources.ki;
   if (!ki) {
@@ -437,7 +441,8 @@ export function kiCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT): Hand
   }
   const left = kiLeft(sheet) ?? 0;
   const bought = (turn.flurryStrikes ?? 0) > 0;
-  const card: HandCard = {
+  const strikes = holds(sheet, "hand of healing") ? null : unarmed;
+  const plain: HandCard = {
     id: "feature:ki:flurry",
     type: "feature",
     name: t("Flurry of Blows", { context: "table.hand.action" }),
@@ -445,7 +450,7 @@ export function kiCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT): Hand
     cost: "bonus",
     range: t("5 ft"),
     dice: t("2 unarmed strikes"),
-    roll: t("then play Unarmed strike"),
+    roll: strikes ? strikes.roll : t("then play Unarmed strike"),
     rules: t("After the Attack action: two unarmed strikes as a bonus action."),
     resource: t("Ki {left}/{max} · 1 ki", { left, max: ki.max }),
     condition: "",
@@ -463,6 +468,24 @@ export function kiCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT): Hand
     pool: "ki",
     intent: { card: "feature", resourceId: "ki", variant: "flurry of blows" },
   };
+  // Aimed at an enemy only here: the ki cards below are made like the plain one.
+  const card: HandCard = strikes
+    ? {
+        ...plain,
+        range: strikes.range,
+        target: "enemy" as const,
+        toHit: strikes.toHit,
+        ...(strikes.toHitDice ? { toHitDice: strikes.toHitDice } : {}),
+        ...(strikes.rollAdvantage ? { rollAdvantage: strikes.rollAdvantage } : {}),
+        ...(strikes.shot ? { shot: strikes.shot } : {}),
+        damage: strikes.damage,
+        damageType: strikes.damageType,
+        shares: { count: 2, unit: "strike" as const, stack: true },
+        ...(hasOpenHandTechnique(sheet)
+          ? { options: OPEN_HAND_OPTIONS.map((option) => ({ id: option.id, label: t(option.labelKey), note: t(option.noteKey), group: "openHand", disabled: null })) }
+          : {}),
+      }
+    : plain;
   const afterAttack: Gate =
     turn.attacksMade > 0 || bought
       ? null
@@ -475,7 +498,7 @@ export function kiCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT): Hand
       costGate("bonus", turn, sheet, "Flurry of Blows", t),
       afterAttack,
     ),
-    ...kiFeatureCards(sheet, turn, card, { left, max: ki.max }, t),
+    ...kiFeatureCards(sheet, turn, plain, { left, max: ki.max }, t),
   ];
 }
 

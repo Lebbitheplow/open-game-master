@@ -316,6 +316,9 @@ export const pcAttackArgsSchema = z.object({
   // takes a strike the ki paid for even while the Attack action has a swing
   // left, so the player's one swing and then a flurry is that.
   flurryStrike: z.coerce.boolean().optional(),
+  // Its push waits for the flurry's last strike at the same creature
+  // (attack-rest.ts pushWaits); set by the parts loop, not by a caller.
+  pushWaits: z.coerce.boolean().optional(),
   // A wizard's Overchannel on an attack-roll spell (caster-features.ts).
   overchannel: z.coerce.boolean().optional(),
   // Attack-roll spells: the slot level cast from.

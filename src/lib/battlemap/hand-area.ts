@@ -20,7 +20,7 @@
 import { translate } from "@/lib/messages-logic";
 import { layZone, type ZoneLayout, type ZoneMap } from "@/lib/battlemap/zones";
 import { zoneRowFor, type ZoneNamed, type ZoneShape, type ZoneTone } from "@/lib/battlemap/zones-spells";
-import { authoredAreaShape, blastPickOf, blastShape, blastCells, blastSummary, runsAsAreaShape, type AreaShape } from "@/lib/battlemap/area-shape";
+import { areaAtSlot, authoredAreaShape, blastPickOf, blastShape, blastCells, blastSummary, runsAsAreaShape, type AreaShape } from "@/lib/battlemap/area-shape";
 import type { SpellMech } from "@/lib/srd/spell-mech-types";
 import type { XY } from "@/lib/battlemap/types";
 
@@ -96,8 +96,10 @@ export function blastAreaFor(
   if (zoneRowFor(named)) return null;
   const spell = typeof named === "string" ? named : named.spell;
   const runsAs = typeof named === "string" ? undefined : named.runsAs;
-  const blast = authoredAreaShape(mech, text.range) ?? (runsAs ? runsAsAreaShape(runsAs, mech, text) : blastShape(spell, text)) ?? (runsAs ? blastShape(spell, text) : null);
-  if (!blast) return null;
+  const printed = authoredAreaShape(mech, text.range) ?? (runsAs ? runsAsAreaShape(runsAs, mech, text) : blastShape(spell, text)) ?? (runsAs ? blastShape(spell, text) : null);
+  if (!printed) return null;
+  // Confusion's radius grows with the slot, as the engine lays it.
+  const blast = areaAtSlot(printed, slotLevel);
   const shape: ZoneShape = blast.shape === "cube" ? "cube" : blast.shape === "cone" || blast.shape === "line" ? "line" : "sphere";
   return {
     spell,

@@ -232,12 +232,17 @@ export function spendAttackEconomy(input: {
 
 const holdsPistolAndBlade = (sheet: CharacterSheet) => sheet.features.some((feature) => textKey(feature.name) === "pistol and blade");
 
+// Said after a refusal, and taken off it again where the same call goes on to
+// make those strikes itself (pc-attack-parts.ts makeParts).
+export const strikesPaidFor = (name: string, count: number) =>
+  ` ${name} still has ${count} Flurry of Blows strike${count === 1 ? "" : "s"} paid for: unarmed strikes with feature "Flurry of Blows".`;
+
 // The Attack action's swings are gone, and an Action Surge still waits, or
 // Flurry of Blows strikes already paid for: the refusal says so, or the turn
 // ends with them unspent (it did, live).
 function withSurgeOpen(refusal: ToolError, sheet: CharacterSheet, budget: TurnBudget): ToolError {
   if ((budget.flurryStrikes ?? 0) > 0) {
-    return { ...refusal, error: `${refusal.error} ${sheet.name} still has ${budget.flurryStrikes} Flurry of Blows strike${budget.flurryStrikes === 1 ? "" : "s"} paid for: unarmed strikes with feature "Flurry of Blows".` };
+    return { ...refusal, error: `${refusal.error}${strikesPaidFor(sheet.name, budget.flurryStrikes ?? 0)}` };
   }
   const open = budget.attacksMade >= budget.attacksAllowed && !budget.oncePerTurn.includes(ACTION_SURGED) && (usesLeft(sheet, "action_surge") ?? 0) > 0;
   return open ? { ...refusal, error: `${refusal.error} ${sheet.name} has Action Surge unused: an attack with feature "Action Surge" spends it and opens another Attack action.` } : refusal;

@@ -1128,6 +1128,8 @@ const SITES = {
   "lib/dm/item-charges.ts#rechargeAtDawn": "F", "lib/dm/item-charges.ts#spendChargesMath": "H the d20 on an item's last charge",
   "lib/dm/mount-combat.ts#strikeMount": "F", "lib/dm/natural-onhit.ts#resolveNaturalOnHit": "D", "lib/dm/npc-agency.ts#advanceNpcAgency": "F", "lib/dm/npc-agency.ts#changeSides": "F",
   // A dead Cast creature's regional effects fading, rolled once where nobody sees it (regional-marks.ts).
+  // The save of somebody the server keeps no sheet for (test-enforce-story-saves.mjs).
+  "lib/dm/story-saves.ts#rollStorySave": "F", "lib/dm/story-saves.ts#rollStoryCast": "D Dream's 3d6 and a glyph's 5d8 on a person of the story",
   "lib/dm/regional-marks.ts#settleRegionalMarks": "F the days a creature's regional effects take to fade",
   "lib/dm/object-damage.ts#damageObject": "F the damage the GM names for an object, which no character's roll dealt",
   "lib/dm/opportunity-sides.ts#enemiesStrikeWalker": "F", "lib/dm/opportunity.ts#resolveOpportunityAttacks": "F",

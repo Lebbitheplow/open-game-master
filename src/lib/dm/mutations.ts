@@ -72,6 +72,7 @@ import { BONUS_ATTACK_COUNTERS } from "@/lib/dm/feature-bonus-attacks";
 import { sheetCounter } from "@/lib/srd/class-resources";
 import { prepareUseItem } from "@/lib/dm/object-actions";
 import { chargedItemUse, paidItemCast } from "@/lib/dm/item-use";
+import { rollStoryCast, storyCastOf } from "@/lib/dm/story-saves";
 import { releaseStoredSpell, storeSpell } from "@/lib/dm/spell-storing";
 import { applyConsumable, consumableRefusal, scrollSpellFor } from "@/lib/dm/consumables";
 import { castSpell } from "@/lib/dm/cast-guard";
@@ -367,7 +368,7 @@ export const mutationTools: ToolDef[] = [
   ...resourceTools,
   setConditionTool,
   clearConditionTool,
-  tool("use_spell_slot", "Cast a spell that no other tool resolves (a utility spell, a summoning, a ritual, healing or a buff on someone with no sheet: onNpc): the server spends the slot and tracks concentration. It checks the caster can cast it now and spends the slot, the casting time and any costly material; a new concentration spell ends the previous one. A spell that leaves an area on the battle map with nobody caught in it yet (Fog Cloud, Darkness, Silence, Spike Growth, Web, a Wall of Stone or Fire) is laid there (atX), and the server applies the area from then on until it ends.", {
+  tool("use_spell_slot", "Cast a spell that no other tool resolves (a utility spell, a summoning, a ritual, any spell on someone with no sheet: onNpc): the server spends the slot and tracks concentration. It checks the caster can cast it now and spends the slot, the casting time and any costly material; a new concentration spell ends the previous one. A spell that leaves an area on the battle map with nobody caught in it yet (Fog Cloud, Darkness, Silence, Spike Growth, Web, a Wall of Stone or Fire) is laid there (atX), and the server applies the area from then on until it ends.", {
     level: { type: "integer", minimum: 1, maximum: 9, description: "The slot level it is cast from, for a higher one; omit for the spell's own (a warlock's pact slot)." },
     spell: { type: "string", description: "Exact name of the spell being cast, from the character's spell list." },
     ritual: {
@@ -391,7 +392,7 @@ export const mutationTools: ToolDef[] = [
     storeInCharacterId: { type: "string", description: "Who carries that ring, if not the caster." },
     onNpc: {
       type: "string",
-      description: "Someone with no sheet a healing spell or a buff is cast on (a villager, a stray dog), by name.",
+      description: "Who it is cast on when they have no sheet and no fight is on, by name: the server rolls their save.",
     },
     storedBy: {
       type: "string",
@@ -2094,6 +2095,14 @@ function dmMutation(
       // (src/lib/dm/cast-guard.ts): who may cast, what they hold, what it
       // costs of the slots, the purse and the turn.
       const onNpc = (args.onNpc ?? "").trim();
+      // Whoever it is cast on saves against it, sheet or none (story-saves.ts).
+      const story = !spell || (args.via ?? "slot") !== "slot" || args.dryRun ? null : storyCastOf(campaign, sheet, spell, onNpc, turnId, args.level);
+      if (story && "error" in story) {
+        return { result: story };
+      }
+      if (story?.standing) {
+        return { result: { ok: true, spell: story.spell, slot: "none spent: the spell still stands", ...rollStoryCast(campaign, turnId, sheet, story) } };
+      }
       const cast = castSpell(
           campaign,
           turnId,
@@ -2118,6 +2127,12 @@ function dmMutation(
             publish: () => publishSheet(campaign, sheet.id),
           },
         );
+      if (story && typeof cast.error !== "string" && !cast.casting) {
+        // What the tables leave to the GM is said again only while nothing is rolled.
+        const { manual, ...paid } = cast;
+        const rolled = rollStoryCast(campaign, turnId, sheet, story);
+        return { result: { ...paid, ...(manual && !rolled.saves ? { manual } : {}), ...(onNpc ? { target: onNpc } : {}), ...rolled } };
+      }
       return {
         result:
           onNpc && typeof cast.error !== "string"

@@ -47,7 +47,7 @@ export function trackedOpponent(campaign: Campaign, rawName: string, sheets: Cha
   const authors = { userIds: spellAuthorsFor(campaign) };
   const own = subject.npc?.statBlock ? resolveMonster(subject.npc.statBlock, campaign.gameSettings, authors) : null;
   if (own) {
-    return { name: subject.name, stats: own.stats, conditions: [] };
+    return { name: subject.name, stats: own.stats, conditions: [], own: true };
   }
   // Somebody the plan names as a foe is the creature a fight would field.
   const planned = plannedOpponent(campaign, subject.name);

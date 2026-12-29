@@ -39,8 +39,10 @@ import {
 } from "@/lib/dm/action-parts-logic";
 import { instancesOf } from "@/lib/dm/condition-logic";
 import { applyDmMutation } from "@/lib/dm/mutations";
+import { COPY_OF, pushWaits, restLine, restOf } from "@/lib/dm/attack-rest";
 import { handlePcAttack, PC_ATTACK_PARKED, PC_ATTACK_WAITS, pcAttackArgsSchema, targetLeftOut } from "@/lib/dm/pc-attack";
 import { gatePcAttack } from "@/lib/dm/pc-attack-gate";
+import { strikesPaidFor } from "@/lib/dm/pc-attack-spend";
 import { resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
 import { getFoe } from "@/lib/dm/sheet-foe";
 import { badArguments, invalidArguments, type ToolResult } from "@/lib/dm/tool-errors";
@@ -112,37 +114,16 @@ export function handlePcAttackParts(
   if (clash) {
     return clash;
   }
-  const outcomes: Record<string, unknown>[] = [];
-  let parked = false;
   const parts = parsed.data.attacks;
-  for (const [at, part] of parts.entries()) {
-    const { result, notes } = resolvePart(campaign, turn, stale.id, part, sheets, sheetsById, realDiceUserIds, toolCallId);
-    if (result[PC_ATTACK_PARKED]) {
-      parked = true;
-      outcomes.push({ [AWAITING_ROLL]: true, ...(notes.length ? { spent: notes } : {}) });
-      // The d20 waits on the player (their dice, or their choice on the
-      // server's throw): the swings after it are made once it lands, in the
-      // order declared, so none lands before it and none is aimed or paid
-      // for before the player knows how it went.
-      const waits = result[PC_ATTACK_WAITS];
-      if (typeof waits === "string" && at < parts.length - 1) {
-        queueBehind(waits, stale.id, parts.slice(at + 1));
-        outcomes.push(...parts.slice(at + 1).map(() => ({ [QUEUED_BEHIND]: true })));
-        break;
-      }
-      continue;
-    }
-    outcomes.push(notes.length ? { ...result, spent: notes } : result);
-  }
+  const { outcomes, parked } = makeParts(campaign, stale.id, parts, 0, (part) => resolvePart(campaign, turn, stale.id, part, sheets, sheetsById, realDiceUserIds, toolCallId));
   if (parked) {
     return { [PC_ATTACK_PARKED]: true, attacks: outcomes };
   }
-  // Flurry strikes bought and not yet made are said at the top of a list's
+  // Strikes and beams paid for and not yet made are said at the top of the
   // answer: per part ("1 left this turn") the model ended the turn on one,
-  // the ki spent (live, 3 of 10 runs). A flat call (a card, the console)
-  // makes its strikes one at a time, as ever.
-  const strikes = listed ? (budgetFor(getActiveEncounter(campaign.id), stale.id, attacksAllowedFor(stale), conditionTurnShape(stale.conditions))?.flurryStrikes ?? 0) : 0;
-  const owed = strikes > 0 ? { owed: `${strikes} Flurry of Blows strike${strikes === 1 ? "" : "s"} paid for and not yet made: one entry each with feature "Flurry of Blows".` } : {};
+  // the ki spent (live, 3 of 10 runs).
+  const left = restLine(campaign, stale, parts, (part) => partKind(stale, part).kind);
+  const owed = left ? { owed: left } : {};
   const answer = { ...partsResult(outcomes, "attacks"), ...owed };
   if (outcomes.length === 1) {
     return answer;
@@ -151,8 +132,10 @@ export function handlePcAttackParts(
   // attack says it (a companion's turn and the backstop read it): each
   // part's own count was true only until the next one swung, and a refused
   // part changed nothing.
-  const last = outcomes.findLast((outcome) => typeof outcome.attacksRemaining === "number");
-  const counted = last ? { attacksRemaining: last.attacksRemaining, ...(last.extraAttack ? { extraAttack: last.extraAttack } : {}) } : {};
+  // The last part that was made says it, or says nothing when none is left:
+  // read off an earlier one, a flurry's first strike left "1 more attack".
+  const last = outcomes.findLast((outcome) => typeof outcome.error !== "string");
+  const counted = typeof last?.attacksRemaining === "number" ? { attacksRemaining: last.attacksRemaining, ...(last.extraAttack ? { extraAttack: last.extraAttack } : {}) } : {};
   for (const outcome of outcomes) {
     delete outcome.attacksRemaining;
     delete outcome.extraAttack;
@@ -168,10 +151,67 @@ export function handlePcAttackParts(
   };
 }
 
-function queueBehind(pendingId: string, characterId: string, parts: Record<string, unknown>[]) {
+// The parts made in the order declared, and what a flurry or a casting holds
+// past them (attack-rest.ts), until one waits on its player's dice: the d20
+// waits on the player (their dice, or their choice on the server's throw), and
+// the swings after it are made once it lands, so none lands before it and none
+// is aimed or paid for before the player knows how it went.
+function makeParts(
+  campaign: Campaign,
+  sheetId: string,
+  declared: readonly Record<string, unknown>[],
+  from: number,
+  resolve: (part: Record<string, unknown>) => { result: ToolResult; notes: string[] },
+): { outcomes: Record<string, unknown>[]; parked: boolean } {
+  const parts = [...declared];
+  const outcomes: Record<string, unknown>[] = [];
+  const stopped = new Set<unknown>();
+  let parked = false;
+  for (let at = 0; at < parts.length; at += 1) {
+    const part = parts[at];
+    if (stopped.has(part[COPY_OF])) {
+      continue;
+    }
+    const before = getSheetById(sheetId);
+    const waits = before && pushWaits(campaign, before, parts, at, (entry) => partKind(before, entry).kind);
+    const { result, notes } = resolve(waits ? { ...part, pushWaits: true } : part);
+    const copy = part[COPY_OF] === undefined ? {} : { [COPY_OF]: part[COPY_OF] };
+    const failed = typeof result.error === "string";
+    if (failed && part[COPY_OF] !== undefined) {
+      // Nobody declared this one, so its refusal is nobody's to answer: the
+      // creature is down, and restLine says what is left.
+      stopped.add(part[COPY_OF]);
+      continue;
+    }
+    const owed = failed && before ? parts.slice(at + 1).filter((entry) => entry[COPY_OF] !== undefined && partKind(before, entry).kind === "flurry").length : 0;
+    if (owed && before) {
+      result.error = String(result.error).replace(strikesPaidFor(before.name, owed), "");
+    }
+    const sheet = failed ? null : getSheetById(sheetId);
+    if (sheet) {
+      parts.push(...restOf(campaign, sheet, parts, at, from, (entry) => partKind(sheet, entry).kind));
+    }
+    if (result[PC_ATTACK_PARKED]) {
+      parked = true;
+      outcomes.push({ [AWAITING_ROLL]: true, ...copy, ...(notes.length ? { spent: notes } : {}) });
+      const roll = result[PC_ATTACK_WAITS];
+      if (typeof roll === "string" && at < parts.length - 1) {
+        const rest = parts.slice(at + 1);
+        queueBehind(roll, sheetId, rest, from + at + 1);
+        outcomes.push(...rest.map((entry) => ({ [QUEUED_BEHIND]: true, ...(entry[COPY_OF] === undefined ? {} : { [COPY_OF]: entry[COPY_OF] }) })));
+        break;
+      }
+      continue;
+    }
+    outcomes.push({ ...result, ...copy, ...(notes.length ? { spent: notes } : {}) });
+  }
+  return { outcomes, parked };
+}
+
+function queueBehind(pendingId: string, characterId: string, parts: Record<string, unknown>[], from: number) {
   const pending = getPendingRoll(pendingId);
   if (pending?.attack) {
-    setPendingAttack(pendingId, { ...pending.attack, queue: { characterId, parts, toolCallId: pending.toolCallId } } as AttackRecord);
+    setPendingAttack(pendingId, { ...pending.attack, queue: { characterId, parts, from, toolCallId: pending.toolCallId } } as AttackRecord);
   }
 }
 
@@ -225,21 +265,15 @@ export function runQueuedParts(campaign: Campaign, landed: PendingRoll) {
   const sheetsById = new Map(sheets.map((sheet) => [sheet.id, sheet]));
   // A player on physical dice rolls the queued parts too, each parked in turn.
   const realDice = heldRollUserIds(campaign.gameSettings.dicePolicy, listMembers(campaign.id));
-  const results: Record<string, unknown>[] = [];
-  for (const [at, part] of queue.parts.entries()) {
-    const { result, notes } = resolvePart(campaign, turn, queue.characterId, part, sheets, sheetsById, realDice, queue.toolCallId ?? pending.toolCallId);
-    if (result[PC_ATTACK_PARKED]) {
-      results.push({ [AWAITING_ROLL]: true, ...(notes.length ? { spent: notes } : {}) });
-      const waits = result[PC_ATTACK_WAITS];
-      if (typeof waits === "string" && at < queue.parts.length - 1) {
-        queueBehind(waits, queue.characterId, queue.parts.slice(at + 1));
-        results.push(...queue.parts.slice(at + 1).map(() => ({ [QUEUED_BEHIND]: true })));
-        break;
-      }
-      continue;
-    }
-    results.push(notes.length ? { ...result, spent: notes } : result);
-  }
+  const { outcomes } = makeParts(campaign, queue.characterId, queue.parts, queue.from ?? 0, (part) =>
+    resolvePart(campaign, turn, queue.characterId, part, sheets, sheetsById, realDice, queue.toolCallId ?? pending.toolCallId),
+  );
+  const sheet = getSheetById(queue.characterId);
+  const kindOf = (part: Record<string, unknown>) => (sheet ? partKind(sheet, part).kind : null);
+  // A strike or beam the last roll left with no creature standing: the call's
+  // answer is already written, so what is left is said in the part's place.
+  const short = queue.parts.length > outcomes.length && sheet ? restLine(campaign, sheet, queue.parts, kindOf) : null;
+  const results = short ? [...outcomes, { made: false, note: short }] : outcomes;
   setPendingAttack(pending.id, { ...record, queuedResults: results } as AttackRecord);
 }
 
@@ -257,9 +291,16 @@ export function fillQueuedParts(attacks: Record<string, unknown>[], from: number
     if (attacks[at][QUEUED_BEHIND] !== true) {
       continue;
     }
+    if (!results?.[next] && attacks[at][COPY_OF] !== undefined) {
+      attacks.splice(at, 1);
+      at -= 1;
+      continue;
+    }
     attacks[at] = results?.[next] ?? { made: false, note: "This attack was not made: the roll before it never landed. Nothing was spent on it." };
     next += 1;
   }
+  // Those the queued parts themselves added (attack-rest.ts).
+  attacks.push(...(results ?? []).slice(next));
 }
 
 function resolvePart(

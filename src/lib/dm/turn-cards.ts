@@ -11,7 +11,7 @@ import { cardStillDue } from "@/lib/dm/direct-card-logic";
 import { cardMoment } from "@/lib/dm/intent-check";
 import type { SpellMech } from "@/lib/srd/spell-mech-types";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
-import { playerLinesSinceDm, type TurnContext } from "@/lib/dm/turn-context";
+import { playerLinesSinceDm, turnRolls, type TurnContext } from "@/lib/dm/turn-context";
 
 // A card's spell mechanics when the content knows them: the resolution names
 // the spell's tool and tells a slot spent from a spell cast; the area keeps a
@@ -61,6 +61,10 @@ function directlyPlayed(conversation: DmTurn["conversation"]): Set<string> {
   }
   return keys;
 }
+
+// Whether the engine played one of the turn's cards itself and dice were
+// thrown for it: the reply then tells that roll, whatever it reads like.
+export const cardRolledHere = (turn: DmTurn): boolean => directlyPlayed(turn.conversation).size > 0 && turnRolls(turn).length > 0;
 
 // The cards the turn must carry out or give back (issue 570): every attack,
 // spell and reaction card it answers, and any card the engine played

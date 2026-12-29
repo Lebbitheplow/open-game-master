@@ -421,6 +421,10 @@ export const SERVER_FEATURES = {
   // An older host strips `ammo` unread and fires ordinary arrows, so the app
   // offers the pick only where the host reads it.
   magicAmmo: true,
+  // The Flurry of Blows card names its creature, and the host makes both
+  // strikes. An older host reads the same card as the ki spent and no more, so
+  // the app keeps the card that says to play Unarmed strike next.
+  flurryAims: true,
   // pc_attack's `overchannel`, for an attack spell at its maximum damage. An
   // older host strips it unread and rolls the dice, so the console hides it.
   attackOverchannel: true,

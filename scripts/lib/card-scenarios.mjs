@@ -112,6 +112,7 @@ export function allyOf(actor) {
 // aim: "enemy" (the first living enemy), "ally", "self" or null.
 // equipped: the only items in the actor's hands for this scenario.
 // choices: the Hand's own picks (an attack option, a chosen item, an area).
+// offBoard: a fight with no battle map.
 // split: a casting shared out in the Hand, "enemies" (a dart or a ray for
 // each other enemy) or "party" (the actor beside the ally aimed at).
 const S = (id, group, actor, card, extra = {}) => ({ id, group, actor, card, place: "melee", aim: null, ...extra });
@@ -143,10 +144,12 @@ export const SCENARIOS = [
   S("spell-shield-of-faith", "spell", "cleric", "Shield of Faith", { aim: "ally" }),
   S("spell-mage-armor-self", "spell", "wizard", "Mage Armor", { aim: "self" }),
 
-  // Areas aimed at one enemy with no square picked (a table off the board,
-  // or a player who only pressed the goblin's chip): the model names who
-  // stands in it, from the card's aim and the board.
-  S("spell-fireball-area", "spell", "wizard", "Fireball", { place: "ranged", aim: "enemy", enemies: 3 }),
+  // An area aimed at one enemy at a table with no board: the model names who
+  // stands in it, from the card's aim.
+  S("spell-fireball-area", "spell", "wizard", "Fireball", { place: "ranged", aim: "enemy", enemies: 3, offBoard: true }),
+  // On the board with no square picked (a player who only pressed the
+  // goblin's chip): the server lays it over the goblin (area-lay.ts).
+  S("spell-fireball-aimed", "spell", "wizard", "Fireball", { place: "ranged", aim: "enemy", enemies: 3 }),
   S("spell-burning-hands-cone", "spell", "wizard", "Burning Hands", { aim: "enemy", enemies: 2 }),
   // The same blasts laid on the board, as the Hand lays them when a chip or
   // a square is pressed (issue 570): the engine catches who stands in them.

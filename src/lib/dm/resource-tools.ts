@@ -15,6 +15,8 @@ import { rollOwnDice } from "@/lib/dm/character-roll";
 import { dicedParts, dieParts, dieSaid, featureUsed, healedTarget, itemUsed, type WordedParts } from "@/lib/roll-parts";
 import { computeSheetDerived } from "@/lib/srd";
 import { formulaMods } from "@/lib/srd/proficiency";
+import { sensedBeings } from "@/lib/dm/sense-beings";
+import { DIVINE_SENSE } from "@/lib/dm/sense-beings-logic";
 import { ELEMENTAL_WILD_SHAPE_COST, elementalWildShape, wildShapeUse, type WildShapeAsk } from "@/lib/dm/wild-shape-use";
 import { RAGE_FIRST, withoutRageFirst } from "@/lib/dm/mt-srd-barbarian";
 import { targetReachProblem } from "@/lib/dm/mt-srd-reach";
@@ -1071,6 +1073,8 @@ export function computeUseResource(
       };
     }
     case "narrative":
-      return outcome;
+      // Divine Sense is answered from the record, not left to the telling
+      // (sense-beings.ts).
+      return def.id === "divine_sense" ? { ...outcome, result: { ...outcome.result, senses: sensedBeings(campaign, sheet, DIVINE_SENSE) } } : outcome;
   }
 }

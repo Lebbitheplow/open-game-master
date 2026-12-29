@@ -459,8 +459,10 @@ export function probes(rig, shared) {
       const far = await cast(six, "aoe_damage", shatterAt(six, 3));
       same(far.lost, [3, 3, 0, 3], "a 6th-level storm sorcerer's Shatter at the far creature");
       assert.match(far.said, /^Heart of the Storm: .*3 thunder damage/);
-      // The spell's own target, beside the sorcerer, takes the spell and the burst both.
-      same((await cast(six, "aoe_damage", shatterAt(six, 0))).lost, [3 + 3, 3, 0, 0], "Shatter at the creature 5 feet off");
+      // The spell's own target, beside the sorcerer, takes the spell and the burst both. No square
+      // holds it and spares the sorcerer without the two behind it, so the spell strikes those too:
+      // the one 10 feet off takes both as well, the one 15 feet off the spell alone.
+      same((await cast(six, "aoe_damage", shatterAt(six, 0))).lost, [3 + 3, 3 + 3, 3, 0], "Shatter at the creature 5 feet off");
       // The same door from pc_attack: Witch Bolt (lightning, 1d12) at the creature 15 feet off.
       same((await cast(six, "pc_attack", (foes) => ({ characterId: six.id, targetEnemyId: foes[2].id, spell: "Witch Bolt" }), undefined, [15, 15, 1])).lost, [3, 3, 1, 0], "Witch Bolt, a ranged spell attack (at disadvantage beside a foe: 15 and 15)");
       // And from cast_at_enemy, a creature of the area per call.

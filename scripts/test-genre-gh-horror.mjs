@@ -405,11 +405,12 @@ await run("Whispered Names: a creature whose name the occultist knows makes its 
   const named = async () => {
     const out = await kit.swing(hero.id, again.near.id, [15, 15, 3, 3, 3, 3], { spell: "Eldritch Blast" });
     assert.ok(!out.error, `the spell attack: ${out.error}`);
-    return (out.result?.conditionEffects ?? []).some((note) => /Whispered Names: advantage/.test(note));
+    // A 5th level caster's two beams, the attacks of one call.
+    return out.result.attacks.map((beam) => (beam.conditionEffects ?? []).some((note) => /Whispered Names: advantage/.test(note)));
   };
-  assert.equal(await named(), true, "the first spell attack on the named creature had no advantage");
+  assert.deepEqual(await named(), [true, false], "the first spell attack on the named creature, and only that one, has advantage");
   rig.myTurn(hero);
-  assert.equal(await named(), false, "the second spell attack this fight had advantage too");
+  assert.deepEqual(await named(), [false, false], "a later spell attack this fight had advantage too");
 });
 
 // ---- GH13: Last One Out ----

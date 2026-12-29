@@ -411,7 +411,8 @@ export function composeSentence(
     // A pool is spent by amount; the blank is where the player says how much.
     const picked = chosenLabel(card, choices, true);
     const named = `${card.engineName ?? card.name}${picked ? ` (${picked})` : ""}`;
-    return card.compose ? `I use ${named}${where} for  ${card.unit ?? "hit points"}.` : `I use ${named}${where}${how}.`;
+    const options = (choices.options ?? []).map((id) => OPTION_CLAUSE[id]).join("");
+    return card.compose ? `I use ${named}${where} for  ${card.unit ?? "hit points"}.` : `I use ${named}${where}${how}.${options}`;
   }
   if (intent.card === "rider") {
     return `I use ${intent.rider} on my next hit.`;
@@ -574,7 +575,7 @@ export function composeDisplaySentence(
     const how = card.cost === "bonus" ? ` ${t("as a bonus action")}` : "";
     const picked = chosenLabel(card, choices);
     const named = `${displayCard}${picked ? ` (${picked})` : ""}`;
-    return card.compose ? t("I use {named}{where} for  {unit}.", { named, where, unit: t(card.unit ?? "hit points") }) : t("I use {named}{where}{how}.", { named, where, how });
+    return card.compose ? t("I use {named}{where} for  {unit}.", { named, where, unit: t(card.unit ?? "hit points") }) : t("I use {named}{where}{how}.", { named, where, how }) + (choices.options ?? []).map((id) => ` ${t(OPTION_CLAUSE[id].trim())}`).join("");
   }
   if (intent.card === "rider") return t("I use {rider} on my next hit.", { rider: displayCard });
   if (intent.card === "monster") return "";
@@ -688,7 +689,7 @@ export function intentBody(
   const smiting = riders.find((rider) => rider.intent.card === "rider" && rider.intent.rider === "Divine Smite")?.intent;
   const smite = smiting?.card === "rider" ? smiting.slotLevel : undefined;
   const attack =
-    (card.intent.card === "attack" || card.ridden) && (chosen.length || (card.intent.card === "attack" && card.intent.attack) || smite)
+    (card.intent.card === "attack" || card.ridden || card.options) && (chosen.length || (card.intent.card === "attack" && card.intent.attack) || smite)
       ? { attack: { ...(card.intent.card === "attack" ? card.intent.attack : {}), ...args, ...(smite ? { smite } : {}) } }
       : {};
   const trigger = card.asks === "trigger" && choices.trigger?.trim() ? { trigger: choices.trigger.trim() } : {};

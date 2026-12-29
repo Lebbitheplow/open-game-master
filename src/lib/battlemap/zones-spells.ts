@@ -276,7 +276,7 @@ export const ZONE_ROWS: Record<string, ZoneRow> = {
     summary: "moving toward the caster costs double; starting a turn there: STR save or pushed 15 feet",
   },
   "sleet storm": {
-    shape: "sphere", feet: 20, level: 3, concentration: true, rounds: MINUTE,
+    shape: "sphere", feet: 40, level: 3, concentration: true, rounds: MINUTE,
     difficult: 2, obscured: "heavy", tone: "frost",
     trigger: { on: ["enter", "start"], save: "dex", condition: "prone", concentrationSave: true },
     summary: "difficult terrain, heavily obscured; entering or starting a turn there: DEX save or prone, and a concentrating creature saves or loses it",

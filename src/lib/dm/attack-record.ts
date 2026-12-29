@@ -160,14 +160,17 @@ export type AttackRecord = PendingAttack & {
   // hit whose damage the player rolls hands the queue on to that damage roll
   // (queueMovedTo, its id), whose record then holds the queue and its results;
   // `toolCallId` is the call's, which the damage roll does not carry.
-  queue?: { characterId: string; parts: Record<string, unknown>[]; toolCallId?: string | null };
+  // `from` is the first queued part's place in the call.
+  queue?: { characterId: string; parts: Record<string, unknown>[]; from?: number; toolCallId?: string | null };
   queuedResults?: Record<string, unknown>[];
   queueMovedTo?: string;
   critGear?: { suffix: string; typed: Array<{ dice: string; type: string }>; notes: string[] };
   extras?: {
     foeSlayer?: number;
     strokeOfLuck?: boolean;
-    openHand?: { choice: "prone" | "push" | "no reactions"; dc: number };
+    // `waits`: the hit only marks the turn, and the flurry's last strike at the
+    // creature carries the push out, hit or miss (attack-swing.ts).
+    openHand?: { choice: "prone" | "push" | "no reactions"; dc: number; waits?: boolean };
     hurl?: boolean;
     poison?: boolean;
     tempHp?: { amount: number; feature: string };

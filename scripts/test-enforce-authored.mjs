@@ -422,6 +422,10 @@ await test("Hound of Ill Omen: 3 sorcery points, and the hunted creature saves a
     spellcasting: { ability: "cha", slots: { 1: { max: 4, used: 0 } }, prepared: [], known: ["Burning Hands"], cantrips: [] },
   });
   const [enemy] = await stage(shadow);
+  // Nobody else in the cone: an area catches every creature standing in it.
+  for (const other of heroesSoFar()) {
+    if (other.id !== shadow.id && kit.token(other.id)) kit.place(other.id, kit.map().width - 1, 0);
+  }
   const out = await spend(shadow, "Hound of Ill Omen", { targetEnemyId: enemy.id });
   assert.equal(out.ok, true, out.error);
   assert.equal(world.sheet(shadow.id).resources.sorcery_points.used, 3);
