@@ -457,7 +457,7 @@ export async function readClaims(
   const reading = [
     {
       role: "system" as const,
-      content: readerSystem(SKILL_IDS, kinds.includes("speaker"), kinds.length > 1, bonds?.mode ?? null, kinds.includes("settled"), kinds.includes("arrived"), kinds.includes("rested")),
+      content: readerSystem(SKILL_IDS, kinds.includes("speaker"), kinds.length > 1, bonds?.mode ?? null, kinds.includes("settled"), kinds.includes("arrived"), kinds.includes("elapsed")),
     },
     {
       role: "user" as const,
@@ -576,7 +576,8 @@ export async function readReply(
   // has the party, while the turn can still send the narrator back to
   // move_party for an arrival its prose told with no move (issue 1315).
   // clock: the turn can still send it back to take_rest or pass_time for a
-  // rest or hours its prose told with no clock.
+  // rest or hours its prose told with no clock. hours: or for far more hours
+  // than its clock did pass (time-short-logic.ts).
   // endNudged: the one correction for a fight the prose ended is spent
   // (turn.ts, issue 1316).
   // fleeNudged: the same for a foe the prose ran off.
@@ -591,6 +592,7 @@ export async function readReply(
     ritual?: RitualReadingHint;
     arrival?: string;
     clock?: boolean;
+    hours?: boolean;
   },
 ): Promise<PartRead & { outcomes: ResolvedOutcomes }> {
   const outcomes = guardOutcomes(turn.conversation, liveStateFor(campaign.id), campaign.gameSettings.tableLanguage);
@@ -607,6 +609,7 @@ export async function readReply(
     attempts: !state.inEncounter && Boolean(state.attempts),
     arrival: !state.inEncounter && Boolean(state.arrival),
     clock: !state.inEncounter && Boolean(state.clock),
+    hours: !state.inEncounter && Boolean(state.hours),
   });
   let unread = false;
   const claims = await readClaims(campaign, {

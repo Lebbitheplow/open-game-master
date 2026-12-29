@@ -9,6 +9,7 @@ import { justRested } from "@/lib/db/clock";
 import { placeAcrossRealms } from "@/lib/realms/realm-here";
 import { hurtBy, moveBesideSpell, moveWithSpell } from "@/lib/dm/magic-arrival";
 import { turnClockMinutes } from "@/lib/db/clock-moves";
+import { timeShortPrompt, toldPastClock } from "@/lib/dm/time-short-logic";
 import { armsWatchRow } from "@/lib/dm/after-roll-table";
 import { noteToolCallHealth } from "@/lib/tool-call-health";
 import { spellMechanicsFor } from "@/lib/content";
@@ -1050,6 +1051,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   // And for a rest or hours the prose tells passing while the clock stands:
   // a night slept with no take_rest gave back no slot and brought no dawn.
   let clockNudged = false;
+  // And once for far more time told than the turn's clock passed
+  // (time-short-logic.ts).
+  let hoursNudged = false;
   // And for words a player said aloud that the telling passes over while it
   // answers another's line (left-out-logic.ts).
   let leftOutNudged = false;
@@ -1512,6 +1516,10 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       !passedTime(turn.conversation, structuredCalls) &&
       turnClockMinutes(campaignId, turn.id) < 60 &&
       !sheets.some((sheet) => justRested(campaignId, sheet.id));
+    // Or, once the turn did pass an hour, whether the story tells far more
+    // than that. Never both: the clock stood or it moved.
+    const hoursPassed =
+      replyRead && !inEncounter && !hoursNudged && turn.callIndex < MAX_MODEL_CALLS - 1 && !passedTime([], structuredCalls) && turnClockMinutes(campaignId, turn.id) >= 60;
     const read = replyRead
       ? await readReply(campaign, sheets, turn, salvage.text, {
           inEncounter,
@@ -1527,6 +1535,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
           attempts: !attemptNudged && turn.callIndex < MAX_MODEL_CALLS - 1,
           arrival: here,
           clock: clockOpen,
+          hours: hoursPassed,
         })
       : null;
     const claims = inEncounter ? read?.claims ?? [] : initiativeStartsFight(read?.claims ?? []);
@@ -2121,6 +2130,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // told its time on it.
     const timeUntold = () =>
       clockOpen && !finalCall && toolsLeft && !clockNudged && read && keptProse() && turnClockMinutes(campaignId, turn.id) < 60 ? untoldTime(claims) : null;
+    const timeShort = () => (hoursPassed && !finalCall && toolsLeft && !hoursNudged && read && keptProse() ? toldPastClock(claims, turnClockMinutes(campaignId, turn.id)) : null);
 
     if (!needsFollowUp) {
       saveDmTurn(turn);
@@ -2382,6 +2392,18 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         });
         answerRanAbove(fightOwnsFloor(campaignId), false);
         turn.conversation.push({ role: "user", content: untoldTimePrompt(untold) });
+        saveDmTurn(turn);
+        continue;
+      }
+      // Days told over a clock that passed hours: sent once to pass the rest
+      // of them, or to tell it as the hours they were.
+      const short = timeShort();
+      if (short) {
+        hoursNudged = true;
+        holdBack({ quotes: [short.quote], rests: true });
+        turn.conversation.push({ role: "assistant", ...carried, content: visibleText || "", tool_calls: echoedToolCalls });
+        answerRanAbove(fightOwnsFloor(campaignId), false);
+        turn.conversation.push({ role: "user", content: timeShortPrompt(short) });
         saveDmTurn(turn);
         continue;
       }
@@ -2851,6 +2873,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     const arrivalOwed = deedOwed || asksOwed.length || getActiveEncounter(campaignId) ? null : arrivalUnmoved();
     // And a rest or hours told beside calls that passed no time.
     const timeOwed = deedOwed || asksOwed.length || arrivalOwed || getActiveEncounter(campaignId) ? null : timeUntold();
+    const shortOwed = deedOwed || asksOwed.length || arrivalOwed || timeOwed || getActiveEncounter(campaignId) ? null : timeShort();
     if (deedOwed || asksOwed.length) {
       if (deedOwed) {
         attemptNudged = true;
@@ -2867,6 +2890,10 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       clockNudged = true;
       withdraw({ quotes: [timeOwed.quote], rests: true });
       turn.conversation.push({ role: "user", content: untoldTimePrompt(timeOwed) });
+    } else if (shortOwed) {
+      hoursNudged = true;
+      withdraw({ quotes: [shortOwed.quote], rests: true });
+      turn.conversation.push({ role: "user", content: timeShortPrompt(shortOwed) });
     }
 
     saveDmTurn(turn);

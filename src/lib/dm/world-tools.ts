@@ -688,8 +688,7 @@ const passTimeSchema = z.object({
 // "1 hour passes", "10 minutes pass", "3 hours 20 minutes pass": singular
 // only for one of one unit.
 function passVerb(minutes: number): string {
-  const [count, , more] = describeDuration(minutes).split(" ");
-  return Number(count) === 1 && more === undefined ? "passes" : "pass";
+  return [1, 60, MINUTES_PER_DAY, 7 * MINUTES_PER_DAY].some((unit) => unit === Math.round(minutes)) ? "passes" : "pass";
 }
 
 export function handlePassTime(
