@@ -278,6 +278,13 @@ export function translateSystemNote(t: T, raw: string, calendar?: CalendarDefini
   if (m) return t("{name} puts {things} in the party stash.", { name: m[1], things: m[2] });
   m = /^(.+?) takes (.+) from the party stash\.$/.exec(raw);
   if (m) return t("{name} takes {things} from the party stash.", { name: m[1], things: m[2] });
+  // Lights lit for the party in the dark, and burned out (carried-light-clock.ts).
+  m = /^Lit in the dark: ([^\n]+?)\.(?: Burned out: ([^\n]+)\.)?$/.exec(raw);
+  if (m) {
+    return m[2] ? t("Lit in the dark: {lights}. Burned out: {spent}.", { lights: m[1], spent: m[2] }) : t("Lit in the dark: {lights}.", { lights: m[1] });
+  }
+  m = /^Burned out: ([^\n]+)\.$/.exec(raw);
+  if (m) return t("Burned out: {spent}.", { spent: m[1] });
   m = /^([^.\n]+?) mounts up: (.+)\.$/.exec(raw);
   if (m) {
     return t("{name} mounts up: {mount}.", { name: m[1], mount: translateMountDesc(t, m[2]) });

@@ -1249,7 +1249,7 @@ function travelStretch(
   // The hours the party spent on the road are hours the world spent too, so
   // the clock moves with them. Before this the in-world date never changed
   // no matter how far anyone walked.
-  const moved = advanceClock(campaign.id, leg.minutes, "minutes", { meal: Boolean(args.meal) });
+  const moved = advanceClock(campaign.id, leg.minutes, "minutes", { meal: Boolean(args.meal), onTheRoad: args.land !== "underdark" });
   const now = "error" in moved ? "" : describeInstant(moved.clock.calendar, moved.clock.instant);
   // The hours past 8 this leg adds to each traveller's day (SRD 5.1, Forced
   // March), counted with the legs they marched before it that day: a hero
