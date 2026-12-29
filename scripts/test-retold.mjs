@@ -113,6 +113,8 @@ check("a scene two calls of one turn both told is told once, by the later call",
   assert.deepEqual(withoutScenesToldTwice([ARRIVES, ARRIVES_AGAIN]), [ARRIVES_AGAIN]);
   const own = "Behind them the mule has slipped its halter and wandered down toward the stream, where somebody's washing hangs forgotten between two alders and a child's wooden boat turns slowly in the shallows.";
   assert.deepEqual(withoutScenesToldTwice([`${own}\n\n${ARRIVES}`, ARRIVES_AGAIN]), [own, ARRIVES_AGAIN], "what the later call never told is kept");
+  const key = "Osric slides the iron key across to Pip and tells him to burn the letter.";
+  assert.deepEqual(withoutScenesToldTwice([`${key}\n\n${ARRIVES}`, ARRIVES_AGAIN]), [key, ARRIVES_AGAIN], "a line the later call never told is kept too");
 });
 
 check("two calls that tell a scene on are both kept", () => {
