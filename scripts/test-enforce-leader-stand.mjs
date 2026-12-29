@@ -16,6 +16,10 @@ const kit = await combatKit(world);
 const { getBattleMapForEncounter, listTokens } = await import("../src/lib/db/battle-maps.ts");
 const { leaderOf } = await import("../src/lib/dm/morale-logic.ts");
 
+const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
+const { deployTemplate } = await import("../src/lib/dm/encounter-templates.ts");
+const { enemyFootprint, footprintIndexes, spaceRefusal } = await import("../src/lib/battlemap/footprint.ts");
+
 const heroes = ["Kara", "Orin"].map((name) =>
   world.addHero({ name, class: "fighter", level: 5, maxHp: 80, proficiencies: TRAINED, equipment: [{ name: "Longsword", qty: 1, equipped: true }] }),
 );
@@ -72,6 +76,54 @@ await test("a side of equals has nobody to stand anywhere", async () => {
   const fight = await opened([{ monster: "goblin", count: 4 }]);
   assert.equal(fight.leaderId, null);
   assert.equal(fight.squares.size, fight.count);
+});
+
+// Each token's whole space on open ground that nobody else holds.
+function unseated() {
+  const map = getBattleMapForEncounter(world.encounter().id);
+  const tokens = listTokens(map.id);
+  const size = (token) => enemyFootprint(world.enemies().find((enemy) => enemy.id === token.refId));
+  return tokens.flatMap((token) => {
+    const others = new Set(tokens.filter((other) => other.id !== token.id).flatMap((other) => footprintIndexes(map.width, other, size(other))));
+    const refused = spaceRefusal(map, others, token, size(token));
+    return refused ? [`${token.name} at ${token.x},${token.y}: ${refused}`] : [];
+  });
+}
+const prepared = (more) => ({
+  campaignId: world.campaignId, battlefield: "", notes: "", createdByUserId: world.owner.id,
+  enemies: [{ monster: "ogre", count: 1 }, { monster: "goblin", count: 2 }, { monster: "wolf", count: 2 }],
+  map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null }, extras: {}, ...more,
+});
+
+await test("an ogre that leads opens in its whole space, on every kind of ground and wherever it leads from", async () => {
+  let seed = 0;
+  for (const theme of ["cave", "interior", "swamp", "field"]) {
+    for (const stands of ["front", "behind"]) {
+      await kit.endFight();
+      seed += 1;
+      const template = insertEncounterTemplate(prepared({ name: `Ogre ${seed}`, extras: { leadWays: { stands } }, map: { ...prepared().map, theme, seed } }));
+      const out = await deployTemplate(world.campaign(), world.owner.id, template);
+      assert.ok(!out.error, out.error);
+      assert.deepEqual(unseated(), [], `${theme}, ${stands}`);
+    }
+  }
+  for (let board = 0; board < BOARDS; board += 1) {
+    await opened([{ monster: "ogre", count: 1 }, { monster: "wolf", count: 4 }]);
+    assert.deepEqual(unseated(), [], `board ${board}`);
+  }
+});
+
+await test("an ogre its author stood on a square keeps it when it fits, and what is under it steps aside", async () => {
+  await kit.endFight();
+  const name = "The ford";
+  const template = insertEncounterTemplate(prepared({ name, map: { ...prepared().map, theme: "field", seed: 3, width: 24, height: 18 }, extras: { placements: [{ slot: 0, x: 10, y: 8 }, { slot: 1, x: 11, y: 9 }] } }));
+  const out = await deployTemplate(world.campaign(), world.owner.id, template);
+  assert.ok(!out.error, out.error);
+  assert.deepEqual(unseated(), []);
+  const map = getBattleMapForEncounter(world.encounter().id);
+  const ogre = listTokens(map.id).find((token) => /Ogre/.test(token.name));
+  assert.equal(spaceRefusal(map, new Set(), { x: 10, y: 8 }, 2), null, "the square it was given is open ground on this board");
+  assert.deepEqual([ogre.x, ogre.y], [10, 8]);
 });
 
 await finish();

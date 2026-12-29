@@ -50,7 +50,7 @@ import { generateBattleMap, fnv1a, spotsBesideParty, spotsForTokens, tilesBetwee
 import { findPath, squeezedAt, walkPathWithBudget } from "@/lib/battlemap/movement";
 import { coverBetweenSpaces, hasLineOfSightBetween } from "@/lib/battlemap/los";
 import { footprintLookup, occupiedTiles } from "@/lib/battlemap/view";
-import { seatMountedParty } from "@/lib/dm/mount-space";
+import { seatBigFoes, seatMountedParty } from "@/lib/dm/mount-space";
 import { enemyFootprint, spaceRefusal } from "@/lib/battlemap/footprint";
 import { openSquaresBeside } from "@/lib/dm/companion-approach";
 import { aiPlaysSheet } from "@/lib/dm/companion-command";
@@ -71,7 +71,7 @@ import {
 import { getCurrentLocation } from "@/lib/db/locations";
 import { getParty } from "@/lib/db/party";
 import { placeByFormation } from "@/lib/dm/formation-logic";
-import { leaderStoodSpots } from "@/lib/dm/leader-stand";
+import { leaderStoodSpots, restandLeader } from "@/lib/dm/leader-stand";
 import { getSheetById } from "@/lib/db/sheets";
 import { publishEphemeral } from "@/lib/events";
 import { resolveSheetRef } from "@/lib/dm/rolls";
@@ -275,13 +275,19 @@ export function createBattleMapForEncounter(
     ]);
     return created;
   })();
-  // A rider needs the mount's space, not the one square they were given.
+  // A rider needs the mount's space, not the one square they were given, and
+  // a big creature its own.
   seatMountedParty(map.id);
+  if (seatBigFoes(map.id)) {
+    restandLeader(encounter, map, new Set());
+  }
   publishBattleMapUpdate(campaign.id);
   // The tool promises the board places them at the distance asked, so a
   // distance past the board's edge is said out loud: range and movement run
   // on the tiles, and a GM narrating 200 feet would misread both.
-  const apart = askedTiles && partySpots.length && enemySpots.length ? tilesBetweenSides(partySpots, enemySpots) : undefined;
+  const fielded = new Set(enemies.map((enemy) => enemy.id));
+  const seated = listTokens(map.id).filter((token) => fielded.has(token.refId));
+  const apart = askedTiles && partySpots.length && seated.length ? tilesBetweenSides(partySpots, seated) : undefined;
   const distance = askedTiles && apart !== undefined && apart < askedTiles
     ? `This board cannot hold ${distanceFeet} feet: the nearest enemy stands ${apart * TILE_FEET} feet from the party on it. Range and movement go by the board, so narrate them that far off.`
     : house && askedTiles && apart !== undefined && apart > askedTiles

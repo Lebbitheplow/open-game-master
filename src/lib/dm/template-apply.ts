@@ -14,7 +14,7 @@ import {
 } from "@/lib/db/battle-maps";
 import { restandLeader } from "@/lib/dm/leader-stand";
 import { passPrize } from "@/lib/dm/kit";
-import { seatMountedParty } from "@/lib/dm/mount-space";
+import { seatBigFoes, seatMountedParty } from "@/lib/dm/mount-space";
 import { insertNote } from "@/lib/db/notes";
 import { nearestOpenTile } from "@/lib/battlemap/paint";
 import { occupiedTiles } from "@/lib/battlemap/view";
@@ -183,7 +183,8 @@ export function applyTemplateExtras(campaign: Campaign, userId: string, template
   const laid = encounter ? getBattleMapForEncounter(encounter.id) : null;
   if (encounter && laid) {
     const fixed = new Set(extras.placements.flatMap((placement) => matched.get(placement.slot)?.id ?? []));
-    if (restandLeader(encounter, laid, fixed) || named) {
+    const seated = seatBigFoes(laid.id, fixed);
+    if (restandLeader(encounter, laid, fixed) || seated || named) {
       publishBattleMapUpdate(campaign.id);
     }
   }
