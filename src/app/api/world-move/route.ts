@@ -8,7 +8,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const answerSchema = z.discriminatedUnion("action", [
-  z.object({ action: z.literal("done") }),
+  z.object({ action: z.literal("done"), device: z.string().max(2000).optional() }),
   z.object({ action: z.literal("release") }),
   // The campaigns the new device already has, before anything is replaced.
   z.object({
@@ -39,7 +39,7 @@ export async function POST(request: Request) {
   if (!parsed.success) return Response.json({ error: requestT(request)("Unknown action.") }, { status: 400 });
   if (parsed.data.action === "compare") return Response.json({ standings: compareCampaigns(parsed.data.campaigns) });
   try {
-    moveAnswered(move, parsed.data.action);
+    moveAnswered(move, parsed.data.action, parsed.data.action === "done" ? parsed.data.device : undefined);
     return Response.json({ ok: true });
   } catch (error) {
     if (error instanceof WorldArchiveError) return Response.json({ error: error.message }, { status: error.status });

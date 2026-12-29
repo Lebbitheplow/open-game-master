@@ -20,6 +20,8 @@ import {
 } from "@/lib/ops/world-archive";
 import {
   FRAME_BYTES,
+  cleanDevice,
+  cleanKeyedDevice,
   cleanTableSecrets,
   deriveMoveKeys,
   frameCount,
@@ -27,17 +29,20 @@ import {
   isMoveOrigin,
   mintMoveCode,
   openDetails,
+  openDevice,
   openFrame,
   parseMoveCode,
   proofMatches,
   readStandings,
   sealDetails,
+  sealDevice,
   sealFrame,
   sealedBytesFrom,
   sealedFrameBytes,
   type CampaignMark,
   type CampaignStanding,
   type MoveDetails,
+  type MoveDevice,
   type MoveKeys,
 } from "@/lib/ops/world-move-logic";
 import { currentBuild } from "@/lib/update-check";
@@ -78,6 +83,8 @@ export type MoveView = {
   sentBytes: number;
   expiresAt: string;
   error: string;
+  // The device that took the world, once it has said so.
+  device: MoveDevice | null;
 };
 
 type Offer = {
@@ -87,6 +94,10 @@ type Offer = {
   keys: MoveKeys;
   tableSecrets: Record<string, string>;
   lanOrigins: string[];
+  // This device, as the other one is told of it.
+  self: MoveDetails["device"];
+  // The other one, by its own word.
+  taker: MoveDevice | null;
   file: string;
   details: MoveDetails | null;
   sent: number;
@@ -190,6 +201,7 @@ export function currentMove(): MoveView | null {
     sentBytes: Math.min(bytes, offer.sent * FRAME_BYTES),
     expiresAt: waiting(offer) ? new Date(offer.heardAt + MOVE_WAIT_MS).toISOString() : "",
     error: offer.error,
+    device: offer.taker,
   };
 }
 
@@ -223,17 +235,27 @@ async function pack(offer: Offer): Promise<void> {
     counts: packed.counts,
     lanOrigins: offer.lanOrigins,
     tableSecrets: offer.tableSecrets,
+    device: offer.self,
   };
   offer.heardAt = Date.now();
   offer.state = "ready";
 }
 
-export async function offerWorldMove(input: { tableSecrets: unknown; lanOrigins: unknown }): Promise<MoveView> {
+// `code` is given when the two apps agreed on one between themselves, as
+// devices that remember each other do; otherwise one is made up to be read
+// off the screen.
+export async function offerWorldMove(input: {
+  tableSecrets: unknown;
+  lanOrigins: unknown;
+  code?: unknown;
+  device?: unknown;
+}): Promise<MoveView> {
   const before = globalThis.__odmMoveOffer;
   if (before && (before.state === "packing" || waiting(before))) {
     throw new WorldArchiveError("This world is already being moved.", 409);
   }
-  const code = mintMoveCode();
+  const code = input.code === undefined ? mintMoveCode() : parseMoveCode(input.code);
+  if (!code) throw new WorldArchiveError(NOT_A_CODE);
   const keys = await deriveMoveKeys(code);
   const job = beginJob("export");
   setMovePause(true);
@@ -244,6 +266,8 @@ export async function offerWorldMove(input: { tableSecrets: unknown; lanOrigins:
     keys,
     tableSecrets: cleanTableSecrets(input.tableSecrets),
     lanOrigins: Array.isArray(input.lanOrigins) ? input.lanOrigins.filter(isLanOrigin).slice(0, 4) : [],
+    self: cleanKeyedDevice(input.device),
+    taker: null,
     file: "",
     details: null,
     sent: 0,
@@ -288,6 +312,7 @@ export function confirmWorldMoved(): void {
 
 export type Served = { ok: true; offer: Offer; details: MoveDetails } | { ok: false; status: number; error: string };
 
+const NOT_A_CODE = "That is not a move code. It is 12 letters and numbers.";
 const GONE = "This code is not good any more. Make a new one on the other device.";
 
 // The offer a request from the other device is about. A wrong proof and no
@@ -366,10 +391,11 @@ export async function moveStream(
 
 // The other device's last word: the world is in place there ("done"), or the
 // person decided against it ("release") and the code is good again.
-export function moveAnswered(served: Extract<Served, { ok: true }>, action: "done" | "release"): void {
+export function moveAnswered(served: Extract<Served, { ok: true }>, action: "done" | "release", device?: string): void {
   const { offer } = served;
   if (action === "done") {
     confirmWorldMoved();
+    offer.taker = openDevice(offer.keys.detailsKey, device) ?? offer.taker;
     return;
   }
   if (!waiting(offer)) return;
@@ -417,7 +443,7 @@ async function hello(origin: string, keys: MoveKeys, timeoutMs: number): Promise
 
 export async function moveLookup(rawCode: unknown): Promise<string> {
   const code = parseMoveCode(rawCode);
-  if (!code) throw new WorldArchiveError("That is not a move code. It is 12 letters and numbers.");
+  if (!code) throw new WorldArchiveError(NOT_A_CODE);
   return (await deriveMoveKeys(code)).lookup;
 }
 
@@ -471,7 +497,7 @@ async function whatItReplaces(origins: readonly string[], keys: MoveKeys): Promi
 // told it may be: the code's address in the registry, or those in the QR.
 export async function findWorldMove(input: { code: unknown; origins: unknown }): Promise<FoundMove> {
   const code = parseMoveCode(input.code);
-  if (!code) throw new WorldArchiveError("That is not a move code. It is 12 letters and numbers.");
+  if (!code) throw new WorldArchiveError(NOT_A_CODE);
   if (globalThis.__odmMoveOffer && ["packing", "ready", "sending", "sent"].includes(currentMove()?.state ?? "")) {
     throw new WorldArchiveError("This device is sending its own world. Cancel that first.", 409);
   }
@@ -627,12 +653,12 @@ export function takeWorldMove(name: string): WorldJob {
   return job;
 }
 
-async function tell(receive: Receive, action: "done" | "release", tries: number): Promise<boolean> {
+async function tell(receive: Receive, action: "done" | "release", tries: number, device: MoveDevice | null = null): Promise<boolean> {
   for (let attempt = 0; attempt < tries; attempt += 1) {
     const response = await fetch(`${receive.origins[attempt % receive.origins.length]}/api/world-move`, {
       method: "POST",
       headers: { ...moveHeaders(receive.keys), "content-type": "application/json" },
-      body: JSON.stringify({ action }),
+      body: JSON.stringify({ action, ...(device ? { device: sealDevice(receive.keys.detailsKey, device) } : {}) }),
       redirect: "error",
       signal: AbortSignal.timeout(5_000),
     }).catch(() => null);
@@ -647,17 +673,20 @@ export type CommittedMove = {
   tableSecrets: Record<string, string>;
   // Whether the old device heard, and has closed its copy.
   told: boolean;
+  // The old device, for the app to remember if the person wants it to.
+  device: MoveDetails["device"];
 };
 
 // Swaps the fetched world in, then tells the old device it may let go. In
 // that order: until the world is in place here, the old copy is the only
 // one there is.
-export async function commitWorldMove(name: string, ownerPassword: string): Promise<CommittedMove> {
+export async function commitWorldMove(name: string, ownerPassword: string, self?: unknown): Promise<CommittedMove> {
   const receive = globalThis.__odmMoveReceive;
   if (!receive || receive.name !== name) throw new WorldArchiveError("Enter the code again.", 409);
   const { owner } = await commitWorldImport(name, ownerPassword);
   globalThis.__odmMoveReceive = undefined;
-  return { owner, tableSecrets: receive.details.tableSecrets, told: await tell(receive, "done", 4) };
+  const { tableSecrets, device } = receive.details;
+  return { owner, tableSecrets, device, told: await tell(receive, "done", 4, cleanDevice(self)) };
 }
 
 // The person decided against it, or a try failed: whatever is under way

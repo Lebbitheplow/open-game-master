@@ -25,6 +25,9 @@ const SALT = "open-game-master:world-move:1";
 
 export type MoveKeys = { lookup: string; proof: string; fileKey: Buffer; detailsKey: Buffer };
 
+// One of the two apps, as it introduces itself to the other during a move.
+export type MoveDevice = { id: string; name: string };
+
 export type MoveCounts = { campaigns: number; users: number; messages: number; files: number };
 
 // What the old device says of the world before any of it is sent.
@@ -43,6 +46,9 @@ export type MoveDetails = {
   // it the new device can point the same codes at itself, so a friend's
   // code and their app's saved table go on working.
   tableSecrets: Record<string, string>;
+  // The old device, and a key the two apps may keep to move the world again
+  // without a code (the client's src/shared/remembered-devices.ts).
+  device: (MoveDevice & { key: string }) | null;
 };
 
 export function mintMoveCode(): string {
@@ -122,44 +128,78 @@ export function openFrame(key: Buffer, index: number, count: number, sealed: Buf
   return Buffer.concat([decipher.update(sealed.subarray(0, sealed.length - TAG_BYTES)), decipher.final()]);
 }
 
-export function sealDetails(key: Buffer, details: MoveDetails): string {
+// `bound` says which way it goes, so neither side can be sent its own words.
+function sealJson(key: Buffer, bound: string, value: unknown): string {
   const nonce = randomBytes(NONCE_BYTES);
   const cipher = createCipheriv("aes-256-gcm", key, nonce);
-  return Buffer.concat([nonce, cipher.update(JSON.stringify(details), "utf8"), cipher.final(), cipher.getAuthTag()]).toString("base64");
+  cipher.setAAD(Buffer.from(bound));
+  return Buffer.concat([nonce, cipher.update(JSON.stringify(value), "utf8"), cipher.final(), cipher.getAuthTag()]).toString("base64");
+}
+
+// Null when the bytes are not that, whatever is wrong.
+function openJson(key: Buffer, bound: string, sealed: unknown): unknown {
+  if (typeof sealed !== "string" || sealed.length > 1024 * 1024) return null;
+  try {
+    const bytes = Buffer.from(sealed, "base64");
+    const decipher = createDecipheriv("aes-256-gcm", key, bytes.subarray(0, NONCE_BYTES));
+    decipher.setAAD(Buffer.from(bound));
+    decipher.setAuthTag(bytes.subarray(bytes.length - TAG_BYTES));
+    const plain = Buffer.concat([decipher.update(bytes.subarray(NONCE_BYTES, bytes.length - TAG_BYTES)), decipher.final()]);
+    return JSON.parse(plain.toString("utf8"));
+  } catch {
+    return null;
+  }
+}
+
+export function sealDetails(key: Buffer, details: MoveDetails): string {
+  return sealJson(key, "details", details);
 }
 
 const count = (value: unknown) => (Number.isSafeInteger(value) && (value as number) >= 0 ? (value as number) : 0);
 const text = (value: unknown, max: number) => (typeof value === "string" ? value.slice(0, max) : "");
 
-// Null when the bytes are not this move's details, whatever is wrong.
 export function openDetails(key: Buffer, sealed: unknown): MoveDetails | null {
-  if (typeof sealed !== "string" || sealed.length > 1024 * 1024) return null;
-  try {
-    const bytes = Buffer.from(sealed, "base64");
-    const decipher = createDecipheriv("aes-256-gcm", key, bytes.subarray(0, NONCE_BYTES));
-    decipher.setAuthTag(bytes.subarray(bytes.length - TAG_BYTES));
-    const plain = Buffer.concat([decipher.update(bytes.subarray(NONCE_BYTES, bytes.length - TAG_BYTES)), decipher.final()]);
-    const raw = JSON.parse(plain.toString("utf8")) as Partial<MoveDetails>;
-    if (!count(raw.bytes) || !/^[0-9a-f]{64}$/.test(text(raw.sha256, 64))) return null;
-    return {
-      bytes: count(raw.bytes),
-      sha256: text(raw.sha256, 64),
-      serverVersion: text(raw.serverVersion, 40),
-      createdAt: text(raw.createdAt, 40),
-      owner: text(raw.owner, 80),
-      lastPlayed: text(raw.lastPlayed, 40),
-      counts: {
-        campaigns: count(raw.counts?.campaigns),
-        users: count(raw.counts?.users),
-        messages: count(raw.counts?.messages),
-        files: count(raw.counts?.files),
-      },
-      lanOrigins: Array.isArray(raw.lanOrigins) ? raw.lanOrigins.filter(isLanOrigin).slice(0, 4) : [],
-      tableSecrets: cleanTableSecrets(raw.tableSecrets),
-    };
-  } catch {
-    return null;
-  }
+  const raw = openJson(key, "details", sealed) as Partial<MoveDetails> | null;
+  if (!raw || !count(raw.bytes) || !/^[0-9a-f]{64}$/.test(text(raw.sha256, 64))) return null;
+  return {
+    bytes: count(raw.bytes),
+    sha256: text(raw.sha256, 64),
+    serverVersion: text(raw.serverVersion, 40),
+    createdAt: text(raw.createdAt, 40),
+    owner: text(raw.owner, 80),
+    lastPlayed: text(raw.lastPlayed, 40),
+    counts: {
+      campaigns: count(raw.counts?.campaigns),
+      users: count(raw.counts?.users),
+      messages: count(raw.counts?.messages),
+      files: count(raw.counts?.files),
+    },
+    lanOrigins: Array.isArray(raw.lanOrigins) ? raw.lanOrigins.filter(isLanOrigin).slice(0, 4) : [],
+    tableSecrets: cleanTableSecrets(raw.tableSecrets),
+    device: cleanKeyedDevice(raw.device),
+  };
+}
+
+// The new device's name for itself, told with its "done".
+export function sealDevice(key: Buffer, device: MoveDevice): string {
+  return sealJson(key, "device", device);
+}
+
+export function openDevice(key: Buffer, sealed: unknown): MoveDevice | null {
+  return cleanDevice(openJson(key, "device", sealed));
+}
+
+export function cleanDevice(raw: unknown): MoveDevice | null {
+  const { id, name } = (raw ?? {}) as { id?: unknown; name?: unknown };
+  if (typeof id !== "string" || !/^[A-Za-z0-9_-]{16,64}$/.test(id) || typeof name !== "string") return null;
+  const shown = name.replace(/[\p{C}\s]+/gu, " ").trim().slice(0, 40);
+  return shown ? { id, name: shown } : null;
+}
+
+export function cleanKeyedDevice(raw: unknown): MoveDetails["device"] {
+  const device = cleanDevice(raw);
+  const key = (raw as { key?: unknown } | null)?.key;
+  return device && typeof key === "string" && /^[A-Za-z0-9_-]{32,64}$/.test(key) ? { ...device, key } : null;
 }
 
 export function cleanTableSecrets(raw: unknown): Record<string, string> {

@@ -18,6 +18,8 @@ import { removeTempDir } from "./lib/remove-temp-dir.mjs";
 const SENDER = process.env.TEST_MOVE_ROLE === "sender";
 const LAN = "http://192.168.7.7:3005";
 const TUNNEL = "https://play-test.example.com";
+const DESK = { id: "desk-0123456789abcdef", name: "Study PC", key: "k".repeat(32) };
+const PHONE = { id: "phone-0123456789abcdef", name: "Pocket\n phone" };
 const TABLE_SECRET = "table-secret-0123456789abcdef";
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "odm-world-move-"));
@@ -135,8 +137,8 @@ async function runReceiver() {
       waiting.set(id, resolve);
       child.send({ id, ask: what, body });
     });
-  const offered = async () => {
-    const started = await ask("post", { action: "move-offer", tableSecrets: { [old.code]: TABLE_SECRET, bad: "x" }, lanOrigins: [LAN, "http://8.8.8.8:80"] });
+  const offered = async (more = {}) => {
+    const started = await ask("post", { action: "move-offer", ...more, tableSecrets: { [old.code]: TABLE_SECRET, bad: "x" }, lanOrigins: [LAN, "http://8.8.8.8:80"] });
     assert.equal(started.status, 202);
     for (;;) {
       const move = await ask("view");
@@ -228,7 +230,7 @@ async function runReceiver() {
   });
 
   await test("a wrong code finds nothing, and a device that cannot be reached says so", async () => {
-    move = await offered();
+    move = await offered({ device: DESK });
     assert.equal((await post({ action: "move-find", code: "nope", origins: [LAN] })).status, 400);
     assert.equal((await post({ action: "move-find", code: logic.mintMoveCode(), origins: [LAN] })).status, 404);
     network.lan = network.tunnel = false;
@@ -299,10 +301,12 @@ async function runReceiver() {
 
   await test("the world opens on the new device with its friends still signed in and its codes in hand", async () => {
     const secret = randomBytes(24).toString("base64url");
-    const { status, body } = await post({ action: "move-commit", name: network.found.name, ownerPassword: secret });
+    const { status, body } = await post({ action: "move-commit", name: network.found.name, ownerPassword: secret, device: PHONE });
     assert.equal(status, 200, JSON.stringify(body));
-    assert.deepEqual(body, { owner: "kaleb", tableSecrets: { [old.code]: TABLE_SECRET }, told: true, restart: true });
-    assert.equal((await ask("view")).state, "moved");
+    assert.deepEqual(body, { owner: "kaleb", tableSecrets: { [old.code]: TABLE_SECRET }, device: DESK, told: true, restart: true });
+    const left = await ask("view");
+    assert.equal(left.state, "moved");
+    assert.deepEqual(left.device, { id: PHONE.id, name: "Pocket phone" }, "each side can name the other");
     assert.equal(await ask("held"), true, "the copy left behind stays closed");
     assert.deepEqual(await ask("staged"), []);
 
@@ -351,6 +355,21 @@ async function runReceiver() {
     assert.deepEqual(fs.readdirSync(archive.worldTransferDir()), ["previous"]);
     assert.equal((await post({ action: "move-commit", name: found.name, ownerPassword: "x".repeat(32) })).status, 409);
     await ask("post", { action: "move-withdraw" });
+  });
+
+  await test("two devices that agreed on a code between themselves need nobody to read one", async () => {
+    const code = logic.mintMoveCode();
+    move = await offered({ code, device: { ...DESK, key: "short" } });
+    assert.equal(move.code, code);
+    assert.equal((await post({ action: "move-find", code, origins: [LAN] })).status, 200);
+    assert.equal(globalThis.__odmMoveReceive.details.device, null, "a device with no proper key is not remembered");
+    await post({ action: "move-leave" });
+    await ask("post", { action: "move-withdraw" });
+    assert.equal((await ask("post", { action: "move-offer", code: "ABC" })).status, 400);
+    assert.equal(await ask("held"), false);
+    const key = randomBytes(32);
+    assert.deepEqual(logic.openDevice(key, logic.sealDevice(key, { id: PHONE.id, name: "Phone" })), { id: PHONE.id, name: "Phone" });
+    assert.equal(logic.openDevice(key, logic.sealDetails(key, { id: PHONE.id, name: "Phone" })), null, "what one side seals is not taken for the other's");
   });
 
   await test("guessing is slowed down, and never locks the right code out", async () => {

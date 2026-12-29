@@ -2695,6 +2695,7 @@
     "lib/ops/world-archive.ts#str-list": [["key",3,"archive paths, folders, config key names and SQLite results"]],
     "lib/ops/world-move-logic.ts#toUpperCase": [["key",1,"a move code (ASCII letters and digits)"]],
     "lib/ops/world-move-logic.ts#re-word": [["key",1,"a private network address (protocol)"]],
+    "lib/ops/world-move-logic.ts#[a-z]": [["key",2,"the shape of an app's own id and key"]],
     "lib/ops/world-move-logic.ts#str-eq": [["key",3,"how a campaign stands on the other device, the move's own words"]],
     "lib/ops/world-move.ts#str-list": [["key",1,"the move's own states"]],
     "lib/overworld/azgaar.ts#re-word": [["english-source",1,"Azgaar's own English river type names (the generator's export)"]],

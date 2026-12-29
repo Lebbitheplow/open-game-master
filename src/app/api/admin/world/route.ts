@@ -31,19 +31,23 @@ const worldSchema = z.object({
   ownerPassword: z.string().optional(),
 });
 
+const deviceSchema = z.object({ id: z.string().max(64), name: z.string().max(200) });
+
 // The same by code, straight to another device (src/lib/ops/world-move.ts).
 const moveSchema = z.discriminatedUnion("action", [
   z.object({
     action: z.literal("move-offer"),
     tableSecrets: z.record(z.string().max(12), z.string().max(128)).default({}),
     lanOrigins: z.array(z.string().max(300)).max(4).default([]),
+    code: z.string().max(60).optional(),
+    device: deviceSchema.extend({ key: z.string().max(64) }).optional(),
   }),
   z.object({ action: z.literal("move-withdraw") }),
   z.object({ action: z.literal("move-arrived") }),
   z.object({ action: z.literal("move-lookup"), code: z.string().max(60) }),
   z.object({ action: z.literal("move-find"), code: z.string().max(60), origins: z.array(z.string().max(300)).max(6) }),
   z.object({ action: z.literal("move-take"), name: z.string().max(100) }),
-  z.object({ action: z.literal("move-commit"), name: z.string().max(100), ownerPassword: z.string().max(200) }),
+  z.object({ action: z.literal("move-commit"), name: z.string().max(100), ownerPassword: z.string().max(200), device: deviceSchema.optional() }),
   z.object({ action: z.literal("move-leave") }),
 ]);
 
@@ -64,7 +68,7 @@ async function moveAction(body: z.infer<typeof moveSchema>): Promise<Response> {
     case "move-take":
       return Response.json({ job: takeWorldMove(body.name) }, { status: 202 });
     case "move-commit":
-      return Response.json({ ...(await commitWorldMove(body.name, body.ownerPassword)), restart: true });
+      return Response.json({ ...(await commitWorldMove(body.name, body.ownerPassword, body.device)), restart: true });
     case "move-leave":
       await leaveWorldMove();
       return Response.json({ ok: true });
