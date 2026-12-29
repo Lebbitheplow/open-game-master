@@ -20,7 +20,6 @@ import {
   lexicalMatch,
   matchSignal,
   openWaypoints,
-  parseWaypointJudge,
   setWaypointDone,
   signalFromToolCall,
   taggedWaypoint,
@@ -127,14 +126,6 @@ test("a beat without waypoints gates nothing", () => {
   assert.equal(beatGated(null), false);
 });
 
-test("the judge's reply reads as JSON, bare numbers, or none", () => {
-  assert.deepEqual(parseWaypointJudge("[2]", 3), [1]);
-  assert.deepEqual(parseWaypointJudge("```json\n[1, 3]\n```", 3), [0, 2]);
-  assert.deepEqual(parseWaypointJudge("Steps 2 and 3 happened.", 3), [1, 2]);
-  assert.deepEqual(parseWaypointJudge("[]", 3), []);
-  assert.deepEqual(parseWaypointJudge("none", 3), []);
-  assert.deepEqual(parseWaypointJudge("[7, 0, 2, 2]", 3), [1]);
-});
 
 test("the planners' beats parse with or without waypoints, and land on the new act", () => {
   const detail = parseActDetailJson(

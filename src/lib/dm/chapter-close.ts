@@ -15,7 +15,7 @@ import {
   shouldJudgeBeat,
   type TableMoment,
 } from "@/lib/dm/chapter-logic";
-import { getActiveEncounter } from "@/lib/db/encounters";
+import { getActiveEncounter, getLastFightEndTime } from "@/lib/db/encounters";
 import { listOpenPendingRolls } from "@/lib/db/dm-turns";
 import { getClock } from "@/lib/db/clock";
 import { sceneCutDue } from "@/lib/dm/party-split";
@@ -24,7 +24,10 @@ import { advanceNpcAgency } from "@/lib/dm/npc-agency";
 import { advanceRelationships } from "@/lib/dm/relationship-tick";
 import { captureBoundarySnapshot } from "@/lib/db/snapshots";
 import { actRecapFor, actTitle, arcExhausted, currentAct, sagaComplete, sagaIndexOf } from "@/lib/dm/arc-logic";
-import { fallenPlannedBosses, judgeBeatCompleted, planExhaustedArc, publishActEndCard } from "@/lib/dm/arc";
+import { fallenPlannedBosses, planExhaustedArc, publishActEndCard } from "@/lib/dm/arc";
+import { judgeBeatCompleted } from "@/lib/dm/beat-judge";
+import { exchangesIn } from "@/lib/dm/story-evidence-logic";
+import { awaitingAnswer } from "@/lib/dm/story-evidence";
 import { activeBeat } from "@/lib/dm/waypoint-logic";
 import { closeBeatsTickedOut, judgeWaypoints } from "@/lib/dm/waypoint-tick";
 import { hasHumanDm, narratorIsAi } from "@/lib/dm/viewer";
@@ -82,7 +85,8 @@ function awardChapterMilestoneXp(campaignId: string, chapterIndex: number) {
 
 // Floor under the beat signal, not a target: a beat wrapped up in a few
 // exchanges keeps the chapter open until there is enough to summarize.
-// Sixteen messages is eight exchanges, the least that reads as a chapter
+// Sixteen lines is eight exchanges (playLength below: a round of four
+// players and the reply to it is one), the least that reads as a chapter
 // with a title card and three to six highlights; the old floor of eight
 // let a chapter close on a single arrival scene (issue #31).
 const CHAPTER_MIN = Number(process.env.DM_CHAPTER_MIN || 16);
@@ -152,11 +156,39 @@ function tableMoment(campaign: Campaign): TableMoment {
   return {
     fight: read(() => Boolean(getActiveEncounter(campaignId))),
     rollOwed: read(() => listOpenPendingRolls(campaignId).length > 0),
-    questionOpen: campaign.floor.mode === "spotlight",
+    questionOpen: campaign.floor.mode === "spotlight" || read(() => awaitingAnswer(campaign)),
+    aftermath: read(() => fightJustEnded(campaignId)),
     sceneCutDue: read(() => Boolean(sceneCutDue(campaign, listRecentMessages(campaignId, 400)))),
     restOpen: read(() => Boolean(getClock(campaignId).shortRest?.ids.length)),
   };
 }
+
+// A fight ended and the players have not posted since: what it came to is
+// theirs to say first. The run's chapters closed on the very turn a fight
+// ended, before anybody had looked at who was left standing.
+function fightJustEnded(campaignId: string): boolean {
+  const ended = getLastFightEndTime(campaignId);
+  if (!ended) {
+    return false;
+  }
+  const spoke = listRecentMessages(campaignId, 60).filter((message) => message.authorType === "player").at(-1);
+  return !spoke || spoke.createdAt < ended;
+}
+
+// How long a stretch of play is, whatever the size of the party: a line for
+// the table's posts and a line for the reply to them, and never more than
+// the lines there are. Four players fill sixteen lines in three rounds, and
+// chapters of a four-hero campaign closed on their second scene, or in the
+// middle of their first (full campaign of 2026-12-28). The floor and the
+// room between two beats are measured in this; the cap, which bounds what a
+// summary has to read, stays a count of lines.
+function playLength(campaignId: string, seqFrom: number): number {
+  const authors = listMessagesInSeqRange(campaignId, seqFrom, latestSeq(campaignId))
+    .map((message) => message.authorType)
+    .filter((author) => author !== "system");
+  return Math.min(authors.length, exchangesIn(authors) * 2 + (authors.at(-1) === "player" ? 1 : 0));
+}
+
 function countChapterMessages(campaignId: string, chapter: Chapter): number {
   return countPlayMessages(campaignId, chapter.seqStart);
 }
@@ -192,7 +224,7 @@ export async function maybeCloseChapter(
   // Play since the arc last advanced in this chapter; null before the
   // first beat (or after a restart, which only widens the window).
   const sinceLastBeat = (): number | null =>
-    pacing.lastBeatSeq === null ? null : countPlayMessages(campaignId, pacing.lastBeatSeq + 1);
+    pacing.lastBeatSeq === null ? null : playLength(campaignId, pacing.lastBeatSeq + 1);
   // A beat landing (tool or judge) restarts the spacing window and, when
   // it is far enough from the previous one, counts toward the chapter. A
   // beat that carried waypoints took a stretch of play to reach by
@@ -256,16 +288,17 @@ export async function maybeCloseChapter(
   }
   const exhausted = campaign.storyArc ? arcExhausted(campaign.storyArc) : false;
   const limits = { min: CHAPTER_MIN, max: CHAPTER_MAX, beatsRequired: CHAPTER_BEATS };
+  const length = playLength(campaignId, chapter.seqStart);
   if (process.env.DM_DEBUG) {
     console.log(
-      `[dm-debug] chapter ${chapter.index}: messages=${messageCount} beatCompleted=${signals.beatCompleted} beatsDone=${pacing.beats}/${CHAPTER_BEATS} sinceBeat=${sinceLastBeat() ?? "-"} exhausted=${exhausted} manual=${Boolean(signals.manual)} floor=${CHAPTER_MIN} cap=${CHAPTER_MAX}`,
+      `[dm-debug] chapter ${chapter.index}: messages=${messageCount} length=${length} beatCompleted=${signals.beatCompleted} beatsDone=${pacing.beats}/${CHAPTER_BEATS} sinceBeat=${sinceLastBeat() ?? "-"} exhausted=${exhausted} manual=${Boolean(signals.manual)} floor=${CHAPTER_MIN} cap=${CHAPTER_MAX}`,
     );
   }
   if (signals.manual) {
     if (messageCount < MANUAL_MIN) {
       return;
     }
-  } else if (!shouldCloseChapter(messageCount, pacing.beats, exhausted, limits)) {
+  } else if (!shouldCloseChapter(messageCount, pacing.beats, exhausted, { ...limits, length })) {
     if (exhausted && pacing.beats === 0 && !(campaign.storyArc && sagaComplete(campaign.storyArc))) {
       // The chapter opened on an exhausted arc: the next act was not
       // planned at the last close (model timeout, bad JSON). Plan it here,
@@ -323,7 +356,7 @@ export async function maybeCloseChapter(
     // The judge advanced the arc, so recompute exhaustion before deciding.
     const refreshed = getCampaignById(campaignId);
     const nowExhausted = refreshed?.storyArc ? arcExhausted(refreshed.storyArc) : false;
-    if (!shouldCloseChapter(messageCount, pacing.beats, nowExhausted, limits)) {
+    if (!shouldCloseChapter(messageCount, pacing.beats, nowExhausted, { ...limits, length })) {
       return;
     }
   }
