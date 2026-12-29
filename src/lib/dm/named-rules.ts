@@ -119,7 +119,8 @@ export function askedTexts(campaign: Campaign, sheet: CharacterSheet | null, ask
   ];
   const feats = featSources(sheet ? [sheet] : [], spellAuthorsFor(campaign));
   const named = sourcesNamed([...items, ...feats], asked);
-  const others = [...items, ...feats].filter((source) => !named.includes(source)).map((source) => ({ source, text: source.read() })).filter((entry): entry is { source: RuleSource; text: string } => Boolean(entry.text));
+  // Nearness only stands in for a name the question does not say.
+  const others = (sourcesNamed([...items, ...feats], [question]).length ? [] : [...items, ...feats]).filter((source) => !named.includes(source)).map((source) => ({ source, text: source.read() })).filter((entry): entry is { source: RuleSource; text: string } => Boolean(entry.text));
   const scores = lexicalScores(question, others.map((entry) => `${entry.source.name} ${entry.text}`), campaignLanguage(campaign.id));
   const nearest = others
     .map((entry, index) => ({ ...entry, score: scores[index] }))
