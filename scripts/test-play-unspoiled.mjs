@@ -11,6 +11,9 @@
 // the switch off, so the seeds are known to be live, then turns it on and
 // reads again. The marks all start with ZQ, as in test-seat-visibility.mjs.
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 
@@ -22,7 +25,13 @@ const npcs = await import("../src/lib/db/npcs.ts");
 const facts = await import("../src/lib/db/facts.ts");
 const lore = await import("../src/lib/db/lore.ts");
 const rolls = await import("../src/lib/db/rolls.ts");
+const quests = await import("../src/lib/db/quests.ts");
 const { insertFaction } = await import("../src/lib/db/factions.ts");
+const { insertCalendarEvent } = await import("../src/lib/db/calendar-events.ts");
+const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
+const { insertShop } = await import("../src/lib/db/shops.ts");
+const { refOf } = await import("../src/lib/worldforge/model.ts");
+const { normalizeStoryArc } = await import("../src/lib/dm/arc-logic.ts");
 const { insertStoryClue } = await import("../src/lib/db/story-clues.ts");
 const { publishPersisted, forEachEventSince } = await import("../src/lib/events.ts");
 const { capsForRole, rollAccessFor, viewerCaps } = await import("../src/lib/dm/viewer.ts");
@@ -131,8 +140,16 @@ const tamsin = npcs.upsertNpc({ campaignId: id, name: "Old Tamsin", role: "bell-
 npcs.markNpcMet(tamsin.id);
 const quell = npcs.upsertNpc({ campaignId: id, name: "ZQnpc Quell", role: "smuggler", trait: "ZQtrait counts boats by lamplight" });
 lore.insertLoreEntry({ campaignId: id, category: "history", title: "The Saltmere Bell", body: `Cast a century ago.\n:::secret\nZQloresecret it was cast from a drowned crown.\n:::\nIt hangs in the sea tower.`, tags: [] });
-lore.insertLoreEntry({ campaignId: id, category: "history", title: "ZQloredm The Smugglers' Code", body: "Three tolls mean the coast is clear.", tags: [], visibility: "dm" });
+const secretLore = lore.insertLoreEntry({ campaignId: id, category: "history", title: "ZQloredm The Smugglers' Code", body: "Three tolls mean the coast is clear.", tags: [], visibility: "dm" });
 insertFaction(id, { name: "The Reed Court", goal: "ZQgoal drown the harbour", ranks: [] });
+const cabal = insertFaction(id, { name: "ZQcabal of the Tide", goal: "ZQcabalgoal", ranks: [], hidden: true });
+quests.insertQuest({ campaignId: id, title: "Mend the bell", status: "active" });
+quests.insertQuest({ campaignId: id, title: "ZQquest Unmask the ringer", status: "active", visibility: "dm" });
+campaigns.setStoryArc(id, normalizeStoryArc({ premise: "ZQpremise the harbourmaster is the ringer.", beats: [{ text: "ZQbeat the crown is raised.", status: "active", act: 1 }, { text: "The tide turns.", status: "pending", act: 2 }, { text: "The bell is drowned.", status: "pending", act: 3 }] }));
+campaigns.setDmOutline(id, "ZQoutline the sea takes the town.");
+insertCalendarEvent({ campaignId: id, atInstant: 100000, title: "ZQevent the drowning tide", visibility: "dm" });
+const ambush = insertEncounterTemplate({ campaignId: id, name: "ZQfight at the weir", enemies: [], battlefield: "", map: { terrain: "", features: "" }, notes: "", createdByUserId: lead.id });
+insertShop(id, { name: "ZQshop The Fence", locationId: lair.id, locationName: "ZQlair Hollow" });
 insertStoryClue(id, { revelationId: "", text: "ZQclue a torn page in the ledger", target: null });
 const clock = JSON.parse((await call(lead, "POST", "campaigns/[campaignId]/dm/clocks", { body: { name: "ZQclock the tide rises", segments: 4, attachKind: "threat", fills: "ZQfills the harbour drowns", pace: "manual" } })).text).clock;
 assert.ok(clock?.id, "the lead makes a clock while they read the GM's side");
@@ -251,6 +268,55 @@ await test("with it on, no member route answers the lead with a planted secret: 
   assert.equal(news.canShare, false, "nobody shares news they are not shown");
 });
 
+// Every GET of the campaign, found on disk, so a route written tomorrow is
+// read here too, with the id of something the party does not know wherever
+// its path takes one.
+const API = path.join(path.dirname(fileURLToPath(import.meta.url)), "../src/app/api/campaigns/[campaignId]");
+const ROUTES = fs.readdirSync(API, { recursive: true })
+  .map((file) => String(file).split(path.sep).join("/"))
+  .filter((file) => file.endsWith("route.ts"))
+  .map((file) => ({ name: `campaigns/[campaignId]/${file}`.replace(/\/route\.ts$/, ""), source: fs.readFileSync(path.join(API, file), "utf8") }))
+  .sort((a, b) => (a.name < b.name ? -1 : 1));
+const HIDDEN_IDS = {
+  kind: ["person", "place"],
+  entryId: [quell.id, lair.id, secretLore.id],
+  ref: [refOf("npc", quell.id), refOf("faction", cabal.id), refOf("lore", secretLore.id)],
+  characterId: [leadHero.id],
+  sheetId: [mira.id],
+  number: ["1"],
+  templateId: [ambush.id],
+};
+const paramSets = (name) =>
+  [...name.matchAll(/\[(\w+)\]/g)].map((match) => match[1]).filter((key) => key !== "campaignId")
+    .reduce((sets, key) => sets.flatMap((set) => (HIDDEN_IDS[key] ?? ["x"]).map((value) => ({ ...set, [key]: value }))), [{}]);
+
+const sweep = async () => {
+  const found = new Map();
+  let answered = 0;
+  for (const { name, source } of ROUTES) {
+    // The stream never ends; its replay is read below.
+    if (!/export async function GET\b/.test(source) || name.endsWith("/events")) continue;
+    for (const params of paramSets(name)) {
+      const answer = await call(lead, "GET", name, { params }).catch((error) => ({ status: 599, text: String(error) }));
+      if (answer.status < 400) answered += 1;
+      if (marks(answer.text).length) found.set(`${name} ${JSON.stringify(params)}`, marks(answer.text));
+    }
+  }
+  return { found, answered };
+};
+const SWEPT = ["ZQcabal", "ZQcabalgoal", "ZQquest", "ZQpremise", "ZQbeat", "ZQevent", "ZQfight", "ZQshop"];
+
+await test("with it on, no GET under the campaign answers the lead with a planted secret, whoever wrote the route", async () => {
+  await setSwitch(false);
+  const open = await sweep();
+  const read = new Set([...open.found.values()].flat());
+  assert.deepEqual([...PLANTED, ...SWEPT].filter((mark) => !read.has(mark)), [], "the sweep reads every seed while the switch is off");
+  await setSwitch(true);
+  const { found, answered } = await sweep();
+  assert.deepEqual([...found].map(([route, seen]) => `${route}: ${seen.join(", ")}`), []);
+  assert.ok(answered > 40, `only ${answered} routes answered: the sweep reads nothing`);
+});
+
 await test("with it on, the lead's stream replays no planted secret", () => {
   assert.deepEqual([...streamed(lead)].sort(), []);
 });
@@ -277,6 +343,17 @@ await test("with it on, every door to the GM's side refuses the lead, says why, 
   // A player is refused as they always were, and not told of a switch that is not theirs.
   const player = JSON.parse((await call(alice, "GET", "campaigns/[campaignId]/world")).text);
   assert.equal(player.unspoiled, undefined);
+});
+
+await test("with it on, the lead gives a voice to the people the party knows and is told of no one else", async () => {
+  const VOICES = "campaigns/[campaignId]/voices";
+  const keys = (answer) => JSON.parse(answer.text).roster.map((entry) => entry.key);
+  assert.ok(keys(await call(lead, "GET", VOICES)).includes(`npc:${tamsin.id}`), "the person met is there to be voiced");
+  const voice = { voiceId: "nova", speed: 1 };
+  assert.equal((await call(lead, "PUT", VOICES, { body: { key: `npc:${tamsin.id}`, voice } })).status, 200);
+  const unmet = await call(lead, "PUT", VOICES, { body: { key: `npc:${quell.id}`, voice } });
+  assert.equal(unmet.status, 404, "one not met is answered as no one");
+  assert.deepEqual(marks(unmet.text), []);
 });
 
 await test("with it on, the lead still runs the table", async () => {
