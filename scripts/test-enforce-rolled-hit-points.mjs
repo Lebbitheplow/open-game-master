@@ -25,10 +25,12 @@ const named = (name) => enemies().find((enemy) => enemy.displayName === name);
 
 // A goblin is 2d6 hit points, 7 on average, with the content pack and
 // without it (the bundled table's goblin is Small with Constitution 10).
-await test("each copy rolls its own hit dice, after the group's one initiative die", async () => {
+await test("each copy rolls its own hit dice, before the group's one initiative die", async () => {
   clearDice();
-  // Initiative for the group, then two hit dice for each of three goblins.
-  dice(10, 1, 1, 6, 6, 3, 2);
+  // Two hit dice for each of three goblins, then initiative for the group:
+  // the hit points and the weapon a copy draws come first, since the weapon
+  // is part of the name its initiative is recorded under.
+  dice(1, 1, 6, 6, 3, 2, 10);
   const started = await world.invoke("start_encounter", { enemies: [{ monster: "goblin", count: 3 }] });
   assert.equal(started.ok, true, started.error);
   assert.deepEqual([1, 2, 3].map((n) => named(`Goblin ${n}`).maxHp), [2, 12, 5]);
@@ -43,7 +45,7 @@ await test("each copy rolls its own hit dice, after the group's one initiative d
 
 await test("one who joins a fight under way rolls too", async () => {
   clearDice();
-  dice(10, 4, 4);
+  dice(4, 4, 10);
   const added = await world.invoke("add_enemies", { enemies: [{ monster: "goblin" }] });
   assert.equal(added.ok, true, added.error);
   assert.equal(named("Goblin 4").maxHp, 8);
@@ -127,7 +129,7 @@ await test("a phase starts at a share of the creature's own rolled hit points, a
   // A Large creature of 100 hit points with no dice printed rolls 18d10
   // (hit-points-logic.ts hitDiceOf); eighteen 3s are 54, scaled to its block.
   clearDice();
-  dice(10, ...new Array(18).fill(3));
+  dice(...new Array(18).fill(3), 10);
   const started = await world.invoke("start_encounter", { enemies: [{ monster: slug }] });
   assert.equal(started.ok, true, started.error);
   const wyrm = () => enemies().find((enemy) => enemy.displayName.startsWith("Ember Wyrm"));

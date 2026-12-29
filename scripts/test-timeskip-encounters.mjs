@@ -10,7 +10,7 @@ import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 
 process.env.TIMESKIP_ENCOUNTERS = "rolled";
-const { getClock } = await import("../src/lib/db/clock.ts");
+const { getClock, setClockInstant } = await import("../src/lib/db/clock.ts");
 const { listRecentMessages } = await import("../src/lib/db/messages.ts");
 const { test, finish } = suite("test-timeskip-encounters");
 const world = await openWorld({ gameSettings: { ttsEnabled: false, worldSimulation: true } });
@@ -59,6 +59,17 @@ await test("a broken rest goes on within the hour for what it had left, and then
   assert.match(on.note, /The rest that was broken off went on for the 7 hours it had left/);
   assert.equal(world.sheet(hero.id).currentHp, 30, "the rest that was finished healed nobody");
   assert.equal(getClock(world.campaignId).brokenRest, undefined);
+});
+
+await test("a clock set back before the break leaves nothing of that rest to go on with", async () => {
+  await rolled(0.999, () => world.invoke("pass_time", { amount: 1, unit: "days" }));
+  await rolled(0.999, () => world.invoke("pass_time", { amount: 1, unit: "days" }));
+  assert.equal((await rolled(0, () => world.invoke("take_rest", { kind: "long" }))).interrupted, true);
+  // The GM's own hand on the clock: the day before.
+  setClockInstant(world.campaignId, now() - 24 * 60);
+  const began = now();
+  await rolled(0.999, () => world.invoke("take_rest", { kind: "long" }));
+  assert.equal(now() - began, 8 * 60, "seven hours were a whole night");
 });
 
 await test("a rest broken off and left for longer than an hour begins over", async () => {

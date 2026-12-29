@@ -32,14 +32,18 @@ const TRADES: readonly Trade[] = [
   { named: /\b(?:stables?|liver(?:y|ies)|horse\w*|saddler\w*|ostler\w*)\b/i, sells: /\b(?:horse|pony|donkey|mule|warhorse|saddle|saddlebags|bit and bridle|feed)\b/i, kinds: ["gear"] },
   { named: /\b(?:tanner\w*|leather\w*)\b/i, sells: /\b(?:leather|hide|backpack|pouch|quiver|waterskin|saddle|saddlebags|leatherworker)\b/i, kinds: ["gear", "armor"], makes: /\b(?:belts?|straps?|gloves?|boots?|satchels?|sheaths?|scabbards?)\b/i },
   { named: /\b(?:luthier\w*|instrument\w*|music\w*)\b/i, sells: /\b(?:bagpipes|drum|dulcimer|flute|lute|lyre|horn|shawm|viol)\b/i, kinds: ["gear"], makes: /\b(?:strings?|reeds?|bows?|pipes?|whistles?|bells?|harps?|fiddles?)\b/i },
-  { named: /\b(?:jewel\w*|goldsmith\w*|silversmith\w*|gem\w*)\b/i, sells: /\b(?:signet ring|holy symbol|emblem|amulet|reliquary|jeweler|magnifying glass|mirror|scale, merchant)\b/i, kinds: ["gear"], makes: /\b(?:rings?|necklaces?|brooch(?:es)?|earrings?|bracelets?|lockets?|chains?|pendants?|gems?|clasps?)\b/i },
+  { named: /\b(?:jewel\w*|goldsmith\w*|silversmith\w*|gems?|gem(?:stone|cutter|smith|setter)\w*)\b/i, sells: /\b(?:signet ring|holy symbol|emblem|amulet|reliquary|jeweler|magnifying glass|mirror|scale, merchant)\b/i, kinds: ["gear"], makes: /\b(?:rings?|necklaces?|brooch(?:es)?|earrings?|bracelets?|lockets?|chains?|pendants?|gems?|clasps?)\b/i },
   { named: /\b(?:potter\w*|crockery)\b/i, sells: /\b(?:jug|flask|pot|lamp|potter)\b/i, kinds: ["gear"], makes: /\b(?:jars?|urns?|bowls?|cups?|plates?|pots?|pitchers?|amphorae?|tiles?)\b/i },
   { named: /\b(?:baker\w*|butcher\w*|grocer\w*|victual\w*|fishmonger\w*|greengrocer\w*)\b/i, sells: /\b(?:rations|waterskin|feed|mess kit|sack|basket|barrel|ale|bread|cheese|meat|wine)\b/i, kinds: ["gear"], makes: /\b(?:bread|loa(?:f|ves)|pies?|cakes?|cheese|meat|fish|apples?|sausages?|honey|spices?|salt|pastr(?:y|ies))\b/i },
 ];
 
+// A name that says the kind of shop itself: a general store is one whoever
+// keeps it, and "The Glass Owl Curiosities" sells wonders, not lamps.
+const SAYS_ITS_KIND = /\b(?:general|sundr\w*|curio\w*|oddit\w*|wonders?|antiqu\w*|relics?|emporium)\b/i;
+
 export function tradeOf(name: string, kind: ShopKind): Pick<Trade, "sells" | "kinds" | "makes"> | null {
   // A smith and an apothecary already are a trade.
-  return kind === "curiosities" || kind === "general" ? (TRADES.find((trade) => trade.named.test(name)) ?? null) : null;
+  return (kind === "curiosities" || kind === "general") && !SAYS_ITS_KIND.test(name) ? (TRADES.find((trade) => trade.named.test(name)) ?? null) : null;
 }
 
 // Whether a thing no list prices is one this shop makes: a jar at a

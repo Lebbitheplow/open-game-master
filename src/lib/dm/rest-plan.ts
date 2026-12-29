@@ -41,7 +41,8 @@ export function courseOfRest(
   const now = clock.instant;
   const whole: RestCourse = { minutes: length, waited: 0 };
   const broken = args.kind === "long" ? clock.brokenRest : undefined;
-  if (broken && now - broken.at < REST_GOES_ON_MINUTES) {
+  // Never one the clock has yet to reach: a GM who set it back has undone it.
+  if (broken && now >= broken.at && now - broken.at < REST_GOES_ON_MINUTES) {
     return { minutes: broken.left, waited: 0, goesOn: true };
   }
   if (camp) {

@@ -27,6 +27,10 @@ export type QuestReward = {
   // The last turn that paid any of it, and the day it was on the table's
   // clock: a turn is counted once, and a day's pay is not paid twice.
   last?: { turnId: string; day: number };
+  // The quest was done and owed nobody: it is closed for good. Without it the
+  // sum was worked out again from whoever sits at the table today, and a hero
+  // who joined later was paid for every job done before them.
+  settled?: true;
 };
 
 export const PAID_BEFORE = "*";
@@ -80,12 +84,15 @@ export function normalizeReward(raw: unknown): QuestReward | null {
     from: typeof record.from === "string" ? record.from.slice(0, REWARD_FROM_MAX) : "",
     paid,
     ...(last && typeof last.turnId === "string" && typeof last.day === "number" ? { last: { turnId: last.turnId, day: last.day } } : {}),
+    ...(record.settled === true ? { settled: true as const } : {}),
   };
 }
 
-// A new promise over what the quest holds: what was paid stays counted.
+// A new promise over what the quest holds: what was paid stays counted. The
+// same sum said again opens nothing that is settled.
 export function promisedAgain(held: QuestReward | null, promise: Pick<QuestReward, "copper" | "each" | "from">): QuestReward {
-  return { ...promise, from: promise.from || held?.from || "", paid: held?.paid ?? {}, ...(held?.last ? { last: held.last } : {}) };
+  const settled = held?.settled && held.copper === promise.copper && held.each === promise.each;
+  return { ...promise, from: promise.from || held?.from || "", paid: held?.paid ?? {}, ...(held?.last ? { last: held.last } : {}), ...(settled ? { settled } : {}) };
 }
 
 export function paidTo(reward: QuestReward, heroId: string): number {
@@ -102,17 +109,20 @@ export function withPaid(reward: QuestReward, payments: ReadonlyMap<string, numb
 
 // What each hero is still owed. A sum for all of them is owed in even shares,
 // the odd copper to the first; one paid more than their share ahead lowers
-// what the others are still to be paid, never what they were paid.
+// what the others are still to be paid, never what they were paid. What went to
+// a hero who has since died or left is spent: the rest share what remains.
 export function rewardDue(reward: QuestReward, heroIds: readonly string[]): Map<string, number> {
-  if (!reward.copper || !heroIds.length) {
+  if (!reward.copper || reward.settled || !heroIds.length) {
     return new Map();
   }
   if (reward.each) {
     return new Map(heroIds.map((id) => [id, Math.max(0, reward.copper - paidTo(reward, id))] as const).filter(([, copper]) => copper > 0));
   }
-  let left = Math.max(0, reward.copper - heroIds.reduce((sum, id) => sum + paidTo(reward, id), 0));
-  const share = Math.floor(reward.copper / heroIds.length);
-  const odd = reward.copper - share * heroIds.length;
+  const gone = Object.entries(reward.paid).reduce((sum, [id, copper]) => (id === PAID_BEFORE || heroIds.includes(id) ? sum : sum + copper), 0);
+  const pot = Math.max(0, reward.copper - gone);
+  let left = Math.max(0, pot - heroIds.reduce((sum, id) => sum + paidTo(reward, id), 0));
+  const share = Math.floor(pot / heroIds.length);
+  const odd = pot - share * heroIds.length;
   const due = new Map<string, number>();
   heroIds.forEach((id, at) => {
     const owed = Math.min(left, Math.max(0, share + (at === 0 ? odd : 0) - paidTo(reward, id)));

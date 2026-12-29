@@ -154,6 +154,9 @@ await test("a sale told as goods and coin apart is held with the server's price;
 await test("a shop's name stocks its trade, and it sells what no list has", async () => {
   assert.ok(tradeOf("The Glasswright's stall", "curiosities"));
   assert.equal(tradeOf("Mother Ansel's", "general"), null);
+  assert.equal(tradeOf("Gemma's General Store", "general"), null, "a keeper's name is no jeweller's sign");
+  assert.equal(tradeOf("Gemma's", "general"), null);
+  assert.equal(tradeOf("The Glass Owl Curiosities", "curiosities"), null, "a curiosity shop keeps its wonders");
   assert.equal(tradeOf("The Glass Anvil", "smith"), null, "a smith is a smith whatever the sign says");
   assert.equal(madeHere("The Glasswright's stall", "curiosities", "wide-mouthed glass jar"), true);
   assert.equal(madeHere("The Glasswright's stall", "curiosities", "warhorse"), false);

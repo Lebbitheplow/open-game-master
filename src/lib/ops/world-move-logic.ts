@@ -1,4 +1,4 @@
-import { createCipheriv, createDecipheriv, createHash, randomBytes, randomInt, scrypt, timingSafeEqual } from "node:crypto";
+import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, randomInt, scrypt, timingSafeEqual } from "node:crypto";
 
 // Moving a device world straight to another device with a code
 // (src/lib/ops/world-move.ts). This file is the part with no database, disk
@@ -101,6 +101,14 @@ export function sealedFrameBytes(index: number, bytes: number): number {
 // How much is sent from frame `from` to the end.
 export function sealedBytesFrom(from: number, bytes: number): number {
   return bytes - from * FRAME_BYTES + (frameCount(bytes) - from) * TAG_BYTES;
+}
+
+// What one packed world is sealed with: the code's key, bound to that file.
+// Two devices that remember each other work the code out from an ask, and an
+// ask answered again after a restart leads to the same code for a world packed
+// anew: under the code's key alone the same nonces would seal two files.
+export function frameKey(fileKey: Buffer, sha256: string): Buffer {
+  return createHmac("sha256", fileKey).update(`frames of ${sha256}`).digest();
 }
 
 // The frame's number is its nonce: a key seals one file only, and a frame

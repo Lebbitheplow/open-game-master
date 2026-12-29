@@ -89,8 +89,9 @@ const TUCKED_IN: readonly [RegExp, string][] = [
 // A clause this long told something before the engine's words began.
 const STORY_WORDS = 7;
 // The engine's words tacked on to a sentence of the story's own: "the wind
-// has the ridge, and the server will roll each save". The story keeps its half.
-const TACKED_ON = /^([\s\S]*?\S),?\s+(?:and|but|so|while|as|because)\s+(?=the (?:server|engine)\b)/i;
+// has the ridge, and the server will roll each save". The story keeps its half,
+// without the "and as" that led on to the rest.
+const TACKED_ON = /^([\s\S]*?\S),?\s+(?:(?:and|but|so|then|while|as|because)\s+)+(?=the (?:server|engine)\b)/i;
 const MIN_KEPT_WORDS = 4;
 
 const DASH = /\s*[\u2014\u2013]\s*/;

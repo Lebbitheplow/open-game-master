@@ -149,7 +149,7 @@ export async function PATCH(
   const visible = listFactsVisibleTo(
     campaignId,
     ownedCharacterIds(campaignId, context.user.id),
-    steersStory(context),
+    seesGmSide(context),
     seesStorytellerSecrets(context),
   ).some((fact) => fact.id === factId);
   if (!visible) {

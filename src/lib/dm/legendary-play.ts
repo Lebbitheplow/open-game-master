@@ -47,6 +47,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
 import { swallowCover } from "@/lib/dm/swallow";
 import { actionUsed, dieParts, dieSaid, foeTarget, ownDieParts, sheetTarget } from "@/lib/roll-parts";
+import { spellNamesOf } from "@/lib/srd/spell-facts";
 
 export type Dispatch = (name: string, args: Record<string, unknown>) => Promise<ToolResult>;
 
@@ -150,7 +151,7 @@ function refusalBefore(encounter: Encounter, enemy: EncounterEnemy, option: stri
       return `${step.ability} reaches at most ${step.most} creature${step.most === 1 ? "" : "s"}.`;
     }
     if (step.kind === "spell" && args.spell) {
-      const listed = findMonsterSpell(enemy.stats.spellcasting, args.spell);
+      const listed = findMonsterSpell(enemy.stats.spellcasting, spellNamesOf(args.spell));
       if (step.cantrip && listed && listed.level !== 0) {
         return `${option} casts a cantrip, and ${listed.name} is a level ${listed.level} spell.`;
       }
