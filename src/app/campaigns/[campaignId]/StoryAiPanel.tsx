@@ -10,7 +10,7 @@ import { ModelNote } from "@/components/ModelNote";
 import { Select } from "@/components/ui/Select";
 import type { MaskedStorySettings } from "@/lib/db/settings";
 import type { HarnessOffer } from "@/lib/harness/policy";
-import { endpointKind } from "@/lib/dm/sampling-logic";
+import { keyProvider, storySourceForUrl } from "@/lib/setup/discovery-logic";
 import { shellHost } from "@/lib/shell-host";
 import type { TextProvider } from "@/lib/text-models";
 import { useT } from "@/lib/locale";
@@ -275,12 +275,16 @@ export function StoryAiPanel({
   }
 
   const shell = shellHost();
-  const backendName = { openai: "OpenAI", openrouter: "OpenRouter", trustedrouter: "TrustedRouter", local: t("local model") }[
-    endpointKind(settings.customBaseUrl)
-  ];
+  // Who tells the story: a provider the setup knows by name, a server on
+  // this machine or network, or a hosted service at an address of its own.
+  const storySource = storySourceForUrl(settings.customBaseUrl);
+  const backendName =
+    storySource === "local" ? t("local model") : storySource === "other" ? t("custom backend") : keyProvider(storySource).label;
   const deviceStoryteller =
     settings.textProvider === "custom"
-      ? `${settings.customModel || t("custom backend")} (${backendName})`
+      ? settings.customModel || storySource !== "other"
+        ? `${settings.customModel || t("custom backend")} (${backendName})`
+        : backendName
       : settings.textProvider === "harness"
         ? harnessName
         : providerLabel(t, settings.textProvider);

@@ -41,7 +41,7 @@ import { relationshipRosterForPrompt } from "@/lib/dm/relationship-tools";
 import { endpointKind } from "@/lib/dm/sampling-logic";
 import { THIS_FIGHT_HEADING } from "@/lib/prompt-boundary";
 import { hasHumanDm } from "@/lib/dm/viewer";
-import { knownCustomModel, resolveCustomModel, type ChatMessage } from "@/lib/model-client";
+import { countingServer, customBackendIsPaid, knownCustomModel, resolveCustomModel, type ChatMessage } from "@/lib/model-client";
 import { serverEnv } from "@/lib/server-env";
 import type { StorySettings } from "@/lib/types";
 
@@ -300,6 +300,21 @@ export async function askNarratorSlots(settings: StorySettings): Promise<void> {
   } catch (error) {
     console.warn("[dm] could not ask the narrator about its slots", error);
   }
+}
+
+// Whether a prompt sent ahead may cost the table's host money and save
+// nothing: a public address reached with a key, whose server has shown none
+// of what a llama-server answers, its slots or its window on /props. That is
+// any hosted service the app does not know by name (Groq, DeepSeek, a
+// gateway), and the rules and tools are some 50,000 tokens. Read from what
+// the server answered, never from its name: a llama-server reached through a
+// public address with a key of its own is still read ahead.
+function mayBillForNothing(address: NarratorAddress): boolean {
+  return (
+    customBackendIsPaid(address.baseUrl, address.apiKey ?? "") &&
+    !keepsPromptSlots(address) &&
+    !countingServer(address.baseUrl, address.apiKey ?? "", address.model)
+  );
 }
 
 function warmable(settings: StorySettings, next: NextTurnCall): boolean {
@@ -583,9 +598,12 @@ export function warmNextTurn(campaignId: string, next: NextTurnCall): void {
     // The rest of the next turn's prompt goes only to a server that has
     // shown it keeps a slot for the table (narratorKeepsTableSlot). Any other
     // custom address is sent what it always was: the rules, when they
-    // changed.
+    // changed, unless it may bill for them (mayBillForNothing).
     const build = keepsPromptSlots(address) ? next.prefix : undefined;
     if (sendsNothing || !build) {
+      if (!sendsNothing && mayBillForNothing(address)) {
+        return;
+      }
       sendAhead(campaignId, campaign.settings, next, rules, key, null, sendsNothing);
       return;
     }

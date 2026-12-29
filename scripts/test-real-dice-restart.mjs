@@ -299,8 +299,10 @@ await test("A turn parked on initiative before its first model call still holds 
   assert.equal((await callRoute(session, "POST", { action: "start" }, { campaignId: world.campaignId })).status, 200);
   await settleQueue(world.campaignId);
   const asked = model.requests.slice(served);
-  assert.equal(asked.length, 1, `expected the recap alone, the model was asked ${asked.length} times`);
-  assert.match(String(asked[0].messages[0].content), /Previously, on/);
+  // The session's own recap is written in the background once it ends. Ready
+  // by now, it opens the session with no call; if not, one call writes it.
+  assert.ok(asked.length <= 1, `expected the recap alone, the model was asked ${asked.length} times`);
+  for (const request of asked) assert.match(String(request.messages[0].content), /Previously, on/);
   assert.equal(getDmTurn(turnId).status, "awaiting_rolls");
   assert.equal(listRecentDmTurns(world.campaignId, 10).filter((turn) => turn.callIndex > 0 && turn.id !== turnId && turn.createdAt > getDmTurn(turnId).createdAt).length, 0, "a second turn answered the held move");
 
