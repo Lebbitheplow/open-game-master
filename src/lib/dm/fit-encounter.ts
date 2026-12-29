@@ -128,6 +128,12 @@ export function keepFit(campaign: Campaign, userId: string, template: EncounterT
     }),
   );
   const overrides = (moved.overrides as Array<{ slot: number; name?: string; hp?: number }>).map((entry) => (restated.has(entry.slot) ? { slot: entry.slot, ...(entry.name ? { name: entry.name } : {}) } : entry));
+  // A job is given to a line by its creature's name, which is another where
+  // the creature was made over.
+  const jobs = (template.extras.jobs ?? []).flatMap((entry) => {
+    const lines = template.enemies.flatMap((row, index) => (textKey(row.monster) === textKey(entry.monster) ? [enemies[index].monster] : []));
+    return (lines.length ? lines : [entry.monster]).map((monster) => ({ ...entry, monster }));
+  });
   return insertEncounterTemplate({
     campaignId: campaign.id,
     name: name.slice(0, TEMPLATE_NAME_MAX),
@@ -135,7 +141,7 @@ export function keepFit(campaign: Campaign, userId: string, template: EncounterT
     battlefield: template.battlefield,
     map: template.map,
     notes: template.notes,
-    extras: normalizeTemplateExtras({ ...moved, overrides }, rosterSize(enemies)),
+    extras: normalizeTemplateExtras({ ...moved, overrides, jobs }, rosterSize(enemies)),
     createdByUserId: userId,
   });
 }

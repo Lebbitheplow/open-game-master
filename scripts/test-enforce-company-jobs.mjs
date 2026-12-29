@@ -25,6 +25,8 @@ const { getEncounterTemplate, insertEncounterTemplate } = await import("../src/l
 const { listSheets } = await import("../src/lib/db/sheets.ts");
 const { listRecentMessages } = await import("../src/lib/db/messages.ts");
 const { dispatchAdjudication } = await import("../src/lib/dm/invoke-dispatch.ts");
+const { keepFit } = await import("../src/lib/dm/fit-encounter.ts");
+const { jobFor } = await import("../src/lib/dm/encounter-template-logic.ts");
 const { deployTemplate } = await import("../src/lib/dm/encounter-templates.ts");
 const { autoActSkippedEnemies } = await import("../src/lib/dm/encounter-tools.ts");
 const { buildPlayerMapView } = await import("../src/lib/battlemap/view.ts");
@@ -235,6 +237,14 @@ await test("deployed by a GM: the same, and a copy its plan renames keeps its jo
 await test("a fight nobody filled from a company gives nobody a job", async () => {
   const rows = await run(prepare({}, [{ monster: "goblin", count: 2 }]));
   assert.deepEqual(rows.map((enemy) => enemy.job ?? null), [null, null]);
+});
+
+await test("a fight fitted to a party keeps its jobs, on the creatures made over for it too", () => {
+  const plan = prepare({ jobs: [{ monster: "goblin", job: "ranged" }, { monster: "hobgoblin", job: "line" }] }, [{ monster: "goblin", count: 2 }, { monster: "hobgoblin", count: 1 }]);
+  const kept = keepFit(world.campaign(), world.owner.id, plan, [9, 9, 9, 9], "hard", "Fitted");
+  assert.ok(!("error" in kept), JSON.stringify(kept));
+  assert.notEqual(kept.enemies[0].monster, "goblin", "a party of ninth level meets a tougher goblin");
+  assert.deepEqual(kept.enemies.map((row) => jobFor(kept.extras, row.monster)), ["ranged", "line"], JSON.stringify(kept.extras.jobs));
 });
 
 await test("a prepared fight's archer, run by name, shoots from its post", async () => {
