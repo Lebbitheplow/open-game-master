@@ -4,7 +4,6 @@ import { getFaction, listFactions } from "@/lib/db/factions";
 import { getParty, setParty } from "@/lib/db/party";
 import { upsertPrepCards } from "@/lib/db/prep-cards";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
-import { allocateSeq } from "@/lib/db/campaigns";
 import { nowIso } from "@/lib/db/core";
 import { addPlannedEvents } from "@/lib/dm/arc-logic";
 import { tableNote } from "@/lib/dm/between-io";
@@ -24,7 +23,7 @@ import {
 } from "@/lib/dm/faction-ranks-logic";
 import { currentTurnId } from "@/lib/dm/job-control";
 import { giveFromServer } from "@/lib/dm/server-gift";
-import { publishEphemeral, publishPersisted } from "@/lib/events";
+import { publishEphemeral } from "@/lib/events";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { standingWith } from "@/lib/dm/faction-standing";
 

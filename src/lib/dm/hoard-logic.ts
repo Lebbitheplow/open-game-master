@@ -10,7 +10,7 @@ import { hoardItemCount, treasureGoldRoll, treasureTierForCr, type TreasureTier 
 import { isWeaponProficient, matchWeapon } from "@/lib/srd/weapons";
 
 // What the server leaves for a party to find: which magic items, and for
-// whom. Pure, so scripts/test-hoards.mjs tries it without a database.
+// whom. Pure, so scripts/test-enforce-treasure.mjs tries it without a database.
 //
 // Sixteen chapters and two bosses left four heroes of level 10 with a hundred
 // gold each and not one magic item (arc run 2026-12-28, #39): roll_treasure
@@ -84,6 +84,9 @@ function castsFirst(hero: HoardHero): boolean {
   return Boolean(hero.spellcasting) && hero.abilities[hero.spellcasting!.ability] > best(hero.abilities);
 }
 
+// What Bracers of Archery help with (SRD 5.1): the two bows, no crossbow.
+const BOWS: readonly string[] = ["Shortbow", "Longbow"];
+
 function suits(who: For, hero: HoardHero): boolean {
   const gear = hero.equipment;
   switch (who) {
@@ -94,7 +97,7 @@ function suits(who: For, hero: HoardHero): boolean {
     case "fighter":
       return !castsFirst(hero);
     case "archer":
-      return gear.some((item) => /bow$/i.test(matchWeapon(item)?.name ?? "") && !/crossbow/i.test(matchWeapon(item)?.name ?? ""));
+      return gear.some((item) => BOWS.includes(matchWeapon(item)?.name ?? ""));
     case "unarmored":
       return !gear.some((item) => matchArmor(item) !== null);
     // An item that sets a score is for a hero who fights with it and has less.

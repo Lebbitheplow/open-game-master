@@ -24,7 +24,7 @@ import { treasureTierForCr } from "@/lib/srd/treasure";
 // where it meets the sheets. The storyteller's tables only: a person running
 // the game hands out what they like, with roll_treasure and grant_item.
 
-type Found = { coin: string; each: string; items: Array<{ item: string; name: string }>; offered: boolean };
+type Found = { coin: string; each: string; items: Array<{ item: string; name: string; characterId: string }>; offered: boolean };
 
 const FIGHT = "treasure:fight";
 const HOARD = "treasure:hoard";
@@ -51,7 +51,7 @@ function hand(campaign: Campaign, turnId: string, heroes: readonly CharacterShee
   }
   const items = finds.flatMap(({ characterId, item }) => {
     const sheet = names.get(characterId);
-    return sheet && give(sheet, { toolName: "grant_item", args: { item, qty: 1 }, summary: `Give ${item} to ${sheet.name}`, reason }) ? [{ item, name: sheet.name }] : [];
+    return sheet && give(sheet, { toolName: "grant_item", args: { item, qty: 1 }, summary: `Give ${item} to ${sheet.name}`, reason }) ? [{ item, name: sheet.name, characterId }] : [];
   });
   const t = tableT(campaign);
   const coin = formatPrice(share * heroes.length, " ", locale);
@@ -76,7 +76,7 @@ function note(campaign: Campaign, turnId: string, key: string, found: Found) {
 
 // A won fight against foes with pockets leaves one purse, by the strongest of
 // them, shared by whoever was in it.
-export function leavePockets(campaign: Campaign, turn: DmTurn, encounter: Encounter, outcome: string, beaten: readonly EncounterEnemy[], heroes: readonly CharacterSheet[]): string | null {
+export function leavePockets(campaign: Campaign, turn: DmTurn, outcome: string, beaten: readonly EncounterEnemy[], heroes: readonly CharacterSheet[]): string | null {
   const sharing = heroes.filter((sheet) => !sheet.summon && !sheet.isCompanion);
   const foes = beaten.filter((enemy) => enemy.xp > 0 && carriesCoin(creatureTypeOf(enemy.stats)));
   if (!partyPrevailed(outcome) || !foes.length || !sharing.length || hasHumanDm(campaignSeats(campaign))) {
@@ -122,7 +122,7 @@ export function leaveSpoils(campaign: Campaign, turn: DmTurn, encounter: Encount
   const arc = getCampaignById(campaign.id)?.storyArc;
   const boss = arc && actBossFell(arc, currentAct(arc), beaten.map((enemy) => enemy.displayName), foeIsBoss);
   // One or the other: a boss's hoard is what was on them too.
-  return (boss ? leaveActHoard(campaign.id, turn.id) : null) ?? leavePockets(campaign, turn, encounter, outcome, beaten, heroes);
+  return (boss ? leaveActHoard(campaign.id, turn.id) : null) ?? leavePockets(campaign, turn, outcome, beaten, heroes);
 }
 
 // The storyteller's own roll_treasure. A foe's purse the fight already left is
@@ -142,9 +142,8 @@ export function treasureCall(campaign: Campaign, turn: DmTurn, args: Record<stri
 // recorded (item-claims.ts).
 export function treasureCalls(campaign: Campaign, turnId: string): ItemCall[] {
   const left = [FIGHT, HOARD].map((key) => turnLedger(campaign.id, turnId, key)).filter((entry) => entry !== null);
-  const heroes = left.length ? payees(campaign.id) : [];
   return left.flatMap((entry) => [
     { name: "roll_treasure", args: {}, result: { ok: true } },
-    ...(entry.items as Found["items"]).map(({ item, name }) => ({ name: "grant_item", args: { characterId: heroes.find((sheet) => sheet.name === name)?.id ?? "", item }, result: { ok: true } })),
+    ...(entry.items as Found["items"]).map(({ item, characterId }) => ({ name: "grant_item", args: { characterId, item }, result: { ok: true } })),
   ]);
 }
