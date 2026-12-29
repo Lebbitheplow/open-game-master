@@ -3250,19 +3250,15 @@ const flurryTables = {};
   const { initiativeFloorFor } = await import("../../src/lib/dm/encounter-tools.ts");
   const { freshBudget } = await import("../../src/lib/dm/action-budget.ts");
   for (const viewport of ["desktop", "phone"]) {
-    const table = campaigns.createCampaign(player.id, {
+    const table = campaigns.createCampaign(world.owner.id, {
       title: `${FLURRY_TITLE} (${viewport})`,
       description: "A monk between two goblins.",
       theme: "high-fantasy",
       maxPlayers: 6,
       startingLevel: 5,
       difficulty: "normal",
-      gameSettings: { ttsEnabled: false, dmMode: "human" },
+      gameSettings: { ttsEnabled: false },
     });
-    const seated = campaigns.joinByInviteCode(world.owner.id, campaigns.getCampaignById(table.id).inviteCode);
-    if ("error" in seated) {
-      throw new Error(`could not seat the lead at the flurry table: ${seated.error}`);
-    }
     campaigns.setCampaignStatus(table.id, "active");
     const monk = sheets.createSheet(
       table.id,
@@ -3278,7 +3274,7 @@ const flurryTables = {};
         equipment: [],
       }),
     );
-    const started = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: player.id }, {
+    const started = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: world.owner.id }, {
       name: "start_encounter",
       args: { enemies: [{ monster: "goblin", count: 2 }] },
     });
@@ -3302,13 +3298,17 @@ const flurryTables = {};
     getDatabase().prepare("UPDATE encounter_enemies SET max_hp = 200, current_hp = 200 WHERE encounter_id = ?").run(encounter.id);
     const board = maps.getBattleMapForEncounter(encounter.id);
     if (board) {
+      maps.setBattleMapTerrain(board.id, ".".repeat(board.width * board.height));
+      getDatabase().prepare("UPDATE battle_maps SET doors_json = '{}' WHERE id = ?").run(board.id);
       const put = (refId, x, y) => maps.moveToken(maps.getTokenByRef(board.id, refId).id, x, y, 0);
       put(monk.id, 6, 6);
       goblins.forEach((goblin, index) => put(goblin.id, 5 + index * 2, 6));
     }
+    messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "dm", speech: [], content: "The goblins close in from both sides. It is Isk's turn." });
     flurryTables[viewport] = { id: table.id, monk: monk.id, goblins: goblins.map((goblin) => ({ id: goblin.id, name: goblin.displayName })) };
   }
 }
+
 // Tides of Chaos (scenario tides-of-chaos-card): per viewport, a Wild Magic
 // sorcerer's turn in a fight with the feature's one use still there.
 const tidesOfChaos = {};

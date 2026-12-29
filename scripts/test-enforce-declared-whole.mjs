@@ -320,4 +320,5 @@ await test("A card's roll told in nearly the last blow's words is not held back 
   assert.equal(model.requests.length, 1, "one telling was enough");
 });
 
+model.close();
 finish();
