@@ -6,6 +6,7 @@ import { conscienceOn, consciousCompanions } from "@/lib/dm/conscience";
 import { getActiveEncounter, listEnemies, orderEntryId } from "@/lib/db/encounters";
 import { budgetApplies } from "@/lib/dm/action-budget";
 import { listCastNpcs, npcNamedIn } from "@/lib/db/npcs";
+import { underEpithet } from "@/lib/dm/entity-logic";
 import { listFactions } from "@/lib/db/factions";
 import { getSheetById } from "@/lib/db/sheets";
 import { grappledBy } from "@/lib/dm/drag";
@@ -344,8 +345,13 @@ export function speakerRoster(
     // person: the planned name rides as another name of theirs. Listed as a
     // speaker of their own, "Ferryman Corl" was given the tracked Corl's
     // lines and registered as a second person (arc run 2026-12-26, F207).
-    const tracked = npcNamedIn(npcs, entry.name, entry.role);
-    const known = tracked ? roster.get(tracked.id) : undefined;
+    // So is a second entry of the plan for a person it already has (arc run
+    // 2026-12-28, #79): "Hessa Thorn of the Cartography Guild" beside "Hessa
+    // Thorn", or a role that opens with who they turned out to be ("The
+    // Curator, revealed as ..."). Two people with one short word between
+    // them, and the reader could give neither of them a line.
+    const tracked = npcNamedIn(npcs, entry.name, entry.role) ?? npcNamedIn(npcs, revealedAs(entry.role));
+    const known = tracked ? roster.get(tracked.id) : plannedTwin(roster, entry.name, entry.role);
     if (known) {
       known.aliases = [...(known.aliases ?? []), entry.name.trim()];
     } else {
@@ -354,6 +360,17 @@ export function speakerRoster(
     taken.add(textKey(entry.name));
   }
   return roster;
+}
+
+// The name a planned role opens with, before its first comma; "" when it has
+// none. Only a name the table or the plan already has counts for anything.
+function revealedAs(role: string): string {
+  return role.includes(",") ? role.split(",")[0].trim() : "";
+}
+
+function plannedTwin(roster: ReadonlyMap<string, Speaker>, name: string, role: string): Speaker | undefined {
+  const twins = [...roster].filter(([ref, one]) => ref.startsWith("plan:") && (underEpithet(name, one.name) || underEpithet(one.name, name) || (revealedAs(role) !== "" && textKey(revealedAs(role)) === textKey(one.name))));
+  return twins.length === 1 ? twins[0][1] : undefined;
 }
 
 // Readings kept for a few minutes, a bounded handful (see readClaims).

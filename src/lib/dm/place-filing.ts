@@ -2,6 +2,7 @@ import { textKey } from "@/lib/language/text-logic";
 import {
   fileUnderPlace,
   getLocation,
+  getLocationByName,
   listLocations,
   setLocationParent,
   type CampaignLocation,
@@ -77,7 +78,7 @@ export function filePlace(
       const where = location.parentName ? `part of ${location.parentName}` : "a place of its own";
       return { location, parentMade: null, note: ` partOf was not applied: ${location.name} is already ${where}.` };
     }
-    const named = places.find((place) => textKey(place.name) === textKey(input.partOf));
+    const named = getLocationByName(campaignId, input.partOf);
     if (named && input.setOutFrom && input.distance && FAR.has(input.distance)) {
       const tree = placeTree(places);
       const start = tree.topOf(input.setOutFrom);
