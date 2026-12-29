@@ -5695,6 +5695,8 @@ const chapterLineTables = {};
 {
   const chapterRows = await import("../../src/lib/db/chapters.ts");
   const worldRows = await import("../../src/lib/db/world-forge.ts");
+  const clockRows = await import("../../src/lib/db/clock.ts");
+  const { toInstant } = await import("../../src/lib/dm/calendar.ts");
   for (const viewport of ["desktop", "phone"]) {
     const table = campaigns.createCampaign(world.owner.id, {
       title: `Chapter Line (${viewport})`,
@@ -5709,21 +5711,29 @@ const chapterLineTables = {};
     sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Odalys Brine", class: "cleric", level: 3 }));
     const narrate = (content) =>
       messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "dm", speech: [], content }).seq;
+    // The first and third closed with the clock's moment on record, a year
+    // apart; the second as chapters closed before moments were kept. The
+    // table's clock stands in its second year.
+    const { calendar } = clockRows.getClock(table.id);
     const closed = [
-      { act: 1, title: "The Salt Gate", clockLabel: "Day 2 of Harvestmoon, dusk", summary: "Odalys reached the Salt Gate as the tide bell rang and found the gatewardens gone. She raised the gate alone and let the last caravan through before the water came." },
+      { act: 1, title: "The Salt Gate", clockLabel: "Day 2 of Harvestmoon, dusk", clockInstant: toInstant(calendar, { year: calendar.epochYear, month: 9, day: 2, hour: 19 }), summary: "Odalys reached the Salt Gate as the tide bell rang and found the gatewardens gone. She raised the gate alone and let the last caravan through before the water came." },
       { act: 1, title: "Low Water", clockLabel: "", summary: "With the tide out, the old causeway showed. Odalys walked it to the drowned chapel and brought back the warden's ledger." },
-      { act: 2, title: "The Warden's Ledger", clockLabel: "Day 9 of Harvestmoon, midnight", summary: "The ledger named the buyer of the gate's keys: the harbourmaster of Brinehold. Odalys read it aloud in the square, and the town shut its doors to her.\n\nShe left by the north road before dawn." },
+      { act: 2, title: "The Warden's Ledger", clockLabel: "Day 9 of Harvestmoon, midnight", clockInstant: toInstant(calendar, { year: calendar.epochYear + 1, month: 9, day: 9 }), summary: "The ledger named the buyer of the gate's keys: the harbourmaster of Brinehold. Odalys read it aloud in the square, and the town shut its doors to her.\n\nShe left by the north road before dawn." },
     ];
     for (const entry of closed) {
       narrate(`${entry.title} begins.`);
       const seqEnd = narrate("The road waits to see what Odalys does next.");
-      chapterRows.closeChapterRow(chapterRows.ensureOpenChapter(table.id).id, { title: entry.title, summary: entry.summary, highlights: [], seqEnd, clockLabel: entry.clockLabel, act: entry.act, saga: 1 });
+      chapterRows.closeChapterRow(chapterRows.ensureOpenChapter(table.id).id, { title: entry.title, summary: entry.summary, highlights: [], seqEnd, clockLabel: entry.clockLabel, clockInstant: entry.clockInstant, act: entry.act, saga: 1 });
     }
+    clockRows.setClockInstant(table.id, toInstant(calendar, { year: calendar.epochYear + 1, month: 9, day: 12, hour: 8 }));
     chapterRows.setChapterAct(chapterRows.ensureOpenChapter(table.id).id, 2, 1);
     narrate("The north road climbs out of the salt flats.");
     const doc = worldRows.getWorldDoc(table.id);
     doc.calendars = [{ id: "cal_tides", name: "Reckoning of Tides", abbrev: "RT", epochOffset: 0, notes: "" }];
-    doc.events = [{ id: "ev_gate", title: "The Salt Gate is raised", body: "Brinehold walls off the tide.", era: "", when: { calendarId: "cal_tides", yearNum: 212, year: "" }, refs: [], canon: "canon" }];
+    doc.events = [
+      { id: "ev_gate", title: "The Salt Gate is raised", body: "Brinehold walls off the tide.", era: "", when: { calendarId: "cal_tides", yearNum: 212, year: "" }, refs: [], canon: "canon" },
+      { id: "ev_keys", title: "The gate's keys change hands", body: "Sold in secret, to a buyer nobody names.", era: "", when: { calendarId: "cal_tides", yearNum: 215, year: "" }, refs: [], canon: "canon" },
+    ];
     worldRows.saveWorldDoc(table.id, doc);
     chapterLineTables[viewport] = { id: table.id };
   }

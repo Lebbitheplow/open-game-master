@@ -416,6 +416,11 @@ check("telling a secret to some waits for a host that has said it can", () => {
   assert.match(secrets, /heroes=\{tellsSome && !secret\.partyKnows \? heroes : \[\]\}/);
   const panel = readFileSync(path.join(root, "src/app/workshop/world/WorldForgePanel.tsx"), "utf8");
   assert.match(panel, /atTable && hostOffers\(capabilities, "chapterEvents"\)/);
+  // The clock-to-calendar control asks a route an older host does not have.
+  assert.match(source, /\n  chapterDates: true,/);
+  const chapters = readFileSync(path.join(root, "src/app/workshop/world/TimelineChapters.tsx"), "utf8");
+  assert.match(chapters, /hostOffers\(useCapabilities\(\), "chapterDates"\)/);
+  assert.match(chapters, /if \(!campaignId \|\| !offersDates\) return;/);
 });
 
 check("every server feature flag is in the apps' features type", () => {

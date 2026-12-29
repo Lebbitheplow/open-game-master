@@ -1,5 +1,6 @@
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { publishPersisted } from "@/lib/events";
+import { clampInstant } from "@/lib/dm/calendar";
 
 // Story chapters: closed spans of the campaign transcript, each with an AI
 // title, summary, and highlights. Exactly one chapter per campaign is open
@@ -17,6 +18,9 @@ export type Chapter = {
   status: "open" | "closed";
   // The in-world date it closed on, for the timeline; "" while open.
   clockLabel: string;
+  // The clock's moment it closed on (src/lib/dm/calendar.ts Instant); null
+  // while open and on a chapter closed before moments were kept.
+  clockInstant: number | null;
   // The story act this chapter belongs to and the saga it counts from,
   // stamped from the arc at close (the open chapter once the next act is
   // planned). null before acts were tracked and on campaigns with no arc.
@@ -41,6 +45,7 @@ type ChapterRow = {
   seq_end: number | null;
   status: "open" | "closed";
   clock_label: string | null;
+  clock_instant: number | null;
   act: number | null;
   saga: number | null;
   created_at: string;
@@ -50,7 +55,7 @@ type ChapterRow = {
 // Explicit column list so the embedding BLOB never rides along on ordinary
 // chapter reads (listChapters runs every DM turn).
 const CHAPTER_COLUMNS =
-  "id, campaign_id, chapter_index, title, summary, highlights_json, seq_start, seq_end, status, clock_label, act, saga, created_at, updated_at";
+  "id, campaign_id, chapter_index, title, summary, highlights_json, seq_start, seq_end, status, clock_label, clock_instant, act, saga, created_at, updated_at";
 
 function mapChapter(row: ChapterRow): Chapter {
   return {
@@ -61,6 +66,7 @@ function mapChapter(row: ChapterRow): Chapter {
     summary: row.summary,
     highlights: parseJson<string[]>(row.highlights_json, []),
     clockLabel: row.clock_label ?? "",
+    clockInstant: row.clock_instant ?? null,
     act: row.act ?? null,
     saga: row.saga ?? null,
     seqStart: row.seq_start,
@@ -151,6 +157,7 @@ export function closeChapterRow(
     highlights: string[];
     seqEnd: number;
     clockLabel?: string;
+    clockInstant?: number;
     act?: number | null;
     saga?: number | null;
     // What the chapter still owes of the work written behind play.
@@ -169,7 +176,7 @@ export function closeChapterRow(
       `
         UPDATE chapters
         SET status = 'closed', title = ?, summary = ?, highlights_json = ?,
-            seq_end = ?, clock_label = ?, act = ?, saga = ?, upkeep = ?, updated_at = ?
+            seq_end = ?, clock_label = ?, clock_instant = ?, act = ?, saga = ?, upkeep = ?, updated_at = ?
         WHERE id = ? AND status = 'open'
       `,
     ).run(
@@ -178,6 +185,7 @@ export function closeChapterRow(
       JSON.stringify(input.highlights.slice(0, 6).map((entry) => entry.slice(0, 300))),
       input.seqEnd,
       (input.clockLabel ?? "").slice(0, 120),
+      input.clockInstant === undefined ? null : clampInstant(input.clockInstant),
       input.act ?? null,
       input.saga ?? null,
       input.upkeep ?? "",

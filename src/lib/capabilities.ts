@@ -712,6 +712,10 @@ export const SERVER_FEATURES = {
   // `fromChapter` on a Timeline event. An older host drops it unread, so a
   // chapter kept as an event would be offered again for ever.
   chapterEvents: true,
+  // The clock-to-calendar setting on /world/clock-years and a chapter's
+  // clockInstant (src/lib/worldforge/chapter-dates.ts). An older host has
+  // neither, so the Timeline's control for it waits for this flag.
+  chapterDates: true,
   // Hidden things on the map (src/lib/dm/board-secrets.ts): the console's
   // "hidden" word on a fight's enemy lines, hidden props on a prepared map,
   // hidden pins on the region map. An older host reads "hidden" as part of

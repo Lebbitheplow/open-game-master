@@ -399,6 +399,7 @@ export async function maybeCloseChapter(
     highlights: [],
     seqEnd,
     clockLabel: describeInstant(campaign.clock.calendar, campaign.clock.instant),
+    clockInstant: campaign.clock.instant,
     act: actAtClose,
     saga: sagaAtClose,
     upkeep: "summary",

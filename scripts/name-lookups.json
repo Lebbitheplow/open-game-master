@@ -1268,6 +1268,7 @@
     "app/workshop/world/SecretsView.tsx#keyed": [["authoring",1,"workshop authoring; every site read"]],
     "app/workshop/world/SecretsView.tsx#whole": [["authoring",5,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
     "app/workshop/world/StubsView.tsx#whole": [["authoring",1,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
+    "app/workshop/world/TimelineChapters.tsx#number": [["authoring",1,"workshop authoring: the year the game master types for the clock-to-calendar setting"]],
     "app/workshop/world/TimelineView.tsx#number": [["authoring",2,"workshop authoring"]],
     "app/workshop/world/TimelineView.tsx#partial": [["authoring",2,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
     "app/workshop/world/TimelineView.tsx#whole": [["authoring",3,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],

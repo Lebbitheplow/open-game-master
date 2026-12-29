@@ -1,12 +1,13 @@
-import { LIMITS, newId, type WorldEvent } from "./model.ts";
+import { LIMITS, newId, type WorldEvent, type YearValue } from "./model.ts";
 
 // The campaign's chapters on its world's Timeline. At a table the Timeline
 // ends with a band of the story's closed chapters, in the order they were
 // played, each under the in-world date it closed on. A chapter can be kept
 // as an event: a draft the game master then edits, marked with the chapter
-// it came from (WorldEvent.fromChapter) so it is kept once. The band is not
-// placed among the dated events: the table's clock and the world's calendars
-// are two reckonings, and nothing yet says how one reads in the other. Pure.
+// it came from (WorldEvent.fromChapter) so it is kept once. The table's
+// clock and the world's calendars are two reckonings: a chapter leaves the
+// band for a place among the dated events only once the campaign has said
+// how one reads in the other (chapter-dates.ts). Pure.
 
 // What the band reads of a chapter (src/lib/db/chapters.ts Chapter).
 export type BandChapter = {
@@ -59,17 +60,19 @@ export function chapterBand(chapters: readonly BandChapter[], events: readonly P
     }));
 }
 
-// The draft event a chapter is kept as: its title and its summary, undated
-// (the chapter's date is the table clock's, not a year in a calendar), for
-// the game master to date, link and make canon. `untitled` names a chapter
-// that closed with no title, in the reader's language.
-export function eventFromChapter(row: Pick<ChapterBandRow, "id" | "title" | "summary">, calendarId: string, untitled: string): WorldEvent {
+// The draft event a chapter is kept as: its title and its summary, for the
+// game master to link and make canon. `when` is the chapter's year in the
+// world's calendar (chapter-dates.ts chapterWhen); without one the event is
+// undated, in `calendarId`, since the chapter's date is then only the table
+// clock's. `untitled` names a chapter that closed with no title, in the
+// reader's language.
+export function eventFromChapter(row: Pick<ChapterBandRow, "id" | "title" | "summary">, calendarId: string, untitled: string, when: YearValue | null = null): WorldEvent {
   return {
     id: newId("ev"),
     title: (row.title || untitled).slice(0, LIMITS.name),
     body: row.summary.slice(0, LIMITS.note),
     era: "",
-    when: { calendarId, yearNum: null, year: "" },
+    when: when ? { ...when } : { calendarId, yearNum: null, year: "" },
     refs: [],
     canon: "draft",
     fromChapter: row.id,
