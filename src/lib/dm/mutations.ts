@@ -25,6 +25,8 @@ import {
   fullPatchSheetSchema,
   type CharacterSheet,
   type FullPatchSheetInput,
+  fitItemName,
+  namedThing,
 } from "@/lib/schemas/sheet";
 import {
   COPPER_PURSE_MAX,
@@ -706,7 +708,7 @@ export function offerArgsRefusal(campaign: Campaign, toolName: string, input: un
   if (toolName === "modify_gold") {
     return goldInAnotherCoin(args, "No offer was made.");
   }
-  const name = (args.item ?? "").trim().slice(0, 80);
+  const name = fitItemName(args.item ?? "");
   if (!name || !(toolName === "grant_item" || (toolName === "purchase" && args.action === "buy"))) {
     return null;
   }
@@ -1322,7 +1324,9 @@ function dmMutation(
       };
     }
     case "grant_item": {
-      const name = (args.item ?? "").trim().slice(0, 80);
+      // A thing described at length keeps a name a line can hold, and the rest
+      // of the words beside it (schemas/sheet.ts namedThing).
+      const { name, detail } = namedThing(args.item ?? "");
       if (!name) {
         return { result: { error: "grant_item needs an item name.", retry: true } };
       }
@@ -1358,7 +1362,7 @@ function dmMutation(
       const component = args.worth === undefined && !listed.srdName ? componentWorthFor(name) : null;
       const worth = args.worth ?? component?.gp;
       const componentNote = component ? `worth ${component.gp} gp: the SRD price of the component of ${component.spells.join(", ")}` : "";
-      const math = grantItemMath(sheet.equipment, name, args.qty ?? 1, { identified: known, ...listed, tags, worth, ...scroll });
+      const math = grantItemMath(sheet.equipment, name, args.qty ?? 1, { identified: known, ...listed, tags, worth, detail, ...scroll });
       const noRoom = grantProblem(sheet.name, sheet.equipment, math.equipment, name) ?? capacityProblem(sheet, math.equipment, name);
       if (noRoom) {
         return { result: noRoom };

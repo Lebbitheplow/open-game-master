@@ -112,10 +112,12 @@ Rules:
 // The message of the read: the ask, the refs, what the players wrote this
 // exchange and the narration that answered them. What changes least comes
 // first, so a local server that keeps what it read keeps the most of it.
-export function itemRequest(refs: ItemRefs, said: string, narration: string): string {
+// `unsheeted`: the things the exchange speaks of that no sheet holds
+// (unsheeted-logic.ts storyThingsText), empty on almost every read.
+export function itemRequest(refs: ItemRefs, said: string, narration: string, unsheeted = ""): string {
   const party = refs.party.map((entry) => `"${entry.ref}" for ${entry.name}`).join(", ") || "(none)";
   const carried = refs.carried.map((entry) => `"${entry.ref}" for ${entry.name}${entry.qty > 1 ? ` x${entry.qty}` : ""} (${entry.by})`).join(", ") || "(none)";
-  return `${ITEM_ASK}\n\nParty refs: ${party}\nItem refs: ${carried}\n\nPlayer's words:\n<<<\n${said.trim() || "(none)"}\n>>>\n\nNarration:\n<<<\n${narration}\n>>>`;
+  return `${ITEM_ASK}\n\nParty refs: ${party}\nItem refs: ${carried}\n${unsheeted}\nPlayer's words:\n<<<\n${said.trim() || "(none)"}\n>>>\n\nNarration:\n<<<\n${narration}\n>>>`;
 }
 
 // Whether a request is this read, for what answers the reader in a test

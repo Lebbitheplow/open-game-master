@@ -33,7 +33,7 @@ import { outOfHand } from "@/lib/dm/fallen-gear-logic";
 import { capacityProblem } from "@/lib/dm/load-rules";
 import { toolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { storeBudget } from "@/lib/dm/turn-budget";
-import type { CharacterSheet, EquipmentItem } from "@/lib/schemas/sheet";
+import { fitItemName, type CharacterSheet, type EquipmentItem } from "@/lib/schemas/sheet";
 import { textKey } from "@/lib/language/text-logic";
 import { magicItemNamed } from "@/lib/srd/magic-items";
 
@@ -320,7 +320,7 @@ export function enemyHandles(
         x: token?.x ?? null,
         y: token?.y ?? null,
         place: placeName(campaign.id),
-        item: { name: itemName.slice(0, 80), qty, ...facts },
+        item: { name: fitItemName(itemName), qty, ...facts },
         droppedBy: enemy.displayName,
       });
     }
