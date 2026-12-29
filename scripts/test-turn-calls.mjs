@@ -3,7 +3,7 @@
 // stored. The sentences are the narrator's own, from a four-hero campaign
 // played start to end on a local model (2026-12-26).
 import assert from "node:assert/strict";
-import { turnCalledFor, withoutWrongTurnCalls } from "../src/lib/dm/turn-call-logic.ts";
+import { turnCalledFor, withoutTurnsAfterFight, withoutWrongTurnCalls } from "../src/lib/dm/turn-call-logic.ts";
 
 let passed = 0;
 const check = (name, fn) => {
@@ -104,6 +104,29 @@ check("no fight, or another table language, leaves the text alone", () => {
   const told = "The blow lands.\n\n**Whose move is it?**";
   assert.equal(withoutWrongTurnCalls(told, { names: [], holder: null, language: "english" }), told);
   assert.equal(tidy(told, "Pip Tansy", "german"), told);
+});
+
+// Issue 1689: the last foe down in the middle of the hero's turn, and the
+// narrator handed the player what was left of it.
+check("once the fight is over nobody is told of a turn, an action or movement left", () => {
+  const over = (text, names = NAMES, language = "english") => withoutTurnsAfterFight(text, { names, language });
+  const fall = "The sentry folds over the rail and does not get up. The ridge is quiet.";
+  assert.equal(over(`${fall}\n\nPip's turn is not over yet \u2014 he still has his action and thirty feet of movement. What does he do?`), `${fall}\n\nWhat does he do?`);
+  assert.equal(over(`${fall} Tobin still has his bonus action.`), fall);
+  assert.equal(over(`${fall} Grusha has fifteen feet of movement left.`), fall);
+  assert.equal(over(`${fall}\n\n**Grusha, it's your move.**`), fall);
+  for (const told of [
+    `${fall} The night is not over yet, and the road still has its dangers.`,
+    `${fall} Pip still has his knife, and the will to use it.`,
+    `${fall} The tide has turned, and there is no time left for grief.`,
+    `${fall} "My turn is not over," Vesh mutters.`,
+  ]) {
+    assert.equal(over(told), told, told);
+  }
+  assert.equal(over("Pip's turn is not over yet."), "Pip's turn is not over yet.", "the reply is never emptied");
+  const same = `${fall} Pip's turn is not over yet.`;
+  assert.equal(over(same, []), same, "no fight ended this turn");
+  assert.equal(over(same, NAMES, "german"), same);
 });
 
 console.log(`turn calls: ${passed} tests passed`);

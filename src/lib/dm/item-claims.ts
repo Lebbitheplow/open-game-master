@@ -33,7 +33,7 @@ import {
   type EngineItemCall,
   type ItemCall,
 } from "@/lib/dm/item-claims-logic";
-import { checkItemMoves, itemRequest, needsSecondLook, secondLookAnswer, secondLookRequest, type ItemClaim } from "@/lib/dm/item-read-logic";
+import { checkItemMoves, itemRequest, needsSecondLook, secondLookAnswer, secondLookRequest, type ItemClaim, needsYes } from "@/lib/dm/item-read-logic";
 import { storyThingsText, thingsSpokenOf, type StoryThing } from "@/lib/dm/unsheeted-logic";
 import { openActBeats } from "@/lib/dm/waypoint-logic";
 import { tickWaypointsFromCalls } from "@/lib/dm/waypoint-tick";
@@ -258,7 +258,8 @@ function looks() {
 // paid is dropped, so a lantern only held out sends nobody back and leaves
 // no note. `text` is the narration the claims were read in and `words` what
 // the players wrote. A look that fails or answers neither way leaves the
-// claim standing, as it stood before there was a second look. An answer is
+// claim standing, as it stood before there was a second look, except one that
+// needs a yes (item-read-logic.ts needsYes). An answer is
 // kept by the claim and the words it quoted, so the end of the turn asks
 // nothing the turn already asked.
 export async function standingClaims(
@@ -277,7 +278,7 @@ export async function standingClaims(
       continue;
     }
     const key = createHash("sha1")
-      .update(JSON.stringify([campaign.id, route.textProvider, route.customBaseUrl, route.customModel, route.localTextModel, route.utilityProvider, route.utilityBaseUrl, route.utilityModel, claim.character, claim.change, claim.item, claim.qty ?? 1, claim.quote]))
+      .update(JSON.stringify([campaign.id, route.textProvider, route.customBaseUrl, route.customModel, route.localTextModel, route.utilityProvider, route.utilityBaseUrl, route.utilityModel, claim.character, claim.change, claim.item, claim.qty ?? 1, claim.again ?? false, claim.quote]))
       .digest("hex");
     const known = looks().get(key);
     let answer = known && Date.now() - known.at < READING_TTL_MS ? known.stands : null;
@@ -290,7 +291,7 @@ export async function standingClaims(
       const reply = await askReader(campaign.settings, messages, { task: "item_look" }, (text) => secondLookAnswer(stripReasoningArtifacts(text)) !== null);
       answer = reply === null ? null : secondLookAnswer(stripReasoningArtifacts(reply));
       if (answer === null) {
-        console.error(`[items] ${input.label}: the second look could not be read; the claim stands as it was read`);
+        console.error(`[items] ${input.label}: the second look could not be read; the claim ${needsYes(claim) ? "is dropped" : "stands as it was read"}`);
       } else {
         const kept = looks();
         kept.set(key, { at: Date.now(), stands: answer });
@@ -301,7 +302,7 @@ export async function standingClaims(
     }
     if (answer === true) {
       stands.push({ ...claim, confirmed: true });
-    } else if (answer !== false) {
+    } else if (answer !== false && !needsYes(claim)) {
       stands.push(claim);
     } else if (process.env.DM_DEBUG) {
       console.log(`[dm-debug] items ${input.label}: not ${claim.change === "gains" ? "taken" : "paid"}: ${claim.name} ${claim.change} ${claim.item}`);
@@ -326,6 +327,12 @@ function callsOf(conversation: readonly GuardMessage[]): ItemCall[] {
       }
       return { name: merged.name, args, result: exchange.result };
     });
+}
+
+// How many of a thing a sheet carries.
+function heldOf(sheet: CharacterSheet | undefined, item: string): number {
+  const line = sheet?.equipment[lineNamed(sheet.equipment, item)];
+  return line?.qty ?? 0;
 }
 
 export type OpenItems = {
@@ -382,6 +389,12 @@ export function openItems(
     }
     // Gone from the pack since it was read: whatever took it recorded it.
     if (claim.carried && lineNamed(sheet.equipment, claim.item) < 0) {
+      continue;
+    }
+    // One more of a thing they carried when the turn began: the pack holds
+    // more of it now, so whatever put it there (a hoard, a craft, a grant
+    // under another name) recorded it.
+    if (claim.again && heldOf(sheet, claim.item) > heldOf(input.sheets.find((entry) => entry.id === sheet.id), claim.item)) {
       continue;
     }
     // A purse with nothing in it pays nothing.
@@ -450,7 +463,7 @@ export async function settleItemClaims(
 ): Promise<{ applied: number; noted: number; unresolved: readonly ItemClaim[]; pendingTransfers: readonly ItemClaim[] }> {
   let changed = expireItemNotes(campaign.id);
   const open = openItems(campaign, input);
-  const looked = input.look ? await input.look(open.owed) : [...open.owed];
+  const looked = input.look ? await input.look(open.owed) : open.owed.filter((claim) => !needsYes(claim));
   let applied = 0;
   // A thing that is kept (a waterskin, a journal, a tool: anything not eaten,
   // drunk or read) leaves a pack by the server's own hand only when a second

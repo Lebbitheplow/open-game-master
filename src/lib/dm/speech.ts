@@ -165,7 +165,7 @@ function lookBack(
       return null;
     }
     const about = aboutSubject(subject);
-    const gender = genderOf(about.text, reading);
+    const gender = genderOf(about.text, reading) || (subject.kind === "name" ? (subject.gender ?? "") : "");
     for (const named of gendersIn(about.text, reading)) {
       said.add(named);
     }

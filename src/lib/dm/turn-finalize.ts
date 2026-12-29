@@ -55,12 +55,12 @@ import { listPendingPlayerWhispers, markPlayerWhispersAnswered } from "@/lib/db/
 import { getCurrentLocation } from "@/lib/db/locations";
 import { advanceAfterTurn } from "@/lib/dm/encounter-tools";
 import { turnCallHolder } from "@/lib/dm/turn-call";
-import { withoutEchoedLines, withoutRetoldParagraphs } from "@/lib/dm/retold-logic";
+import { withoutEchoedLines, withoutRetoldParagraphs, withoutScenesToldTwice } from "@/lib/dm/retold-logic";
 import { withoutRetellings, withQuestionsOnce } from "@/lib/dm/turn-parts-logic";
 import { withoutSpentOffers } from "@/lib/dm/spent-offers-logic";
 import { tagsInPresent, withoutLoneStars } from "@/lib/dm/text-repair-logic";
 import { spentTurn, turnLeft } from "@/lib/dm/turn-left";
-import { withoutWrongTurnCalls } from "@/lib/dm/turn-call-logic";
+import { withoutWrongTurnCalls, withoutTurnsAfterFight } from "@/lib/dm/turn-call-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { fightNames, getActiveEncounter } from "@/lib/db/encounters";
 import { markToldLines } from "@/lib/dm/split-told";
@@ -163,23 +163,27 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
   // Nor is a player's own line of this beat, copied out as a paragraph.
   // And whose move it is comes from the server: the narration's own turn
   // calls are held to the fight's pointer (turn-call-logic.ts).
-  const fighters = getActiveEncounter(campaignId) ? fightNames(campaignId, turn.createdAt) : [];
+  const fighting = Boolean(getActiveEncounter(campaignId));
+  const fighters = fighting ? fightNames(campaignId, turn.createdAt) : [];
+  // Who fought in a fight this turn ended: nobody has a turn left (issue 1689).
+  const endedFight = { names: fighting ? [] : fightNames(campaignId, turn.createdAt), language: campaignLanguage(campaignId) };
   const heldTurn = { names: fighters, holder: turnCallHolder(context.campaign, turn), language: campaignLanguage(campaignId) };
   // Nor a paragraph told again in another tense, nor a player's own line
-  // quoted back inside the reply (retold-logic.ts).
+  // quoted back inside the reply, nor a scene two calls of the turn both told
+  // (retold-logic.ts).
   // Nor a beat two passages of this turn both told, nor the same question to
   // the table twice (turn-parts-logic.ts).
   // Nor a swing or a bonus action offered to a hero who has none left on this
   // turn (spent-offers-logic.ts). Slips of the pen last (text-repair-logic.ts).
   const narrationParts = withoutSpentOffers(withQuestionsOnce(withoutRetellings(withoutRetoldParagraphs(withoutEchoedLines(withoutRepeatedParagraphs(withoutEarlierPassages(
     withoutPlayerEchoes(
-      tableNarrationParts(
+      withoutScenesToldTwice(tableNarrationParts(
         turn.narrationParts,
         fightNames(campaignId, turn.createdAt),
         campaignLanguage(campaignId),
         listSheets(campaignId).map((sheet) => sheet.name),
         tableSpelling(context.campaign),
-      ).map((part) => withoutWrongTurnCalls(part, heldTurn)).filter(Boolean),
+      )).map((part) => withoutTurnsAfterFight(withoutWrongTurnCalls(part, heldTurn), endedFight)).filter(Boolean),
       playerLinesSinceDm(campaignId).map((line) => line.content),
     ),
     recentGmNarrations(campaignId),

@@ -88,6 +88,7 @@ import {
   unrolledEnemyBlowPrompt,
   unrolledFigure,
   unrolledDamagePrompt,
+  struckByCall,
   uncheckedAttempt,
   uncheckedAttemptPrompt,
   movedParty,
@@ -114,7 +115,7 @@ import {
 import { liveStateFor, readAsides, readReply, readTurnEndInWords, registeringNames, ruledFor, turnOverFor } from "@/lib/dm/claims";
 import type { SpokenLine } from "@/lib/dm/speech";
 import { draftSpeech } from "@/lib/dm/draft-speech";
-import { pcLineCuts, unsaidPlayerLines, writtenInEnglish } from "@/lib/dm/pc-speech-logic";
+import { pcLineCuts, unsaidPlayerLines, writtenInEnglish, ENGLISH_LIGHT_WORDS } from "@/lib/dm/pc-speech-logic";
 import type { ToolResult } from "@/lib/dm/tool-errors";
 import { undoneLine } from "@/lib/dm/refused-calls-logic";
 import { noteRefusedCalls } from "@/lib/dm/refused-calls";
@@ -146,7 +147,7 @@ import { drawStopsCast, intentAnswered, intentCorrection, isStoredCast, returned
 import { claimBeat } from "@/lib/dm/arc";
 import { markActiveBeat, settleEarlyTicks, tickWaypointsFromCalls } from "@/lib/dm/waypoint-tick";
 import { settleQuestPay } from "@/lib/dm/quest-reward";
-import { enforceEngineBoundary } from "@/lib/dm/narration-guard";
+import { enforceEngineBoundary, foughtThisTurn } from "@/lib/dm/narration-guard";
 import { noteUnstartedFight, settleFightTold } from "@/lib/dm/fight-told";
 import { UNWRITTEN, type SpokenWords } from "@/lib/language/spoken-logic";
 import { lostBrackets, sealedStream, sealTakes, withOpenQuotes } from "@/lib/language/spoken-words";
@@ -2187,7 +2188,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // Out of a fight, a deed the prose let succeed or fail with no check of
     // its character this turn (issue 1226).
     const deedUnrolled = () =>
-      !finalCall && !attemptNudged && !inEncounter && read && keptProse() ? uncheckedAttempt(claims, rollsMade(turn.conversation, sheets)) : null;
+      !finalCall && !attemptNudged && !inEncounter && read && keptProse() ? uncheckedAttempt(claims, rollsMade(turn.conversation, sheets), foughtThisTurn(campaignId, turn) || struckByCall(turn.conversation)) : null;
     // A check a player asked for by name that nothing this turn rolled
     // (issue 1219). A turn that rolled any die or called a check's tool
     // answered it, with the dice or the engine's refusal; a character the AI
@@ -3145,7 +3146,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
           // play the player commands it, and its answers were cut (r14 play).
           new Set(sheets.filter((sheet) => !sheet.isCompanion && !aiPlaysSheet(campaign, sheet)).map((sheet) => sheet.id)),
           playerWords,
-          stopWordsFor(tableLanguage),
+          tableLanguage === "english" ? new Set([...stopWordsFor(tableLanguage), ...ENGLISH_LIGHT_WORDS]) : stopWordsFor(tableLanguage),
           // Held to its own character's player, not to the table
           // (pc-speech-logic.ts).
           (characterId) => playerLinesSinceDm(campaign.id).filter((line) => line.characterId === characterId && Date.parse(line.createdAt) <= began).map((line) => line.content),
@@ -3155,15 +3156,17 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // Each line is cut from its own span of the passage, and the passage is
     // read again for the next.
     const cutLines: SpokenLine[] = [];
+    const unsaidLines = new Set(unsaid.map((entry) => entry.line));
     const voiced = turn.narrationParts
       .map((part) => {
         let text = part;
         for (const entry of unsaid) {
           const name = entry.speaker.name.trim();
-          const found = pcLineCuts(text, entry.line, [name, name.split(/\s+/)[0], ...(entry.speaker.aliases ?? [])].filter(Boolean));
+          const found = pcLineCuts(text, entry.line, [name, name.split(/\s+/)[0], ...(entry.speaker.aliases ?? [])].filter(Boolean), unsaidLines);
           if (found) {
-            cutLines.push(entry);
-            text = `${text.slice(0, found.from)}${withoutSentences(text.slice(found.from, found.to), found.pieces)}${text.slice(found.to)}`
+            const span = text.slice(found.from, found.to);
+            cutLines.push(entry, ...(found.pieces.length ? [] : unsaid.filter((other) => other !== entry && span.includes(other.line))));
+            text = `${text.slice(0, found.from)}${found.pieces.length ? withoutSentences(span, found.pieces) : ""}${text.slice(found.to)}`
               .replace(/[ \t]{2,}/g, " ")
               .replace(/[ \t]+\n/g, "\n")
               .replace(/\n{3,}/g, "\n\n")

@@ -75,7 +75,7 @@ export function guardKinds(
 // Whether a fight closed while this turn ran: the one that ended last, by
 // when its row was closed (encounter-tools.ts handleEndEncounter reads it the
 // same way).
-function foughtThisTurn(campaignId: string, turn: Pick<DmTurn, "createdAt">): boolean {
+export function foughtThisTurn(campaignId: string, turn: Pick<DmTurn, "createdAt">): boolean {
   const ended = getLatestEndedEncounter(campaignId);
   return Boolean(ended && ended.updatedAt >= turn.createdAt);
 }

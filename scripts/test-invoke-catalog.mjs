@@ -1374,6 +1374,7 @@ test("the rules audit's new console fields ask for the host", () => {
     ["cast_at_player", "petName", "petSaves"],
     ["heal", "petName", "petHealing"],
     ["use_spell_slot", "onNpc", "castOnNpc"],
+    ["use_resource", "onNpc", "featureOnNpc"],
     ["take_action", "petName", "familiarHelp"],
     ["apply_hazard", "enemyIds", "enemyHazards"],
     ["apply_hazard", "minutes", "frigidWater"],

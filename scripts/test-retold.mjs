@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
-const { echoedLines, stemsOf, withoutEchoedLines, withoutRetoldParagraphs } = await import("../src/lib/dm/retold-logic.ts");
+const { echoedLines, stemsOf, withoutEchoedLines, withoutRetoldParagraphs, withoutScenesToldTwice } = await import("../src/lib/dm/retold-logic.ts");
 
 let passed = 0;
 const check = (name, fn) => {
@@ -102,6 +102,23 @@ check("both halves of a line its tag splits go together", () => {
 check("a line the story leans on stays: nobody else is named", () => {
   const reply = `The fog parts for a breath.\n\n"I counted four stones behind us. Now I count three." He keeps counting, and the column hears it.`;
   assert.deepEqual(withoutEchoedLines([reply], [`"I counted four stones behind us. Now I count three."`]), [reply]);
+});
+
+// Issue 1684: the arrival told beside the move, and told again in other words
+// by the call that read the move's result.
+const ARRIVES = "The last light stretches along the ridge, and by the time the path tops out the fog has burned off the slope entirely. Pip and Vesh drop flat behind a line of bent pines, and the quarry camp lies below them in a shallow clearing \u2014 a dozen men, a watchtower of poles and canvas, crates stacked under oilcloth, and a cook fire throwing long shadows across the grass.\n\nVesh watches from the same cover, her voice low. \"Two guards on the ridge path, a third by the crates. That one's the rider.\"\n\nThe guards' backs are partly turned as the light fails, and the rider stands alone near the tower.";
+const ARRIVES_AGAIN = "Pip and Vesh crouch behind the bent pines, and the quarry camp below is close enough to hear the men talking. The fog has burned off the ridge entirely, and the last light lies flat across the clearing: the watchtower at the edge, the crates under oilcloth, the cook fire throwing long shadows, and a dozen men gathered around it.\n\nVesh speaks from the same cover, her voice barely a whisper. \"Two guards on the ridge path, one by the crates. That one's the rider.\"\n\nThe rider stands alone. The guards' backs are partly turned as the light fails.";
+
+check("a scene two calls of one turn both told is told once, by the later call", () => {
+  assert.deepEqual(withoutScenesToldTwice([ARRIVES, ARRIVES_AGAIN]), [ARRIVES_AGAIN]);
+  const own = "Behind them the mule has slipped its halter and wandered down toward the stream, where somebody's washing hangs forgotten between two alders and a child's wooden boat turns slowly in the shallows.";
+  assert.deepEqual(withoutScenesToldTwice([`${own}\n\n${ARRIVES}`, ARRIVES_AGAIN]), [own, ARRIVES_AGAIN], "what the later call never told is kept");
+});
+
+check("two calls that tell a scene on are both kept", () => {
+  const next = "The rider never hears him. Pip comes up through the bracken with the rope looped over one shoulder, waits for the wind to lift the canvas, and has a hand over the man's mouth before the lantern stops swinging. Down by the fire somebody laughs at a throw of the dice. The satchel is heavier than it looks, sealed twice in black wax, and the strap comes away in his fingers without a sound while the tower above them creaks.";
+  assert.deepEqual(withoutScenesToldTwice([ARRIVES, next]), [ARRIVES, next]);
+  assert.deepEqual(withoutScenesToldTwice(["Pip lifts the latch.", "Pip lifts the latch again."]), ["Pip lifts the latch.", "Pip lifts the latch again."], "a line or two is no scene");
 });
 
 console.log(`retold: ${passed} tests passed`);

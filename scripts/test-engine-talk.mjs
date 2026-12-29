@@ -122,4 +122,28 @@ check("another table language is left as it is", () => {
   assert.equal(tidy(told, "german"), told);
 });
 
+// Issue 1681: a figure met on the road, "registered", and the server's own
+// dice told as a danger of the climb.
+check("what a call wrote down and what the server will roll are not told as the scene", () => {
+  assert.equal(
+    tidy("The stranger lowers his hands. First, the man's story is registered with the party \u2014 he is Edric, a farmer's son from the burned croft."),
+    "The stranger lowers his hands. He is Edric, a farmer's son from the burned croft.",
+  );
+  assert.equal(
+    tidy("Corwin has already walked eight hours since leaving the inn, and pressing on would be a forced march \u2014 the kind that costs a man for every hour past the eighth, and the server will roll each save one at a time until one fails."),
+    "Corwin has already walked eight hours since leaving the inn, and pressing on would be a forced march.",
+  );
+  assert.equal(tidy("The ridge is steep and the wind has turned cold, and the server is going to track the hours."), "The ridge is steep and the wind has turned cold.");
+  assert.equal(tidy("The server will resolve the climb. The wind has turned cold."), "The wind has turned cold.");
+  for (const told of [
+    "The server will bring the ale when she has a hand free.",
+    "The server will roll her eyes if he orders another.",
+    "The engine rolls into the station in a cloud of steam.",
+    "The insult barely registered with the party.",
+    "His name is recorded in the guild's ledger.",
+  ]) {
+    assert.equal(tidy(told), told, told);
+  }
+});
+
 console.log(`engine talk: ${passed} tests passed`);

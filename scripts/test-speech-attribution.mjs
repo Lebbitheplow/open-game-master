@@ -9,6 +9,7 @@ register("./lib/register-alias.mjs", import.meta.url);
 
 const speech = await import("../src/lib/dm/speech.ts");
 const speechCards = await import("../src/lib/dm/speech-cards.ts");
+const { introducedNames } = await import("../src/lib/dm/speech-prose.ts");
 const { normalizeSpeaker, speakersIn, spokenLine } = speech;
 // An English table: the pronouns are read (src/lib/dm/speech-prose.ts).
 const attributeSpeech = (text, speakers, options = {}) => speech.attributeSpeech(text, speakers, { englishPronouns: true, ...options });
@@ -487,6 +488,22 @@ test("a name set off after a description is who the sentence is about", () => {
   assert.deepEqual(lines("At the bar, the guard—Captain Mira’s brother—steps up. He scowls. “Move along.”"), [], "somebody's brother is not them");
   assert.deepEqual(lines("A figure—not Captain Mira—steps out of the dark. “Hello.”"), [], "the name straight after the mark, or nobody");
   assert.deepEqual(lines("A messenger, damp from the storm, approaches. “Captain Mira has heard of you,” he says."), [], "named inside the line is not speaking it");
+});
+
+// Issue 1679: a newcomer introduced inside the sentence that brings them on.
+test("a name the sentence introduces is who it is about, and an object it names is not", () => {
+  const people = [{ kind: "pc", id: "j", name: "Corwin" }, { kind: "npc", id: "b", name: "Osric" }];
+  const lines = (text) => attributeSpeech(text, people).filter((segment) => segment.kind === "speech").map((segment) => segment.speaker.name);
+  const inn =
+    'Corwin\'s voice cuts through the low murmur. The innkeeper — a broad, grey-haired man named Osric who has run this place for twenty years — wipes a mug with a rag and looks at Corwin: a long moment, weighing the two swords.\n\n"Take it off my hands, you mean." He sets the mug down. "That\'s not mine to give, stranger." He nods toward the fire. "Talk to him yourself."';
+  assert.deepEqual(lines(inn), ["Osric", "Osric", "Osric"]);
+  assert.deepEqual(lines('A stout man named Osric wipes a mug. "Sit."'), ["Osric"]);
+  assert.deepEqual(lines('The innkeeper, a woman called Osric, frowns. "Sit."'), ["Osric"]);
+  assert.deepEqual(lines('The innkeeper nods to a man named Osric. "Sit."'), [], "the one nodded to is not the one speaking");
+  assert.deepEqual(lines('The guard, a man named Osric\'s brother, frowns. "Sit."'), [], "somebody's brother is not them");
+  assert.deepEqual(introducedNames(inn), ["Osric"]);
+  assert.deepEqual(introducedNames("A sword called Dawnbringer hangs over the gate of a village named Millbrook."), [], "a thing or a place is nobody");
+  assert.deepEqual(introducedNames('"I knew a man named Corl," she says.'), [], "someone a line speaks of is not on stage");
 });
 
 // French puts the comma after the closing guillemet (« Tenez la porte »,

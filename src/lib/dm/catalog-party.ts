@@ -361,6 +361,7 @@ export const PARTY_ADJUDICATIONS: CatalogEntry[] = [
       { name: "amount", label: "How much", kind: "number", min: 1, max: 100, help: "Points from a pool: Lay on Hands, Ki. One use when left empty." },
       { name: "variant", label: "Option", kind: "text", help: "For a feature with choices." },
       { name: "targetCharacterId", label: "Target", kind: "character" },
+      { name: "onNpc", label: "Used on someone with no sheet", kind: "text", help: "Who Lay on Hands or another healing feature touches: a villager, a stray dog. The use is spent, and you tell what it does for them.", host: { feature: "featureOnNpc" } },
       { name: "targetEnemyId", label: "Enemy aimed at", kind: "enemy", help: "Intimidating Presence and the subclass features aimed at a creature: the server rolls its save." },
       { name: "targetEnemyIds", label: "Enemies chosen", kind: "enemies", help: "The creatures of the user's choice an area feature takes (Order's Demand, Champion Challenge, Conquering Presence, Dreadful Aspect). Left empty, every foe in reach." },
       { name: "form", label: "Beast form", kind: "text", help: "Wild Shape: the beast's name. The server reads its stat block." },

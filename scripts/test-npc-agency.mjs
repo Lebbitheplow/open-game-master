@@ -297,6 +297,17 @@ test("a place the campaign knows is where two NPCs stand, not their prize, unles
   assert.equal(collision?.over, "strongbox", "named by the prize, not the place");
 });
 
+// Issue 1681: two people who had never met were rivals "over stopped".
+test("a word two English goals do is no prize, and the thing they do it to is", () => {
+  const over = (a, b) => detectGoalCollisions([{ name: "A", goalText: a }, { name: "B", goalText: b }], "english", [a, b])[0]?.over;
+  assert.equal(over("See the raiders stopped before winter", "Get his brother stopped from joining the gang"), undefined);
+  assert.equal(over("Wants to escape the valley", "Help his son to escape"), undefined);
+  assert.equal(over("Find the missing heir", "Learn who sold the missing ledger"), undefined);
+  assert.equal(over("Recover the stolen strongbox", "Sell the strongbox in town"), "strongbox");
+  assert.equal(over("Win the wedding contest", "Ruin the wedding"), undefined, "one wants the contest");
+  assert.equal(over("Stop the wedding", "Pay for the wedding"), "wedding");
+});
+
 test("three NPCs after one prize are rivals for it, however many goals name it", () => {
   const pool = [
     "Steal the strongbox before the caravan leaves.",

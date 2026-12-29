@@ -1290,22 +1290,36 @@ export function unpaidCast(claims: readonly NarrationClaim[], outcomes: Resolved
 // this turn rolled: the hero's sneak back into the searched camp, let
 // through with no Stealth roll (issue 1226). Any check the turn made for
 // that character counts as the one that decided it, whatever its skill, so
-// a reply that tells a roll's result is never sent back for it.
+// a reply that tells a roll's result is never sent back for it. A blow
+// struck out of a fight (issue 1687) is decided as well by a fight the turn
+// has fought (`fought`), whose dice the checks above are not.
 export function uncheckedAttempt(
   claims: readonly NarrationClaim[],
   made: readonly Pick<MadeRoll, "characterId" | "kind">[],
+  fought = false,
 ): Extract<NarrationClaim, { kind: "settled" }> | null {
   for (const claim of claims) {
-    if (claim.kind === "settled" && !made.some((roll) => roll.characterId === claim.character && roll.kind !== "initiative")) {
+    if (claim.kind === "settled" && !(claim.skill === "attack" && fought) && !made.some((roll) => roll.characterId === claim.character && roll.kind !== "initiative")) {
       return claim;
     }
   }
   return null;
 }
 
+// The calls that hurt or bind someone by the engine's own rules: a blow told
+// beside one of them is that call's result.
+const BLOW_CALLS: ReadonlySet<string> = new Set(["start_encounter", "end_encounter", "pc_attack", "cast_at_enemy", "aoe_damage", "apply_damage", "use_spell_slot", "cast_buff", "use_item"]);
+
+export function struckByCall(conversation: readonly GuardMessage[]): boolean {
+  return collectExchanges(conversation).some((exchange) => BLOW_CALLS.has(exchange.name) && exchange.result !== null && exchange.result.error === undefined);
+}
+
 // The way out when the deed truly could not fail is to tell it again as it
 // was: a GM may let the certain happen with no roll.
 export function uncheckedAttemptPrompt(attempt: Extract<NarrationClaim, { kind: "settled" }>): string {
+  if (attempt.skill === "attack") {
+    return `[System] Your narration settles ${attempt.name}'s attack ("${attempt.quote}") with no fight and no roll, so nothing has decided it yet. If the one attacked could fight back, dodge or get away, call start_encounter now with them as the enemy (ambush "party" when they never saw it coming), then resolve the attack with pc_attack for ${attempt.name} (characterId ${attempt.character}) when it is their turn, and narrate only what the results say. Keep to the attack the player declared: never make a killing blow a capture, or put words in their character's mouth. If their target truly could do nothing (bound, asleep, held fast at the blade), tell the moment again as it was.`;
+  }
   const watched = attempt.skill === "stealth" ? " with againstMonster naming who watches and no dc (the server rolls their Perception)" : " with a difficulty";
   return `[System] Your narration tells ${attempt.name}'s attempt with no check this turn ("${attempt.quote}"), so nothing has decided it yet. If it could go either way (someone could see or hear them, a fall, a lock or a foe could stop them), call request_roll for ${attempt.name}: characterId ${attempt.character}, kind skill_check, skill ${attempt.skill} (or the skill the try truly takes)${watched}, then narrate what the check decides. check_notice does not decide it: that tests what the party notices. If nothing could have stopped it, tell the moment again as it was.`;
 }

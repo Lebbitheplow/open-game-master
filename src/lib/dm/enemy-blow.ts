@@ -3,6 +3,7 @@
 // type and met by the creature's resistances before applyEnemyDamage lands
 // it. Split from enemy-damage.ts, which re-exports it.
 
+import { TURNS_OVER } from "@/lib/dm/turn-call-logic";
 import { resolveTargetFoe } from "@/lib/dm/sheet-foe";
 import { foeHealth } from "@/lib/dm/knockout";
 import { textKey } from "@/lib/language/text-logic";
@@ -310,6 +311,7 @@ export function endingOf(applied: Record<string, unknown>): Record<string, unkno
   return applied.encounterOver
     ? {
         encounterOver: true,
+        ...(applied.turnsOver ? { turnsOver: applied.turnsOver } : {}),
         outcome: applied.outcome,
         ...(applied.xpAwarded ? { xpAwarded: applied.xpAwarded } : {}),
         ...(applied.stillStanding ? { stillStanding: applied.stillStanding } : {}),
@@ -366,7 +368,7 @@ export function applyPendingDamageRoll(pending: PendingRoll, roll: StoredRoll): 
   ];
   parts.push(...fallLines(applied));
   if (applied.encounterOver) {
-    parts.push(`The encounter ended: ${String(applied.outcome)}. XP was awarded automatically.`);
+    parts.push(`The encounter ended: ${String(applied.outcome)}. XP was awarded automatically. ${TURNS_OVER}`);
   }
   parts.push(...sideLines(applied));
   parts.push("Do NOT call apply_damage for this hit; narrate from this state, in words: no hit points and no damage figure.");
