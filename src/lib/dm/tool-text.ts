@@ -129,6 +129,8 @@ const SYSTEM_OPENINGS = [
   "You have not yet privately answered",
   "Your last attempt at this turn",
   "Your narration ",
+  // form-told-logic.ts: a shape told that nobody took.
+  "Your reply has ",
   // model-tuning-logic.ts DECIDE_NOW_NOTE.
   "Your thinking ran too long",
   // intent-logic.ts intentCorrection, INTENT_CORRECTION_MARK.
