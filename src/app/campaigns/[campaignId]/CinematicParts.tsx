@@ -3,7 +3,7 @@
 import { isOocAnswer } from "@/lib/dm/ooc-question";
 import { CardReturnedNote } from "@/app/campaigns/[campaignId]/CardReturnedNote";
 import type { playerLineWords as PlayerLineWords, translateSystemNote as TranslateSystemNote } from "@/app/campaigns/[campaignId]/MessageParts";
-import { extraTurnTag, litOrderRows, pointerOrderIndex } from "@/lib/battlemap/initiative-rows";
+import { extraTurnTag, litOrderRows, pointerOrderIndex, ribbonName } from "@/lib/battlemap/initiative-rows";
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { EyeOff } from "lucide-react";
 import { GameIcon } from "@/components/ui/GameIcon";
@@ -179,22 +179,13 @@ export function InitiativeRibbon({
               <button type="button" className="cine-ribbon-face" onClick={onOpen} aria-label={current ? t("{name}, their turn", { name: entry.name }) : entry.name} aria-current={current ? "step" : undefined} data-no-motion>
                 <TokenFace candidates={facesFor(entry, sheets, encounter.enemies, genre)} name={entry.name} enemy={entry.kind === "enemy"} className="cine-ribbon-img" />
               </button>
-              <span className="cine-ribbon-name">{shortName(entry.name)}</span>
+              <span className="cine-ribbon-name">{ribbonName(entry.name)}</span>
             </li>
           );
         })}
       </ol>
     </div>
   );
-}
-
-function shortName(name: string): string {
-  const trimmed = name.trim();
-  const words = trimmed.split(/\s+/);
-  if (words.length <= 1 || trimmed.length <= 8) return trimmed;
-  // "Salt-Glass Husk 2" keeps its number; "Thane Ordwin" keeps his first name.
-  const last = words[words.length - 1];
-  return /^\d+$/.test(last) ? `${words[words.length - 2]} ${last}` : words[0];
 }
 
 // ---- the party down the left ----

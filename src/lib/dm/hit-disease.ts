@@ -6,6 +6,7 @@ import { afflictCondition, dropConditions, inForce, liveAfflictions } from "@/li
 import { patchSheetAudited } from "@/lib/dm/audited-patch";
 import { characterSave, publicDie, tableNote, writeAfflictions } from "@/lib/dm/between-io";
 import { dieParts, dieSaid, saveSaid, sheetTarget } from "@/lib/roll-parts";
+import { unnumbered } from "@/lib/dm/encounter-logic";
 import type { Affliction } from "@/lib/dm/between-state";
 import { effectiveMaxHp, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { textKey } from "@/lib/language/text-logic";
@@ -32,7 +33,7 @@ const ABILITY_WORD: Record<string, string> = { str: "STR", dex: "DEX", con: "CON
 
 // The disease's condition, named for the creature that gave it.
 export function hitDiseaseCondition(creature: string): string {
-  return `diseased (${textKey(creature.replace(/\s+\d+$/, "")).slice(0, 26) || "bite"})`;
+  return `diseased (${textKey(unnumbered(creature).base).slice(0, 26) || "bite"})`;
 }
 
 const isHitDisease = (entry: Affliction) => entry.kind === "disease" && entry.dice !== undefined;

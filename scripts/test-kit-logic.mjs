@@ -17,6 +17,15 @@ const { copyNamed, nameArrivals, unnumbered } = await import("../src/lib/dm/enco
 const { attacksNamed } = await import("../src/lib/dm/preferred-attack-logic.ts");
 const { tacticsLine } = await import("../src/lib/dm/tactics-logic.ts");
 const { textKey } = await import("../src/lib/language/text-logic.ts");
+const { seatIdentity } = await import("../src/lib/enemy-identity-logic.ts");
+const { ribbonName } = await import("../src/lib/battlemap/initiative-rows.ts");
+const { foeList } = await import("../src/lib/dm/recap-record-logic.ts");
+const { foeNamedIn } = await import("../src/lib/dm/story-xp-logic.ts");
+const { lexicalMatch } = await import("../src/lib/dm/waypoint-logic.ts");
+const { hitDiseaseCondition } = await import("../src/lib/dm/hit-disease.ts");
+const { freeName } = await import("../src/lib/dm/fight-removal-logic.ts");
+const { namesSurvivor } = await import("../src/lib/dm/foe-carry-logic.ts");
+const { monsterPlaceholder } = await import("../src/lib/placeholders.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -238,6 +247,38 @@ test("later arrivals are numbered in one run with copies that show a weapon, whi
   // Goblin 1 and 2 are taken, weapons and all; a lone armed copy takes a number and keeps its spear.
   assert.deepEqual(nameArrivals(["Goblin 1, spear", "Goblin 2, club"], ["Goblin", "Goblin"]), { names: ["Goblin 3", "Goblin 4"], renames: [] });
   assert.deepEqual(nameArrivals(["Goblin, spear"], ["Goblin"]), { names: ["Goblin 2"], renames: [{ index: 0, name: "Goblin 1, spear" }] });
+});
+
+test("a copy that shows its weapon is one of its kind wherever a kind is read off a name", () => {
+  // The players' tracker folds a mob into one line, whatever its copies hold.
+  const seat = (name) => seatIdentity({ id: name, slug: "custom", name, cr: 0.25, type: "humanoid" }, "fantasy").groupKey;
+  assert.equal(seat("Ash Raider 1, spear"), "name:ash raider");
+  assert.equal(seat("Ash Raider 2, club"), seat("Ash Raider 1, spear"));
+  assert.notEqual(seat("Aldric, Duke of Ashford"), seat("Aldric"));
+  // The cinematic ribbon's short label keeps the number, as "Husk 2" does.
+  assert.equal(ribbonName("Ash Raider 3, spear"), "Raider 3");
+  assert.equal(ribbonName("Salt-Glass Husk 2"), "Husk 2");
+  assert.equal(ribbonName("Thane Ordwin"), "Thane");
+  assert.equal(ribbonName("Old Rat"), "Old Rat");
+  // The plate its name draws is its kind's.
+  assert.equal(monsterPlaceholder("humanoid", { name: "Goblin 3, spear" }), monsterPlaceholder("humanoid", { name: "Goblin 3" }));
+  // The chapter's record counts them together.
+  assert.equal(foeList(["Ash Raider 1, spear", "Ash Raider 2, club", "Dire Wolf"]), "Ash Raider (2), Dire Wolf");
+  // An award for a fight already paid, and a step of the story, name the kind.
+  assert.equal(foeNamedIn("The ash raiders at the ford are beaten", ["Ash Raider 1, spear"]), "Ash Raider");
+  assert.equal(lexicalMatch("Drive the ash raiders from the ford", "Ash Raider 3, light crossbow", "english"), true);
+  assert.equal(hitDiseaseCondition("Ash Raider 3, spear"), hitDiseaseCondition("Ash Raider 3"));
+});
+
+test("a copy back in a fight keeps its weapon, and is told apart by its number alone", () => {
+  assert.equal(freeName("Raider 2, spear", ["Raider 1, club"]), "Raider 2, spear");
+  assert.equal(freeName("Raider 2, spear", ["Raider 1, club", "Raider 2, club"]), "Raider 3, spear");
+  assert.equal(freeName("Goblin 2", ["Goblin 1", "Goblin 2"]), "Goblin 3");
+  // Asked for by the name without the weapon, the survivor comes back and no fresh one is armed.
+  const survivor = { displayName: "Ash Raider 2, spear", monsterName: "Ash Raider" };
+  assert.equal(namesSurvivor({ monster: "Ash Raider", name: "Ash Raider 2" }, survivor, textKey), true);
+  assert.equal(namesSurvivor({ monster: "Ash Raider" }, survivor, textKey), false);
+  assert.equal(namesSurvivor({ monster: "Ash Raider" }, { displayName: "Ash Raider, spear", monsterName: "Ash Raider" }, textKey), false);
 });
 
 console.log(`kit-logic: ${passed} tests passed`);

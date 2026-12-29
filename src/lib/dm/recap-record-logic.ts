@@ -14,6 +14,7 @@
 import { stems } from "../language/language.ts";
 import { containsPhrase, textKey } from "../language/text-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
+import { unnumbered } from "./encounter-logic.ts";
 import { parseJsonLeniently } from "./lenient-json.ts";
 import { findQuote, jsonValues } from "./story-evidence-logic.ts";
 
@@ -25,7 +26,8 @@ export type RecordedFight = {
   fled: number;
 };
 
-const kindOf = (name: string) => name.trim().replace(/\s*#?\d+$/, "");
+// "Ash Raider 3, spear" is an Ash Raider.
+export const kindOf = (name: string) => unnumbered(name).base;
 
 // "Converted Garrison Soldier (5), Dire Wolf"
 export function foeList(foes: readonly string[]): string {
