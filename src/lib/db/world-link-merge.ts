@@ -1,4 +1,4 @@
-import { LIMITS, linkFingerprint, type WorldLink } from "@/lib/worldforge/model";
+import { LIMITS, linkFingerprint, withoutPartyMark, type WorldLink } from "@/lib/worldforge/model";
 
 // Links brought in again by a second import of the same world (a WorldForge
 // file, or another workshop copied over), merged with the links already
@@ -14,6 +14,11 @@ import { LIMITS, linkFingerprint, type WorldLink } from "@/lib/worldforge/model"
 //     conflict to review;
 //   - one the source dropped is removed if nobody changed it here, and
 //     reported if somebody did.
+//
+// Whether the party knows a link is this table's own play: a link arrives
+// unmarked whatever the source said of its own party, and a mark set here
+// stands through every later import (it is no part of linkFingerprint, so
+// it is neither a change to report nor one to overwrite).
 //
 // A link imported before links carried their source is matched by its ends
 // and label, and the source's reading wins (nobody can tell it was edited).
@@ -49,7 +54,7 @@ export function mergeImportedLinks(
       links.find((link) => !link.importedFrom && keyOf(link) === keyOf(theirs));
     if (!mine) {
       if (links.length >= LIMITS.links) continue;
-      links.push({ ...theirs, id: links.some((link) => link.id === theirs.id) ? `${theirs.id}-${links.length}` : theirs.id, importedFrom: from, importedAs: print });
+      links.push({ ...withoutPartyMark(theirs), id: links.some((link) => link.id === theirs.id) ? `${theirs.id}-${links.length}` : theirs.id, importedFrom: from, importedAs: print });
       added += 1;
       continue;
     }

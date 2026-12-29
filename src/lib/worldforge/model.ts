@@ -173,10 +173,19 @@ export type WorldLink = {
   // reports what both sides did (src/lib/db/world-link-merge.ts).
   importedFrom?: string;
   importedAs?: string;
+  // The party has learned this tie, set by the GM at a table
+  // (src/lib/worldforge/party-web.ts draws the web they know from it). It
+  // says nothing of whether the tie is true: a hidden truth marked is one
+  // they found out, a false belief marked is one they hold. Knowing both
+  // ends is not knowing the tie, so it is never worked out from them. A
+  // link nobody marked has no such field, so its row reads as it always has.
+  partyKnows?: true;
 };
 
 // What a link says, as one string: its ends, its label, whether it is true,
-// one-way, and its rank.
+// one-way, and its rank. Whether the party knows it is not what it says: two
+// links that differ only in that mark are the same link written twice, and a
+// table's mark is no change for an import to weigh (world-link-merge.ts).
 export function linkFingerprint(link: Pick<WorldLink, "from" | "to" | "label" | "veracity" | "oneway" | "rank">): string {
   return [link.from, link.to, link.label.toLowerCase(), link.veracity, link.oneway ? "1" : "0", link.rank].join("|");
 }
@@ -646,7 +655,17 @@ export function readLink(value: unknown): WorldLink | null {
     rank: label === "member of" ? str(raw.rank, 60) : "",
     ...(str(raw.importedFrom, 160) ? { importedFrom: str(raw.importedFrom, 160) } : {}),
     ...(str(raw.importedAs, 600) ? { importedAs: str(raw.importedAs, 600) } : {}),
+    ...(raw.partyKnows === true ? { partyKnows: true as const } : {}),
   };
+}
+
+// A link as it leaves its table: what the party there has learned is that
+// table's play, and another party has learned nothing yet.
+export function withoutPartyMark(link: WorldLink): WorldLink {
+  if (!link.partyKnows) return link;
+  const copy = { ...link };
+  delete copy.partyKnows;
+  return copy;
 }
 
 const readers: { [K in Exclude<Slice, "entries" | "types">]: (value: unknown) => WorldDoc[K][number] | null } = {
@@ -942,6 +961,14 @@ export function remapDoc(doc: WorldDoc, map: (ref: string) => string | null, cha
     }),
     silences: moveSilences(doc.silences, map),
   };
+}
+
+// A world on its way out of its campaign (a copy into another, a bundle),
+// without the marks of that campaign's own play: the chapters its events
+// were kept from, and the links its party has learned.
+export function withoutTableMarks(doc: WorldDoc): WorldDoc {
+  const plain = withoutChapterMarks(doc);
+  return plain.links.some((link) => link.partyKnows) ? { ...plain, links: plain.links.map(withoutPartyMark) } : plain;
 }
 
 // A world on its way out of its campaign (a copy into another, a bundle):

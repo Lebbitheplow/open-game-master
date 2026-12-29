@@ -50,7 +50,9 @@ const METHODS = ["GET", "POST", "PATCH", "PUT", "DELETE"];
 // A body for the methods that take one; a GET goes without.
 const bodyFor = (method, body) => (method === "GET" ? undefined : body);
 const routes = [];
-const PARTY_READS = new Set(["campaigns/[campaignId]/world/atlas/party GET"]);
+// The party's own reads: its Atlas, and the web of what it knows
+// (scripts/test-party-web-players.mjs holds what that one may answer).
+const PARTY_READS = new Set(["campaigns/[campaignId]/world/atlas/party GET", "campaigns/[campaignId]/world/party-web GET"]);
 const forParty = (route) => PARTY_READS.has(`${route.name} ${route.method}`);
 for (const name of routeNames(worldDir)) {
   const mod = await human.route(name);
