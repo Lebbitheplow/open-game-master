@@ -29,10 +29,11 @@ const { dispatchAdjudication } = await import("../src/lib/dm/invoke-dispatch.ts"
 const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
 const { listSheets } = await import("../src/lib/db/sheets.ts");
 const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
-const { endEncounter, listEnemies } = await import("../src/lib/db/encounters.ts");
+const { endEncounter, listEnemies, patchEnemyHp } = await import("../src/lib/db/encounters.ts");
 const { getBattleMapForEncounter, listTokens } = await import("../src/lib/db/battle-maps.ts");
 const { createHomebrewMonster } = await import("../src/lib/bestiary/homebrew-monsters.ts");
 const { draftFromCr } = await import("../src/lib/bestiary/monster-draft.ts");
+const { autoEndOnVictory } = await import("../src/lib/dm/enemy-damage.ts");
 const { unnumbered } = await import("../src/lib/dm/encounter-logic.ts");
 const { weaponNamed } = await import("../src/lib/srd/weapons.ts");
 
@@ -184,6 +185,35 @@ await test("a prepared fight's named leader holds the prize, whoever the lot gav
     assert.deepEqual(world.encounter().order.filter((entry) => entry.kind === "enemy").map((entry) => entry.name).sort(), raiders.map((enemy) => enemy.displayName).sort());
     close();
   }
+});
+
+const prizeHolder = () => side().find((enemy) => enemy.stats.kit?.prize);
+await test("the fight won, the storyteller is told of the prize lying with the fallen, however the fight ended", async () => {
+  await start([{ monster: "Ash Raider", count: 3 }]);
+  const holder = prizeHolder();
+  const { base, number } = unnumbered(holder.displayName);
+  // Called off by the storyteller with the others standing: only the fallen's arms are there to take.
+  patchEnemyHp(holder.id, 0, "dead");
+  const ended = await call("end_encounter", { outcome: "enemies_fled" });
+  assert.match(ended.prize ?? "", new RegExp(`^Among the fallen: ${base} ${number}'s longsword,.*grant_item`), JSON.stringify(ended).slice(0, 400));
+  // Won by the last blow, with nobody calling end_encounter.
+  await start([{ monster: "Ash Raider", count: 2 }]);
+  side().forEach((enemy) => patchEnemyHp(enemy.id, 0, "dead"));
+  const { campaign, turn, sheets, sheetsById } = context();
+  assert.match(autoEndOnVictory(campaign, turn, world.encounter(), sheets, sheetsById).prize ?? "", /'s longsword/);
+});
+
+await test("a prize that got away, or a field the party left, is nobody's to find", async () => {
+  await start([{ monster: "Ash Raider", count: 3 }]);
+  const holder = prizeHolder();
+  side().filter((enemy) => enemy.id !== holder.id).forEach((enemy) => patchEnemyHp(enemy.id, 0, "dead"));
+  assert.equal((await call("end_encounter", { outcome: "enemies_fled" })).prize, undefined);
+  await start([{ monster: "Ash Raider", count: 3 }]);
+  patchEnemyHp(prizeHolder().id, 0, "dead");
+  assert.equal((await call("end_encounter", { outcome: "party_fled" })).prize, undefined);
+  await start([{ monster: "Plain Raider", count: 2 }]);
+  side().forEach((enemy) => patchEnemyHp(enemy.id, 0, "dead"));
+  assert.equal((await call("end_encounter", { outcome: "victory" })).prize, undefined);
 });
 
 await test("the storyteller is told nothing new: no field of the fight's result names the kit", async () => {

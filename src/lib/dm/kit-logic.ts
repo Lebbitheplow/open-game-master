@@ -29,6 +29,7 @@
 // scripts/test-kit-logic.mjs drives this directly.
 import type { EnemyAttack, EnemyStats, RoutineStep } from "@/lib/bestiary/statblock";
 import { parseAttack, type RawAttackRow } from "@/lib/bestiary/attack-parse";
+import { unnumbered } from "@/lib/dm/encounter-logic";
 import { onlyTwoHanded } from "@/lib/bestiary/attack-text";
 import { namesPattern, phraseOffsets, textKey } from "@/lib/language/text-logic";
 import { pluralForms } from "@/lib/srd/name-forms";
@@ -301,4 +302,18 @@ export function prizeHandedOver(leader: EnemyStats, holder: EnemyStats): { leade
     kit: from.kit,
   });
   return { leader: arms(leader, holder), holder: arms(holder, leader) };
+}
+
+// What the prize is when the fight is won: one line of the end's result, and
+// the storyteller grants it the usual way (the ruling on issue 1500: "among
+// the fallen: the chieftain's longsword"). Null when nobody beaten held one;
+// one that got away took it along. `beaten` are the foes killed or knocked
+// out; a block a spell had changed still remembers its own arms.
+export function prizeLine(beaten: ReadonlyArray<{ displayName: string; stats: Pick<EnemyStats, "kit" | "polymorphedFrom"> }>): string | null {
+  const prizes = beaten.flatMap(({ displayName, stats }) => {
+    const kit = stats.kit ?? stats.polymorphedFrom?.stats.kit;
+    const { base, number } = unnumbered(displayName);
+    return kit?.prize ? [`${number === null ? base : `${base} ${number}`}'s ${kit.weapon.toLowerCase()}`] : [];
+  });
+  return prizes.length ? `Among the fallen: ${prizes.join(" and ")}, the best weapon they carried. It is on no sheet: grant_item it if a hero takes it.` : null;
 }
