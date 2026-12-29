@@ -256,5 +256,14 @@ await test("the chapter's quest check reads a promise nobody wrote down, for a n
   assert.deepEqual(parseQuestCheck('{"done": [], "taken": null}', 3), { done: [], taken: null, promised: [] });
 });
 
+await test("the console offers the promised pay only where the host keeps it", async () => {
+  const { fieldForHost } = await import("../src/lib/dm/catalog-types.ts");
+  const { SERVER_FEATURES } = await import("../src/lib/capabilities.ts");
+  const binder = await import("../src/lib/dm/catalog-binder.ts");
+  const field = Object.values(binder).flat().flatMap((entry) => entry?.fields ?? []).find((entry) => entry.name === "reward");
+  assert.equal(fieldForHost(field, () => false), null, "an older host dropped what was typed here without a word");
+  assert.equal(fieldForHost(field, (feature) => SERVER_FEATURES[feature] === true)?.name, "reward");
+});
+
 model.close();
 await finish();
