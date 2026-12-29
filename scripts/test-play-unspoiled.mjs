@@ -365,6 +365,9 @@ await test("with it on, a fact or a quest the party does not know is not found b
   for (const [method, name, options] of [
     ["PATCH", "campaigns/[campaignId]/facts", { body: { factId: secretFact.id, pinned: true } }],
     ["PATCH", "campaigns/[campaignId]/facts", { body: { factId: secretFact.id, status: "retired" } }],
+    ["PATCH", "campaigns/[campaignId]/quests/[questId]", { params: { questId: plot.id }, body: {} }],
+    ["PATCH", "campaigns/[campaignId]/quests/[questId]", { params: { questId: plot.id }, body: { visibility: "party" } }],
+    ["DELETE", "campaigns/[campaignId]/quests/[questId]", { params: { questId: plot.id } }],
   ]) {
     const answer = await call(lead, method, name, options);
     assert.equal(answer.status, 404, `${method} ${name} answered ${answer.status}: ${answer.text.slice(0, 160)}`);
