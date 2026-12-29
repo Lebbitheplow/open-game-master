@@ -878,6 +878,10 @@ export const SERVER_FEATURES = {
   // `silences` in the world's document. An older host's document has none and
   // drops the rows unread, so "Leave it" is offered only with this.
   healthSilences: true,
+  // Ask helps with building (src/lib/worldforge/ask-build.ts): `build` on
+  // the `ask` tool of /world/ai. An older host drops it and answers as it
+  // always did, with no suggestions, so the choice is not offered there.
+  askBuild: true,
   // "Base AC while unarmoured" on a workshop item (item-data.ts
   // normalizeEffects, ac_base). An older host drops the effect as it saves
   // the item, so the editor does not offer it there.
