@@ -742,7 +742,7 @@ export function probes(rig, shared) {
     "cavalcade-points": buysAnother(["sorcerer", "Clockwork Soul"], "Clockwork Cavalcade", "sub_clockwork_cavalcade", "sorcery point"),
     // ---- Lunar Sorcery
     "lunar-spells": async () => {
-      const table = { 1: ["Shield", "Ray of Sickness", "Color Spray"], 3: ["Lesser Restoration", "Blindness/Deafness", "Alter Self"], 5: ["Dispel Magic", "Vampiric Touch", "Phantom Steed"], 7: ["Death Ward", "Confusion", "Hallucinatory Terrain"], 9: ["Rary's Telepathic Bond", "Hold Monster", "Mislead"] };
+      const table = { 1: ["Shield", "Ray of Sickness", "Color Spray"], 3: ["Lesser Restoration", "Blindness/Deafness", "Alter Self"], 5: ["Dispel Magic", "Vampiric Touch", "Phantom Steed"], 7: ["Death Ward", "Confusion", "Hallucinatory Terrain"], 9: ["Telepathic Bond", "Hold Monster", "Mislead"] };
       for (const [level, spells] of Object.entries(table)) {
         // Below 1st level there is no sorcerer: subclassSpellsFor answers a
         // level 0 with the 1st-level list, so the 1st-level row has no "not

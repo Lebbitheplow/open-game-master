@@ -26,7 +26,7 @@ export const SPELL_GLYPH_NAMES: Partial<Record<SpellGlyph, string[]>> = {
   ],
   buff: [
     "Alter Self", "Awaken", "Beast Bond", "Borrowed Knowledge", "Darkvision", "Fortune's Favor", "Friends",
-    "Mass Polymorph", "Rary's Telepathic Bond", "Seeming", "Skill Empowerment",
+    "Mass Polymorph", "Telepathic Bond", "Seeming", "Skill Empowerment",
     "Sudden Awakening",
   ],
   choice: [
@@ -63,7 +63,7 @@ export const SPELL_GLYPH_NAMES: Partial<Record<SpellGlyph, string[]>> = {
   ],
   force: [
     "Arcane Transformation", "Banishing Smite", "Blade of Disaster", "Dark Star", "Draconic Transformation",
-    "Gravity Fissure", "Gravity Sinkhole", "Magnify Gravity", "Mordenkainen's Sword", "Pulse Wave",
+    "Gravity Fissure", "Gravity Sinkhole", "Magnify Gravity", "Arcane Sword", "Pulse Wave",
     "Spiritual Weapon", "Steel Wind Strike", "Sword Burst", "Zephyr Strike",
   ],
   guard: [
@@ -71,9 +71,9 @@ export const SPELL_GLYPH_NAMES: Partial<Record<SpellGlyph, string[]>> = {
     "Aura of Life", "Aura of Purity", "Barkskin", "Blade Ward", "Catnap", "Circle of Power", "Contingency",
     "Death Ward", "Dispel Evil and Good", "Druid Grove", "Feather Fall", "Feign Death", "Fire Shield",
     "Fog Cloud", "Freedom of Movement", "Gentle Repose", "Globe of Invulnerability", "Guards and Wards",
-    "Hallow", "Holy Aura", "Intellect Fortress", "Investiture of Stone", "Leomund's Tiny Hut", "Mage Armor",
-    "Magic Circle", "Meld into Stone", "Mind Blank", "Mordenkainen's Private Sanctum", "Nondetection",
-    "Otiluke's Resilient Sphere", "Pass without Trace", "Platinum Shield", "Primordial Ward",
+    "Hallow", "Holy Aura", "Intellect Fortress", "Investiture of Stone", "Tiny Hut", "Mage Armor",
+    "Magic Circle", "Meld into Stone", "Mind Blank", "Private Sanctum", "Nondetection",
+    "Resilient Sphere", "Pass without Trace", "Platinum Shield", "Primordial Ward",
     "Prismatic Wall", "Protection from Energy", "Protection from Evil and Good", "Protection from Poison",
     "Resistance", "Sanctuary", "Sequester", "Shield", "Shield of Faith", "Stoneskin", "Temple of the Gods",
     "Wall of Force", "Wall of Stone", "Wall of Water", "Warding Bond", "Warding Wind",
@@ -109,7 +109,7 @@ export const SPELL_GLYPH_NAMES: Partial<Record<SpellGlyph, string[]>> = {
   summon: [
     "Animate Dead", "Clone", "Conjure Animals", "Conjure Celestial", "Conjure Elemental", "Conjure Fey",
     "Conjure Minor Elementals", "Conjure Woodland Beings", "Create Undead", "Find Familiar", "Find Steed",
-    "Giant Insect", "Mordenkainen's Faithful Hound", "Phantom Steed", "Planar Ally", "Simulacrum",
+    "Giant Insect", "Faithful Hound", "Phantom Steed", "Planar Ally", "Simulacrum",
     "Speedy Courier", "Unseen Servant",
   ],
   teleport: [
@@ -124,12 +124,12 @@ export const SPELL_GLYPH_NAMES: Partial<Record<SpellGlyph, string[]>> = {
   utility: [
     "Animal Messenger", "Ceremony", "Conjured Tower", "Continual Flame", "Control Flames", "Control Weather",
     "Create Food and Water", "Create or Destroy Water", "Creation", "Dancing Lights", "Daylight",
-    "Disguise Self", "Drawmij's Instant Summons", "Dream", "Druidcraft", "Fabricate", "Gift of Gab",
-    "Hallucinatory Terrain", "Illusory Script", "Knock", "Leomund's Secret Chest", "Light", "Mage Hand",
+    "Disguise Self", "Instant Summons", "Dream", "Druidcraft", "Fabricate", "Gift of Gab",
+    "Hallucinatory Terrain", "Illusory Script", "Knock", "Secret Chest", "Light", "Mage Hand",
     "Magic Mouth", "Major Image", "Mending", "Message", "Mighty Fortress", "Minor Illusion", "Mirage Arcane",
-    "Mislead", "Mold Earth", "Mordenkainen's Magnificent Mansion", "Move Earth", "Nystul's Magic Aura",
+    "Mislead", "Mold Earth", "Magnificent Mansion", "Move Earth", "Arcanist's Magic Aura",
     "Plant Growth", "Prestidigitation", "Programmed Illusion", "Project Image", "Purify Food and Drink",
     "Pyrotechnics", "Sending", "Shape Water", "Silent Image", "Skywrite", "Stone Shape",
-    "Tenser's Floating Disk", "Tether Essence", "Thaumaturgy", "Wish", "Wristpocket",
+    "Floating Disk", "Tether Essence", "Thaumaturgy", "Wish", "Wristpocket",
   ],
 };

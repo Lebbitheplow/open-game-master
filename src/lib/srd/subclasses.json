@@ -1248,11 +1248,11 @@
           ],
           "7": [
             "Aura of Purity",
-            "Otiluke's Resilient Sphere"
+            "Resilient Sphere"
           ],
           "9": [
             "Greater Restoration",
-            "Rary's Telepathic Bond"
+            "Telepathic Bond"
           ]
         }
       },
@@ -1314,7 +1314,7 @@
           ],
           "5": [
             "Aura of Vitality",
-            "Leomund's Tiny Hut"
+            "Tiny Hut"
           ],
           "7": [
             "Aura of Life",
@@ -1372,7 +1372,7 @@
           ],
           "3": [
             "Magic Weapon",
-            "Nystul's Magic Aura"
+            "Arcanist's Magic Aura"
           ],
           "5": [
             "Dispel Magic",
@@ -1380,7 +1380,7 @@
           ],
           "7": [
             "Arcane Eye",
-            "Leomund's Secret Chest"
+            "Secret Chest"
           ],
           "9": [
             "Planar Binding",
@@ -2614,7 +2614,7 @@
             "Hypnotic Pattern"
           ],
           "13": [
-            "Otiluke's Resilient Sphere",
+            "Resilient Sphere",
             "Stoneskin"
           ],
           "17": [
@@ -3794,11 +3794,11 @@
             "Sending"
           ],
           "7": [
-            "Evard's Black Tentacles",
+            "Black Tentacles",
             "Summon Aberration"
           ],
           "9": [
-            "Rary's Telepathic Bond",
+            "Telepathic Bond",
             "Telekinesis"
           ]
         }
@@ -3875,7 +3875,7 @@
           "1": [
             {
               "n": "Lunar Embodiment",
-              "d": "You learn the spells of all three moon phases, one of each phase at sorcerer levels 1, 3, 5, 7 and 9, and they don't count against your spells known: Full Moon (shield, lesser restoration, dispel magic, death ward, Rary's telepathic bond), New Moon (ray of sickness, blindness/deafness, vampiric touch, confusion, hold monster) and Crescent Moon (color spray, alter self, phantom steed, hallucinatory terrain, mislead). After each long rest you choose a phase; until your next long rest you can cast its 1st-level spell once without a spell slot."
+              "d": "You learn the spells of all three moon phases, one of each phase at sorcerer levels 1, 3, 5, 7 and 9, and they don't count against your spells known: Full Moon (shield, lesser restoration, dispel magic, death ward, telepathic bond), New Moon (ray of sickness, blindness/deafness, vampiric touch, confusion, hold monster) and Crescent Moon (color spray, alter self, phantom steed, hallucinatory terrain, mislead). After each long rest you choose a phase; until your next long rest you can cast its 1st-level spell once without a spell slot."
             },
             {
               "n": "Moon Fire",
@@ -3928,7 +3928,7 @@
             "Hallucinatory Terrain"
           ],
           "9": [
-            "Rary's Telepathic Bond",
+            "Telepathic Bond",
             "Hold Monster",
             "Mislead"
           ]
@@ -4030,7 +4030,7 @@
         "expanded": {
           "1": [
             "Dissonant Whispers",
-            "Tasha's Hideous Laughter"
+            "Hideous Laughter"
           ],
           "3": [
             "Detect Thoughts",
@@ -4042,7 +4042,7 @@
           ],
           "7": [
             "Dominate Beast",
-            "Evard's Black Tentacles"
+            "Black Tentacles"
           ],
           "9": [
             "Dominate Person",
@@ -4207,7 +4207,7 @@
           "10": [
             {
               "n": "Grasping Tentacles",
-              "d": "You learn Evard's black tentacles, a warlock spell for you that doesn't count against your spells known, and can cast it once per long rest without a spell slot. Casting it gives you temporary hit points equal to your warlock level, and damage can't break your concentration on it."
+              "d": "You learn black tentacles, a warlock spell for you that doesn't count against your spells known, and can cast it once per long rest without a spell slot. Casting it gives you temporary hit points equal to your warlock level, and damage can't break your concentration on it."
             }
           ],
           "14": [
@@ -4236,12 +4236,12 @@
           ],
           "9": [
             "Cone of Cold",
-            "Bigby's Hand"
+            "Arcane Hand"
           ]
         },
         "spells": {
           "10": [
-            "Evard's Black Tentacles"
+            "Black Tentacles"
           ]
         }
       },

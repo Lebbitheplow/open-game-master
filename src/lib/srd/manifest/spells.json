@@ -1226,10 +1226,10 @@
    "c": "sorcerer,wizard"
   },
   {
-   "n": "Drawmij's Instant Summons",
+   "n": "Instant Summons",
    "b": "phb",
    "a": [
-    "Instant Summons"
+    "Drawmij's Instant Summons"
    ],
    "l": 6,
    "s": "conjuration",
@@ -1404,10 +1404,10 @@
    "d": "self"
   },
   {
-   "n": "Evard's Black Tentacles",
+   "n": "Black Tentacles",
    "b": "phb",
    "a": [
-    "Black Tentacles"
+    "Evard's Black Tentacles"
    ],
    "l": 4,
    "s": "conjuration",
@@ -2379,10 +2379,10 @@
    "d": "self"
   },
   {
-   "n": "Leomund's Secret Chest",
+   "n": "Secret Chest",
    "b": "phb",
    "a": [
-    "Secret Chest"
+    "Leomund's Secret Chest"
    ],
    "l": 4,
    "s": "conjuration",
@@ -2392,10 +2392,10 @@
    "d": "touch"
   },
   {
-   "n": "Leomund's Tiny Hut",
+   "n": "Tiny Hut",
    "b": "phb",
    "a": [
-    "Tiny Hut"
+    "Leomund's Tiny Hut"
    ],
    "l": 3,
    "s": "evocation",
@@ -2689,10 +2689,10 @@
    "d": "touch"
   },
   {
-   "n": "Melf's Acid Arrow",
+   "n": "Acid Arrow",
    "b": "phb",
    "a": [
-    "Acid Arrow"
+    "Melf's Acid Arrow"
    ],
    "l": 2,
    "s": "evocation",
@@ -2851,10 +2851,10 @@
    "d": 120
   },
   {
-   "n": "Mordenkainen's Faithful Hound",
+   "n": "Faithful Hound",
    "b": "phb",
    "a": [
-    "Faithful Hound"
+    "Mordenkainen's Faithful Hound"
    ],
    "l": 4,
    "s": "conjuration",
@@ -2863,10 +2863,10 @@
    "d": 30
   },
   {
-   "n": "Mordenkainen's Magnificent Mansion",
+   "n": "Magnificent Mansion",
    "b": "phb",
    "a": [
-    "Magnificent Mansion"
+    "Mordenkainen's Magnificent Mansion"
    ],
    "l": 7,
    "s": "conjuration",
@@ -2877,10 +2877,10 @@
    "d": 300
   },
   {
-   "n": "Mordenkainen's Private Sanctum",
+   "n": "Private Sanctum",
    "b": "phb",
    "a": [
-    "Private Sanctum"
+    "Mordenkainen's Private Sanctum"
    ],
    "l": 4,
    "s": "abjuration",
@@ -2890,10 +2890,10 @@
    "d": 120
   },
   {
-   "n": "Mordenkainen's Sword",
+   "n": "Arcane Sword",
    "b": "phb",
    "a": [
-    "Arcane Sword"
+    "Mordenkainen's Sword"
    ],
    "l": 7,
    "s": "evocation",
@@ -2943,10 +2943,10 @@
    "d": "touch"
   },
   {
-   "n": "Nystul's Magic Aura",
+   "n": "Arcanist's Magic Aura",
    "b": "phb",
    "a": [
-    "Arcanist's Magic Aura"
+    "Nystul's Magic Aura"
    ],
    "l": 2,
    "s": "illusion",
@@ -2955,10 +2955,10 @@
    "d": "touch"
   },
   {
-   "n": "Otiluke's Freezing Sphere",
+   "n": "Freezing Sphere",
    "b": "phb",
    "a": [
-    "Freezing Sphere"
+    "Otiluke's Freezing Sphere"
    ],
    "l": 6,
    "s": "evocation",
@@ -2967,10 +2967,10 @@
    "d": 300
   },
   {
-   "n": "Otiluke's Resilient Sphere",
+   "n": "Resilient Sphere",
    "b": "phb",
    "a": [
-    "Resilient Sphere"
+    "Otiluke's Resilient Sphere"
    ],
    "l": 4,
    "s": "evocation",
@@ -2980,10 +2980,10 @@
    "d": 30
   },
   {
-   "n": "Otto's Irresistible Dance",
+   "n": "Irresistible Dance",
    "b": "phb",
    "a": [
-    "Irresistible Dance"
+    "Otto's Irresistible Dance"
    ],
    "l": 6,
    "s": "enchantment",
@@ -3292,10 +3292,10 @@
    "d": "touch"
   },
   {
-   "n": "Rary's Telepathic Bond",
+   "n": "Telepathic Bond",
    "b": "phb",
    "a": [
-    "Telepathic Bond"
+    "Rary's Telepathic Bond"
    ],
    "l": 5,
    "s": "divination",
@@ -4058,10 +4058,10 @@
    "c": "artificer,sorcerer,wizard"
   },
   {
-   "n": "Tasha's Hideous Laughter",
+   "n": "Hideous Laughter",
    "b": "phb",
    "a": [
-    "Hideous Laughter"
+    "Tasha's Hideous Laughter"
    ],
    "l": 1,
    "s": "enchantment",
@@ -4143,10 +4143,10 @@
    "c": "wizard"
   },
   {
-   "n": "Tenser's Floating Disk",
+   "n": "Floating Disk",
    "b": "phb",
    "a": [
-    "Floating Disk"
+    "Tenser's Floating Disk"
    ],
    "l": 1,
    "s": "conjuration",

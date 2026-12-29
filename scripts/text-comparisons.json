@@ -1099,6 +1099,8 @@
     "lib/battlemap/hand-layout.ts#str-eq": [["key",1,"End turn's card id"]],
     "lib/characters/catalog.ts#str-startsWith": [["key",1,"a workshop class id's \"homebrew-\" prefix"]],
     "lib/characters/fallen-logic.ts#str-eq": [["key",2,"the table's multiCharacter setting, a fixed choice"]],
+    "lib/characters/former-spell-names.ts#[a-z]": [["key",3,"the separators of a card's or a counter's id"]],
+    "lib/characters/former-spell-names.ts#RegExp i": [["english-source",2,"the bundled spells' own former English names, as a stored sheet holds them"]],
     "lib/characters/seat-picks.ts#toLowerCase": [["key",2,"skill ids"]],
     "lib/characters/class-words.ts#re-word": [["key",1,"the homebrew id prefix"]],
     "lib/characters/class-words.ts#toUpperCase": [["display",1,"an id shown title-cased"]],
