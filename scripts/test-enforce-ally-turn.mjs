@@ -134,7 +134,9 @@ await test("A turn of hers the GM leaves is a plain attack on the foe beside her
   kit.place(tobin.id, 2, 2);
   kit.place(vesh.id, 5, 5);
   kit.place(goblin.id, 6, 5);
-  kit.setEnemy(goblin.id, { currentHp: 40, maxHp: 40 });
+  // More than her dice can take off it in this suite: a goblin that falls ends
+  // the fight, and the steps after it need the board.
+  kit.setEnemy(goblin.id, { currentHp: 400, maxHp: 400 });
   newRound();
   assert.match(playUnplayed(), new RegExp(`Vesh attacks ${goblin.displayName} with `));
 });
