@@ -208,8 +208,9 @@ A hybrid model (Qwen3.5, 3.6 and 4) can only go back to a checkpoint made while 
 prompt was read, and llama-server throws a slot's oldest away first: the one at the
 end of the rules. Its default keeps enough of them. A machine short of memory that
 keeps few (`--ctx-checkpoints`; 63 MB each on Qwen4 35B) loses that one in a turn of
-several calls, and the next turn reads everything again. The app notices, once, and
-from then on puts the rules back from a snapshot after each turn, so such a server
+several calls, and the next turn reads everything again. The app notices, once (it asks
+how much was kept, and stops the request when that is nothing and it has a snapshot to
+put back), and from then on puts the rules back from a snapshot after each turn, so such a server
 wants `--slot-save-path` too. What held on the BC-250 with Qwen4 35B at IQ2_XXS is
 [the 16 GB command](#the-16-gb-tier-qwen4-35b-a3b); more slots or more checkpoints
 ran it out of memory.

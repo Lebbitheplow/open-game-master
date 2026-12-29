@@ -807,6 +807,65 @@ await test("A lobby is read ahead once, the rules alone and never a table's stat
   lobby.close();
 });
 
+// The two waits of a new campaign's first minutes (arc run of 2026-12-28): the
+// rules read while the heroes were chosen were read again by the opening turn,
+// which had one tool more, and the read-ahead after it read all 62,957 tokens
+// again to find out that this server keeps nothing a turn left.
+await test("The opening turn goes on from the rules its lobby read, and a server found to have kept nothing is stopped and given them back instead of reading everything again.", async () => {
+  const { setCampaignStatus, setStoryArc } = await import("../src/lib/db/campaigns.ts");
+  const { normalizeStoryArc } = await import("../src/lib/dm/arc-logic.ts");
+  const { publishEphemeral } = await import("../src/lib/events.ts");
+  const server = await fakeModel({ slots: 2 });
+  const table = await openWorld({ status: "lobby", gameSettings: { ttsEnabled: false } });
+  server.pointAt(table);
+  server.script([]);
+  const mira = hero(table, "Mira Sand");
+  server.slots.cached = 0;
+  publishEphemeral(table.campaignId, "typing", {});
+  await new Promise((resolve) => setTimeout(resolve, 1_900));
+  await quiet(server, table);
+  const lobby = server.requests.filter(sentAhead);
+  assert.equal(lobby.length, 1, "the rules were not read while the table gathered");
+  assert.equal(server.slotLog.map((entry) => entry.action).join(), "save", "the rules read in the lobby were not saved");
+  const rules = server.slotLog[0].file;
+
+  // It begins: the plan of the story is written before the first turn.
+  setStoryArc(table.campaignId, normalizeStoryArc({ version: 3, premise: "A salt road, and what walks it.", stakes: "The wells fail.", antagonist: "The Salt Reeve", beats: ["reaches the well", "learns who salted it", "finds the Reeve's house", "frees the road"].map((step, index) => ({ text: `The party ${step}`, status: index ? "pending" : "active", act: 1 })), acts: 1, finale: "The road is freed.", saga: null, cast: [], events: [], subArcs: [], worldArcs: [], updatedAt: "2026-10-13T00:00:00.000Z" }));
+  setCampaignStatus(table.campaignId, "active");
+  server.slotLog.length = 0;
+  server.slots.cached = 20_000;
+  // The turn's calls push out what the server could go back to: the first
+  // request after it is told nothing was kept, and after a restore 20,000.
+  server.slots.progress = () => (server.slotLog.some((entry) => entry.action === "restore") ? 20_000 : 0);
+  server.script([reply({ text: "The salt road runs white to the hills." })]);
+  const began = Date.now();
+  await server.turn(table, "I shade my eyes and look down the road.", mira.id, mira.userId);
+  await quiet(server, table);
+  const opening = server.requests.find((request) => !sentAhead(request));
+  assert.deepEqual(opening.tools.map((tool) => tool.function.name), lobby[0].tools.map((tool) => tool.function.name), "the opening turn has other tools than its lobby read");
+  assert.deepEqual([opening.tools, opening.messages[0]], [lobby[0].tools, lobby[0].messages[0]], "the opening turn does not open on what its lobby read");
+  assert.ok(opening.tools.some((tool) => tool.function.name === "complete_beat"));
+  assert.equal(opening.return_progress, undefined, "a turn asked what was kept");
+
+  const ahead = server.requests.filter(sentAhead);
+  assert.deepEqual([ahead.length, server.slots.stopped], [2, 1], "the read-ahead that found nothing kept was not stopped, or not sent again");
+  assert.deepEqual(ahead[1].messages, ahead[0].messages);
+  assert.ok(ahead[0].return_progress === true && ahead[1].return_progress === undefined, "what was kept was not asked, or asked again once known");
+  assert.deepEqual(server.slotLog.map((entry) => entry.action), ["restore"], "the rules were not put back for the second try");
+  assert.equal(server.slotLog[0].file, rules);
+  assert.ok(Date.now() - began < 15_000, "the read-ahead waited for the server to read everything again");
+
+  // Known from then on: put back before each read-ahead, and not asked again.
+  server.slotLog.length = 0;
+  server.script([reply({ text: "A cart comes slowly up it." })]);
+  await server.turn(table, "I wait for the cart.", mira.id, mira.userId);
+  await quiet(server, table);
+  assert.equal(server.slotLog[0]?.action, "restore");
+  assert.ok(server.requests.every((request) => request.return_progress === undefined));
+  server.close();
+  table.close();
+});
+
 await test("With no snapshots to put back, every table that plays keeps a slot of its own; with more tables than slots none is pinned.", () => {
   const tables = new Map();
   assert.equal(tableTurnSlot(tables, "a", 3, 0), 0);

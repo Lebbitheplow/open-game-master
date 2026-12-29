@@ -34,7 +34,7 @@ import { interactiveInFlight } from "@/lib/dm/inference-gate";
 import { requestDmMessage, storyRouteKey } from "@/lib/dm/model";
 import { turnRulesMessage } from "@/lib/dm/prompt";
 import { createHash } from "node:crypto";
-import { SNAPSHOT_ACTION_TIMEOUT_MS, askPromptSlots, keepPromptAhead, keepPromptHead, keepsPromptSlots, keepsPromptSnapshots, notePromptReuse, promptHeadKey, readyPromptHead, storySnapshotKey, type NarratorAddress } from "@/lib/dm/prompt-snapshot";
+import { REUSED_AT_LEAST_TOKENS, SNAPSHOT_ACTION_TIMEOUT_MS, askPromptSlots, keepPromptAhead, keepPromptHead, keepsPromptSlots, keepsPromptSnapshots, notePromptForgotten, notePromptReuse, promptHeadKey, promptInDoubt, readyPromptHead, storySnapshotKey, type NarratorAddress } from "@/lib/dm/prompt-snapshot";
 import { digestsOf, fightRulesOf, forgetTurnsAhead, lastAhead, noteSentAhead, opensOn, readAheadMarks, slotsAhead, storiesSaved, turnParted } from "@/lib/dm/turn-ahead";
 import { getDmStatus } from "@/lib/dm/status";
 import { relationshipRosterForPrompt } from "@/lib/dm/relationship-tools";
@@ -440,7 +440,7 @@ function sendAhead(campaignId: string, settings: StorySettings, next: NextTurnCa
       const onSlot = slotsAhead().get(campaignId);
       const parted = Boolean(prefix) && !(onSlot && onSlot.key === key && opensOn(prefix ?? [], onSlot.digests));
       slotsAhead().delete(campaignId);
-      const slot = await readyPromptHead(address, campaignId, key, Boolean(prefix) && held, {
+      let slot = await readyPromptHead(address, campaignId, key, Boolean(prefix) && held, {
         ...(onStory ? { story: storySnapshotKey(key, campaignId) } : {}),
         parted,
       });
@@ -461,10 +461,8 @@ function sendAhead(campaignId: string, settings: StorySettings, next: NextTurnCa
       if (sent && digests) {
         noteSentAhead(campaignId, digests);
       }
-      return requestDmMessage(
-        settings,
-        messages,
-        {
+      const ask = (onPromptKept?: (tokens: number) => void) =>
+        requestDmMessage(settings, messages, {
           tools: [...tools],
           // The same thinking request a turn's first call makes, so the
           // prompt renders the same.
@@ -477,8 +475,18 @@ function sendAhead(campaignId: string, settings: StorySettings, next: NextTurnCa
           ...(sent ? { onDelta: () => {} } : {}),
           meta: { task: "turn_warmup" },
           ...(slot !== undefined ? { slot } : {}),
-        },
-      );
+          ...(onPromptKept ? { onPromptKept } : {}),
+        });
+      if (!sent || !promptInDoubt(address, campaignId, key)) {
+        return ask();
+      }
+      const tried = await askUntilForgotten(campaignId, control, ask);
+      if (!tried.forgot) {
+        return tried.result;
+      }
+      notePromptForgotten(address, campaignId);
+      slot = await readyPromptHead(address, campaignId, key, true, { parted: true });
+      return ask();
     })
       .then(async (result) => {
         if (result && !result.error) {
@@ -511,6 +519,32 @@ function sendAhead(campaignId: string, settings: StorySettings, next: NextTurnCa
     warmups().set(campaignId, entry);
   } catch (error) {
     console.warn(`[dm] campaign ${campaignId}: could not send the next turn's warm-up`, error);
+  }
+}
+
+// The first request to a server nobody has seen go back in a prompt yet: when
+// it says it kept nothing, it is stopped there. Its first messages are on its
+// disk, and putting them back takes seconds; read to the end it took 140 (arc
+// run of 2026-12-28, 62,957 tokens), with the players' posts waiting behind it.
+async function askUntilForgotten<T>(campaignId: string, outer: DmJobControl, ask: (onPromptKept: (tokens: number) => void) => Promise<T>): Promise<{ result: T; forgot: boolean }> {
+  const inner = createDmJobControl(campaignId, "work", () => {});
+  const stop = () => inner.controller.abort();
+  outer.controller.signal.addEventListener("abort", stop, { once: true });
+  let said = false;
+  let forgot = false;
+  try {
+    const result = await runInDmJob(inner, () =>
+      ask((tokens) => {
+        if (!said && tokens < REUSED_AT_LEAST_TOKENS) {
+          forgot = true;
+          stop();
+        }
+        said = true;
+      }),
+    );
+    return { result, forgot: forgot && !outer.controller.signal.aborted };
+  } finally {
+    outer.controller.signal.removeEventListener("abort", stop);
   }
 }
 

@@ -90,7 +90,7 @@ export const SNAPSHOT_ACTION_TIMEOUT_MS = 180_000;
 const STORE_SETTING = "promptSnapshots";
 // A call that reused less than this of a restored prompt restored the wrong
 // one: the file is forgotten and written again.
-const REUSED_AT_LEAST_TOKENS = 1_000;
+export const REUSED_AT_LEAST_TOKENS = 1_000;
 // A read-ahead that read more than this past its snapshot, with the state
 // standing as it stood a turn before, has the slot saved again. A save
 // writes more than a gigabyte (1.2 to 1.4 GB for a 60K-token prompt, two
@@ -517,6 +517,24 @@ export function notePromptReuse(
     if (!snapshotServes(readEntries(narrator).find((entry) => entry.key === first.key), fight)) {
       void writeSnapshot(narrator, slot, first.key, { clean: true, ...(fight ? { fight } : {}) });
     }
+  }
+}
+
+// Whether the request about to go to the table's slot is the one that shows
+// whether this server can go back in a prompt it read, with a snapshot on its
+// disk to put back if it cannot: the caller then need not wait for all of it
+// to be read again (turn-warmup.ts askUntilForgotten).
+export function promptInDoubt(address: NarratorAddress, campaignId: string, key: string): boolean {
+  const narrator = knownNarrator(address);
+  return Boolean(narrator?.actions && narrator.expected.has(tableSlot(narrator, campaignId)) && !forgets(narrator) && snapshotServes(readEntries(narrator).find((entry) => entry.key === key), undefined));
+}
+
+// That request came back saying the server had kept nothing.
+export function notePromptForgotten(address: NarratorAddress, campaignId: string): void {
+  const narrator = knownNarrator(address);
+  if (narrator?.actions) {
+    narrator.expected.delete(tableSlot(narrator, campaignId));
+    noteForgets(narrator);
   }
 }
 

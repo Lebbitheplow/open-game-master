@@ -250,6 +250,11 @@ export type ChatRequestOptions = {
   // narrator that answered as a llama-server keeping prompt snapshots
   // (src/lib/dm/prompt-snapshot.ts); no other backend is sent the field.
   slot?: number;
+  // Told how much of the prompt the server kept, as soon as it says so and
+  // before it has read the rest (llama-server's return_progress). Asked only
+  // of a streamed call pinned to a slot; a server that knows no such field
+  // never calls it.
+  onPromptKept?: (tokens: number) => void;
   // Only read by the "harness" provider (src/lib/harness/bridge.ts). An agent
   // program reads its tool list once, when it starts, so the DM loop hands
   // over every tool the turn could offer; the bridge still refuses a call
@@ -1538,6 +1543,9 @@ async function requestCustomMessageNow(
     }
     if (options.slot !== undefined) {
       requestPayload.id_slot = options.slot;
+      if (options.onPromptKept && onDelta) {
+        requestPayload.return_progress = true;
+      }
     }
     // Who the call is for, as labels a proxy can total cost by (issue
     // #1412). Chat Completions only: the Responses route is OpenAI's own,
@@ -1840,7 +1848,11 @@ async function requestCustomMessageNow(
           }>;
           error?: { message?: string } | string;
           service_tier?: unknown;
+          prompt_progress?: { cache?: unknown };
         };
+        if (typeof record.prompt_progress?.cache === "number") {
+          options.onPromptKept?.(record.prompt_progress.cache);
+        }
         if (typeof record.service_tier === "string" && record.service_tier) {
           serviceTier = record.service_tier;
         }
