@@ -85,7 +85,7 @@ export function rollStorySave(
   const said = saveSaid("against", against.from);
   const sheet = person.sheetId ? getSheetById(person.sheetId) : null;
   if (sheet) {
-    const save = rollCharacterSave(campaign, turn, sheet, against.ability, against.dc, { ...said, named: true }, { magical: against.magical !== false });
+    const save = rollCharacterSave(campaign, turn, sheet, against.ability, against.dc, saveSaid("against", against.from, { named: true }), { magical: against.magical !== false });
     return { name: person.name, saved: save.success, total: save.total, dc: against.dc };
   }
   const enemy = person.enemyId ? getEnemy(person.enemyId) : null;
