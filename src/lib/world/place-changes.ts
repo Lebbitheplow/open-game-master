@@ -9,6 +9,7 @@ import { formatDate } from "@/lib/dm/calendar";
 import { noteFactionsHeard } from "@/lib/dm/factions-heard";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { textKey } from "@/lib/language/text-logic";
+import { asTheyLie } from "@/lib/overworld/filing-logic";
 import { placeTree } from "@/lib/overworld/places";
 import { creditPlaceChange } from "@/lib/world/place-credit";
 import {
@@ -82,7 +83,7 @@ export function partyIsAt(campaignId: string, location: Pick<CampaignLocation, "
   const current = getCurrentLocation(campaignId);
   if (!current) return false;
   if (current.id === location.id) return true;
-  const tree = placeTree(listLocations(campaignId));
+  const tree = placeTree(asTheyLie(listLocations(campaignId)));
   return tree.topOf(current.id) === tree.topOf(location.id);
 }
 

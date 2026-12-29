@@ -47,6 +47,7 @@ import {
   type RealmData,
 } from "@/lib/export/campaign-data-logic";
 import { textKey } from "@/lib/language/text-logic";
+import { asTheyLie } from "@/lib/overworld/filing-logic";
 import { regionRoutes } from "@/lib/overworld/places";
 import { placesShownToPlayers } from "@/lib/overworld/place-visibility";
 import type { CharacterSheet, EquipmentItem } from "@/lib/schemas/sheet";
@@ -447,7 +448,7 @@ export function collectCampaignData(campaignId: string, reader: ExportReader): C
     party: heroes,
     shared: { copper: party.copper, items: party.inventory.map((item) => ({ name: item.name, qty: item.qty })) },
     realms: realmsOf(campaignId, shown, gm),
-    places: placesOf(campaign, places, new Set(names.keys()), personId, gm),
+    places: placesOf(campaign, asTheyLie(places), new Set(names.keys()), personId, gm),
     people,
     quests: questsVisibleTo(listQuests(campaignId), gm).map((quest) => ({
       id: quest.id,

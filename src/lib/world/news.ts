@@ -7,6 +7,7 @@ import { clipText, textKey } from "@/lib/language/text-logic";
 import { tableNote } from "@/lib/dm/between-io";
 import { heardKey, namesHeard } from "@/lib/dm/cast-logic";
 import { publishEphemeral } from "@/lib/events";
+import { asTheyLie } from "@/lib/overworld/filing-logic";
 import { placeTree } from "@/lib/overworld/places";
 import { listShops } from "@/lib/db/shops";
 import { hearPlaces } from "@/lib/world/place-changes";
@@ -81,7 +82,7 @@ function newsPlaceOf(campaignId: string, places: readonly CampaignLocation[], lo
 // world spark waits for (src/lib/dm/world-tick.ts). A party that is nowhere
 // yet is taken to be among people, as a place with no kind is.
 export function wordReachesParty(campaignId: string): boolean {
-  const places = listLocations(campaignId);
+  const places = asTheyLie(listLocations(campaignId));
   const here = places.find((place) => place.isCurrent);
   return here ? wordReaches(newsPlaceOf(campaignId, places, here)) : true;
 }
@@ -104,7 +105,7 @@ export function wordReachesParty(campaignId: string): boolean {
 // played past since it was written (news-logic.ts newsStands), and a change to
 // a place that a later one undid, is never told.
 export function hearNewsOnArrival(campaign: Campaign, location: CampaignLocation, fromId: string | null): { news: string[]; seen: string[] } {
-  const places = listLocations(campaign.id);
+  const places = asTheyLie(listLocations(campaign.id));
   const tree = placeTree(places);
   const from = fromId ? places.find((place) => place.id === fromId) : null;
   const arrival = newsArrival({

@@ -272,6 +272,7 @@ export function handleLocationCall(
     setOutFrom,
     distance,
     hasBearing: Boolean(direction || distance),
+    kind: scene ?? (location.ambience?.bed || null),
   });
   location = filed.location ?? location;
   const filedNote = filed.note;
