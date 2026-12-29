@@ -2927,7 +2927,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       const last = turn.conversation[turn.conversation.length - 1];
       const result = last?.role === "tool" && typeof last.content === "string" ? argsObject(last.content) : null;
       if (last && result && !result.table) {
-        last.content = JSON.stringify({ ...result, table: SEEN_REPLY_NOTE });
+        last.content = JSON.stringify({ ...result, alreadyTold: SEEN_REPLY_NOTE });
       }
     }
 

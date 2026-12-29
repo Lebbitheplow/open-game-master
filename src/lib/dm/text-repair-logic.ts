@@ -73,6 +73,9 @@ export function tagsInPresent(text: string, language: TableLanguage): string {
 // note (narration-tidy-logic.ts repeatedSpeech).
 const PHRASE_WORDS = 5;
 const PHRASE_CONTENT = 2;
+// A whole passage said again is named by this much of it: the note is read
+// beside a full prompt.
+const PHRASE_LONGEST = 12;
 
 export function repeatedPhrase(narrations: readonly string[], stopWords: ReadonlySet<string>, runs = 3): string | null {
   const recent = narrations.slice(-runs).map((text) => ` ${textKey(text.replace(/\[roll:[^\]]+\]/g, " ").replace(QUOTE, " \u2022 "))} `);
@@ -84,7 +87,7 @@ export function repeatedPhrase(narrations: readonly string[], stopWords: Readonl
   const words = newest.trim().split(" ");
   let longest = "";
   for (let from = 0; from + PHRASE_WORDS <= words.length; from += 1) {
-    for (let to = from + PHRASE_WORDS; to <= words.length; to += 1) {
+    for (let to = from + PHRASE_WORDS; to <= Math.min(words.length, from + PHRASE_LONGEST); to += 1) {
       const phrase = words.slice(from, to).join(" ");
       if (!earlier.every((text) => text.includes(` ${phrase} `))) {
         break;
