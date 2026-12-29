@@ -150,6 +150,27 @@ await test("a finished quest pays by itself: at once when nobody owes it, and wh
   assert.deepEqual(purses(), [120, 120, 120, 120]);
 });
 
+await test("a paid quest stays paid when a hero dies or a new one sits down", async () => {
+  const { world, heroes, purses, quest } = await table();
+  insertQuest({ campaignId: world.campaignId, title: "Marsh wolves", status: "done", objectives: [], reward: { copper: 40000, each: false, from: "", paid: {} } });
+  insertQuest({ campaignId: world.campaignId, title: "The Veydra Contract", status: "done", objectives, reward: { copper: 10000, each: true, from: "", paid: {} } });
+  settleQuestPay(world.campaign(), { id: "t1" }, []);
+  assert.deepEqual(purses(), [210, 210, 210, 210]);
+  assert.equal(quest().reward.settled, true);
+  world.patch(heroes[3].id, { deathSaves: { successes: 0, failures: 3, stable: false, dead: true } });
+  const late = world.addHero({ name: "Late", class: "fighter", level: 3, maxHp: 30, gold: 10 });
+  settleQuestPay(world.campaign(), { id: "t2" }, []);
+  assert.deepEqual(purses(), [210, 210, 210, 210], "the survivors were paid the dead hero's share again");
+  assert.equal(world.sheet(late.id).gold, 10, "a newcomer was paid for a job done before them");
+  // Paid by hand while it was open, it closes when it is done.
+  insertQuest({ campaignId: world.campaignId, title: "The Lamp", status: "done", objectives: [], reward: { copper: 100, each: true, from: VOSS, paid: Object.fromEntries([...heroes, late].map((hero) => [hero.id, 100])) } });
+  settleQuestPay(world.campaign(), { id: "t3" }, []);
+  assert.equal(quest().reward.settled, true);
+  // A share already with a hero who died is not owed to the others.
+  const half = { copper: 300, each: false, from: "", paid: { a: 50, b: 50, gone: 50 } };
+  assert.deepEqual([...rewardDue(half, ["a", "b"])], [["a", 75], ["b", 75]]);
+});
+
 await test("where the table approves what reaches it, a quest's pay is an offer to each player", async () => {
   const { world, purses } = await table({ inventoryApprovals: true });
   insertQuest({ campaignId: world.campaignId, title: "Marsh wolves", status: "done", objectives: [], reward: { copper: 4000, each: true, from: "", paid: {} } });
@@ -192,4 +213,5 @@ await test("the chapter's quest check reads a promise nobody wrote down, for a n
   assert.deepEqual(parseQuestCheck('{"done": [], "taken": null}', 3), { done: [], taken: null, promised: [] });
 });
 
+model.close();
 await finish();

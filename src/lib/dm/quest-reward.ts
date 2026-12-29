@@ -188,12 +188,23 @@ export function payQuestReward(campaign: Campaign, questId: string, turnId: stri
   }
   const due = rewardDue(quest.reward, payees(campaign.id).map((sheet) => sheet.id));
   if (!due.size) {
+    close(quest);
     return due;
   }
   const paid = move(campaign, due, `Paid for ${quest.title}`, turnId);
   save(quest, withPaid(quest.reward, paid, { turnId: turnId ?? "", day: today(campaign.id) }));
+  close(getQuest(questId));
   tell(campaign, quest, paid);
   return paid;
+}
+
+// A finished quest that owes nobody at the table is closed, whoever sits down
+// at it later. With nobody there to be owed, it waits.
+function close(quest: Quest | null) {
+  const ids = quest ? payees(quest.campaignId).map((sheet) => sheet.id) : [];
+  if (quest?.status === "done" && quest.reward?.copper && !quest.reward.settled && ids.length && !rewardDue(quest.reward, ids).size) {
+    updateQuest(quest.id, { reward: { ...quest.reward, settled: true } });
+  }
 }
 
 function tell(campaign: Campaign, quest: Quest, paid: ReadonlyMap<string, number>) {
@@ -253,6 +264,8 @@ export function settleQuestPay(campaign: Campaign, turn: Pick<DmTurn, "id">, spe
   for (const quest of listQuests(campaign.id)) {
     if (quest.status === "done" && quest.reward?.copper && giverHere(campaign, quest.reward, speakers)) {
       payQuestReward(campaign, quest.id, turn.id);
+    } else {
+      close(quest);
     }
   }
 }
