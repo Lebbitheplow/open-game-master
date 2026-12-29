@@ -15,6 +15,7 @@
 // Invisibility does not. A character's "invisible" ends that way unless its
 // meta names Greater Invisibility.
 
+import { copyNamed } from "@/lib/dm/encounter-logic";
 import { endCamouflage } from "@/lib/dm/mt-srd-camouflage";
 import { getActiveEncounter, getEnemy, listEnemies, type EncounterEnemy } from "@/lib/db/encounters";
 import { ownTurnOf } from "@/lib/dm/held-turn";
@@ -58,7 +59,7 @@ function quarryOf(condition: string, meta: ConditionMetaMap, enemies: EncounterE
     return kept;
   }
   const named = textKey(/\(([^)]+)\)/.exec(condition)?.[1] ?? "");
-  const found = named ? enemies.find((entry) => textKey(entry.displayName) === named) : undefined;
+  const found = named ? enemies.find((entry) => copyNamed(entry.displayName, named)) : undefined;
   return found?.id ?? null;
 }
 

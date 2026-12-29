@@ -13,6 +13,7 @@
 // Database reads only; nothing here publishes or writes, so the engine's
 // lowest layers (summon-store, companion-command, the damage paths) may ask.
 
+import { copyNamed } from "@/lib/dm/encounter-logic";
 import { idWithBlockDropped } from "@/lib/dm/id-copy-logic";
 import { getEnemy, listEnemies, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
@@ -133,7 +134,7 @@ export function resolveCombatant(campaignId: string, encounter: Encounter | null
   }
   const wanted = textKey(trimmed);
   const enemies = encounter ? listEnemies(encounter.id) : [];
-  const living = enemies.find((entry) => entry.status === "alive" && textKey(entry.displayName) === wanted);
+  const living = enemies.find((entry) => entry.status === "alive" && copyNamed(entry.displayName, wanted));
   if (living && encounter) {
     return enemyCombatant(encounter, living);
   }
@@ -141,7 +142,7 @@ export function resolveCombatant(campaignId: string, encounter: Encounter | null
   if (named) {
     return sheetCombatant(encounter, getSheetById(named.id) ?? named);
   }
-  const fallen = enemies.find((entry) => textKey(entry.displayName) === wanted);
+  const fallen = enemies.find((entry) => copyNamed(entry.displayName, wanted));
   if (fallen && encounter) {
     return enemyCombatant(encounter, fallen);
   }

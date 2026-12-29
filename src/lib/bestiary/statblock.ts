@@ -100,6 +100,11 @@ export type EnemyStats = {
   // storyteller reads it while the creature is in a fight, and no player is
   // shown it. Only on a creature made in the Workshop that has one.
   tactics?: string;
+  // The weapon this copy was handed in place of the one its block prints
+  // (src/lib/dm/kit-logic.ts), and whether it is its group's prize. The
+  // attack above is already written for it; this only says so. Absent on a
+  // creature that fights as printed.
+  kit?: { weapon: string; prize?: true };
   resist: string;
   immune: string;
   vulnerable: string;

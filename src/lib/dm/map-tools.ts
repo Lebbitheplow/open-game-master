@@ -1,3 +1,4 @@
+import { copyNamed } from "@/lib/dm/encounter-logic";
 import { pushImmune } from "@/lib/srd/genre-b-steampunk-moves";
 import { mountMoved, wentWithMount } from "@/lib/dm/mount-moved";
 import { pushedFromSaddle } from "@/lib/dm/pc-rider-push";
@@ -665,7 +666,7 @@ function resolveMoveTarget(
   // meaning Avery) once walked Bandit 1, the first name with an "a" in it.
   const enemy =
     enemies.find((entry) => entry.id === trimmed) ??
-    enemies.find((entry) => textKey(entry.displayName) === textKey(trimmed));
+    enemies.find((entry) => copyNamed(entry.displayName, textKey(trimmed)));
   if (!enemy || enemy.status !== "alive") {
     return null;
   }

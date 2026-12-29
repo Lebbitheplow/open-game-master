@@ -13,6 +13,7 @@ import {
   setTokenHidden,
 } from "@/lib/db/battle-maps";
 import { restandLeader } from "@/lib/dm/leader-stand";
+import { passPrize } from "@/lib/dm/kit";
 import { seatMountedParty } from "@/lib/dm/mount-space";
 import { insertNote } from "@/lib/db/notes";
 import { nearestOpenTile } from "@/lib/battlemap/paint";
@@ -89,6 +90,9 @@ export function applyTemplateExtras(campaign: Campaign, userId: string, template
   const named = encounter && extras.leader ? matched.get(extras.leader.slot) : null;
   if (encounter && named) {
     nameEnemyLeader(encounter.id, named.id);
+    // The leader holds its kind's prize (issue 1500; src/lib/dm/kit.ts):
+    // the lots were thrown before the plan could say who leads.
+    passPrize(encounter.id, named);
   }
   if (encounter && hasBoardWork) {
     const map = getBattleMapForEncounter(encounter.id);

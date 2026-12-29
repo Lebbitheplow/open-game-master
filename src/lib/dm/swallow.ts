@@ -29,6 +29,7 @@
 // Must not import encounter-tools, enemy-attack, pc-attack or enemy-damage:
 // they call in here.
 
+import { copyNamed } from "@/lib/dm/encounter-logic";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter, getEnemy, listEnemies, orderEntryId, patchEnemyConditions, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
@@ -438,7 +439,7 @@ export function noteBlowFromInside(campaign: Campaign, encounterId: string, enem
           return sheet ? { kind: "sheet" as const, id: sheet.id } : null;
         })()
       : (() => {
-          const row = getEnemy(actor.ref) ?? listEnemies(encounterId).find((entry) => textKey(entry.displayName) === textKey(actor.ref));
+          const row = getEnemy(actor.ref) ?? listEnemies(encounterId).find((entry) => copyNamed(entry.displayName, textKey(actor.ref)));
           return row ? { kind: "enemy" as const, id: row.id } : null;
         })();
   const inside = party ? read(party) : null;
