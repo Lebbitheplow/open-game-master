@@ -269,3 +269,27 @@ export function cutPieces(text: string, pattern: RegExp): Array<{ index: number;
   }
   return pieces;
 }
+
+// A sentence that opens on a pronoun has nobody in it once the one that named
+// them is cut: "The veteran's blade bites into Isk's arm. He staggers back."
+// lost the blow and kept a stagger from nothing, at the head of its paragraph
+// (full arc run 2026-12-28, #4). It goes with the sentence it leaned on. The
+// table languages' he, she and they; a paragraph that opened on one of them
+// before the cut keeps it.
+const LEANS = /^[\s"'“”„«»*_]*(?:he|she|they|it|his|her|their|its|er|sie|es|sein\p{L}*|ihr\p{L}*|il|elle|ils|elles|lui|lei|ella|él|ellos|ellas|ele|ela|eles|elas)(?![\p{L}'’])/iu;
+const FIRST_SENTENCE = /^[^.!?…\n]+[.!?…]+["'”’“«»)\]*_]*\s*/u;
+
+export function withoutOrphans(before: string, after: string): string {
+  if (before === after) {
+    return after;
+  }
+  const opened = new Set(before.split(/\n{2,}/).map((paragraph) => FIRST_SENTENCE.exec(paragraph.trim())?.[0].trim()));
+  return after
+    .split(/\n{2,}/)
+    .map((paragraph) => {
+      const first = FIRST_SENTENCE.exec(paragraph.trim())?.[0] ?? "";
+      return first && LEANS.test(first) && !opened.has(first.trim()) ? paragraph.trim().slice(first.length) : paragraph;
+    })
+    .filter((paragraph) => paragraph.trim())
+    .join("\n\n");
+}

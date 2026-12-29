@@ -26,6 +26,7 @@ import {
   promisesChange,
   withinAnAnswer,
 } from "@/lib/dm/ooc-question";
+import { oocLedger } from "@/lib/dm/ooc-ledger";
 import { refusedNoteFor } from "@/lib/dm/refused-calls";
 import { extractToolCalls } from "@/lib/dm/rolls";
 import { setDmStatus } from "@/lib/dm/status";
@@ -71,7 +72,7 @@ export async function answerOutOfCharacter(
     // What the engine refused last turn is no secret from the table, and the
     // question is often about it ("why was Guidance refused?").
     const refused = refusedNoteFor(campaignId);
-    const messages: DmTurn["conversation"] = [...conversation, { role: "user", content: refused ? `${OOC_ANSWER_INSTRUCTION}\n${refused}` : OOC_ANSWER_INSTRUCTION }];
+    const messages: DmTurn["conversation"] = [...conversation, { role: "user", content: [OOC_ANSWER_INSTRUCTION, refused, oocLedger(campaignId)].filter(Boolean).join("\n") }];
     let answer = "";
     let failure = "";
     let reminded = false;

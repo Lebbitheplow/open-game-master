@@ -18,6 +18,7 @@ import { transcriptSpeaker } from "@/lib/dm/scene-logic";
 import { listQuests } from "@/lib/db/quests";
 import { recapMaterial, renderRecapMaterial, sessionTranscript } from "@/lib/dm/recap-logic";
 import { stripToolText } from "@/lib/dm/tool-text";
+import { isTurnNote } from "@/lib/dm/turn-notes";
 import { hasHumanDm } from "@/lib/dm/viewer";
 import { publishEphemeral } from "@/lib/events";
 import { publishWithSeq } from "@/lib/events";
@@ -59,7 +60,7 @@ export async function runResumeRecap(campaignId: string, session?: RecapSession,
     return;
   }
   const material = {
-    facts: listActiveFacts(campaignId, 60),
+    facts: listActiveFacts(campaignId, 60).filter((fact) => !isTurnNote(fact)),
     quests: listQuests(campaignId).map((quest) => ({ title: quest.title, source: quest.visibility === "dm" ? "dm-secret" : quest.source, objectives: quest.objectives })),
     arcs: campaign.storyArc?.worldArcs ?? [],
   };

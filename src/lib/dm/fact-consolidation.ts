@@ -5,6 +5,7 @@ import { bufferToVector, cosine, embed } from "@/lib/embeddings";
 import { embedPendingFacts } from "@/lib/dm/memory-index";
 import { computeIdf, fuseRanked, lexicalScore } from "@/lib/dm/fusion-logic";
 import { chunkScenes, type ChunkableMessage } from "@/lib/dm/scene-logic";
+import { isTurnNote } from "@/lib/dm/turn-notes";
 import { renderFactsOnFile, type ShownFact } from "@/lib/dm/fact-consolidation-logic";
 
 // The facts on file an extraction call is handed (chapter close, history
@@ -20,7 +21,8 @@ export async function factsOnFileFor(
 ): Promise<{ text: string; shown: ShownFact[] }> {
   // What one character alone knows stays off the list: the call writes facts
   // the whole party reads, and would be handed it to reword as one.
-  const facts = listActiveFacts(campaignId).filter((fact) => !Array.isArray(fact.knownBy));
+  // Nor do the notes the server left the next turn (turn-notes.ts).
+  const facts = listActiveFacts(campaignId).filter((fact) => !Array.isArray(fact.knownBy) && !isTurnNote(fact));
   if (!facts.length) {
     return { text: "", shown: [] };
   }

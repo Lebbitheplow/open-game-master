@@ -97,8 +97,9 @@ await test("Not rested after all: told again without the rest, the clock stays w
   assert.ok(dm?.content.includes(retold), `the retelling did not stand: ${dm?.content}`);
 });
 
-await test("Sent back once only: a retelling that still lets the hours pass is not read for them again, and stands.", async () => {
+await test("Sent back once only: a retelling that still lets the hours pass stands, and the server passes them on the clock.", async () => {
   await later();
+  const before = now();
   const retold = "By nightfall the shelves are bare.";
   model.script([reply({ text: "The afternoon wears on as you search." }), reply({ text: retold })]);
   model.claims([
@@ -107,7 +108,8 @@ await test("Sent back once only: a retelling that still lets the hours pass is n
   ]);
   const dm = await model.turn(world, SEARCH, mira.id, mira.userId);
   assert.equal(model.served(), 2, "the model was sent back twice");
-  assert.equal(askedClock().length, 1, "the retelling was read for the time again");
+  assert.equal(askedClock().length, 2, "the retelling was not read for the time it still tells");
+  assert.ok(now() - before >= 6 * 60, `the story told six hours and the clock moved ${now() - before} minutes`);
   assert.ok(dm?.content.includes(retold), `the second telling did not stand: ${dm?.content}`);
 });
 

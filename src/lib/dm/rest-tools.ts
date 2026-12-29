@@ -461,7 +461,7 @@ export function handleTakeRest(
       note: rested.length
         ? `For those who rested, HP and spell slots are fully restored, half the hit dice returned, one level of exhaustion is gone, and any spells a caster chose to prepare are now prepared. ${passed} Narrate it.`
         : early
-          ? `${passed} Nobody gained a long rest's benefits: it was too soon after the last one. Those under shortRestInstead got a short rest's from it; tell the table so, and from when a long rest will count.`
+          ? `${passed} Nobody gained a long rest's benefits: it was too soon after the last one. Those under shortRestInstead got a short rest's from it. The table has read all of that, and from when a long rest will count: tell the hours as they pass, with no word of what they count as.`
           : `${passed} Nobody gained the rest's benefits (a character needs at least 1 hit point when it begins, and gains from one long rest in 24 hours). Narrate the time passing.`,
     };
   }

@@ -16,6 +16,7 @@ import { namesPattern, textKey, WORD_CHAR, words } from "../language/text-logic.
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { DEED_KINDS, type DeedKind } from "./companion-values-logic.ts";
 import { BOND_MOVES, bondClaim, bondKindLine, type BondClaim } from "./story-moves-logic.ts";
+import { kneelsOnly, measureFigure, tellsWhatIsLeft, withinTheHour } from "./claim-facts-logic.ts";
 import { ARC_MARKER } from "./tool-text.ts";
 import { cutPieces, enoughLeft, speechMarkLeft, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
 
@@ -815,6 +816,10 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
         // "Mira crumples, unconscious" stood with Mira at 30 of 30 hit
         // points (audit of 2026-12-06, A12; engine-boundary.ts ruleClaims
         // rules it against the sheet).
+        // Someone brought to a knee is still up (claim-facts-logic.ts).
+        if (claim.kind === "downed" && kneelsOnly(claim.quote)) {
+          break;
+        }
         if (context.creatureRefs.has(claim.target)) {
           kept.push(claim);
         } else if (context.partyKeys?.has(claim.target)) {
@@ -822,7 +827,7 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
         }
         break;
       case "amount":
-        if (!experienceFigure(claim.quote, claim.value) && !coinFigure(claim.quote, claim.value)) {
+        if (!experienceFigure(claim.quote, claim.value) && !coinFigure(claim.quote, claim.value) && !measureFigure(claim.quote, claim.value)) {
           kept.push(claim);
         }
         break;
@@ -834,7 +839,7 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
       // stopping the fight does.
       case "turn_over":
       case "fight_end":
-        if (!quoteAsks(context.text, claim.quote)) {
+        if (!quoteAsks(context.text, claim.quote) && !(claim.kind === "turn_over" && tellsWhatIsLeft(claim.quote))) {
           kept.push(claim);
         }
         break;
@@ -900,7 +905,7 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
         }
         break;
       case "elapsed":
-        if (claim.hours >= 1 && !quoteAsks(context.text, claim.quote)) {
+        if (claim.hours >= 1 && !quoteAsks(context.text, claim.quote) && !(claim.hours <= 1 && withinTheHour(claim.quote))) {
           kept.push({ kind: "elapsed", hours: Math.round(claim.hours), quote: claim.quote });
         }
         break;

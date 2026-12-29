@@ -809,6 +809,13 @@ export function arcBookkeepingPrompt(text: string): string {
 export const REPEATED_NARRATION_PROMPT =
   "[System] That reply repeats one of your earlier narrations almost word for word. The players have spoken again, and this is a new moment: answer their newest lines. If they acted, resolve what they just did with the tools (in a fight: the attack, move or spell they declared, on their turn); if they asked or said something, answer that. Then narrate only what is new.";
 
+// The same when this turn's tools already decided something the repeat was the
+// only telling of: two palm strikes in a row that land read almost alike, and
+// the second was taken for the first said again and never told (full arc run
+// 2026-12-28, #90). "Resolve it with the tools" is the wrong way out there.
+export const REPEATED_RESULT_PROMPT =
+  "[System] That reply says one of your earlier narrations again almost word for word, so the table has not read it. What your tools did this turn is new and still untold: tell that result now, in other words and with what is different this time, and call no tool to do it over.";
+
 // An English bold heading for a turn, a round or the fight itself, read only
 // at an English table: "**Bram's Turn**", "**Round 1:**", "**Combat
 // begins.**", "**End of Avery's Turn.**".

@@ -114,6 +114,8 @@ export function withoutCardLines(text: string): string {
 // "[System] You have gained a level" stays. The tags are the server's words,
 // the same at every table, whatever language the narration is in.
 const SYSTEM_OPENINGS = [
+  // unheld-spell.ts unheldNote.
+  "A spell a player named is not on their sheet",
   "Direct instruction from the party lead",
   "Narrate this moment again",
   // refused-calls-logic.ts undoneLine.

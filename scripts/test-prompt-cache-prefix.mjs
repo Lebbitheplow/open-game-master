@@ -433,7 +433,8 @@ await test("the transcript begins on the same line in the prompt sent ahead and 
     const prefix = ahead.slice(0, nowAt(ahead));
     parted += firstChange(prefix, opened) < prefix.length ? 1 : 0;
     assert.ok(requestTokens(opened) <= usableTokens(tight), `the turn's prompt is ${requestTokens(opened)} tokens of ${usableTokens(tight)}`);
-    assert.equal(opened.at(-1).content.includes("word224"), true, "the newest line was dropped");
+    // A variety note stands after the newest line, when there is one to say.
+    assert.ok(opened.slice(-2).some((message) => message.content.includes("word224")), "the newest line was dropped");
   }
   console.log(`  five lines of 450 tokens and 2,400 tokens picked with 12,000 tokens of room: the prompt fits on all 120 turns, and left the one sent ahead on ${parted}`);
 });

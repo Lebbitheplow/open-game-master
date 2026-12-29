@@ -33,6 +33,9 @@ import { QUOTE, quotedText } from "./quote-logic.ts";
 import type { SpokenLine } from "./speech.ts";
 
 const STEM = 5;
+// How much of a line that long its player wrote (unsaidPlayerLines).
+const LONG_LINE = 6;
+const OWN_SHARE = 0.3;
 
 const allWords = (text: string) => textKey(text).split(" ").filter(Boolean);
 
@@ -62,7 +65,15 @@ export function unsaidPlayerLines(
     const { said, every } = wordsOf ? heard(wordsOf(entry.speaker.id)) : table;
     const content = searchWords(entry.line, stopWords);
     if (content.length) {
-      return !content.some((word) => said.has(word.slice(0, STEM)));
+      // One shared word makes a short line theirs. A longer one takes a
+      // third of its words: Wren's player asked whether "this glass is the
+      // same kind that took my spring", and "This isn't spring-glass. This is
+      // the Waste's own glass, and it was made hot. Something burned the sea
+      // off her." answered the question in her mouth, on the two words it
+      // shares (full arc run 2026-12-28, #62).
+      const own = [...new Set(content.map((word) => word.slice(0, STEM)))];
+      const shared = own.filter((word) => said.has(word)).length;
+      return own.length < LONG_LINE ? shared === 0 : shared < own.length * OWN_SHARE;
     }
     // Only short words and stop words ("Ja.", "No.", "Ok, go."): none is
     // compared above, so the line matched nothing, the player's own "Ja."

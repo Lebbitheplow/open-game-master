@@ -78,9 +78,15 @@ export function stateReading(input: {
   ];
 }
 
+// A foe on the board of the running fight: its hit points and conditions are
+// the encounter's, and a blow told there is no change npc_state has to record
+// (full arc run 2026-12-28, #36). "The Curator Ascendant" is the Curator.
+const inTheFight = (person: GuardPerson, fighting: readonly string[]) =>
+  [person.name, ...person.aliases].some((name) => name && fighting.some((foe) => containsPhrase(foe, name) || containsPhrase(name, foe)));
+
 // The reply, held to the people it was asked about and, for a clash, to
 // words that are really in the narration. null when it cannot be read.
-export function parseStateReading(reply: string, narration: string, people: readonly GuardPerson[]): StateReading | null {
+export function parseStateReading(reply: string, narration: string, people: readonly GuardPerson[], fighting: readonly string[] = []): StateReading | null {
   const start = reply.indexOf("{");
   const end = reply.lastIndexOf("}");
   if (start < 0 || end <= start) {
@@ -103,7 +109,10 @@ export function parseStateReading(reply: string, narration: string, people: read
   for (const entry of record.clashes as unknown[]) {
     const { name, quote, problem } = (entry ?? {}) as Record<string, unknown>;
     const person = personOf(name);
-    if (!person || typeof quote !== "string" || typeof problem !== "string" || textKey(quote).length < 3 || !text.includes(textKey(quote))) {
+    // Nothing contradicts a record that says only "free, on their feet": a
+    // reader found that a woman who "is on her feet" had sat down, and the
+    // passage was withdrawn for it (full arc run 2026-12-28, #36).
+    if (!person?.record || typeof quote !== "string" || typeof problem !== "string" || textKey(quote).length < 3 || !text.includes(textKey(quote))) {
       continue;
     }
     clashes.push({ name: person.name, quote: quote.trim().slice(0, 200), problem: problem.trim().slice(0, 160) });
@@ -112,7 +121,7 @@ export function parseStateReading(reply: string, narration: string, people: read
   for (const entry of record.unrecorded as unknown[]) {
     const { name, change } = (entry ?? {}) as Record<string, unknown>;
     const person = personOf(name);
-    if (!person || typeof change !== "string" || !change.trim() || unrecorded.some((seen) => seen.name === person.name)) {
+    if (!person || typeof change !== "string" || inTheFight(person, fighting) || !change.trim() || unrecorded.some((seen) => seen.name === person.name)) {
       continue;
     }
     unrecorded.push({ name: person.name, change: change.trim().slice(0, 160) });

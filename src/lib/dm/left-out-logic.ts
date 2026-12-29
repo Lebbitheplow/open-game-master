@@ -29,6 +29,13 @@ const WORD_BREAK = /[^\p{L}\p{N}]+/u;
 const LINE_CHARS = 240;
 // A deed with fewer words of its own than this is told with the scene.
 const DEED_WORDS = 6;
+// One word in common with a line this long is no answer to it: "I hum Quill's
+// walking song to the dunes to see whether anything hums back" was taken as
+// told by a telling that said "whoever", and Isk's first words to the
+// caravan-master by one that said "hands". Replayed on the 374 posts that run
+// wrote together with others: ten more flagged, each of them skipped (full arc
+// run 2026-12-28, #63).
+const LONG_LINE_WORDS = 7;
 
 // The words a telling calls a character by: the first and the last of their
 // name ("Sera" or "Dawn" of "Sera of the Dawn"), never the particles between,
@@ -50,8 +57,13 @@ export function leftOut(narration: string, lines: readonly TurnLine[], stopWords
   const told = new Set(textKey(narration).split(WORD_BREAK));
   const toldKeys = new Set(keyWords(narration, stopWords));
   const acted = new Set(actedFor.map((name) => textKey(name)));
-  const answered = (line: TurnLine) =>
-    acted.has(textKey(line.name)) || nameWords(line.name).some((word) => told.has(word)) || keyWords(line.content, stopWords).some((word) => toldKeys.has(word));
+  const answered = (line: TurnLine) => {
+    if (acted.has(textKey(line.name)) || nameWords(line.name).some((word) => told.has(word))) {
+      return true;
+    }
+    const own = [...new Set(keyWords(line.content, stopWords))];
+    return own.filter((word) => toldKeys.has(word)).length >= (own.length >= LONG_LINE_WORDS ? 2 : 1);
+  };
   if (!lines.some(answered)) {
     return [];
   }
@@ -64,7 +76,9 @@ export function leftOut(narration: string, lines: readonly TurnLine[], stopWords
   return [...passed.values()];
 }
 
-export function leftOutPrompt(lines: readonly TurnLine[]): string {
+// `setOut`: the telling moved the party on, so what is added is told in front
+// of it (turn.ts).
+export function leftOutPrompt(lines: readonly TurnLine[], setOut = false): string {
   const names = lines.map((line) => line.name).join(" and ");
   const said = lines.map((line) => `${line.name}: ${line.content.replace(/\s+/g, " ").trim().slice(0, LINE_CHARS)}`).join("\n");
   // The telling stands and the rest is added to it. Asked to tell the moment
@@ -72,10 +86,14 @@ export function leftOutPrompt(lines: readonly TurnLine[]): string {
   // the roll it had told the first time; asked to answer them "by name", it
   // wrote the passed-over hero's next line for him (the same live table).
   const each = lines.length === 1 ? names : "each of them";
+  // The line itself is on the table: quoted again it was cut, and the sentence
+  // that leaned on it was left with nobody in it.
+  const where = setOut ? "Write only what happened before the party set out, where those words were said, and nothing of the way or what lies ahead" : "Write only what comes next in the same scene, without repeating what you told";
+  const quote = "Do not quote those words again, the table has read them. ";
   if (lines.every((line) => line.spoken)) {
-    return `[System] Your narration stands, and it passes over what ${names} said this turn:\n${said}\nWords a player's character says to someone in the scene are owed an answer. Write only what comes next in the same scene, without repeating what you told: what the one ${each} spoke to says or does in reply, naming ${each}. Make any roll or call that needs first, and never write a player character's words or choices.`;
+    return `[System] Your narration stands, and it passes over what ${names} said this turn:\n${said}\nWords a player's character says to someone in the scene are owed an answer. ${where}: what the one ${each} spoke to says or does in reply, naming ${each}. ${quote}Make any roll or call that needs first, and never write a player character's words or choices.`;
   }
-  return `[System] Your narration stands, and it passes over what ${names} did or said this turn:\n${said}\nWhat a player's character tries is owed its outcome, and what they say to someone an answer. Write only what comes next in the same scene, without repeating what you told: what comes of it for ${each}, naming ${each}. Make any roll or call that needs first, and never write a player character's words or choices.`;
+  return `[System] Your narration stands, and it passes over what ${names} did or said this turn:\n${said}\nWhat a player's character tries is owed its outcome, and what they say to someone an answer. ${where}: what comes of it for ${each}, naming ${each}. ${quote}Make any roll or call that needs first, and never write a player character's words or choices.`;
 }
 
 // The same, for the GM's next turn, when this one could no longer be asked
