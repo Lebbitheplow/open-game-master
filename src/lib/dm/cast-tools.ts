@@ -221,7 +221,7 @@ export const castBuffTool: ToolDef = {
           type: "string",
           description: "Dispel Magic only: the spell to end when the target holds several; omit to end them all.",
         },
-        name: { type: "string", description: "The summoned creature's own name, as its caster says it." },
+        name: { type: "string", description: "The summoned creature's own name." },
         reason: { type: "string", description: "Short in-fiction cause." },
         ...BUFF_ZONE_ARGS,
       },

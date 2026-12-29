@@ -422,7 +422,7 @@ export const mutationTools: ToolDef[] = [
     "Set who a character is in the story (a feat, a curse's ability score); never a level, HP, XP, AC, gold or conditions: heal, apply_damage, party_award, modify_gold and set_condition move those. A modifier to one of them for a while goes through set_effect. Include ONLY the fields that change.",
     {
       name: { type: "string", description: "Their new name, when the story gives them one." },
-      petName: { type: "string", description: "With name: the pet of theirs that takes it." },
+      petName: { type: "string", description: "With name: which of their pets." },
       race: { type: "string", description: "Their race by its SRD or pack name in English ('Hill Dwarf'), as after a reincarnation." },
       background: { type: "string", description: "Their background by its SRD or pack name in English ('Acolyte')." },
       alignment: { type: "string", description: `One of ${ALIGNMENT_CODES.join(", ")}.` },
