@@ -17,6 +17,7 @@
 //     server already paid is that fight's, however it is worded.
 //   - An act's end is a milestone: it brings each hero to at least the level
 //     the story's pace calls for, one level at a time.
+import { unnumbered } from "@/lib/dm/encounter-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { XP_BUDGETS } from "@/lib/srd/encounter-math";
 
@@ -97,10 +98,11 @@ export function isStoryAward(reason: string): boolean {
 }
 
 // A foe's name as a reason would carry it: its words without the number a
-// group is told apart by ("Drowned Sailor 2"), the short ones aside ("The",
+// group is told apart by ("Drowned Sailor 2") or the weapon a copy shows
+// ("Ash Raider 3, spear"), the short ones aside ("The",
 // "of", "in": any language's, by length, so no word list is kept).
 function foeWords(name: string): string[] {
-  const words = textKey(name).split(" ").filter((word) => word && !/^\d+$/.test(word));
+  const words = textKey(unnumbered(name).base).split(" ").filter((word) => word && !/^\d+$/.test(word));
   const long = words.filter((word) => word.length >= 4);
   return long.length ? long : words.filter((word) => word.length >= 3);
 }
@@ -127,7 +129,7 @@ export function foeNamedIn(reason: string, foes: readonly string[]): string | nu
   for (const foe of foes) {
     const telling = foeWords(foe);
     if (telling.length && telling.every((word) => wordIn(words, word))) {
-      return foe.replace(/\s+\d+$/, "");
+      return unnumbered(foe).base;
     }
   }
   return null;

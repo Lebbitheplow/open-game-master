@@ -154,6 +154,18 @@ await test("The player's word outranks the default: a creature they named and th
   assert.equal(second.owed, undefined);
 });
 
+await test("So does a creature that shows its weapon, named by its number alone", async () => {
+  const [one, two] = await stage(wren, 2);
+  const { getDatabase } = await import("../src/lib/db/core.ts");
+  getDatabase().prepare(`UPDATE encounter_enemies SET display_name = display_name || ', spear' WHERE id = ?`).run(two.id);
+  assert.match(kit.enemy(two.id).displayName, /, spear$/);
+  world.say("player", `I blast ${one.displayName} with one beam and ${two.displayName} with the other.`, wren);
+  world.dice(15, 5);
+  const result = await attack(wren, { attacks: [part(one, { spell: "Eldritch Blast" })] });
+  world.clearDice();
+  assert.equal(result.attacks?.length ?? 1, 1, JSON.stringify(result).slice(0, 600));
+});
+
 await test("The creature falls to the first strike: the second is not thrown at the body, and the answer says it is still to be made", async () => {
   const [one, two] = await stage(isk, 2);
   await attack(isk, { attacks: [part(two), part(two)] });

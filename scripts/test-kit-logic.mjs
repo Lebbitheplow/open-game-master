@@ -17,6 +17,15 @@ const { copyNamed, nameArrivals, unnumbered } = await import("../src/lib/dm/enco
 const { attacksNamed } = await import("../src/lib/dm/preferred-attack-logic.ts");
 const { tacticsLine } = await import("../src/lib/dm/tactics-logic.ts");
 const { textKey } = await import("../src/lib/language/text-logic.ts");
+const { seatIdentity } = await import("../src/lib/enemy-identity-logic.ts");
+const { ribbonName } = await import("../src/lib/battlemap/initiative-rows.ts");
+const { foeList } = await import("../src/lib/dm/recap-record-logic.ts");
+const { foeNamedIn } = await import("../src/lib/dm/story-xp-logic.ts");
+const { lexicalMatch } = await import("../src/lib/dm/waypoint-logic.ts");
+const { hitDiseaseCondition } = await import("../src/lib/dm/hit-disease.ts");
+const { freeName } = await import("../src/lib/dm/fight-removal-logic.ts");
+const { namesSurvivor } = await import("../src/lib/dm/foe-carry-logic.ts");
+const { monsterPlaceholder } = await import("../src/lib/placeholders.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -88,6 +97,32 @@ test("the weapons a text names: whole names, either number, first named first, a
   assert.deepEqual(names(kitNamed("Sie tragen Spear und Mace, nie mehr.", [scimitar])), ["Spear", "Mace"]);
 });
 
+test("a weapon's name used for what a creature does arms nobody", () => {
+  for (const text of [
+    "They dart from cover to cover, and maul the weakest.",
+    "Darts in, stabs, and darts out again.",
+    "Whips its allies into a frenzy.",
+    "Flails wildly when hurt.",
+    "It spears whoever stands alone.",
+    "Rushes in to club the leader first.",
+    "They will sling anything they can lift, then dart away.",
+  ]) {
+    assert.deepEqual(names(kitNamed(text, [scimitar, shortbow])), [], text);
+  }
+  // The same words as things, however the list is written.
+  for (const [text, wanted] of [
+    ["Clubs, spears, a few slings.", ["Club", "Spear", "Sling"]],
+    ["Slings from the ridge, then clubs up close.", ["Sling", "Club"]],
+    ["Throws darts from cover, keeps a whip for the hounds", ["Dart", "Whip"]],
+    ["One flail, two mauls and a lance", ["Flail", "Maul", "Lance"]],
+    ["Armed with darts; the chief has a spear in each hand.", ["Dart", "Spear"]],
+    ["They dart from cover to cover with a dart in hand.", ["Dart"]],
+    ["Club or spear", ["Club", "Spear"]],
+  ]) {
+    assert.deepEqual(names(kitNamed(text, [scimitar, shortbow])), wanted, text);
+  }
+});
+
 test("a weapon takes the place of the block's weapon of its own kind, and of nothing else", () => {
   assert.equal(attackReplaced([scimitar, shortbow], weapon("Spear")), scimitar);
   assert.equal(attackReplaced([scimitar, shortbow], weapon("Sling")), shortbow);
@@ -101,6 +136,18 @@ test("a weapon takes the place of the block's weapon of its own kind, and of not
   assert.equal(attackReplaced([{ ...scimitar, damage: "1d6+1d4+2" }], weapon("Spear")), null);
   assert.deepEqual(names(kitFor(block({ attacks: [bite], tactics: "Spears and slings." }))), []);
   assert.deepEqual(names(kitFor(block({ attacks: [scimitar], tactics: "Spears and slings." }))), ["Spear"]);
+});
+
+test("a versatile weapon a block prints both ways is a plain weapon, and is swapped like one", () => {
+  // SRD 5.1, Hobgoblin and Guard: every longsword and spear of the books prints its two-handed blow.
+  const longsword = parseAttack({ name: "Longsword", desc: "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 5 (1d8 + 1) slashing damage, or 6 (1d10 + 1) slashing damage if used with two hands." });
+  const spear = parseAttack({ name: "Spear", desc: "Melee or Ranged Weapon Attack: +3 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 4 (1d6 + 1) piercing damage, or 5 (1d8 + 1) piercing damage if used with two hands to make a melee attack." });
+  assert.ok(longsword.onHit && spear.onHit);
+  assert.equal(attackReplaced([longsword], weapon("Club")), longsword);
+  assert.equal(attackReplaced([spear], weapon("Mace")), spear);
+  assert.equal(withKitWeapon(block({ attacks: [longsword] }), weapon("Club")).attacks[0].damage, "1d4+1");
+  // One that does more besides is still the creature's own.
+  assert.equal(attackReplaced([{ ...longsword, onHit: { ...longsword.onHit, condition: "poisoned" } }], weapon("Club")), null);
 });
 
 test("a copy handed a weapon keeps its own bonus and modifier, its other attacks, and a routine that named the old one", () => {
@@ -118,6 +165,40 @@ test("a copy handed a weapon keeps its own bonus and modifier, its other attacks
   // A creature it cannot be handed to is left exactly as it was.
   const wolf = block({ attacks: [bite] });
   assert.equal(withKitWeapon(wolf, weapon("Spear")), wolf);
+});
+
+test("a Multiattack and a legendary action that name the old weapon name the new one", () => {
+  const captain = block({
+    traits: ["Multiattack: The captain makes two scimitar attacks and one Shortbow attack.", "Parry: It adds 2 to its AC."],
+    fullLegendary: ["Cut. The captain makes one scimitar attack."],
+    attacksPerTurn: 2,
+  });
+  const armed = withKitWeapon(captain, weapon("Light Hammer"));
+  assert.deepEqual(armed.traits, ["Multiattack: The captain makes two light hammer attacks and one Shortbow attack.", "Parry: It adds 2 to its AC."]);
+  assert.deepEqual(armed.fullLegendary, ["Cut. The captain makes one light hammer attack."]);
+  assert.deepEqual(withKitWeapon(block({ traits: ["Scimitars: It carries two."] }), weapon("Mace")).traits, ["Maces: It carries two."]);
+  // The lines go with the weapon when the prize changes hands.
+  const holder = withKitWeapon(captain, weapon("Longsword"), true);
+  const handed = prizeHandedOver(armed, holder);
+  assert.match(handed.leader.traits[0], /two longsword attacks/);
+  assert.match(handed.holder.traits[0], /two light hammer attacks/);
+});
+
+test("a big creature's weapon keeps a big creature's dice, and a brute its extra die", () => {
+  const damageOf = (attack, name, traits = []) => withKitWeapon(block({ attacks: [attack], traits }), weapon(name)).attacks[0].damage.replace(/\s+/g, "");
+  // SRD 5.1: an ogre's greatclub is 2d8 + 4 and a hill giant's 3d8 + 5, of a 1d8 weapon.
+  const ogre = { ...scimitar, name: "Greatclub", toHit: 6, damage: "2d8+4", type: "bludgeoning" };
+  assert.equal(damageOf(ogre, "Greataxe"), "2d12+4");
+  assert.equal(damageOf(ogre, "Greatsword"), "4d6+4");
+  assert.equal(damageOf({ ...ogre, damage: "3d8+5" }, "Club"), "3d4+5");
+  // "A melee weapon deals one extra die of its damage": one more, not twice as many.
+  const brute = ["Brute: A melee weapon deals one extra die of its damage when the bugbear hits with it (included in the attack)."];
+  const bugbear = { ...scimitar, name: "Morningstar", damage: "2d8+2", type: "piercing" };
+  assert.equal(damageOf(bugbear, "Longsword", brute), "2d8+2");
+  assert.equal(damageOf(bugbear, "Maul", brute), "3d6+2");
+  // The table's own dice, and dice that are the author's own, give the table's.
+  assert.equal(damageOf(scimitar, "Greataxe"), "1d12+2");
+  assert.equal(damageOf({ ...scimitar, damage: "2d10+2" }, "Spear"), "1d6+2");
 });
 
 test("the prize is the one weapon better than the rest, and there is none among equals", () => {
@@ -238,6 +319,38 @@ test("later arrivals are numbered in one run with copies that show a weapon, whi
   // Goblin 1 and 2 are taken, weapons and all; a lone armed copy takes a number and keeps its spear.
   assert.deepEqual(nameArrivals(["Goblin 1, spear", "Goblin 2, club"], ["Goblin", "Goblin"]), { names: ["Goblin 3", "Goblin 4"], renames: [] });
   assert.deepEqual(nameArrivals(["Goblin, spear"], ["Goblin"]), { names: ["Goblin 2"], renames: [{ index: 0, name: "Goblin 1, spear" }] });
+});
+
+test("a copy that shows its weapon is one of its kind wherever a kind is read off a name", () => {
+  // The players' tracker folds a mob into one line, whatever its copies hold.
+  const seat = (name) => seatIdentity({ id: name, slug: "custom", name, cr: 0.25, type: "humanoid" }, "fantasy").groupKey;
+  assert.equal(seat("Ash Raider 1, spear"), "name:ash raider");
+  assert.equal(seat("Ash Raider 2, club"), seat("Ash Raider 1, spear"));
+  assert.notEqual(seat("Aldric, Duke of Ashford"), seat("Aldric"));
+  // The cinematic ribbon's short label keeps the number, as "Husk 2" does.
+  assert.equal(ribbonName("Ash Raider 3, spear"), "Raider 3");
+  assert.equal(ribbonName("Salt-Glass Husk 2"), "Husk 2");
+  assert.equal(ribbonName("Thane Ordwin"), "Thane");
+  assert.equal(ribbonName("Old Rat"), "Old Rat");
+  // The plate its name draws is its kind's.
+  assert.equal(monsterPlaceholder("humanoid", { name: "Goblin 3, spear" }), monsterPlaceholder("humanoid", { name: "Goblin 3" }));
+  // The chapter's record counts them together.
+  assert.equal(foeList(["Ash Raider 1, spear", "Ash Raider 2, club", "Dire Wolf"]), "Ash Raider (2), Dire Wolf");
+  // An award for a fight already paid, and a step of the story, name the kind.
+  assert.equal(foeNamedIn("The ash raiders at the ford are beaten", ["Ash Raider 1, spear"]), "Ash Raider");
+  assert.equal(lexicalMatch("Drive the ash raiders from the ford", "Ash Raider 3, light crossbow", "english"), true);
+  assert.equal(hitDiseaseCondition("Ash Raider 3, spear"), hitDiseaseCondition("Ash Raider 3"));
+});
+
+test("a copy back in a fight keeps its weapon, and is told apart by its number alone", () => {
+  assert.equal(freeName("Raider 2, spear", ["Raider 1, club"]), "Raider 2, spear");
+  assert.equal(freeName("Raider 2, spear", ["Raider 1, club", "Raider 2, club"]), "Raider 3, spear");
+  assert.equal(freeName("Goblin 2", ["Goblin 1", "Goblin 2"]), "Goblin 3");
+  // Asked for by the name without the weapon, the survivor comes back and no fresh one is armed.
+  const survivor = { displayName: "Ash Raider 2, spear", monsterName: "Ash Raider" };
+  assert.equal(namesSurvivor({ monster: "Ash Raider", name: "Ash Raider 2" }, survivor, textKey), true);
+  assert.equal(namesSurvivor({ monster: "Ash Raider" }, survivor, textKey), false);
+  assert.equal(namesSurvivor({ monster: "Ash Raider" }, { displayName: "Ash Raider, spear", monsterName: "Ash Raider" }, textKey), false);
 });
 
 console.log(`kit-logic: ${passed} tests passed`);

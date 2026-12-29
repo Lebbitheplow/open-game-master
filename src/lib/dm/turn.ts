@@ -1,4 +1,5 @@
 import { FIGHT_BEGUN_NOTE } from "@/lib/prompt-boundary";
+import { unnumbered } from "@/lib/dm/encounter-logic";
 import { dialogueAnswer, dialogueFallback, partyDialogueAnswers, type DirectQuestion } from "@/lib/dm/direct-npc-question";
 import { readWords } from "@/lib/dm/player-word-read";
 import { lineViolations } from "@/lib/dm/safety-lines-logic";
@@ -1209,7 +1210,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     const foes = fight ? listEnemies(fight.id) : [];
     return [
       ...sheets.filter((sheet) => ids.some((id) => id === sheet.id)).map((sheet) => calledBy(sheet.name, true)),
-      ...foes.filter((enemy) => ids.some((id) => id === enemy.id)).map((enemy) => calledBy(enemy.displayName, false)),
+      ...foes.filter((enemy) => ids.some((id) => id === enemy.id)).map((enemy) => calledBy(unnumbered(enemy.displayName).base, false)),
       ...extra.map((name) => calledBy(name, sheets.some((sheet) => sheet.name === name))),
     ].filter(Boolean);
   };

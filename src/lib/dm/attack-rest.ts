@@ -9,6 +9,7 @@
 // They are kept back when they are the player's to place (leftToPlayer), and
 // when the creature is down before the last of them: the answer then says how
 // many are left.
+import { calledNames } from "@/lib/dm/encounter-logic";
 import { spellEngineName, spellMechanicsFor } from "@/lib/content";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter } from "@/lib/db/encounters";
@@ -61,7 +62,7 @@ function severalOf(campaign: Campaign, sheet: CharacterSheet, part: Part, kind: 
 function namesAnother(campaign: Campaign, sheetId: string, aimed: ReadonlySet<unknown>): boolean {
   const encounter = getActiveEncounter(campaign.id);
   const lines = playerLinesSinceDm(campaign.id).filter((line) => line.characterId === sheetId);
-  return Boolean(encounter && lines.length && foesStanding(campaign.id, encounter).some((foe) => !aimed.has(foe.id) && lines.some((line) => containsPhrase(line.content, foe.name))));
+  return Boolean(encounter && lines.length && foesStanding(campaign.id, encounter).some((foe) => !aimed.has(foe.id) && lines.some((line) => calledNames(foe.name).some((name) => containsPhrase(line.content, name)))));
 }
 
 // Open Hand's push sends the creature 15 feet off, out of the monk's reach: on

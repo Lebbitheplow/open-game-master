@@ -5,6 +5,7 @@
 // model.
 
 import { completeBeat, currentAct, nextSketchAct, type ArcBeat, type StoryArc, type Waypoint, type WaypointKind } from "./arc-logic.ts";
+import { unnumbered } from "./encounter-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { stems } from "../language/language.ts";
 
@@ -239,8 +240,9 @@ export function signalFromToolCall(
 export function lexicalMatch(waypointText: string, name: string, language: TableLanguage): boolean {
   const target = new Set(stems(waypointText, language));
   // A foe's own number is no part of its name: "Converted Garrison Soldier
-  // 3" never ticked the step about the converted garrison soldiers.
-  const given = stems(name.replace(/\s+\d+$/, ""), language);
+  // 3" never ticked the step about the converted garrison soldiers. Nor is
+  // the weapon it shows ("Ash Raider 3, spear").
+  const given = stems(unnumbered(name).base, language);
   if (!target.size || !given.length) {
     return false;
   }

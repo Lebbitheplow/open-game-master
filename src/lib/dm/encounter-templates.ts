@@ -11,7 +11,8 @@ import { resolveMonster } from "@/lib/bestiary";
 import { invokeEngine } from "@/lib/dm/invoke";
 import { getTemplateSetup, type EncounterTemplate } from "@/lib/db/encounter-templates";
 import { layFightSetup } from "@/lib/workshop/fight-setup";
-import { applyTemplateExtras, applyTemplateMap } from "@/lib/dm/template-apply";
+import { getActiveEncounter } from "@/lib/db/encounters";
+import { applyTemplateExtras, applyTemplateMap, asFielded } from "@/lib/dm/template-apply";
 import { fightLine, rosterSummary, type TemplateEnemy, type TemplateExtras } from "@/lib/dm/encounter-template-logic";
 import { storedRace } from "@/lib/npc-race";
 import type { FightArrival } from "@/lib/dm/fight-event-logic";
@@ -247,8 +248,9 @@ export async function deployTemplate(
   if (setup) {
     layFightSetup(campaign, template, setup);
   }
+  const begun = asFielded(outcome.result, getActiveEncounter(campaign.id)?.id);
   const result = opening.buildingLeftOut
-    ? { ...outcome.result, building: "No building was drawn: this prepared fight lays out its own saved map and positions." }
-    : outcome.result;
+    ? { ...begun, building: "No building was drawn: this prepared fight lays out its own saved map and positions." }
+    : begun;
   return mapError ? { ok: true, result, mapError } : { ok: true, result };
 }

@@ -10,7 +10,8 @@
 // words. Each weapon of the SRD's table it names that the block does not
 // already print as an attack is a weapon its copies may carry ("armed with
 // whatever came to hand: clubs, spears, a few slings, and one longsword").
-// No word of the text is read but those names, as preferred-attack-logic.ts
+// No word of the text is read but those names (and, beside the few that are
+// verbs too, whether they are used as one), as preferred-attack-logic.ts
 // reads it for the attacks a creature reaches for, so a text in any
 // language is read alike, and a block that names no such weapon fights as
 // printed: a creature from the books costs nothing and changes nothing.
@@ -28,7 +29,9 @@
 // scripts/test-kit-logic.mjs drives this directly.
 import type { EnemyAttack, EnemyStats, RoutineStep } from "@/lib/bestiary/statblock";
 import { parseAttack, type RawAttackRow } from "@/lib/bestiary/attack-parse";
-import { phraseOffsets, textKey } from "@/lib/language/text-logic";
+import { unnumbered } from "@/lib/dm/encounter-logic";
+import { onlyTwoHanded } from "@/lib/bestiary/attack-text";
+import { namesPattern, phraseOffsets, textKey } from "@/lib/language/text-logic";
 import { pluralForms } from "@/lib/srd/name-forms";
 import { SRD_WEAPONS, weaponNamed, type SrdWeapon } from "@/lib/srd/weapons";
 
@@ -51,6 +54,31 @@ const average = (dice: string) => {
 // An attack's name without the tag a block prints in brackets or a "+1".
 const bareName = (name: string) => name.replace(/\([^)]*\)/g, " ").replace(/^\s*[+-]\d+\s+/, "").trim();
 
+// The weapons whose names are also what a creature does ("they dart from
+// cover to cover, and maul the weakest"): said so, the word arms nobody.
+// English alone has the trouble, since the table's names are English.
+const DOING = new Set(["club", "dart", "flail", "lance", "maul", "sling", "spear", "whip"]);
+const DOER = /(?:^|\s)(?:they|it|he|she|who|will|would|can|could|may|might|must|never|always|often)\s+$/i;
+const DONE_TO = /^\s+(?:the|a|an|its|their|his|her|them|him|it|any|anyone|anybody|everyone|whoever|wildly|blindly|madly)\b/i;
+const CLAUSE_OPENS = /(?:^|[.;:!?]|\b(?:and|then))\s*$/i;
+const MOVES_OFF = /^\s+(?:away|back|out|off|in|into|between|through|past|around|about|behind|forward|from cover to)\b/i;
+
+// Where a text names the weapon as a thing, offsets into the text.
+function weaponOffsets(text: string, weapon: Pick<SrdWeapon, "name">): number[] {
+  const forms = pluralForms(weapon.name);
+  const key = textKey(weapon.name);
+  if (!DOING.has(key)) {
+    return forms.flatMap((form) => phraseOffsets(text, form));
+  }
+  return [...text.matchAll(namesPattern(forms, "giu"))].flatMap((match) => {
+    const before = text.slice(0, match.index);
+    const after = text.slice(match.index + match[0].length);
+    const infinitive = textKey(match[0]) === key && /\bto\s+$/i.test(before);
+    const done = DOER.test(before) || infinitive || DONE_TO.test(after) || (CLAUSE_OPENS.test(before) && MOVES_OFF.test(after));
+    return done ? [] : [match.index];
+  });
+}
+
 // The weapons an author's text names, first named first, each once: whole,
 // in the singular or the plural ("slings" is the Sling), never the weapon
 // whose name only holds the word ("club" is no Greatclub). One the block
@@ -62,7 +90,7 @@ export function kitNamed(text: string, attacks: ReadonlyArray<Pick<EnemyAttack, 
   }
   const printed = new Set(attacks.map((attack) => textKey(bareName(attack.name))));
   return KIT_WEAPONS.map((weapon, index) => {
-    const offsets = pluralForms(weapon.name).flatMap((form) => phraseOffsets(text, form));
+    const offsets = weaponOffsets(text, weapon);
     return { weapon, index, at: offsets.length ? Math.min(...offsets) : -1 };
   })
     .filter((entry) => entry.at >= 0 && !printed.has(textKey(entry.weapon.name)))
@@ -72,13 +100,14 @@ export function kitNamed(text: string, attacks: ReadonlyArray<Pick<EnemyAttack, 
 
 // The attack of a block a drawn weapon takes the place of: the first that
 // is itself a weapon of the table, of the same kind (a thrown weapon is in
-// the hand), and does nothing but its die and modifier. Null when the block
+// the hand), and does nothing but its die and modifier (the two-handed blow
+// a versatile weapon prints beside it is the same weapon). Null when the block
 // has none: a wolf is handed no spear.
 export function attackReplaced<Attack extends EnemyAttack>(attacks: readonly Attack[], weapon: Pick<SrdWeapon, "kind">): Attack | null {
   return (
     attacks.find((attack) => {
       const own = weaponNamed(bareName(attack.name));
-      const plain = !attack.riders?.length && !attack.onHit && !attack.alternatives?.length && !attack.magical && !attack.spellAttack && !attack.bonusAction;
+      const plain = !attack.riders?.length && (!attack.onHit || onlyTwoHanded(attack.onHit)) && !attack.alternatives?.length && !attack.magical && !attack.spellAttack && !attack.bonusAction;
       return own !== null && own.kind === weapon.kind && plain && flatModifier(attack.damage) !== null;
     }) ?? null
   );
@@ -92,6 +121,26 @@ export function flatModifier(damage: string): number | null {
   return match ? Number(match[2] ?? 0) * (match[1] === "-" ? -1 : 1) : null;
 }
 
+// The dice a weapon rolls in this creature's hand, by what the block prints
+// for the one it had. A big creature's weapon rolls its dice over (SRD 5.1,
+// Ogre: "Greatclub ... 13 (2d8 + 4)", Hill Giant: 3d8, of a 1d8 weapon), and
+// Brute adds one die (Bugbear, Gladiator), so a giant handed an axe swings a
+// giant's axe. A block whose dice are the table's, or are its author's own,
+// rolls the table's.
+function diceInHand(weapon: SrdWeapon, stats: Pick<EnemyStats, "traits">, replaced: EnemyAttack): string | null {
+  const die = weaponDie(weapon)?.dice;
+  const own = weaponNamed(bareName(replaced.name));
+  const [count, sides] = (die ?? "").split("d").map(Number);
+  const [ownCount, ownSides] = (own ? (weaponDie(own)?.dice ?? "") : "").split("d").map(Number);
+  const [printed, printedSides] = (/^\d+d\d+/.exec(replaced.damage.replace(/\s+/g, ""))?.[0] ?? "").split("d").map(Number);
+  if (!die || !(printed > ownCount) || printedSides !== ownSides) {
+    return die ?? null;
+  }
+  const brute = stats.traits.some((trait) => /^brute\b/i.test(trait));
+  const more = brute ? count + printed - ownCount : count * (printed / ownCount);
+  return Number.isInteger(more) ? `${more}d${sides}` : die;
+}
+
 const signed = (value: number) => (value < 0 ? `-${Math.abs(value)}` : `+${value}`);
 
 // The line a stat block would print for this weapon in this creature's
@@ -101,9 +150,10 @@ const signed = (value: number) => (value < 0 ? `-${Math.abs(value)}` : `+${value
 // weapon reaches 10 feet; a thrown one prints its range beside its reach; a
 // weapon with no long range written reaches twice its normal one, as
 // weapons.ts says of such a row.
-export function kitAttackRow(weapon: SrdWeapon, toHit: number, modifier: number): RawAttackRow | null {
+// `dice` are the ones it rolls there (diceInHand), the table's unless told.
+export function kitAttackRow(weapon: SrdWeapon, toHit: number, modifier: number, dice = weaponDie(weapon)?.dice): RawAttackRow | null {
   const die = weaponDie(weapon);
-  if (!die) {
+  if (!die || !dice) {
     return null;
   }
   const properties = weapon.properties ?? [];
@@ -112,11 +162,11 @@ export function kitAttackRow(weapon: SrdWeapon, toHit: number, modifier: number)
   const thrown = weapon.kind === "melee" && properties.includes("thrown") && range;
   const where = weapon.kind === "ranged" ? range || "range 30/60 ft." : thrown ? `${reach} or ${range}` : reach;
   const kind = weapon.kind === "ranged" ? "Ranged" : thrown ? "Melee or Ranged" : "Melee";
-  const amount = Math.max(1, Math.floor(average(die.dice) + modifier));
-  const dice = modifier ? `${die.dice} ${modifier < 0 ? "-" : "+"} ${Math.abs(modifier)}` : die.dice;
+  const amount = Math.max(1, Math.floor(average(dice) + modifier));
+  const rolled = modifier ? `${dice} ${modifier < 0 ? "-" : "+"} ${Math.abs(modifier)}` : dice;
   return {
     name: weapon.name,
-    desc: `${kind} Weapon Attack: ${signed(toHit)} to hit, ${where}, one target. Hit: ${amount} (${dice}) ${die.type} damage.`,
+    desc: `${kind} Weapon Attack: ${signed(toHit)} to hit, ${where}, one target. Hit: ${amount} (${rolled}) ${die.type} damage.`,
   };
 }
 
@@ -126,14 +176,37 @@ function renamedRoutines(routines: RoutineStep[][] | undefined, from: string, to
   return routines?.map((routine) => routine.map((step) => (textKey(step.attack) === textKey(from) ? { ...step, attack: to } : step)));
 }
 
+// The lines of a block that name the weapon replaced name the new one, in
+// the number and the case each was written in: a Multiattack that counts
+// "two scimitar attacks" counts the spear's (enemy-profile.ts), and a
+// legendary "makes one scimitar attack" is still an attack it has.
+function renamedLines(lines: string[], from: string, to: string): string[] {
+  const forms = pluralForms(from).map((form, index) => ({ form, to: pluralForms(to)[index] ?? to }));
+  return lines.map((line) =>
+    line.replace(namesPattern(forms.map((entry) => entry.form), "giu"), (found) => {
+      const name = forms.find((entry) => textKey(entry.form) === textKey(found))?.to ?? to;
+      return found === found.toLowerCase() ? name.toLowerCase() : name;
+    }),
+  );
+}
+
+// Those lines of a block: what it is told of an attack besides the attack.
+function renamedText(stats: EnemyStats, from: string, to: string): Partial<EnemyStats> {
+  return {
+    traits: renamedLines(stats.traits, from, to),
+    ...(stats.fullTraits ? { fullTraits: renamedLines(stats.fullTraits, from, to) } : {}),
+    ...(stats.fullLegendary ? { fullLegendary: renamedLines(stats.fullLegendary, from, to) } : {}),
+  };
+}
+
 // A block with one weapon swapped in: the attack it replaces written again
 // (its place in the list kept, so the block's first attack stays its first),
-// the routines that named it renamed, and the weapon noted. The block
+// the routines and the lines that named it renamed, and the weapon noted. The block
 // itself when the weapon cannot be handed to this creature.
 export function withKitWeapon(stats: EnemyStats, weapon: SrdWeapon, prize = false): EnemyStats {
   const replaced = attackReplaced(stats.attacks, weapon);
   const modifier = replaced ? flatModifier(replaced.damage) : null;
-  const row = replaced && modifier !== null ? kitAttackRow(weapon, replaced.toHit, modifier) : null;
+  const row = replaced && modifier !== null ? kitAttackRow(weapon, replaced.toHit, modifier, diceInHand(weapon, stats, replaced) ?? undefined) : null;
   const written = row ? parseAttack(row) : null;
   if (!replaced || !written) {
     return stats;
@@ -141,6 +214,7 @@ export function withKitWeapon(stats: EnemyStats, weapon: SrdWeapon, prize = fals
   const routines = renamedRoutines(stats.routines, replaced.name, written.name);
   return {
     ...stats,
+    ...renamedText(stats, bareName(replaced.name), written.name),
     attacks: stats.attacks.map((attack) => (attack === replaced ? written : attack)),
     ...(routines ? { routines } : {}),
     kit: { weapon: weapon.name, ...(prize ? { prize: true as const } : {}) },
@@ -210,14 +284,36 @@ export function kitName(name: string, weapon: Pick<SrdWeapon, "name">): string {
 // creatures exist (template-apply.ts), after the lots were thrown, so the
 // copy the lot gave the prize hands it to the leader and takes the
 // leader's weapon. Only what a weapon is moves: the attacks, the routines
-// that name them, and the note of what is carried. Null when there is
+// and lines that name them, and the note of what is carried. Null when there is
 // nothing to hand over: the leader holds it already, or was armed from no
 // kit (another kind of creature, which leads in its own arms).
 export function prizeHandedOver(leader: EnemyStats, holder: EnemyStats): { leader: EnemyStats; holder: EnemyStats } | null {
   if (!leader.kit || leader.kit.prize || !holder.kit?.prize) {
     return null;
   }
-  // Both are one kind, so a routine is on both blocks or on neither.
-  const arms = (to: EnemyStats, from: EnemyStats): EnemyStats => ({ ...to, attacks: from.attacks, ...(from.routines ? { routines: from.routines } : {}), kit: from.kit });
+  // Both are one kind, so a line or a routine is on both blocks or on neither.
+  const arms = (to: EnemyStats, from: EnemyStats): EnemyStats => ({
+    ...to,
+    attacks: from.attacks,
+    traits: from.traits,
+    ...(from.fullTraits ? { fullTraits: from.fullTraits } : {}),
+    ...(from.fullLegendary ? { fullLegendary: from.fullLegendary } : {}),
+    ...(from.routines ? { routines: from.routines } : {}),
+    kit: from.kit,
+  });
   return { leader: arms(leader, holder), holder: arms(holder, leader) };
+}
+
+// What the prize is when the fight is won: one line of the end's result, and
+// the storyteller grants it the usual way (the ruling on issue 1500: "among
+// the fallen: the chieftain's longsword"). Null when nobody beaten held one;
+// one that got away took it along. `beaten` are the foes killed or knocked
+// out; a block a spell had changed still remembers its own arms.
+export function prizeLine(beaten: ReadonlyArray<{ displayName: string; stats: Pick<EnemyStats, "kit" | "polymorphedFrom"> }>): string | null {
+  const prizes = beaten.flatMap(({ displayName, stats }) => {
+    const kit = stats.kit ?? stats.polymorphedFrom?.stats.kit;
+    const { base, number } = unnumbered(displayName);
+    return kit?.prize ? [`${number === null ? base : `${base} ${number}`}'s ${kit.weapon.toLowerCase()}`] : [];
+  });
+  return prizes.length ? `Among the fallen: ${prizes.join(" and ")}, the best weapon they carried. It is on no sheet: grant_item it if a hero takes it.` : null;
 }

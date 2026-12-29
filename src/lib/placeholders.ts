@@ -1008,13 +1008,14 @@ export const MONSTER_FAMILIES: Readonly<Record<string, string>> = {
 // A name or slug as a family key: lowercase, words hyphenated, and the run
 // number an encounter adds ("Ghoul 2", "Ghoul #2", src/lib/dm/encounter-logic.ts)
 // and a parenthetical ("Imp (unbound)") dropped, so "Giant Rat 3" is
-// giant-rat. Only ever looked up in MONSTER_FAMILIES, never trusted alone.
+// giant-rat, with the weapon a copy may show after its number ("Ghoul 2,
+// spear", src/lib/dm/kit-logic.ts). Only ever looked up in MONSTER_FAMILIES, never trusted alone.
 function familyKey(value: string | null | undefined): string {
   return String(value ?? "")
     .trim()
     .toLowerCase()
     .replace(/\s*\([^)]*\)\s*$/, "")
-    .replace(/\s+#?\d{1,3}$/, "")
+    .replace(/\s+#?\d{1,3}(?:,\s+[^,]+)?$/, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 }

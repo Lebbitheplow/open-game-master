@@ -17,6 +17,7 @@ import { getActiveBoard, getActiveEncounter, listEnemies, saveEncounter } from "
 import { listRecentMessages } from "@/lib/db/messages";
 import { getMounts, setMount } from "@/lib/db/mounts";
 import { getSheetById, listSheets, patchSheet } from "@/lib/db/sheets";
+import { copyNamed } from "@/lib/dm/encounter-logic";
 import { PET_NAME_MAX, readsAsName, renamedMark, unnamed } from "@/lib/dm/pet-name-logic";
 import { resolveSheetRef } from "@/lib/dm/rolls";
 import type { ToolError } from "@/lib/dm/tool-errors";
@@ -62,7 +63,7 @@ function takenBy(campaignId: string, owner: CharacterSheet, name: string, except
   const pet = owner.pets.find((entry) => entry.name !== except?.name && (textKey(entry.name) === wanted || textKey(entry.form) === wanted));
   const sheet = listSheets(campaignId).find((entry) => textKey(entry.name) === wanted);
   const encounter = getActiveEncounter(campaignId);
-  const foe = encounter ? listEnemies(encounter.id).find((entry) => textKey(entry.displayName) === wanted) : undefined;
+  const foe = encounter ? listEnemies(encounter.id).find((entry) => copyNamed(entry.displayName, wanted)) : undefined;
   return pet ? `${owner.name}'s ${pet.form}` : (sheet?.name ?? foe?.displayName ?? null);
 }
 
