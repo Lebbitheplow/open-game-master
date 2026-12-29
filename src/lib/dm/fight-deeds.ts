@@ -6,6 +6,7 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { saveEncounter, type Encounter } from "@/lib/db/encounters";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { aiPlaysSheet } from "@/lib/dm/companion-command";
+import { ownTurnOf } from "@/lib/dm/held-turn";
 import { shownDeed } from "@/lib/dm/kept-deeds";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { linesSinceDm, playerWord } from "@/lib/dm/player-word";
@@ -30,9 +31,7 @@ export function keepDeeds(campaign: Campaign, encounter: Encounter, sheets: read
   encounter.legendary.kept = Object.fromEntries(said.map(({ sheet, ids }) => [sheet.id, ids]));
   saveEncounter(encounter);
   // The one up first, with nothing before them, does it in this same reply.
-  const current = encounter.orderReady && !encounter.legendary.due?.length ? encounter.order[encounter.turnIndex] : null;
-  const first = current?.kind === "pc" ? current.characterId : null;
-  const later = said.filter(({ sheet }) => sheet.id !== first);
+  const later = said.filter(({ sheet }) => !ownTurnOf(encounter, sheet.id));
   if (later.length) {
     const seq = tableNoteSeq(campaign.id);
     const message = insertCampaignMessage({

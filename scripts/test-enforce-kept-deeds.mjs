@@ -36,7 +36,7 @@ async function open(faces) {
   world.say("dm", "The veteran bars the gate.");
   for (const [sheet, words] of faces.said) world.say("player", words, sheet);
   ai.fresh();
-  world.dice([1, ...world.sheets().map((sheet) => faces.dice[sheet.name] ?? 5)]);
+  world.dice([faces.foe ?? 1, ...world.sheets().map((sheet) => faces.dice[sheet.name] ?? 5)]);
   const started = await ai.invoke("start_encounter", { enemies: [{ monster: "veteran" }], summary: "The gate" });
   world.clearDice();
   assert.equal(started.ok, true, JSON.stringify(started));
@@ -123,6 +123,20 @@ await test("A foe who fell meanwhile leaves nothing to do: the player is asked",
   const { patchEnemyHp } = await import("../src/lib/db/encounters.ts");
   patchEnemyHp(veteran.id, 0, "dead");
   assert.equal(playerWord(world.campaignId, isk.id).declares, false);
+});
+
+await test("A deed waits for the enemies before its hero: GAME STATE asks for it only once they have acted", async () => {
+  const { veteran } = await open({ said: [[ode, "I attack the veteran first."]], foe: 20, dice: { Ode: 18, Isk: 5, Wren: 4, Sarn: 3 } });
+  assert.equal(kit.current().characterId, ode.id);
+  assert.ok(lines().some((line) => line.startsWith("The fight goes by turns now.") && line.includes("Ode")), "the veteran comes first, so Ode's deed is for later");
+  assert.doesNotMatch(block(), /Ode's player said before the fight/);
+  kit.setEnemy(veteran.id, { stats: {} });
+  const { markEnemyActed } = await import("../src/lib/dm/can-act.ts");
+  const { saveEncounter } = await import("../src/lib/db/encounters.ts");
+  const fight = world.encounter();
+  markEnemyActed(fight, veteran.id);
+  saveEncounter(fight);
+  assert.match(block(), /Ode's player said before the fight what Ode does with this turn/);
 });
 
 await test("A fight nobody spoke into keeps nothing and says nothing", async () => {

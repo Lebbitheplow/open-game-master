@@ -10,6 +10,7 @@ import { getCampaignById } from "@/lib/db/campaigns";
 import { describeConditionDuration, incapacitatedBy } from "@/lib/dm/condition-logic";
 import { canAct } from "@/lib/dm/can-act";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
+import { ownTurnOf } from "@/lib/dm/held-turn";
 import { keptDeed, keptForGm } from "@/lib/dm/kept-deeds";
 import { awaitingPlayerState, characterHeld } from "@/lib/dm/player-word";
 import { hitIdOf, openHits } from "@/lib/dm/last-hit";
@@ -96,7 +97,7 @@ export function buildEncounterState(campaignId: string, sheets: CharacterSheet[]
     movementLeft: encounter.orderReady ? movementLeft(campaignId, encounter, sheets) : null,
     ...awaitingPlayerState(campaignId),
     holding: characterHeld(campaignId)?.name ?? null,
-    ...keptForState(campaignId, encounter),
+    ...keptForState(campaignId, encounter, sheets),
     ...openHitsForState(campaignId, encounter, sheets),
     ...(due.length
       ? {
@@ -161,10 +162,11 @@ export function buildEncounterState(campaignId: string, sheets: CharacterSheet[]
 }
 
 // What the hero now up said they do as the fight broke out (kept-deeds.ts).
-function keptForState(campaignId: string, encounter: Encounter): { keptDeed?: string } {
-  const current = encounter.orderReady ? encounter.order[encounter.turnIndex] : undefined;
-  const deed = current?.kind === "pc" ? keptDeed(campaignId, current.characterId) : null;
-  return deed && current ? { keptDeed: keptForGm(current.name, deed) } : {};
+// "Play it now" waits, as the turn does, for the enemies before them.
+function keptForState(campaignId: string, encounter: Encounter, sheets: CharacterSheet[]): { keptDeed?: string } {
+  const up = sheets.find((sheet) => ownTurnOf(encounter, sheet.id));
+  const deed = up ? keptDeed(campaignId, up.id) : null;
+  return up && deed ? { keptDeed: keptForGm(up.name, deed) } : {};
 }
 
 // The turn line of a character who can no longer act on it, or null.
