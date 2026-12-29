@@ -137,6 +137,7 @@ export function WorldForgePanel({
   livingKey = 0,
   chaptersKey,
   onOpenCodex,
+  onOpenChapter,
 }: {
   campaignId: string;
   // The workshop, whose address holds the view and entry and which brings
@@ -162,6 +163,9 @@ export function WorldForgePanel({
   // At a table: changes with its closed chapters, which end the Timeline.
   chaptersKey?: string;
   onOpenCodex?: (ask: CodexAsk) => void;
+  // At a table: the door from a chapter on the Timeline to the same chapter
+  // in the Story tab.
+  onOpenChapter?: (chapterId: string) => void;
 }) {
   const api = useWorld(campaignId);
   const t = useT();
@@ -452,7 +456,7 @@ export function WorldForgePanel({
             {view === "ask" ? <AskView api={api} forge={forge} world={world} onOpen={open} onForge={() => setView("forge")} /> : null}
             {view === "play" ? <SessionProposalsView campaignId={campaignId} api={api} world={world} onOpen={open} /> : null}
             {view === "web" ? <WebView world={world} focus={focus} onOpen={open} partyOf={atTable && hostOffers(capabilities, "partyWeb") ? campaignId : undefined} refreshKey={refreshKey} onMark={(link, on) => void api.patch({ links: world.doc.links.map((row) => (row.id === link.id ? withPartyMark(row, on) : row)) })} /> : null}
-            {view === "timeline" ? <TimelineView api={api} world={world} onOpen={open} openEvent={eventAsked} onOpenedEvent={eventOpened} chaptersOf={atTable && hostOffers(capabilities, "chapterEvents") ? campaignId : undefined} chaptersKey={chaptersKey} /> : null}
+            {view === "timeline" ? <TimelineView api={api} world={world} onOpen={open} openEvent={eventAsked} onOpenedEvent={eventOpened} chaptersOf={atTable && hostOffers(capabilities, "chapterEvents") ? campaignId : undefined} chaptersKey={chaptersKey} onOpenChapter={onOpenChapter} /> : null}
             {view === "atlas" ? <AtlasView campaignId={campaignId} api={api} world={world} onOpen={open} onOpenPrep={openPrep} atTable={atTable} /> : null}
             {view === "secrets" ? <SecretsView campaignId={campaignId} api={api} world={world} onOpen={open} atTable={atTable} canShowHandouts={canShowHandouts} heroes={heroes} /> : null}
             {view === "stubs" ? <StubsView api={api} world={world} onOpen={open} /> : null}

@@ -6,9 +6,9 @@ import { initiativeCharacter } from "@/lib/player-characters";
 import { BookMarked, BookOpen, CalendarClock, CalendarDays, Contact, Flag, Heart, History, KeyRound, ListChecks, Megaphone, Mic, Network, ScrollText, ShoppingBag, Timer, Users } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { askCodexEntry, codexAsked, keepWorldEntry } from "@/app/workshop/world/table-place";
+import { askCodexEntry, askStoryChapter, codexAsked, keepWorldEntry, storyChapterAsked, useStoryChapterAsked } from "@/app/workshop/world/table-place";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
-import { Suspense, useMemo, useState, type ReactNode } from "react";
+import { Suspense, useCallback, useMemo, useState, type ReactNode } from "react";
 import type { CampaignMessage } from "@/lib/db/messages";
 import type { DmBeat } from "@/lib/db/dm-beats";
 import { ConsoleOutcomeBanner } from "@/app/campaigns/[campaignId]/ConsoleOutcomeBanner";
@@ -341,8 +341,12 @@ export function SidePanelRouter({
   const [partySection, setPartySection] = useState<PartySection>(() => (linkedSection === "factions" ? "factions" : "party"));
   const [storySection, setStorySection] = useState<StorySection>(() =>
     // The World tab asked for a Codex entry (table-place.ts): open on it.
-    codexAsked(campaignId) ? "codex" : linkedSection === "quests" || linkedSection === "secrets" || linkedSection === "clocks" || linkedSection === "news" ? linkedSection : "story",
+    // Or the Timeline asked for a chapter: open on the chapters.
+    codexAsked(campaignId) ? "codex" : storyChapterAsked(campaignId) ? "story" : linkedSection === "quests" || linkedSection === "secrets" || linkedSection === "clocks" || linkedSection === "news" ? linkedSection : "story",
   );
+  // A chapter asked for while the Story tab is on screen in a pane of its
+  // own: it turns to the chapters, where StoryPanel takes the ask.
+  useStoryChapterAsked(useCallback(() => setStorySection("story"), []));
   // The same link followed while this panel is mounted; see useSessionTabs.
   const linkKey = query?.toString() ?? "";
   const [seenLink, setSeenLink] = useState(linkKey);
@@ -921,6 +925,14 @@ export function SidePanelRouter({
               ? (ask) => {
                   askCodexEntry(campaignId, ask);
                   setStorySection("codex");
+                  onOpenTab("story");
+                }
+              : undefined
+          }
+          onOpenChapter={
+            onOpenTab
+              ? (chapterId) => {
+                  askStoryChapter(campaignId, chapterId);
                   onOpenTab("story");
                 }
               : undefined

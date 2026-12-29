@@ -27,7 +27,8 @@ const blankEvent = (calendarId: string): WorldEvent => ({ id: "", title: "", bod
 // the panel the ask was taken, so coming back to the Timeline later opens
 // nothing. `chaptersOf`: at a table, the campaign whose chapters stand on
 // the line at their year, or close it in a band (chapter-dates.ts).
-export function TimelineView({ api, world, onOpen, openEvent, onOpenedEvent, chaptersOf, chaptersKey }: { api: WorldApi; world: WorldState; onOpen: (ref: string) => void; openEvent?: string | null; onOpenedEvent?: () => void; chaptersOf?: string; chaptersKey?: string }) {
+// `onOpenChapter`: the way to one of those chapters in the Story tab.
+export function TimelineView({ api, world, onOpen, openEvent, onOpenedEvent, chaptersOf, chaptersKey, onOpenChapter }: { api: WorldApi; world: WorldState; onOpen: (ref: string) => void; openEvent?: string | null; onOpenedEvent?: () => void; chaptersOf?: string; chaptersKey?: string; onOpenChapter?: (chapterId: string) => void }) {
   const t = useT();
   const tp = useTp();
   const { doc, entities } = world;
@@ -105,7 +106,7 @@ export function TimelineView({ api, world, onOpen, openEvent, onOpenedEvent, cha
             return (
               <li key={row.id} className="relative" data-chapter={row.index}>
                 <span className="absolute -left-[1.62rem] top-3.5 size-2.5 rotate-45 border border-amber-400/70 bg-stone-950" aria-hidden="true" />
-                <ChapterCard row={row} when={when} story={story} world={world} onOpenEvent={setEditing} />
+                <ChapterCard row={row} when={when} story={story} world={world} onOpenEvent={setEditing} onOpenChapter={onOpenChapter} />
               </li>
             );
           }
@@ -168,7 +169,7 @@ export function TimelineView({ api, world, onOpen, openEvent, onOpenedEvent, cha
           );
         })}
       </ol>
-      {chaptersOf ? <TimelineChapters story={story} world={world} onOpenEvent={setEditing} /> : null}
+      {chaptersOf ? <TimelineChapters story={story} world={world} onOpenEvent={setEditing} onOpenChapter={onOpenChapter} /> : null}
     </div>
   );
 }

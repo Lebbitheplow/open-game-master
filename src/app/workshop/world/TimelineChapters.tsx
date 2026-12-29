@@ -1,6 +1,6 @@
 "use client";
 
-import { BookmarkCheck, BookmarkPlus, Check, ChevronDown, Link2, X } from "lucide-react";
+import { BookmarkCheck, BookmarkPlus, Check, ChevronDown, Link2, X, BookOpen } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { KitButton } from "@/app/campaigns/[campaignId]/PanelKit";
@@ -201,7 +201,9 @@ export function ClockYearsLine({ story, world }: { story: TimelineStory; world: 
 // One chapter, on the line or in the band: its date, number and title, its
 // act, its summary on a click, and the way to keep it as an event. `when`
 // is its year in the world's calendar, for a chapter on the line.
-export function ChapterCard({ row, when, story, world, onOpenEvent }: { row: ChapterBandRow; when?: YearValue; story: TimelineStory; world: WorldState; onOpenEvent: (event: WorldEvent) => void }) {
+// `onOpenChapter` turns to the Story tab with it open, on a table whose
+// layout can turn to it.
+export function ChapterCard({ row, when, story, world,  void })=>onOpenEvent, onOpenChapter }: { row: ChapterBandRow; when?: YearValue; story: TimelineStory; world: WorldState; onOpenEvent: (event: WorldEvent) => void; onOpenChapter?: (chapterId: string) => void })=> void }) {
   const t = useT();
   const { doc } = world;
   const [shown, setShown] = useState(false);
@@ -238,6 +240,7 @@ export function ChapterCard({ row, when, story, world, onOpenEvent }: { row: Cha
             <BookmarkPlus className="size-3.5" /> {t("Keep as an event")}
           </KitButton>
         )}
+        {onOpenChapter ? <OpenChapterButton onOpen={() => onOpenChapter(row.id)} /> : null}
       </div>
       {year?.conversions ? <p className="text-[11px] text-stone-500">{year.conversions}</p> : null}
       {shown && row.summary ? <p className="mt-1.5 whitespace-pre-wrap text-sm text-stone-300">{row.summary}</p> : null}
@@ -247,7 +250,7 @@ export function ChapterCard({ row, when, story, world, onOpenEvent }: { row: Cha
 
 // The band after the world's events: the chapters with no place among them,
 // in play order.
-export function TimelineChapters({ story, world, onOpenEvent }: { story: TimelineStory; world: WorldState; onOpenEvent: (event: WorldEvent) => void }) {
+ void })=>export function TimelineChapters({ story, world, onOpenEvent, onOpenChapter }: { story: TimelineStory; world: WorldState; onOpenEvent: (event: WorldEvent) => void; onOpenChapter?: (chapterId: string) => void })=> void }) {
   const t = useT();
   const tp = useTp();
   const rows = story.band;
@@ -264,10 +267,21 @@ export function TimelineChapters({ story, world, onOpenEvent }: { story: Timelin
         {rows.map((row) => (
           <li key={row.id} className="relative" data-chapter={row.index}>
             <span className="absolute -left-[1.62rem] top-3.5 size-2.5 rotate-45 border border-amber-400/70 bg-stone-950" aria-hidden="true" />
-            <ChapterCard row={row} story={story} world={world} onOpenEvent={onOpenEvent} />
+            <ChapterCard row={row} story={story} world={world} onOpenEvent={onOpenEvent} onOpenChapter={onOpenChapter} />
           </li>
         ))}
       </ol>
     </section>
+  );
+}
+
+// The way from a chapter on the Timeline to the same chapter in the Story
+// tab, where its highlights are and where it is edited or rewound to.
+function OpenChapterButton({ onOpen }: { onOpen: () => void }) {
+  const t = useT();
+  return (
+    <KitButton tone="small" className="shrink-0" onClick={onOpen} title={t("Open this chapter in Story, with its highlights and its summary")} data-testid="timeline-open-chapter">
+      <BookOpen className="size-3.5" /> {t("Open in Story")}
+    </KitButton>
   );
 }
