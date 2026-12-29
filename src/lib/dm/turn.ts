@@ -221,7 +221,7 @@ import { answerModelCall, CARDS_OUT, forgetRefusals, PARKED, resolveModelCall, W
 import { argsObject, calledToolNames, companionQuestionTurn, ENCOUNTER_NAMES, linesOf, loadContext, MUTATION_NAMES, playerLinesSinceDm, proseOnlyTools, recentGmNarrations, recentRollsShown, rememberToolsSent, turnCalls, type TurnContext, turnLines, turnRolls } from "@/lib/dm/turn-context";
 import { bindTurn, type CarriedTurn, haltOpeningTurn, type OpeningTurn, openTurn } from "@/lib/dm/turn-open";
 import { buildMapText } from "@/lib/dm/turn-encounter-state";
-import { cardReply, cardsPlayed, cardsToSettle, directCardKey, directCards, giveCardsBack } from "@/lib/dm/turn-cards";
+import { cardReply, cardRolledHere, cardsPlayed, cardsToSettle, directCardKey, directCards, giveCardsBack } from "@/lib/dm/turn-cards";
 import { castFillsArea, castListed, castSlotlessFor, ritualReadingHint, runItemCall } from "@/lib/dm/turn-casts";
 import { compactToolsThatFit, dmTurnToolCatalogue, dmTurnTools, dmTurnTuning, handleMoreTools, keepsToolsThroughFightEnd, keepsToolsThroughFightStart, modelCallArguments, offersTool } from "@/lib/dm/turn-tools";
 import { finalize, warmNextTurnFor } from "@/lib/dm/turn-finalize";
@@ -2159,9 +2159,12 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // The last turn's paragraph said again, with no tool: the player's new
       // action never happened. Held back, and the model is sent once to
       // resolve it and narrate what is new (src/lib/dm/narration-tidy-logic.ts).
+      // Not when dice fell for a card the engine played: that roll is what the
+      // reply tells, however like the last blow it reads (arc run 2026-12-28, #90).
       if (
         !finalCall &&
         !repeatNudged &&
+        !cardRolledHere(turn) &&
         !toolCalls.length &&
         narration &&
         turn.narrationParts[turn.narrationParts.length - 1] === narration &&
