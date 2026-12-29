@@ -141,6 +141,23 @@ test("a copy handed a weapon keeps its own bonus and modifier, its other attacks
   assert.equal(withKitWeapon(wolf, weapon("Spear")), wolf);
 });
 
+test("a Multiattack and a legendary action that name the old weapon name the new one", () => {
+  const captain = block({
+    traits: ["Multiattack: The captain makes two scimitar attacks and one Shortbow attack.", "Parry: It adds 2 to its AC."],
+    fullLegendary: ["Cut. The captain makes one scimitar attack."],
+    attacksPerTurn: 2,
+  });
+  const armed = withKitWeapon(captain, weapon("Light Hammer"));
+  assert.deepEqual(armed.traits, ["Multiattack: The captain makes two light hammer attacks and one Shortbow attack.", "Parry: It adds 2 to its AC."]);
+  assert.deepEqual(armed.fullLegendary, ["Cut. The captain makes one light hammer attack."]);
+  assert.deepEqual(withKitWeapon(block({ traits: ["Scimitars: It carries two."] }), weapon("Mace")).traits, ["Maces: It carries two."]);
+  // The lines go with the weapon when the prize changes hands.
+  const holder = withKitWeapon(captain, weapon("Longsword"), true);
+  const handed = prizeHandedOver(armed, holder);
+  assert.match(handed.leader.traits[0], /two longsword attacks/);
+  assert.match(handed.holder.traits[0], /two light hammer attacks/);
+});
+
 test("the prize is the one weapon better than the rest, and there is none among equals", () => {
   assert.equal(prizeOf([weapon("Club"), weapon("Spear"), weapon("Longsword")]).name, "Longsword");
   assert.equal(prizeOf([weapon("Spear"), weapon("Mace")]), null);

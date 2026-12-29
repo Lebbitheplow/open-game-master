@@ -29,7 +29,7 @@
 import type { EnemyAttack, EnemyStats, RoutineStep } from "@/lib/bestiary/statblock";
 import { parseAttack, type RawAttackRow } from "@/lib/bestiary/attack-parse";
 import { onlyTwoHanded } from "@/lib/bestiary/attack-text";
-import { phraseOffsets, textKey } from "@/lib/language/text-logic";
+import { namesPattern, phraseOffsets, textKey } from "@/lib/language/text-logic";
 import { pluralForms } from "@/lib/srd/name-forms";
 import { SRD_WEAPONS, weaponNamed, type SrdWeapon } from "@/lib/srd/weapons";
 
@@ -128,9 +128,32 @@ function renamedRoutines(routines: RoutineStep[][] | undefined, from: string, to
   return routines?.map((routine) => routine.map((step) => (textKey(step.attack) === textKey(from) ? { ...step, attack: to } : step)));
 }
 
+// The lines of a block that name the weapon replaced name the new one, in
+// the number and the case each was written in: a Multiattack that counts
+// "two scimitar attacks" counts the spear's (enemy-profile.ts), and a
+// legendary "makes one scimitar attack" is still an attack it has.
+function renamedLines(lines: string[], from: string, to: string): string[] {
+  const forms = pluralForms(from).map((form, index) => ({ form, to: pluralForms(to)[index] ?? to }));
+  return lines.map((line) =>
+    line.replace(namesPattern(forms.map((entry) => entry.form), "giu"), (found) => {
+      const name = forms.find((entry) => textKey(entry.form) === textKey(found))?.to ?? to;
+      return found === found.toLowerCase() ? name.toLowerCase() : name;
+    }),
+  );
+}
+
+// Those lines of a block: what it is told of an attack besides the attack.
+function renamedText(stats: EnemyStats, from: string, to: string): Partial<EnemyStats> {
+  return {
+    traits: renamedLines(stats.traits, from, to),
+    ...(stats.fullTraits ? { fullTraits: renamedLines(stats.fullTraits, from, to) } : {}),
+    ...(stats.fullLegendary ? { fullLegendary: renamedLines(stats.fullLegendary, from, to) } : {}),
+  };
+}
+
 // A block with one weapon swapped in: the attack it replaces written again
 // (its place in the list kept, so the block's first attack stays its first),
-// the routines that named it renamed, and the weapon noted. The block
+// the routines and the lines that named it renamed, and the weapon noted. The block
 // itself when the weapon cannot be handed to this creature.
 export function withKitWeapon(stats: EnemyStats, weapon: SrdWeapon, prize = false): EnemyStats {
   const replaced = attackReplaced(stats.attacks, weapon);
@@ -143,6 +166,7 @@ export function withKitWeapon(stats: EnemyStats, weapon: SrdWeapon, prize = fals
   const routines = renamedRoutines(stats.routines, replaced.name, written.name);
   return {
     ...stats,
+    ...renamedText(stats, bareName(replaced.name), written.name),
     attacks: stats.attacks.map((attack) => (attack === replaced ? written : attack)),
     ...(routines ? { routines } : {}),
     kit: { weapon: weapon.name, ...(prize ? { prize: true as const } : {}) },
@@ -212,14 +236,22 @@ export function kitName(name: string, weapon: Pick<SrdWeapon, "name">): string {
 // creatures exist (template-apply.ts), after the lots were thrown, so the
 // copy the lot gave the prize hands it to the leader and takes the
 // leader's weapon. Only what a weapon is moves: the attacks, the routines
-// that name them, and the note of what is carried. Null when there is
+// and lines that name them, and the note of what is carried. Null when there is
 // nothing to hand over: the leader holds it already, or was armed from no
 // kit (another kind of creature, which leads in its own arms).
 export function prizeHandedOver(leader: EnemyStats, holder: EnemyStats): { leader: EnemyStats; holder: EnemyStats } | null {
   if (!leader.kit || leader.kit.prize || !holder.kit?.prize) {
     return null;
   }
-  // Both are one kind, so a routine is on both blocks or on neither.
-  const arms = (to: EnemyStats, from: EnemyStats): EnemyStats => ({ ...to, attacks: from.attacks, ...(from.routines ? { routines: from.routines } : {}), kit: from.kit });
+  // Both are one kind, so a line or a routine is on both blocks or on neither.
+  const arms = (to: EnemyStats, from: EnemyStats): EnemyStats => ({
+    ...to,
+    attacks: from.attacks,
+    traits: from.traits,
+    ...(from.fullTraits ? { fullTraits: from.fullTraits } : {}),
+    ...(from.fullLegendary ? { fullLegendary: from.fullLegendary } : {}),
+    ...(from.routines ? { routines: from.routines } : {}),
+    kit: from.kit,
+  });
   return { leader: arms(leader, holder), holder: arms(holder, leader) };
 }
