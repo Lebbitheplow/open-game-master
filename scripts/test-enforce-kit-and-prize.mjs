@@ -179,7 +179,17 @@ await test("a player's line, the board and a hidden copy's secret go by the name
 });
 
 await test("a spear lying in the scene is a thing to use, though a copy that shows a spear is in the fight", async () => {
+  // The dice of this start are named, since two of them decided the case by
+  // chance. The lot for the prize's holder falls as it will; each of the other
+  // five draws the second of clubs and spears, so a spear is in the fight (one
+  // start in thirty-two fielded none). Then initiative: the raiders' one die
+  // low and the four heroes' high, so no raider is due before the hero. When
+  // the raiders rolled above every hero and Sword was the first hero after
+  // them, the turn given below was still held for their pass, and the action
+  // was refused as "act before Sword".
+  world.dice(null, 2, 2, 2, 2, 2, 1, 20, 20, 20, 20);
   await start([{ monster: "Ash Raider", count: 6 }]);
+  assert.equal(world.clearDice(), 0, "a named die went unrolled: the start throws other dice now");
   const armed = side().find((enemy) => enemy.stats.kit.weapon === "Spear");
   assert.ok(armed);
   kit.openField();
