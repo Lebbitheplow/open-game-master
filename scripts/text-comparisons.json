@@ -4012,7 +4012,7 @@
     "lib/dm/damage-logic.ts#str-key": [["key",1,"damage type key lookup table"]],
     "lib/srd/index.ts#str-key": [["key",1,"SRD table key lookup"]],
     "lib/dm/faction-logic.ts#str-key": [["key",1,"faction attitude key lookup"]],
-    "lib/battlemap/skins.ts#str-key": [["key",1,"battlemap skin key lookup"]],
+    "lib/battlemap/skins.ts#str-key": [["key",2,"battlemap skin key lookup"]],
     "lib/dm/personality-labels.ts#str-key": [["key",1,"GM personality key lookup"]],
     "lib/battlemap/hand-display.ts#str-key": [["key",1,"the Level Up add-on's two tracks, by name (engine vocabulary)"],["key",3,"hand display key lookup tables"],["key",1,"a spell effect word a sheet keeps (blessed, hasted), keyed to the spell that lays it so the spells table names it (EFFECT_SPELL)"]],
     "lib/battlemap/hand-summon.ts#str-key": [["key",1,"hand summon key lookup"]],

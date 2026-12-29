@@ -465,6 +465,18 @@ export function mapSkinKey(skin: MapSkin | null | undefined): string {
   return `${own.id}:${SKIN_CHARS.map((char) => own.bind[char] ?? "").join(",")}`;
 }
 
+// The scenes with a skin of their own. A theme is only as fine as "interior",
+// whose default is the stone dungeon, so a brawl in a taproom was fought among
+// weapon racks and cannons.
+const SKIN_BY_SCENE: Record<string, string> = { tavern: "tavern", tavern_quiet: "tavern" };
+
+// What a new fight's map wears for its scene, or null for the theme's default.
+// A setting with skins of its own keeps them: its bar is no fantasy taproom.
+export function sceneSkin(genre: string | null | undefined, scene: string | null | undefined): MapSkin | null {
+  const id = scene ? SKIN_BY_SCENE[scene] : undefined;
+  return id && !skinFor(genre, "interior").genre ? { id, bind: {} } : null;
+}
+
 // The skin a map is painted with: the one it names (else the default for its
 // setting and theme) with its overrides laid over. `catalogue` maps a
 // material id to its category; when given, an override that is not in it, or

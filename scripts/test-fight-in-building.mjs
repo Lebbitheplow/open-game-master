@@ -12,6 +12,7 @@ import { suite } from "./lib/enforce-harness.mjs";
 const { test, finish } = suite("test-fight-in-building");
 
 const { BUILDING_SIDES, MAX_OPENINGS, buildingSkin, drawBuilding, holdsBuilding } = await import("../src/lib/battlemap/building.ts");
+const { sceneSkin } = await import("../src/lib/battlemap/skins.ts");
 const { CLOSE_OPENING_TILES, fnv1a, generateBattleMap, sceneTheme, tilesBetweenSides } = await import("../src/lib/battlemap/generate.ts");
 const { TERRAIN, blocksMove, blocksMoveFor, blocksSight, moveCost, tileIndex } = await import("../src/lib/battlemap/types.ts");
 const { footprintTiles } = await import("../src/lib/battlemap/footprint.ts");
@@ -530,6 +531,22 @@ await test("a large creature on the roster gets a door it can squeeze through", 
 await test("the other settings' field skins keep their own built walls", () => {
   assert.deepEqual(buildingSkin(null, "field").bind, { "#": "wall-wood-log", "+": "door-wood-plain" });
   assert.equal(buildingSkin("cyberpunk", "field"), null);
+});
+
+await test("a fight in a taproom is painted as a tavern, not as the stone dungeon with its cannons", async () => {
+  for (const scene of ["tavern", "tavern_quiet"]) {
+    const result = await world.invoke("start_encounter", { enemies: [{ monster: "goblin" }], scene });
+    assert.equal(result.ok, true, result.error);
+    assert.deepEqual(boardNow().map.skin, { id: "tavern", bind: {} });
+    close();
+  }
+  const dungeon = await world.invoke("start_encounter", { enemies: [{ monster: "goblin" }], scene: "prison" });
+  assert.equal(dungeon.ok, true, dungeon.error);
+  assert.deepEqual(boardNow().map.skin, { id: "", bind: {} });
+  close();
+  assert.equal(sceneSkin("fantasy", "tavern").id, "tavern");
+  assert.equal(sceneSkin("cyberpunk", "tavern"), null, "a setting with skins of its own keeps them");
+  assert.equal(sceneSkin(null, null), null);
 });
 
 await test("the GM is told when to use it, and the compact cut keeps what the engine reads", () => {
