@@ -38,6 +38,9 @@ export type CompanyRow = {
 const COMPANY_REF = /^(?:homebrew:[\w-]{1,80}|homebrew:@monster:[^:\r\n]{1,80}|[a-z0-9][a-z0-9-]{0,79})$/;
 
 const isJob = (value: unknown): value is CompanyJob => (COMPANY_JOBS as readonly unknown[]).includes(value);
+// For the places a job is kept outside a company: a prepared fight's plan
+// and a fight's own creatures.
+export const isCompanyJob = isJob;
 const isSize = (value: unknown): value is CompanySize => (COMPANY_SIZES as readonly unknown[]).includes(value);
 
 // The list as it is kept. A row that names no creature is dropped; a

@@ -15,7 +15,8 @@ const { createHomebrewMonster } = await import("../src/lib/bestiary/homebrew-mon
 const { draftFromCr } = await import("../src/lib/bestiary/monster-draft.ts");
 const { resolveMonster } = await import("../src/lib/bestiary/index.ts");
 const { jobFromStats } = await import("../src/lib/workshop/company-logic.ts");
-const { expandRoster, parseRoster, checkRoster } = await import("../src/lib/dm/encounter-template-logic.ts");
+const { expandRoster, parseRoster, checkRoster, normalizeTemplateExtras, jobFor } = await import("../src/lib/dm/encounter-template-logic.ts");
+const { COMPANY_JOBS } = await import("../src/lib/worldforge/company.ts");
 const { exportWorkshopBundle, importWorkshopBundle } = await import("../src/lib/db/workshop-bundle.ts");
 const { readBundle } = await import("../src/lib/workshop/bundle.ts");
 const { createWorkshop } = await import("../src/lib/db/workshops.ts");
@@ -148,6 +149,16 @@ await test("A prepared fight is filled from the faction: a roster the fight take
   } else {
     assert.equal(roster.leaderSlot, null);
   }
+  // Each line's job goes with the roster (issue 1500, the jobs in the
+  // fight): the author's where they gave one, the stat block's where they
+  // did not, and the plan keeps it for every copy of the line.
+  assert.deepEqual(roster.jobs.map((entry) => entry.monster), roster.enemies.map((row) => row.monster));
+  assert.ok(roster.jobs.every((entry) => COMPANY_JOBS.includes(entry.job)), JSON.stringify(roster.jobs));
+  if (slugs.includes(ref(warden))) {
+    assert.equal(roster.jobs.at(-1).job, "leader");
+  }
+  const plan = normalizeTemplateExtras({ jobs: roster.jobs }, slots.length);
+  assert.deepEqual(slots.map((slot) => jobFor(plan, slot.monster)), roster.enemies.flatMap((row, at) => new Array(row.count).fill(roster.jobs[at].job)));
 });
 
 await test("The fill answers only who may prepare here, and says what it cannot fill from.", async () => {

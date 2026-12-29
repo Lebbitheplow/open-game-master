@@ -61,6 +61,10 @@ export type CompanyFill = {
   // Rows of the company left at home so the fight fits, by the creature's
   // roster line, in the author's order.
   left: string[];
+  // The job of each creature fielded, for the fight's plan to keep
+  // (encounter-template-logic.ts TemplateExtras.jobs): the engine plays a
+  // creature by it (src/lib/dm/intent.ts standoffAttack).
+  jobs: Array<{ monster: string; job: CompanyJob }>;
   plan: FitPlan;
 };
 
@@ -99,6 +103,7 @@ export function fillFromCompany(units: readonly CompanyUnit[], levels: number[],
     rows,
     leaderSlot: leader < 0 ? null : rows.slice(0, leader).reduce((sum, row) => sum + row.count, 0),
     left: units.slice(kept).map((unit) => unit.monster),
+    jobs: units.slice(0, kept).map((unit) => ({ monster: unit.monster, job: unit.job })),
     plan,
   };
 }

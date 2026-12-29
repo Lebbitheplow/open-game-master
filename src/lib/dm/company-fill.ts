@@ -3,7 +3,7 @@ import { getFaction } from "@/lib/db/factions";
 import { getLoreEntry } from "@/lib/db/lore";
 import { companyUnits } from "@/lib/db/world-company";
 import { getWorldDoc, hasWorldDoc } from "@/lib/db/world-forge";
-import type { TemplateEnemy } from "@/lib/dm/encounter-template-logic";
+import type { TemplateEnemy, TemplateJob } from "@/lib/dm/encounter-template-logic";
 import { partyLevelsFor } from "@/lib/dm/party-budget";
 import { fillFromCompany } from "@/lib/workshop/company-logic";
 import type { FitWant } from "@/lib/workshop/fit-fight-logic";
@@ -48,6 +48,11 @@ export type CompanyRoster = {
   name: string;
   enemies: TemplateEnemy[];
   leaderSlot: number | null;
+  // Each fielded creature's job, as its author gave it or, where they did
+  // not say, as its stat block read on the day of the fill. Read once, here:
+  // the fight keeps what it was filled with, and a copy in a fight never
+  // reads a stat block for its job.
+  jobs: TemplateJob[];
   // Creatures of the company left at home so the fight fits, and how many
   // rows name a creature this table no longer has.
   left: string[];
@@ -71,5 +76,5 @@ export function fillFromFaction(campaign: Campaign, ref: string): CompanyRoster 
   const levels = partyLevelsFor(campaign);
   const fill = fillFromCompany(units, levels, FILL_WANT);
   if (!fill) return { refused: "gone" };
-  return { name: source.name, enemies: fill.rows, leaderSlot: fill.leaderSlot, left: fill.left, missing, fits: fill.plan.fits, party: levels.length };
+  return { name: source.name, enemies: fill.rows, leaderSlot: fill.leaderSlot, jobs: fill.jobs, left: fill.left, missing, fits: fill.plan.fits, party: levels.length };
 }

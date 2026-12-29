@@ -24,6 +24,7 @@ import { isConditionNamed } from "@/lib/srd/feature-names";
 import { pickedGender } from "@/lib/actor-sex-logic";
 import { drainedBlock } from "@/lib/srd/creature-drain-logic";
 import { keepNew, keepRow } from "@/lib/db/turn-rows";
+import { isCompanyJob, type CompanyJob } from "@/lib/worldforge/company";
 
 // Server-authoritative combat state. Enemy HP lives here and changes ONLY
 // through the encounter tools; the AI DM narrates from tool results, never
@@ -224,6 +225,10 @@ export type EncounterEnemy = {
   // reads it before any challenge rating). Set as the fight opens and never
   // after.
   leads?: true;
+  // Its job in its side, when its prepared fight was filled from a usual
+  // company (issue 1500, src/lib/dm/intent.ts standoffAttack). Set as the
+  // fight opens and never after.
+  job?: CompanyJob;
   createdAt: string;
   updatedAt: string;
 };
@@ -286,6 +291,7 @@ type EnemyRow = {
   broken?: number | null;
   rallied?: number | null;
   leads?: number | null;
+  company_job?: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -413,6 +419,7 @@ function mapEnemy(row: EnemyRow): EncounterEnemy {
     ...(row.broken ? { broken: true as const } : {}),
     ...(row.rallied ? { rallied: true as const } : {}),
     ...(row.leads ? { leads: true as const } : {}),
+    ...(isCompanyJob(row.company_job) ? { job: row.company_job } : {}),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -1041,6 +1048,14 @@ export function nameEnemyLeader(encounterId: string, enemyId: string) {
   getDatabase()
     .prepare(`UPDATE encounter_enemies SET leads = CASE WHEN id = ? THEN 1 ELSE 0 END, updated_at = ? WHERE encounter_id = ? AND (id = ? OR leads = 1)`)
     .run(enemyId, nowIso(), encounterId, enemyId);
+}
+
+// The job a creature's prepared fight gives it (template-apply.ts).
+export function setEnemyJob(enemyId: string, job: CompanyJob) {
+  keepRow("encounter_enemies", enemyId);
+  getDatabase()
+    .prepare(`UPDATE encounter_enemies SET company_job = ?, updated_at = ? WHERE id = ?`)
+    .run(job, nowIso(), enemyId);
 }
 
 // Whether the table has seen what a disguised creature really is

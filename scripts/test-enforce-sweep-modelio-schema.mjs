@@ -1052,6 +1052,69 @@ for (const table of TABLES) {
     assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
 }
+// A company's jobs in the fight (issue 1500, part 2: "the ranged keep back,
+// the caster stays behind the line"): the same busiest table with every
+// enemy an archer by its job, as a fight filled from a usual company fields
+// them. The engine plays by the job where it picks an attack
+// (src/lib/dm/job-swing.ts) and the storyteller is told nothing it was not
+// told before: the row's job is in no line of the game state, and no tool
+// and no field names it.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { listEnemies, setEnemyJob } = await import("../src/lib/db/encounters.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const measure = async (job) => {
+    const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+    const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+    model.pointAt(tableWorld);
+    await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+    if (job) {
+      // As a prepared fight's plan marks them (src/lib/dm/template-apply.ts).
+      for (const enemy of listEnemies(tableWorld.encounter().id)) {
+        setEnemyJob(enemy.id, job);
+      }
+    }
+    const jobs = listEnemies(tableWorld.encounter().id).map((enemy) => enemy.job ?? null);
+    model.script([reply({ text: "The moment holds. What do you do?" })]);
+    await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+    const first = model.requests.find((body) => Array.isArray(body.tools));
+    const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+    tableWorld.close();
+    const sent = first ? JSON.stringify(first.messages) : "";
+    return {
+      profile: turn?.contextTrace?.profile?.name,
+      error: String(turn?.error ?? "").slice(0, 200),
+      jobs,
+      need: first ? requestTokens(first.messages, first.tools) : null,
+      offered: first ? names(first.tools) : [],
+      // The job's own words and the column's name.
+      said: sent.match(/company_job|keeps? back|behind the line|"job"/gi) ?? [],
+      fields: first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /company|job/i.test(name)) : [],
+    };
+  };
+  const plain = await measure(null);
+  const archers = await measure("ranged");
+  const spare = archers.need === null ? null : window - REPLY_FLOOR - archers.need;
+  budgetLines.push(
+    `48K trimmed, four heroes fighting ${archers.jobs.length} enemies that are archers by their job: call ${archers.need} tokens (${plain.need} at a table of its own with no jobs), 0 of them for the jobs, ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:company-jobs", () => {
+    assert.equal(plain.profile, "lean", `a ${window} window plays on the trimmed profile: ${plain.error}`);
+    assert.equal(archers.profile, "lean", `a ${window} window plays on the trimmed profile: ${archers.error}`);
+    assert.ok(plain.need !== null && archers.need !== null, `a turn was refused for room: ${plain.error} ${archers.error}`);
+    assert.ok(archers.jobs.length > 0 && archers.jobs.every((job) => job === "ranged"), "every enemy of the fight the row measures has the job");
+    assert.deepEqual(plain.jobs.filter(Boolean), [], "a fight nobody filled from a company has no jobs");
+    assert.deepEqual(archers.said, [], "no word of a job is in the first call of the turn");
+    assert.deepEqual(archers.fields, [], "a job is no tool and no field of one");
+    assert.deepEqual(archers.offered, plain.offered, "the jobs change which tools the call offers");
+    // Two tables' fights differ by chance (the prepared-fight-notes row), so
+    // the two calls are held to the size of that chance and not to a token.
+    assert.ok(Math.abs(archers.need - plain.need) <= 40, `with jobs the call is ${archers.need} tokens and ${plain.need} without`);
+    assert.ok(spare >= 1_500, `the call is ${archers.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
 // Everything the 0.51 pull requests put in the prompt, at one table: the rows
 // above measure each alone. A private secret and ties from both ends in
 // WorldForge, a leader of a faction, two Workshop languages at full length

@@ -21,7 +21,8 @@ import { publishBattleMapUpdate } from "@/lib/dm/map-tools";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
 import type { MapTheme } from "@/lib/battlemap/generate";
 import { tileIndex, type AmbientLight } from "@/lib/battlemap/types";
-import { describeExtras, fightNote } from "@/lib/dm/encounter-template-logic";
+import { describeExtras, expandRoster, fightNote, jobFor } from "@/lib/dm/encounter-template-logic";
+import { setEnemyJob } from "@/lib/db/encounters";
 import { armTemplateEvents, matchTemplateSlots } from "@/lib/dm/fight-events";
 
 // What a prepared fight brings to the board once the fight exists: its
@@ -89,6 +90,18 @@ export function applyTemplateExtras(campaign: Campaign, userId: string, template
   const named = encounter && extras.leader ? matched.get(extras.leader.slot) : null;
   if (encounter && named) {
     nameEnemyLeader(encounter.id, named.id);
+  }
+  // Each creature's job in the side (issue 1500, part 2), by the roster line
+  // it was made from: on its row, where the engine reads it when it picks
+  // the creature's attack (src/lib/dm/job-swing.ts) and the board its badge.
+  if (encounter && extras.jobs?.length) {
+    for (const slot of expandRoster(template.enemies)) {
+      const enemy = matched.get(slot.slot);
+      const job = enemy ? jobFor(extras, slot.monster) : null;
+      if (enemy && job) {
+        setEnemyJob(enemy.id, job);
+      }
+    }
   }
   if (encounter && hasBoardWork) {
     const map = getBattleMapForEncounter(encounter.id);

@@ -4,7 +4,7 @@ import { Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { KitButton, PanelError } from "@/app/campaigns/[campaignId]/PanelKit";
 import { Select } from "@/components/ui/Select";
-import { formatRoster, type TemplateEnemy } from "@/lib/dm/encounter-template-logic";
+import { formatRoster, type TemplateEnemy, type TemplateJob } from "@/lib/dm/encounter-template-logic";
 import type { EncounterDraft } from "@/app/workshop/encounters/types";
 import { useT } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
@@ -16,7 +16,7 @@ import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 // has no button for it.
 
 type Source = { ref: string; name: string; kind: "faction" | "culture" };
-type Roster = { name: string; enemies: TemplateEnemy[]; leaderSlot: number | null; left: string[]; missing: number; fits: boolean; party: number };
+type Roster = { name: string; enemies: TemplateEnemy[]; leaderSlot: number | null; jobs: TemplateJob[]; left: string[]; missing: number; fits: boolean; party: number };
 
 export function FillFromFaction({ campaignId, value, onChange }: { campaignId: string; value: EncounterDraft; onChange: (next: EncounterDraft) => void }) {
   const t = useT();
@@ -63,10 +63,19 @@ export function FillFromFaction({ campaignId, value, onChange }: { campaignId: s
     // it stands, its own name and hit points, whether it starts hidden) is
     // about another creature now, so it goes with the old roster. The rest
     // of the plan (rewards, phases, events) is the fight's own and stays.
+    // The jobs are the new company's: the engine plays each creature by its
+    // own (src/lib/dm/intent.ts standoffAttack).
     onChange({
       ...value,
       enemies: formatRoster(data.roster.enemies),
-      extras: { ...value.extras, placements: [], hidden: [], overrides: [], leader: data.roster.leaderSlot === null ? null : { slot: data.roster.leaderSlot } },
+      extras: {
+        ...value.extras,
+        placements: [],
+        hidden: [],
+        overrides: [],
+        leader: data.roster.leaderSlot === null ? null : { slot: data.roster.leaderSlot },
+        jobs: data.roster.jobs ?? [],
+      },
     });
     setFilled(data.roster);
     setOpen(false);

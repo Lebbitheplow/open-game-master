@@ -24,6 +24,7 @@ import { textKey } from "@/lib/language/text-logic";
 import { enemyAttackProfile } from "@/lib/dm/enemy-profile";
 import type { CombatSide } from "@/lib/dm/combat-sides-logic";
 import { rallyLeader } from "@/lib/dm/rally-logic";
+import type { CompanyJob } from "@/lib/worldforge/company";
 
 // An attack's kind from its stat block: a spell attack, else whether it
 // reaches at range (a thrown weapon does), else a melee blow.
@@ -123,6 +124,57 @@ export const WITS_WORDS: Record<Wits, string> = {
   ordinary: "Ordinary sense or better: it picks its target and finishes one already hurt that it can reach, without leaving a hero beside it.",
 };
 
+// ---- jobs ----
+
+// A creature's job in its side (issue 1500, part 2: "the ranged keep back,
+// the caster stays behind the line"). The job comes from the usual company
+// its prepared fight was filled from (src/lib/dm/template-apply.ts writes it
+// on the creature's row as the fight opens); a creature with none plays as
+// every creature did before jobs.
+//
+// Two jobs change a turn: ranged and caster keep back. Keeping back is the
+// choice of attack and nothing else: the attack that needs no walk into the
+// line. The walk follows from it, since the server walks a creature only as
+// far as the attack it makes needs (enemy-approach.ts approachTarget): an
+// archer in range shoots from where it stands. The other jobs (line,
+// skirmisher, mounted, leader) are read by nothing here yet.
+export function keepsBack(job: CompanyJob | null | undefined): boolean {
+  return job === "ranged" || job === "caster";
+}
+
+// What the board says of the swing. `beside`: the mark stands beside the
+// creature, where a shot or a spell attack is made at disadvantage (SRD 5.1,
+// Ranged Attacks in Close Combat): kept back no longer, it fights as its
+// block's order has it. `lands`: whether an attack can land on the mark this
+// turn; left out by the badge, which guesses.
+export type StandoffBoard<Attack> = { beside: boolean; lands?: (attack: Attack) => boolean };
+
+// The attack a creature that keeps back makes when none is named, or null
+// to leave the pick as it was: its job is another, the mark is beside it,
+// or its block has nothing made only from afar that serves. A caster reaches
+// for a spell attack before a bow, an archer for the first of either its
+// block lists. A javelin or a dagger is a blow in the hand that can be
+// thrown, and is nobody's way of keeping back.
+//
+// The one reading for the badge on the board (likelyIntent) and the two
+// places the server picks an attack (src/lib/dm/job-swing.ts), so they
+// cannot disagree.
+export function standoffAttack<Attack extends EnemyAttack>(
+  job: CompanyJob | null | undefined,
+  attacks: readonly Attack[],
+  traits: readonly string[],
+  board: StandoffBoard<Attack>,
+): Attack | null {
+  if (!keepsBack(job) || board.beside) {
+    return null;
+  }
+  const afar = attacks.filter((attack) => {
+    const profile = enemyAttackProfile(attack, [...traits]);
+    return !attack.bonusAction && profile.ranged && !profile.melee && (board.lands?.(attack) ?? true);
+  });
+  return (job === "caster" ? afar.find((attack) => attack.spellAttack) : undefined) ?? afar[0] ?? null;
+}
+
 // `moveTiles`: the squares its walk allows, as the board counts them
 // (src/lib/dm/enemy-speed.ts enemyMoveBudget: its flying speed aloft, its
 // Dashes). Without it, its printed speed through its conditions.
@@ -139,6 +191,8 @@ export const WITS_WORDS: Record<Wits, string> = {
 // `holds`: what keeps it from a mark, by the mark's token (Aim below).
 // `lands`: whether a blow reaches that mark this turn, walls and bodies
 // counted (rankAims).
+// `job`: its job in its side, when its prepared fight gave it one
+// (standoffAttack).
 export type IntentActor = {
   stats: Pick<EnemyStats, "attacks" | "speed"> & { traits?: string[] };
   conditions: string[];
@@ -150,6 +204,7 @@ export type IntentActor = {
   sentAt?: string | null;
   holds?: (tokenId: string) => AimHold;
   lands?: (tokenId: string) => boolean;
+  job?: CompanyJob | null;
 };
 // `footprint`: the squares it fills a side, one unless said.
 export type IntentPosition = { id: string; x: number; y: number; footprint?: Footprint };
@@ -325,10 +380,15 @@ export function likelyIntent(
   }
   const tiles = first.tiles ?? 0;
   let attack = attacks[0];
+  // One that keeps back shoots or casts though it could close (issue 1500).
+  // With no board there is no square to be beside.
+  const afar = standoffAttack(enemy.job, attacks, enemy.stats.traits ?? [], { beside: first.tiles !== null && first.tiles <= 1 });
   // The walk's own count, so the board never shows a reach the walk would
   // refuse, nor a hawk's bow when its wings carry it in (issue #621).
   const canClose = tiles <= (enemy.moveTiles ?? enemySpeedTiles(enemy)) + Math.max(1, enemyAttackProfile(attack, enemy.stats.traits ?? []).reachTiles);
-  if (!canClose && attackVerbKind(attack) === "melee") {
+  if (afar) {
+    attack = afar;
+  } else if (!canClose && attackVerbKind(attack) === "melee") {
     attack = attacks.find((entry) => attackVerbKind(entry) !== "melee") ?? attack;
   }
   const expected = expectedDamage(attack.damage);

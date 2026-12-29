@@ -81,6 +81,7 @@ export function viewIntents(input: {
           return foe ? aimHold(enemy, foe) : {};
         },
         lands: landsThisTurn(input, enemy, token, moveTiles),
+        job: enemy.job,
       }];
     }),
     marks: tokens.flatMap((token): IntentProjectionInput["marks"] => {
