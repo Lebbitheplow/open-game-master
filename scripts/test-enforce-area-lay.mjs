@@ -85,6 +85,27 @@ await test("A Fireball at one goblin of a pack with no square is centred on it a
   assert.match(said(out), /caught too/);
 });
 
+await test("A square is not moved off a friend at the price of another foe it held, nor when the player's own card picked it.", async () => {
+  const at = { 0: { x: 1, y: 4 }, 1: { x: 11, y: 4 }, e0: { x: 14, y: 4 }, e1: { x: 10, y: 4 } };
+  const shot = { spell: "Fireball", level: 3, atX: 12, atY: 4 };
+  const { world, sheets, enemies } = await board([WIZARD, SARN], at, { count: 2 });
+  const out = await world.invoke("aoe_damage", { ...shot, casterCharacterId: sheets[0].id, enemyIds: [enemies[0].id] });
+  assert.equal(out.ok, true, out.error);
+  assert.deepEqual(struck(out), [...names(enemies), "Sarnivax"].sort());
+  assert.match(said(out), /Sarnivax and .* caught too/);
+
+  const own = await board([WIZARD, SARN], { ...at, e1: { x: 20, y: 0 } }, { count: 2 });
+  const [ode] = own.sheets;
+  insertCampaignMessage({ seq: allocateSeq(own.world.campaignId),
+    campaignId: own.world.campaignId, authorType: "player", userId: own.world.sheet(ode.id).userId, characterId: ode.id, content: "I cast Fireball there.",
+    intent: { card: "spell", spell: "Fireball", slotLevel: 3, targetKind: "enemy", targetId: own.enemies[0].id, targetName: own.enemies[0].displayName, atX: 12, atY: 4 },
+  });
+  const meant = await own.world.invoke("aoe_damage", { ...shot, casterCharacterId: ode.id, enemyIds: [own.enemies[0].id] });
+  assert.equal(meant.ok, true, meant.error);
+  assert.deepEqual(struck(meant), [own.enemies[0].displayName, "Sarnivax"].sort());
+  assert.doesNotMatch(said(meant), /server moved/);
+});
+
 await test("A cone that cannot reach its foe without burning a friend asks the player first; named with the foe, the friend burns.", async () => {
   const { world, sheets, enemies: [foe] } = await board([WIZARD, SARN], { 0: { x: 3, y: 4 }, 1: { x: 4, y: 4 }, e0: { x: 5, y: 4 } });
   const args = { casterCharacterId: sheets[0].id, spell: "Burning Hands", level: 1, enemyIds: [foe.id] };

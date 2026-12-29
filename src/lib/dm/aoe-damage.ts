@@ -261,6 +261,8 @@ export function handleAoeDamage(
   }
   const laidBy = named && args.spell && args.casterCharacterId && !args.casterEnemyId ? resolveSheetRef(args.casterCharacterId, sheets, sheetsById) : null;
   if (laidBy && args.spell && engineSpell && !freeRepeatOf(campaign, laidBy.id, args.spell)) {
+    const placement = zonePlacement(args);
+    const picked = cardAimOf(campaign.id, laidBy.id, args.spell)?.at;
     const laid = layNamedArea(campaign, encounter, {
       caster: getSheetById(laidBy.id) ?? laidBy,
       spell: args.spell,
@@ -268,7 +270,8 @@ export function handleAoeDamage(
       slotLevel: args.level ?? null,
       enemies: enemyTargets,
       characters: pcTargets,
-      placement: zonePlacement(args),
+      placement,
+      chosen: Boolean(picked && placement.at && picked.x === placement.at.x && picked.y === placement.at.y),
       spared: args.sparedCharacterIds,
     });
     if (laid && "error" in laid) {

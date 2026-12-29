@@ -213,6 +213,8 @@ export function layNamedArea(campaign: Campaign, encounter: Encounter, input: {
   enemies: Array<{ id: string; displayName: string }>;
   characters: Array<{ id: string; name: string }>;
   placement: { at?: XY; toward?: XY };
+  // The placement is the one the player's card picked (card-aim.ts).
+  chosen?: boolean;
   spared?: string[];
 }): LaidArea | ToolError | null {
   const authors = spellAuthorsFor(campaign);
@@ -240,6 +242,7 @@ export function layNamedArea(campaign: Campaign, encounter: Encounter, input: {
     foes: caught.filter((entry) => !entry.friend),
     friends: caught.filter((entry) => entry.friend),
     placement: input.placement,
+    chosen: input.chosen,
     catchesAll: !row || Boolean(row.catchesWhenLaid),
     spares: (ids) => [...sculptedIds(input.caster, spellSchoolFor(input.spell, authors), level, ids, input.spared), ...carefulIds(input.caster, ids, input.spared)],
   });

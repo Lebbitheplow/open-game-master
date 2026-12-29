@@ -7,7 +7,8 @@
 //   - with a square picked, the area is laid there and catches who stands in
 //     it. A creature named outside it is left out, and the answer says so. If
 //     a friend nobody named would burn and a placement beside it holds the
-//     same foes without them, that one is used;
+//     same foes, named or not, without them, that one is used. Not on a square
+//     the player's own card picked: they saw who stood in it;
 //   - with none picked, the area goes where it holds everyone named, or every
 //     foe named when it cannot hold the friends as well: centred on the first
 //     of them, or as near to that as keeps it off a friend. Another foe beside
@@ -77,6 +78,8 @@ export function layPlayersArea(input: {
   foes: Named[];
   friends: Named[];
   placement: Placement;
+  // The placement is the one on the player's own card (card-aim.ts).
+  chosen?: boolean;
   // Whether the area does anything to a creature standing in it as it is laid
   // (a Web does not): one that does catches the unnamed as well.
   catchesAll: boolean;
@@ -196,11 +199,12 @@ export function layPlayersArea(input: {
         retry: true,
       };
     }
-    if (strangers(caught).friends.length && hit.length === wanted.length) {
-      const beside = best([...foes, ...friends].filter((entry) => caught.ids.has(entry.id)), at);
+    const inIt = strangers(caught);
+    if (!input.chosen && inIt.friends.length && hit.length === wanted.length) {
+      const beside = best([...[...foes, ...friends].filter((entry) => caught.ids.has(entry.id)), ...inIt.foes.map((id) => ({ id, name: nameOf(id) }))], at);
       if (beside && !strangers(beside).friends.length) {
         const laid = answer(beside, true, wanted);
-        const from = strangers(caught).friends.map(nameOf);
+        const from = inIt.friends.map(nameOf);
         return { ...laid, notes: [`The server moved ${label}${beside.place.at ? ` to (${beside.place.at.x}, ${beside.place.at.y})` : ""}, where it holds the same creatures without ${listed(from)}.`, ...laid.notes] };
       }
     }
