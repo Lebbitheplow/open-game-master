@@ -24,8 +24,11 @@ import { zoneRowFor, type ZoneNamed } from "@/lib/battlemap/zones-spells";
 import { getBattleMapForEncounter, listStandings } from "@/lib/db/battle-maps";
 import { getEnemy, type Encounter } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
+import { isPetToken, petRefParts } from "@/lib/battlemap/pet-ref";
 import { areaProblem, beyondRange, feetFromCaster, standingIn } from "@/lib/dm/aoe-shape";
 import { sideOf } from "@/lib/dm/combatant";
+import { petOfRef } from "@/lib/dm/pet-on-board";
+import { tilesApart } from "@/lib/dm/board-reach";
 import type { ToolError } from "@/lib/dm/tool-errors";
 
 type Named = { id: string; name: string };
@@ -33,6 +36,8 @@ type Named = { id: string; name: string };
 export type LaidArea = {
   enemyIds: string[];
   characterIds: string[];
+  // The pets it holds on squares of their own, by board ref (pet-ref.ts).
+  petRefs: string[];
   echoes: string[];
   // Where the server put it, when it picked or moved the point itself.
   at?: XY;
@@ -53,7 +58,7 @@ export function zoneAreaShape(spell: ZoneNamed): AreaShape | null {
 }
 
 type Placement = { at?: XY; toward?: XY };
-type Caught = { place: Placement; enemyIds: string[]; characterIds: string[]; echoes: string[]; ids: Set<string> };
+type Caught = { place: Placement; enemyIds: string[]; characterIds: string[]; petRefs: string[]; echoes: string[]; ids: Set<string> };
 
 const listed = (names: string[]) => (names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : (names[0] ?? ""));
 
@@ -102,15 +107,22 @@ export function layPlayersArea(input: {
     return null;
   }
   const casterAt = casterToken ? { x: casterToken.x, y: casterToken.y } : null;
-  const nameOf = (id: string) => getEnemy(id)?.displayName ?? getSheetById(id)?.name ?? id;
-  const isFriend = (id: string) => friends.some((entry) => entry.id === id) || (Boolean(getSheetById(id)) && !getSheetById(id)?.deathSaves?.dead) || (Boolean(getEnemy(id)) && sideOf(encounter, "enemy", id) === "party");
+  const nameOf = (id: string) => getEnemy(id)?.displayName ?? getSheetById(id)?.name ?? petOfRef(id)?.pet.name ?? id;
+  const isFriend = (id: string) => friends.some((entry) => entry.id === id) || (Boolean(getSheetById(id)) && !getSheetById(id)?.deathSaves?.dead) || (Boolean(getEnemy(id)) && sideOf(encounter, "enemy", id) === "party") || (Boolean(petOfRef(id)) && sideOf(encounter, "sheet", id) === "party");
+  // Whoever names a character names the pet at their side with them.
   const named = new Set([...foes, ...friends].map((entry) => entry.id));
+  for (const token of tokens) {
+    const owner = isPetToken(token) ? tokenOf(petRefParts(token.refId)?.ownerId ?? "") : null;
+    if (owner && named.has(owner.refId) && tilesApart(token, owner) <= 1) {
+      named.add(token.refId);
+    }
+  }
 
   const caughtAt = (place: Placement): Caught | null => {
     const cells = blastCells(map, area, { caster: casterAt, ...place });
     if (!cells) return null;
     const inside = standingIn(map.width, tokens, new Set(cells), { skip: area.self ? input.caster.id : null, spareParty: false });
-    return { place, ...inside, ids: new Set([...inside.enemyIds, ...inside.characterIds]) };
+    return { place, ...inside, ids: new Set([...inside.enemyIds, ...inside.characterIds, ...inside.petRefs]) };
   };
   // The creatures nobody named that one placement would catch as well.
   const strangers = (caught: Caught) => {
@@ -118,7 +130,7 @@ export function layPlayersArea(input: {
     const extra = [...caught.ids].filter((id) => !named.has(id));
     const close = extra.filter(isFriend);
     const spared = new Set(input.spares([...friends.map((entry) => entry.id), ...close]));
-    return { friends: close.filter((id) => !spared.has(id)), foes: extra.filter((id) => !isFriend(id) && Boolean(getEnemy(id))) };
+    return { friends: close.filter((id) => !spared.has(id)), foes: extra.filter((id) => !isFriend(id) && Boolean(getEnemy(id) ?? petOfRef(id))) };
   };
   const holds = (caught: Caught, wanted: Named[]) => wanted.every((entry) => caught.ids.has(entry.id));
 
@@ -166,6 +178,7 @@ export function layPlayersArea(input: {
     return {
       enemyIds: caught.enemyIds.filter(takes),
       characterIds: caught.characterIds.filter(takes),
+      petRefs: caught.petRefs.filter(takes),
       echoes: input.catchesAll ? caught.echoes : [],
       ...(moved ? caught.place : {}),
       notes: [

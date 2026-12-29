@@ -263,6 +263,7 @@ export function handleAoeDamage(
   if (laidBy && args.spell && engineSpell && !freeRepeatOf(campaign, laidBy.id, args.spell)) {
     const placement = zonePlacement(args);
     const picked = cardAimOf(campaign.id, laidBy.id, args.spell)?.at;
+    const map = getBattleMapForEncounter(encounter.id);
     const laid = layNamedArea(campaign, encounter, {
       caster: getSheetById(laidBy.id) ?? laidBy,
       spell: args.spell,
@@ -270,6 +271,8 @@ export function handleAoeDamage(
       slotLevel: args.level ?? null,
       enemies: enemyTargets,
       characters: pcTargets,
+      // One with no square of its own (a ridden drake) is where its owner is.
+      pets: petTargets.filter((ref) => map && getTokenByRef(map.id, ref)?.refId === ref).map((ref) => ({ id: ref, name: petOfRef(ref)?.pet.name ?? ref })),
       placement,
       chosen: Boolean(picked && placement.at && picked.x === placement.at.x && picked.y === placement.at.y),
       spared: args.sparedCharacterIds,
@@ -283,6 +286,7 @@ export function handleAoeDamage(
       laidNotes.push(...laid.notes);
       enemyTargets.splice(0, enemyTargets.length);
       pcTargets.splice(0, pcTargets.length);
+      petTargets.splice(0, petTargets.length, ...laid.petRefs);
       for (const id of [...laid.enemyIds, ...laid.characterIds]) {
         addRef(id);
       }
@@ -1020,10 +1024,12 @@ export function handleAoeDamage(
   // (src/lib/dm/aoe-characters.ts).
   // The pets it catches: those it was found or said to hold, and with none
   // said, one at the heel of a character it caught, where the placement the
-  // call names holds it too and the spell affects its kind.
+  // call names holds it too and the spell affects its kind. One ridden has
+  // no square of its own, and is caught with its rider.
   const atHeel = (refId: string): boolean => {
-    const found = petTargets.length || caughtByArea ? null : petOfRef(refId);
-    const token = found && map ? getTokenByRef(map.id, refId) : null;
+    const token = map ? getTokenByRef(map.id, refId) : null;
+    const ridden = Boolean(token) && token?.refId !== refId;
+    const found = (petTargets.length || caughtByArea) && !ridden ? null : petOfRef(refId);
     const leader = found && map ? getTokenByRef(map.id, found.owner.id) : null;
     if (!found || (areaTypes?.length && !areaTypes.some((wanted) => textKey(petCreatureType(found.pet)).includes(textKey(wanted))))) {
       return false;

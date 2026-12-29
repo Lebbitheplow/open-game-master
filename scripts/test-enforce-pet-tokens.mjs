@@ -21,6 +21,7 @@ const { mintSession } = await import("../src/lib/auth.ts");
 const maps = await import("../src/lib/db/battle-maps.ts");
 const moveRoute = await import("../src/app/api/campaigns/[campaignId]/battle-map/move/route.ts");
 const undoRoute = await import("../src/app/api/campaigns/[campaignId]/battle-map/undo/route.ts");
+const { setMount } = await import("../src/lib/db/mounts.ts");
 const boardTools = await import("../src/lib/dm/board.ts");
 void openWorld;
 
@@ -153,19 +154,65 @@ await test("Leaving a foe's reach draws its swing at the pet, not at its owner; 
   owl.world.close();
 });
 
-await test("A blast that takes the pet's square and not its owner's burns the pet alone, and the other way about.", async () => {
-  const at = await atTable({ foe: { x: 20, y: 4 }, ode: { x: 1, y: 4 } });
-  place(at.world, at.ref, 12, 4);
-  at.world.patch(at.ode.id, { pets: [{ ...at.pet(), away: true, immune: "" }] });
-  const hp = at.pet().hp;
-  at.world.dice(1, 1, 1, 1);
-  const out = await at.world.invoke("aoe_damage", { spell: "Shatter", characterId: at.isk.id, origin: { x: 12, y: 4 }, damage: [{ dice: "3d8", type: "thunder" }], save: "con", dc: 15, source: "a shattering note" });
-  at.world.clearDice();
-  assert.ok(out.ok || out.error, "no answer");
-  if (out.ok) {
-    assert.ok((at.pet()?.hp ?? 0) < hp, `Ledger unhurt: ${JSON.stringify(out.result)}`);
+await test("A Fireball burns the pet whose square it takes, whether the call names the foe beside it or nobody, and not its owner across the room.", async () => {
+  for (const named of [false, true]) {
+    const at = await atTable({ foe: { x: 14, y: 4 }, ode: { x: 1, y: 8 }, isk: { x: 0, y: 0 } });
+    // An imp is proof against fire; a mastiff is not.
+    at.world.patch(at.ode.id, { pets: [buildPet(at.world.sheet(at.ode.id), { kind: "other", form: "Mastiff", name: "Brann" })] });
+    settleBoard(at.world.campaignId);
+    const ref = petRef(at.ode.id, "Brann");
+    at.world.patch(at.ode.id, { pets: [{ ...at.pet(), away: true }] });
+    place(at.world, ref, 13, 4);
+    at.world.patch(at.isk.id, { class: "wizard", spellcasting: { ability: "int", slots: { 3: { max: 2, used: 0 } }, known: ["Fireball"], prepared: ["Fireball"], cantrips: [] }, equipment: [{ name: "Component Pouch", qty: 1 }] });
+    holdTurn(at.world, at.isk.id);
+    const out = await at.world.invoke("aoe_damage", { casterCharacterId: at.isk.id, spell: "Fireball", level: 3, atX: 16, atY: 4, ...(named ? { enemyIds: [at.foe.id], characterIds: ["Brann"] } : {}) });
+    assert.equal(out.ok, true, out.error);
+    assert.ok((at.pet()?.hp ?? 0) < 5, `Brann unhurt, named ${named}: ${JSON.stringify(out.result)}`);
     assert.equal(at.world.sheet(at.ode.id).currentHp, 30);
+    // Named by nobody and in the way, it is kept out as any friend is.
+    if (named) {
+      const away = await atTable({ foe: { x: 14, y: 4 }, ode: { x: 13, y: 4 }, isk: { x: 1, y: 4 } });
+      away.world.patch(away.isk.id, { class: "wizard", spellcasting: { ability: "int", slots: { 3: { max: 2, used: 0 } }, known: ["Fireball"], prepared: ["Fireball"], cantrips: [] }, equipment: [{ name: "Component Pouch", qty: 1 }] });
+      away.world.patch(away.ode.id, { pets: [buildPet(away.world.sheet(away.ode.id), { kind: "other", form: "Mastiff", name: "Brann" })] });
+      settleBoard(away.world.campaignId);
+      place(away.world, petRef(away.ode.id, "Brann"), 13, 5);
+      holdTurn(away.world, away.isk.id);
+      const both = await away.world.invoke("aoe_damage", { casterCharacterId: away.isk.id, spell: "Fireball", level: 3, atX: 14, atY: 4, enemyIds: [away.foe.id], characterIds: [away.ode.id] });
+      assert.equal(both.ok, true, both.error);
+      assert.ok((away.pet()?.hp ?? 0) < 5, "the pet at its named owner's heel is unhurt");
+      away.world.close();
+    }
+    at.world.close();
   }
+});
+
+await test("A ridden drake has no square of its own and is caught with its rider.", async () => {
+  for (const named of [false, true]) {
+    const at = await atTable({ foe: { x: 14, y: 4 }, ode: { x: 13, y: 4 }, isk: { x: 1, y: 4 } });
+    at.world.patch(at.ode.id, { pets: [{ ...buildPet(at.world.sheet(at.ode.id), { kind: "other", form: "Mastiff", name: "Brann" }), hp: 40, maxHp: 40 }] });
+    setMount(at.world.campaignId, at.ode.id, { ref: "pet:brann", name: "Brann", speed: 40 });
+    settleBoard(at.world.campaignId);
+    assert.equal(maps.listTokens(mapOf(at.world).id).some((token) => token.refId === petRef(at.ode.id, "Brann")), false, "it has a square");
+    at.world.patch(at.isk.id, { class: "wizard", spellcasting: { ability: "int", slots: { 3: { max: 2, used: 0 } }, known: ["Fireball"], prepared: ["Fireball"], cantrips: [] }, equipment: [{ name: "Component Pouch", qty: 1 }] });
+    holdTurn(at.world, at.isk.id);
+    const out = await at.world.invoke("aoe_damage", { casterCharacterId: at.isk.id, spell: "Fireball", level: 3, atX: 14, atY: 4, ...(named ? { enemyIds: [at.foe.id], characterIds: [at.ode.id] } : {}) });
+    assert.equal(out.ok, true, out.error);
+    assert.ok(at.pet().hp < 40, `the drake is unhurt, named ${named}: ${JSON.stringify(out.result)}`);
+    at.world.close();
+  }
+});
+
+await test("A pet nobody named is kept out of a friend's Fireball like any friend.", async () => {
+  const at = await atTable({ foe: { x: 14, y: 4 }, ode: { x: 1, y: 8 } });
+  at.world.patch(at.ode.id, { pets: [{ ...buildPet(at.world.sheet(at.ode.id), { kind: "other", form: "Mastiff", name: "Brann" }), away: true }] });
+  settleBoard(at.world.campaignId);
+  place(at.world, petRef(at.ode.id, "Brann"), 13, 4);
+  at.world.patch(at.isk.id, { class: "wizard", spellcasting: { ability: "int", slots: { 3: { max: 2, used: 0 } }, known: ["Fireball"], prepared: ["Fireball"], cantrips: [] }, equipment: [{ name: "Component Pouch", qty: 1 }] });
+  holdTurn(at.world, at.isk.id);
+  const out = await at.world.invoke("aoe_damage", { casterCharacterId: at.isk.id, spell: "Fireball", level: 3, enemyIds: [at.foe.id], atX: 14, atY: 4 });
+  assert.equal(out.ok, true, out.error);
+  assert.equal(at.pet().hp, 5);
+  assert.match(JSON.stringify(out.result), /moved Fireball.*without Brann/);
   at.world.close();
 });
 

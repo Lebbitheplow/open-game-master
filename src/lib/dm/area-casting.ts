@@ -22,6 +22,7 @@ import { zoneRowFor, type ZoneNamed } from "@/lib/battlemap/zones-spells";
 import { budgetApplies } from "@/lib/dm/action-budget";
 import { areaProblem, creaturesInBlast, creaturesInLaidZone, spellAreaShape, type AreaShape, type Standing } from "@/lib/dm/aoe-shape";
 import { areaAtSlot } from "@/lib/battlemap/area-shape";
+import { petRefParts } from "@/lib/battlemap/pet-ref";
 import type { XY } from "@/lib/battlemap/types";
 import { layPlayersArea, zoneAreaShape, type LaidArea } from "@/lib/dm/area-lay";
 import { sculptedIds } from "@/lib/dm/caster-features";
@@ -212,6 +213,8 @@ export function layNamedArea(campaign: Campaign, encounter: Encounter, input: {
   slotLevel: number | null;
   enemies: Array<{ id: string; displayName: string }>;
   characters: Array<{ id: string; name: string }>;
+  // The pets it names on squares of their own, by board ref (pet-ref.ts).
+  pets?: Array<{ id: string; name: string }>;
   placement: { at?: XY; toward?: XY };
   // The placement is the one the player's card picked (card-aim.ts).
   chosen?: boolean;
@@ -228,6 +231,7 @@ export function layNamedArea(campaign: Campaign, encounter: Encounter, input: {
   const everyone = [
     ...input.enemies.map((enemy) => ({ id: enemy.id, name: enemy.displayName, friend: side("enemy", enemy.id) })),
     ...input.characters.map((sheet) => ({ id: sheet.id, name: sheet.name, friend: side("sheet", sheet.id) })),
+    ...(input.pets ?? []).map((pet) => ({ ...pet, friend: side("sheet", pet.id) })),
   ];
   const area = { ...areaAtSlot(printed, input.slotLevel), self: printed.self || facts?.range.kind === "self" };
   // The caster of an area that starts at them is never in it.
@@ -244,7 +248,11 @@ export function layNamedArea(campaign: Campaign, encounter: Encounter, input: {
     placement: input.placement,
     chosen: input.chosen,
     catchesAll: !row || Boolean(row.catchesWhenLaid),
-    spares: (ids) => [...sculptedIds(input.caster, spellSchoolFor(input.spell, authors), level, ids, input.spared), ...carefulIds(input.caster, ids, input.spared)],
+    // A pet has no place on the casting's list of the spared: it makes its save.
+    spares: (all) => {
+      const ids = all.filter((id) => !petRefParts(id));
+      return [...sculptedIds(input.caster, spellSchoolFor(input.spell, authors), level, ids, input.spared), ...carefulIds(input.caster, ids, input.spared)];
+    },
   });
 }
 

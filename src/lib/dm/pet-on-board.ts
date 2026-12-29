@@ -32,6 +32,11 @@ export function petNamedOn(sheets: readonly CharacterSheet[], wanted: string): s
   return owner ? petRef(owner.id, ref) : null;
 }
 
+// Whether the argument door (arg-coerce.ts doorArgs) lets a pet's name through
+// a list of character ids: an area's, whose handler (aoe-damage.ts) reads it.
+export const petInArea = (tool: string, key: string, ref: string, sheets: readonly CharacterSheet[]): boolean =>
+  tool === "aoe_damage" && key === "characterIds" && petNamedOn(sheets, ref) !== null;
+
 // Its bond's own size (a drake grown by Bond of Fang and Scale), else its
 // form's: a dire wolf fills four squares at its ranger's side as at a foe's.
 export const petSize = (pet: Pick<SheetPet, "size" | "form">): string => (pet.size ?? findShapeForm(pet.form)?.size ?? "Medium").toLowerCase();
