@@ -16098,7 +16098,7 @@
     "Extra Attack: this cantrip can take the place of one attack of your Attack action.": "Attaque supplémentaire : ce sort mineur peut remplacer une attaque de ton action Attaquer.",
     "No slot: {cost} {resource} a cast, {left} more until a short rest.": "Sans emplacement. Coût par lancement : {cost} ({resource}). Lancements restants avant un repos court : {left}.",
     "No slot: {cost} {resource} a cast, {left} more until a long rest.": "Sans emplacement. Coût par lancement : {cost} ({resource}). Lancements restants avant un repos long : {left}.",
-    "Great Weapon Master's bonus attack follows a melee critical hit, or dropping a creature to 0 hit points with a melee weapon, on this turn.": "Maître des armes à deux mains : tu ne peux attaquer en action bonus qu’après avoir réussi un coup critique au corps à corps, ou fait tomber une créature à 0 point de vie avec une arme de corps à corps, ce tour-ci.",
+    "Great Weapon Master's bonus attack follows a melee critical hit, or dropping a creature to 0 hit points with a melee weapon, on this turn.": "Maître des armes à deux mains : tu ne peux attaquer en action bonus qu’après avoir réussi un coup critique au corps à corps, ou fait descendre les points de vie d’une créature à 0 avec une arme de corps à corps, durant le tour en cours.",
     "Tap the board where it begins.": "Touche le plateau là où la zone commence.",
     "Tap again to start over.": "Touche à nouveau pour recommencer.",
     "Tap where it reaches to, or leave it as a square around that point.": "Touche le point jusqu’où la zone s’étend, ou garde un carré autour du premier point.",
