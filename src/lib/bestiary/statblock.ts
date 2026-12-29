@@ -8,6 +8,7 @@ import { multiattackOf, parseMultiattackCount, type RoutineStep } from "@/lib/be
 import { asNumber, asString, formatSpeed, lairOptionsOf, parseBlockExtras, sizeOf, subtypeOf } from "@/lib/bestiary/block-fields";
 import { hitDiceText, readHitDice } from "@/lib/bestiary/hit-points-logic";
 import { parseAttack } from "@/lib/bestiary/attack-parse";
+import type { LeadWays } from "@/lib/dm/lead-ways-logic";
 import {
   ENGINE_TRAIT_NAMES,
   mergeSpellcasting,
@@ -100,6 +101,10 @@ export type EnemyStats = {
   // storyteller reads it while the creature is in a fight, and no player is
   // shown it. Only on a creature made in the Workshop that has one.
   tactics?: string;
+  // How a side this creature leads is led, where its author says
+  // (src/lib/dm/lead-ways-logic.ts): read by the engine alone, when this is
+  // the creature that leads. Only on a creature made in the Workshop.
+  leadWays?: LeadWays;
   resist: string;
   immune: string;
   vulnerable: string;

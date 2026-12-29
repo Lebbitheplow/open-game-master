@@ -75,6 +75,13 @@ export function addPlayColumns(db: SqliteDatabase) {
     // setEncounterLeaderRead, never by saveEncounter, so a handler holding a
     // stale Encounter cannot take back what a hero found.
     ["leader_read", `TEXT NOT NULL DEFAULT ''`],
+    // How the enemy side is led, as its prepared fight said (issue 1500,
+    // step 4, src/lib/dm/lead-ways-logic.ts): JSON, or '' for a fight that
+    // says nothing. Copied when the fight was deployed, as its notes are, so
+    // a plan edited in the workshop since does not change a fight already
+    // running. Read and written only by getEncounterLeadWays and
+    // setEncounterLeadWays; no client's view and no prompt carries it.
+    ["lead_ways", `TEXT NOT NULL DEFAULT ''`],
     // Once-a-turn and once-a-round marks of features off the turn budget
     // (Grim Harvest, Keeper of Souls, Form of the Beast's bite), as
     // {key: stamp} (src/lib/dm/turn-marks.ts). In the database, so a restart

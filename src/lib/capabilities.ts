@@ -704,6 +704,10 @@ export const SERVER_FEATURES = {
   // `fromChapter` on a Timeline event. An older host drops it unread, so a
   // chapter kept as an event would be offered again for ever.
   chapterEvents: true,
+  // How a side is led, as its author says (src/lib/dm/lead-ways-logic.ts):
+  // `leadWays` on a Workshop monster's block and on a prepared fight's plan.
+  // An older host drops both unread, so the pickers wait for this flag.
+  leadWays: true,
   // Hidden things on the map (src/lib/dm/board-secrets.ts): the console's
   // "hidden" word on a fight's enemy lines, hidden props on a prepared map,
   // hidden pins on the region map. An older host reads "hidden" as part of

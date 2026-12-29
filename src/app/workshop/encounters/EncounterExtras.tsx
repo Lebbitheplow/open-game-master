@@ -20,6 +20,9 @@ import { appendDictation } from "@/lib/dictation";
 import { useT } from "@/lib/locale";
 import { EncounterEvents } from "@/app/workshop/encounters/EncounterEvents";
 import { groundMapOf } from "@/app/workshop/encounters/EncounterGround";
+import { LeadWaysFields } from "@/app/workshop/LeadWaysFields";
+import { saysLeadWays } from "@/lib/dm/lead-ways-logic";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
 // The rest of a prepared fight (docs/workshop-parity-audit.md phase 13):
 // where each enemy starts on the linked map, where the party comes in, who
@@ -50,6 +53,9 @@ export function EncounterExtras({
   const [placing, setPlacing] = useState<number | null>(null);
   const set = (patch: Partial<TemplateExtras>) => onChange({ ...value, ...patch });
   const canPlace = Boolean(map?.terrain && map.width && map.height);
+  // An older host drops the answers unread, so the pickers wait for one
+  // that keeps them.
+  const offersLeadWays = hostOffers(useCapabilities(), "leadWays");
 
   const overrideFor = (slot: number) => value.overrides.find((entry) => entry.slot === slot);
   const setOverride = (slot: number, patch: { name?: string; hp?: number }) => {
@@ -197,6 +203,16 @@ export function EncounterExtras({
           {t("Link a prepared map above to place each creature on it. Without one the generator seats them.")}
         </p>
       )}
+
+      {/* How the side is led (issue 1500): one creature alone leads nobody,
+          so a roster of one has nothing to say. */}
+      {offersLeadWays && slots.length > 1 ? (
+        <LeadWaysFields
+          of="fight"
+          value={value.leadWays}
+          onChange={(next) => onChange({ ...value, leadWays: saysLeadWays(next) ? next : undefined })}
+        />
+      ) : null}
 
       <SectionHead title={t("What the fight is worth")} glyph="coin-purse" className="mb-0" />
       <Field as="label" label={t("Rewards")}>

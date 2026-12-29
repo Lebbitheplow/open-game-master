@@ -23,6 +23,7 @@ import { averageDetail } from "@/lib/srd/odds";
 import { textKey } from "@/lib/language/text-logic";
 import { enemyAttackProfile } from "@/lib/dm/enemy-profile";
 import type { CombatSide } from "@/lib/dm/combat-sides-logic";
+import type { LeadFalls } from "@/lib/dm/lead-ways-logic";
 import { rallyLeader } from "@/lib/dm/rally-logic";
 
 // An attack's kind from its stat block: a spell attack, else whether it
@@ -106,11 +107,13 @@ export function witsOf(intelligence: number | null | undefined, led: boolean): W
 // the party's side is not in `side` at all. It lifts itself with the rest:
 // a creature others look to does not fight as a rabble while it commands.
 // `side`: every enemy fighting on that side, fallen ones included, as morale
-// reads it.
+// reads it. `falls`: where the side's author said the next one takes over
+// when its leader falls (lead-ways-logic.ts), that one lifts them in turn.
 export function standingLeader(
   side: ReadonlyArray<{ id: string; cr: number; standing: boolean; broken: boolean; helpless?: boolean; leads?: boolean }>,
+  falls?: LeadFalls,
 ): string | null {
-  const leader = rallyLeader(side);
+  const leader = rallyLeader(side, falls);
   return side.some((creature) => creature.id === leader && !creature.helpless) ? leader : null;
 }
 

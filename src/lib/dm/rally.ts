@@ -22,6 +22,7 @@ import { rollEnemySave } from "@/lib/dm/forced-save";
 import { isDefeated } from "@/lib/dm/knockout";
 import { noticeRally } from "@/lib/dm/leader";
 import { moraleSide } from "@/lib/dm/morale";
+import { sideLeadWays } from "@/lib/dm/lead-ways";
 import { RALLY_DC, rallyHelp, rallyPlan, rallyRefusal, rallyReport, type RallyCreature, type RallyPlan, type RallyRoll } from "@/lib/dm/rally-logic";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { silenceAround } from "@/lib/dm/zone-rules";
@@ -65,7 +66,8 @@ function rallySide(campaign: Campaign, rows: readonly EncounterEnemy[], rallier:
 // The AI's calls are held to the leader; a person running the table is not
 // (src/lib/dm/ai-boundary.ts).
 export function rallyOpen(campaign: Campaign, turn: Pick<DmTurn, "actor">, encounter: Pick<Encounter, "id" | "sides">, rallier: EncounterEnemy): RallyPlan {
-  return rallyPlan(rallySide(campaign, moraleSide(encounter), rallier), rallier.id, turn.actor === "ai");
+  const rows = moraleSide(encounter);
+  return rallyPlan(rallySide(campaign, rows, rallier), rallier.id, turn.actor === "ai", sideLeadWays(encounter, rows).falls);
 }
 
 export type Rallied = { leader: string; help: number; rolled: RallyRoll[]; report: string };
@@ -75,7 +77,7 @@ export type Rallied = { leader: string; help: number; rolled: RallyRoll[]; repor
 // nothing.
 export function rallyBy(campaign: Campaign, turn: DmTurn, encounter: Encounter, rallier: EncounterEnemy, spend: () => void): Rallied | ToolError {
   const rows = moraleSide(encounter);
-  const plan = rallyPlan(rallySide(campaign, rows, rallier), rallier.id, turn.actor === "ai");
+  const plan = rallyPlan(rallySide(campaign, rows, rallier), rallier.id, turn.actor === "ai", sideLeadWays(encounter, rows).falls);
   const named = (id: string | null) => rows.find((row) => row.id === id)?.displayName ?? null;
   if (!plan.ok) {
     return rallyRefusal(rallier.displayName, plan.why, named(plan.leader));
