@@ -4510,7 +4510,7 @@
     "lib/dm/form-told.ts#str-eq": [["key",2,"a tool's name and a class id"]],
     "lib/dm/party-traits.ts#toLowerCase": [["key",1,"damage types (engine vocabulary)"]],
     "lib/dm/party-traits.ts#re-word": [["key",1,"a damage type (radiant)"]],
-    "lib/dm/pet-on-board.ts#str-list": [["key",7,"the argument names of an owner and of their pet, a pair for each tool"]],
+    "lib/dm/pet-on-board.ts#str-list": [["key",9,"the argument names of an owner and of their pet, a pair for each tool"]],
     "lib/dm/pet-on-board.ts#str-key": [["key",1,"tool names: the calls with a field for an owner's pet"]],
     "lib/dm/pet-on-board.ts#str-eq": [["key",1,"the one tool and argument that take a pet's name in a list of characters"]],
     "lib/dm/pet-on-board.ts#toLowerCase": [["key",1,"creature size (engine vocabulary)"]],

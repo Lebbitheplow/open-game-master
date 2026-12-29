@@ -180,7 +180,14 @@ export function WebView({
 
       {/* On a phone the web keeps a readable size and scrolls sideways; the
           card for the chosen entry sits under it instead of over it. */}
-      <div className="panel relative overflow-x-auto overflow-y-hidden rounded-xl" data-tour="world-web">
+      <div
+        role="group"
+        aria-label={t("Web")}
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the web scrolls sideways on its own, so keyboard users need a Tab stop to scroll it
+        tabIndex={0}
+        className="panel relative overflow-x-auto overflow-y-hidden rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/40"
+        data-tour="world-web"
+      >
         {waiting ? (
           seen.error ? (
             <p role="alert" className="p-8 text-center text-sm text-red-400">{seen.error}</p>

@@ -96,8 +96,8 @@ export function populateSettlement(campaign: Campaign, location: CampaignLocatio
     seed: options.seed ?? seedFromText(`${campaign.id}|${seat.name}`),
     // Nobody new takes a name the table already has: a hero's, anyone's on
     // the cast, or one the story plans.
+    heroes: listSheets(campaign.id).map((sheet) => sheet.name),
     taken: [
-      ...listSheets(campaign.id).map((sheet) => sheet.name),
       ...listNpcs(campaign.id).flatMap((npc) => [npc.name, ...npc.aliases]),
       ...(campaign.storyArc?.cast ?? []).map((entry) => entry.name),
     ],
