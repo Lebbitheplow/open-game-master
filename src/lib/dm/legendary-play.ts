@@ -25,6 +25,7 @@ import { tieToTurn } from "@/lib/dm/turn-tie";
 import { resolveEnemyRef, unknownEnemyRef } from "@/lib/dm/enemy-damage";
 import { conditionEffectsFor } from "@/lib/srd/condition-effects";
 import { textKey } from "@/lib/language/text-logic";
+import { ADVANTAGE_FIELD } from "@/lib/dm/pc-attack-options";
 import { resolveCombatant } from "@/lib/dm/combatant";
 import { enemyHpCap, findMonsterSpell } from "@/lib/dm/monster-abilities";
 import { legendaryProfile } from "@/lib/dm/legendary-logic";
@@ -61,7 +62,7 @@ const playSchema = z.object({
   x: z.coerce.number().int().min(0).max(200).optional(),
   y: z.coerce.number().int().min(0).max(200).optional(),
   spell: z.string().trim().max(80).optional(),
-  advantage: z.enum(["none", "advantage", "disadvantage"]).optional(),
+  advantage: ADVANTAGE_FIELD,
 });
 
 type PlayArgs = z.infer<typeof playSchema>;

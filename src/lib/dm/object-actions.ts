@@ -26,7 +26,11 @@ import { isBasicPoison } from "@/lib/dm/attack-onhit";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import type { DmTurn } from "@/lib/db/dm-turns";
-import { getSheetById, patchSheet } from "@/lib/db/sheets";
+import { getSheetById, listSheets, patchSheet } from "@/lib/db/sheets";
+import { checkTask, ruleDc, settleCheck } from "@/lib/dm/check-memory";
+import { ladderReading } from "@/lib/dm/check-outcome-logic";
+import { strictnessShift } from "@/lib/dm/safety-logic";
+import { dcForDifficulty, type DifficultyTier } from "@/lib/srd/dc";
 import { publishPersisted } from "@/lib/events";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { conditionTurnShape } from "@/lib/srd/condition-effects";
@@ -262,15 +266,27 @@ export function searchAction(
   sheet: CharacterSheet,
   skill: "perception" | "investigation",
   priced: Priced,
+  asked: { difficulty?: DifficultyTier; reason?: string } = {},
 ): Record<string, unknown> {
   priced.spend();
+  // A difficulty sent with the search is the DC it is judged by, and the
+  // answer says whether it was met: sent and ignored, the storyteller called
+  // a 10 against a hard search a find (arc run 2026-12-28, #17). A repeated
+  // search keeps the DC it had, as any check does (check-memory.ts).
+  const shift = strictnessShift(campaign.gameSettings.gm?.strictness ?? "standard");
+  const task = asked.difficulty ? checkTask(campaign, listSheets(campaign.id).map((entry) => entry.name), { skill }, asked.reason) : null;
+  const sent = asked.difficulty ? dcForDifficulty(asked.difficulty, shift) : null;
+  const ruling = task && sent !== null && turn.actor === "ai" ? ruleDc(campaign, task, sent, undefined) : null;
+  const dc = ruling?.dc ?? sent;
   const check = rollCharacterCheck(
     campaign,
     sheet,
-    { skill },
+    { skill, ...(dc !== null ? { dc } : {}) },
     checkSaid("search", { named: true }),
     turn,
   );
+  const success = dc === null ? null : !check.autoFailed && check.total >= dc;
+  const means = task && dc !== null ? settleCheck(campaign, turn.id, sheet.id, { skill }, task, { reason: asked.reason ?? "", dc, success, total: check.total }) : null;
   // A hidden trap set on the board that the check meets (set-traps.ts).
   const traps = revealSetTraps(campaign, sheet, skill, check.total);
   // And the board's hidden moving parts, each by its own DC (moving-parts.ts).
@@ -283,10 +299,17 @@ export function searchAction(
     action: "Search",
     skill,
     total: check.total,
+    ...(dc !== null ? { dc, success } : {}),
+    ...(check.autoFailed ? { autoFailed: true, success: false } : {}),
+    ...(means ? { means } : {}),
+    ...(ruling?.note ? { dcNote: ruling.note } : {}),
+    ...(dc === null && !check.autoFailed && turn.actor === "ai" ? { ladder: ladderReading(check.total, shift) } : {}),
     ...(traps || parts.length ? { found: [traps, ...parts].filter(Boolean).join(" ") } : {}),
     ...(felt ? { felt } : {}),
     ...(check.notes.length ? { notes: check.notes } : {}),
-    note: `${sheet.name} searches: ${skill} ${check.total}. Compare it with what is there to find: a hidden creature's Stealth must be beaten (a tie keeps it hidden), a trap's or a clue's DC only met.`,
+    note: check.autoFailed
+      ? `${sheet.name} searches and fails with no roll: ${check.notes.join("; ")}.`
+      : `${sheet.name} searches: ${skill} ${check.total}${dc !== null ? ` against DC ${dc}, ${success ? "met: they find what that DC hides" : "not met"}` : ""}. Compare it with what ${dc !== null ? "else " : ""}is there to find: a hidden creature's Stealth must be beaten (a tie keeps it hidden), a trap's or a clue's DC only met.`,
   };
 }
 

@@ -7,7 +7,7 @@ import { normalizeAbility, normalizeSkill } from "@/lib/dm/arg-coerce";
 import { dcForDifficulty, normalizeDifficulty } from "@/lib/srd/dc";
 import { CREATURE_TYPES } from "@/lib/bestiary/creature-type";
 import { CHECK_ABOUT, CHECK_LIGHTS, CHECK_SENSES, NATURAL_TERRAINS, NONE, SAVE_AGAINST } from "@/lib/dm/roll-about";
-import { ADVANTAGE_SOURCES } from "@/lib/dm/pc-attack-options";
+import { ADVANTAGE_FIELD, ADVANTAGE_SOURCES } from "@/lib/dm/pc-attack-options";
 import { fittedText } from "@/lib/dm/fitted-text";
 import { textKey } from "@/lib/language/text-logic";
 import { findSkill } from "@/lib/srd";
@@ -56,7 +56,7 @@ export const rollArgsSchema = z.object({
       .optional(),
   ),
   expression: z.string().max(60).optional(),
-  advantage: z.enum(["none", "advantage", "disadvantage"]).optional(),
+  advantage: ADVANTAGE_FIELD,
   // The circumstance behind an advantage or disadvantage the AI claims; with
   // none, or one the server decides itself, the claim is set aside
   // (src/lib/dm/pc-attack-options.ts claimedAdvantage).

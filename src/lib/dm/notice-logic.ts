@@ -220,6 +220,22 @@ export function lightHangsOnSense(light: Light | null | undefined, skill: string
   return light === "dim" && skill === "perception" && !spared;
 }
 
+// The sense a check is made by when the call names none and the light decides
+// it (lightHangsOnSense). It was sent back to be named, six times in one
+// campaign, for a question the light answers by itself (arc run 2026-12-28,
+// #76): in dim light the roller looks, with the disadvantage that costs; in
+// darkness they see nothing, and hear and feel their way.
+export function senseInLight(light: Light | null | undefined): "sight" | "hearing" {
+  return light === "dark" ? "hearing" : "sight";
+}
+
+// What the answer says of the sense taken for the call.
+export function senseTaken(name: string, light: Light | null | undefined): string {
+  return light === "dark"
+    ? `${name} stands in darkness and sees nothing there, so this was rolled by hearing and touch: tell only what can be heard, felt or smelled. If what they look at is lit, send the check with by 'sight' and seenIn.`
+    : `${name} stands in dim light, so this was rolled by sight, at disadvantage. By ear, send by 'hearing'.`;
+}
+
 // The march's own penalty to every passive Perception, by sight or by ear
 // (SRD 5.1, Travel Pace: a fast pace is "-5 penalty to passive Wisdom
 // (Perception) scores"). check_notice and the ambush that opens a fight
