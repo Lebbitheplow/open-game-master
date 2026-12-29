@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requirePrepAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requirePrepSight } from "@/lib/campaign-api";
 import { companySources, fillFromFaction } from "@/lib/dm/company-fill";
 import { requestT } from "@/lib/request-locale";
 
@@ -15,7 +15,7 @@ const bodySchema = z.object({ ref: z.string().trim().min(1).max(120) });
 
 export async function GET(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requirePrepAuthority(campaignId, request);
+  const context = await requirePrepSight(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -24,7 +24,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ camp
 
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requirePrepAuthority(campaignId, request);
+  const context = await requirePrepSight(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }

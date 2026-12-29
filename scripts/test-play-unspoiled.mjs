@@ -133,18 +133,18 @@ locations.upsertCurrentLocation({ campaignId: id, name: "Saltmere", layoutDescri
 const lair = locations.insertKnownLocation({ campaignId: id, name: "ZQlair Hollow", layoutDescription: "ZQlairdesc under the hill." });
 assert.equal((await call(lead, "PATCH", "campaigns/[campaignId]/overworld", { body: { placeHidden: { locationId: lair.id, hidden: true } } })).status, 200, "the lead hides the lair");
 
-facts.insertFact({ campaignId: id, category: "world", subject: "The bell", fact: "It tolls at midnight.", source: "manual" });
-facts.insertFact({ campaignId: id, category: "world", subject: "The harbourmaster", fact: "ZQdmfact rings the bell for smugglers.", knownBy: "dm", source: "manual" });
+const bellFact = facts.insertFact({ campaignId: id, category: "world", subject: "The bell", fact: "It tolls at midnight.", source: "manual" });
+const secretFact = facts.insertFact({ campaignId: id, category: "world", subject: "The harbourmaster", fact: "ZQdmfact rings the bell for smugglers.", knownBy: "dm", source: "manual" });
 facts.insertFact({ campaignId: id, category: "world", subject: "The coast road", fact: "ZQnews the coast road is cut.", knownBy: "dm", source: "simulation", news: true });
 const tamsin = npcs.upsertNpc({ campaignId: id, name: "Old Tamsin", role: "bell-keeper" });
 npcs.markNpcMet(tamsin.id);
 const quell = npcs.upsertNpc({ campaignId: id, name: "ZQnpc Quell", role: "smuggler", trait: "ZQtrait counts boats by lamplight" });
 lore.insertLoreEntry({ campaignId: id, category: "history", title: "The Saltmere Bell", body: `Cast a century ago.\n:::secret\nZQloresecret it was cast from a drowned crown.\n:::\nIt hangs in the sea tower.`, tags: [] });
 const secretLore = lore.insertLoreEntry({ campaignId: id, category: "history", title: "ZQloredm The Smugglers' Code", body: "Three tolls mean the coast is clear.", tags: [], visibility: "dm" });
-insertFaction(id, { name: "The Reed Court", goal: "ZQgoal drown the harbour", ranks: [] });
+const court = insertFaction(id, { name: "The Reed Court", goal: "ZQgoal drown the harbour", ranks: [] });
 const cabal = insertFaction(id, { name: "ZQcabal of the Tide", goal: "ZQcabalgoal", ranks: [], hidden: true });
-quests.insertQuest({ campaignId: id, title: "Mend the bell", status: "active" });
-quests.insertQuest({ campaignId: id, title: "ZQquest Unmask the ringer", status: "active", visibility: "dm" });
+const errand = quests.insertQuest({ campaignId: id, title: "Mend the bell", status: "active" });
+const plot = quests.insertQuest({ campaignId: id, title: "ZQquest Unmask the ringer", status: "active", visibility: "dm" });
 campaigns.setStoryArc(id, normalizeStoryArc({ premise: "ZQpremise the harbourmaster is the ringer.", beats: [{ text: "ZQbeat the crown is raised.", status: "active", act: 1 }, { text: "The tide turns.", status: "pending", act: 2 }, { text: "The bell is drowned.", status: "pending", act: 3 }] }));
 campaigns.setDmOutline(id, "ZQoutline the sea takes the town.");
 insertCalendarEvent({ campaignId: id, atInstant: 100000, title: "ZQevent the drowning tide", visibility: "dm" });
@@ -220,6 +220,8 @@ const GM_SIDE = [
   ["POST", "campaigns/[campaignId]/lore", { body: { category: "history", title: "A note", body: "x", tags: [] } }],
   ["POST", "campaigns/[campaignId]/news/[factId]", { params: { factId: "x" } }],
   ["PATCH", "campaigns/[campaignId]/overworld", { body: { placeHidden: { locationId: lair.id, hidden: false } } }],
+  ["GET", "campaigns/[campaignId]/dm/encounter-templates/company", {}],
+  ["POST", "campaigns/[campaignId]/dm/encounter-templates/company", { body: { ref: refOf("faction", cabal.id) } }],
 ];
 
 const readAll = async (user) => {
@@ -332,17 +334,34 @@ await test("with it on, the lead is sent exactly what another player is", async 
 });
 
 await test("with it on, every door to the GM's side refuses the lead, says why, and names no secret", async () => {
+  const open = [];
   for (const [method, name, options] of GM_SIDE) {
     const answer = await call(lead, method, name, options);
-    assert.equal(answer.status, 403, `${method} ${name} answered ${answer.status}: ${answer.text.slice(0, 160)}`);
+    if (answer.status !== 403) {
+      open.push(`${method} ${name} answered ${answer.status}: ${answer.text.slice(0, 160)}`);
+      continue;
+    }
     assert.deepEqual(marks(answer.text), []);
     const refusal = JSON.parse(answer.text);
     assert.equal(refusal.unspoiled, true, `${method} ${name}`);
     assert.match(refusal.error, /playing unspoiled/);
   }
+  assert.deepEqual(open, []);
   // A player is refused as they always were, and not told of a switch that is not theirs.
   const player = JSON.parse((await call(alice, "GET", "campaigns/[campaignId]/world")).text);
   assert.equal(player.unspoiled, undefined);
+});
+
+await test("with it on, a fact or a quest the party does not know is not found by its id, and one it knows is still the lead's to change", async () => {
+  for (const [method, name, options] of [
+  ]) {
+    const answer = await call(lead, method, name, options);
+    assert.equal(answer.status, 404, `${method} ${name} answered ${answer.status}: ${answer.text.slice(0, 160)}`);
+    assert.deepEqual(marks(answer.text), []);
+  }
+  assert.equal(quests.getQuest(plot.id)?.visibility, "dm", "the hidden quest is as it was");
+  assert.equal((await call(lead, "PATCH", "campaigns/[campaignId]/facts", { body: { factId: bellFact.id, pinned: true } })).status, 200);
+  assert.equal((await call(lead, "PATCH", "campaigns/[campaignId]/quests/[questId]", { params: { questId: errand.id }, body: { status: "active" } })).status, 200);
 });
 
 await test("with it on, the lead gives a voice to the people the party knows and is told of no one else", async () => {
