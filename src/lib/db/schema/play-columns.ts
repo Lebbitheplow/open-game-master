@@ -453,6 +453,9 @@ export function addPlayColumns(db: SqliteDatabase) {
     ["values_json", `TEXT NOT NULL DEFAULT '{}'`],
     // The party has not heard of it yet (src/lib/dm/factions-heard.ts).
     ["hidden", `INTEGER NOT NULL DEFAULT 0`],
+    // How far it reaches (src/lib/dm/faction-logic.ts FACTION_REACHES); ''
+    // while nobody has said.
+    ["reach", `TEXT NOT NULL DEFAULT ''`],
   ]);
   addColumns("realms", [["pack_id", `TEXT NOT NULL DEFAULT ''`]]);
   // Every realm's own map mirrors overworld_maps above.

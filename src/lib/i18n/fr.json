@@ -16396,7 +16396,40 @@
     "Every type": "Tous les types",
     "Serves {name}": "Sert {name}",
     "Member of {name}": "Membre de {name}",
-    "{name} ({rank})": "{name} ({rank})"
+    "{name} ({rank})": "{name} ({rank})",
+    "A street or village": "Une rue ou un village",
+    "A city": "Une ville",
+    "A region": "Une région",
+    "A nation": "Une nation",
+    "Many nations": "Plusieurs nations",
+    "How far it reaches. Power is read within it: a gang at 5 rules its streets, and an empire at 2 is a shaky empire that still dwarfs the gang.": "Jusqu’où elle s’étend. La puissance se lit à cette échelle : une bande à 5 règne sur ses rues, et un empire à 2 est un empire chancelant qui écrase quand même la bande.",
+    "Show one reach": "Afficher une seule étendue",
+    "Every reach": "Toutes les étendues",
+    "A blank type": "Un type vierge",
+    "A starter for a kind of group: it fills in a name, a reach and a few fields, and all of it is yours to change.": "Un point de départ pour un genre de groupe : il remplit un nom, une étendue et quelques champs, et tu peux tout modifier.",
+    "Its entries start with the reach": "Ses entrées commencent avec l’étendue",
+    "Government": "Gouvernement",
+    "Armed force": "Force armée",
+    "Guild or company": "Guilde ou compagnie",
+    "House or family": "Maison ou famille",
+    "Order (faith or creed)": "Ordre (foi ou credo)",
+    "Outlaw band": "Bande de hors-la-loi",
+    "Alliance or league": "Alliance ou ligue",
+    "Form of rule": "Forme de gouvernement",
+    "Numbers under arms": "Effectifs sous les armes",
+    "Garrison": "Garnison",
+    "Colours or banner": "Couleurs ou bannière",
+    "Line of trade": "Métier",
+    "Headquarters": "Quartier général",
+    "Seat": "Siège",
+    "Motto": "Devise",
+    "Arms or sigil": "Armoiries ou emblème",
+    "Creed": "Credo",
+    "Hideout": "Repaire",
+    "Wanted for": "Recherchée pour",
+    "Mark or sign": "Marque ou signe",
+    "Meeting place": "Lieu de réunion",
+    "Terms of the pact": "Termes du pacte"
   },
   "contexts": {
     "Surface": {
@@ -19756,7 +19789,8 @@
       "workshop.option": "Poison"
     },
     "Reach": {
-      "workshop.option": "Allonge"
+      "workshop.option": "Allonge",
+      "faction.reach": "Étendue"
     },
     "Restday": {
       "calendar.name": "Jour de repos"

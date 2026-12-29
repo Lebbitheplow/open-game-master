@@ -2,6 +2,7 @@ import { getCampaignById } from "@/lib/db/campaigns";
 import { listFactions } from "@/lib/db/factions";
 import { listFactsVisibleTo } from "@/lib/db/facts";
 import { clipKeepingEnds } from "@/lib/dm/ask-logic";
+import { powerWords } from "@/lib/dm/faction-logic";
 import { renderArcForPlan } from "@/lib/dm/ask-plan-logic";
 import { parsePlanJson, type PlanResult } from "@/lib/dm/ask-proposals-logic";
 import { isSecretFact } from "@/lib/dm/fact-logic";
@@ -74,7 +75,7 @@ export function planReading(campaignId: string, caps: ViewerCaps, ownedCharacter
         .slice(0, FACTIONS)
         .map(
           (faction) =>
-            `[faction:${faction.name}] ${faction.name} (${faction.attitude} to the party, power ${faction.power} of 5): ${faction.goal.slice(0, 240) || "no goal written"}`,
+            `[faction:${faction.name}] ${faction.name} (${faction.attitude} to the party, ${powerWords(faction, " of ")}): ${faction.goal.slice(0, 240) || "no goal written"}`,
         )
         .join("\n")}`,
     );

@@ -16396,7 +16396,40 @@
     "Every type": "Tüm türler",
     "Serves {name}": "{name} hizmetinde",
     "Member of {name}": "{name} üyesi",
-    "{name} ({rank})": "{name} ({rank})"
+    "{name} ({rank})": "{name} ({rank})",
+    "A street or village": "Bir sokak ya da köy",
+    "A city": "Bir şehir",
+    "A region": "Bir bölge",
+    "A nation": "Bir ulus",
+    "Many nations": "Birçok ulus",
+    "How far it reaches. Power is read within it: a gang at 5 rules its streets, and an empire at 2 is a shaky empire that still dwarfs the gang.": "Ne kadar uzağa eriştiği. Güç bu alanın içinde okunur: gücü 5 olan bir çete sokaklarına hükmeder, gücü 2 olan bir imparatorluk ise sallantıdadır ama yine de çeteyi cüce bırakır.",
+    "Show one reach": "Tek bir erişim alanını göster",
+    "Every reach": "Tüm erişim alanları",
+    "A blank type": "Boş bir tür",
+    "A starter for a kind of group: it fills in a name, a reach and a few fields, and all of it is yours to change.": "Bir grup türü için başlangıç: bir ad, bir erişim alanı ve birkaç alan doldurur; hepsini değiştirebilirsin.",
+    "Its entries start with the reach": "Girdileri şu erişim alanıyla başlar",
+    "Government": "Hükümet",
+    "Armed force": "Silahlı kuvvet",
+    "Guild or company": "Lonca ya da şirket",
+    "House or family": "Hane ya da aile",
+    "Order (faith or creed)": "Tarikat (inanç ya da öğreti)",
+    "Outlaw band": "Haydut çetesi",
+    "Alliance or league": "İttifak ya da birlik",
+    "Form of rule": "Yönetim biçimi",
+    "Numbers under arms": "Silah altındaki sayı",
+    "Garrison": "Garnizon",
+    "Colours or banner": "Renkler ya da sancak",
+    "Line of trade": "Meslek kolu",
+    "Headquarters": "Merkez",
+    "Seat": "Makam",
+    "Motto": "Düstur",
+    "Arms or sigil": "Arma ya da mühür",
+    "Creed": "Öğreti",
+    "Hideout": "Sığınak",
+    "Wanted for": "Aranma nedeni",
+    "Mark or sign": "İşaret ya da nişan",
+    "Meeting place": "Toplanma yeri",
+    "Terms of the pact": "Antlaşma şartları"
   },
   "contexts": {
     "Surface": {
@@ -19755,7 +19788,8 @@
       "workshop.option": "Poison"
     },
     "Reach": {
-      "workshop.option": "Reach"
+      "workshop.option": "Reach",
+      "faction.reach": "Erişim alanı"
     },
     "Restday": {
       "calendar.name": "Restday"

@@ -38,10 +38,11 @@ function draftOf(faction: FactionView): Draft {
     ranks: (faction.ranks ?? []).map((rank) => ({ ...rank, hook: rank.hook ?? "" })),
     values: faction.values ?? { honours: [], abhors: [] },
     hidden: faction.hidden === true,
+    reach: faction.reach ?? "",
   };
 }
 import { findLostCreate, readLoad, readWrite, useLoadStatus } from "@/lib/load-state";
-import { FACTION_ATTITUDES, REPUTATION_MAX, REPUTATION_MIN, attitudeLabel, reputationLabel, type FactionAttitude } from "@/lib/dm/faction-logic";
+import { FACTION_ATTITUDES, FACTION_REACHES, REPUTATION_MAX, REPUTATION_MIN, attitudeLabel, reachLabel, reputationLabel, type FactionAttitude, type FactionReach } from "@/lib/dm/faction-logic";
 import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
 import { SayLine } from "@/components/SayLine";
@@ -87,9 +88,12 @@ export type FactionView = {
   // filed under goes to whoever steers the story.
   ties?: TieView[];
   type?: string;
+  // How far it reaches (capabilities factionReach), where someone has said:
+  // sent with power, to whoever steers the story alone.
+  reach?: FactionReach;
 };
 
-type Draft = { name: string; blurb: string; goal: string; attitude: FactionAttitude; power: number; tags: string; portraitPath: string; kind: FactionKind; ranks: FactionRank[]; values: FactionValues; hidden: boolean };
+type Draft = { name: string; blurb: string; goal: string; attitude: FactionAttitude; power: number; tags: string; portraitPath: string; kind: FactionKind; ranks: FactionRank[]; values: FactionValues; hidden: boolean; reach: FactionReach };
 
 // A tie in words: "Serves the River Crown", and for the ones after the
 // first of their kind only the name.
@@ -103,7 +107,7 @@ function tieWords(t: (key: string, vars?: Record<string, string | number>) => st
 // step a phone has no width left to give, and the card says whom it serves.
 const DEPTH_INDENT = ["", "ms-3.5", "ms-7", "ms-10", "ms-14"];
 
-const blank = (): Draft => ({ name: "", blurb: "", goal: "", attitude: "neutral", power: 1, tags: "", portraitPath: "", kind: "faction", ranks: [], values: { honours: [], abhors: [] }, hidden: false });
+const blank = (): Draft => ({ name: "", blurb: "", goal: "", attitude: "neutral", power: 1, tags: "", portraitPath: "", kind: "faction", ranks: [], values: { honours: [], abhors: [] }, hidden: false, reach: "" });
 
 // The attitude ladder has five painted faces; anything a pack adds beyond
 // them reads as neutral rather than as a broken image.
@@ -147,6 +151,8 @@ export function FactionsPanel({
   const [tree, setTree] = useState<Array<{ id: string; depth: number }>>([]);
   const [view, setView] = useState<"tree" | "az">("tree");
   const [typeFilter, setTypeFilter] = useState("");
+  const [reachFilter, setReachFilter] = useState<FactionReach>("");
+  const reachOffered = hostOffers(useCapabilities(), "factionReach");
   const [editing, setEditing] = useState<string | "new" | null>(null);
   const [draft, setDraft] = useState<Draft>(blank());
   const [busy, setBusy] = useState(false);
@@ -190,10 +196,16 @@ export function FactionsPanel({
   const nested = tree.some((row) => row.depth > 0);
   const byId = new Map(all.map((faction) => [faction.id, faction]));
   const picked = typeNames.includes(typeFilter) ? typeFilter : "";
+  const reaches = FACTION_REACHES.filter((reach) => all.some((faction) => faction.reach === reach));
+  const sized = reaches.includes(reachFilter as (typeof reaches)[number]) ? reachFilter : "";
+  // The host's order is by reach before the name, so it is a layout of its
+  // own even on a shelf where nobody serves anybody.
+  const laidOut = nested || (tree.length > 0 && reaches.length > 0);
+  const kept = (faction: FactionView) => (!picked || typeLabel(faction) === picked) && (!sized || faction.reach === sized);
   const rows: Array<{ faction: FactionView; depth: number }> =
-    nested && view === "tree" && !picked
+    laidOut && view === "tree" && !picked && !sized
       ? [...tree.flatMap((row) => (byId.has(row.id) ? [{ faction: byId.get(row.id) as FactionView, depth: row.depth }] : [])), ...all.filter((faction) => !tree.some((row) => row.id === faction.id)).map((faction) => ({ faction, depth: 0 }))]
-      : all.filter((faction) => !picked || typeLabel(faction) === picked).map((faction) => ({ faction, depth: 0 }));
+      : all.filter(kept).map((faction) => ({ faction, depth: 0 }));
 
   function startEdit(faction: FactionView) {
     setError("");
@@ -228,7 +240,7 @@ export function FactionsPanel({
     setBusy(true);
     setError("");
     try {
-      const { kind, ranks, values, hidden, ...rest } = draft;
+      const { kind, ranks, values, hidden, reach, ...rest } = draft;
       const creating = editing === "new";
       // An older host stores no ranks; a rank left unnamed is not kept.
       const body = {
@@ -238,6 +250,8 @@ export function FactionsPanel({
         ...(creating ? {} : shared.baseFields(over)),
         ...(falls ? { fellBy: { kind: fellBy } } : {}),
         ...(hidingOffered && hidden !== (openFaction?.hidden === true) ? { hidden } : {}),
+        // A god has no size, and an older host keeps none.
+        ...(reachOffered && kind !== "deity" && reach !== (openFaction?.reach ?? "") ? { reach } : {}),
       };
       const request = fetch(creating ? `/api/campaigns/${campaignId}/factions` : `/api/campaigns/${campaignId}/factions/${editing}`, {
         method: creating ? "POST" : "PATCH",
@@ -387,6 +401,18 @@ export function FactionsPanel({
             <Slider min={0} max={5} value={draft.power} onChange={(power) => setDraft({ ...draft, power })} label={t("Power", { context: "faction.powerLabel" })} className="min-w-0 flex-1" />
             <span key={draft.power} className="count-pop w-4 text-right tabular-nums text-stone-200">{draft.power}</span>
           </div>
+          {reachOffered && draft.kind !== "deity" ? (
+            <label className="flex flex-col gap-0.5 text-xs text-stone-400" data-testid="faction-reach">
+              {t("Reach", { context: "faction.reach" })}
+              <Select
+                value={draft.reach}
+                label={t("Reach", { context: "faction.reach" })}
+                onChange={(value) => setDraft({ ...draft, reach: value as FactionReach })}
+                options={[{ value: "", label: t("Not said") }, ...FACTION_REACHES.map((reach) => ({ value: reach as string, label: reachLabel(t, reach) }))]}
+              />
+              <span className="text-[11px] text-stone-500">{t("How far it reaches. Power is read within it: a gang at 5 rules its streets, and an empire at 2 is a shaky empire that still dwarfs the gang.")}</span>
+            </label>
+          ) : null}
           {falls ? (
             <div className="reveal flex flex-col gap-0.5 text-[11px] text-stone-400" data-testid="faction-fell-by">
               <label className="flex flex-col gap-0.5">
@@ -455,9 +481,9 @@ export function FactionsPanel({
               : undefined
           }
         /> : null}
-      {nested || typeNames.length > 1 ? (
+      {laidOut || typeNames.length > 1 || reaches.length > 1 ? (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5" data-testid="factions-shelf-controls">
-          {nested ? (
+          {laidOut ? (
             <div data-pill-group="" role="group" aria-label={t("How the list is laid out")} className="flex flex-wrap items-center gap-1">
               {(["tree", "az"] as const).map((way) => (
                 <button data-on={view === way ? "" : undefined} key={way} type="button" aria-pressed={view === way} onClick={() => setView(way)} className="pk-pill pk-tap motion-press" data-testid={`factions-view-${way}`}>
@@ -473,6 +499,16 @@ export function FactionsPanel({
                 label={t("Show one type")}
                 onChange={(value) => setTypeFilter(value)}
                 options={[{ value: "", label: t("Every type") }, ...typeNames.map((name) => ({ value: name, label: name }))]}
+              />
+            </div>
+          ) : null}
+          {reaches.length > 1 ? (
+            <div className="min-w-36" data-testid="factions-reach-filter">
+              <Select
+                value={sized}
+                label={t("Show one reach")}
+                onChange={(value) => setReachFilter(value as FactionReach)}
+                options={[{ value: "", label: t("Every reach") }, ...reaches.map((reach) => ({ value: reach as string, label: reachLabel(t, reach) }))]}
               />
             </div>
           ) : null}
@@ -513,6 +549,7 @@ export function FactionsPanel({
                     <GlyphChip glyph={attitudeGlyph(faction.attitude)} className="capitalize">{attitudeLabel(t, faction.attitude)}</GlyphChip>
                     {faction.hidden ? <GlyphChip glyph="quest-hidden" className="live-in">{t("The party has not heard of it")}</GlyphChip> : null}
                     {faction.power !== undefined ? <span className="text-[11px] font-normal text-violet-300">{t("power {power}", { power: faction.power })}</span> : null}
+                    {faction.reach ? <span className="text-[11px] font-normal text-stone-400" data-testid="faction-reach-word">{reachLabel(t, faction.reach)}</span> : null}
                   </p>
                   <SayLine say={faction.say} />
                   {faction.blurb ? <p className="reveal text-xs leading-5 text-stone-400">{faction.blurb}</p> : null}

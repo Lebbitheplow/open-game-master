@@ -7,7 +7,7 @@ import { withSay } from "@/lib/worldforge/say";
 import { listNpcs } from "@/lib/db/npcs";
 import { getParty } from "@/lib/db/party";
 import { listSheets } from "@/lib/db/sheets";
-import { normalizeFactionAttitude } from "@/lib/dm/faction-logic";
+import { normalizeFactionAttitude, reachOrder } from "@/lib/dm/faction-logic";
 import { factionView } from "@/lib/dm/faction-view";
 import { whisperReaders } from "@/lib/dm/whispers";
 import { publishEphemeral } from "@/lib/events";
@@ -46,7 +46,9 @@ export async function GET(
   // each group's ties on its card. A player's answer is cut on the server,
   // so a tie they have not learned is not in it at all.
   const doc = hasWorldDoc(campaignId) ? getWorldDoc(campaignId) : null;
-  const shelf = groupShelf(listed, doc?.links ?? [], dm);
+  // The widest reach first among the tops and among brothers, a group
+  // nobody sized last (the factions design, step 4).
+  const shelf = groupShelf(listed.map((faction) => ({ id: faction.id, name: faction.name, rank: reachOrder(faction.reach) })), doc?.links ?? [], dm);
   // The type its WorldForge entry is filed under, for the shelf's filter.
   // An author's own types are prep, so a player reads only "god" or not.
   const typeOf = (faction: (typeof listed)[number]) => {
@@ -90,6 +92,7 @@ export async function POST(
     ...(raw.ranks ? { ranks: raw.ranks } : {}),
     ...(raw.values ? { values: raw.values } : {}),
     hidden: raw.hidden === true,
+    ...(raw.reach ? { reach: raw.reach } : {}),
   });
   publishEphemeral(campaignId, "factions_updated", { at: Date.now() });
   return Response.json({ faction });

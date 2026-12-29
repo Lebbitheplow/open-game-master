@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { DEED_KINDS } from "@/lib/dm/companion-values-logic";
 import { EFFECT_FIELDS, EFFECT_MODES } from "@/lib/dm/effects-logic";
+import { FACTION_REACHES } from "@/lib/dm/faction-logic";
 import {
   FACTION_KINDS,
   MAX_BLESSING_MODIFIERS,
@@ -68,6 +69,8 @@ export const factionBodySchema = z.object({
   values: valuesSchema.optional(),
   // The party has not heard of it yet.
   hidden: z.boolean().optional(),
+  // How far it reaches; "" takes the answer back.
+  reach: z.enum(["", ...FACTION_REACHES]).optional(),
   standing: z.number().optional(),
   characterId: z.string().trim().max(80).optional(),
   // With power 0: who brought the faction down (the party, characters of it

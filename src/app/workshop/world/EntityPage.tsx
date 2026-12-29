@@ -2,6 +2,7 @@
 
 import { ArrowLeft, Brush, Contact, ExternalLink, Eye, EyeOff, Globe2, Lock, Pencil, Plus, ScrollText, Theater, Trash2, X } from "lucide-react";
 import { useMemo, useState } from "react";
+import { normalizeReach, reachLabel } from "@/lib/dm/faction-logic";
 import { cn } from "@/lib/cn";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
 import { KitButton } from "@/app/campaigns/[campaignId]/PanelKit";
@@ -84,6 +85,7 @@ const LABEL_ALONE = new Set(["god", "hidden", "unheard"]);
 
 function tableValue(key: string, value: string | number | boolean, t: (k: string) => string): string {
   if (typeof value === "boolean") return value ? (LABEL_ALONE.has(key) ? " " : t("yes")) : "";
+  if (key === "reach") return reachLabel(t, normalizeReach(value));
   if (key === "visibility") return value === "dm" ? t("the GM only") : t("the party");
   if (key === "honours" || key === "abhors") return String(value).split(", ").map((deed) => t(DEED_WORDS[deed as DeedKind] ?? deed)).join(", ");
   return String(value);
@@ -382,7 +384,7 @@ export function EntityPage({
         <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("At the table")}>
           {facts.map(([key, value]) => (
             <span key={key} className="pk-chip motion-pop text-[11px]">
-              <span className="text-stone-500">{t(TABLE_WORDS[key] ?? key)}</span> {tableValue(key, value, t)}
+              <span className="text-stone-500">{key === "reach" ? t("Reach", { context: "faction.reach" }) : t(TABLE_WORDS[key] ?? key)}</span> {tableValue(key, value, t)}
             </span>
           ))}
         </div>

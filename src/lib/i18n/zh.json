@@ -16421,7 +16421,40 @@
     "Every type": "所有类型",
     "Serves {name}": "效忠于{name}",
     "Member of {name}": "{name}的成员",
-    "{name} ({rank})": "{name}（{rank}）"
+    "{name} ({rank})": "{name}（{rank}）",
+    "A street or village": "一条街或一个村庄",
+    "A city": "一座城市",
+    "A region": "一个地区",
+    "A nation": "一个国家",
+    "Many nations": "多个国家",
+    "How far it reaches. Power is read within it: a gang at 5 rules its streets, and an empire at 2 is a shaky empire that still dwarfs the gang.": "它的势力延伸多远。实力要放在这个范围内来看：实力为 5 的帮派统治着自己的街区，而实力为 2 的帝国虽然摇摇欲坠，仍远比那个帮派庞大。",
+    "Show one reach": "只显示一种势力范围",
+    "Every reach": "所有势力范围",
+    "A blank type": "空白类型",
+    "A starter for a kind of group: it fills in a name, a reach and a few fields, and all of it is yours to change.": "某一类团体的起点：它会填好名称、势力范围和几个字段，而这些你都可以修改。",
+    "Its entries start with the reach": "其条目的初始势力范围",
+    "Government": "政府",
+    "Armed force": "武装力量",
+    "Guild or company": "行会或商会",
+    "House or family": "世家或家族",
+    "Order (faith or creed)": "教团（信仰或信条）",
+    "Outlaw band": "亡命帮派",
+    "Alliance or league": "同盟或联盟",
+    "Form of rule": "统治形式",
+    "Numbers under arms": "兵力",
+    "Garrison": "驻防地",
+    "Colours or banner": "旗色或旗帜",
+    "Line of trade": "行当",
+    "Headquarters": "总部",
+    "Seat": "所在地",
+    "Motto": "格言",
+    "Arms or sigil": "纹章或徽记",
+    "Creed": "信条",
+    "Hideout": "藏身处",
+    "Wanted for": "通缉罪名",
+    "Mark or sign": "标记或暗号",
+    "Meeting place": "集会地点",
+    "Terms of the pact": "盟约条款"
   },
   "contexts": {
     "Surface": {
@@ -19486,7 +19519,8 @@
       "weapon.property": "触及"
     },
     "Reach": {
-      "workshop.option": "触及"
+      "workshop.option": "触及",
+      "faction.reach": "势力范围"
     },
     "special": {
       "workshop.option": "特殊",

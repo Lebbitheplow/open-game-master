@@ -105,9 +105,11 @@ export type TreeRow = { ref: string; depth: number };
 // does, with nothing to say it has an overlord.
 // A loop has no top of its own: the member that comes first by name is
 // taken as one, so each group of it shows once and the walk ends.
-export function groupTree(refs: readonly string[], links: readonly TieLink[], nameOf: (ref: string) => string, shown?: (link: TieLink) => boolean): TreeRow[] {
+// `rankOf`: an order that comes before the name (the shelf's: widest reach
+// first), for the tops and for brothers alike.
+export function groupTree(refs: readonly string[], links: readonly TieLink[], nameOf: (ref: string) => string, shown?: (link: TieLink) => boolean, rankOf: (ref: string) => number = () => 0): TreeRow[] {
   const listed = new Set(refs);
-  const order = [...refs].sort(inOrder(nameOf));
+  const order = [...refs].sort((a, b) => rankOf(a) - rankOf(b) || inOrder(nameOf)(a, b));
   const above = new Map<string, string>();
   for (const ref of order) {
     const first = servesFirst(links, ref, nameOf, shown);
@@ -158,7 +160,10 @@ export type TieView = { kind: GroupTie["kind"]; id: string; name: string; first:
 // party-web.ts), and between two groups they are shown. So a group whose
 // overlord is a hidden truth, or one nobody has told the party of, sits at
 // the top with no tie on its card: an independent group, for all they know.
-export function groupShelf(groups: ReadonlyArray<{ id: string; name: string }>, links: readonly TieLink[], dm: boolean): { tree: Array<{ id: string; depth: number }>; ties: Record<string, TieView[]> } {
+// `rank`: a group's place before its name, read for whoever steers the
+// story alone: a player's shelf is by name, so its order says nothing of a
+// size they are not told.
+export function groupShelf(groups: ReadonlyArray<{ id: string; name: string; rank?: number }>, links: readonly TieLink[], dm: boolean): { tree: Array<{ id: string; depth: number }>; ties: Record<string, TieView[]> } {
   const names = new Map(groups.map((group) => [`faction:${group.id}`, group.name]));
   const nameOf = (ref: string) => names.get(ref) ?? "";
   const shown = (link: TieLink) => names.has(link.from) && names.has(link.to) && (dm || (link.veracity === "known" && link.partyKnows === true));
@@ -167,7 +172,8 @@ export function groupShelf(groups: ReadonlyArray<{ id: string; name: string }>, 
     const own = groupTies(links, `faction:${group.id}`, nameOf, shown);
     if (own.length) ties[group.id] = own.map((tie) => ({ kind: tie.kind, id: tie.to.slice("faction:".length), name: nameOf(tie.to), first: tie.first, rank: tie.rank, ...(dm && tie.hidden ? { hidden: true as const } : {}) }));
   }
-  const tree = groupTree([...names.keys()], links, nameOf, shown).map((row) => ({ id: row.ref.slice("faction:".length), depth: row.depth }));
+  const ranks = new Map(groups.map((group) => [`faction:${group.id}`, dm ? (group.rank ?? 0) : 0]));
+  const tree = groupTree([...names.keys()], links, nameOf, shown, (ref) => ranks.get(ref) ?? 0).map((row) => ({ id: row.ref.slice("faction:".length), depth: row.depth }));
   return { tree, ties };
 }
 

@@ -1,6 +1,7 @@
 import { parseFightSetup, portableSetup } from "@/lib/workshop/fight-setup-logic";
 import { loreStanding } from "@/lib/db/world-publication";
 import { normalizeFactionKind, normalizeRanks, normalizeValues } from "@/lib/dm/faction-ranks-logic";
+import { normalizeReach } from "@/lib/dm/faction-logic";
 import { storyForBundle } from "@/lib/db/workshop-bundle-story";
 import { privateSourceOf, privateSourceOfEntries } from "@/lib/db/private-sources";
 import { privateMarkOf } from "@/lib/provenance/provenance-logic";
@@ -210,7 +211,7 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
     },
   },
   factions: {
-    carried: ["name", "blurb", "goal", "attitude_to_party", "power", "tags_json", "portrait_path", "realm_ids_json", "kind", "ranks_json", "values_json", "hidden"],
+    carried: ["name", "blurb", "goal", "attitude_to_party", "power", "tags_json", "portrait_path", "realm_ids_json", "kind", "ranks_json", "values_json", "hidden", "reach"],
     left: { ...IDENTITY },
   },
   campaign_themes: {
@@ -358,7 +359,7 @@ export function exportWorkshopBundle(
     workshopId,
   );
   const factionRows = allRows(
-    `SELECT id, name, blurb, goal, attitude_to_party, power, tags_json, portrait_path, realm_ids_json, kind, ranks_json, values_json, hidden FROM factions WHERE campaign_id = ?`,
+    `SELECT id, name, blurb, goal, attitude_to_party, power, tags_json, portrait_path, realm_ids_json, kind, ranks_json, values_json, hidden, reach FROM factions WHERE campaign_id = ?`,
     workshopId,
   ).sort(rowsByName);
   const ownIds = (rows: Array<Row & { home?: string }>) => rows.map((row) => (row.home === undefined || row.home === workshopId ? str(row.id) : ""));
@@ -496,6 +497,7 @@ export function exportWorkshopBundle(
       ranks: normalizeRanks(parseJson<unknown>(str(row.ranks_json, "[]"), [])),
       values: normalizeValues(parseJson<unknown>(str(row.values_json, "{}"), {})),
       hidden: Boolean(row.hidden),
+      reach: normalizeReach(row.reach),
     })),
     encounters: encounterRows.map((row) => {
       const map = parseJson<Record<string, unknown>>(str(row.map_json, "{}"), {});

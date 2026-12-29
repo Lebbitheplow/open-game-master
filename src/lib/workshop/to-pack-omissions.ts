@@ -137,10 +137,10 @@ export function packOmissions(bundle: WorkshopBundle, world: BundleWorld, carrie
     key: "faction-details",
     group: "world",
     label: "Faction details",
-    reason: "A pack's faction is a name and a line. What a faction wants, and its tags, stay in the workshop.",
+    reason: "A pack's faction is a name and a line. What a faction wants, how far it reaches, and its tags stay in the workshop.",
     assets: rows.faction.flatMap((row, index) => {
       const faction = bundle.factions[index];
-      return [...(faction.goal.trim() ? [`${row.name}: its goal`] : []), ...(faction.tags.length ? [`${row.name}: its tags`] : [])];
+      return [...(faction.goal.trim() ? [`${row.name}: its goal`] : []), ...(faction.reach ? [`${row.name}: its reach`] : []), ...(faction.tags.length ? [`${row.name}: its tags`] : [])];
     }),
   });
   add({
