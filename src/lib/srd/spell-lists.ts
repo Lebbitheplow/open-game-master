@@ -184,57 +184,6 @@ export function splitCantrips<T extends SpellLists>(lists: T): T & { cantrips: s
   };
 }
 
-// The names the checklist and the subclass tables gave these spells until
-// they took the SRD's, which drops the wizard. A sheet built then still holds
-// the old name, and a grant is matched by name (grantedSpellsOf), so the old
-// name would read as one more spell against the allowance, beside the granted
-// one. Arcane Hand already led the checklist; only the subclass table held
-// its old name. The old names stay the checklist's aliases, so asking by one
-// still finds the spell.
-export const FORMER_SPELL_NAMES: Readonly<Record<string, string>> = {
-  "Bigby's Hand": "Arcane Hand",
-  "Drawmij's Instant Summons": "Instant Summons",
-  "Evard's Black Tentacles": "Black Tentacles",
-  "Leomund's Secret Chest": "Secret Chest",
-  "Leomund's Tiny Hut": "Tiny Hut",
-  "Melf's Acid Arrow": "Acid Arrow",
-  "Mordenkainen's Faithful Hound": "Faithful Hound",
-  "Mordenkainen's Magnificent Mansion": "Magnificent Mansion",
-  "Mordenkainen's Private Sanctum": "Private Sanctum",
-  "Mordenkainen's Sword": "Arcane Sword",
-  "Nystul's Magic Aura": "Arcanist's Magic Aura",
-  "Otiluke's Freezing Sphere": "Freezing Sphere",
-  "Otiluke's Resilient Sphere": "Resilient Sphere",
-  "Otto's Irresistible Dance": "Irresistible Dance",
-  "Rary's Telepathic Bond": "Telepathic Bond",
-  "Tasha's Hideous Laughter": "Hideous Laughter",
-  "Tenser's Floating Disk": "Floating Disk",
-};
-
-// Built when a sheet is first read, not when the module loads: only the
-// server reads sheets, and a page that imports this file for its lists then
-// carries neither the table nor the map.
-let currentName: Map<string, string> | null = null;
-
-// A list with its former names read as today's. The same list when it holds
-// none.
-function currentNames(names: string[]): string[] {
-  const current = (currentName ??= new Map(Object.entries(FORMER_SPELL_NAMES).map(([former, name]) => [textKey(former), name] as const)));
-  return names.some((name) => current.has(textKey(name)))
-    ? dedupe(names.map((name) => current.get(textKey(name)) ?? name))
-    : names;
-}
-
-function withCurrentNames<T extends SpellLists & { pending?: string[]; spellbook?: string[] }>(lists: T): T {
-  return {
-    ...lists,
-    known: currentNames(lists.known),
-    prepared: currentNames(lists.prepared),
-    ...(Array.isArray(lists.pending) ? { pending: currentNames(lists.pending) } : {}),
-    ...(Array.isArray(lists.spellbook) ? { spellbook: currentNames(lists.spellbook) } : {}),
-  };
-}
-
 // The whole spellcasting block, multiclass casters included.
 export function normalizeSpellcasting<
   T extends SpellLists & { casters?: SpellLists[] },
@@ -242,9 +191,9 @@ export function normalizeSpellcasting<
   if (!spellcasting) {
     return null;
   }
-  const top = withCurrentNames(splitCantrips(spellcasting));
+  const top = splitCantrips(spellcasting);
   if (Array.isArray(spellcasting.casters)) {
-    top.casters = spellcasting.casters.map((caster) => withCurrentNames(splitCantrips(caster)));
+    top.casters = spellcasting.casters.map((caster) => splitCantrips(caster));
   }
   return top;
 }

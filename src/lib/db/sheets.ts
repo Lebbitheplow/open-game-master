@@ -23,6 +23,7 @@ import { rollWeaponRow } from "@/lib/roll-parts";
 import { wearingIsExplicit } from "@/lib/srd/armor";
 import { endedByDonning } from "@/lib/dm/armor-donned-logic";
 import { settleLevelChange, withoutDuplicateClasses } from "@/lib/srd/level-change";
+import { holdsFormerSpellName, withCurrentSpellNames } from "@/lib/characters/former-spell-names";
 import { normalizeSpellcasting } from "@/lib/srd/spell-lists";
 import { settleAttunement, type Wearer } from "@/lib/srd/magic-items";
 import { itemWeightByName, repairedWeight } from "@/lib/content";
@@ -148,7 +149,7 @@ function mapSheet(row: SheetRow): CharacterSheet {
   const raceLabel = homebrewRaceLabel(row.user_id, row.race, row.campaign_id) ?? serverSpeciesName(row.race) ?? undefined;
   const backgroundLabel = homebrewLabel(row.user_id, row.background, "background", row.campaign_id);
   const held = shownFromRow(row.campaign_id, row.conditions_json, row.condition_meta_json);
-  return {
+  const sheet: CharacterSheet = {
     id: row.id,
     campaignId: row.campaign_id,
     userId: row.user_id,
@@ -231,6 +232,10 @@ function mapSheet(row: SheetRow): CharacterSheet {
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
+  // A sheet written while the bundled spells still went by a wizard's name.
+  return holdsFormerSpellName(row.spellcasting_json, row.features_json, row.resources_json, row.equipment_json, row.feat_choices_json, row.extra_feats_json, row.hand_layout_json)
+    ? withCurrentSpellNames(sheet)
+    : sheet;
 }
 
 // Present only once its player has arranged the Hand, so a sheet that never

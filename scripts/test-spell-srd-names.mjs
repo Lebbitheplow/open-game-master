@@ -11,6 +11,8 @@
 //   - the subclass tables grant the plain name;
 //   - a sheet stored under the old name reads under the new one, and holds a
 //     granted spell once, not once more against the allowance;
+//   - what else on a sheet names a spell follows it: a feat's free cast, a
+//     Signature Spell, a Spell Mastery, their counters, the Hand's order;
 //   - the Hand deals the card under the plain name with its glyph.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
@@ -26,8 +28,14 @@ const { test, finish } = suite("test-spell-srd-names");
 const { campaignId, player, throughLibrary, sheets } = await openCreation({ campaign: { startingLevel: 9 } });
 const builder = await openBuilder();
 const { getDatabase } = await import("../src/lib/db/core.ts");
-const { FORMER_SPELL_NAMES: FORMER_BY_NAME, checklistClassSpell, checklistSpellsMatching, normalizeSpellcasting, spellLevelOf, spellsAgainstLimit } =
-  await import("../src/lib/srd/spell-lists.ts");
+const { checklistClassSpell, checklistSpellsMatching, spellLevelOf, spellsAgainstLimit } = await import("../src/lib/srd/spell-lists.ts");
+const { FORMER_SPELL_NAMES: FORMER_BY_NAME, holdsFormerSpellName, withCurrentSpellNames } = await import("../src/lib/characters/former-spell-names.ts");
+const { featSpellAbility, freeCastFeatureName, freeCastResourceId } = await import("../src/lib/srd/feat-spells.ts");
+const { freeCastCounter, signatureCounter } = await import("../src/lib/dm/slotless-casts-logic.ts");
+const { masteredSpell } = await import("../src/lib/dm/cast-slot-choice.ts");
+const { textKey } = await import("../src/lib/language/text-logic.ts");
+const { landCharacterFile } = await import("../src/lib/db/character-file.ts");
+const { createCharacter, getCharacterForUser } = await import("../src/lib/db/characters.ts");
 const { bundledSpellFacts, engineSpellNamed, spellNamesOf } = await import("../src/lib/srd/spell-facts.ts");
 const { spellMechFor } = await import("../src/lib/srd/spell-mechanics.ts");
 const { bakedSpellMech } = await import("../src/lib/content/baked-spells.ts");
@@ -126,7 +134,8 @@ await test("the subclass tables grant the plain names, and no subclass line a pl
 await test("a sheet's lists written under the old names read under the new, each spell once", () => {
   const olds = FORMER_SPELL_NAMES.map(([former]) => former);
   const news = FORMER_SPELL_NAMES.map(([, current]) => current);
-  const healed = normalizeSpellcasting({
+  const read = (spellcasting) => withCurrentSpellNames({ spellcasting }).spellcasting;
+  const healed = read({
     known: [...olds, "Bless"],
     // Held under both names, as a sheet that met the grant twice would.
     prepared: ["Bless", ...olds, ...news],
@@ -142,10 +151,47 @@ await test("a sheet's lists written under the old names read under the new, each
   assert.deepEqual(healed.casters[0].spellbook, news);
   // A granted spell is free under its name: the old one beside it counted.
   assert.equal(spellsAgainstLimit(healed.prepared, news), 1);
-  assert.deepEqual(normalizeSpellcasting(healed), healed, "healing twice changes nothing");
+  assert.deepEqual(read(healed), healed, "healing twice changes nothing");
   // A sheet with none of them reads as it was.
   const plain = { known: ["Bless"], prepared: ["Shield"], cantrips: [] };
-  assert.deepEqual(normalizeSpellcasting(plain), plain);
+  assert.deepEqual(read(plain), plain);
+  assert.equal(holdsFormerSpellName(JSON.stringify(plain), null, undefined), false);
+});
+
+await test("what names a spell beside the lists reads under the new name with them: a feat's free cast and its ability, a Signature Spell, a Spell Mastery, the counters and the Hand's arrangement", () => {
+  each((former, current) => {
+    const facts = bundledSpellFacts(current);
+    const free = freeCastResourceId(former);
+    const old = {
+      feats: ["Fey Touched"],
+      asiChoices: [{ mode: "feat", feat: "Fey Touched", ability: "cha" }],
+      featChoices: { "fey touched": { spells: [former] } },
+      features: [
+        { name: freeCastFeatureName(former, "Fey Touched"), source: "feat" },
+        { name: `Signature Spells: Fireball, ${former}`, source: "class" },
+        { name: `Spell Mastery: ${former}`, source: "class" },
+        { name: `Spell swap: ${former} > Bless`, source: "story" },
+      ],
+      resources: { [free]: { max: 1, used: 0 }, signature_spell_2: { max: 1, used: 0 } },
+      handLayout: { fan: [`spell:${textKey(former)}`, "attack:dagger"], known: [`spell:${textKey(former)}`] },
+      concentratingOn: former,
+    };
+    assert.ok(holdsFormerSpellName(JSON.stringify(old.features)), former);
+    assert.ok(holdsFormerSpellName(JSON.stringify(old.handLayout)), former);
+    const sheet = withCurrentSpellNames(old);
+    assert.equal(freeCastCounter(sheet, current, facts, undefined), freeCastResourceId(current), `${current}: the free cast`);
+    assert.equal(featSpellAbility(sheet, current), "cha", `${current}: the feat's ability`);
+    assert.equal(signatureCounter(sheet, { ...facts, level: 3 }, undefined), "signature_spell_2", `${current}: a Signature Spell`);
+    assert.ok(masteredSpell(sheet, new Set([textKey(current)])), `${current}: a Spell Mastery`);
+    assert.equal(sheet.features[3].name, `Spell swap: ${current} > Bless`);
+    assert.deepEqual(sheet.handLayout, { fan: [`spell:${textKey(current)}`, "attack:dagger"], known: [`spell:${textKey(current)}`] });
+    // What it laid on the board is stored under the name it was cast by.
+    assert.equal(sheet.concentratingOn, former);
+    // A free cast already spent stays spent.
+    const spent = withCurrentSpellNames({ ...old, resources: { [free]: { max: 1, used: 1 } } });
+    assert.deepEqual(spent.resources, { [freeCastResourceId(current)]: { max: 1, used: 1 } });
+    assert.equal(freeCastCounter(spent, current, facts, undefined), null, `${current}: spent`);
+  });
 });
 
 const CLERIC = {
@@ -181,7 +227,12 @@ await test("a Peace Domain cleric saved under the old names reads as holding her
   const stored = JSON.parse(JSON.stringify(seated.sheet.spellcasting));
   const toFormer = new Map(FORMER_SPELL_NAMES.map(([former, current]) => [current, former]));
   stored.prepared = [...new Set([...stored.prepared.map((name) => toFormer.get(name) ?? name), ...FORMER_SPELL_NAMES.map(([former]) => former)])];
-  getDatabase().prepare("UPDATE character_sheets SET spellcasting_json = ? WHERE id = ?").run(JSON.stringify(stored), seated.sheet.id);
+  const laughter = "Tasha's Hideous Laughter";
+  const features = [...seated.sheet.features, { name: freeCastFeatureName(laughter, "Fey Touched"), source: "feat" }];
+  const resources = { ...seated.sheet.resources, [freeCastResourceId(laughter)]: { max: 1, used: 0 } };
+  getDatabase()
+    .prepare("UPDATE character_sheets SET spellcasting_json = ?, features_json = ?, resources_json = ? WHERE id = ?")
+    .run(JSON.stringify(stored), JSON.stringify(features), JSON.stringify(resources), seated.sheet.id);
 
   const read = sheets.getSheetForUser(campaignId, player.id);
   assert.doesNotMatch(JSON.stringify(read.spellcasting), WIZARD);
@@ -192,6 +243,8 @@ await test("a Peace Domain cleric saved under the old names reads as holding her
   assert.equal(spellsAgainstLimit(read.spellcasting.prepared, grants), allowance + FORMER_SPELL_NAMES.length - grants.length);
 
   const hand = deriveHand(read, FRESH_TURN);
+  const freeCard = hand.find((card) => card.name === "Hideous Laughter");
+  assert.match(JSON.stringify(freeCard), /Free 1\/1/, "the feat's free cast is still on its card");
   each((former, current) => {
     const cards = hand.filter((card) => card.intent?.spell === current || card.name === current);
     // A spell cast over minutes is no card in a fight; every other is dealt.
@@ -206,6 +259,16 @@ await test("a Peace Domain cleric saved under the old names reads as holding her
     }
   });
   assert.deepEqual(hand.filter((card) => WIZARD.test(card.name)).map((card) => card.name), []);
+});
+
+await test("a library character and a character file from an older release read under the new names", () => {
+  const { sheet } = builder.build(CLERIC);
+  const toFormer = new Map(FORMER_SPELL_NAMES.map(([former, current]) => [current, former]));
+  const old = JSON.parse(JSON.stringify(sheet), (_, value) => (typeof value === "string" ? toFormer.get(value) ?? value : value));
+  assert.match(JSON.stringify(old.spellcasting), WIZARD);
+  assert.doesNotMatch(JSON.stringify(landCharacterFile(player.id, { name: "Mirelle", sheet: old }).sheet), WIZARD);
+  const saved = createCharacter(player.id, 9, old);
+  assert.doesNotMatch(JSON.stringify(getCharacterForUser(player.id, saved.id).sheet), WIZARD);
 });
 
 finish();
