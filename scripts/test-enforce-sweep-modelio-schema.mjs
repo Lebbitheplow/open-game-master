@@ -502,8 +502,12 @@ for (const table of TABLES) {
 // it, and reads only what it always read, the creatures' names, which now end
 // in the weapon each one shows ("Ash Raider 3, quarterstaff"). The list here
 // is of the table's longest melee names, so this is the most the names cost.
-// The same creature with nothing in its hands to swap fields unarmed and
-// says the same text, so the difference is the names alone.
+// The same creature with nothing in its hands to swap fields unarmed, which
+// shows a block with no weapon costs nothing. What the names cost is read off
+// the armed table itself, the same call with the weapons taken out of the
+// names: two tables' fights differ by chance (their maps, their dice), which
+// is more than the names weigh (the engine-morale row below reads its words
+// the same way).
 {
   const window = windowFlag(48_000);
   process.env.OPENAI_COMPAT_CONTEXT = String(window);
@@ -528,11 +532,15 @@ for (const table of TABLES) {
     const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
     tableWorld.close();
     const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /kit|prize/i.test(name)) : [];
+    const sent = first ? JSON.stringify(first.messages) : "";
+    // Longest first, so no weapon's name is cut out of a longer one's.
+    const suffixes = [...new Set(fielded.map((enemy) => enemy.displayName.replace(/^Ash Raider \d+/, "")).filter(Boolean))].sort((a, b) => b.length - a.length);
     return {
       armed: fielded.filter((enemy) => enemy.stats.kit).length,
       prizes: fielded.filter((enemy) => enemy.stats.kit?.prize).length,
       suffix: fielded.reduce((sum, enemy) => sum + estimateTokens(enemy.displayName.replace(/^Ash Raider \d+/, "")), 0),
-      sent: first ? JSON.stringify(first.messages) : "",
+      sent,
+      needUnnamed: first ? requestTokens(JSON.parse(suffixes.reduce((text, suffix) => text.split(JSON.stringify(suffix).slice(1, -1)).join(""), sent)), first.tools) : null,
       fields,
       offered: first ? first.tools.map((tool) => tool.function.name) : [],
       need: first ? requestTokens(first.messages, first.tools) : null,
@@ -542,10 +550,10 @@ for (const table of TABLES) {
   };
   const plain = await measure(teeth);
   const armed = await measure(blade);
-  const added = armed.need === null || plain.need === null ? null : armed.need - plain.need;
+  const added = armed.need === null || armed.needUnnamed === null ? null : armed.need - armed.needUnnamed;
   const spare = armed.need === null ? null : window - REPLY_FLOOR - armed.need;
   budgetLines.push(
-    `48K trimmed, four heroes against four copies armed from their kind's kit: call ${armed.need} tokens (${plain.need} with the same four unarmed, ${added} added by the weapons in their names), ${spare} spare of ${window - REPLY_FLOOR}`,
+    `48K trimmed, four heroes against four copies armed from their kind's kit: call ${armed.need} tokens (${added} of them the weapons in their names; ${plain.need} on another table with the same four unarmed), ${spare} spare of ${window - REPLY_FLOOR}`,
   );
   budgetRows += 1;
   await budgetRow("budget:lean-48k:mixed-kit-names", () => {
@@ -559,7 +567,7 @@ for (const table of TABLES) {
     assert.deepEqual(armed.offered, plain.offered, "the kit cost the call a tool");
     assert.ok(!/\\"kit\\":|\\"prize\\":/.test(armed.sent), "the storyteller's call carries no kit field");
     // Each name is said a handful of times in a call (the order, the state, the board).
-    assert.ok(added <= armed.suffix * 8 + 16, `the names added ${added} tokens to the call; the four weapons are ${armed.suffix} said once`);
+    assert.ok(added !== null && added > 0 && added <= armed.suffix * 8 + 16, `the names added ${added} tokens to the call; the four weapons are ${armed.suffix} said once`);
     assert.ok(spare >= 1_500, `with armed copies the call is ${armed.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
 }
