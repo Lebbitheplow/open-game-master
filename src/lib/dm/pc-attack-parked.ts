@@ -252,9 +252,12 @@ export function resolvePendingPcDamage(pending: PendingRoll, roll: StoredRoll): 
     return `${stored.attacker}'s target is no longer in the fight; the damage was NOT applied. Narrate around it.`;
   }
   const { scene, record } = found;
-  const toHit = record.toHitRollId ? (getRoll(record.toHitRollId)?.breakdown ?? null) : null;
+  const attackRoll = record.toHitRollId ? getRoll(record.toHitRollId) : null;
+  const toHit = attackRoll?.breakdown ?? null;
   const notes: string[] = [];
-  const out = landSwingBlow(scene, record, ask, roll, toHit, pending.visibility, notes);
+  // A public damage card cannot disclose the identity behind a private d20.
+  const visibleRecord = attackRoll?.visibility === "public" ? record : { ...record, fxSpell: undefined };
+  const out = landSwingBlow(scene, visibleRecord, ask, roll, toHit, pending.visibility, notes);
   if ("error" in out && typeof out.warning !== "string") {
     return null;
   }

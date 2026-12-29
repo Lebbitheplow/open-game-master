@@ -80,6 +80,8 @@ export type AttackProfile = {
   // another language by (src/lib/roll-parts.ts attackParts). Absent for a
   // name only a person or the model gave, which is shown as written.
   named?: RollRow;
+  // Canonical public spell confirmed by this attack's rules lookup.
+  fxSpell?: string;
   // The wielded item's material, for the resistances that name it
   // (damage-logic.ts weaponMaterial).
   material?: WeaponMaterial;

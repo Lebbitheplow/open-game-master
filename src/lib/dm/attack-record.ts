@@ -99,6 +99,8 @@ export type AttackRecord = PendingAttack & {
   // translated by. A record parked by a build from before it has none, and
   // the damage it lands names a spell or an unarmed strike as written.
   named?: RollRow;
+  // Bound to the original attack, including a roll that waits for the player.
+  fxSpell?: string;
   // The magic ammunition line the shot spent, as the fight's tally names it:
   // a hit is counted there (ammo-tally.ts tallyHit).
   magicAmmo?: string;
@@ -246,6 +248,7 @@ export function attackRecord(plan: AttackPlan, strike: { critExtraDice: number; 
     ...(profile.improvised ? { improvised: true } : {}),
     ...(profile.base ? { base: profile.base } : {}),
     ...(profile.named ? { named: profile.named } : {}),
+    ...(plan.kind === "spell" && plan.castsSpell && profile.fxSpell ? { fxSpell: profile.fxSpell } : {}),
     ...(plan.magicAmmo ? { magicAmmo: plan.magicAmmo } : {}),
     ...(plan.special ? { special: plan.special } : {}),
     ...(profile.gearWeapon ? { gearWeapon: profile.gearWeapon } : {}),

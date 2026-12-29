@@ -415,6 +415,14 @@ area (`{ kind: "sphere" | "cone" | "line" | "cube", sizeFeet, tiles }`);
 the sound. Draw the swing, the bolt, the burst; the snapshot that follows has
 the result.
 
+A resolved direct spell can also carry `spell` (its public catalog name)
+and `mapId` on the existing `spell` or `attack` event. A spell attack stays
+an attack, including on a miss. The name is optional. The server checks the
+caster and target against this viewer's board at resolution and can withhold
+the event. Keep the ordinary effect when the name is absent. Do not infer a
+spell from damage, a weapon, or an earlier action. A heal can still arrive
+without a spell name. These effects are live-only, like area events.
+
 Resolved area spell events may include optional `mapId`, `spell`, `amounts`
 and `landings`. When present, `from` is the impact origin and `fromTokenId`
 identifies the visible caster separately. The `to`, `toTokenId`, `outcomes`,

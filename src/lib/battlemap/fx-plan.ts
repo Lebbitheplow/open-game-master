@@ -46,14 +46,14 @@ export type FxEvent = {
   outcome?: FxOutcome;
   // Per-target outcomes for an area, parallel to `to` when it is a list.
   outcomes?: FxOutcome[];
-  // Resolved area metadata. Arrays are parallel to the target squares/IDs.
+  // Resolved spell metadata. Area arrays are parallel to the target squares/IDs.
   // The server projects these per viewer before anything reaches the wire.
   mapId?: string;
   spell?: string;
   amounts?: Array<number | null>;
   landings?: boolean[];
   damageType?: string;
-  // Tokens in this area only the GM sees. Sent to the seats that see the
+  // Tokens in this effect only the GM sees. Sent to the seats that see the
   // whole map, so a TV opened from the GM's seat can leave them out
   // (tv-projection.ts tableFx).
   tableHides?: string[];
@@ -127,6 +127,8 @@ function spellSting(damageType: string | undefined): string {
 }
 
 export type AttackPlan = {
+  // The verified spell behind a spell attack, never a weapon's name.
+  spell?: string;
   from: XY;
   to: XY;
   fromTokenId?: string;
@@ -160,6 +162,7 @@ export function planAttackFx(input: AttackPlan): FxEvent | null {
   return {
     id: fxId("atk"),
     kind: "attack",
+    ...(input.spell && input.visibility !== "self" ? { spell: input.spell } : {}),
     from: input.from,
     to: input.to,
     ...(input.fromTokenId ? { fromTokenId: input.fromTokenId } : {}),
@@ -175,6 +178,8 @@ export function planAttackFx(input: AttackPlan): FxEvent | null {
 }
 
 export type SpellPlan = {
+  // A canonical name supplied by the resolver, never inferred from damage.
+  spell?: string;
   from?: XY;
   to: XY;
   fromTokenId?: string;
@@ -208,6 +213,7 @@ export function planSpellFx(input: SpellPlan): FxEvent | null {
   return {
     id: fxId("spl"),
     kind: "spell",
+    ...(input.spell && input.visibility !== "self" ? { spell: input.spell } : {}),
     ...(input.from ? { from: input.from } : {}),
     to: input.to,
     ...(input.fromTokenId ? { fromTokenId: input.fromTokenId } : {}),
