@@ -1723,7 +1723,9 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
     // An arc quest whose thread left the arc, or one past the arc render's
     // few open threads, is in no arc render, so it is listed like the GM's
     // own.
-    quests.filter((quest) => quest.source === "dm" || !inArcRender.has(quest.sourceRef) || quest.objectives.some((objective) => objective.done)),
+    quests.filter((quest) => quest.source === "dm" || !inArcRender.has(quest.sourceRef) || quest.objectives.some((objective) => objective.done) || Boolean(quest.reward?.copper)),
+    undefined,
+    state.sheets.filter((sheet) => !sheet.summon && !sheet.isCompanion).map((sheet) => sheet.id),
   );
   const settledQuests = renderSettledQuestsForPrompt(quests, playerText);
   state.questsBlock = [questBlock, settledQuests].filter(Boolean).join("\n\n");

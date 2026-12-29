@@ -138,6 +138,7 @@ import { takeBackItemCast } from "@/lib/dm/item-use";
 import { drawStopsCast, intentAnswered, intentCorrection, isStoredCast, returnedCardNote, unresolvedCards } from "@/lib/dm/intent-logic";
 import { claimBeat } from "@/lib/dm/arc";
 import { markActiveBeat, settleEarlyTicks, tickWaypointsFromCalls } from "@/lib/dm/waypoint-tick";
+import { settleQuestPay } from "@/lib/dm/quest-reward";
 import { enforceEngineBoundary } from "@/lib/dm/narration-guard";
 import { noteUnstartedFight, settleFightTold } from "@/lib/dm/fight-told";
 import { UNWRITTEN, type SpokenWords } from "@/lib/language/spoken-logic";
@@ -3155,6 +3156,11 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   postHeldAutoFails(turn.id);
   finalize(context, turn, failed, spoken);
   if (!failed) {
+    // Pay for a quest is counted on it and shared, and a finished quest pays
+    // what it owes when whoever promised it is there (quest-reward.ts).
+    if (turn.actor === "ai") {
+      settleQuestPay(campaign, turn, spoken.map((entry) => entry.speaker.name));
+    }
     giveCardsBack(campaignId, unresolved, callsMade);
     setJobStage("closing_chapter");
     await maybeCloseChapter(campaignId, { beatCompleted, beatGated });

@@ -414,6 +414,9 @@ export function addPlayColumns(db: SqliteDatabase) {
   addColumns("lore_entries", [["priority", `INTEGER NOT NULL DEFAULT 0`]]);
   addColumns("world_facts", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
   addColumns("quests", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
+  // What a quest pays and what of it is paid (src/lib/dm/quest-reward-logic.ts
+  // QuestReward), '' for one that promised nothing.
+  addColumns("quests", [["reward_json", `TEXT NOT NULL DEFAULT ''`]]);
   addColumns("calendar_events", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
   addColumns("factions", [["realm_ids_json", `TEXT NOT NULL DEFAULT '[]'`]]);
   // Ranks and gods (src/lib/dm/faction-ranks-logic.ts): a faction's kind

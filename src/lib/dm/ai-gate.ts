@@ -35,6 +35,7 @@ import { localeOfTableLanguage } from "@/lib/i18n/locale";
 import { slotRedirect } from "@/lib/dm/cast-redirect";
 import { castSpell } from "@/lib/dm/cast-guard";
 import { spellHeldProblem } from "@/lib/dm/cast-rules";
+import { questPayRefusal } from "@/lib/dm/quest-reward";
 import { resolveSheetRef } from "@/lib/dm/rolls";
 import { healElsewhere, healSourceNamed } from "@/lib/dm/sheet-name-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
@@ -204,7 +205,7 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
     // A won fight's experience is the server's (fightXpTwice below).
     case "award_xp":
     case "party_award": {
-      const twice = fightXpTwice(ctx, name, args);
+      const twice = fightXpTwice(ctx, name, args) ?? questPayRefusal(ctx.campaign, ctx.turn, name, args, ctx.sheetsById);
       // Then by the foes' names, and sized by level (story-xp.ts).
       return twice ? { result: twice } : storyAwardGate(ctx, name, args, rawArguments);
     }
@@ -217,7 +218,7 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
     }
     // Coin a purse does not hold is not paid (coinShort below).
     case "modify_gold": {
-      const short = coinShort(ctx, args) ?? samePurseTwice(ctx, args);
+      const short = coinShort(ctx, args) ?? questPayRefusal(ctx.campaign, ctx.turn, name, args, ctx.sheetsById) ?? samePurseTwice(ctx, args);
       return short ? { result: short } : { args: rawArguments };
     }
     // A question about a thing or a feature uses neither up

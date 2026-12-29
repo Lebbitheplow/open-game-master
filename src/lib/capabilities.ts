@@ -869,6 +869,10 @@ export const SERVER_FEATURES = {
   // kindle-item.ts). An older host's blade always burns and use_item refuses
   // it, so the Hand deals no "Light" card there.
   kindledWeapons: true,
+  // A quest keeps the coin promised for it and pays it once, to every hero:
+  // `reward` and `pay` on a quest's POST and PATCH (quest-reward-logic.ts). An
+  // older host drops both unread, so the log offers neither there.
+  questPay: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 
