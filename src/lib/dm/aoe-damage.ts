@@ -42,7 +42,8 @@ import { canonicalCondition, castBarred } from "@/lib/dm/mutations";
 import { conditionNameRefusal } from "@/lib/dm/set-condition";
 import { charmedBy } from "@/lib/dm/enemy-profile";
 import { planAoeSpell, type AoeSpellPlan } from "@/lib/dm/aoe-spell";
-import { boardCatch, freeRepeatOf, markRepeatStruck, repeatStrikesProblem } from "@/lib/dm/area-casting";
+import { cardAimOf } from "@/lib/dm/card-aim";
+import { boardCatch, freeRepeatOf, layNamedArea, markRepeatStruck, repeatStrikesProblem } from "@/lib/dm/area-casting";
 import { aoePool } from "@/lib/dm/spell-pool";
 import { commanderOf } from "@/lib/dm/companion-command";
 import { spellConditionMeta } from "@/lib/dm/spell-effects";
@@ -227,6 +228,56 @@ export function handleAoeDamage(
       }
     }
   }
+  // A player's area whose call names creatures is laid on the board all the
+  // same (area-lay.ts): who stands outside it is left out, and an area that
+  // misses the foes it names is refused before anything is spent. A held area
+  // coming again strikes the creatures named where they stand.
+  const laidNotes: string[] = [];
+  // Only friends named for a spell whose card aims at a foe: the card's own
+  // aim is the player's, and is read off it (card-aim.ts).
+  if (named && !enemyTargets.length && pcTargets.length && args.spell && args.casterCharacterId && !args.casterEnemyId) {
+    const caster = resolveSheetRef(args.casterCharacterId, sheets, sheetsById);
+    const aim = caster ? cardAimOf(campaign.id, caster.id, args.spell) : null;
+    aim?.enemyIds.forEach(addRef);
+    if (aim?.at && args.atX === undefined) {
+      [args.atX, args.atY] = [aim.at.x, aim.at.y];
+    }
+    if (aim?.toward && args.towardX === undefined) {
+      [args.towardX, args.towardY] = [aim.toward.x, aim.toward.y];
+    }
+  }
+  const laidBy = named && args.spell && args.casterCharacterId && !args.casterEnemyId ? resolveSheetRef(args.casterCharacterId, sheets, sheetsById) : null;
+  if (laidBy && args.spell && engineSpell && !freeRepeatOf(campaign, laidBy.id, args.spell)) {
+    const laid = layNamedArea(campaign, encounter, {
+      caster: getSheetById(laidBy.id) ?? laidBy,
+      spell: args.spell,
+      named: engineSpell,
+      slotLevel: args.level ?? null,
+      enemies: enemyTargets,
+      characters: pcTargets,
+      placement: zonePlacement(args),
+      spared: args.sparedCharacterIds,
+    });
+    if (laid && "error" in laid) {
+      return castBarred(campaign, turn.id, { characterId: laidBy.id, spell: args.spell, ...(args.level ? { level: args.level } : {}), ...(args.type ? { swapType: args.type } : {}), via: "aoe" }, sheets, sheetsById) ?? laid;
+    }
+    if (laid) {
+      caughtByArea = true;
+      echoesCaught = laid.echoes;
+      laidNotes.push(...laid.notes);
+      enemyTargets.splice(0, enemyTargets.length);
+      pcTargets.splice(0, pcTargets.length);
+      for (const id of [...laid.enemyIds, ...laid.characterIds]) {
+        addRef(id);
+      }
+      if (laid.at) {
+        [args.atX, args.atY] = [laid.at.x, laid.at.y];
+      }
+      if (laid.toward) {
+        [args.towardX, args.towardY] = [laid.toward.x, laid.toward.y];
+      }
+    }
+  }
   // The dead are beyond an area's harm: no save, no damage, no condition,
   // and no place on its card (apply_damage refuses them anyway).
   const skippedDead = pcTargets.filter((sheet) => sheet.deathSaves?.dead).map((sheet) => sheet.name);
@@ -406,7 +457,7 @@ export function handleAoeDamage(
   // (src/lib/dm/aoe-spell.ts): the slot, the save, the DC, the dice, the
   // conditions. A spell named with no caster is refused, not cast for free.
   // An enemy's spell (casterEnemyId) keeps the caller's numbers.
-  const corrections: string[] = [];
+  const corrections: string[] = [...laidNotes];
   let plan: AoeSpellPlan | null = null;
   // A held area coming again strikes each creature once a turn, where it
   // stands (src/lib/dm/area-casting.ts).

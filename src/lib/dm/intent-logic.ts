@@ -218,7 +218,8 @@ function targetArgs(intent: MessageIntent): Record<string, unknown> {
 // An instant blast laid on the battle map (Fireball on a square, Burning
 // Hands toward one) goes to aoe_damage with its squares and nobody named:
 // the engine catches everyone standing in them (aoe-shape.ts
-// creaturesInBlast).
+// creaturesInBlast). Aimed at creatures with no square picked, it goes with
+// those creatures named, and the server lays it over them (area-lay.ts).
 //
 // Issue 685 brought the rest the engine takes whole (direct-card-logic.ts):
 // a summon, a utility spell, a lasting area laid on the board, a buff whose
@@ -227,8 +228,7 @@ function targetArgs(intent: MessageIntent): Record<string, unknown> {
 //
 // Null leaves the card to the model, or at a table a person runs to the GM:
 // a rider card alone, a target the card did not fix, a blast with no board
-// or no square picked (aimed at one creature: the model names who stands in
-// it), a lasting area that catches whoever stands in it as it appears
+// or with neither a square nor a creature picked, a lasting area that catches whoever stands in it as it appears
 // off the board or with nothing to roll (a Wall of Stone), a spell the content has no resolution for, a summon whose
 // creatures the GM picks, Ready with no trigger, and anything aimed at an
 // enemy when no fight is on, since the fight has to start first. A card the
@@ -281,8 +281,17 @@ export function directCardCall(intent: MessageIntent, characterId: string, conte
       }
       if (laysArea(intent) || context.area) {
         const blasts = context.resolution === "save" || context.resolution === "auto";
-        return inFight && blasts && blastLaid(intent, context.blast)
-          ? { name: "aoe_damage", args: { casterCharacterId: characterId, spell, ...level, ...placement(intent) } }
+        if (!inFight || !blasts) {
+          return null;
+        }
+        if (blastLaid(intent, context.blast)) {
+          return { name: "aoe_damage", args: { casterCharacterId: characterId, spell, ...level, ...placement(intent) } };
+        }
+        // Aimed at creatures on a board, with no square: the card names who it
+        // is for and the server lays it over them (area-lay.ts). Left to the
+        // model, a Call Lightning at two soldiers struck the four heroes too.
+        return context.blast && atEnemy(intent)
+          ? { name: "aoe_damage", args: { casterCharacterId: characterId, spell, ...level, enemyIds: intent.shares?.length ? intent.shares.map((share) => share.id) : [intent.targetId] } }
           : null;
       }
       switch (context.resolution) {

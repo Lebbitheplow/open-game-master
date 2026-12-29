@@ -21,8 +21,11 @@ import { companionQuestionOnly } from "@/lib/dm/dialogue-turn-logic";
 import type { TurnCall } from "@/lib/dm/intent-logic";
 import { elsewhereBySheet, sceneHistory } from "@/lib/dm/party-split";
 import { MUTATION_TOOL_NAMES } from "@/lib/dm/mutations";
+import { playerLinesSinceDm } from "@/lib/dm/player-lines";
 import { ENCOUNTER_TOOL_NAMES } from "@/lib/dm/encounter-tools";
 import { heroFell } from "@/lib/characters/fallen-logic";
+
+export { playerLinesSinceDm };
 
 export const MUTATION_NAMES = new Set<string>(MUTATION_TOOL_NAMES);
 export const ENCOUNTER_NAMES = new Set<string>(ENCOUNTER_TOOL_NAMES);
@@ -84,24 +87,6 @@ export function turnCalls(conversation: DmTurn["conversation"], pending: readonl
       .map((exchange) => ({ name: exchange.name, args: argsObject(exchange.arguments), result: exchange.result })),
     ...pending.map((call) => ({ name: call.name, args: argsObject(call.rawArguments), result: null })),
   ];
-}
-
-// The player lines this turn answers: every message since the DM last
-// spoke, oldest first (issue 570: a card posted before a typed line, or two
-// players' cards in a row, were left to the model, which only saw the last
-// as a card). System lines are passed over, so the lines a halted turn left
-// unanswered are still here for the retry.
-export function playerLinesSinceDm(campaignId: string): CampaignMessage[] {
-  const campaign = getCampaignById(campaignId);
-  // Read as the scene reads them: a card played by someone elsewhere in a
-  // split party is not this turn's to resolve (party-split-logic.ts).
-  const recent = campaign ? sceneHistory(campaign, listRecentMessages(campaignId, 40)) : listRecentMessages(campaignId, 40);
-  // Since the GM last narrated, not since it last spoke: an out-of-character
-  // answer in the middle of a round is no reply to the moves posted before
-  // it, which are still this turn's (their cards, their asked checks, the
-  // lines the telling may not pass over).
-  const from = recent.findLastIndex((message) => isNarration(message)) + 1;
-  return recent.slice(from).filter((message) => message.authorType === "player");
 }
 
 // What each character's player wrote in character this turn, before it

@@ -422,10 +422,14 @@ await test("A Grease card laid on a square is cast by the engine, which catches 
   assert.equal(world.sheet(vex.id).spellcasting.slots[1].used, 1, "one slot");
 });
 
-await test("Off the battle map, or aimed at one creature with no square, a blast stays with the model; a lasting area laid on a square does too.", () => {
+await test("Off the battle map a blast stays with the model; aimed at one creature with no square, on the board, it names that creature and the server lays it.", () => {
   const card = { card: "spell", spell: "Fireball", slotLevel: 3, targetKind: "enemy", targetId: "goblin-1" };
   assert.equal(directCardCall({ ...card, atX: 4, atY: 4 }, vex.id, { inFight: true, resolution: "save", area: true }), null, "no board: the DM's word places it");
-  assert.equal(directCardCall(card, vex.id, { inFight: true, resolution: "save", area: true, blast: "point" }), null, "no square picked");
+  assert.deepEqual(
+    directCardCall(card, vex.id, { inFight: true, resolution: "save", area: true, blast: "point" }),
+    { name: "aoe_damage", args: { casterCharacterId: vex.id, spell: "Fireball", level: 3, enemyIds: ["goblin-1"] } },
+    "no square picked: the server lays it over the creature the card aims at",
+  );
   assert.deepEqual(
     directCardCall({ ...card, atX: 4, atY: 4 }, vex.id, { inFight: true, resolution: "save", area: true, blast: "point" }),
     { name: "aoe_damage", args: { casterCharacterId: vex.id, spell: "Fireball", level: 3, atX: 4, atY: 4 } },
