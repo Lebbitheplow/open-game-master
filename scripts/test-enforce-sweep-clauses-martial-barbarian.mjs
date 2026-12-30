@@ -474,7 +474,7 @@ const rageBonus = (level) => (level >= 16 ? 4 : level >= 9 ? 3 : 2);
   // with one chosen, a variant that names another is refused. A spend beside
   // a choice it does not read (Bottled Respite beside the genie's kind) is
   // taken either way, and its card stays open.
-  await test("Storm Aura's card is shut until a Storm Environment is chosen, as use_resource refuses it; a variant does not change the chosen one; Bottled Respite stays open with no genie's kind chosen.", async () => {
+  await test("Storm Aura's card is shut until a Storm Environment is chosen, as use_resource refuses it with or without a variant; the sheet's owed pick opens it in a fight; a variant does not change the chosen one; Bottled Respite stays open with no genie's kind chosen.", async () => {
     const { deriveHand, FRESH_TURN } = await import("../src/lib/battlemap/hand.ts");
     const card = (who, id) => deriveHand(sheet(who), { ...FRESH_TURN, table: { round: 1, orderReady: true, acting: { id: who.id, name: sheet(who).name }, surprised: { acting: [], reacting: [] } } }, {}).find((entry) => entry.id === id);
     const bare = hero("barbarian", "Path of the Storm Herald", 5, AXE);
@@ -487,6 +487,29 @@ const rageBonus = (level) => (level >= 16 ? 4 : level >= 9 ? 3 : 2);
     assert.equal(refused.ok, false, "taken with no environment chosen");
     assert.match(refused.error ?? "", /Nothing was spent\./);
     assert.ok(!budget().bonusUsed, "the refusal took the bonus action");
+
+    // A variant does not stand in for the choice: the tool waits as the card
+    // does, and nothing is spent, laid or written.
+    for (const variant of ["desert", "tundra"]) {
+      const named = await spend(bare, "Storm Aura", { variant });
+      assert.equal(named.ok, false, `an unchosen herald's aura was played as ${variant}`);
+      assert.match(named.error ?? "", /has no Storm Environment yet.*Nothing was spent\./);
+    }
+    assert.ok(!has(bare, "storm aura") && !budget().bonusUsed, "the refused aura was laid or its bonus action taken");
+    assert.deepEqual(sheet(bare).features.filter((feature) => feature.name.startsWith("Storm Aura")).map((feature) => feature.name), ["Storm Aura"]);
+    // The player's own door, the sheet's owed pick, is open in the fight; the
+    // card opens with it and the tool plays the aura.
+    world.signIn({ id: sheet(bare).userId });
+    const owedRoute = await world.route("campaigns/[campaignId]/sheet/owed");
+    const picked = await owedRoute.POST(
+      new Request("http://test/", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ characterId: bare.id, features: ["Storm Aura: Tundra"] }) }),
+      { params: Promise.resolve({ campaignId: world.campaignId }) },
+    );
+    assert.equal(picked.status, 200, "the owed pick was refused in a fight");
+    assert.equal(card(bare, "feature:authored:storm-aura")?.disabled ?? null, null, "still shut after the pick");
+    const played = await spend(bare, "Storm Aura");
+    assert.equal(played.ok, true, played.error);
+    assert.ok(has(bare, "storm aura (tundra)"));
 
     const desert = await herald(5, "desert");
     const [enemy] = await stage(desert);

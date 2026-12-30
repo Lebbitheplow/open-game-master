@@ -1165,18 +1165,20 @@ function hasBoard(encounter: Encounter): boolean {
   return getBattleMapForEncounter(encounter.id) !== null;
 }
 
-// Storm Aura: the barbarian's environment, chosen by the variant.
+// Storm Aura: the barbarian's environment, the one on the sheet.
 function stormAura(ctx: SpendContext): Resolution {
-  const chosen = textKey(ctx.held.choice ?? "");
-  const kind = (["desert", "sea", "tundra"] as const).find(
-    (entry) => isNamed(ctx.args.variant ?? "", entry) || textKey(nameChoice(ctx.args.variant ?? "") ?? "") === entry || (!ctx.args.variant && chosen === entry),
-  );
+  const environments = ["desert", "sea", "tundra"] as const;
+  const kind = environments.find((entry) => entry === textKey(ctx.held.choice ?? ""));
+  // The choice is the player's and lasts ("changed when you gain a barbarian
+  // level"), so a variant never stands in for it: with none on the sheet the
+  // aura waits, as its card does (src/lib/battlemap/hand-subclass.ts
+  // READS_CHOICE). The sheet's owed picks take the choice at any time.
   if (!kind) {
-    return { error: "Storm Aura takes the environment as the variant: desert, sea or tundra, the one chosen when the barbarian took Storm Aura (use_resource 'Storm Environment' sets it on the sheet). Nothing was spent.", retry: true };
+    return { error: `${ctx.sheet.name}'s Storm Aura has no Storm Environment yet (desert, sea or tundra): the player chooses it on their sheet, among the picks it owes, which they can do during a fight. Nothing was spent.`, refused: "rules" };
   }
-  // The environment is the sheet's: a variant that names another one does not
-  // change it for a rage (it "changes only when you gain a barbarian level").
-  if (chosen && kind !== chosen) {
+  // A variant that names another environment does not change it for a rage.
+  const asked = ctx.args.variant ? environments.find((entry) => isNamed(ctx.args.variant ?? "", entry) || textKey(nameChoice(ctx.args.variant ?? "") ?? "") === entry) : kind;
+  if (asked !== kind) {
     return { error: `${ctx.sheet.name}'s ${ctx.held.feature} is ${ctx.held.choice}, and it changes only when they gain a ${ctx.held.classId} level: the level-up offers the change. Nothing was spent.`, refused: "rules" };
   }
   const encounter = getActiveEncounter(ctx.campaign.id);
