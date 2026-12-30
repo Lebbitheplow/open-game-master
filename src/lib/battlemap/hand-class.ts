@@ -424,7 +424,7 @@ export function fastHandsCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT
     compose: true,
     intent: { card: "basic", action: "use-object", bonus: true },
   };
-  return [gated(card, standingGate(sheet, turn, "bonus", t), costGate("bonus", turn, sheet, "Fast Hands (Use an Object)", t, t("Fast Hands: Use an object", { context: "table.hand.action" })))];
+  return [gated(card, standingGate(sheet, turn, "bonus", t), costGate("bonus", turn, sheet, "Fast Hands (Use an Object)", t, card.engineName ? card.name : undefined))];
 }
 
 // Flurry of Blows: 1 ki and the bonus action, after the Attack action, for
