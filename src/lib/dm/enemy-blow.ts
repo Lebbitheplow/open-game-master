@@ -300,9 +300,11 @@ export function autoApplyDamageRoll(
 // What a blow did beyond the creature it struck, for a door that puts its
 // result into sentences for the GM: whose nerve it broke (morale.ts), and who
 // is still there once the fight is won (cast-foes.ts). A player's own dice
-// told neither, so the GM swung with creatures that had broken.
+// told neither, so the GM swung with creatures that had broken. And what the
+// beaten had on them (carried-logic.ts, kit-logic.ts), which is on no sheet
+// until the GM grants it.
 export function sideLines(applied: Record<string, unknown>): string[] {
-  return [applied.morale, applied.stillStanding].filter((line): line is string => typeof line === "string" && line.length > 0);
+  return [applied.morale, applied.stillStanding, applied.prize, applied.carried].filter((line): line is string => typeof line === "string" && line.length > 0);
 }
 
 // What a call that strikes several creatures says of the fight one of them
@@ -315,6 +317,8 @@ export function endingOf(applied: Record<string, unknown>): Record<string, unkno
         outcome: applied.outcome,
         ...(applied.xpAwarded ? { xpAwarded: applied.xpAwarded } : {}),
         ...(applied.stillStanding ? { stillStanding: applied.stillStanding } : {}),
+        ...(applied.prize ? { prize: applied.prize } : {}),
+        ...(applied.carried ? { carried: applied.carried } : {}),
       }
     : {};
 }

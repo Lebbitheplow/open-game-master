@@ -38,6 +38,8 @@ const { draftFromCr } = await import("../src/lib/bestiary/monster-draft.ts");
 const { keepFit } = await import("../src/lib/dm/fit-encounter.ts");
 const { autoActSkippedEnemies } = await import("../src/lib/dm/encounter-tools.ts");
 const { autoEndOnVictory } = await import("../src/lib/dm/enemy-damage.ts");
+const { sideLines } = await import("../src/lib/dm/enemy-blow.ts");
+const { lastFightBlock } = await import("../src/lib/dm/foe-return.ts");
 
 const world = await openWorld({ gameSettings: { dmMode: "ai" } });
 const kit = await combatKit(world);
@@ -273,6 +275,36 @@ await test("won by the last blow, the end names what every fallen creature carri
   assert.match(ended.carried ?? "", /^Among the fallen: Road Captain carried Scimitar \+1; Road Knife 1 carried Potion of Healing\. On no sheet: grant_item what a hero takes\.$/, JSON.stringify(ended).slice(0, 400));
 });
 
+await test("won by a blast over all of them, or by a player's own dice, the end names it too", async () => {
+  await run_plan([{ slot: 0, items: [{ name: "Scimitar +1" }] }]);
+  side().forEach((enemy) => hurtTo(enemy, 1));
+  const blast = await call("aoe_damage", { enemyIds: side().map((enemy) => enemy.id), damage: "20d6", damageType: "fire", saveAbility: "dex", dc: 30, reason: "the powder store goes up" });
+  assert.equal(blast.encounterOver, true, JSON.stringify(blast).slice(0, 400));
+  assert.match(blast.carried ?? "", /Road Captain carried Scimitar \+1/);
+  // The words a landed roll of the player's own dice is told in.
+  assert.deepEqual(sideLines({ prize: "the prize.", carried: "what they carried." }), ["the prize.", "what they carried."]);
+});
+
+await test("an end no call reports is told by the scenes after it, until a hero is granted what was found", async () => {
+  await run_plan([{ slot: 0, items: [{ name: "Scimitar +1" }, { name: "Potion of Healing" }] }]);
+  side().forEach((enemy) => patchEnemyHp(enemy.id, 0, "dead"));
+  const { campaign, turn, sheets, sheetsById } = context();
+  autoEndOnVictory(campaign, turn, world.encounter(), sheets, sheetsById);
+  const left = () => lastFightBlock(world.campaign(), false).split("\n").at(-1);
+  assert.equal(left(), "Left on the beaten of the last fight (GM only), granted to nobody yet: Road Captain: Scimitar +1, Potion of Healing. If a hero takes one, grant_item it.");
+  const hero = listSheets(world.campaignId)[0];
+  const granted = await call("grant_item", { characterId: hero.id, item: "+1 Scimitar", reason: "from the captain's hand" });
+  assert.ok(!granted.error, JSON.stringify(granted).slice(0, 300));
+  assert.match(left(), /: Road Captain: Potion of Healing\. If/);
+  await call("grant_item", { characterId: hero.id, item: "Potion of Healing", reason: "from the captain's belt" });
+  assert.match(left(), /^Fell in the last fight/);
+  // Nothing of one that ran, nor on a field the party ran from.
+  await run_plan([{ slot: 0, items: [{ name: "Scimitar +1" }] }]);
+  patchEnemyHp(captain().id, 0, "dead");
+  await call("end_encounter", { outcome: "party_fled" });
+  assert.ok(!/Left on the beaten/.test(lastFightBlock(world.campaign(), false)));
+});
+
 await test("one that got away took its things along, and a field the party left is nobody's to search", async () => {
   await run_plan([{ slot: 0, items: [{ name: "Scimitar +1" }, { name: "Wand of Magic Missiles" }] }]);
   side().filter((enemy) => enemy.id !== captain().id).forEach((enemy) => patchEnemyHp(enemy.id, 0, "dead"));
@@ -346,6 +378,7 @@ await test("a foe spared with its things told leaves nothing a second time when 
   await run_plan([{ slot: 0, items: [{ name: "Scimitar +1" }, { name: "Potion of Healing" }] }]);
   const first = await spared();
   assert.match(first.ended.carried, /Road Captain carried Scimitar \+1, Potion of Healing/);
+  assert.match(lastFightBlock(world.campaign(), false), /Left on the beaten[^:]*: Road Captain: Scimitar \+1, Potion of Healing\./);
   const back = await call("start_encounter", { enemies: [{ monster: "Road Captain", returning: first.id }, { monster: "Road Knife", count: 1 }], summary: "He is back." });
   assert.equal(back.ok, true, JSON.stringify(back).slice(0, 300));
   assert.equal("carried" in captain().stats, false);

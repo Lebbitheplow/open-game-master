@@ -21,17 +21,17 @@ import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { settleDying } from "@/lib/dm/death";
 import { dyingLeftAlone, isDying, MOST_SAVES_TO_SETTLE } from "@/lib/dm/death-logic";
 import type { DmTurn } from "@/lib/db/dm-turns";
-import { restoreOwnForm, setEnemyKit } from "@/lib/db/enemy-form";
+import { restoreOwnForm } from "@/lib/db/enemy-form";
 import { recordEncounterSummary } from "@/lib/dm/encounter-summary-store";
 import { atTheFight } from "@/lib/dm/fight-away-logic";
 import { getBattleMapForEncounter, removeTokenByRef } from "@/lib/db/battle-maps";
 import { publishEphemeral, publishPersisted, publishWithSeq } from "@/lib/events";
 import { closeFallenFoes } from "@/lib/dm/party-bonds";
+import { searchedFoes } from "@/lib/dm/foe-return";
 import { searchesTheField } from "@/lib/srd/ammunition";
 import { leaveSpoils } from "@/lib/dm/hoard";
 import { prizeLine } from "@/lib/dm/kit-logic";
-import { plainAttackName } from "@/lib/bestiary/attack-text";
-import { carriedLine, searchedBlock } from "@/lib/dm/carried-logic";
+import { carriedLine } from "@/lib/dm/carried-logic";
 import { recoverAmmo } from "@/lib/dm/ammo-tally";
 import { alliesTakeBack } from "@/lib/dm/ally-thrown";
 import { clearSpellConditionsByName } from "@/lib/dm/concentration";
@@ -283,21 +283,13 @@ export function finishEncounter(
 
   // And the best weapon of a scavenged kit, if its holder is beaten and the
   // party holds the field (kit-logic.ts, issue 1500).
-  const searched = searchesTheField(outcome)
-    ? listEnemies(encounter.id).filter((enemy) => (enemy.status === "dead" || isKnockedOut(enemy)) && !allies.has(enemy.id))
-    : [];
+  // Told again by GAME STATE until somebody is granted it (foe-return.ts
+  // leftOnTheField), and gone from one spared here when it comes back.
+  const searched = searchedFoes(encounter, outcome, allies);
   const prize = prizeLine(searched);
   // And what their author placed on the beaten (carried-logic.ts, issue
   // 1500, magic items on enemies): theirs to take by the same rule.
   const carried = carriedLine(searched);
-  // Told once: a foe spared here may be back in a later fight, and leaves
-  // nothing a second time.
-  for (const enemy of searched) {
-    const left = searchedBlock(enemy.stats);
-    if (left !== enemy.stats && enemy.status !== "dead") {
-      setEnemyKit(enemy.id, left, enemy.stats.kit ? plainAttackName(enemy.displayName) : enemy.displayName);
-    }
-  }
 
   // What still holds each hero, as the sheets stand now: a foe's end reads
   // as the end of what it did (fight-end-conditions-logic.ts).

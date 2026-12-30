@@ -23,11 +23,13 @@
 // Pure: no database, no dice. src/lib/dm/carried.ts reads the table's
 // workshop and rolls the potion, and scripts/test-carried-logic.mjs drives
 // this directly.
+import { attackNameBonus, plainAttackName } from "@/lib/bestiary/attack-text";
 import type { EnemyAttack, EnemyStats } from "@/lib/bestiary/statblock";
 import { unnumbered } from "@/lib/dm/encounter-logic";
 import { attackReplaced, bareName, flatModifier, nameBonus, weaponDie, withWeaponWritten } from "@/lib/dm/kit-logic";
 import { BADLY_HURT } from "@/lib/dm/morale-logic";
 import type { PlacedItem } from "@/lib/dm/placed-items-logic";
+import { textKey } from "@/lib/language/text-logic";
 import { chargeRuleOf } from "@/lib/srd/item-charge-rules";
 import { magicItemBonus } from "@/lib/srd/item-row";
 import { itemSpellsOfRow } from "@/lib/srd/item-spells";
@@ -152,6 +154,30 @@ export function carriedLine(beaten: ReadonlyArray<{ displayName: string; stats: 
     return carried.length ? [`${number === null ? base : `${base} ${number}`} carried ${carried.map((item) => item.name).join(", ")}`] : [];
   });
   return left.length ? `Among the fallen: ${left.join("; ")}. On no sheet: grant_item what a hero takes.` : null;
+}
+
+// The names of what a beaten foe had on it: the prize of a scavenged kit and
+// what it carried, as prizeLine and carriedLine tell them.
+export function foundOn(stats: Pick<EnemyStats, "kit" | "carried" | "polymorphedFrom">): string[] {
+  const kit = stats.kit ?? stats.polymorphedFrom?.stats.kit;
+  const carried = stats.carried ?? stats.polymorphedFrom?.stats.carried ?? [];
+  return [...(kit?.prize ? [kit.weapon] : []), ...carried.map((item) => item.name)];
+}
+
+// What of that nobody has been granted since, for GAME STATE in the scenes
+// after the fight. `granted`: the names of the items granted since it began;
+// each stands for one thing, and "+1 Longsword" for the "Longsword +1".
+export function untakenLine(beaten: ReadonlyArray<{ displayName: string; stats: Pick<EnemyStats, "kit" | "carried" | "polymorphedFrom"> }>, granted: readonly string[]): string {
+  const key = (name: string) => `${textKey(plainAttackName(name))} ${attackNameBonus(name)}`;
+  const taken = granted.map(key);
+  const left = beaten.flatMap(({ displayName, stats }) => {
+    const names = foundOn(stats).filter((name) => {
+      const at = taken.indexOf(key(name));
+      return at < 0 || !taken.splice(at, 1);
+    });
+    return names.length ? [`${displayName}: ${names.join(", ")}`] : [];
+  });
+  return left.length ? `Left on the beaten of the last fight (GM only), granted to nobody yet: ${left.join("; ")}. If a hero takes one, grant_item it.` : "";
 }
 
 // A foe left lying knocked out, once the end of the fight has told what it

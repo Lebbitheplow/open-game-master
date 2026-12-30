@@ -3,6 +3,7 @@ import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import {
   getActiveEncounter,
+  getEncounter,
   getEnemy,
   insertEnemy,
   listEnemies,
@@ -28,6 +29,8 @@ import { synthesizeStats } from "@/lib/bestiary/synthesize";
 import { madeUpFoeStats } from "@/lib/bestiary/made-up-foe";
 import { encounterCeiling, evaluateEncounter, fitWords } from "@/lib/srd/encounter-math";
 import { nameArrivals, spliceIntoOrder, unnumbered } from "@/lib/dm/encounter-logic";
+import { plainAttackName } from "@/lib/bestiary/attack-text";
+import { searchedBlock } from "@/lib/dm/carried-logic";
 import { fieldKit } from "@/lib/dm/kit";
 import { fieldRolledItems } from "@/lib/dm/rolled-items";
 import { findSpawnTiles } from "@/lib/battlemap/tactics";
@@ -49,7 +52,7 @@ import type { PlannedFoe } from "@/lib/dm/planned-foes-logic";
 import { fightingParty, keepThePeople, MAX_COMBATANTS, partyLevelsFor } from "@/lib/dm/party-budget";
 import { atTheFight } from "@/lib/dm/fight-away-logic";
 import { doubleInRoster } from "@/lib/dm/one-body";
-import { arrivalsFor, minutesSinceFight, returningRow, STILL_ABOUT_MINUTES, survivorNamed, unknownReturning } from "@/lib/dm/foe-return";
+import { arrivalsFor, minutesSinceFight, returningRow, searchedFoes, STILL_ABOUT_MINUTES, survivorNamed, unknownReturning } from "@/lib/dm/foe-return";
 import { initLegendaryPools } from "@/lib/dm/legendary-tools";
 import { isDefeated } from "@/lib/dm/knockout";
 import { linkPairs, mountSizeProblem, onOwnToken, takingOwnTurn } from "@/lib/dm/enemy-riders";
@@ -464,10 +467,14 @@ function carriedEntry(row: EncounterEnemy): ResolvedEnemyRequest {
   // before the column keeps the pick the board drew it with, from its id. A
   // Cast NPC's is read from the Cast instead.
   const gender = row.gender || (row.npcId ? "" : pickedGender(row.id));
+  // One spared at the end of a fight the party held left what it had there,
+  // for them to take, once (carried-logic.ts searchedBlock).
+  const fight = getEncounter(row.encounterId);
+  const stats = fight && fight.status !== "active" && searchedFoes(fight).some((enemy) => enemy.id === row.id) ? searchedBlock(row.stats) : row.stats;
   return {
     slug: row.slug,
-    name: row.displayName,
-    stats: row.stats,
+    name: stats !== row.stats && row.stats.kit ? plainAttackName(row.displayName) : row.displayName,
+    stats,
     returning: row.id,
     ...(row.npcId ? { npcId: row.npcId } : {}),
     ...(row.race ? { race: row.race } : {}),
