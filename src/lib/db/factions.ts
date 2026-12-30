@@ -41,7 +41,9 @@ function map(row: Row): Faction {
     ranks: normalizeRanks(parseJson<unknown>(row.ranks_json ?? "[]", [])),
     values: normalizeValues(parseJson<unknown>(row.values_json ?? "{}", {})),
     hidden: Boolean(row.hidden),
-    reach: normalizeReach(row.reach),
+    // A god has no size (type-presets.ts), whatever the group it was made
+    // from, a file or a bundle said.
+    reach: normalizeFactionKind(row.kind) === "deity" ? "" : normalizeReach(row.reach),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };

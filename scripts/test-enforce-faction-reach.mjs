@@ -95,6 +95,15 @@ await test("an entry made of a type that says a reach starts with it; one made o
   assert.equal(getWorldDoc(world.campaignId).types.find((type) => type.id === "t_house").reach, "region");
 });
 
+await test("a group turned into a god has no reach, on its page and to the storyteller, and can be given one when it is a group again", () => {
+  const cult = insertFaction(world.campaignId, { name: "The Ashen Choir", power: 2, reach: "region" });
+  assert.equal(updateFaction(cult.id, { kind: "deity" }).reach, "");
+  assert.equal(worldView(world.campaignId).entities.find((entity) => entity.name === "The Ashen Choir").table.reach, undefined);
+  assert.doesNotMatch(lineOf(factionsBlockFor(world.campaignId), "The Ashen Choir"), /in a region/);
+  assert.equal(updateFaction(cult.id, { kind: "faction", reach: "region" }).reach, "region");
+  getDatabase().prepare(`DELETE FROM factions WHERE id = ?`).run(cult.id);
+});
+
 await test("reach and a type's starting reach come through a WorldForge file, a campaign's copy and a workshop bundle; a pack says it left them", () => {
   const file = JSON.parse(JSON.stringify(exportWorldForge(world.campaignId)));
   assert.equal(file.entities.find((entity) => entity.name === "The Amber Empire").odmReach, "world");
@@ -121,6 +130,7 @@ await test("reach and a type's starting reach come through a WorldForge file, a 
   assert.equal(bundle.factions.find((faction) => faction.name === "The Wharf Rats").reach, "city");
   const landed = importWorkshopBundle(world.addUser("taker").id, bundle);
   assert.deepEqual([byName(landed.workshopId, "The Wharf Rats")?.reach, byName(landed.workshopId, "The Toll Guild")?.reach], ["city", ""], "through a bundle");
+  assert.equal(getWorldDoc(landed.workshopId).types.find((type) => type.name === "House or family")?.reach, "region", "and the type's starting reach with it");
   // A bundle written before this step has no reach on its factions.
   const older = readBundle(JSON.stringify({ ...exported.bundle, factions: exported.bundle.factions.map((faction) => Object.fromEntries(Object.entries(faction).filter(([key]) => key !== "reach"))) })).bundle;
   assert.ok(older.factions.every((faction) => faction.reach === ""));
