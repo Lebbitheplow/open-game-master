@@ -1,6 +1,9 @@
-// War God's Blessing is a Channel Divinity option taken as a reaction. use_reaction
-// spent the reaction and left the use alone, so a War cleric could bless every
-// round with no Channel Divinity left.
+// A Channel Divinity option taken as a reaction costs a use and the reaction:
+// use_reaction spent the reaction and left the use alone, so a War cleric
+// could bless every round with no Channel Divinity left. War God's Blessing
+// itself is now taken from the card the ally's missed roll waits on and never
+// by a call of its own (issue #1732), so the call here is a workshop domain's
+// Storm Ward, whose text states a reaction.
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
@@ -19,6 +22,11 @@ const hero = (classId, subclass, level) =>
     abilities: { str: 16, dex: 16, con: 16, int: 16, wis: 16, cha: 16 }, portrait: { url: "/uploads/test.png" },
   });
 const cleric = hero("cleric", "War Domain", 6);
+world.signIn(world.owner);
+const homebrew = await world.route("homebrew");
+const brewed = await homebrew.POST(new Request("http://test/", { method: "POST", body: JSON.stringify({ kind: "archetype", name: "Storm Domain", data: { desc: "", classSlug: "cleric", levels: { 2: [{ n: "Channel Divinity: Storm Ward", d: "When a creature hits you, you can use your reaction to wrap yourself in wind." }] } } }) }));
+assert.equal(brewed.status, 201);
+world.patch(cleric.id, { features: [...world.sheet(cleric.id).features, { name: "Channel Divinity: Storm Ward", source: "class", classId: "cleric" }] });
 const ally = hero("fighter", "Champion", 5);
 
 async function stage(used = 0) {
@@ -34,11 +42,11 @@ async function stage(used = 0) {
 }
 const used = () => world.sheet(cleric.id).resources.channel_divinity.used;
 const reacted = () => world.encounter().reactionsUsed.includes(cleric.id);
-const bless = () => world.invoke("use_reaction", { characterId: cleric.id, feature: "War God's Blessing", targetCharacterId: ally.id });
+const ward = () => world.invoke("use_reaction", { characterId: cleric.id, feature: "Channel Divinity: Storm Ward" });
 
 await test("It spends a Channel Divinity use and the reaction.", async () => {
   await stage();
-  const out = await bless();
+  const out = await ward();
   assert.equal(out.ok, true, out.error);
   assert.equal(used(), 1);
   assert.equal(reacted(), true);
@@ -49,7 +57,7 @@ await test("It spends a Channel Divinity use and the reaction.", async () => {
 await test("With no use left it is refused, and the reaction stays.", async () => {
   const { max } = world.sheet(cleric.id).resources.channel_divinity;
   await stage(max);
-  const out = await bless();
+  const out = await ward();
   assert.equal(out.ok, false);
   assert.equal(out.refused, "rules");
   assert.match(out.error, /no Channel Divinity left/);
@@ -60,7 +68,7 @@ await test("With no use left it is refused, and the reaction stays.", async () =
 await test("Reverting the turn gives back the use and the reaction.", async () => {
   await stage();
   const turnId = createDmTurn(world.campaignId, [], "ai").id;
-  const out = await invokeEngine(world.campaign(), { kind: "ai", turnId }, { name: "use_reaction", args: { characterId: cleric.id, feature: "War God's Blessing", targetCharacterId: ally.id } });
+  const out = await invokeEngine(world.campaign(), { kind: "ai", turnId }, { name: "use_reaction", args: { characterId: cleric.id, feature: "Channel Divinity: Storm Ward" } });
   assert.equal(out.ok, true, out.error);
   assert.equal(used(), 1);
   world.signIn(world.owner);
@@ -75,12 +83,25 @@ await test("Reverting the turn gives back the use and the reaction.", async () =
 
 await test("An option that is no reaction is sent back to use_resource, and spends neither the use nor the reaction.", async () => {
   await stage();
-  const out = await world.invoke("use_reaction", { characterId: cleric.id, feature: "Guided Strike" });
+  const out = await world.invoke("use_reaction", { characterId: cleric.id, feature: "Channel Divinity: Turn Undead" });
   assert.equal(out.ok, false);
   assert.equal(out.retry, true);
-  assert.match(out.error, /Guided Strike is not a reaction: use_resource/);
+  assert.match(out.error, /Turn Undead is not a reaction: use_resource/);
   assert.equal(used(), 0);
   assert.equal(reacted(), false);
+});
+
+await test("War God's Blessing and Guided Strike are pointed at the card after the roll, not at another call that refuses them too.", async () => {
+  await stage();
+  for (const feature of ["War God's Blessing", "Guided Strike"]) {
+    const out = await world.invoke("use_reaction", { characterId: cleric.id, feature, targetCharacterId: ally.id });
+    assert.equal(out.ok, false, feature);
+    assert.equal(out.retry, true, feature);
+    assert.match(out.error, /offered on the card after the roll/);
+    assert.doesNotMatch(out.error, /use_resource/);
+    assert.equal(used(), 0, feature);
+    assert.equal(reacted(), false, feature);
+  }
 });
 
 await test("A plain reaction on a sheet that holds Channel Divinity spends only the reaction.", async () => {
