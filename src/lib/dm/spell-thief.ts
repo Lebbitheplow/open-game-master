@@ -29,11 +29,10 @@ import { UNCONSCIOUS } from "@/lib/dm/vitals-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { isConditionNamed } from "@/lib/srd/feature-names";
+import { SPELL_STOLEN, STOLEN_SPELL } from "@/lib/srd/stolen-spells";
 
-// The marks the theft leaves: on the rogue, the spell they know for 8 hours;
-// on the caster, the spell it cannot cast until then (4800 rounds).
-export const STOLEN_SPELL = "stolen spell";
-export const SPELL_STOLEN = "spell stolen";
+// The marks the theft leaves (src/lib/srd/stolen-spells.ts) last 8 hours:
+// 4800 rounds.
 const EIGHT_HOURS = 4800;
 
 type Mod = Record<string, number>;
