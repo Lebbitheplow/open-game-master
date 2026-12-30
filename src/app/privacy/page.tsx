@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PageSection, PageShell } from "@/components/PageShell";
 import { T } from "@/components/T";
+import { TranslationNotice } from "@/components/TranslationNotice";
 
 export const metadata = {
   title: "Privacy Policy | Open Game Master",
@@ -31,6 +32,7 @@ export default function PrivacyPage() {
         </Link>
       }
     >
+      <TranslationNotice />
       <PageSection bodyClassName="space-y-4">
         <p className={P}>
           <T k={"Open Game Master is an open source (MIT licensed), self-hosted application. You run it on your own server, or on your own phone or computer, and your data stays there. The creator of Open Game Master does not collect, sell, or share any user data, and has no access to the data on any server or device running the app. The one exception is described under \"Sharing a world from your device\" below."} />
