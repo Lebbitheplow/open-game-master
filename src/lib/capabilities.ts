@@ -1,4 +1,5 @@
 import type { TableLanguage } from "@/lib/schemas/game-settings-options";
+import { versionedRoot } from "@/lib/api-root-logic";
 import { configValue, getGlobalConfig } from "@/lib/app-config";
 import { comfyModelPicked } from "@/lib/comfyui";
 import { openAiImagesConfigured, openAiImagesNeedModel } from "@/lib/openai-images";
@@ -1066,7 +1067,7 @@ export function storyProbeUrl(
   }
   // Same URL forgiveness as customChatEndpoint: a bare host, a /v1 base, or
   // anything in between all land on the models listing.
-  return /\/v\d+$/.test(base) ? `${base}/models` : `${base}/v1/models`;
+  return `${versionedRoot(base)}/models`;
 }
 
 // The bearer the story probe sends. Key-gated servers (llama.cpp with --api-key,
