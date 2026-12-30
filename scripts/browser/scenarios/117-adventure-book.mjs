@@ -188,6 +188,16 @@ export default {
       check((await cast.getByRole("checkbox").first().getAttribute("aria-checked")) === "mixed", "a kind half in is a half-ticked box");
       await themed("book-story");
 
+      // Looked at first, from the choice as it stands.
+      await t.tap(dialog.locator('[data-testid="book-preview"]'));
+      const preview = page.locator('[data-testid="pdf-preview"]').locator("visible=true").first();
+      await eventually(() => preview.locator('canvas[data-page="1"]').first().isVisible(), { timeoutMs: 90_000, label: "the book's pages before it is saved" });
+      check((await preview.locator('[data-testid="book-look"]').textContent())?.includes(`Moth Market ${stamp}`), "in the theme chosen for it");
+      await untilStill(page).catch(() => undefined);
+      await t.shot("book-preview");
+      await page.keyboard.press("Escape");
+      await eventually(async () => (await preview.count()) === 0 && (await dialog.isVisible()), { label: "back in the choice" });
+
       const one = await read(await bookFrom(() => t.tap(dialog.locator('[data-testid="book-download"]'))), "one-story");
       for (const words of ["Teeth for sale", "The cold cellar", "Mother Grell", "Shelves of jars", "The stock wakes", "Goblin", "The moths go out", "Goblin Market"]) check(one.text.includes(words), `the story's book says "${words}"`);
       check(!/brass|Oru|Salt Gate|salt gate|counting|Skeleton|Rain of ash|house world/i.test(one.text), `nothing of the other campaign (${one.text.match(/.{30}(brass|Oru|Salt Gate|counting|Skeleton|Rain of ash|house world).{20}/i)?.[0] ?? ""})`);

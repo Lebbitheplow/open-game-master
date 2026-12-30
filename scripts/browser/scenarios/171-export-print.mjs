@@ -154,6 +154,13 @@ export default {
       await eventually(() => theme.isVisible(), { label: "the theme the PDF wears" });
       check(((await theme.textContent()) ?? "").trim().length > 0, "it opens on a theme");
       await themed("export-pdf", '[data-testid="export-dialog"]');
+      await t.tap(dialog.locator('[data-testid="export-preview"]'));
+      const pages = page.locator('[data-testid="pdf-preview"]').locator("visible=true").first();
+      await eventually(() => pages.locator('canvas[data-page="1"]').first().isVisible(), { timeoutMs: 60_000, label: "the collection's pages before it is saved" });
+      await untilStill(page).catch(() => undefined);
+      await t.shot("export-preview");
+      await page.keyboard.press("Escape");
+      await eventually(async () => (await pages.count()) === 0 && (await dialog.isVisible()), { label: "back in the export" });
       const bookFile = await saved(() => t.tap(dialog.locator('[data-testid="export-download"]')), "the collection as a PDF", "application/pdf");
       fs.writeFileSync(t.shotPath("collection").replace(/png$/, "pdf"), bookFile.bytes);
       const collection = await PDFDocument.load(bookFile.bytes);
@@ -178,6 +185,13 @@ export default {
       await untilStill(page).catch(() => undefined);
       await t.shot("printed-block-roll");
       const card = block.locator('[data-testid="print-card"]');
+      await t.tap(card.locator('[data-testid="print-card-preview"]'));
+      const sheet = page.locator('[data-testid="pdf-preview"]').locator("visible=true").first();
+      await eventually(() => sheet.locator('canvas[data-page="1"]').first().isVisible(), { timeoutMs: 60_000, label: "the card before it is printed" });
+      await untilStill(page).catch(() => undefined);
+      await t.shot("card-preview");
+      await page.keyboard.press("Escape");
+      await eventually(async () => (await sheet.count()) === 0, { label: "the card's preview closes" });
       const pdf = await saved(() => t.tap(card.locator('[data-testid="print-card-pdf"]')), "the card PDF", "application/pdf");
       const doc = await PDFDocument.load(pdf.bytes);
       check(doc.getPageCount() === 1, `one page (${doc.getPageCount()})`);

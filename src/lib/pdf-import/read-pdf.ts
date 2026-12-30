@@ -1,6 +1,6 @@
 "use client";
 
-import type { PDFDocumentProxy, PDFPageProxy } from "pdfjs-dist/legacy/build/pdf.mjs";
+import type { PDFDocumentLoadingTask, PDFDocumentProxy, PDFPageProxy } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { exportCanvas, blobToDataUrl } from "@/lib/image-encode";
 import {
   fontStyle,
@@ -131,20 +131,32 @@ class FetchBinaryData {
   }
 }
 
+const readerOptions = () => ({
+  useWorkerFetch: false,
+  BinaryDataFactory: FetchBinaryData,
+  cMapUrl: `${PDFJS_ROOT}cmaps/`,
+  cMapPacked: true,
+  standardFontDataUrl: `${PDFJS_ROOT}standard_fonts/`,
+  wasmUrl: `${PDFJS_ROOT}wasm/`,
+  enableXfa: false,
+  verbosity: 0,
+});
+
+// A PDF the app made, opened to be drawn (PdfPreviewDialog.tsx, and a card
+// saved as a picture). The reader takes the bytes it is given away with it,
+// so it is given a copy. Whoever opens it destroys it.
+export async function openMadePdf(bytes: Uint8Array): Promise<PDFDocumentLoadingTask> {
+  const lib = await loadPdfJs();
+  return lib.getDocument({ data: bytes.slice(), ...readerOptions() });
+}
+
 export async function openBook(file: File): Promise<OpenedBook> {
   const lib = await loadPdfJs();
   const data = new Uint8Array(await file.arrayBuffer());
   const task = lib.getDocument({
     data,
-    useWorkerFetch: false,
-    BinaryDataFactory: FetchBinaryData,
-    cMapUrl: `${PDFJS_ROOT}cmaps/`,
-    cMapPacked: true,
-    standardFontDataUrl: `${PDFJS_ROOT}standard_fonts/`,
-    wasmUrl: `${PDFJS_ROOT}wasm/`,
-    enableXfa: false,
+    ...readerOptions(),
     fontExtraProperties: true,
-    verbosity: 0,
   });
   // A password is asked once and refused: an import never guesses one, and
   // a locked file is its owner's to unlock.

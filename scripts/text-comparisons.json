@@ -2782,6 +2782,8 @@
     "lib/book/book-appendix.ts#toUpperCase": [["display",4,"the adventure book's ability abbreviations (and their English fallback where the bold face lacks the translation's glyphs) and a kicker in capitals, shown"]],
     "lib/book/book-appendix.ts#str-key": [["key",1,"an attitude id to its label"]],
     "lib/book/book-look-logic.ts#re-word": [["key",1,"the address inside a CSS url() the app itself writes"]],
+    "lib/book/book-download.ts#str-list": [["key",1,"the names of the book's own shelves, fields of its model"]],
+    "components/pdf/PdfPages.tsx#str-eq": [["key",4,"keyboard key names (ArrowRight, PageDown, ArrowLeft, PageUp)"]],
     "lib/book/book-logic.ts#\\b": [["display",1,"an id title-cased for the book (a pregen's species and class)"]],
     "lib/book/book-logic.ts#toUpperCase": [["display",1,"an id title-cased for the book (a pregen's species and class)"]],
     "lib/book/book-logic.ts#str-list": [["key",2,"storyboard card kinds and ability ids"]],

@@ -1,14 +1,18 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { BookOpen, Download, Loader2 } from "lucide-react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { BookOpen, Download, Eye, Loader2 } from "lucide-react";
 import { Dialog } from "@/components/ui/Dialog";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { useLocale, useT, useTp } from "@/lib/locale";
 import { missingOf, pickKey, pickOf, storiesOf, storyPick, untiedOf, type BookItem } from "@/lib/book/book-pick-logic";
 import { BookContents, itemName } from "./BookContents";
+import type { PreparedBook } from "@/lib/book/book-download";
 import { BookLookField, useBookLook } from "./BookLook";
+import { useBookNotes } from "./book-notes";
+
+const PdfPreviewDialog = lazy(() => import("@/components/pdf/PdfPreviewDialog").then((module) => ({ default: module.PdfPreviewDialog })));
 
 // "Download a PDF book": what goes in it, then the book. A workshop may hold
 // the prep of several campaigns, so beside "Everything" each story on the
@@ -91,41 +95,74 @@ export function BookDialog({
     return keys.length > NAMED ? t("{names} and {count} more", { names, count: keys.length - NAMED }) : names;
   };
 
+  const failed = (error: unknown) => (error instanceof Error ? error.message : t("That could not be built.", { context: "share.error.build" }));
+
+  async function prepare(list: BookItem[]): Promise<PreparedBook> {
+    // The book's setter and the map painters load only when asked for.
+    const [{ prepareAdventureBook }, { paintBookMap }] = await Promise.all([import("@/lib/book/book-download"), import("./paint-book-map")]);
+    return prepareAdventureBook({
+      campaignId,
+      manifest,
+      only: pickOf(list, ticked),
+      paint: paintBookMap,
+      t,
+      locale,
+      fallbackError: t("That could not be built.", { context: "share.error.build" }),
+    });
+  }
+
   async function save() {
     if (!items) return;
     setBusy(true);
     setSaid(null);
     const say = (text: string, error: boolean) => setSaid((before) => ({ text, error, n: (before?.n ?? 0) + 1 }));
     try {
-      // The book's setter and the map painters load only when asked for.
-      const [{ downloadAdventureBook }, { paintBookMap }] = await Promise.all([import("@/lib/book/book-download"), import("./paint-book-map")]);
-      const result = await downloadAdventureBook({
-        campaignId,
-        manifest,
-        only: pickOf(items, ticked),
-        paint: paintBookMap,
-        worn: look.worn,
-        t,
-        locale,
-        fallbackError: t("That could not be built.", { context: "share.error.build" }),
-      });
+      const book = await prepare(items);
+      const { savePdf } = await import("@/lib/book/book-download");
+      savePdf(await book.pdf(look.worn));
       say(
         [
-          result.skippedImages
-            ? t("Your book is downloading. {count} pictures stayed out: missing on disk or over the size caps.", { count: result.skippedImages })
+          book.skippedImages
+            ? t("Your book is downloading. {count} pictures stayed out: missing on disk or over the size caps.", { count: book.skippedImages })
             : t("Your book is downloading."),
-          result.unpaintedMaps ? tp("{count} map could not be drawn here and stayed out.", "{count} maps could not be drawn here and stayed out.", { count: result.unpaintedMaps }) : "",
+          book.unpaintedMaps ? tp("{count} map could not be drawn here and stayed out.", "{count} maps could not be drawn here and stayed out.", { count: book.unpaintedMaps }) : "",
         ]
           .filter(Boolean)
           .join(" "),
         false,
       );
     } catch (error) {
-      say(error instanceof Error ? error.message : t("That could not be built.", { context: "share.error.build" }), true);
+      say(failed(error), true);
     } finally {
       setBusy(false);
     }
   }
+
+  // The book as it will be saved, its theme still open to change. What the
+  // host sends and the painted maps are kept, so another theme only sets the
+  // pages again. Closed and opened anew, an answer to the old choice is not
+  // shown for the new one.
+  const [preview, setPreview] = useState<{ book: PreparedBook | null; refusal: string } | null>(null);
+  const asked = useRef(0);
+  async function openPreview() {
+    if (!items) return;
+    const turn = ++asked.current;
+    setSaid(null);
+    setPreview({ book: null, refusal: "" });
+    const next = await prepare(items).then(
+      (book) => ({ book, refusal: "" }),
+      (error) => ({ book: null, refusal: failed(error) }),
+    );
+    if (asked.current === turn) setPreview(next);
+  }
+  function closePreview() {
+    asked.current += 1;
+    setPreview(null);
+  }
+  const prepared = preview?.book ?? null;
+  const notes = useBookNotes(prepared);
+  const { ready, worn } = look;
+  const make = useMemo(() => (prepared && ready ? () => prepared.pdf(worn) : null), [prepared, ready, worn]);
 
   const choice = (on: boolean) =>
     cn(
@@ -210,6 +247,10 @@ export function BookDialog({
                 {busy ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Download className="size-4" aria-hidden="true" />}
                 {busy ? t("Making your book...") : t("Download the book")}
               </button>
+              <button type="button" onClick={() => void openPreview()} disabled={busy || !ticked.size} className={cn(ui.btnSecondary, "min-h-10")} data-testid="book-preview">
+                <Eye className="size-4" aria-hidden="true" />
+                {t("Preview")}
+              </button>
               {said ? (
                 <p key={said.n} role={said.error ? "alert" : "status"} className={cn("min-w-0 flex-1 basis-56 text-sm", said.error ? "motion-shake text-red-300" : "live-in text-emerald-300")} data-testid="book-said">
                   {said.text}
@@ -219,6 +260,13 @@ export function BookDialog({
           </>
         )}
       </div>
+      {preview ? (
+        <Suspense fallback={null}>
+          <PdfPreviewDialog title={t("Preview")} make={make} notes={notes} refusal={preview.refusal} onOpenChange={(open) => (open ? undefined : closePreview())}>
+            <BookLookField choice={look} />
+          </PdfPreviewDialog>
+        </Suspense>
+      ) : null}
     </Dialog>
   );
 }

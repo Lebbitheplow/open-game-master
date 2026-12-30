@@ -20,23 +20,28 @@ import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
 export type BookLookChoice = {
   worn: WornTheme;
+  // The author's own themes are known, or there are none to ask for.
+  ready: boolean;
   value: string;
   options: SelectOption<string>[];
   pick: (value: string) => void;
 };
+
+const NONE: ListedTheme[] = [];
 
 // `from`: the workshop the book is made of and the theme its genre or its
 // settings name. Without one, the look opens on the theme on screen.
 export function useBookLook(from: { workshopId: string; theme: string } | null, active = true): BookLookChoice {
   const t = useT();
   const offersMade = hostOffers(useCapabilities(), "customThemes");
-  const [made, setMade] = useState<ListedTheme[]>([]);
+  const [listed, setMade] = useState<ListedTheme[] | null>(null);
+  const made = listed ?? NONE;
   const [picked, setPicked] = useState("");
   useEffect(() => {
     if (!active || !offersMade) return;
     let live = true;
     void readMadeThemes().then((themes) => {
-      if (live && themes) setMade(themes);
+      if (live) setMade(themes ?? NONE);
     });
     return () => {
       live = false;
@@ -60,8 +65,8 @@ export function useBookLook(from: { workshopId: string; theme: string } | null, 
   const wanted = picked || first;
   const own = made.find((entry) => customThemeChoice(entry.look.id) === wanted)?.look ?? null;
   // A theme on screen that is not in the list (yet) is worn as it stands.
-  const worn: WornTheme = own ? { theme: own.base, made: own } : isAppearanceTheme(wanted) ? { theme: wanted, made: null } : screen;
-  return { worn, value: options.some((option) => option.value === wanted) ? wanted : worn.theme, options, pick: setPicked };
+  const worn = useMemo<WornTheme>(() => (own ? { theme: own.base, made: own } : isAppearanceTheme(wanted) ? { theme: wanted, made: null } : tableLook()), [own, wanted]);
+  return { worn, ready: listed !== null || !offersMade, value: options.some((option) => option.value === wanted) ? wanted : worn.theme, options, pick: setPicked };
 }
 
 // The words on the sample page.

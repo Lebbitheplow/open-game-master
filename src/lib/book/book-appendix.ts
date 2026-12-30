@@ -338,6 +338,7 @@ export function writeCredits(w: Writer, book: AdventureBook): void {
   labelled(w, w.t("Version"), book.version);
   labelled(w, w.t("Homepage"), book.homepage);
   labelled(w, w.t("Inspired by"), book.inspiredBy);
+  if (book.uncredited) prose(w, w.t("Its author has not said yet what it is inspired by."), { size: 8.8 });
   w.flow.advance(6);
   const holder = book.rightsHolder.trim();
   prose(

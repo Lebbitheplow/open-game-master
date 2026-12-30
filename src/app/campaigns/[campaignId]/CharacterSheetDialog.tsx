@@ -11,7 +11,8 @@ import { cn } from "@/lib/cn";
 import { localizeAcParts } from "@/app/characters/builder/derivedReasons";
 import { useT, useTp } from "@/lib/locale";
 import { CharacterPortrait, ui } from "@/lib/ui";
-import { characterSheetPdfBlob, downloadCharacterSheetPdf } from "@/lib/pdf/download";
+import { characterSheetPdf, characterSheetPdfBlob } from "@/lib/pdf/download";
+import { usePdfPreview } from "@/components/pdf/usePdfPreview";
 import { useShare } from "@/components/share/useShare";
 import { useShareCampaign } from "@/components/share/share-context";
 import { characterCard, deathCard } from "@/lib/share/specs-logic";
@@ -200,7 +201,7 @@ export function CharacterSheetDialog({
   });
   const speedNote = speedState.notes.length ? speedState.notes.join(" ") : t("Their walking speed.", { context: "table.sheet.walkingSpeed" });
   const [busy, setBusy] = useState(false);
-  const [pdfBusy, setPdfBusy] = useState(false);
+  const { preview, dialog: pdfDialog } = usePdfPreview();
   const { share, dialog: shareDialog } = useShare();
   const where = useShareCampaign();
   // The Carried tile's breakdown (issue #206), drawn from the same sheet and
@@ -249,15 +250,6 @@ export function CharacterSheetDialog({
           campaignName: where?.campaignName,
         });
     share({ kind: "card", label: sheet.name, spec, sources: portraitUrl ? { portrait: portraitUrl } : {}, campaignId: where?.campaignId });
-  }
-
-  async function handleDownloadPdf() {
-    setPdfBusy(true);
-    try {
-      await downloadCharacterSheetPdf(sheet);
-    } finally {
-      setPdfBusy(false);
-    }
   }
 
   // Fire-and-forget: the sheet_updated SSE event refreshes the sheet prop,
@@ -831,12 +823,11 @@ export function CharacterSheetDialog({
             </button>
             <button
               type="button"
-              onClick={handleDownloadPdf}
-              disabled={pdfBusy}
+              onClick={() => preview(sheet.name, () => characterSheetPdf(sheet))}
               className={ui.btnSmall}
               title={t("Download this character sheet as a fillable PDF")}
             >
-              <FileDown className="size-3.5" /> {pdfBusy ? t("Preparing...") : t("Download PDF", { context: "table.sheet.pdf" })}
+              <FileDown className="size-3.5" /> {t("Download PDF", { context: "table.sheet.pdf" })}
             </button>
             {steersStory && onAdjust ? (
               <button
@@ -850,6 +841,7 @@ export function CharacterSheetDialog({
             ) : null}
           </div>
           {shareDialog}
+          {pdfDialog}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

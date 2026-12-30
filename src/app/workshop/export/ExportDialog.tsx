@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { ChevronDown, Download, FileOutput, Loader2 } from "lucide-react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { ChevronDown, Download, Eye, FileOutput, Loader2 } from "lucide-react";
 import { Dialog } from "@/components/ui/Dialog";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
@@ -15,6 +15,8 @@ import { entryStatus, exportEntriesOf, type ShelfRow } from "@/lib/entry-export/
 import { KIND_GLYPHS } from "@/app/workshop/homebrew/HomebrewIcon";
 import { BookLookField, useBookLook } from "@/app/workshop/book/BookLook";
 import { GameIcon } from "@/components/ui/GameIcon";
+
+const PdfPreviewDialog = lazy(() => import("@/components/pdf/PdfPreviewDialog").then((module) => ({ default: module.PdfPreviewDialog })));
 
 // "Export": the author's creatures and homebrew set as a PDF to read and
 // print (src/lib/book), or written in another tool's files
@@ -56,6 +58,7 @@ export function ExportDialog({
   const [name, setName] = useState(title);
   const [credit, setCredit] = useState(author);
   const look = useBookLook(null, open && format === "pdf");
+  const [previewing, setPreviewing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [said, setSaid] = useState<{ text: string; error: boolean; n: number } | null>(null);
 
@@ -103,8 +106,8 @@ export function ExportDialog({
     setBusy(true);
     try {
       if (format === "pdf") {
-        const { downloadCollectionPdf } = await import("@/lib/book/collection-download");
-        const file = await downloadCollectionPdf(chosen, context, { t, locale, worn: look.worn });
+        const [{ collectionPdf }, { savePdf }] = await Promise.all([import("@/lib/book/collection-download"), import("@/lib/book/book-download")]);
+        const file = savePdf(await collectionPdf(chosen, context, { t, locale, worn: look.worn }));
         setSaid((before) => ({ text: t("Saved {name}.", { name: file }), error: false, n: (before?.n ?? 0) + 1 }));
         return;
       }
@@ -122,6 +125,12 @@ export function ExportDialog({
     }
   }
 
+  // The collection as the preview shows it, set again when its theme changes.
+  const { worn, ready: themesRead } = look;
+  const make = useMemo(
+    () => (previewing && themesRead ? async () => (await import("@/lib/book/collection-download")).collectionPdf(chosen, context, { t, locale, worn }) : null),
+    [previewing, themesRead, chosen, context, t, locale, worn],
+  );
   const ready = result?.included.length ?? 0;
   const lost = result?.lost ?? [];
 
@@ -264,6 +273,12 @@ export function ExportDialog({
             {busy ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Download className="size-4" aria-hidden="true" />}
             {t("Download")}
           </button>
+          {format === "pdf" ? (
+            <button type="button" onClick={() => setPreviewing(true)} disabled={busy || !ready} className={cn(ui.btnSecondary, "min-h-10")} data-testid="export-preview">
+              <Eye className="size-4" aria-hidden="true" />
+              {t("Preview")}
+            </button>
+          ) : null}
           {said ? (
             <p key={said.n} role={said.error ? "alert" : "status"} className={cn("text-xs", said.error ? "motion-shake text-red-400" : "live-in text-emerald-400")} data-testid="export-said">
               {said.text}
@@ -271,6 +286,13 @@ export function ExportDialog({
           ) : null}
         </div>
       </div>
+      {previewing ? (
+        <Suspense fallback={null}>
+          <PdfPreviewDialog title={t("Preview")} make={make} onOpenChange={setPreviewing}>
+            <BookLookField choice={look} />
+          </PdfPreviewDialog>
+        </Suspense>
+      ) : null}
     </Dialog>
   );
 }

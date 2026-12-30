@@ -48,7 +48,16 @@ export function workshopBookContents(workshopId: string): { items: BookItem[]; t
   return "error" in exported ? { error: exported.error, status: 400 } : { items: bookContentsOf(exported.bundle, exported.ids), theme: workshopTheme(workshopId) };
 }
 
-export type BookResult = { book: AdventureBook; skippedImages: number } | { error: string; status: number };
+// The manifest of a quick book: the workshop's own title and description.
+// "Inspired by" is a declaration only the author can make (DmSharePanel), so
+// it is never guessed: the export needs a word there, and the book is marked
+// as saying nothing instead.
+function quickManifest(campaign: { title: string; description: string }): Record<string, unknown> {
+  const line = campaign.description.trim().split("\n")[0].trim();
+  return { name: campaign.title.trim().slice(0, 70) || "Workshop", blurb: line.slice(0, 200) || "-", inspiredBy: "-" };
+}
+
+export type BookResult = { book: AdventureBook; skippedImages: number; theme: string } | { error: string; status: number };
 
 function imageAt(relPath: unknown): BookImage {
   if (!isUploadedImagePath(relPath)) return "";
@@ -60,11 +69,13 @@ function imageAt(relPath: unknown): BookImage {
   }
 }
 
-export function workshopBook(workshopId: string, manifestInput: unknown, only: BookPick | null = null): BookResult {
+// `quick`: the whole workshop with nothing filled in, under its own title.
+export function workshopBook(workshopId: string, asked: unknown, only: BookPick | null = null, quick = false): BookResult {
   const campaign = getCampaignById(workshopId);
   if (!campaign) {
     return { error: "That workshop does not exist.", status: 404 };
   }
+  const manifestInput = quick ? quickManifest(campaign) : asked;
   // The shelf a book prints is what the adventure uses: a stranger's copy
   // has no use for the GM's other homebrew.
   const manifest = manifestInput && typeof manifestInput === "object" ? { ...manifestInput, shelf: "used" } : manifestInput;
@@ -129,5 +140,6 @@ export function workshopBook(workshopId: string, manifestInput: unknown, only: B
     mapSeedKeys: exported.ids.maps,
     creditOf: (entry) => entryCredit(entry.name, entry.data as Record<string, unknown>),
   });
-  return { book, skippedImages: exported.skippedImages };
+  const uncredited = { blurb: book.blurb === "-" ? "" : book.blurb, version: "", inspiredBy: "", uncredited: true };
+  return { book: quick ? { ...book, ...uncredited } : book, skippedImages: exported.skippedImages, theme: workshopTheme(workshopId) };
 }

@@ -15,6 +15,7 @@ import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { OmissionReport } from "@/app/workshop/plugin/OmissionReport";
 import { ExportDialog } from "@/app/workshop/export/ExportDialog";
 import { BookDialog } from "@/app/workshop/book/BookDialog";
+import { QuickBookButton } from "@/app/workshop/book/QuickBook";
 
 // Handing a workshop to somebody else.
 //
@@ -145,8 +146,8 @@ export function DmSharePanel({ campaignId }: { campaignId: string }) {
     setWarnings([]);
     setBookNote("");
     try {
-      const [{ downloadAdventureBook }, { paintBookMap }] = await Promise.all([import("@/lib/book/book-download"), import("@/app/workshop/book/paint-book-map")]);
-      const result = await downloadAdventureBook({
+      const [{ prepareAdventureBook, savePdf }, { paintBookMap }] = await Promise.all([import("@/lib/book/book-download"), import("@/app/workshop/book/paint-book-map")]);
+      const book = await prepareAdventureBook({
         campaignId,
         manifest,
         paint: paintBookMap,
@@ -154,9 +155,10 @@ export function DmSharePanel({ campaignId }: { campaignId: string }) {
         locale,
         fallbackError: t("That could not be built.", { context: "share.error.build" }),
       });
+      savePdf(await book.pdf());
       setBookNote(
-        result.skippedImages
-          ? t("Your book is downloading. {count} pictures stayed out: missing on disk or over the size caps.", { count: result.skippedImages })
+        book.skippedImages
+          ? t("Your book is downloading. {count} pictures stayed out: missing on disk or over the size caps.", { count: book.skippedImages })
           : t("Your book is downloading."),
       );
     } catch (thrown) {
@@ -325,9 +327,10 @@ export function DmSharePanel({ campaignId }: { campaignId: string }) {
       ) : null}
       {bookNote ? <p className="reveal mt-2 text-sm text-emerald-300" role="status">{bookNote}</p> : null}
       {!ready ? (
-        <p className="reveal mt-2 text-xs text-stone-500">
-          {t("A name, a line about it and what it is inspired by are required before it can leave.")}
-        </p>
+        <div className="reveal mt-2 flex flex-wrap items-center gap-2 text-xs text-stone-500">
+          <p>{t("A name, a line about it and what it is inspired by are required before it can leave.")}</p>
+          <QuickBookButton workshopId={campaignId} className="min-h-10 sm:min-h-0" />
+        </div>
       ) : null}
 
       {error ? <p className="motion-shake mt-3 text-sm text-red-300">{error}</p> : null}

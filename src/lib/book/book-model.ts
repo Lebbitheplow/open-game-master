@@ -191,6 +191,9 @@ export type AdventureBook = {
   version: string;
   homepage: string;
   inspiredBy: string;
+  // A quick book: its author was never asked what it is inspired by, and
+  // the credits page says so.
+  uncredited?: boolean;
   rightsHolder: string;
   premise: string;
   houseRules: string;
