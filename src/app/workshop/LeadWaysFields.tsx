@@ -21,7 +21,7 @@ import { useT } from "@/lib/locale";
 const USUAL = "usual";
 type Pick<T extends string> = T | typeof USUAL;
 
-export function LeadWaysFields({ of, value, onChange }: { of: "creature" | "fight" | "people"; value: LeadWays | undefined; onChange: (next: LeadWays) => void }) {
+export function LeadWaysFields({ of, value, onChange, disabled }: { of: "creature" | "fight" | "people"; value: LeadWays | undefined; onChange: (next: LeadWays) => void; disabled?: boolean }) {
   const t = useT();
   const ways = value ?? {};
   // "As usual" takes the answer out, so a block that says nothing stores
@@ -56,13 +56,13 @@ export function LeadWaysFields({ of, value, onChange }: { of: "creature" | "figh
       </p>
       <div className="grid gap-2 @lg:grid-cols-3">
         <Field label={t("Is the leader plain to see?")}>
-          <Select label={t("Is the leader plain to see?")} value={ways.shows ?? USUAL} onChange={(next) => set({ shows: next })} options={shows} />
+          <Select label={t("Is the leader plain to see?")} value={ways.shows ?? USUAL} onChange={(next) => set({ shows: next })} options={shows} disabled={disabled} />
         </Field>
         <Field label={t("Where does the leader stand?")}>
-          <Select label={t("Where does the leader stand?")} value={ways.stands ?? USUAL} onChange={(next) => set({ stands: next })} options={stands} />
+          <Select label={t("Where does the leader stand?")} value={ways.stands ?? USUAL} onChange={(next) => set({ stands: next })} options={stands} disabled={disabled} />
         </Field>
         <Field label={t("When the leader falls")}>
-          <Select label={t("When the leader falls")} value={ways.falls ?? USUAL} onChange={(next) => set({ falls: next })} options={falls} />
+          <Select label={t("When the leader falls")} value={ways.falls ?? USUAL} onChange={(next) => set({ falls: next })} options={falls} disabled={disabled} />
         </Field>
       </div>
     </div>

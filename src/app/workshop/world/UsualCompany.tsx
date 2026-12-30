@@ -210,7 +210,7 @@ export function UsualCompany({ campaignId, entity, api }: { campaignId: string; 
           </p>
         </>
       ) : null}
-      {leads ? <LeadWaysFields of="people" value={ways} onChange={(next) => void saveLeadWays(next)} /> : null}
+      {leads ? <LeadWaysFields of="people" value={ways} disabled={busy} onChange={(next) => void saveLeadWays(next)} /> : null}
       {error ? <PanelError>{error}</PanelError> : null}
     </section>
   );
