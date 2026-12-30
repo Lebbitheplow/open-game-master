@@ -7,6 +7,7 @@ import { bookLocaleOf as readerLocaleOf } from "@/lib/request-locale";
 import { bookLocaleOf } from "@/lib/rulebook/book";
 import { bundledItemRows, bundledSpellRows } from "@/lib/rulebook/catalog-rows";
 import { bundledGearRow, bundledGearRowNamed } from "@/lib/workshop/bundled-gear-rows";
+import { compositeGearNamed } from "@/lib/srd/magic-gear";
 import { kitGearCard } from "@/lib/srd/kit-gear-card";
 import { hazardCatalog } from "@/lib/workshop/hazard-catalog";
 import { bundledClassRows } from "@/lib/workshop/class-catalog";
@@ -117,6 +118,15 @@ export async function GET(
   // book neither prices, weighs nor describes (a priest's pack's vestments)
   // gives way to the kit's card, which at least says where it came from.
   const carried = kind === "items" && !decoded.includes(":");
+  // "Flame Tongue Scimitar", "Agile Half Plate": a magic item named with the
+  // weapon or suit it is built on is its own entry's, and its card was empty.
+  const built = carried ? compositeGearNamed(decoded)?.def : undefined;
+  const builtRow = built
+    ? ((built.slugs ?? []).map((slug) => getEntryDetail("items", slug)).find(Boolean) ?? bundledItemRows(built.name).find((row) => row.name === built.name))
+    : null;
+  if (builtRow) {
+    return Response.json({ entry: french ? localizeItemEntryFr(builtRow as { name: string; data?: unknown }) : await inReadersWords(builtRow) });
+  }
   const gearRow = carried ? bundledGearRowNamed(decoded) : null;
   const kitGear = !carried
     ? null

@@ -143,7 +143,7 @@ test("an unidentified item is nothing: its name is the party's description", () 
 // Bands of Binding left this list for the table, which counts their use
 // once a dawn and keeps them (test-audit1115-rests R12).
 const KEPT_BY_TEXT = [
-  "Apron of the Eager Artisan", "Armored Corset", "Bow of Accuracy", "Alembic of Unmaking", "Efreeti Bottle",
+  "Apron of the Eager Artisan", "Alembic of Unmaking", "Efreeti Bottle",
   "Instant Fortress", "Folding Boat", "Handy Haversack", "Birdsong Whistle",
   "Message Whistle", "Clockwork Calendar", "Pocket Spark", "Dimensional Shackles",
 ];
@@ -156,6 +156,10 @@ test("a magic item no word of its name places is kept or used up by its own text
   for (const name of KEPT_BY_TEXT) {
     assert.ok(itemTags({ name }).includes("durable"), `${name} is kept`);
     assert.match(itemUseProblem({ name })?.error ?? "", /kept, not consumed/, `${name} stays in the pack`);
+  }
+  // Known for the suit and the bow they are (issue 1668), and not drunk either.
+  for (const name of ["Armored Corset", "Bow of Accuracy"]) {
+    assert.ok(itemUseProblem({ name })?.error, `${name} stays in the pack`);
   }
   for (const name of USED_UP_BY_TEXT) {
     assert.ok(itemTags({ name }).includes("consumable"), `${name} is used up`);

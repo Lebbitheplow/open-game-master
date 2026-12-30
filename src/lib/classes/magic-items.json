@@ -36,6 +36,10 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Shield"
+      },
       "armor": {
         "bonus": 1
       },
@@ -54,6 +58,36 @@
       "effects": []
     },
     {
+      "name": "Agile Armor",
+      "match": "agile armor",
+      "slugs": [
+        "agile-armor"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Chain Mail",
+        "of": [
+          "Chain Mail",
+          "Ring Mail",
+          "Splint",
+          "Plate",
+          "Chain Shirt",
+          "Scale Mail",
+          "Breastplate",
+          "Half Plate",
+          "Hide"
+        ]
+      },
+      "armor": {
+        "dexCap": {
+          "medium": 3,
+          "heavy": 1
+        }
+      }
+    },
+    {
       "name": "Akaasit Blade",
       "match": "akaasit blade",
       "slugs": [
@@ -61,6 +95,10 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Dagger"
+      },
       "weapon": {
         "bonus": 1
       }
@@ -191,7 +229,14 @@
         "anchor-of-striking"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "War Pick"
+      },
+      "weapon": {
+        "bonus": 1
+      }
     },
     {
       "name": "Ancient Broom",
@@ -237,6 +282,13 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longsword"
+      },
+      "weapon": {
+        "bonus": 2
+      },
       "charges": {
         "max": 5
       }
@@ -379,7 +431,11 @@
             "bludgeoning"
           ]
         }
-      ]
+      ],
+      "base": {
+        "kind": "armor",
+        "name": "Padded"
+      }
     },
     {
       "name": "Armor of Fire Resistance",
@@ -579,6 +635,29 @@
       "armor": {}
     },
     {
+      "name": "Armor of Spite",
+      "match": "armor of spite",
+      "slugs": [
+        "armor-of-spite"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Chain Mail",
+        "of": [
+          "Chain Mail",
+          "Ring Mail",
+          "Splint",
+          "Plate",
+          "Chain Shirt",
+          "Scale Mail",
+          "Breastplate",
+          "Half Plate"
+        ]
+      }
+    },
+    {
       "name": "Armor of the Leaf",
       "match": "armor of the leaf",
       "slugs": [
@@ -597,7 +676,17 @@
             "forest"
           ]
         }
-      ]
+      ],
+      "base": {
+        "kind": "armor",
+        "name": "Leather",
+        "of": [
+          "Leather",
+          "Hide",
+          "Padded",
+          "Studded Leather"
+        ]
+      }
     },
     {
       "name": "Armor of the Ngobou",
@@ -619,6 +708,10 @@
           ]
         }
       ],
+      "base": {
+        "kind": "armor",
+        "name": "Hide"
+      },
       "armor": {
         "bonus": 1
       }
@@ -662,6 +755,49 @@
       "cursed": true
     },
     {
+      "name": "Armor of Warding",
+      "match": "armor of warding",
+      "slugs": [
+        "armor-of-warding"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Leather",
+        "of": [
+          "Leather",
+          "Padded",
+          "Studded Leather",
+          "Hide",
+          "Chain Shirt",
+          "Scale Mail",
+          "Breastplate",
+          "Half Plate",
+          "Chain Mail",
+          "Ring Mail",
+          "Splint",
+          "Plate"
+        ]
+      }
+    },
+    {
+      "name": "Armored Corset",
+      "match": "armored corset",
+      "slugs": [
+        "armored-corset-a5e"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Breastplate"
+      },
+      "armor": {
+        "asLight": true
+      }
+    },
+    {
       "name": "Arrow-Catching Shield",
       "match": "arrow-catching shield",
       "slugs": [
@@ -698,7 +834,14 @@
         "asi-a5e"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longsword"
+      },
+      "weapon": {
+        "bonus": 3
+      }
     },
     {
       "name": "Asp's Kiss",
@@ -708,6 +851,10 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Dagger"
+      },
       "weapon": {
         "bonus": 2
       }
@@ -746,7 +893,19 @@
         "axe-of-chilling-fear-a5e"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Battleaxe",
+        "of": [
+          "Battleaxe",
+          "Greataxe",
+          "Handaxe"
+        ]
+      },
+      "weapon": {
+        "bonus": 1
+      }
     },
     {
       "name": "Axe of Many Strikes",
@@ -756,6 +915,15 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Battleaxe",
+        "of": [
+          "Battleaxe",
+          "Greataxe",
+          "Handaxe"
+        ]
+      },
       "weapon": {
         "bonus": 1
       }
@@ -768,6 +936,10 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Handaxe"
+      },
       "weapon": {
         "bonus": 1
       }
@@ -1223,6 +1395,23 @@
       }
     },
     {
+      "name": "Blackguard's Blade",
+      "match": "blackguard's blade",
+      "slugs": [
+        "blackguards-blade"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Shortsword",
+        "of": [
+          "Shortsword",
+          "Dagger"
+        ]
+      }
+    },
+    {
       "name": "Blacktooth",
       "match": "blacktooth",
       "slugs": [
@@ -1243,6 +1432,10 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Shortsword"
+      },
       "weapon": {
         "bonus": 2
       }
@@ -1254,7 +1447,11 @@
         "blade-of-the-dervish"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Scimitar"
+      }
     },
     {
       "name": "Blade of the Temple Guardian",
@@ -1263,7 +1460,11 @@
         "blade-of-the-temple-guardian"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Shortsword"
+      }
     },
     {
       "name": "Blessed Pauper's Purse",
@@ -1295,7 +1496,11 @@
         "bloodbow"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longbow"
+      }
     },
     {
       "name": "Blooddrinker Spear",
@@ -1308,6 +1513,9 @@
       "base": {
         "kind": "weapon",
         "name": "Spear"
+      },
+      "weapon": {
+        "bonus": 1
       }
     },
     {
@@ -1318,6 +1526,39 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longsword",
+        "of": [
+          "Longsword",
+          "Battleaxe",
+          "Blowgun",
+          "Dagger",
+          "Dart",
+          "Glaive",
+          "Greataxe",
+          "Greatsword",
+          "Halberd",
+          "Hand Crossbow",
+          "Handaxe",
+          "Heavy Crossbow",
+          "Javelin",
+          "Lance",
+          "Light Crossbow",
+          "Longbow",
+          "Morningstar",
+          "Pike",
+          "Rapier",
+          "Scimitar",
+          "Shortbow",
+          "Shortsword",
+          "Sickle",
+          "Spear",
+          "Trident",
+          "War Pick",
+          "Whip"
+        ]
+      },
       "weapon": {
         "bonus": 1
       }
@@ -1332,13 +1573,73 @@
       "effects": []
     },
     {
+      "name": "Bloodprice Armor",
+      "match": "bloodprice armor",
+      "slugs": [
+        "bloodprice-armor"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Leather",
+        "of": [
+          "Leather",
+          "Padded",
+          "Studded Leather",
+          "Hide",
+          "Chain Shirt",
+          "Scale Mail",
+          "Breastplate",
+          "Half Plate",
+          "Chain Mail",
+          "Ring Mail",
+          "Splint",
+          "Plate"
+        ]
+      }
+    },
+    {
       "name": "Bloodthirsty Weapon",
       "match": "bloodthirsty weapon",
       "slugs": [
         "bloodthirsty-weapon"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longsword",
+        "of": [
+          "Longsword",
+          "Battleaxe",
+          "Blowgun",
+          "Dagger",
+          "Dart",
+          "Glaive",
+          "Greataxe",
+          "Greatsword",
+          "Halberd",
+          "Hand Crossbow",
+          "Handaxe",
+          "Heavy Crossbow",
+          "Javelin",
+          "Lance",
+          "Light Crossbow",
+          "Longbow",
+          "Morningstar",
+          "Pike",
+          "Rapier",
+          "Scimitar",
+          "Shortbow",
+          "Shortsword",
+          "Sickle",
+          "Spear",
+          "Trident",
+          "War Pick",
+          "Whip"
+        ]
+      }
     },
     {
       "name": "Bloodwhisper Cauldron",
@@ -1358,6 +1659,10 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Mace"
+      },
       "weapon": {
         "bonus": 2
       }
@@ -1398,6 +1703,9 @@
       "base": {
         "kind": "weapon",
         "name": "Whip"
+      },
+      "weapon": {
+        "bonus": 1
       }
     },
     {
@@ -1411,6 +1719,9 @@
       "base": {
         "kind": "weapon",
         "name": "Mace"
+      },
+      "weapon": {
+        "bonus": 1
       }
     },
     {
@@ -1556,6 +1867,23 @@
       "effects": []
     },
     {
+      "name": "Bow of Accuracy",
+      "match": "bow of accuracy",
+      "slugs": [
+        "bow-of-accuracy"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longbow",
+        "of": [
+          "Longbow",
+          "Shortbow"
+        ]
+      }
+    },
+    {
       "name": "Bow of the Viper",
       "match": "bow of the viper",
       "slugs": [
@@ -1563,6 +1891,17 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longbow",
+        "of": [
+          "Longbow",
+          "Shortbow"
+        ]
+      },
+      "weapon": {
+        "bonus": 1
+      },
       "charges": {
         "max": 4
       }
@@ -1694,6 +2033,10 @@
           "advantage": true
         }
       ],
+      "base": {
+        "kind": "armor",
+        "name": "Hide"
+      },
       "armor": {
         "bonus": 1
       },
@@ -1719,6 +2062,10 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Shield"
+      },
       "armor": {
         "bonus": 1
       }
@@ -1751,6 +2098,9 @@
       "base": {
         "kind": "weapon",
         "name": "Lance"
+      },
+      "weapon": {
+        "bonus": 1
       },
       "charges": {
         "max": 3,
@@ -1871,7 +2221,21 @@
         "buzzing-blade"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longsword",
+        "of": [
+          "Longsword",
+          "Greatsword",
+          "Rapier",
+          "Scimitar",
+          "Shortsword",
+          "Battleaxe",
+          "Greataxe",
+          "Handaxe"
+        ]
+      }
     },
     {
       "name": "Cage of Folly",
@@ -1891,6 +2255,10 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Battleaxe"
+      },
       "weapon": {
         "bonus": 2
       }
@@ -2016,7 +2384,14 @@
           ],
           "advantage": true
         }
-      ]
+      ],
+      "base": {
+        "kind": "armor",
+        "name": "Plate"
+      },
+      "armor": {
+        "bonus": 2
+      }
     },
     {
       "name": "Celestial Sextant",
@@ -2078,6 +2453,17 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longsword",
+        "of": [
+          "Longsword",
+          "Greatsword",
+          "Rapier",
+          "Scimitar",
+          "Shortsword"
+        ]
+      },
       "weapon": {
         "bonus": 1
       }
@@ -2134,7 +2520,14 @@
         "chieftains-axe"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Battleaxe"
+      },
+      "weapon": {
+        "bonus": 2
+      }
     },
     {
       "name": "Chillblain Armor",
@@ -2151,6 +2544,20 @@
           ]
         }
       ],
+      "base": {
+        "kind": "armor",
+        "name": "Chain Mail",
+        "of": [
+          "Chain Mail",
+          "Ring Mail",
+          "Splint",
+          "Plate",
+          "Chain Shirt",
+          "Scale Mail",
+          "Breastplate",
+          "Half Plate"
+        ]
+      },
       "armor": {
         "bonus": 1
       }
@@ -2637,7 +3044,14 @@
         "coat-of-padarn-beisrudd-a5e"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Chain Shirt"
+      },
+      "armor": {
+        "bonus": 4
+      }
     },
     {
       "name": "Coffer of Memory",
@@ -2726,6 +3140,13 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Mace"
+      },
+      "weapon": {
+        "bonus": 1
+      },
       "charges": {
         "max": 8
       }
@@ -2846,6 +3267,14 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Leather",
+        "of": [
+          "Leather",
+          "Hide"
+        ]
+      },
       "armor": {
         "bonus": 1
       }
@@ -3086,7 +3515,19 @@
         "dawn-shard"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longsword",
+        "of": [
+          "Longsword",
+          "Greatsword",
+          "Rapier",
+          "Scimitar",
+          "Shortsword",
+          "Dagger"
+        ]
+      }
     },
     {
       "name": "Death’s Essence Pendant",
@@ -3282,6 +3723,10 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Rapier"
+      },
       "weapon": {
         "bonus": 3
       }
@@ -3294,6 +3739,10 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Dagger"
+      },
       "weapon": {
         "bonus": 1
       }
@@ -3306,6 +3755,13 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Maul"
+      },
+      "weapon": {
+        "bonus": 2
+      },
       "charges": {
         "max": 3
       }
@@ -3382,7 +3838,11 @@
         "dragonstooth-blade"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longsword"
+      }
     },
     {
       "name": "Dread Caduceus",
@@ -3562,7 +4022,11 @@
         "echo-force-a5e"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Shortsword"
+      }
     },
     {
       "name": "Eldritch Rod",
@@ -3631,6 +4095,22 @@
       }
     },
     {
+      "name": "Emperor’s Blade",
+      "match": "emperor’s blade",
+      "slugs": [
+        "emperors-blade-a5e"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longsword"
+      },
+      "weapon": {
+        "bonus": 1
+      }
+    },
+    {
       "name": "Encouraging Armor",
       "match": "encouraging armor",
       "slugs": [
@@ -3638,7 +4118,41 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Leather",
+        "of": [
+          "Leather",
+          "Padded",
+          "Studded Leather",
+          "Hide",
+          "Chain Shirt",
+          "Scale Mail",
+          "Breastplate",
+          "Half Plate",
+          "Chain Mail",
+          "Ring Mail",
+          "Splint",
+          "Plate"
+        ]
+      },
       "armor": {
+        "bonus": 1
+      }
+    },
+    {
+      "name": "Entrenching Mattock",
+      "match": "entrenching mattock",
+      "slugs": [
+        "entrenching-mattock"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "War Pick"
+      },
+      "weapon": {
         "bonus": 1
       }
     },
@@ -3669,6 +4183,17 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longsword",
+        "of": [
+          "Longsword",
+          "Greatsword",
+          "Rapier",
+          "Scimitar",
+          "Shortsword"
+        ]
+      },
       "weapon": {
         "bonus": 4
       }
@@ -3702,6 +4227,10 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Dagger"
+      },
       "weapon": {
         "bonus": 1
       }
@@ -3811,6 +4340,10 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Plate"
+      },
       "armor": {
         "bonus": 1
       }
@@ -4119,6 +4652,23 @@
       }
     },
     {
+      "name": "Forgefire Hammer",
+      "match": "forgefire hammer",
+      "slugs": [
+        "forgefire-hammer"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Warhammer",
+        "of": [
+          "Warhammer",
+          "Maul"
+        ]
+      }
+    },
+    {
       "name": "Fountmail",
       "match": "fountmail",
       "slugs": [
@@ -4133,6 +4683,10 @@
           ]
         }
       ],
+      "base": {
+        "kind": "armor",
+        "name": "Plate"
+      },
       "armor": {
         "bonus": 3
       }
@@ -4355,7 +4909,16 @@
         "ghost-metal-axe-a5e"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Battleaxe",
+        "of": [
+          "Battleaxe",
+          "Greataxe",
+          "Handaxe"
+        ]
+      }
     },
     {
       "name": "Giant Slayer",
@@ -4499,7 +5062,21 @@
             "fey"
           ]
         }
-      ]
+      ],
+      "base": {
+        "kind": "weapon",
+        "name": "Longsword",
+        "of": [
+          "Longsword",
+          "Greatsword",
+          "Rapier",
+          "Scimitar",
+          "Shortsword",
+          "Battleaxe",
+          "Greataxe",
+          "Handaxe"
+        ]
+      }
     },
     {
       "name": "Gloomflower Corsage",
@@ -4604,6 +5181,9 @@
       "base": {
         "kind": "weapon",
         "name": "Spear"
+      },
+      "weapon": {
+        "bonus": 1
       }
     },
     {
@@ -4685,8 +5265,15 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Heavy Crossbow"
+      },
       "weapon": {
-        "bonus": 1
+        "bonus": 1,
+        "dropProperties": [
+          "loading"
+        ]
       }
     },
     {
@@ -4710,6 +5297,10 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Scale Mail"
+      },
       "armor": {
         "bonus": 1
       }
@@ -4731,7 +5322,14 @@
         "gram-the-sword-of-grief-a5e"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longsword"
+      },
+      "weapon": {
+        "bonus": 3
+      }
     },
     {
       "name": "Grasping Cap",
@@ -4774,6 +5372,33 @@
       },
       "armor": {
         "bonus": 1
+      }
+    },
+    {
+      "name": "Grave Ward Armor",
+      "match": "grave ward armor",
+      "slugs": [
+        "grave-ward-armor"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Leather",
+        "of": [
+          "Leather",
+          "Padded",
+          "Studded Leather",
+          "Hide",
+          "Chain Shirt",
+          "Scale Mail",
+          "Breastplate",
+          "Half Plate",
+          "Chain Mail",
+          "Ring Mail",
+          "Splint",
+          "Plate"
+        ]
       }
     },
     {
@@ -4854,6 +5479,10 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Shield"
+      },
       "armor": {
         "bonus": 1
       }
@@ -4906,7 +5535,14 @@
         "hammer-of-throwing"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Light Hammer"
+      },
+      "weapon": {
+        "bonus": 1
+      }
     },
     {
       "name": "Hammer of Thunderbolts",
@@ -4987,7 +5623,14 @@
         "harvest-a5e"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Sickle"
+      },
+      "weapon": {
+        "bonus": 3
+      }
     },
     {
       "name": "Hat of Disguise",
@@ -5089,6 +5732,9 @@
       "base": {
         "kind": "weapon",
         "name": "Dagger"
+      },
+      "weapon": {
+        "bonus": 1
       }
     },
     {
@@ -5110,6 +5756,29 @@
       "requiresAttunement": true,
       "noWear": true,
       "effects": []
+    },
+    {
+      "name": "Hellfire Armor",
+      "match": "hellfire armor",
+      "slugs": [
+        "hellfire-armor"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Chain Mail",
+        "of": [
+          "Chain Mail",
+          "Ring Mail",
+          "Splint",
+          "Plate",
+          "Chain Shirt",
+          "Scale Mail",
+          "Breastplate",
+          "Half Plate"
+        ]
+      }
     },
     {
       "name": "Helm of Brilliance",
@@ -5174,6 +5843,10 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Shortsword"
+      },
       "weapon": {
         "bonus": 1
       },
@@ -5299,6 +5972,19 @@
       }
     },
     {
+      "name": "Humble Cudgel of Temperance",
+      "match": "humble cudgel of temperance",
+      "slugs": [
+        "humble-cudgel-of-temperance"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Club"
+      }
+    },
+    {
       "name": "Hungry Quasit",
       "match": "hungry quasit",
       "slugs": [
@@ -5335,7 +6021,18 @@
         "iceblink"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longsword",
+        "of": [
+          "Longsword",
+          "Greatsword",
+          "Rapier",
+          "Scimitar",
+          "Shortsword"
+        ]
+      }
     },
     {
       "name": "Idol of Light",
@@ -5374,7 +6071,18 @@
         "impaling-weapon"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Morningstar",
+        "of": [
+          "Morningstar",
+          "Lance",
+          "Pike",
+          "Rapier",
+          "War Pick"
+        ]
+      }
     },
     {
       "name": "Infernal Carapace",
@@ -5391,7 +6099,14 @@
           ],
           "advantage": true
         }
-      ]
+      ],
+      "base": {
+        "kind": "armor",
+        "name": "Plate"
+      },
+      "armor": {
+        "bonus": 2
+      }
     },
     {
       "name": "Inkpot of the Thrifty Apprentice",
@@ -5653,6 +6368,9 @@
         "kind": "weapon",
         "name": "Mace"
       },
+      "weapon": {
+        "bonus": 2
+      },
       "charges": {
         "max": 4
       }
@@ -5763,6 +6481,19 @@
       ]
     },
     {
+      "name": "Knockabout Billet",
+      "match": "knockabout billet",
+      "slugs": [
+        "knockabout-billet"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Club"
+      }
+    },
+    {
       "name": "Kraken Clutch Ring",
       "match": "kraken clutch ring",
       "slugs": [
@@ -5782,7 +6513,11 @@
         "kyshaarths-fang"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Dagger"
+      }
     },
     {
       "name": "Labyrs of the Raging Bull",
@@ -5801,6 +6536,14 @@
           "about": "grapple_shove"
         }
       ],
+      "base": {
+        "kind": "weapon",
+        "name": "Battleaxe",
+        "of": [
+          "Battleaxe",
+          "Greataxe"
+        ]
+      },
       "weapon": {
         "bonus": 1
       }
@@ -5875,6 +6618,10 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Chain Mail"
+      },
       "armor": {
         "bonus": 1
       }
@@ -5886,7 +6633,21 @@
         "leaf-bladed-sword"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longsword",
+        "of": [
+          "Longsword",
+          "Greatsword",
+          "Rapier",
+          "Scimitar",
+          "Shortsword"
+        ]
+      },
+      "weapon": {
+        "bonus": 1
+      }
     },
     {
       "name": "Leonino Wings",
@@ -5967,8 +6728,25 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Plate"
+      },
       "armor": {
         "bonus": 1
+      }
+    },
+    {
+      "name": "Lockbreaker",
+      "match": "lockbreaker",
+      "slugs": [
+        "lockbreaker"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Dagger"
       }
     },
     {
@@ -5998,7 +6776,14 @@
         "long-fang-of-the-moon-a5e"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longsword"
+      },
+      "weapon": {
+        "bonus": 3
+      }
     },
     {
       "name": "Luck Blade",
@@ -6237,13 +7022,35 @@
       ]
     },
     {
+      "name": "Mail of the Sword Master",
+      "match": "mail of the sword master",
+      "slugs": [
+        "mail-of-the-sword-master"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Half Plate"
+      },
+      "armor": {
+        "dexCap": {
+          "medium": 4
+        }
+      }
+    },
+    {
       "name": "Manticore's Tail",
       "match": "manticore's tail",
       "slugs": [
         "manticores-tail"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Pike"
+      }
     },
     {
       "name": "Mantle of Blood Vengeance",
@@ -6370,6 +7177,19 @@
       "requiresAttunement": true,
       "noWear": true,
       "effects": []
+    },
+    {
+      "name": "Masher Basher",
+      "match": "masher basher",
+      "slugs": [
+        "masher-basher"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Greatclub"
+      }
     },
     {
       "name": "Mask of Relentless Fury",
@@ -6500,6 +7320,9 @@
       "base": {
         "kind": "weapon",
         "name": "Trident"
+      },
+      "weapon": {
+        "bonus": 3
       }
     },
     {
@@ -6510,6 +7333,14 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Dagger"
+      },
+      "weapon": {
+        "bonus": 2,
+        "damageType": "psychic"
+      },
       "charges": {
         "max": 4
       }
@@ -6522,6 +7353,10 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Dagger"
+      },
       "weapon": {
         "bonus": 3
       }
@@ -6550,6 +7385,24 @@
       }
     },
     {
+      "name": "Mirrored Armor",
+      "match": "mirrored armor",
+      "slugs": [
+        "mirrored-armor"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Breastplate",
+        "of": [
+          "Breastplate",
+          "Half Plate",
+          "Plate"
+        ]
+      }
+    },
+    {
       "name": "Mithral Armor",
       "match": "mithral armor",
       "slugs": [
@@ -6575,6 +7428,13 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Warhammer"
+      },
+      "weapon": {
+        "bonus": 4
+      },
       "charges": {
         "max": 5,
         "regain": "1d4+1"
@@ -6608,6 +7468,20 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Chain Mail",
+        "of": [
+          "Chain Mail",
+          "Ring Mail",
+          "Splint",
+          "Plate",
+          "Chain Shirt",
+          "Scale Mail",
+          "Breastplate",
+          "Half Plate"
+        ]
+      },
       "charges": {
         "max": 3,
         "regain": "all"
@@ -6621,6 +7495,20 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longsword",
+        "of": [
+          "Longsword",
+          "Greatsword",
+          "Rapier",
+          "Scimitar",
+          "Shortsword",
+          "Battleaxe",
+          "Greataxe",
+          "Handaxe"
+        ]
+      },
       "weapon": {
         "bonus": 1
       }
@@ -6669,13 +7557,46 @@
       }
     },
     {
+      "name": "Moonsteel Weapon",
+      "match": "moonsteel weapon",
+      "slugs": [
+        "moonsteel-weapon"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Dagger",
+        "of": [
+          "Dagger",
+          "Rapier"
+        ]
+      }
+    },
+    {
       "name": "Mordant Blade",
       "match": "mordant blade",
       "slugs": [
         "mordant-blade"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longsword",
+        "of": [
+          "Longsword",
+          "Battleaxe",
+          "Glaive",
+          "Greataxe",
+          "Greatsword",
+          "Halberd",
+          "Scimitar",
+          "Shortsword",
+          "Sickle",
+          "Whip"
+        ]
+      }
     },
     {
       "name": "Mountain Hewer",
@@ -6685,8 +7606,55 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Greataxe"
+      },
       "weapon": {
         "bonus": 2
+      }
+    },
+    {
+      "name": "Mountaineer's Crossbow",
+      "match": "mountaineer's crossbow",
+      "slugs": [
+        "mountaineers-crossbow"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Light Crossbow",
+        "of": [
+          "Light Crossbow",
+          "Hand Crossbow",
+          "Heavy Crossbow"
+        ]
+      }
+    },
+    {
+      "name": "Muffled Armor",
+      "match": "muffled armor",
+      "slugs": [
+        "muffled-armor"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Chain Mail",
+        "of": [
+          "Chain Mail",
+          "Padded",
+          "Scale Mail",
+          "Half Plate",
+          "Ring Mail",
+          "Splint",
+          "Plate"
+        ]
+      },
+      "armor": {
+        "noStealthPenalty": true
       }
     },
     {
@@ -6709,7 +7677,10 @@
         "murderous-straight-razor-a5e"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "weapon": {
+        "bonus": 2
+      }
     },
     {
       "name": "Mutineer's Blade",
@@ -6718,7 +7689,14 @@
         "mutineers-blade"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Scimitar"
+      },
+      "weapon": {
+        "bonus": 2
+      }
     },
     {
       "name": "Nameless Cults",
@@ -6815,6 +7793,10 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Dagger"
+      },
       "weapon": {
         "bonus": 1
       }
@@ -6866,7 +7848,14 @@
         "obsidian-butterfly-knife-a5e"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Dagger"
+      },
+      "weapon": {
+        "bonus": 1
+      }
     },
     {
       "name": "Octopus Bracers",
@@ -7040,7 +8029,15 @@
         "parasol-of-the-blade-a5e"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Rapier"
+      },
+      "weapon": {
+        "bonus": 1,
+        "damageType": "radiant"
+      }
     },
     {
       "name": "Pavilion of Dreams",
@@ -7178,7 +8175,11 @@
         "phidjetz-spinner"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Dart"
+      }
     },
     {
       "name": "Phoenix Ember",
@@ -7221,6 +8222,10 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "War Pick"
+      },
       "weapon": {
         "bonus": 1
       }
@@ -7276,7 +8281,14 @@
         "pistol-of-the-umbral-court"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Hand Crossbow"
+      },
+      "weapon": {
+        "bonus": 2
+      }
     },
     {
       "name": "Plague Doctor's Mask",
@@ -7326,7 +8338,11 @@
         "poison-strand"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Whip"
+      }
     },
     {
       "name": "Prayer Mat",
@@ -7349,7 +8365,11 @@
         {
           "kind": "spell_save_advantage"
         }
-      ]
+      ],
+      "base": {
+        "kind": "armor",
+        "name": "Scale Mail"
+      }
     },
     {
       "name": "Prospector's Pick",
@@ -7359,6 +8379,13 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "War Pick"
+      },
+      "weapon": {
+        "bonus": 1
+      },
       "charges": {
         "max": 8
       }
@@ -7437,7 +8464,11 @@
         "rain-of-chaos"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longbow"
+      }
     },
     {
       "name": "Ravager's Axe",
@@ -7447,6 +8478,10 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Greataxe"
+      },
       "weapon": {
         "bonus": 1
       }
@@ -7526,6 +8561,10 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Warhammer"
+      },
       "weapon": {
         "bonus": 3
       }
@@ -7563,6 +8602,10 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Breastplate"
+      },
       "armor": {
         "bonus": 1
       }
@@ -8321,6 +9364,10 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longsword"
+      },
       "weapon": {
         "bonus": 2
       }
@@ -8846,6 +9893,10 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Greatclub"
+      },
       "weapon": {
         "bonus": 3
       }
@@ -8858,6 +9909,10 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Breastplate"
+      },
       "armor": {
         "bonus": 1
       }
@@ -8869,7 +9924,14 @@
         "ruyi-jingu-bang-a5e"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 2
+      }
     },
     {
       "name": "Sacrificial Knife",
@@ -8878,7 +9940,11 @@
         "sacrificial-knife"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Dagger"
+      }
     },
     {
       "name": "Sail of the Black Opal",
@@ -8901,6 +9967,10 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Leather"
+      },
       "armor": {
         "bonus": 1
       },
@@ -8995,7 +10065,10 @@
         "schooled-weapon-a5e"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "weapon": {
+        "bonus": 1
+      }
     },
     {
       "name": "Scimitar of Speed",
@@ -9057,8 +10130,13 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Flail"
+      },
       "weapon": {
-        "bonus": 1
+        "bonus": 1,
+        "damageType": "slashing"
       }
     },
     {
@@ -9111,7 +10189,11 @@
         "sea-witchs-blade"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Shortsword"
+      }
     },
     {
       "name": "Searing Whip",
@@ -9233,6 +10315,10 @@
           ]
         }
       ],
+      "base": {
+        "kind": "armor",
+        "name": "Scale Mail"
+      },
       "armor": {
         "bonus": 1
       }
@@ -9252,7 +10338,11 @@
           ],
           "advantage": true
         }
-      ]
+      ],
+      "base": {
+        "kind": "weapon",
+        "name": "Spear"
+      }
     },
     {
       "name": "Serpentine Bracers",
@@ -9342,6 +10432,10 @@
           "about": "swimming"
         }
       ],
+      "base": {
+        "kind": "armor",
+        "name": "Leather"
+      },
       "armor": {
         "bonus": 1
       }
@@ -9544,6 +10638,13 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Greatsword"
+      },
+      "weapon": {
+        "bonus": 3
+      },
       "charges": {
         "max": 12
       }
@@ -9562,7 +10663,14 @@
             "fire"
           ]
         }
-      ]
+      ],
+      "base": {
+        "kind": "weapon",
+        "name": "Longsword"
+      },
+      "weapon": {
+        "bonus": 3
+      }
     },
     {
       "name": "Skullcap of Deep Wisdom",
@@ -9595,6 +10703,19 @@
       "effects": []
     },
     {
+      "name": "Slick Cuirass",
+      "match": "slick cuirass",
+      "slugs": [
+        "slick-cuirass"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Leather"
+      }
+    },
+    {
       "name": "Slimeblade",
       "match": "slimeblade",
       "slugs": [
@@ -9615,6 +10736,17 @@
           ]
         }
       ],
+      "base": {
+        "kind": "weapon",
+        "name": "Longsword",
+        "of": [
+          "Longsword",
+          "Greatsword",
+          "Rapier",
+          "Scimitar",
+          "Shortsword"
+        ]
+      },
       "weapon": {
         "bonus": 1
       }
@@ -9652,6 +10784,19 @@
           "about": "footing"
         }
       ]
+    },
+    {
+      "name": "Slipshod Hammer",
+      "match": "slipshod hammer",
+      "slugs": [
+        "slipshod-hammer"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Light Hammer"
+      }
     },
     {
       "name": "Smoking Plate of Heithmir",
@@ -9710,6 +10855,22 @@
       "charges": {
         "max": 3,
         "regain": "1d3"
+      }
+    },
+    {
+      "name": "Sonic Staff",
+      "match": "sonic staff",
+      "slugs": [
+        "sonic-staff-a5e"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 1
       }
     },
     {
@@ -9786,6 +10947,19 @@
       }
     },
     {
+      "name": "Spearbiter",
+      "match": "spearbiter",
+      "slugs": [
+        "spearbiter"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Shield"
+      }
+    },
+    {
       "name": "Spectral Blade",
       "match": "spectral blade",
       "slugs": [
@@ -9793,6 +10967,10 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Shortsword"
+      },
       "weapon": {
         "bonus": 1
       }
@@ -10803,6 +11981,16 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Halberd",
+        "of": [
+          "Halberd",
+          "Glaive",
+          "Lance",
+          "Pike"
+        ]
+      },
       "weapon": {
         "bonus": 1
       }
@@ -10858,6 +12046,10 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Dagger"
+      },
       "weapon": {
         "bonus": 1
       }
@@ -10977,6 +12169,14 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longbow",
+        "of": [
+          "Longbow",
+          "Shortbow"
+        ]
+      },
       "charges": {
         "max": 5,
         "regain": "1d4+1"
@@ -11053,6 +12253,19 @@
       }
     },
     {
+      "name": "Survival Knife",
+      "match": "survival knife",
+      "slugs": [
+        "survival-knife"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Dagger"
+      }
+    },
+    {
       "name": "Survivor’s Cloak",
       "match": "survivor’s cloak",
       "slugs": [
@@ -11069,6 +12282,14 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Leather",
+        "of": [
+          "Leather",
+          "Hide"
+        ]
+      },
       "armor": {
         "bonus": 1
       }
@@ -11081,6 +12302,10 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Battleaxe"
+      },
       "weapon": {
         "bonus": 1
       }
@@ -11102,6 +12327,17 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longsword",
+        "of": [
+          "Longsword",
+          "Greatsword",
+          "Rapier",
+          "Scimitar",
+          "Shortsword"
+        ]
+      },
       "weapon": {
         "bonus": 1
       }
@@ -11164,6 +12400,20 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longsword",
+        "of": [
+          "Longsword",
+          "Greatsword",
+          "Rapier",
+          "Scimitar",
+          "Shortsword"
+        ]
+      },
+      "weapon": {
+        "bonus": 2
+      },
       "charges": {
         "max": 3
       }
@@ -11185,6 +12435,14 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longsword",
+        "of": [
+          "Longsword",
+          "Greatsword"
+        ]
+      },
       "weapon": {
         "bonus": 2
       }
@@ -11214,7 +12472,11 @@
         "tailored-suit-of-armor-a5e"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Leather"
+      }
     },
     {
       "name": "Talisman of Pure Good",
@@ -11321,6 +12583,10 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Shield"
+      },
       "armor": {
         "bonus": 2
       }
@@ -11406,7 +12672,14 @@
         "thirsting-scalpel"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Dagger"
+      },
+      "weapon": {
+        "bonus": 1
+      }
     },
     {
       "name": "Thirsting Thorn",
@@ -11424,6 +12697,10 @@
           ]
         }
       ],
+      "base": {
+        "kind": "weapon",
+        "name": "Shortsword"
+      },
       "weapon": {
         "bonus": 1
       }
@@ -11479,6 +12756,10 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Club"
+      },
       "charges": {
         "max": 5,
         "regain": "1d4+1"
@@ -11663,6 +12944,9 @@
       "base": {
         "kind": "weapon",
         "name": "Trident"
+      },
+      "weapon": {
+        "bonus": 2
       }
     },
     {
@@ -11677,6 +12961,9 @@
         "kind": "weapon",
         "name": "Trident"
       },
+      "weapon": {
+        "bonus": 2
+      },
       "charges": {
         "max": 3,
         "regain": "1d3"
@@ -11690,6 +12977,14 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Hide",
+        "of": [
+          "Hide",
+          "Leather"
+        ]
+      },
       "armor": {
         "bonus": 1
       }
@@ -11736,6 +13031,20 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longsword",
+        "of": [
+          "Longsword",
+          "Greatsword",
+          "Rapier",
+          "Scimitar",
+          "Shortsword"
+        ]
+      },
+      "weapon": {
+        "bonus": 3
+      },
       "charges": {
         "max": 9
       }
@@ -11757,6 +13066,10 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Greataxe"
+      },
       "weapon": {
         "bonus": 1
       }
@@ -11805,6 +13118,9 @@
       "base": {
         "kind": "weapon",
         "name": "Dagger"
+      },
+      "weapon": {
+        "bonus": 1
       }
     },
     {
@@ -11844,6 +13160,10 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Scimitar"
+      },
       "weapon": {
         "bonus": 2
       }
@@ -11856,6 +13176,22 @@
       ],
       "requiresAttunement": true,
       "effects": []
+    },
+    {
+      "name": "Vekeshi Blade",
+      "match": "vekeshi blade",
+      "slugs": [
+        "vekeshi-blade-a5e"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Longsword"
+      },
+      "weapon": {
+        "bonus": 2
+      }
     },
     {
       "name": "Vengeful Coat",
@@ -11893,6 +13229,10 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Shield"
+      },
       "armor": {
         "bonus": 1
       }
@@ -11912,7 +13252,11 @@
           ],
           "advantage": true
         }
-      ]
+      ],
+      "base": {
+        "kind": "armor",
+        "name": "Padded"
+      }
     },
     {
       "name": "Vial of Sunlight",
@@ -11979,6 +13323,10 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Dagger"
+      },
       "weapon": {
         "bonus": 1
       }
@@ -11991,6 +13339,10 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Shield"
+      },
       "armor": {
         "bonus": 1
       }
@@ -12625,6 +13977,19 @@
       "effects": []
     },
     {
+      "name": "Warlock's Aegis",
+      "match": "warlock's aegis",
+      "slugs": [
+        "warlocks-aegis"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "armor",
+        "name": "Leather"
+      }
+    },
+    {
       "name": "Warpblade",
       "match": "warpblade",
       "slugs": [
@@ -12632,6 +13997,13 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Dagger"
+      },
+      "weapon": {
+        "bonus": 3
+      },
       "charges": {
         "max": 5
       }
@@ -12749,7 +14121,11 @@
       "effects": [],
       "base": {
         "kind": "armor",
-        "name": "Hide"
+        "name": "Hide",
+        "of": [
+          "Hide",
+          "Leather"
+        ]
       },
       "armor": {
         "bonus": 2
@@ -12856,6 +14232,24 @@
           "kind": "spell_save_advantage"
         }
       ],
+      "base": {
+        "kind": "armor",
+        "name": "Leather",
+        "of": [
+          "Leather",
+          "Padded",
+          "Studded Leather",
+          "Hide",
+          "Chain Shirt",
+          "Scale Mail",
+          "Breastplate",
+          "Half Plate",
+          "Chain Mail",
+          "Ring Mail",
+          "Splint",
+          "Plate"
+        ]
+      },
       "armor": {
         "bonus": 1
       }
@@ -12888,6 +14282,10 @@
           ]
         }
       ],
+      "base": {
+        "kind": "weapon",
+        "name": "Pike"
+      },
       "weapon": {
         "bonus": 1
       },

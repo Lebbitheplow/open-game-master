@@ -33,7 +33,7 @@ const hero = world.addHero({
   ],
 });
 const { runAsk } = await import("../src/lib/dm/ask.ts");
-const { itemText } = await import("../src/lib/dm/item-summary.ts");
+const { itemText } = await import("../src/lib/dm/item-text.ts");
 const { describeSheet } = await import("../src/lib/dm/prompt.ts");
 
 async function evidenceFor(question, scope) {
@@ -49,11 +49,11 @@ async function evidenceFor(question, scope) {
 
 // Past the bag's first sentence, in the SRD's own words.
 const BAG_RULE = /The bag can hold up to 500 pounds, not exceeding a volume of 64 cubic feet\./;
-const WHOLE = /The whole rules text of the items the question names/;
+const WHOLE = /The full text of items and feats the question may be about/;
 
 await test("The sheet's Equipment line gives one sentence of a carried magic item's text, and says whether the suit is worn.", () => {
   const sheet = describeSheet(world.sheet(hero.id), "you");
-  assert.match(sheet, /\[Bag of Holding: This bag has an interior space [^\]]* \(narrated\)\]/);
+  assert.match(sheet, /\[Bag of Holding: This bag has an interior space [^\]]* \(narrated; its text says more\)\]/);
   assert.doesNotMatch(sheet, BAG_RULE);
   assert.match(sheet, /Worn and in hand: Half Plate \+3 \(everything else is packed away\)/);
 });
@@ -64,12 +64,12 @@ await test("A question that names a carried item reads that item's whole text, u
     assert.match(evidence, WHOLE, scope);
     assert.match(evidence, BAG_RULE, scope);
     // Only the item asked about: the wand's text stays one sentence.
-    assert.doesNotMatch(evidence, /Wand of Magic Missiles: [^\n]*regains 1d6 ?\+ ?1 expended charges/, scope);
+    assert.doesNotMatch(evidence, /\[sheet:Wand of Magic Missiles\][^\n]*regains 1d6 ?\+ ?1 expended charges/, scope);
   }
 });
 
 await test("A question that names no carried item, and a question about the story, read no item's text.", async () => {
-  assert.doesNotMatch(await evidenceFor("What is my armor class?", "sheet"), WHOLE);
+  assert.doesNotMatch(await evidenceFor("What is my initiative?", "sheet"), WHOLE);
   assert.doesNotMatch(await evidenceFor("Who gave me the bag of holding?", "story"), WHOLE);
   // An ordinary item has no text to read.
   assert.doesNotMatch(await evidenceFor("How long is my rope?", "sheet"), WHOLE);
@@ -86,7 +86,7 @@ await test("An unidentified item's text stays the party's secret, and a workshop
 await test("A long text keeps its ends, and three items at most are read whole.", async () => {
   const evidence = await evidenceFor("Compare my Bag of Holding, my Wand of Magic Missiles and my Half Plate +3.", "sheet");
   assert.match(evidence, BAG_RULE);
-  assert.match(evidence, /Wand of Magic Missiles: [^\n]*regains 1d6 ?\+ ?1 expended charges/);
+  assert.match(evidence, /\[sheet:Wand of Magic Missiles\][^\n]*regains 1d6 ?\+ ?1 expended charges/);
   const block = evidence.slice(evidence.search(WHOLE)).split("\n\n")[0];
   assert.equal(block.split("\n").length, 3, "the heading and the two items that have a text: half plate +3 is no magic item row");
 });
@@ -94,9 +94,9 @@ await test("A long text keeps its ends, and three items at most are read whole."
 if (hasPack) {
   await test("The report's question reads Agile Armor's Dexterity caps (a Vault of Magic row, so only with a content pack).", async () => {
     const sheet = describeSheet(world.sheet(hero.id), "you");
-    assert.match(sheet, /\[Agile Armor: This magically enhanced armor is less bulky than its nonmagical version\. \(narrated\)\]/);
+    assert.match(sheet, /\[Agile Armor: [^\]]*its text says more\]/);
     const evidence = await evidenceFor("Does my Agile Armor and Dexterity +3 raise my AC from 24 to 25?", "auto");
-    assert.match(evidence, /Agile Armor: This magically enhanced armor is less bulky[^\n]*medium agile armor, the maximum Dexterity modifier you can add to determine your Armor Class is 3, instead of 2\.[^\n]*heavy agile armor[^\n]*is 1, instead of 0\./);
+    assert.match(evidence, /\[sheet:Agile Armor\] \(carried, not worn or in hand, so it changes nothing now\) This magically enhanced armor is less bulky[^\n]*medium agile armor, the maximum Dexterity modifier you can add to determine your Armor Class is 3, instead of 2\.[^\n]*heavy agile armor[^\n]*is 1, instead of 0\./);
   });
 }
 

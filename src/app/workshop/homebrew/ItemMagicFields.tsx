@@ -112,7 +112,7 @@ export function WeaponRidersBlock({ data, set }: Props) {
   const summary = [num(riders.bonus) ? `+${num(riders.bonus)}` : "", ...extra.map((row) => `+${String(row.dice)} ${String(row.type)}`), ...onHit.map((row) => t("DC {dc} or {condition}", { dc: num(row.dc), condition: String(row.condition) }))].filter(Boolean).join(", ");
   return (
     <MechGroup title={t("What the weapon's magic adds")} summary={summary || t("nothing yet")} open={Object.keys(riders).length > 0}>
-      <NumberField label={t("Bonus to hit and damage")} value={num(riders.bonus)} min={0} max={3} onChange={(bonus) => put({ bonus: optional(bonus) })} />
+      <NumberField label={t("Bonus to hit and damage")} value={num(riders.bonus)} min={0} max={4} onChange={(bonus) => put({ bonus: optional(bonus) })} />
       <SelectField label={t("Damage type becomes")} value={String(riders.damageType ?? "")} options={[{ value: "", label: t("unchanged") }, ...DAMAGE_TYPES.map((value) => ({ value, label: value }))]} onChange={(damageType) => put({ damageType: damageType || undefined })} />
       <NumberField distance label={t("Thrown range (ft)")} value={num(riders.rangeFt)} min={0} max={600} step={5} onChange={(rangeFt) => put({ rangeFt: optional(rangeFt) })} />
       <NumberField distance label={t("Long range (ft)")} value={num(riders.longRangeFt)} min={0} max={1200} step={5} onChange={(longRangeFt) => put({ longRangeFt: optional(longRangeFt) })} />
@@ -135,7 +135,7 @@ export function ArmorRidersBlock({ data, set }: Props) {
   const put = (patch: Mech) => set({ armorRiders: clean({ ...riders, ...patch }) });
   return (
     <MechGroup title={t("What the armour's magic adds")} summary={num(riders.bonus) ? t("+{bonus} AC", { bonus: num(riders.bonus) }) : t("nothing yet")} open={Object.keys(riders).length > 0}>
-      <NumberField label={t("Bonus to AC")} value={num(riders.bonus)} min={0} max={3} onChange={(bonus) => put({ bonus: optional(bonus) })} />
+      <NumberField label={t("Bonus to AC")} value={num(riders.bonus)} min={0} max={4} onChange={(bonus) => put({ bonus: optional(bonus) })} />
       <div className="col-span-2 flex flex-wrap items-end gap-3 pb-1 sm:col-span-3">
         <CheckField label={t("No Strength requirement")} checked={riders.noStrength === true} onChange={(on) => put({ noStrength: on || undefined })} />
         <CheckField label={t("No Stealth disadvantage")} checked={riders.noStealthPenalty === true} onChange={(on) => put({ noStealthPenalty: on || undefined })} />

@@ -8,16 +8,18 @@
 // charges, attuned or not, worn or not; the pack's own sentence for an item
 // the engine only narrates); an ordinary item stays its name.
 import { magicItemLine } from "@/lib/dm/item-summary";
+import type { EntryOf } from "@/lib/dm/item-text";
 import { sentienceLine } from "@/lib/homebrew/sentience";
 import type { EquipmentItem } from "@/lib/schemas/sheet";
 import { isKeepsake } from "@/lib/srd/keepsakes";
 import { isTack, onMount } from "@/lib/srd/tack";
 
 // `equipment` is the whole list: when no row says what is worn, the armor
-// engine treats everything as worn, and so does the line.
-export function describeEquipmentItem(item: EquipmentItem, equipment: readonly EquipmentItem[]): string {
+// engine treats everything as worn, and so does the line. `entryOf` finds a
+// workshop item's entry, for its text.
+export function describeEquipmentItem(item: EquipmentItem, equipment: readonly EquipmentItem[], entryOf?: EntryOf): string {
   const count = item.qty > 1 ? ` x${item.qty}` : "";
-  const magic = magicItemLine(item, equipment);
+  const magic = magicItemLine(item, equipment, entryOf);
   // A sentient item is an NPC the DM runs (src/lib/homebrew/sentience.ts).
   const mind = item.gear?.sentience ? `; ${sentienceLine(item.gear.sentience)}` : "";
   // Bracketed: the line lists items with commas, and a magic item's own

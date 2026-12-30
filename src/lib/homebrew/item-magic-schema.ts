@@ -71,8 +71,13 @@ const gearOnHit = z.object({
   condition: z.enum(ON_HIT_CONDITIONS),
 });
 
+// The content pack's legends go to +4 (Excalibur, the Coat of Padarn), and a
+// copy of one keeps it; the workshop's review still says what is past the
+// SRD's +3.
+const magicBonus = int(-3, 4);
+
 export const weaponRidersSchema = z.object({
-  bonus: int(-3, 3).optional(),
+  bonus: magicBonus.optional(),
   bonusVs: z.object({ types: words(), bonus: int(1, 3) }).optional(),
   damageType: word().optional(),
   properties: z.array(z.enum(PROPERTIES)).max(PROPERTIES.length).optional(),
@@ -97,13 +102,18 @@ export const weaponRidersSchema = z.object({
 });
 
 export const armorRidersSchema = z.object({
-  bonus: int(-3, 3).optional(),
+  bonus: magicBonus.optional(),
   noStrength: flag,
   noStealthPenalty: flag,
   proficientAnyway: flag,
   critProof: flag,
   cannotDoff: flag,
   rangedAc: int(1, 3).optional(),
+  // How much Dexterity a suit's magic lets through (Agile Armor), and a suit
+  // worn as light armor (the Armored Corset): only a copy of a published item
+  // carries them; the form has no control for them.
+  dexCap: z.object({ medium: int(0, 10).optional(), heavy: int(0, 10).optional() }).optional(),
+  asLight: flag,
 });
 
 export const chargeRuleSchema = z.object({
