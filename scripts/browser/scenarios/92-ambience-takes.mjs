@@ -199,6 +199,8 @@ export default {
       await eventually(async () => (await roomRepeat.getAttribute("aria-pressed")) === "true", { label: "room Repeat pressed" });
       check((await repeat.getAttribute("aria-pressed")) === "false", "the music's Repeat stays as it was");
       check((await page.evaluate(() => window.localStorage.getItem("odm_ambience_bed_repeat"))) === "1", "room Repeat is kept for this listener");
+      // As above: the player is told a moment after the button is drawn.
+      await sleep(1_000);
       const room = await running(tavernTake, "the tavern playing");
       const roomLaps = (await media()).length;
       await page.evaluate((index) => {
