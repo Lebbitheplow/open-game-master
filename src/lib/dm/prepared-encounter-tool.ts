@@ -6,7 +6,7 @@ import { fightPrep, sourceTacticsLine } from "@/lib/dm/fight-prep-logic";
 import { listRemovals } from "@/lib/db/fight-removals";
 import { getPreparedMap } from "@/lib/db/prepared-maps";
 import { describeExtras, fightNoteLine, formatRoster, rosterSummary, savedMapNote } from "@/lib/dm/encounter-template-logic";
-import { preparedFit } from "@/lib/dm/prepared-fit";
+import { preparedFit, withoutDoubles } from "@/lib/dm/prepared-fit";
 import { fightingParty } from "@/lib/dm/party-budget";
 import { atTheFight, resolveAwayNames, withFollowers } from "@/lib/dm/fight-away-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -209,7 +209,11 @@ export function runPreparedEncounter(
   // and start_encounter refused it as too deadly, which this tool cannot cut.
   const party = fightingParty(campaign);
   const here = atTheFight({ awayIds: awayIdsAsked(args.absent, party) }, party);
-  const fit = here.length ? preparedFit(campaign, template.enemies, here.map((sheet) => sheet.level)) : ({ kind: "fits" } as const);
+  // Somebody of the roster who has joined the party since stays out of it as
+  // a foe. A fight that was only them is start_encounter's to refuse, by name.
+  const joined = withoutDoubles(campaign, template.enemies);
+  const written = joined.rows.length ? joined.rows : template.enemies;
+  const fit = here.length ? preparedFit(campaign, written, here.map((sheet) => sheet.level)) : ({ kind: "fits" } as const);
   if (fit.kind === "unknown" || fit.kind === "held") {
     setTemplateCued(template.id, false);
     return {
@@ -220,7 +224,7 @@ export function runPreparedEncounter(
       retry: true,
     };
   }
-  const roster = fit.kind === "scaled" ? fit.rows : template.enemies;
+  const roster = fit.kind === "scaled" ? fit.rows : written;
   // The opening options start_encounter takes, read as every door that
   // opens a fight reads them (fight-opening.ts): who is away (issue 740),
   // who lay in wait or is surprised, how far off, the ground, the lair, the
@@ -277,6 +281,9 @@ export function runPreparedEncounter(
     ...(note ? { notes: fightNoteLine(note) } : tactics ? { tactics } : source ? { tactics: sourceTacticsLine(source) } : {}),
     ...(fit.kind === "scaled"
       ? { scaled: `As prepared it is beyond the party as it stands, so it runs without ${rosterSummary(fit.dropped)}. Narrate the fight that is here.` }
+      : {}),
+    ...(joined.here.length
+      ? { leftOut: `The fight runs without ${rosterSummary(joined.here)}: somebody of that name has a place of their own at this table already, on a character sheet or beside its owner.` }
       : {}),
     ...(plan.length ? { plan } : {}),
     ...(opened.length ? { fightEvents: firedEventsNote(opened) } : {}),

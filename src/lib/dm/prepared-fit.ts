@@ -1,5 +1,6 @@
 import type { Campaign } from "@/lib/db/campaigns";
 import { resolveEnemyRequests, type ResolvedEnemyRequest } from "@/lib/dm/encounter-spawn";
+import { doubleInRoster } from "@/lib/dm/one-body";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { partyLevelsFor, rosterBudget } from "@/lib/dm/party-budget";
 import { fightLine, scaleRoster, type RowWeight, type TemplateEnemy } from "@/lib/dm/encounter-template-logic";
@@ -63,4 +64,17 @@ export function preparedFit(campaign: Campaign, rows: TemplateEnemy[], levels: n
   // What it leaves out by the names the fight would show, not by a
   // workshop monster's "homebrew:<id>" ref.
   return { kind: "scaled", rows: scaled.rows, dropped: scaled.dropped.map((row) => ({ ...row, monster: byRow.get(row.monster)?.name ?? row.monster })) };
+}
+
+// The roster without anybody a character sheet already puts on the board:
+// the captain an author wrote as a foe may since have joined the party.
+// start_encounter refuses the whole list for them (one-body.ts) and asks for
+// it again without that one, which is no help to a storyteller who runs a
+// prepared fight by its name. Each row is asked as the fight will ask it.
+export function withoutDoubles(campaign: Campaign, rows: TemplateEnemy[]): { rows: TemplateEnemy[]; here: TemplateEnemy[] } {
+  const authors = spellAuthorsFor(campaign);
+  const here = rows.filter((row) =>
+    doubleInRoster(campaign, resolveEnemyRequests(campaign.gameSettings, [fightLine(row, (words) => Boolean(storedRace(words)))], authors, campaign.id)),
+  );
+  return { rows: rows.filter((row) => !here.includes(row)), here };
 }
