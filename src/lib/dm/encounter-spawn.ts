@@ -29,6 +29,7 @@ import { madeUpFoeStats } from "@/lib/bestiary/made-up-foe";
 import { encounterCeiling, evaluateEncounter, fitWords } from "@/lib/srd/encounter-math";
 import { nameArrivals, spliceIntoOrder, unnumbered } from "@/lib/dm/encounter-logic";
 import { fieldKit } from "@/lib/dm/kit";
+import { fieldRolledItems } from "@/lib/dm/rolled-items";
 import { findSpawnTiles } from "@/lib/battlemap/tactics";
 import { occupiedTiles } from "@/lib/battlemap/view";
 import { enemyFootprint } from "@/lib/battlemap/footprint";
@@ -715,7 +716,7 @@ export function handleAddEnemies(
     arriving.map(nameOf),
     ledIndexes(arriving.map((arrival) => arrival.entry)),
   );
-  const made = arriving.map((arrival, index) =>
+  const arrived = arriving.map((arrival, index) =>
     insertEnemy({
       encounterId: encounter.id,
       campaignId: campaign.id,
@@ -730,6 +731,10 @@ export function handleAddEnemies(
       ...(arrival.carry ? { arrives: arrival.carry.arrives } : {}),
     }),
   );
+  // What a newcomer is found with (rolled-items.ts), as at a fight's start:
+  // after its initiative and its hit dice.
+  const fresh = arrived.flatMap((enemy, index) => (!arriving[index].carry && !arriving[index].entry.npcId && !arriving[index].entry.sheetFoe ? [enemy.id] : []));
+  const made = fieldRolledItems(campaign, encounter.id, fresh) ? arrived.map((enemy) => getEnemy(enemy.id) ?? enemy) : arrived;
   // Each rider on its mount (enemy-riders.ts). One who rejoins on the row it
   // fled on is not among these, so its mount arrives beside it, unridden.
   const inserted = linkPairs(made, carriedIndexes(arriving.map((arrival) => arrival.entry)), arriving.map((arrival) => arrival.entry.led));

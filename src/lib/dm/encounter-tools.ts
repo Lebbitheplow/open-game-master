@@ -38,6 +38,7 @@ import {
   createEncounter,
   endEncounter,
   getActiveEncounter,
+  getEnemy,
   getLatestEndedEncounter,
   insertEnemy,
   listEnemies,
@@ -132,6 +133,7 @@ import {
 import { enemyFalls } from "@/lib/dm/enemy-fall";
 import { rallyTurn } from "@/lib/dm/rally-turn";
 import { potionTurn } from "@/lib/dm/carried";
+import { fieldRolledItems } from "@/lib/dm/rolled-items";
 import { searchTurn } from "@/lib/dm/enemy-search-turn";
 import { enemyCallOutOfTurn, enemyTurnRefusal, onItsOwnTurn } from "@/lib/dm/enemy-turn-order";
 import { forgetEnemyTurns } from "@/lib/dm/enemy-turn-logic";
@@ -510,7 +512,7 @@ function handleStartEncounter(
     names,
     ledIndexes(rows),
   );
-  const made = rows.map((entry, index) => {
+  const inserted = rows.map((entry, index) => {
     const carry = arrivals.carries[index];
     return insertEnemy({
       encounterId: encounter.id,
@@ -526,6 +528,14 @@ function handleStartEncounter(
       ...(carry ? { arrives: carry.arrives } : {}),
     });
   });
+  // What a creature new to the story's fights is found with (issue 1500,
+  // magic items on enemies, step 2; rolled-items.ts): its lots after its
+  // group's initiative die and its own hit dice, so those fall as they
+  // always did. A prepared fight throws them once its plan is laid
+  // (template-apply.ts), when it is known who its author armed and who
+  // leads.
+  const fresh = inserted.flatMap((enemy, index) => (!arrivals.carries[index] && !rows[index].npcId && !rows[index].sheetFoe ? [enemy.id] : []));
+  const made = !prepared && fieldRolledItems(campaign, encounter.id, fresh) ? inserted.map((enemy) => getEnemy(enemy.id) ?? enemy) : inserted;
   // Each rider on its mount (issue 1055, enemy-riders.ts).
   const enemies = linkPairs(made, carriedIndexes(rows), rows.map((entry) => entry.led));
   // Surprise: the ambushed side loses its first turn. Stored as ids the

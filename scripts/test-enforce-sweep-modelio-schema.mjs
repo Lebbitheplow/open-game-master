@@ -28,7 +28,7 @@ import assert from "node:assert/strict";
 process.env.OPENAI_COMPAT_CONTEXT = "16384";
 process.env.DM_THINKING = "0";
 
-const { openWorld } = await import("./lib/enforce-world.mjs");
+const { openWorld, dice, clearDice, diceLog } = await import("./lib/enforce-world.mjs");
 const { suite } = await import("./lib/enforce-harness.mjs");
 const { call, fakeModel, reply } = await import("./lib/enforce-narrator.mjs");
 const { toolUniverse, lintTool, keywordCensus, toolShape, everythingOn } = await import("./lib/sweep-modelio-tools.mjs");
@@ -716,6 +716,71 @@ for (const table of TABLES) {
     assert.deepEqual(said, [], "the storyteller's call says nothing of what is carried");
     assert.deepEqual(fields, [], "the items are no tool and no field of one");
     assert.ok(added !== null && added >= 0 && added <= 24, `the weapons' names added ${added} tokens to the call`);
+    assert.ok(drink <= 24 && left <= 80, `the drink's line is ${drink} tokens and the fallen's ${left}`);
+    assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
+// Magic items on enemies, step 2 (issue 1500: "Random items, rolled at spawn
+// and capped by the party's level and the creature's challenge rating"): the
+// same busiest table with the roll switched on and every lot a hit, which is
+// the most the rule ever gives it: each of the four goblins is found with a
+// thing. The lots are thrown by the rule's own door (rolled-items.ts
+// fieldRolledItems) on the fight as it was begun, with their faces named,
+// since the harness that begins a fight queues the heroes' dice behind the
+// enemies'. A goblin's challenge rating caps what it carries at a common
+// thing, so here that is a Potion of Healing each, and the call says no word
+// of it: the cost is read off this one call, as nothing in it to take away.
+// A rolled +N weapon would say its name where the block's attack is said, as
+// a placed one does; that is weighed in the row above. The two lines said
+// when something happens are weighed beside the call.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { listEnemies } = await import("../src/lib/db/encounters.ts");
+  const { carriedLine, drinkLine } = await import("../src/lib/dm/carried-logic.ts");
+  const { fieldRolledItems } = await import("../src/lib/dm/rolled-items.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  const was = process.env.ENEMY_ITEMS;
+  process.env.ENEMY_ITEMS = "rolled";
+  clearDice();
+  diceLog();
+  // One lot each, one chance in twenty, and each the one.
+  dice(1, 1, 1, 1);
+  fieldRolledItems(tableWorld.campaign(), tableWorld.encounter().id, listEnemies(tableWorld.encounter().id).map((enemy) => enemy.id));
+  const lots = diceLog().map((die) => die.sides);
+  const unthrown = clearDice();
+  process.env.ENEMY_ITEMS = was;
+  const fielded = listEnemies(tableWorld.encounter().id);
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+  tableWorld.close();
+  const sent = first ? JSON.stringify(first.messages) : "";
+  const carriers = fielded.filter((enemy) => enemy.stats.carried?.length);
+  const things = carriers.flatMap((enemy) => enemy.stats.carried.map((item) => item.name));
+  const said = ['carried\\":', 'items\\":', "drinks its", ...new Set(things)].filter((words) => sent.includes(words));
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /carried|carries|potion|rarity|^items$/i.test(name)) : [];
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const spare = need === null ? null : window - REPLY_FLOOR - need;
+  const drink = estimateTokens(drinkLine("Goblin 1", { name: "Potion of Healing" }, 7));
+  const left = estimateTokens(carriedLine(carriers.map((enemy) => ({ displayName: enemy.displayName, stats: enemy.stats }))) ?? "");
+  budgetLines.push(
+    `48K trimmed, four heroes against four goblins each found with a rolled thing (${[...new Set(things)].join(", ") || "nothing"}): call ${need} tokens, none of them the things', ${spare} spare of ${window - REPLY_FLOOR}; a drink's line is ${drink} tokens when it happens, and what all four leave is ${left} at the fight's end`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:rolled-items", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.deepEqual([lots, unthrown], [[20, 20, 20, 20], 0], "one lot for each goblin, and none to say which thing");
+    assert.equal(carriers.length, 4, "every goblin was found with a thing");
+    assert.deepEqual([...new Set(things)], ["Potion of Healing"], "a goblin's challenge rating caps it at a common thing");
+    assert.deepEqual(said, [], "the storyteller's call says nothing of what is carried");
+    assert.deepEqual(fields, [], "the items are no tool and no field of one");
     assert.ok(drink <= 24 && left <= 80, `the drink's line is ${drink} tokens and the fallen's ${left}`);
     assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });

@@ -229,6 +229,9 @@ export async function deployTemplate(
     campaign,
     { kind: "human", userId },
     { name: "start_encounter", args: opening.args },
+    // Its creatures are found with their things once the plan is laid
+    // (template-apply.ts), not as they are made.
+    { prepared: true },
   );
   if (!outcome.ok) {
     return { ok: false, error: outcome.error };
