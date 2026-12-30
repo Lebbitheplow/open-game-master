@@ -1,7 +1,7 @@
 // Issue 1683: the songs of a mood in the admin's Sound library card. A name
 // typed there is the one the table's Sound panel shows, a song moved there is
 // moved for the table, and clearing the name gives the file's title back.
-import { axeViolations, check, eventually } from "../lib.mjs";
+import { axeViolations, check, eventually, untilStill } from "../lib.mjs";
 
 export default {
   name: "library-songs",
@@ -32,9 +32,15 @@ export default {
       await eventually(async () => (await takes())[1] === "The Long Charge", { label: "the song moved for the table" });
       check((await files())[1] === order[0], "the row moved with it");
       await page.waitForTimeout(400);
-      await t.shot("songs");
-      const violations = await axeViolations(page, `${root}[data-library-songs]`);
-      check(!violations.length, `axe: ${JSON.stringify(violations)}`);
+      const wore = await page.evaluate(() => document.documentElement.dataset.theme ?? "");
+      for (const theme of ["dark", "light"]) {
+        await page.evaluate((value) => (document.documentElement.dataset.theme = value), theme);
+        await untilStill(page);
+        await t.shot(theme === "dark" ? "songs" : "songs-day");
+        const violations = await axeViolations(page, `${root}[data-library-songs]`);
+        check(!violations.length, `axe, ${theme}: ${JSON.stringify(violations)}`);
+      }
+      await page.evaluate((value) => (document.documentElement.dataset.theme = value), wore);
 
       // From the keyboard, and the focus stays on the song that moved.
       const second = rows.nth(1).getByRole("button", { name: "Move The Long Charge up" });
