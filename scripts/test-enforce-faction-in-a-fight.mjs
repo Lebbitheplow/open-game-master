@@ -22,7 +22,9 @@ const { draftFromCr } = await import("../src/lib/bestiary/monster-draft.ts");
 const { createWorldEntity, updateWorldEntity, worldView } = await import("../src/lib/db/world-forge.ts");
 const { fightSource } = await import("../src/lib/dm/company-fill.ts");
 const { getEncounterTemplate, listEncounterTemplates } = await import("../src/lib/db/encounter-templates.ts");
-const { deployTemplate } = await import("../src/lib/dm/encounter-templates.ts");
+const { openTestFight } = await import("../src/lib/workshop/test-fight.ts");
+const { getCampaignById } = await import("../src/lib/db/campaigns.ts");
+const { getActiveEncounter } = await import("../src/lib/db/encounters.ts");
 const { createWorkshop } = await import("../src/lib/db/workshops.ts");
 const { runContentImport } = await import("../src/lib/db/content-import.ts");
 const { cloneCampaign } = await import("../src/lib/db/campaign-clone.ts");
@@ -266,6 +268,14 @@ await test("a workshop's bundle carries whose fight each is, by its place in the
     const other = importWorkshopBundle(world.addUser(`reader ${source}`).id, old);
     assert.equal(sourceIn(other.workshopId, "At the rapids"), "", String(source));
   }
+});
+
+await test("a test of the workshop's fight is played by how the workshop's faction fights", async () => {
+  updateWorldEntity(prep, raft.ref, { leadWays: { shows: "plain", falls: "next" } });
+  const opened = await openTestFight({ workshop: getCampaignById(prep), userId: world.owner.id, fight: { templateId: rapids.id }, party: { kind: "stand-ins" }, runner: "person" });
+  assert.equal(opened.ok, true, JSON.stringify(opened));
+  assert.deepEqual(getEncounterSource(getActiveEncounter(opened.campaignId).id), { name: "The Raft Crew", tactics: OAR, leadWays: { shows: "plain", falls: "next" } });
+  assert.equal(preparedFightsBlock(getCampaignById(opened.campaignId)), `${head("The Raft Crew")}${OAR}`);
 });
 
 await finish();
