@@ -349,12 +349,17 @@ function markEntropicEdge(ctx: Ctx, record: LastHit): string | null {
 // from the record: with none open the reaction is refused, as every other
 // trigger-shaped one is (reaction-triggers.ts); it was once taken on the GM's
 // word with any creature named, in a fight where nobody had saved.
-function savedAgainst(ctx: Ctx, name: string, rangeFt: number | undefined): { save: LastSave } | ToolError {
+function savedAgainst(ctx: Ctx, name: string, rangeFt: number | undefined, seen: boolean): { save: LastSave } | ToolError {
   const named = ctx.args.targetEnemyId?.trim();
   const open = openSaves(ctx.campaign.id).filter((save) => savedIt(save) && MENTAL.has(save.ability));
-  const near = open.filter(
+  const inReach = open.filter(
     (save) => save.characterId === ctx.sheet.id || !ctx.encounter || !rangeFt || withinFeet(ctx.encounter.id, ctx.sheet.id, save.characterId, rangeFt),
   );
+  // "You or a creature you can see": another's save answers only when the
+  // holder sees who made it.
+  const hidden = (save: LastSave) =>
+    seen && save.characterId !== ctx.sheet.id ? unseenRefusal(ctx.encounter?.id, ctx.sheet, { id: save.characterId, name: getSheetById(save.characterId)?.name ?? "that creature" }, name) : null;
+  const near = inReach.filter((save) => !hidden(save));
   const forcedBy = (save: LastSave) => {
     if (!named || !ctx.encounter) return true;
     return save.forcer.id === named || resolveTargetFoe(ctx.encounter.campaignId, ctx.encounter, named)?.id === save.forcer.id;
@@ -362,6 +367,10 @@ function savedAgainst(ctx: Ctx, name: string, rangeFt: number | undefined): { sa
   const save = near.filter(forcedBy).at(-1) ?? null;
   if (save) {
     return { save };
+  }
+  const unseen = inReach.filter(forcedBy).map(hidden).find(Boolean);
+  if (unseen) {
+    return unseen;
   }
   if (!open.length) {
     return { error: `${name} answers a successful INT, WIS or CHA save someone made against a creature, and the server has none on record this turn. Nothing was spent.`, refused: "rules" };
@@ -884,7 +893,7 @@ function resolve(ctx: Ctx, found: Found): ToolResult | ToolError {
     }
     case "strike_back": {
       // Vigilant Rebuke answers a save, not a hit (savedAgainst).
-      const saved = does.afterSave ? savedAgainst(ctx, reaction.name, does.rangeFt) : null;
+      const saved = does.afterSave ? savedAgainst(ctx, reaction.name, does.rangeFt, reaction.sees === "target") : null;
       if (saved && "error" in saved) return saved;
       // The open hit by the creature named, when one is.
       const record = does.afterSave
