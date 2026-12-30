@@ -12,14 +12,16 @@ import { factionsNamedSince, factionsToSettle, renderFactionsForPrompt, type Fac
 import { getActiveEncounter, getEncounterSource } from "@/lib/db/encounters";
 import { findNamed } from "@/lib/language/text-logic";
 import { placeFactionsFor } from "@/lib/world/place-changes";
+import { rulerHere } from "@/lib/world/ruler";
 import { isNarration } from "@/lib/dm/ooc-question";
 
 // The lines of play read for names: about the last few exchanges.
 const RECENT_LINES = 40;
 
 // `scene`: the factions the scene itself brings in, whatever the lines say:
-// the one whose fight is on, and the ones behind what has happened to the
-// place the party is in and the places around it. A fight keeps whose it is
+// the one whose fight is on, the one that rules where the party stands (its
+// law is the one that answers here: src/lib/world/ruler.ts), and the ones
+// behind what has happened to that place and the places around it. A fight keeps whose it is
 // where that group, or one it serves, says how it fights or is led
 // (fight-prep-logic.ts readFightSource); one that says neither is brought in
 // by its name in the lines, as any other group is.
@@ -31,6 +33,8 @@ function sceneFactions(campaignId: string, factions: readonly Faction[]): Set<st
   const source = fight ? getEncounterSource(fight.id) : null;
   const whose = source ? findNamed(factions, source.name, (faction) => [faction.name]) : null;
   if (whose) scene.add(whose.id);
+  const ruler = rulerHere(campaignId);
+  if (ruler) scene.add(ruler.faction.id);
   return scene;
 }
 

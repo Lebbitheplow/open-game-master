@@ -32,7 +32,9 @@ const { exportWorkshopBundle, importWorkshopBundle } = await import("../src/lib/
 const { readBundle } = await import("../src/lib/workshop/bundle.ts");
 const { compileToPack } = await import("../src/lib/workshop/to-pack.ts");
 const { factionsBlockFor } = await import("../src/lib/dm/faction-attention.ts");
-const { insertKnownLocation, upsertCurrentLocation } = await import("../src/lib/db/locations.ts");
+const { insertKnownLocation, setLocationParent, upsertCurrentLocation } = await import("../src/lib/db/locations.ts");
+const { readLink } = await import("../src/lib/worldforge/model.ts");
+const { setParty, getParty } = await import("../src/lib/db/party.ts");
 const { changePlace } = await import("../src/lib/world/place-changes.ts");
 
 world.addHero({ name: "Kara", class: "fighter", level: 5, maxHp: 80 });
@@ -130,9 +132,9 @@ await test("reach and a type's starting reach come through a WorldForge file, a 
 await test("the storyteller reads the reach after the power, and only a few words on a group the scene does not touch", () => {
   const block = factionsBlockFor(world.campaignId);
   // Nobody has been named and nothing is afoot: every group is off the scene.
-  assert.equal(lineOf(block, "The Amber Empire"), "- The Amber Empire (neutral to the party; the party is unknown to them, +0) | power 2/5 across many nations");
-  assert.equal(lineOf(block, "The Wharf Rats"), "- The Wharf Rats (neutral to the party; the party is unknown to them, +0) | power 5/5 in a street or village");
-  assert.equal(lineOf(block, "The Toll Guild"), "- The Toll Guild (neutral to the party; the party is unknown to them, +0) | power 3/5");
+  assert.equal(lineOf(block, "The Amber Empire"), "- The Amber Empire (neutral to the party, +0) | power 2/5 across many nations");
+  assert.equal(lineOf(block, "The Wharf Rats"), "- The Wharf Rats (neutral to the party, +0) | power 5/5 in a street or village");
+  assert.equal(lineOf(block, "The Toll Guild"), "- The Toll Guild (neutral to the party, +0) | power 3/5");
   assert.doesNotMatch(block, /GOAL \(GM-only\)/);
   assert.equal(block.includes(BLURB), false);
 });
@@ -140,7 +142,7 @@ await test("the storyteller reads the reach after the power, and only a few word
 await test("a group named in play, or one of its people, gets its whole line back", () => {
   world.say("dm", "A clerk of the Toll Guild stamps your papers without looking up.");
   const block = factionsBlockFor(world.campaignId);
-  assert.equal(lineOf(block, "The Toll Guild"), `- The Toll Guild (neutral to the party; the party is unknown to them, +0): ${BLURB} | GOAL (GM-only): Raise the tolls. | power 3/5`);
+  assert.equal(lineOf(block, "The Toll Guild"), `- The Toll Guild (neutral to the party, +0): ${BLURB} | GOAL (GM-only): Raise the tolls. | power 3/5`);
   assert.doesNotMatch(lineOf(block, "The Wharf Rats"), /GOAL/);
 });
 
@@ -179,6 +181,28 @@ await test("the faction whose fight is on gets its whole line, and loses it agai
   assert.ok(factionsBlockFor(world.campaignId).split("\n").findIndex((line) => line.startsWith("- The Ember Lords")) === 1, "it is listed first");
   await kit.endFight();
   assert.doesNotMatch(lineOf(factionsBlockFor(world.campaignId), "The Ember Lords"), /GOAL/);
+});
+
+await test("the group that rules where the party stands gets its whole line, and gives it back when the party walks out of its land", () => {
+  const ruled = insertFaction(world.campaignId, { name: "The Lantern Regency", blurb: "It lights the coast road.", goal: "Outlive the heir.", power: 2, reach: "nation" });
+  const land = insertKnownLocation({ campaignId: world.campaignId, name: "Vell" });
+  const doc = getWorldDoc(world.campaignId);
+  saveWorldDoc(world.campaignId, { ...doc, links: [...doc.links, readLink({ id: "l_regency", from: `location:${land.id}`, to: `faction:${ruled.id}`, label: "ruled by" })] });
+  assert.equal(lineOf(factionsBlockFor(world.campaignId), "The Lantern Regency"), "- The Lantern Regency (neutral to the party, +0) | power 2/5 in a nation");
+  // A town inside the land: its ruler is the land's.
+  const town = upsertCurrentLocation({ campaignId: world.campaignId, name: "Orrinside" });
+  setLocationParent(world.campaignId, town.id, "Vell");
+  const block = factionsBlockFor(world.campaignId);
+  assert.equal(lineOf(block, "The Lantern Regency"), "- The Lantern Regency (neutral to the party, +0): It lights the coast road. | GOAL (GM-only): Outlive the heir. | power 2/5 in a nation");
+  assert.doesNotMatch(lineOf(block, "The Amber Empire"), /GOAL/);
+  // One the party has not heard of is the storyteller's to know, and no word
+  // of it stands in an answer the whole table reads.
+  updateFaction(ruled.id, { hidden: true });
+  assert.match(lineOf(factionsBlockFor(world.campaignId), "The Lantern Regency"), /GOAL \(GM-only\): Outlive the heir\. .*the party has not heard of it/);
+  assert.equal(factionsBlockFor(world.campaignId, { forTable: true }).includes("Lantern"), false);
+  updateFaction(ruled.id, { hidden: false });
+  upsertCurrentLocation({ campaignId: world.campaignId, name: "Saltmouth" });
+  assert.doesNotMatch(lineOf(factionsBlockFor(world.campaignId), "The Lantern Regency"), /GOAL/);
 });
 
 await test("the table's block, read by every player, says nothing new", () => {
