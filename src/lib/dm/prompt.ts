@@ -125,6 +125,7 @@ import { CREATURE_TYPES } from "@/lib/bestiary/creature-type";
 import { CHECK_KEY_PROPERTIES, NONE, SAVE_AGAINST } from "@/lib/dm/roll-about";
 import { stopWordsFor } from "@/lib/language/language";
 import { separateQuestLogTail, textKey } from "@/lib/language/text-logic";
+import { spellStyleFor } from "@/lib/srd/spell-prep";
 import { conversationNote, type Conversation } from "@/lib/dm/conversation-logic";
 import { declaredAgain, declaredAgainNote } from "@/lib/dm/declared-again-logic";
 import { ADVANTAGE_SOURCES } from "@/lib/dm/pc-attack-options";
@@ -695,12 +696,15 @@ function spellListLabel(lists: {
   cantrips?: string[];
   pending?: string[];
   spellbook?: string[];
-}, ritualOptionsShown = false): string {
+}, classId: string, ritualOptionsShown = false): string {
   const cantrips = lists.cantrips ?? [];
   const spells = [...lists.known, ...lists.prepared];
   const ready = new Set([...spells, ...cantrips].map((name) => textKey(name)));
   const pending = lists.pending ?? [];
-  const bookOnly = (lists.spellbook ?? []).filter(
+  // The Ritual Caster feat's book or a warlock's Book of Shadows
+  // (src/lib/srd/ritual-book.ts): the same list, never prepared from.
+  const wizard = spellStyleFor(classId) === "spellbook";
+  const bookOnly = (wizard ? (lists.spellbook ?? []) : []).filter(
     (name) => !ready.has(textKey(name)) && !pending.some((entry) => textKey(entry) === textKey(name)),
   );
   const normally = ritualOptionsShown ? " normally" : "";
@@ -709,6 +713,7 @@ function spellListLabel(lists: {
     spells.length ? `spells: ${spells.join(", ")}` : "",
     pending.length ? `prepared after the next long rest (NOT castable${normally} yet): ${pending.join(", ")}` : "",
     bookOnly.length ? `in spellbook, not prepared (NOT castable${normally}): ${bookOnly.join(", ")}` : "",
+    !wizard && lists.spellbook?.length ? `in ritual book (cast ONLY with ritual true: no slot, 10 minutes longer): ${lists.spellbook.join(", ")}` : "",
   ].filter(Boolean);
   return parts.join("; ") || "none";
 }
@@ -1065,7 +1070,7 @@ function sheetLines(sheet: CharacterSheet, playedBy: string, options: DescribeSh
       // pool is shared across them (Pact Magic apart).
       now(`  Spell slots (SHARED across their caster classes): ${slots || "none"}${pactLabel}`);
       for (const caster of sheet.spellcasting.casters) {
-        const casterSpells = spellListLabel(caster, ritualOptionsShown);
+        const casterSpells = spellListLabel(caster, caster.classId, ritualOptionsShown);
         // The sheet's derived DC with this class's ability in place of the
         // first one's, so what a worn item adds (Robe of the Archmagi's +2)
         // stays in, as the engine rolls it (spellSaveDcFor). Worked out as
@@ -1087,7 +1092,7 @@ function sheetLines(sheet: CharacterSheet, playedBy: string, options: DescribeSh
         now(`${beyond}${sheet.concentratingOn ? ` Concentrating on: ${sheet.concentratingOn}` : ""}`);
       }
     } else {
-      const spellList = spellListLabel(sheet.spellcasting, ritualOptionsShown);
+      const spellList = spellListLabel(sheet.spellcasting, sheet.class, ritualOptionsShown);
       const slotWords = `  Spell slots: ${slots || "none"}${pactLabel}`;
       const listWords = `Save DC ${derived.spellSaveDc} | Spells (complete list${besides}, they can cast nothing else): ${spellList}`;
       const holds = sheet.concentratingOn ? ` | Concentrating on: ${sheet.concentratingOn}` : "";

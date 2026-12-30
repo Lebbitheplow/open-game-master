@@ -17343,7 +17343,19 @@
     "For the storyteller, never shown to players. A prepared fight filled from this company is played by it while the fight has no notes and none of its creatures says how it fights.": "Para el narrador, nunca se muestra a los jugadores. Un combate preparado con esta compañía se juega así mientras el combate no tenga notas y ninguna de sus criaturas diga cómo lucha.",
     "How they fight": "Cómo luchan",
     "That is not a faction of this world.": "Esa no es una facción de este mundo.",
-    "This map holds no more kingdoms.": "En este mapa no caben más estados."
+    "This map holds no more kingdoms.": "En este mapa no caben más estados.",
+    "Ritual book": "Libro de rituales",
+    "Search rituals to write in the ritual book": "Buscar rituales que escribir en el libro de rituales",
+    "What {name} chose brings picks of its own:": "Lo que {name} ha elegido trae sus propias elecciones:",
+    "The two may wait: the character sheet offers them until they are chosen.": "Las dos pueden esperar: la hoja de personaje las ofrece hasta que se elijan.",
+    "Ritual only": "Solo como ritual",
+    "Find a ritual": "Buscar un ritual",
+    "No ritual written yet.": "Aún no hay ningún ritual escrito.",
+    "Cast these as rituals only: ten minutes longer, with no spell slot. They do not count against the spells you know, and a ritual found on the road can be copied in for 50 gp and 2 hours a level.": "Lánzalos solo como rituales: diez minutos más y sin espacio de conjuro. No cuentan para tus conjuros conocidos, y un ritual encontrado por el camino se puede copiar por 50 po y 2 horas por nivel.",
+    "{feat} rituals": "Rituales de {feat}",
+    "Level {level} rituals ({count} of your choice)": "Rituales de nivel {level} ({count} a tu elección)",
+    "Loading the rituals...": "Cargando los rituales...",
+    "Written in the ritual book: cast as rituals only, ten minutes longer and with no spell slot, and never counted among the spells known.": "Escritos en el libro de rituales: se lanzan solo como rituales, con diez minutos más y sin espacio de conjuro, y nunca cuentan entre los conjuros conocidos."
   },
   "contexts": {
     "Surface": {

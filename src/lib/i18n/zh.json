@@ -17368,7 +17368,19 @@
     "For the storyteller, never shown to players. A prepared fight filled from this company is played by it while the fight has no notes and none of its creatures says how it fights.": "供讲述者使用，绝不显示给玩家。由这支人马组成的备好的战斗，在没有备注且其中没有生物说明自己如何战斗时，会按此进行。",
     "How they fight": "他们如何战斗",
     "That is not a faction of this world.": "那不是这个世界的派系。",
-    "This map holds no more kingdoms.": "这张地图容不下更多王国了。"
+    "This map holds no more kingdoms.": "这张地图容不下更多王国了。",
+    "Ritual book": "仪式书",
+    "Search rituals to write in the ritual book": "搜索要写入仪式书的仪式",
+    "What {name} chose brings picks of its own:": "{name} 的选择还带来了自己的选项：",
+    "The two may wait: the character sheet offers them until they are chosen.": "这两个可以稍后再选：角色卡会一直提供，直到选定为止。",
+    "Ritual only": "仅限仪式施放",
+    "Find a ritual": "查找仪式",
+    "No ritual written yet.": "尚未写入任何仪式。",
+    "Cast these as rituals only: ten minutes longer, with no spell slot. They do not count against the spells you know, and a ritual found on the road can be copied in for 50 gp and 2 hours a level.": "这些法术只能作为仪式施放：施法时间延长十分钟，不消耗法术位。它们不占用你的已知法术数量；途中找到的仪式可以抄写进来，每环需要 50 金币和 2 小时。",
+    "{feat} rituals": "{feat}仪式",
+    "Level {level} rituals ({count} of your choice)": "{level} 环仪式（自选 {count} 个）",
+    "Loading the rituals...": "正在加载仪式……",
+    "Written in the ritual book: cast as rituals only, ten minutes longer and with no spell slot, and never counted among the spells known.": "写在仪式书中：只能作为仪式施放，施法时间延长十分钟，不消耗法术位，也绝不计入已知法术。"
   },
   "contexts": {
     "Surface": {

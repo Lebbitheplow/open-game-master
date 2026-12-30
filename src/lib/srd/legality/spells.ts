@@ -10,6 +10,7 @@
 import { spellClassFor } from "@/lib/classes";
 import { mysticArcanumTop } from "@/lib/srd/mystic-arcanum";
 import { classLabelOf, spellListLabel } from "@/lib/classes/class-spell-list";
+import { ritualBookEntry } from "@/lib/srd/ritual-book";
 import { featSpellNames, withFeatSpells, type FeatSpellGrant } from "@/lib/srd/feat-spells";
 import type { AbilityScores, ClassEntry, Spellcasting } from "@/lib/schemas/sheet";
 import { spellSlotsFor } from "@/lib/srd";
@@ -20,6 +21,7 @@ import type { SubclassExtras } from "@/lib/srd/subclass-tables";
 import {
   casterViewsOf,
   dedupeNames,
+  spellStyleFor,
   grantedSpellsOf,
   maxSpellLevelOf,
   spellListProblems,
@@ -242,8 +244,14 @@ export type SpellcastingInput = {
   // on top of the class's counts, from any list. A character with no
   // Spellcasting of their own gets a block with no slots for them.
   featSpells?: FeatSpellGrant[];
-  // Lists the stored character already holds, on an edit.
+  // Rituals the character found and copied into a ritual book that is no
+  // wizard's, beside the ones its feat or invocation chose (ritual-book.ts):
+  // what the caller settled the book may hold.
+  foundRituals?: string[];
+  // Lists the stored character already holds, on an edit, and its class
+  // (which says whether its one book is a wizard's).
   held?: Spellcasting;
+  heldClass?: string;
   // The sheet's features: a pact boon or a subclass option that widens what
   // the lists may hold (src/lib/srd/class-spell-grants.ts).
   features?: Array<{ name: string }>;
@@ -267,6 +275,19 @@ function namesOf(casting: Spellcasting): string[] {
     ...(entry.pending ?? []),
     ...(entry.spellbook ?? []),
   ]);
+}
+
+// The names of a stored character's own lists, a ritual book left out: a
+// spell written there is cast as a ritual only, and is not one the character
+// knows (it was let into the spells known from any list, uncounted).
+function knownNamesOf(casting: Spellcasting, classId: string): string[] {
+  if (!casting) {
+    return [];
+  }
+  const own = <T extends { spellbook?: string[] }>(lists: T, id: string): T => (spellStyleFor(id) === "spellbook" ? lists : { ...lists, spellbook: [] });
+  return casting.casters?.length
+    ? namesOf({ ...casting, spellbook: [], casters: casting.casters.map((caster) => own(caster, caster.classId)) })
+    : namesOf(own(casting, classId));
 }
 
 // A book nobody wrote in is left off the sheet, so a sheet that never kept
@@ -300,7 +321,9 @@ export function judgeSpellcasting(input: SpellcastingInput): SpellcastingVerdict
   if (!casting.length) {
     // A fighter with Fey Touched or Magic Initiate casts the feat's spells
     // and nothing else: the block holds them, the feat's ability, no slots.
-    const taught = withFeatSpells(null, input.featSpells ?? []);
+    const feats = withFeatSpells(null, input.featSpells ?? []);
+    const found = (input.foundRituals ?? []).filter((name) => !(feats?.spellbook ?? []).some((entry) => textKey(entry) === textKey(name)));
+    const taught = feats && found.length ? { ...feats, spellbook: [...(feats.spellbook ?? []), ...found] } : feats;
     const allowed = new Set(
       taught ? [...(taught.cantrips ?? []), ...taught.known, ...(taught.spellbook ?? [])].map(textKey) : [],
     );
@@ -390,6 +413,39 @@ export function judgeSpellcasting(input: SpellcastingInput): SpellcastingVerdict
       ? { ...view, spellbook: spellbookOf(view) }
       : view,
   );
+  // A book that is no wizard's is a ritual book, written by the server from
+  // what the caller settled (ritual-book.ts): the picks and the rituals
+  // found. Nothing else is added to it here, and nothing in it is a spell the
+  // class knows. A request that names more says so.
+  const rituals = (input.featSpells ?? []).flatMap((grant) => grant.rituals);
+  const taughtSpells = (input.featSpells ?? []).flatMap((grant) => grant.spells);
+  const ritualKeys = new Set([...rituals, ...(input.foundRituals ?? [])].map(textKey));
+  const inHeld = new Set(namesOf(input.held ?? null).map(textKey));
+  const strays = views.flatMap((view) => (view.style === "spellbook" ? [] : view.spellbook.filter((name) => !ritualKeys.has(textKey(name)) && !inHeld.has(textKey(name)))));
+  if (input.judgeLists) {
+    views = views.map((view) => (view.style === "spellbook" ? view : { ...view, spellbook: [] }));
+  }
+  if (views.length && ritualKeys.size) {
+    const shelf = ritualBookEntry(views);
+    views = views.map((view, index) =>
+      index === shelf ? { ...view, spellbook: dedupeNames([...view.spellbook, ...rituals, ...(view.style === "spellbook" ? [] : (input.foundRituals ?? []))]) } : view,
+    );
+  }
+  // An app from before the book stood apart sends its rituals back among the
+  // spells known or prepared. One written in the held book, on no list of the
+  // class's and never held as a spell, is left where it is written.
+  const heldOwn = knownNamesOf(input.held ?? null, input.heldClass ?? first.id);
+  if (input.held && input.judgeLists) {
+    const shelved = new Set([...ritualKeys, ...namesOf(input.held).filter((name) => !heldOwn.some((entry) => textKey(entry) === textKey(name))).map(textKey)]);
+    const own = new Set([...heldOwn, ...taughtSpells].map(textKey));
+    views = views.map((view) => {
+      const keep = (name: string) => {
+        const spell = shelved.has(textKey(name)) && !own.has(textKey(name)) ? input.spellOf(name) : null;
+        return !spell || spellOnCasterList(view, spell) || classSpellGrants(view).anyListSpells;
+      };
+      return { ...view, known: view.known.filter(keep), prepared: view.prepared.filter(keep) };
+    });
+  }
   // The race's cantrips sit with the first caster's, on top of its own.
   const racial = (input.racialCantrips ?? []).filter((entry) => entry.name);
   if (racial.length && views.length) {
@@ -414,10 +470,8 @@ export function judgeSpellcasting(input: SpellcastingInput): SpellcastingVerdict
   }
 
   // The feats' spells sit with the first caster's, on top of its own:
-  // cantrips with the cantrips, spells with the known, a ritual book's with
-  // the spellbook.
+  // cantrips with the cantrips, spells with the known.
   const taught = featSpellNames(input.featSpells ?? []);
-  const rituals = (input.featSpells ?? []).flatMap((grant) => grant.rituals);
   if (views.length && (taught.cantrips.length || taught.spells.length)) {
     const holder = views[0];
     const heldAnywhere = (name: string, pick: (view: CasterView) => string[]) =>
@@ -427,11 +481,8 @@ export function judgeSpellcasting(input: SpellcastingInput): SpellcastingVerdict
       cantrips: [...holder.cantrips, ...taught.cantrips.filter((name) => !heldAnywhere(name, (view) => view.cantrips))],
       known: [
         ...holder.known,
-        ...taught.spells.filter(
-          (name) => !rituals.some((entry) => textKey(entry) === textKey(name)) && !heldAnywhere(name, (view) => [...view.known, ...view.prepared]),
-        ),
+        ...taught.spells.filter((name) => !heldAnywhere(name, (view) => [...view.known, ...view.prepared])),
       ],
-      spellbook: [...holder.spellbook, ...rituals.filter((name) => !heldAnywhere(name, (view) => view.spellbook))],
     };
   }
   const free = [...innate, ...taught.cantrips, ...taught.spells];
@@ -441,11 +492,14 @@ export function judgeSpellcasting(input: SpellcastingInput): SpellcastingVerdict
     problems.push("This subclass is not configured to use the third-caster spellcasting progression.");
   }
   if (input.judgeLists) {
-    const held = new Set([...namesOf(input.held ?? null), ...free].map(textKey));
+    if (strays.length) {
+      problems.push(`${dedupeNames(strays).join(", ")} ${strays.length === 1 ? "is" : "are"} not among the rituals chosen for the ritual book; another is found and copied into it in play.`);
+    }
+    const held = new Set([...heldOwn, ...free].map(textKey));
     for (const view of views) {
       const list = casting.find((entry) => textKey(entry.entry.id) === textKey(view.classId))?.list ?? "";
       problems.push(
-        ...spellNameProblems(view, list, {
+        ...spellNameProblems({ ...view, spellbook: view.spellbook.filter((name) => !ritualKeys.has(textKey(name))) }, list, {
           spellOf: input.spellOf,
           held,
           racialCantrips: racial,
@@ -463,7 +517,7 @@ export function judgeSpellcasting(input: SpellcastingInput): SpellcastingVerdict
           .filter((name) => !added.has(textKey(name)))
           .map((name) => ({ name, school: input.spellOf(name)?.school ?? null, level: input.spellOf(name)?.level ?? 1 }))
           .filter((spell) => spell.level > 0);
-      const heldNames = namesOf(input.held ?? null).filter((name) => !free.some((entry) => textKey(entry) === textKey(name)));
+      const heldNames = heldOwn.filter((name) => !free.some((entry) => textKey(entry) === textKey(name)));
       const schools = thirdCasterSchoolProblem({
         classId: view.classId,
         subclass: casting.find((entry) => textKey(entry.entry.id) === textKey(view.classId))?.entry.subclass,
@@ -486,6 +540,7 @@ export function judgeSpellcasting(input: SpellcastingInput): SpellcastingVerdict
           bookAllowance: input.bookAllowance,
           freeCantrips: [...racial.map((entry) => entry.name), ...innate, ...taught.cantrips],
           freeSpells: taught.spells,
+          freeInBook: rituals,
           extras: input.subclassExtras,
           // A pack spell's level, for a Mystic Arcanum the checklist does not name.
           spellLevelOf: (name) => input.spellOf(name)?.level ?? null,

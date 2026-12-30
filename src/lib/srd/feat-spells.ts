@@ -19,6 +19,7 @@ import type { Ability } from "@/lib/schemas/sheet";
 import { textKey } from "@/lib/language/text-logic";
 import { authoredFeatDesc, tableFeat } from "@/lib/srd/feat-effects";
 import { featChoice } from "@/lib/schemas/sheet";
+import { ritualBookEntry } from "@/lib/srd/ritual-book";
 
 // The scores a spell is cast with.
 export type CastingAbility = "int" | "wis" | "cha";
@@ -292,7 +293,10 @@ export type FeatSpellGrant = {
 };
 
 export type FeatSpellInput = {
-  feats: Array<{ name: string; desc: string }>;
+  // The feats, each with its text. A grant read elsewhere (a class feature's
+  // or a subclass's, subclass-training.ts taughtByGrants) brings its spec,
+  // and `mayWait` when a pick left out is owed rather than refused.
+  feats: Array<{ name: string; desc: string; spec?: FeatSpellSpec; mayWait?: boolean }>;
   choices: Record<string, FeatSpellPicks | undefined>;
   // The score a half-feat raised, for the feats whose spells use it.
   raisedAbility: (feat: string) => Ability | null;
@@ -314,7 +318,7 @@ export function featSpellGrants(input: FeatSpellInput): FeatSpellVerdict {
   const owedPicks: string[] = [];
   const grants: FeatSpellGrant[] = [];
   for (const feat of input.feats) {
-    const spec = featSpellSpec(feat.desc);
+    const spec = feat.spec ?? featSpellSpec(feat.desc);
     if (!featSpellsAnything(spec)) {
       continue;
     }
@@ -322,7 +326,7 @@ export function featSpellGrants(input: FeatSpellInput): FeatSpellVerdict {
     if (input.strict) {
       const owed = featSpellsOwed(feat.name, spec, picks);
       if (owed) {
-        (input.picksMayWait ? owedPicks : problems).push(owed);
+        (input.picksMayWait || feat.mayWait ? owedPicks : problems).push(owed);
       }
     }
     const list = spec.listChoice ? textKey(picks.list ?? "") || null : null;
@@ -525,7 +529,11 @@ export function featSpellAbility(sheet: FeatSpellSheet, spell: string): CastingA
 
 // ---- the sheet's lists with the feat spells in ----
 
+type CasterEntry = { classId: string; ability: CastingAbility; cantrips: string[]; known: string[]; prepared: string[]; spellbook?: string[] };
+
 export type SpellLists = {
+  // A multiclass sheet's list for each caster class.
+  casters?: CasterEntry[];
   ability: CastingAbility;
   slots: Record<string, { max: number; used: number }>;
   cantrips: string[];
@@ -563,6 +571,28 @@ export function withFeatSpells<T extends SpellLists>(lists: T | null, grants: Fe
   };
   if (rituals.length) {
     next.spellbook = [...(base.spellbook ?? []), ...rituals.filter((name) => !has(base.spellbook, name))];
+  }
+  // A multiclass sheet keeps a list for each caster class, and the lists
+  // above are their union, written afresh from them at every level and every
+  // change of what is prepared (spell-prep.ts withCasterViews): a feat's
+  // spells written only above were gone at the next one. They join the first
+  // class's, as judgeSpellcasting files them, and a ritual the first book
+  // that is no wizard's.
+  if (base.casters?.length) {
+    const shelf = ritualBookEntry(base.casters);
+    const heldIn = (pick: (caster: CasterEntry) => string[] | undefined, name: string) => base.casters!.some((caster) => has(pick(caster), name));
+    next.casters = base.casters.map((caster, index) => ({
+      ...caster,
+      ...(index === 0
+        ? {
+            cantrips: [...(caster.cantrips ?? []), ...cantrips.filter((name) => !heldIn((entry) => entry.cantrips, name))],
+            known: [...caster.known, ...spells.filter((name) => !heldIn((entry) => [...entry.known, ...entry.prepared], name))],
+          }
+        : {}),
+      ...(index === shelf && rituals.length
+        ? { spellbook: [...(caster.spellbook ?? []), ...rituals.filter((name) => !has(caster.spellbook, name))] }
+        : {}),
+    }));
   }
   return next as T;
 }
@@ -625,7 +655,8 @@ export function withoutFeatSpells<T extends SpellLists>(lists: T | null, grants:
 // dialog's room). The stored sheet lists them with the class's spells, so
 // counted there they ate a known caster's room: a Fey Touched sorcerer had
 // none left to learn the spell of 2nd level. A feat whose text is unknown
-// teaches nothing here.
+// teaches nothing here. A ritual book's spells are none of them: they are not
+// known, so a warlock who also knows Comprehend Languages counts it.
 export function heldFeatSpellNames(
   sheet: { feats?: ReadonlyArray<string> | null; featChoices?: Record<string, FeatSpellPicks | undefined> | null },
   descOf: (feat: string) => string,
@@ -642,10 +673,13 @@ export function heldFeatSpellNames(
   return [...cantrips, ...spells];
 }
 
-// Every spell name the grants hold, for the counts that leave them out.
-export function featSpellNames(grants: FeatSpellGrant[]): { cantrips: string[]; spells: string[] } {
+// Every spell name the grants hold, for the counts that leave them out: the
+// spells known on top of the class's own, and the rituals, which sit in a
+// book and are free of a wizard's book count alone.
+export function featSpellNames(grants: FeatSpellGrant[]): { cantrips: string[]; spells: string[]; rituals: string[] } {
   return {
     cantrips: grants.flatMap((grant) => grant.cantrips),
-    spells: grants.flatMap((grant) => [...grant.spells, ...grant.rituals]),
+    spells: grants.flatMap((grant) => grant.spells),
+    rituals: grants.flatMap((grant) => grant.rituals),
   };
 }

@@ -583,6 +583,12 @@ await test("the lists follow their class when the class that leads changes", () 
   });
 });
 
+test("a ritual book is no list of spells known when a character is opened again (issue #1769)", () => {
+  const spellcasting = { ability: "cha", slots: {}, known: ["Hex"], prepared: [], cantrips: ["Eldritch Blast"], spellbook: ["Find Familiar"] };
+  assert.deepEqual(storedSpellLists({ class: "warlock", level: 5, spellcasting }).lead.spells, ["Hex"]);
+  assert.deepEqual(storedSpellLists({ class: "wizard", level: 5, spellcasting }).lead.spells, ["Find Familiar", "Hex"], "a wizard's own book still is");
+});
+
 await test("the level table and the math table read each casting class", () => {
   const built = builder.build(CLERIC_WIZARD);
   const rows = levelProgressionRows(builderProgressionInput(built.state, built.derived, classRow("cleric")));

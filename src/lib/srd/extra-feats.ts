@@ -25,6 +25,7 @@ import { featSpellGrants, freeCastFeatures, withFeatSpells } from "@/lib/srd/fea
 import { populateFeaturesForClasses } from "@/lib/srd/features";
 import { hpBonusPerLevelFor, retroactiveHp } from "@/lib/srd/hit-points";
 import { classListFor } from "@/lib/srd/multiclass";
+import { ritualBooksOf } from "@/lib/srd/ritual-book";
 import { hpBonusPerLevel } from "@/lib/srd/race-id";
 import type { SubclassExtras } from "@/lib/srd/subclass-tables";
 import type { ClassGrants, FeatFacts, SpellFacts } from "@/lib/srd/legality/types";
@@ -303,7 +304,21 @@ function without<T extends FeatHolder>(sheet: T, level: number, entry: ExtraFeat
       prepared: less(spellcasting.prepared, gave.spells),
       ...(spellcasting.spellbook ? { spellbook: less(spellcasting.spellbook, gave.rituals) } : {}),
     };
-    const empty = !lists.cantrips.length && !lists.known.length && !lists.prepared.length && !lists.spellbook?.length;
+    // Each caster class's own list too, which the ones above are the union
+    // of: left there, the spell came back at the next level.
+    if (lists.casters?.length) {
+      lists.casters = lists.casters.map((caster) => ({
+        ...caster,
+        cantrips: less(caster.cantrips, gave.cantrips),
+        known: less(caster.known, gave.spells),
+        prepared: less(caster.prepared, gave.spells),
+        ...(caster.spellbook ? { spellbook: less(caster.spellbook, gave.rituals) } : {}),
+      }));
+    }
+    // A ritual found since goes with the last ritual book of a character with
+    // no other spells.
+    const shelved = lists.spellbook?.length && ritualBooksOf({ ...sheet, level, feats }).length;
+    const empty = !lists.cantrips.length && !lists.known.length && !lists.prepared.length && !shelved;
     // The lists the feat opened go with it, unless something else fills them.
     spellcasting = gave.block && empty && !Object.keys(lists.slots).length ? null : lists;
   }

@@ -36,6 +36,7 @@ import { classListFor, slotTableFor } from "@/lib/srd/multiclass";
 import { swingBasis } from "@/lib/dm/attack-features";
 import { weaponAttackProfile, weaponOf } from "@/lib/dm/attack-logic";
 import { matchWeapon } from "@/lib/srd/weapons";
+import { writtenRituals } from "@/lib/srd/ritual-book";
 import { formatPrice, purseCopper } from "@/lib/srd/currency";
 import { personaLine } from "@/lib/backgrounds/persona-logic";
 import { addPdfCredit } from "@/lib/pdf/credit";
@@ -564,12 +565,16 @@ function drawSpellPage(ctx: Ctx, c: PdfCharacter, derived: ReturnType<typeof com
   y -= 54;
 
   // Cantrips, then known / prepared spells.
+  // A ritual book is no wizard's spellbook (src/lib/srd/ritual-book.ts).
+  const rituals = writtenRituals({ class: c.class, spellcasting: sc });
+  const book = (sc.spellbook ?? []).filter((name) => !rituals.includes(name));
   const spellText = [
     sc.cantrips?.length ? `Cantrips:\n${sc.cantrips.join(", ")}` : "",
     sc.prepared.length ? `Prepared:\n${sc.prepared.join(", ")}` : "",
     sc.known.length ? `Known:\n${sc.known.join(", ")}` : "",
     sc.pending?.length ? `Prepared after the next long rest:\n${sc.pending.join(", ")}` : "",
-    sc.spellbook?.length ? `Spellbook:\n${sc.spellbook.join(", ")}` : "",
+    book.length ? `Spellbook:\n${book.join(", ")}` : "",
+    rituals.length ? `Ritual book (cast as rituals only):\n${rituals.join(", ")}` : "",
   ]
     .filter(Boolean)
     .join("\n\n");
