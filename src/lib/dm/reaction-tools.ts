@@ -69,6 +69,7 @@ import { applyDmMutation } from "@/lib/dm/mutations";
 import { handleTeleportToken, teleportSquareRefusal } from "@/lib/dm/map-tools";
 import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
 import { sheetCounter } from "@/lib/srd/class-resources";
+import { bareSpendRefusal } from "@/lib/dm/after-roll";
 import { resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { standingForDeflection } from "@/lib/dm/ar-ws-deflection";
@@ -701,6 +702,13 @@ function useReaction(
   const formLost = lostToFormRefusal(sheet, feature);
   if (formLost) {
     return formLost;
+  }
+  // War God's Blessing and Flash of Genius answer a roll from the card it
+  // waits on: taken here they spent the reaction, and the first a use of
+  // Channel Divinity, with no roll to add to (after-roll.ts, issue #1732).
+  const afterRoll = bareSpendRefusal(sheet, "use_reaction", [feature, args.variant ?? ""], sheetCounter(feature, sheet)?.id ?? null);
+  if (afterRoll) {
+    return afterRoll;
   }
   // Lucky against an attack spends a luck point and no reaction: a reaction
   // already used, or a condition that bars reactions, refused it, so the
