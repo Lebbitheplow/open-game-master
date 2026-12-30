@@ -54,7 +54,10 @@ export function fightSource(campaignId: string, ref: string): FightSource | null
   // through it. A culture serves nobody.
   const doc = getWorldDoc(campaignId);
   const nameOf = (other: string) => sourceOf(campaignId, other)?.name ?? getFaction(parseRef(other)?.id ?? "")?.name ?? other;
-  const line = [ref, ...(source.kind === "faction" ? servesChain(doc.links, ref, nameOf).filter((other) => sourceOf(campaignId, other)) : [])].map((other) => doc.entries[other]);
+  // A link to a group deleted since stays in the document until the world is
+  // next saved. It is no tie, here as on the shelf: the next one served leads.
+  const here = (link: { to: string }) => getFaction(parseRef(link.to)?.id ?? "")?.campaignId === campaignId;
+  const line = [ref, ...(source.kind === "faction" ? servesChain(doc.links, ref, nameOf, here).filter((other) => sourceOf(campaignId, other)) : [])].map((other) => doc.entries[other]);
   return readFightSource({
     name: source.name,
     tactics: line.map(companyTacticsOf).find(Boolean) ?? "",

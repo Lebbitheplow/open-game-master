@@ -7,7 +7,7 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { CHAIN_MAX, groupShelf, groupTies, groupTree, servesChain, servesFirst, tieKind, withoutFirst } = await import("../src/lib/worldforge/group-ties.ts");
+const { CHAIN_MAX, groupShelf, groupTies, groupTree, linksWith, servesChain, servesFirst, tieKind, withoutFirst } = await import("../src/lib/worldforge/group-ties.ts");
 const { linkFingerprint, readDoc, readLink } = await import("../src/lib/worldforge/model.ts");
 
 let passed = 0;
@@ -154,6 +154,17 @@ test("the mark survives a document read whole, as a bundle and a campaign's copy
   const doc = readDoc({ entries: {}, links: [{ id: "l_a", from: "faction:reed", to: "faction:crown", label: "serves", first: true }, { id: "l_b", from: "faction:reed", to: "faction:ash", label: "serves" }] });
   assert.deepEqual(doc.links.map((entry) => entry.first === true), [true, false]);
   assert.equal(servesFirst(JSON.parse(JSON.stringify(doc.links)).reverse(), "faction:reed", nameOf), "faction:crown");
+});
+
+test("saving a link as first takes the mark off the others, and a false belief neither takes it nor keeps it", () => {
+  const [crown, league, other] = [link("reed", "crown", "serves", { first: true }), link("reed", "league"), link("ash", "crown", "serves", { first: true })];
+  const marked = (links) => links.filter((entry) => entry.first).map((entry) => `${entry.from}>${entry.to}`).sort();
+  const moved = linksWith([crown, league, other], { ...league, first: true });
+  assert.deepEqual(marked(moved), ["faction:ash>faction:crown", "faction:reed>faction:league"]);
+  assert.equal(moved.length, 3);
+  const believed = linksWith([crown, league, other], { ...league, first: true, veracity: "believed" });
+  assert.deepEqual(marked(believed), ["faction:ash>faction:crown", "faction:reed>faction:crown"], "the tie the game reads lost its mark to a false belief");
+  assert.equal(servesFirst(believed, "faction:reed", nameOf), "faction:crown");
 });
 
 console.log(`${passed} tests passed`);

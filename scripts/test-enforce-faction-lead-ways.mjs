@@ -22,9 +22,12 @@ const { activePublicEncounter } = await import("../src/lib/db/encounter-view.ts"
 const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
 const { deployTemplate } = await import("../src/lib/dm/encounter-templates.ts");
 const { preparedFightsBlock } = await import("../src/lib/dm/prepared-encounter-tool.ts");
-const { createWorldEntity, updateWorldEntity, worldView } = await import("../src/lib/db/world-forge.ts");
+const { createWorldEntity, getWorldDoc, saveWorldDoc, updateWorldEntity, worldView } = await import("../src/lib/db/world-forge.ts");
 const { fightSource } = await import("../src/lib/dm/company-fill.ts");
 const { sideLeadWays } = await import("../src/lib/dm/lead-ways.ts");
+const { createWorkshop } = await import("../src/lib/db/workshops.ts");
+const { runContentImport } = await import("../src/lib/db/content-import.ts");
+const { listEventsSince } = await import("../src/lib/events.ts");
 const { fightPrep, readFightSource } = await import("../src/lib/dm/fight-prep-logic.ts");
 
 const hero = world.addHero({
@@ -168,6 +171,15 @@ await test("a deployed prepared fight carries its faction's answers, as they sto
   updateWorldEntity(world.campaignId, clan.ref, { leadWays: WAYS });
 });
 
+await test("the screens are told of a leader the faction makes plain to see, not only the next one to ask", async () => {
+  await kit.endFight();
+  await deployTemplate(world.campaign(), world.owner.id, prepare(clan.ref));
+  const lead = rows().find((enemy) => /captain/.test(enemy.slug));
+  const told = listEventsSince(world.campaignId, 0, 100_000).filter((event) => event.type === "encounter_updated").at(-1);
+  const payload = typeof told.payload === "string" ? JSON.parse(told.payload) : told.payload;
+  assert.deepEqual(marked(payload.encounter), [lead.id], "every open board drew a side with nobody leading it");
+});
+
 await test("nobody is told: not the storyteller's game state, not a player's view of the fight", async () => {
   await kit.endFight();
   await deployTemplate(world.campaign(), world.owner.id, prepare(clan.ref));
@@ -176,6 +188,25 @@ await test("nobody is told: not the storyteller's game state, not a player's vie
   assert.ok(view.length > 100, "there is a view to read");
   assert.ok(!SECRET.test(view), "the fight's list carries the answers");
   await kit.endFight();
+});
+
+await test("answers given in the workshop reach a campaign that brought the faction in before anybody could give them", () => {
+  const shop = createWorkshop(world.owner.id, { title: "Reeds" }).id;
+  const source = createWorldEntity(shop, { typeId: "t_faction", name: "The Eel Kin", tagline: "They fish." }).entity;
+  const target = createWorkshop(world.owner.id, { title: "Reeds in play" }).id;
+  const bring = () => runContentImport({ sourceId: shop, campaignId: target, selection: ["factions", "world"], houseRulesMode: "replace" });
+  bring();
+  const there = () => worldView(target).entities.find((entity) => entity.name === "The Eel Kin");
+  // As an import made before the answers existed left it: no reading of them.
+  const doc = getWorldDoc(target);
+  for (const origin of Object.values(doc.origins)) delete origin.at.leadWays;
+  saveWorldDoc(target, doc);
+  updateWorldEntity(shop, source.ref, { leadWays: WAYS });
+  assert.deepEqual(bring().worldConflicts ?? [], []);
+  assert.deepEqual(there().entry.leadWays, WAYS);
+  updateWorldEntity(shop, source.ref, { leadWays: {} });
+  bring();
+  assert.ok(!("leadWays" in there().entry), "taken back there, taken back here");
 });
 
 await finish();

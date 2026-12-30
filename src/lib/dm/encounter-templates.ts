@@ -223,6 +223,8 @@ export async function deployTemplate(
   userId: string,
   template: EncounterTemplate,
   options: OpeningOptions = {},
+  // Whose factions the plan names (template-apply.ts applyTemplateExtras).
+  groupsOf = campaign.id,
 ): Promise<DeployOutcome> {
   const opening = preparedOpening(template, template.enemies, options);
   const outcome = await invokeEngine(
@@ -244,7 +246,7 @@ export async function deployTemplate(
   const mapError = applyTemplateMap(campaign, template);
   // The rest of the plan lands on whatever board the fight ended up with:
   // where each enemy starts, who is hidden, the overrides, and the note.
-  applyTemplateExtras(campaign, userId, template);
+  applyTemplateExtras(campaign, userId, template, groupsOf);
   // A set-up saved from a test of it: the foes as the moment left them
   // (issue 685). The party's part is a test table's alone.
   const setup = getTemplateSetup(template.id);

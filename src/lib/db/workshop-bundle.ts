@@ -51,7 +51,7 @@ import { admitUpload, type UploadRefusal } from "@/lib/upload-budget";
 import { recordMediaFile } from "@/lib/media-access";
 import { decodeBundleAddonView, landAddonView } from "@/lib/db/map-addon-view-bundle";
 import { writeMapAddonView } from "@/lib/db/map-addon-view";
-import { landLabels } from "@/lib/db/workshop-bundle-refs";
+import { landExtras, landLabels } from "@/lib/db/workshop-bundle-refs";
 import { dedupeName } from "@/lib/workshop/import";
 import { insertBundleOverworld, writeBundleCrossings, writeBundleRealmMaps, writeBundleRealms } from "@/lib/db/workshop-bundle-realms";
 import type { MapAddonView } from "@/lib/addons/map-view";
@@ -530,7 +530,7 @@ function writeBundleRows(
         encounter.battlefield,
         JSON.stringify(map),
         encounter.notes,
-        JSON.stringify(normalizeTemplateExtras(encounter.extras, Math.min(slots, EXTRAS_LIMITS.slots))),
+        JSON.stringify(normalizeTemplateExtras(landExtras(encounter.extras, { faction: ids.factions, lore: ids.lore }), Math.min(slots, EXTRAS_LIMITS.slots))),
         // A bundle exported before set-ups travelled without their party
         // still carries its author's character ids and names: they stay out.
         (() => {

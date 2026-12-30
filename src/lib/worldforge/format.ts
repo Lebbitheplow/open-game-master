@@ -250,6 +250,10 @@ export function readWorldForge(raw: unknown): WorldImport | { error: string } {
       aliases: entity.aliases,
       // ODM's own extension: how the name is said (say.ts).
       say: entity.odmSay,
+      // And how a faction or a culture fights and is led (company.ts). Its
+      // usual company names stat blocks, which this file does not carry.
+      tactics: entity.odmFights,
+      leadWays: entity.odmLeads,
       wfId: id,
     });
     records.push({
@@ -432,6 +436,8 @@ export function writeWorldForge(input: {
       // ODM's extension, written only for an entry that has one: how its
       // name is said (say.ts). Other readers ignore it.
       ...(record.entry.say ? { odmSay: record.entry.say } : {}),
+      ...(record.entry.tactics ? { odmFights: record.entry.tactics } : {}),
+      ...(record.entry.leadWays ? { odmLeads: record.entry.leadWays } : {}),
       tags: record.tags,
       canon: record.entry.canon,
       // ODM's extension, written only when it says something: a lore entry

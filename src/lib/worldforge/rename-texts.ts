@@ -1,3 +1,4 @@
+import { COMPANY_TACTICS_MAX } from "@/lib/worldforge/company";
 import { LIMITS, type WorldDoc } from "@/lib/worldforge/model";
 
 // The WorldForge document's own words, one text at a time, for Rename
@@ -30,6 +31,7 @@ const ENTRY_TEXTS = [
   ["article", LIMITS.article, false],
   ["hiddenTruth", LIMITS.note, true],
   ["notes", LIMITS.note, true],
+  ["tactics", COMPANY_TACTICS_MAX, true],
 ] as const;
 
 // The fields of each row kind that hold prose or a name, with their caps

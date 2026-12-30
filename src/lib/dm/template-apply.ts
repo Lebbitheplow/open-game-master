@@ -92,7 +92,9 @@ export function asFielded(started: Record<string, unknown>, encounterId: string 
 // made: a slot the roster no longer has, or a tile that is now rock, is
 // skipped rather than undoing a fight the enemies are already rolled into.
 // Returns what the events that open the fight told the table.
-export function applyTemplateExtras(campaign: Campaign, userId: string, template: EncounterTemplate): string[] {
+// `groupsOf`: the table whose factions and cultures the plan names, this one
+// but for a test fight, whose table has none of its workshop's.
+export function applyTemplateExtras(campaign: Campaign, userId: string, template: EncounterTemplate, groupsOf = campaign.id): string[] {
   const extras = template.extras;
   const hasBoardWork = extras.placements.length || extras.hidden.length || extras.overrides.length || extras.entry;
   const encounter = getActiveEncounter(campaign.id);
@@ -109,7 +111,7 @@ export function applyTemplateExtras(campaign: Campaign, userId: string, template
   // Whose fight it is, with how they fight as their page says today (issue
   // 1500; src/lib/dm/fight-prep-logic.ts): read once, here, and kept with
   // the fight as its notes are.
-  const source = encounter && extras.source ? fightSource(campaign.id, extras.source) : null;
+  const source = encounter && extras.source ? fightSource(groupsOf, extras.source) : null;
   if (encounter && source) {
     setEncounterSource(encounter.id, source);
   }
@@ -224,7 +226,7 @@ export function applyTemplateExtras(campaign: Campaign, userId: string, template
   }
   // Every screen drew the fight as it was made: who leads it, and what each
   // copy is called once the prize has changed hands, are told now.
-  if (encounter && (hasBoardWork || named || extras.leadWays || carrying)) {
+  if (encounter && (hasBoardWork || named || extras.leadWays || source?.leadWays || carrying)) {
     publishEncounter(campaign.id);
   }
   const lines = describeExtras(extras, template.enemies);
