@@ -10,6 +10,8 @@ import { CITATION, citationNumbers, omittedLine, partWords, type AskOmitted, typ
 import type { DigestEntity } from "./forge.ts";
 import { splitPassages } from "../dm/passage.ts";
 import { computeIdf, fuseRanked, lexicalScore } from "../dm/fusion-logic.ts";
+import { normalizeReach, powerWords } from "../dm/faction-logic.ts";
+import { ruledSentence } from "../world/ruler-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 
 // WorldForge's Ask, the pure half (audit finding WF-15; the model call is
@@ -123,6 +125,16 @@ function cardTies(
   return { own, told: theirs, more };
 }
 
+// What play keeps of an entry that its fields and ties do not say: how far a
+// group its author sized reaches, and who rules a place through a bigger
+// place or the kingdom painted under it. A place's own ruler is among its
+// ties already.
+function keptFacts(entity: DigestEntity): string {
+  const table = entity.table;
+  if (entity.shelf === "faction" && table?.reach) return `Its power is ${powerWords({ power: Number(table.power), reach: normalizeReach(table.reach) }).slice("power ".length)}.`;
+  return entity.shelf === "location" && (table?.ruledWithin || table?.ruledOnMap) ? ruledSentence(table) : "";
+}
+
 function candidatesOf(doc: WorldDoc, entities: DigestEntity[], heroes: ReadonlyMap<string, string>): Candidate[] {
   const out: Candidate[] = [];
   // Settled entries first, so a tie in score goes to canon.
@@ -143,6 +155,7 @@ function candidatesOf(doc: WorldDoc, entities: DigestEntity[], heroes: ReadonlyM
       sayNote(entity.entry) ? `The name is ${sayNote(entity.entry)}.` : "",
       account === entity.tagline ? "" : flat(entity.tagline),
       fields ? `Facts: ${fields}.` : "",
+      keptFacts(entity),
       ties.own ? `Ties: ${ties.own}.` : "",
       ties.told ? `From other entries: ${ties.told}.` : "",
       ties.more ? `(${ties.more} more ${ties.more === 1 ? "link is" : "links are"} not listed.)` : "",

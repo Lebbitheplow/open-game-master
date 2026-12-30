@@ -408,6 +408,33 @@ await test("a place's entry in the World editor says who rules it and where that
   assert.equal("ruledBy" in facts.Nowhere, false);
 });
 
+await test("Ask and search_lore know who rules a place through its land or the map, and how far a sized group reaches; a secret ruler is told to the storyteller as one", async () => {
+  const world = await openWorld();
+  const { shop, crown, regency } = workshopWorld(world.owner.id);
+  const docks = locations.insertKnownLocation({ campaignId: shop, name: "the Docks", realmId: "" });
+  locations.setLocationParent(shop, docks.id, "Vessen");
+  factions.updateFaction(crown.id, { reach: "nation" });
+  const { worldView } = await import("../src/lib/db/world-forge.ts");
+  const { askPassages } = await import("../src/lib/worldforge/ask.ts");
+  const { handleSearchLore } = await import("../src/lib/dm/lore-search.ts");
+  const card = (name) => {
+    const { doc, entities } = worldView(shop);
+    return askPassages(doc, entities, `Who rules ${name}?`, "english").passages.find((passage) => passage.name === name && passage.part === "facts").text;
+  };
+  assert.match(card("the Docks"), /Ruled by the Crown of Vessen, as part of Vessen\./);
+  assert.match(card("Orrin"), /Ruled by the Regency of Orrin, as land of Vell on the region map\./);
+  assert.match(card("Vessen"), /Ties: ruled by the Crown of Vessen/);
+  assert.doesNotMatch(card("Vessen"), /Ruled by/, "its own tie is said once");
+  assert.match(card("the Crown of Vessen"), /Its power is 3\/5 in a nation\./);
+  assert.doesNotMatch(card("the Regency of Orrin"), /power/, "nobody sized it");
+  const found = async (query) => JSON.stringify(await handleSearchLore(shop, JSON.stringify({ query })));
+  assert.match(await found("Orrin"), /Ruled by the Regency of Orrin, as land of Vell on the region map\./);
+  assert.match(await found("the Docks"), /Ruled by the Crown of Vessen, as part of Vessen\./);
+  assert.match(await found("the Crown of Vessen"), /power 3\/5 in a nation\./);
+  factions.updateFaction(regency.id, { hidden: true });
+  assert.match(await found("Orrin"), /\(secretly: Ruled by the Regency of Orrin/);
+});
+
 await test("the storyteller is not told two rulers under one word: the author's free text reads \"How it is ruled\", the tie \"ruled by\"", async () => {
   const t = await table();
   ruledBy(t.campaignId, t.marrowgate, t.crown);

@@ -174,8 +174,9 @@ export function readForgeNotes(reply: Raw | null, named: Named[], quoteFor: (quo
 
 // ---- the world, in words a model can read ----
 
-// An entry as Ask (ask.ts) and Draft read it.
-export type DigestEntity = { ref: string; shelf: Shelf; name: string; aliases: string[]; tags: string[]; tagline: string; text: string; entry: WorldDoc["entries"][string] };
+// An entry as Ask (ask.ts) and Draft read it. `table`: what play keeps of it,
+// where the caller has it (src/lib/db/world-forge.ts WorldEntity).
+export type DigestEntity = { ref: string; shelf: Shelf; name: string; aliases: string[]; tags: string[]; tagline: string; text: string; entry: WorldDoc["entries"][string]; table?: Readonly<Record<string, string | number | boolean>> };
 
 // What Draft is told about an entry: its own texts and fields, its open
 // ties and its events. It follows the canon policy every model path shares
