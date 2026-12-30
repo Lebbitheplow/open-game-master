@@ -30,7 +30,7 @@ import { harmSource } from "@/lib/roll-sources";
 import { getBattleMapForEncounter, getTokenByRef, listHiddenRefIds } from "@/lib/db/battle-maps";
 import { actionUsed, areaParts, damageNote, effectUsed, foeTarget, keptTarget, type NamedTarget, saveSaid, sheetTarget, spellUsed, thrownSaid } from "@/lib/roll-parts";
 import type { DmTurn } from "@/lib/db/dm-turns";
-import { isValidExpression, rollExpression } from "@/lib/dice";
+import { rollExpression } from "@/lib/dice";
 import { spendWrath, wrathApplies, WRATH_NOTE } from "@/lib/dm/destructive-wrath";
 import { expressionMaximum } from "@/lib/dm/destructive-wrath-logic";
 import type { SaveAbility } from "@/lib/bestiary/statblock";
@@ -70,7 +70,7 @@ import { sheetCreatureType } from "@/lib/dm/summon-rules";
 import { textKey } from "@/lib/language/text-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { spellReachProblem, spellWardOn } from "@/lib/dm/cast-reach";
-import { partsTaken, partsTotal, splitDamageExpression, type DamagePart } from "@/lib/dm/aoe-parts";
+import { areaEffectProblem, partsTaken, partsTotal, splitDamageExpression, type DamagePart } from "@/lib/dm/aoe-parts";
 import { endingOf, landTypedParts } from "@/lib/dm/enemy-blow";
 import { moraleAfterBlow } from "@/lib/dm/morale";
 import { castingHold, outOfReach } from "@/lib/dm/spell-planes";
@@ -515,6 +515,7 @@ export function handleAoeDamage(
       casterCharacterId: args.casterCharacterId,
       level: args.level,
       damage: args.damage,
+      laysZone: areaOnly,
       overchannel: args.overchannel,
       sparedCharacterIds: args.sparedCharacterIds,
       ...(args.saveAbility ? { saveAbility: args.saveAbility as SaveAbility } : {}),
@@ -641,8 +642,11 @@ export function handleAoeDamage(
   if (plan?.mech?.hitPointPool) {
     return aoePool(campaign, encounter.id, plan, enemyTargets, corrections);
   }
-  if (args.damage === undefined && !plan?.conditions.length && !plan?.mech?.riders && !enemyUse?.condition && !(enemyUse?.strain && tracksPlayed(campaign)) && !laysCondition && !areaOnly) {
-    return { error: "aoe_damage needs damage (dice or a number), a condition, or a known spell that lays one.", retry: true };
+  if (!plan) {
+    const problem = areaEffectProblem(args.damage, Boolean(enemyUse?.condition || (enemyUse?.strain && tracksPlayed(campaign)) || laysCondition || areaOnly));
+    if (problem) {
+      return problem;
+    }
   }
 
   // The damage rolls once for the whole effect; a spell that deals none
@@ -680,9 +684,6 @@ export function handleAoeDamage(
   if (typeof args.damage === "number") {
     total = args.damage;
   } else if (args.damage) {
-    if (!isValidExpression(args.damage)) {
-      return { error: `Invalid damage expression "${args.damage}".`, retry: true };
-    }
     // A creature's spell as well as a character's (a mage's Ice Storm).
     const secondType = plan?.secondType ?? plan?.mech?.secondType ?? enemyUse?.secondType;
     // A character's plan split its dice before the riders' joined (aoe-spell.ts).

@@ -31,7 +31,8 @@ import { castInStorm } from "@/lib/dm/cast-storm";
 import { sheetDiceTarget } from "@/lib/dm/summon-rules";
 import { castShares, type SpellMech } from "@/lib/srd/spell-mechanics";
 import { spellDamageRiders } from "@/lib/srd/spell-damage-riders";
-import { applyDmMutation, canonicalCondition, castBarred } from "@/lib/dm/mutations";
+import { applyDmMutation, canonicalCondition } from "@/lib/dm/mutations";
+import { isPrismaticSpray } from "@/lib/dm/prismatic";
 import { resolveSheetRef } from "@/lib/dm/rolls";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { castDamageType } from "@/lib/dm/ar-ws-awakened";
@@ -44,7 +45,7 @@ import { CAST_ON_THEMSELF, selfSpellRefusal } from "@/lib/dm/self-spell";
 import { overchannelProblem, payOverchannel, sculptedIds } from "@/lib/dm/caster-features";
 import { carefulIds, factsAsCast } from "@/lib/dm/mt-srd-metamagic";
 import { maximumOf } from "@/lib/dm/heal-spell";
-import { splitDamageExpression } from "@/lib/dm/aoe-parts";
+import { areaEffectProblem, splitDamageExpression } from "@/lib/dm/aoe-parts";
 import { toolError, type ToolError } from "@/lib/dm/tool-errors";
 import { spellHeldProblem } from "@/lib/dm/cast-rules";
 import { genreCastsAtMaximum } from "@/lib/dm/genre-a-casts";
@@ -103,6 +104,7 @@ export function planAoeSpell(
     casterCharacterId?: string;
     level?: number;
     damage: string | number | undefined;
+    laysZone: boolean;
     // Overchannel: the spell's maximum damage.
     overchannel?: boolean;
     // Sculpt Spells: the characters to spare (every one caught when absent).
@@ -147,9 +149,17 @@ export function planAoeSpell(
   if (mech && mech.resolution !== "save" && mech.resolution !== "auto") {
     return { error: `${castRedirect(resolved, "save")?.error ?? `${name} is not resolved with aoe_damage.`} Nothing was spent.`, retry: true };
   }
-  const barred = castBarred(campaign, turn.id, { characterId: caster.id, spell: input.spell, ...(input.level ? { level: input.level } : {}), ...(input.type ? { swapType: input.type } : {}), via: "aoe" }, sheets, sheetsById);
-  if (barred) {
-    return barred;
+  const request = {
+    characterId: caster.id,
+    spell: input.spell,
+    ...(input.level ? { level: input.level } : {}),
+    ...(input.type ? { swapType: input.type } : {}),
+    via: "aoe",
+    reason: (input.reason ?? "").slice(0, 200),
+  };
+  const preview = applyDmMutation(campaign, turn.id, "use_spell_slot", JSON.stringify({ ...request, dryRun: true }), sheets, sheetsById).result;
+  if (typeof preview.error === "string") {
+    return toolError(preview);
   }
   // The save and the DC come from the spell and the caster's sheet; only a
   // spell the server has no row for needs the caller's, refused before any
@@ -263,27 +273,34 @@ export function planAoeSpell(
     }
   }
 
-  // The cast through the one guard (src/lib/dm/cast-guard.ts).
-  const cast = applyDmMutation(
-    campaign,
-    turn.id,
-    "use_spell_slot",
-    JSON.stringify({
-      characterId: caster.id,
-      spell: input.spell,
-      ...(input.level ? { level: input.level } : {}),
-      // A Scribe's damage type swap is the guard's to judge (ar-ws-awakened.ts).
-      ...(input.type ? { swapType: input.type } : {}),
-      via: "aoe",
-      reason: (input.reason ?? "").slice(0, 200),
-    }),
-    sheets,
-    sheetsById,
-  ).result;
+  // The guard knows the effective slot even on a repeat or an item cast.
+  // Check the dice we will actually use, before a refusal can cost a slot,
+  // the turn's action or the field the caster was concentrating on.
+  const slotLevel = typeof preview.slotLevel === "number" ? preview.slotLevel : null;
+  const scaled = !mech || mech.noDamage
+    ? null
+    : spellDamageFor({
+        spell: input.spell,
+        userIds: authors,
+        casterLevel: caster.level,
+        slotLevel: slotLevel ?? undefined,
+        // A one-creature spell's die can follow its target's hit points (issue 1539).
+        target: caught === 1 ? (input.enemies[0] ?? sheetDiceTarget(input.characters[0])) : null,
+        storm: castInStorm(campaign.id, caster, name, Boolean(preview.repeat)),
+      });
+  const runsAs = resolved?.runsAs ?? facts?.runsAs;
+  const dice = mech?.noDamage ? undefined : scaled?.dice ?? input.damage;
+  // The pool and the rays each have their own resolver.
+  if (!mech?.hitPointPool && !isPrismaticSpray(runsAs ?? name)) {
+    const problem = areaEffectProblem(dice, Boolean(mech?.condition || mech?.riders || input.laysZone));
+    if (problem) {
+      return problem;
+    }
+  }
+  const cast = applyDmMutation(campaign, turn.id, "use_spell_slot", JSON.stringify(request), sheets, sheetsById).result;
   if (typeof cast.error === "string") {
     return toolError(cast);
   }
-  const slotLevel = typeof cast.slotLevel === "number" ? cast.slotLevel : null;
   const corrections: string[] = [];
   if (cast.repeat) {
     corrections.push(String(cast.repeat));
@@ -294,7 +311,7 @@ export function planAoeSpell(
   if (cast.metamagic) {
     corrections.push(String(cast.metamagic));
   }
-  let damage: string | null = typeof input.damage === "number" ? String(input.damage) : (input.damage ?? null);
+  let damage = dice === undefined ? null : String(dice);
   // An "auto" spell rolls no save; the ability is a placeholder nobody rolls.
   let saveAbility: SaveAbilityId = input.saveAbility ?? mech?.save ?? "dex";
   let halfOnSave = input.halfOnSave ?? true;
@@ -302,21 +319,7 @@ export function planAoeSpell(
   // The type of the dice the creature caught adds (target-dice-logic.ts).
   let bonusType: string | undefined;
   if (mech && (mech.resolution === "save" || mech.resolution === "auto")) {
-    const scaled = mech.noDamage
-      ? null
-      : spellDamageFor({
-          spell: input.spell,
-          userIds: authors,
-          casterLevel: caster.level,
-          slotLevel: slotLevel ?? undefined,
-          // A one-creature spell sent here with its one creature: the die
-          // follows that creature's hit points (issue 1539).
-          target: caught === 1 ? (input.enemies[0] ?? sheetDiceTarget(input.characters[0])) : null,
-          storm: castInStorm(campaign.id, caster, name, Boolean(cast.repeat)),
-        });
-    if (mech.noDamage) {
-      damage = null;
-    } else if (scaled) {
+    if (scaled) {
       // An action's damage adds the ability its author picked
       // (src/lib/srd/feature-actions.ts).
       const actionDamage = heldActionNumbers(caster, input.spell)?.damageBonus;
@@ -397,7 +400,6 @@ export function planAoeSpell(
     corrections.push(`${genreMaximum}: the spell deals its maximum damage.`);
   }
   const condition = mech?.condition ?? null;
-  const runsAs = resolved?.runsAs ?? facts?.runsAs;
   return {
     caster,
     spell: name,

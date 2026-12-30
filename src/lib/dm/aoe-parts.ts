@@ -5,9 +5,22 @@
 // each rolled on its own and landing on its own so a creature resistant to
 // fire halves only the fire. Pure: aoe-damage.ts rolls and applies.
 
-import type { RollResult } from "@/lib/dice";
+import { isValidExpression, type RollResult } from "@/lib/dice";
+import type { ToolError } from "@/lib/dm/tool-errors";
 
 export type DamagePart = { amount: number; type?: string };
+
+// A damage-free area can still lay a condition or a field. A player's
+// spell has to pass this check before the cast can displace an old field.
+export function areaEffectProblem(damage: string | number | undefined, otherEffect: boolean): ToolError | null {
+  if (damage === undefined && !otherEffect) {
+    return { error: "aoe_damage needs damage (dice or a number), a condition, or a known spell that lays one.", retry: true };
+  }
+  if (typeof damage === "string" && !isValidExpression(damage)) {
+    return { error: `Invalid damage expression "${damage}".`, retry: true };
+  }
+  return null;
+}
 
 // The damage expression split in two ("20d6+20d6" -> "20d6", "20d6"), or
 // null when the spell has one type or the expression has one dice term.
