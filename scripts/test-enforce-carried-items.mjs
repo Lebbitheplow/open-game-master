@@ -39,6 +39,7 @@ const { keepFit } = await import("../src/lib/dm/fit-encounter.ts");
 const { autoActSkippedEnemies } = await import("../src/lib/dm/encounter-tools.ts");
 const { autoEndOnVictory } = await import("../src/lib/dm/enemy-damage.ts");
 const { sideLines } = await import("../src/lib/dm/enemy-blow.ts");
+const { enemyActionsView } = await import("../src/lib/dm/enemy-actions-view.ts");
 const { lastFightBlock } = await import("../src/lib/dm/foe-return.ts");
 
 const world = await openWorld({ gameSettings: { dmMode: "ai" } });
@@ -303,6 +304,13 @@ await test("an end no call reports is told by the scenes after it, until a hero 
   patchEnemyHp(captain().id, 0, "dead");
   await call("end_encounter", { outcome: "party_fled" });
   assert.ok(!/Left on the beaten/.test(lastFightBlock(world.campaign(), false)));
+});
+
+await test("a person who plays the captain sees what it carries beside its weapon", async () => {
+  await run_plan([{ slot: 0, items: [{ name: "Scimitar +1" }, { name: "Potion of Healing" }] }]);
+  const view = enemyActionsView(world.encounter(), captain());
+  assert.deepEqual(view.manual, ["Potion of Healing"]);
+  assert.equal(view.attacks[0].name, "Scimitar +1");
 });
 
 await test("one that got away took its things along, and a field the party left is nobody's to search", async () => {
