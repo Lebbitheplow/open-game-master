@@ -178,7 +178,7 @@ const usedOf = (who, counter) => world.sheet(who.id).resources[counter].used;
 const rested = (who) => world.patch(who.id, { resources: Object.fromEntries(Object.entries(world.sheet(who.id).resources).map(([key, state]) => [key, { ...state, used: 0 }])) });
 
 // The goblin dies at (12, 5) by the scout beside it; `at` puts each holder.
-async function deathAt(at, { token = true } = {}) {
+async function deathAt(at, { token = true, size = null, killer = [13, 5] } = {}) {
   const enemy = await stage();
   for (const who of [phantom, warlock, spores, whisperer, hexblade]) {
     kit.place(who.id, 1, 14);
@@ -186,8 +186,8 @@ async function deathAt(at, { token = true } = {}) {
   }
   for (const [who, x, y] of at) kit.place(who.id, x, y);
   kit.place(enemy.id, 12, 5);
-  kit.place(scout.id, 13, 5);
-  kit.setEnemy(enemy.id, { currentHp: 1 });
+  kit.place(scout.id, ...killer);
+  kit.setEnemy(enemy.id, { currentHp: 1, ...(size ? { stats: { size } } : {}) });
   // A creature that never stood on the board dies on no square.
   if (!token) maps.removeTokenByRef(kit.map().id, enemy.id);
   kit.giveTurn(scout.id);
@@ -222,6 +222,32 @@ await test("a death within the reach is taken as before: 10 feet from the druid,
   assert.equal(usedOf(spores, "sub_fungal_infestation"), 1);
   const tokens = await react(phantom, "Tokens of the Departed");
   assert.equal(tokens.ok, true, tokens.error);
+});
+
+// The Hand deals by the same measure, from the board view's own feet and
+// sight (reaction-sight.ts): a creature with no token was open to every card.
+const { buildPlayerMapView } = await import("../src/lib/battlemap/view.ts");
+function dealt(who, name) {
+  const { feet, unseen } = buildPlayerMapView(world.campaignId, world.sheet(who.id).userId);
+  return reactionCards(world.sheet(who.id), { ...FRESH_TURN, myTurn: false }, view()?.lastHits ?? [], world.sheets(), "you", feet, view()?.lastSaves ?? [], undefined, unseen && new Set(unseen)).filter((card) => card.name === name).length;
+}
+
+await test("the Hand deals a death's card inside the feature's reach and none beyond it", async () => {
+  await deathAt([[spores, 9, 5], [whisperer, 6, 5], [phantom, 5, 5]]);
+  assert.equal(dealt(spores, "Fungal Infestation"), 0, "15 feet off, and the engine refuses it");
+  assert.equal(dealt(whisperer, "Mantle of Whispers"), 1, "30 feet off");
+  assert.equal(dealt(phantom, "Tokens of the Departed"), 0, "35 feet off");
+  await deathAt([[spores, 10, 5], [phantom, 6, 5]]);
+  assert.equal(dealt(spores, "Fungal Infestation"), 1, "10 feet off");
+  assert.equal(dealt(phantom, "Tokens of the Departed"), 1, "30 feet off");
+});
+
+await test("a Large creature's death is measured to the nearest square it filled", async () => {
+  // It fills (12, 5) to (13, 6), and the druid stands 10 feet from its near side.
+  await deathAt([[spores, 15, 6]], { size: "Large", killer: [11, 5] });
+  assert.equal(dealt(spores, "Fungal Infestation"), 1);
+  const fungal = await react(spores, "Fungal Infestation");
+  assert.equal(fungal.ok, true, `10 feet from its space: ${fungal.error}`);
 });
 
 await test("a death that kept no square is measured by nobody, as before: the GM judges it", async () => {
