@@ -35,11 +35,13 @@ import {
   withFlatBonus,
   withRerolledD20,
   shiftCanHelp,
+  isAfterRollChannelOption,
   type AfterRollId,
   type AfterRollOption,
   type ThrownRoll,
 } from "@/lib/dm/after-roll-logic";
-import { AFTER_ROLL_ROWS, afterRollRow, ownsItself, type AfterRollRow } from "@/lib/dm/after-roll-table";
+import { AFTER_ROLL_ROWS, SETTLED_ROWS, afterRollRow, ownsItself, type AfterRollRow } from "@/lib/dm/after-roll-table";
+import { isNamed } from "@/lib/srd/feature-names";
 import { allyShifters, canReactNow, inShiftReach, payChronalShift, playerAtTable, SHIFT_RANGE_FEET } from "@/lib/dm/chronal-shift";
 import { LUCK_SPEND } from "@/lib/dm/roll-riders";
 import { luckPointsLeft } from "@/lib/srd/class-resources";
@@ -65,7 +67,15 @@ import { rollAbility, rollSkill, type RollParts } from "@/lib/roll-parts";
 // seat an agent plays has no card to press, so it rolls as it always did and
 // its held die still rides its next roll.
 export function rollsCanWait(sheet: CharacterSheet | null | undefined): sheet is CharacterSheet {
-  if (!sheet?.userId || sheet.isCompanion || holdsMoteDie(sheet)) {
+  return Boolean(sheet) && playedByPerson(sheet) && !holdsMoteDie(sheet!);
+}
+
+// Whether a person plays this seat, with a card to press: not a companion,
+// who rolls for the party, nor a seat an agent plays. Such a seat has its
+// fail-turning features applied at the roll (after-roll-settle.ts); a
+// person's own never does, a mote's die in hand or not.
+export function playedByPerson(sheet: CharacterSheet | null | undefined): boolean {
+  if (!sheet?.userId || sheet.isCompanion) {
     return false;
   }
   const now = Date.now();
@@ -80,8 +90,9 @@ export function rollsCanWait(sheet: CharacterSheet | null | undefined): sheet is
 // Psi-Bolstered Knack before the die is down, and the GM never spends a
 // player's Channel Divinity or reaction for them"). The call had no roll to
 // ride: it answered ok, took the use (and the reaction), and changed nothing.
-// Nothing is spent here. A seat whose rolls wait on no card is told so, not
-// sent to a card it does not have.
+// Nothing is spent here. A seat with no card is told what is true of it: a
+// fail-turning row is applied for it at the roll (after-roll-settle.ts), and
+// any other is chosen on a card its rolls do not wait for.
 export function bareSpendRefusal(sheet: CharacterSheet, tool: "use_resource" | "use_reaction", names: readonly string[], poolId: string | null): ToolError | null {
   const row = bareSpendRow(sheet, names, poolId);
   if (!row) {
@@ -89,8 +100,33 @@ export function bareSpendRefusal(sheet: CharacterSheet, tool: "use_resource" | "
   }
   // Read before the guard below narrows the sheet away.
   const holder = sheet.name;
-  const where = rollsCanWait(sheet) ? "it is offered on the card after the roll" : `it is chosen after a roll, on a card ${holder}'s rolls do not wait for`;
+  const where = rollsCanWait(sheet)
+    ? "it is offered on the card after the roll"
+    : row.settles && !playedByPerson(sheet)
+      ? "it is applied on its own when a roll of theirs fails and it would carry it"
+      : `it is chosen after a roll, on a card ${holder}'s rolls do not wait for`;
   return { error: `${row.feature} is not spent by a ${tool} call of its own: ${where}. Nothing was spent.`, retry: true };
+}
+
+// The sentence a bare Channel Divinity call ends on when some of the options
+// held answer a roll and so are not listed for a call (mutations.ts). A seat
+// with a card reads where they are chosen; a seat with none reads what is true
+// of it, by the same reading the refusal above uses.
+export function channelOnCardNote(sheet: CharacterSheet, options: ReadonlyArray<{ name: string }>): string {
+  const onCard = options.filter((option) => isAfterRollChannelOption(option.name));
+  if (!onCard.length) {
+    return "";
+  }
+  // Read before the guard below narrows the sheet away.
+  const holder = sheet.name;
+  const person = playedByPerson(sheet);
+  if (rollsCanWait(sheet)) {
+    return " The ones that answer a roll are chosen on the card after it, not here.";
+  }
+  const settled = person ? [] : SETTLED_ROWS.filter((row) => row.cost === "channel_divinity" && onCard.some((option) => isNamed(option.name, row.feature)));
+  return settled.length
+    ? ` ${settled.map((row) => row.feature).join(", ")}: applied on its own when a roll of theirs fails and it would carry it, not here.`
+    : ` The ones that answer a roll are chosen on a card ${holder}'s rolls do not wait for, not here.`;
 }
 
 // Whether the character's reaction is still theirs this round: Chronal Shift

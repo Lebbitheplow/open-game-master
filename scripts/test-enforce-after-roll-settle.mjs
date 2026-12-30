@@ -1,0 +1,337 @@
+// The fail-turning features of the after-roll table on a seat that has no
+// card (src/lib/dm/after-roll-settle.ts), the second half of the maintainer's
+// ruling on issue #1732: "Agent-played characters and companions never wait
+// (rollsCanWait), so today they can never use these. The engine already
+// answers that for a held Bardic Inspiration die: settleHeldDie applies it at
+// the roll, only when the roll fails as it stands and the die carries it. The
+// same rule should cover the fail-turning rows of the table for those seats:
+// Guided Strike, Favored by the Gods, Flash of Genius on the holder's own
+// roll, Master Duelist and Psi-Bolstered Knack. The server applies it, spends
+// the use, and the result says so."
+//
+// Before this such a seat could never use one: it has no card, and a tool
+// call of its own is refused.
+import assert from "node:assert/strict";
+import { combatKit, TRAINED } from "./lib/enforce-combat.mjs";
+import { suite } from "./lib/enforce-harness.mjs";
+import { openWorld } from "./lib/enforce-world.mjs";
+
+const { test, finish } = suite("test-enforce-after-roll-settle");
+const world = await openWorld({ campaign: { maxPlayers: 8 } });
+const kit = await combatKit(world);
+const table = await import("../src/lib/dm/after-roll-table.ts");
+const { listOpenPendingRolls } = await import("../src/lib/db/dm-turns.ts");
+const { createConnectionGrant, revokeConnectionGrant } = await import("../src/lib/agents/grants.ts");
+const { markSheetAsCompanion } = await import("../src/lib/db/sheets.ts");
+
+// A fifth-level fighter: +6 to hit with the longsword, +0 to a Wisdom save,
+// +3 Intelligence. The goblin's AC is 15.
+const BODY = { class: "fighter", level: 5, maxHp: 44, abilities: { str: 16, dex: 10, wis: 10, int: 16 }, proficiencies: { ...TRAINED, saves: [], skills: [] }, equipment: [{ name: "Longsword", qty: 1, equipped: true }] };
+const hero = world.addHero(BODY);
+const feature = (name) => ({ name, description: "" });
+const GUIDED = { features: [feature("Channel Divinity: Guided Strike")], resources: { channel_divinity: { max: 1, used: 0 } } };
+const DUELIST = { features: [feature("Master Duelist")], resources: { sub_master_duelist: { max: 1, used: 0 } } };
+const FAVORED = { features: [feature("Favored by the Gods")], resources: { sub_favored_by_the_gods: { max: 1, used: 0 } } };
+const FLASH = { features: [feature("Flash of Genius")], resources: { art_flash_of_genius: { max: 3, used: 0 } } };
+const DIE = "bardic inspiration (d8)";
+
+const seats = [];
+const asAgentSeat = (who = hero) => {
+  const userId = world.sheet(who.id).userId;
+  const { grant } = createConnectionGrant({ userId, name: "seat", scopes: ["play"], campaignId: world.campaignId });
+  const revoke = () => revokeConnectionGrant(userId, grant.id);
+  seats.push(revoke);
+  return revoke;
+};
+// A step that fails part way leaves no seat granted for the next one.
+const check = (name, run) =>
+  test(name, async () => {
+    try {
+      await run();
+    } finally {
+      seats.splice(0).forEach((revoke) => revoke());
+    }
+  });
+const used = (id, who = hero) => world.sheet(who.id).resources[id].used;
+const lines = (out) => out.result?.settledOnRoll ?? [];
+const hit = (out) => out.result.hit === true;
+
+async function stage(patch, ac = 15, who = hero) {
+  await kit.endFight();
+  world.patch(who.id, { currentHp: 44, tempHp: 0, conditions: [], conditionMeta: {}, feats: [], features: [], resources: {}, ...patch });
+  await kit.fight(1, { heroFaces: { [who.id]: 19 } });
+  const [enemy] = world.enemies();
+  kit.setEnemy(enemy.id, { maxHp: 400, currentHp: 400, ac });
+  kit.place(who.id, 5, 5);
+  kit.place(enemy.id, 5, 6);
+  return enemy;
+}
+async function swing(enemy, faces, who = hero) {
+  kit.giveTurn(who.id);
+  const out = await kit.swing(who.id, enemy.id, faces, { weapon: "Longsword" });
+  assert.equal(out.ok, true, out.error);
+  return out;
+}
+async function save(dc, faces, more = {}, who = hero) {
+  world.dice(...faces);
+  const out = await world.invoke("request_roll", { characterId: who.id, kind: "saving_throw", ability: "wis", dc, reason: "the gate", ...more });
+  world.clearDice();
+  assert.equal(out.ok, true, out.error);
+  return out;
+}
+
+await check("The table names the rows the server applies: the ruling's five, and not Touch of Death.", () => {
+  assert.deepEqual(table.SETTLED_ROWS.map((row) => row.id), ["guided_strike", "master_duelist", "flash_of_genius", "favored_by_the_gods", "psi_knack"]);
+  for (const row of table.SETTLED_ROWS) {
+    assert.equal(row.when, "short", `${row.id}: fail-turning`);
+    assert.ok(row.cardOnly && row.whose !== "other", `${row.id}: the holder's own, chosen on the card`);
+  }
+});
+
+await check("Guided Strike on an agent's seat: applied to the miss the 10 turns, the use spent and the result saying so; kept on a hit, a hopeless miss and a natural 1.", async () => {
+  const revoke = asAgentSeat();
+  const enemy = await stage(GUIDED);
+  const landed = await swing(enemy, [17, 4]);
+  assert.equal(hit(landed), true);
+  assert.equal(used("channel_divinity"), 0, "a hit keeps it");
+  assert.deepEqual(lines(landed), []);
+  const fumble = await swing(enemy, [1]);
+  assert.equal(used("channel_divinity"), 0, "a natural 1 misses whatever is added");
+  assert.equal(hit(fumble), false);
+  const turned = await swing(enemy, [5, 4]);
+  assert.equal(hit(turned), true, "5 + 6 = 11 misses AC 15, and the 10 makes 21");
+  assert.equal(used("channel_divinity"), 1);
+  assert.deepEqual(lines(turned), [`${world.sheet(hero.id).name}: Guided Strike turned the miss: +10, Channel Divinity 0/1 left`]);
+  assert.equal(listOpenPendingRolls(world.campaignId).length, 0, "no card waits on a seat with none");
+  const spent = await swing(enemy, [5]);
+  assert.equal(hit(spent), false, "no use left: the miss stands");
+  assert.deepEqual(lines(spent), []);
+  const tough = await stage(GUIDED, 22);
+  const hopeless = await swing(tough, [5]);
+  assert.equal(hit(hopeless), false);
+  assert.equal(used("channel_divinity"), 0, "11 + 10 does not reach AC 22: nothing spent");
+  await kit.endFight();
+  revoke();
+});
+
+await check("A player's own seat is never settled: the miss waits on their card, and a roll behind the screen spends nothing.", async () => {
+  const enemy = await stage({ features: [...GUIDED.features, ...FAVORED.features], resources: { ...GUIDED.resources, ...FAVORED.resources } });
+  kit.giveTurn(hero.id);
+  await kit.swing(hero.id, enemy.id, [5]);
+  const [card] = listOpenPendingRolls(world.campaignId);
+  assert.ok(card?.thrown?.options.some((option) => option.id === "guided_strike"), "the card is theirs");
+  assert.equal(used("channel_divinity"), 0);
+  await kit.endFight();
+  const hidden = await save(12, [8], { visibility: "dm" });
+  assert.equal(used("sub_favored_by_the_gods"), 0, "behind the screen no card opens, and the server does not choose for a person");
+  assert.deepEqual(lines(hidden), []);
+});
+
+await check("Master Duelist on an agent's seat: the miss is rolled again with advantage, once.", async () => {
+  const revoke = asAgentSeat();
+  const enemy = await stage(DUELIST);
+  const turned = await swing(enemy, [3, 18, 2, 4]);
+  assert.equal(hit(turned), true, "3 misses; 18 and 2 rolled, the 18 kept");
+  assert.equal(used("sub_master_duelist"), 1);
+  assert.match(lines(turned)[0], /Master Duelist turned the miss: rolled again with advantage, 9 became 24, 0\/1 left$/);
+  const again = await swing(enemy, [3]);
+  assert.equal(hit(again), false, "spent: the next miss stands");
+  await kit.endFight();
+  revoke();
+});
+
+await check("Two on one seat: the first in the table's order that would carry the roll, and only one is spent.", async () => {
+  const revoke = asAgentSeat();
+  const both = { features: [...DUELIST.features, ...GUIDED.features], resources: { ...DUELIST.resources, ...GUIDED.resources } };
+  const enemy = await stage(both);
+  const turned = await swing(enemy, [5, 4]);
+  assert.equal(hit(turned), true);
+  assert.equal(used("channel_divinity"), 1, "Guided Strike comes first in the table");
+  assert.equal(used("sub_master_duelist"), 0, "and Master Duelist is kept");
+  assert.equal(lines(turned).length, 1);
+  // Where the 10 cannot reach, the reroll is the one that could.
+  const tough = await stage(both, 22);
+  const rerolled = await swing(tough, [5, 2, 3]);
+  assert.equal(hit(rerolled), false, "the new roll stands, a miss");
+  assert.equal(used("channel_divinity"), 0, "11 + 10 does not reach AC 22");
+  assert.equal(used("sub_master_duelist"), 1);
+  assert.match(lines(rerolled)[0], /Master Duelist was spent on the miss and it still misses: /);
+  await kit.endFight();
+  revoke();
+});
+
+await check("Favored by the Gods on an agent's save: added where 2d4 could carry it, behind the screen too; kept where it could not.", async () => {
+  await kit.endFight();
+  const revoke = asAgentSeat();
+  world.patch(hero.id, { conditions: [], features: FAVORED.features, resources: { sub_favored_by_the_gods: { max: 3, used: 0 } } });
+  const passed = await save(12, [14]);
+  assert.equal(used("sub_favored_by_the_gods"), 0, "a save that passes keeps it");
+  assert.deepEqual(lines(passed), []);
+  await save(12, [2]);
+  assert.equal(used("sub_favored_by_the_gods"), 0, "2 + 8 does not reach 12: kept");
+  const turned = await save(12, [8, 3, 2]);
+  assert.equal(used("sub_favored_by_the_gods"), 1);
+  assert.match(lines(turned)[0], /Favored by the Gods turned the failed save: \+5, 2\/3 left$/);
+  const short = await save(12, [6, 1, 1]);
+  assert.equal(used("sub_favored_by_the_gods"), 2, "8 could have carried it, so it is spent as a player would spend it");
+  assert.match(lines(short)[0], /Favored by the Gods was spent on the failed save and it still fails: \+2, 1\/3 left$/);
+  const hidden = await save(12, [8, 4, 4], { visibility: "dm" });
+  assert.equal(used("sub_favored_by_the_gods"), 3, "a roll behind the screen settles as one in the open does");
+  assert.equal(lines(hidden).length, 1);
+  revoke();
+});
+
+await check("Flash of Genius on an agent's own roll: the Intelligence modifier where it carries the save, for the use and the reaction; never on another's roll.", async () => {
+  const revoke = asAgentSeat();
+  await stage(FLASH);
+  const turned = await save(12, [10]);
+  assert.equal(used("art_flash_of_genius"), 1);
+  assert.ok(world.encounter().reactionsUsed.includes(hero.id), "the reaction is spent");
+  assert.match(lines(turned)[0], /Flash of Genius turned the failed save: \+3, 2\/3 left$/);
+  await save(12, [10]);
+  assert.equal(used("art_flash_of_genius"), 1, "the reaction is gone this round: nothing more");
+  await stage(FLASH);
+  await save(12, [5]);
+  assert.equal(used("art_flash_of_genius"), 0, "5 + 3 does not reach 12: kept");
+  // An ally's failed save is not the holder's own roll.
+  const ally = world.addHero(BODY);
+  const allySeat = asAgentSeat(ally);
+  await save(12, [10], {}, ally);
+  assert.equal(used("art_flash_of_genius"), 0, "another's roll is left to the card");
+  allySeat();
+  await kit.endFight();
+  revoke();
+});
+
+await check("Psi-Bolstered Knack on an agent's check: a Psionic Energy die on a failed check with a skill they are trained in, spent only if it turns it.", async () => {
+  await kit.endFight();
+  const knife = world.addHero({ class: "rogue", subclass: "Soulknife", level: 9, abilities: { dex: 10, wis: 10 }, proficiencies: { ...TRAINED, skills: ["Stealth"], expertise: [] } });
+  const revoke = asAgentSeat(knife);
+  const max = world.sheet(knife.id).resources.sub_psionic_energy.max;
+  const check = async (faces, skill = "stealth") => {
+    world.dice(...faces);
+    const out = await world.invoke("request_roll", { characterId: knife.id, kind: "skill_check", skill, dc: 15, reason: "the wall" });
+    world.clearDice();
+    assert.equal(out.ok, true, out.error);
+    return out;
+  };
+  const short = await check([2, 1]);
+  assert.equal(used("sub_psionic_energy", knife), 0, "a die that leaves the check short is not spent");
+  assert.match(lines(short)[0] ?? "", /^$|did not carry the failed check/);
+  const turned = await check([8, 8]);
+  assert.equal(used("sub_psionic_energy", knife), 1, "the die that closes the gap is spent");
+  assert.match(lines(turned)[0], new RegExp(`Psi-Bolstered Knack turned the failed check: \\+8, Psionic Energy ${max - 1}/${max} left$`));
+  const untrained = await check([8, 8], "arcana");
+  assert.equal(used("sub_psionic_energy", knife), 1, "a skill they are not trained in gets none");
+  assert.deepEqual(lines(untrained), []);
+  revoke();
+});
+
+await check("A companion with a held Bardic Inspiration die and Guided Strike: the die first, and Guided Strike only if the roll still misses.", async () => {
+  const friend = world.addHero(BODY);
+  markSheetAsCompanion(friend.id, "party", "steady");
+  const holds = () => world.sheet(friend.id).conditions.includes(DIE);
+  const HELD = { ...GUIDED, conditions: [DIE] };
+  const enemy = await stage(HELD, 15, friend);
+  const byDie = await swing(enemy, [6, 6, 4], friend);
+  assert.equal(hit(byDie), true, "6 + 6 = 12 misses, and the d8's 6 makes 18");
+  assert.ok(!holds(), "the die is spent");
+  assert.equal(used("channel_divinity", friend), 0, "Guided Strike is kept: the die carried it");
+  assert.deepEqual(lines(byDie), []);
+  const second = await stage(HELD, 15, friend);
+  const both = await swing(second, [6, 1, 4], friend);
+  assert.equal(hit(both), true, "the d8's 1 makes 13, still a miss, and the 10 makes 23");
+  assert.ok(!holds());
+  assert.equal(used("channel_divinity", friend), 1);
+  assert.match(lines(both)[0], /Guided Strike turned the miss: \+10, Channel Divinity 0\/1 left$/);
+  const tough = await stage(HELD, 22, friend);
+  const strikeOnly = await swing(tough, [6, 4], friend);
+  assert.equal(hit(strikeOnly), true, "12 misses AC 22, a d8 cannot reach it, the 10 does");
+  assert.ok(holds(), "the die it could not carry with is kept");
+  assert.equal(used("channel_divinity", friend), 1);
+  await kit.endFight();
+});
+
+await check("A parked to-hit roll of an agent's seat (one that holds its rolls) is settled as it lands, and the line stays beside its card.", async () => {
+  const { call } = await import("./lib/enforce-campaign.mjs");
+  const { getPendingRoll } = await import("../src/lib/db/dm-turns.ts");
+  const { getRoll } = await import("../src/lib/db/rolls.ts");
+  const prefs = await world.route("campaigns/[campaignId]/members/me");
+  const pendingRoute = await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]");
+  const owner = world.sheet(hero.id).userId;
+  asAgentSeat();
+  const enemy = await stage(GUIDED);
+  // Held from here, once the order is set: initiative would park too.
+  world.signIn({ id: owner });
+  assert.ok((await call(prefs, "PATCH", { holdRolls: true }, { campaignId: world.campaignId })).status < 300);
+  try {
+    const parkedSwing = async (faces) => {
+      kit.giveTurn(hero.id);
+      const out = await kit.attack(hero.id, enemy.id, { weapon: "Longsword" });
+      assert.equal(out.ok, true, out.error);
+      const [pending] = listOpenPendingRolls(world.campaignId).filter((entry) => entry.kind === "attack");
+      assert.ok(pending, "the to-hit roll parks");
+      world.signIn({ id: owner });
+      world.dice(...faces);
+      const landed = await call(pendingRoute, "POST", { fallback: "digital" }, { campaignId: world.campaignId, pendingRollId: pending.id });
+      world.clearDice();
+      assert.equal(landed.status, 200, JSON.stringify(landed.json));
+      for (const left of listOpenPendingRolls(world.campaignId)) {
+        world.dice(1);
+        await call(pendingRoute, "POST", { fallback: "digital" }, { campaignId: world.campaignId, pendingRollId: left.id });
+        world.clearDice();
+      }
+      return getPendingRoll(pending.id);
+    };
+    await parkedSwing([17]);
+    assert.equal(used("channel_divinity"), 0, "a parked hit keeps it");
+    const turned = await parkedSwing([5]);
+    assert.equal(used("channel_divinity"), 1, "5 + 6 = 11 misses AC 15, and the 10 makes 21");
+    assert.equal(getRoll(turned.rollId).total, 21);
+    assert.match(turned.combatNote ?? "", /Guided Strike turned the miss: \+10, Channel Divinity 0\/1 left/);
+  } finally {
+    world.signIn({ id: owner });
+    await call(prefs, "PATCH", { holdRolls: false }, { campaignId: world.campaignId });
+    await kit.endFight();
+  }
+});
+
+await check("A call of its own is still refused, and a seat with no card is told what is true of it.", async () => {
+  await kit.endFight();
+  const revoke = asAgentSeat();
+  world.patch(hero.id, { features: [feature("Channel Divinity: Guided Strike"), feature("Channel Divinity: Touch of Death")], resources: { channel_divinity: { max: 1, used: 0 } } });
+  const settled = await world.invoke("use_resource", { characterId: hero.id, resource: "Channel Divinity", variant: "guided strike" });
+  assert.equal(settled.error, "Guided Strike is not spent by a use_resource call of its own: it is applied on its own when a roll of theirs fails and it would carry it. Nothing was spent.");
+  assert.equal(settled.retry, true);
+  // Touch of Death is left to the card by the ruling: no "applied on its own" for it.
+  const left = await world.invoke("use_resource", { characterId: hero.id, resource: "Channel Divinity", variant: "touch of death" });
+  assert.match(String(left.error), /^Touch of Death is not spent by a use_resource call of its own: it is chosen after a roll, on a card /);
+  assert.equal(used("channel_divinity"), 0);
+  revoke();
+  const person = await world.invoke("use_resource", { characterId: hero.id, resource: "Channel Divinity", variant: "guided strike" });
+  assert.equal(person.error, "Guided Strike is not spent by a use_resource call of its own: it is offered on the card after the roll. Nothing was spent.");
+});
+
+await check("Channel Divinity with no option named: a seat with a card reads where the rest are chosen, word for word; a seat with none reads what is applied for it.", async () => {
+  const HELD = { features: ["Turn Undead", "Guided Strike", "War God's Blessing"].map((name) => feature(`Channel Divinity: ${name}`)), resources: { channel_divinity: { max: 2, used: 0 } } };
+  await stage(HELD);
+  kit.giveTurn(hero.id);
+  const bare = () => world.invoke("use_resource", { characterId: hero.id, resource: "Channel Divinity" });
+  const person = await bare();
+  assert.equal(person.retry, true);
+  assert.match(person.error, /has Turn Undead \(action\)\)\. Ask the player which, unless they named one\. The ones that answer a roll are chosen on the card after it, not here\. Nothing was spent\.$/);
+  asAgentSeat();
+  const agent = await bare();
+  assert.equal(agent.retry, true);
+  assert.match(agent.error, /has Turn Undead \(action\)\)\. Ask the player which, unless they named one\. Guided Strike: applied on its own when a roll of theirs fails and it would carry it, not here\. Nothing was spent\.$/);
+  assert.doesNotMatch(agent.error, /on the card|War God/);
+  assert.equal(used("channel_divinity"), 0);
+  // One that holds only options the server does not apply has no card to be sent to either.
+  world.patch(hero.id, { features: ["Turn Undead", "Touch of Death"].map((name) => feature(`Channel Divinity: ${name}`)) });
+  const left = await bare();
+  assert.match(left.error, /The ones that answer a roll are chosen on a card [^.]+'s rolls do not wait for, not here\. Nothing was spent\.$/);
+  await kit.endFight();
+});
+
+world.close();
+finish();

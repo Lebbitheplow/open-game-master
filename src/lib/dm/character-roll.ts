@@ -35,6 +35,7 @@ import { allyChoicesFor, reactionFreeFor, rollsCanWait } from "@/lib/dm/after-ro
 import { gmOf, gmSettles } from "@/lib/dm/situational-auto";
 import { afterRollDeadline } from "@/lib/dm/after-roll-timer";
 import { heldDieWaits, settleHeldDie } from "@/lib/dm/forced-save";
+import { settleRows } from "@/lib/dm/after-roll-settle";
 import { foretoldLeft } from "@/lib/dm/foretold-logic";
 import { inHeldCall, parkHeldCall, takeDecided, tapeMark } from "@/lib/dm/held-call";
 import { noteShift, shiftArmedFor, takeSaveHelp, takeShift } from "@/lib/dm/chronal-shift";
@@ -262,8 +263,14 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
     }
     return thrownHere(thrown);
   }
+  // A held die where it carries the roll, then a fail-turning feature of a
+  // seat with no card (after-roll-settle.ts).
   const settle = (outcome: RollResult) =>
-    roll.settle ? roll.settle(outcome) : roll.settleHeldDie && typeof roll.dc === "number" && heldDieWaits(sheet, roll.dc) ? settleHeldDie(campaign.id, sheet.id, outcome, roll.dc) : outcome;
+    roll.settle
+      ? roll.settle(outcome)
+      : roll.settleHeldDie && typeof roll.dc === "number" && heldDieWaits(sheet, roll.dc)
+        ? settleRows(campaign, sheet, settleHeldDie(campaign.id, sheet.id, outcome, roll.dc), { kind: roll.kind, dc: roll.dc, check: { skill: roll.kind === "skill_check" ? rollSkill(inFlight(roll)) : null, tool: roll.tool } })
+        : outcome;
   return thrownHere(answerArmed(campaign.id, sheet.name, tag, roll.dc, settle(thrown), () => settle(throwOnce()), savedWith(roll)));
 }
 

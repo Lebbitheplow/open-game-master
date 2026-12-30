@@ -14,7 +14,7 @@
     "app/api/campaigns/[campaignId]/pending-rolls/[pendingRollId]/portent/route.ts": [1,"quoted: the roll a foretold number was spent on, in the line it posts"],
     "lib/db/dm-turns.ts": [1,"stored: the sentence is read back from its column"],
     "lib/dm/after-roll.ts": [1,"handed on: with the card's fields, or with none where they are empty, to the roll-parts readers (asRead)"],
-    "lib/dm/pending-roll-land.ts": [1,"quoted: the note to the GM that a card was still with its player when their turn ended"]
+    "lib/dm/pending-roll-land.ts": [2,"quoted: the note to the GM that a card was still with its player when their turn ended; and handed with the parts to the roll-parts readers (rollSkill), which read the fields, for the feature the server applies to a landed check (after-roll-settle.ts)"]
   },
   "doorSentences": {
     "lib/dm/character-roll.ts": [4,"shown and handed on: the card's sentence, its reason where the site gave none, and the note to the GM that a player rolls it; and handed with the parts to the roll-parts readers (inFlight), which read the fields"]
