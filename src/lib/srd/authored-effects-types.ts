@@ -617,7 +617,9 @@ export type SpendDoes =
       // enters it or starts its turn in it (src/lib/dm/aura-menace.ts).
       // `untilNextTurnEnds`: the burst's condition lasts until the end of the
       // holder's next turn (Hour of Reaping), not a count of rounds.
-      burst?: { save: Ability; dcAbility: Ability | "spell"; rangeFt: number; dice?: Formula; type?: string; condition?: string; mark?: string; rounds?: number; endsOnDamage?: boolean; aura?: boolean; untilNextTurnEnds?: boolean };
+      // `sight`: only the creatures the holder can see are caught ("each
+      // creature of your choice you can see": Arms of the Astral Self).
+      burst?: { sight?: boolean; save: Ability; dcAbility: Ability | "spell"; rangeFt: number; dice?: Formula; type?: string; condition?: string; mark?: string; rounds?: number; endsOnDamage?: boolean; aura?: boolean; untilNextTurnEnds?: boolean };
       // Until the end of the holder's next turn, not a count of rounds (Cloak
       // of Shadows). `rounds` still states its length on the card.
       untilNextTurnEnds?: boolean;
@@ -794,7 +796,9 @@ export type SpendDoes =
   // standing (Empowered Healing: src/lib/dm/ar-ws-empowered-healing.ts).
   | { kind: "reroll_heal" }
   // Temporary hit points: to the holder, or to allies in range.
-  | { kind: "temp_hp"; formula: Formula; allies?: { rangeFt: number; count: Formula } }
+  // `sight`: only the allies the holder can see are chosen ("creatures you
+  // can see": Mantle of Inspiration).
+  | { kind: "temp_hp"; formula: Formula; allies?: { rangeFt: number; count: Formula; sight?: boolean } }
   // A ward of dice on a creature in reach, one die for each unit spent, which
   // the creature spends off damage it takes until its next long rest (Bastion
   // of Law: src/lib/dm/ar-ws-bastion.ts).
