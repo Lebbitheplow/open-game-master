@@ -3167,7 +3167,7 @@
     "lib/overworld/azgaar-json.ts#first": [["key",2,"a point's x, the first of its two numbers: geometry, no record"]],
     "lib/overworld/azgaar-json.ts#keyed": [["key",1,"a row's fields kept by the generator's own field names (slimMapJson)"]],
     "lib/overworld/features.ts#keyed": [["key",1,"a road's, a river's or a label's name told once however many pieces it was drawn in, by its kind and its whole name through textKey: no record is chosen and no rules read"]],
-    "lib/overworld/kingdoms.ts#partial": [["key",6,"a kingdom's one-letter id among the letters handed out, the land grid cut into those letters, and a \"#rrggbb\" colour: never a kingdom's name"]],
+    "lib/overworld/kingdoms.ts#partial": [["key",6,"a kingdom's one-letter id among the letters handed out, the land grid cut into those letters, and a \"#rrggbb\" colour: never a kingdom's name"],["key",2,"a region map read in again: a kingdom keeps its ruler where one of the very same name (textKey) was there before; a miss leaves the land with no ruler, as a new one has, for the author to say"]],
     "lib/overworld/kingdoms.ts#normalizer": [["key",1,"a \"#rrggbb\" colour stored in small letters"]],
     "lib/overworld/label-layout.ts#first": [["key",1,"the first of a dot's eight spots, for a name shown with no room: geometry, no record"]],
     "lib/overworld/label-layout.ts#partial": [["parse",1,"a long place name cut at a word to fit beside its dot: display, no record decided"]],

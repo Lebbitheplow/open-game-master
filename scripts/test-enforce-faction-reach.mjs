@@ -11,6 +11,7 @@ import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { combatKit } from "./lib/enforce-combat.mjs";
+import { fakeModel, reply } from "./lib/enforce-narrator.mjs";
 import { read } from "./lib/table-reader.mjs";
 
 const { test, finish } = suite("test-enforce-faction-reach");
@@ -34,7 +35,6 @@ const { compileToPack } = await import("../src/lib/workshop/to-pack.ts");
 const { factionsBlockFor } = await import("../src/lib/dm/faction-attention.ts");
 const { insertKnownLocation, setLocationParent, upsertCurrentLocation } = await import("../src/lib/db/locations.ts");
 const { readLink } = await import("../src/lib/worldforge/model.ts");
-const { setParty, getParty } = await import("../src/lib/db/party.ts");
 const { changePlace } = await import("../src/lib/world/place-changes.ts");
 
 world.addHero({ name: "Kara", class: "fighter", level: 5, maxHp: 80 });
@@ -154,6 +154,25 @@ await test("a group named in play, or one of its people, gets its whole line bac
   const block = factionsBlockFor(world.campaignId);
   assert.equal(lineOf(block, "The Toll Guild"), `- The Toll Guild (neutral to the party, +0): ${BLURB} | GOAL (GM-only): Raise the tolls. | power 3/5`);
   assert.doesNotMatch(lineOf(block, "The Wharf Rats"), /GOAL/);
+});
+
+await test("a group a player names is told whole on the very turn that answers them", async () => {
+  const model = await fakeModel();
+  try {
+    const table = await openWorld();
+    const hero = table.addHero({ name: "Kara" });
+    insertFaction(table.campaignId, { name: "The Salt Assize", blurb: "It weighs every cargo.", goal: "Close the free port.", power: 3 });
+    insertFaction(table.campaignId, { name: "The Quiet Mile", blurb: "Smugglers.", goal: "Keep it open.", power: 2 });
+    model.pointAt(table);
+    model.script([reply({ text: "The clerk looks up." })]);
+    await model.turn(table, "I ask the clerk what the Salt Assize wants with us.", hero.id, hero.userId);
+    const sent = JSON.stringify(model.requests.find((body) => Array.isArray(body.tools))?.messages ?? []);
+    assert.ok(sent.includes("GOAL (GM-only): Close the free port."));
+    assert.equal(sent.includes("GOAL (GM-only): Keep it open."), false);
+    table.close();
+  } finally {
+    model.close();
+  }
 });
 
 await test("the group behind what has happened to the place the party is in gets its whole line", () => {
