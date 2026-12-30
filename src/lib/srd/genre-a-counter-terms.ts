@@ -39,6 +39,13 @@ const BY_REST = (feature: string, what: string): CounterTerms => ({
 });
 
 export const GENRE_A_COUNTER_TERMS: Record<string, CounterTerms> = {
+  // Used on the holder's own turn in a fight: the cantrip a surge moves to
+  // the bonus action is the turn's (src/lib/dm/resource-turn.ts
+  // castMarkCharge), and the crown's swarm falls on the enemies of one
+  // (genre-cc-a-spends.ts). The Hand shuts the card with no fight on.
+  cyberpunk_surge_momentum: { fightOnly: true },
+  horror_the_rite_remembers: { fightOnly: true },
+  dark_fantasy_the_crown_descends: { fightOnly: true },
   // "take one additional action on your turn": Action Surge's grant.
   cyberpunk_adrenal_override: { extraAction: true, action: "none" },
   cyberpunk_bullet_time: BY_REACTION("Bullet Time", "+3 AC against one ranged attack the street samurai can see, which may turn it into a miss."),

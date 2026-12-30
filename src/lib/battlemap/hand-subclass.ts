@@ -521,8 +521,10 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
         ? { reason: castFirstReason(spend.name, sheet.name), spent: false }
         : null,
       // Aimed at a creature of the fight (the engine answers "there is no
-      // fight" out of one): shut until a fight is on.
-      inFightOf(turn) === false && (aim.afterWeaponHit || spend.afterWeaponHit || spend.afterSpellDamage || FIGHT_ONLY.has(aimDoes(does, aim.variant).kind))
+      // fight" out of one): shut until a fight is on. So is a spend whose own
+      // counter's row says it is used only in a fight (ResourceDef.fightOnly,
+      // the flag the counter's plain card reads: The Crown Descends).
+      inFightOf(turn) === false && (aim.afterWeaponHit || spend.afterWeaponHit || spend.afterSpellDamage || FIGHT_ONLY.has(aimDoes(does, aim.variant).kind) || counter?.fightOnly)
         ? { reason: t("{name} is used in a fight, on a creature in it.", { name: spend.name }), spent: false }
         : null,
       // Built out of a fight (the engine answers "it cannot be made in the
