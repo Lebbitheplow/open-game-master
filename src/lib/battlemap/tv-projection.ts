@@ -51,25 +51,23 @@ export function tableTokens<T extends { hidden: boolean }>(tokens: T[]): T[] {
   return tokens.filter((token) => !token.hidden);
 }
 
-// An area effect as the table sees it: the GM's seat is sent every creature
-// the blast caught, and one the GM hides would have its save called out over
-// an empty square (area-fx-view.ts marks them).
+// Only part of a blast may be visible on the TV. A direct spell needs
+// both ends, or the beam would point to a creature only the GM can see.
 export function tableFx(events: FxEvent[]): FxEvent[] {
-  return events.map((fx) => {
-    const hides = new Set(fx.tableHides ?? []);
-    if (!hides.size || !Array.isArray(fx.to) || !Array.isArray(fx.toTokenId)) {
+  return events.flatMap((fx) => {
+    const hides = new Set(fx.tableHides);
+    if (!hides.size) {
       return fx;
+    }
+    if (!Array.isArray(fx.to) || !Array.isArray(fx.toTokenId)) {
+      return [];
     }
     const ids = fx.toTokenId;
     const shown = <T>(row: T[]): T[] => row.filter((_, index) => !hides.has(ids[index]));
-    const plain: FxEvent = {
-      ...fx,
-      to: shown(fx.to),
-      toTokenId: shown(ids),
-      ...(fx.outcomes ? { outcomes: shown(fx.outcomes) } : {}),
-      ...(fx.amounts ? { amounts: shown(fx.amounts) } : {}),
-      ...(fx.landings ? { landings: shown(fx.landings) } : {}),
-    };
+    const plain: FxEvent = { ...fx, to: shown(fx.to), toTokenId: shown(ids) };
+    if (fx.outcomes) plain.outcomes = shown(fx.outcomes);
+    if (fx.amounts) plain.amounts = shown(fx.amounts);
+    if (fx.landings) plain.landings = shown(fx.landings);
     delete plain.tableHides;
     if (fx.fromTokenId && hides.has(fx.fromTokenId)) {
       delete plain.from;

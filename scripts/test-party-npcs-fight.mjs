@@ -4,7 +4,7 @@
 // prisoners stood around the fire: they shouted orders, nobody could strike
 // them, and none of them took a turn.
 import assert from "node:assert/strict";
-import { openWorld } from "./lib/enforce-world.mjs";
+import { clearDice, dice, openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 
 const { test, finish } = suite("test-party-npcs-fight");
@@ -63,6 +63,7 @@ await test("what the fight did to an ally is what their record says after it", (
   assert.equal(logic.stateAfterFight(up, { status: "dead", currentHp: 0 }).condition, "dead");
   assert.equal(logic.stateAfterFight(up, { status: "alive", currentHp: 0 }).condition, "unconscious");
   assert.equal(logic.stateAfterFight(up, { status: "alive", currentHp: 4 }), up);
+  assert.equal(logic.stateAfterFight({ ...up, condition: "unconscious" }, { status: "alive", currentHp: 4 }).condition, "up", "healed in the fight");
 });
 
 await test("the NPCs who travel with the party open a fight beside the heroes, not on a spawn spot across the board", async () => {
@@ -128,8 +129,17 @@ await test("a turn of the captain's nobody played is a plain attack on the wolf;
   const rows = encounters.listEnemies(fight.id);
   const mara = rows.find((row) => row.displayName === "Capitana Mara");
   // Arc run 2026-12-28: three allies held back in every round of every fight.
+  // Side by side with the wolf: the board is drawn from the fight's own id,
+  // and on some a wall hides the wolf from anywhere she can walk to this turn.
+  const tokenOf = (row) => listTokens(getBattleMapForEncounter(fight.id).id).find((token) => token.refId === row.id);
+  moveToken(tokenOf(mara).id, 8, 8, 0);
+  moveToken(tokenOf(rows.find((row) => row.slug === "wolf")).id, 9, 8, 0);
   const sheets = world.sheets();
+  // Her d20: a miss, so the wolf is alive for the next case. A hard enough
+  // hit kills it and the fight is over.
+  dice(2);
   onPersonsTurn(world.campaign(), (turn) => tools.autoActSkippedEnemies(world.campaign(), turn, world.encounter(), [mara.id], sheets, new Map(sheets.map((sheet) => [sheet.id, sheet]))));
+  assert.equal(clearDice(), 0, "her attack took the die");
   const { listRecentMessages } = await import("../src/lib/db/messages.ts");
   const note = listRecentMessages(world.campaignId, 5).map((message) => message.content).find((content) => /resolve automatically/.test(content)) ?? "";
   assert.match(note, /Capitana Mara attacks Wolf with /, note);

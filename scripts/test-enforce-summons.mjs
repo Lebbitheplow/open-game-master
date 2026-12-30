@@ -1022,5 +1022,25 @@ await test("A standing companion its holder has not made is named in GAME STATE 
   world.close();
 });
 
+// The steel defender is built out of a fight (src/lib/dm/summon-defender.ts),
+// and its card stayed open through one: every play was refused.
+await test("Steel Defender's card is shut while a fight is on, as use_resource refuses it there, and open out of one.", async () => {
+  const { deriveHand, FRESH_TURN } = await import("../src/lib/battlemap/hand.ts");
+  const { combatKit } = await import("./lib/enforce-combat.mjs");
+  const world = await openWorld();
+  const kit = await combatKit(world);
+  const smith = world.addHero({ class: "artificer", subclass: "Battle Smith", level: 3, maxHp: 24 });
+  const card = (table) => deriveHand(world.sheet(smith.id), { ...FRESH_TURN, table }, {}).find((entry) => entry.intent.card === "feature" && entry.intent.resourceId === "Steel Defender");
+  assert.equal(card(null).disabled, null, `out of a fight: ${card(null).disabled}`);
+  await kit.fight(1, { heroFaces: { [smith.id]: 19 } });
+  kit.giveTurn(smith.id);
+  const fight = { round: 1, orderReady: true, acting: { id: smith.id, name: world.sheet(smith.id).name }, surprised: { acting: [], reacting: [] } };
+  assert.match(card(fight).disabled ?? "", /rebuilt after the fight/, "open in the middle of a fight");
+  assert.equal(card(fight).spent, false);
+  const refused = await world.invoke("use_resource", { characterId: smith.id, resource: "Steel Defender", reason: "test" });
+  assert.match(refused.error ?? "", /cannot be made in the middle of one/, JSON.stringify(refused));
+  world.close();
+});
+
 closeTables();
 finish();

@@ -108,7 +108,11 @@ export function readAskRecord(raw: string): Record<string, unknown> | null {
 export function parseAskJson(raw: string, asked: AskScope | "auto"): AskResult | null {
   const record = readAskRecord(raw);
   if (!record) {
-    return null;
+    // A model that answers in plain prose has still answered: one local model
+    // in eight did, and the player was told to ask again. Anything with a
+    // brace or a fence in it is broken JSON, which nobody should read.
+    const prose = /[{}`]/.test(raw ?? "") ? "" : asString(raw, 4_000);
+    return prose ? { answer: prose, citations: [], scope: filedScope(asked) } : null;
   }
   const answer = asString(record.answer, 4_000);
   if (!answer) {

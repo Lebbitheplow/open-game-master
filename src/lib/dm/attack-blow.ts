@@ -158,7 +158,9 @@ function landSwing(
     notes.push("Enfeebled: a Strength weapon attack deals half damage");
   }
   const hitLog = isSheetFoe(enemy) ? openLastHit(campaign.id, enemy.id) : null;
-  emitAttackFx(campaign.id, attackStage(campaign.id, sheet, enemy), { hit: true, crit, ranged: record.ranged === true, damage: dealt, damageType: record.damageType ?? "", visibility });
+  emitAttackFx(campaign, attackStage(campaign.id, sheet, enemy), {
+    hit: true, crit, ranged: record.ranged === true, damage: dealt, damageType: record.damageType ?? "", visibility,
+  }, roll.visibility === "public" && toHit ? record : undefined);
   // Death Strike: a surprised creature's failed save doubles the blow.
   const doubled = deathStrikeDoubles({ campaignId: campaign.id, turn: scene.turn, encounter, sheet, enemy, notes });
   let applied = land(dealt, ask.riders, crit, critExtraDice, doubled);

@@ -3209,7 +3209,7 @@
     "is": "held",
     "by": "src/lib/dm/spell-thief.ts (reaction-counters.ts, on the cast record)",
     "probe": "scripts/test-enforce-sweep-clauses-martial-rogue.mjs: spell-thief-steals",
-    "note": "The caster's own casting of the stolen spell is marked (spell stolen) for the GM, who plays the creature's spells.",
+    "note": "The caster's own casting of the stolen spell is refused while its mark (spell stolen) lasts: src/lib/dm/enemy-casting.ts, casting-answered.ts.",
     "read_only": true,
     "stopped": "not run: no probe of this sweep stages it"
    },

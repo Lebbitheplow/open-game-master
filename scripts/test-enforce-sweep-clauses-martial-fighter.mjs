@@ -225,6 +225,123 @@ const d20sOf = (log) => log.filter((die) => die.sides === 20).map((die) => die.f
     world.patch(archer.id, { equipment: BOW.equipment });
   });
 
+  // "The creature hit and every other creature within 10 feet of it take 2d6
+  // force damage": foes and friends alike, and no one past 10 feet.
+  await test("Bursting Arrow bursts on every other creature within 10 feet of the one hit, friend or foe, and on none farther", async () => {
+    knows(archer, ["Bursting", "Piercing"]);
+    const foes = await stage(archer, { enemies: 4, cast: [[champion, 8, 6]] });
+    [[8, 5], [9, 5], [10, 5], [11, 5]].forEach(([x, y], at) => kit.place(foes[at].id, x, y));
+    assert.equal((await swing(archer, foes[0], [15, 4], { weapon: "Longbow" })).ok, true);
+    const before = [...foes.map((enemy) => foe(enemy).currentHp), sheet(champion).currentHp, sheet(archer).currentHp];
+    const out = await spend(archer, "Arcane Shot", { variant: "bursting", targetEnemyId: foes[0].id }, [3, 4]);
+    assert.equal(out.ok, true, out.error);
+    const after = [...foes.map((enemy) => foe(enemy).currentHp), sheet(champion).currentHp, sheet(archer).currentHp];
+    // The one hit, the foes 5 and 10 feet from it and the ally beside it; not the foe 15 feet from it, nor the archer 15 feet off.
+    assert.deepEqual(before.map((hp, at) => hp - after[at]), [7, 7, 7, 0, 7, 0], show(out));
+  });
+
+  // "The arrow flies in a line 30 feet long through everything. Each creature
+  // in it makes a Dexterity save."
+  await test("Piercing Arrow catches the creatures on its line out to 30 feet, none past it or beside it, and is not loosed at a creature named beyond the line", async () => {
+    knows(archer, ["Bursting", "Piercing"]);
+    world.patch(archer.id, { equipment: BOW.equipment });
+    const foes = await stage(archer, { enemies: 4 });
+    // The archer at (5, 5): the one named 15 feet off, one behind it at 25 feet, one at 35 feet, one off the line.
+    [[8, 5], [10, 5], [12, 5], [9, 7]].forEach(([x, y], at) => kit.place(foes[at].id, x, y));
+    const out = await spend(archer, "Arcane Shot", { variant: "piercing", targetEnemyId: foes[0].id }, 2);
+    assert.equal(out.ok, true, out.error);
+    assert.deepEqual(foes.map((enemy) => foe(enemy).currentHp < 300), [true, true, false, false], show(out));
+    // "Each creature in it": a friend on the line saves as the foes do, with
+    // their own save, and takes the arrow or half of it; a friend beside the
+    // line and the archer take none.
+    const beside = hero("fighter", "Champion", 7);
+    const mixed = await stage(archer, { enemies: 1, cast: [[champion, 7, 5], [beside, 7, 7]] });
+    kit.place(mixed[0].id, 8, 5);
+    const dex = srd.computeSheetDerived(sheet(archer)).abilityMods.dex;
+    const hpOf = () => [sheet(champion).currentHp, sheet(beside).currentHp, sheet(archer).currentHp];
+    let hp = hpOf();
+    // The arrow's 1d8 and the 1d6, the goblin's save, then the friend's: a 1 fails.
+    const failed = await spend(archer, "Arcane Shot", { variant: "piercing", targetEnemyId: mixed[0].id }, [5, 4, 1, 1]);
+    assert.equal(failed.ok, true, failed.error);
+    assert.deepEqual(hpOf().map((now, at) => hp[at] - now), [5 + dex + 4, 0, 0], `a friend on the line who failed the save: ${show(failed)}`);
+    assert.match(JSON.stringify(failed.result.struck), new RegExp(`${sheet(champion).name} fails the Dexterity save`), "the result does not name the friend caught");
+    kit.freshRound();
+    kit.giveTurn(archer.id);
+    hp = hpOf();
+    const made = await spend(archer, "Arcane Shot", { variant: "piercing", targetEnemyId: mixed[0].id }, [5, 4, 1, 20]);
+    assert.equal(made.ok, true, made.error);
+    assert.deepEqual(hpOf().map((now, at) => hp[at] - now), [Math.floor((5 + dex) / 2) + 2, 0, 0], `a friend on the line who made the save: ${show(made)}`);
+    world.patch(archer.id, { equipment: BOW.equipment.map((item) => (item.name === "Arrows" ? { ...item, qty: 19 } : item)) });
+    const far = await stage(archer, { enemies: 2 });
+    // The one named 40 feet off, another on the way to it at 15 feet.
+    [[13, 5], [8, 5]].forEach(([x, y], at) => kit.place(far[at].id, x, y));
+    const refused = await spend(archer, "Arcane Shot", { variant: "piercing", targetEnemyId: far[0].id }, 2);
+    assert.equal(refused.ok, false, `a Piercing Arrow reached a creature 40 feet off: ${show(refused)}`);
+    assert.match(refused.error ?? "", /a line 30 feet long.*stands 40 feet off.*Nothing was spent\./);
+    assert.equal(used(archer, "sub_arcane_shot"), 0, "the refusal spent a use");
+    assert.deepEqual(far.map((enemy) => foe(enemy).currentHp), [300, 300], "the refusal hurt a creature");
+    assert.equal(sheet(archer).equipment.find((item) => item.name === "Arrows")?.qty, 19, "the refusal took an arrow: one left the quiver for the shot before it");
+    assert.ok(!world.encounter().turnBudget?.attacksMade, "the refusal took an attack");
+  });
+
+  // The line and the burst take whoever stands there: a creature the size of a
+  // cart, one down at 0 hit points, a wolf out on its own; and not a wolf
+  // left behind by the friend the arrow caught.
+  await test("Piercing Arrow's line counts its 30 feet in squares on a diagonal, and takes every square a Large creature fills", async () => {
+    knows(archer, ["Bursting", "Piercing"]);
+    world.patch(archer.id, { equipment: BOW.equipment });
+    const foes = await stage(archer, { enemies: 3 });
+    kit.place(archer.id, 2, 2);
+    // 30 feet off on the diagonal, one 25 feet off before it, and a Large one
+    // whose far square alone is on the line.
+    [[8, 8], [7, 7], [4, 3]].forEach(([x, y], at) => kit.place(foes[at].id, x, y));
+    kit.setEnemy(foes[2].id, { stats: { size: "Large" } });
+    const near = await spend(archer, "Arcane Shot", { variant: "piercing", targetEnemyId: foes[2].id }, 2);
+    assert.equal(near.ok, true, near.error);
+    kit.freshRound();
+    kit.giveTurn(archer.id);
+    foes.forEach((enemy) => kit.setEnemy(enemy.id, { currentHp: 300 }));
+    const out = await spend(archer, "Arcane Shot", { variant: "piercing", targetEnemyId: foes[0].id }, 2);
+    assert.equal(out.ok, true, out.error);
+    assert.deepEqual(foes.map((enemy) => foe(enemy).currentHp < 300), [true, true, true], show(out));
+  });
+
+  await test("Piercing Arrow and Bursting Arrow take a friend down at 0 hit points and a pet on the square it stands in, and no pet left elsewhere", async () => {
+    const { petRef } = await import("../src/lib/battlemap/pet-ref.ts");
+    const wolf = (name) => ({ name, kind: "beast_companion", form: "wolf", hp: 60, maxHp: 60, ac: 13, speed: 40, attacks: [], notes: "" });
+    const pets = () => sheet(champion).pets.map((pet) => 60 - pet.hp);
+    knows(archer, ["Bursting", "Piercing"]);
+    world.patch(archer.id, { equipment: BOW.equipment });
+    const field = async () => {
+      world.patch(champion.id, { pets: [wolf("Ash"), wolf("Birch")] });
+      const [enemy] = await stage(archer, { enemies: 1, cast: [[champion, 7, 5]] });
+      kit.place(enemy.id, 8, 5);
+      kit.place(petRef(champion.id, "Ash"), 9, 5);
+      kit.place(petRef(champion.id, "Birch"), 7, 12);
+      world.patch(champion.id, { currentHp: 0, conditions: ["unconscious"], deathSaves: { successes: 0, failures: 0 } });
+      return enemy;
+    };
+    try {
+      const pierced = await spend(archer, "Arcane Shot", { variant: "piercing", targetEnemyId: (await field()).id }, 2);
+      assert.equal(pierced.ok, true, pierced.error);
+      assert.ok(sheet(champion).deathSaves.failures > 0, `the friend at 0 hit points: ${show(pierced)}`);
+      assert.ok(pets()[0] > 0, `the wolf on the line: ${show(pierced)}`);
+      assert.equal(pets()[1], 0, `the wolf 35 feet away: ${show(pierced)}`);
+      assert.match(JSON.stringify(pierced.result.struck), /Ash (fails|makes) the Dexterity save/);
+      const struck = await field();
+      assert.equal((await swing(archer, struck, [15, 4], { weapon: "Longbow" })).ok, true);
+      // The burst kills the creature it is loosed on, and still reaches the rest.
+      kit.setEnemy(struck.id, { currentHp: 1 });
+      const burst = await spend(archer, "Arcane Shot", { variant: "bursting", targetEnemyId: struck.id }, [3, 4]);
+      assert.equal(burst.ok, true, burst.error);
+      assert.equal(foe(struck).status, "dead");
+      assert.ok(sheet(champion).deathSaves.failures > 0, `the friend at 0 hit points: ${show(burst)}`);
+      assert.deepEqual(pets(), [7, 0], show(burst));
+    } finally {
+      world.patch(champion.id, { pets: [], currentHp: sheet(champion).maxHp, conditions: [], deathSaves: { successes: 0, failures: 0 } });
+    }
+  });
+
   await probe("arcane-shot-once-per-turn", async () => {
     knows(archer, ["Bursting", "Shadow"]);
     const [enemy] = await stage(archer);

@@ -3,10 +3,11 @@ import type { Locale } from "../i18n/translate.ts";
 import { describeContentEntry } from "@/lib/help";
 import { DAMAGE_TYPE_BLURBS, WEAPON_PROPERTY_BLURBS } from "@/lib/help/terms";
 import { translate } from "@/lib/messages-logic";
-import { armorNamed, rowArmor, type SrdArmor } from "@/lib/srd/armor";
+import { armorNamed, armorOfRow, rowArmor, type SrdArmor, type WornArmor } from "@/lib/srd/armor";
 import { formatPrice, packCostCopper, priceText } from "@/lib/srd/currency";
 import { magicItemBonus, withoutBonus } from "@/lib/srd/item-row";
-import { weaponNamed, type SrdWeapon } from "@/lib/srd/weapons";
+import { gearDefFor } from "@/lib/srd/magic-gear";
+import { matchWeapon, weaponNamed, type SrdWeapon } from "@/lib/srd/weapons";
 
 // The ⓘ card for a carried thing. An item's facts are scattered: the Open5e
 // v1 tables give a Longsword's die and a Plate's AC but no prose and (for
@@ -257,6 +258,8 @@ export function buildItemSheet(
   let weapon: ItemSheet["weapon"] = null;
   let type: string | null = null;
   let srdArmor: SrdArmor | null = null;
+  let worn: WornArmor | null = null;
+  let wielded: SrdWeapon | null = null;
 
   const brewArmor = homebrew?.armor as SrdArmor | undefined;
   const brewWeapon = homebrew?.weapon as SrdWeapon | undefined;
@@ -277,6 +280,14 @@ export function buildItemSheet(
   } else if (packWeapon) {
     weapon = weaponFromPack(packWeapon, bonus, t);
     type = asType(str(packWeapon, "category")) || "Weapon";
+  } else if (magic && !homebrew && (worn = armorOfRow({ name, slug: str(magic, "slug") || undefined, attuned: true }))) {
+    // A magic suit as the engine wears it, with what its magic changes: "Agile
+    // Half Plate" lets three of Dexterity through, and its card said nothing of
+    // its Armor Class at all.
+    srdArmor = worn.armor;
+    armor = armorFromSrd(worn.armor, worn.bonus, t);
+  } else if (magic && !homebrew && (wielded = matchWeapon({ name, slug: str(magic, "slug") || undefined }))) {
+    weapon = weaponFromSrd(wielded, Math.max(bonus, gearDefFor({ name, slug: str(magic, "slug") || undefined })?.weapon?.bonus ?? 0), t);
   } else if ((srdArmor = armorNamed(name))) {
     armor = armorFromSrd(srdArmor, bonus, t);
     type = srdArmor.category === "shield" ? "Shield" : `${capitalize(srdArmor.category)} armor`;

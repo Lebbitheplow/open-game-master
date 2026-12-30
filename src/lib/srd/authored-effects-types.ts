@@ -1236,7 +1236,7 @@ export type ReactionDoes =
   // `also`: conditions laid with it that end with it, and `saveEnds`: the
   // creature saves again at the end of each of its turns, one roll ending them
   // all (the Stone Rune's charm: incapacitated, speed 0, for a minute).
-  | { kind: "save_condition"; save: Ability; dcAbility: Ability | "spell"; condition: string; rounds?: number; variants?: Record<string, string>; pullFeet?: number; attackWithin?: number; also?: string[]; saveEnds?: true }
+  | { kind: "save_condition"; save: Ability; dcAbility: Ability | "spell"; condition: string; maxSize?: string; rounds?: number; variants?: Record<string, string>; pullFeet?: number; attackWithin?: number; also?: string[]; saveEnds?: true }
   // The holder gains a condition (Tokens of the Departed's soul trinket).
   | { kind: "gain_condition"; condition: string; rounds: number }
   // The attack's die is lowered by a die (Bend Luck).
@@ -1292,7 +1292,8 @@ export type AuthoredReaction = {
   // attacker (Warding Flare). On a board, line of sight decides; off one, it
   // is open. "both": the attacker and the ally it struck (Warding Flare with
   // Improved Flare: "a creature you can see within 30 feet attacks ... a
-  // creature other than you that you can see").
+  // creature other than you that you can see"). A creature that has just died
+  // is the "attacker" of a reaction to its death (Tokens of the Departed).
   sees?: "target" | "attacker" | "both";
   does: ReactionDoes;
 };

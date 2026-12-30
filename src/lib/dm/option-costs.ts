@@ -232,8 +232,7 @@ const WORDS: Record<HeldOption["cost"], string> = {
   ritual: "an hour's ritual",
 };
 
-// The Channel Divinity options the sheet holds with their costs, for a call
-// that names none in a fight.
-export function channelOptionsHeld(sheet: OptionSheet): string[] {
-  return channelOptions(sheet).map((option) => `${option.name} (${WORDS[option.cost]})`);
+// Channel Divinity options with their costs, for a call that names none.
+export function optionsInWords(options: ReturnType<typeof channelOptions>): string[] {
+  return options.map((option) => `${option.name} (${WORDS[option.cost]})`);
 }

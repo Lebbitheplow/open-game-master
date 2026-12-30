@@ -43,6 +43,13 @@ test("a tag a block prints in brackets is no part of the name an author writes",
   assert.deepEqual(attacksNamed("It opens with its fire breath.", [{ name: "Bite" }, breath]), [breath]);
 });
 
+test("a magic weapon's bonus is no part of the name an author writes", () => {
+  const placed = { name: "Longsword +1" };
+  const printed = { name: "+1 Shortbow" };
+  assert.deepEqual(names(attacksNamed("Shortbows from the wall, then the longsword.", [placed, printed])), ["+1 Shortbow", "Longsword +1"]);
+  assert.equal(preferredAttack("Longsword to the end.", [printed, placed], { lands: () => true, rangedOnly: () => false, beside: false }), placed);
+});
+
 test("two names found at one place keep the longer, and the block's order settles a tie", () => {
   const thrown = { name: "Dagger Throw" };
   const dagger = { name: "Dagger" };

@@ -369,12 +369,18 @@ export function skinById(id: string): Skin | undefined {
   return SKINS.find((s) => s.id === id);
 }
 
+// The setting, when it has skins of its own; null for the fantasy ones and for
+// one nobody painted.
+function settingWithSkins(genre: string | null | undefined): string | null {
+  const setting = (genre || "").toLowerCase().replace(/-/g, "_");
+  return GENRES.includes(setting) ? setting : null;
+}
+
 // The id of the skin a map wears when nobody chose one: the setting's skin for
 // that theme, then any skin of the setting, then the fantasy skin for the
 // theme. Fantasy settings and unknown ones have no skins of their own.
 export function defaultSkinFor(genre: string | null | undefined, theme: string | null | undefined): string {
-  const setting = (genre || "").toLowerCase().replace(/-/g, "_");
-  const own = GENRES.includes(setting) ? setting : null;
+  const own = settingWithSkins(genre);
   if (own) {
     const exact = SKINS.find((s) => s.genre === own && s.theme === theme);
     if (exact) return exact.id;
@@ -465,6 +471,37 @@ export function mapSkinKey(skin: MapSkin | null | undefined): string {
   return `${own.id}:${SKIN_CHARS.map((char) => own.bind[char] ?? "").join(",")}`;
 }
 
+// The scenes with a skin made for them. A theme is only as fine as "interior"
+// or "field", whose defaults are the stone dungeon and a flowering meadow: a
+// brawl in a taproom was fought among weapon racks and cannons, and one in the
+// desert, the snow or on a volcano among daisies. A scene missing here has no
+// skin nearer to it than its theme's default.
+const SKIN_BY_SCENE = new Map<string, string>([
+  ["dungeon", "stone-dungeon"],
+  ["crypt", "sunken-crypt"],
+  ["sewer", "sewer"],
+  ["ruins", "overgrown-ruin"],
+  ["temple", "temple"],
+  ["library", "temple"],
+  ["tavern", "tavern"],
+  ["tavern_quiet", "tavern"],
+  ["arcane", "laboratory"],
+  ["haunted_house", "hr-manor"],
+  ["ship", "ship-deck"],
+  ["desert", "desert"],
+  ["tundra", "frozen"],
+  ["snowstorm", "frozen"],
+  ["volcano", "volcanic-deep"],
+  ["infernal", "volcanic-deep"],
+]);
+
+// The skin made for a scene, or null for the theme's default. A setting with
+// skins of its own keeps them: its bar is no fantasy taproom.
+export function sceneSkin(genre: string | null | undefined, scene: string | null | undefined): MapSkin | null {
+  const id = settingWithSkins(genre) ? undefined : SKIN_BY_SCENE.get(scene ?? "");
+  return id ? { id, bind: {} } : null;
+}
+
 // The skin a map is painted with: the one it names (else the default for its
 // setting and theme) with its overrides laid over. `catalogue` maps a
 // material id to its category; when given, an override that is not in it, or
@@ -512,8 +549,7 @@ export function skinChoices(genre: string | null | undefined, t?: T): Array<{ gr
     "Other settings": "Other settings",
   };
   const word = (key: string): string => (t ? t(key) : GROUP_EN[key] ?? key);
-  const setting = (genre || "").toLowerCase().replace(/-/g, "_");
-  const own = GENRES.includes(setting) ? setting : null;
+  const own = settingWithSkins(genre);
   const groups: Array<{ group: string; skins: Skin[] }> = [];
   if (own) {
     groups.push({ group: word("This setting"), skins: SKINS.filter((s) => s.genre === own) });

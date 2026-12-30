@@ -6,6 +6,7 @@ import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter, getEnemy, type Encounter } from "@/lib/db/encounters";
 import { getTokenByRef } from "@/lib/db/battle-maps";
+import { setEnemyKit } from "@/lib/db/enemy-form";
 import { getCurrentLocation } from "@/lib/db/locations";
 import { listRecentMessages } from "@/lib/db/messages";
 import { listRecentAudit } from "@/lib/db/sheet-audit";
@@ -23,6 +24,7 @@ import { tokenFootprint } from "@/lib/dm/board-reach";
 import type { TurnBudget } from "@/lib/dm/action-budget";
 import { hasFastHands } from "@/lib/dm/bonus-routes";
 import { canAct } from "@/lib/dm/can-act";
+import { withoutDropped } from "@/lib/dm/carried-logic";
 import { heldTurnRefusal } from "@/lib/dm/held-turn";
 import { resolveEnemyRef, unknownEnemyRef } from "@/lib/dm/enemy-damage";
 import { gearKindOf, holdIfFree, inHand, spendInteraction } from "@/lib/dm/gear-hands";
@@ -356,13 +358,19 @@ export function enemyHandles(
     if (held) {
       moveDroppedItem(held.id, { mapId: map && token ? map.id : null, x: token?.x ?? null, y: token?.y ?? null, heldByEnemy: null });
     } else {
+      // Or a magic item it carries (carried-logic.ts, issue 1500): on the
+      // ground now, and not on it for the fight's end to tell again.
+      const own = withoutDropped(enemy.stats, itemName);
+      if (own) {
+        setEnemyKit(enemy.id, own.stats, enemy.displayName);
+      }
       insertDroppedItem({
         campaignId: campaign.id,
         mapId: map && token ? map.id : null,
         x: token?.x ?? null,
         y: token?.y ?? null,
         place: placeName(campaign.id),
-        item: { name: fitItemName(itemName), qty, ...facts },
+        item: own ? { name: fitItemName(own.item.name), qty: 1, ...(own.item.slug ? { slug: own.item.slug } : {}) } : { name: fitItemName(itemName), qty, ...facts },
         droppedBy: enemy.displayName,
       });
     }

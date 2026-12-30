@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 import { NumberStepper } from "@/components/ui/NumberStepper";
 import { Select } from "@/components/ui/Select";
 import { MAP_SIZE, MAP_THEMES, type MapTheme } from "@/lib/battlemap/generate";
-import { skinById, skinChoices, skinFor, defaultSkinFor, type MapSkin } from "@/lib/battlemap/skins";
+import { skinById, skinChoices, SKINS, type MapSkin } from "@/lib/battlemap/skins";
 import { TILE_FEET, type AmbientLight } from "@/lib/battlemap/types";
 import { Chip, FinePrint, PanelHead, RangeRow, mapButton, mapInput, skinSwatches } from "@/app/campaigns/[campaignId]/mapUi";
 import { useCatalogue, useMapThumb, type Catalogue } from "@/app/campaigns/[campaignId]/useMapPaint";
@@ -20,7 +20,9 @@ import {
   dieSpins,
   explainForgeT,
   floodTotalMs,
+  forgeDefaultSkin,
   forgeOutcome,
+  forgeSkin,
   freshSeed,
   pushHistory,
   themeWord,
@@ -45,8 +47,8 @@ import { useT } from "@/lib/locale";
 
 type Entry = { roll: ForgeRoll; map: ForgeMap };
 
-function ThemeSwatch({ theme, genre, catalogue }: { theme: MapTheme; genre: string | null | undefined; catalogue: Catalogue | null }) {
-  const pictures = useMemo(() => skinSwatches(skinFor(genre, theme), catalogue), [genre, theme, catalogue]);
+function ThemeSwatch({ theme, scene, genre, catalogue }: { theme: MapTheme; scene: string; genre: string | null | undefined; catalogue: Catalogue | null }) {
+  const pictures = useMemo(() => skinSwatches(skinById(forgeDefaultSkin(genre, { scene, theme })) ?? SKINS[0], catalogue), [genre, scene, theme, catalogue]);
   // Floor, wall, water, rough: the four that say what kind of place it is.
   return (
     <span aria-hidden="true" className="grid size-7 grid-cols-2 overflow-hidden rounded-[5px] border border-black/50">
@@ -190,6 +192,9 @@ export function MapForge({
     }
   }
 
+  // The library's maps wear what is picked here; the studio's board is the
+  // server's to say.
+  const wears = (entry: Entry) => (library ? forgeSkin(genre, entry.roll, skin) : (entry.map.skin ?? null));
   const rollOne = () => show({ ...settings, ...clampSize(settings.width, settings.height), seed: freshSeed() }, 1);
   function restore(entry: Entry) {
     setSettings({ width: entry.roll.width, height: entry.roll.height, theme: entry.roll.theme, ambient: entry.roll.ambient, scene: entry.roll.scene });
@@ -282,7 +287,7 @@ export function MapForge({
                       : "border-stone-800 bg-stone-950/40 text-stone-300 hover:border-stone-600",
                   )}
                 >
-                  <ThemeSwatch theme={option} genre={genre} catalogue={catalogue} />
+                  <ThemeSwatch theme={option} scene={settings.scene} genre={genre} catalogue={catalogue} />
                   <span className="text-[11px]">{themeWord(option, t)}</span>
                 </button>
               ))}
@@ -344,7 +349,7 @@ export function MapForge({
                 onChange={(id) => setSkin({ id, bind: {} })}
                 className="w-full"
                 options={[
-                  { value: "", label: t("Default: {name}", { name: t(skinById(defaultSkinFor(genre, theme))?.name ?? "Stone dungeon") }) },
+                  { value: "", label: t("Default: {name}", { name: t(skinById(forgeDefaultSkin(genre, settings))?.name ?? "Stone dungeon") }) },
                   ...skinGroups.flatMap((group) => group.skins.map((option) => ({ value: option.id as string, label: option.name, group: group.group }))),
                 ]}
               />
@@ -442,7 +447,7 @@ export function MapForge({
             <ForgePreview
               map={shown.map}
               genre={genre}
-              skin={library ? skin : null}
+              skin={wears(shown)}
               seedKey={`forge:${shown.roll.seed}`}
               rollId={shown.rollId}
               stretch={shown.stretch}
@@ -496,7 +501,7 @@ export function MapForge({
                     key={`${entry.roll.seed}-${entry.roll.width}x${entry.roll.height}-${entry.roll.theme}-${entry.roll.ambient}-${entry.roll.scene}`}
                     entry={entry}
                     genre={genre}
-                    skin={library ? skin : null}
+                    skin={wears(entry)}
                     active={shown?.roll === entry.roll}
                     onRestore={() => restore(entry)}
                   />

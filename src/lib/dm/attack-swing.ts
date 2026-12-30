@@ -33,7 +33,8 @@ import { spendCombatDie } from "@/lib/dm/ar-wbf-bard-dice";
 import { breakConcentration } from "@/lib/dm/concentration";
 import { critDamageExpression } from "@/lib/dm/encounter-logic";
 import { tryParry } from "@/lib/dm/enemy-reactions";
-import { publishFx, tokenPosition } from "@/lib/dm/fx";
+import { tokenPosition } from "@/lib/dm/fx";
+import { captureDirectFx, publishDirectFx } from "@/lib/dm/resolved-area-fx";
 import { gearHitWithoutDamage } from "@/lib/dm/gear-weapon-hit";
 import { claimHitRiders } from "@/lib/dm/pc-attack-damage";
 import { applyRiderCondition, clearHitSpent, openCurvingShot, spendOnHit } from "@/lib/dm/pc-attack-riders";
@@ -261,14 +262,14 @@ export function missSwing(scene: SwingScene, record: AttackRecord, judged: Judge
   if (curving) {
     notes.push(curving);
   }
-  emitAttackFx(campaign.id, attackStage(campaign.id, sheet, enemy), {
+  emitAttackFx(campaign, attackStage(campaign.id, sheet, enemy), {
     hit: false,
     crit: false,
     fumble: judged.natural1,
     ranged: record.ranged === true,
     damageType: record.damageType ?? "",
     visibility,
-  });
+  }, record);
   const fresh = getFoe(enemy.id);
   // The half a miss deals is rolled too: a held Destructive Wrath takes it
   // when it is lightning or thunder.
@@ -316,7 +317,7 @@ export function hitSwing(scene: SwingScene, record: AttackRecord, judged: Judged
   // The net deals no damage: a hit restrains a creature that is Large or
   // smaller and can be restrained at all.
   if (record.special === "net") {
-    emitAttackFx(campaign.id, stage, { hit: true, crit: false, ranged: true, damageType: "", visibility });
+    emitAttackFx(campaign, stage, { hit: true, crit: false, ranged: true, damageType: "", visibility });
     // Its own source, so breaking or cutting the net ends this restraint
     // and no other (net-hold.ts).
     const held = applyRiderCondition(campaign, getFoe(enemy.id) ?? enemy, "restrained", { maxSize: "Large", meta: { source: NET_HOLD } });
@@ -358,7 +359,7 @@ export function hitSwing(scene: SwingScene, record: AttackRecord, judged: Judged
   // water on a creature neither fiend nor undead (gear-weapon-hit.ts).
   const markOnly = record.gearWeapon ? gearHitWithoutDamage(campaign, getFoe(enemy.id) ?? enemy, record.gearWeapon) : null;
   if (markOnly) {
-    emitAttackFx(campaign.id, stage, { hit: true, crit: false, ranged: record.ranged === true, damageType: record.damageType ?? "", visibility });
+    emitAttackFx(campaign, stage, { hit: true, crit: false, ranged: record.ranged === true, damageType: record.damageType ?? "", visibility });
     pushLine(notes, finishSwing(scene, record, { hit: true, damage: 0 }));
     return { done: { damage: 0, ...(record.damageType ? { damageType: record.damageType } : {}), note: markOnly } };
   }
@@ -539,14 +540,18 @@ export function attackStage(campaignId: string, sheet: CharacterSheet, enemy: En
 }
 
 export function emitAttackFx(
-  campaignId: string,
+  campaign: Campaign,
   stage: AttackStage,
   outcome: { hit: boolean; crit: boolean; fumble?: boolean; ranged: boolean; damage?: number; damageType?: string; visibility: RollVisibility },
+  record?: AttackRecord,
 ) {
   if (!stage) {
     return;
   }
   // Damage to an enemy is a DM secret; the client strips the number for seats
   // without real enemy numbers.
-  publishFx(campaignId, planAttackFx({ ...stage, ...outcome, secretNumbers: true }));
+  const direct = record?.kind === "spell" && outcome.visibility === "public" && record.attackerId && record.targetEnemyId
+    ? captureDirectFx(campaign, record.fxSpell, record.attackerId, record.targetEnemyId)
+    : undefined;
+  publishDirectFx(campaign.id, planAttackFx({ ...stage, ...outcome, spell: direct?.spell, secretNumbers: true }), direct);
 }

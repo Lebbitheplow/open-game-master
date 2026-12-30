@@ -26,7 +26,7 @@ const { autoGroups } = await import("../src/lib/dm/tool-profiles.ts");
 const { profileSignals } = await import("../src/lib/dm/turn-tools.ts");
 
 const court = insertFaction(world.campaignId, { name: "The Reed Court", goal: "Own the ferry", attitude: "wary", power: 2, tags: [] });
-const guild = insertFaction(world.campaignId, { name: "Lantern Guild", goal: "", attitude: "neutral", power: 3, tags: [] });
+const guild = insertFaction(world.campaignId, { name: "Lantern Guild", blurb: "Lamps and letters.", goal: "Light the river.", attitude: "neutral", power: 3, tags: [] });
 createNpcFromDraft(world.campaignId, { ...blankDraft(), name: "Marla", factionId: guild.id });
 const pause = () => new Promise((resolve) => setTimeout(resolve, 5));
 const block = () => renderFactionsForPrompt(listFactions(world.campaignId), getParty(world.campaignId).reputation, true, factionAttention(world.campaignId));
@@ -55,6 +55,10 @@ await test("A faction named in recent play since its standing last moved is mark
   assert.equal(adjust("Lantern Guild", 1).ok, true);
   assert.equal(factionAttention(world.campaignId).named.has(guild.id), false);
   assert.doesNotMatch(block(), /named in/);
+  // The party is still at the stall: the guild it just earned regard with is
+  // still told whole, blurb and goal, and still comes before the rest.
+  assert.match(block(), /\n- Lantern Guild \(neutral to the party; the party is noticed to them, \+1\): Lamps and letters\. \| GOAL \(GM-only\): Light the river\./);
+  assert.doesNotMatch(block(), /\n- The Reed Court .*GOAL/);
 });
 
 await test("A step of 0 is refused: it moved nothing and was recorded as standing that fell.", () => {

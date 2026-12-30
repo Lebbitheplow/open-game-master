@@ -123,7 +123,7 @@ const PART_TITLES = { players: "Joueurs", "dungeon-master": "Le maître du jeu",
 const PART_BLURBS = {
   players: "Le Manuel des joueurs, pour tout ce que le SRD en ouvre : créer un héros, jouer, et tous les sorts.",
   "dungeon-master": "Le Guide du Maître, pour tout ce que le SRD en ouvre : les pièges à mener et tous les objets magiques.",
-  monsters: "Le Manuel des monstres, pour tout ce que le SRD en ouvre : tous les blocs de stats, les bêtes, et les gens du monde.",
+  monsters: "Le Manuel des monstres, pour tout ce que le SRD en ouvre : tous les profils, les bêtes, et les gens du monde.",
 };
 
 // The spells chapter groups by level, cantrips first, as the print names

@@ -8,6 +8,8 @@
 // Pure; scripts/test-hand-engine.mjs drives it.
 import { casterStateProblem } from "@/lib/dm/cast-rules";
 import { effectiveSpeed } from "@/lib/dm/condition-logic";
+import { castRefusalLine } from "@/lib/battlemap/cast-refusal-words";
+import { translate, type Locale } from "@/lib/messages-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { attackGate, attacksAllowed, costGate, standingGate, type Gate, type HandTurn } from "@/lib/battlemap/hand-core";
 import { spellNames } from "@/lib/battlemap/hand-spell-names";
@@ -15,24 +17,27 @@ import { turnFromEncounter, type FloorView } from "@/lib/battlemap/hand-table";
 import { thirstingBladeAttacks } from "@/lib/srd/pact-weapon";
 import { autoLoaderOpen } from "@/lib/srd/genre-b-steampunk-attacks";
 
+type T = (key: string, vars?: Record<string, string | number>) => string;
+const enT: T = (key, vars) => translate("en", key, vars);
+
 export type HudGateId = "attack" | "cast" | "dodge" | "dash" | "disengage" | "help";
 
 const first = (...gates: Gate[]): string | null => gates.find((gate) => gate !== null)?.reason ?? null;
 
-export function hudGates(sheet: CharacterSheet, turn: HandTurn): Record<HudGateId, string | null> {
-  const action = (name: string) => first(standingGate(sheet, turn, "action"), costGate("action", turn, sheet, name));
+export function hudGates(sheet: CharacterSheet, turn: HandTurn, t: T = enT): Record<HudGateId, string | null> {
+  const action = (name: string, shown: string) => first(standingGate(sheet, turn, "action", t), costGate("action", turn, sheet, name, t, shown));
   const casting = casterStateProblem(sheet);
   return {
-    attack: first(standingGate(sheet, turn, "attack"), attackGate(turn, attacksAllowed(sheet, turn) + autoLoaderOpen(sheet, null, turn.marks ?? []), sheet, { pact: thirstingBladeAttacks(sheet) > 0 })),
+    attack: first(standingGate(sheet, turn, "attack", t), attackGate(turn, attacksAllowed(sheet, turn) + autoLoaderOpen(sheet, null, turn.marks ?? []), sheet, { pact: thirstingBladeAttacks(sheet) > 0 }, t)),
     cast: spellNames(sheet).length
-      ? first(standingGate(sheet, turn, "cast"), casting ? { reason: casting.error, spent: false } : null)
-      : `${sheet.name} has no spells to cast.`,
-    dodge: action("Dodge"),
+      ? first(standingGate(sheet, turn, "cast", t), casting ? { reason: castRefusalLine(casting.error, t, (t as { locale?: Locale }).locale ?? "en"), spent: false } : null)
+      : t("{name} has no spells to cast.", { name: sheet.name }),
+    dodge: action("Dodge", t("Dodge")),
     dash:
-      action("Dash") ??
-      (effectiveSpeed(sheet.conditions, sheet.speed) === 0 ? "Your speed is 0, so a Dash goes nowhere." : null),
-    disengage: action("Disengage"),
-    help: action("Help"),
+      action("Dash", t("Dash")) ??
+      (effectiveSpeed(sheet.conditions, sheet.speed) === 0 ? t("Your speed is 0, so a Dash goes nowhere.") : null),
+    disengage: action("Disengage", t("Disengage")),
+    help: action("Help", t("Help")),
   };
 }
 
@@ -42,6 +47,7 @@ export function boardHudGates(
   sheet: CharacterSheet,
   encounter: Parameters<typeof turnFromEncounter>[0],
   floor: FloorView,
+  t: T = enT,
 ): Record<HudGateId, string | null> {
-  return hudGates(sheet, turnFromEncounter(encounter, sheet, floor));
+  return hudGates(sheet, turnFromEncounter(encounter, sheet, floor), t);
 }

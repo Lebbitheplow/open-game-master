@@ -28,6 +28,7 @@ const { FEATURE_EFFECTS, effectsFor } = await import("../src/lib/srd/feature-eff
 const { holdsFeature } = await import("../src/lib/srd/trait-rules.ts");
 const { optionsOfKind, optionFeatureName } = await import("../src/lib/srd/options.ts");
 const { attackNamed } = await import("../src/lib/dm/enemy-profile.ts");
+const { plainAttackName } = await import("../src/lib/bestiary/attack-text.ts");
 const { findMonsterAbility, abilityKey, findMonsterSpell } = await import("../src/lib/dm/monster-abilities.ts");
 const { legendaryProfile, pickLairOption, spendLegendaryAction } = await import("../src/lib/dm/legendary-logic.ts");
 const { resolvePrepRef } = await import("../src/lib/dm/prep-logic.ts");
@@ -196,7 +197,9 @@ await test("a pack monster's attacks, abilities, spells and legendary actions: t
       nameOf: (attack) => attack.name,
       find: (name) => attackNamed(stats.attacks, name),
       same: (a, b) => attackKey(a.name) === attackKey(b.name),
-      keysOf: (attack) => new Set([textKey(attack.name), attackKey(attack.name)]),
+      // A magic weapon answers to the plain one it is ("longsword" for a
+      // "+1 Longsword"), which is a whole name of its own.
+      keysOf: (attack) => new Set([textKey(attack.name), attackKey(attack.name), textKey(plainAttackName(attack.name.replace(/\([^)]*\)/g, "")))]),
     });
     const held = [...(stats.specials ?? [])];
     abilities += holdsProperties(`${row.slug} ability`, held, {

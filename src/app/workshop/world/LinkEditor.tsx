@@ -10,8 +10,10 @@ import { LINK_LABELS, VERACITIES, veracityLabel, newId, type Veracity, type Worl
 import type { WorldEntity } from "@/lib/db/world-forge";
 import { EntityAvatar, EntityPicker, typeOf } from "./world-ui";
 import { playFieldOf } from "@/lib/worldforge/play-fields";
+import { isRulerTie } from "@/lib/world/ruler-logic";
 import { useT } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { tieKind } from "@/lib/worldforge/group-ties";
 
 // One link, made or edited. The other end is picked from the world's
 // entries, the words from WorldForge's own set (the family and chain words
@@ -50,11 +52,18 @@ export function LinkEditor({
   const [oneway, setOneway] = useState(link?.oneway ?? false);
   const [rank, setRank] = useState(link?.rank ?? "");
   const [partyKnows, setPartyKnows] = useState(link?.partyKnows === true);
+  const [first, setFirst] = useState(link?.first === true);
   // An older host drops the mark unread, so the box would tick to nothing.
   const capabilities = useCapabilities();
   const offersMark = atTable && hostOffers(capabilities, "partyWeb");
   const target = entities.find((entity) => entity.ref === to) ?? null;
   const ready = Boolean(target && label.trim());
+  // Which of the groups a group serves comes first matters only once it
+  // serves two (src/lib/worldforge/group-ties.ts): with one, that one is.
+  // A false belief is no tie, so it is never first.
+  const servesGroup = target !== null && tieKind({ from: from.ref, to: target.ref, label, veracity }) === "serves";
+  const servesOthers = doc.links.some((other) => other.id !== link?.id && other.from === from.ref && other.to !== to && tieKind(other) === "serves");
+  const offersFirst = servesGroup && servesOthers && hostOffers(capabilities, "groupTies");
 
   return (
     <div className="panel motion-pop rounded-lg p-3" data-tour="world-link-editor">
@@ -135,10 +144,26 @@ export function LinkEditor({
               {t("The region map keeps its own Part of for {name}. This link sets it when you choose it under In play on this entry.", { name: from.name })}
             </p>
           ) : null}
+          {isRulerTie(label, from.shelf, target.shelf) ? (
+            <p className="text-[11px] text-stone-500 @lg:col-span-2" data-testid="world-link-ruler-note">
+              {veracity === "believed"
+                ? t("A false belief names no ruler: the law of this place stays whoever truly rules it.")
+                : t("The ruler is the law in this place and in the places that are part of it, unless one of them names its own ruler.")}
+            </p>
+          ) : null}
           <label className="flex items-center gap-2 text-xs text-stone-400">
             <input type="checkbox" checked={oneway} onChange={(event) => setOneway(event.target.checked)} className="accent-amber-400" />
             {t("One way: how {name} sees it, not returned", { name: from.name })}
           </label>
+          {offersFirst ? (
+            <label className="flex min-h-10 items-center gap-2 text-xs text-stone-400 @lg:col-span-2" data-testid="world-link-first">
+              <input type="checkbox" checked={first} onChange={(event) => setFirst(event.target.checked)} className="accent-amber-400" />
+              <span>
+                {t("{name} serves this one first", { name: from.name })}
+                <span className="block text-[11px] text-stone-500">{t("It sits under this one in the Factions tree, and fights their way where it has no way of its own.")}</span>
+              </span>
+            </label>
+          ) : null}
           {offersMark ? (
             <label className="flex items-center gap-2 text-xs text-stone-400" data-testid="world-link-party-knows">
               <input type="checkbox" checked={partyKnows} onChange={(event) => setPartyKnows(event.target.checked)} className="accent-amber-400" />
@@ -154,7 +179,7 @@ export function LinkEditor({
         <KitButton
           tone="primary"
           disabled={!ready}
-          onClick={() => ready && onSave({ id: link?.id ?? newId("l"), from: from.ref, to, label: label.trim(), veracity, oneway, rank: label === "member of" ? rank.trim() : "", ...(partyKnows ? { partyKnows: true as const } : {}) })}
+          onClick={() => ready && onSave({ id: link?.id ?? newId("l"), from: from.ref, to, label: label.trim(), veracity, oneway, rank: label === "member of" ? rank.trim() : "", ...(partyKnows ? { partyKnows: true as const } : {}), ...(first && servesGroup ? { first: true as const } : {}) })}
         >
           <Check className="size-3.5" /> {link ? t("Save link") : t("Add link")}
         </KitButton>

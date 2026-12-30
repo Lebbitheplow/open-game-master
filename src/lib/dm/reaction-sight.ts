@@ -12,11 +12,13 @@
 import { listTokens, getBattleMapForEncounter, type BattleMap } from "@/lib/db/battle-maps";
 import { getEnemy, type Encounter } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
+import { footprintDistance } from "@/lib/battlemap/footprint";
 import { hasLineOfSightBetween } from "@/lib/battlemap/los";
 import type { BattleToken } from "@/lib/battlemap/types";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { unseenByConditions } from "@/lib/dm/authored-saves";
-import { spaceOf, tilesApart } from "@/lib/dm/board-reach";
+import { reactionUnseen, unseenByConditions } from "@/lib/dm/authored-saves";
+import { spaceOf, tilesApart, tokenFootprint } from "@/lib/dm/board-reach";
+import { deathSpaceOf, openDeaths } from "@/lib/dm/last-save";
 import { swallowCoverBetween } from "@/lib/dm/swallow";
 import { sightTerrainFor } from "@/lib/dm/zone-rules";
 import { ownZoneFeet } from "@/lib/dm/zone-reach";
@@ -53,15 +55,26 @@ export function reactorSight(
     const other = getEnemy(token.refId) ?? getSheetById(token.refId);
     return Boolean(other && unseenByConditions(encounter.id, sheet, other, { hidden: false }));
   };
+  // A creature that has just died left the board, and its death's record keeps
+  // where (last-save.ts): the card for "dies within 10 feet of you" (Fungal
+  // Infestation) is measured to there, as reaction-triggers.ts refuses it.
+  const fallen = openDeaths(encounter.campaignId).flatMap((id) => {
+    const space = tokens.some((token) => token.refId === id) ? null : deathSpaceOf(encounter.campaignId, id);
+    return space ? [{ id, space }] : [];
+  });
   return {
     feet: {
       ...Object.fromEntries(others.map((token) => [token.refId, tilesApart(mine, token) * 5])),
+      ...Object.fromEntries(fallen.map(({ id, space }) => [id, footprintDistance(mine, tokenFootprint(mine), space, space.footprint) * 5])),
       ...ownZoneFeet(encounter, sheet, [sheet.id, ...others.map((token) => token.refId)]),
     },
-    unseen: others
-      .filter((token) => token.x >= 0 && token.y >= 0 && token.x < map.width && token.y < map.height)
-      .filter((token) => blocked(token) || !hasLineOfSightBetween(sight, map.width, spaceOf(mine), spaceOf(token)) || swallowCoverBetween(sheet.id, token.refId) !== null)
-      .map((token) => token.refId),
+    unseen: [
+      ...others
+        .filter((token) => token.x >= 0 && token.y >= 0 && token.x < map.width && token.y < map.height)
+        .filter((token) => blocked(token) || !hasLineOfSightBetween(sight, map.width, spaceOf(mine), spaceOf(token)) || swallowCoverBetween(sheet.id, token.refId) !== null)
+        .map((token) => token.refId),
+      ...fallen.filter(({ id }) => reactionUnseen(encounter.id, sheet.id, id) !== null).map(({ id }) => id),
+    ],
   };
 }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Crown, EyeOff, Flag, Plus, X } from "lucide-react";
+import { Crown, EyeOff, Flag, Package, Plus, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { SectionHead } from "@/components/ui/SectionHead";
@@ -23,6 +23,8 @@ import { groundMapOf } from "@/app/workshop/encounters/EncounterGround";
 import { LeadWaysFields } from "@/app/workshop/LeadWaysFields";
 import { saysLeadWays } from "@/lib/dm/lead-ways-logic";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { CarriedItems } from "@/app/workshop/encounters/CarriedItems";
+import type { PlacedItem } from "@/lib/dm/placed-items-logic";
 
 // The rest of a prepared fight (docs/workshop-parity-audit.md phase 13):
 // where each enemy starts on the linked map, where the party comes in, who
@@ -56,12 +58,19 @@ export function EncounterExtras({
   // An older host drops the answers unread, so the pickers wait for one
   // that keeps them.
   const offersLeadWays = hostOffers(useCapabilities(), "leadWays");
+  // What a creature carries (issue 1500, magic items on enemies): the same
+  // wait, and the one creature whose picker is open.
+  const offersItems = hostOffers(useCapabilities(), "enemyItems");
+  const [carrying, setCarrying] = useState<number | null>(null);
 
   const overrideFor = (slot: number) => value.overrides.find((entry) => entry.slot === slot);
-  const setOverride = (slot: number, patch: { name?: string; hp?: number }) => {
+  const setOverride = (slot: number, patch: { name?: string; hp?: number; items?: PlacedItem[] }) => {
     const rest = value.overrides.filter((entry) => entry.slot !== slot);
     const merged = { ...(overrideFor(slot) ?? { slot }), ...patch };
-    const keep = (merged.name && merged.name.trim()) || (merged.hp && merged.hp > 0);
+    if (!merged.items?.length) {
+      delete merged.items;
+    }
+    const keep = (merged.name && merged.name.trim()) || (merged.hp && merged.hp > 0) || merged.items;
     set({ overrides: keep ? [...rest, merged] : rest });
   };
 
@@ -159,6 +168,30 @@ export function EncounterExtras({
                   >
                     <Crown className="size-3" /> {t("Leader")}
                   </button>
+                ) : null}
+                {/* What it carries (issue 1500): the button opens the
+                    catalog for this one creature; what was picked stays on
+                    show under its line. */}
+                {offersItems ? (
+                  <button
+                    type="button"
+                    aria-expanded={carrying === slot.slot}
+                    data-carries-slot={slot.slot}
+                    title={t("Place a magic item on it: a weapon, a healing potion, or something the party finds when it falls")}
+                    onClick={() => setCarrying(carrying === slot.slot ? null : slot.slot)}
+                    className={cn(ui.btnSmall, addChip, override?.items?.length && "border-amber-600 bg-amber-950/40 text-amber-200")}
+                  >
+                    <Package className="size-3" /> {t("Carries", { context: "workshop.encounters.carries" })}
+                  </button>
+                ) : null}
+                {offersItems ? (
+                  <CarriedItems
+                    campaignId={campaignId}
+                    label={override?.name || slot.label}
+                    items={override?.items ?? []}
+                    picking={carrying === slot.slot}
+                    onChange={(items) => setOverride(slot.slot, { items })}
+                  />
                 ) : null}
               </li>
             );

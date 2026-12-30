@@ -11,7 +11,7 @@
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
-import { freshTurn, layMap, warlock } from "./lib/enforce-spells.mjs";
+import { castingState, freshTurn, layMap, warlock } from "./lib/enforce-spells.mjs";
 import {
   caster,
   closeTables,
@@ -67,6 +67,56 @@ await test("a condition a spell lays down records the spell and its caster", asy
 });
 
 // ---- H3: an area spell is one casting for everybody in its area ----
+
+for (const [spell, level, damage] of [
+  ["Storm Sphere", 4],
+  ["Reverse Gravity", 7],
+  ["Storm Sphere", 4, "2d-"],
+]) {
+  const kind = damage === undefined ? "no" : "invalid";
+  await test(`Refusing ${spell} with ${kind} damage leaves the slot, action and existing Web intact`, async () => {
+    const { getBattleMap } = await import("../src/lib/db/battle-maps.ts");
+    const { world, sheets: [wizard], enemies: [foe] } = await table([caster("wizard", "int", ["Web", spell], [], 15)]);
+    const map = await layMap(world, field(), { [wizard.id]: { x: 1, y: 2 }, [foe.id]: { x: 13, y: 2 } });
+    const casterCharacterId = wizard.id;
+    const web = await world.invoke("aoe_damage", { casterCharacterId, spell: "Web", level: 2, atX: 6, atY: 2 });
+    assert.equal(web.ok, true, web.error);
+    const zones = getBattleMap(map.id).spellZones;
+    assert.ok(zones.some((zone) => zone.spell === "Web"));
+    const before = castingState(world.sheet(wizard.id));
+    const budget = world.encounter().turnBudget;
+    world.diceLog();
+    // Try again on the same turn, without the harness refreshing the action.
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const result = await world.invokeAsIs("aoe_damage", { casterCharacterId, spell, level, damage, enemyIds: [foe.id] });
+      assert.equal(result.ok, false);
+      assert.match(result.error, damage === undefined ? /aoe_damage needs damage/ : /Invalid damage expression/);
+      assert.equal(castingState(world.sheet(wizard.id)), before);
+      assert.deepEqual(getBattleMap(map.id).spellZones, zones);
+      assert.deepEqual(world.encounter().turnBudget, budget);
+      assert.deepEqual(world.diceLog(), []);
+    }
+  });
+}
+
+await test("A creature's area refused for dice the server cannot read costs it neither its action nor a die", async () => {
+  const { world, sheets: [hero], enemies: [foe] } = await table([caster("wizard", "int", ["Web"])]);
+  await layMap(world, field(), { [hero.id]: { x: 1, y: 2 }, [foe.id]: { x: 6, y: 2 } });
+  // A block that lists nothing keeps the caller's own numbers.
+  const use = { casterEnemyId: foe.id, enemyAbility: "Sand Burst", characterIds: [hero.id], saveAbility: "dex", dc: 12, type: "bludgeoning" };
+  const before = { fight: world.encounter(), hero: world.sheet(hero.id) };
+  world.diceLog();
+  const refused = await world.invokeAsIs("aoe_damage", { ...use, damage: "2d-" });
+  assert.equal(refused.ok, false);
+  assert.match(refused.error, /Invalid damage expression/);
+  assert.deepEqual({ fight: world.encounter(), hero: world.sheet(hero.id) }, before);
+  assert.deepEqual(world.diceLog(), []);
+  // Sent again with dice it can read, in the same turn, it resolves.
+  world.dice(3, 3, 1);
+  const out = await world.invokeAsIs("aoe_damage", { ...use, damage: "2d6" });
+  world.clearDice();
+  assert.equal(out.ok, true, out.error);
+});
 
 await test("Entangle through aoe_damage restrains every creature that fails, deals no damage, and spends one slot", async () => {
   const { world, sheets: [druid], enemies: [a, b] } = await table([caster("druid", "wis", ["Entangle"])], 2);

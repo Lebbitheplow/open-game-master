@@ -101,8 +101,10 @@ await test("what a lead must hear to keep the table running still reaches one wh
 
 await test("a player's secret roll is not said to reach a lead it does not reach", () => {
   const seat = { dmSeat: false, steersStory: false, aiTable: true };
-  assert.match(secretAudience(seat), /party lead/);
-  assert.doesNotMatch(secretAudience({ ...seat, leadReads: false }), /party lead/);
+  // The words as they are written, with no language chosen.
+  const plain = (text) => text;
+  assert.match(secretAudience(seat, plain), /party lead/);
+  assert.doesNotMatch(secretAudience({ ...seat, leadReads: false }, plain), /party lead/);
 });
 
 // ---- a table the AI runs ----

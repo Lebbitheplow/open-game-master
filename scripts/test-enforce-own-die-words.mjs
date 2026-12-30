@@ -657,7 +657,7 @@ await test("Blink (cast_buff, then end_turn): the d20 as the caster's turn ends 
     parts: own("to_ethereal", spell("Blink")),
     sheet: merle,
     turn: out.turnId,
-    french: "Clignotement (11 ou plus : vers le plan éthéré)",
+    french: "Clignotement (11 ou plus : vers le Plan Éthéré)",
     spanish: "Blink (11 o más: al Plano Etéreo)",
     german: "Blink (11 oder mehr: auf die Ätherebene)",
   });

@@ -15,6 +15,8 @@
 // Pure, with hand-spells.ts: scripts/test-hand-ring.mjs drives it.
 import { castingOf, completedCastingOf } from "@/lib/dm/long-casting-logic";
 import { findNamed, textKey } from "@/lib/language/text-logic";
+import { contentName } from "@/lib/content/names";
+import { translate, type Locale } from "@/lib/messages-logic";
 import type { CharacterSheet, EquipmentItem } from "@/lib/schemas/sheet";
 import { spellDrawnMark } from "@/lib/srd/item-cast-credit";
 import { isSpellStorer, ringBarrier, storedSpellsOf, type StoredSpell } from "@/lib/srd/spell-storing";
@@ -24,6 +26,9 @@ import { castingCost, factFor, ringCardName, spellCard } from "@/lib/battlemap/h
 import { waitsForTrigger } from "@/lib/battlemap/hand-react-triggers";
 
 export { ringCardName };
+
+type T = (key: string, vars?: Record<string, string | number>) => string;
+const enT: T = (key, vars) => translate("en", key, vars);
 
 export type RingSpell = { ring: EquipmentItem; entry: StoredSpell };
 
@@ -46,23 +51,24 @@ export const ringBarrierGate = (sheet: CharacterSheet, ring: EquipmentItem): Gat
   return reason ? { reason, spent: false } : null;
 };
 
-function gatesFor(sheet: CharacterSheet, turn: HandTurn, row: RingSpell, cost: HandCost, paid: boolean): Gate[] {
+function gatesFor(sheet: CharacterSheet, turn: HandTurn, row: RingSpell, cost: HandCost, paid: boolean, t: T): Gate[] {
   const { ring, entry } = row;
   const barrier = ringBarrierGate(sheet, ring);
-  if (cost === "reaction") return [barrier, waitsForTrigger(entry.spell)];
+  if (cost === "reaction") return [barrier, waitsForTrigger(entry.spell, true, t)];
   const held = castingOf(sheet);
+  const shown = contentName("spells", entry.spell, (t as { locale?: Locale }).locale ?? "en");
   const casting: Gate = held?.fromRing && findNamed([held.spell], entry.spell, (name) => [name])
-    ? { reason: `${sheet.name} is casting ${entry.spell}: it takes effect when the casting is done, and leaves the ring only then.`, spent: false }
+    ? { reason: t("{name} is casting {spell}: it takes effect when the casting is done, and leaves the ring only then.", { name: sheet.name, spell: shown }), spent: false }
     : null;
   return [
     barrier,
-    standingGate(sheet, turn, cost === "bonus" ? "bonus" : "action"),
+    standingGate(sheet, turn, cost === "bonus" ? "bonus" : "action", t),
     casting,
-    paid ? null : costGate(cost, turn, sheet, `casting ${entry.spell} from ${ring.name}`),
+    paid ? null : costGate(cost, turn, sheet, `casting ${entry.spell} from ${ring.name}`, t, t("casting {spell} from {item}", { spell: shown, item: contentName("items", ring.name, (t as { locale?: Locale }).locale ?? "en") })),
   ];
 }
 
-export function ringSpellCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders, options: HandOptions): HandCard[] {
+export function ringSpellCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders, options: HandOptions, t: T = enT, locale: Locale = "en"): HandCard[] {
   return ringSpells(sheet).flatMap((row) => {
     const { ring, entry } = row;
     const fact: SpellFact = factFor(entry.spell, options) ?? { level: entry.level, school: "", castingTime: "", range: "", desc: "", higherLevel: "", concentration: false };
@@ -76,9 +82,9 @@ export function ringSpellCards(sheet: CharacterSheet, turn: HandTurn, riders: Co
       entry,
       holds: long && Boolean(turn.table) && !done,
       free: done,
-      gates: gatesFor(sheet, turn, row, cost, paid),
-      fromItem: { key: textKey(ring.name), label: ring.name, note: `Holds ${storedSpellsOf(ring).length}` },
-    });
+      gates: gatesFor(sheet, turn, row, cost, paid, t),
+      fromItem: { key: textKey(ring.name), label: ring.name, note: t("Holds {count}", { count: storedSpellsOf(ring).length }) },
+    }, t, locale);
     return card ? [card] : [];
   });
 }

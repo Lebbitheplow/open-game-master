@@ -215,8 +215,8 @@ function HandCardFaceInner({
       aria-pressed={card.type === "rider" ? attached : undefined}
       aria-label={
         card.disabled
-          ? t("{name}, {cost}. {reason}", { name: `${name}${card.wield ? `, ${WIELD_SPOKEN[card.wield]}` : ""}${spellAside(card)}`, cost, reason: castRefusalLine(card.disabled, t, locale) })
-          : t("{name}, {cost}", { name: `${name}${card.wield ? `, ${WIELD_SPOKEN[card.wield]}` : ""}${spellAside(card)}`, cost })
+          ? t("{name}, {cost}. {reason}", { name: `${name}${card.wield ? `, ${t(WIELD_SPOKEN[card.wield], { context: "table.hand.wield.spoken" })}` : ""}${spellAside(card)}`, cost, reason: castRefusalLine(card.disabled, t, locale) })
+          : t("{name}, {cost}", { name: `${name}${card.wield ? `, ${t(WIELD_SPOKEN[card.wield], { context: "table.hand.wield.spoken" })}` : ""}${spellAside(card)}`, cost })
       }
       onClick={() => onPick(card)}
     >

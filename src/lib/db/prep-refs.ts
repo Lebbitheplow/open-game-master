@@ -2,14 +2,15 @@ import { getDatabase, parseJson } from "@/lib/db/core";
 import { textKey } from "@/lib/language/text-logic";
 import { renameFencedLanguage } from "@/lib/dm/lore-fences-logic";
 import { fightLine } from "@/lib/dm/encounter-template-logic";
+import { withPlacedItems, type PlacedItem } from "@/lib/dm/placed-items-logic";
 import { storedRace } from "@/lib/npc-race";
 
 // The places a campaign's (or a workshop's) prep names a hand-built monster
 // or a Homebrew item by NAME, rewritten under a new name in one pass: a Cast
 // member's stat block, a prepared fight's roster and its reinforcement
 // waves, a roll-table row that is a
-// monster or an item, a shop's shelf line, and the language a lore passage
-// is written in.
+// monster or an item, a shop's shelf line, an item placed on a prepared
+// fight's creature, and the language a lore passage is written in.
 //
 // Three callers: a bundle whose monsters or items arrived renamed beside the
 // importer's own (src/lib/db/workshop-bundle-shelf.ts), a campaign import
@@ -19,8 +20,11 @@ import { storedRace } from "@/lib/npc-race";
 // rewrote stat blocks and rosters, and the others nothing, so a table row or
 // a shelf line went on naming the old entry, or a different one of that name.
 
-// Old name (any spelling textKey folds together) to the new one.
-export type PrepRenames = { monster?: Map<string, string>; item?: Map<string, string>; language?: Map<string, string> };
+// Old name (any spelling textKey folds together) to the new one. `placed`:
+// an item placed on a fight's creature is also held by its entry's own slug
+// (placed-items-logic.ts), so an entry that is another one here is found by
+// that slug, and written as the item it became.
+export type PrepRenames = { monster?: Map<string, string>; item?: Map<string, string>; language?: Map<string, string>; placed?: Map<string, PlacedItem> };
 
 const renamed = (map: Map<string, string> | undefined, name: unknown): string | null =>
   typeof name === "string" && map ? (map.get(textKey(name)) ?? null) : null;
@@ -54,8 +58,8 @@ export type PrepRows = { npcs?: string[]; encounters?: string[]; tables?: string
 
 // Rewrites one campaign's prep; returns how many rows changed.
 export function renamePrepRefs(campaignId: string, renames: PrepRenames, only?: PrepRows): number {
-  const { monster, item, language } = renames;
-  if (!monster?.size && !item?.size && !language?.size) {
+  const { monster, item, language, placed } = renames;
+  if (!monster?.size && !item?.size && !language?.size && !placed?.size) {
     return 0;
   }
   const db = getDatabase();
@@ -69,6 +73,20 @@ export function renamePrepRefs(campaignId: string, renames: PrepRenames, only?: 
       const body = renameFencedLanguage(entry.body, (name) => renamed(language, name));
       if (body !== null) {
         db.prepare(`UPDATE lore_entries SET body = ? WHERE id = ?`).run(body, entry.id);
+        changed += 1;
+      }
+    }
+  }
+  if (item?.size || placed?.size) {
+    const fights = (db.prepare(`SELECT id, extras_json FROM encounter_templates WHERE campaign_id = ?`).all(campaignId) as Array<{ id: string; extras_json: string | null }>).filter((row) => allowed("encounters", row.id));
+    for (const fight of fights) {
+      const extras = parseJson<Record<string, unknown>>(fight.extras_json ?? "{}", {});
+      const overrides = withPlacedItems(extras.overrides, (thing) => {
+        const to = renamed(item, thing.name);
+        return (thing.slug && placed?.get(thing.slug)) || (to ? { ...thing, name: to } : thing);
+      });
+      if (JSON.stringify(overrides) !== JSON.stringify(extras.overrides)) {
+        db.prepare(`UPDATE encounter_templates SET extras_json = ? WHERE id = ?`).run(JSON.stringify({ ...extras, overrides }), fight.id);
         changed += 1;
       }
     }

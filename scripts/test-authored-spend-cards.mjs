@@ -25,6 +25,10 @@ const { directCardCall } = await import("../src/lib/dm/intent-logic.ts");
 const { groupHand } = await import("../src/lib/battlemap/hand-groups.ts");
 const { splitHand } = await import("../src/lib/battlemap/hand-layout.ts");
 
+const { translate } = await import("../src/lib/i18n/translate.ts");
+await import("../src/lib/i18n/de-catalog.ts");
+const inGerman = Object.assign((key, vars) => translate("de", key, vars), { locale: "de" });
+
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../src/lib/srd/${name}`, import.meta.url), "utf8"));
 const classFeatures = read("class-features.json").classes;
 const subclasses = read("subclasses.json").classes;
@@ -359,6 +363,26 @@ await test("A call by the counter's id does what a call by the feature's name do
       }
       assert.deepEqual(outcomes[0], outcomes[1], label(build, spend));
     }
+  }
+});
+
+await test("Psionic Recovery's card is shut while every Psionic Energy die is in hand, as use_resource refuses it, and opens once one is spent.", async () => {
+  const holders = builds.filter((entry) => entry.spends.some((spend) => spend.name === "Psionic Recovery"));
+  assert.deepEqual(holders.map((entry) => entry.subclass).sort(), ["Psi Warrior", "Soulknife"]);
+  for (const build of holders) {
+    await stage(build.hero);
+    const card = () => deriveHand(world.sheet(build.hero.id), FRESH_TURN, {}).find((entry) => entry.intent.card === "feature" && entry.intent.resourceId === "Psionic Recovery");
+    assert.match(card().disabled ?? "", /is full: Psionic Recovery has nothing to bring back/, `${build.subclass}: open at a full pool`);
+    assert.equal(card().spent, false, `${build.subclass}: its own use is not what is missing`);
+    // The reason is the catalog's line at a table in another language.
+    const german = deriveHand(world.sheet(build.hero.id), FRESH_TURN, {}, inGerman, "de").find((entry) => entry.intent.card === "feature" && entry.intent.resourceId === "Psionic Recovery");
+    assert.match(german.disabled ?? "", /ist voll: Psionic Recovery hat nichts zurückzubringen\.$/, build.subclass);
+    const refused = await play(build.hero, "use_resource", { characterId: build.hero.id, resource: "Psionic Recovery" });
+    assert.match(refused.error ?? "", /is full; Psionic Recovery has nothing to bring back/, `${build.subclass}: ${JSON.stringify(refused)}`);
+    const { resources } = world.sheet(build.hero.id);
+    assert.equal(resources.sub_psionic_recovery.used, 0, `${build.subclass}: the refusal spent the recovery`);
+    world.patch(build.hero.id, { resources: { ...resources, sub_psionic_energy: { ...resources.sub_psionic_energy, used: 1 } } });
+    assert.equal(card().disabled, null, `${build.subclass}: ${card().disabled}`);
   }
 });
 

@@ -1165,14 +1165,21 @@ function hasBoard(encounter: Encounter): boolean {
   return getBattleMapForEncounter(encounter.id) !== null;
 }
 
-// Storm Aura: the barbarian's environment, chosen by the variant.
+// Storm Aura: the barbarian's environment, the one on the sheet.
 function stormAura(ctx: SpendContext): Resolution {
-  const chosen = textKey(ctx.held.choice ?? "");
-  const kind = (["desert", "sea", "tundra"] as const).find(
-    (entry) => isNamed(ctx.args.variant ?? "", entry) || textKey(nameChoice(ctx.args.variant ?? "") ?? "") === entry || (!ctx.args.variant && chosen === entry),
-  );
+  const environments = ["desert", "sea", "tundra"] as const;
+  const kind = environments.find((entry) => entry === textKey(ctx.held.choice ?? ""));
+  // The choice is the player's and lasts ("changed when you gain a barbarian
+  // level"), so a variant never stands in for it: with none on the sheet the
+  // aura waits, as its card does (src/lib/battlemap/hand-subclass.ts
+  // READS_CHOICE). The sheet's owed picks take the choice at any time.
   if (!kind) {
-    return { error: "Storm Aura takes the environment as the variant: desert, sea or tundra, the one chosen when the barbarian took Storm Aura (use_resource 'Storm Environment' sets it on the sheet). Nothing was spent.", retry: true };
+    return { error: `${ctx.sheet.name}'s Storm Aura has no Storm Environment yet (desert, sea or tundra): the player chooses it on their sheet, among the picks it owes, which they can do during a fight. Nothing was spent.`, refused: "rules" };
+  }
+  // A variant that names another environment does not change it for a rage.
+  const asked = ctx.args.variant ? environments.find((entry) => isNamed(ctx.args.variant ?? "", entry) || textKey(nameChoice(ctx.args.variant ?? "") ?? "") === entry) : kind;
+  if (asked !== kind) {
+    return { error: `${ctx.sheet.name}'s ${ctx.held.feature} is ${ctx.held.choice}, and it changes only when they gain a ${ctx.held.classId} level: the level-up offers the change. Nothing was spent.`, refused: "rules" };
   }
   const encounter = getActiveEncounter(ctx.campaign.id);
   const amount = formula(ctx, STORM_AURA[kind]);
@@ -1213,11 +1220,11 @@ function stormAura(ctx: SpendContext): Resolution {
     return { patch, result: { aura: condition, desert: lines.length ? lines : "no creature stands in the aura on the board" } };
   }
   // Raging Storm (14th): each activation of the tundra makes one creature
-  // in the aura save on Strength or have speed 0 until the barbarian's next
+  // they can see in the aura save on Strength or have speed 0 until the barbarian's next
   // turn.
   const frozen: Record<string, unknown> = {};
   if (ctx.args.targetEnemyId && ctx.sheet.features.some((feature) => textKey(feature.name) === "raging storm")) {
-    const resolved = resolveSpendEffect(ctx, { kind: "save_effect", save: "str", dcAbility: "con", condition: "raging storm (tundra)", rounds: 1, rangeFt: 10 });
+    const resolved = resolveSpendEffect(ctx, { kind: "save_effect", save: "str", dcAbility: "con", condition: "raging storm (tundra)", rounds: 1, rangeFt: 10, sight: true });
     if ("error" in resolved) {
       return resolved;
     }

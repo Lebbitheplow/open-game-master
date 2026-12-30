@@ -1,5 +1,6 @@
 import { getCurrentLocation, listLocations } from "@/lib/db/locations";
 import { drawnOverworld, setOverworldParty } from "@/lib/db/overworld";
+import { kingdomAt, type Kingdom } from "@/lib/overworld/kingdoms";
 import type { XY } from "@/lib/overworld/logic";
 import { placeTree } from "@/lib/overworld/places";
 import { borderCrossedNote, regionLines } from "@/lib/overworld/region-prompt-logic";
@@ -21,6 +22,29 @@ function spotOf(campaignId: string, locationId: string) {
   const tree = placeTree(here);
   const spot = (id: string): XY | null => map.anchors[tree.topOf(id)] ?? null;
   return { map, here, spot, at: spot(locationId) };
+}
+
+// The kingdom painted where a place stands on its realm's map, or null,
+// for as many places as are asked: the maps and the place tree are read
+// once. `marker` takes the party's marker over the place's own dot, for
+// where the party stands: it is set for a party on the road between two.
+export function kingdomFinder(campaignId: string): (locationId: string, marker?: boolean) => Kingdom | null {
+  const everywhere = listLocations(campaignId);
+  const realmOf = new Map(everywhere.map((place) => [place.id, place.realmId]));
+  const realms = new Map<string, { map: NonNullable<ReturnType<typeof drawnOverworld>>; topOf: (id: string) => string } | null>();
+  const realm = (realmId: string) => {
+    if (!realms.has(realmId)) {
+      const map = drawnOverworld(campaignId, realmId);
+      realms.set(realmId, map?.kingdoms.grid ? { map, topOf: placeTree(everywhere.filter((entry) => entry.realmId === map.realmId)).topOf } : null);
+    }
+    return realms.get(realmId) ?? null;
+  };
+  return (locationId, marker = false) => {
+    const realmId = realmOf.get(locationId);
+    const found = realmId === undefined ? null : realm(realmId);
+    const at = (marker ? found?.map.partyXy : null) ?? found?.map.anchors[found.topOf(locationId)];
+    return found && at ? kingdomAt(found.map.kingdoms, found.map.width, at) : null;
+  };
 }
 
 // The GM's lines on where the party stands. `visited` adds the places the

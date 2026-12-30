@@ -287,6 +287,30 @@ test("every row has its own id", () => {
   assert.equal(ids.length, health.counts.contradictions + health.counts.looseEnds);
 });
 
+test("between groups with no people: an alliance has its member group, and a liege is not peopled by its vassal", () => {
+  const groups = [faction("g", "The Guild"), faction("a", "The Alliance"), faction("v", "The Vassal"), faction("l", "The Liege")];
+  const empty = (links) => names(worldHealth(world({ links }), groups), "empty-faction").sort();
+  assert.deepEqual(empty([]), ["The Alliance", "The Guild", "The Liege", "The Vassal"]);
+  // An alliance of groups is not empty; the group in it still has nobody.
+  assert.deepEqual(empty([link("l1", "faction:g", "member of", "faction:a")]), ["The Guild", "The Liege", "The Vassal"]);
+  // Serving gives no one to either: "serves" is a tie the game reads
+  // (src/lib/worldforge/group-ties.ts), and not a word for belonging.
+  assert.deepEqual(empty([link("l2", "faction:v", "serves", "faction:l")]), ["The Alliance", "The Guild", "The Liege", "The Vassal"]);
+  assert.deepEqual(empty([link("l2", "faction:v", "serves", "faction:l", { first: true })]), ["The Alliance", "The Guild", "The Liege", "The Vassal"]);
+});
+
+test("ruling a place gives a group no people: \"ruled by\" is a tie the game reads, not a word for belonging", () => {
+  const entries = [faction("c", "The Crown"), place("v", "Vessen")];
+  const empty = (links) => names(worldHealth(world({ links }), entries), "empty-faction");
+  assert.deepEqual(empty([]), ["The Crown"]);
+  // Who rules here (src/lib/world/ruler-logic.ts) reads these two; a crown
+  // with a land and nobody in it is still a loose end.
+  assert.deepEqual(empty([link("l1", "location:v", "ruled by", "faction:c")]), ["The Crown"]);
+  assert.deepEqual(empty([link("l1", "faction:c", "rules", "location:v")]), ["The Crown"]);
+  const before = worldHealth(world({ links: [] }), entries).counts;
+  assert.deepEqual(worldHealth(world({ links: [link("l1", "location:v", "ruled by", "faction:c")] }), entries).counts, before, "the link raises no finding of its own");
+});
+
 test("a world at the document's caps is read in one pass", () => {
   const cast = [];
   const links = [];

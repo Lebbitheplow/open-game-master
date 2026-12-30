@@ -2,12 +2,13 @@
 
 import { ArrowLeft, Brush, Contact, ExternalLink, Eye, EyeOff, Globe2, Lock, Pencil, Plus, ScrollText, Theater, Trash2, X } from "lucide-react";
 import { useMemo, useState } from "react";
+import { normalizeReach, reachLabel } from "@/lib/dm/faction-logic";
 import { cn } from "@/lib/cn";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
 import { KitButton } from "@/app/campaigns/[campaignId]/PanelKit";
 import { DEED_WORDS } from "@/lib/dm/faction-ranks-logic";
 import type { DeedKind } from "@/lib/dm/companion-values-logic";
-import { SHELF_LABELS, isLoreDeity, type WorldLink } from "@/lib/worldforge/model";
+import { RULE_FIELD_ID, SHELF_LABELS, isLoreDeity, type WorldLink } from "@/lib/worldforge/model";
 import { mentionSegments } from "@/lib/worldforge/text";
 import { accountOf, olderText } from "@/lib/worldforge/account";
 import { absoluteYear, fieldLines, formatLifespan, formatYear, lifespan, lifespanIssue, sortEvents } from "@/lib/worldforge/time";
@@ -35,6 +36,7 @@ import { useEditingHold } from "@/app/workshop/coauthors/useEditingHold";
 import { EditingNotice, LastEdited } from "@/app/workshop/coauthors/EditingNotice";
 import { readWrite } from "@/lib/load-state";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { linksWith } from "@/lib/worldforge/group-ties";
 import { worldHandoutOf } from "@/lib/book/card-logic";
 import { HandoutDialog } from "@/app/workshop/print/HandoutDialog";
 import { ProvenanceLine } from "@/app/workshop/ProvenanceLine";
@@ -61,6 +63,12 @@ const TABLE_WORDS: Record<string, string> = {
   // The region map's "Part of", and the places filed under this one there.
   partOf: "Part of",
   parts: "Places within it",
+  // Who rules the place (src/lib/world/ruler.ts), and where that is said
+  // when it is not this place's own "ruled by" link: a bigger place it is
+  // part of, or the kingdom painted under it on the region map.
+  ruledBy: "Ruled by",
+  ruledWithin: "Ruler named on",
+  ruledOnMap: "Ruler named on the map for",
   power: "Power",
   goal: "Goal",
   // A god the characters can worship, and the ranks a faction or a god
@@ -83,6 +91,7 @@ const LABEL_ALONE = new Set(["god", "hidden", "unheard"]);
 
 function tableValue(key: string, value: string | number | boolean, t: (k: string) => string): string {
   if (typeof value === "boolean") return value ? (LABEL_ALONE.has(key) ? " " : t("yes")) : "";
+  if (key === "reach") return reachLabel(t, normalizeReach(value));
   if (key === "visibility") return value === "dm" ? t("the GM only") : t("the party");
   if (key === "honours" || key === "abhors") return String(value).split(", ").map((deed) => t(DEED_WORDS[deed as DeedKind] ?? deed)).join(", ");
   return String(value);
@@ -242,6 +251,7 @@ export function EntityPage({
         <EntityAvatar entity={other} type={typeOf(doc, other)} size="size-5" />
         {other.name}
         {link.rank ? <span className="text-stone-500">({link.rank})</span> : null}
+        {link.first ? <span className="text-stone-500" data-testid="world-link-first-mark">({t("first")})</span> : null}
       </button>
       {link.veracity === "hidden" ? <Lock className="size-3 text-red-400" aria-label={t("Hidden truth")} /> : null}
       {link.veracity === "believed" ? <Theater className="size-3 text-violet-300" aria-label={t("False belief")} /> : null}
@@ -380,7 +390,7 @@ export function EntityPage({
         <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("At the table")}>
           {facts.map(([key, value]) => (
             <span key={key} className="pk-chip motion-pop text-[11px]">
-              <span className="text-stone-500">{t(TABLE_WORDS[key] ?? key)}</span> {tableValue(key, value, t)}
+              <span className="text-stone-500">{key === "reach" ? t("Reach", { context: "faction.reach" }) : t(TABLE_WORDS[key] ?? key)}</span> {tableValue(key, value, t)}
             </span>
           ))}
         </div>
@@ -470,6 +480,11 @@ export function EntityPage({
           ))}
         </dl>
       ) : null}
+      {entity.shelf === "location" && !entity.table.ruledBy && typeof entity.entry.fields[RULE_FIELD_ID] === "string" && type.fields.some((def) => def.id === RULE_FIELD_ID) ? (
+        <p className="text-[11px] text-stone-500" data-testid="world-ruler-hint">
+          {t("\"{field}\" is your own words. For the game to know who rules here, link this place to a faction with \"ruled by\".", { field: type.fields.find((def) => def.id === RULE_FIELD_ID)?.name ?? "" })}
+        </p>
+      ) : null}
 
       <section className="flex flex-col gap-1.5" aria-label={t("Links")}>
         <div className="flex items-center justify-between">
@@ -488,7 +503,7 @@ export function EntityPage({
             link={linking === "new" ? null : linking}
             atTable={atTable}
             onCancel={() => setLinking(null)}
-            onSave={(link) => saveLinks([...doc.links.filter((entry) => entry.id !== link.id), link])}
+            onSave={(link) => saveLinks(linksWith(doc.links, link))}
           />
         ) : null}
         {linkRows.length ? ownRows : linking === null && !told.length ? <p className="text-xs text-stone-500">{t("No links yet.")}</p> : null}

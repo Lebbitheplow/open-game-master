@@ -224,10 +224,19 @@ await run("Chained Hook: the road warrior's chain strikes a creature 15 feet off
 
 // ---- GB12: Witnessed ----
 
-await run("Witnessed: a road warrior dropped to 0 stays conscious and on their feet for a minute, the use spent and no death saves made, then falls dying; the second drop of the day knocks them down", async () => {
+await run("Witnessed: no card and no use_resource call of its own; a road warrior dropped to 0 stays conscious and on their feet for a minute, the use spent and no death saves made, then falls dying; the second drop of the day knocks them down", async () => {
   const row = feature("road_warrior", "Witnessed", 17);
   const hero = rig.holder(row);
   await rig.fight(hero);
+  // The drop spends it, so there is no card to play on a turn, and a call
+  // of its own is refused with the use still in hand.
+  const { deriveHand, FRESH_TURN } = await load("lib/battlemap/hand.ts");
+  const turn = { ...FRESH_TURN, table: { round: 1, orderReady: true, acting: { id: hero.id, name: world.sheet(hero.id).name }, surprised: { acting: [], reacting: [] } } };
+  assert.ok(!deriveHand(world.sheet(hero.id), turn, {}).some((card) => /witnessed/i.test(`${card.id} ${card.name ?? ""}`)), "Witnessed is dealt as a card");
+  const bare = await world.invoke("use_resource", { characterId: hero.id, resource: "Witnessed", reason: "test" });
+  assert.equal(bare.ok, false, "a use_resource call of its own took Witnessed");
+  assert.match(bare.error ?? "", /not spent by a use_resource call of its own.*Nothing was spent\./);
+  assert.equal(world.sheet(hero.id).resources.post_apocalyptic_witnessed.used, 0, "the refusal spent the use");
   const { tickClockConditions } = await load("lib/dm/condition-tick.ts");
   const drop = async () => {
     world.patch(hero.id, { currentHp: 5, tempHp: 0, conditions: [], conditionMeta: {}, deathSaves: { successes: 0, failures: 0, stable: false, dead: false } });

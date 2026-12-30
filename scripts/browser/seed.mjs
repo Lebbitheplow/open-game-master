@@ -1266,6 +1266,7 @@ const kingdomTables = {};
 {
   const { upsertCurrentLocation, insertKnownLocation, getLocationByName } = await import("../../src/lib/db/locations.ts");
   const { regenerateOverworld, setOverworldAnchor } = await import("../../src/lib/db/overworld.ts");
+  const { insertFaction } = await import("../../src/lib/db/factions.ts");
   for (const viewport of ["desktop", "phone"]) {
     const table = campaigns.createCampaign(world.owner.id, {
       title: `${KINGDOMS_TITLE} (${viewport})`,
@@ -1287,6 +1288,10 @@ const kingdomTables = {};
     regenerateOverworld(table.id, { seed: 1590, realmId: "" });
     setOverworldAnchor(table.id, getLocationByName(table.id, "Harrowgate").id, { x: 40, y: 34 });
     setOverworldAnchor(table.id, getLocationByName(table.id, "Redfort").id, { x: 56, y: 34 });
+    // Somebody to rule a kingdom (factions step 2): the lead names the
+    // Crown as Vell's ruler on the map.
+    insertFaction(table.id, { name: "the Crown of Vell", goal: "Hold the border", power: 4 });
+    insertFaction(table.id, { name: "the Reeve's Men", goal: "Keep the roads", power: 2 });
     kingdomTables[viewport] = table.id;
   }
 }

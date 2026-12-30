@@ -4,7 +4,7 @@ import { companionDeparture, saveDeparture } from "@/lib/db/companion-departures
 import { companionNpcFor } from "@/lib/db/companion-npcs";
 import { pactOfNpc } from "@/lib/db/pacts";
 import { getActiveEncounter, type Encounter } from "@/lib/db/encounters";
-import { findFactionByName, listFactions } from "@/lib/db/factions";
+import { findFactionByName } from "@/lib/db/factions";
 import type { Faction } from "@/lib/dm/faction-logic";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { getNpcById, patchNpcAgency, setNpcAttitude } from "@/lib/db/npcs";
@@ -35,6 +35,7 @@ import { textKey } from "@/lib/language/text-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { ownTurnOf } from "@/lib/dm/held-turn";
+import { lawFor } from "@/lib/world/ruler";
 
 // A lasting companion leaving the party (issue 503 Phase 2), the rim around
 // src/lib/dm/departure-logic.ts. At a table set to Leave or Turn, a
@@ -85,9 +86,14 @@ function leaves(campaign: Campaign): "leave" | "turn" | null {
 }
 
 // Who a dutiful companion tells: the faction it is loyal to, when the table
-// tracks it; for one who respects the law, the strongest power the party
-// answers to here.
-function reportFaction(campaignId: string, values: readonly CompanionValue[]): Faction | null {
+// tracks it; for one who respects the law, the ruler of where it
+// stands (src/lib/world/ruler.ts). The local ruler is the law, and a ruler
+// this companion will not go to (an enemy of its own faction, one that
+// honours what it cannot stand, one fallen) leaves it nobody to tell: the
+// law here is that ruler or none. Only in a land nobody has said who rules
+// is the law still the strongest power the party has heard of, as it was
+// before a place could name its ruler.
+function reportFaction(campaignId: string, values: readonly CompanionValue[], ownFactionId: string, sheetId: string): Faction | null {
   for (const held of values) {
     if (held.value === "faction_loyalty" && held.faction) {
       const found = findFactionByName(campaignId, held.faction);
@@ -97,7 +103,7 @@ function reportFaction(campaignId: string, values: readonly CompanionValue[]): F
     }
   }
   if (values.some((held) => held.value === "respects_law")) {
-    return listFactions(campaignId).filter((faction) => !faction.hidden).sort((a, b) => b.power - a.power)[0] ?? null;
+    return lawFor(campaignId, { values, factionId: ownFactionId, sheetId });
   }
   return null;
 }
@@ -150,7 +156,7 @@ export function settleBreakingPoint(
   const values: CompanionValue[] = reportTo
     ? [...companionValues(npc.id), { value: "faction_loyalty", strength: "red_line", faction: reportTo.name }]
     : companionValues(npc.id);
-  const faction = reportTo ?? reportFaction(campaign.id, values);
+  const faction = reportTo ?? reportFaction(campaign.id, values, npc.factionId, companion.id);
   const response = chooseResponse({
     personality: npc.agency.personality,
     values,

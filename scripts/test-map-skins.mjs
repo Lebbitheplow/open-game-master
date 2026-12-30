@@ -40,10 +40,13 @@ const {
   mapSkinKey,
   normalizeMapSkin,
   resolveSkin,
+  sceneSkin,
   skinById,
   skinChoices,
 } = await import("../src/lib/battlemap/skins.ts");
-const { MAP_THEMES } = await import("../src/lib/battlemap/generate.ts");
+const { MAP_THEMES, sceneTheme } = await import("../src/lib/battlemap/generate.ts");
+const { groundSkin } = await import("../src/lib/battlemap/building.ts");
+const { sceneOptions } = await import("../src/lib/ambience/catalog.ts");
 const { normalizeProps } = await import("../src/lib/battlemap/scene.ts");
 const { paintKey, thumbRequest } = await import("../src/lib/battlemap/render/painted.ts");
 
@@ -120,6 +123,23 @@ test("the picker leads with the campaign's own setting and offers every skin exa
   }
 });
 
+// Twenty skins were painted and only the six a theme defaults to were ever
+// put on a board by anything but a GM's hand in the picker.
+test("every fantasy skin is worn by some kind of place, with nobody picking it", () => {
+  const scenes = sceneOptions().map((option) => option.value);
+  const worn = new Set(scenes.map((scene) => sceneSkin("high_fantasy", scene)?.id ?? defaultSkinFor("high_fantasy", sceneTheme(scene))));
+  assert.deepEqual(SKINS.filter((skin) => !skin.genre && !worn.has(skin.id)).map((skin) => skin.id), []);
+  for (const id of worn) assert.ok(skinById(id), id);
+});
+
+test("a theme said outright that is not the place's own does not wear the place's skin", () => {
+  assert.equal(groundSkin("high_fantasy", { scene: "desert" }).id, "desert");
+  assert.equal(groundSkin("high_fantasy", { scene: "desert", theme: "field" }).id, "desert");
+  assert.equal(groundSkin("high_fantasy", { scene: "desert", theme: "forest" }), null);
+  assert.equal(groundSkin("high_fantasy", { scene: "", theme: "interior" }), null);
+  assert.equal(groundSkin("steampunk", { scene: "desert" }), null);
+});
+
 const manifestPath = path.join(ROOT, "public", "assets", "tiles", "manifest.json");
 if (existsSync(manifestPath)) {
   const tiles = JSON.parse(readFileSync(manifestPath, "utf8")).tiles;
@@ -177,6 +197,7 @@ const { copyPreparedMaps, getPreparedMap, listPreparedMaps, updatePreparedMap } 
 const { captureBoardIntoLibrary, createLibraryMap, deployPreparedMap, libraryState, setLibrarySkin } = await import(
   "../src/lib/dm/map-library.ts"
 );
+const { applyStudioMap, previewStudioMap } = await import("../src/lib/dm/map-studio.ts");
 const { createEncounter } = await import("../src/lib/db/encounters.ts");
 const { createBattleMap, getBattleMapForEncounter, listTokens } = await import("../src/lib/db/battle-maps.ts");
 const { exportWorkshopBundle, importWorkshopBundle } = await import("../src/lib/db/workshop-bundle.ts");
@@ -218,6 +239,13 @@ test("a new map wears the default, and the library says which setting decides it
 test("a map can be created already wearing a named skin", () => {
   const dressed = createLibraryMap(workshop, { name: "Temple", width: 12, height: 10, blank: "rock", skin: { id: "temple", bind: {} } }).map;
   assert.deepEqual(getPreparedMap(workshop.id, dressed.id).skin, { id: "temple", bind: {} });
+});
+
+test("a map rolled from a kind of place wears that place's skin, unless one is picked", () => {
+  const roll = { width: 16, height: 12, seed: 99, scene: "tundra" };
+  assert.equal(createLibraryMap(workshop, { name: "Pass", ...roll }).map.skin.id, "frozen");
+  assert.equal(createLibraryMap(workshop, { name: "Hall", ...roll, theme: "interior" }).map.skin.id, "");
+  assert.equal(createLibraryMap(workshop, { name: "Ruin", ...roll, skin: { id: "temple", bind: {} } }).map.skin.id, "temple");
 });
 
 test("the skin round-trips through the column, normalised on the way in", () => {
@@ -292,6 +320,17 @@ test("deploy puts the skin on the live board, and capture brings it back", () =>
   const plain = createLibraryMap(campaign, { name: "Plain", width: 12, height: 10, blank: "ground" }).map;
   deployPreparedMap(campaign, plain.id);
   assert.deepEqual(getBattleMapForEncounter(encounter.id).skin, { id: "", bind: {} });
+
+  // The studio paints what it rolls as the place rolled, previews it so, and
+  // leaves nothing of the last place on the next.
+  const worn = () => getBattleMapForEncounter(encounter.id).skin.id;
+  assert.equal(previewStudioMap(campaign, { scene: "tavern" }).skin.id, "tavern");
+  assert.ok("ok" in applyStudioMap(campaign, { scene: "tavern" }));
+  assert.equal(worn(), "tavern");
+  assert.ok("ok" in applyStudioMap(campaign, { scene: "forest" }));
+  assert.equal(worn(), "");
+  assert.ok("ok" in applyStudioMap(campaign, { scene: "desert", theme: "forest" }));
+  assert.equal(worn(), "");
 });
 
 test("the workshop bundle carries the skin out and back in, and an older bundle still reads", () => {

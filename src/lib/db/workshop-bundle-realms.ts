@@ -2,7 +2,7 @@ import { getDatabase, parseJson } from "@/lib/db/core";
 import { createCrossing, createRealm, listRealms, updateRealm } from "@/lib/db/realms";
 import { OVERWORLD_TERRAIN_PATTERN, normalizeOverworldParams } from "@/lib/overworld/logic";
 import { normalizeLabels as normalizeOverworldLabels, normalizePaths, normalizeSize } from "@/lib/overworld/features";
-import { normalizeKingdoms } from "@/lib/overworld/kingdoms";
+import { moveKingdomRulers, normalizeKingdoms } from "@/lib/overworld/kingdoms";
 import { HOME_REALM, crossingKindOf, realmKindOf } from "@/lib/realms/realm-logic";
 import { dedupeName } from "@/lib/workshop/import";
 import { textKey } from "@/lib/language/text-logic";
@@ -28,8 +28,16 @@ function str(value: unknown, fallback = ""): string {
 // One stored region map (an overworld_maps row or a realm's row) in the
 // bundle's words: its anchors as indexes into the bundle's places, its
 // backdrop inline. An anchor whose place is not in the bundle stays behind,
-// and the map places it again as the party travels.
-export function regionForBundle(row: Row, locationIndex: Map<string, number>, loadImage: (path: unknown) => string): BundleRegion {
+// and the map places it again as the party travels. A kingdom's ruler
+// travels as its faction's place in the bundle's list ("#2"), as a World
+// ref does (src/lib/db/world-forge-bundle.ts), and one whose faction is not
+// in the bundle stays behind.
+export function regionForBundle(
+  row: Row,
+  locationIndex: Map<string, number>,
+  loadImage: (path: unknown) => string,
+  factionIndex: Map<string, number> = new Map(),
+): BundleRegion {
   return {
     seed: Number(row.seed) || 0,
     width: Number(row.width) || 1,
@@ -40,7 +48,10 @@ export function regionForBundle(row: Row, locationIndex: Map<string, number>, lo
     pins: parseJson<unknown[]>(str(row.pins_json, "[]"), []),
     paths: parseJson<unknown[]>(str(row.paths_json, "[]"), []),
     labels: parseJson<unknown[]>(str(row.labels_json, "[]"), []),
-    kingdoms: parseJson<BundleRegion["kingdoms"]>(str(row.kingdoms_json) || "null", null),
+    kingdoms: moveKingdomRulers(parseJson<unknown>(str(row.kingdoms_json) || "null", null), (ruler) => {
+      const index = factionIndex.get(ruler);
+      return index === undefined ? null : `#${index}`;
+    }) as BundleRegion["kingdoms"],
     anchors: Object.entries(parseJson<Record<string, { x?: unknown; y?: unknown }>>(str(row.anchors_json, "{}"), {}))
       .map(([locationId, xy]) => ({
         location: locationIndex.get(locationId) ?? -1,
@@ -66,6 +77,9 @@ export function insertBundleOverworld(
   backdrop: string,
   now: string,
   realmId: string = HOME_REALM,
+  // The ids the bundle's factions landed as, in the bundle's order, for the
+  // kingdoms' rulers.
+  factionIds: readonly string[] = [],
 ): boolean {
   const size = normalizeSize(region, { width: region.width, height: region.height });
   if (
@@ -110,7 +124,17 @@ export function insertBundleOverworld(
     region.notes.slice(0, 4_000),
     JSON.stringify(normalizePaths(region.paths, size.width, size.height)),
     JSON.stringify(normalizeOverworldLabels(region.labels, size.width, size.height)),
-    region.kingdoms ? JSON.stringify(normalizeKingdoms(region.kingdoms, size.width, size.height)) : "",
+    region.kingdoms
+      ? JSON.stringify(
+          normalizeKingdoms(
+            // Only a faction the bundle carried: an id from another server
+            // names nothing here.
+            moveKingdomRulers(region.kingdoms, (ruler) => (/^#\d+$/.test(ruler) ? factionIds[Number(ruler.slice(1))] || null : null)),
+            size.width,
+            size.height,
+          ),
+        )
+      : "",
     backdrop,
   ];
   if (realmId !== HOME_REALM) {
@@ -142,6 +166,7 @@ export function realmsForBundle(
   workshopId: string,
   locationIndex: Map<string, number>,
   loadImage: (path: unknown) => string,
+  factionIndex: Map<string, number> = new Map(),
 ): { realms: BundleRealm[]; crossings: BundleCrossing[] } {
   const db = getDatabase();
   const rows = db.prepare(`SELECT * FROM realms WHERE campaign_id = ? ORDER BY created_at, id`).all(workshopId) as Row[];
@@ -156,7 +181,7 @@ export function realmsForBundle(
     discovered: Number(row.discovered) === 1,
     // The home realm's map is `overworld`; a realm with no terrain has no
     // map drawn yet.
-    map: row.id !== HOME_REALM && str(row.terrain) ? regionForBundle(row, locationIndex, loadImage) : null,
+    map: row.id !== HOME_REALM && str(row.terrain) ? regionForBundle(row, locationIndex, loadImage, factionIndex) : null,
   }));
   const crossings = (db.prepare(`SELECT * FROM crossings WHERE campaign_id = ? ORDER BY created_at, id`).all(workshopId) as Row[]).flatMap((row) => {
     const kind = crossingKindOf(row.kind);
@@ -244,11 +269,12 @@ export function writeBundleRealmMaps(
   locationIds: string[],
   backdrops: string[],
   now: string,
+  factionIds: readonly string[] = [],
 ): number {
   let written = 0;
   realms.forEach((realm, index) => {
     const id = realmFor(realm.ref);
-    if (realm.map && id !== HOME_REALM && insertBundleOverworld(workshopId, realm.map, locationIds, backdrops[index] ?? "", now, id)) {
+    if (realm.map && id !== HOME_REALM && insertBundleOverworld(workshopId, realm.map, locationIds, backdrops[index] ?? "", now, id, factionIds)) {
       written += 1;
     }
   });

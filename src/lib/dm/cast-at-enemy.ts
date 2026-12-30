@@ -59,7 +59,8 @@ import { resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
 import { normalizeAbility } from "@/lib/dm/arg-coerce";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { planSpellFx } from "@/lib/battlemap/fx-plan";
-import { publishFx, tokenPosition } from "@/lib/dm/fx";
+import { tokenPosition } from "@/lib/dm/fx";
+import { captureDirectFx, publishDirectFx } from "@/lib/dm/resolved-area-fx";
 import { rollEnemySave, settleFailedSave } from "@/lib/dm/forced-save";
 import { charmedBy } from "@/lib/dm/enemy-profile";
 import { beguilingBroken } from "@/lib/dm/mt-fb-arrow-riders";
@@ -221,9 +222,6 @@ export function handleCastAtEnemy(
   if (charmedBy(sheet.conditions, sheet.conditionMeta, enemy.id)) {
     return { error: `${sheet.name} is charmed by ${enemy.displayName} and cannot target it with harmful magic. Nothing was spent; pick another target.`, refused: "rules" };
   }
-  // A Beguiling Arrow's charm ends when the ally it charmed the creature by
-  // casts at it: harm or a save either way (mt-fb-arrow-riders.ts).
-  beguilingBroken(campaign.id, sheet.id, enemy.id);
   // A caster Etherealness or Maze took away reaches nobody here (spell-planes.ts).
   const away = castingHold(sheet);
   if (away) {
@@ -266,7 +264,11 @@ export function handleCastAtEnemy(
   if (resolvedMech && enemyShapeSpellFor(resolvedMech.runsAs ?? resolvedMech.name) && castsSpells(sheet)) {
     const spell = resolvedMech.name;
     const spend = (cast: Record<string, unknown>) => applyDmMutation(campaign, turn.id, "use_spell_slot", JSON.stringify(cast), sheets, sheetsById).result;
-    return castShapeAtEnemy(campaign, turn, { caster: sheet, enemy, spell, runsAs: resolvedMech.runsAs, variant: args.variant, level: args.level, reason: args.reason, authors }, spend);
+    const shaped = castShapeAtEnemy(campaign, turn, { caster: sheet, enemy, spell, runsAs: resolvedMech.runsAs, variant: args.variant, level: args.level, reason: args.reason, authors }, spend);
+    if (!("error" in shaped)) {
+      beguilingBroken(campaign.id, sheet.id, enemy.id);
+    }
+    return shaped;
   }
   const redirect = castRedirect(resolvedMech, "save");
   if (redirect) {
@@ -482,6 +484,10 @@ export function handleCastAtEnemy(
   if ("error" in cast) {
     return cast;
   }
+  // A Beguiling Arrow's charm ends when the ally it charmed the creature by
+  // casts at it: harm or a save either way (mt-fb-arrow-riders.ts). A cast
+  // refused above has done neither.
+  beguilingBroken(campaign.id, sheet.id, enemy.id);
   if (beam) {
     noteBeamAction(campaign.id, sheet.id);
   }
@@ -651,6 +657,12 @@ export function handleCastAtEnemy(
   const ownDice = Boolean(scaled?.wounded || scaled?.bonus || mech?.darts);
   const sharedRoll = ownDice ? undefined : openShare?.roll;
   const sharedSecond = ownDice ? undefined : openShare?.rollSecond;
+  // Only a known public spell, resolved as such. A workshop action or
+  // caller-supplied fallback can deal the same damage without being that spell.
+  const direct = !heldAction && !beam && !mech?.area && facts && !facts.homebrew &&
+    !facts.runsAs && asKnown?.name === facts.name && !asKnown.runsAs
+    ? captureDirectFx(campaign, facts.name, sheet.id, enemy.id)
+    : undefined;
   const landed = damageExpression
     ? landSpellDamage({
         campaign,
@@ -693,14 +705,14 @@ export function handleCastAtEnemy(
     // No beam at a creature the GM keeps off the board: it would draw every
     // seat its square and hand them its token's id (attack-swing.ts
     // attackStage).
-    if (from && to && !to.hidden) {
-      publishFx(
+    const stage = direct ?? (from && to && !to.hidden
+      ? { from: from.at, to: to.at, fromTokenId: from.tokenId, toTokenId: to.tokenId }
+      : null);
+    if (stage && !direct?.tableHides?.includes(stage.toTokenId)) {
+      publishDirectFx(
         campaign.id,
         planSpellFx({
-          from: from.at,
-          to: to.at,
-          fromTokenId: from.tokenId,
-          toTokenId: to.tokenId,
+          ...stage,
           resolution: autoHit ? "auto" : "save",
           saved,
           halfOnSave,
@@ -708,6 +720,7 @@ export function handleCastAtEnemy(
           ...(damageType ? { damageType } : {}),
           secretNumbers: true,
         }),
+        direct,
       );
     }
   }

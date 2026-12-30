@@ -10,6 +10,7 @@
 // allowance read the scores from before the Ability Score Improvement.
 //
 // Pure, no JSX, so scripts/test-enforce-ui-dm.mjs drives it.
+import { translate } from "@/lib/messages-logic";
 import { mysticArcanumTop } from "@/lib/srd/mystic-arcanum";
 import { spellPoolKeyFor } from "@/lib/classes";
 import type { AbilityScores, AsiChoice, CharacterSheet } from "@/lib/schemas/sheet";
@@ -89,12 +90,17 @@ export type HpPreview = {
   extras: string[];
 };
 
+type T = (key: string, vars?: Record<string, string | number>) => string;
+const enT: T = (key, vars) => translate("en", key, vars);
+
 // Hit points the level adds, as src/lib/srd/level-up.ts adds them: the die
 // (or its fixed value) plus the Constitution after this level's
 // improvements, the per-level bonus (hill dwarf, Tough), back pay for the
 // levels already held when Constitution or that bonus rose, and a feature's
 // hit points (Draconic Resilience).
 export function levelUpHpPreview(input: {
+  // The reader's language; the server's own copy of the preview is English.
+  t?: T;
   sheet: CharacterSheet;
   hitDie: number;
   method: HpMethod;
@@ -103,7 +109,7 @@ export function levelUpHpPreview(input: {
   classesAfter: ClassRow[];
   targetLevel: number;
 }): HpPreview {
-  const { sheet, hitDie, abilitiesAfter } = input;
+  const { sheet, hitDie, abilitiesAfter, t = enT } = input;
   const dwarf = hpBonusPerLevel(sheet.race) > 0;
   const bonusBefore = hpBonusPerLevelFor(dwarf, sheet.feats, sheet.campaignId);
   const bonusAfter = hpBonusPerLevelFor(dwarf, [...sheet.feats, ...input.featsAfter], sheet.campaignId);
@@ -133,16 +139,16 @@ export function levelUpHpPreview(input: {
   const fixedFace = input.method === "max" ? hitDie : fixedDieValue(hitDie);
   const extras: string[] = [];
   if (dwarf) {
-    extras.push("+1 hill dwarf toughness");
+    extras.push(t("+1 hill dwarf toughness"));
   }
   if (bonusAfter > (dwarf ? 1 : 0)) {
-    extras.push(`+${bonusAfter - (dwarf ? 1 : 0)} Tough`);
+    extras.push(t("+{count} Tough", { count: bonusAfter - (dwarf ? 1 : 0) }));
   }
   if (backPay) {
-    extras.push(`+${backPay} for the levels already held`);
+    extras.push(t("+{count} for the levels already held", { count: backPay }));
   }
   if (featureHp) {
-    extras.push(`+${featureHp} Draconic Resilience`);
+    extras.push(t("+{count} Draconic Resilience", { count: featureHp }));
   }
   return { fixed: gainAt(fixedFace), min: gainAt(1), max: gainAt(hitDie), extras };
 }

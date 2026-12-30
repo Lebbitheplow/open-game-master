@@ -38,6 +38,7 @@ import {
   createEncounter,
   endEncounter,
   getActiveEncounter,
+  getEnemy,
   getLatestEndedEncounter,
   insertEnemy,
   listEnemies,
@@ -78,6 +79,7 @@ import { suggestEnemies } from "@/lib/bestiary";
 import { paintFightingCast } from "@/lib/dm/fight-portraits";
 import { arrivalSounds, carriedIndexes, enemyRequestSchema, enterHidden, fieldedCopies, fieldedStats, groupInitiatives, ledIndexes, pairLine, resolveEnemyRequests, UNSEEN_SPAWN_NOTE } from "@/lib/dm/encounter-spawn";
 import { linkPairs, onOwnToken, seatFreedMounts, takingOwnTurn, unseatLedMounts } from "@/lib/dm/enemy-riders";
+import { doubleInRoster } from "@/lib/dm/one-body";
 import { arrivalsFor, unknownReturning } from "@/lib/dm/foe-return";
 import { fieldPartyNpcs, partyNpcRows } from "@/lib/dm/party-npcs-fight";
 import { foeHealth, isKnockedOut } from "@/lib/dm/knockout";
@@ -130,6 +132,8 @@ import {
 } from "@/lib/dm/enemy-damage";
 import { enemyFalls } from "@/lib/dm/enemy-fall";
 import { rallyTurn } from "@/lib/dm/rally-turn";
+import { potionTurn } from "@/lib/dm/carried";
+import { fieldRolledItems } from "@/lib/dm/rolled-items";
 import { searchTurn } from "@/lib/dm/enemy-search-turn";
 import { enemyCallOutOfTurn, enemyTurnRefusal, onItsOwnTurn } from "@/lib/dm/enemy-turn-order";
 import { forgetEnemyTurns } from "@/lib/dm/enemy-turn-logic";
@@ -389,6 +393,10 @@ function handleStartEncounter(
 
   // Resolve every requested enemy before creating anything.
   const outcome = resolveEnemyRequests(campaign.gameSettings, args.enemies, spellAuthorsFor(campaign), campaign.id);
+  const double = doubleInRoster(campaign, outcome);
+  if (double) {
+    return double;
+  }
   if ("unknownMonster" in outcome) {
     return unknownMonsterRefusal(campaign.id, outcome.unknownMonster, args.enemies.length, `Good picks for this world: ${suggestionLines(campaign, sheets)}.`);
   }
@@ -504,7 +512,7 @@ function handleStartEncounter(
     names,
     ledIndexes(rows),
   );
-  const made = rows.map((entry, index) => {
+  const inserted = rows.map((entry, index) => {
     const carry = arrivals.carries[index];
     return insertEnemy({
       encounterId: encounter.id,
@@ -520,6 +528,14 @@ function handleStartEncounter(
       ...(carry ? { arrives: carry.arrives } : {}),
     });
   });
+  // What a creature new to the story's fights is found with (issue 1500,
+  // magic items on enemies, step 2; rolled-items.ts): its lots after its
+  // group's initiative die and its own hit dice, so those fall as they
+  // always did. A prepared fight throws them once its plan is laid
+  // (template-apply.ts), when it is known who its author armed and who
+  // leads.
+  const fresh = inserted.flatMap((enemy, index) => (!arrivals.carries[index] && !rows[index].npcId && !rows[index].sheetFoe ? [enemy.id] : []));
+  const made = !prepared && fieldRolledItems(campaign, encounter.id, fresh) ? inserted.map((enemy) => getEnemy(enemy.id) ?? enemy) : inserted;
   // Each rider on its mount (issue 1055, enemy-riders.ts).
   const enemies = linkPairs(made, carriedIndexes(rows), rows.map((entry) => entry.led));
   // Surprise: the ambushed side loses its first turn. Stored as ids the
@@ -2588,6 +2604,13 @@ function playSkippedEnemyNow(
   const broke = brokenTurn(campaign, turn, enemy, sheets, sheetsById);
   if (broke) {
     return [broke];
+  }
+  // Badly hurt and carrying a healing potion its author placed on it, it
+  // drinks (issue 1500, carried.ts): its action, in place of anything below.
+  // Never an NPC at the party's side, who is the party's to tend.
+  const drank = ally ? null : potionTurn(campaign, turn, enemy, name);
+  if (drank) {
+    return [drank];
   }
   // A leader whose nerve held calls its broken side back (issue 1501,
   // rally-turn.ts): its action, in place of the attack played below.

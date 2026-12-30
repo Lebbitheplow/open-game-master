@@ -720,6 +720,11 @@ export const SERVER_FEATURES = {
   // `leadWays` on a Workshop monster's block and on a prepared fight's plan.
   // An older host drops both unread, so the pickers wait for this flag.
   leadWays: true,
+  // Items an author places on a creature of a prepared fight (issue 1500,
+  // magic items on enemies; src/lib/dm/placed-items-logic.ts): `items` on a
+  // plan's per-creature override. An older host drops it unread, so the
+  // picker waits for this flag.
+  enemyItems: true,
   // Hidden things on the map (src/lib/dm/board-secrets.ts): the console's
   // "hidden" word on a fight's enemy lines, hidden props on a prepared map,
   // hidden pins on the region map. An older host reads "hidden" as part of
@@ -855,6 +860,28 @@ export const SERVER_FEATURES = {
   // faction" (/dm/encounter-templates/company). An older host drops the
   // field unread and has no such route, so neither is shown there.
   usualCompany: true,
+  // Which faction is in a fight (src/lib/dm/fight-prep-logic.ts): "How they
+  // fight" on a faction's or a culture's entry (`tactics`) and whose fight
+  // a prepared fight is (`source` in its plan). An older host drops both
+  // unread, so the field and the line under "Fill from faction" are left
+  // out there.
+  factionFights: true,
+  // A faction's or a culture's own leader and nerve answers (`leadWays` on
+  // its entry, src/lib/worldforge/company.ts). An older host drops them
+  // unread, so the pickers on its page wait for this flag.
+  factionLeadWays: true,
+  // Two ties between groups that the game reads (the factions design, step
+  // 1): a group serves another, one of them first, or is a member of one.
+  // The Factions shelf is drawn as a tree by who serves whom first, and a
+  // group with no fighting style of its own takes the one of the group it
+  // serves (src/lib/worldforge/group-ties.ts). An older host reads a link's
+  // "served first" mark as nothing and sends no tree, so the shelf stays a
+  // list there and the mark is not offered.
+  groupTies: true,
+  // A faction's reach (the factions design, step 4): how far it reaches,
+  // set on the faction routes and read with its power. An older host drops
+  // the field, so the picker is not offered there.
+  factionReach: true,
   // Take out of the fight and its Undo (/encounter/take-out,
   // src/lib/dm/fight-removal.ts), with the creatures that can be put back in
   // the fight's `takenOut`. An older host has no such route, so its entries
@@ -878,6 +905,10 @@ export const SERVER_FEATURES = {
   // overworld route. An older host drops them unread, so the tool is not
   // offered there.
   kingdoms: true,
+  // Who rules a kingdom (the factions design, step 2): `kingdomRuler` on the
+  // overworld route, and `ruler` and `rulerName` on each kingdom it answers.
+  // An older host drops the first unread, so the picker is not offered there.
+  kingdomRulers: true,
   // A long text read a part at a time, and notes on entries the world has
   // (src/lib/worldforge/forge-reading.ts): `reading` on the forge's tools and
   // `notes` on its apply. An older host drops both, so the page sends it one

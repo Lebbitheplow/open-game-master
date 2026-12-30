@@ -285,7 +285,8 @@ export function acFromArmor(armor: SrdArmor | null, dexMod: number, withShield: 
     const bare = 10 + dexMod + (armor?.category === "shield" ? armor.baseAc : shield);
     return Math.max(1, Math.min(30, bare));
   }
-  const dex = armor.dexCap === undefined ? dexMod : Math.min(dexMod, armor.dexCap);
+  // Heavy armor takes nothing off a clumsy wearer either (armor.ts dexThrough).
+  const dex = armor.category === "heavy" ? 0 : armor.dexCap === undefined ? dexMod : Math.min(dexMod, armor.dexCap);
   return Math.max(1, Math.min(30, armor.baseAc + dex + shield));
 }
 

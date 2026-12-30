@@ -9,6 +9,7 @@ import { listSheets } from "@/lib/db/sheets";
 import { keepToldFields, secretToldTo } from "@/lib/worldforge/secret-reach";
 import type { FactionKind } from "@/lib/dm/faction-ranks-logic";
 import { deleteFaction, getFaction, insertFaction, listFactions, updateFaction } from "@/lib/db/factions";
+import { normalizeReach } from "@/lib/dm/faction-logic";
 import { deleteLoreEntry, getLoreEntry, insertLoreEntry, listLoreEntries, updateLoreEntry } from "@/lib/db/lore";
 import { draftFrom, normalizeNpcDraft } from "@/lib/npcs/forge";
 import { isUploadedImagePath } from "@/lib/uploads";
@@ -45,9 +46,10 @@ import { keptAfterWrite, keptList, patchFor, type KeptEntity, type KeptImport } 
 import { originKey } from "@/lib/worldforge/import-merge";
 import { entriesBoundTo, resolveBinding, type BoundRecord } from "@/lib/db/world-bindings";
 import { companyRefFound, companyView, type CompanyView } from "@/lib/db/world-company";
-import { companyOf, keepsCompany, readCompany } from "@/lib/worldforge/company";
+import { companyOf, keepsCompany, readCompany, readCompanyTactics } from "@/lib/worldforge/company";
 import { byName, textKey } from "@/lib/language/text-logic";
 import { forgetRecordVersions, keepRecordVersion } from "@/lib/db/record-versions";
+import { rulerReader, type RulerHere } from "@/lib/world/ruler";
 
 // The workshop's WorldForge: one document beside the records it describes
 // (src/lib/worldforge/model.ts says why). Everything that writes a record
@@ -285,6 +287,10 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
   // What play holds for each Cast member, as records where it can.
   const held = new Map<string, Partial<Record<PlayField, { ref: string; name: string } | null>>>();
   const placeByName = new Map(places.map((place) => [textKey(place.name), place]));
+  const placeNames = new Map(places.map((place) => [place.id, place.name]));
+  // Who rules each place (src/lib/world/ruler.ts): its own "ruled by" link,
+  // a bigger place's, or the kingdom painted under it.
+  const rulerAt = rulerReader(campaignId, doc.links);
   // The places filed under each place, found once: asking every place for
   // its parts by reading the whole list was a place squared in a big world.
   const partsOf = new Map<string, string[]>();
@@ -322,6 +328,7 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
         ...(place.hidden ? { hidden: true } : {}),
         partOf: place.parentName ?? "",
         parts: (partsOf.get(textKey(place.name)) ?? []).join(", "),
+        ...ruledFacts(rulerAt(place.id), placeNames),
       },
       realmId: place.realmId ?? "",
     });
@@ -342,6 +349,7 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
         goal: faction.goal,
         ...(faction.kind === "deity" ? { god: true } : {}),
         ...(faction.hidden ? { unheard: true } : {}),
+        ...(faction.reach ? { reach: faction.reach } : {}),
         ...(faction.ranks.length ? { ranks: faction.ranks.map((rank) => rank.name).join(", ") } : {}),
         ...(faction.values.honours.length ? { honours: faction.values.honours.join(", ") } : {}),
         ...(faction.values.abhors.length ? { abhors: faction.values.abhors.join(", ") } : {}),
@@ -377,6 +385,18 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
       kept: keptList(doc, entity, doc.origins?.[originKey("entries", entity.ref)], (binding) => resolveBinding(campaignId, binding).name || "a record no longer here"),
     }))
     .sort(byName);
+}
+
+// Who rules a place, as its entry says it: the ruler, and where the answer
+// comes from when it is not the place's own link, so the author knows which
+// entry or which kingdom to change. Nothing for a place nobody rules.
+function ruledFacts(ruler: RulerHere | null, placeNames: ReadonlyMap<string, string>): Record<string, string> {
+  if (!ruler) return {};
+  return {
+    ruledBy: ruler.faction.name,
+    ...(ruler.from === "above" ? { ruledWithin: placeNames.get(ruler.placeId) ?? "" } : {}),
+    ...(ruler.from === "kingdom" ? { ruledOnMap: ruler.kingdom } : {}),
+  };
 }
 
 // A place's other names, as one list. Its row keeps the names the table
@@ -486,7 +506,7 @@ export type EntityPatch = {
   // A faction or a god the party has not heard of yet, said as it is made;
   // Factions shows it to them or hides it again.
   hidden?: boolean;
-} & Partial<Pick<Entry, "typeId" | "folderId" | "canon" | "article" | "hiddenTruth" | "notes" | "fields" | "bindings" | "say" | "company">>;
+} & Partial<Pick<Entry, "typeId" | "folderId" | "canon" | "article" | "hiddenTruth" | "notes" | "fields" | "bindings" | "say" | "company" | "tactics" | "leadWays">>;
 
 export type EntityResult = { entity: WorldEntity } | { error: string; status?: number; conflicts?: EntryConflict[]; entity?: WorldEntity };
 
@@ -497,7 +517,7 @@ const cleanList = (value: unknown, max: number, each: number) =>
 type Failure = { error: string; status?: number };
 
 // Makes the record on a type's shelf. No overlay yet.
-export function createRecord(campaignId: string, type: WorldType, input: { name?: unknown; tagline?: unknown; text?: unknown; hidden?: unknown; god?: unknown }): { ref: string } | Failure {
+export function createRecord(campaignId: string, type: WorldType, input: { name?: unknown; tagline?: unknown; text?: unknown; hidden?: unknown; god?: unknown; reach?: unknown }): { ref: string } | Failure {
   const name = clean(input.name, 80) ?? "";
   if (!name) return { error: "An entry needs a name." };
   if (type.shelf === "npc") {
@@ -512,7 +532,7 @@ export function createRecord(campaignId: string, type: WorldType, input: { name?
     return place ? { ref: refOf("location", place.id) } : { error: "That place could not be made." };
   }
   if (type.shelf === "faction") {
-    return { ref: refOf("faction", insertFaction(campaignId, { name, blurb: clean(input.tagline, 400) ?? "", kind: type.god || input.god === true ? "deity" : "faction", hidden: input.hidden === true }).id) };
+    return { ref: refOf("faction", insertFaction(campaignId, { name, blurb: clean(input.tagline, 400) ?? "", kind: type.god || input.god === true ? "deity" : "faction", hidden: input.hidden === true, reach: type.god || input.god === true ? "" : normalizeReach(input.reach) || (type.reach ?? "") }).id) };
   }
   const lore = insertLoreEntry({ campaignId, category: type.loreCategory, title: name.slice(0, 120), body: clean(input.text, LORE_BODY_MAX) ?? "", tags: [], visibility: "party" });
   return { ref: refOf("lore", lore.id) };
@@ -611,7 +631,15 @@ export function nextEntry(doc: WorldDoc, ref: string, patch: EntityPatch): Entry
     say: patch.say ?? before.say,
     // Read off the row as it is now: an entry that became a god, or a lore
     // entry filed out of Cultures, keeps no company to field.
-    company: keepsCompany(shelf, { deity: Boolean(type.god), category: shelf === "lore" ? getLoreEntry(id)?.category : undefined }) ? (patch.company === undefined ? before.company : readCompany(patch.company)) : undefined,
+    ...(keepsCompany(shelf, { deity: Boolean(type.god), category: shelf === "lore" ? getLoreEntry(id)?.category : undefined })
+      ? {
+          company: patch.company === undefined ? before.company : readCompany(patch.company),
+          // How they fight goes with the company: kept by the same two.
+          tactics: patch.tactics === undefined ? before.tactics : readCompanyTactics(patch.tactics),
+          // And how a side of theirs is led (company.ts companyLeadWaysSlot).
+          leadWays: patch.leadWays === undefined ? before.leadWays : patch.leadWays,
+        }
+      : { company: undefined, tactics: undefined, leadWays: undefined }),
     fields,
     aliases: shelf === "npc" ? [] : cleanList(patch.aliases, 8, 80) ?? before.aliases,
     tags: shelf === "npc" || shelf === "location" ? cleanList(patch.tags, 8, 40) ?? before.tags : [],
@@ -679,6 +707,8 @@ export function createWorldEntity(campaignId: string, sent: { typeId?: unknown; 
     portrait: input.portrait,
     bindings: input.bindings,
     company: input.company,
+    tactics: input.tactics,
+    leadWays: input.leadWays,
   });
   saveWorldDoc(campaignId, doc);
   return entityOf(campaignId, doc, made.ref);

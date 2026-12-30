@@ -80,7 +80,7 @@
       "short": "How hard you are to hit. An attacker must roll this number or higher to land a hit.",
       "shortFr": "À quel point tu es difficile à toucher. Un attaquant doit faire ce nombre ou plus pour t'atteindre.",
       "long": "Your AC comes from your armor, your shield, your Dexterity, and any magic or class feature that adds to it. The app works it out for you from what you are wearing. Higher is better, and most characters sit between 12 and 20.",
-      "longFr": "Ta CA vient de ton armure, de ton bouclier, de ta Dextérité et de toute magie ou trait de classe qui s'y ajoute. L'appli la calcule pour toi d'après ce que tu portes. Plus elle est haute, mieux c'est, et la plupart des personnages se tiennent entre 12 et 20.",
+      "longFr": "Ta CA vient de ton armure, de ton bouclier, de ta Dextérité et de toute magie ou aptitude de classe qui s'y ajoute. L'appli la calcule pour toi d'après ce que tu portes. Plus elle est haute, mieux c'est, et la plupart des personnages se tiennent entre 12 et 20.",
       "fr": "Classe d'armure (CA)"
     },
     {
@@ -168,9 +168,9 @@
       "id": "action",
       "term": "Action",
       "short": "The main thing you do on your turn: attack, cast a spell, dash, hide, help an ally.",
-      "shortFr": "La principale chose que tu fais à ton tour : attaquer, lancer un sort, courir, te cacher, aider un allié.",
+      "shortFr": "La principale chose que tu fais à ton tour : attaquer, lancer un sort, foncer, te cacher, aider un allié.",
       "long": "Each turn you get one action, one bonus action, your movement, and one reaction that you can use before your next turn. Most turns are an action plus movement; bonus actions only exist when a feature or spell specifically grants one.",
-      "longFr": "À chaque tour, tu as une action, une action bonus, ton déplacement et une réaction utilisable avant ton prochain tour. La plupart des tours sont une action plus un déplacement ; les actions bonus n'existent que si un trait ou un sort en accorde une expressément.",
+      "longFr": "À chaque tour, tu as une action, une action bonus, ton déplacement et une réaction utilisable avant ton prochain tour. La plupart des tours sont une action plus un déplacement ; les actions bonus n'existent que si une aptitude ou un sort en accorde une expressément.",
       "fr": "Action"
     },
     {
@@ -179,7 +179,7 @@
       "short": "A quick extra thing on your turn, but only when something specifically grants one.",
       "shortFr": "Une rapide chose en plus à ton tour, mais seulement si quelque chose en accorde une expressément.",
       "long": "You cannot invent a bonus action: a class feature, a spell or a weapon has to say it uses one. You get at most one per turn, so features that compete for it force a real choice.",
-      "longFr": "Tu ne peux pas inventer une action bonus : un trait de classe, un sort ou une arme doit dire qu'elle en utilise une. Tu en as au plus une par tour, donc les traits qui se la disputent imposent un vrai choix.",
+      "longFr": "Tu ne peux pas inventer une action bonus : une aptitude de classe, un sort ou une arme doit dire qu'elle en utilise une. Tu en as au plus une par tour, donc les aptitudes qui se la disputent imposent un vrai choix.",
       "fr": "Action bonus"
     },
     {
@@ -188,7 +188,7 @@
       "short": "One response you can make between your turns, triggered by something specific.",
       "shortFr": "Une réponse que tu peux faire entre tes tours, déclenchée par quelque chose de précis.",
       "long": "The most common one is an opportunity attack when an enemy walks out of your reach. Spells like shield and features like Uncanny Dodge also use it. You get one and it comes back at the start of your turn.",
-      "longFr": "La plus courante est l'attaque d'opportunité quand un ennemi sort de ta portée. Des sorts comme shield et des traits comme Uncanny Dodge s'en servent aussi. Tu en as une, et elle revient au début de ton tour.",
+      "longFr": "La plus courante est l'attaque d'opportunité quand un ennemi sort de ta portée. Des sorts comme Bouclier et des aptitudes comme Esquive instinctive s'en servent aussi. Tu en as une, et elle revient au début de ton tour.",
       "fr": "Réaction"
     },
     {
@@ -206,7 +206,7 @@
       "short": "A natural 20 on an attack roll. You roll all the damage dice twice.",
       "shortFr": "Un 20 naturel sur un jet d'attaque. Tu lances tous les dés de dégâts deux fois.",
       "long": "Only the dice double, not the flat modifiers. Some features widen the range so a 19 counts too.",
-      "longFr": "Seuls les dés doublent, pas les modificateurs fixes. Certains traits élargissent la plage pour qu'un 19 compte aussi.",
+      "longFr": "Seuls les dés doublent, pas les modificateurs fixes. Certaines aptitudes élargissent la plage pour qu'un 19 compte aussi.",
       "fr": "Coup critique"
     },
     {
@@ -267,9 +267,9 @@
       "id": "short_rest",
       "term": "Short rest",
       "short": "About an hour of downtime. You can spend Hit Dice to heal and recover some abilities.",
-      "shortFr": "Environ une heure de temps mort. Tu peux dépenser des dés de vie pour te soigner et récupérer certaines capacités.",
+      "shortFr": "Environ une heure de temps mort. Tu peux dépenser des dés de vie pour te soigner et récupérer certaines aptitudes.",
       "long": "Features that say short rest come back, including warlock spell slots, monk ki, and a fighter's Second Wind and Action Surge. You can take several in a day.",
-      "longFr": "Les traits qui indiquent repos court reviennent, y compris les emplacements de sort d'occultiste, le ki du moine, et le Second souffle et l'Action Surge du guerrier. Tu peux en prendre plusieurs par jour.",
+      "longFr": "Les aptitudes qui indiquent repos court reviennent, y compris les emplacements de sort d'occultiste, le ki du moine, et le Second souffle et la Fougue du guerrier. Tu peux en prendre plusieurs par jour.",
       "fr": "Repos court"
     },
     {
@@ -278,7 +278,7 @@
       "short": "About eight hours of sleep. You regain all hit points and almost everything else.",
       "shortFr": "Environ huit heures de sommeil. Tu récupères tous tes points de vie et presque tout le reste.",
       "long": "You get all your spell slots and long-rest features back and half your spent Hit Dice. You only benefit from one per 24 hours.",
-      "longFr": "Tu récupères tous tes emplacements de sort et tes traits de repos long, et la moitié de tes dés de vie dépensés. Tu ne profites que d'un seul par 24 heures.",
+      "longFr": "Tu récupères tous tes emplacements de sort et tes aptitudes de repos long, et la moitié de tes dés de vie dépensés. Tu ne profites que d'un seul par 24 heures.",
       "fr": "Repos long"
     },
     {
@@ -305,7 +305,7 @@
       "short": "A stacking penalty from six levels of increasing severity. Level 6 is death.",
       "shortFr": "Un malus cumulable sur six niveaux de gravité croissante. Le niveau 6, c'est la mort.",
       "long": "It comes from forced marches, going without sleep, and a few powerful abilities that trade stamina for effect. A long rest with food and drink removes one level.",
-      "longFr": "Il vient des marches forcées, du manque de sommeil, et de quelques capacités puissantes qui échangent de l'endurance contre de l'effet. Un repos long avec à manger et à boire retire un niveau.",
+      "longFr": "Il vient des marches forcées, du manque de sommeil, et de quelques aptitudes puissantes qui échangent de l'endurance contre de l'effet. Un repos long avec à manger et à boire retire un niveau.",
       "fr": "Épuisement"
     },
     {
@@ -323,7 +323,7 @@
       "short": "Ground that costs double movement: rubble, deep snow, undergrowth, a crowd.",
       "shortFr": "Un sol qui coûte le double de déplacement : gravats, neige profonde, fourrés, une foule.",
       "long": "Moving 10 feet through it uses 20 feet of your speed. Some features let you ignore it.",
-      "longFr": "Traverser 10 pieds dedans utilise 20 pieds de ta vitesse. Certains traits te permettent de l'ignorer.",
+      "longFr": "Traverser 3 m dedans utilise 6 m de ta vitesse. Certaines aptitudes te permettent de l'ignorer.",
       "fr": "Terrain difficile"
     },
     {
@@ -332,8 +332,8 @@
       "short": "Something between you and an attacker makes you harder to hit.",
       "shortFr": "Quelque chose entre toi et un attaquant te rend plus difficile à toucher.",
       "long": "Half cover gives +2 AC and +2 on Dexterity saves, three-quarters cover gives +5, and total cover means you cannot be targeted directly at all.",
-      "longFr": "Un demi-couvert donne +2 CA et +2 aux jets de sauvegarde de Dextérité, les trois quarts du couvert donnent +5, et un couvert total veut dire qu'on ne peut tout simplement pas te cibler directement.",
-      "fr": "Couvert"
+      "longFr": "Un abri partiel donne +2 CA et +2 aux jets de sauvegarde de Dextérité, un abri supérieur donne +5, et un abri total veut dire qu'on ne peut tout simplement pas te cibler directement.",
+      "fr": "Abri"
     },
     {
       "id": "opportunity_attack",
@@ -375,7 +375,7 @@
       "id": "level",
       "term": "Level",
       "short": "How experienced your character is, from 1 to 20. Higher levels bring more hit points, features and spells.",
-      "shortFr": "Ton degré d'expérience, de 1 à 20. Les niveaux hauts apportent plus de points de vie, de traits et de sorts.",
+      "shortFr": "Ton degré d'expérience, de 1 à 20. Les niveaux hauts apportent plus de points de vie, d'aptitudes et de sorts.",
       "long": "Levelling happens between sessions or at a milestone in the story. The app walks you through each choice a new level gives you.",
       "longFr": "Les montées de niveau arrivent entre les séances ou à un moment clé de l'histoire. L'appli te guide à travers chaque choix qu'un nouveau niveau t'offre.",
       "fr": "Niveau"

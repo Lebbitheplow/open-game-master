@@ -7,6 +7,7 @@
 // an enemy's turn ends beside them, Hurl Through Hell after a hit.
 //
 // Pure; hand-react.ts reactionCards deals these with the hit reactions.
+import { sizeRank } from "@/lib/bestiary/enemy-numbers";
 import { BEFORE_ROLL_COUNTERS } from "@/lib/dm/before-roll-logic";
 import type { PublicLastHit, PublicSave } from "@/lib/db/encounter-view";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -73,14 +74,14 @@ function card(sheet: CharacterSheet, turn: HandTurn, input: { id: string; name: 
     spent: false,
     compose: false,
     intent: input.intent,
-    prompt: t("{name}: {what}", { name: event.creatureName, what: spec.what }),
+    prompt: t("{name}: {what}", { name: event.creatureName, what: t(spec.what) }),
     ...(event.creatureId ? { answers: { characterId: event.characterId || sheet.id, attackerId: event.creatureId, attacker: event.creatureName } } : {}),
   };
   // `anyTurn`: a spend that costs nothing of the turn and answers a record on
   // anyone's turn (Empowered Healing after an ally's healing roll) is asked as
   // a reaction is, and spends none (ar-ws-empowered-healing.ts asks the same).
   const kind = input.cost === "reaction" || input.anyTurn ? "reaction" : input.cost === "bonus" ? "bonus" : input.cost === "free" ? "free" : "action";
-  return gated(base, standingGate(sheet, turn, kind), costGate(input.cost, turn, sheet, input.name));
+  return gated(base, standingGate(sheet, turn, kind, t), costGate(input.cost, turn, sheet, input.name, t));
 }
 
 // Every trigger card the moment offers this character, one per open trigger.
@@ -146,7 +147,7 @@ export function triggerCards(
       cards.push({
         ...base,
         id: `reaction:${textKey(held.action.name).replace(/\s+/g, "-")}:${event.id}`,
-        prompt: t("{name}: {what}", { name: event.creatureName, what: spec.what }),
+        prompt: t("{name}: {what}", { name: event.creatureName, what: t(spec.what) }),
         ...(aimed ? { answers: { characterId: event.characterId || sheet.id, attackerId: event.creatureId!, attacker: event.creatureName } } : {}),
       });
     }
@@ -158,7 +159,7 @@ export function triggerCards(
       const spec = triggerSpecFor(spend.name);
       if (!spec || !gateHolds(spend.gate, sheet, held)) continue;
       for (const event of openFor(spec, events, context(triggerKey(textKey(spend.name), sheet.id))).slice(-1)) {
-        cards.push(card(sheet, turn, { id: spend.name, name: spend.name, cost: costOf(spend.action), spec, event, intent: { card: "feature", resourceId: spend.name }, rules: `${spend.name} answers ${spec.what}.`, resource: "", aimEnemy: spend.does.kind === "buff" && Boolean(spend.does.quarry), anyTurn: spend.does.kind === "reroll_heal" }));
+        cards.push(card(sheet, turn, { id: spend.name, name: spend.name, cost: costOf(spend.action), spec, event, intent: { card: "feature", resourceId: spend.name }, rules: t("{name} answers {what}.", { name: spend.name, what: t(spec.what) }), resource: "", aimEnemy: spend.does.kind === "buff" && Boolean(spend.does.quarry), anyTurn: spend.does.kind === "reroll_heal" }, t));
       }
     }
     for (const reaction of held.entry.reactions ?? []) {
@@ -179,6 +180,9 @@ export function triggerCards(
       if (!spec || (pool && "id" in pool && (sheet.resources[pool.id]?.max ?? 0) - (sheet.resources[pool.id]?.used ?? 0) < (pool.amount ?? 1))) continue;
       for (const event of openFor(spec, events, context(triggerKey(textKey(reaction.name), sheet.id))).slice(-2)) {
         if (reaction.sees === "attacker" && event.creatureId && unseen?.has(event.creatureId)) continue;
+        // "A Huge or smaller creature": none for one too big, as the engine
+        // refuses it (mt-fb-spend.ts sizeRefusal).
+        if (does.kind === "save_condition" && typeof does.maxSize === "string" && event.size && sizeRank(event.size) > sizeRank(does.maxSize)) continue;
         // Slayer's Counter is made before the save: the Hand's player was asked
         // at the stop the server makes for it (src/lib/dm/foresight.ts), and a
         // card after the save has landed would only be refused.
@@ -186,7 +190,7 @@ export function triggerCards(
         // An attack made with the reaction reaches only so far (Slayer's
         // Counter's weapon attack), as authored-reactions.ts refuses it beyond.
         if (does.kind === "attack" && does.rangeFt && event.creatureId && !near(event.creatureId, does.rangeFt)) continue;
-        cards.push(card(sheet, turn, { id: reaction.name, name: reaction.name, cost: "reaction", spec, event, intent: { card: "reaction", feature: reaction.name }, rules: t("{name} answers {what}.", { name: reaction.name, what: spec.what }), resource: "" }, t));
+        cards.push(card(sheet, turn, { id: reaction.name, name: reaction.name, cost: "reaction", spec, event, intent: { card: "reaction", feature: reaction.name }, rules: t("{name} answers {what}.", { name: reaction.name, what: t(spec.what) }), resource: "" }, t));
       }
     }
   }

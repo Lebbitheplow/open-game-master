@@ -183,9 +183,11 @@ export function attackOptionsFor(
   if ((holds(sheet, "reckless attack") || glory) && melee) {
     options.push({
       id: "reckless",
-      label: glory ? "Death or Glory" : t("Reckless"),
+      label: glory ? t("Death or Glory") : t("Reckless"),
       note: glory
-        ? `Advantage on your melee attacks this turn${holds(sheet, "ride eternal") ? "" : "; attacks against you have advantage until your next turn"}.`
+        ? holds(sheet, "ride eternal")
+          ? t("Advantage on your melee attacks this turn.")
+          : t("Advantage on your melee attacks this turn; attacks against you have advantage until your next turn.")
         : t("Advantage on your Strength melee attacks this turn; attacks against you have advantage until your next turn."),
       disabled: optionRefusal(sheet, turn, profile, derived, { reckless: true }),
     });
@@ -422,7 +424,7 @@ export function fastHandsCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT
     compose: true,
     intent: { card: "basic", action: "use-object", bonus: true },
   };
-  return [gated(card, standingGate(sheet, turn, "bonus", t), costGate("bonus", turn, sheet, "Fast Hands (Use an Object)", t))];
+  return [gated(card, standingGate(sheet, turn, "bonus", t), costGate("bonus", turn, sheet, "Fast Hands (Use an Object)", t, card.engineName ? card.name : undefined))];
 }
 
 // Flurry of Blows: 1 ki and the bonus action, after the Attack action, for
@@ -530,7 +532,7 @@ function kiFeatureCards(sheet: CharacterSheet, turn: HandTurn, like: HandCard, k
         make("Diamond Soul", "diamond-soul", 1, { cost: "free", rules: t("Reroll a saving throw you just failed and take the second result.") }),
         rerollGate(sheet, turn, t),
         kiGate("Diamond Soul", 1),
-        failedSaveGate("Diamond Soul", turn),
+        failedSaveGate(t("Diamond Soul"), turn, t),
       ),
     );
   }
@@ -540,7 +542,7 @@ function kiFeatureCards(sheet: CharacterSheet, turn: HandTurn, like: HandCard, k
         make("Empty Body", "empty-body", 4, { type: "ward", cost: "action", target: "self", condition: "invisible", rules: t("Invisible for 1 minute, with resistance to all damage but force.") }),
         standingGate(sheet, turn, "action", t),
         kiGate("Empty Body", 4),
-        costGate("action", turn, sheet, "Empty Body", t),
+        costGate("action", turn, sheet, "Empty Body", t, t("Empty Body")),
       ),
     );
   }
@@ -584,7 +586,7 @@ function kiFeatureCards(sheet: CharacterSheet, turn: HandTurn, like: HandCard, k
             intent: { card: "feature", resourceId: palm },
           }),
           standingGate(sheet, turn, "action", t),
-          costGate("action", turn, sheet, palm, t),
+          costGate("action", turn, sheet, palm, t, t(palm)),
         ),
       );
     }

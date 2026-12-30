@@ -82,6 +82,9 @@ export async function startServer({ tree, dbPath, key, port, log }) {
     // And of steady nerve (src/lib/dm/morale.ts): a scenario scripts what each
     // enemy does next, which a creature that broke and ran would not do.
     ENEMY_MORALE: "steady",
+    // And carrying only what a scenario placed on them
+    // (src/lib/dm/rolled-items.ts): a scenario reads the attacks a fight shows.
+    ENEMY_ITEMS: "none",
     // And nights nothing breaks into (src/lib/dm/world-tick.ts).
     TIMESKIP_ENCOUNTERS: process.env.TIMESKIP_ENCOUNTERS ?? "none",
     // Nor this machine's .env.server (its models, utility models and keys):

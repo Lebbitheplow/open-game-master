@@ -635,12 +635,15 @@ export function publicEncounter(
       : {}),
     ...sidesView(encounter, enemies, hidden, showNumbers),
     ...takenOutView(encounter.id, showNumbers),
-    ...savesView(options.lastSaves, hidden, showNumbers),
+    ...savesView(options.lastSaves, hidden, showNumbers, enemies),
   };
 }
 
-function savesView(saves: LastSave[] | undefined, hidden: Set<string>, showNumbers: boolean): { lastSaves?: PublicSave[] } {
+function savesView(saves: LastSave[] | undefined, hidden: Set<string>, showNumbers: boolean, enemies: EncounterEnemy[]): { lastSaves?: PublicSave[] } {
   const shown = (saves ?? []).filter((save) => showNumbers || !hidden.has(save.forcer.id));
+  // The space a foe fills is on the board already: its size keeps Perfected
+  // Armor's card off a Gargantuan one ending its turn.
+  const sizeOf = (save: LastSave) => (save.kind === "turn_end" ? enemies.find((enemy) => enemy.id === save.forcer.id)?.stats.size : undefined);
   return shown.length
     ? {
         lastSaves: shown.map((save) => ({
@@ -657,6 +660,7 @@ function savesView(saves: LastSave[] | undefined, hidden: Set<string>, showNumbe
           ...(save.petName ? { petName: save.petName } : {}),
           ...(save.gone?.landed ? { landed: true } : {}),
           ...(save.creatureType !== undefined ? { creatureType: save.creatureType } : {}),
+          ...(sizeOf(save) ? { size: sizeOf(save) } : {}),
           ...(save.killerId !== undefined ? { killerId: save.killerId } : {}),
           ...(save.spell ? { spell: save.spell } : {}),
           ...(save.enemy !== undefined ? { enemy: save.enemy } : {}),

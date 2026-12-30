@@ -279,6 +279,9 @@ test("armour class is the armour, as much DEX as it allows, and a shield", () =>
   // Plate allows none.
   assert.equal(acFromArmor(findArmor("Plate"), 5, false), 18);
   assert.equal(acFromArmor(findArmor("Plate"), 5, true), 20);
+  // And a clumsy creature in it is not penalized (SRD 5.1, Heavy Armor).
+  assert.equal(acFromArmor(findArmor("Plate"), -2, false), 18);
+  assert.equal(acFromArmor(findArmor("Half Plate"), -2, false), 13);
   // Unarmoured is base 10.
   assert.equal(acFromArmor(null, 3, false), 13);
   assert.equal(acFromArmor(null, 3, true), 15);

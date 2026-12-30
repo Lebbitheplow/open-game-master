@@ -5,8 +5,9 @@ import {
   sceneTheme,
   tilesBetweenSides,
   type GeneratedMap,
+  type MapTheme,
 } from "@/lib/battlemap/generate";
-import { skinFor, type MapSkin } from "@/lib/battlemap/skins";
+import { sceneSkin, skinFor, type MapSkin } from "@/lib/battlemap/skins";
 import { TERRAIN, blocksMove, tileIndex, type XY } from "@/lib/battlemap/types";
 
 // A fight that opens inside a building on an outdoor place (issue 743): a
@@ -381,7 +382,15 @@ export function drawBuilding(
 // A hedge or a tree clump is no house wall, and those skins paint a wall as
 // soft green, so the walls go to timber. The other settings' field skins are
 // already built things (a container yard, a gaslit street), and so keep their own.
-export function buildingSkin(genre: string | null | undefined, theme: string | null | undefined): MapSkin | null {
+// The ground under it is the scene's: a house in the snow stands in the snow.
+export function buildingSkin(genre: string | null | undefined, theme: string | null | undefined, scene?: string | null): MapSkin | null {
   const base = skinFor(genre, theme);
-  return base.genre ? null : { id: "", bind: { "#": "wall-wood-log", "+": "door-wood-plain" } };
+  return base.genre ? null : { id: sceneSkin(genre, scene)?.id ?? "", bind: { "#": "wall-wood-log", "+": "door-wood-plain" } };
+}
+
+// What a map drawn from a kind of place wears until somebody picks a skin, or
+// null for the theme's default. A theme said outright that is not the place's
+// own drew other ground, which the place's skin would belie.
+export function groundSkin(genre: string | null | undefined, ground: { scene?: string | null; theme?: MapTheme | "" | null }): MapSkin | null {
+  return ground.theme && ground.theme !== sceneTheme(ground.scene) ? null : sceneSkin(genre, ground.scene);
 }

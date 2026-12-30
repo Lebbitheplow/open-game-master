@@ -103,6 +103,11 @@ P["rogue.stroke-of-luck.check"] = async () => {
   const none = await t2.use(lucky, "Stroke of Luck");
   assert.equal(none.ok, false, "Stroke of Luck was spent on a check that succeeded");
   assert.equal(t2.used(lucky, "stroke_of_luck"), 0);
+  // The refusal names the two ways that work. It used to say a missed attack
+  // "waits on a card that offers it", and no such card is dealt.
+  assert.match(none.error ?? "", /strokeOfLuck on the pc_attack entry before the roll/, none.error);
+  assert.match(none.error ?? "", /use_resource right after the check fails/, none.error);
+  assert.doesNotMatch(none.error ?? "", /waits on a card/, none.error);
 };
 
 await runOrSurvey("scripts/test-enforce-sweep-clauses-srd-rogue.mjs", P);

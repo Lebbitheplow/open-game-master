@@ -15,6 +15,7 @@ import {
 } from "./model.ts";
 import { ROW_TEXT, accountOf, leadOf } from "./account.ts";
 import { textKey } from "../language/text-logic.ts";
+import { normalizeReach, type FactionReach } from "../dm/faction-logic.ts";
 import { readScenes, type ImportedBeat, type SceneLoss } from "./scenes.ts";
 
 // WorldForge's own file, both ways: its JSON export (format version 4) read
@@ -86,6 +87,8 @@ export type ImportedRecord = {
   dmOnly?: boolean;
   // A god characters can worship (a faction of kind "deity").
   god?: boolean;
+  // How far a faction reaches, where its author said (odmReach).
+  reach?: FactionReach;
   portrait: string;
   entry: Entry;
 };
@@ -172,6 +175,7 @@ export function readWorldForge(raw: unknown): WorldImport | { error: string } {
       shelf,
       loreCategory: LORE_CATEGORIES.includes(type.loreCategory as LoreCategory) ? type.loreCategory : loreCategoryForTypeName(name),
       ...(shelf === "faction" && type.god === true ? { god: true as const } : {}),
+      ...(shelf === "faction" && typeof type.reach === "string" ? { reach: type.reach } : {}),
       fields: list(type.fields, LIMITS.fieldsPerType).map(rec).map((field) => ({ ...field, id: wfKey(field.id) })),
     } as WorldType;
   });
@@ -246,6 +250,10 @@ export function readWorldForge(raw: unknown): WorldImport | { error: string } {
       aliases: entity.aliases,
       // ODM's own extension: how the name is said (say.ts).
       say: entity.odmSay,
+      // And how a faction or a culture fights and is led (company.ts). Its
+      // usual company names stat blocks, which this file does not carry.
+      tactics: entity.odmFights,
+      leadWays: entity.odmLeads,
       wfId: id,
     });
     records.push({
@@ -260,6 +268,7 @@ export function readWorldForge(raw: unknown): WorldImport | { error: string } {
       entry,
       ...((type.shelf === "lore" || type.shelf === "faction") && entity.odmVisibility === "dm" ? { dmOnly: true } : {}),
       ...(type.shelf === "faction" && (type.god || entity.odmGod === true) ? { god: true } : {}),
+      ...(type.shelf === "faction" && normalizeReach(entity.odmReach) ? { reach: normalizeReach(entity.odmReach) } : {}),
     });
   }
   if (repeated) losses.push(`${plural(repeated, "entry repeats", "entries repeat")} another's id, and ${repeated === 1 ? "is" : "are"} left out.`);
@@ -274,6 +283,7 @@ export function readWorldForge(raw: unknown): WorldImport | { error: string } {
       veracity: link.veracity,
       oneway: link.oneway === true,
       rank: link.rank,
+      first: link.first === true,
     })),
   );
 
@@ -361,7 +371,7 @@ export function readWorldForge(raw: unknown): WorldImport | { error: string } {
 
 // ---- out ----
 
-export type ExportRecord = { ref: string; shelf: Shelf; name: string; tagline: string; text: string; tags: string[]; portrait: string; entry: Entry; createdAt: string; dmOnly?: boolean; god?: boolean };
+export type ExportRecord = { ref: string; shelf: Shelf; name: string; tagline: string; text: string; tags: string[]; portrait: string; entry: Entry; createdAt: string; dmOnly?: boolean; god?: boolean; reach?: FactionReach };
 export type ExportBeat = { id: string; title: string; body: string; pov: string; place: string };
 
 export function writeWorldForge(input: {
@@ -412,6 +422,7 @@ export function writeWorldForge(input: {
       // Said on the entry as well as its type: a god keeps being one where
       // its author has filed it under a type of their own.
       ...(record.god ? { odmGod: true } : {}),
+      ...(record.reach ? { odmReach: record.reach } : {}),
       ...(record.entry.folderId ? { categoryId: record.entry.folderId } : {}),
       aliases: record.entry.aliases,
       summary: accountOf(record) || record.tagline,
@@ -425,6 +436,8 @@ export function writeWorldForge(input: {
       // ODM's extension, written only for an entry that has one: how its
       // name is said (say.ts). Other readers ignore it.
       ...(record.entry.say ? { odmSay: record.entry.say } : {}),
+      ...(record.entry.tactics ? { odmFights: record.entry.tactics } : {}),
+      ...(record.entry.leadWays ? { odmLeads: record.entry.leadWays } : {}),
       tags: record.tags,
       canon: record.entry.canon,
       // ODM's extension, written only when it says something: a lore entry
@@ -441,11 +454,12 @@ export function writeWorldForge(input: {
           ...(link.veracity !== "known" ? { veracity: link.veracity } : {}),
           ...(link.oneway ? { oneway: true } : {}),
           ...(link.rank ? { rank: link.rank } : {}),
+          ...(link.first ? { first: true } : {}),
         })),
     })),
     // `shelf` and `loreCategory` are this workshop's, for a round trip;
     // WorldForge reads past keys it does not know.
-    types: doc.types.map((type) => ({ id: type.id, name: type.name, color: type.color, fields: type.fields, shelf: type.shelf, loreCategory: type.loreCategory, ...(type.god ? { god: true } : {}) })),
+    types: doc.types.map((type) => ({ id: type.id, name: type.name, color: type.color, fields: type.fields, shelf: type.shelf, loreCategory: type.loreCategory, ...(type.god ? { god: true } : {}), ...(type.reach ? { reach: type.reach } : {}) })),
     categories: doc.folders.map((folder) => ({ id: folder.id, name: folder.name, parentId: folder.parentId || null })),
     calendars: doc.calendars,
     events: doc.events.map((event) => ({

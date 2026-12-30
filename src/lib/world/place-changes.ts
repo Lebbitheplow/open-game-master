@@ -199,6 +199,16 @@ export function hearPlaces(campaignId: string, names: readonly string[]): boolea
   return changed;
 }
 
+// The factions behind what has happened to the places the turn is told of
+// (here, the place it is part of, its routes): they matter in the scene
+// (src/lib/dm/faction-attention.ts).
+export function placeFactionsFor(campaignId: string): string[] {
+  const records = listPlaceRecords(campaignId).filter((record) => record.state);
+  if (!records.length) return [];
+  const names = placesThatMatter(getCurrentLocation(campaignId), records);
+  return records.filter((record) => names.includes(record.name)).flatMap((record) => (record.state?.factionId ? [record.state.factionId] : []));
+}
+
 // GAME STATE: a short line for each place that matters now (where the party
 // stands and where its routes lead) and has a state. Nothing at all on a
 // table where no place has changed.

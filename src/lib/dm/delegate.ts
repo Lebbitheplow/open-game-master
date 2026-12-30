@@ -42,6 +42,7 @@ import { modelLines } from "@/lib/dm/speech-lines";
 import { extractStoryText, stripReasoningArtifacts } from "@/lib/story-prompt";
 import { canEnemyAct } from "@/lib/dm/can-act";
 import { rallyTurn } from "@/lib/dm/rally-turn";
+import { potionTurn } from "@/lib/dm/carried";
 import { searchTurn } from "@/lib/dm/enemy-search-turn";
 import { WITS_WORDS } from "@/lib/dm/intent";
 import { aimHold, witsIn } from "@/lib/dm/wits";
@@ -284,6 +285,13 @@ export async function playMonsterTurns(campaign: Campaign): Promise<MonsterTurnO
         const broke = brokenTurn(campaign, turn, fresh, table, new Map(table.map((sheet) => [sheet.id, sheet])));
         if (broke) {
           notes.push(broke);
+          continue;
+        }
+        // Badly hurt and carrying a healing potion, it drinks (issue 1500,
+        // carried.ts): the engine's to play, as the backstop plays it.
+        const drank = potionTurn(campaign, turn, fresh);
+        if (drank) {
+          notes.push(drank);
           continue;
         }
         // A leader whose side has broken calls it back (rally-turn.ts): the

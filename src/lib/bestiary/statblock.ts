@@ -9,6 +9,7 @@ import { asNumber, asString, formatSpeed, lairOptionsOf, parseBlockExtras, sizeO
 import { hitDiceText, readHitDice } from "@/lib/bestiary/hit-points-logic";
 import { parseAttack } from "@/lib/bestiary/attack-parse";
 import type { LeadWays } from "@/lib/dm/lead-ways-logic";
+import type { Carried } from "@/lib/dm/carried-logic";
 import {
   ENGINE_TRAIT_NAMES,
   mergeSpellcasting,
@@ -110,6 +111,13 @@ export type EnemyStats = {
   // attack above is already written for it; this only says so. Absent on a
   // creature that fights as printed.
   kit?: { weapon: string; prize?: true };
+  // What this copy carries that its author placed on it (issue 1500, magic
+  // items on enemies; src/lib/dm/carried-logic.ts): a magic weapon already
+  // written into the attack above, a healing potion the engine may drink
+  // for it, and things it only carries. The engine alone reads it, and what
+  // is left when the creature falls is told at the fight's end. Absent on a
+  // creature nobody placed anything on.
+  carried?: Carried[];
   resist: string;
   immune: string;
   vulnerable: string;

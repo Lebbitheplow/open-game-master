@@ -32,9 +32,45 @@ export type Faction = {
   // otherwise, until the story names it (src/lib/dm/factions-heard.ts) or
   // whoever steers the story shows it.
   hidden: boolean;
+  // How far it reaches (the factions design, step 4), or "" while nobody
+  // has said: an existing world reads as it always has. DM-only, as power
+  // is, and power is read within it.
+  reach: FactionReach;
   createdAt: string;
   updatedAt: string;
 };
+
+// Reach, narrowest first: "a street or village, a city, a region, a nation,
+// many nations". It says how big a group is, where power says how strong it
+// is at that size: "a gang at 5 rules its streets; an empire at 2 is a
+// shaky empire and still dwarfs the gang".
+export const FACTION_REACHES = ["local", "city", "region", "nation", "world"] as const;
+export type FactionReach = (typeof FACTION_REACHES)[number] | "";
+
+export function normalizeReach(raw: unknown): FactionReach {
+  return FACTION_REACHES.includes(raw as (typeof FACTION_REACHES)[number]) ? (raw as FactionReach) : "";
+}
+
+// Widest first, unset last: the order the shelf sorts by.
+export function reachOrder(reach: FactionReach): number {
+  return reach ? FACTION_REACHES.length - 1 - FACTION_REACHES.indexOf(reach) : FACTION_REACHES.length;
+}
+
+const REACH_KEYS: Record<Exclude<FactionReach, "">, string> = { local: "A street or village", city: "A city", region: "A region", nation: "A nation", world: "Many nations" };
+
+export function reachLabel(t: (key: string, vars?: Record<string, string | number>) => string, reach: FactionReach): string {
+  return reach ? t(REACH_KEYS[reach]) : "";
+}
+
+// After "power 3/5" in the GM's block (English by protocol): the size that
+// number is read within.
+const REACH_WORDS: Record<Exclude<FactionReach, "">, string> = { local: " in a street or village", city: " in a city", region: " in a region", nation: " in a nation", world: " across many nations" };
+
+// A group's power as the model is told it: the number, and the size it is
+// read within where someone has said.
+export function powerWords(faction: Pick<Faction, "power" | "reach">, of = "/"): string {
+  return `power ${faction.power}${of}5${faction.reach ? REACH_WORDS[faction.reach] : ""}`;
+}
 
 export const REPUTATION_MIN = -5;
 export const REPUTATION_MAX = 5;
@@ -247,16 +283,44 @@ export function renderFactionsForPrompt(
   dmView: boolean,
   // The GM's view only: how often each faction was named since its standing
   // last moved, and the ones a chapter that just closed dealt with.
-  attention: { named: ReadonlyMap<string, number>; settle: readonly string[] } = { named: new Map(), settle: [] },
+  // `scene`: the ones the scene itself brings in (the fight's, the place's).
+  // Where it is given, a faction that does not matter in the scene gets a
+  // short line (the factions design, step 4: "the AI gets full details only
+  // for the groups that matter in the scene"); a caller that gives none
+  // reads every line whole, as before. `recent`: the ones the lines name,
+  // though their standing moved since; they matter in the scene too.
+  attention: { named: ReadonlyMap<string, number>; settle: readonly string[]; scene?: ReadonlySet<string>; recent?: ReadonlySet<string> } = { named: new Map(), settle: [] },
   gods: GodsView = { favour: {}, patrons: {}, characters: [] },
 ): string {
   if (!factions.length) {
     return "";
   }
   // The factions in play first, so the twelve listed are the ones that matter.
-  const inPlay = (faction: Faction) => (attention.settle.includes(faction.id) ? 1000 : 0) + (attention.named.get(faction.id) ?? 0);
+  // What matters in the scene: dealt with by the chapter that just closed,
+  // named in the recent lines (itself or one of its people), brought in by
+  // the scene, or a god a character serves or stands with (its favour is
+  // rules, read every turn).
+  const scene = attention.scene;
+  const served = (faction: Faction) => faction.kind === "deity" && gods.characters.some((character) => gods.patrons[character.id] === faction.id || favourOf(gods.favour, character.id, faction.id) !== 0);
+  const matters = (faction: Faction) => !scene || attention.settle.includes(faction.id) || (attention.named.get(faction.id) ?? 0) > 0 || attention.recent?.has(faction.id) || scene.has(faction.id) || served(faction);
+  // After those, a served god, then whoever the party has standing with: on a
+  // long shelf the ones left out are the ones with nothing between them.
+  const inPlay = (faction: Faction) =>
+    (attention.settle.includes(faction.id) ? 1000 : 0) +
+    (scene?.has(faction.id) ? 100 : 0) +
+    (attention.named.get(faction.id) ?? 0) +
+    (served(faction) || attention.recent?.has(faction.id) ? 0.9 : 0) +
+    Math.min(5, Math.abs(reputation[faction.id] ?? 0)) / 10;
   const ordered = dmView ? [...factions].sort((a, b) => inPlay(b) - inPlay(a)) : factions;
-  const lines = ordered.slice(0, 12).map((faction) => {
+  const twelve = ordered.slice(0, 12);
+  // A whole line weighs about three short ones. A fight, the land's ruler and
+  // whoever holds the town can each bring one in at once, on the call with the
+  // least room, so each whole line past the first (three at most: nine are
+  // always listed) takes the place of a group off the scene that the party has
+  // no standing with, never of any other.
+  const stranger = (faction: Faction) => dmView && !matters(faction) && (reputation[faction.id] ?? 0) === 0;
+  const listed = Math.max(twelve.filter((faction) => !stranger(faction)).length, 12 - Math.min(3, Math.max(0, twelve.filter(matters).length - 1)));
+  const lines = (dmView && scene ? twelve.slice(0, listed) : twelve).map((faction) => {
     const standing = reputation[faction.id] ?? 0;
     // A rank part only where the faction has ranks: a table without pays
     // nothing for them.
@@ -264,13 +328,22 @@ export function renderFactionsForPrompt(
     const base =
       faction.kind === "deity"
         ? godLine(faction, dmView ? gods : { ...gods, namesOnly: true })
-        : `- ${faction.name} (${faction.attitude} to the party; the party is ${standingWord(standing)} to them, ${standing >= 0 ? "+" : ""}${standing}${rank ? `; ${rank}` : ""})`;
+        : dmView && scene && standing === 0 && !rank
+          ? // Nothing between them says so once, in the number.
+            `- ${faction.name} (${faction.attitude} to the party, +0)`
+          : `- ${faction.name} (${faction.attitude} to the party; the party is ${standingWord(standing)} to them, ${standing >= 0 ? "+" : ""}${standing}${rank ? `; ${rank}` : ""})`;
     if (!dmView) {
       return `${base}${faction.blurb ? `: ${faction.blurb}` : ""}`;
     }
     const named = attention.named.get(faction.id) ?? 0;
+    const size = powerWords(faction);
+    // Off the scene: who they are to the party and how strong, no more. The
+    // blurb and the goal come back the turn after the group is named.
+    if (!matters(faction)) {
+      return `${base} | ${size}${faction.hidden ? " | the party has not heard of it" : ""}`;
+    }
     const mark = `${faction.hidden ? " | the party has not heard of it" : ""}${named >= NAMED_MARK_AT ? ` | named in ${named} recent lines since its standing last moved` : ""}`;
-    return `${base}: ${faction.blurb}${faction.goal ? ` | GOAL (GM-only): ${faction.goal}` : ""} | power ${faction.power}/5${mark}`;
+    return `${base}: ${faction.blurb}${faction.goal ? ` | GOAL (GM-only): ${faction.goal}` : ""} | ${size}${mark}`;
   });
   if (!dmView) {
     return `FACTIONS (standing shifts through adjust_reputation; a member's social checks lean on it):\n${lines.join("\n")}`;

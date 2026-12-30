@@ -3,6 +3,7 @@ import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import {
   getActiveEncounter,
+  getEncounter,
   getEnemy,
   insertEnemy,
   listEnemies,
@@ -28,7 +29,10 @@ import { synthesizeStats } from "@/lib/bestiary/synthesize";
 import { madeUpFoeStats } from "@/lib/bestiary/made-up-foe";
 import { encounterCeiling, evaluateEncounter, fitWords } from "@/lib/srd/encounter-math";
 import { nameArrivals, spliceIntoOrder, unnumbered } from "@/lib/dm/encounter-logic";
+import { plainAttackName } from "@/lib/bestiary/attack-text";
+import { searchedBlock } from "@/lib/dm/carried-logic";
 import { fieldKit } from "@/lib/dm/kit";
+import { fieldRolledItems } from "@/lib/dm/rolled-items";
 import { findSpawnTiles } from "@/lib/battlemap/tactics";
 import { occupiedTiles } from "@/lib/battlemap/view";
 import { enemyFootprint } from "@/lib/battlemap/footprint";
@@ -47,7 +51,8 @@ import { plannedEntry } from "@/lib/dm/planned-foes";
 import type { PlannedFoe } from "@/lib/dm/planned-foes-logic";
 import { fightingParty, keepThePeople, MAX_COMBATANTS, partyLevelsFor } from "@/lib/dm/party-budget";
 import { atTheFight } from "@/lib/dm/fight-away-logic";
-import { arrivalsFor, minutesSinceFight, returningRow, STILL_ABOUT_MINUTES, survivorNamed, unknownReturning } from "@/lib/dm/foe-return";
+import { doubleInRoster } from "@/lib/dm/one-body";
+import { arrivalsFor, minutesSinceFight, returningRow, searchedFoes, STILL_ABOUT_MINUTES, survivorNamed, unknownReturning } from "@/lib/dm/foe-return";
 import { initLegendaryPools } from "@/lib/dm/legendary-tools";
 import { isDefeated } from "@/lib/dm/knockout";
 import { linkPairs, mountSizeProblem, onOwnToken, takingOwnTurn } from "@/lib/dm/enemy-riders";
@@ -307,7 +312,10 @@ export function resolveEnemyRequests(
     }
     const survivor = campaignId ? survivorNamed(campaignId, setting, request) : null;
     if (survivor) {
-      field(carriedEntry(survivor), request, group);
+      // One who fought before the Cast had them is theirs from here on, or
+      // their record would field them a second time (party-npcs-fight.ts).
+      const known = survivor.npcId ? null : castMemberNamed(everyone, survivor.displayName);
+      field({ ...carriedEntry(survivor), ...(known ? { npcId: known.id } : {}) }, request, group);
       continue;
     }
     const npc = cast.find((entry) => textKey(entry.name) === wanted || entry.aliases.some((alias) => textKey(alias) === wanted));
@@ -459,10 +467,14 @@ function carriedEntry(row: EncounterEnemy): ResolvedEnemyRequest {
   // before the column keeps the pick the board drew it with, from its id. A
   // Cast NPC's is read from the Cast instead.
   const gender = row.gender || (row.npcId ? "" : pickedGender(row.id));
+  // One spared at the end of a fight the party held left what it had there,
+  // for them to take, once (carried-logic.ts searchedBlock).
+  const fight = getEncounter(row.encounterId);
+  const stats = fight && fight.status !== "active" && searchedFoes(fight).some((enemy) => enemy.id === row.id) ? searchedBlock(row.stats) : row.stats;
   return {
     slug: row.slug,
-    name: row.displayName,
-    stats: row.stats,
+    name: stats !== row.stats && row.stats.kit ? plainAttackName(row.displayName) : row.displayName,
+    stats,
     returning: row.id,
     ...(row.npcId ? { npcId: row.npcId } : {}),
     ...(row.race ? { race: row.race } : {}),
@@ -604,6 +616,10 @@ export function handleAddEnemies(
     return argumentsRefusal('Invalid add_enemies arguments. Send {"enemies":[{"monster":"goblin","count":2}]}.', addArgsSchema, rawArguments);
   }
   const outcome = resolveEnemyRequests(campaign.gameSettings, args.enemies, spellAuthorsFor(campaign), campaign.id);
+  const double = doubleInRoster(campaign, outcome);
+  if (double) {
+    return double;
+  }
   if ("unknownMonster" in outcome) {
     return unknownMonsterRefusal(campaign.id, outcome.unknownMonster, args.enemies.length);
   }
@@ -707,7 +723,7 @@ export function handleAddEnemies(
     arriving.map(nameOf),
     ledIndexes(arriving.map((arrival) => arrival.entry)),
   );
-  const made = arriving.map((arrival, index) =>
+  const arrived = arriving.map((arrival, index) =>
     insertEnemy({
       encounterId: encounter.id,
       campaignId: campaign.id,
@@ -722,6 +738,10 @@ export function handleAddEnemies(
       ...(arrival.carry ? { arrives: arrival.carry.arrives } : {}),
     }),
   );
+  // What a newcomer is found with (rolled-items.ts), as at a fight's start:
+  // after its initiative and its hit dice.
+  const fresh = arrived.flatMap((enemy, index) => (!arriving[index].carry && !arriving[index].entry.npcId && !arriving[index].entry.sheetFoe ? [enemy.id] : []));
+  const made = fieldRolledItems(campaign, encounter.id, fresh) ? arrived.map((enemy) => getEnemy(enemy.id) ?? enemy) : arrived;
   // Each rider on its mount (enemy-riders.ts). One who rejoins on the row it
   // fled on is not among these, so its mount arrives beside it, unridden.
   const inserted = linkPairs(made, carriedIndexes(arriving.map((arrival) => arrival.entry)), arriving.map((arrival) => arrival.entry.led));

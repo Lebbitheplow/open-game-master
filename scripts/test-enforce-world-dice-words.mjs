@@ -266,7 +266,7 @@ await test("what a poison deals and the hours it lasts (afflict Serpent Venom, a
 
 // ---- a disease ----
 
-await test("the hours or the days before a disease shows (afflict Cackle Fever and Sewer Plague, and a disease written in the workshop): \"Cackle Fever: hours until symptoms\", the disease in front by the engine's own name for it, which a French table reads \"Fièvre gloussante : heures avant les symptômes\"; a table's own is said as its workshop entry named it", async () => {
+await test("the hours or the days before a disease shows (afflict Cackle Fever and Sewer Plague, and a disease written in the workshop): \"Cackle Fever: hours until symptoms\", the disease in front by the engine's own name for it, which a French table reads \"Fièvre rieuse : heures avant les symptômes\"; a table's own is said as its workshop entry named it", async () => {
   const { world, heroes: [aria, borin, cato] } = await table([fighter("Aria"), fighter("Borin"), fighter("Cato")]);
   // No save: the d4 of its incubation.
   const fever = await rolled(world, [3], () => afflict(world, aria, { kind: "disease", name: "Cackle Fever", save: false }));
@@ -276,7 +276,7 @@ await test("the hours or the days before a disease shows (afflict Cackle Fever a
     die: { say: "symptoms_hours", from: engine("disease_cackle_fever", "Cackle Fever") },
     sheet: aria,
     turn: fever.out.turnId,
-    french: "Fièvre gloussante : heures avant les symptômes",
+    french: "Fièvre rieuse : heures avant les symptômes",
     spanish: "Fiebre de la risa: horas hasta los síntomas",
   });
   const plague = await rolled(world, [2], () => afflict(world, borin, { kind: "disease", name: "Sewer Plague", save: false }));
@@ -303,7 +303,7 @@ await test("the hours or the days before a disease shows (afflict Cackle Fever a
   });
 });
 
-await test("cackle fever's number falling and its mad laughter (afflict Cackle Fever, then take_rest, then apply_damage): \"Aria: cackle fever's DC drops\" and \"Aria: cackle fever's mad laughter\", which a French table reads \"baisse du DD de la fièvre gloussante\" and \"le fou rire de la fièvre gloussante\"", async () => {
+await test("cackle fever's number falling and its mad laughter (afflict Cackle Fever, then take_rest, then apply_damage): \"Aria: cackle fever's DC drops\" and \"Aria: cackle fever's mad laughter\", which a French table reads \"baisse du DD de la fièvre rieuse\" and \"le fou rire de la fièvre rieuse\"", async () => {
   const { world, heroes: [aria] } = await table([fighter("Aria")]);
   await sickWith(world, aria, "Cackle Fever");
   // The rest's save: the d20 (an 18 makes DC 13), then the d6 off the DC.
@@ -314,7 +314,7 @@ await test("cackle fever's number falling and its mad laughter (afflict Cackle F
     die: { say: "cackle_dc", who: asSheet(aria) },
     sheet: aria,
     turn: rest.out.turnId,
-    french: "Aria : baisse du DD de la fièvre gloussante",
+    french: "Aria : baisse du DD de la fièvre rieuse",
     spanish: "Aria: baja la CD de la fiebre de la risa",
   });
   // Under a blow: the d20 (a 2 fails DC 10), then the laughter's d10.
@@ -325,7 +325,7 @@ await test("cackle fever's number falling and its mad laughter (afflict Cackle F
     die: { say: "cackle_mad_laughter", who: asSheet(aria) },
     sheet: aria,
     turn: blow.out.turnId,
-    french: "Aria : le fou rire de la fièvre gloussante",
+    french: "Aria : le fou rire de la fièvre rieuse",
     spanish: "Aria: la risa enloquecida de la fiebre de la risa",
   });
 });
@@ -377,7 +377,7 @@ await test("a madness and how long it lasts (afflict madness, short, long and in
   // An indefinite one: the d100 alone.
   const flaw = await rolled(world, [50], () => afflict(world, dara, { kind: "madness", duration: "indefinite" }));
   assert.deepEqual(kinds(flaw.made), ["custom"]);
-  holdsDie(flaw.made[0], { before: "Dara: indefinite-term madness", die: die("madness_indefinite", dara), sheet: dara, turn: flaw.out.turnId, french: "Dara : folie permanente", spanish: "Dara: locura indefinida" });
+  holdsDie(flaw.made[0], { before: "Dara: indefinite-term madness", die: die("madness_indefinite", dara), sheet: dara, turn: flaw.out.turnId, french: "Dara : folie à durée illimitée", spanish: "Dara: locura indefinida" });
 });
 
 // ---- what burns and what bleeds, turn by turn ----

@@ -1,7 +1,7 @@
 import { byName, findNamed } from "@/lib/language/text-logic";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { namesHeard } from "@/lib/dm/cast-logic";
-import { clampPower, normalizeFactionAttitude, type Faction, type FactionAttitude } from "@/lib/dm/faction-logic";
+import { clampPower, normalizeFactionAttitude, normalizeReach, type Faction, type FactionAttitude, type FactionReach } from "@/lib/dm/faction-logic";
 import { isUploadedImagePath } from "@/lib/uploads";
 import { normalizeFactionKind, normalizeRanks, normalizeValues, type FactionKind, type FactionRank, type FactionValues } from "@/lib/dm/faction-ranks-logic";
 
@@ -21,6 +21,7 @@ type Row = {
   ranks_json: string | null;
   values_json: string | null;
   hidden: number | null;
+  reach: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -40,6 +41,9 @@ function map(row: Row): Faction {
     ranks: normalizeRanks(parseJson<unknown>(row.ranks_json ?? "[]", [])),
     values: normalizeValues(parseJson<unknown>(row.values_json ?? "{}", {})),
     hidden: Boolean(row.hidden),
+    // A god has no size (type-presets.ts), whatever the group it was made
+    // from, a file or a bundle said.
+    reach: normalizeFactionKind(row.kind) === "deity" ? "" : normalizeReach(row.reach),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -81,6 +85,7 @@ export type FactionInput = {
   ranks?: readonly FactionRank[] | readonly unknown[];
   values?: FactionValues | unknown;
   hidden?: boolean;
+  reach?: FactionReach;
 };
 
 export function insertFaction(campaignId: string, input: FactionInput): Faction {
@@ -88,8 +93,8 @@ export function insertFaction(campaignId: string, input: FactionInput): Faction 
   const now = nowIso();
   getDatabase()
     .prepare(
-      `INSERT INTO factions (id, campaign_id, name, blurb, goal, attitude_to_party, power, tags_json, portrait_path, kind, ranks_json, values_json, hidden, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO factions (id, campaign_id, name, blurb, goal, attitude_to_party, power, tags_json, portrait_path, kind, ranks_json, values_json, hidden, reach, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .run(
       id,
@@ -105,6 +110,7 @@ export function insertFaction(campaignId: string, input: FactionInput): Faction 
       JSON.stringify(normalizeRanks(input.ranks ?? [])),
       JSON.stringify(normalizeValues(input.values ?? {})),
       input.hidden ? 1 : 0,
+      normalizeReach(input.reach),
       now,
       now,
     );
@@ -118,7 +124,7 @@ export function updateFaction(factionId: string, patch: Partial<FactionInput>): 
   }
   getDatabase()
     .prepare(
-      `UPDATE factions SET name = ?, blurb = ?, goal = ?, attitude_to_party = ?, power = ?, tags_json = ?, portrait_path = ?, kind = ?, ranks_json = ?, values_json = ?, hidden = ?, updated_at = ? WHERE id = ?`,
+      `UPDATE factions SET name = ?, blurb = ?, goal = ?, attitude_to_party = ?, power = ?, tags_json = ?, portrait_path = ?, kind = ?, ranks_json = ?, values_json = ?, hidden = ?, reach = ?, updated_at = ? WHERE id = ?`,
     )
     .run(
       (patch.name ?? current.name).trim().slice(0, 80) || current.name,
@@ -132,6 +138,7 @@ export function updateFaction(factionId: string, patch: Partial<FactionInput>): 
       JSON.stringify(normalizeRanks(patch.ranks ?? current.ranks)),
       JSON.stringify(normalizeValues(patch.values ?? current.values)),
       (patch.hidden ?? current.hidden) ? 1 : 0,
+      normalizeReach(patch.reach ?? current.reach),
       nowIso(),
       factionId,
     );

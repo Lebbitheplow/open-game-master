@@ -340,7 +340,7 @@ assert.equal(translate("es", "Save"), "Guardar");
 assert.equal(translate("es", "Save", { context: "workshop.bestiary.attack.save" }), "Salvación");
 assert.equal(translate("es", "Cover"), "Portada", "a campaign's cover");
 assert.equal(translate("es", "Cover", { context: "rulebook.quick" }), "Cobertura", "cover from an arrow");
-assert.equal(translate("fr", "Cover", { context: "rulebook.quick" }), "Couverture", "French says both with one word");
+assert.equal(translate("fr", "Cover", { context: "rulebook.quick" }), "Abri", "the French book's own heading, where a campaign's cover is Couverture");
 assert.equal(translate("es", "Conditions"), "Estados", "the official word, as the Spanish book's appendix has it");
 assert.equal(translate("de", "Save"), "Speichern");
 assert.equal(translate("de", "Save", { context: "workshop.bestiary.attack.save" }), "Rettungswurf");
@@ -353,6 +353,30 @@ assert.equal(translate("zh", "Cover", { context: "rulebook.quick" }), "掩护", 
 for (const [name, catalog] of [["es.json", esCatalog], ["de.json", deCatalog], ["zh.json", zhCatalog]]) {
   for (const [en, said] of Object.entries(catalog.messages)) {
     assert.ok(en.includes("\u2014") || !said.includes("\u2014"), `${name} adds an em dash to: ${en}`);
+  }
+}
+
+// How a faction's company fights, a companion who is here already and the
+// kingdoms' refusals: shown in every language.
+for (const [name, catalog] of [["fr.json", frCatalog], ["es.json", esCatalog], ["de.json", deCatalog], ["zh.json", zhCatalog], ["tr.json", trCatalog], ["ru.json", ruCatalog]]) {
+  for (const line of [
+    "{name} is already at this table.",
+    "{name} is already in this fight. They can join the party once it is over.",
+    "For whoever leads a prepared fight filled from this company. The game plays by these itself: the storyteller is not told, and neither are the players. The fight's own answers and the leader's own creature are read first.",
+    "This is {name}'s fight. While it has no notes and none of its creatures says how it fights, the storyteller plays it by how {name} fights.",
+    "The roster stays; the fight is no longer played by how they fight",
+    "Not theirs",
+    "How they fight",
+    "How they fight did not save.",
+    "Someone else changed how they fight meanwhile. Here it is as it is now; try again.",
+    "The leader and nerve answers did not save.",
+    "Someone else changed these answers meanwhile. Here they are as they are now; try again.",
+    "Hold the line while the archers work; break when the officer falls.",
+    "For the storyteller, never shown to players. A prepared fight filled from this company is played by it while the fight has no notes and none of its creatures says how it fights.",
+    "That is not a faction of this world.",
+    "This map holds no more kingdoms.",
+  ]) {
+    assert.ok(catalog.messages[line], `${name} lacks: ${line}`);
   }
 }
 

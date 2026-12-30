@@ -21,6 +21,9 @@ import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
 import { accountOf } from "@/lib/worldforge/account";
 import { secretReach } from "@/lib/worldforge/secret-reach";
 import { sheetNamesById } from "@/lib/db/sheets";
+import { normalizeReach, powerWords } from "@/lib/dm/faction-logic";
+import { ruledSentence } from "@/lib/world/ruler-logic";
+import { rulerReader } from "@/lib/world/ruler";
 
 // search_lore: the DM's world-knowledge search. One query runs against
 // every canon source at once: the lead's world lore entries, the
@@ -336,6 +339,16 @@ function worldForgeCandidates(campaignId: string, category: string): LoreCandida
   const { doc, entities } = worldView(campaignId);
   const out: LoreCandidate[] = [];
   const inCategory = (shelf: string) => category === "any" || (SHELF_CATEGORY[shelf] ?? []).includes(category);
+  // Who rules a place is told as the location line tells it (prompt.ts): one
+  // by a hidden tie, or by a group the party has not heard of, is a secret.
+  let rulerAt: ReturnType<typeof rulerReader> | null = null;
+  const ruled = (entity: (typeof entities)[number]): string => {
+    const said = ruledSentence(entity.table);
+    if (!said) return "";
+    rulerAt ??= rulerReader(campaignId, doc.links);
+    const ruler = rulerAt(entity.id);
+    return ruler?.open && !ruler.faction.hidden ? said : `(secretly: ${said})`;
+  };
   for (const entity of entities) {
     if (!canonAdmits(entity.entry.canon, "play") || !inCategory(entity.shelf)) {
       continue;
@@ -345,7 +358,11 @@ function worldForgeCandidates(campaignId: string, category: string): LoreCandida
       .map(({ def, text }) => `${def.name}: ${text}`)
       .join("; ");
     const article = accountOf(entity);
-    const body = [article, fields, entity.entry.hiddenTruth ? `(secretly: ${entity.entry.hiddenTruth})` : ""].filter(Boolean).join(" ");
+    const kept =
+      entity.shelf === "location" ? ruled(entity)
+      : entity.shelf === "faction" && entity.table.reach ? `${powerWords({ power: Number(entity.table.power), reach: normalizeReach(entity.table.reach) })}.`
+      : "";
+    const body = [article, fields, kept, entity.entry.hiddenTruth ? `(secretly: ${entity.entry.hiddenTruth})` : ""].filter(Boolean).join(" ");
     if (!body.trim()) {
       continue;
     }

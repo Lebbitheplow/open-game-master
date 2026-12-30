@@ -32,6 +32,7 @@ import { isConditionNamed } from "@/lib/srd/feature-names";
 import { unseenRefusal, withinFeet } from "@/lib/dm/authored-saves";
 import { applyEnemyDamage, publishEncounter } from "@/lib/dm/enemy-damage";
 import { heaviestHit, hitIdOf, openHits, type LastHit, type SwingRecord } from "@/lib/dm/last-hit";
+import { deathSquareOf } from "@/lib/dm/last-save";
 import { openTriggersFor, type TriggerAsk } from "@/lib/dm/reaction-triggers";
 import { settleLastHit } from "@/lib/dm/reaction-refund";
 import { sheetAttacker, wordedCard } from "@/lib/dm/roll-card";
@@ -102,10 +103,13 @@ function violentAttraction(input: Input, ask: TriggerAsk): Plan | ToolError {
   };
 }
 
-function accursedSpecter(input: Input): Plan {
+function accursedSpecter(input: Input, ask: TriggerAsk): Plan {
   const level = classLevelFor(input.sheet, "warlock") || input.sheet.level;
+  // Read before the use is spent: answering the death closes its record.
+  const slain = latest(ask)?.creatureId;
+  const corpse = slain ? deathSquareOf(input.campaign.id, slain) : null;
   return { apply: () => {
-    const made = summonAccursedSpecter(input.campaign, input.sheet, level);
+    const made = summonAccursedSpecter(input.campaign, input.sheet, level, corpse);
     return "error" in made ? { note: made.error } : made.result;
   } };
 }
@@ -166,7 +170,7 @@ export function planArcaneTrigger(input: Input, ask: TriggerAsk): Plan | ToolErr
     case "sub_violent_attraction":
       return violentAttraction(input, ask);
     case "sub_accursed_specter":
-      return accursedSpecter(input);
+      return accursedSpecter(input, ask);
     default:
       return null;
   }

@@ -1,6 +1,7 @@
 import { getDatabase, parseJson } from "@/lib/db/core";
 import { copiesFrom } from "@/lib/db/content-origins";
 import { textKey } from "@/lib/language/text-logic";
+import { parseRef, refOf } from "@/lib/worldforge/model";
 
 // The references a campaign import's copies make to each other by NAME, or
 // by the source's row ids, pointed at what they became at the target
@@ -140,6 +141,24 @@ export function remapImportedRefs(input: {
       return bare;
     });
     if (changed) db.prepare(`UPDATE prepared_maps SET labels_json = ? WHERE id = ?`).run(JSON.stringify(labels), id);
+  }
+
+  // Prepared fights: the faction or culture each is a fight of (the plan's
+  // `source`), by its copy's id. Kept as the source's id it named nobody
+  // here, and the fight lost how they fight without a word. One whose group
+  // stayed behind is nobody's fight.
+  for (const id of written("encounters")) {
+    const row = db.prepare(`SELECT extras_json FROM encounter_templates WHERE id = ?`).get(id) as { extras_json: string } | undefined;
+    const extras = parseJson<Rec>(row?.extras_json ?? "{}", {});
+    if (typeof extras.source !== "string") continue;
+    const ref = parseRef(extras.source);
+    const copy = ref?.shelf === "faction" || ref?.shelf === "lore" ? copies.get(`${ref.shelf === "faction" ? "factions" : "lore"}:${ref.id}`) : undefined;
+    if (ref && copy) extras.source = refOf(ref.shelf, copy);
+    else {
+      unbound += 1;
+      delete extras.source;
+    }
+    db.prepare(`UPDATE encounter_templates SET extras_json = ? WHERE id = ?`).run(JSON.stringify(extras), id);
   }
 
   return { notes: [...notes], unbound };

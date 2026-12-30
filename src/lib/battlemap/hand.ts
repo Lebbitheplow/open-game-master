@@ -9,6 +9,7 @@
 import { actionCards } from "@/lib/battlemap/hand-actions";
 import { hasMessage } from "@/lib/i18n/translate";
 import { racialNaturalWeapon } from "@/lib/srd/racial-weapons";
+import { contentName } from "@/lib/content/names";
 import { translate, type Locale } from "@/lib/messages-logic";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
@@ -128,7 +129,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
   const profs = sheet.proficiencies.weapons;
   const allowed = Math.max(1 + riders.extraAttacks, turn.attacksAllowed ?? 0);
   const thirsting = thirstingBladeAttacks(sheet) > riders.extraAttacks;
-  const standing = standingGate(sheet, turn, "attack");
+  const standing = standingGate(sheet, turn, "attack", t);
   // Martial Arts only with no armor and no shield (the engine's own gate).
   const martialArts = martialArtsApplies(sheet);
   // A shield on the arm keeps a versatile weapon in one hand, whatever is
@@ -223,7 +224,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
     // Which weapon is out, on the card itself (held-default.ts): a player
     // could not tell, and asked for one they thought was drawn.
     const wield = natural ? undefined : wieldOf(sheet, name);
-    if (wield === "stowed") notes.push(guessDrawNote(sheet, name) ?? t("Packed away: the attack draws it with your free object interaction."));
+    if (wield === "stowed") notes.push(guessDrawNote(sheet, name, t) ?? t("Packed away: the attack draws it with your free object interaction."));
     // Thirsting Blade's second swing is the pact weapon's alone, and the
     // engine counts it only once the turn has a budget.
     const pact = srd !== null && !natural && isPactWeapon(sheet, name, !profile.ranged);
@@ -242,7 +243,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
       ? attackDamageLine({ sheet, turn, profile, riders, kind: "weapon", atRange: true }, t).damage
       : null;
     const thrownDamage = thrown && thrown !== damage ? thrown : null;
-    if (thrownDamage) notes.push(`Thrown at range: ${thrownDamage}, without the melee bonuses.`);
+    if (thrownDamage) notes.push(t("Thrown at range: {damage}, without the melee bonuses.", { damage: thrownDamage }));
     if (shillelagh) notes.push(`${shillelagh.note}.`);
     if (hexed) notes.push(`${hexed.note}.`);
     notes.push(...profile.riderNotes.map((note) => `${note}.`));
@@ -253,7 +254,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
       notes.push(profile.thrown ? t("Versatile: say two hands in melee for the bigger die.") : t("Versatile: say two hands for the bigger die."));
     }
     const ammoKind = srd?.properties?.includes("ammunition") ? ammoKindForWeapon(srd.name) : null;
-    const ammoPick = ammoKind && !offHand && options.magicAmmo !== false ? ammoChoice(sheet.equipment, srd?.name) : null;
+    const ammoPick = ammoKind && !offHand && options.magicAmmo !== false ? ammoChoice(sheet.equipment, srd?.name, t) : null;
     const ammo = ammoKind ? findAmmo(sheet.equipment, ammoKind) : null;
     const empty = ammoKind !== null && ammo === null;
     const ammoLabel = ammoKind ? t(AMMO_KEY[ammoKind]) : "";
@@ -317,7 +318,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
       const opened: Gate = rule
         ? { reason: offHandProblemReason(rule.error, name, sheet.name, shieldName, dualWielder, t), spent: false }
         : null;
-      return gated(card, standing, costGate("bonus", turn, sheet, `an off-hand attack with ${name}`, t), opened, undrawnGate(sheet, turn, name, t));
+      return gated(card, standing, costGate("bonus", turn, sheet, `an off-hand attack with ${name}`, t, t("an off-hand attack with {weapon}", { weapon: contentName("items", name, (t as { locale?: Locale }).locale ?? "en") })), opened, undrawnGate(sheet, turn, name, t));
     }
     // The Auto-Loader Harness's extra firearm attack keeps its card open
     // (src/lib/srd/genre-b-steampunk-attacks.ts, as pc_attack spends it).
@@ -522,7 +523,7 @@ const BASIC_RULE_KEY: Record<BasicActionId, string> = {
 
 // The basics' own words, keyed so a French reader's cards read like the
 // tutorial that promises them (SRD 5.1 FR print: Esquiver, Foncer,
-// Se désengager, Empoigner, Bousculer).
+// Se désengager, Agripper, Bousculer).
 const BASIC_NAME_KEYS: Record<BasicActionId, string> = {
   dodge: "Dodge",
   dash: "Dash",
@@ -563,7 +564,7 @@ function basicCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders,
   const prone = sheet.conditions.some((entry) => entry.trim().toLowerCase() === "prone");
   // A spell's hold (Web, Maze, Irresistible Dance): take_action escape breaks
   // it when no grapple does (src/lib/dm/spell-escape.ts).
-  const hold = grappled ? null : spellHoldOf(sheet);
+  const hold = grappled ? null : spellHoldOf(sheet, t);
   const cards: HandCard[] = [];
   const athletics = derived.skills.athletics ?? derived.abilityMods.str;
   const make = (basic: (typeof BASICS)[number], route: BonusRoute | null): HandCard => {
@@ -639,8 +640,8 @@ function basicCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders,
     // (src/lib/dm/ar-ws-squeeze.ts): 5 feet of movement, so the card costs
     // no action and rolls nothing.
     if (basic.id === "escape" && squeezeSlips(sheet)) {
-      const slip: HandCard = { ...make(basic, null), cost: "free", dice: "", roll: "no roll", condition: "", rules: `${slipFeatureOf(sheet)?.name ?? "Your slip"}: you slip free for 5 feet of movement. No action, no roll.` };
-      cards.push(gated(slip, standingGate(sheet, turn, "move")));
+      const slip: HandCard = { ...make(basic, null), cost: "free", dice: "", roll: t("no roll", { context: "table.hand.roll.none" }), condition: "", rules: t("{feature}: you slip free for 5 feet of movement. No action, no roll.", { feature: slipFeatureOf(sheet)?.name ?? t("Your slip") }) };
+      cards.push(gated(slip, standingGate(sheet, turn, "move", t)));
       continue;
     }
     // Escape is only there to take while something holds you.
@@ -755,8 +756,8 @@ export function deriveHand(sheet: CharacterSheet, turn: HandTurn = FRESH_TURN, o
     ...attacks,
     ...riderCards(sheet, turn, riders, t),
     ...spells,
-    ...ringSpellCards(sheet, turn, riders, options).map(swung),
-    ...(options.items === false ? [] : itemSpellCards(sheet, turn, riders, options, t).map(swung)),
+    ...ringSpellCards(sheet, turn, riders, options, t, locale).map(swung),
+    ...(options.items === false ? [] : itemSpellCards(sheet, turn, riders, options, t, locale).map(swung)),
     ...features,
     // A workshop feature's actions (hand-actions.ts).
     ...actionCards(sheet, turn, options, t, locale).map(swung),

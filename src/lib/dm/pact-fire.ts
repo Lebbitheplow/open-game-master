@@ -1,8 +1,8 @@
 import { allocateSeq, getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import { advanceClock } from "@/lib/db/clock";
+import { companionValues } from "@/lib/db/companion-conscience";
 import { companionNpcFor } from "@/lib/db/companion-npcs";
 import { getActiveEncounter } from "@/lib/db/encounters";
-import { listFactions } from "@/lib/db/factions";
 import { listOpenItemProposals, resolveItemProposal } from "@/lib/db/item-proposals";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { getPact, savePact } from "@/lib/db/pacts";
@@ -41,6 +41,7 @@ import { publishPersisted, publishWithSeq } from "@/lib/events";
 import type { EquipmentItem } from "@/lib/schemas/sheet";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
+import { lawFor } from "@/lib/world/ruler";
 
 // A pact's plan going off (issue 503 Phases 5 and 7): its harmless sabotage
 // first, through real rules (theft moves inventory, a false trail costs a
@@ -154,7 +155,15 @@ export function firePact(campaign: Campaign, turnId: string, stale: Pact, where:
   // Then the plan itself: a strike in a fight at a Turn table turns its
   // members on the party where they stand; anything else leaves.
   const striking = pact.plan === "strike" && where === "fight" && setting === "turn" && Boolean(getActiveEncounter(campaign.id));
-  const reportTo = pact.plan === "sabotage" && pact.tactic === "denounce" && reason === "plan" ? (listFactions(campaign.id).filter((faction) => !faction.hidden).sort((a, b) => b.power - a.power)[0] ?? null) : null;
+  // A pact that denounces the party goes to the law as its leader would
+  // (src/lib/world/ruler.ts lawFor): the ruler of where the leader stands,
+  // nobody when the leader will not go to that ruler, and the strongest
+  // power the party has heard of where nobody has said who rules.
+  const leaderNpc = leader ? companionNpcFor(leader) : null;
+  const reportTo =
+    leader && pact.plan === "sabotage" && pact.tactic === "denounce" && reason === "plan"
+      ? lawFor(campaign.id, { values: leaderNpc ? companionValues(leaderNpc.id) : [], factionId: leaderNpc?.factionId ?? "", sheetId: leader.id })
+      : null;
   for (const sheet of companions) {
     if (striking) {
       const moved = moveToSide(live, sheet.id, "foe", { reason: "The pact strikes.", quiet: true });

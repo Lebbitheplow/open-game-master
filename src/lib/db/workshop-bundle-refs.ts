@@ -1,5 +1,7 @@
 import { getDatabase, parseJson } from "@/lib/db/core";
+import { withPlacedItems } from "@/lib/dm/placed-items-logic";
 import { portableStatBlock } from "@/lib/db/workshop-bundle-shelf";
+import { parseRef, refOf } from "@/lib/worldforge/model";
 
 // References inside a bundle's rows that name another row or a monster by
 // this server's id, written so another server can read them and read back
@@ -14,6 +16,9 @@ import { portableStatBlock } from "@/lib/db/workshop-bundle-shelf";
 //     that row's place in the bundle ("#3"), and at the row it became on
 //     arrival; a pin that opens a monster names it. Kept as the ids, every
 //     pin pointed at a row that does not exist on the other side.
+//   - A prepared fight that says whose it is (the plan's `source`) points at
+//     that faction's or culture's place in the bundle ("faction:#3"), as the
+//     bundle's World entries do.
 
 type Rec = Record<string, unknown>;
 
@@ -41,8 +46,12 @@ export function portableRoster(enemies: unknown[]): unknown[] {
 // A fight's plan names its creatures too: the jobs its lines were given
 // (matched against the roster by the same words) and the waves that arrive
 // later. Both follow the roster to the name, or the archer lands with no job
-// and the wave is refused mid-fight.
-export function portableExtras(extras: Rec): Rec {
+// and the wave is refused mid-fight. So does a workshop item placed on a
+// creature: held by this server's id, it was a name with nothing behind it.
+// `index` gives a group's place in the
+// bundle's own lists: whose fight it is travels by that, and a group the
+// bundle does not carry (a shared workshop's) leaves the fight nobody's.
+export function portableExtras(extras: Rec, index: Record<GroupShelf, Map<string, number>>): Rec {
   const events = Array.isArray(extras.events)
     ? extras.events.map((event) =>
         isRec(event) && Array.isArray(event.actions)
@@ -50,7 +59,40 @@ export function portableExtras(extras: Rec): Rec {
           : event,
       )
     : null;
-  return { ...extras, ...(events ? { events } : {}), ...(Array.isArray(extras.jobs) ? { jobs: portableRoster(extras.jobs) } : {}) };
+  const group = groupRef(extras.source);
+  const at = group ? index[group.shelf].get(group.id) : undefined;
+  return {
+    ...withoutSource(extras),
+    ...(events ? { events } : {}),
+    ...(Array.isArray(extras.jobs) ? { jobs: portableRoster(extras.jobs) } : {}),
+    ...(Array.isArray(extras.overrides)
+      ? { overrides: withPlacedItems(extras.overrides, (item) => (item.slug?.startsWith("homebrew:") ? { name: portableStatBlock(item.slug) || item.name } : item)) }
+      : {}),
+    ...(group && at !== undefined ? { source: refOf(group.shelf, `#${at}`) } : {}),
+  };
+}
+
+type GroupShelf = "faction" | "lore";
+
+function groupRef(value: unknown): { shelf: GroupShelf; id: string } | null {
+  const ref = parseRef(value);
+  return ref && (ref.shelf === "faction" || ref.shelf === "lore") ? { shelf: ref.shelf, id: ref.id } : null;
+}
+
+function withoutSource(extras: Rec): Rec {
+  const rest = { ...extras };
+  delete rest.source;
+  return rest;
+}
+
+// On arrival: whose fight it is, as the row that group became. One that names
+// no row of the bundle (an older bundle wrote the other server's id) is
+// nobody's fight.
+export function landExtras(extras: Rec, ids: Record<GroupShelf, string[]>): Rec {
+  const group = groupRef(extras.source);
+  const match = group ? /^#(\d+)$/.exec(group.id) : null;
+  const id = group && match ? ids[group.shelf][Number(match[1])] : undefined;
+  return { ...withoutSource(extras), ...(group && id ? { source: refOf(group.shelf, id) } : {}) };
 }
 
 const LABEL_KINDS = { lore: "lore", npc: "npc", table: "table" } as const;
