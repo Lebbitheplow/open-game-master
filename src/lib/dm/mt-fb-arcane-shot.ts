@@ -14,6 +14,11 @@ import type { DmTurn } from "@/lib/db/dm-turns";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { spendAttack } from "@/lib/dm/action-budget";
 import { tilesBetween } from "@/lib/dm/attack-spatial";
+import { footprintDistance } from "@/lib/battlemap/footprint";
+import { petRef } from "@/lib/battlemap/pet-ref";
+import type { BattleToken } from "@/lib/battlemap/types";
+import { spaceOf, tokenFootprint } from "@/lib/dm/board-reach";
+import { hurtPet } from "@/lib/dm/pet-tools";
 import { aoeOnCharacters } from "@/lib/dm/aoe-characters";
 import { damageEnemy, enemyCondition, type SpendContext } from "@/lib/dm/authored-spend-effects";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
@@ -29,7 +34,7 @@ import { computeSheetDerived } from "@/lib/srd";
 import { conditionTurnShape } from "@/lib/srd/condition-effects";
 import { BEGUILED, BOW_HIT, ENFEEBLING, GRASPING, NO_ROLL, SHADOWED, SHOT_LABEL, isBow, lastBowHit, shotDamage, shotsKnown, type Shot } from "@/lib/srd/mt-fb-arcane-shot";
 import { spendAmmo, withAmmoCount } from "@/lib/srd/ammunition";
-import type { FullPatchSheetInput } from "@/lib/schemas/sheet";
+import type { CharacterSheet, FullPatchSheetInput } from "@/lib/schemas/sheet";
 
 type Resolution = ToolError | { patch?: FullPatchSheetInput; result: Record<string, unknown> };
 type Ability = "str" | "dex" | "con" | "int" | "wis" | "cha";
@@ -40,7 +45,9 @@ const refuse = (text: string): ToolError => ({ error: `${text} Nothing was spent
 
 // Whether a creature stands on a line 1 foot wide and 30 feet long from the
 // archer through the creature named: "each creature in it", whichever side it
-// fights on. With no board only the one named is caught.
+// fights on. Each space it fills is asked, and the 30 feet are counted in
+// squares as every range is, so a creature the one named stands behind on a
+// diagonal is not skipped. With no board only the one named is caught.
 function onTheLine(encounter: Encounter, archerId: string, target: EncounterEnemy): (refId: string) => boolean {
   const map = getBattleMapForEncounter(encounter.id);
   const from = map ? getTokenByRef(map.id, archerId) : null;
@@ -48,22 +55,35 @@ function onTheLine(encounter: Encounter, archerId: string, target: EncounterEnem
   if (!map || !from || !to) {
     return () => false;
   }
-  const along = { x: to.x - from.x, y: to.y - from.y };
+  const middle = (token: BattleToken) => {
+    const half = (tokenFootprint(token) - 1) / 2;
+    return { x: token.x + half, y: token.y + half };
+  };
+  const start = middle(from);
+  const aim = middle(to);
+  const along = { x: aim.x - start.x, y: aim.y - start.y };
   const length = Math.hypot(along.x, along.y);
   if (!length) {
     return () => false;
   }
   return (refId) => {
-    const token = refId !== target.id && refId !== archerId ? getTokenByRef(map.id, refId) : null;
-    if (!token) {
+    const token = refId === target.id ? null : getTokenByRef(map.id, refId);
+    if (!token || token.id === from.id) {
       return false;
     }
-    const at = { x: token.x - from.x, y: token.y - from.y };
-    const forward = (at.x * along.x + at.y * along.y) / length;
-    const aside = Math.abs(at.x * along.y - at.y * along.x) / length;
-    return forward > 0 && forward <= 6 && aside < 0.5;
+    return spaceOf(token).some((square) => {
+      const at = { x: square.x - start.x, y: square.y - start.y };
+      const forward = (at.x * along.x + at.y * along.y) / length;
+      const aside = Math.abs(at.x * along.y - at.y * along.x) / length;
+      return forward > 0 && aside < 0.5 && footprintDistance(from, tokenFootprint(from), square, 1) <= 6;
+    });
   };
 }
+
+// The pets an arrow catches, by the square each stands in: its own, or its
+// owner's at their heel (getTokenByRef).
+const petsIn = (sheets: CharacterSheet[], caught: (refId: string) => boolean) =>
+  sheets.flatMap((owner) => owner.pets.filter((pet) => pet.hp > 0 && !pet.pocketed && caught(petRef(owner.id, pet.name))).map((pet) => ({ owner, pet })));
 
 export function arcaneShot(ctx: SpendContext, shot: Shot): Resolution {
   const { campaign, sheet } = ctx;
@@ -150,17 +170,26 @@ export function arcaneShot(ctx: SpendContext, shot: Shot): Resolution {
     // (src/lib/dm/aoe-characters.ts): their own save and its card, Evasion,
     // their resistances, the mount under them, and the damage as one wound.
     const sheets = listSheets(campaign.id);
-    const friends = sheets.filter((entry) => entry.currentHp > 0 && inLine(entry.id));
+    const friends = sheets.filter((entry) => !entry.deathSaves?.dead && inLine(entry.id));
+    const petRefs = petsIn(sheets, inLine).map(({ owner, pet }) => petRef(owner.id, pet.name));
     const onFriends = (turn: DmTurn) =>
       aoeOnCharacters({
-        campaign, turn, pcTargets: friends, plan: null, enemyUse: null, conditionMeta: null, ability: "dex", dc, halfOnSave: true,
+        campaign, turn, pcTargets: friends, petRefs, petAtHeel: () => false, plan: null, enemyUse: null, conditionMeta: null, ability: "dex", dc, halfOnSave: true,
         blast: [{ amount: arrow, type: built.profile.damageType }, { amount: more, type: extra.type }],
         total: arrow + more, reason: label, sheets, sheetsById: new Map(sheets.map((entry) => [entry.id, entry])),
       });
-    for (const row of friends.length ? (ctx.turn ? onFriends(ctx.turn) : withOpportunityTurn(campaign.id, onFriends)) : []) {
+    const tell = (row: Record<string, unknown>) => {
+      const name = String(row.target ?? row.pet);
       const took = typeof row.damageApplied === "number" ? row.damageApplied : Number(row.damage ?? 0);
-      lines.push(`${String(row.target)} ${row.success ? "makes" : "fails"} the Dexterity save (DC ${dc}).`);
-      lines.push(took > 0 ? `${String(row.target)} takes ${took} damage${row.evasion ? ` (Evasion: ${String(row.evasion)})` : ""}.` : `${String(row.target)} takes no damage${row.evasion ? " (Evasion)" : ""}.`);
+      lines.push(`${name} ${row.success ? "makes" : "fails"} the Dexterity save (DC ${dc}).`);
+      lines.push(took > 0 ? `${name} takes ${took} damage${row.evasion ? ` (Evasion: ${String(row.evasion)})` : ""}.` : `${name} takes no damage${row.evasion ? " (Evasion)" : ""}.`);
+      for (const fell of [row.down, row.vanished]) {
+        if (typeof fell === "string") lines.push(fell);
+      }
+      for (const pet of Array.isArray(row.pets) ? row.pets : []) tell(pet);
+    };
+    for (const row of friends.length || petRefs.length ? (ctx.turn ? onFriends(ctx.turn) : withOpportunityTurn(campaign.id, onFriends)) : []) {
+      tell(row);
     }
     publishEncounter(campaign.id);
     return {
@@ -177,6 +206,18 @@ export function arcaneShot(ctx: SpendContext, shot: Shot): Resolution {
     return refuse(`${label} rides an arrow from a shortbow or longbow that hit ${target.displayName} this turn, and none has.`);
   }
   const amount = extra.dice ? roll("plain", extra.dice) : 0;
+  // Who a Bursting Arrow catches is read while the one hit still stands: its
+  // token leaves the board as it dies, and the burst then reached nobody.
+  const near = (id: string) => {
+    const tiles = shot === "bursting" ? tilesBetween(encounter.id, target.id, id) : null;
+    return tiles !== null && tiles * 5 <= 10;
+  };
+  const party = shot === "bursting" ? listSheets(campaign.id) : [];
+  const burst = {
+    foes: listEnemies(encounter.id).filter((enemy) => enemy.id !== target.id && enemy.status === "alive" && near(enemy.id)),
+    characters: party.filter((entry) => !entry.deathSaves?.dead && near(entry.id)),
+    pets: petsIn(party, near),
+  };
   hurt(target, amount, extra.type);
   const fresh = alive(target);
   switch (shot) {
@@ -202,16 +243,16 @@ export function arcaneShot(ctx: SpendContext, shot: Shot): Resolution {
       break;
     }
     case "bursting": {
-      const near = (id: string) => {
-        const tiles = tilesBetween(encounter.id, target.id, id);
-        return tiles !== null && tiles * 5 <= 10;
-      };
-      for (const other of listEnemies(encounter.id).filter((enemy) => enemy.id !== target.id && enemy.status === "alive" && near(enemy.id))) {
+      for (const other of burst.foes) {
         hurt(other, amount, extra.type);
       }
-      for (const caught of listSheets(campaign.id).filter((entry) => entry.currentHp > 0 && near(entry.id))) {
+      for (const caught of burst.characters) {
         applyPcDamage(campaign, ctx.turnId, getSheetById(caught.id) ?? caught, { amount, type: extra.type, magical: true, reason: label });
         lines.push(`${caught.name} is within 10 feet and takes ${amount} ${extra.type} damage.`);
+      }
+      for (const { owner, pet } of burst.pets) {
+        const out = hurtPet(campaign, owner, pet, { parts: [{ amount, type: extra.type }], magical: true });
+        lines.push(`${pet.name} is within 10 feet and takes ${String(out.damage)} ${extra.type} damage.${typeof (out.down ?? out.vanished) === "string" ? ` ${String(out.down ?? out.vanished)}` : ""}`);
       }
       break;
     }
