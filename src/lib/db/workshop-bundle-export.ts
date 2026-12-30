@@ -518,7 +518,7 @@ export function exportWorkshopBundle(
           width: number(map.width),
           height: number(map.height),
         },
-        extras: portableExtras(parseJson<Record<string, unknown>>(str(row.extras_json, "{}"), {})),
+        extras: portableExtras(parseJson<Record<string, unknown>>(str(row.extras_json, "{}"), {}), { faction: indexOf(factionRows), lore: indexOf(loreRows) }),
         // The moment a test of it was saved to start from (issue 685): a
         // scenario travels with the fight it opens, without the author's
         // library characters' ids and names (portableSetup).

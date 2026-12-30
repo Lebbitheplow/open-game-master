@@ -528,8 +528,7 @@ export type TemplateExtras = {
   // the roster is filled from its usual company. The fight is played by
   // that entry's "How they fight" when nothing nearer says how
   // (fight-prep-logic.ts). One pointer, never a list. A ref that no longer
-  // names such an entry here (it was deleted, or the fight travelled to
-  // another table in a bundle) says nothing. Absent while there is none.
+  // names such an entry here (it was deleted) says nothing. Absent while there is none.
   source?: string;
 };
 

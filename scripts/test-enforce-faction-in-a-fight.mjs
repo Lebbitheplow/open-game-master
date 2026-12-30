@@ -251,4 +251,21 @@ await test("a copy of the whole workshop keeps whose fight each is", () => {
   travelled(copy.campaign.id, "through a copy");
 });
 
+await test("a workshop's bundle carries whose fight each is, by its place in the bundle, and lands it on the group that arrived", async () => {
+  const exported = exportWorkshopBundle(prep, { name: "River prep", blurb: "Two fights.", inspiredBy: "Original work", shelf: "all" });
+  assert.ok(!("error" in exported), exported.error);
+  assert.ok(!JSON.stringify(exported.bundle.encounters).includes(raft.ref), "this server's id left in the file");
+  const bundle = readBundle(JSON.stringify(exported.bundle)).bundle;
+  const landed = importWorkshopBundle(world.addUser("reader").id, bundle);
+  assert.ok(landed.workshopId, JSON.stringify(landed).slice(0, 300));
+  travelled(landed.workshopId, "through a bundle");
+  // One written before the pointer travelled carries the other server's id,
+  // and one written by hand can point past the end of the list.
+  for (const source of [raft.ref, "faction:#99", "lore:#0x1", 7]) {
+    const old = readBundle(JSON.stringify({ ...exported.bundle, encounters: exported.bundle.encounters.map((fight) => ({ ...fight, extras: { ...fight.extras, source } })) })).bundle;
+    const other = importWorkshopBundle(world.addUser(`reader ${source}`).id, old);
+    assert.equal(sourceIn(other.workshopId, "At the rapids"), "", String(source));
+  }
+});
+
 await finish();
