@@ -1,4 +1,4 @@
-// Pure projection of a resolved area event. No terrain/rules/HP changes.
+// Pure projection of resolved spell events. No terrain/rules/HP changes.
 // Only previously authorized visible cells and token anchors survive.
 import { redactFx, type FxEvent } from "@/lib/battlemap/fx-plan";
 import type { PlayerMapView } from "@/lib/battlemap/view-types";
@@ -21,16 +21,35 @@ export type ResolvedAreaFx = FxEvent & {
   fromCaster?: boolean;
 };
 
+// Direct spells have a single source and target. Unlike an area, there is
+// no safe partial beam: a missing endpoint would give away its position.
+export type ResolvedDirectFx = FxEvent & { seen: Record<string, AreaSight> };
+
+function visibleSquares(view: AreaSight) {
+  const visible = new Set(view.visible);
+  return (point: XY | undefined) => Boolean(point &&
+    Number.isInteger(point.x) && Number.isInteger(point.y) &&
+    point.x >= 0 && point.x < view.width && point.y >= 0 && point.y < view.height &&
+    visible.has(point.y * view.width + point.x));
+}
+
+export function projectDirectFx(resolved: ResolvedDirectFx, view: AreaSight | null | undefined, enemyNumbers: boolean): FxEvent | null {
+  const fx: Partial<ResolvedDirectFx> & FxEvent = { ...resolved };
+  delete fx.seen;
+  if (!view || !fx.mapId || view.mapId !== fx.mapId || !fx.spell || (fx.kind !== "spell" && fx.kind !== "attack")) return null;
+  const canSee = visibleSquares(view);
+  const hasAnchor = (point: XY | undefined, id: string | undefined) =>
+    point && id && canSee(point) && view.tokens.some((token) => token.id === id && token.x === point.x && token.y === point.y);
+  if (!hasAnchor(fx.from, fx.fromTokenId) || Array.isArray(fx.to) || Array.isArray(fx.toTokenId) || !hasAnchor(fx.to, fx.toTokenId)) return null;
+  return fx.numbers === "dm" && !enemyNumbers ? redactFx(fx) : fx;
+}
+
 export function projectAreaFx(resolved: ResolvedAreaFx, view: AreaSight | null | undefined, enemyNumbers: boolean): FxEvent | null {
   const fx: ResolvedAreaFx = { ...resolved };
   delete fx.seen;
   delete fx.fromCaster;
   if (fx.kind !== "template" || !fx.mapId || !view || fx.mapId !== view.mapId || !fx.shape) return null;
-  const visible = new Set(view.visible);
-  const canSee = (point: XY | undefined) => Boolean(point &&
-    Number.isInteger(point.x) && Number.isInteger(point.y) &&
-    point.x >= 0 && point.x < view.width && point.y >= 0 && point.y < view.height &&
-    visible.has(point.y * view.width + point.x));
+  const canSee = visibleSquares(view);
   const tokens = new Map(view.tokens.filter((token) => canSee(token)).map((token) => [token.id, token]));
   const tiles = fx.shape.tiles.filter(canSee);
   if (!tiles.length) return null;

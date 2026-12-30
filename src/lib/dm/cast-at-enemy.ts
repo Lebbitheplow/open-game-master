@@ -59,7 +59,8 @@ import { resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
 import { normalizeAbility } from "@/lib/dm/arg-coerce";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { planSpellFx } from "@/lib/battlemap/fx-plan";
-import { publishFx, tokenPosition } from "@/lib/dm/fx";
+import { tokenPosition } from "@/lib/dm/fx";
+import { captureDirectFx, publishDirectFx } from "@/lib/dm/resolved-area-fx";
 import { rollEnemySave, settleFailedSave } from "@/lib/dm/forced-save";
 import { charmedBy } from "@/lib/dm/enemy-profile";
 import { beguilingBroken } from "@/lib/dm/mt-fb-arrow-riders";
@@ -651,6 +652,12 @@ export function handleCastAtEnemy(
   const ownDice = Boolean(scaled?.wounded || scaled?.bonus || mech?.darts);
   const sharedRoll = ownDice ? undefined : openShare?.roll;
   const sharedSecond = ownDice ? undefined : openShare?.rollSecond;
+  // Only a known public spell, resolved as such. A workshop action or
+  // caller-supplied fallback can deal the same damage without being that spell.
+  const direct = !heldAction && !beam && !mech?.area && facts && !facts.homebrew &&
+    !facts.runsAs && asKnown?.name === facts.name && !asKnown.runsAs
+    ? captureDirectFx(campaign, facts.name, sheet.id, enemy.id)
+    : undefined;
   const landed = damageExpression
     ? landSpellDamage({
         campaign,
@@ -693,14 +700,14 @@ export function handleCastAtEnemy(
     // No beam at a creature the GM keeps off the board: it would draw every
     // seat its square and hand them its token's id (attack-swing.ts
     // attackStage).
-    if (from && to && !to.hidden) {
-      publishFx(
+    const stage = direct ?? (from && to && !to.hidden
+      ? { from: from.at, to: to.at, fromTokenId: from.tokenId, toTokenId: to.tokenId }
+      : null);
+    if (stage && !direct?.tableHides?.includes(stage.toTokenId)) {
+      publishDirectFx(
         campaign.id,
         planSpellFx({
-          from: from.at,
-          to: to.at,
-          fromTokenId: from.tokenId,
-          toTokenId: to.tokenId,
+          ...stage,
           resolution: autoHit ? "auto" : "save",
           saved,
           halfOnSave,
@@ -708,6 +715,7 @@ export function handleCastAtEnemy(
           ...(damageType ? { damageType } : {}),
           secretNumbers: true,
         }),
+        direct,
       );
     }
   }

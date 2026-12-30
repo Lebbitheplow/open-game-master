@@ -22,6 +22,8 @@ const {
 } = await import("../src/lib/battlemap/fx-plan.ts");
 const { damageTone, DAMAGE_PALETTE } = await import("../src/lib/battlemap/damage-palette.ts");
 const { STING_CUES } = await import("../src/lib/ambience/catalog.ts");
+const { tableFx } = await import("../src/lib/battlemap/tv-projection.ts");
+const { projectDirectFx } = await import("../src/lib/battlemap/area-fx-view.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -169,6 +171,46 @@ test("no effect is planned for a roll the table cannot see", () => {
     }),
     null,
   );
+});
+
+test("a direct spell name rides only the explicit, public resolution", () => {
+  const attack = { from: A, to: B, hit: false, crit: false, damageType: "fire" };
+  assert.equal(planAttackFx(attack).spell, undefined);
+  assert.equal(planAttackFx({ ...attack, spell: "Fire Bolt" }).spell, "Fire Bolt");
+  assert.equal(planAttackFx({ ...attack, spell: "Fire Bolt", visibility: "self" }).spell, undefined);
+  assert.equal(planSpellFx({ to: B, resolution: "auto", spell: "Magic Missile" }).spell, "Magic Missile");
+  assert.equal(planSpellFx({ to: B, resolution: "auto", spell: "Magic Missile", visibility: "dm" }), null);
+});
+
+test("the GM's TV cannot show a direct spell from a hidden caster", () => {
+  const fx = planSpellFx({ from: A, to: B, fromTokenId: "caster", toTokenId: "target", resolution: "auto", spell: "Magic Missile" });
+  assert.deepEqual(tableFx([{ ...fx, tableHides: ["caster"] }]), []);
+});
+
+test("a direct spell requires both authorized anchors on the exact map", () => {
+  const fx = planSpellFx({
+    from: A, to: B, fromTokenId: "caster", toTokenId: "target", resolution: "auto",
+    spell: "Magic Missile", damage: 7, secretNumbers: true,
+  });
+  const resolved = { ...fx, mapId: "map", seen: {} };
+  const sight = {
+    mapId: "map", width: 8, height: 4, visible: [18, 21],
+    tokens: [{ id: "caster", ...A }, { id: "target", ...B }],
+  };
+  const shown = projectDirectFx(resolved, sight, false);
+  assert.equal(shown.spell, "Magic Missile");
+  assert.equal(shown.seen, undefined);
+  assert.equal(shown.amount, undefined);
+  assert.equal(projectDirectFx(resolved, sight, true).amount, 7);
+  for (const view of [
+    null,
+    { ...sight, mapId: "stale" },
+    { ...sight, visible: [18] },
+    { ...sight, visible: [21] },
+    { ...sight, tokens: [sight.tokens[1]] },
+    { ...sight, tokens: [sight.tokens[0]] },
+    { ...sight, tokens: [{ ...sight.tokens[0], x: 5 }, sight.tokens[1]] },
+  ]) assert.equal(projectDirectFx(resolved, view, false), null);
 });
 
 test("heal, death, door, hazard and teleport carry catalog stings", () => {
