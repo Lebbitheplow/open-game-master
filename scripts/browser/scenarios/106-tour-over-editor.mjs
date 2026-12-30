@@ -21,6 +21,27 @@ export default {
     const id = (await made.json()).workshop.id;
     const card = page.locator(TOUR);
     const stepOf = () => card.evaluateAll((cards) => cards[0]?.getAttribute("data-tour-step") ?? null);
+    // The card is laid beside its target again for 600 ms after a step
+    // (GuidedTour.tsx), sliding for 200 ms each time. Placed again between a
+    // press and its release, the button leaves from under the pointer and the
+    // browser sends it no click: the press is reported done and the tour is
+    // still up. So the card has stood where it is for longer than that before
+    // the pointer goes to it, as it has for anybody who read it first.
+    const cardAtRest = async () => {
+      let was = "";
+      let since = Date.now();
+      await eventually(
+        async () => {
+          const now = JSON.stringify(await card.boundingBox());
+          if (now !== was) {
+            was = now;
+            since = Date.now();
+          }
+          return Date.now() - since >= 700;
+        },
+        { timeoutMs: 10_000, every: 100, label: "the tour's card standing still" },
+      );
+    };
     try {
       await t.open(`/workshop/${id}?system=encounters`);
       const help = page.locator(`${root}[data-tour="system-help"]`).locator("visible=true").first();
@@ -44,10 +65,12 @@ export default {
       // Next, pressed with the pointer over the open editor, moves on. The
       // card's buttons are found by CSS: the open sheet hides the rest of
       // the page from the accessibility tree, so a role query misses them.
+      await cardAtRest();
       await card.locator("button", { hasText: /next/i }).click({ timeout: 5_000 });
       await eventually(async () => (await stepOf()) === "map", { timeoutMs: 5_000, label: "Next over the editor moving to the map step" });
 
       // End the tour, pressed with the pointer, closes it at once.
+      await cardAtRest();
       await card.locator(`button[aria-label="End the tour"]`).click({ timeout: 5_000 });
       await eventually(async () => (await card.count()) === 0, { timeoutMs: 5_000, label: "End the tour over the editor closing the tour" });
 
