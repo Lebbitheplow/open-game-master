@@ -161,6 +161,34 @@ await test("Halo of Spores: no card for a creature the druid cannot see starting
   assert.equal(halo({ has: (id) => id === "e9" }).length, 0, "an unseen goblin deals none");
 });
 
+await test("Perfected Armor: no card for a Gargantuan creature ending its turn near the armorer, as the engine refuses to pull it", async () => {
+  const armorer = hero({ class: "artificer", subclass: "Armorer" });
+  const chosen = world.sheet(armorer.id);
+  world.patch(armorer.id, { features: chosen.features.map((entry) => (entry.name === "Armor Model" ? { ...entry, choice: "guardian", name: "Armor Model (Guardian)" } : entry)) });
+  const offered = async (size) => {
+    const enemy = await stage();
+    kit.place(armorer.id, 7, 6);
+    kit.setEnemy(enemy.id, { stats: { size } });
+    const encounter = world.encounter();
+    closeHitsAtTurnEnd(world.campaignId, encounter, encounter.order.find((entry) => entry.enemyId === enemy.id));
+    return [cards(armorer, "Perfected Armor").length, await react(armorer, "Perfected Armor")];
+  };
+  const [huge] = await offered("Huge");
+  assert.equal(huge, 1, "a Huge one is pulled");
+  const [gargantuan, refused] = await offered("Gargantuan");
+  assert.match(refused.error ?? "", /takes a Huge or smaller creature\. Nothing was spent\./);
+  assert.equal(gargantuan, 0);
+});
+
+await test("Vigilant Rebuke: no card for an ally's save the paladin cannot see", async () => {
+  const watcher = hero({ class: "paladin", subclass: "Oath of the Watchers" });
+  const made = { id: "sv1", kind: "save", characterId: scout.id, ability: "wis", forcerId: "e9", forcer: "Goblin", success: true };
+  const rebuke = (save, unseen) => reactionCards(world.sheet(watcher.id), { ...FRESH_TURN, myTurn: false }, [], world.sheets(), "you", undefined, [save], undefined, unseen).filter((card) => card.name === "Vigilant Rebuke").length;
+  assert.equal(rebuke(made, undefined), 1);
+  assert.equal(rebuke(made, new Set([scout.id])), 0, "a friend behind a wall");
+  assert.equal(rebuke({ ...made, characterId: watcher.id }, new Set([scout.id])), 1, "their own save");
+});
+
 // ---- a death is measured from where the creature died ----
 //
 // A dead creature's token leaves the board, and a creature with no token was

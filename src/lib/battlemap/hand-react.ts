@@ -543,6 +543,9 @@ export function reactionCards(
     for (const save of saveList.filter(madeMentalSave)) {
       const saver = save.characterId === sheet.id ? self : party.find((entry) => entry.id === save.characterId)?.name;
       if (!saver || (save.characterId !== sheet.id && !inReach(feet, save.characterId, held.rangeFt))) continue;
+      // "You or a creature you can see": none for a friend behind a wall, as
+      // authored-reactions.ts refuses it (savedAgainst).
+      if (held.seesSaver && save.characterId !== sheet.id && hidden(unseenMap, save.characterId)) continue;
       const id = `${textKey(held.name).replace(/\s+/g, "-")}:${save.id}`;
       const card = base(
         t,
@@ -803,13 +806,13 @@ function reachAt(range: number | Array<[number, number]> | undefined, level: num
 
 // The reactions the character holds that answer a save (Vigilant Rebuke),
 // with their reach and their line.
-function saveAnswers(sheet: CharacterSheet, t: Translator): Array<{ name: string; rangeFt: number | undefined; rules: string }> {
-  const out: Array<{ name: string; rangeFt: number | undefined; rules: string }> = [];
+function saveAnswers(sheet: CharacterSheet, t: Translator): Array<{ name: string; rangeFt: number | undefined; seesSaver: boolean; rules: string }> {
+  const out: Array<{ name: string; rangeFt: number | undefined; seesSaver: boolean; rules: string }> = [];
   for (const held of heldAuthored(sheet)) {
     for (const reaction of held.entry.reactions ?? []) {
       const does = reaction.does;
       if (does.kind !== "strike_back" || !does.afterSave || (reaction.usedBy ?? "holder") !== "holder" || !gateHolds(reaction.gate, sheet, held)) continue;
-      out.push({ name: reaction.name, rangeFt: does.rangeFt, rules: t("Strike back: {type} damage at the creature that forced the save.", { type: does.type }) });
+      out.push({ name: reaction.name, rangeFt: does.rangeFt, seesSaver: reaction.sees === "target", rules: t("Strike back: {type} damage at the creature that forced the save.", { type: does.type }) });
     }
   }
   return out;
