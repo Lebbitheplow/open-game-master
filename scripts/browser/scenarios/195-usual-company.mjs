@@ -105,7 +105,9 @@ export default {
       const held = new Promise((resolve) => { letGo = resolve; });
       await page.route(saves, async (route) => {
         if (route.request().method() !== "GET") await held;
-        await route.continue();
+        // A page that closed meanwhile has nothing left to send: an error
+        // thrown here is nobody's to catch, and ends the whole run.
+        await route.continue().catch(() => {});
       });
       await t.tap(page.getByRole("option", { name: /^They fight on/ }).or(page.getByRole("menuitemradio", { name: /^They fight on/ })).or(page.getByRole("menuitem", { name: /^They fight on/ })).locator("visible=true").first());
       const standsPicker = section.getByRole("combobox", { name: "Where does the leader stand?" }).or(section.getByRole("button", { name: "Where does the leader stand?" })).first();
@@ -113,9 +115,11 @@ export default {
         await eventually(() => standsPicker.isDisabled(), { label: "the other answers wait while one is saved" });
       } finally {
         letGo();
-        await page.unroute(saves);
       }
       await eventually(async () => (await stored()).entry.leadWays?.falls === "hold", { label: "what they do when the leader falls kept" });
+      // Only once the save has landed: a route taken away while its request is
+      // still held is sent on by the browser, and then a second time here.
+      await page.unroute(saves);
       check(Object.keys((await stored()).entry.leadWays).length === 1, "the answers left as usual store nothing");
       await untilStill(page);
       await clean(section, "company-filled");
