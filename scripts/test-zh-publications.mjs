@@ -1,6 +1,7 @@
 // These examples need no installed pack. Check the public registry and the
 // same fields that the reference page and Workshop read, not just the JSON.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { register } from "node:module";
 register("./lib/register-routes.mjs", import.meta.url);
 const { publicationCatalog } = await import("../src/lib/content/publication-catalogs.ts");
@@ -10,15 +11,26 @@ const { contentReadingData, readingField } = await import("../src/lib/content/pu
 assert.equal(publicationCatalog("en"), undefined);
 assert.equal(publicationCatalog("constructor"), undefined);
 assert.ok(hasPublicationKind("ru", "monsters"));
-assert.ok(hasPublicationKind("zh", "conditions"));
-assert.ok(hasPublicationKind("zh", "spells"));
-assert.ok(hasPublicationKind("zh", "items"));
-for (const kind of ["monsters", "classes", "archetypes", "races", "backgrounds", "feats"]) {
+const zh = publicationCatalog("zh");
+// The production loaders keep whole-book JSON out of TypeScript's type graph.
+// Check each table's shape here and reach a real record through each loader.
+for (const kind of ["conditions", "spells", "items", "monsters", "classes", "archetypes", "races", "backgrounds", "feats"]) {
   assert.ok(hasPublicationKind("zh", kind));
+  const file = new URL(`../src/lib/content/reading-zh/${kind}.json`, import.meta.url);
+  const table = JSON.parse(readFileSync(file, "utf8"));
+  for (const [key, record] of Object.entries(table)) {
+    assert.ok(Array.isArray(record.fields) && record.fields.every(field =>
+      Array.isArray(field.path) && field.path.length && field.path.every(part => typeof part === "string") &&
+      typeof field.source === "string" && typeof field.translated === "string"
+    ), `${kind} ${key}`);
+  }
+  const [key, record] = Object.entries(table).find(([, row]) => !row.witnessPrints);
+  const [documentSlug, slug] = key.split(":");
+  const sample = { source: "open5e", documentSlug, slug, name: record.name, data: {} };
+  assert.ok((await zh.entry(kind, sample)).reading, `Missing loader for ${kind}`);
 }
 assert.equal(hasPublicationKind("zh", "hazards"), false);
 assert.equal(hasPublicationKind("en", "spells"), false);
-const zh = publicationCatalog("zh");
 const row = {
   name: "Fire Bolt", documentSlug: "wotc-srd", slug: "fire-bolt", source: "open5e",
   data: {
