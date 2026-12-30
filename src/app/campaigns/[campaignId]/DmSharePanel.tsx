@@ -14,6 +14,7 @@ import { useLocale, useT } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { OmissionReport } from "@/app/workshop/plugin/OmissionReport";
 import { ExportDialog } from "@/app/workshop/export/ExportDialog";
+import { BookDialog } from "@/app/workshop/book/BookDialog";
 
 // Handing a workshop to somebody else.
 //
@@ -43,7 +44,12 @@ function fileStem(name: string): string {
 export function DmSharePanel({ campaignId }: { campaignId: string }) {
   const t = useT();
   const locale = useLocale();
-  const offersBook = hostOffers(useCapabilities(), "adventureBook");
+  const capabilities = useCapabilities();
+  const offersBook = hostOffers(capabilities, "adventureBook");
+  // An older host makes a book of the whole workshop and nothing less, so
+  // there the button does that at once.
+  const choosesBook = hostOffers(capabilities, "bookContents");
+  const [choosing, setChoosing] = useState(false);
   const [bookNote, setBookNote] = useState("");
   const [exporting, setExporting] = useState(false);
   const [name, setName] = useState("");
@@ -139,10 +145,11 @@ export function DmSharePanel({ campaignId }: { campaignId: string }) {
     setWarnings([]);
     setBookNote("");
     try {
-      const { downloadAdventureBook } = await import("@/lib/book/book-download");
+      const [{ downloadAdventureBook }, { paintBookMap }] = await Promise.all([import("@/lib/book/book-download"), import("@/app/workshop/book/paint-book-map")]);
       const result = await downloadAdventureBook({
         campaignId,
         manifest,
+        paint: paintBookMap,
         t,
         locale,
         fallbackError: t("That could not be built.", { context: "share.error.build" }),
@@ -293,7 +300,7 @@ export function DmSharePanel({ campaignId }: { campaignId: string }) {
         {offersBook ? (
           <button
             type="button"
-            onClick={() => void exportBook()}
+            onClick={() => (choosesBook ? setChoosing(true) : void exportBook())}
             disabled={!ready || Boolean(busy)}
             aria-busy={busy === "book"}
             className={ui.btnSecondary}
@@ -302,16 +309,18 @@ export function DmSharePanel({ campaignId }: { campaignId: string }) {
             {t("Download a PDF book")}
           </button>
         ) : null}
-        {/* The shelf's creatures, spells, items and feats in another tool's files. */}
+        {/* The shelf's creatures and homebrew, as a PDF or in another tool's files. */}
         <button type="button" onClick={() => setExporting(true)} className={ui.btnSecondary} data-testid="share-export">
           <FileOutput className="size-4" aria-hidden="true" />
-          {t("Export for another tool")}
+          {t("Export creatures and homebrew")}
         </button>
       </div>
       {exporting ? <ExportDialog open onOpenChange={setExporting} preselect={() => true} title={name.trim()} author={author.trim()} /> : null}
+      {choosing ? <BookDialog campaignId={campaignId} manifest={manifest} onOpenChange={setChoosing} /> : null}
       {offersBook ? (
         <p className="mt-2 text-xs text-stone-500">
           {t("The PDF book lays this workshop out like a published adventure, with its pictures: a cover, the story as numbered scenes, the cast, handouts, tables, every creature's statistics, pregens and maps. Anyone can read or print it without this app.")}
+          {choosesBook ? ` ${t("You choose what goes in: everything, one story, or thing by thing.")}` : null}
         </p>
       ) : null}
       {bookNote ? <p className="reveal mt-2 text-sm text-emerald-300" role="status">{bookNote}</p> : null}

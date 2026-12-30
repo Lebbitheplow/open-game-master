@@ -9,7 +9,10 @@ import { parseRoster } from "@/lib/dm/encounter-template-logic";
 import { compareNames, textKey } from "@/lib/language/text-logic";
 import { isUploadedImagePath } from "@/lib/uploads";
 import { encodeBundleImage, MAX_BUNDLE_IMAGE_BYTES } from "@/lib/workshop/bundle";
+import { privateSourceOf } from "@/lib/db/private-sources";
 import { adventureBookOf } from "@/lib/book/book-logic";
+import { entryCredit } from "@/lib/book/book-entry-logic";
+import { bookContentsOf, type BookItem, type BookPick } from "@/lib/book/book-pick-logic";
 import { statBlockOf } from "@/lib/book/book-statblock-logic";
 import type { AdventureBook, BookImage, BookStatBlock } from "@/lib/book/book-model";
 
@@ -20,6 +23,22 @@ import type { AdventureBook, BookImage, BookStatBlock } from "@/lib/book/book-mo
 
 export const BOOK_PRIVATE_REFUSAL =
   "This workshop was imported from a published book for your own table, so it cannot be printed as a book for others. Its words and pictures belong to the book's publisher.";
+
+// The same, when it is not the workshop but something from the shelf: the
+// author is told which, since leaving out what uses it is now a choice.
+export function bookEntryRefusal(names: string[]): string {
+  return `A book is for handing on, and it would print what you may only use yourself: ${names.join(", ")}. Leave out the parts that use it, or pick its licence under "Credit and licence" in the entry if you may share it.`;
+}
+
+// A workshop's things as the dialog lists them (book-pick-logic.ts). Read
+// through the export, so the list is what a book of everything would hold.
+export function workshopBookContents(workshopId: string): { items: BookItem[] } | { error: string; status: number } {
+  if (privateSourceOf(workshopId)) {
+    return { error: BOOK_PRIVATE_REFUSAL, status: 403 };
+  }
+  const exported = exportWorkshopBundle(workshopId, { name: "Contents", blurb: "contents", inspiredBy: "contents", shelf: "used" }, { images: false });
+  return "error" in exported ? { error: exported.error, status: 400 } : { items: bookContentsOf(exported.bundle, exported.ids) };
+}
 
 export type BookResult = { book: AdventureBook; skippedImages: number } | { error: string; status: number };
 
@@ -33,7 +52,7 @@ function imageAt(relPath: unknown): BookImage {
   }
 }
 
-export function workshopBook(workshopId: string, manifestInput: unknown): BookResult {
+export function workshopBook(workshopId: string, manifestInput: unknown, only: BookPick | null = null): BookResult {
   const campaign = getCampaignById(workshopId);
   if (!campaign) {
     return { error: "That workshop does not exist.", status: 404 };
@@ -41,7 +60,7 @@ export function workshopBook(workshopId: string, manifestInput: unknown): BookRe
   // The shelf a book prints is what the adventure uses: a stranger's copy
   // has no use for the GM's other homebrew.
   const manifest = manifestInput && typeof manifestInput === "object" ? { ...manifestInput, shelf: "used" } : manifestInput;
-  const exported = exportWorkshopBundle(workshopId, manifest);
+  const exported = exportWorkshopBundle(workshopId, manifest, { only });
   if ("error" in exported) {
     return { error: exported.error, status: 400 };
   }
@@ -50,7 +69,7 @@ export function workshopBook(workshopId: string, manifestInput: unknown): BookRe
   // published book, or one taking a book's creature or item from the shelf,
   // is refused the same way (workshop-bundle-export.ts workshopPrivateSource).
   if (bundle.privateSource) {
-    return { error: BOOK_PRIVATE_REFUSAL, status: 403 };
+    return { error: privateSourceOf(workshopId) ? BOOK_PRIVATE_REFUSAL : bookEntryRefusal(exported.privateEntries), status: 403 };
   }
   const owner = { userId: campaign.ownerUserId };
 
@@ -58,17 +77,17 @@ export function workshopBook(workshopId: string, manifestInput: unknown): BookRe
   // the bundle carries, then whatever the fights and the Cast name.
   const blocks = new Map<string, { block: BookStatBlock; xp: number }>();
   const byRef = new Map<string, { name: string; xp: number; cr: number }>();
-  const keep = (ref: string, name: string, stats: EnemyStats, hitDice?: string) => {
+  const keep = (ref: string, name: string, stats: EnemyStats, hitDice?: string, words: Pick<BookStatBlock, "lore" | "credit"> = {}) => {
     const key = textKey(name);
     if (!blocks.has(key)) {
-      blocks.set(key, { block: statBlockOf(name, stats, { hitDice }), xp: stats.xp });
+      blocks.set(key, { block: { ...statBlockOf(name, stats, { hitDice }), ...words }, xp: stats.xp });
     }
     byRef.set(textKey(ref), { name: blocks.get(key)!.block.name, xp: stats.xp, cr: stats.cr });
   };
   for (const monster of bundle.monsters) {
     const stats = monster.stats as EnemyStats | null;
     if (stats && typeof stats.ac === "number" && typeof stats.maxHp === "number") {
-      keep(monster.name, monster.name, { ...stats, traits: stats.traits ?? [], attacks: stats.attacks ?? [] });
+      keep(monster.name, monster.name, { ...stats, traits: stats.traits ?? [], attacks: stats.attacks ?? [] }, undefined, { lore: monster.desc, credit: entryCredit(monster.name, { provenance: monster.provenance }) });
     }
   }
   const refs = [
@@ -99,6 +118,8 @@ export function workshopBook(workshopId: string, manifestInput: unknown): BookRe
     creatures,
     creatureOf: (ref) => byRef.get(textKey(ref)) ?? null,
     pregenPortraits,
+    mapSeedKeys: exported.ids.maps,
+    creditOf: (entry) => entryCredit(entry.name, entry.data as Record<string, unknown>),
   });
   return { book, skippedImages: exported.skippedImages };
 }

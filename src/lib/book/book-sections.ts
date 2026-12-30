@@ -1,7 +1,7 @@
 import { BEAT_LABELS, type BeatKind } from "../workshop/board.ts";
 import { textKey } from "../language/text-logic.ts";
 import { breakLines, type RGB } from "./book-type.ts";
-import type { AdventureBook, BookFight, BookLead, BookPlace, BookScene } from "./book-model.ts";
+import type { AdventureBook, BookClock, BookClue, BookFight, BookLead, BookPlace, BookScene } from "./book-model.ts";
 import { BODY, GOLD, heading, INK, labelled, LEADING, MUTED, pageOf, PARCHMENT, picture, prose, RED, sidebar, span, type Writer } from "./book-style.ts";
 
 // The front of the adventure book and its story: the cover, the contents,
@@ -28,6 +28,7 @@ function centered(w: Writer, text: string, font: "display" | "displayBold" | "it
 }
 
 export function partyLine(w: Writer, book: AdventureBook): string {
+  if (book.form === "collection") return w.t("A homebrew collection");
   return book.party.size === 1
     ? w.t("An adventure for one character of level {level}", { level: book.party.level })
     : w.t("An adventure for {size} characters of level {level}", { size: book.party.size, level: book.party.level });
@@ -191,12 +192,50 @@ export function fightBox(w: Writer, fight: BookFight, book: AdventureBook): void
   });
 }
 
+// What only the GM knows of a place, a person, a faction or a lore entry.
+export function truthLine(w: Writer, truth: string): void {
+  if (!truth.trim()) return;
+  // One paragraph runs on from its label; a longer truth keeps its shape.
+  if (!/\n/.test(truth.trim())) return labelled(w, w.t("The truth, for the GM:"), truth);
+  w.flow.text([span(w.t("The truth, for the GM:"), "bold", BODY)], LEADING, { align: "left", keep: 2 });
+  prose(w, truth);
+}
+
 export function placeBlock(w: Writer, place: BookPlace, level: 2 | 3 = 3): void {
   heading(w, place.name, { level });
   if (place.partOf) w.flow.text([span(w.t("Part of {place}", { place: place.partOf }), "italic", 8.5, MUTED)], 11, { align: "left", keep: 1 });
+  picture(w, place.picture, { maxHeight: 180 });
   picture(w, place.map, { maxHeight: 210, caption: place.name });
   prose(w, place.description);
+  truthLine(w, place.truth);
   if (place.connections.length) labelled(w, w.t("Leads to:"), place.connections.join(", "));
+}
+
+// "Find the ring in the well (The Old Mill)": the ways to a secret.
+export function clueList(w: Writer, title: string, clues: BookClue[]): void {
+  if (!clues.length) return;
+  if (title) w.flow.text([span(title, "bold", BODY)], LEADING, { align: "left", keep: 2 });
+  prose(w, clues.map((clue) => `- ${clue.text.replace(/\s*\n\s*/g, " ")}${clue.where ? ` (${clue.where})` : ""}`).join("\n"));
+}
+
+const PACE: Record<BookClock["pace"], string> = {
+  day: "It moves on with every day that passes.",
+  week: "It moves on with every week that passes.",
+  manual: "It moves on when the GM says so.",
+};
+
+// A clock as a row of boxes to tick at the table, the filled ones shaded.
+export function clockBlock(w: Writer, clock: BookClock): void {
+  heading(w, clock.name, { level: 3 });
+  if (clock.about) w.flow.text([span(clock.about, "italic", 8.8, MUTED)], 11.5, { align: "left", keep: 1 });
+  const size = Math.min(12, (w.flow.width - 4) / clock.segments - 3);
+  w.flow.need(size + LEADING * 2);
+  for (let index = 0; index < clock.segments; index += 1) {
+    w.flow.op({ k: "rect", x: w.flow.x + 1 + index * (size + 3), y: w.flow.y - size - 2, w: size, h: size, ...(index < clock.filled ? { fill: RED } : {}), stroke: RED, width: 0.9 });
+  }
+  w.flow.advance(size + 7);
+  labelled(w, w.t("When it fills:"), clock.fills);
+  prose(w, w.t(PACE[clock.pace]), { size: 8.8, italic: true });
 }
 
 function sceneBody(w: Writer, scene: BookScene, book: AdventureBook): void {
@@ -204,6 +243,7 @@ function sceneBody(w: Writer, scene: BookScene, book: AdventureBook): void {
   labelled(w, w.t("Who:"), scene.who);
   picture(w, scene.map, { maxHeight: 220, caption: scene.title });
   prose(w, scene.body);
+  clueList(w, w.t("Clues that lead here:"), scene.clues);
   if (scene.place) placeBlock(w, scene.place);
   if (scene.fight) fightBox(w, scene.fight, book);
   leads(w, scene.leads);
@@ -257,7 +297,7 @@ export function writeIntroduction(w: Writer, book: AdventureBook): void {
 }
 
 export function writeAdventure(w: Writer, book: AdventureBook): void {
-  if (!book.scenes.length && !book.places.length && !book.fights.length) return;
+  if (!book.scenes.length && !book.places.length && !book.fights.length && !book.clocks.length && !book.clues.length) return;
   chapter(w, "adventure", w.t("The Adventure"), { kicker: book.title });
   for (const scene of book.scenes) writeScene(w, scene, book);
   if (book.places.length) {
@@ -267,5 +307,14 @@ export function writeAdventure(w: Writer, book: AdventureBook): void {
   if (book.fights.length) {
     heading(w, w.t("More Encounters"), { anchor: "fights", contents: true });
     for (const fight of book.fights) fightBox(w, fight, book);
+  }
+  if (book.clocks.length) {
+    heading(w, w.t("Progress Clocks"), { anchor: "clocks", contents: true });
+    prose(w, w.t("Each clock counts toward something the players may still stop. Shade a box whenever it moves on."), { size: 8.8, italic: true });
+    for (const clock of book.clocks) clockBlock(w, clock);
+  }
+  if (book.clues.length) {
+    heading(w, w.t("More Clues"), { anchor: "clues", contents: true });
+    clueList(w, "", book.clues);
   }
 }

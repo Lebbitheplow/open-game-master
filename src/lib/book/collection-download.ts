@@ -1,0 +1,21 @@
+import type { ExportEntry } from "@/lib/entry-export/export-entry-logic";
+import type { Locale } from "@/lib/i18n/translate";
+import { collectionBook } from "./book-collection-logic";
+import { fonts, paperOf, saveBookPdf, systemRasterizer } from "./book-download";
+import type { T } from "./book-style";
+
+// Homebrew off the shelf as a PDF of its own, with no adventure around it:
+// the export dialog's PDF. Set in the browser like the adventure book, and
+// needing nothing from the host but the typefaces.
+export async function downloadCollectionPdf(entries: ExportEntry[], about: { title: string; author: string }, input: { t: T; locale: Locale }): Promise<string> {
+  const [{ buildAdventureBookPdf }, typefaces] = await Promise.all([import("./book-pdf"), fonts(input.t)]);
+  const bytes = await buildAdventureBookPdf(collectionBook(entries, about), {
+    fonts: typefaces,
+    rasterizer: systemRasterizer(),
+    images: new Map(),
+    t: input.t,
+    locale: input.locale,
+    pageSize: paperOf(input.locale),
+  });
+  return saveBookPdf(about.title, "homebrew", bytes);
+}

@@ -2,7 +2,8 @@ import { textKey } from "../language/text-logic.ts";
 import { formatPrice } from "../srd/currency.ts";
 import type { Locale } from "../i18n/translate.ts";
 import type { AdventureBook, BookNpc, BookPregen, BookStatBlock } from "./book-model.ts";
-import { chapter } from "./book-sections.ts";
+import { creditLines, writeEntries } from "./book-entries.ts";
+import { chapter, truthLine } from "./book-sections.ts";
 import { BODY, GOLD, heading, INK, labelled, LEADING, MUTED, pageOf, PARCHMENT, picture, prose, RED, sidebar, span, STAT_FILL, taper, type Writer } from "./book-style.ts";
 import { breakLines } from "./book-type.ts";
 
@@ -67,6 +68,8 @@ function npcCard(w: Writer, npc: BookNpc): void {
     if (npc.personality) labelled(w, w.t("Personality:"), npc.personality);
     if (npc.goals) labelled(w, w.t("Wants:"), npc.goals);
     if (npc.relations) labelled(w, w.t("Ties:"), npc.relations);
+    if (npc.article) prose(w, npc.article, { after: 2 });
+    truthLine(w, npc.truth);
     if (npc.statBlock) {
       const page = pageOf(w, `creature:${textKey(npc.statBlock)}`);
       labelled(w, w.t("In a fight:"), page ? `${npc.statBlock} (${page})` : npc.statBlock);
@@ -92,6 +95,7 @@ export function writeCast(w: Writer, book: AdventureBook): void {
         prose(w, faction.blurb, { after: 2 });
         labelled(w, w.t("Wants:"), faction.goal);
         labelled(w, w.t("Members:"), faction.members.join(", "));
+        truthLine(w, faction.truth);
         endAside(w);
         w.flow.advance(5);
       });
@@ -108,6 +112,7 @@ export function writeLore(w: Writer, book: AdventureBook): void {
       heading(w, entry.title, { level: 3 });
       picture(w, entry.image, { maxHeight: 180 });
       prose(w, entry.body);
+      truthLine(w, entry.truth);
     }
   }
   if (book.handouts.length) {
@@ -118,6 +123,8 @@ export function writeLore(w: Writer, book: AdventureBook): void {
         picture(w, entry.image, { maxHeight: 190 });
         prose(w, entry.body, { italic: entry.style === "notice" });
       }, entry.style === "plain" ? [0.975, 0.96, 0.925] : PARCHMENT);
+      // Outside the box: the box is what the players are handed.
+      truthLine(w, entry.truth);
     }
   }
 }
@@ -246,21 +253,19 @@ function pregenCard(w: Writer, pregen: BookPregen): void {
 
 export function writeAppendices(w: Writer, book: AdventureBook): void {
   let letter = 0;
-  const title = (name: string) => w.t("Appendix {letter}: {title}", { letter: appendixLetter(letter++), title: name });
+  // A collection has no story for these to be the appendix of.
+  const title = (name: string) => (book.form === "collection" ? name : w.t("Appendix {letter}: {title}", { letter: appendixLetter(letter++), title: name }));
   if (book.creatures.length) {
     chapter(w, "creatures", title(w.t("Creatures")));
     for (const block of book.creatures) {
       w.flow.anchor(`creature:${textKey(block.name)}`);
       keepWhole(w, () => statBlock(w, block));
+      if (block.lore?.trim()) prose(w, block.lore);
+      if (block.credit?.length) creditLines(w, block.credit);
     }
   }
   if (book.entries.length) {
-    chapter(w, "entries", title(w.t("Items, Spells and Options")));
-    for (const entry of book.entries) {
-      heading(w, entry.name, { level: 3 });
-      if (entry.line) w.flow.text([span(entry.line, "italic", 8.8, MUTED)], 11.5, { align: "left", keep: 1 });
-      prose(w, entry.text);
-    }
+    writeEntries(w, book, title(w.t("Homebrew")));
   }
   if (book.pregens.length) {
     chapter(w, "pregens", title(w.t("Pregenerated Characters")));
@@ -312,9 +317,11 @@ export function writeCredits(w: Writer, book: AdventureBook): void {
   const holder = book.rightsHolder.trim();
   prose(
     w,
-    holder
-      ? w.t("This adventure is a fan-created work and is not affiliated with, sponsored by, or endorsed by {holder}.", { holder })
-      : w.t("This adventure is community-created content and does not ship with Open Game Master."),
+    book.form === "collection"
+      ? w.t("This collection is community-created content and does not ship with Open Game Master.")
+      : holder
+        ? w.t("This adventure is a fan-created work and is not affiliated with, sponsored by, or endorsed by {holder}.", { holder })
+        : w.t("This adventure is community-created content and does not ship with Open Game Master."),
     { size: 8.8 },
   );
   prose(

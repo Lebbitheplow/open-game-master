@@ -84,7 +84,7 @@ function layout(book: AdventureBook, faces: Faces, images: Map<string, PDFImage>
   const w: Writer = { flow, t: options.t, refs, contents: [], locale: options.locale };
   writeCover(w, book);
   writeContents(w, previous);
-  writeIntroduction(w, book);
+  if (book.form !== "collection") writeIntroduction(w, book);
   writeAdventure(w, book);
   writeCast(w, book);
   writeLore(w, book);
