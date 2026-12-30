@@ -24,7 +24,7 @@ const { preparedFightsBlock } = await import("../src/lib/dm/prepared-encounter-t
 const { createWorldEntity, getWorldDoc, saveWorldDoc, updateWorldEntity, worldView } = await import("../src/lib/db/world-forge.ts");
 const { fightSource, fillFromFaction } = await import("../src/lib/dm/company-fill.ts");
 const { sideLeadWays } = await import("../src/lib/dm/lead-ways.ts");
-const { insertFaction, updateFaction } = await import("../src/lib/db/factions.ts");
+const { deleteFaction, insertFaction, updateFaction } = await import("../src/lib/db/factions.ts");
 const { parseRef, readEntry, readLink, refOf } = await import("../src/lib/worldforge/model.ts");
 const { createHomebrewMonster } = await import("../src/lib/bestiary/homebrew-monsters.ts");
 const { draftFromCr } = await import("../src/lib/bestiary/monster-draft.ts");
@@ -121,6 +121,14 @@ await test("a loop ends, and a god in the chain gives nothing and is passed thro
   ties(link(reed, god), link(god, crown));
   assert.equal(source(reed).tactics, CROWN_WAY, "the chain did not go on past a god");
   assert.equal(source(god), null, "a god is still no fight's source");
+});
+
+await test("a group deleted since is no overlord: the next one it serves passes its way down, as the shelf's tree has it", () => {
+  const gone = made({ typeId: "t_faction", name: "A Fallen House", tagline: "Gone.", tactics: "Fall back to the keep." });
+  ties(link(reed, gone, "serves", { first: true }), link(reed, crown));
+  assert.equal(source(reed).tactics, "Fall back to the keep.");
+  deleteFaction(factionId(gone));
+  assert.equal(source(reed)?.tactics, CROWN_WAY);
 });
 
 await test("a culture serves nobody, and the usual company is not inherited", () => {
