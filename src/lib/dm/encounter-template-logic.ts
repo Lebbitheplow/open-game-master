@@ -11,6 +11,7 @@ import { copyNamed } from "@/lib/dm/encounter-logic";
 import { textKey } from "../language/text-logic.ts";
 import { describeFightEvent, normalizeFightEvents, type FightEvent } from "./fight-event-logic.ts";
 import { isCompanyJob, type CompanyJob } from "../worldforge/company.ts";
+import { parseRef } from "../worldforge/model.ts";
 import { leadWays, saysLeadWays, type LeadWays } from "./lead-ways-logic.ts";
 import { placedItems, type PlacedItem } from "./placed-items-logic.ts";
 
@@ -522,6 +523,14 @@ export type TemplateExtras = {
   // too, and no refit has anything to renumber. Absent while empty, so a
   // plan nobody filled from a company is stored as it always was.
   jobs?: TemplateJob[];
+  // Whose fight this is (issue 1500, "which faction is in a fight"): the
+  // WorldForge ref of one faction or one culture of this table, set when
+  // the roster is filled from its usual company. The fight is played by
+  // that entry's "How they fight" when nothing nearer says how
+  // (fight-prep-logic.ts). One pointer, never a list. A ref that no longer
+  // names such an entry here (it was deleted, or the fight travelled to
+  // another table in a bundle) says nothing. Absent while there is none.
+  source?: string;
 };
 
 export type TemplateJob = { monster: string; job: CompanyJob };
@@ -602,6 +611,15 @@ function tileNumber(value: unknown): number | null {
 // Cleaned against the roster it belongs to: a slot past the end is dropped,
 // one placement per slot (the last written wins), and text trimmed to what
 // a note can hold.
+// A ref on one of the two shelves that keep a company ("faction:<id>",
+// "lore:<id>"); "" for anything else. Whether it names a faction that is not
+// a god or a lore entry filed as a culture is asked when the fight begins
+// (src/lib/dm/company-fill.ts fightSource), where the table's rows are.
+export function fightSourceRef(value: unknown): string {
+  const parsed = parseRef(value);
+  return typeof value === "string" && (parsed?.shelf === "faction" || parsed?.shelf === "lore") ? value : "";
+}
+
 export function normalizeTemplateExtras(
   raw: unknown,
   slotCount: number = EXTRAS_LIMITS.slots,
@@ -670,6 +688,7 @@ export function normalizeTemplateExtras(
       .slice(0, EXTRAS_LIMITS.phases),
     events: normalizeFightEvents(source.events, slotCount),
     ...(normalizeJobs(source.jobs).length ? { jobs: normalizeJobs(source.jobs) } : {}),
+    ...(fightSourceRef(source.source) ? { source: fightSourceRef(source.source) } : {}),
   };
 }
 

@@ -1,4 +1,4 @@
-import { COMPANY_LABEL, companyOf, type CompanyRow } from "@/lib/worldforge/company";
+import { COMPANY_LABEL, COMPANY_TACTICS_LABEL, companyOf, companyTacticsOf, type CompanyRow } from "@/lib/worldforge/company";
 import { SAY_LABEL, sayOf } from "@/lib/worldforge/say";
 import { typeFor, type Binding, type Canon, type FieldValue, type WorldDoc, type Shelf, type Entry } from "@/lib/worldforge/model";
 
@@ -29,9 +29,11 @@ export type Editable = {
   say: string;
   // Whom it brings to a fight; empty for none (src/lib/worldforge/company.ts).
   company: CompanyRow[];
+  // How they fight; "" for none (company.ts COMPANY_TACTICS_MAX).
+  tactics: string;
 };
 
-export const EDITABLE_KEYS = ["name", "tagline", "text", "article", "aliases", "tags", "portrait", "typeId", "folderId", "canon", "hiddenTruth", "notes", "fields", "bindings", "say", "company"] as const;
+export const EDITABLE_KEYS = ["name", "tagline", "text", "article", "aliases", "tags", "portrait", "typeId", "folderId", "canon", "hiddenTruth", "notes", "fields", "bindings", "say", "company", "tactics"] as const;
 export type EditableKey = (typeof EDITABLE_KEYS)[number];
 
 // One conflicting field: a top-level key, or "fields.<id>" for a type field.
@@ -58,6 +60,7 @@ export function editableOf(doc: Pick<WorldDoc, "types">, entity: EntityLike): Ed
     bindings: entity.entry.bindings.map((binding) => ({ ...binding })),
     say: sayOf(entity.entry),
     company: companyOf(entity.entry).map((row) => ({ ...row })),
+    tactics: companyTacticsOf(entity.entry),
   };
 }
 
@@ -102,6 +105,7 @@ export const EDITABLE_LABELS: Record<EditableKey, string> = {
   bindings: "Used at the table",
   say: SAY_LABEL,
   company: COMPANY_LABEL,
+  tactics: COMPANY_TACTICS_LABEL,
 };
 
 // Checks a patch against what the entry holds now. Returns the patch to

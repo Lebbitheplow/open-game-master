@@ -1,10 +1,10 @@
 import type { Campaign } from "@/lib/db/campaigns";
 import { getTemplateSetup, listEncounterTemplates, setTemplateCued, type EncounterTemplate } from "@/lib/db/encounter-templates";
 import { layFightSetup } from "@/lib/workshop/fight-setup";
-import { getActiveEncounter, getEncounterNote, listEnemies } from "@/lib/db/encounters";
+import { getActiveEncounter, getEncounterNote, getEncounterSource, listEnemies } from "@/lib/db/encounters";
+import { fightPrep, sourceTacticsLine } from "@/lib/dm/fight-prep-logic";
 import { listRemovals } from "@/lib/db/fight-removals";
 import { getPreparedMap } from "@/lib/db/prepared-maps";
-import { tacticsLine } from "@/lib/dm/tactics-logic";
 import { describeExtras, fightNoteLine, formatRoster, rosterSummary, savedMapNote } from "@/lib/dm/encounter-template-logic";
 import { preparedFit } from "@/lib/dm/prepared-fit";
 import { fightingParty } from "@/lib/dm/party-budget";
@@ -127,10 +127,11 @@ export function preparedFightsBlock(campaign: Campaign): string {
   const encounter = getActiveEncounter(campaign.id);
   if (encounter) {
     const note = getEncounterNote(encounter.id);
-    // One text of prep, from the nearest source (issue 1500): the fight's
-    // own notes, or with none what its creatures say of themselves
-    // (tactics-logic.ts), of those still standing.
-    const prep = note ? fightNoteLine(note) : tacticsLine(listEnemies(encounter.id).filter((enemy) => enemy.status === "alive"));
+    // One text of prep, from the nearest source (issue 1500,
+    // fight-prep-logic.ts): the fight's own notes; with none what its
+    // creatures say of themselves, of those still standing; with none of
+    // that either, how the faction or culture the fight names fights.
+    const prep = fightPrep(note, listEnemies(encounter.id).filter((enemy) => enemy.status === "alive"), getEncounterSource(encounter.id)).line;
     return [prep, firedEventsBlock(campaign.id), takenOutLine(encounter.id)].filter(Boolean).join("\n\n");
   }
   const ready = readyTemplates(campaign.id);
@@ -264,11 +265,14 @@ export function runPreparedEncounter(
   const note = fight ? getEncounterNote(fight.id) : "";
   // The fight's own notes are the nearer prep: with them, what its creatures
   // say of themselves (the start's own `tactics`) is not read as well.
+  // With neither, how the faction or culture it names fights
+  // (fight-prep-logic.ts): the same one text the game state will hold.
   const { tactics, ...begun } = asFielded(started, fight?.id);
+  const source = fight && !note && !tactics ? getEncounterSource(fight.id) : null;
   return {
     ...begun,
     prepared: template.name,
-    ...(note ? { notes: fightNoteLine(note) } : tactics ? { tactics } : {}),
+    ...(note ? { notes: fightNoteLine(note) } : tactics ? { tactics } : source ? { tactics: sourceTacticsLine(source) } : {}),
     ...(fit.kind === "scaled"
       ? { scaled: `As prepared it is beyond the party as it stands, so it runs without ${rosterSummary(fit.dropped)}. Narrate the fight that is here.` }
       : {}),

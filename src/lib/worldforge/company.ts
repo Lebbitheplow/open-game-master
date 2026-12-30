@@ -93,6 +93,33 @@ export function keepsCompany(shelf: string, row: { deity?: boolean; category?: s
   return shelf === "faction" ? !row.deity : shelf === "lore" && row.category === "culture";
 }
 
+// How they fight (issue #1500, "which faction is in a fight"): one short
+// text beside the company, in the author's words. A prepared fight that
+// names this faction or culture as its own is played by it when neither the
+// fight's notes nor its creatures say how they fight (src/lib/dm/
+// fight-prep-logic.ts). The table's prep: the storyteller reads it during
+// such a fight and no player is shown it. As long as a creature's own
+// Tactics (src/lib/dm/tactics-logic.ts MONSTER_TACTICS_MAX), since it takes
+// that text's place in the prompt.
+export const COMPANY_TACTICS_MAX = 160;
+export const COMPANY_TACTICS_LABEL = "How they fight";
+
+// The text as it is kept: one line, within its cap; "" for anything else.
+export function readCompanyTactics(value: unknown): string {
+  return typeof value === "string" ? value.replace(/\s+/g, " ").trim().slice(0, COMPANY_TACTICS_MAX).trimEnd() : "";
+}
+
+// An entry's text, "" when it has none.
+export function companyTacticsOf(entry: { tactics?: string } | null | undefined): string {
+  return entry?.tactics ?? "";
+}
+
+// The entry's slot as a document keeps it: absent while empty, as a company is.
+export function companyTacticsSlot(value: unknown): { tactics?: string } {
+  const tactics = readCompanyTactics(value);
+  return tactics ? { tactics } : {};
+}
+
 // The section's name in the editor and in a clash.
 export const COMPANY_LABEL = "Usual company";
 

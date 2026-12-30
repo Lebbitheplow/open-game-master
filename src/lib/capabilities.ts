@@ -860,6 +860,12 @@ export const SERVER_FEATURES = {
   // faction" (/dm/encounter-templates/company). An older host drops the
   // field unread and has no such route, so neither is shown there.
   usualCompany: true,
+  // Which faction is in a fight (src/lib/dm/fight-prep-logic.ts): "How they
+  // fight" on a faction's or a culture's entry (`tactics`) and whose fight
+  // a prepared fight is (`source` in its plan). An older host drops both
+  // unread, so the field and the line under "Fill from faction" are left
+  // out there.
+  factionFights: true,
   // Take out of the fight and its Undo (/encounter/take-out,
   // src/lib/dm/fight-removal.ts), with the creatures that can be put back in
   // the fight's `takenOut`. An older host has no such route, so its entries

@@ -39,6 +39,7 @@ const VALUE_WORDS: Record<string, string> = {
   hiddenTruth: "hidden truth",
   say: "line on how to say the name",
   company: "usual company",
+  tactics: "line on how they fight",
   canon: "canon setting",
   typeId: "type",
   folderId: "folder",
