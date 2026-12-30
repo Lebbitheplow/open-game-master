@@ -131,6 +131,12 @@ const VICTIM: HandShares = { count: 2, unit: "creature", stack: false, min: 2, a
 
 // The kinds the engine resolves only on a creature in a fight.
 const FIGHT_ONLY = new Set<SpendDoes["kind"]>(["save_effect", "die_damage", "flourish", "swarm_push", "insight_contest", "reveal_defenses", "strip_memory"]);
+// The effects that read their feature's own choice (Storm Aura's environment,
+// src/lib/dm/authored-spend-effects.ts stormAura): with nothing chosen the
+// engine refuses them, so their card is shut until the choice is made. A
+// spend beside a choice it does not read (Bottled Respite beside the genie's
+// kind) is taken either way and stays open.
+const READS_CHOICE = new Set<SpendDoes["kind"]>(["storm_aura"]);
 
 // The summons built out of a fight only: the steel defender is made as a long
 // rest ends, or rebuilt after the fight (src/lib/dm/summon-defender.ts).
@@ -532,6 +538,11 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
       does.kind === "summon" && BUILT_OUT_OF_A_FIGHT.includes(textKey(does.form)) && inFightOf(turn) === true
         ? { reason: `${spend.name} is built at the end of a long rest, or rebuilt after the fight: not in the middle of one.`, spent: false }
         : null,
+      // Nothing chosen yet for an effect that reads its feature's choice.
+      (() => {
+        const choice = READS_CHOICE.has(does.kind) && !held.choice ? held.entry.spends?.find((other) => other.does.kind === "choose") : undefined;
+        return choice ? { reason: `${spend.name} takes ${sheet.name}'s ${choice.name}, and none is chosen yet.`, spent: false } : null;
+      })(),
       // "A creature you can see": none while the holder is blinded.
       sightBound(aimDoes(does, aim.variant)) && sheet.conditions.some((entry) => isConditionNamed(entry, "blinded"))
         ? { reason: t("{name} takes a creature {who} can see, and they are blinded.", { name: spend.name, who: sheet.name }), spent: false }
