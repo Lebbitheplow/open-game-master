@@ -73,6 +73,7 @@ import { planCounterReaction } from "@/lib/dm/reaction-counters";
 import { channelOptions, channelOptionsHeld, optionCost } from "@/lib/dm/option-costs";
 import { BONUS_ATTACK_COUNTERS } from "@/lib/dm/feature-bonus-attacks";
 import { sheetCounter } from "@/lib/srd/class-resources";
+import { bareSpendRefusal } from "@/lib/dm/after-roll";
 import { prepareUseItem } from "@/lib/dm/object-actions";
 import { chargedItemUse, paidItemCast } from "@/lib/dm/item-use";
 import { rollStoryCast, storyCastOf } from "@/lib/dm/story-saves";
@@ -1668,6 +1669,12 @@ function dmMutation(
       const resourceName = (args.resource ?? "").trim();
       if (!resourceName) {
         return { result: { error: "use_resource needs a resource name.", retry: true } };
+      }
+      // A feature chosen after a roll, on the card, has no roll to ride here
+      // (after-roll.ts bareSpendRefusal, issue #1732).
+      const afterRoll = bareSpendRefusal(sheet, "use_resource", [resourceName, args.variant ?? ""], sheetCounter(resourceName, sheet)?.id ?? null);
+      if (afterRoll) {
+        return { result: afterRoll };
       }
       // A workshop feature's action, or the uses its actions spend: played
       // through the spell tools (src/lib/dm/feature-action-doors.ts).

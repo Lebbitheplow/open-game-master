@@ -16,6 +16,7 @@ import {
   afterAttackOptions,
   gmSituationalOptions,
   afterRollOptions,
+  bareSpendRow,
   CHANNEL_DIVINITY,
   extraD20Expression,
   heldBardicDie,
@@ -48,6 +49,7 @@ import { markReactionUsed } from "@/lib/dm/turn-budget";
 import { inPlay } from "@/lib/dm/roster";
 import { combatDie, unfailingDieKept } from "@/lib/dm/ar-wbf-bard-dice-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
+import type { ToolError } from "@/lib/dm/tool-errors";
 import { swingFacts } from "@/lib/dm/mt-mr-offers";
 import { fateChoicesFor, spendFateAfterRoll } from "@/lib/dm/fate-turn";
 import { isFatePower } from "@/lib/dm/fate-turn-logic";
@@ -70,6 +72,25 @@ export function rollsCanWait(sheet: CharacterSheet | null | undefined): sheet is
   return !listConnectionGrants(sheet.userId).some(
     (grant) => grant.scopes.includes("play") && !grant.revokedAt && new Date(grant.expiresAt).getTime() > now && (!grant.campaignId || grant.campaignId === sheet.campaignId),
   );
+}
+
+// A use_resource or use_reaction call of its own for a feature chosen after a
+// roll, on the card (the maintainer's ruling on issue #1732: "Refuse always.
+// At a table nobody pays Guided Strike, Touch of Death, Flash of Genius or
+// Psi-Bolstered Knack before the die is down, and the GM never spends a
+// player's Channel Divinity or reaction for them"). The call had no roll to
+// ride: it answered ok, took the use (and the reaction), and changed nothing.
+// Nothing is spent here. A seat whose rolls wait on no card is told so, not
+// sent to a card it does not have.
+export function bareSpendRefusal(sheet: CharacterSheet, tool: "use_resource" | "use_reaction", names: readonly string[], poolId: string | null): ToolError | null {
+  const row = bareSpendRow(sheet, names, poolId);
+  if (!row) {
+    return null;
+  }
+  // Read before the guard below narrows the sheet away.
+  const holder = sheet.name;
+  const where = rollsCanWait(sheet) ? "it is offered on the card after the roll" : `it is chosen after a roll, on a card ${holder}'s rolls do not wait for`;
+  return { error: `${row.feature} is not spent by a ${tool} call of its own: ${where}. Nothing was spent.`, retry: true };
 }
 
 // Whether the character's reaction is still theirs this round: Chronal Shift

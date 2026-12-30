@@ -44,6 +44,7 @@ import {
   AFTER_ROLL_CHANNEL_OPTIONS,
   AFTER_ROLL_OWN_OPTIONS,
   AFTER_ROLL_ROWS,
+  BARE_REFUSED_ROWS,
   afterRollRow,
   amountWords,
   answers,
@@ -88,6 +89,25 @@ export const isAfterRollChannelOption = (name: string) => isNamed(name, ...AFTER
 // AFTER_ROLL_OWN_OPTIONS): a Psionic Energy die played from the Hand for
 // Psi-Bolstered Knack had no failed check to add to.
 export const isAfterRollOwnOption = (name: string) => isNamed(name, ...AFTER_ROLL_OWN_OPTIONS);
+
+// The row a use_resource or use_reaction call names with no roll to ride
+// (after-roll-table.ts BARE_REFUSED_ROWS), where the sheet holds it: by its
+// counter (`poolId`, the pool the call's resource resolves to) or by its name
+// as the call's resource, feature or variant writes it. A sheet that does not
+// hold it gets the tool's own answer for that.
+export function bareSpendRow(sheet: CharacterSheet, names: readonly string[], poolId: string | null): AfterRollRow | null {
+  const named = (row: AfterRollRow) => names.some((name) => isNamed(name, row.feature));
+  for (const row of BARE_REFUSED_ROWS) {
+    if (row.cost === "counter") {
+      if (row.counter && sheet.resources?.[row.counter] && (poolId === row.counter || named(row))) return row;
+    } else if (row.cost === "channel_divinity") {
+      if (named(row) && sheet.resources?.[CHANNEL_DIVINITY] && channelOptions(sheet).some((option) => isNamed(option.name, row.feature))) return row;
+    } else if (named(row) && poolId && sheet.resources?.[poolId]) {
+      return row;
+    }
+  }
+  return null;
+}
 
 // How long a roll waits on its player before the dice are kept as they lie
 // (src/lib/dm/after-roll-timer.ts); the card counts it down.
