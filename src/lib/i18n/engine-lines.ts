@@ -14,11 +14,10 @@
 // their refusals is missing here or in a catalog. Pure and database-free.
 import { conditionWord } from "@/lib/battlemap/hand-display";
 import { formatNumber } from "@/lib/i18n/distance";
+import { compileLine, readLine, type CompiledLine, type EngineLine } from "@/lib/i18n/line-patterns";
 import type { Locale, TranslateVars } from "@/lib/i18n/translate";
 
 type T = ((english: string, vars?: TranslateVars) => string) & { locale: Locale };
-
-export type EngineLine = string | { says: string; shows: string | readonly string[] };
 
 // Whether the character may act at all (can-act.ts), and whose hands they are
 // in (character-seat.ts, companion-command.ts).
@@ -197,27 +196,7 @@ const WORLD: EngineLine[] = [
 
 export const ENGINE_LINES: readonly EngineLine[] = [...MAY_ACT, ...PARTS, ...MAPS, ...ENEMY_HP, ...WORLD];
 
-type Compiled = { re: RegExp; shows: readonly string[] };
-
-// The engine's sentence as a pattern: each slot takes the shortest run that
-// fits, and a slot named twice has to hold the same words both times.
-function compile(line: EngineLine): Compiled {
-  const { says, shows } = typeof line === "string" ? { says: line, shows: line } : line;
-  const seen = new Set<string>();
-  const source = says
-    .split(/(\{\w+\})/)
-    .map((piece) => {
-      const slot = /^\{(\w+)\}$/.exec(piece)?.[1];
-      if (!slot) return piece.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      if (seen.has(slot)) return `\\k<${slot}>`;
-      seen.add(slot);
-      return `(?<${slot}>.+?)`;
-    })
-    .join("");
-  return { re: new RegExp(`^${source}$`, "su"), shows: typeof shows === "string" ? [shows] : shows };
-}
-
-let compiled: Compiled[] | null = null;
+let compiled: CompiledLine[] | null = null;
 
 // Names the engine stands in for one it will not say, and the words can-act
 // puts after "cannot": phrases with a key of their own, never someone's name.
@@ -241,12 +220,6 @@ function shownSlot(slot: string, value: string, t: T): string {
 // An engine refusal as the reader reads it; any other text unchanged.
 export function engineLine(text: string, t: T): string {
   if (!text || t.locale === "en") return text;
-  compiled ??= ENGINE_LINES.map(compile);
-  for (const { re, shows } of compiled) {
-    const found = re.exec(text);
-    if (!found) continue;
-    const vars = Object.fromEntries(Object.entries(found.groups ?? {}).map(([slot, value]) => [slot, shownSlot(slot, value, t)]));
-    return shows.map((key) => t(key, vars)).join(" ");
-  }
-  return text;
+  compiled ??= ENGINE_LINES.map((line) => compileLine(line));
+  return readLine(compiled, text, t, (slot, value) => shownSlot(slot, value, t)) ?? text;
 }
