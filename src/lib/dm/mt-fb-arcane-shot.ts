@@ -176,7 +176,7 @@ export function arcaneShot(ctx: SpendContext, shot: Shot): Resolution {
       aoeOnCharacters({
         campaign, turn, pcTargets: friends, petRefs, petAtHeel: () => false, plan: null, enemyUse: null, conditionMeta: null, ability: "dex", dc, halfOnSave: true,
         blast: [{ amount: arrow, type: built.profile.damageType }, { amount: more, type: extra.type }],
-        total: arrow + more, reason: label, sheets, sheetsById: new Map(sheets.map((entry) => [entry.id, entry])),
+        total: arrow + more, feature: label, sheets, sheetsById: new Map(sheets.map((entry) => [entry.id, entry])),
       });
     const tell = (row: Record<string, unknown>) => {
       const name = String(row.target ?? row.pet);
