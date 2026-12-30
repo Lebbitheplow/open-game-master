@@ -356,6 +356,30 @@ for (const [name, catalog] of [["es.json", esCatalog], ["de.json", deCatalog], [
   }
 }
 
+// How a faction's company fights, a companion who is here already and the
+// kingdoms' refusals: shown in every language.
+for (const [name, catalog] of [["fr.json", frCatalog], ["es.json", esCatalog], ["de.json", deCatalog], ["zh.json", zhCatalog], ["tr.json", trCatalog], ["ru.json", ruCatalog]]) {
+  for (const line of [
+    "{name} is already at this table.",
+    "{name} is already in this fight. They can join the party once it is over.",
+    "For whoever leads a prepared fight filled from this company. The game plays by these itself: the storyteller is not told, and neither are the players. The fight's own answers and the leader's own creature are read first.",
+    "This is {name}'s fight. While it has no notes and none of its creatures says how it fights, the storyteller plays it by how {name} fights.",
+    "The roster stays; the fight is no longer played by how they fight",
+    "Not theirs",
+    "How they fight",
+    "How they fight did not save.",
+    "Someone else changed how they fight meanwhile. Here it is as it is now; try again.",
+    "The leader and nerve answers did not save.",
+    "Someone else changed these answers meanwhile. Here they are as they are now; try again.",
+    "Hold the line while the archers work; break when the officer falls.",
+    "For the storyteller, never shown to players. A prepared fight filled from this company is played by it while the fight has no notes and none of its creatures says how it fights.",
+    "That is not a faction of this world.",
+    "This map holds no more kingdoms.",
+  ]) {
+    assert.ok(catalog.messages[line], `${name} lacks: ${line}`);
+  }
+}
+
 // The legal pages read whole in every language: every line they hand <T> has
 // an entry, and it keeps each {slot} the English has, so a link or a bold
 // lead the page puts in it still shows. A sentence stays one line,

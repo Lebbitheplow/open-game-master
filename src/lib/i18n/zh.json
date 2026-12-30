@@ -17446,7 +17446,22 @@
     "A creature carries {max} things at most. Take one out to add another.": "一个生物最多携带{max}件物品。取出一件才能再添加。",
     "A magic weapon it can hold is the one it fights with, and a healing potion is drunk when it is badly hurt. Anything else is only carried. The party finds what it still has when it falls.": "它能使用的魔法武器会成为它战斗用的武器，重伤时它会喝下治疗药水。其余物品只是带在身上。它倒下时，队伍会找到它还剩下的东西。",
     "Place a magic item on it: a weapon, a healing potion, or something the party finds when it falls": "给它放一件魔法物品：武器、治疗药水，或它倒下后队伍会找到的东西",
-    "Carries": "携带"
+    "Carries": "携带",
+    "{name} is already at this table.": "{name}已经在这张桌上了。",
+    "{name} is already in this fight. They can join the party once it is over.": "{name}已经在这场战斗中了。战斗结束后才能加入队伍。",
+    "For whoever leads a prepared fight filled from this company. The game plays by these itself: the storyteller is not told, and neither are the players. The fight's own answers and the leader's own creature are read first.": "用于带领由这支人马组成的备好的战斗的生物。游戏会自行按此进行：不会告诉讲述者，也不会告诉玩家。战斗自己的回答和首领自己的生物的回答优先。",
+    "This is {name}'s fight. While it has no notes and none of its creatures says how it fights, the storyteller plays it by how {name} fights.": "这是{name}的战斗。只要它没有备注，且其中没有生物说明自己如何战斗，讲述者就按{name}的战斗方式来运行。",
+    "The roster stays; the fight is no longer played by how they fight": "名册保留；这场战斗不再按他们的战斗方式进行",
+    "Not theirs": "不是他们的",
+    "How they fight did not save.": "他们的战斗方式未能保存。",
+    "Someone else changed how they fight meanwhile. Here it is as it is now; try again.": "其间有其他人更改了他们的战斗方式。以下是现在的内容，请再试一次。",
+    "The leader and nerve answers did not save.": "首领与士气的回答未能保存。",
+    "Someone else changed these answers meanwhile. Here they are as they are now; try again.": "其间有其他人更改了这些回答。以下是它们现在的样子，请再试一次。",
+    "Hold the line while the archers work; break when the officer falls.": "弓箭手射击时守住阵线；军官倒下时溃散。",
+    "For the storyteller, never shown to players. A prepared fight filled from this company is played by it while the fight has no notes and none of its creatures says how it fights.": "供讲述者使用，绝不显示给玩家。由这支人马组成的备好的战斗，在没有备注且其中没有生物说明自己如何战斗时，会按此进行。",
+    "How they fight": "他们如何战斗",
+    "That is not a faction of this world.": "那不是这个世界的派系。",
+    "This map holds no more kingdoms.": "这张地图容不下更多王国了。"
   },
   "contexts": {
     "this": {

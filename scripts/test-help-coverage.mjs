@@ -67,6 +67,14 @@ test("every SRD class feature has player-facing text", () => {
   assert.deepEqual([...new Set(missing)].sort(), []);
 });
 
+// The French rules measure in metres, as the French book does; difficult
+// ground alone still cost its speed in feet.
+test("no glossary line measures a French reader's ground in feet", () => {
+  const french = Object.values(glossary).flatMap((term) => [term.shortFr, term.longFr]).filter(Boolean);
+  assert.ok(french.length > 20);
+  assert.deepEqual(french.filter((line) => /\bpieds?\b/i.test(line)), []);
+});
+
 test("every authored subclass feature has player-facing text", () => {
   const missing = [];
   for (const [classId, entries] of Object.entries(authored)) {

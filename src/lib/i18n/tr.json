@@ -17421,7 +17421,22 @@
     "A creature carries {max} things at most. Take one out to add another.": "Bir yaratık en fazla {max} şey taşır. Başka bir şey eklemek için birini çıkar.",
     "A magic weapon it can hold is the one it fights with, and a healing potion is drunk when it is badly hurt. Anything else is only carried. The party finds what it still has when it falls.": "Tutabildiği büyülü silahla dövüşür, ağır yaralandığında iyileştirme iksirini içer. Geri kalan her şeyi yalnızca taşır. Düştüğünde elinde kalanı grup bulur.",
     "Place a magic item on it: a weapon, a healing potion, or something the party finds when it falls": "Üzerine büyülü bir eşya koy: bir silah, bir iyileştirme iksiri ya da düştüğünde grubun bulacağı bir şey",
-    "Carries": "Taşıdıkları"
+    "Carries": "Taşıdıkları",
+    "{name} is already at this table.": "{name} zaten bu masada.",
+    "{name} is already in this fight. They can join the party once it is over.": "{name} zaten bu çatışmada. Çatışma bitince gruba katılabilir.",
+    "For whoever leads a prepared fight filled from this company. The game plays by these itself: the storyteller is not told, and neither are the players. The fight's own answers and the leader's own creature are read first.": "Bu birlikten kurulan hazırlanmış bir çatışmaya kim liderlik ediyorsa onun için. Oyun bunlara kendisi uyar: anlatıcıya da oyunculara da söylenmez. Çatışmanın kendi yanıtları ve liderin kendi yaratığı önce okunur.",
+    "This is {name}'s fight. While it has no notes and none of its creatures says how it fights, the storyteller plays it by how {name} fights.": "Bu, {name} grubunun çatışması. Notu yokken ve yaratıklarından hiçbiri nasıl savaştığını söylemezken anlatıcı onu {name} nasıl savaşıyorsa öyle oynatır.",
+    "The roster stays; the fight is no longer played by how they fight": "Kadro kalır; çatışma artık onların savaşma biçimine göre oynatılmaz",
+    "Not theirs": "Onların değil",
+    "How they fight did not save.": "Nasıl savaştıkları kaydedilmedi.",
+    "Someone else changed how they fight meanwhile. Here it is as it is now; try again.": "Başka biri nasıl savaştıklarını bu arada değiştirdi. İşte şu anki hali; tekrar deneyin.",
+    "The leader and nerve answers did not save.": "Lider ve moral yanıtları kaydedilmedi.",
+    "Someone else changed these answers meanwhile. Here they are as they are now; try again.": "Başka biri bu yanıtları bu arada değiştirdi. İşte şu anki halleri; tekrar deneyin.",
+    "Hold the line while the archers work; break when the officer falls.": "Okçular işini görürken hattı tut; subay düşünce dağıl.",
+    "For the storyteller, never shown to players. A prepared fight filled from this company is played by it while the fight has no notes and none of its creatures says how it fights.": "Anlatıcı içindir, oyunculara asla gösterilmez. Bu birlikten kurulan hazırlanmış bir çatışma, notu yokken ve yaratıklarından hiçbiri nasıl savaştığını söylemezken buna göre oynatılır.",
+    "How they fight": "Nasıl savaştıkları",
+    "That is not a faction of this world.": "Bu, bu dünyanın hiziplerinden biri değil.",
+    "This map holds no more kingdoms.": "Bu harita daha fazla krallık alamaz."
   },
   "contexts": {
     "this": {

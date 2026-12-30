@@ -47,6 +47,7 @@ import {
 import { recordsChanged } from "@/lib/workshop/record-events";
 import { recordClash, recordSaved, takeBase } from "@/lib/workshop/record-guard";
 import { getRealm, partyRealm } from "@/lib/db/realms";
+import { requestT } from "@/lib/request-locale";
 import { takeWorkshopSnapshot } from "@/lib/db/workshop-snapshots";
 
 export const runtime = "nodejs";
@@ -277,7 +278,7 @@ export async function PATCH(
   for (const claim of claims) {
     const claimed = claim?.();
     if (claimed && "error" in claimed) {
-      return Response.json({ error: claimed.error }, { status: 400 });
+      return Response.json({ error: requestT(request)(claimed.error) }, { status: 400 });
     }
   }
   if (patch.places) {

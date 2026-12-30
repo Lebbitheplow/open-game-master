@@ -99,6 +99,25 @@ for (const [spell, level, damage] of [
   });
 }
 
+await test("A creature's area refused for dice the server cannot read costs it neither its action nor a die", async () => {
+  const { world, sheets: [hero], enemies: [foe] } = await table([caster("wizard", "int", ["Web"])]);
+  await layMap(world, field(), { [hero.id]: { x: 1, y: 2 }, [foe.id]: { x: 6, y: 2 } });
+  // A block that lists nothing keeps the caller's own numbers.
+  const use = { casterEnemyId: foe.id, enemyAbility: "Sand Burst", characterIds: [hero.id], saveAbility: "dex", dc: 12, type: "bludgeoning" };
+  const before = { fight: world.encounter(), hero: world.sheet(hero.id) };
+  world.diceLog();
+  const refused = await world.invokeAsIs("aoe_damage", { ...use, damage: "2d-" });
+  assert.equal(refused.ok, false);
+  assert.match(refused.error, /Invalid damage expression/);
+  assert.deepEqual({ fight: world.encounter(), hero: world.sheet(hero.id) }, before);
+  assert.deepEqual(world.diceLog(), []);
+  // Sent again with dice it can read, in the same turn, it resolves.
+  world.dice(3, 3, 1);
+  const out = await world.invokeAsIs("aoe_damage", { ...use, damage: "2d6" });
+  world.clearDice();
+  assert.equal(out.ok, true, out.error);
+});
+
 await test("Entangle through aoe_damage restrains every creature that fails, deals no damage, and spends one slot", async () => {
   const { world, sheets: [druid], enemies: [a, b] } = await table([caster("druid", "wis", ["Entangle"])], 2);
   world.dice(1, 1);

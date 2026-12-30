@@ -162,6 +162,16 @@ test("a hasted hero's Dash, Disengage and Hide stay open in every language once 
   }
 });
 
+test("a thief's shut Fast Hands keeps the engine's name in English and the reader's in every other language", () => {
+  const thief = { ...hero, class: "rogue", subclass: "Thief", classes: [{ id: "rogue", class: "rogue", name: "rogue", level: 5, subclass: "Thief" }] };
+  const shut = (locale) => deriveHand(thief, { ...FRESH_TURN, bonusUsed: true }, {}, tFor(locale), locale).find((card) => card.intent.action === "use-object" && card.intent.bonus);
+  assert.equal(shut("en").disabled, "Mira has already used their bonus action this turn; Fast Hands (Use an Object) needs one.");
+  for (const locale of LOCALES) {
+    const card = shut(locale);
+    assert.ok(card.disabled.includes(card.name) && !card.disabled.includes("Fast Hands"), `${locale}: ${card.disabled}`);
+  }
+});
+
 test("a packed weapon's note names what it puts away as the reader does", () => {
   const archer = { ...hero, equipment: [{ name: "Shortsword", qty: 1, equipped: true, heldGuess: true }, { name: "Longbow", qty: 1, equipped: false, heldGuess: true }] };
   for (const locale of LOCALES) {

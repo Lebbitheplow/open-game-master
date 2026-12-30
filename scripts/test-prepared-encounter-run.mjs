@@ -166,4 +166,59 @@ await test("a prepared fight with its own saved board keeps it, and says no buil
   assert.match(String(out.building), /No building was drawn/);
 });
 
+// The captain written as a foe may join the party before the fight is run.
+// start_encounter refuses a list that names him beside his own sheet (#1740)
+// and asks for it again without him; run by its name, the fight had no such
+// list to send, so the lead's cue and the whole plan were lost.
+await test("a prepared fight that names somebody who has joined the party since runs without them, its plan on the right creatures", async () => {
+  const joinedWorld = await openWorld({ gameSettings: { dmMode: "ai", companions: "full" } });
+  joinedWorld.addHero({ class: "fighter", level: 5, name: "Sword" });
+  joinedWorld.addHero({ class: "cleric", level: 5, name: "Shield" });
+  const added = await joinedWorld.invoke("add_companion", { name: "Corwin Hale", class: "fighter", gender: "Male", personality: "Earnest.", kind: "guest" });
+  assert.ok(added.ok, added.error);
+  const prepare = (name, enemies, overrides = []) => {
+    const made = insertEncounterTemplate({
+      campaignId: joinedWorld.campaignId,
+      name,
+      enemies,
+      battlefield: "a road",
+      map: { mapId: null, scene: "river", seed: null, theme: null, ambient: null, width: null, height: null },
+      notes: "",
+      extras: { overrides },
+      createdByUserId: joinedWorld.owner.id,
+    });
+    setTemplateCued(made.id, true);
+    return made;
+  };
+  const runHere = (name) => {
+    const sheets = listSheets(joinedWorld.campaignId);
+    return dispatchAdjudication("run_prepared_encounter", JSON.stringify({ name }), {
+      campaign: joinedWorld.campaign(),
+      turn: createDmTurn(joinedWorld.campaignId, [], "ai"),
+      sheets,
+      sheetsById: new Map(sheets.map((sheet) => [sheet.id, sheet])),
+      realDiceUserIds: new Set(),
+    });
+  };
+  const alone = prepare("The captain alone", [{ monster: "bandit captain as Corwin Hale", count: 1 }]);
+  const refused = await runHere("The captain alone");
+  assert.match(refused.error, /Corwin Hale travels with the party/);
+  assert.equal(getEncounterTemplate(alone.id).cued, false);
+
+  const gang = prepare(
+    "The captain's gang",
+    [{ monster: "bandit captain as Corwin Hale", count: 1 }, { monster: "wolf", count: 2 }],
+    [{ slot: 0, name: "The Captain", hp: 50 }, { slot: 1, name: "Biter", hp: 3 }],
+  );
+  const begun = await runHere("The captain's gang");
+  assert.equal(begun.error, undefined, JSON.stringify(begun));
+  assert.match(begun.leftOut, /without bandit captain as Corwin Hale/);
+  const foes = joinedWorld.enemies();
+  assert.deepEqual(foes.map((enemy) => enemy.slug), ["wolf", "wolf"]);
+  const biter = foes.find((enemy) => enemy.displayName === "Biter");
+  assert.equal(biter?.maxHp, 3);
+  assert.ok(!foes.some((enemy) => enemy.displayName === "The Captain"));
+  assert.equal(getEncounterTemplate(gang.id).cued, false);
+});
+
 finish();
