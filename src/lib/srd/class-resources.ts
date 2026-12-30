@@ -741,7 +741,7 @@ const SRD_RESOURCE_DEFS: ResourceDef[] = [
     // Spent on the missed attack or failed check it turns (attack-swing.ts).
     passive: true,
     guidance:
-      "An attack that missed a target in range hits instead, or a failed ability check is treated as a 20 on the d20. A missed attack waits on a card that offers it; the server spends the use there.",
+      "An attack that missed a target in range hits instead, or a failed ability check is treated as a 20 on the d20. For an attack, set strokeOfLuck on the pc_attack entry before the roll: the server spends the use only on a miss. For a check, call use_resource right after the check fails.",
   },
   ...LATE_RESOURCE_DEFS,
   ...[6, 7, 8, 9].map(
