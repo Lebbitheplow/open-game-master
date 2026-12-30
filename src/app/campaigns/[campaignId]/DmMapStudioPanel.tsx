@@ -160,7 +160,10 @@ export function DmMapStudioPanel({ campaignId }: { campaignId: string }) {
       return null;
     }
     setTools((current) => ({ ...current, mode: "" }));
-    return (payload as unknown as { map: ForgeMap }).map;
+    // With the skin the board would wear: with no kind of place chosen here it
+    // is the party's own place, which the server knows.
+    const { map, skin } = payload as unknown as { map: ForgeMap; skin?: MapSkin | null };
+    return { ...map, skin };
   }
 
   async function apply(roll: ForgeRoll | null, clear: () => void) {

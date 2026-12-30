@@ -12,6 +12,7 @@ import { suite } from "./lib/enforce-harness.mjs";
 const { test, finish } = suite("test-fight-in-building");
 
 const { BUILDING_SIDES, MAX_OPENINGS, buildingSkin, drawBuilding, holdsBuilding } = await import("../src/lib/battlemap/building.ts");
+const { sceneSkin } = await import("../src/lib/battlemap/skins.ts");
 const { CLOSE_OPENING_TILES, fnv1a, generateBattleMap, sceneTheme, tilesBetweenSides } = await import("../src/lib/battlemap/generate.ts");
 const { TERRAIN, blocksMove, blocksMoveFor, blocksSight, moveCost, tileIndex } = await import("../src/lib/battlemap/types.ts");
 const { footprintTiles } = await import("../src/lib/battlemap/footprint.ts");
@@ -530,6 +531,32 @@ await test("a large creature on the roster gets a door it can squeeze through", 
 await test("the other settings' field skins keep their own built walls", () => {
   assert.deepEqual(buildingSkin(null, "field").bind, { "#": "wall-wood-log", "+": "door-wood-plain" });
   assert.equal(buildingSkin("cyberpunk", "field"), null);
+});
+
+await test("a fight is painted as the place it is in: a taproom is no stone dungeon with cannons, and the desert no meadow", async () => {
+  const painted = { tavern: "tavern", tavern_quiet: "tavern", desert: "desert", tundra: "frozen", sewer: "sewer", ship: "ship-deck", temple: "temple", prison: "", forest: "" };
+  for (const [scene, id] of Object.entries(painted)) {
+    const result = await world.invoke("start_encounter", { enemies: [{ monster: "goblin" }], scene });
+    assert.equal(result.ok, true, result.error);
+    assert.deepEqual(boardNow().map.skin, { id, bind: {} }, scene);
+    close();
+  }
+  assert.equal(sceneSkin("high_fantasy", "tavern").id, "tavern");
+  for (const genre of ["cyberpunk", "steampunk", "post-apocalyptic", "horror", "mystery"]) {
+    assert.equal(sceneSkin(genre, "tavern"), null, `${genre}: a setting with skins of its own keeps them`);
+  }
+  assert.equal(sceneSkin(null, null), null);
+});
+
+await test("a house in the snow has timber walls and stands in the snow, and one at an inn stands on open ground", async () => {
+  const timber = { "#": "wall-wood-log", "+": "door-wood-plain" };
+  for (const [scene, id] of [["tundra", "frozen"], ["desert", "desert"], ["forest", ""]]) {
+    const result = await world.invoke("start_encounter", { enemies: [{ monster: "goblin" }], building: { enemySide: "east" }, scene });
+    assert.equal(result.ok, true, result.error);
+    assert.deepEqual(boardNow().map.skin, { id, bind: timber }, scene);
+    close();
+  }
+  assert.deepEqual(buildingSkin("high_fantasy", "field", null), { id: "", bind: timber });
 });
 
 await test("the GM is told when to use it, and the compact cut keeps what the engine reads", () => {

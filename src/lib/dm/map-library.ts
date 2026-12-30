@@ -39,7 +39,8 @@ import { handleSetAmbience } from "@/lib/dm/ambience-tools";
 import { parseUvtt } from "@/lib/battlemap/uvtt";
 import { normalizeBackdropTransform, type BackdropTransform } from "@/lib/battlemap/backdrop";
 import { TERRAIN, tileIndex, type AmbientLight, type XY } from "@/lib/battlemap/types";
-import { normalizeMapSkin, type MapSkin } from "@/lib/battlemap/skins";
+import { groundSkin } from "@/lib/battlemap/building";
+import { isEmptyMapSkin, normalizeMapSkin, type MapSkin } from "@/lib/battlemap/skins";
 import { carriedLightFields, publishBattleMapUpdate } from "@/lib/dm/map-tools";
 
 // The map library: building maps that no encounter has asked for yet.
@@ -95,7 +96,7 @@ export function createLibraryMap(
     seed?: number;
     // Absent means roll one with the generator.
     blank?: BlankFill;
-    // The skin it starts in; absent is the default for setting and theme.
+    // The skin it starts in; absent is the one the kind of place gives it.
     skin?: MapSkin;
   },
 ): LibraryOutcome<PreparedMap> {
@@ -153,7 +154,7 @@ export function createLibraryMap(
       theme: generated.theme,
       lights: generated.lights,
       seed,
-      skin: input.skin,
+      skin: isEmptyMapSkin(input.skin) ? (groundSkin(campaign.gameSettings.genre, { scene: input.scene, theme: input.theme }) ?? undefined) : input.skin,
     }),
   };
 }
