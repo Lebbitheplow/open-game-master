@@ -315,11 +315,11 @@ for (const [sentence, vars, french, spanish] of [
   ["{id}, to copy {source} from a scroll into the spellbook", { id: "I", source: "X" }, "I, pour copier X d’un parchemin dans le grimoire", "I, para copiar X de un pergamino al libro de conjuros"],
   ["{source}, {name} check", { source: "X", name: "N" }, "X, test de N", "X, prueba de N"],
   ["haggling at {source} ({name})", { source: "X", name: "N" }, "marchandage à X (N)", "regateo en X (N)"],
-  ["Cackle Fever", undefined, "Fièvre gloussante", "Fiebre de la risa"],
+  ["Cackle Fever", undefined, "Fièvre rieuse", "Fiebre de la risa"],
   ["Sewer Plague", undefined, "Peste des égouts", "Peste de las cloacas"],
   ["Sight Rot", undefined, "Pourriture oculaire", "Podredumbre ocular"],
-  ["cackle fever", undefined, "la fièvre gloussante", "la fiebre de la risa"],
-  ["cackle fever's laughter", undefined, "le rire de la fièvre gloussante", "el ataque de risa de la fiebre de la risa"],
+  ["cackle fever", undefined, "la fièvre rieuse", "la fiebre de la risa"],
+  ["cackle fever's laughter", undefined, "le rire de la fièvre rieuse", "el ataque de risa de la fiebre de la risa"],
   ["sewer plague", undefined, "la peste des égouts", "la peste de las cloacas"],
   ["madness", undefined, "la folie", "la locura"],
   ["madness's confusion", undefined, "la confusion de la folie", "la confusión de la locura"],
@@ -481,7 +481,7 @@ await test("one of the SRD's three diseases caught (afflict Sewer Plague, Cackle
   assert.equal(made[0].parts.worded, 8);
   // The other two, each resisted on an 18: no die of incubation follows.
   for (const [name, id, dc, french, spanish] of [
-    ["Cackle Fever", "disease_cackle_fever", 10, "Fièvre gloussante", "Fiebre de la risa"],
+    ["Cackle Fever", "disease_cackle_fever", 10, "Fièvre rieuse", "Fiebre de la risa"],
     ["Sight Rot", "disease_sight_rot", 15, "Pourriture oculaire", "Podredumbre ocular"],
   ]) {
     const other = await rolled(world, [18], () => afflict(world, aria, { kind: "disease", name }));
@@ -515,7 +515,7 @@ await test("a madness resisted (afflict madness with a save DC, by Wisdom and by
   }
 });
 
-await test("cackle fever's save after a long rest (afflict Cackle Fever, then take_rest): \"Aria: CON save vs cackle fever after a long rest\", the fever in lower case as the sentence said it in passing, which a French table reads \"la fièvre gloussante\"", async () => {
+await test("cackle fever's save after a long rest (afflict Cackle Fever, then take_rest): \"Aria: CON save vs cackle fever after a long rest\", the fever in lower case as the sentence said it in passing, which a French table reads \"la fièvre rieuse\"", async () => {
   const { world, heroes: [aria] } = await table([fighter("Aria")]);
   await sickWith(world, aria, "Cackle Fever");
   // The rest's save: the d20 (a 2 fails DC 13, so no d6 lowers the DC).
@@ -530,7 +530,7 @@ await test("cackle fever's save after a long rest (afflict Cackle Fever, then ta
     sheet: aria,
     dc: 13,
     turn: out.turnId,
-    french: "Aria : jet de sauvegarde de CON contre la fièvre gloussante après un repos long",
+    french: "Aria : jet de sauvegarde de CON contre la fièvre rieuse après un repos long",
     spanish: "Aria: salvación de CON contra la fiebre de la risa tras un descanso largo",
   });
 });
@@ -555,7 +555,7 @@ await test("sewer plague's save after a long rest (afflict Sewer Plague, then ta
   });
 });
 
-await test("cackle fever's laughter under a blow (afflict Cackle Fever, then apply_damage): \"Aria: CON save vs cackle fever's laughter\", the laughter by the engine's own name for it, which a French table reads \"le rire de la fièvre gloussante\"", async () => {
+await test("cackle fever's laughter under a blow (afflict Cackle Fever, then apply_damage): \"Aria: CON save vs cackle fever's laughter\", the laughter by the engine's own name for it, which a French table reads \"le rire de la fièvre rieuse\"", async () => {
   const { world, heroes: [aria] } = await table([fighter("Aria")]);
   await sickWith(world, aria, "Cackle Fever");
   // The d20 (a 2 fails DC 13), then the laughter's d10 psychic.
@@ -569,7 +569,7 @@ await test("cackle fever's laughter under a blow (afflict Cackle Fever, then app
     sheet: aria,
     dc: 13,
     turn: out.turnId,
-    french: "Aria : jet de sauvegarde de CON contre le rire de la fièvre gloussante",
+    french: "Aria : jet de sauvegarde de CON contre le rire de la fièvre rieuse",
     spanish: "Aria: salvación de CON contra el ataque de risa de la fiebre de la risa",
   });
   assert.ok(world.sheet(aria.id).conditions.includes("incapacitated"), "the failed save leaves them laughing");

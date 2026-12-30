@@ -206,7 +206,7 @@ const WHERE_FR: Record<string, { where: string; template?: string }> = {
   "sentient-magic-items": { where: "Atelier : Objets (Il est conscient) ; un conflit se règle à l’opposition de Charisme du MJ" },
   artifacts: { where: "Atelier : Objets pour ce qu’il fait ; sa destruction et ses propriétés relèvent du MJ" },
   "monster-statistics": { where: "Éditeur du Bestiaire, calibré d’après la table du Guide du Maître" },
-  "nonplayer-characters": { where: "La Distribution, avec des blocs de stats issus du bestiaire" },
+  "nonplayer-characters": { where: "La Distribution, avec des profils issus du bestiaire" },
   conditions: { where: "Le moteur d’états" },
   "gods-of-the-multiverse": { where: "Entrées Lore et WorldForge pour les dieux propres à un monde" },
   "the-planes-of-existence": { where: "Lore ; les sorts de passage entre plans sont narrés" },

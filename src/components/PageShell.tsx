@@ -94,6 +94,9 @@ export function PageShell({
 // One card in the column. The heading is the kit SectionHead (painted glyph,
 // small-caps gold title, wiping rule) with the section's controls at its far
 // end; a Ribbon can sit above it to mark who the section is for ("Admin only", "Irreversible").
+// A heading longer than the card breaks onto a second line: on a phone, a
+// long one ("Optional integrations configured by your server operator", or
+// most translations of it) ran past the screen's edge and widened the page.
 // tone="danger" reddens the frame for destructive sections.
 export function PageSection({
   id,
@@ -150,7 +153,7 @@ export function PageSection({
               title={heading}
               glyph={glyph}
               aside={actions}
-              className={cn("mb-0", danger && "section-head-danger")}
+              className={cn("section-head-wraps mb-0", danger && "section-head-danger")}
             />
           ) : actions ? (
             <div className="flex flex-wrap items-center justify-end gap-2">{actions}</div>

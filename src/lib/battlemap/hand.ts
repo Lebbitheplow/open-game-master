@@ -522,7 +522,7 @@ const BASIC_RULE_KEY: Record<BasicActionId, string> = {
 
 // The basics' own words, keyed so a French reader's cards read like the
 // tutorial that promises them (SRD 5.1 FR print: Esquiver, Foncer,
-// Se désengager, Empoigner, Bousculer).
+// Se désengager, Agripper, Bousculer).
 const BASIC_NAME_KEYS: Record<BasicActionId, string> = {
   dodge: "Dodge",
   dash: "Dash",

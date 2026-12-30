@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PageSection, PageShell } from "@/components/PageShell";
 import { T } from "@/components/T";
+import { TranslationNotice } from "@/components/TranslationNotice";
 
 export const metadata = {
   title: "Terms of Service | Open Game Master",
@@ -31,6 +32,7 @@ export default function TermsPage() {
         </Link>
       }
     >
+      <TranslationNotice />
       <PageSection bodyClassName="space-y-4">
         <p className={P}>
           <T k="Open Game Master is open source (MIT licensed), self-hosted software. There is no hosted service to sign up for, no company behind it, and no account with the project itself. You download the code and run it on hardware you control. These terms explain what the software is, what it is not, and who is responsible for what." />
