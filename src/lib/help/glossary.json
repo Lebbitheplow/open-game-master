@@ -323,7 +323,7 @@
       "short": "Ground that costs double movement: rubble, deep snow, undergrowth, a crowd.",
       "shortFr": "Un sol qui coûte le double de déplacement : gravats, neige profonde, fourrés, une foule.",
       "long": "Moving 10 feet through it uses 20 feet of your speed. Some features let you ignore it.",
-      "longFr": "Traverser 10 pieds dedans utilise 20 pieds de ta vitesse. Certaines aptitudes te permettent de l'ignorer.",
+      "longFr": "Traverser 3 m dedans utilise 6 m de ta vitesse. Certaines aptitudes te permettent de l'ignorer.",
       "fr": "Terrain difficile"
     },
     {
