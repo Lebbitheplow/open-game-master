@@ -67,10 +67,20 @@ export default {
       const second = await one.newPage();
       await second.goto(`${base}/workshop`, load);
       check(await tourOpens(second, 20_000), "the shelf's tour is still unfinished");
+      // The card slides to each step's control for 200 ms. On a busy runner
+      // the mouse can go down on Next and come up beside it, which is no
+      // click (#1749's run): a card still on its step is clicked again.
       for (let step = 0; step < 24 && (await second.locator(TOUR).count()); step += 1) {
         const was = await tourStep(second);
-        await second.locator(`${TOUR} button`).filter({ hasText: /^(Next|Done)$/ }).first().click();
-        await eventually(async () => (await tourStep(second)) !== was, { label: "the shelf's tour moving on" });
+        const next = second.locator(`${TOUR} button`).filter({ hasText: /^(Next|Done)$/ }).first();
+        await eventually(
+          async () => {
+            if ((await tourStep(second)) !== was) return true;
+            await next.click({ timeout: 5_000 });
+            return (await tourStep(second)) !== was;
+          },
+          { timeoutMs: 30_000, label: "the shelf's tour moving on" },
+        );
       }
       check((await second.locator(TOUR).count()) === 0, "Done closes the shelf's tour");
       await eventually(async () => (await finished(one, base))["workshop-shelf"]?.how === "done", { label: "the account records Done" });
