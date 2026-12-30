@@ -30,6 +30,7 @@ import { closeFallenFoes } from "@/lib/dm/party-bonds";
 import { searchesTheField } from "@/lib/srd/ammunition";
 import { leaveSpoils } from "@/lib/dm/hoard";
 import { prizeLine } from "@/lib/dm/kit-logic";
+import { carriedLine } from "@/lib/dm/carried-logic";
 import { recoverAmmo } from "@/lib/dm/ammo-tally";
 import { alliesTakeBack } from "@/lib/dm/ally-thrown";
 import { clearSpellConditionsByName } from "@/lib/dm/concentration";
@@ -284,6 +285,11 @@ export function finishEncounter(
   const prize = searchesTheField(outcome)
     ? prizeLine(listEnemies(encounter.id).filter((enemy) => (enemy.status === "dead" || isKnockedOut(enemy)) && !allies.has(enemy.id)))
     : null;
+  // And what their author placed on the beaten (carried-logic.ts, issue
+  // 1500, magic items on enemies): theirs to take by the same rule.
+  const carried = searchesTheField(outcome)
+    ? carriedLine(listEnemies(encounter.id).filter((enemy) => (enemy.status === "dead" || isKnockedOut(enemy)) && !allies.has(enemy.id)))
+    : null;
 
   // What still holds each hero, as the sheets stand now: a foe's end reads
   // as the end of what it did (fight-end-conditions-logic.ts).
@@ -335,6 +341,7 @@ export function finishEncounter(
     ...(xpEach > 0 ? { xpAwarded: `${xpEach} XP each` } : {}),
     ...(treasure ? { treasure } : {}),
     ...(prize ? { prize } : {}),
+    ...(carried ? { carried } : {}),
     ...(typeof xpResult.levelUpAvailable !== "undefined"
       ? { levelUpAvailable: xpResult.levelUpAvailable }
       : {}),

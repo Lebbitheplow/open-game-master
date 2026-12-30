@@ -720,6 +720,11 @@ export const SERVER_FEATURES = {
   // `leadWays` on a Workshop monster's block and on a prepared fight's plan.
   // An older host drops both unread, so the pickers wait for this flag.
   leadWays: true,
+  // Items an author places on a creature of a prepared fight (issue 1500,
+  // magic items on enemies; src/lib/dm/placed-items-logic.ts): `items` on a
+  // plan's per-creature override. An older host drops it unread, so the
+  // picker waits for this flag.
+  enemyItems: true,
   // Hidden things on the map (src/lib/dm/board-secrets.ts): the console's
   // "hidden" word on a fight's enemy lines, hidden props on a prepared map,
   // hidden pins on the region map. An older host reads "hidden" as part of

@@ -24058,7 +24058,15 @@
     "For whoever leads this fight. The game plays by these itself: the storyteller is not told, and neither are the players. Left as usual, the leader's own creature answers.": "Для того, кто ведёт эту сторону в бою. Игра следует этому сама: рассказчику об этом не сообщается, игрокам тоже. Если оставить «как обычно», отвечает само существо-вожак.",
     "Is the leader plain to see?": "Вожак на виду?",
     "Where does the leader stand?": "Где стоит вожак?",
-    "When the leader falls": "Когда вожак пал"
+    "When the leader falls": "Когда вожак пал",
+    "What {label} carries": "Что несёт {label}",
+    "{name}: its bonus": "{name}: бонус",
+    "Pick what {label} carries from the catalog": "Выбрать в каталоге, что несёт {label}",
+    "Add from the catalog: a blade, a potion...": "Добавить из каталога: клинок, зелье...",
+    "A creature carries {max} things at most. Take one out to add another.": "Существо несёт не больше {max} предметов. Уберите один, чтобы добавить другой.",
+    "A magic weapon it can hold is the one it fights with, and a healing potion is drunk when it is badly hurt. Anything else is only carried. The party finds what it still has when it falls.": "Магическим оружием, которое оно может держать, оно сражается, а зелье лечения выпивает, когда тяжело ранено. Всё остальное оно просто несёт. Группа находит то, что у него осталось, когда оно падает.",
+    "Place a magic item on it: a weapon, a healing potion, or something the party finds when it falls": "Дать ему магический предмет: оружие, зелье лечения или то, что группа найдёт, когда оно падёт",
+    "Carries": "Несёт"
   },
   "contexts": {
     "Home": {

@@ -12,6 +12,7 @@ import { textKey } from "../language/text-logic.ts";
 import { describeFightEvent, normalizeFightEvents, type FightEvent } from "./fight-event-logic.ts";
 import { isCompanyJob, type CompanyJob } from "../worldforge/company.ts";
 import { leadWays, saysLeadWays, type LeadWays } from "./lead-ways-logic.ts";
+import { placedItems, type PlacedItem } from "./placed-items-logic.ts";
 
 export type TemplateEnemy = { monster: string; count: number };
 
@@ -486,7 +487,11 @@ export function normalizeTemplateMap(
 // in the same order.
 
 export type TemplatePlacement = { slot: number; x: number; y: number };
-export type TemplateOverride = { slot: number; name?: string; hp?: number };
+// `items`: what the author placed on this one creature, as picked from the
+// item catalog (issue 1500, magic items on enemies; placed-items-logic.ts).
+// The engine decides what the creature does with each as the fight is made
+// (carried-logic.ts). Absent while there are none.
+export type TemplateOverride = { slot: number; name?: string; hp?: number; items?: PlacedItem[] };
 
 export type TemplateExtras = {
   placements: TemplatePlacement[];
@@ -639,7 +644,11 @@ export function normalizeTemplateExtras(
     if (Number.isFinite(hp) && hp > 0) {
       override.hp = Math.min(EXTRAS_LIMITS.hp, hp);
     }
-    if (override.name || override.hp) {
+    const items = placedItems(row.items);
+    if (items.length) {
+      override.items = items;
+    }
+    if (override.name || override.hp || override.items) {
       overrides.set(slot, override);
     }
   }
@@ -703,5 +712,9 @@ export function describeExtras(extras: TemplateExtras, roster: TemplateEnemy[] =
   const slots = expandRoster(roster);
   const label = (slot: number) => slots[slot]?.label ?? `creature ${slot + 1}`;
   (extras.events ?? []).forEach((event) => lines.push(`Event: ${describeFightEvent(event, label)}`));
+  // Not what the author placed on a creature (carried-logic.ts): these
+  // lines are also the storyteller's at the fight's start
+  // (prepared-encounter-tool.ts), who is told of an item only when its
+  // carrier falls.
   return lines;
 }

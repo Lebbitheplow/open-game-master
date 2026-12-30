@@ -4345,6 +4345,7 @@
     "lib/format-import/fivetools-pools-logic.ts#str-key": [["key",1,"5etools optional feature lists, prerequisite keys (level, spell, pact, patron) and printed names, English by source, read into option pools"]],
     "app/campaigns/[campaignId]/SheetFaith.tsx#str-eq": [["key",1,"a faction's kind (deity) and the picker's own no-patron value"]],
     "app/campaigns/[campaignId]/FactionRanksEditor.tsx#str-list": [["key",1,"the two lists of deed kinds (honours, abhors), engine vocabulary"]],
+    "app/workshop/encounters/CarriedItems.tsx#str-eq": [["key",1,"a catalog row's own source (homebrew), the search route's fixed value"]],
     "lib/dm/faction-view.ts#str-eq": [["key",1,"a faction's kind (deity), engine vocabulary"]],
     "lib/world/news-logic.ts#localeCompare": [["key",3,"ISO timestamps and fact ids ordered newest first"]],
     "lib/world/news-logic.ts#toUpperCase": [["display",1,"the first letter of a news line once \"Off-screen, \" is cut from it"]],

@@ -16411,7 +16411,15 @@
     "For whoever leads this fight. The game plays by these itself: the storyteller is not told, and neither are the players. Left as usual, the leader's own creature answers.": "用于带领这场战斗的生物。游戏会自行按此进行：不会告诉讲述者，也不会告诉玩家。保持惯例时，由首领自己的生物来回答。",
     "Is the leader plain to see?": "首领是否一眼可见？",
     "Where does the leader stand?": "首领站在哪里？",
-    "When the leader falls": "首领倒下时"
+    "When the leader falls": "首领倒下时",
+    "What {label} carries": "{label}携带的物品",
+    "{name}: its bonus": "{name}：加值",
+    "Pick what {label} carries from the catalog": "从目录中选择{label}携带的物品",
+    "Add from the catalog: a blade, a potion...": "从目录添加：一把武器、一瓶药水...",
+    "A creature carries {max} things at most. Take one out to add another.": "一个生物最多携带{max}件物品。取出一件才能再添加。",
+    "A magic weapon it can hold is the one it fights with, and a healing potion is drunk when it is badly hurt. Anything else is only carried. The party finds what it still has when it falls.": "它能使用的魔法武器会成为它战斗用的武器，重伤时它会喝下治疗药水。其余物品只是带在身上。它倒下时，队伍会找到它还剩下的东西。",
+    "Place a magic item on it: a weapon, a healing potion, or something the party finds when it falls": "给它放一件魔法物品：武器、治疗药水，或它倒下后队伍会找到的东西",
+    "Carries": "携带"
   },
   "contexts": {
     "Surface": {
