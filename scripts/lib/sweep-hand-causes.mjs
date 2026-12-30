@@ -257,5 +257,10 @@ CAUSES.unshift(
   },
 );
 
+// The cause a failing row names: sweep-hand-triage.mjs asks it for every row
+// when it writes the known lists.
+export function causeOf(row) {
+  return CAUSES.find((cause) => cause.match(row)) ?? null;
+}
 
 export const CAUSE_BY_ID = Object.fromEntries(CAUSES.map((cause) => [cause.id, cause]));
