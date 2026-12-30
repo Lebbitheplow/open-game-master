@@ -11,7 +11,7 @@ const { APPEARANCE_THEMES } = await import("../src/lib/appearance-themes.ts");
 const { contrastOnPaper, firstLook, frameBand, frameCuts, lookInks, lookSources, PLAIN_LOOK } = await import("../src/lib/book/book-look-logic.ts");
 const { customThemeLook } = await import("../src/lib/custom-themes/look.ts");
 const { buildAdventureBookPdf, drawable } = await import("../src/lib/book/book-pdf.ts");
-const { coverShade } = await import("../src/lib/book/book-sections.ts");
+const { coverShade, placeBlock } = await import("../src/lib/book/book-sections.ts");
 const { Flow, geometryFor } = await import("../src/lib/book/book-flow.ts");
 const { collectionOf } = await import("../src/lib/book/book-entry-logic.ts");
 const { readPdfInNode } = await import("./lib/pdf-read-node.mjs");
@@ -108,6 +108,17 @@ assert.equal(firstLook(mine, { workshopId: "bare", theme: "gothic" }), "gothic")
   assert.deepEqual([again.pages.length, level.col], [1, 1]);
   assert.ok(Math.abs(again.bandTop - level.y - 180) < 0.01);
   assert.equal(again.balance(level), null, "a page with both columns in use is left alone");
+}
+
+// ---- a place's name stays with its map ----
+{
+  const face = { widthOf: (text, size) => text.length * size * 0.5, covers: () => true };
+  const flow = new Flow(geometryFor("letter"), { serif: face, bold: face, italic: face, display: face, displayBold: face }, () => ({ width: 300, height: 200 }));
+  flow.newPage();
+  flow.advance(flow.bandTop - geometryFor("letter").bottom - 120);
+  placeBlock({ flow, t: (key) => key, refs: new Map(), contents: [], locale: "en", look: PLAIN_LOOK }, { name: "The Salt Gate", partOf: "", picture: "", map: "gate", description: "", truth: "", connections: [] });
+  assert.equal(flow.col, 1, "too little room for the map moves its name along");
+  assert.ok(flow.pages[0].ops.filter((op) => op.k === "text").every((op) => op.x > 300), "with nothing left behind");
 }
 
 // ---- a dressed book, and one whose art did not load ----

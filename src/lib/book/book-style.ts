@@ -96,12 +96,14 @@ export function prose(w: Writer, text: string, options: { size?: number; color?:
 }
 
 // A heading inside a chapter, kept with the start of what follows it.
-export function heading(w: Writer, text: string, options: { level?: 2 | 3; anchor?: string; contents?: boolean } = {}): void {
+// `under`: how tall the picture right below is, so a name never stands at the
+// foot of a column with its map at the top of the next.
+export function heading(w: Writer, text: string, options: { level?: 2 | 3; anchor?: string; contents?: boolean; under?: number } = {}): void {
   const level = options.level ?? 2;
   const size = level === 2 ? 14 : 11;
   const leading = size * 1.2;
   w.flow.stop();
-  w.flow.need(leading + LEADING * 4 + (level === 2 ? 8 : 4));
+  w.flow.need(leading + Math.max(LEADING * 4, options.under ?? 0) + (level === 2 ? 8 : 4));
   w.flow.advance(level === 2 ? 6 : 3);
   if (options.anchor) {
     w.flow.anchor(options.anchor);
@@ -127,16 +129,23 @@ export function labelled(w: Writer, label: string, text: string, options: { size
 
 // A picture at the column's width, no taller than `maxHeight`, in a thin
 // frame, with its caption under it.
-export function picture(w: Writer, src: string, options: { maxHeight?: number; caption?: string; width?: number } = {}): void {
+type PictureOptions = { maxHeight?: number; caption?: string; width?: number };
+
+function pictureBox(w: Writer, src: string, options: PictureOptions): { width: number; height: number; needs: number } | null {
   const size = src ? w.flow.imageSize(src) : null;
-  if (!size || !size.width || !size.height) return;
-  const maxWidth = options.width ?? w.flow.width;
-  const maxHeight = options.maxHeight ?? 230;
-  const scale = Math.min(maxWidth / size.width, maxHeight / size.height);
-  const width = size.width * scale;
+  if (!size || !size.width || !size.height) return null;
+  const scale = Math.min((options.width ?? w.flow.width) / size.width, (options.maxHeight ?? 230) / size.height);
   const height = size.height * scale;
-  const captionHeight = options.caption ? 12 : 0;
-  w.flow.need(height + captionHeight + 8);
+  return { width: size.width * scale, height, needs: height + (options.caption ? 12 : 0) + 8 };
+}
+
+export const pictureNeeds = (w: Writer, src: string, options: PictureOptions = {}): number => pictureBox(w, src, options)?.needs ?? 0;
+
+export function picture(w: Writer, src: string, options: PictureOptions = {}): void {
+  const box = pictureBox(w, src, options);
+  if (!box) return;
+  const { width, height } = box;
+  w.flow.need(box.needs);
   const x = w.flow.x + (w.flow.width - width) / 2;
   w.flow.advance(2);
   w.flow.op({ k: "image", src, x, y: w.flow.y - height, w: width, h: height, fit: "contain" });

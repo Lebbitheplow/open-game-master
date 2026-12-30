@@ -4,7 +4,7 @@ import type { Op } from "./book-flow.ts";
 import { textKey } from "../language/text-logic.ts";
 import { breakLines, type RGB } from "./book-type.ts";
 import type { AdventureBook, BookClock, BookClue, BookFight, BookLead, BookPlace, BookScene } from "./book-model.ts";
-import { BODY, corners, heading, INK, labelled, LEADING, lozenge, MUTED, ornamentRule, pageOf, PARCHMENT, picture, prose, sidebar, span, type Writer } from "./book-style.ts";
+import { BODY, corners, heading, INK, labelled, LEADING, lozenge, MUTED, ornamentRule, pageOf, PARCHMENT, picture, pictureNeeds, prose, sidebar, span, type Writer } from "./book-style.ts";
 
 // The front of the adventure book and its story: the cover, the contents,
 // the introduction and the numbered scenes. The appendices are in
@@ -261,10 +261,13 @@ export function truthLine(w: Writer, truth: string): void {
 }
 
 export function placeBlock(w: Writer, place: BookPlace, level: 2 | 3 = 3): void {
-  heading(w, place.name, { level });
+  const looks = { maxHeight: 180 };
+  const map = { maxHeight: 210, caption: place.name };
+  const below = pictureNeeds(w, place.picture, looks) || pictureNeeds(w, place.map, map);
+  heading(w, place.name, { level, under: below && below + (place.partOf ? 14 : 3) });
   if (place.partOf) w.flow.text([span(w.t("Part of {place}", { place: place.partOf }), "italic", 8.5, MUTED)], 11, { align: "left", keep: 1 });
-  picture(w, place.picture, { maxHeight: 180 });
-  picture(w, place.map, { maxHeight: 210, caption: place.name });
+  picture(w, place.picture, looks);
+  picture(w, place.map, map);
   prose(w, place.description);
   truthLine(w, place.truth);
   if (place.connections.length) labelled(w, w.t("Leads to:"), place.connections.join(", "));
