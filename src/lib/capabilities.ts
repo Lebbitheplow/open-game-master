@@ -866,6 +866,10 @@ export const SERVER_FEATURES = {
   // unread, so the field and the line under "Fill from faction" are left
   // out there.
   factionFights: true,
+  // A faction's or a culture's own leader and nerve answers (`leadWays` on
+  // its entry, src/lib/worldforge/company.ts). An older host drops them
+  // unread, so the pickers on its page wait for this flag.
+  factionLeadWays: true,
   // Take out of the fight and its Undo (/encounter/take-out,
   // src/lib/dm/fight-removal.ts), with the creatures that can be put back in
   // the fight's `takenOut`. An older host has no such route, so its entries

@@ -486,7 +486,7 @@ export type EntityPatch = {
   // A faction or a god the party has not heard of yet, said as it is made;
   // Factions shows it to them or hides it again.
   hidden?: boolean;
-} & Partial<Pick<Entry, "typeId" | "folderId" | "canon" | "article" | "hiddenTruth" | "notes" | "fields" | "bindings" | "say" | "company" | "tactics">>;
+} & Partial<Pick<Entry, "typeId" | "folderId" | "canon" | "article" | "hiddenTruth" | "notes" | "fields" | "bindings" | "say" | "company" | "tactics" | "leadWays">>;
 
 export type EntityResult = { entity: WorldEntity } | { error: string; status?: number; conflicts?: EntryConflict[]; entity?: WorldEntity };
 
@@ -616,8 +616,10 @@ export function nextEntry(doc: WorldDoc, ref: string, patch: EntityPatch): Entry
           company: patch.company === undefined ? before.company : readCompany(patch.company),
           // How they fight goes with the company: kept by the same two.
           tactics: patch.tactics === undefined ? before.tactics : readCompanyTactics(patch.tactics),
+          // And how a side of theirs is led (company.ts companyLeadWaysSlot).
+          leadWays: patch.leadWays === undefined ? before.leadWays : patch.leadWays,
         }
-      : { company: undefined, tactics: undefined }),
+      : { company: undefined, tactics: undefined, leadWays: undefined }),
     fields,
     aliases: shelf === "npc" ? [] : cleanList(patch.aliases, 8, 80) ?? before.aliases,
     tags: shelf === "npc" || shelf === "location" ? cleanList(patch.tags, 8, 40) ?? before.tags : [],
@@ -686,6 +688,7 @@ export function createWorldEntity(campaignId: string, sent: { typeId?: unknown; 
     bindings: input.bindings,
     company: input.company,
     tactics: input.tactics,
+    leadWays: input.leadWays,
   });
   saveWorldDoc(campaignId, doc);
   return entityOf(campaignId, doc, made.ref);

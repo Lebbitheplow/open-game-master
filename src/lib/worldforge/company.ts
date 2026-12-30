@@ -11,6 +11,8 @@
 // how it is read from whatever arrives. Pure, no "@/" imports, so the
 // model's floor, the scripts and the browser all use the one reader.
 
+import { leadWays, saysLeadWays, type LeadWays } from "../dm/lead-ways-logic.ts";
+
 export const COMPANY_JOBS = ["line", "skirmisher", "ranged", "caster", "mounted", "leader"] as const;
 export type CompanyJob = (typeof COMPANY_JOBS)[number];
 
@@ -118,6 +120,24 @@ export function companyTacticsOf(entry: { tactics?: string } | null | undefined)
 export function companyTacticsSlot(value: unknown): { tactics?: string } {
   const tactics = readCompanyTactics(value);
   return tactics ? { tactics } : {};
+}
+
+// How a side of theirs is led (issue #1500, step 4's "faction and culture
+// pickers"): the same three answers a creature and a prepared fight give
+// (src/lib/dm/lead-ways-logic.ts), as this people's default. A fight that
+// names them as its own reads these after its own answers and its leader's
+// block (src/lib/dm/lead-ways.ts). The engine's alone: no prompt carries it.
+export const COMPANY_LEAD_LABEL = "Leader and nerve";
+
+// An entry's answers, none when it says none.
+export function companyLeadWaysOf(entry: { leadWays?: LeadWays } | null | undefined): LeadWays {
+  return entry?.leadWays ?? {};
+}
+
+// The entry's slot as a document keeps it: absent while nothing is said.
+export function companyLeadWaysSlot(value: unknown): { leadWays?: LeadWays } {
+  const ways = leadWays(value);
+  return saysLeadWays(ways) ? { leadWays: ways } : {};
 }
 
 // The section's name in the editor and in a clash.

@@ -565,6 +565,64 @@ for (const table of TABLES) {
     assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
 }
+// The same answers on a faction's page (issue 1500, step 4's faction and
+// culture pickers): the busiest table in a prepared fight that names a
+// faction which says all three and nothing of how it fights. The engine reads
+// them off the fight's row; the call carries no word of them and no tool and
+// no field for them. (The faction's name is in the call as any faction of
+// the table is, named or not by a fight.)
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
+  const { applyTemplateExtras } = await import("../src/lib/dm/template-apply.ts");
+  const { createWorldEntity } = await import("../src/lib/db/world-forge.ts");
+  const { listEnemies } = await import("../src/lib/db/encounters.ts");
+  const { sideLeadWays } = await import("../src/lib/dm/lead-ways.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  const faction = createWorldEntity(tableWorld.campaignId, { typeId: "t_faction", name: "The Sworn Company of the Ashen Ford", tagline: "They hold the crossing.", leadWays: { shows: "found", stands: "front", falls: "next" } });
+  applyTemplateExtras(
+    tableWorld.campaign(),
+    tableWorld.owner.id,
+    insertEncounterTemplate({
+      campaignId: tableWorld.campaignId,
+      name: "The ford",
+      enemies: busiest.fight,
+      battlefield: "",
+      map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null },
+      notes: "",
+      extras: { source: faction.entity?.ref },
+      createdByUserId: tableWorld.owner.id,
+    }),
+  );
+  const answers = sideLeadWays(tableWorld.encounter(), listEnemies(tableWorld.encounter().id));
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+  tableWorld.close();
+  const sent = first ? JSON.stringify(first.messages) : "";
+  const said = ["leadWays", "lead_ways", "prepared_source", 'shows\\":', 'stands\\":', 'falls\\":', "Plain to see", "has to find it", "next one takes over", "They fight on"].filter((words) => sent.includes(words));
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /leadWays|lead_ways|^shows$|^stands$|^falls$/i.test(name)) : [];
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const spare = need === null ? null : window - REPLY_FLOOR - need;
+  budgetLines.push(
+    `48K trimmed, four heroes in a prepared fight that names a faction which says how its sides are led: call ${need} tokens, 0 of them for the answers, ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:faction-leader-nerve", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.deepEqual(answers, { shows: "found", stands: "front", falls: "next" }, "the engine reads the faction's answers on this table's fight");
+    assert.deepEqual(said, [], "the storyteller's call says nothing of how the side is led");
+    assert.deepEqual(fields, [], "the answers are no tool and no field of one");
+    assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
 
 // Mixed kit and the prize (issue 1500, part 3): the busiest table against
 // four copies of a Workshop creature armed from its author's list. The kit is

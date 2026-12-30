@@ -5,11 +5,13 @@ import { useEffect, useId, useState } from "react";
 import { KitButton, PanelError } from "@/app/campaigns/[campaignId]/PanelKit";
 import { ContentPick } from "@/components/ui/ContentPick";
 import { Select } from "@/components/ui/Select";
-import { COMPANY_JOBS, COMPANY_LABEL, COMPANY_MAX, COMPANY_SIZES, COMPANY_TACTICS_LABEL, COMPANY_TACTICS_MAX, JOB_LABELS, SIZE_LABELS, companyOf, companyTacticsOf, keepsCompany, readCompanyTactics, type CompanyJob, type CompanyRow, type CompanySize } from "@/lib/worldforge/company";
+import { COMPANY_JOBS, COMPANY_LABEL, COMPANY_MAX, COMPANY_SIZES, COMPANY_TACTICS_LABEL, COMPANY_TACTICS_MAX, JOB_LABELS, SIZE_LABELS, companyLeadWaysOf, companyOf, companyTacticsOf, keepsCompany, readCompanyTactics, type CompanyJob, type CompanyRow, type CompanySize } from "@/lib/worldforge/company";
 import type { WorldEntity } from "@/lib/db/world-forge";
 import type { WorldApi } from "./useWorld";
 import { useT } from "@/lib/locale";
 import { cn } from "@/lib/cn";
+import { LeadWaysFields } from "@/app/workshop/LeadWaysFields";
+import { saysLeadWays, type LeadWays } from "@/lib/dm/lead-ways-logic";
 import { ui } from "@/lib/ui";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
@@ -33,6 +35,8 @@ export function UsualCompany({ campaignId, entity, api }: { campaignId: string; 
   const capabilities = useCapabilities();
   const offered = hostOffers(capabilities, "usualCompany");
   const says = hostOffers(capabilities, "factionFights");
+  const leads = says && hostOffers(capabilities, "factionLeadWays") && hostOffers(capabilities, "leadWays");
+  const ways = companyLeadWaysOf(entity.entry);
   const rows = companyOf(entity.entry);
   // How they fight (issue #1500): typed here, kept when the field is left.
   const kept = companyTacticsOf(entity.entry);
@@ -84,6 +88,16 @@ export function UsualCompany({ campaignId, entity, api }: { campaignId: string; 
     setBusy(false);
     if (!outcome) setError(api.error || t("How they fight did not save."));
     else if ("conflicts" in outcome) setError(t("Someone else changed how they fight meanwhile. Here it is as it is now; try again."));
+  }
+
+  // Each answer is kept as it is picked, as a row's job is.
+  async function saveLeadWays(next: LeadWays) {
+    setBusy(true);
+    setError("");
+    const outcome = await api.update(entity.ref, { leadWays: saysLeadWays(next) ? next : {} }, { leadWays: ways });
+    setBusy(false);
+    if (!outcome) setError(api.error || t("The leader and nerve answers did not save."));
+    else if ("conflicts" in outcome) setError(t("Someone else changed these answers meanwhile. Here they are as they are now; try again."));
   }
 
   async function add(ref: string) {
@@ -196,6 +210,7 @@ export function UsualCompany({ campaignId, entity, api }: { campaignId: string; 
           </p>
         </>
       ) : null}
+      {leads ? <LeadWaysFields of="people" value={ways} onChange={(next) => void saveLeadWays(next)} /> : null}
       {error ? <PanelError>{error}</PanelError> : null}
     </section>
   );

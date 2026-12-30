@@ -19,7 +19,8 @@
 
 import { textKey } from "../language/text-logic.ts";
 import { SILENCE_REFS_MAX, moveSilences, silenceOf, type Silence } from "./silence.ts";
-import { companySlot, companyTacticsSlot, type CompanyRow } from "./company.ts";
+import { companyLeadWaysSlot, companySlot, companyTacticsSlot, type CompanyRow } from "./company.ts";
+import type { LeadWays } from "../dm/lead-ways-logic.ts";
 import { saySlot } from "./say.ts";
 
 export const SHELVES = ["npc", "location", "faction", "lore"] as const;
@@ -110,6 +111,9 @@ export type Entry = {
   // How that faction or culture fights, one short text, absent while there
   // is none (src/lib/worldforge/company.ts COMPANY_TACTICS_MAX).
   tactics?: string;
+  // How a side of theirs is led, as that people's default; absent while
+  // nothing is said (company.ts companyLeadWaysSlot).
+  leadWays?: LeadWays;
 };
 
 // A World entry's link to a playable record. The ref is the one the rest of
@@ -318,7 +322,7 @@ export function opensRealmValue(realmId: string): string {
 export type KeptValue = { theirs: unknown; mine?: unknown; taken?: true; reading?: string; landed?: "partly" | "not" };
 // The entry form's own values a reimport records (import-kept.ts); type
 // fields are recorded too, each as "fields.<id>".
-export const KEPT_KEYS = ["name", "tagline", "text", "article", "aliases", "tags", "typeId", "folderId", "canon", "hiddenTruth", "notes", "bindings", "say", "company", "tactics"] as const;
+export const KEPT_KEYS = ["name", "tagline", "text", "article", "aliases", "tags", "typeId", "folderId", "canon", "hiddenTruth", "notes", "bindings", "say", "company", "tactics", "leadWays"] as const;
 export type Origin = { from: string; at: Record<string, string>; kept?: Record<string, KeptValue> };
 
 export type WorldDoc = {
@@ -646,6 +650,7 @@ export function readEntry(value: unknown): Entry {
     ...saySlot(raw.say),
     ...companySlot(raw.company),
     ...companyTacticsSlot(raw.tactics),
+    ...companyLeadWaysSlot(raw.leadWays),
   };
 }
 
