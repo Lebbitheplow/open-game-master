@@ -8,7 +8,7 @@ import type { EnemyStats } from "@/lib/bestiary/statblock";
 import { tableAuthors } from "@/lib/db/homebrew";
 import { insertEncounterTemplate, type EncounterTemplate } from "@/lib/db/encounter-templates";
 import { resolveEnemyRequests } from "@/lib/dm/encounter-spawn";
-import { fightLine, normalizeTemplateExtras, rosterSize, TEMPLATE_NAME_MAX, type TemplateEnemy } from "@/lib/dm/encounter-template-logic";
+import { fightLine, normalizeTemplateExtras, rosterSize, TEMPLATE_NAME_MAX, type TemplateEnemy, type TemplateOverride } from "@/lib/dm/encounter-template-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { textKey } from "@/lib/language/text-logic";
 import { storedRace } from "@/lib/npc-race";
@@ -120,14 +120,15 @@ export function keepFit(campaign: Campaign, userId: string, template: EncounterT
   });
   const remap = remapSlots(template.enemies.map((row) => row.count), enemies.map((row) => row.count));
   const moved = remapExtras(template.extras, remap) as Record<string, unknown>;
-  // Hit points written for a creature are not the ones of a stronger one.
+  // Hit points written for a creature are not the ones of a stronger one. The
+  // name and the magic items placed on it are still its own.
   const restated = new Set(
     enemies.flatMap((row, index) => {
       const start = enemies.slice(0, index).reduce((sum, entry) => sum + entry.count, 0);
       return proposal.plan.lines[index].cr === reads[index].line.cr ? [] : Array.from({ length: row.count }, (_, at) => start + at);
     }),
   );
-  const overrides = (moved.overrides as Array<{ slot: number; name?: string; hp?: number }>).map((entry) => (restated.has(entry.slot) ? { slot: entry.slot, ...(entry.name ? { name: entry.name } : {}) } : entry));
+  const overrides = (moved.overrides as TemplateOverride[]).map(({ hp, ...entry }) => (restated.has(entry.slot) || hp === undefined ? entry : { ...entry, hp }));
   // A job is given to a line by its creature's name, which is another where
   // the creature was made over.
   const jobs = (template.extras.jobs ?? []).flatMap((entry) => {

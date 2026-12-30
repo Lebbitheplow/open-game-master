@@ -35,6 +35,7 @@ const { getBattleMapForEncounter, listTokens } = await import("../src/lib/db/bat
 const { createHomebrewMonster } = await import("../src/lib/bestiary/homebrew-monsters.ts");
 const { createHomebrew } = await import("../src/lib/db/homebrew.ts");
 const { draftFromCr } = await import("../src/lib/bestiary/monster-draft.ts");
+const { keepFit } = await import("../src/lib/dm/fit-encounter.ts");
 const { autoActSkippedEnemies } = await import("../src/lib/dm/encounter-tools.ts");
 const { autoEndOnVictory } = await import("../src/lib/dm/enemy-damage.ts");
 
@@ -298,6 +299,16 @@ await test("a plan that places nothing, and a fight with no plan, are as they al
   assert.equal(started.ok, true);
   assert.ok(!/carried/.test(JSON.stringify(started)));
   assert.deepEqual(side().map((enemy) => "carried" in enemy.stats), [false, false, false]);
+});
+
+await test("a fight fitted to a party keeps what was placed, on the creature made over for it too", async () => {
+  const items = [{ name: "Scimitar +1" }, { name: "Potion of Healing" }];
+  const { template } = await run_plan([{ slot: 0, name: "Hask", hp: 30, items }]);
+  const kept = keepFit(world.campaign(), world.owner.id, template, [9, 9, 9, 9], "hard", "Fitted");
+  assert.ok(!("error" in kept), JSON.stringify(kept));
+  assert.notEqual(kept.enemies[0].monster, template.enemies[0].monster, "a party of ninth level meets a tougher captain");
+  // The hit points were the old captain's; his name and his things are his.
+  assert.deepEqual(kept.extras.overrides, [{ slot: 0, name: "Hask", items }]);
 });
 
 world.close();
