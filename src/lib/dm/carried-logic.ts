@@ -153,3 +153,24 @@ export function carriedLine(beaten: ReadonlyArray<{ displayName: string; stats: 
   });
   return left.length ? `Among the fallen: ${left.join("; ")}. On no sheet: grant_item what a hero takes.` : null;
 }
+
+// A foe left lying knocked out, once the end of the fight has told what it
+// carried (carriedLine) and that it held the prize (kit-logic.ts prizeLine):
+// those are the party's to take, once. The block it may come back into a
+// later fight with (foe-return.ts) holds neither, and swings a plain weapon
+// of the kind it had. The same block when nothing was told of it.
+export function searchedBlock(stats: EnemyStats): EnemyStats {
+  const own = stats.polymorphedFrom;
+  if (own) {
+    const before = searchedBlock(own.stats);
+    return before === own.stats ? stats : { ...stats, polymorphedFrom: { ...own, stats: before } };
+  }
+  if (!stats.carried?.length && !stats.kit?.prize) {
+    return stats;
+  }
+  const { carried, kit, ...rest } = stats;
+  const magic = carried?.some((item) => item.use === "weapon") ? stats.attacks.find((attack) => attack.magical && nameBonus(attack.name) > 0) : undefined;
+  const weapon = magic ? weaponNamed(bareName(magic.name)) : null;
+  const plain = (magic && weapon ? withWeaponWritten(rest, weapon, 0, magic)?.stats : null) ?? rest;
+  return kit ? { ...plain, kit: { weapon: bareName(kit.weapon) } } : plain;
+}

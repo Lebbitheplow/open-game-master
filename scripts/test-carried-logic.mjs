@@ -10,7 +10,7 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { carriedLine, drinkLine, itemRole, potionToDrink, withCarried, withoutCarried } = await import("../src/lib/dm/carried-logic.ts");
+const { carriedLine, drinkLine, itemRole, potionToDrink, searchedBlock, withCarried, withoutCarried } = await import("../src/lib/dm/carried-logic.ts");
 const { KIT_WEAPONS, flatModifier, kitAttackRow, kitNamed, weaponDie, withKitWeapon } = await import("../src/lib/dm/kit-logic.ts");
 const { PLACED_BONUSES, PLACED_ITEMS_MAX, placedBonus, placedItems, withPlacedBonus } = await import("../src/lib/dm/placed-items-logic.ts");
 const { normalizeTemplateExtras, describeExtras } = await import("../src/lib/dm/encounter-template-logic.ts");
@@ -218,6 +218,18 @@ test("what the fallen carried is one line, and nothing when they carried nothing
   assert.equal(carriedLine([]), null);
   // A block a spell changed still remembers what its own form carried.
   assert.match(carriedLine([{ displayName: "Bandit Captain", stats: { ...block({ attacks: [bite] }), polymorphedFrom: { stats: captain.stats } } }]), /Bandit Captain carried Longsword \+1/);
+});
+
+test("a foe whose things were told has them no longer, and swings a plain weapon of the kind it had", () => {
+  const armed = withCarried(block(), [{ name: "Scimitar +2" }, { name: "Wand of Magic Missiles" }]).stats;
+  assert.deepEqual(searchedBlock(armed).attacks.map((attack) => [attack.name, attack.toHit, attack.damage.replace(/\s+/g, ""), attack.magical]), [["Scimitar", 5, "1d6+3", undefined], ["Light Crossbow", 4, "1d8+2", undefined]]);
+  assert.equal("carried" in searchedBlock(armed), false);
+  // The prize of a kit is told once too, and the copy keeps a plain one.
+  assert.deepEqual(searchedBlock(withKitWeapon(block(), weaponNamed("Longsword"), true)).kit, { weapon: "Longsword" });
+  // Under a spell that changed it, it is its own block that is searched.
+  assert.equal("carried" in searchedBlock({ ...block({ attacks: [bite] }), polymorphedFrom: { form: "Wolf", stats: armed } }).polymorphedFrom.stats, false);
+  const plain = block();
+  assert.equal(searchedBlock(plain), plain);
 });
 
 test("a plan keeps what was placed, slot by slot, through a save, a reading and a refit", () => {

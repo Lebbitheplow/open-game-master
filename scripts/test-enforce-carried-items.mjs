@@ -30,7 +30,7 @@ const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
 const { listSheets } = await import("../src/lib/db/sheets.ts");
 const { listRecentMessages } = await import("../src/lib/db/messages.ts");
 const { getEncounterTemplate, insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
-const { endEncounter, getEnemy, listEnemies, patchEnemyHp } = await import("../src/lib/db/encounters.ts");
+const { endEncounter, getEnemy, listEnemies, patchEnemyConditions, patchEnemyHp } = await import("../src/lib/db/encounters.ts");
 const { getBattleMapForEncounter, listTokens } = await import("../src/lib/db/battle-maps.ts");
 const { createHomebrewMonster } = await import("../src/lib/bestiary/homebrew-monsters.ts");
 const { createHomebrew } = await import("../src/lib/db/homebrew.ts");
@@ -331,6 +331,26 @@ await test("a fight fitted to a party keeps what was placed, on the creature mad
   assert.notEqual(kept.enemies[0].monster, template.enemies[0].monster, "a party of ninth level meets a tougher captain");
   // The hit points were the old captain's; his name and his things are his.
   assert.deepEqual(kept.extras.overrides, [{ slot: 0, name: "Hask", items }]);
+});
+
+await test("a foe spared with its things told leaves nothing a second time when it is back in a later fight", async () => {
+  const spared = async () => {
+    const leader = captain();
+    patchEnemyHp(leader.id, 0, "alive");
+    patchEnemyConditions(leader.id, ["unconscious", "prone"], { unconscious: { source: "knocked out", wakeAfterHours: 1 } });
+    side().filter((enemy) => enemy.id !== leader.id).forEach((enemy) => patchEnemyHp(enemy.id, 0, "dead"));
+    const ended = await call("end_encounter", { outcome: "victory" });
+    assert.match(ended.spared ?? "", /Road Captain/, JSON.stringify(ended).slice(0, 400));
+    return { ended, id: leader.id };
+  };
+  await run_plan([{ slot: 0, items: [{ name: "Scimitar +1" }, { name: "Potion of Healing" }] }]);
+  const first = await spared();
+  assert.match(first.ended.carried, /Road Captain carried Scimitar \+1, Potion of Healing/);
+  const back = await call("start_encounter", { enemies: [{ monster: "Road Captain", returning: first.id }, { monster: "Road Knife", count: 1 }], summary: "He is back." });
+  assert.equal(back.ok, true, JSON.stringify(back).slice(0, 300));
+  assert.equal("carried" in captain().stats, false);
+  assert.deepEqual(captain().stats.attacks.map((attack) => [attack.name, attack.toHit]), [["Scimitar", 4], ["Shortbow", 4]]);
+  assert.equal((await spared()).ended.carried, undefined);
 });
 
 world.close();
