@@ -1,6 +1,7 @@
 import type { WorkshopBundle } from "@/lib/workshop/bundle";
 import { VARIANT_RULE_LABELS } from "@/lib/rulesets/logic";
-import { companyOf } from "@/lib/worldforge/company";
+import { companyOf, companyTacticsOf } from "@/lib/worldforge/company";
+import { saysLeadWays } from "@/lib/dm/lead-ways-logic";
 import { typeFor, type BindingKind } from "@/lib/worldforge/model";
 import type { Carried } from "@/lib/workshop/to-pack";
 import type { BundleWorld } from "@/lib/workshop/to-pack-world";
@@ -212,8 +213,12 @@ export function packOmissions(bundle: WorkshopBundle, world: BundleWorld, carrie
     key: "company",
     group: "scenario",
     label: "Usual companies",
-    reason: "Whom a faction or a culture brings to a fight names creatures by their stat blocks, which a pack does not carry. It stays in the workshop bundle.",
-    assets: all.filter((row) => companyOf(row.entry).length).map((row) => row.name),
+    reason: "Whom a faction or a culture brings to a fight names creatures by their stat blocks, which a pack does not carry. It stays in the workshop bundle, with how they fight and how their sides are led.",
+    assets: all.flatMap((row) => [
+      ...(companyOf(row.entry).length ? [row.name] : []),
+      ...(companyTacticsOf(row.entry) ? [`${row.name}: how they fight`] : []),
+      ...(saysLeadWays(row.entry.leadWays) ? [`${row.name}: how their sides are led`] : []),
+    ]),
   });
   add({
     key: "tables",

@@ -31,6 +31,7 @@ const { cloneCampaign } = await import("../src/lib/db/campaign-clone.ts");
 const { exportWorkshopBundle, importWorkshopBundle } = await import("../src/lib/db/workshop-bundle.ts");
 const { readBundle } = await import("../src/lib/workshop/bundle.ts");
 const { exportWorldForge, importWorldForge } = await import("../src/lib/db/world-forge-io.ts");
+const { compileToPack } = await import("../src/lib/workshop/to-pack.ts");
 const { listFactions } = await import("../src/lib/db/factions.ts");
 const { listLoreEntries } = await import("../src/lib/db/lore.ts");
 
@@ -311,6 +312,13 @@ await test("a WorldForge file carries how a faction and a culture fight and how 
   odd.entities = [{ id: "m", name: "Old Marn", type: "Character", summary: "A ferryman.", odmFights: OAR, odmLeads: LEADS }];
   bring(odd);
   assert.ok(!("tactics" in there("Old Marn").entry) && !("leadWays" in there("Old Marn").entry));
+});
+
+await test("a world pack's report names the way a faction or a culture fights among what a pack leaves behind", () => {
+  updateWorldEntity(prep, raft.ref, { leadWays: { falls: "next" } });
+  const exported = exportWorkshopBundle(prep, { name: "River prep", blurb: "Two fights.", inspiredBy: "Original work", shelf: "all" });
+  const left = compileToPack(readBundle(JSON.stringify(exported.bundle)).bundle).omissions.find((entry) => entry.key === "company");
+  assert.deepEqual([...(left?.assets ?? [])].sort(), ["Fen Folk: how they fight", "The Raft Crew: how their sides are led", "The Raft Crew: how they fight"]);
 });
 
 await finish();
