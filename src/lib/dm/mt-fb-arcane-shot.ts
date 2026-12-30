@@ -10,12 +10,15 @@
 import { dieParts, dieSaid, featureUsed, saveSaid, sheetTarget } from "@/lib/roll-parts";
 import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
 import { getActiveEncounter, getEnemy, listEnemies, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
+import type { DmTurn } from "@/lib/db/dm-turns";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { spendAttack } from "@/lib/dm/action-budget";
 import { tilesBetween } from "@/lib/dm/attack-spatial";
+import { aoeOnCharacters } from "@/lib/dm/aoe-characters";
 import { damageEnemy, enemyCondition, type SpendContext } from "@/lib/dm/authored-spend-effects";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
 import { rollEnemySave } from "@/lib/dm/forced-save";
+import { withOpportunityTurn } from "@/lib/dm/opportunity-strike";
 import { buildAttackProfile } from "@/lib/dm/pc-attack-profile";
 import { applyPcDamage } from "@/lib/dm/pc-damage";
 import { sheetAttacker, wordedCard } from "@/lib/dm/roll-card";
@@ -35,22 +38,23 @@ export { ENFEEBLING, GRASPING, SHADOWED };
 
 const refuse = (text: string): ToolError => ({ error: `${text} Nothing was spent.`, refused: "rules" });
 
-// The other creatures on a line 1 foot wide and 30 feet long from the archer
-// through the creature named. With no board only the one named is caught.
-function onTheLine(encounter: Encounter, archerId: string, target: EncounterEnemy): EncounterEnemy[] {
+// Whether a creature stands on a line 1 foot wide and 30 feet long from the
+// archer through the creature named: "each creature in it", whichever side it
+// fights on. With no board only the one named is caught.
+function onTheLine(encounter: Encounter, archerId: string, target: EncounterEnemy): (refId: string) => boolean {
   const map = getBattleMapForEncounter(encounter.id);
   const from = map ? getTokenByRef(map.id, archerId) : null;
   const to = map ? getTokenByRef(map.id, target.id) : null;
   if (!map || !from || !to) {
-    return [];
+    return () => false;
   }
   const along = { x: to.x - from.x, y: to.y - from.y };
   const length = Math.hypot(along.x, along.y);
   if (!length) {
-    return [];
+    return () => false;
   }
-  return listEnemies(encounter.id).filter((enemy) => {
-    const token = enemy.id !== target.id && enemy.status === "alive" ? getTokenByRef(map.id, enemy.id) : null;
+  return (refId) => {
+    const token = refId !== target.id && refId !== archerId ? getTokenByRef(map.id, refId) : null;
     if (!token) {
       return false;
     }
@@ -58,7 +62,7 @@ function onTheLine(encounter: Encounter, archerId: string, target: EncounterEnem
     const forward = (at.x * along.x + at.y * along.y) / length;
     const aside = Math.abs(at.x * along.y - at.y * along.x) / length;
     return forward > 0 && forward <= 6 && aside < 0.5;
-  });
+  };
 }
 
 export function arcaneShot(ctx: SpendContext, shot: Shot): Resolution {
@@ -132,7 +136,8 @@ export function arcaneShot(ctx: SpendContext, shot: Shot): Resolution {
       return refuse(`${label} takes one attack of the Attack action, with no attack roll, and ${sheet.name} has none left this turn.`);
     }
     storeBudget(encounter, spent.budget);
-    const caught = shot === "piercing" ? [target, ...onTheLine(encounter, sheet.id, target)] : [target];
+    const inLine = shot === "piercing" ? onTheLine(encounter, sheet.id, target) : () => false;
+    const caught = [target, ...listEnemies(encounter.id).filter((enemy) => enemy.status === "alive" && inLine(enemy.id))];
     const arrow = roll("the_arrow", built.profile.damageExpression);
     const more = roll("plain", extra.dice ?? "1d6");
     for (const enemy of caught) {
@@ -140,6 +145,22 @@ export function arcaneShot(ctx: SpendContext, shot: Shot): Resolution {
       lines.push(`${enemy.displayName} ${failed ? "fails" : "makes"} the Dexterity save (DC ${dc}).`);
       hurt(enemy, failed ? arrow : Math.floor(arrow / 2), built.profile.damageType);
       hurt(enemy, failed ? more : Math.floor(more / 2), extra.type);
+    }
+    // The party's own on the line save as any character an area catches does
+    // (src/lib/dm/aoe-characters.ts): their own save and its card, Evasion,
+    // their resistances, the mount under them, and the damage as one wound.
+    const sheets = listSheets(campaign.id);
+    const friends = sheets.filter((entry) => entry.currentHp > 0 && inLine(entry.id));
+    const onFriends = (turn: DmTurn) =>
+      aoeOnCharacters({
+        campaign, turn, pcTargets: friends, plan: null, enemyUse: null, conditionMeta: null, ability: "dex", dc, halfOnSave: true,
+        blast: [{ amount: arrow, type: built.profile.damageType }, { amount: more, type: extra.type }],
+        total: arrow + more, reason: label, sheets, sheetsById: new Map(sheets.map((entry) => [entry.id, entry])),
+      });
+    for (const row of friends.length ? (ctx.turn ? onFriends(ctx.turn) : withOpportunityTurn(campaign.id, onFriends)) : []) {
+      const took = typeof row.damageApplied === "number" ? row.damageApplied : Number(row.damage ?? 0);
+      lines.push(`${String(row.target)} ${row.success ? "makes" : "fails"} the Dexterity save (DC ${dc}).`);
+      lines.push(took > 0 ? `${String(row.target)} takes ${took} damage${row.evasion ? ` (Evasion: ${String(row.evasion)})` : ""}.` : `${String(row.target)} takes no damage${row.evasion ? " (Evasion)" : ""}.`);
     }
     publishEncounter(campaign.id);
     return {

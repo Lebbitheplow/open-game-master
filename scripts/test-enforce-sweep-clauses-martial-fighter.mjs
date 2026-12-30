@@ -251,6 +251,27 @@ const d20sOf = (log) => log.filter((die) => die.sides === 20).map((die) => die.f
     const out = await spend(archer, "Arcane Shot", { variant: "piercing", targetEnemyId: foes[0].id }, 2);
     assert.equal(out.ok, true, out.error);
     assert.deepEqual(foes.map((enemy) => foe(enemy).currentHp < 300), [true, true, false, false], show(out));
+    // "Each creature in it": a friend on the line saves as the foes do, with
+    // their own save, and takes the arrow or half of it; a friend beside the
+    // line and the archer take none.
+    const beside = hero("fighter", "Champion", 7);
+    const mixed = await stage(archer, { enemies: 1, cast: [[champion, 7, 5], [beside, 7, 7]] });
+    kit.place(mixed[0].id, 8, 5);
+    const dex = srd.computeSheetDerived(sheet(archer)).abilityMods.dex;
+    const hpOf = () => [sheet(champion).currentHp, sheet(beside).currentHp, sheet(archer).currentHp];
+    let hp = hpOf();
+    // The arrow's 1d8 and the 1d6, the goblin's save, then the friend's: a 1 fails.
+    const failed = await spend(archer, "Arcane Shot", { variant: "piercing", targetEnemyId: mixed[0].id }, [5, 4, 1, 1]);
+    assert.equal(failed.ok, true, failed.error);
+    assert.deepEqual(hpOf().map((now, at) => hp[at] - now), [5 + dex + 4, 0, 0], `a friend on the line who failed the save: ${show(failed)}`);
+    assert.match(JSON.stringify(failed.result.struck), new RegExp(`${sheet(champion).name} fails the Dexterity save`), "the result does not name the friend caught");
+    kit.freshRound();
+    kit.giveTurn(archer.id);
+    hp = hpOf();
+    const made = await spend(archer, "Arcane Shot", { variant: "piercing", targetEnemyId: mixed[0].id }, [5, 4, 1, 20]);
+    assert.equal(made.ok, true, made.error);
+    assert.deepEqual(hpOf().map((now, at) => hp[at] - now), [Math.floor((5 + dex) / 2) + 2, 0, 0], `a friend on the line who made the save: ${show(made)}`);
+    world.patch(archer.id, { equipment: BOW.equipment.map((item) => (item.name === "Arrows" ? { ...item, qty: 19 } : item)) });
     const far = await stage(archer, { enemies: 2 });
     // The one named 40 feet off, another on the way to it at 15 feet.
     [[13, 5], [8, 5]].forEach(([x, y], at) => kit.place(far[at].id, x, y));
