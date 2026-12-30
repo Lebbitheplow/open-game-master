@@ -17,6 +17,7 @@ import { pendingSurge, surgeOf } from "@/lib/srd/mt-fb-surge-state";
 import { BOW_HIT, NO_ROLL, shotsKnown } from "@/lib/srd/mt-fb-arcane-shot";
 import { spellHurt } from "@/lib/dm/spell-damage-logic";
 import { chaosFaces, WILD_SURGE_TABLE } from "@/lib/srd/ar-ws-wild-surge-table";
+import { conditionWord } from "@/lib/battlemap/hand-display";
 import { castFirstReason, levelledCastThisTurn } from "@/lib/dm/ar-ws-tempest-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { translate } from "@/lib/messages-logic";
@@ -406,11 +407,11 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
     };
     // Controlled Chaos picks one of the two wild magic rolls the surge left.
     if (does.kind === "chaos_pick") {
-      card.choice = { arg: "variant", label: "Surge", options: chaosFaces(sheet).map((face) => ({ value: String(face), label: `${face}: ${WILD_SURGE_TABLE[face - 1]?.name ?? "?"}` })) };
+      card.choice = { arg: "variant", label: t("Surge", { context: "table.hand.pick.surge" }), options: chaosFaces(sheet).map((face) => ({ value: String(face), label: `${face}: ${WILD_SURGE_TABLE[face - 1]?.name ?? "?"}` })) };
     }
     // Soul of Artifice readies one of the items attuned.
     if (does.kind === "soul_ready") {
-      card.choice = { arg: "variant", label: "Attunement to end", options: attunedItems(sheet).map((name) => ({ value: name, label: name })) };
+      card.choice = { arg: "variant", label: t("Attunement to end"), options: attunedItems(sheet).map((name) => ({ value: name, label: name })) };
     }
     if (does.kind === "buff" && does.variants) {
       // One pick per outcome: Adjust Density's "halve" is another word for "lighter".
@@ -451,28 +452,28 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
       })(),
       // Cauterizing Flames answers a creature in one of the druid's flames.
       does.kind === "chaos_pick" && !chaosFaces(sheet).length
-        ? { reason: `${spend.name} picks between two wild magic rolls a surge has just made, and none is waiting.`, spent: false }
+        ? { reason: t("{name} picks between two wild magic rolls a surge has just made, and none is waiting.", { name: spend.name }), spent: false }
         : null,
       does.kind === "soul_ready" && !attunedItems(sheet).length
-        ? { reason: `${spend.name} ends an attunement, and ${sheet.name} is attuned to nothing.`, spent: false }
+        ? { reason: t("{feature} ends an attunement, and {name} is attuned to nothing.", { feature: spend.name, name: sheet.name }), spent: false }
         : null,
       aimDoes(does, aim.variant).kind === "cauterizing" && !heldFlames(sheet).length
-        ? { reason: `${spend.name} answers a creature entering a spectral flame, and none burns for ${sheet.name} now.`, spent: false }
+        ? { reason: t("{feature} answers a creature entering a spectral flame, and none burns for {name} now.", { feature: spend.name, name: sheet.name }), spent: false }
         : null,
       // Inspiring Smite comes right after a Divine Smite (authored-spend-divine.ts).
       aimDoes(does, aim.variant).kind === "smite_temp_hp" && !(turn.marks ?? []).includes(DIVINE_SMITE_LANDED)
-        ? { reason: `${spend.name} comes right after a Divine Smite: land one this turn first.`, spent: false }
+        ? { reason: t("{name} comes right after a Divine Smite: land one this turn first.", { name: spend.name }), spent: false }
         : null,
       // What rides a natural weapon's hit waits for one, and what ends a
       // condition waits for the condition, as the engine does
       // (src/lib/dm/mt-fb-charge.ts naturalHitRefusal, mt-fb-spend.ts cleanse).
       spend.afterNaturalHit && turn.myTurn && !(turn.marks ?? []).some((mark) => mark.startsWith(NATURAL_HIT))
-        ? { reason: `${spend.name} rides a hit of a natural weapon (bite, claws or tail): land one this turn first.`, spent: false }
+        ? { reason: t("{name} rides a hit of a natural weapon (bite, claws or tail): land one this turn first.", { name: spend.name }), spent: false }
         : null,
       (() => {
         const aimed = aimDoes(does, aim.variant);
         return aimed.kind === "cleanse" && !sheet.conditions.some((entry) => aimed.conditions.some((name) => isConditionNamed(entry, name)))
-          ? { reason: `${spend.name} ends being ${aimed.conditions.join(" or ")}, and ${sheet.name} is neither.`, spent: false }
+          ? { reason: t("{feature} ends being {conditions}, and {name} is neither.", { feature: spend.name, conditions: aimed.conditions.map((name) => conditionWord(name, t, (t as { locale?: Locale }).locale ?? "en")).join(t(" or ")), name: sheet.name }), spent: false }
           : null;
       })(),
       // An Arcane Shot goes with an option the archer knows, on an arrow that
@@ -484,25 +485,25 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
         }
         const known = shotsKnown(sheet.features);
         if (!known.length) {
-          return { reason: `${spend.name} needs its options chosen on the sheet first.`, spent: false };
+          return { reason: t("{name} needs its options chosen on the sheet first.", { name: spend.name }), spent: false };
         }
         const rides = (turn.marks ?? []).some((mark) => mark.startsWith(BOW_HIT));
         return turn.myTurn && !rides && !known.some((shot) => NO_ROLL.includes(shot))
-          ? { reason: `${spend.name} rides an arrow from a shortbow or longbow that hit this turn: land one first.`, spent: false }
+          ? { reason: t("{name} rides an arrow from a shortbow or longbow that hit this turn: land one first.", { name: spend.name }), spent: false }
           : null;
       })(),
       // A Wild Surge's choice waits for two rolls, and its repeat for its
       // effect to be the surge in force (src/lib/srd/mt-fb-surge-state.ts).
       does.kind === "variants" && Object.values(does.options).some((option) => option.does.kind === "wild_surge") && !pendingSurge(sheet)
-        ? { reason: `${spend.name} chooses between two Wild Surge rolls, and none is waiting.`, spent: false }
+        ? { reason: t("{name} chooses between two Wild Surge rolls, and none is waiting.", { name: spend.name }), spent: false }
         : null,
       does.kind === "wild_surge" && does.again && surgeOf(sheet) !== does.again
-        ? { reason: `${spend.name} repeats Wild Surge's effect ${does.again}, which is not the surge in force.`, spent: false }
+        ? { reason: t("{name} repeats Wild Surge's effect {effect}, which is not the surge in force.", { name: spend.name, effect: does.again }), spent: false }
         : null,
       // A spend that rides a charge waits for the run, as the engine does
       // (src/lib/dm/mt-fb-charge.ts).
       spend.chargeFeet && turn.myTurn && chargedFeet(turn.marks) < spend.chargeFeet
-        ? { reason: `${spend.name} follows a run of at least ${spend.chargeFeet} feet straight at the creature, then a hit on it.`, spent: false }
+        ? { reason: t("{name} follows a run of at least {feet} feet straight at the creature, then a hit on it.", { name: spend.name, feet: spend.chargeFeet }), spent: false }
         : null,
       // What answers a Sneak Attack waits for the hit that dealt it, as the
       // engine does (src/lib/dm/sneak-answer.ts).
@@ -510,16 +511,16 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
         const aimed = aimDoes(does, aim.variant);
         return aimed.kind === "die_damage" && aimed.afterSneak && turn.myTurn && !(turn.marks ?? []).some((mark) => mark.startsWith(SNEAK_HIT));
       })()
-        ? { reason: `${spend.name} answers a Sneak Attack: land one this turn first.`, spent: false }
+        ? { reason: t("{name} answers a Sneak Attack: land one this turn first.", { name: spend.name }), spent: false }
         : null,
       // An attack added to the Attack action waits for that action to begin,
       // as the engine does (turn-budget.ts grantActionAttack).
       aimDoes(does, aim.variant).kind === "action_attack" && (!turn.myTurn || turn.attacksMade <= 0 || turn.castThisAction === true)
-        ? { reason: `${spend.name} adds an attack to the Attack action: make its first attack first.`, spent: false }
+        ? { reason: t("{name} adds an attack to the Attack action: make its first attack first.", { name: spend.name }), spent: false }
         : null,
       // Power Surge: after a wizard spell of this turn hurt a creature.
       spend.afterSpellDamage && turn.myTurn && !spellHurt(turn.marks).length
-        ? { reason: `${spend.name} rides a wizard spell's damage: hurt a creature with one this turn first.`, spent: false }
+        ? { reason: t("{name} rides a wizard spell's damage: hurt a creature with one this turn first.", { name: spend.name }), spent: false }
         : null,
       // Tempestuous Magic: in a fight, after a spell of 1st level or higher
       // cast this turn (out of one no turn is kept, and the engine takes it).
@@ -547,9 +548,9 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
       sightBound(aimDoes(does, aim.variant)) && sheet.conditions.some((entry) => isConditionNamed(entry, "blinded"))
         ? { reason: t("{name} takes a creature {who} can see, and they are blinded.", { name: spend.name, who: sheet.name }), spent: false }
         : null,
-      mrCardGate(sheet, turn, spend, board),
+      mrCardGate(sheet, turn, spend, board, t),
       aimCost === "free" ? null : costGate(aimCost, turn, sheet, spend.name, t),
-      does.kind === "reroll_save" ? failedSaveGate(spend.name, turn) : null,
+      does.kind === "reroll_save" ? failedSaveGate(spend.name, turn, t) : null,
     );
   });
 }

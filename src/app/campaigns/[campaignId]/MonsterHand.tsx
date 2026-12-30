@@ -10,6 +10,7 @@ import { contentName } from "@/lib/content/names";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { HandCardFace, HandPreviewRows, typeLabel, typeTone } from "@/app/campaigns/[campaignId]/HandCardFace";
 import type { HandCard } from "@/lib/battlemap/hand";
+import { enemyRefusalLine } from "@/lib/battlemap/enemy-refusal-words";
 import { previewRows } from "@/lib/battlemap/hand-play";
 import {
   deriveMonsterHand,
@@ -232,7 +233,7 @@ function MonsterHandInner({
           // way, and what went through before it (a legendary action spent)
           // shows above.
           setLines(done);
-          say(data.error || t("The engine would not take that."));
+          say(data.error ? enemyRefusalLine(data.error, t, locale) : t("The engine would not take that."));
           return;
         }
         // What a spend hands on ("Resolve it now with enemy_attack") is the

@@ -1927,7 +1927,7 @@ export function SessionView({
           steersStory: caps.steersStory,
           leadReads: caps.secretStory || !campaign.gameSettings?.playUnspoiled,
           aiTable: campaign.gameSettings?.dmMode === "ai" || campaign.gameSettings?.dmMode === "steered",
-        })}
+        }, t)}
       />
       ) : null}
 

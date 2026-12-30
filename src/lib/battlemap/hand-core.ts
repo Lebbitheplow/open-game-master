@@ -542,8 +542,8 @@ export type Gate = { reason: string; spent: boolean } | null;
 // refuses it then ("has no failed saving throw to reroll"). Out of a fight
 // nothing is recorded, so the card is shut there too. SRD 5.1
 // fighter, Indomitable: "you can reroll a saving throw that you fail."
-export function failedSaveGate(name: string, turn: Pick<HandTurn, "failedSave">): Gate {
-  return turn.failedSave === false ? { reason: `${name} rerolls a saving throw you have just failed, and there is none on record.`, spent: false } : null;
+export function failedSaveGate(name: string, turn: Pick<HandTurn, "failedSave">, t: T = enT): Gate {
+  return turn.failedSave === false ? { reason: t("{name} rerolls a saving throw you have just failed, and there is none on record.", { name }), spent: false } : null;
 }
 
 // The fight as canAct reads it, built from the public projection. The order

@@ -967,7 +967,7 @@ function HandInner({
       const choices = handBoardChoices(cards, boardChoices, t);
       return {
         title: attack ? t("Choose an attack") : t("Choose a spell"),
-        lines: [...(choices.length ? [] : [attack ? "No attacks are available right now." : "No spells are available right now."]), ...(notice ? [notice] : [])],
+        lines: [...(choices.length ? [] : [attack ? t("No attacks are available right now.") : t("No spells are available right now.")]), ...(notice ? [notice] : [])],
         controls: [...choices.map(({ label, cards }): BoardControl => ({
           id: "hand-card", label, disabled: null,
           options: cards.map(card => ({

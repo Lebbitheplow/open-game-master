@@ -194,13 +194,6 @@
       "Too many attempts. Try again in {…}s.",
       "Wrong username or password."
     ],
-    "app/api/campaigns/[campaignId]/actions/route.ts": [
-      "No hit is open for {…} to answer now. Send it as the hero whose turn it is, or as table talk.",
-      "that character",
-      "{…} acts on their own turn; between turns only their reaction cards are played.",
-      "{…} has already used their reaction; it comes back at the start of their next turn.",
-      "{…} is not under your command; the GM plays them."
-    ],
     "app/api/campaigns/[campaignId]/ambience/route.ts": [
       "Name a bed, a music cue or a sound.",
       "Name a bed, a music cue or a sound."
@@ -792,14 +785,6 @@
       "That player no longer exists.",
       "You already reported that message.",
       "You cannot report yourself."
-    ],
-    "app/api/campaigns/[campaignId]/rolls/route.ts": [
-      "Bad dice expression.",
-      "Create a character before rolling checks.",
-      "Missing ability.",
-      "Unknown skill.",
-      "{…} automatically fails: {…}.",
-      "{…} is dead and makes no rolls."
     ],
     "app/api/campaigns/[campaignId]/route.ts": [
       "Campaign has already started.",
@@ -1771,32 +1756,6 @@
       "Opening the entry...",
       "That entry is not one you can read, or it has been removed."
     ],
-    "app/campaigns/[campaignId]/LevelUpChangePick.tsx": [
-      "Change {…}",
-      "Give up {…}",
-      "Keep all",
-      "Keep {…}",
-      "Keep {…}",
-      "{…}: keep them all, or give one up for another",
-      "{…}: keep {…}, or change it with this level",
-      "{…}: keep {…}, or give it up for another"
-    ],
-    "app/campaigns/[campaignId]/LevelUpDialog.tsx": [
-      ": choose one level",
-      "Close",
-      "HP",
-      "HP",
-      "You cast it once without a spell slot, then again after a long rest. It does not count against your spells known.",
-      "a tool",
-      "grants",
-      "it",
-      "of your choice. Pick",
-      "them",
-      "warlock spell.",
-      "{…} is already chosen from the {…} list above. Untick it there to choose it here.",
-      "{…} tool proficiency",
-      "{…} tools"
-    ],
     "app/campaigns/[campaignId]/MapInspector.tsx": [
       "Everyone who has been there",
       "Holding",
@@ -1863,24 +1822,6 @@
       "nobody by that name yet",
       "one-sided",
       "they say"
-    ],
-    "app/campaigns/[campaignId]/OwedPicksFields.tsx": [
-      "'s skills to double their proficiency bonus in",
-      "(due at",
-      ": two points, or a feat, each.",
-      "An Ability Score Improvement",
-      "Class skills: pick",
-      "Expertise: pick",
-      "level",
-      "of",
-      "subclass",
-      "{…} Ability Score Improvements"
-    ],
-    "app/campaigns/[campaignId]/PendingRollCard.tsx": [
-      "Before you roll",
-      "Before you roll:",
-      "Could not reach the server.",
-      "Could not use that."
     ],
     "app/campaigns/[campaignId]/PushToTalk.tsx": [
       "Hold to talk",
@@ -1964,9 +1905,6 @@
       "The chapter summaries and the recap are built from it.",
       "The story is waiting",
       "Write it down"
-    ],
-    "app/campaigns/[campaignId]/SubclassChoicePick.tsx": [
-      "/1 chosen"
     ],
     "app/campaigns/[campaignId]/side-panel-loaders.tsx": [
       "Loading"

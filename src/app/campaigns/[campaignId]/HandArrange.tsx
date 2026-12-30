@@ -95,7 +95,7 @@ export function HandArrange({
       className={cn("hand-arrange-move motion-press", className)}
       data-full={used >= HAND_SEATS ? "true" : undefined}
       onClick={() => {
-        const next = addToHand(working, card);
+        const next = addToHand(working, { id: card.id, name: "cards" in card ? card.name : cardDisplayName(card, locale) }, t);
         if ("error" in next) {
           refuse(next.error);
           return;

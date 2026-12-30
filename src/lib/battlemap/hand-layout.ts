@@ -8,6 +8,7 @@
 // so it follows the player to every device and lasts across fights.
 // No runtime imports: the sheet store reads layouts through this module.
 import type { HandCard } from "@/lib/battlemap/hand-core";
+import { translate } from "@/lib/messages-logic";
 
 // What takes a seat: a card, or since issue 528 a group of them
 // (hand-groups.ts), seated by its own id ("group:spells"). A group names its
@@ -176,20 +177,23 @@ export function startingLayout<T extends Seat>(cards: T[], saved: HandLayout | n
   };
 }
 
+type T = (key: string, vars?: Record<string, string | number>) => string;
+const enT: T = (key, vars) => translate("en", key, vars);
+
 export type LayoutChange = { layout: HandLayout } | { error: string };
 
 // Seats a card. At capacity the change is refused in words, never made by
 // pushing another card out: the player decides which one goes.
-export function addToHand(layout: HandLayout, card: Pick<HandCard, "id" | "name">): LayoutChange {
+export function addToHand(layout: HandLayout, card: Pick<HandCard, "id" | "name">, t: T = enT): LayoutChange {
   if (card.id === END_TURN_ID) {
-    return { error: "End turn always keeps the last seat of your hand." };
+    return { error: t("End turn always keeps the last seat of your hand.") };
   }
   if (layout.fan.includes(card.id)) {
     return { layout };
   }
   if (layout.fan.length >= HAND_SEATS) {
     return {
-      error: `Your hand is full: all ${HAND_SEATS} seats are taken (End turn keeps the ninth). Move a card to More first, then add ${card.name}.`,
+      error: t("Your hand is full: all {count} seats are taken (End turn keeps the ninth). Move a card to More first, then add {card}.", { count: HAND_SEATS, card: card.name }),
     };
   }
   return { layout: { ...layout, fan: [...layout.fan, card.id] } };

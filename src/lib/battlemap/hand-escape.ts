@@ -8,6 +8,11 @@
 import { spellMechFor } from "@/lib/srd/spell-mechanics";
 import { computeSheetDerived } from "@/lib/srd";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
+import { contentName } from "@/lib/content/names";
+import { translate, type Locale } from "@/lib/messages-logic";
+
+type T = (key: string, vars?: Record<string, string | number>) => string;
+const enT: T = (key, vars) => translate("en", key, vars);
 
 const ABILITY_NAMES = { str: "Strength", dex: "Dexterity", int: "Intelligence", wis: "Wisdom" } as const;
 
@@ -23,7 +28,7 @@ export type SpellHold = {
 
 const signed = (value: number) => (value >= 0 ? `+${value}` : `${value}`);
 
-export function spellHoldOf(sheet: Pick<CharacterSheet, "conditions" | "conditionMeta"> & Parameters<typeof computeSheetDerived>[0]): SpellHold | null {
+export function spellHoldOf(sheet: Pick<CharacterSheet, "conditions" | "conditionMeta"> & Parameters<typeof computeSheetDerived>[0], t: T = enT): SpellHold | null {
   const meta = (sheet.conditionMeta ?? {}) as Record<string, { spell?: string } | undefined>;
   for (const condition of sheet.conditions) {
     const spell = meta[condition]?.spell;
@@ -32,14 +37,16 @@ export function spellHoldOf(sheet: Pick<CharacterSheet, "conditions" | "conditio
       continue;
     }
     const derived = computeSheetDerived(sheet);
-    const against = rule.escapeDc ? `DC ${rule.escapeDc}` : "the caster's spell save DC";
+    const against = rule.escapeDc ? t("DC {dc}", { dc: rule.escapeDc }) : t("the caster's spell save DC");
+    const shown = contentName("spells", spell, (t as { locale?: Locale }).locale ?? "en");
+    const word = (ability: keyof typeof ABILITY_NAMES) => t(ABILITY_NAMES[ability]);
     if (rule.escapeSave) {
       const ability = rule.escapeSave;
       return {
         condition,
         spell,
-        rules: `${spell}: your action for a ${ABILITY_NAMES[ability]} saving throw against ${against}; a success ends it.`,
-        dice: `${ABILITY_NAMES[ability]} save ${signed(derived.saves[ability])}`,
+        rules: t("{spell}: your action for a {ability} saving throw against {dc}; a success ends it.", { spell: shown, ability: word(ability), dc: against }),
+        dice: t("{ability} save {bonus}", { ability: word(ability), bonus: signed(derived.saves[ability]) }),
         roll: "saving throw",
       };
     }
@@ -48,8 +55,8 @@ export function spellHoldOf(sheet: Pick<CharacterSheet, "conditions" | "conditio
     return {
       condition,
       spell,
-      rules: `${spell}: your action for a ${abilities.map((ability) => ABILITY_NAMES[ability]).join(" or ")} check against ${against}; a success frees you.`,
-      dice: `${ABILITY_NAMES[best]} ${signed(derived.abilityMods[best])}`,
+      rules: t("{spell}: your action for a {ability} check against {dc}; a success frees you.", { spell: shown, ability: abilities.map(word).join(t(" or ")), dc: against }),
+      dice: `${word(best)} ${signed(derived.abilityMods[best])}`,
       roll: "ability check",
     };
   }

@@ -176,7 +176,7 @@ function spellReaction(
     prompt,
     target,
     aimedIntent({ card: "reaction", feature: spell, spell, slotLevel: slot?.level ?? null }, hit),
-    { type: "spell", rules: typeof rules === "function" ? rules(level) : rules, resource: free?.free ? free.line : slot ? slotLine(slot, t) : t("No slots"), icon: { kind: "spell", key: spell, family: null }, ...spellFace(spell, target), ...(target !== "none" && facts?.range.kind === "feet" ? { range: reachLabel(facts.range.feet, t) } : {}), ...answering(hit) },
+    { type: "spell", rules: typeof rules === "function" ? rules(level) : rules, resource: free?.free ? free.line : slot ? slotLine(slot, t) : t("No slots"), icon: { kind: "spell", key: spell, family: null }, ...spellFace(spell, target, t), ...(target !== "none" && facts?.range.kind === "feet" ? { range: reachLabel(facts.range.feet, t) } : {}), ...answering(hit) },
   );
   const problem = (refusal: ToolError | null): Gate => (refusal ? { reason: refusal.error, spent: false } : null);
   const fallen = judgedAsStood(sheet, hit) && reactionTimingOf(published) === "answers";
@@ -195,8 +195,8 @@ function spellReaction(
 
 // A reaction spell card's glyph and the words beside it, as a spell card
 // from the fan wears them (issue 845).
-function spellFace(spell: string, target: HandTarget): Pick<HandCard, "glyph" | "targetWords"> {
-  const words = spellTargetWords({ target });
+function spellFace(spell: string, target: HandTarget, t: Translator): Pick<HandCard, "glyph" | "targetWords"> {
+  const words = spellTargetWords({ target }, t);
   return { glyph: namedSpellGlyph(spell), ...(words ? { targetWords: words } : {}) };
 }
 
@@ -235,7 +235,7 @@ function ringReactions(
             rules: typeof rules === "function" ? rules(entry.level) : rules,
             resource: t("Level {level}", { level: entry.level }),
             icon: { kind: "spell", key: spell, family: null },
-            ...spellFace(spell, target),
+            ...spellFace(spell, target, t),
             ...(target !== "none" && facts?.range.kind === "feet" ? { range: reachLabel(facts.range.feet, t) } : {}),
             ...answering(hit),
           },
@@ -623,7 +623,7 @@ export function reactionCards(
   // the engine gives the edge to the attacker whose turn it is
   // (src/lib/dm/spirit-totem-hawk.ts), judging the aura itself.
   if (sheet.conditions.some((entry) => textKey(choiceIn(entry, "spirit totem") ?? "") === "hawk")) {
-    const card = base(t, HAWK_CARD, "Spirit Totem (Hawk)", "The Hawk spirit watches its aura", "enemy", { card: "reaction", feature: "Spirit Totem (Hawk)" }, {
+    const card = base(t, HAWK_CARD, "Spirit Totem (Hawk)", t("The Hawk spirit watches its aura"), "enemy", { card: "reaction", feature: "Spirit Totem (Hawk)" }, {
       rules: t("Your reaction gives advantage to the attack roll about to be made against the creature you pick, if it stands in the spirit's aura."),
       range: t("30 ft aura"),
       icon: { kind: "feature", key: "Spirit Totem", family: null },
@@ -685,7 +685,7 @@ export function reactionCards(
   // turn's end, a save forced, damage, a cast (hand-react-triggers.ts).
   cards.push(...triggerCards(sheet, turn, hits, saveList, (id, reach) => inReach(feet, id, reach), unseen, t));
   // A ward of Bastion of Law the character carries, spent off an open blow (hand-ar-ws-ward.ts).
-  cards.push(...wardCards(sheet, turn, hits));
+  cards.push(...wardCards(sheet, turn, hits, t));
   // The move a Glamour bard's mantle lends (hand-feature-doors.ts).
   cards.push(...mantleStrideCards(sheet, turn, t));
   return formOnly ? cards.filter((card) => card.intent?.card !== "reaction" || card.id === "reaction:commanders-strike" || card.id === "reaction:mantle-of-inspiration") : cards;

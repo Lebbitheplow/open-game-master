@@ -10,10 +10,14 @@
 import type { Gate, HandBoardFacts, HandTurn } from "@/lib/battlemap/hand-core";
 import { SNEAK_HIT } from "@/lib/dm/action-budget";
 import { BLADE_AT, UNARMED_IN_ACTION, holdsRow } from "@/lib/dm/mt-mr-turn";
+import { translate } from "@/lib/messages-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { AuthoredSpend } from "@/lib/srd/authored-effects-types";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 import { kenseiHeld } from "@/lib/srd/mt-mr-kensei";
+
+type T = (key: string, vars?: Record<string, string | number>) => string;
+const enT: T = (key, vars) => translate("en", key, vars);
 
 const shut = (reason: string): Gate => ({ reason, spent: false });
 
@@ -46,37 +50,37 @@ export function breathChoices(sheet: CharacterSheet, counterId: string, types: s
   return left("ki") >= needs ? [...types, ...types.map((type) => `augmented ${type}`)] : types;
 }
 
-export function mrCardGate(sheet: CharacterSheet, turn: HandTurn, spend: AuthoredSpend, board: HandBoardFacts | undefined): Gate {
+export function mrCardGate(sheet: CharacterSheet, turn: HandTurn, spend: AuthoredSpend, board: HandBoardFacts | undefined, t: T = enT): Gate {
   const marks = turn.myTurn ? (turn.marks ?? []) : [];
   if (spend.needs === "shadows" && board?.bright) {
-    return shut(`${spend.name} works only in dim light or darkness, and ${sheet.name} stands in bright light.`);
+    return shut(t("{feature} works only in dim light or darkness, and {name} stands in bright light.", { feature: spend.name, name: sheet.name }));
   }
   if (spend.needs === "unarmed_in_action") {
     if (!kenseiHeld(sheet, "melee").length) {
-      return shut(`${spend.name} needs a kensei melee weapon in hand.`);
+      return shut(t("{name} needs a kensei melee weapon in hand.", { name: spend.name }));
     }
     if (!marks.includes(UNARMED_IN_ACTION)) {
-      return shut(`${spend.name} follows an unarmed strike made as part of the Attack action.`);
+      return shut(t("{name} follows an unarmed strike made as part of the Attack action.", { name: spend.name }));
     }
   }
   if (spend.needs === "attack_action" && !(turn.myTurn && turn.attacksMade > 0 && !turn.castThisAction)) {
-    return shut(`${spend.name} follows the Attack action: attack first.`);
+    return shut(t("{name} follows the Attack action: attack first.", { name: spend.name }));
   }
   const does = spend.does;
   if (does.kind !== "mr") {
     return null;
   }
   if (does.id === "flurry_healing" && !(turn.myTurn && (turn.flurryStrikes ?? 0) > 0)) {
-    return shut(`${spend.name} takes the place of a Flurry of Blows strike: buy the flurry after the Attack action first.`);
+    return shut(t("{name} takes the place of a Flurry of Blows strike: buy the flurry after the Attack action first.", { name: spend.name }));
   }
   if (does.id === "rend_mind" && !(marks.some((mark) => mark.startsWith(SNEAK_HIT)) && marks.some((mark) => mark.startsWith(BLADE_AT)))) {
-    return shut(`${spend.name} answers a Sneak Attack made with a psychic blade: land one this turn first.`);
+    return shut(t("{name} answers a Sneak Attack made with a psychic blade: land one this turn first.", { name: spend.name }));
   }
   if (does.id === "question_spirit" && !sheet.conditions.some((entry) => isConditionNamed(entry, "soul trinket"))) {
-    return shut(`${spend.name} destroys a soul trinket, and ${sheet.name} carries none.`);
+    return shut(t("{feature} destroys a soul trinket, and {name} carries none.", { feature: spend.name, name: sheet.name }));
   }
   if (does.id === "deft_strike" && !kenseiHeld(sheet).length) {
-    return shut(`${spend.name} rides a hit with a kensei weapon, and ${sheet.name} holds none.`);
+    return shut(t("{feature} rides a hit with a kensei weapon, and {name} holds none.", { feature: spend.name, name: sheet.name }));
   }
   return null;
 }

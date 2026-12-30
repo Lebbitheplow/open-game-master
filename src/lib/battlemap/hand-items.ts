@@ -39,7 +39,7 @@ import { checklistSpell } from "@/lib/srd/spell-lists";
 import type { CombatRiders } from "@/lib/srd/feature-effects";
 import { costGate, standingGate, type Gate, type HandCard, type HandCost, type HandOptions, type HandTurn, type SpellFact } from "@/lib/battlemap/hand-core";
 import { castingCost, factFor, spellCard } from "@/lib/battlemap/hand-spells";
-import { translate } from "@/lib/messages-logic";
+import { translate, type Locale } from "@/lib/messages-logic";
 import { pluralOf } from "@/lib/messages-logic";
 
 // The card's own words (table.hand.items.*) read with the hand's translator,
@@ -182,7 +182,7 @@ function gatesFor(sheet: CharacterSheet, turn: HandTurn, row: ItemCastRow, fact:
   ];
 }
 
-export function itemSpellCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders, options: HandOptions, t: T = enT): HandCard[] {
+export function itemSpellCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders, options: HandOptions, t: T = enT, locale: Locale = "en"): HandCard[] {
   const tp = pluralOf(t);
   const factsOf = handScrollFacts(options);
   return itemCastRows(sheet, options).flatMap((row) => {
@@ -219,7 +219,7 @@ export function itemSpellCards(sheet: CharacterSheet, turn: HandTurn, riders: Co
       fromItem: scroll
         ? { key: "scrolls", label: t("Scrolls"), note: "" }
         : { key: textKey(item.name), label: item.name, note: count ? tp("{left} of {count} charge", "{left} of {count} charges", { left: count.left, count: count.most }) : "" },
-    });
+    }, t, locale);
     return card ? [card] : [];
   });
 }

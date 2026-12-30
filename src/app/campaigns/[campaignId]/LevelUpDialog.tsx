@@ -111,6 +111,7 @@ import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { featChoice, withFeatChoice } from "@/lib/schemas/sheet";
 import { workshopClassList } from "@/lib/classes/workshop-registry";
 import { useLocale, useT, useTp } from "@/lib/locale";
+import { contentName } from "@/lib/content/names";
 
 
 // Guided level-up, one level at a time. The dialog gathers the CHOICES the
@@ -540,6 +541,7 @@ export function LevelUpDialog({
       : entry,
   );
   const hpPreview = levelUpHpPreview({
+    t,
     sheet,
     hitDie,
     method: hpMethod,
@@ -848,15 +850,17 @@ export function LevelUpDialog({
         textKey(name) !== textKey(named) &&
         ![...cantripList, ...cantripPicks].some((entry) => textKey(entry) === textKey(named));
       return owesNamed && remainingCantrips !== null && cantripPicks.length >= remainingCantrips - 1
-        ? { short: `${named} first`, long: `Your subclass's Spellcasting teaches ${named}: choose it as one of the new cantrips, then ${name} if there is room.` }
+        ? { short: t("{spell} first", { spell: contentName("spells", named, locale) }), long: t("Your subclass's Spellcasting teaches {spell}: choose it as one of the new cantrips, then {name} if there is room.", { spell: contentName("spells", named, locale), name: contentName("spells", name, locale) }) }
         : null;
     }
     if (isArcanumLevel(level) && level !== null) {
       const held = heldArcana.arcanum.find((entry) => poolLevelOf(entry) === level) ?? arcanumPickOf(level);
       return held
         ? {
-            short: "Arcanum chosen",
-            long: `${arcanumName(classChoice, level)} teaches one spell of level ${level}, and ${held} is yours.${heldArcana.open.includes(level) ? ` Untick it to choose ${name}.` : ""}`,
+            short: t("Arcanum chosen"),
+            long: heldArcana.open.includes(level)
+              ? t("{feature} teaches one spell of level {level}, and {spell} is yours. Untick it to choose {name}.", { feature: arcanumName(classChoice, level), level, spell: contentName("spells", held, locale), name: contentName("spells", name, locale) })
+              : t("{feature} teaches one spell of level {level}, and {spell} is yours.", { feature: arcanumName(classChoice, level), level, spell: contentName("spells", held, locale) }),
           }
         : null;
     }
@@ -948,7 +952,7 @@ export function LevelUpDialog({
       return;
     }
     if (classPickKeys.has(key)) {
-      setAnyNote(`${tile.name} is already chosen from the ${ownListName} list above. Untick it there to choose it here.`);
+      setAnyNote(t("{name} is already chosen from the {list} list above. Untick it there to choose it here.", { name: contentName("spells", tile.name, locale), list: ownListName }));
       return;
     }
     const refusal = anyRefusal(tile.name, tile.level === 0);
@@ -1099,7 +1103,7 @@ export function LevelUpDialog({
             </Dialog.Title>
             {/* Named, and a finger's size on a phone, as the other dialogs'
                 closes are (CharacterNotesDialog, LeadEditDialog). */}
-            <Dialog.Close aria-label="Close" className="pk-tap rounded p-1 text-stone-400 hover:bg-stone-900">
+            <Dialog.Close aria-label={t("Close")} className="pk-tap rounded p-1 text-stone-400 hover:bg-stone-900">
               <X className="size-4" />
             </Dialog.Close>
           </div>
@@ -1119,7 +1123,7 @@ export function LevelUpDialog({
                       ? t("The d{die}'s highest face", { die: result.die })
                       : t("The d{die}'s average, {value}", { die: result.die, value: fixedDieValue(result.die) })}
                 </span>
-                <span className="motion-pop font-mono text-lg text-amber-300">+{result.hpGained} HP</span>
+                <span className="motion-pop font-mono text-lg text-amber-300">+{result.hpGained} {t("HP")}</span>
               </div>
               {reachedLevel > targetLevel && targetLevel < 20 ? (
                 <p className="text-xs text-stone-400">{t("The experience already earns level {level} too; take it next, one level at a time.", { level: targetLevel + 1 })}</p>
@@ -1211,7 +1215,7 @@ export function LevelUpDialog({
                         {(
                           [
                             ["roll", t("Roll the d{die}", { die: hitDie }), t("{min} to {max} HP", { min: hpPreview.min, max: hpPreview.max })],
-                            ["average", t("Take the average instead"), `+${fixedGain} HP`],
+                            ["average", t("Take the average instead"), `+${fixedGain} ${t("HP")}`],
                           ] as const
                         ).map(([value, label, note]) => (
                           <button
@@ -1244,7 +1248,7 @@ export function LevelUpDialog({
                           : t("Hit points: the d{die}'s average, {value}, as this table plays", { die: hitDie, value: fixedDieValue(hitDie) })}
                         {conMod ? t(", {con} Constitution", { con: `${conMod > 0 ? "+" : ""}${conMod}` }) : ""}
                       </span>
-                      <span className="font-mono text-amber-400">+{fixedGain} HP</span>
+                      <span className="font-mono text-amber-400">+{fixedGain} {t("HP")}</span>
                     </div>
                   )}
                   {hpPreview.extras.length || after.primalChampion ? (
@@ -1435,17 +1439,11 @@ export function LevelUpDialog({
                       <p className="text-stone-300">
                         {/* Named for its kind ("a musical instrument"), as the
                             builder's tool panels name theirs. */}
-                        {chosenKlass?.name ?? classChoice} grants{" "}
                         {toolChoicesOpen.length === 1
-                          ? toolCount === 1
-                            ? `a ${toolChoicesOpen[0].label}`
-                            : `${toolCount} ${toolChoicesOpen[0].label}s`
-                          : toolCount === 1
-                            ? "a tool"
-                            : `${toolCount} tools`}{" "}
-                        of your choice. Pick {toolCount === 1 ? "it" : "them"}:
+                          ? tp("{class} grants a {tool} of your choice. Pick it:", "{class} grants {count} {tool}s of your choice. Pick them:", { class: chosenKlass?.name ?? classChoice, tool: t(toolChoicesOpen[0].label), count: toolCount })
+                          : tp("{class} grants a tool of your choice. Pick it:", "{class} grants {count} tools of your choice. Pick them:", { class: chosenKlass?.name ?? classChoice, count: toolCount })}
                       </p>
-                      <div className="stagger-pop flex flex-wrap gap-1.5" role="group" aria-label={`${chosenKlass?.name ?? classChoice} tool proficiency`}>
+                      <div className="stagger-pop flex flex-wrap gap-1.5" role="group" aria-label={t("{class} tool proficiency", { class: chosenKlass?.name ?? classChoice })}>
                         {toolOptions.map((tool) => {
                           const picked = toolPicks.some((entry) => textKey(entry) === textKey(tool));
                           const full = !picked && toolPicks.length >= toolCount;
@@ -1793,9 +1791,8 @@ export function LevelUpDialog({
                     ) : null}
                     {heldArcana.open.map((level) => (
                       <li key={`arcanum-${level}`}>
-                        <span className="text-amber-200">{arcanumName(classChoice, level)}: choose one level {level} warlock spell.</span>{" "}
-                        You cast it once without a spell slot, then again after a long rest. It does not count
-                        against your spells known.
+                        <span className="text-amber-200">{t("{feature}: choose one level {level} warlock spell.", { feature: arcanumName(classChoice, level), level })}</span>{" "}
+                        {t("You cast it once without a spell slot, then again after a long rest. It does not count against your spells known.")}
                       </li>
                     ))}
                     {anyGroup ? (

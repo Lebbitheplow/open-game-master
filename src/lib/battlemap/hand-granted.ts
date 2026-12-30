@@ -109,7 +109,7 @@ export function grantedAttackCards(sheet: CharacterSheet, turn: HandTurn, allowe
       // when the condition was set with no casting behind it (a storyteller's
       // set_condition leaves no meta) but the strike is a spell's own: its
       // icon is that spell's painting, which no spell is drawn with now.
-      ...(glyph ? { glyph, targetWords: "1 creature" } : {}),
+      ...(glyph ? { glyph, targetWords: t("1 creature") } : {}),
       target: "enemy",
       toHit,
       damage,
@@ -129,15 +129,15 @@ export function grantedAttackCards(sheet: CharacterSheet, turn: HandTurn, allowe
     cards.push(
       gated(
         card,
-        standingGate(sheet, turn, attack.bonusAction ? "bonus" : "attack"),
+        standingGate(sheet, turn, attack.bonusAction ? "bonus" : "attack", t),
         noBonus,
         rides
           ? null
           : attack.bonusAction
-            ? costGate("bonus", turn, sheet, `the ${attack.name} attack`)
+            ? costGate("bonus", turn, sheet, `the ${attack.name} attack`, t, t("the {attack} attack", { attack: attack.name }))
             : attack.wholeAction
-              ? costGate("action", turn, sheet, `the ${attack.name} attack`)
-              : attackGate(turn, allowed, sheet),
+              ? costGate("action", turn, sheet, `the ${attack.name} attack`, t, t("the {attack} attack", { attack: attack.name }))
+              : attackGate(turn, allowed, sheet, {}, t),
       ),
     );
   }
