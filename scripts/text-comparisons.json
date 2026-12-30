@@ -1124,6 +1124,7 @@
     "lib/content/option-reading-logic.ts#re-affix": [["english-source",2,"content-pack text read for what its reader left unread (the pack's English rows), so the misses are counted and listed"]],
     "lib/content/option-reading-logic.ts#re-word": [["english-source",1,"content-pack text read for what its reader left unread (the pack's English rows), so the misses are counted and listed"]],
     "lib/content/option-reading-logic.ts#toLowerCase": [["key",2,"slugs and class ids"]],
+    "lib/content/publication-locales.ts#str-list": [["key",2,"locale codes and content kind IDs for the available publication loaders"]],
     "lib/content/reading-logic.ts#str-list": [["key",1,"reading sources, sections and field names"]],
     "lib/content/spell-reading-logic.ts#RegExp i": [["english-source",3,"content-pack text read for what its reader left unread (the pack's English rows), so the misses are counted and listed"]],
     "lib/content/spell-reading-logic.ts#re-word": [["english-source",8,"content-pack text read for what its reader left unread (the pack's English rows), so the misses are counted and listed"]],
