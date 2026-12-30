@@ -13,7 +13,7 @@ import { playFieldOf } from "@/lib/worldforge/play-fields";
 import { isRulerTie } from "@/lib/world/ruler-logic";
 import { useT } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
-import { servesWord, tieKind } from "@/lib/worldforge/group-ties";
+import { tieKind } from "@/lib/worldforge/group-ties";
 
 // One link, made or edited. The other end is picked from the world's
 // entries, the words from WorldForge's own set (the family and chain words
@@ -60,7 +60,8 @@ export function LinkEditor({
   const ready = Boolean(target && label.trim());
   // Which of the groups a group serves comes first matters only once it
   // serves two (src/lib/worldforge/group-ties.ts): with one, that one is.
-  const servesGroup = servesWord(label) && from.shelf === "faction" && target?.shelf === "faction";
+  // A false belief is no tie, so it is never first.
+  const servesGroup = target !== null && tieKind({ from: from.ref, to: target.ref, label, veracity }) === "serves";
   const servesOthers = doc.links.some((other) => other.id !== link?.id && other.from === from.ref && other.to !== to && tieKind(other) === "serves");
   const offersFirst = servesGroup && servesOthers && hostOffers(capabilities, "groupTies");
 

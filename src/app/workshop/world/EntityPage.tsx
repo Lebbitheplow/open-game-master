@@ -36,7 +36,7 @@ import { useEditingHold } from "@/app/workshop/coauthors/useEditingHold";
 import { EditingNotice, LastEdited } from "@/app/workshop/coauthors/EditingNotice";
 import { readWrite } from "@/lib/load-state";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
-import { withoutFirst } from "@/lib/worldforge/group-ties";
+import { linksWith } from "@/lib/worldforge/group-ties";
 import { worldHandoutOf } from "@/lib/book/card-logic";
 import { HandoutDialog } from "@/app/workshop/print/HandoutDialog";
 import { ProvenanceLine } from "@/app/workshop/ProvenanceLine";
@@ -503,9 +503,7 @@ export function EntityPage({
             link={linking === "new" ? null : linking}
             atTable={atTable}
             onCancel={() => setLinking(null)}
-            // One group is served first: marking this one takes the mark
-            // off the group's other links.
-            onSave={(link) => saveLinks([...doc.links.filter((entry) => entry.id !== link.id).map((entry) => (link.first && entry.first && entry.from === link.from ? withoutFirst(entry) : entry)), link])}
+            onSave={(link) => saveLinks(linksWith(doc.links, link))}
           />
         ) : null}
         {linkRows.length ? ownRows : linking === null && !told.length ? <p className="text-xs text-stone-500">{t("No links yet.")}</p> : null}

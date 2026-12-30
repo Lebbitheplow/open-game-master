@@ -177,6 +177,16 @@ export function groupShelf(groups: ReadonlyArray<{ id: string; name: string; ran
   return { tree, ties };
 }
 
+// The world's links with one saved in the editor. One group is served first:
+// marking this link takes the mark off the group's others. Only a tie that
+// counts can be first, so a link saved as a false belief keeps no mark and
+// leaves the one the game reads where it is.
+export function linksWith<L extends TieLink & { id: string }>(links: readonly L[], saved: L): L[] {
+  const leads = saved.first === true && tieKind(saved) === "serves";
+  const rest = links.filter((link) => link.id !== saved.id);
+  return [...(leads ? rest.map((link) => (link.first && link.from === saved.from ? withoutFirst(link) : link)) : rest), saved.first && !leads ? withoutFirst(saved) : saved];
+}
+
 // A link with its "served first" mark taken off: another was marked.
 export function withoutFirst<L extends { first?: true }>(link: L): L {
   return Object.fromEntries(Object.entries(link).filter(([key]) => key !== "first")) as L;
