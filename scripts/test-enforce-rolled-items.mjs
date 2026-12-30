@@ -13,12 +13,15 @@
 // thing, and above that a creature's own weapon with a bonus and the
 // hoards' own list (hoard-logic.ts WONDERS).
 import assert from "node:assert/strict";
-import { openWorld, dice, clearDice, diceLog, hasPack } from "./lib/enforce-world.mjs";
+import { openWorld, dice, clearDice, diceLog } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { combatKit } from "./lib/enforce-combat.mjs";
 
 // The suites' worlds give nobody anything; this one is about the roll.
 process.env.ENEMY_ITEMS = "rolled";
+// And the lots are counted against the lists every server has, so an
+// installed content pack, which adds hundreds of things, is not read.
+process.env.CONTENT_DB_PATH = "/no/content/pack.sqlite";
 
 const { test: run, finish } = suite("test-enforce-rolled-items");
 // Every test leaves the table with no fight running, pass or fail.
@@ -42,6 +45,7 @@ const { draftFromCr } = await import("../src/lib/bestiary/monster-draft.ts");
 const { autoActSkippedEnemies } = await import("../src/lib/dm/encounter-tools.ts");
 const { deployTemplate } = await import("../src/lib/dm/encounter-templates.ts");
 const { WONDERS } = await import("../src/lib/dm/hoard-logic.ts");
+const { createHomebrew } = await import("../src/lib/db/homebrew.ts");
 const npcs = await import("../src/lib/db/npcs.ts");
 
 const world = await openWorld({ gameSettings: { dmMode: "ai" } });
@@ -185,10 +189,8 @@ await test("a rolled thing it cannot use is carried, named when it falls, and go
     const [item] = carried("Road Reeve");
     assert.equal(carried("Road Reeve").length, 1);
     assert.equal(item.use, undefined);
-    if (!hasPack) {
-      assert.deepEqual(lots, [6, 2, UNCOMMON.length, 20, 20]);
-      assert.equal(item.name, UNCOMMON[0]);
-    }
+    assert.deepEqual(lots, [6, 2, UNCOMMON.length, 20, 20]);
+    assert.equal(item.name, UNCOMMON[0]);
     return item.name;
   };
   const name = await thing();
@@ -344,6 +346,18 @@ await test("a creature the rule passes over throws no die, and a fight where not
   } finally {
     process.env.ENEMY_ITEMS = "rolled";
   }
+});
+
+await test("a catalog of more things than a d100 has faces still says which one it is", async () => {
+  // A content pack alone has some 180 common things and 400 uncommon ones;
+  // the table's own shelf stands in for it here.
+  for (let index = 1; index <= 120; index += 1) {
+    createHomebrew(world.owner.id, { kind: "item", name: `Charm ${String(index).padStart(3, "0")}`, data: { itemKind: "magic_item", rarity: "common" } });
+  }
+  partyAt(3);
+  const { lots } = await start(ROAD, [1, 2, 120]);
+  assert.deepEqual(lots, [20, 2, 120]);
+  assert.match(carried("Road Captain")[0].name, /^Charm \d{3}$/);
 });
 
 world.close();
