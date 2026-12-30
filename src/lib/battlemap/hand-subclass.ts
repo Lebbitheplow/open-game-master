@@ -132,6 +132,10 @@ const VICTIM: HandShares = { count: 2, unit: "creature", stack: false, min: 2, a
 // The kinds the engine resolves only on a creature in a fight.
 const FIGHT_ONLY = new Set<SpendDoes["kind"]>(["save_effect", "die_damage", "flourish", "swarm_push", "insight_contest", "reveal_defenses", "strip_memory"]);
 
+// The summons built out of a fight only: the steel defender is made as a long
+// rest ends, or rebuilt after the fight (src/lib/dm/summon-defender.ts).
+const BUILT_OUT_OF_A_FIGHT = [textKey("Steel Defender")];
+
 // The option an aim plays, or the spend's own.
 function aimDoes(does: SpendDoes, variant: string | undefined): SpendDoes {
   return does.kind === "variants" && variant ? (does.options[variant]?.does ?? does) : does;
@@ -520,6 +524,11 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
       // fight" out of one): shut until a fight is on.
       inFightOf(turn) === false && (aim.afterWeaponHit || spend.afterWeaponHit || spend.afterSpellDamage || FIGHT_ONLY.has(aimDoes(does, aim.variant).kind))
         ? { reason: t("{name} is used in a fight, on a creature in it.", { name: spend.name }), spent: false }
+        : null,
+      // Built out of a fight (the engine answers "it cannot be made in the
+      // middle of one"): shut while a fight is on.
+      does.kind === "summon" && BUILT_OUT_OF_A_FIGHT.includes(textKey(does.form)) && inFightOf(turn) === true
+        ? { reason: `${spend.name} is built at the end of a long rest, or rebuilt after the fight: not in the middle of one.`, spent: false }
         : null,
       // "A creature you can see": none while the holder is blinded.
       sightBound(aimDoes(does, aim.variant)) && sheet.conditions.some((entry) => isConditionNamed(entry, "blinded"))
