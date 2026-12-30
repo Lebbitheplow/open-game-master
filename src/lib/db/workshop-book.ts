@@ -1,5 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { campaignAppearance } from "@/lib/appearance-themes";
+import { isCustomThemeChoice } from "@/lib/custom-themes/client";
 import { getCampaignById } from "@/lib/db/campaigns";
 import { exportWorkshopBundle } from "@/lib/db/workshop-bundle-export";
 import { resolveMonster } from "@/lib/bestiary";
@@ -30,14 +32,20 @@ export function bookEntryRefusal(names: string[]): string {
   return `A book is for handing on, and it would print what you may only use yourself: ${names.join(", ")}. Leave out the parts that use it, or pick its licence under "Credit and licence" in the entry if you may share it.`;
 }
 
+// The visual theme the workshop is set to, or its genre's.
+function workshopTheme(workshopId: string): string {
+  const settings = getCampaignById(workshopId)?.gameSettings;
+  return isCustomThemeChoice(settings?.appearanceTheme) ? settings.appearanceTheme : campaignAppearance(settings);
+}
+
 // A workshop's things as the dialog lists them (book-pick-logic.ts). Read
 // through the export, so the list is what a book of everything would hold.
-export function workshopBookContents(workshopId: string): { items: BookItem[] } | { error: string; status: number } {
+export function workshopBookContents(workshopId: string): { items: BookItem[]; theme: string } | { error: string; status: number } {
   if (privateSourceOf(workshopId)) {
     return { error: BOOK_PRIVATE_REFUSAL, status: 403 };
   }
   const exported = exportWorkshopBundle(workshopId, { name: "Contents", blurb: "contents", inspiredBy: "contents", shelf: "used" }, { images: false });
-  return "error" in exported ? { error: exported.error, status: 400 } : { items: bookContentsOf(exported.bundle, exported.ids) };
+  return "error" in exported ? { error: exported.error, status: 400 } : { items: bookContentsOf(exported.bundle, exported.ids), theme: workshopTheme(workshopId) };
 }
 
 export type BookResult = { book: AdventureBook; skippedImages: number } | { error: string; status: number };

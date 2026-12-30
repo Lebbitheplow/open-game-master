@@ -35,8 +35,8 @@ async function pictureOf(src: string): Promise<BookAsset | null> {
 }
 
 export async function cardPdfBytes(card: PrintCard, input: { t: T; locale: Locale; size: CardSize }): Promise<Uint8Array> {
-  const [{ buildCardPdf }, typefaces] = await Promise.all([import("./card-pdf"), fonts(input.t)]);
-  const images = new Map<string, BookAsset>();
+  const [{ buildCardPdf }, typefaces, dress] = await Promise.all([import("./card-pdf"), fonts(input.t), import("./book-dress").then((module) => module.bookDress("card"))]);
+  const images = new Map(dress.images);
   if (card.kind === "handout" && card.image) {
     const asset = await pictureOf(card.image);
     if (asset) images.set(card.image, asset);
@@ -45,6 +45,7 @@ export async function cardPdfBytes(card: PrintCard, input: { t: T; locale: Local
     fonts: typefaces,
     rasterizer: systemRasterizer(),
     images,
+    look: dress.look,
     t: input.t,
     locale: input.locale,
     size: input.size,

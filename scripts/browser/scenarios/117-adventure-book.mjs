@@ -10,6 +10,8 @@
 //   - A thing ticked away that something still uses is named too.
 //   - A map made in the app, with no picture of its own, is painted into the
 //     book, and so is the region map.
+//   - The book wears a visual theme: the one its author made in the workshop
+//     to begin with, their picture and colours on its pages, or any other.
 //   - An older host that cannot choose makes the whole book at once, and one
 //     without the book route shows no button.
 import fs from "node:fs";
@@ -83,6 +85,13 @@ export default {
     // A workshop left behind is one more on the lead's shelf, which a later
     // scenario in the same shard reads as empty.
     try {
+      // A theme the author made here: gothic with their own corner and colours.
+      const uploaded = await api.post(`${base}/api/upload`, { data: { name: "corner.webp", type: "image/webp", dataUrl: `data:image/webp;base64,${fs.readFileSync(new URL("../../../public/assets/themes/fey/luna-moth-corner-v2.webp", import.meta.url)).toString("base64")}` } });
+      check(uploaded.ok(), `the author's corner (${uploaded.status()} ${(await uploaded.text()).slice(0, 200)})`);
+      const corner = (await uploaded.json()).url;
+      const look = await api.post(`${base}/api/workshops/${workshopId}/themes`, { data: { name: `Moth Market ${stamp}`, definition: { base: "gothic", colors: { surface: "#2a2440", accent: "#c0409a" }, art: { corner }, artDay: {} } } });
+      check(look.status() === 201, `a theme of the author's own (${look.status()} ${(await look.text()).slice(0, 200)})`);
+
       await t.open(`/workshop/${workshopId}?system=share`);
       const button = page.locator(`${root}button`, { hasText: "Download a PDF book" }).locator("visible=true").first();
       await eventually(() => button.count(), { timeoutMs: 30_000, label: "the PDF book button" });
@@ -158,6 +167,14 @@ export default {
         }
         await page.evaluate((value) => (document.documentElement.dataset.theme = value), theme);
       };
+      // ---- the theme it wears ----
+      const wears = dialog.locator('[data-testid="book-look"]');
+      const picker = wears.getByRole("button", { name: "Theme", exact: true });
+      await eventually(async () => (await picker.textContent())?.includes(`Moth Market ${stamp}`), { label: "the book opens on the theme made in this workshop" });
+      const themeBox = await laidOutBox(picker);
+      check(themeBox && themeBox.height >= 40, `a finger-sized picker (${themeBox?.height})`);
+      const served = [];
+      page.on("request", (request) => served.push(new URL(request.url()).pathname));
       await themed("book-everything");
 
       // ---- one story ----
@@ -175,6 +192,30 @@ export default {
       for (const words of ["Teeth for sale", "The cold cellar", "Mother Grell", "Shelves of jars", "The stock wakes", "Goblin", "The moths go out", "Goblin Market"]) check(one.text.includes(words), `the story's book says "${words}"`);
       check(!/brass|Oru|Salt Gate|salt gate|counting|Skeleton|Rain of ash|house world/i.test(one.text), `nothing of the other campaign (${one.text.match(/.{30}(brass|Oru|Salt Gate|counting|Skeleton|Rain of ash|house world).{20}/i)?.[0] ?? ""})`);
       check(one.pages.filter((sheet) => sheet.pictures.length).length >= 2, "the cellar and the region map are painted into it");
+      check(served.includes(corner), "the author's own corner is on its pages");
+
+      // Another theme, from the keyboard where there is one.
+      if (t.viewport === "desktop") {
+        await picker.focus();
+        await page.keyboard.press("Enter");
+      } else {
+        await t.tap(picker);
+      }
+      const list = page.getByRole("menu");
+      await eventually(() => list.isVisible(), { label: "the themes" });
+      check(/^\s*your own themes/i.test(await list.innerText()), `the author's own come first (${(await list.innerText()).slice(0, 80)})`);
+      await untilStill(page).catch(() => undefined);
+      await t.shot("book-themes");
+      const forge = list.getByRole("menuitemradio", { name: /^Deep Forge/ });
+      if (t.viewport === "desktop") {
+        await page.keyboard.type("Deep", { delay: 40 });
+        await eventually(() => forge.evaluate((node) => node === document.activeElement), { label: "a theme found by typing its name" });
+        await page.keyboard.press("Enter");
+      } else {
+        await t.tap(forge);
+      }
+      await eventually(async () => (await picker.textContent())?.includes("Deep Forge"), { label: "the theme is changed" });
+      if (t.viewport === "desktop") await eventually(() => picker.evaluate((node) => node === document.activeElement), { label: "focus is back on the picker" });
 
       // ---- by hand ----
       const maps = dialog.locator('[data-testid="book-group-map"]');
@@ -201,6 +242,7 @@ export default {
       check(doc.getTitle() === `Goblin Market ${stamp}`, `the PDF carries the book's title (${doc.getTitle()})`);
       const all = await read(file, "everything");
       check(["Mother Grell", "Captain Oru", "Rain of ash", "The house world"].every((words) => all.text.includes(words)), "the whole workshop is in the whole book");
+      check(served.some((path) => path.includes("/themes/forge/")), "it wears the theme picked for it");
       if (t.app) {
         // The download bridge reads the page's file in the page: a blob:
         // address sent to the host failed with "Failed to parse URL", and

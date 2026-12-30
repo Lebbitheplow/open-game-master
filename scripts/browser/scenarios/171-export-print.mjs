@@ -150,6 +150,9 @@ export default {
       await t.tap(dialog.locator('[data-testid="export-format-pdf"]'));
       await t.tap(dialog.locator("label", { hasText: `Moth Keeper ${stamp}` }).locator('[data-testid="export-entry"]'));
       await eventually(async () => /3 entries, as one PDF file/.test((await summary.textContent()) ?? ""), { label: "the summary for a PDF" });
+      const theme = dialog.locator('[data-testid="book-look"]').getByRole("button", { name: "Theme", exact: true });
+      await eventually(() => theme.isVisible(), { label: "the theme the PDF wears" });
+      check(((await theme.textContent()) ?? "").trim().length > 0, "it opens on a theme");
       await themed("export-pdf", '[data-testid="export-dialog"]');
       const bookFile = await saved(() => t.tap(dialog.locator('[data-testid="export-download"]')), "the collection as a PDF", "application/pdf");
       fs.writeFileSync(t.shotPath("collection").replace(/png$/, "pdf"), bookFile.bytes);

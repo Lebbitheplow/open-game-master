@@ -13,6 +13,7 @@ import { EXPORT_FORMAT_HINTS, EXPORT_FORMAT_INFO, EXPORT_FORMATS, type ExportEnt
 import { downloadOf, runExport, type ExportResult } from "@/lib/entry-export/export-run-logic";
 import { entryStatus, exportEntriesOf, type ShelfRow } from "@/lib/entry-export/shelf-entries-logic";
 import { KIND_GLYPHS } from "@/app/workshop/homebrew/HomebrewIcon";
+import { BookLookField, useBookLook } from "@/app/workshop/book/BookLook";
 import { GameIcon } from "@/components/ui/GameIcon";
 
 // "Export": the author's creatures and homebrew set as a PDF to read and
@@ -54,6 +55,7 @@ export function ExportDialog({
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [name, setName] = useState(title);
   const [credit, setCredit] = useState(author);
+  const look = useBookLook(null, open && format === "pdf");
   const [busy, setBusy] = useState(false);
   const [said, setSaid] = useState<{ text: string; error: boolean; n: number } | null>(null);
 
@@ -102,7 +104,7 @@ export function ExportDialog({
     try {
       if (format === "pdf") {
         const { downloadCollectionPdf } = await import("@/lib/book/collection-download");
-        const file = await downloadCollectionPdf(chosen, context, { t, locale });
+        const file = await downloadCollectionPdf(chosen, context, { t, locale, worn: look.worn });
         setSaid((before) => ({ text: t("Saved {name}.", { name: file }), error: false, n: (before?.n ?? 0) + 1 }));
         return;
       }
@@ -159,6 +161,12 @@ export function ExportDialog({
               {t("Author, as credited (optional)")}
               <input value={credit} onChange={(event) => setCredit(event.target.value.slice(0, 80))} className={cn(ui.input, "min-h-10")} />
             </label>
+          </div>
+        ) : null}
+
+        {format === "pdf" ? (
+          <div className="reveal">
+            <BookLookField choice={look} />
           </div>
         ) : null}
 

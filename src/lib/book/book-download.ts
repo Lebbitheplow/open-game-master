@@ -8,6 +8,7 @@ import { downloadBlob } from "@/lib/download";
 import { slugOf } from "@/lib/language/text-logic";
 import type { Locale } from "@/lib/i18n/translate";
 import { completeBook, type AdventureBook, type BookDrawnMap } from "./book-model";
+import type { WornTheme } from "./book-dress";
 import type { BookPick } from "./book-pick-logic";
 import type { BookAsset, BookFonts, Rasterizer } from "./book-pdf";
 import type { RGB } from "./book-type";
@@ -74,7 +75,7 @@ export function loadPicture(src: string): Promise<HTMLImageElement> {
   });
 }
 
-async function encoded(canvas: HTMLCanvasElement, format: "png" | "jpg"): Promise<BookAsset | null> {
+export async function encoded(canvas: HTMLCanvasElement, format: "png" | "jpg"): Promise<BookAsset | null> {
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, format === "png" ? "image/png" : "image/jpeg", 0.86));
   return blob ? { bytes: new Uint8Array(await blob.arrayBuffer()), format } : null;
 }
@@ -178,6 +179,8 @@ export async function downloadAdventureBook(input: {
   // What goes in; absent for the whole workshop.
   only?: BookPick | null;
   paint: MapPainter;
+  // The theme it wears; the one on screen without a choice.
+  worn?: WornTheme;
   t: T;
   locale: Locale;
   fallbackError: string;
@@ -193,8 +196,8 @@ export async function downloadAdventureBook(input: {
   }
   const book = completeBook(data.book);
   // pdf-lib and the layout load only when somebody asks for a book.
-  const [{ buildAdventureBookPdf }, typefaces] = await Promise.all([import("./book-pdf"), fonts(input.t)]);
-  const images = new Map<string, BookAsset>();
+  const [{ buildAdventureBookPdf }, typefaces, dress] = await Promise.all([import("./book-pdf"), fonts(input.t), import("./book-dress").then((module) => module.bookDress("book", input.worn))]);
+  const images = new Map(dress.images);
   for (const src of picturesOf(book)) {
     const asset = await redraw(src);
     if (asset) images.set(src, asset);
@@ -209,6 +212,7 @@ export async function downloadAdventureBook(input: {
     fonts: typefaces,
     rasterizer: systemRasterizer(),
     images,
+    look: dress.look,
     t: input.t,
     locale: input.locale,
     pageSize: paperOf(input.locale),

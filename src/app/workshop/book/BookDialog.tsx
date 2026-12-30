@@ -8,6 +8,7 @@ import { ui } from "@/lib/ui";
 import { useLocale, useT, useTp } from "@/lib/locale";
 import { missingOf, pickKey, pickOf, storiesOf, storyPick, untiedOf, type BookItem } from "@/lib/book/book-pick-logic";
 import { BookContents, itemName } from "./BookContents";
+import { BookLookField, useBookLook } from "./BookLook";
 
 // "Download a PDF book": what goes in it, then the book. A workshop may hold
 // the prep of several campaigns, so beside "Everything" each story on the
@@ -33,6 +34,8 @@ export function BookDialog({
   const tp = useTp();
   const locale = useLocale();
   const [items, setItems] = useState<BookItem[] | null>(null);
+  const [theme, setTheme] = useState("");
+  const look = useBookLook(theme ? { workshopId: campaignId, theme } : null);
   const [refusal, setRefusal] = useState("");
   const [attempt, setAttempt] = useState(0);
   const [ticked, setTicked] = useState<ReadonlySet<string>>(new Set());
@@ -43,13 +46,14 @@ export function BookDialog({
     let cancelled = false;
     void (async () => {
       const response = await fetch(`/api/campaigns/${campaignId}/dm/bundle/book`).catch(() => null);
-      const data = (await response?.json().catch(() => null)) as { items?: BookItem[]; error?: string } | null;
+      const data = (await response?.json().catch(() => null)) as { items?: BookItem[]; theme?: string; error?: string } | null;
       if (cancelled) return;
       if (!response?.ok || !data?.items) {
         setRefusal(data?.error ?? t("What this workshop holds could not be read. Try again."));
         return;
       }
       setItems(data.items);
+      setTheme(data.theme ?? "");
       setTicked(new Set(data.items.map((item) => pickKey(item.kind, item.id))));
     })();
     return () => {
@@ -100,6 +104,7 @@ export function BookDialog({
         manifest,
         only: pickOf(items, ticked),
         paint: paintBookMap,
+        worn: look.worn,
         t,
         locale,
         fallbackError: t("That could not be built.", { context: "share.error.build" }),
@@ -197,6 +202,8 @@ export function BookDialog({
                 </p>
               ) : null}
             </section>
+
+            <BookLookField choice={look} />
 
             <div className="flex flex-wrap items-center gap-2">
               <button type="button" onClick={() => void save()} disabled={busy || !ticked.size} aria-busy={busy} className={cn(ui.btnPrimary, "min-h-10")} data-testid="book-download">
