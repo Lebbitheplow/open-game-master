@@ -25,7 +25,7 @@
 // this directly.
 import type { EnemyAttack, EnemyStats } from "@/lib/bestiary/statblock";
 import { unnumbered } from "@/lib/dm/encounter-logic";
-import { attackReplaced, bareName, flatModifier, weaponDie, withWeaponWritten } from "@/lib/dm/kit-logic";
+import { attackReplaced, bareName, flatModifier, nameBonus, weaponDie, withWeaponWritten } from "@/lib/dm/kit-logic";
 import { BADLY_HURT } from "@/lib/dm/morale-logic";
 import type { PlacedItem } from "@/lib/dm/placed-items-logic";
 import { chargeRuleOf } from "@/lib/srd/item-charge-rules";
@@ -76,8 +76,10 @@ export function itemRole(row: CatalogRow): ItemRole {
 // with that very weapon when it has one (a captain's Longsword becomes a
 // Longsword +1), else the one the kit's rule would hand a weapon of that
 // kind (kit-logic.ts attackReplaced). Null when it has neither, or the
-// attack does more than its die: a wolf carries the sword in its pack.
-function attackFor(attacks: readonly EnemyAttack[], weapon: SrdWeapon): EnemyAttack | null {
+// attack does more than its die: a wolf carries the sword in its pack. Nor is
+// it written over a weapon as good or better: a Vila keeps its own +1 sword.
+function attackFor(all: readonly EnemyAttack[], weapon: SrdWeapon, bonus: number): EnemyAttack | null {
+  const attacks = all.filter((attack) => nameBonus(attack.name) < bonus);
   const own = attacks.filter((attack) => weaponNamed(bareName(attack.name))?.name === weapon.name && flatModifier(attack.damage) !== null);
   return attackReplaced(own, weapon) ?? attackReplaced(attacks, weapon);
 }
@@ -101,7 +103,7 @@ export function withCarried(stats: EnemyStats, rows: readonly CatalogRow[]): { s
       continue;
     }
     const written: ReturnType<typeof withWeaponWritten> =
-      role.role === "weapon" && armed === null ? withWeaponWritten(block, role.weapon, role.bonus, attackFor(block.attacks, role.weapon)) : null;
+      role.role === "weapon" && armed === null ? withWeaponWritten(block, role.weapon, role.bonus, attackFor(block.attacks, role.weapon, role.bonus)) : null;
     if (!written) {
       carried.push(item);
       continue;

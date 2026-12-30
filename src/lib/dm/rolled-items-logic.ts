@@ -29,7 +29,7 @@
 import type { EnemyStats } from "@/lib/bestiary/statblock";
 import { creatureTypeOf } from "@/lib/bestiary/creature-type";
 import { carriesCoin, WONDERS } from "@/lib/dm/hoard-logic";
-import { bareName, flatModifier, weaponDie } from "@/lib/dm/kit-logic";
+import { bareName, flatModifier, nameBonus, weaponDie } from "@/lib/dm/kit-logic";
 import type { PlacedItem } from "@/lib/dm/placed-items-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { bonusItemValue, magicItemValue, type PricedRarity } from "@/lib/srd/magic-item-value";
@@ -87,7 +87,8 @@ export type CatalogItem = { name: string; slug?: string; rarity: string; categor
 // common and so within every cap, and each weapon it already fights with at
 // the bonus this rarity means (SRD 5.1: +1 uncommon, +2 rare, +3 very
 // rare). The same attacks a placed weapon may be written over
-// (carried-logic.ts attackFor): one that does more than its die is left.
+// (carried-logic.ts attackFor): one that does more than its die is left, and
+// one that is as good already.
 const POTION = "Potion of Healing";
 
 export function inHand(stats: Pick<EnemyStats, "attacks">, rarity: PricedRarity): PlacedItem[] {
@@ -96,7 +97,7 @@ export function inHand(stats: Pick<EnemyStats, "attacks">, rarity: PricedRarity)
   const weapons = bonus
     ? stats.attacks.flatMap((attack) => {
         const weapon = weaponNamed(bareName(attack.name));
-        return weapon && weaponDie(weapon) && flatModifier(attack.damage) !== null ? [weapon.name] : [];
+        return weapon && weaponDie(weapon) && flatModifier(attack.damage) !== null && nameBonus(attack.name) < bonus ? [weapon.name] : [];
       })
     : [];
   return [...potion, ...[...new Set(weapons)].map((name) => ({ name: `${name} +${bonus}` }))];

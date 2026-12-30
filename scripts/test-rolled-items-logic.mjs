@@ -114,6 +114,12 @@ test("what it would use: a Potion of Healing at every rarity, and its own weapon
   }
 });
 
+test("a creature whose own weapon is that good already is not found with another like it", () => {
+  const vila = { ...block(), attacks: [{ name: "+1 Shortsword", toHit: 9, damage: "1d6+6", type: "piercing", mode: "melee", reach: 5 }] };
+  assert.deepEqual(inHand(vila, "uncommon"), [{ name: "Potion of Healing" }]);
+  assert.deepEqual(inHand(vila, "rare"), [{ name: "Potion of Healing" }, { name: "Shortsword +2" }]);
+});
+
 test("what it would only carry, with no content pack: the hoards' own list, by its rarity", () => {
   const names = (rarity) => inPack([], rarity).map((item) => item.name);
   for (const rarity of ["uncommon", "rare", "very rare"]) {
