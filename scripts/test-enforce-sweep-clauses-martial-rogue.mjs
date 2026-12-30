@@ -82,6 +82,25 @@ const sneakDice = (level) => Math.ceil(level / 2);
     assert.equal(out.ok, true, out.error);
     assert.equal(sheet(thief).currentHp, before, `the spell had no effect on the rogue: ${show(out)}`);
     assert.ok(sheet(thief).conditions.some((entry) => /stolen spell \(burning hands\)/i.test(entry)), `the rogue knows the spell: ${sheet(thief).conditions.join(", ")}`);
+    // "And the creature can't cast it": a second casting is refused, and one
+    // of its other spells is not; a Counterspell has nothing to answer.
+    kit.setEnemy(enemy.id, { stats: { spells: ["Burning Hands", "Thunderwave"] } });
+    const hold = { characterId: thief.id, casterEnemyId: enemy.id, level: 1, saveAbility: "dex", dc: 15, damage: "1d6", damageType: "fire" };
+    const still = sheet(thief).currentHp;
+    for (const [tool, args] of [["cast_at_player", hold], ["aoe_damage", { ...hold, characterId: undefined, characterIds: [thief.id] }]]) {
+      const again = await forced([20, 1], () => world.invoke(tool, { ...args, spell: "Burning Hands" }));
+      assert.equal(again.ok, false, `${tool}: the creature cast the stolen spell: ${show(again)}`);
+      assert.match(again.error, /was stolen from .* cannot cast it until the 8 hours are up/, tool);
+    }
+    assert.equal(sheet(thief).currentHp, still, "the refusal hurt the rogue");
+    const { checkCasting } = await import("../src/lib/dm/casting-answered.ts");
+    assert.match(checkCasting({ encounter: world.encounter(), sheet: sheet(thief), targetEnemyId: enemy.id, spell: "Burning Hands" }).error, /so it is not casting it\. Nothing was spent\./);
+    // Its next turn: the one it has just had went on the casting that was stolen.
+    kit.freshRound();
+    const next = world.encounter();
+    kit.saveEncounter({ ...next, turnIndex: Math.max(0, next.order.findIndex((entry) => entry.kind !== "pc")), turnBudget: null });
+    const other = await forced([20, 1], () => world.invoke("cast_at_player", { ...hold, spell: "Thunderwave", saveAbility: "con", damageType: "thunder" }));
+    assert.equal(other.ok, true, `its other spell: ${other.error}`);
     // "You know it and can cast it with your spell slots": every cast of it
     // was refused as a spell the rogue does not know.
     kit.giveTurn(thief.id);
@@ -94,6 +113,18 @@ const sneakDice = (level) => Math.ceil(level / 2);
     const struck = await forced(2, () => world.invoke("aoe_damage", { casterCharacterId: thief.id, spell: "Burning Hands", level: 1, enemyIds: [enemy.id] }));
     assert.equal(struck.ok, true, `and through the area tool: ${show(struck)}`);
     assert.equal(firstSlots(), 2);
+    // The spell is the rogue's for the 8 hours, whatever becomes of its
+    // caster: killed, and the fight over, they still know it.
+    kit.setEnemy(enemy.id, { currentHp: 1 });
+    kit.freshTurn();
+    world.patch(thief.id, { spellcasting: { ...sheet(thief).spellcasting, slots: { ...sheet(thief).spellcasting.slots, 1: { max: 4, used: 1 } } } });
+    const slain = await forced(2, () => world.invoke("aoe_damage", { casterCharacterId: thief.id, spell: "Burning Hands", level: 1, enemyIds: [enemy.id] }));
+    assert.equal(slain.ok, true, slain.error);
+    if (world.encounter()) await world.invoke("end_encounter", { outcome: "victory" });
+    assert.ok(spellNames(sheet(thief)).includes("Burning Hands"), `lost with its caster: ${sheet(thief).conditions.join(", ")}`);
+    const { conditions, conditionMeta } = sheet(thief);
+    await stage(thief);
+    world.patch(thief.id, { conditions, conditionMeta });
     // No slot, no cast: the theft lends the spell, not a casting of it.
     kit.freshTurn();
     const casting = sheet(thief).spellcasting;

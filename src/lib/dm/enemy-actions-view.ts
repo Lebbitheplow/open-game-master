@@ -21,6 +21,8 @@ import { findMonsterAbility } from "@/lib/dm/monster-abilities";
 import { regainBlockedBy } from "@/lib/dm/vitals-logic";
 import { zoneRowFor } from "@/lib/battlemap/zones-spells";
 import { textKey } from "@/lib/language/text-logic";
+import { spellWasStolen } from "@/lib/srd/stolen-spells";
+import { spellNamesOf } from "@/lib/srd/spell-facts";
 
 // What an enemy can do on its turn, for the person running it (issue #108).
 //
@@ -381,7 +383,7 @@ function routeView(
   const ability = saveStep ? findMonsterAbility(stats, saveStep.ability) : null;
   const moveStep = route.steps.find((step): step is Extract<LegendaryStep, { kind: "move" }> => step.kind === "move");
   const spellStep = route.steps.find((step): step is Extract<LegendaryStep, { kind: "spell" }> => step.kind === "spell");
-  const spells = spellStep ? spellChoices(stats, spellStep.cantrip) : undefined;
+  const spells = spellStep ? spellChoices(stats, spellStep.cantrip).filter((name) => !spellWasStolen(enemy.conditions, spellNamesOf(name))) : undefined;
   // Its ability keeps its own limits (a recharge), which the call after the
   // spend would refuse with the action already gone.
   const held = ability ? (abilityRefusal(enemy.displayName, ability, ledger, { turn: turnKey(encounter), round: encounter.round })?.error ?? null) : null;
