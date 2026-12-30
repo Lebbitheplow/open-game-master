@@ -3,7 +3,7 @@
 import { borrowerReactors, companionReactors, gmTurnCompanion, gmTurnDominated, initiativeCharacter, offTurnReactors, selectedCharacter } from "@/lib/player-characters";
 
 import { ChevronDown, CircleHelp, SlidersHorizontal } from "lucide-react";
-import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { CSSProperties, Dispatch, RefObject, SetStateAction } from "react";
 import { flushSync } from "react-dom";
 import { cn } from "@/lib/cn";
@@ -529,7 +529,9 @@ function HandInner({
   // group or the other cards open, the Hand being customized, its help asked
   // for), which keeps it out, and whether it is still the drawer's.
   const beatEnd = useRef({ busy: false, drawer: false });
-  useEffect(() => {
+  // In the layout phase, so the flush that clears a played card writes it too: a
+  // passive effect came after the beat's end when both timers were due at once.
+  useLayoutEffect(() => {
     beatEnd.current = { busy: Boolean(pickedId || readId || openGroupId || moreOpen || arranging || tutorialAsked), drawer };
   }, [pickedId, readId, openGroupId, moreOpen, arranging, tutorialAsked, drawer]);
   const showTutorial = !boardNative && !collapsed && (tutorialAsked || (tutorialFinished === false && myTurn));
