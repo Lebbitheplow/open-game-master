@@ -870,6 +870,14 @@ export const SERVER_FEATURES = {
   // its entry, src/lib/worldforge/company.ts). An older host drops them
   // unread, so the pickers on its page wait for this flag.
   factionLeadWays: true,
+  // Two ties between groups that the game reads (the factions design, step
+  // 1): a group serves another, one of them first, or is a member of one.
+  // The Factions shelf is drawn as a tree by who serves whom first, and a
+  // group with no fighting style of its own takes the one of the group it
+  // serves (src/lib/worldforge/group-ties.ts). An older host reads a link's
+  // "served first" mark as nothing and sends no tree, so the shelf stays a
+  // list there and the mark is not offered.
+  groupTies: true,
   // Take out of the fight and its Undo (/encounter/take-out,
   // src/lib/dm/fight-removal.ts), with the creatures that can be put back in
   // the fight's `takenOut`. An older host has no such route, so its entries

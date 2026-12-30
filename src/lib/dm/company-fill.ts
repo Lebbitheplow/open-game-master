@@ -10,6 +10,8 @@ import type { FitWant } from "@/lib/workshop/fit-fight-logic";
 import { companyLeadWaysOf, companyOf, companyTacticsOf, keepsCompany } from "@/lib/worldforge/company";
 import { readFightSource, type FightSource } from "@/lib/dm/fight-prep-logic";
 import { parseRef } from "@/lib/worldforge/model";
+import { servesChain } from "@/lib/worldforge/group-ties";
+import { nearestLeadWays } from "@/lib/dm/lead-ways-logic";
 import { byName } from "@/lib/language/text-logic";
 
 // "Fill from faction" on a prepared fight (issue #1500, part 2): the
@@ -41,8 +43,23 @@ function sourceOf(campaignId: string, ref: string): CompanySource | null {
 export function fightSource(campaignId: string, ref: string): FightSource | null {
   if (!ref || !hasWorldDoc(campaignId)) return null;
   const source = sourceOf(campaignId, ref);
-  const entry = source ? getWorldDoc(campaignId).entries[ref] : null;
-  return source ? readFightSource({ name: source.name, tactics: companyTacticsOf(entry), leadWays: companyLeadWaysOf(entry) }) : null;
+  if (!source) return null;
+  // A group's own word first, then that of the groups it serves, nearest
+  // first (the factions design, step 1: "Fighting style is inherited, and a
+  // group's own always wins"), one fact at a time: the text of how they
+  // fight, and each of the three answers on how they are led. A hidden tie
+  // passes it down as a known one does: nobody is shown where it came from,
+  // and the line the storyteller reads still names the fight's own group.
+  // A god in the chain keeps no style and gives none; the chain goes on
+  // through it. A culture serves nobody.
+  const doc = getWorldDoc(campaignId);
+  const nameOf = (other: string) => sourceOf(campaignId, other)?.name ?? getFaction(parseRef(other)?.id ?? "")?.name ?? other;
+  const line = [ref, ...(source.kind === "faction" ? servesChain(doc.links, ref, nameOf).filter((other) => sourceOf(campaignId, other)) : [])].map((other) => doc.entries[other]);
+  return readFightSource({
+    name: source.name,
+    tactics: line.map(companyTacticsOf).find(Boolean) ?? "",
+    leadWays: nearestLeadWays(line.map(companyLeadWaysOf)),
+  });
 }
 
 export function companySources(campaignId: string): CompanySource[] {

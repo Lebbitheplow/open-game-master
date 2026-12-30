@@ -287,6 +287,18 @@ test("every row has its own id", () => {
   assert.equal(ids.length, health.counts.contradictions + health.counts.looseEnds);
 });
 
+test("between groups with no people: an alliance has its member group, and a liege is not peopled by its vassal", () => {
+  const groups = [faction("g", "The Guild"), faction("a", "The Alliance"), faction("v", "The Vassal"), faction("l", "The Liege")];
+  const empty = (links) => names(worldHealth(world({ links }), groups), "empty-faction").sort();
+  assert.deepEqual(empty([]), ["The Alliance", "The Guild", "The Liege", "The Vassal"]);
+  // An alliance of groups is not empty; the group in it still has nobody.
+  assert.deepEqual(empty([link("l1", "faction:g", "member of", "faction:a")]), ["The Guild", "The Liege", "The Vassal"]);
+  // Serving gives no one to either: "serves" is a tie the game reads
+  // (src/lib/worldforge/group-ties.ts), and not a word for belonging.
+  assert.deepEqual(empty([link("l2", "faction:v", "serves", "faction:l")]), ["The Alliance", "The Guild", "The Liege", "The Vassal"]);
+  assert.deepEqual(empty([link("l2", "faction:v", "serves", "faction:l", { first: true })]), ["The Alliance", "The Guild", "The Liege", "The Vassal"]);
+});
+
 test("a world at the document's caps is read in one pass", () => {
   const cast = [];
   const links = [];

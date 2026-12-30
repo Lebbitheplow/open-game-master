@@ -624,6 +624,87 @@ for (const table of TABLES) {
   });
 }
 
+// A fighting style from above (the factions design, step 1: "Fighting style
+// is inherited, and a group's own always wins"): the busiest table in a
+// prepared fight that names a vassal with no word of its own, which serves,
+// by a hidden tie, an overlord that says how it fights at full length and
+// how its sides are led. The server walks the chain when the fight begins;
+// the call carries the one line a fight's faction already had (the
+// faction-in-a-fight row above), under the vassal's name, and no tool, no
+// field and no other word for where it came from. What the line costs is
+// read off this call, with and without it.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
+  const { applyTemplateExtras } = await import("../src/lib/dm/template-apply.ts");
+  const { createWorldEntity, getWorldDoc, saveWorldDoc } = await import("../src/lib/db/world-forge.ts");
+  const { readLink } = await import("../src/lib/worldforge/model.ts");
+  const { sourceTacticsLine } = await import("../src/lib/dm/fight-prep-logic.ts");
+  const { COMPANY_TACTICS_MAX } = await import("../src/lib/worldforge/company.ts");
+  const { listEnemies } = await import("../src/lib/db/encounters.ts");
+  const { sideLeadWays } = await import("../src/lib/dm/lead-ways.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const name = "The Sworn Company of the Ashen Ford and its Outriders of the Far Bank".slice(0, 80).trimEnd();
+  const tactics = `${"Hold the ford behind shields while the slingers work the far bank, and break for the boats ".repeat(3)}`.slice(0, COMPANY_TACTICS_MAX - 1).trimEnd().concat(".");
+  const line = sourceTacticsLine({ name, tactics });
+  const inJson = JSON.stringify(line).slice(1, -1);
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  const vassal = createWorldEntity(tableWorld.campaignId, { typeId: "t_faction", name, tagline: "They hold the crossing." });
+  const lord = createWorldEntity(tableWorld.campaignId, { typeId: "t_faction", name: "The River Crown", tagline: "It rules the river.", tactics, leadWays: { shows: "found", stands: "front", falls: "next" } });
+  const doc = getWorldDoc(tableWorld.campaignId);
+  saveWorldDoc(tableWorld.campaignId, { ...doc, links: [...doc.links, readLink({ id: "l_serves", from: vassal.entity?.ref, to: lord.entity?.ref, label: "serves", veracity: "hidden" })] });
+  applyTemplateExtras(
+    tableWorld.campaign(),
+    tableWorld.owner.id,
+    insertEncounterTemplate({
+      campaignId: tableWorld.campaignId,
+      name: "The ford",
+      enemies: busiest.fight,
+      battlefield: "",
+      map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null },
+      notes: "",
+      extras: { source: vassal.entity?.ref },
+      createdByUserId: tableWorld.owner.id,
+    }),
+  );
+  const answers = sideLeadWays(tableWorld.encounter(), listEnemies(tableWorld.encounter().id));
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+  tableWorld.close();
+  const sent = first ? JSON.stringify(first.messages) : "";
+  const carries = sent.includes(inJson);
+  const rest = sent.split(inJson).join("");
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const added = need !== null && carries ? need - requestTokens(JSON.parse(rest), first.tools) : null;
+  const said = estimateTokens(line);
+  // A tie as a row, a view or a card would carry it, and the engine's words for it.
+  const told = ["serves", "servesFirst", "serves_first", "member of", "prepared_source", "groupTies", 'first\\":'].filter((words) => rest.includes(words));
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((field) => /serves|memberOf|member_of|overlord|inherit|groupTie/i.test(field)) : [];
+  const spare = need === null ? null : window - REPLY_FLOOR - need;
+  budgetLines.push(
+    `48K trimmed, four heroes in a prepared fight that names a vassal whose overlord says how they fight at full length (${tactics.length} characters, a name of ${name.length}): call ${need} tokens (${added} of them the one line, itself ${said}, the same a faction's own text costs; 0 for the tie), ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:inherited-fighting-style", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(vassal.entity && lord.entity, "the groups were not made");
+    assert.equal(carries, true, "how the overlord fights is in the first call of the turn, under the vassal's name");
+    assert.equal(rest.includes("slingers work the far bank"), false, "it is said once, in its own line");
+    assert.deepEqual(answers, { shows: "found", stands: "front", falls: "next" }, "the engine reads the overlord's answers on this table's fight");
+    assert.deepEqual(told, [], "the call says something of the tie");
+    assert.deepEqual(fields, [], "the tie is no tool and no field of one");
+    assert.ok(added !== null && added > 0 && added <= said + 16, `the line added ${added} tokens to the call; the line itself is ${said}`);
+    assert.ok(spare >= 1_500, `with the line the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
+
 // Mixed kit and the prize (issue 1500, part 3): the busiest table against
 // four copies of a Workshop creature armed from its author's list. The kit is
 // the engine's own: the storyteller gets no tool, no field and no word for

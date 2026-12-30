@@ -35,6 +35,7 @@ import { useEditingHold } from "@/app/workshop/coauthors/useEditingHold";
 import { EditingNotice, LastEdited } from "@/app/workshop/coauthors/EditingNotice";
 import { readWrite } from "@/lib/load-state";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { withoutFirst } from "@/lib/worldforge/group-ties";
 import { worldHandoutOf } from "@/lib/book/card-logic";
 import { HandoutDialog } from "@/app/workshop/print/HandoutDialog";
 import { ProvenanceLine } from "@/app/workshop/ProvenanceLine";
@@ -242,6 +243,7 @@ export function EntityPage({
         <EntityAvatar entity={other} type={typeOf(doc, other)} size="size-5" />
         {other.name}
         {link.rank ? <span className="text-stone-500">({link.rank})</span> : null}
+        {link.first ? <span className="text-stone-500" data-testid="world-link-first-mark">({t("first")})</span> : null}
       </button>
       {link.veracity === "hidden" ? <Lock className="size-3 text-red-400" aria-label={t("Hidden truth")} /> : null}
       {link.veracity === "believed" ? <Theater className="size-3 text-violet-300" aria-label={t("False belief")} /> : null}
@@ -488,7 +490,9 @@ export function EntityPage({
             link={linking === "new" ? null : linking}
             atTable={atTable}
             onCancel={() => setLinking(null)}
-            onSave={(link) => saveLinks([...doc.links.filter((entry) => entry.id !== link.id), link])}
+            // One group is served first: marking this one takes the mark
+            // off the group's other links.
+            onSave={(link) => saveLinks([...doc.links.filter((entry) => entry.id !== link.id).map((entry) => (link.first && entry.first && entry.from === link.from ? withoutFirst(entry) : entry)), link])}
           />
         ) : null}
         {linkRows.length ? ownRows : linking === null && !told.length ? <p className="text-xs text-stone-500">{t("No links yet.")}</p> : null}
