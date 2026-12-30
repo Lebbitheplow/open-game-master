@@ -592,6 +592,12 @@ export function handleAoeDamage(
     if (args.damage === undefined && !prepared.condition && !(prepared.strain && tracksPlayed(campaign)) && !prepared.hitPointPool && !zoneRowFor(prepared.name)) {
       return { error: `${prepared.name} forces no save with damage or a condition on ${prepared.enemy.displayName}'s block; narrate what it does, or use its attacks.`, retry: true };
     }
+    // Asked before it pays: a block that lists nothing keeps the caller's
+    // dice, and dice the server cannot read cost the creature its action.
+    const unread = prepared.hitPointPool ? null : areaEffectProblem(args.damage, Boolean(prepared.condition || (prepared.strain && tracksPlayed(campaign)) || laysCondition || areaOnly));
+    if (unread) {
+      return unread;
+    }
     // One breath, one cone: everyone caught fits one placement of the shape
     // the block prints (src/lib/dm/aoe-shape.ts).
     const area = laidArea = args.enemyAbility ? abilityAreaShape(prepared.enemy.stats, args.enemyAbility) : args.spell ? spellAreaShape(args.spell, spellAuthorsFor(campaign)) : null;
@@ -642,8 +648,8 @@ export function handleAoeDamage(
   if (plan?.mech?.hitPointPool) {
     return aoePool(campaign, encounter.id, plan, enemyTargets, corrections);
   }
-  if (!plan) {
-    const problem = areaEffectProblem(args.damage, Boolean(enemyUse?.condition || (enemyUse?.strain && tracksPlayed(campaign)) || laysCondition || areaOnly));
+  if (!plan && !enemyUse) {
+    const problem = areaEffectProblem(args.damage, Boolean(laysCondition || areaOnly));
     if (problem) {
       return problem;
     }
