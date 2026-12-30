@@ -88,7 +88,7 @@ test("a group the scene does not touch gets a short line: who it is to the party
   const block = renderFactionsForPrompt(all, { a: -2 }, true, { named: new Map(), settle: [], scene: new Set() });
   const [gang, guild] = linesOf(block);
   assert.equal(gang, "- The Gang (neutral to the party; the party is disliked to them, -2) | power 3/5 in a street or village | the party has not heard of it");
-  assert.equal(guild, "- The Guild (neutral to the party; the party is unknown to them, +0) | power 3/5");
+  assert.equal(guild, "- The Guild (neutral to the party, +0) | power 3/5");
   assert.doesNotMatch(block.split("\n").slice(1).join("\n"), /GOAL|keeps to its own business/);
 });
 
@@ -119,13 +119,27 @@ test("a god a character has favour with matters though it is nobody's patron", (
   assert.match(renderFactionsForPrompt(all, {}, true, { named: new Map(), settle: [], scene: new Set() }, gods), /GOAL \(GM-only\)/);
 });
 
+test("a long shelf: a served god and the groups the party has standing with come before strangers, and each whole line past the first takes a stranger's place, never theirs", () => {
+  const strangers = Array.from({ length: 12 }, (_, index) => faction(`s${index}`, `Stranger ${index}`));
+  const all = [...strangers, faction("owed", "The Owed"), faction("feared", "The Feared"), faction("god", "Tide Mother", { kind: "deity" })];
+  const gods = { favour: {}, patrons: { hero: "god" }, characters: [{ id: "hero", name: "Kara" }] };
+  const block = (scene) => linesOf(renderFactionsForPrompt(all, { owed: 3, feared: -4 }, true, { named: new Map(), settle: [], scene: new Set(scene) }, gods)).map((line) => line.slice(2).split(" (")[0]);
+  assert.deepEqual(block([]).slice(0, 4), ["Tide Mother", "The Feared", "The Owed", "Stranger 0"], "what stands between them is listed, however late it was written");
+  assert.equal(block([]).length, 12);
+  assert.equal(block(["s0", "s1", "s2"]).length, 9, "four whole lines: three strangers fewer");
+  assert.equal(block(["s0", "s1", "s2", "s3", "s4"]).length, 9, "and never more than three");
+  const crowded = block(strangers.slice(0, 9).map((one) => one.id));
+  assert.deepEqual(crowded.slice(9), ["Tide Mother", "The Feared", "The Owed"], "nobody the party has dealt with is left out for room");
+  assert.match(renderFactionsForPrompt(all, { owed: 3 }, true, { named: new Map(), settle: [], scene: new Set() }, gods), /The Owed \(neutral to the party; the party is trusted to them, \+3\)/);
+});
+
 test("the block never has more lines than before, and every short line is shorter than the whole one it replaces", () => {
   const all = Array.from({ length: 20 }, (_, index) => faction(`f${index}`, `Group ${index}`, { reach: FACTION_REACHES[index % 5] }));
   const attention = { named: new Map([["f17", 2]]), settle: [] };
   const before = renderFactionsForPrompt(all, {}, true, attention);
   const after = renderFactionsForPrompt(all, {}, true, { ...attention, scene: new Set(["f19"]) });
   assert.equal(linesOf(before).length, 12);
-  assert.equal(linesOf(after).length, 12, "still the twelve that matter most, no more");
+  assert.equal(linesOf(after).length, 11, "two whole lines and nine short");
   assert.ok(after.length < before.length);
   assert.match(linesOf(after)[0], /^- Group 19 .*GOAL/, "the scene's own group is listed, though twenty are on the shelf");
   assert.match(linesOf(after)[1], /^- Group 17 .*GOAL/);

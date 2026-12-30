@@ -2762,6 +2762,7 @@
     "lib/overworld/azgaar-json.ts#str-includes": [["key",2,"Azgaar route group ids (protocol)"]],
     "lib/overworld/azgaar-json.ts#str-list": [["key",5,"the field names of Azgaar's JSON export (protocol)"]],
     "lib/overworld/kingdoms.ts#toLowerCase": [["key",1,"a \"#rrggbb\" colour"]],
+    "lib/overworld/kingdoms.ts#re-word": [["english-source",1,"the \"Kingdom 3\" azgaar.ts writes, in English, for a state its file left unnamed"]],
     "lib/overworld/kingdoms.ts#str-eq": [["key",1,"the sea's terrain code"]],
     "lib/overworld/kingdoms.ts#str-list": [["key",1,"the eight compass points (fixed choice)"]],
     "lib/overworld/features.ts#str-eq": [["key",1,"path kinds and label sizes (fixed choice)"]],

@@ -128,3 +128,13 @@ export function lawRefusal(
   if (ruler.honours.some((deed) => deedVerdict(companion.values, deed, "serious").broken.length > 0)) return "values";
   return null;
 }
+
+// A place's ruler in a sentence, from what its entry shows (world-forge.ts
+// ruledFacts): who, and where that was said when it is not the place's own
+// tie. For the readers that answer from a place's card alone: Ask and the
+// storyteller's search_lore. "" for a place nobody rules.
+export function ruledSentence(table: Readonly<Record<string, unknown>> | undefined): string {
+  if (!table?.ruledBy) return "";
+  const within = table.ruledWithin ? `, as part of ${table.ruledWithin}` : table.ruledOnMap ? `, as land of ${table.ruledOnMap} on the region map` : "";
+  return `Ruled by ${table.ruledBy}${within}.`;
+}

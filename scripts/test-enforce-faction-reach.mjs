@@ -11,6 +11,7 @@ import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { combatKit } from "./lib/enforce-combat.mjs";
+import { fakeModel, reply } from "./lib/enforce-narrator.mjs";
 import { read } from "./lib/table-reader.mjs";
 
 const { test, finish } = suite("test-enforce-faction-reach");
@@ -32,7 +33,8 @@ const { exportWorkshopBundle, importWorkshopBundle } = await import("../src/lib/
 const { readBundle } = await import("../src/lib/workshop/bundle.ts");
 const { compileToPack } = await import("../src/lib/workshop/to-pack.ts");
 const { factionsBlockFor } = await import("../src/lib/dm/faction-attention.ts");
-const { insertKnownLocation, upsertCurrentLocation } = await import("../src/lib/db/locations.ts");
+const { insertKnownLocation, setLocationParent, upsertCurrentLocation } = await import("../src/lib/db/locations.ts");
+const { readLink } = await import("../src/lib/worldforge/model.ts");
 const { changePlace } = await import("../src/lib/world/place-changes.ts");
 
 world.addHero({ name: "Kara", class: "fighter", level: 5, maxHp: 80 });
@@ -93,6 +95,15 @@ await test("an entry made of a type that says a reach starts with it; one made o
   assert.equal(getWorldDoc(world.campaignId).types.find((type) => type.id === "t_house").reach, "region");
 });
 
+await test("a group turned into a god has no reach, on its page and to the storyteller, and can be given one when it is a group again", () => {
+  const cult = insertFaction(world.campaignId, { name: "The Ashen Choir", power: 2, reach: "region" });
+  assert.equal(updateFaction(cult.id, { kind: "deity" }).reach, "");
+  assert.equal(worldView(world.campaignId).entities.find((entity) => entity.name === "The Ashen Choir").table.reach, undefined);
+  assert.doesNotMatch(lineOf(factionsBlockFor(world.campaignId), "The Ashen Choir"), /in a region/);
+  assert.equal(updateFaction(cult.id, { kind: "faction", reach: "region" }).reach, "region");
+  getDatabase().prepare(`DELETE FROM factions WHERE id = ?`).run(cult.id);
+});
+
 await test("reach and a type's starting reach come through a WorldForge file, a campaign's copy and a workshop bundle; a pack says it left them", () => {
   const file = JSON.parse(JSON.stringify(exportWorldForge(world.campaignId)));
   assert.equal(file.entities.find((entity) => entity.name === "The Amber Empire").odmReach, "world");
@@ -119,6 +130,7 @@ await test("reach and a type's starting reach come through a WorldForge file, a 
   assert.equal(bundle.factions.find((faction) => faction.name === "The Wharf Rats").reach, "city");
   const landed = importWorkshopBundle(world.addUser("taker").id, bundle);
   assert.deepEqual([byName(landed.workshopId, "The Wharf Rats")?.reach, byName(landed.workshopId, "The Toll Guild")?.reach], ["city", ""], "through a bundle");
+  assert.equal(getWorldDoc(landed.workshopId).types.find((type) => type.name === "House or family")?.reach, "region", "and the type's starting reach with it");
   // A bundle written before this step has no reach on its factions.
   const older = readBundle(JSON.stringify({ ...exported.bundle, factions: exported.bundle.factions.map((faction) => Object.fromEntries(Object.entries(faction).filter(([key]) => key !== "reach"))) })).bundle;
   assert.ok(older.factions.every((faction) => faction.reach === ""));
@@ -130,9 +142,9 @@ await test("reach and a type's starting reach come through a WorldForge file, a 
 await test("the storyteller reads the reach after the power, and only a few words on a group the scene does not touch", () => {
   const block = factionsBlockFor(world.campaignId);
   // Nobody has been named and nothing is afoot: every group is off the scene.
-  assert.equal(lineOf(block, "The Amber Empire"), "- The Amber Empire (neutral to the party; the party is unknown to them, +0) | power 2/5 across many nations");
-  assert.equal(lineOf(block, "The Wharf Rats"), "- The Wharf Rats (neutral to the party; the party is unknown to them, +0) | power 5/5 in a street or village");
-  assert.equal(lineOf(block, "The Toll Guild"), "- The Toll Guild (neutral to the party; the party is unknown to them, +0) | power 3/5");
+  assert.equal(lineOf(block, "The Amber Empire"), "- The Amber Empire (neutral to the party, +0) | power 2/5 across many nations");
+  assert.equal(lineOf(block, "The Wharf Rats"), "- The Wharf Rats (neutral to the party, +0) | power 5/5 in a street or village");
+  assert.equal(lineOf(block, "The Toll Guild"), "- The Toll Guild (neutral to the party, +0) | power 3/5");
   assert.doesNotMatch(block, /GOAL \(GM-only\)/);
   assert.equal(block.includes(BLURB), false);
 });
@@ -140,8 +152,27 @@ await test("the storyteller reads the reach after the power, and only a few word
 await test("a group named in play, or one of its people, gets its whole line back", () => {
   world.say("dm", "A clerk of the Toll Guild stamps your papers without looking up.");
   const block = factionsBlockFor(world.campaignId);
-  assert.equal(lineOf(block, "The Toll Guild"), `- The Toll Guild (neutral to the party; the party is unknown to them, +0): ${BLURB} | GOAL (GM-only): Raise the tolls. | power 3/5`);
+  assert.equal(lineOf(block, "The Toll Guild"), `- The Toll Guild (neutral to the party, +0): ${BLURB} | GOAL (GM-only): Raise the tolls. | power 3/5`);
   assert.doesNotMatch(lineOf(block, "The Wharf Rats"), /GOAL/);
+});
+
+await test("a group a player names is told whole on the very turn that answers them", async () => {
+  const model = await fakeModel();
+  try {
+    const table = await openWorld();
+    const hero = table.addHero({ name: "Kara" });
+    insertFaction(table.campaignId, { name: "The Salt Assize", blurb: "It weighs every cargo.", goal: "Close the free port.", power: 3 });
+    insertFaction(table.campaignId, { name: "The Quiet Mile", blurb: "Smugglers.", goal: "Keep it open.", power: 2 });
+    model.pointAt(table);
+    model.script([reply({ text: "The clerk looks up." })]);
+    await model.turn(table, "I ask the clerk what the Salt Assize wants with us.", hero.id, hero.userId);
+    const sent = JSON.stringify(model.requests.find((body) => Array.isArray(body.tools))?.messages ?? []);
+    assert.ok(sent.includes("GOAL (GM-only): Close the free port."));
+    assert.equal(sent.includes("GOAL (GM-only): Keep it open."), false);
+    table.close();
+  } finally {
+    model.close();
+  }
 });
 
 await test("the group behind what has happened to the place the party is in gets its whole line", () => {
@@ -179,6 +210,28 @@ await test("the faction whose fight is on gets its whole line, and loses it agai
   assert.ok(factionsBlockFor(world.campaignId).split("\n").findIndex((line) => line.startsWith("- The Ember Lords")) === 1, "it is listed first");
   await kit.endFight();
   assert.doesNotMatch(lineOf(factionsBlockFor(world.campaignId), "The Ember Lords"), /GOAL/);
+});
+
+await test("the group that rules where the party stands gets its whole line, and gives it back when the party walks out of its land", () => {
+  const ruled = insertFaction(world.campaignId, { name: "The Lantern Regency", blurb: "It lights the coast road.", goal: "Outlive the heir.", power: 2, reach: "nation" });
+  const land = insertKnownLocation({ campaignId: world.campaignId, name: "Vell" });
+  const doc = getWorldDoc(world.campaignId);
+  saveWorldDoc(world.campaignId, { ...doc, links: [...doc.links, readLink({ id: "l_regency", from: `location:${land.id}`, to: `faction:${ruled.id}`, label: "ruled by" })] });
+  assert.equal(lineOf(factionsBlockFor(world.campaignId), "The Lantern Regency"), "- The Lantern Regency (neutral to the party, +0) | power 2/5 in a nation");
+  // A town inside the land: its ruler is the land's.
+  const town = upsertCurrentLocation({ campaignId: world.campaignId, name: "Orrinside" });
+  setLocationParent(world.campaignId, town.id, "Vell");
+  const block = factionsBlockFor(world.campaignId);
+  assert.equal(lineOf(block, "The Lantern Regency"), "- The Lantern Regency (neutral to the party, +0): It lights the coast road. | GOAL (GM-only): Outlive the heir. | power 2/5 in a nation");
+  assert.doesNotMatch(lineOf(block, "The Amber Empire"), /GOAL/);
+  // One the party has not heard of is the storyteller's to know, and no word
+  // of it stands in an answer the whole table reads.
+  updateFaction(ruled.id, { hidden: true });
+  assert.match(lineOf(factionsBlockFor(world.campaignId), "The Lantern Regency"), /GOAL \(GM-only\): Outlive the heir\. .*the party has not heard of it/);
+  assert.equal(factionsBlockFor(world.campaignId, { forTable: true }).includes("Lantern"), false);
+  updateFaction(ruled.id, { hidden: false });
+  upsertCurrentLocation({ campaignId: world.campaignId, name: "Saltmouth" });
+  assert.doesNotMatch(lineOf(factionsBlockFor(world.campaignId), "The Lantern Regency"), /GOAL/);
 });
 
 await test("the table's block, read by every player, says nothing new", () => {

@@ -1,5 +1,6 @@
 import type { XY } from "@/lib/overworld/logic";
 import { brushTiles, MAX_STROKES } from "@/lib/overworld/paint";
+import { textKey } from "@/lib/language/text-logic";
 
 // The kingdoms of a region map (issue 1590): which land each one holds, so
 // the map can draw its border and its name and the GM can be told whose land
@@ -159,6 +160,18 @@ export function moveKingdomRulers(raw: unknown, to: (ruler: string) => string | 
       return moved ? { ...rest, ruler: moved } : rest;
     }),
   };
+}
+
+// The kingdoms of a map read in again (azgaar.ts), each with the ruler this
+// table gave the one of the same name before: a map file says nothing of who
+// rules, so an author who drew on in the generator and read the map back had
+// to say it all again. A "Kingdom 3" the file left unnamed is numbered by its
+// size, so it is no name to know a land by.
+export function carryRulers(previous: OverworldKingdoms, next: OverworldKingdoms): OverworldKingdoms {
+  const rulers = new Map(previous.list.flatMap((kingdom) => (kingdom.ruler ? [[textKey(kingdom.name), kingdom.ruler] as const] : [])));
+  return rulers.size
+    ? { ...next, list: next.list.map((kingdom) => ({ ...rulerOf(/^Kingdom \d+$/.test(kingdom.name) ? undefined : rulers.get(textKey(kingdom.name))), ...kingdom })) }
+    : next;
 }
 
 // The kingdom goes and its land is nobody's.

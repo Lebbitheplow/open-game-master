@@ -17,7 +17,7 @@ const npcs = await import("../src/lib/db/npcs.ts");
 const factions = await import("../src/lib/db/factions.ts");
 const locations = await import("../src/lib/db/locations.ts");
 const overworld = await import("../src/lib/db/overworld.ts");
-const { getParty } = await import("../src/lib/db/party.ts");
+const { getParty, setParty } = await import("../src/lib/db/party.ts");
 const { savePlaceRecord } = await import("../src/lib/db/place-states.ts");
 const { getWorldDoc, saveWorldDoc, worldEntities } = await import("../src/lib/db/world-forge.ts");
 const { worldLinksWorded } = await import("../src/lib/db/world-links.ts");
@@ -202,6 +202,20 @@ await test("a companion loyal to a faction still reports to it, whoever rules", 
   assert.equal(standing(league), -2);
 });
 
+await test("a companion the party left in another land reports to the ruler of where she stands, not of where the scene is", async () => {
+  const { campaignId, row, marrowgate, league, crown, atrocity, standing } = await table();
+  const orrin = locations.insertKnownLocation({ campaignId, name: "Orrin" });
+  const regency = factions.insertFaction(campaignId, { name: "the Regency of Orrin", power: 1 });
+  ruledBy(campaignId, marrowgate, crown);
+  ruledBy(campaignId, orrin, regency);
+  setParty(campaignId, { ...getParty(campaignId), away: [{ place: "Orrin", ids: [row().companionSheetId], heard: 0, left: 0 }] });
+  const done = await atrocity();
+  assert.equal(done.result.departed, "Left to report the party to the Regency of Orrin");
+  assert.equal(standing(regency), -2);
+  assert.equal(standing(crown), 0);
+  assert.equal(standing(league), 0);
+});
+
 // ---- what the storyteller reads --------------------------------------------
 
 await test("the storyteller's location line names the ruler, and says nothing new where nobody rules or the ruler is a secret", async () => {
@@ -286,6 +300,22 @@ await test("the GM says who rules a kingdom on the region route; a player reads 
   assert.equal(cleared.status, 200);
   assert.equal("ruler" in shown(cleared), false);
   assert.equal(rulerHere(campaignId), null);
+});
+
+await test("a region map read in again keeps who rules each kingdom of the same name", async () => {
+  const { campaignId, vessen, crown } = await table();
+  kingdomUnder(campaignId, vessen, "Vell", crown);
+  const map = overworld.getOverworld(campaignId);
+  const read = overworld.replaceOverworldTerrain(campaignId, {
+    terrain: map.terrain,
+    width: map.width,
+    height: map.height,
+    paths: [],
+    kingdoms: { list: [{ id: "A", name: "Oskar", color: "#112233" }, { id: "B", name: "Vell", color: "#445566" }], grid: map.kingdoms.grid.split("A").join("B") },
+  });
+  assert.ok(!("error" in read), read.error);
+  assert.deepEqual(read.kingdoms.list.map((kingdom) => [kingdom.name, kingdom.ruler]), [["Oskar", undefined], ["Vell", crown.id]]);
+  assert.equal(rulerHere(campaignId).faction.id, crown.id, "and the law in it is still theirs");
 });
 
 // ---- copies -------------------------------------------------------------------
@@ -376,6 +406,33 @@ await test("a place's entry in the World editor says who rules it and where that
   assert.equal(facts.Orrin.ruledBy, "the Regency of Orrin");
   assert.equal(facts.Orrin.ruledOnMap, "Vell");
   assert.equal("ruledBy" in facts.Nowhere, false);
+});
+
+await test("Ask and search_lore know who rules a place through its land or the map, and how far a sized group reaches; a secret ruler is told to the storyteller as one", async () => {
+  const world = await openWorld();
+  const { shop, crown, regency } = workshopWorld(world.owner.id);
+  const docks = locations.insertKnownLocation({ campaignId: shop, name: "the Docks", realmId: "" });
+  locations.setLocationParent(shop, docks.id, "Vessen");
+  factions.updateFaction(crown.id, { reach: "nation" });
+  const { worldView } = await import("../src/lib/db/world-forge.ts");
+  const { askPassages } = await import("../src/lib/worldforge/ask.ts");
+  const { handleSearchLore } = await import("../src/lib/dm/lore-search.ts");
+  const card = (name) => {
+    const { doc, entities } = worldView(shop);
+    return askPassages(doc, entities, `Who rules ${name}?`, "english").passages.find((passage) => passage.name === name && passage.part === "facts").text;
+  };
+  assert.match(card("the Docks"), /Ruled by the Crown of Vessen, as part of Vessen\./);
+  assert.match(card("Orrin"), /Ruled by the Regency of Orrin, as land of Vell on the region map\./);
+  assert.match(card("Vessen"), /Ties: ruled by the Crown of Vessen/);
+  assert.doesNotMatch(card("Vessen"), /Ruled by/, "its own tie is said once");
+  assert.match(card("the Crown of Vessen"), /Its power is 3\/5 in a nation\./);
+  assert.doesNotMatch(card("the Regency of Orrin"), /power/, "nobody sized it");
+  const found = async (query) => JSON.stringify(await handleSearchLore(shop, JSON.stringify({ query })));
+  assert.match(await found("Orrin"), /Ruled by the Regency of Orrin, as land of Vell on the region map\./);
+  assert.match(await found("the Docks"), /Ruled by the Crown of Vessen, as part of Vessen\./);
+  assert.match(await found("the Crown of Vessen"), /power 3\/5 in a nation\./);
+  factions.updateFaction(regency.id, { hidden: true });
+  assert.match(await found("Orrin"), /\(secretly: Ruled by the Regency of Orrin/);
 });
 
 await test("the storyteller is not told two rulers under one word: the author's free text reads \"How it is ruled\", the tie \"ruled by\"", async () => {

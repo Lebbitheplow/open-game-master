@@ -287,8 +287,9 @@ export function renderFactionsForPrompt(
   // Where it is given, a faction that does not matter in the scene gets a
   // short line (the factions design, step 4: "the AI gets full details only
   // for the groups that matter in the scene"); a caller that gives none
-  // reads every line whole, as before.
-  attention: { named: ReadonlyMap<string, number>; settle: readonly string[]; scene?: ReadonlySet<string> } = { named: new Map(), settle: [] },
+  // reads every line whole, as before. `recent`: the ones the lines name,
+  // though their standing moved since; they matter in the scene too.
+  attention: { named: ReadonlyMap<string, number>; settle: readonly string[]; scene?: ReadonlySet<string>; recent?: ReadonlySet<string> } = { named: new Map(), settle: [] },
   gods: GodsView = { favour: {}, patrons: {}, characters: [] },
 ): string {
   if (!factions.length) {
@@ -301,10 +302,25 @@ export function renderFactionsForPrompt(
   // rules, read every turn).
   const scene = attention.scene;
   const served = (faction: Faction) => faction.kind === "deity" && gods.characters.some((character) => gods.patrons[character.id] === faction.id || favourOf(gods.favour, character.id, faction.id) !== 0);
-  const matters = (faction: Faction) => !scene || attention.settle.includes(faction.id) || (attention.named.get(faction.id) ?? 0) > 0 || scene.has(faction.id) || served(faction);
-  const inPlay = (faction: Faction) => (attention.settle.includes(faction.id) ? 1000 : 0) + (attention.named.get(faction.id) ?? 0) + (scene?.has(faction.id) ? 100 : 0);
+  const matters = (faction: Faction) => !scene || attention.settle.includes(faction.id) || (attention.named.get(faction.id) ?? 0) > 0 || attention.recent?.has(faction.id) || scene.has(faction.id) || served(faction);
+  // After those, a served god, then whoever the party has standing with: on a
+  // long shelf the ones left out are the ones with nothing between them.
+  const inPlay = (faction: Faction) =>
+    (attention.settle.includes(faction.id) ? 1000 : 0) +
+    (scene?.has(faction.id) ? 100 : 0) +
+    (attention.named.get(faction.id) ?? 0) +
+    (served(faction) || attention.recent?.has(faction.id) ? 0.9 : 0) +
+    Math.min(5, Math.abs(reputation[faction.id] ?? 0)) / 10;
   const ordered = dmView ? [...factions].sort((a, b) => inPlay(b) - inPlay(a)) : factions;
-  const lines = ordered.slice(0, 12).map((faction) => {
+  const twelve = ordered.slice(0, 12);
+  // A whole line weighs about three short ones. A fight, the land's ruler and
+  // whoever holds the town can each bring one in at once, on the call with the
+  // least room, so each whole line past the first (three at most: nine are
+  // always listed) takes the place of a group off the scene that the party has
+  // no standing with, never of any other.
+  const stranger = (faction: Faction) => dmView && !matters(faction) && (reputation[faction.id] ?? 0) === 0;
+  const listed = Math.max(twelve.filter((faction) => !stranger(faction)).length, 12 - Math.min(3, Math.max(0, twelve.filter(matters).length - 1)));
+  const lines = (dmView && scene ? twelve.slice(0, listed) : twelve).map((faction) => {
     const standing = reputation[faction.id] ?? 0;
     // A rank part only where the faction has ranks: a table without pays
     // nothing for them.
@@ -312,7 +328,10 @@ export function renderFactionsForPrompt(
     const base =
       faction.kind === "deity"
         ? godLine(faction, dmView ? gods : { ...gods, namesOnly: true })
-        : `- ${faction.name} (${faction.attitude} to the party; the party is ${standingWord(standing)} to them, ${standing >= 0 ? "+" : ""}${standing}${rank ? `; ${rank}` : ""})`;
+        : dmView && scene && standing === 0 && !rank
+          ? // Nothing between them says so once, in the number.
+            `- ${faction.name} (${faction.attitude} to the party, +0)`
+          : `- ${faction.name} (${faction.attitude} to the party; the party is ${standingWord(standing)} to them, ${standing >= 0 ? "+" : ""}${standing}${rank ? `; ${rank}` : ""})`;
     if (!dmView) {
       return `${base}${faction.blurb ? `: ${faction.blurb}` : ""}`;
     }
