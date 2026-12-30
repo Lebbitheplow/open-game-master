@@ -222,9 +222,6 @@ export function handleCastAtEnemy(
   if (charmedBy(sheet.conditions, sheet.conditionMeta, enemy.id)) {
     return { error: `${sheet.name} is charmed by ${enemy.displayName} and cannot target it with harmful magic. Nothing was spent; pick another target.`, refused: "rules" };
   }
-  // A Beguiling Arrow's charm ends when the ally it charmed the creature by
-  // casts at it: harm or a save either way (mt-fb-arrow-riders.ts).
-  beguilingBroken(campaign.id, sheet.id, enemy.id);
   // A caster Etherealness or Maze took away reaches nobody here (spell-planes.ts).
   const away = castingHold(sheet);
   if (away) {
@@ -267,7 +264,11 @@ export function handleCastAtEnemy(
   if (resolvedMech && enemyShapeSpellFor(resolvedMech.runsAs ?? resolvedMech.name) && castsSpells(sheet)) {
     const spell = resolvedMech.name;
     const spend = (cast: Record<string, unknown>) => applyDmMutation(campaign, turn.id, "use_spell_slot", JSON.stringify(cast), sheets, sheetsById).result;
-    return castShapeAtEnemy(campaign, turn, { caster: sheet, enemy, spell, runsAs: resolvedMech.runsAs, variant: args.variant, level: args.level, reason: args.reason, authors }, spend);
+    const shaped = castShapeAtEnemy(campaign, turn, { caster: sheet, enemy, spell, runsAs: resolvedMech.runsAs, variant: args.variant, level: args.level, reason: args.reason, authors }, spend);
+    if (!("error" in shaped)) {
+      beguilingBroken(campaign.id, sheet.id, enemy.id);
+    }
+    return shaped;
   }
   const redirect = castRedirect(resolvedMech, "save");
   if (redirect) {
@@ -483,6 +484,10 @@ export function handleCastAtEnemy(
   if ("error" in cast) {
     return cast;
   }
+  // A Beguiling Arrow's charm ends when the ally it charmed the creature by
+  // casts at it: harm or a save either way (mt-fb-arrow-riders.ts). A cast
+  // refused above has done neither.
+  beguilingBroken(campaign.id, sheet.id, enemy.id);
   if (beam) {
     noteBeamAction(campaign.id, sheet.id);
   }
