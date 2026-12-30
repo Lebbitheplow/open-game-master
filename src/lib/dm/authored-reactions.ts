@@ -61,6 +61,7 @@ import { answerTriggers, openTriggersFor, triggerRefusal, triggerSpecOf, type Tr
 import { handlePcAttack } from "@/lib/dm/pc-attack";
 import { allyOf, noHit, settle, SPENT, spendReaction, type Ctx } from "@/lib/dm/reaction-tools";
 import { unseenRefusal, withinFeet } from "@/lib/dm/authored-saves";
+import { sizeRefusal } from "@/lib/dm/mt-fb-spend";
 import { reactionMove, resolveMoreReaction } from "@/lib/dm/authored-reactions-more";
 import { lastOneOut } from "@/lib/dm/genre-gh-last-one-out";
 import { bodyguardExtras } from "@/lib/dm/genre-b-mystery-enforcer";
@@ -1058,6 +1059,9 @@ function resolve(ctx: Ctx, found: Found): ToolResult | ToolError {
       // "A creature you can see" (the Stone Rune): asked of the one it charms.
       const unseenFoe = reaction.sees === "attacker" ? unseenRefusal(encounter.id, ctx.sheet, { id: enemy.id, name: enemy.displayName }, reaction.name) : null;
       if (unseenFoe) return unseenFoe;
+      // "A Huge or smaller creature" (Perfected Armor's pull).
+      const tooBig = does.maxSize ? sizeRefusal(reaction.name, enemy, does.maxSize, holder.level) : null;
+      if (tooBig) return tooBig;
       // A reaction with variants takes the one named whole after its name
       // ("Raging Storm tundra"); a miss is refused before anything rolls.
       const variants = Object.entries(does.variants ?? {});
