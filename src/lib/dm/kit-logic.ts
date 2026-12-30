@@ -30,7 +30,7 @@
 import type { EnemyAttack, EnemyStats, RoutineStep } from "@/lib/bestiary/statblock";
 import { parseAttack, type RawAttackRow } from "@/lib/bestiary/attack-parse";
 import { unnumbered } from "@/lib/dm/encounter-logic";
-import { onlyTwoHanded } from "@/lib/bestiary/attack-text";
+import { attackNameBonus, onlyTwoHanded, plainAttackName } from "@/lib/bestiary/attack-text";
 import { namesPattern, phraseOffsets, textKey } from "@/lib/language/text-logic";
 import { pluralForms } from "@/lib/srd/name-forms";
 import { SRD_WEAPONS, weaponNamed, type SrdWeapon } from "@/lib/srd/weapons";
@@ -52,7 +52,9 @@ const average = (dice: string) => {
 };
 
 // An attack's name without the tag a block prints in brackets or a "+1".
-export const bareName = (name: string) => name.replace(/\([^)]*\)/g, " ").replace(/^\s*[+-]\d+\s+/, "").trim();
+export const bareName = (name: string) => plainAttackName(name.replace(/\([^)]*\)/g, " "));
+// The magic bonus an attack's name says it has (a Vila's "+1 Shortsword").
+export const nameBonus = (name: string) => attackNameBonus(name.replace(/\([^)]*\)/g, " "));
 
 // The weapons whose names are also what a creature does ("they dart from
 // cover to cover, and maul the weakest"): said so, the word arms nobody.
@@ -206,13 +208,15 @@ function renamedText(stats: EnemyStats, from: string, to: string): Partial<Enemy
 // first), and the routines and the lines that named it renamed. Null when
 // the weapon cannot be put in this creature's hand. `bonus`: a magic
 // weapon's, on the attack roll and the damage alike (SRD 5.1, Magic Items,
-// Weapon +1, +2, or +3), which also makes the blow a magical one. `from`:
+// Weapon +1, +2, or +3), which also makes the blow a magical one. The bonus
+// of the weapon it replaces goes with that weapon: two do not add up. `from`:
 // the attack to write over, when the caller knows which; else the first the
 // kit's own rule finds (attackReplaced).
 export function withWeaponWritten(stats: EnemyStats, weapon: SrdWeapon, bonus = 0, from: EnemyAttack | null = attackReplaced(stats.attacks, weapon)): { stats: EnemyStats; attack: EnemyAttack } | null {
   const replaced = from && stats.attacks.includes(from) ? from : null;
   const modifier = replaced ? flatModifier(replaced.damage) : null;
-  const row = replaced && modifier !== null ? kitAttackRow(weapon, replaced.toHit + bonus, modifier + bonus, diceInHand(weapon, stats, replaced) ?? undefined, bonus) : null;
+  const more = bonus - (replaced ? nameBonus(replaced.name) : 0);
+  const row = replaced && modifier !== null ? kitAttackRow(weapon, replaced.toHit + more, modifier + more, diceInHand(weapon, stats, replaced) ?? undefined, bonus) : null;
   const parsed = row ? parseAttack(row) : null;
   if (!replaced || !parsed) {
     return null;

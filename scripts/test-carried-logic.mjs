@@ -10,8 +10,8 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { carriedLine, drinkLine, itemRole, potionToDrink, withCarried, withoutCarried } = await import("../src/lib/dm/carried-logic.ts");
-const { KIT_WEAPONS, flatModifier, kitAttackRow, weaponDie, withKitWeapon } = await import("../src/lib/dm/kit-logic.ts");
+const { carriedLine, drinkLine, itemRole, potionToDrink, searchedBlock, withCarried, withoutCarried } = await import("../src/lib/dm/carried-logic.ts");
+const { KIT_WEAPONS, flatModifier, kitAttackRow, kitNamed, weaponDie, withKitWeapon } = await import("../src/lib/dm/kit-logic.ts");
 const { PLACED_BONUSES, PLACED_ITEMS_MAX, placedBonus, placedItems, withPlacedBonus } = await import("../src/lib/dm/placed-items-logic.ts");
 const { normalizeTemplateExtras, describeExtras } = await import("../src/lib/dm/encounter-template-logic.ts");
 const { remapExtras } = await import("../src/lib/workshop/fit-fight-logic.ts");
@@ -122,6 +122,22 @@ test("the creature's own weapon made magic keeps its place; the lines that name 
   assert.equal(withCarried(giant, [{ name: "Greatclub +1" }]).stats.attacks[0].damage.replace(/\s+/g, ""), "3d8+6");
 });
 
+test("a magic weapon handed to a creature whose own is magic already does not add up with it", () => {
+  // A Vila's own, as its book prints it: the bonus is in both numbers.
+  const vila = block({ attacks: [{ name: "+1 Shortsword", toHit: 9, damage: "1d6+6", type: "piercing", mode: "melee", reach: 5 }] });
+  const better = withCarried(vila, [{ name: "Shortsword +2" }]).stats.attacks[0];
+  assert.deepEqual([better.name, better.toHit, better.damage.replace(/\s+/g, "")], ["Shortsword +2", 10, "1d6+7"]);
+  // One no better stays in its pack.
+  const same = withCarried(vila, [{ name: "Shortsword +1" }]);
+  assert.deepEqual(same.stats.attacks, vila.attacks);
+  assert.deepEqual(same.stats.carried, [{ name: "Shortsword +1" }]);
+  // A plain weapon from a kit takes the bonus away with the sword.
+  const plain = withKitWeapon(vila, weaponNamed("Spear")).attacks[0];
+  assert.deepEqual([plain.name, plain.toHit, plain.damage.replace(/\s+/g, "")], ["Spear", 8, "1d6+5"]);
+  // And a text that names the sword it has arms nobody with a plain one.
+  assert.deepEqual(kitNamed("It fights with a shortsword.", vila.attacks), []);
+});
+
 test("a weapon it cannot hold, and a second one, are carried", () => {
   // Teeth hold no sword.
   const wolf = withCarried(block({ attacks: [bite] }), [{ name: "Longsword +1" }]);
@@ -202,6 +218,18 @@ test("what the fallen carried is one line, and nothing when they carried nothing
   assert.equal(carriedLine([]), null);
   // A block a spell changed still remembers what its own form carried.
   assert.match(carriedLine([{ displayName: "Bandit Captain", stats: { ...block({ attacks: [bite] }), polymorphedFrom: { stats: captain.stats } } }]), /Bandit Captain carried Longsword \+1/);
+});
+
+test("a foe whose things were told has them no longer, and swings a plain weapon of the kind it had", () => {
+  const armed = withCarried(block(), [{ name: "Scimitar +2" }, { name: "Wand of Magic Missiles" }]).stats;
+  assert.deepEqual(searchedBlock(armed).attacks.map((attack) => [attack.name, attack.toHit, attack.damage.replace(/\s+/g, ""), attack.magical]), [["Scimitar", 5, "1d6+3", undefined], ["Light Crossbow", 4, "1d8+2", undefined]]);
+  assert.equal("carried" in searchedBlock(armed), false);
+  // The prize of a kit is told once too, and the copy keeps a plain one.
+  assert.deepEqual(searchedBlock(withKitWeapon(block(), weaponNamed("Longsword"), true)).kit, { weapon: "Longsword" });
+  // Under a spell that changed it, it is its own block that is searched.
+  assert.equal("carried" in searchedBlock({ ...block({ attacks: [bite] }), polymorphedFrom: { form: "Wolf", stats: armed } }).polymorphedFrom.stats, false);
+  const plain = block();
+  assert.equal(searchedBlock(plain), plain);
 });
 
 test("a plan keeps what was placed, slot by slot, through a save, a reading and a refit", () => {

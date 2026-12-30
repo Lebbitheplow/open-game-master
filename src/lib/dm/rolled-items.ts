@@ -4,7 +4,7 @@
 // is found with put on it the way an author's pick is (carried.ts
 // placeCarried), so a rolled thing and a placed one are the same thing from
 // then on.
-import { rollExpression } from "@/lib/dice";
+import { defaultRng } from "@/lib/dice";
 import { searchItems } from "@/lib/content";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getEncounter, listEnemies } from "@/lib/db/encounters";
@@ -26,8 +26,10 @@ export function enemyItemsRolled(): boolean {
 
 // Rolled silently, as a copy's hit points and its kit are (kit.ts lot):
 // what a goblin has in its pouch is no roll the table makes. A lot of one
-// throws nothing.
-const lot = (sides: number) => (sides > 1 ? rollExpression(`1d${sides}`).total - 1 : 0);
+// throws nothing. Drawn straight from the dice's own generator: a table with a
+// content pack has some 400 uncommon things to choose among, and an
+// expression rolls no die past a d100, so the fight failed to start.
+const lot = (sides: number) => (sides > 1 ? defaultRng(sides) - 1 : 0);
 
 // The magic items this table's catalog offers, each with the rarity it
 // records: the content pack's and the table's own workshop entries. Every

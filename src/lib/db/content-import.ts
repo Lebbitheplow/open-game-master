@@ -678,8 +678,8 @@ export function runContentImport(input: {
   const travelled = selected.has("world") && hasWorldDoc(sourceId);
   const monsters = bringMonsters(sourceId, campaignId, { npcs: ids("npcs"), encounters: ids("encounters"), tables: ids("tables"), maps: ids("maps") }, travelled);
   // The items a World entry links to travel the same way (WF-17), and the
-  // ones the copied shops stock and roll-table rows name.
-  const items = bringItems(sourceId, campaignId, { shops: ids("shops"), tables: ids("tables") }, travelled);
+  // ones the copied shops stock, roll-table rows name and fights place.
+  const items = bringItems(sourceId, campaignId, { shops: ids("shops"), tables: ids("tables"), encounters: ids("encounters") }, travelled);
   const spellsBrought = [...new Set([...monsters.spells, ...items.spells])];
   // The storyboard's arc last: a fight step names its foes as the roster
   // reads once the monsters it names have been brought, or the step would

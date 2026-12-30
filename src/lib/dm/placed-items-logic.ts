@@ -37,6 +37,19 @@ export function placedItems(raw: unknown): PlacedItem[] {
   return items;
 }
 
+// A plan's stored overrides with each placed item changed: renamed with its
+// workshop entry, or written for another table to find (prep-refs.ts,
+// workshop-bundle-refs.ts, import-monsters.ts). What is no list stays as it is.
+export function withPlacedItems(overrides: unknown, change: (item: PlacedItem) => PlacedItem): unknown {
+  if (!Array.isArray(overrides)) {
+    return overrides;
+  }
+  return overrides.map((entry) => {
+    const items = placedItems((entry as { items?: unknown } | null)?.items);
+    return items.length ? { ...(entry as Record<string, unknown>), items: placedItems(items.map(change)) } : entry;
+  });
+}
+
 // A magic weapon is picked as the weapon it is, with a bonus beside it: the
 // catalog lists "Weapon, +1, +2, or +3" as one row that names no weapon,
 // and a creature is handed a particular one. The name is written as an item

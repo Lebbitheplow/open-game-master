@@ -23,11 +23,13 @@
 // Pure: no database, no dice. src/lib/dm/carried.ts reads the table's
 // workshop and rolls the potion, and scripts/test-carried-logic.mjs drives
 // this directly.
+import { attackNameBonus, plainAttackName } from "@/lib/bestiary/attack-text";
 import type { EnemyAttack, EnemyStats } from "@/lib/bestiary/statblock";
 import { unnumbered } from "@/lib/dm/encounter-logic";
-import { attackReplaced, bareName, flatModifier, weaponDie, withWeaponWritten } from "@/lib/dm/kit-logic";
+import { attackReplaced, bareName, flatModifier, nameBonus, weaponDie, withWeaponWritten } from "@/lib/dm/kit-logic";
 import { BADLY_HURT } from "@/lib/dm/morale-logic";
 import type { PlacedItem } from "@/lib/dm/placed-items-logic";
+import { textKey } from "@/lib/language/text-logic";
 import { chargeRuleOf } from "@/lib/srd/item-charge-rules";
 import { magicItemBonus } from "@/lib/srd/item-row";
 import { itemSpellsOfRow } from "@/lib/srd/item-spells";
@@ -76,8 +78,10 @@ export function itemRole(row: CatalogRow): ItemRole {
 // with that very weapon when it has one (a captain's Longsword becomes a
 // Longsword +1), else the one the kit's rule would hand a weapon of that
 // kind (kit-logic.ts attackReplaced). Null when it has neither, or the
-// attack does more than its die: a wolf carries the sword in its pack.
-function attackFor(attacks: readonly EnemyAttack[], weapon: SrdWeapon): EnemyAttack | null {
+// attack does more than its die: a wolf carries the sword in its pack. Nor is
+// it written over a weapon as good or better: a Vila keeps its own +1 sword.
+function attackFor(all: readonly EnemyAttack[], weapon: SrdWeapon, bonus: number): EnemyAttack | null {
+  const attacks = all.filter((attack) => nameBonus(attack.name) < bonus);
   const own = attacks.filter((attack) => weaponNamed(bareName(attack.name))?.name === weapon.name && flatModifier(attack.damage) !== null);
   return attackReplaced(own, weapon) ?? attackReplaced(attacks, weapon);
 }
@@ -101,7 +105,7 @@ export function withCarried(stats: EnemyStats, rows: readonly CatalogRow[]): { s
       continue;
     }
     const written: ReturnType<typeof withWeaponWritten> =
-      role.role === "weapon" && armed === null ? withWeaponWritten(block, role.weapon, role.bonus, attackFor(block.attacks, role.weapon)) : null;
+      role.role === "weapon" && armed === null ? withWeaponWritten(block, role.weapon, role.bonus, attackFor(block.attacks, role.weapon, role.bonus)) : null;
     if (!written) {
       carried.push(item);
       continue;
@@ -132,6 +136,20 @@ export function withoutCarried(stats: EnemyStats, used: Carried): EnemyStats {
   return rest.length ? { ...block, carried: rest } : block;
 }
 
+// A creature lets go of a thing it carries (a disarmed blade, a wand knocked
+// away): what falls, and the block without it, a magic weapon's bonus gone
+// with it. A weapon answers to its plain name too. Null for anything else.
+export function withoutDropped(stats: EnemyStats, name: string): { item: Carried; stats: EnemyStats } | null {
+  const wanted = textKey(name);
+  const item =
+    stats.carried?.find((entry) => textKey(entry.name) === wanted) ?? stats.carried?.find((entry) => entry.use === "weapon" && textKey(plainAttackName(entry.name)) === textKey(plainAttackName(name)));
+  if (!item) {
+    return null;
+  }
+  const rest = withoutCarried(stats, item);
+  return { item, stats: item.use === "weapon" ? { ...searchedBlock({ ...stats, carried: [item] }), ...(rest.carried ? { carried: rest.carried } : {}) } : rest };
+}
+
 // The table's line for a drink. Said only when it happens.
 export function drinkLine(name: string, potion: Pick<Carried, "name">, regained: number): string {
   return `${name} drinks its ${potion.name} and regains ${regained} hit points.`;
@@ -150,4 +168,49 @@ export function carriedLine(beaten: ReadonlyArray<{ displayName: string; stats: 
     return carried.length ? [`${number === null ? base : `${base} ${number}`} carried ${carried.map((item) => item.name).join(", ")}`] : [];
   });
   return left.length ? `Among the fallen: ${left.join("; ")}. On no sheet: grant_item what a hero takes.` : null;
+}
+
+// The names of what a beaten foe had on it: the prize of a scavenged kit and
+// what it carried, as prizeLine and carriedLine tell them.
+export function foundOn(stats: Pick<EnemyStats, "kit" | "carried" | "polymorphedFrom">): string[] {
+  const kit = stats.kit ?? stats.polymorphedFrom?.stats.kit;
+  const carried = stats.carried ?? stats.polymorphedFrom?.stats.carried ?? [];
+  return [...(kit?.prize ? [kit.weapon] : []), ...carried.map((item) => item.name)];
+}
+
+// What of that nobody has been granted since, for GAME STATE in the scenes
+// after the fight. `granted`: the names of the items granted since it began;
+// each stands for one thing, and "+1 Longsword" for the "Longsword +1".
+export function untakenLine(beaten: ReadonlyArray<{ displayName: string; stats: Pick<EnemyStats, "kit" | "carried" | "polymorphedFrom"> }>, granted: readonly string[]): string {
+  const key = (name: string) => `${textKey(plainAttackName(name))} ${attackNameBonus(name)}`;
+  const taken = granted.map(key);
+  const left = beaten.flatMap(({ displayName, stats }) => {
+    const names = foundOn(stats).filter((name) => {
+      const at = taken.indexOf(key(name));
+      return at < 0 || !taken.splice(at, 1);
+    });
+    return names.length ? [`${displayName}: ${names.join(", ")}`] : [];
+  });
+  return left.length ? `Left on the beaten of the last fight (GM only), granted to nobody yet: ${left.join("; ")}. If a hero takes one, grant_item it.` : "";
+}
+
+// A foe left lying knocked out, once the end of the fight has told what it
+// carried (carriedLine) and that it held the prize (kit-logic.ts prizeLine):
+// those are the party's to take, once. The block it may come back into a
+// later fight with (foe-return.ts) holds neither, and swings a plain weapon
+// of the kind it had. The same block when nothing was told of it.
+export function searchedBlock(stats: EnemyStats): EnemyStats {
+  const own = stats.polymorphedFrom;
+  if (own) {
+    const before = searchedBlock(own.stats);
+    return before === own.stats ? stats : { ...stats, polymorphedFrom: { ...own, stats: before } };
+  }
+  if (!stats.carried?.length && !stats.kit?.prize) {
+    return stats;
+  }
+  const { carried, kit, ...rest } = stats;
+  const magic = carried?.some((item) => item.use === "weapon") ? stats.attacks.find((attack) => attack.magical && nameBonus(attack.name) > 0) : undefined;
+  const weapon = magic ? weaponNamed(bareName(magic.name)) : null;
+  const plain = (magic && weapon ? withWeaponWritten(rest, weapon, 0, magic)?.stats : null) ?? rest;
+  return kit ? { ...plain, kit: { weapon: bareName(kit.weapon) } } : plain;
 }

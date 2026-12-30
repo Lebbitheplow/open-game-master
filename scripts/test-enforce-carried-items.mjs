@@ -30,13 +30,17 @@ const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
 const { listSheets } = await import("../src/lib/db/sheets.ts");
 const { listRecentMessages } = await import("../src/lib/db/messages.ts");
 const { getEncounterTemplate, insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
-const { endEncounter, getEnemy, listEnemies, patchEnemyHp } = await import("../src/lib/db/encounters.ts");
+const { endEncounter, getEnemy, listEnemies, patchEnemyConditions, patchEnemyHp } = await import("../src/lib/db/encounters.ts");
 const { getBattleMapForEncounter, listTokens } = await import("../src/lib/db/battle-maps.ts");
 const { createHomebrewMonster } = await import("../src/lib/bestiary/homebrew-monsters.ts");
 const { createHomebrew } = await import("../src/lib/db/homebrew.ts");
 const { draftFromCr } = await import("../src/lib/bestiary/monster-draft.ts");
+const { keepFit } = await import("../src/lib/dm/fit-encounter.ts");
 const { autoActSkippedEnemies } = await import("../src/lib/dm/encounter-tools.ts");
 const { autoEndOnVictory } = await import("../src/lib/dm/enemy-damage.ts");
+const { sideLines } = await import("../src/lib/dm/enemy-blow.ts");
+const { enemyActionsView } = await import("../src/lib/dm/enemy-actions-view.ts");
+const { lastFightBlock } = await import("../src/lib/dm/foe-return.ts");
 
 const world = await openWorld({ gameSettings: { dmMode: "ai" } });
 const kit = await combatKit(world);
@@ -125,6 +129,28 @@ await test("a placed +1 weapon is the copy's own attack line, and only that copy
   assert.ok(!swung.error, JSON.stringify(swung).slice(0, 300));
   assert.match(JSON.stringify(swung), /Scimitar \+1/);
   assert.match(JSON.stringify(swung), /\b20\b/, `15 on the die and 5: ${JSON.stringify(swung).slice(0, 400)}`);
+});
+
+await test("the weapon answers to its plain name, and to the full one", async () => {
+  await run_plan([{ slot: 0, items: [{ name: "Scimitar +1" }] }]);
+  const leader = captain();
+  const hero = listSheets(world.campaignId)[0];
+  kit.openField();
+  kit.place(hero.id, 5, 5);
+  kit.place(leader.id, 6, 5);
+  for (const attack of ["Scimitar", "scimitar +1", "+1 Scimitar"]) {
+    kit.freshRound();
+    kit.enemyTurn(leader.id);
+    dice(15, 1);
+    const swung = await call("enemy_attack", { enemyId: leader.id, targetCharacterId: hero.id, attack });
+    assert.ok(!swung.error, `${attack}: ${JSON.stringify(swung).slice(0, 300)}`);
+    assert.match(JSON.stringify(swung), /Scimitar \+1/);
+    clearDice();
+  }
+  // A weapon it does not have is still refused by name.
+  kit.freshRound();
+  kit.enemyTurn(leader.id);
+  assert.match((await call("enemy_attack", { enemyId: leader.id, targetCharacterId: hero.id, attack: "Longsword" })).error, /has no attack called/);
 });
 
 await test("a weapon of another kind is swapped in as the kit swaps one, with the bonus on top", async () => {
@@ -250,6 +276,56 @@ await test("won by the last blow, the end names what every fallen creature carri
   assert.match(ended.carried ?? "", /^Among the fallen: Road Captain carried Scimitar \+1; Road Knife 1 carried Potion of Healing\. On no sheet: grant_item what a hero takes\.$/, JSON.stringify(ended).slice(0, 400));
 });
 
+await test("won by a blast over all of them, or by a player's own dice, the end names it too", async () => {
+  await run_plan([{ slot: 0, items: [{ name: "Scimitar +1" }] }]);
+  side().forEach((enemy) => hurtTo(enemy, 1));
+  const blast = await call("aoe_damage", { enemyIds: side().map((enemy) => enemy.id), damage: "20d6", damageType: "fire", saveAbility: "dex", dc: 30, reason: "the powder store goes up" });
+  assert.equal(blast.encounterOver, true, JSON.stringify(blast).slice(0, 400));
+  assert.match(blast.carried ?? "", /Road Captain carried Scimitar \+1/);
+  // The words a landed roll of the player's own dice is told in.
+  assert.deepEqual(sideLines({ prize: "the prize.", carried: "what they carried." }), ["the prize.", "what they carried."]);
+});
+
+await test("an end no call reports is told by the scenes after it, until a hero is granted what was found", async () => {
+  await run_plan([{ slot: 0, items: [{ name: "Scimitar +1" }, { name: "Potion of Healing" }] }]);
+  side().forEach((enemy) => patchEnemyHp(enemy.id, 0, "dead"));
+  const { campaign, turn, sheets, sheetsById } = context();
+  autoEndOnVictory(campaign, turn, world.encounter(), sheets, sheetsById);
+  const left = () => lastFightBlock(world.campaign(), false).split("\n").at(-1);
+  assert.equal(left(), "Left on the beaten of the last fight (GM only), granted to nobody yet: Road Captain: Scimitar +1, Potion of Healing. If a hero takes one, grant_item it.");
+  const hero = listSheets(world.campaignId)[0];
+  const granted = await call("grant_item", { characterId: hero.id, item: "+1 Scimitar", reason: "from the captain's hand" });
+  assert.ok(!granted.error, JSON.stringify(granted).slice(0, 300));
+  assert.match(left(), /: Road Captain: Potion of Healing\. If/);
+  await call("grant_item", { characterId: hero.id, item: "Potion of Healing", reason: "from the captain's belt" });
+  assert.match(left(), /^Fell in the last fight/);
+  // Nothing of one that ran, nor on a field the party ran from.
+  await run_plan([{ slot: 0, items: [{ name: "Scimitar +1" }] }]);
+  patchEnemyHp(captain().id, 0, "dead");
+  await call("end_encounter", { outcome: "party_fled" });
+  assert.ok(!/Left on the beaten/.test(lastFightBlock(world.campaign(), false)));
+});
+
+await test("a person who plays the captain sees what it carries beside its weapon", async () => {
+  await run_plan([{ slot: 0, items: [{ name: "Scimitar +1" }, { name: "Potion of Healing" }] }]);
+  const view = enemyActionsView(world.encounter(), captain());
+  assert.deepEqual(view.manual, ["Potion of Healing"]);
+  assert.equal(view.attacks[0].name, "Scimitar +1");
+});
+
+await test("a magic sword knocked from its hand lies on the ground as itself, and is not found on it again", async () => {
+  await run_plan([{ slot: 0, items: [{ name: "Scimitar +1" }, { name: "Potion of Healing" }] }]);
+  const leader = captain();
+  const dropped = await call("handle_item", { enemyId: leader.id, action: "drop", item: "Scimitar" });
+  assert.equal(dropped.ok, true, JSON.stringify(dropped).slice(0, 300));
+  assert.deepEqual(captain().stats.carried.map((item) => item.name), ["Potion of Healing"]);
+  assert.deepEqual([captain().stats.attacks[0].name, captain().stats.attacks[0].toHit], ["Scimitar", 4]);
+  side().forEach((enemy) => patchEnemyHp(enemy.id, 0, "dead"));
+  const ended = await call("end_encounter", { outcome: "victory" });
+  assert.match(ended.itemsLeft ?? "", /Scimitar \+1/, JSON.stringify(ended).slice(0, 400));
+  assert.match(ended.carried, /Road Captain carried Potion of Healing\./);
+});
+
 await test("one that got away took its things along, and a field the party left is nobody's to search", async () => {
   await run_plan([{ slot: 0, items: [{ name: "Scimitar +1" }, { name: "Wand of Magic Missiles" }] }]);
   side().filter((enemy) => enemy.id !== captain().id).forEach((enemy) => patchEnemyHp(enemy.id, 0, "dead"));
@@ -298,6 +374,37 @@ await test("a plan that places nothing, and a fight with no plan, are as they al
   assert.equal(started.ok, true);
   assert.ok(!/carried/.test(JSON.stringify(started)));
   assert.deepEqual(side().map((enemy) => "carried" in enemy.stats), [false, false, false]);
+});
+
+await test("a fight fitted to a party keeps what was placed, on the creature made over for it too", async () => {
+  const items = [{ name: "Scimitar +1" }, { name: "Potion of Healing" }];
+  const { template } = await run_plan([{ slot: 0, name: "Hask", hp: 30, items }]);
+  const kept = keepFit(world.campaign(), world.owner.id, template, [9, 9, 9, 9], "hard", "Fitted");
+  assert.ok(!("error" in kept), JSON.stringify(kept));
+  assert.notEqual(kept.enemies[0].monster, template.enemies[0].monster, "a party of ninth level meets a tougher captain");
+  // The hit points were the old captain's; his name and his things are his.
+  assert.deepEqual(kept.extras.overrides, [{ slot: 0, name: "Hask", items }]);
+});
+
+await test("a foe spared with its things told leaves nothing a second time when it is back in a later fight", async () => {
+  const spared = async () => {
+    const leader = captain();
+    patchEnemyHp(leader.id, 0, "alive");
+    patchEnemyConditions(leader.id, ["unconscious", "prone"], { unconscious: { source: "knocked out", wakeAfterHours: 1 } });
+    side().filter((enemy) => enemy.id !== leader.id).forEach((enemy) => patchEnemyHp(enemy.id, 0, "dead"));
+    const ended = await call("end_encounter", { outcome: "victory" });
+    assert.match(ended.spared ?? "", /Road Captain/, JSON.stringify(ended).slice(0, 400));
+    return { ended, id: leader.id };
+  };
+  await run_plan([{ slot: 0, items: [{ name: "Scimitar +1" }, { name: "Potion of Healing" }] }]);
+  const first = await spared();
+  assert.match(first.ended.carried, /Road Captain carried Scimitar \+1, Potion of Healing/);
+  assert.match(lastFightBlock(world.campaign(), false), /Left on the beaten[^:]*: Road Captain: Scimitar \+1, Potion of Healing\./);
+  const back = await call("start_encounter", { enemies: [{ monster: "Road Captain", returning: first.id }, { monster: "Road Knife", count: 1 }], summary: "He is back." });
+  assert.equal(back.ok, true, JSON.stringify(back).slice(0, 300));
+  assert.equal("carried" in captain().stats, false);
+  assert.deepEqual(captain().stats.attacks.map((attack) => [attack.name, attack.toHit]), [["Scimitar", 4], ["Shortbow", 4]]);
+  assert.equal((await spared()).ended.carried, undefined);
 });
 
 world.close();

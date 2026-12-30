@@ -139,7 +139,9 @@ export type PublicEnemyActions = {
   // It has taken its action this round.
   acted: boolean;
   // The traits on its block the engine does not resolve: the DM applies
-  // them by hand (src/lib/dm/monster-traits.ts manualTraits).
+  // them by hand (src/lib/dm/monster-traits.ts manualTraits). And what it
+  // carries beside the weapon among its attacks (carried-logic.ts), whose
+  // potion a person who plays it has it drink.
   manual: string[];
   // Absent from a server older than the legendaryCards feature, and
   // whenever none can be taken now.
@@ -470,7 +472,7 @@ export function enemyActionsView(
     abilities: abilityViews,
     refusal: allowed.ok ? null : allowed.error,
     acted: enemyActedThisRound(encounter, enemy.id),
-    manual: manualTraits(stats),
+    manual: [...manualTraits(stats), ...(stats.carried ?? []).flatMap((item) => (item.use === "weapon" ? [] : [item.name]))],
     ...(legendary ? { legendary } : {}),
     ...(lairOptions.length ? { lair: lairOptions } : {}),
   };

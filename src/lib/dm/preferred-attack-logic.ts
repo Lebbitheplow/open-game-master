@@ -15,12 +15,14 @@
 // Pure: no database, no board. src/lib/dm/preferred-attack.ts hands it the
 // fight's note and what the board says, and scripts/test-preferred-attack-
 // logic.mjs drives it directly.
+import { plainAttackName } from "@/lib/bestiary/attack-text";
 import { phraseOffsets } from "@/lib/language/text-logic";
 import { pluralForms } from "@/lib/srd/name-forms";
 
 // An attack's name without the tag a block prints in brackets ("Fire Breath
-// (Recharge 5-6)"): an author writes the name, not the tag.
-const bareName = (name: string) => name.replace(/\([^)]*\)/g, " ");
+// (Recharge 5-6)") or a magic weapon's bonus ("Longsword +1", the one a
+// prepared fight placed): an author writes the name, not the tag.
+const bareName = (name: string) => plainAttackName(name.replace(/\([^)]*\)/g, " "));
 
 // Where the notes first name this attack, whole, in the singular or the
 // plural ("shortbows" is the Shortbow, as a Multiattack's "spike attacks" is

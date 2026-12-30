@@ -1,4 +1,5 @@
 import { getDatabase, parseJson } from "@/lib/db/core";
+import { withPlacedItems } from "@/lib/dm/placed-items-logic";
 import { portableStatBlock } from "@/lib/db/workshop-bundle-shelf";
 import { parseRef, refOf } from "@/lib/worldforge/model";
 
@@ -45,7 +46,9 @@ export function portableRoster(enemies: unknown[]): unknown[] {
 // A fight's plan names its creatures too: the jobs its lines were given
 // (matched against the roster by the same words) and the waves that arrive
 // later. Both follow the roster to the name, or the archer lands with no job
-// and the wave is refused mid-fight. `index` gives a group's place in the
+// and the wave is refused mid-fight. So does a workshop item placed on a
+// creature: held by this server's id, it was a name with nothing behind it.
+// `index` gives a group's place in the
 // bundle's own lists: whose fight it is travels by that, and a group the
 // bundle does not carry (a shared workshop's) leaves the fight nobody's.
 export function portableExtras(extras: Rec, index: Record<GroupShelf, Map<string, number>>): Rec {
@@ -62,6 +65,9 @@ export function portableExtras(extras: Rec, index: Record<GroupShelf, Map<string
     ...withoutSource(extras),
     ...(events ? { events } : {}),
     ...(Array.isArray(extras.jobs) ? { jobs: portableRoster(extras.jobs) } : {}),
+    ...(Array.isArray(extras.overrides)
+      ? { overrides: withPlacedItems(extras.overrides, (item) => (item.slug?.startsWith("homebrew:") ? { name: portableStatBlock(item.slug) || item.name } : item)) }
+      : {}),
     ...(group && at !== undefined ? { source: refOf(group.shelf, `#${at}`) } : {}),
   };
 }
