@@ -70,10 +70,11 @@ import { wbfAfterSpend, wbfDoorSpend } from "@/lib/dm/ar-wbf-doors";
 import { plungeAfterSpend } from "@/lib/dm/fathomless-plunge";
 import { projectionAfterSpend } from "@/lib/dm/spirit-projection";
 import { planCounterReaction } from "@/lib/dm/reaction-counters";
-import { channelOptions, channelOptionsHeld, optionCost } from "@/lib/dm/option-costs";
+import { channelOptions, optionCost, optionsInWords } from "@/lib/dm/option-costs";
 import { BONUS_ATTACK_COUNTERS } from "@/lib/dm/feature-bonus-attacks";
 import { sheetCounter } from "@/lib/srd/class-resources";
 import { bareSpendRefusal } from "@/lib/dm/after-roll";
+import { isAfterRollChannelOption } from "@/lib/dm/after-roll-logic";
 import { prepareUseItem } from "@/lib/dm/object-actions";
 import { chargedItemUse, paidItemCast } from "@/lib/dm/item-use";
 import { rollStoryCast, storyCastOf } from "@/lib/dm/story-saves";
@@ -1815,17 +1816,22 @@ function dmMutation(
         if ("error" in payment) {
           return { result: payment };
         }
-        const costs = channelOptions(sheet).map((entry) => entry.cost);
+        // One chosen on the card after a roll (Guided Strike) refuses a call of
+        // its own (after-roll.ts bareSpendRefusal), so it is not offered here.
+        const options = channelOptions(sheet);
+        const callable = options.filter((entry) => !isAfterRollChannelOption(entry.name));
+        const costs = callable.map((entry) => entry.cost);
         const cheapest = (["none", "bonus", "reaction", "action"] as const).find((cost) => costs.includes(cost)) ?? "action";
         const turnGate = prepareResourceCharge(campaign, sheet, resourceName, cheapest);
         if ("error" in turnGate) {
           return { result: turnGate };
         }
-        const held = channelOptionsHeld(sheet);
+        const held = optionsInWords(callable);
+        const onCard = callable.length < options.length ? " The ones that answer a roll are chosen on the card after it, not here." : "";
         const unknown = args.variant?.trim() ? `"${args.variant.trim()}" is not a Channel Divinity option ${sheet.name} holds. ` : "";
         return {
           result: {
-            error: `${unknown}Channel Divinity is always one of its options, each with its own cost: name it in variant${held.length ? ` (${sheet.name} has ${held.join(", ")})` : ""}. Ask the player which, unless they named one. Nothing was spent.`,
+            error: `${unknown}Channel Divinity is always one of its options, each with its own cost: name it in variant${held.length ? ` (${sheet.name} has ${held.join(", ")})` : ""}. Ask the player which, unless they named one.${onCard} Nothing was spent.`,
             retry: true,
           },
         };
