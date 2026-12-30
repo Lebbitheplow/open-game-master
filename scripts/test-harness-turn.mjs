@@ -315,6 +315,109 @@ await test("an input request the program wrote as text reaches nobody and still 
   setFloor(campaign.id, { mode: "open" });
 });
 
+// The program thought its scene out, asked the question it
+// ends on, and wrote only the closing line. Who stood at the gate and what
+// they asked never reached the players.
+const question = { call: "request_player_input", args: { characterIds: [avery.id], prompt: "Do you take the toll-keeper's price?" } };
+const CLOSING = "The toll-keeper waits, one hand on the bar, for your answer.";
+const SCENE = `Avery knocks and the toll gate creaks open. ${"A tall woman in a grey cloak stands there with a lantern on a pole, counting the travellers under her breath. ".repeat(4)}"Three silver, for the whole wagon," she says, and holds out a glove. Do you pay her?`;
+await test("a question and its closing line, with no scene, is asked once for the whole passage", async () => {
+  script([[question, { text: CLOSING }], [{ text: SCENE }]]);
+  say("I knock at the toll gate.");
+  await startDmTurn(campaign.id);
+  const content = getLatestDmMessage(campaign.id).content;
+  assert.ok(content.includes("Three silver, for the whole wagon"), content);
+  assert.ok(!content.includes(CLOSING), "the closing line stands beside the passage that replaced it");
+  assert.equal(getFloor(campaign.id).prompt, "Do you take the toll-keeper's price?");
+  setFloor(campaign.id, { mode: "open" });
+});
+
+await test("the same when the question was the turn's last call with tools", async () => {
+  const well = `The lid of the old well slides aside at last. ${"Cold air climbs out of the shaft with a smell of moss, and a pebble falls for a long time before it splashes. ".repeat(4)}Below, somebody coughs. Who goes first?`;
+  script([[roll, roll, question, { text: "The well lies open, and the dark waits for one of you." }], [{ text: well }]]);
+  say("I push the lid off the well.");
+  await startDmTurn(campaign.id);
+  const content = getLatestDmMessage(campaign.id).content;
+  assert.ok(content.includes("somebody coughs"), content);
+  assert.ok(!content.includes("The well lies open"), content);
+  setFloor(campaign.id, { mode: "open" });
+});
+
+await test("a closing line stands when the program has nothing more to tell", async () => {
+  script([[question, { text: "The toll-keeper shifts her lantern and says nothing at all." }], [{ text: "" }]]);
+  say("I wait.");
+  await startDmTurn(campaign.id);
+  assert.ok(getLatestDmMessage(campaign.id).content.includes("shifts her lantern"));
+  setFloor(campaign.id, { mode: "open" });
+});
+
+await test("the same when the question came beside another call", async () => {
+  const mill = `The mill wheel groans and turns. ${"Water spills over the paddles, and the whole floor shivers under your boots as the stones begin to grind. ".repeat(4)}A child looks down from the loft. What do you say to it?`;
+  script([[{ parallel: [{ call: "record_event", args: { type: "discovery", summary: "The mill wheel turns again." } }, question] }, { text: "The child waits for you to speak." }], [{ text: mill }]]);
+  say("I pull the lever at the mill.");
+  await startDmTurn(campaign.id);
+  const content = getLatestDmMessage(campaign.id).content;
+  assert.ok(content.includes("The mill wheel groans"), content);
+  assert.ok(!content.includes("The child waits"), content);
+  setFloor(campaign.id, { mode: "open" });
+});
+
+await test("a second telling that only repeats an earlier passage leaves the closing line, and the turn stands", async () => {
+  const earlier = getLatestDmMessage(campaign.id).content;
+  script([[question, { text: "The child tilts its head and waits." }], [{ text: earlier }], [{ text: earlier }]]);
+  say("I wave to it.");
+  await startDmTurn(campaign.id);
+  assert.equal(getLatestDmMessage(campaign.id).content, "The child tilts its head and waits.");
+  setFloor(campaign.id, { mode: "open" });
+});
+
+await test("a whole passage after the question is left as it is", async () => {
+  const whole = `Beyond the gate the road drops to a mill pond. ${"Three herons stand along the weir and follow every step with tilted heads, and reeds push up between the stones. ".repeat(3)}The mill door hangs from one hinge. What do you look at first?`;
+  script([[question, { text: whole }], [{ text: "This second telling was never asked for." }]]);
+  say("I walk on past the gate.");
+  await startDmTurn(campaign.id);
+  const content = getLatestDmMessage(campaign.id).content;
+  assert.ok(content.includes("Three herons"), content);
+  assert.ok(!content.includes("never asked for"), content);
+  setFloor(campaign.id, { mode: "open" });
+});
+
+await test("a closing line with a detail of its own is not told in front of the passage that ends on it", async () => {
+  const line = "Behind the smith's anvil a brass key glints on its hook, and \"Mind the third stair, travellers,\" is all he mutters while the bellows wheeze. What do you do about it?";
+  const forge = `Heat rolls out of the forge door as you step in. ${"Sparks skitter over the packed floor, and a long blade hisses in the trough until the steam hides the far wall. ".repeat(4)}The smith looks up at last. What do you ask of him?`;
+  script([[question, { text: line }], [{ text: forge }]]);
+  say("I step into the forge.");
+  await startDmTurn(campaign.id);
+  const content = getLatestDmMessage(campaign.id).content;
+  assert.ok(content.includes("Heat rolls out of the forge"), content);
+  assert.ok(!content.includes("brass key"), content);
+  setFloor(campaign.id, { mode: "open" });
+});
+
+// Grok Build, Pi and Antigravity report each tool call as it starts, and the
+// words told before it are only a draft: a whole passage written ahead of its
+// question was dropped with the draft, and the closing line stood alone.
+await test("a passage told ahead of its question is asked for again when the program's own round swallowed it", async () => {
+  const ferry = `The ferry noses into the reeds with a groan of wet rope. ${"An old woman poles it alone, and the lamp at the bow swings low enough to touch the black water at every stroke. ".repeat(4)}She holds the plank steady with one foot. Who steps aboard?`;
+  script([[{ text: ferry }, { round: true }, question, { text: "She waits, pole in hand, for the first of you." }], [{ text: ferry }]]);
+  say("I wave to the ferry.");
+  await startDmTurn(campaign.id);
+  const content = getLatestDmMessage(campaign.id).content;
+  assert.ok(content.includes("The ferry noses into the reeds"), content);
+  assert.ok(!content.includes("She waits, pole in hand"), content);
+  assert.ok(fakeLog().some((entry) => entry.kind === "prompt" && String(entry.detail).includes("gave the players only the end of the passage")), "the program is told what went wrong");
+  setFloor(campaign.id, { mode: "open" });
+});
+
+await test("a turn with a whisper in it is not asked for the whole passage, which would tell the secret", async () => {
+  const whisper = { call: "send_whisper", args: { characterIds: [avery.id], message: "The ferrywoman presses a coin into your palm and shakes her head." } };
+  script([[whisper, question, { text: "The ferry drifts on, and nobody says a word." }], [{ text: "A second telling that was never asked for." }]]);
+  say("I sit beside her.");
+  await startDmTurn(campaign.id);
+  assert.equal(getLatestDmMessage(campaign.id).content, "The ferry drifts on, and nobody says a word.");
+  setFloor(campaign.id, { mode: "open" });
+});
+
 // A reply that was only a mutation written as text says and does nothing: the
 // loop asks again, the finished program has nothing new to answer, and the
 // tools-closed call gets the narration. The damage never lands.
