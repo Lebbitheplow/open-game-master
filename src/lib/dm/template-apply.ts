@@ -224,7 +224,7 @@ export function applyTemplateExtras(campaign: Campaign, userId: string, template
   }
   // Every screen drew the fight as it was made: who leads it, and what each
   // copy is called once the prize has changed hands, are told now.
-  if (encounter && (hasBoardWork || named || extras.leadWays || carrying)) {
+  if (encounter && (hasBoardWork || named || extras.leadWays || source?.leadWays || carrying)) {
     publishEncounter(campaign.id);
   }
   const lines = describeExtras(extras, template.enemies);

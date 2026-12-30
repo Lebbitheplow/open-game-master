@@ -25,6 +25,7 @@ const { preparedFightsBlock } = await import("../src/lib/dm/prepared-encounter-t
 const { createWorldEntity, updateWorldEntity, worldView } = await import("../src/lib/db/world-forge.ts");
 const { fightSource } = await import("../src/lib/dm/company-fill.ts");
 const { sideLeadWays } = await import("../src/lib/dm/lead-ways.ts");
+const { listEventsSince } = await import("../src/lib/events.ts");
 const { fightPrep, readFightSource } = await import("../src/lib/dm/fight-prep-logic.ts");
 
 const hero = world.addHero({
@@ -166,6 +167,15 @@ await test("a deployed prepared fight carries its faction's answers, as they sto
   await deployTemplate(world.campaign(), world.owner.id, prepare(clan.ref));
   assert.deepEqual(sideLeadWays(world.encounter(), rows()), { shows: "found" }, "the next fight has the page as it is now");
   updateWorldEntity(world.campaignId, clan.ref, { leadWays: WAYS });
+});
+
+await test("the screens are told of a leader the faction makes plain to see, not only the next one to ask", async () => {
+  await kit.endFight();
+  await deployTemplate(world.campaign(), world.owner.id, prepare(clan.ref));
+  const lead = rows().find((enemy) => /captain/.test(enemy.slug));
+  const told = listEventsSince(world.campaignId, 0, 100_000).filter((event) => event.type === "encounter_updated").at(-1);
+  const payload = typeof told.payload === "string" ? JSON.parse(told.payload) : told.payload;
+  assert.deepEqual(marked(payload.encounter), [lead.id], "every open board drew a side with nobody leading it");
 });
 
 await test("nobody is told: not the storyteller's game state, not a player's view of the fight", async () => {
