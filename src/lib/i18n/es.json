@@ -17421,7 +17421,22 @@
     "A creature carries {max} things at most. Take one out to add another.": "Una criatura lleva {max} cosas como máximo. Quita una para añadir otra.",
     "A magic weapon it can hold is the one it fights with, and a healing potion is drunk when it is badly hurt. Anything else is only carried. The party finds what it still has when it falls.": "Lucha con el arma mágica que pueda empuñar y bebe una poción de curación cuando está malherida. Todo lo demás solo lo lleva encima. El grupo encuentra lo que aún tenga cuando cae.",
     "Place a magic item on it: a weapon, a healing potion, or something the party finds when it falls": "Ponle un objeto mágico: un arma, una poción de curación o algo que el grupo encuentre cuando caiga",
-    "Carries": "Lleva"
+    "Carries": "Lleva",
+    "{name} is already at this table.": "{name} ya está en esta mesa.",
+    "{name} is already in this fight. They can join the party once it is over.": "{name} ya está en este combate. Podrá unirse al grupo cuando termine.",
+    "For whoever leads a prepared fight filled from this company. The game plays by these itself: the storyteller is not told, and neither are the players. The fight's own answers and the leader's own creature are read first.": "Para quien lidere un combate preparado con esta compañía. El juego se guía por esto por sí mismo: no se le dice al narrador ni a los jugadores. Las respuestas propias del combate y las de la criatura del líder se leen primero.",
+    "This is {name}'s fight. While it has no notes and none of its creatures says how it fights, the storyteller plays it by how {name} fights.": "Este combate es de {name}. Mientras no tenga notas y ninguna de sus criaturas diga cómo lucha, el narrador lo dirige según cómo lucha {name}.",
+    "The roster stays; the fight is no longer played by how they fight": "La lista de enemigos se queda; el combate ya no se juega según cómo luchan",
+    "Not theirs": "No es suyo",
+    "How they fight did not save.": "No se guardó cómo luchan.",
+    "Someone else changed how they fight meanwhile. Here it is as it is now; try again.": "Alguien más cambió cómo luchan mientras tanto. Aquí está como es ahora; inténtalo de nuevo.",
+    "The leader and nerve answers did not save.": "No se guardaron las respuestas sobre el líder y la moral.",
+    "Someone else changed these answers meanwhile. Here they are as they are now; try again.": "Alguien más cambió estas respuestas mientras tanto. Aquí están como son ahora; inténtalo de nuevo.",
+    "Hold the line while the archers work; break when the officer falls.": "Mantener la línea mientras los arqueros disparan; romper filas cuando caiga el oficial.",
+    "For the storyteller, never shown to players. A prepared fight filled from this company is played by it while the fight has no notes and none of its creatures says how it fights.": "Para el narrador, nunca se muestra a los jugadores. Un combate preparado con esta compañía se juega así mientras el combate no tenga notas y ninguna de sus criaturas diga cómo lucha.",
+    "How they fight": "Cómo luchan",
+    "That is not a faction of this world.": "Esa no es una facción de este mundo.",
+    "This map holds no more kingdoms.": "En este mapa no caben más estados."
   },
   "contexts": {
     "this": {

@@ -17421,7 +17421,22 @@
     "A creature carries {max} things at most. Take one out to add another.": "Une créature porte {max} objets au plus. Retirez-en un pour en ajouter un autre.",
     "A magic weapon it can hold is the one it fights with, and a healing potion is drunk when it is badly hurt. Anything else is only carried. The party finds what it still has when it falls.": "Elle se bat avec l'arme magique qu'elle peut manier et boit une potion de soins quand elle est gravement blessée. Tout le reste, elle le porte seulement. Le groupe trouve ce qu'il lui reste quand elle tombe.",
     "Place a magic item on it: a weapon, a healing potion, or something the party finds when it falls": "Lui donner un objet magique : une arme, une potion de soins ou quelque chose que le groupe trouvera quand elle tombera",
-    "Carries": "Porte"
+    "Carries": "Porte",
+    "{name} is already at this table.": "{name} est déjà à cette table.",
+    "{name} is already in this fight. They can join the party once it is over.": "{name} est déjà dans ce combat. Ce personnage pourra rejoindre le groupe une fois le combat terminé.",
+    "For whoever leads a prepared fight filled from this company. The game plays by these itself: the storyteller is not told, and neither are the players. The fight's own answers and the leader's own creature are read first.": "Pour celui qui mène un combat préparé tiré de cette troupe. Le jeu s’y conforme de lui-même : le narrateur n’en est pas informé, les joueurs non plus. Les réponses propres au combat et celles de la créature du chef sont lues en premier.",
+    "This is {name}'s fight. While it has no notes and none of its creatures says how it fights, the storyteller plays it by how {name} fights.": "Ce combat est celui de {name}. Tant qu’il n’a pas de notes et qu’aucune de ses créatures ne dit comment elle combat, le narrateur le joue selon la façon de combattre de {name}.",
+    "The roster stays; the fight is no longer played by how they fight": "La composition reste ; le combat n’est plus joué selon leur façon de combattre",
+    "Not theirs": "Pas le leur",
+    "How they fight did not save.": "Leur façon de combattre n’a pas été enregistrée.",
+    "Someone else changed how they fight meanwhile. Here it is as it is now; try again.": "Quelqu’un d’autre a modifié leur façon de combattre entre-temps. La voici dans son état actuel ; réessaie.",
+    "The leader and nerve answers did not save.": "Les réponses sur le chef et le moral n’ont pas été enregistrées.",
+    "Someone else changed these answers meanwhile. Here they are as they are now; try again.": "Quelqu’un d’autre a modifié ces réponses entre-temps. Les voici dans leur état actuel ; réessaie.",
+    "Hold the line while the archers work; break when the officer falls.": "Tenir la ligne pendant que les archers tirent ; rompre quand l’officier tombe.",
+    "For the storyteller, never shown to players. A prepared fight filled from this company is played by it while the fight has no notes and none of its creatures says how it fights.": "Pour le narrateur, jamais montré aux joueurs. Un combat préparé tiré de cette troupe est joué ainsi tant qu’il n’a pas de notes et qu’aucune de ses créatures ne dit comment elle combat.",
+    "How they fight": "Leur façon de combattre",
+    "That is not a faction of this world.": "Ce n’est pas une faction de ce monde.",
+    "This map holds no more kingdoms.": "Cette carte ne peut pas contenir plus d’États."
   },
   "contexts": {
     "this": {

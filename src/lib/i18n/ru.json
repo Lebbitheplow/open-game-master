@@ -24527,7 +24527,22 @@
     "A creature carries {max} things at most. Take one out to add another.": "Существо несёт не больше {max} предметов. Уберите один, чтобы добавить другой.",
     "A magic weapon it can hold is the one it fights with, and a healing potion is drunk when it is badly hurt. Anything else is only carried. The party finds what it still has when it falls.": "Магическим оружием, которое оно может держать, оно сражается, а зелье лечения выпивает, когда тяжело ранено. Всё остальное оно просто несёт. Группа находит то, что у него осталось, когда оно падает.",
     "Place a magic item on it: a weapon, a healing potion, or something the party finds when it falls": "Дать ему магический предмет: оружие, зелье лечения или то, что группа найдёт, когда оно падёт",
-    "Carries": "Несёт"
+    "Carries": "Несёт",
+    "{name} is already at this table.": "{name} уже за этим столом.",
+    "{name} is already in this fight. They can join the party once it is over.": "{name} уже участвует в этом бою. Присоединиться к группе можно будет, когда он закончится.",
+    "For whoever leads a prepared fight filled from this company. The game plays by these itself: the storyteller is not told, and neither are the players. The fight's own answers and the leader's own creature are read first.": "Для того, кто ведёт подготовленный бой, собранный из этого отряда. Игра следует этому сама: рассказчику об этом не сообщается, игрокам тоже. Собственные ответы боя и ответы самого существа-вожака читаются первыми.",
+    "This is {name}'s fight. While it has no notes and none of its creatures says how it fights, the storyteller plays it by how {name} fights.": "Это бой фракции «{name}». Пока у него нет заметок и ни одно его существо не говорит, как оно сражается, рассказчик ведёт его так, как сражается «{name}».",
+    "The roster stays; the fight is no longer played by how they fight": "Состав остаётся; бой больше не ведётся по их манере сражаться",
+    "Not theirs": "Не их бой",
+    "How they fight did not save.": "Не удалось сохранить, как они сражаются.",
+    "Someone else changed how they fight meanwhile. Here it is as it is now; try again.": "Пока вы работали, другой участник изменил то, как они сражаются. Сейчас показан актуальный вид; повторите попытку.",
+    "The leader and nerve answers did not save.": "Не удалось сохранить ответы о вожаке и боевом духе.",
+    "Someone else changed these answers meanwhile. Here they are as they are now; try again.": "Пока вы работали, другой участник изменил эти ответы. Сейчас они показаны в актуальном виде; повторите попытку.",
+    "Hold the line while the archers work; break when the officer falls.": "Держать строй, пока работают лучники; отступить, когда падёт офицер.",
+    "For the storyteller, never shown to players. A prepared fight filled from this company is played by it while the fight has no notes and none of its creatures says how it fights.": "Для рассказчика; игрокам никогда не показывается. Подготовленный бой, собранный из этого отряда, ведётся так, пока у боя нет заметок и ни одно его существо не говорит, как оно сражается.",
+    "How they fight": "Как они сражаются",
+    "That is not a faction of this world.": "Это не фракция этого мира.",
+    "This map holds no more kingdoms.": "На этой карте больше нет места для королевств."
   },
   "contexts": {
     "Home": {
