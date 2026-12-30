@@ -19,7 +19,7 @@ const { buildPlayerMapView } = await import("../src/lib/battlemap/view.ts");
 const { preparedFightsBlock } = await import("../src/lib/dm/prepared-encounter-tool.ts");
 const { createHomebrewMonster } = await import("../src/lib/bestiary/homebrew-monsters.ts");
 const { draftFromCr } = await import("../src/lib/bestiary/monster-draft.ts");
-const { createWorldEntity, updateWorldEntity, worldView } = await import("../src/lib/db/world-forge.ts");
+const { createWorldEntity, getWorldDoc, updateWorldEntity, worldView } = await import("../src/lib/db/world-forge.ts");
 const { fightSource } = await import("../src/lib/dm/company-fill.ts");
 const { getEncounterTemplate, listEncounterTemplates } = await import("../src/lib/db/encounter-templates.ts");
 const { openTestFight } = await import("../src/lib/workshop/test-fight.ts");
@@ -32,6 +32,7 @@ const { exportWorkshopBundle, importWorkshopBundle } = await import("../src/lib/
 const { readBundle } = await import("../src/lib/workshop/bundle.ts");
 const { exportWorldForge, importWorldForge } = await import("../src/lib/db/world-forge-io.ts");
 const { compileToPack } = await import("../src/lib/workshop/to-pack.ts");
+const { docTexts, readDocText, writeDocText } = await import("../src/lib/worldforge/rename-texts.ts");
 const { listFactions } = await import("../src/lib/db/factions.ts");
 const { listLoreEntries } = await import("../src/lib/db/lore.ts");
 
@@ -319,6 +320,14 @@ await test("a world pack's report names the way a faction or a culture fights am
   const exported = exportWorkshopBundle(prep, { name: "River prep", blurb: "Two fights.", inspiredBy: "Original work", shelf: "all" });
   const left = compileToPack(readBundle(JSON.stringify(exported.bundle)).bundle).omissions.find((entry) => entry.key === "company");
   assert.deepEqual([...(left?.assets ?? [])].sort(), ["Fen Folk: how they fight", "The Raft Crew: how their sides are led", "The Raft Crew: how they fight"]);
+});
+
+await test("Rename everywhere reaches how they fight, as a text only a story reader is quoted", () => {
+  const doc = { ...getWorldDoc(prep), entries: { [raft.ref]: { ...getWorldDoc(prep).entries[raft.ref], tactics: "They wait for Marla's horn." } } };
+  const found = docTexts(doc, new Map([[raft.ref, "The Raft Crew"]])).find((text) => text.column === "tactics");
+  assert.deepEqual([found?.value, found?.max, found?.secret], ["They wait for Marla's horn.", 160, true]);
+  assert.equal(writeDocText(doc, found.id, found.column, "They wait for Mirela's horn."), true);
+  assert.equal(readDocText(doc, found.id, found.column), "They wait for Mirela's horn.");
 });
 
 await finish();
