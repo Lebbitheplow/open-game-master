@@ -128,6 +128,28 @@ await test("a placed +1 weapon is the copy's own attack line, and only that copy
   assert.match(JSON.stringify(swung), /\b20\b/, `15 on the die and 5: ${JSON.stringify(swung).slice(0, 400)}`);
 });
 
+await test("the weapon answers to its plain name, and to the full one", async () => {
+  await run_plan([{ slot: 0, items: [{ name: "Scimitar +1" }] }]);
+  const leader = captain();
+  const hero = listSheets(world.campaignId)[0];
+  kit.openField();
+  kit.place(hero.id, 5, 5);
+  kit.place(leader.id, 6, 5);
+  for (const attack of ["Scimitar", "scimitar +1", "+1 Scimitar"]) {
+    kit.freshRound();
+    kit.enemyTurn(leader.id);
+    dice(15, 1);
+    const swung = await call("enemy_attack", { enemyId: leader.id, targetCharacterId: hero.id, attack });
+    assert.ok(!swung.error, `${attack}: ${JSON.stringify(swung).slice(0, 300)}`);
+    assert.match(JSON.stringify(swung), /Scimitar \+1/);
+    clearDice();
+  }
+  // A weapon it does not have is still refused by name.
+  kit.freshRound();
+  kit.enemyTurn(leader.id);
+  assert.match((await call("enemy_attack", { enemyId: leader.id, targetCharacterId: hero.id, attack: "Longsword" })).error, /has no attack called/);
+});
+
 await test("a weapon of another kind is swapped in as the kit swaps one, with the bonus on top", async () => {
   await run_plan([{ slot: 0, items: [{ name: "Longsword +2" }, { name: "Longbow +1" }] }]);
   const [first, second] = captain().stats.attacks;

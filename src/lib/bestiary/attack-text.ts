@@ -16,6 +16,16 @@ import { NIGHTMARE_CURSE } from "@/lib/dm/nightmare-curse-logic";
 // multiattack-text.ts. Pure; read by statblock.ts when a pack row becomes a
 // stored block.
 
+// An attack's name without the magic bonus a block prints with it ("+1
+// Longsword", a Vila's) or a weapon handed to a creature is written with
+// ("Longsword +1", src/lib/dm/kit-logic.ts), and that bonus: an author and a
+// storyteller both name the longsword.
+export const plainAttackName = (name: string): string => name.replace(/^\s*[+-]\d+\s+/, "").replace(/\s+\+\d{1,2}\s*$/, "").trim();
+export function attackNameBonus(name: string): number {
+  const match = /^\s*\+(\d{1,2})\s|\s\+(\d{1,2})\s*$/.exec(name);
+  return match ? Number(match[1] ?? match[2]) : 0;
+}
+
 const DAMAGE_WORDS = [
   "acid", "bludgeoning", "cold", "fire", "force", "lightning", "necrotic",
   "piercing", "poison", "psychic", "radiant", "slashing", "thunder",
