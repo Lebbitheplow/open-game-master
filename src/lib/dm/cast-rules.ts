@@ -38,6 +38,7 @@ import { classSpellGrants, pactRitualOf } from "@/lib/srd/class-spell-grants";
 import { grantedCastFor, grantUses, type GrantedCast } from "@/lib/srd/granted-casts";
 import type { RacialCantripChoices } from "@/lib/srd/racial-cantrips";
 import { castElsewhere } from "@/lib/dm/sheet-name-logic";
+import { stolenSpellsOf } from "@/lib/srd/stolen-spells";
 
 export type CastRefusal = ToolError;
 
@@ -140,6 +141,11 @@ export function spellHeldProblem(
     return null;
   }
   if (views.some((view) => hasName(spellsGivenTo(view, options.extras), names))) {
+    return null;
+  }
+  // A spell the rogue stole (Spell Thief): theirs to cast with their own
+  // slots while its mark lasts (src/lib/srd/stolen-spells.ts).
+  if (hasName(stolenSpellsOf(sheet.conditions), names)) {
     return null;
   }
   // An invocation's spell (Armor of Shadows' mage armor) or a race's

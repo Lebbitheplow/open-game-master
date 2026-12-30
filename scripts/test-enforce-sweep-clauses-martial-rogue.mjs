@@ -60,10 +60,16 @@ const sneakDice = (level) => Math.ceil(level / 2);
   // DC; failed, the spell's damage comes back and the 1st-level spell is the
   // rogue's for 8 hours, the caster's no more (spell-thief.ts).
   await probe("spell-thief-steals", async () => {
-    const thief = hero("rogue", "Arcane Trickster", 17, { ...RAPIER, spellcasting: { ...CASTER, slots: { 1: { max: 4, used: 0 }, 2: { max: 3, used: 0 }, 3: { max: 3, used: 0 }, 4: { max: 1, used: 0 } } } });
+    // Burning Hands is not the rogue's own: the theft is the only way they have it.
+    const thief = hero("rogue", "Arcane Trickster", 17, { ...RAPIER, spellcasting: { ...CASTER, known: ["Sleep"], slots: { 1: { max: 4, used: 0 }, 2: { max: 3, used: 0 }, 3: { max: 3, used: 0 }, 4: { max: 1, used: 0 } } } });
+    const { spellNames } = await import("../src/lib/battlemap/hand-spell-names.ts");
+    const firstSlots = () => sheet(thief).spellcasting.slots[1].used;
+    const burn = () => forced(2, () => world.invoke("use_spell_slot", { characterId: thief.id, spell: "Burning Hands", level: 1 }));
     const [enemy] = await stage(thief);
     const none = await spend(thief, "Spell Thief");
     assert.equal(none.ok, false, `with no spell cast at the rogue: ${show(none)}`);
+    assert.equal((await burn()).ok, false, "before the theft the rogue cannot cast the creature's spell");
+    assert.ok(!spellNames(sheet(thief)).includes("Burning Hands"), "and the Hand holds no card of it");
     kit.setEnemy(enemy.id, { stats: { spells: ["Burning Hands"], abilities: { str: 10, dex: 10, con: 10, int: 14, wis: 10, cha: 10 } } });
     // The foe's turn: the order's first creature entry (as the hand sweep stages it).
     const fight = world.encounter();
@@ -76,6 +82,32 @@ const sneakDice = (level) => Math.ceil(level / 2);
     assert.equal(out.ok, true, out.error);
     assert.equal(sheet(thief).currentHp, before, `the spell had no effect on the rogue: ${show(out)}`);
     assert.ok(sheet(thief).conditions.some((entry) => /stolen spell \(burning hands\)/i.test(entry)), `the rogue knows the spell: ${sheet(thief).conditions.join(", ")}`);
+    // "You know it and can cast it with your spell slots": every cast of it
+    // was refused as a spell the rogue does not know.
+    kit.giveTurn(thief.id);
+    kit.freshRound();
+    assert.ok(spellNames(sheet(thief)).includes("Burning Hands"), "the Hand lists the stolen spell among the rogue's");
+    const stolen = await burn();
+    assert.equal(stolen.ok, true, `the rogue casts the stolen spell: ${show(stolen)}`);
+    assert.equal(firstSlots(), 1, "with a spell slot of their own");
+    kit.freshTurn();
+    const struck = await forced(2, () => world.invoke("aoe_damage", { casterCharacterId: thief.id, spell: "Burning Hands", level: 1, enemyIds: [enemy.id] }));
+    assert.equal(struck.ok, true, `and through the area tool: ${show(struck)}`);
+    assert.equal(firstSlots(), 2);
+    // No slot, no cast: the theft lends the spell, not a casting of it.
+    kit.freshTurn();
+    const casting = sheet(thief).spellcasting;
+    world.patch(thief.id, { spellcasting: { ...casting, slots: Object.fromEntries(Object.entries(casting.slots).map(([level, slot]) => [level, { ...slot, used: slot.max }])) } });
+    assert.equal((await burn()).ok, false, "with every slot spent the stolen spell is refused");
+    world.patch(thief.id, { spellcasting: casting });
+    // The mark is the spell: once the 8 hours take it, the spell goes with it.
+    kit.freshTurn();
+    const marked = sheet(thief);
+    const mark = marked.conditions.find((entry) => /stolen spell/i.test(entry));
+    assert.equal(marked.conditionMeta[mark]?.rounds, 4800, "the mark lasts 8 hours");
+    world.patch(thief.id, { conditions: marked.conditions.filter((entry) => entry !== mark), conditionMeta: Object.fromEntries(Object.entries(marked.conditionMeta).filter(([key]) => key !== mark)) });
+    assert.equal((await burn()).ok, false, "with the mark gone the rogue no longer knows the spell");
+    assert.ok(!spellNames(sheet(thief)).includes("Burning Hands"), "and the Hand drops its card");
   });
 
   await probe("versatile-trickster", async () => {

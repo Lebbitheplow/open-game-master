@@ -9,6 +9,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { grantedCastsOf } from "@/lib/srd/granted-casts";
 import { allSpellNames } from "@/lib/srd/spell-lists";
 import { textKey } from "@/lib/language/text-logic";
+import { stolenSpellsOf } from "@/lib/srd/stolen-spells";
 
 export function spellNames(sheet: CharacterSheet): string[] {
   const casting = sheet.spellcasting;
@@ -23,6 +24,8 @@ export function spellNames(sheet: CharacterSheet): string[] {
     ...(casting ? allSpellNames(casting) : []),
     ...(casting?.casters ?? []).flatMap((caster) => allSpellNames(caster)),
     ...granted,
+    // A spell stolen with Spell Thief, while its mark lasts (stolen-spells.ts).
+    ...(casting ? stolenSpellsOf(sheet.conditions) : []),
   ];
   const seen = new Set<string>();
   return all.filter((name) => {

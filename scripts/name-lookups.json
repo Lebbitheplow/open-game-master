@@ -3387,6 +3387,7 @@
     "lib/srd/item-charge-rules.ts#number": [["key",3,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
     "lib/srd/item-charge-rules.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/srd/item-charge-rules.ts#bypass": [["identity",1,"a Necklace of Prayer Beads' own name, whose bracket note holds the beads the GM gave it"]],
+    "lib/srd/stolen-spells.ts#partial": [["key",1,"the bracket note of the mark Spell Thief itself writes (\"stolen spell (Burning Hands)\"), cut out as stored; the mark is found by isConditionNamed and the spell inside is compared whole by cast-rules.ts hasName"]],
     "lib/srd/studied-books.ts#number": [["key",1,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
     "lib/srd/studied-books.ts#whole": [["identity",1,"an ability by the English word the reading record was written with (studiedRecord)"]],
     "lib/srd/studied-books.ts#partial": [["pattern",1,"the reading record's own fixed form, which use_item writes (\"<book> (studied: +2 Constitution)\"): no record found by a word of its name"]],
