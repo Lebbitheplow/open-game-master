@@ -30,6 +30,10 @@ const GENRE_B_COUNTER_TERMS: Record<string, Terms> = {
   // "when an ally within 30 ft drops to 0 HP, they instead drop to WIS-mod x 5
   // HP": the damage path spends it (src/lib/dm/genre-b-drops.ts).
   post_apocalyptic_stand_at_the_dawn: { passive: true },
+  // "1/long rest, when you drop to 0 HP, keep fighting": the drop itself spends
+  // it (src/lib/dm/death.ts witnessedUse), so no card is dealt and a
+  // use_resource call of its own, which spent the use for nothing, is refused.
+  post_apocalyptic_witnessed: { passive: true },
   // "When your beast would drop to 0 HP, 1/long rest it drops to 1 instead; the
   // same holds for you while it lives": the damage path spends it
   // (src/lib/dm/genre-b-post-apocalyptic-beast.ts).
