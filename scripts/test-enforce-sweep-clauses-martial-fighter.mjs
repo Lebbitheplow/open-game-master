@@ -225,6 +225,44 @@ const d20sOf = (log) => log.filter((die) => die.sides === 20).map((die) => die.f
     world.patch(archer.id, { equipment: BOW.equipment });
   });
 
+  // "The creature hit and every other creature within 10 feet of it take 2d6
+  // force damage": foes and friends alike, and no one past 10 feet.
+  await test("Bursting Arrow bursts on every other creature within 10 feet of the one hit, friend or foe, and on none farther", async () => {
+    knows(archer, ["Bursting", "Piercing"]);
+    const foes = await stage(archer, { enemies: 4, cast: [[champion, 8, 6]] });
+    [[8, 5], [9, 5], [10, 5], [11, 5]].forEach(([x, y], at) => kit.place(foes[at].id, x, y));
+    assert.equal((await swing(archer, foes[0], [15, 4], { weapon: "Longbow" })).ok, true);
+    const before = [...foes.map((enemy) => foe(enemy).currentHp), sheet(champion).currentHp, sheet(archer).currentHp];
+    const out = await spend(archer, "Arcane Shot", { variant: "bursting", targetEnemyId: foes[0].id }, [3, 4]);
+    assert.equal(out.ok, true, out.error);
+    const after = [...foes.map((enemy) => foe(enemy).currentHp), sheet(champion).currentHp, sheet(archer).currentHp];
+    // The one hit, the foes 5 and 10 feet from it and the ally beside it; not the foe 15 feet from it, nor the archer 15 feet off.
+    assert.deepEqual(before.map((hp, at) => hp - after[at]), [7, 7, 7, 0, 7, 0], show(out));
+  });
+
+  // "The arrow flies in a line 30 feet long through everything. Each creature
+  // in it makes a Dexterity save."
+  await test("Piercing Arrow catches the creatures on its line out to 30 feet, none past it or beside it, and is not loosed at a creature named beyond the line", async () => {
+    knows(archer, ["Bursting", "Piercing"]);
+    world.patch(archer.id, { equipment: BOW.equipment });
+    const foes = await stage(archer, { enemies: 4 });
+    // The archer at (5, 5): the one named 15 feet off, one behind it at 25 feet, one at 35 feet, one off the line.
+    [[8, 5], [10, 5], [12, 5], [9, 7]].forEach(([x, y], at) => kit.place(foes[at].id, x, y));
+    const out = await spend(archer, "Arcane Shot", { variant: "piercing", targetEnemyId: foes[0].id }, 2);
+    assert.equal(out.ok, true, out.error);
+    assert.deepEqual(foes.map((enemy) => foe(enemy).currentHp < 300), [true, true, false, false], show(out));
+    const far = await stage(archer, { enemies: 2 });
+    // The one named 40 feet off, another on the way to it at 15 feet.
+    [[13, 5], [8, 5]].forEach(([x, y], at) => kit.place(far[at].id, x, y));
+    const refused = await spend(archer, "Arcane Shot", { variant: "piercing", targetEnemyId: far[0].id }, 2);
+    assert.equal(refused.ok, false, `a Piercing Arrow reached a creature 40 feet off: ${show(refused)}`);
+    assert.match(refused.error ?? "", /a line 30 feet long.*stands 40 feet off.*Nothing was spent\./);
+    assert.equal(used(archer, "sub_arcane_shot"), 0, "the refusal spent a use");
+    assert.deepEqual(far.map((enemy) => foe(enemy).currentHp), [300, 300], "the refusal hurt a creature");
+    assert.equal(sheet(archer).equipment.find((item) => item.name === "Arrows")?.qty, 19, "the refusal took an arrow: one left the quiver for the shot before it");
+    assert.ok(!world.encounter().turnBudget?.attacksMade, "the refusal took an attack");
+  });
+
   await probe("arcane-shot-once-per-turn", async () => {
     knows(archer, ["Bursting", "Shadow"]);
     const [enemy] = await stage(archer);

@@ -111,6 +111,12 @@ export function arcaneShot(ctx: SpendContext, shot: Shot): Resolution {
     if (!bow) {
       return refuse(`${label} is an arrow from a shortbow or longbow, and ${sheet.name} carries neither.`);
     }
+    // "A line 30 feet long": the creature named stands in it. With no board
+    // there is no distance to ask.
+    const off = shot === "piercing" ? tilesBetween(encounter.id, sheet.id, target.id) : null;
+    if (off !== null && off * 5 > 30) {
+      return refuse(`${label} flies in a line 30 feet long from ${sheet.name}, and ${target.displayName} stands ${off * 5} feet off: name a creature within 30 feet, and every creature on the line to it and past it, out to 30 feet, saves.`);
+    }
     const built = buildAttackProfile(campaign.id, sheet, { weapon: bow.name });
     if ("error" in built) {
       return built;
