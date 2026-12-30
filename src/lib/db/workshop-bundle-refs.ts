@@ -1,4 +1,5 @@
 import { getDatabase, parseJson } from "@/lib/db/core";
+import { withPlacedItems } from "@/lib/dm/placed-items-logic";
 import { portableStatBlock } from "@/lib/db/workshop-bundle-shelf";
 
 // References inside a bundle's rows that name another row or a monster by
@@ -41,7 +42,8 @@ export function portableRoster(enemies: unknown[]): unknown[] {
 // A fight's plan names its creatures too: the jobs its lines were given
 // (matched against the roster by the same words) and the waves that arrive
 // later. Both follow the roster to the name, or the archer lands with no job
-// and the wave is refused mid-fight.
+// and the wave is refused mid-fight. So does a workshop item placed on a
+// creature: held by this server's id, it was a name with nothing behind it.
 export function portableExtras(extras: Rec): Rec {
   const events = Array.isArray(extras.events)
     ? extras.events.map((event) =>
@@ -50,7 +52,14 @@ export function portableExtras(extras: Rec): Rec {
           : event,
       )
     : null;
-  return { ...extras, ...(events ? { events } : {}), ...(Array.isArray(extras.jobs) ? { jobs: portableRoster(extras.jobs) } : {}) };
+  return {
+    ...extras,
+    ...(events ? { events } : {}),
+    ...(Array.isArray(extras.jobs) ? { jobs: portableRoster(extras.jobs) } : {}),
+    ...(Array.isArray(extras.overrides)
+      ? { overrides: withPlacedItems(extras.overrides, (item) => (item.slug?.startsWith("homebrew:") ? { name: portableStatBlock(item.slug) || item.name } : item)) }
+      : {}),
+  };
 }
 
 const LABEL_KINDS = { lore: "lore", npc: "npc", table: "table" } as const;
