@@ -174,7 +174,7 @@ export const RO_PALADIN_B = {
   },
 
   "ro::paladin::Vigilant Rebuke": async (rig) => {
-    const run = async (resist) => {
+    const run = async (resist, hide = false) => {
       rig.reset();
       const who = rig.hero("paladin", "Oath of the Watchers", 15);
       const friend = rig.hero("cleric", "Life Domain", 15);
@@ -182,6 +182,7 @@ export const RO_PALADIN_B = {
       rig.kit.place(friend.id, 6, 5);
       rig.kit.place(other.id, 4, 6);
       if (resist) rig.kit.setEnemy(foe.id, { stats: { resist: "force" } });
+      if (hide) rig.world.patch(friend.id, { conditions: ["invisible"], conditionMeta: { invisible: { rounds: 10 } } });
       rig.foesTurn(foe);
       const forced = await rig.call("cast_at_player", { characterId: friend.id, casterEnemyId: foe.id, saveAbility: "wis", dc: 12, damage: "1d4" }, [19, 1]);
       const out = await rig.react(who, "Vigilant Rebuke", {}, [4, 4]);
@@ -189,7 +190,9 @@ export const RO_PALADIN_B = {
     };
     const plain = await run(false);
     const resisted = await run(true);
-    rig.note("vigilant", [plain, resisted]);
+    // "A creature you can see": the save of an ally the paladin cannot see is not answered.
+    const unseen = await run(false, true);
+    rig.note("vigilant", [plain, resisted, unseen]);
     return {
       "2d8-cha-force": () => {
         assert.equal(plain.out[0], true, plain.out[1]);
@@ -197,6 +200,10 @@ export const RO_PALADIN_B = {
         assert.equal(plain.other, 0, "another creature was struck");
         assert.equal(resisted.took, Math.floor((8 + cha(15)) / 2), `a creature resisting force took ${resisted.took}`);
         assert.equal(plain.reacted, true, "the reaction is spent");
+        assert.equal(unseen.forced[0], true, unseen.forced[1]);
+        assert.equal(unseen.out[0], false, "Vigilant Rebuke answered the save of an ally the paladin cannot see (invisible)");
+        assert.match(unseen.out[1] ?? "", /answers a creature they can see\. Nothing was spent\./);
+        assert.deepEqual([unseen.took, unseen.reacted], [0, false], "the refusal struck the creature or spent the reaction");
       },
     };
   },

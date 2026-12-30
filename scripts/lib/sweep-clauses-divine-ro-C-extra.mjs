@@ -274,6 +274,20 @@ export const RO_EXTRA = {
     rig.kit.giveTurn(friend.id);
     const far = await rig.react(who, "Perfected Armor", { targetEnemyId: foe.id }, [1, 18, 4]);
     const farState = { ok: far.ok, error: far.error, at: [rig.kit.token(foe.id).x, rig.kit.token(foe.id).y], took: lost(rig, foe) };
+    // "A Huge or smaller creature you can see": a Gargantuan one, and one the
+    // armorer cannot see, each 20 feet off, are refused with the use in hand.
+    const barred = {};
+    for (const [label, change] of [["gargantuan", (stats) => ({ stats: { ...stats, size: "Gargantuan" } })], ["invisible", () => ({ conditions: ["invisible"], conditionMeta: { invisible: { rounds: 10 } } })]]) {
+      rig.reset();
+      ({ who, friend, foe } = await armorer(rig, 15, "Guardian"));
+      rig.kit.place(foe.id, 5, 9);
+      rig.kit.setEnemy(foe.id, change(rig.enemy(foe.id).stats));
+      rig.foesTurn(foe);
+      recordTurnEnd(rig.world.campaignId, rig.world.encounter(), rig.world.encounter().order.find((entry) => entry.enemyId === foe.id), rig.enemy(foe.id).displayName);
+      rig.kit.giveTurn(friend.id);
+      const out = await rig.react(who, "Perfected Armor", { targetEnemyId: foe.id }, [1, 18, 4]);
+      barred[label] = { ok: out.ok, error: out.error, at: [rig.kit.token(foe.id).x, rig.kit.token(foe.id).y], used: rig.world.sheet(who.id).resources?.sub_perfected_armor?.used ?? 0, reaction: Boolean(rig.budget()?.reactionUsed) };
+    }
     rig.reset();
     const facts = await rig.counterFacts("artificer", "Armorer", 15, "sub_perfected_armor", { pick: ["Armor Model", "Guardian"] });
     rig.reset();
@@ -302,6 +316,16 @@ export const RO_EXTRA = {
         assert.equal(farState.ok, true, farState.error);
         assert.deepEqual(farState.at, [5, 6], `a creature 20 feet off that failed stands at (${farState.at}): pulled to the square beside the armorer at (5,5)`);
         assert.ok(farState.took > 0, "the creature pulled to within 5 feet was not attacked");
+      },
+      answers: () => {
+        assert.equal(barred.gargantuan.ok, false, "Perfected Armor pulled a Gargantuan creature");
+        assert.match(barred.gargantuan.error ?? "", /takes a Huge or smaller creature\. Nothing was spent\./);
+        assert.equal(barred.invisible.ok, false, "Perfected Armor pulled a creature the armorer cannot see (invisible)");
+        assert.match(barred.invisible.error ?? "", /answers a creature they can see\. Nothing was spent\./);
+        for (const [label, state] of Object.entries(barred)) {
+          assert.deepEqual(state.at, [5, 9], `the ${label} creature was moved`);
+          assert.equal(state.used, 0, `the refusal for the ${label} creature spent a use`);
+        }
       },
       uses: () => assert.deepEqual([facts.max, facts.afterShort, facts.afterLong], [profOf(15), profOf(15), 0], `the reaction's uses at 15th level (proficiency +5, Intelligence +${intOf(15)}), after a short rest and after a long one`),
       infiltrator: () => {
