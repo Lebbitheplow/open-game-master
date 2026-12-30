@@ -302,6 +302,22 @@ await test("the GM says who rules a kingdom on the region route; a player reads 
   assert.equal(rulerHere(campaignId), null);
 });
 
+await test("a region map read in again keeps who rules each kingdom of the same name", async () => {
+  const { campaignId, vessen, crown } = await table();
+  kingdomUnder(campaignId, vessen, "Vell", crown);
+  const map = overworld.getOverworld(campaignId);
+  const read = overworld.replaceOverworldTerrain(campaignId, {
+    terrain: map.terrain,
+    width: map.width,
+    height: map.height,
+    paths: [],
+    kingdoms: { list: [{ id: "A", name: "Oskar", color: "#112233" }, { id: "B", name: "Vell", color: "#445566" }], grid: map.kingdoms.grid.split("A").join("B") },
+  });
+  assert.ok(!("error" in read), read.error);
+  assert.deepEqual(read.kingdoms.list.map((kingdom) => [kingdom.name, kingdom.ruler]), [["Oskar", undefined], ["Vell", crown.id]]);
+  assert.equal(rulerHere(campaignId).faction.id, crown.id, "and the law in it is still theirs");
+});
+
 // ---- copies -------------------------------------------------------------------
 
 // A workshop world: Vessen with its Crown by a link, and the kingdom of Vell

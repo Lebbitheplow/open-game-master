@@ -138,6 +138,15 @@ test("Rulers move with a copy: each becomes what it is there, and one that did n
   assert.equal(kingdoms.moveKingdomRulers(null, () => "x"), null);
 });
 
+test("A map read in again keeps the ruler of each kingdom that comes back under its name; an unnamed one's number is no name.", () => {
+  const before = { list: [{ id: "A", name: "Vell", color: "#e0564f", ruler: "crown" }, { id: "B", name: "Kingdom 1", color: "#f0b429", ruler: "league" }, { id: "C", name: "Dorn", color: "#a873e8" }], grid: "" };
+  const read = { list: [{ id: "A", name: "Dorn", color: "#111111" }, { id: "B", name: "vell", color: "#222222" }, { id: "C", name: "Kingdom 1", color: "#333333" }], grid: "AB" };
+  const carried = kingdoms.carryRulers(before, read);
+  assert.deepEqual(carried.list.map((kingdom) => [kingdom.id, kingdom.name, kingdom.ruler]), [["A", "Dorn", undefined], ["B", "vell", "crown"], ["C", "Kingdom 1", undefined]]);
+  assert.equal(carried.grid, "AB");
+  assert.equal(kingdoms.carryRulers({ list: [before.list[2]], grid: "" }, read), read, "a map nobody rules reads in as it did");
+});
+
 // ---- the local ruler is the law ----
 
 const held = (value, strength = "cares") => ({ value, strength, faction: "" });

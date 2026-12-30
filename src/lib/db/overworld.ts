@@ -32,6 +32,7 @@ import {
   nameKingdom,
   normalizeKingdoms,
   ruleKingdom,
+  carryRulers,
   paintKingdoms,
   type KingdomStroke,
   type OverworldKingdoms,
@@ -367,7 +368,8 @@ export function regenerateOverworld(
 export function replaceOverworldTerrain(
   campaignId: string,
   // `kingdoms` is null when the file says nothing of them: the ones drawn
-  // here stay, as the labels do.
+  // here stay, as the labels do. Where it does, one of a name already here
+  // keeps its ruler.
   input: { terrain: string; width: number; height: number; paths: OverworldPath[]; kingdoms: OverworldKingdoms | null },
   realmId: string = HOME_REALM,
 ): OverworldMap | { error: string } {
@@ -384,7 +386,8 @@ export function replaceOverworldTerrain(
     size,
     input.terrain,
   );
-  const kingdoms = input.kingdoms ?? (previous ? fitKingdoms(previous.kingdoms, previous, fresh) : EMPTY_KINGDOMS);
+  const kept = previous ? fitKingdoms(previous.kingdoms, previous, fresh) : EMPTY_KINGDOMS;
+  const kingdoms = input.kingdoms ? carryRulers(kept, input.kingdoms) : kept;
   carryAuthoring(campaignId, fresh.realmId, previous ?? { ...fresh, paths: [] }, fresh, input.paths, kingdoms);
   return getOverworld(campaignId, fresh.realmId);
 }
