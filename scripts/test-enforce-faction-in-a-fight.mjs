@@ -30,6 +30,7 @@ const { runContentImport } = await import("../src/lib/db/content-import.ts");
 const { cloneCampaign } = await import("../src/lib/db/campaign-clone.ts");
 const { exportWorkshopBundle, importWorkshopBundle } = await import("../src/lib/db/workshop-bundle.ts");
 const { readBundle } = await import("../src/lib/workshop/bundle.ts");
+const { exportWorldForge, importWorldForge } = await import("../src/lib/db/world-forge-io.ts");
 const { listFactions } = await import("../src/lib/db/factions.ts");
 const { listLoreEntries } = await import("../src/lib/db/lore.ts");
 
@@ -276,6 +277,40 @@ await test("a test of the workshop's fight is played by how the workshop's facti
   assert.equal(opened.ok, true, JSON.stringify(opened));
   assert.deepEqual(getEncounterSource(getActiveEncounter(opened.campaignId).id), { name: "The Raft Crew", tactics: OAR, leadWays: { shows: "plain", falls: "next" } });
   assert.equal(preparedFightsBlock(getCampaignById(opened.campaignId)), `${head("The Raft Crew")}${OAR}`);
+});
+
+await test("a WorldForge file carries how a faction and a culture fight and how their sides are led, and an import merges both", () => {
+  const LEADS = { shows: "plain", falls: "next" };
+  updateWorldEntity(prep, raft.ref, { leadWays: LEADS });
+  const file = JSON.parse(JSON.stringify(exportWorldForge(prep)));
+  const target = createWorkshop(world.owner.id, { title: "File back" }).id;
+  const bring = (from) => {
+    const out = importWorldForge(target, { id: world.owner.id }, structuredClone(from));
+    assert.ok(!("error" in out), out.error);
+    return out;
+  };
+  const there = (name) => worldView(target).entities.find((entity) => entity.name === name);
+  bring(file);
+  assert.deepEqual([there("The Raft Crew").entry.tactics, there("The Raft Crew").entry.leadWays], [OAR, LEADS]);
+  assert.equal(there("Fen Folk").entry.tactics, FOLK);
+  // Changed there since the export, unchanged here: the file's is taken, an
+  // answer taken back included.
+  updateWorldEntity(prep, raft.ref, { tactics: "Board from upstream.", leadWays: {} });
+  assert.deepEqual(bring(exportWorldForge(prep)).conflicts, []);
+  assert.equal(there("The Raft Crew").entry.tactics, "Board from upstream.");
+  assert.ok(!("leadWays" in there("The Raft Crew").entry), "the answers its author took back");
+  // Changed on both sides: this world's own word stands, and it is said.
+  updateWorldEntity(target, there("The Raft Crew").ref, { tactics: "Sink the raft." });
+  updateWorldEntity(prep, raft.ref, { tactics: OAR });
+  assert.ok(bring(exportWorldForge(prep)).conflicts.some((line) => /The Raft Crew: kept your line on how they fight/.test(line)));
+  assert.equal(there("The Raft Crew").entry.tactics, "Sink the raft.");
+  // A file that puts either on somebody who keeps none leaves it out.
+  const odd = structuredClone(file);
+  odd.worldName = "Odd";
+  odd.odmWorldId = "odd";
+  odd.entities = [{ id: "m", name: "Old Marn", type: "Character", summary: "A ferryman.", odmFights: OAR, odmLeads: LEADS }];
+  bring(odd);
+  assert.ok(!("tactics" in there("Old Marn").entry) && !("leadWays" in there("Old Marn").entry));
 });
 
 await finish();

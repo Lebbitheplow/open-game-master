@@ -168,6 +168,8 @@ function recordValues(entity: WorldEntity): Values {
     hiddenTruth: entity.entry.hiddenTruth,
     notes: entity.entry.notes,
     say: sayOf(entity.entry),
+    tactics: companyTacticsOf(entity.entry),
+    leadWays: entity.entry.leadWays,
     ...fieldValues(entity.entry.fields),
     ...(entity.shelf === "lore" ? { dmOnly: entity.table.visibility === "dm" } : {}),
     ...(entity.shelf === "faction" ? { dmOnly: entity.table.unheard === true, god: entity.table.god === true } : {}),
@@ -194,9 +196,11 @@ function entryPatch(entry: Entry | undefined, take: Values, portrait: string | u
   const own = entry ?? readEntry({});
   const fields = applyOverlay(own, Object.fromEntries(Object.entries(take).filter(([key]) => key.startsWith("fields.")))).fields;
   const picked = Object.fromEntries(
-    (["typeId", "folderId", "canon", "article", "hiddenTruth", "notes", "say", "aliases", "tags"] as const).filter((key) => key in take).map((key) => [key, take[key]]),
+    (["typeId", "folderId", "canon", "article", "hiddenTruth", "notes", "say", "tactics", "aliases", "tags"] as const).filter((key) => key in take).map((key) => [key, take[key]]),
   );
-  return { ...picked, ...(portrait !== undefined ? { portrait } : {}), fields };
+  // Answers the file took back are none, where a missing key is no word on them.
+  const leads = "leadWays" in take ? { leadWays: (take.leadWays ?? {}) as Entry["leadWays"] } : {};
+  return { ...picked, ...leads, ...(portrait !== undefined ? { portrait } : {}), fields };
 }
 
 // Folders and calendars point at no entry, and entries point at them: they
@@ -314,6 +318,8 @@ export function applyWorldImport(campaignId: string, account: UploadAccount, par
           hiddenTruth: entry.hiddenTruth,
           notes: entry.notes,
           say: sayOf(entry),
+          tactics: companyTacticsOf(entry),
+          leadWays: entry.leadWays,
           ...fieldValues(entry.fields),
           ...(record.shelf === "lore" || record.shelf === "faction" ? { dmOnly: Boolean(record.dmOnly) } : {}),
           ...(record.shelf === "faction" ? { god: Boolean(record.god) } : {}),
