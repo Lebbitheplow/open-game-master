@@ -1726,6 +1726,54 @@ for (const table of TABLES) {
     });
   }
 }
+// The local ruler (the factions design, step 2): the busiest table of the
+// matrix in a fight, standing in a town whose land names its ruler by a
+// World link. Who rules is the server's to read (the law a companion
+// reports to), so the storyteller has no tool and no field for it; what it
+// is told is the ruler's name on the location line it already reads. What
+// that costs is read off one call: the same call with the words taken out.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { insertFaction } = await import("../src/lib/db/factions.ts");
+  const { insertKnownLocation, upsertCurrentLocation, setLocationParent } = await import("../src/lib/db/locations.ts");
+  const { getWorldDoc, saveWorldDoc } = await import("../src/lib/db/world-forge.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  const land = insertKnownLocation({ campaignId: tableWorld.campaignId, name: "Vessen" });
+  const town = upsertCurrentLocation({ campaignId: tableWorld.campaignId, name: "Marrowgate" });
+  setLocationParent(tableWorld.campaignId, town.id, "Vessen");
+  const crown = insertFaction(tableWorld.campaignId, { name: "the Crown of Vessen", power: 3 });
+  const doc = getWorldDoc(tableWorld.campaignId);
+  doc.links.push({ id: "l_ruler", from: `location:${land.id}`, to: `faction:${crown.id}`, label: "ruled by", veracity: "known", oneway: false, rank: "" });
+  saveWorldDoc(tableWorld.campaignId, doc);
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+  tableWorld.close();
+  const words = ", ruled by the Crown of Vessen";
+  const sent = first ? JSON.stringify(first.messages) : "";
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const without = first ? requestTokens(JSON.parse(sent.split(words).join("")), first.tools) : null;
+  const added = need === null || without === null ? null : need - without;
+  const spare = need === null ? null : window - REPLY_FLOOR - need;
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /ruler|ruled/i.test(name)) : [];
+  budgetLines.push(`48K trimmed, four heroes in a fight in a town whose land names its ruler: call ${need} tokens, ${added} of them for the ruler's name, ${spare} spare of ${window - REPLY_FLOOR}`);
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:local-ruler", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.equal(sent.split(words).length, 2, "the ruler is named once, on the location line");
+    assert.ok(sent.includes(`Current location: Marrowgate (part of Vessen)${words}`), "the name rides the line the storyteller already reads");
+    assert.deepEqual(fields, [], "who rules is no tool and no field of one");
+    assert.ok(added <= estimateTokens(words) + 2, `the ruler's name added ${added} tokens to the call; the words are ${estimateTokens(words)}`);
+    assert.ok(spare >= 1_500, `with the ruler named the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
 model.close();
 process.env.OPENAI_COMPAT_CONTEXT = "16384";
 

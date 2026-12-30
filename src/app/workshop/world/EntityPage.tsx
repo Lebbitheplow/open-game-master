@@ -7,7 +7,7 @@ import { appConfirm } from "@/components/ui/ConfirmDialog";
 import { KitButton } from "@/app/campaigns/[campaignId]/PanelKit";
 import { DEED_WORDS } from "@/lib/dm/faction-ranks-logic";
 import type { DeedKind } from "@/lib/dm/companion-values-logic";
-import { SHELF_LABELS, isLoreDeity, type WorldLink } from "@/lib/worldforge/model";
+import { RULE_FIELD_ID, SHELF_LABELS, isLoreDeity, type WorldLink } from "@/lib/worldforge/model";
 import { mentionSegments } from "@/lib/worldforge/text";
 import { accountOf, olderText } from "@/lib/worldforge/account";
 import { absoluteYear, fieldLines, formatLifespan, formatYear, lifespan, lifespanIssue, sortEvents } from "@/lib/worldforge/time";
@@ -62,6 +62,12 @@ const TABLE_WORDS: Record<string, string> = {
   // The region map's "Part of", and the places filed under this one there.
   partOf: "Part of",
   parts: "Places within it",
+  // Who rules the place (src/lib/world/ruler.ts), and where that is said
+  // when it is not this place's own "ruled by" link: a bigger place it is
+  // part of, or the kingdom painted under it on the region map.
+  ruledBy: "Ruled by",
+  ruledWithin: "Ruler named on",
+  ruledOnMap: "Ruler named on the map for",
   power: "Power",
   goal: "Goal",
   // A god the characters can worship, and the ranks a faction or a god
@@ -471,6 +477,11 @@ export function EntityPage({
             </div>
           ))}
         </dl>
+      ) : null}
+      {entity.shelf === "location" && !entity.table.ruledBy && typeof entity.entry.fields[RULE_FIELD_ID] === "string" && type.fields.some((def) => def.id === RULE_FIELD_ID) ? (
+        <p className="text-[11px] text-stone-500" data-testid="world-ruler-hint">
+          {t("\"{field}\" is your own words. For the game to know who rules here, link this place to a faction with \"ruled by\".", { field: type.fields.find((def) => def.id === RULE_FIELD_ID)?.name ?? "" })}
+        </p>
       ) : null}
 
       <section className="flex flex-col gap-1.5" aria-label={t("Links")}>

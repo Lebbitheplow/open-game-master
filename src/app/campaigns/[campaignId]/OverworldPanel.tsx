@@ -205,6 +205,7 @@ function RegionMap({
   const offersPlayerView = hostOffers(capabilities, "playerView");
   const offersPlaceMove = hostOffers(capabilities, "placeRealmMove");
   const offersKingdoms = hostOffers(capabilities, "kingdoms");
+  const offersRulers = hostOffers(capabilities, "kingdomRulers");
   // The place "Move to another realm" was opened for (issue 1536), held whole:
   // once it has moved it is no longer among this map's places, and the dialog
   // stays open on what it did, with its Undo.
@@ -1145,6 +1146,8 @@ function RegionMap({
               onNew={() => setAsking({ kind: "kingdom" })}
               onRename={(kingdom) => setAsking({ kind: "kingdom", id: kingdom.id, name: kingdom.name })}
               onDrop={(kingdom) => void dropKingdom(kingdom)}
+              rulers={offersRulers ? data.rulerChoices : undefined}
+              onRuler={(kingdom, ruler) => void patch({ kingdomRuler: { id: kingdom.id, ruler } })}
               radius={kingdomRadius}
               onRadius={setKingdomRadius}
               overPicture={Boolean(backdropPath)}

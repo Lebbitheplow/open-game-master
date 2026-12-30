@@ -1,6 +1,7 @@
 import { getDatabase, parseJson } from "@/lib/db/core";
 import { insertCopy, sourceRows } from "@/lib/db/content-copy-rows";
 import type { CopyContext } from "@/lib/db/content-copy";
+import { moveKingdomRulers } from "@/lib/overworld/kingdoms";
 import { HOME_REALM, crossingKindOf, crossingRefusal, newRealmId, realmKindOf } from "@/lib/realms/realm-logic";
 import { listRealms, updateRealm } from "@/lib/db/realms";
 import { dedupeName } from "@/lib/workshop/import";
@@ -154,6 +155,15 @@ function anchorsHere(context: CopyContext, raw: unknown, keepAnchors: boolean): 
   return JSON.stringify(anchors);
 }
 
+// A stored map's kingdoms, each ruler as the faction it became here
+// (src/lib/overworld/kingdoms.ts Kingdom.ruler); a ruler that did not travel
+// is dropped, and its land is nobody's to rule until somebody says.
+function kingdomsHere(context: CopyContext, raw: unknown): string {
+  const stored = String(raw ?? "");
+  const kingdoms = stored ? parseJson<unknown>(stored, null) : null;
+  return kingdoms ? JSON.stringify(moveKingdomRulers(kingdoms, (ruler) => context.resolve("factions", ruler))) : stored;
+}
+
 // Every region map of the source and the crossings between its lands. The
 // source's home map lands where context.home says: the campaign's own home
 // map when it had none (or when it came from this source before, which it
@@ -171,6 +181,7 @@ export function copyRegionMaps(context: CopyContext, keepAnchors: boolean): bool
       insertCopy("overworld_maps", map, {
         campaign_id: context.campaignId,
         anchors_json: anchors,
+        kingdoms_json: kingdomsHere(context, map.kingdoms_json),
         // The party marker is where the DM stood them at the source, which
         // says nothing about a campaign that has not started.
         party_xy_json: "",
@@ -191,7 +202,7 @@ export function copyRegionMaps(context: CopyContext, keepAnchors: boolean): bool
       }
       context.track("realms", HOME_REALM, HOME_REALM);
     } else {
-      writeMap(context.campaignId, home, map, anchors, context.now);
+      writeMap(context, home, map, anchors);
     }
     context.counts.copied += 1;
     drawn = true;
@@ -206,14 +217,14 @@ export function copyRegionMaps(context: CopyContext, keepAnchors: boolean): bool
     if (context.kept("realms", String(row.id)) && String(realmRow(context.campaignId, here)?.terrain ?? "")) {
       continue;
     }
-    writeMap(context.campaignId, here, row, anchorsHere(context, row.anchors_json, keepAnchors), context.now);
+    writeMap(context, here, row, anchorsHere(context, row.anchors_json, keepAnchors));
     drawn = true;
   }
   copyCrossings(context);
   return drawn;
 }
 
-function writeMap(campaignId: string, realmId: string, from: Row, anchors: string, now: string) {
+function writeMap(context: CopyContext, realmId: string, from: Row, anchors: string) {
   getDatabase()
     .prepare(
       `UPDATE realms SET seed = ?, width = ?, height = ?, terrain = ?, anchors_json = ?, pins_json = ?, params_json = ?,
@@ -231,12 +242,12 @@ function writeMap(campaignId: string, realmId: string, from: Row, anchors: strin
       String(from.notes ?? ""),
       String(from.paths_json ?? "[]"),
       String(from.labels_json ?? "[]"),
-      String(from.kingdoms_json ?? ""),
+      kingdomsHere(context, from.kingdoms_json),
       // A file under public/uploads both campaigns read, as a prepared
       // map's backdrop travels.
       String(from.backdrop_path ?? ""),
-      now,
-      campaignId,
+      context.now,
+      context.campaignId,
       realmId,
     );
 }

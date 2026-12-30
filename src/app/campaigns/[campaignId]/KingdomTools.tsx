@@ -4,6 +4,7 @@ import { Pencil, Plus, Trash2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/locale";
 import { SectionHead } from "@/components/ui/SectionHead";
+import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { KitButton, kitButtonClass } from "./PanelKit";
 import { MAX_BRUSH_RADIUS } from "@/lib/overworld/paint";
@@ -28,6 +29,8 @@ export function KingdomTools({
   onNew,
   onRename,
   onDrop,
+  rulers,
+  onRuler,
   radius,
   onRadius,
   overPicture,
@@ -40,6 +43,10 @@ export function KingdomTools({
   onNew: () => void;
   onRename: (kingdom: Kingdom) => void;
   onDrop: (kingdom: Kingdom) => void;
+  // The factions that may rule a kingdom, and the setter ("" for nobody
+  // said). Absent where the host does not keep a ruler.
+  rulers?: Array<{ id: string; name: string }>;
+  onRuler?: (kingdom: Kingdom, ruler: string) => void;
   radius: number;
   onRadius: (radius: number) => void;
   // A picture hides the tiles, so the brush keeps to no coast.
@@ -108,6 +115,21 @@ export function KingdomTools({
       ) : (
         <p className="text-xs text-stone-500">{t("Name a kingdom, a duchy or any other land with a border, then paint what it holds. Everyone sees it, and the GM is told whose land the party is on.")}</p>
       )}
+      {held && rulers && onRuler && (rulers.length || held.ruler) ? (
+        <div key={`${held.id}-ruler`} className="reveal space-y-1" data-testid="kingdom-ruler">
+          <label className="flex flex-wrap items-center gap-2 text-xs text-stone-400">
+            {t("Ruled by")}
+            <Select
+              size="sm"
+              value={held.ruler ?? ""}
+              label={t("Who rules {name}", { name: held.name })}
+              onChange={(ruler) => onRuler(held, ruler)}
+              options={[{ value: "", label: t("Nobody named") }, ...rulers.map((faction) => ({ value: faction.id, label: faction.name }))]}
+            />
+          </label>
+          <p className="text-xs text-stone-500">{t("The law in this land, unless a place inside names its own ruler with a \"ruled by\" link.")}</p>
+        </div>
+      ) : null}
       {held ? (
         <div key={held.id} className="reveal flex flex-wrap items-center gap-1.5">
           <KitButton onClick={() => onRename(held)} aria-label={t("Rename {name}", { name: held.name })}>
@@ -136,9 +158,10 @@ export function KingdomKey({ kingdoms, partyIn }: { kingdoms: OverworldKingdoms;
       <h4 className="text-[11px] font-semibold uppercase tracking-wide text-stone-500">{t("Kingdoms")}</h4>
       <ul className="flex flex-wrap gap-x-3 gap-y-1">
         {ordered.map((kingdom) => (
-          <li key={kingdom.id} className="flex items-center gap-1.5 text-xs text-stone-300">
+          <li key={kingdom.id} className="flex flex-wrap items-center gap-x-1.5 text-xs text-stone-300">
             <Swatch color={kingdom.color} />
             {kingdom.name}
+            {kingdom.rulerName ? <span className="text-stone-500">{t("ruled by {name}", { name: kingdom.rulerName })}</span> : null}
             {kingdom.id === partyIn ? <span className="text-amber-300">{t("the party is here")}</span> : null}
           </li>
         ))}
