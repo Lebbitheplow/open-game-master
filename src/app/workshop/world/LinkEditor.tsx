@@ -166,7 +166,7 @@ export function LinkEditor({
             </div>
             <p className="text-[11px] text-stone-500">{veracityLabel(t, veracity)}</p>
           </div>
-          {label === "member of" ? (
+          {words === "member of" ? (
             <label className="flex flex-col gap-1 motion-pop">
               <span className="eyebrow text-[10px] text-stone-500">{t("Rank or title")}</span>
               <input className={cn(ui.input, "text-xs")} maxLength={60} placeholder={t("Second Warden")} value={rank} onChange={(event) => setRank(event.target.value)} />
@@ -277,7 +277,7 @@ export function LinkEditor({
         <KitButton
           tone="primary"
           disabled={!ready}
-          onClick={() => ready && onSave({ id: link?.id ?? newId("l"), from: from.ref, to, label: label.trim(), veracity, oneway, rank: label === "member of" ? rank.trim() : "", ...(partyKnows ? { partyKnows: true as const } : {}), ...(first && (servesGroup || cultureTie) ? { first: true as const } : {}), ...pastOf() })}
+          onClick={() => ready && onSave({ id: link?.id ?? newId("l"), from: from.ref, to, label: label.trim(), veracity, oneway, rank: words === "member of" ? rank.trim() : "", ...(partyKnows ? { partyKnows: true as const } : {}), ...(first && (servesGroup || cultureTie) ? { first: true as const } : {}), ...pastOf() })}
         >
           <Check className="size-3.5" /> {link ? t("Save link") : t("Add link")}
         </KitButton>

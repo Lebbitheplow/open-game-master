@@ -23,7 +23,7 @@ import { companyLeadWaysSlot, companySlot, companyTacticsSlot, type CompanyRow }
 import type { LeadWays } from "../dm/lead-ways-logic.ts";
 import { normalizeReach, type FactionReach } from "../dm/faction-logic.ts";
 import { saySlot } from "./say.ts";
-import { pastPrint, pastSlot, type PastMark } from "./formerly.ts";
+import { liveWords, pastPrint, pastSlot, type PastMark } from "./formerly.ts";
 
 export const SHELVES = ["npc", "location", "faction", "lore"] as const;
 export type Shelf = (typeof SHELVES)[number];
@@ -708,7 +708,7 @@ export function readLink(value: unknown): WorldLink | null {
     label,
     veracity: oneOf(raw.veracity, VERACITIES, "known"),
     oneway: raw.oneway === true,
-    rank: label === "member of" ? str(raw.rank, 60) : "",
+    rank: liveWords(label) === "member of" ? str(raw.rank, 60) : "",
     ...(str(raw.importedFrom, 160) ? { importedFrom: str(raw.importedFrom, 160) } : {}),
     ...(str(raw.importedAs, 600) ? { importedAs: str(raw.importedAs, 600) } : {}),
     ...(raw.partyKnows === true ? { partyKnows: true as const } : {}),

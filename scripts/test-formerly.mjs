@@ -68,7 +68,8 @@ test("a link read from a document: the mark stays on past words, and a link nobo
   const plain = readLink({ ...raw, past: undefined });
   assert.deepEqual(Object.keys(plain).sort(), ["from", "id", "label", "oneway", "rank", "to", "veracity"]);
   assert.ok(!("first" in readLink({ ...raw, first: true })), "a past tie is never served first");
-  assert.equal(readLink({ ...raw, label: "formerly member of", rank: "Warden" }).rank, "", "a rank is a live membership's");
+  assert.equal(readLink({ ...raw, label: "formerly member of", rank: "Warden" }).rank, "Warden", "a membership that ended keeps the rank it was held at");
+  assert.equal(readLink({ ...raw, label: "formerly serves", rank: "Warden" }).rank, "", "a rank is a membership's, live or past");
   const doc = readDoc({ entries: {}, links: [raw] });
   assert.deepEqual(JSON.parse(JSON.stringify(doc.links))[0].past, raw.past, "a bundle and a campaign's copy carry the document whole");
 });

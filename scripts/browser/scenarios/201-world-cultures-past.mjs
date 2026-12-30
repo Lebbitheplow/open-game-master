@@ -112,7 +112,10 @@ const scenario = {
       const past = part("world-link-past");
       await eventually(() => past.isVisible(), { label: "the box for a tie that has ended" });
       check((await page.locator('[data-testid="world-link-past-since"]').count()) === 0, "a live tie is asked no years");
+      const rank = page.getByPlaceholder("Second Warden").locator("visible=true").last();
+      await rank.fill("Second Oar");
       await t.tap(part("world-link-past-box"));
+      check(await rank.isVisible(), "a membership that has ended still says its rank");
       await eventually(() => part("world-link-past-since").isVisible(), { label: "the years and the note" });
       check(/It reads "formerly member of"/.test(await past.innerText()), `the box says how it will read (${await past.innerText()})`);
       await part("world-link-past-since").fill("1203");
@@ -124,6 +127,7 @@ const scenario = {
       await eventually(async () => (await links()).some((kept) => kept.to === crown.ref && kept.label === "formerly member of"), { timeoutMs: 15_000, label: "the ended tie kept" });
       const ended = (await links()).find((kept) => kept.to === crown.ref);
       check(JSON.stringify(ended.past) === JSON.stringify({ since: "1203", until: "1210", note: "Left after the purge" }), `its years and note are kept (${JSON.stringify(ended.past)})`);
+      check(ended.rank === "Second Oar", `and the rank it was held at (${ended.rank})`);
       const mark = entry.locator('[data-testid="world-link-past-mark"]').first();
       await eventually(() => mark.count(), { label: "the entry's link shows the years" });
       check(/1203/.test(await mark.innerText()) && /1210/.test(await mark.innerText()), `the years on the link (${await mark.innerText()})`);
