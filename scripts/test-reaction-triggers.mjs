@@ -250,6 +250,32 @@ await test("a Large creature's death is measured to the nearest square it filled
   assert.equal(fungal.ok, true, `10 feet from its space: ${fungal.error}`);
 });
 
+// A wall down one column of the board, or the open ground again.
+let ground = null;
+function walled(column) {
+  const map = kit.map();
+  ground ??= map.terrain;
+  maps.setBattleMapTerrain(map.id, column === null ? ground : [...ground].map((glyph, at) => (at % map.width === column ? "#" : glyph)).join(""));
+}
+
+await test("Tokens of the Departed wants a creature the rogue can see die: a blinded phantom, or one behind a wall, is refused and dealt nothing", async () => {
+  await deathAt([[phantom, 9, 5]]);
+  world.patch(phantom.id, { conditions: ["blinded"] });
+  assert.equal(dealt(phantom, "Tokens of the Departed"), 0);
+  const blind = await react(phantom, "Tokens of the Departed");
+  assert.equal(blind.refused, "rules");
+  assert.match(blind.error, /is blinded\), and Tokens of the Departed answers a creature they can see\. Nothing was spent\./);
+  assert.equal(reacted(phantom), false);
+  world.patch(phantom.id, { conditions: [] });
+  walled(10);
+  const behind = await react(phantom, "Tokens of the Departed");
+  assert.equal(behind.refused, "rules", behind.error);
+  assert.match(behind.error, /no line of sight/);
+  assert.equal(dealt(phantom, "Tokens of the Departed"), 0);
+  walled(null);
+  assert.equal(dealt(phantom, "Tokens of the Departed"), 1);
+});
+
 await test("a death that kept no square is measured by nobody, as before: the GM judges it", async () => {
   await deathAt([[spores, 2, 5]], { token: false });
   const fungal = await react(spores, "Fungal Infestation");

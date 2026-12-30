@@ -104,7 +104,7 @@ export const AUTHORED_DATA_B2: Record<string, AuthoredEntry> = {
   "rogue::Tokens of the Departed": {
     subclass: "Phantom",
     // The trinkets are counted, up to the proficiency bonus (mt-mr-trinkets.ts).
-    reactions: [{ name: "Tokens of the Departed", does: { kind: "gain_condition", condition: "soul trinket", rounds: 14400 } }],
+    reactions: [{ name: "Tokens of the Departed", sees: "attacker", does: { kind: "gain_condition", condition: "soul trinket", rounds: 14400 } }],
     effects: [{ kind: "save_adv", ability: "con", gate: { condition: "soul trinket" } }],
     spends: [
       {
