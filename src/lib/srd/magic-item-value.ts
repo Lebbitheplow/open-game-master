@@ -33,6 +33,10 @@ const CONSUMABLE_NAME = /ammunition|^dust of /i;
 // A category naming a choice of base ("weapon (any sword)", "armor (medium
 // or heavy)") cannot say which item a shelf would hand over.
 const CHOICE_WORDS = new Set(["any", "or", "light", "medium", "heavy"]);
+// Nor can a row that is the whole family of magic weapons or armor at a bonus
+// ("Weapon +3", "Armor +1, +2, or +3"), whatever rarity a pack files it at:
+// one files its +3 weapon uncommon and every magic armor common.
+const FAMILY_ROW = /^(?:weapon|armou?r),?\s+\+\d/i;
 
 // SRD 5.1's magic weapons, armor and shields by the bonus their names
 // declare: a weapon or a shield is uncommon at +1, rare at +2 and very rare
@@ -95,7 +99,7 @@ export function magicItemValue(item: { name: string; rarity: string; category: s
     return null;
   }
   const base = /^(?:weapon|armor) \((.+)\)$/.exec(category)?.[1];
-  if (base && base.split(/\s+/).some((word) => CHOICE_WORDS.has(word))) {
+  if (FAMILY_ROW.test(item.name.trim()) || (base && base.split(/\s+/).some((word) => CHOICE_WORDS.has(word)))) {
     return null;
   }
   const value = RARITY_VALUE_GP[rarity] * COPPER_PER_GOLD;

@@ -134,6 +134,8 @@ test("a catalog row is read by the rarity it records, and one it does not price 
     { name: "Vorpal Sword", rarity: "legendary", category: "weapon (any sword that deals slashing damage)" },
     { name: "Orb of Dragonkind", rarity: "artifact", category: "wondrous item" },
     { name: "Weapon, +1, +2, or +3", rarity: "uncommon (+1), rare (+2), or very rare (+3)", category: "weapon (any)" },
+    { name: "Armor +1, +2, or +3", rarity: "common", category: "armor" },
+    { name: "Weapon +3", rarity: "uncommon", category: "weapon" },
     { name: "Belt of Giant Strength", rarity: "varies", category: "wondrous item" },
     { name: "Potion of Healing", rarity: "varies", category: "potion" },
     { name: "Spell Scroll", rarity: "varies", category: "scroll" },
@@ -148,7 +150,7 @@ test("a catalog row is read by the rarity it records, and one it does not price 
   assert.equal(uncommon.filter((name) => name === "Cloak of Protection").length, 1);
   // Never: a legendary thing, an artifact, a rarity that varies, a base left to choice, a thing with no rarity.
   const all = ["common", "uncommon", "rare", "very rare"].flatMap((rarity) => inPack(catalog, rarity).map((item) => item.name));
-  for (const name of ["Vorpal Sword", "Orb of Dragonkind", "Weapon, +1, +2, or +3", "Belt of Giant Strength", "Spell Scroll", "Nameless Trinket", "Flame Tongue"]) {
+  for (const name of ["Vorpal Sword", "Orb of Dragonkind", "Weapon, +1, +2, or +3", "Armor +1, +2, or +3", "Weapon +3", "Belt of Giant Strength", "Spell Scroll", "Nameless Trinket", "Flame Tongue"]) {
     assert.ok(!all.includes(name), name);
   }
   // The potion is in the hand, so it is not in the pack as well.
