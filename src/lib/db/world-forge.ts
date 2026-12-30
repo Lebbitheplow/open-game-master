@@ -50,6 +50,7 @@ import { companyOf, keepsCompany, readCompany, readCompanyTactics } from "@/lib/
 import { byName, textKey } from "@/lib/language/text-logic";
 import { forgetRecordVersions, keepRecordVersion } from "@/lib/db/record-versions";
 import { rulerReader, type RulerHere } from "@/lib/world/ruler";
+import { homelandOf, subjectFacts, subjectPlace } from "@/lib/world/subject-logic";
 
 // The workshop's WorldForge: one document beside the records it describes
 // (src/lib/worldforge/model.ts says why). Everything that writes a record
@@ -301,14 +302,25 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
     if (list) list.push(place.name);
     else partsOf.set(key, [place.name]);
   }
+  // Each Cast member's links, found once: reading the whole list for each
+  // of them took most of a 4,000-entry world's 0.5 s (audit WF-24).
+  const linksFrom = new Map<string, WorldDoc["links"]>();
+  for (const link of doc.links) {
+    const list = linksFrom.get(link.from);
+    if (list) list.push(link);
+    else linksFrom.set(link.from, [link]);
+  }
   for (const npc of listNpcs(campaignId)) {
     const ref = refOf("npc", npc.id);
     const own = entry(ref);
+    const home = npc.location ? places.find((place) => textKey(place.name) === textKey(npc.location)) : undefined;
     out.push({
       ref, shelf: "npc", id: npc.id, name: npc.name, tagline: npc.trait, text: "", aliases: npc.aliases, tags: own.tags, portrait: npc.portraitUrl, entry: own, createdAt: npc.createdAt,
-      table: { attitude: npc.attitude, statBlock: npc.statBlock, role: npc.role, home: npc.location, faction: factionNames.get(npc.factionId) ?? "", archived: npc.archived },
+      table: {
+        attitude: npc.attitude, statBlock: npc.statBlock, role: npc.role, home: npc.location, faction: factionNames.get(npc.factionId) ?? "", archived: npc.archived,
+        ...subjectOf(linksFrom.get(ref) ?? [], ref, home?.id ?? null, placeNames, rulerAt),
+      },
     });
-    const home = npc.location ? places.find((place) => textKey(place.name) === textKey(npc.location)) : undefined;
     held.set(ref, {
       faction: npc.factionId && factionNames.has(npc.factionId) ? { ref: refOf("faction", npc.factionId), name: factionNames.get(npc.factionId)! } : null,
       home: npc.location ? { ref: home ? refOf("location", home.id) : "", name: npc.location } : null,
@@ -365,14 +377,6 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
     });
   }
   const names = new Map(out.map((entity) => [entity.ref, entity.name]));
-  // Each Cast member's links, found once: reading the whole list for each
-  // of them took most of a 4,000-entry world's 0.5 s (audit WF-24).
-  const linksFrom = new Map<string, WorldDoc["links"]>();
-  for (const link of doc.links) {
-    const list = linksFrom.get(link.from);
-    if (list) list.push(link);
-    else linksFrom.set(link.from, [link]);
-  }
   return out
     .map((entity) => ({
       ...entity,
@@ -385,6 +389,28 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
       kept: keptList(doc, entity, doc.origins?.[originKey("entries", entity.ref)], (binding) => resolveBinding(campaignId, binding).name || "a record no longer here"),
     }))
     .sort(byName);
+}
+
+// Whose subject a Cast member is, as their entry says it (src/lib/world/
+// subject-logic.ts): the homeland a link names, and the ruler of that land
+// or, with none named, of the place they live in. Worked out on each read,
+// so a land that changes hands changes its people with it.
+function subjectOf(
+  links: WorldDoc["links"],
+  ref: string,
+  homeId: string | null,
+  placeNames: ReadonlyMap<string, string>,
+  rulerAt: ReturnType<typeof rulerReader>,
+): Record<string, string | boolean> {
+  const homeland = homelandOf(links, ref, (id) => placeNames.get(id) ?? "");
+  const place = subjectPlace(homeland, homeId);
+  const ruler = place ? rulerAt(place.placeId) : null;
+  return subjectFacts({
+    homeland: homeland ? { name: placeNames.get(homeland.placeId) ?? "", open: homeland.open } : null,
+    ruler: ruler ? { name: ruler.faction.name, open: ruler.open && !ruler.faction.hidden } : null,
+    through: place?.through ?? null,
+    place: place ? (placeNames.get(place.placeId) ?? "") : "",
+  });
 }
 
 // Who rules a place, as its entry says it: the ruler, and where the answer
