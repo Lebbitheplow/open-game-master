@@ -67,5 +67,6 @@ export function factionView(faction: Faction, context: { party: PartyState; npcs
     faithful: deity ? context.sheets.filter((sheet) => party.patrons[sheet.id] === faction.id).map((sheet) => ({ id: sheet.id, name: sheet.name })) : [],
     members,
   };
-  return dm ? { ...base, goal: faction.goal, power: faction.power, values: faction.values, hidden: faction.hidden } : base;
+  // Reach goes with power: the GM's, so a group's size is in no player's answer.
+  return dm ? { ...base, goal: faction.goal, power: faction.power, values: faction.values, hidden: faction.hidden, ...(faction.reach ? { reach: faction.reach } : {}) } : base;
 }

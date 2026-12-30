@@ -705,6 +705,74 @@ for (const table of TABLES) {
   });
 }
 
+// A full shelf of factions (the factions design, step 4; ruled in the dev
+// chat, 2026-12-29: "the AI gets full details only for the groups that
+// matter in the scene", and "Wherever the storyteller is told a group's
+// power, it is told the reach with it"): the busiest table in a fight, on a
+// campaign with fourteen factions, each with a blurb, a goal and a reach,
+// one of them named in the last line of play. The block lists twelve, as it
+// always has: the one that matters whole, the other eleven by name,
+// standing and power alone. Both numbers are read off this one call: as it
+// was sent, and with the block it would have carried before this step put
+// back in its place (every line whole, and no reach).
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { insertFaction, listFactions } = await import("../src/lib/db/factions.ts");
+  const { factionAttention, factionsBlockFor } = await import("../src/lib/dm/faction-attention.ts");
+  const { FACTION_REACHES, renderFactionsForPrompt } = await import("../src/lib/dm/faction-logic.ts");
+  const { getParty } = await import("../src/lib/db/party.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  const SHELF = 14;
+  const blurb = (index) => `The ${index + 1}th company of the coast keeps its own ledgers, its own oaths and its own quarrels, and has outlived three charters, two fires and a plague by trusting nobody from outside its walls.`;
+  const goal = (index) => `Buy the harbour court before the spring assize, ruin house ${index + 1} quietly, and have a friend on the bench when the charter is read.`;
+  for (let index = 0; index < SHELF; index += 1) {
+    insertFaction(tableWorld.campaignId, { name: `The Ledger Company ${String.fromCharCode(65 + index)}`, blurb: blurb(index), goal: goal(index), power: (index % 5) + 1, reach: FACTION_REACHES[index % FACTION_REACHES.length] });
+  }
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  tableWorld.say("dm", "A runner in the colours of The Ledger Company C watches the fight from the wall.");
+  const after = factionsBlockFor(tableWorld.campaignId);
+  const { named, settle } = factionAttention(tableWorld.campaignId);
+  const party = getParty(tableWorld.campaignId);
+  const unsized = listFactions(tableWorld.campaignId).map((faction) => ({ ...faction, reach: "" }));
+  const before = renderFactionsForPrompt(unsized, party.reputation, true, { named, settle }, { favour: party.favour, patrons: party.patrons, characters: [] });
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+  tableWorld.close();
+  const inJson = (text) => JSON.stringify(text).slice(1, -1);
+  const sent = first ? JSON.stringify(first.messages) : "";
+  const carries = sent.split(inJson(after)).length === 2;
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const was = need !== null && carries ? requestTokens(JSON.parse(sent.split(inJson(after)).join(inJson(before))), first.tools) : null;
+  const listed = (block) => block.split("\n").filter((line) => line.startsWith("- "));
+  const whole = listed(after).filter((line) => line.includes("GOAL (GM-only)"));
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((field) => /reach|preset|scene_faction/i.test(field)) : [];
+  const spare = need === null ? null : window - REPLY_FLOOR - need;
+  budgetLines.push(
+    `48K trimmed, four heroes in a fight on a campaign with ${SHELF} factions, each with a blurb (${blurb(0).length} characters), a goal (${goal(0).length}) and a reach, one named in the last line: call ${need} tokens; the same call with every listed faction's whole line and no reach, as before this step, ${was} (${was === null || need === null ? "?" : was - need} fewer now; the block itself ${estimateTokens(before)} then, ${estimateTokens(after)} now), ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:full-shelf-of-factions", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.equal(carries, true, "the factions block is in the first call of the turn, once");
+    assert.equal(listed(before).length, 12, "twelve were listed before");
+    assert.equal(listed(after).length, 12, "and twelve are listed now: no more lines than before");
+    assert.deepEqual(whole.map((line) => line.slice(2).split(" (")[0]), ["The Ledger Company C"], "the one group in the scene keeps its whole line");
+    assert.match(whole[0], /\| power 3\/5 in a region$/, "with its reach after its power");
+    assert.ok(listed(after).filter((line) => !line.includes("GOAL")).every((line) => / \| power \d\/5 (in|across) [a-z ]+$/.test(line)), "the rest say who they are to the party and how strong");
+    assert.deepEqual(fields, [], "reach is no tool and no field of one");
+    assert.ok(was !== null && need < was, `the call is ${need} tokens; before this step it was ${was}`);
+    assert.ok(estimateTokens(after) < estimateTokens(before), "the block itself is smaller");
+    assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
+
 // Mixed kit and the prize (issue 1500, part 3): the busiest table against
 // four copies of a Workshop creature armed from its author's list. The kit is
 // the engine's own: the storyteller gets no tool, no field and no word for

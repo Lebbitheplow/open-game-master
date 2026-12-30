@@ -3,7 +3,8 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { getDatabase } from "@/lib/db/core";
 import { getCampaignById } from "@/lib/db/campaigns";
-import { updateFaction } from "@/lib/db/factions";
+import { getFaction, updateFaction } from "@/lib/db/factions";
+import { normalizeReach } from "@/lib/dm/faction-logic";
 import { landScenes, planBoardExport } from "@/lib/db/world-forge-scenes";
 import { sceneLossLines, type SceneLoss } from "@/lib/worldforge/scenes";
 import { aspectOfBytes, importBridge } from "@/lib/db/atlas-region";
@@ -369,7 +370,9 @@ export function applyWorldImport(campaignId: string, account: UploadAccount, par
           getDatabase().prepare(`UPDATE lore_entries SET visibility = ? WHERE id = ?`).run(take.dmOnly ? "dm" : "party", row.id);
         }
         if (row?.shelf === "faction" && !fresh.has(ref)) {
-          updateFaction(row.id, { ...("dmOnly" in take ? { hidden: take.dmOnly === true } : {}), ...("god" in take ? { kind: take.god ? "deity" : "faction" } : {}) });
+          // A reach the file says is taken where nobody here has said one:
+          // an import only adds.
+          updateFaction(row.id, { ...("dmOnly" in take ? { hidden: take.dmOnly === true } : {}), ...("god" in take ? { kind: take.god ? "deity" : "faction" } : {}), ...(record.reach && !getFaction(row.id)?.reach ? { reach: record.reach } : {}) });
         }
       });
       const after = new Map(worldEntities(campaignId, doc).map((entity) => [entity.ref, recordValues(entity)]));
@@ -467,6 +470,7 @@ export function exportWorldForge(campaignId: string): Record<string, unknown> {
     createdAt: entity.createdAt,
     ...(entity.table.visibility === "dm" || entity.table.unheard === true ? { dmOnly: true } : {}),
     ...(entity.table.god === true ? { god: true } : {}),
+    ...(normalizeReach(entity.table.reach) ? { reach: normalizeReach(entity.table.reach) } : {}),
   }));
   const mapImages: Record<string, string> = {};
   for (const atlas of doc.maps) {

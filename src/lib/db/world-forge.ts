@@ -9,6 +9,7 @@ import { listSheets } from "@/lib/db/sheets";
 import { keepToldFields, secretToldTo } from "@/lib/worldforge/secret-reach";
 import type { FactionKind } from "@/lib/dm/faction-ranks-logic";
 import { deleteFaction, getFaction, insertFaction, listFactions, updateFaction } from "@/lib/db/factions";
+import { normalizeReach } from "@/lib/dm/faction-logic";
 import { deleteLoreEntry, getLoreEntry, insertLoreEntry, listLoreEntries, updateLoreEntry } from "@/lib/db/lore";
 import { draftFrom, normalizeNpcDraft } from "@/lib/npcs/forge";
 import { isUploadedImagePath } from "@/lib/uploads";
@@ -348,6 +349,7 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
         goal: faction.goal,
         ...(faction.kind === "deity" ? { god: true } : {}),
         ...(faction.hidden ? { unheard: true } : {}),
+        ...(faction.reach ? { reach: faction.reach } : {}),
         ...(faction.ranks.length ? { ranks: faction.ranks.map((rank) => rank.name).join(", ") } : {}),
         ...(faction.values.honours.length ? { honours: faction.values.honours.join(", ") } : {}),
         ...(faction.values.abhors.length ? { abhors: faction.values.abhors.join(", ") } : {}),
@@ -515,7 +517,7 @@ const cleanList = (value: unknown, max: number, each: number) =>
 type Failure = { error: string; status?: number };
 
 // Makes the record on a type's shelf. No overlay yet.
-export function createRecord(campaignId: string, type: WorldType, input: { name?: unknown; tagline?: unknown; text?: unknown; hidden?: unknown; god?: unknown }): { ref: string } | Failure {
+export function createRecord(campaignId: string, type: WorldType, input: { name?: unknown; tagline?: unknown; text?: unknown; hidden?: unknown; god?: unknown; reach?: unknown }): { ref: string } | Failure {
   const name = clean(input.name, 80) ?? "";
   if (!name) return { error: "An entry needs a name." };
   if (type.shelf === "npc") {
@@ -530,7 +532,7 @@ export function createRecord(campaignId: string, type: WorldType, input: { name?
     return place ? { ref: refOf("location", place.id) } : { error: "That place could not be made." };
   }
   if (type.shelf === "faction") {
-    return { ref: refOf("faction", insertFaction(campaignId, { name, blurb: clean(input.tagline, 400) ?? "", kind: type.god || input.god === true ? "deity" : "faction", hidden: input.hidden === true }).id) };
+    return { ref: refOf("faction", insertFaction(campaignId, { name, blurb: clean(input.tagline, 400) ?? "", kind: type.god || input.god === true ? "deity" : "faction", hidden: input.hidden === true, reach: type.god || input.god === true ? "" : normalizeReach(input.reach) || (type.reach ?? "") }).id) };
   }
   const lore = insertLoreEntry({ campaignId, category: type.loreCategory, title: name.slice(0, 120), body: clean(input.text, LORE_BODY_MAX) ?? "", tags: [], visibility: "party" });
   return { ref: refOf("lore", lore.id) };

@@ -878,6 +878,10 @@ export const SERVER_FEATURES = {
   // "served first" mark as nothing and sends no tree, so the shelf stays a
   // list there and the mark is not offered.
   groupTies: true,
+  // A faction's reach (the factions design, step 4): how far it reaches,
+  // set on the faction routes and read with its power. An older host drops
+  // the field, so the picker is not offered there.
+  factionReach: true,
   // Take out of the fight and its Undo (/encounter/take-out,
   // src/lib/dm/fight-removal.ts), with the creatures that can be put back in
   // the fight's `takenOut`. An older host has no such route, so its entries

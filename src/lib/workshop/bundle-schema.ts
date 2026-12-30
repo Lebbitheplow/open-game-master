@@ -188,6 +188,8 @@ const factionSchema = z.object({
   // The party has not heard of it yet. Absent in earlier bundles, whose
   // factions were all known.
   hidden: z.boolean().default(false),
+  // How far it reaches. Absent in earlier bundles, and wherever nobody said.
+  reach: z.enum(["", "local", "city", "region", "nation", "world"]).default(""),
 });
 
 const encounterSchema = z.object({

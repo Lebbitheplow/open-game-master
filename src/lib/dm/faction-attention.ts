@@ -8,13 +8,31 @@ import { listRecentMessages } from "@/lib/db/messages";
 import { listNpcs } from "@/lib/db/npcs";
 import { getParty, setParty } from "@/lib/db/party";
 import { listSheets } from "@/lib/db/sheets";
-import { factionsNamedSince, factionsToSettle, renderFactionsForPrompt, type FactionMember, type NamedLine } from "@/lib/dm/faction-logic";
+import { factionsNamedSince, factionsToSettle, renderFactionsForPrompt, type Faction, type FactionMember, type NamedLine } from "@/lib/dm/faction-logic";
+import { getActiveEncounter, getEncounterSource } from "@/lib/db/encounters";
+import { findNamed } from "@/lib/language/text-logic";
+import { placeFactionsFor } from "@/lib/world/place-changes";
 import { isNarration } from "@/lib/dm/ooc-question";
 
 // The lines of play read for names: about the last few exchanges.
 const RECENT_LINES = 40;
 
-export type FactionAttention = { named: Map<string, number>; settle: string[] };
+// `scene`: the factions the scene itself brings in, whatever the lines say:
+// the one whose fight is on, and the ones behind what has happened to the
+// place the party is in and the places around it. A fight keeps whose it is
+// where that group, or one it serves, says how it fights or is led
+// (fight-prep-logic.ts readFightSource); one that says neither is brought in
+// by its name in the lines, as any other group is.
+export type FactionAttention = { named: Map<string, number>; settle: string[]; scene: Set<string> };
+
+function sceneFactions(campaignId: string, factions: readonly Faction[]): Set<string> {
+  const scene = new Set(placeFactionsFor(campaignId));
+  const fight = getActiveEncounter(campaignId);
+  const source = fight ? getEncounterSource(fight.id) : null;
+  const whose = source ? findNamed(factions, source.name, (faction) => [faction.name]) : null;
+  if (whose) scene.add(whose.id);
+  return scene;
+}
 
 function membersOf(campaignId: string): FactionMember[] {
   return listNpcs(campaignId)
@@ -25,7 +43,7 @@ function membersOf(campaignId: string): FactionMember[] {
 export function factionAttention(campaignId: string): FactionAttention {
   const factions = listFactions(campaignId);
   if (!factions.length) {
-    return { named: new Map(), settle: [] };
+    return { named: new Map(), settle: [], scene: new Set() };
   }
   const messages = listRecentMessages(campaignId, RECENT_LINES);
   const lines: NamedLine[] = messages
@@ -35,7 +53,7 @@ export function factionAttention(campaignId: string): FactionAttention {
   const review = party.factionReview;
   // Shown until the GM has narrated once since the chapter closed.
   const settle = review && !messages.some((message) => isNarration(message) && message.createdAt > review.at) ? review.ids : [];
-  return { named: factionsNamedSince(factions, lines, membersOf(campaignId), party.reputationMovedAt), settle };
+  return { named: factionsNamedSince(factions, lines, membersOf(campaignId), party.reputationMovedAt), settle, scene: sceneFactions(campaignId, factions) };
 }
 
 // Whether a faction is in play now: its tools are offered unasked.

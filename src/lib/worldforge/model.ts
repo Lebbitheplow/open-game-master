@@ -21,6 +21,7 @@ import { textKey } from "../language/text-logic.ts";
 import { SILENCE_REFS_MAX, moveSilences, silenceOf, type Silence } from "./silence.ts";
 import { companyLeadWaysSlot, companySlot, companyTacticsSlot, type CompanyRow } from "./company.ts";
 import type { LeadWays } from "../dm/lead-ways-logic.ts";
+import { normalizeReach, type FactionReach } from "../dm/faction-logic.ts";
 import { saySlot } from "./say.ts";
 
 export const SHELVES = ["npc", "location", "faction", "lore"] as const;
@@ -63,7 +64,10 @@ export type FieldDef = { id: string; name: string; kind: FieldKind; options: str
 // `god` marks a type of the faction shelf whose entries are gods: factions of
 // kind "deity" (src/lib/dm/faction-ranks-logic.ts), which characters can
 // worship. Absent on every other type.
-export type WorldType = { id: string; name: string; color: string; shelf: Shelf; loreCategory: LoreCategory; fields: FieldDef[]; god?: true };
+// `reach`: on a type of the Factions shelf, the reach an entry made of it
+// starts with (the factions design, step 4: "types as presets"). A starting
+// point: the entry's own reach is the faction's, changed in Factions.
+export type WorldType = { id: string; name: string; color: string; shelf: Shelf; loreCategory: LoreCategory; fields: FieldDef[]; god?: true; reach?: Exclude<FactionReach, ""> };
 
 // A year in one of the world's calendars: the shape WorldForge gives events
 // and year fields alike, so one conversion serves both.
@@ -636,6 +640,7 @@ function readType(value: unknown): WorldType | null {
       shelf === "location" && def.id === RULE_FIELD_ID && def.name === RULE_FIELD_NAME_BEFORE ? { ...def, name: RULE_FIELD_NAME } : def,
     ),
     ...(shelf === "faction" && raw.god === true ? { god: true as const } : {}),
+    ...(shelf === "faction" && raw.god !== true && normalizeReach(raw.reach) ? { reach: normalizeReach(raw.reach) as Exclude<FactionReach, ""> } : {}),
   };
 }
 
