@@ -7,6 +7,7 @@
 // an enemy's turn ends beside them, Hurl Through Hell after a hit.
 //
 // Pure; hand-react.ts reactionCards deals these with the hit reactions.
+import { sizeRank } from "@/lib/bestiary/enemy-numbers";
 import { BEFORE_ROLL_COUNTERS } from "@/lib/dm/before-roll-logic";
 import type { PublicLastHit, PublicSave } from "@/lib/db/encounter-view";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -179,6 +180,9 @@ export function triggerCards(
       if (!spec || (pool && "id" in pool && (sheet.resources[pool.id]?.max ?? 0) - (sheet.resources[pool.id]?.used ?? 0) < (pool.amount ?? 1))) continue;
       for (const event of openFor(spec, events, context(triggerKey(textKey(reaction.name), sheet.id))).slice(-2)) {
         if (reaction.sees === "attacker" && event.creatureId && unseen?.has(event.creatureId)) continue;
+        // "A Huge or smaller creature": none for one too big, as the engine
+        // refuses it (mt-fb-spend.ts sizeRefusal).
+        if (does.kind === "save_condition" && typeof does.maxSize === "string" && event.size && sizeRank(event.size) > sizeRank(does.maxSize)) continue;
         // Slayer's Counter is made before the save: the Hand's player was asked
         // at the stop the server makes for it (src/lib/dm/foresight.ts), and a
         // card after the save has landed would only be refused.

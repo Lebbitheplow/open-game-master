@@ -1292,7 +1292,8 @@ export type AuthoredReaction = {
   // attacker (Warding Flare). On a board, line of sight decides; off one, it
   // is open. "both": the attacker and the ally it struck (Warding Flare with
   // Improved Flare: "a creature you can see within 30 feet attacks ... a
-  // creature other than you that you can see").
+  // creature other than you that you can see"). A creature that has just died
+  // is the "attacker" of a reaction to its death (Tokens of the Departed).
   sees?: "target" | "attacker" | "both";
   does: ReactionDoes;
 };

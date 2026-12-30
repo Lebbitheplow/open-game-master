@@ -1115,6 +1115,13 @@ function resolve(ctx: Ctx, found: Found): ToolResult | ToolError {
       return failed;
     }
     case "gain_condition": {
+      // "When a creature you can see dies" (Tokens of the Departed): the one
+      // whose death is on record.
+      const ask: TriggerAsk = { campaignId: ctx.campaign.id, reactor: ctx.sheet, holder, name: reaction.name, targetEnemyId: ctx.args.targetEnemyId, label: answerKey(textKey(reaction.name), ctx.sheet.id) };
+      const spec = reaction.sees === "attacker" ? triggerSpecOf(ask) : null;
+      const died = spec ? openTriggersFor(ask, spec).at(-1) : undefined;
+      const unseenDeath = died ? unseenRefusal(getActiveEncounter(ctx.campaign.id)?.id, ctx.sheet, { id: died.creatureId ?? null, name: died.creatureName }, reaction.name) : null;
+      if (unseenDeath) return unseenDeath;
       // A soul trinket is counted, up to the proficiency bonus (mt-mr-trinkets.ts).
       if (textKey(does.condition) === SOUL_TRINKET) {
         return gainTrinket(ctx.campaign, ctx.sheet);

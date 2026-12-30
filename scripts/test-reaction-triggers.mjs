@@ -161,6 +161,34 @@ await test("Halo of Spores: no card for a creature the druid cannot see starting
   assert.equal(halo({ has: (id) => id === "e9" }).length, 0, "an unseen goblin deals none");
 });
 
+await test("Perfected Armor: no card for a Gargantuan creature ending its turn near the armorer, as the engine refuses to pull it", async () => {
+  const armorer = hero({ class: "artificer", subclass: "Armorer" });
+  const chosen = world.sheet(armorer.id);
+  world.patch(armorer.id, { features: chosen.features.map((entry) => (entry.name === "Armor Model" ? { ...entry, choice: "guardian", name: "Armor Model (Guardian)" } : entry)) });
+  const offered = async (size) => {
+    const enemy = await stage();
+    kit.place(armorer.id, 7, 6);
+    kit.setEnemy(enemy.id, { stats: { size } });
+    const encounter = world.encounter();
+    closeHitsAtTurnEnd(world.campaignId, encounter, encounter.order.find((entry) => entry.enemyId === enemy.id));
+    return [cards(armorer, "Perfected Armor").length, await react(armorer, "Perfected Armor")];
+  };
+  const [huge] = await offered("Huge");
+  assert.equal(huge, 1, "a Huge one is pulled");
+  const [gargantuan, refused] = await offered("Gargantuan");
+  assert.match(refused.error ?? "", /takes a Huge or smaller creature\. Nothing was spent\./);
+  assert.equal(gargantuan, 0);
+});
+
+await test("Vigilant Rebuke: no card for an ally's save the paladin cannot see", async () => {
+  const watcher = hero({ class: "paladin", subclass: "Oath of the Watchers" });
+  const made = { id: "sv1", kind: "save", characterId: scout.id, ability: "wis", forcerId: "e9", forcer: "Goblin", success: true };
+  const rebuke = (save, unseen) => reactionCards(world.sheet(watcher.id), { ...FRESH_TURN, myTurn: false }, [], world.sheets(), "you", undefined, [save], undefined, unseen).filter((card) => card.name === "Vigilant Rebuke").length;
+  assert.equal(rebuke(made, undefined), 1);
+  assert.equal(rebuke(made, new Set([scout.id])), 0, "a friend behind a wall");
+  assert.equal(rebuke({ ...made, characterId: watcher.id }, new Set([scout.id])), 1, "their own save");
+});
+
 // ---- a death is measured from where the creature died ----
 //
 // A dead creature's token leaves the board, and a creature with no token was
@@ -178,7 +206,7 @@ const usedOf = (who, counter) => world.sheet(who.id).resources[counter].used;
 const rested = (who) => world.patch(who.id, { resources: Object.fromEntries(Object.entries(world.sheet(who.id).resources).map(([key, state]) => [key, { ...state, used: 0 }])) });
 
 // The goblin dies at (12, 5) by the scout beside it; `at` puts each holder.
-async function deathAt(at, { token = true } = {}) {
+async function deathAt(at, { token = true, size = null, killer = [13, 5] } = {}) {
   const enemy = await stage();
   for (const who of [phantom, warlock, spores, whisperer, hexblade]) {
     kit.place(who.id, 1, 14);
@@ -186,8 +214,8 @@ async function deathAt(at, { token = true } = {}) {
   }
   for (const [who, x, y] of at) kit.place(who.id, x, y);
   kit.place(enemy.id, 12, 5);
-  kit.place(scout.id, 13, 5);
-  kit.setEnemy(enemy.id, { currentHp: 1 });
+  kit.place(scout.id, ...killer);
+  kit.setEnemy(enemy.id, { currentHp: 1, ...(size ? { stats: { size } } : {}) });
   // A creature that never stood on the board dies on no square.
   if (!token) maps.removeTokenByRef(kit.map().id, enemy.id);
   kit.giveTurn(scout.id);
@@ -222,6 +250,58 @@ await test("a death within the reach is taken as before: 10 feet from the druid,
   assert.equal(usedOf(spores, "sub_fungal_infestation"), 1);
   const tokens = await react(phantom, "Tokens of the Departed");
   assert.equal(tokens.ok, true, tokens.error);
+});
+
+// The Hand deals by the same measure, from the board view's own feet and
+// sight (reaction-sight.ts): a creature with no token was open to every card.
+const { buildPlayerMapView } = await import("../src/lib/battlemap/view.ts");
+function dealt(who, name) {
+  const { feet, unseen } = buildPlayerMapView(world.campaignId, world.sheet(who.id).userId);
+  return reactionCards(world.sheet(who.id), { ...FRESH_TURN, myTurn: false }, view()?.lastHits ?? [], world.sheets(), "you", feet, view()?.lastSaves ?? [], undefined, unseen && new Set(unseen)).filter((card) => card.name === name).length;
+}
+
+await test("the Hand deals a death's card inside the feature's reach and none beyond it", async () => {
+  await deathAt([[spores, 9, 5], [whisperer, 6, 5], [phantom, 5, 5]]);
+  assert.equal(dealt(spores, "Fungal Infestation"), 0, "15 feet off, and the engine refuses it");
+  assert.equal(dealt(whisperer, "Mantle of Whispers"), 1, "30 feet off");
+  assert.equal(dealt(phantom, "Tokens of the Departed"), 0, "35 feet off");
+  await deathAt([[spores, 10, 5], [phantom, 6, 5]]);
+  assert.equal(dealt(spores, "Fungal Infestation"), 1, "10 feet off");
+  assert.equal(dealt(phantom, "Tokens of the Departed"), 1, "30 feet off");
+});
+
+await test("a Large creature's death is measured to the nearest square it filled", async () => {
+  // It fills (12, 5) to (13, 6), and the druid stands 10 feet from its near side.
+  await deathAt([[spores, 15, 6]], { size: "Large", killer: [11, 5] });
+  assert.equal(dealt(spores, "Fungal Infestation"), 1);
+  const fungal = await react(spores, "Fungal Infestation");
+  assert.equal(fungal.ok, true, `10 feet from its space: ${fungal.error}`);
+});
+
+// A wall down one column of the board, or the open ground again.
+let ground = null;
+function walled(column) {
+  const map = kit.map();
+  ground ??= map.terrain;
+  maps.setBattleMapTerrain(map.id, column === null ? ground : [...ground].map((glyph, at) => (at % map.width === column ? "#" : glyph)).join(""));
+}
+
+await test("Tokens of the Departed wants a creature the rogue can see die: a blinded phantom, or one behind a wall, is refused and dealt nothing", async () => {
+  await deathAt([[phantom, 9, 5]]);
+  world.patch(phantom.id, { conditions: ["blinded"] });
+  assert.equal(dealt(phantom, "Tokens of the Departed"), 0);
+  const blind = await react(phantom, "Tokens of the Departed");
+  assert.equal(blind.refused, "rules");
+  assert.match(blind.error, /is blinded\), and Tokens of the Departed answers a creature they can see\. Nothing was spent\./);
+  assert.equal(reacted(phantom), false);
+  world.patch(phantom.id, { conditions: [] });
+  walled(10);
+  const behind = await react(phantom, "Tokens of the Departed");
+  assert.equal(behind.refused, "rules", behind.error);
+  assert.match(behind.error, /no line of sight/);
+  assert.equal(dealt(phantom, "Tokens of the Departed"), 0);
+  walled(null);
+  assert.equal(dealt(phantom, "Tokens of the Departed"), 1);
 });
 
 await test("a death that kept no square is measured by nobody, as before: the GM judges it", async () => {

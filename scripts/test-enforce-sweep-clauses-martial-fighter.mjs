@@ -284,6 +284,64 @@ const d20sOf = (log) => log.filter((die) => die.sides === 20).map((die) => die.f
     assert.ok(!world.encounter().turnBudget?.attacksMade, "the refusal took an attack");
   });
 
+  // The line and the burst take whoever stands there: a creature the size of a
+  // cart, one down at 0 hit points, a wolf out on its own; and not a wolf
+  // left behind by the friend the arrow caught.
+  await test("Piercing Arrow's line counts its 30 feet in squares on a diagonal, and takes every square a Large creature fills", async () => {
+    knows(archer, ["Bursting", "Piercing"]);
+    world.patch(archer.id, { equipment: BOW.equipment });
+    const foes = await stage(archer, { enemies: 3 });
+    kit.place(archer.id, 2, 2);
+    // 30 feet off on the diagonal, one 25 feet off before it, and a Large one
+    // whose far square alone is on the line.
+    [[8, 8], [7, 7], [4, 3]].forEach(([x, y], at) => kit.place(foes[at].id, x, y));
+    kit.setEnemy(foes[2].id, { stats: { size: "Large" } });
+    const near = await spend(archer, "Arcane Shot", { variant: "piercing", targetEnemyId: foes[2].id }, 2);
+    assert.equal(near.ok, true, near.error);
+    kit.freshRound();
+    kit.giveTurn(archer.id);
+    foes.forEach((enemy) => kit.setEnemy(enemy.id, { currentHp: 300 }));
+    const out = await spend(archer, "Arcane Shot", { variant: "piercing", targetEnemyId: foes[0].id }, 2);
+    assert.equal(out.ok, true, out.error);
+    assert.deepEqual(foes.map((enemy) => foe(enemy).currentHp < 300), [true, true, true], show(out));
+  });
+
+  await test("Piercing Arrow and Bursting Arrow take a friend down at 0 hit points and a pet on the square it stands in, and no pet left elsewhere", async () => {
+    const { petRef } = await import("../src/lib/battlemap/pet-ref.ts");
+    const wolf = (name) => ({ name, kind: "beast_companion", form: "wolf", hp: 60, maxHp: 60, ac: 13, speed: 40, attacks: [], notes: "" });
+    const pets = () => sheet(champion).pets.map((pet) => 60 - pet.hp);
+    knows(archer, ["Bursting", "Piercing"]);
+    world.patch(archer.id, { equipment: BOW.equipment });
+    const field = async () => {
+      world.patch(champion.id, { pets: [wolf("Ash"), wolf("Birch")] });
+      const [enemy] = await stage(archer, { enemies: 1, cast: [[champion, 7, 5]] });
+      kit.place(enemy.id, 8, 5);
+      kit.place(petRef(champion.id, "Ash"), 9, 5);
+      kit.place(petRef(champion.id, "Birch"), 7, 12);
+      world.patch(champion.id, { currentHp: 0, conditions: ["unconscious"], deathSaves: { successes: 0, failures: 0 } });
+      return enemy;
+    };
+    try {
+      const pierced = await spend(archer, "Arcane Shot", { variant: "piercing", targetEnemyId: (await field()).id }, 2);
+      assert.equal(pierced.ok, true, pierced.error);
+      assert.ok(sheet(champion).deathSaves.failures > 0, `the friend at 0 hit points: ${show(pierced)}`);
+      assert.ok(pets()[0] > 0, `the wolf on the line: ${show(pierced)}`);
+      assert.equal(pets()[1], 0, `the wolf 35 feet away: ${show(pierced)}`);
+      assert.match(JSON.stringify(pierced.result.struck), /Ash (fails|makes) the Dexterity save/);
+      const struck = await field();
+      assert.equal((await swing(archer, struck, [15, 4], { weapon: "Longbow" })).ok, true);
+      // The burst kills the creature it is loosed on, and still reaches the rest.
+      kit.setEnemy(struck.id, { currentHp: 1 });
+      const burst = await spend(archer, "Arcane Shot", { variant: "bursting", targetEnemyId: struck.id }, [3, 4]);
+      assert.equal(burst.ok, true, burst.error);
+      assert.equal(foe(struck).status, "dead");
+      assert.ok(sheet(champion).deathSaves.failures > 0, `the friend at 0 hit points: ${show(burst)}`);
+      assert.deepEqual(pets(), [7, 0], show(burst));
+    } finally {
+      world.patch(champion.id, { pets: [], currentHp: sheet(champion).maxHp, conditions: [], deathSaves: { successes: 0, failures: 0 } });
+    }
+  });
+
   await probe("arcane-shot-once-per-turn", async () => {
     knows(archer, ["Bursting", "Shadow"]);
     const [enemy] = await stage(archer);

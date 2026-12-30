@@ -652,6 +652,17 @@ const rageBonus = (level) => (level >= 16 ? 4 : level >= 9 ? 3 : 2);
       assert.equal(foeHas(enemy, "raging storm"), held, `level ${level}`);
       if (held) assert.equal(foe(enemy).conditionMeta["raging storm (tundra)"]?.rounds, 1);
     }
+    // "One creature you can see in the aura": none for a blinded barbarian,
+    // and the aura is theirs to raise without one.
+    const blind = await herald(14, "tundra");
+    const [unseen] = await stage(blind);
+    rage(blind);
+    world.patch(blind.id, { conditions: [...sheet(blind).conditions, "blinded"] });
+    const refused = await spend(blind, "Storm Aura", { targetEnemyId: unseen.id }, 2);
+    assert.equal(refused.refused, "rules", `frozen by a blinded barbarian: ${JSON.stringify(refused)}`);
+    assert.match(refused.error, /blinded.*Nothing was spent\./);
+    assert.ok(!budget().bonusUsed, "the refusal took the bonus action");
+    assert.equal((await spend(blind, "Storm Aura", {}, 2)).ok, true, "the aura alone needs no sight");
   });
 }
 

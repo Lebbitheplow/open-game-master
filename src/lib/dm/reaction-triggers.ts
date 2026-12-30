@@ -20,7 +20,7 @@ import { tokenFootprint } from "@/lib/dm/board-reach";
 import { ACTION_SURGED, RAGE_ENTERED, WEAPON_HIT, WIND_STEP } from "@/lib/dm/action-budget";
 import { withinFeet } from "@/lib/dm/authored-saves";
 import { attackerFoeId, hitIdOf, openHits, type LastHit } from "@/lib/dm/last-hit";
-import { answerSave, CALM_KINDS, calmTrigger, deathSquareOf, kindOf, openTriggers, type LastSave, type RecordedKind } from "@/lib/dm/last-save";
+import { answerSave, CALM_KINDS, calmTrigger, deathSpaceOf, kindOf, openTriggers, type LastSave, type RecordedKind } from "@/lib/dm/last-save";
 import { eventOfRecord, nothingToAnswer, openFor, quarryOf, triggerSpecFor, type TriggerEvent, type TriggerSpec } from "@/lib/srd/trigger-table";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolError } from "@/lib/dm/tool-errors";
@@ -101,8 +101,8 @@ function unplaced(encounterId: string, a: string, b: string): boolean {
 function nearWhereItDied(campaignId: string, encounterId: string, reactorId: string, id: string, feet: number): boolean | null {
   const map = getBattleMapForEncounter(encounterId);
   const from = map && !getTokenByRef(map.id, id) ? getTokenByRef(map.id, reactorId) : null;
-  const square = from ? deathSquareOf(campaignId, id) : null;
-  return from && square ? footprintDistance(from, tokenFootprint(from), square, 1) <= Math.floor(feet / 5) : null;
+  const space = from ? deathSpaceOf(campaignId, id) : null;
+  return from && space ? footprintDistance(from, tokenFootprint(from), space, space.footprint) <= Math.floor(feet / 5) : null;
 }
 
 // The creature under the holder's mark (Slayer's Prey), as a trigger row reads

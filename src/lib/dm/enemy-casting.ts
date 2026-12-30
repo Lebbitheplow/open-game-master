@@ -44,6 +44,7 @@ import { textKey } from "@/lib/language/text-logic";
 import { conditionCantripsOnly } from "@/lib/srd/condition-effect-queries";
 import type { Strain } from "@/lib/dm/save-strain";
 import { spellNamesOf } from "@/lib/srd/spell-facts";
+import { spellWasStolen } from "@/lib/srd/stolen-spells";
 
 // An enemy's special action or spell aimed at the party (cast_at_player and
 // aoe_damage with casterEnemyId): it is the creature's action for the round
@@ -259,6 +260,11 @@ export function prepareEnemyUse(campaign: Campaign, input: Input): EnemyUse | To
     // spell ends" (SRD 5.1): its action, and no new casting, so no use is
     // spent and what the casting holds stays held.
     use.repeats = Boolean(resolved?.mech.sparesSaved) && textKey(enemy.concentration ?? "") === textKey(use.name);
+    // Stolen by Spell Thief: a new casting of it is refused for 8 hours; one
+    // already holding goes on.
+    if (!use.repeats && spellWasStolen(enemy.conditions, [...names, use.name])) {
+      return { error: `${use.name} was stolen from ${enemy.displayName} (Spell Thief), and it cannot cast it until the 8 hours are up. It can cast another spell, use an ability, or attack. Nothing was spent.`, retry: true };
+    }
     slowed = use.repeats ? null : { spell: use.name, slotLevel: null, action: facts?.castingTime === "action", completes: Boolean(held) };
     if (use.repeats) {
       slot = null;

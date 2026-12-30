@@ -132,6 +132,28 @@ await test("A seat whose rolls wait on no card (an agent's, a companion's) is re
   assert.equal(used(held.pool), 0);
 });
 
+await test("Channel Divinity with no option named lists the options a call can take, and not the ones it would refuse.", async () => {
+  world.patch(hero.id, { features: ["Turn Undead", "Guided Strike", "War God's Blessing"].map((name) => feature(`Channel Divinity: ${name}`)), resources: { channel_divinity: { max: 2, used: 0 } } });
+  await fight();
+  const out = await world.invoke("use_resource", { characterId: hero.id, resource: "Channel Divinity" });
+  assert.equal(out.retry, true);
+  assert.match(out.error, /has Turn Undead \(action\)\)/);
+  assert.doesNotMatch(out.error, /Guided Strike|War God's Blessing/);
+  assert.match(out.error, /chosen on the card after it, not here\. Nothing was spent\./);
+  assert.equal(used("channel_divinity"), 0);
+  await kit.endFight();
+});
+
+await test("No counter chosen on the card tells the storyteller to spend it by a call after all.", async () => {
+  const { resourceDef } = await import("../src/lib/srd/class-resources.ts");
+  for (const row of table.BARE_REFUSED_ROWS.filter((entry) => entry.cost === "counter")) {
+    const { guidance } = resourceDef(row.counter);
+    assert.doesNotMatch(guidance, /Use it here/, row.id);
+    assert.match(guidance, /never spen[dt]/i, row.id);
+  }
+  assert.match(resourceDef("sub_psionic_energy").guidance, /Psi-Bolstered Knack and Homing Strikes are chosen on the card after the roll, never spent here/);
+});
+
 await test("What the refusal leaves alone: a pool's other options, a sheet that does not hold the row, and Orcish Fury's own door.", async () => {
   // A cleric without Guided Strike is not told of a card: the option is not theirs.
   world.patch(hero.id, { features: [feature("Channel Divinity: Turn Undead")], resources: { channel_divinity: { max: 2, used: 0 } } });

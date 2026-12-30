@@ -216,4 +216,9 @@ test("the dice a player enters and who sees a secret roll", () => {
   }
 });
 
+test("every reason a subclass card gives is a line of the catalog, none put together in English", () => {
+  const source = fs.readFileSync(new URL("../src/lib/battlemap/hand-subclass.ts", import.meta.url), "utf8");
+  assert.deepEqual(source.match(/reason: [`"][^\n]*/g) ?? [], []);
+});
+
 console.log(`${passed} tests passed`);

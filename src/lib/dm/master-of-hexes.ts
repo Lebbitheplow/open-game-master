@@ -17,8 +17,9 @@ import { textKey } from "@/lib/language/text-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
-import { chebyshev } from "@/lib/battlemap/types";
-import { kindOf, openTriggers } from "@/lib/dm/last-save";
+import { footprintDistance } from "@/lib/battlemap/footprint";
+import { tokenFootprint } from "@/lib/dm/board-reach";
+import { deathSpaceOf, kindOf, openTriggers } from "@/lib/dm/last-save";
 import { resolveTargetFoe } from "@/lib/dm/sheet-foe";
 import { quarryOf } from "@/lib/srd/trigger-table";
 import type { ToolError } from "@/lib/dm/tool-errors";
@@ -79,7 +80,8 @@ export function curseMoveRefusal(campaignId: string, sheet: CharacterSheet, targ
   if (!target || !token || !death?.square) {
     return null;
   }
-  const feet = chebyshev(token.x, token.y, death.square.x, death.square.y) * 5;
+  const space = deathSpaceOf(campaignId, death.forcer.id) ?? { ...death.square, footprint: 1 as const };
+  const feet = footprintDistance(token, tokenFootprint(token), space, space.footprint) * 5;
   if (feet <= MOVE_FEET) {
     return null;
   }

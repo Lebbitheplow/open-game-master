@@ -447,7 +447,7 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
         const aimed = aimDoes(does, aim.variant);
         const back = aimed.kind === "restore" ? sheet.resources[aimed.pool] : undefined;
         return aimed.kind === "restore" && back && back.used <= 0
-          ? { reason: `${sheet.name}'s ${poolLabel(aimed.pool)} is full: ${spend.name} has nothing to bring back.`, spent: false }
+          ? { reason: t("{name}'s {pool} is full: {feature} has nothing to bring back.", { name: sheet.name, pool: poolLabel(aimed.pool), feature: spend.name }), spent: false }
           : null;
       })(),
       // Cauterizing Flames answers a creature in one of the druid's flames.
@@ -537,12 +537,12 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
       // Built out of a fight (the engine answers "it cannot be made in the
       // middle of one"): shut while a fight is on.
       does.kind === "summon" && BUILT_OUT_OF_A_FIGHT.includes(textKey(does.form)) && inFightOf(turn) === true
-        ? { reason: `${spend.name} is built at the end of a long rest, or rebuilt after the fight: not in the middle of one.`, spent: false }
+        ? { reason: t("{name} is built at the end of a long rest, or rebuilt after the fight: not in the middle of one.", { name: spend.name }), spent: false }
         : null,
       // Nothing chosen yet for an effect that reads its feature's choice.
       (() => {
         const choice = READS_CHOICE.has(does.kind) && !held.choice ? held.entry.spends?.find((other) => other.does.kind === "choose") : undefined;
-        return choice ? { reason: `${spend.name} takes ${sheet.name}'s ${choice.name}, and none is chosen yet.`, spent: false } : null;
+        return choice ? { reason: t("{feature} takes {name}'s {choice}, and none is chosen yet.", { feature: spend.name, name: sheet.name, choice: choice.name }), spent: false } : null;
       })(),
       // "A creature you can see": none while the holder is blinded.
       sightBound(aimDoes(does, aim.variant)) && sheet.conditions.some((entry) => isConditionNamed(entry, "blinded"))
