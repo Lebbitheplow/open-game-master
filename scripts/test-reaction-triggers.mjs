@@ -161,5 +161,113 @@ await test("Halo of Spores: no card for a creature the druid cannot see starting
   assert.equal(halo({ has: (id) => id === "e9" }).length, 0, "an unseen goblin deals none");
 });
 
+// ---- a death is measured from where the creature died ----
+//
+// A dead creature's token leaves the board, and a creature with no token was
+// near to everyone: "a beast or humanoid that dies within 10 feet" was taken
+// 50 feet off. Its death record keeps the square it died on (enemy-damage.ts),
+// and the reach is measured to there, each feature by its own distance.
+
+const spores = hero({ class: "druid", subclass: "Circle of Spores" });
+const whisperer = hero({ class: "bard", subclass: "College of Whispers" });
+const hexblade = hero({ class: "warlock", subclass: "The Hexblade", equipment: [{ name: "Longbow", qty: 1, equipped: true }, { name: "Arrow", qty: 20 }] });
+const maps = await import("../src/lib/db/battle-maps.ts");
+const reacted = (who) => world.encounter().reactionsUsed.includes(who.id);
+const usedOf = (who, counter) => world.sheet(who.id).resources[counter].used;
+// Every counter whole again: each staging is a fresh day.
+const rested = (who) => world.patch(who.id, { resources: Object.fromEntries(Object.entries(world.sheet(who.id).resources).map(([key, state]) => [key, { ...state, used: 0 }])) });
+
+// The goblin dies at (12, 5) by the scout beside it; `at` puts each holder.
+async function deathAt(at, { token = true } = {}) {
+  const enemy = await stage();
+  for (const who of [phantom, warlock, spores, whisperer, hexblade]) {
+    kit.place(who.id, 1, 14);
+    rested(who);
+  }
+  for (const [who, x, y] of at) kit.place(who.id, x, y);
+  kit.place(enemy.id, 12, 5);
+  kit.place(scout.id, 13, 5);
+  kit.setEnemy(enemy.id, { currentHp: 1 });
+  // A creature that never stood on the board dies on no square.
+  if (!token) maps.removeTokenByRef(kit.map().id, enemy.id);
+  kit.giveTurn(scout.id);
+  world.dice(19, 5);
+  const killed = await world.invoke("pc_attack", { characterId: scout.id, targetEnemyId: enemy.id });
+  world.clearDice();
+  assert.equal(killed.ok, true, killed.error);
+  assert.equal(kit.enemy(enemy.id).status, "dead");
+  return enemy;
+}
+
+await test("a death beyond a feature's own reach is refused with nothing spent: 10 feet for Fungal Infestation, 30 for Mantle of Whispers and Tokens of the Departed", async () => {
+  // 15 feet from the druid, 30 from the bard, 35 from the phantom.
+  await deathAt([[spores, 9, 5], [whisperer, 6, 5], [phantom, 5, 5]]);
+  const fungal = await react(spores, "Fungal Infestation");
+  assert.equal(fungal.ok, false, "15 feet is beyond Fungal Infestation's 10");
+  assert.match(fungal.error, /beyond 10 feet/);
+  assert.deepEqual([usedOf(spores, "sub_fungal_infestation"), reacted(spores)], [0, false], "nothing spent");
+  const tokens = await react(phantom, "Tokens of the Departed");
+  assert.equal(tokens.ok, false, "35 feet is beyond Tokens of the Departed's 30");
+  assert.match(tokens.error, /beyond 30 feet/);
+  assert.deepEqual([world.sheet(phantom.id).conditions.includes("soul trinket"), reacted(phantom)], [false, false], "no trinket, nothing spent");
+  const mantle = await react(whisperer, "Mantle of Whispers");
+  assert.equal(mantle.ok, true, `30 feet is within Mantle of Whispers' 30: ${mantle.error}`);
+  assert.equal(usedOf(whisperer, "sub_mantle_of_whispers"), 1);
+});
+
+await test("a death within the reach is taken as before: 10 feet from the druid, 30 from the phantom", async () => {
+  await deathAt([[spores, 10, 5], [phantom, 6, 5]]);
+  const fungal = await react(spores, "Fungal Infestation");
+  assert.equal(fungal.ok, true, fungal.error);
+  assert.equal(usedOf(spores, "sub_fungal_infestation"), 1);
+  const tokens = await react(phantom, "Tokens of the Departed");
+  assert.equal(tokens.ok, true, tokens.error);
+});
+
+await test("a death that kept no square is measured by nobody, as before: the GM judges it", async () => {
+  await deathAt([[spores, 2, 5]], { token: false });
+  const fungal = await react(spores, "Fungal Infestation");
+  assert.equal(fungal.ok, true, `no square on record, so no distance to refuse by: ${fungal.error}`);
+});
+
+// Accursed Specter (Hexblade 6): "its spirit rises as a specter ... in an
+// unoccupied space near the corpse". It rose beside the warlock.
+async function slainAt(square) {
+  const enemy = await stage();
+  rested(hexblade);
+  kit.place(hexblade.id, 2, 5);
+  kit.place(enemy.id, square.x, square.y);
+  kit.setEnemy(enemy.id, { currentHp: 1 });
+  kit.giveTurn(hexblade.id);
+  world.dice(19, 5);
+  const killed = await world.invoke("pc_attack", { characterId: hexblade.id, targetEnemyId: enemy.id, weapon: "Longbow" });
+  world.clearDice();
+  assert.equal(killed.ok, true, killed.error);
+  assert.equal(kit.enemy(enemy.id).status, "dead");
+}
+const specterAt = (out) => {
+  const token = kit.token(out.result.summoned.characterId);
+  return token ? [token.x, token.y] : null;
+};
+const apart = (a, b) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
+
+await test("Accursed Specter rises on the square the humanoid died on, 50 feet from the warlock", async () => {
+  await slainAt({ x: 12, y: 5 });
+  const out = await world.invoke("use_resource", { characterId: hexblade.id, resource: "Accursed Specter" });
+  assert.equal(out.ok, true, out.error);
+  assert.deepEqual(specterAt(out), [12, 5]);
+});
+
+await test("Accursed Specter takes the nearest open square when the corpse's is taken", async () => {
+  await slainAt({ x: 12, y: 5 });
+  // The scout steps onto the square before the spirit rises.
+  kit.place(scout.id, 12, 5);
+  const out = await world.invoke("use_resource", { characterId: hexblade.id, resource: "Accursed Specter" });
+  assert.equal(out.ok, true, out.error);
+  const at = specterAt(out);
+  assert.ok(at, "the specter stands on the board");
+  assert.equal(apart(at, [12, 5]), 1, `beside the corpse's square, not on it and not by the warlock: ${at}`);
+});
+
 world.close();
 finish();

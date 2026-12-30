@@ -190,6 +190,13 @@ export function openTriggers(campaignId: string): LastSave[] {
   return rows.filter((record) => (kindOf(record) === "turn_end" ? record === lastEnd && endOpen : record.turn === key));
 }
 
+// The square a creature died on, from its open death record: its token has
+// left the board, so what is measured to it is measured to there. Null with
+// no board, or a death kept before squares were.
+export function deathSquareOf(campaignId: string, creatureId: string): { x: number; y: number } | null {
+  return openTriggers(campaignId).filter((record) => kindOf(record) === "death" && record.forcer.id === creatureId && record.square).at(-1)?.square ?? null;
+}
+
 // When the turn now running began: the moment the pointer left the one before
 // it (a turn's end is kept under the ending turn's key). Null before any turn
 // of this fight has ended. Arcane Deflection reads it to tell a save failed
