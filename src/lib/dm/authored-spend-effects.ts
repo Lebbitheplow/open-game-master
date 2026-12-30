@@ -1220,11 +1220,11 @@ function stormAura(ctx: SpendContext): Resolution {
     return { patch, result: { aura: condition, desert: lines.length ? lines : "no creature stands in the aura on the board" } };
   }
   // Raging Storm (14th): each activation of the tundra makes one creature
-  // in the aura save on Strength or have speed 0 until the barbarian's next
+  // they can see in the aura save on Strength or have speed 0 until the barbarian's next
   // turn.
   const frozen: Record<string, unknown> = {};
   if (ctx.args.targetEnemyId && ctx.sheet.features.some((feature) => textKey(feature.name) === "raging storm")) {
-    const resolved = resolveSpendEffect(ctx, { kind: "save_effect", save: "str", dcAbility: "con", condition: "raging storm (tundra)", rounds: 1, rangeFt: 10 });
+    const resolved = resolveSpendEffect(ctx, { kind: "save_effect", save: "str", dcAbility: "con", condition: "raging storm (tundra)", rounds: 1, rangeFt: 10, sight: true });
     if ("error" in resolved) {
       return resolved;
     }
