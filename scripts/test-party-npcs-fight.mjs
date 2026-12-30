@@ -63,6 +63,7 @@ await test("what the fight did to an ally is what their record says after it", (
   assert.equal(logic.stateAfterFight(up, { status: "dead", currentHp: 0 }).condition, "dead");
   assert.equal(logic.stateAfterFight(up, { status: "alive", currentHp: 0 }).condition, "unconscious");
   assert.equal(logic.stateAfterFight(up, { status: "alive", currentHp: 4 }), up);
+  assert.equal(logic.stateAfterFight({ ...up, condition: "unconscious" }, { status: "alive", currentHp: 4 }).condition, "up", "healed in the fight");
 });
 
 await test("the NPCs who travel with the party open a fight beside the heroes, not on a spawn spot across the board", async () => {

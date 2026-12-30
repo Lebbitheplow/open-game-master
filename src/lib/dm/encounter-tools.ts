@@ -78,6 +78,7 @@ import { suggestEnemies } from "@/lib/bestiary";
 import { paintFightingCast } from "@/lib/dm/fight-portraits";
 import { arrivalSounds, carriedIndexes, enemyRequestSchema, enterHidden, fieldedCopies, fieldedStats, groupInitiatives, ledIndexes, pairLine, resolveEnemyRequests, UNSEEN_SPAWN_NOTE } from "@/lib/dm/encounter-spawn";
 import { linkPairs, onOwnToken, seatFreedMounts, takingOwnTurn, unseatLedMounts } from "@/lib/dm/enemy-riders";
+import { doubleInRoster } from "@/lib/dm/one-body";
 import { arrivalsFor, unknownReturning } from "@/lib/dm/foe-return";
 import { fieldPartyNpcs, partyNpcRows } from "@/lib/dm/party-npcs-fight";
 import { foeHealth, isKnockedOut } from "@/lib/dm/knockout";
@@ -389,6 +390,10 @@ function handleStartEncounter(
 
   // Resolve every requested enemy before creating anything.
   const outcome = resolveEnemyRequests(campaign.gameSettings, args.enemies, spellAuthorsFor(campaign), campaign.id);
+  const double = doubleInRoster(campaign, outcome);
+  if (double) {
+    return double;
+  }
   if ("unknownMonster" in outcome) {
     return unknownMonsterRefusal(campaign.id, outcome.unknownMonster, args.enemies.length, `Good picks for this world: ${suggestionLines(campaign, sheets)}.`);
   }

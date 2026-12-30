@@ -10,7 +10,7 @@ import { textKey } from "@/lib/language/text-logic";
 import { resolveMonster } from "@/lib/bestiary";
 import { getNpcById, listNpcs, setNpcState, type Npc } from "@/lib/db/npcs";
 import { listRecentMessages } from "@/lib/db/messages";
-import { insertEnemy, saveEncounter, setEncounterSides, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
+import { insertEnemy, listEnemies, saveEncounter, setEncounterSides, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { lastAppearanceOfNpc, latestAppearance } from "@/lib/db/foe-history";
 import { groupInitiatives, resolveEnemyRequests, type ResolvedEnemyRequest } from "@/lib/dm/encounter-spawn";
 import { arrivalsFor } from "@/lib/dm/foe-return";
@@ -18,6 +18,7 @@ import { personIsHere } from "@/lib/dm/cast-foes-logic";
 import { KNOCKED_OUT } from "@/lib/dm/knockout";
 import { partyFollowers } from "@/lib/dm/npc-state-logic";
 import { sheetNamesById } from "@/lib/db/sheets";
+import { castWithSheets, namedForKind } from "@/lib/dm/one-body";
 import { allyBlockAt, allyField, foeStateAfterFight, MOST_FRIENDS, roleBlockServes, spokenOf, stateAfterFight, UNARMED_ALLY_BLOCK, type AllyField } from "@/lib/dm/party-npcs-fight-logic";
 import { MAX_COMBATANTS, partyLevelsFor } from "@/lib/dm/party-budget";
 import { plannedEntry } from "@/lib/dm/planned-foes";
@@ -78,8 +79,10 @@ function allyEntry(campaign: Campaign, npc: Npc, field: AllyField, travels: bool
 
 // Every tracked NPC following the party, and every friend the scene has
 // beside it, on the board on its side. NPCs the fight already has (one named
-// among the foes) are left where the caller put them. Rows carry no XP:
-// nobody earns anything for an ally.
+// among the foes) are left where the caller put them, and so is one who
+// has a sheet of their own at the table: a guest fights as that, and stood on
+// the board twice (one-body.ts). Rows carry no XP: nobody earns anything for
+// an ally.
 export function fieldPartyNpcs(campaign: Campaign, encounter: Encounter, taken: ReadonlySet<string>): EncounterEnemy[] {
   const npcs = listNpcs(campaign.id).filter((npc) => !npc.archived && !npc.companionSheetId);
   const following = new Set(
@@ -87,6 +90,15 @@ export function fieldPartyNpcs(campaign: Campaign, encounter: Encounter, taken: 
       npcs.map((npc) => ({ id: npc.id, name: npc.name, aliases: npc.aliases, state: npc.state })),
       [...sheetNamesById(campaign.id).values()],
     ),
+  );
+  const onSheets = castWithSheets(campaign.id, npcs);
+  // A row of their name with no link to them (a name two of the Cast answer
+  // to, one back from the dead) is them on the board already. A guard who is
+  // only "Guard" is not the party's friend of that name.
+  const shown = new Set(
+    listEnemies(encounter.id)
+      .filter((row) => !namedForKind(campaign, { slug: row.slug, name: row.displayName }))
+      .map((row) => textKey(row.displayName)),
   );
   // Only who is where the fight is: one left behind when the party split
   // does not take the board.
@@ -101,7 +113,7 @@ export function fieldPartyNpcs(campaign: Campaign, encounter: Encounter, taken: 
   for (const npc of [...npcs.filter((each) => following.has(each.id)), ...npcs.filter((each) => !following.has(each.id) && friends.has(each.id))]) {
     const travels = following.has(npc.id);
     const elsewhere = travels && here !== "" && npc.location.trim() !== "" && textKey(npc.location) !== here;
-    if (elsewhere || taken.has(npc.id) || fielded.length >= MAX_COMBATANTS) {
+    if (elsewhere || taken.has(npc.id) || onSheets.has(npc.id) || shown.has(textKey(npc.name)) || fielded.length >= MAX_COMBATANTS) {
       continue;
     }
     const field = allyField(npc.state);
