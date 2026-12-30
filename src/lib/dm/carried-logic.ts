@@ -136,6 +136,20 @@ export function withoutCarried(stats: EnemyStats, used: Carried): EnemyStats {
   return rest.length ? { ...block, carried: rest } : block;
 }
 
+// A creature lets go of a thing it carries (a disarmed blade, a wand knocked
+// away): what falls, and the block without it, a magic weapon's bonus gone
+// with it. A weapon answers to its plain name too. Null for anything else.
+export function withoutDropped(stats: EnemyStats, name: string): { item: Carried; stats: EnemyStats } | null {
+  const wanted = textKey(name);
+  const item =
+    stats.carried?.find((entry) => textKey(entry.name) === wanted) ?? stats.carried?.find((entry) => entry.use === "weapon" && textKey(plainAttackName(entry.name)) === textKey(plainAttackName(name)));
+  if (!item) {
+    return null;
+  }
+  const rest = withoutCarried(stats, item);
+  return { item, stats: item.use === "weapon" ? { ...searchedBlock({ ...stats, carried: [item] }), ...(rest.carried ? { carried: rest.carried } : {}) } : rest };
+}
+
 // The table's line for a drink. Said only when it happens.
 export function drinkLine(name: string, potion: Pick<Carried, "name">, regained: number): string {
   return `${name} drinks its ${potion.name} and regains ${regained} hit points.`;

@@ -313,6 +313,19 @@ await test("a person who plays the captain sees what it carries beside its weapo
   assert.equal(view.attacks[0].name, "Scimitar +1");
 });
 
+await test("a magic sword knocked from its hand lies on the ground as itself, and is not found on it again", async () => {
+  await run_plan([{ slot: 0, items: [{ name: "Scimitar +1" }, { name: "Potion of Healing" }] }]);
+  const leader = captain();
+  const dropped = await call("handle_item", { enemyId: leader.id, action: "drop", item: "Scimitar" });
+  assert.equal(dropped.ok, true, JSON.stringify(dropped).slice(0, 300));
+  assert.deepEqual(captain().stats.carried.map((item) => item.name), ["Potion of Healing"]);
+  assert.deepEqual([captain().stats.attacks[0].name, captain().stats.attacks[0].toHit], ["Scimitar", 4]);
+  side().forEach((enemy) => patchEnemyHp(enemy.id, 0, "dead"));
+  const ended = await call("end_encounter", { outcome: "victory" });
+  assert.match(ended.itemsLeft ?? "", /Scimitar \+1/, JSON.stringify(ended).slice(0, 400));
+  assert.match(ended.carried, /Road Captain carried Potion of Healing\./);
+});
+
 await test("one that got away took its things along, and a field the party left is nobody's to search", async () => {
   await run_plan([{ slot: 0, items: [{ name: "Scimitar +1" }, { name: "Wand of Magic Missiles" }] }]);
   side().filter((enemy) => enemy.id !== captain().id).forEach((enemy) => patchEnemyHp(enemy.id, 0, "dead"));
