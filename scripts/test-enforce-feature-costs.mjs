@@ -265,6 +265,17 @@ await test("Hidden Paths costs a bonus action for the druid and an action for a 
   assert.match(touch.result.teleport, /A willing creature .* touches moves up to 30 feet/);
   assert.equal(world.encounter().turnBudget.bonusUsed, false);
   assert.equal(used(dreamer, "sub_hidden_paths"), 2);
+  // "A willing creature you touch": one named 20 feet off is refused with
+  // nothing spent, and taken once it stands beside the druid.
+  const friend = world.addHero({ class: "fighter", level: 5 });
+  await stage(dreamer);
+  kit.place(friend.id, 9, 5);
+  const far = await spend(dreamer, "Hidden Paths", { variant: "touch", targetCharacterId: friend.id });
+  assert.match(String(far.error), /is beyond .*'s touch \(5 feet\); Hidden Paths moves a creature they touch\. Nothing was spent\./);
+  assert.equal(used(dreamer, "sub_hidden_paths"), 0);
+  kit.place(friend.id, 6, 5);
+  const near = await spend(dreamer, "Hidden Paths", { variant: "touch", targetCharacterId: friend.id });
+  assert.equal(near.ok, true, near.error);
 });
 
 await test("a reaction feature is refused to the surprised and the unconscious, as use_reaction refuses it", async () => {

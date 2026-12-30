@@ -272,7 +272,7 @@ export const AUTHORED_DATA_C: Record<string, AuthoredEntry> = {
         action: "action",
         // The move is credited as a feature's is (feature-teleport.ts), for
         // move_token to make: no touch is asked, the mind does it.
-        does: { kind: "teleport", feet: 30, touched: true, note: "by the mind alone, no touch needed (a Large or smaller loose object may be moved instead)" },
+        does: { kind: "teleport", feet: 30, touched: "mind", note: "a Large or smaller loose object may be moved instead" },
       },
     ],
   },

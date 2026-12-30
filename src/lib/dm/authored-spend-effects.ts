@@ -657,7 +657,8 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
     case "teleport": {
       // "A willing creature you touch" (Hidden Paths): one named must stand
       // within 5 feet, refused before the use is paid.
-      const touchedOne = does.touched && ctx.args.targetCharacterId ? getSheetById(ctx.args.targetCharacterId) : null;
+      // One moved by the mind (Telekinetic Movement) need not be touched.
+      const touchedOne = does.touched === true && ctx.args.targetCharacterId ? getSheetById(ctx.args.targetCharacterId) : null;
       if (touchedOne && touchedOne.id !== sheet.id && ctx.encounter && !withinFeet(ctx.encounter.id, sheet.id, touchedOne.id, 5)) {
         return { error: `${touchedOne.name} is beyond ${sheet.name}'s touch (5 feet); ${ctx.spend.name} moves a creature they touch. Nothing was spent.`, refused: "rules" };
       }
@@ -680,7 +681,7 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
         ? jump.result
         : {
             teleport: does.touched
-              ? `A willing creature ${sheet.name} touches moves up to ${does.feet} feet${does.note ? `, ${does.note}` : ""}: if a battle map is live, move its token with ${move}.`
+              ? `A willing creature ${does.touched === "mind" ? `moves up to ${does.feet} feet by ${sheet.name}'s mind alone, untouched` : `${sheet.name} touches moves up to ${does.feet} feet`}${does.note ? ` (${does.note})` : ""}: if a battle map is live, move its token with ${move}.`
               : `${sheet.name} moves up to ${does.feet} feet${does.note ? `, ${does.note}` : ""}: if a battle map is live, move their token with ${move}.`,
           };
       const along = companion.sheet && does.companionFt ? { companion: companionGoes(ctx, companion.sheet, does.companionFt, does.feet) } : {};

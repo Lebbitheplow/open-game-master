@@ -1010,6 +1010,22 @@ const d20sOf = (log) => log.filter((die) => die.sides === 20).map((die) => die.f
     assert.equal((await world.invoke("take_rest", { kind: "short" })).ok, true);
     assert.deepEqual([used(psi, "sub_telekinetic_movement"), used(psi, "sub_psionic_energy")], [0, 1]);
   });
+
+  // "With your mind": the creature moved need not be touched. One named 20
+  // feet off was refused as beyond the psi warrior's touch (5 feet), the
+  // limit of Hidden Paths, whose flag the row borrowed.
+  await test("Telekinetic Movement takes a willing creature the psi warrior does not touch, and the move it pays for is 30 feet", async () => {
+    const friend = hero("rogue", "Thief", 5);
+    await stage(psi, { cast: [[friend, 9, 5]] });
+    const out = await spend(psi, "Telekinetic Movement", { targetCharacterId: friend.id });
+    assert.equal(out.ok, true, `a willing creature 20 feet off: ${out.error}`);
+    assert.equal(used(psi, "sub_telekinetic_movement"), 1);
+    assert.match(out.result.teleport, /A willing creature moves up to 30 feet by .*'s mind alone, untouched \(a Large or smaller loose object may be moved instead\)/);
+    assert.doesNotMatch(out.result.teleport, /touches/);
+    const move = (x) => world.invoke("move_token", { token: friend.id, x, y: 5, teleport: true, spell: "Telekinetic Movement", casterCharacterId: psi.id });
+    assert.match(String((await move(16)).error), /past the 30 ft range/);
+    assert.equal((await move(15)).ok, true, "30 feet");
+  });
   // "As a bonus action you can regain one spent die."
   await probe("psionic-recovery", async () => {
     await stage(psi);

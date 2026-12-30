@@ -835,14 +835,16 @@ export type SpendDoes =
   // `target`, `othersOnly`, `rangeFt`: what the Hand's card asks and prints,
   // as a buff's do.
   | { kind: "wastes"; call: "shepherd" | "testify" | "genome"; target?: "ally"; othersOnly?: boolean; rangeFt?: number }
-  // `touched`: a willing creature the holder touches is the one moved.
+  // `touched`: a willing creature the holder touches is the one moved
+  // (Hidden Paths), or with "mind" one they need not touch (Telekinetic
+  // Movement, whose text asks no reach to the creature).
   // `shadows`: only from dim light or darkness to dim light or darkness
   // (Shadow Walk: src/lib/dm/ar-ws-shadow-light.ts).
   // `companionFt`: one willing creature within that many feet, named in
   // targetCharacterId, goes too; `ward`: a condition on the holder and the
   // companion until the start of the holder's next turn (Crescent Moon:
   // src/lib/dm/ar-ws-lunar-phenomenon.ts).
-  | { kind: "teleport"; feet: number; note?: string; touched?: boolean; shadows?: boolean; companionFt?: number; ward?: string }
+  | { kind: "teleport"; feet: number; note?: string; touched?: boolean | "mind"; shadows?: boolean; companionFt?: number; ward?: string }
   // Dice of damage onto the creature the holder just hit.
   // `afterSneak`: it answers the turn's Sneak Attack hit (action-budget.ts
   // SNEAK_HIT) and lands on a second creature within `rangeFt` of the one the
