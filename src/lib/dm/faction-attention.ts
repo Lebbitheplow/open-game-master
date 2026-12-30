@@ -25,7 +25,12 @@ const RECENT_LINES = 40;
 // where that group, or one it serves, says how it fights or is led
 // (fight-prep-logic.ts readFightSource); one that says neither is brought in
 // by its name in the lines, as any other group is.
-export type FactionAttention = { named: Map<string, number>; settle: string[]; scene: Set<string> };
+//
+// `recent`: the ones the lines name whether or not their standing has moved
+// since. `named` starts again when it moves, so the mark asks for no second
+// move; the party is still dealing with them, and the turn after a bargain is
+// kept is no turn to forget what they want.
+export type FactionAttention = { named: Map<string, number>; settle: string[]; scene: Set<string>; recent: Set<string> };
 
 function sceneFactions(campaignId: string, factions: readonly Faction[]): Set<string> {
   const scene = new Set(placeFactionsFor(campaignId));
@@ -47,7 +52,7 @@ function membersOf(campaignId: string): FactionMember[] {
 export function factionAttention(campaignId: string): FactionAttention {
   const factions = listFactions(campaignId);
   if (!factions.length) {
-    return { named: new Map(), settle: [], scene: new Set() };
+    return { named: new Map(), settle: [], scene: new Set(), recent: new Set() };
   }
   const messages = listRecentMessages(campaignId, RECENT_LINES);
   const lines: NamedLine[] = messages
@@ -57,7 +62,14 @@ export function factionAttention(campaignId: string): FactionAttention {
   const review = party.factionReview;
   // Shown until the GM has narrated once since the chapter closed.
   const settle = review && !messages.some((message) => isNarration(message) && message.createdAt > review.at) ? review.ids : [];
-  return { named: factionsNamedSince(factions, lines, membersOf(campaignId), party.reputationMovedAt), settle, scene: sceneFactions(campaignId, factions) };
+  const members = membersOf(campaignId);
+  const recent = new Set(factionsNamedSince(factions, lines, members, {}).keys());
+  return {
+    named: factionsNamedSince(factions.filter((faction) => recent.has(faction.id)), lines, members, party.reputationMovedAt),
+    settle,
+    scene: sceneFactions(campaignId, factions),
+    recent,
+  };
 }
 
 // Whether a faction is in play now: its tools are offered unasked.
