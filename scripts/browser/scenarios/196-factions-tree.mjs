@@ -64,6 +64,9 @@ export default {
       const link = (lid, from, to, label, extra = {}) => ({ id: lid, from: from.ref, to: to.ref, label, veracity: "known", oneway: false, rank: "", ...extra });
       const links = [link("l_a", reed, crown, "serves", { veracity: "hidden" }), link("l_b", ash, reed, "serves"), link("l_c", reed, league, "member of", { rank: "Second Seat" })];
       check((await api.patch(`${shop}/world`, { data: { links } })).ok(), "the ties are kept");
+      // By way of another tool: in the app, opening the page one is on is no
+      // navigation, and the shelf would keep what it had read.
+      await t.open(`/workshop/${id}?system=world`);
       await t.open(`/workshop/${id}?system=factions`);
       const controls = part("factions-shelf-controls");
       await eventually(() => controls.isVisible(), { timeoutMs: 30_000, label: "the shelf's layout and filter" });

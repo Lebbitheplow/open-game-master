@@ -148,6 +148,10 @@ export default {
       await t.tap(repeat);
       await eventually(async () => (await repeat.getAttribute("aria-pressed")) === "true", { label: "Repeat pressed" });
       check((await page.evaluate(() => window.localStorage.getItem("odm_ambience_music_repeat"))) === "1", "Repeat is kept for this listener");
+      // The button is drawn pressed a moment before the player is told
+      // (useAmbienceAudio.ts, an effect), and no listener presses it in the
+      // song's last quarter of a second.
+      await sleep(1_000);
       const song = await eventually(
         async () => (await media()).findLast((entry) => /\/ambience\/tension(-\d+)?\.opus/.test(entry.asked) && !entry.paused && entry.time > 0.2),
         { timeoutMs: 20_000, label: "the song on repeat playing" },
