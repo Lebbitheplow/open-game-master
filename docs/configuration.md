@@ -370,6 +370,14 @@ files them under categories that say so), a relevance gate and a length gate
 per layer (a bed or a music cue has to run at least half a minute, a sting at
 most twenty seconds).
 
+**The whole table on one song.** A cue with several files plays them one after
+another, and every device at the table is on the same one. When the first
+device reaches the end of the song, the others go along; Next and Repeat from
+the person running the story are for everybody, and a player's own Next is for
+that player until the next song. Songs are started together, not kept in step
+to the second, and somebody who joins late hears the current song from its
+start.
+
 **Curating by hand.** Drop a file named after the cue into `public/ambience/`
 (`tavern.mp3`, `cave.ogg`, or `tavern-2.mp3` for a second take; `.mp3`,
 `.ogg`, `.opus`, `.m4a` and `.wav` all work) and rescan from the admin panel

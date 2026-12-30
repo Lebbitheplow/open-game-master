@@ -97,15 +97,15 @@ export type AmbienceAudio = {
   setMusicRepeat: (repeat: boolean) => void;
   setBedRepeat: (repeat: boolean) => void;
   unlock: () => void;
-  // The next take of a layer, now.
+  // The next take of a layer, now, on this device alone.
   skip: (layer: AmbienceLayerName) => void;
   // Held down while narration is speaking.
   setDucked: (ducked: boolean) => void;
 };
 
 const SILENT: PlayerSnapshot = {
-  bed: { cueId: null, take: 0, takes: 0, playing: false, hushed: false },
-  music: { cueId: null, take: 0, takes: 0, playing: false, hushed: false },
+  bed: { cueId: null, take: 0, takes: 0, playing: false, hushed: false, apart: false },
+  music: { cueId: null, take: 0, takes: 0, playing: false, hushed: false, apart: false },
   blocked: false,
 };
 
@@ -115,6 +115,9 @@ export function useAmbienceAudio(
   enabled: boolean,
   // A sting about to sound at a set moment, "" for none (a pop scare's).
   soon = "",
+  // Whose table it is, and whether this seat's Next and Repeat are the
+  // table's (issue 1683).
+  table: { campaignId: string; steers: boolean } = { campaignId: "", steers: false },
 ): AmbienceAudio {
   const muted = useSyncExternalStore(subscribePrefs, readMuted, () => true);
   const volume = useSyncExternalStore(subscribePrefs, readVolume, () => 0.6);
@@ -129,6 +132,11 @@ export function useAmbienceAudio(
   const playerRef = useRef<AmbiencePlayer | null>(null);
   // The last sting timestamp acted on, so a re-render never sounds it twice.
   const stingAtRef = useRef(0);
+  const { campaignId, steers } = table;
+  const campaignRef = useRef(campaignId);
+  useEffect(() => {
+    campaignRef.current = campaignId;
+  }, [campaignId]);
 
   // One player per mount, ticking while mounted, gone at unmount.
   useEffect(() => {
@@ -138,6 +146,23 @@ export function useAmbienceAudio(
       release: (audio) => releaseOutput(audio as HTMLAudioElement),
       setLevel: (audio, level) => setMediaLevel(audio as HTMLAudioElement, level),
       now: () => performance.now(),
+      // The song after it is already playing here: this brings the others
+      // along, and the answer puts this device right if it had missed a
+      // change. Unanswered, it says so again at the next song's end.
+      songEnded: (layer, at) => {
+        fetch(`/api/campaigns/${campaignRef.current}/ambience/song`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ layer, after: at }),
+        })
+          .then((response) => (response.ok ? response.json() : null))
+          .then((data: { ambience?: AmbienceState } | null) => {
+            if (data?.ambience && playerRef.current === player) {
+              player.followSongs(data.ambience.songs ?? {});
+            }
+          })
+          .catch(() => {});
+      },
     });
     playerRef.current = player;
     const unsubscribe = player.onChange(() => setPlaying(player.snapshot()));
@@ -203,20 +228,37 @@ export function useAmbienceAudio(
   }, [tracks]);
 
   useEffect(() => {
-    playerRef.current?.setScene(enabled ? ambience.bed : null, enabled ? ambience.music : null);
-  }, [ambience.bed, ambience.music, enabled]);
+    playerRef.current?.setScene(enabled ? ambience.bed : null, enabled ? ambience.music : null, ambience.songs);
+  }, [ambience.bed, ambience.music, ambience.songs, enabled]);
+
+  // The table is on a song this page's list does not have: somebody added it
+  // since. Asked for once a song.
+  const askedForRef = useRef("");
+  const unlisted =
+    (["bed", "music"] as const)
+      .filter((layer) => tracks && ambience[layer])
+      .map((layer) => ambience.songs?.[layer]?.url)
+      .find((url) => url && !Object.values(tracks ?? {}).some((takes) => takes.some((take) => take.url === url))) ?? "";
+  useEffect(() => {
+    if (enabled && unlisted && askedForRef.current !== unlisted) {
+      askedForRef.current = unlisted;
+      refresh();
+    }
+  }, [enabled, unlisted, refresh]);
 
   useEffect(() => {
     playerRef.current?.setLevels({ master: volume, bed: bedLevel, music: musicLevel, muted });
   }, [volume, bedLevel, musicLevel, muted]);
 
   useEffect(() => {
-    playerRef.current?.setRepeat("music", musicRepeat);
-  }, [musicRepeat]);
+    const shared = steers && Boolean(ambience.songs?.music);
+    playerRef.current?.setRepeat("music", musicRepeat && !shared, ambience.repeat?.includes("music"));
+  }, [musicRepeat, steers, ambience.songs, ambience.repeat]);
 
   useEffect(() => {
-    playerRef.current?.setRepeat("bed", bedRepeat);
-  }, [bedRepeat]);
+    const shared = steers && Boolean(ambience.songs?.bed);
+    playerRef.current?.setRepeat("bed", bedRepeat && !shared, ambience.repeat?.includes("bed"));
+  }, [bedRepeat, steers, ambience.songs, ambience.repeat]);
 
   useEffect(() => {
     playerRef.current?.setUnlocked(unlocked && enabled);

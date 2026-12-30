@@ -19,7 +19,7 @@ import { ensureOpenChapter, listChaptersForSnapshot } from "@/lib/db/chapters";
 import { castForSeat } from "@/lib/dm/cast";
 import { currentCoordination } from "@/lib/dm/coordination";
 import { currentTableWait } from "@/lib/dm/table-wait";
-import { getAmbience } from "@/lib/db/ambience";
+import { tableAmbience } from "@/lib/dm/ambience-tools";
 import { captureBoundarySnapshot } from "@/lib/db/snapshots";
 import { listRecentCampaignEvents } from "@/lib/db/character-events";
 import { libraryRolesFor } from "@/lib/db/characters";
@@ -269,7 +269,7 @@ export async function GET(
     // What is playing. The ambience_changed event keeps it live from here;
     // without the snapshot a reload mid-scene would sit in silence until the
     // next place or fight changed it.
-    ambience: getAmbience(campaignId),
+    ambience: tableAmbience(campaign),
     // The sky over the table: hour and weather, so the board and the scene
     // art are lit right from a fresh load (src/lib/dm/sky.ts).
     scene: currentScene(campaign),

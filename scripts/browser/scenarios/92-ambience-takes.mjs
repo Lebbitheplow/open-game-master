@@ -43,7 +43,7 @@ function speechServer() {
 
 // Every media element the page plays, with what it asked for (the app's
 // shell keeps the host address in data-odm-src) and how often it started.
-function watchMedia() {
+export function watchMedia() {
   if (window.__odmMedia) return;
   const seen = [];
   window.__odmMedia = seen;
@@ -60,7 +60,7 @@ function watchMedia() {
 }
 
 // What each element is doing now, by the address the page gave it.
-function mediaNow() {
+export function mediaNow() {
   return window.__odmMedia.map(({ element, playing }, index) => ({
     index,
     asked: element.getAttribute("data-odm-src") || element.currentSrc || element.src,

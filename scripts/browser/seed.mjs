@@ -4894,8 +4894,14 @@ const soundTable = campaigns.createCampaign(world.owner.id, {
   difficulty: "normal",
   gameSettings: { ttsEnabled: false },
 });
+// A second listener, for the song the table shares (scenario table-song).
+const joinedSound = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(soundTable.id).inviteCode);
+if ("error" in joinedSound) {
+  throw new Error(`could not seat the player at ${SOUND_TITLE}: ${joinedSound.error}`);
+}
 campaigns.setCampaignStatus(soundTable.id, "active");
 sheets.createSheet(soundTable.id, world.owner.id, 3, heroInput({ name: "Ilsa Venn", class: "bard", level: 3 }));
+sheets.createSheet(soundTable.id, player.id, 3, heroInput({ name: "Oren Pell", class: "fighter", level: 3 }));
 messages.insertCampaignMessage({
   campaignId: soundTable.id,
   seq: campaigns.allocateSeq(soundTable.id),
