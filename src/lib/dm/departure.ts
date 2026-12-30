@@ -86,14 +86,14 @@ function leaves(campaign: Campaign): "leave" | "turn" | null {
 }
 
 // Who a dutiful companion tells: the faction it is loyal to, when the table
-// tracks it; for one who respects the law, the ruler of where the party
+// tracks it; for one who respects the law, the ruler of where it
 // stands (src/lib/world/ruler.ts). The local ruler is the law, and a ruler
 // this companion will not go to (an enemy of its own faction, one that
 // honours what it cannot stand, one fallen) leaves it nobody to tell: the
 // law here is that ruler or none. Only in a land nobody has said who rules
 // is the law still the strongest power the party has heard of, as it was
 // before a place could name its ruler.
-function reportFaction(campaignId: string, values: readonly CompanionValue[], ownFactionId: string): Faction | null {
+function reportFaction(campaignId: string, values: readonly CompanionValue[], ownFactionId: string, sheetId: string): Faction | null {
   for (const held of values) {
     if (held.value === "faction_loyalty" && held.faction) {
       const found = findFactionByName(campaignId, held.faction);
@@ -103,7 +103,7 @@ function reportFaction(campaignId: string, values: readonly CompanionValue[], ow
     }
   }
   if (values.some((held) => held.value === "respects_law")) {
-    return lawFor(campaignId, { values, factionId: ownFactionId });
+    return lawFor(campaignId, { values, factionId: ownFactionId, sheetId });
   }
   return null;
 }
@@ -156,7 +156,7 @@ export function settleBreakingPoint(
   const values: CompanionValue[] = reportTo
     ? [...companionValues(npc.id), { value: "faction_loyalty", strength: "red_line", faction: reportTo.name }]
     : companionValues(npc.id);
-  const faction = reportTo ?? reportFaction(campaign.id, values, npc.factionId);
+  const faction = reportTo ?? reportFaction(campaign.id, values, npc.factionId, companion.id);
   const response = chooseResponse({
     personality: npc.agency.personality,
     values,

@@ -156,13 +156,13 @@ export function firePact(campaign: Campaign, turnId: string, stale: Pact, where:
   // members on the party where they stand; anything else leaves.
   const striking = pact.plan === "strike" && where === "fight" && setting === "turn" && Boolean(getActiveEncounter(campaign.id));
   // A pact that denounces the party goes to the law as its leader would
-  // (src/lib/world/ruler.ts lawFor): the ruler of where the party stands,
+  // (src/lib/world/ruler.ts lawFor): the ruler of where the leader stands,
   // nobody when the leader will not go to that ruler, and the strongest
   // power the party has heard of where nobody has said who rules.
   const leaderNpc = leader ? companionNpcFor(leader) : null;
   const reportTo =
-    pact.plan === "sabotage" && pact.tactic === "denounce" && reason === "plan"
-      ? lawFor(campaign.id, { values: leaderNpc ? companionValues(leaderNpc.id) : [], factionId: leaderNpc?.factionId ?? "" })
+    leader && pact.plan === "sabotage" && pact.tactic === "denounce" && reason === "plan"
+      ? lawFor(campaign.id, { values: leaderNpc ? companionValues(leaderNpc.id) : [], factionId: leaderNpc?.factionId ?? "", sheetId: leader.id })
       : null;
   for (const sheet of companions) {
     if (striking) {

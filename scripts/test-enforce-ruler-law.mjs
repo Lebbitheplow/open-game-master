@@ -17,7 +17,7 @@ const npcs = await import("../src/lib/db/npcs.ts");
 const factions = await import("../src/lib/db/factions.ts");
 const locations = await import("../src/lib/db/locations.ts");
 const overworld = await import("../src/lib/db/overworld.ts");
-const { getParty } = await import("../src/lib/db/party.ts");
+const { getParty, setParty } = await import("../src/lib/db/party.ts");
 const { savePlaceRecord } = await import("../src/lib/db/place-states.ts");
 const { getWorldDoc, saveWorldDoc, worldEntities } = await import("../src/lib/db/world-forge.ts");
 const { worldLinksWorded } = await import("../src/lib/db/world-links.ts");
@@ -200,6 +200,20 @@ await test("a companion loyal to a faction still reports to it, whoever rules", 
   const done = await atrocity();
   assert.equal(done.result.departed, "Left to report the party to the Aldmark League");
   assert.equal(standing(league), -2);
+});
+
+await test("a companion the party left in another land reports to the ruler of where she stands, not of where the scene is", async () => {
+  const { campaignId, row, marrowgate, league, crown, atrocity, standing } = await table();
+  const orrin = locations.insertKnownLocation({ campaignId, name: "Orrin" });
+  const regency = factions.insertFaction(campaignId, { name: "the Regency of Orrin", power: 1 });
+  ruledBy(campaignId, marrowgate, crown);
+  ruledBy(campaignId, orrin, regency);
+  setParty(campaignId, { ...getParty(campaignId), away: [{ place: "Orrin", ids: [row().companionSheetId], heard: 0, left: 0 }] });
+  const done = await atrocity();
+  assert.equal(done.result.departed, "Left to report the party to the Regency of Orrin");
+  assert.equal(standing(regency), -2);
+  assert.equal(standing(crown), 0);
+  assert.equal(standing(league), 0);
 });
 
 // ---- what the storyteller reads --------------------------------------------
