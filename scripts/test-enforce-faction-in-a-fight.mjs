@@ -21,7 +21,15 @@ const { createHomebrewMonster } = await import("../src/lib/bestiary/homebrew-mon
 const { draftFromCr } = await import("../src/lib/bestiary/monster-draft.ts");
 const { createWorldEntity, updateWorldEntity, worldView } = await import("../src/lib/db/world-forge.ts");
 const { fightSource } = await import("../src/lib/dm/company-fill.ts");
-const { getEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
+const { getEncounterTemplate, listEncounterTemplates } = await import("../src/lib/db/encounter-templates.ts");
+const { deployTemplate } = await import("../src/lib/dm/encounter-templates.ts");
+const { createWorkshop } = await import("../src/lib/db/workshops.ts");
+const { runContentImport } = await import("../src/lib/db/content-import.ts");
+const { cloneCampaign } = await import("../src/lib/db/campaign-clone.ts");
+const { exportWorkshopBundle, importWorkshopBundle } = await import("../src/lib/db/workshop-bundle.ts");
+const { readBundle } = await import("../src/lib/workshop/bundle.ts");
+const { listFactions } = await import("../src/lib/db/factions.ts");
+const { listLoreEntries } = await import("../src/lib/db/lore.ts");
 
 const world = await openWorld({ gameSettings: { dmMode: "ai" } });
 for (const [name, heroClass] of [["Sword", "fighter"], ["Shield", "cleric"], ["Bow", "ranger"], ["Staff", "wizard"]]) {
@@ -188,6 +196,59 @@ await test("no player is sent it: not on the board, not in the fight's list", as
     assert.ok(!/prepared_source|preparedSource|fightSource/.test(sent), `the ${name} has no such field`);
   }
   close();
+});
+
+// ---- a fight that travels ----
+
+// A workshop with a clan, a folk and a fight of each, the way they are made.
+const prep = createWorkshop(world.owner.id, { title: "River prep" }).id;
+const shopMade = (input) => {
+  const out = createWorldEntity(prep, input);
+  assert.ok(out.entity, out.error);
+  return out.entity;
+};
+const OAR = "Swing low and push them off the raft.";
+const raft = shopMade({ typeId: "t_faction", name: "The Raft Crew", tagline: "They work the rapids.", tactics: OAR });
+const fen = shopMade({ typeId: "t_culture", name: "Fen Folk", text: "They live in the fen.", tactics: FOLK });
+const fightIn = (campaignId, name, source) =>
+  insertEncounterTemplate({
+    campaignId,
+    name,
+    enemies: [{ monster: "goblin", count: 2 }],
+    battlefield: "",
+    map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null },
+    notes: "",
+    extras: { source },
+    createdByUserId: world.owner.id,
+  });
+const rapids = fightIn(prep, "At the rapids", raft.ref);
+fightIn(prep, "In the fen", fen.ref);
+const sourceIn = (campaignId, name) => listEncounterTemplates(campaignId).find((template) => template.name === name).extras.source ?? "";
+const travelled = (campaignId, how) => {
+  assert.equal(sourceIn(campaignId, "At the rapids"), `faction:${listFactions(campaignId).find((faction) => faction.name === "The Raft Crew").id}`, `the faction's fight, ${how}`);
+  assert.equal(sourceIn(campaignId, "In the fen"), `lore:${listLoreEntries(campaignId).find((row) => row.title === "Fen Folk").id}`, `the culture's fight, ${how}`);
+  assert.equal(fightSource(campaignId, sourceIn(campaignId, "At the rapids"))?.tactics, OAR, `what it is played by, ${how}`);
+};
+
+await test("a workshop's fight brought into a campaign is still its faction's, and is played by how they fight", async () => {
+  const outcome = runContentImport({ sourceId: prep, campaignId: world.campaignId, selection: ["encounters", "factions", "lore", "world"], houseRulesMode: "replace" });
+  assert.ok(!("error" in outcome), outcome.error);
+  travelled(world.campaignId, "through an import");
+  await run({ name: "At the rapids" });
+  assert.equal(state(), `${head("The Raft Crew")}${OAR}`);
+  close();
+});
+
+await test("a fight whose faction stayed behind arrives as nobody's, and the import counts the link it lost", () => {
+  const target = createWorkshop(world.owner.id, { title: "Fights only" }).id;
+  const outcome = runContentImport({ sourceId: prep, campaignId: target, selection: ["encounters"], houseRulesMode: "replace" });
+  assert.deepEqual([sourceIn(target, "At the rapids"), sourceIn(target, "In the fen")], ["", ""]);
+  assert.equal(outcome.unbound, 2, JSON.stringify(outcome));
+});
+
+await test("a copy of the whole workshop keeps whose fight each is", () => {
+  const copy = cloneCampaign(world.owner.id, prep);
+  travelled(copy.campaign.id, "through a copy");
 });
 
 await finish();
