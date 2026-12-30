@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { isErrorResponse, requireMember } from "@/lib/campaign-api";
 import { songEnded } from "@/lib/dm/ambience-tools";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -23,7 +24,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   }
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
-    return Response.json({ error: "Name the layer and the song that ended." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Name the layer and the song that ended.") }, { status: 400 });
   }
   return Response.json({ ambience: songEnded(context.campaign, parsed.data.layer, parsed.data.after) });
 }
