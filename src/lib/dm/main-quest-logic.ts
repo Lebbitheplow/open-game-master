@@ -134,21 +134,32 @@ export function villainAfter(line: string, before: Villain | null | undefined): 
     return next;
   }
   if (sameName(next.name, before.name) || (before.face && sameName(next.name, before.face))) {
-    return before;
+    // The same group, written with its next leader and without the last one.
+    const handed = before.face && before.successor && containsPhrase(line, before.successor) && !containsPhrase(line, before.face);
+    return handed ? villainFell(before) : before;
   }
   return { ...next, goal: next.goal || before.goal, reason: before.successor && sameName(next.name, before.successor) ? before.reason : "" };
 }
 
 // The villain once they are out of the story: their successor, who has the
 // goal and the steps from here. A villain with nobody to follow them stays,
-// marked, for the next plan to replace.
-export function villainFell(villain: Villain): Villain {
-  if (!villain.successor) {
-    return { ...villain, fallen: true };
-  }
+// marked, for the next plan to replace; so does one whose successor is among
+// the dead, or stands with the party, already (`gone`).
+export function villainFell(villain: Villain, gone: readonly string[] = []): Villain {
   const { successor, fallen: _fallen, ...rest } = villain;
+  if (!successor || gone.some((name) => foeIsBoss(name, successor))) {
+    return { ...rest, fallen: true };
+  }
   // A group outlives whoever led it.
   return villain.kind === "group" ? { ...rest, face: successor } : { ...rest, name: successor };
+}
+
+// Whom a plan is no longer against, once play has beaten its antagonist: the
+// person the party faces, by name. The villain's own face where the line is
+// theirs, and whoever the line names where it is a part's own enemy.
+export function beatenFace(arc: Pick<StoryArc, "antagonist" | "villain">): string {
+  const name = antagonistName(arc.antagonist);
+  return arc.villain && sameName(name, arc.villain.name) ? villainFace(arc.villain) : name;
 }
 
 // Whether one of these names is the villain's. Of a group it is the one who
@@ -306,7 +317,13 @@ export function questOutlineProblems(outline: QuestOutline, parts: number): stri
   if (quest.parts.length < parts) {
     problems.push(`The quest has ${quest.parts.length} parts. Write exactly ${parts}.`);
   }
-  return [...problems, ...partProblems(quest.parts, villain), ...villainProblems(villain, quest)];
+  return [...problems, ...titleProblems("The quest", quest.title, villain), ...partProblems(quest.parts, villain), ...villainProblems(villain, quest)];
+}
+
+// A title the table reads at an act's end that gives away who is behind it.
+function titleProblems(what: string, title: string, villain: Villain): string[] {
+  const named = [villain.name, villain.face ?? ""].find((name) => nameTerms(name).some((term) => containsPhrase(title, term)));
+  return named ? [`${what}'s title ("${title}") names ${named}, the villain. The players read it: write a title that gives nothing away.`] : [];
 }
 
 function partProblems(parts: readonly QuestPart[], villain: Villain): string[] {
@@ -314,6 +331,7 @@ function partProblems(parts: readonly QuestPart[], villain: Villain): string[] {
   parts.forEach((part, index) => {
     const last = index === parts.length - 1;
     const boss = part.boss?.name ?? "";
+    problems.push(...titleProblems(`Part ${part.part}`, part.title, villain));
     if (!last && boss && villainAmong(villain, [boss])) {
       problems.push(`Part ${part.part} ends on ${boss}, the villain. The villain is beaten in the last part only: end part ${part.part} on a lieutenant of theirs.`);
     }
@@ -354,6 +372,20 @@ export function villainProblems(villain: Villain | null | undefined, ending: { f
   return problems;
 }
 
+// A plan written after its antagonist was beaten that still has them in it. A
+// group may well go on; whoever led it does not.
+export function beatenProblems(arc: Pick<StoryArc, "antagonist" | "villain" | "mainQuest">, antagonist: string, finaleBoss: PlannedBoss | null): string[] {
+  const beaten = beatenFace(arc);
+  const opposes = antagonistName(antagonist);
+  const group = arc.villain?.kind === "group" && Boolean(arc.villain.face) && sameName(opposes, arc.villain.name);
+  const kept = group ? containsPhrase(antagonist, beaten) : sameName(opposes, beaten);
+  if (!beaten || (!kept && !(finaleBoss && foeIsBoss(finaleBoss.name, beaten)))) {
+    return [];
+  }
+  const successor = partsAhead(arc).length ? "" : arc.villain?.successor;
+  return [`${beaten} has been beaten and is out of the story: neither the antagonist nor the finaleBoss is ${beaten} any more. ${successor ? `${successor} takes the plan up: write them as the antagonist.` : "Name who or what the story has put in that place."}`];
+}
+
 // ---- one part, as a saga ----
 
 // The rest of a part's plan put right: its last act ends on the part's own
@@ -389,7 +421,8 @@ export function settledPartRecord(record: Record<string, unknown>, quest: MainQu
   const boss = part.boss;
   const own = boss ? `${boss.name}, who serves ${villain.name}${boss.detail ? `. ${boss.detail}` : ""}` : "";
   const written = cut(record.antagonist, 400);
-  const antagonist = last ? villainLine(villain) : boss && !(written && sameName(antagonistName(written), boss.name)) ? own : written;
+  // With nobody left to be the villain, the part's own planner says who it is.
+  const antagonist = last && !(villain.fallen && written) ? villainLine(villain) : boss && !(written && sameName(antagonistName(written), boss.name)) ? own : written;
   if (!boss) {
     return { ...rest, antagonist };
   }
@@ -455,10 +488,10 @@ export function questAfterPart(quest: MainQuest, villain: Villain, revision: Que
   const sizes = spread(Math.max(ahead.length * MIN_PART_ACTS, MAX_LEVEL - level), ahead.length);
   let foe = revision?.villain ?? villain;
   if (villainAmong(foe, gone) || foe.fallen) {
-    foe = villainFell({ ...foe, successor: foe.successor ?? villain.successor });
+    foe = villainFell({ ...foe, successor: foe.successor ?? villain.successor }, gone);
   }
   const finaleBoss = revision?.finaleBoss ?? quest.finaleBoss;
-  const stands = finaleBoss && !gone.some((name) => foeIsBoss(name, finaleBoss.name)) ? finaleBoss : { name: villainFace(foe), detail: foe.goal };
+  const stands = finaleBoss && !gone.some((name) => foeIsBoss(name, finaleBoss.name)) ? finaleBoss : foe.fallen ? null : { name: villainFace(foe), detail: foe.goal };
   const parts = ahead.map((part, index) => {
     const written = revision?.parts[index] ?? part;
     const boss = written.boss && !gone.some((name) => foeIsBoss(name, written.boss!.name)) ? written.boss : null;

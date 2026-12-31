@@ -27,12 +27,12 @@ register("./lib/register-alias.mjs", import.meta.url);
 
 const arcLogic = await import("../src/lib/dm/arc-logic.ts");
 const {
-  applyActDetail, applySagaChain, arcExhausted, completeBeat, courseFromCheck, fallenBosses, holdSpoilerThreads, lengthProfile, normalizeStoryArc, parseActDetailJson,
-  parseCourseCheckJson, parseOpeningActJson, parseSagaPlanJson, plannedBossesAhead, provenCourse, questVillainFell, recordActRecap, renderArcForPrompt, restSaga, sagaComplete,
+  applyActDetail, applyReplot, applySagaChain, arcExhausted, completeBeat, courseFromCheck, fallenBosses, holdSpoilerThreads, lengthProfile, normalizeStoryArc, parseActDetailJson,
+  parseCourseCheckJson, parseOpeningActJson, parseReplotJson, parseSagaPlanJson, plannedBossesAhead, provenCourse, questVillainFell, recordActRecap, renderArcForPrompt, restSaga, sagaComplete,
   sagaPlanProblems, sagaWithOpeningAct, storyComplete, storyRests,
 } = arcLogic;
 const quest = await import("../src/lib/dm/main-quest-logic.ts");
-const { actPlanProblems, repairPlannedBeats, villainSignProblems } = await import("../src/lib/dm/arc-plan-check.ts");
+const { actPlanProblems, repairPlannedBeats, villainFactProblems, villainSignProblems } = await import("../src/lib/dm/arc-plan-check.ts");
 const { skipsAllowed } = await import("../src/lib/dm/waypoint-logic.ts");
 const { courseUnproven } = await import("../src/lib/dm/story-evidence-logic.ts");
 
@@ -91,6 +91,8 @@ const OUTLINE = {
   assert.equal(quest.villainAmong(guild, ["Mother Sable"]), true);
   const led = quest.villainFell(guild);
   assert.deepEqual([led.name, led.face], ["The Ashen Concord", "Chancellor Orrin"], "a group outlives whoever led it");
+  assert.deepEqual(quest.villainAfter("The Ashen Concord, led by Chancellor Orrin now", guild), led, "a plan that writes the group with its next leader has handed it on");
+  assert.equal(quest.villainAfter(quest.villainLine(guild), guild), guild);
 
   assert.deepEqual(quest.villainProblems(villain, OUTLINE), []);
   assert.match(quest.villainProblems(null, OUTLINE)[0], /names no villain/);
@@ -100,6 +102,11 @@ const OUTLINE = {
 
   assert.deepEqual(villainSignProblems(["Queen Maelis"], { beats: [{ text: "A shroud bears the mark of Maelis" }], events: [] }, "english"), []);
   assert.equal(villainSignProblems(["Queen Maelis"], { beats: [{ text: "A cow is missing" }], events: [] }, "english").length, 1, "act 1 shows a sign of them");
+  const cast = { heroes: ["Bram Oakley", "Rose"], gone: ["Sexton Grale", "Cultist 2"] };
+  assert.match(villainFactProblems(["Bram"], cast)[0], /^Bram is a player's hero/);
+  assert.match(villainFactProblems(["Bram Oakley, Undying"], cast)[0], /is a player's hero/);
+  assert.match(villainFactProblems(["Sexton Grale", undefined, "Sexton Grale"], cast).join("|"), /^Sexton Grale is dead or gone[^|]*$/);
+  assert.deepEqual(villainFactProblems(["Rose Blackthorn", "Queen Maelis", "The Cultist"], cast), []);
   ok("a villain is a person or a group with a goal, a reason, a plan and somebody to follow them");
 }
 
@@ -123,6 +130,8 @@ const OUTLINE = {
   assert.equal(sum(short.quest.parts.map((part) => part.acts)), 18, "a part short, the acts are spread over the ones it has");
   const early = quest.parseQuestOutline(text({ ...OUTLINE, parts: PARTS.map((part, index) => (index === 1 ? { ...part, boss: boss("Queen Maelis") } : part)) }), sizes);
   assert.ok(quest.questOutlineProblems(early, 4).some((line) => /Part 2 ends on Queen Maelis, the villain\. The villain is beaten in the last part only/.test(line)));
+  const telling = quest.parseQuestOutline(text({ ...OUTLINE, title: "The Crown of Maelis", parts: PARTS.map((part, index) => (index === 2 ? { ...part, title: "Maelis Rising" } : part)) }), sizes);
+  assert.deepEqual(quest.questOutlineProblems(telling, 4).map((line) => line.split(" names ")[0]), ['The quest\'s title ("The Crown of Maelis")', 'Part 3\'s title ("Maelis Rising")'], "the titles are read out to the players, and name no villain");
   assert.deepEqual(quest.normalizeMainQuest(JSON.parse(text(outline.quest))), outline.quest, "it reads back from storage as it was written");
   ok("a quest is as many acts as the heroes have levels to gain, in two to four parts, and the villain is met in the last");
 }
@@ -151,7 +160,7 @@ const partPlan = (part, acts) => ({
   finale: `${PARTS[part - 1].boss.name} is faced.`,
   finaleBoss: PARTS[part - 1].boss,
   cast: [{ name: `Warden ${word(part, 1)}`, role: "guide", agenda: "see home again" }],
-  subArcs: [{ name: `The ${word(part, 1)} Letter`, goal: "Carry a letter home", hook: "It names a servant of the queen", beats: ["Find the sender"] }],
+  subArcs: [{ name: `The ${word(part, 1)} Letter`, goal: `Carry the letter of ${word(part, 1)} home`, hook: "It names a servant of the queen", beats: ["Find the sender"] }],
 });
 
 const epic = lengthProfile("epic");
@@ -227,6 +236,12 @@ const detailOf = (part, act, acts, more = {}) =>
   assert.equal(turned.quest.finaleBoss.name, "Chancellor Orrin", "the last part ends on who carries it on");
   assert.equal(turned.quest.parts[1].boss, null, "and no part on somebody who is gone");
 
+  // Both of them dead before the plan was written again.
+  const nobody = quest.questAfterPart(arc.mainQuest, arc.villain, null, ["Queen Maelis", "Chancellor Orrin"], 6);
+  assert.deepEqual([nobody.villain.name, nobody.villain.fallen, nobody.villain.successor], ["Queen Maelis", true, undefined], "a dead successor takes nothing up");
+  assert.equal(nobody.quest.finaleBoss, null, "and nobody dead is what the quest ends on");
+  assert.equal(questVillainFell(arc, ["Queen Maelis"], ["Chancellor Orrin"]).villain.fallen, true);
+
   const next = quest.nextPartBegun(after.quest);
   assert.deepEqual(next.parts.map((part) => part.status), ["done", "now", "ahead", "ahead"]);
   const saga = sagaWithOpeningAct(parseSagaPlanJson(text(partPlan(2, 5)), quest.partProfile(epic, 5)), parseOpeningActJson(text({ beats: beatsOf(2, 1, "Captain Gorse"), events: [] })), quest.partProfile(epic, 5));
@@ -264,6 +279,23 @@ const detailOf = (part, act, acts, more = {}) =>
   const saga = sagaWithOpeningAct(parseSagaPlanJson(text(own), standard), parseOpeningActJson(text({ beats: beatsOf(1, 1, "Captain Alder"), events: [] })), standard);
   assert.equal(courseFromCheck(saga, check), "overtaken");
   assert.equal(courseFromCheck({ ...saga, villain: quest.villainFell(saga.villain) }, check), "concluded", "a successor has none of their own: a table that beat both has ended it");
+
+  // The plan written again after that fall, by a planner that keeps the dead
+  // queen, or says nothing of who the story is against now.
+  const rewritten = (more) => parseReplotJson(text({ stakes: "The court goes on.", actPlan: own.actPlan.slice(1), finale: "The throne is empty.", finaleBoss: boss("Queen Maelis"), keepEvents: [], newCast: [], ...more }), 4);
+  for (const more of [{}, { antagonist: "Queen Maelis, who wants the crown still" }]) {
+    const turned = applyReplot(saga, rewritten(more), 3, true);
+    assert.equal(turned.villain.name, "Chancellor Orrin", "the one named to follow takes the plan up");
+    assert.match(turned.antagonist, /^Chancellor Orrin: /);
+    assert.equal(turned.saga.finaleBoss.name, "Chancellor Orrin", "and is who it ends on");
+    assert.equal(turned.saga.sketches.at(-1).boss.name, "Chancellor Orrin");
+    assert.match(quest.beatenProblems(saga, more.antagonist ?? saga.antagonist, boss("Queen Maelis"))[0], /^Queen Maelis has been beaten.* Chancellor Orrin takes the plan up/);
+  }
+  assert.equal(applyReplot(saga, rewritten({}), 3).villain.name, "Queen Maelis", "a villain still at large stays the villain of a plan written again");
+  const avenger = "Chancellor Orrin, who would avenge Queen Maelis";
+  assert.deepEqual(quest.beatenProblems(saga, avenger, boss("Chancellor Orrin")), []);
+  assert.equal(applyReplot(saga, rewritten({ antagonist: avenger }), 3, true).antagonist, avenger, "a planner that wrote them is taken at its word");
+  assert.equal(applyReplot(partOne(), rewritten({}), 3, true).villain.name, "Queen Maelis", "a part's beaten lieutenant is not the villain behind it");
 
   // The villain of a quest killed three parts early.
   const arc = partOne();
@@ -317,7 +349,7 @@ const detailOf = (part, act, acts, more = {}) =>
 
 // ---- a scripted model --------------------------------------------------------------------------
 const requests = [];
-const script = { part: 1, act: 1, revisions: 0 };
+const script = { part: 1, act: 1, revisions: 0, heroVillain: false };
 const server = http.createServer((req, res) => {
   const chunks = [];
   req.on("data", (chunk) => chunks.push(chunk));
@@ -345,9 +377,12 @@ const server = http.createServer((req, res) => {
     requests.push({ kind, system, user, size: system.length + user.length });
     const sizeAsked = Number(system.match(/actPlan: exactly (\d+) acts/)?.[1] ?? 5);
     const replies = {
-      outline: () => OUTLINE,
+      outline: () => (script.heroVillain && !user.includes("is a player's hero") ? { ...OUTLINE, villain: { ...VILLAIN, name: "Bram" } } : OUTLINE),
       revision: () => ({ villain: VILLAIN, stakes: OUTLINE.stakes, parts: PARTS.slice(script.part - 1), finale: OUTLINE.finale, finaleBoss: OUTLINE.finaleBoss }),
-      part: () => partPlan(script.part, sizeAsked),
+      part: () => {
+        const plan = partPlan(script.part, sizeAsked);
+        return { ...plan, subArcs: [...plan.subArcs, { name: `The ${plan.finaleBoss.name} Matter`, goal: `Find out what ${plan.finaleBoss.name} is hiding`, hook: "", beats: ["Ask around"] }] };
+      },
       opening: () => ({ beats: beatsOf(script.part, 1, foeOf(script.part, 1, 9)), events: [] }),
       detail: () => ({ beats: beatsOf(script.part, script.act, foeOf(script.part, script.act, script.acts)), title: `At ${word(script.part, script.act)}`, milestone: `${word(script.part, script.act)} is freed`, finale: "On.", bossEvent: null, newEvents: [], newCast: [], sideQuest: null }),
       course: () => ({ antagonist: "at large", stakes: "open", acts: [], note: "" }),
@@ -374,6 +409,7 @@ const { createUser } = await import("../src/lib/db/users.ts");
 const { createCampaign, getCampaignById, setCampaignStatus, setStoryArc, updateStorySettings, allocateSeq } = await import("../src/lib/db/campaigns.ts");
 const { createSheet, getSheetById } = await import("../src/lib/db/sheets.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
+const { listQuests } = await import("../src/lib/db/quests.ts");
 const { createSheetSchema } = await import("../src/lib/schemas/sheet.ts");
 const { insertCampaignMessage, listMessagesPage } = await import("../src/lib/db/messages.ts");
 const { ensureOpenChapter } = await import("../src/lib/db/chapters.ts");
@@ -409,10 +445,35 @@ try {
   const gone = insertFaction(campaign.id, { name: "The Old Watch", goal: "Guard the graves" });
   assert.ok(!updateWorldEntity(campaign.id, `faction:${gone.id}`, { canon: "retired" }).error);
 
+  // What bears out a group's defeat: the end of whoever leads it.
+  const { courseProof } = await import("../src/lib/dm/course-proof.ts");
+  const { setNpcState, upsertNpc } = await import("../src/lib/db/npcs.ts");
+  const table = createCampaign(lead.id, { title: "Ash", description: "", theme: "", maxPlayers: 2, startingLevel: 1, difficulty: "normal", gameSettings: { ttsEnabled: false } });
+  const concord = quest.normalizeVillain({ ...VILLAIN, name: "Ashen Concord", kind: "group", face: "Mother Sable" });
+  const against = normalizeStoryArc({ ...partOne(), mainQuest: null, villain: concord, antagonist: quest.villainLine(concord) });
+  const dies = (name) => {
+    const npc = upsertNpc({ campaignId: table.id, name });
+    setNpcState(npc.id, { ...npc.state, condition: "dead" });
+  };
+  const proved = () => courseProof(getCampaignById(table.id), against, []).antagonist("");
+  dies("Ashen Concord Acolyte");
+  assert.equal(proved(), false, "an acolyte's death does not prove the group beaten");
+  dies("Mother Sable");
+  assert.equal(proved(), true, "its leader's does");
+  ok("a group is beaten with whoever leads it, and not with one of its servants");
+
+  // A planner that makes a villain of the players' own hero is asked again.
+  script.heroVillain = true;
   await generateStoryArc(campaign.id);
   assert.match(sent("outline")[0].user, /Factions of this world, by their exact names: (?=.*The Salt League \(Hold the passes\))(?=.*The Pale Hand \(the party has not heard of it; Wake the queen\))/);
   assert.doesNotMatch(sent("outline")[0].user, /The Old Watch/, "a faction its author retired is offered as a villain");
   ok("the planner is offered the world's factions by name, told which the party has not heard of, and none that is retired");
+  assert.equal(sent("outline").length, 2);
+  assert.equal(arcNow().villain.name, "Queen Maelis");
+  ok("a player's hero is never the villain");
+  script.heroVillain = false;
+  requests.length = 0;
+  await generateStoryArc(campaign.id, { force: true });
   assert.deepEqual(["outline", "part", "opening"].map((kind) => sent(kind).length), [1, 1, 1], "an outline, then its first part, then act 1: nothing asked twice");
   assert.match(sent("part")[0].user, /Plan part 1, "The Empty Graves", and nothing of the others: exactly 5 acts/);
   assert.equal(arcNow().mainQuest.parts.length, 4);
@@ -441,6 +502,9 @@ try {
       assert.equal(quest.partNow(next.mainQuest).part, script.part, `part ${script.part} begins at that close`);
       assert.equal(arcExhausted(next), false, "with a scene to play toward");
       assert.equal(next.villain.name, "Queen Maelis", "against the same villain");
+      const log = listQuests(campaign.id).filter((entry) => entry.status !== "hidden").map((entry) => `${entry.title} ${text(entry)}`).join("\n");
+      assert.ok(log.includes(`The ${word(script.part, 1)} Letter`), "its opening quest is on the party's log");
+      assert.ok(!log.includes(PARTS[script.part - 1].boss.name), "and one that names whom the part ends on is not");
     }
     // The player levels up from the sheet when the act pays for it.
     const level = levelForXp(getSheetById(sheet.id).xp);

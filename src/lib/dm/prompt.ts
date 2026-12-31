@@ -1,3 +1,4 @@
+import { ritualBooksOf } from "@/lib/srd/ritual-book";
 import { dragonAncestorType } from "@/lib/srd/dragon-ancestor";
 import { subclassChoicePickDescription } from "@/lib/srd/subclass-choice-picks";
 import { ADVANCE_RULE } from "@/lib/dm/advance-logic";
@@ -696,7 +697,7 @@ function spellListLabel(lists: {
   cantrips?: string[];
   pending?: string[];
   spellbook?: string[];
-}, classId: string, ritualOptionsShown = false): string {
+}, classId: string, ritualOptionsShown = false, readsRitualBook = true): string {
   const cantrips = lists.cantrips ?? [];
   const spells = [...lists.known, ...lists.prepared];
   const ready = new Set([...spells, ...cantrips].map((name) => textKey(name)));
@@ -713,7 +714,7 @@ function spellListLabel(lists: {
     spells.length ? `spells: ${spells.join(", ")}` : "",
     pending.length ? `prepared after the next long rest (NOT castable${normally} yet): ${pending.join(", ")}` : "",
     bookOnly.length ? `in spellbook, not prepared (NOT castable${normally}): ${bookOnly.join(", ")}` : "",
-    !wizard && lists.spellbook?.length ? `in ritual book (cast ONLY with ritual true: no slot, 10 minutes longer): ${lists.spellbook.join(", ")}` : "",
+    !wizard && readsRitualBook && lists.spellbook?.length ? `in ritual book (cast ONLY with ritual true: no slot, 10 minutes longer): ${lists.spellbook.join(", ")}` : "",
   ].filter(Boolean);
   return parts.join("; ") || "none";
 }
@@ -1061,6 +1062,8 @@ function sheetLines(sheet: CharacterSheet, playedBy: string, options: DescribeSh
   if (sheet.spellcasting) {
     const rituals = companionRitualOptions(sheet, options.authors, extras);
     const ritualOptionsShown = rituals.length > 0;
+    // One whose invocation was given up is on the sheet, and casts nothing.
+    const readsRitualBook = ritualBooksOf(sheet).length > 0;
     const pact = sheet.spellcasting.pact;
     const pactLabel = pact
       ? ` | Pact slots (short-rest): L${pact.level} ${pact.max - pact.used}/${pact.max}`
@@ -1070,7 +1073,7 @@ function sheetLines(sheet: CharacterSheet, playedBy: string, options: DescribeSh
       // pool is shared across them (Pact Magic apart).
       now(`  Spell slots (SHARED across their caster classes): ${slots || "none"}${pactLabel}`);
       for (const caster of sheet.spellcasting.casters) {
-        const casterSpells = spellListLabel(caster, caster.classId, ritualOptionsShown);
+        const casterSpells = spellListLabel(caster, caster.classId, ritualOptionsShown, readsRitualBook);
         // The sheet's derived DC with this class's ability in place of the
         // first one's, so what a worn item adds (Robe of the Archmagi's +2)
         // stays in, as the engine rolls it (spellSaveDcFor). Worked out as
@@ -1092,7 +1095,7 @@ function sheetLines(sheet: CharacterSheet, playedBy: string, options: DescribeSh
         now(`${beyond}${sheet.concentratingOn ? ` Concentrating on: ${sheet.concentratingOn}` : ""}`);
       }
     } else {
-      const spellList = spellListLabel(sheet.spellcasting, sheet.class, ritualOptionsShown);
+      const spellList = spellListLabel(sheet.spellcasting, sheet.class, ritualOptionsShown, readsRitualBook);
       const slotWords = `  Spell slots: ${slots || "none"}${pactLabel}`;
       const listWords = `Save DC ${derived.spellSaveDc} | Spells (complete list${besides}, they can cast nothing else): ${spellList}`;
       const holds = sheet.concentratingOn ? ` | Concentrating on: ${sheet.concentratingOn}` : "";

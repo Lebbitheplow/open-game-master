@@ -103,7 +103,7 @@ import { partyStoryOf, partyStoryPlannerBlock } from "@/lib/dm/party-story";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { pacingLine, tableTermsLines, TABLE_LIMITS_RULE } from "@/lib/dm/table-terms-logic";
 import { PLAN_SCHEMAS, type PlanSchema } from "@/lib/dm/arc-schemas";
-import { actPlanProblems, repairPlannedBeats, soundSteps, stepProblems, villainSignProblems, withActDanger, type PlanFacts } from "@/lib/dm/arc-plan-check";
+import { actPlanProblems, repairPlannedBeats, soundSteps, stepProblems, villainFactProblems, villainSignProblems, withActDanger, type PlanFacts } from "@/lib/dm/arc-plan-check";
 import { listNpcs } from "@/lib/db/npcs";
 import { storySoFar, storySoFarBlock } from "@/lib/dm/arc-story";
 import { CREATURE_TYPES } from "@/lib/bestiary/creature-type";
@@ -115,6 +115,7 @@ import { getWorldDoc } from "@/lib/db/world-forge";
 import { canonAdmits } from "@/lib/worldforge/canon";
 import { refOf } from "@/lib/worldforge/model";
 import {
+  beatenProblems,
   nextPartBegun,
   partNow,
   partPlanProblems,
@@ -545,6 +546,7 @@ async function sagaFromPlan(
   const problemsOf = (written: SagaPlan) => [
     ...sagaPlanProblems(written, profile.minActs),
     ...(part ? partPlanProblems(written, part.quest, part.villain) : villainProblems(written.villain, written)),
+    ...villainFactProblems([written.villain?.name, written.villain?.face, antagonistName(written.antagonist), written.finaleBoss?.name, ...written.sketches.map((sketch) => sketch.boss?.name)], planFacts(campaignId)),
     ...against(written),
   ];
   const planProblems = problemsOf(plan);
@@ -631,7 +633,7 @@ export async function generateStoryArc(
     // then its first part. Without an outline it is one long saga.
     const outline =
       campaign.gameSettings.campaignLength === "epic"
-        ? await plotMainQuest(askPlanner, campaignId, { context: given, level: partyLevel(campaignId), against: (written) => strangers(JSON.stringify(written)) })
+        ? await plotMainQuest(askPlanner, campaignId, { context: given, level: partyLevel(campaignId), against: (written) => [...questFactProblems(campaignId, written), ...strangers(JSON.stringify(written))] })
         : null;
     const part = outline ? partNow(outline.quest) : null;
     const profile = part ? partProfile(length, part.acts) : length;
@@ -1325,6 +1327,12 @@ function partyLevel(campaignId: string): number {
   return Math.max(1, ...listSheets(campaignId).filter((sheet) => !sheet.isCompanion).map((sheet) => sheet.level));
 }
 
+// Whom a quest's outline is against, read against who the heroes are and who
+// is dead.
+function questFactProblems(campaignId: string, { quest, villain }: { quest: MainQuest; villain: Villain }): string[] {
+  return villainFactProblems([villain.name, villain.face, quest.finaleBoss?.name, ...quest.parts.map((part) => part.boss?.name)], planFacts(campaignId));
+}
+
 // Who is dead, or stands with the party now: nobody a plan can go on against.
 function outOfTheStory(campaignId: string): string[] {
   const facts = planFacts(campaignId);
@@ -1388,9 +1396,12 @@ async function chainSaga(campaignId: string, arc: StoryArc): Promise<StoryArc> {
     notePlanningFailed(campaignId, next ? "act" : "sequel", failedBecause(campaignId));
     return arc;
   }
+  // Its quests go on the party's log at once, so one that names what the new
+  // plan is keeping is held off it, as a first plan's is.
+  const told = [campaign.title, campaign.description, campaign.theme, ...listChapters(campaignId).map((chapter) => chapter.summary)].join("\n");
   // A sequel written in the older whole-arc shape never went through the
   // opening act's checks: its steps are read here, as a first plan's are.
-  return applySagaChain(arc, repairPlannedBeats(sequel.arc, planFacts(campaignId)), extractPreviousResolution(sequel.raw));
+  return applySagaChain(arc, repairPlannedBeats(holdSpoilerThreads(sequel.arc, told), planFacts(campaignId)), extractPreviousResolution(sequel.raw));
 }
 
 // The main quest the next saga belongs to, or null for a sequel of one saga.
@@ -1407,7 +1418,7 @@ async function questForChain(campaignId: string, arc: StoryArc, context: string,
   return plotMainQuest(askPlanner, campaignId, {
     context: `${context}\n\nThe party has won that story and the table plays on. Plan a NEW main quest that grows out of what the last one left behind.`,
     level: partyLevel(campaignId),
-    against: (written) => sequelProblems({ antagonist: written.villain.name, finaleBoss: written.quest.finaleBoss, sketches: [] }, arc, story),
+    against: (written) => [...questFactProblems(campaignId, written), ...sequelProblems({ antagonist: written.villain.name, finaleBoss: written.quest.finaleBoss, sketches: [] }, arc, story)],
   });
 }
 
@@ -1454,10 +1465,14 @@ async function replotSaga(
     parse: (raw) => parseReplotJson(raw, acts),
     problems: (plan: ArcReplot) => {
       const sketches = plan.sketches.map((sketch, index) => ({ ...sketch, act: arc.acts + 1 + index, status: "sketch" as const }));
-      return sagaPlanProblems({ antagonist: plan.antagonist ?? arc.antagonist, finaleBoss: plan.finaleBoss, sketches }, acts);
+      const antagonist = plan.antagonist ?? arc.antagonist;
+      return [
+        ...sagaPlanProblems({ antagonist, finaleBoss: plan.finaleBoss, sketches }, acts),
+        ...(verdict.beaten ? beatenProblems(arc, antagonist, plan.finaleBoss) : []),
+      ];
     },
   });
-  return replot ? applyReplot(arc, replot.plan, chapter.index) : arc;
+  return replot ? applyReplot(arc, replot.plan, chapter.index, verdict.beaten, outOfTheStory(campaignId)) : arc;
 }
 
 // The closing chapter's last lines, as the judges read play: its climax is
@@ -1477,7 +1492,8 @@ function chapterTail(campaignId: string, chapter: ClosedChapter): string {
 
 // What the course check found: the verdict, the line saying what the party
 // did, and what it said of each act ahead, for the planner that follows.
-type CourseVerdict = { course: ArcCourse; note: string; acts: CourseCheck["acts"] };
+// `beaten`: the play bears out that the antagonist is.
+type CourseVerdict = { course: ArcCourse; note: string; acts: CourseCheck["acts"]; beaten: boolean };
 
 // One small call at a chapter close: is the antagonist beaten, are the
 // stakes settled, could each act ahead still be played? Null on any failure
@@ -1526,7 +1542,7 @@ async function checkCourse(
   if (process.env.DM_DEBUG) {
     console.log(`[dm-debug] arc course: ${course} (claimed ${JSON.stringify(claimed)})`);
   }
-  return { course, note: check.note, acts: check.acts };
+  return { course, note: check.note, acts: check.acts, beaten: check.antagonistDefeated };
 }
 
 // Asks whether the plan ahead still fits (checkCourse) and acts on the
@@ -1761,7 +1777,7 @@ export function arcUpkeepSteps(
       // from here.
       const now = fallen.some((boss) => boss.villain) ? getCampaignById(campaignId)?.storyArc : null;
       if (now) {
-        storeArc(campaignId, questVillainFell(now, fallen.map((boss) => boss.name)), now);
+        storeArc(campaignId, questVillainFell(now, fallen.map((boss) => boss.name), outOfTheStory(campaignId)), now);
       }
     } catch (error) {
       console.error(`[arc] campaign ${campaignId}: the story arc could not be refreshed`, error);

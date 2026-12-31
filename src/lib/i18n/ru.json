@@ -24677,6 +24677,7 @@
     "Find a ritual": "Найти ритуал",
     "No ritual written yet.": "Ритуалы ещё не записаны.",
     "Cast these as rituals only: ten minutes longer, with no spell slot. They do not count against the spells you know, and a ritual found on the road can be copied in for 50 gp and 2 hours a level.": "Эти заклинания накладываются только как ритуалы: на десять минут дольше и без ячейки заклинаний. Они не входят в число известных заклинаний, а найденный в пути ритуал можно переписать за 50 зм и 2 часа за каждый уровень.",
+    "Nothing on this sheet lets you cast from this book now.": "Сейчас ничто в этом листе не позволяет накладывать заклинания из этой книги.",
     "{feat} rituals": "Ритуалы: {feat}",
     "Level {level} rituals ({count} of your choice)": "Ритуалы {level}-го уровня (на ваш выбор: {count})",
     "Loading the rituals...": "Загрузка ритуалов...",

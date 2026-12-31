@@ -17583,6 +17583,7 @@
     "Find a ritual": "Ritüel ara",
     "No ritual written yet.": "Henüz yazılmış ritüel yok.",
     "Cast these as rituals only: ten minutes longer, with no spell slot. They do not count against the spells you know, and a ritual found on the road can be copied in for 50 gp and 2 hours a level.": "Bunlar yalnızca ritüel olarak yapılır: on dakika daha uzun sürer, büyü yuvası harcanmaz. Bilinen büyü sayınıza girmezler; yolda bulunan bir ritüel, seviye başına 50 altın ve 2 saat karşılığında kitaba kopyalanabilir.",
+    "Nothing on this sheet lets you cast from this book now.": "Şu anda bu karakter kâğıdındaki hiçbir şey bu kitaptan büyü yapmanı sağlamıyor.",
     "{feat} rituals": "{feat} ritüelleri",
     "Level {level} rituals ({count} of your choice)": "{level}. seviye ritüeller (seçiminize göre {count})",
     "Loading the rituals...": "Ritüeller yükleniyor...",

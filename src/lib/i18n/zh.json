@@ -17608,6 +17608,7 @@
     "Find a ritual": "查找仪式",
     "No ritual written yet.": "尚未写入任何仪式。",
     "Cast these as rituals only: ten minutes longer, with no spell slot. They do not count against the spells you know, and a ritual found on the road can be copied in for 50 gp and 2 hours a level.": "这些法术只能作为仪式施放：施法时间延长十分钟，不消耗法术位。它们不占用你的已知法术数量；途中找到的仪式可以抄写进来，每环需要 50 金币和 2 小时。",
+    "Nothing on this sheet lets you cast from this book now.": "目前角色卡上没有任何能力可以让你施放这本书中的法术。",
     "{feat} rituals": "{feat}仪式",
     "Level {level} rituals ({count} of your choice)": "{level} 环仪式（自选 {count} 个）",
     "Loading the rituals...": "正在加载仪式……",

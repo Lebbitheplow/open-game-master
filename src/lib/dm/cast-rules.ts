@@ -26,6 +26,7 @@ import { spendActionCast } from "@/lib/dm/ar-ws-cantrip-attack";
 import { masteredSpell, pactLevelFor } from "@/lib/dm/cast-slot-choice";
 import { toolError, type ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
+import { writtenRituals } from "@/lib/srd/ritual-book";
 import { beastShapeMaterialProblem } from "@/lib/dm/mt-srd-druid";
 import { subtleSpellPaid } from "@/lib/dm/mt-srd-metamagic-logic";
 import { hasItemTag } from "@/lib/srd/item-tags";
@@ -346,6 +347,12 @@ function ritualHolderProblem(
   }
   if (book) {
     return { error: `${spell} is not written in ${sheet.name}'s ritual book, so it cannot be cast as a ritual. It goes in the book first (a ritual of a level they can cast, found and copied), or it is cast from a slot.`, refused: "rules" };
+  }
+  // Rituals paid for stay written once the invocation is given up, and nothing
+  // casts them. Told only that they are cast as rituals, a GM sent ritual true
+  // and was told so again.
+  if (hasName(writtenRituals(sheet), names)) {
+    return { error: `${spell} is written in ${sheet.name}'s ritual book, and nothing they have now lets them cast from it: that takes Book of Ancient Secrets or Ritual Caster. It cannot be cast.`, refused: "rules" };
   }
   return undefined;
 }

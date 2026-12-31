@@ -119,6 +119,13 @@ await test("the book given up at a level takes its two rituals along, and leaves
   assert.deepEqual(after.spellcasting.spellbook, ["Silence"]);
 });
 
+await test("a ritual still written once the invocation is given up is cast no way at all, and the GM is told why", () => {
+  const sheet = hero(5, { features: HELD.slice(0, 2), spellcasting: { spellbook: ["Augury"] } });
+  assert.match(spellHeldProblem(sheet, "Augury", spellFactsFor("Augury"), { ritual: true }).error, /nothing they have now lets them cast from it/);
+  assert.doesNotMatch(describeSheet(sheet), /in ritual book/, "and it is not in the list of what they can cast");
+  assert.match(describeSheet(hero(5, { features: HELD, spellcasting: { spellbook: ["Augury"] } })), /in ritual book \(cast ONLY with ritual true.*Augury/);
+});
+
 await test("a ritual in the book is cast as one and no other way; a warlock ritual they know may be cast either way", () => {
   const sheet = hero(5, chosen({ spellcasting: { spellbook: [...RITUALS], known: ["Hex", "Unseen Servant"] } }));
   const problem = (spell, ritual) => spellHeldProblem(sheet, spell, spellFactsFor(spell), { ritual });
@@ -159,6 +166,18 @@ await test("the two owed rituals asked for from their \"own\" book are written f
   assert.deepEqual(after.spellcasting.spellbook, RITUALS);
   assert.equal(after.gold, 200);
   assert.match((await learn(sheet, "Hex", "own")).error, /Only a wizard/, "no ritual, so no ritual book");
+});
+
+await test("one of the two rituals taken out of the book is theirs to choose again, free; one copied in is not", async () => {
+  const sheet = hero(5, chosen({ spellcasting: { spellbook: [...RITUALS, "Augury"] }, gold: 0 }));
+  const drop = (spell) => world.invoke("learn_spell", { characterId: sheet.id, action: "remove", spell });
+  await drop("Augury");
+  assert.deepEqual(featChoice(world.sheet(sheet.id).featChoices, BOOK).spells, RITUALS);
+  await drop("Comprehend Languages");
+  assert.ok(owedPickLines(world.sheet(sheet.id)).some((line) => line.includes(BOOK)), "owed on the sheet again");
+  const again = await learn(sheet, "Alarm");
+  assert.equal(again.ok, true, JSON.stringify(again));
+  assert.deepEqual(world.sheet(sheet.id).spellcasting.spellbook, ["Find Familiar", "Alarm"]);
 });
 
 await test("a ritual found is copied for 50 gp and two hours a level, up to half the warlock level rounded up", async () => {

@@ -17583,6 +17583,7 @@
     "Find a ritual": "Ritual suchen",
     "No ritual written yet.": "Noch kein Ritual eingetragen.",
     "Cast these as rituals only: ten minutes longer, with no spell slot. They do not count against the spells you know, and a ritual found on the road can be copied in for 50 gp and 2 hours a level.": "Diese wirkst du nur als Rituale: zehn Minuten länger, ohne Zauberplatz. Sie zählen nicht zu deinen bekannten Zaubern, und ein unterwegs gefundenes Ritual kann für 50 GM und 2 Stunden pro Grad hineinkopiert werden.",
+    "Nothing on this sheet lets you cast from this book now.": "Nichts auf diesem Bogen lässt dich zurzeit aus diesem Buch zaubern.",
     "{feat} rituals": "Rituale: {feat}",
     "Level {level} rituals ({count} of your choice)": "Rituale des {level}. Grades ({count} nach Wahl)",
     "Loading the rituals...": "Rituale werden geladen...",
