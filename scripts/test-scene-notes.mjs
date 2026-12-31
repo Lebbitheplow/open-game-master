@@ -102,6 +102,7 @@ await test("After a turn the notes are made for who is here and who the story na
   await said("I step onto the quay.", "Pella Roke looks up from her boat.");
   await until(() => getSceneNotes(world.campaignId).people.length);
   assert.equal(model.sceneNoteRequests.length, 1);
+  assert.equal(model.sceneNoteRequests[0].response_format?.json_schema.name, "scene_notes", "the reply's shape goes with the ask");
   const asked = promptText(model.sceneNoteRequests[0]);
   assert.match(asked, /- Pella Roke: Ferrywoman with a torn sleeve\.; indifferent to the party/);
   assert.match(asked, /- Hesk Tarrow: bell buyer; secretly after: Drown the proof/);

@@ -4,6 +4,8 @@ import { getCurrentLocation, listLocations } from "@/lib/db/locations";
 import { listRecentMessages, type CampaignMessage } from "@/lib/db/messages";
 import { listCastNpcs, type Npc } from "@/lib/db/npcs";
 import { getSceneNotes, setSceneNotes } from "@/lib/db/scene-notes";
+import { planSchemaFor } from "@/lib/dm/arc";
+import { PLAN_SCHEMAS } from "@/lib/dm/arc-schemas";
 import { requestUtilityMessage } from "@/lib/dm/model";
 import { agencyFragment } from "@/lib/dm/npc-logic";
 import { npcStateKeepsInView } from "@/lib/dm/npc-state-logic";
@@ -105,7 +107,7 @@ export async function prepareSceneNotes(campaignId: string): Promise<void> {
         { role: "system", content: withLanguage(SCENE_NOTES_SYSTEM, campaign.gameSettings.tableLanguage) },
         { role: "user", content: request },
       ],
-      { meta: { task: "scene_notes" }, thinking: false, maxOutputTokens: NOTES_REPLY_TOKENS, background: true },
+      { meta: { task: "scene_notes" }, thinking: false, maxOutputTokens: NOTES_REPLY_TOKENS, background: true, ...(planSchemaFor(campaign.settings) ? { jsonSchema: PLAN_SCHEMAS.sceneNotes } : {}) },
     );
     if (error) {
       return;
