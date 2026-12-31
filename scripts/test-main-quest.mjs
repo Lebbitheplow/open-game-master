@@ -402,7 +402,17 @@ try {
     }
   };
 
+  const { insertFaction } = await import("../src/lib/db/factions.ts");
+  const { updateWorldEntity } = await import("../src/lib/db/world-forge.ts");
+  insertFaction(campaign.id, { name: "The Salt League", goal: "Hold the passes" });
+  insertFaction(campaign.id, { name: "The Pale Hand", goal: "Wake the queen", hidden: true });
+  const gone = insertFaction(campaign.id, { name: "The Old Watch", goal: "Guard the graves" });
+  assert.ok(!updateWorldEntity(campaign.id, `faction:${gone.id}`, { canon: "retired" }).error);
+
   await generateStoryArc(campaign.id);
+  assert.match(sent("outline")[0].user, /Factions of this world, by their exact names: (?=.*The Salt League \(Hold the passes\))(?=.*The Pale Hand \(the party has not heard of it; Wake the queen\))/);
+  assert.doesNotMatch(sent("outline")[0].user, /The Old Watch/, "a faction its author retired is offered as a villain");
+  ok("the planner is offered the world's factions by name, told which the party has not heard of, and none that is retired");
   assert.deepEqual(["outline", "part", "opening"].map((kind) => sent(kind).length), [1, 1, 1], "an outline, then its first part, then act 1: nothing asked twice");
   assert.match(sent("part")[0].user, /Plan part 1, "The Empty Graves", and nothing of the others: exactly 5 acts/);
   assert.equal(arcNow().mainQuest.parts.length, 4);
