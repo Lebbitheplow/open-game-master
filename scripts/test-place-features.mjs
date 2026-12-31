@@ -185,6 +185,45 @@ await test("Rock over the whole side a pool is on: the pool lies on the nearest 
   assert.equal(laid.placed.find((feature) => feature.label === "Door").tiles[0].x, 13);
 });
 
+await test("A Huge creature that could get to the heroes still can among a grid of desks: a lane one square wide lets it nowhere.", () => {
+  // Beside a hero (five feet), three squares a side, squeezing through two.
+  const meets = (map, terrain, size) => {
+    const solid = (x, y) => x < 0 || y < 0 || x >= map.width || y >= map.height || "#|_&".includes(terrain[y * map.width + x]);
+    const fits = (x, y, side) => Array.from({ length: side * side }, (_, index) => !solid(x + (index % side), y + Math.floor(index / side))).every(Boolean);
+    const from = map.enemySpawns[0];
+    const off = (spot) => Math.max(Math.abs(spot.x - from.x), Math.abs(spot.y - from.y));
+    const seats = Array.from(terrain, (_, index) => ({ x: index % map.width, y: Math.floor(index / map.width) })).filter((spot) => fits(spot.x, spot.y, size));
+    const start = seats.sort((a, b) => off(a) - off(b))[0];
+    if (!start) return false;
+    const seen = new Set([start.y * map.width + start.x]);
+    const queue = [start];
+    while (queue.length) {
+      const here = queue.pop();
+      if (map.pcSpawns.some((hero) => hero.x >= here.x - 1 && hero.x < here.x + size && hero.y >= here.y - 1 && hero.y < here.y + size)) return true;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const key = (here.y + dy) * map.width + here.x + dx;
+        if (seen.has(key) || !fits(here.x + dx, here.y + dy, size - 1)) continue;
+        seen.add(key);
+        queue.push({ x: here.x + dx, y: here.y + dy });
+      }
+    }
+    return false;
+  };
+  let shutOff = 0;
+  for (const scene of [null, "dungeon", "tavern", "forest"]) {
+    for (let seed = 1; seed <= 60; seed += 1) {
+      const map = generateBattleMap({ seed: seed * 7919, scene, pcCount: 4, enemyCount: 1 });
+      const features = readPlaceFeatures(SCRIPTORIUM, "Flooded Scriptorium");
+      if (!meets(map, map.terrain, 3)) continue;
+      const laid = dressBoard({ ...map, enemyFootprints: [3] }, features, seed * 7919);
+      assert.ok(meets(map, laid.terrain, 3), `${scene ?? "open ground"}, seed ${seed * 7919}`);
+      assert.ok(laid.labels.some((label) => label.text === "Desk"), "a desk stands all the same");
+      shutOff += Number(!meets(map, dressBoard(map, features, seed * 7919).terrain, 3));
+    }
+  }
+  assert.ok(shutOff > 20, "dressed as if it filled one square, it is shut off on many of these");
+});
+
 await test("Dressed, no board parts two combatants who could reach each other as it was drawn, on four kinds of ground.", () => {
   const ways = (map, terrain) => {
     const spawns = [...map.pcSpawns, ...map.enemySpawns];

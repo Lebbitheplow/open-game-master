@@ -139,7 +139,9 @@ export function readPlaceFeatures(layout: string, name = ""): PlaceFeature[] {
   return found;
 }
 
-export type DressInput = { width: number; height: number; terrain: string; pcSpawns: XY[]; enemySpawns: XY[] };
+// `enemyFootprints`: the squares a side each enemy fills, in the order of
+// enemySpawns; one where it is not said.
+export type DressInput = { width: number; height: number; terrain: string; pcSpawns: XY[]; enemySpawns: XY[]; enemyFootprints?: readonly number[] };
 export type PlacedFeature = { label: string; kind: FeatureKind; tiles: XY[] };
 export type Dressed = { terrain: string; labels: Array<{ x: number; y: number; text: string }>; placed: PlacedFeature[] };
 
@@ -225,6 +227,56 @@ export function dressBoard(input: DressInput, features: readonly PlaceFeature[],
     const index = tileIndex(width, x, y);
     return x < 0 || y < 0 || x >= width || y >= height || BLOCKERS.includes(tiles[index]) || tiles[index] === TERRAIN.chasm || tiles[index] === TERRAIN.pit;
   };
+  // The heroes a Huge creature or bigger can get beside, squeezing through
+  // gaps one size smaller (SRD 5.1), from the nearest ground to its square
+  // that holds it. A lane one square wide lets a Large one through, and no
+  // bigger: a grid of desks shut a giant off from everyone on every second board.
+  const giants = input.enemySpawns.flatMap((spawn, index) => ((input.enemyFootprints?.[index] ?? 1) > 2 ? [{ spawn, size: input.enemyFootprints![index] }] : []));
+  const metBy = ({ spawn, size }: { spawn: XY; size: number }): string => {
+    const fits = (x: number, y: number, side: number) => {
+      for (let dy = 0; dy < side; dy += 1) {
+        for (let dx = 0; dx < side; dx += 1) {
+          if (solid(x + dx, y + dy)) {
+            return false;
+          }
+        }
+      }
+      return true;
+    };
+    const away = (spot: XY) => Math.max(Math.abs(spot.x - spawn.x), Math.abs(spot.y - spawn.y));
+    let seat: XY | null = null;
+    for (let y = 1; y < height - 1; y += 1) {
+      for (let x = 1; x < width - 1; x += 1) {
+        if ((!seat || away({ x, y }) < away(seat)) && fits(x, y, size)) {
+          seat = { x, y };
+        }
+      }
+    }
+    if (!seat) {
+      return "nowhere";
+    }
+    const side = size - 1;
+    const met = new Set<number>();
+    const seen = new Set<number>([tileIndex(width, seat.x, seat.y)]);
+    const queue = [seat];
+    while (queue.length) {
+      const here = queue.pop()!;
+      input.pcSpawns.forEach((hero, index) => {
+        if (hero.x >= here.x - 1 && hero.x <= here.x + side && hero.y >= here.y - 1 && hero.y <= here.y + side) {
+          met.add(index);
+        }
+      });
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const next = { x: here.x + dx, y: here.y + dy };
+        const index = tileIndex(width, next.x, next.y);
+        if (!seen.has(index) && fits(next.x, next.y, side)) {
+          seen.add(index);
+          queue.push(next);
+        }
+      }
+    }
+    return [...met].sort((a, b) => a - b).join(" ");
+  };
   // Who can walk to whom: a mark for each combatant's square, the same mark
   // for two with a way between them.
   const ways = (): string => {
@@ -250,7 +302,7 @@ export function dressBoard(input: DressInput, features: readonly PlaceFeature[],
         }
       }
     });
-    return spawns.map((spawn) => group.get(tileIndex(width, spawn.x, spawn.y))).join(",");
+    return [...spawns.map((spawn) => group.get(tileIndex(width, spawn.x, spawn.y))), ...giants.map(metBy)].join(",");
   };
   // As the board was drawn, before anything of the place stands on it.
   const drawnWays = ways();
