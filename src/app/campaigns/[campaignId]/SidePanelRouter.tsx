@@ -746,6 +746,7 @@ export function SidePanelRouter({
           campaignId={campaignId}
           locations={locations}
           steersStory={seesGmSide}
+          correctsPlace={steersStory}
           mediaStatus={mediaStatus}
           genre={campaign?.gameSettings?.genre}
           scene={scene ?? null}

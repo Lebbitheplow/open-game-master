@@ -36,6 +36,22 @@ import { sceneIds } from "@/lib/ambience/catalog";
 import { followSceneAmbience } from "@/lib/dm/ambience-tools";
 import { placeIsWritten, populateSettlement } from "@/lib/dm/settlement";
 
+// The party stands in another realm than it did: whatever let it cross is
+// spent, the realm is the table's to know, and a land under another climate
+// has its own weather at once (issue 1352). Nothing within one realm.
+export function standInRealm(campaign: Campaign, from: string, to: string) {
+  if (from === to) {
+    return;
+  }
+  setArrival(campaign.id, null);
+  if (discoverRealm(campaign.id, to)) {
+    publishEphemeral(campaign.id, "realms_updated", { at: Date.now() });
+  }
+  if (climateOfRealm(campaign, from) !== climateOfRealm(campaign, to)) {
+    refreshSky(campaign.id, { fresh: true });
+  }
+}
+
 // move_party / update_location: record the structured area state, keep the
 // campaign scene in sync, and kick off a map render when vision allows.
 // Exported for the adjudication façade (src/lib/dm/invoke.ts).
@@ -195,17 +211,7 @@ export function handleLocationCall(
     });
     // The crossing is spent the moment the party stands in its realm; the
     // realm is the table's to know from now on.
-    if (location.realmId !== here) {
-      setArrival(campaign.id, null);
-      if (discoverRealm(campaign.id, location.realmId)) {
-        publishEphemeral(campaign.id, "realms_updated", { at: Date.now() });
-      }
-      // Another realm, another sky (issue 1352): a land under another
-      // climate shows its own weather on arrival, not the sea's until dawn.
-      if (climateOfRealm(campaign, here) !== climateOfRealm(campaign, location.realmId)) {
-        refreshSky(campaign.id, { fresh: true });
-      }
-    }
+    standInRealm(campaign, here, location.realmId);
     if (!onRecord) {
       madeIds.push(location.id);
     }

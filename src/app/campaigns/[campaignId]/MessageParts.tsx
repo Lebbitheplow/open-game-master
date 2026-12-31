@@ -294,6 +294,11 @@ export function translateSystemNote(t: T, raw: string, calendar?: CalendarDefini
   if (m) {
     return t("The party is together again at {place}.", { place: m[1] });
   }
+  // The party's place put right by whoever steers the story (place-correction.ts).
+  m = /^Correction: the party is at (.+?)(?:, not at (.+))?\.$/.exec(raw);
+  if (m) {
+    return m[2] ? t("Correction: the party is at {place}, not at {from}.", { place: m[1], from: m[2] }) : t("Correction: the party is at {place}.", { place: m[1] });
+  }
   m = /^Meanwhile, at (.+): (.+)\.$/.exec(raw);
   if (m) {
     return t("Meanwhile, at {place}: {names}.", { place: m[1], names: namesList(t, m[2]) });
