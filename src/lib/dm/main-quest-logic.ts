@@ -470,7 +470,7 @@ export function questAfterPart(quest: MainQuest, villain: Villain, revision: Que
       ...quest,
       stakes: revision?.stakes || quest.stakes,
       // An ending written against somebody who is gone is no ending.
-      finale: revision?.finale || (villainFace(foe) === villainFace(villain) ? quest.finale : ""),
+      finale: revision?.finale || (sameName(villainFace(foe), villainFace(villain)) ? quest.finale : ""),
       finaleBoss: stands,
       parts: [...quest.parts.filter((part) => part.status !== "ahead"), ...parts],
     },

@@ -109,7 +109,7 @@ function ActHeading({ act, title, recap }: { act: number; title: string; recap: 
 function VillainPlan({ villain, named }: { villain: Villain; named: boolean }) {
   const t = useT();
   return (
-    <div className="reveal" data-villain="">
+    <div className="reveal space-y-2" data-villain="">
       {named ? null : <p className="text-xs leading-5 text-stone-400">{t("The villain behind it all: {name}", { name: villainLine(villain) })}</p>}
       {villain.steps.length ? (
         <>
