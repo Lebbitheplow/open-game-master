@@ -427,6 +427,23 @@ try {
     }
   };
 
+  // What bears out a group's defeat: the end of whoever leads it.
+  const { courseProof } = await import("../src/lib/dm/course-proof.ts");
+  const { setNpcState, upsertNpc } = await import("../src/lib/db/npcs.ts");
+  const table = createCampaign(lead.id, { title: "Ash", description: "", theme: "", maxPlayers: 2, startingLevel: 1, difficulty: "normal", gameSettings: { ttsEnabled: false } });
+  const concord = quest.normalizeVillain({ ...VILLAIN, name: "Ashen Concord", kind: "group", face: "Mother Sable" });
+  const against = normalizeStoryArc({ ...partOne(), mainQuest: null, villain: concord, antagonist: quest.villainLine(concord) });
+  const dies = (name) => {
+    const npc = upsertNpc({ campaignId: table.id, name });
+    setNpcState(npc.id, { ...npc.state, condition: "dead" });
+  };
+  const proved = () => courseProof(getCampaignById(table.id), against, []).antagonist("");
+  dies("Ashen Concord Acolyte");
+  assert.equal(proved(), false, "an acolyte's death does not prove the group beaten");
+  dies("Mother Sable");
+  assert.equal(proved(), true, "its leader's does");
+  ok("a group is beaten with whoever leads it, and not with one of its servants");
+
   await generateStoryArc(campaign.id);
   assert.deepEqual(["outline", "part", "opening"].map((kind) => sent(kind).length), [1, 1, 1], "an outline, then its first part, then act 1: nothing asked twice");
   assert.match(sent("part")[0].user, /Plan part 1, "The Empty Graves", and nothing of the others: exactly 5 acts/);
