@@ -73,7 +73,7 @@ import { planCounterReaction } from "@/lib/dm/reaction-counters";
 import { channelOptions, optionCost, optionsInWords } from "@/lib/dm/option-costs";
 import { BONUS_ATTACK_COUNTERS } from "@/lib/dm/feature-bonus-attacks";
 import { sheetCounter } from "@/lib/srd/class-resources";
-import { bareSpendRefusal } from "@/lib/dm/after-roll";
+import { bareSpendRefusal, channelOnCardNote } from "@/lib/dm/after-roll";
 import { isAfterRollChannelOption } from "@/lib/dm/after-roll-logic";
 import { prepareUseItem } from "@/lib/dm/object-actions";
 import { chargedItemUse, paidItemCast } from "@/lib/dm/item-use";
@@ -1827,7 +1827,8 @@ function dmMutation(
           return { result: turnGate };
         }
         const held = optionsInWords(callable);
-        const onCard = callable.length < options.length ? " The ones that answer a roll are chosen on the card after it, not here." : "";
+        // Worded for the seat: one with no card has no card to wait for (after-roll.ts).
+        const onCard = channelOnCardNote(sheet, options);
         const unknown = args.variant?.trim() ? `"${args.variant.trim()}" is not a Channel Divinity option ${sheet.name} holds. ` : "";
         return {
           result: {

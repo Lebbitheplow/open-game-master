@@ -23,6 +23,8 @@ import { recordRoll } from "@/lib/dm/roll-record";
 import { getSheetById } from "@/lib/db/sheets";
 import { heldDieWaits, settleAttackDie, settleHeldDie } from "@/lib/dm/forced-save";
 import { rollsCanWait } from "@/lib/dm/after-roll";
+import { settleRows, takeSettledLines } from "@/lib/dm/after-roll-settle";
+import { rollSkill } from "@/lib/roll-parts";
 import { afterToHitLanded, runQueuedParts } from "@/lib/dm/pc-attack-parts";
 import { moteAfterRoll } from "@/lib/dm/authored-mote";
 import { recordRequestedSave } from "@/lib/dm/requested-save";
@@ -150,12 +152,14 @@ function landOne(campaign: Campaign, pending: PendingRoll, thrown: RollResult, l
   // throws their own dice.
   const roller = isCheckOrSave(pending.kind) && pending.characterId && !pending.thrown ? getSheetById(pending.characterId) : null;
   const waits: boolean = rollsCanWait(roller);
+  // Then a fail-turning feature of a seat with no card (after-roll-settle.ts).
   const outcome =
     attacker && pending.attack && !decides
-      ? settleAttackDie(campaignId, attacker, thrown, parkedTargetAc(campaignId, pending.attack))
+      ? settleRows(campaign, attacker, settleAttackDie(campaignId, attacker, thrown, parkedTargetAc(campaignId, pending.attack)), { kind: "attack", ac: parkedTargetAc(campaignId, pending.attack), critRange: pending.attack.critRange ?? 20, advantage: pending.advantage, elvenAccuracy: (pending.attack as AttackRecord).elvenAccuracy === true })
       : roller && pending.dc !== null && !waits && heldDieWaits(roller, pending.dc)
-        ? settleHeldDie(campaignId, roller.id, thrown, pending.dc)
+        ? settleRows(campaign, roller, settleHeldDie(campaignId, roller.id, thrown, pending.dc), { kind: pending.kind, dc: pending.dc, check: { skill: pending.kind === "skill_check" ? rollSkill({ detail: pending.detail, parts: pending.parts ?? null }) : null, tool: pending.carry?.tool } })
         : thrown;
+  const settledLines = takeSettledLines(campaignId);
   if (outcome !== thrown) {
     // The server threw that die: the roll is no longer the player's alone.
     landing = { ...landing, physical: false };
@@ -230,6 +234,11 @@ function landOne(campaign: Campaign, pending: PendingRoll, thrown: RollResult, l
   // turn's work: the order the last initiative locks (and the death saves
   // the pointer then rolls), the damage it lands. Filed under that turn, its
   // revert takes them with the rest (issue #622).
+  // What the server applied to the dice as they landed stays beside the
+  // card, for the turn that resumes on it.
+  if (settledLines.length) {
+    setPendingCombatNote(pending.id, beside(pending, settledLines.join("; ")));
+  }
   runInTurnScope(pending.turnId, () => {
     const holder = turnHolder(campaignId);
     // Combat initiative submitted from a physical table: record it; the last

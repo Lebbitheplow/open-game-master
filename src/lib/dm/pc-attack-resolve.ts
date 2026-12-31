@@ -12,6 +12,7 @@ import { spendWhisperedName } from "@/lib/dm/genre-gh-names";
 import { noteShift, takeShift } from "@/lib/dm/chronal-shift";
 import { takeLineage } from "@/lib/dm/lineage-watch";
 import { settleAttackDie } from "@/lib/dm/forced-save";
+import { settleRows } from "@/lib/dm/after-roll-settle";
 import { recordRoll } from "@/lib/dm/roll-record";
 import { d20Expression, rollExpression, type RollResult } from "@/lib/dice";
 import type { RollVisibility } from "@/lib/battlemap/fx-plan";
@@ -119,10 +120,14 @@ export function rollPcAttack(plan: AttackPlan, strike: Strike, mote: HeldMote | 
     thrown = throwToHit(plan, strike);
     notes.push(`Seeking Spell: the miss (${missed}) is rolled again for ${thrown.total}, and the new roll stands`);
   }
-  const hitOutcome = thrownForPlayer ? thrownForPlayer : settleAttackDie(campaign.id, sheet, thrown, recordTargetAc(campaign.id, record));
-  if (hitOutcome !== thrown) {
-    notes.push(`spends their Bardic Inspiration die on the miss: ${thrown.total} becomes ${hitOutcome.total}`);
+  const withDie = thrownForPlayer ? thrownForPlayer : settleAttackDie(campaign.id, sheet, thrown, recordTargetAc(campaign.id, record));
+  if (withDie !== thrown) {
+    notes.push(`spends their Bardic Inspiration die on the miss: ${thrown.total} becomes ${withDie.total}`);
   }
+  // A miss a seat with no card would turn with Guided Strike, Master Duelist
+  // or Favored by the Gods (after-roll-settle.ts); a player's own waited on
+  // their card above.
+  const hitOutcome = thrownForPlayer ? withDie : settleRows(campaign, sheet, withDie, { kind: "attack", ac: recordTargetAc(campaign.id, record), critRange: record.critRange ?? 20, advantage: plan.advantage, elvenAccuracy: record.elvenAccuracy === true });
   const hitRoll = recordRoll({
     campaignId: campaign.id,
     characterId: sheet.id,
