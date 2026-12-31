@@ -311,6 +311,8 @@ const startArgsSchema = z.object({
   // withPlacement), and in no tool's definition.
   unseen: z.array(z.string()).max(40).optional().catch(undefined),
   farther: z.array(z.object({ who: z.string(), feet: z.number().min(5).max(600) })).max(40).optional().catch(undefined),
+  // How the words have the enemies lit (fight-light.ts).
+  foeLight: z.enum(["bright", "dim", "dark"]).optional().catch(undefined),
   scene: z.string().max(40).optional(),
   // Feet between the party and the nearest enemy as the fight opens. A
   // value that is no distance (null, "", 0 from a weak tool caller) is the
@@ -656,7 +658,7 @@ function handleStartEncounter(
     const hiddenFoes = new Set(made.flatMap((enemy, index) => (rows[index].hidden ? [enemy.id] : [])));
     enterHidden(enemies, hiddenFoes);
     const farther = new Map(sheets.flatMap((sheet) => (args.farther ?? []).filter((each) => [textKey(sheet.id), textKey(sheet.name)].includes(textKey(each.who))).map((each) => [sheet.id, each.feet] as const)));
-    placed = createBattleMapForEncounter(campaign, encounter, onOwnToken(enemies), onFoot(campaign.id, sheets.filter((sheet) => !isBehind(sheet))), args.distanceFeet, args.scene, args.from, caughtUnawares, args.building, allies.filter((ally) => !isBehind(ally)), hiddenFoes, new Set([...outsideIds, ...allies.flatMap((ally) => (ally.npcId && outsideIds.has(ally.npcId) ? [ally.id] : []))]), farther);
+    placed = createBattleMapForEncounter(campaign, encounter, onOwnToken(enemies), onFoot(campaign.id, sheets.filter((sheet) => !isBehind(sheet))), args.distanceFeet, args.scene, args.from, caughtUnawares, args.building, allies.filter((ally) => !isBehind(ally)), hiddenFoes, new Set([...outsideIds, ...allies.flatMap((ally) => (ally.npcId && outsideIds.has(ally.npcId) ? [ally.id] : []))]), farther, args.foeLight ?? null);
   } catch (error) {
     endEncounter(encounter.id, "the board could not be set");
     throw error;

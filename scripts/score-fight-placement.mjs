@@ -242,7 +242,8 @@ function sheet(name, cls, abilities) {
     ac: 15,
     hitDice: { die: "d8", total: 3, spent: 0 },
     proficiencies: { saves: ["dex", "int"], skills: ["perception", "athletics"], languages: ["common"], tools: [], armor: [], weapons: ["shortsword"] },
-    equipment: [{ name: "Shortsword", qty: 1 }, { name: "Rope", qty: 1 }],
+    // A bow each: the storyteller lets nobody shoot what they do not carry.
+    equipment: [{ name: "Shortsword", qty: 1 }, { name: "Longbow", qty: 1 }, { name: "Arrows", qty: 20 }, { name: "Rope", qty: 1 }],
     gold: 12,
   });
 }
@@ -346,6 +347,7 @@ async function askOnly(entry) {
     farther: Object.fromEntries((placed.farther ?? []).map((each) => [named(each.who), each.feet])),
     unseen: (placed.unseen ?? []).map(named),
     sprungOn: placed.ambush === "enemies",
+    light: placed.foeLight ?? "",
     roofed: placed.scene || entry.bed ? roofed(sceneTheme(placed.scene ?? entry.bed)) : false,
   };
   return { got, opens, ms: Date.now() - started, error: seen.length ? null : "the question was never asked", refused: 0, opening: "" };

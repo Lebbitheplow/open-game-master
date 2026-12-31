@@ -802,6 +802,72 @@ export const OPENING_CASES = [
     apart: {},
     opens: { ground: "indoors" },
   },
+  // How well the enemies can be seen, where the words say.
+  {
+    id: "light-campfire",
+    place: "The Drovers' Road",
+    bed: "plains",
+    story: [
+      ["GM", "It is past midnight and there is no moon. Eighty feet from the road four raiders sit round a campfire, their faces red in its light. Avery, Bram and Cora stand on the road, and one of the raiders has just got to his feet and is pointing at them."],
+      ["Avery", "I shoot the one who is standing."],
+    ],
+    apart: {},
+    opens: { feet: 80, ground: "outdoors", light: "bright" },
+  },
+  {
+    id: "light-moon",
+    place: "Harrow Down",
+    bed: "plains",
+    story: [
+      ["GM", "The clouds part and moonlight floods the down. Seventy feet off, two gaunt wolves lope over the silver grass towards Avery, Bram and Cora."],
+      ["Cora", "I draw my bow and loose at the first."],
+    ],
+    apart: {},
+    opens: { feet: 70, ground: "outdoors", light: "dim" },
+  },
+  {
+    id: "light-pitch-dark",
+    place: "The Lower Cellar",
+    story: [
+      ["GM", "The last torch goes out with a hiss, and the cellar is pitch black. Something with claws scrapes across the flagstones, and then it is on Bram, though none of them can see it."],
+      ["Bram", "I swing where I hear it."],
+    ],
+    apart: {},
+    opens: { feet: 5, ground: "indoors", light: "dark", unseen: null, sprungOn: null },
+  },
+  {
+    id: "light-lantern-german",
+    place: "Die Alte Mühle",
+    language: "german",
+    story: [
+      ["GM", "Nachts im Mahlraum. An einem Haken über den drei Schmugglern brennt eine Laterne und wirft ihr Licht auf ihre Klingen. Sie stehen zehn Meter vor Avery, Bram und Cora."],
+      ["Avery", "Ich schieße auf den Vordersten."],
+    ],
+    apart: {},
+    opens: { feet: 33, ground: "indoors", light: "bright" },
+  },
+  {
+    id: "light-unsaid",
+    place: "The Long Field",
+    bed: "plains",
+    story: [
+      ["GM", "Two bandits vault the wall forty feet away and come at Avery, Bram and Cora with cudgels."],
+      ["Bram", "I meet them with my sword."],
+    ],
+    apart: {},
+    opens: { feet: 40, ground: "outdoors", light: "" },
+  },
+  {
+    id: "light-carried-by-heroes",
+    place: "The Old Mine",
+    bed: "mine",
+    story: [
+      ["GM", "Cora's lantern shows the gallery for thirty feet and no more. Beyond it, in the black, something growls, and two pale shapes step to the edge of the light, thirty feet from the three of them."],
+      ["Cora", "I shoot the left one."],
+    ],
+    apart: {},
+    opens: { feet: 30, ground: "underground", light: null },
+  },
 ];
 
 // What an opening got wrong of `opens`. `got` is the same, as the board or the
@@ -813,7 +879,8 @@ export function openingFaults(opens, got) {
     ...(got.feet !== null && opens.feet && !near(got.feet, opens.feet) ? ["distance"] : []),
     ...(got.farther && HEROES.some((name) => (opens.farther?.[name] ? !near(got.farther[name], opens.farther[name]) : name in got.farther)) ? ["farther"] : []),
     ...(got.unseen && opens.unseen !== null && [...got.unseen].sort().join() !== unseen ? ["unseen"] : []),
-    ...(got.sprungOn !== null && got.sprungOn !== (opens.sprungOn ?? false) ? ["ambush"] : []),
+    ...(got.sprungOn !== null && opens.sprungOn !== null && got.sprungOn !== (opens.sprungOn ?? false) ? ["ambush"] : []),
     ...(got.roofed !== null && opens.ground && got.roofed !== (opens.ground !== "outdoors") ? ["ground"] : []),
+    ...(typeof got.light === "string" && typeof opens.light === "string" && got.light !== opens.light ? ["light"] : []),
   ];
 }

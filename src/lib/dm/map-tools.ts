@@ -12,6 +12,7 @@ import { enemyMountMoved, forcedEnemyMove, movedWithMount, shovedFromSaddle } fr
 import { roadRaging } from "@/lib/dm/genre-gb-road-rage";
 import { readiedHeld } from "@/lib/dm/readied-kinds";
 import { boardLight } from "@/lib/dm/light-timers";
+import { foeLights, lightForFight, lightZones } from "@/lib/dm/fight-light";
 import { getClock } from "@/lib/db/clock";
 import { effectiveAmbient } from "@/lib/battlemap/daylight";
 import type { AmbientLight } from "@/lib/battlemap/types";
@@ -180,6 +181,8 @@ export function createBattleMapForEncounter(
   // Heroes the story has farther from the enemies than the rest, in feet: an
   // archer on the hill behind the ones at the ford.
   fartherFeet: ReadonlyMap<string, number> = new Map(),
+  // How the words have the enemies lit (fight-placement-logic.ts).
+  foeLight: AmbientLight | null = null,
 ): { map: BattleMap; formation: string; distance?: string; building?: string; features?: string; positions?: string } | null {
   const location = getCurrentLocation(campaign.id);
   const askedTiles = distanceFeet ? Math.max(1, Math.round(distanceFeet / TILE_FEET)) : undefined;
@@ -197,8 +200,10 @@ export function createBattleMapForEncounter(
   const beside = allies.filter((ally) => !outsideAllies.includes(ally));
   // As big as the story's distance needs (battlemap/generate.ts): a shot from
   // 120 feet off used to open at 65 to 85, the most the one size held.
+  const light = lightForFight(campaign.id, { theme: sceneTheme(ground), scene, building: Boolean(building), said: foeLight });
   const board = boardForOpening(sceneTheme(ground), {
     tiles: askedTiles,
+    dark: light.level === "dark" && !light.onFoes,
     farther: Math.max(0, ...backTiles.values()),
     close: ambush,
     building: Boolean(building),
@@ -210,6 +215,7 @@ export function createBattleMapForEncounter(
     height: board.height,
     behindTiles: board.behind,
     scene: ground,
+    ...(light.ambient ? { ambient: light.ambient } : {}),
     pcCount: together.length + beside.length,
     enemyCount: enemies.length,
     enemyDistanceTiles: board.tiles,
@@ -279,6 +285,8 @@ export function createBattleMapForEncounter(
   });
   const declared = dressed ? declaredOpening(campaign.id, sheets, [...stood.keys()], dressed.placed.map((feature) => feature.label)) : [];
   const declaredAt = dressed && declared.length ? placeDeclared(declared, generated, dressed.placed, stood, enemySpots) : new Map<string, { x: number; y: number }>();
+  const labels = dressed?.labels.map((label) => ({ ...label, dmOnly: false })) ?? [];
+  const zones = lightZones(light, generated, house?.building);
   const map = getDatabase().transaction(() => {
     const created = createBattleMap({
       encounterId: encounter.id,
@@ -288,10 +296,11 @@ export function createBattleMapForEncounter(
       terrain: generated.terrain,
       ambient: generated.ambient,
       theme: generated.theme,
-      lights: generated.lights,
+      lights: [...generated.lights, ...foeLights(light, enemySpots)],
+      ...(light.outdoors === false ? { outdoors: false } : {}),
       seed: fnv1a(encounter.id),
       skin: house ? buildingSkin(campaign.gameSettings.genre, generated.theme, ground) : groundSkin(campaign.gameSettings.genre, { scene: ground }),
-      ...(dressed?.labels.length ? { scene: { labels: dressed.labels.map((label) => ({ ...label, dmOnly: false })) } } : {}),
+      ...(labels.length || zones.length ? { scene: { ...(labels.length ? { labels } : {}), ...(zones.length ? { zones } : {}) } } : {}),
     });
     placeTokens(created.id, campaign.id, [
       ...sheets.map((sheet) => ({

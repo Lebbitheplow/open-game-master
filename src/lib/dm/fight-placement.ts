@@ -30,7 +30,13 @@ import { stripReasoningArtifacts } from "@/lib/story-prompt";
 // Optional all the way down, as prompt-rules.ts tracksAmmunition is: test
 // doubles build partial campaigns.
 export function appPlacesFighters(campaign: Campaign): boolean {
-  return campaign.gameSettings?.narrationGuard === true && Boolean(campaign.settings) && campaign.settings.textProvider !== "harness" && !utilityOnAgentProgram(campaign.settings);
+  return campaign.gameSettings?.narrationGuard === true && Boolean(campaign.settings) && storytellerHasReaders(campaign.settings);
+}
+
+// The half of that answer a model's own settings give, for the backend trial,
+// which has no campaign and sends what a new one would.
+export function storytellerHasReaders(settings: Campaign["settings"]): boolean {
+  return settings.textProvider !== "harness" && !utilityOnAgentProgram(settings);
 }
 
 const OPENS_A_FIGHT = new Set(["start_encounter", RUN_PREPARED_ENCOUNTER]);

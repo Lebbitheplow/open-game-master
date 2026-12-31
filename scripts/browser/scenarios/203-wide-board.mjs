@@ -49,6 +49,7 @@ export default {
       await untilStill(page);
       const close = await seen();
       check(close.square >= FINGER, `a square can be brought up to a finger's size (${rest.square.toFixed(1)}px at rest, ${close.square.toFixed(1)}px)`);
+      check(close.inside >= 1, "and zooming in goes to a figure, not to the empty ground between the sides");
       await t.shot(`${reach}-close`);
     }
   },

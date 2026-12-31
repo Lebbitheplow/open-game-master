@@ -113,7 +113,7 @@ await test("The call: what was read goes in the fields a person fills in, and on
 
 const QUOTED = "the trapdoor drops shut behind them";
 const opening = (said, over = {}, placement = NOBODY) => readOpening(JSON.stringify({ apart: [], ...said }), scene(over), placement);
-const STILL = { feet: null, farther: [], unseen: [], allUnseen: false, sprungOn: false, scene: null };
+const STILL = { feet: null, farther: [], unseen: [], allUnseen: false, sprungOn: false, light: null, scene: null };
 const each = (...list) => list.map(([name, feet]) => ({ name, ...(feet ? { feet } : {}), quote: QUOTED }));
 
 await test("The question asks how the fight opens too, and an answer without it changes nothing.", () => {
@@ -447,6 +447,7 @@ await test("The scorer scores the fight the engine holds, the question asked whi
       farther: Object.entries(opens.farther ?? {}).map(([name, feet]) => ({ name, feet, quote })),
       unseen: (opens.unseen ?? []).map((name) => ({ name, quote })),
       ambush: opens.sprungOn ? { quote } : null,
+      light: opens.light ? { level: opens.light, quote } : null,
       ground: opens.ground,
       land: opens.land ?? null,
     };

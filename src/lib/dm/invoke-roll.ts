@@ -540,7 +540,7 @@ export function handleRequestRoll(
       ...claimFields(),
       note: `${sheet?.name ?? "The character"} automatically fails: ${resolved.notes.join("; ")}.${
         model ? " No dice are rolled; the table is shown the failure and its reason. Narrate it." : ""
-      }${unlitSight ? ` If what they look at is lit, send it again with seenIn: the table is not told of this failure until your turn ends, and not at all if the check then rolls.${lightOffers(campaignId, sheet!)}` : ""}`,
+      }${unlitSight ? ` If the story has already shown it to them, or it is lit, send it again with seenIn: the table is not told of this failure until your turn ends, and not at all if the check then rolls.${lightOffers(campaignId, sheet!)}` : ""}`,
     };
   }
   // The same check, rolling after all: a failure held for it is not told.

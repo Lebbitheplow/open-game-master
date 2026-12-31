@@ -77,6 +77,8 @@ const FIELD_WIDTH = 30;
 // edges of the smaller board gave. The room a wider one adds is behind the two
 // sides, to fall back into, and not more ground to walk in the first round.
 const FIELD_OPENING_TILES = 12;
+// And in the dark: near enough that a torch shows them.
+const FIELD_DARK_TILES = 6;
 
 // The columns the party stands in on a wide board, and the ground kept behind
 // the nearest enemy for the rest of its side.
@@ -88,10 +90,10 @@ const FOE_COLUMNS = 3;
 // Along its height for a building whose door faces north or south.
 export function boardForOpening(
   theme: MapTheme,
-  opening: { tiles?: number; farther?: number; close?: boolean; upright?: boolean; building?: boolean },
+  opening: { tiles?: number; farther?: number; close?: boolean; dark?: boolean; upright?: boolean; building?: boolean },
 ): { width: number; height: number; tiles: number | undefined; behind: number } {
   const open = theme !== "interior" && theme !== "cave" && !opening.building;
-  const tiles = opening.tiles ?? (open && !opening.close ? FIELD_OPENING_TILES : undefined);
+  const tiles = opening.tiles ?? (open && !opening.close ? (opening.dark ? FIELD_DARK_TILES : FIELD_OPENING_TILES) : undefined);
   // All of it behind the party: an enemy can stand in the column beside theirs
   // and still be its distance off, up or down the board.
   const behind = opening.farther ?? 0;

@@ -2510,7 +2510,7 @@
     "lib/dm/tool-profiles.ts#str-eq": [["key",1,"tool names, tool group ids and schema keys"]],
     "lib/dm/tool-profiles.ts#str-list": [["key",2,"tool names, tool group ids and schema keys"],["key",2,"the argument names a table whose app places people is not offered (PLACEMENT_FIELDS)"]],
     "lib/dm/fight-placement-logic.ts#str-key": [["key",1,"the kind of country the app's own question names, to the scene it is drawn as"]],
-    "lib/dm/fight-placement-logic.ts#str-eq": [["key",11,"the values the app's own question names for how somebody is apart (door, cut_off, outside) and what a fight is on (indoors, underground, outdoors), the board themes, and the start_encounter arguments ambush and surprised"]],
+    "lib/dm/fight-placement-logic.ts#str-eq": [["key",14,"the values the app's own question names for how somebody is apart (door, cut_off, outside), how the enemies are lit (bright, dim, dark) and what a fight is on (indoors, underground, outdoors), the board themes, and the start_encounter arguments ambush and surprised"]],
     "lib/dm/tool-profiles.ts#str-key": [["key",1,"a schema's argument names against the fixed list a compact call to a table with no pet leaves off (COMPACT_PET_FIELDS)"],["key",1,"a schema's argument names in the fixed list the compact set leaves off a tool (COMPACT_OMITS: where an enemy steps down, issue 1091)"]],
     "lib/dm/tool-profiles.ts#toLowerCase": [["key",2,"tool group id (tool argument)"]],
     "lib/dm/tool-text.ts#RegExp i": [["key",1,"tool-call markup (tool names, XML tags)"],["key",1,"an agent program's call written as text: invoke, parameter and function_calls tags, with or without a namespace (issue 794)"]],

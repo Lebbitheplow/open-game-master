@@ -46,6 +46,9 @@ export type Opening = {
   allUnseen: boolean;
   // Enemies who lay hidden spring on them.
   sprungOn: boolean;
+  // How well the enemies can be seen, when the words say: a fire they sit at, a
+  // moon over them.
+  light: "bright" | "dim" | "dark" | null;
   // The ground it is fought on when that is not the place's own (an ambience
   // bed id, battlemap/generate.ts sceneTheme).
   scene: string | null;
@@ -99,10 +102,11 @@ const OPENING_LINES = [
   `- "farther": characters who stand much farther from the enemies than the nearest one does, such as an archer on a roof while the others are face to face with them, each with their own feet. Usually [].`,
   `- "unseen": characters who are hidden, sneaking or lying in wait at this moment, and whom no enemy has noticed. Trying to is not enough: whoever a later line has spotted, looked at, pointed at, spoken to or stepping out is not unseen. Usually [].`,
   `- "ambush": the words with which enemies who were hidden from the characters spring on them by surprise. null when the characters saw them coming, or they simply arrive or break in.`,
+  `- "light": what the words say the enemies can be seen by: "bright" (daylight, or a fire, lamp or torch beside them), "dim" (the moon, stars, dusk or a far glow), "dark" (nothing: the words call it pitch dark or say nobody can see them). null when the words give no light.`,
   `- "ground": what the fight is fought on: "indoors" (a room, a hall, a barn, a cellar under a house), "underground" (a cave, a mine, a crypt, a dungeon), or "outdoors" (anywhere under the sky, also a deck, a garden, a street, or beside or in the yard of a building).`,
   `- "land": outdoors, the nearest of "street", "field", "forest", "swamp", "shore", "mountain", "snow", "desert", "ruins"; otherwise null.`,
 ];
-const OPENING_JSON = '"distance":{"feet":30,"quote":"the exact words from the story"},"farther":[{"name":"","feet":100,"quote":""}],"unseen":[{"name":"","quote":""}],"ambush":{"quote":""},"ground":"outdoors","land":"field"';
+const OPENING_JSON = '"distance":{"feet":30,"quote":"the exact words from the story"},"farther":[{"name":"","feet":100,"quote":""}],"unseen":[{"name":"","quote":""}],"ambush":{"quote":""},"light":{"level":"dim","quote":""},"ground":"outdoors","land":"field"';
 
 export const PLACEMENT_PROMPT_START = "A fight is breaking out in a tabletop game. You read the end of the story";
 
@@ -217,6 +221,8 @@ function feetOf(value: unknown): number | null {
   return value !== null && Number.isFinite(feet) && feet >= LEAST_FEET ? Math.min(Math.round(feet), MOST_FEET) : null;
 }
 
+const lightOf = (level: unknown) => (level === "bright" || level === "dim" || level === "dark" ? level : null);
+
 // Land whose board is unlike open ground, by the scene it is drawn as.
 const LANDS: Record<string, string> = { forest: "forest", swamp: "swamp", shore: "coast", mountain: "mountain", snow: "tundra", desert: "desert", ruins: "ruins" };
 
@@ -282,6 +288,7 @@ export function readOpening(reply: string, scene: Pick<PlacementScene, "people" 
     unseen,
     allUnseen: unseen.length > 0 && unseen.length === here.length,
     sprungOn,
+    light: quoted(said.light) ? lightOf((said.light as { level?: unknown }).level) : null,
     scene: sceneOf(said.ground, said.land, scene.bed ?? null, scene.building),
   };
 }
@@ -337,7 +344,7 @@ function ambushOf(args: Args, opening: Opening): "enemies" | "party" | null {
 
 // The call with what was read, in the fields a person or an agent program
 // fills in, so every door into a fight places people by the same rules. What
-// the call says itself stands. `unseen` and `farther` are the app's own
+// the call says itself stands. `unseen`, `farther` and `foeLight` are the app's own
 // (encounter-tools.ts startArgsSchema): nobody is asked for them.
 export function withPlacement(args: Args, placement: Placement, opening: Opening | null = null): Args {
   const building = buildingOf(args);
@@ -364,6 +371,7 @@ export function withPlacement(args: Args, placement: Placement, opening: Opening
     ...(unseen.length ? { unseen } : {}),
     ...(feetOf(args.distanceFeet) === null && opening.feet !== null ? { distanceFeet: opening.feet } : {}),
     ...(farther.length ? { farther } : {}),
+    ...(opening.light ? { foeLight: opening.light } : {}),
     ...(typeof args.scene !== "string" && opening.scene ? { scene: opening.scene } : {}),
   };
 }

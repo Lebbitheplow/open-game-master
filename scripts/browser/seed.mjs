@@ -2054,7 +2054,7 @@ const wideFight = { near: {}, far: {} };
       sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Tamsin Reed", class: "ranger", level: 3 }));
       const started = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: world.owner.id }, {
         name: "start_encounter",
-        args: { enemies: [{ monster: "goblin", count: 2 }], distanceFeet, scene: "field" },
+        args: { enemies: [{ monster: "goblin", count: 2 }], distanceFeet, scene: "plains" },
       });
       if (!started.ok) {
         throw new Error(`the long shot table's fight did not start: ${started.error}`);

@@ -679,6 +679,24 @@ export function useBoardCamera(
   // taking it too zoomed the board along with the page, and once the page
   // reflowed and the board lost focus the zoom back out never reached it,
   // leaving a few huge tiles (issue 67).
+  // Where a step in goes: the middle of the view, or from the whole board to
+  // whoever's turn it is. The middle of a board opened for a long shot is the
+  // empty ground between the sides.
+  const stepIn = useCallback(
+    (factor: number) => {
+      const m = metrics();
+      if (!m) {
+        return;
+      }
+      if (fittedRef.current && turnTile) {
+        centreOn(turnTile, camera.zoom * factor);
+      } else {
+        zoomAt(camera.zoom * factor, m.width / 2, m.height / 2);
+      }
+    },
+    [metrics, zoomAt, centreOn, camera.zoom, turnTile],
+  );
+
   const onKeyDown = useCallback(
     (event: React.KeyboardEvent) => {
       if (locked || event.ctrlKey || event.metaKey || event.altKey) {
@@ -701,10 +719,7 @@ export function useBoardCamera(
           y: current.y + moves[event.key][1],
         }));
       } else if (event.key === "+" || event.key === "=") {
-        const m = metrics();
-        if (m) {
-          zoomAt(camera.zoom * 1.2, m.width / 2, m.height / 2);
-        }
+        stepIn(1.2);
       } else if (event.key === "-") {
         const m = metrics();
         if (m) {
@@ -714,15 +729,10 @@ export function useBoardCamera(
         reset();
       }
     },
-    [locked, metrics, zoomAt, camera.zoom, reset],
+    [locked, metrics, zoomAt, stepIn, camera.zoom, reset],
   );
 
-  const zoomIn = useCallback(() => {
-    const m = metrics();
-    if (m) {
-      zoomAt(camera.zoom * 1.25, m.width / 2, m.height / 2);
-    }
-  }, [metrics, zoomAt, camera.zoom]);
+  const zoomIn = useCallback(() => stepIn(1.25), [stepIn]);
   const zoomOut = useCallback(() => {
     const m = metrics();
     if (m) {
