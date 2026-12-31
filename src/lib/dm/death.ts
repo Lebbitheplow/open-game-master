@@ -24,6 +24,7 @@ import { conditionDeathSaveAdvantage } from "@/lib/srd/condition-effect-queries"
 import { horrorDeathSaveAdvantage } from "@/lib/srd/genre-a-horror-holds";
 import { resolveRollExpression, type RollArgs } from "@/lib/dm/rolls";
 import { heldDieWaits, rollExtrasFor, settleHeldDie, spendRollCarriers } from "@/lib/dm/forced-save";
+import { settleRows } from "@/lib/dm/after-roll-settle";
 import { rollCharacterD20 } from "@/lib/dm/character-roll";
 import {
   downConditions,
@@ -444,8 +445,14 @@ export function rollDeathSave(campaign: Campaign, characterId: string, turnId: s
     expression: resolved.expression,
     parts: deathSaveParts([]),
     dc: 10,
-    // A held die is added only to a death save it turns into a success.
-    settle: (thrown) => (waits ? settleHeldDie(campaign.id, sheet.id, thrown, 10, true) : thrown),
+    // A held die is added only to a death save it turns into a success, and
+    // then what a seat with no card holds for any failed save (Favored by the
+    // Gods), which a player's own card offers here too. Neither on a natural
+    // 1: two failures, whatever is added.
+    settle: (thrown) => {
+      const withDie = waits ? settleHeldDie(campaign.id, sheet.id, thrown, 10, true) : thrown;
+      return thrown.natural === 1 ? withDie : settleRows(campaign, sheet, withDie, { kind: "saving_throw", dc: 10 });
+    },
   });
   // What the save spent (an inspiration die, a luck point) is gone from the
   // stored sheet. The writes below start from it: from the copy read before

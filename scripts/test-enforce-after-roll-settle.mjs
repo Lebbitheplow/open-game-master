@@ -546,5 +546,23 @@ await check("An agent's seat that throws its own dice is settled on a save the e
   }
 });
 
+await check("A dying companion's death save takes Favored by the Gods where it could carry it, as the player's own card offers it; never on a natural 1.", async () => {
+  const { rollDeathSave } = await import("../src/lib/dm/death.ts");
+  await stage(FAVORED, 15, mate);
+  const dying = (faces) => {
+    world.patch(mate.id, { ...FAVORED, currentHp: 0, conditions: ["unconscious"], deathSaves: { successes: 0, failures: 0, stable: false, dead: false } });
+    world.dice(...faces);
+    rollDeathSave(world.campaign(), mate.id);
+    world.clearDice();
+    const { successes, failures } = world.sheet(mate.id).deathSaves;
+    return [successes, failures, used("sub_favored_by_the_gods", mate)];
+  };
+  assert.deepEqual(dying([7, 2, 2]), [1, 0, 1], "7 and 4 make 11, a success");
+  assert.deepEqual(dying([12]), [1, 0, 0], "a success keeps it");
+  assert.deepEqual(dying([1, 4, 4]), [0, 2, 0], "a natural 1 is two failures whatever is added");
+  await kit.endFight();
+  world.patch(mate.id, { currentHp: 44, conditions: [], deathSaves: null });
+});
+
 world.close();
 finish();
