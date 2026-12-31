@@ -29,7 +29,7 @@ const logic = await import("../src/lib/dm/fight-placement-logic.ts");
 const { placementQuestion, readPlacement, saidInStory, storyThatFits, withPlacement, saysWhoIsApart, foesOf, STORY_CHARS, PLACEMENT_PROMPT_START } = logic;
 
 const people = HEROES.map((name) => ({ id: name.toLowerCase(), name, hero: true }));
-const scene = (over = {}) => ({ people, place: "The Old Mill", layout: "", foes: "bandit x2", building: false, story: ["[GM] Bram climbs down and the trapdoor drops shut behind them. Avery and Cora wait by the sacks."], ...over });
+const scene = (over = {}) => ({ people, place: "The Old Mill", layout: "", building: false, story: ["[GM] Bram climbs down and the trapdoor drops shut behind them. Avery and Cora wait by the sacks."], ...over });
 const answer = (...apart) => JSON.stringify({ apart });
 const NOBODY = { door: [], cutOff: [], outside: [] };
 
@@ -45,10 +45,10 @@ await test("Every case of the scorer: its answer is in its own story, and read b
   assert.ok(PLACEMENT_CASES.filter((entry) => !Object.keys(entry.apart).length).length >= PLACEMENT_CASES.length / 2, "half the cases have everyone there");
 });
 
-await test("The question: the people, the place, the enemies and the newest words, with outside asked only of a building.", () => {
+await test("The question: the people, the place and the newest words, with outside asked only of a building.", () => {
   const [system, user] = placementQuestion(scene({ layout: "One room, a trapdoor." }));
   assert.ok(system.content.startsWith(PLACEMENT_PROMPT_START));
-  assert.match(user.content, /The characters: Avery, Bram, Cora\nThey are at: The Old Mill\. One room, a trapdoor\.\nThe enemies: bandit x2\nThe story, oldest first:/);
+  assert.match(user.content, /The characters: Avery, Bram, Cora\nThey are at: The Old Mill\. One room, a trapdoor\.\nThe story, oldest first:/);
   assert.doesNotMatch(system.content, /"outside"/);
   assert.match(placementQuestion(scene({ building: true }))[0].content, /"outside": the others are inside a building/);
   const long = Array.from({ length: 60 }, (_, index) => `[GM] Passage ${index}. ${"The rain goes on and on. ".repeat(12)}`);
@@ -110,7 +110,7 @@ await test("The call: what was read goes in the fields a person fills in, and on
 
 const world = await openWorld({ campaign: { maxPlayers: 12 }, gameSettings: { ttsEnabled: false } });
 const kit = await combatKit(world);
-const { placeFighters, appPlacesFighters } = await import("../src/lib/dm/fight-placement.ts");
+const { placeFighters, appPlacesFighters, startPlacing } = await import("../src/lib/dm/fight-placement.ts");
 const { createDmTurn, getDmTurn, getLatestDmTurnId } = await import("../src/lib/db/dm-turns.ts");
 const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
 const { allocateSeq, updateGameSettings } = await import("../src/lib/db/campaigns.ts");
@@ -149,6 +149,32 @@ await test("Asked once for the same story, of the people who could be apart, wit
   assert.doesNotMatch(asked[0], /An old passage/);
   assert.deepEqual(await placed({ ...OPENS, enemies: [{ monster: "wolf" }] }, read, { turn }), { ...OPENS, enemies: [{ monster: "wolf" }], behindDoor: [bram.id] });
   assert.equal(asked.length, 1);
+});
+
+await test("Sent ahead as the narrator begins the call: the call waits on that one question, unless its own is another.", async () => {
+  await kit.endFight();
+  fresh();
+  const asked = [];
+  let give;
+  const slow = (messages) => (asked.push(messages[1].content), new Promise((resolve) => { give = () => resolve(answer({ name: "Bram", how: "door", quote: QUOTE })); }));
+  const turn = aiTurn();
+  startPlacing(world.campaign(), turn, "add_enemies", never);
+  startPlacing(world.campaign(), aiTurn([], "human_dm"), "start_encounter", never);
+  startPlacing(world.campaign(), turn, "start_encounter", slow);
+  assert.equal(asked.length, 1);
+  const out = placed(OPENS, never, { turn });
+  give();
+  assert.deepEqual(await out, { ...OPENS, behindDoor: [bram.id] });
+  // One that failed is asked for again by the call.
+  fresh();
+  startPlacing(world.campaign(), turn, "start_encounter", async () => { throw new Error("gone"); });
+  await new Promise((resolve) => setTimeout(resolve, 5));
+  assert.deepEqual(await placed(OPENS, async () => answer({ name: "Bram", how: "door", quote: QUOTE }), { turn }), { ...OPENS, behindDoor: [bram.id] });
+  // The enemies outside a building is another question.
+  fresh();
+  startPlacing(world.campaign(), turn, "start_encounter", async () => answer());
+  const inside = { ...OPENS, building: { enemySide: "north" } };
+  assert.deepEqual(await placed(inside, async () => answer({ name: "Bram", how: "outside", quote: QUOTE }), { turn }), { ...inside, building: { enemySide: "north", outside: [bram.id] } });
 });
 
 await test("Not asked: another call, a person's, one that says it itself, a fight already on, a table whose narrator places people, or with nobody beside the hero.", async () => {
@@ -263,25 +289,31 @@ model.close();
 
 // ---- the scorer ---------------------------------------------------------------------
 
-await test("The scorer scores the fight the engine holds: right where the model places people, wrong where it does not, and compares two reports.", async () => {
+await test("The scorer scores the fight the engine holds, the question asked while the narrator still writes its call: right where the model places people, wrong where it does not, and compares two reports.", async () => {
   const byStory = (text) => PLACEMENT_CASES.find((entry) => text.includes(entry.story[0][1].slice(0, 60)));
   // The question is answered from the case; "came-back" is answered wrongly.
+  // The narrator's reply is not ended before the question has come.
+  let askedNow = () => {};
+  let late = 0;
   const server = http.createServer((req, res) => {
     const chunks = [];
     req.on("data", (chunk) => chunks.push(chunk));
-    req.on("end", () => {
+    req.on("end", async () => {
       if (!req.url.endsWith("/chat/completions")) return void res.writeHead(404).end();
       const body = JSON.parse(Buffer.concat(chunks).toString("utf8"));
       const text = body.messages.map((message) => String(message.content ?? "")).join("\n");
       if (!body.tools?.length) {
         const entry = text.startsWith(PLACEMENT_PROMPT_START) ? byStory(text) : null;
+        if (entry) askedNow(true);
         const apart = entry?.id === "came-back" ? [{ name: "Bram", how: "door", quote: "the trapdoor drops shut" }] : Object.entries(entry?.apart ?? {}).map(([name, how]) => ({ name, ...how }));
         res.writeHead(200, { "Content-Type": "application/json" });
         return void res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(entry ? { apart } : { claims: [] }) } }] }));
       }
       res.writeHead(200, { "Content-Type": "text/event-stream" });
       const delta = { tool_calls: [{ index: 0, id: "c1", type: "function", function: { name: "start_encounter", arguments: JSON.stringify({ enemies: [{ monster: "bandit", count: 2 }] }) } }] };
+      const asked = new Promise((resolve) => { askedNow = resolve; setTimeout(resolve, 5_000, false); });
       res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta, finish_reason: null }] })}\n\n`);
+      if (!(await asked)) late += 1;
       res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: "tool_calls" }] })}\n\n`);
       res.end("data: [DONE]\n\n");
     });
@@ -292,7 +324,9 @@ await test("The scorer scores the fight the engine holds: right where the model 
   const run = (...args) => new Promise((resolve, reject) => execFile(process.execPath, ["--no-warnings", script, ...args], { timeout: 240_000 }, (error, stdout, stderr) => (error ? reject(new Error(`${error.message}\n${stdout}\n${stderr}`)) : resolve(stdout))));
   const live = ["--url", `http://127.0.0.1:${server.address().port}/v1`, "--model", "fake", "--context", "48000", "--out", out];
   try {
-    const [turns] = await Promise.all([run(...live, "--label", "turns"), run(...live, "--label", "question", "--reader")]);
+    const turns = await run(...live, "--label", "turns");
+    assert.equal(late, 0, "the question waited for the narrator's call to end");
+    await run(...live, "--label", "question", "--reader");
     for (const label of ["turns", "question"]) {
       const { summary, results } = JSON.parse(fs.readFileSync(path.join(out, `${label}.json`), "utf8"));
       assert.equal(summary.played, PLACEMENT_CASES.length, turns);

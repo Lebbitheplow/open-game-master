@@ -33,8 +33,6 @@ export type PlacementScene = {
   people: readonly Placeable[];
   place: string;
   layout: string;
-  // The enemies and the fight's opening line, as the call has them.
-  foes: string;
   // The party is inside a building and the enemies outside it.
   building: boolean;
   // The story so far, oldest first, each line under who said it.
@@ -71,12 +69,22 @@ const OUTSIDE_LINE =
 // narrator.mjs) and the scorer tell it from every other read.
 export const PLACEMENT_PROMPT_START = "A fight is breaking out in a tabletop game. You read the end of the story";
 
+// The enemies and the narrator's summary of the fight are left out. With them
+// the read followed the summary over the story: "the bandits break in on Avery
+// in the cellar", a slip, and the hero who was upstairs with Avery was kept
+// from the fight (live comparison, 2026-12-31: 34 of 40 openings right with
+// them, 13 of 14 without). It also lets the question go out before the call is
+// written to its end (fight-placement.ts startPlacing).
+//
+// "cut_off" comes first and says what a lock is: after "a door they can open"
+// a small model read a barred cell as one of those.
 function system(building: boolean): string {
   return [
     `${PLACEMENT_PROMPT_START}, in any language, and say which of the listed characters are not where the fight is. You never judge the story or the rules.`,
-    "The fight is where the enemies meet the characters. A character is apart only when the words put them somewhere else at this moment:",
-    `- "door": close by, in the next room, above, below or just outside, with a closed door, hatch or lid between them and the fight that they can open themselves.\n${building ? OUTSIDE_LINE : ""}- "cut_off": no way through to the fight (a locked or barred door, a wall, a fallen tunnel), or too far away to reach it within half a minute, or they are somewhere else and know nothing of it.`,
-    "Not apart: anyone in the same room or on the same ground, even hidden, hurt, tied up, asleep or at the back; anyone an open doorway, open stairs or a few steps away; anyone who was apart and has come back since. Enemies who come in through a door leave nobody in that room apart. A character the words do not place is with the others. When in doubt, not apart.",
+    "The last lines say where the enemies come in and whom they attack: that is where the fight is. A character is apart only when the words put them somewhere else at this moment:",
+    '- "cut_off": they cannot get to the fight by themselves. They are locked in, or behind a door that is barred, bolted or locked against them, a wall, bars or a fallen tunnel; or they are too far away to reach it within half a minute; or they are elsewhere and know nothing of it.',
+    `${building ? OUTSIDE_LINE : ""}- "door": close by, in the next room, above, below or just outside, behind a door, hatch or lid that is only closed: nothing in the story locks or bars it, and they can open it themselves.`,
+    "Not apart: anyone in the same room or on the same ground, even hidden, hurt, tied up, asleep or at the back; anyone an open doorway, open stairs or a few steps away; anyone who was apart and has come back since; anyone who only talks of going. A closed or locked door that nobody in the list is behind leaves nobody apart. A character the words do not place is with the others. When in doubt, not apart.",
     `Reply with JSON only: {"apart":[{"name":"a listed character","how":"door"${building ? ', "outside"' : ""} or "cut_off","quote":"the exact words from the story that put them there"}]}. When nobody is apart: {"apart":[]}.`,
   ].join("\n");
 }
@@ -86,7 +94,6 @@ export function placementQuestion(scene: PlacementScene): { role: "system" | "us
   const user = [
     `The characters: ${scene.people.map((person) => person.name).join(", ")}`,
     scene.place ? `They are at: ${scene.place}${layout ? `. ${layout}` : ""}` : "",
-    scene.foes ? `The enemies: ${scene.foes}` : "",
     `The story, oldest first:\n${storyThatFits(scene.story).join("\n\n")}`,
   ]
     .filter(Boolean)
@@ -176,7 +183,8 @@ export function isInBuilding(args: Args): boolean {
   return buildingOf(args) !== null;
 }
 
-// The enemies and the opening line of a call, in a few words. Weak callers send
+// The enemies and the opening line of a call, in a few words: which people it
+// speaks of (party-npcs-fight.ts npcsBesideParty). Weak callers send
 // one enemy flat, and a prepared fight is only its name.
 export function foesOf(args: Args): string {
   const listed = Array.isArray(args.enemies) ? args.enemies : [args];

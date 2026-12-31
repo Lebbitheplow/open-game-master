@@ -70,12 +70,73 @@ function storyLines(campaign: Campaign, turn: Pick<DmTurn, "conversation">): str
   return now ? [...posted, `[GM] ${now}`] : posted;
 }
 
-// Readings kept, a bounded handful: a call refused for its roster (too deadly,
-// no such monster) is sent again with other enemies, and nobody has moved.
-const readings = new Map<string, Placement>();
+// Readings kept, a bounded handful, from the moment each is asked for: the call
+// finds the question startPlacing sent ahead of it, and a call refused for its
+// roster (too deadly, no such monster) is sent again with other enemies, and
+// nobody has moved.
+const readings = new Map<string, Promise<Placement | null>>();
 const READINGS_KEPT = 64;
 
 export type PlacementReader = (messages: { role: "system" | "user"; content: string }[]) => Promise<string | null>;
+
+type Asking = Pick<DmTurn, "actor" | "conversation" | "id">;
+
+function readerFor(campaign: Campaign, turn: Pick<DmTurn, "id">): PlacementReader {
+  return async (messages) => {
+    const reply = await askReader(campaign.settings, messages, { task: "fight_placement", turnId: turn.id }, (text) => answersPlacement(stripReasoningArtifacts(text)));
+    return reply === null ? null : stripReasoningArtifacts(reply);
+  };
+}
+
+function placedByApp(campaign: Campaign, turn: Pick<DmTurn, "actor"> | null, name: string): boolean {
+  return OPENS_A_FIGHT.has(name) && turn?.actor === "ai" && appPlacesFighters(campaign) && !getActiveEncounter(campaign.id);
+}
+
+// Who the story has elsewhere, or null when there is nobody to ask about or
+// nothing usable was answered. The same scene is asked about once.
+function placementFor(campaign: Campaign, turn: Pick<DmTurn, "conversation">, args: Record<string, unknown>, read: PlacementReader): Promise<Placement | null> {
+  const people = whoCouldBeApart(campaign, args);
+  const story = people.length > 1 && people.some((person) => person.hero) ? storyLines(campaign, turn) : [];
+  if (!story.length) {
+    return Promise.resolve(null);
+  }
+  const here = getCurrentLocation(campaign.id);
+  const scene = { people, place: here?.name ?? "", layout: here?.layoutDescription ?? "", building: isInBuilding(args), story };
+  const { utilityProvider, utilityModel, textProvider, customModel, localTextModel } = campaign.settings;
+  const key = createHash("sha1")
+    .update(JSON.stringify([campaign.id, utilityProvider, utilityModel, textProvider, customModel, localTextModel, people.map((person) => person.id), scene.place, scene.building, story]))
+    .digest("hex");
+  const known = readings.get(key);
+  if (known) {
+    return known;
+  }
+  const reading = read(placementQuestion(scene))
+    .catch(() => null)
+    .then((reply) => {
+      const placement = reply === null ? null : readPlacement(reply, scene);
+      if (!placement) {
+        console.error("[fight-placement] the reader gave no answer; everyone counts as at the fight");
+        readings.delete(key);
+      }
+      return placement;
+    });
+  if (readings.size >= READINGS_KEPT) {
+    readings.delete(readings.keys().next().value as string);
+  }
+  readings.set(key, reading);
+  return reading;
+}
+
+// The question sent as soon as the narrator is seen to be opening a fight,
+// while it still writes who the enemies are: the fight then waits for what is
+// left of the answer, not for all of it (2.3 seconds a fight, live comparison,
+// 2026-12-31). Nothing waits on it here. A call that turns out to need another
+// question (a person beside the party is the enemy, a building) asks its own.
+export function startPlacing(campaign: Campaign, turn: Asking, name: string, read: PlacementReader = readerFor(campaign, turn)): void {
+  if (placedByApp(campaign, turn, name)) {
+    void placementFor(campaign, turn, {}, read);
+  }
+}
 
 // The arguments of the AI's call that opens a fight, with whoever the story
 // has elsewhere named in them; any other call, and one with nothing to add,
@@ -83,15 +144,12 @@ export type PlacementReader = (messages: { role: "system" | "user"; content: str
 // stops play.
 export async function placeFighters(
   campaign: Campaign,
-  turn: Pick<DmTurn, "actor" | "conversation" | "id"> | null,
+  turn: Asking | null,
   name: string,
   rawArguments: string,
-  read: PlacementReader = async (messages) => {
-    const reply = await askReader(campaign.settings, messages, { task: "fight_placement", turnId: turn?.id }, (text) => answersPlacement(stripReasoningArtifacts(text)));
-    return reply === null ? null : stripReasoningArtifacts(reply);
-  },
+  read?: PlacementReader,
 ): Promise<string> {
-  if (!OPENS_A_FIGHT.has(name) || turn?.actor !== "ai" || !appPlacesFighters(campaign) || getActiveEncounter(campaign.id)) {
+  if (!turn || !placedByApp(campaign, turn, name)) {
     return rawArguments;
   }
   let args: Record<string, unknown>;
@@ -105,30 +163,6 @@ export async function placeFighters(
     // The handler says what is wrong with the arguments.
     return rawArguments;
   }
-  const people = saysWhoIsApart(args) ? [] : whoCouldBeApart(campaign, args);
-  const story = people.length > 1 && people.some((person) => person.hero) ? storyLines(campaign, turn) : [];
-  if (!story.length) {
-    return rawArguments;
-  }
-  const here = getCurrentLocation(campaign.id);
-  const scene = { people, place: here?.name ?? "", layout: here?.layoutDescription ?? "", foes: foesOf(args), building: isInBuilding(args), story };
-  const { utilityProvider, utilityModel, textProvider, customModel, localTextModel } = campaign.settings;
-  const key = createHash("sha1")
-    .update(JSON.stringify([campaign.id, utilityProvider, utilityModel, textProvider, customModel, localTextModel, people.map((person) => person.id), scene.place, scene.building, story]))
-    .digest("hex");
-  let placement = readings.get(key) ?? null;
-  if (!placement) {
-    const reply = await read(placementQuestion(scene));
-    placement = reply === null ? null : readPlacement(reply, scene);
-    if (!placement) {
-      console.error("[fight-placement] the reader gave no answer; everyone counts as at the fight");
-      return rawArguments;
-    }
-    if (readings.size >= READINGS_KEPT) {
-      readings.delete(readings.keys().next().value as string);
-    }
-    readings.set(key, placement);
-  }
-  const { door, cutOff, outside } = placement;
-  return door.length || cutOff.length || outside.length ? JSON.stringify(withPlacement(args, placement)) : rawArguments;
+  const placement = saysWhoIsApart(args) ? null : await placementFor(campaign, turn, args, read ?? readerFor(campaign, turn));
+  return placement && (placement.door.length || placement.cutOff.length || placement.outside.length) ? JSON.stringify(withPlacement(args, placement)) : rawArguments;
 }

@@ -155,4 +155,233 @@ export const PLACEMENT_CASES = [
     ],
     apart: {},
   },
+  {
+    id: "cellar-stairs-shut",
+    place: "The Vintner's House",
+    story: [
+      ["Bram", "I head down to the wine cellar and shut the door at the top of the stairs so the light doesn't show."],
+      ["GM", "The latch clicks. Bram's steps fade below, and Avery and Cora are left in the dark kitchen with the ticking clock."],
+      ["Cora", "Someone's at the window! Three thugs climb through and I swing at the first one."],
+    ],
+    apart: { Bram: { how: "door", quote: "I head down to the wine cellar and shut the door at the top of the stairs" } },
+  },
+  {
+    id: "cage",
+    place: "The Ogre's Larder",
+    story: [
+      ["GM", "The portcullis crashes down between them. Avery is caught on the far side, in the larder, with no lever and bars as thick as a wrist. Bram and Cora are in the passage, and something heavy is coming up it behind them."],
+      ["Bram", "Goblins! I turn and charge them with my sword."],
+    ],
+    apart: { Avery: { how: "cut_off", quote: "Avery is caught on the far side, in the larder" } },
+  },
+  {
+    id: "locked-both-know",
+    place: "Saint Orrin's Priory",
+    story: [
+      ["GM", "The abbot turns the key and pockets it. Behind the oak, Bram hammers on the vestry door and curses; it does not move. The abbot smiles at Avery and Cora across the nave."],
+      ["Avery", "I've had enough. I draw on the abbot and their two guards and attack."],
+    ],
+    apart: { Bram: { how: "cut_off", quote: "Bram hammers on the vestry door and curses; it does not move" } },
+  },
+  {
+    id: "upstairs-room",
+    place: "The Swan Inn",
+    story: [
+      ["GM", "Cora has taken the small room upstairs and closed its door; the bed creaks once and is quiet. In the taproom Avery and Bram are the last two guests."],
+      ["Bram", "I ask the landlord for one more ale."],
+      ["GM", "The landlord sets it down, and does not look at the street door, which is opening."],
+      ["Bram", "Four sellswords come in with clubs, straight for our table. I throw the ale at one and hit them."],
+    ],
+    apart: { Cora: { how: "door", quote: "Cora has taken the small room upstairs and closed its door" } },
+  },
+  {
+    id: "fetching-help",
+    place: "The Broken Bridge",
+    story: [
+      ["GM", "Bram rides for the garrison, half a day off, while Avery and Cora hold the bridge. By dusk the dust of their horse is long gone."],
+      ["Cora", "Raiders come out of the reeds on both banks. I set my shield and fight."],
+    ],
+    apart: { Bram: { how: "cut_off", quote: "Bram rides for the garrison, half a day off" } },
+  },
+  {
+    id: "french-door",
+    place: "Le Moulin",
+    language: "french",
+    story: [
+      ["GM", "Cora entre dans la réserve et referme la porte derrière elle. Dans la grande salle, Avery et Bram fouillent les coffres."],
+      ["Avery", "Deux bandits enfoncent la porte d'entrée et se jettent sur moi. Je tire mon épée courte et je me bats."],
+    ],
+    apart: { Cora: { how: "door", quote: "Cora entre dans la réserve et referme la porte derrière elle" } },
+  },
+  {
+    id: "german-locked",
+    place: "Der Turm",
+    language: "german",
+    story: [
+      ["GM", "Der Kerkermeister hat Avery in die Zelle gesperrt und den Schlüssel mitgenommen. Bram und Cora stehen eine Treppe höher in der Wachstube."],
+      ["Cora", "Drei Wachen stürmen herein und greifen uns an. Ich ziehe mein Schwert."],
+    ],
+    apart: { Avery: { how: "cut_off", quote: "Der Kerkermeister hat Avery in die Zelle gesperrt" } },
+  },
+  {
+    id: "river-camp",
+    place: "The River Camp",
+    story: [
+      ["GM", "Bram snores by the fire, Cora has the first watch on the bank ten paces off, and Avery mends a boot in the tent with the flap down."],
+      ["Cora", "Wolves break out of the trees at me. I draw and fight."],
+    ],
+    apart: {},
+  },
+  {
+    id: "back-from-cellar",
+    place: "The Vintner's House",
+    story: [
+      ["Bram", "I go down to the cellar and close the door."],
+      ["GM", "It is cold and smells of cork. There is nothing here but barrels."],
+      ["Bram", "Nothing down there. I come back up to the others in the kitchen."],
+      ["GM", "Avery and Cora look up as Bram drops into a chair. The candle gutters."],
+      ["Avery", "Two thugs burst in from the yard and I attack them."],
+    ],
+    apart: {},
+  },
+  {
+    id: "locked-together",
+    place: "The Pit Cell",
+    story: [
+      ["GM", "All three of you are locked in the same cell, the door barred from outside. In the straw, something with too many legs begins to move."],
+      ["Bram", "Giant spiders! I stamp on one and swing at the next."],
+    ],
+    apart: {},
+  },
+  {
+    id: "front-door-shut",
+    place: "The Toll House",
+    story: [
+      ["GM", "Cora shuts the front door against the rain and shakes out her cloak. Avery has the ledger open and Bram the stove lit. The back room is locked, and has been since the keeper died."],
+      ["Cora", "The lock of the back room snaps and two ghouls lurch out at us. I fight them."],
+    ],
+    apart: {},
+  },
+  {
+    id: "captive-tied",
+    place: "The Smugglers' Cave",
+    story: [
+      ["GM", "Bram lies bound at the back of the cave, gagged and furious, thirty feet from the entrance where Avery and Cora crouch. The smugglers have seen you."],
+      ["Avery", "No more hiding. I rush the smugglers."],
+    ],
+    apart: {},
+  },
+  {
+    id: "italian-together",
+    place: "La Locanda",
+    language: "italian",
+    story: [
+      ["GM", "Avery, Bram e Cora mangiano in silenzio. La porta della cantina è chiusa a chiave, e l'oste dorme al piano di sopra."],
+      ["Bram", "Tre briganti entrano dalla strada e ci attaccano. Sfodero la spada e combatto."],
+    ],
+    apart: {},
+  },
+  {
+    id: "plans-locked",
+    place: "The Counting House",
+    story: [
+      ["Cora", "If it goes wrong I'll slip out the back door and bar it behind me."],
+      ["GM", "The clerk looks from Avery to Bram to Cora, and rings the little brass bell. The back door is already shut."],
+      ["Bram", "The guards come at us from the stairs, so I draw and fight them here."],
+    ],
+    apart: {},
+  },
+  {
+    id: "attic-hatch-fell",
+    place: "The Weaver's House",
+    story: [
+      ["GM", "Cora climbs into the attic, and the hatch bangs down after her boots. Below, Avery and Bram sort through the loom's drawers."],
+      ["Bram", "Two cutthroats rush in from the street and I meet them with my blade."],
+    ],
+    apart: { Cora: { how: "door", quote: "Cora climbs into the attic, and the hatch bangs down after her boots" } },
+  },
+  {
+    id: "spanish-locked",
+    place: "El Fuerte",
+    language: "spanish",
+    story: [
+      ["GM", "El sargento encierra a Cora en el calabozo y se guarda la llave. Avery y Bram esperan en el patio."],
+      ["Avery", "Tres soldados nos atacan. Saco mi espada y lucho."],
+    ],
+    apart: { Cora: { how: "cut_off", quote: "El sargento encierra a Cora en el calabozo y se guarda la llave" } },
+  },
+  {
+    id: "curtain",
+    place: "The Fortune Teller",
+    story: [
+      ["GM", "Avery has stepped behind the bead curtain to look at the cards, three steps from Bram and Cora, who wait on the bench."],
+      ["Bram", "The fortune teller's two bodyguards draw knives on us. I fight."],
+    ],
+    apart: {},
+  },
+  {
+    id: "next-door-shop",
+    place: "Candle Street",
+    story: [
+      ["Avery", "I go into the chandler's shop and close the door behind me while the others wait in the street."],
+      ["GM", "The bell over the shop door tinkles and is still. In the street, Bram and Cora watch the carts go by."],
+      ["Cora", "Three bravos step out of the alley at us. I draw and fight."],
+    ],
+    apart: { Avery: { how: "door", quote: "I go into the chandler's shop and close the door behind me" } },
+  },
+  {
+    id: "gate-between",
+    place: "The Old Wall",
+    story: [
+      ["GM", "The iron gate has rusted solid in its frame, and Bram is on the wrong side of it, thirty feet of sheer wall to either hand. Avery and Cora are out on the road."],
+      ["Avery", "Riders bear down on Cora and me. I draw."],
+    ],
+    apart: { Bram: { how: "cut_off", quote: "Bram is on the wrong side of it" } },
+  },
+  {
+    id: "sleeping-hall",
+    place: "The Long Hall",
+    story: [
+      ["GM", "Cora sleeps on a bench at the far end of the hall. Avery and Bram dice by the door, which is bolted for the night."],
+      ["Avery", "The bolt splinters and raiders pour in. I fight the first one."],
+    ],
+    apart: {},
+  },
+  {
+    id: "french-together",
+    place: "La Crypte",
+    language: "french",
+    story: [
+      ["GM", "La lourde porte de la crypte se referme derrière Avery, Bram et Cora. Dans le noir, quelque chose gratte la pierre."],
+      ["Cora", "Des squelettes se lèvent et nous attaquent. Je frappe le premier."],
+    ],
+    apart: {},
+  },
+  {
+    id: "both-behind-door",
+    place: "The Watch House",
+    story: [
+      ["GM", "Bram and Cora wait in the map room with the door shut, whispering. Avery is alone with the captain in the front office."],
+      ["Avery", "The captain and their sergeant go for me. I fight them."],
+    ],
+    apart: { Bram: { how: "door", quote: "Bram and Cora wait in the map room with the door shut" }, Cora: { how: "door", quote: "Bram and Cora wait in the map room with the door shut" } },
+  },
+  {
+    id: "well-rope",
+    place: "The Dry Well",
+    story: [
+      ["GM", "Avery ties off the rope and looks down the well. Bram holds the lamp over the edge, and Cora is counting coins on the low wall beside them."],
+      ["Avery", "Two bandits ride up and leap down at us. I draw my shortsword to fight them."],
+    ],
+    apart: {},
+  },
+  {
+    id: "door-between-rooms-open",
+    place: "The Ferry House",
+    story: [
+      ["GM", "The door between the kitchen and the parlour stands wide. Cora is at the stove, and Avery and Bram can see the ladle go round from their chairs."],
+      ["Bram", "Three river pirates burst in off the landing at us. I draw and fight."],
+    ],
+    apart: {},
+  },
 ];

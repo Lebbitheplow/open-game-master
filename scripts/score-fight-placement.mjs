@@ -69,6 +69,7 @@ const ROWS = [
   ["medianSeconds", "Median seconds to the open fight"],
   ["worstSeconds", "Worst seconds to the open fight"],
   ["medianQuestion", "… of which the app's question, median"],
+  ["medianHeldUp", "… and what the fight waited for it, median"],
   ["medianTurn", "Median seconds of the whole turn (--whole)"],
   ["promptTokens", "Narrator's first request, tokens (as the app counts them)"],
   ["toolTokens", "… of which tools"],
@@ -164,6 +165,15 @@ function answerHere(res, streamed) {
   res.end("data: [DONE]\n\n");
 }
 
+// The answer to the question as the model wrote it, for reading a wrong one.
+function replyText(body) {
+  try {
+    return String(JSON.parse(body).choices?.[0]?.message?.content ?? "");
+  } catch {
+    return body;
+  }
+}
+
 const between = http.createServer((req, res) => {
   const chunks = [];
   req.on("data", (chunk) => chunks.push(chunk));
@@ -176,6 +186,7 @@ const between = http.createServer((req, res) => {
     }
     const started = Date.now();
     const stop = new AbortController();
+    const got = [];
     res.on("close", () => stop.abort());
     try {
       const headers = Object.fromEntries(Object.entries(req.headers).filter(([name]) => !["host", "connection", "content-length", "accept-encoding"].includes(name)));
@@ -183,6 +194,7 @@ const between = http.createServer((req, res) => {
       res.writeHead(answer.status, { "Content-Type": answer.headers.get("content-type") ?? "application/json" });
       for await (const chunk of answer.body ?? []) {
         res.write(chunk);
+        got.push(chunk);
       }
       res.end();
     } catch (error) {
@@ -191,7 +203,7 @@ const between = http.createServer((req, res) => {
     }
     if (chat) {
       const kind = Array.isArray(chat.tools) && chat.tools.length ? "narrator" : String(chat.messages?.[0]?.content ?? "").startsWith(QUESTION) ? "question" : "reader";
-      seen.push({ kind, ms: Date.now() - started, tools: estimateTokens(JSON.stringify(chat.tools ?? [])), messages: estimateTokens(JSON.stringify(chat.messages)), text: chat.messages.map((message) => (typeof message.content === "string" ? message.content : JSON.stringify(message.content ?? ""))).join("\n") });
+      seen.push({ kind, started, ended: Date.now(), reply: kind === "question" ? replyText(Buffer.concat(got).toString("utf8")) : "", ms: Date.now() - started, tools: estimateTokens(JSON.stringify(chat.tools ?? [])), messages: estimateTokens(JSON.stringify(chat.messages)), text: chat.messages.map((message) => (typeof message.content === "string" ? message.content : JSON.stringify(message.content ?? ""))).join("\n") });
     }
   });
 });
@@ -278,6 +290,18 @@ async function askOnly(entry) {
   return { got, ms: Date.now() - started, error: seen.length ? null : "the question was never asked", refused: 0, opening: "" };
 }
 
+// How long the fight waited on the question after the narrator's call was
+// written: the part of it nothing else was done in.
+function heldUp() {
+  const asked = seen.filter((each) => each.kind === "question");
+  if (!asked.length) {
+    return 0;
+  }
+  const ended = Math.max(...asked.map((each) => each.ended));
+  const written = seen.filter((each) => each.kind === "narrator" && each.started < ended).sort((a, b) => a.started - b.started).at(-1);
+  return written ? Math.max(0, ended - Math.max(written.ended, asked[0].started)) / 1000 : 0;
+}
+
 function scored(entry, run, { got, ms, wholeMs = null, error, refused, opening }) {
   const want = Object.fromEntries(HEROES.map((name) => [name, entry.apart[name]?.how ?? "here"]));
   const count = (test) => (got ? HEROES.filter((name) => test(want[name], got[name])).length : 0);
@@ -294,10 +318,12 @@ function scored(entry, run, { got, ms, wholeMs = null, error, refused, opening }
     seconds: ms === null ? null : Math.round(ms / 100) / 10,
     turnSeconds: wholeMs === null ? null : Math.round(wholeMs / 100) / 10,
     question: seen.filter((each) => each.kind === "question").reduce((sum, each) => sum + each.ms, 0) / 1000,
+    heldUp: heldUp(),
     storyCut: narrator && !entry.story.every(([, words]) => narrator.text.includes(words)) ? 1 : 0,
     toolTokens: narrator?.tools ?? 0,
     promptTokens: narrator ? narrator.tools + narrator.messages : 0,
     opening,
+    reply: seen.filter((each) => each.kind === "question").map((each) => each.reply).join("\n"),
     error,
   };
 }
@@ -333,6 +359,7 @@ const summary = {
   medianSeconds: median(seconds),
   worstSeconds: seconds.length ? Math.max(...seconds) : null,
   medianQuestion: median(results.map((each) => each.question)),
+  medianHeldUp: median(results.map((each) => each.heldUp)),
   medianTurn: median(results.map((each) => each.turnSeconds)),
   promptTokens: median(results.map((each) => each.promptTokens)),
   toolTokens: median(results.map((each) => each.toolTokens)),
