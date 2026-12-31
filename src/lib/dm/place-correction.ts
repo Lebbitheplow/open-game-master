@@ -141,8 +141,11 @@ export function correctPartyPlace(campaign: Campaign, wanted: CorrectedPlace, ch
 // and who travels with the party came with the last of them.
 function placeThem(campaign: Campaign, who: readonly string[], to: string, onRecord: CampaignLocation | null, from: string): CampaignLocation {
   return getDatabase().transaction(() => {
-    const at = onRecord ?? insertKnownLocation({ campaignId: campaign.id, name: to })!;
-    const setOutFrom = (from && getLocationByName(campaign.id, from)?.id) || null;
+    const source = from ? getLocationByName(campaign.id, from) : null;
+    const setOutFrom = source?.id ?? null;
+    // A new place lies in the realm the record had them in, which may not be
+    // the scene's: a split can leave some of the party across the sea.
+    const at = onRecord ?? insertKnownLocation({ campaignId: campaign.id, name: to, realmId: source?.realmId })!;
     if (!onRecord) {
       filePlace(campaign.id, { locationId: at.id, isNew: true, partOf: "", setOutFrom, distance: null, hasBearing: false, kind: null });
       placeArrival(campaign.id, { locationId: at.id, fromId: setOutFrom, newIds: [at.id] });

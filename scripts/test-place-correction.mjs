@@ -167,6 +167,13 @@ await test("somebody was with the story all along, and the whole party can be pu
   assert.deepEqual(all.lines().slice(-2).map((line) => line.content), ["Correction: the party is at The Mill, not at The Yard.", "The party is together again at The Mill."]);
 });
 
+await test("somebody left in another realm is put right within it: a new place of theirs is on that realm's map", async () => {
+  const { world, mira, correct } = await splitTable();
+  getDatabase().prepare(`UPDATE locations SET realm_id = 'isle' WHERE campaign_id = ? AND name = 'The Basement'`).run(world.campaignId);
+  assert.equal((await correct({ name: "The Lighthouse", characterIds: [mira.id] })).status, 200);
+  assert.equal(listLocations(world.campaignId).find((place) => place.name === "The Lighthouse").realmId, "isle");
+});
+
 // A correction put right by another, before the GM has answered: what those
 // away have said is still waiting on an answer, wherever they end up.
 const waitingAt = (seen) => unanswered(sceneHistory(seen.world.campaign(), seen.lines())).map((line) => line.content);
