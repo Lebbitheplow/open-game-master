@@ -292,7 +292,7 @@ export const SERVER_FEATURES = {
   // strips it unread and springs the trap at once, so the fields stay
   // hidden there.
   setTraps: true,
-  // learn_spell's `from` (the console's "A wizard copies it from"): a copy
+  // learn_spell's `from` (the console's "Copied into their book from"): a copy
   // from a scroll rolls the Arcana check and uses the scroll up. An older
   // host strips it unread and copies with no check, so it stays hidden there.
   scrollCopy: true,
