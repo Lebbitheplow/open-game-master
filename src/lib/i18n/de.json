@@ -10931,6 +10931,7 @@
     "{feature} ends being {conditions}, and {name} is neither.": "{feature} beendet den Zustand {conditions}, und auf {name} trifft keiner davon zu.",
     "{name} needs its options chosen on the sheet first.": "Für {name} müssen zuerst die Optionen auf dem Charakterbogen gewählt werden.",
     "{name} rides an arrow from a shortbow or longbow that hit this turn: land one first.": "{name} begleitet einen Pfeil aus einem Kurz- oder Langbogen, der in diesem Zug getroffen hat: Lande zuerst einen Treffer.",
+    "{feature} takes creatures {name} can see, and there is none in reach.": "{feature} betrifft Kreaturen, die {name} sehen kann, und keine ist in Reichweite.",
     "{name} chooses between two Wild Surge rolls, and none is waiting.": "{name} wählt zwischen zwei Würfen der Wilden Woge, und es wartet keiner.",
     "{name} repeats Wild Surge's effect {effect}, which is not the surge in force.": "{name} wiederholt den Effekt {effect} der Wilden Woge, der nicht die aktive Woge ist.",
     "{name} follows a run of at least {feet} feet straight at the creature, then a hit on it.": "{name} folgt auf einen Anlauf von mindestens {feet} m geradewegs auf die Kreatur zu und einen Treffer gegen sie.",

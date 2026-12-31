@@ -10901,6 +10901,7 @@
     "{feature} ends being {conditions}, and {name} is neither.": "{feature} met fin à l’état {conditions}, et {name} ne subit aucun des deux.",
     "{name} needs its options chosen on the sheet first.": "{name} : choisis d’abord tes options sur la fiche.",
     "{name} rides an arrow from a shortbow or longbow that hit this turn: land one first.": "{name} s’ajoute à une flèche d’arc court ou d’arc long qui touche : réussis d’abord un de ces tirs ce tour-ci.",
+    "{feature} takes creatures {name} can see, and there is none in reach.": "{feature} concerne des créatures que {name} peut voir, et aucune n’est à portée.",
     "{name} chooses between two Wild Surge rolls, and none is waiting.": "{name} permet de choisir entre deux jets de magie sauvage, et aucun choix n’est en attente.",
     "{name} repeats Wild Surge's effect {effect}, which is not the surge in force.": "{name} permet de répéter l’effet {effect} de la magie sauvage, mais ce n’est pas celui qui est actif en ce moment.",
     "{name} follows a run of at least {feet} feet straight at the creature, then a hit on it.": "Pour utiliser {name}, cours d’abord sur au moins {feet} m en ligne droite vers la créature, puis touche-la.",

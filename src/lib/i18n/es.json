@@ -10901,6 +10901,7 @@
     "{feature} ends being {conditions}, and {name} is neither.": "{feature} pone fin al estado {conditions}, y {name} no sufre ninguno.",
     "{name} needs its options chosen on the sheet first.": "{name} necesita que antes elijas sus opciones en la hoja.",
     "{name} rides an arrow from a shortbow or longbow that hit this turn: land one first.": "{name} acompaña una flecha de arco corto o arco largo que haya impactado este turno: acierta una primero.",
+    "{feature} takes creatures {name} can see, and there is none in reach.": "{feature} afecta a criaturas que {name} pueda ver, y no hay ninguna al alcance.",
     "{name} chooses between two Wild Surge rolls, and none is waiting.": "{name} elige entre dos tiradas de Oleada salvaje, y no hay ninguna pendiente.",
     "{name} repeats Wild Surge's effect {effect}, which is not the surge in force.": "{name} repite el efecto {effect} de Oleada salvaje, que no es la oleada activa.",
     "{name} follows a run of at least {feet} feet straight at the creature, then a hit on it.": "{name} sigue a una carrera de al menos {feet} m en línea recta hacia la criatura y un impacto contra ella.",

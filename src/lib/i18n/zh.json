@@ -10917,6 +10917,7 @@
     "{feature} ends being {conditions}, and {name} is neither.": "{feature}可结束{conditions}状态，而{name}并未处于这些状态。",
     "{name} needs its options chosen on the sheet first.": "{name}需要先在角色卡上选择其选项。",
     "{name} rides an arrow from a shortbow or longbow that hit this turn: land one first.": "{name}附加于本回合命中的短弓或长弓箭矢：请先命中一次。",
+    "{feature} takes creatures {name} can see, and there is none in reach.": "{feature}影响{name}能看见的生物，而触及范围内没有这样的生物。",
     "{name} chooses between two Wild Surge rolls, and none is waiting.": "{name}在两次狂野浪涌掷骰间选择，而目前没有待选的。",
     "{name} repeats Wild Surge's effect {effect}, which is not the surge in force.": "{name}重复狂野浪涌的第 {effect} 项效果，而它并非当前生效的浪涌。",
     "{name} follows a run of at least {feet} feet straight at the creature, then a hit on it.": "{name}需要先径直向该生物冲刺至少 {feet} 尺，然后命中它。",

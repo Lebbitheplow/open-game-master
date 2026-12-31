@@ -6180,6 +6180,7 @@
     "{feature} ends being {conditions}, and {name} is neither.": "{feature} снимает состояние «{conditions}», а у {name} его нет.",
     "{name} needs its options chosen on the sheet first.": "Для «{name}» сначала нужно выбрать варианты в листе.",
     "{name} rides an arrow from a shortbow or longbow that hit this turn: land one first.": "{name} применяется к стреле из короткого или длинного лука, попавшей в этом ходу: сначала попадите.",
+    "{feature} takes creatures {name} can see, and there is none in reach.": "{feature} действует на существ, которых видит {name}, а в пределах досягаемости таких нет.",
     "{name} chooses between two Wild Surge rolls, and none is waiting.": "{name} выбирает между двумя бросками «Всплеска дикости», а ожидающих бросков нет.",
     "{name} repeats Wild Surge's effect {effect}, which is not the surge in force.": "{name} повторяет эффект {effect} «Всплеска дикости», а сейчас действует другой.",
     "{name} follows a run of at least {feet} feet straight at the creature, then a hit on it.": "{name} следует за разбегом не менее {feet} футов прямо к существу и попаданием по нему.",

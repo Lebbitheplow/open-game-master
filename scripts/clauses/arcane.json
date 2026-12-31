@@ -3455,7 +3455,7 @@
    {
     "c": "a number of creatures you can see within 60 feet equal to your Charisma modifier (minimum one)",
     "is": "held",
-    "by": "authored spend temp_hp allies rangeFt 60, count max(1, cha) (the 60 feet is held; nothing asks that the bard see them)",
+    "by": "authored spend temp_hp allies rangeFt 60, count max(1, cha), sight: the allies the bard sees (src/lib/dm/allies-in-reach.ts alliesSeen), the one named in targetCharacterId first and then the nearest; with none in reach the spend is refused and the Hand's card is shut",
     "probe": "scripts/test-enforce-sweep-clauses-arcane-bard.mjs :: mantle-range"
    },
    {

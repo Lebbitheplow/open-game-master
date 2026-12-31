@@ -11260,6 +11260,7 @@
     "{feature} ends being {conditions}, and {name} is neither.": "{feature}, {conditions} durumunu bitirir ve {name} bunların hiçbirinde değil.",
     "{name} needs its options chosen on the sheet first.": "{name} için önce seçeneklerinin kâğıtta seçilmesi gerekir.",
     "{name} rides an arrow from a shortbow or longbow that hit this turn: land one first.": "{name}, bu sırada isabet eden kısa yay veya uzun yay okuna eklenir: önce bir tane isabet ettirin.",
+    "{feature} takes creatures {name} can see, and there is none in reach.": "{feature}, {name} adlı karakterin görebildiği yaratıkları etkiler ve menzilde böyle biri yok.",
     "{name} chooses between two Wild Surge rolls, and none is waiting.": "{name}, iki Çılgın Dalgalanma zarı arasında seçim yapar ve bekleyen yok.",
     "{name} repeats Wild Surge's effect {effect}, which is not the surge in force.": "{name}, Çılgın Dalgalanma’nın {effect} numaralı etkisini tekrarlar; bu, geçerli dalgalanma değil.",
     "{name} follows a run of at least {feet} feet straight at the creature, then a hit on it.": "{name}, yaratığa doğru dosdoğru en az {feet} fit koşup ardından ona isabet ettirmeyi izler.",
