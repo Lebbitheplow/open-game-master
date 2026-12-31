@@ -1450,7 +1450,7 @@ async function replotSaga(
       ];
     },
   });
-  return replot ? applyReplot(arc, replot.plan, chapter.index, verdict.beaten) : arc;
+  return replot ? applyReplot(arc, replot.plan, chapter.index, verdict.beaten, outOfTheStory(campaignId)) : arc;
 }
 
 // The closing chapter's last lines, as the judges read play: its climax is
@@ -1755,7 +1755,7 @@ export function arcUpkeepSteps(
       // from here.
       const now = fallen.some((boss) => boss.villain) ? getCampaignById(campaignId)?.storyArc : null;
       if (now) {
-        storeArc(campaignId, questVillainFell(now, fallen.map((boss) => boss.name)), now);
+        storeArc(campaignId, questVillainFell(now, fallen.map((boss) => boss.name), outOfTheStory(campaignId)), now);
       }
     } catch (error) {
       console.error(`[arc] campaign ${campaignId}: the story arc could not be refreshed`, error);

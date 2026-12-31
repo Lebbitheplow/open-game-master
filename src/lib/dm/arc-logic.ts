@@ -2845,7 +2845,7 @@ export function concludeSaga(arc: StoryArc, how: string, chapterIndex: number | 
 // `beaten`: the play has proved the antagonist beaten. A reply that keeps them
 // all the same, or says nothing of who the story is against now, would go on
 // against somebody dead: the one the plan names to follow takes it up here.
-export function applyReplot(arc: StoryArc, replot: ArcReplot, chapterIndex: number | null = null, beaten = false): StoryArc {
+export function applyReplot(arc: StoryArc, replot: ArcReplot, chapterIndex: number | null = null, beaten = false, gone: readonly string[] = []): StoryArc {
   if (!arc.saga || arc.acts >= MAX_ACTS || arc.beats.length >= MAX_BEATS || !replot.sketches.length) {
     return arc;
   }
@@ -2884,7 +2884,7 @@ export function applyReplot(arc: StoryArc, replot: ArcReplot, chapterIndex: numb
     turnAgainst(next, replot.antagonist);
   }
   if (beaten) {
-    succeedBeaten(next, arc);
+    succeedBeaten(next, arc, gone);
   }
   if (next.mainQuest) {
     // Whom the part ends on now, for whoever plans what follows it.
@@ -2902,12 +2902,12 @@ export function applyReplot(arc: StoryArc, replot: ArcReplot, chapterIndex: numb
 // The villain's successor put in their place, wherever the new plan still has
 // the one the table beat. A part's own enemy has nobody named to follow them,
 // and the villain behind the part is still at large.
-function succeedBeaten(arc: StoryArc, before: StoryArc) {
+function succeedBeaten(arc: StoryArc, before: StoryArc, gone: readonly string[]) {
   const beaten = beatenFace(before);
   if (!arc.villain || arc.villain.fallen || partsAhead(arc).length || !beaten || !sameName(villainFace(arc.villain), beaten)) {
     return;
   }
-  const heir = villainFell(arc.villain);
+  const heir = villainFell(arc.villain, gone);
   arc.villain = heir;
   if (heir.fallen) {
     return;
@@ -2970,11 +2970,11 @@ export function fallenBosses(arc: StoryArc, slain: string[]): Array<{ name: stri
 // A main quest whose villain was killed before its last part: their successor
 // has the plan from here, and the parts ahead are written for them when the
 // table gets there (arc.ts questForChain).
-export function questVillainFell(arc: StoryArc, slain: readonly string[]): StoryArc {
+export function questVillainFell(arc: StoryArc, slain: readonly string[], gone: readonly string[] = []): StoryArc {
   if (!arc.villain || arc.villain.fallen || !partsAhead(arc).length || !villainAmong(arc.villain, slain)) {
     return arc;
   }
-  return { ...arc, villain: villainFell(arc.villain), updatedAt: new Date().toISOString() };
+  return { ...arc, villain: villainFell(arc.villain, gone), updatedAt: new Date().toISOString() };
 }
 
 export function foeIsBoss(foe: string, boss: string): boolean {

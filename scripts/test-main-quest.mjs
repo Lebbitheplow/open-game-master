@@ -229,6 +229,12 @@ const detailOf = (part, act, acts, more = {}) =>
   assert.equal(turned.quest.finaleBoss.name, "Chancellor Orrin", "the last part ends on who carries it on");
   assert.equal(turned.quest.parts[1].boss, null, "and no part on somebody who is gone");
 
+  // Both of them dead before the plan was written again.
+  const nobody = quest.questAfterPart(arc.mainQuest, arc.villain, null, ["Queen Maelis", "Chancellor Orrin"], 6);
+  assert.deepEqual([nobody.villain.name, nobody.villain.fallen, nobody.villain.successor], ["Queen Maelis", true, undefined], "a dead successor takes nothing up");
+  assert.equal(nobody.quest.finaleBoss, null, "and nobody dead is what the quest ends on");
+  assert.equal(questVillainFell(arc, ["Queen Maelis"], ["Chancellor Orrin"]).villain.fallen, true);
+
   const next = quest.nextPartBegun(after.quest);
   assert.deepEqual(next.parts.map((part) => part.status), ["done", "now", "ahead", "ahead"]);
   const saga = sagaWithOpeningAct(parseSagaPlanJson(text(partPlan(2, 5)), quest.partProfile(epic, 5)), parseOpeningActJson(text({ beats: beatsOf(2, 1, "Captain Gorse"), events: [] })), quest.partProfile(epic, 5));
