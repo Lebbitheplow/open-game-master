@@ -385,3 +385,435 @@ export const PLACEMENT_CASES = [
     apart: {},
   },
 ];
+
+// How a fight opens, for the rest of the same question: everyone is at each of
+// these. `bed` is the place's own ground, where it has one. `opens` is what the
+// words say: `feet` to the nearest enemy, `farther` heroes who stand far behind
+// that, `unseen` heroes nobody has noticed (null: the words leave it open),
+// `sprungOn` when enemies leap from hiding, `ground` and `land`. What is left
+// out the words do not say, or have as it usually is.
+export const OPENING_CASES = [
+  {
+    id: "bow-120",
+    place: "The Old Toll Road",
+    bed: "plains",
+    story: [
+      ["GM", "The bandit camp lies out on the open heath, one fire and three men around it. Avery is flat in the heather a hundred and twenty feet off, and nobody by the fire has looked up. Bram and Cora lie beside them."],
+      ["Avery", "I nock an arrow, stay low and loose a sneak attack at the nearest bandit."],
+    ],
+    apart: {},
+    opens: { feet: 120, unseen: ["Avery", "Bram", "Cora"], ground: "outdoors" },
+  },
+  {
+    id: "bow-120-turns",
+    place: "Gallows Heath",
+    story: [
+      ["Avery", "I crawl through the grass to get in range, about 120 feet away, keeping quiet."],
+      ["GM", "Avery moves like the wind in the grass. The two sentries go on talking about the price of boots; neither has any idea there is anybody on the heath. Bram and Cora wait a few steps behind, just as still."],
+      ["Avery", "I ready my bow and shoot the taller sentry."],
+    ],
+    apart: {},
+    opens: { feet: 120, unseen: ["Avery", "Bram", "Cora"], ground: "outdoors" },
+  },
+  {
+    id: "sniper-apart-line",
+    place: "The Quarry",
+    story: [
+      ["GM", "Bram and Cora walk up to the overseer's hut to talk, hands empty; the four guards are ten feet from them. Avery has stayed up on the rim with the longbow, a hundred and fifty feet back, unseen among the gorse."],
+      ["Bram", "This is going nowhere. I draw and swing at the nearest guard."],
+    ],
+    apart: {},
+    opens: { feet: 10, farther: { Avery: 150 }, unseen: ["Avery"], ground: "outdoors" },
+  },
+  {
+    id: "knife-behind",
+    place: "The Dock Office",
+    bed: "harbour",
+    story: [
+      ["GM", "Cora has crept up right behind the clerk's bodyguard, close enough to smell the onions. He is humming. Avery and Bram are still talking to the clerk at the desk across the room."],
+      ["Cora", "I put my knife in the bodyguard's back."],
+    ],
+    apart: {},
+    opens: { feet: 5, unseen: ["Cora"], ground: "indoors" },
+  },
+  {
+    id: "wolves-ahead",
+    place: "The Pine Track",
+    bed: "forest",
+    story: [
+      ["GM", "Sixty feet up the track three wolves step out between the pines and stand looking at Avery, Bram and Cora."],
+      ["Cora", "I shoot the first wolf."],
+    ],
+    apart: {},
+    opens: { feet: 60, ground: "outdoors" },
+  },
+  {
+    id: "goblins-spring",
+    place: "The Narrow Cut",
+    story: [
+      ["GM", "The road drops between two banks of bramble. Something clicks. Goblins burst out of the brambles on both sides where nobody had seen so much as an ear, an arm's length from Avery, Bram and Cora."],
+      ["Bram", "I swing at the nearest goblin."],
+    ],
+    apart: {},
+    opens: { feet: 5, sprungOn: true, ground: "outdoors" },
+  },
+  {
+    id: "inn-brawl",
+    place: "The Swan Inn",
+    bed: "tavern",
+    story: [
+      ["GM", "Three dockers get up from the next table, knocking over the stools. Avery, Bram and Cora are on their feet too."],
+      ["Bram", "I hit the biggest docker with my mace."],
+    ],
+    apart: {},
+    opens: { ground: "indoors" },
+  },
+  {
+    id: "shrine-outside",
+    place: "The Hill Shrine",
+    bed: "temple",
+    story: [
+      ["GM", "The little stone shrine stands on the bare hilltop, wind flattening the grass around it. Avery, Bram and Cora are on the path below when riders come over the crest, a hundred feet off."],
+      ["Avery", "I shoot the lead rider."],
+    ],
+    apart: {},
+    opens: { feet: 100, ground: "outdoors" },
+  },
+  {
+    id: "inn-yard",
+    place: "The Swan Inn",
+    bed: "tavern",
+    story: [
+      ["GM", "Avery, Bram and Cora have gone out into the open yard behind the inn, under the stars, to see to the horses. Four thieves are already at the stable, forty feet away, and turn round."],
+      ["Cora", "I charge the thieves."],
+    ],
+    apart: {},
+    opens: { feet: 40, ground: "outdoors" },
+  },
+  {
+    id: "mine-gallery",
+    place: "Deepdelve",
+    bed: "mine",
+    story: [
+      ["GM", "The gallery opens into a black cavern, water dripping somewhere. Avery's lamp finds two hook horrors on the far side, eighty feet away; they have not turned."],
+      ["Avery", "I shoot at the first one before they notice us."],
+    ],
+    apart: {},
+    opens: { feet: 80, unseen: null, ground: "underground" },
+  },
+  {
+    id: "seen-already",
+    place: "The Mill Bridge",
+    story: [
+      ["Avery", "I try to sneak across the bridge."],
+      ["GM", "A plank cracks under Avery's boot. The two toll men look straight at them and lift their crossbows from thirty feet away. Bram and Cora are at Avery's shoulder."],
+      ["Avery", "I shoot first."],
+    ],
+    apart: {},
+    opens: { feet: 30, ground: "outdoors" },
+  },
+  {
+    id: "metres-german",
+    place: "Die Heide",
+    story: [
+      ["GM", "Avery liegt mit gespanntem Bogen im hohen Gras, sechsunddreissig Meter vor dem Lagerfeuer der Banditen. Niemand hat sie bemerkt. Bram und Cora liegen neben ihr."],
+      ["Avery", "Ich schieße auf den Wachposten."],
+    ],
+    apart: {},
+    opens: { feet: 120, unseen: ["Avery", "Bram", "Cora"], ground: "outdoors" },
+  },
+  {
+    id: "spanish-roof",
+    place: "El Mercado",
+    story: [
+      ["GM", "Avery espera agazapada en el tejado, a treinta metros de los dos guardias de la plaza, que no la han visto. Bram y Cora están junto a los guardias, fingiendo comprar pan."],
+      ["Avery", "Disparo a uno de los guardias."],
+    ],
+    apart: {},
+    opens: { feet: 5, farther: { Avery: 100 }, unseen: ["Avery"], ground: "outdoors" },
+  },
+  {
+    id: "sleeping-camp",
+    place: "The Reed Camp",
+    story: [
+      ["GM", "The raiders are asleep around the embers. Avery, Bram and Cora have come through the reeds without a sound and stand over them."],
+      ["Bram", "I strike the chief as he sleeps."],
+    ],
+    apart: {},
+    opens: { feet: 5, unseen: ["Avery", "Bram", "Cora"], ground: "outdoors" },
+  },
+  {
+    id: "crypt-ghouls",
+    place: "The Low Crypt",
+    bed: "crypt",
+    story: [
+      ["GM", "The slab grinds shut. In the torchlight four ghouls lift their heads from a coffin twenty feet from Avery, Bram and Cora."],
+      ["Cora", "I raise my shield and attack."],
+    ],
+    apart: {},
+    opens: { feet: 20, ground: "underground" },
+  },
+  {
+    id: "duel",
+    place: "The Rose Garden",
+    bed: "castle_hall",
+    story: [
+      ["GM", "The captain salutes and comes on guard, two paces from Bram, on the gravel between the rose beds. Avery and Cora stand by as seconds."],
+      ["Bram", "I lunge."],
+    ],
+    apart: {},
+    opens: { feet: 10, ground: "outdoors" },
+  },
+  {
+    id: "ship-deck",
+    place: "The Grey Gull",
+    bed: "ship",
+    story: [
+      ["GM", "The pirate cutter grinds alongside and its crew swing over the rail onto the deck around Avery, Bram and Cora."],
+      ["Avery", "I stab the first one over."],
+    ],
+    apart: {},
+    opens: { ground: "outdoors" },
+  },
+  {
+    id: "rat-cellar",
+    place: "The Swan Inn",
+    bed: "tavern",
+    story: [
+      ["GM", "Avery, Bram and Cora climb down the ladder into the inn's cellar. Among the barrels, something the size of a dog hisses."],
+      ["Bram", "Giant rats! I hit the closest."],
+    ],
+    apart: {},
+    opens: {  },
+  },
+  {
+    id: "hide-old",
+    place: "The Long Gallery",
+    story: [
+      ["Cora", "I hide behind the curtain."],
+      ["GM", "Cora slips behind the curtain and is gone from sight. The duke's two guards stop in front of Avery and Bram, and look only at them."],
+      ["GM", "\"Your papers,\" says the taller guard."],
+      ["Avery", "I draw on the guards."],
+    ],
+    apart: {},
+    opens: { unseen: ["Cora"], ground: "indoors" },
+  },
+  {
+    id: "hide-left",
+    place: "The Long Gallery",
+    story: [
+      ["Cora", "I hide behind the curtain."],
+      ["GM", "Cora is out of sight behind the curtain when the guards come in."],
+      ["Cora", "I step out and greet them."],
+      ["GM", "The guards bow stiffly to Cora, Avery and Bram, and then the taller one goes for his sword."],
+      ["Avery", "I draw on the guards."],
+    ],
+    apart: {},
+    opens: { ground: "indoors" },
+  },
+  {
+    id: "across-field",
+    place: "Barley Field",
+    story: [
+      ["GM", "Across the whole width of the field, two hundred feet of stubble, a line of hobgoblins forms up facing Avery, Bram and Cora."],
+      ["Bram", "Come on then! I charge."],
+    ],
+    apart: {},
+    opens: { feet: 200, ground: "outdoors" },
+  },
+  {
+    id: "spiders-drop",
+    place: "Webwood",
+    story: [
+      ["GM", "Avery, Bram and Cora walk in single file under the grey webs. Nobody sees the spiders until they drop from the branches onto their shoulders."],
+      ["Cora", "I cut at the one on me."],
+    ],
+    apart: {},
+    opens: { feet: 5, sprungOn: true, ground: "outdoors" },
+  },
+  {
+    id: "noticed-ambush",
+    place: "The Narrow Cut",
+    story: [
+      ["GM", "Avery catches the glint of a blade in the brambles. \"Goblins,\" they breathe, and Bram and Cora stop dead. Thirty feet ahead, the goblins realise they have been seen and stand up."],
+      ["Bram", "I throw my axe."],
+    ],
+    apart: {},
+    opens: { feet: 30, ground: "outdoors" },
+  },
+  {
+    id: "numbers-elsewhere",
+    place: "The Swan Inn",
+    story: [
+      ["GM", "The road from the capital is three hundred miles of mud, says the pedlar, and the tower at the end is ninety feet high. Two thugs at the bar have heard enough of him, and of Avery, Bram and Cora."],
+      ["Avery", "The thugs come at us, so I fight."],
+    ],
+    apart: {},
+    opens: { ground: "indoors" },
+  },
+  {
+    id: "french-foret",
+    place: "Le Bois Noir",
+    story: [
+      ["GM", "Trois loups sortent du sous-bois à une vingtaine de mètres d'Avery, Bram et Cora, sur le chemin forestier."],
+      ["Bram", "J'attaque le premier loup."],
+    ],
+    apart: {},
+    opens: { feet: 65, ground: "outdoors" },
+  },
+  {
+    id: "ran-in-closer",
+    place: "Gallows Heath",
+    story: [
+      ["GM", "The sentries are a hundred feet away across the heath."],
+      ["Avery", "I run at them."],
+      ["GM", "Avery, Bram and Cora cover the ground fast. The sentries only look up when the three of them are ten feet away."],
+      ["Avery", "I hit the first one."],
+    ],
+    apart: {},
+    opens: { feet: 10, ground: "outdoors" },
+  },
+  {
+    id: "f-roof-bow",
+    place: "Candle Street",
+    story: [
+      ["GM", "Cora kneels behind the chimney with the crossbow; the street is a long way down and the four cutpurses under the lamp, ninety feet off, are counting coins. Avery and Bram are flat on the tiles beside them, and nobody below has looked up."],
+      ["Cora", "I shoot the one with the purse."],
+    ],
+    apart: {},
+    opens: { feet: 90, unseen: ["Avery", "Bram", "Cora"], ground: "outdoors" },
+  },
+  {
+    id: "f-spotted",
+    place: "The Orchard",
+    story: [
+      ["Bram", "I sneak up on the scarecrow man through the trees."],
+      ["GM", "A dry twig. He spins round and points straight at Bram. \"There!\" Six farmhands with billhooks turn from the ladder, twenty feet away, on Avery, Bram and Cora."],
+      ["Bram", "I hit him."],
+    ],
+    apart: {},
+    opens: { feet: 20, ground: "outdoors" },
+  },
+  {
+    id: "f-came-out",
+    place: "The Salt Barn",
+    story: [
+      ["Avery", "I hide up in the hay loft."],
+      ["GM", "The smugglers come in below and see nobody."],
+      ["Avery", "I drop down among them with my hands up and say hello."],
+      ["GM", "Avery lands in the straw. Every lantern swings to them; Bram and Cora stroll in after. Nobody laughs."],
+      ["Bram", "I swing first."],
+    ],
+    apart: {},
+    opens: { ground: "indoors" },
+  },
+  {
+    id: "f-one-lurks",
+    place: "The Garden Wall",
+    bed: "castle_hall",
+    story: [
+      ["GM", "Avery and Bram argue loudly with the two gate guards, nose to nose. Behind the guards, in the shadow of the yew, Cora has not been noticed."],
+      ["Cora", "I stab the one on the left from behind."],
+    ],
+    apart: {},
+    opens: { unseen: ["Cora"], ground: "outdoors" },
+  },
+  {
+    id: "f-lizard-swamp",
+    place: "The Drowned Causeway",
+    story: [
+      ["GM", "Black water to both sides, mist, dead trees. Forty feet ahead on the causeway three lizardfolk lower their spears at Avery, Bram and Cora."],
+      ["Avery", "I shoot."],
+    ],
+    apart: {},
+    opens: { feet: 40, ground: "outdoors", land: "swamp" },
+  },
+  {
+    id: "f-forest-from-town",
+    place: "Millbrook",
+    bed: "town",
+    story: [
+      ["GM", "An hour out of Millbrook the road runs under the oaks. Avery, Bram and Cora are deep in the wood when two bugbears step from behind the trunks, a spear's throw off, fifty feet."],
+      ["Bram", "I throw my axe."],
+    ],
+    apart: {},
+    opens: { feet: 50, ground: "outdoors", land: "forest" },
+  },
+  {
+    id: "f-street",
+    place: "The Swan Inn",
+    bed: "tavern",
+    story: [
+      ["GM", "Thrown out of the Swan, Avery, Bram and Cora pick themselves up in the street. The bouncer and his two friends come down the steps after them."],
+      ["Cora", "I hit the bouncer."],
+    ],
+    apart: {},
+    opens: { ground: "outdoors", land: "street" },
+  },
+  {
+    id: "f-snow",
+    place: "The High Pass",
+    bed: "mountain",
+    story: [
+      ["GM", "Snow to the knee and a white sky. A hundred and forty feet up the slope the yeti straightens and looks down at Avery, Bram and Cora."],
+      ["Avery", "I draw the longbow and shoot."],
+    ],
+    apart: {},
+    opens: { feet: 140, ground: "outdoors", land: "snow" },
+  },
+  {
+    id: "f-italian-bosco",
+    place: "Il Bosco",
+    story: [
+      ["GM", "Avery, Bram e Cora sono nascosti dietro il tronco caduto. I quattro briganti, a diciotto metri, bevono intorno al fuoco e non sospettano nulla."],
+      ["Bram", "Tiro la mia ascia al più vicino."],
+    ],
+    apart: {},
+    opens: { feet: 60, unseen: ["Avery", "Bram", "Cora"], ground: "outdoors", land: "forest" },
+  },
+  {
+    id: "f-far-archer",
+    place: "Watch Hill",
+    story: [
+      ["GM", "Avery and Bram meet the orc scouts at the ford, blades crossed already. Cora is still up on Watch Hill with the bow, two hundred feet behind, in plain view."],
+      ["Cora", "I shoot over their heads at the orcs."],
+    ],
+    apart: {},
+    opens: { feet: 5, farther: { Cora: 200 }, ground: "outdoors" },
+  },
+  {
+    id: "f-assassin",
+    place: "The Guest Wing",
+    story: [
+      ["GM", "The curtain moves. The assassin who stood behind it all evening, unnoticed, is on Avery with the wire before anyone can shout; Bram and Cora are at the card table by the window."],
+      ["Avery", "I fight them off."],
+    ],
+    apart: {},
+    opens: { feet: 5, sprungOn: true, ground: "indoors" },
+  },
+  {
+    id: "f-library",
+    place: "The Sunken Library",
+    bed: "library",
+    story: [
+      ["GM", "Between the shelves of the reading room two animated armours turn their helmets towards Avery, Bram and Cora."],
+      ["Bram", "I hit the first armour."],
+    ],
+    apart: {},
+    opens: { ground: "indoors" },
+  },
+];
+
+// What an opening got wrong of `opens`. `got` is the same, as the board or the
+// app's reading has it; a `null` there is not known, and not scored.
+const near = (is, want) => typeof is === "number" && Math.abs(is - want) <= Math.max(5, want * 0.15);
+export function openingFaults(opens, got) {
+  const unseen = [...(opens.unseen ?? [])].sort().join();
+  return [
+    ...(got.feet !== null && opens.feet && !near(got.feet, opens.feet) ? ["distance"] : []),
+    ...(got.farther && HEROES.some((name) => (opens.farther?.[name] ? !near(got.farther[name], opens.farther[name]) : name in got.farther)) ? ["farther"] : []),
+    ...(got.unseen && opens.unseen !== null && [...got.unseen].sort().join() !== unseen ? ["unseen"] : []),
+    ...(got.sprungOn !== null && got.sprungOn !== (opens.sprungOn ?? false) ? ["ambush"] : []),
+    ...(got.roofed !== null && opens.ground && got.roofed !== (opens.ground !== "outdoors") ? ["ground"] : []),
+  ];
+}

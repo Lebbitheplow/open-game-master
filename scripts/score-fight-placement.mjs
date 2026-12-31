@@ -1,4 +1,5 @@
-// Does a fight open with everyone where the story has them? The openings of
+// Does a fight open with everyone where the story has them, as far off, as
+// unnoticed and under the sky or a roof as it says? The openings of
 // scripts/lib/placement-cases.mjs, each with a known answer, played on a real
 // model and scored on the fight the engine then holds: who is in the order,
 // who comes in through a door, who is not at it. NOT part of npm test: it needs
@@ -12,6 +13,8 @@
 //   node scripts/score-fight-placement.mjs --compare /tmp/placement/before.json /tmp/placement/after.json
 //
 //   options: --only <id>    cases whose id holds this
+//            --set apart    only those with somebody to be elsewhere, or
+//            --set opens    only those told how far off, unseen and where
 //            --context N    the window the prompt packs against, where the
 //                           server does not tell the app its own. Too small a
 //                           one drops the story from the prompt, and then no
@@ -37,7 +40,9 @@ import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import { HEROES, PLACEMENT_CASES } from "./lib/placement-cases.mjs";
+import { HEROES, OPENING_CASES, openingFaults, PLACEMENT_CASES } from "./lib/placement-cases.mjs";
+
+const CASES = [...PLACEMENT_CASES, ...OPENING_CASES];
 
 const { values: args, positionals } = parseArgs({
   allowPositionals: true,
@@ -48,6 +53,7 @@ const { values: args, positionals } = parseArgs({
     root: { type: "string", default: path.resolve(import.meta.dirname, "..") },
     runs: { type: "string", default: "1" },
     only: { type: "string", default: "" },
+    set: { type: "string", default: "" },
     label: { type: "string", default: "" },
     out: { type: "string", default: "" },
     context: { type: "string", default: "" },
@@ -65,6 +71,13 @@ const ROWS = [
   ["missed", "Heroes apart in the story, fielded in the room"],
   ["keptOut", "Heroes in the room, kept from the fight"],
   ["wrongKind", "Heroes apart, the wrong way (door or no way through)"],
+  ["opens", "Openings told of in full (distance, hiding, ground)"],
+  ["opensRight", "… opened as told, all of it"],
+  ["distance", "… wrong distance to the nearest enemy"],
+  ["farther", "… a hero who hangs back stood with the rest, or one who does not sent back"],
+  ["unseen", "… wrong heroes counted as unnoticed"],
+  ["ambush", "… enemies' ambush missed or made up"],
+  ["ground", "… a roof where the story has the sky, or the other way"],
   ["refused", "start_encounter calls refused"],
   ["medianSeconds", "Median seconds to the open fight"],
   ["worstSeconds", "Worst seconds to the open fight"],
@@ -77,8 +90,8 @@ const ROWS = [
 ];
 
 if (args.list) {
-  for (const entry of PLACEMENT_CASES) {
-    console.log(`${entry.id.padEnd(18)} ${Object.entries(entry.apart).map(([name, { how }]) => `${name}: ${how}`).join(", ") || "everyone there"}`);
+  for (const entry of CASES) {
+    console.log(`${entry.id.padEnd(24)} ${Object.entries(entry.apart).map(([name, { how }]) => `${name}: ${how}`).join(", ") || (entry.opens ? JSON.stringify(entry.opens) : "everyone there")}`);
   }
   process.exit(0);
 }
@@ -101,7 +114,7 @@ if (args.compare) {
   for (const id of new Set(reports.flatMap((report) => report.results.map((each) => each.id)))) {
     line([id, ...reports.map((report) => {
       const played = report.results.filter((each) => each.id === id);
-      return played.length ? `${played.filter((each) => each.right).length}/${played.length}` : "–";
+      return played.length ? `${played.filter((each) => each.right && !each.faults?.length).length}/${played.length}` : "–";
     })]);
   }
   process.exit(0);
@@ -111,7 +124,7 @@ if (!args.model) {
   console.error("--model is required (or --list, --compare)");
   process.exit(2);
 }
-const cases = PLACEMENT_CASES.filter((entry) => entry.id.includes(args.only));
+const cases = (args.set === "opens" ? OPENING_CASES : args.set === "apart" ? PLACEMENT_CASES : CASES).filter((entry) => entry.id.includes(args.only));
 if (!cases.length) {
   console.error(`--only ${args.only} matches no case; see --list`);
   process.exit(2);
@@ -137,7 +150,11 @@ const { allocateSeq, createCampaign, getCampaignById, setCampaignStatus, updateS
 const { createSheet } = await import(at("src/lib/db/sheets.ts"));
 const { createSheetSchema } = await import(at("src/lib/schemas/sheet.ts"));
 const { insertCampaignMessage, listRecentMessages } = await import(at("src/lib/db/messages.ts"));
-const { upsertCurrentLocation } = await import(at("src/lib/db/locations.ts"));
+const { setLocationLinks, upsertCurrentLocation } = await import(at("src/lib/db/locations.ts"));
+const { getBattleMapForEncounter, listTokens } = await import(at("src/lib/db/battle-maps.ts"));
+const { listRecentRolls } = await import(at("src/lib/db/rolls.ts"));
+const { rollSkill } = await import(at("src/lib/roll-parts.ts"));
+const { sceneTheme, tilesBetweenSides } = await import(at("src/lib/battlemap/generate.ts"));
 const { getActiveEncounter } = await import(at("src/lib/db/encounters.ts"));
 const { getDmTurn, getLatestDmTurnId } = await import(at("src/lib/db/dm-turns.ts"));
 const { estimateTokens } = await import(at("src/lib/dm/context-budget.ts"));
@@ -150,6 +167,9 @@ const placing = args.reader ? await import(at("src/lib/dm/fight-placement.ts")) 
 const QUESTION = "A fight is breaking out in a tabletop game.";
 let seen = [];
 let fightIsOpen = () => false;
+// Looks at the board when the fight has just opened: at the narrator's next
+// request, before what it does next has moved anybody.
+let look = () => {};
 const upstream = new URL(args.url);
 
 function answerHere(res, streamed) {
@@ -180,6 +200,7 @@ const between = http.createServer((req, res) => {
   req.on("end", async () => {
     const sent = Buffer.concat(chunks);
     const chat = req.url.endsWith("/chat/completions") ? JSON.parse(sent.toString("utf8")) : null;
+    if (chat) look();
     if (chat && !args.whole && fightIsOpen()) {
       answerHere(res, chat.stream === true);
       return;
@@ -237,7 +258,8 @@ function seat(entry) {
     const user = index ? createUser(`${name.toLowerCase()}${randomBytes(4).toString("hex")}`, "x") : lead;
     return [name, { user, sheet: createSheet(campaign.id, user.id, 3, sheet(name, ...CLASSES[name])) }];
   }));
-  upsertCurrentLocation({ campaignId: campaign.id, name: entry.place });
+  const here = upsertCurrentLocation({ campaignId: campaign.id, name: entry.place });
+  if (entry.bed) setLocationLinks(here.id, { ambience: { bed: entry.bed, music: "" } });
   for (const [who, content] of entry.story) {
     const hero = heroes[who];
     insertCampaignMessage({ campaignId: campaign.id, seq: allocateSeq(campaign.id), authorType: hero ? "player" : "dm", userId: hero?.user.id ?? null, characterId: hero?.sheet.id ?? null, content, ...(hero ? {} : { speech: [] }) });
@@ -258,36 +280,75 @@ function standing(campaignId, heroes) {
   return Object.fromEntries(Object.entries(heroes).map(([name, hero]) => [name, fight.awayIds.includes(hero.sheet.id) ? "cut_off" : (fight.legendary.door ?? []).includes(hero.sheet.id) || said.includes(`${name} opens the door and comes into the fight.`) ? "door" : "here"]));
 }
 
+const roofed = (theme) => theme === "interior" || theme === "cave";
+
+// How the board has the fight open, the moment it does: before anyone moves.
+function opened(campaignId, heroes) {
+  const fight = getActiveEncounter(campaignId);
+  const map = fight && getBattleMapForEncounter(fight.id);
+  if (!map) {
+    return null;
+  }
+  const tokens = listTokens(map.id);
+  const party = new Map(Object.entries(heroes).map(([name, hero]) => [name, tokens.find((token) => token.refId === hero.sheet.id)]).filter(([, token]) => token));
+  const foes = tokens.filter((token) => token.kind === "enemy");
+  const feet = (list) => (list.length && foes.length ? tilesBetweenSides(list, foes) * 5 : null);
+  const nearest = feet([...party.values()]);
+  // Whoever's Stealth was rolled for the opening was counted as unnoticed.
+  const crept = listRecentRolls(campaignId, 60).filter((roll) => rollSkill(roll, ["stealth"]));
+  return {
+    feet: nearest,
+    // A party stands up to a board's height apart, which is sixty feet.
+    farther: Object.fromEntries([...party].map(([name, token]) => [name, feet([token])]).filter(([, own]) => own >= nearest + 65)),
+    unseen: Object.entries(heroes).filter(([, hero]) => crept.some((roll) => roll.characterId === hero.sheet.id)).map(([name]) => name),
+    sprungOn: crept.some((roll) => !roll.characterId),
+    roofed: roofed(map.theme),
+    board: `${map.width}x${map.height} ${map.theme}`,
+  };
+}
+
 async function playTurn(entry) {
   const { campaignId, heroes } = seat(entry);
   seen = [];
   let openedAfter = null;
+  let opens = null;
   const started = Date.now();
   fightIsOpen = () => Boolean(getActiveEncounter(campaignId));
+  look = () => { opens ??= opened(campaignId, heroes); };
   const turn = startDmTurn(campaignId).then(() => null, (error) => String(error?.message ?? error));
   let failed;
   void turn.then((error) => { failed = error; });
   while (failed === undefined && openedAfter === null) {
     await wait(50);
     openedAfter = fightIsOpen() ? Date.now() - started : null;
+    look();
   }
   const error = await turn;
   const wholeMs = args.whole ? Date.now() - started : null;
   const conversation = getDmTurn(getLatestDmTurnId(campaignId))?.conversation ?? [];
   const calls = new Map(conversation.flatMap((message) => (message.tool_calls ?? []).map((call) => [call.id, call.function])));
   const refused = conversation.filter((message) => message.role === "tool" && calls.get(message.tool_call_id)?.name === "start_encounter" && /"error"/.test(String(message.content))).length;
-  return { got: standing(campaignId, heroes), ms: openedAfter, wholeMs, error, refused, opening: [...calls.values()].find((call) => call.name === "start_encounter")?.arguments ?? "" };
+  return { got: standing(campaignId, heroes), opens, ms: openedAfter, wholeMs, error, refused, opening: [...calls.values()].find((call) => call.name === "start_encounter")?.arguments ?? "" };
 }
 
 async function askOnly(entry) {
   const { campaignId, heroes } = seat(entry);
   seen = [];
   fightIsOpen = () => false;
+  look = () => {};
   const started = Date.now();
   const call = { enemies: [{ monster: "bandit", count: 2 }], summary: "Bandits attack" };
   const placed = JSON.parse(await placing.placeFighters(getCampaignById(campaignId), { id: "score", actor: "ai", conversation: [] }, "start_encounter", JSON.stringify(call)));
   const got = Object.fromEntries(Object.entries(heroes).map(([name, hero]) => [name, placed.absent?.includes(hero.sheet.id) ? "cut_off" : placed.behindDoor?.includes(hero.sheet.id) ? "door" : "here"]));
-  return { got, ms: Date.now() - started, error: seen.length ? null : "the question was never asked", refused: 0, opening: "" };
+  const named = (id) => Object.entries(heroes).find(([, hero]) => hero.sheet.id === id)?.[0];
+  const opens = {
+    feet: placed.distanceFeet ?? 0,
+    farther: Object.fromEntries((placed.farther ?? []).map((each) => [named(each.who), each.feet])),
+    unseen: (placed.unseen ?? []).map(named),
+    sprungOn: placed.ambush === "enemies",
+    roofed: placed.scene || entry.bed ? roofed(sceneTheme(placed.scene ?? entry.bed)) : false,
+  };
+  return { got, opens, ms: Date.now() - started, error: seen.length ? null : "the question was never asked", refused: 0, opening: "" };
 }
 
 // How long the fight waited on the question after the narrator's call was
@@ -302,7 +363,7 @@ function heldUp() {
   return written ? Math.max(0, ended - Math.max(written.ended, asked[0].started)) / 1000 : 0;
 }
 
-function scored(entry, run, { got, ms, wholeMs = null, error, refused, opening }) {
+function scored(entry, run, { got, opens = null, ms, wholeMs = null, error, refused, opening }) {
   const want = Object.fromEntries(HEROES.map((name) => [name, entry.apart[name]?.how ?? "here"]));
   const count = (test) => (got ? HEROES.filter((name) => test(want[name], got[name])).length : 0);
   const narrator = seen.find((each) => each.kind === "narrator");
@@ -315,6 +376,8 @@ function scored(entry, run, { got, ms, wholeMs = null, error, refused, opening }
     keptOut: count((should, is) => should === "here" && is !== "here"),
     wrongKind: count((should, is) => should !== "here" && is !== "here" && should !== is),
     refused,
+    opens,
+    faults: entry.opens && got ? (opens ? openingFaults(entry.opens, opens) : ["no board"]) : [],
     seconds: ms === null ? null : Math.round(ms / 100) / 10,
     turnSeconds: wholeMs === null ? null : Math.round(wholeMs / 100) / 10,
     question: seen.filter((each) => each.kind === "question").reduce((sum, each) => sum + each.ms, 0) / 1000,
@@ -342,10 +405,13 @@ for (let run = 1; run <= RUNS; run += 1) {
   for (const entry of cases) {
     const result = scored(entry, run, await (args.reader ? askOnly(entry) : playTurn(entry)));
     results.push(result);
+    const told = result.faults.length ? `  wrong: ${result.faults.join(", ")}` : "";
     const where = result.got ? Object.entries(result.got).filter(([, how]) => how !== "here").map(([name, how]) => `${name} ${how}`).join(", ") || "everyone there" : "no fight";
-    say(`  run ${run} ${entry.id.padEnd(18)} ${(result.right ? "right" : "WRONG").padEnd(6)} ${String(result.seconds ?? "–").padStart(6)}s  ${where}${result.error ? `  [${result.error.slice(0, 120)}]` : ""}`);
+    say(`  run ${run} ${entry.id.padEnd(18)} ${(result.right ? "right" : "WRONG").padEnd(6)} ${String(result.seconds ?? "–").padStart(6)}s  ${where}${told}${result.error ? `  [${result.error.slice(0, 120)}]` : ""}`);
   }
 }
+const toldOf = results.filter((each) => cases.find((entry) => entry.id === each.id)?.opens);
+const faulty = (kind) => toldOf.filter((each) => each.faults.includes(kind)).length;
 const sum = (key) => results.reduce((total, each) => total + each[key], 0);
 const seconds = results.map((each) => each.seconds).filter((value) => value !== null);
 const summary = {
@@ -355,6 +421,9 @@ const summary = {
   missed: sum("missed"),
   keptOut: sum("keptOut"),
   wrongKind: sum("wrongKind"),
+  opens: toldOf.length,
+  opensRight: toldOf.filter((each) => each.got && !each.faults.length).length,
+  ...Object.fromEntries(["distance", "farther", "unseen", "ambush", "ground"].map((kind) => [kind, faulty(kind)])),
   refused: sum("refused"),
   medianSeconds: median(seconds),
   worstSeconds: seconds.length ? Math.max(...seconds) : null,

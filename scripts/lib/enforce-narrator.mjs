@@ -419,11 +419,12 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
         return;
       }
       // The read of who is not at a fight as it opens: everyone is, unless the
-      // test says with model.placement([[{ name, how, quote }], ...]).
+      // test says with model.placement([[{ name, how, quote }], ...]), or with
+      // the whole answer ({ apart, distance, unseen, ... }) in place of a list.
       if (String(body.messages?.[0]?.content ?? "").startsWith(PLACEMENT_PROMPT_START)) {
         placementRequests.push(body);
         res.writeHead(200, { "Content-Type": "application/json" });
-        res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify({ apart: placementScript.shift() ?? [] }) } }] }));
+        res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(((next) => (Array.isArray(next) ? { apart: next } : { apart: [], ...next }))(placementScript.shift() ?? [])) } }] }));
         return;
       }
       // The read of a player's words for a cast nothing paid for: not asked

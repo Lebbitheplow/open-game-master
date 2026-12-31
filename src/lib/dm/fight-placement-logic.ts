@@ -1,3 +1,4 @@
+import { sceneRough, sceneTheme } from "@/lib/battlemap/generate";
 import { replyJsonObject } from "@/lib/reply-json-logic";
 import { textKey, words } from "@/lib/language/text-logic";
 
@@ -17,6 +18,13 @@ import { textKey, words } from "@/lib/language/text-logic";
 // with words nobody wrote, is in the fight: a hero wrongly kept out cannot act
 // at all, one wrongly let in only stands a few steps too near.
 //
+// The same question reads how the fight opens: how far off the enemies are,
+// who is still unseen, who was sprung on, and whether it is fought under a
+// roof or the sky. A player who drew on a camp from 120 feet away, out on the
+// heath, had the fight open twenty feet off in a closed room, the sneak
+// forgotten (player report, 2026-12-31): each was a field the narrator had to
+// remember, and it left them out.
+//
 // Pure: the people and the words in, the question and its reading out. The
 // call is src/lib/dm/fight-placement.ts.
 
@@ -29,12 +37,28 @@ export type Placeable = { id: string; name: string; aliases?: readonly string[];
 
 export type Placement = { door: string[]; cutOff: string[]; outside: string[] };
 
+// How the words have the fight open. `farther` and `unseen` are heroes, by id.
+export type Opening = {
+  feet: number | null;
+  farther: Array<{ who: string; feet: number }>;
+  unseen: string[];
+  // Every hero at the fight is unseen: the party is the ambush.
+  allUnseen: boolean;
+  // Enemies who lay hidden spring on them.
+  sprungOn: boolean;
+  // The ground it is fought on when that is not the place's own (an ambience
+  // bed id, battlemap/generate.ts sceneTheme).
+  scene: string | null;
+};
+
 export type PlacementScene = {
   people: readonly Placeable[];
   place: string;
   layout: string;
   // The party is inside a building and the enemies outside it.
   building: boolean;
+  // The place's own ground (its ambience bed), when it has one.
+  bed?: string | null;
   // The story so far, oldest first, each line under who said it.
   story: readonly string[];
 };
@@ -67,6 +91,19 @@ const OUTSIDE_LINE =
 
 // The question's first words: how a scripted model (scripts/lib/enforce-
 // narrator.mjs) and the scorer tell it from every other read.
+// The question's second half. "unseen" says that trying is not enough: a hero
+// who crept up and was pointed at was read as hidden until it did.
+const OPENING_LINES = [
+  "Say also how the fight opens:",
+  `- "distance": how many feet lie between the enemies and whichever character is nearest them, at the moment the first blow or shot comes. Only when the words say it: a number (turn metres into feet), or arm's length or a hand-to-hand blow already landing (5), two paces (10), across a room (30). A later distance replaces an earlier one. Otherwise null.`,
+  `- "farther": characters who stand much farther from the enemies than the nearest one does, such as an archer on a roof while the others are face to face with them, each with their own feet. Usually [].`,
+  `- "unseen": characters who are hidden, sneaking or lying in wait at this moment, and whom no enemy has noticed. Trying to is not enough: whoever a later line has spotted, looked at, pointed at, spoken to or stepping out is not unseen. Usually [].`,
+  `- "ambush": the words with which enemies who were hidden from the characters spring on them by surprise. null when the characters saw them coming, or they simply arrive or break in.`,
+  `- "ground": what the fight is fought on: "indoors" (a room, a hall, a barn, a cellar under a house), "underground" (a cave, a mine, a crypt, a dungeon), or "outdoors" (anywhere under the sky, also a deck, a garden, a street, or beside or in the yard of a building).`,
+  `- "land": outdoors, the nearest of "street", "field", "forest", "swamp", "shore", "mountain", "snow", "desert", "ruins"; otherwise null.`,
+];
+const OPENING_JSON = '"distance":{"feet":30,"quote":"the exact words from the story"},"farther":[{"name":"","feet":100,"quote":""}],"unseen":[{"name":"","quote":""}],"ambush":{"quote":""},"ground":"outdoors","land":"field"';
+
 export const PLACEMENT_PROMPT_START = "A fight is breaking out in a tabletop game. You read the end of the story";
 
 // The enemies and the narrator's summary of the fight are left out. With them
@@ -85,7 +122,8 @@ function system(building: boolean): string {
     '- "cut_off": they cannot get to the fight by themselves. They are locked in, or behind a door that is barred, bolted or locked against them, a wall, bars or a fallen tunnel; or they are too far away to reach it within half a minute; or they are elsewhere and know nothing of it.',
     `${building ? OUTSIDE_LINE : ""}- "door": close by, in the next room, above, below or just outside, behind a door, hatch or lid that is only closed: nothing in the story locks or bars it, and they can open it themselves.`,
     "Not apart: anyone in the same room or on the same ground, even hidden, hurt, tied up, asleep or at the back; anyone an open doorway, open stairs or a few steps away; anyone who was apart and has come back since; anyone who only talks of going. A closed or locked door that nobody in the list is behind leaves nobody apart. A character the words do not place is with the others. When in doubt, not apart.",
-    `Reply with JSON only: {"apart":[{"name":"a listed character","how":"door"${building ? ', "outside"' : ""} or "cut_off","quote":"the exact words from the story that put them there"}]}. When nobody is apart: {"apart":[]}.`,
+    ...OPENING_LINES,
+    `Reply with JSON only, no other words: {"apart":[{"name":"a listed character","how":"door"${building ? ', "outside"' : ""} or "cut_off","quote":"the exact words from the story that put them there"}],${OPENING_JSON}}. Every quote is copied from the story. When nobody is apart, "apart" is [].`,
   ].join("\n");
 }
 
@@ -168,6 +206,86 @@ export function readPlacement(reply: string, scene: Pick<PlacementScene, "people
   return { door: ids("door"), cutOff: ids("cut_off"), outside: indoors ? ids("outside") : [] };
 }
 
+const LEAST_FEET = 5;
+const MOST_FEET = 600;
+// Nearer to the rest than this and nobody stands farther off: a few steps
+// behind the others is where a party stands anyway.
+const MUCH_FARTHER = 30;
+
+function feetOf(value: unknown): number | null {
+  const feet = Number(value);
+  return value !== null && Number.isFinite(feet) && feet >= LEAST_FEET ? Math.min(Math.round(feet), MOST_FEET) : null;
+}
+
+// Land whose board is unlike open ground, by the scene it is drawn as.
+const LANDS: Record<string, string> = { forest: "forest", swamp: "swamp", shore: "coast", mountain: "mountain", snow: "tundra", desert: "desert", ruins: "ruins" };
+
+// The scene the fight is on, when it is not the place's own ground. Only a
+// plain difference counts, because a scene named drops what the place's own
+// layout put on its board: a roof where the place has the sky, the sky where it
+// has a roof, or country the place's open ground does not show. A room and a
+// cave are near enough each other.
+function sceneOf(ground: unknown, land: unknown, bed: string | null, building: boolean): string | null {
+  const theme = bed ? sceneTheme(bed) : null;
+  const roofed = theme === "interior" || theme === "cave";
+  const country = typeof land === "string" ? (LANDS[textKey(land)] ?? null) : null;
+  if (ground === "outdoors") {
+    return roofed && !building ? (country ?? "plains") : roofed || !bed || (theme === "field" && !sceneRough(bed)) ? country : null;
+  }
+  // In a building with the enemies outside, the board is the ground outside.
+  if (building || roofed) {
+    return null;
+  }
+  return ground === "indoors" ? "tavern_quiet" : ground === "underground" ? "dungeon" : null;
+}
+
+// How the reply has the fight open, of the heroes `placement` leaves at it.
+export function readOpening(reply: string, scene: Pick<PlacementScene, "people" | "story" | "building" | "bed">, placement: Placement): Opening {
+  const said = (replyJsonObject(reply) ?? {}) as Record<string, unknown>;
+  const elsewhere = new Set([...placement.door, ...placement.cutOff]);
+  const here = scene.people.filter((person) => person.hero && !elsewhere.has(person.id));
+  const quoted = (entry: unknown) => {
+    const quote = typeof entry === "string" ? entry : (entry as { quote?: unknown } | null)?.quote;
+    return typeof quote === "string" && saidInStory(quote, scene.story);
+  };
+  // The heroes a list names, each once, with the words for it.
+  const heroes = (list: unknown) => {
+    const found = new Map<string, Record<string, unknown>>();
+    for (const entry of Array.isArray(list) ? list : []) {
+      const { name } = (entry ?? {}) as { name?: unknown };
+      const person = typeof name === "string" && quoted(entry) ? personNamed(scene.people, name) : undefined;
+      if (person && here.includes(person) && !found.has(person.id)) {
+        found.set(person.id, entry as Record<string, unknown>);
+      }
+    }
+    return [...found];
+  };
+  let feet = quoted(said.distance) ? feetOf((said.distance as { feet?: unknown }).feet) : null;
+  let farther = heroes(said.farther).flatMap(([who, entry]) => {
+    const own = feetOf(entry.feet);
+    return own === null ? [] : [{ who, feet: own }];
+  });
+  if (farther.length === here.length) {
+    // Everybody far off is nobody farther: the nearest of them is the distance.
+    feet ??= farther.length ? Math.min(...farther.map((each) => each.feet)) : null;
+  } else if (farther.some((each) => each.feet === feet)) {
+    // The one distance the words give was the archer's own.
+    feet = null;
+  }
+  farther = farther.filter((each) => each.feet >= (feet ?? LEAST_FEET) + MUCH_FARTHER);
+  // Enemies who spring on the party have seen it.
+  const sprungOn = quoted(said.ambush);
+  const unseen = sprungOn ? [] : heroes(said.unseen).map(([who]) => who);
+  return {
+    feet,
+    farther: farther.length < here.length ? farther : [],
+    unseen,
+    allUnseen: unseen.length > 0 && unseen.length === here.length,
+    sprungOn,
+    scene: sceneOf(said.ground, said.land, scene.bed ?? null, scene.building),
+  };
+}
+
 type Args = Record<string, unknown>;
 
 const names = (value: unknown): string[] => (typeof value === "string" ? [value] : Array.isArray(value) ? value.filter((each): each is string => typeof each === "string") : []).filter((each) => each.trim());
@@ -203,14 +321,49 @@ export function foeNames(args: Args): Set<string> {
   return new Set(listed.flatMap((entry) => (entry && typeof entry === "object" ? [(entry as Args).name, (entry as Args).monster] : [entry])).filter((each): each is string => typeof each === "string").map(textKey));
 }
 
+// Who lay in wait, from the call and the words. A side the call names is the
+// narrator's own to say: enemies it has just thought of are in no line yet.
+// But a party with one of it hidden and the others in plain sight is no ambush.
+function ambushOf(args: Args, opening: Opening): "enemies" | "party" | null {
+  const told = args.ambush === "enemies" || args.ambush === "party" ? args.ambush : null;
+  if (args.surprised === "enemies" || args.surprised === "party" || told === "enemies") {
+    return told;
+  }
+  if (!told && opening.sprungOn) {
+    return "enemies";
+  }
+  return opening.allUnseen ? "party" : opening.unseen.length ? null : told;
+}
+
 // The call with what was read, in the fields a person or an agent program
-// fills in, so every door into a fight places people by the same rules.
-export function withPlacement(args: Args, placement: Placement): Args {
+// fills in, so every door into a fight places people by the same rules. What
+// the call says itself stands. `unseen` and `farther` are the app's own
+// (encounter-tools.ts startArgsSchema): nobody is asked for them.
+export function withPlacement(args: Args, placement: Placement, opening: Opening | null = null): Args {
   const building = buildingOf(args);
+  const placed = saysWhoIsApart(args)
+    ? args
+    : {
+        ...args,
+        ...(placement.cutOff.length ? { absent: placement.cutOff } : {}),
+        ...(placement.door.length ? { behindDoor: placement.door } : {}),
+        ...(building && placement.outside.length ? { building: { ...building, outside: placement.outside } } : {}),
+      };
+  if (!opening) {
+    return placed;
+  }
+  const { ambush: told, ...rest } = placed;
+  const ambush = ambushOf(args, opening);
+  const away = new Set([...names(placed.absent), ...names(placed.behindDoor)].map(textKey));
+  const there = (who: string) => !away.has(textKey(who));
+  const unseen = ambush === "enemies" || args.surprised === "party" ? [] : opening.unseen.filter(there);
+  const farther = opening.farther.filter((each) => there(each.who));
   return {
-    ...args,
-    ...(placement.cutOff.length ? { absent: placement.cutOff } : {}),
-    ...(placement.door.length ? { behindDoor: placement.door } : {}),
-    ...(building && placement.outside.length ? { building: { ...building, outside: placement.outside } } : {}),
+    ...rest,
+    ...(ambush ? { ambush } : told !== undefined && told !== "party" ? { ambush: told } : {}),
+    ...(unseen.length ? { unseen } : {}),
+    ...(feetOf(args.distanceFeet) === null && opening.feet !== null ? { distanceFeet: opening.feet } : {}),
+    ...(farther.length ? { farther } : {}),
+    ...(typeof args.scene !== "string" && opening.scene ? { scene: opening.scene } : {}),
   };
 }

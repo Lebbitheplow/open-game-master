@@ -10,6 +10,9 @@
 //   - a read that fails keeps nobody out of the fight;
 //   - a table is offered the fields and the rule exactly when the app does not
 //     read it, and the prompt is smaller for it;
+//   - how far off, who is unnoticed, who is sprung on and the ground are read
+//     by the same question and reach the board (player report, 2026-12-31: a
+//     shot from 120 feet opened at 20, in a closed room, the sneak forgotten);
 //   - the scorer (scripts/score-fight-placement.mjs) scores what the engine
 //     holds, against a scripted model.
 import assert from "node:assert/strict";
@@ -22,11 +25,13 @@ import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { combatKit } from "./lib/enforce-combat.mjs";
 import { call, fakeModel, reply } from "./lib/enforce-narrator.mjs";
-import { HEROES, PLACEMENT_CASES } from "./lib/placement-cases.mjs";
+import { HEROES, OPENING_CASES, PLACEMENT_CASES } from "./lib/placement-cases.mjs";
 
 const { test, finish } = suite("test-fight-placement");
 const logic = await import("../src/lib/dm/fight-placement-logic.ts");
-const { placementQuestion, readPlacement, saidInStory, storyThatFits, withPlacement, saysWhoIsApart, foesOf, STORY_CHARS, PLACEMENT_PROMPT_START } = logic;
+const { placementQuestion, readOpening, readPlacement, saidInStory, storyThatFits, withPlacement, saysWhoIsApart, foesOf, STORY_CHARS, PLACEMENT_PROMPT_START } = logic;
+
+const catalog = await import("../src/lib/ambience/catalog.ts");
 
 const people = HEROES.map((name) => ({ id: name.toLowerCase(), name, hero: true }));
 const scene = (over = {}) => ({ people, place: "The Old Mill", layout: "", building: false, story: ["[GM] Bram climbs down and the trapdoor drops shut behind them. Avery and Cora wait by the sacks."], ...over });
@@ -104,6 +109,84 @@ await test("The call: what was read goes in the fields a person fills in, and on
   assert.equal(foesOf({ enemies: [{ monster: "bandit", name: "Raider", count: 2 }, { monster: "wolf" }], summary: "They break in" }), "Raider x2, wolf. They break in");
   assert.equal(foesOf({ monster: "goblin", count: 3 }), "goblin x3");
   assert.equal(foesOf({ name: "The Goblin Gate" }), "The Goblin Gate");
+});
+
+const QUOTED = "the trapdoor drops shut behind them";
+const opening = (said, over = {}, placement = NOBODY) => readOpening(JSON.stringify({ apart: [], ...said }), scene(over), placement);
+const STILL = { feet: null, farther: [], unseen: [], allUnseen: false, sprungOn: false, scene: null };
+const each = (...list) => list.map(([name, feet]) => ({ name, ...(feet ? { feet } : {}), quote: QUOTED }));
+
+await test("The question asks how the fight opens too, and an answer without it changes nothing.", () => {
+  const [system] = placementQuestion(scene());
+  for (const field of ["distance", "farther", "unseen", "ambush", "ground", "land"]) assert.match(system.content, new RegExp(`- "${field}": [\\s\\S]*"${field}":`));
+  assert.deepEqual(opening({}), STILL);
+  assert.deepEqual(opening({ distance: null, farther: null, unseen: "Bram", ambush: null, ground: 4, land: null }), STILL);
+  assert.deepEqual(readOpening("no idea", scene(), NOBODY), STILL);
+});
+
+await test("The distance: the words' own, in feet; an archer's is the archer's; a few steps back is not farther.", () => {
+  const distance = (feet) => ({ distance: { feet, quote: QUOTED } });
+  assert.equal(opening(distance(120)).feet, 120);
+  assert.equal(opening(distance("120")).feet, 120);
+  assert.equal(opening(distance(9_000)).feet, 600);
+  for (const feet of [null, 0, -5, "far"]) assert.equal(opening(distance(feet)).feet, null);
+  assert.equal(opening({ distance: { feet: 120, quote: "a mile off across the moor" } }).feet, null, "words nobody wrote");
+  const roof = opening({ ...distance(10), farther: each(["Avery", 150]) });
+  assert.deepEqual([roof.feet, roof.farther], [10, [{ who: "avery", feet: 150 }]]);
+  assert.deepEqual(opening({ ...distance(120), farther: each(["Cora", 130]) }).farther, [], "a few steps behind");
+  const only = opening({ ...distance(100), farther: each(["Avery", 100]) });
+  assert.deepEqual([only.feet, only.farther], [null, [{ who: "avery", feet: 100 }]], "the one distance told is the archer's");
+  const all = opening({ farther: each(["Avery", 100], ["Bram", 100], ["Cora", 180]) });
+  assert.deepEqual([all.feet, all.farther], [100, [{ who: "cora", feet: 180 }]]);
+});
+
+await test("Unseen: only heroes at the fight, all of them or some; enemies who spring on them have seen them.", () => {
+  assert.deepEqual(opening({ unseen: each(["Avery"], ["Avery"], ["Mira"]) }), { ...STILL, unseen: ["avery"] });
+  assert.equal(opening({ unseen: each(["Avery"], ["Bram"], ["Cora"]) }).allUnseen, true);
+  const below = { ...NOBODY, door: ["bram"] };
+  assert.deepEqual(opening({ unseen: each(["Avery"], ["Bram"], ["Cora"]) }, {}, below), { ...STILL, unseen: ["avery", "cora"], allUnseen: true });
+  for (const ambush of [{ quote: QUOTED }, QUOTED]) assert.deepEqual(opening({ ambush, unseen: each(["Avery"]) }), { ...STILL, sprungOn: true });
+  assert.equal(opening({ ambush: { quote: "goblins leap from the thatch" } }).sprungOn, false);
+});
+
+await test("The ground: named only where it is plainly not the place's own.", () => {
+  const ground = (said, land, bed, building = false) => opening({ ground: said, land }, { bed, building }).scene;
+  // Out of the inn, into the yard; the wood outside the town; the hill the shrine stands on.
+  assert.equal(ground("outdoors", "street", "tavern"), "plains");
+  assert.equal(ground("outdoors", "forest", "temple"), "forest");
+  assert.equal(ground("outdoors", "forest", "town"), "forest");
+  assert.equal(ground("indoors", null, "harbour"), "tavern_quiet");
+  assert.equal(ground("underground", null, "forest"), "dungeon");
+  assert.equal(ground("outdoors", "snow", null), "tundra");
+  assert.equal(ground("underground", null, null), "dungeon");
+  // As the place has it, or near enough.
+  for (const [said, land, bed] of [["indoors", null, "crypt"], ["underground", null, "tavern"], ["outdoors", "field", "forest"], ["outdoors", "field", null], ["outdoors", "street", "town"], ["outdoors", "shore", "ship"], ["outdoors", "field", "tundra"], [undefined, "forest", "tavern"]]) assert.equal(ground(said, land, bed), null, `${said} ${land} at ${bed}`);
+  // With the party in a building the board is the ground outside it.
+  assert.equal(ground("indoors", null, "town", true), null);
+  assert.equal(ground("outdoors", "forest", "tavern", true), "forest");
+  const { sceneIds } = catalog;
+  for (const land of ["forest", "swamp", "shore", "mountain", "snow", "desert", "ruins", "street"]) assert.ok(sceneIds().includes(ground("outdoors", land, "tavern")), land);
+  for (const said of ["indoors", "underground"]) assert.ok(sceneIds().includes(ground(said, null, null)), said);
+});
+
+await test("The call as it goes on: what it says itself stands, and one hero hidden among others in plain sight is no ambush.", () => {
+  const read = (over) => ({ ...STILL, ...over });
+  const all = read({ unseen: ["a", "b"], allUnseen: true });
+  const one = read({ unseen: ["a"] });
+  const on = (args, how, placement = NOBODY) => withPlacement(args, placement, how);
+  assert.deepEqual(on({ x: 1 }, STILL), { x: 1 });
+  assert.deepEqual(on({}, all), { ambush: "party", unseen: ["a", "b"] });
+  assert.deepEqual(on({}, one), { unseen: ["a"] });
+  assert.deepEqual(on({ ambush: "party" }, one), { unseen: ["a"] });
+  assert.deepEqual(on({ ambush: "party" }, STILL), { ambush: "party" }, "the narrator's word, with nothing read against it");
+  assert.deepEqual(on({ ambush: "enemies" }, all), { ambush: "enemies" }, "enemies it has only now thought of");
+  assert.deepEqual(on({ surprised: "party" }, read({ sprungOn: true })), { surprised: "party" });
+  assert.deepEqual(on({ surprised: "enemies" }, all), { surprised: "enemies", unseen: ["a", "b"] });
+  assert.deepEqual(on({}, read({ sprungOn: true, feet: 5 })), { ambush: "enemies", distanceFeet: 5 });
+  assert.deepEqual(on({ distanceFeet: 60, scene: "forest" }, read({ feet: 120, scene: "plains" })), { distanceFeet: 60, scene: "forest" });
+  assert.deepEqual(on({ distanceFeet: null }, read({ feet: 120, scene: "plains" })), { distanceFeet: 120, scene: "plains" });
+  // Nobody the call itself keeps away is hidden or hanging back at it.
+  assert.deepEqual(on({ absent: ["a"] }, read({ unseen: ["a"], farther: [{ who: "a", feet: 90 }, { who: "b", feet: 90 }] })), { absent: ["a"], farther: [{ who: "b", feet: 90 }] });
 });
 
 // ---- the engine -------------------------------------------------------------------
@@ -220,7 +303,9 @@ await test("An NPC with the party is placed too, and nobody the call fields as a
 const opened = async (apart, call_) => {
   await kit.endFight();
   fresh();
-  model.placement([apart]);
+  // Twice: on a busy machine a line of the turn before can land after the question
+  // sent ahead, and the call then asks its own.
+  model.placement([apart, apart]);
   model.script([reply({ calls: [call_] }), reply({ text: "The goblin is through the door." })]);
   await model.turn(world, "A goblin breaks the door in and I draw on it.", avery.id);
   return world.encounter();
@@ -240,6 +325,61 @@ await test("A whole turn: the narrator names the enemies alone, and the fight op
   const without = await opened([{ name: "Cora", how: "cut_off", quote: QUOTE }], call("start_encounter", OPENS));
   assert.deepEqual(without.awayIds, [cora.id]);
   assert.deepEqual(inOrder(without), [avery.id, bram.id].sort());
+});
+
+const { getBattleMapForEncounter, listTokens } = await import("../src/lib/db/battle-maps.ts");
+const { tilesBetweenSides, sceneTheme } = await import("../src/lib/battlemap/generate.ts");
+const { getCurrentLocation, setLocationLinks, upsertCurrentLocation } = await import("../src/lib/db/locations.ts");
+const board = () => {
+  const map = getBattleMapForEncounter(world.encounter().id);
+  const tokens = listTokens(map.id);
+  const foes = tokens.filter((token) => token.kind === "enemy");
+  return { map, feetOf: (hero) => tilesBetweenSides([tokens.find((token) => token.refId === hero.id)], foes) * 5 };
+};
+const isHidden = (hero) => world.sheet(hero.id).conditions.includes("hidden");
+// Opened by an agent's own door, which stops as the fight opens: a whole turn
+// plays on, and the board with it.
+const openedWith = async (said, call_ = { name: "start_encounter", args: OPENS }) => {
+  await kit.endFight();
+  fresh();
+  model.placement([said]);
+  world.dice(...Array(30).fill(18));
+  const out = await invokeEngine(world.campaign(), { kind: "ai", turnId: aiTurn().id }, call_);
+  world.clearDice();
+  assert.notEqual(out.ok, false, JSON.stringify(out));
+  return out.result;
+};
+
+await test("The player's own opening: a sneak from 120 feet in the open. The board holds it, the sneak counts, and one roll decides it.", async () => {
+  upsertCurrentLocation({ campaignId: world.campaignId, name: "The Hill Shrine" });
+  setLocationLinks(getCurrentLocation(world.campaignId).id, { ambience: { bed: "temple", music: "" } });
+  const everyone = HEROES.map((name) => ({ name, quote: QUOTE }));
+  const told = await openedWith({ distance: { feet: 120, quote: QUOTE }, unseen: everyone, ground: "outdoors", land: "field" });
+  const { map, feetOf } = board();
+  assert.equal(Math.min(...[avery, bram, cora].map(feetOf)), 120);
+  assert.equal(sceneTheme("temple"), "interior");
+  assert.equal(map.theme, "field", "an indoor board for a fight on the hill");
+  assert.ok(map.width >= 30);
+  assert.match(told.ambush, /The party's Stealth: .*surprised/);
+  assert.ok([avery, bram, cora].every(isHidden), told.startsHidden);
+});
+
+await test("One archer far behind and unnoticed, the others face to face: each stands at their own distance, and only the archer is hidden.", async () => {
+  const told = await openedWith({ distance: { feet: 10, quote: QUOTE }, farther: [{ name: "Avery", feet: 150, quote: QUOTE }], unseen: [{ name: "Avery", quote: QUOTE }], ground: "outdoors", land: "field" }, { name: "start_encounter", args: { ...OPENS, ambush: "party" } });
+  const { feetOf } = board();
+  assert.equal(feetOf(avery), 150);
+  assert.equal(Math.min(feetOf(bram), feetOf(cora)), 10);
+  assert.equal(told.ambush, undefined, "a surprise with two of them in plain sight");
+  assert.match(told.distance, /Avery stands farther back, 150 feet from the nearest enemy/);
+  assert.deepEqual([avery, bram, cora].map(isHidden), [true, false, false]);
+  assert.match(told.startsHidden, /Avery starts the fight hidden/);
+});
+
+await test("A weak model's flat call opens as the words say as well.", async () => {
+  assert.ok(await opened({ distance: { feet: 150, quote: QUOTE }, ground: "outdoors" }, call("start_encounter", { monster: "goblin", count: 2 })));
+  assert.equal(board().map.width, 39);
+  assert.equal(board().map.theme, "field");
+  await kit.endFight();
 });
 
 await test("A prepared fight, and a connected agent's door, are placed the same way.", async () => {
@@ -267,6 +407,11 @@ await test("Exactly one of the two places people: the fields and the rule go to 
       const both = [find(reads, name, lean, steady), find(asks, name, lean, steady)];
       if (name !== "start_encounter" && !both[0] && !both[1]) continue; // not in this set for either
       const [without, withThem] = both.map((tool) => tool.function.parameters);
+      for (const field of ["distanceFeet", "scene"]) {
+        assert.ok(!(field in without.properties) && field in withThem.properties, `${name}: ${field}`);
+        assert.doesNotMatch(JSON.stringify(without), new RegExp(`\\b${field}\\b`), `${name} speaks of ${field}`);
+      }
+      assert.ok("ambush" in without.properties, "enemies the narrator has only now thought of are in no line of the story");
       for (const field of ["absent", "behindDoor"]) {
         assert.ok(!(field in without.properties) && !without.required.includes(field), `${name} still asks for ${field}`);
         assert.ok(field in withThem.properties && withThem.required.includes(field), `${name} lost ${field} where nobody reads it`);
@@ -290,7 +435,22 @@ model.close();
 // ---- the scorer ---------------------------------------------------------------------
 
 await test("The scorer scores the fight the engine holds, the question asked while the narrator still writes its call: right where the model places people, wrong where it does not, and compares two reports.", async () => {
-  const byStory = (text) => PLACEMENT_CASES.find((entry) => text.includes(entry.story[0][1].slice(0, 60)));
+  const cases = [...PLACEMENT_CASES, ...OPENING_CASES];
+  const byStory = (text) => cases.find((entry) => entry.story.every(([, words]) => text.includes(words)));
+  // What the words say of an opening, in the reply's own shape. One case is
+  // answered as if nothing had been said.
+  const says = ({ id, opens, story }) => {
+    if (!opens || id === "across-field") return {};
+    const quote = story[0][1].slice(0, 40);
+    return {
+      distance: opens.feet ? { feet: opens.feet, quote } : null,
+      farther: Object.entries(opens.farther ?? {}).map(([name, feet]) => ({ name, feet, quote })),
+      unseen: (opens.unseen ?? []).map((name) => ({ name, quote })),
+      ambush: opens.sprungOn ? { quote } : null,
+      ground: opens.ground,
+      land: opens.land ?? null,
+    };
+  };
   // The question is answered from the case; "came-back" is answered wrongly.
   // The narrator's reply is not ended before the question has come.
   let askedNow = () => {};
@@ -307,7 +467,7 @@ await test("The scorer scores the fight the engine holds, the question asked whi
         if (entry) askedNow(true);
         const apart = entry?.id === "came-back" ? [{ name: "Bram", how: "door", quote: "the trapdoor drops shut" }] : Object.entries(entry?.apart ?? {}).map(([name, how]) => ({ name, ...how }));
         res.writeHead(200, { "Content-Type": "application/json" });
-        return void res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(entry ? { apart } : { claims: [] }) } }] }));
+        return void res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(entry ? { apart, ...says(entry) } : { claims: [] }) } }] }));
       }
       res.writeHead(200, { "Content-Type": "text/event-stream" });
       const delta = { tool_calls: [{ index: 0, id: "c1", type: "function", function: { name: "start_encounter", arguments: JSON.stringify({ enemies: [{ monster: "bandit", count: 2 }] }) } }] };
@@ -329,7 +489,9 @@ await test("The scorer scores the fight the engine holds, the question asked whi
     await run(...live, "--label", "question", "--reader");
     for (const label of ["turns", "question"]) {
       const { summary, results } = JSON.parse(fs.readFileSync(path.join(out, `${label}.json`), "utf8"));
-      assert.equal(summary.played, PLACEMENT_CASES.length, turns);
+      assert.equal(summary.played, cases.length, turns);
+      assert.deepEqual(results.filter((each) => each.faults.length).map((each) => [each.id, each.faults, each.opens]).filter(([id]) => id !== "across-field"), [], turns);
+      assert.deepEqual([summary.opens, summary.opensRight, summary.distance], [OPENING_CASES.length, OPENING_CASES.length - 1, 1]);
       assert.equal(summary.noFight, 0, turns);
       assert.deepEqual(results.filter((each) => !each.right).map((each) => each.id), ["came-back"], turns);
       assert.equal(summary.keptOut, 1);
@@ -338,7 +500,7 @@ await test("The scorer scores the fight the engine holds, the question asked whi
     }
     const table = await run("--compare", path.join(out, "turns.json"), path.join(out, "question.json"));
     assert.match(table, /\| {2}\| turns \| question \|/);
-    assert.match(table, new RegExp(`Everyone where the story has them \\| ${PLACEMENT_CASES.length - 1} \\| ${PLACEMENT_CASES.length - 1} \\|`));
+    assert.match(table, new RegExp(`Everyone where the story has them \\| ${cases.length - 1} \\| ${cases.length - 1} \\|`));
     assert.match(table, /\| came-back \| 0\/1 \| 0\/1 \|/);
   } finally {
     server.close();
