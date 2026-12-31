@@ -197,8 +197,17 @@ const rageBonus = (level) => (level >= 16 ? 4 : level >= 9 ? 3 : 2);
     world.patch(bear.id, { ac: 5, acOverride: true });
     await enemyHits(enemy, bear, [15, 4]);
     assert.equal(rollBy("attack", bear.id, enemy).advantage, "none", "and the bear");
+    // "or another with this feature": a second bear, calm, gains nothing by the first.
+    const second = await totem(14, "bear", "bear", "bear");
+    const [other] = await stage(second, { cast: [[bear, 6, 4]] });
+    rage(bear);
+    world.patch(second.id, { ac: 5, acOverride: true });
+    const spared = await enemyHits(other, second, [15, 12, 4]);
+    assert.equal(spared.swings[0].rolled, 19, `another with the feature: ${JSON.stringify(spared).slice(0, 300)}`);
+    const [last] = await stage(ally, { cast: [[bear, 6, 4]] });
+    rage(bear);
     kit.place(bear.id, 6, 2);
-    const far = await enemyHits(enemy, ally, [15, 4]);
+    const far = await enemyHits(last, ally, [15, 4]);
     // The roll log keeps the millisecond, so the record of this attack and of
     // the first can tie: the swing itself says which die it kept (15 + 4).
     assert.equal(far.swings[0].rolled, 19, `and an ally with the bear 15 feet off: ${JSON.stringify(far).slice(0, 300)}`);

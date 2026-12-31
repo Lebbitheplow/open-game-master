@@ -484,7 +484,10 @@ export type HandOptions = {
 // `walled`: the creatures within 5 feet a wall stands between, by id
 // (attack-spatial.ts wallsBeside): take_action refuses to shake one awake
 // through it, so the Wake card is not dealt for them.
-export type HandBoardFacts = { hide?: string; silence?: { by: string }; bright?: string; attackAura?: { bonus: number; features: string[] }; walled?: string[] };
+// `alone`: the character's spends that take the allies they can see and find
+// none in reach (allies-in-reach.ts alliesSeen: Mantle of Inspiration), which
+// use_resource refuses, so their cards are shut.
+export type HandBoardFacts = { hide?: string; silence?: { by: string }; bright?: string; attackAura?: { bonus: number; features: string[] }; walled?: string[]; alone?: string[] };
 
 // The board and the party as the gear cards read them: what lies on the
 // ground near this character (the board view's drops), the mount they ride,

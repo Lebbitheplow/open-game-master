@@ -389,6 +389,7 @@ function rollCounterSave(
     ...(effect.cone ? { cone: true } : {}),
     types: effect.types,
     ...(effect.pushFeet ? { pushFeet: effect.pushFeet } : {}),
+    ...(effect.seesHolder ? { seesHolder: true } : {}),
     ...(most ? { most } : {}),
     magical: effect.magical ?? def.id !== "breath_weapon",
     ...(effect.saveEnds ? { saveEnds: true } : {}),

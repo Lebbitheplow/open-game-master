@@ -344,10 +344,25 @@ await test("A pin on a part of a bigger place is not said to be placed: the Regi
   saveWorldDoc(campaignId, { ...bound, pins: bound.pins.map((entry) => (entry.id === "p_cellar" ? { ...entry, regionLink: cellar } : entry)) });
   const bridge = async () => (await call(routes.region.GET, "GET")).body.pins.map((entry) => entry.pinId);
   assert.deepEqual(await bridge(), ["p_keep"]);
+  // Its card says so, where it read "Moves with its place on the Region".
+  const { idlePin, PinRegionActions } = await import("../src/app/workshop/world/AtlasRegion.tsx");
+  const { createElement } = await import("react");
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const cellarPin = () => getWorldDoc(campaignId).pins.find((entry) => entry.id === "p_cellar");
+  const read = async () => idlePin((await call(routes.region.GET, "GET")).body, cellarPin());
+  assert.deepEqual(await read(), { pinId: "p_cellar", name: "Salt Cellar", within: "Harrow Keep" });
+  const card = async () => {
+    const bridgeNow = (await call(routes.region.GET, "GET")).body;
+    return renderToStaticMarkup(createElement(PinRegionActions, { region: { bridge: bridgeNow, busy: false }, pin: cellarPin(), atlas: { id: "m_parts", role: "region" } }));
+  };
+  assert.match(await card(), /Salt Cellar is part of Harrow Keep/);
+  assert.doesNotMatch(await card(), /pin-bound/, "the card still says the pin moves its place");
   const moved = getWorldDoc(campaignId).pins.map((entry) => (entry.id === "p_cellar" ? { ...entry, x: 0.1 } : entry));
   assert.deepEqual((await call(routes.world.PATCH, "PATCH", { pins: moved })).body.region ?? [], []);
   await call(routes.overworld.PATCH, "PATCH", { parent: { locationId: idOf(cellar), parentName: "" } });
   assert.deepEqual((await bridge()).sort(), ["p_cellar", "p_keep"]);
+  assert.equal(await read(), null, "a place on its own again still reads as moving nothing");
+  assert.match(await card(), /pin-bound/);
   const placed = await call(routes.places.POST, "POST", { pinIds: ["p_cellar"], apply: true });
   assert.deepEqual(getOverworld(campaignId).anchors[idOf(cellar)], placed.body.placements[0].after);
 });

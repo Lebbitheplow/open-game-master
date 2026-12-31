@@ -131,6 +131,10 @@ export type RegionBridge = {
   backdropIsMap: boolean;
   grid: GridSize;
   pins: Array<{ pinId: string; pin: string; locationId: string; name: string; anchor: Cell | null; expected: Cell; inStep: boolean }>;
+  // Bound pins whose place has no marker on this Region now, so nothing
+  // moves with them: a part of `within`, or ("") a place of another realm.
+  // The binding is kept for when the place stands on its own here again.
+  idle: Array<{ pinId: string; name: string; within: string }>;
   notes: string[];
 };
 
@@ -138,15 +142,19 @@ export function regionBridge(campaignId: string, realmId: string = HOME_REALM): 
   const doc = getWorldDoc(campaignId);
   const region = getOverworld(campaignId, realmId);
   const atlas = regionMapOf(doc, realmId);
-  const names = placeNames(campaignId, realmId);
+  const { names, parts } = placesOf(campaignId, realmId);
   const frame = frameOf(atlas);
+  const bound = boundPins(doc, realmId);
   return {
     realmId,
     map: atlas ? { id: atlas.id, name: atlas.name, image: atlas.image, frame } : null,
     backdropPath: region.backdropPath,
     backdropIsMap: Boolean(atlas?.image && atlas.image === region.backdropPath),
     grid: gridOf(region),
-    pins: boundPins(doc, realmId).flatMap((pin) => {
+    idle: bound
+      .filter((pin) => !names.has(placeIdOf(pin)))
+      .map((pin) => ({ pinId: pin.id, name: parts.get(placeIdOf(pin))?.name ?? pin.name, within: parts.get(placeIdOf(pin))?.within ?? "" })),
+    pins: bound.flatMap((pin) => {
       const locationId = placeIdOf(pin);
       if (!names.has(locationId)) return [];
       const expected = pinToRegion(frame, pin, gridOf(region)).cell;

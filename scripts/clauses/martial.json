@@ -1423,7 +1423,7 @@
    {
     "c": "Bear gives each hostile creature within 5 feet of you disadvantage on attacks against anyone but you or another with this feature",
     "is": "held",
-    "by": "guard_aura rangeFt 5: src/lib/dm/authored-hooks.ts authoredIncomingAttack",
+    "by": "guard_aura rangeFt 5: src/lib/dm/authored-hooks.ts authoredIncomingAttack, which asks nothing for an attack on another holder of the bear",
     "probe": "scripts/test-enforce-sweep-clauses-martial-barbarian.mjs: totemic-attunement-bear"
    },
    {

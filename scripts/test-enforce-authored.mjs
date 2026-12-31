@@ -319,6 +319,30 @@ await test("Celestial Resilience: a rest gives the warlock level + CHA temporary
   assert.equal(world.sheet(forge.id).tempHp, 5 + 3, "an ally gains half the warlock level + CHA");
 });
 
+await test("Celestial Resilience: \"creatures you can see\": an invisible friend gains none and is named, and a blinded warlock gives none but keeps their own.", async () => {
+  const celestial = hero({ class: "warlock", subclass: "The Celestial", level: 10, abilities: { cha: 16 } });
+  await kit.endFight();
+  const restWith = async (conditions) => {
+    for (const sheet of world.sheets()) {
+      fresh(sheet.id, { currentHp: sheet.maxHp, tempHp: 0, conditions: conditions[sheet.id] ?? [] });
+    }
+    // Only these two: a full party would leave the choice to the fewest hit points.
+    fresh(forge.id, { currentHp: 1, tempHp: 0, conditions: conditions[forge.id] ?? [] });
+    const rest = await world.invoke("take_rest", { kind: "short" });
+    assert.equal(rest.ok, true, rest.error);
+    return { own: world.sheet(celestial.id).tempHp, friend: world.sheet(forge.id).tempHp, said: rest.result.restTempHp.filter((line) => line.includes(celestial.name) || line.includes("cannot see")).join(" ") };
+  };
+  const seen = await restWith({});
+  assert.deepEqual([seen.own, seen.friend], [13, 8], "with everyone in sight");
+  const hidden = await restWith({ [forge.id]: ["invisible"] });
+  assert.deepEqual([hidden.own, hidden.friend], [13, 0], "the invisible friend gained them");
+  assert.match(hidden.said, new RegExp(`cannot see .*${world.sheet(forge.id).name}`), "the result does not say who went without");
+  // Every Celestial warlock at this table (the case above left one of its own).
+  const warlocks = world.sheets().filter((sheet) => sheet.subclass === "The Celestial");
+  const blind = await restWith(Object.fromEntries(warlocks.map((sheet) => [sheet.id, ["blinded"]])));
+  assert.deepEqual([blind.own, blind.friend], [13, 0], "a blinded warlock's friend gained them");
+});
+
 // ---- spends ----
 
 await test("Totem Spirit: the bear totem, once chosen, resists every damage type but psychic while raging.", async () => {

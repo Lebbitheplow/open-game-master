@@ -16,7 +16,8 @@
 //
 // Sound, and no more: English words only (a layout in another language lays
 // nothing, and the board is as it was); nothing the text does not name is
-// invented; no piece stands where it would cut a combatant off; stairs and
+// invented; no piece stands where it would cut a combatant off; a side with
+// no room for a feature gives it the nearest ground that has; stairs and
 // doors are named, not built (the board has no level change, and a door in
 // its outer wall would lead nowhere).
 //
@@ -138,7 +139,9 @@ export function readPlaceFeatures(layout: string, name = ""): PlaceFeature[] {
   return found;
 }
 
-export type DressInput = { width: number; height: number; terrain: string; pcSpawns: XY[]; enemySpawns: XY[] };
+// `enemyFootprints`: the squares a side each enemy fills, in the order of
+// enemySpawns; one where it is not said.
+export type DressInput = { width: number; height: number; terrain: string; pcSpawns: XY[]; enemySpawns: XY[]; enemyFootprints?: readonly number[] };
 export type PlacedFeature = { label: string; kind: FeatureKind; tiles: XY[] };
 export type Dressed = { terrain: string; labels: Array<{ x: number; y: number; text: string }>; placed: PlacedFeature[] };
 
@@ -197,6 +200,7 @@ export function dressBoard(input: DressInput, features: readonly PlaceFeature[],
     }
     return true;
   };
+  const whole: Box = { x0: 1, x1: width - 2, y0: 1, y1: height - 2 };
   const spotsIn = (area: Box): XY[] => {
     const spots: XY[] = [];
     for (let y = area.y0; y <= area.y1; y += 1) {
@@ -210,6 +214,68 @@ export function dressBoard(input: DressInput, features: readonly PlaceFeature[],
       [spots[index], spots[swap]] = [spots[swap], spots[index]];
     }
     return spots;
+  };
+  // The rest of the board, nearest that side first. A cave's rock or a crowd
+  // of enemies can leave a side with no room at all, and one cave board in
+  // fifty (one in two with twenty combatants) opened without the shelves its
+  // layout names.
+  const spotsBeside = (area: Box): XY[] => {
+    const off = (spot: XY) => Math.max(area.x0 - spot.x, spot.x - area.x1, area.y0 - spot.y, spot.y - area.y1);
+    return spotsIn(whole).filter((spot) => off(spot) > 0).sort((a, b) => off(a) - off(b));
+  };
+  const solid = (x: number, y: number) => {
+    const index = tileIndex(width, x, y);
+    return x < 0 || y < 0 || x >= width || y >= height || BLOCKERS.includes(tiles[index]) || tiles[index] === TERRAIN.chasm || tiles[index] === TERRAIN.pit;
+  };
+  // The heroes a Huge creature or bigger can get beside, squeezing through
+  // gaps one size smaller (SRD 5.1), from the nearest ground to its square
+  // that holds it. A lane one square wide lets a Large one through, and no
+  // bigger: a grid of desks shut a giant off from everyone on every second board.
+  const giants = input.enemySpawns.flatMap((spawn, index) => ((input.enemyFootprints?.[index] ?? 1) > 2 ? [{ spawn, size: input.enemyFootprints![index] }] : []));
+  const metBy = ({ spawn, size }: { spawn: XY; size: number }): string => {
+    const fits = (x: number, y: number, side: number) => {
+      for (let dy = 0; dy < side; dy += 1) {
+        for (let dx = 0; dx < side; dx += 1) {
+          if (solid(x + dx, y + dy)) {
+            return false;
+          }
+        }
+      }
+      return true;
+    };
+    const away = (spot: XY) => Math.max(Math.abs(spot.x - spawn.x), Math.abs(spot.y - spawn.y));
+    let seat: XY | null = null;
+    for (let y = 1; y < height - 1; y += 1) {
+      for (let x = 1; x < width - 1; x += 1) {
+        if ((!seat || away({ x, y }) < away(seat)) && fits(x, y, size)) {
+          seat = { x, y };
+        }
+      }
+    }
+    if (!seat) {
+      return "nowhere";
+    }
+    const side = size - 1;
+    const met = new Set<number>();
+    const seen = new Set<number>([tileIndex(width, seat.x, seat.y)]);
+    const queue = [seat];
+    while (queue.length) {
+      const here = queue.pop()!;
+      input.pcSpawns.forEach((hero, index) => {
+        if (hero.x >= here.x - 1 && hero.x <= here.x + side && hero.y >= here.y - 1 && hero.y <= here.y + side) {
+          met.add(index);
+        }
+      });
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const next = { x: here.x + dx, y: here.y + dy };
+        const index = tileIndex(width, next.x, next.y);
+        if (!seen.has(index) && fits(next.x, next.y, side)) {
+          seen.add(index);
+          queue.push(next);
+        }
+      }
+    }
+    return [...met].sort((a, b) => a - b).join(" ");
   };
   // Who can walk to whom: a mark for each combatant's square, the same mark
   // for two with a way between them.
@@ -228,7 +294,7 @@ export function dressBoard(input: DressInput, features: readonly PlaceFeature[],
           const x = here.x + dx;
           const y = here.y + dy;
           const index = tileIndex(width, x, y);
-          if (x < 0 || y < 0 || x >= width || y >= height || group.has(index) || BLOCKERS.includes(tiles[index]) || tiles[index] === TERRAIN.chasm || tiles[index] === TERRAIN.pit) {
+          if (group.has(index) || solid(x, y)) {
             continue;
           }
           group.set(index, own);
@@ -236,7 +302,7 @@ export function dressBoard(input: DressInput, features: readonly PlaceFeature[],
         }
       }
     });
-    return spawns.map((spawn) => group.get(tileIndex(width, spawn.x, spawn.y))).join(",");
+    return [...spawns.map((spawn) => group.get(tileIndex(width, spawn.x, spawn.y))), ...giants.map(metBy)].join(",");
   };
   // As the board was drawn, before anything of the place stands on it.
   const drawnWays = ways();
@@ -244,37 +310,44 @@ export function dressBoard(input: DressInput, features: readonly PlaceFeature[],
     const mine = placed.length;
     const got: XY[] = [];
     let done = 0;
-    for (const spot of spotsIn(area)) {
-      if (done >= pieces) {
-        break;
-      }
-      const run = Array.from({ length }, (_, step) => ({ x: spot.x + step, y: spot.y }));
-      const blocks = BLOCKERS.includes(ch);
-      if (!run.every((tile) => open(tile.x, tile.y) && (!blocks || clearOfOthers(tile.x, tile.y, mine)))) {
-        continue;
-      }
-      // Its own pieces stand apart too.
-      if (blocks && got.some((other) => run.some((tile) => Math.abs(other.x - tile.x) <= 1 && Math.abs(other.y - tile.y) <= 1))) {
-        continue;
-      }
-      for (const tile of run) {
-        tiles[tileIndex(width, tile.x, tile.y)] = ch;
-      }
-      // Nobody is walled in: a piece that would part two combatants is not
-      // set here, and the next square of its side is tried.
-      if (blocks && ways() !== drawnWays) {
+    const blocks = BLOCKERS.includes(ch);
+    const layOn = (spots: XY[], most: number) => {
+      for (const spot of spots) {
+        if (done >= most) {
+          break;
+        }
+        const run = Array.from({ length }, (_, step) => ({ x: spot.x + step, y: spot.y }));
+        if (!run.every((tile) => open(tile.x, tile.y) && (!blocks || clearOfOthers(tile.x, tile.y, mine)))) {
+          continue;
+        }
+        // Its own pieces stand apart too.
+        if (blocks && got.some((other) => run.some((tile) => Math.abs(other.x - tile.x) <= 1 && Math.abs(other.y - tile.y) <= 1))) {
+          continue;
+        }
         for (const tile of run) {
-          tiles[tileIndex(width, tile.x, tile.y)] = TERRAIN.floor;
+          tiles[tileIndex(width, tile.x, tile.y)] = ch;
         }
-        continue;
-      }
-      for (const tile of run) {
-        if (blocks) {
-          blockerOf.set(tileIndex(width, tile.x, tile.y), mine);
+        // Nobody is walled in: a piece that would part two combatants is not
+        // set here, and the next square of its side is tried.
+        if (blocks && ways() !== drawnWays) {
+          for (const tile of run) {
+            tiles[tileIndex(width, tile.x, tile.y)] = TERRAIN.floor;
+          }
+          continue;
         }
-        got.push(tile);
+        for (const tile of run) {
+          if (blocks) {
+            blockerOf.set(tileIndex(width, tile.x, tile.y), mine);
+          }
+          got.push(tile);
+        }
+        done += 1;
       }
-      done += 1;
+    };
+    layOn(spotsIn(area), pieces);
+    // Its side holds none of it: one piece on the nearest ground that does.
+    if (!done) {
+      layOn(spotsBeside(area), 1);
     }
     if (got.length) {
       placed.push({ label: feature.label, kind: feature.kind, tiles: got });
@@ -282,19 +355,27 @@ export function dressBoard(input: DressInput, features: readonly PlaceFeature[],
   };
   const fill = (feature: PlaceFeature, ch: string, area: Box) => {
     const got: XY[] = [];
-    for (let y = area.y0; y <= area.y1; y += 1) {
-      for (let x = area.x0; x <= area.x1; x += 1) {
-        if (inside(x, y) && (at(x, y) === TERRAIN.floor || at(x, y) === TERRAIN.difficult)) {
-          tiles[tileIndex(width, x, y)] = ch;
-          got.push({ x, y });
+    const wets = (x: number, y: number) => inside(x, y) && (at(x, y) === TERRAIN.floor || at(x, y) === TERRAIN.difficult);
+    const pour = (over: Box) => {
+      for (let y = over.y0; y <= over.y1; y += 1) {
+        for (let x = over.x0; x <= over.x1; x += 1) {
+          if (wets(x, y)) {
+            tiles[tileIndex(width, x, y)] = ch;
+            got.push({ x, y });
+          }
         }
       }
+    };
+    pour(area);
+    // All rock there: a pool on the nearest ground.
+    const nearest = got.length ? undefined : spotsBeside(area).find((spot) => wets(spot.x, spot.y));
+    if (nearest) {
+      pour({ x0: nearest.x - 1, x1: nearest.x + 1, y0: nearest.y - 1, y1: nearest.y + 1 });
     }
     if (got.length) {
       placed.push({ label: feature.label, kind: feature.kind, tiles: got });
     }
   };
-  const whole: Box = { x0: 1, x1: width - 2, y0: 1, y1: height - 2 };
   // Furniture and pillars first, on the dry floor they stand on; then the
   // water around them.
   const order = [...features].sort((a, b) => Number(a.kind === "water" || a.kind === "shallows") - Number(b.kind === "water" || b.kind === "shallows"));
@@ -335,12 +416,13 @@ export function dressBoard(input: DressInput, features: readonly PlaceFeature[],
       }
       case "landmark": {
         // Named where it would stand: the open square nearest the middle of
-        // that side.
+        // that side, or nearest that side when it has none.
         const cy = Math.floor(height / 2);
         const cx = Math.floor(width / 2);
+        const stands = (tile: XY) => inside(tile.x, tile.y) && !BLOCKERS.includes(at(tile.x, tile.y));
         const spot = spotsIn(area)
-          .filter((tile) => inside(tile.x, tile.y) && !BLOCKERS.includes(at(tile.x, tile.y)))
-          .sort((a, b) => Math.abs(a.y - cy) + Math.abs(a.x - (feature.where === "north" || feature.where === "south" ? cx : a.x)) - (Math.abs(b.y - cy) + Math.abs(b.x - (feature.where === "north" || feature.where === "south" ? cx : b.x))))[0];
+          .filter(stands)
+          .sort((a, b) => Math.abs(a.y - cy) + Math.abs(a.x - (feature.where === "north" || feature.where === "south" ? cx : a.x)) - (Math.abs(b.y - cy) + Math.abs(b.x - (feature.where === "north" || feature.where === "south" ? cx : b.x))))[0] ?? spotsBeside(area).find(stands);
         if (spot) {
           placed.push({ label: feature.label, kind: feature.kind, tiles: [spot] });
         }

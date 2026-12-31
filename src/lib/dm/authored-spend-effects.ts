@@ -41,6 +41,7 @@ import type { Ability, SpendDoes } from "@/lib/srd/authored-effects-types";
 import { STORM_AURA } from "@/lib/srd/authored-effects-data";
 import { optionKindOpenedBy } from "@/lib/srd/options";
 import { incapacitatedBy, likelierSave, removeConditions, type ConditionMetaMap } from "@/lib/dm/condition-logic";
+import { alliesInReach, alliesSeen } from "@/lib/dm/allies-in-reach";
 import { healArea } from "@/lib/dm/authored-heal-area";
 import { canRegain, regainHitPoints } from "@/lib/dm/regain";
 import { immuneToCondition } from "@/lib/dm/damage-logic";
@@ -233,18 +234,6 @@ function sheetCondition(campaign: Campaign, target: CharacterSheet, condition: s
   }
 }
 
-// The allies in reach of the holder, the holder first when `withSelf`.
-function alliesInReach(ctx: SpendContext, rangeFt: number, withSelf: boolean): CharacterSheet[] {
-  const encounter = getActiveEncounter(ctx.campaign.id);
-  const party = listSheets(ctx.campaign.id)
-    .map((stale) => getSheetById(stale.id) ?? stale)
-    .filter((entry) => !entry.deathSaves?.dead && entry.id !== ctx.sheet.id)
-    .filter((entry) => !encounter || withinFeet(encounter.id, ctx.sheet.id, entry.id, rangeFt))
-    // Nobody across a swallower's wall is in reach (swallow.ts).
-    .filter((entry) => !swallowCoverBetween(ctx.sheet.id, entry.id));
-  return withSelf ? [ctx.sheet, ...party] : party;
-}
-
 function addUnits(base: string, per: string | undefined, units: number): string {
   if (!per || units <= 0) {
     return base;
@@ -361,7 +350,7 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
         if (named && namedUnseen) {
           return { error: `${sheet.name} cannot see ${named.name} (${namedUnseen}), and ${ctx.spend.name} takes creatures they can see. Nothing was spent.`, refused: "rules" };
         }
-        const reach = alliesInReach(ctx, does.rangeFt ?? 30, true);
+        const reach = alliesInReach(ctx.campaign.id, ctx.sheet, does.rangeFt ?? 30, true);
         const left = reach.filter((ally) => unseen(ally));
         const touched = reach.filter((ally) => !unseen(ally)).slice(0, count + 1);
         for (const ally of touched) {
@@ -613,14 +602,21 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
       const count = Number(formula(ctx, does.allies.count)) || 1;
       const given: string[] = [];
       // "Creatures you can see": one the holder cannot see is left out and
-      // named, as Watcher's Will leaves it (an ally hides from the foes, not
-      // from its friends).
-      const inReach = alliesInReach(ctx, does.allies.rangeFt, false);
-      const fight = getActiveEncounter(campaign.id);
-      const unseenAlly = (ally: CharacterSheet) =>
-        does.allies?.sight ? (fight ? unseenBecause(fight.id, sheet, ally, { hidden: false }) : unseenByConditions(null, sheet, ally, { hidden: false })) : null;
-      const leftOut = inReach.filter((ally) => unseenAlly(ally));
-      const chosen = inReach.filter((ally) => !unseenAlly(ally)).slice(0, count);
+      // named, as Watcher's Will leaves it. The one named in
+      // targetCharacterId comes first, then the nearest up to the count, as
+      // Call the Hunt chooses (allies-join.ts); with nobody the use is kept.
+      const { rangeFt, sight } = does.allies;
+      const { seen, leftOut } = sight ? alliesSeen(campaign.id, sheet, rangeFt) : { seen: alliesInReach(campaign.id, sheet, rangeFt, false), leftOut: [] };
+      const named = sight && ctx.args.targetCharacterId !== sheet.id ? ctx.args.targetCharacterId : undefined;
+      if (named && !seen.some((ally) => ally.id === named)) {
+        const who = getSheetById(named)?.name ?? named;
+        return { error: `${who} is not a creature ${sheet.name} can see within ${rangeFt} feet, and ${ctx.spend.name} takes only those. Nothing was spent.`, refused: "rules" };
+      }
+      if (sight && !seen.length) {
+        return { error: `${ctx.spend.name} takes creatures ${sheet.name} can see within ${rangeFt} feet, and there is none${leftOut.length ? ` (not seen: ${leftOut.map((entry) => entry.name).join(", ")})` : ""}. Nothing was spent.`, refused: "rules" };
+      }
+      const chosen = [...seen.filter((ally) => ally.id === named), ...seen.filter((ally) => ally.id !== named)].slice(0, count);
+      const passedOver = sight ? seen.filter((ally) => !chosen.includes(ally)) : [];
       const amount = Math.max(1, Number(rollOwnDice(campaign, sheet, tempHpParts(ctx.spend.name), formula(ctx, does.formula), { turn: ctx.turn }).total));
       // Mantle of Inspiration: each may move with its reaction (ar-wbf-bard-mantle.ts).
       markMantleStride(campaign, sheet, ctx.spend.name, chosen);
@@ -637,6 +633,7 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
         result: {
           tempHp: given.length ? given : "nobody in reach gains more than they hold",
           ...(leftOut.length ? { leftOut: `${leftOut.map((entry) => entry.name).join(", ")}: not seen by ${sheet.name}, so left out.` } : {}),
+          ...(passedOver.length ? { passedOver: `${ctx.spend.name} takes ${count}: ${passedOver.map((entry) => entry.name).join(", ")} went without.` } : {}),
         },
       };
     }
@@ -1225,7 +1222,7 @@ function stormAura(ctx: SpendContext): Resolution {
     // "Each other creature in it": an ally in the aura burns too. The aura is
     // written first, so Shielding Storm's shelter (pc-damage.ts
     // authoredAuraResistances reads the condition) already covers them.
-    const allies = alliesInReach(ctx, 10, false).filter((ally) => ally.currentHp > 0);
+    const allies = alliesInReach(ctx.campaign.id, ctx.sheet, 10, false).filter((ally) => ally.currentHp > 0);
     if (allies.length) {
       patchSheet(ctx.sheet.id, patch);
     }
@@ -1250,7 +1247,7 @@ function stormAura(ctx: SpendContext): Resolution {
     Object.assign(frozen, { ragingStorm: resolved.result });
   }
   const given: string[] = [];
-  for (const ally of alliesInReach(ctx, 10, false)) {
+  for (const ally of alliesInReach(ctx.campaign.id, ctx.sheet, 10, false)) {
     if (Number(amount) > ally.tempHp) {
       const updated = patchSheet(ally.id, { tempHp: Number(amount) });
       if (updated) {
