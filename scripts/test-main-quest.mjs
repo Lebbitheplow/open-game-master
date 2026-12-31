@@ -130,6 +130,8 @@ const OUTLINE = {
   assert.equal(sum(short.quest.parts.map((part) => part.acts)), 18, "a part short, the acts are spread over the ones it has");
   const early = quest.parseQuestOutline(text({ ...OUTLINE, parts: PARTS.map((part, index) => (index === 1 ? { ...part, boss: boss("Queen Maelis") } : part)) }), sizes);
   assert.ok(quest.questOutlineProblems(early, 4).some((line) => /Part 2 ends on Queen Maelis, the villain\. The villain is beaten in the last part only/.test(line)));
+  const telling = quest.parseQuestOutline(text({ ...OUTLINE, title: "The Crown of Maelis", parts: PARTS.map((part, index) => (index === 2 ? { ...part, title: "Maelis Rising" } : part)) }), sizes);
+  assert.deepEqual(quest.questOutlineProblems(telling, 4).map((line) => line.split(" names ")[0]), ['The quest\'s title ("The Crown of Maelis")', 'Part 3\'s title ("Maelis Rising")'], "the titles are read out to the players, and name no villain");
   assert.deepEqual(quest.normalizeMainQuest(JSON.parse(text(outline.quest))), outline.quest, "it reads back from storage as it was written");
   ok("a quest is as many acts as the heroes have levels to gain, in two to four parts, and the villain is met in the last");
 }

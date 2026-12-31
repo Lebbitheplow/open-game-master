@@ -317,7 +317,13 @@ export function questOutlineProblems(outline: QuestOutline, parts: number): stri
   if (quest.parts.length < parts) {
     problems.push(`The quest has ${quest.parts.length} parts. Write exactly ${parts}.`);
   }
-  return [...problems, ...partProblems(quest.parts, villain), ...villainProblems(villain, quest)];
+  return [...problems, ...titleProblems("The quest", quest.title, villain), ...partProblems(quest.parts, villain), ...villainProblems(villain, quest)];
+}
+
+// A title the table reads at an act's end that gives away who is behind it.
+function titleProblems(what: string, title: string, villain: Villain): string[] {
+  const named = [villain.name, villain.face ?? ""].find((name) => nameTerms(name).some((term) => containsPhrase(title, term)));
+  return named ? [`${what}'s title ("${title}") names ${named}, the villain. The players read it: write a title that gives nothing away.`] : [];
 }
 
 function partProblems(parts: readonly QuestPart[], villain: Villain): string[] {
@@ -325,6 +331,7 @@ function partProblems(parts: readonly QuestPart[], villain: Villain): string[] {
   parts.forEach((part, index) => {
     const last = index === parts.length - 1;
     const boss = part.boss?.name ?? "";
+    problems.push(...titleProblems(`Part ${part.part}`, part.title, villain));
     if (!last && boss && villainAmong(villain, [boss])) {
       problems.push(`Part ${part.part} ends on ${boss}, the villain. The villain is beaten in the last part only: end part ${part.part} on a lieutenant of theirs.`);
     }
