@@ -7,8 +7,9 @@ import { useState } from "react";
 import { cn } from "@/lib/cn";
 import { offerCorrectionReason } from "@/lib/correction-offer";
 import { milestoneLine } from "@/lib/dm/story-panel-logic";
+import { chronicleWords, type LineT } from "@/lib/i18n/line-readers";
 import { ui } from "@/lib/ui";
-import { useLocale, useT, useTp } from "@/lib/locale";
+import { useT, useTp } from "@/lib/locale";
 import type { CharacterEvent } from "@/lib/db/character-events";
 import type { AuditEntry } from "@/app/campaigns/[campaignId]/useCampaignStream";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -55,7 +56,7 @@ function ConfirmUndoDialog({
           <ul className="mt-2 space-y-1">
             {warnings.slice(0, 5).map((warning, index) => (
               <li key={index} className="text-[11px] leading-4 text-amber-300/80">
-                {warning}
+                {translateAuditReason(t, warning)}
               </li>
             ))}
           </ul>
@@ -69,6 +70,14 @@ function ConfirmUndoDialog({
       </AlertDialog.Portal>
     </AlertDialog.Root>
   );
+}
+
+// A milestone in the reader's language. Whether the name stands in front is
+// decided on the engine's own sentence: a translated one may open otherwise.
+function milestoneWords(t: LineT, name: string, summary: string): string {
+  const line = milestoneLine(name, summary);
+  const what = chronicleWords(t, summary);
+  return what === summary ? line : line === summary ? what : t("{name}: {what}", { name, what });
 }
 
 // Chronological feed of DM-driven sheet changes and character milestones.
@@ -108,7 +117,6 @@ export function EventLog({
   } | null>(null);
   const t = useT();
   const tp = useTp();
-  const locale = useLocale();
 
   const nameForCharacter = (characterId: string) =>
     sheets.find((sheet) => sheet.id === characterId)?.name ?? t("Someone");
@@ -235,7 +243,7 @@ export function EventLog({
                 className="check-log rounded-md border border-amber-900/40 bg-amber-950/15 px-2.5 py-1.5 text-xs text-stone-300"
               >
                 <Star className="mr-1.5 inline size-3 text-amber-400" />
-                {milestoneLine(nameForCharacter(item.event.campaignCharacterId), item.event.summary)}
+                {milestoneWords(t, nameForCharacter(item.event.campaignCharacterId), item.event.summary)}
               </li>
             );
           }
@@ -332,7 +340,7 @@ export function EventLog({
                   ) : null}
                 </div>
                 {entry.reason ? (
-                  <span className="block pl-4.5 text-[11px] text-stone-500">{translateAuditReason(t, locale, entry.reason)}</span>
+                  <span className="block pl-4.5 text-[11px] text-stone-500">{translateAuditReason(t, entry.reason)}</span>
                 ) : null}
                 {errors[entry.id] ? (
                   <span role="alert" className="motion-shake block pl-4.5 text-[11px] text-red-300">{errors[entry.id]}</span>
