@@ -27,7 +27,8 @@ import { rallyMark, rallyRefusal } from "@/lib/dm/ar-wbf-feat-rally";
 import { treatsRefusal } from "@/lib/dm/ar-wbf-feat-treats";
 import { sheetSize } from "@/lib/dm/sheet-foe-stats";
 import { resolveCounterHit, resolveCounterSave, type CounterSaveAim } from "@/lib/dm/counter-saves";
-import { getActiveEncounter } from "@/lib/db/encounters";
+import { getActiveBoard, getActiveEncounter } from "@/lib/db/encounters";
+import { tilesBetween } from "@/lib/dm/attack-spatial";
 import { unseenBecause, unseenByConditions, withinFeet } from "@/lib/dm/authored-saves";
 import { effectiveMaxHp, incapacitatedBy, wearsHeavyArmor } from "@/lib/dm/condition-logic";
 import { conditionEffectsFor } from "@/lib/srd/condition-effects";
@@ -970,6 +971,18 @@ export function computeUseResource(
         }
         outcome.result.swapped = swap.apply();
         return outcome;
+      }
+      // The creature brought along waits for its own move, credited to the
+      // spender for its token alone (as Crescent Moon's companion is): with
+      // no square named it was dropped in silence, and its move refused.
+      if (def.effect.along && other) {
+        const board = getActiveBoard(campaign.id);
+        const feetApart = board ? (tilesBetween(board.id, sheet.id, other.id) ?? 0) * 5 : 0;
+        if (feetApart > def.effect.along) {
+          return { error: `${other.name} is not within ${def.effect.along} feet of ${sheet.name}, so ${def.displayName} cannot bring them along. Nothing was spent.`, refused: "rules" };
+        }
+        creditFeatureTeleport(sheet.id, def.displayName, def.effect.feet + def.effect.along, { who: "other", only: other.id });
+        outcome.result.along = `${other.name} comes along: if a battle map is live, move their token beside ${sheet.name}'s the same way, with a move_token of its own.`;
       }
       creditFeatureTeleport(sheet.id, def.displayName, def.effect.feet);
       outcome.result.teleport = `${sheet.name} teleports up to ${def.effect.feet} feet: if a battle map is live, move their token with move_token, teleport true, spell "${def.displayName}" and casterCharacterId ${sheet.id}.`;
