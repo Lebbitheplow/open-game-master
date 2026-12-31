@@ -17479,7 +17479,19 @@
     "For the storyteller, never shown to players. A prepared fight filled from this company is played by it while the fight has no notes and none of its creatures says how it fights.": "Pour le narrateur, jamais montré aux joueurs. Un combat préparé tiré de cette troupe est joué ainsi tant qu’il n’a pas de notes et qu’aucune de ses créatures ne dit comment elle combat.",
     "How they fight": "Leur façon de combattre",
     "That is not a faction of this world.": "Ce n’est pas une faction de ce monde.",
-    "This map holds no more kingdoms.": "Cette carte ne peut pas contenir plus d’États."
+    "This map holds no more kingdoms.": "Cette carte ne peut pas contenir plus d’États.",
+    "Ritual book": "Livre de rituels",
+    "Search rituals to write in the ritual book": "Chercher des rituels à écrire dans le livre de rituels",
+    "What {name} chose brings picks of its own:": "Ce que {name} a choisi apporte ses propres choix :",
+    "The two may wait: the character sheet offers them until they are chosen.": "Les deux peuvent attendre : la fiche de personnage les propose jusqu’à ce qu’ils soient choisis.",
+    "Ritual only": "Rituel seulement",
+    "Find a ritual": "Chercher un rituel",
+    "No ritual written yet.": "Aucun rituel écrit pour l’instant.",
+    "Cast these as rituals only: ten minutes longer, with no spell slot. They do not count against the spells you know, and a ritual found on the road can be copied in for 50 gp and 2 hours a level.": "Ces sorts se lancent seulement en rituel : dix minutes de plus, sans emplacement de sort. Ils ne comptent pas dans tes sorts connus, et un rituel trouvé en chemin peut être recopié pour 50 po et 2 heures par niveau.",
+    "{feat} rituals": "Rituels : {feat}",
+    "Level {level} rituals ({count} of your choice)": "Rituels de niveau {level} ({count} au choix)",
+    "Loading the rituals...": "Chargement des rituels...",
+    "Written in the ritual book: cast as rituals only, ten minutes longer and with no spell slot, and never counted among the spells known.": "Écrits dans le livre de rituels : lancés seulement en rituel, dix minutes de plus et sans emplacement de sort, et jamais comptés parmi les sorts connus."
   },
   "contexts": {
     "this": {

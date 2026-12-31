@@ -137,6 +137,7 @@ import { spellRulesClassFor } from "@/lib/classes";
 import { planHealFx } from "@/lib/battlemap/fx-plan";
 import { publishFx, tokenPosition } from "@/lib/dm/fx";
 import { checklistClassSpell, isCantripName, spellsAgainstLimit } from "@/lib/srd/spell-lists";
+import { goesInRitualBook, writeRitual } from "@/lib/dm/ritual-copy";
 import { arcanumSplit, casterViewsOf, countingScores, mysticArcanumLevels, spellCapOf, spellbookOf, withCasterViews } from "@/lib/srd/spell-prep";
 import { subclassSpellsFor } from "@/lib/srd/features";
 import { waypointProperty } from "@/lib/dm/waypoint-logic";
@@ -416,7 +417,7 @@ export const mutationTools: ToolDef[] = [
     {
       action: { type: "string", enum: ["add", "remove"] },
       spell: { type: "string", description: "Exact spell name." },
-      from: { type: "string", enum: ["scroll", "book", "own"], description: "A wizard's copy: scroll, book (or a teacher) or own (into a spare)." },
+      from: { type: "string", enum: ["scroll", "book", "own"], description: "A copy into a wizard's book or a ritual book: scroll, book (or a teacher), own (into a spare)." },
     },
     ["action", "spell"],
   ),
@@ -2220,6 +2221,37 @@ function dmMutation(
       const action = args.action ?? (spell ? "add" : undefined);
       if (!spell || (action !== "add" && action !== "remove")) {
         return { result: { error: "learn_spell needs a spell name and action add|remove.", retry: true } };
+      }
+      // A ritual for a ritual book (the Ritual Caster feat's, a warlock's Book
+      // of Ancient Secrets) is written there: no class list or count is asked
+      // (ritual-copy.ts, issue #1769).
+      const ritualFacts = action === "add" ? spellFactsFor(spell, spellAuthorsFor(campaign)) : null;
+      const tableExtras = subclassExtrasForTable(campaign.id, sheet.userId);
+      if (goesInRitualBook(sheet, ritualFacts, args.from, tableExtras)) {
+        return {
+          result: writeRitual(
+            campaign,
+            sheet,
+            ritualFacts,
+            args.from,
+            { extras: tableExtras, campaignId: campaign.id, spellOf: (name) => spellFactsFor(name, spellAuthorsFor(campaign)), turn },
+            (patch, detail, learned) => {
+              patchSheet(sheet.id, patch);
+              audit(campaign, turnId, sheet, "learn_spell", { action, spell: ritualFacts.name, ...detail }, reason, patch);
+              publishSheet(campaign, sheet.id);
+              if (learned) {
+                insertCharacterEvent({
+                  libraryCharacterId: sheet.libraryCharacterId,
+                  campaignCharacterId: sheet.id,
+                  campaignId: campaign.id,
+                  seq: allocateSeq(campaign.id),
+                  kind: "achievement",
+                  summary: `Wrote the ritual ${ritualFacts.name} in the ritual book.`,
+                });
+              }
+            },
+          ),
+        };
       }
       if (!sheet.spellcasting) {
         return {

@@ -278,9 +278,11 @@ test("a ritual is cast only through a ritual caster's own spells, or the ritual 
   assert.equal(spellHeldProblem(book, "Detect Magic", detect, { ritual: true }), null);
   const unwritten = multi([{ classId: "sorcerer", known: [] }], { feats: ["Ritual Caster"], spellcasting: { spellbook: [] } });
   assert.match(spellHeldProblem(unwritten, "Detect Magic", detect, { ritual: true })?.error, /not written in/);
-  // A warlock with Book of Ancient Secrets: the book, not the warlock's list.
+  // A warlock with Book of Ancient Secrets: the book, and the warlock spells
+  // they know (SRD 5.1), but not a spell of another class's list a feat taught.
   const patron = { features: [{ name: "Invocation: Book of Ancient Secrets", source: "class", description: "" }] };
   assert.match(spellHeldProblem(multi([{ classId: "warlock", known: ["Detect Magic"] }], patron), "Detect Magic", detect, { ritual: true })?.error, /warlock/);
+  assert.equal(spellHeldProblem(multi([{ classId: "warlock", known: ["Unseen Servant"] }], patron), "Unseen Servant", facts("Unseen Servant"), { ritual: true }), null);
   assert.equal(spellHeldProblem(multi([{ classId: "warlock", known: [] }], { ...patron, spellcasting: { spellbook: ["Detect Magic"] } }), "Detect Magic", detect, { ritual: true }), null);
 });
 

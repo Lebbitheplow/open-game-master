@@ -332,7 +332,8 @@ export function settleCompanionPicks(campaign: Campaign, sheetId: string): strin
   if (!sheet?.isCompanion || sheet.summon) {
     return [];
   }
-  const picked = companionOwedPicks(sheet, { extras: subclassExtrasFor(tableAuthors(campaign.id)), campaignId: campaign.id });
+  const owner = tableAuthors(campaign.id);
+  const picked = companionOwedPicks(sheet, { extras: subclassExtrasFor(owner), campaignId: campaign.id, spellOf: (name) => spellFactsFor(name, owner) });
   if (!picked) {
     return [];
   }
@@ -340,6 +341,7 @@ export function settleCompanionPicks(campaign: Campaign, sheetId: string): strin
     features: picked.features,
     proficiencies: picked.proficiencies,
     ...(picked.featChoices ? { featChoices: picked.featChoices } : {}),
+    ...(picked.spellcasting ? { spellcasting: picked.spellcasting } : {}),
   });
   return picked.made;
 }

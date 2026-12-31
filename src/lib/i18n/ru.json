@@ -24585,7 +24585,19 @@
     "For the storyteller, never shown to players. A prepared fight filled from this company is played by it while the fight has no notes and none of its creatures says how it fights.": "Для рассказчика; игрокам никогда не показывается. Подготовленный бой, собранный из этого отряда, ведётся так, пока у боя нет заметок и ни одно его существо не говорит, как оно сражается.",
     "How they fight": "Как они сражаются",
     "That is not a faction of this world.": "Это не фракция этого мира.",
-    "This map holds no more kingdoms.": "На этой карте больше нет места для королевств."
+    "This map holds no more kingdoms.": "На этой карте больше нет места для королевств.",
+    "Ritual book": "Книга ритуалов",
+    "Search rituals to write in the ritual book": "Поиск ритуалов для записи в книгу ритуалов",
+    "What {name} chose brings picks of its own:": "Выбранное персонажем {name} требует и своего выбора:",
+    "The two may wait: the character sheet offers them until they are chosen.": "С этими двумя можно подождать: лист персонажа предлагает их, пока они не выбраны.",
+    "Ritual only": "Только ритуалом",
+    "Find a ritual": "Найти ритуал",
+    "No ritual written yet.": "Ритуалы ещё не записаны.",
+    "Cast these as rituals only: ten minutes longer, with no spell slot. They do not count against the spells you know, and a ritual found on the road can be copied in for 50 gp and 2 hours a level.": "Эти заклинания накладываются только как ритуалы: на десять минут дольше и без ячейки заклинаний. Они не входят в число известных заклинаний, а найденный в пути ритуал можно переписать за 50 зм и 2 часа за каждый уровень.",
+    "{feat} rituals": "Ритуалы: {feat}",
+    "Level {level} rituals ({count} of your choice)": "Ритуалы {level}-го уровня (на ваш выбор: {count})",
+    "Loading the rituals...": "Загрузка ритуалов...",
+    "Written in the ritual book: cast as rituals only, ten minutes longer and with no spell slot, and never counted among the spells known.": "Записаны в книгу ритуалов: накладываются только как ритуалы, на десять минут дольше и без ячейки заклинаний, и никогда не входят в число известных заклинаний."
   },
   "contexts": {
     "Home": {

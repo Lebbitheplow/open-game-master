@@ -86,7 +86,12 @@ export type SpellLevelUp = {
 export type SpellLevelUpResult = { view: CasterView } | { error: string };
 
 export function levelUpSpells(input: SpellLevelUp): SpellLevelUpResult {
-  const { before, picks } = input;
+  const { picks } = input;
+  // A ritual book that is no wizard's (ritual-book.ts) is apart from what the
+  // class knows: a warlock may learn a spell written there, and no request
+  // writes in it here.
+  const ritualBook = input.before.style === "spellbook" ? [] : input.before.spellbook;
+  const before = ritualBook.length ? { ...input.before, spellbook: [] } : input.before;
   const label = `${classLabelOf(before.classId)} of level ${input.level}`;
   // A workshop class's list is named by its id (spellPoolKeyFor); a player
   // reads the list it borrows or the class's own name.
@@ -161,7 +166,7 @@ export function levelUpSpells(input: SpellLevelUp): SpellLevelUpResult {
     after.known = dedupeNames(wanted.known ?? []);
     after.prepared = dedupeNames(wanted.prepared ?? []);
     after.pending = dedupeNames(wanted.pending ?? before.pending);
-    after.spellbook = dedupeNames(wanted.spellbook ?? before.spellbook);
+    after.spellbook = after.style === "spellbook" ? dedupeNames(wanted.spellbook ?? before.spellbook) : [];
     if (after.style === "known" && !legacyKnown) {
       const apart = after.prepared.filter((name) => !has(after.known, name) && !isGranted(name));
       if (apart.length) {
@@ -410,5 +415,5 @@ export function levelUpSpells(input: SpellLevelUp): SpellLevelUpResult {
     return { error: `A ${label} has no spells to learn yet.` };
   }
 
-  return { view: after };
+  return { view: ritualBook.length ? { ...after, spellbook: ritualBook } : after };
 }

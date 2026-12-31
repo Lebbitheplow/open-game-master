@@ -1497,11 +1497,60 @@ for (const viewport of ["desktop", "phone"]) {
   dragonTables[viewport] = { id: table.id, hero: hero.id };
 }
 
+const { withAsiLedger } = await import("../../src/lib/srd/asi-ledger.ts");
+// Issue #1769: a Pact of the Tome warlock with 6th level earned, who may give
+// Repelling Blast up for Book of Ancient Secrets as the level is taken
+// (scenario 182-ritual-book), one table per viewport.
+const orielSheet = (overrides = {}) =>
+  heroInput({
+    name: "Oriel Marsh",
+    class: "warlock",
+    subclass: "The Fiend",
+    level: 5,
+    abilities: { str: 8, dex: 14, con: 14, int: 10, wis: 12, cha: 17 },
+    features: withAsiLedger(
+      ["Pact Boon: Pact of the Tome", "Invocation: Agonizing Blast", "Invocation: Repelling Blast", "Invocation: Devil's Sight"].map((name) => ({ name, source: "choice", classId: "warlock" })),
+      1,
+    ),
+    spellcasting: {
+      ability: "cha",
+      slots: {},
+      known: ["Hex", "Hellish Rebuke", "Hold Person", "Misty Step", "Counterspell", "Fly"],
+      prepared: [],
+      cantrips: ["Eldritch Blast", "Chill Touch", "Mage Hand"],
+    },
+    ...overrides,
+  });
+const ritualTables = {};
+for (const viewport of ["desktop", "phone"]) {
+  const table = campaigns.createCampaign(world.owner.id, {
+    title: `Ritual Table (${viewport})`,
+    description: "A borrowed book with its first pages blank.",
+    theme: "high-fantasy",
+    maxPlayers: 6,
+    startingLevel: 5,
+    difficulty: "normal",
+    gameSettings: { ttsEnabled: false, genre: "high_fantasy" },
+  });
+  campaigns.setCampaignStatus(table.id, "active");
+  const hero = sheets.createSheet(table.id, world.owner.id, 5, orielSheet());
+  getDatabase().prepare(`UPDATE character_sheets SET xp = ? WHERE id = ?`).run(14000, hero.id);
+  ritualTables[viewport] = { id: table.id, hero: hero.id };
+}
+// The same warlock in the library with the book held and its two written, for
+// the builder.
+const ritualist = orielSheet({ name: "Oriel of the Shelf" });
+ritualTables.library = createCharacter(world.owner.id, 5, {
+  ...ritualist,
+  features: ritualist.features.map((feature) => (feature.name === "Invocation: Repelling Blast" ? { ...feature, name: "Invocation: Book of Ancient Secrets" } : feature)),
+  featChoices: { "Book of Ancient Secrets": { spells: ["Find Familiar", "Comprehend Languages"] } },
+  spellcasting: { ...ritualist.spellcasting, spellbook: ["Find Familiar", "Comprehend Languages"] },
+}).id;
+
 // A College of Lore bard who has earned 10th level (issue #570, CLS-21): the
 // level-up dialog's spell step offers Magical Secrets' two spells from any
 // class as their own group. The two Additional Magical Secrets took at 6th
 // (haste, counterspell) are already held, so the group is Magical Secrets'.
-const { withAsiLedger } = await import("../../src/lib/srd/asi-ledger.ts");
 const secretsTable = campaigns.createCampaign(world.owner.id, {
   title: "Secrets Table",
   description: "A library of borrowed songs.",
@@ -7682,6 +7731,7 @@ const ids = {
   levelTableId: levelTable.id,
   secretsTableId: secretsTable.id,
   dragonTables,
+  ritualTables,
   commandTableId: commandTable.id,
   replayTableId: replayTable.id,
   voiceTableId: voiceTable.id,
@@ -7722,6 +7772,7 @@ const ids = {
     [creatorAudit.initiateTableId]: "Initiate Table",
     [secretsTable.id]: "Secrets Table",
     ...Object.fromEntries(Object.entries(dragonTables).map(([viewport, table]) => [table.id, `Dragon Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(ritualTables).filter(([key]) => key !== "library").map(([viewport, table]) => [table.id, `Ritual Table (${viewport})`])),
     [commandTable.id]: COMMAND_TITLE,
     [replayTable.id]: REPLAY_TITLE,
     [voiceTable.id]: VOICE_TITLE,

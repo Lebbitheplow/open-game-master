@@ -472,6 +472,12 @@ export const SERVER_FEATURES = {
   // fighting style), outside a level-up. An older host answers 404, so the
   // sheet only lists the pick as owed there.
   owedPicks: true,
+  // A ritual book's two rituals (issue #1769): a warlock's Book of Ancient
+  // Secrets takes them in featChoices at a level-up and in POST /sheet/owed,
+  // as it does an option's own training (Aspect of the Beast's Tiger). An
+  // older host drops the first unread and refuses the second, so neither is
+  // offered there.
+  ritualBookPicks: true,
   // A workshop subclass's own choices (issue #833): the archetype's
   // `choices` field (a bloodline, an element, each option's damage type,
   // resistances, skills, languages and spells), which the workshop's

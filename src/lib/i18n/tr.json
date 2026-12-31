@@ -17479,7 +17479,19 @@
     "For the storyteller, never shown to players. A prepared fight filled from this company is played by it while the fight has no notes and none of its creatures says how it fights.": "Anlatıcı içindir, oyunculara asla gösterilmez. Bu birlikten kurulan hazırlanmış bir çatışma, notu yokken ve yaratıklarından hiçbiri nasıl savaştığını söylemezken buna göre oynatılır.",
     "How they fight": "Nasıl savaştıkları",
     "That is not a faction of this world.": "Bu, bu dünyanın hiziplerinden biri değil.",
-    "This map holds no more kingdoms.": "Bu harita daha fazla krallık alamaz."
+    "This map holds no more kingdoms.": "Bu harita daha fazla krallık alamaz.",
+    "Ritual book": "Ritüel kitabı",
+    "Search rituals to write in the ritual book": "Ritüel kitabına yazmak için ritüel ara",
+    "What {name} chose brings picks of its own:": "{name} için seçilen şey kendi seçimlerini de getiriyor:",
+    "The two may wait: the character sheet offers them until they are chosen.": "Bu ikisi bekleyebilir: seçilene kadar karakter kâğıdı onları sunar.",
+    "Ritual only": "Yalnızca ritüel olarak",
+    "Find a ritual": "Ritüel ara",
+    "No ritual written yet.": "Henüz yazılmış ritüel yok.",
+    "Cast these as rituals only: ten minutes longer, with no spell slot. They do not count against the spells you know, and a ritual found on the road can be copied in for 50 gp and 2 hours a level.": "Bunlar yalnızca ritüel olarak yapılır: on dakika daha uzun sürer, büyü yuvası harcanmaz. Bilinen büyü sayınıza girmezler; yolda bulunan bir ritüel, seviye başına 50 altın ve 2 saat karşılığında kitaba kopyalanabilir.",
+    "{feat} rituals": "{feat} ritüelleri",
+    "Level {level} rituals ({count} of your choice)": "{level}. seviye ritüeller (seçiminize göre {count})",
+    "Loading the rituals...": "Ritüeller yükleniyor...",
+    "Written in the ritual book: cast as rituals only, ten minutes longer and with no spell slot, and never counted among the spells known.": "Ritüel kitabına yazılmıştır: yalnızca ritüel olarak, on dakika daha uzun sürede ve büyü yuvası harcamadan yapılır; bilinen büyüler arasında asla sayılmaz."
   },
   "contexts": {
     "this": {

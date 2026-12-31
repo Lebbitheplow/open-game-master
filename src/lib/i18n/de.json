@@ -17479,7 +17479,19 @@
     "For the storyteller, never shown to players. A prepared fight filled from this company is played by it while the fight has no notes and none of its creatures says how it fights.": "Für den Erzähler, nie für Spieler sichtbar. Ein vorbereiteter Kampf aus dieser Truppe wird danach gespielt, solange der Kampf keine Notizen hat und keine seiner Kreaturen sagt, wie sie kämpft.",
     "How they fight": "Wie sie kämpfen",
     "That is not a faction of this world.": "Das ist keine Fraktion dieser Welt.",
-    "This map holds no more kingdoms.": "Auf diese Karte passen keine weiteren Reiche."
+    "This map holds no more kingdoms.": "Auf diese Karte passen keine weiteren Reiche.",
+    "Ritual book": "Ritualbuch",
+    "Search rituals to write in the ritual book": "Rituale suchen, die ins Ritualbuch geschrieben werden",
+    "What {name} chose brings picks of its own:": "Was {name} gewählt hat, bringt eigene Auswahlen mit sich:",
+    "The two may wait: the character sheet offers them until they are chosen.": "Die beiden können warten: Der Charakterbogen bietet sie an, bis sie gewählt sind.",
+    "Ritual only": "Nur als Ritual",
+    "Find a ritual": "Ritual suchen",
+    "No ritual written yet.": "Noch kein Ritual eingetragen.",
+    "Cast these as rituals only: ten minutes longer, with no spell slot. They do not count against the spells you know, and a ritual found on the road can be copied in for 50 gp and 2 hours a level.": "Diese wirkst du nur als Rituale: zehn Minuten länger, ohne Zauberplatz. Sie zählen nicht zu deinen bekannten Zaubern, und ein unterwegs gefundenes Ritual kann für 50 GM und 2 Stunden pro Grad hineinkopiert werden.",
+    "{feat} rituals": "Rituale: {feat}",
+    "Level {level} rituals ({count} of your choice)": "Rituale des {level}. Grades ({count} nach Wahl)",
+    "Loading the rituals...": "Rituale werden geladen...",
+    "Written in the ritual book: cast as rituals only, ten minutes longer and with no spell slot, and never counted among the spells known.": "Ins Ritualbuch geschrieben: nur als Rituale zu wirken, zehn Minuten länger und ohne Zauberplatz, und nie zu den bekannten Zaubern gezählt."
   },
   "contexts": {
     "this": {
