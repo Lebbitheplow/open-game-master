@@ -166,6 +166,14 @@ function oggLoop(reader: ByteReader): LoopPoints | null {
 
 // ---- WAV ----
 
+// Whether these eight bytes open a chunk: its name is four printable
+// letters. A recording cut short leaves its sound chunk's length at zero, and
+// the walk then read the sound itself as chunks, eight bytes at a time
+// through every second of silence, with the server waiting on it.
+export function isChunk(head: Uint8Array): boolean {
+  return /^[\x20-\x7e]{4}$/.test(ascii(head, 0, 4));
+}
+
 function wavLoop(reader: ByteReader): LoopPoints | null {
   if (reader.size < 12) {
     return null;
@@ -180,6 +188,9 @@ function wavLoop(reader: ByteReader): LoopPoints | null {
   // each chunk's header and skips the data.
   for (let at = 12; at + 8 <= reader.size; ) {
     const head = reader.read(at, 8);
+    if (!isChunk(head)) {
+      break;
+    }
     const kind = ascii(head, 0, 4);
     const size = u32(head, 4);
     if (kind === "fmt " && size >= 8) {

@@ -99,6 +99,18 @@ await test("a UTF-16 title is read whichever way round it was written", () => {
   assert.deepEqual(readLoopPoints(reader(id3(3, [loop])), ".mp3"), { start: 2 });
 });
 
+// A recorder that was cut off leaves its sound chunk's length at zero. The
+// sound was then read as chunks, eight bytes a time: seconds for each file,
+// with the whole server waiting.
+await test("a WAV cut short while recording is not walked through its silence", () => {
+  const bytes = Buffer.concat([wav(chunk("fmt ", Buffer.alloc(16)), chunk("data", Buffer.alloc(0))), Buffer.alloc(400_000)]);
+  for (const read of [readSongTags, readLoopPoints]) {
+    let reads = 0;
+    assert.equal(read({ size: bytes.length, read: (at, length) => ((reads += 1), bytes.subarray(at, at + length)) }, ".wav"), null);
+    assert.ok(reads < 20, `${read.name} read ${reads} times`);
+  }
+});
+
 await test("an mp3 with only the old tag at its end still has a title", () => {
   assert.deepEqual(tags(id3v1("Marching Home", "The Band"), ".mp3"), { title: "Marching Home", artist: "The Band" });
   assert.equal(tags(Buffer.concat([id3(3, [frame(3, "TPE1", text(0, "Nobody"))]), id3v1("From the end", "")]), ".mp3").title, "From the end");

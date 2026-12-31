@@ -10,6 +10,7 @@
 import {
   ascii,
   id3Text,
+  isChunk,
   oggHeaderPackets,
   syncsafe,
   u32,
@@ -166,6 +167,9 @@ function wavTags(reader: ByteReader): SongTags | null {
   }
   for (let at = 12; at + 8 <= reader.size; ) {
     const head = reader.read(at, 8);
+    if (!isChunk(head)) {
+      return null;
+    }
     const size = u32(head, 4);
     if (ascii(head, 0, 4) === "LIST" && size >= 4 && size <= MAX_WHOLE_TAG) {
       const list = reader.read(at + 8, size);
