@@ -16,6 +16,8 @@ const { getCurrentLocation, insertKnownLocation, listLocations } = await import(
 const { listRecentMessages } = await import("../src/lib/db/messages.ts");
 const { listNpcs, upsertNpc } = await import("../src/lib/db/npcs.ts");
 const { sceneSinceSeq } = await import("../src/lib/db/campaigns.ts");
+const { sceneHistory } = await import("../src/lib/dm/party-split.ts");
+const { sceneLines, unanswered } = await import("../src/lib/dm/party-split-logic.ts");
 const { enqueueDmJob } = await import("../src/lib/dm/queue.ts");
 const model = await fakeModel();
 
@@ -163,6 +165,36 @@ await test("somebody was with the story all along, and the whole party can be pu
   assert.deepEqual(all.away(), []);
   assert.equal(all.here(), "The Mill");
   assert.deepEqual(all.lines().slice(-2).map((line) => line.content), ["Correction: the party is at The Mill, not at The Yard.", "The party is together again at The Mill."]);
+});
+
+// A correction put right by another, before the GM has answered: what those
+// away have said is still waiting on an answer, wherever they end up.
+const waitingAt = (seen) => unanswered(sceneHistory(seen.world.campaign(), seen.lines())).map((line) => line.content);
+
+await test("brought to the story by a slip and put elsewhere again: their move waits for them there, and the story does not answer it", async () => {
+  const seen = await splitTable();
+  const { world, kael, mira, correct, lines } = seen;
+  world.say("player", "I open the chest.", mira);
+  world.say("dm", "Kael finds a rope in the yard.");
+  world.say("player", "I climb the wall.", kael);
+  assert.equal((await correct({ name: "The Yard", characterIds: [mira.id] })).status, 200);
+  assert.deepEqual(waitingAt(seen), ["I climb the wall.", "I open the chest."]);
+  assert.equal((await correct({ name: "The Well House", characterIds: [mira.id] })).status, 200);
+  assert.deepEqual(waitingAt(seen), ["I climb the wall."]);
+  const { away, cut } = getParty(world.campaignId);
+  assert.deepEqual(sceneLines(lines(), away, cut).held.map((line) => line.content), ["I open the chest."]);
+});
+
+await test("two brought to the story one after the other: the moves of both are answered", async () => {
+  const seen = await splitTable();
+  const { world, tovin, mira, correct } = seen;
+  assert.equal((await correct({ name: "The Stables", characterIds: [tovin.id] })).status, 200);
+  world.say("player", "I open the chest.", mira);
+  world.say("player", "I saddle a horse.", tovin);
+  world.say("dm", "Kael finds a rope in the yard.");
+  assert.equal((await correct({ name: "The Yard", characterIds: [mira.id] })).status, 200);
+  assert.equal((await correct({ name: "The Yard", characterIds: [tovin.id] })).status, 200);
+  assert.deepEqual(waitingAt(seen), ["I open the chest.", "I saddle a horse."]);
 });
 
 await test("a split's refusals: already there, a stranger, nobody named", async () => {
