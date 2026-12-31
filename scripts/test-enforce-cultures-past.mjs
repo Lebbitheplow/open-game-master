@@ -297,6 +297,32 @@ await test("Ask and search_lore tell cultures, homeland and whose subject; what 
   assert.match(card("Mira"), /A subject of The Reed Clan, who rules their homeland, Orrin\./);
 });
 
+await test("a culture whose entry is the GM's alone, and a homeland or home kept from the players, go to the storyteller as secrets", async () => {
+  const { updateLoreEntry } = await import("../src/lib/db/lore.ts");
+  const { setLocationHidden } = await import("../src/lib/db/locations.ts");
+  const found = async () => (await handleSearchLore(world.campaignId, JSON.stringify({ query: "Mira" }))).results.find((row) => row.source === "worldforge" && row.ref.includes("Mira")).text;
+  ties(link(orrin, reed, "ruled by"), link(ford, reed, "ruled by"), link(mira, orrin, "homeland is"), culture(mira, folk), culture(mira, hill));
+  assert.match(await found(), /Cultures: Hill Clans \(first\), River Folk\. Homeland: Orrin\. A subject of The Reed Clan, who rules their homeland, Orrin\./);
+  updateLoreEntry(idOf(folk), { visibility: "dm" });
+  setLocationHidden(world.campaignId, idOf(orrin), true);
+  assert.match(await found(), /Culture: Hill Clans \(first\)\. \(secretly: Culture: River Folk\.\) \(secretly: Homeland: Orrin\.\) \(secretly: A subject of The Reed Clan, who rules their homeland, Orrin\.\)/);
+  updateLoreEntry(idOf(folk), { visibility: "party" });
+  setLocationHidden(world.campaignId, idOf(orrin), false);
+  setLocationHidden(world.campaignId, idOf(ford), true);
+  ties(link(ford, reed, "ruled by"));
+  assert.match(await found(), /\(secretly: A subject of The Reed Clan, who rules The Ford, where they live\.\)/);
+  setLocationHidden(world.campaignId, idOf(ford), false);
+});
+
+await test("a homeland the world no longer holds to is told to nobody at the table, nor whose subject it made them", async () => {
+  const found = async () => JSON.stringify((await handleSearchLore(world.campaignId, JSON.stringify({ query: "Mira" }))).results);
+  ties(link(orrin, reed, "ruled by"), link(mira, orrin, "homeland is"));
+  assert.match(await found(), /Homeland: Orrin\. A subject of The Reed Clan/);
+  set(orrin, { canon: "retired" });
+  assert.doesNotMatch(await found(), /Homeland: |A subject of/);
+  set(orrin, { canon: "canon" });
+});
+
 // A tracked Cast member's line has always carried up to four of their ties,
 // in the links' own words (src/lib/dm/world-prompt.ts). The new words ride
 // there as any link does, within that cap; nothing else is added.
@@ -334,8 +360,12 @@ await test("the standing prompt gains no new part: a Cast member's culture and h
   }
   ties(link(mira, reed, "formerly member of", { past: { until: "1210", note: "Cast out." } }), link(mira, crown, "serves"));
   const later = JSON.stringify(turnPromptState(campaign, [], loadContext(campaign), said));
-  assert.ok(later.includes("formerly member of The Reed Clan; serves The River Crown"), "a past tie is told as past, beside the live one");
+  assert.ok(later.includes("serves The River Crown; formerly member of The Reed Clan"), "a past tie is told as past, after the live one");
   assert.ok(!later.includes("Cast out"));
+  // Four ties fit on the line: a long past never takes the place of today's.
+  ties(...[crown, reed, ash, tide].map((group) => link(mira, group, "formerly serves")), link(mira, reed, "member of"));
+  const long = JSON.stringify(turnPromptState(campaign, [], loadContext(campaign), said));
+  assert.ok(long.includes("member of The Reed Clan; formerly serves The River Crown; formerly serves The Reed Clan; formerly serves Ash Company"), "four lords she left pushed out the clan she is of");
 });
 
 // ---- travel -----------------------------------------------------------------
@@ -426,6 +456,52 @@ await test("and through a workshop bundle, and into a campaign made from the wor
   assert.ok(!("error" in second), second.error);
   assert.ok(said(table).past.some((line) => line.includes('"until":"1211"')), JSON.stringify(said(table).past));
   assert.deepEqual(said(shop).past[1], 'The Reed Clan formerly serves The River Crown {"since":"1203","until":"1211","note":"Sold out at the ford."}');
+});
+
+// A file keeps no id for a link, and the one made for it was cut before its
+// words: of two links between the same two entries only the first came back.
+await test("every tie between the same two entries comes through a file: a membership held twice, and a former lord who is an enemy now", () => {
+  const twice = [
+    link(mira, reed, "formerly member of", { rank: "Page", past: { since: "1203", until: "1210" } }),
+    link(mira, reed, "formerly member of", { rank: "Warden", past: { since: "1230", until: "1240" } }),
+    link(reed, crown, "formerly serves", { past: { until: "1210" } }),
+    link(reed, crown, "enemy of", { veracity: "hidden" }),
+    link(tam, reed, "member of"),
+  ];
+  ties(...twice);
+  const file = () => readWorldForge(JSON.parse(JSON.stringify(exportWorldForge(world.campaignId))));
+  const ofShop = (id) => {
+    const { doc, entities } = worldView(id);
+    const names = new Map(entities.map((entity) => [entity.ref, entity.name]));
+    return doc.links.map((entry) => `${names.get(entry.from)} ${entry.label} ${names.get(entry.to)} ${entry.rank} ${entry.past?.until ?? ""} ${entry.veracity}`).sort();
+  };
+  const shop = createWorkshop(world.owner.id, { title: "Held twice" }).id;
+  applyWorldImport(shop, { id: world.owner.id }, file());
+  assert.deepEqual(ofShop(shop), ofShop(world.campaignId));
+  assert.equal(ofShop(shop).length, 5);
+  const again = applyWorldImport(shop, { id: world.owner.id }, file());
+  assert.deepEqual([again.links, again.linksUpdated, again.linksRemoved, again.conflicts], [0, 0, 0, []], "a second import of the same file changes nothing");
+});
+
+await test("a second tie written at the source later finds the first one again: an edit made here and what the party has learned stay on the link they were made on", () => {
+  const file = () => readWorldForge(JSON.parse(JSON.stringify(exportWorldForge(world.campaignId))));
+  const shop = createWorkshop(world.owner.id, { title: "Grown since" }).id;
+  ties(link(reed, crown), link(tam, crown, "serves"));
+  applyWorldImport(shop, { id: world.owner.id }, file());
+  // The party learns one, and the author ends the other here.
+  const doc = getWorldDoc(shop);
+  const names = new Map(worldEntities(shop).map((entity) => [entity.ref, entity.name]));
+  const byName = (name) => doc.links.find((entry) => names.get(entry.from) === name);
+  byName("The Reed Clan").partyKnows = true;
+  byName("Tam").label = "formerly serves";
+  saveWorldDoc(shop, doc);
+  ties(link(reed, crown), link(reed, crown, "enemy of", { veracity: "hidden" }), link(tam, crown, "serves"), link(tam, crown, "fears"));
+  const out = applyWorldImport(shop, { id: world.owner.id }, file());
+  assert.deepEqual([out.links, out.linksRemoved, out.conflicts], [2, 0, []]);
+  assert.deepEqual(
+    getWorldDoc(shop).links.map((entry) => `${names.get(entry.from)} ${entry.label}${entry.partyKnows ? ", known" : ""}`).sort(),
+    ["Tam fears", "Tam formerly serves", "The Reed Clan enemy of", "The Reed Clan serves, known"],
+  );
 });
 
 // ---- a world with none of it ------------------------------------------------

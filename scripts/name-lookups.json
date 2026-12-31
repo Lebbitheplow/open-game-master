@@ -4885,6 +4885,7 @@
     "lib/db/npc-story-names.ts#partial": [["identity",1,"introducedInStory: a stored passage still holds the line in which a person gave their name; the speaker is an id"]],
     "lib/pdf/character-sheet-pdf.ts#whole": [["identity",1,"a ritual book's spells left out of the spell list by whole name, since the book prints on its own"]],
     "lib/worldforge/formerly.ts#partial": [["pattern",1,"whether a link's words open with the fixed word \"formerly\" (the mark of a tie that has ended), by textKey; a link's wording, no record's name"]],
+    "lib/worldforge/formerly.ts#whole-single": [["key",1,"whether a link's words in the editor are still the ones it was opened with; a link's own wording, no record's name"]],
     "lib/world/subject-logic.ts#whole": [["key",1,"the fixed link word that names a homeland (homeland is), by textKey; no record's name is read"]],
     "lib/worldforge/culture-ties.ts#whole": [["key",1,"the fixed link word that names a culture (culture is), by textKey; no record's name is read"]],
     "lib/worldforge/culture-ties.ts#fallback": [["key",1,"someone's first culture: the link its author marked, else the culture that comes first by name (the rule a group's serves ties follow); links by ref, no record's name is looked up"]],

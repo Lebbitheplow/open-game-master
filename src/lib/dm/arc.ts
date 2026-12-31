@@ -111,6 +111,9 @@ import { notePlanningDone, notePlanningFailed } from "@/lib/dm/arc-planning";
 import { heroLine, sequelProblems, strangersProblems } from "@/lib/dm/arc-story-logic";
 import type { SagaPlan } from "@/lib/dm/arc-logic";
 import { listFactions } from "@/lib/db/factions";
+import { getWorldDoc } from "@/lib/db/world-forge";
+import { canonAdmits } from "@/lib/worldforge/canon";
+import { refOf } from "@/lib/worldforge/model";
 import {
   nextPartBegun,
   partNow,
@@ -182,8 +185,17 @@ function worldContext(campaignId: string): string {
 // The factions on record, so that a villain who is a group is one of them by
 // name and never a second one beside it.
 function factionLine(campaignId: string): string {
-  const factions = listFactions(campaignId).filter((faction) => faction.kind !== "deity").slice(0, 12);
-  return factions.length ? `Factions of this world, by their exact names: ${factions.map((faction) => `${faction.name}${faction.goal ? ` (${faction.goal.slice(0, 120)})` : ""}`).join("; ")}.` : "";
+  const { entries } = getWorldDoc(campaignId);
+  // One its author retired is history, never a villain to come; one the
+  // party has not heard of may be, and is said to be so.
+  const factions = listFactions(campaignId)
+    .filter((faction) => faction.kind !== "deity" && canonAdmits(entries[refOf("faction", faction.id)]?.canon ?? "canon", "play"))
+    .slice(0, 12);
+  const said = factions.map((faction) => {
+    const aside = [faction.hidden ? "the party has not heard of it" : "", faction.goal.slice(0, 120)].filter(Boolean).join("; ");
+    return aside ? `${faction.name} (${aside})` : faction.name;
+  });
+  return said.length ? `Factions of this world, by their exact names: ${said.join("; ")}.` : "";
 }
 
 // The premise, world and pace the table set, for every pass after the first
