@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { readStored } from "@/lib/safe-storage";
 import type { AmbienceState } from "@/lib/ambience/logic";
+import { listIsOld, SONG_LAYERS, type TableSongs } from "@/lib/ambience/table-song-logic";
 import type { LoopPoints } from "@/lib/ambience/loop-points-logic";
 import { AmbiencePlayer, type AmbienceLayerName, type PlayerSnapshot } from "@/lib/ambience/player";
 import { registerOutput, releaseOutput } from "@/lib/audio-devices";
@@ -245,6 +246,19 @@ export function useAmbienceAudio(
       refresh();
     }
   }, [enabled, unlisted, refresh]);
+  // Or the table went on to a song this list has somewhere else.
+  const songsRef = useRef<{ songs?: TableSongs; bed: string | null; music: string | null }>({ bed: null, music: null });
+  useEffect(() => {
+    const before = songsRef.current;
+    songsRef.current = ambience;
+    const old = SONG_LAYERS.some((layer) => {
+      const cueId = ambience[layer];
+      return cueId && cueId === before[layer] && listIsOld(before.songs?.[layer], ambience.songs?.[layer], (tracks?.[cueId] ?? []).map((take) => take.url));
+    });
+    if (enabled && old) {
+      refresh();
+    }
+  }, [enabled, ambience, tracks, refresh]);
 
   useEffect(() => {
     playerRef.current?.setLevels({ master: volume, bed: bedLevel, music: musicLevel, muted });
