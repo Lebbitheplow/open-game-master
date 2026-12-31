@@ -18807,7 +18807,24 @@
     "{name}'s favour with {god} fell: {text}": "{name} karakterinin {god} katındaki teveccühü düştü: {text}",
     "Whoever did it is not a character of this campaign. Pick again.": "Bunu yapan bu kampanyanın bir karakteri değil. Yeniden seçin.",
     "That faction is not in this campaign. Pick again.": "O hizip bu kampanyada yok. Yeniden seçin.",
-    "That change could not be read.": "O değişiklik okunamadı."
+    "That change could not be read.": "O değişiklik okunamadı.",
+    "Sentinel: its speed is 0 for the rest of the turn": "Sentinel: sıranın geri kalanında hızı 0",
+    "{name} has half cover: +2 AC": "{name} yarım siperde: +2 ZS",
+    "{name} has three-quarters cover: +5 AC": "{name} dörtte üç siperde: +5 ZS",
+    "Sneak Attack: +{count}d6": "Sinsi Saldırı: +{count}d6",
+    "Sneak Attack: +{count}d6 ({feature}: +{bonus}d6)": "Sinsi Saldırı: +{count}d6 ({feature}: +{bonus}d6)",
+    "Divine Smite (level {level} slot): +{count}d8 radiant": "İlahi Darbe ({level}. seviye yuva): +{count}d8 ışıltılı",
+    "Divine Smite (level {level} slot): +{count}d8 radiant, against an undead or fiend": "İlahi Darbe ({level}. seviye yuva): +{count}d8 ışıltılı, yaşayan ölüye veya iblise karşı",
+    "Divine Smite: no level {level} slot left, so the hit lands without it": "İlahi Darbe: {level}. seviye yuva kalmadı, bu yüzden vuruş onsuz isabet ediyor",
+    "Great Weapon Fighting: rerolling damage dice of {count} or less": "Büyük Silahla Dövüş: {count} veya altındaki hasar zarları yeniden atılıyor",
+    "resistant to {type} damage: halved": "{type} hasarına dirençli: yarıya indi",
+    "{name} is resistant to {type} damage: halved": "{name}, {type} hasarına dirençli: yarıya indi",
+    "{weapon}: {name} makes the {save} save ({roll} vs DC {dc})": "{weapon}: {name} {save} kurtarışında başarılı olur ({roll}, ZS {dc})",
+    "{weapon}: {name} fails the {save} save ({roll} vs DC {dc})": "{weapon}: {name} {save} kurtarışında başarısız olur ({roll}, ZS {dc})",
+    "{weapon}: {name} fails the {save} save (automatic failure)": "{weapon}: {name} {save} kurtarışında başarısız olur (otomatik başarısızlık)",
+    "{weapon}: {name} is {condition} (escape DC {dc}, until the grapple ends)": "{weapon}: {name} artık {condition} (Kurtulma ZS {dc}, yakalama sona erene kadar)",
+    "{weapon}: {name} is {condition} (it saves again at the end of each of its turns)": "{weapon}: {name} artık {condition} (her sırasının sonunda yeniden kurtarış atar)",
+    "{weapon}: {name} is {condition}": "{weapon}: {name} artık {condition}"
   },
   "contexts": {
     "Surface": {

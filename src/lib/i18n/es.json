@@ -18807,7 +18807,24 @@
     "{name}'s favour with {god} fell: {text}": "El favor de {name} ante {god} bajó: {text}",
     "Whoever did it is not a character of this campaign. Pick again.": "Quien lo hizo no es un personaje de esta campaña. Elige otra vez.",
     "That faction is not in this campaign. Pick again.": "Esa facción no está en esta campaña. Elige otra vez.",
-    "That change could not be read.": "No se pudo leer ese cambio."
+    "That change could not be read.": "No se pudo leer ese cambio.",
+    "Sentinel: its speed is 0 for the rest of the turn": "Centinela: su velocidad es 0 durante el resto del turno",
+    "{name} has half cover: +2 AC": "{name} tiene media cobertura: +2 a la CA",
+    "{name} has three-quarters cover: +5 AC": "{name} tiene cobertura de tres cuartos: +5 a la CA",
+    "Sneak Attack: +{count}d6": "Ataque furtivo: +{count}d6",
+    "Sneak Attack: +{count}d6 ({feature}: +{bonus}d6)": "Ataque furtivo: +{count}d6 ({feature}: +{bonus}d6)",
+    "Divine Smite (level {level} slot): +{count}d8 radiant": "Castigo divino (espacio de nivel {level}): +{count}d8 radiante",
+    "Divine Smite (level {level} slot): +{count}d8 radiant, against an undead or fiend": "Castigo divino (espacio de nivel {level}): +{count}d8 radiante, contra un muerto viviente o un infernal",
+    "Divine Smite: no level {level} slot left, so the hit lands without it": "Castigo divino: no queda ningún espacio de nivel {level}, así que el golpe impacta sin él",
+    "Great Weapon Fighting: rerolling damage dice of {count} or less": "Lucha con armas a dos manos: se vuelven a tirar los dados de daño de {count} o menos",
+    "resistant to {type} damage: halved": "resistencia al daño de {type}: reducido a la mitad",
+    "{name} is resistant to {type} damage: halved": "{name} es resistente al daño de {type}: reducido a la mitad",
+    "{weapon}: {name} makes the {save} save ({roll} vs DC {dc})": "{weapon}: {name} supera la salvación de {save} ({roll} contra CD {dc})",
+    "{weapon}: {name} fails the {save} save ({roll} vs DC {dc})": "{weapon}: {name} falla la salvación de {save} ({roll} contra CD {dc})",
+    "{weapon}: {name} fails the {save} save (automatic failure)": "{weapon}: {name} falla la salvación de {save} (fallo automático)",
+    "{weapon}: {name} is {condition} (escape DC {dc}, until the grapple ends)": "{weapon}: {name} está {condition} (CD para escapar {dc}, hasta que termine el agarre)",
+    "{weapon}: {name} is {condition} (it saves again at the end of each of its turns)": "{weapon}: {name} está {condition} (vuelve a salvar al final de cada uno de sus turnos)",
+    "{weapon}: {name} is {condition}": "{weapon}: {name} está {condition}"
   },
   "contexts": {
     "Surface": {

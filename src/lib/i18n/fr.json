@@ -18807,7 +18807,24 @@
     "{name}'s favour with {god} fell: {text}": "La faveur de {god} envers {name} décline : {text}",
     "Whoever did it is not a character of this campaign. Pick again.": "Le personnage désigné ne fait plus partie de cette campagne. Choisis à nouveau.",
     "That faction is not in this campaign. Pick again.": "Cette faction ne fait plus partie de cette campagne. Choisis à nouveau.",
-    "That change could not be read.": "Ce changement n’a pas pu être lu."
+    "That change could not be read.": "Ce changement n’a pas pu être lu.",
+    "Sentinel: its speed is 0 for the rest of the turn": "Sentinelle : la vitesse de la cible est de 0 jusqu’à la fin du tour",
+    "{name} has half cover: +2 AC": "{name} bénéficie d’un abri partiel : +2 à la CA",
+    "{name} has three-quarters cover: +5 AC": "{name} bénéficie d’un abri supérieur : +5 à la CA",
+    "Sneak Attack: +{count}d6": "Attaque sournoise : +{count}d6",
+    "Sneak Attack: +{count}d6 ({feature}: +{bonus}d6)": "Attaque sournoise : +{count}d6 ({feature} : +{bonus}d6)",
+    "Divine Smite (level {level} slot): +{count}d8 radiant": "Châtiment divin (emplacement de niveau {level}) : +{count}d8 dégâts radiants",
+    "Divine Smite (level {level} slot): +{count}d8 radiant, against an undead or fiend": "Châtiment divin (emplacement de niveau {level}) : +{count}d8 dégâts radiants, contre un mort-vivant ou un fiélon",
+    "Divine Smite: no level {level} slot left, so the hit lands without it": "Châtiment divin : il ne reste aucun emplacement de niveau {level}, le coup touche donc sans ce bonus",
+    "Great Weapon Fighting: rerolling damage dice of {count} or less": "Armes à deux mains : relance des dés de dégâts de {count} ou moins",
+    "resistant to {type} damage: halved": "résistance aux dégâts de type {type} : réduits de moitié",
+    "{name} is resistant to {type} damage: halved": "{name} résiste aux dégâts de type {type} : réduits de moitié",
+    "{weapon}: {name} makes the {save} save ({roll} vs DC {dc})": "{weapon} : {name} réussit son jet de sauvegarde de {save} ({roll} contre DD {dc})",
+    "{weapon}: {name} fails the {save} save ({roll} vs DC {dc})": "{weapon} : {name} rate son jet de sauvegarde de {save} ({roll} contre DD {dc})",
+    "{weapon}: {name} fails the {save} save (automatic failure)": "{weapon} : {name} rate son jet de sauvegarde de {save} (échec automatique)",
+    "{weapon}: {name} is {condition} (escape DC {dc}, until the grapple ends)": "{weapon} : {name} subit l’état « {condition} » (DD {dc} pour se libérer, jusqu’à la fin de la lutte)",
+    "{weapon}: {name} is {condition} (it saves again at the end of each of its turns)": "{weapon} : {name} subit l’état « {condition} » (nouveau jet de sauvegarde à la fin de chacun de ses tours)",
+    "{weapon}: {name} is {condition}": "{weapon} : {name} subit l’état « {condition} »"
   },
   "contexts": {
     "Surface": {

@@ -25934,7 +25934,24 @@
     "{name}'s favour with {god} fell: {text}": "Благосклонность божества ({god}) к персонажу {name} падает: {text}",
     "Whoever did it is not a character of this campaign. Pick again.": "Тот, кто это сделал, не персонаж этой кампании. Выберите ещё раз.",
     "That faction is not in this campaign. Pick again.": "Этой фракции нет в этой кампании. Выберите ещё раз.",
-    "That change could not be read.": "Это изменение не удалось прочитать."
+    "That change could not be read.": "Это изменение не удалось прочитать.",
+    "Sentinel: its speed is 0 for the rest of the turn": "Страж: скорость цели равна 0 до конца хода",
+    "{name} has half cover: +2 AC": "{name} получает укрытие наполовину: +2 КД",
+    "{name} has three-quarters cover: +5 AC": "{name} получает укрытие на три четверти: +5 КД",
+    "Sneak Attack: +{count}d6": "Скрытая атака: +{count}d6",
+    "Sneak Attack: +{count}d6 ({feature}: +{bonus}d6)": "Скрытая атака: +{count}d6 ({feature}: +{bonus}d6)",
+    "Divine Smite (level {level} slot): +{count}d8 radiant": "Божественная кара (ячейка {level}-го уровня): +{count}d8 излучением",
+    "Divine Smite (level {level} slot): +{count}d8 radiant, against an undead or fiend": "Божественная кара (ячейка {level}-го уровня): +{count}d8 излучением, против нежити или исчадия",
+    "Divine Smite: no level {level} slot left, so the hit lands without it": "Божественная кара: ячеек {level}-го уровня не осталось, поэтому удар попадает без неё",
+    "Great Weapon Fighting: rerolling damage dice of {count} or less": "Бой большим оружием: переброс костей урона с результатом {count} или меньше",
+    "resistant to {type} damage: halved": "сопротивление урону ({type}): урон уменьшен вдвое",
+    "{name} is resistant to {type} damage: halved": "{name} имеет сопротивление урону ({type}): урон уменьшен вдвое",
+    "{weapon}: {name} makes the {save} save ({roll} vs DC {dc})": "{weapon}: {name} преуспевает в спасброске {save} ({roll} против Сл {dc})",
+    "{weapon}: {name} fails the {save} save ({roll} vs DC {dc})": "{weapon}: {name} проваливает спасбросок {save} ({roll} против Сл {dc})",
+    "{weapon}: {name} fails the {save} save (automatic failure)": "{weapon}: {name} проваливает спасбросок {save} (автоматический провал)",
+    "{weapon}: {name} is {condition} (escape DC {dc}, until the grapple ends)": "{weapon}: {name} находится в состоянии {condition} (Сл высвобождения {dc}, пока не окончится захват)",
+    "{weapon}: {name} is {condition} (it saves again at the end of each of its turns)": "{weapon}: {name} находится в состоянии {condition} (повторный спасбросок в конце каждого своего хода)",
+    "{weapon}: {name} is {condition}": "{weapon}: {name} находится в состоянии {condition}"
   },
   "contexts": {
     "Home": {

@@ -8,9 +8,9 @@
 // engine's English, so a new engine sentence shows as written until it is
 // added here.
 
-import { damageTypeWord } from "@/lib/dm/damage-logic";
 import { translateZoneNote } from "@/lib/battlemap/zone-note-words";
 import type { WordsT } from "@/lib/battlemap/zone-words";
+import { landedWords } from "@/lib/i18n/line-readers";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
 
@@ -23,15 +23,9 @@ type T = (key: string, vars?: Record<string, string | number>) => string;
 const OPPORTUNITY =
   /^(.+?) takes an opportunity attack as (.+?) pulls away(?: with (.+?))?(?:: (a critical hit|hit) for (\d+) damage(?: \(((?:[^()]|\([^()]*\))*)\))?| and misses \((\d+) vs AC (\d+)\))\.(?= |$)/;
 
-// What landed by type (pc-damage.ts damageByType: "7 slashing, 3 fire
-// (resistant to fire damage: halved)"): the type is a word of the rules, what
-// a defense did to it stays as written.
-const typed = (t: WordsT, detail: string): string =>
-  detail.replace(/(?<=^|, )(\d+) ([a-z]+)(?=, | \(|$)/g, (_, amount: string, type: string) => `${amount} ${damageTypeWord(type, t.locale ?? "en")}`);
-
 function opportunityLead(t: WordsT, m: RegExpExecArray): string {
   const [, attacker, walker, owner, outcome, damage, landed, roll, ac] = m;
-  const detail = landed === undefined ? undefined : typed(t, landed);
+  const detail = landed === undefined ? undefined : landedWords(t, landed);
   if (roll !== undefined) {
     return owner
       ? t("{attacker} takes an opportunity attack as {walker} pulls away with {owner} and misses ({roll} vs AC {ac}).", { attacker, walker, owner, roll, ac })

@@ -18807,7 +18807,24 @@
     "{name}'s favour with {god} fell: {text}": "Die Gunst von {god} gegenüber {name} sank: {text}",
     "Whoever did it is not a character of this campaign. Pick again.": "Wer das getan hat, ist kein Charakter dieser Kampagne. Wähle erneut.",
     "That faction is not in this campaign. Pick again.": "Diese Fraktion ist nicht in dieser Kampagne. Wähle erneut.",
-    "That change could not be read.": "Diese Änderung konnte nicht gelesen werden."
+    "That change could not be read.": "Diese Änderung konnte nicht gelesen werden.",
+    "Sentinel: its speed is 0 for the rest of the turn": "Wächter: Bewegungsrate 0 für den Rest des Zuges",
+    "{name} has half cover: +2 AC": "{name} hat Halbdeckung: +2 RK",
+    "{name} has three-quarters cover: +5 AC": "{name} hat Dreivierteldeckung: +5 RK",
+    "Sneak Attack: +{count}d6": "Hinterhältiger Angriff: +{count}d6",
+    "Sneak Attack: +{count}d6 ({feature}: +{bonus}d6)": "Hinterhältiger Angriff: +{count}d6 ({feature}: +{bonus}d6)",
+    "Divine Smite (level {level} slot): +{count}d8 radiant": "Göttliches Niederstrecken (Zauberplatz der Stufe {level}): +{count}d8 gleißend",
+    "Divine Smite (level {level} slot): +{count}d8 radiant, against an undead or fiend": "Göttliches Niederstrecken (Zauberplatz der Stufe {level}): +{count}d8 gleißend, gegen einen Untoten oder Unhold",
+    "Divine Smite: no level {level} slot left, so the hit lands without it": "Göttliches Niederstrecken: kein Zauberplatz der Stufe {level} übrig, der Treffer erfolgt ohne es",
+    "Great Weapon Fighting: rerolling damage dice of {count} or less": "Kampf mit großen Waffen: Schadenswürfel mit {count} oder weniger werden neu geworfen",
+    "resistant to {type} damage: halved": "resistent gegen {type}-Schaden: halbiert",
+    "{name} is resistant to {type} damage: halved": "{name} ist resistent gegen {type}-Schaden: halbiert",
+    "{weapon}: {name} makes the {save} save ({roll} vs DC {dc})": "{weapon}: {name} schafft den {save}-Rettungswurf ({roll} gegen SG {dc})",
+    "{weapon}: {name} fails the {save} save ({roll} vs DC {dc})": "{weapon}: {name} misslingt der {save}-Rettungswurf ({roll} gegen SG {dc})",
+    "{weapon}: {name} fails the {save} save (automatic failure)": "{weapon}: {name} misslingt der {save}-Rettungswurf (automatischer Fehlschlag)",
+    "{weapon}: {name} is {condition} (escape DC {dc}, until the grapple ends)": "{weapon}: {name} ist {condition} (SG zum Entkommen {dc}, bis das Packen endet)",
+    "{weapon}: {name} is {condition} (it saves again at the end of each of its turns)": "{weapon}: {name} ist {condition} (neuer Rettungswurf am Ende jedes eigenen Zuges)",
+    "{weapon}: {name} is {condition}": "{weapon}: {name} ist {condition}"
   },
   "contexts": {
     "Transcript": {

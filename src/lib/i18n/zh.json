@@ -18832,7 +18832,24 @@
     "{name}'s favour with {god} fell: {text}": "{name}在{god}处的恩宠下降：{text}",
     "Whoever did it is not a character of this campaign. Pick again.": "做这件事的不是本战役中的角色。请重新选择。",
     "That faction is not in this campaign. Pick again.": "该势力不在本战役中。请重新选择。",
-    "That change could not be read.": "无法读取该项更改。"
+    "That change could not be read.": "无法读取该项更改。",
+    "Sentinel: its speed is 0 for the rest of the turn": "哨兵：本回合剩余时间内其速度为 0",
+    "{name} has half cover: +2 AC": "{name}有半身掩护：+2 AC",
+    "{name} has three-quarters cover: +5 AC": "{name}有四分之三掩护：+5 AC",
+    "Sneak Attack: +{count}d6": "偷袭：+{count}d6",
+    "Sneak Attack: +{count}d6 ({feature}: +{bonus}d6)": "偷袭：+{count}d6（{feature}：+{bonus}d6）",
+    "Divine Smite (level {level} slot): +{count}d8 radiant": "神圣惩击（{level} 环法术位）：+{count}d8 光耀",
+    "Divine Smite (level {level} slot): +{count}d8 radiant, against an undead or fiend": "神圣惩击（{level} 环法术位）：+{count}d8 光耀，对抗亡灵或邪魔",
+    "Divine Smite: no level {level} slot left, so the hit lands without it": "神圣惩击：没有剩余的 {level} 环法术位，本次命中不附加惩击",
+    "Great Weapon Fighting: rerolling damage dice of {count} or less": "巨武器战斗：重掷点数为 {count} 或更低的伤害骰",
+    "resistant to {type} damage: halved": "对{type}伤害具有抗性：减半",
+    "{name} is resistant to {type} damage: halved": "{name}对{type}伤害具有抗性：减半",
+    "{weapon}: {name} makes the {save} save ({roll} vs DC {dc})": "{weapon}：{name}的{save}豁免成功（{roll} 对抗 DC {dc}）",
+    "{weapon}: {name} fails the {save} save ({roll} vs DC {dc})": "{weapon}：{name}的{save}豁免失败（{roll} 对抗 DC {dc}）",
+    "{weapon}: {name} fails the {save} save (automatic failure)": "{weapon}：{name}的{save}豁免失败（自动失败）",
+    "{weapon}: {name} is {condition} (escape DC {dc}, until the grapple ends)": "{weapon}：{name}陷入{condition}状态（挣脱 DC {dc}，直到擒抱结束）",
+    "{weapon}: {name} is {condition} (it saves again at the end of each of its turns)": "{weapon}：{name}陷入{condition}状态（在其每个回合结束时再次豁免）",
+    "{weapon}: {name} is {condition}": "{weapon}：{name}陷入{condition}状态"
   },
   "contexts": {
     "Surface": {

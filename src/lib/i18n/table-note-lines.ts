@@ -14,8 +14,10 @@
 import { conditionWord } from "@/lib/battlemap/hand-display";
 import { healthStateLabel, type HealthState } from "@/lib/bestiary/health";
 import { contentName, type FrNamesTable } from "@/lib/content/names";
+import { DAMAGE_TYPES, damageTypeWord } from "@/lib/dm/damage-logic";
 import { compileLine, type CompiledLine, type EngineLine } from "@/lib/i18n/line-patterns";
 import type { LineT } from "@/lib/i18n/line-readers";
+import { featureWord, TURN_FEATURES } from "@/lib/i18n/turn-note-lines";
 import type { Locale } from "@/lib/i18n/translate";
 import { pluralOf } from "@/lib/messages-logic";
 import { coinLabel } from "@/lib/srd/currency";
@@ -275,6 +277,29 @@ export const TABLE_PHRASES = {
     "{name} parries (its reaction): +{bonus} AC turns {roll} against AC {ac} into a miss",
     "{name} casts Shield (its reaction): +5 AC until its next turn turns {roll} against AC {ac} into a miss",
     "{name} casts Shield (its reaction, a level-{level} slot): +5 AC until its next turn turns {roll} against AC {ac} into a miss",
+    // opportunity-strike.ts, pc-attack-damage.ts, pc-attack-riders.ts. The
+    // first row that fits is the one read, so the widest come last.
+    "Sentinel: its speed is 0 for the rest of the turn",
+    "{name} has half cover: +2 AC",
+    "{name} has three-quarters cover: +5 AC",
+    "Sneak Attack: +{count}d6",
+    "Sneak Attack: +{count}d6 ({feature}: +{bonus}d6)",
+    "Divine Smite (level {level} slot): +{count}d8 radiant",
+    "Divine Smite (level {level} slot): +{count}d8 radiant, against an undead or fiend",
+    "Divine Smite: no level {level} slot left, so the hit lands without it",
+    "Great Weapon Fighting: rerolling damage dice of {count} or less",
+    // damage-logic.ts, pc-damage.ts
+    "resistant to {type} damage: halved",
+    "{name} is resistant to {type} damage: halved",
+    // foe-falls.ts, feature-hooks.ts
+    "{feature}: {name} gains {hp} temporary hit points.",
+    // natural-onhit.ts
+    "{weapon}: {name} makes the {save} save ({roll} vs DC {dc})",
+    "{weapon}: {name} fails the {save} save ({roll} vs DC {dc})",
+    "{weapon}: {name} fails the {save} save (automatic failure)",
+    "{weapon}: {name} is {condition} (escape DC {dc}, until the grapple ends)",
+    "{weapon}: {name} is {condition} (it saves again at the end of each of its turns)",
+    "{weapon}: {name} is {condition}",
   ],
   // Who gains nothing from a long rest (rest-benefits.ts).
   resting: [
@@ -303,6 +328,8 @@ const SHAPES: Readonly<Record<string, string>> = {
   why: "turned|fleeing|falling back|broken",
   cause: "damage|combat|fear",
   save: "[A-Z]{3}",
+  // Listed: "resistant to all damage" names no type.
+  type: DAMAGE_TYPES.join("|"),
   square: "\\(\\d+,\\d+\\)",
   check: "[A-Z][A-Za-z ]+?",
   when: "\\d\\d:\\d\\d(?: tomorrow| on [^.\\n]+?)?",
@@ -396,6 +423,10 @@ function conditionsWords(value: string, t: LineT, locale: Locale): string | null
   return words.includes(null) ? null : words.join(t(" and "));
 }
 
+// The features the engine names in a blow's notes. Any other is an author's
+// and keeps its name.
+const BLOW_FEATURES = new Set([...TURN_FEATURES, "Eye for Weakness"]);
+
 // "a barrel" on the board: the object's or the creature's name without the
 // article, which the reader's language would give another form.
 const bare = (value: string) => value.replace(/^an? /i, "");
@@ -461,6 +492,10 @@ function shownSlot(slot: string, value: string, t: LineT, locale: Locale): strin
       return bare(value);
     case "condition":
       return conditionsWords(value, t, locale);
+    case "type":
+      return damageTypeWord(value, locale);
+    case "feature":
+      return BLOW_FEATURES.has(value) ? featureWord(value, t, locale) : value;
     case "save":
       return t(value);
     case "check":
@@ -508,6 +543,16 @@ function blowNotes(value: string, t: LineT, locale: Locale): string {
     at = Math.max(end, at + 1);
   }
   return apart(parts, t);
+}
+
+// What landed of a blow on a character, by type (pc-damage.ts damageByType:
+// "7 slashing, 3 fire (resistant to fire damage: halved)"), or what a defense
+// did to the whole of it ("Kara is resistant to fire damage: halved").
+export function tableLanded(t: LineT, detail: string): string {
+  const locale = t.locale ?? "en";
+  return blowNotes(detail, t, locale)
+    .replace(/(?<=^|, )(\d+) ([a-z]+)(?=, | \(|$)/g, (_, amount: string, type: string) => `${amount} ${damageTypeWord(type, locale)}`)
+    .replace(/(?<=\()[^()]+(?=\))/g, (note) => blowNotes(note, t, locale));
 }
 
 // The line in the reader's language, or null when a slot holds what the engine

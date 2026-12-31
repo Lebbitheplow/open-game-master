@@ -233,7 +233,7 @@ function tables(): CompiledLine[] {
 
 // A class feature by its name, without the resource it spends: a chip's, the rules table's row (keyed
 // "class:feature"), then the catalog, for the names no table has.
-function featureWord(feature: string, t: LineT, locale: Locale): string {
+export function featureWord(feature: string, t: LineT, locale: Locale): string {
   const name = feature.replace(/^Channel Divinity: /, "");
   const chip = chipName(name, locale);
   if (chip !== name) return chip;

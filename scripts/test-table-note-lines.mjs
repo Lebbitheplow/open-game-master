@@ -20,6 +20,7 @@ const { inMetres, readsMetres } = await import("../src/lib/i18n/distance.ts");
 const { translate, installCatalog } = await import("../src/lib/i18n/translate.ts");
 const { pluralOf } = await import("../src/lib/messages-logic.ts");
 const { contentName } = await import("../src/lib/content/names.ts");
+const { damageTypeWord } = await import("../src/lib/dm/damage-logic.ts");
 const { conditionWord } = await import("../src/lib/battlemap/hand-display.ts");
 const { coinLabel } = await import("../src/lib/srd/currency.ts");
 const { attackLine } = await import("../src/lib/dm/turn-lines-logic.ts");
@@ -30,6 +31,7 @@ const { letGoNote, timedOutNote } = await import("../src/lib/dm/opportunity-ask-
 const { helpLine } = await import("../src/lib/dm/help-claim-logic.ts");
 const { failLine } = await import("../src/lib/dm/long-casting-logic.ts");
 const { describeMount } = await import("../src/lib/srd/mounts.ts");
+const { featureWord } = await import("../src/lib/i18n/turn-note-lines.ts");
 const { translateSystemNote } = await import("../src/app/campaigns/[campaignId]/MessageParts.tsx");
 
 const LOCALES = ["fr", "es", "de", "zh", "tr", "ru"];
@@ -78,13 +80,14 @@ const SAMPLE = {
   name: "Sera", names: "Fern", target: "Bram", attacker: "Goblin 1", helper: "Kara", mount: "Dapple", caster: "Ilvane", owner: "Tovin", other: "Worm 1",
   part: "Winch", place: "Low Hall", trap: "ashfall snare", monster: "an Ashfall Beast", object: "ashen urn", look: "an ashen door",
   item: "Ashen Loop", form: "Ashen Crown", weapon: "Ashen Claw", ammo: "Ashen Darts", spell: "Ashfall Hymn", shop: "The Ashen Cup", price: "3 gp 5 sp", counter: "oaths",
-  feature: "Ashen Ward", save: "WIS", check: "Perception", square: "(3,4)", when: "07:30", why: "turned", cause: "damage", condition: "prone",
+  feature: "Ashen Ward", type: "fire", save: "WIS", check: "Perception", square: "(3,4)", when: "07:30", why: "turned", cause: "damage", condition: "prone",
   mapError: "the tide turned", who: "Fern (the tide turned)", text: "the tide turned", phase: "Ashen Wrath", tail: "The tide turned.",
   fight: "Ashfall", title: "The Low Road", heroes: "Fern", allies: "Moss", date: "2027-01-02", party: "the tide turned", foes: "Goblin 1", parry: "the tide turned", order: "Fern 12", dice: "d20: 4",
 };
 const inLanguage = (locale) => ({
   ...SAMPLE,
   save: translate(locale, "WIS"),
+  type: damageTypeWord("fire", locale),
   check: translate(locale, "Perception"),
   why: expected(locale, "turned"),
   cause: expected(locale, "set off by damage"),
@@ -178,6 +181,10 @@ const VERB = '${names.length === 1 ? "fights" : "fight"} it';
 const BESIDE = [" beside them`", '"the AI GM runs the enemies" : "you run the enemies"'];
 const TURNS = "${why}: it ${dashed.error ? \"runs\" : \"takes the Dash action and runs\"}${unseen ? \"\" : ` to ${";
 const PIECES = {
+  " has half cover: +2 AC": ['has ${cover === 2 ? "half" : "three-quarters"} cover: +${cover} AC`'],
+  " has three-quarters cover: +5 AC": ['has ${cover === 2 ? "half" : "three-quarters"} cover: +${cover} AC`'],
+  "d8 radiant, against an undead or fiend": [' slot): +${dice}d8 radiant${undeadOrFiend ? ", against an undead or fiend"'],
+  " save (automatic failure)": ['${saved ? "makes" : "fails"} the ${onHit.save.toUpperCase()} save (${save.autoFailed ? "automatic failure"'],
   " casts Shield (its reaction, a level-": [" casts Shield (its reaction${cost.slot ? `, a level-${cost.slot} slot`"],
   " slot): +5 AC until its next turn turns ": ["): +5 AC until its next turn turns "],
   " casts Shield (its reaction): +5 AC until its next turn turns ": ["): +5 AC until its next turn turns "],
@@ -423,14 +430,11 @@ test("a character's opportunity attack on an enemy reads with its notes and how 
       [`${lead} 7 damage. It is now near death.`, `${expected(locale, `${CATCHES} {damage} damage.`, vars)} ${now("near death")}`],
       [`${lead} a critical hit, 7 damage. Goblin 1 drops.`, `${expected(locale, `${CATCHES} a critical hit, {damage} damage.`, vars)} ${drops}`],
       // A note no table knows, brackets and all, stays as written.
-      [`${lead} 7 damage (Bite: Goblin 1 fails the STR save (9 vs DC 11); the tide turned). It is now wounded.`, `${expected(locale, `${CATCHES} {damage} damage ({notes}).`, { ...vars, notes: "Bite: Goblin 1 fails the STR save (9 vs DC 11); the tide turned" })} ${now("wounded")}`],
-      ...TABLE_PHRASES.blow.map((line) => {
-        const said = { name: "Goblin 1", bonus: 2, level: 1, roll: 17, ac: 15 };
-        return [
-          `St. Orla swings at Goblin 1 as it breaks away and misses (17 vs AC 15; ${fill(line, said)}).`,
-          expected(locale, "{name} swings at {target} as it breaks away and misses ({roll} vs AC {ac}; {parry}).", { ...vars, roll: 17, ac: 15, parry: expected(locale, line, said) }),
-        ];
-      }),
+      [`${lead} 7 damage (Bite: Goblin 1 is immune to being prone (by its nature); the tide turned). It is now wounded.`, `${expected(locale, `${CATCHES} {damage} damage ({notes}).`, { ...vars, notes: "Bite: Goblin 1 is immune to being prone (by its nature); the tide turned" })} ${now("wounded")}`],
+      ...TABLE_PHRASES.blow.map((line) => [
+        `St. Orla swings at Goblin 1 as it breaks away and misses (17 vs AC 15; ${fill(line)}).`,
+        expected(locale, "{name} swings at {target} as it breaks away and misses ({roll} vs AC {ac}; {parry}).", { ...vars, roll: 17, ac: 15, parry: said(locale, line) }),
+      ]),
     ];
     for (const [raw, want] of cases) {
       assert.equal(translateSystemNote(t, raw), want, `${locale}: ${raw}`);
@@ -443,7 +447,6 @@ test("a character's opportunity attack on an enemy reads with its notes and how 
 });
 
 test("a note in a blow's brackets is read whole or left exactly as written", () => {
-  assert.equal(TABLE_PHRASES.blow.length, 3, "the parry and Shield, with and without its slot");
   const curse = "Hexblade's Curse: Goblin 1 dies cursed, and Kara regains 5 hit points.";
   const drained = "Bite: Goblin 1's hit point maximum is reduced by the damage taken until it finishes a long rest; the GM keeps that count.";
   const parried = "Goblin 1 parries (its reaction): +2 AC turns 17 against AC 15 into a miss";
@@ -453,6 +456,14 @@ test("a note in a blow's brackets is read whole or left exactly as written", () 
     for (const [notes, shown] of [
       [curse, curse],
       [drained, drained],
+      // Neighbours of the notes that are read, with words of their own.
+      ...[
+        "Hold the Line: its speed is 0 for the rest of the turn",
+        "Bite: Goblin 1 is immune to being prone",
+        "Bite: Ogre 1 is Large, too large to be grappled by it (Medium or smaller).",
+        "Bite: 7 poison damage (half, on the save)",
+        "resistant to all damage: halved",
+      ].map((note) => [note, note]),
       // A read note between two that are not.
       [`${curse}; ${parried}; ${drained}`, apart(locale, [curse, pare, drained])],
     ]) {
@@ -464,6 +475,34 @@ test("a note in a blow's brackets is read whole or left exactly as written", () 
       assert.equal(translateSystemNote(enT, raw), raw);
     }
   }
+});
+
+test("what rides on a character's blow reads by its names, its dice and its saves", () => {
+  const BITE = "{weapon}: {name} ";
+  for (const locale of LOCALES) {
+    const t = tFor(locale);
+    const bite = { weapon: actionName("Bite", locale), name: "Goblin 1", save: translate(locale, "STR"), dc: 11 };
+    const feature = (name) => featureWord(name, t, locale);
+    const notes = [
+      ["Sneak Attack: +4d6", "Sneak Attack: +{count}d6", { count: 4 }],
+      ["Sneak Attack: +7d6 (Eye for Weakness: +3d6)", "Sneak Attack: +{count}d6 ({feature}: +{bonus}d6)", { count: 7, bonus: 3, feature: feature("Eye for Weakness") }],
+      ["St. Ivo has three-quarters cover: +5 AC", "{name} has three-quarters cover: +5 AC", { name: "St. Ivo" }],
+      ["Divine Smite (level 1 slot): +3d8 radiant, against an undead or fiend", "Divine Smite (level {level} slot): +{count}d8 radiant, against an undead or fiend", { level: 1, count: 3 }],
+      ["Bite: Goblin 1 makes the STR save (15 vs DC 11)", `${BITE}makes the {save} save ({roll} vs DC {dc})`, { ...bite, roll: 15 }],
+      ["Bite: Goblin 1 fails the STR save (-1 vs DC 11)", `${BITE}fails the {save} save ({roll} vs DC {dc})`, { ...bite, roll: -1 }],
+      ["Bite: Goblin 1 is grappled and restrained (escape DC 14, until the grapple ends)", `${BITE}is {condition} (escape DC {dc}, until the grapple ends)`, { ...bite, dc: 14, condition: `${condition("grappled", locale)}${translate(locale, " and ")}${condition("restrained", locale)}` }],
+      ["Bite: Goblin 1 is poisoned (it saves again at the end of each of its turns)", `${BITE}is {condition} (it saves again at the end of each of its turns)`, { ...bite, condition: condition("poisoned", locale) }],
+      ["Touch of Death: Kara gains 9 temporary hit points.", "{feature}: {name} gains {hp} temporary hit points.", { feature: feature("Touch of Death"), name: "Kara", hp: 9 }],
+      ["Dark One's Blessing: Kara gains 9 temporary hit points.", "{feature}: {name} gains {hp} temporary hit points.", { feature: feature("Dark One's Blessing"), name: "Kara", hp: 9 }],
+    ].map(([raw, key, vars]) => [raw, expected(locale, key, vars)]);
+    const all = [notes.map(([raw]) => raw).join("; "), apart(locale, notes.map(([, want]) => want))];
+    for (const [raw, want] of [...notes, all]) {
+      const line = `Kara catches Goblin 1 with an opportunity attack as it breaks away: 7 damage (${raw}). Goblin 1 drops.`;
+      assert.equal(translateSystemNote(t, line), `${expected(locale, `${CATCHES} {damage} damage ({notes}).`, { name: "Kara", target: "Goblin 1", damage: 7, notes: want })} ${expected(locale, "{name} drops.", { name: "Goblin 1" })}`, `${locale}: ${raw}`);
+      assert.equal(translateSystemNote(enT, line), line);
+    }
+  }
+  assert.notEqual(featureWord("Dark One's Blessing", tFor("fr"), "fr"), "Dark One's Blessing");
 });
 
 test("the fight's and the table's sentences after a blow or an area are read once, after it", () => {
