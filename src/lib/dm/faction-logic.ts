@@ -291,6 +291,13 @@ export function renderFactionsForPrompt(
   // though their standing moved since; they matter in the scene too.
   attention: { named: ReadonlyMap<string, number>; settle: readonly string[]; scene?: ReadonlySet<string>; recent?: ReadonlySet<string> } = { named: new Map(), settle: [] },
   gods: GodsView = { favour: {}, patrons: {}, characters: [] },
+  // How the groups stand in law and with one another (the factions design,
+  // step 3; src/lib/world/law.ts). `mark`: "outlawed here" or "welcome
+  // here" for the place the party stands in, said on every line, short ones
+  // too: the party may walk in with a group nobody has named lately.
+  // `tie`: one group's stance toward another ("enemy of X"), said only
+  // where both matter in the scene; Ask and search_lore answer the rest.
+  law: { mark: (factionId: string) => string; tie: (fromId: string, toId: string) => string } | null = null,
 ): string {
   if (!factions.length) {
     return "";
@@ -332,18 +339,21 @@ export function renderFactionsForPrompt(
           ? // Nothing between them says so once, in the number.
             `- ${faction.name} (${faction.attitude} to the party, +0)`
           : `- ${faction.name} (${faction.attitude} to the party; the party is ${standingWord(standing)} to them, ${standing >= 0 ? "+" : ""}${standing}${rank ? `; ${rank}` : ""})`;
+    const outlaw = law?.mark(faction.id);
+    const inLaw = outlaw ? ` | ${outlaw}` : "";
     if (!dmView) {
-      return `${base}${faction.blurb ? `: ${faction.blurb}` : ""}`;
+      return `${base}${faction.blurb ? `: ${faction.blurb}` : ""}${inLaw}`;
     }
     const named = attention.named.get(faction.id) ?? 0;
     const size = powerWords(faction);
     // Off the scene: who they are to the party and how strong, no more. The
     // blurb and the goal come back the turn after the group is named.
     if (!matters(faction)) {
-      return `${base} | ${size}${faction.hidden ? " | the party has not heard of it" : ""}`;
+      return `${base} | ${size}${faction.hidden ? " | the party has not heard of it" : ""}${inLaw}`;
     }
+    const ties = law ? factions.filter((other) => other.id !== faction.id && matters(other)).map((other) => law.tie(faction.id, other.id)).filter(Boolean).join(", ") : "";
     const mark = `${faction.hidden ? " | the party has not heard of it" : ""}${named >= NAMED_MARK_AT ? ` | named in ${named} recent lines since its standing last moved` : ""}`;
-    return `${base}: ${faction.blurb}${faction.goal ? ` | GOAL (GM-only): ${faction.goal}` : ""} | ${size}${mark}`;
+    return `${base}: ${faction.blurb}${faction.goal ? ` | GOAL (GM-only): ${faction.goal}` : ""} | ${size}${mark}${inLaw}${ties ? ` | ${ties}` : ""}`;
   });
   if (!dmView) {
     return `FACTIONS (standing shifts through adjust_reputation; a member's social checks lean on it):\n${lines.join("\n")}`;

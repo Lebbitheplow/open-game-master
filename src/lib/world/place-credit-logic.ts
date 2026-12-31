@@ -15,10 +15,13 @@
 import type { DeedKind, DeedSeverity } from "../dm/companion-values-logic.ts";
 import { textKey } from "../language/text-logic.ts";
 import { ownerOf, type PlaceHistoryEntry, type PlaceState, type PlaceStateKind } from "./place-state-logic.ts";
+import type { Stance, WorkedTie } from "./standing-logic.ts";
 
 // One faction's regard moving for one act: how far, and the line the table
 // reads for it ("took Millbrook from them").
-export type Stake = { factionId: string; delta: number; why: string };
+// `secret`: the regard moves for a reason the world does not know (a tie
+// kept hidden), so the party is told nothing of why.
+export type Stake = { factionId: string; delta: number; why: string; secret?: true };
 
 type Named = { id: string; name: string };
 
@@ -37,6 +40,15 @@ function gather(parts: ReadonlyArray<Stake | null>): Stake[] {
   return [...byFaction.values()]
     .map((stake) => ({ ...stake, delta: Math.max(-STEP_CAP, Math.min(STEP_CAP, stake.delta)) }))
     .filter((stake) => stake.delta !== 0);
+}
+
+// Whose a place is (issue 1776: "A place belongs to whoever holds it, or if
+// nobody does, to whoever rules it"): the faction holding it, else its
+// ruler. `ruler` is the one the world knows of (ruler-logic.ts, an open
+// tie or the kingdom's): a place ruled in secret is nobody's to the world,
+// so taking it is no act against a group nobody knows is there.
+export function placeOwner(state: PlaceState | null, history: readonly PlaceHistoryEntry[], ruler: Named | null = null): Named | null {
+  return ownerOf(state, history) ?? ruler;
 }
 
 const stake = (faction: Named | null, delta: number, why: string): Stake | null => (faction?.id ? { factionId: faction.id, delta, why } : null);
@@ -60,8 +72,10 @@ export function placeStakes(
   before: PlaceState | null,
   history: readonly PlaceHistoryEntry[],
   change: { kind: PlaceStateKind | null; factionId?: string; factionName?: string },
+  // Who openly rules the place: its owner while nobody holds it.
+  ruler: Named | null = null,
 ): Stake[] {
-  const owner = ownerOf(before, history);
+  const owner = placeOwner(before, history, ruler);
   const behind: Named | null = change.factionId ? { id: change.factionId, name: change.factionName ?? "" } : null;
   const besieger: Named | null = before?.kind === "besieged" && before.factionId ? { id: before.factionId, name: before.factionName } : null;
   switch (change.kind) {
@@ -115,7 +129,8 @@ export function hasFallen(power: number): boolean {
   return power <= 0;
 }
 
-export type TiePlace = { state: PlaceState | null; history: readonly PlaceHistoryEntry[] };
+// `ruler`: the faction that openly rules the place (placeOwner).
+export type TiePlace = { state: PlaceState | null; history: readonly PlaceHistoryEntry[]; ruler?: Named | null };
 export type TieNpc = { name: string; factionId: string; relations: ReadonlyArray<{ npcName: string; score: number }> };
 
 // How sour or warm the people of two factions must be with one another, all
@@ -123,21 +138,26 @@ export type TieNpc = { name: string; factionId: string; relations: ReadonlyArray
 // allies: the grudge the agency pass breaks an NPC away over.
 export const TIE_SCORE = 2;
 
-// A faction's enemies and allies, read from what the table already holds
-// (factions keep no list of either). Enemies: whoever took, besieged or razed
-// a place that was theirs, or whose place they did that to; and a faction
-// whose people bear theirs a grudge. Allies: a faction whose people are bound
-// to theirs. An enemy by deed is never also an ally by friendship.
-export function factionTies(factionId: string, places: readonly TiePlace[], npcs: readonly TieNpc[]): { enemies: string[]; allies: string[] } {
-  const enemies = new Set<string>();
+const pair = (a: string, b: string) => (a < b ? `${a}|${b}` : `${b}|${a}`);
+
+// What the table works out between every two factions, read once from what
+// it already holds (factions keep no list of either). A war: one took,
+// besieged or razed a place that was the other's. And how their people feel
+// about one another, every relation between them added up. Both are the
+// pair's, the same from either side. `heard`: the party has heard of one of
+// the deeds.
+export type TableTies = { wars: ReadonlyMap<string, { heard: boolean }>; warmth: ReadonlyMap<string, number> };
+
+export function tableTies(places: readonly TiePlace[], npcs: readonly TieNpc[]): TableTies {
+  const wars = new Map<string, { heard: boolean }>();
   for (const place of places) {
     const sequence = [...place.history, ...(place.state ? [place.state] : [])];
     sequence.forEach((entry, index) => {
-      if (!entry.kind || !entry.factionId || !["held", "besieged", "razed"].includes(entry.kind) || index === 0) return;
-      const owner = ownerOf(null, sequence.slice(0, index));
+      if (!entry.kind || !entry.factionId || !["held", "besieged", "razed"].includes(entry.kind)) return;
+      const owner = placeOwner(null, sequence.slice(0, index), place.ruler ?? null);
       if (!owner?.id || owner.id === entry.factionId) return;
-      if (owner.id === factionId) enemies.add(entry.factionId);
-      if (entry.factionId === factionId) enemies.add(owner.id);
+      const key = pair(owner.id, entry.factionId);
+      wars.set(key, { heard: entry.heard || wars.get(key)?.heard === true });
     });
   }
   const factionOf = new Map(npcs.filter((npc) => npc.factionId).map((npc) => [textKey(npc.name), npc.factionId]));
@@ -147,24 +167,56 @@ export function factionTies(factionId: string, places: readonly TiePlace[], npcs
     for (const relation of npc.relations) {
       const theirs = factionOf.get(textKey(relation.npcName));
       if (!theirs || theirs === npc.factionId) continue;
-      const otherId = npc.factionId === factionId ? theirs : theirs === factionId ? npc.factionId : "";
-      if (otherId) warmth.set(otherId, (warmth.get(otherId) ?? 0) + relation.score);
+      const key = pair(npc.factionId, theirs);
+      warmth.set(key, (warmth.get(key) ?? 0) + relation.score);
     }
   }
-  const allies = new Set<string>();
-  for (const [otherId, score] of warmth) {
-    if (score <= -TIE_SCORE) enemies.add(otherId);
-    else if (score >= TIE_SCORE && !enemies.has(otherId)) allies.add(otherId);
+  return { wars, warmth };
+}
+
+// What that says of one pair, for the one reader of a tie between groups
+// (standing-logic.ts standingOf). An enemy by deed is never also an ally by
+// friendship.
+export function workedTie(ties: TableTies, a: string, b: string): WorkedTie {
+  const war = ties.wars.get(pair(a, b));
+  const score = ties.warmth.get(pair(a, b)) ?? 0;
+  const people: Stance | null = score <= -TIE_SCORE ? "enemy" : score >= TIE_SCORE && !war ? "ally" : null;
+  return { war: Boolean(war), warHeard: war?.heard === true, people };
+}
+
+// A faction's enemies and allies as the table works them out. Enemies:
+// whoever took, besieged or razed a place that was theirs, or whose place
+// they did that to; and a faction whose people bear theirs a grudge. Allies:
+// a faction whose people are bound to theirs.
+export function factionTies(factionId: string, places: readonly TiePlace[], npcs: readonly TieNpc[]): { enemies: string[]; allies: string[] } {
+  const ties = tableTies(places, npcs);
+  const others = new Set<string>();
+  for (const key of [...ties.wars.keys(), ...ties.warmth.keys()]) {
+    const [a, b] = key.split("|");
+    if (a === factionId) others.add(b);
+    else if (b === factionId) others.add(a);
   }
-  return { enemies: [...enemies], allies: [...allies] };
+  const enemies: string[] = [];
+  const allies: string[] = [];
+  for (const other of others) {
+    const worked = workedTie(ties, factionId, other);
+    if (worked.war || worked.people === "enemy") enemies.push(other);
+    else if (worked.people === "ally") allies.push(other);
+  }
+  return { enemies, allies };
 }
 
 // What bringing a faction down is worth: what is left of it hates whoever
 // did it, its enemies are glad of it, its allies are not.
-export function fallStakes(fallen: Named, ties: { enemies: readonly string[]; allies: readonly string[] }): Stake[] {
+// `views`: every other faction that counts the fallen one an ally or an
+// enemy (standing-logic.ts standingOf, that faction's own view), and whether
+// it does so in secret.
+export function fallStakes(fallen: Named, views: ReadonlyArray<{ id: string; stance: Stance; secret: boolean }>): Stake[] {
+  const secretly = (view: { secret: boolean }, made: Stake | null): Stake | null => (made && view.secret ? { ...made, secret: true } : made);
   return gather([
     stake(fallen, -2, "brought them down"),
-    ...ties.enemies.map((id) => stake({ id, name: "" }, 1, `brought down ${fallen.name}, their enemy`)),
-    ...ties.allies.map((id) => stake({ id, name: "" }, -1, `brought down ${fallen.name}, their ally`)),
+    ...views.map((view) =>
+      secretly(view, view.stance === "enemy" ? stake({ id: view.id, name: "" }, 1, `brought down ${fallen.name}, their enemy`) : stake({ id: view.id, name: "" }, -1, `brought down ${fallen.name}, their ally`)),
+    ),
   ]);
 }
