@@ -96,7 +96,6 @@ import { listMembers } from "@/lib/db/campaigns";
 import { listSheets } from "@/lib/db/sheets";
 import { landWaits } from "@/lib/dm/retort-wait";
 import { settleBoard } from "@/lib/dm/board-settle";
-import { takeSettledLines } from "@/lib/dm/after-roll-settle";
 import { adoptPetName } from "@/lib/dm/pet-name";
 
 const MUTATIONS = new Set<string>(MUTATION_TOOL_NAMES);
@@ -149,11 +148,8 @@ export async function dispatchAdjudication(
   // Their owners' creatures come along (pet-walk.ts), and what that drew is
   // told with the call that drew it.
   const { notes } = settleBoard(context.campaign.id);
-  // A fail-turning feature the server applied on a roll of this call, for a
-  // seat with no card to choose it on (after-roll-settle.ts).
-  const settled = takeSettledLines(context.campaign.id);
-  return landed.length || notes.length || settled.length
-    ? { ...result, ...(landed.length ? { answersLanded: landed } : {}), ...(notes.length ? { petsOnTheWay: notes } : {}), ...(settled.length ? { settledOnRoll: settled } : {}) }
+  return landed.length || notes.length
+    ? { ...result, ...(landed.length ? { answersLanded: landed } : {}), ...(notes.length ? { petsOnTheWay: notes } : {}) }
     : result;
 }
 

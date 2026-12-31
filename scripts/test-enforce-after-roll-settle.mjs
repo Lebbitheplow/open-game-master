@@ -333,5 +333,295 @@ await check("Channel Divinity with no option named: a seat with a card reads whe
   await kit.endFight();
 });
 
+// ---- whose answer says it ----
+
+// A friend the storyteller runs, beside the player's own hero.
+const mate = world.addHero({ ...BODY, name: "Mate" });
+markSheetAsCompanion(mate.id, "party", "steady");
+
+await check("The AI's own turn reads it on the call that rolled, and on no call after it.", async () => {
+  const { call: modelCall, fakeModel, reply } = await import("./lib/enforce-narrator.mjs");
+  const model = await fakeModel();
+  try {
+    model.pointAt(world);
+    const enemy = await stage(GUIDED, 15, mate);
+    kit.giveTurn(mate.id);
+    model.script([
+      reply({ calls: [modelCall("pc_attack", { characterId: mate.id, targetEnemyId: enemy.id, weapon: "Longsword" })] }),
+      reply({ text: "Mate's sword comes down in a blaze of light." }),
+    ]);
+    world.dice(5, 4);
+    await model.turn(world, "Mate attacks the goblin.");
+    world.clearDice();
+    assert.equal(used("channel_divinity", mate), 1);
+    const said = model.requests.flatMap((request) => request.messages.filter((message) => message.role === "tool").map((message) => JSON.parse(message.content)));
+    const swung = said.find((answer) => answer.vsAc === 15);
+    assert.ok(swung, JSON.stringify(said));
+    assert.match(swung.settledOnRoll?.[0] ?? "", /^Mate: Guided Strike turned the miss: \+10, Channel Divinity 0\/1 left$/, "the storyteller was never told the use went");
+    const next = await world.invoke("get_character", { characterId: mate.id });
+    assert.deepEqual(lines(next), [], "a line left over was read on another call");
+    await kit.endFight();
+  } finally {
+    model.close();
+  }
+});
+
+await check("A call taken back to wait on another player's card says nothing yet, and says it once when it runs to its end.", async () => {
+  const { getPendingRoll } = await import("../src/lib/db/dm-turns.ts");
+  const { landPendingRoll } = await import("../src/lib/dm/pending-roll-land.ts");
+  await kit.endFight();
+  world.patch(mate.id, { conditions: [], ...FLASH });
+  world.patch(hero.id, { conditions: [], features: [], feats: ["Lucky"], resources: { luck_points: { max: 3, used: 0 } } });
+  world.dice(10, 5);
+  const waits = await world.invoke("group_check", { ability: "str", dc: 14, characterIds: [mate.id, hero.id] });
+  world.clearDice();
+  assert.equal(waits.result?.parked, true, JSON.stringify(waits));
+  assert.equal(used("art_flash_of_genius", mate), 0, "the spend was taken back with the call");
+  assert.deepEqual(lines(waits), [], "and so is what it says");
+  const [card] = listOpenPendingRolls(world.campaignId);
+  landPendingRoll(world.campaign(), card, card.thrown.outcome, card.thrown.landing);
+  assert.equal(used("art_flash_of_genius", mate), 1);
+  assert.deepEqual(JSON.parse(getPendingRoll(card.id).carry.answer).settledOnRoll, ["Mate: Flash of Genius turned the failed check: +3, 2/3 left"]);
+});
+
+await check("A creature's turn the server plays itself says it in that turn's own lines.", async () => {
+  const { advanceAfterTurn } = await import("../src/lib/dm/encounter-tools.ts");
+  const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
+  const { listRecentMessages } = await import("../src/lib/db/messages.ts");
+  const enemy = await stage(FLASH, 15, mate);
+  world.patch(mate.id, { concentratingOn: "Bless" });
+  kit.place(hero.id, 19, 0);
+  kit.enemyTurn(enemy.id);
+  // The club hits for 3 and its bonus, and 7 + 0 fails the DC 10 to hold on.
+  world.dice(19, 3, 7);
+  advanceAfterTurn(world.campaign(), createDmTurn(world.campaignId, []));
+  world.clearDice();
+  assert.equal(used("art_flash_of_genius", mate), 1);
+  assert.equal(world.sheet(mate.id).concentratingOn, "Bless");
+  const told = listRecentMessages(world.campaignId).map((message) => message.content).filter((content) => content.includes("Flash of Genius"));
+  assert.equal(told.length, 1, "the turn's lines never said it");
+  assert.match(told[0], /Mate: Flash of Genius turned the failed save: \+3, 2\/3 left\.$/);
+  world.patch(mate.id, { concentratingOn: null });
+  await kit.endFight();
+});
+
+// ---- every roll such a seat makes ----
+
+await check("An opportunity attack and a swing at an object are attacks like any other: the die first, then Guided Strike.", async () => {
+  const holds = () => world.sheet(mate.id).conditions.includes(DIE);
+  const leaves = async (patch, faces) => {
+    const enemy = await stage(patch, 15, mate);
+    kit.place(hero.id, 19, 0);
+    kit.enemyTurn(enemy.id);
+    world.dice(...faces);
+    const out = await world.invoke("move_token", { token: enemy.id, x: 5, y: 12 });
+    world.clearDice();
+    assert.equal(out.ok, true, out.error);
+    return { out, hurt: 400 - kit.enemy(enemy.id).currentHp };
+  };
+  const turned = await leaves(GUIDED, [5, 4]);
+  assert.equal(used("channel_divinity", mate), 1, "11 misses AC 15, and the 10 makes 21");
+  assert.equal(turned.hurt, 7, "the hit deals its damage");
+  assert.match(lines(turned.out)[0] ?? "", /^Mate: Guided Strike turned the miss: \+10/);
+  const byDie = await leaves({ ...GUIDED, conditions: [DIE] }, [5, 6, 4]);
+  assert.equal(byDie.hurt, 7, "11 and the d8's 6 make 17");
+  assert.ok(!holds(), "the die is spent");
+  assert.equal(used("channel_divinity", mate), 0, "and Guided Strike is kept");
+  const fumble = await leaves({ ...GUIDED, conditions: [DIE] }, [1]);
+  assert.equal(fumble.hurt, 0);
+  assert.ok(holds() && used("channel_divinity", mate) === 0, "a natural 1 spends nothing");
+
+  await stage(GUIDED, 15, mate);
+  kit.giveTurn(mate.id);
+  world.dice(5, 4);
+  const door = await world.invoke("damage_object", { characterId: mate.id, name: "the door", ac: 15, hp: 20, weapon: "Longsword", material: "wood", size: "large" });
+  world.clearDice();
+  assert.equal(door.ok, true, door.error);
+  assert.notEqual(door.result.hit, false, JSON.stringify(door.result));
+  assert.equal(used("channel_divinity", mate), 1);
+  await kit.endFight();
+});
+
+await check("A player's own opportunity attack is never settled for them.", async () => {
+  const enemy = await stage(GUIDED);
+  kit.enemyTurn(enemy.id);
+  world.dice(5);
+  await world.invoke("move_token", { token: enemy.id, x: 5, y: 12 });
+  world.clearDice();
+  assert.ok(listOpenPendingRolls(world.campaignId).some((card) => card.thrown?.options.some((option) => option.id === "guided_strike")), "the miss waits on their card");
+  assert.equal(used("channel_divinity"), 0);
+  await kit.endFight();
+});
+
+await check("A companion whose GM is asked about a bonus of theirs is still a seat with no card: settled where nothing is asked, and after the GM has answered.", async () => {
+  const { getPendingRoll } = await import("../src/lib/db/dm-turns.ts");
+  const { landPendingRoll } = await import("../src/lib/dm/pending-roll-land.ts");
+  const { forgetTableUses } = await import("../src/lib/db/table-uses.ts");
+  world.signIn(world.owner);
+  const when = "an ally stands within 5 feet of them";
+  const effects = [{ kind: "situational", applies: "attack", amount: "2", when }, { kind: "situational", applies: "save", amount: "2", when }];
+  const made = await (await world.route("homebrew")).POST(new Request("http://test/", { method: "POST", body: JSON.stringify({ kind: "feat", name: "Close Order Drill", data: { desc: "Drilled to stand together.", prerequisite: "", effects } }) }));
+  assert.equal(made.status, 201);
+  forgetTableUses();
+  const DRILLED = { feats: ["Close Order Drill"] };
+  // The GM keeps the roll as it stands: the bonus does not hold.
+  const keep = (card) => landPendingRoll(world.campaign(), card, card.thrown.outcome, card.thrown.landing);
+  const enemy = await stage({ ...GUIDED, ...DRILLED }, 15, mate);
+  const far = await swing(enemy, [5, 4], mate);
+  assert.equal(hit(far), true, "11 is no 2 short of AC 15, so nobody is asked, and the 10 makes 21");
+  assert.equal(used("channel_divinity", mate), 1);
+  const near = await stage({ ...GUIDED, ...DRILLED }, 15, mate);
+  kit.giveTurn(mate.id);
+  world.dice(8);
+  assert.equal((await kit.attack(mate.id, near.id, { weapon: "Longsword" })).ok, true);
+  world.clearDice();
+  const [asked] = listOpenPendingRolls(world.campaignId);
+  assert.equal(asked?.thrown?.gmSettles, true, "14 is one short, so the GM is asked");
+  assert.equal(used("channel_divinity", mate), 0, "and nothing is spent before the answer");
+  world.dice(4);
+  keep(asked);
+  world.clearDice();
+  assert.equal(used("channel_divinity", mate), 1, "the bonus does not hold, the miss stands, and Guided Strike turns it");
+  assert.match(getPendingRoll(asked.id).combatNote ?? "", /Guided Strike turned the miss: \+10/);
+  await kit.endFight();
+
+  const trap = { characterId: mate.id, spell: "The glyph", saveAbility: "wis", dc: 12, damage: "1d8", damageType: "radiant" };
+  world.patch(mate.id, { ...FAVORED, ...DRILLED, currentHp: 44 });
+  world.dice(6, 4, 4);
+  const saved = await world.invoke("cast_at_player", trap);
+  world.clearDice();
+  assert.equal(saved.result.saved, true, `6 is no 2 short of DC 12, and 2d4 makes 14: ${JSON.stringify(saved)}`);
+  assert.equal(used("sub_favored_by_the_gods", mate), 1);
+  world.patch(mate.id, { ...FAVORED, currentHp: 44 });
+  world.dice(11);
+  await world.invoke("cast_at_player", trap);
+  world.clearDice();
+  const [card] = listOpenPendingRolls(world.campaignId);
+  assert.equal(card?.thrown?.gmSettles, true);
+  world.dice(1, 1);
+  keep(card);
+  world.clearDice();
+  assert.equal(used("sub_favored_by_the_gods", mate), 1, "after the GM's answer");
+  assert.equal(JSON.parse(getPendingRoll(card.id).carry.answer).saved, true);
+  world.patch(mate.id, { feats: [] });
+});
+
+await check("An agent's seat that throws its own dice is settled on a save the engine forces and on a group's check, as on a roll asked of it.", async () => {
+  const { call } = await import("./lib/enforce-campaign.mjs");
+  const { getPendingRoll } = await import("../src/lib/db/dm-turns.ts");
+  const prefs = await world.route("campaigns/[campaignId]/members/me");
+  const pendingRoute = await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]");
+  const owner = { id: world.sheet(hero.id).userId };
+  const hold = async (holdRolls) => {
+    world.signIn(owner);
+    assert.ok((await call(prefs, "PATCH", { holdRolls }, { campaignId: world.campaignId })).status < 300);
+  };
+  const throws = async (name, args, faces) => {
+    const out = await world.invoke(name, args);
+    assert.equal(out.result?.parked, true, JSON.stringify(out));
+    const [card] = listOpenPendingRolls(world.campaignId);
+    world.signIn(owner);
+    world.dice(...faces);
+    const landed = await call(pendingRoute, "POST", { fallback: "digital" }, { campaignId: world.campaignId, pendingRollId: card.id });
+    world.clearDice();
+    assert.equal(landed.status, 200, JSON.stringify(landed.json));
+    return { total: landed.json.roll.total, answer: JSON.parse(getPendingRoll(card.id).carry.answer) };
+  };
+  await kit.endFight();
+  asAgentSeat();
+  await hold(true);
+  try {
+    world.patch(hero.id, { ...FAVORED, feats: [], currentHp: 44 });
+    const save = await throws("cast_at_player", { characterId: hero.id, spell: "The glyph", saveAbility: "wis", dc: 12, damage: "1d8", damageType: "radiant" }, [8, 3, 3]);
+    assert.equal(save.answer.saved, true, JSON.stringify(save));
+    assert.equal(save.total, 14, "the roll on record is the one that counted");
+    assert.equal(used("sub_favored_by_the_gods"), 1);
+    assert.equal(save.answer.settledOnRoll?.length, 1);
+    world.patch(hero.id, FLASH);
+    const check = await throws("group_check", { ability: "str", dc: 16, characterIds: [hero.id] }, [10]);
+    assert.equal(check.total, 16);
+    assert.equal(used("art_flash_of_genius"), 1);
+  } finally {
+    await hold(false);
+  }
+});
+
+await check("A dying companion's death save takes Favored by the Gods where it could carry it, as the player's own card offers it; never on a natural 1.", async () => {
+  const { rollDeathSave } = await import("../src/lib/dm/death.ts");
+  await stage(FAVORED, 15, mate);
+  const dying = (faces) => {
+    world.patch(mate.id, { ...FAVORED, currentHp: 0, conditions: ["unconscious"], deathSaves: { successes: 0, failures: 0, stable: false, dead: false } });
+    world.dice(...faces);
+    rollDeathSave(world.campaign(), mate.id);
+    world.clearDice();
+    const { successes, failures } = world.sheet(mate.id).deathSaves;
+    return [successes, failures, used("sub_favored_by_the_gods", mate)];
+  };
+  assert.deepEqual(dying([7, 2, 2]), [1, 0, 1], "7 and 4 make 11, a success");
+  assert.deepEqual(dying([12]), [1, 0, 0], "a success keeps it");
+  assert.deepEqual(dying([1, 4, 4]), [0, 2, 0], "a natural 1 is two failures whatever is added");
+  await kit.endFight();
+  world.patch(mate.id, { currentHp: 44, conditions: [], deathSaves: null });
+});
+
+await check("The reaction Flash of Genius costs stays spent: after a save as the turn ends, and when a second enemy swings at the one walking off.", async () => {
+  const { patchSheet } = await import("../src/lib/db/sheets.ts");
+  const reacted = () => world.encounter().reactionsUsed.includes(mate.id);
+  const enemy = await stage(FLASH, 15, mate);
+  patchSheet(mate.id, { conditions: ["frightened"], conditionMeta: { frightened: { saveEnds: { ability: "wis", dc: 12 } } } });
+  kit.giveTurn(mate.id);
+  world.dice(10);
+  const ended = await world.invoke("end_turn", { characterId: mate.id });
+  world.clearDice();
+  assert.equal(ended.ok, true, ended.error);
+  assert.ok(!world.sheet(mate.id).conditions.includes("frightened"), "10 and Intelligence's 3 make 13");
+  assert.equal(used("art_flash_of_genius", mate), 1);
+  assert.equal(reacted(), true, "the goblin now acting faces a companion with a reaction again");
+  assert.ok(enemy);
+
+  await kit.endFight();
+  world.patch(mate.id, { ...FLASH, conditions: [], conditionMeta: {}, currentHp: 44 });
+  await kit.fight(2, { heroFaces: { [mate.id]: 19 } });
+  world.patch(mate.id, { concentratingOn: "Bless" });
+  kit.place(hero.id, 19, 0);
+  kit.place(mate.id, 5, 5);
+  const [first, second] = world.enemies();
+  kit.place(first.id, 5, 6);
+  kit.place(second.id, 4, 6);
+  kit.giveTurn(mate.id);
+  // The first club hits and the save on 7 needs the 3; the second misses.
+  world.dice(19, 3, 7, 2);
+  const walked = await world.invoke("move_token", { token: mate.id, x: 5, y: 1 });
+  world.clearDice();
+  assert.equal(walked.ok, true, walked.error);
+  assert.equal(world.encounter().reactionsUsed.filter((id) => [first.id, second.id].includes(id)).length, 2, JSON.stringify(walked.result));
+  assert.equal(used("art_flash_of_genius", mate), 1);
+  assert.equal(reacted(), true, "the second swing gave the first save's reaction back");
+  world.patch(mate.id, { concentratingOn: null });
+  await kit.endFight();
+});
+
+await check("A mote's die burst at the throw does not keep a feature from a save it left short.", async () => {
+  await kit.endFight();
+  const mote = { ...FAVORED, feats: [], currentHp: 44, conditions: [DIE], conditionMeta: { [DIE]: { mote: true } } };
+  world.patch(mate.id, mote);
+  // 5 and the mote's 2 make 7; the 2d4's 6 make 13.
+  const asked = await save(12, [5, 2, 3, 3], {}, mate);
+  assert.equal(used("sub_favored_by_the_gods", mate), 1);
+  assert.equal(asked.result.success, true, JSON.stringify(asked.result));
+  world.patch(mate.id, mote);
+  world.dice(5, 2, 3, 3);
+  const forced = await world.invoke("cast_at_player", { characterId: mate.id, spell: "The glyph", saveAbility: "wis", dc: 12, damage: "1d8", damageType: "radiant" });
+  world.clearDice();
+  assert.equal(forced.result.saved, true, JSON.stringify(forced.result));
+  world.patch(mate.id, { ...FLASH, conditions: [DIE], conditionMeta: { [DIE]: { mote: true } } });
+  // On a check the mote is thrown twice and the higher kept: 7 + 3 + 1, and the 3 makes 14.
+  world.dice(7, 1, 1);
+  const group = await world.invoke("group_check", { ability: "str", dc: 14, characterIds: [mate.id] });
+  world.clearDice();
+  assert.equal(used("art_flash_of_genius", mate), 1, JSON.stringify(group.result));
+  world.patch(mate.id, { conditions: [], conditionMeta: {} });
+});
+
 world.close();
 finish();
