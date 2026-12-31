@@ -180,6 +180,12 @@ export const FIGHT_PHRASES = {
     "{spell} was cast, and it takes concentration",
     "{spell} ended: their action went on something else",
     "{item} no longer holds it",
+    // long-casting.ts, cast-guard.ts, item-use.ts
+    "casting {spell} took the concentration",
+    "{spell} took the concentration",
+    "their concentration on it was gone",
+    "{name} no longer carries {item}",
+    "{item} failed to cast it",
   ],
   why: [
     "{condition}: automatically fails {ability} saves",

@@ -13,6 +13,7 @@ import { register } from "node:module";
 register("./lib/register-jsx.mjs", import.meta.url);
 
 const { translateMoveLine, jumpNoteLine } = await import("../src/lib/battlemap/move-note-words.ts");
+const { damageTypeWord } = await import("../src/lib/dm/damage-logic.ts");
 const { moveNotesFrom } = await import("../src/lib/battlemap/board-move.ts");
 const { inMetres, readsMetres } = await import("../src/lib/i18n/distance.ts");
 const { translate, installCatalog } = await import("../src/lib/i18n/translate.ts");
@@ -67,6 +68,22 @@ test("each opportunity attack line reads as the catalog's sentence in every lang
       assert.equal(translateMoveLine(tFor(locale), raw), expected(locale, key, vars), `${locale}: ${raw}`);
     }
   }
+});
+
+test("the damage in brackets names its type in the reader's language, and keeps what a defense did", () => {
+  const say = (detail) => `Goblin 1 takes an opportunity attack as the character pulls away: hit for 7 damage (${detail}).`;
+  for (const locale of LOCALES) {
+    const word = (type) => damageTypeWord(type, locale);
+    for (const [detail, shown] of [
+      ["7 slashing", `7 ${word("slashing")}`],
+      ["4 piercing, 3 fire (resistant to fire damage: halved)", `4 ${word("piercing")}, 3 ${word("fire")} (resistant to fire damage: halved)`],
+      ["the character is resistant to slashing damage: halved", "the character is resistant to slashing damage: halved"],
+    ]) {
+      assert.equal(translateMoveLine(tFor(locale), say(detail)), expected(locale, `${A}: hit for {damage} damage ({detail}).`, { attacker: "Goblin 1", walker: "the character", damage: 7, detail: shown }), `${locale}: ${detail}`);
+      assert.equal(translateMoveLine(enT, say(detail)), say(detail));
+    }
+  }
+  assert.notEqual(damageTypeWord("slashing", "fr"), "slashing");
 });
 
 test("the English screen keeps the engine's own words", () => {
