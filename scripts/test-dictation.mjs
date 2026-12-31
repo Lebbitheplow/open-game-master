@@ -226,6 +226,11 @@ listed = ["large-v3"];
 saveGlobalConfig({ speech: { sttUrl: "http://admin-stt.test:9000/" } });
 await transcribeAudio(new Blob(["ring"]), "ring.webm", null);
 assert.equal(sent.at(-1).url, "http://admin-stt.test:9000/v1/audio/transcriptions", "the transcript went to STT_URL, not the admin's address");
+// With the /v1 its own documentation gives, as the model list takes it.
+saveGlobalConfig({ speech: { sttUrl: "http://admin-stt.test:9000/v1/" } });
+assert.equal(sttProbeUrl("http://admin-stt.test:9000/v1/"), "http://admin-stt.test:9000/v1/models");
+await transcribeAudio(new Blob(["ring"]), "ring.webm", null);
+assert.equal(sent.at(-1).url, "http://admin-stt.test:9000/v1/audio/transcriptions", "the version was said twice");
 // Off in the admin panel is off for the transcript too.
 saveGlobalConfig({ speech: { sttUrl: "off" } });
 assert.equal(await sttAvailable(), false);

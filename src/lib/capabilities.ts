@@ -1151,7 +1151,7 @@ function sttCapability(backend: SttBackend): Capabilities["stt"] {
 
 // The Whisper service is OpenAI-shaped and answers a model list.
 export function sttProbeUrl(sttBaseUrl: string): string {
-  return `${sttBaseUrl.replace(/\/+$/, "")}/v1/models`;
+  return `${versionedRoot(sttBaseUrl)}/models`;
 }
 
 type ProbeEntry = { probedAt: number; reachable: boolean };

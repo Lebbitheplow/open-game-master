@@ -1,3 +1,4 @@
+import { versionedRoot } from "@/lib/api-root-logic";
 import { configValue, getGlobalConfig } from "@/lib/app-config";
 import { soleListedModel } from "@/lib/model-registry/discovery";
 import { openAiSpeechConfig } from "@/lib/openai-images";
@@ -14,6 +15,13 @@ import { whisperSwitchedOff, type SttInputs } from "@/lib/stt-logic";
 // odm-stt's usual one.
 export function whisperUrl(): string {
   return configValue(getGlobalConfig().speech.sttUrl, "STT_URL", "http://127.0.0.1:8870");
+}
+
+// Where that service is handed a clip. With or without the /v1 its own
+// documentation gives: the model list forgives either, so an address that
+// lists its models also has to listen.
+export function whisperDoor(base: string): string {
+  return `${versionedRoot(base)}/audio/transcriptions`;
 }
 
 // The model the Whisper service at `base` is asked for, push-to-talk
@@ -89,7 +97,7 @@ export async function transcribeAudio(audio: Blob, filename: string, language: s
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 60_000);
   try {
-    const response = await fetch(`${base}/v1/audio/transcriptions`, { method: "POST", body: form, signal: controller.signal });
+    const response = await fetch(whisperDoor(base), { method: "POST", body: form, signal: controller.signal });
     if (!response.ok) {
       return { error: `The transcriber answered ${response.status}.` };
     }

@@ -2,7 +2,7 @@ import { currentUser, unauthorized } from "@/lib/auth";
 import { openAiSpeechConfig } from "@/lib/openai-images";
 import { decodeWav, SPEECH_SAMPLE_RATE } from "@/lib/speech-wav";
 import { currentSttBackend } from "@/lib/stt-backend";
-import { whisperModelFor, whisperUrl } from "@/lib/stt";
+import { whisperDoor, whisperModelFor, whisperUrl } from "@/lib/stt";
 import { transcribeBuiltin } from "@/lib/stt-builtin";
 import { whisperLanguageCode } from "@/lib/stt-logic";
 import { getCampaignById, isCampaignMember } from "@/lib/db/campaigns";
@@ -81,7 +81,7 @@ export async function POST(request: Request) {
     upstream.set("language", language);
   }
   try {
-    const response = await fetch(`${whisperUrl()}/v1/audio/transcriptions`, {
+    const response = await fetch(whisperDoor(whisperUrl()), {
       method: "POST",
       body: upstream,
       signal: AbortSignal.timeout(TIMEOUT_MS),
