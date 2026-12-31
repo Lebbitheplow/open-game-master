@@ -28492,7 +28492,8 @@
     },
     "held": {
       "workshop.option": "на удержании",
-      "result.concentration.held": "удерживается"
+      "result.concentration.held": "удерживается",
+      "condition.held": "не может действовать"
     },
     "hurt": {
       "roll.note": "при получении урона"

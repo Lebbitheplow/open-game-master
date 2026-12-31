@@ -27,6 +27,7 @@ import { contentName, partyIdentityName } from "@/lib/content/names";
 import { playerFaces } from "@/lib/speaker-faces";
 import { translateMoveLine } from "@/lib/battlemap/move-note-words";
 import { fightClauses, fightLine } from "@/lib/i18n/fight-lines";
+import { auditReasonWords, noteClauses, noteLine } from "@/lib/i18n/line-readers";
 import { pactLine, storyClauses, storyLine } from "@/lib/i18n/story-lines";
 import {
   ADVENTURE_BEGINS_NOTE,
@@ -151,7 +152,8 @@ function translateMountDesc(t: T, desc: string): string {
   return desc
     .replace(/(?<!\p{L})speed (\d+) ft\./gu, (_, feet) => t("speed {feet} ft.", { feet }))
     .replace(/(?<!\p{L})controlled \(shares your initiative\)/gu, () => t("controlled (shares your initiative)"))
-    .replace(/(?<!\p{L})independent \(acts on its own turn\)/gu, () => t("independent (acts on its own turn)"));
+    .replace(/(?<!\p{L})independent \(acts on its own turn\)/gu, () => t("independent (acts on its own turn)"))
+    .replace(/(?<!\p{L})independent \(keeps its own turn in the order and acts as it wishes\)/gu, (words) => t(words));
 }
 
 // "Bram, Mira and Tovin" (party-split-logic.ts joinNames): the last "and" is
@@ -176,10 +178,11 @@ function translateConditionWord(t: T, word: string): string {
     paralyzed: "paralyzed",
     unconscious: "unconscious",
     petrified: "petrified",
-    held: "held",
     charmed: "charmed",
     calmed: "calmed",
   };
+  // The bare "held" is a pact's, kept secret; this one cannot act.
+  if (word === "held") return t("held", { context: "condition.held" });
   return MAP[word] ? t(MAP[word]) : word;
 }
 
@@ -216,12 +219,13 @@ export function translateSystemNote(t: T, raw: string, calendar?: CalendarDefini
     return t("The GM ran into a problem: {reason}", { reason: translateHaltedReason(t, raw.slice(halted.length)) });
   }
   // The fight's and the story's own notes, each a table of whole sentences.
-  const told = fightLine(t, raw) ?? storyLine(t, raw);
+  const told = fightLine(t, raw) ?? noteLine(t, raw, (rest) => translateSystemNote(t, rest, calendar)) ?? storyLine(t, raw);
   if (told !== null) return told;
   // An opportunity attack on a walk: the board's own note, posted here too
   // (src/lib/dm/opportunity.ts tableNote), read the same way.
   const moved = translateMoveLine(t, raw, true);
-  if (moved !== raw) return moved;
+  // What the fight, the story and the table say after it is read too.
+  if (moved !== raw) return noteClauses(t, storyClauses(t, fightClauses(t, moved)));
   if (raw === "The fight is over.") return t("The fight is over.");
   if (raw === "Every character is down and none can rise on their own.") {
     return t("Every character is down and none can rise on their own.");
@@ -368,9 +372,6 @@ export function translateSystemNote(t: T, raw: string, calendar?: CalendarDefini
   out = out.replace(/^The party's rest is broken after (\d[^.,]*), with (\d[^.,]*) of it left\./, (_, dur, left) =>
     t("The party's rest is broken after {duration}, with {left} of it left.", { duration: translateDuration(t, dur), left: translateDuration(t, left) }),
   );
-  out = out.replace(/ No benefit from it for ([^.\n]+)\./g, (_, who) =>
-    ` ${t("No benefit from it for {who}.", { who })}`,
-  );
   // pass_time writes "1 hour passes" and "10 minutes pass" (world-tools.ts
   // passVerb), with the reason after a colon or none: the verb is kept as
   // written, so English reads the server's own line.
@@ -505,34 +506,8 @@ export function translateSystemNote(t: T, raw: string, calendar?: CalendarDefini
   out = out.replace(/([^.\s\n][^.\n]*?) does not attack this turn\./g, (_, name) =>
     t("{name} does not attack this turn.", { name: name.trim() }),
   );
-  out = out.replace(
-    /([^:;]+) attacks ([^:]+?) with ([^(:]+) \(([^)]+) vs AC (\d+): (HIT|CRIT|MISS)(?: for ([^)]+(?:\([^)]*\))?))?\)\./g,
-    (_, enemy, target, weapon, roll, ac, outcome, dmg) => {
-      const outcomeFr =
-        outcome === "HIT" ? t("HIT") : outcome === "CRIT" ? t("CRIT") : t("MISS");
-      return dmg
-        ? t("{enemy} attacks {target} with {weapon} ({roll} vs AC {ac}: {outcome} for {dmg}).", {
-            enemy: enemy.trim(),
-            target: target.trim(),
-            weapon: weapon.trim(),
-            roll,
-            ac,
-            outcome: outcomeFr,
-            dmg,
-          })
-        : t("{enemy} attacks {target} with {weapon} ({roll} vs AC {ac}: {outcome}).", {
-            enemy: enemy.trim(),
-            target: target.trim(),
-            weapon: weapon.trim(),
-            roll,
-            ac,
-            outcome: outcomeFr,
-          });
-    },
-  );
-  out = out.replace(/ ([^.\n!]+) falls!/g, (_, target) => ` ${t("{target} falls!", { target })}`);
   out = out.replace(/^Combat begins\. Initiative order: /, () => `${t("Combat begins. Initiative order:")} `);
-  return storyClauses(t, fightClauses(t, out));
+  return noteClauses(t, storyClauses(t, fightClauses(t, out)));
 }
 
 // A player's line as it is shown: the sentence a played card wrote reads in
@@ -866,21 +841,7 @@ export function translateTurnChangeLine(t: T, raw: string): string {
   return raw;
 }
 
-export function translateAuditReason(t: T, locale: Locale, reason: string): string {
-  if (locale === "en") return reason;
-  if (reason === "healed while dying") return t("healed while dying");
-  if (reason === "damage while dying") return t("damage while dying");
-  if (reason === "dropped to 0 HP") return t("dropped to 0 HP");
-  if (reason === "automatic death save") return t("automatic death save");
-  let m = /^Short rest: hit dice spent by (.+)$/.exec(reason);
-  if (m) return t("Short rest: hit dice spent by {who}", { who: m[1] });
-  m = /^chapter (\d+) milestone$/.exec(reason);
-  if (m) return t("chapter {n} milestone", { n: m[1] });
-  m = /^Corrected by (.+)$/.exec(reason);
-  if (m) return t("Corrected by {who}", { who: m[1] });
-  m = /^opportunity attack from (.+)$/.exec(reason);
-  if (m) return t("opportunity attack from {who}", { who: m[1] });
-  m = /^(.+?)'s (.+)$/.exec(reason);
-  if (m) return t("{who}'s {weapon}", { who: m[1], weapon: contentName("items", m[2], locale) });
-  return reason;
+// Why a sheet changed, under its row in the log (src/lib/i18n/audit-lines.ts).
+export function translateAuditReason(t: T, reason: string): string {
+  return auditReasonWords(t, reason);
 }

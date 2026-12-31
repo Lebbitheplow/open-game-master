@@ -19787,7 +19787,8 @@
       "consent.error.save": "Das konnte nicht gespeichert werden."
     },
     "held": {
-      "result.concentration.held": "gehalten"
+      "result.concentration.held": "gehalten",
+      "condition.held": "handlungsunfähig"
     },
     "friendly": {
       "faction.attitude.friendly": "freundlich"

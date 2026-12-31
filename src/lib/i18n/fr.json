@@ -4340,7 +4340,7 @@
     "{name}'s items regain charges at dawn": "Les objets de {name} retrouvent leurs charges à l’aube",
     "{name} gains Inspiration": "{name} gagne une Inspiration",
     "{name} has dealt {who} {amount} damage from inside this turn": "{name} a infligé {amount} dégâts à {who} de l’intérieur ce tour-ci",
-    "what swallowed them": "ce qui l’a avalé",
+    "what swallowed them": "ce qui l’a englouti",
     "{name} is {condition}": "{name} est {condition}",
     "{name} gains a condition": "{name} gagne un état",
     "{name}'s exhaustion falls to level {level}": "L’épuisement de {name} descend au niveau {level}",
@@ -12178,7 +12178,7 @@
     "{ability} save vs {source}": "jet de sauvegarde de {ability} contre {source}",
     "{ability} save to keep concentrating": "jet de sauvegarde de {ability} pour maintenir la concentration",
     "{ability} save to keep concentration in {source}": "jet de sauvegarde de {ability} pour maintenir la concentration dans {source}",
-    "{ability} save against a fissure of {source}": "jet de sauvegarde de {ability} contre une fissure de {source}",
+    "{ability} save against a fissure of {source}": "jet de sauvegarde de {ability} contre une crevasse de {source}",
     "{ability} save against {source}'s violet ray": "jet de sauvegarde de {ability} contre le rayon violet de {source}",
     "{owner}'s {thing}": "{thing} de {owner}",
     "{who}: {words}": "{who} : {words}",
@@ -12193,7 +12193,7 @@
     "{ability} save to stay in the saddle": "jet de sauvegarde de {ability} pour rester en selle",
     "{ability} save to stay on {source}": "jet de sauvegarde de {ability} pour rester sur {source}",
     "Undead Fortitude ({ability} save)": "Robustesse de la non-vie (jet de sauvegarde de {ability})",
-    "holding down what it swallowed ({ability} save)": "garde ce qu’il a avalé (jet de sauvegarde de {ability})",
+    "holding down what it swallowed ({ability} save)": "garde ce qu’il a englouti (jet de sauvegarde de {ability})",
     "holding its nerve ({ability} save)": "garde son sang-froid (jet de sauvegarde de {ability})",
     "finding its nerve again ({ability} save)": "retrouve son sang-froid (jet de sauvegarde de {ability})",
     "death save": "jet de sauvegarde contre la mort",
@@ -12393,7 +12393,7 @@
     "alchemist's fire": "le feu grégeois",
     "{at} ft, {thrown}": "{at} m, {thrown}",
     "{at} ft into {source}, {thrown}": "{at} m dans {source}, {thrown}",
-    "{at} ft into a fissure, {thrown}": "{at} m dans une fissure, {thrown}",
+    "{at} ft into a fissure, {thrown}": "{at} m dans une crevasse, {thrown}",
     "turn {at}, {thrown}": "tour {at}, {thrown}",
     "second burn, {thrown}": "seconde brûlure, {thrown}",
     "Attack vs {target}, AC {at}": "Attaque c/ {target}, CA {at}",
@@ -19740,7 +19740,8 @@
       "consent.error.save": "Impossible de sauvegarder."
     },
     "held": {
-      "result.concentration.held": "tenue"
+      "result.concentration.held": "tenue",
+      "condition.held": "hors d’état d’agir"
     },
     "friendly": {
       "faction.attitude.friendly": "amical"

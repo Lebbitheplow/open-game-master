@@ -19813,7 +19813,8 @@
       "consent.error.save": "无法保存。"
     },
     "held": {
-      "result.concentration.held": "已维持"
+      "result.concentration.held": "已维持",
+      "condition.held": "无法行动"
     },
     "friendly": {
       "faction.attitude.friendly": "友好"

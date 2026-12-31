@@ -19740,7 +19740,8 @@
       "consent.error.save": "No se pudo guardar eso."
     },
     "held": {
-      "result.concentration.held": "mantenida"
+      "result.concentration.held": "mantenida",
+      "condition.held": "sin poder actuar"
     },
     "friendly": {
       "faction.attitude.friendly": "amistoso"

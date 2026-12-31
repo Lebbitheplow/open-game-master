@@ -19793,7 +19793,8 @@
       "consent.error.save": "Kaydedilemedi."
     },
     "held": {
-      "result.concentration.held": "korundu"
+      "result.concentration.held": "korundu",
+      "condition.held": "engellenmiş"
     },
     "friendly": {
       "faction.attitude.friendly": "dost"

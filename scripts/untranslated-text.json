@@ -712,10 +712,6 @@
       "Message not found.",
       "That pin is not yours to remove."
     ],
-    "app/api/campaigns/[campaignId]/places/[locationId]/route.ts": [
-      "That change could not be read.",
-      "That faction is not in this campaign. Pick again."
-    ],
     "app/api/campaigns/[campaignId]/quests/[questId]/route.ts": [
       "Invalid quest.",
       "Quest not found.",
@@ -1748,10 +1744,6 @@
       "skin",
       "· yours"
     ],
-    "app/campaigns/[campaignId]/MessageContent.tsx": [
-      "Illustration failed; the story carries on.",
-      "Waiting for the render queue..."
-    ],
     "app/campaigns/[campaignId]/NameMenu.tsx": [
       "Enter",
       "Esc",
@@ -1813,11 +1805,6 @@
       "This flags the message to the admins of this server, who can act on it. The player is not told who reported them.",
       "This flags the passage to the admins of this server. Generated narration is only as good as the model behind it, and this is how the operator finds out when it crosses a line.",
       "{…} is blocked. Their messages are hidden from you, and neither of you can message or friend the other."
-    ],
-    "app/campaigns/[campaignId]/RollCard.tsx": [
-      "DC",
-      "failure",
-      "success"
     ],
     "app/campaigns/[campaignId]/SequenceEditor.tsx": [
       ", with {…} more",
