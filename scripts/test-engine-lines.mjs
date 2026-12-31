@@ -10,7 +10,7 @@ import ts from "typescript";
 
 register("./lib/register-jsx.mjs", import.meta.url);
 
-const { engineLine, ENGINE_LINES } = await import("../src/lib/i18n/engine-lines.ts");
+const { engineLine, ENGINE_LINES, SLOT_SHAPES } = await import("../src/lib/i18n/engine-lines.ts");
 const { installCatalog, translate } = await import("../src/lib/i18n/translate.ts");
 
 const LOCALES = ["fr", "es", "de", "zh", "tr", "ru"];
@@ -98,10 +98,12 @@ test("a line is read back with its own names, and nothing of the English is left
   for (const line of ENGINE_LINES) {
     const says = typeof line === "string" ? line : line.says;
     const values = {};
-    const raw = says.replace(/\{(\w+)\}/g, (_, slot) => (values[slot] ??= `Vell${Object.keys(values).length + 1}`));
+    // A slot the engine fills with a count holds one here too.
+    const sample = (slot) => `${SLOT_SHAPES[slot] ? "" : "Vell"}${Object.keys(values).length + 1}`;
+    const raw = says.replace(/\{(\w+)\}/g, (_, slot) => (values[slot] ??= sample(slot)));
     for (const locale of LOCALES) {
       const shown = engineLine(raw, tFor(locale));
-      const expected = keysOf(line).map((key) => catalogs[locale][key].replace(/\{(\w+)\}/g, (_, slot) => values[slot])).join(" ");
+      const expected = keysOf(line).map((key) => translate(locale, key, values)).join(" ");
       assert.equal(shown, expected, `${locale}: ${raw}`);
     }
     assert.equal(engineLine(raw, tFor("en")), raw, "the English screen keeps the engine's words");

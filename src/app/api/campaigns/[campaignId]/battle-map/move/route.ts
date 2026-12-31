@@ -1,4 +1,5 @@
 import { requestT } from "@/lib/request-locale";
+import { engineLine } from "@/lib/i18n/engine-lines";
 import { readiedReleaseFor } from "@/lib/dm/readied-release";
 import { noteRun } from "@/lib/dm/mt-fb-charge";
 import { endShadowInvisibility } from "@/lib/dm/one-with-shadows";
@@ -124,7 +125,7 @@ function sendPet(
     return Response.json({ error: t("That creature is not on this board, or is not yours to send.") }, { status: 404 });
   }
   if (typeof sent.error === "string") {
-    return Response.json({ error: sent.error }, { status: 409 });
+    return Response.json({ error: engineLine(sent.error, t) }, { status: 409 });
   }
   const met = [...(Array.isArray(sent.onTheWay) ? (sent.onTheWay as string[]) : []), ...settleDrops(campaign)];
   const went = settleBoard(campaign.id);
@@ -163,7 +164,7 @@ export async function POST(
   const t = requestT(request);
   const { user } = context;
   // Tokens stay where they stood while the table is on a break.
-  const paused = refuseDuringBreak(campaignId);
+  const paused = refuseDuringBreak(campaignId, undefined, request);
   if (paused) {
     return paused;
   }
@@ -186,7 +187,7 @@ export async function POST(
   // A character somebody plays for its own player is theirs to walk.
   const lent = lentRefusal(sheet, user.id);
   if (lent) {
-    return Response.json({ error: lent }, { status: 409 });
+    return Response.json({ error: engineLine(lent, t) }, { status: 409 });
   }
   // A character dominated by the other side is the GM's to play until the
   // charm ends (src/lib/dm/companion-command.ts), its walk included: the
@@ -194,7 +195,7 @@ export async function POST(
   // its token on its turn.
   const held = dominatedRefusal(campaignId, sheet);
   if (held) {
-    return Response.json({ error: held, dominated: true }, { status: 409 });
+    return Response.json({ error: engineLine(held, t), dominated: true }, { status: 409 });
   }
   // The one guard every acting handler asks (src/lib/dm/can-act.ts): the
   // dead, the dying, the incapacitated and the surprised do not move, and in
@@ -203,12 +204,12 @@ export async function POST(
   // their full speed, their own turn's movement untouched (readied-release.ts).
   const readied = readiedReleaseFor(sheet, encounter, "move");
   if (readied && "error" in readied) {
-    return Response.json({ error: readied.error }, { status: 409 });
+    return Response.json({ error: engineLine(readied.error, t) }, { status: 409 });
   }
   if (!readied) {
     const allowed = canAct({ sheet, encounter, kind: "move" });
     if (!allowed.ok) {
-      return Response.json({ error: allowed.error }, { status: 409 });
+      return Response.json({ error: engineLine(allowed.error, t) }, { status: 409 });
     }
   }
 
@@ -216,7 +217,7 @@ export async function POST(
   // GM plays (token-rules.ts carriedRefusal).
   const carriedOn = carriedRefusal(campaignId, encounter, sheet);
   if (carriedOn) {
-    return Response.json({ error: carriedOn }, { status: 409 });
+    return Response.json({ error: engineLine(carriedOn, t) }, { status: 409 });
   }
 
   const floor = getFloor(campaignId);
@@ -224,7 +225,7 @@ export async function POST(
   // (src/lib/dm/turn-hold.ts): the turn is over.
   const ending = heldMoveLine(encounter, sheet.id);
   if (ending) {
-    return Response.json({ error: ending }, { status: 409 });
+    return Response.json({ error: engineLine(ending, t) }, { status: 409 });
   }
   // A turn held for the enemies before it has not begun until they have
   // acted (src/lib/dm/held-turn.ts): the walk waits for it, as an action
@@ -232,14 +233,14 @@ export async function POST(
   if (!readied && encounter.legendary.turnStart === sheet.id) {
     const ahead = enemiesAhead(encounter, sheet.id);
     if (ahead.length || floor.mode === "hold") {
-      return Response.json({ error: heldTurnLine(sheet.name, ahead) }, { status: 409 });
+      return Response.json({ error: engineLine(heldTurnLine(sheet.name, ahead), t) }, { status: 409 });
     }
   }
   if (floor.mode === "initiative") {
     const current = encounter.orderReady ? encounter.order[encounter.turnIndex] : undefined;
     if (!readied && (!current || current.kind !== "pc" || current.characterId !== sheet.id)) {
       return Response.json(
-        { error: `It is ${current?.name || "another combatant"}'s turn to move.` },
+        { error: current?.name ? t("It is {who}'s turn to move.", { who: current.name }) : t("It is another combatant's turn to move.") },
         { status: 409 },
       );
     }
@@ -283,15 +284,17 @@ export async function POST(
   const climb = campaign && !readied ? swallowWalk(campaign, encounter, map, sheet, token) : null;
   if (climb) {
     return "error" in climb
-      ? Response.json({ error: climb.error }, { status: 409 })
+      ? Response.json({ error: engineLine(String(climb.error), t) }, { status: 409 })
       : Response.json({ ...climb, view: buildPlayerMapView(campaignId, user.id) });
   }
   if (speed <= 0) {
     const cause =
       sheet.conditions.join(", ") ||
       ((sheet.exhaustion ?? 0) >= 5 ? `exhaustion level ${sheet.exhaustion}` : "a condition");
+    // Read as the engine's lines are: the conditions in it have names of
+    // their own in the language.
     return Response.json(
-      { error: `You cannot move while ${cause} holds you (speed 0).` },
+      { error: engineLine(`You cannot move while ${cause} holds you (speed 0).`, t) },
       { status: 409 },
     );
   }
@@ -352,7 +355,7 @@ export async function POST(
     }
     const leap = jumpMove({ campaign, encounter, map, sheet, token, to: { x, y }, budgetTiles: budget, scene, disengaged: turnState?.disengaged ?? false });
     if ("error" in leap) {
-      return Response.json({ error: leap.error }, { status: leap.status });
+      return Response.json({ error: engineLine(leap.error, t) }, { status: leap.status });
     }
     const followed = settleBoard(campaignId);
     const leapt = buildPlayerMapView(campaignId, user.id, { enemyNumbers: capsFor(context).enemyNumbers });
@@ -434,22 +437,24 @@ export async function POST(
     const lockedDoor = lockedDoorNear(map, { x: token.x, y: token.y }, { x, y });
     if (lockedDoor) {
       publishFx(campaignId, planDoorFx({ at: lockedDoor, state: "locked" }));
-      return Response.json({ error: "The door there is locked." }, { status: 400 });
+      return Response.json({ error: t("The door there is locked.") }, { status: 400 });
     }
     return Response.json(
       {
         error: prone
-          ? "You are prone: standing costs half your speed and every foot crawled costs one extra. You cannot reach that tile this turn."
-          : "You cannot reach that tile this turn.",
+          ? t("You are prone: standing costs half your speed and every foot crawled costs one extra. You cannot reach that tile this turn.")
+          : t("You cannot reach that tile this turn."),
       },
       { status: 400 },
     );
   }
 
   // The lit squares were priced at full speed; a careful walk pays double.
+  // The sentence names its second distance without a unit, so it is read as
+  // the engine's lines are, for the readers who count in metres.
   if (careful && !prone && cost > budget) {
     return Response.json(
-      { error: `Moving carefully at half speed doubles every square: that move costs ${cost * 5} feet and ${budget * 5} are left this turn.` },
+      { error: engineLine(`Moving carefully at half speed doubles every square: that move costs ${cost * 5} feet and ${budget * 5} are left this turn.`, t) },
       { status: 400 },
     );
   }
@@ -515,11 +520,11 @@ export async function POST(
   // can see (src/lib/dm/mt-species-board.ts).
   const rush = path && turnState ? aggressiveRefusal({ encounter, map, sheet, token, path, budgetTiles: budget, speedTiles: speedToTiles(speed), marks: turnState.oncePerTurn, traits }) : null;
   if (rush) {
-    return Response.json({ error: rush }, { status: 409 });
+    return Response.json({ error: engineLine(rush, t) }, { status: 409 });
   }
   const refusedOrder = campaign && path && !readied ? riskyOrderGate(campaign, sheet, user.id, [from, ...path], turnState?.disengaged ?? false) : null;
   if (refusedOrder) {
-    return Response.json({ error: refusedOrder }, { status: 409 });
+    return Response.json({ error: engineLine(refusedOrder, t) }, { status: 409 });
   }
   let spend = bumpCost ?? cost;
   let carried: Array<{ token: (typeof tokens)[number]; at: { x: number; y: number } }> = [];
@@ -529,20 +534,20 @@ export async function POST(
       .map((enemy) => ({ token: tokens.find((entry) => entry.refId === enemy.id), enemy }))
       .filter((entry): entry is { token: (typeof tokens)[number]; enemy: (typeof held)[number] } => Boolean(entry.token));
     if (!heldTokens.length) {
-      return Response.json({ error: `${sheet.name} is not grappling anyone on the board, so there is nothing to drag. Move without dragging.` }, { status: 400 });
+      return Response.json({ error: t("{name} is not grappling anyone on the board, so there is nothing to drag. Move without dragging.", { name: sheet.name }) }, { status: 400 });
     }
     if (prone) {
-      return Response.json({ error: `${sheet.name} is prone; they stand up before dragging anyone.` }, { status: 409 });
+      return Response.json({ error: t("{name} is prone; they stand up before dragging anyone.", { name: sheet.name }) }, { status: 409 });
     }
     // A careful drag is half speed, as the drag alone is (drag.ts).
     spend = (stepCost ?? cost) * walkCostFactor(dragCostFactor(sheetSize(sheet), held.map((enemy) => ({ refId: enemy.id, name: enemy.displayName, size: enemy.stats.size }))), careful);
     if (spend > budget) {
-      return Response.json({ error: `Dragging a grappled creature halves ${sheet.name}'s speed: that move costs ${spend * 5} feet and ${budget * 5} are left this turn.` }, { status: 400 });
+      return Response.json({ error: engineLine(`Dragging a grappled creature halves ${sheet.name}'s speed: that move costs ${spend * 5} feet and ${budget * 5} are left this turn.`, t) }, { status: 400 });
     }
     // A rider held goes alone, and its mount keeps the pair's space (drag-move.ts).
     const placed = dragLandings({ map, tokens, mover: token, landing: { x, y }, walked: [from, ...(path ?? [])], held: heldTokens.map((entry) => entry.token), footprintOf: footprintLookup(enemiesById) });
     if (!placed) {
-      return Response.json({ error: `There is no room beside (${x},${y}) to set down the creature ${sheet.name} drags. Choose another square.` }, { status: 400 });
+      return Response.json({ error: t("There is no room beside ({x},{y}) to set down the creature {name} drags. Choose another square.", { x, y, name: sheet.name }) }, { status: 400 });
     }
     carried = placed;
   }
