@@ -5,6 +5,8 @@
 // takes a past one for it. Pure: no database.
 import assert from "node:assert/strict";
 import { register } from "node:module";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
@@ -18,6 +20,7 @@ const { playAdapters, playFieldOf, ALL_PLAY_FIELDS } = await import("../src/lib/
 const { chain, family } = await import("../src/lib/worldforge/web.ts");
 const { worldHealth } = await import("../src/lib/worldforge/health.ts");
 const { readEntry } = await import("../src/lib/worldforge/model.ts");
+const { LinkEditor } = await import("../src/app/workshop/world/LinkEditor.tsx");
 
 let passed = 0;
 function test(name, fn) {
@@ -213,6 +216,24 @@ test("ending a tie that was served first hands the lead to the next, by the rule
   const ended = linksWith([crown, league], readLink({ ...crown, label: pastWords(crown.label), past: { until: "1210" } }));
   assert.deepEqual(groupTies(ended, "faction:reed", nameOf).map((tie) => [tie.to, tie.first]), [["faction:league", true]]);
   assert.deepEqual(ended.find((link) => link.id === "l_a"), { id: "l_a", from: "faction:reed", to: "faction:crown", label: "formerly serves", veracity: "known", oneway: false, rank: "", past: { until: "1210" } });
+});
+
+// The editor (LinkEditor.tsx), drawn as the wiki draws it. Play's own columns
+// are not links, so ending a link does not move them, and the editor says so.
+test("ending a tie that play keeps a column for says play's value stays, where a live one says how the link reaches it", () => {
+  const doc = readDoc({ entries: {}, links: [] });
+  const at = (ref, shelf, name) => ({ ref, shelf, id: ref, name, tagline: "", text: "", aliases: [], tags: [], portrait: "", entry: readEntry({}), table: {}, createdAt: "" });
+  const [mira, reed, ford, vale] = [at("npc:mira", "npc", "Mira"), at("faction:reed", "faction", "The Reed Clan"), at("location:ford", "location", "The Ford"), at("location:vale", "location", "The Vale")];
+  const note = (from, to, label) => {
+    const html = renderToStaticMarkup(createElement(LinkEditor, { doc, entities: [mira, reed, ford, vale], from, link: readLink({ id: "l_a", from: from.ref, to: to.ref, label }), onSave() {}, onCancel() {} }));
+    return html.match(/data-testid="world-link-play-note">([^<]*)</)?.[1] ?? "";
+  };
+  assert.match(note(mira, reed, "member of"), /its own faction for Mira\. This link changes it only when/);
+  assert.match(note(mira, reed, "formerly member of"), /its own faction for Mira\. Ending this link leaves it as it is/);
+  assert.match(note(mira, ford, "formerly lives in"), /its own home for Mira\. Ending this link/);
+  assert.match(note(ford, vale, "located in"), /Part of for The Ford\. This link sets it/);
+  assert.match(note(ford, vale, "formerly located in"), /Part of for The Ford\. Ending this link leaves it as it is/);
+  assert.equal(note(mira, reed, "formerly serves"), "", "a tie play keeps no column for");
 });
 
 console.log(`${passed} tests passed`);

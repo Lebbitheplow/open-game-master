@@ -77,6 +77,9 @@ export function LinkEditor({
   // them, so a tie that has ended is offered nothing a live one is.
   const label = past ? pastWords(words, link?.label) : words;
   const target = entities.find((entity) => entity.ref === to) ?? null;
+  // The column of play this tie speaks to, live or ended: ending the link
+  // does not move it (play-fields.ts), so the editor says so either way.
+  const playField = target ? playFieldOf(words, target.shelf, from.shelf) : null;
   const ready = Boolean(target && words.trim());
   // Which of the groups a group serves comes first matters only once it
   // serves two (src/lib/worldforge/group-ties.ts): with one, that one is.
@@ -172,14 +175,18 @@ export function LinkEditor({
               <input className={cn(ui.input, "text-xs")} maxLength={60} placeholder={t("Second Warden")} value={rank} onChange={(event) => setRank(event.target.value)} />
             </label>
           ) : null}
-          {from.shelf === "npc" && playFieldOf(label, target.shelf) ? (
+          {from.shelf === "npc" && playField ? (
             <p className="text-[11px] text-stone-500 @lg:col-span-2" data-testid="world-link-play-note">
-              {t("Play keeps its own {field} for {name}. This link changes it only when you choose it under In play on this entry.", { field: playFieldOf(label, target.shelf) ?? "", name: from.name })}
+              {past
+                ? t("Play keeps its own {field} for {name}. Ending this link leaves it as it is: change it in the Cast.", { field: playField, name: from.name })
+                : t("Play keeps its own {field} for {name}. This link changes it only when you choose it under In play on this entry.", { field: playField, name: from.name })}
             </p>
           ) : null}
-          {from.shelf === "location" && playFieldOf(label, target.shelf, "location") ? (
+          {from.shelf === "location" && playField ? (
             <p className="text-[11px] text-stone-500 @lg:col-span-2" data-testid="world-link-play-note">
-              {t("The region map keeps its own Part of for {name}. This link sets it when you choose it under In play on this entry.", { name: from.name })}
+              {past
+                ? t("The region map keeps its own Part of for {name}. Ending this link leaves it as it is: change it on the region map.", { name: from.name })
+                : t("The region map keeps its own Part of for {name}. This link sets it when you choose it under In play on this entry.", { name: from.name })}
             </p>
           ) : null}
           {cultureWords ? (
