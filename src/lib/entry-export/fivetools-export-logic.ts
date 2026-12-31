@@ -336,7 +336,8 @@ export function fivetoolsFile(
           : entry.kind === "item"
             ? fivetoolsItem(entry, source, clearance)
             : fivetoolsFeat(entry, source, clearance);
-    arrays[entry.kind].push(written.value);
+    // Only the kinds this format holds get here (export-run-logic.ts).
+    arrays[entry.kind as "monster" | "spell" | "item" | "feat"].push(written.value);
     if (written.lost.length) lost.push({ name: entry.name, what: written.lost });
   }
   const stamp = Math.floor(context.now.getTime() / 1000);

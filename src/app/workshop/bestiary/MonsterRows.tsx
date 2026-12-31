@@ -55,7 +55,7 @@ export function MonsterRows({
   // against a party with no prepared fight written for it
   // (src/app/workshop/encounters/TestFightSheet.tsx).
   onTest?: (monster: Monster) => void;
-  // "Export for another tool" with this creature ticked.
+  // "Export" with this creature ticked.
   onExport?: (monster: Monster) => void;
 }) {
   const head = useListHead(monsters, readMonster);
@@ -115,7 +115,7 @@ export function MonsterRows({
           { id: "open", label: t("Open", { context: "action.open" }), glyph: "system-bestiary", onSelect: () => onOpen(monster) },
           ...(onTest ? [{ id: "test", label: t("Test fight"), glyph: "tab-battle", onSelect: () => onTest(monster) } satisfies ContextMenuItem] : []),
           { id: "share", label: t("Share"), glyph: "system-share", onSelect: () => shareMonster(monster) },
-          ...(onExport ? [{ id: "export", label: t("Export for another tool"), glyph: "system-share", onSelect: () => onExport(monster) } satisfies ContextMenuItem] : []),
+          ...(onExport ? [{ id: "export", label: t("Export"), glyph: "system-share", onSelect: () => onExport(monster) } satisfies ContextMenuItem] : []),
           { id: "duplicate", label: t("Make a variant"), glyph: "ui-duplicate", disabled: busy, onSelect: () => onDuplicate(monster) },
           { id: "delete", label: t("Delete"), glyph: "ui-delete", tone: "danger", separated: true, onSelect: () => onDelete(monster) },
         ];

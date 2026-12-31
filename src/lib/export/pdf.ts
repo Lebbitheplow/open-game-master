@@ -2,7 +2,8 @@ import fontkit from "@pdf-lib/fontkit";
 import { PDFDocument, type PDFFont, type PDFImage } from "pdf-lib";
 import { drawOp, faceOf, furniture, type BookFonts, type Fonts } from "@/lib/book/book-pdf";
 import { Flow, geometryFor } from "@/lib/book/book-flow";
-import { GOLD, INK, LEADING, MUTED, RED, heading, pageOf, prose, sidebar, span, type Writer } from "@/lib/book/book-style";
+import { INK, LEADING, MUTED, heading, pageOf, prose, sidebar, span, type Writer } from "@/lib/book/book-style";
+import { PLAIN_LOOK, type BookLook } from "@/lib/book/book-look-logic";
 import { FALLBACK_FACES, type Faces } from "@/lib/book/book-type";
 import { addPdfCredit } from "@/lib/pdf/credit";
 import { translate, type Locale } from "@/lib/messages-logic";
@@ -23,6 +24,8 @@ export type StoryPdfOptions = {
   fallbacks?: Uint8Array[];
   // "letter" for English, A4 elsewhere, unless the caller says.
   pageSize?: "letter" | "a4";
+  // The inks of the campaign's theme (book-look-logic.ts lookInks).
+  look?: BookLook;
   onProgress?: (done: number, total: number) => void;
   cancelled?: () => boolean;
 };
@@ -56,8 +59,8 @@ function itemOps(w: Writer, item: ExportItem, labels: ExportLabels): void {
   if (item.level === 1) {
     w.flow.need(LEADING * 5);
     w.flow.advance(8);
-    w.flow.text([span(item.heading ?? "", "displayBold", 13, RED)], 16, { align: "center", keep: 1 });
-    w.flow.op({ k: "line", x1: w.flow.x + w.flow.width * 0.3, y1: w.flow.y + 2, x2: w.flow.x + w.flow.width * 0.7, y2: w.flow.y + 2, color: GOLD, width: 0.6 });
+    w.flow.text([span(item.heading ?? "", "displayBold", 13, w.look.title)], 16, { align: "center", keep: 1 });
+    w.flow.op({ k: "line", x1: w.flow.x + w.flow.width * 0.3, y1: w.flow.y + 2, x2: w.flow.x + w.flow.width * 0.7, y2: w.flow.y + 2, color: w.look.rule, width: 0.6 });
     w.flow.advance(6);
     if (item.body) prose(w, item.body, { italic: true });
     return;
@@ -79,7 +82,7 @@ function itemOps(w: Writer, item: ExportItem, labels: ExportLabels): void {
       for (const line of item.lines) {
         const spans = [
           ...(line.time ? [span(`${line.time}  `, "serif", 7.8, MUTED)] : []),
-          span(`${line.speaker}  `, "bold", 9.2, line.kind === "dm" ? RED : INK),
+          span(`${line.speaker}  `, "bold", 9.2, line.kind === "dm" ? w.look.title : INK),
           span(line.text.replace(/\s*\n+\s*/g, " "), "serif", 9.2, INK),
         ];
         w.flow.text(spans, 12.2, { align: "left", keep: 1 });
@@ -99,13 +102,13 @@ async function layout(doc: StoryDocument, sections: ExportSection[], faces: Face
   const geometry = { ...geometryFor(options.pageSize ?? (doc.locale && doc.locale !== "en" ? "a4" : "letter")), columns: 1 as const };
   const flow = new Flow(geometry, faces, () => null);
   const locale = (doc.locale ?? "en") as Locale;
-  const w: Writer = { flow, t: (key, vars) => translate(locale, key, vars), refs, contents: [], locale };
+  const w: Writer = { flow, t: (key, vars) => translate(locale, key, vars), refs, contents: [], locale, look: options.look ?? PLAIN_LOOK };
 
   // The title page: the campaign, what this copy is, the premise, and the
   // contents with the page each section starts on.
   flow.newPage();
   flow.advance(70);
-  flow.text([span(doc.title, "displayBold", 26, RED)], 31, { align: "center", keep: 1 });
+  flow.text([span(doc.title, "displayBold", 26, w.look.title)], 31, { align: "center", keep: 1 });
   flow.advance(6);
   const meta = [doc.scopeLabel ?? "", doc.meta.theme, doc.meta.difficulty].filter(Boolean).join("  ·  ");
   if (meta) flow.text([span(meta, "italic", 10, MUTED)], 14, { align: "center", keep: 1 });
@@ -113,8 +116,8 @@ async function layout(doc: StoryDocument, sections: ExportSection[], faces: Face
   if (doc.copy === "gm") sidebar(w, labels.secret, () => prose(w, labels.gmCopy), [0.97, 0.9, 0.88]);
   if (doc.premise.trim()) prose(w, doc.premise, { italic: true });
   flow.advance(18);
-  flow.text([span(labels.contents, "displayBold", 14, RED)], 18, { align: "left", keep: 1 });
-  flow.op({ k: "line", x1: flow.x, y1: flow.y + 2, x2: flow.x + flow.width, y2: flow.y + 2, color: GOLD, width: 0.8 });
+  flow.text([span(labels.contents, "displayBold", 14, w.look.title)], 18, { align: "left", keep: 1 });
+  flow.op({ k: "line", x1: flow.x, y1: flow.y + 2, x2: flow.x + flow.width, y2: flow.y + 2, color: w.look.rule, width: 0.8 });
   flow.advance(6);
   for (const section of sections) {
     const page = pageOf(w, anchorOf(section.id));
@@ -171,7 +174,7 @@ export async function renderStoryPdf(doc: StoryDocument, options: StoryPdfOption
   const images = new Map<string, PDFImage>();
   for (const [index, sheet] of w.flow.pages.entries()) {
     const page = pdf.addPage([geometry.width, geometry.height]);
-    furniture(page, { ...sheet, kind: index === 0 ? "plate" : sheet.kind }, index + 1, fonts, geometry.width, geometry.height, index % 2 === 1);
+    furniture(page, { ...sheet, kind: index === 0 ? "plate" : sheet.kind }, index + 1, fonts, geometry.width, geometry.height, index % 2 === 1, options.look);
     for (const op of [...sheet.under, ...sheet.ops]) {
       drawOp(page, op, fonts, images);
     }

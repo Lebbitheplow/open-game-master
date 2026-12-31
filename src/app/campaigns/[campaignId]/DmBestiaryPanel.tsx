@@ -509,10 +509,10 @@ export function DmBestiaryPanel({
       <ClipboardPaste className="size-3.5" aria-hidden="true" /> {t("Paste a stat block")}
     </button>
   ) : null;
-  // "Export for another tool": every creature ticked, or the one asked for.
+  // "Export": every creature ticked, or the one asked for.
   const exportButton = (
     <button type="button" onClick={() => setExporting({ id: null })} className={cn(ui.btnSmall, "motion-press min-h-10 w-fit gap-1.5")} data-testid="bestiary-export">
-      <FileOutput className="size-3.5" aria-hidden="true" /> {t("Export for another tool")}
+      <FileOutput className="size-3.5" aria-hidden="true" /> {t("Export")}
     </button>
   );
   const exportDialog = exporting ? (

@@ -10,6 +10,7 @@ import { renderStoryMarkdown } from "@/lib/export/markdown";
 import { renderStoryOdt } from "@/lib/export/odt";
 import { renderStoryDocx } from "@/lib/export/docx";
 import { renderStoryPdf, storyPdfText } from "@/lib/export/pdf";
+import { storyLook } from "@/lib/export/pdf-look";
 import { fallbackFontsFor, loadBookFonts } from "@/lib/export/pdf-fonts";
 import { requestT } from "@/lib/request-locale";
 import { attachmentDisposition } from "@/lib/serve-file";
@@ -66,7 +67,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ camp
           ? await renderStoryOdt(doc)
           : format === "docx"
             ? await renderStoryDocx(doc)
-            : ((await renderStoryPdf(doc, { fonts: await loadBookFonts(), fallbacks: (await fallbackFontsFor(storyPdfText(doc))).fonts }))?.bytes ?? null);
+            : ((await renderStoryPdf(doc, { look: storyLook(campaignId), fonts: await loadBookFonts(), fallbacks: (await fallbackFontsFor(storyPdfText(doc))).fonts }))?.bytes ?? null);
   if (body === null) {
     return Response.json({ error: t("The export could not be written.") }, { status: 500 });
   }

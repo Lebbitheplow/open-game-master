@@ -137,6 +137,15 @@ export default {
         check(!text.includes("Who rings a bell"), "one session's file holds that session alone");
         await eventually(() => dialog.getByText(/Ready: /).count(), { label: "the dialog saying the file is ready" });
       }
+      // A PDF is looked at first, and saved from there.
+      await t.tap(dialog.getByRole("radio", { name: /PDF/ }).first());
+      await t.tap(dialog.locator('[data-testid="story-preview"]'));
+      const pages = page.locator('[data-testid="pdf-preview"]').locator("visible=true").first();
+      await eventually(() => pages.locator('canvas[data-page="1"]').first().isVisible(), { timeoutMs: 60_000, label: "the session's pages before they are saved" });
+      await untilStill(page);
+      await t.shot("export-preview");
+      await page.keyboard.press("Escape");
+      await eventually(async () => (await pages.count()) === 0 && (await dialog.isVisible()), { label: "back in the export" });
       await page.keyboard.press("Escape");
 
       // Jumps into the chronicle (I1). A line of the story there carries its

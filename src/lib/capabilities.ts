@@ -368,6 +368,14 @@ export const SERVER_FEATURES = {
   // /assets/fonts/book. An older host has neither, so the Share panel
   // offers no PDF there.
   adventureBook: true,
+  // Choosing what goes in that book: GET .../dm/bundle/book lists what the
+  // workshop holds and its POST takes `only`. An older host ignores the
+  // choice and sends everything, so there the button makes the whole book.
+  bookContents: true,
+  // The quick PDF: that POST takes `quick`, a book of the whole workshop
+  // with no form filled in, and answers with the workshop's theme. An older
+  // host asks for the credits first, so there the button stays hidden.
+  quickBook: true,
   // "Resolve as played" on a waiting row of the GM console (issue 685):
   // GET and POST /api/campaigns/[id]/dm/resolve-card and the message's
   // `cardResolvedAt`. An older host has neither, so the button stays hidden.

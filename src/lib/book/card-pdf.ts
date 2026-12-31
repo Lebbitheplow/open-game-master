@@ -3,9 +3,10 @@ import { PDFDocument, rgb, type PDFImage } from "pdf-lib";
 import { addPdfCredit } from "../pdf/credit.ts";
 import type { Locale } from "../i18n/translate.ts";
 import { statBlock } from "./book-appendix.ts";
+import { frameBand, PLAIN_LOOK, type BookLook } from "./book-look-logic.ts";
 import { Flow, type Geometry, type ImageSize, type Op } from "./book-flow.ts";
-import { drawOp, drawRaster, faceOf, type BookAsset, type BookFonts, type Fonts, type Rasterizer } from "./book-pdf.ts";
-import { BODY, GOLD, INK, labelled, LEADING, MUTED, PAPER, PARCHMENT, picture, prose, RED, span, STAT_FILL, taper, type T, type Writer } from "./book-style.ts";
+import { drawable, drawOp, drawRaster, faceOf, type BookAsset, type BookFonts, type Fonts, type Rasterizer } from "./book-pdf.ts";
+import { BODY, INK, labelled, LEADING, MUTED, PAPER, PARCHMENT, picture, prose, span, STAT_FILL, taper, type T, type Writer } from "./book-style.ts";
 import type { Faces, RGB } from "./book-type.ts";
 import type { CardSize, PrintCard } from "./card-logic.ts";
 
@@ -32,6 +33,8 @@ export type CardOptions = {
   size: CardSize;
   paper: Paper;
   rasterizer?: Rasterizer;
+  // The theme the card wears, its art among `images`.
+  look?: BookLook;
 };
 
 function credit(w: Writer, lines: string[]): void {
@@ -44,9 +47,9 @@ function credit(w: Writer, lines: string[]): void {
 }
 
 function entryBox(w: Writer, card: Extract<PrintCard, { kind: "entry" }>): void {
-  w.flow.box({ fill: STAT_FILL, pad: 9, rule: [0.6, 0.18, 0.1], ruleWidth: 2.6 }, () => {
+  w.flow.box({ fill: STAT_FILL, pad: 9, rule: w.look.title, ruleWidth: 2.6 }, () => {
     w.flow.advance(3);
-    w.flow.text([span(card.name, "displayBold", 16, RED)], 19, { align: "left", keep: 1 });
+    w.flow.text([span(card.name, "displayBold", 16, w.look.title)], 19, { align: "left", keep: 1 });
     if (card.line) w.flow.text([span(w.t(card.line), "italic", 9.4, INK)], 12, { align: "left", keep: 1 });
     taper(w);
     if (card.lines.length) {
@@ -63,8 +66,8 @@ function entryBox(w: Writer, card: Extract<PrintCard, { kind: "entry" }>): void 
 function handout(w: Writer, card: Extract<PrintCard, { kind: "handout" }>, size: CardSize): void {
   const flow = w.flow;
   const big = size === "page";
-  if (card.eyebrow) flow.text([span(card.eyebrow.toUpperCase(), "display", big ? 9 : 7.5, GOLD)], big ? 13 : 11, { align: "center", keep: 1 });
-  flow.text([span(card.title, "displayBold", big ? 26 : 18, RED)], big ? 31 : 22, { align: "center", keep: 1 });
+  if (card.eyebrow) flow.text([span(card.eyebrow.toUpperCase(), "display", big ? 9 : 7.5, w.look.label)], big ? 13 : 11, { align: "center", keep: 1 });
+  flow.text([span(card.title, "displayBold", big ? 26 : 18, w.look.title)], big ? 31 : 22, { align: "center", keep: 1 });
   flow.advance(2);
   taper(w);
   flow.advance(4);
@@ -102,6 +105,8 @@ function scaled(op: Op, s: number, dx: number, dy: number): Op {
       return { ...op, x1: op.x1 * s + dx, y1: op.y1 * s + dy, x2: op.x2 * s + dx, y2: op.y2 * s + dy, width: op.width * s };
     case "image":
       return { ...op, x: op.x * s + dx, y: op.y * s + dy, w: op.w * s, h: op.h * s };
+    case "frame":
+      return { ...op, x: op.x * s + dx, y: op.y * s + dy, w: op.w * s, h: op.h * s, band: op.band * s };
     case "path":
       return { ...op, x: op.x * s + dx, y: op.y * s + dy, scale: (op.scale ?? 1) * s };
   }
@@ -109,7 +114,7 @@ function scaled(op: Op, s: number, dx: number, dy: number): Op {
 
 // Where the card's words and pictures land on its one page. Pure: the test
 // lays a card out with the real typefaces and counts what it drew.
-export function layoutCard(card: PrintCard, faces: Faces, imageSize: ImageSize, t: T, locale: string, size: CardSize, paper: Paper): Laid {
+export function layoutCard(card: PrintCard, faces: Faces, imageSize: ImageSize, t: T, locale: string, size: CardSize, paper: Paper, look: BookLook = PLAIN_LOOK): Laid {
   const [width, height] = PAPER_SIZES[size][paper];
   // A handout's words stay inside its frame.
   const margin = card.kind === "handout" ? (size === "page" ? 62 : 44) : size === "page" ? 48 : 30;
@@ -117,7 +122,7 @@ export function layoutCard(card: PrintCard, faces: Faces, imageSize: ImageSize, 
   const set = (geometry: Geometry, endless = false) => {
     const flow = new Flow(geometry, faces, imageSize, endless);
     flow.newPage();
-    writeCard({ flow, t, refs: new Map(), contents: [], locale }, card, size);
+    writeCard({ flow, t, refs: new Map(), contents: [], locale, look }, card, size);
     return flow;
   };
   const ops = (flow: Flow) => [...flow.pages[0].under, ...flow.pages[0].ops];
@@ -161,17 +166,22 @@ export async function buildCardPdf(card: PrintCard, options: CardOptions): Promi
       // A picture that will not decode is left out, as a missing one is.
     }
   }
+  const look = drawable(options.look ?? PLAIN_LOOK, images);
   const laid = layoutCard(card, faces, (src) => {
     const image = images.get(src);
     return image ? { width: image.width, height: image.height } : null;
-  }, options.t, options.locale, options.size, options.paper);
+  }, options.t, options.locale, options.size, options.paper, look);
   const page = doc.addPage([laid.width, laid.height]);
   page.drawRectangle({ x: 0, y: 0, width: laid.width, height: laid.height, color: color(card.kind === "handout" ? PARCHMENT : PAPER) });
-  if (card.kind === "handout") {
+  const paper = look.art.paper ? images.get(look.art.paper) : undefined;
+  if (paper) page.drawImage(paper, { x: 0, y: 0, width: laid.width, height: laid.height });
+  if (card.kind === "handout" && look.art.frame) {
+    drawOp(page, { k: "frame", src: look.art.frame.src, x: 0, y: 0, w: laid.width, h: laid.height, band: frameBand(options.size === "page" ? 20 : 14, look.art.frame.slice), slice: look.art.frame.slice }, fonts, images);
+  } else if (card.kind === "handout") {
     // A handout's frame: a gold rule and a finer one inside it, above the
     // credit line at the foot of the page.
-    page.drawRectangle({ x: 22, y: 22, width: laid.width - 44, height: laid.height - 44, borderColor: color(GOLD), borderWidth: 1.4 });
-    page.drawRectangle({ x: 27, y: 27, width: laid.width - 54, height: laid.height - 54, borderColor: color(GOLD), borderWidth: 0.5 });
+    page.drawRectangle({ x: 22, y: 22, width: laid.width - 44, height: laid.height - 44, borderColor: color(look.rule), borderWidth: 1.4 });
+    page.drawRectangle({ x: 27, y: 27, width: laid.width - 54, height: laid.height - 54, borderColor: color(look.rule), borderWidth: 0.5 });
   }
   for (const op of laid.ops) {
     if (op.k === "text" && op.font === "cjk" && !fonts.cjk) {

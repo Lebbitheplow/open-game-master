@@ -83,7 +83,8 @@ export function HomebrewPanel({
   const [entries, setEntries] = useState<HomebrewEntryView[]>([]);
   const [kind, setKind] = useState<EditorKind>("item");
   // Option pools on a host that keeps them (src/lib/capabilities.ts optionPools).
-  const offersPools = hostOffers(useCapabilities(), "optionPools");
+  const capabilities = useCapabilities();
+  const offersPools = hostOffers(capabilities, "optionPools");
   // An older host has no enhancement kind to save (src/lib/capabilities.ts).
   const offersEnhancements = hostOffers(useCapabilities(), "evolvingItems");
   // And the languages of issue #1609.
@@ -120,7 +121,7 @@ export function HomebrewPanel({
   // "Paste a stat block" (src/app/workshop/paste), open on the kind it was
   // asked for, or null for whatever the text is.
   const [pasting, setPasting] = useState<{ kind: PasteKind | null } | null>(null);
-  // "Export for another tool", opened on this shelf's kind or on one entry.
+  // "Export", opened on this shelf's kind or on one entry.
   const [exporting, setExporting] = useState<{ id: string | null } | null>(null);
   const offersPaste = hostOffers(useCapabilities(), "pasteStatBlock");
 
@@ -510,9 +511,9 @@ export function HomebrewPanel({
             <ClipboardPaste className="size-3.5" aria-hidden="true" /> {t("Paste a stat block")}
           </button>
         ) : null}
-        {kind === "spell" || kind === "item" || kind === "feat" ? (
+        {hostOffers(capabilities, "adventureBook") || kind === "spell" || kind === "item" || kind === "feat" ? (
           <button type="button" onClick={() => setExporting({ id: null })} className={cn(ui.btnSmall, "motion-press min-h-10 gap-1.5")} data-testid="homebrew-export">
-            <FileOutput className="size-3.5" aria-hidden="true" /> {t("Export for another tool")}
+            <FileOutput className="size-3.5" aria-hidden="true" /> {t("Export")}
           </button>
         ) : null}
       </div>
