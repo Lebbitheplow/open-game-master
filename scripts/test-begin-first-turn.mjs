@@ -136,6 +136,7 @@ await test("Begin is refused until the table is ready, then runs setup, the arc,
   assert.match(JSON.stringify(opening?.messages ?? []), /The party is assembled and the adventure begins\. Introduce the opening scene/, "the opening turn was not asked for the opening scene");
   // The opening has its notes: no turn comes before it to make them after.
   assert.match(JSON.stringify(opening?.messages ?? []), /- Tamsin Reed talks like this: Reads every sum twice\. Wants now: The party gone before the auditor comes\./, "the opening was told without its notes");
+  assert.deepEqual(model.sceneNoteRequests.slice(0, 2).map((body) => body.response_format?.json_schema.name), ["scene_notes", "moment_notes"], "each ask carries the shape of its own reply");
   assert.match(JSON.stringify(opening?.messages ?? []), /How you open [^"]*- What happens: The clapper is carried in on a door\./, "nobody worked out how the story opens");
   // Issue 1318: a job the premise gives the party is where the story opens,
   // and it goes on the quest log even when the arc's planner left it off.

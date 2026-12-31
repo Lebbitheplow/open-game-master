@@ -5,7 +5,7 @@ import { listRecentMessages, type CampaignMessage } from "@/lib/db/messages";
 import { listCastNpcs, type Npc } from "@/lib/db/npcs";
 import { getSceneNotes, setSceneNotes } from "@/lib/db/scene-notes";
 import { planSchemaFor } from "@/lib/dm/arc";
-import { PLAN_SCHEMAS } from "@/lib/dm/arc-schemas";
+import { PLAN_SCHEMAS, type PlanSchema } from "@/lib/dm/arc-schemas";
 import { requestUtilityMessage } from "@/lib/dm/model";
 import { agencyFragment } from "@/lib/dm/npc-logic";
 import { npcStateKeepsInView } from "@/lib/dm/npc-state-logic";
@@ -109,14 +109,14 @@ export async function prepareSceneNotes(campaignId: string): Promise<void> {
     beat: scene.beat,
     recent,
   };
-  const write = async (system: string, request: string, read: (reply: string) => SceneNotes) => {
+  const write = async (system: string, jsonSchema: PlanSchema, request: string, read: (reply: string) => SceneNotes) => {
     const { message, error } = await requestUtilityMessage(
       campaign.settings,
       [
         { role: "system", content: withLanguage(system, campaign.gameSettings.tableLanguage) },
         { role: "user", content: request },
       ],
-      { meta: { task: "scene_notes" }, thinking: false, maxOutputTokens: NOTES_REPLY_TOKENS, background: true, ...(planSchemaFor(campaign.settings) ? { jsonSchema: PLAN_SCHEMAS.sceneNotes } : {}) },
+      { meta: { task: "scene_notes" }, thinking: false, maxOutputTokens: NOTES_REPLY_TOKENS, background: true, ...(planSchemaFor(campaign.settings) ? { jsonSchema } : {}) },
     );
     if (!error) {
       const reply = freshNamed(campaignId, stripReasoningArtifacts(String(message?.content ?? "")), request);
@@ -126,10 +126,10 @@ export async function prepareSceneNotes(campaignId: string): Promise<void> {
   writing.add(campaignId);
   try {
     if (ask) {
-      await write(SCENE_NOTES_SYSTEM, sceneNotesRequest(ask, background), (reply) => readSceneNotes(reply, ask, scene.beat));
+      await write(SCENE_NOTES_SYSTEM, PLAN_SCHEMAS.sceneNotes, sceneNotesRequest(ask, background), (reply) => readSceneNotes(reply, ask, scene.beat));
     }
     if (moment) {
-      await write(momentSystem(moment.kind), sceneNotesRequest({ places: [], people: [] }, background), (reply) => readMomentNote(reply, moment));
+      await write(momentSystem(moment.kind), PLAN_SCHEMAS.moment, sceneNotesRequest({ places: [], people: [] }, background), (reply) => readMomentNote(reply, moment));
     }
   } catch (failure) {
     console.warn("[scene-notes] could not write the scene's notes", failure);
