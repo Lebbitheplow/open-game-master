@@ -214,9 +214,9 @@ function blastLaid(intent: MessageIntent, blast: DirectContext["blast"]): boolea
   }
 }
 
-// The square a reaction's move goes to (Mantle of Inspiration's stride,
-// picked on the board as a point: hand-area.ts HandArea.move), under
-// use_reaction's own x and y.
+// The square a card's move goes to (Mantle of Inspiration's stride, a
+// feature that moves a creature: picked on the board as a point, hand-area.ts
+// HandArea.move), under the tool's own x and y.
 function moveSquare(intent: MessageIntent): Record<string, number> {
   return intent.atX !== undefined && intent.atY !== undefined ? { x: intent.atX, y: intent.atY } : {};
 }
@@ -366,7 +366,9 @@ export function directCardCall(intent: MessageIntent, characterId: string, conte
         const { openHand } = intent.attack ?? {};
         return { name: "pc_attack", args: { characterId, attacks: strikes.map((targetEnemyId) => ({ targetEnemyId, feature: "Flurry of Blows", ...(openHand ? { openHand } : {}) })) } };
       }
-      return counter ? { name: "use_resource", args: { characterId, resource: counter.resource, ...(counter.variant ? { variant: counter.variant } : {}), ...targetArgs(intent) } } : null;
+      // The square a feature moves a creature to, picked on the card
+      // (hand-paid-move.ts), under use_resource's own x and y.
+      return counter ? { name: "use_resource", args: { characterId, resource: counter.resource, ...(counter.variant ? { variant: counter.variant } : {}), ...targetArgs(intent), ...moveSquare(intent) } } : null;
     }
     case "basic": {
       const bonus = intent.bonus ? { bonus: true } : {};

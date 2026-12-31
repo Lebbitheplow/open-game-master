@@ -9,6 +9,7 @@
     "authoring": "the workshop's and WorldForge's authoring tools, which read what an author writes as they go"
   },
   "sites": {
+    "lib/battlemap/hand-paid-move.ts#keyed": [["key",1,"who a feature reaches now, in the list the server sent, by the row's own key (paidMoveKey on both sides: srd/paid-move-rows.ts); a miss leaves the card as it was, aimed at nobody"]],
     "lib/content/authored-archetypes.ts#keyed": [["key",1,"a pack row of our own document by the class and English name both were built from, as stored; a miss keeps the pack's own text"]],
     "lib/content/authored-archetypes.ts#number": [["parse",2,"the levels of a bundled table, in order"]],
     "lib/dm/main-quest-logic.ts#helper": [["search",25,"a villain's or a part boss's name read as whole words in the plan's own names, in its ending, or among the foes and people on record (villainAmong, keptForPart, villainProblems, partProblems, titleProblems, beatenProblems, villainAfter, villainFell): a miss leaves the plan as it was written, a wrong hit asks a planner once more or keeps somebody for a later part"]],

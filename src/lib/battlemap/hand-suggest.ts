@@ -41,6 +41,12 @@ export function cardTargets<T extends HandAim>(card: HandCard, pools: AimPools<T
     return seenChips(card, reactionPicks(card, pickable, card.actor ? undefined : pools.feet));
   }
   if (card.target === "ally") {
+    // A feature that moves another creature reaches the characters the
+    // server named, never its holder (hand-paid-move.ts).
+    if (card.moves) {
+      const among = card.moves.among;
+      return pools.party.filter((target) => target.kind !== "self" && among.includes(target.id));
+    }
     return card.takesTheDead ? pools.dead : card.othersOnly ? pools.party.filter((target) => target.kind !== "self") : pools.party;
   }
   return [];

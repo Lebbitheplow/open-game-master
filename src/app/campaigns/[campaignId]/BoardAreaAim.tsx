@@ -75,7 +75,9 @@ export function useAreaAim(view: PlayerMapView, canDirect: boolean, hover: { x: 
         const key = `${cardId}:${detail.aimId ?? ""}`;
         const token = detail.aimId && key !== followed.current ? tokens.current.find((entry) => entry.refId === detail.aimId) : undefined;
         followed.current = key;
-        if (token && (area.pick === "point" || area.pick === "direction")) {
+        // A move's square is where a creature goes, not where one stands: a
+        // chip pressed for the creature moved leaves the square to be tapped.
+        if (token && !area.move && (area.pick === "point" || area.pick === "direction")) {
           const pick = nextPick(area, {}, { x: token.x, y: token.y });
           setAim({ source: "hand", cardId, area, pick });
           window.dispatchEvent(new CustomEvent<HandAreaDetail>(HAND_AREA_EVENT, { detail: { cardId, pick } }));

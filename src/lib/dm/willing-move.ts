@@ -30,6 +30,7 @@
 
 import { isPetToken, petRefParts } from "@/lib/battlemap/pet-ref";
 import type { BattleToken } from "@/lib/battlemap/types";
+import { getBattleMapForEncounter, getTokenByRef, listTokens } from "@/lib/db/battle-maps";
 import { getActiveBoard, getActiveEncounter, getEnemy } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
 import { tilesBetween } from "@/lib/dm/attack-spatial";
@@ -41,6 +42,7 @@ import type { ToolError } from "@/lib/dm/tool-errors";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { authoredSpendFor } from "@/lib/srd/authored-effects";
 import { sheetCounter } from "@/lib/srd/class-resources";
+import { paidMoveRows } from "@/lib/srd/paid-move-rows";
 
 // Who these features move, said in a refusal.
 export function willingWords(spender: Pick<CharacterSheet, "name">): string {
@@ -119,6 +121,31 @@ export function beyondFeature(campaignId: string, spender: CharacterSheet, other
   }
   const unseen = measured ? unseenBecause(measured.id, spender, other, { hidden: false }) : unseenByConditions(null, spender, other, { hidden: false });
   return unseen ? `${spender.name} cannot see ${name} (${unseen}); ${feature} moves a creature they can see` : null;
+}
+
+// Who each of the spender's features that move another creature reaches now,
+// by the row's key (src/lib/srd/paid-move-rows.ts): the characters on the
+// board who are willing (unwillingBecause) and within the feature's feet and
+// sight (beyondFeature), the two answers a spend and a move_token are refused
+// by. The Hand aims the feature's card at these and no others
+// (src/lib/battlemap/hand-paid-move.ts), so the card and a typed request
+// cannot disagree. Empty with no board, or no token of the spender's on it:
+// the card is then what it was, and the move is the GM's to make.
+//
+// Characters only: the Hand has a chip for nobody else. An ally with no sheet
+// and a pet stay on the typed route (namedToMove, move_token).
+export function movableNow(campaignId: string, spender: CharacterSheet): Record<string, string[]> {
+  const rows = paidMoveRows(spender);
+  const board = rows.length ? getActiveBoard(campaignId) : null;
+  const map = board ? getBattleMapForEncounter(board.id) : null;
+  if (!map || !getTokenByRef(map.id, spender.id)) {
+    return {};
+  }
+  const others = listTokens(map.id)
+    .filter((token) => token.kind === "pc" && token.refId !== spender.id)
+    .flatMap((token) => getSheetById(token.refId) ?? [])
+    .filter((sheet) => !unwillingBecause(campaignId, spender, "sheet", sheet.id));
+  return Object.fromEntries(rows.map((row) => [row.key, others.filter((sheet) => !beyondFeature(campaignId, spender, sheet, row.key, row)).map((sheet) => sheet.id)]));
 }
 
 // The table's own furniture (src/lib/battlemap/types.ts): no stat block, no
