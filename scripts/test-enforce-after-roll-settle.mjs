@@ -212,7 +212,7 @@ await check("Flash of Genius on an agent's own roll: the Intelligence modifier w
   const ally = world.addHero(BODY);
   const allySeat = asAgentSeat(ally);
   await save(12, [10], {}, ally);
-  assert.equal(used("art_flash_of_genius"), 0, "another's roll is left to the card");
+  assert.equal(used("art_flash_of_genius"), 0, "an ally who is not in this fight is out of its reach (helping one who is: ally-settle.ts, below)");
   allySeat();
   await kit.endFight();
   revoke();
@@ -1209,6 +1209,151 @@ await check("A Valor bard's die on a companion: added to a hit's damage only whe
   world.patch(mate.id, { conditions: [], conditionMeta: {} });
   const { wouldDrop } = await import("../src/lib/dm/hit-settle.ts");
   assert.deepEqual([wouldDrop(5, 8), wouldDrop(9, 8), wouldDrop(0, 8), wouldDrop(8, 8)], [true, false, false, true], "one test for both: standing, and within the most it adds");
+});
+
+// ---- A seat with no card helps an ally's failed roll (ally-settle.ts; the ruling on issue #1789, point 3) ----
+const BLESS = { features: [feature("Channel Divinity: War God's Blessing")], resources: { channel_divinity: { max: 1, used: 0 } } };
+const FUTURE = { features: [feature("Convergent Future")], resources: {}, exhaustion: 0 };
+const BEND = { features: [feature("Bend Luck")], resources: { sorcery_points: { max: 4, used: 0 } } };
+const BARE = { currentHp: 44, tempHp: 0, exhaustion: 0, conditions: [], conditionMeta: {}, deathSaves: null, feats: [], features: [], resources: {} };
+const aide = world.addHero({ ...BODY, name: "Aide" });
+markSheetAsCompanion(aide.id, "party", "steady");
+const heroName = () => world.sheet(hero.id).name;
+// Out of a fight, each with what they hold; the hero is a player's own seat.
+const camp = async (holds = {}) => {
+  await kit.endFight();
+  for (const who of [hero, mate, aide]) world.patch(who.id, { ...BARE, ...(holds[who.id] ?? {}) });
+};
+
+await check("The table names the rows a seat with no card helps an ally with, cheapest first, and Violent Attraction is not among them.", () => {
+  assert.deepEqual(table.HELPER_ROWS.map((row) => row.id), ["bountiful_luck", "prophetic_state", "flash_of_genius", "war_gods_blessing", "bend_luck", "chronal_shift", "convergent_future"]);
+  const ranks = table.HELPER_ROWS.map((row) => table.SETTLE_COSTS.indexOf(row.helps));
+  assert.deepEqual(ranks, [...ranks].sort((a, b) => a - b));
+  assert.deepEqual(table.HELPER_ROWS.filter((row) => row.settleKinds).map((row) => [row.id, row.settleKinds]), [["bend_luck", ["save"]], ["chronal_shift", ["save"]]]);
+  assert.deepEqual(table.HELPER_ROWS.filter((row) => row.helpsOnlyDying).map((row) => row.id), ["convergent_future"]);
+});
+
+await check("A companion's Flash of Genius on a player's failed save: only where it carries the roll, once the player has nothing left to choose; the result names the helper and the cost.", async () => {
+  await camp({ [mate.id]: FLASH });
+  const turned = await save(12, [10]);
+  assert.equal(turned.result.success, true, JSON.stringify(turned.result).slice(0, 300));
+  assert.equal(used("art_flash_of_genius", mate), 1);
+  assert.deepEqual(lines(turned), [`Mate: Flash of Genius turned ${heroName()}'s failed save: 10 became 13, 2/3 left`]);
+  assert.deepEqual(lines(await save(12, [5])), [], "5 + 3 does not reach 12");
+  assert.deepEqual(lines(await save(12, [14])), [], "a save that passes");
+  assert.equal(used("art_flash_of_genius", mate), 1);
+  const checked = await wisdom(12, [10]);
+  assert.match(lines(checked)[0] ?? "", /^Mate: Flash of Genius turned .+'s failed check: 10 became 13, 1\/3 left$/);
+});
+
+await check("The roller comes first: a player's own card is asked before any companion, and a companion's own feature before another's.", async () => {
+  await camp({ [hero.id]: FAVORED, [mate.id]: FLASH });
+  const waits = await save(12, [10]);
+  assert.equal(waits.result.parked, true, "the player's own Favored by the Gods is on their card");
+  assert.equal(used("art_flash_of_genius", mate), 0, "nobody helps while the card is open");
+  await camp({ [mate.id]: FAVORED, [aide.id]: FLASH });
+  world.dice(10, 2, 2);
+  const own = await world.invoke("request_roll", { characterId: mate.id, kind: "saving_throw", ability: "wis", dc: 12, reason: "the gate" });
+  world.clearDice();
+  assert.equal(own.result.success, true);
+  assert.equal(used("sub_favored_by_the_gods", mate), 1, "the roller's own");
+  assert.equal(used("art_flash_of_genius", aide), 0, "and no helper after a roll that no longer fails");
+});
+
+await check("Only one such helper a roll, and the cheapest row of those that could carry it.", async () => {
+  await camp({ [mate.id]: FLASH, [aide.id]: FLASH });
+  const out = await save(12, [10]);
+  assert.equal(lines(out).length, 1);
+  assert.equal(used("art_flash_of_genius", mate) + used("art_flash_of_genius", aide), 1);
+  await camp({ [mate.id]: SHIFT, [aide.id]: FLASH });
+  const cheaper = await save(12, [10]);
+  assert.match(lines(cheaper)[0], /^Aide: Flash of Genius/, "a use before Chronal Shift, which is held back");
+  assert.equal(used("sub_chronal_shift", mate), 0);
+});
+
+await check("Chronal Shift and Bend Luck help an ally's failed save only, never a check.", async () => {
+  await camp({ [mate.id]: SHIFT });
+  assert.deepEqual(lines(await wisdom(12, [5])), [], "a check is left alone");
+  const again = await save(12, [5, 15]);
+  assert.equal(again.result.success, true);
+  assert.deepEqual(lines(again), [`Mate: Chronal Shift turned ${heroName()}'s failed save: 5 became 15, 1/2 left`]);
+  await camp({ [mate.id]: BEND });
+  assert.deepEqual(lines(await wisdom(12, [10])), [], "a check is left alone");
+  assert.deepEqual(lines(await save(12, [5])), [], "a d4 could not carry it");
+  const bent = await save(12, [10, 3]);
+  assert.equal(bent.result.success, true);
+  assert.deepEqual(lines(bent), [`Mate: Bend Luck turned ${heroName()}'s failed save: 10 became 13, sorcery points 2/4 left`]);
+});
+
+await check("War God's Blessing on an ally's miss, with its own range and reaction: +10 where that hits, nothing from 35 feet away or with the reaction spent.", async () => {
+  const enemy = await stage({});
+  world.patch(mate.id, { ...BARE, ...BLESS });
+  kit.place(mate.id, 4, 5);
+  // Their own turn gives the reaction back, whatever setting the board took.
+  kit.giveTurn(mate.id);
+  const blessed = await swing(enemy, [5, 4]);
+  assert.equal(hit(blessed), true, "11 misses AC 15, and 21 hits");
+  assert.equal(used("channel_divinity", mate), 1);
+  assert.match(lines(blessed)[0], /^Mate: War God's Blessing turned .+'s miss: 11 became 21, Channel Divinity 0\/1 left$/);
+  assert.ok(world.encounter().reactionsUsed.includes(mate.id));
+  world.patch(mate.id, BLESS);
+  assert.deepEqual(lines(await swing(enemy, [5])), [], "the reaction is spent this round");
+  await stage({});
+  world.patch(mate.id, { ...BARE, ...BLESS });
+  kit.place(mate.id, 12, 5);
+  kit.giveTurn(mate.id);
+  const [far] = world.enemies();
+  assert.deepEqual(lines(await swing(far, [5])), [], "35 feet away");
+  assert.equal(used("channel_divinity", mate), 0);
+  await kit.endFight();
+});
+
+await check("Convergent Future on an ally's death save: only one that would kill, and only a holder with no exhaustion.", async () => {
+  const { wouldKill } = await import("../src/lib/dm/ally-settle.ts");
+  const death = { kind: "saving_throw", dc: 10, death: true };
+  assert.deepEqual([wouldKill({ deathSaves: { failures: 2 } }, { natural: 5 }, death), wouldKill({ deathSaves: { failures: 1 } }, { natural: 1 }, death), wouldKill({ deathSaves: { failures: 1 } }, { natural: 5 }, death), wouldKill({ deathSaves: { failures: 2 } }, { natural: 5 }, { kind: "saving_throw", dc: 10 })], [true, true, false, false]);
+  const dying = (failures, faces) => {
+    world.patch(hero.id, { ...BARE, currentHp: 0, conditions: ["unconscious"], deathSaves: { successes: 0, failures, stable: false, dead: false } });
+    world.dice(...faces);
+    rollDeathSave(world.campaign(), hero.id);
+    world.clearDice();
+    return world.sheet(hero.id).deathSaves;
+  };
+  await camp({ [mate.id]: FUTURE });
+  assert.equal(dying(1, [5]).failures, 2, "a second failure does not kill: kept");
+  assert.equal(world.sheet(mate.id).exhaustion, 0);
+  const saved = dying(2, [5]);
+  assert.equal(saved.dead, false, "the third failure is decided the other way");
+  assert.deepEqual([saved.successes, saved.failures], [1, 2]);
+  assert.equal(world.sheet(mate.id).exhaustion, 1);
+  assert.equal(dying(2, [5]).dead, true, "a holder with exhaustion keeps out of it");
+  assert.equal(world.sheet(mate.id).exhaustion, 1);
+  await camp();
+});
+
+await check("Nothing is spent against an enemy: its save beside a companion holding Bend Luck stands.", async () => {
+  const enemy = await stage({});
+  world.patch(mate.id, { ...BARE, ...BEND });
+  kit.place(mate.id, 4, 5);
+  world.dice(15);
+  const out = await world.invoke("enemy_save", { enemyId: enemy.id, ability: "wis", dc: 12, reason: "the glare" });
+  world.clearDice();
+  assert.equal(world.sheet(mate.id).resources.sorcery_points.used, 0, JSON.stringify(out).slice(0, 200));
+  await kit.endFight();
+  await camp();
+});
+
+await check("Where a player's card has closed and the roll still fails, a companion helps: the card kept as it lies, then Flash of Genius.", async () => {
+  await camp({ [hero.id]: FAVORED, [mate.id]: FLASH });
+  const waits = await save(12, [10]);
+  assert.equal(waits.result.parked, true);
+  const [card] = listOpenPendingRolls(world.campaignId);
+  const { landPendingRoll } = await import("../src/lib/dm/pending-roll-land.ts");
+  const landed = landPendingRoll(world.campaign(), card, card.thrown.outcome, card.thrown.landing);
+  assert.ok(landed, "the card is kept");
+  assert.equal(used("sub_favored_by_the_gods"), 0, "the player kept their own");
+  assert.equal(used("art_flash_of_genius", mate), 1, "and the companion helps the save that still fails");
+  await camp();
 });
 
 world.close();

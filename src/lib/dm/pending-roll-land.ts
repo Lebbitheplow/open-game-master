@@ -25,6 +25,7 @@ import { getSheetById } from "@/lib/db/sheets";
 import { heldDieWaits, settleAttackDie, settleHeldDie } from "@/lib/dm/forced-save";
 import { rollsCanWait } from "@/lib/dm/after-roll";
 import { settleRows } from "@/lib/dm/after-roll-settle";
+import { settleAllyHelp } from "@/lib/dm/ally-settle";
 import { rollAbility, rollSkill } from "@/lib/roll-parts";
 import { afterToHitLanded, runQueuedParts } from "@/lib/dm/pc-attack-parts";
 import { moteAfterRoll } from "@/lib/dm/authored-mote";
@@ -159,12 +160,25 @@ function landOne(campaign: Campaign, pending: PendingRoll, thrown: RollResult, l
   // The card as a rule reads it (src/lib/roll-parts.ts): a check's skill, a save's ability.
   const asCard = { detail: pending.detail, parts: pending.parts ?? null };
   const settledLines: string[] = [];
-  const outcome =
+  const own =
     attacker && pending.attack && !decides
       ? settleRows(campaign, attacker, settleAttackDie(campaignId, attacker, thrown, parkedTargetAc(campaignId, pending.attack)), { kind: "attack", ac: parkedTargetAc(campaignId, pending.attack), critRange: pending.attack.critRange ?? 20, advantage: pending.advantage, elvenAccuracy: (pending.attack as AttackRecord).elvenAccuracy === true, swing: pending.attack as AttackRecord }, settledLines)
       : roller && pending.dc !== null && !waits
         ? settleRows(campaign, roller, heldDieWaits(roller, pending.dc) ? settleHeldDie(campaignId, roller.id, thrown, pending.dc) : thrown, { kind: pending.kind, dc: pending.dc, check: { skill: pending.kind === "skill_check" ? rollSkill(asCard) : null, tool: pending.carry?.tool }, save: pending.kind === "saving_throw" ? rollAbility(asCard) : null, luckRode: luckRodeThrow(pending.expression, pending.advantage) }, settledLines)
         : thrown;
+  // Last, one seat with no card may help a roll that still fails
+  // (ally-settle.ts): where the roller's card has closed (`thrown`), or they
+  // had none. A player's roll that may yet open a card is left to it.
+  const whose = pending.characterId ? getSheetById(pending.characterId) : null;
+  const closed = Boolean(pending.thrown) || !rollsCanWait(whose);
+  const outcome =
+    !whose || !closed
+      ? own
+      : pending.kind === "attack" && pending.attack
+        ? settleAllyHelp(campaign, whose, own, { kind: "attack", ac: parkedTargetAc(campaignId, pending.attack), critRange: pending.attack.critRange ?? 20 }, settledLines)
+        : isCheckOrSave(pending.kind) && pending.dc !== null
+          ? settleAllyHelp(campaign, whose, own, { kind: pending.kind, dc: pending.dc, save: pending.kind === "saving_throw" ? rollAbility(asCard) : null }, settledLines)
+          : own;
   if (outcome !== thrown) {
     // The server threw that die: the roll is no longer the player's alone.
     landing = { ...landing, physical: false };

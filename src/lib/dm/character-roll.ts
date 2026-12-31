@@ -38,6 +38,7 @@ import { heldDieWaits, settleAttackDie, settleHeldDie } from "@/lib/dm/forced-sa
 import { settleRows } from "@/lib/dm/after-roll-settle";
 import { foretoldLeft } from "@/lib/dm/foretold-logic";
 import { inHeldCall, parkHeldCall, takeDecided, tapeMark } from "@/lib/dm/held-call";
+import { settleAllyHelp } from "@/lib/dm/ally-settle";
 import { noteShift, shiftArmedFor, takeSaveHelp, takeShift } from "@/lib/dm/chronal-shift";
 import { takeFate } from "@/lib/dm/fate-turn";
 import { takeLineage } from "@/lib/dm/lineage-watch";
@@ -202,13 +203,23 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
       ? settleRows(campaign, sheet, roll.settleHeldDie && heldDieWaits(sheet, roll.dc) ? settleHeldDie(campaign.id, sheet.id, outcome, roll.dc) : outcome, { kind: roll.kind, dc: roll.dc, check: { skill: roll.kind === "skill_check" ? rollSkill(inFlight(roll)) : null, tool: roll.tool }, save: savedWith(roll), luckRode: luckRodeThrow(roll.expression, roll.advantage ?? "none") })
       : outcome;
   };
+  // Last, where the roll lands and still fails: one seat with no card may
+  // help it (ally-settle.ts), after the roller's own and a player's card.
+  const helped = (outcome: RollResult): RollResult => {
+    if (roll.attack) {
+      return settleAllyHelp(campaign, sheet, outcome, { kind: "attack", ac: roll.attack.ac, critRange: roll.attack.critRange ?? 20, advantage: roll.advantage });
+    }
+    return typeof roll.dc === "number" && (roll.kind === "saving_throw" || roll.kind === "skill_check" || roll.kind === "ability_check")
+      ? settleAllyHelp(campaign, sheet, outcome, { kind: roll.kind, dc: roll.dc, save: savedWith(roll), death: roll.tag?.kind === "death_save" })
+      : outcome;
+  };
   const decided = takeDecided(sheet.id, roll.kind);
   if (decided) {
     const came = decided.raw && roll.adjust ? roll.adjust(decided.outcome) : decided.outcome;
     // An agent's seat that throws its own dice, and a companion whose GM has
     // answered for a bonus: the roll was theirs, and there was still no card
     // to choose a feature on.
-    const outcome = rollsCanWait(sheet) ? came : settle(came);
+    const outcome = helped(rollsCanWait(sheet) ? came : settle(came));
     if (outcome !== came && decided.landing) {
       // The server threw that die: the roll is no longer all the player's.
       decided.landing = { ...decided.landing, physical: false };
@@ -274,7 +285,7 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
         mark,
       );
     }
-    return thrownHere(settle(thrown));
+    return thrownHere(helped(settle(thrown)));
   }
   if (waits) {
     const options = choicesFor(campaign, sheet, roll, thrown);
@@ -289,9 +300,10 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
         mark,
       );
     }
-    return thrownHere(thrown);
+    // Nothing of their own to choose: the roll lands now.
+    return thrownHere(helped(thrown));
   }
-  return thrownHere(answerArmed(campaign.id, sheet.name, tag, roll.dc, settle(thrown), () => settle(throwOnce()), savedWith(roll)));
+  return thrownHere(helped(answerArmed(campaign.id, sheet.name, tag, roll.dc, settle(thrown), () => settle(throwOnce()), savedWith(roll))));
 }
 
 // The other dice of a character's own that a call rolls: the healing or the
