@@ -158,7 +158,7 @@ const partPlan = (part, acts) => ({
   finale: `${PARTS[part - 1].boss.name} is faced.`,
   finaleBoss: PARTS[part - 1].boss,
   cast: [{ name: `Warden ${word(part, 1)}`, role: "guide", agenda: "see home again" }],
-  subArcs: [{ name: `The ${word(part, 1)} Letter`, goal: "Carry a letter home", hook: "It names a servant of the queen", beats: ["Find the sender"] }],
+  subArcs: [{ name: `The ${word(part, 1)} Letter`, goal: `Carry the letter of ${word(part, 1)} home`, hook: "It names a servant of the queen", beats: ["Find the sender"] }],
 });
 
 const epic = lengthProfile("epic");
@@ -377,7 +377,10 @@ const server = http.createServer((req, res) => {
     const replies = {
       outline: () => (script.heroVillain && !user.includes("is a player's hero") ? { ...OUTLINE, villain: { ...VILLAIN, name: "Bram" } } : OUTLINE),
       revision: () => ({ villain: VILLAIN, stakes: OUTLINE.stakes, parts: PARTS.slice(script.part - 1), finale: OUTLINE.finale, finaleBoss: OUTLINE.finaleBoss }),
-      part: () => partPlan(script.part, sizeAsked),
+      part: () => {
+        const plan = partPlan(script.part, sizeAsked);
+        return { ...plan, subArcs: [...plan.subArcs, { name: `The ${plan.finaleBoss.name} Matter`, goal: `Find out what ${plan.finaleBoss.name} is hiding`, hook: "", beats: ["Ask around"] }] };
+      },
       opening: () => ({ beats: beatsOf(script.part, 1, foeOf(script.part, 1, 9)), events: [] }),
       detail: () => ({ beats: beatsOf(script.part, script.act, foeOf(script.part, script.act, script.acts)), title: `At ${word(script.part, script.act)}`, milestone: `${word(script.part, script.act)} is freed`, finale: "On.", bossEvent: null, newEvents: [], newCast: [], sideQuest: null }),
       course: () => ({ antagonist: "at large", stakes: "open", acts: [], note: "" }),
@@ -404,6 +407,7 @@ const { createUser } = await import("../src/lib/db/users.ts");
 const { createCampaign, getCampaignById, setCampaignStatus, setStoryArc, updateStorySettings, allocateSeq } = await import("../src/lib/db/campaigns.ts");
 const { createSheet, getSheetById } = await import("../src/lib/db/sheets.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
+const { listQuests } = await import("../src/lib/db/quests.ts");
 const { createSheetSchema } = await import("../src/lib/schemas/sheet.ts");
 const { insertCampaignMessage, listMessagesPage } = await import("../src/lib/db/messages.ts");
 const { ensureOpenChapter } = await import("../src/lib/db/chapters.ts");
@@ -486,6 +490,9 @@ try {
       assert.equal(quest.partNow(next.mainQuest).part, script.part, `part ${script.part} begins at that close`);
       assert.equal(arcExhausted(next), false, "with a scene to play toward");
       assert.equal(next.villain.name, "Queen Maelis", "against the same villain");
+      const log = listQuests(campaign.id).filter((entry) => entry.status !== "hidden").map((entry) => `${entry.title} ${text(entry)}`).join("\n");
+      assert.ok(log.includes(`The ${word(script.part, 1)} Letter`), "its opening quest is on the party's log");
+      assert.ok(!log.includes(PARTS[script.part - 1].boss.name), "and one that names whom the part ends on is not");
     }
     // The player levels up from the sheet when the act pays for it.
     const level = levelForXp(getSheetById(sheet.id).xp);

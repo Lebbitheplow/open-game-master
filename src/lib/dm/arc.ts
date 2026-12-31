@@ -1384,9 +1384,12 @@ async function chainSaga(campaignId: string, arc: StoryArc): Promise<StoryArc> {
     notePlanningFailed(campaignId, next ? "act" : "sequel", failedBecause(campaignId));
     return arc;
   }
+  // Its quests go on the party's log at once, so one that names what the new
+  // plan is keeping is held off it, as a first plan's is.
+  const told = [campaign.title, campaign.description, campaign.theme, ...listChapters(campaignId).map((chapter) => chapter.summary)].join("\n");
   // A sequel written in the older whole-arc shape never went through the
   // opening act's checks: its steps are read here, as a first plan's are.
-  return applySagaChain(arc, repairPlannedBeats(sequel.arc, planFacts(campaignId)), extractPreviousResolution(sequel.raw));
+  return applySagaChain(arc, repairPlannedBeats(holdSpoilerThreads(sequel.arc, told), planFacts(campaignId)), extractPreviousResolution(sequel.raw));
 }
 
 // The main quest the next saga belongs to, or null for a sequel of one saga.
