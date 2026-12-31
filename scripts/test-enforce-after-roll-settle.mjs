@@ -601,5 +601,27 @@ await check("The reaction Flash of Genius costs stays spent: after a save as the
   await kit.endFight();
 });
 
+await check("A mote's die burst at the throw does not keep a feature from a save it left short.", async () => {
+  await kit.endFight();
+  const mote = { ...FAVORED, feats: [], currentHp: 44, conditions: [DIE], conditionMeta: { [DIE]: { mote: true } } };
+  world.patch(mate.id, mote);
+  // 5 and the mote's 2 make 7; the 2d4's 6 make 13.
+  const asked = await save(12, [5, 2, 3, 3], {}, mate);
+  assert.equal(used("sub_favored_by_the_gods", mate), 1);
+  assert.equal(asked.result.success, true, JSON.stringify(asked.result));
+  world.patch(mate.id, mote);
+  world.dice(5, 2, 3, 3);
+  const forced = await world.invoke("cast_at_player", { characterId: mate.id, spell: "The glyph", saveAbility: "wis", dc: 12, damage: "1d8", damageType: "radiant" });
+  world.clearDice();
+  assert.equal(forced.result.saved, true, JSON.stringify(forced.result));
+  world.patch(mate.id, { ...FLASH, conditions: [DIE], conditionMeta: { [DIE]: { mote: true } } });
+  // On a check the mote is thrown twice and the higher kept: 7 + 3 + 1, and the 3 makes 14.
+  world.dice(7, 1, 1);
+  const group = await world.invoke("group_check", { ability: "str", dc: 14, characterIds: [mate.id] });
+  world.clearDice();
+  assert.equal(used("art_flash_of_genius", mate), 1, JSON.stringify(group.result));
+  world.patch(mate.id, { conditions: [], conditionMeta: {} });
+});
+
 world.close();
 finish();

@@ -670,7 +670,10 @@ export function handleRequestRoll(
     }
     if (settles && sheet && args.dc !== undefined) {
       outcome = settleHeldDie(campaignId, sheet.id, outcome, args.dc);
-      // Then a fail-turning feature of a seat with no card (after-roll-settle.ts).
+    }
+    if (sheet && !canWait && canWaitOnRoll(args.kind) && args.kind !== "initiative" && typeof args.dc === "number") {
+      // Then a fail-turning feature of a seat with no card
+      // (after-roll-settle.ts), a mote's die that burst at the throw or not.
       outcome = settleRows(campaign, sheet, outcome, { kind: args.kind, dc: args.dc, check: { skill: args.kind === "skill_check" ? rollSkill(flight) : null, tool: args.tool } });
     }
     // The server threw it: the dice wait on the player when something they

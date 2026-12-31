@@ -196,8 +196,10 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
     if (roll.settle) {
       return roll.settle(outcome);
     }
-    return roll.settleHeldDie && typeof roll.dc === "number" && heldDieWaits(sheet, roll.dc)
-      ? settleRows(campaign, sheet, settleHeldDie(campaign.id, sheet.id, outcome, roll.dc), { kind: roll.kind, dc: roll.dc, check: { skill: roll.kind === "skill_check" ? rollSkill(inFlight(roll)) : null, tool: roll.tool } })
+    // A site that settles the held die says false for a mote's, which burst at
+    // the throw; the features are asked about all the same.
+    return roll.settleHeldDie !== undefined && typeof roll.dc === "number"
+      ? settleRows(campaign, sheet, roll.settleHeldDie && heldDieWaits(sheet, roll.dc) ? settleHeldDie(campaign.id, sheet.id, outcome, roll.dc) : outcome, { kind: roll.kind, dc: roll.dc, check: { skill: roll.kind === "skill_check" ? rollSkill(inFlight(roll)) : null, tool: roll.tool } })
       : outcome;
   };
   const decided = takeDecided(sheet.id, roll.kind);

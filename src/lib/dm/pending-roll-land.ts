@@ -159,8 +159,8 @@ function landOne(campaign: Campaign, pending: PendingRoll, thrown: RollResult, l
   const outcome =
     attacker && pending.attack && !decides
       ? settleRows(campaign, attacker, settleAttackDie(campaignId, attacker, thrown, parkedTargetAc(campaignId, pending.attack)), { kind: "attack", ac: parkedTargetAc(campaignId, pending.attack), critRange: pending.attack.critRange ?? 20, advantage: pending.advantage, elvenAccuracy: (pending.attack as AttackRecord).elvenAccuracy === true }, settledLines)
-      : roller && pending.dc !== null && !waits && heldDieWaits(roller, pending.dc)
-        ? settleRows(campaign, roller, settleHeldDie(campaignId, roller.id, thrown, pending.dc), { kind: pending.kind, dc: pending.dc, check: { skill: pending.kind === "skill_check" ? rollSkill({ detail: pending.detail, parts: pending.parts ?? null }) : null, tool: pending.carry?.tool } }, settledLines)
+      : roller && pending.dc !== null && !waits
+        ? settleRows(campaign, roller, heldDieWaits(roller, pending.dc) ? settleHeldDie(campaignId, roller.id, thrown, pending.dc) : thrown, { kind: pending.kind, dc: pending.dc, check: { skill: pending.kind === "skill_check" ? rollSkill({ detail: pending.detail, parts: pending.parts ?? null }) : null, tool: pending.carry?.tool } }, settledLines)
         : thrown;
   if (outcome !== thrown) {
     // The server threw that die: the roll is no longer the player's alone.
