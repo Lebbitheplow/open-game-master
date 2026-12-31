@@ -17,6 +17,7 @@ import { KitButton, PanelError, RowMenu } from "./PanelKit";
 import { SkyLayer } from "@/components/SkyLayer";
 import { TheatreInserts } from "@/app/campaigns/[campaignId]/TheatreInserts";
 import { PlaceCorrectionDialog } from "@/app/campaigns/[campaignId]/PlaceCorrectionDialog";
+import type { CorrectionPerson } from "@/app/campaigns/[campaignId]/place-correction-logic";
 import { PlacePartOfDialog } from "@/app/campaigns/[campaignId]/PlacePartOfDialog";
 import { PlaceRealmDialog } from "@/app/campaigns/[campaignId]/PlaceRealmDialog";
 import { PlaceStateDialog } from "@/app/campaigns/[campaignId]/PlaceStateDialog";
@@ -61,6 +62,7 @@ export function MapPanel({
   locations,
   steersStory,
   correctsPlace = false,
+  splitPeople = [],
   mediaStatus = {},
   genre,
   scene = null,
@@ -72,6 +74,8 @@ export function MapPanel({
   locations: CampaignLocation[];
   steersStory: boolean;
   correctsPlace?: boolean;
+  // The party while it is split up (place-correction-logic.ts).
+  splitPeople?: readonly CorrectionPerson[];
   mediaStatus?: Record<string, MediaStatus>;
   // The table's setting, for the stand-in plate an unmapped area shows.
   genre?: string | null;
@@ -116,9 +120,11 @@ export function MapPanel({
   const capabilities = useCapabilities();
   const canPaint = offersImages(capabilities);
   const corrects = correctsPlace && hostOffers(capabilities, "placeCorrection");
+  // A party that is split up is in several places, so its corrections say who.
+  const split = splitPeople.length > 0;
   // The place the correction was opened for, kept while the dialog closes;
   // null asks for a name.
-  const [correcting, setCorrecting] = useState<{ place: { id: string; name: string } | null; open: boolean }>({ place: null, open: false });
+  const [correcting, setCorrecting] = useState<{ place: { id: string; name: string; isCurrent: boolean } | null; open: boolean }>({ place: null, open: false });
   const realms = useRealms(campaignId, realmsKey)?.realms ?? [];
   const severalRealms = spansRealms(realms);
   // The area the "Which realm" picker was opened for, held by id as below.
@@ -242,6 +248,8 @@ export function MapPanel({
       key={correcting.place?.id ?? "named"}
       campaignId={campaignId}
       place={correcting.place}
+      people={splitPeople}
+      storyAt={current?.name ?? ""}
       open={correcting.open}
       onOpenChange={(open) => setCorrecting((now) => ({ ...now, open }))}
       onCorrected={() => setSelectedId(null)}
@@ -249,7 +257,7 @@ export function MapPanel({
   ) : null;
   const elsewhereButton = corrects ? (
     <KitButton onClick={() => setCorrecting({ place: null, open: true })} title={t("For when the map has the party in the wrong place")} data-place-correction="named">
-      <GameIcon icon={{ kind: "glyph", key: "system-region" }} size="size-4" /> {current ? t("The party is somewhere else") : t("Say where the party is")}
+      <GameIcon icon={{ kind: "glyph", key: "system-region" }} size="size-4" /> {!current ? t("Say where the party is") : split ? t("Someone is somewhere else") : t("The party is somewhere else")}
     </KitButton>
   ) : null;
 
@@ -264,9 +272,10 @@ export function MapPanel({
   }
 
   // Everything the header's buttons do, for the kebab and a right-click.
+  const hereLabel = split ? t("Who is here") : t("The party is here");
   const hereItem: ContextMenuItem[] =
-    corrects && shown && !shown.isCurrent
-      ? [{ id: "party-here", label: t("The party is here"), glyph: "system-region", separated: steersStory, onSelect: () => setCorrecting({ place: { id: shown.id, name: shown.name }, open: true }) }]
+    corrects && shown && (split || !shown.isCurrent)
+      ? [{ id: "party-here", label: hereLabel, glyph: "system-region", separated: steersStory, onSelect: () => setCorrecting({ place: { id: shown.id, name: shown.name, isCurrent: shown.isCurrent }, open: true }) }]
       : [];
   const mapItems: ContextMenuItem[] =
     shown && steersStory
@@ -482,9 +491,9 @@ export function MapPanel({
           {shown.layoutDescription ? (
             <p className="mt-1.5 text-xs leading-5 text-stone-400">{shown.layoutDescription}</p>
           ) : null}
-          {corrects && !shown.isCurrent ? (
-            <KitButton onClick={() => setCorrecting({ place: { id: shown.id, name: shown.name }, open: true })} title={t("For when the map has the party in the wrong place")} className="mr-1.5 mt-1.5" data-place-correction="here">
-              <GameIcon icon={{ kind: "glyph", key: "system-region" }} size="size-4" /> {t("The party is here")}
+          {corrects && (split || !shown.isCurrent) ? (
+            <KitButton onClick={() => setCorrecting({ place: { id: shown.id, name: shown.name, isCurrent: shown.isCurrent }, open: true })} title={t("For when the map has the party in the wrong place")} className="mr-1.5 mt-1.5" data-place-correction="here">
+              <GameIcon icon={{ kind: "glyph", key: "system-region" }} size="size-4" /> {hereLabel}
             </KitButton>
           ) : null}
           {steersStory ? (

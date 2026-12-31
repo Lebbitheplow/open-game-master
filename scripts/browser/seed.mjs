@@ -1069,6 +1069,35 @@ const unspoiledTables = {};
   }
 }
 
+// A party the record has in two places (issue 1630): Kael and Tovin with the
+// story in the yard, Mira down in the basement. Its lead corrects where each
+// of them is, so it is one per viewport and no other scenario's.
+const splitTables = {};
+{
+  const { upsertCurrentLocation, insertKnownLocation } = await import("../../src/lib/db/locations.ts");
+  const { getParty, setParty } = await import("../../src/lib/db/party.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Split Table (${viewport})`,
+      description: "An inn with a yard, and a basement under it.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, multiCharacter: "all_active" },
+    });
+    campaigns.setCampaignStatus(table.id, "active");
+    const [, , mira] = ["Kael Reed", "Tovin Ash", "Mira Holt"].map((name) => sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name, class: "rogue", level: 3 })));
+    insertKnownLocation({ campaignId: table.id, name: "The Basement" });
+    upsertCurrentLocation({ campaignId: table.id, name: "The Yard" });
+    campaigns.setCampaignScene(table.id, "The Yard");
+    const seq = campaigns.allocateSeq(table.id);
+    messages.insertCampaignMessage({ campaignId: table.id, seq, authorType: "dm", speech: [], content: "Rain drums on the yard's cobbles. Below, something scrapes." });
+    setParty(table.id, { ...getParty(table.id), away: [{ place: "The Basement", ids: [mira.id], heard: seq, left: 0 }] });
+    splitTables[viewport] = { id: table.id, mira: mira.id };
+  }
+}
+
 // A table at a village whose smithy the DM just opened (shops in play):
 // the "is open" line that opening wrote, whose Browse wares opens the
 // Market on the shop. Its own table, so no other scenario's chat or atlas
@@ -7657,6 +7686,7 @@ const ids = {
   tackTables,
   spotlightTables,
   unspoiledTables,
+  splitTables,
   directed,
   gmTools,
   storyPrep,
@@ -7813,6 +7843,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(tackTables).map(([viewport, id]) => [id, `Tack (${viewport})`])),
     ...Object.fromEntries(Object.entries(spotlightTables).map(([viewport, id]) => [id, `${SPOTLIGHT_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(unspoiledTables).map(([viewport, id]) => [id, `Unspoiled Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(splitTables).map(([viewport, table]) => [table.id, `Split Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(directed).map(([viewport, table]) => [table.id, `Directed Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(gmTools).map(([viewport, table]) => [table.id, `GM Tools Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(partsTables).flatMap(([viewport, table]) => [[table.player.id, `Moving Hall (${viewport})`], [table.gm.id, `Moving Hall GM (${viewport})`]])),

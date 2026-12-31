@@ -11,23 +11,30 @@
 // the scene line, the sound, the region map and the weather are that place's.
 // The storyteller reads the place in its next GAME STATE, and one table line
 // that says it was a correction, so it is not taken for a walk.
+//
+// A party split up (party-split.ts) is in several places at once, so whoever
+// corrects says who is there. All the scene is with, and the scene is there;
+// only some of them, or only those elsewhere, and they are, while the scene
+// stays where it is.
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { markSceneStart, setCampaignScene, type Campaign } from "@/lib/db/campaigns";
 import { setMarchSetOut, setTravelPace } from "@/lib/db/clock";
 import { getDatabase } from "@/lib/db/core";
 import { getAwaitingTurn } from "@/lib/db/dm-turns";
-import { getCurrentLocation, getLocation, getLocationByName, upsertCurrentLocation, type CampaignLocation } from "@/lib/db/locations";
+import { followParty, getCurrentLocation, getLocation, getLocationByName, insertKnownLocation, markLocationVisited, upsertCurrentLocation, type CampaignLocation } from "@/lib/db/locations";
 import { insertCampaignMessage, listRecentMessages } from "@/lib/db/messages";
 import { placeArrival } from "@/lib/db/overworld-arrival";
 import { settleArrival } from "@/lib/db/overworld-here";
-import { updateParty } from "@/lib/db/party";
+import { getParty, updateParty } from "@/lib/db/party";
 import { followSceneAmbience } from "@/lib/dm/ambience-tools";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
-import { followersOf, planPartyMove, settlePartyMove } from "@/lib/dm/party-split";
+import { correctAway, followersOf, members, planCorrection, settledAway, settlePartyMove } from "@/lib/dm/party-split";
+import { awayIdsOf, correctionLine, placeAway } from "@/lib/dm/party-split-logic";
 import { filePlace } from "@/lib/dm/place-filing";
 import { runningDmJob } from "@/lib/dm/queue";
 import { standInRealm } from "@/lib/dm/turn-location";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
+import { textKey } from "@/lib/language/text-logic";
 import { HOME_REALM } from "@/lib/realms/realm-logic";
 
 // A place on record by its id, or any place by its name, new ones included.
@@ -38,7 +45,8 @@ export type PlaceCorrection = { ok: true; location: CampaignLocation } | { ok: f
 
 const no = (status: 404 | 409, error: string, place?: string): PlaceCorrection => ({ ok: false, status, error, ...(place ? { place } : {}) });
 
-export function correctPartyPlace(campaign: Campaign, wanted: CorrectedPlace): PlaceCorrection {
+// A name or an id, and who is there: everyone the scene is with when left out.
+export function correctPartyPlace(campaign: Campaign, wanted: CorrectedPlace, characterIds?: readonly string[]): PlaceCorrection {
   // A turn under way was opened on the old place and may be about to move
   // the party itself: the correction would be written over, or write over it.
   if (runningDmJob(campaign.id)?.kind === "turn" || getAwaitingTurn(campaign.id)?.actor === "ai") {
@@ -56,14 +64,48 @@ export function correctPartyPlace(campaign: Campaign, wanted: CorrectedPlace): P
   const name = byId?.name ?? ("name" in wanted ? wanted.name.trim().slice(0, 80) : "");
   const onRecord = byId ?? getLocationByName(campaign.id, name);
   const from = getCurrentLocation(campaign.id);
-  if (from && onRecord?.id === from.id) {
-    return no(409, "The party is already at {place}.", from.name);
-  }
-
-  // Whoever is waiting at this very place is with the party again; nobody
-  // else moves who is elsewhere.
   const to = onRecord?.name ?? name;
-  const move = planPartyMove(campaign, undefined, to, from?.name ?? "", true);
+
+  // ---- who is there, against where the record has each of them ----
+  const party = members(campaign);
+  const away = settledAway(campaign, party);
+  const gone = awayIdsOf(away);
+  const present = party.filter((sheet) => !gone.has(sheet.id)).map((sheet) => sheet.id);
+  const who = [...new Set(characterIds ?? present)];
+  if (who.some((id) => !party.some((sheet) => sheet.id === id))) {
+    return no(404, "That character is not with this party.");
+  }
+  const recorded = (id: string) => placeAway(away, id) ?? from?.name ?? "";
+  const moved = who.filter((id) => textKey(recorded(id)) !== textKey(to));
+  const stays = Boolean(from) && onRecord?.id === from?.id;
+  if (!moved.length && (stays || who.length)) {
+    return away.length ? no(409, "They are already at {place}.", to) : no(409, "The party is already at {place}.", to);
+  }
+  // Named unless the whole party is put somewhere together; and where the
+  // record had them, when that was one place.
+  const everyone = who.length === party.length && !stays;
+  const sources = [...new Set((everyone ? present : moved).map(recorded))];
+  const names = moved.flatMap((id) => party.find((sheet) => sheet.id === id)?.name ?? []);
+  const sayIt = () => tableSays(campaign.id, correctionLine(everyone ? null : names, to, sources.length === 1 ? sources[0] : ""));
+
+  // ---- the scene stays: only some of them are elsewhere than it says ----
+  if (!stays && !present.every((id) => who.includes(id))) {
+    const location = placeThem(campaign, who, to, onRecord, moved.map(recorded)[0] ?? "");
+    publishPersisted(campaign.id, "party_updated", { party: getParty(campaign.id) });
+    publishPersisted(campaign.id, "location_updated", { location });
+    sayIt();
+    return { ok: true, location };
+  }
+  const move = planCorrection(campaign, who, to, from?.name ?? "");
+  if (stays && from) {
+    // Those named were with the scene all along.
+    followParty(campaign.id, from.name, move?.outcome.emptied ?? []);
+    sayIt();
+    if (move) {
+      settlePartyMove(campaign, move);
+    }
+    return { ok: true, location: from };
+  }
   const location = getDatabase().transaction(() => {
     const at = upsertCurrentLocation({ campaignId: campaign.id, name: to, followers: followersOf(move) });
     // A new place is filed by its name alone ("Hollowroot Vault Entrance"
@@ -88,11 +130,29 @@ export function correctPartyPlace(campaign: Campaign, wanted: CorrectedPlace): P
   publishPersisted(campaign.id, "campaign_updated", { scene: location.name });
   publishPersisted(campaign.id, "location_updated", { location });
   followSceneAmbience(campaign, location.ambience?.bed || null, from?.ambience?.bed || null);
-  const seq = tableNoteSeq(campaign.id);
-  const content = from ? `Correction: the party is at ${location.name}, not at ${from.name}.` : `Correction: the party is at ${location.name}.`;
-  publishWithSeq(campaign.id, seq, "message_added", { message: insertCampaignMessage({ campaignId: campaign.id, seq, authorType: "system", glyph: "system-party", content }) });
+  sayIt();
   if (move && Object.keys(move.outcome.arrived).length) {
     settlePartyMove(campaign, move);
   }
   return { ok: true, location };
+}
+
+// Some of the party at a place the scene is not at: the place is on the map,
+// and who travels with the party came with the last of them.
+function placeThem(campaign: Campaign, who: readonly string[], to: string, onRecord: CampaignLocation | null, from: string): CampaignLocation {
+  return getDatabase().transaction(() => {
+    const at = onRecord ?? insertKnownLocation({ campaignId: campaign.id, name: to })!;
+    const setOutFrom = (from && getLocationByName(campaign.id, from)?.id) || null;
+    if (!onRecord) {
+      filePlace(campaign.id, { locationId: at.id, isNew: true, partOf: "", setOutFrom, distance: null, hasBearing: false, kind: null });
+      placeArrival(campaign.id, { locationId: at.id, fromId: setOutFrom, newIds: [at.id] });
+    }
+    followParty(campaign.id, at.name, correctAway(campaign, who, at.name));
+    return markLocationVisited(at.id) ?? at;
+  })();
+}
+
+function tableSays(campaignId: string, content: string) {
+  const seq = tableNoteSeq(campaignId);
+  publishWithSeq(campaignId, seq, "message_added", { message: insertCampaignMessage({ campaignId, seq, authorType: "system", glyph: "system-party", content }) });
 }

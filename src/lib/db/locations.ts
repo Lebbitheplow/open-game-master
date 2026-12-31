@@ -261,6 +261,13 @@ export function updateCurrentLocationDetails(
   return getLocation(current.id);
 }
 
+// Some of the party stand there while the scene is elsewhere, so it is no
+// place they have only heard of.
+export function markLocationVisited(locationId: string): CampaignLocation | null {
+  getDatabase().prepare(`UPDATE locations SET visited = 1, updated_at = ? WHERE id = ?`).run(nowIso(), locationId);
+  return getLocation(locationId);
+}
+
 // A place the party has not been to yet: named on the map, unvisited, and
 // not where anyone is standing. This is how a DM populates a region before
 // play, and how a described overworld's starting locations arrive. Returns
@@ -559,7 +566,7 @@ export function setLocationLayout(locationId: string, layoutDescription: string)
 // is now (npc_state, src/lib/dm/npc-state-logic.ts): their place follows on
 // every move, so a man tied on the cart is never left "at the mill" in the
 // record. Raw rows, not src/lib/db/npcs.ts, which this module must not pull in.
-function followParty(campaignId: string, place: string, from: string[] | null) {
+export function followParty(campaignId: string, place: string, from: string[] | null) {
   if (from && !from.length) {
     return;
   }

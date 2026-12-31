@@ -108,6 +108,73 @@ await test("a split party: those elsewhere stay there, unless this is where they
   assert.equal(lines().at(-1).content, "The party is together again at The Basement.");
 });
 
+// ---- a party that is split up: who is there ----
+
+// Kael and Tovin with the story at The Yard, Mira back at The Basement.
+async function splitTable() {
+  const seen = await table();
+  const tovin = seen.world.addHero({ name: "Tovin", class: "fighter", level: 3, maxHp: 30 });
+  const split = await seen.world.invoke("move_party", { visionClear: false, name: "The Yard", characterIds: [seen.kael.id, tovin.id] });
+  assert.equal(split.ok, true, split.error);
+  const away = () => getParty(seen.world.campaignId).away.map((group) => [group.place, group.ids]);
+  assert.deepEqual(away(), [["The Basement", [seen.mira.id]]]);
+  return { ...seen, tovin, away };
+}
+
+await test("somebody elsewhere is put right on their own: the story stays where it is, and the line names them", async () => {
+  const { world, mira, correct, lines, here, away, turns } = await splitTable();
+  upsertNpc({ campaignId: world.campaignId, name: "Old Bram", location: "The Basement" });
+  await world.invoke("npc_state", { name: "Old Bram", withParty: true });
+  upsertNpc({ campaignId: world.campaignId, name: "Old Bram", location: "The Basement" });
+  assert.equal(listNpcs(world.campaignId).find((npc) => npc.name === "Old Bram").location, "The Basement");
+  const asked = turns();
+  const out = await correct({ name: "The Well House", characterIds: [mira.id] });
+  assert.equal(out.status, 200, JSON.stringify(out.json));
+  assert.deepEqual(away(), [["The Well House", [mira.id]]]);
+  assert.equal(here(), "The Yard");
+  assert.equal(lines().at(-1).content, "Correction: Mira is at The Well House, not at The Basement.");
+  assert.equal(turns(), asked, "no turn");
+  const house = listLocations(world.campaignId).find((place) => place.name === "The Well House");
+  assert.equal(house?.visited, true, "on the map, as a place one of them stands in");
+  assert.equal(listNpcs(world.campaignId).find((npc) => npc.name === "Old Bram").location, "The Well House", "who travels with her came too");
+});
+
+await test("some of those the story is with were never there: they leave it, and it stays", async () => {
+  const { kael, tovin, mira, correct, lines, here, away } = await splitTable();
+  assert.equal((await correct({ name: "The Stables", characterIds: [tovin.id] })).status, 200);
+  assert.equal(here(), "The Yard");
+  assert.deepEqual(away(), [["The Basement", [mira.id]], ["The Stables", [tovin.id]]]);
+  assert.equal(lines().at(-1).content, "Correction: Tovin is at The Stables, not at The Yard.");
+  // With everyone the story is with, the story is there.
+  assert.equal((await correct({ name: "The Mill", characterIds: [kael.id] })).status, 200);
+  assert.equal(here(), "The Mill");
+  assert.deepEqual(away(), [["The Basement", [mira.id]], ["The Stables", [tovin.id]]]);
+  assert.equal(lines().at(-1).content, "Correction: Kael is at The Mill, not at The Yard.");
+});
+
+await test("somebody was with the story all along, and the whole party can be put in one place", async () => {
+  const one = await splitTable();
+  assert.equal((await one.correct({ name: "The Yard", characterIds: [one.mira.id] })).status, 200);
+  assert.deepEqual(one.away(), []);
+  assert.equal(one.here(), "The Yard");
+  assert.deepEqual(one.lines().slice(-2).map((line) => line.content), ["Correction: Mira is at The Yard, not at The Basement.", "The party is together again at The Yard."]);
+  const all = await splitTable();
+  assert.equal((await all.correct({ name: "The Mill", characterIds: [all.kael.id, all.mira.id, all.tovin.id] })).status, 200);
+  assert.deepEqual(all.away(), []);
+  assert.equal(all.here(), "The Mill");
+  assert.deepEqual(all.lines().slice(-2).map((line) => line.content), ["Correction: the party is at The Mill, not at The Yard.", "The party is together again at The Mill."]);
+});
+
+await test("a split's refusals: already there, a stranger, nobody named", async () => {
+  const { mira, correct, away } = await splitTable();
+  const there = await correct({ name: "the basement", characterIds: [mira.id] });
+  assert.equal(there.status, 409);
+  assert.equal(there.json.error, "They are already at The Basement.");
+  assert.equal((await correct({ name: "The Mill", characterIds: ["nobody"] })).status, 404);
+  assert.equal((await correct({ name: "The Mill", characterIds: [] })).status, 400);
+  assert.deepEqual(away(), [["The Basement", [mira.id]]]);
+});
+
 await test("reverting the turn that moved the party, after a correction, leaves it in one place", async () => {
   const { world, correct, here, currents } = await table();
   const moved = await world.invoke("move_party", { visionClear: false, name: "The Well" });

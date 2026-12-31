@@ -29,6 +29,7 @@ import {
   parseParting,
   partingBlock,
   partingReading,
+  regroup,
   restCredit,
   sceneLines,
   sceneRefusal,
@@ -71,7 +72,7 @@ export function isUnnamedPlace(name: string): boolean {
 // The party in play, as a split counts it: its fielded, living characters
 // and the companions with them (party-budget.ts). A summoned creature goes
 // with whoever called it.
-function members(campaign: Campaign, sheets?: CharacterSheet[]): CharacterSheet[] {
+export function members(campaign: Campaign, sheets?: CharacterSheet[]): CharacterSheet[] {
   return fightingParty(campaign, sheets).filter((sheet) => !sheet.summon);
 }
 
@@ -303,6 +304,38 @@ export function planPartyMove(campaign: Campaign, refs: unknown, to: string, fro
     coming: away.length ? comingTo(away, listRecentMessages(campaign.id, 60), to) : [],
   });
   return outcome.wasSplit || outcome.split ? { outcome, to, from: outcome.stayedAt, byPerson, undo: all && samePlaceName(to, from) } : null;
+}
+
+// The record put right rather than a walk (place-correction.ts): the scene
+// is at `to` with those named, and whoever the record already has waiting
+// there. Unlike a move, nobody's own words bring them along: whoever steers
+// the story has said who is there. Null while the party is together.
+export function planCorrection(campaign: Campaign, who: readonly string[], to: string, from: string): PartyMove | null {
+  const outcome = moveGroups({
+    away: getParty(campaign.id).away,
+    members: members(campaign).map((sheet) => sheet.id),
+    from: from || UNNAMED_PLACE,
+    to,
+    named: who,
+    ...heardSeqs(campaign.id, true),
+    now: getClock(campaign.id).instant,
+  });
+  return outcome.wasSplit || outcome.split ? { outcome, to, from: outcome.stayedAt, byPerson: true } : null;
+}
+
+// Some of the party put where they really are, with the scene left where it
+// is. Returns the places that leaves nobody of the party at.
+export function correctAway(campaign: Campaign, who: readonly string[], to: string): string[] {
+  const { away, emptied } = regroup({
+    away: getParty(campaign.id).away,
+    members: members(campaign).map((sheet) => sheet.id),
+    who,
+    to,
+    heard: heardSeqs(campaign.id, true).heard,
+    now: getClock(campaign.id).instant,
+  });
+  updateParty(campaign.id, (current) => ({ ...current, parting: null, away }));
+  return emptied;
 }
 
 // A place a mistaken split made, taken off the map: nothing of the story
