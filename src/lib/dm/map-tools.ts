@@ -1,5 +1,6 @@
 import { isPetToken } from "@/lib/battlemap/pet-ref";
 import { petOfRef, petStandsAble } from "@/lib/dm/pet-on-board";
+import { placedByHand } from "@/lib/dm/pet-token";
 import { movePet } from "@/lib/dm/pet-walk";
 import { calledNames, copyNamed } from "@/lib/dm/encounter-logic";
 import { pushImmune } from "@/lib/srd/genre-b-steampunk-moves";
@@ -541,6 +542,11 @@ export function handleTeleportToken(
   const from = { x: token.x, y: token.y };
   // On record for what answers a teleport (teleport-place.ts).
   placeTeleported(campaign.id, token, { x: args.x, y: args.y });
+  // A pet carried off by a teleport stays where it lands: it is no walk its
+  // owner's next step calls back to heel (pet-walk.ts callToHeel).
+  if (isPetToken(token)) {
+    placedByHand(map, { ...token, x: args.x, y: args.y });
+  }
   publishBattleMapUpdate(campaign.id);
   publishFx(campaign.id, planTeleportFx({ from, to: { x: args.x, y: args.y }, tokenId: token.id }));
   return {

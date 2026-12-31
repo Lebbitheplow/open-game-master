@@ -23,7 +23,7 @@
 // (companionOf), ar-ws-transposition.ts (planSwap), resource-tools.ts (a
 // counter's creature brought along) and map-tools.ts (handleTeleportToken).
 
-import { petRefParts } from "@/lib/battlemap/pet-ref";
+import { isPetToken, petRefParts } from "@/lib/battlemap/pet-ref";
 import type { BattleToken } from "@/lib/battlemap/types";
 import { getActiveBoard, getEnemy } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
@@ -31,6 +31,7 @@ import { tilesBetween } from "@/lib/dm/attack-spatial";
 import { unseenBecause, unseenByConditions, withinFeet, type Looker } from "@/lib/dm/authored-saves";
 import { sideOf } from "@/lib/dm/combatant";
 import { featureCredits } from "@/lib/dm/feature-teleport";
+import { petOfRef } from "@/lib/dm/pet-on-board";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
 // Who these features move, said in a refusal.
@@ -43,7 +44,7 @@ export function willingWords(spender: Pick<CharacterSheet, "name">): string {
 export function unwillingBecause(campaignId: string, spender: Pick<CharacterSheet, "id" | "name">, kind: "sheet" | "enemy", ref: string): string | null {
   const enemy = kind === "enemy" ? getEnemy(ref) : null;
   const sheet = kind === "sheet" && !petRefParts(ref) ? getSheetById(ref) : null;
-  const name = enemy?.displayName ?? sheet?.name ?? "That creature";
+  const name = enemy?.displayName ?? sheet?.name ?? petOfRef(ref)?.pet.name ?? "That creature";
   if (enemy ? enemy.status === "dead" : sheet?.deathSaves?.dead) {
     return `${name} is dead: a body is an object, and moving one is the GM's to tell`;
   }
@@ -81,8 +82,17 @@ export function beyondFeature(campaignId: string, spender: CharacterSheet, other
 }
 
 // The table's own furniture (src/lib/battlemap/types.ts): no stat block, no
-// side, and nobody to ask. A loose object a feature moves is one of these.
-export const unaskedPiece = (token: Pick<BattleToken, "kind">) => token.kind === "npc" || token.kind === "prop";
+// side, and nobody to ask. A loose object a feature moves is one of these. A
+// pet's figure is an npc token too, and is no furniture: it stands on its
+// owner's side.
+export const unaskedPiece = (token: Pick<BattleToken, "kind" | "refId">) => token.kind === "prop" || (token.kind === "npc" && !isPetToken(token));
+
+// The creature a token stands for, as a sight check reads it: a pet by its
+// own token, with its own conditions.
+function creatureOf(token: BattleToken): Looker {
+  const pet = petOfRef(token.refId)?.pet;
+  return getEnemy(token.refId) ?? getSheetById(token.refId) ?? { id: token.refId, name: token.name, conditions: pet?.conditions ?? [], features: [], race: "" };
+}
 
 // Why the move a spend of `feature` paid for cannot be made with this token,
 // or null. Asked for the GM's model alone, before the credit is taken: a
@@ -112,7 +122,6 @@ export function paidMoveRefusal(campaignId: string, spender: CharacterSheet, fea
     const named = others.map((moves) => (moves.only ? (getSheetById(moves.only)?.name ?? "the creature it named") : "")).filter(Boolean).join(" or ");
     return `${feature} was spent on ${named}, not on ${token.name}: move that creature's token.`;
   }
-  const other = kind === "enemy" ? getEnemy(token.refId) : getSheetById(token.refId);
-  const beyond = other ? beyondFeature(campaignId, spender, other, feature, open) : null;
+  const beyond = beyondFeature(campaignId, spender, creatureOf(token), feature, open);
   return beyond ? `${beyond}.` : null;
 }

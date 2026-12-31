@@ -1625,6 +1625,33 @@ const d20sOf = (log) => log.filter((die) => die.sides === 20).map((die) => die.f
     assert.equal((await spend(psi, TM, { targetCharacterId: friend.id })).ok, true, "seen again");
   });
 
+  await test("a pet is moved as the creature it is: on its owner's side, within reach and in sight, and it stays where it lands", async () => {
+    const { buildPet } = await import("../src/lib/dm/pet-build.ts");
+    const { petRef } = await import("../src/lib/battlemap/pet-ref.ts");
+    const { settleBoard } = await import("../src/lib/dm/board-settle.ts");
+    world.patch(friend.id, { features: [...sheet(friend).features, { name: "Pact Boon: Pact of the Chain", source: "class" }] });
+    world.patch(friend.id, { pets: [buildPet(sheet(friend), { kind: "familiar", form: "Imp", name: "Ledger" })] });
+    const ref = petRef(friend.id, "Ledger");
+    const setUp = async (x) => {
+      await stage(psi, { cast: [[friend, x, 5]] });
+      settleBoard(world.campaignId);
+      assert.ok(kit.token(ref), "the pet is on the board");
+      assert.equal((await spend(psi, TM)).ok, true);
+    };
+    await setUp(14);
+    assert.match(String((await move("Ledger", 16, 8)).error), /^Ledger is beyond 30 feet of /, "45 feet off");
+    await setUp(8);
+    encounters.setEncounterSides(world.encounter().id, { ...world.encounter().sides, [friend.id]: "foe" });
+    assert.match(String((await move("Ledger", 10, 8)).error), /^Ledger is not on .*'s side, so is not willing/, "a pet of the other side");
+    encounters.setEncounterSides(world.encounter().id, {});
+    const went = await move("Ledger", 11, 8);
+    assert.equal(went.ok, true, `the party's own pet: ${went.error}`);
+    kit.giveTurn(friend.id);
+    settleBoard(world.campaignId);
+    assert.deepEqual([kit.token(ref).x, kit.token(ref).y], [11, 8], "its owner's turn walked it straight back");
+    world.patch(friend.id, { pets: [] });
+  });
+
   await test("a use given back by Revert this turn moves nobody, a reverted move is paid for still, and a rewound chapter leaves no move waiting", async () => {
     const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
     const { invokeEngine } = await import("../src/lib/dm/invoke.ts");
