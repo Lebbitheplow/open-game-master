@@ -86,7 +86,7 @@ const choices = (role, provider, baseUrl, selected = "") => modelChoices(t, { ro
 const ids = (listing) => listing.models.map((model) => model.id);
 
 await test("an address that names its version is kept, /openai under it included; any other gains /v1", () => {
-  for (const base of ["https://openrouter.ai/api/v1", "https://api.deepinfra.com/v1/openai", "https://generativelanguage.googleapis.com/v1beta/openai", "https://api.groq.com/openai/v1"]) {
+  for (const base of ["https://openrouter.ai/api/v1", "https://api.deepinfra.com/v1/openai", "https://generativelanguage.googleapis.com/v1beta/openai", "https://api.groq.com/openai/v1", "https://gateway.ai.cloudflare.com/v1/account/table/openai", "https://aiplatform.googleapis.com/v1/projects/p/locations/global/endpoints/openapi"]) {
     assert.equal(hasApiVersion(base), true, base);
     assert.equal(versionedRoot(`${base}/`), base);
     assert.equal(normalizeBaseUrl(base), base);
