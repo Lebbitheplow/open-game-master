@@ -99,7 +99,7 @@ export async function runStorySetup(campaignId: string) {
               : ""
           }${
             pitch
-              ? " The story is settled and you are given it: the secret outline tells it in order with its people, their reasons, its turn and its price, changing none of them, and the premise and opening scene say only what everybody believes at the start."
+              ? " The story is settled and you are given it: the secret outline tells it in order with its people, their reasons, its turn and its price, changing none of them, and the premise and opening scene say only what everybody believes at the start: what looks wrong and what the heroes are there to do about it. Who or what is behind it, how it is done, and any person the heroes have yet to find stay out of both."
               : ""
           }${
             // The table's own start stands (issue 1318): an outline that

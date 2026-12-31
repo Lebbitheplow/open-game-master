@@ -120,6 +120,7 @@ await test("A premise the table wrote holds the opening scene to where it starts
     const [system, user] = model.requests[1].messages;
     assert.ok(user.content.includes(STORY), "the pass was not told the story");
     assert.match(system.content, /The story is settled and you are given it/);
+    assert.match(system.content, /any person the heroes have yet to find stay out of both/, "the premise the players read may tell the secret");
     if (description) {
       assert.match(system.content, /premise notes say where the party begins, openingScene puts them at exactly that spot/);
       assert.match(user.content, /Table's own premise notes: Die Gruppe beginnt vor der Werkstatt/);
