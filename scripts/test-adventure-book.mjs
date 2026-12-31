@@ -443,6 +443,27 @@ await test("an A4 book in another language is set on A4 with the reader's words"
   assert.ok(read.pages.some((page) => page.runs.some((run) => run.s.includes("Sommaire"))));
 });
 
+await test("every line the book and a homebrew collection print has its words in all six languages", async () => {
+  const asked = new Set();
+  const listen = (key, vars = {}) => {
+    asked.add(key);
+    return t(key, vars);
+  };
+  await buildAdventureBookPdf(book, { fonts, images, t: listen, locale: "en", pageSize: "letter" });
+  const shelf = [
+    { id: "class", kind: "class", name: "Tidecaller", data: { desc: "Waves.", hitDie: 8, casterType: "pact" } },
+    { id: "hazard", kind: "hazard", name: "Undertow", data: { desc: "It pulls.", trigger: "Entering the water" } },
+  ];
+  await buildAdventureBookPdf(collectionBook(shelf, { title: "Salt", author: "" }), { fonts, images, t: listen, locale: "en", pageSize: "letter" });
+  assert.ok(asked.size > 40, `${asked.size} lines`);
+  for (const language of ["de", "es", "fr", "ru", "tr", "zh"]) {
+    const { messages } = JSON.parse(readFileSync(new URL(`../src/lib/i18n/${language}.json`, import.meta.url), "utf8"));
+    // The credits' legal lines stay as they are written, and an item's line is its own words.
+    const lacking = [...asked].filter((key) => !(key in messages) && !/^This (adventure is|work includes) |^Adventuring gear, /.test(key));
+    assert.deepEqual(lacking, [], language);
+  }
+});
+
 await test("words no typeface of the book has are drawn by the browser's own fonts, not left as empty boxes", async () => {
   const drawn = [];
   const rasterizer = {
