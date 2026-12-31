@@ -40,6 +40,8 @@ export default {
       await field.fill(name);
     };
 
+    const playUnspoiled = (value) => t.api.patch(`${base}/api/campaigns/${id}/settings`, { data: { playUnspoiled: value } });
+
     await t.open(`/campaigns/${id}`);
     await openPanelTab(t, "map");
     await eventually(() => button("named").count(), { timeoutMs: 30_000, label: "the control, on a map with no places" });
@@ -49,8 +51,16 @@ export default {
 
     // ---- a first place, by name ----
     await nameIt("Bruno's Nest");
-    check((await submit()).ok(), "the first place was taken");
+    const first = await submit();
+    check(first.ok(), "the first place was taken");
+    const nest = (await first.json()).location.id;
     await eventually(() => hereBadge("Bruno's Nest").count(), { label: "the party shown at Bruno's Nest" });
+    // Written up, so it is a place of the story: one that is only a name goes
+    // off the map with the next correction, as a slip of the first.
+    check((await playUnspoiled(false)).ok(), "the GM's side is opened to write the place up");
+    const written = await t.api.post(`${base}/api/campaigns/${id}/locations/${nest}/populate`, { data: { size: "hamlet", seed: 7 } });
+    check((await playUnspoiled(true)).ok(), "and closed");
+    check(written.ok(), `the first place is written up: ${written.status()} ${await written.text()}`);
 
     // ---- the reporter's own case: out of the basement, and the map is not ----
     await button("named").scrollIntoViewIfNeeded();
@@ -89,6 +99,8 @@ export default {
     check((await submit()).ok(), "the charted place was taken");
     await eventually(() => hereBadge("Bruno's Nest").count(), { label: "the party back at Bruno's Nest" });
     await eventually(async () => (await button("here").count()) === 0, { label: "the control leaves the place the party is at" });
+    const listed = page.locator(`${root}li button[aria-pressed]`).filter({ hasText: "Tom's Taproom" }).locator("visible=true");
+    await eventually(async () => (await listed.count()) === 0, { label: "the place named by mistake off the map" });
 
     // ---- refused in plain words, in the dialog ----
     await nameIt("bruno's nest");
@@ -99,13 +111,17 @@ export default {
     await t.tap(form.getByRole("button", { name: "Cancel" }));
     await eventually(async () => (await page.getByRole("dialog").count()) === 0, { label: "the dialog closing" });
 
+    // ---- and out of it again, so its own menu has something to say ----
+    await nameIt("Tom's Taproom");
+    check((await submit()).ok(), "a place that went off the map is taken by name again");
+    await eventually(() => hereBadge("Tom's Taproom").count(), { label: "the party at Tom's Taproom again" });
+
     // ---- the GM's side open: the area's own menu carries it ----
-    const playUnspoiled = (value) => t.api.patch(`${base}/api/campaigns/${id}/settings`, { data: { playUnspoiled: value } });
     check((await playUnspoiled(false)).ok(), "the GM's side is opened");
     try {
-      const other = page.locator(`${root}li button[aria-pressed]`).filter({ hasText: "Tom's Taproom" }).locator("visible=true").first();
+      const other = page.locator(`${root}li button[aria-pressed]`).filter({ hasText: "Bruno's Nest" }).locator("visible=true").first();
       if ((await other.getAttribute("aria-pressed")) !== "true") await t.tap(other);
-      const menu = page.locator(`${root}button[aria-haspopup="menu"][aria-label*="Tom's Taproom"]`).locator("visible=true").first();
+      const menu = page.locator(`${root}button[aria-haspopup="menu"][aria-label*="Bruno's Nest"]`).locator("visible=true").first();
       await eventually(() => menu.count(), { label: "the area's menu, with the GM's side open" });
       await menu.scrollIntoViewIfNeeded();
       await t.tap(menu);
@@ -114,9 +130,9 @@ export default {
       await untilStill(page);
       await t.shot("menu");
       await t.tap(item);
-      await eventually(() => page.getByRole("dialog", { name: "Is the party at Tom's Taproom?" }).count(), { label: "the same question, from the menu" });
+      await eventually(() => page.getByRole("dialog", { name: "Is the party at Bruno's Nest?" }).count(), { label: "the same question, from the menu" });
       check((await submit()).ok(), "the menu's place was taken");
-      await eventually(() => hereBadge("Tom's Taproom").count(), { label: "the party at Tom's Taproom again" });
+      await eventually(() => hereBadge("Bruno's Nest").count(), { label: "the party at Bruno's Nest once more" });
     } finally {
       // play-unspoiled plays this same table next.
       check((await playUnspoiled(true)).ok(), "the GM's side is closed again");
