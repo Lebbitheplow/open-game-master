@@ -16,6 +16,7 @@ import { AUTHORED_DOCUMENT, servedSpellRows } from "@/lib/content/spell-override
 import { storedNeeds, storedReading } from "@/lib/content/pack-readings";
 import { EDITION_2024_DOCUMENTS, PLAYED_DOCUMENTS_SQL } from "@/lib/content/edition";
 import { backgroundMechanics } from "@/lib/content/mechanics";
+import { withAuthoredText } from "@/lib/content/authored-archetypes";
 import { authoredFeatBySlug, withAuthoredFeats } from "@/lib/content/authored-feats";
 import {
   authoredSpell,
@@ -616,7 +617,7 @@ function searchSimpleTable(
       source: "open5e" as const,
       documentSlug: row.document_slug,
       document: documentTitle(row.document_slug),
-      data: parseData(row.data_json),
+      data: withAuthoredText(table, row.document_slug, parseData(row.data_json)),
     }),
   );
 }
@@ -799,7 +800,7 @@ function detailEntry(row: DetailRow, table: string): ContentEntry {
     source: "open5e",
     documentSlug: row.document_slug,
     document: documentTitle(row.document_slug),
-    data: parseData(row.data_json),
+    data: withAuthoredText(table, row.document_slug, parseData(row.data_json)),
   });
 }
 

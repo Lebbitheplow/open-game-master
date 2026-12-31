@@ -9,6 +9,8 @@
     "authoring": "the workshop's and WorldForge's authoring tools, which read what an author writes as they go"
   },
   "sites": {
+    "lib/content/authored-archetypes.ts#keyed": [["key",1,"a pack row of our own document by the class and English name both were built from, as stored; a miss keeps the pack's own text"]],
+    "lib/content/authored-archetypes.ts#number": [["parse",2,"the levels of a bundled table, in order"]],
     "lib/dm/main-quest-logic.ts#helper": [["search",25,"a villain's or a part boss's name read as whole words in the plan's own names, in its ending, or among the foes and people on record (villainAmong, keptForPart, villainProblems, partProblems, titleProblems, beatenProblems, villainAfter, villainFell): a miss leaves the plan as it was written, a wrong hit asks a planner once more or keeps somebody for a later part"]],
     "lib/dm/main-quest-logic.ts#whole-single": [["identity",1,"a group whose leader is written under the group's own name has no separate face: the two names by textKey on both sides"]],
     "lib/dm/main-quest-logic.ts#whole": [["identity",2,"a villain or a group with no leader, by its whole name through textKey on both sides; a name on record that only holds the group's is one of its servants"]],

@@ -36,6 +36,7 @@
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
+    "lib/content/authored-archetypes.ts#str-eq": [["key",1,"the pack table's own name"]],
     "lib/api-root-logic.ts#re-word": [["key",1,"the version part of an endpoint path"]],
     "lib/dm/story-evidence-logic.ts#[a-z]": [["key",2,"the judge's reply protocol (code fence, the YES/NO answer and the JSON keys ODM's own prompt asks for)"]],
     "lib/dm/story-evidence-logic.ts#\\b": [["key",1,"the judge's reply protocol (code fence, the YES/NO answer and the JSON keys ODM's own prompt asks for)"]],
