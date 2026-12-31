@@ -380,9 +380,9 @@ for (const [name, catalog] of [["fr.json", frCatalog], ["es.json", esCatalog], [
   }
 }
 
-// The legal pages read whole in Russian: every line they hand <T> has a
-// Russian entry, and it keeps each {slot} the English has, so a link or a
-// bold lead the page puts in it still shows. A sentence stays one line,
+// The legal pages read whole in every language: every line they hand <T> has
+// an entry, and it keeps each {slot} the English has, so a link or a bold
+// lead the page puts in it still shows. A sentence stays one line,
 // never fragments around a link that a translation cannot reorder.
 {
   const keys = new Set();
@@ -394,17 +394,25 @@ for (const [name, catalog] of [["fr.json", frCatalog], ["es.json", esCatalog], [
   }
   assert.ok(keys.size > 100, "the legal pages hand their text to <T>");
   const slots = (text) => (text.match(/\{\w+\}/g) ?? []).sort().join();
-  for (const key of keys) {
-    const russian = key === "this" ? ruCatalog.contexts.this?.["privacy.this-server"] : ruCatalog.messages[key];
-    assert.ok(russian, `ru.json lacks a legal page line: ${key}`);
-    assert.equal(slots(russian), slots(key), `the Russian keeps the slots of: ${key}`);
+  for (const [name, catalog] of [
+    ["fr.json", frCatalog],
+    ["es.json", esCatalog],
+    ["de.json", deCatalog],
+    ["zh.json", zhCatalog],
+    ["tr.json", trCatalog],
+    ["ru.json", ruCatalog],
+  ]) {
+    for (const key of keys) {
+      const said = key === "this" ? catalog.contexts.this?.["privacy.this-server"] : catalog.messages[key];
+      assert.ok(said, `${name} lacks a legal page line: ${key}`);
+      assert.equal(slots(said), slots(key), `${name} keeps the slots of: ${key}`);
+    }
   }
   assert.equal(
     translate("ru", "The {terms} cover who is responsible for what on a given server."),
     "Кто за что отвечает на конкретном сервере, определяют {terms}.",
     "a slot moves where Russian puts it",
   );
-  assert.equal(translate("fr", "No cookies or tracking technologies."), "No cookies or tracking technologies.", "a language without the line reads English");
 }
 
 // The encounter tracker's health words (healthy, wounded, bloodied, near

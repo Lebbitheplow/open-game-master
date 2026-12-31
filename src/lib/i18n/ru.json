@@ -24394,6 +24394,7 @@
     "{spell}: your action for a {ability} saving throw against {dc}; a success ends it.": "{spell}: ваше действие на спасбросок ({ability}) против {dc}; успех прекращает эффект.",
     "{ability} save {bonus}": "Спасбросок ({ability}) {bonus}",
     "{spell}: your action for a {ability} check against {dc}; a success frees you.": "{spell}: ваше действие на проверку ({ability}) против {dc}; успех освобождает вас.",
+    "This is a machine translation, provided to make this page easier to read. Only the original English version is authoritative.": "Это перевод, предоставленный для удобства чтения данной страницы. Юридическую силу имеет только оригинальная версия на английском языке.",
     "Lore entry not found.": "Lore entry not found.",
     " on {server}": " on {server}",
     " or tool proficiencies ({count} of your choice, in any mix)": " or tool proficiencies ({count} of your choice, in any mix)",
