@@ -75,7 +75,7 @@ export function LinkEditor({
   const past = ended && offersPast;
   // The link's words as they are kept: every reader below is asked with
   // them, so a tie that has ended is offered nothing a live one is.
-  const label = past ? pastWords(words) : words;
+  const label = past ? pastWords(words, link?.label) : words;
   const target = entities.find((entity) => entity.ref === to) ?? null;
   const ready = Boolean(target && words.trim());
   // Which of the groups a group serves comes first matters only once it

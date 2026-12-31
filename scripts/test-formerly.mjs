@@ -42,6 +42,13 @@ test("the wording: \"formerly\" opens the tie's own words, read as an author typ
   assert.equal(isPast("was formerly of"), false, "an author's own words that only hold the word");
 });
 
+test("a past tie its author worded keeps their letters until its words are changed", () => {
+  for (const was of ["Formerly serves", "formerly  serves", "FORMERLY Sworn to"]) assert.equal(pastWords(liveWords(was), was), was);
+  assert.equal(pastWords("member of", "Formerly serves"), "formerly member of", "other words are a new wording");
+  assert.equal(pastWords("serves", "serves"), "formerly serves", "a live tie ended now");
+  assert.equal(pastWords("serves", undefined), "formerly serves");
+});
+
 test("past words fit the 60 letters a link's words are held to", () => {
   const long = "x".repeat(60);
   assert.equal(pastWords(long).length, 60);

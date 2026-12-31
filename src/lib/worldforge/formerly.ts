@@ -45,9 +45,12 @@ export function liveWords(label: string): string {
 }
 
 // The same tie, ended: "serves" is "formerly serves". Words already past
-// stay as they are.
-export function pastWords(label: string): string {
+// stay as they are. `was` is what the link says now: a past tie its author
+// worded ("Formerly  serves") and whose words nobody changed keeps their
+// letters, so opening it in the editor and saving it changes nothing.
+export function pastWords(label: string, was = ""): string {
   const words = label.trim();
+  if (isPast(was) && liveWords(was) === words) return was.trim();
   return isPast(words) || !words ? words : `${OPENING}${words.slice(0, PAST_WORDS_MAX)}`;
 }
 
