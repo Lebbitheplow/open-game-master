@@ -106,9 +106,11 @@ await test("Together AI's bare array is a list, and its own word on a model beat
     { id: "black-forest-labs/FLUX.2-pro", object: "model", type: "image" },
     { id: "some/plain-embedder", object: "model", type: "embedding" },
     { id: "some/unsaid", object: "model" },
+    { id: "cartesia/sonic-3", object: "model", type: "audio" },
   ];
   assert.deepEqual(readModelList(together).map((model) => model.id), ["zai-org/GLM-5.3", "some/unsaid"]);
   assert.equal(entrySays(together[1], "image"), true);
+  assert.deepEqual([entrySays(together[4], "speech"), entrySays(together[4], "transcription")], [true, false], "its word for what reads aloud");
   assert.equal(entrySays(together[3], "image"), null, "silence is not a no");
   assert.deepEqual(listedEntries("nonsense"), []);
   // Mistral's type "base" and OpenAI's bare rows say nothing.
