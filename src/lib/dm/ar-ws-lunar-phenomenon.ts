@@ -29,6 +29,7 @@ import { withinFeet } from "@/lib/dm/authored-saves";
 import type { SpendContext } from "@/lib/dm/authored-spend-effects";
 import { addConditionInstance, type ConditionMeta, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { creditFeatureTeleport } from "@/lib/dm/feature-teleport";
+import { unwillingBecause, willingWords } from "@/lib/dm/willing-move";
 import { publishBattleMapUpdate, teleportSquareRefusal } from "@/lib/dm/map-tools";
 import { canRegain, regainHitPoints } from "@/lib/dm/regain";
 import { rollOwnDice } from "@/lib/dm/character-roll";
@@ -106,6 +107,11 @@ export function companionOf(ctx: SpendContext, feet: number): ToolError | { shee
   if (!other || other.campaignId !== ctx.campaign.id || other.deathSaves?.dead) {
     return { error: `${ctx.spend.name} takes one willing creature at the table: pass its targetCharacterId, or none to go alone. Nothing was spent.`, retry: true };
   }
+  // On the holder's side (willing-move.ts); a downed friend comes along.
+  const unwilling = unwillingBecause(ctx.campaign.id, ctx.sheet, "sheet", other.id);
+  if (unwilling) {
+    return { error: `${unwilling}; ${ctx.spend.name} takes ${willingWords(ctx.sheet)}. Nothing was spent.`, refused: "rules" };
+  }
   if (ctx.encounter && !withinFeet(ctx.encounter.id, ctx.sheet.id, other.id, feet)) {
     return { error: `${other.name} is beyond ${feet} feet of ${ctx.sheet.name}; ${ctx.spend.name} takes a creature within ${feet} feet. Nothing was spent.`, refused: "rules" };
   }
@@ -114,8 +120,11 @@ export function companionOf(ctx: SpendContext, feet: number): ToolError | { shee
 
 // The companion arrives beside the holder. When the holder's token has moved
 // (the call named its square), the companion's goes to the first open square
-// within `feet` of it; otherwise both wait for move_token, the companion with
-// the same credit the holder has.
+// within `feet` of it; otherwise both wait for move_token. The companion's
+// move is credited to the holder, who spent it, for the companion's token
+// alone: move_token is told the holder as casterCharacterId, and the credit
+// was written on the companion's own sheet, where that call never found it
+// (it took the holder's own instead, and the holder's move was then unpaid).
 export function companionGoes(ctx: SpendContext, companion: CharacterSheet, feet: number, range: number): string {
   const board = getActiveBoard(ctx.campaign.id);
   const map = board ? getBattleMapForEncounter(board.id) : null;
@@ -135,7 +144,7 @@ export function companionGoes(ctx: SpendContext, companion: CharacterSheet, feet
       }
     }
   }
-  creditFeatureTeleport(companion.id, ctx.spend.name, range + feet);
+  creditFeatureTeleport(ctx.sheet.id, ctx.spend.name, range + feet, { who: "other", only: companion.id });
   return `${companion.name} goes with them: if a battle map is live, move their token beside ${ctx.sheet.name}'s with move_token, teleport true, spell "${ctx.spend.name}" and casterCharacterId ${ctx.sheet.id}.`;
 }
 

@@ -265,6 +265,55 @@ await test("Hidden Paths costs a bonus action for the druid and an action for a 
   assert.match(touch.result.teleport, /A willing creature .* touches moves up to 30 feet/);
   assert.equal(world.encounter().turnBudget.bonusUsed, false);
   assert.equal(used(dreamer, "sub_hidden_paths"), 2);
+  // "A willing creature you touch": one named 20 feet off is refused with
+  // nothing spent, and taken once it stands beside the druid.
+  const friend = world.addHero({ class: "fighter", level: 5 });
+  await stage(dreamer);
+  kit.place(friend.id, 9, 5);
+  const far = await spend(dreamer, "Hidden Paths", { variant: "touch", targetCharacterId: friend.id });
+  assert.match(String(far.error), /is beyond .*'s touch \(5 feet\); Hidden Paths moves a creature they touch\. Nothing was spent\./);
+  assert.equal(used(dreamer, "sub_hidden_paths"), 0);
+  kit.place(friend.id, 6, 5);
+  const near = await spend(dreamer, "Hidden Paths", { variant: "touch", targetCharacterId: friend.id });
+  assert.equal(near.ok, true, near.error);
+  // The move that use paid for is the touched creature's (issue 1773): the
+  // enemy's token and the druid's own are refused and the credit waits.
+  const [enemy] = world.enemies();
+  kit.place(enemy.id, 5, 8);
+  const { invokeAsAi } = await import("./lib/enforce-spell-kit.mjs");
+  // The model moves a character's piece on their player's word.
+  const said = () => Boolean(world.say("player", "I use it and move them.", dreamer)) || true;
+  const move = (token, x, y) => said() && invokeAsAi(world, "move_token", { token, x, y, teleport: true, spell: "Hidden Paths", casterCharacterId: dreamer.id });
+  assert.match(String((await move(enemy.id, 6, 8)).error), /is not on .*'s side, so is not willing/);
+  // The druid's own move is the one the self option paid for above, once.
+  assert.equal((await move(dreamer.id, 5, 6)).ok, true, "the self option's move");
+  assert.match(String((await move(dreamer.id, 5, 7)).error), /Hidden Paths does not move /);
+  assert.equal((await move(friend.id, 12, 5)).ok, true, "the touched friend goes 30 feet");
+  // "Other than yourself": the touch option does not take the druid, whom
+  // the self option moves; a dead friend is a body. Nothing is spent.
+  await stage(dreamer);
+  kit.place(friend.id, 6, 5);
+  const own = await spend(dreamer, "Hidden Paths", { variant: "touch", targetCharacterId: dreamer.id });
+  assert.match(String(own.error), /Hidden Paths does not move .*Nothing was spent\./);
+  world.patch(friend.id, { currentHp: 0, deathSaves: { successes: 0, failures: 3, dead: true } });
+  const body = await spend(dreamer, "Hidden Paths", { variant: "touch", targetCharacterId: friend.id });
+  assert.match(String(body.error), /is dead: a body is an object.*Nothing was spent\./);
+  assert.equal(used(dreamer, "sub_hidden_paths"), 0);
+  // A dying friend is touched and carried off: the square changes, and their
+  // hit points, conditions and death saves do not.
+  world.patch(friend.id, { currentHp: 0, conditions: ["unconscious", "prone"], deathSaves: { successes: 1, failures: 2 } });
+  const lying = () => { const now = world.sheet(friend.id); return { hp: now.currentHp, conditions: [...now.conditions].sort(), deathSaves: now.deathSaves }; };
+  const before = lying();
+  const carry = await spend(dreamer, "Hidden Paths", { variant: "touch", targetCharacterId: friend.id });
+  assert.equal(carry.ok, true, `a dying friend: ${carry.error}`);
+  assert.equal((await move(friend.id, 11, 5)).ok, true, "the dying friend is moved");
+  assert.equal(kit.token(friend.id).x, 11);
+  assert.deepEqual(lying(), before);
+  // The Hand deals the card aimed at nobody, so it offers no creature the
+  // engine would refuse.
+  const { deriveHand } = await import("../src/lib/battlemap/hand.ts");
+  const cards = deriveHand(world.sheet(dreamer.id), undefined, {}).filter((entry) => entry.name.startsWith("Hidden Paths"));
+  assert.ok(cards.length > 0 && cards.every((entry) => entry.target === "none"), `Hidden Paths' cards: ${cards.map((entry) => `${entry.name} -> ${entry.target}`).join(", ")}`);
 });
 
 await test("a reaction feature is refused to the surprised and the unconscious, as use_reaction refuses it", async () => {

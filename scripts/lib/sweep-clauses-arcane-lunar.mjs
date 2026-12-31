@@ -96,6 +96,37 @@ export function probes(rig, shared) {
       assert.deepEqual([kit.token(lunar().id).x, kit.token(lunar().id).y], [15, 5], "the sorcerer goes to the square named");
       const [mine, theirs] = [kit.token(lunar().id), kit.token(ally.id)];
       assert.ok(Math.max(Math.abs(mine.x - theirs.x), Math.abs(mine.y - theirs.y)) === 1, `the companion arrives beside them: ${JSON.stringify(out.result).slice(0, 300)}`);
+      // With no square named both moves wait for move_token, each told the
+      // sorcerer as casterCharacterId (issue 1773). The companion's credit
+      // sat on the companion's own sheet: that call took the sorcerer's
+      // credit, and the sorcerer's own move was then refused as unpaid.
+      const [enemy] = await stage(lunar(), { others: [ally] });
+      rig.refill(lunar());
+      kit.place(ally.id, 4, 5);
+      kit.place(enemy.id, 5, 8);
+      const { invokeAsAi } = await import("./enforce-spell-kit.mjs");
+      const waits = await spend(lunar(), "Lunar Phenomenon", { variant: "crescent moon", targetCharacterId: ally.id });
+      assert.equal(waits.ok, true, waits.error);
+      assert.match(waits.result.companion, new RegExp(`casterCharacterId ${lunar().id}`));
+      // The model moves a character's piece on their player's word.
+      const said = () => Boolean(world.say("player", "I use it and move them.", lunar())) || true;
+      const move = (token, x, y) => said() && invokeAsAi(world, "move_token", { token, x, y, teleport: true, spell: "Lunar Phenomenon", casterCharacterId: lunar().id });
+      assert.match(String((await move(enemy.id, 6, 8)).error), /is not on .*'s side, so is not willing/, "an enemy went on the companion's move");
+      const theirsGoes = await move(ally.id, 16, 6);
+      assert.equal(theirsGoes.ok, true, `the companion's move: ${theirsGoes.error}`);
+      const mineGoes = await move(lunar().id, 17, 5);
+      assert.equal(mineGoes.ok, true, `the sorcerer's own 60 feet after the companion moved: ${mineGoes.error}`);
+      assert.equal((await move(ally.id, 15, 6)).ok, false, "one use, one move each");
+      // A creature of the other side is no willing companion: nothing spent.
+      const { setEncounterSides } = await import("../../src/lib/db/encounters.ts");
+      await stage(lunar(), { others: [ally] });
+      rig.refill(lunar());
+      kit.place(ally.id, 4, 5);
+      setEncounterSides(world.encounter().id, { ...world.encounter().sides, [ally.id]: "foe" });
+      const turned = await spend(lunar(), "Lunar Phenomenon", { variant: "crescent moon", targetCharacterId: ally.id });
+      assert.match(String(turned.error), /is not on .*'s side, so is not willing.*Nothing was spent/);
+      assert.equal(uses(), 1, "the refused use");
+      setEncounterSides(world.encounter().id, {});
     },
     // "and each of you resists all damage until the start of your next turn"
     "lunar-crescent-ward": async () => {
