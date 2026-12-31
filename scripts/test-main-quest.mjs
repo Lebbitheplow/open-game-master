@@ -32,7 +32,7 @@ const {
   sagaPlanProblems, sagaWithOpeningAct, storyComplete, storyRests,
 } = arcLogic;
 const quest = await import("../src/lib/dm/main-quest-logic.ts");
-const { actPlanProblems, repairPlannedBeats, villainSignProblems } = await import("../src/lib/dm/arc-plan-check.ts");
+const { actPlanProblems, repairPlannedBeats, villainFactProblems, villainSignProblems } = await import("../src/lib/dm/arc-plan-check.ts");
 const { skipsAllowed } = await import("../src/lib/dm/waypoint-logic.ts");
 const { courseUnproven } = await import("../src/lib/dm/story-evidence-logic.ts");
 
@@ -102,6 +102,11 @@ const OUTLINE = {
 
   assert.deepEqual(villainSignProblems(["Queen Maelis"], { beats: [{ text: "A shroud bears the mark of Maelis" }], events: [] }, "english"), []);
   assert.equal(villainSignProblems(["Queen Maelis"], { beats: [{ text: "A cow is missing" }], events: [] }, "english").length, 1, "act 1 shows a sign of them");
+  const cast = { heroes: ["Bram Oakley", "Rose"], gone: ["Sexton Grale", "Cultist 2"] };
+  assert.match(villainFactProblems(["Bram"], cast)[0], /^Bram is a player's hero/);
+  assert.match(villainFactProblems(["Bram Oakley, Undying"], cast)[0], /is a player's hero/);
+  assert.match(villainFactProblems(["Sexton Grale", undefined, "Sexton Grale"], cast).join("|"), /^Sexton Grale is dead or gone[^|]*$/);
+  assert.deepEqual(villainFactProblems(["Rose Blackthorn", "Queen Maelis", "The Cultist"], cast), []);
   ok("a villain is a person or a group with a goal, a reason, a plan and somebody to follow them");
 }
 
@@ -342,7 +347,7 @@ const detailOf = (part, act, acts, more = {}) =>
 
 // ---- a scripted model --------------------------------------------------------------------------
 const requests = [];
-const script = { part: 1, act: 1, revisions: 0 };
+const script = { part: 1, act: 1, revisions: 0, heroVillain: false };
 const server = http.createServer((req, res) => {
   const chunks = [];
   req.on("data", (chunk) => chunks.push(chunk));
@@ -370,7 +375,7 @@ const server = http.createServer((req, res) => {
     requests.push({ kind, system, user, size: system.length + user.length });
     const sizeAsked = Number(system.match(/actPlan: exactly (\d+) acts/)?.[1] ?? 5);
     const replies = {
-      outline: () => OUTLINE,
+      outline: () => (script.heroVillain && !user.includes("is a player's hero") ? { ...OUTLINE, villain: { ...VILLAIN, name: "Bram" } } : OUTLINE),
       revision: () => ({ villain: VILLAIN, stakes: OUTLINE.stakes, parts: PARTS.slice(script.part - 1), finale: OUTLINE.finale, finaleBoss: OUTLINE.finaleBoss }),
       part: () => partPlan(script.part, sizeAsked),
       opening: () => ({ beats: beatsOf(script.part, 1, foeOf(script.part, 1, 9)), events: [] }),
@@ -444,7 +449,15 @@ try {
   assert.equal(proved(), true, "its leader's does");
   ok("a group is beaten with whoever leads it, and not with one of its servants");
 
+  // A planner that makes a villain of the players' own hero is asked again.
+  script.heroVillain = true;
   await generateStoryArc(campaign.id);
+  assert.equal(sent("outline").length, 2);
+  assert.equal(arcNow().villain.name, "Queen Maelis");
+  ok("a player's hero is never the villain");
+  script.heroVillain = false;
+  requests.length = 0;
+  await generateStoryArc(campaign.id, { force: true });
   assert.deepEqual(["outline", "part", "opening"].map((kind) => sent(kind).length), [1, 1, 1], "an outline, then its first part, then act 1: nothing asked twice");
   assert.match(sent("part")[0].user, /Plan part 1, "The Empty Graves", and nothing of the others: exactly 5 acts/);
   assert.equal(arcNow().mainQuest.parts.length, 4);

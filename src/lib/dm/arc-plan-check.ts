@@ -1,7 +1,7 @@
 import { containsPhrase, namesPattern, textKey } from "../language/text-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { stems } from "../language/language.ts";
-import { nameTerms, seatBossFight, type ArcBeat, type StoryArc, type Waypoint } from "./arc-logic.ts";
+import { foeIsBoss, nameTerms, seatBossFight, type ArcBeat, type StoryArc, type Waypoint } from "./arc-logic.ts";
 import { lexicalMatch } from "./waypoint-logic.ts";
 
 // What a planner's beats are held to before they are kept (the full campaign
@@ -254,6 +254,20 @@ export function repairPlannedBeats(arc: StoryArc, facts: PlanFacts, act?: number
     return own.length ? { ...rest, waypoints: own } : rest;
   });
   return changed ? { ...arc, beats } : arc;
+}
+
+// A villain, or a boss, who cannot be one: a player's own hero, or somebody the
+// story has already buried. Read by the whole name, so that a hero called Rose
+// leaves Rose Blackthorn to be the villain.
+export function villainFactProblems(who: ReadonlyArray<string | undefined>, facts: Pick<PlanFacts, "heroes" | "gone">): string[] {
+  const calls = heroCalls(facts.heroes).map(textKey);
+  const names = [...new Map(who.flatMap((name) => (name && textKey(name) ? [[textKey(name), name] as const] : []))).values()];
+  return names.flatMap((name) => {
+    if (calls.includes(textKey(name)) || facts.heroes.some((hero) => hero.trim().includes(" ") && containsPhrase(name, hero))) {
+      return [`${name} is a player's hero, and is never the villain or a boss. Name somebody of the world instead.`];
+    }
+    return facts.gone.some((gone) => !numbered(gone) && foeIsBoss(gone, name)) ? [`${name} is dead or gone, and does not come back as the villain or a boss. Name somebody else.`] : [];
+  });
 }
 
 // Whether an opening act shows the table anything of who is behind it all: a

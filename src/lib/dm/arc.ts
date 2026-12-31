@@ -103,7 +103,7 @@ import { partyStoryOf, partyStoryPlannerBlock } from "@/lib/dm/party-story";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { pacingLine, tableTermsLines, TABLE_LIMITS_RULE } from "@/lib/dm/table-terms-logic";
 import { PLAN_SCHEMAS, type PlanSchema } from "@/lib/dm/arc-schemas";
-import { actPlanProblems, repairPlannedBeats, soundSteps, stepProblems, villainSignProblems, withActDanger, type PlanFacts } from "@/lib/dm/arc-plan-check";
+import { actPlanProblems, repairPlannedBeats, soundSteps, stepProblems, villainFactProblems, villainSignProblems, withActDanger, type PlanFacts } from "@/lib/dm/arc-plan-check";
 import { listNpcs } from "@/lib/db/npcs";
 import { storySoFar, storySoFarBlock } from "@/lib/dm/arc-story";
 import { CREATURE_TYPES } from "@/lib/bestiary/creature-type";
@@ -534,6 +534,7 @@ async function sagaFromPlan(
   const problemsOf = (written: SagaPlan) => [
     ...sagaPlanProblems(written, profile.minActs),
     ...(part ? partPlanProblems(written, part.quest, part.villain) : villainProblems(written.villain, written)),
+    ...villainFactProblems([written.villain?.name, written.villain?.face, antagonistName(written.antagonist), written.finaleBoss?.name, ...written.sketches.map((sketch) => sketch.boss?.name)], planFacts(campaignId)),
     ...against(written),
   ];
   const planProblems = problemsOf(plan);
@@ -620,7 +621,7 @@ export async function generateStoryArc(
     // then its first part. Without an outline it is one long saga.
     const outline =
       campaign.gameSettings.campaignLength === "epic"
-        ? await plotMainQuest(askPlanner, campaignId, { context: given, level: partyLevel(campaignId), against: (written) => strangers(JSON.stringify(written)) })
+        ? await plotMainQuest(askPlanner, campaignId, { context: given, level: partyLevel(campaignId), against: (written) => [...questFactProblems(campaignId, written), ...strangers(JSON.stringify(written))] })
         : null;
     const part = outline ? partNow(outline.quest) : null;
     const profile = part ? partProfile(length, part.acts) : length;
@@ -1314,6 +1315,12 @@ function partyLevel(campaignId: string): number {
   return Math.max(1, ...listSheets(campaignId).filter((sheet) => !sheet.isCompanion).map((sheet) => sheet.level));
 }
 
+// Whom a quest's outline is against, read against who the heroes are and who
+// is dead.
+function questFactProblems(campaignId: string, { quest, villain }: { quest: MainQuest; villain: Villain }): string[] {
+  return villainFactProblems([villain.name, villain.face, quest.finaleBoss?.name, ...quest.parts.map((part) => part.boss?.name)], planFacts(campaignId));
+}
+
 // Who is dead, or stands with the party now: nobody a plan can go on against.
 function outOfTheStory(campaignId: string): string[] {
   const facts = planFacts(campaignId);
@@ -1396,7 +1403,7 @@ async function questForChain(campaignId: string, arc: StoryArc, context: string,
   return plotMainQuest(askPlanner, campaignId, {
     context: `${context}\n\nThe party has won that story and the table plays on. Plan a NEW main quest that grows out of what the last one left behind.`,
     level: partyLevel(campaignId),
-    against: (written) => sequelProblems({ antagonist: written.villain.name, finaleBoss: written.quest.finaleBoss, sketches: [] }, arc, story),
+    against: (written) => [...questFactProblems(campaignId, written), ...sequelProblems({ antagonist: written.villain.name, finaleBoss: written.quest.finaleBoss, sketches: [] }, arc, story)],
   });
 }
 
