@@ -73,6 +73,9 @@ export const CAMPAIGN_SNAPSHOT_COLUMNS = [
   // So are the tries a task has had (src/lib/dm/check-memory-logic.ts): a
   // chapter unwound forgets the misses made in it.
   "check_memory_json",
+  // And what someone wants just now, written for a scene that is unplayed
+  // again (src/lib/dm/scene-notes-logic.ts).
+  "scene_notes_json",
 ] as const;
 
 // A snapshot taken before a table or a column joined the lists above does

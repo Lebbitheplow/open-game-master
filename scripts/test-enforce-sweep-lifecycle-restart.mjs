@@ -138,6 +138,7 @@ const REGISTRY = {
   "story-translation.ts:__odmTranslationsMaking": { kind: PLUMBING, what: "translations under way right now, so two askers wait for one call" },
   "story-translation.ts:__odmTranslationsFailed": { kind: PLUMBING, what: "when a message last failed to translate, so it is let rest: empty, it is tried once more" },
   "story-translation.ts:__odmTranslatedLines": { kind: PLUMBING, what: "lines just translated: empty, a post sent again is translated once more" },
+  "scene-notes.ts:__odmSceneNotesWriting": { kind: PLUMBING, what: "the tables whose scene notes are being made right now: empty, the next turn's end asks for what is still missing" },
   "suggest.ts:__odmSuggestSeats": { kind: PLUMBING, what: "Suggest: each player's last answer, the ask under way and their recent asks; a restart costs one repeated ask" },
   "turn-warmup.ts:__odmTurnHeads": { kind: PLUMBING, what: "prompt warm-ups" },
   "turn-warmup.ts:__odmTurnWarmups": { kind: PLUMBING, what: "prompt warm-ups" },

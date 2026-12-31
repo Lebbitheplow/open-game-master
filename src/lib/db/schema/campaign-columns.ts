@@ -114,6 +114,9 @@ export function addCampaignColumns(db: SqliteDatabase) {
     // outcome (src/lib/dm/check-memory-logic.ts): what lets a repeated try
     // keep its DC. '' reads as nothing remembered.
     ["check_memory_json", `TEXT NOT NULL DEFAULT ''`],
+    // The Game Master's own notes on places and people, made between turns
+    // (src/lib/dm/scene-notes-logic.ts). '' reads as none made yet.
+    ["scene_notes_json", `TEXT NOT NULL DEFAULT ''`],
     // How the table clock's years read in one of the world's calendars
     // (src/lib/worldforge/chapter-dates.ts ClockYears). '' is no setting,
     // and chapters keep their band on the Timeline. Not the clock's own
