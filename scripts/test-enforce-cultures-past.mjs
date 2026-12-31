@@ -334,8 +334,12 @@ await test("the standing prompt gains no new part: a Cast member's culture and h
   }
   ties(link(mira, reed, "formerly member of", { past: { until: "1210", note: "Cast out." } }), link(mira, crown, "serves"));
   const later = JSON.stringify(turnPromptState(campaign, [], loadContext(campaign), said));
-  assert.ok(later.includes("formerly member of The Reed Clan; serves The River Crown"), "a past tie is told as past, beside the live one");
+  assert.ok(later.includes("serves The River Crown; formerly member of The Reed Clan"), "a past tie is told as past, after the live one");
   assert.ok(!later.includes("Cast out"));
+  // Four ties fit on the line: a long past never takes the place of today's.
+  ties(...[crown, reed, ash, tide].map((group) => link(mira, group, "formerly serves")), link(mira, reed, "member of"));
+  const long = JSON.stringify(turnPromptState(campaign, [], loadContext(campaign), said));
+  assert.ok(long.includes("member of The Reed Clan; formerly serves The River Crown; formerly serves The Reed Clan; formerly serves Ash Company"), "four lords she left pushed out the clan she is of");
 });
 
 // ---- travel -----------------------------------------------------------------
