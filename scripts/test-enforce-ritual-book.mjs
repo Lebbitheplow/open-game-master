@@ -146,6 +146,21 @@ await test("the reporter's chat: the GM's learn_spell writes the two owed ritual
   assert.match((await learn(sheet, "Find Familiar")).result.note, /already/);
 });
 
+await test("the two owed rituals asked for from their \"own\" book are written free; with none owed the GM is told what to name", async () => {
+  const sheet = hero(4, { features: HELD, gold: 200 });
+  for (const spell of RITUALS) {
+    const out = await learn(sheet, spell, "own");
+    assert.ok(out.ok, `${spell}: ${out.error}`);
+    assert.match(out.result.note, /no cost/);
+  }
+  const more = await learn(sheet, "Alarm", "own");
+  assert.match(more.error, /from "scroll".*from "book"/);
+  const after = world.sheet(sheet.id);
+  assert.deepEqual(after.spellcasting.spellbook, RITUALS);
+  assert.equal(after.gold, 200);
+  assert.match((await learn(sheet, "Hex", "own")).error, /Only a wizard/, "no ritual, so no ritual book");
+});
+
 await test("a ritual found is copied for 50 gp and two hours a level, up to half the warlock level rounded up", async () => {
   const sheet = hero(3, chosen({ gold: 160 }));
   const silence = await learn(sheet, "Silence", "book");

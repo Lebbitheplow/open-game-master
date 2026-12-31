@@ -24,6 +24,7 @@ import { withFeatSpells } from "@/lib/srd/feat-spells";
 import { applyOwedPicks, type OwedContext } from "@/lib/srd/owed-picks-logic";
 import { ANCIENT_SECRETS, ancientSecretsSpells, holdsAncientSecrets, ritualBooksOf, ritualCopyProblem, writtenRituals } from "@/lib/srd/ritual-book";
 import type { SpellFacts } from "@/lib/srd/spell-facts";
+import { casterViewsOf } from "@/lib/srd/spell-prep";
 import { allSpellNames } from "@/lib/srd/spell-lists";
 import type { SubclassExtras } from "@/lib/srd/subclass-tables";
 
@@ -38,8 +39,16 @@ function freePicksOwed(sheet: CharacterSheet): number {
 // Whether learning this spell means writing it in the character's ritual
 // book: a ritual, for someone with such a book, that a wizard's own book does
 // not take, and that is copied (`from`), owed free, or off the class's list.
-export function goesInRitualBook(sheet: CharacterSheet, facts: SpellFacts | null, from: Source, extras?: SubclassExtras): facts is SpellFacts {
-  if (!facts?.ritual || facts.level < 1 || from === "own" || !ritualBooksOf(sheet).length) {
+// "own" is a wizard copying their own spellbook; from someone who keeps none,
+// with a ritual still owed, it is the Book of Shadows they mean, and the
+// ritual is one the invocation gives (a live model asked for both that way).
+export function goesInRitualBook(sheet: CharacterSheet, facts: SpellFacts | null, asked: Source, extras?: SubclassExtras): facts is SpellFacts {
+  if (!facts?.ritual || facts.level < 1 || !ritualBooksOf(sheet).length) {
+    return false;
+  }
+  const meansTheirs = asked === "own" && facts.level === 1 && freePicksOwed(sheet) > 0 && !casterViewsOf(sheet).some((view) => view.style === "spellbook");
+  const from = meansTheirs ? undefined : asked;
+  if (from === "own") {
     return false;
   }
   // One they know already is said to be known, unless a copy is asked for.
