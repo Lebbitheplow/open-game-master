@@ -13,7 +13,7 @@ const { test, finish } = suite("test-fight-in-building");
 
 const { BUILDING_SIDES, MAX_OPENINGS, buildingSkin, drawBuilding, holdsBuilding } = await import("../src/lib/battlemap/building.ts");
 const { sceneSkin } = await import("../src/lib/battlemap/skins.ts");
-const { CLOSE_OPENING_TILES, fnv1a, generateBattleMap, sceneTheme, tilesBetweenSides } = await import("../src/lib/battlemap/generate.ts");
+const { boardForOpening, CLOSE_OPENING_TILES, fnv1a, generateBattleMap, sceneTheme, tilesBetweenSides } = await import("../src/lib/battlemap/generate.ts");
 const { TERRAIN, blocksMove, blocksMoveFor, blocksSight, moveCost, tileIndex } = await import("../src/lib/battlemap/types.ts");
 const { footprintTiles } = await import("../src/lib/battlemap/footprint.ts");
 const { findPath } = await import("../src/lib/battlemap/movement.ts");
@@ -379,7 +379,8 @@ await test("start_encounter with no building draws what the generator drew, with
   const result = await open({});
   assert.equal(result.ok, true, result.error);
   const { map } = boardNow();
-  const drawn = generateBattleMap({ seed: map.seed, scene: null, pcCount: 4, enemyCount: 3 });
+  const board = boardForOpening("field", {});
+  const drawn = generateBattleMap({ seed: map.seed, width: board.width, height: board.height, scene: null, pcCount: 4, enemyCount: 3, enemyDistanceTiles: board.tiles });
   assert.equal(map.terrain, drawn.terrain);
   assert.deepEqual(map.skin.bind, {});
   assert.equal(result.result.building, undefined);

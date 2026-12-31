@@ -58,9 +58,8 @@ export const STAMP_WALLS: Record<StampKind, boolean> = {
   rubble: false,
 };
 
-// 12 is wider than the widest generated map is tall (MAP_SIZE caps height at
-// 18), so one stamp can fill a board and no stamp can overflow the stroke
-// budget paintTerrain enforces.
+// 12 fills most of the board a fight opens on (generate.ts BOARD), and no
+// stamp of that size can overflow the stroke budget paintTerrain enforces.
 export const STAMP_SIZE = { min: 1, max: 12 } as const;
 
 export type Stamp = {
