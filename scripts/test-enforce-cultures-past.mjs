@@ -297,6 +297,23 @@ await test("Ask and search_lore tell cultures, homeland and whose subject; what 
   assert.match(card("Mira"), /A subject of The Reed Clan, who rules their homeland, Orrin\./);
 });
 
+await test("a culture whose entry is the GM's alone, and a homeland or home kept from the players, go to the storyteller as secrets", async () => {
+  const { updateLoreEntry } = await import("../src/lib/db/lore.ts");
+  const { setLocationHidden } = await import("../src/lib/db/locations.ts");
+  const found = async () => (await handleSearchLore(world.campaignId, JSON.stringify({ query: "Mira" }))).results.find((row) => row.source === "worldforge" && row.ref.includes("Mira")).text;
+  ties(link(orrin, reed, "ruled by"), link(ford, reed, "ruled by"), link(mira, orrin, "homeland is"), culture(mira, folk), culture(mira, hill));
+  assert.match(await found(), /Cultures: Hill Clans \(first\), River Folk\. Homeland: Orrin\. A subject of The Reed Clan, who rules their homeland, Orrin\./);
+  updateLoreEntry(idOf(folk), { visibility: "dm" });
+  setLocationHidden(world.campaignId, idOf(orrin), true);
+  assert.match(await found(), /Culture: Hill Clans \(first\)\. \(secretly: Culture: River Folk\.\) \(secretly: Homeland: Orrin\.\) \(secretly: A subject of The Reed Clan, who rules their homeland, Orrin\.\)/);
+  updateLoreEntry(idOf(folk), { visibility: "party" });
+  setLocationHidden(world.campaignId, idOf(orrin), false);
+  setLocationHidden(world.campaignId, idOf(ford), true);
+  ties(link(ford, reed, "ruled by"));
+  assert.match(await found(), /\(secretly: A subject of The Reed Clan, who rules The Ford, where they live\.\)/);
+  setLocationHidden(world.campaignId, idOf(ford), false);
+});
+
 // A tracked Cast member's line has always carried up to four of their ties,
 // in the links' own words (src/lib/dm/world-prompt.ts). The new words ride
 // there as any link does, within that cap; nothing else is added.

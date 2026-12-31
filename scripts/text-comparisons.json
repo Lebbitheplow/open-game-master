@@ -2115,7 +2115,7 @@
     "lib/dm/lore-logic.ts#str-eq": [["key",3,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/lore-logic.ts#str-list": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/lore-logic.ts#toLowerCase": [["key",1,"model verdict token"]],
-    "lib/dm/lore-search.ts#str-eq": [["key",11,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["key",1,"an entry's shelf and its lore category (fixed choice), for whose cultures a search result says"]],
+    "lib/dm/lore-search.ts#str-eq": [["key",11,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["key",2,"an entry's shelf, its lore category and who may read it (fixed choices), for whose cultures a search result says"]],
     "lib/dm/lore-search.ts#str-key": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/lore-search.ts#str-list": [["key",12,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/maneuver-reactions.ts#re-word": [["english-source",1,"reference: SRD maneuver names (the builder writes \"Maneuver: X\"; the model names them as the directive pins)"]],
