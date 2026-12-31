@@ -4,21 +4,20 @@
 // Movement and Hidden Paths' touch (the creature, then its square), Benign
 // Transposition (the creature swapped with), Crescent Moon and Misty Wanderer
 // (the holder's square, and who comes). Raised, each card offers the one ally
-// in its reach and not the one out of it; played, the board shows the move
-// with no second call. Desktop and phone, night and day.
+// in its reach and not the one out of it; played, one line carries the
+// creature and the square. Desktop and phone, night and day.
 import { check, eventually, sleep, untilStill } from "../lib.mjs";
 
 const visible = (locator) => locator.locator("visible=true");
 
 // `card`: how its label starts. `option`: the pick the move belongs to, on a
 // card that has several. `to`: the square tapped, or none for the swap.
-// `moved`: who stands where afterwards, by the seed's names.
 const ROWS = [
-  { row: "telekinetic", card: "Telekinetic Movement", needsAim: true, to: [6, 5], moved: { near: [6, 5], holder: [3, 3] } },
-  { row: "hiddenPaths", card: "Hidden Paths", option: /^\s*touch\s*$/i, needsAim: true, to: [4, 6], moved: { near: [4, 6], holder: [3, 3] } },
-  { row: "benign", card: "Benign Transposition", needsAim: true, to: null, moved: { near: [3, 3], holder: [6, 3] } },
-  { row: "crescent", card: "Lunar Phenomenon", needsAim: false, to: [9, 3], moved: { holder: [9, 3] }, beside: true },
-  { row: "misty", card: "Misty Wanderer", needsAim: false, to: [8, 3], moved: { holder: [8, 3] }, beside: true },
+  { row: "telekinetic", card: "Telekinetic Movement", needsAim: true, to: [6, 5] },
+  { row: "hiddenPaths", card: "Hidden Paths", option: /^\s*touch\s*$/i, needsAim: true, to: [4, 6] },
+  { row: "benign", card: "Benign Transposition", needsAim: true, to: null },
+  { row: "crescent", card: "Lunar Phenomenon", needsAim: false, to: [9, 3] },
+  { row: "misty", card: "Misty Wanderer", needsAim: false, to: [8, 3] },
 ];
 
 export default {
@@ -26,7 +25,7 @@ export default {
   viewports: ["desktop", "phone"],
   async run(t) {
     const { page, root, ids, viewport } = t;
-    for (const { row, card: label, option, needsAim, to, moved, beside } of ROWS) {
+    for (const { row, card: label, option, needsAim, to } of ROWS) {
       const table = ids.paidMoveTables[row][viewport];
       await t.open(`/campaigns/${table.id}`);
       const bottom = (name) => visible(page.locator(`${root}nav.cine-bottombar button, ${root}button, ${root}[role="tab"]`).filter({ hasText: name }));
@@ -47,6 +46,11 @@ export default {
       await toTable();
 
       const cards = visible(page.locator(`${root}.hand-fan button.hand-card[aria-label^="${label},"]`));
+      // A phone folds the Hand once a card has been played from it: the
+      // header opens it again.
+      await sleep(1_000);
+      const fold = visible(page.locator(`${root}section[aria-label="Your hand"] button[aria-expanded="false"]`));
+      if (!(await cards.count()) && (await fold.count())) await t.tap(fold.first());
       await eventually(() => cards.count(), { timeoutMs: 30_000, label: `${row}: the ${label} card` });
       check(!(await cards.first().isDisabled()), `${row}: the card can be played`);
       await sleep(3_500);
@@ -89,7 +93,9 @@ export default {
         if (!(await board().count())) {
           await t.tap(page.locator(`${root}nav.cine-bottombar button`).filter({ hasText: /battle/i }).first());
         }
-        const square = board().locator(`rect[data-tile-x="${to[0]}"][data-tile-y="${to[1]}"]`).first();
+        // The topmost square of that tile takes the tap: a layer under it
+        // (a player's movement range) has a square of the same tile.
+        const square = board().locator(`rect[data-tile-x="${to[0]}"][data-tile-y="${to[1]}"]`).last();
         await eventually(() => square.count(), { timeoutMs: 30_000, label: `${row}: the square (${to}) on the board` });
         await t.tap(square);
         await sleep(500);
@@ -99,20 +105,17 @@ export default {
       }
       await eventually(async () => !(await commit.isDisabled()), { label: `${row}: the card ready with its picks` });
       await t.tap(commit);
-      // The board shows the move: nobody made a second call.
-      const want = { ...before, ...moved };
-      await eventually(async () => {
-        const now = await where();
-        return Object.keys(moved).every((who) => String(now[who]) === String(want[who]));
-      }, { timeoutMs: 30_000, label: `${row}: moved to ${JSON.stringify(moved)}` });
+      // What the card sent: the creature and the square in one play. The
+      // table's GM is a person, so the play waits for them, and nothing has
+      // moved yet; the move the engine makes of this same play is
+      // scripts/test-enforce-paid-move-cards.mjs.
+      const sent = new RegExp(`I use [^.]*Bram Near${to ? `[^.]*\\(${to[0]},\\s*${to[1]}\\)` : ""}`);
+      await eventually(() => page.evaluate((source) => new RegExp(source).test(document.body.textContent ?? ""), sent.source), { timeoutMs: 30_000, label: `${row}: the play posted with its creature${to ? ` and (${to})` : ""}` });
+      await eventually(async () => !(await aimBar().count()), { label: `${row}: the aim bar closed after the play` });
       const after = await where();
-      check(String(after.far) === String(before.far), `${row}: the ally out of reach moved: ${JSON.stringify(after)}`);
-      if (beside) {
-        const gap = Math.max(Math.abs(after.holder[0] - after.near[0]), Math.abs(after.holder[1] - after.near[1]));
-        check(gap === 1, `${row}: the creature who came is not beside the holder: ${JSON.stringify(after)}`);
-      }
+      check(JSON.stringify(after) === JSON.stringify(before), `${row}: a token moved before the GM took the play: ${JSON.stringify(after)}`);
       await untilStill(page);
-      await t.shot(`${row}-moved`);
+      await t.shot(`${row}-played`);
     }
   },
 };
