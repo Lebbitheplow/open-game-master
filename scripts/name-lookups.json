@@ -4223,7 +4223,7 @@
     "app/campaigns/[campaignId]/event-log-logic.ts#whole-single": [["key",1,"whether the reader gave a spent use's name back unread; only the shown name changes"]],
     "lib/i18n/chronicle-lines.ts#partial": [["parse",4,"the engine's own milestones of a character's chronicle read by their whole pattern, to show them in the reader's words; a sentence no pattern reads stays as written, and no record is read by a name in it"]],
     "lib/i18n/chronicle-lines.ts#whole": [["key",1,"how many pieces of a traded list make one name the tables know: whether they gave it back unread; only the shown name changes"]],
-    "lib/i18n/chronicle-lines.ts#whole-single": [["key",1,"whether a names table gave a name back: contentName and conditionWord return the word itself on a miss, and only the shown name changes"]],
+    "lib/i18n/chronicle-lines.ts#whole-single": [["key",2,"whether a names table gave a name back: contentName and conditionWord return the word itself on a miss, and only the shown name changes"]],
     "lib/i18n/roll-note-lines.ts#keyed": [["key",3,"a name a roll keeps with no key, whole through textKey, among closed lists of the engine's areas and the SRD's poisons and traps; only the shown name changes, and an unlisted name stays as written"]],
     "lib/i18n/roll-note-lines.ts#whole": [["key",3,"a feature's name, whole: its counter by textKey, or its row in the official names, and only where every row of that name prints it alike; only the shown name changes"]],
     "lib/i18n/roll-note-lines.ts#whole-single": [["key",7,"whether a list or a names table gave a name back unread, to ask the next one, and whether a message is the companion's set speech whole; only what is shown changes"]],
