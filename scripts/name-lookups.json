@@ -2858,6 +2858,8 @@
     "lib/dm/srd-reactions.ts#whole": [["identity",1,"an attack by whole name"]],
     "lib/dm/story-panel-logic.ts#helper": [["parse",1,"a Log milestone whose summary already starts with its character's whole name (milestoneLine): display, no record decided"]],
     "lib/dm/stabilize.ts#whole": [["identity",1,"features by whole name"]],
+    "lib/dm/narration-habit-logic.ts#partial": [["pattern",7,"a habit of the narrator's last replies, read for a nudge in the next prompt: a fixed pattern or the first word of a passage, never a record's name"]],
+    "lib/dm/narration-habit-logic.ts#whole-single": [["pattern",1,"a habit of the narrator's last replies, read for a nudge in the next prompt: a fixed pattern or the first word of a passage, never a record's name"]],
     "lib/dm/story-moves-logic.ts#keyed": [["key",3,"the reader's refs, by the ref the request listed"]],
     "lib/dm/story-moves-logic.ts#partial": [["search",3,"the tracked people a passage names, quoted lines included, read as namedSpeakers reads them"]],
     "lib/dm/story-moves-logic.ts#whole-single": [["key",1,"a bond's two refs, as the request listed them"]],
