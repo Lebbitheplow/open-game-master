@@ -428,6 +428,52 @@ await test("and through a workshop bundle, and into a campaign made from the wor
   assert.deepEqual(said(shop).past[1], 'The Reed Clan formerly serves The River Crown {"since":"1203","until":"1211","note":"Sold out at the ford."}');
 });
 
+// A file keeps no id for a link, and the one made for it was cut before its
+// words: of two links between the same two entries only the first came back.
+await test("every tie between the same two entries comes through a file: a membership held twice, and a former lord who is an enemy now", () => {
+  const twice = [
+    link(mira, reed, "formerly member of", { rank: "Page", past: { since: "1203", until: "1210" } }),
+    link(mira, reed, "formerly member of", { rank: "Warden", past: { since: "1230", until: "1240" } }),
+    link(reed, crown, "formerly serves", { past: { until: "1210" } }),
+    link(reed, crown, "enemy of", { veracity: "hidden" }),
+    link(tam, reed, "member of"),
+  ];
+  ties(...twice);
+  const file = () => readWorldForge(JSON.parse(JSON.stringify(exportWorldForge(world.campaignId))));
+  const ofShop = (id) => {
+    const { doc, entities } = worldView(id);
+    const names = new Map(entities.map((entity) => [entity.ref, entity.name]));
+    return doc.links.map((entry) => `${names.get(entry.from)} ${entry.label} ${names.get(entry.to)} ${entry.rank} ${entry.past?.until ?? ""} ${entry.veracity}`).sort();
+  };
+  const shop = createWorkshop(world.owner.id, { title: "Held twice" }).id;
+  applyWorldImport(shop, { id: world.owner.id }, file());
+  assert.deepEqual(ofShop(shop), ofShop(world.campaignId));
+  assert.equal(ofShop(shop).length, 5);
+  const again = applyWorldImport(shop, { id: world.owner.id }, file());
+  assert.deepEqual([again.links, again.linksUpdated, again.linksRemoved, again.conflicts], [0, 0, 0, []], "a second import of the same file changes nothing");
+});
+
+await test("a second tie written at the source later finds the first one again: an edit made here and what the party has learned stay on the link they were made on", () => {
+  const file = () => readWorldForge(JSON.parse(JSON.stringify(exportWorldForge(world.campaignId))));
+  const shop = createWorkshop(world.owner.id, { title: "Grown since" }).id;
+  ties(link(reed, crown), link(tam, crown, "serves"));
+  applyWorldImport(shop, { id: world.owner.id }, file());
+  // The party learns one, and the author ends the other here.
+  const doc = getWorldDoc(shop);
+  const names = new Map(worldEntities(shop).map((entity) => [entity.ref, entity.name]));
+  const byName = (name) => doc.links.find((entry) => names.get(entry.from) === name);
+  byName("The Reed Clan").partyKnows = true;
+  byName("Tam").label = "formerly serves";
+  saveWorldDoc(shop, doc);
+  ties(link(reed, crown), link(reed, crown, "enemy of", { veracity: "hidden" }), link(tam, crown, "serves"), link(tam, crown, "fears"));
+  const out = applyWorldImport(shop, { id: world.owner.id }, file());
+  assert.deepEqual([out.links, out.linksRemoved, out.conflicts], [2, 0, []]);
+  assert.deepEqual(
+    getWorldDoc(shop).links.map((entry) => `${names.get(entry.from)} ${entry.label}${entry.partyKnows ? ", known" : ""}`).sort(),
+    ["Tam fears", "Tam formerly serves", "The Reed Clan enemy of", "The Reed Clan serves, known"],
+  );
+});
+
 // ---- a world with none of it ------------------------------------------------
 
 await test("a world with no culture tie, no homeland, no past tie and no ruler reads as it did: no new fact on any entry, no new word in a search", async () => {
