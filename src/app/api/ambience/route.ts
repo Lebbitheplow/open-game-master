@@ -24,7 +24,9 @@ export async function GET() {
   for (const track of tracks) {
     (byCue[track.cueId] ??= []).push({
       url: track.url,
-      title: track.title,
+      // The name an admin typed, on the panel only: the credits below keep the
+      // recording's own title.
+      title: track.name ?? track.title,
       ...(track.loop ? { loopStart: track.loop.start } : {}),
       ...(track.loop?.end !== undefined ? { loopEnd: track.loop.end } : {}),
       ...(carriesTune(track) ? { tune: true as const } : {}),

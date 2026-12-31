@@ -32,15 +32,15 @@ const OGG_HEADER_LIMIT = 4 * 1024 * 1024;
 // A loop shorter than this is a tag gone wrong, not music.
 const MIN_LOOP_SECONDS = 0.5;
 
-function u32(bytes: Uint8Array, at: number): number {
+export function u32(bytes: Uint8Array, at: number): number {
   return (bytes[at] | (bytes[at + 1] << 8) | (bytes[at + 2] << 16)) + bytes[at + 3] * 0x1000000;
 }
 
-function u32be(bytes: Uint8Array, at: number): number {
+export function u32be(bytes: Uint8Array, at: number): number {
   return bytes[at] * 0x1000000 + ((bytes[at + 1] << 16) | (bytes[at + 2] << 8) | bytes[at + 3]);
 }
 
-function ascii(bytes: Uint8Array, at: number, length: number): string {
+export function ascii(bytes: Uint8Array, at: number, length: number): string {
   return String.fromCharCode(...bytes.subarray(at, at + length));
 }
 
@@ -83,7 +83,7 @@ function loopFromSamples(start: number, end: number | null, rate: number): LoopP
 
 // The first two packets of the file's first stream: the identification
 // header (which carries the rate) and the comment header.
-function oggHeaderPackets(reader: ByteReader): Uint8Array[] {
+export function oggHeaderPackets(reader: ByteReader): Uint8Array[] {
   const packets: Uint8Array[] = [];
   let pieces: Uint8Array[] = [];
   let offset = 0;
@@ -121,7 +121,7 @@ function oggHeaderPackets(reader: ByteReader): Uint8Array[] {
   return packets;
 }
 
-function vorbisComments(packet: Uint8Array, from: number): Record<string, string> {
+export function vorbisComments(packet: Uint8Array, from: number): Record<string, string> {
   const tags: Record<string, string> = {};
   const decoder = new TextDecoder();
   let at = from;
@@ -198,7 +198,7 @@ function wavLoop(reader: ByteReader): LoopPoints | null {
 
 // ---- mp3 (ID3v2 TXXX) ----
 
-function syncsafe(bytes: Uint8Array, at: number): number {
+export function syncsafe(bytes: Uint8Array, at: number): number {
   return ((bytes[at] & 0x7f) << 21) | ((bytes[at + 1] & 0x7f) << 14) | ((bytes[at + 2] & 0x7f) << 7) | (bytes[at + 3] & 0x7f);
 }
 

@@ -894,6 +894,10 @@ export const SERVER_FEATURES = {
   // set on the faction routes and read with its power. An older host drops
   // the field, so the picker is not offered there.
   factionReach: true,
+  // The songs in the admin's Sound library, named and put in order
+  // (/api/admin/ambience/songs, issue 1683). An older host has no such route,
+  // so the list is left out there.
+  librarySongs: true,
   // Take out of the fight and its Undo (/encounter/take-out,
   // src/lib/dm/fight-removal.ts), with the creatures that can be put back in
   // the fight's `takenOut`. An older host has no such route, so its entries
