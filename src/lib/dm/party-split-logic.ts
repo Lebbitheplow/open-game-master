@@ -280,9 +280,10 @@ export function moveGroups(input: MoveInput): MoveOutcome {
 // is (place-correction.ts): those `who` names leave the group, or the scene,
 // the record had them in for the one at `to`. Nobody has walked, so what each
 // of them is still owed an answer to is kept: `heard` is the scene's, for
-// whoever the record had in it. `emptied` is the places that leaves nobody
-// at, for who travels with them.
-export function regroup(input: { away: readonly PartyGroup[]; members: readonly string[]; who: readonly string[]; to: string; heard: number; now: number }): { away: PartyGroup[]; emptied: string[] } {
+// whoever the record had in it, or `owed` for one the scene has only just taken
+// in, whose moves made elsewhere no reply has answered (cutOwed). `emptied` is
+// the places that leaves nobody at, for who travels with them.
+export function regroup(input: { away: readonly PartyGroup[]; members: readonly string[]; who: readonly string[]; to: string; heard: number; now: number; owed?: Readonly<Record<string, number>> }): { away: PartyGroup[]; emptied: string[] } {
   const before = settleAway(input.away, input.members);
   const there = before.find((group) => samePlace(group.place, input.to));
   const moved = input.who.filter((id) => input.members.includes(id) && !there?.ids.includes(id));
@@ -311,7 +312,7 @@ export function regroup(input: { away: readonly PartyGroup[]; members: readonly 
   }
   for (const id of moved) {
     if (!answered.has(id)) {
-      answered.set(id, input.heard);
+      answered.set(id, input.owed?.[id] ?? input.heard);
       lefts.push(input.now);
     }
   }
@@ -332,6 +333,15 @@ const isMove = (line: SceneLine) => line.authorType === "player" && !line.conten
 // Whether the cut's own moves still wait: no reply has come since its note.
 export function cutLive(history: readonly SceneLine[], cut: PartyCut | null): cut is PartyCut {
   return Boolean(cut) && !history.some((line) => line.authorType === "dm" && line.seq > (cut as PartyCut).at);
+}
+
+// Those the scene has just taken in whose moves made elsewhere still wait on a
+// reply, each with what they had been answered. A second change before that
+// reply (somebody else brought in, one of them put elsewhere again) keeps it:
+// the newer cut, or the group they went to, forgot the moves and nobody ever
+// answered them.
+export function cutOwed(history: readonly SceneLine[], cut: PartyCut | null): Record<string, number> {
+  return cutLive(history, cut) ? cut.from : {};
 }
 
 // The transcript as the turn at this scene reads it. A move by someone away,

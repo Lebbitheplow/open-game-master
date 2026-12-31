@@ -26,9 +26,10 @@ import { insertCampaignMessage, listRecentMessages } from "@/lib/db/messages";
 import { placeArrival } from "@/lib/db/overworld-arrival";
 import { settleArrival } from "@/lib/db/overworld-here";
 import { getParty, updateParty } from "@/lib/db/party";
+import { listSheets } from "@/lib/db/sheets";
 import { followSceneAmbience } from "@/lib/dm/ambience-tools";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
-import { correctAway, followersOf, members, planCorrection, settledAway, settlePartyMove } from "@/lib/dm/party-split";
+import { correctAway, followersOf, members, planCorrection, settledAway, settlePartyMove, unmakePlaces } from "@/lib/dm/party-split";
 import { awayIdsOf, correctionLine, placeAway } from "@/lib/dm/party-split-logic";
 import { filePlace } from "@/lib/dm/place-filing";
 import { runningDmJob } from "@/lib/dm/queue";
@@ -71,8 +72,13 @@ export function correctPartyPlace(campaign: Campaign, wanted: CorrectedPlace, ch
   const away = settledAway(campaign, party);
   const gone = awayIdsOf(away);
   const present = party.filter((sheet) => !gone.has(sheet.id)).map((sheet) => sheet.id);
-  const who = [...new Set(characterIds ?? present)];
-  if (who.some((id) => !party.some((sheet) => sheet.id === id))) {
+  // Somebody at the table who is no longer of the party (a companion who
+  // turned on it keeps a sheet) is in no group: the dialog lists them, since
+  // the screen is not told who counts, and is not refused over it.
+  const atTable = new Set(listSheets(campaign.id).map((sheet) => sheet.id));
+  const named = [...new Set(characterIds ?? present)];
+  const who = named.filter((id) => party.some((sheet) => sheet.id === id));
+  if (named.some((id) => !atTable.has(id)) || (named.length > 0 && !who.length)) {
     return no(404, "That character is not with this party.");
   }
   const recorded = (id: string) => placeAway(away, id) ?? from?.name ?? "";
@@ -94,6 +100,7 @@ export function correctPartyPlace(campaign: Campaign, wanted: CorrectedPlace, ch
     publishPersisted(campaign.id, "party_updated", { party: getParty(campaign.id) });
     publishPersisted(campaign.id, "location_updated", { location });
     sayIt();
+    settleSlips(campaign, location, onRecord);
     return { ok: true, location };
   }
   const move = planCorrection(campaign, who, to, from?.name ?? "");
@@ -104,6 +111,7 @@ export function correctPartyPlace(campaign: Campaign, wanted: CorrectedPlace, ch
     if (move) {
       settlePartyMove(campaign, move);
     }
+    settleSlips(campaign, from, onRecord);
     return { ok: true, location: from };
   }
   const location = getDatabase().transaction(() => {
@@ -134,15 +142,52 @@ export function correctPartyPlace(campaign: Campaign, wanted: CorrectedPlace, ch
   if (move && Object.keys(move.outcome.arrived).length) {
     settlePartyMove(campaign, move);
   }
+  settleSlips(campaign, location, onRecord);
   return { ok: true, location };
+}
+
+// A slip of the correction itself: the wrong area picked, or a name mistyped,
+// and put right by the next one before the GM has told anything there. Nobody
+// of the party was ever at that place, so a new one goes off the map, and a
+// known one is unvisited again: it stayed "visited" for good, which showed the
+// table a place the GM keeps hidden and stood as proof for a story step that
+// asks the party to get there (story-evidence.ts storyPlaces).
+function settleSlips(campaign: Campaign, location: CampaignLocation, before: CampaignLocation | null) {
+  const recent = listRecentMessages(campaign.id, 60);
+  const told = recent.findLast((message) => message.authorType === "dm")?.seq ?? 0;
+  const { away, corrected } = getParty(campaign.id);
+  const untold = corrected.filter((place) => place.at > told);
+  const left = untold.filter((place) => {
+    const now = getLocation(place.id);
+    return now && !now.isCurrent && !away.some((group) => textKey(group.place) === textKey(now.name));
+  });
+  for (const place of left) {
+    // One somebody has since written up or drawn a map for is theirs to keep.
+    const now = getLocation(place.id);
+    const bare = !now?.layoutDescription.trim() && !now?.mapImage && !now?.preparedMapId;
+    if (place.made && bare && unmakePlaces(campaign, [place.id]).length) {
+      continue;
+    }
+    const unseen = markLocationVisited(place.id, false);
+    if (unseen) {
+      publishPersisted(campaign.id, "location_updated", { location: unseen });
+    }
+  }
+  const kept = untold.filter((place) => place.id !== location.id && !left.includes(place));
+  const own = untold.find((place) => place.id === location.id) ?? (before?.visited ? null : { id: location.id, made: !before, at: 0 });
+  const at = recent.at(-1)?.seq ?? 0;
+  updateParty(campaign.id, (current) => ({ ...current, corrected: [...kept, ...(own ? [{ ...own, at }] : [])] }));
 }
 
 // Some of the party at a place the scene is not at: the place is on the map,
 // and who travels with the party came with the last of them.
 function placeThem(campaign: Campaign, who: readonly string[], to: string, onRecord: CampaignLocation | null, from: string): CampaignLocation {
   return getDatabase().transaction(() => {
-    const at = onRecord ?? insertKnownLocation({ campaignId: campaign.id, name: to })!;
-    const setOutFrom = (from && getLocationByName(campaign.id, from)?.id) || null;
+    const source = from ? getLocationByName(campaign.id, from) : null;
+    const setOutFrom = source?.id ?? null;
+    // A new place lies in the realm the record had them in, which may not be
+    // the scene's: a split can leave some of the party across the sea.
+    const at = onRecord ?? insertKnownLocation({ campaignId: campaign.id, name: to, realmId: source?.realmId })!;
     if (!onRecord) {
       filePlace(campaign.id, { locationId: at.id, isNew: true, partOf: "", setOutFrom, distance: null, hasBearing: false, kind: null });
       placeArrival(campaign.id, { locationId: at.id, fromId: setOutFrom, newIds: [at.id] });
