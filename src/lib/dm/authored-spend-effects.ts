@@ -603,8 +603,8 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
     case "reroll_save":
       return rerollLastSave(ctx);
     case "temp_hp": {
-      const amount = Math.max(1, Number(rollOwnDice(campaign, sheet, tempHpParts(ctx.spend.name), formula(ctx, does.formula), { turn: ctx.turn }).total));
       if (!does.allies) {
+        const amount = Math.max(1, Number(rollOwnDice(campaign, sheet, tempHpParts(ctx.spend.name), formula(ctx, does.formula), { turn: ctx.turn }).total));
         return {
           patch: amount > sheet.tempHp ? { tempHp: amount } : {},
           result: { tempHp: amount > sheet.tempHp ? `${amount} temporary hit points to ${sheet.name}` : `${sheet.name} keeps their ${sheet.tempHp}` },
@@ -612,7 +612,16 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
       }
       const count = Number(formula(ctx, does.allies.count)) || 1;
       const given: string[] = [];
-      const chosen = alliesInReach(ctx, does.allies.rangeFt, false).slice(0, count);
+      // "Creatures you can see": one the holder cannot see is left out and
+      // named, as Watcher's Will leaves it (an ally hides from the foes, not
+      // from its friends).
+      const inReach = alliesInReach(ctx, does.allies.rangeFt, false);
+      const fight = getActiveEncounter(campaign.id);
+      const unseenAlly = (ally: CharacterSheet) =>
+        does.allies?.sight ? (fight ? unseenBecause(fight.id, sheet, ally, { hidden: false }) : unseenByConditions(null, sheet, ally, { hidden: false })) : null;
+      const leftOut = inReach.filter((ally) => unseenAlly(ally));
+      const chosen = inReach.filter((ally) => !unseenAlly(ally)).slice(0, count);
+      const amount = Math.max(1, Number(rollOwnDice(campaign, sheet, tempHpParts(ctx.spend.name), formula(ctx, does.formula), { turn: ctx.turn }).total));
       // Mantle of Inspiration: each may move with its reaction (ar-wbf-bard-mantle.ts).
       markMantleStride(campaign, sheet, ctx.spend.name, chosen);
       for (const ally of chosen) {
@@ -624,7 +633,12 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
           given.push(`${ally.name} ${amount}`);
         }
       }
-      return { result: { tempHp: given.length ? given : "nobody in reach gains more than they hold" } };
+      return {
+        result: {
+          tempHp: given.length ? given : "nobody in reach gains more than they hold",
+          ...(leftOut.length ? { leftOut: `${leftOut.map((entry) => entry.name).join(", ")}: not seen by ${sheet.name}, so left out.` } : {}),
+        },
+      };
     }
     case "heal_area":
       return healArea(ctx, does);
@@ -998,6 +1012,11 @@ function burst(ctx: SpendContext, spec: NonNullable<Extract<SpendDoes, { kind: "
     (enemy): enemy is EncounterEnemy => Boolean(enemy && enemy.status === "alive" && !swallowCoverBetween(ctx.sheet.id, enemy.id)),
   );
   for (const enemy of enemies) {
+    // "Each creature ... you can see": one the holder cannot see is not caught.
+    if (spec.sight && unseenBecause(encounter.id, ctx.sheet, enemy)) {
+      lines.push(`${enemy.displayName}: not seen by ${ctx.sheet.name}, so not caught.`);
+      continue;
+    }
     const save = rollEnemySave(ctx.campaign.id, enemy, spec.save, dc, {
       resist: Boolean(spec.condition) && bindsWorthResisting([spec.condition ?? ""]),
       against: spec.condition,

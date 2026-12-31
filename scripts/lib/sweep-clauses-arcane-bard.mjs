@@ -143,6 +143,32 @@ export function probes(rig, shared) {
       kit.place(friend().id, 5, 19);
       const out = await spend(glamour(), "Mantle of Inspiration", { targetCharacterIds: [friend().id] });
       assert.ok(!out.ok || sheet(friend()).tempHp === 0, `the friend ${rig.feetBetween(glamour(), friend())} feet away gained ${sheet(friend()).tempHp}`);
+      // "Creatures you can see": a friend in reach the bard cannot see
+      // (invisible) gains nothing and is named, alone or beside a friend the
+      // bard sees, who gains theirs; seen again, they gain it. As with nobody
+      // in reach, the use is spent.
+      await stage(glamour(), { others: [friend()] });
+      world.patch(friend().id, { tempHp: 0, conditions: ["invisible"], conditionMeta: { invisible: { rounds: 10 } } });
+      const none = await spend(glamour(), "Mantle of Inspiration", {});
+      assert.equal(sheet(friend()).tempHp, 0, `a friend the bard cannot see (invisible) gained ${sheet(friend()).tempHp}: ${JSON.stringify(none).slice(0, 200)}`);
+      assert.match(JSON.stringify(none.result ?? none), /not seen by [^"]*, so left out/, "the result does not say who was left out");
+      await stage(glamour(), { others: [friend(), valor()] });
+      world.patch(friend().id, { tempHp: 0, conditions: ["invisible"], conditionMeta: { invisible: { rounds: 10 } } });
+      world.patch(valor().id, { tempHp: 0 });
+      const mixed = await spend(glamour(), "Mantle of Inspiration", {});
+      assert.equal(mixed.ok, true, mixed.error);
+      assert.deepEqual([sheet(friend()).tempHp, sheet(valor()).tempHp > 0], [0, true], "the unseen friend gained, or the seen one did not");
+      assert.match(JSON.stringify(mixed.result ?? mixed), /not seen by [^"]*, so left out/, "the result does not say who was left out");
+      await stage(glamour(), { others: [friend()] });
+      world.patch(friend().id, { tempHp: 0, conditions: [], conditionMeta: {} });
+      const seen = await spend(glamour(), "Mantle of Inspiration", {});
+      assert.equal(seen.ok, true, seen.error);
+      assert.ok(sheet(friend()).tempHp > 0, "the same friend, seen, gained nothing");
+      // The Hand: the card names no creature (the engine takes the ones in
+      // reach the bard sees), so it offers no unseen one.
+      const { deriveHand, FRESH_TURN } = await import("../../src/lib/battlemap/hand.ts");
+      const card = deriveHand(sheet(glamour()), FRESH_TURN, {}).find((entry) => entry.intent.card === "feature" && entry.intent.resourceId === "Mantle of Inspiration");
+      assert.deepEqual([card.target, card.disabled], ["none", null]);
     },
     "mantle-ladder": async () => {
       for (const [level, temp] of [[3, 5], [5, 8], [10, 11], [15, 14]]) {

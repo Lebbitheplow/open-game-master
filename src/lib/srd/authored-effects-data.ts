@@ -334,7 +334,7 @@ export const AUTHORED_DATA_A: Record<string, AuthoredEntry> = {
         does: {
           kind: "temp_hp",
           formula: [[3, "5"], [5, "8"], [10, "11"], [15, "14"]],
-          allies: { rangeFt: 60, count: (_level, mods) => Math.max(1, mods.cha ?? 0) },
+          allies: { rangeFt: 60, sight: true, count: (_level, mods) => Math.max(1, mods.cha ?? 0) },
         },
       },
     ],
