@@ -2249,7 +2249,7 @@
    "ability": null,
    "recharge": "short",
    "action": "action",
-   "guidance": "An action: move a Large or smaller loose object or a willing creature up to 30 feet with the mind. Free once per short rest; after that each use spends a Psionic Energy die. Spend it with use_resource \"Telekinetic Movement\": the server takes the free use first, then a die."
+   "guidance": "An action: move one loose object that is Large or smaller, or one willing creature other than yourself within 30 feet that you can see (any size), up to 30 feet with the mind. Free once per short rest; after that each use spends a Psionic Energy die. Spend it with use_resource \"Telekinetic Movement\": the server takes the free use first, then a die."
   },
   {
    "id": "sub_bulwark_of_force",

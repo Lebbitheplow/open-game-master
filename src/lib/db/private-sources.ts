@@ -1,4 +1,5 @@
 import { getDatabase, nowIso } from "@/lib/db/core";
+import { tellPrivateEntries } from "@/lib/db/private-entry-provenance";
 
 // Workshops built from a GM's own copy of a published book (an adventure
 // PDF import). Their words and pictures belong to the book's publisher and
@@ -34,7 +35,9 @@ export function markPrivateEntries(entryIds: Array<string | null | undefined>, s
     `INSERT INTO private_homebrew (entry_id, source, created_at) VALUES (?, ?, ?) ON CONFLICT(entry_id) DO UPDATE SET source = excluded.source`,
   );
   const at = nowIso();
-  for (const id of new Set(entryIds)) if (id) insert.run(id, source.slice(0, 200), at);
+  const ids = [...new Set(entryIds)].filter((id): id is string => Boolean(id));
+  for (const id of ids) insert.run(id, source.slice(0, 200), at);
+  tellPrivateEntries(getDatabase(), ids);
 }
 
 // The book any of these shelf entries came from, or "" for none.

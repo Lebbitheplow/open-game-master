@@ -21,6 +21,7 @@
 // Pure, no "@/" imports: the model's floor, the scripts and the browser all
 // use the one reader. scripts/test-group-ties.mjs drives it directly.
 import { compareNames, textKey } from "../language/text-logic.ts";
+import { cultureShape } from "./culture-ties.ts";
 import { parseRef, type WorldLink } from "./model.ts";
 
 export const SERVES = "serves";
@@ -177,14 +178,22 @@ export function groupShelf(groups: ReadonlyArray<{ id: string; name: string; ran
   return { tree, ties };
 }
 
-// The world's links with one saved in the editor. One group is served first:
-// marking this link takes the mark off the group's others. Only a tie that
-// counts can be first, so a link saved as a false belief keeps no mark and
-// leaves the one the game reads where it is.
+// Of which of its kind a link may be first: the groups a group serves, or
+// someone's cultures (culture-ties.ts). Null for every other link.
+function firstKind(link: TieLink): "serves" | "culture" | null {
+  return tieKind(link) === "serves" ? "serves" : cultureShape(link) ? "culture" : null;
+}
+
+// The world's links with one saved in the editor. One group is served first,
+// and one culture is first: marking this link takes the mark off the others
+// of its kind from the same entry, and leaves the mark of the other kind
+// alone. Only a tie that counts can be first, so a link saved as a false
+// belief keeps no mark and leaves the one the game reads where it is.
 export function linksWith<L extends TieLink & { id: string }>(links: readonly L[], saved: L): L[] {
-  const leads = saved.first === true && tieKind(saved) === "serves";
+  const kind = saved.first === true ? firstKind(saved) : null;
+  const other = kind === "serves" ? "culture" : "serves";
   const rest = links.filter((link) => link.id !== saved.id);
-  return [...(leads ? rest.map((link) => (link.first && link.from === saved.from ? withoutFirst(link) : link)) : rest), saved.first && !leads ? withoutFirst(saved) : saved];
+  return [...(kind ? rest.map((link) => (link.first && link.from === saved.from && firstKind(link) !== other ? withoutFirst(link) : link)) : rest), saved.first && !kind ? withoutFirst(saved) : saved];
 }
 
 // A link with its "served first" mark taken off: another was marked.

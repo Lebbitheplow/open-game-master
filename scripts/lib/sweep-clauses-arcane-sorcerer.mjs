@@ -872,7 +872,7 @@ export function probes(rig, shared) {
     },
     "phenomenon-points": async () => {
       await phase("Crescent Moon");
-      await buysAnother(["sorcerer", "Lunar Sorcery"], "Lunar Phenomenon", "sub_lunar_phenomenon", "sorcery point")();
+      await buysAnother(["sorcerer", "Lunar Sorcery"], "Lunar Phenomenon", "sub_lunar_phenomenon", "sorcery point", () => ({}))();
     },
   };
   const implosionRest = rests(["sorcerer", "Aberrant Mind"], "sub_warping_implosion", "long");

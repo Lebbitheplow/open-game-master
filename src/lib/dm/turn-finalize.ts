@@ -94,7 +94,7 @@ function emptyTurnPlayer(context: TurnContext): EmptyTurnPlayer | null {
       : [],
     levelOf: (spell) =>
       spellLevelOf(spell) ?? findSpellByName(spell, spellAuthorsFor(context.campaign))?.level ?? null,
-    notReady: (spell) => notReadyReason(casting, spell)?.error ?? null,
+    notReady: (spell) => notReadyReason(casting, spell, sheet?.class)?.error ?? null,
   };
 }
 

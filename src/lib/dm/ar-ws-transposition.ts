@@ -34,6 +34,8 @@ import { tilesApart } from "@/lib/dm/board-reach";
 import { publishFx } from "@/lib/dm/fx";
 import { publishBattleMapUpdate } from "@/lib/dm/map-tools";
 import type { ToolError } from "@/lib/dm/tool-errors";
+import type { Combatant } from "@/lib/dm/combatant";
+import { unwillingBecause, willingWords } from "@/lib/dm/willing-move";
 import { textKey } from "@/lib/language/text-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { RESOURCE_DEFS } from "@/lib/srd/class-resources";
@@ -41,10 +43,13 @@ import { RESOURCE_DEFS } from "@/lib/srd/class-resources";
 export type SwapPlan = { apply: () => string };
 
 // The swap of `sheet` and `target`, or why it cannot be.
-export function planSwap(campaign: Campaign, sheet: CharacterSheet, target: CharacterSheet, feature: string, feet: number): SwapPlan | ToolError {
-  if (target.currentHp <= 0 && target.deathSaves) {
-    // "A willing creature": one that can agree to it.
-    return { error: `${target.name} is down and cannot agree to ${feature}; it swaps places with a willing creature. Nothing was spent.`, refused: "rules" };
+export function planSwap(campaign: Campaign, sheet: CharacterSheet, target: Pick<Combatant, "kind" | "id" | "name">, feature: string, feet: number): SwapPlan | ToolError {
+  // "A willing creature" (willing-move.ts): on the wizard's side and not
+  // dead. A friend at 0 hit points is swapped out of danger; a body is not
+  // (this is also what stops a swap with one lying there).
+  const unwilling = unwillingBecause(campaign.id, sheet, target.kind, target.id);
+  if (unwilling) {
+    return { error: `${unwilling}; ${feature} swaps places with ${willingWords(sheet)}. Nothing was spent.`, refused: "rules" };
   }
   const board = getActiveBoard(campaign.id);
   const map = board ? getBattleMapForEncounter(board.id) : null;

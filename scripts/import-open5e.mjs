@@ -40,6 +40,7 @@ register("./lib/register-alias.mjs", import.meta.url);
 const { EDITION_2024_DOCUMENTS, EDITION_2024_GAMESYSTEM, PACK_REVISION } = await import(
   "../src/lib/content/edition.ts"
 );
+const { authoredArchetypeText } = await import("../src/lib/content/authored-archetypes.ts");
 const { SRD_GEAR, SRD_GOODS, matchGear, gearKey } = await import("../src/lib/srd/adventuring-gear.ts");
 
 const API = "https://api.open5e.com";
@@ -371,22 +372,7 @@ function insertAuthoredContent(db) {
   const archetypeRows = [];
   for (const [classId, entries] of Object.entries(subclasses)) {
     for (const entry of entries) {
-      const levelText = Object.entries(entry.levels)
-        .sort((a, b) => Number(a[0]) - Number(b[0]))
-        .map(
-          ([level, features]) =>
-            `**Level ${level}.** ` +
-            features.map((feature) => `*${feature.n}.* ${feature.d}`).join(" "),
-        )
-        .join("\n\n");
-      const spellText = entry.spells
-        ? "\n\n**Always-prepared spells.** " +
-          Object.entries(entry.spells)
-            .sort((a, b) => Number(a[0]) - Number(b[0]))
-            .map(([level, spells]) => `Level ${level}: ${spells.join(", ")}.`)
-            .join(" ")
-        : "";
-      const desc = `${entry.desc}\n\n${levelText}${spellText}`;
+      const desc = authoredArchetypeText(entry);
       archetypeRows.push({
         slug: `${classId}-${slugify(entry.name)}`,
         name: entry.name,

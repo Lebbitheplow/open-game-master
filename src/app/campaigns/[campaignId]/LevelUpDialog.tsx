@@ -563,15 +563,29 @@ export function LevelUpDialog({
   );
   // A skill or language already held becomes a pick (Royal Envoy). A
   // workshop choice made here trains in its option's (issue #833).
+  // An option swapped at this level (levelUpChanges) brings its own and takes
+  // the old one's away, as the server applies the swap first (issue #1769).
+  const swappedFrom = new Set(changesSent.map((change) => textKey(change.from)));
+  // An older host drops a ritual book's picks unread.
+  const ritualsHeard = hostOffers(capabilities, "ritualBookPicks");
+  const freshGrants = (features: Array<{ name: string }>) =>
+    subclassGrants(classesAfter, undefined, features).filter(
+      (grant) => !trainingBefore.has(`${grant.classId}|${textKey(grant.name)}`) && (ritualsHeard || !grant.spec.taught.ritualBook),
+    );
   const freshTraining = grantsForHeldTraining(
-    subclassGrants(classesAfter, undefined, [...sheet.features, ...optionPicks.map((name) => ({ name, source: "choice" as const }))]).filter(
-      (grant) => !trainingBefore.has(`${grant.classId}|${textKey(grant.name)}`),
-    ),
+    freshGrants([
+      ...sheet.features.filter((feature) => !swappedFrom.has(textKey(feature.name))),
+      ...[...changesSent.map((change) => change.to), ...optionPicks].map((name) => ({ name, source: "choice" as const })),
+    ]),
     sheet.proficiencies,
   );
-  const trainingOpen = freshTraining.some((grant) =>
-    featOwed(grant.name, grant.spec, featChoice(featChoices, grant.name)),
-  );
+  // What an option picked or swapped here brings has its own step after the
+  // options: put in the step before them, it took the place of the step the
+  // player was on.
+  const levelsOwn = new Set(freshGrants(sheet.features).map((grant) => textKey(grant.name)));
+  const levelTraining = freshTraining.filter((grant) => levelsOwn.has(textKey(grant.name)));
+  const optionTraining = freshTraining.filter((grant) => !levelsOwn.has(textKey(grant.name)));
+  const grantOpen = (grant: (typeof freshTraining)[number]) => featOwed(grant.name, grant.spec, featChoice(featChoices, grant.name));
   // Every skill held once the level is taken, the ones this level brings
   // among them (a Lore bard's college skills at 3rd, a new rogue's skill and
   // thieves' tools), as the server judges the picks; a rogue may take
@@ -594,12 +608,14 @@ export function LevelUpDialog({
     ...(asiLevels.length ? ["asi"] : []),
     ...(needsStyle ? ["style"] : []),
     ...(needsSubclass ? ["subclass"] : []),
-    ...(freshTraining.length ? ["training"] : []),
+    ...(levelTraining.length ? ["training"] : []),
     ...(needsExpertise ? ["expertise"] : []),
     ...(needsOptions ? ["options"] : []),
+    ...(optionTraining.length ? ["optionTraining"] : []),
     ...(showSpells ? ["spells"] : []),
   ];
   const step = steps[stepIndex];
+  const stepTraining = step === "training" ? levelTraining : step === "optionTraining" ? optionTraining : [];
   const lastStep = stepIndex === steps.length - 1;
 
   const newFeatureNames = useMemo(() => {
@@ -1053,14 +1069,15 @@ export function LevelUpDialog({
             ? stylePicks.length < Math.min(stylesToPick, styleOptions.length)
             : step === "subclass"
               ? !subclassChoice && subclassOptions.length > 0
-              : step === "training"
-                ? trainingOpen
+              : stepTraining.length
+                ? stepTraining.some(grantOpen)
               : step === "options"
                 ? openSlots.some((slot) => slot.remaining > 0) || choicesDue.some((slot) => !choicePicked(slot.label))
                 : false;
   // A subclass grant's picks are the one open choice the server will not
   // take a level without, so that step holds the button until they are made.
-  const stepReady = Boolean(classChoice) && !(step === "training" && trainingOpen);
+  // One that may wait (a ranger's language, a ritual book's two) does not.
+  const stepReady = Boolean(classChoice) && !stepTraining.some((grant) => !grant.optional && grantOpen(grant));
 
   function nextOrApply() {
     if (lastStep) {
@@ -1733,12 +1750,14 @@ export function LevelUpDialog({
                 </>
               ) : null}
 
-              {step === "training" ? (
+              {stepTraining.length ? (
                 <>
                   <p className="text-stone-300">
-                    {t("{subclass} trains {name} in more at this level.", { subclass: effectiveSubclass || t("The subclass"), name: sheet.name })}
+                    {step === "optionTraining"
+                      ? t("What {name} chose brings picks of its own:", { name: sheet.name })
+                      : t("{subclass} trains {name} in more at this level.", { subclass: effectiveSubclass || t("The subclass"), name: sheet.name })}
                   </p>
-                  {freshTraining.map((grant) => (
+                  {stepTraining.map((grant) => (
                     <FeatChoicesFields
                       key={grant.name}
                       feat={grant.name}

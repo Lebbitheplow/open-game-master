@@ -17,6 +17,7 @@ const { parseAttack } = await import("../src/lib/bestiary/attack-parse.ts");
 const { readPaste } = await import("../src/lib/paste-import/paste-logic.ts");
 const { readZipDirectory, zipEntryData } = await import("../src/lib/doc-import/zip-logic.ts");
 const { importedProvenance, draftedProvenance, copiedProvenance } = await import("../src/lib/provenance/provenance-logic.ts");
+const { EXPORT_FORMATS } = await import("../src/lib/entry-export/export-entry-logic.ts");
 const exportLogic = await import("../src/lib/entry-export/export-entry-logic.ts");
 const { runExport, downloadOf } = await import("../src/lib/entry-export/export-run-logic.ts");
 const { foundryId } = await import("../src/lib/entry-export/foundry-common-logic.ts");
@@ -423,7 +424,7 @@ test("Two entries of the same name land as two files.", () => {
   assert.deepEqual(names, ["ember_hound.yaml", "ember_hound-2.yaml"]);
 });
 
-test("The shelf as the dialog lists it: creatures rebuilt from their stored block, kinds no format holds left off, each with what the format picked says of it.", () => {
+test("The shelf as the dialog lists it: creatures rebuilt from their stored block, then every kind of homebrew, each with what the format picked says of it.", () => {
   const rows = [
     { id: "b1", kind: "background", name: "Ash Walker", data: { desc: "x" } },
     { id: "s1", kind: "spell", name: "Cinder Burst", data: spell.data },
@@ -432,7 +433,12 @@ test("The shelf as the dialog lists it: creatures rebuilt from their stored bloc
     { id: "f1", kind: "feat", name: "Kindled Heart", data: { desc: "x", provenance: draftedProvenance() } },
   ];
   const listed = exportEntriesOf(rows);
-  assert.deepEqual(listed.map((entry) => entry.name), ["Ember Hound", "Borrowed Spark", "Cinder Burst", "Kindled Heart"]);
+  assert.deepEqual(listed.map((entry) => entry.name), ["Ember Hound", "Borrowed Spark", "Cinder Burst", "Kindled Heart", "Ash Walker"]);
+  // A background goes in no other tool's file; the PDF holds every kind.
+  for (const format of EXPORT_FORMATS) assert.equal(entryStatus(listed[4], format).state, format === "pdf" ? "ready" : "elsewhere", format);
+  assert.equal(entryStatus(listed[1], "pdf").state, "refused", "a PDF hands an entry on like any other file");
+  const pdf = runExport("pdf", listed, context);
+  assert.deepEqual([pdf.included, pdf.refused.map((entry) => entry.name), pdf.files], [["Ember Hound", "Cinder Burst", "Kindled Heart", "Ash Walker"], ["Borrowed Spark"], []], "the PDF itself is set in the browser from what is cleared");
   assert.equal(listed[0].monster.stats.ac, 14);
   assert.deepEqual(entryStatus(listed[0], "homebrewery"), { state: "ready", ai: false, srd: false });
   assert.equal(entryStatus(listed[1], "5etools").state, "refused");

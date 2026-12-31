@@ -32,15 +32,15 @@ const OGG_HEADER_LIMIT = 4 * 1024 * 1024;
 // A loop shorter than this is a tag gone wrong, not music.
 const MIN_LOOP_SECONDS = 0.5;
 
-function u32(bytes: Uint8Array, at: number): number {
+export function u32(bytes: Uint8Array, at: number): number {
   return (bytes[at] | (bytes[at + 1] << 8) | (bytes[at + 2] << 16)) + bytes[at + 3] * 0x1000000;
 }
 
-function u32be(bytes: Uint8Array, at: number): number {
+export function u32be(bytes: Uint8Array, at: number): number {
   return bytes[at] * 0x1000000 + ((bytes[at + 1] << 16) | (bytes[at + 2] << 8) | bytes[at + 3]);
 }
 
-function ascii(bytes: Uint8Array, at: number, length: number): string {
+export function ascii(bytes: Uint8Array, at: number, length: number): string {
   return String.fromCharCode(...bytes.subarray(at, at + length));
 }
 
@@ -83,7 +83,7 @@ function loopFromSamples(start: number, end: number | null, rate: number): LoopP
 
 // The first two packets of the file's first stream: the identification
 // header (which carries the rate) and the comment header.
-function oggHeaderPackets(reader: ByteReader): Uint8Array[] {
+export function oggHeaderPackets(reader: ByteReader): Uint8Array[] {
   const packets: Uint8Array[] = [];
   let pieces: Uint8Array[] = [];
   let offset = 0;
@@ -121,7 +121,7 @@ function oggHeaderPackets(reader: ByteReader): Uint8Array[] {
   return packets;
 }
 
-function vorbisComments(packet: Uint8Array, from: number): Record<string, string> {
+export function vorbisComments(packet: Uint8Array, from: number): Record<string, string> {
   const tags: Record<string, string> = {};
   const decoder = new TextDecoder();
   let at = from;
@@ -166,6 +166,14 @@ function oggLoop(reader: ByteReader): LoopPoints | null {
 
 // ---- WAV ----
 
+// Whether these eight bytes open a chunk: its name is four printable
+// letters. A recording cut short leaves its sound chunk's length at zero, and
+// the walk then read the sound itself as chunks, eight bytes at a time
+// through every second of silence, with the server waiting on it.
+export function isChunk(head: Uint8Array): boolean {
+  return /^[\x20-\x7e]{4}$/.test(ascii(head, 0, 4));
+}
+
 function wavLoop(reader: ByteReader): LoopPoints | null {
   if (reader.size < 12) {
     return null;
@@ -180,6 +188,9 @@ function wavLoop(reader: ByteReader): LoopPoints | null {
   // each chunk's header and skips the data.
   for (let at = 12; at + 8 <= reader.size; ) {
     const head = reader.read(at, 8);
+    if (!isChunk(head)) {
+      break;
+    }
     const kind = ascii(head, 0, 4);
     const size = u32(head, 4);
     if (kind === "fmt " && size >= 8) {
@@ -198,14 +209,21 @@ function wavLoop(reader: ByteReader): LoopPoints | null {
 
 // ---- mp3 (ID3v2 TXXX) ----
 
-function syncsafe(bytes: Uint8Array, at: number): number {
+export function syncsafe(bytes: Uint8Array, at: number): number {
   return ((bytes[at] & 0x7f) << 21) | ((bytes[at + 1] & 0x7f) << 14) | ((bytes[at + 2] & 0x7f) << 7) | (bytes[at + 3] & 0x7f);
+}
+
+// ID3 text in the encoding its frame names. "utf-16" is little-endian to a
+// TextDecoder whatever mark the text opens with, and some taggers write it
+// the other way round.
+export function id3Text(encoding: number, bytes: Uint8Array): string {
+  const swapped = encoding === 2 || (encoding === 1 && bytes[0] === 0xfe && bytes[1] === 0xff);
+  return new TextDecoder(encoding === 3 ? "utf-8" : swapped ? "utf-16be" : encoding === 1 ? "utf-16" : "latin1").decode(bytes);
 }
 
 function txxx(payload: Uint8Array): [string, string] | null {
   const encoding = payload[0];
   const wide = encoding === 1 || encoding === 2;
-  const decoder = new TextDecoder(encoding === 3 ? "utf-8" : wide ? (encoding === 2 ? "utf-16be" : "utf-16") : "latin1");
   let split = -1;
   for (let at = 1; at < payload.length; at += wide ? 2 : 1) {
     if (payload[at] === 0 && (!wide || payload[at + 1] === 0)) {
@@ -217,7 +235,7 @@ function txxx(payload: Uint8Array): [string, string] | null {
     return null;
   }
   const strip = (text: string) => text.replace(/\0+$/, "");
-  return [strip(decoder.decode(payload.subarray(1, split))), strip(decoder.decode(payload.subarray(split + (wide ? 2 : 1))))];
+  return [strip(id3Text(encoding, payload.subarray(1, split))), strip(id3Text(encoding, payload.subarray(split + (wide ? 2 : 1))))];
 }
 
 const MPEG_RATES: Record<number, number[]> = { 3: [44100, 48000, 32000], 2: [22050, 24000, 16000], 0: [11025, 12000, 8000] };

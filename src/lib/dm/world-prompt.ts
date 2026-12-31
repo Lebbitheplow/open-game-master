@@ -4,6 +4,7 @@ import { canonAdmits, canonLegend, canonTag, eventLine, pickEvents } from "@/lib
 import { fieldLines } from "@/lib/worldforge/time";
 import { accountOf } from "@/lib/worldforge/account";
 import { entryLinks } from "@/lib/worldforge/web";
+import { isPast } from "@/lib/worldforge/formerly";
 import { SAY_RULE, sayNote } from "@/lib/worldforge/say";
 import { phraseOffsets, textKey } from "@/lib/language/text-logic";
 import type { BlockParts } from "@/lib/dm/block-parts-logic";
@@ -131,6 +132,9 @@ export function worldForPrompt(campaignId: string, context: WorldPromptContext =
       ...rows.flatMap((row) => row.links.map(({ link, other }) => ({ link, words: `${row.label} ${nameOf(other)}` }))),
       ...told.map((link) => ({ link, words: `${nameOf(link.from)} ${link.label} ${entity.name}` })),
     ]
+      // Four fit. What holds today is told before what has ended
+      // (formerly.ts), so a long past never pushes out who they serve now.
+      .sort((a, b) => Number(isPast(a.link.label)) - Number(isPast(b.link.label)))
       .slice(0, 4)
       .map(({ link, words }) => {
         const ranked = link.rank ? `${words} (${link.rank})` : words;

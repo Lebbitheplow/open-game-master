@@ -1,5 +1,6 @@
 import { isPetToken } from "@/lib/battlemap/pet-ref";
 import { petOfRef, petStandsAble } from "@/lib/dm/pet-on-board";
+import { placedByHand } from "@/lib/dm/pet-token";
 import { movePet } from "@/lib/dm/pet-walk";
 import { calledNames, copyNamed } from "@/lib/dm/encounter-logic";
 import { pushImmune } from "@/lib/srd/genre-b-steampunk-moves";
@@ -93,6 +94,7 @@ import { aggressiveSteps, approachSteps } from "@/lib/dm/enemy-aggressive";
 import { enemyTurnRefusal } from "@/lib/dm/enemy-turn-order";
 import { declaredThisTurn, walkHeld } from "@/lib/dm/player-word";
 import { featureTeleportFeet } from "@/lib/dm/feature-teleport";
+import { paidMoveRefusal, unaskedPiece } from "@/lib/dm/willing-move";
 import { featureLandingRefusal } from "@/lib/dm/mt-mr-spends";
 import { goesBetweenShadows, shadowsRefusal } from "@/lib/dm/ar-ws-shadow-light";
 import { horrorTeleportRefusal } from "@/lib/dm/genre-a-horror-wards";
@@ -201,7 +203,7 @@ export function createBattleMapForEncounter(
   // place-features-logic.ts): the place's own ground only, never a scene the
   // GM named instead of it nor a building drawn around the party.
   const features = !scene && !house ? readPlaceFeatures(location?.layoutDescription ?? "", location?.name ?? "") : [];
-  const dressed = features.length ? dressBoard(base, features, fnv1a(encounter.id)) : null;
+  const dressed = features.length ? dressBoard({ ...base, enemyFootprints: enemies.map((enemy) => enemyFootprint(enemy)) }, features, fnv1a(encounter.id)) : null;
   const generated = dressed ? { ...base, terrain: dressed.terrain } : base;
   // Every token's tile is settled before anything is written, and the map and
   // its tokens are written together: a failure leaves no board without its
@@ -484,7 +486,15 @@ export function handleTeleportToken(
   }
   const distanceFeet = Math.max(Math.abs(args.x - token.x), Math.abs(args.y - token.y)) * TILE_FEET;
   const spender = args.spell && args.casterCharacterId ? resolveSheetRef(args.casterCharacterId, sheets, sheetsById) : null;
-  const featureFeet = spender && args.spell ? featureTeleportFeet(spender.id, args.spell) : null;
+  // The move a feature's spend paid for moves who the feature moves: its
+  // spender, or a willing creature (willing-move.ts). Refused, the credit
+  // waits for the right token. A person at the console moves pieces freely,
+  // and the table's own npc and prop pieces are the GM's call.
+  const notTheirs = turn?.actor === "ai" && spender && args.spell ? paidMoveRefusal(campaign.id, spender, args.spell, token) : null;
+  if (notTheirs) {
+    return { error: notTheirs, retry: true };
+  }
+  const featureFeet = spender && args.spell ? featureTeleportFeet(spender.id, args.spell, token.refId, turn?.actor !== "ai" || unaskedPiece(token)) : null;
   // Shadow Step lands in dim light or darkness (mt-mr-spends.ts).
   const landing = spender && args.spell && featureFeet !== null ? featureLandingRefusal(campaign.id, spender, args.spell, { x: args.x, y: args.y }) : null;
   if (landing) {
@@ -532,6 +542,11 @@ export function handleTeleportToken(
   const from = { x: token.x, y: token.y };
   // On record for what answers a teleport (teleport-place.ts).
   placeTeleported(campaign.id, token, { x: args.x, y: args.y });
+  // A pet carried off by a teleport stays where it lands: it is no walk its
+  // owner's next step calls back to heel (pet-walk.ts callToHeel).
+  if (isPetToken(token)) {
+    placedByHand(map, { ...token, x: args.x, y: args.y });
+  }
   publishBattleMapUpdate(campaign.id);
   publishFx(campaign.id, planTeleportFx({ from, to: { x: args.x, y: args.y }, tokenId: token.id }));
   return {

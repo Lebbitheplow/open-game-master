@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
-import { handlePlaySting, handleSetAmbience } from "@/lib/dm/ambience-tools";
+import { handlePlaySting, handleSetAmbience, nextSong, repeatSong } from "@/lib/dm/ambience-tools";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -9,12 +9,16 @@ export const dynamic = "force-dynamic";
 // engine actions the AI DM and the console reach, set_ambience and
 // play_sting, for whoever steers the story. That is the DM at a table a
 // person runs and the party lead at an AI table, who otherwise had no way to
-// change the track short of asking the model to.
+// change the track short of asking the model to. `next` and `repeat` are
+// theirs too, and move everybody (issue 1683).
+const layerSchema = z.enum(["bed", "music"]);
 const bodySchema = z.object({
   bed: z.string().max(40).optional(),
   music: z.string().max(40).optional(),
   hold: z.boolean().optional(),
   sting: z.string().max(40).optional(),
+  next: layerSchema.optional(),
+  repeat: z.object({ layer: layerSchema, on: z.boolean() }).optional(),
 });
 
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
@@ -27,7 +31,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   if (!parsed.success) {
     return Response.json({ error: "Name a bed, a music cue or a sound." }, { status: 400 });
   }
-  const { bed, music, hold, sting } = parsed.data;
+  const { bed, music, hold, sting, next, repeat } = parsed.data;
   const results: Record<string, unknown> = {};
   if (bed !== undefined || music !== undefined) {
     const result = handleSetAmbience(context.campaign, JSON.stringify({ bed, music, hold }));
@@ -42,6 +46,13 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
       return Response.json({ error: result.error }, { status: 400 });
     }
     results.played = result.played;
+  }
+  const ambience = [
+    repeat ? repeatSong(context.campaign, repeat.layer, repeat.on) : null,
+    next ? nextSong(context.campaign, next) : null,
+  ].findLast(Boolean);
+  if (ambience) {
+    results.ambience = ambience;
   }
   if (!Object.keys(results).length) {
     return Response.json({ error: "Name a bed, a music cue or a sound." }, { status: 400 });

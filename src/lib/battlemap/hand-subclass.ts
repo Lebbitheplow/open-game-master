@@ -467,6 +467,11 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
       // What rides a natural weapon's hit waits for one, and what ends a
       // condition waits for the condition, as the engine does
       // (src/lib/dm/mt-fb-charge.ts naturalHitRefusal, mt-fb-spend.ts cleanse).
+      // Mantle of Inspiration with nobody the bard can see in reach, as the
+      // spend refuses it (authored-spend-effects.ts temp_hp).
+      board?.alone?.includes(spend.name)
+        ? { reason: t("{feature} takes creatures {name} can see, and there is none in reach.", { feature: spend.name, name: sheet.name }), spent: false }
+        : null,
       spend.afterNaturalHit && turn.myTurn && !(turn.marks ?? []).some((mark) => mark.startsWith(NATURAL_HIT))
         ? { reason: t("{name} rides a hit of a natural weapon (bite, claws or tail): land one this turn first.", { name: spend.name }), spent: false }
         : null,

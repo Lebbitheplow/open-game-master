@@ -280,13 +280,15 @@ export type Mark = { text: string; bold: boolean; italic: boolean };
 
 export function inlineMarks(text: string): Mark[] {
   const out: Mark[] = [];
-  const pattern = /(\*\*[^*]+\*\*|__[^_]+__|\*[^*\s][^*]*\*|_[^_\s][^_]*_)/g;
+  // "***Gills.***" is how the SRD's traits are written: bold, its slant left.
+  const pattern = /(\*\*\*[^*]+\*\*\*|\*\*[^*]+\*\*|__[^_]+__|\*[^*\s][^*]*\*|_[^_\s][^_]*_)/g;
   let last = 0;
   for (const match of text.matchAll(pattern)) {
     if (match.index > last) out.push({ text: text.slice(last, match.index), bold: false, italic: false });
     const token = match[0];
     const strong = token.startsWith("**") || token.startsWith("__");
-    out.push({ text: token.slice(strong ? 2 : 1, strong ? -2 : -1), bold: strong, italic: !strong });
+    const wide = token.startsWith("***") ? 3 : strong ? 2 : 1;
+    out.push({ text: token.slice(wide, -wide), bold: strong, italic: !strong });
     last = match.index + token.length;
   }
   if (last < text.length) out.push({ text: text.slice(last), bold: false, italic: false });

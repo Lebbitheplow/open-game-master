@@ -26,7 +26,8 @@ import type { Ability, Proficiencies } from "@/lib/schemas/sheet";
 import { canonicalSubclassName, classFeaturesFor, subclassFeatureDescription } from "@/lib/srd/features";
 import { applyFeatGrants, type FeatChoices, type FeatGrantVerdict } from "@/lib/srd/feat-grants";
 import { featGrantSpec, featGrantsAnything, type FeatGrantSpec } from "@/lib/srd/feat-grant-text";
-import { featSpellSpec } from "@/lib/srd/feat-spells";
+import { featSpellSpec, featSpellsAnything, type FeatSpellInput } from "@/lib/srd/feat-spells";
+import { ANCIENT_SECRETS, ancientSecretsSpells, FIRST_RITUALS, holdsAncientSecrets } from "@/lib/srd/ritual-book";
 import { ARTISANS_TOOLS, GAMING_SETS } from "@/lib/srd/tool-choices";
 import { ALL_SKILLS, STANDARD_LANGUAGES } from "@/lib/content/mechanics";
 import { KNOWN_TOOLS } from "@/lib/srd/feat-grant-text";
@@ -410,6 +411,14 @@ export function subclassGrants(
   for (const pick of features ? optionTraining(named, features) : []) {
     grants.push({ name: pick.name, classId: pick.classId, subclass: pick.subclass, level: pick.level, spec: specOf({ pickSkills: pick.pickSkills, skillsFrom: pick.skillsFrom }), optional: true });
   }
+  // A warlock's Book of Ancient Secrets: two 1st-level rituals of any list,
+  // written in the Book of Shadows (ritual-book.ts, issue #1769). No door
+  // asked for them, so the invocation was a line on the sheet. They may
+  // wait: a warlock who took it before owes them.
+  const warlock = named.find((entry) => textKey(entry.id ?? "") === "warlock");
+  if (warlock && features && holdsAncientSecrets({ features: [...features] })) {
+    grants.push({ name: ANCIENT_SECRETS, classId: warlock.id, subclass: "", level: warlock.level, spec: { ...specOf({}), taught: ancientSecretsSpells() }, optional: true });
+  }
   const entries = named.map((entry) => ({ id: entry.id, subclass: entry.subclass, level: entry.level }));
   for (const pick of features ? subclassChoiceTraining(entries, features, extras) : []) {
     grants.push({
@@ -422,6 +431,16 @@ export function subclassGrants(
     });
   }
   return grants;
+}
+
+// The grants that teach spells, as featSpellGrants takes a feat's: a ritual
+// book's two, and the cantrip a pack subclass's training feature also gives
+// (the Wind Domain's mage hand), which was read from its text and written
+// nowhere.
+export function taughtByGrants(grants: SubclassGrant[]): FeatSpellInput["feats"] {
+  return grants
+    .filter((grant) => featSpellsAnything(grant.spec.taught))
+    .map((grant) => ({ name: grant.name, desc: "", spec: grant.spec.taught, ...(grant.optional ? { mayWait: true } : {}) }));
 }
 
 // The grants as they fall on a character already trained some other way
@@ -571,7 +590,9 @@ export function subclassFixedTraining(grants: SubclassGrant[]): { armor: string[
 // so a Lore bard companion reaches level 3 with its three skills rather than
 // being refused for want of a player to choose them. A pick the request
 // already names is kept.
-export function autoSubclassPicks(grants: SubclassGrant[], held: Proficiencies, choices: FeatChoices = {}): FeatChoices {
+// `spells`: the spells the character holds, so a ritual book opens with two
+// it could not cast already.
+export function autoSubclassPicks(grants: SubclassGrant[], held: Proficiencies, choices: FeatChoices = {}, spells: readonly string[] = []): FeatChoices {
   let out: FeatChoices = { ...choices };
   const has = (list: string[], entry: string) => list.some((value) => textKey(value) === textKey(entry));
   const skills = [...held.skills];
@@ -612,6 +633,11 @@ export function autoSubclassPicks(grants: SubclassGrant[], held: Proficiencies, 
       if (target) {
         fill(shared as "skills" | "languages" | "tools", spec[shared as "skills" | "languages" | "tools"] + spec.any, target.pool, target.own);
       }
+    }
+    const taught = spec.taught;
+    if (taught.ritualBook && taught.spellLevel === 1 && !taught.lists.length) {
+      const named = (picks.spells ?? []).filter(Boolean);
+      picks.spells = [...named, ...FIRST_RITUALS.filter((name) => !has([...named, ...spells], name))].slice(0, taught.spells);
     }
     if (Object.keys(picks).length) {
       out = withFeatChoice(out, grant.name, picks);

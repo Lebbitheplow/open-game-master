@@ -148,7 +148,9 @@ export async function dispatchAdjudication(
   // Their owners' creatures come along (pet-walk.ts), and what that drew is
   // told with the call that drew it.
   const { notes } = settleBoard(context.campaign.id);
-  return landed.length || notes.length ? { ...result, ...(landed.length ? { answersLanded: landed } : {}), ...(notes.length ? { petsOnTheWay: notes } : {}) } : result;
+  return landed.length || notes.length
+    ? { ...result, ...(landed.length ? { answersLanded: landed } : {}), ...(notes.length ? { petsOnTheWay: notes } : {}) }
+    : result;
 }
 
 async function dispatchCall(

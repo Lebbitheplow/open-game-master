@@ -597,6 +597,11 @@ try {
   {
     const game = table("Ran ahead", harrowmere());
     const call = (name, args) => ({ name, rawArguments: text(args) });
+    // Somebody written down is not somebody met: noted from the boat, with the
+    // party nowhere near her beat, she ticks nothing of it.
+    const noted = call("set_npc", { name: "Vesh", attitude: "indifferent" });
+    assert.deepEqual(await tickWaypointsFromCalls(game.id, [noted], { accepted: new Set([noted]) }), []);
+    assert.deepEqual(ticks(game.arc(), 4), [false, false]);
     // Chapter 4 of the run, with the plan still on the row out to the gates.
     const side = call("move_party", { name: "A dry side-chamber" });
     const vesh = call("set_npc", { name: "Vesh", attitude: "indifferent" });
@@ -840,8 +845,11 @@ try {
     // The course check may find the saga settled, but not over a choice
     // still in the players' hands.
     const game = table("Settled, or asked", harrowmere());
-    const settled = { course: () => ({ antagonist: "defeated", stakes: "settled", acts: [], note: "The Tidefather is bound." }) };
+    const bound = "The Tidefather sinks back beneath the drowned chapel, bound once more.";
+    const saved = "The ward holds, and nobody on the shore walks into the water again.";
+    const settled = { course: () => ({ antagonist: "defeated", antagonistQuote: bound, stakes: "settled", stakesQuote: saved, acts: [], note: "The Tidefather is bound." }) };
     play(game, 18);
+    say(game.id, "dm", `${bound} ${saved}`);
     say(game.id, "player", "We hold the line.", game.sheetId);
     say(game.id, "dm", "The bell hangs still. Does the party bind the Tidefather again under the chapel, or let the lake keep him?");
     fresh(settled);

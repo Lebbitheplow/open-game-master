@@ -21,6 +21,7 @@ import { oneSceneMove, type OneScene } from "@/lib/dm/same-site";
 import {
   awayIdsOf,
   cutDue,
+  cutOwed,
   EVERYONE,
   inScene,
   moveGroups,
@@ -29,6 +30,7 @@ import {
   parseParting,
   partingBlock,
   partingReading,
+  regroup,
   restCredit,
   sceneLines,
   sceneRefusal,
@@ -71,7 +73,7 @@ export function isUnnamedPlace(name: string): boolean {
 // The party in play, as a split counts it: its fielded, living characters
 // and the companions with them (party-budget.ts). A summoned creature goes
 // with whoever called it.
-function members(campaign: Campaign, sheets?: CharacterSheet[]): CharacterSheet[] {
+export function members(campaign: Campaign, sheets?: CharacterSheet[]): CharacterSheet[] {
   return fightingParty(campaign, sheets).filter((sheet) => !sheet.summon);
 }
 
@@ -305,11 +307,52 @@ export function planPartyMove(campaign: Campaign, refs: unknown, to: string, fro
   return outcome.wasSplit || outcome.split ? { outcome, to, from: outcome.stayedAt, byPerson, undo: all && samePlaceName(to, from) } : null;
 }
 
-// A place a mistaken split made, taken off the map: nothing of the story
+// The record put right rather than a walk (place-correction.ts): the scene
+// is at `to` with those named, and whoever the record already has waiting
+// there. Unlike a move, nobody's own words bring them along: whoever steers
+// the story has said who is there. Null while the party is together.
+export function planCorrection(campaign: Campaign, who: readonly string[], to: string, from: string): PartyMove | null {
+  const outcome = moveGroups({
+    away: getParty(campaign.id).away,
+    members: members(campaign).map((sheet) => sheet.id),
+    from: from || UNNAMED_PLACE,
+    to,
+    named: who,
+    ...heardSeqs(campaign.id, true),
+    now: getClock(campaign.id).instant,
+  });
+  return outcome.wasSplit || outcome.split ? { outcome, to, from: outcome.stayedAt, byPerson: true } : null;
+}
+
+// Some of the party put where they really are, with the scene left where it
+// is. Returns the places that leaves nobody of the party at.
+export function correctAway(campaign: Campaign, who: readonly string[], to: string): string[] {
+  const { away: before, cut } = getParty(campaign.id);
+  const { away, emptied } = regroup({
+    away: before,
+    members: members(campaign).map((sheet) => sheet.id),
+    who,
+    to,
+    heard: heardSeqs(campaign.id, true).heard,
+    now: getClock(campaign.id).instant,
+    owed: cutOwed(listRecentMessages(campaign.id, 60), cut),
+  });
+  const gone = awayIdsOf(away);
+  updateParty(campaign.id, (current) => ({
+    ...current,
+    parting: null,
+    away,
+    // Whoever has left the scene again is owed nothing in it.
+    cut: current.cut && { ...current.cut, from: Object.fromEntries(Object.entries(current.cut.from).filter(([id]) => !gone.has(id))) },
+  }));
+  return emptied;
+}
+
+// A place a mistaken split or correction made, taken off the map: nothing of the story
 // stands on it (no part of it is a place, nobody is recorded there, no shop
 // is kept there) and the party is not at it. A run's false "Through the
 // door" stayed on the map, in every later prompt and in the export.
-function unmakePlaces(campaign: Campaign, ids: readonly string[]): string[] {
+export function unmakePlaces(campaign: Campaign, ids: readonly string[]): string[] {
   const gone: string[] = [];
   for (const id of ids) {
     const place = getLocation(id);
@@ -373,13 +416,14 @@ export function settlePartyMove(campaign: Campaign, move: PartyMove, madeId: str
   const handed = !move.byPerson && Boolean(currentTurnId());
   const waiting = came && handed ? waitingLines(campaign.id, outcome.arrived, roster) : [];
   const clock = getClock(campaign.id).instant;
-  const madeBefore = getParty(campaign.id).made;
+  const { made: madeBefore, cut: cutBefore } = getParty(campaign.id);
+  const owed = Object.fromEntries(Object.entries(cutOwed(listRecentMessages(campaign.id, 60), cutBefore)).filter(([id]) => !gone.has(id)));
   const party = updateParty(campaign.id, (current) => ({
     ...current,
     // Whatever the players' words asked of this turn is recorded now.
     parting: null,
     away: outcome.away,
-    cut: came && at ? { at, from: handed ? {} : outcome.arrived, behind: outcome.behind, clock } : current.cut,
+    cut: came && at ? { at, from: handed ? {} : { ...owed, ...outcome.arrived }, behind: outcome.behind, clock } : current.cut,
     // A place this move made while the party is apart is one only some of
     // them went to; once they are together it is a place like any other.
     made: outcome.split ? [...new Set([...current.made, ...(madeId ? [madeId] : [])])] : [],

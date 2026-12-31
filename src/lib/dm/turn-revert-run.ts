@@ -10,6 +10,7 @@ import { listSheets, patchSheet } from "@/lib/db/sheets";
 import { regainedSettle } from "@/lib/dm/vitals-logic";
 import { liveTurnChanges } from "@/lib/db/turn-changes";
 import { forgetTurnItemCasts } from "@/lib/db/item-cast-credits";
+import { forgetTurnFeatureTeleports } from "@/lib/dm/feature-teleport";
 import { listKeptRows, REVERT_WINDOW_TURNS, revertWindowStart, turnHasKeptRows } from "@/lib/db/turn-rows";
 import { describeInstant } from "@/lib/dm/calendar";
 import { floorWithoutDeparted } from "@/lib/dm/departed-floor";
@@ -129,6 +130,7 @@ export function runTurnRevert(
     // open to be answered again (the refund and the spend are its audit rows).
     forgetTurnAnswers(campaignId, turnId);
     forgetTurnItemCasts(campaignId, turnId);
+    forgetTurnFeatureTeleports(turnId);
     // After the sheets, so what their undo wrote to the clock (a long rest
     // forgotten) is kept, and before the turn's rows are marked taken back:
     // the clock as the turn found it is read from them (clock.ts).

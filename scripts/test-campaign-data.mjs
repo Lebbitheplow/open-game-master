@@ -58,6 +58,20 @@ await test("a split is told by who stood where, after which fight, and where the
   ]);
 });
 
+await test("a record put right corrects the split already told, and is no new parting", () => {
+  const splits = splitsFrom(
+    [
+      { at: "2026-01-01T11:00", line: { kind: "split", went: ["a", "b"], to: "Mill", stayed: ["c"], from: "Docks" } },
+      { at: "2026-01-01T11:05", line: { kind: "corrected", who: ["c"], to: "Tower" } },
+      { at: "2026-01-01T13:00", line: { kind: "together", to: "Mill" } },
+      { at: "2026-01-01T14:00", line: { kind: "corrected", who: ["c"], to: "Docks" } },
+    ],
+    [],
+    place,
+  );
+  assert.deepEqual(splits, [{ afterFight: null, groups: [{ heroes: ["a", "b"], place: place("Mill") }, { heroes: ["c"], place: place("Tower") }], metAt: place("Mill") }]);
+});
+
 await test("what somebody said is kept once, latest last, and an unseen square is blank", () => {
   assert.deepEqual(lastSaid(["One.", "Two.", " One. ", "", "Three."], 2), ["One.", "Three."]);
   assert.equal(seenTerrain(".#~.", new Set([0, 2])), ". ~ ");

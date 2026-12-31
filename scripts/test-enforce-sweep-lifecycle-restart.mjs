@@ -82,6 +82,7 @@ const REGISTRY = {
   "chapter-upkeep.ts:__odmChapterSeals": { kind: PLUMBING, what: "whether the table was already shown an act's end when its chapter was sealed: empty, the End of Act card may show a second time" },
   "arc.ts:__odmBeatClaims": { kind: PLUMBING, what: "the last complete_beat claim the act's record answered at each table: empty, the same claim is read against the record once more" },
   "chronal-shift.ts:__odmArmedShifts": { kind: PLUMBING, what: "armed only while one call runs" },
+  "after-roll-settle.ts:saidIn": { kind: PLUMBING, what: "the lines saying what the server applied at a roll, kept only until the call that rolled answers: the spend and the roll are stored, and empty, only the line to the GM is lost" },
   "claims.ts:__odmReaderReplies": { kind: PLUMBING, what: "a cache of reader replies" },
   "reader-call.ts:__odmReaderOpenings": { kind: PLUMBING, what: "which instructions a table's last read opened with, for the server's prompt cache" },
   "item-claims.ts:__odmItemReadings": { kind: PLUMBING, what: "a cache of the hand-off read's replies: empty, a passage is read again" },

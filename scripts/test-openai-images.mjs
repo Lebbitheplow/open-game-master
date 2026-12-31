@@ -34,7 +34,7 @@ for (const name of [
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { generateOpenAiImage, openAiImagesConfigured } = await import("../src/lib/openai-images.ts");
+const { editOpenAiImage, generateOpenAiImage, openAiEditsReady, openAiImagesConfigured } = await import("../src/lib/openai-images.ts");
 const { pickImageSize, readSupportedSizes } = await import("../src/lib/openai-image-size-logic.ts");
 const { imageProducerReady } = await import("../src/lib/image-generate.ts");
 const { saveGlobalConfig } = await import("../src/lib/db/app-settings.ts");
@@ -375,6 +375,48 @@ await asyncTest("a refusal that names its field is not taken for a size", async 
   };
   await assert.rejects(() => draw("landscape"), /^Error: OpenAI image generation failed: Invalid prompt\.$/);
   assert.deepEqual(genericSizes, ["1536x1024"]);
+});
+
+// ---- OpenRouter: asked for what each model lists, never for pixels ----
+
+// Many of its models refuse a size in pixels, and it has no edit door
+// (issue 1766; its docs and list, read 2026-12-30).
+const routed = [];
+const painter = (id, extra = {}) => ({
+  id,
+  architecture: { input_modalities: ["text", "image"], output_modalities: ["image"] },
+  supported_parameters: { aspect_ratio: { type: "enum", values: ["1:1", "2:3", "3:2"] }, resolution: { type: "enum", values: ["1K", "2K"] }, ...extra },
+});
+globalThis.fetch = async (url, init) => {
+  if (!init?.method) {
+    return Response.json({ data: [painter("meta/muse-image-2", { input_references: { type: "range", min: 0, max: 10 } }), painter("acme/words-only")] });
+  }
+  routed.push({ url: String(url), body: JSON.parse(init.body) });
+  return Response.json({ data: [{ b64_json: PIXEL.toString("base64") }] });
+};
+
+await asyncTest("a picture from OpenRouter is asked for by shape, and described at the size that came back", async () => {
+  // The address as people type it, without its version.
+  saveGlobalConfig({ images: { openaiBaseUrl: "https://openrouter.ai/api", openaiModel: "meta/muse-image-2" } });
+  const picture = await draw("portrait");
+  assert.deepEqual(routed, [
+    { url: "https://openrouter.ai/api/v1/images/generations", body: { model: "meta/muse-image-2", prompt: "a quiet harbor", aspect_ratio: "2:3", resolution: "1K" } },
+  ]);
+  assert.deepEqual([picture.width, picture.height], [1, 1]);
+});
+
+await asyncTest("a picture is changed there by sending it along, and a model that takes none is asked once", async () => {
+  routed.length = 0;
+  const change = () => editOpenAiImage({ prompt: "the door is open", mode: "fast", aspect: "square", source: PIXEL });
+  await change();
+  assert.equal(routed[0].url, "https://openrouter.ai/api/v1/images/generations");
+  assert.deepEqual(routed[0].body.input_references, [{ type: "image_url", image_url: { url: `data:image/png;base64,${PIXEL.toString("base64")}` } }]);
+  assert.equal(openAiEditsReady(), true);
+  saveGlobalConfig({ images: { openaiModel: "acme/words-only" } });
+  assert.equal(openAiEditsReady(), true, "not known yet");
+  await assert.rejects(change, /takes no picture to work from/);
+  assert.equal(routed.length, 1, "nothing was sent, so nothing was billed");
+  assert.equal(openAiEditsReady(), false);
 });
 
 globalThis.fetch = realFetch;

@@ -46,7 +46,7 @@ import { grantedSkillSources } from "./reconcile";
 import { authoredFeatDesc, tableFeat } from "@/lib/srd/feat-effects";
 import { useContentCampaign } from "@/lib/content-scope";
 import { applyFeatGrants, featGrantSpec, type FeatGrantSpec } from "@/lib/srd/feat-grants";
-import { applySubclassTraining, grantsForHeldTraining, subclassGrants } from "@/lib/srd/subclass-training";
+import { applySubclassTraining, grantsForHeldTraining, subclassGrants, taughtByGrants } from "@/lib/srd/subclass-training";
 import { featSpellGrants, featSpellNames } from "@/lib/srd/feat-spells";
 import { expandBackgroundGear } from "@/lib/srd/gear-choices";
 import { repeatedToolChoice, splitToolGrants, type ToolChoice } from "@/lib/srd/tool-choices";
@@ -176,7 +176,8 @@ export type CasterDesk = {
   spellStyle: SpellStyle | null;
   spellbookAdvice: number | null;
   racialCantrips: string[];
-  featSpells: { cantrips: string[]; spells: string[] };
+  // `rituals`: the ones in a ritual book, no part of the spells known.
+  featSpells: { cantrips: string[]; spells: string[]; rituals: string[] };
   chosenCantrips: string[];
   chosenSpells: string[];
   chosenPrepared: string[];
@@ -267,7 +268,7 @@ function casterDeskOf(
     spellStyle,
     spellbookAdvice: spellStyle === "spellbook" ? spellbookAllowance(level) : null,
     racialCantrips: [],
-    featSpells: { cantrips: [], spells: [] },
+    featSpells: { cantrips: [], spells: [], rituals: [] },
     chosenCantrips: lists.cantrips.filter((name) => !free.has(textKey(name))),
     chosenSpells,
     chosenPrepared: spellStyle === "spellbook" ? lists.bookPrepared.filter((name) => book.has(textKey(name))) : chosenSpells,
@@ -1148,18 +1149,19 @@ export function useBuilderDerived({
     });
   }, [race, effectiveLevel, racialCantripPicks]);
   // The spells the feats teach (src/lib/srd/feat-spells.ts) are known the
-  // same way: shown granted, left out of the class's counts.
+  // same way: shown granted, left out of the class's counts. So are the ones a
+  // class or subclass feature teaches (a pack domain's cantrip).
   const featSpells = useMemo(
     () =>
       featSpellNames(
         featSpellGrants({
-          feats: featNames.map((name) => ({ name, desc: featDescOf(name) })),
+          feats: [...featNames.map((name) => ({ name, desc: featDescOf(name) })), ...taughtByGrants(subclassTraining)],
           choices: featChoices,
           raisedAbility: () => null,
           strict: false,
         }).grants,
       ),
-    [featNames, featDescOf, featChoices],
+    [featNames, featDescOf, featChoices, subclassTraining],
   );
   // A subclass's own cantrips (the Light Domain's light) are known on top
   // of the class's count too (src/lib/srd/spell-prep.ts grantedCantripsOf).

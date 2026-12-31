@@ -24,6 +24,8 @@ import { sheetNamesById } from "@/lib/db/sheets";
 import { normalizeReach, powerWords } from "@/lib/dm/faction-logic";
 import { ruledSentence } from "@/lib/world/ruler-logic";
 import { rulerReader } from "@/lib/world/ruler";
+import { subjectSentence } from "@/lib/world/subject-logic";
+import { culturesSaid, cultureTies } from "@/lib/worldforge/culture-ties";
 
 // search_lore: the DM's world-knowledge search. One query runs against
 // every canon source at once: the lead's world lore entries, the
@@ -349,6 +351,39 @@ function worldForgeCandidates(campaignId: string, category: string): LoreCandida
     const ruler = rulerAt(entity.id);
     return ruler?.open && !ruler.faction.hidden ? said : `(secretly: ${said})`;
   };
+  // Whose culture a Cast member or a group is of, where they are from and
+  // whose subject they are (the factions design, step 5): facts no field or
+  // article says, told only to a search that finds the entry. What the world
+  // does not know (a hidden tie, a ruler nobody has heard of, a culture's
+  // entry or a place kept from the players) is a secret, and a land that is
+  // retired is history the world no longer holds to, so it is not told.
+  const secretly = (said: string) => (said ? `(secretly: ${said})` : "");
+  let facts: { linksFrom: Map<string, typeof doc.links>; cultures: Map<string, (typeof entities)[number]>; names: Map<string, string>; places: Map<string, (typeof entities)[number]> } | null = null;
+  const belongs = (entity: (typeof entities)[number]): string => {
+    if (entity.shelf !== "npc" && (entity.shelf !== "faction" || entity.table.god)) return "";
+    if (!facts) {
+      facts = { linksFrom: new Map(), cultures: new Map(), names: new Map(entities.map((other) => [other.ref, other.name])), places: new Map(entities.filter((other) => other.shelf === "location").map((other) => [other.name, other])) };
+      for (const link of doc.links) facts.linksFrom.set(link.from, [...(facts.linksFrom.get(link.from) ?? []), link]);
+      for (const other of entities) {
+        if (other.shelf === "lore" && other.table.category === "culture" && canonAdmits(other.entry.canon, "play")) facts.cultures.set(other.ref, other);
+      }
+    }
+    const { linksFrom, cultures, names, places } = facts;
+    const nameOf = (ref: string) => names.get(ref) ?? "";
+    const culture = culturesSaid(cultureTies(linksFrom.get(entity.ref) ?? [], entity.ref, nameOf, (ref) => cultures.has(ref)).map((tie) => (cultures.get(tie.to)?.table.visibility === "dm" ? { ...tie, hidden: true } : tie)), nameOf);
+    const { homeland: from, subjectByHomeland, subjectByHome } = entity.table;
+    const land = places.get(String(from ?? ""));
+    const seat = places.get(String(subjectByHomeland ?? subjectByHome ?? ""));
+    const unknown = (place: typeof land) => Boolean(place?.table.hidden && !place.table.visited && !place.table.here);
+    const homeland = land && canonAdmits(land.entry.canon, "play") ? `Homeland: ${from}.` : "";
+    const subject = seat && canonAdmits(seat.entry.canon, "play") ? subjectSentence(entity.table) : "";
+    return [
+      culture.open,
+      secretly(culture.secret),
+      entity.table.homelandSecret || unknown(land) ? secretly(homeland) : homeland,
+      entity.table.subjectSecret || unknown(seat) ? secretly(subject) : subject,
+    ].filter(Boolean).join(" ");
+  };
   for (const entity of entities) {
     if (!canonAdmits(entity.entry.canon, "play") || !inCategory(entity.shelf)) {
       continue;
@@ -362,7 +397,7 @@ function worldForgeCandidates(campaignId: string, category: string): LoreCandida
       entity.shelf === "location" ? ruled(entity)
       : entity.shelf === "faction" && entity.table.reach ? `${powerWords({ power: Number(entity.table.power), reach: normalizeReach(entity.table.reach) })}.`
       : "";
-    const body = [article, fields, kept, entity.entry.hiddenTruth ? `(secretly: ${entity.entry.hiddenTruth})` : ""].filter(Boolean).join(" ");
+    const body = [article, fields, kept, belongs(entity), entity.entry.hiddenTruth ? `(secretly: ${entity.entry.hiddenTruth})` : ""].filter(Boolean).join(" ");
     if (!body.trim()) {
       continue;
     }

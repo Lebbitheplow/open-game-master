@@ -18,7 +18,7 @@ import type { CharacterSheet, EquipmentItem } from "@/lib/schemas/sheet";
 import { acBreakdownFor } from "@/lib/srd";
 import { subclassSpellsFor } from "@/lib/srd/features";
 import type { CastingTime, SpellFacts } from "@/lib/srd/spell-facts";
-import { casterViewsOf, notReadyReason, spellbookOf } from "@/lib/srd/spell-prep";
+import { casterViewsOf, notReadyReason, spellbookOf, spellOnCasterList } from "@/lib/srd/spell-prep";
 import { wearsUntrainedArmor } from "@/lib/srd/armor";
 import { matchWeapon } from "@/lib/srd/weapons";
 import { spendAction, type TurnBudget } from "@/lib/dm/action-budget";
@@ -26,6 +26,7 @@ import { spendActionCast } from "@/lib/dm/ar-ws-cantrip-attack";
 import { masteredSpell, pactLevelFor } from "@/lib/dm/cast-slot-choice";
 import { toolError, type ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
+import { writtenRituals } from "@/lib/srd/ritual-book";
 import { beastShapeMaterialProblem } from "@/lib/dm/mt-srd-druid";
 import { subtleSpellPaid } from "@/lib/dm/mt-srd-metamagic-logic";
 import { hasItemTag } from "@/lib/srd/item-tags";
@@ -131,7 +132,7 @@ export function spellHeldProblem(
   // sorcerer-cleric is cast from a slot. A spell without the ritual tag
   // falls through, and ritualProblem names that.
   if (options.ritual && facts?.ritual) {
-    const ritual = ritualHolderProblem(sheet, views, names, facts.name, options.extras);
+    const ritual = ritualHolderProblem(sheet, views, names, facts.name, facts, options.extras);
     if (ritual !== undefined) {
       return ritual;
     }
@@ -158,8 +159,8 @@ export function spellHeldProblem(
   // A spell the rules know that the caster lacks is the game saying no; a
   // name nobody knows (a typo, another language) is the call's to fix.
   return (
-    notReadyReason(casting, facts?.name ?? spell) ??
-    notReadyReason(casting, spell) ??
+    notReadyReason(casting, facts?.name ?? spell, sheet.class) ??
+    notReadyReason(casting, spell, sheet.class) ??
     // A feature sent as a spell (Lay on Hands), or a spell they carry a
     // scroll of: the tool that takes it (sheet-name-logic.ts).
     castElsewhere(sheet, spell, facts?.name ?? null) ??
@@ -309,6 +310,7 @@ function ritualHolderProblem(
   views: ReturnType<typeof casterViewsOf>,
   names: Set<string>,
   spell: string,
+  facts: SpellFacts | null,
   extras?: SubclassExtras,
 ): ToolError | null | undefined {
   const ritualViews = views.filter((view) => RITUAL_CASTERS.has(view.classId.trim().toLowerCase()));
@@ -321,6 +323,14 @@ function ritualHolderProblem(
   // SRD 5.1, Pact of the Chain: "You learn the find familiar spell and can
   // cast it as a ritual."
   if (pactRitualOf(sheet, spell) && views.some(holds)) {
+    return null;
+  }
+  // SRD 5.1, Book of Ancient Secrets: "You can also cast a warlock spell you
+  // know as a ritual if it has the ritual tag." A warlock spell is one on
+  // the warlock's list or their patron's, not one a feat taught.
+  const warlockSpell = (view: (typeof views)[number]) =>
+    textKey(view.classId) === "warlock" && holds(view) && (!facts || spellOnCasterList(view, facts) || hasName(spellsGivenTo(view, extras), names));
+  if (holdsFeat(sheet, "book of ancient secrets") && views.some(warlockSpell)) {
     return null;
   }
   const book = holdsFeat(sheet, "ritual caster") || holdsFeat(sheet, "book of ancient secrets");
@@ -337,6 +347,12 @@ function ritualHolderProblem(
   }
   if (book) {
     return { error: `${spell} is not written in ${sheet.name}'s ritual book, so it cannot be cast as a ritual. It goes in the book first (a ritual of a level they can cast, found and copied), or it is cast from a slot.`, refused: "rules" };
+  }
+  // Rituals paid for stay written once the invocation is given up, and nothing
+  // casts them. Told only that they are cast as rituals, a GM sent ritual true
+  // and was told so again.
+  if (hasName(writtenRituals(sheet), names)) {
+    return { error: `${spell} is written in ${sheet.name}'s ritual book, and nothing they have now lets them cast from it: that takes Book of Ancient Secrets or Ritual Caster. It cannot be cast.`, refused: "rules" };
   }
   return undefined;
 }

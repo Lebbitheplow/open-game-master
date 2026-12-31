@@ -139,10 +139,63 @@ export function probes(rig, shared) {
       assert.equal(before - left(glamour(), "bardic_inspiration"), 1);
     },
     "mantle-range": async () => {
+      const { deriveHand, FRESH_TURN } = await import("../../src/lib/battlemap/hand.ts");
+      const { ownSquareFacts } = await import("../../src/lib/battlemap/view-tactics.ts");
+      const mantleCard = () =>
+        deriveHand(sheet(glamour()), FRESH_TURN, { board: ownSquareFacts(world.campaignId, world.encounter(), sheet(glamour())) }).find((entry) => entry.intent.card === "feature" && entry.intent.resourceId === "Mantle of Inspiration");
       await stage(glamour(), { others: [friend()] });
       kit.place(friend().id, 5, 19);
       const out = await spend(glamour(), "Mantle of Inspiration", { targetCharacterIds: [friend().id] });
       assert.ok(!out.ok || sheet(friend()).tempHp === 0, `the friend ${rig.feetBetween(glamour(), friend())} feet away gained ${sheet(friend()).tempHp}`);
+      // "Creatures you can see": a friend in reach the bard cannot see
+      // (invisible) gains nothing and is named, alone or beside a friend the
+      // bard sees, who gains theirs; seen again, they gain it. With nobody the
+      // bard sees, the spend is refused with nothing spent and the card is shut.
+      await stage(glamour(), { others: [friend()] });
+      world.patch(friend().id, { tempHp: 0, conditions: ["invisible"], conditionMeta: { invisible: { rounds: 10 } } });
+      const held = left(glamour(), "bardic_inspiration");
+      const none = await spend(glamour(), "Mantle of Inspiration", {});
+      assert.equal(sheet(friend()).tempHp, 0, `a friend the bard cannot see (invisible) gained ${sheet(friend()).tempHp}: ${JSON.stringify(none).slice(0, 200)}`);
+      assert.equal(none.ok, false, "a mantle over nobody was taken");
+      assert.match(none.error, new RegExp(`not seen: ${sheet(friend()).name}`), "the refusal does not say who is not seen");
+      assert.deepEqual([held - left(glamour(), "bardic_inspiration"), Boolean(budget()?.bonusUsed)], [0, false], "the refusal spent the die or the bonus action");
+      assert.match(mantleCard().disabled ?? "", /none in reach/, "the Hand offers a mantle the spend refuses");
+      await stage(glamour(), { others: [friend(), valor()] });
+      world.patch(friend().id, { tempHp: 0, conditions: ["invisible"], conditionMeta: { invisible: { rounds: 10 } } });
+      world.patch(valor().id, { tempHp: 0 });
+      const mixed = await spend(glamour(), "Mantle of Inspiration", {});
+      assert.equal(mixed.ok, true, mixed.error);
+      assert.deepEqual([sheet(friend()).tempHp, sheet(valor()).tempHp > 0], [0, true], "the unseen friend gained, or the seen one did not");
+      assert.match(JSON.stringify(mixed.result ?? mixed), /not seen by [^"]*, so left out/, "the result does not say who was left out");
+      await stage(glamour(), { others: [friend()] });
+      world.patch(friend().id, { tempHp: 0, conditions: [], conditionMeta: {} });
+      const seen = await spend(glamour(), "Mantle of Inspiration", {});
+      assert.equal(seen.ok, true, seen.error);
+      assert.ok(sheet(friend()).tempHp > 0, "the same friend, seen, gained nothing");
+      // The Hand: the card names no creature (the engine takes the ones in
+      // reach the bard sees), so it offers no unseen one.
+      kit.freshTurn();
+      const card = mantleCard();
+      assert.deepEqual([card.target, card.disabled], ["none", null]);
+      // More friends in reach than the bard's Charisma modifier: the one named
+      // is among them, the rest are the nearest, and the result says who went
+      // without; one the bard cannot see is refused by name.
+      const crowd = Array.from({ length: MOD.cha + 1 }, (_, at) => holder("bard", "College of Valor", 3, {}, `crowd ${at + 1}`));
+      await stage(glamour(), { others: [...crowd, friend()] });
+      kit.place(friend().id, 4, 5);
+      crowd.forEach((ally, at) => {
+        kit.place(ally.id, 5, 6 + at);
+        world.patch(ally.id, { tempHp: 0, conditions: [], conditionMeta: {} });
+      });
+      world.patch(friend().id, { tempHp: 0, conditions: ["invisible"], conditionMeta: { invisible: { rounds: 10 } } });
+      const last = crowd.at(-1);
+      const hidden = await spend(glamour(), "Mantle of Inspiration", { targetCharacterId: friend().id });
+      assert.equal(hidden.ok, false, "an unseen friend was taken by name");
+      const given = await spend(glamour(), "Mantle of Inspiration", { targetCharacterId: last.id });
+      assert.equal(given.ok, true, given.error);
+      const without = crowd.at(-2);
+      assert.deepEqual(crowd.filter((ally) => !sheet(ally).tempHp).map((ally) => ally.id), [without.id], "the one named, then the nearest");
+      assert.match(given.result.passedOver ?? "", new RegExp(sheet(without).name), "the result does not say who went without");
     },
     "mantle-ladder": async () => {
       for (const [level, temp] of [[3, 5], [5, 8], [10, 11], [15, 14]]) {

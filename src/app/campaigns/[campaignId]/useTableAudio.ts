@@ -19,6 +19,7 @@ export function useTableAudio(state: CampaignState) {
     state.ambienceSting,
     Boolean(state.campaign?.gameSettings?.ambienceEnabled),
     state.scare?.sting ?? "",
+    { campaignId: state.campaign?.id ?? "", steers: state.caps.steersStory },
   );
   const duckAmbience = ambience.setDucked;
   useEffect(() => {

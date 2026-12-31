@@ -2,6 +2,8 @@ import { forgetKeptState } from "@/lib/dm/kept-state";
 import { sweepAwayFromRestored } from "@/lib/db/departures";
 import { getDatabase, nowIso } from "@/lib/db/core";
 import { forgetCampaignItemCasts } from "@/lib/db/item-cast-credits";
+import { forgetFeatureTeleports } from "@/lib/dm/feature-teleport";
+import { listSheets } from "@/lib/db/sheets";
 import { allocateSeq, getCampaignById } from "@/lib/db/campaigns";
 import { insertCampaignMessage, listRecentMessages } from "@/lib/db/messages";
 import { markRolledBack, recordRollbackCorrections } from "@/lib/db/turn-ledger";
@@ -245,6 +247,7 @@ function rollbackNow(
     // A spell an item paid for and nobody cast belongs to the timeline that
     // no longer happened (src/lib/db/item-cast-credits.ts).
     forgetCampaignItemCasts(campaignId);
+    forgetFeatureTeleports(listSheets(campaignId).map((sheet) => sheet.id));
     db.prepare(`DELETE FROM dm_whispers WHERE campaign_id = ? AND created_at > ?`).run(
       campaignId,
       capturedAt,

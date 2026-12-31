@@ -2,7 +2,7 @@
 // the user as a download. Kept apart from the builder so the pdf-lib layout
 // stays environment-agnostic while this half touches the DOM.
 
-import { downloadBlob } from "@/lib/download";
+import type { MadePdf } from "@/lib/book/book-download";
 import type { PdfCharacter } from "./character-sheet-pdf";
 import { slugOf } from "@/lib/language/text-logic";
 
@@ -76,10 +76,12 @@ export async function characterSheetPdfBlob(character: PdfCharacter): Promise<Bl
   return new Blob([bytes.slice()], { type: "application/pdf" });
 }
 
-export function characterSheetPdfName(character: PdfCharacter): string {
+function characterSheetPdfName(character: PdfCharacter): string {
   return `${[slugOf(character.name), "character-sheet"].filter((part) => part !== "").join("-")}.pdf`;
 }
 
-export async function downloadCharacterSheetPdf(character: PdfCharacter): Promise<void> {
-  downloadBlob(characterSheetPdfName(character), await characterSheetPdfBlob(character));
+// The sheet with its file name, to look at and save (usePdfPreview.tsx).
+export async function characterSheetPdf(character: PdfCharacter): Promise<MadePdf> {
+  const blob = await characterSheetPdfBlob(character);
+  return { name: characterSheetPdfName(character), bytes: new Uint8Array(await blob.arrayBuffer()) };
 }

@@ -59,6 +59,7 @@ import { publishPersisted, publishWithSeq } from "@/lib/events";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { heldDieWaits, rollExtrasFor, settleHeldDie, spendRollCarriers } from "@/lib/dm/forced-save";
+import { settleRows } from "@/lib/dm/after-roll-settle";
 import { autoApplyDamageRoll, serverLandsDamageRoll } from "@/lib/dm/enemy-damage";
 import { heldInitiative, recordInitiativeRoll } from "@/lib/dm/encounter-tools";
 import { applyInitiativeRefills } from "@/lib/dm/feature-hooks";
@@ -669,6 +670,11 @@ export function handleRequestRoll(
     }
     if (settles && sheet && args.dc !== undefined) {
       outcome = settleHeldDie(campaignId, sheet.id, outcome, args.dc);
+    }
+    if (sheet && !canWait && canWaitOnRoll(args.kind) && args.kind !== "initiative" && typeof args.dc === "number") {
+      // Then a fail-turning feature of a seat with no card
+      // (after-roll-settle.ts), a mote's die that burst at the throw or not.
+      outcome = settleRows(campaign, sheet, outcome, { kind: args.kind, dc: args.dc, check: { skill: args.kind === "skill_check" ? rollSkill(flight) : null, tool: args.tool } });
     }
     // The server threw it: the dice wait on the player when something they
     // hold could change the result, or a wizard beside them could make them

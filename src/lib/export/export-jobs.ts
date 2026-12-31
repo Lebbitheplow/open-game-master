@@ -7,6 +7,7 @@ import { renderStoryDocx } from "@/lib/export/docx";
 import { renderStoryHtml } from "@/lib/export/html";
 import { renderStoryMarkdown } from "@/lib/export/markdown";
 import { renderStoryOdt } from "@/lib/export/odt";
+import { storyLook } from "@/lib/export/pdf-look";
 import { renderStoryPdf, storyPdfText } from "@/lib/export/pdf";
 import { fallbackFontsFor, loadBookFonts } from "@/lib/export/pdf-fonts";
 import { downloadSize, missingWritingWarnings, SCRIPT_NAMES } from "@/lib/export/pdf-fonts-logic";
@@ -104,7 +105,7 @@ export function cancelExportJob(job: ExportJob): void {
   }
 }
 
-async function render(doc: StoryDocument, format: DocumentFormat, job: ExportJob, t: (key: string, vars?: Record<string, string | number>) => string): Promise<Uint8Array | null> {
+async function render(campaignId: string, doc: StoryDocument, format: DocumentFormat, job: ExportJob, t: (key: string, vars?: Record<string, string | number>) => string): Promise<Uint8Array | null> {
   switch (format) {
     case "html":
       return new TextEncoder().encode(renderStoryHtml(doc));
@@ -127,6 +128,7 @@ async function render(doc: StoryDocument, format: DocumentFormat, job: ExportJob
       const pdf = await renderStoryPdf(doc, {
         fonts: await loadBookFonts(),
         fallbacks: fallback.fonts,
+        look: storyLook(campaignId),
         onProgress: (done, total) => {
           job.done = Math.round(done);
           job.total = total;
@@ -162,7 +164,7 @@ async function fileFor(request: ExportRequest, format: ExportFormat, job: Export
   job.step = format === "pdf" ? t("Setting the pages") : t("Writing the file");
   job.done = 0;
   job.total = 1;
-  const bytes = await render(doc, format, job, t);
+  const bytes = await render(request.campaignId, doc, format, job, t);
   return bytes ? { bytes, filename: exportFilename(doc, format) } : null;
 }
 

@@ -1,7 +1,8 @@
 "use client";
 
-import { Braces, Download, FileCode, FileText, FileType, Loader2, NotebookText, Printer, X, type LucideIcon } from "lucide-react";
+import { Braces, Download, Eye, FileCode, FileText, FileType, Loader2, NotebookText, Printer, X, type LucideIcon } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { usePdfPreview } from "@/components/pdf/usePdfPreview";
 import { Dialog } from "@/components/ui/Dialog";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
@@ -98,6 +99,9 @@ export function ExportDialog({
   // The job this dialog saw running: only that one downloads by itself. A
   // file finished before the dialog opened waits for a press.
   const watched = useRef<string | null>(null);
+  // The job started to be looked at first: it opens as pages instead.
+  const looking = useRef<string | null>(null);
+  const { preview, dialog: pdfDialog } = usePdfPreview();
   // Which file this dialog has handed over, for the button's words.
   const [fetched, setFetched] = useState<string | null>(null);
 
@@ -157,12 +161,20 @@ export function ExportDialog({
   useEffect(() => {
     if (job?.state === "done" && watched.current === job.id && downloaded.current !== job.id && open) {
       downloaded.current = job.id;
+      if (looking.current === job.id) {
+        preview(t("Preview"), async () => {
+          const response = await fetch(`/api/campaigns/${campaignId}/export/jobs/${job.id}/file`);
+          if (!response.ok) throw new Error(t("The file is no longer kept. Export it again."));
+          return { name: job.filename, bytes: new Uint8Array(await response.arrayBuffer()) };
+        });
+        return;
+      }
       download(campaignId, job.id);
       setFetched(job.id);
     }
-  }, [campaignId, job, open]);
+  }, [campaignId, job, open, preview, t]);
 
-  const start = useCallback(async () => {
+  const start = useCallback(async (look = false) => {
     if (!offer) return;
     const sections = offer.sections.filter((row) => row.count > 0 && !off.has(row.id)).map((row) => row.id);
     try {
@@ -186,6 +198,7 @@ export function ExportDialog({
     }
     downloaded.current = null;
     watched.current = outcome.payload.job.id;
+    looking.current = look ? outcome.payload.job.id : null;
     setJob(outcome.payload.job);
   }, [campaignId, copy, off, offer, picked, scope, t]);
 
@@ -357,13 +370,21 @@ export function ExportDialog({
               <X className="size-3.5" /> {t("Stop")}
             </KitButton>
           ) : (
+            <>
+            {picked === "pdf" ? (
+              <button type="button" className={ui.btnSecondary} disabled={!offer || !chosen.length} onClick={() => void start(true)} data-testid="story-preview">
+                <Eye className="size-4" aria-hidden="true" /> {t("Preview")}
+              </button>
+            ) : null}
             <button type="button" className={cn(ui.btnPrimary, "min-w-36")} disabled={!offer || (!asData && !chosen.length)} onClick={() => void start()}>
               <Download className="size-4" /> {job?.state === "done" ? t("Export again") : t("Export")}
             </button>
+            </>
           )}
         </div>
         {offer && !asData && !chosen.length ? <p className="text-right text-[11px] text-stone-500">{t("Tick at least one thing to put in.")}</p> : null}
       </div>
+      {pdfDialog}
     </Dialog>
   );
 }

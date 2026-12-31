@@ -12,14 +12,20 @@ export type Op =
   | { k: "line"; x1: number; y1: number; x2: number; y2: number; color: RGB; width: number; opacity?: number }
   // `rotate`: the picture is turned a quarter to the left to fill the box
   // (a wide map on an upright page); `round`: cut to a circle with a gold ring.
-  | { k: "image"; src: string; x: number; y: number; w: number; h: number; fit: "contain" | "cover"; round?: boolean; rotate?: boolean }
+  // `ring`: the ring's colour; `flip`: mirrored left to right or top to
+  // bottom, one corner piece serving all four.
+  | { k: "image"; src: string; x: number; y: number; w: number; h: number; fit: "contain" | "cover"; round?: boolean; ring?: RGB; rotate?: boolean; flip?: "x" | "y" | "xy"; opacity?: number }
+  // A square frame picture laid round a box, its rails `band` wide and
+  // `slice` of the picture (book-look-logic.ts frameCuts).
+  | { k: "frame"; src: string; x: number; y: number; w: number; h: number; band: number; slice: number }
   // `scale`: the path drawn larger or smaller about its origin (a printed
   // card shrunk to fit its page, card-pdf.ts).
   | { k: "path"; d: string; x: number; y: number; fill: RGB; opacity?: number; scale?: number };
 
 export type PageKind = "cover" | "body" | "plate";
 
-export type Page = { kind: PageKind; under: Op[]; ops: Op[]; head: string };
+// `opening`: a chapter's first page, with scenery across its top.
+export type Page = { kind: PageKind; under: Op[]; ops: Op[]; head: string; opening?: boolean };
 
 export type Geometry = {
   width: number;
@@ -37,7 +43,8 @@ export function geometryFor(size: "letter" | "a4"): Geometry {
   return { width, height, top: 58, bottom: 62, inner: 54, outer: 46, columns: 2, gutter: 20 };
 }
 
-export type BoxStyle = { fill: RGB; stroke?: RGB; pad: number; rule?: RGB; ruleWidth?: number };
+// `studs`: a small lozenge of the stroke's colour on each corner.
+export type BoxStyle = { fill: RGB; stroke?: RGB; pad: number; rule?: RGB; ruleWidth?: number; studs?: boolean };
 
 type OpenBox = { style: BoxStyle; page: number; top: number; inset: number };
 
@@ -53,6 +60,12 @@ export class Flow {
   private boxes: OpenBox[] = [];
   // Where each anchor landed, by page index.
   anchors = new Map<string, number>();
+  // Where the text may be moved on to the second column, in the order they
+  // are written: the balance of a short page is struck at one of them.
+  stops: Array<{ page: number; col: number; y: number; top: number } | null> = [];
+  // The stops, by their place in that order, that move on.
+  breaks: ReadonlySet<number> = new Set();
+  private headed: { page: number; col: number; y: number } | null = null;
   // A picture standing at the right of the column: lines beside it are set
   // narrower until the cursor passes its foot.
   aside: { page: number; col: number; foot: number; width: number } | null = null;
@@ -142,6 +155,20 @@ export class Flow {
     }
   }
 
+  // The start of a block that may open the second column.
+  stop(): void {
+    const index = this.stops.length;
+    const inside = this.boxes.length > 0 || this.aside !== null;
+    // A heading is not left at the foot of the column, away from its text.
+    const under = this.headed && this.headed.page === this.pageIndex && this.headed.col === this.col && this.headed.y - this.y < 30;
+    this.stops.push(inside || under ? null : { page: this.pageIndex, col: this.col, y: this.y, top: this.bandTop });
+    if (this.breaks.has(index) && this.col === 0) this.nextColumn();
+  }
+
+  keepWithNext(): void {
+    this.headed = { page: this.pageIndex, col: this.col, y: this.y };
+  }
+
   advance(height: number): void {
     this.y -= height;
   }
@@ -177,13 +204,13 @@ export class Flow {
   }
 
   // Lines set by book-type.ts, each moved on to the next column as needed.
-  lines(lines: Line[], leading: number, options: { indent?: number; onLine?: (index: number, baseline: number) => void } = {}): void {
+  lines(lines: Line[], leading: number, options: { indent?: number; drop?: { count: number; width: number }; onLine?: (index: number, baseline: number) => void } = {}): void {
     lines.forEach((line, index) => {
       this.need(leading);
       const baseline = this.y - leading + (leading - line.size) / 2 + line.size * 0.22;
       for (const piece of line.pieces) {
         if (!piece.text.trim()) continue;
-        this.op({ k: "text", x: this.x + (options.indent ?? 0) + piece.x, y: baseline, text: piece.text, font: piece.font, size: piece.size, color: piece.color });
+        this.op({ k: "text", x: this.x + (options.indent ?? 0) + (options.drop && index < options.drop.count ? options.drop.width : 0) + piece.x, y: baseline, text: piece.text, font: piece.font, size: piece.size, color: piece.color });
       }
       options.onLine?.(index, baseline);
       this.y -= leading;
@@ -194,16 +221,17 @@ export class Flow {
   text(
     spans: Span[],
     leading: number,
-    options: Omit<BreakOptions, "width"> & { indent?: number; keep?: number; onLine?: (index: number, baseline: number) => void } = {},
+    // `drop`: the room a drop cap takes at the start of the first lines.
+    options: Omit<BreakOptions, "width"> & { indent?: number; keep?: number; drop?: { count: number; width: number }; onLine?: (index: number, baseline: number) => void } = {},
   ): Line[] {
     const width = this.width - (options.indent ?? 0);
     const aside = this.aside && this.aside.page === this.pageIndex && this.aside.col === this.col && this.y > this.aside.foot ? this.aside : null;
-    const narrow = aside ? { count: Math.ceil((this.y - aside.foot) / leading), width: width - aside.width } : options.narrow;
+    const narrow = aside ? { count: Math.ceil((this.y - aside.foot) / leading), width: width - aside.width } : options.drop ? { count: options.drop.count, width: width - options.drop.width } : options.narrow;
     const lines = breakLines(this.faces, spans, { ...options, width, narrow });
     // Keep the first lines of a paragraph together (no lone line at the
     // foot of a column).
     this.need(leading * Math.min(lines.length, options.keep ?? 2));
-    this.lines(lines, leading, { indent: options.indent, onLine: options.onLine });
+    this.lines(lines, leading, { indent: options.indent, drop: options.drop, onLine: options.onLine });
     return lines;
   }
 
@@ -226,6 +254,11 @@ export class Flow {
     const x = this.left() + this.col * (this.columnWidth() + this.geometry.gutter) + box.inset;
     const w = this.columnWidth() - box.inset * 2;
     this.under({ k: "rect", x, y: bottomY, w, h: box.top - bottomY, fill: box.style.fill, stroke: box.style.stroke, width: box.style.stroke ? 0.6 : undefined });
+    if (box.style.studs && box.style.stroke) {
+      for (const cx of [x, x + w]) {
+        for (const cy of [bottomY, box.top]) this.under({ k: "path", d: "M 0 -2.6 L 2.6 0 L 0 2.6 L -2.6 0 Z", x: cx, y: cy, fill: box.style.stroke });
+      }
+    }
     if (box.style.rule) {
       const thick = box.style.ruleWidth ?? 2.5;
       this.under({ k: "rect", x, y: box.top - thick, w, h: thick, fill: box.style.rule });
@@ -245,6 +278,21 @@ export class Flow {
       box.top = this.y;
     }
     if (this.boxes.length) this.y -= 4;
+  }
+
+  // Which stops would level the columns of a chapter's last page, when all or
+  // most of it stands in the first. `last` is that page, and `foot` how far
+  // down its text reached.
+  balance(last: { page: number; col: number; y: number }): number | null {
+    if (this.geometry.columns === 1) return null;
+    const open = this.stops.flatMap((stop, index) => (stop && stop.page === last.page && stop.col === 0 && stop.y < stop.top - 1 ? [{ ...stop, index }] : []));
+    // Text already in the second column stays there: the page was full.
+    if (!open.length || last.col !== 0) return null;
+    const { top } = open[0];
+    const whole = top - last.y;
+    const tallest = (y: number) => Math.max(top - y, y - last.y);
+    const best = open.reduce((a, b) => (tallest(b.y) < tallest(a.y) ? b : a));
+    return whole > 90 && tallest(best.y) < whole * 0.85 ? best.index : null;
   }
 
   // How tall `write` would come out at this width, set in an endless column

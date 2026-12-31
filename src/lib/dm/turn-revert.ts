@@ -187,6 +187,13 @@ function applyRows(campaign: Campaign, plan: RowPlan) {
   const other = (entry: { table: string }) => !isFightTable(entry.table);
   db.transaction(() => {
     plan.updates.filter(other).forEach((entry) => writeRow(entry.table, entry.rowId, entry.values));
+    // The party is in one place. Moved again since (the lead's correction,
+    // place-correction.ts, or a later turn), the place it was moved to is no
+    // row of this turn's, and stayed current beside the one put back.
+    const place = plan.updates.find((entry) => entry.table === "locations" && Number(entry.values.is_current) === 1);
+    if (place) {
+      db.prepare(`UPDATE locations SET is_current = 0 WHERE campaign_id = ? AND id != ? AND is_current = 1`).run(campaign.id, place.rowId);
+    }
   })();
   [...plan.deletes.filter(other)].reverse().forEach((entry) => deleteOther(entry.table, entry.rowId));
   for (const entry of plan.updates.filter((update) => update.table === "character_sheets")) {

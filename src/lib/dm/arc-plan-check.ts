@@ -1,7 +1,7 @@
 import { containsPhrase, namesPattern, textKey } from "../language/text-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { stems } from "../language/language.ts";
-import { seatBossFight, type ArcBeat, type StoryArc, type Waypoint } from "./arc-logic.ts";
+import { foeIsBoss, nameTerms, seatBossFight, type ArcBeat, type StoryArc, type Waypoint } from "./arc-logic.ts";
 import { lexicalMatch } from "./waypoint-logic.ts";
 
 // What a planner's beats are held to before they are kept (the full campaign
@@ -145,12 +145,12 @@ const FAULT_WORDS: Record<StepFault, string> = {
 export function actPlanProblems(
   beats: readonly PlannedBeat[],
   facts: PlanFacts,
-  options: { finalBoss?: string; minBeats?: number } = {},
+  options: { finalBoss?: string; minBeats?: number; maxBeats?: number; minFights?: number } = {},
 ): string[] {
   const problems: string[] = [];
   const calls = heroCalls(facts.heroes);
   if (options.minBeats && beats.length < options.minBeats) {
-    problems.push(`The act has ${beats.length} beats. Write ${options.minBeats} to 5.`);
+    problems.push(`The act has ${beats.length} beats. Write ${options.minBeats} to ${options.maxBeats ?? 5}.`);
   }
   beats.forEach((beat, index) => {
     const number = index + 1;
@@ -171,8 +171,13 @@ export function actPlanProblems(
   if (boss && !beats.some((beat) => containsPhrase(beat.text, boss) || (beat.waypoints ?? []).some((waypoint) => waypoint.kind === "fight" && (containsPhrase(waypoint.text, boss) || containsPhrase(boss, waypoint.text))))) {
     problems.push(`This is the saga's last act and none of its beats faces ${boss}. Its last beat is the confrontation with ${boss}, with a fight step naming ${boss}.`);
   }
-  if (facts.fights && beats.length && !hasFight(beats)) {
-    problems.push(FIGHTLESS_ACT);
+  if (facts.fights && beats.length) {
+    const fights = beats.filter((beat) => hasFight([beat])).length;
+    if (!fights) {
+      problems.push(FIGHTLESS_ACT);
+    } else if (fights < (options.minFights ?? 1)) {
+      problems.push(ONE_FIGHT_ACT);
+    }
   }
   return problems;
 }
@@ -182,6 +187,11 @@ export function actPlanProblems(
 // too: it is ticked however the party settles them (waypoint-tick.ts).
 const FIGHTLESS_ACT =
   "The act has no fight step. Give one of its beats a danger that can come to a fight, as a fight step naming the foe; it may be one the party can talk down or slip past. Only a premise that rules fights out goes without.";
+
+// A longer campaign's act with its boss as its only fight: the way there is
+// all talk, and the act is over at the first blow struck.
+const ONE_FIGHT_ACT =
+  "Only one beat of the act has a fight step. Give another of its beats a danger of its own, against a different foe, on the way there: it may be one the party can talk down or slip past.";
 
 const hasFight = (beats: readonly PlannedBeat[]) => beats.some((beat) => beat.waypoints?.some((waypoint) => waypoint.kind === "fight"));
 
@@ -216,22 +226,62 @@ export function soundSteps<Step extends Pick<Waypoint, "kind" | "text">>(waypoin
 
 // The arc with every faulty step dropped from the beats a planner just
 // wrote: the unsettled beats of `act`, or of every act for a fresh saga. A
-// beat left with no steps is gated by none and lands as it always could.
+// beat left with no steps, or written with none, waits on itself: its own
+// words are its one step, which play has to show (waypoint-tick.ts). Gated by
+// nothing, it closed on the GM's word alone, and an act of such beats was over
+// as soon as the GM had said so five times. A beat a person wrote is theirs.
 // Steps already ticked are a record and stay. The arc itself comes back when
 // nothing changed.
+const STEP_CHARS = 120;
 export function repairPlannedBeats(arc: StoryArc, facts: PlanFacts, act?: number): StoryArc {
   let changed = false;
   const beats = arc.beats.map((beat: ArcBeat) => {
-    if ((act !== undefined && beat.act !== act) || beat.status === "done" || beat.status === "skipped" || !beat.waypoints?.length) {
+    if ((act !== undefined && beat.act !== act) || beat.status === "done" || beat.status === "skipped" || beat.cardId) {
       return beat;
     }
-    const kept = beat.waypoints.filter((waypoint) => waypoint.done || !neverLands(stepFault(waypoint, facts)));
-    if (kept.length === beat.waypoints.length) {
+    const steps = beat.waypoints ?? [];
+    const kept = steps.filter((waypoint) => waypoint.done || !neverLands(stepFault(waypoint, facts)));
+    if (steps.length && kept.length === steps.length) {
+      return beat;
+    }
+    const itself: Waypoint = { kind: "narrative", text: beat.text.slice(0, STEP_CHARS), done: false };
+    const own = kept.length ? kept : neverLands(stepFault(itself, facts)) ? [] : [itself];
+    if (!own.length && !steps.length) {
       return beat;
     }
     changed = true;
     const { waypoints: _waypoints, ...rest } = beat;
-    return kept.length ? { ...rest, waypoints: kept } : rest;
+    return own.length ? { ...rest, waypoints: own } : rest;
   });
   return changed ? { ...arc, beats } : arc;
+}
+
+// A villain, or a boss, who cannot be one: a player's own hero, or somebody the
+// story has already buried. Read by the whole name, so that a hero called Rose
+// leaves Rose Blackthorn to be the villain.
+export function villainFactProblems(who: ReadonlyArray<string | undefined>, facts: Pick<PlanFacts, "heroes" | "gone">): string[] {
+  const calls = heroCalls(facts.heroes).map(textKey);
+  const names = [...new Map(who.flatMap((name) => (name && textKey(name) ? [[textKey(name), name] as const] : []))).values()];
+  return names.flatMap((name) => {
+    if (calls.includes(textKey(name)) || facts.heroes.some((hero) => hero.trim().includes(" ") && containsPhrase(name, hero))) {
+      return [`${name} is a player's hero, and is never the villain or a boss. Name somebody of the world instead.`];
+    }
+    return facts.gone.some((gone) => !numbered(gone) && foeIsBoss(gone, name)) ? [`${name} is dead or gone, and does not come back as the villain or a boss. Name somebody else.`] : [];
+  });
+}
+
+// Whether an opening act shows the table anything of who is behind it all: a
+// name said, a mark, a servant. Compared as stems, since a name takes endings
+// in half the table languages.
+export function villainSignProblems(who: ReadonlyArray<string | undefined>, act: { beats: ReadonlyArray<{ text: string; waypoints?: ReadonlyArray<Pick<Waypoint, "text">> }>; events: readonly unknown[] }, language: TableLanguage): string[] {
+  const names = who.filter((name): name is string => Boolean(name && nameTerms(name).length));
+  if (!names.length) {
+    return [];
+  }
+  const written = [...act.beats.flatMap((beat) => [beat.text, ...(beat.waypoints ?? []).map((step) => step.text)]), JSON.stringify(act.events)].join("\n");
+  const said = new Set(stems(written, language));
+  if (names.some((name) => nameTerms(name).some((term) => containsPhrase(written, term) || stems(term, language).some((stem) => said.has(stem))))) {
+    return [];
+  }
+  return [`Nothing in the act points at ${names[0]}, who is behind the story. Give one beat or event a sign of them, by name: a servant, a mark, a victim, a rumor. They are not met or fought.`];
 }

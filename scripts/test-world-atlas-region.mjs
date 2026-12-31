@@ -312,4 +312,59 @@ await test("A WorldForge file's import still places the places it makes, through
   assert.equal(after.maps.find((atlas) => atlas.id === top.id).role, "region");
 });
 
+await test("A pin on a part of a bigger place is not said to be placed: the Region draws the two as one dot, so the review names the bigger place and nothing is bound.", async () => {
+  world.signIn(owner);
+  const keep = createWorldEntity(campaignId, { typeId: "t_location", name: "Harrow Keep" }).entity.ref;
+  const cellar = createWorldEntity(campaignId, { typeId: "t_location", name: "Salt Cellar" }).entity.ref;
+  const idOf = (ref) => ref.slice("location:".length);
+  const filed = await call(routes.overworld.PATCH, "PATCH", { parent: { locationId: idOf(cellar), parentName: "Harrow Keep" } });
+  assert.equal(filed.status, 200);
+  const doc = getWorldDoc(campaignId);
+  const pin = (id, ref, x) => ({ id, mapId: "m_parts", x, y: 0.5, name: "", ref, linkedMapId: "", notes: "" });
+  saveWorldDoc(campaignId, {
+    ...doc,
+    maps: [...doc.maps, { id: "m_parts", name: "The keep's land", image: "", parentPinId: "", regions: [], role: "region" }],
+    pins: [...doc.pins, pin("p_keep", keep, 0.25), pin("p_cellar", cellar, 0.75)],
+  });
+  const linkOf = (id) => getWorldDoc(campaignId).pins.find((entry) => entry.id === id).regionLink;
+
+  const one = await call(routes.places.POST, "POST", { pinIds: ["p_cellar"], apply: true });
+  assert.deepEqual(one.body.placements, [], "a part was said to be placed");
+  assert.match(one.body.skipped[0].reason, /Salt Cellar is part of Harrow Keep/);
+  assert.equal(linkOf("p_cellar"), undefined);
+
+  // Every pinned place: the keep goes, and the cellar is named as left out.
+  const every = await call(routes.places.POST, "POST", { apply: true });
+  assert.deepEqual(every.body.placements.map((entry) => entry.name), ["Harrow Keep"]);
+  assert.deepEqual(every.body.skipped.map((entry) => entry.pinId), ["p_cellar"]);
+
+  // A pin bound before its place was filed under another moves no marker
+  // and is no pin to put back in step; on its own again, it is bound still.
+  const bound = getWorldDoc(campaignId);
+  saveWorldDoc(campaignId, { ...bound, pins: bound.pins.map((entry) => (entry.id === "p_cellar" ? { ...entry, regionLink: cellar } : entry)) });
+  const bridge = async () => (await call(routes.region.GET, "GET")).body.pins.map((entry) => entry.pinId);
+  assert.deepEqual(await bridge(), ["p_keep"]);
+  // Its card says so, where it read "Moves with its place on the Region".
+  const { idlePin, PinRegionActions } = await import("../src/app/workshop/world/AtlasRegion.tsx");
+  const { createElement } = await import("react");
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const cellarPin = () => getWorldDoc(campaignId).pins.find((entry) => entry.id === "p_cellar");
+  const read = async () => idlePin((await call(routes.region.GET, "GET")).body, cellarPin());
+  assert.deepEqual(await read(), { pinId: "p_cellar", name: "Salt Cellar", within: "Harrow Keep" });
+  const card = async () => {
+    const bridgeNow = (await call(routes.region.GET, "GET")).body;
+    return renderToStaticMarkup(createElement(PinRegionActions, { region: { bridge: bridgeNow, busy: false }, pin: cellarPin(), atlas: { id: "m_parts", role: "region" } }));
+  };
+  assert.match(await card(), /Salt Cellar is part of Harrow Keep/);
+  assert.doesNotMatch(await card(), /pin-bound/, "the card still says the pin moves its place");
+  const moved = getWorldDoc(campaignId).pins.map((entry) => (entry.id === "p_cellar" ? { ...entry, x: 0.1 } : entry));
+  assert.deepEqual((await call(routes.world.PATCH, "PATCH", { pins: moved })).body.region ?? [], []);
+  await call(routes.overworld.PATCH, "PATCH", { parent: { locationId: idOf(cellar), parentName: "" } });
+  assert.deepEqual((await bridge()).sort(), ["p_cellar", "p_keep"]);
+  assert.equal(await read(), null, "a place on its own again still reads as moving nothing");
+  assert.match(await card(), /pin-bound/);
+  const placed = await call(routes.places.POST, "POST", { pinIds: ["p_cellar"], apply: true });
+  assert.deepEqual(getOverworld(campaignId).anchors[idOf(cellar)], placed.body.placements[0].after);
+});
+
 finish();

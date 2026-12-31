@@ -100,7 +100,23 @@ export type PartyState = {
   // undone as a mistake (party-split.ts settlePartyMove), and forgotten when
   // the party comes together any other way.
   made: string[];
+  // The places only the lead's correction has put anybody at, and that no
+  // reply has been told at yet (place-correction.ts): new to the map (`made`)
+  // or known and never stood in. `at` is the newest line of the transcript
+  // then. A wrong pick put right by the next correction is taken back.
+  corrected: PartyCorrected[];
 };
+
+type PartyCorrected = { id: string; made: boolean; at: number };
+
+function normalizeCorrected(raw: unknown): PartyCorrected[] {
+  return (Array.isArray(raw) ? raw : [])
+    .flatMap((entry: unknown) => {
+      const { id, made, at } = (entry ?? {}) as Record<string, unknown>;
+      return typeof id === "string" && id ? [{ id, made: made === true, at: Math.max(0, Math.round(Number(at) || 0)) }] : [];
+    })
+    .slice(-12);
+}
 
 export const PARTY_ITEM_NAME_MAX = 80;
 export const PARTY_ACTIVITY_MAX = 120;
@@ -133,6 +149,7 @@ export function emptyParty(): PartyState {
     came: null,
     parting: null,
     made: [],
+    corrected: [],
   };
 }
 
@@ -191,6 +208,7 @@ export function normalizeParty(raw: unknown): PartyState {
     came: normalizeCame(record.came),
     parting: normalizeParting(record.parting),
     made: Array.isArray(record.made) ? [...new Set((record.made as unknown[]).map((id) => String(id)).filter(Boolean))].slice(0, 12) : [],
+    corrected: normalizeCorrected(record.corrected),
   };
 }
 

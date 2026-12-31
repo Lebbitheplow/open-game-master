@@ -1943,6 +1943,77 @@ for (const table of TABLES) {
     assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
 }
+// Where someone is from (the factions design, step 5; ruled in the dev chat,
+// 2026-12-28: "several, with one first", "the optional homeland field" and
+// "the AI gets full details only for the groups that matter in the scene"):
+// the busiest table in a fight, on a world where one of the Cast has two
+// cultures and a homeland another group rules. The storyteller has no tool
+// and no field for any of it and the call it is sent says none of it; it
+// reads the three sentences when it looks that person up, and what they add
+// to that answer is read off the same answer with the ties taken away.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { createWorldEntity, getWorldDoc, saveWorldDoc } = await import("../src/lib/db/world-forge.ts");
+  const { readLink } = await import("../src/lib/worldforge/model.ts");
+  const { handleSearchLore } = await import("../src/lib/dm/lore-search.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  const campaignId = tableWorld.campaignId;
+  const made = (input) => createWorldEntity(campaignId, input).entity;
+  const mira = made({ typeId: "t_character", name: "Mira of the Ford", tagline: "A ferrywoman.", hiddenTruth: "She owes the ferry guild a season of crossings." });
+  const folk = made({ typeId: "t_culture", name: "River Folk", text: "They live by the water." });
+  const hill = made({ typeId: "t_culture", name: "Hill Clans", text: "They keep the high passes." });
+  const orrin = made({ typeId: "t_location", name: "Orrin" });
+  const reed = made({ typeId: "t_faction", name: "The Reed Clan", tagline: "They hold Orrin." });
+  const plain = getWorldDoc(campaignId);
+  const link = (id, from, to, label, extra = {}) => readLink({ id, from: from.ref, to: to.ref, label, ...extra });
+  saveWorldDoc(campaignId, {
+    ...plain,
+    links: [
+      ...plain.links,
+      link("l_c1", mira, folk, "culture is", { first: true }),
+      link("l_c2", mira, hill, "culture is"),
+      link("l_home", mira, orrin, "homeland is"),
+      link("l_rule", orrin, reed, "ruled by"),
+    ],
+  });
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(campaignId));
+  const look = async () => JSON.stringify(await handleSearchLore(campaignId, JSON.stringify({ query: "Mira of the Ford" })));
+  const answer = await look();
+  // The same world with her three ties gone: the land keeps its ruler.
+  saveWorldDoc(campaignId, { ...getWorldDoc(campaignId), links: getWorldDoc(campaignId).links.filter((entry) => entry.from !== mira.ref) });
+  const before = await look();
+  tableWorld.close();
+  const words = "Cultures: River Folk (first), Hill Clans. Homeland: Orrin. A subject of The Reed Clan, who rules their homeland, Orrin.";
+  const sent = first ? JSON.stringify(first.messages) : "";
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const added = estimateTokens(answer) - estimateTokens(before);
+  const spare = need === null ? null : window - REPLY_FLOOR - need - estimateTokens(answer);
+  const told = ["Cultures: ", "Culture: ", "Homeland: ", "A subject of"].filter((part) => sent.includes(part));
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /culture|homeland|subject_?of|formerly/i.test(name)) : [];
+  budgetLines.push(
+    `48K trimmed, four heroes in a fight where one of the Cast has two cultures and a ruled homeland: call ${need} tokens, 0 of them for where she is from; looked up, her answer is ${estimateTokens(answer)} tokens, ${added} of them the three sentences (themselves ${estimateTokens(words)}), ${spare} spare of ${window - REPLY_FLOOR} with the answer read`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:cultures-homeland-subject", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.deepEqual(told, [], "the call says where she is from before anyone looks her up");
+    assert.deepEqual(fields, [], "culture, homeland and whose subject are no tool and no field of one");
+    assert.ok(answer.includes(words), `looked up, she is told whole: ${answer.slice(0, 400)}`);
+    assert.equal(before.includes("Cultures: ") || before.includes("Homeland: ") || before.includes("A subject of"), false, "with the ties gone the answer says none of it");
+    assert.ok(before.includes("Mira of the Ford"), "she is in the answer either way, so the difference is the sentences alone");
+    assert.ok(added > 0 && added <= estimateTokens(words) + 4, `the three sentences added ${added} tokens to the answer; the words are ${estimateTokens(words)}`);
+    assert.ok(spare >= 1_500, `with the answer read the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
 model.close();
 process.env.OPENAI_COMPAT_CONTEXT = "16384";
 

@@ -6,7 +6,7 @@ import { storyForBundle } from "@/lib/db/workshop-bundle-story";
 import { privateSourceOf, privateSourceOfEntries } from "@/lib/db/private-sources";
 import { privateMarkOf } from "@/lib/provenance/provenance-logic";
 import { createHash } from "node:crypto";
-import { compareNames } from "@/lib/language/text-logic";
+import { compareNames, textKey } from "@/lib/language/text-logic";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { getDatabase, parseJson } from "@/lib/db/core";
@@ -19,7 +19,7 @@ import { getCommonWorkshop } from "@/lib/db/workshop-common";
 import { worldForBundle } from "@/lib/db/world-forge-bundle";
 import { getWorldDoc, hasWorldDoc } from "@/lib/db/world-forge";
 import { companyOf } from "@/lib/worldforge/company";
-import type { Binding } from "@/lib/worldforge/model";
+import { parseRef, type Binding, type Shelf } from "@/lib/worldforge/model";
 import { normalizeStock } from "@/lib/db/shops";
 import { clampMarkup } from "@/lib/dm/shop-logic";
 import { storedSheetSchema } from "@/lib/schemas/sheet";
@@ -47,6 +47,7 @@ import { portableExtras, portableLabels, portableRoster, stringsIn } from "@/lib
 import { realmsForBundle, regionForBundle } from "@/lib/db/workshop-bundle-realms";
 import { themesForBundle } from "@/lib/db/workshop-bundle-themes";
 import { priorityFromColumn } from "@/lib/dm/lore-keys-logic";
+import { FRONT_PREMISE, FRONT_RULES, HOME_REGION, pickTest, type BookPick, type BundleRowIds, type PickKind } from "@/lib/book/book-pick-logic";
 
 // Reading a workshop out to a bundle. Split from src/lib/db/workshop-bundle.ts
 // (the import half, which re-exports this) to keep both under the project's
@@ -84,7 +85,7 @@ type ImageBudget = { remaining: number; skipped: number };
 // A stored path becomes a data URL, or "" plus a skip when it cannot travel:
 // path not one of ours, file gone, single image over cap, or bundle budget
 // spent. The export never fails over art; it just says what stayed behind.
-function loadImage(relPath: unknown, budget: ImageBudget): string {
+function storedImage(relPath: unknown, budget: ImageBudget): string {
   if (!isUploadedImagePath(relPath)) {
     return "";
   }
@@ -257,13 +258,24 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
   },
 };
 
+// A shelf entry only its owner may use: `marked` as a published book's, or
+// only without a known licence.
+export type PrivateEntry = { name: string; marked: boolean };
+
 export type ExportResult =
-  | { bundle: WorkshopBundle; skippedImages: number; shelf: ShelfReport }
+  | { bundle: WorkshopBundle; skippedImages: number; shelf: ShelfReport; ids: BundleRowIds; privateEntries: PrivateEntry[] }
   | { error: string };
+
+// `only` takes part of a workshop (a PDF book of one story): the rows are
+// left out before anything is read from them, so the shelf, the pictures and
+// the private-source mark below are those of what was picked. `images: false`
+// reads no picture, for a listing of what is here.
+export type ExportOptions = { only?: BookPick | null; images?: boolean };
 
 export function exportWorkshopBundle(
   workshopId: string,
   manifestInput: unknown,
+  options: ExportOptions = {},
 ): ExportResult {
   const campaign = getCampaignById(workshopId);
   if (!campaign) {
@@ -281,17 +293,20 @@ export function exportWorkshopBundle(
   }
   const manifest: BundleManifest = parsed.data;
   const budget: ImageBudget = { remaining: IMAGE_BUDGET_CHARS, skipped: 0 };
+  const picks = pickTest(options.only);
+  const kept = <T extends Row>(kind: PickKind, rows: T[]) => (options.only ? rows.filter((row) => picks(kind, str(row.id))) : rows);
+  const loadImage = (relPath: unknown, spend: ImageBudget) => (options.images === false ? "" : storedImage(relPath, spend));
 
   // What the cards pick from the shared workshop rides along as a snapshot,
   // marked shared, so the bundle stands on its own. A shared fight brings
   // the shared map it is drawn on, and a shared place the map it stands on.
-  const beats = allRows(
+  const allBeats = allRows(
     `SELECT id, kind, title, body, links_json, edges_json, routes_json, x, y FROM workshop_beats WHERE campaign_id = ? ORDER BY created_at, rowid`,
     workshopId,
   );
   const common = getCommonWorkshop(campaign);
   const picked = { npcId: new Set<string>(), mapId: new Set<string>(), encounterId: new Set<string>(), locationId: new Set<string>() };
-  for (const beat of beats) {
+  for (const beat of allBeats) {
     const links = parseJson<Record<string, unknown>>(str(beat.links_json, "{}"), {});
     for (const field of Object.keys(picked) as Array<keyof typeof picked>) {
       if (typeof links[field] === "string") {
@@ -313,22 +328,26 @@ export function exportWorkshopBundle(
     }
   }
   const commonId = common?.id ?? null;
-  const npcRows = linkable(
+  const beats = kept("card", allBeats);
+  const npcRows = kept("npc", linkable(
     `SELECT * FROM npcs WHERE {where} AND archived = 0`,
     workshopId,
     [...picked.npcId],
     commonId,
     rowsByName,
-  );
-  const locationRows = linkable(`SELECT * FROM locations WHERE {where} ORDER BY created_at`, workshopId, [...picked.locationId], commonId);
-  const mapRows = linkable(`SELECT * FROM prepared_maps WHERE {where}`, workshopId, [...picked.mapId], commonId, rowsByName);
-  const encounterRows = linkable(
+  ));
+  const allPlaces = linkable(`SELECT * FROM locations WHERE {where} ORDER BY created_at`, workshopId, [...picked.locationId], commonId);
+  const locationRows = kept("place", allPlaces);
+  // A way out to a place left out of this export leads nowhere in it.
+  const leftOut = new Set(allPlaces.filter((row) => !locationRows.includes(row)).map((row) => textKey(str(row.name))));
+  const mapRows = kept("map", linkable(`SELECT * FROM prepared_maps WHERE {where}`, workshopId, [...picked.mapId], commonId, rowsByName));
+  const encounterRows = kept("encounter", linkable(
     `SELECT * FROM encounter_templates WHERE {where}`,
     workshopId,
     [...picked.encounterId],
     commonId,
     rowsByName,
-  );
+  ));
   const indexOf = (rows: Row[]) => new Map(rows.map((row, index) => [str(row.id), index]));
   const npcIndex = indexOf(npcRows);
   const locationIndex = indexOf(locationRows);
@@ -341,38 +360,49 @@ export function exportWorkshopBundle(
   // checked against the builder's schema on the way OUT as well, so one old
   // sheet the schema no longer accepts drops out of the bundle rather than
   // making the whole bundle unreadable on the other side.
-  const pregenRows = allRows(
-    `SELECT name, level, role, sheet_json FROM library_characters
+  const pregenRows = kept("pregen", allRows(
+    `SELECT id, name, level, role, sheet_json FROM library_characters
      WHERE workshop_id = ? AND user_id = ?`,
     workshopId,
     campaign.ownerUserId,
-  ).sort(rowsByName).flatMap((row) => {
+  ).sort(rowsByName)).flatMap((row) => {
     const sheet = storedSheetSchema.safeParse(parseJson<unknown>(str(row.sheet_json, "{}"), {}));
     return sheet.success
-      ? [{ name: str(row.name), level: Math.min(20, Math.max(1, Number(row.level) || 1)), role: str(row.role) === "companion" ? ("companion" as const) : ("pc" as const), sheet: sheet.data }]
+      ? [{ id: str(row.id), name: str(row.name), level: Math.min(20, Math.max(1, Number(row.level) || 1)), role: str(row.role) === "companion" ? ("companion" as const) : ("pc" as const), sheet: sheet.data }]
       : [];
   });
 
   const toldLore = loreStanding(workshopId).told;
-  const loreRows = allRows(
+  const loreRows = kept("lore", allRows(
     `SELECT id, category, title, body, tags_json, pinned, visibility, image_path, style, realm_id, priority FROM lore_entries WHERE campaign_id = ? ORDER BY created_at, rowid`,
     workshopId,
-  );
-  const factionRows = allRows(
+  ));
+  const factionRows = kept("faction", allRows(
     `SELECT id, name, blurb, goal, attitude_to_party, power, tags_json, portrait_path, realm_ids_json, kind, ranks_json, values_json, hidden, reach FROM factions WHERE campaign_id = ?`,
     workshopId,
-  ).sort(rowsByName);
+  )).sort(rowsByName);
   const ownIds = (rows: Array<Row & { home?: string }>) => rows.map((row) => (row.home === undefined || row.home === workshopId ? str(row.id) : ""));
 
   // What the World entries link to travels with them (src/lib/worldforge/model.ts Binding).
   const worldDoc = hasWorldDoc(workshopId) ? getWorldDoc(workshopId) : null;
+  // The entries of the rows this export takes.
+  const taken: Record<Shelf, Set<string>> = { npc: new Set(ownIds(npcRows)), location: new Set(ownIds(locationRows)), faction: new Set(ownIds(factionRows)), lore: new Set(ownIds(loreRows)) };
+  const worldEntries = worldDoc
+    ? Object.entries(worldDoc.entries).flatMap(([ref, entry]) => {
+        const row = options.only ? parseRef(ref) : null;
+        return !options.only || (row && taken[row.shelf].has(row.id)) ? [entry] : [];
+      })
+    : [];
   // A usual company's creatures are used as a linked stat block is.
-  const bound = worldDoc ? Object.values(worldDoc.entries).flatMap((entry): Binding[] => [...entry.bindings, ...companyOf(entry).map((row) => ({ kind: "monster" as const, ref: row.ref }))]) : [];
+  const bound = worldEntries.flatMap((entry): Binding[] => [...entry.bindings, ...companyOf(entry).map((row) => ({ kind: "monster" as const, ref: row.ref }))]);
   const boundHomebrew = (kind: Binding["kind"]) =>
     bound.filter((binding) => binding.kind === kind && binding.ref.startsWith("homebrew:") && !binding.ref.startsWith("homebrew:@")).map((binding) => binding.ref.slice("homebrew:".length));
-  const tableRows = allRows(`SELECT id, name, entries_json, no_replacement FROM roll_tables WHERE campaign_id = ?`, workshopId).sort(rowsByName);
+  const tableRows = kept("table", allRows(`SELECT id, name, entries_json, no_replacement FROM roll_tables WHERE campaign_id = ?`, workshopId)).sort(rowsByName);
   const tableEntries = tableRows.map((row) => parseJson<unknown[]>(str(row.entries_json, "[]"), []));
-  const shopRows = allRows(`SELECT * FROM shops WHERE campaign_id = ?`, workshopId).sort(rowsByName);
+  const shopRows = kept("shop", allRows(`SELECT * FROM shops WHERE campaign_id = ?`, workshopId)).sort(rowsByName);
+  const [region] = picks("region", HOME_REGION) ? allRows(`SELECT * FROM overworld_maps WHERE campaign_id = ?`, workshopId) : [];
+  const premise = picks("front", FRONT_PREMISE) ? campaign.description ?? "" : "";
+  const houseRulesText = picks("front", FRONT_RULES) ? getHouseRulesText(workshopId) : "";
   const mapLabels = mapRows.map((row) => parseJson<unknown[]>(str(row.labels_json, "[]"), []));
   const shelf = shelfForBundle({
     ownerUserId: campaign.ownerUserId,
@@ -411,9 +441,9 @@ export function exportWorkshopBundle(
       ...npcRows.map((row) => [str(row.trait), str(row.role), ...stringsIn(parseJson<unknown>(str(row.personality_json), str(row.personality_json))), ...stringsIn(parseJson<unknown>(str(row.goals_json), str(row.goals_json)))].join("\n")),
       ...factionRows.map((row) => `${str(row.blurb)}\n${str(row.goal)}\n${normalizeRanks(parseJson<unknown>(str(row.ranks_json, "[]"), [])).map((rank) => rank.hook).join("\n")}`),
       ...mapRows.map((row) => str(row.notes)),
-      ...allRows(`SELECT notes FROM overworld_maps WHERE campaign_id = ?`, workshopId).map((row) => str(row.notes)),
-      getHouseRulesText(workshopId),
-      ...(worldDoc ? Object.values(worldDoc.entries).map((entry) => stringsIn({ ...entry, bindings: [], company: [] }).join("\n")) : []),
+      ...(region ? [str(region.notes)] : []),
+      houseRulesText,
+      ...worldEntries.map((entry) => stringsIn({ ...entry, bindings: [], company: [] }).join("\n")),
     ],
   });
   const shelfById = new Map(listHomebrew(campaign.ownerUserId).map((entry) => [entry.id, entry]));
@@ -423,9 +453,9 @@ export function exportWorkshopBundle(
     manifest,
     genre: campaign.gameSettings.genre,
     theme: campaign.theme ?? "",
-    premise: campaign.description ?? "",
+    premise,
     targetParty: normalizeTargetParty(campaign.gameSettings.targetParty),
-    houseRulesText: getHouseRulesText(workshopId),
+    houseRulesText,
     variantRules: { ...campaign.gameSettings.variantRules },
     lore: loreRows.map((row) => ({
       category: str(row.category, "other"),
@@ -445,7 +475,7 @@ export function exportWorkshopBundle(
     locations: locationRows.map((row) => ({
       name: str(row.name),
       layoutDescription: str(row.layout_description),
-      connections: parseJson<string[]>(str(row.connections_json, "[]"), []),
+      connections: parseJson<string[]>(str(row.connections_json, "[]"), []).filter((name) => !leftOut.has(textKey(name))),
       map: at(mapIndex, row.prepared_map_id),
       ambience: row.ambience_json ? parseJson<Record<string, unknown> | null>(str(row.ambience_json), null) : null,
       partOf: typeof row.parent_name === "string" ? row.parent_name : null,
@@ -490,7 +520,7 @@ export function exportWorkshopBundle(
         : "neutral",
       power: Math.max(0, Math.min(5, Number(row.power) || 0)),
       tags: parseJson<string[]>(str(row.tags_json, "[]"), []),
-      members: allRows(`SELECT name FROM npcs WHERE campaign_id = ? AND faction_id = ?`, workshopId, String(row.id)).map((npc) => str(npc.name)),
+      members: kept("npc", allRows(`SELECT id, name FROM npcs WHERE campaign_id = ? AND faction_id = ?`, workshopId, String(row.id))).map((npc) => str(npc.name)),
       portrait: loadImage(row.portrait_path, budget),
       realms: parseJson<unknown[]>(str(row.realm_ids_json, "[]"), []).filter((id): id is string => typeof id === "string").slice(0, 20),
       kind: normalizeFactionKind(row.kind),
@@ -598,7 +628,7 @@ export function exportWorkshopBundle(
     })),
     // The owner's library characters filed under this workshop, their
     // homebrew written by kind and name rather than by this server's ids.
-    pregens: pregenRows.map((row) => ({ ...row, sheet: portableSheet(row.sheet, shelfById) })),
+    pregens: pregenRows.map((row) => ({ name: row.name, level: row.level, role: row.role, sheet: portableSheet(row.sheet, shelfById) })),
     // The world pack draft travels whole, art and all; it is the one thing
     // in a workshop that was built to be handed on.
     // The Market (#171), the place and keeper as indexes like a card's picks.
@@ -660,11 +690,11 @@ export function exportWorkshopBundle(
   // the crossings between them (src/lib/db/workshop-bundle-realms.ts).
   const image = (relPath: unknown) => loadImage(relPath, budget);
   const factionIndex = indexOf(factionRows);
-  const [region] = allRows(`SELECT * FROM overworld_maps WHERE campaign_id = ?`, workshopId);
   if (region) {
     bundle.overworld = regionForBundle(region, locationIndex, image, factionIndex);
   }
   Object.assign(bundle, realmsForBundle(workshopId, locationIndex, image, factionIndex));
+  if (options.only) bundle.realms = bundle.realms?.map((realm) => (picks("region", realm.ref) ? realm : { ...realm, map: null }));
 
   // The board last, because its arrows have to become indexes into the
   // array that is being built, and that array has to exist first.
@@ -703,17 +733,36 @@ export function exportWorkshopBundle(
   // A clue on a secret a card uses names both: the card is what a server
   // from before the link finds it by.
   const cardOfSecret = new Map(bundle.storyboard.flatMap((beat, index): Array<[string, number]> => (beat.links.secret ? [[beat.links.secret, index]] : [])));
-  Object.assign(
-    bundle,
-    storyForBundle(workshopId, {
+  const { clockIds, ...story } = storyForBundle(
+    workshopId,
+    {
       beat: (id) => indexById.get(id) ?? cardOfSecret.get(id) ?? null,
       npc: (id) => at(npcIndex, id),
       location: (id) => at(locationIndex, id),
       faction: (id) => at(factionIndex, id),
-    }),
+    },
+    options.only ? picks : null,
   );
+  Object.assign(bundle, story);
+  if (options.only && bundle.world) {
+    // A secret goes with the card that uses it, or by its own tick.
+    const doc = bundle.world.doc as { secrets?: Array<{ id: string }> };
+    bundle.world.doc = { ...bundle.world.doc, secrets: (doc.secrets ?? []).filter((secret) => cardOfSecret.has(secret.id) || picks("secret", secret.id)) };
+  }
 
-  return { bundle, skippedImages: budget.skipped, shelf: shelf.report };
+  const rowIds = (rows: Row[]) => rows.map((row) => str(row.id));
+  const marked = new Set([...shelf.monsters.map((monster) => ({ id: monster.id, name: monster.draft.name })), ...shelf.homebrew].filter((entry) => privateSourceOfEntries([entry.id])).map((entry) => entry.name));
+  return {
+    bundle,
+    skippedImages: budget.skipped,
+    shelf: shelf.report,
+    // What it takes from the shelf that only its owner may use, by name.
+    privateEntries: [...new Set([...marked, ...shelf.report.private])].map((name) => ({ name, marked: marked.has(name) })),
+    ids: {
+      beats: rowIds(beats), npcs: rowIds(npcRows), locations: rowIds(locationRows), maps: rowIds(mapRows), encounters: rowIds(encounterRows), lore: rowIds(loreRows),
+      factions: rowIds(factionRows), tables: rowIds(tableRows), shops: rowIds(shopRows), clocks: clockIds, pregens: rowIds(pregenRows),
+    },
+  };
 }
 
 // The published book a workshop is from (private-sources.ts), or the book

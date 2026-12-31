@@ -13,7 +13,7 @@ import { OPEN_REALM_MAP_EVENT, type OpenRealmMapDetail } from "@/lib/worldforge/
 import type { Placement } from "@/lib/db/atlas-region";
 import type { WorldApi, WorldState } from "./useWorld";
 import { AtlasCard } from "./AtlasCard";
-import { isBound, movedText, OutOfStep, PinRegionActions, realmLabel, RegionBar, RegionNoticeLine, RegionReview, useAtlasRegion } from "./AtlasRegion";
+import { idlePin, isBound, movedText, OutOfStep, PinRegionActions, realmLabel, RegionBar, RegionNoticeLine, RegionReview, useAtlasRegion } from "./AtlasRegion";
 import { PlaceBattleMaps, type OpenPrep } from "./PlaceBattleMaps";
 import { CornerEditor, DeleteReview, MapSettings, NotSaved, PointFields, useAtlasDelete } from "./AtlasEdit";
 import { PartyBar } from "./AtlasParty";
@@ -334,7 +334,7 @@ export function AtlasView({
           {pins.map((pin, index) => {
             const at = drag?.id === pin.id ? drag.at : pin;
             const entity = world.entities.find((entry) => entry.ref === pin.ref);
-            const bound = isBound(pin, atlas);
+            const bound = isBound(pin, atlas) && !idlePin(region.bridge, pin);
             return (
               <button
                 key={pin.id}

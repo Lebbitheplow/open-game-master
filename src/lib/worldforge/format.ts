@@ -2,9 +2,10 @@ import {
   CANON_STATES,
   LIMITS,
   LORE_CATEGORIES,
-  defaultTypes, loreDeityType,
+  defaultTypes, linkFingerprint, loreDeityType,
   readDoc,
   readEntry,
+  readLink,
   refOf,
   typeFor,
   type Entry,
@@ -31,6 +32,45 @@ type Raw = Record<string, unknown>;
 const rec = (value: unknown): Raw => (value && typeof value === "object" && !Array.isArray(value) ? (value as Raw) : {});
 const list = (value: unknown, max: number): unknown[] => (Array.isArray(value) ? value.slice(0, max) : []);
 const str = (value: unknown, max: number) => (typeof value === "string" ? value.trim().slice(0, max) : typeof value === "number" && Number.isFinite(value) ? String(value) : "");
+// As long as the document keeps an id (model.ts idOf).
+const LINK_ID_MAX = 80;
+
+function shortHash(text: string): string {
+  let hash = 5381;
+  for (let index = 0; index < text.length; index += 1) hash = ((hash << 5) + hash + text.charCodeAt(index)) | 0;
+  return (hash >>> 0).toString(36);
+}
+
+// A link in a WorldForge file has no id, so one is made of its two ends and
+// its words, and cut to the length the document keeps. This workshop's own
+// ids are so long that the cut takes the words off, and words in another
+// alphabet leave nothing behind, so two links between the same two entries
+// ("formerly serves" and "enemy of", or a membership held twice) came out
+// with one id, and all but the first were dropped without a word. Links that
+// share an id are told apart by their words here, and by their count where
+// even those are the same. A link alone between its ends keeps the id it
+// always had, so a world imported before this still knows it; one whose id
+// changes is found again by its words (world-link-merge.ts). The same link
+// written twice is still one.
+function linksApart<L extends { id: string; from: string; to: string; label: string }>(links: L[]): L[] {
+  const groups = new Map<string, Array<{ link: L; print: string }>>();
+  const kept = links.filter((link) => {
+    const read = readLink(link);
+    if (!read) return false;
+    const group = groups.get(link.id) ?? [];
+    groups.set(link.id, group);
+    const print = linkFingerprint(read);
+    return !group.some((other) => other.print === print) && group.push({ link, print });
+  });
+  return kept.map((link) => {
+    const group = groups.get(link.id)!;
+    if (group.length === 1) return link;
+    const said = (one: L) => `${one.from}|${one.to}|${textKey(one.label)}`;
+    const nth = group.filter((other) => said(other.link) === said(link)).findIndex((other) => other.link === link);
+    return { ...link, id: `${link.id.slice(0, 40)}-${shortHash(`${link.id}|${said(link)}`)}${nth ? `-${nth + 1}` : ""}` };
+  });
+}
+
 const wfKey = (value: unknown) => str(value, 80).replace(/[^\w.-]/g, "_");
 
 export const IMAGE_DATA_URL = /^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/;
@@ -274,9 +314,9 @@ export function readWorldForge(raw: unknown): WorldImport | { error: string } {
   if (repeated) losses.push(`${plural(repeated, "entry repeats", "entries repeat")} another's id, and ${repeated === 1 ? "is" : "are"} left out.`);
   const refOfWf = (value: unknown) => refById.get(wfKey(value)) ?? "";
 
-  const links = entities.flatMap((entity) =>
+  const links = linksApart(entities.flatMap((entity) =>
     list(entity.links, 60).map(rec).map((link) => ({
-      id: `l_${wfKey(entity.id)}_${wfKey(link.targetId)}_${str(link.label, 40).replace(/\W+/g, "-")}`,
+      id: `l_${wfKey(entity.id)}_${wfKey(link.targetId)}_${str(link.label, 40).replace(/\W+/g, "-")}`.slice(0, LINK_ID_MAX),
       from: refOfWf(entity.id),
       to: refOfWf(link.targetId),
       label: str(link.label, 60),
@@ -284,8 +324,9 @@ export function readWorldForge(raw: unknown): WorldImport | { error: string } {
       oneway: link.oneway === true,
       rank: link.rank,
       first: link.first === true,
+      past: link.past,
     })),
-  );
+  ));
 
   const doc = readDoc({
     types,
@@ -455,6 +496,7 @@ export function writeWorldForge(input: {
           ...(link.oneway ? { oneway: true } : {}),
           ...(link.rank ? { rank: link.rank } : {}),
           ...(link.first ? { first: true } : {}),
+          ...(link.past ? { past: link.past } : {}),
         })),
     })),
     // `shelf` and `loreCategory` are this workshop's, for a round trip;

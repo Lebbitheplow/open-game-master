@@ -19,7 +19,7 @@ import { useLocale, useT } from "@/lib/locale";
 import { isNarration, voicedByServer } from "@/lib/dm/ooc-question";
 import { anchorFor, centeredTop } from "@/lib/chronicle-jump-logic";
 import { prefersReducedMotion } from "@/lib/effects-mode";
-import { flashArrival } from "@/lib/motion/replay";
+import { flashArrival, onArrival } from "@/lib/motion/replay";
 import type { ChronicleJumpRequest } from "@/app/campaigns/[campaignId]/chronicle-jump";
 import type {
   CampaignLocation,
@@ -385,6 +385,7 @@ export function MessageList({
     nearBottomRef.current = false;
     let frames = 0;
     let frame = 0;
+    let stopWaiting = () => {};
     const land = () => {
       const el = containerRef.current;
       const anchors = el ? Array.from(el.querySelectorAll<HTMLElement>("[data-message-id]")) : [];
@@ -416,10 +417,15 @@ export function MessageList({
       nearBottomRef.current = false;
       el.scrollTo({ top, behavior: prefersReducedMotion() ? "auto" : "smooth" });
       lastTopRef.current = top;
-      flashArrival(line);
+      // Once the scroll is there: from the far end of a long story it takes
+      // most of the glow's time, which was spent before the line was in view.
+      stopWaiting = onArrival(el, top, () => flashArrival(line));
     };
     frame = requestAnimationFrame(land);
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(frame);
+      stopWaiting();
+    };
   }, [jumpTo]);
   // The pane changed size (a phone's keyboard, the Hand dealt under it, the
   // Table tab shown again): a reader at the end stays there.

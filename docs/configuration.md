@@ -370,6 +370,14 @@ files them under categories that say so), a relevance gate and a length gate
 per layer (a bed or a music cue has to run at least half a minute, a sting at
 most twenty seconds).
 
+**The whole table on one song.** A cue with several files plays them one after
+another, and every device at the table is on the same one. When the first
+device reaches the end of the song, the others go along; Next and Repeat from
+the person running the story are for everybody, and a player's own Next is for
+that player until the next song. Songs are started together, not kept in step
+to the second, and somebody who joins late hears the current song from its
+start.
+
 **Curating by hand.** Drop a file named after the cue into `public/ambience/`
 (`tavern.mp3`, `cave.ogg`, or `tavern-2.mp3` for a second take; `.mp3`,
 `.ogg`, `.opus`, `.m4a` and `.wav` all work) and rescan from the admin panel
@@ -377,14 +385,24 @@ or run `npm run fetch-ambience -- --manifest`. It is never overwritten, it is
 credited as locally supplied, and it stays out of the pack: the licence is
 then yours to stand behind. A file of your own under a room's name is taken
 for a song, so it goes quiet while the scene's music plays and comes back
-after; the shipped room tones play on under the music. A track cut to loop (most game soundtracks are)
-can say where: `LOOPSTART` with `LOOPLENGTH` or `LOOPEND`, in samples, as Ogg
-or Opus comments or mp3 ID3 `TXXX` tags, or a WAV's `smpl` loop. Whenever the
-track repeats, the first lap plays the intro and every later one jumps from
-the loop's end back to its start; a track moving on to the next take plays
-its outro first. `--normalise` keeps those tags through the re-encode. A file
-without them loops whole. Or pin exact URLs in `data/ambience-sources.json`,
-which win over everything:
+after; the shipped room tones play on under the music.
+
+A song of your own shows the title and artist its file carries (mp3 ID3, Ogg
+and Opus comments, a WAV's INFO list, m4a). Under **Songs in** on the admin
+panel's Sound library card you can hear each song, type a name for one that has
+no title, and move songs up and down: they play in that order, and no file has
+to be renamed. The numbers in the file names need not run on either: delete
+`battle-3.mp3`, rescan, and the rest play as 1 to 10. Names and order are kept
+in `data/ambience-songs.json` by what each file is, so renaming a file keeps
+them. The `/licenses` page goes on naming a recording by its own title.
+
+A track cut to loop (most game soundtracks are) can say where: `LOOPSTART` with
+`LOOPLENGTH` or `LOOPEND`, in samples, as Ogg or Opus comments or mp3 ID3
+`TXXX` tags, or a WAV's `smpl` loop. Whenever the track repeats, the first lap
+plays the intro and every later one jumps from the loop's end back to its
+start; a track moving on to the next take plays its outro first. `--normalise`
+keeps those tags through the re-encode. A file without them loops whole. Or pin
+exact URLs in `data/ambience-sources.json`, which win over everything:
 
   ```json
   {

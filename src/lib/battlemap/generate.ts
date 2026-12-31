@@ -295,7 +295,9 @@ function pickSpawnsAtDistance(
   return picked;
 }
 
-// BFS flood from one open tile; used for the connectivity guarantee.
+// BFS flood from one open tile; used for the connectivity guarantee. A fence
+// is no way through: read as open ground, one that met a boulder left a
+// combatant penned in on about one field in 8,000.
 function reachableFrom(tiles: string[], width: number, height: number, start: XY): Set<number> {
   const seen = new Set<number>();
   const queue: XY[] = [start];
@@ -308,7 +310,7 @@ function reachableFrom(tiles: string[], width: number, height: number, start: XY
       const idx = tileIndex(width, nx, ny);
       if (
         nx > 0 && ny > 0 && nx < width - 1 && ny < height - 1 &&
-        !seen.has(idx) && tiles[idx] !== TERRAIN.wall
+        !seen.has(idx) && !blocksMove(tiles[idx])
       ) {
         seen.add(idx);
         queue.push({ x: nx, y: ny });
