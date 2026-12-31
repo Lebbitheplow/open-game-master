@@ -18,6 +18,7 @@ import { contentName } from "@/lib/content/names";
 import { useLocale, useT, useTp } from "@/lib/locale";
 import { variantUrl, type VariantWidth } from "@/lib/image-variant-url";
 import { turnWords } from "@/lib/battlemap/turn-words";
+import { stageRowLabel, stageRowNote } from "@/lib/battlemap/zone-words";
 
 // The chrome on the board as a stage (docs/visual-overhaul-plan.md 5.1): the
 // initiative rail, the turn HUD, the turn banner, the hover plate and the
@@ -380,16 +381,16 @@ function HealthWordChip({ word }: { word: HealthWord }) {
 }
 
 export function ConditionChip({ label, rounds, note }: { label: string; rounds?: number; note?: string }) {
+  const t = useT();
   const tp = useTp();
-  const locale = useLocale();
   return (
     <span className="fx-pop inline-flex max-w-full items-center gap-1 rounded-full border border-amber-900/60 bg-amber-950/30 py-px pl-px pr-1.5 text-[10px] text-amber-300">
       <GameIcon icon={{ kind: "condition", key: conditionIconKey(label) }} size="size-4" />
-      <span className="capitalize">{contentName("conditions", label, locale)}</span>
+      <span className="capitalize">{stageRowLabel(label, t)}</span>
       {rounds ? ` ${tp("({count} rd)", "({count} rd)", { count: rounds })}` : ""}
       {/* What the engine's metadata says: until whose turn, the save that
           ends it, who laid it (src/lib/battlemap/condition-notes.ts). */}
-      {note ? <span className="truncate text-amber-200/70">{note}</span> : null}
+      {note ? <span className="truncate text-amber-200/70">{stageRowNote(note, t)}</span> : null}
     </span>
   );
 }
@@ -422,7 +423,6 @@ function EdgeChips({ edge }: { edge: TargetEdge }) {
 function ConditionRow({ id, label, rounds, note }: { id: string; label: string; rounds?: number; note?: string }) {
   const t = useT();
   const tp = useTp();
-  const locale = useLocale();
   const rule = conditionRule(id, t);
   return (
     <li className="fx-pop flex items-start gap-2 text-left">
@@ -435,11 +435,11 @@ function ConditionRow({ id, label, rounds, note }: { id: string; label: string; 
           (globals.css). */}
       <span className="min-w-0 flex-1">
         <span className="block text-[11px] font-semibold text-[#ecd287]">
-          <span className="capitalize">{contentName("conditions", label, locale)}</span>
+          <span className="capitalize">{stageRowLabel(label, t)}</span>
           {rounds ? <span className="font-normal text-[rgba(244,224,166,0.8)]">{` ${tp("({count} rd)", "({count} rd)", { count: rounds })}`}</span> : null}
         </span>
         {rule ? <span className="block text-[10px] leading-snug text-[#d8d3ea]">{rule}</span> : null}
-        {note ? <span className="block text-[10px] leading-snug text-[rgba(244,224,166,0.75)]">{note}</span> : null}
+        {note ? <span className="block text-[10px] leading-snug text-[rgba(244,224,166,0.75)]">{stageRowNote(note, t)}</span> : null}
       </span>
     </li>
   );
@@ -593,7 +593,7 @@ export function TokenPlate({
   const lists = mount
     ? [{ name: plateName, rows: onPage.slice(0, split), from: 0 }, { name: mountName, rows: onPage.slice(split), from: split }].filter((list) => list.rows.length)
     : [{ name: "", rows: onPage, from: 0 }];
-  const named = (rows: typeof all) => rows.map((condition) => contentName("conditions", condition.label, locale)).join(", ");
+  const named = (rows: typeof all) => rows.map((condition) => stageRowLabel(condition.label, t)).join(", ");
   const restOwn = Math.max(0, own - size);
   const paged = pinned && pages > 1;
   useEffect(() => {

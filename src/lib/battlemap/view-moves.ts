@@ -9,6 +9,7 @@ import { proneCharge } from "@/lib/battlemap/board-move";
 import { speedToTiles } from "@/lib/battlemap/movement";
 import { tileIndex, type BattleToken } from "@/lib/battlemap/types";
 import type { PlayerMapView } from "@/lib/battlemap/view-types";
+import { SILENCE_NOTE } from "@/lib/battlemap/zone-words";
 import { zoneRowFor } from "@/lib/battlemap/zones-spells";
 import { dragCostFactor, grappledBy } from "@/lib/dm/drag";
 import type { ViewZone } from "@/lib/dm/zone-view";
@@ -92,7 +93,7 @@ export function addSilenceChips(
     if (inside && !rows.some((row) => row.id === "deafened")) {
       tokenConditions[shown.id] = [
         ...rows,
-        { id: "deafened", label: `Deafened (${inside.spell})`, note: "no sound inside: no spell with a verbal component, immune to thunder damage" },
+        { id: "deafened", label: `Deafened (${inside.spell})`, note: SILENCE_NOTE },
       ];
     }
   }

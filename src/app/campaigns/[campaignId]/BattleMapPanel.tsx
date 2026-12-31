@@ -107,6 +107,7 @@ import { AddonBoardView, postTo, useAnchor } from "@/app/campaigns/[campaignId]/
 import { AddonViewSwitch, boardViewKey, useBoardView, useBoardViewOptions } from "@/app/campaigns/[campaignId]/AddonViewSwitch";
 import { createAnchorStore, type AnchorStore, type Anchor, type BoardActionMenu, type BoardHud, type BoardControl, type BoardPanel, type BoardControlId, type BoardLook, type CameraControl, type ViewCameraState } from "@/lib/addons/board-bridge";
 import { healthLabel } from "@/lib/battlemap/health-words";
+import { stageRowLabel, stageRowNote } from "@/lib/battlemap/zone-words";
 import { copyText } from "@/lib/clipboard";
 import { HAND_AIM_EVENT, HAND_TARGET_EVENT, HAND_BOARD_ACTION_EVENT, HAND_BOARD_STATUS_EVENT, HAND_BOARD_CONTROL_EVENT, HAND_BOARD_SURFACE_EVENT, type HandAimDetail, type HandBoardAction, type HandBoardStatus } from "@/lib/battlemap/hand-play";
 import { turnAndRoundWords, turnWords } from "@/lib/battlemap/turn-words";
@@ -1391,7 +1392,7 @@ export function BattleMapPanel({
   const battlefieldHud: BoardHud = {
     selection: selectedFigure && !selectedFigure.hidden ? {
       tokenId: selectedFigure.id, name: selectedFigure.name,
-      lines: [view.tokenHealth[selectedFigure.id] ? healthLabel(t, view.tokenHealth[selectedFigure.id]) : "", ...(selectedMount ? [[t("Riding {mount}", { mount: selectedMount.name }), ...(selectedMount.health ? [healthLabel(t, selectedMount.health)] : [])].join(" · ")] : []), ...(view.tokenConditions[selectedFigure.id] ?? []).map(entry => [entry.label, entry.rounds ? t("{rounds} rd", { rounds: entry.rounds }) : "", entry.note].filter(Boolean).join(" · ")),
+      lines: [view.tokenHealth[selectedFigure.id] ? healthLabel(t, view.tokenHealth[selectedFigure.id]) : "", ...(selectedMount ? [[t("Riding {mount}", { mount: selectedMount.name }), ...(selectedMount.health ? [healthLabel(t, selectedMount.health)] : [])].join(" · ")] : []), ...(view.tokenConditions[selectedFigure.id] ?? []).map(entry => [stageRowLabel(entry.label, t), entry.rounds ? t("{rounds} rd", { rounds: entry.rounds }) : "", entry.note ? stageRowNote(entry.note, t) : ""].filter(Boolean).join(" · ")),
         ...(selectedFigure.kind === "enemy" && view.edges?.[selectedFigure.refId] ? (() => {
           const edge = view.edges[selectedFigure.refId];
           return [edge.blocked ? t("No line of sight") : edge.cover ? t("Cover: +{ac} AC", { ac: edge.cover }) : "", edge.flanking ? t("Flanked: advantage in melee") : "", edge.hostileBeside && !edge.adjacent ? t("Ranged at disadvantage: enemy beside you") : ""];
@@ -1848,7 +1849,7 @@ export function BattleMapPanel({
             className="motion-press rounded-md border border-[rgba(107,99,148,0.5)] bg-[rgba(21,18,41,0.8)] px-2 py-0.5 text-[#aeaac6] hover:text-[#e9e6f4]"
           >
             {/* The size sits on a span: globals.css resets a button's own font. */}
-            <span className="font-code text-[11px]">esc</span>
+            <span className="font-code text-[11px]">{t("esc")}</span>
           </button>
         </div>
       ) : null}

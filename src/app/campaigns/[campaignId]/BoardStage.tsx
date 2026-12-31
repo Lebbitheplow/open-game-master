@@ -17,6 +17,7 @@ import { iconPath } from "@/lib/icons";
 import { variantUrl } from "@/lib/image-variant-url";
 import { HostSvgImage } from "@/components/ui/HostSvgImage";
 import type { Footprint } from "@/lib/battlemap/footprint";
+import { stageRowLabel, stageRowNote } from "@/lib/battlemap/zone-words";
 import type { MapDrawing } from "@/lib/battlemap/scene";
 import type { PlayerMapView } from "@/lib/battlemap/view";
 
@@ -313,16 +314,19 @@ export const TokenFigure = memo(function TokenFigure({
   // A flier hovers; the figure whose turn it is stands a little taller.
   const lift = (elevation === "flying" ? -3 : 0) + (isCurrent && !down ? -2 : 0);
   // A creature on the side its kind does not fight on says so (issue 503).
-  const offSide = token.side === "foe" ? "against the party" : token.side === "party" ? "with the party" : null;
+  const offSide = token.side === "foe" ? t("against the party") : token.side === "party" ? t("with the party") : null;
   const title = [
     token.name,
     health ? healthLabel(t, health) : null,
     mount ? t("Riding {mount}", { mount }) : null,
     offSide,
     token.leader ? (token.leaderUnfound ? t("Leader, not found by the party") : t("Leader")) : null,
-    ...(conditions ?? []).map((c) =>
-      c.note ? `${c.label} (${c.rounds ? `${c.rounds} rd, ` : ""}${c.note})` : c.rounds ? `${c.label} (${c.rounds})` : c.label,
-    ),
+    ...(conditions ?? []).map((c) => {
+      const label = stageRowLabel(c.label, t);
+      const rounds = c.rounds ? t("{rounds} rd", { rounds: c.rounds }) : "";
+      const note = c.note ? stageRowNote(c.note, t) : "";
+      return note ? `${label} (${rounds ? `${rounds}, ` : ""}${note})` : c.rounds ? `${label} (${c.rounds})` : label;
+    }),
   ]
     .filter(Boolean)
     .join(" · ");

@@ -80,7 +80,7 @@ test("the engine's further sentences after the attack stay as written", () => {
 });
 
 test("a line whose wording is not known keeps the engine's English", () => {
-  const raw = "the character walks into something unseen at (3,4) and stops.";
+  const raw = "the character stumbles over something at (3,4) and swears.";
   assert.equal(translateMoveLine(tFor("fr"), raw), raw);
 });
 

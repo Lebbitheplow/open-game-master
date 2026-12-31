@@ -1464,35 +1464,10 @@
       "No such picture.",
       "No such picture."
     ],
-    "app/campaigns/[campaignId]/AddonBoardView.tsx": [
-      "{…} board view, from {…}"
-    ],
-    "app/campaigns/[campaignId]/AddonViewSwitch.tsx": [
-      ". They change how the board is drawn here, nothing else.",
-      "For this device only,",
-      "Options",
-      "by",
-      "by",
-      "{…} options",
-      "{…} options",
-      "{…} options",
-      "{…}, from {…}"
-    ],
-    "app/campaigns/[campaignId]/BattleMapGrid.tsx": [
-      "Battle map"
-    ],
-    "app/campaigns/[campaignId]/BattleMapPanel.tsx": [
-      "esc"
-    ],
     "app/campaigns/[campaignId]/BoardFx.tsx": [
       "a door",
       "slain",
       "{…} ends"
-    ],
-    "app/campaigns/[campaignId]/BoardStageLayers.tsx": [
-      ", dropped by {…}",
-      ": within reach",
-      "{…} on the ground{…}{…}"
     ],
     "app/campaigns/[campaignId]/CampaignPrep.tsx": [
       "Campaign prep"
