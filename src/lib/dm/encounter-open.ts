@@ -17,7 +17,7 @@ import { initiativeWaits, rollCharacterD20 } from "@/lib/dm/character-roll";
 import { resolveRollExpression, type RollArgs } from "@/lib/dm/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { wordedDmRoll } from "@/lib/dm/roll-card";
-import { getRoll, latestRoll } from "@/lib/db/rolls";
+import { getRoll, latestRoll, type StoredRoll } from "@/lib/db/rolls";
 import { listRecentMessages } from "@/lib/db/messages";
 import { addSheetCondition } from "@/lib/dm/action-common";
 import { HIDDEN } from "@/lib/dm/combat-actions";
@@ -94,6 +94,7 @@ export function decideAmbush(
   // added only to a roll it lifts to that (forced-save.ts heldDieWaits).
   const unseen = enemies.length ? Math.max(...enemies.map((enemy) => watchfulPassivePerception(enemy.stats))) : null;
   const reused: string[] = [];
+  const earlier: string[] = [];
   for (const stale of sheets) {
     const sheet = getSheetById(stale.id) ?? stale;
     // The Stealth check the GM already asked of them in this same turn is the
@@ -104,6 +105,16 @@ export function decideAmbush(
     if (crept !== null) {
       stealth.push(crept);
       reused.push(sheet.name);
+      continue;
+    }
+    // And so does the one they crept here on, a turn or two ago. A rogue who
+    // beat the camp's passive Perception with a 17 and then loosed was rolled
+    // again as the fight opened, and half the time that second roll gave away
+    // a sneak the first had won (player report, 2026-12-31).
+    const hide = standingHide(campaign, sheet.id);
+    if (hide && !rollDecidesSurprise(hide)) {
+      stealth.push(hide.total);
+      earlier.push(sheet.name);
       continue;
     }
     const waits = heldDieWaits(sheet, unseen);
@@ -150,13 +161,15 @@ export function decideAmbush(
   return {
     surprisedIds: surprised.map((enemy) => enemy.id),
     lines: [
-      `The party's Stealth: ${stealth.join(", ")}${reused.length ? ` (${reused.join(" and ")}'s Stealth check of this turn stands: it was not rolled again)` : ""}.`,
+      `The party's Stealth: ${stealth.join(", ")}${standsLine(reused, "of this turn")}${standsLine(earlier, "from before the fight")}.`,
       surprised.length
         ? `${surprised.map((enemy) => enemy.displayName).join(", ")} ${surprised.length === 1 ? "is" : "are"} caught unaware and surprised.`
         : "The enemies spot the ambush in time; nobody is surprised.",
     ],
   };
 }
+
+const standsLine = (names: string[], when: string) => (names.length ? ` (${names.join(" and ")}'s Stealth check ${when} stands: it was not rolled again)` : "");
 
 // The total of the Stealth check this character already made in the GM call's
 // own turn, on a request_roll: the newest one, or null. Read from the turn
@@ -236,6 +249,25 @@ export function rollOpeningInitiative(
 // the hero is in: no more than this many narrations back.
 const HIDE_NARRATIONS = 2;
 
+// The Stealth check this character is still hiding on as a fight opens, or
+// null: their latest roll of any kind, made since the last fight and at most
+// HIDE_NARRATIONS narrations ago. One who rolled anything since has moved on
+// from the hiding place.
+function standingHide(campaign: Campaign, characterId: string): StoredRoll | null {
+  const last = latestRoll(campaign.id, 80, (roll) => roll.characterId === characterId);
+  if (!last || last.kind !== "skill_check" || !rollSkill(last, ["stealth"])) {
+    return null;
+  }
+  const rolledAt = Date.parse(last.createdAt);
+  // A Stealth check of an earlier fight (a contest with a foe, the Hide
+  // action) is that fight's, not a hiding place taken since.
+  if (rolledAt <= (Date.parse(getLastFightEndTime(campaign.id) ?? "") || 0)) {
+    return null;
+  }
+  const since = listRecentMessages(campaign.id, 60).filter((line) => isNarration(line) && Date.parse(line.createdAt) > rolledAt);
+  return since.length > HIDE_NARRATIONS ? null : last;
+}
+
 // A hide made before the fight carries into it (arc run F41, F184): Pip hid
 // behind the shelves with a Stealth of 17, the fight opened on the next
 // turn, and his first shot was rolled as from plain sight, with no advantage
@@ -243,9 +275,7 @@ const HIDE_NARRATIONS = 2;
 // state the attack reads. A hero whose latest roll is a Stealth check of
 // this scene that beats every foe's passive Perception starts hidden, as the
 // Hide action would leave them (combat-actions.ts hide). One the foes
-// surprised was not lying hidden, and one who rolled anything since, or
-// whose check was made in the last fight, or who let two narrations pass,
-// has moved on from the hiding place.
+// surprised was not lying hidden.
 // Returns a line for each, for the GM.
 export function carryHides(campaign: Campaign, foes: EncounterEnemy[], sheets: CharacterSheet[], surprisedIds: readonly string[]): string[] {
   const watchers = foes.filter((enemy) => enemy.status === "alive");
@@ -254,25 +284,14 @@ export function carryHides(campaign: Campaign, foes: EncounterEnemy[], sheets: C
   }
   // A Keen sense sharpens the watch: +5 (statblock.ts watchfulPassivePerception).
   const sharpest = Math.max(...watchers.map((enemy) => watchfulPassivePerception(enemy.stats)));
-  const narrations = listRecentMessages(campaign.id, 60).filter(isNarration);
-  // A Stealth check of an earlier fight (a contest with a foe, the Hide
-  // action) is that fight's, not a hiding place taken since.
-  const lastFight = Date.parse(getLastFightEndTime(campaign.id) ?? "") || 0;
   const lines: string[] = [];
   for (const stale of sheets) {
     const sheet = getSheetById(stale.id) ?? stale;
     if (sheet.currentHp <= 0 || surprisedIds.includes(sheet.id) || sheet.conditions.some((entry) => entry.toLowerCase() === HIDDEN)) {
       continue;
     }
-    const last = latestRoll(campaign.id, 80, (roll) => roll.characterId === sheet.id);
-    if (!last || last.kind !== "skill_check" || !rollSkill(last, ["stealth"]) || last.total < sharpest) {
-      continue;
-    }
-    const rolledAt = Date.parse(last.createdAt);
-    if (rolledAt <= lastFight) {
-      continue;
-    }
-    if (narrations.filter((line) => Date.parse(line.createdAt) > rolledAt).length > HIDE_NARRATIONS) {
+    const last = standingHide(campaign, sheet.id);
+    if (!last || last.total < sharpest) {
       continue;
     }
     addSheetCondition(campaign, sheet, HIDDEN, { rounds: 10 }, undefined, last.total);
