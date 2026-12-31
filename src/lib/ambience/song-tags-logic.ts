@@ -9,6 +9,7 @@
 // it cannot make sense of has no title, never an error.
 import {
   ascii,
+  id3Text,
   oggHeaderPackets,
   syncsafe,
   u32,
@@ -76,8 +77,7 @@ function resync(bytes: Uint8Array): Uint8Array {
 // several values with a zero between them; the first is the one shown.
 function frameText(payload: Uint8Array): string {
   const encoding = payload[0];
-  const label = encoding === 3 ? "utf-8" : encoding === 2 ? "utf-16be" : encoding === 1 ? "utf-16" : "latin1";
-  return new TextDecoder(label).decode(payload.subarray(1)).split("\0").find((part) => part.trim()) ?? "";
+  return id3Text(encoding, payload.subarray(1)).split("\0").find((part) => part.trim()) ?? "";
 }
 
 const TITLE_FRAMES = new Set(["TIT2", "TT2"]);

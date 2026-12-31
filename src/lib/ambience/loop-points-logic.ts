@@ -202,10 +202,17 @@ export function syncsafe(bytes: Uint8Array, at: number): number {
   return ((bytes[at] & 0x7f) << 21) | ((bytes[at + 1] & 0x7f) << 14) | ((bytes[at + 2] & 0x7f) << 7) | (bytes[at + 3] & 0x7f);
 }
 
+// ID3 text in the encoding its frame names. "utf-16" is little-endian to a
+// TextDecoder whatever mark the text opens with, and some taggers write it
+// the other way round.
+export function id3Text(encoding: number, bytes: Uint8Array): string {
+  const swapped = encoding === 2 || (encoding === 1 && bytes[0] === 0xfe && bytes[1] === 0xff);
+  return new TextDecoder(encoding === 3 ? "utf-8" : swapped ? "utf-16be" : encoding === 1 ? "utf-16" : "latin1").decode(bytes);
+}
+
 function txxx(payload: Uint8Array): [string, string] | null {
   const encoding = payload[0];
   const wide = encoding === 1 || encoding === 2;
-  const decoder = new TextDecoder(encoding === 3 ? "utf-8" : wide ? (encoding === 2 ? "utf-16be" : "utf-16") : "latin1");
   let split = -1;
   for (let at = 1; at < payload.length; at += wide ? 2 : 1) {
     if (payload[at] === 0 && (!wide || payload[at + 1] === 0)) {
@@ -217,7 +224,7 @@ function txxx(payload: Uint8Array): [string, string] | null {
     return null;
   }
   const strip = (text: string) => text.replace(/\0+$/, "");
-  return [strip(decoder.decode(payload.subarray(1, split))), strip(decoder.decode(payload.subarray(split + (wide ? 2 : 1))))];
+  return [strip(id3Text(encoding, payload.subarray(1, split))), strip(id3Text(encoding, payload.subarray(split + (wide ? 2 : 1))))];
 }
 
 const MPEG_RATES: Record<number, number[]> = { 3: [44100, 48000, 32000], 2: [22050, 24000, 16000], 0: [11025, 12000, 8000] };
