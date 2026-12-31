@@ -52,6 +52,16 @@ test("the content pack's own armor is worn as armor", () => {
 
 test("matches armor by its whole name, past a bonus", () => {
   assert.equal(armorNamed("Plate")?.name, "Plate");
+  for (const name of ["Full Plate", "Full Plate Armor", "full plate armour", "+2 Full Plate"]) {
+    assert.equal(armorNamed(name), armorNamed("Plate"));
+  }
+  assert.notEqual(armorNamed("Full Plate"), armorNamed("Half Plate"));
+  assert.equal(armorNamed("Splint Mail")?.baseAc, 17);
+  for (const name of ["Splint Mail", "splint mail armour", "+2 Splint Mail"]) {
+    assert.equal(armorNamed(name), armorNamed("Splint"));
+  }
+  assert.equal(armorNamed("Medical splint"), null);
+  assert.equal(armorNamed("A full plate of food"), null);
   assert.equal(armorNamed("plate armor")?.name, "Plate");
   assert.equal(armorNamed("+1 Plate")?.name, "Plate");
   // A name around the armor's is another item, whose row srdName names.

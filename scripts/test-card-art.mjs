@@ -58,8 +58,8 @@ test("unknown and custom items retain their existing fallback", () => {
   }
 });
 
-test("other surfaces and non-item icons retain their original artwork", () => {
-  assert.equal(iconCandidates({ kind: "item", key: "Longsword", family: "item-weapon" })[0], "/assets/icons/item/longsword.webp");
+test("compact items use inventory art and non-item icons keep their own artwork", () => {
+  assert.equal(iconCandidates({ kind: "item", key: "Longsword", family: "item-weapon" })[0], "/assets/icons/inventory/weapon-longsword.webp");
   for (const ref of [{ kind: "spell", key: "Magic Missile" }, { kind: "action", key: "disengage" }]) {
     assert.equal(cardArtwork(ref), ref);
   }

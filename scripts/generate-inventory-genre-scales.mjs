@@ -1,4 +1,4 @@
-// Keep existing genre paintings, but fit their actual alpha bounds inside
+// Keep genre and named item paintings, but fit their actual alpha bounds inside
 // inventory circles instead of applying the legacy blanket 1.7 zoom.
 import fs from "node:fs";
 import path from "node:path";
@@ -8,6 +8,8 @@ const root = path.resolve(import.meta.dirname, "..");
 export async function buildInventoryGenreScales() {
   const subjects = ["genre-equipment", "shared-genre-equipment", "extended-genre-equipment"].flatMap(name => JSON.parse(fs.readFileSync(path.join(root, `scripts/${name}-subjects.json`), "utf8")));
   const scales = {};
+  const named = JSON.parse(fs.readFileSync(path.join(root, "src/lib/named-item-art.json"), "utf8"));
+  subjects.push(...Object.keys(named).map(id => ({ id })));
   for (const { id } of subjects.sort((a, b) => a.id.localeCompare(b.id, "en"))) {
     const { data, info } = await sharp(path.join(root, `public/assets/icons/item/${id}.webp`)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
     let radius = 0;
@@ -21,5 +23,5 @@ export async function buildInventoryGenreScales() {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const scales = await buildInventoryGenreScales();
   fs.writeFileSync(path.join(root, "src/lib/inventory-genre-scales.json"), JSON.stringify(scales, null, 2) + "\n");
-  console.log(`${Object.keys(scales).length} genre inventory scales written`);
+  console.log(`${Object.keys(scales).length} item scales written`);
 }

@@ -11,6 +11,7 @@
 
 import paintedIcons from "@/lib/painted-icons.json";
 import legacyInventoryArt from "@/lib/legacy-inventory-art.json";
+import { rowName } from "@/lib/srd/item-row";
 
 export type IconKind = "spell" | "item" | "inventory" | "feature" | "option" | "feat" | "condition" | "action" | "glyph" | "family";
 
@@ -167,8 +168,17 @@ const ICON_ALIASES: Record<string, { kind: IconKind; slug: string }> = {
 // apps carry each painting once.
 const INVENTORY_PAINTED = legacyInventoryArt as Record<string, string>;
 
+// Shops have a display name, while the inventory can also have a rules
+// row. Both bonus spellings of an item use the same compact picture.
+export function itemArtSlug(name: string): string {
+  const slug = iconSlug(rowName({ name }));
+  if (slug === "wand-of-the-war-mage") return "wand-of-the-war-mage-1-2-or-3";
+  if (slug === "weapon" && name.includes("+")) return "weapon-1-2-or-3";
+  return slug;
+}
+
 export function iconPath(kind: IconKind, key: string): string {
-  const slug = iconSlug(key);
+  const slug = kind === "item" ? itemArtSlug(key) : iconSlug(key);
   const painting = INVENTORY_PAINTED[`${kind}/${slug}`];
   if (painting) return `/assets/icons/inventory/${painting}.webp`;
   const alias = ICON_ALIASES[`${kind}/${slug}`];
@@ -182,7 +192,14 @@ export function familyIconPath(family: string): string {
 
 // Inventory gear retains its canonical name so a genre painting can override
 // a shared form or a generic fallback. Unidentified items never carry it.
-export type IconRef = { kind: IconKind; key: string; family?: string | null; genreItem?: string };
+export type IconRef = {
+  kind: IconKind;
+  key: string;
+  family?: string | null;
+  genreItem?: string;
+  material?: "mithral" | "adamantine";
+  enchantment?: { glow: string; bonus?: number; element?: string };
+};
 
 // The slugs each kind has a painting for (written by scripts/generate-icons.mjs
 // beside the manifest; scripts/test-hand-look.mjs holds it to the folders).

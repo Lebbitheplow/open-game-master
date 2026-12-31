@@ -50,7 +50,7 @@ export function equipmentArtwork(icon: IconRef, genre: string | null | undefined
   if (icon.kind === "inventory") {
     const entry = (inventoryArt as Record<string, { item?: string }>)[icon.key];
     if (surface !== "inventory" || !entry?.item) return icon;
-    const base: IconRef = { kind: "item", key: entry.item, family: icon.family };
+    const base: IconRef = { ...icon, kind: "item", key: entry.item };
     const variant = equipmentArtwork(base, genre, surface);
     return variant === base ? icon : variant;
   }

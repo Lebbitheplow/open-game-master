@@ -134,7 +134,7 @@ export function SheetGearRow({
       style={itemToneStyle(category, "row")}
       className={cn("flex items-center gap-2 text-xs text-stone-300", carry && "cursor-grab select-none")}
     >
-      <GameIcon icon={inventoryItemIcon(item)} size="size-6" className="tone-rim" />
+      <GameIcon icon={inventoryItemIcon(item)} size="size-8" className="tone-rim" />
       <span className="min-w-0 grow truncate">
         <span className="sr-only">{ITEM_CATEGORY_LABEL[category]}: </span>
         {shownName}
