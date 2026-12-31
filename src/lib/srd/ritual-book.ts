@@ -92,6 +92,15 @@ export function foundRituals(sheet: BookSheet): string[] {
 // The rituals chosen for the invocation, as the sheet recorded them.
 const chosenFor = (sheet: Pick<BookSheet, "featChoices">) => featChoice(sheet.featChoices, ANCIENT_SECRETS)?.spells ?? [];
 
+// The picks on record once a ritual is taken out of the book by hand (the GM's
+// learn_spell): one the invocation gave is theirs to choose again. Null when
+// it gave no such ritual.
+export function ritualUnchosen(sheet: Pick<BookSheet, "featChoices">, spell: string): BookSheet["featChoices"] | null {
+  const record = featChoice(sheet.featChoices, ANCIENT_SECRETS);
+  const left = chosenFor(sheet).filter((name) => textKey(name) !== textKey(spell));
+  return record && left.length < chosenFor(sheet).length ? { ...sheet.featChoices, [textKey(ANCIENT_SECRETS)]: { ...record, spells: left } } : null;
+}
+
 // The sheet once Book of Ancient Secrets is given up at a level: the record
 // of its two rituals goes, and they leave the book, so taking the invocation
 // again chooses again. The rituals found and paid for stay written, and so

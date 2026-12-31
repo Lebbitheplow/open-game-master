@@ -1,3 +1,4 @@
+import { ANCIENT_SECRETS, ritualUnchosen } from "@/lib/srd/ritual-book";
 import { studiedRecords } from "@/lib/srd/studied-books";
 import { actionDoorRefusal } from "@/lib/dm/feature-action-doors";
 import { componentWorthFor } from "@/lib/dm/component-worth";
@@ -2602,12 +2603,12 @@ function dmMutation(
             }
           : {}),
       };
-      patchSheet(sheet.id, { spellcasting: nextSpellcasting });
-      audit(campaign, turnId, sheet, "learn_spell", { action, spell }, reason, {
-        spellcasting: nextSpellcasting,
-      });
+      const unchosen = ritualUnchosen(sheet, spell);
+      const removal = { spellcasting: nextSpellcasting, ...(unchosen ? { featChoices: unchosen } : {}) };
+      patchSheet(sheet.id, removal);
+      audit(campaign, turnId, sheet, "learn_spell", { action, spell }, reason, removal);
       publishSheet(campaign, sheet.id);
-      return { result: { ok: true, removed: spell } };
+      return { result: { ok: true, removed: spell, ...(unchosen ? { note: `It was one of the two rituals ${ANCIENT_SECRETS} gives: ${sheet.name} may choose another 1st-level ritual in its place, at no cost.` } : {}) } };
     }
     case "update_sheet": {
       let rawArgs: Record<string, unknown>;

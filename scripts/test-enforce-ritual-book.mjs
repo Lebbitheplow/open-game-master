@@ -153,6 +153,18 @@ await test("the reporter's chat: the GM's learn_spell writes the two owed ritual
   assert.match((await learn(sheet, "Find Familiar")).result.note, /already/);
 });
 
+await test("one of the two rituals taken out of the book is theirs to choose again, free; one copied in is not", async () => {
+  const sheet = hero(5, chosen({ spellcasting: { spellbook: [...RITUALS, "Augury"] }, gold: 0 }));
+  const drop = (spell) => world.invoke("learn_spell", { characterId: sheet.id, action: "remove", spell });
+  await drop("Augury");
+  assert.deepEqual(featChoice(world.sheet(sheet.id).featChoices, BOOK).spells, RITUALS);
+  await drop("Comprehend Languages");
+  assert.ok(owedPickLines(world.sheet(sheet.id)).some((line) => line.includes(BOOK)), "owed on the sheet again");
+  const again = await learn(sheet, "Alarm");
+  assert.equal(again.ok, true, JSON.stringify(again));
+  assert.deepEqual(world.sheet(sheet.id).spellcasting.spellbook, ["Find Familiar", "Alarm"]);
+});
+
 await test("a ritual found is copied for 50 gp and two hours a level, up to half the warlock level rounded up", async () => {
   const sheet = hero(3, chosen({ gold: 160 }));
   const silence = await learn(sheet, "Silence", "book");
