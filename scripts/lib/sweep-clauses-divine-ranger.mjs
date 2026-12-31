@@ -408,6 +408,23 @@ export const RANGER = {
     rig.world.patch(friend.id, { currentHp: 0, deathSaves: { successes: 0, failures: 3, dead: true } });
     const body = await rig.spend(who, "Misty Wanderer", { x: 11, y: 5, targetCharacterId: friend.id });
     const bodyState = [String(body.error), rig.kit.token(who.id).x];
+    // With no square named, both steps wait for move_token: the friend's as
+    // well as the ranger's, and one 35 feet off is refused before the spend.
+    rig.world.patch(friend.id, { currentHp: 20, deathSaves: null });
+    const usedNow = () => rig.world.sheet(who.id).resources?.sub_misty_wanderer?.used ?? 0;
+    await rig.fight(who);
+    rig.kit.place(friend.id, 12, 5);
+    const usedBefore = usedNow();
+    const far = await rig.spend(who, "Misty Wanderer", { targetCharacterId: friend.id });
+    const farState = [String(far.error), usedNow() - usedBefore];
+    rig.kit.place(friend.id, 6, 5);
+    const waits = await rig.spend(who, "Misty Wanderer", { targetCharacterId: friend.id });
+    const { invokeAsAi } = await import("./enforce-spell-kit.mjs");
+    const step = (token, x) => {
+      rig.world.say("player", "I step through the mist and take them along.", who);
+      return invokeAsAi(rig.world, "move_token", { token, x, y: 5, teleport: true, spell: "Misty Wanderer", casterCharacterId: who.id });
+    };
+    const steps = [waits, await step(friend.id, 12), await step(who.id, 11)].map((one) => one.error ?? "");
     rig.reset();
     const facts = await rig.counterFacts("ranger", "Fey Wanderer", 15, "sub_misty_wanderer");
     return {
@@ -421,6 +438,9 @@ export const RANGER = {
         assert.ok(Math.max(Math.abs(state.friend[0] - 11), Math.abs(state.friend[1] - 5)) <= 1, `the willing creature beside the ranger stands at ${state.friend}`);
         assert.match(bodyState[0], /is dead: a body is an object.*Nothing was spent/, "a dead creature brought along");
         assert.equal(bodyState[1], 5, "the refused step moved the ranger");
+        assert.match(farState[0], /is not within 5 feet of .*Nothing was spent/, "a friend 35 feet off, with no square named");
+        assert.equal(farState[1], 0, "the refused use was spent");
+        assert.deepEqual(steps, ["", "", ""], "[the spend, the friend's step, the ranger's] with no square named");
       },
       uses: () => assert.equal(facts.max, wis(15), `${facts.max} uses at 15th level (Wisdom +${wis(15)}, proficiency +5)`),
       "long-rest": () => assert.deepEqual([facts.afterShort, facts.afterLong], [facts.max, 0]),

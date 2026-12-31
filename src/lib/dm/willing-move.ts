@@ -19,22 +19,64 @@
 // (src/lib/dm/feature-teleport.ts) says whether it moves the spender or
 // another creature, and which.
 //
+// The creature a spend names is a character (targetCharacterId) or one with no
+// sheet, an ally the table runs or a dominated creature, by its enemyId
+// (targetEnemyId): namedToMove. A foe named there used to be dropped in
+// silence, the use paid, and its move then refused.
+//
 // Called by authored-spend-effects.ts (teleport), ar-ws-lunar-phenomenon.ts
 // (companionOf), ar-ws-transposition.ts (planSwap), resource-tools.ts (a
 // counter's creature brought along) and map-tools.ts (handleTeleportToken).
 
-import { petRefParts } from "@/lib/battlemap/pet-ref";
+import { isPetToken, petRefParts } from "@/lib/battlemap/pet-ref";
 import type { BattleToken } from "@/lib/battlemap/types";
-import { getActiveBoard, getEnemy } from "@/lib/db/encounters";
+import { getActiveBoard, getActiveEncounter, getEnemy } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
-import { unseenBecause, withinFeet } from "@/lib/dm/authored-saves";
-import { sideOf } from "@/lib/dm/combatant";
+import { tilesBetween } from "@/lib/dm/attack-spatial";
+import { unseenBecause, unseenByConditions, withinFeet, type Looker } from "@/lib/dm/authored-saves";
+import { resolveCombatant, sideOf, unknownCombatantRef, type Combatant } from "@/lib/dm/combatant";
 import { featureCredits } from "@/lib/dm/feature-teleport";
+import { petOfRef } from "@/lib/dm/pet-on-board";
+import type { ToolError } from "@/lib/dm/tool-errors";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
+import { authoredSpendFor } from "@/lib/srd/authored-effects";
+import { sheetCounter } from "@/lib/srd/class-resources";
 
 // Who these features move, said in a refusal.
 export function willingWords(spender: Pick<CharacterSheet, "name">): string {
   return `a willing creature other than ${spender.name}: one on their side (a party member, a pet or an ally), down or not, but not dead`;
+}
+
+// The creature other than the spender the call names, the refusal of a name
+// nobody answers to, or null when it names nobody. The character wins: a call
+// that names one may carry the foe it fights beside them.
+export function namedToMove(campaignId: string, spender: Pick<CharacterSheet, "id">, args: { targetCharacterId?: string; targetEnemyId?: string }): Combatant | ToolError | null {
+  const fight = getActiveEncounter(campaignId);
+  if (args.targetCharacterId && args.targetCharacterId !== spender.id) {
+    return resolveCombatant(campaignId, fight, args.targetCharacterId) ?? unknownCombatantRef(campaignId, fight, "targetCharacterId", args.targetCharacterId, "Nothing was spent.");
+  }
+  if (!args.targetEnemyId?.trim()) {
+    return null;
+  }
+  const other = resolveCombatant(campaignId, fight, args.targetEnemyId);
+  if (!other) {
+    return unknownCombatantRef(campaignId, fight, "targetEnemyId", args.targetEnemyId, "Nothing was spent.");
+  }
+  return other.id === spender.id ? null : other;
+}
+
+// What the call naming no character is told when the feature moves someone:
+// an ally with no sheet has an enemyId, and a pet has neither.
+export function noSheetToMove(sheet: CharacterSheet, resource: string): string {
+  const def = sheetCounter(resource, sheet);
+  const does = authoredSpendFor(sheet, def?.displayName ?? resource)?.spend.does;
+  const all = does ? [does, ...(does.kind === "variants" ? Object.values(does.options).map((option) => option.does) : [])] : [];
+  const takes = (def?.effect.kind === "teleport" && Boolean(def.effect.along || def.effect.swap)) || all.some((one) => one.kind === "teleport" && Boolean(one.touched || one.companionFt));
+  if (!takes) {
+    return "";
+  }
+  const pet = all.some((one) => one.kind === "teleport" && one.touched) ? " For a pet, name nobody here, and once the use is spent move its token with move_token." : "";
+  return `An ally with no sheet goes in targetEnemyId, by its enemyId.${pet} Nothing was spent.`;
 }
 
 // Why the creature `ref` is no willing creature for `spender`, or null. A
@@ -42,7 +84,7 @@ export function willingWords(spender: Pick<CharacterSheet, "name">): string {
 export function unwillingBecause(campaignId: string, spender: Pick<CharacterSheet, "id" | "name">, kind: "sheet" | "enemy", ref: string): string | null {
   const enemy = kind === "enemy" ? getEnemy(ref) : null;
   const sheet = kind === "sheet" && !petRefParts(ref) ? getSheetById(ref) : null;
-  const name = enemy?.displayName ?? sheet?.name ?? "That creature";
+  const name = enemy?.displayName ?? sheet?.name ?? petOfRef(ref)?.pet.name ?? "That creature";
   if (enemy ? enemy.status === "dead" : sheet?.deathSaves?.dead) {
     return `${name} is dead: a body is an object, and moving one is the GM's to tell`;
   }
@@ -56,9 +98,41 @@ export function unwillingBecause(campaignId: string, spender: Pick<CharacterShee
   return null;
 }
 
+// Why the feature does not reach that creature from where the two stand, or
+// null: its feet, and its "that you can see". Asked by the spend that names
+// the creature and by the move of one it did not. On a scene's board as in a
+// fight; with no board only the conditions answer for the sight, as every
+// "creatures you can see" reads them (allies-in-reach.ts). An ally hides from
+// the foes, not from its friends, so hiding does not count.
+export function beyondFeature(campaignId: string, spender: CharacterSheet, other: Looker, feature: string, rule: { withinFt?: number; sight?: boolean }): string | null {
+  const name = other.displayName ?? other.name ?? "That creature";
+  const board = getActiveBoard(campaignId);
+  // A scene places whom it places: nobody is measured to a missing token.
+  const measured = board && (board.kind !== "scene" || tilesBetween(board.id, spender.id, other.id) !== null) ? board : null;
+  if (rule.withinFt && measured && !withinFeet(measured.id, spender.id, other.id, rule.withinFt)) {
+    return rule.withinFt <= 5
+      ? `${name} is beyond ${spender.name}'s touch (5 feet); ${feature} moves a creature they touch`
+      : `${name} is beyond ${rule.withinFt} feet of ${spender.name}; ${feature} moves a creature within ${rule.withinFt} feet`;
+  }
+  if (!rule.sight) {
+    return null;
+  }
+  const unseen = measured ? unseenBecause(measured.id, spender, other, { hidden: false }) : unseenByConditions(null, spender, other, { hidden: false });
+  return unseen ? `${spender.name} cannot see ${name} (${unseen}); ${feature} moves a creature they can see` : null;
+}
+
 // The table's own furniture (src/lib/battlemap/types.ts): no stat block, no
-// side, and nobody to ask. A loose object a feature moves is one of these.
-export const unaskedPiece = (token: Pick<BattleToken, "kind">) => token.kind === "npc" || token.kind === "prop";
+// side, and nobody to ask. A loose object a feature moves is one of these. A
+// pet's figure is an npc token too, and is no furniture: it stands on its
+// owner's side.
+export const unaskedPiece = (token: Pick<BattleToken, "kind" | "refId">) => token.kind === "prop" || (token.kind === "npc" && !isPetToken(token));
+
+// The creature a token stands for, as a sight check reads it: a pet by its
+// own token, with its own conditions.
+function creatureOf(token: BattleToken): Looker {
+  const pet = petOfRef(token.refId)?.pet;
+  return getEnemy(token.refId) ?? getSheetById(token.refId) ?? { id: token.refId, name: token.name, conditions: pet?.conditions ?? [], features: [], race: "" };
+}
 
 // Why the move a spend of `feature` paid for cannot be made with this token,
 // or null. Asked for the GM's model alone, before the credit is taken: a
@@ -85,17 +159,9 @@ export function paidMoveRefusal(campaignId: string, spender: CharacterSheet, fea
   }
   const open = others.find((moves) => !moves.only);
   if (!open) {
-    const named = others.map((moves) => (moves.only ? (getSheetById(moves.only)?.name ?? "the creature it named") : "")).filter(Boolean).join(" or ");
+    const named = others.map((moves) => (moves.only ? ((getSheetById(moves.only)?.name ?? getEnemy(moves.only)?.displayName) ?? "the creature it named") : "")).filter(Boolean).join(" or ");
     return `${feature} was spent on ${named}, not on ${token.name}: move that creature's token.`;
   }
-  const board = getActiveBoard(campaignId);
-  if (board && open.withinFt && !withinFeet(board.id, spender.id, token.refId, open.withinFt)) {
-    return `${token.name} is beyond ${open.withinFt} feet of ${spender.name}; ${feature} moves a creature within ${open.withinFt} feet.`;
-  }
-  const seen = open.sight && board ? (kind === "enemy" ? getEnemy(token.refId) : getSheetById(token.refId)) : null;
-  const unseen = seen && board ? unseenBecause(board.id, spender, seen, { hidden: false }) : null;
-  if (unseen) {
-    return `${spender.name} cannot see ${token.name} (${unseen}); ${feature} moves a creature they can see.`;
-  }
-  return null;
+  const beyond = beyondFeature(campaignId, spender, creatureOf(token), feature, open);
+  return beyond ? `${beyond}.` : null;
 }

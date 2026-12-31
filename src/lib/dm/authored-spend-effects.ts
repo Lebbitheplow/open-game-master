@@ -73,7 +73,7 @@ import { namedOption, type ToolError } from "@/lib/dm/tool-errors";
 import { textKey, words } from "@/lib/language/text-logic";
 import { creatureTypeOf } from "@/lib/bestiary/creature-type";
 import { creditFeatureTeleport } from "@/lib/dm/feature-teleport";
-import { unwillingBecause, willingWords } from "@/lib/dm/willing-move";
+import { beyondFeature, namedToMove, unwillingBecause, willingWords } from "@/lib/dm/willing-move";
 import { arcaneShot } from "@/lib/dm/mt-fb-arcane-shot";
 import { echoSpend } from "@/lib/dm/mt-fb-echo";
 import { mindSpend } from "@/lib/dm/scribe-mind";
@@ -672,29 +672,26 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
       // is asked for before the use is paid (willing-move.ts), and never the
       // holder ("other than yourself"; Hidden Paths' own option moves them).
       const reach = does.touched === true ? 5 : (does.withinFt ?? 0);
-      const named = does.touched && ctx.args.targetCharacterId ? getSheetById(ctx.args.targetCharacterId) : null;
-      if (does.touched && ctx.args.targetCharacterId) {
-        const other = named && named.campaignId === campaign.id && named.id !== sheet.id ? named : null;
-        const unwilling = other ? unwillingBecause(campaign.id, sheet, "sheet", other.id) : `${ctx.spend.name} does not move ${named?.id === sheet.id ? sheet.name : "a creature that is not at this table"}`;
-        if (unwilling || !other) {
+      if (does.touched && ctx.args.targetCharacterId === sheet.id) {
+        return { error: `${ctx.spend.name} does not move ${sheet.name}; it moves ${willingWords(sheet)}. Nothing was spent.`, refused: "rules" };
+      }
+      const named = does.touched ? namedToMove(campaign.id, sheet, ctx.args) : null;
+      if (named && "error" in named) {
+        return named;
+      }
+      if (named) {
+        const unwilling = unwillingBecause(campaign.id, sheet, named.kind, named.id);
+        if (unwilling) {
           return { error: `${unwilling}; ${ctx.spend.name} moves ${willingWords(sheet)}. Nothing was spent.`, refused: "rules" };
         }
-        if (reach && ctx.encounter && !withinFeet(ctx.encounter.id, sheet.id, other.id, reach)) {
-          return {
-            error: does.touched === true
-              ? `${other.name} is beyond ${sheet.name}'s touch (5 feet); ${ctx.spend.name} moves a creature they touch. Nothing was spent.`
-              : `${other.name} is beyond ${reach} feet of ${sheet.name}; ${ctx.spend.name} moves a creature within ${reach} feet. Nothing was spent.`,
-            refused: "rules",
-          };
-        }
-        const unseen = does.sight && ctx.encounter ? unseenBecause(ctx.encounter.id, sheet, other, { hidden: false }) : null;
-        if (unseen) {
-          return { error: `${sheet.name} cannot see ${other.name} (${unseen}); ${ctx.spend.name} moves a creature they can see. Nothing was spent.`, refused: "rules" };
+        const beyond = beyondFeature(campaign.id, sheet, named.kind === "enemy" ? named.enemy : named.sheet, ctx.spend.name, { withinFt: reach, sight: does.sight });
+        if (beyond) {
+          return { error: `${beyond}. Nothing was spent.`, refused: "rules" };
         }
       }
       // A willing creature within reach goes too (Crescent Moon), asked
       // before anything moves (ar-ws-lunar-phenomenon.ts).
-      const companion = does.companionFt ? companionOf(ctx, does.companionFt) : { sheet: null };
+      const companion = does.companionFt ? companionOf(ctx, does.companionFt) : { other: null };
       if ("error" in companion) {
         return companion;
       }
@@ -721,8 +718,8 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
               ? `${named ? named.name : `A willing creature (on ${sheet.name}'s side, not ${sheet.name}, not dead)`}${does.touched === "mind" ? ` moves up to ${does.feet} feet by ${sheet.name}'s mind alone, untouched` : `${named ? `, whom ${sheet.name} touches,` : ` ${sheet.name} touches`} moves up to ${does.feet} feet`}${does.note ? ` (${does.note})` : ""}: if a battle map is live, move its token with ${move}.`
               : `${sheet.name} moves up to ${does.feet} feet${does.note ? `, ${does.note}` : ""}: if a battle map is live, move their token with ${move}.`,
           };
-      const along = companion.sheet && does.companionFt ? { companion: companionGoes(ctx, companion.sheet, does.companionFt, does.feet) } : {};
-      const ward = does.ward ? layLunarWard(ctx, does.ward, companion.sheet) : null;
+      const along = companion.other && does.companionFt ? { companion: companionGoes(ctx, companion.other, does.companionFt, does.feet) } : {};
+      const ward = does.ward ? layLunarWard(ctx, does.ward, companion.other) : null;
       return { ...(ward?.patch ? { patch: ward.patch } : {}), result: { ...moved, ...along, ...(ward ? { ward: ward.line } : {}) } };
     }
     case "die_damage": {

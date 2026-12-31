@@ -1590,4 +1590,128 @@ const d20sOf = (log) => log.filter((die) => die.sides === 20).map((die) => die.f
   });
 }
 
+// ---- A move a feature paid for (issue 1773), past the clause itself ----
+{
+  const r = await openRig();
+  const { world, kit, hero, stage, spend, used, sheet } = r;
+  const encounters = await import("../src/lib/db/encounters.ts");
+  const { invokeAsAi } = await import("./lib/enforce-spell-kit.mjs");
+  const TM = "Telekinetic Movement";
+  const psi = hero("fighter", "Psi Warrior", 15);
+  const friend = hero("warlock", "The Fiend", 5, { spellcasting: { ability: "cha", slots: { 3: { max: 2, used: 0 } }, known: ["Find Familiar"], prepared: [], cantrips: [] } });
+  const spent = () => used(psi, "sub_telekinetic_movement");
+  // The model moves a character's piece on their player's word.
+  const move = (token, x, y) => {
+    world.say("player", "I use it and move them.", psi);
+    return invokeAsAi(world, "move_token", { token, x, y, teleport: true, spell: TM, casterCharacterId: psi.id });
+  };
+
+  await test("a creature the feature cannot reach or see is refused before the use is spent on a scene's board and with no board, as in a fight", async () => {
+    const { getDatabase } = await import("../src/lib/db/core.ts");
+    // The same squares under a scene in place of a fight.
+    await stage(psi, { cast: [[friend, 12, 5]] });
+    getDatabase().prepare("UPDATE encounters SET kind = 'scene' WHERE id = ?").run(world.encounter().id);
+    assert.equal(encounters.getActiveEncounter(world.campaignId), null, "no fight is on");
+    const far = await spend(psi, TM, { targetCharacterId: friend.id });
+    assert.match(String(far.error), /is beyond 30 feet of .*Nothing was spent/, "35 feet off in a scene");
+    assert.equal(spent(), 0);
+    await stage(psi, { cast: [[friend, 7, 6]] });
+    await kit.endFight();
+    world.patch(psi.id, { conditions: ["blinded"], conditionMeta: { blinded: { rounds: 10 } } });
+    const blind = await spend(psi, TM, { targetCharacterId: friend.id });
+    assert.match(String(blind.error), /cannot see .*blinded.*Nothing was spent/, "blinded, with no board");
+    assert.equal(spent(), 0);
+    world.patch(psi.id, { conditions: [], conditionMeta: {} });
+    assert.equal((await spend(psi, TM, { targetCharacterId: friend.id })).ok, true, "seen again");
+  });
+
+  await test("a pet is moved as the creature it is: on its owner's side, within reach and in sight, and it stays where it lands", async () => {
+    const { buildPet } = await import("../src/lib/dm/pet-build.ts");
+    const { petRef } = await import("../src/lib/battlemap/pet-ref.ts");
+    const { settleBoard } = await import("../src/lib/dm/board-settle.ts");
+    world.patch(friend.id, { features: [...sheet(friend).features, { name: "Pact Boon: Pact of the Chain", source: "class" }] });
+    world.patch(friend.id, { pets: [buildPet(sheet(friend), { kind: "familiar", form: "Imp", name: "Ledger" })] });
+    const ref = petRef(friend.id, "Ledger");
+    const setUp = async (x) => {
+      await stage(psi, { cast: [[friend, x, 5]] });
+      settleBoard(world.campaignId);
+      assert.ok(kit.token(ref), "the pet is on the board");
+      assert.equal((await spend(psi, TM)).ok, true);
+    };
+    await setUp(14);
+    assert.match(String((await move("Ledger", 16, 8)).error), /^Ledger is beyond 30 feet of /, "45 feet off");
+    await setUp(8);
+    encounters.setEncounterSides(world.encounter().id, { ...world.encounter().sides, [friend.id]: "foe" });
+    assert.match(String((await move("Ledger", 10, 8)).error), /^Ledger is not on .*'s side, so is not willing/, "a pet of the other side");
+    encounters.setEncounterSides(world.encounter().id, {});
+    const went = await move("Ledger", 11, 8);
+    assert.equal(went.ok, true, `the party's own pet: ${went.error}`);
+    kit.giveTurn(friend.id);
+    settleBoard(world.campaignId);
+    assert.deepEqual([kit.token(ref).x, kit.token(ref).y], [11, 8], "its owner's turn walked it straight back");
+    world.patch(friend.id, { pets: [] });
+  });
+
+  await test("an ally with no sheet is named by its enemyId, an enemy named there is refused before the use is spent, and a name with no sheet is told what to do", async () => {
+    let [other] = await stage(psi);
+    const foe = await spend(psi, TM, { targetEnemyId: other.id });
+    assert.match(String(foe.error), /is not on .*'s side, so is not willing.*Nothing was spent/);
+    assert.equal(spent(), 0);
+    [other] = await stage(psi);
+    encounters.setEncounterSides(world.encounter().id, { [other.id]: "party" });
+    const asSheet = await spend(psi, TM, { targetCharacterId: other.id });
+    assert.match(String(asSheet.error), /An ally with no sheet goes in targetEnemyId, by its enemyId\. For a pet, name nobody here, and once the use is spent move its token with move_token\. Nothing was spent\./);
+    kit.place(other.id, 12, 5);
+    assert.match(String((await spend(psi, TM, { targetEnemyId: other.id })).error), /is beyond 30 feet of .*Nothing was spent/);
+    assert.equal(spent(), 0);
+    kit.place(other.id, 9, 5);
+    const ally = await spend(psi, TM, { targetEnemyId: other.id });
+    assert.equal(ally.ok, true, ally.error);
+    assert.ok(ally.result.teleport.startsWith(`${kit.enemy(other.id).displayName} moves up to 30 feet by `), ally.result.teleport);
+    assert.equal((await move(other.id, 10, 8)).ok, true, "the ally goes");
+    encounters.setEncounterSides(world.encounter().id, {});
+  });
+
+  await test("a use given back by Revert this turn moves nobody, a reverted move is paid for still, and a rewound chapter leaves no move waiting", async () => {
+    const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
+    const { invokeEngine } = await import("../src/lib/dm/invoke.ts");
+    const { runInTurnScope } = await import("../src/lib/dm/job-control.ts");
+    const { revertTurn } = await import("./lib/sweep-lifecycle.mjs");
+    const teleports = await import("../src/lib/dm/feature-teleport.ts");
+    const asTurn = async (name, args) => {
+      const turn = createDmTurn(world.campaignId, []);
+      world.say("player", "I use Telekinetic Movement and move them.", psi);
+      const out = await runInTurnScope(turn.id, () => invokeEngine(world.campaign(), { kind: "ai", turnId: turn.id }, { name, args }));
+      assert.equal(out.ok, true, out.error);
+      return turn.id;
+    };
+    const waiting = () => teleports.featureCredits(psi.id, TM).length;
+    const pay = () => asTurn("use_resource", { characterId: psi.id, resource: TM, targetCharacterId: friend.id });
+    teleports.forgetFeatureTeleports([psi.id]);
+    await stage(psi, { cast: [[friend, 7, 6]] });
+    const paid = await pay();
+    assert.deepEqual([spent(), waiting()], [1, 1]);
+    await revertTurn(world, paid);
+    assert.deepEqual([spent(), waiting()], [0, 0], "[the use, the moves waiting] once the spend is reverted");
+    assert.equal((await move(friend.id, 10, 8)).ok, false, "the friend is not moved for nothing");
+    // The move alone reverted: the use stays spent, so the move is owed.
+    kit.freshTurn();
+    await pay();
+    const moved = await asTurn("move_token", { token: friend.id, x: 10, y: 8, teleport: true, spell: TM, casterCharacterId: psi.id });
+    assert.equal(waiting(), 0, "one use, one move");
+    await revertTurn(world, moved);
+    assert.deepEqual([spent(), waiting(), kit.token(friend.id).x], [1, 1, 7], "[the use, the moves waiting, the friend's square] once the move is reverted");
+    // A chapter rewound.
+    const { ensureOpenChapter } = await import("../src/lib/db/chapters.ts");
+    const { captureBoundarySnapshot } = await import("../src/lib/db/snapshots.ts");
+    const { latestSeq } = await import("../src/lib/db/campaigns.ts");
+    const { performRollback } = await import("../src/lib/dm/rollback.ts");
+    ensureOpenChapter(world.campaignId);
+    captureBoundarySnapshot(world.campaignId, 1, latestSeq(world.campaignId));
+    const back = await performRollback(world.campaignId, 1);
+    assert.equal(back.ok, true, back.error);
+    assert.equal(waiting(), 0, "a move waiting past the rewind");
+  });
+}
+
 finish();
