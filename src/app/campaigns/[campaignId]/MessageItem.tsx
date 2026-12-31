@@ -47,6 +47,7 @@ import {
 import type { CampaignLocation, MediaStatus } from "@/app/campaigns/[campaignId]/useCampaignStream";
 import { locationMapSlot, scenePictureSlot } from "@/app/campaigns/[campaignId]/mediaSlot";
 import { useT } from "@/lib/locale";
+import { companionSpeechWords } from "@/lib/i18n/line-readers";
 import { useShare } from "@/components/share/useShare";
 import { useShareCampaign } from "@/components/share/share-context";
 import { selectedTextIn, shareAction } from "@/components/share/share-action";
@@ -140,7 +141,7 @@ export const MessageItem = memo(function MessageItem({
 }) {
   const t = useT();
   // The passage in this seat's language, or the table's own words.
-  const shown = useShownWords(message);
+  const shown = companionSpeechWords(t, useShownWords(message));
   // What the GM remembers and the record holds is the table's words: these
   // actions take the reader's selection only out of those.
   const fromTable = (action: () => void) => () => {

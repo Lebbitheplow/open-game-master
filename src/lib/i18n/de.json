@@ -18238,7 +18238,48 @@
     "{name} catches {target} with an opportunity attack as it breaks away: a critical hit, {damage} damage.": "{name} erwischt {target} beim Ausbrechen mit einem Gelegenheitsangriff: kritischer Treffer, {damage} Schaden.",
     "{name} catches {target} with an opportunity attack as it breaks away: a critical hit, {damage} damage ({notes}).": "{name} erwischt {target} beim Ausbrechen mit einem Gelegenheitsangriff: kritischer Treffer, {damage} Schaden ({notes}).",
     "It is now {state}.": "Es ist jetzt {state}.",
-    "{name} drops.": "{name} geht zu Boden."
+    "{name} drops.": "{name} geht zu Boden.",
+    "a check": "ein Wurf",
+    "{name} takes {damage} damage and regains {healed} hit points ({hp} HP).": "{name} erleidet {damage} Schaden und erhält {healed} Trefferpunkte zurück ({hp} TP).",
+    "{name} regains {healed} hit points ({hp} HP).": "{name} erhält {healed} Trefferpunkte zurück ({hp} TP).",
+    "{name} takes {damage} damage and drops to 0 hit points, dying.": "{name} erleidet {damage} Schaden, fällt auf 0 Trefferpunkte und liegt im Sterben.",
+    "{name} takes {damage} damage and is knocked out, stable at 0 hit points.": "{name} erleidet {damage} Schaden und wird bewusstlos, stabil bei 0 Trefferpunkten.",
+    "{name} takes {damage} damage ({hp} HP).": "{name} erleidet {damage} Schaden ({hp} TP).",
+    "{names} falls.": "{names} fällt.",
+    "{names} fall.": "{names} fallen.",
+    "{names} flees.": "{names} flieht.",
+    "{names} flee.": "{names} fliehen.",
+    "Illustration failed; the story carries on.": "Illustration fehlgeschlagen; die Geschichte geht weiter.",
+    "Party lead: {text}": "Gruppenleitung: {text}",
+    "Assassin's Blood": "Assassinenblut",
+    "Burnt Othur Fumes": "Verbrannte Othur-Dämpfe",
+    "Crawler Mucus": "Kriecherschleim",
+    "Drow Poison": "Drow-Gift",
+    "Essence of Ether": "Ätheressenz",
+    "Malice": "Bosheit",
+    "Oil of Taggit": "Taggit-Öl",
+    "Purple Worm Poison": "Purpurwurmgift",
+    "Serpent Venom": "Schlangengift",
+    "Torpor": "Torpor",
+    "Truth Serum": "Wahrheitsserum",
+    "Wyvern Poison": "Wyverngift",
+    "Basic poison": "Einfaches Gift",
+    "Hunting Trap": "Jagdfalle",
+    "Collapsing Roof": "Einstürzendes Dach",
+    "Falling Net": "Fallendes Netz",
+    "Fire-Breathing Statue": "Feuerspeiende Statue",
+    "Simple Pit": "Einfache Fallgrube",
+    "Hidden Pit": "Verborgene Fallgrube",
+    "Locking Pit": "Verschließende Fallgrube",
+    "Spiked Pit": "Fallgrube mit Stacheln",
+    "Spiked Pit (poisoned)": "Fallgrube mit Stacheln (vergiftet)",
+    "Poison Needle": "Giftnadel",
+    "Sphere of Annihilation": "Sphäre der Vernichtung",
+    "Rolling Sphere": "Rollende Kugel",
+    "I do not like what we are doing, and I will not pretend I do.": "Mir gefällt nicht, was wir tun, und ich werde nicht so tun, als ob.",
+    "I will not stand for what this company has been doing. It stops now.": "Ich werde nicht länger hinnehmen, was diese Gesellschaft tut. Das hört jetzt auf.",
+    "I can no longer stand with this company. I stay, but do not take it for faith in any of you.": "Ich kann nicht länger hinter dieser Gesellschaft stehen. Ich bleibe, aber haltet das nicht für Vertrauen in irgendwen von euch.",
+    "The time I gave you is gone. I can no longer stand with this company. I stay, but do not take it for faith in any of you.": "Die Zeit, die ich euch gegeben habe, ist vorbei. Ich kann nicht länger hinter dieser Gesellschaft stehen. Ich bleibe, aber haltet das nicht für Vertrauen in irgendwen von euch."
   },
   "contexts": {
     "Transcript": {
@@ -22799,6 +22840,18 @@
     },
     "two lodestones": {
       "spell.metadata.material": "two lodestones"
+    },
+    "to hit": {
+      "roll.record.kind": "der Angriff"
+    },
+    "damage": {
+      "roll.record.kind": "der Schaden"
+    },
+    "initiative": {
+      "roll.record.kind": "die Initiative"
+    },
+    "dice": {
+      "roll.record.kind": "die Würfel"
     }
   },
   "plurals": {

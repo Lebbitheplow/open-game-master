@@ -3,6 +3,7 @@
 import type { CampaignMessage } from "@/lib/db/messages";
 import { LEAD_NOTE_PREFIX, isHaltedTurnNotice, systemNoteWords } from "@/lib/campaign-types";
 import { isOocAnswer } from "@/lib/dm/ooc-question";
+import { interpolate } from "@/lib/i18n/translate";
 
 // The newest entries the scroll holds. It held 14 beside a short board; the
 // pane now runs the full height of the fight stage (issue 213), so it holds
@@ -67,10 +68,11 @@ export function atBottom(
 // 200 characters, so an enemy turn naming two attacks showed one). The
 // transcript draws the lead's direction and a joiner as cards from their
 // stored prefixes (src/lib/campaign-types.ts); the scroll has no cards, so
-// the prefixes become words.
-export function chronicleSystemLine(content: string): string {
+// the prefixes become words. The model reads these lines too (ask.ts,
+// suggest.ts), in English: only the scroll hands its translator.
+export function chronicleSystemLine(content: string, t: (english: string, vars?: { text: string }) => string = interpolate): string {
   if (content.startsWith(LEAD_NOTE_PREFIX)) {
-    return `Party lead: ${content.slice(LEAD_NOTE_PREFIX.length)}`;
+    return t("Party lead: {text}", { text: content.slice(LEAD_NOTE_PREFIX.length) });
   }
   // A joiner's and a settled offer's markers come off (issue 239): the
   // words say who answered and how; the marker is for the DM.

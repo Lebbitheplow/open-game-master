@@ -751,7 +751,7 @@ await test("a swallower hurt from inside: its save at the turn's end says what i
     say: "swallowed",
     who: asEnemy(worm),
     worded: SAVE_WORDS_VERSION,
-    french: "Worm : garde ce qu’il a avalé (jet de sauvegarde de CON)",
+    french: "Worm : garde ce qu’il a englouti (jet de sauvegarde de CON)",
     spanish: "Worm: retiene lo que tragó (salvación de CON)",
   });
 });

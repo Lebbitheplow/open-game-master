@@ -18238,7 +18238,48 @@
     "{name} catches {target} with an opportunity attack as it breaks away: a critical hit, {damage} damage.": "{name} alcanza a {target} con un ataque de oportunidad mientras intenta escapar: un crítico, {damage} de daño.",
     "{name} catches {target} with an opportunity attack as it breaks away: a critical hit, {damage} damage ({notes}).": "{name} alcanza a {target} con un ataque de oportunidad mientras intenta escapar: un crítico, {damage} de daño ({notes}).",
     "It is now {state}.": "Ahora está {state}.",
-    "{name} drops.": "{name} cae."
+    "{name} drops.": "{name} cae.",
+    "a check": "una prueba",
+    "{name} takes {damage} damage and regains {healed} hit points ({hp} HP).": "{name} recibe {damage} de daño y recupera {healed} puntos de golpe ({hp} PG).",
+    "{name} regains {healed} hit points ({hp} HP).": "{name} recupera {healed} puntos de golpe ({hp} PG).",
+    "{name} takes {damage} damage and drops to 0 hit points, dying.": "{name} recibe {damage} de daño y cae a 0 puntos de golpe, agonizando.",
+    "{name} takes {damage} damage and is knocked out, stable at 0 hit points.": "{name} recibe {damage} de daño y queda inconsciente, estable con 0 puntos de golpe.",
+    "{name} takes {damage} damage ({hp} HP).": "{name} recibe {damage} de daño ({hp} PG).",
+    "{names} falls.": "{names} cae.",
+    "{names} fall.": "{names} caen.",
+    "{names} flees.": "{names} huye.",
+    "{names} flee.": "{names} huyen.",
+    "Illustration failed; the story carries on.": "La ilustración falló; la historia continúa.",
+    "Party lead: {text}": "Líder del grupo: {text}",
+    "Assassin's Blood": "Sangre de asesino",
+    "Burnt Othur Fumes": "Vapores de othur quemado",
+    "Crawler Mucus": "Moco de carroñero reptante",
+    "Drow Poison": "Veneno de drow",
+    "Essence of Ether": "Esencia de éter",
+    "Malice": "Malicia",
+    "Oil of Taggit": "Aceite de taggit",
+    "Purple Worm Poison": "Veneno de gusano púrpura",
+    "Serpent Venom": "Ponzoña de serpiente",
+    "Torpor": "Letargo",
+    "Truth Serum": "Suero de la verdad",
+    "Wyvern Poison": "Veneno de guiverno",
+    "Basic poison": "Veneno básico",
+    "Hunting Trap": "Trampa de caza",
+    "Collapsing Roof": "Techo que se hunde",
+    "Falling Net": "Red que cae",
+    "Fire-Breathing Statue": "Estatua que escupe fuego",
+    "Simple Pit": "Pozo simple",
+    "Hidden Pit": "Pozo oculto",
+    "Locking Pit": "Pozo con cierre",
+    "Spiked Pit": "Pozo con pinchos",
+    "Spiked Pit (poisoned)": "Pozo con pinchos (envenenado)",
+    "Poison Needle": "Aguja envenenada",
+    "Sphere of Annihilation": "Esfera de aniquilación",
+    "Rolling Sphere": "Esfera rodante",
+    "I do not like what we are doing, and I will not pretend I do.": "No me gusta lo que estamos haciendo, y no voy a fingir que sí.",
+    "I will not stand for what this company has been doing. It stops now.": "No voy a tolerar lo que este grupo ha estado haciendo. Se acaba ahora.",
+    "I can no longer stand with this company. I stay, but do not take it for faith in any of you.": "Ya no puedo seguir apoyando a este grupo. Me quedo, pero no lo toméis como fe en ninguno de vosotros.",
+    "The time I gave you is gone. I can no longer stand with this company. I stay, but do not take it for faith in any of you.": "El tiempo que os di se ha acabado. Ya no puedo seguir apoyando a este grupo. Me quedo, pero no lo toméis como fe en ninguno de vosotros."
   },
   "contexts": {
     "Surface": {
@@ -22796,6 +22837,18 @@
     },
     "two lodestones": {
       "spell.metadata.material": "two lodestones"
+    },
+    "to hit": {
+      "roll.record.kind": "el ataque"
+    },
+    "damage": {
+      "roll.record.kind": "el daño"
+    },
+    "initiative": {
+      "roll.record.kind": "la iniciativa"
+    },
+    "dice": {
+      "roll.record.kind": "los dados"
     }
   },
   "plurals": {

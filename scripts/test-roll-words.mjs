@@ -1018,7 +1018,7 @@ test("a French table reads a save in French: the sentence, the ability's letters
   const quake = contentName("spells", "Earthquake", "fr");
   assert.notEqual(quake, "Earthquake");
   assert.equal(rollWords(fr, characterSave("con", saveSaid("keep_in", "Earthquake"), "concentration")), `jet de sauvegarde de CON pour maintenir la concentration dans ${quake}`);
-  assert.equal(rollWords(fr, characterSave("dex", saveSaid("fissure", "Earthquake"))), `jet de sauvegarde de DEX contre une fissure de ${quake}`);
+  assert.equal(rollWords(fr, characterSave("dex", saveSaid("fissure", "Earthquake"))), `jet de sauvegarde de DEX contre une crevasse de ${quake}`);
   assert.equal(rollWords(fr, characterSave("wis", saveSaid("violet_ray", "Prismatic Spray"))), `jet de sauvegarde de SAG contre le rayon violet de ${contentName("spells", "Prismatic Spray", "fr")}`);
   // Whose it is: the owner's name as written, the thing in French.
   assert.equal(rollWords(fr, creatureSave("wis", saveSaid("against", "Sanctuary", { of: ARIA_STRUCK }))), `Goblin : jet de sauvegarde de SAG contre ${contentName("spells", "Sanctuary", "fr")} de Aria`);
@@ -1362,7 +1362,7 @@ test("a French table reads the saves no cast forces in French", () => {
   assert.equal(read("enemy-damage.ts, a creature hurt while concentrating"), `Goblin : concentration sur ${bless} (jet de sauvegarde de ${con})`);
   assert.equal(read("enemy-damage.ts, by a Mage Slayer"), `Goblin : concentration sur ${bless} (jet de sauvegarde de ${con}, Mage Slayer : désavantage)`);
   assert.equal(read("enemy-damage.ts, Undead Fortitude"), `Goblin : Robustesse de la non-vie (jet de sauvegarde de ${con})`);
-  assert.equal(read("swallow.ts, a swallower hurt from inside"), `Goblin : garde ce qu’il a avalé (jet de sauvegarde de ${con})`);
+  assert.equal(read("swallow.ts, a swallower hurt from inside"), `Goblin : garde ce qu’il a englouti (jet de sauvegarde de ${con})`);
   assert.equal(read("ai-gate.ts, the save an AI GM's binding condition asks of a character"), `jet de sauvegarde de ${wis} pour ne pas être paralysé`);
   assert.equal(read("enemy-trap.ts, a trap sprung on a creature"), `Goblin : jet de sauvegarde de ${dex} contre Poison Needle`);
   assert.equal(read("mount-thrown.ts, a rider's save to stay mounted"), `Aria : jet de sauvegarde de ${dex} pour rester en selle`);
@@ -4374,8 +4374,8 @@ const SOURCED_READ = {
   "trap-run.ts, a trap's attack on a character": ["Attaque c/ Aria, CA 16", "Ataque contra Aria, CA 16"],
   "trap-run.ts, a fall into a pit trap": ["3 m dans Spiked Pit, 1d6 contondant sur Aria", "3 m en Spiked Pit, 1d6 contundente sobre Aria"],
   "trap-run.ts, what its hit deals a character": ["2d10 perforant sur Aria", "2d10 perforante sobre Aria"],
-  "zone-quake.ts, a creature falling into a fissure": ["15 m dans une fissure, 5d6 contondant sur Goblin", "15 m en una fisura, 5d6 contundente sobre Goblin"],
-  "zone-quake.ts, a character falling into one": ["15 m dans une fissure, 5d6 contondant sur Aria", "15 m en una fisura, 5d6 contundente sobre Aria"],
+  "zone-quake.ts, a creature falling into a fissure": ["15 m dans une crevasse, 5d6 contondant sur Goblin", "15 m en una fisura, 5d6 contundente sobre Goblin"],
+  "zone-quake.ts, a character falling into one": ["15 m dans une crevasse, 5d6 contondant sur Aria", "15 m en una fisura, 5d6 contundente sobre Aria"],
   "roll-card.ts castDamage, a spell a trap throws at a character": ["Mains brûlantes, 3d6 feu sur Aria", "Burning Hands, 3d6 fuego sobre Aria"],
   "roll-card.ts castDamage, a spell that is the source itself": ["3d6 feu sur Aria", "3d6 fuego sobre Aria"],
   "roll-card.ts castDamage, a hazard that names no spell, at a pet": ["2d6 sur Rex", "2d6 sobre Rex"],

@@ -18238,7 +18238,48 @@
     "{name} catches {target} with an opportunity attack as it breaks away: a critical hit, {damage} damage.": "{name} ayrılırken {target} hedefini fırsat saldırısıyla yakalar: kritik isabet, {damage} hasar.",
     "{name} catches {target} with an opportunity attack as it breaks away: a critical hit, {damage} damage ({notes}).": "{name} ayrılırken {target} hedefini fırsat saldırısıyla yakalar: kritik isabet, {damage} hasar ({notes}).",
     "It is now {state}.": "Artık {state} durumunda.",
-    "{name} drops.": "{name} yere düşüyor."
+    "{name} drops.": "{name} yere düşüyor.",
+    "a check": "bir test",
+    "{name} takes {damage} damage and regains {healed} hit points ({hp} HP).": "{name} {damage} hasar alır ve {healed} can puanı yeniler ({hp} CP).",
+    "{name} regains {healed} hit points ({hp} HP).": "{name} {healed} can puanı yeniler ({hp} CP).",
+    "{name} takes {damage} damage and drops to 0 hit points, dying.": "{name} {damage} hasar alır ve 0 can puanına düşer, ölüyor.",
+    "{name} takes {damage} damage and is knocked out, stable at 0 hit points.": "{name} {damage} hasar alır ve bayılır, 0 can puanında dengede.",
+    "{name} takes {damage} damage ({hp} HP).": "{name} {damage} hasar alır ({hp} CP).",
+    "{names} falls.": "{names} düşüyor.",
+    "{names} fall.": "{names} düşüyor.",
+    "{names} flees.": "{names} kaçıyor.",
+    "{names} flee.": "{names} kaçıyor.",
+    "Illustration failed; the story carries on.": "Görsel oluşturulamadı; hikâye devam ediyor.",
+    "Party lead: {text}": "Grup lideri: {text}",
+    "Assassin's Blood": "Suikastçı Kanı",
+    "Burnt Othur Fumes": "Yanmış Othur Dumanı",
+    "Crawler Mucus": "Sürüngen Mukusu",
+    "Drow Poison": "Drow Zehri",
+    "Essence of Ether": "Eter Özü",
+    "Malice": "Garez",
+    "Oil of Taggit": "Taggit Yağı",
+    "Purple Worm Poison": "Mor Solucan Zehri",
+    "Serpent Venom": "Yılan Zehri",
+    "Torpor": "Uyuşukluk",
+    "Truth Serum": "Doğruluk Serumu",
+    "Wyvern Poison": "Wyvern Zehri",
+    "Basic poison": "Basit zehir",
+    "Hunting Trap": "Av Kapanı",
+    "Collapsing Roof": "Çöken Tavan",
+    "Falling Net": "Düşen Ağ",
+    "Fire-Breathing Statue": "Ateş Püskürten Heykel",
+    "Simple Pit": "Basit Çukur",
+    "Hidden Pit": "Gizli Çukur",
+    "Locking Pit": "Kilitlenen Çukur",
+    "Spiked Pit": "Kazıklı Çukur",
+    "Spiked Pit (poisoned)": "Kazıklı Çukur (zehirli)",
+    "Poison Needle": "Zehirli İğne",
+    "Sphere of Annihilation": "Yok Oluş Küresi",
+    "Rolling Sphere": "Yuvarlanan Küre",
+    "I do not like what we are doing, and I will not pretend I do.": "Yaptığımız şeyden hoşlanmıyorum ve hoşlanıyormuş gibi de yapmayacağım.",
+    "I will not stand for what this company has been doing. It stops now.": "Bu topluluğun yaptıklarına göz yummayacağım. Bu artık bitiyor.",
+    "I can no longer stand with this company. I stay, but do not take it for faith in any of you.": "Artık bu topluluğun arkasında duramam. Kalıyorum, ama bunu hiçbirinize güven sanmayın.",
+    "The time I gave you is gone. I can no longer stand with this company. I stay, but do not take it for faith in any of you.": "Size tanıdığım süre doldu. Artık bu topluluğun arkasında duramam. Kalıyorum, ama bunu hiçbirinize güven sanmayın."
   },
   "contexts": {
     "Surface": {
@@ -22796,6 +22837,18 @@
     },
     "two lodestones": {
       "spell.metadata.material": "two lodestones"
+    },
+    "to hit": {
+      "roll.record.kind": "saldırı"
+    },
+    "damage": {
+      "roll.record.kind": "hasar"
+    },
+    "initiative": {
+      "roll.record.kind": "inisiyatif"
+    },
+    "dice": {
+      "roll.record.kind": "zar"
     }
   },
   "plurals": {

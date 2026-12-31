@@ -25417,7 +25417,21 @@
     "{name} catches {target} with an opportunity attack as it breaks away: a critical hit, {damage} damage.": "{name} настигает цель {target} провоцированной атакой при отходе: критическое попадание, {damage} урона.",
     "{name} catches {target} with an opportunity attack as it breaks away: a critical hit, {damage} damage ({notes}).": "{name} настигает цель {target} провоцированной атакой при отходе: критическое попадание, {damage} урона ({notes}).",
     "It is now {state}.": "Сейчас: {state}.",
-    "{name} drops.": "{name} падает."
+    "{name} drops.": "{name} падает.",
+    "a check": "проверка",
+    "Illustration failed; the story carries on.": "Иллюстрация не получилась; история продолжается.",
+    "Party lead: {text}": "Ведущий группы: {text}",
+    "Assassin's Blood": "Кровь убийцы",
+    "Malice": "Злоба",
+    "Torpor": "Оцепенение",
+    "Basic poison": "Простой яд",
+    "Hunting Trap": "Охотничий капкан",
+    "Poison Needle": "Отравленная игла",
+    "Sphere of Annihilation": "Сфера аннигиляции",
+    "I do not like what we are doing, and I will not pretend I do.": "Мне не нравится то, что мы делаем, и я не буду притворяться, что это не так.",
+    "I will not stand for what this company has been doing. It stops now.": "Я не стану мириться с тем, что делает эта компания. Это прекращается сейчас.",
+    "I can no longer stand with this company. I stay, but do not take it for faith in any of you.": "Я больше не могу поддерживать эту компанию. Я остаюсь, но не принимайте это за веру в кого-либо из вас.",
+    "The time I gave you is gone. I can no longer stand with this company. I stay, but do not take it for faith in any of you.": "Время, которое я дал вам, вышло. Я больше не могу поддерживать эту компанию. Я остаюсь, но не принимайте это за веру в кого-либо из вас."
   },
   "contexts": {
     "Home": {

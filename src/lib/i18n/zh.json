@@ -18263,7 +18263,48 @@
     "{name} catches {target} with an opportunity attack as it breaks away: a critical hit, {damage} damage.": "{name}在{target}脱离时以借机攻击命中：重击，{damage} 点伤害。",
     "{name} catches {target} with an opportunity attack as it breaks away: a critical hit, {damage} damage ({notes}).": "{name}在{target}脱离时以借机攻击命中：重击，{damage} 点伤害（{notes}）。",
     "It is now {state}.": "现在它{state}。",
-    "{name} drops.": "{name}倒下了。"
+    "{name} drops.": "{name}倒下了。",
+    "a check": "一次检定",
+    "{name} takes {damage} damage and regains {healed} hit points ({hp} HP).": "{name}受到 {damage} 点伤害并恢复 {healed} 点生命值（{hp} HP）。",
+    "{name} regains {healed} hit points ({hp} HP).": "{name}恢复了 {healed} 点生命值（{hp} HP）。",
+    "{name} takes {damage} damage and drops to 0 hit points, dying.": "{name}受到 {damage} 点伤害，生命值降至 0，濒死。",
+    "{name} takes {damage} damage and is knocked out, stable at 0 hit points.": "{name}受到 {damage} 点伤害，被击昏，伤势稳定，生命值为 0。",
+    "{name} takes {damage} damage ({hp} HP).": "{name}受到 {damage} 点伤害（{hp} HP）。",
+    "{names} falls.": "{names}倒下了。",
+    "{names} fall.": "{names}倒下了。",
+    "{names} flees.": "{names}逃走了。",
+    "{names} flee.": "{names}逃走了。",
+    "Illustration failed; the story carries on.": "插图生成失败；故事继续。",
+    "Party lead: {text}": "队伍领队：{text}",
+    "Assassin's Blood": "刺客之血",
+    "Burnt Othur Fumes": "焚烧奥图尔烟气",
+    "Crawler Mucus": "爬行者黏液",
+    "Drow Poison": "卓尔毒药",
+    "Essence of Ether": "乙醚精华",
+    "Malice": "恶毒",
+    "Oil of Taggit": "塔吉特油",
+    "Purple Worm Poison": "紫虫毒素",
+    "Serpent Venom": "蛇毒",
+    "Torpor": "麻痹剂",
+    "Truth Serum": "吐真剂",
+    "Wyvern Poison": "双足飞龙毒素",
+    "Basic poison": "基础毒药",
+    "Hunting Trap": "捕猎陷阱",
+    "Collapsing Roof": "坍塌屋顶",
+    "Falling Net": "坠落捕网",
+    "Fire-Breathing Statue": "喷火雕像",
+    "Simple Pit": "简易陷坑",
+    "Hidden Pit": "隐蔽陷坑",
+    "Locking Pit": "锁闭陷坑",
+    "Spiked Pit": "尖刺陷坑",
+    "Spiked Pit (poisoned)": "尖刺陷坑（淬毒）",
+    "Poison Needle": "毒针",
+    "Sphere of Annihilation": "湮灭球",
+    "Rolling Sphere": "滚石球",
+    "I do not like what we are doing, and I will not pretend I do.": "“我不喜欢我们正在做的事，也不会假装喜欢。”",
+    "I will not stand for what this company has been doing. It stops now.": "“我不会容忍这支队伍一直以来的所作所为。到此为止。”",
+    "I can no longer stand with this company. I stay, but do not take it for faith in any of you.": "“我无法再支持这支队伍了。我会留下，但别以为这代表我信任你们任何一人。”",
+    "The time I gave you is gone. I can no longer stand with this company. I stay, but do not take it for faith in any of you.": "“我给你们的时间到了。我无法再支持这支队伍了。我会留下，但别以为这代表我信任你们任何一人。”"
   },
   "contexts": {
     "Surface": {
@@ -23929,6 +23970,18 @@
     },
     "Leader": {
       "workshop.world.play.leads": "Leader"
+    },
+    "to hit": {
+      "roll.record.kind": "攻击检定"
+    },
+    "damage": {
+      "roll.record.kind": "伤害"
+    },
+    "initiative": {
+      "roll.record.kind": "先攻"
+    },
+    "dice": {
+      "roll.record.kind": "骰子"
     }
   },
   "plurals": {
