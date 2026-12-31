@@ -26,6 +26,7 @@ import { insertCampaignMessage, listRecentMessages } from "@/lib/db/messages";
 import { placeArrival } from "@/lib/db/overworld-arrival";
 import { settleArrival } from "@/lib/db/overworld-here";
 import { getParty, updateParty } from "@/lib/db/party";
+import { listSheets } from "@/lib/db/sheets";
 import { followSceneAmbience } from "@/lib/dm/ambience-tools";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { correctAway, followersOf, members, planCorrection, settledAway, settlePartyMove } from "@/lib/dm/party-split";
@@ -71,8 +72,13 @@ export function correctPartyPlace(campaign: Campaign, wanted: CorrectedPlace, ch
   const away = settledAway(campaign, party);
   const gone = awayIdsOf(away);
   const present = party.filter((sheet) => !gone.has(sheet.id)).map((sheet) => sheet.id);
-  const who = [...new Set(characterIds ?? present)];
-  if (who.some((id) => !party.some((sheet) => sheet.id === id))) {
+  // Somebody at the table who is no longer of the party (a companion who
+  // turned on it keeps a sheet) is in no group: the dialog lists them, since
+  // the screen is not told who counts, and is not refused over it.
+  const atTable = new Set(listSheets(campaign.id).map((sheet) => sheet.id));
+  const named = [...new Set(characterIds ?? present)];
+  const who = named.filter((id) => party.some((sheet) => sheet.id === id));
+  if (named.some((id) => !atTable.has(id)) || (named.length > 0 && !who.length)) {
     return no(404, "That character is not with this party.");
   }
   const recorded = (id: string) => placeAway(away, id) ?? from?.name ?? "";

@@ -18,6 +18,8 @@ const { listNpcs, upsertNpc } = await import("../src/lib/db/npcs.ts");
 const { sceneSinceSeq } = await import("../src/lib/db/campaigns.ts");
 const { sceneHistory } = await import("../src/lib/dm/party-split.ts");
 const { sceneLines, unanswered } = await import("../src/lib/dm/party-split-logic.ts");
+const { companionDeparture, saveDeparture } = await import("../src/lib/db/companion-departures.ts");
+const { companionNpcFor } = await import("../src/lib/db/companion-npcs.ts");
 const { enqueueDmJob } = await import("../src/lib/dm/queue.ts");
 const model = await fakeModel();
 
@@ -113,8 +115,8 @@ await test("a split party: those elsewhere stay there, unless this is where they
 // ---- a party that is split up: who is there ----
 
 // Kael and Tovin with the story at The Yard, Mira back at The Basement.
-async function splitTable() {
-  const seen = await table();
+async function splitTable(gameSettings = {}) {
+  const seen = await table(gameSettings);
   const tovin = seen.world.addHero({ name: "Tovin", class: "fighter", level: 3, maxHp: 30 });
   const split = await seen.world.invoke("move_party", { visionClear: false, name: "The Yard", characterIds: [seen.kael.id, tovin.id] });
   assert.equal(split.ok, true, split.error);
@@ -172,6 +174,21 @@ await test("somebody left in another realm is put right within it: a new place o
   getDatabase().prepare(`UPDATE locations SET realm_id = 'isle' WHERE campaign_id = ? AND name = 'The Basement'`).run(world.campaignId);
   assert.equal((await correct({ name: "The Lighthouse", characterIds: [mira.id] })).status, 200);
   assert.equal(listLocations(world.campaignId).find((place) => place.name === "The Lighthouse").realmId, "isle");
+});
+
+await test("a companion who turned on the party is still listed by the dialog, and does not stop the others being put right", async () => {
+  const { world, kael, tovin, correct, here, away, lines, mira } = await splitTable({ companions: "full" });
+  const made = await world.invoke("add_companion", { name: "Vesh", class: "fighter", gender: "Female", personality: "Watchful.", kind: "party" });
+  assert.equal(made.ok, true, made.error);
+  const vesh = world.sheets().find((sheet) => sheet.name === "Vesh");
+  const npc = companionNpcFor(vesh);
+  saveDeparture(npc.id, { ...companionDeparture(npc.id), turned: { response: "confront", at: 0 } });
+  const out = await correct({ name: "The Mill", characterIds: [kael.id, tovin.id, vesh.id] });
+  assert.equal(out.status, 200, JSON.stringify(out.json));
+  assert.equal(here(), "The Mill");
+  assert.deepEqual(away(), [["The Basement", [mira.id]]]);
+  assert.equal(lines().at(-1).content, "Correction: Kael and Tovin are at The Mill, not at The Yard.");
+  assert.equal((await correct({ name: "The Well", characterIds: [vesh.id] })).status, 404);
 });
 
 // A correction put right by another, before the GM has answered: what those
