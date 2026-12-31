@@ -193,9 +193,9 @@ const story = {
   assert.match(problems[2], /^The sequel's act 2's boss \(The Wardenless Reawakened\) is The Wardenless, who is dead\. Nobody dead comes back as a boss\.$/);
 
   const fresh = {
-    antagonist: "Guildmaster Thorne, who buys what the lake gives up",
-    finaleBoss: boss("Guildmaster Thorne"),
-    sketches: [{ act: 1, boss: boss("The Tally-Man") }, { act: 2, boss: boss("A drowned sailor risen in the nets") }, { act: 3, boss: boss("Guildmaster Thorne") }],
+    antagonist: "Guildmaster Pell, who buys what the lake gives up",
+    finaleBoss: boss("Guildmaster Pell"),
+    sketches: [{ act: 1, boss: boss("The Tally-Man") }, { act: 2, boss: boss("A drowned sailor risen in the nets") }, { act: 3, boss: boss("Guildmaster Pell") }],
   };
   assert.deepEqual(sequelProblems(fresh, concluded, story), [], "a new danger, and a new foe of an old kind, are a sequel");
   // Someone hostile, or met and gone their own way, may well be next.
@@ -211,14 +211,14 @@ const freshSequel = {
   title: "The Quiet Ledger",
   premise: "With the lake quiet, the men who sold its relics come to collect.",
   stakes: "Harrowmere is bought house by house.",
-  antagonist: "Guildmaster Thorne, who buys what the lake gives up.",
+  antagonist: "Guildmaster Pell, who buys what the lake gives up.",
   actPlan: [
     { title: "The Tally", place: "Harrowmere market row", milestone: "The buyers are found", boss: boss("The Tally-Man"), allies: [], hooks: [] },
     { title: "The Cove", place: "Dried Cove", milestone: "The cargo is stopped", boss: boss("Captain Wren"), allies: [], hooks: [] },
-    { title: "The Guildhall", place: "The guildhall", milestone: "The ledger is opened", boss: boss("Guildmaster Thorne"), allies: [], hooks: [] },
+    { title: "The Guildhall", place: "The guildhall", milestone: "The ledger is opened", boss: boss("Guildmaster Pell"), allies: [], hooks: [] },
   ],
   finale: "The ledger is read aloud in the market.",
-  finaleBoss: boss("Guildmaster Thorne"),
+  finaleBoss: boss("Guildmaster Pell"),
   cast: [{ name: "Vesh", role: "the party's friend", agenda: "learn what Maerin never taught her" }],
   subArcs: [],
 };
@@ -353,7 +353,7 @@ try {
     const after = game.arc();
     assert.equal(after.saga.sagaIndex, 2);
     assert.equal(after.saga.title, "The Quiet Ledger", "and the sequel kept is the one that leaves the ending alone");
-    assert.match(after.antagonist, /Guildmaster Thorne/);
+    assert.match(after.antagonist, /Guildmaster Pell/);
     assert.match(sent("sequel")[0].system, /An antagonist the party killed, bound, drove off or won over stays so and is never the villain again, and nobody who ended the saga at the party's side turns on it\./);
     ok("the run's ending: the sequel is written from the story as played, and one that undoes it is plotted again");
   }
