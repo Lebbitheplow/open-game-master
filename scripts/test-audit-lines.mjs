@@ -230,6 +230,20 @@ test("the rows the log words itself read in the language, and in English as befo
   assert.ok(describeAuditEntry(tFor("fr"), ended, "Bram").includes(translate("fr", " or ")));
 });
 
+test("a condition inside a row's sentence takes the bare word, not the rulebook's capital", () => {
+  for (const locale of LOCALES) {
+    const t = tFor(locale);
+    const [prone, restrained] = ["prone", "restrained"].map((word) => expected(locale, word));
+    assert.equal(describeAuditEntry(t, { kind: "set_condition", delta: { condition: "restrained" } }, "Bram"), expected(locale, "{name} is {condition}", { name: "Bram", condition: restrained }));
+    const freed = expected(locale, "{name} is no longer {ended}", { name: "Bram", ended: `${prone}, ${restrained}` });
+    assert.equal(describeAuditEntry(t, { kind: "clear_condition", delta: { condition: "prone, restrained" } }, "Bram"), freed);
+    const either = expected(locale, "{name} is no longer {ended}", { name: "Bram", ended: `${prone}${translate(locale, " or ")}${restrained}` });
+    assert.equal(describeAuditEntry(t, { kind: "condition_clock", delta: { ended: ["prone", "restrained"] } }, "Bram"), either);
+    // A condition of the table's own keeps its name.
+    assert.equal(describeAuditEntry(t, { kind: "set_condition", delta: { condition: "Ashmarked" } }, "Bram"), expected(locale, "{name} is {condition}", { name: "Bram", condition: "Ashmarked" }));
+  }
+});
+
 test("the spells and counters a row names read in the language, and in English as before", () => {
   const rows = [
     ["concentration", { concentratingOn: "Bless" }, "{name} concentrates on {spell}", "spell", "Bram concentrates on Bless"],

@@ -11731,7 +11731,7 @@
     "year {n}": "an {n}",
     "Day {n}": "Jour {n}",
     "It is now {date}.": "Nous sommes maintenant le {date}.",
-    "speed {feet} ft.": "vitesse {feet} m.",
+    "speed {feet} ft.": "vitesse {feet} m",
     "controlled (shares your initiative)": "contrôlée (partage ton initiative)",
     "independent (acts on its own turn)": "indépendante (agit à son propre tour)",
     "{name} mounts up: {mount}.": "{name} monte en selle : {mount}.",

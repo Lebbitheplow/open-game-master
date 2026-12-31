@@ -232,7 +232,14 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
   const locale: Locale = (t as { locale?: Locale }).locale ?? "en";
   const itemName = (raw: string | null) => (raw ? contentName("items", raw, locale) : null);
   const spellName = (raw: string | null) => (raw ? contentName("spells", raw, locale) : null);
-  const conditionName = (raw: string | null) => (raw ? contentName("conditions", raw, locale) : null);
+  // A condition stands inside the row's sentence, so it takes the catalog's
+  // bare word ("entravé"); the rulebook's print opens with a capital and is
+  // for a name on its own.
+  const conditionPrint = (raw: string) => {
+    const bare = t(raw);
+    return bare === raw ? contentName("conditions", raw, locale) : bare;
+  };
+  const conditionName = (raw: string | null) => (raw ? raw.split(", ").map(conditionPrint).join(", ") : null);
   const delta = entry.delta ?? {};
   const item = itemName(word(delta.name) ?? word(delta.item)) ?? t("an item");
   const qty = amount(delta.qty);
@@ -409,7 +416,7 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
       if (word(delta.condition) === "exhaustion" && level !== null) {
         return t("{name}'s exhaustion falls to level {level}", { name, level });
       }
-      const ended = conditionName(word(delta.condition)) ?? (words(delta.ended).map((c) => contentName("conditions", c, locale)).join(t(" or ")) || null);
+      const ended = conditionName(word(delta.condition)) ?? (words(delta.ended).map(conditionPrint).join(t(" or ")) || null);
       return ended ? t("{name} is no longer {ended}", { name, ended }) : t("{name} is rid of a condition", { name });
     }
     case "exhaustion": {
@@ -425,7 +432,7 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
     case "spirit_projection":
       return t("{name} draws on Form of Dread for this turn", { name });
     case "condition_clock": {
-      const ended = words(delta.ended).map((c) => contentName("conditions", c, locale));
+      const ended = words(delta.ended).map(conditionPrint);
       return ended.length ? t("{name} is no longer {ended}", { name, ended: ended.join(t(" or ")) }) : t("Time runs on {name}'s conditions", { name });
     }
     case "concentration_clock":

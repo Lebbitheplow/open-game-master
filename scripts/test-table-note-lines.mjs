@@ -390,6 +390,8 @@ test("what the engine puts inside its sentences reads in the language", () => {
     }
     const mount = translateSystemNote(t, `Sera mounts up: ${describeMount({ name: "Dapple", speed: 60, controlled: false })}.`);
     assert.ok(mount.includes(expected(locale, "independent (keeps its own turn in the order and acts as it wishes)")), mount);
+    // In French the metre's sign takes no full stop, least of all before a comma.
+    if (locale === "fr") assert.match(mount, /\d m, /, mount);
   }
 });
 
