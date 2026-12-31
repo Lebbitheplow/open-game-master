@@ -8,7 +8,9 @@
 //   - their initiative roll brings them in, with a token on a free square;
 //   - the budget, enemy targets, an aura, XP and the after-fight card count
 //     who is there, and the party's lists outside the fight do not change;
-//   - someone behind a door is not absent, in what the GM reads.
+//   - one shut off from it is absent and one with an open way is not, in what
+//     the GM reads; an NPC with the party is named, kept out and brought in
+//     the same way (issue 1787).
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { openWorld } from "./lib/enforce-world.mjs";
@@ -31,6 +33,9 @@ const { sideOf, standingOn } = await import("../src/lib/dm/combatant.ts");
 const { buildEncounterState } = await import("../src/lib/dm/turn-encounter-state.ts");
 const { adjudication } = await import("../src/lib/dm/invoke-catalog.ts");
 const { blocksMove, tileAt } = await import("../src/lib/battlemap/types.ts");
+const { handleNpcState } = await import("../src/lib/dm/npc-state-tools.ts");
+const { renameNpc, upsertNpc } = await import("../src/lib/db/npcs.ts");
+const { listRecentMessages } = await import("../src/lib/db/messages.ts");
 const { gateAiCall } = await import("../src/lib/dm/ai-gate.ts");
 const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
 const { dmTurnTools } = await import("../src/lib/dm/turn-tools.ts");
@@ -136,7 +141,7 @@ await test("A wrong name, an ambiguous one, everyone absent or a wrong shape ref
   const refusals = [
     [{ absent: ["Nobody"] }, /"Nobody".*The party is:/],
     [{ absent: "Oak" }, /"Oak" could be Bram Oak or Dov Oak/],
-    [{ absent: [alice.name, bram.name, cora.name, twin.name, other.name] }, /nobody is at this fight.*behind a door/],
+    [{ absent: [alice.name, bram.name, cora.name, twin.name, other.name] }, /nobody is at this fight.*shut off from the foes/],
     [{ absent: 5 }, /absent is a list of character names/],
     [{ absent: [1] }, /absent is a list of character names/],
     [{ absent: { name: "Bram" } }, /absent is a list of character names/],
@@ -569,19 +574,69 @@ await test("A prepared fight takes absent too, and is fitted to who is there: on
   assert.equal(world.encounter(), null);
 });
 
-await test("What the GM reads says who is absent and who is not, with someone behind a door as the case who still rolls.", () => {
+// Issue 1787: those down in a cistern, a shut trapdoor above them, were in the
+// fight overhead and struck through the floor; an NPC could not be left out.
+await test("An NPC of the party's side on another floor is named in absent: no row, no token, no turn, said to the table, until npc_state brings them.", async () => {
+  renameNpc(upsertNpc({ campaignId: world.campaignId, name: "Vesh Tarn", location: "" }).id, "Vesh Tarn", ["the captain"]);
+  const joins = handleNpcState(world.campaign(), JSON.stringify({ name: "Vesh Tarn", withParty: true }));
+  assert.ok(joins.ok, joins.error);
+  const row = () => listEnemies(world.encounter().id).find((enemy) => enemy.displayName === "Vesh Tarn");
+  opensWithout({});
+  assert.ok(row(), "with nobody absent she is on the board");
+  await kit.endFight();
+  // She was awake and ready beside a party caught asleep to the last hero.
+  // Opened as a person opens it, before the first round has wrapped.
+  assert.equal(ai("start_encounter", { enemies: GOBLIN, surprised: "party" }, "human_dm").ok, true);
+  assert.ok(world.encounter().surprisedIds.includes(row().id), "surprised with the whole of the party");
+  await kit.endFight();
+  for (const absent of [["Vesh Tarn"], ["the captain"], ["Tarn"], ["Vesh Tarn, Cora Vale"]]) {
+    const result = opensWithout({ absent });
+    assert.match(result.absent, /Vesh Tarn.*not at this fight.*npc_state withParty true/, String(absent));
+    assert.equal(row(), undefined, `${absent}: she has a row`);
+    await kit.endFight();
+  }
+  assert.match(ai("start_encounter", { enemies: GOBLIN, absent: ["Nobody Known"] }).error, /No party character is called "Nobody Known"/);
+  opensWithout({ absent: ["Vesh Tarn"] });
+  assert.ok(listRecentMessages(world.campaignId, 20).some((message) => message.content.includes("Vesh Tarn is not at this fight.")), "the table is told");
+  const sheets = listSheets(world.campaignId);
+  const told = buildEncounterState(world.campaignId, sheets);
+  assert.deepEqual([told.away, told.awayNpcs], [[], ["Vesh Tarn"]]);
+  // What else the record says of her in the meantime brings nobody in.
+  handleNpcState(world.campaign(), JSON.stringify({ name: "Vesh Tarn", condition: "wounded" }));
+  assert.equal(row(), undefined, "a wound is no arrival");
+  const came = handleNpcState(world.campaign(), JSON.stringify({ name: "Vesh Tarn", withParty: true }));
+  assert.match(came.note, /on the board beside the party, with a place in the order/, came.note);
+  assert.equal(world.encounter().sides[row().id], "party");
+  const token = tokenOf(row().id);
+  const map = getBattleMapForEncounter(world.encounter().id);
+  assert.ok(token && !blocksMove(tileAt(map.terrain, map.width, token.x, token.y)), "she has a square to stand on");
+  assert.equal(world.encounter().order.filter((entry) => entry.enemyId === row().id).length, 1);
+  assert.equal(world.encounter().awayIds.length, 0);
+  handleNpcState(world.campaign(), JSON.stringify({ name: "Vesh Tarn", withParty: true }));
+  assert.equal(listEnemies(world.encounter().id).filter((enemy) => enemy.displayName === "Vesh Tarn").length, 1, "said twice, she comes once");
+  await kit.endFight();
+  handleNpcState(world.campaign(), JSON.stringify({ name: "Vesh Tarn", withParty: false }));
+});
+
+await test("What the GM reads says who is absent and who is not: one shut off from the fight is, one with an open way to it still rolls.", () => {
   const read = (path) => fs.readFileSync(new URL(path, import.meta.url), "utf8").replace(/\r\n/g, "\n");
   const rule = read("../src/lib/dm/prompt-rules.ts");
   const tool = read("../src/lib/dm/encounter-tool-defs.ts");
+  assert.match(rule, /too far away to reach the fight within a few rounds, unaware of it, or shut off from it \(another floor, a shut door, hatch or wall between\)/);
+  assert.match(tool, /too far off, unaware, or shut off from the fight; \[\] if none\. Shut off is another floor, or a shut door, hatch or wall between/);
   for (const text of [rule, tool]) {
-    assert.match(text, /[Tt]oo far (away )?to reach (it|the fight) (within|in) a few rounds, or unaware of it/);
-    assert.match(text, /behind a door[^.]*?(is )?NOT absent/);
+    assert.match(text, /with an open way to it, out of sight or not, is NOT absent/);
     assert.doesNotMatch(text, /questioning a prisoner/);
   }
+  // Asked for on every call, so it is thought of; the calls above without it
+  // still run.
+  assert.match(tool, /required: \["enemies", "absent"\]/);
+  assert.match(read("../src/lib/dm/prepared-encounter-tool.ts"), /required: \["name", "absent"\]/);
   const field = adjudication("start_encounter").fields.find((entry) => entry.name === "absent");
   assert.ok(field, "the console cannot say it");
   assert.equal(field.host.feature, "fightAbsent");
-  assert.match(field.help, /behind a door is still in the fight/);
+  assert.match(field.help, /on another floor or behind a shut door/);
+  assert.match(field.help, /with an open way to it is in the fight/);
 });
 
 finish();

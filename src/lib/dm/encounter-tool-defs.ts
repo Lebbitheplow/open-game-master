@@ -60,7 +60,7 @@ export const startEncounterTool: ToolDef = {
           type: "array",
           items: { type: "string" },
           description:
-            "Too far to reach it in a few rounds, or unaware of it; behind a door is NOT absent. They roll no initiative and get no place in the order and no token until request_roll kind=initiative brings them in. Someone close but out of sight hears the fight, rolls initiative now and acts on their own turn. Omit it when everyone is near.",
+            "Party members and NPCs too far off, unaware, or shut off from the fight; [] if none. Shut off is another floor, or a shut door, hatch or wall between. No initiative, no token and nothing reaches them until request_roll kind=initiative (an NPC: npc_state withParty true). Someone close with an open way to it, out of sight or not, is NOT absent.",
         },
         ambush: {
           type: "string",
@@ -107,11 +107,15 @@ export const startEncounterTool: ToolDef = {
               maximum: MAX_OPENINGS,
               description: "A door, then windows. At least 1. Default: 2. A window is seen and shot through, and only a flier or a jump crosses it.",
             },
+            outside: { type: "array", items: { type: "string" }, description: "Who of the party's side is outside too." },
           },
           required: ["enemySide"],
         },
       },
-      required: ["enemies"],
+      // absent is asked for every time: left optional, a narrator who had just
+      // told of a hero shut in the cellar fielded them in the hall all the same
+      // (issue 1787). A call without it still runs, with everyone there.
+      required: ["enemies", "absent"],
     },
   },
 };

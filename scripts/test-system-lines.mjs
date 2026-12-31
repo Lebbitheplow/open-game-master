@@ -114,6 +114,30 @@ test("a halted turn's notice, once retried, reads in the table's language, and i
   assert.match(odd, /something odd\./);
 });
 
+// Issues 1786 and 1787: who has no turn and why, who is not at the fight, and
+// why a foe went for whom it did.
+const FIGHT_REASONS = [
+  ["{name} is bound and takes no turns.", { name: "Rugo" }],
+  ["{name} lies senseless and takes no turns.", { name: "Pell" }],
+  ["{name} keeps out of the fighting.", { name: "Mother Quill" }],
+  ["{name} is not at this fight.", { name: "Cora Vale" }],
+  ["{name} joins the turn order.", { name: "Rugo" }],
+  ["{name} goes for {target}, who is already hurt.", { name: "Goblin 2", target: "Kara" }],
+  ["{name} goes for {target}, the nearest.", { name: "Goblin 3", target: "Bram" }],
+];
+for (const locale of ["es", "de", "fr", "ru", "tr", "zh"]) {
+  await import(`../src/lib/i18n/${locale}-catalog.ts`);
+}
+test("a fight's reasons read in the reader's language, several in one note, and in English as written", () => {
+  const note = FIGHT_REASONS.map(([key, vars]) => translate("en", key, vars)).join(" ");
+  assert.equal(translateSystemNote(en, note), note);
+  for (const locale of ["es", "de", "fr", "ru", "tr", "zh"]) {
+    const read = FIGHT_REASONS.map(([key, vars]) => translate(locale, key, vars));
+    read.forEach((line, index) => assert.notEqual(line, translate("en", ...FIGHT_REASONS[index]), `${locale}: ${line}`));
+    assert.equal(translateSystemNote((key, vars) => translate(locale, key, vars), note), read.join(" "), locale);
+  }
+});
+
 test("words kept from before a fight, and a legendary action, are said in the reader's language around the player's own", () => {
   const marked = (key, vars = {}) => `[${key.replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? name)}]`;
   const kept = "It is now Isk's turn (round 1). Kept from before the fight: “I cast Hex on the captain.” Say go to do it, or say something else.";

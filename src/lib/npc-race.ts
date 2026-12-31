@@ -84,4 +84,4 @@ export function raceCreature(raw: unknown): { type: string; people: string } | n
 // The NPC form's choices, sorted by name as the builder sorts them.
 export const NPC_RACE_OPTIONS = RACES.map((race) => ({ value: race.id, label: race.name })).sort((a, b) => compareNames(a.label, b.label));
 
-export const TOLD_RACE_HELP = "Their people (elf, dwarf...), which picks their face.";
+export const TOLD_RACE_HELP = "Their people (elf) or creature (manticore), which picks their face.";

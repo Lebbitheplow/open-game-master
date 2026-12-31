@@ -91,7 +91,7 @@ export const COMBAT_ADJUDICATIONS: CatalogEntry[] = [
         name: "absent",
         label: "Not at this fight",
         kind: "characters",
-        help: "Leave empty when everyone is near. Pick those too far away to reach it within a few rounds, or who do not know of it: they roll no initiative and have no token until you ask for their initiative. Someone behind a door is still in the fight.",
+        help: "Leave empty when everyone is near. Pick those too far away to reach it within a few rounds, who do not know of it, or who are shut off from it on another floor or behind a shut door: they roll no initiative and have no token until you ask for their initiative. Someone close with an open way to it is in the fight.",
         host: { feature: "fightAbsent" },
       },
       {

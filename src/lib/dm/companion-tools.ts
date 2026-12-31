@@ -69,6 +69,7 @@ import {
   type CreateSheetInput,
 } from "@/lib/schemas/sheet";
 import { badArguments, toolError, type ToolResult } from "@/lib/dm/tool-errors";
+import { creatureCalled, creatureDescribed } from "@/lib/dm/npc-creature";
 import { textKey } from "@/lib/language/text-logic";
 import { unknownSheetRef } from "@/lib/dm/rolls";
 import { goneSummon } from "@/lib/dm/summon-gone";
@@ -331,6 +332,22 @@ export function handleAddCompanion(
           ? "To keep them on as a lasting member, send them off with dismiss_companion and add them again."
           : "Somebody else of that name joins under one that tells the two apart."
       }`,
+      retry: true,
+    };
+  }
+  // A sheet is a person's: a race, a class, a weapon in the hand. A manticore
+  // recruited here came out a human fighter with a sword (issue 1785). It
+  // joins as a tracked NPC, who fights beside the party as its own block.
+  const people = findRace(slugify(args.race ?? ""));
+  const creature =
+    (args.race && !people ? creatureCalled(campaign, args.race) : null) ??
+    creatureDescribed(campaign, { name: args.name, ...(people ? {} : { trait: args.personality }) });
+  // One who left the party, or whom the table's authors wrote, has a sheet.
+  const joinsAt = args.level ?? partyAverageLevel(sheets);
+  const written = creature && args.kind === "party" ? (returningCompanion(campaign, args.name, joinsAt) ?? rosterCompanion(campaign, args.name, joinsAt)) : null;
+  if (creature && !written) {
+    return {
+      error: `${args.name} is a creature (${creature.name}), and a companion's sheet is a person's: a race, a class and weapons. Nothing was added. Bring them along as what they are: set_npc {"name":${JSON.stringify(args.name)},"race":${JSON.stringify(creature.name)}}, then npc_state {"name":${JSON.stringify(args.name)},"withParty":true}. They go where the party goes and fight beside it with the ${creature.name}'s own stat block. If that is only what a person is called, send another name.`,
       retry: true,
     };
   }

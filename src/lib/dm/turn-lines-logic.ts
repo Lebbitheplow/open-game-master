@@ -158,6 +158,12 @@ export function attackLine(input: {
   return `${input.name} attacks ${input.target} with ${input.attack} (${summary}).${input.died ? ` ${input.target} dies!` : input.fell ? ` ${input.target} falls!` : ""}`;
 }
 
+// Why the server sent a creature at this one of several, said before its
+// attack (issue 1786: a table could not tell why a foe struck whom it did).
+export function aimLine(name: string, target: string, why: "near" | "hurt"): string {
+  return why === "hurt" ? `${name} goes for ${target}, who is already hurt.` : `${name} goes for ${target}, the nearest.`;
+}
+
 // How a creature is named in a line the whole table reads: one the GM keeps
 // off the board is "someone unseen" there, as on the tracker and in the turn
 // note (encounter-tools.ts owedNamesForTable).

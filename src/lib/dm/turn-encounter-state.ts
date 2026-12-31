@@ -7,6 +7,9 @@ import { defaultSide } from "@/lib/dm/combat-sides-logic";
 import { allyRowIds, combatantsOf, nerveBroken } from "@/lib/dm/combatant";
 import { manualTraits } from "@/lib/dm/monster-traits";
 import { getCampaignById } from "@/lib/db/campaigns";
+import { getNpcById } from "@/lib/db/npcs";
+import { outWhy } from "@/lib/dm/ally-turn-logic";
+import { keepsAside } from "@/lib/dm/legendary-logic";
 import { describeConditionDuration, incapacitatedBy } from "@/lib/dm/condition-logic";
 import { canAct } from "@/lib/dm/can-act";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -77,7 +80,12 @@ export function buildEncounterState(campaignId: string, sheets: CharacterSheet[]
       : takesOwnTurn(campaignId, atTheFight(encounter, sheets)).filter((sheet) => !staged.has(sheet.id)).map((sheet) => sheet.name),
     // Named while they stay away, so the GM can still bring them in: nothing
     // else in the state says they exist once the order has closed.
-    ...(encounter.awayIds.length ? { away: sheets.filter((sheet) => encounter.awayIds.includes(sheet.id)).map((sheet) => sheet.name) } : {}),
+    ...(encounter.awayIds.length
+      ? {
+          away: sheets.filter((sheet) => encounter.awayIds.includes(sheet.id)).map((sheet) => sheet.name),
+          awayNpcs: encounter.awayIds.flatMap((id) => getNpcById(id)?.name ?? []),
+        }
+      : {}),
     // A reaction is spent in reactionsUsed (turn-budget.ts markReactionUsed),
     // never on the budget's own flag: read from the budget alone, a hero who
     // took Shield on their own turn was told to the model as still holding
@@ -277,7 +285,14 @@ function downInWaterForState(encounter: Encounter, sheets: CharacterSheet[], boa
 function sidesForState(encounter: Encounter, allies: ReadonlySet<string>) {
   const turned = combatantsOf(encounter.campaignId, encounter)
     .filter((combatant) => combatant.side !== defaultSide(combatant.kind))
-    .map((combatant) => ({ id: combatant.id, name: combatant.name, kind: combatant.kind, side: combatant.side, ...(allies.has(combatant.id) ? { ally: true as const } : {}) }));
+    .map((combatant) => ({
+      id: combatant.id,
+      name: combatant.name,
+      kind: combatant.kind,
+      side: combatant.side,
+      ...(allies.has(combatant.id) ? { ally: true as const } : {}),
+      ...(combatant.kind === "enemy" && keepsAside(encounter, combatant.id) ? { out: outWhy(combatant.enemy.conditions) } : {}),
+    }));
   return turned.length ? { sides: turned } : {};
 }
 

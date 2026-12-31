@@ -512,6 +512,29 @@ export function translateSystemNote(t: T, raw: string, calendar?: CalendarDefini
   out = out.replace(/([^.\s\n][^.\n]*?) does not attack this turn\./g, (_, name) =>
     t("{name} does not attack this turn.", { name: name.trim() }),
   );
+  // Who has no turn in the fight and why, who comes into it, and why a
+  // creature went for this one (src/lib/dm/ally-turn-logic.ts, aimLine).
+  out = out.replace(/([^.\s\n][^.\n]*?) is bound and takes no turns\./g, (_, name) =>
+    t("{name} is bound and takes no turns.", { name: name.trim() }),
+  );
+  out = out.replace(/([^.\s\n][^.\n]*?) lies senseless and takes no turns\./g, (_, name) =>
+    t("{name} lies senseless and takes no turns.", { name: name.trim() }),
+  );
+  out = out.replace(/([^.\s\n][^.\n]*?) keeps out of the fighting\./g, (_, name) =>
+    t("{name} keeps out of the fighting.", { name: name.trim() }),
+  );
+  out = out.replace(/([^.\s\n][^.\n]*?) joins the turn order\./g, (_, name) =>
+    t("{name} joins the turn order.", { name: name.trim() }),
+  );
+  out = out.replace(/([^.\s\n][^.\n]*?) is not at this fight\./g, (_, name) =>
+    t("{name} is not at this fight.", { name: name.trim() }),
+  );
+  out = out.replace(/([^.\s\n:][^.:\n]*?) goes for ([^.:\n]+?), who is already hurt\./g, (_, name, target) =>
+    t("{name} goes for {target}, who is already hurt.", { name: name.trim(), target }),
+  );
+  out = out.replace(/([^.\s\n:][^.:\n]*?) goes for ([^.:\n]+?), the nearest\./g, (_, name, target) =>
+    t("{name} goes for {target}, the nearest.", { name: name.trim(), target }),
+  );
   out = out.replace(
     /([^:;]+) attacks ([^:]+?) with ([^(:]+) \(([^)]+) vs AC (\d+): (HIT|CRIT|MISS)(?: for ([^)]+(?:\([^)]*\))?))?\)\./g,
     (_, enemy, target, weapon, roll, ac, outcome, dmg) => {

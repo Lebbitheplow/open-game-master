@@ -698,6 +698,10 @@ test("every combat form sends only fields its handler reads", () => {
 // (src/lib/dm/encounter-logic.ts resolveEncounterOutcome).
 const HANDLER_FILLS_IN = {
   end_encounter: ["outcome"],
+  // And a fight with nobody named absent has everyone there: the model is asked
+  // every time so that it thinks of it (issue 1787), a person sees the row.
+  start_encounter: ["absent"],
+  run_prepared_encounter: ["absent"],
 };
 
 // What a tool requires, as a form sends it. The last `required` in the

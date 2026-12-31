@@ -1,13 +1,19 @@
 import { textKey, words } from "@/lib/language/text-logic";
 
 // Who a fight goes on without (issue 740). start_encounter's `absent` names
-// the party characters too far off to reach the fight within a few rounds, or
-// unaware of it. They roll no initiative, take no slot in the order and stand
-// on no token until an initiative roll brings them in. "Away" here so it does
+// the party characters too far off to reach the fight within a few rounds,
+// unaware of it, or shut off from it: on another floor, or behind a shut door
+// or hatch (issue 1787: a hero in the cistern under a closed trapdoor took a
+// place in the order and was struck through the floor). They roll no
+// initiative, take no slot in the order and stand on no token until an
+// initiative roll brings them in. An NPC travelling with the party is named
+// the same way, and npc_state withParty brings them (npc-joins-fight.ts). "Away" here so it does
 // not read as encounter-summary.ts absentFighters, who fought and have left
 // the party since.
 
 type Named = { id: string; name: string };
+// Somebody of the Cast, who answers to more than one name.
+type Known = Named & { aliases?: readonly string[] };
 
 export type AwayNames = { ids: string[] } | { error: string };
 
@@ -25,15 +31,22 @@ function namedBy(asked: string, roster: readonly Named[]): Named[] {
 // The sheets `absent` names, or what is wrong with it. Who leaves a fight is
 // never guessed: a name that fits nobody or several refuses the whole call.
 // One entry may hold several names ("Alice, Bob"), unless it is a whole name
-// that has the comma in it ("Alice, the Brave").
-export function resolveAwayNames(asked: readonly string[], roster: readonly Named[]): AwayNames {
+// that has the comma in it ("Alice, the Brave"). `cast`: the NPCs who may
+// stand with the party, asked only for a name no character answers to.
+// `field`: the argument being read, for the refusal.
+export function resolveAwayNames(asked: readonly string[], roster: readonly Named[], cast: readonly Known[] = [], field = "absent"): AwayNames {
+  const called = cast.flatMap((npc) => [npc.name, ...(npc.aliases ?? [])].map((name) => ({ id: npc.id, name })));
+  const find = (name: string): Named[] => {
+    const heroes = namedBy(name, roster);
+    return heroes.length ? heroes : [...new Map(namedBy(name, called).map((npc) => [npc.id, { ...npc, name: cast.find((each) => each.id === npc.id)?.name ?? npc.name }])).values()];
+  };
   const ids = new Set<string>();
   const unknown: string[] = [];
   const ambiguous: string[] = [];
   for (const entry of asked) {
-    const names = namedBy(entry, roster).length ? [entry] : entry.split(/[,;]/).map((name) => name.trim()).filter(Boolean);
+    const names = find(entry).length ? [entry] : entry.split(/[,;]/).map((name) => name.trim()).filter(Boolean);
     for (const name of names) {
-      const matches = namedBy(name, roster);
+      const matches = find(name);
       if (matches.length === 1) {
         ids.add(matches[0].id);
       } else if (matches.length) {
@@ -45,7 +58,7 @@ export function resolveAwayNames(asked: readonly string[], roster: readonly Name
   }
   const refusals = [
     ...(unknown.length ? [`No party character is called ${unknown.map((name) => `"${name}"`).join(", ")}. The party is: ${roster.map((sheet) => sheet.name).join(", ")}.`] : []),
-    ...(ambiguous.length ? [`In absent, ${ambiguous.join("; ")}: send the whole name.`] : []),
+    ...(ambiguous.length ? [`In ${field}, ${ambiguous.join("; ")}: send the whole name.`] : []),
   ];
   return refusals.length ? { error: `${refusals.join(" ")} No fight was started.` } : { ids: [...ids] };
 }

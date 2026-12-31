@@ -35,7 +35,7 @@ export const openingOptionsSchema = z.object({
   scene: z.string().max(40).optional(),
   distanceFeet: z.number().int().min(5).max(600).optional(),
   building: z
-    .object({ enemySide: z.enum(BUILDING_SIDES), openings: z.number().int().min(1).max(MAX_OPENINGS).nullish() })
+    .object({ enemySide: z.enum(BUILDING_SIDES), openings: z.number().int().min(1).max(MAX_OPENINGS).nullish(), outside: z.array(z.string().max(80)).max(12).nullish() })
     .strict()
     .optional(),
   lair: z.boolean().optional(),
