@@ -146,7 +146,9 @@ function landOne(campaign: Campaign, pending: PendingRoll, thrown: RollResult, l
   // A player whose rolls can wait spends it themselves, after the roll
   // (after-roll.ts): the die is theirs, and stays held if they keep the roll.
   const attacker = pending.kind === "attack" && pending.attack && pending.characterId ? getSheetById(pending.characterId) : null;
-  const decides = Boolean(pending.thrown) || rollsCanWait(attacker);
+  // A companion's roll the GM answered for (situational-auto.ts) was nobody's
+  // to spend on: what it holds is settled as on any roll of a seat with no card.
+  const decides = Boolean(pending.thrown && !pending.thrown.gmSettles) || rollsCanWait(attacker);
   // The same for a check or a save asked with a DC of somebody whose rolls
   // wait for nobody (invoke-roll.ts `settles`): a companion whose player
   // throws their own dice.

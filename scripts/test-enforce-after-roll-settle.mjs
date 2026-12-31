@@ -453,5 +453,98 @@ await check("A player's own opportunity attack is never settled for them.", asyn
   await kit.endFight();
 });
 
+await check("A companion whose GM is asked about a bonus of theirs is still a seat with no card: settled where nothing is asked, and after the GM has answered.", async () => {
+  const { getPendingRoll } = await import("../src/lib/db/dm-turns.ts");
+  const { landPendingRoll } = await import("../src/lib/dm/pending-roll-land.ts");
+  const { forgetTableUses } = await import("../src/lib/db/table-uses.ts");
+  world.signIn(world.owner);
+  const when = "an ally stands within 5 feet of them";
+  const effects = [{ kind: "situational", applies: "attack", amount: "2", when }, { kind: "situational", applies: "save", amount: "2", when }];
+  const made = await (await world.route("homebrew")).POST(new Request("http://test/", { method: "POST", body: JSON.stringify({ kind: "feat", name: "Close Order Drill", data: { desc: "Drilled to stand together.", prerequisite: "", effects } }) }));
+  assert.equal(made.status, 201);
+  forgetTableUses();
+  const DRILLED = { feats: ["Close Order Drill"] };
+  // The GM keeps the roll as it stands: the bonus does not hold.
+  const keep = (card) => landPendingRoll(world.campaign(), card, card.thrown.outcome, card.thrown.landing);
+  const enemy = await stage({ ...GUIDED, ...DRILLED }, 15, mate);
+  const far = await swing(enemy, [5, 4], mate);
+  assert.equal(hit(far), true, "11 is no 2 short of AC 15, so nobody is asked, and the 10 makes 21");
+  assert.equal(used("channel_divinity", mate), 1);
+  const near = await stage({ ...GUIDED, ...DRILLED }, 15, mate);
+  kit.giveTurn(mate.id);
+  world.dice(8);
+  assert.equal((await kit.attack(mate.id, near.id, { weapon: "Longsword" })).ok, true);
+  world.clearDice();
+  const [asked] = listOpenPendingRolls(world.campaignId);
+  assert.equal(asked?.thrown?.gmSettles, true, "14 is one short, so the GM is asked");
+  assert.equal(used("channel_divinity", mate), 0, "and nothing is spent before the answer");
+  world.dice(4);
+  keep(asked);
+  world.clearDice();
+  assert.equal(used("channel_divinity", mate), 1, "the bonus does not hold, the miss stands, and Guided Strike turns it");
+  assert.match(getPendingRoll(asked.id).combatNote ?? "", /Guided Strike turned the miss: \+10/);
+  await kit.endFight();
+
+  const trap = { characterId: mate.id, spell: "The glyph", saveAbility: "wis", dc: 12, damage: "1d8", damageType: "radiant" };
+  world.patch(mate.id, { ...FAVORED, ...DRILLED, currentHp: 44 });
+  world.dice(6, 4, 4);
+  const saved = await world.invoke("cast_at_player", trap);
+  world.clearDice();
+  assert.equal(saved.result.saved, true, `6 is no 2 short of DC 12, and 2d4 makes 14: ${JSON.stringify(saved)}`);
+  assert.equal(used("sub_favored_by_the_gods", mate), 1);
+  world.patch(mate.id, { ...FAVORED, currentHp: 44 });
+  world.dice(11);
+  await world.invoke("cast_at_player", trap);
+  world.clearDice();
+  const [card] = listOpenPendingRolls(world.campaignId);
+  assert.equal(card?.thrown?.gmSettles, true);
+  world.dice(1, 1);
+  keep(card);
+  world.clearDice();
+  assert.equal(used("sub_favored_by_the_gods", mate), 1, "after the GM's answer");
+  assert.equal(JSON.parse(getPendingRoll(card.id).carry.answer).saved, true);
+  world.patch(mate.id, { feats: [] });
+});
+
+await check("An agent's seat that throws its own dice is settled on a save the engine forces and on a group's check, as on a roll asked of it.", async () => {
+  const { call } = await import("./lib/enforce-campaign.mjs");
+  const { getPendingRoll } = await import("../src/lib/db/dm-turns.ts");
+  const prefs = await world.route("campaigns/[campaignId]/members/me");
+  const pendingRoute = await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]");
+  const owner = { id: world.sheet(hero.id).userId };
+  const hold = async (holdRolls) => {
+    world.signIn(owner);
+    assert.ok((await call(prefs, "PATCH", { holdRolls }, { campaignId: world.campaignId })).status < 300);
+  };
+  const throws = async (name, args, faces) => {
+    const out = await world.invoke(name, args);
+    assert.equal(out.result?.parked, true, JSON.stringify(out));
+    const [card] = listOpenPendingRolls(world.campaignId);
+    world.signIn(owner);
+    world.dice(...faces);
+    const landed = await call(pendingRoute, "POST", { fallback: "digital" }, { campaignId: world.campaignId, pendingRollId: card.id });
+    world.clearDice();
+    assert.equal(landed.status, 200, JSON.stringify(landed.json));
+    return { total: landed.json.roll.total, answer: JSON.parse(getPendingRoll(card.id).carry.answer) };
+  };
+  await kit.endFight();
+  asAgentSeat();
+  await hold(true);
+  try {
+    world.patch(hero.id, { ...FAVORED, feats: [], currentHp: 44 });
+    const save = await throws("cast_at_player", { characterId: hero.id, spell: "The glyph", saveAbility: "wis", dc: 12, damage: "1d8", damageType: "radiant" }, [8, 3, 3]);
+    assert.equal(save.answer.saved, true, JSON.stringify(save));
+    assert.equal(save.total, 14, "the roll on record is the one that counted");
+    assert.equal(used("sub_favored_by_the_gods"), 1);
+    assert.equal(save.answer.settledOnRoll?.length, 1);
+    world.patch(hero.id, FLASH);
+    const check = await throws("group_check", { ability: "str", dc: 16, characterIds: [hero.id] }, [10]);
+    assert.equal(check.total, 16);
+    assert.equal(used("art_flash_of_genius"), 1);
+  } finally {
+    await hold(false);
+  }
+});
+
 world.close();
 finish();

@@ -202,7 +202,16 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
   };
   const decided = takeDecided(sheet.id, roll.kind);
   if (decided) {
-    return { outcome: decided.raw && roll.adjust ? roll.adjust(decided.outcome) : decided.outcome, landing: decided.landing ?? null };
+    const came = decided.raw && roll.adjust ? roll.adjust(decided.outcome) : decided.outcome;
+    // An agent's seat that throws its own dice, and a companion whose GM has
+    // answered for a bonus: the roll was theirs, and there was still no card
+    // to choose a feature on.
+    const outcome = rollsCanWait(sheet) ? came : settle(came);
+    if (outcome !== came && decided.landing) {
+      // The server threw that die: the roll is no longer all the player's.
+      decided.landing = { ...decided.landing, physical: false };
+    }
+    return { outcome, landing: decided.landing ?? null };
   }
   const tag = roll.tag ?? heroRollTag(roll.kind, sheet.name);
   const held = inHeldCall();
@@ -263,7 +272,7 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
         mark,
       );
     }
-    return thrownHere(thrown);
+    return thrownHere(settle(thrown));
   }
   if (waits) {
     const options = choicesFor(campaign, sheet, roll, thrown);
