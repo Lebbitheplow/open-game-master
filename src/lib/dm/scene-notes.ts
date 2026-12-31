@@ -94,7 +94,6 @@ export async function prepareSceneNotes(campaignId: string): Promise<void> {
   if (!campaign?.storyArc || writing.has(campaignId) || hasHumanDm(campaignSeats(campaign)) || getActiveEncounter(campaignId)) {
     return;
   }
-  // Before the opening is told, the scene it opens on.
   const lines = listRecentMessages(campaignId, 20);
   // Before the opening is told, the scene it opens on.
   const recent = recentText(lines) || campaign.scene || "";

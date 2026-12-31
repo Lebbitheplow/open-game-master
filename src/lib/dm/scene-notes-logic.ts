@@ -161,7 +161,8 @@ const MOMENT_ASKS: Record<MomentKind, string> = {
   opening: `the opening of the adventure. Answer with exactly one JSON object and nothing else: {"first":"","line":"","press":""}
 first: what is already happening, in motion, the moment the characters look up: one odd, concrete event at this exact place that no other story opens on. Not weather, light, silence, or someone collapsing or arriving with a message.
 line: the first words someone says to the characters, as they would say them, in the middle of what they are doing, and who says them.
-press: what makes the characters act in the next minute: something that will be lost or decided if they only watch.`,
+press: what makes the characters act in the next minute: something that will be lost or decided if they only watch.
+The players know only what stands under "What the players were told". What else the plan keeps secret is neither shown nor said here, not even in part.`,
   climax: `the end of an act, when what the party has worked toward comes to a head. Answer with exactly one JSON object and nothing else: {"first":"","line":"","press":""}
 first: the one concrete thing that happens as it comes to a head, at the place it happens, that cannot be taken back. Something seen or heard, drawn from what this story has already shown.
 line: what the person who stands against them says then, in their own words, as someone who believes they are right, and who says it.
