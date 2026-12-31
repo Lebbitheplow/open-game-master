@@ -917,6 +917,9 @@ export function featureCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT, 
       ...(effect.kind === "inspire" && effect.othersOnly ? { othersOnly: true } : {}),
       // Hand of Ultimate Mercy returns the dead (src/lib/srd/dead-targets.ts).
       ...(takesTheDead({ counterId: id }) ? { takesTheDead: true } : {}),
+      // Terror of the Trade Winds: the spend refuses a creature that cannot
+      // see the holder (counter-saves.ts), so the chips leave it out.
+      ...((effect.kind === "aoe" || effect.kind === "enemy_save") && effect.seesHolder ? { sight: "seesHolder" as const } : {}),
       intent:
         cost === "reaction"
           ? { card: "reaction", feature: def.displayName }

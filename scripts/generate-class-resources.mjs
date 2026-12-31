@@ -112,6 +112,9 @@ function saveTermsFromText(text) {
   // holder (src/lib/dm/counter-saves.ts).
   const pushed = /\bpushed (\d+)\s*(?:ft|feet)\b/i.exec(text);
   if (pushed) out.pushFeet = Number(pushed[1]);
+  // "enemies who see you save": a creature that cannot see the holder is not
+  // named by the use (src/lib/dm/counter-saves.ts).
+  if (/\bwho (?:can )?see you\b/i.test(text)) out.seesHolder = true;
   return out;
 }
 

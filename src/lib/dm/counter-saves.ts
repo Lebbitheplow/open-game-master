@@ -58,6 +58,9 @@ export type CounterSave = {
   // one they can see.
   rangeFt?: number;
   sight?: boolean;
+  // The other way round: the creature must be able to see the holder (Terror
+  // of the Trade Winds: "enemies who see you save").
+  seesHolder?: boolean;
   // The creatures named must stand in one cone from the holder.
   cone?: boolean;
   // The creature types it takes ("humanoid" for Words of Terror).
@@ -126,6 +129,10 @@ export function resolveCounterSave(campaign: Campaign, sheet: CharacterSheet, sp
     const unseen = spec.sight ? unseenBecause(encounter.id, sheet, enemy) : null;
     if (unseen) {
       return { error: `${sheet.name} cannot see ${enemy.displayName} (${unseen}), and ${spec.name} takes a creature they can see. Nothing was spent.`, refused: "rules" };
+    }
+    const blind = spec.seesHolder ? unseenBecause(encounter.id, enemy, sheet) : null;
+    if (blind) {
+      return { error: `${enemy.displayName} cannot see ${sheet.name} (${blind}), and ${spec.name} takes creatures that see them. Nothing was spent.`, refused: "rules" };
     }
     if (spec.types && !spec.types.includes(creatureTypeOf(enemy.stats))) {
       return { error: `${enemy.displayName} is not ${spec.types.join(" or ")} (${creatureTypeOf(enemy.stats)}); ${spec.name} takes one. Nothing was spent.`, refused: "rules" };
