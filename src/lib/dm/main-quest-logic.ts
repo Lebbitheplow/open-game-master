@@ -151,6 +151,14 @@ export function villainFell(villain: Villain): Villain {
   return villain.kind === "group" ? { ...rest, face: successor } : { ...rest, name: successor };
 }
 
+// Whom a plan is no longer against, once play has beaten its antagonist: the
+// person the party faces, by name. The villain's own face where the line is
+// theirs, and whoever the line names where it is a part's own enemy.
+export function beatenFace(arc: Pick<StoryArc, "antagonist" | "villain">): string {
+  const name = antagonistName(arc.antagonist);
+  return arc.villain && sameName(name, arc.villain.name) ? villainFace(arc.villain) : name;
+}
+
 // Whether one of these names is the villain's. Of a group it is the one who
 // leads it: "Ashen Concord Acolyte" holds the group's name, and an acolyte cut
 // down on the road is not the end of the Ashen Concord.
@@ -352,6 +360,20 @@ export function villainProblems(villain: Villain | null | undefined, ending: { f
     problems.push(`The finale has nothing to do with the villain (${villainFace(villain)}). It is won against them, or against something they caused: say so by name.`);
   }
   return problems;
+}
+
+// A plan written after its antagonist was beaten that still has them in it. A
+// group may well go on; whoever led it does not.
+export function beatenProblems(arc: Pick<StoryArc, "antagonist" | "villain" | "mainQuest">, antagonist: string, finaleBoss: PlannedBoss | null): string[] {
+  const beaten = beatenFace(arc);
+  const opposes = antagonistName(antagonist);
+  const group = arc.villain?.kind === "group" && Boolean(arc.villain.face) && sameName(opposes, arc.villain.name);
+  const kept = group ? containsPhrase(antagonist, beaten) : sameName(opposes, beaten);
+  if (!beaten || (!kept && !(finaleBoss && foeIsBoss(finaleBoss.name, beaten)))) {
+    return [];
+  }
+  const successor = partsAhead(arc).length ? "" : arc.villain?.successor;
+  return [`${beaten} has been beaten and is out of the story: neither the antagonist nor the finaleBoss is ${beaten} any more. ${successor ? `${successor} takes the plan up: write them as the antagonist.` : "Name who or what the story has put in that place."}`];
 }
 
 // ---- one part, as a saga ----

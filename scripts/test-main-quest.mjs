@@ -27,8 +27,8 @@ register("./lib/register-alias.mjs", import.meta.url);
 
 const arcLogic = await import("../src/lib/dm/arc-logic.ts");
 const {
-  applyActDetail, applySagaChain, arcExhausted, completeBeat, courseFromCheck, fallenBosses, holdSpoilerThreads, lengthProfile, normalizeStoryArc, parseActDetailJson,
-  parseCourseCheckJson, parseOpeningActJson, parseSagaPlanJson, plannedBossesAhead, provenCourse, questVillainFell, recordActRecap, renderArcForPrompt, restSaga, sagaComplete,
+  applyActDetail, applyReplot, applySagaChain, arcExhausted, completeBeat, courseFromCheck, fallenBosses, holdSpoilerThreads, lengthProfile, normalizeStoryArc, parseActDetailJson,
+  parseCourseCheckJson, parseOpeningActJson, parseReplotJson, parseSagaPlanJson, plannedBossesAhead, provenCourse, questVillainFell, recordActRecap, renderArcForPrompt, restSaga, sagaComplete,
   sagaPlanProblems, sagaWithOpeningAct, storyComplete, storyRests,
 } = arcLogic;
 const quest = await import("../src/lib/dm/main-quest-logic.ts");
@@ -264,6 +264,23 @@ const detailOf = (part, act, acts, more = {}) =>
   const saga = sagaWithOpeningAct(parseSagaPlanJson(text(own), standard), parseOpeningActJson(text({ beats: beatsOf(1, 1, "Captain Alder"), events: [] })), standard);
   assert.equal(courseFromCheck(saga, check), "overtaken");
   assert.equal(courseFromCheck({ ...saga, villain: quest.villainFell(saga.villain) }, check), "concluded", "a successor has none of their own: a table that beat both has ended it");
+
+  // The plan written again after that fall, by a planner that keeps the dead
+  // queen, or says nothing of who the story is against now.
+  const rewritten = (more) => parseReplotJson(text({ stakes: "The court goes on.", actPlan: own.actPlan.slice(1), finale: "The throne is empty.", finaleBoss: boss("Queen Maelis"), keepEvents: [], newCast: [], ...more }), 4);
+  for (const more of [{}, { antagonist: "Queen Maelis, who wants the crown still" }]) {
+    const turned = applyReplot(saga, rewritten(more), 3, true);
+    assert.equal(turned.villain.name, "Chancellor Orrin", "the one named to follow takes the plan up");
+    assert.match(turned.antagonist, /^Chancellor Orrin: /);
+    assert.equal(turned.saga.finaleBoss.name, "Chancellor Orrin", "and is who it ends on");
+    assert.equal(turned.saga.sketches.at(-1).boss.name, "Chancellor Orrin");
+    assert.match(quest.beatenProblems(saga, more.antagonist ?? saga.antagonist, boss("Queen Maelis"))[0], /^Queen Maelis has been beaten.* Chancellor Orrin takes the plan up/);
+  }
+  assert.equal(applyReplot(saga, rewritten({}), 3).villain.name, "Queen Maelis", "a villain still at large stays the villain of a plan written again");
+  const avenger = "Chancellor Orrin, who would avenge Queen Maelis";
+  assert.deepEqual(quest.beatenProblems(saga, avenger, boss("Chancellor Orrin")), []);
+  assert.equal(applyReplot(saga, rewritten({ antagonist: avenger }), 3, true).antagonist, avenger, "a planner that wrote them is taken at its word");
+  assert.equal(applyReplot(partOne(), rewritten({}), 3, true).villain.name, "Queen Maelis", "a part's beaten lieutenant is not the villain behind it");
 
   // The villain of a quest killed three parts early.
   const arc = partOne();

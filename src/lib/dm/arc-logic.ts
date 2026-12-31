@@ -16,6 +16,7 @@ import {
   partsAhead,
   renderMainQuest,
   villainAfter,
+  beatenFace,
   villainAmong,
   villainFace,
   villainFell,
@@ -2840,7 +2841,11 @@ export function concludeSaga(arc: StoryArc, how: string, chapterIndex: number | 
 // act-detail pass turns into beats (arc.ts planNextAct), so a re-plot
 // lands its first act the way every act lands. Returns the arc unchanged
 // when there is no saga to re-plot or no room for another act.
-export function applyReplot(arc: StoryArc, replot: ArcReplot, chapterIndex: number | null = null): StoryArc {
+//
+// `beaten`: the play has proved the antagonist beaten. A reply that keeps them
+// all the same, or says nothing of who the story is against now, would go on
+// against somebody dead: the one the plan names to follow takes it up here.
+export function applyReplot(arc: StoryArc, replot: ArcReplot, chapterIndex: number | null = null, beaten = false): StoryArc {
   if (!arc.saga || arc.acts >= MAX_ACTS || arc.beats.length >= MAX_BEATS || !replot.sketches.length) {
     return arc;
   }
@@ -2878,6 +2883,9 @@ export function applyReplot(arc: StoryArc, replot: ArcReplot, chapterIndex: numb
   if (replot.antagonist) {
     turnAgainst(next, replot.antagonist);
   }
+  if (beaten) {
+    succeedBeaten(next, arc);
+  }
   if (next.mainQuest) {
     // Whom the part ends on now, for whoever plans what follows it.
     next.mainQuest.parts = next.mainQuest.parts.map((part) => (part.status === "now" ? { ...part, boss: saga.finaleBoss } : part));
@@ -2889,6 +2897,31 @@ export function applyReplot(arc: StoryArc, replot: ArcReplot, chapterIndex: numb
   reseatActiveBeat(next.beats, null);
   next.updatedAt = new Date().toISOString();
   return next;
+}
+
+// The villain's successor put in their place, wherever the new plan still has
+// the one the table beat. A part's own enemy has nobody named to follow them,
+// and the villain behind the part is still at large.
+function succeedBeaten(arc: StoryArc, before: StoryArc) {
+  const beaten = beatenFace(before);
+  if (!arc.villain || arc.villain.fallen || partsAhead(arc).length || !beaten || !sameName(villainFace(arc.villain), beaten)) {
+    return;
+  }
+  const heir = villainFell(arc.villain);
+  arc.villain = heir;
+  if (heir.fallen) {
+    return;
+  }
+  arc.antagonist = villainLine(heir);
+  const saga = arc.saga!;
+  const last = saga.plannedActs;
+  const stands: PlannedBoss = { name: villainFace(heir), detail: heir.goal };
+  saga.sketches = saga.sketches.map((sketch) =>
+    sketch.status === "sketch" && sketch.boss && foeIsBoss(sketch.boss.name, beaten) ? { ...sketch, boss: sketch.act === last ? stands : null } : sketch,
+  );
+  if (saga.finaleBoss && foeIsBoss(saga.finaleBoss.name, beaten)) {
+    saga.finaleBoss = stands;
+  }
 }
 
 export function sameName(a: string, b: string): boolean {

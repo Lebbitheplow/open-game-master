@@ -112,6 +112,7 @@ import { heroLine, sequelProblems, strangersProblems } from "@/lib/dm/arc-story-
 import type { SagaPlan } from "@/lib/dm/arc-logic";
 import { listFactions } from "@/lib/db/factions";
 import {
+  beatenProblems,
   nextPartBegun,
   partNow,
   partPlanProblems,
@@ -1442,10 +1443,14 @@ async function replotSaga(
     parse: (raw) => parseReplotJson(raw, acts),
     problems: (plan: ArcReplot) => {
       const sketches = plan.sketches.map((sketch, index) => ({ ...sketch, act: arc.acts + 1 + index, status: "sketch" as const }));
-      return sagaPlanProblems({ antagonist: plan.antagonist ?? arc.antagonist, finaleBoss: plan.finaleBoss, sketches }, acts);
+      const antagonist = plan.antagonist ?? arc.antagonist;
+      return [
+        ...sagaPlanProblems({ antagonist, finaleBoss: plan.finaleBoss, sketches }, acts),
+        ...(verdict.beaten ? beatenProblems(arc, antagonist, plan.finaleBoss) : []),
+      ];
     },
   });
-  return replot ? applyReplot(arc, replot.plan, chapter.index) : arc;
+  return replot ? applyReplot(arc, replot.plan, chapter.index, verdict.beaten) : arc;
 }
 
 // The closing chapter's last lines, as the judges read play: its climax is
@@ -1465,7 +1470,8 @@ function chapterTail(campaignId: string, chapter: ClosedChapter): string {
 
 // What the course check found: the verdict, the line saying what the party
 // did, and what it said of each act ahead, for the planner that follows.
-type CourseVerdict = { course: ArcCourse; note: string; acts: CourseCheck["acts"] };
+// `beaten`: the play bears out that the antagonist is.
+type CourseVerdict = { course: ArcCourse; note: string; acts: CourseCheck["acts"]; beaten: boolean };
 
 // One small call at a chapter close: is the antagonist beaten, are the
 // stakes settled, could each act ahead still be played? Null on any failure
@@ -1514,7 +1520,7 @@ async function checkCourse(
   if (process.env.DM_DEBUG) {
     console.log(`[dm-debug] arc course: ${course} (claimed ${JSON.stringify(claimed)})`);
   }
-  return { course, note: check.note, acts: check.acts };
+  return { course, note: check.note, acts: check.acts, beaten: check.antagonistDefeated };
 }
 
 // Asks whether the plan ahead still fits (checkCourse) and acts on the
