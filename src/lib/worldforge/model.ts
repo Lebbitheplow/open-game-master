@@ -23,6 +23,7 @@ import { companyLeadWaysSlot, companySlot, companyTacticsSlot, type CompanyRow }
 import type { LeadWays } from "../dm/lead-ways-logic.ts";
 import { normalizeReach, type FactionReach } from "../dm/faction-logic.ts";
 import { saySlot } from "./say.ts";
+import { liveWords, pastPrint, pastSlot, type PastMark } from "./formerly.ts";
 
 export const SHELVES = ["npc", "location", "faction", "lore"] as const;
 export type Shelf = (typeof SHELVES)[number];
@@ -198,19 +199,26 @@ export type WorldLink = {
   partyKnows?: true;
   // Of the groups a group serves, the one it serves first: the one it sits
   // under in the Factions tree and takes its fighting style from
-  // (src/lib/worldforge/group-ties.ts). On a "serves" link only, and absent
-  // unless its author marked it, so every other link reads as it always has.
+  // (src/lib/worldforge/group-ties.ts). And of someone's cultures, the first
+  // (src/lib/worldforge/culture-ties.ts). On a "serves" or a "culture is"
+  // link only, and absent unless its author marked it, so every other link
+  // reads as it always has.
   first?: true;
+  // A tie that has ended ("formerly serves"): the years it held and a short
+  // note, each only when its author wrote it (src/lib/worldforge/
+  // formerly.ts). On a link whose words are past only, and absent otherwise.
+  past?: PastMark;
 };
 
 // What a link says, as one string: its ends, its label, whether it is true,
 // one-way, and its rank. Whether the party knows it is not what it says: two
 // links that differ only in that mark are the same link written twice, and a
 // table's mark is no change for an import to weigh (world-link-merge.ts).
-// "Served first" is part of what it says, and is written only when set, so
-// the print of every link kept before the mark existed still matches.
-export function linkFingerprint(link: Pick<WorldLink, "from" | "to" | "label" | "veracity" | "oneway" | "rank"> & { first?: true }): string {
-  return [link.from, link.to, link.label.toLowerCase(), link.veracity, link.oneway ? "1" : "0", link.rank, ...(link.first ? ["first"] : [])].join("|");
+// "Served first" is part of what it says, and so are a past tie's years and
+// note; each is written only when set, so the print of every link kept
+// before the marks existed still matches.
+export function linkFingerprint(link: Pick<WorldLink, "from" | "to" | "label" | "veracity" | "oneway" | "rank"> & { first?: true; past?: PastMark }): string {
+  return [link.from, link.to, link.label.toLowerCase(), link.veracity, link.oneway ? "1" : "0", link.rank, ...(link.first ? ["first"] : []), ...pastPrint(link.past)].join("|");
 }
 export type Folder = { id: string; name: string; parentId: string };
 export type Calendar = { id: string; name: string; abbrev: string; epochOffset: number; notes: string };
@@ -394,10 +402,11 @@ export const LIMITS = {
 // build the family tree and the chart; "member of" carries a rank. Who
 // heads a thing is said from either end: a person "leads" a faction or
 // "rules" a realm, and the faction's or the realm's own page says "led by"
-// or "ruled by".
+// or "ruled by". "culture is" names a culture someone is of (culture-ties.ts)
+// and "homeland is" the land a Cast member is from (world/subject-logic.ts).
 export const LINK_LABELS = [
   "allied with", "enemy of", "friend of", "rival of", "loves", "fears", "serves", "mentor of",
-  "member of", "leads", "led by", "rules", "ruled by", "lives in", "located in", "worships", "guards", "seeks", "created", "destroyed",
+  "member of", "leads", "led by", "rules", "ruled by", "lives in", "located in", "culture is", "homeland is", "worships", "guards", "seeks", "created", "destroyed",
   "parent of", "child of", "spouse of", "sibling of", "descended from",
   "superior of", "reports to", "liege of", "vassal of",
 ] as const;
@@ -681,6 +690,11 @@ export function readEntry(value: unknown): Entry {
   };
 }
 
+// The link words of which one may be marked first: the groups a group
+// serves (group-ties.ts SERVES) and someone's cultures (culture-ties.ts
+// CULTURE_IS). Said here, under both, because both read this file.
+const FIRST_WORDS: readonly string[] = ["serves", "culture is"];
+
 export function readLink(value: unknown): WorldLink | null {
   const raw = rec(value);
   const from = ref(raw.from);
@@ -694,11 +708,12 @@ export function readLink(value: unknown): WorldLink | null {
     label,
     veracity: oneOf(raw.veracity, VERACITIES, "known"),
     oneway: raw.oneway === true,
-    rank: label === "member of" ? str(raw.rank, 60) : "",
+    rank: liveWords(label) === "member of" ? str(raw.rank, 60) : "",
     ...(str(raw.importedFrom, 160) ? { importedFrom: str(raw.importedFrom, 160) } : {}),
     ...(str(raw.importedAs, 600) ? { importedAs: str(raw.importedAs, 600) } : {}),
     ...(raw.partyKnows === true ? { partyKnows: true as const } : {}),
-    ...(raw.first === true && textKey(label) === "serves" ? { first: true as const } : {}),
+    ...(raw.first === true && FIRST_WORDS.includes(textKey(label)) ? { first: true as const } : {}),
+    ...pastSlot(raw.past, label),
   };
 }
 

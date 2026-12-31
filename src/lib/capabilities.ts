@@ -878,6 +878,18 @@ export const SERVER_FEATURES = {
   // "served first" mark as nothing and sends no tree, so the shelf stays a
   // list there and the mark is not offered.
   groupTies: true,
+  // Someone's cultures and a Cast member's homeland (the factions design,
+  // step 5): links worded "culture is" and "homeland is", a "first" mark on
+  // a culture tie as on "serves" (src/lib/worldforge/culture-ties.ts), and
+  // "subject of" worked out on a Cast member's entry (src/lib/world/
+  // subject-logic.ts). An older host drops the mark on a culture tie
+  // unread, so it is not offered there.
+  cultureTies: true,
+  // A tie that has ended (src/lib/worldforge/formerly.ts): the link's words
+  // opened by "formerly", with the years it held and a note (`past` on the
+  // link). An older host keeps the words and drops the years and the note
+  // unread, so the editor's "This has ended" waits for this flag.
+  pastTies: true,
   // A faction's reach (the factions design, step 4): how far it reaches,
   // set on the faction routes and read with its power. An older host drops
   // the field, so the picker is not offered there.

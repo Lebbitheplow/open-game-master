@@ -284,6 +284,7 @@ export function readWorldForge(raw: unknown): WorldImport | { error: string } {
       oneway: link.oneway === true,
       rank: link.rank,
       first: link.first === true,
+      past: link.past,
     })),
   );
 
@@ -455,6 +456,7 @@ export function writeWorldForge(input: {
           ...(link.oneway ? { oneway: true } : {}),
           ...(link.rank ? { rank: link.rank } : {}),
           ...(link.first ? { first: true } : {}),
+          ...(link.past ? { past: link.past } : {}),
         })),
     })),
     // `shelf` and `loreCategory` are this workshop's, for a round trip;

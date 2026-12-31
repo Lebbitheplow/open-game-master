@@ -24,6 +24,8 @@ import { sheetNamesById } from "@/lib/db/sheets";
 import { normalizeReach, powerWords } from "@/lib/dm/faction-logic";
 import { ruledSentence } from "@/lib/world/ruler-logic";
 import { rulerReader } from "@/lib/world/ruler";
+import { subjectSentence } from "@/lib/world/subject-logic";
+import { culturesSaid, cultureTies } from "@/lib/worldforge/culture-ties";
 
 // search_lore: the DM's world-knowledge search. One query runs against
 // every canon source at once: the lead's world lore entries, the
@@ -349,6 +351,33 @@ function worldForgeCandidates(campaignId: string, category: string): LoreCandida
     const ruler = rulerAt(entity.id);
     return ruler?.open && !ruler.faction.hidden ? said : `(secretly: ${said})`;
   };
+  // Whose culture a Cast member or a group is of, where they are from and
+  // whose subject they are (the factions design, step 5): facts no field or
+  // article says, told only to a search that finds the entry. What the world
+  // does not know (a hidden tie, a ruler nobody has heard of) is a secret.
+  const secretly = (said: string) => (said ? `(secretly: ${said})` : "");
+  let facts: { linksFrom: Map<string, typeof doc.links>; cultures: Set<string>; names: Map<string, string> } | null = null;
+  const belongs = (entity: (typeof entities)[number]): string => {
+    if (entity.shelf !== "npc" && (entity.shelf !== "faction" || entity.table.god)) return "";
+    if (!facts) {
+      facts = { linksFrom: new Map(), cultures: new Set(), names: new Map(entities.map((other) => [other.ref, other.name])) };
+      for (const link of doc.links) facts.linksFrom.set(link.from, [...(facts.linksFrom.get(link.from) ?? []), link]);
+      for (const other of entities) {
+        if (other.shelf === "lore" && other.table.category === "culture" && canonAdmits(other.entry.canon, "play")) facts.cultures.add(other.ref);
+      }
+    }
+    const { linksFrom, cultures, names } = facts;
+    const nameOf = (ref: string) => names.get(ref) ?? "";
+    const culture = culturesSaid(cultureTies(linksFrom.get(entity.ref) ?? [], entity.ref, nameOf, (ref) => cultures.has(ref)), nameOf);
+    const homeland = entity.table.homeland ? `Homeland: ${entity.table.homeland}.` : "";
+    const subject = subjectSentence(entity.table);
+    return [
+      culture.open,
+      secretly(culture.secret),
+      entity.table.homelandSecret ? secretly(homeland) : homeland,
+      entity.table.subjectSecret ? secretly(subject) : subject,
+    ].filter(Boolean).join(" ");
+  };
   for (const entity of entities) {
     if (!canonAdmits(entity.entry.canon, "play") || !inCategory(entity.shelf)) {
       continue;
@@ -362,7 +391,7 @@ function worldForgeCandidates(campaignId: string, category: string): LoreCandida
       entity.shelf === "location" ? ruled(entity)
       : entity.shelf === "faction" && entity.table.reach ? `${powerWords({ power: Number(entity.table.power), reach: normalizeReach(entity.table.reach) })}.`
       : "";
-    const body = [article, fields, kept, entity.entry.hiddenTruth ? `(secretly: ${entity.entry.hiddenTruth})` : ""].filter(Boolean).join(" ");
+    const body = [article, fields, kept, belongs(entity), entity.entry.hiddenTruth ? `(secretly: ${entity.entry.hiddenTruth})` : ""].filter(Boolean).join(" ");
     if (!body.trim()) {
       continue;
     }

@@ -77,6 +77,9 @@ export function mergeImportedLinks(
       // is set or gone, never false.
       if (theirs.first) mine.first = true;
       else delete mine.first;
+      // And a past tie's years and note (formerly.ts), the same way.
+      if (theirs.past) mine.past = { ...theirs.past };
+      else delete mine.past;
       updated += 1;
     } else if (mine.importedAs !== print) {
       // Changed here and at the source: the local edit stands, said aloud.
