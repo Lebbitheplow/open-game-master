@@ -12,7 +12,7 @@ const { test, finish } = suite("test-place-correction");
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const { getParty } = await import("../src/lib/db/party.ts");
 const { getClock, setTravelPace } = await import("../src/lib/db/clock.ts");
-const { getCurrentLocation, insertKnownLocation, listLocations } = await import("../src/lib/db/locations.ts");
+const { getCurrentLocation, insertKnownLocation, listLocations, setLocationHidden, updateCurrentLocationDetails } = await import("../src/lib/db/locations.ts");
 const { listRecentMessages } = await import("../src/lib/db/messages.ts");
 const { listNpcs, upsertNpc } = await import("../src/lib/db/npcs.ts");
 const { sceneSinceSeq } = await import("../src/lib/db/campaigns.ts");
@@ -20,6 +20,8 @@ const { sceneHistory } = await import("../src/lib/dm/party-split.ts");
 const { sceneLines, unanswered } = await import("../src/lib/dm/party-split-logic.ts");
 const { companionDeparture, saveDeparture } = await import("../src/lib/db/companion-departures.ts");
 const { companionNpcFor } = await import("../src/lib/db/companion-npcs.ts");
+const { placesShownToPlayers } = await import("../src/lib/overworld/place-visibility.ts");
+const { storyPlaces } = await import("../src/lib/dm/story-evidence.ts");
 const { enqueueDmJob } = await import("../src/lib/dm/queue.ts");
 const model = await fakeModel();
 
@@ -189,6 +191,44 @@ await test("a companion who turned on the party is still listed by the dialog, a
   assert.deepEqual(away(), [["The Basement", [mira.id]]]);
   assert.equal(lines().at(-1).content, "Correction: Kael and Tovin are at The Mill, not at The Yard.");
   assert.equal((await correct({ name: "The Well", characterIds: [vesh.id] })).status, 404);
+});
+
+await test("a slip of the correction is taken back by the next one: the mistyped place is off the map, and a wrong pick is still a place nobody has been to", async () => {
+  const { world, correct, lines } = await table();
+  const lair = insertKnownLocation({ campaignId: world.campaignId, name: "The Lair" });
+  setLocationHidden(world.campaignId, lair.id, true);
+  for (const place of [{ name: "Tom's Taprom" }, { locationId: lair.id }, { name: "Tom's Taproom" }]) {
+    assert.equal((await correct(place)).status, 200);
+  }
+  const places = () => Object.fromEntries(listLocations(world.campaignId).map((place) => [place.name, place.visited]));
+  assert.deepEqual(places(), { "The Basement": true, "The Lair": false, "Tom's Taproom": true });
+  assert.deepEqual(placesShownToPlayers(listLocations(world.campaignId)).map((place) => place.name).sort(), ["The Basement", "Tom's Taproom"], "the hidden place is hidden again");
+  assert.deepEqual(storyPlaces(world.campaignId).flatMap((place) => place.names).sort(), ["The Basement", "Tom's Taproom"], "no story step is borne out by it");
+  // Once the GM has told a scene there, it is a place of the story.
+  world.say("dm", "Tom greets you in the taproom.");
+  assert.equal((await correct({ name: "The Basement" })).status, 200);
+  assert.deepEqual(places(), { "The Basement": true, "The Lair": false, "Tom's Taproom": true });
+  assert.equal(lines().at(-1).content, "Correction: the party is at The Basement, not at Tom's Taproom.");
+});
+
+await test("a mistyped place somebody has written up since is kept, as a place nobody has been to", async () => {
+  const { world, correct } = await table();
+  assert.equal((await correct({ name: "The Lighthouse" })).status, 200);
+  updateCurrentLocationDetails(world.campaignId, { layoutDescription: "A tower of white stone." });
+  assert.equal((await correct({ name: "The Harbour" })).status, 200);
+  assert.equal(listLocations(world.campaignId).find((place) => place.name === "The Lighthouse")?.visited, false);
+});
+
+await test("a slip about somebody who is elsewhere is taken back too, and one place's slip does not touch another's", async () => {
+  const { world, mira, tovin, correct, away } = await splitTable();
+  for (const [name, who] of [["The Wel House", mira], ["The Stables", tovin], ["The Well House", mira]]) {
+    assert.equal((await correct({ name, characterIds: [who.id] })).status, 200);
+  }
+  assert.deepEqual(listLocations(world.campaignId).map((place) => place.name).sort(), ["The Basement", "The Stables", "The Well House", "The Yard"]);
+  assert.deepEqual(away(), [["The Stables", [tovin.id]], ["The Well House", [mira.id]]]);
+  // With the story all along, by "Who is here".
+  assert.equal((await correct({ name: "The Yard", characterIds: [tovin.id] })).status, 200);
+  assert.deepEqual(listLocations(world.campaignId).map((place) => place.name).sort(), ["The Basement", "The Well House", "The Yard"]);
 });
 
 // A correction put right by another, before the GM has answered: what those

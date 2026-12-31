@@ -262,9 +262,10 @@ export function updateCurrentLocationDetails(
 }
 
 // Some of the party stand there while the scene is elsewhere, so it is no
-// place they have only heard of.
-export function markLocationVisited(locationId: string): CampaignLocation | null {
-  getDatabase().prepare(`UPDATE locations SET visited = 1, updated_at = ? WHERE id = ?`).run(nowIso(), locationId);
+// place they have only heard of; or nobody ever stood there after all
+// (src/lib/dm/place-correction.ts).
+export function markLocationVisited(locationId: string, visited = true): CampaignLocation | null {
+  getDatabase().prepare(`UPDATE locations SET visited = ?, updated_at = ? WHERE id = ?`).run(visited ? 1 : 0, nowIso(), locationId);
   return getLocation(locationId);
 }
 

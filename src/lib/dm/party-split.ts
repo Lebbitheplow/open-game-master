@@ -348,11 +348,11 @@ export function correctAway(campaign: Campaign, who: readonly string[], to: stri
   return emptied;
 }
 
-// A place a mistaken split made, taken off the map: nothing of the story
+// A place a mistaken split or correction made, taken off the map: nothing of the story
 // stands on it (no part of it is a place, nobody is recorded there, no shop
 // is kept there) and the party is not at it. A run's false "Through the
 // door" stayed on the map, in every later prompt and in the export.
-function unmakePlaces(campaign: Campaign, ids: readonly string[]): string[] {
+export function unmakePlaces(campaign: Campaign, ids: readonly string[]): string[] {
   const gone: string[] = [];
   for (const id of ids) {
     const place = getLocation(id);
