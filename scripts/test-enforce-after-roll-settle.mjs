@@ -1101,8 +1101,10 @@ await check("The Storm Rune's prophetic state on a companion's own failed roll: 
   assert.equal(hit(turned), true, "5 + 6 misses AC 15; one more d20, the 15 kept");
   assert.ok(world.encounter().reactionsUsed.includes(mate.id), "the reaction");
   assert.deepEqual(lines(turned), ["Mate: Prophetic State turned the miss: one more d20 and the higher kept, 11 became 21, their reaction is spent"]);
-  const none = await swing(enemy, [5], mate);
-  assert.equal(hit(none), false, "the reaction is gone");
+  // The same round: a new turn would give the reaction back.
+  const none = await save(12, [5], {}, mate);
+  assert.equal(none.result.success, false, "the reaction is gone");
+  assert.deepEqual(lines(none), []);
   await kit.endFight();
   world.patch(mate.id, { conditions: ["prophetic state"], conditionMeta: {} });
   const saved = await save(12, [5, 15], {}, mate);
@@ -1151,6 +1153,62 @@ await check("The order on one roll is what each row costs: nothing, then a die p
     const before = table.SETTLED_ROWS[index];
     assert.ok(cost(before) < cost(row) || (cost(before) === cost(row) && at(before) < at(row)), `${before.id} before ${row.id}`);
   });
+});
+
+// ---- The damage rule of the ruling on issue #1789 (hit-settle.ts) ----
+const COMBAT = { conditions: [DIE], conditionMeta: { [DIE]: { combat: true } } };
+const TOUCH = { features: [feature("Channel Divinity: Touch of Death")], resources: { channel_divinity: { max: 1, used: 0 } } };
+// A longsword hit for 7 (the d8's 4 and +3) on a creature with this many hit points.
+const blow = async (patch, hp, faces, who = hero) => {
+  const enemy = await stage(patch, 15, who);
+  kit.setEnemy(enemy.id, { maxHp: 400, currentHp: hp });
+  const out = await swing(enemy, faces, who);
+  return { out, enemy: kit.enemy(enemy.id) };
+};
+
+await check("Touch of Death on an agent's seat: added once the damage is rolled, only to a hit that leaves the creature standing where it could drop it; a player's own waits on their card.", async () => {
+  const revoke = asAgentSeat();
+  const dropped = await blow(TOUCH, 10, [17, 4]);
+  assert.equal(used("channel_divinity"), 1, "7 leaves it at 3, and the 5 necrotic drops it");
+  assert.equal(dropped.out.result.damage, 12);
+  assert.notEqual(dropped.enemy?.status, "alive", JSON.stringify(dropped.out.result));
+  assert.match(lines(dropped.out)[0] ?? "", /Touch of Death added 5 necrotic damage to the hit, which could drop the creature it left standing, Channel Divinity 0\/1 left$/);
+  const sturdy = await blow(TOUCH, 20, [17, 4]);
+  assert.equal(used("channel_divinity"), 0, "7 leaves it at 13: 5 more would not drop it");
+  assert.equal(sturdy.enemy.currentHp, 13);
+  assert.deepEqual(lines(sturdy.out), []);
+  await blow(TOUCH, 5, [17, 4]);
+  assert.equal(used("channel_divinity"), 0, "the blow dropped it by itself");
+  await kit.endFight();
+  revoke();
+  const theirs = await blow(TOUCH, 10, [17]);
+  const [card] = listOpenPendingRolls(world.campaignId);
+  assert.ok(card?.thrown?.options.some((option) => option.id === "touch_of_death"), `the hit waits on their card: ${JSON.stringify(theirs.out.result).slice(0, 200)}`);
+  assert.equal(used("channel_divinity"), 0);
+  await kit.endFight();
+});
+
+await check("A Valor bard's die on a companion: added to a hit's damage only where the hit leaves the creature standing and the die could drop it; otherwise kept, and it still turns a miss.", async () => {
+  const holds = () => world.sheet(mate.id).conditions.includes(DIE);
+  const dropped = await blow(COMBAT, 12, [17, 4, 6], mate);
+  assert.ok(!holds(), "7 leaves it at 5, and a d8 could drop it");
+  assert.equal(dropped.out.result.damage, 13);
+  assert.match(lines(dropped.out)[0] ?? "", /^Mate: Combat Inspiration added 1d8 \(6\) to the hit's damage, which could drop the creature it left standing; the die is spent$/);
+  const short = await blow(COMBAT, 12, [17, 4, 2], mate);
+  assert.ok(!holds(), "the die could have dropped it, so it is rolled and gone");
+  assert.equal(short.enemy.currentHp, 3, "7 and 2 of 12");
+  const sturdy = await blow(COMBAT, 400, [17, 4], mate);
+  assert.ok(holds(), "a creature no d8 would drop: the die is kept");
+  assert.equal(sturdy.out.result.damage, 7);
+  const turned = await swing(sturdy.enemy, [5, 6, 4], mate);
+  assert.equal(hit(turned), true, "and it turns the next miss: 11 and the d8's 6");
+  assert.ok(!holds());
+  await blow(COMBAT, 5, [17, 4], mate);
+  assert.ok(holds(), "a blow that drops it by itself keeps the die");
+  await kit.endFight();
+  world.patch(mate.id, { conditions: [], conditionMeta: {} });
+  const { wouldDrop } = await import("../src/lib/dm/hit-settle.ts");
+  assert.deepEqual([wouldDrop(5, 8), wouldDrop(9, 8), wouldDrop(0, 8), wouldDrop(8, 8)], [true, false, false, true], "one test for both: standing, and within the most it adds");
 });
 
 world.close();

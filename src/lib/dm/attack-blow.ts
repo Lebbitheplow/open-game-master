@@ -41,6 +41,7 @@ import { bulwarkBanish } from "@/lib/dm/mortal-bulwark";
 import { apexAttack, kineticShove } from "@/lib/dm/genre-a-cyberpunk-hits";
 import { landNaturalOnHit } from "@/lib/dm/natural-onhit";
 import { partyChargeAfterHit } from "@/lib/dm/party-charge";
+import { settleHitExtra } from "@/lib/dm/hit-settle";
 import { landBlow } from "@/lib/dm/pc-attack-damage";
 import { withActor, withMeleeBlow, withStriker, type Striker } from "@/lib/dm/acting-party";
 import { heldFeatureActions } from "@/lib/srd/workshop-actions";
@@ -164,6 +165,21 @@ function landSwing(
   // Death Strike: a surprised creature's failed save doubles the blow.
   const doubled = deathStrikeDoubles({ campaignId: campaign.id, turn: scene.turn, encounter, sheet, enemy, notes });
   let applied = land(dealt, ask.riders, crit, critExtraDice, doubled);
+  // What a seat with no card adds once the damage is known (hit-settle.ts):
+  // Touch of Death or a Combat Inspiration die, only where the blow left the
+  // creature standing and the addition could drop it. It lands as part of
+  // this hit, under its own type.
+  let added = 0;
+  const left = "error" in applied || applied.dead || applied.down || applied.knockedOut || applied.encounterOver ? null : getFoe(enemy.id);
+  const extra = left && left.status === "alive" ? settleHitExtra(campaign, sheet.id, record, toHit, { hpLeft: left.currentHp, crit }) : null;
+  if (extra && left) {
+    notes.push(extra.note);
+    const more = landBlow({ ...blowFlags, campaign, turn: scene.turn, encounter: getActiveEncounter(campaign.id) ?? encounter, enemy: left, sheets: scene.sheets, sheetsById: scene.sheetsById, profile: { ...profile, damageType: extra.type }, typedRiders: [], damageOutcome: extra.outcome, dealt: extra.outcome.total, crit: false, critExtraDice: 0 });
+    if (!("error" in more)) {
+      added = extra.outcome.total;
+      applied = { ...applied, ...more, damageApplied: Number(applied.damageApplied ?? 0) + Number(more.damageApplied ?? 0) };
+    }
+  }
   // A magic arrow that hits is magic no more (ammo-tally.ts).
   if (record.magicAmmo) {
     tallyHit(campaign.id, sheet.id, record.magicAmmo);
@@ -208,7 +224,7 @@ function landSwing(
   // Reduced to 0 hit points, dead or not: what the feats that say so answer.
   const dropped = reducedToZero(enemy, applied);
   const over = Boolean(applied.encounterOver);
-  const out: Record<string, unknown> = { ...applied, damage: dealt };
+  const out: Record<string, unknown> = { ...applied, damage: dealt + added };
   if (!over) {
     notes.push(...bonusActionsOpened(scene, record, crit, dropped, dead));
     const apex = apexAttack(scene, record, dropped);

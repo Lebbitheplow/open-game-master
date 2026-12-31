@@ -83,7 +83,8 @@ export type SettledRoll =
 // What the held call now running has settled, by the call's own trial.
 const saidIn = new WeakMap<object, string[]>();
 
-function sayOnCall(line: string) {
+// Also for what such a seat adds to a hit's damage (hit-settle.ts).
+export function sayOnCall(line: string) {
   const trial = globalThis.__odmHeldTrial as object | null | undefined;
   if (!trial) {
     // A roll outside every call (the clock's) has no answer to say it on.
