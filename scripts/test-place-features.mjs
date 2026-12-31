@@ -114,6 +114,59 @@ await test("Dressed, every one of forty boards keeps each combatant reachable an
   }
 });
 
+// The browser seed's own room (scripts/browser/seed.mjs FLOW_LAYOUT), on the
+// open ground a place with no scene word is drawn as. A board's seed is its
+// fight's id, so these are boards a table can be dealt: about one in 900 of
+// them lost the shelves, which failed the seed on CI (PR 1774, browser 2/6).
+const READING_ROOM =
+  "A long reading room of black brick. A heavy desk stands in the middle of the floor, and the door they came through is at the near end. A pool of still water has gathered in the east corner, and shelves line the far wall.";
+const roomBoard = (seed) => {
+  const map = generateBattleMap({ seed, scene: null, pcCount: 2, enemyCount: 1 });
+  return { map, dressed: dressBoard(map, readPlaceFeatures(READING_ROOM, "The Scriptorium"), seed) };
+};
+const named = (dressed) => dressed.labels.map((label) => label.text).sort().join(", ");
+
+await test("Shelves whose first squares would wall a combatant in stand on the next squares of their side, not nowhere.", () => {
+  // On each of these the field's fence runs up the east side, and the first
+  // shelves drawn there closed the way round it.
+  for (const seed of [2048555423, 1487127432, 1719804383, 1870161000]) {
+    const { map, dressed } = roomBoard(seed);
+    assert.equal(named(dressed), "Desk, Door, Pool, Shelves", `seed ${seed}`);
+    assert.ok(reachable(map, dressed.terrain), `seed ${seed}: someone is walled in`);
+    const shelves = dressed.placed.find((feature) => feature.label === "Shelves");
+    assert.ok(shelves.tiles.every((tile) => tile.x >= map.width - 4 && dressed.terrain[tile.y * map.width + tile.x] === "|"), `seed ${seed}: ${JSON.stringify(shelves)}`);
+  }
+});
+
+await test("A board drawn with a combatant already cut off keeps the furniture that did not do it.", () => {
+  const { map, dressed } = roomBoard(2478053921);
+  assert.ok(!reachable(map, map.terrain), "the board as drawn already parts them");
+  assert.equal(named(dressed), "Desk, Door, Pool, Shelves");
+});
+
+await test("Shelves with no two free squares on their side are still left out, and the rest stands.", () => {
+  // The fence stands in the middle of the three squares along the east wall.
+  const { map, dressed } = roomBoard(2356940625);
+  assert.equal(named(dressed), "Desk, Door, Pool");
+  assert.ok(reachable(map, dressed.terrain));
+});
+
+await test("Dressed, no board parts two combatants who could reach each other as it was drawn, on four kinds of ground.", () => {
+  const ways = (map, terrain) => {
+    const spawns = [...map.pcSpawns, ...map.enemySpawns];
+    return spawns.map((from) => spawns.map((to) => Number(reachable({ ...map, pcSpawns: [from], enemySpawns: [to] }, terrain))).join("")).join(" ");
+  };
+  for (const [scene, pcCount, enemyCount] of [[null, 2, 1], ["dungeon", 5, 4], ["tavern", 4, 3], ["forest", 5, 4]]) {
+    for (const [layout, name] of [[READING_ROOM, "The Scriptorium"], [UNDERCROFT, "The Undercroft"], [SCRIPTORIUM, "Flooded Scriptorium"], [NAVE, "The Dry Nave"]]) {
+      for (let seed = 1; seed <= 150; seed += 1) {
+        const map = generateBattleMap({ seed: seed * 7919, scene, pcCount, enemyCount });
+        const dressed = dressBoard(map, readPlaceFeatures(layout, name), seed * 7919);
+        assert.equal(ways(map, dressed.terrain), ways(map, map.terrain), `${name} on ${scene ?? "open ground"}, seed ${seed * 7919}`);
+      }
+    }
+  }
+});
+
 await test("The gallery's board is water; the undercroft has cover on its west side and water on the far one; each feature has its label.", () => {
   const map = board(4242);
   const gallery = dressBoard(map, readPlaceFeatures(GALLERY, "The Flooded Gallery"), 9);

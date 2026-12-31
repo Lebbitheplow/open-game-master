@@ -16,7 +16,7 @@
 //
 // Sound, and no more: English words only (a layout in another language lays
 // nothing, and the board is as it was); nothing the text does not name is
-// invented; a feature that would cut a combatant off is left out; stairs and
+// invented; no piece stands where it would cut a combatant off; stairs and
 // doors are named, not built (the board has no level change, and a door in
 // its outer wall would lead nowhere).
 //
@@ -211,6 +211,35 @@ export function dressBoard(input: DressInput, features: readonly PlaceFeature[],
     }
     return spots;
   };
+  // Who can walk to whom: a mark for each combatant's square, the same mark
+  // for two with a way between them.
+  const ways = (): string => {
+    const group = new Map<number, number>();
+    spawns.forEach((spawn, own) => {
+      const from = tileIndex(width, spawn.x, spawn.y);
+      if (group.has(from)) {
+        return;
+      }
+      group.set(from, own);
+      const queue = [spawn];
+      while (queue.length) {
+        const here = queue.pop()!;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const x = here.x + dx;
+          const y = here.y + dy;
+          const index = tileIndex(width, x, y);
+          if (x < 0 || y < 0 || x >= width || y >= height || group.has(index) || BLOCKERS.includes(tiles[index]) || tiles[index] === TERRAIN.chasm || tiles[index] === TERRAIN.pit) {
+            continue;
+          }
+          group.set(index, own);
+          queue.push({ x, y });
+        }
+      }
+    });
+    return spawns.map((spawn) => group.get(tileIndex(width, spawn.x, spawn.y))).join(",");
+  };
+  // As the board was drawn, before anything of the place stands on it.
+  const drawnWays = ways();
   const lay = (feature: PlaceFeature, ch: string, pieces: number, length: number, area: Box) => {
     const mine = placed.length;
     const got: XY[] = [];
@@ -230,6 +259,16 @@ export function dressBoard(input: DressInput, features: readonly PlaceFeature[],
       }
       for (const tile of run) {
         tiles[tileIndex(width, tile.x, tile.y)] = ch;
+      }
+      // Nobody is walled in: a piece that would part two combatants is not
+      // set here, and the next square of its side is tried.
+      if (blocks && ways() !== drawnWays) {
+        for (const tile of run) {
+          tiles[tileIndex(width, tile.x, tile.y)] = TERRAIN.floor;
+        }
+        continue;
+      }
+      for (const tile of run) {
         if (blocks) {
           blockerOf.set(tileIndex(width, tile.x, tile.y), mine);
         }
@@ -308,39 +347,6 @@ export function dressBoard(input: DressInput, features: readonly PlaceFeature[],
         break;
       }
     }
-  }
-  // Nobody is walled in: a feature whose pieces cut a combatant off goes.
-  const reaches = () => {
-    const start = input.pcSpawns[0] ?? spawns[0];
-    if (!start) {
-      return true;
-    }
-    const seen = new Set<number>([tileIndex(width, start.x, start.y)]);
-    const queue = [start];
-    while (queue.length) {
-      const here = queue.pop()!;
-      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-        const x = here.x + dx;
-        const y = here.y + dy;
-        const index = tileIndex(width, x, y);
-        if (x < 0 || y < 0 || x >= width || y >= height || seen.has(index) || BLOCKERS.includes(tiles[index]) || tiles[index] === TERRAIN.chasm || tiles[index] === TERRAIN.pit) {
-          continue;
-        }
-        seen.add(index);
-        queue.push({ x, y });
-      }
-    }
-    return spawns.every((spot) => seen.has(tileIndex(width, spot.x, spot.y)));
-  };
-  for (let index = placed.length - 1; index >= 0 && !reaches(); index -= 1) {
-    const feature = placed[index];
-    if (feature.kind !== "cover" && feature.kind !== "pillar") {
-      continue;
-    }
-    for (const tile of feature.tiles) {
-      tiles[tileIndex(width, tile.x, tile.y)] = TERRAIN.floor;
-    }
-    placed.splice(index, 1);
   }
   // One label a feature, on its middle square.
   const labels = placed.map((feature) => {
