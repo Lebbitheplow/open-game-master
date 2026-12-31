@@ -27,7 +27,8 @@ import { petRefParts } from "@/lib/battlemap/pet-ref";
 import type { BattleToken } from "@/lib/battlemap/types";
 import { getActiveBoard, getEnemy } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
-import { unseenBecause, withinFeet } from "@/lib/dm/authored-saves";
+import { tilesBetween } from "@/lib/dm/attack-spatial";
+import { unseenBecause, unseenByConditions, withinFeet, type Looker } from "@/lib/dm/authored-saves";
 import { sideOf } from "@/lib/dm/combatant";
 import { featureCredits } from "@/lib/dm/feature-teleport";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -54,6 +55,29 @@ export function unwillingBecause(campaignId: string, spender: Pick<CharacterShee
     return `${name} is not on ${spender.name}'s side, so is not willing`;
   }
   return null;
+}
+
+// Why the feature does not reach that creature from where the two stand, or
+// null: its feet, and its "that you can see". Asked by the spend that names
+// the creature and by the move of one it did not. On a scene's board as in a
+// fight; with no board only the conditions answer for the sight, as every
+// "creatures you can see" reads them (allies-in-reach.ts). An ally hides from
+// the foes, not from its friends, so hiding does not count.
+export function beyondFeature(campaignId: string, spender: CharacterSheet, other: Looker, feature: string, rule: { withinFt?: number; sight?: boolean }): string | null {
+  const name = other.displayName ?? other.name ?? "That creature";
+  const board = getActiveBoard(campaignId);
+  // A scene places whom it places: nobody is measured to a missing token.
+  const measured = board && (board.kind !== "scene" || tilesBetween(board.id, spender.id, other.id) !== null) ? board : null;
+  if (rule.withinFt && measured && !withinFeet(measured.id, spender.id, other.id, rule.withinFt)) {
+    return rule.withinFt <= 5
+      ? `${name} is beyond ${spender.name}'s touch (5 feet); ${feature} moves a creature they touch`
+      : `${name} is beyond ${rule.withinFt} feet of ${spender.name}; ${feature} moves a creature within ${rule.withinFt} feet`;
+  }
+  if (!rule.sight) {
+    return null;
+  }
+  const unseen = measured ? unseenBecause(measured.id, spender, other, { hidden: false }) : unseenByConditions(null, spender, other, { hidden: false });
+  return unseen ? `${spender.name} cannot see ${name} (${unseen}); ${feature} moves a creature they can see` : null;
 }
 
 // The table's own furniture (src/lib/battlemap/types.ts): no stat block, no
@@ -88,14 +112,7 @@ export function paidMoveRefusal(campaignId: string, spender: CharacterSheet, fea
     const named = others.map((moves) => (moves.only ? (getSheetById(moves.only)?.name ?? "the creature it named") : "")).filter(Boolean).join(" or ");
     return `${feature} was spent on ${named}, not on ${token.name}: move that creature's token.`;
   }
-  const board = getActiveBoard(campaignId);
-  if (board && open.withinFt && !withinFeet(board.id, spender.id, token.refId, open.withinFt)) {
-    return `${token.name} is beyond ${open.withinFt} feet of ${spender.name}; ${feature} moves a creature within ${open.withinFt} feet.`;
-  }
-  const seen = open.sight && board ? (kind === "enemy" ? getEnemy(token.refId) : getSheetById(token.refId)) : null;
-  const unseen = seen && board ? unseenBecause(board.id, spender, seen, { hidden: false }) : null;
-  if (unseen) {
-    return `${spender.name} cannot see ${token.name} (${unseen}); ${feature} moves a creature they can see.`;
-  }
-  return null;
+  const other = kind === "enemy" ? getEnemy(token.refId) : getSheetById(token.refId);
+  const beyond = other ? beyondFeature(campaignId, spender, other, feature, open) : null;
+  return beyond ? `${beyond}.` : null;
 }

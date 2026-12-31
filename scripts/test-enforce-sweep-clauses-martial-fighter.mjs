@@ -1606,6 +1606,25 @@ const d20sOf = (log) => log.filter((die) => die.sides === 20).map((die) => die.f
     return invokeAsAi(world, "move_token", { token, x, y, teleport: true, spell: TM, casterCharacterId: psi.id });
   };
 
+  await test("a creature the feature cannot reach or see is refused before the use is spent on a scene's board and with no board, as in a fight", async () => {
+    const { getDatabase } = await import("../src/lib/db/core.ts");
+    // The same squares under a scene in place of a fight.
+    await stage(psi, { cast: [[friend, 12, 5]] });
+    getDatabase().prepare("UPDATE encounters SET kind = 'scene' WHERE id = ?").run(world.encounter().id);
+    assert.equal(encounters.getActiveEncounter(world.campaignId), null, "no fight is on");
+    const far = await spend(psi, TM, { targetCharacterId: friend.id });
+    assert.match(String(far.error), /is beyond 30 feet of .*Nothing was spent/, "35 feet off in a scene");
+    assert.equal(spent(), 0);
+    await stage(psi, { cast: [[friend, 7, 6]] });
+    await kit.endFight();
+    world.patch(psi.id, { conditions: ["blinded"], conditionMeta: { blinded: { rounds: 10 } } });
+    const blind = await spend(psi, TM, { targetCharacterId: friend.id });
+    assert.match(String(blind.error), /cannot see .*blinded.*Nothing was spent/, "blinded, with no board");
+    assert.equal(spent(), 0);
+    world.patch(psi.id, { conditions: [], conditionMeta: {} });
+    assert.equal((await spend(psi, TM, { targetCharacterId: friend.id })).ok, true, "seen again");
+  });
+
   await test("a use given back by Revert this turn moves nobody, a reverted move is paid for still, and a rewound chapter leaves no move waiting", async () => {
     const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
     const { invokeEngine } = await import("../src/lib/dm/invoke.ts");

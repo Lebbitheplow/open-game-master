@@ -73,7 +73,7 @@ import { namedOption, type ToolError } from "@/lib/dm/tool-errors";
 import { textKey, words } from "@/lib/language/text-logic";
 import { creatureTypeOf } from "@/lib/bestiary/creature-type";
 import { creditFeatureTeleport } from "@/lib/dm/feature-teleport";
-import { unwillingBecause, willingWords } from "@/lib/dm/willing-move";
+import { beyondFeature, unwillingBecause, willingWords } from "@/lib/dm/willing-move";
 import { arcaneShot } from "@/lib/dm/mt-fb-arcane-shot";
 import { echoSpend } from "@/lib/dm/mt-fb-echo";
 import { mindSpend } from "@/lib/dm/scribe-mind";
@@ -679,17 +679,9 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
         if (unwilling || !other) {
           return { error: `${unwilling}; ${ctx.spend.name} moves ${willingWords(sheet)}. Nothing was spent.`, refused: "rules" };
         }
-        if (reach && ctx.encounter && !withinFeet(ctx.encounter.id, sheet.id, other.id, reach)) {
-          return {
-            error: does.touched === true
-              ? `${other.name} is beyond ${sheet.name}'s touch (5 feet); ${ctx.spend.name} moves a creature they touch. Nothing was spent.`
-              : `${other.name} is beyond ${reach} feet of ${sheet.name}; ${ctx.spend.name} moves a creature within ${reach} feet. Nothing was spent.`,
-            refused: "rules",
-          };
-        }
-        const unseen = does.sight && ctx.encounter ? unseenBecause(ctx.encounter.id, sheet, other, { hidden: false }) : null;
-        if (unseen) {
-          return { error: `${sheet.name} cannot see ${other.name} (${unseen}); ${ctx.spend.name} moves a creature they can see. Nothing was spent.`, refused: "rules" };
+        const beyond = beyondFeature(campaign.id, sheet, other, ctx.spend.name, { withinFt: reach, sight: does.sight });
+        if (beyond) {
+          return { error: `${beyond}. Nothing was spent.`, refused: "rules" };
         }
       }
       // A willing creature within reach goes too (Crescent Moon), asked
