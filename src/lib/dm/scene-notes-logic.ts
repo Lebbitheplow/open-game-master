@@ -88,7 +88,7 @@ One entry for each place and person listed, under the name as given.
 detail: one odd, concrete thing the characters could notice there with their senses and ask about, that belongs to this place and this story and would not fit any other. Not the weather, the light, the smell of the room or how quiet it is.
 manner: how this person talks and what they do while talking, so the players know them with no name said: the kind of words they use, what they keep coming back to, what they will not say. Not their looks, and not one word for their mood. Give each person a manner unlike the others'. Where a manner is given, copy it.
 wants: what they are after in this very scene, small and practical, that they could get or be refused in the next few minutes, and why it matters to them today. It may cut across what the party wants. It must agree with what is known of them.
-One sentence each, under 30 words. Contradict nothing that has happened. Invent no new people, no deaths and no clues that solve the story.`;
+One sentence each, under 30 words. Contradict nothing that has happened. Invent no new people and no deaths. A detail is only what the eye or hand would find: it does not explain the trouble in this story, point to who is behind it, or put anything uncanny where the story has none.`;
 
 export type SceneBackground = { story: string; beat: string; recent: string };
 
