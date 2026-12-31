@@ -119,6 +119,13 @@ await test("the book given up at a level takes its two rituals along, and leaves
   assert.deepEqual(after.spellcasting.spellbook, ["Silence"]);
 });
 
+await test("a ritual still written once the invocation is given up is cast no way at all, and the GM is told why", () => {
+  const sheet = hero(5, { features: HELD.slice(0, 2), spellcasting: { spellbook: ["Augury"] } });
+  assert.match(spellHeldProblem(sheet, "Augury", spellFactsFor("Augury"), { ritual: true }).error, /nothing they have now lets them cast from it/);
+  assert.doesNotMatch(describeSheet(sheet), /in ritual book/, "and it is not in the list of what they can cast");
+  assert.match(describeSheet(hero(5, { features: HELD, spellcasting: { spellbook: ["Augury"] } })), /in ritual book \(cast ONLY with ritual true.*Augury/);
+});
+
 await test("a ritual in the book is cast as one and no other way; a warlock ritual they know may be cast either way", () => {
   const sheet = hero(5, chosen({ spellcasting: { spellbook: [...RITUALS], known: ["Hex", "Unseen Servant"] } }));
   const problem = (spell, ritual) => spellHeldProblem(sheet, spell, spellFactsFor(spell), { ritual });

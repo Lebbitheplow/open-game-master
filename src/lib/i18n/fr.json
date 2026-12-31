@@ -17495,6 +17495,7 @@
     "Find a ritual": "Chercher un rituel",
     "No ritual written yet.": "Aucun rituel écrit pour l’instant.",
     "Cast these as rituals only: ten minutes longer, with no spell slot. They do not count against the spells you know, and a ritual found on the road can be copied in for 50 gp and 2 hours a level.": "Ces sorts se lancent seulement en rituel : dix minutes de plus, sans emplacement de sort. Ils ne comptent pas dans tes sorts connus, et un rituel trouvé en chemin peut être recopié pour 50 po et 2 heures par niveau.",
+    "Nothing on this sheet lets you cast from this book now.": "Rien sur cette fiche ne te permet de lancer les sorts de ce livre pour l’instant.",
     "{feat} rituals": "Rituels : {feat}",
     "Level {level} rituals ({count} of your choice)": "Rituels de niveau {level} ({count} au choix)",
     "Loading the rituals...": "Chargement des rituels...",

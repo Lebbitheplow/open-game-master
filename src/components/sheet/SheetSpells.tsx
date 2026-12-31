@@ -122,14 +122,14 @@ function RitualBook({ book }: { book: NonNullable<ReturnType<typeof ritualBookSh
       <SpellBook
         tiles={tiles}
         maxLevel={Math.max(1, ...tiles.map((tile) => tile.level ?? 1))}
-        counters={[{ label: book.sources.map((source) => contentName("feats", source, locale)).join(", "), value: book.rituals.length }]}
+        counters={[{ label: book.sources.map((source) => contentName("feats", source, locale)).join(", ") || t("Ritual book"), value: book.rituals.length }]}
         canToggle={() => false}
         stateWords={{ inBook: t("Ritual only") }}
         searchLabel={t("Find a ritual")}
         emptyText={t("No ritual written yet.")}
         footer={
           <p className="mt-2 text-[11px] text-stone-500">
-            {t("Cast these as rituals only: ten minutes longer, with no spell slot. They do not count against the spells you know, and a ritual found on the road can be copied in for 50 gp and 2 hours a level.")}
+            {book.sources.length ? t("Cast these as rituals only: ten minutes longer, with no spell slot. They do not count against the spells you know, and a ritual found on the road can be copied in for 50 gp and 2 hours a level.") : t("Nothing on this sheet lets you cast from this book now.")}
           </p>
         }
       />
