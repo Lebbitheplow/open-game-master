@@ -24,12 +24,17 @@
 //     one a roll: a second is not spent after the first;
 //   - a roll behind the screen settles as one in the open does.
 //
-// What it did is one line on the answer of the call that rolled
-// (invoke-dispatch.ts settledOnRoll), or beside the card of dice entered at
-// the table (pending-roll-land.ts).
+// What it did is one line on the answer of the call that rolled, as
+// `settledOnRoll`, whoever made that call: the console, an agent or the AI's
+// own turn. It joins the answer at the end of the held call
+// (ar-ws-after-call.ts), so a call taken back for a player's roll takes its
+// line back with the spend, and says it once, when it has run to its end.
+// Dice entered at the table land outside any call: their line is handed to
+// the landing, which keeps it beside the card (pending-roll-land.ts).
 import type { RollResult } from "@/lib/dice";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getSheetById } from "@/lib/db/sheets";
+import { afterThisCall } from "@/lib/dm/ar-ws-after-call";
 import { playedByPerson, reactionFreeFor, spendAfterRoll } from "@/lib/dm/after-roll";
 import { afterAttackOptions, afterRollOptions, attackHits, helperOption, CHANNEL_DIVINITY, type AfterRollId } from "@/lib/dm/after-roll-logic";
 import { SETTLED_ROWS, kindOf, type AfterRollRow } from "@/lib/dm/after-roll-table";
@@ -44,16 +49,30 @@ export type SettledRoll =
   // `check`: the skill or tool of a check (Psi-Bolstered Knack reads it).
   | { kind: string; dc: number; check?: MrCheck };
 
-declare global {
-  var __odmSettledOnRoll: Map<string, string[]> | undefined;
+// What the held call now running has settled, by the call's own trial.
+const saidIn = new WeakMap<object, string[]>();
+
+function sayOnCall(line: string) {
+  const trial = globalThis.__odmHeldTrial as object | null | undefined;
+  if (!trial) {
+    // A roll outside every call (the clock's) has no answer to say it on.
+    return;
+  }
+  const said = saidIn.get(trial);
+  if (said) {
+    said.push(line);
+    return;
+  }
+  const lines = [line];
+  saidIn.set(trial, lines);
+  afterThisCall(() => (lines.length ? { settledOnRoll: lines } : null));
 }
 
-// The lines of the rows settled since they were last taken, for the answer
-// of the call that rolled.
-export function takeSettledLines(campaignId: string): string[] {
-  const lines = globalThis.__odmSettledOnRoll?.get(campaignId) ?? [];
-  globalThis.__odmSettledOnRoll?.delete(campaignId);
-  return lines;
+// The lines of the call now running, for one that answers in lines of its own
+// and so has no field to carry them (encounter-tools.ts playSkippedEnemy).
+export function takeSettledLines(): string[] {
+  const trial = globalThis.__odmHeldTrial as object | null | undefined;
+  return trial ? (saidIn.get(trial)?.splice(0) ?? []) : [];
 }
 
 const fails = (outcome: RollResult, roll: SettledRoll) => ("ac" in roll ? !attackHits(outcome, roll.ac) : outcome.total < roll.dc);
@@ -97,7 +116,8 @@ function lineFor(row: AfterRollRow, roll: SettledRoll, before: RollResult, after
 
 // The roll with the one row its holder would choose, paid for, where the seat
 // has no card to choose it on. The same object back when nothing was spent.
-export function settleRows(campaign: Campaign, stale: Pick<CharacterSheet, "id">, outcome: RollResult, roll: SettledRoll): RollResult {
+// `lines`: where a landing outside any call wants the line.
+export function settleRows(campaign: Campaign, stale: Pick<CharacterSheet, "id">, outcome: RollResult, roll: SettledRoll, lines?: string[]): RollResult {
   const sheet = getSheetById(stale.id);
   if (!sheet || playedByPerson(sheet) || !fails(outcome, roll)) {
     return outcome;
@@ -116,9 +136,11 @@ export function settleRows(campaign: Campaign, stale: Pick<CharacterSheet, "id">
     return outcome;
   }
   const now = poolOf(getSheetById(sheet.id), row);
-  (globalThis.__odmSettledOnRoll ??= new Map()).set(campaign.id, [
-    ...(globalThis.__odmSettledOnRoll.get(campaign.id) ?? []),
-    `${sheet.name}: ${lineFor(row, roll, outcome, spent.outcome, now?.left !== had?.left, now?.left ?? "")}`,
-  ]);
+  const line = `${sheet.name}: ${lineFor(row, roll, outcome, spent.outcome, now?.left !== had?.left, now?.left ?? "")}`;
+  if (lines) {
+    lines.push(line);
+  } else {
+    sayOnCall(line);
+  }
   return spent.outcome;
 }

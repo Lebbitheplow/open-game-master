@@ -333,5 +333,77 @@ await check("Channel Divinity with no option named: a seat with a card reads whe
   await kit.endFight();
 });
 
+// ---- whose answer says it ----
+
+// A friend the storyteller runs, beside the player's own hero.
+const mate = world.addHero({ ...BODY, name: "Mate" });
+markSheetAsCompanion(mate.id, "party", "steady");
+
+await check("The AI's own turn reads it on the call that rolled, and on no call after it.", async () => {
+  const { call: modelCall, fakeModel, reply } = await import("./lib/enforce-narrator.mjs");
+  const model = await fakeModel();
+  try {
+    model.pointAt(world);
+    const enemy = await stage(GUIDED, 15, mate);
+    kit.giveTurn(mate.id);
+    model.script([
+      reply({ calls: [modelCall("pc_attack", { characterId: mate.id, targetEnemyId: enemy.id, weapon: "Longsword" })] }),
+      reply({ text: "Mate's sword comes down in a blaze of light." }),
+    ]);
+    world.dice(5, 4);
+    await model.turn(world, "Mate attacks the goblin.");
+    world.clearDice();
+    assert.equal(used("channel_divinity", mate), 1);
+    const said = model.requests.flatMap((request) => request.messages.filter((message) => message.role === "tool").map((message) => JSON.parse(message.content)));
+    const swung = said.find((answer) => answer.vsAc === 15);
+    assert.ok(swung, JSON.stringify(said));
+    assert.match(swung.settledOnRoll?.[0] ?? "", /^Mate: Guided Strike turned the miss: \+10, Channel Divinity 0\/1 left$/, "the storyteller was never told the use went");
+    const next = await world.invoke("get_character", { characterId: mate.id });
+    assert.deepEqual(lines(next), [], "a line left over was read on another call");
+    await kit.endFight();
+  } finally {
+    model.close();
+  }
+});
+
+await check("A call taken back to wait on another player's card says nothing yet, and says it once when it runs to its end.", async () => {
+  const { getPendingRoll } = await import("../src/lib/db/dm-turns.ts");
+  const { landPendingRoll } = await import("../src/lib/dm/pending-roll-land.ts");
+  await kit.endFight();
+  world.patch(mate.id, { conditions: [], ...FLASH });
+  world.patch(hero.id, { conditions: [], features: [], feats: ["Lucky"], resources: { luck_points: { max: 3, used: 0 } } });
+  world.dice(10, 5);
+  const waits = await world.invoke("group_check", { ability: "str", dc: 14, characterIds: [mate.id, hero.id] });
+  world.clearDice();
+  assert.equal(waits.result?.parked, true, JSON.stringify(waits));
+  assert.equal(used("art_flash_of_genius", mate), 0, "the spend was taken back with the call");
+  assert.deepEqual(lines(waits), [], "and so is what it says");
+  const [card] = listOpenPendingRolls(world.campaignId);
+  landPendingRoll(world.campaign(), card, card.thrown.outcome, card.thrown.landing);
+  assert.equal(used("art_flash_of_genius", mate), 1);
+  assert.deepEqual(JSON.parse(getPendingRoll(card.id).carry.answer).settledOnRoll, ["Mate: Flash of Genius turned the failed check: +3, 2/3 left"]);
+});
+
+await check("A creature's turn the server plays itself says it in that turn's own lines.", async () => {
+  const { advanceAfterTurn } = await import("../src/lib/dm/encounter-tools.ts");
+  const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
+  const { listRecentMessages } = await import("../src/lib/db/messages.ts");
+  const enemy = await stage(FLASH, 15, mate);
+  world.patch(mate.id, { concentratingOn: "Bless" });
+  kit.place(hero.id, 19, 0);
+  kit.enemyTurn(enemy.id);
+  // The club hits for 3 and its bonus, and 7 + 0 fails the DC 10 to hold on.
+  world.dice(19, 3, 7);
+  advanceAfterTurn(world.campaign(), createDmTurn(world.campaignId, []));
+  world.clearDice();
+  assert.equal(used("art_flash_of_genius", mate), 1);
+  assert.equal(world.sheet(mate.id).concentratingOn, "Bless");
+  const told = listRecentMessages(world.campaignId).map((message) => message.content).filter((content) => content.includes("Flash of Genius"));
+  assert.equal(told.length, 1, "the turn's lines never said it");
+  assert.match(told[0], /Mate: Flash of Genius turned the failed save: \+3, 2\/3 left\.$/);
+  world.patch(mate.id, { concentratingOn: null });
+  await kit.endFight();
+});
+
 world.close();
 finish();

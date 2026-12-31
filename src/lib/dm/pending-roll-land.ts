@@ -23,7 +23,7 @@ import { recordRoll } from "@/lib/dm/roll-record";
 import { getSheetById } from "@/lib/db/sheets";
 import { heldDieWaits, settleAttackDie, settleHeldDie } from "@/lib/dm/forced-save";
 import { rollsCanWait } from "@/lib/dm/after-roll";
-import { settleRows, takeSettledLines } from "@/lib/dm/after-roll-settle";
+import { settleRows } from "@/lib/dm/after-roll-settle";
 import { rollSkill } from "@/lib/roll-parts";
 import { afterToHitLanded, runQueuedParts } from "@/lib/dm/pc-attack-parts";
 import { moteAfterRoll } from "@/lib/dm/authored-mote";
@@ -153,13 +153,13 @@ function landOne(campaign: Campaign, pending: PendingRoll, thrown: RollResult, l
   const roller = isCheckOrSave(pending.kind) && pending.characterId && !pending.thrown ? getSheetById(pending.characterId) : null;
   const waits: boolean = rollsCanWait(roller);
   // Then a fail-turning feature of a seat with no card (after-roll-settle.ts).
+  const settledLines: string[] = [];
   const outcome =
     attacker && pending.attack && !decides
-      ? settleRows(campaign, attacker, settleAttackDie(campaignId, attacker, thrown, parkedTargetAc(campaignId, pending.attack)), { kind: "attack", ac: parkedTargetAc(campaignId, pending.attack), critRange: pending.attack.critRange ?? 20, advantage: pending.advantage, elvenAccuracy: (pending.attack as AttackRecord).elvenAccuracy === true })
+      ? settleRows(campaign, attacker, settleAttackDie(campaignId, attacker, thrown, parkedTargetAc(campaignId, pending.attack)), { kind: "attack", ac: parkedTargetAc(campaignId, pending.attack), critRange: pending.attack.critRange ?? 20, advantage: pending.advantage, elvenAccuracy: (pending.attack as AttackRecord).elvenAccuracy === true }, settledLines)
       : roller && pending.dc !== null && !waits && heldDieWaits(roller, pending.dc)
-        ? settleRows(campaign, roller, settleHeldDie(campaignId, roller.id, thrown, pending.dc), { kind: pending.kind, dc: pending.dc, check: { skill: pending.kind === "skill_check" ? rollSkill({ detail: pending.detail, parts: pending.parts ?? null }) : null, tool: pending.carry?.tool } })
+        ? settleRows(campaign, roller, settleHeldDie(campaignId, roller.id, thrown, pending.dc), { kind: pending.kind, dc: pending.dc, check: { skill: pending.kind === "skill_check" ? rollSkill({ detail: pending.detail, parts: pending.parts ?? null }) : null, tool: pending.carry?.tool } }, settledLines)
         : thrown;
-  const settledLines = takeSettledLines(campaignId);
   if (outcome !== thrown) {
     // The server threw that die: the roll is no longer the player's alone.
     landing = { ...landing, physical: false };

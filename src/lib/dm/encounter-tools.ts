@@ -1,4 +1,5 @@
 import { fitWords } from "@/lib/srd/encounter-math";
+import { takeSettledLines } from "@/lib/dm/after-roll-settle";
 import { dominationOrderOf, otherSide } from "@/lib/dm/combat-sides-logic";
 import { FIGHT_CAST_NOTE } from "@/lib/dm/foe-carry-logic";
 import { layStandingWards } from "@/lib/dm/genre-gh-wards";
@@ -2529,10 +2530,15 @@ function playSkippedEnemy(
   sheetsById: Map<string, CharacterSheet>,
 ): string[] | null {
   const played = runHeld(campaign, turn, { name: BACKSTOP_CALL, rawArguments: JSON.stringify({ enemyId }), toolCallId: null }, () =>
-    onItsOwnTurn(enemyId, () => playSkippedEnemyNow(campaign, turn, encounter, enemyId, hidden, sheets, sheetsById)),
+    withSettled(onItsOwnTurn(enemyId, () => playSkippedEnemyNow(campaign, turn, encounter, enemyId, hidden, sheets, sheetsById))),
   );
   return isHeldPark(played) ? null : (played as string[]);
 }
+
+// The turn's lines, with what the server spent for a seat with no card on a
+// roll the creature forced (after-roll-settle.ts): this call answers in lines
+// and has no result to say it on.
+const withSettled = (lines: string[]) => [...lines, ...takeSettledLines().map((line) => `${line}.`)];
 
 // The held call run again once its roll or its watcher has answered: that
 // creature's turn, played and said in a note of its own. The pass goes on
@@ -2544,8 +2550,10 @@ registerNamedHeldRunner(BACKSTOP_CALL, (campaign, turn, call) => {
     return { ok: true, lines: [] };
   }
   const sheets = listSheets(campaign.id);
-  const lines = onItsOwnTurn(enemyId, () =>
-    playSkippedEnemyNow(campaign, turn, encounter, enemyId, hiddenNow(encounter.id), sheets, new Map(sheets.map((sheet) => [sheet.id, sheet]))),
+  const lines = withSettled(
+    onItsOwnTurn(enemyId, () =>
+      playSkippedEnemyNow(campaign, turn, encounter, enemyId, hiddenNow(encounter.id), sheets, new Map(sheets.map((sheet) => [sheet.id, sheet]))),
+    ),
   );
   postSkippedNote(campaign, turn, lines, true);
   return { ok: true, lines };
