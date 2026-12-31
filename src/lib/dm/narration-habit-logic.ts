@@ -42,14 +42,14 @@ function habitsOf(narrations: readonly string[], language: TableLanguage): Habit
     },
     {
       count: opening ? count((text) => firstWord(text) === opening) : 0,
-      note: `nearly all opened on the word "${opening}". Open this one another way: on a voice, a sound, a smell, or what a hero's deed has just done.`,
+      note: `nearly all opened on the word "${opening}". Open this one on a spoken line, somebody's name or what they are doing: its first word is not "${opening}".`,
     },
   ];
   if (language === "english") {
     found.push(
       {
         count: count((text) => HUSH.test(text.replace(QUOTE, " "))),
-        note: "nearly all told of a silence or somebody going still. In this one nothing goes quiet: say what is heard, and what people do with their hands.",
+        note: "nearly all told of a silence or somebody going still. This one has sound and movement from its first line to its last: tell of no hush, no pause and nobody holding still.",
       },
       {
         count: count((text) => NOT_BUT.test(text.replace(QUOTE, " "))),
