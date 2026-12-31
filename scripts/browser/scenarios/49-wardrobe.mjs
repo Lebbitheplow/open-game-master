@@ -87,8 +87,9 @@ export default {
     // The app resolves bundled images locally and keeps the requested path.
     const artImage = (src) => `img[src="${src}"], img[data-odm-src="${src}"]`;
     check(await sheet.locator(artImage(bracers)).count() >= 2, "bracers have their own art in the inventory chip and worn tile");
-    check(await place("cloak").locator(artImage("/assets/icons/inventory/magic-cloak.webp")).count() === 1, "the cloak tile uses the circular cloak painting");
-    for (const id of ["gear-quiver", "gear-lute", "gear-drum", "magic-dust", "gear-backpack", "gear-thieves-tools", "gear-holy-symbol", "gear-component-pouch", "gear-rations", "gear-waterskin", "gear-bedroll"]) {
+    check(await place("cloak").locator(artImage("/assets/icons/item/cloak-of-protection.webp")).count() === 1, "the cloak tile shows the equipped Cloak of Protection");
+    check(await sheet.locator(artImage("/assets/icons/item/dust-of-disappearance.webp")).count() === 1, "Dust of Disappearance uses its own painting");
+    for (const id of ["gear-quiver", "gear-lute", "gear-drum", "gear-backpack", "gear-thieves-tools", "gear-holy-symbol", "gear-component-pouch", "gear-rations", "gear-waterskin", "gear-bedroll"]) {
       const added = sheet.locator(artImage(`/assets/icons/inventory/${id}.webp`)).first();
       check(await added.count() === 1, `${id} uses its approved inventory painting`);
       await added.scrollIntoViewIfNeeded();

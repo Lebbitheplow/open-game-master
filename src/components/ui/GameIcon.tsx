@@ -1,13 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { paintEquipment } from "@/lib/equipment-surface";
-import { iconCandidates, iconPath, type IconRef } from "@/lib/icons";
+import { iconCandidates, iconPath, itemArtScales, type IconRef } from "@/lib/icons";
 import { cn } from "@/lib/cn";
 import { equipmentArtwork } from "@/lib/equipment-art-logic";
 import { useEquipmentGenre } from "@/components/ui/EquipmentArtProvider";
 import inventoryArt from "@/lib/inventory-art.json";
-import inventoryGenreScales from "@/lib/inventory-genre-scales.json";
 
 // Action illustrations are wide paintings (256x128): they fill the box the
 // caller gives them, uncropped and unzoomed. Every other icon sits on the lit
@@ -23,10 +21,23 @@ function EquipmentSurface({ icon, base, compact }: { icon: IconRef; base: string
     const canvas = ref.current;
     const img = canvas?.previousElementSibling;
     if (!canvas || !(img instanceof HTMLImageElement)) return;
-    const draw = () => paintEquipment(img, canvas);
+    // Keep canvas painting off the initial load. Plain gear and bonus-only
+    // icons use the image alone, even if the optional chunk is unavailable.
+    let active = true;
+    const draw = () => {
+      if (!img.naturalWidth) return;
+      void import("@/lib/equipment-surface").then(({ paintEquipment }) => {
+        if (active) paintEquipment(img, canvas);
+      }).catch(() => {
+        // The original painting stays visible if the chunk cannot load.
+      });
+    };
     if (img.complete) draw();
     else img.addEventListener("load", draw, { once: true });
-    return () => img.removeEventListener("load", draw);
+    return () => {
+      active = false;
+      img.removeEventListener("load", draw);
+    };
   }, []);
   return (
     <canvas
@@ -59,7 +70,7 @@ export function GameIcon({ icon, size = "size-6", className }: { icon: IconRef; 
   const genreKey = /^\/assets\/icons\/item\/([^/]+)\.webp$/.exec(candidates[attempt])?.[1];
   const inventoryScale = inventoryKey
     ? (inventoryArt as Record<string, { scale: number }>)[inventoryKey]?.scale
-    : genreKey ? (inventoryGenreScales as Record<string, number>)[genreKey] : undefined;
+    : genreKey ? itemArtScales[genreKey] : undefined;
   const magic = icon.enchantment;
   const surface = (icon.material || magic?.element) && (inventoryKey ?? genreKey);
   // Frame the torso in compact rows. Broaden the thin blades across

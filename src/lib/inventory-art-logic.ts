@@ -1,6 +1,7 @@
 import { iconSlug, iconPath, isPainted, itemArtSlug, type IconRef } from "@/lib/icons";
 import inventoryArt from "./inventory-art.json";
-import namedItemArt from "./named-item-art.json";
+import { textKey } from "@/lib/language/text-logic";
+import itemScales from "./inventory-genre-scales.json";
 import { isWorkshopRow, magicItemBonus, rowName, withoutBonus } from "@/lib/srd/item-row";
 import { matchWeapon, weaponNamed } from "@/lib/srd/weapons";
 import { matchArmor, armorNamed } from "@/lib/srd/armor";
@@ -115,8 +116,11 @@ function visualAlias(item: ArtItem) {
     const base = ice[1] ?? ice[2];
     if (!base || weaponNamed(base) || armorNamed(base)) return { base: base ?? "Frost Brand", hue: "cold" };
   }
-  const shield = /^((?:wooden )?shield) of (\w+) resistance$/i.exec(name);
-  if (shield && GLOWS.has(shield[2].toLowerCase())) return { base: shield[1], hue: shield[2].toLowerCase() };
+  const shield = /^((?:wooden )?shield) of (\S+) resistance$/i.exec(name);
+  if (shield) {
+    const hue = textKey(shield[2]);
+    if (GLOWS.has(hue)) return { base: shield[1], hue };
+  }
 }
 
 // A metal changes the surface, independently of any magic. Keep the
@@ -192,8 +196,8 @@ function paintingFor(
   // A chosen base overrides a family's representative painting. Fixed
   // artifacts and catalogue entries still use their dedicated artwork.
   if (!composite && !isWorkshopRow(item) && !item.gear?.weapon && !item.gear?.armor) {
-    const named = itemArtSlug(magic?.name ?? item.srdName ?? item.name);
-    if (Object.hasOwn(namedItemArt, named)) return { kind: "item", key: named, family };
+    const named = itemArtSlug(magic?.name ?? rowName(item));
+    if (Object.hasOwn(itemScales.named, named)) return { kind: "item", key: named, family };
   }
   // Magic staves may also be quarterstaffs mechanically, but the focus is
   // what the inventory picture identifies, whether the name begins with it
