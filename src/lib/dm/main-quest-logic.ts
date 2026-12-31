@@ -134,7 +134,9 @@ export function villainAfter(line: string, before: Villain | null | undefined): 
     return next;
   }
   if (sameName(next.name, before.name) || (before.face && sameName(next.name, before.face))) {
-    return before;
+    // The same group, written with its next leader and without the last one.
+    const handed = before.face && before.successor && containsPhrase(line, before.successor) && !containsPhrase(line, before.face);
+    return handed ? villainFell(before) : before;
   }
   return { ...next, goal: next.goal || before.goal, reason: before.successor && sameName(next.name, before.successor) ? before.reason : "" };
 }

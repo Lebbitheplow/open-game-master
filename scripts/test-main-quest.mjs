@@ -91,6 +91,8 @@ const OUTLINE = {
   assert.equal(quest.villainAmong(guild, ["Mother Sable"]), true);
   const led = quest.villainFell(guild);
   assert.deepEqual([led.name, led.face], ["The Ashen Concord", "Chancellor Orrin"], "a group outlives whoever led it");
+  assert.deepEqual(quest.villainAfter("The Ashen Concord, led by Chancellor Orrin now", guild), led, "a plan that writes the group with its next leader has handed it on");
+  assert.equal(quest.villainAfter(quest.villainLine(guild), guild), guild);
 
   assert.deepEqual(quest.villainProblems(villain, OUTLINE), []);
   assert.match(quest.villainProblems(null, OUTLINE)[0], /names no villain/);
