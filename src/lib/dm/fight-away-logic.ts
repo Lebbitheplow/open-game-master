@@ -2,14 +2,17 @@ import { textKey, words } from "@/lib/language/text-logic";
 
 // Who a fight goes on without (issue 740). start_encounter's `absent` names
 // the party characters too far off to reach the fight within a few rounds,
-// unaware of it, or shut off from it: on another floor, or behind a shut door
-// or hatch (issue 1787: a hero in the cistern under a closed trapdoor took a
-// place in the order and was struck through the floor). They roll no
-// initiative, take no slot in the order and stand on no token until an
-// initiative roll brings them in. An NPC travelling with the party is named
-// the same way, and npc_state withParty brings them (npc-joins-fight.ts). "Away" here so it does
-// not read as encounter-summary.ts absentFighters, who fought and have left
-// the party since.
+// unaware of it, or shut off from it with no way through: a barred door, a
+// wall, another floor. They roll no initiative, take no slot in the order and
+// stand on no token until an initiative roll brings them in. An NPC travelling
+// with the party is named the same way, and npc_state withParty brings them
+// (fight-away.ts). "Away" here so it does not read as encounter-summary.ts
+// absentFighters, who fought and have left the party since.
+//
+// A shut door or hatch they can open themselves does not keep anyone out: they
+// roll initiative with the rest and act on their own turn. `behindDoor` names
+// them, so that until that turn nothing reaches them through it (issue 1787: a
+// hero in the cistern under a closed trapdoor was struck through the floor).
 
 type Named = { id: string; name: string };
 // Somebody of the Cast, who answers to more than one name.
@@ -69,6 +72,26 @@ export function resolveAwayNames(asked: readonly string[], roster: readonly Name
 // lookup and answer a question it did not ask.
 export function atTheFight<T extends { id: string }>(encounter: { awayIds: readonly string[] }, sheets: T[]): T[] {
   return encounter.awayIds.length ? sheets.filter((sheet) => !encounter.awayIds.includes(sheet.id)) : sheets;
+}
+
+// Whether they are still behind a door they can open, in the order and not yet
+// in the room.
+export function behindDoor(encounter: { legendary: { door?: readonly string[] } }, id: string): boolean {
+  return encounter.legendary.door?.includes(id) ?? false;
+}
+
+// Whether no blow reaches them: the fight goes on without them, or a shut door
+// is still between.
+export function beyondReach(encounter: { awayIds: readonly string[]; legendary: { door?: readonly string[] } }, id: string): boolean {
+  return encounter.awayIds.includes(id) || behindDoor(encounter, id);
+}
+
+// Why, and what to do about it, for the GM.
+export function beyondReachWords(names: readonly string[], door: boolean, reach: string): string {
+  const one = names.length === 1;
+  return door
+    ? `${names.join(" and ")} ${one ? "is" : "are"} still behind a shut door, so ${reach}. ${one ? "They come" : "Each comes"} in on their own turn.`
+    : `${names.join(" and ")} ${one ? "is" : "are"} not at this fight, so ${reach}. Bring them in first with their initiative roll (request_roll kind=initiative) if the story has brought them here.`;
 }
 
 // A creature a spell made goes where its maker goes: left at the fight it
@@ -136,17 +159,19 @@ export function canCrossAway(name: string, args: Record<string, unknown>): boole
 // away may be together, and what the story does where they are (apply_damage,
 // apply_hazard, afflict, a condition or effect with nobody at the fight behind
 // it) is no reach from the fight, so it stays the GM's.
-export function awayRefusal(name: string, args: Record<string, unknown>, away: readonly Named[]): string | null {
+// `door`: those of them who are only behind a door they will open.
+export function awayRefusal(name: string, args: Record<string, unknown>, away: readonly Named[], door: ReadonlySet<string> = new Set()): string | null {
   const reach = reachOf(name, args);
   const named = (ref: string) => away.find((sheet) => sheet.id === ref || textKey(sheet.name) === textKey(ref));
   if (!reach || !away.length) {
     return null;
   }
-  const bring = "Bring them in first with their initiative roll (request_roll kind=initiative) if the story has brought them here.";
   const actor = named(reach.actor);
   if (actor) {
-    return reach.fight || reach.marks.some((mark) => !named(mark)) ? `${actor.name} is not at this fight, so this cannot reach it. ${bring} Nothing was rolled or spent.` : null;
+    return reach.fight || reach.marks.some((mark) => !named(mark)) ? `${beyondReachWords([actor.name], door.has(actor.id), "this cannot reach it")} Nothing was rolled or spent.` : null;
   }
-  const marks = [...new Set(reach.marks.flatMap((mark) => named(mark)?.name ?? []))];
-  return marks.length && (reach.fight || reach.actor) ? `${marks.join(" and ")} ${marks.length === 1 ? "is" : "are"} not at this fight, so this cannot reach them. Name someone who is. ${bring} Nothing was rolled or spent.` : null;
+  const marks = [...new Map(reach.marks.flatMap((mark) => named(mark) ?? []).map((each) => [each.id, each])).values()];
+  return marks.length && (reach.fight || reach.actor)
+    ? `${beyondReachWords(marks.map((mark) => mark.name), marks.every((mark) => door.has(mark.id)), "this cannot reach them")} Name someone who is there. Nothing was rolled or spent.`
+    : null;
 }

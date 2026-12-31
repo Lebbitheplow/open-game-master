@@ -11965,6 +11965,8 @@
     "{name} keeps out of the fighting.": "{name}不参与战斗。",
     "{name} joins the turn order.": "{name}加入先攻顺序。",
     "{name} is not at this fight.": "{name}不在这场战斗中。",
+    "{name} is behind a shut door and comes in on their own turn.": "{name}在关着的门后，将在自己的回合进来。",
+    "{name} opens the door and comes into the fight.": "{name}打开门，加入战斗。",
     "{name} goes for {target}, who is already hurt.": "{name}盯上了已经受伤的{target}。",
     "{name} goes for {target}, the nearest.": "{name}盯上了最近的{target}。",
     "The party takes a short rest ({duration})": "队伍进行短休（{duration}）",

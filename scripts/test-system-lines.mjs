@@ -122,6 +122,8 @@ const FIGHT_REASONS = [
   ["{name} keeps out of the fighting.", { name: "Mother Quill" }],
   ["{name} is not at this fight.", { name: "Cora Vale" }],
   ["{name} joins the turn order.", { name: "Rugo" }],
+  ["{name} is behind a shut door and comes in on their own turn.", { name: "Bram" }],
+  ["{name} opens the door and comes into the fight.", { name: "Bram" }],
   ["{name} goes for {target}, who is already hurt.", { name: "Goblin 2", target: "Kara" }],
   ["{name} goes for {target}, the nearest.", { name: "Goblin 3", target: "Bram" }],
 ];

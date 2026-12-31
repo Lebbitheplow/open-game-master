@@ -92,6 +92,7 @@ export const runPreparedEncounterTool: ToolDef = {
           items: { type: "string" },
           description: "Those not at it, as for start_encounter; [] if none.",
         },
+        behindDoor: { type: "array", items: { type: "string" } },
         // The ground, lair and edge when the fight has none of its own (WAVE1
         // ruling R9). Measured: the three cost 46 tokens of the compact set
         // (331 to 377 for this tool, scripts/test-prompt-window.mjs and
@@ -111,7 +112,7 @@ export const runPreparedEncounterTool: ToolDef = {
           required: ["enemySide"],
         },
       },
-      required: ["name", "absent"],
+      required: ["name", "absent", "behindDoor"],
     },
   },
 };

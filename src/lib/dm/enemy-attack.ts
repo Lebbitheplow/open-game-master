@@ -24,6 +24,7 @@ import { lashOutTarget } from "@/lib/dm/confusion";
 import { weaponNamed } from "@/lib/srd/weapons";
 import { readiedHolder } from "@/lib/dm/readied-release";
 import { hitTraitDice } from "@/lib/dm/side-allies";
+import { behindDoor, beyondReach, beyondReachWords } from "@/lib/dm/fight-away-logic";
 import type { EncounterEnemy } from "@/lib/db/encounters";
 import { mirrorImageDecoy, sanctuaryRefusal } from "@/lib/dm/spell-defenses";
 import { castAbility, curseRider, enfeebledBlow, measureRetort, spellRetort, spendEnemyRiders } from "@/lib/dm/spell-retort";
@@ -391,8 +392,8 @@ function attackRoutine(
   }
   // With no token there is no reach to fail, so the blow would land on someone
   // the fight goes on without.
-  if (encounter.awayIds.includes(aimed.id)) {
-    return { error: `${aimed.name} is not at this fight. Name someone who is, or call request_roll kind=initiative for them first if the story has brought them here.`, retry: true, stop: "target" };
+  if (beyondReach(encounter, aimed.id)) {
+    return { error: `${beyondReachWords([aimed.name], behindDoor(encounter, aimed.id), "no blow reaches them")} Name someone who is there.`, retry: true, stop: "target" };
   }
   // Confusion's lash-out (confusion.ts): one melee attack on the creature
   // its d10 picked, and no other, whichever side it is on.

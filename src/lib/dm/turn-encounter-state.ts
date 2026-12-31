@@ -25,8 +25,8 @@ import { everyFoeBroken } from "@/lib/dm/morale";
 import { describeBudget } from "@/lib/dm/action-budget";
 import { enemyAcWithEffects } from "@/lib/dm/ac-effects";
 import { turnStillOwes } from "@/lib/dm/turn-budget";
-import { getActiveEncounter, listEnemies, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
-import { atTheFight } from "@/lib/dm/fight-away-logic";
+import { getActiveEncounter, listEnemies, orderEntryId, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
+import { atTheFight, behindDoor } from "@/lib/dm/fight-away-logic";
 import { takesOwnTurn } from "@/lib/dm/mount-link";
 import { enemyMoveBudget, enemyMovementNote } from "@/lib/dm/enemy-speed";
 import { getBattleMapForEncounter, getTokenByRef, listHiddenRefIds, listStandings, listTokens, type BattleMap } from "@/lib/db/battle-maps";
@@ -85,6 +85,9 @@ export function buildEncounterState(campaignId: string, sheets: CharacterSheet[]
           away: sheets.filter((sheet) => encounter.awayIds.includes(sheet.id)).map((sheet) => sheet.name),
           awayNpcs: encounter.awayIds.flatMap((id) => getNpcById(id)?.name ?? []),
         }
+      : {}),
+    ...(encounter.legendary.door?.length
+      ? { behindDoor: encounter.order.filter((entry) => behindDoor(encounter, orderEntryId(entry))).map((entry) => entry.name) }
       : {}),
     // A reaction is spent in reactionsUsed (turn-budget.ts markReactionUsed),
     // never on the budget's own flag: read from the budget alone, a hero who

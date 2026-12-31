@@ -78,6 +78,20 @@ export function notAtFightLine(name: string): string {
   return `${name} is not at this fight.`;
 }
 
+// And for one in the order who is still behind a door they can open.
+export function behindDoorLine(name: string): string {
+  return `${name} is behind a shut door and comes in on their own turn.`;
+}
+
+// The same for the GM, in the opening's result and in GAME STATE.
+export function behindDoorNote(names: readonly string[]): string {
+  return `${names.join(", ")}: behind a shut door, in the order with no token yet. Nothing crosses it to them or from them until their own turn, when the server puts them on the board: narrate them opening it then.`;
+}
+
+export function throughDoorLine(name: string): string {
+  return `${name} opens the door and comes into the fight.`;
+}
+
 // How the GM brings such an NPC in: they have no initiative to ask for.
 export function awayNpcsArrive(names: readonly string[]): string {
   return `When ${listed(names)} ${names.length === 1 ? "comes" : "come"} through to it, npc_state withParty true puts them on the board and in the order.`;

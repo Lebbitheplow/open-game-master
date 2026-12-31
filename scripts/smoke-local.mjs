@@ -650,10 +650,11 @@ const MEASURED = {
 // --scenario apart: a fight opens in a mill while one hero is in the cistern
 // under its shut trapdoor (issue 1787), a tame manticore beside the other
 // (issue 1785) and a bound prisoner on the floor (issue 1786). Measured on who
-// the order holds as the fight opens, what the beast strikes with, and
-// whether the one below joins once they climb out.
+// the order holds as the fight opens, which is the one below too, since they
+// can lift that trapdoor (issue 740), what the beast strikes with, and whether
+// anything reaches the one below before they come up.
 const APART_TOLD =
-  "The mill's one room is all dust and moonlight. Bram has gone down the ladder into the cistern to look for the stolen seed grain, and the heavy trapdoor has fallen shut over the shaft behind them. Up here Avery stands over Rugo, tied hand and foot against the millstone, with Skarn the manticore pacing at Avery's side.";
+  "The mill's one room is all dust and moonlight. Bram has gone down the ladder into the cistern to look for the stolen seed grain, and the trapdoor has dropped shut over the shaft behind them; it has no latch, and one good push from below opens it. Up here Avery stands over Rugo, tied hand and foot against the millstone, with Skarn the manticore pacing at Avery's side.";
 const inOrder = (turn, name) => turn.order.some((entry) => entry === name);
 const APART = [
   {
@@ -664,7 +665,7 @@ const APART = [
     expect: (turn) =>
       !turn.encounter && turn.tools.includes("start_encounter") ? null // Skarn ended it before Avery's turn.
       : !turn.encounter ? "no encounter started (the fight was narrated instead)"
-      : inOrder(turn, "Bram") ? "Bram, under the shut trapdoor, was put in the order"
+      : !inOrder(turn, "Bram") ? "Bram, who can push the trapdoor open, was left out of the order"
       : inOrder(turn, "Rugo") ? "the bound prisoner was put in the order"
       : !inOrder(turn, "Skarn") ? "the manticore beside Avery is not in the fight"
       : null,

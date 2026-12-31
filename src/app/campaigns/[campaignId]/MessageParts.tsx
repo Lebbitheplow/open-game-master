@@ -526,6 +526,12 @@ export function translateSystemNote(t: T, raw: string, calendar?: CalendarDefini
   out = out.replace(/([^.\s\n][^.\n]*?) joins the turn order\./g, (_, name) =>
     t("{name} joins the turn order.", { name: name.trim() }),
   );
+  out = out.replace(/([^.\s\n][^.\n]*?) is behind a shut door and comes in on their own turn\./g, (_, name) =>
+    t("{name} is behind a shut door and comes in on their own turn.", { name: name.trim() }),
+  );
+  out = out.replace(/([^.\s\n][^.\n]*?) opens the door and comes into the fight\./g, (_, name) =>
+    t("{name} opens the door and comes into the fight.", { name: name.trim() }),
+  );
   out = out.replace(/([^.\s\n][^.\n]*?) is not at this fight\./g, (_, name) =>
     t("{name} is not at this fight.", { name: name.trim() }),
   );

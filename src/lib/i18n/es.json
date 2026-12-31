@@ -12261,6 +12261,8 @@
     "{name} keeps out of the fighting.": "{name} se mantiene al margen del combate.",
     "{name} joins the turn order.": "{name} entra en el orden de iniciativa.",
     "{name} is not at this fight.": "{name} no está en este combate.",
+    "{name} is behind a shut door and comes in on their own turn.": "{name} está detrás de una puerta cerrada y entra en su propio turno.",
+    "{name} opens the door and comes into the fight.": "{name} abre la puerta y entra en el combate.",
     "{name} goes for {target}, who is already hurt.": "{name} va a por {target}, que ya está herido.",
     "{name} goes for {target}, the nearest.": "{name} va a por {target}, el objetivo más cercano.",
     "The party takes a short rest ({duration})": "El grupo hace un descanso corto ({duration})",

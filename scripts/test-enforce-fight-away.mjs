@@ -8,9 +8,10 @@
 //   - their initiative roll brings them in, with a token on a free square;
 //   - the budget, enemy targets, an aura, XP and the after-fight card count
 //     who is there, and the party's lists outside the fight do not change;
-//   - one shut off from it is absent and one with an open way is not, in what
-//     the GM reads; an NPC with the party is named, kept out and brought in
-//     the same way (issue 1787).
+//   - one with no way through is absent and one behind a door they can open is
+//     not: they roll, are struck by nobody through it, and come in on their own
+//     turn; an NPC with the party is named, kept out and brought in the same
+//     way (issue 1787).
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { openWorld } from "./lib/enforce-world.mjs";
@@ -618,25 +619,151 @@ await test("An NPC of the party's side on another floor is named in absent: no r
   handleNpcState(world.campaign(), JSON.stringify({ name: "Vesh Tarn", withParty: false }));
 });
 
-await test("What the GM reads says who is absent and who is not: one shut off from the fight is, one with an open way to it still rolls.", () => {
+// The ruling on issue 740, kept with issue 1787: a door they can open keeps
+// nobody out of the order, and nothing crosses it until they come through.
+const saidLately = (line) => listRecentMessages(world.campaignId, 30).filter((message) => message.content.includes(line)).length;
+// Opens fights until the one named is not first to act, so the door is still
+// shut once the opening is done.
+const opensWaiting = async (args, waits) => {
+  for (let tries = 0; tries < 60; tries += 1) {
+    await kit.endFight();
+    const result = opensWithout(args);
+    if (waits()) {
+      return result;
+    }
+  }
+  assert.fail("they were first in every order");
+};
+const doorOf = () => world.encounter().legendary.door ?? [];
+const doorOf0 = () => world.encounter() && doorOf().length > 0;
+const upNow = () => world.encounter().order[world.encounter().turnIndex];
+
+await test("Behind a door they can open: initiative with the rest and a place in the order, no blow through the door, and on the board as their own turn comes.", async () => {
+  const result = await opensWaiting({ behindDoor: ["Bram"] }, () => doorOf().includes(bram.id));
+  const before = saidLately("Bram opens the door and comes into the fight.");
+  assert.deepEqual(orderIds().sort(), [alice.id, bram.id, cora.id].sort(), "they rolled with everyone");
+  assert.deepEqual(world.encounter().awayIds, []);
+  assert.equal(tokenOf(bram.id), null, "no token while the door is shut");
+  assert.ok(tokenOf(alice.id) && tokenOf(cora.id));
+  assert.match(result.behindDoor, /Bram: behind a shut door, in the order/);
+  assert.equal(result.absent, undefined);
+  assert.ok(saidLately("Bram is behind a shut door and comes in on their own turn."), "the table is told");
+  assert.deepEqual(buildEncounterState(world.campaignId, world.sheets()).behindDoor, ["Bram"]);
+  // Nothing crosses it, either way.
+  const goblin = listEnemies(world.encounter().id)[0];
+  assert.ok(!standingOn(world.campaignId, world.encounter(), "party").some((each) => each.id === bram.id), "a foe picks them as its target");
+  const hp = world.sheet(bram.id).currentHp;
+  const struck = ai("enemy_attack", { enemyId: goblin.id, targetCharacterId: bram.id }, "human_dm");
+  assert.match(struck.error, /Bram is still behind a shut door, so no blow reaches them\. They come in on their own turn\./);
+  assert.equal(world.sheet(bram.id).currentHp, hp);
+  const gate = (name, args) => gateAiCall(name, JSON.stringify(args), { campaign: world.campaign(), turn: createDmTurn(world.campaignId, [], "ai"), sheetsById: new Map(world.sheets().map((sheet) => [sheet.id, sheet])) }).result?.error ?? "";
+  assert.match(gate("cast_at_player", { casterEnemyId: goblin.id, characterId: bram.id }), /Bram is still behind a shut door/);
+  assert.match(gate("pc_attack", { characterId: bram.id, enemyId: goblin.id }), /Bram is still behind a shut door/);
+  assert.doesNotMatch(gate("heal", { casterId: alice.id, characterId: cora.id }), /shut door/);
+  // Their turn comes: the door opens, once, and they stand on a square.
+  for (let steps = 0; steps < 8 && doorOf().length; steps += 1) {
+    if (upNow().characterId === bram.id) {
+      // The foes before them in the order still act first, the door between.
+      assert.ok(world.encounter().legendary.due?.length, "their turn came and the door stayed shut");
+      assert.match(ai("enemy_attack", { enemyId: goblin.id, targetCharacterId: bram.id }, "human_dm").error, /behind a shut door/);
+      kit.handOnEnemies();
+      assert.deepEqual(doorOf(), [], "the foes before them are done and the door stayed shut");
+    } else {
+      assert.equal(kit.endTurn(world.sheet(upNow().characterId).userId), true);
+    }
+  }
+  assert.deepEqual(doorOf(), []);
+  assert.equal(upNow().characterId, bram.id, "they came in on their own turn and nobody else's");
+  const token = tokenOf(bram.id);
+  const map = getBattleMapForEncounter(world.encounter().id);
+  assert.ok(token && !blocksMove(tileAt(map.terrain, map.width, token.x, token.y)));
+  assert.equal(saidLately("Bram opens the door and comes into the fight."), before + 1);
+  assert.ok(standingOn(world.campaignId, world.encounter(), "party").some((each) => each.id === bram.id));
+  assert.equal(buildEncounterState(world.campaignId, world.sheets()).behindDoor, undefined);
+});
+
+await test("An NPC of the party's side behind that door has a place in the order, is struck by nobody through it, and comes in as they first act.", async () => {
+  await kit.endFight();
+  handleNpcState(world.campaign(), JSON.stringify({ name: "Vesh Tarn", withParty: true }));
+  opensWithout({ behindDoor: ["the captain"] });
+  const row = listEnemies(world.encounter().id).find((enemy) => enemy.displayName === "Vesh Tarn");
+  const goblin = listEnemies(world.encounter().id).find((enemy) => enemy.id !== row.id);
+  assert.equal(world.encounter().order.filter((entry) => entry.enemyId === row.id).length, 1);
+  assert.deepEqual(doorOf(), [row.id]);
+  assert.equal(tokenOf(row.id), null);
+  assert.match(ai("enemy_attack", { enemyId: goblin.id, targetCharacterId: row.id }, "human_dm").error, /Vesh Tarn is still behind a shut door/);
+  const gate = (actor, name, args) => gateAiCall(name, JSON.stringify(args), { campaign: world.campaign(), turn: createDmTurn(world.campaignId, [], actor), sheetsById: new Map(world.sheets().map((sheet) => [sheet.id, sheet])) });
+  // What is done to her opens nothing; her own act does.
+  gate("human_dm", "damage_enemy", { enemyId: row.id, amount: 1 });
+  assert.deepEqual(doorOf(), [row.id]);
+  gate("human_dm", "enemy_attack", { enemyId: row.id, targetCharacterId: goblin.id });
+  assert.deepEqual(doorOf(), []);
+  assert.ok(tokenOf(row.id), "she has a square to strike from");
+  assert.ok(saidLately("Vesh Tarn opens the door and comes into the fight."));
+  await kit.endFight();
+  handleNpcState(world.campaign(), JSON.stringify({ name: "Vesh Tarn", withParty: false }));
+});
+
+await test("behindDoor beside absent, with nobody else there, with a wrong name, and in a prepared fight.", async () => {
+  // Named in both, they can come in: they roll.
+  await opensWaiting({ absent: ["Bram", "Cora Vale"], behindDoor: "Bram" }, () => doorOf().includes(bram.id));
+  assert.deepEqual(orderIds().sort(), [alice.id, bram.id].sort());
+  assert.deepEqual(world.encounter().awayIds, [cora.id]);
+  await kit.endFight();
+  // The whole party at the door: it is where the fight is, and they stand there.
+  const all = opensWithout({ behindDoor: world.sheets().map((sheet) => sheet.name) });
+  assert.equal(all.behindDoor, undefined);
+  assert.deepEqual(doorOf(), []);
+  assert.ok(tokenOf(bram.id) && tokenOf(alice.id));
+  await kit.endFight();
+  assert.match(ai("start_encounter", { enemies: GOBLIN, behindDoor: ["Nobody"] }).error, /"Nobody".*No fight was started/);
+  assert.equal(world.encounter(), null);
+  for (let tries = 0; tries < 60 && !doorOf0(); tries += 1) {
+    await kit.endFight();
+    const ran = ai("run_prepared_encounter", { name: "Goblin pack", behindDoor: ["Bram"] });
+    assert.equal(ran.ok, true, ran.error);
+  }
+  assert.deepEqual(doorOf(), [bram.id]);
+  assert.equal(tokenOf(bram.id), null);
+  await kit.endFight();
+});
+
+await test("One surprised behind the door loses that turn there and comes in on the next.", async () => {
+  await kit.endFight();
+  const out = ai("start_encounter", { enemies: GOBLIN, behindDoor: ["Bram"], surprised: "party" }, "human_dm");
+  assert.equal(out.ok, true, out.error);
+  for (const hero of [alice, bram, cora]) {
+    await arrive(hero.id);
+  }
+  // The whole party lost round 1, so the turn that comes is round 2's.
+  assert.equal(world.encounter().orderReady, true);
+  assert.ok(doorOf().includes(bram.id), "the turn they lost opened the door");
+  kit.handOnEnemies();
+  assert.equal(doorOf().includes(bram.id), upNow().characterId !== bram.id);
+  await kit.endFight();
+});
+
+await test("What the GM reads says who is absent and who is not: one with no way through to the fight is, one behind a door they can open still rolls.", () => {
   const read = (path) => fs.readFileSync(new URL(path, import.meta.url), "utf8").replace(/\r\n/g, "\n");
   const rule = read("../src/lib/dm/prompt-rules.ts");
   const tool = read("../src/lib/dm/encounter-tool-defs.ts");
-  assert.match(rule, /too far away to reach the fight within a few rounds, unaware of it, or shut off from it \(another floor, a shut door, hatch or wall between\)/);
-  assert.match(tool, /too far off, unaware, or shut off from the fight; \[\] if none\. Shut off is another floor, or a shut door, hatch or wall between/);
+  assert.match(rule, /too far away to reach the fight within a few rounds, unaware of it, or shut off from it with no way through goes in absent/);
+  assert.match(rule, /behind a shut door or hatch they can open, goes in behindDoor, never in absent/);
+  assert.match(tool, /too far off, unaware, or with no way through \(barred, not just shut\); \[\] if none/);
+  assert.match(tool, /behind a shut door or hatch they can open\. They roll now, enter on their turn/);
   for (const text of [rule, tool]) {
-    assert.match(text, /with an open way to it, out of sight or not, is NOT absent/);
+    assert.match(text, /Someone close(, out of sight or not,| but out of sight) is NOT absent/);
     assert.doesNotMatch(text, /questioning a prisoner/);
   }
   // Asked for on every call, so it is thought of; the calls above without it
   // still run.
-  assert.match(tool, /required: \["enemies", "absent"\]/);
-  assert.match(read("../src/lib/dm/prepared-encounter-tool.ts"), /required: \["name", "absent"\]/);
+  assert.match(tool, /required: \["enemies", "absent", "behindDoor"\]/);
+  assert.match(read("../src/lib/dm/prepared-encounter-tool.ts"), /required: \["name", "absent", "behindDoor"\]/);
   const field = adjudication("start_encounter").fields.find((entry) => entry.name === "absent");
   assert.ok(field, "the console cannot say it");
   assert.equal(field.host.feature, "fightAbsent");
-  assert.match(field.help, /on another floor or behind a shut door/);
-  assert.match(field.help, /with an open way to it is in the fight/);
+  assert.match(field.help, /shut off with no way through, such as a barred door/);
+  assert.match(field.help, /Someone who can open a door to join in is in the fight/);
 });
 
 finish();

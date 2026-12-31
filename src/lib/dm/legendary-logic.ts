@@ -83,6 +83,10 @@ export type LegendaryState = {
   aside?: string[];
   // Of those, the ones out only while they are bound or senseless.
   helpless?: string[];
+  // Those in the order who are still behind a shut door they can open
+  // (fight-away-logic.ts behindDoor), by sheet or row: nothing crosses to them
+  // or from them, and they have no token, until they come in on their turn.
+  door?: string[];
   // What the players said their heroes do in the post that set the fight off,
   // for each hero's first turn (kept-deeds.ts): the ids of their messages, by
   // character.
@@ -251,6 +255,7 @@ export function normalizeLegendaryState(raw: unknown): LegendaryState {
     ...(kept.length ? { kept: Object.fromEntries(kept) } : {}),
     ...(stringList(record.aside).length ? { aside: stringList(record.aside) } : {}),
     ...(stringList(record.helpless).length ? { helpless: stringList(record.helpless) } : {}),
+    ...(stringList(record.door).length ? { door: stringList(record.door) } : {}),
     ...(rest && (rest.wrap === true || stringList(rest.dying).length)
       ? { rest: { ...(rest.wrap === true ? { wrap: true as const } : {}), ...(stringList(rest.dying).length ? { dying: stringList(rest.dying) } : {}) } }
       : {}),

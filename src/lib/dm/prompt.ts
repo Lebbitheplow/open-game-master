@@ -113,7 +113,7 @@ import { owedFeatureLines } from "@/lib/dm/owed-feature-lines";
 import { dmSystemText, encounterRulesText, tracksAmmunition, type RuleContext } from "@/lib/dm/prompt-rules";
 import { healthState } from "@/lib/bestiary/health";
 import { fightRosterLine } from "@/lib/dm/foe-carry-logic";
-import { alliesDueLine, alliesRosterLine, allySidesEntry, awayNpcsArrive, type OutWhy } from "@/lib/dm/ally-turn-logic";
+import { alliesDueLine, alliesRosterLine, allySidesEntry, awayNpcsArrive, behindDoorNote, type OutWhy } from "@/lib/dm/ally-turn-logic";
 import { ALL_BROKEN_LINE } from "@/lib/dm/morale-logic";
 import { rollerName } from "@/lib/roll-labels";
 import { tableHazards } from "@/lib/srd/table-hazards";
@@ -220,6 +220,8 @@ export type DmEncounterState = {
   away?: string[];
   // And the NPCs of the party's side it goes on without (issue 1787).
   awayNpcs?: string[];
+  // In the order, and behind a door they come through on their own turn.
+  behindDoor?: string[];
   // What the combatant whose turn it is still has to spend, or null before
   // they have spent anything (src/lib/dm/action-budget.ts).
   turnBudget: string | null;
@@ -1685,6 +1687,9 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
       lines.push(
         `Not at this fight: ${missing.join(", ")}, with no place in the order and no token. No blow, spell or shot crosses to them or from them.${encounter.away?.length ? " When the story brings one here, call request_roll kind=initiative for them." : ""}${encounter.awayNpcs?.length ? ` ${awayNpcsArrive(encounter.awayNpcs)}` : ""}`,
       );
+    }
+    if (encounter.behindDoor?.length) {
+      lines.push(behindDoorNote(encounter.behindDoor));
     }
     lines.push(
       "Enemies (GM-SECRET numbers, never revealed to players; HP and AC are server-authoritative and change only through tool results: pc_attack and the spell tools for the party's blows, enemy_attack for theirs, apply_damage only for harm that is neither an attack nor a spell):",

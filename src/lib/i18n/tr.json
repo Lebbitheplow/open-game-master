@@ -12606,6 +12606,8 @@
     "{name} keeps out of the fighting.": "{name} dövüşün dışında kalıyor.",
     "{name} joins the turn order.": "{name} inisiyatif sırasına giriyor.",
     "{name} is not at this fight.": "{name} bu dövüşte değil.",
+    "{name} is behind a shut door and comes in on their own turn.": "{name} kapalı bir kapının ardında ve kendi sırasında içeri girecek.",
+    "{name} opens the door and comes into the fight.": "{name} kapıyı açıp dövüşe giriyor.",
     "{name} goes for {target}, who is already hurt.": "{name}, zaten yaralı olan {target} hedefine yöneliyor.",
     "{name} goes for {target}, the nearest.": "{name}, en yakın hedef olan {target} üzerine yöneliyor.",
     "The party takes a short rest ({duration})": "Grup kısa dinlenme yapar ({duration})",

@@ -28,6 +28,8 @@ import { storedRace } from "@/lib/npc-race";
 // startArgsSchema checks them again).
 export const openingOptionsSchema = z.object({
   absent: z.union([z.string().max(80), z.array(z.string().max(80)).max(12)]).optional(),
+  // Who comes through a door on their own turn (fight-away-logic.ts).
+  behindDoor: z.union([z.string().max(80), z.array(z.string().max(80)).max(12)]).optional(),
   // Who was ready before the fight began (encounter-open.ts readyForTheFight).
   readied: z.array(z.string().max(80)).max(12).optional(),
   ambush: z.enum(["enemies", "party"]).optional(),
