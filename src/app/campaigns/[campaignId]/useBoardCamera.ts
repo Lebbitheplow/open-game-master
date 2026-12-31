@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { TILE } from "@/app/campaigns/[campaignId]/battleMapCells";
 import { prefersReducedMotion } from "@/lib/effects-mode";
-import { clampZoomTo, fitCamera, minZoomFor } from "@/lib/battlemap/camera-fit";
+import { clampZoomTo, fitCamera, maxZoomFor, minZoomFor } from "@/lib/battlemap/camera-fit";
 import type { CameraEvent } from "@/lib/scene/state";
 
 // Zoom and pan for the live board (docs/vtt-parity-implementation-plan.md
@@ -360,7 +360,7 @@ export function useBoardCamera(
     const m = metrics();
     return m ? fitCamera({ width: m.width, height: m.whole }, { width: boardWidth, height: boardHeight }, cornerToClear(frameRef.current)) : IDENTITY;
   }, [metrics, boardWidth, boardHeight]);
-  const clampZoom = useCallback((zoom: number) => clampZoomTo(zoom, minZoomFor(fit())), [fit]);
+  const clampZoom = useCallback((zoom: number) => clampZoomTo(zoom, minZoomFor(fit()), maxZoomFor(boardWidth)), [fit, boardWidth]);
 
   const zoomAt = useCallback(
     (nextZoom: number, px: number, py: number) => {

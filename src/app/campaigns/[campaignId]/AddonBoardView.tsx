@@ -22,6 +22,7 @@ import {
 } from "@/lib/addons/board-bridge";
 import type { OfferedBoardView } from "@/lib/addons/offered";
 import { normalizeOptionValues } from "@/lib/addons/contracts";
+import { MAX_ZOOM } from "@/lib/battlemap/camera-fit";
 import type { FxEvent } from "@/lib/battlemap/fx-plan";
 import { boardScenery, loadManifests } from "@/lib/battlemap/render/painted";
 import type { TokenIntent } from "@/lib/battlemap/intent";
@@ -307,7 +308,10 @@ export function AddonBoardView({
   useEffect(() => {
     if (!readyAt || !view || !camera || camera.at === sentCamera.current) return;
     sentCamera.current = camera.at;
-    postTo(frame.current, { type: "camera", mode: camera.mode, x: camera.x ?? null, y: camera.y ?? null, zoom: camera.zoom ?? null });
+    // The server's own board goes further in on a wide board; an addon was
+    // promised no more than MAX_ZOOM (docs/addons/extension-points.md).
+    const zoom = camera.zoom === undefined ? null : Math.min(MAX_ZOOM, camera.zoom);
+    postTo(frame.current, { type: "camera", mode: camera.mode, x: camera.x ?? null, y: camera.y ?? null, zoom });
   }, [readyAt, camera, view]);
 
   useLayoutEffect(() => {

@@ -2030,6 +2030,40 @@ const fightInBuilding = {};
   }
 }
 
+// Fights opened for a long shot, per viewport: the archer 120 feet from the
+// goblins on a board of thirty-odd squares, and 200 on one of nearly fifty.
+const wideFight = { near: {}, far: {} };
+{
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    for (const [reach, distanceFeet] of [["near", 120], ["far", 200]]) {
+      const table = campaigns.createCampaign(world.owner.id, {
+        title: `Long Shot ${distanceFeet} (${viewport})`,
+        description: "A table whose fight opened across open ground.",
+        theme: "high-fantasy",
+        maxPlayers: 6,
+        startingLevel: 3,
+        difficulty: "normal",
+        gameSettings: { ttsEnabled: false, dmMode: "human" },
+      });
+      const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+      if ("error" in seated) {
+        throw new Error(`could not seat the player at the long shot table: ${seated.error}`);
+      }
+      campaigns.setCampaignStatus(table.id, "active");
+      sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Tamsin Reed", class: "ranger", level: 3 }));
+      const started = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: world.owner.id }, {
+        name: "start_encounter",
+        args: { enemies: [{ monster: "goblin", count: 2 }], distanceFeet, scene: "field" },
+      });
+      if (!started.ok) {
+        throw new Error(`the long shot table's fight did not start: ${started.error}`);
+      }
+      wideFight[reach][viewport] = table.id;
+    }
+  }
+}
+
 // A person's table where two goblins act before the hero, per viewport
 // (table function audit 2026-10-26, T11 and T09): the goblins win
 // initiative, so the fight opens held for their turns, and the second is
@@ -7821,6 +7855,7 @@ const ids = {
   longOpening,
   storyLanguages,
   fightInBuilding,
+  wideFight,
   enemyTurns,
   takeOut,
   revealTables,
