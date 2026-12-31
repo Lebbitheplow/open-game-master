@@ -405,6 +405,9 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
       // offers the charmed alone, and the engine judges whose charm it is.
       ...(does.kind === "strip_memory" ? { aimHolds: "charmed" } : {}),
     };
+    // The option played: the card's own, else the one a choice made elsewhere
+    // fixes (Lunar Phenomenon releases the phase Lunar Embodiment is in).
+    const played = aim.variant ?? (does.kind === "variants" && fixed ? Object.keys(does.options).find((option) => textKey(option) === textKey(fixed)) : undefined);
     // Controlled Chaos picks one of the two wild magic rolls the surge left.
     if (does.kind === "chaos_pick") {
       card.choice = { arg: "variant", label: t("Surge", { context: "table.hand.pick.surge" }), options: chaosFaces(sheet).map((face) => ({ value: String(face), label: `${face}: ${WILD_SURGE_TABLE[face - 1]?.name ?? "?"}` })) };
@@ -430,6 +433,10 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
         options: Object.entries(does.options)
           .filter(([, option]) => option.does.kind !== "wild_surge" || !option.does.pick || (pendingSurge(sheet) ?? []).includes(option.does.pick) || !pendingSurge(sheet))
           .filter(([, option]) => option.does.kind !== "arcane_shot" || shotsKnown(sheet.features).includes(option.does.option))
+          // The option a choice made elsewhere fixes is the only one the
+          // engine takes (Lunar Phenomenon's phase): the card offered all
+          // three, and sent the first whatever the phase was.
+          .filter(([value]) => !played || value === played)
           .map(([value]) => pickOption(value, t)),
       };
     }
