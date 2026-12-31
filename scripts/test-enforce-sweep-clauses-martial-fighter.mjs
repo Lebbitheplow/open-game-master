@@ -1652,6 +1652,26 @@ const d20sOf = (log) => log.filter((die) => die.sides === 20).map((die) => die.f
     world.patch(friend.id, { pets: [] });
   });
 
+  await test("an ally with no sheet is named by its enemyId, an enemy named there is refused before the use is spent, and a name with no sheet is told what to do", async () => {
+    let [other] = await stage(psi);
+    const foe = await spend(psi, TM, { targetEnemyId: other.id });
+    assert.match(String(foe.error), /is not on .*'s side, so is not willing.*Nothing was spent/);
+    assert.equal(spent(), 0);
+    [other] = await stage(psi);
+    encounters.setEncounterSides(world.encounter().id, { [other.id]: "party" });
+    const asSheet = await spend(psi, TM, { targetCharacterId: other.id });
+    assert.match(String(asSheet.error), /An ally with no sheet goes in targetEnemyId, by its enemyId\. For a pet, name nobody here, and once the use is spent move its token with move_token\. Nothing was spent\./);
+    kit.place(other.id, 12, 5);
+    assert.match(String((await spend(psi, TM, { targetEnemyId: other.id })).error), /is beyond 30 feet of .*Nothing was spent/);
+    assert.equal(spent(), 0);
+    kit.place(other.id, 9, 5);
+    const ally = await spend(psi, TM, { targetEnemyId: other.id });
+    assert.equal(ally.ok, true, ally.error);
+    assert.ok(ally.result.teleport.startsWith(`${kit.enemy(other.id).displayName} moves up to 30 feet by `), ally.result.teleport);
+    assert.equal((await move(other.id, 10, 8)).ok, true, "the ally goes");
+    encounters.setEncounterSides(world.encounter().id, {});
+  });
+
   await test("a use given back by Revert this turn moves nobody, a reverted move is paid for still, and a rewound chapter leaves no move waiting", async () => {
     const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
     const { invokeEngine } = await import("../src/lib/dm/invoke.ts");

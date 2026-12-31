@@ -127,6 +127,19 @@ export function probes(rig, shared) {
       assert.match(String(turned.error), /is not on .*'s side, so is not willing.*Nothing was spent/);
       assert.equal(uses(), 1, "the refused use");
       setEncounterSides(world.encounter().id, {});
+      // An ally with no sheet goes along and carries the ward; an enemy named
+      // the same way is refused, not left behind in silence.
+      const [row] = await stage(lunar(), { others: [ally] });
+      rig.refill(lunar());
+      const refused = await spend(lunar(), "Lunar Phenomenon", { variant: "crescent moon", targetEnemyId: row.id, x: 15, y: 5 });
+      assert.match(String(refused.error), /is not on .*'s side, so is not willing.*Nothing was spent/);
+      assert.equal(uses(), 1, "the use refused for an enemy");
+      setEncounterSides(world.encounter().id, { [row.id]: "party" });
+      const together = await spend(lunar(), "Lunar Phenomenon", { variant: "crescent moon", targetEnemyId: row.id, x: 15, y: 5 });
+      assert.equal(together.ok, true, together.error);
+      assert.ok(Math.abs(kit.token(row.id).x - 15) <= 1, `the ally stands at ${kit.token(row.id).x}`);
+      assert.match(together.result.ward, new RegExp(`Halve the damage ${foe(row).displayName} takes until then`));
+      setEncounterSides(world.encounter().id, {});
     },
     // "and each of you resists all damage until the start of your next turn"
     "lunar-crescent-ward": async () => {

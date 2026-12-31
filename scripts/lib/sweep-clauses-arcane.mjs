@@ -332,11 +332,11 @@ export async function sharedProbes(rig) {
     assert.equal(out.ok, true, `use_resource "${name}": ${String(out.error).slice(0, 200)}`);
   };
   // A gap's shape: with the free use gone, the text's other price buys one more.
-  const buysAnother = (build, name, id, price) => async () => {
+  const buysAnother = (build, name, id, price, args = (foes) => ({ targetEnemyId: foes[0].id })) => async () => {
     const who = holder(build[0], build[1], build[2] ?? 20, build[4] ?? {}, build[3] ?? "");
     const foes = await stage(who, { others: [friend()] });
     drain(who, id);
-    const out = await spend(who, name, { targetEnemyId: foes[0].id });
+    const out = await spend(who, name, args(foes));
     assert.equal(out.ok, true, `with every ${price} still on the sheet: ${String(out.error).slice(0, 200)}`);
   };
   return { friend, mage, drain, freeReactions, uses, rests, movesSomething, hasDoor, buysAnother, scene };

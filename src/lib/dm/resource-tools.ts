@@ -47,7 +47,7 @@ import { isTableGearName } from "@/lib/db/homebrew";
 import { spentSlotRefusal } from "@/lib/dm/cast-rules";
 import { planSwap } from "@/lib/dm/ar-ws-transposition";
 import { creditFeatureTeleport } from "@/lib/dm/feature-teleport";
-import { unwillingBecause, willingWords } from "@/lib/dm/willing-move";
+import { namedToMove, unwillingBecause, willingWords } from "@/lib/dm/willing-move";
 import { planFeatureMove, type Square } from "@/lib/dm/feature-move";
 import { allyReachRefusal } from "@/lib/dm/ally-reach-dra";
 
@@ -944,12 +944,16 @@ export function computeUseResource(
       // handed back as words.
       // The willing creature brought along or swapped with: on the holder's
       // side and not dead (willing-move.ts), asked before anything is paid.
-      const unwilling = (def.effect.along || def.effect.swap) && target.id !== sheet.id ? unwillingBecause(campaign.id, sheet, "sheet", target.id) : null;
+      const other = def.effect.along || def.effect.swap ? namedToMove(campaign.id, sheet, { targetCharacterId: target.id, targetEnemyId: aim?.targetEnemyId }) : null;
+      if (other && "error" in other) {
+        return other;
+      }
+      const unwilling = other ? unwillingBecause(campaign.id, sheet, other.kind, other.id) : null;
       if (unwilling) {
-        return { error: `${unwilling}; ${def.displayName} takes ${willingWords(sheet)}. Nothing was spent.`, refused: "rules" };
+        return { error: `${unwilling}; ${def.displayName} takes ${willingWords(sheet)}, or nobody. Nothing was spent.`, refused: "rules" };
       }
       if (square) {
-        const along = def.effect.along && target.id !== sheet.id ? { refId: target.id, withinFeet: def.effect.along } : null;
+        const along = def.effect.along && other ? { refId: other.id, withinFeet: def.effect.along } : null;
         const move = planFeatureMove(campaign, { refId: sheet.id, square, feet: def.effect.feet, what: def.displayName, teleport: true, along });
         if ("error" in move) {
           return move;
@@ -959,8 +963,8 @@ export function computeUseResource(
       }
       // With a willing creature named, the two change places (Benign
       // Transposition); the plain jump below is left for move_token.
-      if (def.effect.swap && target.id !== sheet.id) {
-        const swap = planSwap(campaign, sheet, target, def.displayName, def.effect.feet);
+      if (def.effect.swap && other) {
+        const swap = planSwap(campaign, sheet, other, def.displayName, def.effect.feet);
         if ("error" in swap) {
           return swap;
         }

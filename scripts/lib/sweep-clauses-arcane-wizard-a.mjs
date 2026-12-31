@@ -218,6 +218,17 @@ export function probes(rig, shared) {
       const { deriveHand } = await import("../../src/lib/battlemap/hand.ts");
       const card = deriveHand(sheet(con()), undefined, {}).find((entry) => entry.name === "Benign Transposition");
       assert.equal(card?.target, "none", `the card's target: ${card?.target}`);
+      // An ally with no sheet, by its enemyId; an enemy named there is refused.
+      const [row] = await stage(con());
+      kit.place(row.id, 9, 5);
+      const foe = await spend(con(), "Benign Transposition", { targetEnemyId: row.id });
+      assert.match(String(foe.error), /is not on .*'s side, so is not willing.*Nothing was spent/, "a swap with an enemy");
+      assert.equal(counter(con(), "sub_benign_transposition").used, 0, "the use refused for an enemy");
+      setEncounterSides(world.encounter().id, { [row.id]: "party" });
+      const traded = await spend(con(), "Benign Transposition", { targetEnemyId: row.id });
+      assert.equal(traded.ok, true, `a swap with an ally on an enemy row: ${traded.error}`);
+      assert.deepEqual([kit.token(con().id).x, kit.token(row.id).x], [9, 5], "the ally and the wizard changed places");
+      setEncounterSides(world.encounter().id, {});
       await stage(con(), { others: [friend()] });
       // The plain jump: 30 feet through the board's teleport, and no farther.
       const jump = await spend(con(), "Benign Transposition");
