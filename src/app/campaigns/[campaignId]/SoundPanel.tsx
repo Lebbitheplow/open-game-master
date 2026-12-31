@@ -49,6 +49,12 @@ const LAYER_REPEAT_HINT: Record<AmbienceLayerName, string> = {
   bed: "Keep playing this room sound until the room changes. Next picks another, which then repeats.",
   music: "Keep playing this song until the music changes. Next picks another, which then repeats.",
 };
+// The same for whoever steers, whose Next and Repeat are the whole table's
+// (issue 1683).
+const TABLE_REPEAT_HINT: Record<AmbienceLayerName, string> = {
+  bed: "Keep the table on this room sound until the room changes. Next picks another for everybody, which then repeats.",
+  music: "Keep the table on this song until the music changes. Next picks another for everybody, which then repeats.",
+};
 const LAYER_REPEAT_LABEL: Record<AmbienceLayerName, string> = { bed: "Repeat the room sound", music: "Repeat the song" };
 
 async function steer(t: T, campaignId: string, body: Record<string, unknown>): Promise<string | null> {
@@ -70,8 +76,9 @@ async function steer(t: T, campaignId: string, body: Record<string, unknown>): P
 
 // One looping layer as the listener sees it: the painting, the cue, the
 // take, and the level slider under it.
-function LayerRow({ layer, ambience }: { layer: AmbienceLayerName; ambience: AmbienceAudio }) {
+function LayerRow({ layer, ambience, steering }: { layer: AmbienceLayerName; ambience: AmbienceAudio; steering: SoundSteering }) {
   const t = useT();
+  const [error, setError] = useState("");
   const cueId = ambience.state[layer];
   const cue = cueId ? cueById(cueId) : null;
   const snapshot = ambience.playing[layer];
@@ -84,10 +91,34 @@ function LayerRow({ layer, ambience }: { layer: AmbienceLayerName; ambience: Amb
   // Repeat only matters where there is another take to move on to: a cue
   // with one take loops it already (issue 1262). Every shipped room has one
   // take, so the Room row shows it only where a table added room takes.
-  const repeatOn = layer === "bed" ? ambience.bedRepeat : ambience.musicRepeat;
+  // Where the table is on one song, the person steering turns Repeat and Next
+  // for everybody; anybody else's are for their own ears.
+  const together = Boolean(ambience.state.songs?.[layer]);
+  const forTable = together && steering.canSteer;
+  const tableRepeats = together && Boolean(ambience.state.repeat?.includes(layer));
+  const repeatOn = forTable ? tableRepeats : layer === "bed" ? ambience.bedRepeat : ambience.musicRepeat;
   const setRepeat = layer === "bed" ? ambience.setBedRepeat : ambience.setMusicRepeat;
-  const canRepeat = takes.length > 1;
-  const repeating = canRepeat && repeatOn;
+  // A table already on repeat leaves a player nothing to repeat for themselves.
+  const canRepeat = takes.length > 1 && (forTable || !tableRepeats);
+  const repeating = takes.length > 1 && (repeatOn || tableRepeats);
+  const send = async (body: Record<string, unknown>) => setError((await steer(t, steering.campaignId, body)) ?? "");
+  const pressRepeat = () => {
+    // Kept as this person's own too: it is what their other tables start from.
+    setRepeat(!repeatOn);
+    if (forTable) {
+      void send({ repeat: { layer, on: !repeatOn } });
+    }
+  };
+  const next = (
+    <button
+      type="button"
+      onClick={() => (forTable ? void send({ next: layer }) : ambience.skip(layer))}
+      className={ui.btnSmall}
+      aria-label={t("Next {layer} take", { layer: t(LAYER_LABEL[layer]).toLowerCase() })}
+    >
+      {t("Next")}
+    </button>
+  );
   return (
     <div className="sound-layer" data-playing={snapshot.playing ? "" : undefined}>
       <div className="flex items-center gap-3">
@@ -108,23 +139,24 @@ function LayerRow({ layer, ambience }: { layer: AmbienceLayerName; ambience: Amb
             ) : null}
           </div>
           <div className="truncate font-display text-base text-amber-100">{cue ? t(cue.label) : t("Silence")}</div>
-          <div className="sound-take truncate">
+          {/* Wrapped on a phone, where the row cut off whose song it is. */}
+          <div className="sound-take break-words sm:truncate">
             {noFile
               ? t("No audio for this cue on this server")
               : snapshot.hushed
                 ? t("Silent while the music plays")
                 : take
-                  ? `${take.title}${takes.length > 1 ? ` · ${t("take {n} of {total}", { n: snapshot.take, total: takes.length })}` : ""}${repeating ? ` · ${t("on repeat")}` : ""}`
+                  ? `${take.title}${takes.length > 1 ? ` · ${t("take {n} of {total}", { n: snapshot.take, total: takes.length })}` : ""}${repeating ? ` · ${t("on repeat")}` : ""}${snapshot.apart ? ` · ${t("just for you")}` : ""}`
                   : cue
                     ? cue.blurb
                     : t("Nothing is playing here.")}
           </div>
         </div>
         {canRepeat ? (
-          <Tooltip content={t(LAYER_REPEAT_HINT[layer])}>
+          <Tooltip content={t((forTable ? TABLE_REPEAT_HINT : LAYER_REPEAT_HINT)[layer])}>
             <button
               type="button"
-              onClick={() => setRepeat(!repeatOn)}
+              onClick={pressRepeat}
               aria-pressed={repeatOn}
               aria-label={t(LAYER_REPEAT_LABEL[layer])}
               data-on={repeatOn ? "" : undefined}
@@ -137,9 +169,11 @@ function LayerRow({ layer, ambience }: { layer: AmbienceLayerName; ambience: Amb
           </Tooltip>
         ) : null}
         {takes.length > 1 ? (
-          <button type="button" onClick={() => ambience.skip(layer)} className={ui.btnSmall} aria-label={t("Next {layer} take", { layer: t(LAYER_LABEL[layer]).toLowerCase() })}>
-            {t("Next")}
-          </button>
+          together ? (
+            <Tooltip content={forTable ? t("The next one, for the whole table.") : t("The next one, just for you. You are back with the table at the next song.")}>{next}</Tooltip>
+          ) : (
+            next
+          )
         ) : null}
       </div>
       <div className="mt-2 flex items-center gap-3">
@@ -157,6 +191,7 @@ function LayerRow({ layer, ambience }: { layer: AmbienceLayerName; ambience: Amb
         />
         <span className="sound-caption w-9 text-right tabular-nums">{Math.round(level * 100)}%</span>
       </div>
+      {error ? <p className="mt-2 text-sm text-red-300">{error}</p> : null}
     </div>
   );
 }
@@ -398,8 +433,8 @@ export function SoundDialog({
         <p className="sound-note text-amber-200">{t("Your browser is holding the sound back until you tap something on the page.")}</p>
       ) : null}
       <div className="mt-4 space-y-3">
-        <LayerRow layer="bed" ambience={ambience} />
-        <LayerRow layer="music" ambience={ambience} />
+        <LayerRow layer="bed" ambience={ambience} steering={steering} />
+        <LayerRow layer="music" ambience={ambience} steering={steering} />
       </div>
       <LibraryNote ambience={ambience} steering={steering} />
       {steering.canSteer ? <Pickers ambience={ambience} steering={steering} /> : null}
