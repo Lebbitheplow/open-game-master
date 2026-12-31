@@ -73,6 +73,12 @@ export type AfterRollWhen = "short" | "hit";
 // watch route's refusal when it can no longer be paid.
 export type AfterRollWatch = { hint: string; button: string; title: string; spentError: string };
 
+// What a row costs a seat with no card, as the settle ranks it: nothing; a
+// die paid only when it turns the roll; a use (the rest); a reroll with few
+// uses, held back; and the feat's points, last.
+export type AfterRollSettleCost = "free" | "if_it_turns" | "use" | "held_back" | "last";
+export const SETTLE_COSTS: readonly AfterRollSettleCost[] = ["free", "if_it_turns", "use", "held_back", "last"];
+
 export type AfterRollRow = {
   id: string;
   // The feature's name as a sheet holds it, and as the card and the logs say it.
@@ -112,9 +118,20 @@ export type AfterRollRow = {
   // Fail-turning, and so applied by the server at the roll for a seat with
   // no card, as a held Bardic Inspiration die is (after-roll-settle.ts, the
   // ruling on issue #1732): only when the roll fails as it stands and the
-  // row would carry it. The ruling's five, and the rows on the holder's own
-  // roll that the same rule covers.
+  // row would carry it. The five of the ruling on issue #1732, and the rows
+  // on the holder's own roll the ruling on issue #1789 added.
   settles?: boolean;
+  // Where it stands among the rows that could carry one roll, of which only
+  // one is spent (the ruling on issue #1789: "rows that cost nothing first,
+  // then rows paid only when they work, then the rest in table order, then
+  // Chronal Shift, and Lucky last"). Unsaid, it is one of the rest.
+  settleCost?: AfterRollSettleCost;
+  // The holder's own rolls it answers on such a seat, where fewer than
+  // `kinds` (Chronal Shift and Lucky: "saves and death saves only").
+  settleKinds?: readonly AfterRollKind[];
+  // Its last use is kept for a death save ("the last luck point is spent
+  // only on a death save").
+  lastForDeath?: boolean;
   // The holder's own use is offered among the helpers' choices, after
   // theirs, where whether its reaction is free is read from the fight
   // (after-roll.ts allyChoicesFor), not with the roller's own options.
@@ -140,6 +157,10 @@ export const AFTER_ROLL_ROWS = [
     whose: "own",
     effect: "extra_d20",
     when: "short",
+    settles: true,
+    settleCost: "last",
+    settleKinds: ["save"],
+    lastForDeath: true,
     label: "Lucky: roll another d20",
     note: "Spend a luck point: roll another d20, then choose which die counts.",
   },
@@ -186,6 +207,9 @@ export const AFTER_ROLL_ROWS = [
     sight: true,
     effect: "reroll",
     when: "short",
+    settles: true,
+    settleCost: "held_back",
+    settleKinds: ["save"],
     watch: {
       hint: "use Chronal Shift on it",
       button: "Roll it again {when}",
@@ -418,6 +442,7 @@ export const AFTER_ROLL_ROWS = [
     module: "mt-mr-offers-logic.ts",
     when: "short",
     settles: true,
+    settleCost: "free",
     label: "Unerring Accuracy: roll it again",
     note: "Once on each of your turns: roll this missed monk-weapon attack again, and the new roll stands.",
   },
@@ -434,6 +459,7 @@ export const AFTER_ROLL_ROWS = [
     module: "mt-mr-offers-logic.ts",
     when: "short",
     settles: true,
+    settleCost: "free",
     label: "Extinction: roll it again",
     note: "Once on each of your turns: roll this missed attack on your Quarry again, and the new roll stands.",
   },
@@ -451,6 +477,7 @@ export const AFTER_ROLL_ROWS = [
     when: "short",
     cardOnly: true,
     settles: true,
+    settleCost: "if_it_turns",
     label: "Homing Strikes: add 1{amount}",
     note: "Roll a Psionic Energy die and add it to this attack roll. The die is spent only if it turns the miss into a hit.",
   },
@@ -468,6 +495,7 @@ export const AFTER_ROLL_ROWS = [
     when: "short",
     cardOnly: true,
     settles: true,
+    settleCost: "if_it_turns",
     label: "Psi-Bolstered Knack: add 1{amount}",
     note: "Roll a Psionic Energy die and add it to this check. The die is spent only if it turns the failure into a success.",
   },
@@ -606,6 +634,7 @@ export const AFTER_ROLL_ROWS = [
     effect: "own",
     module: "mt-fb-runes.ts",
     when: "short",
+    settles: true,
     label: "Prophetic State: roll with advantage",
     note: "Use your reaction (the Storm Rune's prophetic state): this {what} has advantage, one more d20 and the higher kept.",
     otherLabel: "Prophetic State: {name} rolls with advantage",
@@ -843,7 +872,9 @@ export const AFTER_ROLL_OWN_OPTIONS: readonly string[] = AFTER_ROLL_ROWS.flatMap
 export const BARE_REFUSED_ROWS: readonly AfterRollRow[] = (AFTER_ROLL_ROWS as readonly AfterRollRow[]).filter((row) => row.cardOnly && !row.bareDoor);
 // The rows the server applies at the roll for a seat with no card
 // (after-roll-settle.ts), in the order they are tried.
-export const SETTLED_ROWS: readonly AfterRollRow[] = (AFTER_ROLL_ROWS as readonly AfterRollRow[]).filter((row) => row.settles);
+const settleRank = (row: AfterRollRow) => SETTLE_COSTS.indexOf(row.settleCost ?? "use");
+// By what they cost, and in the table's order within one cost (a sort keeps it).
+export const SETTLED_ROWS: readonly AfterRollRow[] = (AFTER_ROLL_ROWS as readonly AfterRollRow[]).filter((row) => row.settles).sort((a, b) => settleRank(a) - settleRank(b));
 
 // The roll's kind in the table's words.
 export function kindOf(rollKind: string): AfterRollKind | null {

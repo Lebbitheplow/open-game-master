@@ -3,6 +3,7 @@
 // player answers a parked roll on and the after-the-roll choice
 // (src/lib/dm/after-roll.ts).
 
+import { luckRodeThrow } from "@/lib/dm/after-roll-logic";
 import {
   getDmTurn,
   getLatestDmTurnId,
@@ -162,7 +163,7 @@ function landOne(campaign: Campaign, pending: PendingRoll, thrown: RollResult, l
     attacker && pending.attack && !decides
       ? settleRows(campaign, attacker, settleAttackDie(campaignId, attacker, thrown, parkedTargetAc(campaignId, pending.attack)), { kind: "attack", ac: parkedTargetAc(campaignId, pending.attack), critRange: pending.attack.critRange ?? 20, advantage: pending.advantage, elvenAccuracy: (pending.attack as AttackRecord).elvenAccuracy === true, swing: pending.attack as AttackRecord }, settledLines)
       : roller && pending.dc !== null && !waits
-        ? settleRows(campaign, roller, heldDieWaits(roller, pending.dc) ? settleHeldDie(campaignId, roller.id, thrown, pending.dc) : thrown, { kind: pending.kind, dc: pending.dc, check: { skill: pending.kind === "skill_check" ? rollSkill(asCard) : null, tool: pending.carry?.tool }, save: pending.kind === "saving_throw" ? rollAbility(asCard) : null }, settledLines)
+        ? settleRows(campaign, roller, heldDieWaits(roller, pending.dc) ? settleHeldDie(campaignId, roller.id, thrown, pending.dc) : thrown, { kind: pending.kind, dc: pending.dc, check: { skill: pending.kind === "skill_check" ? rollSkill(asCard) : null, tool: pending.carry?.tool }, save: pending.kind === "saving_throw" ? rollAbility(asCard) : null, luckRode: luckRodeThrow(pending.expression, pending.advantage) }, settledLines)
         : thrown;
   if (outcome !== thrown) {
     // The server threw that die: the roll is no longer the player's alone.

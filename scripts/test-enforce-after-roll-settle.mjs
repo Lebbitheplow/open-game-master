@@ -81,27 +81,26 @@ async function save(dc, faces, more = {}, who = hero) {
   return out;
 }
 
-// The ruling named five; the others are the rows the same rule covers on the
-// holder's own failed roll (after-roll-settle.ts says why Chronal Shift is none).
+// The five the ruling on issue #1732 named, each chosen on the card.
 const RULED = ["guided_strike", "master_duelist", "flash_of_genius", "favored_by_the_gods", "psi_knack"];
-const SAME_RULE = ["unerring_accuracy", "extinction", "homing_strikes", "draconic_presence", "saving_face", "lucky_footwork", "inspired_ingenuity"];
 
-await check("The table names the rows the server applies: the ruling's five and the seven the same rule covers, in the table's order, the five first; not Touch of Death, Lucky or Chronal Shift.", () => {
+await check("The table names the rows the server applies: the five of the ruling on issue #1732 and those of the ruling on issue #1789, by what each costs; not Touch of Death, which rides the damage.", () => {
   const ids = table.SETTLED_ROWS.map((row) => row.id);
-  assert.deepEqual(ids, ["guided_strike", "master_duelist", "flash_of_genius", "favored_by_the_gods", "unerring_accuracy", "extinction", "homing_strikes", "psi_knack", "draconic_presence", "saving_face", "lucky_footwork", "inspired_ingenuity"]);
-  assert.deepEqual([...ids].sort(), [...RULED, ...SAME_RULE].sort());
+  assert.deepEqual(ids, [
+    "unerring_accuracy", "extinction",
+    "homing_strikes", "psi_knack",
+    "guided_strike", "master_duelist", "flash_of_genius", "favored_by_the_gods", "draconic_presence", "prophetic_state", "saving_face", "lucky_footwork", "inspired_ingenuity",
+    "chronal_shift",
+    "lucky",
+  ]);
   for (const row of table.SETTLED_ROWS) {
     assert.equal(row.when, "short", `${row.id}: fail-turning`);
     assert.notEqual(row.whose, "other", `${row.id}: the holder's own roll`);
     if (RULED.includes(row.id)) assert.ok(row.cardOnly, `${row.id}: chosen on the card`);
-    else assert.equal(row.whose, "own", `${row.id}: never another's roll`);
   }
-  // No row of the ruling's five is on the same kind of roll after one of the others: none loses a roll to them.
-  const firstOther = ids.findIndex((id) => SAME_RULE.includes(id));
-  for (const id of RULED.filter((ruled) => ids.indexOf(ruled) > firstOther)) {
-    const row = table.afterRollRow(id);
-    assert.ok(ids.slice(firstOther, ids.indexOf(id)).every((other) => !table.afterRollRow(other).kinds.some((kind) => row.kinds.includes(kind))), `${id} stands behind no row on its kind of roll`);
-  }
+  assert.deepEqual(table.afterRollRow("lucky").settleKinds, ["save"]);
+  assert.deepEqual(table.afterRollRow("chronal_shift").settleKinds, ["save"]);
+  assert.ok(!ids.includes("touch_of_death") && !ids.includes("combat_inspiration"));
 });
 
 await check("Guided Strike on an agent's seat: applied to the miss the 10 turns, the use spent and the result saying so; kept on a hit, a hopeless miss and a natural 1.", async () => {
@@ -1014,6 +1013,144 @@ await check("The wider doors for the rows that read the save or the check: Lucky
   } finally {
     await hold(false);
   }
+});
+
+// ---- The ruling on issue #1789: Lucky, Chronal Shift, the prophetic state, and the order ----
+const LUCKY = { feats: ["Lucky"], features: [], resources: { luck_points: { max: 3, used: 0 } } };
+const SHIFT = { features: [feature("Chronal Shift")], resources: { sub_chronal_shift: { max: 2, used: 0 } } };
+const { rollDeathSave } = await import("../src/lib/dm/death.ts");
+// A death save of somebody down, with what they hold: successes, failures.
+const dies = (who, patch, faces) => {
+  world.patch(who.id, { ...patch, currentHp: 0, conditions: ["unconscious"], deathSaves: { successes: 0, failures: 0, stable: false, dead: false } });
+  world.dice(...faces);
+  rollDeathSave(world.campaign(), who.id);
+  world.clearDice();
+  const { successes, failures } = world.sheet(who.id).deathSaves;
+  return [successes, failures];
+};
+const upAgain = (who) => world.patch(who.id, { currentHp: 44, conditions: [], conditionMeta: {}, deathSaves: null, feats: [], features: [], resources: {} });
+const wisdom = async (dc, faces, who = hero) => {
+  world.dice(...faces);
+  const out = await world.invoke("request_roll", { characterId: who.id, kind: "ability_check", ability: "wis", dc, reason: "the trail" });
+  world.clearDice();
+  assert.equal(out.ok, true, out.error);
+  return out;
+};
+
+await check("Lucky on an agent's seat: a failed save a fresh d20 could carry, never an attack or a check; the last luck point only on a death save, a natural 1 included.", async () => {
+  const revoke = asAgentSeat();
+  await kit.endFight();
+  world.patch(hero.id, { conditions: [], conditionMeta: {}, ...LUCKY });
+  const turned = await save(12, [5, 15]);
+  assert.equal(turned.result.success, true, "5 fails DC 12; one more d20, the 15 kept");
+  assert.equal(used("luck_points"), 1);
+  assert.deepEqual(lines(turned), [`${world.sheet(hero.id).name}: Lucky turned the failed save: one more d20 and the higher kept, 5 became 15, luck points 2/3 left`]);
+  const still = await save(12, [5, 3]);
+  assert.equal(still.result.success, false);
+  assert.equal(used("luck_points"), 2);
+  assert.match(lines(still)[0], /Lucky was spent on the failed save and it still fails: one more d20 and the higher kept, 5 became 5, luck points 1\/3 left$/);
+  const last = await save(12, [5]);
+  assert.equal(used("luck_points"), 2, "the last luck point is kept for a death save");
+  assert.deepEqual(lines(last), []);
+  world.patch(hero.id, LUCKY);
+  assert.deepEqual(lines(await wisdom(12, [5])), [], "a check stays with luck: true on the call");
+  const hopeless = await save(30, [5]);
+  assert.deepEqual(lines(hopeless), [], "a save no d20 could carry");
+  const enemy = await stage(LUCKY);
+  const miss = await swing(enemy, [2]);
+  assert.equal(hit(miss), false, "an attack stays with luck: true on the call");
+  assert.equal(used("luck_points"), 0);
+  await kit.endFight();
+  revoke();
+
+  // The last point, on a companion's death save.
+  const one = { ...LUCKY, resources: { luck_points: { max: 3, used: 2 } } };
+  assert.deepEqual(dies(mate, one, [4, 12]), [1, 0], "a 4 fails; the last point's d20 is a 12");
+  assert.equal(used("luck_points", mate), 3);
+  assert.deepEqual(dies(mate, one, [1, 12]), [1, 0], "a natural 1: Lucky replaces the die");
+  assert.equal(used("luck_points", mate), 3);
+  assert.deepEqual(dies(mate, one, [12]), [1, 0], "a success keeps it");
+  assert.equal(used("luck_points", mate), 2);
+  upAgain(mate);
+});
+
+await check("Chronal Shift on an agent's seat: the wizard's own failed save or death save is rolled again for a use and the reaction; never a check or an attack.", async () => {
+  const revoke = asAgentSeat();
+  await kit.endFight();
+  world.patch(hero.id, { conditions: [], conditionMeta: {}, feats: [], ...SHIFT });
+  const turned = await save(12, [5, 15]);
+  assert.equal(turned.result.success, true);
+  assert.equal(used("sub_chronal_shift"), 1);
+  assert.deepEqual(lines(turned), [`${world.sheet(hero.id).name}: Chronal Shift turned the failed save: rolled again, 5 became 15, 1/2 left`]);
+  assert.deepEqual(lines(await wisdom(12, [5])), [], "a check is not answered");
+  assert.equal(used("sub_chronal_shift"), 1);
+  const enemy = await stage(SHIFT);
+  const miss = await swing(enemy, [2]);
+  assert.equal(hit(miss), false, "an attack is not answered");
+  assert.equal(used("sub_chronal_shift"), 0);
+  await kit.endFight();
+  revoke();
+  assert.deepEqual(dies(mate, SHIFT, [4, 12]), [1, 0], "a companion's death save");
+  assert.equal(used("sub_chronal_shift", mate), 1);
+  upAgain(mate);
+});
+
+await check("The Storm Rune's prophetic state on a companion's own failed roll: one more d20 for the reaction, on an attack as on a save.", async () => {
+  const enemy = await stage({ conditions: ["prophetic state"] }, 15, mate);
+  const turned = await swing(enemy, [5, 15, 4], mate);
+  assert.equal(hit(turned), true, "5 + 6 misses AC 15; one more d20, the 15 kept");
+  assert.ok(world.encounter().reactionsUsed.includes(mate.id), "the reaction");
+  assert.deepEqual(lines(turned), ["Mate: Prophetic State turned the miss: one more d20 and the higher kept, 11 became 21, their reaction is spent"]);
+  const none = await swing(enemy, [5], mate);
+  assert.equal(hit(none), false, "the reaction is gone");
+  await kit.endFight();
+  world.patch(mate.id, { conditions: ["prophetic state"], conditionMeta: {} });
+  const saved = await save(12, [5, 15], {}, mate);
+  assert.equal(saved.result.success, true);
+  world.patch(mate.id, { conditions: [], conditionMeta: {} });
+});
+
+await check("The order on one roll is what each row costs: nothing, then a die paid only if it turns the roll, then the rest in the table's order, then Chronal Shift, and Lucky last; one row a roll.", async () => {
+  const both = (...held) => ({ feats: held.flatMap((entry) => entry.feats ?? []), features: held.flatMap((entry) => entry.features ?? []), resources: Object.assign({}, ...held.map((entry) => entry.resources)) });
+  // The rest before Chronal Shift, and Chronal Shift before Lucky, on a save.
+  const revoke = asAgentSeat();
+  await kit.endFight();
+  world.patch(hero.id, { conditions: [], conditionMeta: {}, ...both(FAVORED, SHIFT, LUCKY) });
+  await save(12, [8, 2, 2]);
+  assert.deepEqual([used("sub_favored_by_the_gods"), used("sub_chronal_shift"), used("luck_points")], [1, 0, 0], "Favored by the Gods is one of the rest");
+  await save(12, [5, 15]);
+  assert.deepEqual([used("sub_chronal_shift"), used("luck_points")], [1, 0], "then Chronal Shift, before Lucky");
+  world.patch(hero.id, both(LUCKY, { resources: { sub_chronal_shift: { max: 2, used: 2 } }, features: SHIFT.features }));
+  await save(12, [5, 15]);
+  assert.equal(used("luck_points"), 1, "and Lucky when nothing else is left");
+  revoke();
+  // A die paid only if it turns the roll, before a use: Homing Strikes before Guided Strike.
+  const blade = party().find((entry) => entry.name === "Blade");
+  asAgentSeat(blade);
+  world.patch(blade.id, { features: [...world.sheet(blade.id).features, ...GUIDED.features], resources: { ...world.sheet(blade.id).resources, ...GUIDED.resources, sub_psionic_energy: { ...world.sheet(blade.id).resources.sub_psionic_energy, used: 0 } } });
+  const enemy = await field(blade, 13);
+  const turned = await strike(blade, enemy, [3, 5, 2, 2, 2, 2, 2, 2, 2], { weapon: "psychic blade" });
+  assert.equal(hit(turned), true);
+  assert.deepEqual([used("sub_psionic_energy", blade), used("channel_divinity", blade)], [1, 0], "the die, and Guided Strike kept");
+  // What costs nothing before a use: Unerring Accuracy before Guided Strike.
+  const master = party().find((entry) => entry.name === "Kensei");
+  asAgentSeat(master);
+  world.patch(master.id, { features: [...world.sheet(master.id).features, ...GUIDED.features], resources: { ...world.sheet(master.id).resources, ...GUIDED.resources } });
+  const foe = await field(master, 18);
+  const again = await strike(master, foe, [2, 15, 4], { weapon: "Longsword" });
+  assert.equal(hit(again), true);
+  assert.equal(used("channel_divinity", master), 0, "the reroll costs nothing and goes first");
+  const second = await strike(master, foe, [2, 4], { weapon: "Longsword" });
+  assert.equal(hit(second), true, "the turn's reroll is gone: 11 and Guided Strike's 10");
+  assert.equal(used("channel_divinity", master), 1);
+  await kit.endFight();
+  // The table says the same of every row: by cost, and in its own order within one.
+  const cost = (row) => table.SETTLE_COSTS.indexOf(row.settleCost ?? "use");
+  const at = (row) => table.AFTER_ROLL_ROWS.findIndex((entry) => entry.id === row.id);
+  table.SETTLED_ROWS.slice(1).forEach((row, index) => {
+    const before = table.SETTLED_ROWS[index];
+    assert.ok(cost(before) < cost(row) || (cost(before) === cost(row) && at(before) < at(row)), `${before.id} before ${row.id}`);
+  });
 });
 
 world.close();
