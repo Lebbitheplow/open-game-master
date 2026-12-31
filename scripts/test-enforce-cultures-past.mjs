@@ -314,6 +314,15 @@ await test("a culture whose entry is the GM's alone, and a homeland or home kept
   setLocationHidden(world.campaignId, idOf(ford), false);
 });
 
+await test("a homeland the world no longer holds to is told to nobody at the table, nor whose subject it made them", async () => {
+  const found = async () => JSON.stringify((await handleSearchLore(world.campaignId, JSON.stringify({ query: "Mira" }))).results);
+  ties(link(orrin, reed, "ruled by"), link(mira, orrin, "homeland is"));
+  assert.match(await found(), /Homeland: Orrin\. A subject of The Reed Clan/);
+  set(orrin, { canon: "retired" });
+  assert.doesNotMatch(await found(), /Homeland: |A subject of/);
+  set(orrin, { canon: "canon" });
+});
+
 // A tracked Cast member's line has always carried up to four of their ties,
 // in the links' own words (src/lib/dm/world-prompt.ts). The new words ride
 // there as any link does, within that cap; nothing else is added.

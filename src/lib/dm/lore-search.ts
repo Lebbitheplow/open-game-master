@@ -355,7 +355,8 @@ function worldForgeCandidates(campaignId: string, category: string): LoreCandida
   // whose subject they are (the factions design, step 5): facts no field or
   // article says, told only to a search that finds the entry. What the world
   // does not know (a hidden tie, a ruler nobody has heard of, a culture's
-  // entry or a place kept from the players) is a secret.
+  // entry or a place kept from the players) is a secret, and a land that is
+  // retired is history the world no longer holds to, so it is not told.
   const secretly = (said: string) => (said ? `(secretly: ${said})` : "");
   let facts: { linksFrom: Map<string, typeof doc.links>; cultures: Map<string, (typeof entities)[number]>; names: Map<string, string>; places: Map<string, (typeof entities)[number]> } | null = null;
   const belongs = (entity: (typeof entities)[number]): string => {
@@ -374,8 +375,8 @@ function worldForgeCandidates(campaignId: string, category: string): LoreCandida
     const land = places.get(String(from ?? ""));
     const seat = places.get(String(subjectByHomeland ?? subjectByHome ?? ""));
     const unknown = (place: typeof land) => Boolean(place?.table.hidden && !place.table.visited && !place.table.here);
-    const homeland = from ? `Homeland: ${from}.` : "";
-    const subject = subjectSentence(entity.table);
+    const homeland = land && canonAdmits(land.entry.canon, "play") ? `Homeland: ${from}.` : "";
+    const subject = seat && canonAdmits(seat.entry.canon, "play") ? subjectSentence(entity.table) : "";
     return [
       culture.open,
       secretly(culture.secret),
