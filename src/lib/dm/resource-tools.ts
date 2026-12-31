@@ -47,6 +47,7 @@ import { isTableGearName } from "@/lib/db/homebrew";
 import { spentSlotRefusal } from "@/lib/dm/cast-rules";
 import { planSwap } from "@/lib/dm/ar-ws-transposition";
 import { creditFeatureTeleport } from "@/lib/dm/feature-teleport";
+import { unwillingBecause, willingWords } from "@/lib/dm/willing-move";
 import { planFeatureMove, type Square } from "@/lib/dm/feature-move";
 import { allyReachRefusal } from "@/lib/dm/ally-reach-dra";
 
@@ -940,6 +941,12 @@ export function computeUseResource(
       // the feature brings along with it (Misty Wanderer: "bringing a
       // willing creature within 5 feet along"). Before this the step was
       // handed back as words.
+      // The willing creature brought along or swapped with: on the holder's
+      // side and not dead (willing-move.ts), asked before anything is paid.
+      const unwilling = (def.effect.along || def.effect.swap) && target.id !== sheet.id ? unwillingBecause(campaign.id, sheet, "sheet", target.id) : null;
+      if (unwilling) {
+        return { error: `${unwilling}; ${def.displayName} takes ${willingWords(sheet)}. Nothing was spent.`, refused: "rules" };
+      }
       if (square) {
         const along = def.effect.along && target.id !== sheet.id ? { refId: target.id, withinFeet: def.effect.along } : null;
         const move = planFeatureMove(campaign, { refId: sheet.id, square, feet: def.effect.feet, what: def.displayName, teleport: true, along });

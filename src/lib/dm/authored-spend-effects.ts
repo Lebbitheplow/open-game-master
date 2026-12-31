@@ -72,6 +72,7 @@ import { namedOption, type ToolError } from "@/lib/dm/tool-errors";
 import { textKey, words } from "@/lib/language/text-logic";
 import { creatureTypeOf } from "@/lib/bestiary/creature-type";
 import { creditFeatureTeleport } from "@/lib/dm/feature-teleport";
+import { unwillingBecause, willingWords } from "@/lib/dm/willing-move";
 import { arcaneShot } from "@/lib/dm/mt-fb-arcane-shot";
 import { echoSpend } from "@/lib/dm/mt-fb-echo";
 import { mindSpend } from "@/lib/dm/scribe-mind";
@@ -655,12 +656,30 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
       return "error" in saved ? saved : { result: { area: does.area, ...saved.result } };
     }
     case "teleport": {
-      // "A willing creature you touch" (Hidden Paths): one named must stand
-      // within 5 feet, refused before the use is paid.
-      // One moved by the mind (Telekinetic Movement) need not be touched.
-      const touchedOne = does.touched === true && ctx.args.targetCharacterId ? getSheetById(ctx.args.targetCharacterId) : null;
-      if (touchedOne && touchedOne.id !== sheet.id && ctx.encounter && !withinFeet(ctx.encounter.id, sheet.id, touchedOne.id, 5)) {
-        return { error: `${touchedOne.name} is beyond ${sheet.name}'s touch (5 feet); ${ctx.spend.name} moves a creature they touch. Nothing was spent.`, refused: "rules" };
+      // "A willing creature you touch" (Hidden Paths) or one moved by the
+      // mind (Telekinetic Movement, within 30 feet and seen): the one named
+      // is asked for before the use is paid (willing-move.ts), and never the
+      // holder ("other than yourself"; Hidden Paths' own option moves them).
+      const reach = does.touched === true ? 5 : (does.withinFt ?? 0);
+      const named = does.touched && ctx.args.targetCharacterId ? getSheetById(ctx.args.targetCharacterId) : null;
+      if (does.touched && ctx.args.targetCharacterId) {
+        const other = named && named.campaignId === campaign.id && named.id !== sheet.id ? named : null;
+        const unwilling = other ? unwillingBecause(campaign.id, sheet, "sheet", other.id) : `${ctx.spend.name} does not move ${named?.id === sheet.id ? sheet.name : "a creature that is not at this table"}`;
+        if (unwilling || !other) {
+          return { error: `${unwilling}; ${ctx.spend.name} moves ${willingWords(sheet)}. Nothing was spent.`, refused: "rules" };
+        }
+        if (reach && ctx.encounter && !withinFeet(ctx.encounter.id, sheet.id, other.id, reach)) {
+          return {
+            error: does.touched === true
+              ? `${other.name} is beyond ${sheet.name}'s touch (5 feet); ${ctx.spend.name} moves a creature they touch. Nothing was spent.`
+              : `${other.name} is beyond ${reach} feet of ${sheet.name}; ${ctx.spend.name} moves a creature within ${reach} feet. Nothing was spent.`,
+            refused: "rules",
+          };
+        }
+        const unseen = does.sight && ctx.encounter ? unseenBecause(ctx.encounter.id, sheet, other, { hidden: false }) : null;
+        if (unseen) {
+          return { error: `${sheet.name} cannot see ${other.name} (${unseen}); ${ctx.spend.name} moves a creature they can see. Nothing was spent.`, refused: "rules" };
+        }
       }
       // A willing creature within reach goes too (Crescent Moon), asked
       // before anything moves (ar-ws-lunar-phenomenon.ts).
@@ -674,14 +693,21 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
         return jump;
       }
       if (!jump) {
-        creditFeatureTeleport(sheet.id, ctx.spend.name, does.feet);
+        // The credit remembers who it moves (feature-teleport.ts): the one
+        // named, or with none named a willing creature in the feature's reach.
+        creditFeatureTeleport(
+          sheet.id,
+          ctx.spend.name,
+          does.feet,
+          does.touched ? { who: "other", ...(named ? { only: named.id } : {}), ...(reach ? { withinFt: reach } : {}), ...(does.sight ? { sight: true } : {}) } : undefined,
+        );
       }
       const move = `move_token, teleport true, spell "${ctx.spend.name}" and casterCharacterId ${sheet.id}`;
       const moved = jump
         ? jump.result
         : {
             teleport: does.touched
-              ? `A willing creature ${does.touched === "mind" ? `moves up to ${does.feet} feet by ${sheet.name}'s mind alone, untouched` : `${sheet.name} touches moves up to ${does.feet} feet`}${does.note ? ` (${does.note})` : ""}: if a battle map is live, move its token with ${move}.`
+              ? `${named ? named.name : `A willing creature (on ${sheet.name}'s side, not ${sheet.name}, not dead)`}${does.touched === "mind" ? ` moves up to ${does.feet} feet by ${sheet.name}'s mind alone, untouched` : `${named ? `, whom ${sheet.name} touches,` : ` ${sheet.name} touches`} moves up to ${does.feet} feet`}${does.note ? ` (${does.note})` : ""}: if a battle map is live, move its token with ${move}.`
               : `${sheet.name} moves up to ${does.feet} feet${does.note ? `, ${does.note}` : ""}: if a battle map is live, move their token with ${move}.`,
           };
       const along = companion.sheet && does.companionFt ? { companion: companionGoes(ctx, companion.sheet, does.companionFt, does.feet) } : {};

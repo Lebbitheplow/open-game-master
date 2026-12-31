@@ -401,6 +401,13 @@ export const RANGER = {
     const out = await rig.spend(who, "Misty Wanderer", { x: 11, y: 5, targetCharacterId: friend.id });
     const state = { budget: rig.budget(), who: [rig.kit.token(who.id).x, rig.kit.token(who.id).y], friend: [rig.kit.token(friend.id).x, rig.kit.token(friend.id).y], slots: brief(rig.world.sheet(who.id).spellcasting.slots) === slotsBefore };
     rig.note("misty", [out.ok, out.error, brief(out.result), state]);
+    // "A willing creature" (issue 1773): a dead one is a body and is not
+    // brought along, and nothing is spent.
+    await rig.fight(who);
+    rig.kit.place(friend.id, 6, 5);
+    rig.world.patch(friend.id, { currentHp: 0, deathSaves: { successes: 0, failures: 3, dead: true } });
+    const body = await rig.spend(who, "Misty Wanderer", { x: 11, y: 5, targetCharacterId: friend.id });
+    const bodyState = [String(body.error), rig.kit.token(who.id).x];
     rig.reset();
     const facts = await rig.counterFacts("ranger", "Fey Wanderer", 15, "sub_misty_wanderer");
     return {
@@ -410,7 +417,11 @@ export const RANGER = {
       },
       teleport: () => assert.deepEqual(state.who, [11, 5], `the ranger stands at ${state.who}, from (5,5): the use is spent and the step is handed back (${brief(out.result, 160)})`),
       "bonus-action": () => assert.ok(state.budget?.bonusUsed === true, `misty step is a bonus action, and the use cost ${brief(state.budget, 120)}`),
-      along: () => assert.ok(Math.max(Math.abs(state.friend[0] - 11), Math.abs(state.friend[1] - 5)) <= 1, `the willing creature beside the ranger stands at ${state.friend}`),
+      along: () => {
+        assert.ok(Math.max(Math.abs(state.friend[0] - 11), Math.abs(state.friend[1] - 5)) <= 1, `the willing creature beside the ranger stands at ${state.friend}`);
+        assert.match(bodyState[0], /is dead: a body is an object.*Nothing was spent/, "a dead creature brought along");
+        assert.equal(bodyState[1], 5, "the refused step moved the ranger");
+      },
       uses: () => assert.equal(facts.max, wis(15), `${facts.max} uses at 15th level (Wisdom +${wis(15)}, proficiency +5)`),
       "long-rest": () => assert.deepEqual([facts.afterShort, facts.afterLong], [facts.max, 0]),
     };

@@ -42,6 +42,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { toolError, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { takeFeatureTeleport } from "@/lib/dm/feature-teleport";
+import { unaskedPiece } from "@/lib/dm/willing-move";
 import { unknownEnemyRef } from "@/lib/dm/enemy-damage";
 import { afterMoveLeashes } from "@/lib/dm/condition-leash";
 import { swallowWalk } from "@/lib/dm/swallow";
@@ -131,7 +132,7 @@ export function payForTeleport(
       return unknownSheetRef("casterCharacterId", args.casterCharacterId, sheets);
     }
     // A class feature's spend paid for it already (src/lib/dm/feature-teleport.ts).
-    if (takeFeatureTeleport(caster.id, spell)) {
+    if (takeFeatureTeleport(caster.id, spell, token.refId, unaskedPiece(token))) {
       return null;
     }
     const facts = spellFactsFor(spell);
