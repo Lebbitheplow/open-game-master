@@ -112,7 +112,8 @@ export type AfterRollRow = {
   // Fail-turning, and so applied by the server at the roll for a seat with
   // no card, as a held Bardic Inspiration die is (after-roll-settle.ts, the
   // ruling on issue #1732): only when the roll fails as it stands and the
-  // row would carry it.
+  // row would carry it. The ruling's five, and the rows on the holder's own
+  // roll that the same rule covers.
   settles?: boolean;
   // The holder's own use is offered among the helpers' choices, after
   // theirs, where whether its reaction is free is read from the fight
@@ -416,6 +417,7 @@ export const AFTER_ROLL_ROWS = [
     effect: "own",
     module: "mt-mr-offers-logic.ts",
     when: "short",
+    settles: true,
     label: "Unerring Accuracy: roll it again",
     note: "Once on each of your turns: roll this missed monk-weapon attack again, and the new roll stands.",
   },
@@ -431,6 +433,7 @@ export const AFTER_ROLL_ROWS = [
     effect: "own",
     module: "mt-mr-offers-logic.ts",
     when: "short",
+    settles: true,
     label: "Extinction: roll it again",
     note: "Once on each of your turns: roll this missed attack on your Quarry again, and the new roll stands.",
   },
@@ -447,6 +450,7 @@ export const AFTER_ROLL_ROWS = [
     module: "mt-mr-offers-logic.ts",
     when: "short",
     cardOnly: true,
+    settles: true,
     label: "Homing Strikes: add 1{amount}",
     note: "Roll a Psionic Energy die and add it to this attack roll. The die is spent only if it turns the miss into a hit.",
   },
@@ -480,6 +484,7 @@ export const AFTER_ROLL_ROWS = [
     effect: "own",
     module: "mt-mr-offers-logic.ts",
     when: "short",
+    settles: true,
     label: "Draconic Presence: roll it again",
     note: "Use your reaction to roll this check again; the new roll stands. Once it turns a failure into a success, it waits for a long rest.",
   },
@@ -621,6 +626,7 @@ export const AFTER_ROLL_ROWS = [
     effect: "own",
     module: "lineage-after-roll.ts",
     when: "short",
+    settles: true,
     watch: {
       hint: "add +1 for each ally you see to a roll of yours that falls short",
       button: "Use Saving Face {when}",
@@ -642,6 +648,7 @@ export const AFTER_ROLL_ROWS = [
     effect: "own",
     module: "lineage-after-roll.ts",
     when: "short",
+    settles: true,
     watch: {
       hint: "add 1d4 to your Dexterity save if it fails",
       button: "Add 1d4 {when}",
@@ -665,6 +672,7 @@ export const AFTER_ROLL_ROWS = [
     effect: "own",
     module: "lineage-after-roll.ts",
     when: "short",
+    settles: true,
     watch: {
       hint: "make a low d20 on your check count as a 10",
       button: "Make the d20 a 10 {when}",

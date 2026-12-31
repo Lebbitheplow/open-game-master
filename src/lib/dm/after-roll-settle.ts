@@ -8,8 +8,14 @@
 //
 // The rows are the table's own (after-roll-table.ts `settles`): Guided
 // Strike, Master Duelist, Flash of Genius on the holder's own roll, Favored
-// by the Gods and Psi-Bolstered Knack. Touch of Death adds damage to a hit and
-// has no "fails as it stands" test, so it is no row of these.
+// by the Gods and Psi-Bolstered Knack, the ruling's five; then the rows the
+// same rule covers and the ruling did not name, each on the holder's own roll:
+// Unerring Accuracy, Extinction, Homing Strikes, Draconic Presence, Saving
+// Face, Lucky Footwork and Inspired Ingenuity. Touch of Death adds damage to a
+// hit and has no "fails as it stands" test, so it is no row of these. Chronal
+// Shift is none either: it stands before the five in the table, so its
+// uncertain reroll would take a miss from Guided Strike's sure +10, and its
+// two uses are as much for another creature's roll as for the wizard's own.
 //
 // One rule each:
 //   - only a seat nobody presses a card for (after-roll.ts playedByPerson):
@@ -22,7 +28,13 @@
 //     (forced-save.ts settleHeldDie), and a row only if the roll still fails;
 //   - of two rows that could carry it, the first in the table's order, and
 //     one a roll: a second is not spent after the first;
-//   - a roll behind the screen settles as one in the open does.
+//   - a roll behind the screen settles as one in the open does;
+//   - a row is asked for as the card asks for it, by the card's own
+//     functions, so the two cannot disagree: the rows that read the weapon,
+//     the turn and the target get the attack's record where the card gets it
+//     (a pc_attack's swing; an opportunity attack and a swing at an object
+//     carry none, on the card as here), and the lineages' rows count the
+//     allies in sight as the card does (lineage-after-roll.ts).
 //
 // What it did is one line on the answer of the call that rolled, as
 // `settledOnRoll`, whoever made that call: the console, an agent or the AI's
@@ -38,16 +50,27 @@ import { afterThisCall } from "@/lib/dm/ar-ws-after-call";
 import { playedByPerson, reactionFreeFor, spendAfterRoll } from "@/lib/dm/after-roll";
 import { afterAttackOptions, afterRollOptions, attackHits, helperOption, CHANNEL_DIVINITY, type AfterRollId } from "@/lib/dm/after-roll-logic";
 import { SETTLED_ROWS, kindOf, type AfterRollRow } from "@/lib/dm/after-roll-table";
+import type { AttackRecord } from "@/lib/dm/attack-record";
 import { canReactNow } from "@/lib/dm/chronal-shift";
-import { mrSpendAfterRoll } from "@/lib/dm/mt-mr-offers";
+import { lineageChoicesFor, spendLineageAfterRoll } from "@/lib/dm/lineage-after-roll";
+import { isLineageAfterRoll } from "@/lib/dm/lineage-after-roll-logic";
+import { mrSpendAfterRoll, swingFacts } from "@/lib/dm/mt-mr-offers";
 import { PSIONIC_ENERGY, type MrCheck } from "@/lib/dm/mt-mr-offers-logic";
 import { computeSheetDerived } from "@/lib/srd";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
+import type { Ability } from "@/lib/srd/authored-effects-types";
+
+// The attack as its record says it: the weapon and the creature attacked.
+export type SettledSwing = Pick<AttackRecord, "weapon" | "base" | "unarmed"> & { targetEnemyId?: string };
 
 export type SettledRoll =
-  | { kind: "attack"; ac: number; critRange?: number; advantage?: string; elvenAccuracy?: boolean }
-  // `check`: the skill or tool of a check (Psi-Bolstered Knack reads it).
-  | { kind: string; dc: number; check?: MrCheck };
+  // `swing`: a pc_attack's record (Unerring Accuracy, Extinction and Homing
+  // Strikes read it, mt-mr-offers.ts swingFacts).
+  | { kind: "attack"; ac: number; critRange?: number; advantage?: string; elvenAccuracy?: boolean; swing?: SettledSwing }
+  // `check`: the skill or tool of a check (Psi-Bolstered Knack and Draconic
+  // Presence read it). `save`: the ability of a save (Lucky Footwork's is
+  // Dexterity).
+  | { kind: string; dc: number; check?: MrCheck; save?: Ability | null };
 
 // What the held call now running has settled, by the call's own trial.
 const saidIn = new WeakMap<object, string[]>();
@@ -80,10 +103,14 @@ const fails = (outcome: RollResult, roll: SettledRoll) => ("ac" in roll ? !attac
 // The row the card would offer this sheet on this roll, first in the table's order.
 function rowFor(campaign: Campaign, sheet: CharacterSheet, outcome: RollResult, roll: SettledRoll): AfterRollRow | null {
   const reactionFree = reactionFreeFor(campaign.id, sheet.id);
-  const offered: AfterRollId[] =
+  const offered: AfterRollId[] = (
     "ac" in roll
-      ? afterAttackOptions(sheet, { outcome, ac: roll.ac, critRange: roll.critRange ?? 20, reactionFree }).map((option) => option.id)
-      : afterRollOptions(sheet, { kind: roll.kind, outcome, dc: roll.dc, reactionFree, check: roll.check }).map((option) => option.id);
+      ? [
+          ...afterAttackOptions(sheet, { outcome, ac: roll.ac, critRange: roll.critRange ?? 20, reactionFree, swing: roll.swing ? swingFacts(campaign.id, sheet, roll.swing) : undefined }),
+          ...lineageChoicesFor(campaign.id, sheet, { kind: "attack", outcome, ac: roll.ac, critRange: roll.critRange ?? 20 }),
+        ]
+      : [...afterRollOptions(sheet, { kind: roll.kind, outcome, dc: roll.dc, reactionFree, check: roll.check }), ...lineageChoicesFor(campaign.id, sheet, { kind: roll.kind, outcome, dc: roll.dc, save: roll.save ?? null })]
+  ).map((option) => option.id);
   // A row offered among the helpers' on the holder's own roll (Flash of Genius).
   for (const row of SETTLED_ROWS) {
     if (!("ac" in roll) && row.ownAmongHelpers && canReactNow(campaign.id, sheet)) {
@@ -94,24 +121,53 @@ function rowFor(campaign: Campaign, sheet: CharacterSheet, outcome: RollResult, 
   return SETTLED_ROWS.find((row) => offered.includes(row.id as AfterRollId)) ?? null;
 }
 
-// The pool a row is paid from, as the line names it, and its uses.
+// The rows paid in Psionic Energy dice, which their table rows name no counter for.
+const PSIONIC_ROWS = ["homing_strikes", "psi_knack"];
+// The rows that throw the d20 again, and the one that sets its face.
+const ROLLS_AGAIN = ["unerring_accuracy", "extinction", "draconic_presence"];
+const ONCE_A_TURN = ["unerring_accuracy", "extinction"];
+
+// The pool a row is paid from, as the line names it, and its uses. None for a
+// row that costs the reaction alone (Lucky Footwork) or is once a turn
+// (Unerring Accuracy, Extinction).
 function poolOf(sheet: CharacterSheet | null, row: AfterRollRow): { id: string; label: string; left: string } | null {
-  const id = row.cost === "channel_divinity" ? CHANNEL_DIVINITY : row.cost === "counter" ? row.counter! : PSIONIC_ENERGY;
-  const state = sheet?.resources?.[id];
-  if (!state) return null;
-  const label = row.cost === "channel_divinity" ? "Channel Divinity " : row.cost === "counter" ? "" : "Psionic Energy ";
+  const psionic = PSIONIC_ROWS.includes(row.id);
+  const id = row.cost === "channel_divinity" ? CHANNEL_DIVINITY : psionic ? PSIONIC_ENERGY : row.counter;
+  const state = id ? sheet?.resources?.[id] : undefined;
+  if (!id || !state) return null;
+  const label = row.cost === "channel_divinity" ? "Channel Divinity " : psionic ? "Psionic Energy " : "";
   return { id, label, left: `${label}${state.max - state.used}/${state.max} left` };
 }
 
+// What the row cost, as the line ends: the pool's uses, or what a row with no
+// pool took. `reacted`: it took the reaction, in a fight. That is said where
+// the pool does not say it: a row with none (Lucky Footwork), and a use the
+// roll did not take (`kept`: Draconic Presence's goes only when the reroll
+// succeeds).
+function costOf(row: AfterRollRow, left: string | undefined, kept: boolean, reacted: boolean): string {
+  const reaction = reacted && (kept || left === undefined) ? ["their reaction is spent"] : [];
+  return [...reaction, ...(left === undefined ? (ONCE_A_TURN.includes(row.id) ? ["once a turn"] : []) : [left])].join(", ");
+}
+
 // What the row did to the roll, in a few words.
-function lineFor(row: AfterRollRow, roll: SettledRoll, before: RollResult, after: RollResult, spent: boolean, left: string): string {
+function lineFor(row: AfterRollRow, roll: SettledRoll, before: RollResult, after: RollResult, spent: boolean, cost: string): string {
   const kind = kindOf(roll.kind);
   const failure = kind === "attack" ? "miss" : kind === "save" ? "failed save" : "failed check";
-  const did = row.effect === "reroll_edge" ? `rolled again with advantage, ${before.total} became ${after.total}` : `+${after.total - before.total}`;
+  const did =
+    row.effect === "reroll_edge"
+      ? `rolled again with advantage, ${before.total} became ${after.total}`
+      : ROLLS_AGAIN.includes(row.id)
+        ? `rolled again, ${before.total} became ${after.total}`
+        : row.id === "inspired_ingenuity"
+          ? `the d20 counts as a 10, ${before.total} became ${after.total}`
+          : `+${after.total - before.total}`;
+  const paid = cost ? `, ${cost}` : "";
   if (!fails(after, roll)) {
-    return `${row.feature} turned the ${failure}: ${did}, ${left}`;
+    return `${row.feature} turned the ${failure}: ${did}${paid}`;
   }
-  return spent ? `${row.feature} was spent on the ${failure} and it still ${kind === "attack" ? "misses" : "fails"}: ${did}, ${left}` : `${row.feature} did not carry the ${failure} (${did}), and its die is kept: ${left}`;
+  return spent
+    ? `${row.feature} was spent on the ${failure} and it still ${kind === "attack" ? "misses" : "fails"}: ${did}${paid}`
+    : `${row.feature} did not carry the ${failure} (${did}), and its ${ROLLS_AGAIN.includes(row.id) ? "use" : "die"} is kept: ${cost}`;
 }
 
 // The roll with the one row its holder would choose, paid for, where the seat
@@ -128,15 +184,22 @@ export function settleRows(campaign: Campaign, stale: Pick<CharacterSheet, "id">
   }
   const id = row.id as AfterRollId;
   const had = poolOf(sheet, row);
-  const spent =
-    row.effect === "own"
-      ? mrSpendAfterRoll(campaign, sheet, id, outcome, { campaignId: campaign.id, dc: "ac" in roll ? null : roll.dc, attack: null })
+  // The spend judges the roll against what this settle does: the AC it met.
+  const record = "ac" in roll && roll.swing ? ({ ...roll.swing, targetAc: roll.ac } as AttackRecord) : null;
+  const spent = isLineageAfterRoll(id)
+    ? spendLineageAfterRoll(campaign, sheet, id, outcome)
+    : row.effect === "own"
+      ? mrSpendAfterRoll(campaign, sheet, id, outcome, { campaignId: campaign.id, dc: "ac" in roll ? null : roll.dc, attack: record })
       : spendAfterRoll(campaign, sheet, id, outcome, "ac" in roll ? (roll.advantage ?? "none") : "none", undefined, "ac" in roll && roll.elvenAccuracy === true, "ac" in roll ? roll.ac : roll.dc);
   if (!spent) {
     return outcome;
   }
   const now = poolOf(getSheetById(sheet.id), row);
-  const line = `${sheet.name}: ${lineFor(row, roll, outcome, spent.outcome, now?.left !== had?.left, now?.left ?? "")}`;
+  // A die that did not carry the roll is kept (Homing Strikes, Psi-Bolstered
+  // Knack); a reaction or a turn's one reroll is gone whatever came of it.
+  const kept = now?.left === had?.left;
+  const reacted = row.reaction && !reactionFreeFor(campaign.id, sheet.id);
+  const line = `${sheet.name}: ${lineFor(row, roll, outcome, spent.outcome, !kept || !now || reacted, costOf(row, now?.left, kept, reacted))}`;
   if (lines) {
     lines.push(line);
   } else {
