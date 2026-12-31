@@ -363,6 +363,15 @@ export function splitsFrom(
       // The line that parted them is gone (a table rewound past it), so where
       // the others were is not known.
       continue;
+    } else if (line.kind === "corrected") {
+      // The record was wrong about these: they were never where the last
+      // entry has them, so it is put right and nobody parted anew.
+      settle(line.who, line.to);
+      const last = out[out.length - 1];
+      if (last && !last.metAt && groups.length > 1) {
+        last.groups = groups.map((group) => ({ heroes: [...group.ids], place: placeOf(group.place) }));
+      }
+      continue;
     } else if (line.kind === "joined") {
       scene = [...new Set([...scene, ...line.arrived])];
       settle(scene, line.to);

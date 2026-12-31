@@ -1,0 +1,158 @@
+// Where the party is, put right by whoever steers the story (issue 1630).
+// The storyteller told an arrival and no move_party followed: the record kept
+// the party in the basement it had climbed out of, the next turn was played
+// there, and the talk upstairs had never happened. The lead could only ask
+// for it in a turn of its own, which moved the story on.
+//
+// A correction is not a journey. No turn is taken and no time passes, nothing
+// is narrated, no news is heard and nobody is written into the place, all of
+// which a move does (turn-location.ts handleLocationCall). What follows from
+// standing somewhere does follow: who travels with the party is there too,
+// the scene line, the sound, the region map and the weather are that place's.
+// The storyteller reads the place in its next GAME STATE, and one table line
+// that says it was a correction, so it is not taken for a walk.
+//
+// A party split up (party-split.ts) is in several places at once, so whoever
+// corrects says who is there. All the scene is with, and the scene is there;
+// only some of them, or only those elsewhere, and they are, while the scene
+// stays where it is.
+import { getActiveEncounter } from "@/lib/db/encounters";
+import { markSceneStart, setCampaignScene, type Campaign } from "@/lib/db/campaigns";
+import { setMarchSetOut, setTravelPace } from "@/lib/db/clock";
+import { getDatabase } from "@/lib/db/core";
+import { getAwaitingTurn } from "@/lib/db/dm-turns";
+import { followParty, getCurrentLocation, getLocation, getLocationByName, insertKnownLocation, markLocationVisited, upsertCurrentLocation, type CampaignLocation } from "@/lib/db/locations";
+import { insertCampaignMessage, listRecentMessages } from "@/lib/db/messages";
+import { placeArrival } from "@/lib/db/overworld-arrival";
+import { settleArrival } from "@/lib/db/overworld-here";
+import { getParty, updateParty } from "@/lib/db/party";
+import { followSceneAmbience } from "@/lib/dm/ambience-tools";
+import { tableNoteSeq } from "@/lib/dm/narration-slot";
+import { correctAway, followersOf, members, planCorrection, settledAway, settlePartyMove } from "@/lib/dm/party-split";
+import { awayIdsOf, correctionLine, placeAway } from "@/lib/dm/party-split-logic";
+import { filePlace } from "@/lib/dm/place-filing";
+import { runningDmJob } from "@/lib/dm/queue";
+import { standInRealm } from "@/lib/dm/turn-location";
+import { publishPersisted, publishWithSeq } from "@/lib/events";
+import { textKey } from "@/lib/language/text-logic";
+import { HOME_REALM } from "@/lib/realms/realm-logic";
+
+// A place on record by its id, or any place by its name, new ones included.
+export type CorrectedPlace = { locationId: string } | { name: string };
+
+// `status` is the route's answer; `error` is a line of the English catalog.
+export type PlaceCorrection = { ok: true; location: CampaignLocation } | { ok: false; status: 404 | 409; error: string; place?: string };
+
+const no = (status: 404 | 409, error: string, place?: string): PlaceCorrection => ({ ok: false, status, error, ...(place ? { place } : {}) });
+
+// A name or an id, and who is there: everyone the scene is with when left out.
+export function correctPartyPlace(campaign: Campaign, wanted: CorrectedPlace, characterIds?: readonly string[]): PlaceCorrection {
+  // A turn under way was opened on the old place and may be about to move
+  // the party itself: the correction would be written over, or write over it.
+  if (runningDmJob(campaign.id)?.kind === "turn" || getAwaitingTurn(campaign.id)?.actor === "ai") {
+    return no(409, "The GM is still answering. Correct the place once the turn is done, or stop it first.");
+  }
+  // The board, the light and who is in reach are all of the place the fight
+  // began in.
+  if (getActiveEncounter(campaign.id)) {
+    return no(409, "The party's place cannot be corrected during a fight. End the fight first.");
+  }
+  const byId = "locationId" in wanted ? getLocation(wanted.locationId) : null;
+  if ("locationId" in wanted && byId?.campaignId !== campaign.id) {
+    return no(404, "That place is not in this campaign.");
+  }
+  const name = byId?.name ?? ("name" in wanted ? wanted.name.trim().slice(0, 80) : "");
+  const onRecord = byId ?? getLocationByName(campaign.id, name);
+  const from = getCurrentLocation(campaign.id);
+  const to = onRecord?.name ?? name;
+
+  // ---- who is there, against where the record has each of them ----
+  const party = members(campaign);
+  const away = settledAway(campaign, party);
+  const gone = awayIdsOf(away);
+  const present = party.filter((sheet) => !gone.has(sheet.id)).map((sheet) => sheet.id);
+  const who = [...new Set(characterIds ?? present)];
+  if (who.some((id) => !party.some((sheet) => sheet.id === id))) {
+    return no(404, "That character is not with this party.");
+  }
+  const recorded = (id: string) => placeAway(away, id) ?? from?.name ?? "";
+  const moved = who.filter((id) => textKey(recorded(id)) !== textKey(to));
+  const stays = Boolean(from) && onRecord?.id === from?.id;
+  if (!moved.length && (stays || who.length)) {
+    return away.length ? no(409, "They are already at {place}.", to) : no(409, "The party is already at {place}.", to);
+  }
+  // Named unless the whole party is put somewhere together; and where the
+  // record had them, when that was one place.
+  const everyone = who.length === party.length && !stays;
+  const sources = [...new Set((everyone ? present : moved).map(recorded))];
+  const names = moved.flatMap((id) => party.find((sheet) => sheet.id === id)?.name ?? []);
+  const sayIt = () => tableSays(campaign.id, correctionLine(everyone ? null : names, to, sources.length === 1 ? sources[0] : ""));
+
+  // ---- the scene stays: only some of them are elsewhere than it says ----
+  if (!stays && !present.every((id) => who.includes(id))) {
+    const location = placeThem(campaign, who, to, onRecord, moved.map(recorded)[0] ?? "");
+    publishPersisted(campaign.id, "party_updated", { party: getParty(campaign.id) });
+    publishPersisted(campaign.id, "location_updated", { location });
+    sayIt();
+    return { ok: true, location };
+  }
+  const move = planCorrection(campaign, who, to, from?.name ?? "");
+  if (stays && from) {
+    // Those named were with the scene all along.
+    followParty(campaign.id, from.name, move?.outcome.emptied ?? []);
+    sayIt();
+    if (move) {
+      settlePartyMove(campaign, move);
+    }
+    return { ok: true, location: from };
+  }
+  const location = getDatabase().transaction(() => {
+    const at = upsertCurrentLocation({ campaignId: campaign.id, name: to, followers: followersOf(move) });
+    // A new place is filed by its name alone ("Hollowroot Vault Entrance"
+    // under "Hollowroot Vault") and lands near where the record had them.
+    const filed = filePlace(campaign.id, { locationId: at.id, isNew: !onRecord, partOf: "", setOutFrom: from?.id ?? null, distance: null, hasBearing: false, kind: at.ambience?.bed || null });
+    if (!onRecord) {
+      placeArrival(campaign.id, { locationId: at.id, fromId: from?.id ?? null, newIds: [at.id] });
+    }
+    settleArrival(campaign.id, { fromId: from?.id ?? null, toId: at.id });
+    // They stand somewhere, so they are on no march, and nobody has just
+    // walked here from the place that was wrong.
+    setMarchSetOut(campaign.id, null);
+    setTravelPace(campaign.id, null);
+    updateParty(campaign.id, (current) => ({ ...current, came: null }));
+    setCampaignScene(campaign.id, at.name);
+    // The place's own story began with the reply that told the arrival.
+    markSceneStart(campaign.id, listRecentMessages(campaign.id, 60).findLast((message) => message.authorType === "dm")?.seq ?? null);
+    return filed.location ?? at;
+  })();
+  standInRealm(campaign, from?.realmId ?? HOME_REALM, location.realmId);
+
+  publishPersisted(campaign.id, "campaign_updated", { scene: location.name });
+  publishPersisted(campaign.id, "location_updated", { location });
+  followSceneAmbience(campaign, location.ambience?.bed || null, from?.ambience?.bed || null);
+  sayIt();
+  if (move && Object.keys(move.outcome.arrived).length) {
+    settlePartyMove(campaign, move);
+  }
+  return { ok: true, location };
+}
+
+// Some of the party at a place the scene is not at: the place is on the map,
+// and who travels with the party came with the last of them.
+function placeThem(campaign: Campaign, who: readonly string[], to: string, onRecord: CampaignLocation | null, from: string): CampaignLocation {
+  return getDatabase().transaction(() => {
+    const at = onRecord ?? insertKnownLocation({ campaignId: campaign.id, name: to })!;
+    const setOutFrom = (from && getLocationByName(campaign.id, from)?.id) || null;
+    if (!onRecord) {
+      filePlace(campaign.id, { locationId: at.id, isNew: true, partOf: "", setOutFrom, distance: null, hasBearing: false, kind: null });
+      placeArrival(campaign.id, { locationId: at.id, fromId: setOutFrom, newIds: [at.id] });
+    }
+    followParty(campaign.id, at.name, correctAway(campaign, who, at.name));
+    return markLocationVisited(at.id) ?? at;
+  })();
+}
+
+function tableSays(campaignId: string, content: string) {
+  const seq = tableNoteSeq(campaignId);
+  publishWithSeq(campaignId, seq, "message_added", { message: insertCampaignMessage({ campaignId, seq, authorType: "system", glyph: "system-party", content }) });
+}

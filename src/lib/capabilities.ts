@@ -683,6 +683,10 @@ export const SERVER_FEATURES = {
   // 2026-12-26): POST /api/campaigns/[id]/party/gather. An older host
   // answers it with a 404, so the banner that offers it is not drawn there.
   partyGather: true,
+  // Where the party is, corrected by whoever steers the story (issue 1630):
+  // POST /api/campaigns/[id]/party/place. An older host answers it with a
+  // 404, so the Map panel does not offer it there.
+  placeCorrection: true,
   // The creators' tools: Adjust on an item or a spell (its data's `adjust`
   // and `adjustBase`, which an older host's save drops unread, so the picks
   // could not be taken off again), an entry's earlier versions
