@@ -196,7 +196,7 @@ What the table wrote is fixed. Its premise, its places, its people and its first
 First pitch three different stories for this table, two or three sentences each. Make them different in kind: in who is doing wrong and why, not only in where it happens.
 
 Then choose the one a player would least expect and would most want to tell a friend about. Write a line with only ${PITCH_MARK} and tell that story in 250 to 350 words, as the whole truth, for the Game Master alone:
-- who is behind it, what they want, and why they are sure they are right;
+- who is behind it: one person or group, what they want, why they are sure they are right, and what they do to stop the heroes who come near it;
 - what everybody believes at the start, what is really going on, and how the heroes could find out;
 - the different places it goes through, and the moment that turns it over;
 - a hard choice with no clean answer, and what winning costs;

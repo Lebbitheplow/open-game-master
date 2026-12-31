@@ -139,4 +139,10 @@ await test("No planner's prompt carries a name it could copy into every plan.", 
   }
 });
 
+// A story told with nobody against the heroes left the planner no villain to
+// name, asked again or not (a wedding plan of 2026-12-31).
+await test("The pitch is asked for someone who works against the heroes.", () => {
+  assert.match(PITCH_SYSTEM, /who is behind it: one person or group, .*what they do to stop the heroes/);
+});
+
 await finish();
