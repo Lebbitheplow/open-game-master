@@ -170,6 +170,12 @@ function settleSlips(campaign: Campaign, location: CampaignLocation, before: Cam
     }
     const unseen = markLocationVisited(place.id, false);
     if (unseen) {
+      // A hidden place's own event reaches no player (table-delivery.ts
+      // keptPlaceOf), so their map would list it until a reload: it leaves
+      // every map, and the row after it goes to whoever may still see it.
+      if (unseen.hidden) {
+        publishPersisted(campaign.id, "location_removed", { locationId: place.id });
+      }
       publishPersisted(campaign.id, "location_updated", { location: unseen });
     }
   }

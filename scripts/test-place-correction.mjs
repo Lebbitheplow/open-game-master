@@ -203,6 +203,8 @@ await test("a slip of the correction is taken back by the next one: the mistyped
   const places = () => Object.fromEntries(listLocations(world.campaignId).map((place) => [place.name, place.visited]));
   assert.deepEqual(places(), { "The Basement": true, "The Lair": false, "Tom's Taproom": true });
   assert.deepEqual(placesShownToPlayers(listLocations(world.campaignId)).map((place) => place.name).sort(), ["The Basement", "Tom's Taproom"], "the hidden place is hidden again");
+  const gone = getDatabase().prepare("SELECT payload_json FROM campaign_events WHERE campaign_id = ? AND type = 'location_removed'").all(world.campaignId);
+  assert.ok(gone.some((row) => JSON.parse(row.payload_json).locationId === lair.id), "and leaves the map a player has open");
   assert.deepEqual(storyPlaces(world.campaignId).flatMap((place) => place.names).sort(), ["The Basement", "Tom's Taproom"], "no story step is borne out by it");
   // Once the GM has told a scene there, it is a place of the story.
   world.say("dm", "Tom greets you in the taproom.");
