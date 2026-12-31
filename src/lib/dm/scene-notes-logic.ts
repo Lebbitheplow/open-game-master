@@ -170,7 +170,7 @@ press: what the characters have to choose or do at once, and what each way costs
 
 export const momentSystem = (kind: MomentKind) =>
   `${SCENE_NOTES_PROMPT_START}, one of the story's big moments: ${MOMENT_ASKS[kind]}
-The players never see it. One sentence each, under 35 words. Keep to the story and to what has happened. Settle nothing: the players and the dice decide how it goes. Invent no deaths, and give away none of the story's secrets before its time.`;
+The players never see it. One sentence each, under 35 words. Keep to the story and to what has happened. Settle nothing: the players and the dice decide how it goes. Invent no deaths, and give away none of the story's secrets before its time: nobody says where to find who or what the characters are after, or who is behind the trouble. Put in nothing uncanny the story does not hold.`;
 
 // The reply as this moment's note, blank when it holds none, so it is asked
 // for once.
