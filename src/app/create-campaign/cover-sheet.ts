@@ -13,8 +13,8 @@ const enT: T = (key, vars) => translate("en", key, vars);
 // stamp. The wording matches LENGTH_INFO on the party step.
 const LENGTH_SHORT: Record<CampaignDraft["campaignLength"], string> = {
   short: "3 acts",
-  standard: "4-5 acts",
-  epic: "6-8 acts",
+  standard: "5-6 acts",
+  epic: "to level 20",
 };
 
 const LENGTH_LABEL: Record<CampaignDraft["campaignLength"], string> = {

@@ -159,7 +159,7 @@ const glassWaste = (more = {}) =>
   assert.equal(stepFault(step("npc", "Captain Ibbeth, freed from the jars"), facts({ company: ["Captain Ibbeth"] })), "company");
   assert.equal(stepFault(step("npc", "Mother Quill"), facts({ company: ["Captain Ibbeth"] })), null);
   assert.equal(stepFault(step("narrative", "Captain Ibbeth tells who gave the order"), facts({ company: ["Captain Ibbeth"] })), null);
-  const withHer = glassWaste({ beats: [beat(1, "active", "The road", [step("npc", "Captain Ibbeth")]), beat(1, "pending", "The tower")] });
+  const withHer = glassWaste({ beats: [beat(1, "active", "The road", [step("npc", "Captain Ibbeth")]), beat(1, "pending", "The tower", [step("place", "The tower")])] });
   assert.equal(repairPlannedBeats(withHer, facts({ company: ["Captain Ibbeth"] })), withHer);
   ok("a step to meet someone who travels with the party is named to the planner");
 }

@@ -104,7 +104,7 @@ export function jsonValues(text: string): unknown[] {
 // Read strictly, one such line threw the whole answer away, and with it every
 // step it proved. The marks inside a copied line are escaped here; a line that
 // already reads as JSON is left as it is.
-const COPIED = /("(?:quote|evidence|words|wrong|shown)"\s*:\s*)"([\s\S]*?)"(?=\s*(?:\}|,\s*"\w+"\s*:))/g;
+const COPIED = /("(?:quote|antagonistQuote|stakesQuote|evidence|words|wrong|shown)"\s*:\s*)"([\s\S]*?)"(?=\s*(?:\}|,\s*"\w+"\s*:))/g;
 export function mendCopiedLines(text: string): string {
   return text.replace(COPIED, (whole, key: string, line: string) => {
     try {
@@ -370,6 +370,29 @@ export function objectiveUnproven(objective: string, quote: string, record: Stor
     return "not there";
   }
   return null;
+}
+
+// Whether a line bears out what the course check says of the plan (arc.ts
+// checkCourse): the antagonist beaten, the stakes settled, an act ahead done
+// with. Any of these can end an act, or the story, on the spot, and they were
+// taken at a small model's bare word. The line has to stand in the GM's own
+// telling, not as a question, and speak of the one it is given for: by a name
+// (`names`), or by two of the words of what the plan says of it (`about`).
+export function courseUnproven(claim: { about: string; names: readonly string[] }, quote: string, record: Pick<StoryRecord, "play" | "language">): Unproven | null {
+  if (!quote) {
+    return "no quote";
+  }
+  const found = findQuote(quote, record.play);
+  if (!found) {
+    return "not in the play";
+  }
+  if (found.asked) {
+    return "only asked";
+  }
+  if (found.line.who === "Player") {
+    return "only wanted";
+  }
+  return claim.names.some((name) => containsPhrase(found.passage, name)) || speaksOf(found.passage, claim.about, record.language) ? null : "about something else";
 }
 
 // A judge's one-word answer with the line that shows it: YES: "the words".

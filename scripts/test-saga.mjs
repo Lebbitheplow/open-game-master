@@ -97,8 +97,16 @@ test("length profiles scale acts and side quests", () => {
     maxActs: 3,
     actsText: "exactly 3",
     subArcsText: "2 to 3",
+    minBeats: 3,
+    maxBeats: 5,
+    minFights: 1,
   });
-  assert.equal(lengthProfile("standard").maxActs, 5);
+  // A longer choice is longer in both: more acts, and more in each of them.
+  const [short, medium, epic] = ["short", "standard", "epic"].map((length) => lengthProfile(length));
+  assert.ok(short.minBeats < medium.minBeats && medium.minBeats < epic.minBeats);
+  assert.ok(medium.minFights > short.minFights);
+  assert.equal(medium.minActs, 5);
+  assert.equal(medium.maxActs, 6);
   assert.equal(lengthProfile("epic").minActs, 6);
   assert.equal(lengthProfile("epic").maxActs, 8);
 });

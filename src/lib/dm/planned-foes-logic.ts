@@ -4,6 +4,7 @@ import { crRowIndex, expectedFor } from "@/lib/bestiary/derive-cr";
 import type { CreatureType } from "@/lib/bestiary/creature-type";
 import type { EnemyStats } from "@/lib/bestiary/statblock";
 import { antagonistName, nameTerms, type StoryArc } from "@/lib/dm/arc-logic";
+import { villainFace, villainLine } from "@/lib/dm/main-quest-logic";
 import { lexicalMatch } from "@/lib/dm/waypoint-logic";
 import { containsPhrase, textKey } from "@/lib/language/text-logic";
 import type { TableLanguage } from "@/lib/schemas/game-settings-options";
@@ -57,9 +58,12 @@ export function plannedFoes(arc: StoryArc): PlannedFoe[] {
     if (saga.finaleBoss) {
       add({ name: saga.finaleBoss.name, detail: saga.finaleBoss.detail, boss: true, ...(saga.finaleBoss.kind ? { kind: saga.finaleBoss.kind } : {}) });
     }
-    const villain = antagonistName(arc.antagonist ?? "");
-    if (villain && !foes.some((foe) => nameTerms(foe.name).some((term) => nameTerms(villain).includes(term)))) {
-      add({ name: villain, detail: arc.antagonist, boss: true, antagonist: true });
+    // Who the saga is against, and the villain behind a main quest.
+    const against = [{ name: antagonistName(arc.antagonist ?? ""), detail: arc.antagonist }, ...(arc.villain ? [{ name: villainFace(arc.villain), detail: villainLine(arc.villain) }] : [])];
+    for (const { name, detail } of against) {
+      if (name && !foes.some((foe) => nameTerms(foe.name).some((term) => nameTerms(name).includes(term)))) {
+        add({ name, detail, boss: true, antagonist: true });
+      }
     }
   }
   const now = arc.beats.find((beat) => beat.status === "active")?.act;

@@ -16,6 +16,7 @@ import { offerCorrectionReason } from "@/lib/correction-offer";
 import { ui } from "@/lib/ui";
 import type { Chapter } from "@/lib/db/chapters";
 import { romanNumeral, type PublicAct, type StoryArc } from "@/lib/dm/arc-logic";
+import { partNow, villainLine, type MainQuest, type Villain } from "@/lib/dm/main-quest-logic";
 import { MAX_BEAT_TEXT, type BeatEdit } from "@/lib/dm/arc-edit-logic";
 import type { PlanningFailure } from "@/lib/dm/arc-planning-logic";
 import { hostOffers, offersStoryModel, useCapabilities } from "@/lib/use-capabilities";
@@ -100,6 +101,47 @@ function ActHeading({ act, title, recap }: { act: number; title: string; recap: 
       {title ? <p className="mt-1 text-center font-display text-base text-amber-100">{title}</p> : null}
       {recap ? <p className="mt-1 text-center text-xs leading-5 text-stone-400">{recap}</p> : null}
     </li>
+  );
+}
+
+// Who is behind the whole story and what they are about: the GM's side of the
+// arc panel only. `named`: the antagonist line above already says who it is.
+function VillainPlan({ villain, named }: { villain: Villain; named: boolean }) {
+  const t = useT();
+  return (
+    <div className="reveal space-y-2" data-villain="">
+      {named ? null : <p className="text-xs leading-5 text-stone-400">{t("The villain behind it all: {name}", { name: villainLine(villain) })}</p>}
+      {villain.steps.length ? (
+        <>
+          <SectionHead title={t("Their plan, step by step")} glyph="tab-timeline" level="h4" className="mb-1 section-head-wraps" />
+          <ol className="mt-0.5 list-decimal space-y-0.5 pl-4">
+            {villain.steps.map((step, index) => (
+              <li key={index} className="text-xs leading-5 text-stone-400">
+                {step}
+              </li>
+            ))}
+          </ol>
+        </>
+      ) : null}
+      {villain.successor ? <p className="text-xs leading-5 text-stone-500">{t("If they fall early, {name} carries the plan on.", { name: villain.successor })}</p> : null}
+    </div>
+  );
+}
+
+function QuestParts({ quest }: { quest: MainQuest }) {
+  const t = useT();
+  return (
+    <div className="reveal">
+      <SectionHead title={t("Parts of the main quest")} glyph="tab-story" level="h4" className="mb-1 section-head-wraps" />
+      <ol className="mt-0.5 list-decimal space-y-0.5 pl-4">
+        {quest.parts.map((part) => (
+          <li key={part.part} aria-current={part.status === "now" ? "step" : undefined} className={cn("text-xs leading-5", part.status === "now" ? "text-amber-100" : "text-stone-400", part.status === "done" && "text-stone-500 line-through")}>
+            &ldquo;{part.title}&rdquo;: {part.goal}
+            {part.boss ? <span className="text-stone-500"> &middot; {t("ends on: {name}", { name: part.boss.name })}</span> : null}
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
@@ -559,9 +601,18 @@ function ArcCard({ campaignId }: { campaignId: string }) {
             <PanelLoading label={t("Loading...")} rows={2} />
           ) : arc ? (
             <>
+              {arc.mainQuest ? (
+                <p className="reveal text-[11px] font-medium leading-4 text-amber-200" data-main-quest="">
+                  {t("Main quest: {title}", { title: arc.mainQuest.title })}
+                  <span className="font-normal text-stone-400">
+                    {" "}
+                    {t("· part {part} of {total}", { part: partNow(arc.mainQuest)?.part ?? arc.mainQuest.parts.length, total: arc.mainQuest.parts.length })}
+                  </span>
+                </p>
+              ) : null}
               {arc.saga ? (
                 <p className="reveal text-[11px] font-medium leading-4 text-amber-200">
-                  {arc.saga.sagaIndex > 1 ? t("Saga {n} (sequel): ", { n: arc.saga.sagaIndex }) : ""}
+                  {arc.saga.sagaIndex > 1 && !arc.mainQuest ? t("Saga {n} (sequel): ", { n: arc.saga.sagaIndex }) : ""}
                   &ldquo;{arc.saga.title}&rdquo;
                   <span className="font-normal text-stone-400">
                     {" "}
@@ -594,6 +645,8 @@ function ArcCard({ campaignId }: { campaignId: string }) {
               {arc.antagonist ? (
                 <p className="reveal text-xs leading-5 text-stone-400">{t("Antagonist: {name}", { name: arc.antagonist })}</p>
               ) : null}
+              {arc.villain ? <VillainPlan villain={arc.villain} named={arc.antagonist === villainLine(arc.villain)} /> : null}
+              {arc.mainQuest ? <QuestParts quest={arc.mainQuest} /> : null}
               {actGroups.map((act) => (
                 <div key={act}>
                   <SectionHead title={t("Act {act}", { act })} glyph="tab-story" level="h4" className="mb-1" />
