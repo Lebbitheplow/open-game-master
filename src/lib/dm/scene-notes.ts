@@ -11,12 +11,18 @@ import { agencyFragment } from "@/lib/dm/npc-logic";
 import { npcStateKeepsInView } from "@/lib/dm/npc-state-logic";
 import {
   castInScene,
+  momentAhead,
+  momentBlock,
+  momentNote,
+  momentSystem,
+  readMomentNote,
   readSceneNotes,
   sceneNotesBlock,
   sceneNotesOwed,
   sceneNotesRequest,
   SCENE_NOTES_SYSTEM,
   withSceneNotes,
+  type SceneNotes,
   type ScenePerson,
 } from "@/lib/dm/scene-notes-logic";
 import { freshNamed } from "@/lib/dm/story-pitch";
@@ -89,33 +95,42 @@ export async function prepareSceneNotes(campaignId: string): Promise<void> {
     return;
   }
   // Before the opening is told, the scene it opens on.
-  const recent = recentText(listRecentMessages(campaignId, 20)) || campaign.scene || "";
+  const lines = listRecentMessages(campaignId, 20);
+  // Before the opening is told, the scene it opens on.
+  const recent = recentText(lines) || campaign.scene || "";
   const scene = sceneOf(campaign, recent);
-  const ask = sceneNotesOwed(getSceneNotes(campaignId), scene);
-  if (!ask) {
-    return;
-  }
-  writing.add(campaignId);
-  try {
-    const request = sceneNotesRequest(ask, {
-      story: clipText(campaign.dmOutline || [campaign.storyArc.premise, campaign.storyArc.antagonist].join("\n"), STORY_CHARS),
-      known: clipText(campaign.description ?? "", KNOWN_CHARS),
-      beat: scene.beat,
-      recent,
-    });
+  const notes = getSceneNotes(campaignId);
+  const ask = sceneNotesOwed(notes, scene);
+  const ahead = momentAhead(campaign.storyArc.beats, lines.some((entry) => entry.authorType === "dm"));
+  const moment = ahead && !momentNote(notes, ahead) ? ahead : null;
+  const background = {
+    story: clipText(campaign.dmOutline || [campaign.storyArc.premise, campaign.storyArc.antagonist].join("\n"), STORY_CHARS),
+    known: clipText(campaign.description ?? "", KNOWN_CHARS),
+    beat: scene.beat,
+    recent,
+  };
+  const write = async (system: string, request: string, read: (reply: string) => SceneNotes) => {
     const { message, error } = await requestUtilityMessage(
       campaign.settings,
       [
-        { role: "system", content: withLanguage(SCENE_NOTES_SYSTEM, campaign.gameSettings.tableLanguage) },
+        { role: "system", content: withLanguage(system, campaign.gameSettings.tableLanguage) },
         { role: "user", content: request },
       ],
       { meta: { task: "scene_notes" }, thinking: false, maxOutputTokens: NOTES_REPLY_TOKENS, background: true, ...(planSchemaFor(campaign.settings) ? { jsonSchema: PLAN_SCHEMAS.sceneNotes } : {}) },
     );
-    if (error) {
-      return;
+    if (!error) {
+      const reply = freshNamed(campaignId, stripReasoningArtifacts(String(message?.content ?? "")), request);
+      setSceneNotes(campaignId, withSceneNotes(getSceneNotes(campaignId), read(reply)));
     }
-    const reply = freshNamed(campaignId, stripReasoningArtifacts(String(message?.content ?? "")), request);
-    setSceneNotes(campaignId, withSceneNotes(getSceneNotes(campaignId), readSceneNotes(reply, ask, scene.beat)));
+  };
+  writing.add(campaignId);
+  try {
+    if (ask) {
+      await write(SCENE_NOTES_SYSTEM, sceneNotesRequest(ask, background), (reply) => readSceneNotes(reply, ask, scene.beat));
+    }
+    if (moment) {
+      await write(momentSystem(moment.kind), sceneNotesRequest({ places: [], people: [] }, background), (reply) => readMomentNote(reply, moment));
+    }
   } catch (failure) {
     console.warn("[scene-notes] could not write the scene's notes", failure);
   } finally {
@@ -128,17 +143,19 @@ export async function prepareSceneNotes(campaignId: string): Promise<void> {
 // before the record knows them.
 export function sceneNotesFor(campaignId: string, history: readonly CampaignMessage[], text: string): string {
   const notes = getSceneNotes(campaignId);
-  if (!notes.places.length && !notes.people.length) {
+  if (!notes.places.length && !notes.people.length && !notes.moments.length) {
     return "";
   }
+  const moment = momentAhead(getCampaignById(campaignId)?.storyArc?.beats ?? [], history.some((entry) => entry.authorType === "dm"));
   const here = getCurrentLocation(campaignId);
   const everyone = listCastNpcs(campaignId);
   const tracked = new Set(everyone.flatMap((npc) => [npc.name, ...npc.aliases].map(textKey)));
   const { named, present } = castInScene(everyone.filter(upAndAbout).map(castView), here?.name ?? "", text);
   const coming = notes.people.filter((note) => !tracked.has(textKey(note.name)) && containsPhrase(text, note.name));
-  return sceneNotesBlock(notes, {
+  const block = sceneNotesBlock(notes, {
     place: here?.name ?? "",
     people: [...named, ...coming, ...present].map((person) => person.name),
     repliesHere: here ? history.filter((entry) => entry.authorType === "dm" && entry.locationId === here.id).length : 0,
   });
+  return [block, moment ? momentBlock(momentNote(notes, moment)) : ""].filter(Boolean).join("\n\n");
 }
