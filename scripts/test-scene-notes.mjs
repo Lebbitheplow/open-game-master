@@ -62,8 +62,8 @@ await test("The narrator is told of who is here, and of the place while it is ne
 });
 
 await test("The request says who each person is and what was told; empty parts are left out.", () => {
-  const text = sceneNotesRequest({ places: [], people: [{ ...pella, manner: "Answers in prices." }] }, { story: "The bell was sold.", beat: "", recent: "You step ashore." });
-  assert.equal(text, "The story as planned (secret):\nThe bell was sold.\n\nThe last things told at the table:\nYou step ashore.\n\nPeople to note:\n- Pella Roke: ferrywoman [manner: Answers in prices.]");
+  const text = sceneNotesRequest({ places: [], people: [{ ...pella, manner: "Answers in prices." }] }, { story: "The bell was sold.", known: "The bell is gone.", beat: "", recent: "You step ashore." });
+  assert.equal(text, "The story as planned (secret):\nThe bell was sold.\n\nWhat the players were told:\nThe bell is gone.\n\nThe last things told at the table:\nYou step ashore.\n\nPeople to note:\n- Pella Roke: ferrywoman [manner: Answers in prices.]");
 });
 
 // Through the engine: the notes are made after a turn and told on the next.

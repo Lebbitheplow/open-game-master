@@ -88,13 +88,14 @@ One entry for each place and person listed, under the name as given.
 detail: one odd, concrete thing the characters could notice there with their senses and ask about, that belongs to this place and this story and would not fit any other. Not the weather, the light, the smell of the room or how quiet it is.
 manner: how this person talks and what they do while talking, so the players know them with no name said: the kind of words they use, what they keep coming back to, what they will not say. Not their looks, and not one word for their mood. Give each person a manner unlike the others'. Where a manner is given, copy it.
 wants: what they are after in this very scene, small and practical, that they could get or be refused in the next few minutes, and why it matters to them today. It may cut across what the party wants. It must agree with what is known of them.
-One sentence each, under 30 words. Contradict nothing that has happened. Invent no new people and no deaths. A detail is only what the eye or hand would find: it does not explain the trouble in this story, point to who is behind it, or put anything uncanny where the story has none.`;
+One sentence each, under 30 words. Contradict nothing that has happened. Invent no new people and no deaths. The players know only what stands under "What the players were told" and what was told at the table. A detail is what their eye or hand would find: it does not name or show what the plan keeps secret, explain the trouble in this story, point to who is behind it, or put anything uncanny where the story has none.`;
 
-export type SceneBackground = { story: string; beat: string; recent: string };
+export type SceneBackground = { story: string; known: string; beat: string; recent: string };
 
 export function sceneNotesRequest(ask: SceneAsk, background: SceneBackground): string {
   return [
     background.story ? `The story as planned (secret):\n${background.story}` : "",
+    background.known ? `What the players were told:\n${background.known}` : "",
     background.beat ? `Where the story stands:\n${background.beat}` : "",
     background.recent ? `The last things told at the table:\n${background.recent}` : "",
     ask.places.length ? `Places to note:\n${ask.places.map((name) => `- ${name}`).join("\n")}` : "",

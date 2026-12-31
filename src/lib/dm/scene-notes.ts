@@ -33,6 +33,7 @@ import { stripReasoningArtifacts } from "@/lib/story-prompt";
 // Four notes of two sentences and two of one, with their JSON.
 const NOTES_REPLY_TOKENS = 900;
 const STORY_CHARS = 2_400;
+const KNOWN_CHARS = 1000;
 const RECENT_LINES = 6;
 
 declare global {
@@ -98,6 +99,7 @@ export async function prepareSceneNotes(campaignId: string): Promise<void> {
   try {
     const request = sceneNotesRequest(ask, {
       story: clipText(campaign.dmOutline || [campaign.storyArc.premise, campaign.storyArc.antagonist].join("\n"), STORY_CHARS),
+      known: clipText(campaign.description ?? "", KNOWN_CHARS),
       beat: scene.beat,
       recent,
     });
