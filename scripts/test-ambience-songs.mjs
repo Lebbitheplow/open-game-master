@@ -194,6 +194,18 @@ await test("a dropped song shows its own title and artist; one with none, its fi
   assert.equal(installedTracks().find((track) => track.file === "battle-3.mp3").author, "Supplied locally");
 });
 
+await test("a link to a song that is away right now leaves the rest of the library alone", async () => {
+  const link = path.join(folder, "battle-5.mp3");
+  fs.symlinkSync(path.join(dir, "not-mounted", "song.mp3"), link);
+  try {
+    rebuildManifest();
+    assert.deepEqual(await battle(), ["First Blood", "Second Wind", "battle-3", "Fourth Wall"]);
+  } finally {
+    fs.unlinkSync(link);
+    rebuildManifest();
+  }
+});
+
 await test("a credited file keeps its credit, whatever its tag says", async () => {
   writeLock({ "battle-4.mp3": { title: "Credited", author: "Composer", license: "CC BY", origin: "fetched" } });
   rebuildManifest();
