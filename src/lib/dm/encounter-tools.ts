@@ -178,7 +178,7 @@ import { endTurnSaves, tickEncounterConditions } from "@/lib/dm/condition-tick";
 import { endTurns } from "@/lib/dm/turn-end";
 import { isHeldPark, registerNamedHeldRunner, runHeld } from "@/lib/dm/held-call";
 import { BACKSTOP_CALL, backstopWaiting } from "@/lib/dm/backstop-calls";
-import { beginFirstTurns, beginTurnsOf, carryStoredSaves, costLostTurns } from "@/lib/dm/turns-begin";
+import { beginFirstTurns, beginTurnsOf, carryStoredSaves, costLostTurns, keepingReactions } from "@/lib/dm/turns-begin";
 import { castingTurnBudget } from "@/lib/dm/long-casting";
 import { endEncounterTool, endTurnTool, enemyAttackTool, startEncounterTool, type ToolDef } from "@/lib/dm/encounter-tool-defs";
 import { RUN_PREPARED_ENCOUNTER, runPreparedEncounter } from "@/lib/dm/prepared-encounter-tool";
@@ -2262,7 +2262,7 @@ function advancePointer(
     ...walkedBefore,
   ]);
   const heldAtStart = encounter.legendary.walkedHolds ? { holders: walkedBefore, keys: encounter.legendary.walkedHolds } : undefined;
-  endTurnSaves(campaign, encounter, [...savers], heldAtStart);
+  keepingReactions(encounter, () => endTurnSaves(campaign, encounter, [...savers], heldAtStart));
   encounter.legendary.walked = starting.filter((id) => enemiesById.has(id));
   // Initiative count 20, losing ties: the lair acts in the DM turn that
   // follows the move that passes it, or that round it does not

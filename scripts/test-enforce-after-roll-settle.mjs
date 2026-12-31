@@ -564,5 +564,42 @@ await check("A dying companion's death save takes Favored by the Gods where it c
   world.patch(mate.id, { currentHp: 44, conditions: [], deathSaves: null });
 });
 
+await check("The reaction Flash of Genius costs stays spent: after a save as the turn ends, and when a second enemy swings at the one walking off.", async () => {
+  const { patchSheet } = await import("../src/lib/db/sheets.ts");
+  const reacted = () => world.encounter().reactionsUsed.includes(mate.id);
+  const enemy = await stage(FLASH, 15, mate);
+  patchSheet(mate.id, { conditions: ["frightened"], conditionMeta: { frightened: { saveEnds: { ability: "wis", dc: 12 } } } });
+  kit.giveTurn(mate.id);
+  world.dice(10);
+  const ended = await world.invoke("end_turn", { characterId: mate.id });
+  world.clearDice();
+  assert.equal(ended.ok, true, ended.error);
+  assert.ok(!world.sheet(mate.id).conditions.includes("frightened"), "10 and Intelligence's 3 make 13");
+  assert.equal(used("art_flash_of_genius", mate), 1);
+  assert.equal(reacted(), true, "the goblin now acting faces a companion with a reaction again");
+  assert.ok(enemy);
+
+  await kit.endFight();
+  world.patch(mate.id, { ...FLASH, conditions: [], conditionMeta: {}, currentHp: 44 });
+  await kit.fight(2, { heroFaces: { [mate.id]: 19 } });
+  world.patch(mate.id, { concentratingOn: "Bless" });
+  kit.place(hero.id, 19, 0);
+  kit.place(mate.id, 5, 5);
+  const [first, second] = world.enemies();
+  kit.place(first.id, 5, 6);
+  kit.place(second.id, 4, 6);
+  kit.giveTurn(mate.id);
+  // The first club hits and the save on 7 needs the 3; the second misses.
+  world.dice(19, 3, 7, 2);
+  const walked = await world.invoke("move_token", { token: mate.id, x: 5, y: 1 });
+  world.clearDice();
+  assert.equal(walked.ok, true, walked.error);
+  assert.equal(world.encounter().reactionsUsed.filter((id) => [first.id, second.id].includes(id)).length, 2, JSON.stringify(walked.result));
+  assert.equal(used("art_flash_of_genius", mate), 1);
+  assert.equal(reacted(), true, "the second swing gave the first save's reaction back");
+  world.patch(mate.id, { concentratingOn: null });
+  await kit.endFight();
+});
+
 world.close();
 finish();
