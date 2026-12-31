@@ -405,5 +405,53 @@ await check("A creature's turn the server plays itself says it in that turn's ow
   await kit.endFight();
 });
 
+// ---- every roll such a seat makes ----
+
+await check("An opportunity attack and a swing at an object are attacks like any other: the die first, then Guided Strike.", async () => {
+  const holds = () => world.sheet(mate.id).conditions.includes(DIE);
+  const leaves = async (patch, faces) => {
+    const enemy = await stage(patch, 15, mate);
+    kit.place(hero.id, 19, 0);
+    kit.enemyTurn(enemy.id);
+    world.dice(...faces);
+    const out = await world.invoke("move_token", { token: enemy.id, x: 5, y: 12 });
+    world.clearDice();
+    assert.equal(out.ok, true, out.error);
+    return { out, hurt: 400 - kit.enemy(enemy.id).currentHp };
+  };
+  const turned = await leaves(GUIDED, [5, 4]);
+  assert.equal(used("channel_divinity", mate), 1, "11 misses AC 15, and the 10 makes 21");
+  assert.equal(turned.hurt, 7, "the hit deals its damage");
+  assert.match(lines(turned.out)[0] ?? "", /^Mate: Guided Strike turned the miss: \+10/);
+  const byDie = await leaves({ ...GUIDED, conditions: [DIE] }, [5, 6, 4]);
+  assert.equal(byDie.hurt, 7, "11 and the d8's 6 make 17");
+  assert.ok(!holds(), "the die is spent");
+  assert.equal(used("channel_divinity", mate), 0, "and Guided Strike is kept");
+  const fumble = await leaves({ ...GUIDED, conditions: [DIE] }, [1]);
+  assert.equal(fumble.hurt, 0);
+  assert.ok(holds() && used("channel_divinity", mate) === 0, "a natural 1 spends nothing");
+
+  await stage(GUIDED, 15, mate);
+  kit.giveTurn(mate.id);
+  world.dice(5, 4);
+  const door = await world.invoke("damage_object", { characterId: mate.id, name: "the door", ac: 15, hp: 20, weapon: "Longsword", material: "wood", size: "large" });
+  world.clearDice();
+  assert.equal(door.ok, true, door.error);
+  assert.notEqual(door.result.hit, false, JSON.stringify(door.result));
+  assert.equal(used("channel_divinity", mate), 1);
+  await kit.endFight();
+});
+
+await check("A player's own opportunity attack is never settled for them.", async () => {
+  const enemy = await stage(GUIDED);
+  kit.enemyTurn(enemy.id);
+  world.dice(5);
+  await world.invoke("move_token", { token: enemy.id, x: 5, y: 12 });
+  world.clearDice();
+  assert.ok(listOpenPendingRolls(world.campaignId).some((card) => card.thrown?.options.some((option) => option.id === "guided_strike")), "the miss waits on their card");
+  assert.equal(used("channel_divinity"), 0);
+  await kit.endFight();
+});
+
 world.close();
 finish();

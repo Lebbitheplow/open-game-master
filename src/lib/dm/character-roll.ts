@@ -34,7 +34,7 @@ import { afterRollRow } from "@/lib/dm/after-roll-table";
 import { allyChoicesFor, reactionFreeFor, rollsCanWait } from "@/lib/dm/after-roll";
 import { gmOf, gmSettles } from "@/lib/dm/situational-auto";
 import { afterRollDeadline } from "@/lib/dm/after-roll-timer";
-import { heldDieWaits, settleHeldDie } from "@/lib/dm/forced-save";
+import { heldDieWaits, settleAttackDie, settleHeldDie } from "@/lib/dm/forced-save";
 import { settleRows } from "@/lib/dm/after-roll-settle";
 import { foretoldLeft } from "@/lib/dm/foretold-logic";
 import { inHeldCall, parkHeldCall, takeDecided, tapeMark } from "@/lib/dm/held-call";
@@ -183,6 +183,23 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
   // tranceResolved leaves those kinds alone.
   const said: SaidRoll = { ...asked, detail: rollSentence(asked) };
   const roll = said.kind === "damage" || said.kind === "custom" ? said : { ...said, expression: tranceFloored(sheet, said.expression) };
+  // What a roll that waits for nobody takes once its dice are seen: a held
+  // die where it carries the roll, then a fail-turning feature of a seat with
+  // no card (after-roll-settle.ts), on an attack as on a check or a save.
+  const settle = (outcome: RollResult): RollResult => {
+    if (roll.attack) {
+      // A player's own miss is their card's to turn, the die they hold too.
+      if (rollsCanWait(sheet)) return outcome;
+      const { ac, critRange = 20 } = roll.attack;
+      return settleRows(campaign, sheet, settleAttackDie(campaign.id, sheet, outcome, ac), { kind: "attack", ac, critRange, advantage: roll.advantage });
+    }
+    if (roll.settle) {
+      return roll.settle(outcome);
+    }
+    return roll.settleHeldDie && typeof roll.dc === "number" && heldDieWaits(sheet, roll.dc)
+      ? settleRows(campaign, sheet, settleHeldDie(campaign.id, sheet.id, outcome, roll.dc), { kind: roll.kind, dc: roll.dc, check: { skill: roll.kind === "skill_check" ? rollSkill(inFlight(roll)) : null, tool: roll.tool } })
+      : outcome;
+  };
   const decided = takeDecided(sheet.id, roll.kind);
   if (decided) {
     return { outcome: decided.raw && roll.adjust ? roll.adjust(decided.outcome) : decided.outcome, landing: decided.landing ?? null };
@@ -263,14 +280,6 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
     }
     return thrownHere(thrown);
   }
-  // A held die where it carries the roll, then a fail-turning feature of a
-  // seat with no card (after-roll-settle.ts).
-  const settle = (outcome: RollResult) =>
-    roll.settle
-      ? roll.settle(outcome)
-      : roll.settleHeldDie && typeof roll.dc === "number" && heldDieWaits(sheet, roll.dc)
-        ? settleRows(campaign, sheet, settleHeldDie(campaign.id, sheet.id, outcome, roll.dc), { kind: roll.kind, dc: roll.dc, check: { skill: roll.kind === "skill_check" ? rollSkill(inFlight(roll)) : null, tool: roll.tool } })
-        : outcome;
   return thrownHere(answerArmed(campaign.id, sheet.name, tag, roll.dc, settle(thrown), () => settle(throwOnce()), savedWith(roll)));
 }
 
