@@ -5423,6 +5423,8 @@
     "Moves the coin and the goods in one action; a shop here trades from its shelf, at its prices.": "Передаёт монеты и товар одним действием; местная лавка торгует своими товарами по установленным ценам.",
     "Moves the in-world clock forward. Travel and rests move it themselves.": "Передвигает игровые часы вперёд. Путешествия и отдых делают это сами.",
     "Moves up to {move} ft, then strikes a creature within {feet} ft of {label}.": "Перемещается на расстояние до {move} футов, затем атакует существо в пределах {feet} футов от {label}.",
+    "{name} is part of {within}, and the Region shows the two as one dot, so nothing moves with this pin.": "{name} входит в состав {within}, и регион показывает их одной точкой, поэтому с этой меткой ничего не перемещается.",
+    "Its place is not on this Region, so nothing moves with this pin.": "Её места нет в этом регионе, поэтому с этой меткой ничего не перемещается.",
     "Moves with its place on the Region": "Перемещается вместе со своим местом в регионе",
     "Moving {pick}.": "Перемещение: {pick}.",
     "Multiattack routine": "Последовательность мультиатаки",

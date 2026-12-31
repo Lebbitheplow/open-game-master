@@ -2441,6 +2441,8 @@
     "{count} places have moved on the Region since their pins placed them.": "{count} lugares se han movido en la Región desde que sus chinchetas los colocaron.",
     "{name}: the pin points at {expected}, the place stands at {anchor}.": "{name}: la chincheta apunta a {expected}, el lugar está en {anchor}.",
     "Put back in step": "Volver a alinear",
+    "{name} is part of {within}, and the Region shows the two as one dot, so nothing moves with this pin.": "{name} forma parte de {within}, y la Región muestra ambos como un solo punto, así que nada se mueve con esta chincheta.",
+    "Its place is not on this Region, so nothing moves with this pin.": "Su lugar no está en esta Región, así que nada se mueve con esta chincheta.",
     "Moves with its place on the Region": "Se mueve con su lugar en la Región",
     "Release from the Region": "Liberar de la Región",
     "To put this place on the Region from here, use this map as the Region backdrop first.": "Para colocar este lugar en la Región desde aquí, usa primero este mapa como fondo de la Región.",

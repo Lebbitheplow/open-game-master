@@ -2478,6 +2478,8 @@
     "{count} places have moved on the Region since their pins placed them.": "自从标记点放置了 {count} 个地点以来，它们在区域上已经移动。",
     "{name}: the pin points at {expected}, the place stands at {anchor}.": "{name}：标记点指向 {expected}，该地点位于 {anchor}。",
     "Put back in step": "恢复同步",
+    "{name} is part of {within}, and the Region shows the two as one dot, so nothing moves with this pin.": "{name}是{within}的一部分，区域上两者显示为同一个点，因此没有地点随此标记点移动。",
+    "Its place is not on this Region, so nothing moves with this pin.": "它的地点不在此区域上，因此没有地点随此标记点移动。",
     "Moves with its place on the Region": "随其在区域上的地点移动",
     "Release from the Region": "从区域释放",
     "To put this place on the Region from here, use this map as the Region backdrop first.": "若要从这里把此地点放到区域上，请先将这张地图用作区域背景。",
