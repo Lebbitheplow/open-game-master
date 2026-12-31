@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from "lucide-react";
 import type { PDFDocumentProxy } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { ScrollStrip } from "@/components/ui/ScrollStrip";
 import { cn } from "@/lib/cn";
+import { prefersReducedMotion } from "@/lib/effects-mode";
 import { useT } from "@/lib/locale";
 import { ui } from "@/lib/ui";
 
@@ -47,7 +48,7 @@ function PageDrawing({ doc, page, height, className, onFail }: { doc: PDFDocumen
       host.current?.replaceChildren(canvas);
       // A turned page slides in from its side. It never fades: that would
       // show the empty window behind it at every turn.
-      if (last && last !== page && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (last && last !== page && !prefersReducedMotion()) {
         canvas.animate([{ transform: `translateX(${last < page ? 18 : -18}px)` }, { transform: "none" }], { duration: 180, easing: "ease-out" });
       }
     })().catch(() => {

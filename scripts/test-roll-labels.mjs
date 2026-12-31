@@ -207,8 +207,8 @@ await test("No file but roll-sources.ts writes a source out: every other one ask
   const fs = await import("node:fs");
   const path = await import("node:path");
   const root = path.join(import.meta.dirname, "..", "src");
-  // The module that builds them, the type that describes them, and an unrelated visual effect of the same word.
-  const allowed = new Set(["lib/roll-sources.ts", "lib/db/rolls.ts", "lib/battlemap/fx-plan.ts"]);
+  // The module that builds them, the type that describes them, and two of the same word that are no roll: a visual effect and a homebrew book's shelf of hazards.
+  const allowed = new Set(["lib/roll-sources.ts", "lib/db/rolls.ts", "lib/battlemap/fx-plan.ts", "lib/book/book-entry-logic.ts"]);
   const found = [];
   const walk = (dir) => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
