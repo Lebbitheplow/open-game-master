@@ -6,7 +6,8 @@
 // card offers Place in Region; its review names the place, and once placed
 // the pin is marked as moving with it. Undo takes the placing back (the pin
 // released, the place where it stood), and placing again then releasing
-// leaves the place where it is. On a desktop a dragged bound pin says its
+// leaves the place where it is. A pin on a part of the place is refused in
+// words, since the Region draws the two as one dot. On a desktop a dragged bound pin says its
 // place moved too, and Undo puts the pin back. Stop using as the Region,
 // with the picture taken off, ends with the Region as it was. The quiet
 // table's maps, pins and Region picture are put back as they were, since
@@ -41,6 +42,8 @@ export default {
     const { page, root, ids, api, base } = t;
     const stamp = Date.now().toString(36);
     const placeName = `Gullwatch ${stamp}`;
+    const nookName = `Lamp room ${stamp}`;
+    let nookRef = "";
     const mapName = `The long coast ${stamp}`;
     const campaign = `${base}/api/campaigns/${ids.quietId}`;
     await api.post(`${base}/api/profile/tours`, { data: { finished: [{ id: "workshop-world", version: 1, how: "ended" }] } });
@@ -122,6 +125,25 @@ export default {
         await eventually(() => panel.locator('[data-testid="pin-bound"]').isVisible().catch(() => false), { label: "placed again" });
       }
 
+      // A place filed under a bigger one has no dot of its own: the review
+      // says so and offers nothing to apply, where it used to say "placed"
+      // over a Region that showed nothing.
+      const nook = await api.post(`${campaign}/world/entities`, { data: { typeId: "t_location", name: nookName } });
+      nookRef = (await nook.json()).entity.ref;
+      await api.patch(`${campaign}/overworld`, { data: { parent: { locationId: nookRef.slice(nookRef.indexOf(":") + 1), parentName: placeName } } });
+      const nowDoc = (await (await api.get(`${campaign}/world`)).json()).doc;
+      await api.patch(`${campaign}/world`, { data: { pins: [...nowDoc.pins, { id: `${pinId}n`, mapId, x: 0.2, y: 0.3, name: "", ref: nookRef, linkedMapId: "", notes: "" }] } });
+      const nookPin = surface.getByRole("button", { name: new RegExp(nookName) }).first();
+      await eventually(() => nookPin.isVisible().catch(() => false), { label: "the pin on a part" });
+      await t.tap(nookPin);
+      await t.tap(panel.locator('[data-testid="pin-place"]'));
+      await eventually(() => review.isVisible(), { label: "the review of a part" });
+      check((await review.innerText()).includes(`${nookName} is part of ${placeName}`), "the review says the place is part of a bigger one");
+      check(!(await review.locator('[data-testid="atlas-region-apply"]').count()), "and offers nothing to apply");
+      await t.shot("part-review");
+      await t.tap(review.getByRole("button", { name: "Cancel" }).last());
+      await t.tap(pin);
+
       // A dragged bound pin takes its place along, and Undo puts it back.
       if (!t.touch) {
         const at = await pin.boundingBox();
@@ -164,6 +186,7 @@ export default {
       await api.delete(`${campaign}/world/region/backdrop`);
       await api.patch(`${campaign}/world`, { data: { maps: before.maps, pins: before.pins } });
       await api.patch(`${campaign}/overworld`, { data: { backdropPath: regionBefore.backdropPath ?? "" } });
+      if (nookRef) await api.delete(`${campaign}/world/entities/${encodeURIComponent(nookRef)}`);
       await api.delete(`${campaign}/world/entities/${encodeURIComponent(ref)}`);
     }
   },
