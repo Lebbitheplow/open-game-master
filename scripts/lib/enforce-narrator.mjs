@@ -43,6 +43,9 @@ const REJOIN_PROMPT_START = "You read what the players at a tabletop RPG table j
 // The read of a turn for a pop scare (src/lib/dm/scare-judge.ts
 // SCARE_PROMPT_START), spelled here as the parting read's is.
 const SCARE_PROMPT_START = "You read one passage a horror tabletop game's narrator just told the players";
+// The read of who is not where a fight breaks out (src/lib/dm/fight-placement-
+// logic.ts PLACEMENT_PROMPT_START), spelled here as the parting read's is.
+const PLACEMENT_PROMPT_START = "A fight is breaking out in a tabletop game. You read the end of the story";
 // The session recap's reads (src/lib/dm/session-recap-logic.ts PART_SYSTEM,
 // partyRecapSystem, seatRecapSystem), spelled here as the others are. A
 // session ending starts them in the background, so they are answered apart
@@ -213,6 +216,8 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
   let wordScript = [];
   const wordRequests = [];
   const proposalRequests = [];
+  let placementScript = [];
+  const placementRequests = [];
   let castAskedScript = [];
   const castAskedRequests = [];
   let scareScript = [];
@@ -411,6 +416,14 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
         wordRequests.push(body);
         res.writeHead(200, { "Content-Type": "application/json" });
         res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(wordScript.shift()) } }] }));
+        return;
+      }
+      // The read of who is not at a fight as it opens: everyone is, unless the
+      // test says with model.placement([[{ name, how, quote }], ...]).
+      if (String(body.messages?.[0]?.content ?? "").startsWith(PLACEMENT_PROMPT_START)) {
+        placementRequests.push(body);
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify({ apart: placementScript.shift() ?? [] }) } }] }));
         return;
       }
       // The read of a player's words for a cast nothing paid for: not asked
@@ -652,6 +665,11 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
       castAskedRequests.length = 0;
     },
     castAskedRequests,
+    placement: (entries) => {
+      placementScript = [...entries];
+      placementRequests.length = 0;
+    },
+    placementRequests,
     scares: (entries) => {
       scareScript = [...entries];
       scareRequests.length = 0;

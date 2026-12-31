@@ -17,6 +17,7 @@ import { isHeldPark, runHeld, watchStopOf } from "@/lib/dm/held-call";
 import { deedRefusal } from "@/lib/dm/deed-guard";
 import { playsWhole } from "@/lib/dm/legendary-play";
 import { awayCall, gateAiCall } from "@/lib/dm/ai-gate";
+import { placeFighters } from "@/lib/dm/fight-placement";
 import { prepareWordFor } from "@/lib/dm/player-word";
 import { refusesVoluntaryItemHandoff } from "@/lib/language/text-logic";
 import { maybeProposeItemChange } from "@/lib/dm/proposal-intercept";
@@ -176,12 +177,15 @@ export async function resolveModelCall(
   if ("refusal" in routed) {
     return routed.refusal;
   }
-  const { name, rawArguments } = routed;
+  const { name } = routed;
+  let { rawArguments } = routed;
   adoptPetName(campaign, rawArguments, sheets, sheetsById);
   // At a table in another language, the words of the character this call
   // names are read once before the gates below run (src/lib/dm/player-word.ts).
+  // And as a fight opens, the story is read for who is not where it breaks
+  // out (src/lib/dm/fight-placement.ts), beside that and not after it.
   if (!toolCall.engine) {
-    await prepareWordFor(campaign, turn, rawArguments, name);
+    [, rawArguments] = await Promise.all([prepareWordFor(campaign, turn, rawArguments, name), placeFighters(campaign, turn, name, rawArguments)]);
   }
   // The model's damage, healing and binding conditions are the server's to
   // roll (src/lib/dm/ai-gate.ts). The encounter and mutation calls and

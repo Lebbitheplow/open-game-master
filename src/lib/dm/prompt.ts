@@ -110,6 +110,7 @@ import { entriesAt } from "@/lib/dm/item-text";
 import { summonStateLine } from "@/lib/dm/summon-rules";
 import { owedSummonLines } from "@/lib/dm/standing-summons";
 import { owedFeatureLines } from "@/lib/dm/owed-feature-lines";
+import { appPlacesFighters } from "@/lib/dm/fight-placement";
 import { dmSystemText, encounterRulesText, tracksAmmunition, type RuleContext } from "@/lib/dm/prompt-rules";
 import { healthState } from "@/lib/bestiary/health";
 import { fightRosterLine } from "@/lib/dm/foe-carry-logic";
@@ -171,7 +172,7 @@ export function buildDmSystem(
     ...(ruleContext?.brief
       ? []
       : [campaign.gameSettings.narrationGuard ? `${ENGINE_BOUNDARY_RULES}${ENGINE_BOUNDARY_CHECK}` : ENGINE_BOUNDARY_RULES]),
-    dmSystemText(tracksAmmunition(campaign), ruleContext),
+    dmSystemText(tracksAmmunition(campaign), ruleContext, appPlacesFighters(campaign)),
   ];
   const gmBlock = renderGmBlock(normalizeGm(campaign.gameSettings.gm));
   if (gmBlock) {

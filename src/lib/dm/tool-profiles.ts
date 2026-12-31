@@ -450,8 +450,25 @@ export function withoutPetFields<T extends ToolDefLike>(tool: T): T {
   return { ...tool, function: { ...tool.function, parameters: { ...schema, properties: Object.fromEntries(Object.entries(schema.properties).filter(([key]) => !omit.includes(key))) } } };
 }
 
+// Who is not where a fight breaks out: read from the story by the app at a
+// table where it can (src/lib/dm/fight-placement.ts), which offers its
+// narrator none of these. A call that names one anyway is still read.
+export const PLACEMENT_FIELDS: Record<string, string[]> = {
+  start_encounter: ["absent", "behindDoor", "building.outside"],
+  run_prepared_encounter: ["absent", "behindDoor", "building.outside"],
+};
+
+// `tool` as a table whose app places people is offered it.
+export function withoutPlacementFields<T extends ToolDefLike>(tool: T): T {
+  const omit = PLACEMENT_FIELDS[tool.function.name];
+  return omit ? { ...tool, function: { ...tool.function, parameters: withoutFields(omit, tool.function.parameters) } } : tool;
+}
+
 function withoutOmitted(name: string, parameters: unknown): unknown {
-  const omit = COMPACT_OMITS[name];
+  return withoutFields(COMPACT_OMITS[name], parameters);
+}
+
+function withoutFields(omit: readonly string[] | undefined, parameters: unknown): unknown {
   const schema = parameters as { properties?: Record<string, unknown>; required?: string[] } | undefined;
   if (!omit || !schema?.properties) {
     return parameters;
