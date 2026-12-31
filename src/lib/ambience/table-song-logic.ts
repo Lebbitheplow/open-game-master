@@ -94,3 +94,12 @@ export function nextTableSong(song: TableSong | undefined, urls: readonly string
     ...(options.picked ? { picked: true as const } : {}),
   };
 }
+
+// Whether the table went on from one song to another this list does not put
+// next: an admin moved the songs, or some came or went, since the page read
+// it. Kept, the old list started a wrong song at every song's end, until the
+// server's answer took the device off it a moment later.
+export function listIsOld(before: TableSong | undefined, now: TableSong | undefined, urls: readonly string[]): boolean {
+  const from = before && now && now.at > before.at ? urls.indexOf(before.url) : -1;
+  return from >= 0 && urls[(from + 1) % urls.length] !== now?.url;
+}

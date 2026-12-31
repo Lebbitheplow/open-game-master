@@ -12,7 +12,8 @@ const { missingOf, pickKey, pickOf, storiesOf, storyPick, untiedOf } = await imp
 const { importWorkshopBundle } = await import("../src/lib/db/workshop-bundle.ts");
 const { exportWorkshopBundle } = await import("../src/lib/db/workshop-bundle-export.ts");
 const { markPrivateEntries, markPrivateSource } = await import("../src/lib/db/private-sources.ts");
-const { createHomebrew } = await import("../src/lib/db/homebrew.ts");
+const { createHomebrew, getHomebrew, updateHomebrew } = await import("../src/lib/db/homebrew.ts");
+const { getDatabase } = await import("../src/lib/db/core.ts");
 const { workshopBundleSchema, WORKSHOP_BUNDLE_KIND, WORKSHOP_BUNDLE_VERSION } = await import("../src/lib/workshop/bundle-schema.ts");
 
 const world = await openWorld();
@@ -137,6 +138,17 @@ await test("everything ticked is the whole workshop, as before there was a choic
   for (const item of items) (byHand[item.kind] ??= []).push(item.id);
   assert.deepEqual(workshopBook(id, manifest, byHand).book, whole);
   assert.deepEqual(exportWorkshopBundle(id, manifest, { only: byHand }).bundle.clues, exportWorkshopBundle(id, manifest).bundle.clues);
+});
+
+await test("an entry with no known licence says how to free it, and its licence frees it; one from a published book does not offer what would not help", () => {
+  const book = () => workshopBook(id, manifest, pickOf(items, storyPick(items, stories[0])));
+  const licence = (value) => updateHomebrew(owner, blade.id, { data: { ...getHomebrew(owner, blade.id).data, provenance: { origin: "imported", licence: value } } });
+  getDatabase().prepare("UPDATE homebrew_entries SET data_json = json_set(data_json, '$.provenance', json(?)) WHERE id = ?").run('{"origin":"imported","licence":"unknown"}', blade.id);
+  assert.match(book().error, /Tide Blade.*pick its licence/);
+  licence("cc-by-4.0");
+  assert.ok("book" in book(), "the licence freed it");
+  markPrivateEntries([blade.id], "A Published Adventure");
+  assert.match(book().error, /Tide Blade\. Leave out the parts that use it\.$/);
 });
 
 await test("an entry only its owner may use stops the story that uses it, by name, and not the other", () => {

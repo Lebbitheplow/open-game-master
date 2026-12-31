@@ -23,7 +23,7 @@ globalThis.__odmEmbedderPromise = Promise.resolve((texts) =>
   Promise.resolve({ tolist: () => texts.map(() => new Array(384).fill(0.1)) }),
 );
 
-const { nextTableSong, withTableSongs } = await import("../src/lib/ambience/table-song-logic.ts");
+const { listIsOld, nextTableSong, withTableSongs } = await import("../src/lib/ambience/table-song-logic.ts");
 const { normalizeAmbience, setCue } = await import("../src/lib/ambience/logic.ts");
 const { AmbiencePlayer, CROSSFADE_MS } = await import("../src/lib/ambience/player.ts");
 const { rebuildManifest } = await import("../src/lib/ambience/library.ts");
@@ -79,6 +79,15 @@ await test("the first report of a song's end moves the table, the rest do not", 
   assert.equal(nextTableSong(next, SONGS.battle, { now: 400_000, after: 200_000 }).url, "/a", "and round again");
   assert.deepEqual(nextTableSong(next, SONGS.battle, { now: 200_000, picked: true }), { url: "/a", at: 200_001, picked: true }, "Next need not wait");
   assert.equal(nextTableSong(undefined, SONGS.battle, { now: 1, picked: true }), null);
+});
+
+await test("a page whose list is in an older order finds out at the first song's end", () => {
+  const was = { url: "a", at: 1_000 };
+  assert.equal(listIsOld(was, { url: "b", at: 9_000 }, ["a", "b", "c"]), false);
+  assert.equal(listIsOld({ url: "c", at: 1_000 }, { url: "a", at: 9_000 }, ["a", "b", "c"]), false, "round to the first");
+  assert.equal(listIsOld(was, { url: "c", at: 9_000 }, ["a", "b", "c"]), true, "an admin moved c up");
+  assert.equal(listIsOld(was, was, ["a", "c", "b"]), false, "the list read again asks for no other");
+  assert.equal(listIsOld(undefined, { url: "c", at: 9_000 }, ["a", "b", "c"]), false, "a cue that just began");
 });
 
 await test("the song is kept while its cue plays and dropped with it", () => {

@@ -86,7 +86,7 @@ const choices = (role, provider, baseUrl, selected = "") => modelChoices(t, { ro
 const ids = (listing) => listing.models.map((model) => model.id);
 
 await test("an address that names its version is kept, /openai under it included; any other gains /v1", () => {
-  for (const base of ["https://openrouter.ai/api/v1", "https://api.deepinfra.com/v1/openai", "https://generativelanguage.googleapis.com/v1beta/openai", "https://api.groq.com/openai/v1"]) {
+  for (const base of ["https://openrouter.ai/api/v1", "https://api.deepinfra.com/v1/openai", "https://generativelanguage.googleapis.com/v1beta/openai", "https://api.groq.com/openai/v1", "https://gateway.ai.cloudflare.com/v1/account/table/openai", "https://aiplatform.googleapis.com/v1/projects/p/locations/global/endpoints/openapi"]) {
     assert.equal(hasApiVersion(base), true, base);
     assert.equal(versionedRoot(`${base}/`), base);
     assert.equal(normalizeBaseUrl(base), base);
@@ -106,9 +106,11 @@ await test("Together AI's bare array is a list, and its own word on a model beat
     { id: "black-forest-labs/FLUX.2-pro", object: "model", type: "image" },
     { id: "some/plain-embedder", object: "model", type: "embedding" },
     { id: "some/unsaid", object: "model" },
+    { id: "cartesia/sonic-3", object: "model", type: "audio" },
   ];
   assert.deepEqual(readModelList(together).map((model) => model.id), ["zai-org/GLM-5.3", "some/unsaid"]);
   assert.equal(entrySays(together[1], "image"), true);
+  assert.deepEqual([entrySays(together[4], "speech"), entrySays(together[4], "transcription")], [true, false], "its word for what reads aloud");
   assert.equal(entrySays(together[3], "image"), null, "silence is not a no");
   assert.deepEqual(listedEntries("nonsense"), []);
   // Mistral's type "base" and OpenAI's bare rows say nothing.

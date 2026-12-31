@@ -3,7 +3,7 @@ import path from "node:path";
 import { campaignAppearance } from "@/lib/appearance-themes";
 import { isCustomThemeChoice } from "@/lib/custom-themes/client";
 import { getCampaignById } from "@/lib/db/campaigns";
-import { exportWorkshopBundle } from "@/lib/db/workshop-bundle-export";
+import { exportWorkshopBundle, type PrivateEntry } from "@/lib/db/workshop-bundle-export";
 import { resolveMonster } from "@/lib/bestiary";
 import type { EnemyStats } from "@/lib/bestiary/statblock";
 import { getEntryDetail } from "@/lib/content";
@@ -28,8 +28,12 @@ export const BOOK_PRIVATE_REFUSAL =
 
 // The same, when it is not the workshop but something from the shelf: the
 // author is told which, since leaving out what uses it is now a choice.
-export function bookEntryRefusal(names: string[]): string {
-  return `A book is for handing on, and it would print what you may only use yourself: ${names.join(", ")}. Leave out the parts that use it, or pick its licence under "Credit and licence" in the entry if you may share it.`;
+// A licence frees an entry that only lacked one. One brought in from a
+// published book keeps its mark (private-sources.ts), so the licence is not
+// offered there: picking it changed nothing and gave the same words again.
+export function bookEntryRefusal(entries: PrivateEntry[]): string {
+  const way = entries.some((entry) => entry.marked) ? "" : `, or pick its licence under "Credit and licence" in the entry if you may share it`;
+  return `A book is for handing on, and it would print what you may only use yourself: ${entries.map((entry) => entry.name).join(", ")}. Leave out the parts that use it${way}.`;
 }
 
 // The visual theme the workshop is set to, or its genre's.

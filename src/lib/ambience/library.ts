@@ -334,10 +334,16 @@ export function rebuildManifest(): number {
       continue;
     }
     const full = path.join(/*turbopackIgnore: true*/ root, name);
+    // A link into a music folder that is not mounted right now: left out
+    // until it is back, never the end of the whole rescan.
+    const stat = statSync(full, { throwIfNoEntry: false });
+    if (!stat) {
+      continue;
+    }
     const own = ownTags(name, lock[name]);
     const credit = own ? undefined : lock[name];
     // Only a file the size of one an admin named or placed is hashed.
-    const note = noted.has(statSync(full).size) ? book[fileSha256(name) ?? ""] : undefined;
+    const note = noted.has(stat.size) ? book[fileSha256(name) ?? ""] : undefined;
     const place = note?.places?.[parsed.cueId];
     (tracks[parsed.cueId] ??= []).push({
       file: name,

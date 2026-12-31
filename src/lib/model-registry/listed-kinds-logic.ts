@@ -25,6 +25,7 @@ const KIND_WORDS: Record<string, ListedKind | "other"> = {
   code: "text",
   image: "image",
   "image-gen": "image",
+  audio: "speech",
   tts: "speech",
   stt: "transcription",
   transcribe: "transcription",

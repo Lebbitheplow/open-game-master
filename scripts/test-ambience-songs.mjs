@@ -18,6 +18,7 @@ process.chdir(dir);
 register("./lib/register-routes.mjs", import.meta.url);
 
 const { readSongTags } = await import("../src/lib/ambience/song-tags-logic.ts");
+const { readLoopPoints } = await import("../src/lib/ambience/loop-points-logic.ts");
 const { bySongPlace, normalizeSongBook, withSongName, withSongOrder } = await import("../src/lib/ambience/song-book-logic.ts");
 
 let passed = 0;
@@ -88,6 +89,26 @@ await test("an mp3 says its title in every ID3 version, and past a cover picture
   const synced = frame(3, "TIT2", text(1, "Unsynchronised"));
   assert.equal(tags(id3(3, [unsync(synced)], { flags: 0x80 }), ".mp3").title, "Unsynchronised");
   assert.equal(tags(id3(4, [frame(4, "TIT2", Buffer.concat([be32(0), unsync(text(1, "By frame"))]), 0x03)]), ".mp3").title, "By frame");
+});
+
+await test("a UTF-16 title is read whichever way round it was written", () => {
+  const swapped = Buffer.concat([Buffer.from([1, 0xfe, 0xff]), Buffer.from("\u6226\u3044 Dawn", "utf16le").swap16()]);
+  assert.equal(tags(id3(3, [frame(3, "TIT2", swapped)]), ".mp3").title, "\u6226\u3044 Dawn");
+  const half = (value) => Buffer.concat([Buffer.from([0xfe, 0xff]), Buffer.from(value, "utf16le").swap16()]);
+  const loop = frame(3, "TXXX", Buffer.concat([Buffer.from([1]), half("LOOPSTART"), Buffer.alloc(2), half("88200")]));
+  assert.deepEqual(readLoopPoints(reader(id3(3, [loop])), ".mp3"), { start: 2 });
+});
+
+// A recorder that was cut off leaves its sound chunk's length at zero. The
+// sound was then read as chunks, eight bytes a time: seconds for each file,
+// with the whole server waiting.
+await test("a WAV cut short while recording is not walked through its silence", () => {
+  const bytes = Buffer.concat([wav(chunk("fmt ", Buffer.alloc(16)), chunk("data", Buffer.alloc(0))), Buffer.alloc(400_000)]);
+  for (const read of [readSongTags, readLoopPoints]) {
+    let reads = 0;
+    assert.equal(read({ size: bytes.length, read: (at, length) => ((reads += 1), bytes.subarray(at, at + length)) }, ".wav"), null);
+    assert.ok(reads < 20, `${read.name} read ${reads} times`);
+  }
 });
 
 await test("an mp3 with only the old tag at its end still has a title", () => {
@@ -171,6 +192,18 @@ await test("a dropped song shows its own title and artist; one with none, its fi
   assert.equal(first.author, "The Table");
   assert.equal(first.license, "Declared by the operator");
   assert.equal(installedTracks().find((track) => track.file === "battle-3.mp3").author, "Supplied locally");
+});
+
+await test("a link to a song that is away right now leaves the rest of the library alone", async () => {
+  const link = path.join(folder, "battle-5.mp3");
+  fs.symlinkSync(path.join(dir, "not-mounted", "song.mp3"), link);
+  try {
+    rebuildManifest();
+    assert.deepEqual(await battle(), ["First Blood", "Second Wind", "battle-3", "Fourth Wall"]);
+  } finally {
+    fs.unlinkSync(link);
+    rebuildManifest();
+  }
 });
 
 await test("a credited file keeps its credit, whatever its tag says", async () => {

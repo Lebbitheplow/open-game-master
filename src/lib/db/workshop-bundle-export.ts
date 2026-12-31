@@ -258,8 +258,12 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
   },
 };
 
+// A shelf entry only its owner may use: `marked` as a published book's, or
+// only without a known licence.
+export type PrivateEntry = { name: string; marked: boolean };
+
 export type ExportResult =
-  | { bundle: WorkshopBundle; skippedImages: number; shelf: ShelfReport; ids: BundleRowIds; privateEntries: string[] }
+  | { bundle: WorkshopBundle; skippedImages: number; shelf: ShelfReport; ids: BundleRowIds; privateEntries: PrivateEntry[] }
   | { error: string };
 
 // `only` takes part of a workshop (a PDF book of one story): the rows are
@@ -747,17 +751,13 @@ export function exportWorkshopBundle(
   }
 
   const rowIds = (rows: Row[]) => rows.map((row) => str(row.id));
+  const marked = new Set([...shelf.monsters.map((monster) => ({ id: monster.id, name: monster.draft.name })), ...shelf.homebrew].filter((entry) => privateSourceOfEntries([entry.id])).map((entry) => entry.name));
   return {
     bundle,
     skippedImages: budget.skipped,
     shelf: shelf.report,
     // What it takes from the shelf that only its owner may use, by name.
-    privateEntries: [
-      ...new Set([
-        ...[...shelf.monsters.map((monster) => ({ id: monster.id, name: monster.draft.name })), ...shelf.homebrew].filter((entry) => privateSourceOfEntries([entry.id])).map((entry) => entry.name),
-        ...shelf.report.private,
-      ]),
-    ],
+    privateEntries: [...new Set([...marked, ...shelf.report.private])].map((name) => ({ name, marked: marked.has(name) })),
     ids: {
       beats: rowIds(beats), npcs: rowIds(npcRows), locations: rowIds(locationRows), maps: rowIds(mapRows), encounters: rowIds(encounterRows), lore: rowIds(loreRows),
       factions: rowIds(factionRows), tables: rowIds(tableRows), shops: rowIds(shopRows), clocks: clockIds, pregens: rowIds(pregenRows),
