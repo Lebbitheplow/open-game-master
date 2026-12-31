@@ -69,11 +69,12 @@ import { abilityProblems, baseSpans, withRecordedImprovements } from "@/lib/srd/
 import { applyHalfFeats, halfFeatPicks, halfFeatPoints } from "@/lib/srd/legality/half-feats";
 import { judgeFeats, judgeFeatures } from "@/lib/srd/legality/features";
 import { findOptionByFeatureName, openOptionSlots, optionReqProblem, pickInSpellbook, requiredPickProblem } from "@/lib/srd/options";
-import { sheetCantrips, sheetSpellbook } from "@/lib/srd/owed-picks-logic";
+import { sheetCantrips, sheetSpellbook, sheetSpellNames } from "@/lib/srd/owed-picks-logic";
+import { foundRituals, ritualBooksOf, ritualCopyProblem } from "@/lib/srd/ritual-book";
 import { subclassChoicePickProblems, withHeldPickIds } from "@/lib/srd/subclass-choice-picks";
 import { SUBCLASS_CHOICE_RECORD } from "@/lib/content/subclass-choices";
 import { judgeProficiencies } from "@/lib/srd/legality/proficiencies";
-import { applySubclassTraining, autoSubclassPicks, grantsForHeldTraining, subclassFixedTraining, subclassGrants, withSubclassChoiceRecords } from "@/lib/srd/subclass-training";
+import { applySubclassTraining, autoSubclassPicks, grantsForHeldTraining, subclassFixedTraining, subclassGrants, taughtByGrants, withSubclassChoiceRecords } from "@/lib/srd/subclass-training";
 import { castingClassesOf, judgeSpellcasting } from "@/lib/srd/legality/spells";
 import { judgeRacialCantrips } from "@/lib/srd/legality/racial-cantrips";
 import { judgeSpeciesVariant, withoutOldVariant } from "@/lib/srd/legality/species-variant";
@@ -648,14 +649,15 @@ export function legalizeSheet(input: CreateSheetInput, context: LegalityContext)
   // What the subclasses grant: fixed training always, their picks (a Lore
   // bard's three skills) as featChoices records them under the feature's
   // name, held to the grant where the feats' picks are (issue 251).
+  // A companion the engine drafts takes its picks on its own.
+  const subclassChoices =
+    context.door === "engine"
+      ? autoSubclassPicks(subclassTraining, granted.proficiencies, input.featChoices, sheetSpellNames({ spellcasting: input.spellcasting ?? null }))
+      : (input.featChoices ?? {});
   const bySubclass = applySubclassTraining({
     proficiencies: granted.proficiencies,
     grants: subclassTraining,
-    // A companion the engine drafts takes its picks on its own.
-    choices:
-      context.door === "engine"
-        ? autoSubclassPicks(subclassTraining, granted.proficiencies, input.featChoices)
-        : (input.featChoices ?? {}),
+    choices: subclassChoices,
     strict: policy.judgesPicks && context.door !== "engine",
     picksMayWait: policy.picksMayWait,
     abilities,
@@ -666,12 +668,13 @@ export function legalizeSheet(input: CreateSheetInput, context: LegalityContext)
   const training = bySubclass.proficiencies;
   // The spells the feats teach (src/lib/srd/feat-spells.ts): Fey Touched's
   // misty step and its pick, Magic Initiate's cantrips, Ritual Caster's
-  // book. They are written into the spell lists below, on top of the
+  // book; and the ones a class feature does (a warlock's Book of Ancient
+  // Secrets, subclass-training.ts taughtByGrants). They are written into the spell lists below, on top of the
   // class's counts, and each free cast becomes a feature the counters read.
   const raisedByFeat = (feat: string) => halfFeats.find((pick) => textKey(pick.feat) === textKey(feat))?.ability ?? null;
   const taught = featSpellGrants({
-    feats: feats.feats.map((name) => ({ name, desc: context.featOf(name)?.desc ?? "" })),
-    choices: input.featChoices ?? {},
+    feats: [...feats.feats.map((name) => ({ name, desc: context.featOf(name)?.desc ?? "" })), ...taughtByGrants(subclassTraining)],
+    choices: subclassChoices,
     raisedAbility: raisedByFeat,
     spellOf: context.spellOf,
     strict: policy.judgesPicks && context.door !== "engine",
@@ -702,6 +705,21 @@ export function legalizeSheet(input: CreateSheetInput, context: LegalityContext)
   problems.push(...racialCantrips.problems);
   owed.push(...racialCantrips.owed);
   const racialPicks = racialCantrips.picks.map((pick) => pick.name);
+  // The rituals found and copied into a ritual book (ritual-book.ts): the
+  // ones the stored character holds, or the ones a file names, each held to
+  // what its book takes. A character made here has found none.
+  const ritualSheet = { ...input, level, classes: multiclass ? classes : [], feats: feats.feats, features: sentFeatures };
+  const found = held ? foundRituals({ ...held, level }) : policy.plainStory ? foundRituals(ritualSheet) : [];
+  if (policy.plainStory && found.length) {
+    const books = ritualBooksOf(ritualSheet);
+    for (const name of books.length ? found : []) {
+      const spell = context.spellOf(name);
+      const problem = spell ? ritualCopyProblem(input.name, books, spell) : `${name} is not a spell this server knows; a ritual book holds spells from the list.`;
+      if (problem) {
+        problems.push(problem);
+      }
+    }
+  }
   const spells = judgeSpellcasting({
     sent: input.spellcasting ?? null,
     classes,
@@ -714,7 +732,9 @@ export function legalizeSheet(input: CreateSheetInput, context: LegalityContext)
     // the caster's list, free.
     innateCantrips: innateCantripsFor(race.id, level),
     featSpells: taught.grants,
+    foundRituals: found,
     held: held?.spellcasting ?? null,
+    ...(held ? { heldClass: held.class } : {}),
     // A pact boon picked on the sheet widens its lists (class-spell-grants.ts).
     features: input.features ?? held?.features,
     judgeLists: policy.judgesPicks && context.door !== "engine",

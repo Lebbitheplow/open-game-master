@@ -1,4 +1,5 @@
 import type { TableLanguage } from "@/lib/schemas/game-settings-options";
+import { versionedRoot } from "@/lib/api-root-logic";
 import { configValue, getGlobalConfig } from "@/lib/app-config";
 import { comfyModelPicked } from "@/lib/comfyui";
 import { openAiImagesConfigured, openAiImagesNeedModel } from "@/lib/openai-images";
@@ -291,7 +292,7 @@ export const SERVER_FEATURES = {
   // strips it unread and springs the trap at once, so the fields stay
   // hidden there.
   setTraps: true,
-  // learn_spell's `from` (the console's "A wizard copies it from"): a copy
+  // learn_spell's `from` (the console's "Copied into their book from"): a copy
   // from a scroll rolls the Arcana check and uses the scroll up. An older
   // host strips it unread and copies with no check, so it stays hidden there.
   scrollCopy: true,
@@ -367,6 +368,14 @@ export const SERVER_FEATURES = {
   // /assets/fonts/book. An older host has neither, so the Share panel
   // offers no PDF there.
   adventureBook: true,
+  // Choosing what goes in that book: GET .../dm/bundle/book lists what the
+  // workshop holds and its POST takes `only`. An older host ignores the
+  // choice and sends everything, so there the button makes the whole book.
+  bookContents: true,
+  // The quick PDF: that POST takes `quick`, a book of the whole workshop
+  // with no form filled in, and answers with the workshop's theme. An older
+  // host asks for the credits first, so there the button stays hidden.
+  quickBook: true,
   // "Resolve as played" on a waiting row of the GM console (issue 685):
   // GET and POST /api/campaigns/[id]/dm/resolve-card and the message's
   // `cardResolvedAt`. An older host has neither, so the button stays hidden.
@@ -471,6 +480,12 @@ export const SERVER_FEATURES = {
   // fighting style), outside a level-up. An older host answers 404, so the
   // sheet only lists the pick as owed there.
   owedPicks: true,
+  // A ritual book's two rituals (issue #1769): a warlock's Book of Ancient
+  // Secrets takes them in featChoices at a level-up and in POST /sheet/owed,
+  // as it does an option's own training (Aspect of the Beast's Tiger). An
+  // older host drops the first unread and refuses the second, so neither is
+  // offered there.
+  ritualBookPicks: true,
   // A workshop subclass's own choices (issue #833): the archetype's
   // `choices` field (a bloodline, an element, each option's damage type,
   // resistances, skills, languages and spells), which the workshop's
@@ -668,6 +683,10 @@ export const SERVER_FEATURES = {
   // 2026-12-26): POST /api/campaigns/[id]/party/gather. An older host
   // answers it with a 404, so the banner that offers it is not drawn there.
   partyGather: true,
+  // Where the party is, corrected by whoever steers the story (issue 1630):
+  // POST /api/campaigns/[id]/party/place. An older host answers it with a
+  // 404, so the Map panel does not offer it there.
+  placeCorrection: true,
   // The creators' tools: Adjust on an item or a spell (its data's `adjust`
   // and `adjustBase`, which an older host's save drops unread, so the picks
   // could not be taken off again), an entry's earlier versions
@@ -878,10 +897,26 @@ export const SERVER_FEATURES = {
   // "served first" mark as nothing and sends no tree, so the shelf stays a
   // list there and the mark is not offered.
   groupTies: true,
+  // Someone's cultures and a Cast member's homeland (the factions design,
+  // step 5): links worded "culture is" and "homeland is", a "first" mark on
+  // a culture tie as on "serves" (src/lib/worldforge/culture-ties.ts), and
+  // "subject of" worked out on a Cast member's entry (src/lib/world/
+  // subject-logic.ts). An older host drops the mark on a culture tie
+  // unread, so it is not offered there.
+  cultureTies: true,
+  // A tie that has ended (src/lib/worldforge/formerly.ts): the link's words
+  // opened by "formerly", with the years it held and a note (`past` on the
+  // link). An older host keeps the words and drops the years and the note
+  // unread, so the editor's "This has ended" waits for this flag.
+  pastTies: true,
   // A faction's reach (the factions design, step 4): how far it reaches,
   // set on the faction routes and read with its power. An older host drops
   // the field, so the picker is not offered there.
   factionReach: true,
+  // The songs in the admin's Sound library, named and put in order
+  // (/api/admin/ambience/songs, issue 1683). An older host has no such route,
+  // so the list is left out there.
+  librarySongs: true,
   // Take out of the fight and its Undo (/encounter/take-out,
   // src/lib/dm/fight-removal.ts), with the creatures that can be put back in
   // the fight's `takenOut`. An older host has no such route, so its entries
@@ -1066,7 +1101,7 @@ export function storyProbeUrl(
   }
   // Same URL forgiveness as customChatEndpoint: a bare host, a /v1 base, or
   // anything in between all land on the models listing.
-  return /\/v\d+$/.test(base) ? `${base}/models` : `${base}/v1/models`;
+  return `${versionedRoot(base)}/models`;
 }
 
 // The bearer the story probe sends. Key-gated servers (llama.cpp with --api-key,
@@ -1120,7 +1155,7 @@ function sttCapability(backend: SttBackend): Capabilities["stt"] {
 
 // The Whisper service is OpenAI-shaped and answers a model list.
 export function sttProbeUrl(sttBaseUrl: string): string {
-  return `${sttBaseUrl.replace(/\/+$/, "")}/v1/models`;
+  return `${versionedRoot(sttBaseUrl)}/models`;
 }
 
 type ProbeEntry = { probedAt: number; reachable: boolean };

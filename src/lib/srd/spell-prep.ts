@@ -441,6 +441,9 @@ export function settlePreparation(
 export function notReadyReason(
   casting: CharacterSheet["spellcasting"],
   spell: string,
+  // The class of a sheet with one list, to tell a wizard's book from a ritual
+  // book (ritual-book.ts); a multiclass sheet's lists name their own.
+  classId?: string,
 ): ToolError | null {
   if (!casting) {
     return null;
@@ -454,6 +457,10 @@ export function notReadyReason(
   }
   if (inList((entry) => entry.pending)) {
     return { error: `${spell} is chosen but not prepared yet: it becomes ready after the next long rest.`, refused: "rules" };
+  }
+  const books = casting.casters?.length ? casting.casters : [{ ...casting, classId: classId ?? "wizard" }];
+  if (books.some((entry) => spellStyleFor(entry.classId) !== "spellbook" && has(entry.spellbook ?? [], spell))) {
+    return { error: `${spell} is written in a ritual book, so it cannot be cast from a slot: only as a ritual (ritual true), ten minutes longer than its casting time.`, refused: "rules" };
   }
   if (inList((entry) => entry.spellbook)) {
     return { error: `${spell} is in the spellbook but not prepared, so it cannot be cast. Prepare it from the sheet; it is ready after the next long rest.`, refused: "rules" };
@@ -524,6 +531,9 @@ export function spellListProblems(
     freeCantrips?: string[];
     freeCantripCount?: number;
     freeSpells?: string[];
+    // Rituals the Ritual Caster feat wrote in a wizard's own book, on top of
+    // the six and two a level.
+    freeInBook?: string[];
     // The table's subclasses, for a workshop subclass's always-prepared spells.
     extras?: SubclassExtras;
     // A spell's level as the server knows it (a content pack's, the table's
@@ -585,14 +595,17 @@ export function spellListProblems(
       // and two a level, as a granted spell sits on top of a known caster's
       // count: "You add polymorph to your spellbook if it isn't there"
       // (Shapechanger), "You learn animate dead" (Undead Thralls).
-      const book = spellsAgainstLimit(spellbookOf(view), granted);
+      const book = spellsAgainstLimit(spellbookOf(view), [...granted, ...(options.freeInBook ?? [])]);
       const allowance = spellbookAllowance(view.level);
       if (book > allowance) {
         problems.push(`A ${label} starts with ${allowance} spells in the spellbook; that book has ${book}.`);
       }
     }
     const top = Math.max(maxSpellLevelOf(view), mysticArcanumTop(view.classId, view.level));
-    for (const name of dedupeNames([...held, ...view.spellbook]).filter((name) => !freeSpells.has(textKey(name)))) {
+    // Another class's ritual book is no list of theirs to judge by level
+    // (ritual-book.ts): a paladin of 1st level may hold two rituals.
+    const written = view.style === "spellbook" ? view.spellbook.filter((name) => !(options.freeInBook ?? []).some((entry) => textKey(entry) === textKey(name))) : [];
+    for (const name of dedupeNames([...held, ...written]).filter((name) => !freeSpells.has(textKey(name)))) {
       const spellLevel = spellLevelOf(name);
       if (spellLevel !== null && spellLevel > top) {
         problems.push(

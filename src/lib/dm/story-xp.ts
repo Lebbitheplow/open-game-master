@@ -10,7 +10,7 @@ import type { GateContext, GateOutcome } from "@/lib/dm/ai-gate";
 import { applyDmMutation } from "@/lib/dm/mutations";
 import { resolveSheetRef } from "@/lib/dm/rolls";
 import { hasHumanDm } from "@/lib/dm/viewer";
-import { actMilestoneLine, actMilestoneXp, earnsExperience, FIGHT_SHARE, foeNamedIn, isStoryAward, sizedAwardNote, sizeStoryAward } from "@/lib/dm/story-xp-logic";
+import { actMilestoneLine, actMilestoneXp, earnsExperience, FIGHT_SHARE, foeNamedIn, isStoryAward, levelAfterAct, sizedAwardNote, sizeStoryAward } from "@/lib/dm/story-xp-logic";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { levelForXp, XP_THRESHOLDS } from "@/lib/srd";
@@ -120,6 +120,15 @@ function actsEnded(campaignId: string, act: number, sagaIndex: number): number {
     }
   }
   return act + before.size;
+}
+
+// The highest hero's level once the act being closed has been paid: what a
+// main quest's next part is sized by (arc.ts questForChain). It is planned at
+// the same close, before the milestone lands.
+export function partyLevelAfterAct(campaignId: string, act: number, sagaIndex: number): number {
+  const campaign = getCampaignById(campaignId);
+  const pace = { startingLevel: campaign?.startingLevel ?? 1, actsEnded: actsEnded(campaignId, act, sagaIndex) };
+  return Math.max(1, ...listSheets(campaignId).filter((sheet) => earnsExperience(sheet) && !sheet.isCompanion).map((sheet) => levelAfterAct(sheet, pace, levelForXp)));
 }
 
 // The milestone an act's end pays (story-xp-logic.ts actMilestoneXp), and the

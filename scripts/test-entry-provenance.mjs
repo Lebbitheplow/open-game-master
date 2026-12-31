@@ -203,4 +203,29 @@ await test("A bundle from before provenance opens as it always did, its entries 
   assert.equal(privateSourceOf(landed.workshopId), "");
 });
 
+await test("An entry marked as a published book's says so, one marked by an older version too, so no export or collection hands it on as its owner's own work.", async () => {
+  const { getDatabase } = await import("../src/lib/db/core.ts");
+  const { markPrivateEntries } = await import("../src/lib/db/private-sources.ts");
+  const { exportEntriesOf, entryStatus } = await import("../src/lib/entry-export/shelf-entries-logic.ts");
+  const { collectionBook } = await import("../src/lib/book/book-collection-logic.ts");
+  const owner = world.owner.id;
+  const entry = (name, data = {}) => createHomebrew(owner, { kind: "item", name, data: { desc: `${name}.`, ...data } }).id;
+  const landed = entry("Sunken Bell");
+  const older = entry("Drowned Lantern");
+  const copied = entry("Plain Rope", { copiedFrom: { name: "Rope", source: "bundled" } });
+  const licensed = entry("Open Hook", { provenance: { origin: "imported", licence: "cc-by-4.0" } });
+  const db = getDatabase();
+  // An older version kept neither where an entry came from nor the pass that says it.
+  for (const id of [landed, older]) db.prepare("UPDATE homebrew_entries SET data_json = json_remove(data_json, '$.provenance') WHERE id = ?").run(id);
+  db.prepare("INSERT INTO private_homebrew (entry_id, source, created_at) VALUES (?, ?, ?)").run(older, "The Sunken Mill (mill.pdf)", "2026-11-10T00:00:00.000Z");
+  db.prepare("DELETE FROM app_settings WHERE key = 'private_entries_told'").run();
+  const { ensureSchema } = await import("../src/lib/db/schema/index.ts");
+  ensureSchema(db);
+  markPrivateEntries([landed, copied, licensed], "The Sunken Mill (mill.pdf)");
+  const shelf = exportEntriesOf(listHomebrew(owner)).filter((row) => [landed, older, copied, licensed].includes(row.id));
+  assert.deepEqual(shelf.map((row) => [row.name, entryStatus(row, "pdf").state]), [["Drowned Lantern", "refused"], ["Open Hook", "ready"], ["Plain Rope", "ready"], ["Sunken Bell", "refused"]]);
+  assert.deepEqual(collectionBook(shelf, { title: "Mine", author: "Me" }).entries.map((row) => row.name).sort(), ["Open Hook", "Plain Rope"]);
+  assert.equal(getHomebrew(owner, landed).data.provenance.source, "The Sunken Mill (mill.pdf)");
+});
+
 finish();

@@ -107,6 +107,22 @@ const opening = {
   ],
 };
 const text = (value) => JSON.stringify(value);
+// The same saga at the size a standard campaign asks for, its villain written
+// out: what a planner's reply has to be for nothing to be asked again.
+const sizedPlan = {
+  ...plan,
+  antagonist: undefined,
+  villain: { name: "Vicar Osseth", kind: "person", face: "", goal: "to see the god reborn", reason: "it spoke to him when he was drowning", steps: ["The clergy vanish", "The district is sealed", "The heart is woken"], successor: "Captain Ivry" },
+  actPlan: [...actPlan.slice(0, 3), { title: "The Flooded Stair", place: "The flooded stair", milestone: "The way down is opened", boss: boss("The Bell Warden", "Rings the drowned awake"), allies: [], hooks: [] }, actPlan[3]],
+};
+const sizedOpening = {
+  ...opening,
+  beats: [
+    opening.beats[0],
+    { text: "Two hooded men drag a verger toward the vicar's coach", waypoints: [step("fight", "Osseth's hooded men")] },
+    ...opening.beats.slice(1),
+  ],
+};
 const assemble = (planChanges = {}, openingChanges = {}) =>
   sagaWithOpeningAct(parseSagaPlanJson(text({ ...plan, ...planChanges }), standard), parseOpeningActJson(text({ ...opening, ...openingChanges })), standard);
 
@@ -507,8 +523,8 @@ const server = http.createServer((req, res) => {
       course: () => script.course,
       sequel: () => sequelPlan,
       replot: () => script.replots.shift() ?? replotReply,
-      opening: () => (user.includes("This is a sequel saga") ? sequelOpening : (script.openings.shift() ?? opening)),
-      plan: () => script.plans.shift() ?? plan,
+      opening: () => (user.includes("This is a sequel saga") ? sequelOpening : (script.openings.shift() ?? sizedOpening)),
+      plan: () => script.plans.shift() ?? sizedPlan,
       detail: () => marshDetail,
       recap: () => ({ title: "The Quiet Parish", recap: "You went down into the undercroft and came back up." }),
       other: () => "{}",
@@ -549,6 +565,15 @@ function play(campaignId, sheetId, lines) {
     });
   }
 }
+// The GM's own lines a course check can quote. Its answers end acts and
+// stories, so each has to stand on one (story-evidence-logic.ts courseUnproven).
+const VICAR_FELL = "Vicar Osseth falls on the undercroft stair and does not rise.";
+const HEART_STILLED = "The heart is stilled for good, and the divine fire that would have drowned the city goes out.";
+const tell = (campaignId, ...lines) => {
+  for (const content of lines) {
+    insertCampaignMessage({ campaignId, seq: allocateSeq(campaignId), authorType: "dm", userId: null, characterId: null, content });
+  }
+};
 function table(title, arc) {
   const campaign = createCampaign(lead.id, { title, description: "A test of the plan.", theme: "a drowned city", maxPlayers: 2, startingLevel: 1, difficulty: "normal", gameSettings: { ttsEnabled: false } });
   updateStorySettings(campaign.id, { textProvider: "custom", customBaseUrl: baseUrl, customModel: "fake", imageGenerationEnabled: false, autoImages: false });
@@ -577,9 +602,22 @@ try {
   {
     const game = table("Ended in act one", inAct1());
     play(game.id, game.sheetId, 20);
+    // The model's bare word ends nothing: the vicar was wounded, not beaten,
+    // and a line that is not in the play is no line.
     requests.length = 0;
     script.refresh = {};
-    script.course = { antagonist: "defeated", stakes: "settled", acts: [{ act: 2, state: "moot" }, { act: 3, state: "moot" }, { act: 4, state: "moot" }], note: "The party slew Vicar Osseth in the undercroft and stilled the heart." };
+    script.course = { antagonist: "defeated", antagonistQuote: VICAR_FELL, stakes: "settled", acts: [{ act: 2, state: "moot" }, { act: 3, state: "done" }], note: "The vicar is finished." };
+    await maybeCloseChapter(game.id, { beatCompleted: false, manual: true });
+    assert.equal(sent("course").length, 1);
+    assert.equal(sent("replot").length, 0);
+    assert.equal(game.arc().saga.concluded, undefined, "a saga is not ended on answers nothing in the play bears out");
+    assert.deepEqual(game.arc().beats.map((beat) => beat.status), ["done", "active", "pending"]);
+
+    play(game.id, game.sheetId, 8);
+    tell(game.id, VICAR_FELL, HEART_STILLED);
+    play(game.id, game.sheetId, 2);
+    requests.length = 0;
+    script.course = { antagonist: "defeated", antagonistQuote: VICAR_FELL, stakes: "settled", stakesQuote: HEART_STILLED, acts: [{ act: 2, state: "moot" }, { act: 3, state: "moot" }, { act: 4, state: "moot" }], note: "The party slew Vicar Osseth in the undercroft and stilled the heart." };
     await maybeCloseChapter(game.id, { beatCompleted: false, manual: true });
 
     // The saga is over and the story rests: no sequel is plotted or told
@@ -617,7 +655,7 @@ try {
     play(game.id, game.sheetId, 8);
     requests.length = 0;
     await maybeCloseChapter(game.id, { beatCompleted: false, manual: true });
-    assert.equal(closed(game.id), 2);
+    assert.equal(closed(game.id), 3);
     assert.equal(sent("course").length, 0, "one chapter after a turn, the check is not asked");
     assert.equal(game.arc().saga.sagaIndex, 2);
     assert.equal(game.arc().beats.some((beat) => beat.status === "skipped"), false);
@@ -630,7 +668,9 @@ try {
     play(game.id, game.sheetId, 20);
     requests.length = 0;
     script.refresh = {};
-    script.course = { antagonist: "at large", stakes: "settled", acts: [{ act: 2, state: "done" }], note: "The party burned the undercroft and the heart with it; the vicar fled the city." };
+    tell(game.id, HEART_STILLED, "The temple district gates stand open, and Captain Ivry lies dead before them.");
+    play(game.id, game.sheetId, 2);
+    script.course = { antagonist: "at large", stakes: "settled", stakesQuote: HEART_STILLED, acts: [{ act: 2, state: "done", quote: "The temple district gates stand open, and Captain Ivry lies dead before them." }], note: "The party burned the undercroft and the heart with it; the vicar fled the city." };
     // The first re-plot gives two acts one boss, and is plotted once more.
     script.replots = [{ ...replotReply, actPlan: replotReply.actPlan.map((act, index) => (index === 1 ? { ...act, boss: boss("The Marsh Prophet") } : act)) }, replotReply];
     await maybeCloseChapter(game.id, { beatCompleted: false, manual: true });
@@ -703,7 +743,9 @@ try {
     await maybeCloseChapter(game.id, { beatCompleted: false });
     assert.equal(closed(game.id), 0, "the fight has only just ended: what it came to is the players' to say first");
     play(game.id, game.sheetId, 2);
-    script.course = { antagonist: "defeated", stakes: "settled", note: "The party killed Vicar Osseth at the heart." };
+    tell(game.id, HEART_STILLED);
+    // The vicar's fall is on the server's own record of the fight and needs no line.
+    script.course = { antagonist: "defeated", stakes: "settled", stakesQuote: HEART_STILLED, note: "The party killed Vicar Osseth at the heart." };
     await maybeCloseChapter(game.id, { beatCompleted: false });
     assert.equal(closed(game.id), 1, "the villain's death closes the chapter, with the [NOW] beat still open");
     const fell = /Foes killed in a fight this chapter that share a name with a boss the plan is still saving: Vicar Osseth Ascendant \(the saga's final boss\)/;
@@ -723,8 +765,10 @@ try {
     assert.deepEqual(requests.map((request) => request.kind).filter((kind) => kind === "plan" || kind === "opening"), ["plan", "opening"], "a saga with nothing wrong is its plan and then its opening act");
     assert.doesNotMatch(sent("plan")[0].system, /act1Beats|"events"/, "the plan is asked for without beats");
     assert.match(sent("opening")[0].user, /^Act 1 \(the act to write\): "The Quiet Parish"/m, "and act 1 is written from it");
-    assert.deepEqual(clean.arc().beats.map((beat) => beat.text), opening.beats.map((beat) => beat.text));
-    assert.equal(clean.arc().saga.sketches.length, 4);
+    assert.deepEqual(clean.arc().beats.map((beat) => beat.text), sizedOpening.beats.map((beat) => beat.text));
+    assert.equal(clean.arc().saga.sketches.length, 5);
+    assert.equal(clean.arc().villain.successor, "Captain Ivry", "the villain is kept with who follows them");
+    assert.match(clean.arc().antagonist, /^Vicar Osseth: to see the god reborn/);
     // Issue 1318: before the first scene the premise's own start and job are
     // the plan's first quest, which is what the party's quest log shows.
     for (const kind of ["plan", "opening"]) {
@@ -741,14 +785,14 @@ try {
     assert.doesNotMatch(sent("plan")[0].user, /The adventure has not begun yet/, "a plan written mid-story is not told to open on the premise's job");
 
     const waiting = boss("Vicar Osseth", "Waiting at the end of the errand");
-    const errand = { ...plan, actPlan: actPlan.map((act, index) => (index < 3 ? { ...act, boss: waiting } : act)) };
+    const errand = { ...sizedPlan, actPlan: sizedPlan.actPlan.map((act, index) => (index < 4 ? { ...act, boss: waiting } : act)) };
     const replanned = table("Replanned", null);
     requests.length = 0;
-    script.plans = [errand, plan];
+    script.plans = [errand, sizedPlan];
     await generateStoryArc(replanned.id);
     assert.equal(sent("plan").length, 2, "one more plot was asked for");
     assert.match(sent("plan")[1].user, /Your last plan had these problems\. Write it again, whole, without them:\n- Act 1's boss is the final boss/);
-    assert.deepEqual(replanned.arc().saga.sketches.map((sketch) => sketch.boss.name), ["The Undercroft Warden", "Captain Ivry", "The Reliquary Echo", "Vicar Osseth Ascendant"], "and the better plot is the one kept");
+    assert.deepEqual(replanned.arc().saga.sketches.map((sketch) => sketch.boss.name), ["The Undercroft Warden", "Captain Ivry", "The Reliquary Echo", "The Bell Warden", "Vicar Osseth Ascendant"], "and the better plot is the one kept");
 
     const stubborn = table("Still an errand", null);
     requests.length = 0;
@@ -759,18 +803,18 @@ try {
 
     // Act 1 written as the whole saga in miniature is written once more.
     const miniature = {
-      ...opening,
-      beats: [opening.beats[0], { text: "The gate captain is brought down", waypoints: [step("fight", "Captain Ivry")] }, { text: "The vicar is ended at the heart", waypoints: [step("fight", "Vicar Osseth Ascendant")] }],
+      ...sizedOpening,
+      beats: [...sizedOpening.beats.slice(0, 2), { text: "The gate captain is brought down", waypoints: [step("fight", "Captain Ivry")] }, { text: "The vicar is ended at the heart", waypoints: [step("fight", "Vicar Osseth Ascendant")] }],
     };
     const rewritten = table("Rewritten", null);
     requests.length = 0;
     script.plans = [];
-    script.openings = [miniature, opening];
+    script.openings = [miniature, sizedOpening];
     await generateStoryArc(rewritten.id);
     assert.equal(sent("plan").length, 1);
     assert.equal(sent("opening").length, 2, "act 1 was written again");
-    assert.match(sent("opening")[1].user, /Your last act had these problems\. Write it again, whole, without them:\n- Act 1's beats reach past act 1: they already fight Captain Ivry \(act 2's boss\), Vicar Osseth Ascendant \(act 4's boss\)/);
-    assert.deepEqual(rewritten.arc().beats.map((beat) => beat.text), opening.beats.map((beat) => beat.text), "and the act that stays inside act 1 is the one kept");
+    assert.match(sent("opening")[1].user, /Your last act had these problems\. Write it again, whole, without them:\n- Act 1's beats reach past act 1: they already fight Captain Ivry \(act 2's boss\), Vicar Osseth Ascendant \(act 5's boss\)/);
+    assert.deepEqual(rewritten.arc().beats.map((beat) => beat.text), sizedOpening.beats.map((beat) => beat.text), "and the act that stays inside act 1 is the one kept");
 
     // A reply in the older shape, a whole arc with its beats, is still an arc.
     const older = table("Older shape", null);
@@ -783,7 +827,7 @@ try {
     // A plan the model garbled is asked for once more.
     const garbled = table("Garbled", null);
     requests.length = 0;
-    script.plans = [text(plan).slice(0, 400), plan];
+    script.plans = [text(sizedPlan).slice(0, 400), sizedPlan];
     await generateStoryArc(garbled.id);
     assert.equal(sent("plan").length, 2);
     assert.equal(garbled.arc().saga.title, "The Drowned Crown", "a plan cut short costs one call, not the campaign's spine");
@@ -791,10 +835,10 @@ try {
     // An opening act that cannot be read gets one more try; a plan without beats is no arc.
     const unread = table("Unread", null);
     requests.length = 0;
-    script.openings = ["I would open with a storm.", opening];
+    script.openings = ["I would open with a storm.", sizedOpening];
     await generateStoryArc(unread.id);
     assert.equal(sent("opening").length, 2);
-    assert.equal(unread.arc().beats.length, 3);
+    assert.equal(unread.arc().beats.length, 4);
     const lost = table("Lost", null);
     script.openings = ["no", "still no"];
     await generateStoryArc(lost.id);

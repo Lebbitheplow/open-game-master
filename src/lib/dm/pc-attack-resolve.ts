@@ -6,12 +6,14 @@
 // refused or paid for everything this rolls; nothing here refuses the attack.
 
 import { takeSeeking } from "@/lib/dm/mt-srd-metamagic";
+import { rollsCanWait } from "@/lib/dm/after-roll";
 import { attackHits } from "@/lib/dm/after-roll-logic";
 import { tranceFloored } from "@/lib/dm/ar-ws-trance-floor";
 import { spendWhisperedName } from "@/lib/dm/genre-gh-names";
 import { noteShift, takeShift } from "@/lib/dm/chronal-shift";
 import { takeLineage } from "@/lib/dm/lineage-watch";
 import { settleAttackDie } from "@/lib/dm/forced-save";
+import { settleRows } from "@/lib/dm/after-roll-settle";
 import { recordRoll } from "@/lib/dm/roll-record";
 import { d20Expression, rollExpression, type RollResult } from "@/lib/dice";
 import type { RollVisibility } from "@/lib/battlemap/fx-plan";
@@ -101,6 +103,8 @@ export function shiftedThrow(plan: AttackPlan, strike: Strike, ac: number, critR
 // `thrown`: a to-hit roll already thrown for a player whose rolls can wait
 // (pc-attack-parked.ts throwForChoice) and that offered nothing to choose. A
 // held Bardic die is theirs to spend then, never the server's: it stays held.
+// One thrown there for the GM to answer for a companion's bonus, with nothing
+// to ask, is still the roll of a seat with no card, and settles as one.
 export function rollPcAttack(plan: AttackPlan, strike: Strike, mote: HeldMote | null = null, thrownForPlayer: RollResult | null = null): Record<string, unknown> {
   const { campaign, turn, sheet, enemy, budget, context } = plan;
   const record = attackRecord(plan, strike, mote);
@@ -111,18 +115,23 @@ export function rollPcAttack(plan: AttackPlan, strike: Strike, mote: HeldMote | 
   const scene: SwingScene = { campaign, turn, sheet, enemy, sheets: plan.sheets, sheetsById: plan.sheetsById };
   // Notes written from here on; the plan's own ride the answer before them.
   const notes = context.notes;
+  const theirs = thrownForPlayer !== null && rollsCanWait(sheet);
   let thrown = thrownForPlayer ?? shiftedThrow(plan, strike, recordTargetAc(campaign.id, record), record.critRange ?? 20);
   // Seeking Spell paid before the cast, by a character whose rolls do not wait
   // on a choice (mt-srd-metamagic.ts).
-  if (!thrownForPlayer && plan.kind === "spell" && !attackHits(thrown, recordTargetAc(campaign.id, record)) && takeSeeking(campaign, sheet.id)) {
+  if (!theirs && plan.kind === "spell" && !attackHits(thrown, recordTargetAc(campaign.id, record)) && takeSeeking(campaign, sheet.id)) {
     const missed = thrown.total;
     thrown = throwToHit(plan, strike);
     notes.push(`Seeking Spell: the miss (${missed}) is rolled again for ${thrown.total}, and the new roll stands`);
   }
-  const hitOutcome = thrownForPlayer ? thrownForPlayer : settleAttackDie(campaign.id, sheet, thrown, recordTargetAc(campaign.id, record));
-  if (hitOutcome !== thrown) {
-    notes.push(`spends their Bardic Inspiration die on the miss: ${thrown.total} becomes ${hitOutcome.total}`);
+  const withDie = theirs ? thrown : settleAttackDie(campaign.id, sheet, thrown, recordTargetAc(campaign.id, record));
+  if (withDie !== thrown) {
+    notes.push(`spends their Bardic Inspiration die on the miss: ${thrown.total} becomes ${withDie.total}`);
   }
+  // A miss a seat with no card would turn with Guided Strike, Master Duelist
+  // or Favored by the Gods (after-roll-settle.ts); a player's own waited on
+  // their card above.
+  const hitOutcome = theirs ? withDie : settleRows(campaign, sheet, withDie, { kind: "attack", ac: recordTargetAc(campaign.id, record), critRange: record.critRange ?? 20, advantage: plan.advantage, elvenAccuracy: record.elvenAccuracy === true });
   const hitRoll = recordRoll({
     campaignId: campaign.id,
     characterId: sheet.id,

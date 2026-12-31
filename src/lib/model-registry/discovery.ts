@@ -12,7 +12,9 @@ import { replyTimeout } from "@/lib/reply-timeout";
 import { serverEnv } from "@/lib/server-env";
 import { rememberLocalContextWindow, rememberLocalModelParams } from "@/lib/text-models";
 import { isImageModelId } from "./catalog-logic";
-import { isOllamaChatModel, readImageModelList, readModelIdList, readOllamaShow, readOllamaTags, type OllamaModel, type OllamaModelInfo } from "./discovery-logic";
+import { isOpenRouter, openRouterListUrl } from "@/lib/openrouter-media";
+import { readPictureOffers, readSpeechOffers, type OpenRouterMedia } from "@/lib/openrouter-media-logic";
+import { isOllamaChatModel, readImageModelList, readModelIdList, readStatedIds, readOllamaShow, readOllamaTags, type OllamaModel, type OllamaModelInfo } from "./discovery-logic";
 
 const LIST_TIMEOUT_MS = 6_000;
 const SHOW_TIMEOUT_MS = 8_000;
@@ -86,25 +88,54 @@ export function listCustomModels(baseUrl: string, apiKey: string): Promise<Model
 }
 
 export type ModelIdListing =
-  | { ok: true; baseUrl: string; models: string[] }
+  // `stated`: the listed models the server itself says are of the kind
+  // asked for. Absent when it says nothing.
+  | { ok: true; baseUrl: string; models: string[]; stated?: string[] }
   | { ok: false; baseUrl: string; error: string; needsKey?: boolean };
 
 // The picture models an OpenAI-compatible images API lists. `paints` is the
 // catalog's word on an id (true, false, or null for one it has not heard
 // of); a name that says it paints is kept when the catalog is silent.
+// OpenRouter keeps its picture models on a list of their own: its /models
+// names only the dozen that also write (issue 1766).
 export function listImageModels(baseUrl: string, apiKey: string, paints: (id: string) => boolean | null): Promise<ModelIdListing> {
-  return listModelIds(baseUrl, apiKey, (json) => readImageModelList(json, paints, isImageModelId));
+  if (isOpenRouter(baseUrl)) return listOpenRouterMedia(baseUrl, "image", (json) => readPictureOffers(json).map((offer) => offer.id));
+  return listModelIds(baseUrl, apiKey, (json) => {
+    const models = readImageModelList(json, paints, isImageModelId);
+    return { models, stated: readStatedIds(json, "image") };
+  });
+}
+
+function listOpenRouterMedia(baseUrl: string, media: OpenRouterMedia, read: (json: unknown) => string[]): Promise<ModelIdListing> {
+  // Public lists: no key goes with the question.
+  return listModelIds(
+    baseUrl,
+    "",
+    (json) => {
+      const models = read(json);
+      return { models, stated: models };
+    },
+    undefined,
+    openRouterListUrl(normalizeBaseUrl(baseUrl), media),
+  );
 }
 
 // Every model a speech server lists: a Whisper service, Speaches, OpenAI.
-// Nothing is left out; the picker narrows what it shows by name.
+// Nothing is left out; the picker narrows what it shows by name. OpenRouter's
+// /models names no speech model at all, so a picker that says what it is for
+// gets the list OpenRouter keeps for that.
 //
 // A speech server may keep no list at all: Silero's OpenAI bridge answers
 // /v1/audio/speech and 404s on /v1/models (issue 1434). That is a server
 // that answers with nothing to list, so the model the admin typed is used
 // as it is, never an error that calls the server down.
-export function listSpeechModels(baseUrl: string, apiKey: string): Promise<ModelIdListing> {
-  return listModelIds(baseUrl, apiKey, (json) => readModelIdList(json, () => true), speechServerAnswered);
+export function listSpeechModels(baseUrl: string, apiKey: string, role?: "narration" | "dictation"): Promise<ModelIdListing> {
+  if (role && isOpenRouter(baseUrl)) {
+    return role === "narration"
+      ? listOpenRouterMedia(baseUrl, "speech", (json) => readSpeechOffers(json).map((offer) => offer.id))
+      : listOpenRouterMedia(baseUrl, "transcription", (json) => readModelIdList(json, () => true));
+  }
+  return listModelIds(baseUrl, apiKey, (json) => ({ models: readModelIdList(json, () => true), stated: [] }), speechServerAnswered);
 }
 
 // Whether a speech server's answer to /models means it is up: a list, or a
@@ -116,8 +147,9 @@ export function speechServerAnswered(status: number): boolean {
 async function listModelIds(
   baseUrlInput: string,
   apiKey: string,
-  read: (json: unknown) => string[],
+  read: (json: unknown) => { models: string[]; stated: string[] },
   answered: (status: number) => boolean = (status) => status >= 200 && status < 300,
+  listUrl = "",
 ): Promise<ModelIdListing> {
   const baseUrl = normalizeBaseUrl(baseUrlInput);
   if (!baseUrl) {
@@ -130,7 +162,7 @@ async function listModelIds(
     return { ok: false, baseUrl, error: "That address is not a web address." };
   }
   try {
-    const response = await fetch(modelsUrl(baseUrl), {
+    const response = await fetch(listUrl || modelsUrl(baseUrl), {
       cache: "no-store",
       headers: apiKey ? { Authorization: `Bearer ${apiKey}` } : {},
       signal: replyTimeout(LIST_TIMEOUT_MS * 2),
@@ -145,7 +177,8 @@ async function listModelIds(
     if (!response.ok) {
       return { ok: false, baseUrl, error: `${host} answered ${response.status} when asked for its models.` };
     }
-    return { ok: true, baseUrl, models: read(await response.json().catch(() => null)) };
+    const { models, stated } = read(await response.json().catch(() => null));
+    return { ok: true, baseUrl, models, ...(stated.length ? { stated } : {}) };
   } catch {
     return { ok: false, baseUrl, error: `Nothing answered at ${host}. Is the server running, and is the address right?` };
   }

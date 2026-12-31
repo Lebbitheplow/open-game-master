@@ -117,6 +117,7 @@ function elsewhere(campaignId: string, tool: string, signal: WaypointSignal): bo
 // ticks whichever beat of the act lists it.
 function matchCalls(campaign: Campaign, beats: readonly OpenBeat[], calls: ToolCall[], extra: TickExtra): Ticks {
   const matched: Ticks = new Map();
+  const noted: Array<{ number: number; index: number }> = [];
   const now = beats.find(({ beat }) => beat.status === "active");
   for (const call of calls) {
     if (extra.refused?.has(call)) {
@@ -133,11 +134,30 @@ function matchCalls(campaign: Campaign, beats: readonly OpenBeat[], calls: ToolC
       objectiveText: ran.name === "tick_objective" ? objectiveText(campaign.id, ran.rawArguments) : undefined,
     });
     if (signal && !elsewhere(campaign.id, ran.name, signal)) {
+      // Writing somebody down is not meeting them. The [NOW] beat takes the
+      // GM's word for it, since that is the scene being played; a beat ahead
+      // waits until the party has dealt with them, for the judge to find the
+      // talk in the play, or for something else of that beat to have happened
+      // (below). An act's whole cast registered in one reply ticked the steps
+      // of beats nobody had reached.
+      const onlyNoted = ran.name === "set_npc" && !getNpcByName(campaign.id, signal.names[0])?.metAt;
       for (const { beat, number } of beats) {
         for (const index of matchSignal(beat, signal, campaign.gameSettings.tableLanguage)) {
-          addTick(matched, number, index);
+          if (onlyNoted && beat.status !== "active") {
+            noted.push({ number, index });
+          } else {
+            addTick(matched, number, index);
+          }
         }
       }
+    }
+  }
+  // A beat the party has got to, whichever call came first: its place reached,
+  // its thing found. Who is written down there is who they found.
+  const reached = new Set(beats.filter(({ beat, number }) => matched.has(number) || beat.waypoints?.some((step) => step.done)).map(({ number }) => number));
+  for (const { number, index } of noted) {
+    if (reached.has(number)) {
+      addTick(matched, number, index);
     }
   }
   return matched;

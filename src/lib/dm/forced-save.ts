@@ -73,6 +73,7 @@ import { preyEscapeDie } from "@/lib/dm/prey-escape";
 import { moteAfterRoll, moteOf } from "@/lib/dm/authored-mote";
 import { unfailingDieKept } from "@/lib/dm/ar-wbf-bard-dice-logic";
 import { rollCharacterD20 } from "@/lib/dm/character-roll";
+import { settleRows } from "@/lib/dm/after-roll-settle";
 import { bondRider, bondStamped } from "@/lib/dm/emboldening-bond";
 import { BOND_SPEND } from "@/lib/dm/emboldening-bond-logic";
 import { magicalStrengthSave } from "@/lib/dm/infusion-charges";
@@ -486,7 +487,8 @@ export function rollCharacterSave(
     extra?.floor && thrown.natural !== undefined && thrown.natural < extra.floor ? { ...thrown, total: thrown.total - thrown.natural + extra.floor } : thrown;
   // A held die is spent only where it carries the roll, so it is still
   // held for the second roll when it could not save the first.
-  const settled = (thrown: RollResult) => (waits ? settleHeldDie(campaign.id, sheet.id, thrown, dc) : thrown);
+  // Then a fail-turning feature of a seat with no card (after-roll-settle.ts).
+  const settled = (thrown: RollResult) => settleRows(campaign, sheet, waits ? settleHeldDie(campaign.id, sheet.id, thrown, dc) : thrown, { kind: "saving_throw", dc });
   const throwSave = () => floored(rollExpression(expression, undefined, { purpose }));
   // The player's own save, though the engine forces it (WAVE1 R5: "A seat
   // on physical dice rolls its own saves, including saves the engine

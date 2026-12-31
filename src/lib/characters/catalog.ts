@@ -31,7 +31,7 @@ import { bundledSubclassName, subclassNamesFor } from "@/lib/srd/features";
 import { packFeatText } from "@/lib/srd/feat-text";
 import { racialFeatCount } from "@/lib/srd/race-id";
 import { checklistSpell } from "@/lib/srd/spell-lists";
-import { bundledSpellSchool } from "@/lib/srd/spell-facts";
+import { bundledSpellFacts, bundledSpellSchool } from "@/lib/srd/spell-facts";
 import {
   layeredPrice,
   packRowPrice,
@@ -217,7 +217,7 @@ export function spellFactsFor(name: string, authors?: Authors): SpellFacts | nul
       level: published?.level ?? listed!.level,
       classes: [...new Set([...(published?.classes ?? []), ...(listed?.classes ?? [])].map(textKey))],
       school: published?.school ? textKey(published.school) : bundledSpellSchool(published?.name ?? listed!.name),
-      ...(published ? { ritual: published.ritual } : {}),
+      ritual: published ? published.ritual : (bundledSpellFacts(listed!.name)?.ritual ?? false),
     };
   }
   if (!authorIds(authors).length) {

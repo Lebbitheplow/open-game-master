@@ -3,8 +3,8 @@ import { slugOf } from "../language/text-logic.ts";
 import { provenanceOf, type Licence, type Provenance } from "../provenance/provenance-logic.ts";
 
 // "Export for another tool": a workshop's creatures, spells, items and feats
-// written in the files the rest of the hobby reads, so a GM's work is never
-// kept in here. This module holds what every format shares: the entry as an
+// written in the files the rest of the hobby reads, or set as a PDF, so a
+// GM's work is never kept in here. This module holds what every format shares: the entry as an
 // exporter reads it, whether it may leave at all (its licence), what it must
 // carry when it does (the SRD 5.1 credit, a licence notice, the mark that a
 // model wrote part of it), and the format list the picker offers. Each
@@ -13,9 +13,9 @@ import { provenanceOf, type Licence, type Provenance } from "../provenance/prove
 
 // option_pool: a workshop list of options (invocations of its own), which
 // 5etools keeps as optional features; the other formats have no place for one.
-export type ExportKind = "monster" | "spell" | "item" | "feat" | "option_pool";
-
-export const EXPORT_KINDS: readonly ExportKind[] = ["monster", "spell", "item", "feat", "option_pool"];
+// The kinds after it are held by the PDF alone.
+export const EXPORT_KINDS = ["monster", "spell", "item", "feat", "option_pool", "race", "class", "archetype", "background", "enhancement", "language", "hazard"] as const;
+export type ExportKind = (typeof EXPORT_KINDS)[number];
 
 // One entry as the export reads it: a homebrew row's own data, and for a
 // creature the stat block the bestiary keeps (MonsterDraft) with its lore.
@@ -27,7 +27,7 @@ export type ExportEntry = {
   monster?: MonsterDraft;
 };
 
-export const EXPORT_FORMATS = ["5etools", "foundry", "improved-initiative", "fantasy-statblocks", "homebrewery"] as const;
+export const EXPORT_FORMATS = ["pdf", "5etools", "foundry", "improved-initiative", "fantasy-statblocks", "homebrewery"] as const;
 export type ExportFormat = (typeof EXPORT_FORMATS)[number];
 
 // The other tools' names appear only as the names of their file formats.
@@ -37,6 +37,9 @@ export const EXPORT_FORMAT_INFO: Record<ExportFormat, { label: string; kinds: re
   "improved-initiative": { label: "Improved Initiative JSON", kinds: ["monster", "spell"], extension: "json", mime: "application/json" },
   "fantasy-statblocks": { label: "Fantasy Statblocks YAML", kinds: ["monster"], extension: "yaml", mime: "text/yaml" },
   homebrewery: { label: "Homebrewery Markdown", kinds: ["monster", "spell", "item", "feat"], extension: "md", mime: "text/markdown" },
+  // Not another tool's file: the entries set as a book to read and print
+  // (src/lib/book/collection-download.ts), so it holds every kind.
+  pdf: { label: "PDF", kinds: EXPORT_KINDS, extension: "pdf", mime: "application/pdf" },
 };
 
 // What one sentence of the picker says each format is for, in English (the
@@ -47,6 +50,7 @@ export const EXPORT_FORMAT_HINTS: Record<ExportFormat, string> = {
   "improved-initiative": "Creatures and spells for the initiative tracker's library.",
   "fantasy-statblocks": "Creature blocks for the Obsidian plugin; several come as a zip.",
   homebrewery: "Stat blocks and spell or item snippets in the page's Markdown.",
+  pdf: "One book of everything ticked, laid out to read, print and hand to anybody.",
 };
 
 // The words every export carries when a model wrote part of an entry.

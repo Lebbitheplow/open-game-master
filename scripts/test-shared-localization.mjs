@@ -1,6 +1,7 @@
 // Exercise a second catalog in this isolated worker. No translation or
 // content pack from the host machine is needed.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { register } from "node:module";
 register("./lib/register-routes.mjs", import.meta.url);
 
@@ -77,6 +78,42 @@ for (const patch of [{ documentSlug: "another" }, { source: "homebrew" }, { name
   assert.deepEqual((await first.entry("monsters", author)).data, author.data);
 }
 assert.deepEqual(entry, before);
+const { authoredArchetypeText, withAuthoredText } = await import("../src/lib/content/authored-archetypes.ts");
+// The Psi Warrior's readings follow the English they translate, as the pack
+// composes it from subclasses.json (src/lib/content/authored-archetypes.ts): a feature
+// reworded there and not here put the whole subclass back into English.
+{
+  const read = (file) => JSON.parse(readFileSync(new URL(`../src/lib/${file}`, import.meta.url), "utf8"));
+  const psi = read("srd/subclasses.json").classes.fighter.find((entry) => entry.name === "Psi Warrior");
+  const desc = authoredArchetypeText(psi);
+  for (const [lang, sentence] of [["ru", /одно согласное существо, кроме себя, на 30 футов/], ["zh", /除你自己以外的一个自愿生物移动 30 英尺/]]) {
+    const reading = read(`content/reading-${lang}/archetypes.json`)["odm-expanded:fighter-psi-warrior"].fields.find((field) => field.path.join() === "desc");
+    assert.equal(reading.source, sourcePrint(desc), `the ${lang} reading of the Psi Warrior is of another English text`);
+    assert.match(reading.translated, sentence);
+  }
+  // Every one of them: a pack translated from older wording left seven of
+  // the Chinese readings in English.
+  for (const lang of ["ru", "zh"]) {
+    const readings = read(`content/reading-${lang}/archetypes.json`);
+    const stale = Object.entries(read("srd/subclasses.json").classes).flatMap(([classId, entries]) =>
+      entries.filter((entry) => {
+        const own = Object.entries(readings).find(([key, value]) => key.startsWith(`odm-expanded:${classId}-`) && value.name === entry.name)?.[1];
+        const field = own?.fields.find((part) => part.path.join() === "desc");
+        return field && field.source !== sourcePrint(authoredArchetypeText(entry));
+      }).map((entry) => entry.name));
+    assert.deepEqual(stale, [], `${lang}: readings of another English text`);
+  }
+  // And the server serves that text whatever the pack was built from.
+  assert.equal(withAuthoredText("archetypes", "odm-expanded", { name: "Psi Warrior", class: "fighter", desc: "older wording" }).desc, desc);
+  assert.equal(withAuthoredText("archetypes", "toh", { name: "Psi Warrior", class: "fighter", desc: "a book's own" }).desc, "a book's own");
+  const moved = psi.levels["3"].find((feature) => feature.n === "Telekinetic Movement").d;
+  for (const key of ["odm-expanded:fighter-psi-warrior", "wotc-srd:fighter-psi-warrior"]) {
+    assert.ok(read("content/reading-ru/archetypes.json")[key].formFields.some((field) => field.english === moved), `${key}: Telekinetic Movement's own line`);
+  }
+  const guidance = JSON.stringify(read("srd/authored-resources.json")).match(/"id":"sub_telekinetic_movement".*?"guidance":("(?:[^"\\\\]|\\\\.)*")/)[1];
+  const russian = JSON.stringify(read("i18n/ru.json"));
+  assert.ok(russian.includes(`${guidance}:`), "the counter's guidance in Russian");
+}
 // A catalog pins its English by print, not by a second copy of the text:
 // spacing may change, a word may not, and a number is not its digits.
 assert.equal(sourcePrint("A  fox.\n"), sourcePrint("A fox."));

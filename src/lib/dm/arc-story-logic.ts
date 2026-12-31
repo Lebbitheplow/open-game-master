@@ -244,7 +244,10 @@ type Villains = { antagonist: string; finaleBoss: { name: string } | null; sketc
 // A sequel that undoes the ending the table earned: its antagonist or one
 // of its bosses is the concluded saga's villain, someone who fell, or
 // someone who stands with the party. `concluded`: the saga just played.
-export function sequelProblems(plan: Villains, concluded: Pick<StoryArc, "antagonist" | "saga">, story: Pick<StorySoFar, "people" | "fallen">): string[] {
+// `what`: whether the next one is a sequel or the next part of a main quest.
+export function sequelProblems(plan: Villains, concluded: Pick<StoryArc, "antagonist" | "saga">, story: Pick<StorySoFar, "people" | "fallen">, what: "sequel" | "part" = "sequel"): string[] {
+  const it = what === "sequel" ? "The sequel" : "The new part";
+  const before = what === "sequel" ? "saga" : "part";
   const villains = [
     { name: antagonistName(plan.antagonist), whose: "antagonist" },
     ...(plan.finaleBoss ? [{ name: plan.finaleBoss.name, whose: "final boss" }] : []),
@@ -261,17 +264,17 @@ export function sequelProblems(plan: Villains, concluded: Pick<StoryArc, "antago
   for (const villain of villains) {
     const returned = old.find((term) => containsPhrase(villain.name, term));
     if (returned) {
-      say(`old:${returned}`, `The sequel's ${villain.whose} (${villain.name}) is the villain of the saga the party just ended. What became of them stands: they may be remembered or leave a mark, but they are not freed, risen or fought again. The sequel's danger is someone or something new.`);
+      say(`old:${returned}`, `${it}'s ${villain.whose} (${villain.name}) is the villain of the ${before} the party just ended. What became of them stands: they may be remembered or leave a mark, but they are not freed, risen or fought again. ${it}'s danger is someone or something new.`);
       continue;
     }
     const friend = story.people.find((person) => !person.dead && person.withParty && calledBy(person).some((name) => containsPhrase(villain.name, name)));
     if (friend) {
-      say(`friend:${friend.name}`, `The sequel's ${villain.whose} (${villain.name}) is ${friend.name}, who ended the last saga at the party's side. A sequel does not make a villain of someone the table just won over: ${friend.name} stays who the story made them.`);
+      say(`friend:${friend.name}`, `${it}'s ${villain.whose} (${villain.name}) is ${friend.name}, who ended the last ${before} at the party's side. ${what === "sequel" ? "A sequel" : "A new part"} does not make a villain of someone the table just won over: ${friend.name} stays who the story made them.`);
       continue;
     }
     const dead = [...story.fallen.filter((name) => !/\d\s*$/.test(name.trim())), ...story.people.filter((person) => person.dead).map((person) => person.name)].find((name) => textKey(name).length >= 4 && containsPhrase(villain.name, name));
     if (dead) {
-      say(`dead:${dead}`, `The sequel's ${villain.whose} (${villain.name}) is ${dead}, who is dead. Nobody dead comes back as a boss.`);
+      say(`dead:${dead}`, `${it}'s ${villain.whose} (${villain.name}) is ${dead}, who is dead. Nobody dead comes back as a boss.`);
     }
   }
   return [...problems.values()];

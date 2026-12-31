@@ -2,6 +2,7 @@ import fontkit from "@pdf-lib/fontkit";
 import {
   clip,
   closePath,
+  concatTransformationMatrix,
   degrees,
   endPath,
   moveTo,
@@ -20,7 +21,8 @@ import type { Locale } from "../i18n/translate.ts";
 import type { AdventureBook } from "./book-model.ts";
 import { Flow, geometryFor, type Op, type Page } from "./book-flow.ts";
 import type { Face, Faces, FontName, RGB } from "./book-type.ts";
-import { GOLD, MUTED, PAPER, RED, type T, type Writer } from "./book-style.ts";
+import { frameCuts, PLAIN_LOOK, type BookLook } from "./book-look-logic.ts";
+import { cornerOps, MUTED, PAPER, type T, type Writer } from "./book-style.ts";
 import { writeAdventure, writeContents, writeCover, writeIntroduction } from "./book-sections.ts";
 import { writeAppendices, writeCast, writeCredits, writeLore, writeTables } from "./book-appendix.ts";
 
@@ -49,6 +51,9 @@ export type BuildBookOptions = {
   t: T;
   locale: Locale;
   pageSize: "letter" | "a4";
+  // The theme the book wears, its art among `images`; the plain book
+  // without one.
+  look?: BookLook;
 };
 
 const color = ([r, g, b]: RGB) => rgb(r, g, b);
@@ -76,22 +81,29 @@ export function faceOf(font: PDFFont, settable: (codePoint: number) => boolean =
 
 export type Fonts = Partial<Record<FontName, PDFFont>>;
 
-function layout(book: AdventureBook, faces: Faces, images: Map<string, PDFImage>, options: BuildBookOptions, refs: Map<string, number>, previous: Writer["contents"]): Writer {
+function layout(book: AdventureBook, faces: Faces, images: Map<string, PDFImage>, options: BuildBookOptions, refs: Map<string, number>, previous: Writer["contents"], look: BookLook, breaks: ReadonlySet<number> = new Set()): { w: Writer; ends: Array<{ page: number; col: number; y: number }> } {
   const flow = new Flow(geometryFor(options.pageSize), faces, (src) => {
     const image = images.get(src);
     return image ? { width: image.width, height: image.height } : null;
   });
-  const w: Writer = { flow, t: options.t, refs, contents: [], locale: options.locale };
+  const w: Writer = { flow, t: options.t, refs, contents: [], locale: options.locale, look };
+  flow.breaks = breaks;
+  // Where each chapter ran out, for levelling its last page.
+  const ends: Array<{ page: number; col: number; y: number }> = [];
+  w.onChapterEnd = () => {
+    if (flow.page?.kind === "body") ends.push({ page: flow.pageIndex, col: flow.col, y: flow.y });
+  };
   writeCover(w, book);
   writeContents(w, previous);
-  writeIntroduction(w, book);
+  if (book.form !== "collection") writeIntroduction(w, book);
   writeAdventure(w, book);
   writeCast(w, book);
   writeLore(w, book);
   writeTables(w, book, options.locale);
   writeAppendices(w, book);
   writeCredits(w, book);
-  return w;
+  w.onChapterEnd();
+  return { w, ends };
 }
 
 function sameAnchors(a: Map<string, number>, b: Map<string, number>): boolean {
@@ -111,13 +123,41 @@ function circle(cx: number, cy: number, r: number) {
   ];
 }
 
+// The look without the pictures that would not embed.
+export function drawable(look: BookLook, images: Map<string, unknown>): BookLook {
+  const kept = Object.entries(look.art).flatMap(([slot, value]): Array<[string, unknown]> => {
+    if (!value) return [];
+    if (Array.isArray(value)) return [[slot, value.filter((src) => images.has(src))]];
+    return images.has(typeof value === "string" ? value : value.src) ? [[slot, value]] : [];
+  });
+  return { ...look, art: Object.fromEntries(kept) };
+}
+
+// A piece of the picture (in shares of it, from its lower left) laid on a
+// box: the whole picture drawn at the size that puts the piece there, cut to
+// the box. A hair wider than the box, so no seam shows between two pieces.
+function drawPiece(page: PDFPage, image: PDFImage, x: number, y: number, w: number, h: number, from: { x: number; y: number; w: number; h: number }): void {
+  const width = w / from.w;
+  const height = h / from.h;
+  page.pushOperators(pushGraphicsState(), rectangle(x - 0.4, y - 0.4, w + 0.8, h + 0.8), clip(), endPath());
+  page.drawImage(image, { x: x - from.x * width, y: y - from.y * height, width, height });
+  page.pushOperators(popGraphicsState());
+}
+
 function drawImage(page: PDFPage, image: PDFImage, op: Extract<Op, { k: "image" }>): void {
+  if (op.flip) {
+    const [sx, sy] = [op.flip.includes("x") ? -1 : 1, op.flip.includes("y") ? -1 : 1];
+    page.pushOperators(pushGraphicsState(), concatTransformationMatrix(sx, 0, 0, sy, sx < 0 ? op.x * 2 + op.w : 0, sy < 0 ? op.y * 2 + op.h : 0));
+    page.drawImage(image, { x: op.x, y: op.y, width: op.w, height: op.h, opacity: op.opacity });
+    page.pushOperators(popGraphicsState());
+    return;
+  }
   if (op.rotate) {
     page.drawImage(image, { x: op.x + op.w, y: op.y, width: op.h, height: op.w, rotate: degrees(90) });
     return;
   }
   if (op.fit === "contain") {
-    page.drawImage(image, { x: op.x, y: op.y, width: op.w, height: op.h });
+    page.drawImage(image, { x: op.x, y: op.y, width: op.w, height: op.h, opacity: op.opacity });
     return;
   }
   // Cover: fill the box, cut to it (or to a circle), centred.
@@ -133,7 +173,7 @@ function drawImage(page: PDFPage, image: PDFImage, op: Extract<Op, { k: "image" 
   page.drawImage(image, { x: op.x + (op.w - width) / 2, y: op.y + (op.h - height) / 2, width, height });
   page.pushOperators(popGraphicsState());
   if (op.round) {
-    page.drawEllipse({ x: op.x + op.w / 2, y: op.y + op.h / 2, xScale: op.w / 2, yScale: op.h / 2, borderColor: color(GOLD), borderWidth: 1.4 });
+    page.drawEllipse({ x: op.x + op.w / 2, y: op.y + op.h / 2, xScale: op.w / 2, yScale: op.h / 2, borderColor: color(op.ring ?? PLAIN_LOOK.rule), borderWidth: 1.4 });
   }
 }
 
@@ -177,26 +217,65 @@ export function drawOp(page: PDFPage, op: Op, fonts: Fonts, images: Map<string, 
       if (image) drawImage(page, image, op);
       return;
     }
+    case "frame": {
+      const image = images.get(op.src);
+      if (image) for (const cut of frameCuts(op, op.band, op.slice)) drawPiece(page, image, cut.x, cut.y, cut.w, cut.h, cut.from);
+      return;
+    }
   }
 }
 
-// The paper, the rule under the top margin and the folio: what every page
-// but the cover carries.
-export function furniture(page: PDFPage, sheet: Page, number: number, fonts: Fonts, width: number, height: number, left: boolean): void {
+// The corner pieces of a page inside the book, and the hairline that runs
+// between them at the depth of their own arms.
+const CORNER = 40;
+const CORNER_INSET = 12;
+const HAIRLINE = 20;
+
+// The paper, the frame of the page and the folio: what every page but the
+// cover carries. `under` draws what lies on the paper below all of it.
+export function furniture(
+  page: PDFPage,
+  sheet: Page,
+  number: number,
+  fonts: Fonts,
+  width: number,
+  height: number,
+  left: boolean,
+  look: BookLook = PLAIN_LOOK,
+  images: Map<string, PDFImage> = new Map(),
+): void {
   page.drawRectangle({ x: 0, y: 0, width, height, color: color(PAPER) });
+  const paper = look.art.paper ? images.get(look.art.paper) : undefined;
+  if (paper) page.drawImage(paper, { x: 0, y: 0, width, height });
   if (sheet.kind !== "body") return;
-  page.drawLine({ start: { x: 46, y: height - 38 }, end: { x: width - 46, y: height - 38 }, thickness: 0.5, color: color(GOLD) });
+  const rule = color(look.rule);
+  const line = (x1: number, y1: number, x2: number, y2: number) => page.drawLine({ start: { x: x1, y: y1 }, end: { x: x2, y: y2 }, thickness: 0.6, color: rule });
+  const pieces = cornerOps({ width, height }, look.art.corner, look.art.cornerLower, CORNER_INSET, CORNER);
+  if (pieces.length) {
+    // An opening page keeps its scenery whole: the frame closes round the
+    // lower half only.
+    const end = CORNER_INSET + CORNER;
+    const topEnd = sheet.opening ? height - 190 : height - end;
+    line(HAIRLINE, end, HAIRLINE, topEnd);
+    line(width - HAIRLINE, end, width - HAIRLINE, topEnd);
+    line(end, HAIRLINE, width - end, HAIRLINE);
+    if (!sheet.opening) line(end, height - HAIRLINE, width - end, height - HAIRLINE);
+    for (const piece of sheet.opening ? pieces.slice(2) : pieces) drawOp(page, piece, fonts, images);
+  } else if (!sheet.opening) {
+    line(46, height - 38, width - 46, height - 38);
+  }
   const folio = String(number);
   const display = fonts.display!;
   const folioWidth = display.widthOfTextAtSize(folio, 9);
-  page.drawText(folio, { x: (width - folioWidth) / 2, y: 30, size: 9, font: display, color: color(RED) });
-  page.drawLine({ start: { x: width / 2 - folioWidth / 2 - 26, y: 33 }, end: { x: width / 2 - folioWidth / 2 - 6, y: 33 }, thickness: 0.6, color: color(GOLD) });
-  page.drawLine({ start: { x: width / 2 + folioWidth / 2 + 6, y: 33 }, end: { x: width / 2 + folioWidth / 2 + 26, y: 33 }, thickness: 0.6, color: color(GOLD) });
+  page.drawText(folio, { x: (width - folioWidth) / 2, y: 30, size: 9, font: display, color: color(look.title) });
+  page.drawLine({ start: { x: width / 2 - folioWidth / 2 - 26, y: 33 }, end: { x: width / 2 - folioWidth / 2 - 6, y: 33 }, thickness: 0.6, color: rule });
+  page.drawLine({ start: { x: width / 2 + folioWidth / 2 + 6, y: 33 }, end: { x: width / 2 + folioWidth / 2 + 26, y: 33 }, thickness: 0.6, color: rule });
   if (sheet.head) {
     const head = sheet.head.toUpperCase();
     const size = 7;
+    const headEdge = pieces.length ? 62 : 46;
     const headWidth = display.widthOfTextAtSize(head, size);
-    page.drawText(head, { x: left ? 46 : width - 46 - headWidth, y: 30, size, font: display, color: color(MUTED) });
+    page.drawText(head, { x: left ? headEdge : width - headEdge - headWidth, y: 30, size, font: display, color: color(MUTED) });
   }
 }
 
@@ -222,23 +301,32 @@ export async function buildAdventureBookPdf(book: AdventureBook, options: BuildB
     }
   }
 
+  const look = drawable(options.look ?? PLAIN_LOOK, images);
+
   // Laid out until the page numbers it prints stop moving: the contents and
   // every "page 12" read the pass before.
   let refs = new Map<string, number>();
   let contents: Writer["contents"] = [];
-  let w = layout(book, faces, images, options, refs, contents);
+  let { w, ends } = layout(book, faces, images, options, refs, contents, look);
   for (let pass = 0; pass < 3; pass += 1) {
     const settled = sameAnchors(refs, w.flow.anchors) && contents.length === w.contents.length;
     if (settled) break;
     refs = w.flow.anchors;
     contents = w.contents;
-    w = layout(book, faces, images, options, refs, contents);
+    ({ w, ends } = layout(book, faces, images, options, refs, contents, look));
+  }
+  // Once more with each chapter's last page levelled. Only what already
+  // stood on that page moves, so every page number holds.
+  const breaks = new Set(ends.map((end) => w.flow.balance(end)).filter((index) => index !== null));
+  if (breaks.size) {
+    const level = layout(book, faces, images, options, w.flow.anchors, w.contents, look, breaks).w;
+    if (level.flow.pages.length === w.flow.pages.length) w = level;
   }
 
   const geometry = w.flow.geometry;
   for (const [index, sheet] of w.flow.pages.entries()) {
     const page = doc.addPage([geometry.width, geometry.height]);
-    if (sheet.kind !== "cover") furniture(page, sheet, index + 1, fonts, geometry.width, geometry.height, index % 2 === 1);
+    if (sheet.kind !== "cover") furniture(page, sheet, index + 1, fonts, geometry.width, geometry.height, index % 2 === 1, look, images);
     for (const op of [...sheet.under, ...sheet.ops]) {
       if (op.k === "text" && op.font === "cjk" && !fonts.cjk) {
         if (rasterizer) await drawRaster(page, op, doc, rasterizer);
@@ -254,7 +342,7 @@ export async function buildAdventureBookPdf(book: AdventureBook, options: BuildB
   // The footer link every PDF the app makes carries (src/lib/pdf/credit.ts),
   // below the folio: the cover and the credits page name the maker, this is
   // the one a reader can follow.
-  addPdfCredit(doc, fonts.serif!);
+  addPdfCredit(doc, fonts.serif!, { from: 1 });
   doc.setCreator("Open Game Master");
   doc.setProducer("Open Game Master");
   doc.setLanguage(options.locale);

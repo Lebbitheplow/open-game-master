@@ -27,7 +27,8 @@ import { rallyMark, rallyRefusal } from "@/lib/dm/ar-wbf-feat-rally";
 import { treatsRefusal } from "@/lib/dm/ar-wbf-feat-treats";
 import { sheetSize } from "@/lib/dm/sheet-foe-stats";
 import { resolveCounterHit, resolveCounterSave, type CounterSaveAim } from "@/lib/dm/counter-saves";
-import { getActiveEncounter } from "@/lib/db/encounters";
+import { getActiveBoard, getActiveEncounter } from "@/lib/db/encounters";
+import { tilesBetween } from "@/lib/dm/attack-spatial";
 import { unseenBecause, unseenByConditions, withinFeet } from "@/lib/dm/authored-saves";
 import { effectiveMaxHp, incapacitatedBy, wearsHeavyArmor } from "@/lib/dm/condition-logic";
 import { conditionEffectsFor } from "@/lib/srd/condition-effects";
@@ -47,6 +48,7 @@ import { isTableGearName } from "@/lib/db/homebrew";
 import { spentSlotRefusal } from "@/lib/dm/cast-rules";
 import { planSwap } from "@/lib/dm/ar-ws-transposition";
 import { creditFeatureTeleport } from "@/lib/dm/feature-teleport";
+import { namedToMove, unwillingBecause, willingWords } from "@/lib/dm/willing-move";
 import { planFeatureMove, type Square } from "@/lib/dm/feature-move";
 import { allyReachRefusal } from "@/lib/dm/ally-reach-dra";
 
@@ -389,6 +391,7 @@ function rollCounterSave(
     ...(effect.cone ? { cone: true } : {}),
     types: effect.types,
     ...(effect.pushFeet ? { pushFeet: effect.pushFeet } : {}),
+    ...(effect.seesHolder ? { seesHolder: true } : {}),
     ...(most ? { most } : {}),
     magical: effect.magical ?? def.id !== "breath_weapon",
     ...(effect.saveEnds ? { saveEnds: true } : {}),
@@ -940,8 +943,18 @@ export function computeUseResource(
       // the feature brings along with it (Misty Wanderer: "bringing a
       // willing creature within 5 feet along"). Before this the step was
       // handed back as words.
+      // The willing creature brought along or swapped with: on the holder's
+      // side and not dead (willing-move.ts), asked before anything is paid.
+      const other = def.effect.along || def.effect.swap ? namedToMove(campaign.id, sheet, { targetCharacterId: target.id, targetEnemyId: aim?.targetEnemyId }) : null;
+      if (other && "error" in other) {
+        return other;
+      }
+      const unwilling = other ? unwillingBecause(campaign.id, sheet, other.kind, other.id) : null;
+      if (unwilling) {
+        return { error: `${unwilling}; ${def.displayName} takes ${willingWords(sheet)}, or nobody. Nothing was spent.`, refused: "rules" };
+      }
       if (square) {
-        const along = def.effect.along && target.id !== sheet.id ? { refId: target.id, withinFeet: def.effect.along } : null;
+        const along = def.effect.along && other ? { refId: other.id, withinFeet: def.effect.along } : null;
         const move = planFeatureMove(campaign, { refId: sheet.id, square, feet: def.effect.feet, what: def.displayName, teleport: true, along });
         if ("error" in move) {
           return move;
@@ -951,13 +964,25 @@ export function computeUseResource(
       }
       // With a willing creature named, the two change places (Benign
       // Transposition); the plain jump below is left for move_token.
-      if (def.effect.swap && target.id !== sheet.id) {
-        const swap = planSwap(campaign, sheet, target, def.displayName, def.effect.feet);
+      if (def.effect.swap && other) {
+        const swap = planSwap(campaign, sheet, other, def.displayName, def.effect.feet);
         if ("error" in swap) {
           return swap;
         }
         outcome.result.swapped = swap.apply();
         return outcome;
+      }
+      // The creature brought along waits for its own move, credited to the
+      // spender for its token alone (as Crescent Moon's companion is): with
+      // no square named it was dropped in silence, and its move refused.
+      if (def.effect.along && other) {
+        const board = getActiveBoard(campaign.id);
+        const feetApart = board ? (tilesBetween(board.id, sheet.id, other.id) ?? 0) * 5 : 0;
+        if (feetApart > def.effect.along) {
+          return { error: `${other.name} is not within ${def.effect.along} feet of ${sheet.name}, so ${def.displayName} cannot bring them along. Nothing was spent.`, refused: "rules" };
+        }
+        creditFeatureTeleport(sheet.id, def.displayName, def.effect.feet + def.effect.along, { who: "other", only: other.id });
+        outcome.result.along = `${other.name} comes along: if a battle map is live, move their token beside ${sheet.name}'s the same way, with a move_token of its own.`;
       }
       creditFeatureTeleport(sheet.id, def.displayName, def.effect.feet);
       outcome.result.teleport = `${sheet.name} teleports up to ${def.effect.feet} feet: if a battle map is live, move their token with move_token, teleport true, spell "${def.displayName}" and casterCharacterId ${sheet.id}.`;

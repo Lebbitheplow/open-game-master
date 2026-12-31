@@ -20,6 +20,7 @@ import { featSpellGrants, featSpellNames } from "@/lib/srd/feat-spells";
 import { innateCantripsFor } from "@/lib/srd/racial-grants";
 import { withSpeciesVariant } from "@/lib/content/species-variants";
 import { classListFor } from "@/lib/srd/multiclass";
+import { spellStyleFor } from "@/lib/srd/spell-prep";
 import { halfFeatPicks, halfFeatPoints } from "@/lib/srd/legality/half-feats";
 import { pickedExpertiseSkills, withoutFeatPicks, type FeatChoices, type FeatPicks } from "@/lib/srd/feat-grants";
 import { subclassGrants } from "@/lib/srd/subclass-training";
@@ -1214,8 +1215,11 @@ export function storedSpellLists(initial: CreateSheetInput | undefined): {
   leadId: string | null;
 } {
   const casting = initial?.spellcasting;
-  const toLists = (lists: { known: string[]; prepared: string[]; cantrips?: string[]; spellbook?: string[] }): SpellLists => ({
-    spells: [...new Set([...(lists.spellbook ?? []), ...lists.known, ...lists.prepared])],
+  // Only a class that prepares from a spellbook has its spells there: any
+  // other's is a ritual book (src/lib/srd/ritual-book.ts), whose rituals are
+  // not spells known. The server keeps them through the edit.
+  const toLists = (classId: string | undefined, lists: { known: string[]; prepared: string[]; cantrips?: string[]; spellbook?: string[] }): SpellLists => ({
+    spells: [...new Set([...(spellStyleFor(classId ?? "") === "spellbook" ? (lists.spellbook ?? []) : []), ...lists.known, ...lists.prepared])],
     bookPrepared: lists.prepared,
     cantrips: [...new Set(lists.cantrips ?? [])],
   });
@@ -1224,15 +1228,15 @@ export function storedSpellLists(initial: CreateSheetInput | undefined): {
     return { lead: { spells: [], bookPrepared: [], cantrips: [] }, others: {}, leadId: split ? null : (initial?.class ?? null) };
   }
   if (!split || !casting.casters?.length) {
-    return { lead: toLists(casting), others: {}, leadId: split ? (initial?.classes?.[0]?.id ?? null) : (initial?.class ?? null) };
+    return { lead: toLists(initial?.class, casting), others: {}, leadId: split ? (initial?.classes?.[0]?.id ?? null) : (initial?.class ?? null) };
   }
   const ordered = (initial?.classes ?? []).flatMap((entry) => {
     const own = casting.casters?.find((caster) => textKey(caster.classId) === textKey(entry.id));
-    return own ? [{ id: entry.id, lists: toLists(own) }] : [];
+    return own ? [{ id: entry.id, lists: toLists(entry.id, own) }] : [];
   });
   const [first, ...rest] = ordered;
   return {
-    lead: first?.lists ?? toLists(casting),
+    lead: first?.lists ?? toLists(initial?.class, casting),
     others: Object.fromEntries(rest.map((entry) => [entry.id, entry.lists])),
     leadId: first?.id ?? null,
   };

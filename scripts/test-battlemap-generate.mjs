@@ -77,6 +77,29 @@ test("all spawns are mutually reachable", () => {
   }
 });
 
+test("a fence pens no combatant in: a corridor opens the way as it does through rock", () => {
+  // Fields whose fence met a boulder and shut a hero off from the rest.
+  for (const seed of [2478053921, 2622459395, 4159780973, 2284078444, 1774165784]) {
+    const map = generateBattleMap({ seed, scene: null, pcCount: 2, enemyCount: 1 });
+    const start = map.pcSpawns[0];
+    const seen = new Set([tileIndex(map.width, start.x, start.y)]);
+    const queue = [start];
+    while (queue.length) {
+      const { x, y } = queue.pop();
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const idx = tileIndex(map.width, x + dx, y + dy);
+        if (!seen.has(idx) && !blocksMove(map.terrain[idx])) {
+          seen.add(idx);
+          queue.push({ x: x + dx, y: y + dy });
+        }
+      }
+    }
+    for (const spot of [...map.pcSpawns, ...map.enemySpawns]) {
+      assert.ok(seen.has(tileIndex(map.width, spot.x, spot.y)), `seed ${seed}: a combatant is penned in`);
+    }
+  }
+});
+
 test("a fight indoors or from ambush opens thirty feet apart unless the story said how far", () => {
   const nearest = (map) => Math.min(...map.enemySpawns.flatMap((enemy) => map.pcSpawns.map((pc) => Math.max(Math.abs(pc.x - enemy.x), Math.abs(pc.y - enemy.y)))));
   for (let seed = 1; seed <= 6; seed += 1) {

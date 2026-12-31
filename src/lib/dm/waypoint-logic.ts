@@ -66,6 +66,32 @@ export function lastBeat(arc: StoryArc): number | null {
   return open.length === 1 ? open[0] : null;
 }
 
+// The skips a chapter's refresh may make. It reads a summary and says which
+// beats play "made moot", with nothing shown for it, and every beat of an act
+// skipped is an act over: a table could lose the back half of one to a
+// misreading. Its skips stand while something of the act is left to play, and
+// they may end the act only where the table has played it: half its beats
+// done, or this many chapters of it told. Otherwise the act's last open beat,
+// its climax, stays. The saga's last beat is never skipped here.
+const CHAPTERS_OF_AN_ACT = 3;
+export function skipsAllowed(arc: StoryArc, skips: readonly number[], chaptersOfAct: number): number[] {
+  const open = new Set(arc.beats.flatMap((beat, index) => (beat.status === "active" || beat.status === "pending" ? [index + 1] : [])));
+  const asked = [...new Set(skips)].filter((number) => open.has(number));
+  const act = currentAct(arc);
+  const ofAct = arc.beats.filter((beat) => beat.act === act);
+  const played = ofAct.filter((beat) => beat.status === "done").length * 2 >= ofAct.length || chaptersOfAct >= CHAPTERS_OF_AN_ACT;
+  const left = [...open].filter((number) => !asked.includes(number));
+  const finale = Boolean(arc.saga) && !nextSketchAct(arc);
+  const keep = new Set<number>();
+  if (!played && !left.some((number) => arc.beats[number - 1].act === act)) {
+    keep.add(Math.max(...asked.filter((number) => arc.beats[number - 1].act === act)));
+  }
+  if (finale && !left.length) {
+    keep.add(Math.max(...asked));
+  }
+  return asked.filter((number) => !keep.has(number));
+}
+
 // Marks the line by which everything in a beat had been told.
 export function markReady(arc: StoryArc, beatNumber: number, seq: number): StoryArc {
   const beat = arc.beats[beatNumber - 1];

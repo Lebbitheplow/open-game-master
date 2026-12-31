@@ -126,6 +126,8 @@ export type SaveTerms = {
   half?: boolean;
   rounds?: number;
   rangeFt?: number;
+  // Only creatures that can see the holder ("enemies who see you save").
+  seesHolder?: boolean;
   // The area opens as a cone from the holder (Drake's Breath): the creatures
   // named must fit one (src/lib/dm/cone-logic.ts).
   cone?: boolean;
@@ -210,8 +212,8 @@ export function resolveDiceFormula(
 }
 
 function saveTermsOf(fx: SaveTerms): SaveTerms {
-  const { dcAbility, type, typeFromVariant, half, rounds, rangeFt, cone, types, most, magical, saveEnds, pushFeet } = fx;
-  return Object.fromEntries(Object.entries({ dcAbility, type, typeFromVariant, half, rounds, rangeFt, cone, types, most, magical, saveEnds, pushFeet }).filter(([, value]) => value !== undefined)) as SaveTerms;
+  const { dcAbility, type, typeFromVariant, half, rounds, rangeFt, cone, types, most, magical, saveEnds, pushFeet, seesHolder } = fx;
+  return Object.fromEntries(Object.entries({ dcAbility, type, typeFromVariant, half, rounds, rangeFt, cone, types, most, magical, saveEnds, pushFeet, seesHolder }).filter(([, value]) => value !== undefined)) as SaveTerms;
 }
 
 // Lifts a JSON fx row into the executable effect shape.

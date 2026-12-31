@@ -14,6 +14,7 @@ import { listFactions } from "@/lib/db/factions";
 import { clampPower, factionsNamedBy } from "@/lib/dm/faction-logic";
 import { shiftFactionPower } from "@/lib/dm/faction-tools";
 import { dangerHere } from "@/lib/realms/realm-here";
+import { partsAhead } from "@/lib/dm/main-quest-logic";
 import { rungPlaceEffects, standsAtBrink, type WorldArc } from "@/lib/dm/world-arc-logic";
 import { sharesWord } from "@/lib/dm/npc-goal-logic";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -86,8 +87,10 @@ export function storyMarkFor(campaignId: string): StoryMark {
 // shares a word with the story arc's antagonist.
 function brinkHold(campaign: Campaign): (arc: WorldArc) => boolean {
   const story = campaign.storyArc;
-  const open = Boolean(story?.beats.some((beat) => beat.status !== "done" && beat.status !== "skipped"));
-  return (arc) => standsAtBrink(arc, open && sharesWord(`${arc.name} ${arc.driver}`, story?.antagonist ?? "", campaign.gameSettings.tableLanguage));
+  const against = `${story?.antagonist ?? ""} ${story?.villain?.name ?? ""}`;
+  // A main quest's villain is still at it between two of its parts.
+  const open = Boolean(story && partsAhead(story).length) || Boolean(story?.beats.some((beat) => beat.status !== "done" && beat.status !== "skipped"));
+  return (arc) => standsAtBrink(arc, open && sharesWord(`${arc.name} ${arc.driver}`, against, campaign.gameSettings.tableLanguage));
 }
 
 // The threads as they stand before the dice: one whose driver is dead is over

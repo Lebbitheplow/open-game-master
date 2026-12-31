@@ -270,6 +270,7 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   tts_ready: TABLE,
   ambience_changed: TABLE,
   ambience_sting: TABLE,
+  ambience_song: TABLE,
   // Voice: who is on the call and who is speaking; signals carry no story.
   voice_roster: TABLE,
   voice_speaking: TABLE,

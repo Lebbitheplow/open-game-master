@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { ImageDown, Loader2, Printer } from "lucide-react";
+import { Eye, ImageDown, Loader2, Printer } from "lucide-react";
+import { usePdfPreview } from "@/components/pdf/usePdfPreview";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
@@ -47,6 +48,7 @@ export function PrintCardControls({ card, testId = "print-card", printLabel }: {
   const t = useT();
   const locale = useLocale();
   const [size, setSize] = useCardSize();
+  const { preview, dialog: pdfDialog } = usePdfPreview();
   const [busy, setBusy] = useState<"pdf" | "png" | null>(null);
   const [said, setSaid] = useState<{ text: string; error: boolean; n: number } | null>(null);
 
@@ -64,6 +66,14 @@ export function PrintCardControls({ card, testId = "print-card", printLabel }: {
     }
   }
 
+  function look() {
+    const shown = card();
+    preview(t("Preview"), async () => {
+      const { cardPdf } = await import("@/lib/book/card-download");
+      return cardPdf(shown, { t, locale, size });
+    });
+  }
+
   return (
     <div className="flex flex-col gap-2" data-testid={testId}>
       <div className="flex flex-wrap items-center gap-2">
@@ -78,6 +88,10 @@ export function PrintCardControls({ card, testId = "print-card", printLabel }: {
             { value: "half", label: t("Half page") },
           ]}
         />
+        <button type="button" onClick={look} className={cn(ui.btnSmall, "motion-press min-h-10 gap-1.5")} data-testid={`${testId}-preview`}>
+          <Eye className="size-3.5" aria-hidden="true" />
+          {t("Preview")}
+        </button>
         <button type="button" disabled={busy !== null} onClick={() => void make("pdf")} className={cn(ui.btnSmall, "motion-press min-h-10 gap-1.5")} data-testid={`${testId}-pdf`}>
           {busy === "pdf" ? <Loader2 className="size-3.5 animate-spin" aria-hidden="true" /> : <Printer className="size-3.5" aria-hidden="true" />}
           {printLabel ?? t("Print card")}
@@ -93,6 +107,7 @@ export function PrintCardControls({ card, testId = "print-card", printLabel }: {
           {said.text}
         </p>
       ) : null}
+      {pdfDialog}
     </div>
   );
 }

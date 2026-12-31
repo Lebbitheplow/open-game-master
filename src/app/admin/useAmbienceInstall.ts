@@ -64,7 +64,7 @@ export function useAmbienceInstall() {
 
   // Blank takes the release's own pack.
   const install = useCallback((url?: string) => void request("POST", { action: "install", ...(url?.trim() ? { url: url.trim() } : {}) }).then(apply), [apply]);
-  const rescan = useCallback(() => void request("POST", { action: "rescan" }).then(apply), [apply]);
+  const rescan = useCallback(() => request("POST", { action: "rescan" }).then(apply), [apply]);
 
   return {
     status,

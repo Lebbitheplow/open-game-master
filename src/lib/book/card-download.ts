@@ -6,7 +6,7 @@
 
 import { downloadBlob } from "@/lib/download";
 import type { Locale } from "@/lib/i18n/translate";
-import { fonts, redraw, systemRasterizer } from "./book-download";
+import { fonts, redraw, savePdf, systemRasterizer, type MadePdf } from "./book-download";
 import type { BookAsset } from "./book-pdf";
 import type { T } from "./book-style";
 import { cardFileName, type CardSize, type PrintCard } from "./card-logic";
@@ -34,9 +34,9 @@ async function pictureOf(src: string): Promise<BookAsset | null> {
   }
 }
 
-export async function cardPdfBytes(card: PrintCard, input: { t: T; locale: Locale; size: CardSize }): Promise<Uint8Array> {
-  const [{ buildCardPdf }, typefaces] = await Promise.all([import("./card-pdf"), fonts(input.t)]);
-  const images = new Map<string, BookAsset>();
+async function cardPdfBytes(card: PrintCard, input: { t: T; locale: Locale; size: CardSize }): Promise<Uint8Array> {
+  const [{ buildCardPdf }, typefaces, dress] = await Promise.all([import("./card-pdf"), fonts(input.t), import("./book-dress").then((module) => module.bookDress("card"))]);
+  const images = new Map(dress.images);
   if (card.kind === "handout" && card.image) {
     const asset = await pictureOf(card.image);
     if (asset) images.set(card.image, asset);
@@ -45,6 +45,7 @@ export async function cardPdfBytes(card: PrintCard, input: { t: T; locale: Local
     fonts: typefaces,
     rasterizer: systemRasterizer(),
     images,
+    look: dress.look,
     t: input.t,
     locale: input.locale,
     size: input.size,
@@ -53,11 +54,12 @@ export async function cardPdfBytes(card: PrintCard, input: { t: T; locale: Local
   });
 }
 
+export async function cardPdf(card: PrintCard, input: { t: T; locale: Locale; size: CardSize }): Promise<MadePdf> {
+  return { name: cardFileName(card, "pdf"), bytes: await cardPdfBytes(card, input) };
+}
+
 export async function downloadCardPdf(card: PrintCard, input: { t: T; locale: Locale; size: CardSize }): Promise<string> {
-  const bytes = await cardPdfBytes(card, input);
-  const name = cardFileName(card, "pdf");
-  downloadBlob(name, new Blob([bytes.slice()], { type: "application/pdf" }));
-  return name;
+  return savePdf(await cardPdf(card, input));
 }
 
 // About 150 dots to the inch: sharp on a phone and on a shared table screen.
@@ -65,9 +67,8 @@ const PICTURE_SCALE = 150 / 72;
 
 export async function cardPngBlob(card: PrintCard, input: { t: T; locale: Locale; size: CardSize }): Promise<Blob> {
   const bytes = await cardPdfBytes(card, input);
-  const { loadPdfJs } = await import("@/lib/pdf-import/read-pdf");
-  const pdfjs = await loadPdfJs();
-  const task = pdfjs.getDocument({ data: bytes, useWorkerFetch: false, verbosity: 0 });
+  const { openMadePdf } = await import("@/lib/pdf-import/read-pdf");
+  const task = await openMadePdf(bytes);
   const pdf = await task.promise;
   try {
     const page = await pdf.getPage(1);

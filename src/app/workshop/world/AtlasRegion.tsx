@@ -46,6 +46,10 @@ export const cellText = (cell: Cell | null, t?: (key: string, vars?: Record<stri
 export const namesPlace = (pin: Pick<Pin, "ref">) => parseRef(pin.ref)?.shelf === "location";
 export const isBound = (pin: Pin, atlas: AtlasMap | null) => Boolean(atlas?.role === "region" && pin.mapId === atlas.id && pin.regionLink && pin.regionLink === pin.ref);
 
+// A bound pin nothing moves with: its place is part of a bigger one now, or
+// lies in another realm (RegionBridge.idle). Absent from an older server.
+export const idlePin = (bridge: RegionBridge | null, pin: Pin) => (bridge?.idle ?? []).find((entry) => entry.pinId === pin.id) ?? null;
+
 // What a realm is called on screen: its name, or the home realm's plain
 // word while nobody has named it.
 export function realmLabel(realm: Pick<RealmChoice, "id" | "name"> | undefined, t: (key: string) => string): string {
@@ -401,11 +405,20 @@ export function PinRegionActions({ region, pin, atlas }: { region: AtlasRegion; 
   const t = useT();
   if (!namesPlace(pin)) return null;
   if (isBound(pin, atlas)) {
+    const idle = idlePin(region.bridge, pin);
     return (
       <div className="flex flex-wrap items-center gap-1.5" data-testid="pin-region">
-        <span className="pk-chip text-[11px] text-emerald-200" data-testid="pin-bound">
-          <Link2 className="size-3" /> {t("Moves with its place on the Region")}
-        </span>
+        {idle ? (
+          <span className="text-[11px] text-amber-300" data-testid="pin-idle">
+            {idle.within
+              ? t("{name} is part of {within}, and the Region shows the two as one dot, so nothing moves with this pin.", { name: idle.name, within: idle.within })
+              : t("Its place is not on this Region, so nothing moves with this pin.")}
+          </span>
+        ) : (
+          <span className="pk-chip text-[11px] text-emerald-200" data-testid="pin-bound">
+            <Link2 className="size-3" /> {t("Moves with its place on the Region")}
+          </span>
+        )}
         <KitButton tone="link" disabled={region.busy} onClick={() => void region.release([pin.id])} data-testid="pin-release">
           <Unlink className="size-3.5" /> {t("Release from the Region")}
         </KitButton>

@@ -3,6 +3,7 @@ import { isErrorResponse, requireMember } from "@/lib/campaign-api";
 import { getSheetForUser, ownLivingSheet, patchSheet } from "@/lib/db/sheets";
 import { tableAuthors } from "@/lib/db/homebrew";
 import { subclassExtrasFor } from "@/lib/db/subclass-extras";
+import { spellFactsFor } from "@/lib/characters/catalog";
 import { publishPersisted } from "@/lib/events";
 import { featChoicesSchema } from "@/lib/schemas/sheet";
 import { applyOwedPicks } from "@/lib/srd/owed-picks-logic";
@@ -51,10 +52,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   }
   // The table's workshop and pack subclasses and its workshop feats, so the
   // regrant keeps what they grant (owed-picks-logic.ts OwedContext).
+  const authors = tableAuthors(campaignId);
   const applied = applyOwedPicks(
     sheet,
     { features: parsed.data.features, featChoices: parsed.data.featChoices },
-    { extras: subclassExtrasFor(tableAuthors(campaignId)), campaignId },
+    { extras: subclassExtrasFor(authors), campaignId, spellOf: (name) => spellFactsFor(name, authors) },
   );
   if (!applied.ok) {
     return Response.json({ error: applied.error }, { status: 400 });
@@ -63,6 +65,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
     features: applied.features,
     ...(applied.proficiencies ? { proficiencies: applied.proficiencies } : {}),
     ...(applied.featChoices ? { featChoices: applied.featChoices } : {}),
+    ...(applied.spellcasting ? { spellcasting: applied.spellcasting } : {}),
   });
   if (!updated) {
     return Response.json({ error: t("Could not save the pick.") }, { status: 500 });

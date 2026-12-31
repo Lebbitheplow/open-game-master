@@ -34,6 +34,7 @@ import type {
 } from "@/app/campaigns/[campaignId]/useCampaignStream";
 import type { CampaignMember } from "@/lib/campaign-types";
 import type { PartyState } from "@/lib/dm/party-logic";
+import { correctionPeople } from "@/app/campaigns/[campaignId]/place-correction-logic";
 import { allDelegations, type DmCover } from "@/lib/dm/delegation";
 import type { Floor } from "@/lib/db/campaigns";
 import type { Chapter } from "@/lib/db/chapters";
@@ -746,6 +747,8 @@ export function SidePanelRouter({
           campaignId={campaignId}
           locations={locations}
           steersStory={seesGmSide}
+          correctsPlace={steersStory}
+          splitPeople={correctionPeople(sheets, campaign?.party, campaign?.gameSettings?.multiCharacter, (userId) => members.find((member) => member.userId === userId)?.activeCharacterId)}
           mediaStatus={mediaStatus}
           genre={campaign?.gameSettings?.genre}
           scene={scene ?? null}

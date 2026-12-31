@@ -22,7 +22,7 @@ import type { FeatChoices } from "@/lib/srd/feat-grants";
 import { fightingStyleFeatureName, type FightingStyleId } from "@/lib/srd/feature-effects";
 import { optionFeatureName, slotTakes } from "@/lib/srd/options";
 import { LANGUAGES_TO_CHOOSE } from "@/lib/srd/owed-languages";
-import { applyOwedPicks, owedPickSlots, type OwedContext, type OwedPicksRequest, type OwedSheet } from "@/lib/srd/owed-picks-logic";
+import { applyOwedPicks, owedPickSlots, sheetSpellNames, type OwedContext, type OwedPicksRequest, type OwedSheet } from "@/lib/srd/owed-picks-logic";
 import { autoSubclassPicks } from "@/lib/srd/subclass-training";
 
 type CompanionSheet = OwedSheet & { abilities: AbilityScores };
@@ -31,6 +31,7 @@ export type CompanionPicks = {
   features: SheetFeature[];
   proficiencies: Proficiencies;
   featChoices?: FeatChoices;
+  spellcasting?: OwedSheet["spellcasting"];
   made: string[];
 };
 
@@ -67,7 +68,7 @@ function candidates(sheet: CompanionSheet, context: OwedContext): OwedPicksReque
       }
       continue;
     }
-    const picks = autoSubclassPicks([grant], sheet.proficiencies);
+    const picks = autoSubclassPicks([grant], sheet.proficiencies, {}, sheetSpellNames(sheet));
     if (Object.keys(picks).length) {
       out.push({ featChoices: picks });
     }
@@ -93,6 +94,7 @@ export function companionOwedPicks(start: CompanionSheet, context: OwedContext =
         features: applied.features,
         proficiencies: applied.proficiencies ?? sheet.proficiencies,
         featChoices: applied.featChoices ?? sheet.featChoices,
+        spellcasting: applied.spellcasting ?? sheet.spellcasting,
       };
       made.push(...applied.made);
       taken = true;
@@ -109,6 +111,7 @@ export function companionOwedPicks(start: CompanionSheet, context: OwedContext =
     features: sheet.features,
     proficiencies: sheet.proficiencies,
     ...(sheet.featChoices ? { featChoices: sheet.featChoices } : {}),
+    ...(sheet.spellcasting !== start.spellcasting ? { spellcasting: sheet.spellcasting } : {}),
     made,
   };
 }

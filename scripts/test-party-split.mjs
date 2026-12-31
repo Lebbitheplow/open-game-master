@@ -23,7 +23,9 @@ const {
   placeAway,
   restCredit,
   sceneLines,
+  correctionLine,
   readTableLine,
+  regroup,
   sceneRefusal,
   settleAway,
   splitStateBlock,
@@ -261,6 +263,20 @@ test("the table reads the split, the cut and the reunion as lines of their own",
 // The exports read the record of a split back from these lines, long after the
 // events behind them are pruned, so the reader has to know every line the
 // writer can write.
+test("a record put right keeps what each of them is still owed an answer to", () => {
+  const away = [{ place: "The Docks", ids: ["a", "b"], heard: 5, left: 10 }, { place: "The Mill", ids: ["c"], heard: 9, left: 40 }];
+  const base = { away, members: ["a", "b", "c", "d"], heard: 12, now: 60 };
+  // One leaves a group for another: the earlier of what was heard, and more
+  // for whoever had heard more.
+  assert.deepEqual(regroup({ ...base, who: ["a"], to: "the mill" }), { away: [{ place: "The Docks", ids: ["b"], heard: 5, left: 10 }, { place: "The Mill", ids: ["c", "a"], heard: 5, left: 40, told: { c: 9 } }], emptied: [] });
+  // A whole group, to a place nobody was at.
+  assert.deepEqual(regroup({ ...base, who: ["a", "b"], to: "The Tower" }), { away: [away[1], { place: "The Tower", ids: ["a", "b"], heard: 5, left: 10 }], emptied: ["The Docks"] });
+  // Out of the scene, which has answered everything so far.
+  assert.deepEqual(regroup({ ...base, who: ["d"], to: "The Tower" }).away.at(-1), { place: "The Tower", ids: ["d"], heard: 12, left: 60 });
+  // Where they already are, or a stranger: nothing changes.
+  assert.deepEqual(regroup({ ...base, who: ["c", "x"], to: "The Mill" }), { away, emptied: [] });
+});
+
 test("every line the table reads about a split reads back as who is where", () => {
   const names = [
     { id: "k", name: "Kael" },
@@ -281,6 +297,9 @@ test("every line the table reads about a split reads back as who is where", () =
   assert.deepEqual(go({ away: [mill], from: "The Old Mill", to: at }, all), { kind: "together", to: at });
   const three = [{ ...mill, ids: ["v"] }, { place: "The Lighthouse", ids: ["s"], heard: 1, left: 1 }];
   assert.deepEqual(go({ away: three, from: "The Old Mill", to: at }, ["k", "m", "v"]), { kind: "joined", arrived: ["v"], to: at });
+  assert.deepEqual(readTableLine(correctionLine(["Mira Vale", "Salt and Pepper"], "The Old Mill", at), names), { kind: "corrected", who: ["v", "s"], to: "The Old Mill" });
+  assert.deepEqual(readTableLine(correctionLine(["Kael"], "The Old Mill", ""), names), { kind: "corrected", who: ["k"], to: "The Old Mill" });
+  assert.equal(readTableLine(correctionLine(null, "The Old Mill", at), names), null, "the whole party together is no group");
   assert.equal(readTableLine("Kael leads the march.", names), null);
   assert.equal(readTableLine("The party splits up: Kael goes to The Mill, and Nobody Known stays at The Docks.", names), null, "half a split is none");
 });

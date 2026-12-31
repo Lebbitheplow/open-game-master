@@ -23,7 +23,7 @@ import { askEndingWhenDue } from "@/lib/dm/story-ending";
 import { advanceNpcAgency } from "@/lib/dm/npc-agency";
 import { advanceRelationships } from "@/lib/dm/relationship-tick";
 import { captureBoundarySnapshot } from "@/lib/db/snapshots";
-import { actRecapFor, actTitle, arcExhausted, currentAct, sagaComplete, sagaIndexOf } from "@/lib/dm/arc-logic";
+import { actRecapFor, actTitle, arcExhausted, currentAct, sagaIndexOf, storyComplete } from "@/lib/dm/arc-logic";
 import { fallenPlannedBosses, planExhaustedArc, publishActEndCard } from "@/lib/dm/arc";
 import { judgeBeatCompleted } from "@/lib/dm/beat-judge";
 import { exchangesIn } from "@/lib/dm/story-evidence-logic";
@@ -308,7 +308,7 @@ export async function maybeCloseChapter(
       return;
     }
   } else if (!shouldCloseChapter(messageCount, pacing.beats, exhausted, { ...limits, length })) {
-    if (exhausted && pacing.beats === 0 && !(campaign.storyArc && sagaComplete(campaign.storyArc))) {
+    if (exhausted && pacing.beats === 0 && !(campaign.storyArc && storyComplete(campaign.storyArc))) {
       // The chapter opened on an exhausted arc: the next act was not
       // planned at the last close (model timeout, bad JSON). Plan it here,
       // on the queue, instead of closing a stub chapter per attempt; the

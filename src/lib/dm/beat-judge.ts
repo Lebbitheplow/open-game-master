@@ -1,10 +1,10 @@
 import { getCampaignById, latestSeq, setStoryArc, type Campaign } from "@/lib/db/campaigns";
-import { completeBeat, nextSketchAct, type ArcBeat, type ArcDelta, type StoryArc } from "@/lib/dm/arc-logic";
+import { completeBeat, type ArcBeat, type ArcDelta, type StoryArc } from "@/lib/dm/arc-logic";
 import { GUESS_IS_NOT_EVENT } from "@/lib/dm/fact-logic";
 import { requestDmMessage } from "@/lib/dm/model";
 import { objectiveUnproven, parseShown } from "@/lib/dm/story-evidence-logic";
 import { passageLines, playSince, storyRecord, unseenPlaces } from "@/lib/dm/story-evidence";
-import { activeBeat, beatGated, lastBeat, markReady, openActBeats } from "@/lib/dm/waypoint-logic";
+import { activeBeat, beatGated, lastBeat, markReady, openActBeats, skipsAllowed } from "@/lib/dm/waypoint-logic";
 import { actRecord, closeBeatsTickedOut, judgeWaypoints } from "@/lib/dm/waypoint-tick";
 import { publishEphemeral } from "@/lib/events";
 import { arcTextTimeoutMs } from "@/lib/model-client";
@@ -96,8 +96,9 @@ export async function judgeBeatCompleted(campaignId: string, sinceSeq: number): 
 // fights before the party reached it, a thread resolved that the players had
 // only spoken of, and the finale played on the line that put its last choice
 // to them (full campaign of 2026-12-28). So: a beat it names is read against
-// the play, by its steps or as a sentence, and closes only on that; the
-// saga's last beat is never skipped by it; and a thread the party has on its
+// the play, by its steps or as a sentence, and closes only on that; its
+// skips never end an act the table has hardly played, nor the saga
+// (waypoint-logic.ts skipsAllowed); and a thread the party has on its
 // quest log is the quest check's to finish (quest-check.ts), which runs next
 // and reads the play too. What is left of the delta is applied as it was.
 const CLAIMS = 3;
@@ -121,22 +122,10 @@ export async function settleRefreshClaims(campaignId: string, arc: StoryArc, del
     console.error(`[arc] campaign ${campaignId}: the refresh's finished beats could not be checked`, error);
   }
   const settled = getCampaignById(campaignId)?.storyArc ?? arc;
-  const finale = Boolean(settled.saga) && !nextSketchAct(settled);
-  let left = settled.beats.filter((beat) => beat.status === "active" || beat.status === "pending").length;
   return {
     ...delta,
     beatsDone: [],
-    beatsSkipped: delta.beatsSkipped.filter((number) => {
-      const status = settled.beats[number - 1]?.status;
-      if (status !== "active" && status !== "pending") {
-        return false;
-      }
-      if (finale && left <= 1) {
-        return false;
-      }
-      left -= 1;
-      return true;
-    }),
+    beatsSkipped: skipsAllowed(settled, delta.beatsSkipped, actRecord(campaignId, settled).closed.length),
     subArcUpdates: delta.subArcUpdates.filter((update) => update.status === "active" || !onLog.has(update.id)),
   };
 }

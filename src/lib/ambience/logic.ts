@@ -12,9 +12,10 @@
 // it, a DM who set the tavern bed by hand would watch the next `move_party`
 // throw it away.
 //
-// Pure by design: no imports beyond the catalog, no I/O.
+// Pure by design: no imports beyond the catalog and the songs, no I/O.
 // scripts/test-ambience.mjs loads it directly.
 import { cueById, type AmbienceLayer } from "@/lib/ambience/catalog";
+import { normalizeSongs, SONG_LAYERS, type SongLayer, type TableSongs } from "@/lib/ambience/table-song-logic";
 
 export type AmbienceState = {
   // Cue ids, or null for silence on that layer.
@@ -24,6 +25,12 @@ export type AmbienceState = {
   // until somebody names another cue outright or unpins them.
   held: AmbienceLayer[];
   updatedAt: string;
+  // The song each layer is on, for a cue with several (issue 1683). Absent
+  // where there is only one, and from a server older than this.
+  songs?: TableSongs;
+  // The layers whoever runs the story put on repeat for everybody. Absent
+  // until they press it at this table.
+  repeat?: SongLayer[];
 };
 
 export const EMPTY_AMBIENCE: AmbienceState = {
@@ -53,6 +60,8 @@ export function normalizeAmbience(raw: unknown): AmbienceState {
   const music = cueOfLayer(record.music, "music");
   const rawHeld: unknown[] = Array.isArray(record.held) ? record.held : [];
   const held = (["bed", "music"] as const).filter((layer) => rawHeld.includes(layer));
+  const songs = normalizeSongs(record.songs);
+  const repeat = record.repeat;
   return {
     bed,
     music,
@@ -60,9 +69,13 @@ export function normalizeAmbience(raw: unknown): AmbienceState {
     // every future inference, so it is dropped on the way in.
     held: held.filter((layer) => (layer === "bed" ? bed : music) !== null),
     updatedAt: typeof record.updatedAt === "string" ? record.updatedAt : "",
+    ...(Object.keys(songs).length ? { songs } : {}),
+    ...(Array.isArray(repeat) ? { repeat: SONG_LAYERS.filter((layer) => repeat.includes(layer)) } : {}),
   };
 }
 
+// Whether two states name the same sound. Which song of a cue is on is not
+// part of it: naming the cue that is playing leaves its song alone.
 export function sameAmbience(a: AmbienceState, b: AmbienceState): boolean {
   return (
     a.bed === b.bed &&
@@ -92,6 +105,11 @@ export function setCue(
     held,
     updatedAt: options.at ?? state.updatedAt,
   };
+  // The song belonged to the cue that was playing.
+  if (state.songs && resolved !== state[layer]) {
+    const { [layer]: _left, ...songs } = state.songs;
+    next.songs = songs;
+  }
   return { state: next, changed: !sameAmbience(state, next) };
 }
 

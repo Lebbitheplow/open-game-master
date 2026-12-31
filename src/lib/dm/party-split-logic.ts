@@ -276,6 +276,52 @@ export function moveGroups(input: MoveInput): MoveOutcome {
   };
 }
 
+// Some of the party put where they really are, while the scene stays where it
+// is (place-correction.ts): those `who` names leave the group, or the scene,
+// the record had them in for the one at `to`. Nobody has walked, so what each
+// of them is still owed an answer to is kept: `heard` is the scene's, for
+// whoever the record had in it, or `owed` for one the scene has only just taken
+// in, whose moves made elsewhere no reply has answered (cutOwed). `emptied` is
+// the places that leaves nobody at, for who travels with them.
+export function regroup(input: { away: readonly PartyGroup[]; members: readonly string[]; who: readonly string[]; to: string; heard: number; now: number; owed?: Readonly<Record<string, number>> }): { away: PartyGroup[]; emptied: string[] } {
+  const before = settleAway(input.away, input.members);
+  const there = before.find((group) => samePlace(group.place, input.to));
+  const moved = input.who.filter((id) => input.members.includes(id) && !there?.ids.includes(id));
+  if (!moved.length) {
+    return { away: before, emptied: [] };
+  }
+  const answered = new Map<string, number>((there?.ids ?? []).map((id) => [id, heardOf(there!, id)]));
+  const lefts = there ? [there.left] : [];
+  const after: PartyGroup[] = [];
+  const emptied: string[] = [];
+  for (const group of before) {
+    if (group === there) {
+      continue;
+    }
+    const out = group.ids.filter((id) => moved.includes(id));
+    out.forEach((id) => answered.set(id, heardOf(group, id)));
+    if (out.length) {
+      lefts.push(group.left);
+    }
+    const ids = group.ids.filter((id) => !out.includes(id));
+    if (ids.length) {
+      after.push({ ...group, ids });
+    } else {
+      emptied.push(group.place);
+    }
+  }
+  for (const id of moved) {
+    if (!answered.has(id)) {
+      answered.set(id, input.owed?.[id] ?? input.heard);
+      lefts.push(input.now);
+    }
+  }
+  const heard = Math.min(...answered.values());
+  const told = Object.fromEntries([...answered].filter(([, seq]) => seq > heard));
+  after.push({ place: there?.place ?? input.to, ids: [...answered.keys()], heard, left: Math.max(...lefts), ...(Object.keys(told).length ? { told } : {}) });
+  return { away: after.slice(0, MAX_PARTY_GROUPS), emptied: emptied.filter(Boolean) };
+}
+
 // ---- the lines a turn reads ----
 
 export type SceneLine = { seq: number; authorType: string; characterId?: string | null; content: string };
@@ -287,6 +333,15 @@ const isMove = (line: SceneLine) => line.authorType === "player" && !line.conten
 // Whether the cut's own moves still wait: no reply has come since its note.
 export function cutLive(history: readonly SceneLine[], cut: PartyCut | null): cut is PartyCut {
   return Boolean(cut) && !history.some((line) => line.authorType === "dm" && line.seq > (cut as PartyCut).at);
+}
+
+// Those the scene has just taken in whose moves made elsewhere still wait on a
+// reply, each with what they had been answered. A second change before that
+// reply (somebody else brought in, one of them put elsewhere again) keeps it:
+// the newer cut, or the group they went to, forgot the moves and nobody ever
+// answered them.
+export function cutOwed(history: readonly SceneLine[], cut: PartyCut | null): Record<string, number> {
+  return cutLive(history, cut) ? cut.from : {};
 }
 
 // The transcript as the turn at this scene reads it. A move by someone away,
@@ -395,6 +450,14 @@ export function tableLine(outcome: MoveOutcome, to: string, from: string, here: 
   return "";
 }
 
+// The line that says the record was wrong about where some of them are, which
+// is no move: "the party" when it is about all of them. `from` is where the
+// record had them, "" when that was several places or none.
+export function correctionLine(who: readonly string[] | null, to: string, from: string): string {
+  const subject = who ? `${nameList(who)} ${who.length === 1 ? "is" : "are"}` : "the party is";
+  return `Correction: ${subject} at ${to}${from ? `, not at ${from}` : ""}.`;
+}
+
 // One of those lines read back: who the party was made up of on each side of
 // it, and where. The transcript keeps every line for good, while the events
 // behind a move are pruned (src/lib/ops/retention.ts), so it is the one
@@ -403,9 +466,10 @@ export type SplitLine =
   | { kind: "split"; went: string[]; to: string; stayed: string[]; from: string }
   | { kind: "scene"; here: string[]; to: string }
   | { kind: "joined"; arrived: string[]; to: string }
-  | { kind: "together"; to: string };
+  | { kind: "together"; to: string }
+  | { kind: "corrected"; who: string[]; to: string };
 
-// What a line tableLine wrote says, or null for any other line. A line that
+// What a line tableLine or correctionLine wrote says, or null for any other line. A line that
 // names somebody the roster does not know reads as null: half a split would
 // put the party in the wrong places. The longest name is tried first, so
 // "Mira" does not take the front of "Mira Vale", and a name that holds " and "
@@ -435,6 +499,10 @@ export function readTableLine(line: string, roster: readonly Named[]): SplitLine
   const scene = read(`Meanwhile, at (.+): ${list}`);
   if (scene) {
     return { kind: "scene", here: idsIn(scene[2]), to: scene[1] };
+  }
+  const corrected = read(`Correction: ${list} (?:is|are) at (.+?)(?:, not at (.+))?`);
+  if (corrected) {
+    return { kind: "corrected", who: idsIn(corrected[1]), to: corrected[2] };
   }
   const joined = read(`${list} joins? the others at (.+)`);
   return joined ? { kind: "joined", arrived: idsIn(joined[1]), to: joined[2] } : null;

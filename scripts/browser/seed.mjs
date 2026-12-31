@@ -1069,6 +1069,35 @@ const unspoiledTables = {};
   }
 }
 
+// A party the record has in two places (issue 1630): Kael and Tovin with the
+// story in the yard, Mira down in the basement. Its lead corrects where each
+// of them is, so it is one per viewport and no other scenario's.
+const splitTables = {};
+{
+  const { upsertCurrentLocation, insertKnownLocation } = await import("../../src/lib/db/locations.ts");
+  const { getParty, setParty } = await import("../../src/lib/db/party.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Split Table (${viewport})`,
+      description: "An inn with a yard, and a basement under it.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, multiCharacter: "all_active" },
+    });
+    campaigns.setCampaignStatus(table.id, "active");
+    const [, , mira] = ["Kael Reed", "Tovin Ash", "Mira Holt"].map((name) => sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name, class: "rogue", level: 3 })));
+    insertKnownLocation({ campaignId: table.id, name: "The Basement" });
+    upsertCurrentLocation({ campaignId: table.id, name: "The Yard" });
+    campaigns.setCampaignScene(table.id, "The Yard");
+    const seq = campaigns.allocateSeq(table.id);
+    messages.insertCampaignMessage({ campaignId: table.id, seq, authorType: "dm", speech: [], content: "Rain drums on the yard's cobbles. Below, something scrapes." });
+    setParty(table.id, { ...getParty(table.id), away: [{ place: "The Basement", ids: [mira.id], heard: seq, left: 0 }] });
+    splitTables[viewport] = { id: table.id, mira: mira.id };
+  }
+}
+
 // A table at a village whose smithy the DM just opened (shops in play):
 // the "is open" line that opening wrote, whose Browse wares opens the
 // Market on the shop. Its own table, so no other scenario's chat or atlas
@@ -1497,11 +1526,60 @@ for (const viewport of ["desktop", "phone"]) {
   dragonTables[viewport] = { id: table.id, hero: hero.id };
 }
 
+const { withAsiLedger } = await import("../../src/lib/srd/asi-ledger.ts");
+// Issue #1769: a Pact of the Tome warlock with 6th level earned, who may give
+// Repelling Blast up for Book of Ancient Secrets as the level is taken
+// (scenario 182-ritual-book), one table per viewport.
+const orielSheet = (overrides = {}) =>
+  heroInput({
+    name: "Oriel Marsh",
+    class: "warlock",
+    subclass: "The Fiend",
+    level: 5,
+    abilities: { str: 8, dex: 14, con: 14, int: 10, wis: 12, cha: 17 },
+    features: withAsiLedger(
+      ["Pact Boon: Pact of the Tome", "Invocation: Agonizing Blast", "Invocation: Repelling Blast", "Invocation: Devil's Sight"].map((name) => ({ name, source: "choice", classId: "warlock" })),
+      1,
+    ),
+    spellcasting: {
+      ability: "cha",
+      slots: {},
+      known: ["Hex", "Hellish Rebuke", "Hold Person", "Misty Step", "Counterspell", "Fly"],
+      prepared: [],
+      cantrips: ["Eldritch Blast", "Chill Touch", "Mage Hand"],
+    },
+    ...overrides,
+  });
+const ritualTables = {};
+for (const viewport of ["desktop", "phone"]) {
+  const table = campaigns.createCampaign(world.owner.id, {
+    title: `Ritual Table (${viewport})`,
+    description: "A borrowed book with its first pages blank.",
+    theme: "high-fantasy",
+    maxPlayers: 6,
+    startingLevel: 5,
+    difficulty: "normal",
+    gameSettings: { ttsEnabled: false, genre: "high_fantasy" },
+  });
+  campaigns.setCampaignStatus(table.id, "active");
+  const hero = sheets.createSheet(table.id, world.owner.id, 5, orielSheet());
+  getDatabase().prepare(`UPDATE character_sheets SET xp = ? WHERE id = ?`).run(14000, hero.id);
+  ritualTables[viewport] = { id: table.id, hero: hero.id };
+}
+// The same warlock in the library with the book held and its two written, for
+// the builder.
+const ritualist = orielSheet({ name: "Oriel of the Shelf" });
+ritualTables.library = createCharacter(world.owner.id, 5, {
+  ...ritualist,
+  features: ritualist.features.map((feature) => (feature.name === "Invocation: Repelling Blast" ? { ...feature, name: "Invocation: Book of Ancient Secrets" } : feature)),
+  featChoices: { "Book of Ancient Secrets": { spells: ["Find Familiar", "Comprehend Languages"] } },
+  spellcasting: { ...ritualist.spellcasting, spellbook: ["Find Familiar", "Comprehend Languages"] },
+}).id;
+
 // A College of Lore bard who has earned 10th level (issue #570, CLS-21): the
 // level-up dialog's spell step offers Magical Secrets' two spells from any
 // class as their own group. The two Additional Magical Secrets took at 6th
 // (haste, counterspell) are already held, so the group is Magical Secrets'.
-const { withAsiLedger } = await import("../../src/lib/srd/asi-ledger.ts");
 const secretsTable = campaigns.createCampaign(world.owner.id, {
   title: "Secrets Table",
   description: "A library of borrowed songs.",
@@ -4894,8 +4972,14 @@ const soundTable = campaigns.createCampaign(world.owner.id, {
   difficulty: "normal",
   gameSettings: { ttsEnabled: false },
 });
+// A second listener, for the song the table shares (scenario table-song).
+const joinedSound = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(soundTable.id).inviteCode);
+if ("error" in joinedSound) {
+  throw new Error(`could not seat the player at ${SOUND_TITLE}: ${joinedSound.error}`);
+}
 campaigns.setCampaignStatus(soundTable.id, "active");
 sheets.createSheet(soundTable.id, world.owner.id, 3, heroInput({ name: "Ilsa Venn", class: "bard", level: 3 }));
+sheets.createSheet(soundTable.id, player.id, 3, heroInput({ name: "Oren Pell", class: "fighter", level: 3 }));
 messages.insertCampaignMessage({
   campaignId: soundTable.id,
   seq: campaigns.allocateSeq(soundTable.id),
@@ -7525,7 +7609,77 @@ const arcCardTables = {};
   }
 }
 
+// The long main quest and its villain (201-main-quest): an epic campaign in
+// the second part of its quest. One table a viewport.
+const mainQuestTables = {};
+{
+  const arcLogic = await import("../../src/lib/dm/arc-logic.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Long Road (${viewport})`,
+      description: "The graves of a quiet town stand open.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 1,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, campaignLength: "epic" },
+    });
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, world.owner.id, 6, heroInput({ name: "Ilvane", class: "wizard", level: 6 }));
+    const foe = (name) => ({ name, detail: "Serves the queen" });
+    const arc = arcLogic.normalizeStoryArc({
+      premise: "The river towns are sealed, and what comes down the river at night is not alive.",
+      stakes: "The towns starve before the thaw.",
+      antagonist: "Admiral Voss, who holds the river for the queen.",
+      villain: {
+        name: "Queen Maelis",
+        kind: "person",
+        goal: "to crown herself over the living and the dead",
+        reason: "her own children were left unburied",
+        steps: ["The graves are emptied", "The river towns are sealed", "The bells are silenced", "The crown is raised"],
+        successor: "Chancellor Orrin",
+      },
+      mainQuest: {
+        title: "The Unburied Crown",
+        stakes: "The living bow to a dead court.",
+        parts: [
+          { title: "The Empty Graves", place: "Willowmere", goal: "Find who is emptying the graves", boss: foe("Sexton Grale"), acts: 5, status: "done" },
+          { title: "The Sealed River", place: "The river Tarn", goal: "Break the blockade of the river towns", boss: foe("Admiral Voss"), acts: 5, status: "now" },
+          { title: "The Silent Bells", place: "The high cloisters", goal: "Ring the bells that hold the dead", boss: foe("Abbess Ineth"), acts: 5, status: "ahead" },
+          { title: "The Winter Crown", place: "The barrow city", goal: "Keep the crown from her head", boss: foe("Queen Maelis"), acts: 4, status: "ahead" },
+        ],
+        finale: "Queen Maelis is faced on the barrow throne.",
+        finaleBoss: foe("Queen Maelis"),
+      },
+      finale: "The admiral's flagship is boarded.",
+      acts: 1,
+      beats: [
+        { text: "A boat of refugees runs aground at the ford.", status: "active", act: 1 },
+        { text: "The ferry captain has to be won over.", status: "pending", act: 1 },
+      ],
+      saga: {
+        title: "The Sealed River",
+        plannedActs: 5,
+        sketches: [
+          { act: 1, milestone: "A way onto the river is found", title: "Low Water", status: "detailed" },
+          { act: 2, milestone: "The first chain is cut", title: "The First Chain", place: "The chain tower", boss: foe("Captain Gorse"), status: "sketch" },
+        ],
+        finaleBoss: foe("Admiral Voss"),
+        sagaIndex: 2,
+        priorSagas: [{ title: "The Empty Graves", resolution: "The sexton was brought to justice." }],
+      },
+    });
+    if (arc?.mainQuest?.parts.length !== 4 || !arc.villain) {
+      throw new Error(`the quest of ${table.title} did not read: ${JSON.stringify(arc?.mainQuest)}`);
+    }
+    campaigns.setStoryArc(table.id, arc);
+    messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "dm", speech: [], content: "The river is black glass, and nothing on it carries a light." });
+    mainQuestTables[viewport] = { id: table.id };
+  }
+}
+
 const ids = {
+  mainQuestTables,
   storyEndTables,
   flowTables,
   townWordTables,
@@ -7657,6 +7811,7 @@ const ids = {
   tackTables,
   spotlightTables,
   unspoiledTables,
+  splitTables,
   directed,
   gmTools,
   storyPrep,
@@ -7676,6 +7831,7 @@ const ids = {
   levelTableId: levelTable.id,
   secretsTableId: secretsTable.id,
   dragonTables,
+  ritualTables,
   commandTableId: commandTable.id,
   replayTableId: replayTable.id,
   voiceTableId: voiceTable.id,
@@ -7716,6 +7872,7 @@ const ids = {
     [creatorAudit.initiateTableId]: "Initiate Table",
     [secretsTable.id]: "Secrets Table",
     ...Object.fromEntries(Object.entries(dragonTables).map(([viewport, table]) => [table.id, `Dragon Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(ritualTables).filter(([key]) => key !== "library").map(([viewport, table]) => [table.id, `Ritual Table (${viewport})`])),
     [commandTable.id]: COMMAND_TITLE,
     [replayTable.id]: REPLAY_TITLE,
     [voiceTable.id]: VOICE_TITLE,
@@ -7813,6 +7970,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(tackTables).map(([viewport, id]) => [id, `Tack (${viewport})`])),
     ...Object.fromEntries(Object.entries(spotlightTables).map(([viewport, id]) => [id, `${SPOTLIGHT_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(unspoiledTables).map(([viewport, id]) => [id, `Unspoiled Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(splitTables).map(([viewport, table]) => [table.id, `Split Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(directed).map(([viewport, table]) => [table.id, `Directed Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(gmTools).map(([viewport, table]) => [table.id, `GM Tools Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(partsTables).flatMap(([viewport, table]) => [[table.player.id, `Moving Hall (${viewport})`], [table.gm.id, `Moving Hall GM (${viewport})`]])),

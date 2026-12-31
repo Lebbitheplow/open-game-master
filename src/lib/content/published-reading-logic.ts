@@ -65,7 +65,7 @@ function referenceFields(data: Record<string, unknown>, pair: PrintedReading): R
   return fields;
 }
 
-export function projectReading<T>(item: T, table: Record<string, ReadingRecord>, detail: boolean): T {
+export function projectReading<T>(item: T, table: Record<string, ReadingRecord>, detail: boolean, preserveMonsterData = false): T {
   const entry = item as { name?: string; source?: string; documentSlug?: string; slug?: string; data?: Record<string, unknown> };
   if (!["open5e", "srd", "bundled"].includes(entry.source ?? "") || !entry.data) return item;
   const record = table[`${entry.documentSlug}:${entry.slug}`];
@@ -79,7 +79,9 @@ export function projectReading<T>(item: T, table: Record<string, ReadingRecord>,
   }
   // Only the reader uses these fields. Copies and mechanical data keep the
   // original action names, text, modifiers and dice.
-  if (!detail && record.printed && !data.desc) fields.push(...referenceFields(data, record.printed));
+  if (!detail && record.printed && !data.desc && !(preserveMonsterData && record.fields.some(field => field.path.length > 1))) {
+    fields.push(...referenceFields(data, record.printed));
+  }
   return { ...entry, data, reading: { fields, ...(detail && record.formFields ? { formFields: record.formFields } : {}), ...(detail && record.traits ? { traits: record.traits } : {}), ...(detail && record.printed ? { printed: record.printed } : {}) } } as T;
 }
 export function readingField(reading: ContentReading | undefined, field: string | string[], value: string): string {

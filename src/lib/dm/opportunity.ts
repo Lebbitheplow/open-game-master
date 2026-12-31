@@ -289,8 +289,10 @@ export function resolveOpportunityAttacks(
         continue;
       }
     }
-    // The reaction is spent whether or not the swing lands.
-    encounter.reactionsUsed = [...encounter.reactionsUsed, enemy.id];
+    // The reaction is spent whether or not the swing lands. Read from the
+    // stored row: a swing before this one may have cost the leaver theirs (a
+    // companion's Flash of Genius on the save to keep concentrating).
+    encounter.reactionsUsed = [...(getActiveEncounter(campaign.id)?.reactionsUsed ?? encounter.reactionsUsed), enemy.id];
     saveEncounter(encounter);
     // Magic Weapons, or a blow the block prints as magical ("magical
     // bludgeoning"), as enemy_attack reads it.

@@ -71,6 +71,21 @@ await test("A workshop from a published book is refused a book, as it is refused
   assert.deepEqual(result, { error: BOOK_PRIVATE_REFUSAL, status: 403 });
 });
 
+await test("A quick book is the whole workshop under its own title, and declares nothing for its author", () => {
+  const id = importShop();
+  const result = workshopBook(id, undefined, null, true);
+  assert.ok("book" in result, JSON.stringify(result));
+  const { book, theme } = result;
+  const whole = workshopBook(id, manifest).book;
+  assert.deepEqual(book.scenes, whole.scenes);
+  assert.deepEqual(book.creatures, whole.creatures);
+  assert.ok(book.title && book.title !== "Workshop", "the workshop's own title");
+  assert.deepEqual([book.inspiredBy, book.version, book.uncredited, whole.uncredited], ["", "", true, undefined]);
+  assert.ok(theme, "with the theme it wears");
+  markPrivateSource(id, "A Published Adventure");
+  assert.deepEqual(workshopBook(id, undefined, null, true), { error: BOOK_PRIVATE_REFUSAL, status: 403 }, "what is the author's alone stays so");
+});
+
 await test("A book without its name, blurb and inspiration is refused with the bundle's own words", () => {
   const id = importShop();
   const result = workshopBook(id, { name: "", blurb: "", inspiredBy: "" });

@@ -2581,7 +2581,7 @@
    {
     "c": "and up to five creatures of your choice you can see",
     "is": "held",
-    "by": "src/lib/dm/ar-wbf-warlock-rest-logic.ts restAlliesChosen, read by src/lib/dm/authored-turns.ts authoredRestTempHp. The ruling (maintainer's delegate): take_rest takes no list of creatures; with five or fewer others resting every one gains them, with more the five with the fewest hit points do (ties by rest order), and the rest's result (restTempHp) names who gained them and who went without, so the table can ask the GM to change it",
+    "by": "src/lib/dm/ar-wbf-warlock-rest-logic.ts restAlliesChosen, read by src/lib/dm/authored-turns.ts authoredRestTempHp. The ruling (maintainer's delegate): take_rest takes no list of creatures; the ones the warlock cannot see (authored-saves.ts unseenByConditions: invisible, or a blinded warlock) are left out and named; with five or fewer others resting every one gains them, with more the five with the fewest hit points do (ties by rest order), and the rest's result (restTempHp) names who gained them and who went without, so the table can ask the GM to change it",
     "probe": "scripts/test-enforce-sweep-clauses-arcane-warlock.mjs :: resilience-choice"
    },
    {
@@ -3455,7 +3455,7 @@
    {
     "c": "a number of creatures you can see within 60 feet equal to your Charisma modifier (minimum one)",
     "is": "held",
-    "by": "authored spend temp_hp allies rangeFt 60, count max(1, cha) (the 60 feet is held; nothing asks that the bard see them)",
+    "by": "authored spend temp_hp allies rangeFt 60, count max(1, cha), sight: the allies the bard sees (src/lib/dm/allies-in-reach.ts alliesSeen), the one named in targetCharacterId first and then the nearest; with none in reach the spend is refused and the Hand's card is shut",
     "probe": "scripts/test-enforce-sweep-clauses-arcane-bard.mjs :: mantle-range"
    },
    {
