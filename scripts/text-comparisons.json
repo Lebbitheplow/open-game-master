@@ -36,6 +36,7 @@
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
+    "lib/api-root-logic.ts#re-word": [["key",1,"the version part of an endpoint path"]],
     "lib/dm/story-evidence-logic.ts#[a-z]": [["key",2,"the judge's reply protocol (code fence, the YES/NO answer and the JSON keys ODM's own prompt asks for)"]],
     "lib/dm/story-evidence-logic.ts#\\b": [["key",1,"the judge's reply protocol (code fence, the YES/NO answer and the JSON keys ODM's own prompt asks for)"]],
     "lib/dm/story-evidence-logic.ts#\\W": [["key",1,"the judge's reply protocol (code fence, the YES/NO answer and the JSON keys ODM's own prompt asks for)"]],
@@ -63,6 +64,10 @@
     "lib/dm/save-strain.ts#re-word": [["english-source",3,"the words of a stat block's failed save that lays Level Up's fatigue, strife or rattled (pack text, English by source)"]],
     "lib/dm/save-strain.ts#str-eq": [["english-source",1,"the words of a stat block's failed save that lays Level Up's fatigue, strife or rattled (pack text, English by source)"]],
     "lib/dm/save-strain.ts#str-key": [["english-source",1,"the words of a stat block's failed save that lays Level Up's fatigue, strife or rattled (pack text, English by source)"]],
+    "lib/model-registry/listed-kinds-logic.ts#str-key": [["key",1,"a provider's own words for a model's kind (protocol)"]],
+    "lib/openrouter-media-logic.ts#str-eq": [["key",2,"picture formats and modality names in OpenRouter's lists"]],
+    "lib/openrouter-media-logic.ts#str-includes": [["key",1,"picture formats and modality names in OpenRouter's lists"]],
+    "lib/openrouter-media-logic.ts#str-list": [["key",1,"picture formats and modality names in OpenRouter's lists"]],
     "lib/srd/condition-effect-queries.ts#str-list": [["key",1,"travel paces, slowest last (engine vocabulary)"]],
     "lib/srd/level-up-logic.ts#str-list": [["key",1,"the Level Up add-on's own condition names and levels as stored (engine vocabulary)"]],
     "lib/srd/level-up-logic.ts#re-word": [["key",3,"the Level Up add-on's own condition names and levels as stored (engine vocabulary)"]],

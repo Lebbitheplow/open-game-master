@@ -2,7 +2,9 @@
 // looks for on its own machine, and how their answers are read. Pure, so
 // scripts/test-setup-wizard.mjs can drive every rule without a network. The
 // fetching lives in discovery.ts.
+import { versionedRoot } from "../api-root-logic.ts";
 import { isPrivateBackendHost } from "../backend-host.ts";
+import { entrySays, listedEntries } from "../model-registry/listed-kinds-logic.ts";
 
 // The kinds of local text server the wizard can name. A server it cannot
 // tell apart still works; it is listed as "openai-compatible".
@@ -74,7 +76,7 @@ export function normalizeBaseUrl(input: string): string {
     text = isPrivateBackendHost(plain) || /^[^/]*:\d+/.test(text) ? plain : `https://${text}`;
   }
   text = text.replace(/\/+$/, "").replace(/\/chat\/completions$/i, "").replace(/\/models$/i, "").replace(/\/+$/, "");
-  return /\/v\d+$/.test(text) ? text : `${text}/v1`;
+  return versionedRoot(text);
 }
 
 export function modelsUrl(baseUrl: string): string {
@@ -89,23 +91,6 @@ export type ListedModel = {
   context?: number;
 };
 
-type RawModel = {
-  id?: unknown;
-  name?: unknown;
-  owned_by?: unknown;
-  context_length?: unknown;
-  supported_parameters?: unknown;
-};
-
-function rawModels(json: unknown): RawModel[] {
-  if (!json || typeof json !== "object") {
-    return [];
-  }
-  const record = json as { data?: unknown; models?: unknown };
-  const list = Array.isArray(record.data) ? record.data : Array.isArray(record.models) ? record.models : [];
-  return list.filter((entry): entry is RawModel => Boolean(entry) && typeof entry === "object");
-}
-
 // Models that cannot narrate: embeddings, speech, pictures, moderation,
 // rerankers, and OpenAI's audio and realtime variants. A DM needs a chat
 // model with tool calls, and a list full of these hides the one that works.
@@ -116,15 +101,17 @@ export function isStorytellerModel(id: string): boolean {
   return !NOT_A_STORYTELLER.test(id);
 }
 
-// The chat models a server lists, in its own order. OpenRouter says which
-// models take tools; those that do not are dropped, since the DM runs on
-// tool calls and a model without them narrates past its dice.
+// The chat models a server lists, in its own order. A model the server says
+// is for something else (Together AI, DeepInfra) is dropped whatever its
+// name. OpenRouter says which models take tools; those that do not are
+// dropped, since the DM runs on tool calls and a model without them narrates
+// past its dice.
 export function readModelList(json: unknown): ListedModel[] {
   const seen = new Set<string>();
   const out: ListedModel[] = [];
-  for (const entry of rawModels(json)) {
+  for (const entry of listedEntries(json)) {
     const id = typeof entry.id === "string" ? entry.id.trim() : typeof entry.name === "string" ? entry.name.trim() : "";
-    if (!id || seen.has(id) || !isStorytellerModel(id)) {
+    if (!id || seen.has(id) || !isStorytellerModel(id) || entrySays(entry, "text") === false) {
       continue;
     }
     if (Array.isArray(entry.supported_parameters) && !entry.supported_parameters.includes("tools")) {
@@ -141,7 +128,7 @@ export function readModelList(json: unknown): ListedModel[] {
 // Which program answered, from the owner it gives its models, falling back
 // to the program that usually sits on that port.
 export function identifyTextServer(json: unknown, guess: TextServerKind): TextServerKind {
-  const owners = rawModels(json)
+  const owners = listedEntries(json)
     .map((entry) => (typeof entry.owned_by === "string" ? entry.owned_by.toLowerCase() : ""))
     .filter(Boolean);
   const owner = owners[0] ?? "";
@@ -168,9 +155,8 @@ export function readModelsAnswer(status: number): ProbeVerdict {
 // The hosted providers the wizard knows by name, each reached on the
 // OpenAI-compatible API it publishes. Their base URL is fixed, so all that is
 // asked is the key. "other" is any provider not on the list, at an address
-// the person types; it stays last. Every base ends in a version segment, as
-// normalizeBaseUrl keeps one (Gemini's /v1beta/openai would gain a /v1, so it
-// is reached as "other" through a gateway such as OpenRouter instead).
+// the person types; it stays last. Every base names its version, as
+// normalizeBaseUrl keeps one (api-root-logic.ts).
 export type KeyProviderId = "openai" | "openrouter" | "groq" | "deepseek" | "mistral" | "xai" | "together" | "other";
 
 export type KeyProvider = {

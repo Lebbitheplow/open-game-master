@@ -157,7 +157,7 @@ export function ModelChoiceField(props: ModelChoiceProps) {
   const unfit = all.filter((model) => model.verdict.fit === "unfit" && model.id !== value);
   const fit = showUnfit && revealUnfit ? all : all.filter((model) => model.verdict.fit !== "unfit" || model.id === value);
   const recommended = choices?.recommended ?? "";
-  const narrowed = narrow && !showAll ? fit.filter((model) => narrow.keep(model.id) || model.id === value || model.id === recommended) : fit;
+  const narrowed = narrow && !showAll && !choices?.ofKind ? fit.filter((model) => narrow.keep(model.id) || model.id === value || model.id === recommended) : fit;
   // A server none of whose models reads as the kind shows them all.
   const models = narrowed.length ? narrowed : fit;
   const hidden = fit.length - models.length;

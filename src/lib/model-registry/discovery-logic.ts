@@ -3,6 +3,8 @@
 // OpenAI-compatible /models reader is src/lib/setup/discovery-logic.ts
 // readModelList, shared with the guided setup.
 
+import { entrySays, listedEntries, type ListedEntry, type ListedKind } from "./listed-kinds-logic.ts";
+
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   Boolean(value) && typeof value === "object" && !Array.isArray(value);
 
@@ -82,21 +84,27 @@ export function isOllamaChatModel(model: Pick<OllamaModel, "id" | "family">, inf
 
 // The ids of GET /v1/models on an OpenAI-compatible server, each once, the
 // ones `keep` accepts.
-export function readModelIdList(json: unknown, keep: (id: string) => boolean): string[] {
-  if (!isRecord(json) || !Array.isArray(json.data)) return [];
+export function readModelIdList(json: unknown, keep: (id: string, entry: ListedEntry) => boolean): string[] {
   const out: string[] = [];
-  for (const entry of json.data) {
-    if (!isRecord(entry) || typeof entry.id !== "string") continue;
+  for (const entry of listedEntries(json)) {
+    if (typeof entry.id !== "string") continue;
     const id = entry.id.trim();
     if (!id || id.length > 200 || out.includes(id)) continue;
-    if (keep(id)) out.push(id);
+    if (keep(id, entry)) out.push(id);
   }
   return out;
 }
 
+// The ids the server itself says do that kind of work, so nothing downstream
+// doubts them for a name nobody has heard of.
+export function readStatedIds(json: unknown, kind: ListedKind): string[] {
+  return readModelIdList(json, (_id, entry) => entrySays(entry, kind) === true);
+}
+
 // GET /v1/models of an OpenAI-compatible images API, kept to the picture
-// models. `paints` is the catalog's word on an id; a server's list carries
-// no modalities, so the name decides when the catalog has not heard of it.
+// models. The server's own word on a model comes first, where it gives one;
+// then `paints`, the catalog's word on the id; then the name, for a server
+// that says nothing and a model the catalog has not heard of.
 export function readImageModelList(json: unknown, paints: (id: string) => boolean | null, byName: (id: string) => boolean): string[] {
-  return readModelIdList(json, (id) => paints(id) ?? byName(id));
+  return readModelIdList(json, (id, entry) => entrySays(entry, "image") ?? paints(id) ?? byName(id));
 }
