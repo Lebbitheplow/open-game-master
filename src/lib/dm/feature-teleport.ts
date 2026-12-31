@@ -14,6 +14,12 @@
 // the move it just paid for. A restart forgets them; the move is then
 // refused as an unpaid teleport, and nothing was moved for free.
 //
+// A credit belongs to the turn that spent the use: "Revert this turn" gives
+// the use back, so it takes the credit back too, and one a reverted turn's
+// move took is waiting again (forgetTurnFeatureTeleports, as an item's cast
+// is: src/lib/db/item-cast-credits.ts). Left, a reverted use still moved its
+// creature for nothing.
+//
 // A credit remembers who it may move (issue 1773). A feature that moves its
 // user moves the spender's own token and no other. One that moves "a willing
 // creature" moves a creature other than the spender: the one the spend named,
@@ -22,6 +28,7 @@
 // its feet, and move_token took it for whatever token the call named: an
 // enemy went 30 feet on Telekinetic Movement.
 
+import { currentTurnId } from "@/lib/dm/job-control";
 import { textKey } from "@/lib/language/text-logic";
 
 const WINDOW_MS = 5 * 60 * 1000;
@@ -30,7 +37,9 @@ export type CreditMoves =
   | { who: "spender" }
   | { who: "other"; only?: string; withinFt?: number; sight?: boolean };
 
-export type FeatureCredit = { key: string; feet: number; at: number; moves: CreditMoves };
+// `turnId`: the turn that spent the use. `taken`: the turn whose move took it,
+// kept until the credit's time is up for a revert of that move.
+export type FeatureCredit = { key: string; feet: number; at: number; moves: CreditMoves; turnId: string | null; taken?: { turnId: string | null } };
 
 const SPENDER: CreditMoves = { who: "spender" };
 
@@ -52,13 +61,13 @@ const sameMoves = (a: CreditMoves, b: CreditMoves) => a.who === b.who && (a.who 
 // own token, unless `moves` says whose.
 export function creditFeatureTeleport(sheetId: string, feature: string, feet: number, moves: CreditMoves = SPENDER, now = Date.now()): void {
   const key = textKey(feature);
-  credits.set(sheetId, [...live(sheetId, now).filter((credit) => credit.key !== key || !sameMoves(credit.moves, moves)), { key, feet, at: now, moves }]);
+  credits.set(sheetId, [...live(sheetId, now).filter((credit) => credit.taken || credit.key !== key || !sameMoves(credit.moves, moves)), { key, feet, at: now, moves, turnId: currentTurnId() }]);
 }
 
 // Every waiting teleport this feature paid for.
 export function featureCredits(sheetId: string, feature: string, now = Date.now()): FeatureCredit[] {
   const key = textKey(feature);
-  return live(sheetId, now).filter((credit) => credit.key === key);
+  return live(sheetId, now).filter((credit) => credit.key === key && !credit.taken);
 }
 
 // The waiting teleport that moves this token: the spender's own for their
@@ -91,7 +100,25 @@ export function takeFeatureTeleport(sheetId: string, feature: string, movedRef =
   if (!taken) {
     return false;
   }
-  const kept = live(sheetId, now);
-  kept.splice(kept.indexOf(taken), 1);
+  taken.taken = { turnId: currentTurnId() };
   return true;
+}
+
+// "Revert this turn" took back what the turn's spend paid and where its move
+// went: the turn's own credits go, and one its move took waits again.
+export function forgetTurnFeatureTeleports(turnId: string): void {
+  for (const [sheetId, list] of credits) {
+    const kept = list.filter((credit) => credit.turnId !== turnId);
+    for (const credit of kept) {
+      if (credit.taken?.turnId === turnId) {
+        delete credit.taken;
+      }
+    }
+    credits.set(sheetId, kept);
+  }
+}
+
+// A chapter rewound: nothing its characters paid for is waiting.
+export function forgetFeatureTeleports(sheetIds: readonly string[]): void {
+  sheetIds.forEach((id) => credits.delete(id));
 }

@@ -1590,4 +1590,62 @@ const d20sOf = (log) => log.filter((die) => die.sides === 20).map((die) => die.f
   });
 }
 
+// ---- A move a feature paid for (issue 1773), past the clause itself ----
+{
+  const r = await openRig();
+  const { world, kit, hero, stage, spend, used, sheet } = r;
+  const encounters = await import("../src/lib/db/encounters.ts");
+  const { invokeAsAi } = await import("./lib/enforce-spell-kit.mjs");
+  const TM = "Telekinetic Movement";
+  const psi = hero("fighter", "Psi Warrior", 15);
+  const friend = hero("warlock", "The Fiend", 5, { spellcasting: { ability: "cha", slots: { 3: { max: 2, used: 0 } }, known: ["Find Familiar"], prepared: [], cantrips: [] } });
+  const spent = () => used(psi, "sub_telekinetic_movement");
+  // The model moves a character's piece on their player's word.
+  const move = (token, x, y) => {
+    world.say("player", "I use it and move them.", psi);
+    return invokeAsAi(world, "move_token", { token, x, y, teleport: true, spell: TM, casterCharacterId: psi.id });
+  };
+
+  await test("a use given back by Revert this turn moves nobody, a reverted move is paid for still, and a rewound chapter leaves no move waiting", async () => {
+    const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
+    const { invokeEngine } = await import("../src/lib/dm/invoke.ts");
+    const { runInTurnScope } = await import("../src/lib/dm/job-control.ts");
+    const { revertTurn } = await import("./lib/sweep-lifecycle.mjs");
+    const teleports = await import("../src/lib/dm/feature-teleport.ts");
+    const asTurn = async (name, args) => {
+      const turn = createDmTurn(world.campaignId, []);
+      world.say("player", "I use Telekinetic Movement and move them.", psi);
+      const out = await runInTurnScope(turn.id, () => invokeEngine(world.campaign(), { kind: "ai", turnId: turn.id }, { name, args }));
+      assert.equal(out.ok, true, out.error);
+      return turn.id;
+    };
+    const waiting = () => teleports.featureCredits(psi.id, TM).length;
+    const pay = () => asTurn("use_resource", { characterId: psi.id, resource: TM, targetCharacterId: friend.id });
+    teleports.forgetFeatureTeleports([psi.id]);
+    await stage(psi, { cast: [[friend, 7, 6]] });
+    const paid = await pay();
+    assert.deepEqual([spent(), waiting()], [1, 1]);
+    await revertTurn(world, paid);
+    assert.deepEqual([spent(), waiting()], [0, 0], "[the use, the moves waiting] once the spend is reverted");
+    assert.equal((await move(friend.id, 10, 8)).ok, false, "the friend is not moved for nothing");
+    // The move alone reverted: the use stays spent, so the move is owed.
+    kit.freshTurn();
+    await pay();
+    const moved = await asTurn("move_token", { token: friend.id, x: 10, y: 8, teleport: true, spell: TM, casterCharacterId: psi.id });
+    assert.equal(waiting(), 0, "one use, one move");
+    await revertTurn(world, moved);
+    assert.deepEqual([spent(), waiting(), kit.token(friend.id).x], [1, 1, 7], "[the use, the moves waiting, the friend's square] once the move is reverted");
+    // A chapter rewound.
+    const { ensureOpenChapter } = await import("../src/lib/db/chapters.ts");
+    const { captureBoundarySnapshot } = await import("../src/lib/db/snapshots.ts");
+    const { latestSeq } = await import("../src/lib/db/campaigns.ts");
+    const { performRollback } = await import("../src/lib/dm/rollback.ts");
+    ensureOpenChapter(world.campaignId);
+    captureBoundarySnapshot(world.campaignId, 1, latestSeq(world.campaignId));
+    const back = await performRollback(world.campaignId, 1);
+    assert.equal(back.ok, true, back.error);
+    assert.equal(waiting(), 0, "a move waiting past the rewind");
+  });
+}
+
 finish();
