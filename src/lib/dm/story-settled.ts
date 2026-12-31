@@ -20,7 +20,7 @@ import { textKey } from "@/lib/language/text-logic";
 export function storyWords(campaign: { title: string; description: string; storyArc: StoryArc | null } | null, threads: readonly WorldArc[]): { core: string[]; wider: string[] } {
   const story = campaign?.storyArc ?? null;
   return {
-    core: [campaign?.title ?? "", story?.antagonist ?? "", ...threads.map((thread) => thread.name)].filter(Boolean),
+    core: [campaign?.title ?? "", story?.antagonist ?? "", story?.villain?.name ?? "", ...threads.map((thread) => thread.name)].filter(Boolean),
     wider: [campaign?.description ?? "", story?.premise ?? "", story?.stakes ?? "", ...threads.flatMap((thread) => [thread.driver, ...thread.rungs])].filter(Boolean),
   };
 }

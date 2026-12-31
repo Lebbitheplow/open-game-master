@@ -1,5 +1,6 @@
 import { containsPhrase } from "../language/text-logic.ts";
 import { currentAct, nameTerms, type StoryArc } from "./arc-logic.ts";
+import { keptForPart } from "./main-quest-logic.ts";
 
 // Whom the plan keeps for a later act.
 //
@@ -45,5 +46,7 @@ export function keptForAct(arc: StoryArc, person: string, met: readonly string[]
 // What the GM is told as they register someone the plan keeps for later.
 export function keptForNote(arc: StoryArc | null, person: string): string {
   const act = arc ? keptForAct(arc, person) : null;
-  return act ? ` The plan keeps them for act ${act}: until then the party hears of them, or sees them from afar, and no more.` : "";
+  const part = arc && !act ? keptForPart(arc, person) : null;
+  const when = act ? `act ${act}` : part ? `part ${part} of the main quest` : "";
+  return when ? ` The plan keeps them for ${when}: until then the party hears of them, or sees them from afar, and no more.` : "";
 }
