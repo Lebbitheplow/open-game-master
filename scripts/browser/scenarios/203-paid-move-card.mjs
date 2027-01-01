@@ -109,6 +109,12 @@ export default {
           await page.keyboard.press("Enter");
         } else {
           await t.tap(square);
+          // A finger's first tap shows the square and its second takes it
+          // (BattleMapGrid.tsx); the website's run clicks with a mouse.
+          if (t.touch && t.app) {
+            await sleep(700);
+            await t.tap(square);
+          }
         }
         await sleep(500);
         await t.shot(`${row}-square`);
