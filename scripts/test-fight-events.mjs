@@ -28,6 +28,7 @@ import { call, fakeModel, reply } from "./lib/enforce-narrator.mjs";
 const { test, finish } = suite("test-fight-events");
 const { insertEncounterTemplate, listEncounterTemplates } = await import("../src/lib/db/encounter-templates.ts");
 const { deployTemplate } = await import("../src/lib/dm/encounter-templates.ts");
+const { applyTemplateExtras } = await import("../src/lib/dm/template-apply.ts");
 const { normalizeTemplateExtras } = await import("../src/lib/dm/encounter-template-logic.ts");
 const { EVENTS_REFUSAL } = await import("../src/lib/dm/fight-event-logic.ts");
 const { createWorkshop } = await import("../src/lib/db/workshops.ts");
@@ -443,6 +444,24 @@ await test("on a fight with no prepared map the change is never armed, and the b
   await person.invoke("damage_enemy", { enemyId: slots[0], amount: 100 });
   assert.equal(boardOf(person).drawnTerrain, before);
   assert.equal(count(tableLines(person), /The ropes creak\./), 1);
+  await person.invoke("end_encounter", { outcome: "truce" });
+});
+
+await test("a planned square is free for the creature meant for it, whoever the first board had standing there", async () => {
+  const template = await deployGorge(person, "Gorge, crowded", { ...GORGE, events: [{ trigger: { kind: "round", round: 9 }, actions: [{ kind: "say", text: "The ropes creak on." }] }] });
+  const slots = slotsOf(person);
+  const board = boardOf(person);
+  const hero = listTokens(board.id).find((token) => token.kind === "pc");
+  // As the first board can leave them: the hero on one goblin's square, that
+  // goblin on the other's.
+  placeToken(hero.id, 6, 4);
+  placeToken(getTokenByRef(board.id, slots[1]).id, 6, 5);
+  placeToken(getTokenByRef(board.id, slots[2]).id, 7, 2);
+  applyTemplateExtras(person.campaign(), person.owner.id, template);
+  const stands = (ref) => { const token = getTokenByRef(board.id, ref); return [token.x, token.y]; };
+  assert.deepEqual([stands(slots[1]), stands(slots[2])], [[6, 4], [6, 5]]);
+  const entered = listTokens(board.id).find((token) => token.id === hero.id);
+  assert.deepEqual([entered.x, entered.y], [GORGE.entry.x, GORGE.entry.y]);
   await person.invoke("end_encounter", { outcome: "truce" });
 });
 
