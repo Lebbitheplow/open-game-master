@@ -359,4 +359,22 @@ test("a character held by Maze, Irresistible Dance or Web gets an Escape card na
   assert.equal(escapeOf(["grappled", "mazed"], { mazed: { spell: "Maze" } }).name, "Escape");
 });
 
+// A move's card does not go without its square (issue 1773), so every board
+// that can hold the pick has to take it: a GM's own hero, and a keyboard.
+test("the GM's board takes a move's square and still no spell's area; the arrow keys walk the square and stay on the board", () => {
+  const move = { spell: "Shadow Walk", pick: "point", move: true };
+  const blast = { spell: "Fireball", pick: "point" };
+  assert.equal(area.boardAimOf(move, true), move);
+  assert.equal(area.boardAimOf(blast, true), null);
+  assert.equal(area.boardAimOf(blast, false), blast);
+  assert.equal(area.boardAimOf(undefined, false), null);
+  const board = { width: 10, height: 6 };
+  assert.deepEqual(area.arrowSquare("ArrowLeft", { x: 3, y: 3 }, board), { x: 2, y: 3 });
+  assert.deepEqual(area.arrowSquare("ArrowDown", { x: 3, y: 3 }, board), { x: 3, y: 4 });
+  assert.deepEqual(area.arrowSquare("ArrowRight", { x: 9, y: 3 }, board), { x: 9, y: 3 }, "off the right edge");
+  assert.deepEqual(area.arrowSquare("ArrowUp", { x: 0, y: 0 }, board), { x: 0, y: 0 }, "off the top");
+  assert.equal(area.arrowSquare("Enter", { x: 3, y: 3 }, board), null);
+  assert.equal(area.arrowSquare("toString", { x: 3, y: 3 }, board), null);
+});
+
 console.log(`hand-area: ${passed} tests passed`);

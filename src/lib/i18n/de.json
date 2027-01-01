@@ -12191,6 +12191,7 @@
     "only out of the caster's sight; off the board, after its first turn": "nur außerhalb der Sicht des Zaubernden; vom Spielfeld, nach seinem ersten Zug",
     "to {square}": "nach {square}",
     "Tap another square to go there instead.": "Tippe auf ein anderes Feld, um stattdessen dorthin zu gehen.",
+    "Arrow keys on the board pick a square, Enter takes it.": "Mit den Pfeiltasten wählst du auf dem Spielfeld ein Feld, Enter übernimmt es.",
     "Tap the square to move to.": "Tippe auf das Feld, zu dem du dich bewegen willst.",
     "{feature} +{dice}{type} on the first hit this turn.": "{feature} +{dice}{type} beim ersten Treffer in diesem Zug.",
     "It is the enemy's turn, not {name}'s. Off their own turn a character can only use their reaction. What they declared waits for their turn.": "Der Feind ist am Zug, nicht {name}. Außerhalb des eigenen Zugs kann ein Charakter nur seine Reaktion nutzen. Was angesagt wurde, wartet auf den eigenen Zug.",

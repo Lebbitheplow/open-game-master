@@ -11865,6 +11865,7 @@
     "only out of the caster's sight; off the board, after its first turn": "只能在施法者视线之外；离开棋盘，且在其第一个回合之后",
     "to {square}": "到 {square}",
     "Tap another square to go there instead.": "点按另一个格子，改去那里。",
+    "Arrow keys on the board pick a square, Enter takes it.": "在棋盘上用方向键选择格子，按回车键确认。",
     "Tap the square to move to.": "点按要移动到的格子。",
     "{feature} +{dice}{type} on the first hit this turn.": "{feature} +{dice}{type}，本回合第一次命中。",
     "It is the enemy's turn, not {name}'s. Off their own turn a character can only use their reaction. What they declared waits for their turn.": "现在是敌方的回合，不是 {name} 的回合。不在自己的回合时，角色只能使用反应。他们声明的行动要等到自己的回合。",

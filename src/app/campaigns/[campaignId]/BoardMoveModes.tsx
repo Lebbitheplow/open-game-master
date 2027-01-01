@@ -165,6 +165,7 @@ export function BoardMoveHints({
   moves,
   onMode,
   areaHint,
+  keysHint,
   caught,
 }: {
   moveMode: MoveMode;
@@ -172,6 +173,8 @@ export function BoardMoveHints({
   moves: PlayerMapView["moves"];
   onMode: (mode: MoveMode) => void;
   areaHint: string | null | undefined;
+  // How a keyboard picks the square, for a screen that has one.
+  keysHint: string;
   caught: string[];
 }) {
   const t = useT();
@@ -191,6 +194,7 @@ export function BoardMoveHints({
         <p key={areaHint} className="animate-fade-up text-[11px] leading-4 text-amber-200/90">
           {areaHint}
           {caught.length ? <span className="text-stone-400"> {t("Catches {names}.", { names: caught.join(", ") })}</span> : null}
+          {keysHint ? <span className="text-stone-400 pointer-coarse:hidden"> {keysHint}</span> : null}
         </p>
       ) : null}
     </>

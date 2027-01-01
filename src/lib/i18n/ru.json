@@ -9319,6 +9319,7 @@
     "Tap the enemy.": "Нажмите на противника.",
     "Tap the map...": "Нажмите на карту...",
     "Tap the same tile again to move there. Tap another to change course, or press Esc.": "Нажмите эту клетку ещё раз, чтобы переместиться туда. Нажмите другую для изменения маршрута или Esc для отмены.",
+    "Arrow keys on the board pick a square, Enter takes it.": "Стрелки на поле выбирают клетку, Enter подтверждает выбор.",
     "Tap the square to move to.": "Нажмите на клетку, в которую хотите переместиться.",
     "Tap the tile it appears on": "Нажмите на клетку, где появится объект",
     "Tap the tile it appears on. No path, no movement spent.": "Нажмите клетку, на которой он должен появиться. Маршрут не строится, перемещение не расходуется.",

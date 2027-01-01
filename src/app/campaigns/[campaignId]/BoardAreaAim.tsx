@@ -10,6 +10,7 @@ import {
   SQUARE_PICKED_EVENT,
   SQUARE_REQUEST_EVENT,
   areaCells,
+  boardAimOf,
   hoverPick,
   nextPick,
   pickHint,
@@ -66,9 +67,8 @@ export function useAreaAim(view: PlayerMapView, canDirect: boolean, hover: { x: 
   useEffect(() => {
     const onHandAim = (event: Event) => {
       const detail = (event as CustomEvent<HandAimDetail>).detail;
-      if (canDirect) return;
-      if (detail?.active && detail.cardId && detail.area) {
-        const area = detail.area;
+      const area = boardAimOf(detail?.area, canDirect);
+      if (detail?.active && detail.cardId && area) {
         const cardId = detail.cardId;
         // A target chip pressed with an area card raised (Fireball at Goblin
         // 2) centres the area on that creature, or points it at them, as a
@@ -99,7 +99,7 @@ export function useAreaAim(view: PlayerMapView, canDirect: boolean, hover: { x: 
     window.addEventListener(HAND_AIM_EVENT, onHandAim);
     window.addEventListener(SQUARE_REQUEST_EVENT, onRequest);
     // A board opened after the card was raised asks for it again.
-    if (!canDirect) window.dispatchEvent(new Event(HAND_AIM_ASK_EVENT));
+    window.dispatchEvent(new Event(HAND_AIM_ASK_EVENT));
     return () => {
       window.removeEventListener(HAND_AIM_EVENT, onHandAim);
       window.removeEventListener(SQUARE_REQUEST_EVENT, onRequest);

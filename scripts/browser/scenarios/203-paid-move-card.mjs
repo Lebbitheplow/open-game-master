@@ -5,7 +5,9 @@
 // Transposition (the creature swapped with), Crescent Moon and Misty Wanderer
 // (the holder's square, and who comes). Raised, each card offers the one ally
 // in its reach and not the one out of it; played, one line carries the
-// creature and the square. Desktop and phone, night and day.
+// creature and the square. Desktop and phone, night and day. The GM's own
+// hero picks the same way, and on a desktop one row takes its square from the
+// keyboard: the card does not go without it, so every seat has to reach it.
 import { check, eventually, sleep, untilStill } from "../lib.mjs";
 
 const visible = (locator) => locator.locator("visible=true");
@@ -13,7 +15,8 @@ const visible = (locator) => locator.locator("visible=true");
 // `card`: how its label starts. `option`: the pick the move belongs to, on a
 // card that has several. `to`: the square tapped, or none for the swap.
 const ROWS = [
-  { row: "telekinetic", card: "Telekinetic Movement", needsAim: true, to: [6, 5] },
+  { row: "telekinetic", card: "Telekinetic Movement", needsAim: true, to: [6, 5], keys: true },
+  { row: "gm", card: "Telekinetic Movement", needsAim: true, to: [6, 5], runs: true },
   { row: "hiddenPaths", card: "Hidden Paths", option: /^\s*touch\s*$/i, needsAim: true, to: [4, 6] },
   { row: "benign", card: "Benign Transposition", needsAim: true, to: null },
   { row: "crescent", card: "Lunar Phenomenon", needsAim: false, to: [9, 3] },
@@ -25,7 +28,7 @@ export default {
   viewports: ["desktop", "phone"],
   async run(t) {
     const { page, root, ids, viewport } = t;
-    for (const { row, card: label, option, needsAim, to } of ROWS) {
+    for (const { row, card: label, option, needsAim, to, keys, runs } of ROWS) {
       const table = ids.paidMoveTables[row][viewport];
       await t.open(`/campaigns/${table.id}`);
       const bottom = (name) => visible(page.locator(`${root}nav.cine-bottombar button, ${root}button, ${root}[role="tab"]`).filter({ hasText: name }));
@@ -97,7 +100,16 @@ export default {
         // (a player's movement range) has a square of the same tile.
         const square = board().locator(`rect[data-tile-x="${to[0]}"][data-tile-y="${to[1]}"]`).last();
         await eventually(() => square.count(), { timeoutMs: 30_000, label: `${row}: the square (${to}) on the board` });
-        await t.tap(square);
+        if (keys && !t.touch) {
+          // From the holder at (3,3): three right, two down, and Enter.
+          await board().focus();
+          for (const key of ["ArrowRight", "ArrowRight", "ArrowRight", "ArrowDown", "ArrowDown"]) await page.keyboard.press(key);
+          await eventually(() => page.evaluate((spot) => [...document.querySelectorAll('[aria-live="polite"]')].some((line) => (line.textContent ?? "").startsWith(spot)), `(${to[0]}, ${to[1]})`), { label: `${row}: the square the keys reached is said` });
+          await t.shot(`${row}-keys`);
+          await page.keyboard.press("Enter");
+        } else {
+          await t.tap(square);
+        }
         await sleep(500);
         await t.shot(`${row}-square`);
         await toTable();
@@ -112,8 +124,9 @@ export default {
       const sent = new RegExp(`I use [^.]*Bram Near${to ? `[^.]*\\(${to[0]},\\s*${to[1]}\\)` : ""}`);
       await eventually(() => page.evaluate((source) => new RegExp(source).test(document.body.textContent ?? ""), sent.source), { timeoutMs: 30_000, label: `${row}: the play posted with its creature${to ? ` and (${to})` : ""}` });
       await eventually(async () => !(await aimBar().count()), { label: `${row}: the aim bar closed after the play` });
-      const after = await where();
-      check(JSON.stringify(after) === JSON.stringify(before), `${row}: a token moved before the GM took the play: ${JSON.stringify(after)}`);
+      // A GM's own play waits for nobody: the friend stands on the square.
+      const wanted = JSON.stringify(runs ? { ...before, near: to } : before);
+      await eventually(async () => JSON.stringify(await where()) === wanted, { label: `${row}: the tokens stand at ${wanted}` });
       await untilStill(page);
       await t.shot(`${row}-played`);
     }

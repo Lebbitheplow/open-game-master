@@ -3918,7 +3918,7 @@
     "lib/battlemap/area-shape.ts#partial": [["pattern",13,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["pattern",4,"how many cubes a spell's text lays and that they touch (\"up to ten 10-foot cubes\", \"adjacent\"), and on how many points it bursts, read from the spell's own prose, no record's name"]],
     "lib/battlemap/area-shape.ts#number": [["key",1,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
     "lib/battlemap/area-shape.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
-    "lib/battlemap/hand-area.ts#keyed": [["key",1,"a spell's damage type (engine vocabulary), keying the colour its blast is drawn in"]],
+    "lib/battlemap/hand-area.ts#keyed": [["key",1,"a spell's damage type (engine vocabulary), keying the colour its blast is drawn in"],["key",1,"arrowSquare: the keyboard key pressed, a fixed browser name"]],
     "app/campaigns/[campaignId]/BoardAreaAim.tsx#whole-single": [["key",1,"change detection, UI keys, ids, slugs, password confirmation, a saved selection (src/app: every site read)"]],
     "app/campaigns/[campaignId]/GiveStats.tsx#whole": [["identity",1,"a carried line by its whole name in the server's list of the sheet's own names"]],
     "app/workshop/homebrew/HomebrewPanel.tsx#whole-single": [["key",1,"the address's item name against the draft already opened from it"]],

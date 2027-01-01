@@ -12506,6 +12506,7 @@
     "only out of the caster's sight; off the board, after its first turn": "yalnızca büyüyü yapanın görüş alanı dışında; ilk sırasından sonra tahta dışında",
     "to {square}": "{square} karesine",
     "Tap another square to go there instead.": "Oraya gitmek için başka bir kareye dokunun.",
+    "Arrow keys on the board pick a square, Enter takes it.": "Tahtada ok tuşları bir kare seçer, Enter onu onaylar.",
     "Tap the square to move to.": "Gitmek istediğiniz kareye dokunun.",
     "{feature} +{dice}{type} on the first hit this turn.": "Bu sıradaki ilk isabette {feature} +{dice}{type}.",
     "It is the enemy's turn, not {name}'s. Off their own turn a character can only use their reaction. What they declared waits for their turn.": "Sıra düşmanda, {name} karakterinde değil. Kendi sırası dışında bir karakter yalnızca tepkisini kullanabilir. Bildirdiği şey kendi sırasını bekler.",

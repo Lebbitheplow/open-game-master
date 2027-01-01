@@ -3645,11 +3645,15 @@ const paidMoveTables = {};
     crescent: { hero: { name: "Nyx Callow", class: "sorcerer", subclass: "Lunar Sorcery", level: 18 }, near: [4, 3], phase: "Crescent Moon" },
     misty: { hero: { name: "Tam Rill", class: "ranger", subclass: "Fey Wanderer", level: 15 }, near: [4, 3] },
   };
-  for (const [row, { hero, near, phase }] of Object.entries(rows)) {
+  // A GM who plays a character of their own: the same card at a table the
+  // lead runs, where the board took no square from the Hand.
+  rows.gm = { ...rows.telekinetic, runs: true };
+  for (const [row, { hero, near, phase, runs }] of Object.entries(rows)) {
     paidMoveTables[row] = {};
+    const gmId = runs ? world.owner.id : player.id;
     for (const viewport of ["desktop", "phone"]) {
       const title = `Paid Move Table (${row}, ${viewport})`;
-      const table = campaigns.createCampaign(player.id, {
+      const table = campaigns.createCampaign(gmId, {
         title,
         description: "A feature that moves a friend, and two friends.",
         theme: "high-fantasy",
@@ -3658,7 +3662,7 @@ const paidMoveTables = {};
         difficulty: "normal",
         gameSettings: { ttsEnabled: false, dmMode: "human" },
       });
-      const seated = campaigns.joinByInviteCode(world.owner.id, campaigns.getCampaignById(table.id).inviteCode);
+      const seated = campaigns.joinByInviteCode(runs ? player.id : world.owner.id, campaigns.getCampaignById(table.id).inviteCode);
       if ("error" in seated) {
         throw new Error(`could not seat the lead at ${title}: ${seated.error}`);
       }
@@ -3666,7 +3670,7 @@ const paidMoveTables = {};
       const holder = sheets.createSheet(table.id, world.owner.id, hero.level, heroInput({ ...hero, maxHp: 60, abilities: { str: 14, dex: 14, con: 14, int: 16, wis: 16, cha: 16 } }));
       const nearAlly = sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Bram Near", class: "rogue", level: 3, maxHp: 24 }));
       const farAlly = sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Odo Far", class: "rogue", level: 3, maxHp: 24 }));
-      const asGm = { kind: "human", userId: player.id };
+      const asGm = { kind: "human", userId: gmId };
       if (phase) {
         const chosen = await invokeEngine(campaigns.getCampaignById(table.id), asGm, { name: "use_resource", args: { characterId: holder.id, resource: "Lunar Phase", variant: phase } });
         if (!chosen.ok) {
