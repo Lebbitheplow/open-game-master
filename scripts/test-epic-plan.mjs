@@ -129,7 +129,7 @@ const arcOf = (more = {}) =>
 
   // The GM never reads both orders. On this old plan she is on stage in the act in play.
   const both = renderArcPrompt(arc, undefined, { play: { met: [] } }).text;
-  assert.match(both, /^- Muriella Lightfoot \(MET; who they really are stays hidden until PART 4 OF THE MAIN QUEST\)/m);
+  assert.match(both, /^- Muriella Lightfoot \(MAY BE MET; who they really are stays hidden until PART 4 OF THE MAIN QUEST\)/m);
   assert.match(keptForNote(arc, "Muriella Lightfoot"), /The party may meet them now\. Who they really are stays hidden until part 4/);
   assert.match(both, /^Antagonist \(KEEP FOR ACT 5: until then heard of, never met\): Harbourmaster Teague/m);
   // Off stage she is kept, until the table meets her all the same.

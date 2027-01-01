@@ -3480,7 +3480,7 @@ export function renderArcPrompt(
       return "";
     }
     if (mark.met) {
-      return ` (MET; who they really are stays hidden until ${mark.until.toUpperCase()})`;
+      return ` (MAY BE MET; who they really are stays hidden until ${mark.until.toUpperCase()})`;
     }
     const said = ` (KEEP FOR ${mark.until.toUpperCase()}${meaning})`;
     meaning = "";

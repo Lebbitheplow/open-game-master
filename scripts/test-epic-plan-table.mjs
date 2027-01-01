@@ -1,6 +1,6 @@
 // What an epic's plan does at a table (arc run 2027-01-01), against the
-// database and a scripted model: a page of backstory made into facts once and
-// read by planner and GM, the company asked about at a chapter's end, and a
+// database and a scripted model: a page of backstory made into facts once for
+// the planners, the company asked about at a chapter's end, and a
 // re-plotted part that is against somebody who stands until its last act.
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
@@ -14,6 +14,8 @@ const { setStoryArc } = await import("../src/lib/db/campaigns.ts");
 const { patchSheet } = await import("../src/lib/db/sheets.ts");
 const { upsertCurrentLocation } = await import("../src/lib/db/locations.ts");
 const { getNpcByName, markNpcMet, setNpcAttitude, setNpcState, upsertNpc } = await import("../src/lib/db/npcs.ts");
+
+const { describeSheet } = await import("../src/lib/dm/prompt.ts");
 
 const model = await fakeModel();
 const text = (value) => JSON.stringify(value);
@@ -60,7 +62,7 @@ async function close(world, replies, summary) {
   return [...model.requests];
 }
 
-await test("A page of backstory is made into facts once, at a chapter's end, and the GM reads those with nobody left out.", async () => {
+await test("A page of backstory is made into facts once, at a chapter's end, for whoever plans; the GM reads the page whole.", async () => {
   const { world, hero } = await table();
   patchSheet(hero.id, { backstory: PAGE });
   const asked = await close(world, [{ heroes: [{ name: "Ilsabet Thorne", facts: FACTS }] }, NOTHING], "The ferry crossed.");
@@ -72,9 +74,11 @@ await test("A page of backstory is made into facts once, at a chapter's end, and
   model.script([reply({ text: "The fog sits low on the quay, and a bell counts somewhere inside it." })]);
   await model.turn(world, "I look about.", hero.id, hero.userId);
   const told = said(model.requests.at(-1));
-  assert.match(told, /Her brother Tobin took the reeve's coin/);
-  assert.match(told, /Saint Merrin/);
-  assert.doesNotMatch(told, /smell of wet oak/, "the page itself is not read beside them");
+  assert.ok(told.includes(PAGE), "every word their player wrote (issue 429)");
+  assert.doesNotMatch(told, /Her brother Tobin took the reeve's coin/, "and no second telling beside it");
+  const line = (options) => describeSheet(world.sheet(hero.id), "Kim", options).split("\n").find((entry) => entry.startsWith("  Backstory:"));
+  const { heroFacts } = world.campaign().storyArc;
+  assert.ok(line({ compact: true, heroFacts }).startsWith(`  Backstory: ${FACTS[0]} ${FACTS[1]}`), "where the prompt is short of room, its facts stand for its first lines");
   world.close();
 });
 
@@ -89,6 +93,7 @@ await test("At a chapter's end whoever stayed behind no longer travels with the 
   const vane = person("Mate Vane", "The Second Chance");
   const nell = person("Nell Harrow", "The Second Chance", { withParty: true });
   const wendel = person("Wendel Ash", "The Second Chance", { withParty: true });
+  const pell = person("Pell Ruddy", "The Second Chance", { withParty: true });
   const agent = person("Oswin Tarr", "The Second Chance", { withParty: true, custody: "captive", heldBy: "Ilsabet Thorne" });
   const brand = person("Corporal Brand", "Candlewick quay");
   const foe = person("Salt Kessla", "The Grey Passage");
@@ -101,14 +106,16 @@ await test("At a chapter's end whoever stayed behind no longer travels with the 
     { name: "Oswin Tarr", with: false, where: "the lock-up" },
     { name: "Corporal Brand", with: true, where: "" },
     { name: "Salt Kessla", with: true, where: "" },
+    { name: "Pell Ruddy", with: false, where: "Candlewick" },
     { name: "Somebody Else", with: true, where: "" },
   ];
-  const [asked] = await close(world, [{ ...NOTHING, company }], "The Second Chance made Threepenny by dusk. Mate Vane and the crew tied up. Salt Kessla watched from the Grey Passage.");
+  const [asked] = await close(world, [{ ...NOTHING, company }], "The Second Chance made Threepenny by dusk. Mate Vane and the crew tied up. Nell Harrow had kissed them goodbye in her lane, and Wendel Ash coughed. Salt Kessla watched from the Grey Passage.");
   assert.match(said(asked), /Travelling with the party, as the record has it: (?=.*Nell Harrow)(?=.*Wendel Ash).*\./);
   assert.equal(vane().location, "Threepenny quay", "the crew is not left behind in the last port");
   assert.equal(vane().state.withParty, false, "and is not made to fight ashore");
   assert.deepEqual([nell().state.withParty, nell().location], [false, "Her lane in Candlewick"]);
   assert.equal(wendel().state.withParty, true, "an answer that cannot say where somebody stayed changes nothing");
+  assert.equal(pell().state.withParty, true, "and neither does one about somebody the chapter never named");
   assert.equal(agent().state.withParty, true, "a prisoner's keeper is on their own record");
   assert.equal(brand().location, "Candlewick quay", "the chapter never named him");
   assert.equal(foe().location, "The Grey Passage");

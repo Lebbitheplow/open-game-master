@@ -32,6 +32,9 @@ export function settleCompany(campaignId: string, company: ArcDelta["company"], 
     if (!npc || npc.companionSheetId || npc.archived || npc.state.condition === "dead" || npc.state.custody === "captive") {
       continue;
     }
+    if (![npc.name, ...npc.aliases].some((name) => containsPhrase(chapterText, name))) {
+      continue;
+    }
     if (!entry.with) {
       if (npc.state.withParty && entry.where && !containsPhrase(entry.where, "party")) {
         setNpcState(npc.id, { ...npc.state, withParty: false });
@@ -40,8 +43,7 @@ export function settleCompany(campaignId: string, company: ArcDelta["company"], 
       }
       continue;
     }
-    const named = [npc.name, ...npc.aliases].some((name) => containsPhrase(chapterText, name));
-    if (!npc.state.withParty && npc.metAt && npc.attitude !== "hostile" && named && here && textKey(npc.location) !== textKey(here)) {
+    if (!npc.state.withParty && npc.metAt && npc.attitude !== "hostile" && here && textKey(npc.location) !== textKey(here)) {
       setNpcPlace(npc.id, { location: here });
       moved.push(npc.name);
     }

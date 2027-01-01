@@ -1178,9 +1178,9 @@ function sheetLines(sheet: CharacterSheet, playedBy: string, options: DescribeSh
     // Whole: the builder promises the DM weaves it in, and a god, a rival or
     // a lost sibling sits as often in its last lines as its first (issue
     // #429: the first 400 characters of 2,000 used to be all the DM saw).
-    // A long one as its facts (hero-facts-logic.ts), which lose nobody it names.
-    const told = heroTold(sheet.backstory, options.heroFacts);
-    stands(`  Backstory: ${options.compact ? cutForRoom(told, COMPACT_TEXT_CHARS.backstory) : told}`);
+    // Where there is no room for the whole of a long one, its facts
+    // (hero-facts-logic.ts) lose less than its first lines do.
+    stands(`  Backstory: ${options.compact ? cutForRoom(heroTold(sheet.backstory, options.heroFacts), COMPACT_TEXT_CHARS.backstory) : sheet.backstory}`);
   }
   const personality = personaLine(sheet.persona);
   if (personality) {
