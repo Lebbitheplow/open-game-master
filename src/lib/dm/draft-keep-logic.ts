@@ -39,12 +39,20 @@ const PARAGRAPH = /\n[ \t]*\n+/;
 // rest, so it is the long words a draft is known again by.
 const MEANING_CHARS = 5;
 // The final narration tells the draft again when it holds this share of the
-// draft's own long words: nothing of that draft comes back. Measured on the
-// 33 drafts the arc run of 2026-12-26 took back (scripts/test-draft-keep.mjs
-// holds the cases): the retellings shared 0.42 and more, the replies that
-// went on from the hidden draft 0.32 and less, and the two between (0.38 and
-// 0.40) had each dropped an answer the players were owed.
+// draft's own long words. Measured on the 33 drafts the arc run of 2026-12-26
+// took back (scripts/test-draft-keep.mjs holds the cases): the retellings
+// shared 0.42 and more, the replies that went on from the hidden draft 0.32
+// and less, and the two between (0.38 and 0.40) had each dropped an answer
+// the players were owed.
 const DRAFT_RETOLD = 0.4;
+// A retelling may still drop a paragraph, and one that is retold is retold in
+// one place: its words stand together in one passage of the final narration.
+// One whose words are only scattered over that narration, the names and the
+// place the whole scene shares, was dropped. Sea-rope sent back for a strand
+// nobody had granted came back as its last paragraph alone, and the rite it
+// was won in was lost (full epic run 2027-01-01, #9): the two paragraphs of
+// that rite held 0.26 and 0.29 in one passage, those retold in other words 0.36 and more.
+const PASSAGE_RETOLD = 0.33;
 // A paragraph of a draft that was not told again as a whole is, when the
 // final narration holds this share of its long words.
 const PARAGRAPH_RETOLD = 0.5;
@@ -207,10 +215,11 @@ export function keptOfDraft(draft: SetAsideDraft, finalText: string, rolled: Rea
     // all of it goes, not the number alone.
     return !names(paragraph, draft.ruledFor) && !madeUpDice(paragraph, rolled) && meaningOf(paragraph).length >= MIN_PARAGRAPH_WORDS;
   });
-  if (!eligible.length || sharedWith(eligible.join("\n\n"), told) >= DRAFT_RETOLD) {
-    return [];
-  }
-  return eligible.filter((paragraph) => sharedWith(paragraph, told) < PARAGRAPH_RETOLD);
+  const retold = eligible.length > 0 && sharedWith(eligible.join("\n\n"), told) >= DRAFT_RETOLD;
+  const passages = retold ? paragraphsOf(finalText).map((passage) => new Set(meaningOf(passage))) : [];
+  return eligible.filter(
+    (paragraph) => sharedWith(paragraph, told) < PARAGRAPH_RETOLD && !passages.some((passage) => sharedWith(paragraph, passage) >= PASSAGE_RETOLD),
+  );
 }
 
 // The turn's narration parts with what its set-aside drafts still hold put
