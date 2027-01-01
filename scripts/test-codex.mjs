@@ -451,14 +451,19 @@ await check("a long record is read in one pass, and again only from where it sto
   const started = performance.now();
   const first = codex.readCodex(world.campaign(), gm);
   const full = performance.now() - started;
+  // A passage already read is reworded behind the codex's back: a read that
+  // went over the record again would see it. Timed against the first read
+  // instead, this failed on a busy Windows runner.
+  const read = messages.listRecentMessages(campaignId, 1)[0];
+  getDatabase().prepare(`UPDATE campaign_messages SET content = ? WHERE id = ?`).run("Toby Reed waves from the road.", read.id);
   say("dm", "Marla Venn again.");
-  const again = performance.now();
   const second = codex.readCodex(world.campaign(), gm);
-  const incremental = performance.now() - again;
-  const count = (list) => list.entries.find((entry) => entry.id === marla.id).seen.last.seq;
-  assert.ok(count(second) > count(first));
+  const lastSeen = (list, name) => list.entries.find((entry) => entry.name === name)?.seen?.last?.seq ?? 0;
+  assert.ok(lastSeen(second, "Marla Venn") > lastSeen(first, "Marla Venn"));
   assert.ok(full < 5_000, `a full read took ${Math.round(full)} ms`);
-  assert.ok(incremental < full, "the second read starts where the first stopped");
+  assert.equal(lastSeen(second, "Toby Reed"), lastSeen(first, "Toby Reed"), "the second read starts where the first stopped");
+  codex.forgetCodexScan(campaignId);
+  assert.equal(lastSeen(codex.readCodex(world.campaign(), gm), "Toby Reed"), read.seq, "a read from the start sees it");
 });
 
 world.close();
