@@ -105,6 +105,7 @@ import { swallowActionOf } from "@/lib/dm/swallow-logic";
 import { sizeRank } from "@/lib/bestiary/enemy-numbers";
 import { sheetSize } from "@/lib/srd";
 import { fittedText } from "@/lib/dm/fitted-text";
+import { reactionsAtHit, type Met } from "@/lib/dm/reaction-at-hit";
 import { cloudRuneAtHit, landTurnedBlow } from "@/lib/dm/cloud-rune";
 import { chargeAttackOf, chargeBonusOf } from "@/lib/dm/charge-logic";
 import { chargeAfterHit, chargeForHit, enemyRunFeet, withChargeDice } from "@/lib/dm/enemy-charge";
@@ -1003,9 +1004,11 @@ function attackRoutine(
     const natCrit = hitOutcome.crit === "nat20";
     const hit = hitOutcome.crit !== "nat1" && (natCrit || hitOutcome.total >= targetAc());
     // Adamantine Armor turns a critical hit into a normal one (srd/armor.ts).
-    const crit = (natCrit || (hit && odds.autoCrit)) && !wornArmorTurnsCrits(target.equipment ?? []) && !authored.noCrit;
-    if (!hit) {
-      hitLog.swing(hitOutcome, targetAc(), { hit: false, crit: false, raw: 0, advantage, ranged, attack: attack.name });
+    const critOpen = !wornArmorTurnsCrits(target.equipment ?? []) && !authored.noCrit;
+    const critAsRolled = (natCrit || (hit && odds.autoCrit)) && critOpen;
+    // A swing that misses, as rolled or once a reaction turned it (`met`).
+    const misses = (met?: Met) => {
+      hitLog.swing(hitOutcome, targetAc(), { hit: false, crit: false, raw: 0, advantage, ranged, attack: attack.name, ...(met ? { met: met.log } : {}) });
       // Acid Arrow's miss still splashes its target (creature-spell-hit.ts).
       const splash = cast ? creatureSplash(campaign, turn, cast.use, standing, attack, target) : null;
       if (splash) {
@@ -1021,6 +1024,7 @@ function attackRoutine(
         hit: false,
         ...(hitOutcome.crit === "nat1" ? { fumble: true } : {}),
         ...(splash ? { damage: splash.taken, halfOnMiss: true } : {}),
+        ...(met?.told.length ? { reactions: met.told } : {}),
       });
       if (attackerPos && targetPos && !attackerPos.hidden) {
         publishFx(
@@ -1039,6 +1043,9 @@ function attackRoutine(
           }),
         );
       }
+    };
+    if (!hit) {
+      misses();
       return;
     }
 
@@ -1081,6 +1088,29 @@ function attackRoutine(
       swings.push(landTurnedBlow({ campaign, turn, encounter, attacker: standing, attack, taker: turned.taker, knight: turned.knight, expression, crit: turnedCrit, shrink: shrunk, flags, rolled: hitOutcome.total, sheets, sheetsById }));
       return;
     }
+
+    // The reactions to the hit, taken before its damage is rolled
+    // (reaction-at-hit.ts): Shield turns it, Uncanny Dodge waits for the blow.
+    const met = reactionsAtHit({
+      campaign,
+      turn,
+      encounter,
+      struck: getSheetById(target.id) ?? target,
+      attacker: { kind: "enemy", id: enemy.id, name: enemy.displayName },
+      attack: attack.name,
+      type: attack.type,
+      ranged,
+      flags,
+      roll: { outcome: hitOutcome, vsAc: targetAc(), advantage, crit: critAsRolled, critOnTwenty: critOpen && !odds.autoCrit },
+      swing: index,
+    });
+    if (!met.hit) {
+      misses(met);
+      return;
+    }
+    const crit = met.crit;
+    // A reaction that rolled the attack again left another d20.
+    const twenty = met.log.roll ? met.log.roll.natural === 20 : natCrit;
 
     // The charge this hit rides, once a turn, and its extra dice on the
     // blow (enemy-charge.ts).
@@ -1132,7 +1162,8 @@ function attackRoutine(
     const blow = blowByType(attack, damageOutcome, crit);
     // Sepulchral Aura and Numb to the Lash (genre-a-dark-fantasy-wards.ts).
     const warded = darkFantasyWeaponWard(encounter.id, standing.id, getSheetById(target.id) ?? target, attack, shrunk(Math.max(sized.floor, blow.amount)));
-    const dealt = warded.amount;
+    // What a reaction to the hit takes off the blow before it lands.
+    const dealt = met.landed({ amount: warded.amount, type: blow.type, parts: blow.parts ? scaledParts(blow.parts, warded.amount) : undefined });
     notes.push(...warded.notes);
     // A critical that came only from the target lying unconscious at 0 within
     // 5 ft (SRD 5.1) keeps the blow's ordinary damage too, read off the same
@@ -1145,14 +1176,14 @@ function attackRoutine(
     const asNormal = normalBlow
       ? { raw: shrunk(normalBlow.amount), ...(normalBlow.parts ? { parts: scaledParts(normalBlow.parts, shrunk(normalBlow.amount)) } : {}) }
       : undefined;
-    const ordinary = asNormal && !natCrit && struck.currentHp <= 0 && critOnlyWhileUnconscious(struck.conditions) ? asNormal : undefined;
+    const ordinary = asNormal && !twenty && struck.currentHp <= 0 && critOnlyWhileUnconscious(struck.conditions) ? asNormal : undefined;
     // A critical the natural 20 alone made keeps the blow without its doubled
     // dice too: a reaction that rolls the attack again at disadvantage
     // (Warding Flare, Shadowy Dodge, Protection) and keeps a lower roll that
     // still hits leaves an ordinary hit (last-hit.ts plainOfReroll).
-    const plain = asNormal && natCrit && !odds.autoCrit ? asNormal : undefined;
+    const plain = asNormal && twenty && !odds.autoCrit ? asNormal : undefined;
     // Any critical's normal figure, for Sentinel at Death's Door (last-hit.ts).
-    const normal = asNormal ? { ...asNormal, type: normalBlow?.type ?? "", from: dealt } : undefined;
+    const normal = asNormal ? { ...asNormal, type: normalBlow?.type ?? "", from: warded.amount } : undefined;
     // What the blow is made of for the target's defenses, kept with the hit
     // so a reaction's replay meets the same clauses (last-hit.ts flags).
     // Damage lands through the damage path: the ward, each type's defenses,
@@ -1173,7 +1204,7 @@ function attackRoutine(
     // takes it back (spell-retort.ts measureRetort).
     // A reaction that could still turn this swing into a miss holds an answer
     // that would slay the creature until the hit is settled (retort-wait.ts).
-    const waits = reactionCouldTurn(campaign.id, struck, { total: hitOutcome.total, natural20: natCrit, vsAc: targetAc(), melee: !ranged, attackerId: enemy.id });
+    const waits = reactionCouldTurn(campaign.id, struck, { total: met.log.roll?.total ?? hitOutcome.total, natural20: twenty, vsAc: targetAc(), melee: !ranged, attackerId: enemy.id, asked: met.log.asked });
     hitAny = true;
     everyHitTurnable &&= waits;
     const psychicBack = measureRetort(enemy.id, () => thoughtShieldBack(campaign, turn, struck, enemy.id, { amount: Math.min(dealt, 200), type: blow.type, parts: blow.parts ? scaledParts(blow.parts, dealt) : undefined, flags }, sheets, sheetsById, waits), (back) => (back.thoughtShield && !back.waiting ? ["Thought Shield"] : []));
@@ -1213,12 +1244,13 @@ function attackRoutine(
               ...(campaign.gameSettings.variantRules.powerfulCritical ? { powerful: true } : {}),
               ...(campaign.gameSettings.variantRules.criticalDamageMods ? { doubleFlat: true } : {}),
               attack: attack.name,
-              scale: blow.amount > 0 ? Math.min(1, dealt / blow.amount) : 1,
-              from: dealt,
+              scale: blow.amount > 0 ? Math.min(1, warded.amount / blow.amount) : 1,
+              from: warded.amount,
             },
           }
         : {}),
       flags,
+      met: met.log,
     });
     for (const type of attack.type.split("/")) {
       damageTypes.add(type);
@@ -1308,6 +1340,7 @@ function attackRoutine(
       hit: true,
       ...(crit ? { crit: true } : {}),
       damage: taken,
+      ...(met.told.length ? { reactions: met.told } : {}),
       ...(heldUp ? { heldUp } : {}),
       ...(typeof applied.resistance === "string" ? { resistance: applied.resistance } : {}),
       ...(byType ? { damageByType: byType } : {}),

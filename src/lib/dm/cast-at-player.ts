@@ -58,6 +58,7 @@ import { textKey } from "@/lib/language/text-logic";
 import { saveAgainst } from "@/lib/dm/roll-about";
 import { swallowCover } from "@/lib/dm/swallow";
 import { openLastHit } from "@/lib/dm/last-hit";
+import { reactionsAtHit } from "@/lib/dm/reaction-at-hit";
 import { tieToTurn } from "@/lib/dm/turn-tie";
 import { enemySpellPool } from "@/lib/dm/enemy-spell-pool";
 import { isConditionNamed, isNamed } from "@/lib/srd/feature-names";
@@ -336,6 +337,15 @@ function autoSpellAtPlayer(
   // A spell no creature cast is the roll of the source the GM named, else of
   // the spell itself. The hit's record below is handed the same value.
   const caster = use ? ({ kind: "enemy", id: use.enemy.id, name: use.enemy.displayName } as const) : castSource(cast.source, spell, cast.trap);
+  // "When you are ... targeted by the magic missile spell" (SRD 5.1, Shield):
+  // asked before its darts' damage is rolled (reaction-at-hit.ts).
+  const encounter = getActiveEncounter(campaign.id);
+  const met = use && encounter && isNamed(spell, "magic missile")
+    ? reactionsAtHit({ campaign, turn, encounter, struck: getSheetById(sheet.id) ?? sheet, attacker: { kind: "enemy", id: use.enemy.id, name: use.enemy.displayName }, attack: spell, type: cast.damageType ?? "force", ranged: true, flags: { magical: true, spell: true }, roll: null, swing: 0 })
+    : null;
+  if (met && !met.hit) {
+    return { ok: true, target: sheet.name, source, damage: 0, reactions: met.told, ...(use?.corrections.length ? { corrected: use.corrections } : {}) };
+  }
   const hitLog = openLastHit(campaign.id, sheet.id);
   const outcome = castDamage(campaign, turn, caster, spell, sheetTarget(sheet), { dice: cast.damage, type: cast.damageType });
   const shielded = isNamed(spell, "magic missile") && (getSheetById(sheet.id) ?? sheet).conditions.some((entry) => isConditionNamed(entry, "shielded"));
@@ -364,7 +374,7 @@ function autoSpellAtPlayer(
           sheetsById,
         ).result)
       : {};
-  hitLog.swing(outcome, 0, { hit: dealt > 0, crit: false, raw: dealt, advantage: "none", ...(cast.damageType ? { type: cast.damageType } : {}), ...(parts && dealt > 0 ? { parts } : {}), ranged: true, attack: spell, flags: { magical: true, spell: true } });
+  hitLog.swing(outcome, 0, { hit: dealt > 0, crit: false, raw: dealt, advantage: "none", ...(cast.damageType ? { type: cast.damageType } : {}), ...(parts && dealt > 0 ? { parts } : {}), ranged: true, attack: spell, flags: { magical: true, spell: true }, ...(met ? { met: met.log } : {}) });
   hitLog.close({
     attacker: caster,
     attack: spell,

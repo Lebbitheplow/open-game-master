@@ -1829,6 +1829,7 @@
     "lib/db/encounter-intents.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/db/encounter-intents.ts#partial": [["key",1,"intent kinds"]],
     "lib/db/encounter-view.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
+    "lib/db/encounter-view.ts#first": [["key",1,"the first swing of an attack that hit, whose asked reactions are kept when every other hit of it asked them too; no record is chosen by it"]],
     "lib/db/encounters.ts#keyed": [["key",2,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/db/encounters.ts#whole": [["key",1,"target refs"]],
     "lib/db/entity-attributes.ts#normalizer": [["key",1,"slugs, hosts, file names, ids, env values, display text, throttle keys, model ids (src/: every site read)"]],

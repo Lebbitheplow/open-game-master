@@ -2,7 +2,9 @@
 // stop for Flash of Genius on an ally's save: the button stands in
 // the fight for a character who holds a number, at a table whose turns the AI
 // GM plays, and the stop before a roll shows those numbers and sends what it
-// says. The rules are held by scripts/test-enforce-portent.mjs; this is the
+// says. A hit waits the same way for a reaction before its damage is rolled
+// (scripts/test-reaction-at-hit.mjs). The rules are held by
+// scripts/test-enforce-portent.mjs; this is the
 // button and the card where a player meets them, at phone width, by day and
 // by night, on the website and in the app.
 import { axeViolations, check, eventually, untilStill } from "../lib.mjs";
@@ -178,6 +180,66 @@ export default {
       await page.keyboard.press("Enter");
       await eventually(() => asked.length, { label: "the Flash of Genius choice sent" });
       check(asked[0].shift === true, `the choice sends itself (${JSON.stringify(asked[0])})`);
+    } finally {
+      await page.unroute(new RegExp(`/api/campaigns/${ids.campaignId}(\\?|$)`));
+      await page.unroute(/\/watch$/);
+    }
+
+    // ---- A hit, before its damage is rolled (reaction-at-hit.ts): the roll
+    // is shown and the damage is not, and Shield or no reaction answers it.
+    const say = { text: "{who}'s {attack} hits {target} ({total} to hit).", vars: { who: "Goblin 1", attack: "Club", target: "Bree Underbough", total: 14 } };
+    const hitLine = "Goblin 1's Club hits Bree Underbough (14 to hit).";
+    const hitStop = { ...pending, id: "hit-stand-in", detail: hitLine, reason: hitLine, watch: { line: hitLine, say, deadline: pending.watch.deadline, power: "reaction", choices: [{ name: "Shield" }] } };
+    await page.route(new RegExp(`/api/campaigns/${ids.campaignId}(\\?|$)`), async (route) => {
+      if (route.request().method() !== "GET") return route.continue();
+      const response = await route.fetch();
+      const body = await response.json();
+      body.pendingRolls = [hitStop];
+      await route.fulfill({ response, json: body });
+    });
+    const answered = [];
+    await page.route(/\/watch$/, async (route) => {
+      answered.push(route.request().postDataJSON());
+      await route.fulfill({ status: 200, json: { ok: true } });
+    });
+    try {
+      await t.open(`/campaigns/${ids.campaignId}`);
+      const shield = page.locator(`${root}button`).filter({ hasText: /^\s*Use Shield\s*$/ }).locator("visible=true");
+      if (!(await eventually(() => shield.count(), { timeoutMs: 5_000 }).catch(() => 0))) {
+        const tab = page.locator(`${root}button, ${root}[role="tab"]`).filter({ hasText: /^\s*table\s*$/i }).locator("visible=true");
+        if (await tab.count()) await t.tap(tab.first());
+      }
+      await eventually(() => shield.count(), { timeoutMs: 30_000, label: "Use Shield on the hit's card" });
+      await page.getByText(/roll initiative/i).locator("visible=true").first().waitFor({ state: "hidden", timeout: 20_000 }).catch(() => {});
+      await untilStill(page);
+      const group = `${root}[role="group"][aria-label="Take a reaction, or let it stand"]`;
+      // The line stands over the choices, in the card that holds both.
+      const words = await page.locator(group).locator("visible=true").first().locator("xpath=..").innerText();
+      check(words.includes(hitLine), `the card says the roll that hit: ${words}`);
+      check(!/damage/i.test(words), `and no damage, which nobody has rolled: ${words}`);
+      for (const button of [shield.first(), page.locator(group).getByRole("button", { name: "No reaction", exact: true }).first()]) {
+        const box = await button.boundingBox();
+        check((box?.height ?? 0) >= 40, `a finger-sized choice (${box?.height}px)`);
+      }
+      check(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "the card does not push the page sideways");
+      for (const [theme, name] of [["dark", "hit-stop"], ["light", "hit-stop-day"]]) {
+        await page.evaluate((value) => {
+          document.documentElement.dataset.theme = value;
+          document.documentElement.style.colorScheme = value;
+        }, theme);
+        await untilStill(page);
+        const axe = await axeViolations(page, group);
+        check(!axe.length, `axe on the hit's card (${theme}): ${axe.map((entry) => entry.id).join(", ")}`);
+        await t.shot(name);
+      }
+      await page.evaluate(() => {
+        document.documentElement.dataset.theme = "dark";
+        document.documentElement.style.colorScheme = "dark";
+      });
+      await shield.first().focus();
+      await page.keyboard.press("Enter");
+      await eventually(() => answered.length, { label: "the reaction sent" });
+      check(answered[0].shift === true, `Shield is sent as the stop's answer (${JSON.stringify(answered[0])})`);
     } finally {
       await page.unroute(new RegExp(`/api/campaigns/${ids.campaignId}(\\?|$)`));
       await page.unroute(/\/watch$/);

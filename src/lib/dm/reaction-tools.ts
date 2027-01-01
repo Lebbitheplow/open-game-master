@@ -50,6 +50,8 @@ import { reactionTimingOf, timingOfDoes, type ReactionTiming, spendsNoReaction }
 import { removeConditions } from "@/lib/dm/condition-logic";
 import { answerKey, answeredBy, attackerFoeId, cutBlow, freshLastHit, heaviestHit, heaviestRaw, hitIdOf, openHitAimed, openHits, plainOfReroll, reactedLate, rerollAttacker, withHitAim, type LastHit, type SwingRecord } from "@/lib/dm/last-hit";
 import type { RollAttacker } from "@/lib/db/rolls";
+import { textKey } from "@/lib/language/text-logic";
+import { askedKey, hitAnswer } from "@/lib/dm/at-the-hit";
 import { opportunity, reactionSpell } from "@/lib/dm/reaction-spells";
 import { actionReaction } from "@/lib/dm/feature-action-reaction";
 import { situationalAcAnswer } from "@/lib/dm/situational-ac";
@@ -349,8 +351,9 @@ function cuttingWords(ctx: Ctx): ToolResult {
   }
   const swing = record.swings[index];
   // Off the attack roll when that turns the hit into a miss (a natural 20
-  // hits whatever the total), otherwise off the damage.
-  const missed = swing.natural !== 20 && swing.total - die < swing.vsAc;
+  // hits whatever the total), otherwise off the damage. Words held back while
+  // the roll was theirs to answer (reaction-at-hit.ts) still answer the damage.
+  const missed = !swing.asked?.includes(askedKey("Cutting Words", sheet.id)) && swing.natural !== 20 && swing.total - die < swing.vsAc;
   const corrected = record.swings.map((entry, at) =>
     at !== index ? entry : missed ? { ...entry, hit: false, raw: 0 } : cutBlow(entry, die),
   );
@@ -579,6 +582,29 @@ function barsBeforeTheHit(campaign: Campaign, sheet: CharacterSheet, feature: st
     : spentSlotRefusal(sheet.name, sheet.spellcasting, { level: lowest, lowest, what: facts.name, withPact: true });
 }
 
+// A reaction to the hit itself that its player was offered before the damage
+// was rolled, and let go (reaction-at-hit.ts), is not theirs to take against
+// that hit once the damage is known. The call goes on against a hit nobody
+// was asked about, when one is open; with none it is refused.
+function stillOpen(campaign: Campaign, sheet: CharacterSheet, args: Args, sheets: CharacterSheet[], sheetsById: Map<string, CharacterSheet>): Args | ToolError {
+  const reaction = hitAnswer(campaign, sheet, args.feature);
+  if (!reaction || isNamed(reaction, "cutting words") || textKey(args.variant ?? "") === "save") {
+    return args;
+  }
+  const key = askedKey(reaction, sheet.id);
+  const holder = args.targetCharacterId ? (resolveSheetRef(args.targetCharacterId, sheets, sheetsById) ?? sheet) : sheet;
+  const hits = openHits(campaign.id, holder.id).filter((record) => record.swings.some((swing) => swing.hit));
+  const aimed = args.hit ? hits.filter((record) => hitIdOf(record) === args.hit || record.attacker.id === args.hit) : hits;
+  const letGo = (record: LastHit) => record.swings.every((swing) => !swing.hit || swing.asked?.includes(key));
+  if (!aimed.some(letGo)) {
+    return args;
+  }
+  const other = aimed.find((record) => !letGo(record));
+  return other
+    ? { ...args, hit: hitIdOf(other) }
+    : { error: `${sheet.name}'s player was offered ${reaction} as that attack hit, before its damage was rolled, and let it land. ${reaction} answers the hit, not the damage it dealt. Nothing was spent.`, refused: "rules" };
+}
+
 // How far a hit id the model sent may stray from an open hit's and still be
 // taken for a slip of it: the misses seen dropped one character of nine.
 // Two random ids this close are about one in a billion.
@@ -653,7 +679,12 @@ export function handleUseReaction(
       args = { ...args, targetCharacterId: aimed.characterId };
     }
   }
-  const aimedArgs = args;
+  const open = stillOpen(campaign, sheet, args, sheets, sheetsById);
+  if ("error" in open) {
+    return open;
+  }
+  const aimedArgs = open;
+  args = open;
   const result = withHitAim(args.hit ?? droppingHit(campaign, sheet, args, sheets, sheetsById), () => asReaction(sheet.id, () => useReaction(campaign, turn, sheet, aimedArgs, sheets, sheetsById)));
   // Taken against the enemies' pass after the engine began the reactor's
   // turn: it belongs before that turn (src/lib/dm/held-turn.ts).

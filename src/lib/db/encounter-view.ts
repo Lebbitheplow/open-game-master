@@ -336,6 +336,10 @@ export type PublicLastHit = {
   // still offered it; an older host sends names only.
   answered: string[];
   answeredBy?: string[];
+  // Reactions their players were offered as every hit of it landed, before the
+  // damage was rolled (last-hit.ts SwingRecord.asked): no card comes again for
+  // them. Absent when nobody was, or from an older host.
+  asked?: string[];
   // How the character stood as it landed: up or already at 0, and their
   // conditions then. A reaction that answers the hit is asked of them as
   // they stood (src/lib/dm/reaction-gate.ts), so a card for one the hit
@@ -420,6 +424,8 @@ function lastHitView(encounter: Encounter, record: LastHit, hidden: Set<string>,
   const critical = record.swings[heaviestHit(record.swings, (swing) => critTurnsNormal(record, swing))];
   const holder = record.source === "attack" ? getSheetById(record.characterId) : null;
   const onto = holder && holdsRedirect(holder) ? redirectTakers(encounter.campaignId, encounter, holder, { id: attackerId, name: record.attacker.name }) : null;
+  const landed = record.swings.filter((swing) => swing.hit);
+  const asked = (landed[0]?.asked ?? []).filter((key) => landed.every((swing) => swing.asked?.includes(key)));
   return {
     id: hitIdOf(record),
     characterId: record.characterId,
@@ -443,6 +449,7 @@ function lastHitView(encounter: Encounter, record: LastHit, hidden: Set<string>,
     ...(critical ? { crit: { attack: critical.attack ?? record.attack, damage: critical.raw } } : {}),
     answered: [...new Set(record.answered.map(answerLabel))],
     answeredBy: record.answered,
+    ...(asked.length ? { asked } : {}),
     stood: { up: record.before.currentHp > 0, conditions: record.before.conditions },
   };
 }

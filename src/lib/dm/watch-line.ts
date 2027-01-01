@@ -38,6 +38,10 @@ export const WATCH_LINES = {
   move: "{who} is about to move.",
   // A reaction's stop before a creature's spell (reaction-stop.ts).
   casting: "{who} is casting {spell}.",
+  // A reaction's stop at a hit, before its damage (reaction-at-hit.ts).
+  hit: "{who}'s {attack} hits {target} ({total} to hit).",
+  criticalHit: "{who}'s {attack} hits {target}: a critical hit.",
+  missiles: "{who}'s {attack} is about to strike {target}.",
 } as const;
 
 // A sentence in both shapes: the English line every reader had, and the

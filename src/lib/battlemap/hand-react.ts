@@ -49,6 +49,8 @@ import { LUCK_POINTS, resourceDef } from "@/lib/srd/class-resources";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { findNamed, textKey } from "@/lib/language/text-logic";
 import { vowedFoe } from "@/lib/srd/vow-of-enmity";
+import { defensiveDuelistBonus } from "@/lib/srd/feat-combat";
+import { proficiencyBonusOf } from "@/lib/srd/proficiency";
 import { choiceIn, holdsFeature, isConditionNamed, isNamed } from "@/lib/srd/feature-names";
 import { pluralOf, translate } from "@/lib/messages-logic";
 
@@ -363,7 +365,10 @@ export function reactionCards(
   const cards: HandCard[] = [];
   // By this holder, or by anyone on a key that names no holder (an older
   // record, or a host that sends names only).
+  // Or let go as it hit, before the damage was known (reaction-at-hit.ts):
+  // Cutting Words alone is still open then, for the damage.
   const answered = (hit: PublicLastHit, name: string) =>
+    (!isNamed(name, "cutting words") && wasAsked(sheet, hit, name)) ||
     (hit.answeredBy ?? hit.answered).some((entry) => textKey(entry) === textKey(name) || entry === `${textKey(name)}@${sheet.id}`);
   // A hit among several on its character tags its cards' ids; one hit keeps
   // the ids it always had.
@@ -458,7 +463,7 @@ export function reactionCards(
     // The words answer a roll against the bard as one against a friend: "a
     // creature that you can see within 60 feet of you".
     if (cutsWithWords(sheet, hit, unseenMap, feet)) {
-      feature(hit, "Cutting Words", prompt, cuttingRules(hit, t), "none", { range: reachLabel(CUTTING_WORDS_FT, t) });
+      feature(hit, "Cutting Words", prompt, cuttingRules(sheet, hit, t), "none", { range: reachLabel(CUTTING_WORDS_FT, t) });
     }
     if (hit.source === "attack") {
       if (holdsFeature(sheet, "uncanny dodge") && !hidden(unseenMap, hit.attackerId)) {
@@ -479,6 +484,12 @@ export function reactionCards(
             pickAny: 60,
           });
         }
+      }
+      // Defensive Duelist (feat-reactions.ts): a melee attack that hit them,
+      // with a finesse weapon in hand.
+      const duelist = hit.ranged ? null : defensiveDuelistBonus(sheet, proficiencyBonusOf(sheet));
+      if (duelist !== null) {
+        feature(hit, "Defensive Duelist", prompt, t("+{bonus} AC against the attack that hit: a swing the +{bonus} beats misses.", { bonus: duelist }));
       }
       // Lucky (src/lib/dm/feat-reactions.ts lucky): a luck point and no
       // reaction, so the card stays open once the reaction is spent.
@@ -737,8 +748,10 @@ function cutsWithWords(sheet: CharacterSheet, hit: PublicLastHit, unseen?: Unsee
   return holdsFeature(sheet, "cutting words") && (bardic?.max ?? 0) > (bardic?.used ?? 0) && Boolean(maker) && !hit.deafToWords && !hidden(unseen, maker ?? null) && inReach(feet, maker, CUTTING_WORDS_FT);
 }
 
-const cuttingRules = (hit: PublicLastHit, t: Translator) =>
-  hit.source === "attack" ? t("Spend a Bardic Inspiration die off the roll or the damage.") : t("Spend a Bardic Inspiration die off the damage.");
+const wasAsked = (sheet: CharacterSheet, hit: PublicLastHit, name: string) => Boolean(hit.asked?.includes(`${textKey(name)}@${sheet.id}`));
+
+const cuttingRules = (sheet: CharacterSheet, hit: PublicLastHit, t: Translator) =>
+  hit.source === "attack" && !wasAsked(sheet, hit, "Cutting Words") ? t("Spend a Bardic Inspiration die off the roll or the damage.") : t("Spend a Bardic Inspiration die off the damage.");
 
 // The reactions the character holds that answer a hit on an ally: Cutting
 // Words with a die left, Protection, and the subclass reactions for an ally.
@@ -749,7 +762,7 @@ export function allyReactions(asPlayed: CharacterSheet, hit: PublicLastHit, feet
   const sheet = formSees(asPlayed);
   if (formTakesFeatures(asPlayed)) return [];
   if (hit.characterId === sheet.id || !hit.hit) return [];
-  const words = cutsWithWords(sheet, hit, unseen, feet) ? [{ name: "Cutting Words", rules: cuttingRules(hit, t), range: reachLabel(CUTTING_WORDS_FT, t) }] : [];
+  const words = cutsWithWords(sheet, hit, unseen, feet) ? [{ name: "Cutting Words", rules: cuttingRules(sheet, hit, t), range: reachLabel(CUTTING_WORDS_FT, t) }] : [];
   if (hit.source !== "attack") return words;
   // Protection: "a creature you can see" attacks.
   const attackerSeen = !hidden(unseen, hit.attackerId);

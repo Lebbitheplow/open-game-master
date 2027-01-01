@@ -209,6 +209,17 @@ const enemyTurn = (calls, tail = "It is done.") => {
   world.say("system", "The goblins press in.");
   return startDmTurn(world.campaignId);
 };
+// A goblin the scripted reply gave nothing to do swings by the server's own
+// hand, on real dice. One that hits Kara asks the wizard before its damage is
+// rolled (reaction-at-hit.ts): let it stand, or it waits into the next test.
+const letHitsStand = async () => {
+  await settleQueue(world.campaignId);
+  for (let left = stops(); left.length; left = stops()) {
+    assert.ok(left.every((stop) => publicPendingRoll(stop).watch.power === "reaction"), JSON.stringify(left.map((stop) => stop.detail)));
+    for (const stop of left) assert.equal((await answer(stop.id, { pass: true })).status, 200);
+    await settleQueue(world.campaignId);
+  }
+};
 const toldLast = () => JSON.parse(model.requests.at(-1).messages.filter((message) => message.role === "tool").at(-1).content);
 
 await test("A Chronurgy wizard with no Portent can watch the fight; one with neither cannot.", async () => {
@@ -246,6 +257,7 @@ await test("An ally's save against a hazard stops; 'if it fails' rolls the failu
   assert.match(toldLast().chronalShift ?? "", /Tova used Chronal Shift: Kara rolled the save again, 20 against DC 12/);
   assert.equal(used(), 1);
   assert.ok(world.encounter().reactionsUsed.includes(wizard.id));
+  await letHitsStand();
 });
 
 await test("A roll that goes the wizard's way is not rolled again, and nothing is spent.", async () => {
@@ -258,6 +270,7 @@ await test("A roll that goes the wizard's way is not rolled again, and nothing i
   world.clearDice();
   assert.equal(toldLast().chronalShift, undefined);
   assert.equal(used(), 0);
+  await letHitsStand();
 });
 
 await test("An enemy's attack never stops for Chronal Shift: the reaction card answers a hit.", async () => {
@@ -290,6 +303,7 @@ await test("In an area the wizard picks whose save: 'if it succeeds' for a foe, 
   // DC 1: every save succeeds, so the chosen goblin's is rolled again.
   assert.match(toldLast().chronalShift ?? "", new RegExp(`${goblin2.displayName} rolled the save again`));
   assert.equal(used(), 1);
+  await letHitsStand();
 });
 
 // The save a monk's hit asks of the creature hit is thrown inside pc_attack
@@ -303,6 +317,7 @@ await test("A swing with Stunning Strike offers the creature's save against the 
   await answer(stop.id, { pass: true });
   await settleQueue(world.campaignId);
   assert.equal(used(), 0);
+  await letHitsStand();
 });
 
 // A contest's sides have no DC of their own: whether one went the wizard's
