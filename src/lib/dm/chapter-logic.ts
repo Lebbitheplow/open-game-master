@@ -54,13 +54,18 @@ export function shouldCloseChapter(
 // ends the moment.
 
 // What the table is in the middle of, most binding first.
-export type CloseHold = "fight" | "roll" | "question" | "aftermath" | "scene" | "rest";
+export type CloseHold = "fight" | "roll" | "posts" | "question" | "ambush" | "aftermath" | "scene" | "rest";
 
 export type TableMoment = {
   // A fight is running.
   fight: boolean;
   // A player still owes dice the story waits on.
   rollOwed: boolean;
+  // A player's move the GM has not told the outcome of.
+  postsOpen?: boolean;
+  // The party lies in wait, creeps up on somebody or holds an action back, and
+  // what it waits for has not come (heldBack below).
+  ambush?: boolean;
   // The GM handed the floor to named players and waits for their answer, or
   // its last line put a choice to the party.
   questionOpen: boolean;
@@ -75,11 +80,21 @@ export type TableMoment = {
 export function closeHold(moment: TableMoment): CloseHold | null {
   if (moment.fight) return "fight";
   if (moment.rollOwed) return "roll";
+  if (moment.postsOpen) return "posts";
   if (moment.questionOpen) return "question";
+  if (moment.ambush) return "ambush";
   if (moment.aftermath) return "aftermath";
   if (moment.sceneCutDue) return "scene";
   if (moment.restOpen) return "rest";
   return null;
+}
+
+// The newest round of players' posts: what the last narration answered, and
+// whatever came after it. Table talk in between is passed over by the caller.
+export function newestRound<Line extends { authorType: string }>(lines: readonly Line[]): Line[] {
+  const last = lines.findLastIndex((line) => line.authorType === "player");
+  const before = lines.slice(0, last + 1).findLastIndex((line) => line.authorType === "dm");
+  return lines.slice(before + 1, last + 1).filter((line) => line.authorType === "player");
 }
 
 // Whether a hold still keeps a chapter of this length open. A fight is held

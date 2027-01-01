@@ -11,6 +11,7 @@ import {
   beatCountsToward,
   closeHold,
   holdStands,
+  newestRound,
   shouldCloseChapter,
   shouldJudgeBeat,
   type TableMoment,
@@ -28,6 +29,11 @@ import { fallenPlannedBosses, planExhaustedArc, publishActEndCard } from "@/lib/
 import { judgeBeatCompleted } from "@/lib/dm/beat-judge";
 import { exchangesIn } from "@/lib/dm/story-evidence-logic";
 import { awaitingAnswer } from "@/lib/dm/story-evidence";
+import { currentCoordination } from "@/lib/dm/coordination";
+import { moveAwaitsTurn, OOC_PREFIX } from "@/lib/dm/ooc-question";
+import { holdsBack } from "@/lib/dm/story-words";
+import { listRollsSince } from "@/lib/db/rolls";
+import { rollSkill } from "@/lib/roll-parts";
 import { activeBeat } from "@/lib/dm/waypoint-logic";
 import { closeBeatsTickedOut, judgeWaypoints } from "@/lib/dm/waypoint-tick";
 import { hasHumanDm, narratorIsAi } from "@/lib/dm/viewer";
@@ -157,11 +163,31 @@ function tableMoment(campaign: Campaign): TableMoment {
   return {
     fight: read(() => Boolean(getActiveEncounter(campaignId))),
     rollOwed: read(() => listOpenPendingRolls(campaignId).length > 0),
+    postsOpen: narratorIsAi(campaign.gameSettings.dmMode) && !hasHumanDm(campaignSeats(campaign)) && read(() => moveAwaitsTurn(listRecentMessages(campaignId, 60))),
+    ambush: read(() => lyingInWait(campaign)),
     questionOpen: campaign.floor.mode === "spotlight" || read(() => awaitingAnswer(campaign)),
     aftermath: read(() => fightJustEnded(campaign)),
     sceneCutDue: read(() => Boolean(sceneCutDue(campaign, listRecentMessages(campaignId, 400)))),
     restOpen: read(() => Boolean(getClock(campaignId).shortRest?.ids.length)),
   };
+}
+
+// The party is setting a trap, creeping up on somebody or waiting with an
+// action in hand: a plan still being drafted, a Stealth check thrown for the
+// newest round of posts, or a post in it that says so. A full campaign
+// (2027-01-01) closed its first chapter as the party let itself down a rope into a
+// guarded building, and its second on "handaxe ready, first one through", with boots
+// already on the stair. The next round of posts that says nothing of the kind
+// lets go.
+function lyingInWait(campaign: Campaign): boolean {
+  if (currentCoordination(campaign.id)) {
+    return true;
+  }
+  const round = newestRound(listRecentMessages(campaign.id, 60).filter((message) => message.authorType !== "system" && !message.content.startsWith(OOC_PREFIX)));
+  return (
+    round.some((post) => holdsBack(post.content, campaign.gameSettings.tableLanguage)) ||
+    (round.length > 0 && listRollsSince(campaign.id, round[0].createdAt).some((roll) => roll.characterId !== null && roll.kind === "skill_check" && Boolean(rollSkill(roll, ["stealth"]))))
+  );
 }
 
 // A fight ended and the players have not posted since: what it came to is
@@ -283,12 +309,13 @@ export async function maybeCloseChapter(
   // at the end of the turn that ends the moment. The lead's own Close chapter
   // is their call and is not held.
   const hold = closeHold(tableMoment(campaign));
+  const limitsOfHold = { max: CHAPTER_MAX, fightOverrun: FIGHT_OVERRUN };
   // A story at its end asks its lead whether it stops here or goes on, once
   // the homecoming has had a few lines and never in the middle of a moment
   // (src/lib/dm/story-ending.ts).
   askEndingWhenDue(campaignId, hold !== null);
   if (!signals.manual) {
-    if (holdStands(hold, messageCount, { max: CHAPTER_MAX, fightOverrun: FIGHT_OVERRUN })) {
+    if (holdStands(hold, messageCount, limitsOfHold)) {
       if (process.env.DM_DEBUG) {
         console.log(`[dm-debug] chapter ${chapter.index}: messages=${messageCount} beatsDone=${pacing.beats}/${CHAPTER_BEATS} held open (${hold})`);
       }
@@ -366,6 +393,10 @@ export async function maybeCloseChapter(
     const refreshed = getCampaignById(campaignId);
     const nowExhausted = refreshed?.storyArc ? arcExhausted(refreshed.storyArc) : false;
     if (!shouldCloseChapter(messageCount, pacing.beats, nowExhausted, { ...limits, length })) {
+      return;
+    }
+    // The judge took its time, and the table may have moved meanwhile.
+    if (holdStands(closeHold(tableMoment(getCampaignById(campaignId) ?? campaign)), messageCount, limitsOfHold)) {
       return;
     }
   }

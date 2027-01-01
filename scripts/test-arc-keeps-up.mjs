@@ -116,7 +116,11 @@ function harrowmere(beats = {}) {
   assert.equal(closeHold({ ...quiet, sceneCutDue: true }), "scene");
   assert.equal(closeHold({ ...quiet, restOpen: true }), "rest");
   assert.equal(closeHold({ ...quiet, aftermath: true }), "aftermath", "a fight that ended with nobody having spoken since");
+  assert.equal(closeHold({ ...quiet, postsOpen: true }), "posts", "a move nobody has answered");
+  assert.equal(closeHold({ ...quiet, ambush: true }), "ambush");
   const limits = { max: 120, fightOverrun: 60 };
+  assert.equal(holdStands("ambush", 119, limits), true);
+  assert.equal(holdStands("ambush", 120, limits), false);
   assert.equal(holdStands(null, 500, limits), false);
   assert.equal(holdStands("fight", 120, limits), true, "the cap is where chapter 6 of the run was cut: a fight holds past it");
   assert.equal(holdStands("fight", 179, limits), true);
@@ -369,6 +373,8 @@ const { createSheetSchema } = await import("../src/lib/schemas/sheet.ts");
 const { insertCampaignMessage, listMessagesPage } = await import("../src/lib/db/messages.ts");
 const { listChapters, ensureOpenChapter } = await import("../src/lib/db/chapters.ts");
 const { createEncounter, endEncounter, insertEnemy } = await import("../src/lib/db/encounters.ts");
+const { insertRoll } = await import("../src/lib/db/rolls.ts");
+const { askedParts, checkParts } = await import("../src/lib/roll-parts.ts");
 const { openShortRestWindow } = await import("../src/lib/db/clock.ts");
 const { maybeCloseChapter: sealChapter } = await import("../src/lib/dm/chapter-close.ts");
 const { chapterUpkeepSettled } = await import("../src/lib/dm/chapter-upkeep.ts");
@@ -506,6 +512,35 @@ try {
     assert.equal(closed(game.id), 1, "a fight that runs half a chapter past the cap no longer holds it");
     endEncounter(undertow.id, "victory");
     ok("the size cap waits for a fight too, and only so long");
+  }
+
+  {
+    // The run's first two chapters: one closed as the party let itself down
+    // a rope into a guarded building, the Stealth checks just thrown, the
+    // other on a door they lay in wait behind.
+    const game = table("Held through an ambush", harrowmere());
+    play(game, 20);
+    fresh();
+    const lines = (post, told) => {
+      say(game.id, "player", post, game.sheetId);
+      if (told) say(game.id, "dm", told);
+    };
+    lines("Handaxe ready. First one through gets it.", "Boots on the stair, slow and heavy. They stop on the other side of the door.");
+    await maybeCloseChapter(game.id, { beatCompleted: true, beatGated: true });
+    assert.equal(closed(game.id), 0, "an action held back waits for what it was held for");
+    lines("Up the side of the hull, hand over hand.", "The rail is a hand's breadth above you.");
+    insertRoll({ campaignId: game.id, characterId: game.sheetId, requestedBy: "dm", kind: "skill_check", parts: askedParts("skill_check", checkParts({ skill: "stealth" })), dc: 12, result: { total: 15, rolls: [{ sides: 20, value: 15, kept: true }], expression: "1d20", modifier: 0 } });
+    await maybeCloseChapter(game.id, { beatCompleted: false });
+    assert.equal(closed(game.id), 0, "nor does it close between creeping up and being there");
+    await new Promise((resolve) => setTimeout(resolve, 3));
+    lines("I climb over the rail and look about me.");
+    await maybeCloseChapter(game.id, { beatCompleted: false });
+    assert.equal(closed(game.id), 0, "nor on a move nobody has answered");
+    say(game.id, "dm", "The deck is empty, and the lamp swings.");
+    say(game.id, "player", "(ooc) is this an ambush?", game.sheetId);
+    await maybeCloseChapter(game.id, { beatCompleted: false });
+    assert.equal(closed(game.id), 1, "table talk holds nothing, and what was earned stayed counted");
+    ok("a chapter is not closed on an ambush, a held action or a move still to be answered");
   }
 
   {

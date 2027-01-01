@@ -33,6 +33,7 @@ const wrong = (text, falls = DECK, language = "english") => wrongKills(text, fal
   assert.equal(wrong("Vesper tötete den Grey Oilskin Agent an der Reling.", DECK, "german").length, 1);
   assert.equal(wrong("Vesper a tué le Grey Oilskin Agent au bastingage.", DECK, "french").length, 1);
   assert.equal(wrong("Веспер стоит у борта. Vesper убила Grey Oilskin Agent.", DECK, "russian").length, 1);
+  assert.deepEqual(wrong("Hedda's handaxe took out the last crossbowman; Vesper killed the Grey Oilskin Agent with Fire Bolt; Jory's mockery finished the crew."), ["Vesper killed the Grey Oilskin Agent with Fire Bolt;"], "the others' deeds in the same list stand");
 
   for (const fine of [
     "Fen killed the Grey Oilskin Agent at the rail with an arrow.",

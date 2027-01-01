@@ -120,7 +120,8 @@ function strikes(clause: string, hero: string, foe: string, language: TableLangu
 export function wrongKills(text: string, falls: readonly Fall[], heroes: readonly string[], language: TableLanguage): Array<{ wrong: string; falls: Fall[] }> {
   const unknown = new Set(falls.filter((fall) => !fall.by).map((fall) => textKey(kindOf(fall.foe))));
   const known = falls.filter((fall) => !unknown.has(textKey(kindOf(fall.foe))));
-  return sentences(text).flatMap((sentence) => {
+  // A list of deeds set apart by semicolons is put right one at a time.
+  return sentences(text).flatMap((sentence) => sentence.match(/[^;]+;?/g) ?? []).flatMap((sentence) => {
     if (!saysFelled(sentence, language)) {
       return [];
     }
