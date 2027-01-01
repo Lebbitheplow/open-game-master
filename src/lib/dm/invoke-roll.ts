@@ -5,7 +5,8 @@
 // dead. There is one now. The model's call differs in three things only:
 // a parked roll remembers the tool call it answers, so the model can be
 // resumed with the result, the refusals are worded for a model, and a field
-// it leaves unnamed that the character's traits would read is asked for.
+// it leaves unnamed that the character's traits would read is taken from the
+// record (roll-fields.ts).
 // A roll an AI GM asked for here is marked so, on its record or on the card
 // dealt for it (`aiAsked` below, which every caller says): the mark is what
 // lets its total pay for a number that GM sends afterwards
@@ -39,7 +40,8 @@ import { countTowardGoal, GOAL_HINT } from "@/lib/dm/scene-goal";
 import { heldHelp } from "@/lib/dm/help-logic";
 import { heldInspiration } from "@/lib/dm/roll-riders";
 import { mergeAdvantage } from "@/lib/dm/condition-logic";
-import { askedFields, unnamedTraitFields } from "@/lib/dm/roll-feature-riders";
+import { fieldsTaken } from "@/lib/dm/roll-fields";
+import { takenNote } from "@/lib/dm/roll-fields-logic";
 import { lightHangsOnSense, senseInLight, senseTaken } from "@/lib/dm/notice-logic";
 import { lightOffers, rollerLight } from "@/lib/dm/place-light";
 import { dimLightSpares } from "@/lib/dm/dim-sight";
@@ -212,6 +214,16 @@ export function handleRequestRoll(
   // dropped in silence, a helped check rolled one d20 and nobody was told
   // (arc run 2026-12-26, F30).
   let claimNote: string | null = null;
+  // What the call left out and the server took from the record, for the answer.
+  const taken: string[] = [];
+  // A claim with its reason and no source is the ally it names helping, else a
+  // circumstance the server cannot see: the roll was sent back to be told
+  // which of the two.
+  if (turn.actor === "ai" && args.advantage && args.advantage !== "none" && args.advantageSource === undefined && args.advantageReason?.trim()) {
+    const byAlly = args.advantage === "advantage" && (args.kind === "skill_check" || args.kind === "ability_check") && alliesNamedIn(args.advantageReason, sheets).some((ally) => ally.id !== sheet?.id);
+    args = { ...args, advantageSource: byAlly ? "help" : "other" };
+    taken.push(`advantageSource ${args.advantageSource}`);
+  }
   const claimsHelp = turn.actor === "ai" && args.advantage === "advantage" && args.advantageSource === "help";
   if (turn.actor === "ai" && args.advantage && args.advantage !== "none") {
     if (claimsHelp && (args.kind === "skill_check" || args.kind === "ability_check")) {
@@ -243,7 +255,7 @@ export function handleRequestRoll(
   // What the answer says of a claim or a DC the server set aside, whichever
   // way the roll goes on (thrown here, or dealt to its player).
   const kept: { dcNote: string | null; senseNote: string | null; againstNote: string | null; rollerNote: string | null } = { dcNote: null, senseNote: null, againstNote: null, rollerNote };
-  const claimFields = () => ({ ...(claimNote ? { advantageNote: claimNote } : {}), ...(kept.dcNote ? { dcNote: kept.dcNote } : {}), ...(kept.senseNote ? { senseNote: kept.senseNote } : {}), ...(kept.againstNote ? { againstNote: kept.againstNote } : {}), ...(kept.rollerNote ? { rollerNote: kept.rollerNote } : {}) });
+  const claimFields = () => ({ ...(claimNote ? { advantageNote: claimNote } : {}), ...(kept.dcNote ? { dcNote: kept.dcNote } : {}), ...(kept.senseNote ? { senseNote: kept.senseNote } : {}), ...(kept.againstNote ? { againstNote: kept.againstNote } : {}), ...(kept.rollerNote ? { rollerNote: kept.rollerNote } : {}), ...(taken.length ? { taken: takenNote(taken) } : {}) });
   // The dead roll nothing: not a check, not a save, not initiative. A pet's
   // check is the pet's roll, its owner only named in characterId.
   if (sheet && !args.petName) {
@@ -482,17 +494,17 @@ export function handleRequestRoll(
   const extras = sheet
     ? { ...rollExtrasFor(campaign, sheet, args.kind), ...(seenIn ? { light: seenIn } : {}), ...(charmedTarget ? { charmedTarget } : {}), keepHeldDie: canWait || settles }
     : { encumbrance: campaign.gameSettings.variantRules.encumbrance };
-  // A trait of the character's that a field the model left unnamed would
-  // call on (src/lib/dm/roll-about.ts): it names the field, or 'none', before
-  // anything is rolled, so the trait is never lost to an omission.
+  // A trait of the character's may read a field the model left unnamed
+  // (src/lib/dm/roll-about.ts): the server takes it from the record, rolls,
+  // and the answer says what was taken (roll-fields.ts). The roll was sent
+  // back for it, and a ranger's every check took two calls (#4).
   const skillRow = args.kind === "skill_check" ? findSkill(textKey(args.skill ?? "").replace(/[\s-]+/g, "_")) : null;
   if (turn.actor === "ai" && sheet) {
-    const asked = unnamedTraitFields(sheet, args);
-    if (asked.length) {
-      return {
-        error: `${sheet.name} holds a trait this roll can call on. Name ${askedFields(asked)}, as the fiction is, and send the roll again. Nothing was rolled.`,
-        retry: true,
-      };
+    const light = "light" in extras ? extras.light : null;
+    const filled = fieldsTaken(campaign, getSheetById(sheet.id) ?? sheet, args, { opponent: gated.opponent, light });
+    if (filled) {
+      args = { ...args, ...(filled.fields as Partial<RollArgs>) };
+      taken.push(...filled.taken);
     }
     // The light they stand in decides a check by sight (SRD 5.1, Vision and
     // Light), which the engine reads only when the call names the sense: a
@@ -500,7 +512,6 @@ export function handleRequestRoll(
     // (finding K08).
     // The light answers it, and the result says what was taken
     // (notice-logic.ts senseInLight).
-    const light = "light" in extras ? extras.light : null;
     if (args.kind === "skill_check" && args.by === undefined && lightHangsOnSense(light, skillRow?.id, Boolean(dimLightSpares(sheet)))) {
       args = { ...args, by: senseInLight(light) };
       kept.senseNote = `${senseTaken(sheet.name, light)}${light === "dark" ? lightOffers(campaignId, sheet) : ""}`;

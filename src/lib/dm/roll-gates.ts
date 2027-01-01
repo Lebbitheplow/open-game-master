@@ -39,6 +39,7 @@ import { unknownEnemyRef } from "@/lib/dm/enemy-damage";
 import { effectOutcome } from "@/lib/dm/effect-tools";
 import { findSkill } from "@/lib/srd";
 import type { ToolError } from "@/lib/dm/tool-errors";
+import { groundHere } from "@/lib/dm/roll-fields";
 import { strictnessShift } from "@/lib/dm/safety-logic";
 import { dcForDifficulty } from "@/lib/srd/dc";
 import { nearestOpponent, trackedOpponent, unknownOpponent } from "@/lib/dm/tracked-opponent";
@@ -100,7 +101,8 @@ export function marchStealthProblem(
   if (!pace || pace === "slow" || getActiveEncounter(campaignId)) {
     return null;
   }
-  if (pace === "normal" && alone && stealthyAlone(alone.roller, alone.terrain, clock.marched ?? [])) {
+  // The land is the place's when the call names none (roll-fields.ts).
+  if (pace === "normal" && alone && stealthyAlone(alone.roller, alone.terrain ?? groundHere(campaignId)?.terrain, clock.marched ?? [])) {
     return null;
   }
   // The Wolf's aspect moves stealthily at a normal pace (authored "travel").

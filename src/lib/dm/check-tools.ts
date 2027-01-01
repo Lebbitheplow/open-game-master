@@ -7,7 +7,8 @@ import { dungeonDelverNotices, hasDungeonDelver } from "@/lib/srd/feat-combat";
 import { CHECK_KEY_PROPERTIES, named, NONE } from "@/lib/dm/roll-about";
 import { CHECK_KEY_FIELDS } from "@/lib/dm/roll-args";
 import { normalizeSkill } from "@/lib/dm/arg-coerce";
-import { askedFields, unnamedTraitFields } from "@/lib/dm/roll-feature-riders";
+import { fieldsTaken } from "@/lib/dm/roll-fields";
+import { hiddenThingIn, takenNote, type TakenFields } from "@/lib/dm/roll-fields-logic";
 import { z } from "zod";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getSheetById } from "@/lib/db/sheets";
@@ -288,23 +289,26 @@ export function handleGroupCheck(
   // The sense each participant's check was made by where the call named none.
   const sensed = new Map<string, "sight" | "hearing">();
   const senseNotes: string[] = [];
-  // A trait a participant holds that a field the model left unnamed would
-  // call on, asked for before anyone rolls, as request_roll asks
-  // (src/lib/srd/roll-keys.ts).
+  // A trait a participant holds may read a field the model left unnamed: the
+  // server takes it from the record for that participant, as request_roll
+  // does (src/lib/dm/roll-fields.ts).
+  const filled = new Map<string, TakenFields>();
+  const taken: string[] = [];
   if (turn.actor === "ai") {
-    const keyed = { kind, skill: args.skill, ability: args.ability, about: args.about, creature: args.creature, terrain: args.terrain, by: args.by } as RollArgs;
-    const holders = targets.map((sheet) => ({ sheet, gaps: unnamedTraitFields(getSheetById(sheet.id) ?? sheet, keyed) })).filter((entry) => entry.gaps.length);
-    if (holders.length) {
-      return {
-        error: `${holders.map((entry) => entry.sheet.name).join(" and ")} ${holders.length > 1 ? "hold" : "holds"} a trait this check can call on. Name ${askedFields(holders.flatMap((entry) => entry.gaps))}, as the fiction is, and send the check again. Nothing was rolled.`,
-        retry: true,
-      };
+    const keyed = { kind, skill: args.skill, ability: args.ability, about: args.about, creature: args.creature, terrain: args.terrain, by: args.by, reason: args.reason } as RollArgs;
+    for (const sheet of targets) {
+      const fresh = getSheetById(sheet.id) ?? sheet;
+      const took = fieldsTaken(campaign, fresh, keyed, { light: rollerLight(campaign.id, fresh, args.seenIn) });
+      if (took) {
+        filled.set(sheet.id, took.fields);
+        taken.push(...took.taken);
+      }
     }
     // The light a participant stands in decides a check by sight, read only
     // when the call names the sense (invoke-roll.ts asks request_roll alike).
     // The light answers it (notice-logic.ts senseInLight): in the dark a
     // group goes by ear, and in dim light by sight at disadvantage.
-    const unlit = args.by === undefined ? targets.filter((sheet) => lightHangsOnSense(rollerLight(campaign.id, getSheetById(sheet.id) ?? sheet, args.seenIn), args.skill, Boolean(dimLightSpares(sheet)))) : [];
+    const unlit = args.by === undefined ? targets.filter((sheet) => filled.get(sheet.id)?.by === undefined && lightHangsOnSense(rollerLight(campaign.id, getSheetById(sheet.id) ?? sheet, args.seenIn), args.skill, Boolean(dimLightSpares(sheet)))) : [];
     for (const sheet of unlit) {
       const light = rollerLight(campaign.id, getSheetById(sheet.id) ?? sheet, args.seenIn);
       sensed.set(sheet.id, senseInLight(light));
@@ -323,6 +327,7 @@ export function handleGroupCheck(
       creature: args.creature,
       terrain: args.terrain,
       by: args.by ?? sensed.get(sheet.id),
+      ...filled.get(sheet.id),
     } as unknown as RollArgs;
     // The dead take no part, and count as a failure for the group; so do
     // those who cannot act, at 0 hit points, asleep or turned to stone (SRD
@@ -390,6 +395,7 @@ export function handleGroupCheck(
     ...(ruling?.kept ? { dcNote: `rolled at DC ${ruling.dc}, not the ${ruling.kept.sent} sent: this is the same task as before ("${ruling.kept.prior.reason}"), and a repeated try keeps its DC. A task that has changed is told as the new task it is in reason.` } : {}),
     ...(sent.assumed && dc.dc === sent.dc ? { difficultyNote: sent.assumed } : {}),
     ...(senseNotes.length ? { senseNotes } : {}),
+    ...(taken.length ? { taken: takenNote(taken) } : {}),
     ...(means ? { means } : {}),
     note: passed
       ? `The group succeeds: ${successes} of ${results.length} made it, at least half. Narrate the shared success.`
@@ -492,16 +498,13 @@ export function handleCheckNotice(
   if (!targets.length) {
     return { error: "No valid characters to test; use characterIds from GAME STATE.", retry: true };
   }
-  // Dungeon Delver reads what the hidden thing is: a model's call that leaves
-  // it unnamed while a character tested holds the feat is asked for it, so
-  // the feat is never lost to an omission (as request_roll's fields are,
-  // src/lib/srd/roll-keys.ts).
-  const delvers = turn.actor === "ai" && sense !== "insight" && args.about === undefined ? targets.filter((sheet) => hasDungeonDelver(sheet)) : [];
-  if (delvers.length) {
-    return {
-      error: `${delvers.map((sheet) => sheet.name).join(" and ")} ${delvers.length > 1 ? "hold" : "holds"} a trait this check can call on. Name about: 'traps_and_secret_doors' or 'none', as the fiction is, and send the check again. Nothing was rolled.`,
-      retry: true,
-    };
+  // Dungeon Delver reads what the hidden thing is, and a model's call may
+  // leave it out while a character tested holds the feat: taken from the
+  // call's reason, as request_roll's fields are (roll-fields-logic.ts).
+  const delver = turn.actor === "ai" && sense !== "insight" && args.about === undefined && targets.some((sheet) => hasDungeonDelver(sheet));
+  const hiddenThing = delver ? hiddenThingIn(args.reason ?? "") : null;
+  if (hiddenThing) {
+    args = { ...args, about: hiddenThing };
   }
   // A creature that hides or lies sets the DC with its own roll (SRD 5.1,
   // Contests; src/lib/dm/roll-gates.ts); a tie keeps a hider hidden, and a
@@ -618,15 +621,15 @@ export function handleCheckNotice(
       shifts.push(`${sheet.name}: ${veiled}`);
     }
     // Dungeon Delver: advantage to notice a trap or a secret door.
-    const delver = sense !== "insight" && dungeonDelverNotices(fresh, named(args.about));
-    if (delver) {
+    const delving = sense !== "insight" && dungeonDelverNotices(fresh, named(args.about));
+    if (delving) {
       shifts.push(`${sheet.name}: Dungeon Delver, +5`);
     }
     const situational: AdvantageState[] = [
       ...(weather.disadvantage ? ["disadvantage" as const] : []),
       ...(sight.disadvantage ? ["disadvantage" as const] : []),
       ...(veiled ? ["disadvantage" as const] : []),
-      ...(delver ? ["advantage" as const] : []),
+      ...(delving ? ["advantage" as const] : []),
     ];
     const passive = passiveScore(campaign, fresh, sense, situational, args.by) + sight.shift;
     if (passive >= dc.dc) {
@@ -676,6 +679,7 @@ export function handleCheckNotice(
     ...(weather.note ? { weather: weather.note } : {}),
     ...(contest ? { contest: `${contest.name} rolled ${contest.skill} ${contest.total}${contest.answering ? ": that is the DC." : `; a tie keeps it hidden, so the DC is ${contest.dc}.`}` } : {}),
     ...(shifts.length ? { applied: shifts } : {}),
+    ...(hiddenThing ? { taken: takenNote([`about ${hiddenThing}`]) } : {}),
     ...(seenThrough.length ? { seenThrough } : {}),
     ...(ownStealth ? { ownStealth: OWN_STEALTH_NOTE } : {}),
     ...(shown.length ? { shown } : {}),
