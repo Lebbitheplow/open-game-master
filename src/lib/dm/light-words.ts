@@ -20,6 +20,24 @@ export function keepsDark(post: string): boolean {
   return says(spokenAside(post), NO_LIGHT);
 }
 
+// Asked, wished, planned or somebody else's to do is no light yet: "Should I
+// light a torch?", "I ask Fen to light a torch", "I light a torch if the lamp
+// dies". The storyteller answers those, and lights what is lit by use_item.
+const PLANNED =
+  /\b(?:if|unless|until|when|once|before|as\s+soon\s+as)\b|\b(?:should|could|would|can|might|may)(?:\s+[\w'’-]+){0,2}\s*$|\b(?:ready|readies|prepare|prepares|plan|plans|want|wants|ask|asks|tell|tells|wait|waits|waiting|offer|offers|need|needs|like)\b(?:\s+[\w'’-]+){0,4}\s+to\s*$/i;
+const ON_A_CONDITION = /^\s*,?\s*(?:if|unless|when|once|as\s+soon\s+as)\b/i;
+
+// The words of a post that light something as a deed, or null.
+function lighting(acts: string, pattern: RegExp): RegExpExecArray | null {
+  for (const sentence of acts.split(/(?<=[.!?;])\s+|\n/)) {
+    const found = /\?\s*$/.test(sentence) || !says(sentence, pattern) ? null : pattern.exec(sentence);
+    if (found && !PLANNED.test(sentence.slice(0, found.index)) && !ON_A_CONDITION.test(sentence.slice(found.index + found[0].length))) {
+      return found;
+    }
+  }
+  return null;
+}
+
 // Not "a candle-sized glow".
 const LIGHTS_NOUN = "(torch|lantern|lamp|candle)(?!-)";
 const LIGHTING = new RegExp(`\\b(?:light|lights|relight|relights|kindle|kindles|strike|strikes)\\s+(?:up\\s+)?(?:a|an|one|my|his|her|their|our|another|the)\\s+(?:[\\w-]+\\s+){0,2}?${LIGHTS_NOUN}\\b`, "i");
@@ -40,12 +58,12 @@ export function lightLit(post: string, party: readonly { id: string; name: strin
   for (const other of party) {
     const first = other.name.trim().split(/\s+/)[0]?.replace(/[^\p{L}\p{N}'’-]/gu, "") ?? "";
     const theirs = first.length >= 2 ? new RegExp(`\\b(?:light|lights|relight|relights)\\s+${first}['’]s\\s+${LIGHTS_NOUN}\\b`, "iu") : null;
-    const found = theirs && says(acts, theirs) ? theirs.exec(acts) : null;
+    const found = theirs ? lighting(acts, theirs) : null;
     if (found) {
       return { id: other.id, light: found[1].toLowerCase() };
     }
   }
-  const own = says(acts, LIGHTING) ? LIGHTING.exec(acts) : null;
+  const own = lighting(acts, LIGHTING);
   return own ? { id: writer, light: own[1].toLowerCase() } : null;
 }
 
@@ -64,14 +82,14 @@ export function magicLightHeld(posts: readonly string[]): boolean {
     if (says(acts, LIGHT_ENDED)) {
       return false;
     }
-    return held || says(acts, MAGIC_LIGHT);
+    return held || lighting(acts, MAGIC_LIGHT) !== null;
   }, false);
 }
 
 // Whether a post lights anything: a torch, the lantern overhead, a glow.
 export function lightPosted(post: string): boolean {
   const acts = spokenAside(post);
-  return says(acts, LIGHTING) || says(acts, MAGIC_LIGHT);
+  return lighting(acts, LIGHTING) !== null || lighting(acts, MAGIC_LIGHT) !== null;
 }
 
 // The sense a check's own reason names beside sight. Dim light costs a check

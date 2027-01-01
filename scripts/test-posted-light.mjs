@@ -25,6 +25,17 @@ await test("A post that lights a torch lights its writer's, or the one it names.
     ["I don't light a torch yet.", null],
     ["I cast Prestidigitation to light a candle-sized glow on my ring.", null],
     ["I hold the torch high.", null],
+    // Asked, planned or another's to do: nothing burns yet.
+    ["Should I light a torch?", null],
+    ["I could light a torch.", null],
+    ["If it gets dark I light a torch.", null],
+    ["I light a torch if the lamp dies.", null],
+    ["I get ready to light a torch.", null],
+    ["I ask Fen to light a torch.", null],
+    ["I wait for Fen to light a lantern.", null],
+    ["I can see nothing in here, so I light a torch.", { id: "h", light: "torch" }],
+    ["I stop on the stair to light a torch. Is anyone down there?", { id: "h", light: "torch" }],
+    ["I light a torch and see if the door is barred.", { id: "h", light: "torch" }],
   ]) assert.deepEqual(lightLit(post, party, "h"), light, post);
 });
 
@@ -51,6 +62,7 @@ await test("A glow made by magic is a light until somebody puts it out.", () => 
   assert.equal(magicLightHeld([glow, "I snuff the light and hold still."]), false);
   assert.equal(magicLightHeld(["I hold my ring light forward and watch past Fen."]), true);
   assert.equal(magicLightHeld(["I cast Shield.", "\"Hold your light up!\""]), false);
+  assert.equal(magicLightHeld(["Could I cast Light on my shield?"]), false);
 });
 
 await test("Dark is told by who stands in it, and a lamp far off does not lift it.", () => {
