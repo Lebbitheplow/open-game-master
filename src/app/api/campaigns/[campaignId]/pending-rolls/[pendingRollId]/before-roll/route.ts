@@ -3,9 +3,9 @@ import { forSeat, isErrorResponse, requireMember } from "@/lib/campaign-api";
 import { getPendingRoll, publicPendingRoll, setPendingAdvantage, setPendingCarry, setPendingCombatNote } from "@/lib/db/dm-turns";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
-import { reactionFreeFor } from "@/lib/dm/after-roll";
 import { spendFeatureUse } from "@/lib/dm/attack-onhit";
 import { BEFORE_ROLL_COUNTER, BEFORE_ROLL_FEATURES, OMEN_SIDES, ownBeforeRollChoices } from "@/lib/dm/before-roll-logic";
+import { canReactNow } from "@/lib/dm/chronal-shift";
 import { singleD20Expression } from "@/lib/dm/foretold-logic";
 import { refuseDuringBreak } from "@/lib/dm/table-break";
 import { markReactionUsed } from "@/lib/dm/turn-budget";
@@ -67,7 +67,7 @@ export async function POST(
   // Asked again as the button is pressed: the use, the reaction, the omen
   // and, for Restore Balance, the disadvantage the roll is about to have.
   const used = pending.carry?.before ?? [];
-  const offered = ownBeforeRollChoices(sheet, { kind: pending.kind, expression: pending.expression, reactionFree: reactionFreeFor(campaignId, sheet.id), used });
+  const offered = ownBeforeRollChoices(sheet, { kind: pending.kind, expression: pending.expression, reactionFree: canReactNow(campaignId, sheet), used });
   if (pending.attack || !offered.some((choice) => choice.id === use)) {
     return Response.json({ error: `${feature} is not on offer for this roll: it is spent, the reaction is, or the roll has nothing for it to change.` }, { status: 409 });
   }

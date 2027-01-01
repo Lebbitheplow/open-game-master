@@ -23,9 +23,9 @@ import { kindAndRoller } from "@/lib/db/rolls";
 import { beforeRollWords, ownBeforeRollChoices } from "@/lib/dm/before-roll-logic";
 import { recordRequestedSave } from "@/lib/dm/requested-save";
 import { afterRollOptions, canWaitOnRoll } from "@/lib/dm/after-roll-logic";
-import { allyChoicesFor, reactionFreeFor, rollsCanWait } from "@/lib/dm/after-roll";
+import { allyChoicesFor, rollsCanWait } from "@/lib/dm/after-roll";
 import { settleAllyHelp } from "@/lib/dm/ally-settle";
-import { noteShift, takeShift } from "@/lib/dm/chronal-shift";
+import { canReactNow, noteShift, takeShift } from "@/lib/dm/chronal-shift";
 import { takeFate } from "@/lib/dm/fate-turn";
 import { takeLineage } from "@/lib/dm/lineage-watch";
 import { LUCK_SPEND } from "@/lib/dm/roll-riders";
@@ -600,7 +600,7 @@ export function handleRequestRoll(
   // (before-roll-logic.ts, issue #908): both are chosen before the throw.
   // Not on initiative: the watch leaves it be (a ruling the maintainer has
   // still to make), and so does a wizard's own card.
-  const beforeOwn = canWait && fresh ? ownBeforeRollChoices(fresh, { kind: args.kind, expression: resolved.expression, reactionFree: reactionFreeFor(campaignId, fresh.id) }) : [];
+  const beforeOwn = canWait && fresh ? ownBeforeRollChoices(fresh, { kind: args.kind, expression: resolved.expression, reactionFree: canReactNow(campaignId, fresh) }) : [];
   const foretelling = canWait && fresh && args.kind !== "initiative" ? foretoldLeft(fresh).length > 0 || beforeOwn.length > 0 : false;
   // A save asked with a DC goes on record with the foe whose turn it is as
   // it lands (recordRequestedSave, below): a card that waits carries the
@@ -683,7 +683,7 @@ export function handleRequestRoll(
     const options = canWait && sheet && fresh
       // A luck point spent before the throw (luck: true) was this roll's one.
       ? [
-          ...afterRollOptions(fresh, { kind: args.kind, outcome, dc: args.dc ?? null, spent: resolved.spendInspiration?.split("|").includes(LUCK_SPEND) ? ["lucky"] : [], reactionFree: reactionFreeFor(campaignId, fresh.id), check: { skill: args.kind === "skill_check" ? rollSkill(flight) : null, tool: args.tool } }),
+          ...afterRollOptions(fresh, { kind: args.kind, outcome, dc: args.dc ?? null, spent: resolved.spendInspiration?.split("|").includes(LUCK_SPEND) ? ["lucky"] : [], reactionFree: canReactNow(campaignId, fresh), check: { skill: args.kind === "skill_check" ? rollSkill(flight) : null, tool: args.tool } }),
           ...allyChoicesFor(campaignId, fresh, { kind: args.kind, outcome, dc: args.dc ?? null, save: args.kind === "saving_throw" ? rollAbility(flight) : null }),
         ]
       : [];

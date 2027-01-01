@@ -12503,6 +12503,7 @@
     "Spells on them change it from {ac}.": "Üzerlerindeki büyüler bunu {ac} değerinden değiştirir.",
     "only out of the caster's sight; off the board, after its first turn": "yalnızca büyüyü yapanın görüş alanı dışında; ilk sırasından sonra tahta dışında",
     "to {square}": "{square} karesine",
+    "Tap ({x},{y}) again to confirm.": "Onaylamak için ({x},{y}) karesine yeniden dokunun.",
     "Tap another square to go there instead.": "Oraya gitmek için başka bir kareye dokunun.",
     "Arrow keys on the board pick a square, Enter takes it.": "Tahtada ok tuşları bir kare seçer, Enter onu onaylar.",
     "Tap the square to move to.": "Gitmek istediğiniz kareye dokunun.",

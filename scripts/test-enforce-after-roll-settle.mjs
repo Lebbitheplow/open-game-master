@@ -1074,7 +1074,7 @@ await check("Lucky on an agent's seat: a failed save a fresh d20 could carry, ne
   upAgain(mate);
 });
 
-await check("Chronal Shift on an agent's seat: the wizard's own failed save or death save is rolled again for a use and the reaction; never a check or an attack.", async () => {
+await check("Chronal Shift on an agent's seat: the wizard's own failed save is rolled again for a use and the reaction; never a check, an attack, or their own death save, since nobody unconscious has a reaction.", async () => {
   const revoke = asAgentSeat();
   await kit.endFight();
   world.patch(hero.id, { conditions: [], conditionMeta: {}, feats: [], ...SHIFT });
@@ -1090,8 +1090,8 @@ await check("Chronal Shift on an agent's seat: the wizard's own failed save or d
   assert.equal(used("sub_chronal_shift"), 0);
   await kit.endFight();
   revoke();
-  assert.deepEqual(dies(mate, SHIFT, [4, 12]), [1, 0], "a companion's death save");
-  assert.equal(used("sub_chronal_shift", mate), 1);
+  assert.deepEqual(dies(mate, SHIFT, [4, 12]), [0, 1], "a companion's own death save stands");
+  assert.equal(used("sub_chronal_shift", mate), 0);
   upAgain(mate);
 });
 

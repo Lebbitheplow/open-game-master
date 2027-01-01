@@ -344,6 +344,44 @@ await test("a group that openly serves the ruler and holds its town for it is no
   assert.equal(lawBook(secret.campaignId).standing(secret.crown.id, secret.guild.id).open, "enemy");
 });
 
+await test("the party drives out the garrison a group keeps for the ruler: both think less of the party", async () => {
+  const t = await table();
+  ruledBy(t.campaignId, t.vessen, t.crown);
+  tie(t.campaignId, group(t.guild), "serves", group(t.crown));
+  assert.ok(!("error" in changePlace(t.campaignId, { locationId: t.marrowgate.id, kind: "held", faction: t.guild.id, by: "gm" })));
+  const freed = changePlace(t.campaignId, { locationId: t.marrowgate.id, kind: null, by: "gm", cause: { kind: "party" } });
+  assert.ok(!("error" in freed), freed.error);
+  assert.deepEqual([t.standing(t.guild), t.standing(t.crown)], [-2, -2], JSON.stringify(freed.standing));
+  assert.ok(freed.standing.some((line) => /the Crown of Vessen moves to -2 .*drove their garrison out of Marrowgate/.test(line)));
+  // Handed to another: the ruler lost its town. Handed to the ruler's own: nothing.
+  const taken = await table();
+  ruledBy(taken.campaignId, taken.vessen, taken.crown);
+  tie(taken.campaignId, group(taken.guild), "serves", group(taken.crown));
+  assert.ok(!("error" in changePlace(taken.campaignId, { locationId: taken.marrowgate.id, kind: "held", faction: taken.guild.id, by: "gm" })));
+  assert.ok(!("error" in changePlace(taken.campaignId, { locationId: taken.marrowgate.id, kind: "held", faction: taken.court.id, by: "gm", cause: { kind: "party" } })));
+  assert.deepEqual([taken.standing(taken.court), taken.standing(taken.guild), taken.standing(taken.crown)], [2, -2, -2]);
+});
+
+// ---- whose law it is ----------------------------------------------------------
+
+await test("a companion reports to whose law it is: the occupier of a taken town, and the open ruler above a secret one", async () => {
+  const taken = await table();
+  ruledBy(taken.campaignId, taken.vessen, taken.crown);
+  tie(taken.campaignId, group(taken.crown), "enemy of", group(taken.court));
+  assert.equal(taken.mark(taken.court)?.status, "outlawed");
+  assert.ok(!("error" in changePlace(taken.campaignId, { locationId: taken.marrowgate.id, kind: "held", faction: taken.guild.id, by: "gm" })));
+  assert.equal(taken.mark(taken.court), null, "the Crown's warrant means nothing to the Guild");
+  assert.equal(taken.mark(taken.crown)?.status, "outlawed", "and the Crown's own are hunted there");
+  assert.equal((await taken.atrocity()).result.departed, "Left to report the party to the Salt Guild");
+  assert.deepEqual([taken.standing(taken.guild), taken.standing(taken.crown)], [-2, 0]);
+
+  const veiled = await table();
+  ruledBy(veiled.campaignId, veiled.vessen, veiled.crown);
+  ruledBy(veiled.campaignId, veiled.marrowgate, veiled.court, { veracity: "hidden" });
+  assert.equal((await veiled.atrocity()).result.departed, "Left to report the party to the Crown of Vessen");
+  assert.deepEqual([veiled.standing(veiled.crown), veiled.standing(veiled.court)], [-2, 0], "nobody there knows to go to the Court");
+});
+
 // ---- a war at the table -------------------------------------------------------
 
 await test("a war in play ends an alliance in that campaign only, kept as \"formerly allied with\"; a tie written after it wins again", async () => {

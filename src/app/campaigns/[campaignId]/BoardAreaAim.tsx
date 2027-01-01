@@ -51,7 +51,7 @@ export type AreaAimOverlay = {
 
 const pointOf = (layout: ZoneLayout | null) => (layout ? layout.cells.join(",") : "");
 
-export function useAreaAim(view: PlayerMapView, canDirect: boolean, hover: { x: number; y: number } | null) {
+export function useAreaAim(view: PlayerMapView, canDirect: boolean, hover: { x: number; y: number; tapped?: boolean } | null) {
   // pickHint's words (table.hand.area.*) read the interface's language, like
   // every other translator-taking helper (home/types.ts's agoLabel).
   const t = useT();
@@ -186,8 +186,13 @@ export function useAreaAim(view: PlayerMapView, canDirect: boolean, hover: { x: 
     [aim, taking],
   );
 
+  // A finger has no hover, so its first tap only shows the square
+  // (BattleMapGrid.tsx). Said, or the card looks as if it did nothing.
+  const shown = taking && hover?.tapped;
   const hint = !aim
     ? ""
+    : shown
+      ? `${aim.source === "hand" ? zoneName(aim.area.spell, t) : aim.request.label}: ${t("Tap ({x},{y}) again to confirm.", { x: hover.x, y: hover.y })}`
     : aim.source === "hand"
       ? `${zoneName(aim.area.spell, t)}: ${pickHint(t, aim.area, aim.pick)}`
       : t("Tap the square for {what}. Esc stops.", { what: aim.request.label.toLowerCase() });

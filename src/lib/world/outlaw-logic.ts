@@ -28,7 +28,13 @@
 //
 // Nobody is outlawed in a place it holds: "A place belongs to whoever holds
 // it" (issue 1776). Its enemy may still rule the town on paper, but no guard
-// there takes the occupier in.
+// there takes the occupier in. For the same reason the occupier's word is the
+// law there until it is driven out: whoever it openly counts an enemy is
+// outlawed, and the ruler's own warrants wait outside the walls. A garrison,
+// a holder that keeps the place for its ruler, changes nothing.
+//
+// `lawKeeperOf` is the one answer to "whose law is it here", for a companion
+// with something to report as for the mark.
 //
 // `outlawryOf` is the one answer to "is this group outlawed here, and why".
 //
@@ -119,12 +125,11 @@ export type Outlawry = {
   partyKnows: boolean;
 };
 
-export type OutlawInput = {
-  factionId: string;
+// Whose law a place is under: where it is, who rules, who holds it.
+export type LandInput = {
   placeId: string;
   // The bigger place a place is part of, or null (src/lib/overworld/places.ts).
   parentOf: (id: string) => string | null | undefined;
-  laws: ReadonlyMap<string, readonly LandLaw[]>;
   // Who rules: the same ties, and the same test of who can rule, as the
   // ruler's own reader takes (ruler-logic.ts rulerOf).
   ties: ReadonlyMap<string, readonly RulerTie[]>;
@@ -133,6 +138,13 @@ export type OutlawInput = {
   kingdomRuler: string;
   // The faction holding a place now (place-state-logic.ts "held"), or "".
   holder?: (placeId: string) => string;
+  // Whether one of two groups openly serves the other (src/lib/world/law.ts).
+  garrison?: (holderId: string, rulerId: string) => boolean;
+};
+
+export type OutlawInput = LandInput & {
+  factionId: string;
+  laws: ReadonlyMap<string, readonly LandLaw[]>;
   // A ruler whose power is spent: it rules on paper and outlaws nobody.
   fallen: (rulerId: string) => boolean;
   // Whether a ruler publicly counts the group an enemy (standing-logic.ts
@@ -142,6 +154,34 @@ export type OutlawInput = {
   // view, where a hidden link is not seen at all.
   secrets: boolean;
 };
+
+// A place and every bigger place it is part of, nearest first, each with the
+// group whose law begins there, "" where it is the bigger place's: an occupier,
+// else an open ruler of its own. `kingdom`: the painted kingdom's ruler, for a
+// place that none of them answers for.
+function lawOfLand(input: LandInput): { places: string[]; keepers: string[]; kingdom: string } {
+  const openRuler = (placeId: string) => input.ties.get(placeId)?.find((entry) => entry.open && input.canRule(entry.factionId))?.factionId ?? "";
+  const kingdom = input.kingdomRuler && input.canRule(input.kingdomRuler) ? input.kingdomRuler : "";
+  // A loop of places (a hand-edited world) ends at the place met twice.
+  const places: string[] = [];
+  for (let at: string | null | undefined = input.placeId; at && !places.includes(at); at = input.parentOf(at)) places.push(at);
+  const rulers = places.map(openRuler);
+  const rulerFrom = (index: number) => rulers.slice(index).find(Boolean) ?? kingdom;
+  const keepers = places.map((at, index) => {
+    const holder = input.holder?.(at) ?? "";
+    const ruler = rulerFrom(index);
+    if (holder && input.canRule(holder) && holder !== ruler && !(ruler && input.garrison?.(holder, ruler))) return holder;
+    return rulers[index] && rulers[index] !== rulerFrom(index + 1) ? rulers[index] : "";
+  });
+  return { places, keepers, kingdom };
+}
+
+// Whose law it is in a place, "" where nobody has said: a ruler the world does
+// not know of is no answer, since nobody there would know to go to it.
+export function lawKeeperOf(input: LandInput): string {
+  const { keepers, kingdom } = lawOfLand(input);
+  return keepers.find(Boolean) ?? kingdom;
+}
 
 export function outlawryOf(input: OutlawInput): Outlawry | null {
   const found = answerOf(input, input.secrets);
@@ -156,12 +196,7 @@ export function outlawryOf(input: OutlawInput): Outlawry | null {
 
 // `secrets`: hidden links among the answers.
 function answerOf(input: OutlawInput, secrets: boolean): Outlawry | null {
-  const openRuler = (placeId: string) => input.ties.get(placeId)?.find((entry) => entry.open && input.canRule(entry.factionId))?.factionId ?? "";
-  const kingdomRuler = input.kingdomRuler && input.canRule(input.kingdomRuler) ? input.kingdomRuler : "";
-  // A place and every bigger place it is part of, nearest first. A loop of
-  // places (a hand-edited world) ends at the place met twice.
-  const places: string[] = [];
-  for (let at: string | null | undefined = input.placeId; at && !places.includes(at); at = input.parentOf(at)) places.push(at);
+  const { places, keepers, kingdom } = lawOfLand(input);
   const byRuler = (rulerId: string, placeId: string): Outlawry | null => {
     if (!rulerId || rulerId === input.factionId || input.fallen(rulerId)) return null;
     const view = input.enemyOf(rulerId);
@@ -180,11 +215,9 @@ function answerOf(input: OutlawInput, secrets: boolean): Outlawry | null {
         const against = from(index, true);
         return against?.status === "outlawed" ? { status: "welcome", ...said, partyKnows: law.partyKnows && against.partyKnows, ...(against.rulerId ? { overRuler: against.rulerId } : {}) } : null;
       }
-      const ruler = openRuler(at);
-      const above = ruler ? (places.slice(index + 1).map(openRuler).find(Boolean) ?? kingdomRuler) : "";
-      if (ruler && ruler !== above) return byRuler(ruler, at);
+      if (keepers[index]) return byRuler(keepers[index], at);
     }
-    return byRuler(kingdomRuler, "");
+    return byRuler(kingdom, "");
   };
   return from(0, false);
 }

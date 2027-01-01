@@ -104,6 +104,8 @@ export type PlaceCredit = {
   // Who openly rules the place: its owner while nobody holds it
   // (place-credit-logic.ts placeOwner).
   ruler?: { id: string; name: string } | null;
+  // The ruler whose garrison the place's owner is (placeStakes).
+  keptFor?: { id: string; name: string } | null;
 };
 
 // A place changed by the party's hand: standing with the factions that had a
@@ -114,7 +116,7 @@ export function creditPlaceChange(campaign: Campaign, credit: PlaceCredit): stri
     return [];
   }
   const notes = [
-    ...settle(campaign, placeStakes(credit.place, credit.before, credit.history, credit.change, credit.ruler ?? null), credit.cause, `Word spreads of what ${placeCauseWords(credit.cause) || "the party"} did at ${credit.place}.`),
+    ...settle(campaign, placeStakes(credit.place, credit.before, credit.history, credit.change, credit.ruler ?? null, credit.keptFor ?? null), credit.cause, `Word spreads of what ${placeCauseWords(credit.cause) || "the party"} did at ${credit.place}.`),
     ...favourFor(campaign, credit.cause, credit.before, credit.change.kind, credit.place),
   ];
   if (notes.length) {

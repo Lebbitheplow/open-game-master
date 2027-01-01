@@ -8,11 +8,10 @@ import { worldLinksWorded } from "@/lib/db/world-links";
 import type { CompanionValue } from "@/lib/dm/companion-values-logic";
 import type { Faction } from "@/lib/dm/faction-logic";
 import { placeTree } from "@/lib/overworld/places";
-import { LAW_WORDS, landLaws, landsNamed, outlawryOf, type LandLaw, type Outlawry } from "@/lib/world/outlaw-logic";
+import { LAW_WORDS, landLaws, landsNamed, lawKeeperOf, outlawryOf, type LandLaw, type Outlawry } from "@/lib/world/outlaw-logic";
 import { tableTies, workedTie, type TableTies } from "@/lib/world/place-credit-logic";
 import { placeStateForSeat } from "@/lib/world/place-state-logic";
-import { rulerHere } from "@/lib/world/ruler";
-import { lawRefusal, rulerOf, rulerTies, RULER_WORDS, type Ruler } from "@/lib/world/ruler-logic";
+import { lawRefusal, rulerOf, rulerTies, RULER_WORDS } from "@/lib/world/ruler-logic";
 import { ALLIED_WITH, authoredTie, standingOf, standingTies, STANDING_WORDS, type Stance, type Standing } from "@/lib/world/standing-logic";
 import { linksAsHeard } from "@/lib/world/war-ends";
 import { pastWords } from "@/lib/worldforge/formerly";
@@ -40,16 +39,20 @@ export type LawBook = {
   // Whether a group is outlawed in a place, and why. `party`: only what a
   // player may be shown: what the world knows, where the party knows the
   // tie behind it and has heard of both groups. `marker` as kingdomFinder
-  // takes it. `atLarge`: the law of the land itself, for a place the group
-  // holds (a companion asks whether that ruler would take it in).
-  outlawry: (factionId: string, placeId: string, options?: { party?: boolean; marker?: boolean; atLarge?: boolean }) => Outlawry | null;
+  // takes it.
+  outlawry: (factionId: string, placeId: string, options?: { party?: boolean; marker?: boolean }) => Outlawry | null;
+  // Whose law it is in a place (outlaw-logic.ts lawKeeperOf): whoever occupies
+  // it, else its open ruler, or null where nobody has said.
+  keeper: (placeId: string, marker?: boolean) => Faction | null;
   // The faction that openly rules a place, for whose the place is
   // (place-credit-logic.ts placeOwner): never a ruler the world does not
-  // know of.
+  // know of, which the open one above it still answers for.
   openRuler: (placeId: string) => { id: string; name: string } | null;
   // Whether one of two groups openly serves the other, or is a member of it:
   // a town one holds for the other is garrisoned, not taken.
   garrison: (a: string, b: string) => boolean;
+  // Whether the first openly serves the second, or is a member of it.
+  serves: (low: string, high: string) => boolean;
   // The places an "outlawed in" or "welcome in" link of a group names.
   lands: (factionId: string) => Array<{ placeId: string; law: LandLaw }>;
 };
@@ -64,13 +67,10 @@ export function lawBook(campaignId: string, links: readonly BookLink[] = worldLi
   // The places and the maps are read only for a question about a place.
   let land: { parentOf: (id: string) => string | null | undefined; kingdomOf: ReturnType<typeof kingdomFinder> } | null = null;
   const places = () => (land ??= { parentOf: ((tree) => (id: string) => tree.parentOf.get(id))(placeTree(listLocations(campaignId))), kingdomOf: kingdomFinder(campaignId) });
-  const rulerAt = (placeId: string, marker = false): Ruler | null => {
-    const { parentOf, kingdomOf } = places();
-    return rulerOf({ placeId, parentOf, ties: ruling, canRule, kingdom: kingdomOf(placeId, marker) });
-  };
   const openRuler = (placeId: string) => {
-    const ruler = rulerAt(placeId);
-    const faction = ruler?.open ? factions.get(ruler.factionId) : undefined;
+    const { parentOf, kingdomOf } = places();
+    const ruler = rulerOf({ placeId, parentOf, ties: ruling, canRule, kingdom: kingdomOf(placeId), openOnly: true });
+    const faction = ruler ? factions.get(ruler.factionId) : undefined;
     return faction ? { id: faction.id, name: faction.name } : null;
   };
   const serves = (low: string, high: string) => {
@@ -104,22 +104,23 @@ export function lawBook(campaignId: string, links: readonly BookLink[] = worldLi
     const settled = tie?.open && (tie.open.stance === "ally" || tie.open.partyKnows);
     return settled ? standingOf(tie) : standingOf(tie, workedTie(table(), fromId, toId));
   };
-  const outlawry: LawBook["outlawry"] = (factionId, placeId, options = {}) => {
+  // Whose law a place is under, as the storyteller has it or as the party has
+  // heard it.
+  const landOf = (placeId: string, marker: boolean, party: boolean) => {
     const { parentOf, kingdomOf } = places();
+    return { placeId, parentOf, ties: ruling, canRule, kingdomRuler: kingdomOf(placeId, marker)?.ruler ?? "", holder: (at: string) => holderOf(at, party), garrison };
+  };
+  const keeper: LawBook["keeper"] = (placeId, marker = false) => factions.get(lawKeeperOf(landOf(placeId, marker, false))) ?? null;
+  const outlawry: LawBook["outlawry"] = (factionId, placeId, options = {}) => {
     const found = outlawryOf({
+      ...landOf(placeId, options.marker === true, options.party === true),
       factionId,
-      placeId,
-      parentOf,
       laws,
-      ties: ruling,
-      canRule,
-      kingdomRuler: kingdomOf(placeId, options.marker === true)?.ruler ?? "",
       fallen: (rulerId) => (factions.get(rulerId)?.power ?? 0) <= 0,
       enemyOf: (rulerId) => {
         const view = standing(rulerId, factionId);
         return { enemy: view.open === "enemy", partyKnows: view.partyKnows };
       },
-      holder: options.atLarge ? undefined : (at) => holderOf(at, options.party === true),
       secrets: !options.party,
     });
     if (!found || !options.party) return found;
@@ -127,7 +128,7 @@ export function lawBook(campaignId: string, links: readonly BookLink[] = worldLi
     const rulers = [found.rulerId, found.overRuler ?? ""].filter(Boolean);
     return found.partyKnows && heard(factionId) && rulers.every(heard) ? found : null;
   };
-  return { standing, outlawry, openRuler, garrison, lands: (factionId) => landsNamed(laws, factionId) };
+  return { standing, outlawry, keeper, openRuler, garrison, serves, lands: (factionId) => landsNamed(laws, factionId) };
 }
 
 // The same book as the party knows it, for the words a player reads: an
@@ -187,31 +188,34 @@ export function standingShelf(campaignId: string, listed: ReadonlyArray<Pick<Fac
 type Reporter = { values: readonly CompanionValue[]; factionId: string; sheetId: string };
 
 // The law a companion goes to when it reports or denounces the party
-// (departure.ts reportFaction, pact-fire.ts): the ruler of where it stands,
+// (departure.ts reportFaction, pact-fire.ts): whose law it is where it stands,
 // or nobody when it will not go to that ruler (ruler-logic.ts lawRefusal):
 // one whose power is spent, one its own group counts an enemy, one in whose
 // land its own group is outlawed, one that honours what it cannot stand.
 // Where it stands is its own place: a split leaves some of the party in
-// another land (src/lib/db/hero-place.ts). Only in a land nobody has
+// another land (src/lib/db/hero-place.ts). A town somebody occupies answers to
+// the occupier, and a ruler the world does not know of is nobody's to go to:
+// the open one above it is. Only in a land nobody has
 // said who rules is the law still the strongest power the party has heard
 // of, as it was before a place could name its ruler. The one answer for
 // every reader of "the law", so no two of them can differ.
 export function lawFor(campaignId: string, companion: Reporter): Faction | null {
-  const ruler = rulerHere(campaignId, companion.sheetId);
   const current = getCurrentLocation(campaignId);
   const place = getHeroPlace(campaignId, companion.sheetId);
+  const book = lawBook(campaignId);
+  const marker = place?.id === current?.id;
+  const ruler = place ? book.keeper(place.id, marker) : null;
   if (!ruler || !place) {
     return listFactions(campaignId).filter((faction) => !faction.hidden).sort((a, b) => b.power - a.power)[0] ?? null;
   }
   const own = companion.factionId;
-  const book = own ? lawBook(campaignId) : null;
   const refused = lawRefusal(
-    { id: ruler.faction.id, power: ruler.faction.power, honours: ruler.faction.values.honours },
+    { id: ruler.id, power: ruler.power, honours: ruler.values.honours },
     {
       values: companion.values,
-      enemies: book?.standing(own, ruler.faction.id).acts === "enemy" ? [ruler.faction.id] : [],
-      outlawed: book?.outlawry(own, place.id, { marker: place.id === current?.id, atLarge: true })?.status === "outlawed",
+      enemies: own && own !== ruler.id && book.standing(own, ruler.id).acts === "enemy" ? [ruler.id] : [],
+      outlawed: own ? book.outlawry(own, place.id, { marker })?.status === "outlawed" : false,
     },
   );
-  return refused ? null : ruler.faction;
+  return refused ? null : ruler;
 }

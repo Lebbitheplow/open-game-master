@@ -14,8 +14,10 @@
 // Face, Lucky Footwork, Inspired Ingenuity and the Storm Rune's prophetic
 // state ("Prophetic State also answers the holder's own failed roll"); and, by
 // the ruling on issue #1789, Chronal Shift and Lucky on a save or a death save
-// alone ("Attacks and checks stay with `luck: true` on the call"), the last
-// luck point on a death save only, "including one that shows a natural 1,
+// alone ("Attacks and checks stay with `luck: true` on the call"). Chronal
+// Shift never answers the wizard's own death save: nobody unconscious has a
+// reaction to spend. The last luck point goes on a death save only,
+// "including one that shows a natural 1,
 // since Lucky replaces the die". Touch of Death adds damage to a hit and has
 // no "fails as it stands" test: it is settled with the damage (hit-settle.ts).
 //
@@ -127,15 +129,17 @@ function answersHere(row: AfterRollRow, sheet: CharacterSheet, outcome: RollResu
 
 // The row the card would offer this sheet on this roll, first in the table's order.
 function rowFor(campaign: Campaign, sheet: CharacterSheet, outcome: RollResult, roll: SettledRoll): AfterRollRow | null {
-  const reactionFree = reactionFreeFor(campaign.id, sheet.id);
+  // A reaction nobody stunned, dying or surprised can take is not spent for
+  // them, and does not stand in front of the row that would have paid.
+  const able = canReactNow(campaign.id, sheet);
   const offered: AfterRollId[] = (
     "ac" in roll
       ? [
-          ...afterAttackOptions(sheet, { outcome, ac: roll.ac, critRange: roll.critRange ?? 20, reactionFree, swing: roll.swing ? swingFacts(campaign.id, sheet, roll.swing) : undefined }),
+          ...afterAttackOptions(sheet, { outcome, ac: roll.ac, critRange: roll.critRange ?? 20, reactionFree: able, swing: roll.swing ? swingFacts(campaign.id, sheet, roll.swing) : undefined }),
           ...lineageChoicesFor(campaign.id, sheet, { kind: "attack", outcome, ac: roll.ac, critRange: roll.critRange ?? 20 }),
         ]
       : [
-          ...afterRollOptions(sheet, { kind: roll.kind, outcome, dc: roll.dc, reactionFree, check: roll.check, spent: roll.luckRode ? ["lucky"] : [] }),
+          ...afterRollOptions(sheet, { kind: roll.kind, outcome, dc: roll.dc, reactionFree: able, check: roll.check, spent: roll.luckRode ? ["lucky"] : [] }),
           ...lineageChoicesFor(campaign.id, sheet, { kind: roll.kind, outcome, dc: roll.dc, save: roll.save ?? null }),
         ]
   ).map((option) => option.id);
@@ -144,16 +148,12 @@ function rowFor(campaign: Campaign, sheet: CharacterSheet, outcome: RollResult, 
   offered.push(...propheticChoicesFor(campaign.id, sheet, judged, [], true).map((option) => option.id));
   // A row offered among the helpers' on the holder's own roll (Flash of Genius).
   for (const row of SETTLED_ROWS) {
-    if (!("ac" in roll) && row.ownAmongHelpers && canReactNow(campaign.id, sheet)) {
+    if (!("ac" in roll) && row.ownAmongHelpers && able) {
       const modifier = row.amount?.kind === "ability" ? computeSheetDerived(sheet).abilityMods[row.amount.ability] : undefined;
       if (helperOption(sheet, row.id as AfterRollId, { kind: roll.kind, outcome, dc: roll.dc }, { rollerName: sheet.name, modifier, own: true })) offered.push(row.id as AfterRollId);
     }
   }
-  // A reaction nobody stunned or surprised can take is not spent for them, and
-  // does not stand in front of the row that would have paid. The one the
-  // ruling on issue 1789 names is kept: the wizard's own death save.
-  const able = canReactNow(campaign.id, sheet);
-  const payable = (row: AfterRollRow) => !row.reaction || able || (row.effect === "reroll" && deathSave(roll));
+  const payable = (row: AfterRollRow) => !row.reaction || able;
   return SETTLED_ROWS.find((row) => offered.includes(row.id as AfterRollId) && payable(row) && answersHere(row, sheet, outcome, roll)) ?? null;
 }
 

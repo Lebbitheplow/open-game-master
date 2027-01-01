@@ -212,6 +212,19 @@ test("A town freed from whoever held it is its ruler's again, and the ruler is g
   assert.deepEqual(deltas(credit.placeStakes("Marrowgate", entry("held", "crown"), [], { kind: null }, crown)), { crown: -2 }, "freed from the ruler itself");
 });
 
+test("What befalls a garrison befalls the ruler it keeps the town for; a ruler who takes the town back itself loses nothing.", () => {
+  const crown = { id: "crown", name: "Crown" };
+  const stakes = (before, change, ruler = null, history = []) => credit.placeStakes("Marrowgate", before, history, change, ruler, crown);
+  const deltas = (list) => Object.fromEntries(list.map((stake) => [stake.factionId, stake.delta]));
+  const out = stakes(entry("held", "vane"), { kind: null });
+  assert.deepEqual(deltas(out), { vane: -2, crown: -2 });
+  assert.equal(out.find((stake) => stake.factionId === "crown").why, "drove their garrison out of Marrowgate");
+  assert.deepEqual(deltas(stakes(entry("held", "vane"), { kind: "held", factionId: "hand", factionName: "Hand" }, crown)), { hand: 2, vane: -2, crown: -2 });
+  assert.deepEqual(deltas(stakes(entry("held", "vane"), { kind: "besieged", factionId: "hand", factionName: "Hand" }, crown)), { hand: 1, vane: -1, crown: -1 });
+  assert.deepEqual(deltas(stakes(entry("besieged", "hand"), { kind: null }, crown, [entry("held", "vane")])), { hand: -1, vane: 2, crown: 2 }, "a siege lifted off it");
+  assert.deepEqual(deltas(stakes(entry("held", "vane"), { kind: "held", factionId: "crown", factionName: "Crown" })), { crown: 2, vane: -2 });
+});
+
 test("A group that holds a town for the one it serves is its garrison, not its enemy; a siege or a razing is war whoever serves whom.", () => {
   const ruler = { id: "crown", name: "Crown" };
   const sameSide = (a, b) => [a, b].sort().join() === "crown,vane";
@@ -331,7 +344,36 @@ test("Nobody is outlawed in a place it holds.", () => {
   const input = { holder: (id) => (id === "marrowgate" ? "guild" : "") };
   assert.equal(outlawed("guild", "docks", land, { input }), null, "nor in a part of it");
   assert.deepEqual(outlawed("guild", "vessen", land, { input }), byRuler("vessen"), "the land around it is the ruler's still");
-  assert.deepEqual(outlawed("reeds", "docks", [...land, tie("crown", "enemy of", "reeds")], { input }), byRuler("vessen"));
+});
+
+test("An occupier's word is the law in the town until it is driven out; its ruler's warrants wait outside, and a garrison changes nothing.", () => {
+  const land = [ruledBy("vessen", "crown"), tie("crown", "enemy of", "reeds"), tie("hand", "enemy of", "salt"), link(group("veil"), "outlawed in", place("vessen"))];
+  const input = { holder: (id) => (id === "marrowgate" ? "hand" : "") };
+  const at = (factionId, placeId, more = {}) => outlawed(factionId, placeId, land, { input: { ...input, ...more } });
+  assert.equal(at("reeds", "docks"), null, "the Crown's enemy walks free where the Crown has no guards");
+  assert.equal(at("veil", "docks"), null, "nor does the land's own warrant reach in");
+  assert.deepEqual(at("salt", "docks"), byRuler("marrowgate", "hand"), "the occupier's enemy does not");
+  assert.deepEqual(at("reeds", "vessen"), byRuler("vessen"), "the land around it is as it was");
+  const warrant = [...land, link(group("reeds"), "outlawed in", place("marrowgate"))];
+  assert.equal(outlawed("reeds", "docks", warrant, { input }).by, "link", "a warrant written on the town itself stands");
+  // A garrison, a holder the game has no group for, and one that cannot rule.
+  const garrison = (a, b) => [a, b].sort().join() === "crown,hand";
+  assert.deepEqual(at("reeds", "docks", { garrison }), byRuler("vessen"));
+  assert.deepEqual(at("reeds", "docks", { canRule: (id) => id !== "hand" }), byRuler("vessen"));
+  // A town naming the land's own ruler is no free city when the land is taken.
+  const taken = { holder: (id) => (id === "vessen" ? "hand" : "") };
+  assert.equal(outlawed("reeds", "docks", [...land, ruledBy("marrowgate", "crown")], { input: taken }), null);
+});
+
+test("Whose law it is: the occupier's, else the nearest open ruler's, never a secret one's, and nobody's where no one has said.", () => {
+  const keeper = (placeId, links, more = {}) => outlaw.lawKeeperOf({ placeId, parentOf: (id) => PARENTS[id], ties: rulerTies(links), canRule: () => true, kingdomRuler: "", ...more });
+  const land = [ruledBy("vessen", "crown"), ruledBy("marrowgate", "cult", { veracity: "hidden" })];
+  assert.equal(keeper("docks", land), "crown");
+  assert.equal(keeper("docks", [ruledBy("marrowgate", "cult", { veracity: "hidden" })]), "");
+  assert.equal(keeper("docks", [], { kingdomRuler: "crown" }), "crown");
+  assert.equal(keeper("docks", [...land, ruledBy("marrowgate", "council")]), "council", "a free city's own");
+  assert.equal(keeper("docks", land, { holder: (id) => (id === "marrowgate" ? "hand" : "") }), "hand");
+  assert.equal(keeper("docks", [], { holder: (id) => (id === "marrowgate" ? "hand" : "") }), "hand");
 });
 
 test("\"Welcome in\" says \"welcome here\" only where it overrides an answer that would have outlawed the group.", () => {

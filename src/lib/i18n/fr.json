@@ -12158,6 +12158,7 @@
     "Spells on them change it from {ac}.": "Les sorts actifs la modifient par rapport à {ac}.",
     "only out of the caster's sight; off the board, after its first turn": "uniquement hors de vue du lanceur ; hors plateau, après son premier tour",
     "to {square}": "vers {square}",
+    "Tap ({x},{y}) again to confirm.": "Appuie encore sur ({x},{y}) pour confirmer.",
     "Tap another square to go there instead.": "Appuie sur une autre case pour y aller à la place.",
     "Arrow keys on the board pick a square, Enter takes it.": "Sur le plateau, les flèches choisissent une case et Entrée la valide.",
     "Tap the square to move to.": "Appuie sur la case où te déplacer.",
