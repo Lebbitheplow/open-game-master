@@ -41,6 +41,7 @@ import { heldInspiration } from "@/lib/dm/roll-riders";
 import { mergeAdvantage } from "@/lib/dm/condition-logic";
 import { askedFields, unnamedTraitFields } from "@/lib/dm/roll-feature-riders";
 import { lightHangsOnSense, senseInLight, senseTaken } from "@/lib/dm/notice-logic";
+import { otherSense } from "@/lib/dm/light-words";
 import { lightOffers, rollerLight } from "@/lib/dm/place-light";
 import { dimLightSpares } from "@/lib/dm/dim-sight";
 import { findSkill } from "@/lib/srd";
@@ -502,8 +503,9 @@ export function handleRequestRoll(
     // (notice-logic.ts senseInLight).
     const light = "light" in extras ? extras.light : null;
     if (args.kind === "skill_check" && args.by === undefined && lightHangsOnSense(light, skillRow?.id, Boolean(dimLightSpares(sheet)))) {
-      args = { ...args, by: senseInLight(light) };
-      kept.senseNote = `${senseTaken(sheet.name, light)}${light === "dark" ? lightOffers(campaignId, sheet) : ""}`;
+      const sense = senseInLight(light, campaign.gameSettings.tableLanguage === "english" ? otherSense(args.reason ?? "") : null);
+      args = { ...args, by: sense };
+      kept.senseNote = `${senseTaken(sheet.name, light, sense)}${light === "dark" ? lightOffers(campaignId, sheet) : ""}`;
     }
   }
   const resolved = resolveRollExpression(args, sheet, extras);

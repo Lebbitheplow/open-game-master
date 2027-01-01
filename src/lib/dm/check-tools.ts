@@ -31,6 +31,7 @@ import { getActiveBattleMap } from "@/lib/battlemap/view";
 import { normalizeClock } from "@/lib/dm/calendar";
 import { getClock } from "@/lib/db/clock";
 import { lightHangsOnSense, senseInLight, senseTaken, sightPassiveShift, unawareReason } from "@/lib/dm/notice-logic";
+import { otherSense } from "@/lib/dm/light-words";
 import { boardLightFor, lightForSheet, offBoardAmbient, rollerLight } from "@/lib/dm/place-light";
 import { unlitLightNote } from "@/lib/dm/light-timers";
 import { dimLightSpares } from "@/lib/dm/dim-sight";
@@ -286,7 +287,7 @@ export function handleGroupCheck(
     return unasked;
   }
   // The sense each participant's check was made by where the call named none.
-  const sensed = new Map<string, "sight" | "hearing">();
+  const sensed = new Map<string, "sight" | "hearing" | "none">();
   const senseNotes: string[] = [];
   // A trait a participant holds that a field the model left unnamed would
   // call on, asked for before anyone rolls, as request_roll asks
@@ -307,8 +308,9 @@ export function handleGroupCheck(
     const unlit = args.by === undefined ? targets.filter((sheet) => lightHangsOnSense(rollerLight(campaign.id, getSheetById(sheet.id) ?? sheet, args.seenIn), args.skill, Boolean(dimLightSpares(sheet)))) : [];
     for (const sheet of unlit) {
       const light = rollerLight(campaign.id, getSheetById(sheet.id) ?? sheet, args.seenIn);
-      sensed.set(sheet.id, senseInLight(light));
-      senseNotes.push(senseTaken(sheet.name, light));
+      const sense = senseInLight(light, campaign.gameSettings.tableLanguage === "english" ? otherSense(args.reason ?? "") : null);
+      sensed.set(sheet.id, sense);
+      senseNotes.push(senseTaken(sheet.name, light, sense));
     }
   }
 

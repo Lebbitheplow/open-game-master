@@ -353,12 +353,21 @@ export function lightHangsOnSense(light: Light | null | undefined, skill: string
 // campaign, for a question the light answers by itself (arc run 2026-12-28,
 // #76): in dim light the roller looks, with the disadvantage that costs; in
 // darkness they see nothing, and hear and feel their way.
-export function senseInLight(light: Light | null | undefined): "sight" | "hearing" {
-  return light === "dark" ? "hearing" : "sight";
+//
+// `named`: a sense beside sight that the check's own reason names
+// (light-words.ts otherSense). Light matters to sight alone, so a check made by
+// ear or by touch is no check by sight in dim light either: under a boat,
+// "feel which way the current pulls and listen for bells" was rolled at
+// disadvantage for the dark water (full epic run 2027-01-01).
+export function senseInLight(light: Light | null | undefined, named: "hearing" | "touch" | null = null): "sight" | "hearing" | "none" {
+  return named === "touch" ? "none" : light === "dark" || named === "hearing" ? "hearing" : "sight";
 }
 
 // What the answer says of the sense taken for the call.
-export function senseTaken(name: string, light: Light | null | undefined): string {
+export function senseTaken(name: string, light: Light | null | undefined, sense: "sight" | "hearing" | "none" = senseInLight(light)): string {
+  if (light !== "dark" && sense !== "sight") {
+    return `${name} stands in dim light, which costs only what is seen: this was rolled ${sense === "hearing" ? "by hearing" : "by touch and smell"}, with no disadvantage.`;
+  }
   return light === "dark"
     ? `${name} stands in darkness and sees nothing there, so this was rolled by hearing and touch: tell only what can be heard, felt or smelled. If the story has already shown it to them, or it is lit, send the check with by 'sight' and seenIn.`
     : `${name} stands in dim light, so this was rolled by sight, at disadvantage. By ear, send by 'hearing'.`;
