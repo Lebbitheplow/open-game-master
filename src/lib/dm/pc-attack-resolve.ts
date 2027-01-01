@@ -130,8 +130,10 @@ export function rollPcAttack(plan: AttackPlan, strike: Strike, mote: HeldMote | 
   }
   // A miss a seat with no card would turn with Guided Strike, Master Duelist
   // or Favored by the Gods (after-roll-settle.ts); a player's own waited on
-  // their card above.
-  const hitOutcome = theirs ? withDie : settleRows(campaign, sheet, withDie, { kind: "attack", ac: recordTargetAc(campaign.id, record), critRange: record.critRange ?? 20, advantage: plan.advantage, elvenAccuracy: record.elvenAccuracy === true });
+  // their card above. The record goes with it, for the rows that read the
+  // weapon, the turn and the creature attacked (Unerring Accuracy, Extinction,
+  // Homing Strikes), as the card reads them.
+  const hitOutcome = theirs ? withDie : settleRows(campaign, sheet, withDie, { kind: "attack", ac: recordTargetAc(campaign.id, record), critRange: record.critRange ?? 20, advantage: plan.advantage, elvenAccuracy: record.elvenAccuracy === true, swing: record });
   const hitRoll = recordRoll({
     campaignId: campaign.id,
     characterId: sheet.id,
