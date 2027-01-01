@@ -19,12 +19,12 @@
 
 import { DIFFICULTY_TIERS, dcForDifficulty } from "@/lib/srd/dc";
 
-type Family = "lore" | "search" | "read" | "sway" | "deed";
+export type CheckFamily = "lore" | "search" | "read" | "sway" | "deed";
 
 // Each skill's family. A check with a tool, or a bare Strength, Dexterity or
 // Constitution check, is a deed; a bare Intelligence check is lore, a bare
 // Wisdom check a search, a bare Charisma check a sway.
-const SKILL_FAMILY: Record<string, Family> = {
+const SKILL_FAMILY: Record<string, CheckFamily> = {
   arcana: "lore",
   history: "lore",
   nature: "lore",
@@ -44,9 +44,9 @@ const SKILL_FAMILY: Record<string, Family> = {
   sleight_of_hand: "deed",
   animal_handling: "deed",
 };
-const ABILITY_FAMILY: Record<string, Family> = { str: "deed", dex: "deed", con: "deed", int: "lore", wis: "search", cha: "sway" };
+const ABILITY_FAMILY: Record<string, CheckFamily> = { str: "deed", dex: "deed", con: "deed", int: "lore", wis: "search", cha: "sway" };
 
-export function checkFamily(check: { skill?: string | null; ability?: string | null; tool?: string | null }): Family {
+export function checkFamily(check: { skill?: string | null; ability?: string | null; tool?: string | null }): CheckFamily {
   if (check.tool) {
     return "deed";
   }
@@ -62,7 +62,7 @@ const PRICE = "apply it with its tool (apply_hazard or apply_damage for harm, pa
 // a 2 against 15 (epic run 2027-01-01, #5). So a miss says what was gone
 // through and that they cannot tell, which neither clears the place nor gives
 // the find.
-const MISS: Record<Family, string> = {
+const MISS: Record<CheckFamily, string> = {
   lore: "A miss: they do not know. Say what they tried to recall or work out, and that it does not come. Never the answer or a hunch of it, and never that there is nothing to know; say where it might be had.",
   search: "A miss: they cannot tell. Say what they went through, and that they cannot say whether there is anything there. Never that the place is clear, safe, honest or empty (\"no trap\", \"nobody near\", \"the columns add up\"), and never the find or a hint of it.",
   read: "A miss: they cannot tell what this person is about. Never what is hidden, never that the person is honest or hides nothing, and the person does not give it away in the same breath.",
@@ -74,7 +74,7 @@ const MISS: Record<Family, string> = {
 // of 24 and an Investigation of 13 on one turn found "something the party will
 // have to walk closer to hear" (arc run 2026-12-28, #57). A deed or a word
 // that works shows itself in what happens next.
-const HIT: Partial<Record<Family, string>> = {
+const HIT: Partial<Record<CheckFamily, string>> = {
   lore: "A success. If they were working something, it works. If they were asking, answer: state outright one new fact they can act on, the name, cause, weakness, place or number itself. Not that it feels old, wrong or meaningful, and not that they would have to look closer.",
   search: "A success: they find something. State outright what it is and where, the count or the way itself (\"four men and a boat\", never \"a number they can use\"), and what it opens to them. If nothing is hidden here, say they are sure of that, and give the one useful thing the place does show. Not a feeling, and not that they would have to look closer.",
   read: "A success: they read this person. State outright what the person wants, fears or keeps back, not that something is off.",
@@ -88,14 +88,14 @@ const GROUP_MISS = `A failed group check costs the group something now: harm, ex
 // "tell nothing they would have learned" and "they get through at a price" in
 // one note, and each narrator kept the half it liked (epic run 2027-01-01,
 // #5).
-const THROUGH: Record<Family, string> = {
+const THROUGH: Record<CheckFamily, string> = {
   lore: "they get the answer they were after, at a price",
   search: "they find what they were after, at a price",
   read: "they read this person, at a price",
   sway: "the person gives way, at a price",
   deed: "they get through, at a price",
 };
-const through = (family: Family) => `A miss that does not stop the story: ${THROUGH[family]} (time, a resource, harm, a complication, an enemy forewarned), or another way opens now. Say which, name the price once and ${PRICE}.`;
+const through = (family: CheckFamily) => `A miss that does not stop the story: ${THROUGH[family]} (time, a resource, harm, a complication, an enemy forewarned), or another way opens now. Say which, name the price once and ${PRICE}.`;
 
 // Whether a miss lets them through at a price instead of closing the door: the
 // check guards the story's current beat, or this is the third miss at the

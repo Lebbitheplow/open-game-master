@@ -23,7 +23,8 @@ import { clipText, textKey } from "@/lib/language/text-logic";
 // reader would call skipped. Pure; turn.ts reads the lines and asks.
 
 // `spoken`: said aloud in character (ooc-question.ts saidAloud).
-export type TurnLine = { name: string; content: string; spoken: boolean };
+// `exchanges`: how many exchanges a question has waited, this one counted.
+export type TurnLine = { name: string; content: string; spoken: boolean; exchanges?: number };
 
 const WORD_BREAK = /[^\p{L}\p{N}]+/u;
 const LINE_CHARS = 240;
@@ -63,15 +64,23 @@ export function lineToldIn(narration: string, line: Pick<TurnLine, "name" | "con
 // "the" answer nothing.
 // `actedFor`: the characters a call of the turn was made for, by name. A
 // roll, a cast or a refusal the model was told of is an answer of its own.
+// A floor, and a loose one on purpose: asked for the hero's name and a word of
+// the line in one paragraph, it flagged ten more of the epic run's 430 posts
+// (2027-01-01) and half of those had their answer. What of a post stays
+// unanswered beside its hero's name is the reader's to say, which reads the
+// two side by side (story-faith-logic.ts unanswered).
 export function leftOut(narration: string, lines: readonly TurnLine[], stopWords: ReadonlySet<string>, actedFor: readonly string[] = []): TurnLine[] {
   const told = new Set(textKey(narration).split(WORD_BREAK));
   const toldKeys = new Set(keyWords(narration, stopWords));
   const acted = new Set(actedFor.map((name) => textKey(name)));
+  // Another hero named in both is no word of the line answered: "walk at
+  // Hedda's shoulder" is not told because Hedda is (epic run 2027-01-01, #7).
+  const heroes = new Set(lines.flatMap((line) => nameWords(line.name)));
   const answered = (line: TurnLine) => {
     if (acted.has(textKey(line.name)) || nameWords(line.name).some((word) => told.has(word))) {
       return true;
     }
-    const own = [...new Set(keyWords(line.content, stopWords))];
+    const own = [...new Set(keyWords(line.content, stopWords))].filter((word) => !heroes.has(word));
     return own.filter((word) => toldKeys.has(word)).length >= (own.length >= LONG_LINE_WORDS ? 2 : 1);
   };
   if (!lines.some(answered)) {
@@ -88,9 +97,14 @@ export function leftOut(narration: string, lines: readonly TurnLine[], stopWords
 
 // `setOut`: the telling moved the party on, so what is added is told in front
 // of it (turn.ts).
-export function leftOutPrompt(lines: readonly TurnLine[], setOut = false): string {
+// `retold`: the moment is told again for another fault, so the answer goes
+// into that telling (story-faith-logic.ts oneCorrection).
+export function leftOutPrompt(lines: readonly TurnLine[], setOut = false, retold = false): string {
   const names = lines.map((line) => line.name).join(" and ");
   const said = lines.map((line) => `${line.name}: ${line.content.replace(/\s+/g, " ").trim().slice(0, LINE_CHARS)}`).join("\n");
+  if (retold) {
+    return `[System] Your narration passes over what ${names} did or said this turn:\n${said}\nGive ${lines.length === 1 ? "it" : "each"} its outcome or its answer where it belongs in the telling: what the one spoken to says or does in reply, what comes of the deed. Do not quote those words again, and never write a player character's words or choices.`;
+  }
   // The telling stands and the rest is added to it. Asked to tell the moment
   // again, a 20B narrator told only the two it had passed over and dropped
   // the roll it had told the first time; asked to answer them "by name", it
@@ -113,8 +127,38 @@ export function passedOverNote(lines: readonly TurnLine[], room: number): string
   if (!lines.length) {
     return null;
   }
+  const waited = (line: TurnLine) => ((line.exchanges ?? 1) > 1 ? `, asked ${line.exchanges} exchanges ago` : "");
   const frame = (told: string) => `Last turn's narration passed over ${told}. Give ${lines.length === 1 ? "it" : "each"} its outcome or its answer this turn, before anything new.`;
-  const bare = frame(lines.map((line) => `${line.name} ("")`).join("; ")).length;
+  const bare = frame(lines.map((line) => `${line.name} ("")${waited(line)}`).join("; ")).length;
   const each = Math.max(20, Math.floor((room - bare) / lines.length));
-  return frame(lines.map((line) => `${line.name} ("${clipText(line.content.replace(/\s+/g, " "), each)}")`).join("; ")).slice(0, room);
+  return frame(lines.map((line) => `${line.name} ("${clipText(line.content.replace(/\s+/g, " ").replaceAll('"', "'"), each)}")${waited(line)}`).join("; ")).slice(0, room);
+}
+
+// The questions such a note still holds open, read back from its own words: a
+// question to somebody in the scene stays open until they speak to it (epic
+// run 2027-01-01, #7), for as many exchanges as a table would still wait.
+export const WAITS_AT_MOST = 3;
+export function openInNote(note: string): TurnLine[] {
+  return [...note.matchAll(/(?:^Last turn's narration passed over |; )([^"(]+) \("([^"]*)"\)(?:, asked (\d+) exchanges ago)?/g)].flatMap((found) => {
+    const exchanges = Number(found[3] ?? 1);
+    return /[?？]/.test(found[2]) && exchanges < WAITS_AT_MOST ? [{ name: found[1].trim(), content: found[2], spoken: true, exchanges }] : [];
+  });
+}
+
+// What a turn leaves passed over: the posts the word check finds, and what the
+// reader found of them, a question carried on from the note before counted one
+// exchange longer. A hero once, in the reader's own words for it where it has
+// some: it quotes the part that was skipped. `read` is null where no reader
+// was asked (a fight, a reading that failed): what was open then stays open.
+export function stillOwed(lines: readonly TurnLine[], read: ReadonlyArray<{ name: string; quote: string }> | null, open: readonly TurnLine[]): TurnLine[] {
+  if (!read) {
+    return [...lines, ...open.filter((line) => !lines.some((other) => other.name === line.name)).map((line) => ({ ...line, exchanges: (line.exchanges ?? 1) + 1 }))];
+  }
+  const owed = new Map<string, TurnLine>(lines.map((line) => [line.name, line]));
+  for (const name of new Set(read.map((entry) => entry.name))) {
+    const content = read.filter((entry) => entry.name === name).map((entry) => entry.quote).join(" ");
+    const waiting = open.find((line) => line.name === name && read.some((entry) => entry.name === name && textKey(line.content).includes(textKey(entry.quote))));
+    owed.set(name, { name, content, spoken: /[?？]/.test(content), exchanges: (waiting?.exchanges ?? 0) + 1 });
+  }
+  return [...owed.values()];
 }

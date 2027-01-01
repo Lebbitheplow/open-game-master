@@ -397,7 +397,7 @@ export type MadeRoll = {
   total: number | null;
 };
 
-function skillId(name: unknown): string | null {
+export function skillId(name: unknown): string | null {
   return typeof name === "string" && name.trim() ? (findSkill(textKey(name).replace(/[\s-]+/g, "_"))?.id ?? null) : null;
 }
 

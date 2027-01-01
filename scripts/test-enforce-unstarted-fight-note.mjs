@@ -117,7 +117,9 @@ await test("A fight that ran and ended this turn is read for no fight starting, 
   assert.equal(world.encounter(), null, "the fight ended");
   const asked = model.readerRequests.filter((request) => {
     const text = request.messages.map((entry) => String(entry.content ?? "")).join("\n");
-    return text.includes("lunges at Bran") && /Ask: [^\n]*fight_start/.test(text);
+    // The passage asked about comes last; what was told before it is shown
+    // above it, and no claim may quote that.
+    return text.slice(text.lastIndexOf("<<<")).includes("lunges at Bran") && /Ask: [^\n]*fight_start/.test(text);
   });
   assert.equal(asked.length, 0, "the passage told in the fight was read again for a fight starting");
   assert.equal(notes().length, 0, "the fight the turn ended left a note to start it");

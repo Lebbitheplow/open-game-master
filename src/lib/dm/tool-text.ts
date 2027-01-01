@@ -135,6 +135,8 @@ const SYSTEM_OPENINGS = [
   "You have not yet privately answered",
   "Your last attempt at this turn",
   "Your narration ",
+  // story-round-logic.ts oneCorrection.
+  "[^\\n ]+ things in your narration cannot stand as told",
   // form-told-logic.ts: a shape told that nobody took.
   "Your reply has ",
   // model-tuning-logic.ts DECIDE_NOW_NOTE.
