@@ -18,6 +18,7 @@ import {
   type CasterView,
 } from "@/lib/srd/spell-prep";
 import { SpellBook, type SpellTile } from "./SpellBook";
+import { MaterialNote } from "./MaterialNote";
 import { useLocale, useT } from "@/lib/locale";
 import { useSpellLookups, useWiderSpellPool, type PoolSpell } from "./useSpellPool";
 import { textKey } from "@/lib/language/text-logic";
@@ -44,6 +45,9 @@ export function SheetSpells({
     // The species and what it gave (issue #833): its spells get a book of
     // their own, a character with no Spellcasting included.
     race?: string;
+    // Who they are and what they carry, for what a spell's material takes.
+    name?: string;
+    equipment?: CharacterSheet["equipment"];
     features?: CharacterSheet["features"];
     resources?: CharacterSheet["resources"];
     racialChoices?: { variant?: string } | null;
@@ -176,6 +180,8 @@ function CasterBook({
   const [editing, setEditing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ tone: "note" | "error"; text: string } | null>(null);
+  // The spell just prepared, for what its material takes (MaterialNote).
+  const [chosen, setChosen] = useState<SpellTile | null>(null);
   const maxLevel = maxSpellLevelOf(view);
   const canPrepare = editable && view.style !== "known";
   // The whole class list is only needed while a prepared caster edits.
@@ -238,6 +244,7 @@ function CasterBook({
       tile.state === "pending" ? "cancel" : tile.state === "ready" ? "unprepare" : "prepare";
     setBusy(true);
     setMessage(null);
+    setChosen(null);
     try {
       const response = await fetch(`/api/campaigns/${sheet.campaignId}/sheet/spells`, {
         method: "POST",
@@ -245,6 +252,7 @@ function CasterBook({
         body: JSON.stringify({ action, spell: tile.name, classId: view.classId, sheetId: sheet.id }),
       });
       const data = (await response.json().catch(() => ({}))) as { error?: string; note?: string };
+      setChosen(response.ok && action === "prepare" ? tile : null);
       setMessage(
         response.ok
           ? { tone: "note", text: data.note ?? t("Done.", { context: "sheet.spells.done" }) }
@@ -317,6 +325,7 @@ function CasterBook({
                 {message.text}
               </p>
             ) : null}
+            {editing && chosen && sheet.name && sheet.equipment ? <MaterialNote hero={{ ...sheet, name: sheet.name, equipment: sheet.equipment }} spells={[chosen]} /> : null}
           </>
         }
       />

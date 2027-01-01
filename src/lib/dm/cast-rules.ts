@@ -30,7 +30,7 @@ import { writtenRituals } from "@/lib/srd/ritual-book";
 import { beastShapeMaterialProblem } from "@/lib/dm/mt-srd-druid";
 import { subtleSpellPaid } from "@/lib/dm/mt-srd-metamagic-logic";
 import { hasItemTag } from "@/lib/srd/item-tags";
-import { focusProblem as focusRefusal } from "@/lib/dm/cast-materials";
+import { focusMissing, focusProblem as focusRefusal } from "@/lib/dm/cast-materials";
 import { wieldedWeaponFocus } from "@/lib/dm/ar-wbf-bard-casting-logic";
 import { projectedComponents } from "@/lib/dm/ar-wbf-warlock-projection-logic";
 import { telekineticComponents } from "@/lib/dm/ar-wbf-feat-doors-logic";
@@ -463,10 +463,12 @@ export function componentProblem(sheet: Caster, facts: SpellFacts | null, option
 // cards both ask this, so a card is never shut on a component the cast does
 // not need: the Hand read the printed components, and shut every spell of a
 // level 20 druid with both hands full though Archdruid casts them.
-export function castComponents(sheet: Caster, facts: SpellFacts | null, grant: GrantedCast | null, extras?: SubclassExtras, options: { handsFree?: boolean } = {}): { facts: SpellFacts | null; problem: ToolError | null } {
+export function castComponents(sheet: Caster, facts: SpellFacts | null, grant: GrantedCast | null, extras?: SubclassExtras, options: { handsFree?: boolean; noMarket?: () => string | null } = {}): { facts: SpellFacts | null; problem: ToolError | null } {
   const cast = componentsAsCast(sheet, facts, grant, extras);
   // A beast's body provides no material (mt-srd-druid.ts, Beast Spells).
-  return { facts: cast, problem: beastShapeMaterialProblem(sheet, cast) ?? componentProblem(sheet, cast, options) ?? focusRefusal(sheet, cast) };
+  // Where the caster stands is asked only once a pouch is missing.
+  const focus = () => (focusMissing(sheet, cast) ? focusRefusal(sheet, cast, options.noMarket?.() ?? null) : null);
+  return { facts: cast, problem: beastShapeMaterialProblem(sheet, cast) ?? componentProblem(sheet, cast, options) ?? focus() };
 }
 
 // The weapon a caster with both hands full puts away to cast: the last
