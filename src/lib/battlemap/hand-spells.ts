@@ -87,7 +87,7 @@ import type { ToolError } from "@/lib/dm/tool-errors";
 import type { StoredSpell } from "@/lib/srd/spell-storing";
 import { compareNames, textKey } from "@/lib/language/text-logic";
 import { featureSpellReachFeet } from "@/lib/dm/ar-wbf-bard-casting-logic";
-import { forPlayers } from "@/lib/language/player-text";
+import { forPlayers, withoutFieldNotes } from "@/lib/language/player-text";
 import { INFUSE_COUNTER, infusionPicks } from "@/lib/srd/infusion-picks";
 import { countersSpentByActions } from "@/lib/srd/action-cost";
 import { heldFeatureActions } from "@/lib/srd/workshop-actions";
@@ -867,7 +867,7 @@ export function featureCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT, 
       dice = `+${damage}`;
       target = "enemy";
     }
-    const guidance = resourceGuidance(id, locale) ?? def.guidance;
+    const guidance = withoutFieldNotes(resourceGuidance(id, locale) ?? def.guidance);
     const name = resourceDisplayName(id, locale) ?? def.displayName;
     const picked = counterPick(def, sheet, t);
     const card: HandCard = {

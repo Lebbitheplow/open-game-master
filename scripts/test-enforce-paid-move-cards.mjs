@@ -418,4 +418,13 @@ await test("Somebody behind a door, or whom the fight goes on without, is neithe
   }
 });
 
+await test("A card that moves somebody tells its player nothing about a tool's fields: the chips name the creature.", async () => {
+  for (const [who, name] of [[wanderer, "Misty Wanderer"], [conjurer, "Benign Transposition"]]) {
+    await stage(who, [6, 5]);
+    const card = hand(who).find((entry) => entry.name === name);
+    assert.ok(card.description.length > 40, `${name}: the card lost its words`);
+    assert.doesNotMatch(`${card.rules} ${card.description}`, /target(?:Character|Enemy)Id|\(\s*\)/, name);
+  }
+});
+
 await finish();
