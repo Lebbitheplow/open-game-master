@@ -1635,6 +1635,7 @@
     "Battlefield": "Поле боя",
     "Battlefield tools": "Инструменты поля боя",
     "Beam connected: free at its target. Others: new casting, beam ends.": "Луч попал: можно продолжить без затрат по той же цели. По другим целям требуется новое сотворение, а луч прекращается.",
+    "The marked creature is down: the mark moves to another for a bonus action.": "Отмеченное существо пало: метка переходит на другое бонусным действием.",
     "Beast form hit points. {name}'s own: {current}/{max}": "Хиты звериного облика. Личные хиты {name}: {current}/{max}",
     "Beasts and plants must pass a save to attack you at all.": "Звери и растения должны преуспеть в спасброске, чтобы атаковать вас.",
     "Beat": "Сюжетное событие",

@@ -20,6 +20,7 @@ import {
 import { attackSenses, characterSenses, enemySenses } from "@/lib/dm/attack-light";
 import { attackSightVerdict } from "@/lib/dm/attack-sight";
 import { alliesSeen } from "@/lib/dm/allies-in-reach";
+import { markMovesFor } from "@/lib/dm/mark-move";
 import { movableNow } from "@/lib/dm/willing-move";
 import { unseenBecause } from "@/lib/dm/authored-saves";
 import type { PastSight } from "@/lib/dm/condition-logic";
@@ -157,5 +158,8 @@ export function ownSquareFacts(campaignId: string, encounter: Pick<Encounter, "i
   // Who each feature that moves another creature reaches (willing-move.ts).
   const moves = movableNow(campaignId, sheet);
   if (Object.keys(moves).length) out.moves = moves;
+  // The marks on a fallen creature that may move to another now (mark-move.ts).
+  const markMoves = encounter.kind === "fight" ? markMovesFor(campaignId, sheet) : [];
+  if (markMoves.length) out.markMoves = markMoves;
   return out;
 }

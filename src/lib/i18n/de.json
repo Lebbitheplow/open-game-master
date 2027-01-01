@@ -4209,6 +4209,7 @@
     "Show hand": "Hand zeigen",
     "{dice} {onHit}": "{dice} {onHit}",
     "Beam connected: free at its target. Others: new casting, beam ends.": "Strahl hat getroffen: kostenlos auf sein Ziel. Andere: neues Wirken, der Strahl endet.",
+    "The marked creature is down: the mark moves to another for a bonus action.": "Die markierte Kreatur ist gefallen: Das Mal wechselt mit einer Bonusaktion auf eine andere.",
     "Out of {ring}, with no slot. It takes turns to cast: this begins it and holds your action each turn.": "{ring} aufgebraucht, kein Platz übrig. Das Wirken dauert mehrere Züge: Dies beginnt es und bindet in jedem Zug deine Aktion.",
     "Out of {ring}, with no slot.": "{ring} aufgebraucht, kein Platz übrig.",
     "No slot": "Kein Platz",

@@ -494,12 +494,15 @@ export type HandOptions = {
 // `alone`: the character's spends that take the allies they can see and find
 // none in reach (allies-in-reach.ts alliesSeen: Mantle of Inspiration), which
 // use_resource refuses, so their cards are shut.
+// `markMoves`: the spells (Hunter's Mark, Hex) whose marked creature has fallen,
+// by text key: their card moves the mark for a bonus action and no slot
+// (src/lib/dm/mark-move.ts).
 // `moves`: for each of the character's features that move another creature
 // (src/lib/srd/paid-move-rows.ts, by its key), the characters on the board it
 // reaches now (willing-move.ts movableNow). Present only while the character
 // stands on a live board: the card then picks the creature and the square
 // (hand-paid-move.ts).
-export type HandBoardFacts = { hide?: string; silence?: { by: string }; bright?: string; attackAura?: { bonus: number; features: string[] }; walled?: string[]; alone?: string[]; moves?: Record<string, string[]> };
+export type HandBoardFacts = { hide?: string; silence?: { by: string }; bright?: string; attackAura?: { bonus: number; features: string[] }; walled?: string[]; alone?: string[]; markMoves?: string[]; moves?: Record<string, string[]> };
 
 // The board and the party as the gear cards read them: what lies on the
 // ground near this character (the board view's drops), the mount they ride,

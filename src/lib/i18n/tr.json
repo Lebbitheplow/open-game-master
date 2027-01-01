@@ -4996,6 +4996,7 @@
     "Show hand": "Eli göster",
     "{dice} {onHit}": "{dice} {onHit}",
     "Beam connected: free at its target. Others: new casting, beam ends.": "Işın isabet etti: hedefinde bedava. Diğerlerinde: yeni büyü yapılır, ışın biter.",
+    "The marked creature is down: the mark moves to another for a bonus action.": "İşaretli yaratık yere serildi: işaret, bir bonus aksiyonla başkasına geçer.",
     "Out of {ring}, with no slot. It takes turns to cast: this begins it and holds your action each turn.": "{ring} kalmadı, yuva da yok. Büyü birkaç sıra sürer: bu, büyüyü başlatır ve her sıra eyleminizi bağlı tutar.",
     "Out of {ring}, with no slot.": "{ring} kalmadı, yuva da yok.",
     "No slot": "Yuva yok",

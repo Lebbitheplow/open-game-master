@@ -4172,6 +4172,7 @@
     "Show hand": "Montrer la main",
     "{dice} {onHit}": "{dice} {onHit}",
     "Beam connected: free at its target. Others: new casting, beam ends.": "Rayon relié : gratuit sur sa cible. Autre cible : nouvelle incantation, le rayon prend fin.",
+    "The marked creature is down: the mark moves to another for a bonus action.": "La créature marquée est tombée : la marque passe à une autre par une action bonus.",
     "Out of {ring}, with no slot. It takes turns to cast: this begins it and holds your action each turn.": "Via l’objet : {ring} (sans emplacement). L’incantation prend plusieurs tours : celle-ci la commence et mobilise ton action à chaque tour.",
     "Out of {ring}, with no slot.": "Via l’objet : {ring} (sans emplacement).",
     "No slot": "Aucun emplacement",

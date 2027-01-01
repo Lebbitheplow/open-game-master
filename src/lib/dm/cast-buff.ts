@@ -64,6 +64,7 @@ import { unwillingResist } from "@/lib/dm/hostile-buffs";
 import { badArguments, holdingHint, invalidArguments, noneNamed, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { heldByCompanion } from "@/lib/dm/companion-question";
 import { zoneArgsSchema, zonePlacement } from "@/lib/dm/zone-args";
+import { moveMarkByCast } from "@/lib/dm/mark-move";
 import { textKey } from "@/lib/language/text-logic";
 import { isNamed, nameChoice } from "@/lib/srd/feature-names";
 import { castsSpells } from "@/lib/srd";
@@ -218,6 +219,14 @@ export function handleCastBuff(
     return applyDmMutation(campaign, turn.id, "use_spell_slot", JSON.stringify({
       characterId: sheet.id, spell: spellFacts.name, ...(args.level ? { level: args.level } : {}), ...(args.ritual ? { ritual: true } : {}), reason: (args.reason ?? "").slice(0, 200), ...placementArgs(args),
     }), sheets, sheetsById).result;
+  }
+  // A mark whose creature has fallen moves to the one named here, with no slot
+  // (mark-move.ts): asked before the slots are, which may all be spent.
+  const markedNow = args.targetEnemyId && conditionMarksCreature(resolvedMech?.mech.buff?.condition) ? getActiveEncounter(campaign.id) : null;
+  const newQuarry = markedNow && args.targetEnemyId ? resolveTargetFoe(campaign.id, markedNow, args.targetEnemyId) : null;
+  const markMoved = newQuarry?.status === "alive" && resolvedMech ? moveMarkByCast(campaign.id, sheet, resolvedMech.name, args.level, newQuarry) : null;
+  if (markMoved) {
+    return markMoved;
   }
   // The reason goes to the check too: a travel spell reads its plane there
   // (Plane Shift attunes a bare rod to the plane it names), and without it a
@@ -522,6 +531,11 @@ export function handleCastBuff(
       if (ward) {
         warded.set(target.id, ward);
       }
+    }
+    // A quarry no spell reaches: the mark its caster would carry is never laid.
+    const shielded = quarry ? spellWardOn({ encounterId: encounterNow.id, casterId: sheet.id, targetId: quarry.id, targetName: quarry.displayName, facts }) : null;
+    if (shielded) {
+      warded.set(sheet.id, shielded);
     }
   }
 
