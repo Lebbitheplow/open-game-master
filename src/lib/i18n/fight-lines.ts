@@ -16,6 +16,7 @@ import { contentName, type FrNamesTable } from "@/lib/content/names";
 import { damageTypeWord } from "@/lib/dm/damage-logic";
 import { compileLine, type CompiledLine, type EngineLine } from "@/lib/i18n/line-patterns";
 import type { Locale, TranslateVars } from "@/lib/i18n/translate";
+import { TURN_SENTENCES, attackPattern, attackWords, unseenWord } from "@/lib/i18n/turn-lines";
 import { pluralOf } from "@/lib/messages-logic";
 
 type T = ((english: string, vars?: TranslateVars) => string) & { locale?: Locale };
@@ -163,6 +164,8 @@ export const SHORT_FIGHT_SENTENCES: readonly EngineLine[] = [
   "{rider} gets down from {mount}.",
   "{name} dismounts.",
   "{name} moves toward {target}.",
+  // enemy-found-logic.ts
+  "{name} searches and finds {names}.",
   // long-casting-logic.ts slotWords, in the lines of a finished casting
   "As a ritual it spends no slot.",
   "Its level {level} slot is spent then.",
@@ -223,8 +226,9 @@ export const FIGHT_PHRASES = {
 
 // What a slot holds. A name never runs over the end of a sentence (in any
 // language: the neighbours may be translated already), so a sentence found
-// inside a note takes no word of the one before it.
-const NAME = "(?:[^.\\n:;!?。！？：；]|\\.(?!\\s|$))+?";
+// inside a note takes no word of the one before it. "Dr. Vex" and "St. Ivo"
+// are still names.
+const NAME = "(?:[^.\\n:;!?。！？：；]|\\.(?!\\s|$)|(?<=(?<!\\p{L})\\p{Lu}\\p{Ll}?)\\.(?= ))+?";
 // An effect's own name may carry a colon ("aspect of the wyrm: frighten").
 const EFFECT_NAME = "(?:[^.\\n;!?]|\\.(?!\\s|$))+?";
 const NUMBER = "-?\\d+";
@@ -262,7 +266,7 @@ function amongOthers(line: EngineLine, shapes = SHAPES): CompiledLine {
 
 function tables(): Tables {
   if (!compiled) {
-    const sure = FIGHT_SENTENCES.map((line) => amongOthers(line));
+    const sure = [...FIGHT_SENTENCES, ...TURN_SENTENCES].map((line) => amongOthers(line));
     compiled = {
       sure,
       all: [...sure, ...SHORT_FIGHT_SENTENCES.map((line) => amongOthers(line, SHORT_SHAPES))],
@@ -311,6 +315,8 @@ function shownSlot(slot: string, value: string, t: T, locale: Locale): string {
       return t(value);
     case "roll":
       return value === "an automatic failure" ? t(value) : value;
+    case "name":
+      return unseenWord(value, t);
     case "names":
       return value.replace(/ and (?=(?:(?! and ).)*$)/, () => t(" and "));
     // Who a swallower left behind, each with the square they lie on.
@@ -345,6 +351,7 @@ function phrase(slot: string, value: string, t: T, locale: Locale): string | nul
 // ---- a creature's special action (enemy-special-logic.ts specialLine) ----
 
 const SPECIAL = new RegExp(`(?<=^|\\s)(${NAME}) (?:moves to (\\(\\d+,\\d+\\)) and )?uses (${NAME}) \\(([A-Z]{3}) save DC (\\d+)\\): ([^\\n]+?)\\.(?=\\s|$)`, "gu");
+const ATTACK = attackPattern(NAME);
 const CAUGHT = /^(.+?) (is immune to it|fails|saves)(?: \((-?\d+)\))?(?:, (\d+)(?: ([a-z][a-z ]*?))? damage)?(?:, (.+?))?( and dies| and falls)?$/u;
 
 // One creature it caught: its save, then what that cost it.
@@ -373,7 +380,7 @@ function specialWords(m: RegExpExecArray, t: T, locale: Locale): string | null {
   const [, name, square, ability, save, dc, rows] = m;
   const caught = rows.split("; ").map((row) => caughtWords(row, t, locale));
   if (caught.includes(null)) return null;
-  const vars = { name, ability: contentName("actions", ability, locale), save: t(save), dc, results: apart(caught as string[], t) };
+  const vars = { name: unseenWord(name, t), ability: contentName("actions", ability, locale), save: t(save), dc, results: apart(caught as string[], t) };
   return square
     ? t("{name} moves to {square} and uses {ability} ({save} save DC {dc}): {results}.", { ...vars, square })
     : t("{name} uses {ability} ({save} save DC {dc}): {results}.", vars);
@@ -436,6 +443,9 @@ export function fightLine(t: T, raw: string): string | null {
       const words = specialWords(special, t, locale);
       if (words) next = { words, end: SPECIAL.lastIndex };
     }
+    ATTACK.lastIndex = at;
+    const attack = next ? null : ATTACK.exec(raw);
+    if (attack?.index === at) next = { words: attackWords(attack.groups!, t, locale), end: ATTACK.lastIndex };
     for (const line of next ? [] : tables().all) {
       line.re.lastIndex = at;
       const found = line.re.exec(raw);
@@ -462,6 +472,7 @@ export function fightClauses(t: T, raw: string): string {
     .map((part, index) => {
       if (index % 2) return part;
       let out = part.replace(SPECIAL, (...m) => specialWords(m as unknown as RegExpExecArray, t, locale) ?? m[0]);
+      out = out.replace(ATTACK, (...m) => attackWords(m.at(-1) as Record<string, string>, t, locale));
       for (const line of tables().sure) {
         out = out.replace(line.re, (...m) => shown(line, m.at(-1) as Record<string, string>, t, locale));
       }

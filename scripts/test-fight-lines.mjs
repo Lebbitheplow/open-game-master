@@ -12,6 +12,14 @@ import { register } from "node:module";
 register("./lib/register-jsx.mjs", import.meta.url);
 
 const { fightLine, fightClauses, FIGHT_SENTENCES, SHORT_FIGHT_SENTENCES, FIGHT_PHRASES } = await import("../src/lib/i18n/fight-lines.ts");
+// As the app does at start: the chat asks for its readers through this.
+await import("../src/lib/i18n/line-readers-install.ts");
+const { TURN_SENTENCES } = await import("../src/lib/i18n/turn-lines.ts");
+const { RETURNED_LINES, returnedLine } = await import("../src/lib/i18n/returned-lines.ts");
+const { returnReason } = await import("../src/lib/dm/intent-logic.ts");
+const { beyondReachWords } = await import("../src/lib/dm/fight-away-logic.ts");
+const { attackLine, aimLine, standStillLine } = await import("../src/lib/dm/turn-lines-logic.ts");
+const { translateCardReturnedReason } = await import("../src/app/campaigns/[campaignId]/CardReturnedNote.tsx");
 const { inMetres, readsMetres } = await import("../src/lib/i18n/distance.ts");
 const { translate, installCatalog } = await import("../src/lib/i18n/translate.ts");
 const { pluralOf } = await import("../src/lib/messages-logic.ts");
@@ -56,12 +64,12 @@ function test(name, fn) {
 
 const says = (line) => (typeof line === "string" ? line : line.says);
 const shows = (line) => (typeof line === "string" ? line : line.shows);
-const EVERY = [...FIGHT_SENTENCES, ...SHORT_FIGHT_SENTENCES];
+const EVERY = [...FIGHT_SENTENCES, ...TURN_SENTENCES, ...SHORT_FIGHT_SENTENCES];
 
 // A value for each slot that reads the same in every language: numbers, and
 // names no table knows.
 const NUMBERS = { ac: 15, bonus: 2, count: 4, damage: 8, dc: 13, feet: 10, hours: 3, hp: 7, left: 24, level: 5, lost: 6, max: 30, rolled: 18, roll: 17, from: 5, to: 14, total: 9 };
-const NAMES = { attacker: "Goblin 1", walker: "Bram", healer: "Kara", rider: "Grusha", mount: "Dapple", target: "Goblin 2", ally: "Tovin", caster: "Ilvane", creature: "Goblin 1", list: "Fern, Moss", names: "Fern", spell: "Ashfall Hymn", effect: "Ashfall Hymn", source: "Ashfall Hymn", condition: "Ashmarked", item: "Ashen Loop", weapon: "Ashen Claw", tool: "resolve_spell", cause: "the tide turned", why: "the tide turned", slot: "the tide turned", parry: "the tide turned", helper: "Ottilie", roller: "Bram", feature: "Ashen Favour", change: "+3", did: "+3", pool: "Channel Divinity" };
+const NAMES = { attacker: "Goblin 1", walker: "Bram", healer: "Kara", rider: "Grusha", mount: "Dapple", steed: "Dapple", target: "Goblin 2", ally: "Tovin", caster: "Ilvane", creature: "Goblin 1", list: "Fern, Moss", names: "Fern", spell: "Ashfall Hymn", effect: "Ashfall Hymn", source: "Ashfall Hymn", condition: "Ashmarked", item: "Ashen Loop", weapon: "Ashen Claw", tool: "resolve_spell", cause: "the tide turned", why: "the tide turned", slot: "the tide turned", parry: "the tide turned", helper: "Ottilie", roller: "Bram", feature: "Ashen Favour", change: "+3", did: "+3", pool: "Channel Divinity" };
 const SAMPLE = { name: "Sera", ...NUMBERS, ...NAMES, ability: "WIS", check: "Perception", type: "fire" };
 const inLanguage = (locale) => ({ ...SAMPLE, ability: translate(locale, "WIS"), check: translate(locale, "Perception"), type: damageTypeWord("fire", locale), pool: translate(locale, "Channel Divinity") });
 const fill = (line, vars = SAMPLE) => line.replace(/\{(\w+)\}/g, (_, slot) => {
@@ -353,6 +361,82 @@ test("what a person wrote is not read as the engine's", () => {
   ]) {
     assert.equal(fightLine(tFor("fr"), raw), null, raw);
     assert.equal(fightClauses(tFor("fr"), raw), raw);
+  }
+});
+
+// The attack as the engine writes it, built by its own writer: the chat used
+// to read one swing that hit, and nothing else.
+test("an attack is read with every swing of it, and with what became of its target", () => {
+  const swing = { attack: "Scimitar", rolled: 17, hit: true, damage: 8 };
+  const line = (over = {}) => attackLine({ name: "Goblin 1", target: "Dr. Vex", attack: "Scimitar", vsAc: 15, fell: false, swings: [swing], ...over });
+  for (const locale of LOCALES) {
+    const t = tFor(locale);
+    const weapon = contentName("items", "Scimitar", locale);
+    const hit = (word) => expected(locale, "{roll} vs AC {ac}: {outcome} for {dmg}", { roll: 17, ac: 15, outcome: translate(locale, word), dmg: 8 });
+    const missed = expected(locale, "{roll} vs AC {ac}: {outcome}", { roll: 3, ac: 15, outcome: translate(locale, "MISS") });
+    const whole = (swings, enemy = "Goblin 1") =>
+      expected(locale, "{enemy} attacks {target} with {weapon} ({swings}).", { enemy, target: "Dr. Vex", weapon, swings: swings.reduceRight((rest, first) => expected(locale, "{first}; {rest}", { first, rest })) });
+    const reads = (raw, shown) => {
+      assert.equal(translateSystemNote(t, raw), shown, `${locale}: ${raw}`);
+      // Beside words nobody knows, it is still read.
+      assert.equal(fightClauses(t, `The bell tolls. ${raw}`), `The bell tolls. ${shown}`);
+    };
+    reads(line(), whole([hit("HIT")]));
+    reads(line({ fell: true }), `${whole([hit("HIT")])} ${expected(locale, "{target} falls!", { target: "Dr. Vex" })}`);
+    reads(line({ died: true, swings: [{ ...swing, crit: true }] }), `${whole([hit("CRIT")])} ${expected(locale, "{target} dies!", { target: "Dr. Vex" })}`);
+    reads(
+      line({ swings: [swing, { rolled: 3 }, { rolled: 12, duplicate: true }, { attack: "Scimitar", skipped: "Dr. Vex is out of this attack's reach" }] }),
+      whole([hit("HIT"), missed, expected(locale, "{roll}: strikes a duplicate", { roll: 12 }), expected(locale, "{weapon} not made: {target} is out of this attack's reach", { weapon, target: "Dr. Vex" })]),
+    );
+    reads(line({ swings: [swing, { attack: "Scimitar", missed: "the tide turned" }] }), whole([hit("HIT"), "Scimitar: the tide turned"]));
+    const unseen = expected(locale, "someone unseen");
+    const someone = `${unseen.charAt(0).toLocaleUpperCase()}${unseen.slice(1)}`;
+    reads(line({ name: "Someone unseen" }), whole([hit("HIT")], someone));
+    reads(aimLine("Someone unseen", "Dr. Vex", "near"), expected(locale, "{name} goes for {target}, the nearest.", { name: someone, target: "Dr. Vex" }));
+  }
+  const raw = `Skipped enemy turns resolve automatically: ${aimLine("Goblin 1", "Kara", "hurt")} ${line({ target: "Kara", died: true })}`;
+  assert.equal(translateSystemNote(enT, raw), raw);
+  for (const locale of LOCALES) assert.doesNotMatch(translateSystemNote(tFor(locale), raw), /Skipped|goes for|attacks|HIT for|dies/, locale);
+});
+
+test("a creature that did not attack says why in the reader's language", () => {
+  const stills = [
+    { why: "surprised" }, { why: "no_foe" }, { why: "no_target" }, { why: "waiting" }, { why: "other" }, { why: "held", holder: "Kara" },
+    ...["reach", "range", "sight", "fear"].flatMap((why) => [true, false].map((closedIn) => ({ why, target: "Kara", closedIn }))),
+  ];
+  for (const still of stills) {
+    const raw = standStillLine("Goblin 1", still);
+    for (const locale of LOCALES) assert.notEqual(translateSystemNote(tFor(locale), raw), raw, `${locale}: ${raw}`);
+  }
+});
+
+test("why a card went back to the hand reads in the reader's language", () => {
+  const values = { x: 3, y: 4, width: 20, height: 15, distance: 45, range: 30, caster: "Ilvane", name: "Sera", feature: "Ashfall Step", spell: "Antimagic Field" };
+  for (const line of RETURNED_LINES) {
+    const raw = fill(says(line), values);
+    assert.equal(translateCardReturnedReason(enT, raw), raw);
+    for (const locale of LOCALES) {
+      assert.equal(translateCardReturnedReason(tFor(locale), raw), expected(locale, shows(line), { ...values, spell: contentName("spells", "Antimagic Field", locale) }), `${locale}: ${raw}`);
+    }
+    for (const words of says(line).split(/\{\w+\}/)) {
+      if (words.replace(/[^A-Za-z]/g, "").length < 5) continue;
+      // zone-rules.ts writes the one field's name into its sentence.
+      const piece = words === ", and no teleport works into it or out of it." ? `Antimagic Field${words}` : words;
+      assert.ok(ENGINE.includes(piece), `${says(line)}: ${JSON.stringify(words)}`);
+    }
+  }
+  const played = { name: "Sera", characterId: "s", intent: { type: "attack", targetName: "Goblin 1" } };
+  for (const locale of LOCALES) {
+    const t = tFor(locale);
+    assert.equal(translateCardReturnedReason(t, returnReason(played, [])), expected(locale, "Nothing the GM did this turn carried it out."));
+    const first = (raw) => raw.slice(0, raw.indexOf(". ") + 1);
+    assert.equal(
+      translateCardReturnedReason(t, first(beyondReachWords(["Bram", "Kara"], true, "this cannot reach them"))),
+      ["Bram", "Kara"].map((name) => expected(locale, "{name} is behind a shut door and comes in on their own turn.", { name })).join(" "),
+    );
+    assert.equal(translateCardReturnedReason(t, first(beyondReachWords(["Bram"], false, "this cannot reach it"))), expected(locale, "{name} is not at this fight.", { name: "Bram" }));
+    assert.equal(returnedLine(t, "The tide turned."), null);
+    assert.equal(translateCardReturnedReason(t, "The tide turned."), "The tide turned.", "an unknown reason stays as written, never blank");
   }
 });
 

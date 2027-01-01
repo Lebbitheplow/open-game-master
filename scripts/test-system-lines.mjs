@@ -49,6 +49,8 @@ test("the recap keeps the words a stored line has always had", () => {
 // English when the French sync matched both verbs with one key.
 const { translateSystemNote } = await import("../src/app/campaigns/[campaignId]/MessageParts.tsx");
 const { translate } = await import("../src/lib/i18n/translate.ts");
+// As the app does at start: the chat asks for its readers through this.
+await import("../src/lib/i18n/line-readers-install.ts");
 await import("../src/lib/i18n/fr-catalog.ts");
 const en = (key, vars) => translate("en", key, vars);
 const fr = (key, vars) => translate("fr", key, vars);
@@ -136,7 +138,7 @@ test("a fight's reasons read in the reader's language, several in one note, and 
   for (const locale of ["es", "de", "fr", "ru", "tr", "zh"]) {
     const read = FIGHT_REASONS.map(([key, vars]) => translate(locale, key, vars));
     read.forEach((line, index) => assert.notEqual(line, translate("en", ...FIGHT_REASONS[index]), `${locale}: ${line}`));
-    assert.equal(translateSystemNote((key, vars) => translate(locale, key, vars), note), read.join(" "), locale);
+    assert.equal(translateSystemNote(Object.assign((key, vars) => translate(locale, key, vars), { locale }), note), read.join(" "), locale);
   }
 });
 

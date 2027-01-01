@@ -5,6 +5,7 @@
 import { translateZoneNote } from "@/lib/battlemap/zone-note-words";
 import { fightClauses, fightLine } from "@/lib/i18n/fight-lines";
 import { installLineReaders } from "@/lib/i18n/line-readers";
+import { returnedLine } from "@/lib/i18n/returned-lines";
 import { pactLine, storyClauses, storyLine } from "@/lib/i18n/story-lines";
 
-installLineReaders({ fightLine, fightClauses, storyLine, storyClauses, pactLine, translateZoneNote });
+installLineReaders({ fightLine, fightClauses, storyLine, storyClauses, pactLine, returnedLine, translateZoneNote });
