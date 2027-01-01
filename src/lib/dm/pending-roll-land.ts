@@ -160,25 +160,32 @@ function landOne(campaign: Campaign, pending: PendingRoll, thrown: RollResult, l
   // The card as a rule reads it (src/lib/roll-parts.ts): a check's skill, a save's ability.
   const asCard = { detail: pending.detail, parts: pending.parts ?? null };
   const settledLines: string[] = [];
-  const own =
+  // A swing whose turn is over lands on nothing (resolvePendingPcAttack), so
+  // nobody pays to carry it: not its roller, and not an ally.
+  const lost = pending.kind === "attack" && pending.attack ? attackTurnOver(campaignId, pending.attack as AttackRecord, pending.characterId) : false;
+  const settleOwn = (): RollResult =>
     attacker && pending.attack && !decides
       ? settleRows(campaign, attacker, settleAttackDie(campaignId, attacker, thrown, parkedTargetAc(campaignId, pending.attack)), { kind: "attack", ac: parkedTargetAc(campaignId, pending.attack), critRange: pending.attack.critRange ?? 20, advantage: pending.advantage, elvenAccuracy: (pending.attack as AttackRecord).elvenAccuracy === true, swing: pending.attack as AttackRecord }, settledLines)
       : roller && pending.dc !== null && !waits
         ? settleRows(campaign, roller, heldDieWaits(roller, pending.dc) ? settleHeldDie(campaignId, roller.id, thrown, pending.dc) : thrown, { kind: pending.kind, dc: pending.dc, check: { skill: pending.kind === "skill_check" ? rollSkill(asCard) : null, tool: pending.carry?.tool }, save: pending.kind === "saving_throw" ? rollAbility(asCard) : null, luckRode: luckRodeThrow(pending.expression, pending.advantage) }, settledLines)
         : thrown;
   // Last, one seat with no card may help a roll that still fails
-  // (ally-settle.ts): where the roller's card has closed (`thrown`), or they
-  // had none. A player's roll that may yet open a card is left to it.
+  // (ally-settle.ts). Whatever lands here is past its card: each route that
+  // takes a player's dice asks for their choices first, and lands the roll
+  // only once there is none (the pending-rolls routes, the card's clock). So
+  // dice entered at the table are helped as the server's own throw is.
   const whose = pending.characterId ? getSheetById(pending.characterId) : null;
-  const closed = Boolean(pending.thrown) || !rollsCanWait(whose);
-  const outcome =
-    !whose || !closed
+  const settleAlly = (own: RollResult): RollResult =>
+    !whose
       ? own
       : pending.kind === "attack" && pending.attack
         ? settleAllyHelp(campaign, whose, own, { kind: "attack", ac: parkedTargetAc(campaignId, pending.attack), critRange: pending.attack.critRange ?? 20 }, settledLines)
         : isCheckOrSave(pending.kind) && pending.dc !== null
           ? settleAllyHelp(campaign, whose, own, { kind: pending.kind, dc: pending.dc, save: pending.kind === "saving_throw" ? rollAbility(asCard) : null }, settledLines)
           : own;
+  // Paid under the turn the card was dealt on, as what a player spends on the
+  // card is, so its revert gives the uses back (issue #622).
+  const outcome = lost ? thrown : runInTurnScope(pending.turnId, () => settleAlly(settleOwn()));
   if (outcome !== thrown) {
     // The server threw that die: the roll is no longer the player's alone.
     landing = { ...landing, physical: false };

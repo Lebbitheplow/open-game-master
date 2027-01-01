@@ -1356,5 +1356,68 @@ await check("Where a player's card has closed and the roll still fails, a compan
   await camp();
 });
 
+// A to-hit or save card its player fills in with their own dice (held here, so the server throws the scripted face).
+const holdsRolls = async (run) => {
+  const { call } = await import("./lib/enforce-campaign.mjs");
+  const prefs = await world.route("campaigns/[campaignId]/members/me");
+  const pendingRoute = await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]");
+  const owner = { id: world.sheet(hero.id).userId };
+  const set = async (holdRolls) => {
+    world.signIn(owner);
+    assert.ok((await call(prefs, "PATCH", { holdRolls }, { campaignId: world.campaignId })).status < 300);
+  };
+  await set(true);
+  try {
+    await run(async (...faces) => {
+      const [card] = listOpenPendingRolls(world.campaignId);
+      world.signIn(owner);
+      world.dice(...faces);
+      const landed = await call(pendingRoute, "POST", { fallback: "digital" }, { campaignId: world.campaignId, pendingRollId: card.id });
+      world.clearDice();
+      assert.equal(landed.status, 200, JSON.stringify(landed.json));
+      return { card, landed: landed.json };
+    });
+  } finally {
+    await set(false);
+  }
+};
+
+await check("Dice a player enters themselves are helped as the server's own throw is, once their card has nothing to ask; and the turn's undo gives the use back.", async () => {
+  const { listAuditForTurn } = await import("../src/lib/db/sheet-audit.ts");
+  await camp({ [mate.id]: FLASH });
+  await holdsRolls(async (release) => {
+    await save(12, []);
+    const { card, landed } = await release(10);
+    assert.equal(landed.roll?.total, 13, `10 fails 12, and nothing of the player's own could change it: ${JSON.stringify(landed).slice(0, 300)}`);
+    assert.equal(used("art_flash_of_genius", mate), 1);
+    assert.ok(listAuditForTurn(world.campaignId, card.turnId).some((entry) => entry.characterId === mate.id), "the use is on the record of the turn the card was dealt on");
+    await camp({ [hero.id]: FAVORED, [mate.id]: FLASH });
+    await save(12, []);
+    const asked = await release(10);
+    assert.ok(asked.landed.pendingRoll, "their own feature is asked about first");
+    assert.equal(used("art_flash_of_genius", mate), 0, "and nobody helps while it is");
+    const { landPendingRoll } = await import("../src/lib/dm/pending-roll-land.ts");
+    const [open] = listOpenPendingRolls(world.campaignId);
+    landPendingRoll(world.campaign(), open, open.thrown.outcome, open.thrown.landing);
+  });
+  await camp();
+});
+
+await check("A swing whose turn is over lands on nothing, so no companion pays to carry it.", async () => {
+  const { keepRollsLeftBehind } = await import("../src/lib/dm/pending-roll-land.ts");
+  const enemy = await stage(GUIDED);
+  world.patch(mate.id, { ...BARE, ...BLESS });
+  kit.place(mate.id, 4, 5);
+  kit.giveTurn(hero.id);
+  const waits = await swing(enemy, [5]);
+  const [card] = listOpenPendingRolls(world.campaignId);
+  assert.ok(card?.thrown, `the miss waits on their Guided Strike: ${JSON.stringify(waits.result).slice(0, 200)}`);
+  assert.equal(keepRollsLeftBehind(world.campaign(), hero.id), 1);
+  assert.equal(used("channel_divinity", mate), 0, "the swing was lost with its turn");
+  assert.ok(!world.encounter().reactionsUsed.includes(mate.id));
+  await kit.endFight();
+  await camp();
+});
+
 world.close();
 finish();
