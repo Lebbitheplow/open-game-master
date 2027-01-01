@@ -608,7 +608,7 @@ function handleStartEncounter(
   // caught out by somebody in plain sight (a friend draws a knife) is the
   // story's to say, and a person at the console always has their say.
   const crept = actor === "ai" && args.surprised === "enemies" ? heroesInHiding(campaign, sheets.filter((sheet) => !behind.has(sheet.id)), new Set(unseenHeroes.map((sheet) => sheet.id))) : [];
-  const lurking = made.filter((enemy, index) => args.ambush === "enemies" || rows[index].hidden);
+  const lurking = made.filter((_, index) => args.ambush === "enemies" || rows[index].hidden);
   const sprung = actor === "ai" && args.surprised === "party" ? upright.filter((enemy) => lurking.some((each) => each.id === enemy.id)) : [];
   if (crept.length || sprung.length) {
     const ambush = decideAmbush(campaign, crept.length ? "party" : "enemies", crept.length ? upright : sprung, crept.length ? crept : sheets, new Set(unseenHeroes.map((sheet) => sheet.id)));

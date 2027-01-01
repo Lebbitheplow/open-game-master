@@ -19,12 +19,12 @@ import type { DmTurn } from "@/lib/db/dm-turns";
 import { getCampaignById } from "@/lib/db/campaigns";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { listRecentMessages } from "@/lib/db/messages";
-import { getSheetById } from "@/lib/db/sheets";
+import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { canAct } from "@/lib/dm/can-act";
 import { aiPlaysSheet, borrowerNow } from "@/lib/dm/companion-command";
 import { gearLeaving, lentGearRefusal } from "@/lib/lent-character-logic";
 import { claimedBy } from "@/lib/dm/narration-slot";
-import { releasesReadiedOffTurn } from "@/lib/dm/held-turn";
+import { ownTurnOf, releasesReadiedOffTurn } from "@/lib/dm/held-turn";
 import { isNarration, saidAloud } from "@/lib/dm/ooc-question";
 import { resolveSheetRef } from "@/lib/dm/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -676,8 +676,7 @@ const HANDLED = new Set<unknown>(["equip", "unequip", "drop", "pick_up", "hand"]
 
 function gearCardOnly(campaignId: string, ref: string): ToolError | null {
   const encounter = getActiveEncounter(campaignId);
-  const current = encounter?.orderReady && encounter.kind !== "scene" ? encounter.order[encounter.turnIndex] : null;
-  const sheet = current?.kind === "pc" ? getSheetById(current.characterId) : null;
+  const sheet = encounter && encounter.kind !== "scene" ? listSheets(campaignId).find((each) => ownTurnOf(encounter, each.id)) : undefined;
   if (!sheet || aiPlaysSheet(getCampaignById(campaignId), sheet) || !resolveSheetRef(ref, [sheet], new Map([[sheet.id, sheet]]))) {
     return null;
   }

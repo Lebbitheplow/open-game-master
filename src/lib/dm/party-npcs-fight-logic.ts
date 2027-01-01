@@ -47,7 +47,7 @@ const TRADE_LEADS = 3;
 // `trait`: where the storyteller writes what somebody does (set_npc has no
 // field for it), read while the record holds no role.
 export function plainTrade(npc: { role: string; trait: string }, fights: (word: string) => boolean): boolean {
-  const wordsOf = (text: string) => textKey(text).split(/[^\p{L}]+/u).filter(Boolean);
+  const wordsOf = (text: string) => words(textKey(text));
   const said = npc.role.trim() ? wordsOf(npc.role) : wordsOf(npc.trait.split(/[.;]/)[0]);
   const lead = npc.role.trim() ? said : said.slice(0, TRADE_LEADS);
   return lead.some((word) => PLAIN_TRADES.has(word)) && !said.some((word) => !PLAIN_TRADES.has(word) && (FIGHTING_TRADES.has(word) || fights(word)));

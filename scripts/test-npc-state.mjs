@@ -41,7 +41,7 @@ await test("a declared change keeps what it does not name, and freeing removes t
   assert.equal(hurt.state.heldBy, "Mara");
   assert.equal(logic.npcStateWords(hurt.state), "prisoner of Mara, bound, wounded");
   const freed = logic.applyNpcStatePatch(hurt.state, { custody: "free" });
-  assert.deepEqual(freed.state, { custody: "free", heldBy: "", restraint: "none", condition: "wounded", withParty: false, disarmed: false, carries: [] });
+  assert.deepEqual(freed.state, { custody: "free", heldBy: "", restraint: "none", condition: "wounded", withParty: false, disarmed: false, carries: [], freedBy: "Mara" }, "who held them is remembered (party-npcs-fight.ts)");
   const handed = logic.applyNpcStatePatch(taken.state, { heldBy: "Brakk" });
   assert.equal(handed.state.heldBy, "Brakk", "a new keeper alone hands the prisoner over");
 });
@@ -82,7 +82,7 @@ await test("npc_state records a prisoner and refuses what it cannot apply, writi
   assert.equal(sheetOf("Uomo armato").heldBy, "Mara");
   const freed = state({ name: "Uomo armato", custody: "free" });
   assert.equal(freed.state, "free and on their feet");
-  assert.equal(getDatabase().prepare("SELECT state_json FROM npcs WHERE name = ?").get("Uomo armato").state_json, "");
+  assert.deepEqual(JSON.parse(getDatabase().prepare("SELECT state_json FROM npcs WHERE name = ?").get("Uomo armato").state_json), { ...logic.DEFAULT_NPC_STATE, freedBy: "Mara" }, "free, and remembered as having been held");
 });
 
 // ---- A whole turn --------------------------------------------------------
