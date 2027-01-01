@@ -41,7 +41,7 @@ const { STARTER_ONE_SHOT } = await import("../src/lib/starter/one-shot.ts");
 const OUTLINE = "1. The sexton rang the bell for the smugglers. 2. The crypt opens on the river.";
 const SETUP = JSON.stringify({
   premise: "The chapel bell has stopped and the sexton is gone.",
-  openingScene: "The council room above the granary, at dusk.",
+  openingScene: "The council room above the granary, at dusk, with Tamsin Reed at the ledger.",
   secretOutline: OUTLINE,
 });
 const ARC = JSON.stringify({
@@ -49,10 +49,11 @@ const ARC = JSON.stringify({
   stakes: "The village loses its nerve and its river trade.",
   antagonist: "The Hook, a smuggling crew working under the chapel.",
   acts: [
-    { beats: ["The council hires the party", "The sexton's ledger is found", "The crypt gate is forced"] },
+    { beats: ["Tamsin Reed hires the party for the council", "The sexton's ledger is found", "The crypt gate is forced"] },
     { beats: ["The Hook's cache under the chapel", "The bell is raised again"] },
   ],
   finale: "Ring the bell again with the Hook driven off.",
+  cast: [{ name: "Tamsin Reed", role: "council clerk", agenda: "Keep the granary's books shut" }],
 });
 
 async function send(world, user, name, method, body, campaignId = world.campaignId) {
@@ -103,6 +104,7 @@ await test("Begin is refused until the table is ready, then runs setup, the arc,
   const model = await fakeModel();
   model.pointAt(world);
   model.script([reply({ text: PITCH }), reply({ text: SETUP }), reply({ text: ARC })]);
+  model.sceneNotes([{ people: [{ name: "Tamsin Reed", manner: "Reads every sum twice.", wants: "The party gone before the auditor comes." }] }]);
 
   const early = await begin(world, world.owner);
   assert.equal(early.status, 400, JSON.stringify(early.json));
@@ -132,6 +134,8 @@ await test("Begin is refused until the table is ready, then runs setup, the arc,
   assert.doesNotMatch(kickoff[0].content, /Introduce the opening scene/, "the DM's instruction is in the table's note");
   const opening = model.requests.find(isTurnRequest);
   assert.match(JSON.stringify(opening?.messages ?? []), /The party is assembled and the adventure begins\. Introduce the opening scene/, "the opening turn was not asked for the opening scene");
+  // The opening has its notes: no turn comes before it to make them after.
+  assert.match(JSON.stringify(opening?.messages ?? []), /- Tamsin Reed talks like this: Reads every sum twice\. Wants now: The party gone before the auditor comes\./, "the opening was told without its notes");
   // Issue 1318: a job the premise gives the party is where the story opens,
   // and it goes on the quest log even when the arc's planner left it off.
   assert.match(JSON.stringify(opening?.messages ?? []), /A job the premise already gives them goes on the quest log: add it with set_quest unless the quest log already holds it/);

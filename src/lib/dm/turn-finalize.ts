@@ -27,6 +27,7 @@ import { listSheets } from "@/lib/db/sheets";
 import { publishEphemeral, publishPersisted, publishWithSeq } from "@/lib/events";
 import { playHeldSting, scareCouldLand, scareForRequest } from "@/lib/dm/scare";
 import { fightBegan, judgeTurnScare } from "@/lib/dm/scare-judge";
+import { prepareSceneNotes } from "@/lib/dm/scene-notes";
 import type { ImageRequest } from "@/lib/types";
 import { fulfillAutoImage } from "@/lib/dm/images";
 import { imageProducerReady } from "@/lib/image-generate";
@@ -390,6 +391,7 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
   if (!owesOthers) {
     warmNextTurnFor(campaignId);
   }
+  void prepareSceneNotes(campaignId);
 }
 
 // The next turn's first call as the table stands now, sent ahead when the

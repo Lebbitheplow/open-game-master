@@ -47,6 +47,7 @@ import { tableFeatsFrom } from "@/lib/db/table-feats";
 import { tableFeatureActionsFrom, tableFeatureEffectsFrom } from "@/lib/db/table-uses";
 import { getDatabase } from "@/lib/db/core";
 import { campaignThemeLook } from "@/lib/db/custom-themes";
+import { prepareSceneNotes } from "@/lib/dm/scene-notes";
 import { requestDmTurn } from "@/lib/dm/loop";
 import { openPreStoryTies } from "@/lib/dm/known-before";
 import { hasHumanDm, isPrimaryDm, lobbyBlocker, narratorIsAi } from "@/lib/dm/viewer";
@@ -441,6 +442,8 @@ export async function PATCH(
     // kickoff narration behind it on the queue already steers by the arc.
     if (!humanDm) {
       enqueueDmJob(campaignId, () => generateStoryArc(campaignId));
+      // The opening is the one scene no turn comes before.
+      enqueueDmJob(campaignId, () => prepareSceneNotes(campaignId));
     }
     // Chapter 1's rewind point: the settled pre-adventure world (setup and
     // arc done, opening narration not yet written).

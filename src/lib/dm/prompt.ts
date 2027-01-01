@@ -497,6 +497,9 @@ export type DmGameState = {
   // are here.
   storytellerLines?: string[];
   storytellerBlock?: string;
+  // The notes made for this scene between turns, "" with none
+  // (src/lib/dm/scene-notes-logic.ts).
+  sceneNotes?: string;
   // A prompt whose answer goes to the whole table (an out-of-character
   // answer): built without the storyteller's secrets.
   withholdStorytellerSecrets?: boolean;
@@ -1976,6 +1979,11 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   if (state.storytellerLines?.length && !state.withholdStorytellerSecrets) {
     state.storytellerBlock = `Storyteller secrets (yours alone: never said or hinted at the table, in narration, a note or an out-of-character answer, and no player sees them, the party lead included):\n${state.storytellerLines.join("\n")}`;
     moment.push(state.storytellerBlock);
+  }
+  // Told last where the prompt is read ahead: they land between turns, and
+  // follow who the newest lines name.
+  if (state.sceneNotes) {
+    once.push(state.sceneNotes);
   }
   if (state.recentWhispers?.length) {
     turning.push(

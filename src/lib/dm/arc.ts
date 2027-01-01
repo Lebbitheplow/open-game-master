@@ -1059,7 +1059,7 @@ const unanswered = new Set<string>();
 const failedBecause = (campaignId: string) => (unanswered.has(campaignId) ? "unreachable" : "unreadable");
 
 // Whether this storyteller is still sent reply schemas.
-function planSchemaFor(settings: Parameters<typeof storyRouteKey>[0]): boolean {
+export function planSchemaFor(settings: Parameters<typeof storyRouteKey>[0]): boolean {
   return !schemaFailed.has(storyRouteKey(settings));
 }
 

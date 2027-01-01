@@ -72,6 +72,7 @@ import { factionsBlockFor } from "@/lib/dm/faction-attention";
 import { suggestEnemies } from "@/lib/bestiary";
 import { dmTurnToolTokens, dmTurnTuning, measureTurnTools, turnToolsCounted } from "@/lib/dm/turn-tools";
 import { directCards } from "@/lib/dm/turn-cards";
+import { sceneNotesFor } from "@/lib/dm/scene-notes";
 import { loadContext, recentRollsShown, type TurnContext } from "@/lib/dm/turn-context";
 import { buildEncounterState } from "@/lib/dm/turn-encounter-state";
 import { isStageEnabled } from "@/lib/dm/stages";
@@ -281,6 +282,7 @@ export function turnPromptState(campaign: Campaign, history: CampaignMessage[], 
     ...(scope !== null ? { setting: settingHere(campaign) } : {}),
     recentPlayerLine: [...history].reverse().find((message) => message.authorType === "player")?.content.slice(0, 400) ?? "",
     npcMomentText,
+    sceneNotes: said.encounter || oocOnly ? "" : sceneNotesFor(campaignId, history, [campaign.scene, npcMomentText].filter(Boolean).join("\n")),
     namedRulesBlock: namedRulesBlock(campaign, context.sheets, history, { compact: Boolean(said.ruleContext) }),
     // Only this realm's places on a table of several: the GM is not
     // reminded of a harbour an ocean away as somewhere to walk to.
