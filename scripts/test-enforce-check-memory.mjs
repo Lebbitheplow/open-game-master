@@ -118,10 +118,10 @@ await test("Misses are counted against the question, back to its last success; a
 
 await test("What a miss means, by the kind of check, and when the same question has been missed before.", () => {
   const lore = outcomeMeans({ check: { skill: "arcana" }, success: false, missesBefore: 0, guardsBeat: false });
-  assert.match(lore, /^A miss: they do not learn it\. Tell nothing a success would have told, not as a hunch either/);
-  assert.match(outcomeMeans({ check: { skill: "investigation" }, success: false, missesBefore: 0, guardsBeat: false }), /they find nothing, which is not the same as nothing being there\. Never tell the place as clear or safe/);
-  assert.match(outcomeMeans({ check: { skill: "insight" }, success: false, missesBefore: 0, guardsBeat: false }), /Do not tell what is hidden, and do not have the person give it away/);
-  assert.match(outcomeMeans({ check: { skill: "stealth" }, success: false, missesBefore: 0, guardsBeat: false }), /A miss costs something now: seen or heard.*apply_hazard or apply_damage for harm, pass_time for time lost/);
+  assert.match(lore, /^A miss: they do not know\. .*Never the answer or a hunch of it, and never that there is nothing to know/);
+  assert.match(outcomeMeans({ check: { skill: "investigation" }, success: false, missesBefore: 0, guardsBeat: false }), /^A miss: they cannot tell\. Say what they went through, and that they cannot say whether there is anything there\. Never that the place is clear, safe, honest or empty .*never the find or a hint of it/);
+  assert.match(outcomeMeans({ check: { skill: "insight" }, success: false, missesBefore: 0, guardsBeat: false }), /Never what is hidden, never that the person is honest or hides nothing, and the person does not give it away/);
+  assert.match(outcomeMeans({ check: { skill: "stealth" }, success: false, missesBefore: 0, guardsBeat: false }), /If something was at stake it costs them one thing now: seen or heard.*Name that price once.*apply_hazard or apply_damage for harm, pass_time for time lost.*Whoever is alerted acts on it in this same telling/);
   assert.match(outcomeMeans({ check: { skill: "persuasion" }, success: false, missesBefore: 0, guardsBeat: false }), /the person is not moved\. Show their answer/);
   assert.match(outcomeMeans({ check: { skill: "athletics" }, success: false, missesBefore: 0, guardsBeat: false, group: true }), /^A failed group check costs the group something now/);
   // A success states a fact (arc run 2026-12-28, #57); a deed's or a word's
@@ -133,8 +133,19 @@ await test("What a miss means, by the kind of check, and when the same question 
   assert.equal(hit("stealth"), null);
   assert.equal(hit("persuasion", "If it fits here, X."), null);
   assert.match(outcomeMeans({ check: { skill: "arcana" }, success: false, missesBefore: 1, guardsBeat: false }), /This is the second miss at the same question: do not ask for the same check again unless something has changed\. Offer another way\.$/);
-  assert.match(outcomeMeans({ check: { skill: "arcana" }, success: false, missesBefore: 2, guardsBeat: false }), /This is miss 3 at the same question: it is not rolled again\. The story does not stop here: they get through at a price/);
-  assert.match(outcomeMeans({ check: { skill: "arcana" }, success: false, missesBefore: 0, guardsBeat: true }), /stands in the way of the story's current beat, and a miss must not close it\. The story does not stop here/);
+  assert.match(outcomeMeans({ check: { skill: "arcana" }, success: false, missesBefore: 2, guardsBeat: false }), /^A miss that does not stop the story: they get the answer they were after, at a price .*This is miss 3 at the same question: it is not rolled again\.$/);
+  assert.match(outcomeMeans({ check: { skill: "arcana" }, success: false, missesBefore: 0, guardsBeat: true }), /^A miss that does not stop the story: they get the answer they were after, at a price/);
+  // A check that guards the story gets the price and nothing that pulls the
+  // other way (epic run 2027-01-01, #5).
+  for (const skill of ["arcana", "investigation", "insight", "persuasion", "stealth"]) {
+    for (const guarded of [{ missesBefore: 0, guardsBeat: true }, { missesBefore: 2, guardsBeat: false }, { missesBefore: 1, guardsBeat: true }]) {
+      const only = outcomeMeans({ check: { skill }, success: false, ...guarded });
+      assert.doesNotMatch(only, /cannot tell|they do not know|not moved|the attempt fails|Never /, `${skill}: two instructions in one note`);
+      assert.equal(only.match(/name the price once/g).length, 1);
+    }
+  }
+  assert.match(outcomeMeans({ check: { skill: "investigation" }, success: false, missesBefore: 0, guardsBeat: false }), /a new roll takes a new approach, help or more time\.$/);
+  assert.match(hit("survival"), /never "a number they can use"/);
   assert.deepEqual([checkFamily({ ability: "dex", tool: "thieves' tools" }), checkFamily({ ability: "int" }), checkFamily({ ability: "wis" }), checkFamily({ ability: "cha" }), checkFamily({ skill: "survival" })], ["deed", "lore", "search", "sway", "search"]);
   assert.equal(guardsBeat(words(RITE[2]), ["The party binds the Tidefather at Osseth's altar in the drowned chapel"], "english"), true);
   assert.equal(guardsBeat(words("Pip counts the coins in the purse"), ["The party binds the Tidefather at Osseth's altar in the drowned chapel"], "english"), false);
@@ -152,7 +163,7 @@ await test("F194: the rite at DC 20, DC 20, then sent at 25 is rolled at 20, and
   const first = await rolled("Ilvane reads the next line of the rite. (Arcana)", ilvane, { skill: "arcana", difficulty: "hard", reason: RITE[0] }, 10);
   assert.deepEqual([first.dc, first.success], [20, false]);
   assert.equal(first.dcNote, undefined);
-  assert.match(first.means, /^A miss: they do not learn it/);
+  assert.match(first.means, /^A miss: they do not know/);
   const second = await rolled("Ilvane forces the next line through the roar. (Arcana)", ilvane, { skill: "arcana", difficulty: "hard", reason: RITE[1] }, 9);
   assert.deepEqual([second.dc, second.success], [20, false]);
   assert.match(second.means, /This is the second miss at the same question/);
@@ -189,12 +200,12 @@ await test("F127: the third miss at one lore question says it is not rolled agai
   setCheckMemory(world.campaignId, []);
   const question = (n) => `Tobin reads the rite inscriptions on the bell rim, try ${n}, with Vesh correcting the temple's false copies`;
   const one = await rolled("Tobin reads the inscriptions. (Religion)", tobin, { skill: "religion", difficulty: "hard", reason: question("one") }, 2);
-  assert.match(one.means, /^A miss: they do not learn it/);
+  assert.match(one.means, /^A miss: they do not know/);
   assert.doesNotMatch(one.means, /miss \d|second miss/);
   const two = await rolled("Tobin reads them again. (Religion)", tobin, { skill: "religion", difficulty: "hard", reason: question("two") }, 3);
   assert.match(two.means, /second miss at the same question/);
   const three = await rolled("And once more, by the lamp. (Arcana)", ilvane, { skill: "arcana", difficulty: "hard", reason: question("three").replace("Tobin", "Ilvane") }, 2);
-  assert.match(three.means, /This is miss 3 at the same question: it is not rolled again\. The story does not stop here/);
+  assert.match(three.means, /^A miss that does not stop the story: .*This is miss 3 at the same question: it is not rolled again\.$/);
 });
 
 await test("A check sent with no difficulty answers with where its total falls, and leaves the memory alone.", async () => {

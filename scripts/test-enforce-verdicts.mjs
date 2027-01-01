@@ -39,7 +39,7 @@ await test("a search with a difficulty says whether it was met and what a miss m
   world.clearDice();
   assert.equal(missed.dc, 20);
   assert.equal(missed.success, false);
-  assert.match(missed.means, /they find nothing, which is not the same as nothing being there/);
+  assert.match(missed.means, /they cannot say whether there is anything there/);
   assert.match(missed.note, /against DC 20, not met/);
   world.dice(20);
   const [met] = await answersTo([["take_action", { characterId: ode.id, action: "search", skill: "perception", difficulty: "easy", reason: "tracks by the gate" }]]);
