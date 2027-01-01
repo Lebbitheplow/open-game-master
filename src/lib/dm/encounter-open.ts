@@ -176,6 +176,12 @@ function rollInWait(campaign: Campaign, sheet: CharacterSheet, unseen: number | 
   return outcome.total;
 }
 
+// The heroes who are hiding as a fight opens: the story has them unnoticed,
+// or they rolled Stealth this turn or a turn or two ago and did nothing since.
+export function heroesInHiding(campaign: Campaign, heroes: CharacterSheet[], unseenIds: ReadonlySet<string>): CharacterSheet[] {
+  return heroes.filter((sheet) => sheet.currentHp > 0 && (unseenIds.has(sheet.id) || stealthThisTurn(sheet.id) !== null || standingHide(campaign, sheet.id) !== null));
+}
+
 // Stealth for each of these heroes, whom the story has unnoticed, where no
 // roll of theirs stands for it. carryHides reads it back once the board is set.
 export function rollUnseen(campaign: Campaign, heroes: CharacterSheet[], foes: EncounterEnemy[]): void {

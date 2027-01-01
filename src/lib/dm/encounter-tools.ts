@@ -94,7 +94,9 @@ import { registerFightStarter } from "@/lib/dm/turncoat";
 import { askThoseTheOpeningLeft } from "@/lib/dm/fight-opening-ask";
 import { releaseGrapplesHeldByAny } from "@/lib/dm/grapple";
 import { hasHumanDm } from "@/lib/dm/viewer";
-import { carryHides, decideAmbush, readyForTheFight, rollOpeningInitiative, rollUnseen } from "@/lib/dm/encounter-open";
+import { talkingFeet } from "@/lib/dm/talking-distance";
+import { leavesBe } from "@/lib/dm/wits";
+import { carryHides, decideAmbush, heroesInHiding, readyForTheFight, rollOpeningInitiative, rollUnseen } from "@/lib/dm/encounter-open";
 import { textKey } from "@/lib/language/text-logic";
 import { sceneFromWord } from "@/lib/dm/scene-word-logic";
 import { heldRollUserIds, seatHolds } from "@/lib/dice/held-rolls";
@@ -598,7 +600,21 @@ function handleStartEncounter(
   const unseen = new Set((args.unseen ?? []).map(textKey));
   const isUnseen = (sheet: CharacterSheet) => (unseen.has(textKey(sheet.id)) || unseen.has(textKey(sheet.name))) && !behind.has(sheet.id);
   const unseenHeroes = sheets.filter(isUnseen);
-  if (args.surprised === "enemies") {
+  const upright = enemies.filter((enemy) => !isKnockedOut(enemy));
+  // Nobody is surprised by the GM's word where somebody was hiding: each of
+  // the other side notices or does not, one by one (SRD 5.1, Surprise). Sent
+  // as surprised "enemies", four heroes' rolls in the dark were thrown away,
+  // a 4 among them, and every foe lost its turn (arc run 2027-01-01). A side
+  // caught out by somebody in plain sight (a friend draws a knife) is the
+  // story's to say, and a person at the console always has their say.
+  const crept = actor === "ai" && args.surprised === "enemies" ? heroesInHiding(campaign, sheets.filter((sheet) => !behind.has(sheet.id)), new Set(unseenHeroes.map((sheet) => sheet.id))) : [];
+  const lurking = made.filter((enemy, index) => args.ambush === "enemies" || rows[index].hidden);
+  const sprung = actor === "ai" && args.surprised === "party" ? upright.filter((enemy) => lurking.some((each) => each.id === enemy.id)) : [];
+  if (crept.length || sprung.length) {
+    const ambush = decideAmbush(campaign, crept.length ? "party" : "enemies", crept.length ? upright : sprung, crept.length ? crept : sheets, new Set(unseenHeroes.map((sheet) => sheet.id)));
+    encounter.surprisedIds = ambush.surprisedIds;
+    ambushLines = ambush.lines;
+  } else if (args.surprised === "enemies") {
     encounter.surprisedIds = enemies.map((enemy) => enemy.id);
   } else if (args.surprised === "party") {
     // Alert: a character with the feat cannot be surprised while conscious.
@@ -609,15 +625,16 @@ function handleStartEncounter(
     // One lying knocked out lies in wait for nobody, nor does a hero behind a
     // shut door, whose clatter there would give away those who do.
     const waiting = args.ambush === "party" ? sheets.filter((sheet) => !behind.has(sheet.id)) : sheets;
-    const ambush = decideAmbush(campaign, args.ambush, enemies.filter((enemy) => !isKnockedOut(enemy)), waiting, new Set(unseenHeroes.map((sheet) => sheet.id)));
+    const ambush = decideAmbush(campaign, args.ambush, upright, waiting, new Set(unseenHeroes.map((sheet) => sheet.id)));
     encounter.surprisedIds = ambush.surprisedIds;
     ambushLines = ambush.lines;
   }
   // One or two of them unseen while the rest are in plain sight surprise
   // nobody, but each starts hidden on their own Stealth, rolled here when the
-  // story had them slip away with no roll made of it (carryHides below).
-  if (args.surprised !== "party" && !args.ambush) {
-    rollUnseen(campaign, unseenHeroes, enemies.filter((enemy) => !isKnockedOut(enemy)));
+  // story had them slip away with no roll made of it (carryHides below). A
+  // party in hiding, judged just above, has rolled already.
+  if (args.surprised !== "party" && !args.ambush && !crept.length) {
+    rollUnseen(campaign, unseenHeroes, upright);
   }
   // Feral Instinct: a surprised barbarian keeps their first turn if they rage
   // first (mt-srd-barbarian.ts).
