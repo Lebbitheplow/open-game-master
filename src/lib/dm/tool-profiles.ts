@@ -450,8 +450,42 @@ export function withoutPetFields<T extends ToolDefLike>(tool: T): T {
   return { ...tool, function: { ...tool.function, parameters: { ...schema, properties: Object.fromEntries(Object.entries(schema.properties).filter(([key]) => !omit.includes(key))) } } };
 }
 
+// Who is not where a fight breaks out, how far off it opens and on what ground:
+// read from the story by the app at a table where it can
+// (src/lib/dm/fight-placement.ts), which offers its narrator none of these. A
+// call that names one anyway is still read. Who lay in wait stays, though the
+// app reads that too: enemies the narrator has only now thought of springing on
+// the party are in no line of the story yet.
+export const PLACEMENT_FIELDS: Record<string, string[]> = {
+  start_encounter: ["absent", "behindDoor", "building.outside", "distanceFeet", "scene"],
+  run_prepared_encounter: ["absent", "behindDoor", "building.outside", "distanceFeet", "scene"],
+};
+
+// The building's words, where they would speak of the fields left out above.
+const BUILDING_ALONE: Record<string, string> = {
+  start_encounter: "Party inside a building, enemies outside on enemySide. A besieged house, a barricaded inn: the door faces them, and the result says how far off they stand.",
+};
+
+// `tool` as a table whose app places people is offered it.
+export function withoutPlacementFields<T extends ToolDefLike>(tool: T): T {
+  const omit = PLACEMENT_FIELDS[tool.function.name];
+  if (!omit) {
+    return tool;
+  }
+  const parameters = withoutFields(omit, tool.function.parameters) as { properties?: Record<string, object> } | undefined;
+  const words = BUILDING_ALONE[tool.function.name];
+  const building = parameters?.properties?.building;
+  return {
+    ...tool,
+    function: { ...tool.function, parameters: words && building ? { ...parameters, properties: { ...parameters.properties, building: { ...building, description: words } } } : parameters },
+  };
+}
+
 function withoutOmitted(name: string, parameters: unknown): unknown {
-  const omit = COMPACT_OMITS[name];
+  return withoutFields(COMPACT_OMITS[name], parameters);
+}
+
+function withoutFields(omit: readonly string[] | undefined, parameters: unknown): unknown {
   const schema = parameters as { properties?: Record<string, unknown>; required?: string[] } | undefined;
   if (!omit || !schema?.properties) {
     return parameters;

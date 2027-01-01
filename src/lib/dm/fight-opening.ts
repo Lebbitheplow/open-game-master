@@ -32,6 +32,12 @@ export const openingOptionsSchema = z.object({
   behindDoor: z.union([z.string().max(80), z.array(z.string().max(80)).max(12)]).optional(),
   // Who was ready before the fight began (encounter-open.ts readyForTheFight).
   readied: z.array(z.string().max(80)).max(12).optional(),
+  // Heroes nobody has noticed, and those who hang back, as the app reads them
+  // from the story (fight-placement-logic.ts withPlacement).
+  unseen: z.array(z.string().max(80)).max(12).optional(),
+  farther: z.array(z.object({ who: z.string().max(80), feet: z.number().int().min(5).max(600) })).max(12).optional(),
+  foeLight: z.enum(["bright", "dim", "dark"]).optional(),
+  room: z.enum(["small", "large"]).optional(),
   ambush: z.enum(["enemies", "party"]).optional(),
   surprised: z.enum(["none", "enemies", "party"]).optional(),
   scene: z.string().max(40).optional(),

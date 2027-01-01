@@ -12,6 +12,7 @@ import { enemyMountMoved, forcedEnemyMove, movedWithMount, shovedFromSaddle } fr
 import { roadRaging } from "@/lib/dm/genre-gb-road-rage";
 import { readiedHeld } from "@/lib/dm/readied-kinds";
 import { boardLight } from "@/lib/dm/light-timers";
+import { foeLights, lightForFight, lightZones } from "@/lib/dm/fight-light";
 import { getClock } from "@/lib/db/clock";
 import { effectiveAmbient } from "@/lib/battlemap/daylight";
 import type { AmbientLight } from "@/lib/battlemap/types";
@@ -47,7 +48,7 @@ import { planTeleportFx } from "@/lib/battlemap/fx-plan";
 import { placeTeleported } from "@/lib/dm/teleport-place";
 import { publishFx } from "@/lib/dm/fx";
 import { buildingSkin, drawBuilding, groundSkin, holdsBuilding, type BuildingPlan } from "@/lib/battlemap/building";
-import { generateBattleMap, fnv1a, spotsBesideParty, spotsForTokens, tilesBetweenSides } from "@/lib/battlemap/generate";
+import { boardForOpening, generateBattleMap, fnv1a, sceneTheme, spotAtDistance, spotsBesideParty, spotsForTokens, tilesBetweenSides, type RoomSize } from "@/lib/battlemap/generate";
 import { findPath, squeezedAt, walkPathWithBudget } from "@/lib/battlemap/movement";
 import { coverBetweenSpaces, hasLineOfSightBetween } from "@/lib/battlemap/los";
 import { footprintLookup, occupiedTiles } from "@/lib/battlemap/view";
@@ -177,6 +178,13 @@ export function createBattleMapForEncounter(
   // Sheets and rows of the party's side who stand outside that building with
   // the enemies (issue 1787): the walls are between them and the rest.
   outsideIds: ReadonlySet<string> = new Set(),
+  // Heroes the story has farther from the enemies than the rest, in feet: an
+  // archer on the hill behind the ones at the ford.
+  fartherFeet: ReadonlyMap<string, number> = new Map(),
+  // How the words have the enemies lit (fight-placement-logic.ts).
+  foeLight: AmbientLight | null = null,
+  // A place the words make cramped or vast.
+  room?: RoomSize,
 ): { map: BattleMap; formation: string; distance?: string; building?: string; features?: string; positions?: string } | null {
   const location = getCurrentLocation(campaign.id);
   const askedTiles = distanceFeet ? Math.max(1, Math.round(distanceFeet / TILE_FEET)) : undefined;
@@ -186,14 +194,38 @@ export function createBattleMapForEncounter(
   const ground = building && !holdsBuilding(place) ? null : place;
   const outsideSheets = building ? sheets.filter((sheet) => outsideIds.has(sheet.id)) : [];
   const outsideAllies = building ? allies.filter((ally) => outsideIds.has(ally.id)) : [];
-  const together = sheets.filter((sheet) => !outsideSheets.includes(sheet));
+  // Somebody has to be at the front for one to be behind it, and in a
+  // building the walls say who stands where.
+  const hangingBack = building ? [] : sheets.filter((sheet) => fartherFeet.has(sheet.id));
+  const backTiles = new Map(hangingBack.length < sheets.length ? hangingBack.map((sheet) => [sheet.id, Math.max(1, Math.round((fartherFeet.get(sheet.id) as number) / TILE_FEET))]) : []);
+  const together = sheets.filter((sheet) => !outsideSheets.includes(sheet) && !backTiles.has(sheet.id));
   const beside = allies.filter((ally) => !outsideAllies.includes(ally));
+  // As big as the story's distance needs (battlemap/generate.ts): a shot from
+  // 120 feet off used to open at 65 to 85, the most the one size held.
+  const light = lightForFight(campaign.id, { theme: sceneTheme(ground), scene, building: Boolean(building), said: foeLight });
+  const bodies = [...enemies, ...beside].map((row) => enemyFootprint(row));
+  const board = boardForOpening(sceneTheme(ground), {
+    tiles: askedTiles,
+    dark: light.level === "dark" && !light.onFoes,
+    farther: Math.max(0, ...backTiles.values()),
+    close: ambush,
+    room,
+    squares: together.length + bodies.reduce((sum, side) => sum + side ** 2, 0),
+    largest: Math.max(1, ...bodies),
+    building: Boolean(building),
+    upright: building?.enemySide === "north" || building?.enemySide === "south",
+  });
   const drawn = generateBattleMap({
     seed: fnv1a(encounter.id),
+    width: board.width,
+    height: board.height,
+    behindTiles: board.behind,
+    oneRoom: Boolean(room),
     scene: ground,
+    ...(light.ambient ? { ambient: light.ambient } : {}),
     pcCount: together.length + beside.length,
     enemyCount: enemies.length,
-    enemyDistanceTiles: askedTiles,
+    enemyDistanceTiles: board.tiles,
     ambush,
   });
   const house = building
@@ -237,9 +269,17 @@ export function createBattleMapForEncounter(
   const allySpots = allies.map((ally) => outsideSpots.get(ally.id) ?? besideSpots[beside.indexOf(ally)]);
   // Where each said they stand, on a board that now holds the thing they
   // named (battlemap/declared-positions-logic.ts): "behind the desk".
+  const backSpots = new Map<string, { x: number; y: number }>();
+  for (const [id, tiles] of backTiles) {
+    const spot = spotAtDistance(generated, enemySpots, partySpots, tiles, taken);
+    if (spot) {
+      taken.add(tileIndex(generated.width, spot.x, spot.y));
+      backSpots.set(id, spot);
+    }
+  }
   const stood = new Map<string, { x: number; y: number }>();
   for (const sheet of sheets) {
-    const spot = formation.spots.get(sheet.id) ?? partySpots[0];
+    const spot = backSpots.get(sheet.id) ?? formation.spots.get(sheet.id) ?? partySpots[0];
     if (spot) {
       stood.set(sheet.name, spot);
     }
@@ -252,6 +292,8 @@ export function createBattleMapForEncounter(
   });
   const declared = dressed ? declaredOpening(campaign.id, sheets, [...stood.keys()], dressed.placed.map((feature) => feature.label)) : [];
   const declaredAt = dressed && declared.length ? placeDeclared(declared, generated, dressed.placed, stood, enemySpots) : new Map<string, { x: number; y: number }>();
+  const labels = dressed?.labels.map((label) => ({ ...label, dmOnly: false })) ?? [];
+  const zones = lightZones(light, generated, house?.building);
   const map = getDatabase().transaction(() => {
     const created = createBattleMap({
       encounterId: encounter.id,
@@ -261,17 +303,18 @@ export function createBattleMapForEncounter(
       terrain: generated.terrain,
       ambient: generated.ambient,
       theme: generated.theme,
-      lights: generated.lights,
+      lights: [...generated.lights, ...foeLights(light, enemySpots, generated)],
+      ...(light.outdoors === false ? { outdoors: false } : {}),
       seed: fnv1a(encounter.id),
       skin: house ? buildingSkin(campaign.gameSettings.genre, generated.theme, ground) : groundSkin(campaign.gameSettings.genre, { scene: ground }),
-      ...(dressed?.labels.length ? { scene: { labels: dressed.labels.map((label) => ({ ...label, dmOnly: false })) } } : {}),
+      ...(labels.length || zones.length ? { scene: { ...(labels.length ? { labels } : {}), ...(zones.length ? { zones } : {}) } } : {}),
     });
     placeTokens(created.id, campaign.id, [
       ...sheets.map((sheet) => ({
         kind: "pc" as const,
         refId: sheet.id,
         name: sheet.name,
-        spot: declaredAt.get(sheet.name) ?? outsideSpots.get(sheet.id) ?? formation.spots.get(sheet.id) ?? partySpots[0],
+        spot: backSpots.get(sheet.id) ?? declaredAt.get(sheet.name) ?? outsideSpots.get(sheet.id) ?? formation.spots.get(sheet.id) ?? partySpots[0],
         ...carriedLightFields(campaign.id, sheet, created),
       })),
       ...enemies.map((enemy, index) => ({
@@ -306,6 +349,10 @@ export function createBattleMapForEncounter(
     : house && askedTiles && apart !== undefined && apart > askedTiles
       ? `The building's wall stands between them, so the nearest enemy stands ${apart * TILE_FEET} feet from the party, not ${distanceFeet}. Range and movement go by the board, so narrate them that far off.`
       : undefined;
+  const hanging = sheets.flatMap((sheet) => {
+    const spot = backSpots.get(sheet.id);
+    return spot && seated.length ? [`${sheet.name} stands farther back, ${tilesBetweenSides([spot], seated) * TILE_FEET} feet from the nearest enemy.`] : [];
+  });
   const featuresLine = dressed ? placedFeaturesLine(dressed.placed) : "";
   const positions = [...declaredAt].map(([name, spot]) => {
     const said = declared.find((entry) => entry.who === name);
@@ -314,7 +361,7 @@ export function createBattleMapForEncounter(
   return {
     map,
     formation: formation.line,
-    ...(distance ? { distance } : {}),
+    ...(distance || hanging.length ? { distance: [distance, ...hanging].filter(Boolean).join(" ") } : {}),
     ...(house ? { building: `${house.building.line}${outsideSpots.size ? ` ${[...outsideSheets.map((sheet) => sheet.name), ...outsideAllies.map((ally) => ally.displayName)].join(" and ")} ${outsideSpots.size === 1 ? "stands" : "stand"} outside with the enemies: the walls are between them and those inside.` : ""}` } : {}),
     ...(featuresLine ? { features: featuresLine } : {}),
     ...(positions.length ? { positions: `Standing where they said: ${positions.join("; ")}.` } : {}),

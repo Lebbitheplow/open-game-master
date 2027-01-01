@@ -6,7 +6,7 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { fitCamera, minZoomFor, clampZoomTo, MIN_ZOOM, MAX_ZOOM } = await import("../src/lib/battlemap/camera-fit.ts");
+const { fitCamera, minZoomFor, maxZoomFor, clampZoomTo, nearestTile, MIN_ZOOM, MAX_ZOOM } = await import("../src/lib/battlemap/camera-fit.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -55,6 +55,15 @@ test("the view may zoom out as far as the fit, and no further than before otherw
   assert.equal(clampZoomTo(1.5, MIN_ZOOM), 1.5);
 });
 
+test("a square of a wide board can be brought up to the size one has on the widest ordinary board", () => {
+  const largest = (width) => (390 / width) * clampZoomTo(99, MIN_ZOOM, maxZoomFor(width));
+  assert.equal(maxZoomFor(12), MAX_ZOOM);
+  assert.equal(maxZoomFor(24), MAX_ZOOM);
+  for (const width of [30, 33, 49, 64]) {
+    assert.ok(Math.abs(largest(width) - largest(24)) < 1e-9, `${width} across: ${largest(width)}px`);
+  }
+});
+
 // The docked initiative strip stands in the frame's top left corner (PR 770
 // moved it off the board below the docked layout only). A board that fills
 // the frame put its first tiles under it.
@@ -94,6 +103,12 @@ test("no strip, or one the margin already clears, leaves the fit as it was", () 
   assert.deepEqual(fitCamera({ width: 400, height: 900 }, { width: 20, height: 15 }, null), { zoom: 1, x: 0, y: 300 });
   assert.deepEqual(fitCamera({ width: 400, height: 900 }, { width: 20, height: 15 }, { width: 148, height: 90 }), { zoom: 1, x: 0, y: 300 });
   assert.deepEqual(fitCamera({ width: 400, height: 300 }, { width: 20, height: 15 }, { width: 0, height: 0 }), { zoom: 1, x: 0, y: 0 });
+});
+
+test("the figure nearest the middle is found, and nobody on an empty board", () => {
+  const tiles = [{ x: 2, y: 5 }, { x: 40, y: 5 }, { x: 34, y: 5 }];
+  assert.equal(nearestTile(tiles, { x: 24, y: 5 }), tiles[2]);
+  assert.equal(nearestTile([], { x: 24, y: 5 }), null);
 });
 
 console.log(`\n${passed} board fit checks passed`);

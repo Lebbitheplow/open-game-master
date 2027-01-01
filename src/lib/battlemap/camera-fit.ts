@@ -14,6 +14,9 @@ export type FitCamera = { zoom: number; x: number; y: number };
 
 export const MIN_ZOOM = 0.6;
 export const MAX_ZOOM = 3;
+// The widest board MAX_ZOOM has to serve. An older server draws none wider and
+// takes no pulled view closer than it, so the ceiling starts to rise here.
+const PLAIN_WIDTH = 24;
 
 // `clear` is the frame's top left corner the chrome stands in (the docked
 // initiative strip, BoardChrome.tsx), measured from the frame's own corner.
@@ -70,6 +73,20 @@ export function minZoomFor(fit: FitCamera): number {
   return Math.min(MIN_ZOOM, fit.zoom);
 }
 
-export function clampZoomTo(zoom: number, floor: number): number {
-  return Math.min(MAX_ZOOM, Math.max(floor, zoom));
+// The furthest in. Zoom 1 is the board as wide as its frame, so a square of
+// a board opened for a long shot starts smaller than one of an ordinary
+// board: a fixed ceiling left it too small on a phone for a finger however
+// far the view was pulled in. It rises with the width, so a square can be
+// brought up to the same size on any board.
+export function maxZoomFor(boardWidth: number): number {
+  return MAX_ZOOM * Math.max(1, boardWidth / PLAIN_WIDTH);
+}
+
+export function clampZoomTo(zoom: number, floor: number, ceiling = MAX_ZOOM): number {
+  return Math.min(ceiling, Math.max(floor, zoom));
+}
+
+export function nearestTile<T extends { x: number; y: number }>(tiles: readonly T[], to: { x: number; y: number }): T | null {
+  const away = (tile: T) => (tile.x - to.x) ** 2 + (tile.y - to.y) ** 2;
+  return tiles.reduce<T | null>((best, tile) => (!best || away(tile) < away(best) ? tile : best), null);
 }

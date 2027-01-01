@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { TILE } from "@/app/campaigns/[campaignId]/battleMapCells";
 import { prefersReducedMotion } from "@/lib/effects-mode";
-import { clampZoomTo, fitCamera, minZoomFor } from "@/lib/battlemap/camera-fit";
+import { clampZoomTo, fitCamera, maxZoomFor, minZoomFor, nearestTile } from "@/lib/battlemap/camera-fit";
 import type { CameraEvent } from "@/lib/scene/state";
 
 // Zoom and pan for the live board (docs/vtt-parity-implementation-plan.md
@@ -242,6 +242,8 @@ export function useBoardCamera(
     enabled?: boolean;
     followTurn: boolean;
     turnTile: { x: number; y: number } | null;
+    // Every figure on the board, for a step in while nobody single has the turn.
+    figures: readonly { x: number; y: number }[];
     remote: CameraEvent | null;
     onRemoteHandled: () => void;
     // The DM steering everyone else's view is not steered themselves.
@@ -360,7 +362,7 @@ export function useBoardCamera(
     const m = metrics();
     return m ? fitCamera({ width: m.width, height: m.whole }, { width: boardWidth, height: boardHeight }, cornerToClear(frameRef.current)) : IDENTITY;
   }, [metrics, boardWidth, boardHeight]);
-  const clampZoom = useCallback((zoom: number) => clampZoomTo(zoom, minZoomFor(fit())), [fit]);
+  const clampZoom = useCallback((zoom: number) => clampZoomTo(zoom, minZoomFor(fit()), maxZoomFor(boardWidth)), [fit, boardWidth]);
 
   const zoomAt = useCallback(
     (nextZoom: number, px: number, py: number) => {
@@ -420,7 +422,7 @@ export function useBoardCamera(
   );
 
   // Follow the turn: pan to the current token when it is off screen.
-  const { followTurn, turnTile } = options;
+  const { followTurn, turnTile, figures } = options;
   const turnKey = turnTile ? `${turnTile.x},${turnTile.y}` : "";
   useEffect(() => {
     if (!followTurn || !turnTile) {
@@ -679,6 +681,26 @@ export function useBoardCamera(
   // taking it too zoomed the board along with the page, and once the page
   // reflowed and the board lost focus the zoom back out never reached it,
   // leaving a few huge tiles (issue 67).
+  // Where a step in goes: the middle of the view, or from the whole board to
+  // whoever's turn it is, and to the figure nearest the middle while the
+  // enemies act together. The middle of a board opened for a long shot is the
+  // empty ground between the sides.
+  const stepIn = useCallback(
+    (factor: number) => {
+      const m = metrics();
+      if (!m) {
+        return;
+      }
+      const target = fittedRef.current ? (turnTile ?? nearestTile(figures, { x: (boardWidth - 1) / 2, y: (boardHeight - 1) / 2 })) : null;
+      if (target) {
+        centreOn(target, camera.zoom * factor);
+      } else {
+        zoomAt(camera.zoom * factor, m.width / 2, m.height / 2);
+      }
+    },
+    [metrics, zoomAt, centreOn, camera.zoom, turnTile, figures, boardWidth, boardHeight],
+  );
+
   const onKeyDown = useCallback(
     (event: React.KeyboardEvent) => {
       if (locked || event.ctrlKey || event.metaKey || event.altKey) {
@@ -701,10 +723,7 @@ export function useBoardCamera(
           y: current.y + moves[event.key][1],
         }));
       } else if (event.key === "+" || event.key === "=") {
-        const m = metrics();
-        if (m) {
-          zoomAt(camera.zoom * 1.2, m.width / 2, m.height / 2);
-        }
+        stepIn(1.2);
       } else if (event.key === "-") {
         const m = metrics();
         if (m) {
@@ -714,15 +733,10 @@ export function useBoardCamera(
         reset();
       }
     },
-    [locked, metrics, zoomAt, camera.zoom, reset],
+    [locked, metrics, zoomAt, stepIn, camera.zoom, reset],
   );
 
-  const zoomIn = useCallback(() => {
-    const m = metrics();
-    if (m) {
-      zoomAt(camera.zoom * 1.25, m.width / 2, m.height / 2);
-    }
-  }, [metrics, zoomAt, camera.zoom]);
+  const zoomIn = useCallback(() => stepIn(1.25), [stepIn]);
   const zoomOut = useCallback(() => {
     const m = metrics();
     if (m) {

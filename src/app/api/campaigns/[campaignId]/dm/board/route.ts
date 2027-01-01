@@ -10,6 +10,8 @@ import {
 } from "@/lib/dm/board";
 import { ADHOC_NAME_MAX } from "@/lib/dm/board-logic";
 import { publishCamera } from "@/lib/dm/scene-state";
+import { maxZoomFor } from "@/lib/battlemap/camera-fit";
+import { MAP_SIZE } from "@/lib/battlemap/generate";
 import { ADHOC_TOKEN_KINDS } from "@/lib/battlemap/types";
 import {
   MAX_TEMPLATE_FEET,
@@ -53,7 +55,7 @@ const bodySchema = z.discriminatedUnion("do", [
     mode: z.enum(["pull", "lock", "free"]),
     x: coord.optional(),
     y: coord.optional(),
-    zoom: z.number().min(0.5).max(3).optional(),
+    zoom: z.number().min(0.5).max(maxZoomFor(MAP_SIZE.maxWidth)).optional(),
   }),
   z.object({
     do: z.literal("template"),

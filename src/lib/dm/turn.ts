@@ -58,6 +58,7 @@ import { createStreamingArtifactFilter, extractReplyText, extractStoryText, stri
 import { salvageJsonToolCalls, salvageWrittenCalls } from "@/lib/dm/json-salvage";
 import { imagesAvailable } from "@/lib/capabilities";
 import { imageProducerReady } from "@/lib/image-generate";
+import { startPlacing } from "@/lib/dm/fight-placement";
 import { requestDmMessage, TOOLS_CLOSED_NOTE, type DmCallResult } from "@/lib/dm/model";
 import type { ChatMessage } from "@/lib/model-client";
 import { leftOut, leftOutPrompt } from "@/lib/dm/left-out-logic";
@@ -1377,6 +1378,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     if (languageNote) {
       turn.conversation.push({ role: "user", content: languageNote });
     }
+    let toldFirst = false;
     const reply: DmCallResult = resolvesCard ? cardReply(direct) : await requestDmMessage(campaign.settings, turn.conversation, {
       tools,
       harness: {
@@ -1403,7 +1405,15 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // A small model's thought is cut and the call asked again without it
       // when it runs long, on a server that sets no budget of its own.
       ...(tuning.briefRules ? { reasoningBudgetChars: SMALL_MODEL_REASONING_CHARS } : {}),
+      // Words told before the call belong in the question, and are whole only
+      // once the reply is: then the call itself asks.
+      onToolCall: (name) => {
+        if (!toldFirst) {
+          startPlacing(campaign, turn, name);
+        }
+      },
       onDelta: (text) => {
+        toldFirst ||= text.trim() !== "";
         const visible = closers.push(filter.push(text));
         if (visible) {
           batcher.push(visible);

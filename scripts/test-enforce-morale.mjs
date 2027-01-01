@@ -18,6 +18,7 @@ process.env.ENEMY_MORALE = "rolled";
 const world = await openWorld({ campaign: { maxPlayers: 4 } });
 const kit = await combatKit(world);
 const encounters = await import("../src/lib/db/encounters.ts");
+const { getBattleMapForEncounter } = await import("../src/lib/db/battle-maps.ts");
 const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
 const { listSheets } = await import("../src/lib/db/sheets.ts");
 const { listRecentMessages } = await import("../src/lib/db/messages.ts");
@@ -420,7 +421,7 @@ await test("a broken creature with nowhere to run yields where it stands", async
 await test("the last of them leaving ends the fight as a rout, and a new fight starts with nobody broken", async () => {
   const [last] = await stage(1);
   encounters.setEnemyBroken(last.id, true);
-  kit.place(last.id, 19, 7);
+  kit.place(last.id, getBattleMapForEncounter(world.encounter().id).width - 1, 7);
   backstop(last);
   assert.equal(world.encounter(), null, "nobody is left to fight");
   assert.equal(encounters.getEncounter(last.encounterId).outcome, "enemies_fled");

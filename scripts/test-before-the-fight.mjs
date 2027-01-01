@@ -79,6 +79,40 @@ await test("a hide that did not beat it, or one from scenes ago, does not", asyn
   await kit.endFight();
 });
 
+// Player report, 2026-12-31: a sneak won with a 17, then a shot from the
+// grass, and the ambush rolled the sneak again and lost it.
+await test("an ambush is decided by the Stealth the party crept up on, not by a second roll", async () => {
+  const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
+  const stealthRolls = () => listRecentRolls(world.campaignId, 80).filter((roll) => /stealth/i.test(roll.detail)).length;
+  const pips = await sneak(pip, 15);
+  const grushas = await sneak(grusha, 17);
+  world.say("dm", "They lie in the heather. Nobody by the fire has looked up.");
+  const before = stealthRolls();
+  // Ones on every die: rolled again, neither sneak would hold.
+  world.dice(1, 1, 1, 1, 1, 1, 1, 1);
+  const started = await world.invoke("start_encounter", { enemies: [{ monster: "goblin" }], ambush: "party" });
+  world.clearDice();
+  assert.equal(started.ok, true, started.error);
+  assert.equal(stealthRolls(), before, "a sneak was rolled twice");
+  assert.ok(started.result.ambush.startsWith(`The party's Stealth: ${pips}, ${grushas} (Pip and Grusha's Stealth check from before the fight stands: it was not rolled again).`), started.result.ambush);
+  assert.match(started.result.ambush, /caught unaware and surprised/);
+  assert.equal(hidden(pip), true);
+  assert.equal(hidden(grusha), true);
+  await kit.endFight();
+});
+
+await test("one who never crept is rolled for, and a poor sneak stands as well", async () => {
+  await sneak(pip, 1);
+  world.say("dm", "A twig goes.");
+  world.dice(20, 20, 20, 20, 20, 20);
+  const started = await world.invoke("start_encounter", { enemies: [{ monster: "goblin" }], ambush: "party" });
+  world.clearDice();
+  assert.equal(started.ok, true, started.error);
+  assert.match(started.result.ambush, /Pip's Stealth check from before the fight stands/);
+  assert.match(started.result.ambush, /nobody is surprised/);
+  await kit.endFight();
+});
+
 await test("a hero ready before the fight rolls initiative with advantage, and the roll says why", async () => {
   const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
   world.clearDice();

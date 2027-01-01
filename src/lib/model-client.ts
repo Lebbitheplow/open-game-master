@@ -255,6 +255,11 @@ export type ChatRequestOptions = {
   // of a streamed call pinned to a slot; a server that knows no such field
   // never calls it.
   onPromptKept?: (tokens: number) => void;
+  // Told the name of each tool call as the model begins its arguments, so work
+  // the call will need can start while they are still being written. Only from
+  // a stream that sends a call in pieces (Chat Completions); a caller must not
+  // count on being told, and a call asked again may be told of twice.
+  onToolCall?: (name: string) => void;
   // Only read by the "harness" provider (src/lib/harness/bridge.ts). An agent
   // program reads its tool list once, when it starts, so the DM loop hands
   // over every tool the turn could offer; the bridge still refuses a call
@@ -1898,7 +1903,13 @@ async function requestCustomMessageNow(
           guardedDelta?.(delta.content);
         }
         if (Array.isArray(delta?.tool_calls)) {
+          const begun = toolCalls.map((call) => Boolean(call?.function.arguments));
           addToolCallPieces(toolCalls, delta.tool_calls);
+          toolCalls.forEach((call, index) => {
+            if (call?.function.arguments && !begun[index]) {
+              options.onToolCall?.(call.function.name);
+            }
+          });
         }
       }, noteJobProgress);
     } catch (error) {

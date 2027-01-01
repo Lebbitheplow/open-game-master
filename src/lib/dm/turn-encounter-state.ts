@@ -37,6 +37,9 @@ import { suffocationRounds } from "@/lib/srd/hazards";
 import { computeSheetDerived } from "@/lib/srd";
 import { pcMoveBudget } from "@/lib/battlemap/view";
 import { serializeMapForPrompt } from "@/lib/battlemap/serialize";
+import { attackSight, characterSenses } from "@/lib/dm/attack-light";
+import { boardAmbient } from "@/lib/dm/square-light";
+import { lightsWithZones } from "@/lib/dm/zone-rules";
 import { extraBlockLines } from "@/lib/bestiary/block-sections";
 import { unprintedAbilityLines } from "@/lib/dm/enemy-actions-view";
 
@@ -314,6 +317,27 @@ function movementLeft(campaignId: string, encounter: Encounter, sheets: Characte
   return `${sheet.name} ${tiles * 5} ft (speed ${speed} ft)`;
 }
 
+// Which foes the dark hides from which heroes, by the reading their attacks are
+// rolled with (attack-light.ts): the storyteller sees every token, and put into
+// a hero's eyes a goblin that same hero was then told they could not see. A
+// board nothing is dark on adds no line.
+function unseenFoesLine(map: BattleMap, encounterId: string, sheets: CharacterSheet[], allies: ReadonlySet<string>): string {
+  if (boardAmbient(map) !== "dark" && !lightsWithZones(map).length) {
+    return "";
+  }
+  const hidden = new Set(listHiddenRefIds(map.id));
+  const foes = listEnemies(encounterId).filter((enemy) => enemy.status === "alive" && !allies.has(enemy.id) && !hidden.has(enemy.id));
+  const noSenses = { darkvision: 0, blindsight: 0, tremorsense: 0, truesight: 0, devilsSight: 0 };
+  const rows = sheets
+    .filter((sheet) => !sheet.deathSaves?.dead && sheet.currentHp > 0)
+    .flatMap((sheet) => {
+      const senses = characterSenses(sheet);
+      const unseen = foes.filter((enemy) => attackSight({ campaignId: map.campaignId, encounterId, attacker: { refId: sheet.id, senses }, target: { refId: enemy.id, senses: noSenses } })?.attackerSees === false);
+      return unseen.length ? [`${sheet.name} cannot see ${unseen.length === foes.length ? "any enemy" : unseen.map((enemy) => enemy.displayName).join(", ")}`] : [];
+    });
+  return rows.length ? `In the dark ${rows.join("; ")}: tell those only as sounds or movement to them, unless something lights them.` : "";
+}
+
 // The DM is omniscient on the battle map: full grid, all positions, plus
 // per-combatant status notes (downed PCs, enemy conditions).
 export function buildMapText(encounterId: string, sheets: CharacterSheet[], allies: ReadonlySet<string> = new Set()): string | null {
@@ -347,5 +371,7 @@ export function buildMapText(encounterId: string, sheets: CharacterSheet[], alli
   // A mount under a rider has a line of its own, with its conditions and
   // the ranges to it (listStandings): it had none, and only the rider's
   // note said it was there.
-  return serializeMapForPrompt({ ...map, terrain: map.drawnTerrain }, listStandings(map.id), statuses, tokenFootprint, allies);
+  const drawn = serializeMapForPrompt({ ...map, terrain: map.drawnTerrain, ambient: boardAmbient(map) }, listStandings(map.id), statuses, tokenFootprint, allies);
+  const unseen = unseenFoesLine(map, encounterId, sheets, allies);
+  return unseen ? `${drawn}\n${unseen}` : drawn;
 }

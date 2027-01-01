@@ -227,7 +227,10 @@ export function skyOverPlace(place: PlaceRead | null | undefined, language?: Tab
 // mild, a low grey overcast" was told in a flooded tunnel under a lake, and
 // the narration let daylight in through the brick (arc run 2026-12-26, #19).
 // Under a roof both are outside.
-export function skyWords(over: SkyOver | null | undefined, sun: SunLight, weather: string): string {
+//
+// `light`: the light where they stand, where it is not the sky's own: a town's
+// streets by night, which the checks take as dim while this said "It is dark".
+export function skyWords(over: SkyOver | null | undefined, sun: SunLight, weather: string, light?: Light | null): string {
   const outside = sun === "dark" ? "dark" : sun === "dim" ? "twilight" : "daylight";
   if (over === "underground") {
     return "Underground: no sky and no weather reach here, and it is dark where nothing is lit.";
@@ -239,8 +242,15 @@ export function skyWords(over: SkyOver | null | undefined, sun: SunLight, weathe
     return `Indoors; outside it is ${outside}.${weather ? ` ${weather}` : ""}`;
   }
   return `${
-    sun === "dark" ? "It is dark; light sources, darkvision and stealth apply." : sun === "dim" ? "It is twilight: dim light under the open sky." : "It is daylight."
+    sun === "dark" && light && light !== "dark" ? "It is night, and lamps, fires or lit windows give dim light here." : sun === "dark" ? "It is dark; light sources, darkvision and stealth apply." : sun === "dim" ? "It is twilight: dim light under the open sky." : "It is daylight."
   }${weather ? ` ${weather} The server enforces it: Perception, sight, ranged attacks and travel already account for the sky; narrate it, never restate the numbers.` : ""}`;
+}
+
+// Said beside that line while somebody sees nothing where they stand
+// (place-light.ts heroesInTheDark), so the passage is written to it and not
+// taken back by the first check.
+export function inTheDarkWords(names: readonly string[]): string {
+  return names.length ? ` Nothing is lit here: ${names.join(", ")} ${names.length === 1 ? "sees" : "see"} nothing. Give them only what they hear, smell and touch, or light it first (use_item on a torch or lantern).` : "";
 }
 
 // The light a character sees by: their own lit torch or lantern brightens
@@ -278,7 +288,7 @@ export function senseInLight(light: Light | null | undefined): "sight" | "hearin
 // What the answer says of the sense taken for the call.
 export function senseTaken(name: string, light: Light | null | undefined): string {
   return light === "dark"
-    ? `${name} stands in darkness and sees nothing there, so this was rolled by hearing and touch: tell only what can be heard, felt or smelled. If what they look at is lit, send the check with by 'sight' and seenIn.`
+    ? `${name} stands in darkness and sees nothing there, so this was rolled by hearing and touch: tell only what can be heard, felt or smelled. If the story has already shown it to them, or it is lit, send the check with by 'sight' and seenIn.`
     : `${name} stands in dim light, so this was rolled by sight, at disadvantage. By ear, send by 'hearing'.`;
 }
 
