@@ -123,6 +123,19 @@ await test("Asked out of character about the dice, the GM is sent the dice the t
   world.close();
 });
 
+await test("Asked out of character about a level, the GM is sent every hero's level, the one they can take, and the one not earned yet.", async () => {
+  const { world, heroes: [ode, fen] } = await table([{ name: "Ode", class: "rogue", level: 2 }, { name: "Fen", class: "bard", level: 3 }]);
+  world.patch(ode.id, { xp: 900 });
+  world.patch(fen.id, { xp: 950 });
+  model.script([reply({ text: "Level 3, from your sheet." })]);
+  // The run's: the player guessed one level too many, and the GM agreed.
+  await model.turn(world, "(ooc) @GM We finished the act, so can I take level 4 now?", ode.id, ode.userId);
+  const sent = said(model.requests[0]).at(-1);
+  assert.match(sent, /Ode is level 2 with 900 XP and can take level 3 now, from the sheet; level 4 needs 2700 XP and is not earned yet\./);
+  assert.match(sent, /Fen is level 3 with 950 XP; level 4 needs 2700 XP and is not earned yet\./);
+  world.close();
+});
+
 await test("A spell the hero does not have is answered once at the table, and the model is told so before it writes.", async () => {
   if (!hasPack) {
     return;

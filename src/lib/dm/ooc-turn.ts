@@ -27,6 +27,7 @@ import {
   withinAnAnswer,
 } from "@/lib/dm/ooc-question";
 import { oocLedger } from "@/lib/dm/ooc-ledger";
+import { partyLevelFacts } from "@/lib/dm/story-xp";
 import { lastResults, takeBackResults } from "@/lib/dm/ooc-results";
 import { readTakeBack, resultsBlock, takenBackPrompt } from "@/lib/dm/ooc-results-logic";
 import { refusedNoteFor } from "@/lib/dm/refused-calls";
@@ -76,7 +77,7 @@ export async function answerOutOfCharacter(
     const refused = refusedNoteFor(campaignId);
     // The last results, which the answer may take back one of (ooc-results.ts).
     const results = lastResults(campaignId);
-    const messages: DmTurn["conversation"] = [...conversation, { role: "user", content: [OOC_ANSWER_INSTRUCTION, refused, oocLedger(campaignId), resultsBlock(results)].filter(Boolean).join("\n") }];
+    const messages: DmTurn["conversation"] = [...conversation, { role: "user", content: [OOC_ANSWER_INSTRUCTION, refused, oocLedger(campaignId), partyLevelFacts(campaignId), resultsBlock(results)].filter(Boolean).join("\n") }];
     const ownTurn = (held: DmTurn | null): DmTurn => {
       if (held) {
         return held;
