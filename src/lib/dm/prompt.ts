@@ -64,7 +64,7 @@ import { DEED_KINDS } from "@/lib/dm/companion-values-logic";
 import { commanderOf } from "@/lib/dm/companion-command";
 import { describeInstant, normalizeClock } from "@/lib/dm/calendar";
 import { skyMomentOf, sunLight } from "@/lib/dm/sun-logic";
-import { inTheDarkWords, skyWords, type Light, type SkyOver } from "@/lib/dm/notice-logic";
+import { inTheDarkWords, skyWords, type DarkSight, type Light, type SkyOver } from "@/lib/dm/notice-logic";
 import { describeWeather } from "@/lib/srd/weather";
 import { describeParty, normalizeParty } from "@/lib/dm/party-logic";
 import { heldDiceBlock } from "@/lib/dm/held-dice-logic";
@@ -423,7 +423,7 @@ export type DmGameState = {
     skyOver?: SkyOver | null;
     // The light there, and the heroes who see nothing in it.
     light?: Light | null;
-    inTheDark?: string[];
+    inTheDark?: DarkSight | null;
   } | null;
   // The setting the party plays in now, when a realm of several gives it one
   // of its own (src/lib/realms/realm-here.ts settingHere); else the
@@ -1439,7 +1439,7 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   const clock = normalizeClock(campaign.clock);
   const sun = sunLight(skyMomentOf(clock));
   // Under ground or under a roof the line says so (notice-logic.ts skyWords).
-  state.skyLine = `Date and time: ${describeInstant(clock.calendar, clock.instant)}. ${skyWords(state.currentLocation?.skyOver, sun, clock.weather ? describeWeather(clock.weather) : "", state.currentLocation?.light)}${inTheDarkWords(state.currentLocation?.inTheDark ?? [])}`;
+  state.skyLine = `Date and time: ${describeInstant(clock.calendar, clock.instant)}. ${skyWords(state.currentLocation?.skyOver, sun, clock.weather ? describeWeather(clock.weather) : "", state.currentLocation?.light)}${inTheDarkWords(state.currentLocation?.inTheDark)}`;
   // The turn's own minutes move the clock every story turn (scene-time.ts):
   // before the transcript it had the state and the whole transcript read
   // again by every turn's first call, 4,100 to 5,600 tokens of a short scene.

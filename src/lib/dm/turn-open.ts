@@ -1,5 +1,6 @@
 // A turn's beginning: the prompt built from the table as it stands, and the
 // turn's row made.
+import { lightFromPosts } from "@/lib/dm/posted-light";
 import { directQuestion } from "@/lib/dm/direct-npc-question";
 import { fightingParty } from "@/lib/dm/party-budget";
 import { listMembers, type Campaign } from "@/lib/db/campaigns";
@@ -156,6 +157,11 @@ export async function openTurn(
   // A companion's leaving (issue 503): decided and acted on before the
   // context is read, so the prompt sees the party as it now stands.
   const leavingNotes = oocOnly ? [] : settleCompanionLeaving(campaign);
+  // And the torch a player's post lights burns from here on, so the state and
+  // the turn's own checks are written by its light (posted-light.ts).
+  if (!oocOnly) {
+    lightFromPosts(campaign, history);
+  }
   const context = loadContext(campaign);
   // Asked before the opening rolls anyone's initiative, which may move the
   // pointer: what the fight was when the turn began is what a card is held to.

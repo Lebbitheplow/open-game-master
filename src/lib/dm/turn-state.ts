@@ -9,7 +9,7 @@
 // sparks, a private message, a companion's leaving) and the rules a small
 // window is packed with. The prompt sent ahead passes none of it: the part
 // of a prompt it sends is read from the table alone, whatever was last said.
-import { heroesInTheDark, lightOverParty, skyOverParty } from "@/lib/dm/place-light";
+import { sightInTheDark, lightOverParty, skyOverParty } from "@/lib/dm/place-light";
 import { placeRealms, realmScope, settingHere } from "@/lib/realms/realm-here";
 import { inRealm } from "@/lib/realms/realm-scope-logic";
 import { awayFrom, realmLineFor } from "@/lib/realms/realm-prompt";
@@ -281,7 +281,7 @@ export function turnPromptState(campaign: Campaign, history: CampaignMessage[], 
           // Under ground or under a roof, for the sky line (place-light.ts).
           skyOver: skyOverParty(campaignId),
           light: lightOverParty(campaignId),
-          inTheDark: heroesInTheDark(campaignId),
+          inTheDark: sightInTheDark(campaignId),
         }
       : null,
     ...(scope !== null ? { setting: settingHere(campaign) } : {}),

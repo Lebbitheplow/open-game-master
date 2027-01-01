@@ -17,7 +17,7 @@ const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
 const { getClock, setClockInstant } = await import("../src/lib/db/clock.ts");
 const { attackSight, characterSenses } = await import("../src/lib/dm/attack-light.ts");
 const { inTheDarkWords, lightTold, skyWords } = await import("../src/lib/dm/notice-logic.ts");
-const { heroesInTheDark, lightOverParty, offBoardAmbient, rollerLight } = await import("../src/lib/dm/place-light.ts");
+const { lightOverParty, offBoardAmbient, rollerLight, sightInTheDark } = await import("../src/lib/dm/place-light.ts");
 const { boardAmbient } = await import("../src/lib/dm/square-light.ts");
 const { buildMapText } = await import("../src/lib/dm/turn-encounter-state.ts");
 
@@ -152,21 +152,22 @@ await test("A house drawn round the party is lit inside while the yard has the n
 await test("Off the board the storyteller hears who sees nothing before it writes, and no more once a light is lit.", async () => {
   await go("The Sealed Vault", "crypt", "A low vault of black stone.");
   carry([]);
-  assert.deepEqual(heroesInTheDark(world.campaignId).sort(), ["Isk", "Wren"]);
-  assert.match(inTheDarkWords(["Isk", "Wren"]), /Isk, Wren see nothing\. Give them only what they hear, smell and touch/);
-  assert.equal(inTheDarkWords([]), "");
+  const blind = () => sightInTheDark(world.campaignId)?.blind.sort() ?? [];
+  assert.deepEqual(blind(), ["Isk", "Wren"]);
+  assert.match(inTheDarkWords({ blind: ["Isk", "Wren"], darkvision: [], clear: [] }), /Nothing is lit here: Isk and Wren see nothing\. Give Isk and Wren only what they hear, smell and touch/);
+  assert.equal(inTheDarkWords(null), "");
   carry(torch);
   assert.equal((await world.invoke("use_item", { characterId: isk.id, item: "Torch" })).ok, true);
-  assert.deepEqual(heroesInTheDark(world.campaignId), []);
+  assert.deepEqual(blind(), []);
   assert.notEqual(rollerLight(world.campaignId, world.sheet(wren.id)), "dark");
   // A light the last passage has burning is the table's light, lit by a tool
   // or not: "In the torchlight four ghouls lift their heads" was followed by
   // "Nothing is lit here", and the hero swung at nothing.
   carry([]);
   tell("The slab grinds shut. In the torchlight four ghouls lift their heads from a coffin.");
-  assert.deepEqual(heroesInTheDark(world.campaignId), []);
+  assert.deepEqual(blind(), []);
   tell("The last torch goes out with a hiss, and the cellar is pitch black.");
-  assert.deepEqual(heroesInTheDark(world.campaignId).sort(), ["Isk", "Wren"]);
+  assert.deepEqual(blind(), ["Isk", "Wren"]);
   assert.match(skyWords("outdoors", "dark", "", "dim"), /lamps, fires or lit windows give dim light here/);
   assert.match(skyWords("outdoors", "dark", "", "dark"), /^It is dark;/);
 });
