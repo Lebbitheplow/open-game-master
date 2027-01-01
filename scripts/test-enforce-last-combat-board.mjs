@@ -143,7 +143,8 @@ await test("The long jump is the Strength score in feet (half standing) and the 
 
 async function submerged() {
   const enemy = await stage(fighter);
-  kit.openField([[5, 5, "~"], [5, 6, "~"]]);
+  // Water all round them, out to the far target: beside dry ground is wading.
+  kit.openField(Array.from({ length: 5 * 13 }, (_, index) => [3 + (index % 5), 3 + Math.floor(index / 5), "~"]));
   kit.place(fighter.id, 5, 5);
   kit.place(enemy.id, 5, 6);
   return enemy;

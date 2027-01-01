@@ -680,7 +680,8 @@ await test("U14: a blow at a plain mount meets its defenses by type, and a bite 
   const flame = { name: "Flame Bite", toHit: 4, damage: "2d6", type: "fire" };
   const bite = { name: "Bite", toHit: 4, damage: "1d6", type: "piercing", onHit: { save: "str", dc: 11, condition: "prone" } };
   // The enemy stands against the side of the space the horse fills (issue 1055).
-  kit.openField([[5, 5, "~"], [4, 5, "~"]]);
+  // Water on every side of them both: a wet square in a dry field covers nobody.
+  kit.openField([2, 3, 4, 5, 6, 7, 8].flatMap((x) => [3, 4, 5, 6, 7, 8].map((y) => [x, y, "~"])));
   kit.place(rider.id, 5, 5);
   kit.place(enemy.id, 4, 5);
   const up = await world.invoke("mount_up", { characterId: rider.id, mount: "Warhorse" });
