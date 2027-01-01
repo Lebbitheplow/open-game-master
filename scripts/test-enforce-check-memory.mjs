@@ -140,7 +140,7 @@ await test("What a miss means, by the kind of check, and when the same question 
   assert.equal(guardsBeat(words("Pip counts the coins in the purse"), ["The party binds the Tidefather at Osseth's altar in the drowned chapel"], "english"), false);
 });
 
-await test("A total with no difficulty set is read against the ladder.", () => {
+await test("A card dealt with no DC, before every check had one, is read against the ladder.", () => {
   assert.equal(ladderReading(14), "No difficulty was set, so judge the total against the ladder: 14 meets easy (DC 10) and falls short of moderate (DC 15). Decide how hard the task is and narrate what that gives; next time send difficulty with the roll.");
   assert.match(ladderReading(3), /3 meets nothing on it and falls short of very easy \(DC 5\)/);
   assert.match(ladderReading(31), /31 meets nearly impossible \(DC 30\)\. Decide/);
@@ -197,12 +197,36 @@ await test("F127: the third miss at one lore question says it is not rolled agai
   assert.match(three.means, /This is miss 3 at the same question: it is not rolled again\. The story does not stop here/);
 });
 
-await test("A check sent with no difficulty answers with where its total falls, and leaves the memory alone.", async () => {
-  const before = getCheckMemory(world.campaignId).length;
-  const loose = await rolled("Tobin lays a palm on the wood. (Religion)", tobin, { skill: "religion", reason: "Tobin feels for what is on the other side of the door" }, 9);
-  assert.equal(loose.dc, undefined);
-  assert.match(loose.ladder, /^No difficulty was set, so judge the total against the ladder: \d+ meets /);
-  assert.equal(getCheckMemory(world.campaignId).length, before);
+await test("B16: a check sent with no difficulty is rolled at moderate, and its second try at the same task at the DC it had.", async () => {
+  setCheckMemory(world.campaignId, []);
+  const reason = "Tobin feels for the carved hinge on the other side of the door";
+  const loose = await rolled("Tobin lays a palm on the wood. (Religion)", tobin, { skill: "religion", reason }, 9);
+  assert.equal(loose.dc, 15);
+  assert.equal(loose.success, loose.total >= 15);
+  assert.equal(loose.ladder, undefined);
+  assert.match(loose.difficultyNote, /^No difficulty was sent, so it was judged at moderate \(DC 15\)/);
+  assert.equal(lastRoll().dc, 15, "the card shows the DC it was judged by");
+  assert.equal(getCheckMemory(world.campaignId).length, 1);
+  setCheckMemory(world.campaignId, [{ ...getCheckMemory(world.campaignId)[0], dc: 20 }]);
+  const again = await rolled("Tobin lays a palm on the wood again. (Religion)", tobin, { skill: "religion", reason }, 12);
+  assert.equal(again.dc, 20);
+  assert.match(again.difficultyNote, /judged at DC 20, where the same task stood before/);
+});
+
+await test("B16: so has a save, and a group's second try keeps the group's DC.", async () => {
+  const save = await rolled("Tobin braces. (Constitution)", tobin, { kind: "saving_throw", skill: undefined, ability: "con", reason: "the cold water" }, 9);
+  assert.equal(save.dc, 15);
+  assert.equal(typeof save.success, "boolean");
+  setCheckMemory(world.campaignId, []);
+  const swim = (more) => call("group_check", { skill: "athletics", reason: "The party hauls the sunken bell up the shaft", ...more });
+  for (const [more, dc] of [[{ difficulty: "hard" }, 20], [{}, 20]]) {
+    model.script([reply({ calls: [swim(more)] }), reply({ text: "The chain groans." })]);
+    model.claims([]);
+    world.dice([2, 3]);
+    await model.turn(world, "We haul the bell up the shaft.", tobin.id, tobin.userId);
+    world.clearDice();
+    assert.equal(rollResult().dc, dc);
+  }
 });
 
 await test("F57: a failed group check names a price, and its repeated try keeps the DC too.", async () => {

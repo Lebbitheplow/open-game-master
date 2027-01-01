@@ -48,15 +48,16 @@ await test("a search with a difficulty says whether it was met and what a miss m
   assert.match(met.means, /^A success: they find something\. State outright what it is and where/);
 });
 
-await test("a search with no difficulty is read against the ladder", async () => {
+await test("a search with no difficulty is judged at moderate, set before the dice", async () => {
   world.dice(12);
   const [out] = await answersTo([["take_action", { characterId: ode.id, action: "search", skill: "investigation", reason: "the desk" }]]);
   world.clearDice();
-  assert.equal(out.dc, undefined);
-  assert.match(out.ladder, /judge the total against the ladder/);
+  assert.equal(out.dc, 15);
+  assert.equal(typeof out.success, "boolean");
+  assert.match(out.difficultyNote, /judged at moderate \(DC 15\)/);
 });
 
-await test("a check a player rolled for a call with no difficulty is read against the ladder; one with a difficulty is not", () => {
+await test("a card dealt with no DC before every check had one is read against the ladder; one with a difficulty is not", () => {
   const roll = { total: 13, breakdown: { terms: [] } };
   const pending = { campaignId: world.campaignId, characterId: ode.id, kind: "skill_check", dc: null, reason: "the desk", parts: null, detail: "", turnId: "t", status: "submitted" };
   assert.match(pendingRollAnswer(pending, roll).ladder, /13 meets easy \(DC 10\) and falls short of moderate \(DC 15\)/);

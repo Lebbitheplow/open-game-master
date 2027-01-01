@@ -45,7 +45,7 @@ import { deedUnasked, swayUnasked } from "@/lib/dm/player-word";
 import { companionCheckRefusal } from "@/lib/dm/companion-question";
 import { deedCheck, swaySkill } from "@/lib/dm/player-word-logic";
 import { npcDeceiver, seeThroughActs } from "@/lib/dm/scheme-tools";
-import { checkTask, ruleDc, settleCheck } from "@/lib/dm/check-memory";
+import { assumedDc, checkTask, ruleDc, settleCheck } from "@/lib/dm/check-memory";
 import { textKey } from "@/lib/language/text-logic";
 
 // Two exploration-pillar tools that were pure narration before: a group skill
@@ -269,7 +269,9 @@ export function handleGroupCheck(
   // reason.
   const checked = { skill: args.skill ? (findSkill(textKey(args.skill).replace(/[\s-]+/g, "_"))?.id ?? args.skill) : null, ability: args.skill ? null : (args.ability ?? null) };
   const task = checkTask(campaign, sheets.map((sheet) => sheet.name), checked, args.reason);
-  const ruling = turn.actor === "ai" ? ruleDc(campaign, task, sent.dc, undefined) : null;
+  // With no difficulty sent, the DC the same task stood at (check-memory.ts).
+  const assumed = sent.assumed ? assumedDc(campaign, task) : null;
+  const ruling = turn.actor === "ai" ? ruleDc(campaign, task, assumed?.dc ?? sent.dc, undefined) : null;
   const dc = ruling ? { dc: ruling.dc, label: difficultyOfDc(ruling.dc) } : sent;
   // A group's check is each participant's attempt, held to the words as
   // request_roll holds one character's (invoke-roll.ts): a question sways
@@ -393,7 +395,7 @@ export function handleGroupCheck(
     passed,
     results,
     ...(ruling?.kept ? { dcNote: `rolled at DC ${ruling.dc}, not the ${ruling.kept.sent} sent: this is the same task as before ("${ruling.kept.prior.reason}"), and a repeated try keeps its DC. A task that has changed is told as the new task it is in reason.` } : {}),
-    ...(sent.assumed && dc.dc === sent.dc ? { difficultyNote: sent.assumed } : {}),
+    ...(assumed ? { difficultyNote: assumed.note } : {}),
     ...(senseNotes.length ? { senseNotes } : {}),
     ...(taken.length ? { taken: takenNote(taken) } : {}),
     ...(means ? { means } : {}),

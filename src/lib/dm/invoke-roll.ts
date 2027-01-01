@@ -33,9 +33,9 @@ import { LUCK_SPEND } from "@/lib/dm/roll-riders";
 import { foretoldLeft } from "@/lib/dm/foretold-logic";
 import { claimedAdvantage } from "@/lib/dm/pc-attack-options";
 import { giveHelp, rulingOnHelp } from "@/lib/dm/help-claim";
-import { checkTask, ruleDc, settleCheck, takeOverruled, tellRaisedDc } from "@/lib/dm/check-memory";
+import { assumedDc, checkTask, ruleDc, settleCheck, takeOverruled, tellRaisedDc } from "@/lib/dm/check-memory";
 import { alliesNamedIn } from "@/lib/dm/help-claim-logic";
-import { ladderReading, outcomeMeans } from "@/lib/dm/check-outcome-logic";
+import { outcomeMeans } from "@/lib/dm/check-outcome-logic";
 import { countTowardGoal, GOAL_HINT } from "@/lib/dm/scene-goal";
 import { heldHelp } from "@/lib/dm/help-logic";
 import { heldInspiration } from "@/lib/dm/roll-riders";
@@ -254,8 +254,8 @@ export function handleRequestRoll(
   }
   // What the answer says of a claim or a DC the server set aside, whichever
   // way the roll goes on (thrown here, or dealt to its player).
-  const kept: { dcNote: string | null; senseNote: string | null; againstNote: string | null; rollerNote: string | null } = { dcNote: null, senseNote: null, againstNote: null, rollerNote };
-  const claimFields = () => ({ ...(claimNote ? { advantageNote: claimNote } : {}), ...(kept.dcNote ? { dcNote: kept.dcNote } : {}), ...(kept.senseNote ? { senseNote: kept.senseNote } : {}), ...(kept.againstNote ? { againstNote: kept.againstNote } : {}), ...(kept.rollerNote ? { rollerNote: kept.rollerNote } : {}), ...(taken.length ? { taken: takenNote(taken) } : {}) });
+  const kept: { dcNote: string | null; senseNote: string | null; againstNote: string | null; rollerNote: string | null; difficultyNote: string | null } = { dcNote: null, senseNote: null, againstNote: null, rollerNote, difficultyNote: null };
+  const claimFields = () => ({ ...(claimNote ? { advantageNote: claimNote } : {}), ...(kept.dcNote ? { dcNote: kept.dcNote } : {}), ...(kept.difficultyNote ? { difficultyNote: kept.difficultyNote } : {}), ...(kept.senseNote ? { senseNote: kept.senseNote } : {}), ...(kept.againstNote ? { againstNote: kept.againstNote } : {}), ...(kept.rollerNote ? { rollerNote: kept.rollerNote } : {}), ...(taken.length ? { taken: takenNote(taken) } : {}) });
   // The dead roll nothing: not a check, not a save, not initiative. A pet's
   // check is the pet's roll, its owner only named in characterId.
   if (sheet && !args.petName) {
@@ -340,6 +340,13 @@ export function handleRequestRoll(
       ? { skill: args.kind === "skill_check" ? (findSkill(textKey(args.skill ?? "").replace(/[\s-]+/g, "_"))?.id ?? null) : null, ability: args.ability ?? null, tool: args.tool ?? null }
       : null;
   const task = checked && !gated.opponent ? checkTask(campaign, sheets.map((entry) => entry.name), checked, args.reason) : null;
+  // No difficulty sent: the bar stands before the dice are read
+  // (check-memory.ts assumedDc), for a check as for a save.
+  if (aiAsked && sheet && args.dc === undefined && !gated.opponent && (checked || args.kind === "saving_throw")) {
+    const assumed = assumedDc(campaign, task);
+    args = { ...args, dc: assumed.dc };
+    kept.difficultyNote = assumed.note;
+  }
   const dcRuling = task && aiAsked && typeof args.dc === "number" ? ruleDc(campaign, task, args.dc, args.harder) : null;
   if (dcRuling) {
     args = { ...args, dc: dcRuling.dc };
@@ -817,9 +824,6 @@ export function handleRequestRoll(
       ...(goal ? { goal: goal.goal, ...(goal.ended ? { goalEnded: goal.ended } : {}) } : {}),
       ...(goalHint ? { goalHint } : {}),
       ...(freeCheck ? { action: freeCheck } : {}),
-      // A check sent with no difficulty cannot fail: the total is read
-      // against the ladder, so the telling is held to what it beats.
-      ...(aiAsked && checked && args.dc === undefined ? { ladder: ladderReading(roll.total, strictnessShift(campaign.gameSettings.gm?.strictness ?? "standard")) } : {}),
       ...(contestLine ? { contest: contestLine } : {}),
       ...(outcome.crit ? { crit: outcome.crit } : {}),
       ...(resolved.conditionNotes ? { conditionEffects: resolved.conditionNotes } : {}),
