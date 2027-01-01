@@ -326,8 +326,6 @@ function manacleUse(campaign: Campaign, turn: DmTurn, enemy: EncounterEnemy, enc
   return done ?? { error: "Manacles need a target: targetCharacterId names the character bound or freed. Nothing was spent.", retry: true };
 }
 
-// Shaking an ally awake out of Sleep or Hypnotic Pattern (shake-awake.ts):
-// its action, paid once the sleeper is named and beside it.
 // Help for a friend's attack at a character beside the helper (enemy-help.ts).
 function helpFriend(campaign: Campaign, enemy: EncounterEnemy, encounter: Encounter, bonus: boolean, args: { targetCharacterId?: string; targetEnemyId?: string }): ToolResult {
   const route = routeFor(encounter, enemy, bonus, null, false, "Help");
@@ -352,6 +350,8 @@ function helpFriend(campaign: Campaign, enemy: EncounterEnemy, encounter: Encoun
   };
 }
 
+// Shaking an ally awake out of Sleep or Hypnotic Pattern (shake-awake.ts):
+// its action, paid once the sleeper is named and beside it.
 function wake(campaign: Campaign, enemy: EncounterEnemy, encounter: Encounter, bonus: boolean, args: { targetCharacterId?: string; targetEnemyId?: string }): ToolResult {
   const route = routeFor(encounter, enemy, bonus, null, false, "Wake");
   if (typeof route !== "string") {

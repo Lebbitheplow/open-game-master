@@ -149,7 +149,7 @@ for (const [bar, { set, reads }] of Object.entries(ENEMY_BARS)) {
     const encounter = world.encounter();
     encounters.saveEncounter({ ...encounter, legendary: { ...encounter.legendary, handoff: { turnId: turn.id, enemyIds: [enemy.id] } } });
     const sheets = listSheets(world.campaignId);
-    const call = () => dispatchAdjudication("take_action", JSON.stringify({ enemyId: enemy.id, action: "help" }), { campaign: world.campaign(), turn, sheets, sheetsById: new Map(sheets.map((sheet) => [sheet.id, sheet])), realDiceUserIds: new Set() });
+    const call = () => dispatchAdjudication("take_action", JSON.stringify({ enemyId: enemy.id, action: "hide" }), { campaign: world.campaign(), turn, sheets, sheetsById: new Map(sheets.map((sheet) => [sheet.id, sheet])), realDiceUserIds: new Set() });
     const alone = await call();
     assert.equal(alone.retry, true, `the question itself: ${JSON.stringify(alone).slice(0, 300)}`);
     set(enemy, world);
