@@ -126,10 +126,11 @@ for (const fight of [false, true]) {
     rows += 1;
     await row(`omits:${name}`, () => {
       const properties = universe.byName.get(name)?.function.parameters.properties ?? {};
-      // "list[].field" names a field of a list's entries.
+      // "list[].field" names a field of a list's entries, "group.field" one of a group's own.
       const taken = (field) => {
-        const [list, inner] = field.split("[].");
-        return inner === undefined ? field in properties : inner in (properties[list]?.items?.properties ?? {});
+        const [group, inner] = field.split(/(?:\[\])?\./);
+        const owner = field.includes("[].") ? properties[group]?.items : properties[group];
+        return inner === undefined ? field in properties : inner in (owner?.properties ?? {});
       };
       assert.deepEqual(fields.filter((field) => !taken(field)), [], `COMPACT_OMITS.${name} names arguments the tool does not take`);
       const cut = profiles.compactTool(universe.byName.get(name)).function.parameters;

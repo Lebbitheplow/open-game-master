@@ -46,6 +46,7 @@ import { occupiedTiles } from "@/lib/battlemap/view";
 import { tokenFootprint } from "@/lib/dm/board-reach";
 import { d20Expression } from "@/lib/dice";
 import { publishEphemeral, publishPersisted, publishWithSeq } from "@/lib/events";
+import { comeThroughDoor } from "@/lib/dm/fight-away";
 import { withSide, type CombatSide } from "@/lib/dm/combat-sides-logic";
 import { combatantsOf, resolveCombatant, sideOf, type Combatant } from "@/lib/dm/combatant";
 import { wordedDmRoll } from "@/lib/dm/roll-card";
@@ -169,6 +170,11 @@ function joinFight(campaign: Campaign, encounter: Encounter, sheet: CharacterShe
   // the side they hold then.
   if (encounter.awayIds.includes(sheet.id)) {
     return;
+  }
+  // One still behind a door they can open comes in as they turn: on the foes'
+  // side they are somebody to be fought, and the door is no longer theirs alone.
+  if (comeThroughDoor(campaign, encounter, sheet.id)) {
+    saveEncounter(encounter);
   }
   const fresh = getSheetById(sheet.id) ?? sheet;
   const inOrder = encounter.order.some((entry) => entry.kind === "pc" && entry.characterId === fresh.id);

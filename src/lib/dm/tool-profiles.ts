@@ -402,7 +402,11 @@ export const COMPACT_OMITS: Record<string, string[]> = {
   // list: the 16K core had under ten tokens to spare when it came (a shop
   // turn's group no longer fitted beside it), and a pair fielded at the
   // console or by a larger model is told in GAME STATE all the same.
-  start_encounter: ["enemies[].mount", "enemies[].controlled"],
+  // And who stands outside a building with the foes (issue 1787): one left out
+  // of the fight is named in absent, which it keeps. And who opens a door to
+  // come in (issue 740): left unsaid, they are in the room and roll the same.
+  start_encounter: ["enemies[].mount", "enemies[].controlled", "building.outside", "behindDoor"],
+  run_prepared_encounter: ["behindDoor"],
   add_enemies: ["enemies[].mount", "enemies[].controlled"],
   // Where an enemy steps down from its mount (issue 1091): with neither, the
   // nearest open square beside it.
@@ -448,13 +452,27 @@ export function withoutPetFields<T extends ToolDefLike>(tool: T): T {
 
 function withoutOmitted(name: string, parameters: unknown): unknown {
   const omit = COMPACT_OMITS[name];
-  const schema = parameters as { properties?: Record<string, unknown> } | undefined;
+  const schema = parameters as { properties?: Record<string, unknown>; required?: string[] } | undefined;
   if (!omit || !schema?.properties) {
     return parameters;
   }
   const kept = Object.entries(schema.properties).filter(([key]) => !omit.includes(key));
-  // "list[].field" names a field of a list's entries.
-  return { ...schema, properties: Object.fromEntries(kept.map(([key, value]) => [key, withoutEntryFields(value, omit.flatMap((entry) => (entry.startsWith(`${key}[].`) ? [entry.slice(key.length + 3)] : [])))])) };
+  // "list[].field" names a field of a list's entries, "group.field" one of a
+  // group's own.
+  const under = (prefix: string) => omit.flatMap((entry) => (entry.startsWith(prefix) ? [entry.slice(prefix.length)] : []));
+  return {
+    ...schema,
+    properties: Object.fromEntries(kept.map(([key, value]) => [key, withoutGroupFields(withoutEntryFields(value, under(`${key}[].`)), under(`${key}.`))])),
+    ...(schema.required ? { required: schema.required.filter((key) => !omit.includes(key)) } : {}),
+  };
+}
+
+function withoutGroupFields(group: unknown, fields: string[]): unknown {
+  const schema = group as { properties?: Record<string, unknown> } | undefined;
+  if (!fields.length || !schema?.properties) {
+    return group;
+  }
+  return { ...schema, properties: Object.fromEntries(Object.entries(schema.properties).filter(([key]) => !fields.includes(key))) };
 }
 
 function withoutEntryFields(list: unknown, fields: string[]): unknown {

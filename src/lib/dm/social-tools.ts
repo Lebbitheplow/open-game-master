@@ -23,6 +23,7 @@ import {
   patchNpcAgency,
   setNpcAttitude,
   setNpcPlace,
+  setNpcStatBlock,
   setNpcState,
   upsertNpc,
   type Attitude,
@@ -60,7 +61,8 @@ import {
 import { resolvedAdvantage, resolveRollExpression, resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
 import { heldDieWaits, rollExtrasFor, spendRollCarriers } from "@/lib/dm/forced-save";
 import { rollCharacterD20 } from "@/lib/dm/character-roll";
-import { npcCreature } from "@/lib/dm/npc-creature";
+import { publishEncounter } from "@/lib/dm/enemy-damage";
+import { blockNow, creatureBlockOf, creatureCalled, npcCreature } from "@/lib/dm/npc-creature";
 import type { RollArgs } from "@/lib/dm/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { waypointProperty } from "@/lib/dm/waypoint-logic";
@@ -305,9 +307,12 @@ export function handleSetNpc(campaign: Campaign, rawArguments: string): ToolResu
   const before = getNpcByName(campaign.id, args.name, args.trait ?? "");
   const untold = !args.gender && !before;
   // A race the SRD list does not have is left unrecorded and said so, never
-  // refused: registering the NPC matters more than their face.
-  const unknownRace = unreadRace(args.race);
-  const registered = bootstrapAgency(
+  // refused: registering the NPC matters more than their face. One who is no
+  // person has a stat block instead of a race (issue 1785).
+  const unread = unreadRace(args.race);
+  const creature = unread ? creatureCalled(campaign, args.race ?? "") : null;
+  const unknownRace = unread && !creature;
+  const recorded = bootstrapAgency(
     campaign,
     upsertNpc({
       campaignId: campaign.id,
@@ -324,6 +329,14 @@ export function handleSetNpc(campaign: Campaign, rawArguments: string): ToolResu
     }),
     { goal: args.goal, ambition: args.ambition },
   );
+  // A block an author gave them stays: the story's word fills a blank.
+  const registered = creature && !recorded.statBlock ? (setNpcStatBlock(recorded.id, creature.slug) ?? recorded) : recorded;
+  // Told what an ally is once the fight is on, their row is it from here.
+  const stands = creatureBlockOf(campaign, registered);
+  const inFight = stands !== null && blockNow(campaign, registered.id, stands);
+  if (inFight) {
+    publishEncounter(campaign.id);
+  }
   // The story bringing someone already registered into the party's dealings
   // (issue 580): an attitude it shifts, or one given for someone the party
   // has not met yet (the patron a bundle prepared as friendly, now
@@ -356,6 +369,8 @@ export function handleSetNpc(campaign: Campaign, rawArguments: string): ToolResu
     note: `${npc.name} is tracked as ${npc.attitude}. Their attitude persists until the story or a social_check changes it.${parted}${
       shifted ? ` The party has met them now, and how ${npc.name} feels about each character is tracked from here.` : ""
     }${before ? "" : keptForNote(campaign.storyArc, npc.name)}${untold ? " Their gender is not recorded: pass gender on a set_npc for them (Unknown if the story has not shown it)." : ""}${
+      creature ? ` They are a creature (${creature.name}) and fight with its own stat block, on whichever side they stand.` : ""
+    }${inFight ? ` ${npc.name} is the ${stands?.name} in this fight too, from now on.` : ""}${
       unknownRace ? ` "${args.race}" is not a race the server knows, so none is recorded; give one of the SRD races (human, elf, dwarf, half-orc...) or omit it.` : ""
     }`,
   };

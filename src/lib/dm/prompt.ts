@@ -114,7 +114,7 @@ import { owedFeatureLines } from "@/lib/dm/owed-feature-lines";
 import { dmSystemText, encounterRulesText, tracksAmmunition, type RuleContext } from "@/lib/dm/prompt-rules";
 import { healthState } from "@/lib/bestiary/health";
 import { fightRosterLine } from "@/lib/dm/foe-carry-logic";
-import { alliesDueLine, alliesRosterLine, allySidesEntry } from "@/lib/dm/ally-turn-logic";
+import { alliesDueLine, alliesRosterLine, allySidesEntry, awayNpcsArrive, behindDoorNote, type OutWhy } from "@/lib/dm/ally-turn-logic";
 import { ALL_BROKEN_LINE } from "@/lib/dm/morale-logic";
 import { rollerName } from "@/lib/roll-labels";
 import { tableHazards } from "@/lib/srd/table-hazards";
@@ -219,6 +219,10 @@ export type DmEncounterState = {
   awaitingInitiative: string[];
   // The characters this fight goes on without until they arrive (issue 740).
   away?: string[];
+  // And the NPCs of the party's side it goes on without (issue 1787).
+  awayNpcs?: string[];
+  // In the order, and behind a door they come through on their own turn.
+  behindDoor?: string[];
   // What the combatant whose turn it is still has to spend, or null before
   // they have spent anything (src/lib/dm/action-budget.ts).
   turnBudget: string | null;
@@ -289,7 +293,7 @@ export type DmEncounterState = {
   // character turned against the party, a creature the party dominates.
   // `ally`: an enemy row with the party of its own will (an NPC who travels
   // with it), not one a Dominate spell holds.
-  sides?: Array<{ id: string; name: string; kind: "sheet" | "enemy"; side: "party" | "foe"; ally?: true }>;
+  sides?: Array<{ id: string; name: string; kind: "sheet" | "enemy"; side: "party" | "foe"; ally?: true; out?: OutWhy }>;
   // A hero lying at 0 HP on a water square: what the rules make of it
   // (src/lib/dm/drowning-logic.ts). Absent when nobody is.
   downInWater?: string[];
@@ -618,7 +622,7 @@ export function companionRules(campaign: Campaign, mode: "full" | "guests"): str
   return `AI companions: you may write allied characters with REAL sheets into the story. ${kinds}
 ${setting}
 - A friendly NPC who joins one fight (a guard who takes your side, a stranger who draws a blade with the party) is a 'guest': add_companion them so the server tracks their HP, initiative, and attacks, and let them go afterwards. When a fight ends, every guest is dismissed AUTOMATICALLY and a table note says so; narrate their goodbye, and add_companion them again if the story keeps them around.
-- An ally who will fight or be targeted MUST go through add_companion BEFORE you narrate them joining, exactly like add_enemies for the other side; an ally who never went through add_companion has no sheet and cannot fight, be attacked, or be healed. Ordinary background NPCs (shopkeepers, quest-givers) are NOT companions; only use add_companion for someone who will act alongside the party.
+- An ally who will fight or be targeted MUST go through add_companion BEFORE you narrate them joining, exactly like add_enemies for the other side; without it an ally has no sheet and cannot fight, be attacked, or be healed. A creature (a tamed manticore) joins with its own stat block instead: set_npc with race naming it, then npc_state withParty true. Ordinary background NPCs (shopkeepers, quest-givers) are NOT companions; only use add_companion for someone who will act alongside the party.
 - A character's OWN bound creature (a familiar from Find Familiar, a Beast Master's companion, a Drakewarden's drake, a story pet) is a pet on their sheet, not a companion: a caster's Find Familiar is cast with cast_buff (the form in variant), and the others come with summon_pet (refused to characters who lack the feature). It stands on the map and follows its owner; when they send it to scout or to a place, call move_token with its name on their turn. It attacks with pet_attack on the owner's own turn (it costs what the bond says: a Beast Master's companion the owner's action, a drake the bonus action, a Pact of the Chain familiar one attack of the Attack action; ordinary familiars cannot attack); an enemy's attack at it is enemy_attack with targetPet, other damage apply_damage with its petName and type (its own hit points, never the owner's), a save forced on it alone with cast_at_player and its petName (aoe_damage catches pets by their own square), and dismiss_pet ends the bond. Pets listed in GAME STATE are real; a pet not listed there does not exist.
 - You play companions fully. Speak their dialogue inline in your narration with a voice matching their personality brief. They are supporting cast: they advise, banter, and fight, but never make the party's decisions, never outshine the players, and never speak for a player character.
 - In combat, on a companion's initiative turn, act for them: move_token with no forced if they need to reposition (it spends their speed and draws opportunity attacks like any walk), then pc_attack or cast_at_enemy with their characterId (or another tool that fits), then end_turn for them if no attack fits. Their turn ends with your reply: a move after their action is yours to make now with move_token, never a question to the players. If you do nothing on their turn, the server makes a basic attack for them automatically.
@@ -1682,10 +1686,14 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
         }. Call request_roll with kind=initiative for each character listed.`,
       );
     }
-    if (encounter.away?.length) {
+    const missing = [...(encounter.away ?? []), ...(encounter.awayNpcs ?? [])];
+    if (missing.length) {
       lines.push(
-        `Not at this fight: ${encounter.away.join(", ")}, with no place in the order and no token. When the story brings one here, call request_roll kind=initiative for them.`,
+        `Not at this fight: ${missing.join(", ")}, with no place in the order and no token. No blow, spell or shot crosses to them or from them.${encounter.away?.length ? " When the story brings one here, call request_roll kind=initiative for them." : ""}${encounter.awayNpcs?.length ? ` ${awayNpcsArrive(encounter.awayNpcs)}` : ""}`,
       );
+    }
+    if (encounter.behindDoor?.length) {
+      lines.push(behindDoorNote(encounter.behindDoor));
     }
     lines.push(
       "Enemies (GM-SECRET numbers, never revealed to players; HP and AC are server-authoritative and change only through tool results: pc_attack and the spell tools for the party's blows, enemy_attack for theirs, apply_damage only for harm that is neither an attack nor a spell):",
@@ -1777,7 +1785,7 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
             entry.kind === "sheet"
               ? `${entry.name} [characterId=${entry.id}] fights AGAINST the party: you play their turns from their own sheet (pc_attack, cast_at_enemy at the party, cast_at_player with casterEnemyId=${entry.id}), and the party strikes them with pc_attack or cast_at_enemy, targetEnemyId=${entry.id} (a buff spell such as Polymorph takes their save)`
               : entry.ally
-                ? allySidesEntry({ enemyId: entry.id, name: entry.name })
+                ? allySidesEntry({ enemyId: entry.id, name: entry.name, ...(entry.out ? { out: entry.out } : {}) })
                 : `${entry.name} [enemyId=${entry.id}] fights FOR the party while it is dominated: its enemy_attack takes a foe's enemyId as targetCharacterId and a foe's takes ${entry.id}, the party's buffs reach it (cast_buff targetCharacterIds), and declare_intent's target is its standing order`,
           )
           .join("; ")}.`,

@@ -65,6 +65,10 @@ export default {
     const before = await board();
     check(!before.some((token) => token.refId === table.cora), "no token for the one who is away");
     check(before.some((token) => token.refId === table.kael) && before.some((token) => token.refId === table.ilse), "those at the fight have tokens");
+    // The chronicle says who is not there (issue 1787): asked of the log, which
+    // a phone keeps on another tab than the console.
+    const log = await (await api.get(`${base}/api/campaigns/${table.id}`)).json();
+    check(JSON.stringify(log).includes("Cora Vale is not at this fight."), "the table is told who the fight goes on without");
     await untilStill(page);
     await t.shot("fight-without");
 

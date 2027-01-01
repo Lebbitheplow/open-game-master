@@ -580,6 +580,13 @@ export function setNpcPlace(npcId: string, patch: { factionId: string } | { loca
   return getNpcById(npcId);
 }
 
+// The creature they fight as, by its name in the bestiary: what the story
+// says of one who is no person (set_npc's race, src/lib/dm/social-tools.ts).
+export function setNpcStatBlock(npcId: string, statBlock: string): Npc | null {
+  getDatabase().prepare(`UPDATE npcs SET stat_block = ?, updated_at = ? WHERE id = ?`).run(statBlock, nowIso(), npcId);
+  return touchedRow(npcId);
+}
+
 // The NPC's body (npc_state, src/lib/dm/npc-state-logic.ts), already checked.
 export function setNpcState(npcId: string, state: NpcState): Npc | null {
   getDatabase().prepare(`UPDATE npcs SET state_json = ?, updated_at = ? WHERE id = ?`).run(serializeNpcState(state), nowIso(), npcId);

@@ -2,10 +2,14 @@ import { z } from "zod";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getCurrentLocation } from "@/lib/db/locations";
 import { getNpcByName, listNpcs, nearestNpcName, renameNpc, setNpcPlace, setNpcState, touchCast } from "@/lib/db/npcs";
+import { creatureBlockOf, kindUntold } from "@/lib/dm/npc-creature";
 import { planRename } from "@/lib/dm/entity-review-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
 import { sheetNamesById } from "@/lib/db/sheets";
+import { publishEncounter } from "@/lib/dm/enemy-damage";
+import { npcArrivesAtFight } from "@/lib/dm/fight-away";
+import { bondsInFight } from "@/lib/dm/turn-seats";
 import {
   applyNpcStatePatch,
   keptByParty,
@@ -132,17 +136,27 @@ export function handleNpcState(campaign: Campaign, rawArguments: string): ToolRe
     !followsByKeeper(campaign, npc.id, applied.state);
   const state: NpcState = handedOver ? { ...applied.state, withParty: false } : applied.state;
   setNpcState(npc.id, state);
+  const inFight = bondsInFight(npc, npc.state, state);
+  if (inFight) {
+    publishEncounter(campaign.id);
+  }
   // Travelling with the party means being where it is now: a prisoner the
   // record left at the mill joins the party's place when it is taken along.
   const here = state.withParty ? (getCurrentLocation(campaign.id)?.name ?? "") : "";
   if (here && npc.location !== here) {
     setNpcPlace(npc.id, { location: here });
   }
+  const arrives = args.withParty === true ? npcArrivesAtFight(campaign, npc) : "";
   const name = renameTo ? (renameNpc(npc.id, renameTo.name, renameTo.aliases)?.name ?? npc.name) : npc.name;
   if (renameTo) {
     touchCast(campaign.id);
   }
   const words = npcStateWords(state);
+  // What one who sets out with the party fights as, said while it can still
+  // be put right: a beast nobody called one would take a soldier's block.
+  const joined = state.withParty && !npc.state.withParty && state.custody !== "captive";
+  const creature = joined ? creatureBlockOf(campaign, npc) : null;
+  const fightsAs = !joined ? "" : creature ? ` In a fight they are the ${creature.name} they are.` : !kindUntold(npc) ? "" : " In a fight they are a person under arms; if they are a creature, send set_npc with race naming it (manticore).";
   // A prisoner whose keeper the record does not know (the watch, a sheriff
   // never registered) stays where they are when the party moves (issue
   // 1466): said here, so a prisoner the party does take along is set so.
@@ -158,7 +172,7 @@ export function handleNpcState(campaign: Campaign, rawArguments: string): ToolRe
         : handedOver
           ? ` ${state.heldBy} does not travel with the party, so ${name} no longer does: they stay with ${state.heldBy} when the party moves; if the party takes ${name} along, send withParty true.`
           : ""
-    }`,
+    }${fightsAs}${inFight}${arrives}`,
   };
 }
 
