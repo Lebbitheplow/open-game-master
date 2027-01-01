@@ -33,6 +33,7 @@ const {
 } = arcLogic;
 const quest = await import("../src/lib/dm/main-quest-logic.ts");
 const { actPlanProblems, repairPlannedBeats, villainFactProblems, villainSignProblems } = await import("../src/lib/dm/arc-plan-check.ts");
+const { keptMark } = await import("../src/lib/dm/arc-secrets-logic.ts");
 const { skipsAllowed } = await import("../src/lib/dm/waypoint-logic.ts");
 const { courseUnproven } = await import("../src/lib/dm/story-evidence-logic.ts");
 
@@ -200,9 +201,10 @@ const detailOf = (part, act, acts, more = {}) =>
   assert.match(render, /^Main quest: "The Unburied Crown", part 1 of 4: "The Empty Graves", act 1 of 5 planned\.$/m);
   assert.match(render, /^The villain behind it all: Queen Maelis: .* \| SECRET, their plan now: Graves are emptied$/m);
   assert.doesNotMatch(render, /Admiral Voss|Abbess Ineth|high cloisters/, "the parts ahead are not in the GM's prompt");
-  assert.equal(quest.keptForPart(arc, "Queen Maelis"), 4);
-  assert.equal(quest.keptForPart(arc, "Admiral Voss"), 2);
-  assert.equal(quest.keptForPart(arc, "Sexton Grale"), null, "this part's own enemy is this part's to meet");
+  assert.deepEqual(keptMark(arc, "Queen Maelis"), { until: "part 4 of the main quest", met: false });
+  assert.deepEqual(keptMark(arc, "Admiral Voss"), { until: "part 2 of the main quest", met: false });
+  assert.deepEqual(keptMark(arc, "Sexton Grale"), { until: "act 5", met: false }, "this part's own enemy is kept for its last act");
+  assert.equal(keptMark(arc, "Captain Alder"), null, "and this act's is this act's to meet");
   ok("one part is planned against its own enemy, whatever its planner writes, and the GM reads the part in play and the villain behind it");
 }
 

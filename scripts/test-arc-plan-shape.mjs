@@ -149,6 +149,18 @@ const act3 = {
   newEvents: [],
   newCast: [],
 };
+// And act 2, which ends on its own boss and only shows the villain's mark.
+const act2 = {
+  ...act3,
+  beats: [
+    { text: "The Tidefather's mark is found on the drowned quarter's gate", waypoints: [step("place", "The drowned quarter's gate")] },
+    { text: "Ferryman Corl tells what the rite needs", waypoints: [step("npc", "Ferryman Corl")] },
+    { text: "The Wardenless bars the way to the rite", waypoints: [step("place", "The flooded archive"), step("fight", "The Wardenless")] },
+  ],
+  title: "The Flooded Quarter",
+  milestone: "The party learns the rite",
+  bossEvent: null,
+};
 
 // The saga with its first `acts` acts played out and the next still a sketch.
 function playedThroughPure(acts) {
@@ -680,7 +692,7 @@ try {
   {
     const game = table("Schema refused", playedThrough(1));
     requests.length = 0;
-    script.details = [];
+    script.details = [act2];
     script.refuseSchema = true;
     assert.equal(await planExhaustedArc(game.id), true, "the act is planned all the same");
     assert.deepEqual(sent("detail").map((request) => Boolean(request.format)), [true, false], "refused once, then asked without");
@@ -700,6 +712,7 @@ try {
     // no text: no refusal to read, so the planner's own call asks again.
     const silent = table("Schema leaves it silent", playedThrough(1));
     requests.length = 0;
+    script.details = [act2];
     script.silentWithSchema = true;
     assert.equal(await planExhaustedArc(silent.id), true);
     assert.deepEqual(sent("detail").map((request) => Boolean(request.format)), [true, false]);

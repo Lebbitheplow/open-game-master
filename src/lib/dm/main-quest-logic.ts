@@ -260,23 +260,6 @@ export function partsAhead(arc: Pick<StoryArc, "mainQuest">): QuestPart[] {
   return arc.mainQuest?.parts.filter((part) => part.status === "ahead") ?? [];
 }
 
-// The part the main quest keeps somebody for: the villain for its last, and
-// the boss of a part ahead for that one. Null for anybody else, and once
-// their part is in play.
-export function keptForPart(arc: StoryArc, person: string): number | null {
-  const ahead = partsAhead(arc);
-  const terms = nameTerms(person);
-  if (!ahead.length || !terms.length) {
-    return null;
-  }
-  const calls = (name: string | undefined) => Boolean(name) && nameTerms(name!).some((term) => terms.includes(term));
-  const villain = arc.villain && !arc.villain.fallen ? arc.villain : null;
-  if (villain && (calls(villain.face) || calls(villain.name))) {
-    return ahead[ahead.length - 1].part;
-  }
-  return ahead.find((part) => calls(part.boss?.name))?.part ?? null;
-}
-
 // ---- writing it ----
 
 export type QuestOutline = { quest: MainQuest; villain: Villain; premise: string };

@@ -7,9 +7,8 @@ import {
 } from "./world-arc-logic.ts";
 import { RENDER_EVENT_CHARS, selectPendingEvents, type ArcTrace, type SceneCues } from "./arc-relevance.ts";
 import { containsPhrase, textKey } from "../language/text-logic.ts";
-import { keptForAct } from "./arc-secrets-logic.ts";
+import { keptMark } from "./arc-secrets-logic.ts";
 import {
-  keptForPart,
   normalizeMainQuest,
   normalizeVillain,
   partNow,
@@ -26,6 +25,7 @@ import {
   type Villain,
 } from "./main-quest-logic.ts";
 import { parseJsonLeniently } from "./lenient-json.ts";
+import { ARTICLE, TITLE_WORDS } from "./person-name-logic.ts";
 import { normalizeCreatureType, type CreatureType } from "../bestiary/creature-type.ts";
 
 // Pure story-arc logic, kept free of alias imports so node test scripts
@@ -3008,11 +3008,6 @@ type PlanShape = Pick<SagaPlan, "antagonist" | "sketches" | "finaleBoss"> & { vi
 // narration that says one of those words opens it (releaseThreadsNamedIn),
 // and so does the arc's own refresh when it marks the thread active.
 
-// A name's leading article, in the table languages.
-const ARTICLE = /^(?:the|an?|der|die|das|den|le|la|les|l'|el|los|las|il|lo|gli|i)\s+/i;
-// Words a name opens with that are not the name: said of half the cast.
-const TITLE_WORDS = new Set(["lord", "lady", "captain", "elder", "master", "mistress", "king", "queen", "prince", "princess", "baron", "count", "duke", "father", "mother", "brother", "sister", "doctor", "saint", "high", "great", "young"]);
-
 // The words one name is known by: the name whole, and each capitalised word
 // of it a line might use alone ("Malin" for "Malin Thorne").
 export function nameTerms(name: string): string[] {
@@ -3360,14 +3355,16 @@ export function renderArcPrompt(
   // What the mark means is said the first time it stands.
   let meaning = ": until then heard of, never met";
   const kept = (person: string) => {
-    const act = options.play ? keptForAct(arc, person, options.play.met) : null;
-    const part = options.play && !act ? keptForPart(arc, person) : null;
-    if (!act && !part) {
+    const mark = options.play ? keptMark(arc, person, options.play.met) : null;
+    if (!mark) {
       return "";
     }
-    const mark = ` (KEEP FOR ${act ? `ACT ${act}` : `PART ${part} OF THE MAIN QUEST`}${meaning})`;
+    if (mark.met) {
+      return ` (MET; who they really are stays hidden until ${mark.until.toUpperCase()})`;
+    }
+    const said = ` (KEEP FOR ${mark.until.toUpperCase()}${meaning})`;
     meaning = "";
-    return mark;
+    return said;
   };
   if (endedEarly) {
     lines.push(`The party ended this saga's central conflict ahead of the plan: ${endedEarly}`);
