@@ -1334,11 +1334,12 @@ async function detailNextAct(campaignId: string, arc: StoryArc): Promise<StoryAr
     .filter(Boolean)
     .join("\n");
   const facts = planFacts(campaignId);
-  const story = storySoFar(campaignId);
-  const same = sameQuest(campaignId);
   // The saga's last act has to reach its villain (arc-logic.ts
   // applyActDetail writes the fight when the planner will not).
   const finalBoss = lastSketchAct(arc, sketch) ? (arc.saga?.finaleBoss?.name ?? sketch.boss?.name ?? "") : "";
+  // Whom the act is read against, and which quest asks what another asks.
+  const met = storySoFar(campaignId).people;
+  const same = sameQuest(campaignId);
   const detail = await askPlanner(campaignId, {
     system: actDetailSystem(length),
     user: [
@@ -1346,7 +1347,7 @@ async function detailNextAct(campaignId: string, arc: StoryArc): Promise<StoryAr
       villainLines(arc),
       keptLine(facts.kept),
       `The next act's sketch:\n${sketchLines}`,
-      storySoFarBlock(campaignId, story),
+      storySoFarBlock(campaignId),
       tableTermsContext(campaignId),
       partyCapabilityContext(campaignId),
       partyCompositionContext(campaignId),
@@ -1360,8 +1361,8 @@ async function detailNextAct(campaignId: string, arc: StoryArc): Promise<StoryAr
     parse: parseActDetailJson,
     problems: (written) => [
       ...actPlanProblems(plannedBeats(written), facts, { ...length, finalBoss, events: written.newEvents, act: arc.acts + 1 }),
-      ...growthProblems(plannedBeats(written), story.people),
-      ...movedPeopleProblems(plannedBeats(written), story.people, sketch.place ?? ""),
+      ...growthProblems(plannedBeats(written), met),
+      ...movedPeopleProblems(plannedBeats(written), met, sketch.place ?? ""),
       ...doubleQuestProblems(written.sideQuest, arc.subArcs, same),
       ...heroProblems(campaignId, [], JSON.stringify(written)),
       ...(finalBoss || !arc.villain || arc.villain.fallen ? [] : villainSignProblems([arc.villain.name, arc.villain.face], { beats: plannedBeats(written), events: [written.bossEvent, ...written.newEvents] }, facts.language)),

@@ -182,6 +182,9 @@ const arcOf = (more = {}) =>
   assert.deepEqual(two2.beats[2].waypoints.map((entry) => entry.text), ["Wendel Ash", "Dock-Reeve Oswin Pike"], "on the way there, neither first nor last");
   assert.equal(withActDanger(thin, facts({ kept, fights: false }), 1, 2), thin, "a table that asked for few fights is let be");
   assert.equal(withActDanger(thin, facts({ kept }), 1), thin, "and so is a short campaign's act with its one");
+  // Whom the act itself brought in, before the great name of the first act.
+  const newcomer = { ...thin, cast: [...thin.cast, { id: "np9", name: "Siren Vell", role: "Wrecker", agenda: "", stance: "enemy", status: "active" }] };
+  assert.ok(withActDanger(newcomer, facts({ kept }), 1, 2).beats[2].waypoints.some((entry) => entry.text === "Siren Vell"));
   // Nobody is invented: with no enemy in the plan, the act stays as written.
   const alone = { ...thin, cast: [], villain: undefined };
   assert.equal(withActDanger(alone, facts({ kept }), 1, 2), alone);

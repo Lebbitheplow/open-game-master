@@ -234,8 +234,9 @@ export function betterDraft(second: readonly string[], first: readonly string[])
 // The act just written, with the dangers its planner left out: its sketch's
 // own boss first (arc-logic.ts seatBossFight), then, where the campaign's
 // length asks an act for more than one (`minFights`), the enemies the plan
-// already has: its cast's, and the group behind it all. Nobody is invented, so
-// an act of a plan with no such foe stays as it was written.
+// already has: its cast's, the newest first (whom this act brought in, before
+// the great name of the first act), and the group behind it all. Nobody is
+// invented, so an act of a plan with no such foe stays as it was written.
 export function withActDanger(arc: StoryArc, facts: PlanFacts, act: number, minFights = 1): StoryArc {
   const boss = arc.saga?.sketches.find((sketch) => sketch.act === act)?.boss?.name ?? "";
   const mine = (beat: ArcBeat) => beat.act === act;
@@ -250,7 +251,7 @@ export function withActDanger(arc: StoryArc, facts: PlanFacts, act: number, minF
     seatBossFight(beats, act, boss, { ensure: true });
   }
   const group = arc.villain?.kind === "group" && !arc.villain.fallen ? [arc.villain.name] : [];
-  const foes = [...arc.cast.filter((npc) => npc.stance === "enemy" && npc.status === "active").map((npc) => npc.name), ...group];
+  const foes = [...arc.cast.filter((npc) => npc.stance === "enemy" && npc.status === "active").map((npc) => npc.name).reverse(), ...group];
   for (const foe of foes) {
     const fights = beats.filter((beat) => mine(beat) && hasFight([beat], facts));
     if (fights.length >= minFights) {
