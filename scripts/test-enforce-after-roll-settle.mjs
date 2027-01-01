@@ -1102,8 +1102,8 @@ await check("A stunned wizard has no reaction for Chronal Shift, and it does not
   const failed = rollExpression("1d20", () => 5);
   const both = { ...SHIFT, feats: ["Lucky"], resources: { ...SHIFT.resources, ...LUCKY.resources } };
   const { settleRows } = await import("../src/lib/dm/after-roll-settle.ts");
-  const settled = (conditions) => {
-    world.patch(mate.id, { ...both, conditions });
+  const settled = (conditions, wildShape = null) => {
+    world.patch(mate.id, { ...both, conditions, wildShape });
     world.dice(15);
     const out = settleRows(world.campaign(), world.sheet(mate.id), failed, roll, []);
     world.clearDice();
@@ -1111,7 +1111,9 @@ await check("A stunned wizard has no reaction for Chronal Shift, and it does not
   };
   assert.deepEqual(settled(["stunned"]), [true, 0, 1], "only the luck point is theirs to spend");
   assert.deepEqual(settled([]), [true, 1, 0], "up and able, the shift comes first");
-  world.patch(mate.id, { conditions: [], feats: [] });
+  const beast = { kind: "polymorph", form: "Wolf", beastHp: 11, beastMaxHp: 11, beastAc: 13 };
+  assert.deepEqual(settled([], beast), [false, 0, 0], "a wolf under Polymorph has neither");
+  world.patch(mate.id, { conditions: [], feats: [], wildShape: null });
   await kit.endFight();
 });
 
