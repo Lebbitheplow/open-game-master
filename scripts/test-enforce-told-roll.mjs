@@ -28,15 +28,7 @@ import { suite } from "./lib/enforce-harness.mjs";
 import { call, fakeModel, reply } from "./lib/enforce-narrator.mjs";
 import { TRAINED } from "./lib/enforce-combat.mjs";
 
-const { test: inSuite, finish } = suite("test-enforce-told-roll");
-// Each case is a question of its own: the same one asked again is answered
-// with the first roll (test-question-asked-again.mjs).
-const { setCheckMemory } = await import("../src/lib/db/check-memory.ts");
-const test = (name, run) =>
-  inSuite(name, () => {
-    setCheckMemory(world.campaignId, []);
-    return run();
-  });
+const { test, finish } = suite("test-enforce-told-roll");
 const world = await openWorld({ gameSettings: { ttsEnabled: false, narrationGuard: true } });
 const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
 const { madeRollsLine, rollAsksFromClaims, rollsMade, rollsRecorded } = await import("../src/lib/dm/rolls.ts");

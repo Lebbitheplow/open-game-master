@@ -33,7 +33,7 @@ import { LUCK_SPEND } from "@/lib/dm/roll-riders";
 import { foretoldLeft } from "@/lib/dm/foretold-logic";
 import { claimedAdvantage } from "@/lib/dm/pc-attack-options";
 import { giveHelp, rulingOnHelp } from "@/lib/dm/help-claim";
-import { askedUnder, assumedDc, checkTask, ruleDc, settleCheck, settleContest, standingAnswer, takeOverruled, tellRaisedDc } from "@/lib/dm/check-memory";
+import { assumedDc, checkTask, ruleDc, settleCheck, takeOverruled, tellRaisedDc } from "@/lib/dm/check-memory";
 import { alliesNamedIn } from "@/lib/dm/help-claim-logic";
 import { outcomeMeans } from "@/lib/dm/check-outcome-logic";
 import { countTowardGoal, GOAL_HINT } from "@/lib/dm/scene-goal";
@@ -371,8 +371,7 @@ export function handleRequestRoll(
     sheet && !args.petName && (args.kind === "skill_check" || args.kind === "ability_check")
       ? { skill: args.kind === "skill_check" ? (skillRowOf(args.skill)?.id ?? null) : null, ability: args.ability ?? null, tool: args.tool ?? null }
       : null;
-  const question = checked ? checkTask(campaign, sheets.map((entry) => entry.name), checked, args.reason) : null;
-  const task = gated.opponent ? null : question;
+  const task = checked && !gated.opponent ? checkTask(campaign, sheets.map((entry) => entry.name), checked, args.reason) : null;
   // No difficulty sent: the bar stands before the dice are read
   // (check-memory.ts assumedDc), for a check as for a save.
   if (aiAsked && sheet && args.dc === undefined && !gated.opponent && (checked || args.kind === "saving_throw")) {
@@ -403,16 +402,6 @@ export function handleRequestRoll(
     };
   }
   const redo = overruled && "redo" in overruled ? overruled.redo : null;
-  // The same hero asking the same question again, with nothing changed since
-  // the miss, is answered with that roll (check-memory-logic.ts standingMiss).
-  // Luck or Inspiration spent on it buys a roll, as at any table.
-  const asked = (of: CharacterSheet) =>
-    aiAsked && checked ? askedUnder(campaign, of, checked, { reason: args.reason ?? "", seenIn: args.seenIn, eased: args.advantage === "advantage", against: gated.opponent?.name }) : null;
-  const asking = sheet && !overruled && !args.luck && !args.useInspiration ? asked(getSheetById(sheet.id) ?? sheet) : null;
-  const stands = sheet && checked && question && asking ? standingAnswer(campaign, turn.id, sheet.id, checked, question, { reason: args.reason ?? "", asked: asking, dc: task ? (args.dc ?? null) : null }) : null;
-  if (stands) {
-    return { ok: true, total: stands.total, dc: stands.dc, success: false, ...(stands.means ? { means: stands.means } : {}), ...claimFields(), stands: stands.note };
-  }
   if (redo?.advantage) {
     args = { ...args, advantage: mergeAdvantage([args.advantage ?? "none", "advantage"]) };
   }
@@ -648,15 +637,11 @@ export function handleRequestRoll(
     if (!sheet || !checked || typeof args.dc !== "number") {
       return null;
     }
-    const under = asked(getSheetById(sheet.id) ?? sheet);
     if (!task) {
-      // A contest: no DC to remember, and a miss means what any miss does.
-      if (question && under) {
-        return settleContest(campaign, turn.id, sheet.id, checked, question, { reason: args.reason ?? "", dc: args.dc, success, total, asked: under });
-      }
+      // A contest: no task to remember, and a miss means what any miss does.
       return success === false ? outcomeMeans({ check: checked, success: false, missesBefore: 0, guardsBeat: false }) : null;
     }
-    return settleCheck(campaign, turn.id, sheet.id, checked, task, { reason: args.reason ?? "", dc: args.dc, success, total, ...(dcRuling?.raised ? { raisedFrom: dcRuling.raised.from } : {}), ...(under ? { asked: under } : {}) });
+    return settleCheck(campaign, turn.id, sheet.id, checked, task, { reason: args.reason ?? "", dc: args.dc, success, total, ...(dcRuling?.raised ? { raisedFrom: dcRuling.raised.from } : {}) });
   };
   const contestLine = contest ? `${contest.contest.name} rolled ${contest.contest.skill} ${contest.contest.total}; ${tieMeans(contest.contest)}.` : null;
   // Portent replaces the d20 before it is thrown, so a wizard holding a number

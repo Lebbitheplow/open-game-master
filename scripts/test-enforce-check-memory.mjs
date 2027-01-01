@@ -208,9 +208,7 @@ await test("B16: a check sent with no difficulty is rolled at moderate, and its 
   assert.equal(lastRoll().dc, 15, "the card shows the DC it was judged by");
   assert.equal(getCheckMemory(world.campaignId).length, 1);
   setCheckMemory(world.campaignId, [{ ...getCheckMemory(world.campaignId)[0], dc: 20 }]);
-  // By another hero: the same one asking the same again gets no new roll
-  // (test-question-asked-again.mjs).
-  const again = await rolled("Ilvane lays a palm on the wood too. (Religion)", ilvane, { skill: "religion", reason: reason.replace("Tobin", "Ilvane") }, 12);
+  const again = await rolled("Tobin lays a palm on the wood again. (Religion)", tobin, { skill: "religion", reason }, 12);
   assert.equal(again.dc, 20);
   assert.match(again.difficultyNote, /judged at DC 20, where the same task stood before/);
 });

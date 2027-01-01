@@ -2139,8 +2139,6 @@
     "lib/dm/roll-fields-logic.ts#str-list": [["key",1,"the roll's field names, senses, terrains and skill ids (engine vocabulary)"]],
     "lib/dm/roll-fields-logic.ts#str-includes": [["key",2,"the roll's field names, senses, terrains and skill ids (engine vocabulary)"]],
     "lib/dm/roll-fields-logic.ts#str-key": [["key",1,"a favored terrain by a place's scene id (engine vocabulary)"]],
-    "lib/dm/check-memory-logic.ts#str-eq": [["key",1,"the skill id of Medicine, which is a deed when it stops a bleeding (asksQuestion)"]],
-    "lib/dm/check-memory-logic.ts#str-list": [["key",1,"the kinds of check that ask something (check-outcome-logic.ts checkFamily's own ids)"]],
     "lib/dm/invoke-roll.ts#str-eq": [["key",1,"the skill id of Stealth, whose check may be the whole group's (group-sneak.ts)"]],
     "lib/dm/roll-decides-logic.ts#str-eq": [["key",2,"the kinds of roll and the skill id of Sleight of Hand (engine vocabulary)"]],
     "lib/dm/roll-decides-logic.ts#str-case": [["key",2,"tool names (engine vocabulary)"]],

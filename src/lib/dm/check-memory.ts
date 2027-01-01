@@ -5,16 +5,6 @@
 
 import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import { getCheckMemory, setCheckMemory } from "@/lib/db/check-memory";
-import { getClock } from "@/lib/db/clock";
-import { turnClockMinutes } from "@/lib/db/clock-moves";
-import { getActiveEncounter } from "@/lib/db/encounters";
-import { getCurrentLocation } from "@/lib/db/locations";
-import { getSceneTracker } from "@/lib/db/scene-tracker";
-import type { Light } from "@/lib/dm/notice-logic";
-import { rollerLight } from "@/lib/dm/place-light";
-import { goalFromReason } from "@/lib/dm/scene-tracker-logic";
-import { textKey } from "@/lib/language/text-logic";
-import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { getDmTurn, type PendingRoll } from "@/lib/db/dm-turns";
 import { insertCampaignMessage, listRecentMessages } from "@/lib/db/messages";
 import { getRoll, type StoredRoll } from "@/lib/db/rolls";
@@ -22,9 +12,6 @@ import { dcForDifficulty } from "@/lib/srd/dc";
 import { listRevelations, listStoryClues } from "@/lib/db/story-clues";
 import { listSheets } from "@/lib/db/sheets";
 import {
-  asksQuestion,
-  standingMiss,
-  standsNote,
   checkKey,
   guardsBeat,
   keptDc,
@@ -35,7 +22,6 @@ import {
   raisedDcLine,
   rememberCheck,
   taskStems,
-  type AskedUnder,
   type CheckMemo,
   type DcRuling,
 } from "@/lib/dm/check-memory-logic";
@@ -136,41 +122,6 @@ function successMeans(campaign: Campaign, check: Checked, stemsAsked: readonly s
   return outcomeMeans({ check, success: true, missesBefore: 0, guardsBeat: false, untold });
 }
 
-// How things stand as a question is asked (check-memory-logic.ts
-// standingMiss): the place, the light they see it in, what ails or helps them,
-// and the clock. Null for a check that asks nothing, one in a fight, where
-// each try costs an action and every round is another moment, and one that
-// counts toward a goal of several successes, which is tried again by design.
-export function askedUnder(campaign: Campaign, sheet: CharacterSheet, check: Checked, roll: { reason: string; seenIn?: Light; eased: boolean; against?: string }): AskedUnder | null {
-  const fight = getActiveEncounter(campaign.id);
-  if (!asksQuestion(check) || (fight && fight.kind !== "scene") || getSceneTracker(campaign.id)?.status === "running" || goalFromReason(roll.reason)) {
-    return null;
-  }
-  const scene = [getCurrentLocation(campaign.id)?.id ?? "", rollerLight(campaign.id, sheet, roll.seenIn) ?? "", ...sheet.conditions.map(textKey).sort()].join("|");
-  return { scene, instant: getClock(campaign.id).instant, eased: roll.eased, ...(roll.against !== undefined ? { against: textKey(roll.against) } : {}) };
-}
-
-// The miss a question asked again is answered with, or null for a roll. It is
-// put on record as this turn's asking: the third asking gets them through at
-// a price as a third miss does (check-outcome-logic.ts), so a question that is
-// never rolled again does not shut the story either.
-export function standingAnswer(campaign: Campaign, turnId: string, characterId: string, check: Checked, task: { key: string; stems: string[] }, now: { reason: string; asked: AskedUnder; dc: number | null }): { total: number; dc: number; means: string | null; note: string } | null {
-  const miss = standingMiss(checkMemory(campaign.id), { check: task.key, characterId, turnId, stems: task.stems, asked: now.asked, dc: now.dc, spent: turnClockMinutes(campaign.id, turnId) });
-  if (!miss?.asked || miss.total === null) {
-    return null;
-  }
-  const roll = { reason: now.reason, dc: miss.dc, success: false, total: miss.total, asked: { ...miss.asked, stood: true } };
-  const means = miss.asked.against === undefined ? settleCheck(campaign, turnId, characterId, check, task, roll) : settleContest(campaign, turnId, characterId, check, task, roll);
-  return { total: miss.total, dc: miss.dc, means, note: standsNote(miss) };
-}
-
-// A contest's question on record: how the other side rolled is no DC of the
-// task's, so its miss means what any first miss does.
-export function settleContest(campaign: Campaign, turnId: string, characterId: string, check: Checked, task: { key: string; stems: string[] }, roll: { reason: string; dc: number; success: boolean | null; total: number | null; asked: AskedUnder }): string | null {
-  setCheckMemory(campaign.id, rememberCheck(checkMemory(campaign.id), { check: task.key, stems: task.stems, characterId, turnId, at: new Date().toISOString(), ...roll }));
-  return roll.success === false ? outcomeMeans({ check, success: false, missesBefore: 0, guardsBeat: false }) : null;
-}
-
 // What a check's result means (check-outcome-logic.ts), read against the
 // misses the memory holds, and the check put on record. Called once, as the
 // result is known or as its card is dealt (`success` null).
@@ -180,7 +131,7 @@ export function settleCheck(
   characterId: string,
   check: Checked,
   task: { key: string; stems: string[] },
-  roll: { reason: string; dc: number; success: boolean | null; total: number | null; raisedFrom?: number; group?: boolean; asked?: AskedUnder },
+  roll: { reason: string; dc: number; success: boolean | null; total: number | null; raisedFrom?: number; group?: boolean },
 ): string | null {
   const memory = checkMemory(campaign.id);
   const means =
@@ -202,7 +153,6 @@ export function settleCheck(
       turnId,
       at: new Date().toISOString(),
       ...(roll.raisedFrom !== undefined ? { raisedFrom: roll.raisedFrom } : {}),
-      ...(roll.asked ? { asked: roll.asked } : {}),
     }),
   );
   return means;
