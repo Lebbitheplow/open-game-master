@@ -18,8 +18,10 @@ const WRITING = "input, textarea, [contenteditable]";
 // 27.3 on (an older one keeps the page's height, so nothing changes there),
 // and the Android app shrinks its page the same way. A keyboard up for
 // another field is not this one's: the Ask field is among what steps aside
-// for the composer.
-export function useSoftKeyboard(field: RefObject<HTMLElement | null>): boolean {
+// for the composer. With `within`, `field` is what holds the fields, and any of
+// them counts: the whole table's reading, for the tab bar, which would lie over
+// a die's face being typed in as much as over a message.
+export function useSoftKeyboard(field: RefObject<HTMLElement | null>, within = false): boolean {
   const [keyboardUp, setKeyboardUp] = useState(false);
   useEffect(() => {
     const element = field.current;
@@ -29,7 +31,8 @@ export function useSoftKeyboard(field: RefObject<HTMLElement | null>): boolean {
       const now = { width: window.innerWidth, height: window.innerHeight };
       const writing = Boolean(document.activeElement?.matches(WRITING));
       rest = pageAtRest(rest, now, writing);
-      setKeyboardUp(element === document.activeElement && keyboardTookRoom(rest, now.height));
+      const mine = within ? writing && Boolean(element?.contains(document.activeElement)) : element === document.activeElement;
+      setKeyboardUp(mine && keyboardTookRoom(rest, now.height));
     };
     const clearTimer = () => {
       if (timer !== null) window.clearTimeout(timer);
@@ -47,14 +50,14 @@ export function useSoftKeyboard(field: RefObject<HTMLElement | null>): boolean {
       }, BLUR_READ_MS);
     };
     window.addEventListener("resize", read);
-    element?.addEventListener("focus", focused);
-    element?.addEventListener("blur", blurred);
+    element?.addEventListener("focusin", focused);
+    element?.addEventListener("focusout", blurred);
     return () => {
       clearTimer();
       window.removeEventListener("resize", read);
-      element?.removeEventListener("focus", focused);
-      element?.removeEventListener("blur", blurred);
+      element?.removeEventListener("focusin", focused);
+      element?.removeEventListener("focusout", blurred);
     };
-  }, [field]);
+  }, [field, within]);
   return keyboardUp;
 }
