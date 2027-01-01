@@ -81,7 +81,7 @@ import { strictnessShift } from "@/lib/dm/safety-logic";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { moteAfterRoll, moteOf } from "@/lib/dm/authored-mote";
-import { applyRollGates, throwGatedContest } from "@/lib/dm/roll-gates";
+import { applyRollGates, throwGatedContest, tieMeans } from "@/lib/dm/roll-gates";
 import { afterRollDeadline, armAfterRollKeep } from "@/lib/dm/after-roll-timer";
 import { badArguments, invalidArguments, toolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { deedUnasked, swayUnasked } from "@/lib/dm/player-word";
@@ -611,7 +611,7 @@ export function handleRequestRoll(
     }
     return settleCheck(campaign, turn.id, sheet.id, checked, task, { reason: args.reason ?? "", dc: args.dc, success, total, ...(dcRuling?.raised ? { raisedFrom: dcRuling.raised.from } : {}) });
   };
-  const contestLine = contest ? `${contest.contest.name} rolled ${contest.contest.skill} ${contest.contest.total}; ${contest.contest.answering ? "a tie goes to the character" : "the character must beat it"}.` : null;
+  const contestLine = contest ? `${contest.contest.name} rolled ${contest.contest.skill} ${contest.contest.total}; ${tieMeans(contest.contest)}.` : null;
   // Portent replaces the d20 before it is thrown, so a wizard holding a number
   // decides here: the roll waits unthrown, and the model waits with it. So
   // does a druid's Weal or a sorcerer's Restore Balance on their own roll

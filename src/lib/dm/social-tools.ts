@@ -198,7 +198,7 @@ export const socialTools: ToolDef[] = [
 // The plan's person somebody is, or undefined: by the same name, by a name the
 // row already answers to, or by the row's name with a title beside it that the
 // row's own words bear out.
-function plannedPerson(campaign: Pick<Campaign, "storyArc">, person: { name: string; aliases: readonly string[]; described: string }): ArcNpc | undefined {
+export function plannedPerson(campaign: Pick<Campaign, "storyArc">, person: { name: string; aliases: readonly string[]; described: string }): ArcNpc | undefined {
   // A planned name's note that they are dead is no part of the name
   // (entity-logic.ts withoutDeadNote).
   const answersTo = new Set([person.name, ...person.aliases].map((name) => textKey(withoutDeadNote(name).name)));

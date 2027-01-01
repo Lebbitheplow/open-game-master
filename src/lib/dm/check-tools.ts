@@ -509,8 +509,8 @@ export function handleCheckNotice(
     args = { ...args, about: hiddenThing };
   }
   // A creature that hides or lies sets the DC with its own roll (SRD 5.1,
-  // Contests; src/lib/dm/roll-gates.ts); a tie keeps a hider hidden, and a
-  // liar's tie goes to the one listening.
+  // Contests; src/lib/dm/roll-gates.ts); a tie keeps a hider hidden and a lie
+  // unseen.
   let contest: ReturnType<typeof rollContest> | null = null;
   let againstNote: string | null = null;
   const sent = resolveDc(args.difficulty, args.dc, strictnessShift(campaign.gameSettings.gm?.strictness ?? "standard"), turn.actor === "ai");
@@ -679,7 +679,7 @@ export function handleCheckNotice(
     anyNoticed,
     ...(againstNote ? { againstNote } : dc === sent && "assumed" in sent ? { difficultyNote: sent.assumed } : {}),
     ...(weather.note ? { weather: weather.note } : {}),
-    ...(contest ? { contest: `${contest.name} rolled ${contest.skill} ${contest.total}${contest.answering ? ": that is the DC." : `; a tie keeps it hidden, so the DC is ${contest.dc}.`}` } : {}),
+    ...(contest ? { contest: `${contest.name} rolled ${contest.skill} ${contest.total}; a tie ${sense === "insight" ? "tells them nothing" : "keeps it hidden"}, so the DC is ${contest.dc}.` } : {}),
     ...(shifts.length ? { applied: shifts } : {}),
     ...(hiddenThing ? { taken: takenNote([`about ${hiddenThing}`]) } : {}),
     ...(seenThrough.length ? { seenThrough } : {}),
