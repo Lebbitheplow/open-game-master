@@ -6,6 +6,8 @@ import { isCustomThemeChoice } from "@/lib/custom-themes/client";
 import { campaignThemeLook } from "@/lib/db/custom-themes";
 import { gameSettingsSchema } from "@/lib/schemas/game-settings";
 import { layOver } from "@/lib/schemas/parse-keeping-valid";
+import { requestField, requestProblem } from "@/lib/schemas/request-problem-logic";
+import { requestT } from "@/lib/request-locale";
 import { onlineUserIds, publishPersisted } from "@/lib/events";
 import { storyLanguages, translateRecent } from "@/lib/dm/story-translation";
 import { requestDmTurn, wakeForWaitingPlayers } from "@/lib/dm/loop";
@@ -34,9 +36,10 @@ export async function PATCH(
   // The overlay reaches into groups too, so a caller (an agent through the
   // MCP bridge, say) may send one member of dmAssist or variantRules.
   const raw: unknown = await request.json().catch(() => ({}));
-  const parsed = gameSettingsSchema.safeParse(layOver(context.campaign.gameSettings, raw));
+  const laidOver = layOver(context.campaign.gameSettings, raw);
+  const parsed = gameSettingsSchema.safeParse(laidOver);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid game settings." }, { status: 400 });
+    return Response.json({ error: requestProblem(parsed.error, laidOver, requestT(request), "Invalid game settings."), ...requestField(parsed.error) }, { status: 400 });
   }
   // Only the settings the body named are written back, so a change that lands
   // between the read above and the write below keeps its value.

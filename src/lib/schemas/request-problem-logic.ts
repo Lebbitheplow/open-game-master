@@ -77,6 +77,14 @@ function sentence(issue: Issue, input: unknown, t: Translate): string {
   return t("Could not read {field}: {reason}", { field, reason: issue.message });
 }
 
+// The same refused field by its place in the request ("gameSettings.hpMethod"),
+// for an app or an agent that fills the request in by key. Empty when the
+// request as a whole was refused.
+export function requestField(error: ZodError): { field?: string } {
+  const path = error.issues[0]?.path ?? [];
+  return path.length ? { field: path.map(String).join(".") } : {};
+}
+
 // The first refused field as a sentence, or `fallback` when zod gave no issue.
 export function requestProblem(error: ZodError, input: unknown, t: Translate, fallback: string): string {
   const issue = error.issues[0];

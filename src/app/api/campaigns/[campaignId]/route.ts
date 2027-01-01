@@ -73,6 +73,7 @@ import { tableAuthors, workshopClassesFor } from "@/lib/db/homebrew";
 import { testFightSource } from "@/lib/db/test-fights";
 import { isPlaytest } from "@/lib/workshop/kind";
 import { translate } from "@/lib/messages-logic";
+import { requestField, requestProblem } from "@/lib/schemas/request-problem-logic";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -334,7 +335,7 @@ export async function PATCH(
   const raw = await request.json().catch(() => ({}));
   const parsed = patchSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid update." }, { status: 400 });
+    return Response.json({ error: requestProblem(parsed.error, raw, t, "Invalid update."), ...requestField(parsed.error) }, { status: 400 });
   }
 
   const { status: nextStatus, ...info } = parsed.data;
