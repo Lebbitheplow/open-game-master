@@ -40,6 +40,7 @@ import { turnCallFit, turnMinOutputTokens } from "@/lib/dm/turn-fit";
 import { answerModelCall, PARKED } from "@/lib/dm/turn-resolve";
 import { noteTurnReuse, takeTurnHead } from "@/lib/dm/turn-warmup";
 import { publishWithSeq } from "@/lib/events";
+import { releaseHarnessConversation } from "@/lib/harness/bridge";
 import { extractStoryText } from "@/lib/story-prompt";
 
 // An answer, a correction and the answer that says what changed; one more for
@@ -69,6 +70,8 @@ export async function answerOutOfCharacter(
   const campaignId = campaign.id;
   const seq = allocateSeq(campaignId);
   let turn: DmTurn | null = null;
+  // What the calls are kept under, for the end below.
+  let asked: DmTurn["conversation"] | null = null;
   try {
     const { slot } = tools.length ? await takeTurnHead(campaign.settings, campaignId, conversation, tools, { opens: true, pinned: options.pinned }) : {};
     // What the engine refused last turn is no secret from the table, and the
@@ -77,6 +80,7 @@ export async function answerOutOfCharacter(
     // The last results, which the answer may take back one of (ooc-results.ts).
     const results = lastResults(campaignId);
     const messages: DmTurn["conversation"] = [...conversation, { role: "user", content: [OOC_ANSWER_INSTRUCTION, refused, oocLedger(campaignId), resultsBlock(results)].filter(Boolean).join("\n") }];
+    asked = messages;
     const ownTurn = (held: DmTurn | null): DmTurn => {
       if (held) {
         return held;
@@ -195,6 +199,13 @@ export async function answerOutOfCharacter(
     });
     publishWithSeq(campaignId, allocateSeq(campaignId), "message_added", { message: notice });
   } finally {
+    // An agent program that answered is stopped with the answer, as a turn's
+    // is (turn.ts). Left to its idle timer it held one of the few turn slots
+    // for ten minutes: two questions, and the table's next move waited on
+    // nothing until it timed out (reported from play on 2026-12-29).
+    if (asked) {
+      releaseHarnessConversation(asked);
+    }
     if (turn && turn.status !== "done") {
       turn.status = "done";
       saveDmTurn(turn);
