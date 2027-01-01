@@ -84,3 +84,8 @@ export function maxZoomFor(boardWidth: number): number {
 export function clampZoomTo(zoom: number, floor: number, ceiling = MAX_ZOOM): number {
   return Math.min(ceiling, Math.max(floor, zoom));
 }
+
+export function nearestTile<T extends { x: number; y: number }>(tiles: readonly T[], to: { x: number; y: number }): T | null {
+  const away = (tile: T) => (tile.x - to.x) ** 2 + (tile.y - to.y) ** 2;
+  return tiles.reduce<T | null>((best, tile) => (!best || away(tile) < away(best) ? tile : best), null);
+}

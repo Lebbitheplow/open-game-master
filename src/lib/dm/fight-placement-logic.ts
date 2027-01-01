@@ -102,7 +102,7 @@ const OPENING_LINES = [
   `- "farther": characters who stand much farther from the enemies than the nearest one does, such as an archer on a roof while the others are face to face with them, each with their own feet. Usually [].`,
   `- "unseen": characters who are hidden, sneaking or lying in wait at this moment, and whom no enemy has noticed. Trying to is not enough: whoever a later line has spotted, looked at, pointed at, spoken to or stepping out is not unseen. Usually [].`,
   `- "ambush": the words with which enemies who were hidden from the characters spring on them by surprise. null when the characters saw them coming, or they simply arrive or break in.`,
-  `- "light": what the words say the enemies can be seen by: "bright" (daylight, or a fire, lamp or torch beside them), "dim" (the moon, stars, dusk or a far glow), "dark" (nothing: the words call it pitch dark or say nobody can see them). null when the words give no light.`,
+  `- "light": what the words say the enemies can be seen by, with those words as its quote. Its level is "bright" (daylight, or a fire, lamp or torch beside them), "dim" (the moon, stars, dusk or a far glow), "dark" (nothing: the words call it pitch dark or say nobody can see them). null when the words give no light.`,
   `- "ground": what the fight is fought on: "indoors" (a room, a hall, a barn, a cellar under a house), "underground" (a cave, a mine, a crypt, a dungeon), or "outdoors" (anywhere under the sky, also a deck, a garden, a street, or beside or in the yard of a building).`,
   `- "land": outdoors, the nearest of "street", "field", "forest", "swamp", "shore", "mountain", "snow", "desert", "ruins"; otherwise null.`,
 ];
@@ -117,6 +117,10 @@ export const PLACEMENT_PROMPT_START = "A fight is breaking out in a tabletop gam
 // them, 13 of 14 without). It also lets the question go out before the call is
 // written to its end (fight-placement.ts startPlacing).
 //
+// "where" is read by nobody: it has the model place every character before it
+// says who is apart. Asked for the list alone, a small model answered [] with
+// two heroes behind a shut door in the story's own words, every time.
+//
 // "cut_off" comes first and says what a lock is: after "a door they can open"
 // a small model read a barred cell as one of those.
 function system(building: boolean): string {
@@ -125,9 +129,9 @@ function system(building: boolean): string {
     "The last lines say where the enemies come in and whom they attack: that is where the fight is. A character is apart only when the words put them somewhere else at this moment:",
     '- "cut_off": they cannot get to the fight by themselves. They are locked in, or behind a door that is barred, bolted or locked against them, a wall, bars or a fallen tunnel; or they are too far away to reach it within half a minute; or they are elsewhere and know nothing of it.',
     `${building ? OUTSIDE_LINE : ""}- "door": close by, in the next room, above, below or just outside, behind a door, hatch or lid that is only closed: nothing in the story locks or bars it, and they can open it themselves.`,
-    "Not apart: anyone in the same room or on the same ground, even hidden, hurt, tied up, asleep or at the back; anyone an open doorway, open stairs or a few steps away; anyone who was apart and has come back since; anyone who only talks of going. A closed or locked door that nobody in the list is behind leaves nobody apart. A character the words do not place is with the others. When in doubt, not apart.",
+    "Not apart: anyone in the same room or on the same ground, even hidden, hurt, tied up, asleep or at the back; anyone a curtain, a tent flap, an open doorway, open stairs or a few steps away; anyone beside a character who is in the fight; anyone who was apart and has come back since; anyone who only talks of going. A closed or locked door that nobody in the list is behind leaves nobody apart. A character the words do not place is with the others. When in doubt, not apart.",
     ...OPENING_LINES,
-    `Reply with JSON only, no other words: {"apart":[{"name":"a listed character","how":"door"${building ? ', "outside"' : ""} or "cut_off","quote":"the exact words from the story that put them there"}],${OPENING_JSON}}. Every quote is copied from the story. When nobody is apart, "apart" is [].`,
+    `Reply with JSON only, no other words: {"where":{"the name of each listed character":"where the words last put them, in at most eight words"},"apart":[{"name":"a listed character","how":"door"${building ? ', "outside"' : ""} or "cut_off","quote":"the exact words from the story that put them there"}],${OPENING_JSON}}. Every quote is copied from the story. When nobody is apart, "apart" is [].`,
   ].join("\n");
 }
 

@@ -6,7 +6,7 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { fitCamera, minZoomFor, maxZoomFor, clampZoomTo, MIN_ZOOM, MAX_ZOOM } = await import("../src/lib/battlemap/camera-fit.ts");
+const { fitCamera, minZoomFor, maxZoomFor, clampZoomTo, nearestTile, MIN_ZOOM, MAX_ZOOM } = await import("../src/lib/battlemap/camera-fit.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -103,6 +103,12 @@ test("no strip, or one the margin already clears, leaves the fit as it was", () 
   assert.deepEqual(fitCamera({ width: 400, height: 900 }, { width: 20, height: 15 }, null), { zoom: 1, x: 0, y: 300 });
   assert.deepEqual(fitCamera({ width: 400, height: 900 }, { width: 20, height: 15 }, { width: 148, height: 90 }), { zoom: 1, x: 0, y: 300 });
   assert.deepEqual(fitCamera({ width: 400, height: 300 }, { width: 20, height: 15 }, { width: 0, height: 0 }), { zoom: 1, x: 0, y: 0 });
+});
+
+test("the figure nearest the middle is found, and nobody on an empty board", () => {
+  const tiles = [{ x: 2, y: 5 }, { x: 40, y: 5 }, { x: 34, y: 5 }];
+  assert.equal(nearestTile(tiles, { x: 24, y: 5 }), tiles[2]);
+  assert.equal(nearestTile([], { x: 24, y: 5 }), null);
 });
 
 console.log(`\n${passed} board fit checks passed`);

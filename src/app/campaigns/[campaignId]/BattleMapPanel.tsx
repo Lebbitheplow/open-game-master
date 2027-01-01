@@ -541,6 +541,7 @@ export function BattleMapPanel({
     enabled: !addonViewport,
     followTurn: followTurn && !canDirect,
     turnTile,
+    figures: view.tokens,
     remote: camera,
     onRemoteHandled: onCameraDone,
     isDirector: canDirect,
