@@ -119,5 +119,16 @@ await test("A friend of the party leaves a man asleep alone when nobody told the
   assert.equal(kit.enemy(guard.id).currentHp, 40, "Dorn cut a sleeping man");
 });
 
+await test("A listed creature asked for at another challenge comes at that challenge, under the name it was given", async () => {
+  const result = await open({ enemies: [{ monster: "bandit", name: "Jory the Lamplighter", cr: 2 }, { monster: "bandit" }] });
+  const boss = world.enemies().find((each) => /Lamplighter/.test(each.displayName));
+  const plain = foes().find((each) => each.id !== boss?.id);
+  assert.ok(boss, JSON.stringify(world.enemies().map((each) => each.displayName)));
+  assert.equal(boss.stats.cr, 2);
+  assert.equal(plain.stats.cr, 0.125, "the one asked for as printed is as printed");
+  assert.ok(boss.maxHp >= 40, `a boss of 2 stands more than one arrow: ${boss.maxHp} hit points`);
+  assert.match(JSON.stringify(result), /Scaled from challenge 1\/8 to the 2/, JSON.stringify(result).slice(0, 700));
+});
+
 await finish();
 world.close();
