@@ -37,6 +37,7 @@ import type { Combatant } from "@/lib/dm/combatant";
 import { publishFx } from "@/lib/dm/fx";
 import { horrorTeleportRefusal } from "@/lib/dm/genre-a-horror-wards";
 import { publishBattleMapUpdate, teleportSquareRefusal } from "@/lib/dm/map-tools";
+import { featureLandingRefusal } from "@/lib/dm/mt-mr-spends";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import type { SpendDoes } from "@/lib/srd/authored-effects-types";
 
@@ -59,9 +60,11 @@ export function jumpToSquare(ctx: SpendContext, does: Extract<SpendDoes, { kind:
     return { error: `${name} moves ${goes.name} on the battle map, and they have no token on one: spend it with no square. Nothing was spent.`, retry: true };
   }
   // What move_token asks of the same teleport, so the card is refused where a
-  // typed request is: a Grounding Rig's area among them.
+  // typed request is: a Grounding Rig's area among them, and the shadow
+  // Shadow Step lands in.
   const refused =
     teleportSquareRefusal(map, token, x, y, does.feet) ??
+    featureLandingRefusal(campaign.id, sheet, name, { x, y }) ??
     horrorTeleportRefusal(campaign.id, map, token, { x, y }, name) ??
     (does.shadows ? shadowsRefusal(campaign.id, map, token, { x, y }, name) : null);
   if (refused) {

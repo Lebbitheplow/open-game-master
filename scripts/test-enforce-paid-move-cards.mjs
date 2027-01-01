@@ -26,8 +26,9 @@ const { ownSquareFacts } = await import("../src/lib/battlemap/view-tactics.ts");
 const { featureCredits } = await import("../src/lib/dm/feature-teleport.ts");
 const { paidMoveKey } = await import("../src/lib/srd/paid-move-rows.ts");
 const { saveEncounter, setEncounterAway, setEncounterSides } = await import("../src/lib/db/encounters.ts");
-const { deleteToken, setTokenHidden } = await import("../src/lib/db/battle-maps.ts");
+const { deleteToken, setTokenHidden, setTokenLight } = await import("../src/lib/db/battle-maps.ts");
 const { saveZones } = await import("../src/lib/dm/zone-store.ts");
+const { getDatabase } = await import("../src/lib/db/core.ts");
 const { invokeAsAi } = await import("./lib/enforce-spell-kit.mjs");
 
 const abilities = { str: 16, dex: 16, con: 14, int: 16, wis: 16, cha: 16 };
@@ -40,7 +41,18 @@ const lunar = hero({ class: "sorcerer", subclass: "Lunar Sorcery", level: 18 });
 const wanderer = hero({ class: "ranger", subclass: "Fey Wanderer" });
 const near = hero({ class: "rogue" });
 const far = hero({ class: "rogue" });
-const everyone = [psi, dreams, conjurer, lunar, wanderer, near, far];
+// The ones that move their holder alone. `cast`: a leveled spell cast first.
+const ALONE = [
+  [hero({ class: "sorcerer", subclass: "Shadow Magic", level: 14 }), "Shadow Walk", 120],
+  [hero({ class: "monk", subclass: "Way of Shadow" }), "Shadow Step", 60],
+  [hero({ class: "sorcerer", subclass: "Storm Sorcery", spellcasting: { ability: "cha", slots: { 1: { max: 4, used: 0 } }, prepared: [], known: ["Mage Armor"], cantrips: [] } }), "Tempestuous Magic", 10, { cast: true }],
+  [hero({ class: "aether_channeler" }), "Storm Step", 30],
+  [hero({ class: "aeronaut" }), "Grapnel Line", 30],
+  [hero({ class: "grave_knight", subclass: "Court of the Wilted Rose" }), "Petal Fall", 30],
+  [hero({ class: "occultist", subclass: "Keeper of the Veil" }), "Walk Between", 60],
+  [hero({ class: "fighter", race: "Rabbitfolk" }), "Rabbit Hop", 25],
+];
+const everyone = [psi, dreams, conjurer, lunar, wanderer, near, far, ...ALONE.map(([who]) => who)];
 
 const sheet = (who) => world.sheet(who.id);
 const at = (who) => [kit.token(who.id).x, kit.token(who.id).y];
@@ -52,7 +64,7 @@ async function stage(who, nearAt, farAt = [5, 14]) {
   await kit.fight(1, { heroFaces: { [who.id]: 19 } });
   const [enemy] = world.enemies();
   kit.setEnemy(enemy.id, { maxHp: 300, currentHp: 300 });
-  everyone.filter((other) => ![who, near, far].includes(other)).forEach((other, index) => kit.place(other.id, 16 + (index % 2), 14 + Math.floor(index / 2)));
+  everyone.filter((other) => ![who, near, far].includes(other)).forEach((other, index) => kit.place(other.id, 15 + (index % 4), 12 + Math.floor(index / 4)));
   kit.place(who.id, 5, 5);
   kit.place(enemy.id, 5, 8);
   kit.place(near.id, ...nearAt);
@@ -288,6 +300,60 @@ await test("Misty Wanderer: the card picks the ranger's square and may pick who 
   const typed = await world.invoke("use_resource", { characterId: wanderer.id, resource: "Misty Wanderer", targetCharacterId: near.id });
   assert.equal(typed.ok, true, typed.error);
   assert.equal(featureCredits(wanderer.id, "Misty Wanderer").length, 2);
+});
+
+// The light on the fight's board, under a roof, with no lamp on it.
+const light = (ambient) => getDatabase().prepare("UPDATE battle_maps SET ambient = ?, outdoors = 0, lights_json = '[]' WHERE id = ?").run(ambient, kit.map().id);
+
+await test("A feature that moves its holder alone picks its square on its card, and the spend makes the step: Shadow Walk, Shadow Step and the rest.", async () => {
+  for (const [who, name, feet, { cast } = {}] of ALONE) {
+    const find = (board) => deriveHand(sheet(who), cast ? { ...FRESH_TURN, marks: [] } : FRESH_TURN, board ? { board } : {}).find((entry) => entry.name === name);
+    const ready = async () => {
+      await stage(who, [9, 9]);
+      light("dark");
+      if (cast) {
+        const spell = await world.invoke("use_spell_slot", { characterId: who.id, spell: "Mage Armor", level: 1, targetCharacterId: who.id });
+        assert.equal(spell.ok, true, spell.error);
+      }
+    };
+    await ready();
+    const bare = find();
+    assert.ok(bare, `${name}: no card (${deriveHand(sheet(who), FRESH_TURN, {}).map((entry) => entry.name).join(", ")})`);
+    assert.equal(bare.area, undefined, `${name}: off a board the card is what it was`);
+    const card = find(facts(who));
+    assert.equal(card.area?.move, true, `${name}: no square to pick`);
+    assert.equal(card.area.summary, `${feet} ft`, name);
+    assert.ok(card.target === "none" || card.target === "self", `${name}: asks for a creature`);
+    assert.equal(handReady(card, null, {}), false, `${name}: ready with no square`);
+    // One square too far: refused, and nothing was spent.
+    const before = JSON.stringify(sheet(who).resources);
+    const over = await play(who, card, { area: square(5 + feet / 5 + 1, 5) });
+    assert.match(String(over.out.error), /Nothing was spent/, `${name}: ${JSON.stringify(over.out)}`);
+    assert.equal(JSON.stringify(sheet(who).resources), before, `${name}: the refusal spent something`);
+    assert.deepEqual(at(who), [5, 5], name);
+    const to = [5 + Math.min(feet / 5, 9), 5];
+    const { call, out } = await play(who, card, { area: square(...to) });
+    assert.deepEqual([call.name, call.args.x, call.args.y], ["use_resource", ...to], name);
+    assert.equal(out.ok, true, `${name}: ${out.error}`);
+    assert.deepEqual(at(who), to, `${name}: the token stayed`);
+    assert.equal(featureCredits(who.id, name).length, 0, `${name}: a credit was left behind`);
+    // Typed with no square: the credit waits for move_token, as it did.
+    await ready();
+    const typed = await world.invoke("use_resource", { characterId: who.id, resource: name });
+    assert.equal(typed.ok, true, `${name}: ${typed.error}`);
+    assert.equal(featureCredits(who.id, name).length, 1, name);
+  }
+  // Both steps between shadows land out of the light, from the card too.
+  for (const [who, name] of ALONE.slice(0, 2)) {
+    await stage(who, [9, 9]);
+    light("dark");
+    setTokenLight(kit.token(near.id).id, 20);
+    const card = deriveHand(sheet(who), FRESH_TURN, { board: facts(who) }).find((entry) => entry.name === name);
+    const lit = await play(who, card, { area: square(10, 9) });
+    assert.match(String(lit.out.error), /in bright light.*Nothing was spent/, `${name}: ${JSON.stringify(lit.out)}`);
+    assert.deepEqual(at(who), [5, 5], name);
+    setTokenLight(kit.token(near.id).id, 0);
+  }
 });
 
 await test("An ally on a stat block (an NPC at the party's side, a dominated creature) is offered and moved by its card; a foe and one the GM keeps off the board are not.", async () => {

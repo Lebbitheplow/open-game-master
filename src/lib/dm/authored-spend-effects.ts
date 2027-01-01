@@ -456,7 +456,14 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
           lines.push(`${marked.displayName} is marked (${does.mark}).`);
         }
       }
-      if (does.teleportFeet) {
+      // With its square named the step is made here (Shadow Step from the Hand).
+      const step = does.teleportFeet ? jumpToSquare(ctx, { kind: "teleport", feet: does.teleportFeet }) : null;
+      if (step && "error" in step) {
+        return step;
+      }
+      if (step) {
+        lines.push(String(step.result.moved));
+      } else if (does.teleportFeet) {
         creditFeatureTeleport(sheet.id, ctx.spend.name, does.teleportFeet);
         lines.push(`${sheet.name} teleports up to ${does.teleportFeet} feet: move their token with move_token, teleport true, spell "${ctx.spend.name}" and casterCharacterId ${sheet.id}.`);
       }

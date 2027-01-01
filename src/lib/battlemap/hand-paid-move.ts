@@ -1,5 +1,5 @@
-// The Hand's card for a feature that moves another creature: it picks the
-// creature and then the square, and the spend makes the move.
+// The Hand's card for a feature that moves a creature: it picks the creature,
+// when it moves another, and then the square, and the spend makes the move.
 //
 // Issue 1773 settled who such a feature may move and left the move to a
 // second call (move_token), which a table could forget after the use was
@@ -38,7 +38,7 @@ type T = (key: string, vars?: Record<string, string | number>) => string;
 // What the card gains on a live board, or nothing.
 export function paidMoveAim(
   move: PaidMove | null,
-  spend: { name: string; variant?: string | null; feet: number; when?: string },
+  spend: { name: string; variant?: string | null; when?: string },
   board: HandBoardFacts | undefined,
   t: T,
 ): Partial<Pick<HandCard, "target" | "moves" | "area" | "range" | "othersOnly">> {
@@ -48,7 +48,7 @@ export function paidMoveAim(
   // what it was, so the use can still be paid for a loose object or for a
   // creature with no chip, and the move asked for in words.
   if (move.needs === "both" && !among.length) return {};
-  const area: HandArea = { spell: spend.name, slotLevel: null, pick: "point", shape: "sphere", tone: "radiant", summary: t("{feet} ft", { feet: spend.feet }), move: true };
+  const area: HandArea = { spell: spend.name, slotLevel: null, pick: "point", shape: "sphere", tone: "radiant", summary: t("{feet} ft", { feet: move.feet }), move: true };
   // The creature moved must be named; one who only comes along, or is
   // swapped with, is offered when somebody is in reach.
   const aimed = move.needs === "both" || among.length > 0;

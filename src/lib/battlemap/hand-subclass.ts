@@ -409,19 +409,20 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
       // offers the charmed alone, and the engine judges whose charm it is.
       ...(does.kind === "strip_memory" ? { aimHolds: "charmed" } : {}),
     };
-    // A spend that moves another creature picks it and its square on a live
-    // board (hand-paid-move.ts).
+    // A spend that moves a creature picks it and its square on a live board
+    // (hand-paid-move.ts).
     // The option played: the card's own, else the one a choice made elsewhere
     // fixes (Lunar Phenomenon releases the phase Lunar Embodiment is in).
     const played = aim.variant ?? (does.kind === "variants" && fixed ? Object.keys(does.options).find((option) => textKey(option) === textKey(fixed)) : undefined);
     // One option of a card that picks among several (Hidden Paths' touch,
     // beside the option that moves the druid) asks for its creature only
-    // while that option is the pick: `when`.
+    // while that option is the pick: `when`. Its own option goes with no
+    // square picked, as it did.
     const picks: Array<[string | undefined, SpendDoes]> = played || does.kind !== "variants" ? [[played, aimDoes(does, played)]] : Object.entries(does.options).map(([variant, option]) => [variant, option.does]);
     for (const [variant, moved] of picks) {
       const move = spendPaidMove(moved);
-      if (moved.kind === "teleport" && move) {
-        Object.assign(card, paidMoveAim(move, { name: spend.name, variant, feet: moved.feet, ...(variant && !played ? { when: variant } : {}) }, board, t));
+      if (move && action !== "reaction" && !(move.alone && variant && !played)) {
+        Object.assign(card, paidMoveAim(move, { name: spend.name, variant, ...(variant && !played ? { when: variant } : {}) }, board, t));
         break;
       }
     }

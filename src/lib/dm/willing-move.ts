@@ -150,7 +150,8 @@ export function movableNow(campaignId: string, spender: CharacterSheet): Record<
       const other = token.kind === "enemy" ? getEnemy(token.refId) : getSheetById(token.refId);
       return other ? [other] : [];
     });
-  return Object.fromEntries(rows.map((row) => [row.key, others.filter((other) => !beyondFeature(campaignId, spender, other, row.key, row)).map((other) => other.id)]));
+  // One that moves its holder alone names nobody: its card picks the square.
+  return Object.fromEntries(rows.filter((row) => !row.fight || board?.kind !== "scene").map((row) => [row.key, row.alone ? [] : others.filter((other) => !beyondFeature(campaignId, spender, other, row.key, row)).map((other) => other.id)]));
 }
 
 // The table's own furniture (src/lib/battlemap/types.ts): no stat block, no

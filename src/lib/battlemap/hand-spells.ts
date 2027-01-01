@@ -928,10 +928,10 @@ export function featureCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT, 
           ? { card: "reaction", feature: def.displayName }
           : { card: "feature", resourceId: id },
     };
-    // A counter that moves another creature picks it and its square on a
-    // live board (hand-paid-move.ts).
-    if (effect.kind === "teleport" && cost !== "reaction") {
-      Object.assign(card, paidMoveAim(counterPaidMove(effect), { name: def.displayName, feet: effect.feet }, board, t));
+    // A counter that moves a creature picks it and its square on a live board
+    // (hand-paid-move.ts).
+    if (cost !== "reaction") {
+      Object.assign(card, paidMoveAim(counterPaidMove(def, derived.proficiencyBonus), { name: def.displayName }, board, t));
     }
     cards.push(
       gated(
