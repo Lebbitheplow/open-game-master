@@ -66,6 +66,7 @@ import { computeSheetDerived } from "@/lib/srd";
 import { LUCK_POINTS, luckPointsLeft } from "@/lib/srd/class-resources";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { Ability } from "@/lib/srd/authored-effects-types";
+import { formTakesFeatures } from "@/lib/srd/form-sees";
 
 // The attack as its record says it: the weapon and the creature attacked.
 export type SettledSwing = Pick<AttackRecord, "weapon" | "base" | "unarmed"> & { targetEnemyId?: string };
@@ -148,7 +149,12 @@ function rowFor(campaign: Campaign, sheet: CharacterSheet, outcome: RollResult, 
       if (helperOption(sheet, row.id as AfterRollId, { kind: roll.kind, outcome, dc: roll.dc }, { rollerName: sheet.name, modifier, own: true })) offered.push(row.id as AfterRollId);
     }
   }
-  return SETTLED_ROWS.find((row) => offered.includes(row.id as AfterRollId) && answersHere(row, sheet, outcome, roll)) ?? null;
+  // A reaction nobody stunned or surprised can take is not spent for them, and
+  // does not stand in front of the row that would have paid. The one the
+  // ruling on issue 1789 names is kept: the wizard's own death save.
+  const able = canReactNow(campaign.id, sheet);
+  const payable = (row: AfterRollRow) => !row.reaction || able || (row.effect === "reroll" && deathSave(roll));
+  return SETTLED_ROWS.find((row) => offered.includes(row.id as AfterRollId) && payable(row) && answersHere(row, sheet, outcome, roll)) ?? null;
 }
 
 // The rows paid in Psionic Energy dice, which their table rows name no counter for.
@@ -207,7 +213,9 @@ function lineFor(row: AfterRollRow, roll: SettledRoll, before: RollResult, after
 // `lines`: where a landing outside any call wants the line.
 export function settleRows(campaign: Campaign, stale: Pick<CharacterSheet, "id">, outcome: RollResult, roll: SettledRoll, lines?: string[]): RollResult {
   const sheet = getSheetById(stale.id);
-  if (!sheet || playedByPerson(sheet) || !fails(outcome, roll)) {
+  // A form that took its features (Polymorph) has none to spend, as with a
+  // helper's (ally-settle.ts).
+  if (!sheet || playedByPerson(sheet) || formTakesFeatures(sheet) || !fails(outcome, roll)) {
     return outcome;
   }
   const row = rowFor(campaign, sheet, outcome, roll);

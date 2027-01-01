@@ -1095,6 +1095,26 @@ await check("Chronal Shift on an agent's seat: the wizard's own failed save or d
   upAgain(mate);
 });
 
+await check("A stunned wizard has no reaction for Chronal Shift, and it does not stand in Lucky's way.", async () => {
+  await stage({}, 15, mate);
+  const roll = { kind: "saving_throw", dc: 12, save: "wis" };
+  const { rollExpression } = await import("../src/lib/dice.ts");
+  const failed = rollExpression("1d20", () => 5);
+  const both = { ...SHIFT, feats: ["Lucky"], resources: { ...SHIFT.resources, ...LUCKY.resources } };
+  const { settleRows } = await import("../src/lib/dm/after-roll-settle.ts");
+  const settled = (conditions) => {
+    world.patch(mate.id, { ...both, conditions });
+    world.dice(15);
+    const out = settleRows(world.campaign(), world.sheet(mate.id), failed, roll, []);
+    world.clearDice();
+    return [out.total >= 12, used("sub_chronal_shift", mate), used("luck_points", mate)];
+  };
+  assert.deepEqual(settled(["stunned"]), [true, 0, 1], "only the luck point is theirs to spend");
+  assert.deepEqual(settled([]), [true, 1, 0], "up and able, the shift comes first");
+  world.patch(mate.id, { conditions: [], feats: [] });
+  await kit.endFight();
+});
+
 await check("The Storm Rune's prophetic state on a companion's own failed roll: one more d20 for the reaction, on an attack as on a save.", async () => {
   const enemy = await stage({ conditions: ["prophetic state"] }, 15, mate);
   const turned = await swing(enemy, [5, 15, 4], mate);
