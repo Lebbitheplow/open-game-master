@@ -10,6 +10,7 @@ import { campaignSeats, getCampaignById, latestSeq, setStoryArc } from "@/lib/db
 import { getOpenChapter, listChapters, setChapterAct } from "@/lib/db/chapters";
 import { slainFoeNames } from "@/lib/db/encounters";
 import { awardActMilestone, partyLevelAfterAct } from "@/lib/dm/story-xp";
+import { companyLine, settleCompany } from "@/lib/dm/company-at-close";
 import { leaveActHoard } from "@/lib/dm/hoard";
 import { listQuests, retireArcQuests } from "@/lib/db/quests";
 import { hasHumanDm, narratorIsAi } from "@/lib/dm/viewer";
@@ -28,6 +29,7 @@ import {
   applyArcDelta,
   applyArcUpgrade,
   applyReplot,
+  partEnemyProblems,
   applySagaChain,
   arcRoom,
   plannedBossesAhead,
@@ -370,7 +372,7 @@ function partyCapabilityContext(campaignId: string): string {
 // rescue it at the table without abandoning the beat, so it must never be
 // written in the first place. Nor may a beat's key lie past its own obstacle,
 // or a beat gate a way the premise opens (issue 1320, the DM's rule's twin).
-const SOLVABLE_RULE = `Every beat, sub-arc step, and event must be reachable by THIS party, so read the roster before you write one. Never make the only way forward a spell, proficiency, or item nobody has: nothing only a caster could undo at a table without one, nothing written in a tongue none of them reads. A key never lies past the obstacle it opens: no door that opens only for words written on the far side of it. Where the premise says how the way opens (a keeper who admits whoever asks), keep it so. Build the obstacle around what these characters can actually do, or write in the ally, item, or second route that gets them through.`;
+const SOLVABLE_RULE = `Every beat, sub-arc step, and event must be reachable by THIS party, so read the roster before you write one. Never make the only way forward a spell, proficiency, or item nobody has: nothing only a caster could undo at a table without one, nothing written in a tongue none of them reads. A key never lies past the obstacle it opens: no door that opens only for words written on the far side of it. Where the premise says how the way opens (a keeper who admits whoever asks), keep it so. Nobody and no notice sends the party to a place the plan has shut, unless getting in is the point of it. Build the obstacle around what these characters can actually do, or write in the ally, item, or second route that gets them through.`;
 
 // The sub-arcs are the party's quest log (db/quests.ts syncArcQuests), and a
 // premise that opened on a stated job ("find the time on the notice, have
@@ -406,7 +408,7 @@ const BEAT_RULE = `Each beat is a turning point that takes a stretch of play to 
 // or its own check of play, and complete_beat is refused until all are
 // done, so a beat can no longer land in the reply that reaches its place.
 const BEAT_PLAN_SHAPE = `{"text": string, "waypoints": [{"kind": "place"|"npc"|"item"|"objective"|"fight"|"narrative", "text": string}]}`;
-const WAYPOINT_RULE = `Each beat carries 2 to 4 waypoints: concrete steps the party must take before the beat can land, each one short line with a kind. place is a named location reached, npc a named person spoken with, item a named thing obtained, objective a quest objective completed, fight a named foe defeated, narrative anything else. Name places, people, items and foes exactly as the arc and cast name them, and make the steps different places or people from the beat before, so a beat takes a stretch of play to reach. A fight step is for a foe with the will and the means to hurt the party. They may still be talked down or slipped past, and the step counts either way. An act has at least one, unless the table's premise or pacing rules fights out. List a fight after the beat's places and people, and save the act's boss for its last beat, never its first. When someone in a beat knows what the party needs, hearing it from them is a narrative step. No beat and no step is written as what one hero does, says or feels: say what the party reaches, finds or faces, and a person step names someone of the world, never a hero.`;
+const WAYPOINT_RULE = `Each beat carries 2 to 4 waypoints: concrete steps the party must take before the beat can land, each one short line with a kind. place is a named location reached, npc a named person spoken with, item a named thing obtained, objective a quest objective completed, fight a named foe defeated, narrative anything else. Name places, people, items and foes exactly as the arc and cast name them, and make the steps different places or people from the beat before, so a beat takes a stretch of play to reach. A fight step is for a foe with the will and the means to hurt the party. They may still be talked down or slipped past, and the step counts either way. An act has at least one, unless the table's premise or pacing rules fights out. List a fight after the beat's places and people, and save the act's boss for its last beat, never its first. When someone in a beat knows what the party needs, hearing it from them is a narrative step. A step is one thing that either happened or did not, with no second fact and no comment behind it. No beat and no step is written as what one hero does, says or feels: say what the party reaches, finds or faces, and a person step names someone of the world, never a hero.`;
 
 // The full saga JSON shape, shared by initial generation and sequel
 // chaining (the chain adds one extra field in front).
@@ -414,6 +416,10 @@ const WAYPOINT_RULE = `Each beat carries 2 to 4 waypoints: concrete steps the pa
 // is somewhere of its own.
 const ACT_SKETCH_FIELDS = `"title": string, "place": string, "milestone": string, "boss": ${BOSS_SHAPE}|null, "allies": string[], "hooks": string[]`;
 const ACT_SKETCH_RULES = `place is where the act is set, a named place or region that no other act is set in; milestone is one sentence saying what the act accomplishes; boss names the major set-piece fight the act builds toward, with one sentence of detail, or is null when the act builds to something other than a fight (a deal, a truth told, a rescue, a contest won). ${BOSS_KIND_RULE} allies is 0 to 2 planned companion or temporary-ally encounters for the act; hooks is 0 to 2 ways the act touches a specific party member's abilities, pets, or backstory. ${HOOK_RULE}: it ties somebody or something of the act to what they did, and a hero's kin is nobody else's.`;
+
+// The act's treasure is found somewhere (ActSketch.treasure); what is in it is
+// the server's (hoard.ts).
+const TREASURE_RULE = `treasure: where the act's treasure lies, in one short phrase: what holds it, and the place of one of the act's later beats where it stands, never the first beat's. Do not say what is in it: the server decides that.`;
 
 // The saga's plan: its acts as sketches, and no beats. Act 1's beats are a
 // second reply (OPENING_ACT_SYSTEM below), written from this plan. Asked
@@ -474,9 +480,10 @@ subArcs: ${profile.subArcsText} opening quest- or dungeon-scale threads; name an
 // moments come with it, since they hang on act 1's people and places.
 const openingActSystem = (length: LengthProfile) => `You are writing the opening act of the secret story saga an AI Game Master will steer a long D&D 5e campaign by. The saga is already plotted and you are given its plan. Write act 1 ONLY.
 
-Reply with ONLY a strict JSON object, no code fences, shaped exactly: {"beats": [${BEAT_PLAN_SHAPE}], "events": [${EVENT_SHAPE}]}
+Reply with ONLY a strict JSON object, no code fences, shaped exactly: {"beats": [${BEAT_PLAN_SHAPE}], "treasure": string, "events": [${EVENT_SHAPE}]}
 
 beats: ${actSizeRule(length)} for act 1, one short sentence each as text, ALL of them inside act 1: they happen in and around act 1's place, build to act 1's own milestone, and the last one is act 1's climax: the fight with act 1's own boss, or, when act 1 has no boss, the turning point that settles its milestone. They are NOT a summary of the saga: nothing of the later acts appears in them (not their places, not their bosses), and no beat confronts the antagonist, fights the final boss, or settles the stakes. One of them carries a sign of who is behind the story, by name: a servant, a mark, a victim, a rumor. ${BEAT_RULE} ${ACT_BODY_RULE} ${WAYPOINT_RULE}${fightsRule(length)} Never number them yourself.
+${TREASURE_RULE}
 events: 4 to 6 planned special moments, most of them placed in the first two acts (actHint); later acts get their events when they are detailed. Use the kinds: a recurring NPC turning up (npc_encounter), a temporary ally or companion joining the party (ally), a revelation that reframes what came before (twist), someone the party trusted turning on them (betrayal), a clock that forces a choice (deadline), a find that opens a new road (discovery), or a memorable staged scene (setpiece). actHint is a soft placement only.
 
 ${EVENT_RULES}
@@ -954,7 +961,7 @@ async function fillWaypoints(campaignId: string, arc: StoryArc): Promise<StoryAr
   return applyWaypointFill(arc, sound);
 }
 
-const REFRESH_SYSTEM = `You maintain the AI GM's secret story arc between chapters of a D&D 5e campaign. Keep it brief and answer quickly. Compare the arc with what actually happened in the chapter that just closed and reply with ONLY a strict JSON object, no code fences, shaped exactly: {"beatsDone": int[], "beatsSkipped": int[], "beatAnnotations": [{"beat": int, "detail": string}], "beatRewrites": [{"beat": int, "text": string}], "activeBeat": int|null, "subArcUpdates": [{"id": string, "status": "active"|"resolved"|"abandoned", "resolution": string}], "newSubArcs": [{"name": string, "goal": string, "hook": string, "beats": string[]}], "eventsFired": string[], "eventsDropped": string[], "newEvents": [${EVENT_SHAPE}], "castUpdates": [{"id": string, "notes": string, "status": "active"|"gone"|"unchanged"}], "newCast": [{"name": string, "role": string, "agenda": string, ${STANCE_SHAPE}, "notes": string}], "sketchUpdates": [{"act": int, "milestone": string, "boss": ${BOSS_SHAPE}|null|"unchanged", "allies": string[]|null}], "worldArcUpdates": [{"id": string, "stance": "unaware"|"ignoring"|"opposing"|"aiding"|"fleeing", "consequence": string}]}
+const REFRESH_SYSTEM = `You maintain the AI GM's secret story arc between chapters of a D&D 5e campaign. Keep it brief and answer quickly. Compare the arc with what actually happened in the chapter that just closed and reply with ONLY a strict JSON object, no code fences, shaped exactly: {"beatsDone": int[], "beatsSkipped": int[], "beatAnnotations": [{"beat": int, "detail": string}], "beatRewrites": [{"beat": int, "text": string}], "activeBeat": int|null, "subArcUpdates": [{"id": string, "status": "active"|"resolved"|"abandoned", "resolution": string}], "newSubArcs": [{"name": string, "goal": string, "hook": string, "beats": string[]}], "eventsFired": string[], "eventsDropped": string[], "newEvents": [${EVENT_SHAPE}], "castUpdates": [{"id": string, "notes": string, "status": "active"|"gone"|"unchanged"}], "newCast": [{"name": string, "role": string, "agenda": string, ${STANCE_SHAPE}, "notes": string}], "sketchUpdates": [{"act": int, "milestone": string, "boss": ${BOSS_SHAPE}|null|"unchanged", "allies": string[]|null}], "company": [{"name": string, "with": boolean, "where": string}], "worldArcUpdates": [{"id": string, "stance": "unaware"|"ignoring"|"opposing"|"aiding"|"fleeing", "consequence": string}]}
 
 Be conservative. Empty arrays are a correct answer when little changed. ${GUESS_IS_NOT_EVENT}
 - beatsDone: mark a main beat done only if the chapter, or an earlier chapter of this act, clearly accomplished it; a beat ahead of [NOW] counts when the party already did what it is about, and not when it was planned, offered or seen from afar. Never renumber existing beats.
@@ -966,6 +973,7 @@ Be conservative. Empty arrays are a correct answer when little changed. ${GUESS_
 - castUpdates: notes record how an NPC now stands with the party; status "gone" when they die or leave for good, "unchanged" when only the notes change. newCast: at most 2, for people the players made important; ${STANCE_RULE}
 - newSubArcs: at most 2, only for genuinely new threads: a new turn in a thread already listed is no new one.
 - sketchUpdates: at most 2, only for FUTURE acts (listed as "ahead, sketch only") whose plan this chapter invalidated, for example when the party already slew a planned boss. Set boss to null if the planned boss is gone, name the replacement, or write "unchanged" to keep the boss as planned; allies null keeps the allies as planned, and an empty milestone keeps the milestone.
+- company: whoever of the people met goes on with the party as the chapter ends (a crew, a guide, someone they took along), with true; and whoever the record has travelling with them but who stayed behind or left, with false, and where they are. Nobody else.
 - worldArcUpdates: for each listed off-screen world arc (ids "wa1"...), judge the party's stance from the chapter: "unaware" (they have not learned of it), "ignoring" (they know and chose to look away), "opposing", "aiding", or "fleeing". When they knowingly ignored or fled a direct threat, also record a one-sentence permanent consequence of that choice. Omit arcs whose stance is unchanged.
 
 ${EVENT_RULES}
@@ -976,9 +984,10 @@ ${TABLE_LIMITS_RULE}`;
 
 const actDetailSystem = (length: LengthProfile) => `The party of a D&D 5e campaign has finished the current act of the AI GM's secret story arc, and the next act exists only as a sketch. Write that act's real beats now, growing out of what the table actually did.
 
-Reply with ONLY a strict JSON object, no code fences, shaped exactly: {"beats": [${BEAT_PLAN_SHAPE}], "title": string, "milestone": string, "finale": string, "bossEvent": ${EVENT_SHAPE}|null, "newEvents": [${EVENT_SHAPE}], "newCast": [{"name": string, "role": string, "agenda": string, ${STANCE_SHAPE}}], "sideQuest": {"name": string, "goal": string, "hook": string, "beats": string[]}|null}
+Reply with ONLY a strict JSON object, no code fences, shaped exactly: {"beats": [${BEAT_PLAN_SHAPE}], "treasure": string, "title": string, "milestone": string, "finale": string, "bossEvent": ${EVENT_SHAPE}|null, "newEvents": [${EVENT_SHAPE}], "newCast": [{"name": string, "role": string, "agenda": string, ${STANCE_SHAPE}}], "sideQuest": {"name": string, "goal": string, "hook": string, "beats": string[]}|null}
 
 beats: ${actSizeRule(length)} for the new act, one short sentence each as text, escalating from where play actually stands, ALL of them inside this act: they build to its own climax (its boss, when it has one), and unless it is the saga's last act none fights the boss of an act still ahead, the antagonist, or the final boss. ${BEAT_RULE} ${ACT_BODY_RULE} ${WAYPOINT_RULE}${fightsRule(length)} Never restate, renumber, or rewrite existing beats.
+${TREASURE_RULE}
 milestone: the sketch's milestone, revised only if play has changed what this act must accomplish; otherwise repeat it. ${ACT_TITLE_RULE}
 bossEvent: the act's planned boss as a set-piece event with a trigger the GM can recognise in the fiction. If play already killed or dissolved the planned boss, name who or what fills that role now; null when the sketch planned no boss, or when this act genuinely no longer has one.
 finale: what this act escalates toward.
@@ -1550,6 +1559,7 @@ async function replotSaga(
       const antagonist = plan.antagonist ?? arc.antagonist;
       return [
         ...sagaPlanProblems({ antagonist, finaleBoss: plan.finaleBoss, sketches }, acts),
+        ...(partsAhead(arc).length ? partEnemyProblems(antagonist, sketches, plan.finaleBoss) : []),
         ...heroProblems(campaignId, sketches, JSON.stringify(plan)),
         ...(verdict.beaten ? beatenProblems(arc, antagonist, plan.finaleBoss) : []),
       ];
@@ -1840,7 +1850,7 @@ export function arcUpkeepSteps(
       const raw = await arcModelCall(
         campaignId,
         REFRESH_SYSTEM,
-        [`Current arc:\n${renderArcForPrompt(arc)}`, worldArcLines, actSoFar(campaignId, arc, closedChapter.index), chapterLines, shared.fallenLine, tableTermsContext(campaignId)]
+        [`Current arc:\n${renderArcForPrompt(arc)}`, worldArcLines, actSoFar(campaignId, arc, closedChapter.index), chapterLines, companyLine(campaignId), shared.fallenLine, tableTermsContext(campaignId)]
           .filter(Boolean)
           .join("\n\n"),
         "arc refresh",
@@ -1860,6 +1870,7 @@ export function arcUpkeepSteps(
         const checked = await settleRefreshClaims(campaignId, getCampaignById(campaignId)?.storyArc ?? arc, delta, threadsOnLog(campaignId));
         const stored = getCampaignById(campaignId)?.storyArc ?? arc;
         storeArc(campaignId, applyArcDelta(stored, checked, sameQuest(campaignId)), stored);
+        settleCompany(campaignId, delta.company, chapterLines);
       }
       // A villain killed parts before their time: their successor has the plan
       // from here.

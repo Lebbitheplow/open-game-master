@@ -43,6 +43,7 @@ import { nameRegisterHint } from "@/lib/genres";
 import { renderWorldPrimer } from "@/lib/worlds/primer-logic";
 import { packIds } from "@/lib/worlds/reskin-logic";
 import { genreClassIds } from "@/lib/classes";
+import { actHoardWaits } from "@/lib/dm/act-hoard";
 import { ARC_TURNING_HEADING, renderArcPrompt, renderedOpenSubArcs } from "@/lib/dm/arc-logic";
 import type { ArcTrace } from "@/lib/dm/arc-relevance";
 import type { LoreTrace } from "@/lib/dm/world-lore-logic";
@@ -1467,7 +1468,7 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
       enemies: (state.encounter?.enemies ?? []).map((enemy) => enemy.name).slice(0, 12),
       recent: state.recentPlayerLine ?? "",
     };
-    const play = { met: (state.npcs ?? []).filter((npc) => npc.met).map((npc) => npc.name) };
+    const play = { met: (state.npcs ?? []).filter((npc) => npc.met).map((npc) => npc.name), treasure: actHoardWaits(campaign) };
     const arc = renderArcPrompt(campaign.storyArc, cues, { turningApart: state.momentApart, play });
     state.arcTrace = arc.trace;
     sections.push(arc.text);

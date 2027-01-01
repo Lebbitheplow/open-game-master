@@ -21,6 +21,8 @@ const { heroKin, kinLine, kinProblems } = await import("../src/lib/dm/hero-kin-l
 const { doubleQuestProblems, growthProblems, movedPeopleProblems } = await import("../src/lib/dm/act-ground-logic.ts");
 const { keptForNote, keptMark } = await import("../src/lib/dm/arc-secrets-logic.ts");
 
+const { applyReplot, enemyOfPart, lengthProfile, parseActDetailJson, parseArcDeltaJson, parseReplotJson, partEnemyProblems, parseOpeningActJson, parseSagaPlanJson, sagaWithOpeningAct } = await import("../src/lib/dm/arc-logic.ts");
+
 const ok = (what) => console.log(`ok  ${what}`);
 const step = (kind, text) => ({ kind, text, done: false });
 const planned = (text, ...waypoints) => ({ text, waypoints });
@@ -380,6 +382,70 @@ const arcOf = (more = {}) =>
   assert.deepEqual(applySagaChain(stored, arcOf({}), "").heroFacts, known, "they go on into the next part");
   assert.equal(normalizeStoryArc(JSON.parse(JSON.stringify(arcOf({})))).heroFacts, undefined);
   ok("a hero's past is a few facts that stay as they are, and their kin is nobody else's");
+}
+
+{
+  // #38. Three acts' treasure dropped out of the line that closed the act.
+  const opening = { beats: [planned("The ferry crosses", step("place", "Candlewick quay")), planned("The custom-house is searched", step("place", "The custom-house")), planned("The harbourmaster is faced", step("fight", "Harbourmaster Teague"))], treasure: "the agent's sea chest, in the custom-house loft", events: [] };
+  const plan = { title: "The Ferry to Candlewick", premise: "An island is gone.", stakes: "The rest of them.", antagonist: "Harbourmaster Teague, who sells passes", actPlan: [1, 2, 3].map((act) => ({ title: `Act ${act}`, place: `Place ${act}`, milestone: `Milestone ${act}`, boss: null, allies: [], hooks: [] })), finale: "He is faced.", finaleBoss: boss("Harbourmaster Teague"), cast: [], subArcs: [] };
+  const standard = lengthProfile("short");
+  let arc = sagaWithOpeningAct(parseSagaPlanJson(JSON.stringify(plan), standard), parseOpeningActJson(JSON.stringify(opening)), standard);
+  assert.equal(arc.saga.sketches[0].treasure, opening.treasure);
+  const turning = (told, treasure = true) => renderArcPrompt(told, undefined, { turningApart: true, play: { met: [], treasure } });
+  assert.match(turning(arc).turning, /This act's treasure, not found yet: the agent's sea chest, in the custom-house loft\. When the party comes to it, call roll_treasure/);
+  assert.doesNotMatch(turning(arc).text, /sea chest/, "what play changes is read with the turn");
+  assert.doesNotMatch(turning(arc, false).turning, /treasure/);
+  assert.doesNotMatch(renderArcPrompt(arc).text, /sea chest/, "the planners are not told to hand it out");
+  const older = { ...arc, saga: { ...arc.saga, sketches: arc.saga.sketches.map((sketch) => ({ ...sketch, treasure: undefined })) } };
+  assert.match(turning(older).turning, /not found yet: The custom-house\. When/, "a plan without one has it at the last place of the act");
+  arc = normalizeStoryArc(JSON.parse(JSON.stringify({ ...arc, beats: arc.beats.map((beat) => ({ ...beat, status: "done" })) })));
+  const next = { beats: [planned("The cliff path", step("place", "The cliff path")), planned("The keel is burned", step("place", "The slipway"))], treasure: "a tarred cask under the slipway", title: "The Keel", milestone: "The keel burns", finale: "", bossEvent: null, newEvents: [], newCast: [], sideQuest: null };
+  arc = applyActDetail(arc, parseActDetailJson(JSON.stringify(next)));
+  assert.match(turning(arc).turning, /not found yet: a tarred cask under the slipway\./);
+  ok("an act's treasure lies somewhere, and the GM reads where until the party has found it");
+}
+
+{
+  // What stands in a plan as a name is somebody's name, and what stands in a
+  // step is one thing. The run's own.
+  const detail = parseActDetailJson(JSON.stringify({
+    beats: [
+      planned("The spring is tasted", step("narrative", "The spring's water tastes of the salt-rot \u2014 proof that Threepenny and Eelpie share a water source"), step("narrative", "She confirms a grey-coated man boards on Tuesdays and Thursdays; the bell removals left her lane dark")),
+      planned("The hall is opened", step("place", "The physician's hall \u2014 Amberley Street"), step("narrative", "Peen \u2014 the clerk \u2014 is heard out")),
+    ],
+    title: "unchanged", milestone: "unchanged", finale: "Unchanged", treasure: "unchanged",
+    bossEvent: { kind: "setpiece", name: "unchanged", detail: "d", trigger: "t", actHint: 2 },
+    newEvents: [], newCast: [{ name: ": The Plate-Thief", role: "thief", agenda: "plates" }, { name: "unchanged", role: "", agenda: "" }], sideQuest: null,
+  }));
+  assert.deepEqual(detail.beatWaypoints.flat().map((one) => one.text), ["The spring's water tastes of the salt-rot", "She confirms a grey-coated man boards on Tuesdays and Thursdays", "The physician's hall \u2014 Amberley Street", "Peen \u2014 the clerk \u2014 is heard out"]);
+  assert.deepEqual([detail.title, detail.milestone, detail.finale, detail.treasure, detail.bossEvent], [undefined, undefined, "", undefined, null], "what is left as planned is not written over the plan");
+  assert.deepEqual(detail.newCast.map((one) => one.name), ["The Plate-Thief"]);
+  const delta = parseArcDeltaJson(JSON.stringify({ sketchUpdates: [{ act: 3, milestone: "m", boss: { name: "unchanged", detail: "unchanged", kind: "humanoid" } }], company: [{ name: "Mate Vane", with: true, where: "" }, { name: "Nell" }, { with: false }] }));
+  assert.equal(delta.sketchUpdates[0].boss, undefined, "the planned boss stands");
+  assert.deepEqual(delta.company, [{ name: "Mate Vane", with: true, where: "" }]);
+  ok("a word for as planned is nobody's name, and a step holds one fact");
+}
+
+{
+  // The re-plot of the run (0968): its antagonist was the first act's boss by
+  // another name, and the part was taken for won when he fell.
+  const AGENT = "The Eelpie buyer's agent aboard the Grey Passage \u2014 a silent man in oilskin who collects chart-plates";
+  const acts = (...names) => names.map((name, index) => ({ milestone: `m${index}`, title: `t${index}`, place: `p${index}`, boss: name ? boss(name, `${name} fights`) : null, allies: [], hooks: [] }));
+  const RUN = acts("The Grey Passage Agent", "The Salt-Charmer", null, "First Mate Kessla");
+  assert.equal(partEnemyProblems(AGENT, RUN, null).length, 1);
+  assert.match(partEnemyProblems(AGENT, RUN, null)[0], /one named person, by name first/);
+  assert.match(partEnemyProblems("The Salt-Charmer, who wants the bundle", RUN, null)[0], /not the boss of an act before it/);
+  assert.deepEqual(partEnemyProblems("Siren Vell, who buys the charts", RUN, null), []);
+  assert.match(partEnemyProblems("Siren Vell, who buys the charts", acts("The Agent", null), null)[0], /ends on nobody/);
+  assert.equal(enemyOfPart(AGENT, RUN, null), "First Mate Kessla, First Mate Kessla fights");
+  assert.equal(enemyOfPart(AGENT, acts(null, null), null), AGENT, "with nobody named the line stands");
+  const part = arcOf({ mainQuest: QUEST, villain: undefined, antagonist: "Harbourmaster Teague, who sells passes" });
+  const replot = parseReplotJson(JSON.stringify({ stakes: "unchanged", antagonist: AGENT, actPlan: RUN.slice(-2), finale: "f", finaleBoss: null, keepEvents: [], newCast: [] }), 2);
+  const turned = applyReplot(part, replot, 3);
+  assert.match(turned.antagonist, /^First Mate Kessla/);
+  assert.equal(turned.saga.finaleBoss.name, "First Mate Kessla");
+  assert.equal(turned.stakes, part.stakes, "stakes left as planned are not written over");
+  ok("a re-plotted part is against somebody named who stands until its last act");
 }
 
 console.log("\nAll epic plan checks passed.");

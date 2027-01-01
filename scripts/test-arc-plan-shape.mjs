@@ -133,6 +133,7 @@ const opening = {
     { text: "The residue on the lake points above the old chapel", waypoints: [step("place", "Open lake above the old quarter")] },
     { text: "Three drowned corpses drag swimmers under", waypoints: [step("fight", "The Tide-Spawn")] },
   ],
+  treasure: "Orsk's tin box, under the boards of the net loft",
   events: [{ kind: "ally", name: "Ferryman Corl", detail: "He rows the party out", trigger: "the first time the party asks", actHint: 1 }],
 };
 // Act 3 as the model should have written it.
@@ -142,6 +143,7 @@ const act3 = {
     { text: "Ferryman Corl rows the party back over the chapel", waypoints: [step("npc", "Ferryman Corl"), step("place", "The shattered chapel")] },
     { text: "The Tidefather rises through the gap in the ward", waypoints: [step("place", "The chapel altar"), step("fight", "The Tidefather")] },
   ],
+  treasure: "the offering chest behind the chapel altar",
   title: "The Tide Rises",
   milestone: "The final choice is made",
   finale: "The party decides the Tidefather's fate.",
@@ -424,6 +426,7 @@ function fits(schema, value, where = "reply") {
     if (!Array.isArray(value)) return `${where}: not a list`;
     return value.map((entry, index) => fits(schema.items, entry, `${where}[${index}]`)).find(Boolean) ?? "";
   }
+  if (schema.type === "boolean") return typeof value === "boolean" ? "" : `${where}: not a yes or no`;
   if (schema.type === "object") {
     if (typeof value !== "object" || value === null || Array.isArray(value)) return `${where}: not an object`;
     const missing = schema.required.find((key) => !(key in value));
@@ -477,6 +480,7 @@ function strict(schema, where) {
     eventsFired: ["ev1"], eventsDropped: [], newEvents: [],
     castUpdates: [{ id: "np1", notes: "Corl rowed them out and waits at the wharf.", status: "unchanged" }], newCast: [],
     sketchUpdates: [{ act: 3, milestone: "The party binds what rang the bell.", boss: "unchanged", allies: null }],
+    company: [{ name: "Ferryman Corl", with: true, where: "" }],
     worldArcUpdates: [{ id: "wa1", stance: "opposing", consequence: "" }],
   };
   assert.equal(fits(PLAN_SCHEMAS.refresh.schema, delta), "");
