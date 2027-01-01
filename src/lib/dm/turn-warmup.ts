@@ -186,8 +186,10 @@ export async function takeTurnHead(
   if (pinned) {
     // Where the slot was taken since the read-ahead (a helper call on a
     // server with one slot, another table, a restart), the story's file is
-    // put back when the prompt goes on from it, and the rules' otherwise.
-    const kept = opens ? storiesSaved().get(campaignId) : undefined;
+    // put back when the prompt goes on from it, and the rules' otherwise. So
+    // it is for a later call of the turn when the server lost the prompt in
+    // between (prompt-snapshot.ts Narrator.lost).
+    const kept = storiesSaved().get(campaignId);
     const story = kept && kept.key === key && opensOn(conversation, kept.digests) ? storySnapshotKey(key, campaignId) : undefined;
     head.slot = await readyTurnHead(settings, campaignId, key, opens, { ...(parted ? { parted } : {}), ...(story ? { story } : {}) });
     if (opens) {
