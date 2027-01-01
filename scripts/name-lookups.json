@@ -4221,7 +4221,7 @@
     "lib/srd/genre-gh-warded.ts#partial": [["key",2,"an attacker's creature type cut into words, and the type a Warded condition names in its bracket (engine vocabulary)"]],
     "lib/srd/genre-gh-warded.ts#whole": [["key",1,"a creature type among the attacker's type words (engine vocabulary)"]],
     "lib/dm/genre-gh-wards.ts#whole": [["key",1,"a warding creature type by its whole name (textKey on both sides); a miss is refused"],["identity",1,"a held condition replaced by its whole name (textKey on both sides)"]],
-    "lib/srd/item-row.ts#keyed": [["identity",1,"French SRD item name reverse lookup (ITEM_EN_BY_FR)"]],
+    "lib/srd/item-row.ts#keyed": [["identity",1,"French SRD item name reverse lookup (ITEM_EN_BY_FR)"],["identity",1,"armorRowOfLabel: the whole heavy armor label a screen shows (Full Plate, Splint Mail) to its row, both by textKey"]],
     "lib/dm/item-logic.ts#keyed": [["key",1,"French-to-English SRD item name reverse lookup (ITEM_EN_BY_FR)"]],
     "lib/content/names.ts#normalizer": [["key",4,"official SRD name table key normalizers (gearKey, slugKey, canonicalKey) for FR_NAMES_BY_TABLE lookup"],["key",1,"Installed name-table keys, including complete known species/class pairs and exact built-in trait aliases; only presentation changes, unknown pairs stay literal."]],
     "lib/content/names.ts#keyed": [["key",7,"French SRD name tables use canonical content keys"],["key",1,"installed language name tables use the same content keys"],["key",2,"the exact Open5e aliases for spells and crossbows refer to the same content row"],["key",1,"Installed name-table keys, including complete known species/class pairs and exact built-in trait aliases; only presentation changes, unknown pairs stay literal."]],

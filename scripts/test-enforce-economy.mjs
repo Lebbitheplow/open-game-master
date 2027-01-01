@@ -38,6 +38,21 @@ if (world.hasPack) {
     assert.equal(bought.ok, true, bought.error);
     assert.equal(purse(), 500);
   });
+
+  // The screens say Full Plate and Splint Mail (item-row.ts
+  // armorDisplayLabel), so that is the name a player asks for.
+  await test("Heavy armor is priced by the name the screens show: Full Plate is Plate's 1,500 gp, Splint Mail is Splint's 200, and +1 Full Plate is +1 Plate.", async () => {
+    for (const [label, row] of [["Full Plate", "Plate"], ["full plate armour", "Plate"], ["Splint Mail", "Splint"], ["+1 Full Plate", "+1 Plate"]]) {
+      assert.ok(tv.listPriceCp({ name: row }) > 0, `${row} has no price`);
+      assert.equal(tv.listPriceCp({ name: label }), tv.listPriceCp({ name: row }), label);
+    }
+    assert.equal(tv.listPriceCp({ name: "Full Plate" }), 150000);
+    assert.equal(tv.listPriceCp({ name: "a full plate of food" }), null);
+    carry([{ name: "Plate", qty: 1 }]);
+    const sold = await world.invoke("purchase", { characterId: trader.id, item: "Full Plate", qty: 1, action: "sell" });
+    assert.equal(sold.ok, true, sold.error);
+    assert.equal(purse(), 75000);
+  });
 }
 
 // The same ruby at five tables: what it is and what it is worth are fields,

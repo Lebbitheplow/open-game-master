@@ -65,6 +65,15 @@ export function armorDisplayLabel(item: RowItem): string {
   return item.name.replace(/\bplate\b/i, "Full Plate").replace(/\bsplint(?: armou?r)?\b/i, "Splint Mail");
 }
 
+// The row a screen's armor label names: a player reads "Full Plate", says
+// it, and the pack prices Plate. Null for any other name.
+const LABELLED_ARMOR = new Map(
+  [["Full Plate", "Plate"], ["Splint Mail", "Splint"]].flatMap(([label, row]) => [label, `${label} armor`, `${label} armour`].map((name) => [textKey(name), row])),
+);
+export function armorRowOfLabel(name: string): string | null {
+  return LABELLED_ARMOR.get(textKey(name)) ?? null;
+}
+
 // Whether the line is a workshop entry's: its slug names the entry
 // ("homebrew:<id>", how src/lib/db/homebrew.ts hydrateHomebrewGear finds it),
 // so its mechanics are the snapshot it carries in `gear` and never a

@@ -114,6 +114,7 @@
     "lib/homebrew/enhancement-data.ts#str-eq": [["key",3,"an enhancement's stored target, the body or a kind of item"]],
     "lib/homebrew/enhancement-data.ts#str-list": [["key",1,"what an enhancement may be laid on and the effect kinds it may add: stored field values"]],
     "lib/srd/item-row.ts#str-includes": [["english-extra",2,"explicit Full Plate and Splint Mail aliases in an item query alongside the canonical names"]],
+    "lib/srd/item-row.ts#str-list": [["english-source",2,"the two heavy armor labels the English screens show, and the SRD rows they name (armorRowOfLabel)"]],
     "lib/srd/item-row.ts#re-word": [["english-source",5,"recognize the supported English armor label formats and expand only their base name for display"]],
     "lib/srd/item-row.ts#\\b": [["english-source",4,"word boundaries for replacing Plate and Splint inside the accepted English armor label formats"]],
     "lib/srd/armor-table.ts#re-word": [["english-source",2,"only the Plate and Splint rows in the armor catalogue get additional spellings"]],
