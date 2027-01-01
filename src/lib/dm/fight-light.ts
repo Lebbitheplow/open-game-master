@@ -1,5 +1,6 @@
 import { effectiveAmbient, outdoorsForTheme } from "@/lib/battlemap/daylight";
 import type { MapTheme } from "@/lib/battlemap/generate";
+import { hasLineOfSight } from "@/lib/battlemap/los";
 import type { LightZone } from "@/lib/battlemap/scene";
 import type { AmbientLight, MapLight } from "@/lib/battlemap/types";
 import { campaignLanguage } from "@/lib/db/campaigns";
@@ -74,15 +75,16 @@ export function lightZones(light: FightLight, board: { width: number; height: nu
 }
 
 // A fire in the middle of them: bright 20 feet round it and dim 20 more, as a
-// torch is. More fires for a side strung out along the board.
+// torch is. More fires for a side strung out along the board, or with a rock
+// or a wall between some of them and the first.
 const FIRE = { brightRadius: 4, dimRadius: 8 };
 const MOST_FIRES = 4;
 
-export function foeLights(light: FightLight, foes: ReadonlyArray<{ x: number; y: number }>): MapLight[] {
+export function foeLights(light: FightLight, foes: ReadonlyArray<{ x: number; y: number }>, board: { terrain: string; width: number }): MapLight[] {
   const fires: MapLight[] = [];
   let dark = light.onFoes ? [...foes] : [];
   while (dark.length && fires.length < MOST_FIRES) {
-    const reached = (at: { x: number; y: number }) => dark.filter((foe) => Math.max(Math.abs(foe.x - at.x), Math.abs(foe.y - at.y)) <= FIRE.brightRadius);
+    const reached = (at: { x: number; y: number }) => dark.filter((foe) => Math.max(Math.abs(foe.x - at.x), Math.abs(foe.y - at.y)) <= FIRE.brightRadius && hasLineOfSight(board.terrain, board.width, at.x, at.y, foe.x, foe.y));
     const at = dark.reduce((best, foe) => (reached(foe).length > reached(best).length ? foe : best), dark[0]);
     const lit = new Set(reached(at));
     fires.push({ x: at.x, y: at.y, ...FIRE });

@@ -303,7 +303,7 @@ export function createBattleMapForEncounter(
       terrain: generated.terrain,
       ambient: generated.ambient,
       theme: generated.theme,
-      lights: [...generated.lights, ...foeLights(light, enemySpots)],
+      lights: [...generated.lights, ...foeLights(light, enemySpots, generated)],
       ...(light.outdoors === false ? { outdoors: false } : {}),
       seed: fnv1a(encounter.id),
       skin: house ? buildingSkin(campaign.gameSettings.genre, generated.theme, ground) : groundSkin(campaign.gameSettings.genre, { scene: ground }),

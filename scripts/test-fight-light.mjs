@@ -7,6 +7,7 @@ import { suite } from "./lib/enforce-harness.mjs";
 
 const { test, finish } = suite("test-fight-light");
 const { hasLineOfSight, visibleTiles } = await import("../src/lib/battlemap/los.ts");
+const { foeLights } = await import("../src/lib/dm/fight-light.ts");
 const { tilesBetweenSides } = await import("../src/lib/battlemap/generate.ts");
 const { buildPlayerMapView } = await import("../src/lib/battlemap/view.ts");
 const { getBattleMapForEncounter, listTokens } = await import("../src/lib/db/battle-maps.ts");
@@ -116,6 +117,14 @@ await test("Enemies the story put at a fire, or under a moon, are seen by it fro
   assert.match(moon.shown, SHOWN);
   const noon = await fight(12, { foeLight: "dark" });
   assert.equal(noon.light, "bright", "words made a night of noon");
+});
+
+await test("A fire the story gave the enemies reaches every one of them, a rock between two of them or not.", () => {
+  const onFoes = { level: "dark", over: null, onFoes: true, inside: null };
+  const foes = [{ x: 2, y: 1 }, { x: 4, y: 1 }];
+  assert.equal(foeLights(onFoes, foes, { terrain: ".".repeat(21), width: 7 }).length, 1);
+  const walled = foeLights(onFoes, foes, { terrain: "...#......#......#...", width: 7 });
+  assert.deepEqual(walled.map((fire) => [fire.x, fire.y]), [[2, 1], [4, 1]]);
 });
 
 await test("Under ground the place's own lamps and the story's words light the board.", async () => {
