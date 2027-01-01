@@ -14,11 +14,11 @@
 // their refusals is missing here or in a catalog. Pure and database-free.
 import { conditionWord } from "@/lib/battlemap/hand-display";
 import { formatNumber } from "@/lib/i18n/distance";
+import { contentName } from "@/lib/content/names";
+import { compileLine, readLine, type CompiledLine, type EngineLine } from "@/lib/i18n/line-patterns";
 import type { Locale, TranslateVars } from "@/lib/i18n/translate";
 
 type T = ((english: string, vars?: TranslateVars) => string) & { locale: Locale };
-
-export type EngineLine = string | { says: string; shows: string | readonly string[] };
 
 // Whether the character may act at all (can-act.ts), and whose hands they are
 // in (character-seat.ts, companion-command.ts).
@@ -27,14 +27,135 @@ const MAY_ACT: EngineLine[] = [
   "{name} is at 0 HP and cannot {what}. They act again once they are healed above 0.",
   "{name} is {condition} and cannot {what} until the condition ends.",
   "{name} is {held} and cannot {what} while it lasts.",
+  "{name} is surprised and has no reaction until their first turn has passed.",
+  {
+    says: "{name} is surprised: Feral Instinct lets them act this turn only if they enter their rage before anything else (use_resource rage). They cannot {what} first.",
+    shows: "{name} is surprised: Feral Instinct lets them act this turn only if they enter their rage before anything else. They cannot {what} first.",
+  },
   "{name} is surprised and cannot {what} in the first round. They act from round 2.",
   "Initiative is still being rolled, so {name} cannot {what} yet. Roll initiative for every character first.",
+  "It is {who}'s turn, not {name}'s. Off their own turn a character can only use their reaction. What they declared waits for their turn.",
   "{name} is in another player's hands for now. Take them back in the Party tab to play them yourself.",
   {
     says: "{name} is dominated: the GM plays {name} until the charm ends. Use OOC for table talk.",
     shows: ["{name} is dominated: the GM plays {name} until the charm ends.", "Use OOC for table talk."],
   },
 ];
+
+// A turn that has not begun, or is ending (held-turn.ts heldTurnLine,
+// turn-hold.ts), and a readied move released off the turn (readied-release.ts:
+// the board only ever releases a move, so its words are written out).
+const TURNS: EngineLine[] = [
+  "{who} takes its turn before {name}'s: {name} moves once their turn begins.",
+  "{who} take their turns before {name}'s: {name} moves once their turn begins.",
+  "The enemies before {name} are taking their turns; {name} moves once the GM hands the turn on.",
+  "{who} takes its turn before {name}'s: {name} acts once their turn begins.",
+  "{who} take their turns before {name}'s: {name} acts once their turn begins.",
+  "The enemies before {name} are taking their turns; {name} acts once the GM hands the turn on.",
+  "The turn is ending: it passes once {watcher} has answered the roll it brings, in a moment.",
+  {
+    says: "It is not {name}'s turn, and what they readied is {readied} ({trigger}), not a move (up to their speed): a readied action is released only as the action that was readied (SRD 5.1, Ready). Nothing was spent. {tool} releases it; unreleased, it is lost when their turn starts.",
+    shows: "It is not {name}'s turn, and they readied no move. What they readied: {readied} ({trigger}). It is lost if it is not used before their turn starts. Nothing was spent.",
+  },
+  {
+    says: "{name} is {condition} and cannot take reactions, so the readied a move (up to their speed) cannot be released. Nothing was spent.",
+    shows: "{name} is {condition} and cannot take reactions, so their readied move cannot be made. Nothing was spent.",
+  },
+  {
+    says: "{name} has already used their reaction, so the readied a move (up to their speed) cannot be released; it is lost when their turn starts. Nothing was spent.",
+    shows: "{name} has already used their reaction, so their readied move cannot be made; it is lost when their turn starts. Nothing was spent.",
+  },
+];
+
+// A walk or a jump on the board (the move route, token-rules.ts,
+// mt-species-board.ts, jump-move.ts, srd/jump.ts, swallow.ts). A second
+// distance the engine writes without its unit gets one in the sentence shown,
+// or a reader of metres would be told feet (distance.ts reads the unit).
+const WALKS: EngineLine[] = [
+  "You cannot move while exhaustion level {level} holds you (speed 0).",
+  "You cannot move while a condition holds you (speed 0).",
+  "You cannot move while {conditions} holds you (speed 0).",
+  {
+    says: "Moving carefully at half speed doubles every square: that move costs {feet} feet and {left} are left this turn.",
+    shows: "Moving carefully at half speed doubles every square: that move costs {feet} feet and {left} feet are left this turn.",
+  },
+  {
+    says: "Dragging a grappled creature halves {name}'s speed: that move costs {feet} feet and {left} are left this turn.",
+    shows: "Dragging a grappled creature halves {name}'s speed: that move costs {feet} feet and {left} feet are left this turn.",
+  },
+  {
+    says: "{name} rides {mount}, an independent mount: it moves on its own turn, as the GM plays it, and carries {name} with it. On their own turn {name} acts, or gets down (dismount), and does not move the pair.",
+    shows: "{name} rides {mount}, an independent mount: it moves on its own turn, as the GM plays it, and carries {name} with it. On their own turn {name} acts, or gets down, and does not move the pair.",
+  },
+  "Aggressive carries {name} only toward a hostile creature they can see: past their own {feet} feet of movement, every step must close on one. Move toward a foe, or stop within your own movement.",
+  "Aggressive carries {name} only toward a hostile creature they can see, and they see none: only their own {feet} feet of movement is left to walk.",
+  "{name} is prone and cannot jump from the ground; they stand up first (half their speed).",
+  "Mirthful Leaps rolled {rolled}: {name}'s jump covers {feet} feet, not a whole square. They stay where they are.",
+  "{name} leaps into something unseen at ({x},{y}) and cannot jump that way.",
+  "A jump has to go somewhere.",
+  {
+    says: "{name} can long jump {feet} feet with a running start, not {wanted}. The GM may call for a Strength (Athletics) check to jump farther.",
+    shows: "{name} can long jump {feet} feet with a running start, not {wanted} feet. The GM may call for a Strength (Athletics) check to jump farther.",
+  },
+  {
+    says: "{name} can long jump {feet} feet from a standing start (a 10-foot run first doubles it), not {wanted}. The GM may call for a Strength (Athletics) check to jump farther.",
+    shows: "{name} can long jump {feet} feet from a standing start (a 10-foot run first doubles it), not {wanted} feet. The GM may call for a Strength (Athletics) check to jump farther.",
+  },
+  "Each foot of a jump costs a foot of movement: {feet} feet is more than {name} has left this turn.",
+  "A wall stands in the way at ({x},{y}); nobody jumps through it.",
+  "Clearing the low wall at ({x},{y}) takes a jump of at least {feet} feet.",
+  "Someone stands at ({x},{y}), in the way of the jump.",
+  "Nobody can land at ({x},{y}).",
+  {
+    says: "{name} is swallowed inside {swallower}, restrained there: no walking. Once it dies, {feet} feet of movement climbs out of its corpse.",
+    shows: ["{name} is swallowed inside {swallower}, restrained there: no walking.", "Once it dies, {feet} feet of movement climbs out of its corpse."],
+  },
+  {
+    says: "{name} is swallowed inside {swallower}, restrained there: no walking. {damage} damage dealt it from inside in one turn makes it save or regurgitate them, and once it dies, {feet} feet of movement climbs out of its corpse.",
+    shows: [
+      "{name} is swallowed inside {swallower}, restrained there: no walking.",
+      "{damage} damage dealt it from inside in one turn makes it save or regurgitate them.",
+      "Once it dies, {feet} feet of movement climbs out of its corpse.",
+    ],
+  },
+  {
+    says: "{name} needs {feet} feet of movement to climb out of {swallower}'s corpse and has {left} left this turn.",
+    shows: "{name} needs {feet} feet of movement to climb out of {swallower}'s corpse and has {left} feet left this turn.",
+  },
+];
+
+// The character's own pet sent to a square (pet-walk.ts movePet).
+const PETS: EngineLine[] = [
+  "({x},{y}) is occupied by another combatant.",
+  "No path to ({x},{y}); walls block the way.",
+  {
+    says: "{pet} moves on {name}'s turn. Pass forced:true only when something pushes, drags or carries it. Nothing was moved.",
+    shows: "{pet} moves on {name}'s turn. Nothing was moved.",
+  },
+  "{pet} cannot move: it is down.",
+  "{pet} cannot move: it is {conditions}.",
+  {
+    says: "{pet} has {feet} feet of movement left this turn, and cannot get nearer to ({x},{y}). Still at {where}",
+    shows: "{pet} has {feet} feet of movement left this turn, and cannot get nearer to ({x},{y}).",
+  },
+];
+
+// A companion that refuses its commander's order (party-conduct-logic.ts
+// riskyOrderRefusal): how it stands with them is a sentence of its own.
+const ORDERS: EngineLine[] = [
+  ["is wary of them", "{companion} is wary of {commander}."],
+  ["dislikes them", "{companion} dislikes {commander}."],
+  ["is hostile to them", "{companion} is hostile to {commander}."],
+].flatMap(([standing, shown]) => [
+  {
+    says: `{companion} will not walk out of {foes}'s reach on {commander}'s word: {companion} ${standing}. Take a path that leaves no foe's reach, or Disengage first. Nothing moved.`,
+    shows: ["{companion} will not walk out of {foes}'s reach on {commander}'s word.", shown, "Take a path that leaves no foe's reach, or Disengage first. Nothing moved."],
+  },
+  {
+    says: `{companion} will not walk into the {areas} on {commander}'s word: {companion} ${standing}. Take a path around it. Nothing moved.`,
+    shows: ["{companion} will not walk into the {areas} on {commander}'s word.", shown, "Take a path around it. Nothing moved."],
+  },
+]);
 
 // Levers, traps and the rest that moves (moving-parts-worked.ts,
 // moving-parts-run.ts, moving-parts-plan.ts, moving-parts-fight.ts).
@@ -195,36 +316,39 @@ const WORLD: EngineLine[] = [
   "This entry is {length} characters; the limit is {max}. The last {over} would be lost: \"{lost}\".",
 ];
 
-export const ENGINE_LINES: readonly EngineLine[] = [...MAY_ACT, ...PARTS, ...MAPS, ...ENEMY_HP, ...WORLD];
+export const ENGINE_LINES: readonly EngineLine[] = [...MAY_ACT, ...TURNS, ...WALKS, ...PETS, ...ORDERS, ...PARTS, ...MAPS, ...ENEMY_HP, ...WORLD];
 
-type Compiled = { re: RegExp; shows: readonly string[] };
+// The slots the engine fills with a count, so no words are read as one.
+export const SLOT_SHAPES: Readonly<Record<string, string>> = Object.fromEntries(
+  ["feet", "left", "wanted", "rolled", "level", "damage", "x", "y"].map((slot) => [slot, "\\d+"]),
+);
 
-// The engine's sentence as a pattern: each slot takes the shortest run that
-// fits, and a slot named twice has to hold the same words both times.
-function compile(line: EngineLine): Compiled {
-  const { says, shows } = typeof line === "string" ? { says: line, shows: line } : line;
-  const seen = new Set<string>();
-  const source = says
-    .split(/(\{\w+\})/)
-    .map((piece) => {
-      const slot = /^\{(\w+)\}$/.exec(piece)?.[1];
-      if (!slot) return piece.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      if (seen.has(slot)) return `\\k<${slot}>`;
-      seen.add(slot);
-      return `(?<${slot}>.+?)`;
-    })
-    .join("");
-  return { re: new RegExp(`^${source}$`, "su"), shows: typeof shows === "string" ? [shows] : shows };
-}
-
-let compiled: Compiled[] | null = null;
+let compiled: CompiledLine[] | null = null;
 
 // Names the engine stands in for one it will not say, and the words can-act
 // puts after "cannot": phrases with a key of their own, never someone's name.
-const PHRASES = new Set(["the lever", "the way through", "the mechanism", "the watcher", "Someone else", "act", "move", "attack", "take an action", "take a bonus action", "take a reaction", "cast a spell", "dead", "fled", "unconscious"]);
+const PHRASES = new Set(["the lever", "the way through", "the mechanism", "the watcher", "Someone else", "someone else", "act", "move", "attack", "take an action", "take a bonus action", "take a reaction", "cast a spell", "dead", "fled", "unconscious"]);
+
+// A spell's area on the board, or a bag of caltrops poured out.
+function areaName(name: string, locale: Locale): string {
+  const spell = contentName("spells", name, locale);
+  return spell === name ? contentName("items", name, locale) : spell;
+}
+
+// The slots that hold a game word or a list of names, each read its own way.
+const SLOT_WORDS: Readonly<Record<string, (value: string, t: T) => string>> = {
+  condition: (value, t) => conditionWord(value, t, t.locale),
+  held: (value, t) => conditionWord(value, t, t.locale),
+  conditions: (value, t) => value.split(", ").map((word) => conditionWord(word, t, t.locale)).join(", "),
+  // readied-kinds.ts READIED_WORDS, each a catalog key.
+  readied: (value, t) => t(value),
+  foes: (value, t) => value.split(" and ").reduce((first, second) => t("{first} and {second}", { first, second })),
+  areas: (value, t) => value.split(" and the ").map((name) => areaName(name, t.locale)).reduce((first, second) => t("{first} and {second}", { first, second })),
+};
 
 function shownSlot(slot: string, value: string, t: T): string {
-  if (slot === "condition") return conditionWord(value, t, t.locale);
+  const read = SLOT_WORDS[slot];
+  if (read) return read(value, t);
   // The names of an entry's fields; one an author named has no key and stays.
   // "Type" alone is the tutorial's verb in the catalogs.
   if (slot === "fields") return value.split(", ").map((field) => t(field === "Type" ? "Kind" : field)).join(", ");
@@ -241,12 +365,6 @@ function shownSlot(slot: string, value: string, t: T): string {
 // An engine refusal as the reader reads it; any other text unchanged.
 export function engineLine(text: string, t: T): string {
   if (!text || t.locale === "en") return text;
-  compiled ??= ENGINE_LINES.map(compile);
-  for (const { re, shows } of compiled) {
-    const found = re.exec(text);
-    if (!found) continue;
-    const vars = Object.fromEntries(Object.entries(found.groups ?? {}).map(([slot, value]) => [slot, shownSlot(slot, value, t)]));
-    return shows.map((key) => t(key, vars)).join(" ");
-  }
-  return text;
+  compiled ??= ENGINE_LINES.map((line) => compileLine(line, SLOT_SHAPES));
+  return readLine(compiled, text, t, (slot, value) => shownSlot(slot, value, t)) ?? text;
 }

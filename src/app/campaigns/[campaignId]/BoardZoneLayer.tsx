@@ -2,7 +2,9 @@
 
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { TILE } from "@/app/campaigns/[campaignId]/battleMapCells";
+import { zoneLabel, zoneName } from "@/lib/battlemap/zone-words";
 import type { ViewZone } from "@/lib/dm/zone-view";
+import { useT } from "@/lib/locale";
 
 // Spell areas on the live board (src/lib/battlemap/zones.ts): a web, a fog
 // cloud, a wall of fire, Spirit Guardians' ring. Drawn under the figures and
@@ -98,15 +100,18 @@ function useLeaving(zones: ViewZone[]): Array<ViewZone & { leaving?: boolean }> 
 // so a click on it is still a click on that square (BattleMapGrid's
 // delegated handler reads data-tile-x/y).
 function ZoneTag({ zone, width, color }: { zone: ViewZone; width: number; color: string }) {
+  const t = useT();
   const at = Math.min(...zone.cells);
   const x = (at % width) * TILE;
   const y = Math.floor(at / width) * TILE;
   const size = TILE * 0.26;
-  const text = zone.spell;
-  const tagWidth = Math.min(TILE * 4, text.length * size * 0.56 + size);
+  const text = zoneName(zone.spell, t);
+  // A Chinese character is as wide as it is tall, about twice a Latin letter.
+  const wide = text.match(/[\u2e80-\u9fff\uff00-\uffef]/g)?.length ?? 0;
+  const tagWidth = Math.min(TILE * 4, text.length * size * 0.56 + wide * size * 0.44 + size);
   return (
     <g className="zone-section" pointerEvents="auto" data-tile-x={at % width} data-tile-y={Math.floor(at / width)}>
-      <title>{zone.label}</title>
+      <title>{zoneLabel(zone, t)}</title>
       <rect
         x={x + 2}
         y={y + 2}
@@ -138,6 +143,7 @@ function ZoneTag({ zone, width, color }: { zone: ViewZone; width: number; color:
 }
 
 export const ZoneLayer = memo(function ZoneLayer({ zones, width }: { zones: ViewZone[] | undefined; width: number }) {
+  const t = useT();
   const shown = useLeaving(zones ?? []);
   if (!shown.length) {
     return null;
@@ -163,7 +169,7 @@ export const ZoneLayer = memo(function ZoneLayer({ zones, width }: { zones: View
             data-look={zone.look}
             style={{ color, transformOrigin: `${mid.x}px ${mid.y}px` }}
           >
-            <title>{zone.label}</title>
+            <title>{zoneLabel(zone, t)}</title>
             {zone.look === "cloud" ? (
               <path d={shape} fill={color} fillOpacity={0.55} filter="url(#zone-soft)" className="zone-drift" />
             ) : zone.look === "dark" ? (

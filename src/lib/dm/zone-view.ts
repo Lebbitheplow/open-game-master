@@ -22,6 +22,9 @@ export type ViewZone = {
   // Wall of Fire's burning side.
   hot: number[];
   label: string;
+  // What the area does, the English the label ends with: the reader's screen
+  // looks it up in the catalog (src/lib/battlemap/zone-words.ts zoneLabel).
+  summary?: string;
   concentration: boolean;
   untilRound: number | null;
   // A sectioned wall (Wall of Ice): each standing section's number and one
@@ -75,6 +78,7 @@ export function viewZones(
       cells,
       hot: (zone.hot ?? []).filter((cell) => known.has(cell)),
       label: `${zone.spell}: ${row.summary}`,
+      summary: row.summary,
       concentration: zone.concentration,
       untilRound: zone.untilRound,
       ...(sectionFeet

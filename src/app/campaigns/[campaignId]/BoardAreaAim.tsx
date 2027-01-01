@@ -22,6 +22,7 @@ import {
 } from "@/lib/battlemap/hand-area";
 import { HAND_AIM_EVENT, type HandAimDetail } from "@/lib/battlemap/hand-play";
 import { footprintIndexes } from "@/lib/battlemap/footprint";
+import { zoneName } from "@/lib/battlemap/zone-words";
 import type { ZoneLayout } from "@/lib/battlemap/zones";
 import type { ZoneTone } from "@/lib/battlemap/zones-spells";
 import type { PlayerMapView } from "@/lib/battlemap/view";
@@ -188,8 +189,8 @@ export function useAreaAim(view: PlayerMapView, canDirect: boolean, hover: { x: 
   const hint = !aim
     ? ""
     : aim.source === "hand"
-      ? `${aim.area.spell}: ${pickHint(t, aim.area, aim.pick)}`
-      : `Tap the square for ${aim.request.label.toLowerCase()}. Esc stops.`;
+      ? `${zoneName(aim.area.spell, t)}: ${pickHint(t, aim.area, aim.pick)}`
+      : t("Tap the square for {what}. Esc stops.", { what: aim.request.label.toLowerCase() });
 
   return { active: taking, overlay, caught, tap, hint };
 }

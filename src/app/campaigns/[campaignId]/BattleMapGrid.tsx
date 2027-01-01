@@ -41,6 +41,7 @@ import type { PlayerMapView } from "@/lib/battlemap/view";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { sheetFormFace } from "@/lib/form-face-logic";
 import { textKey } from "@/lib/language/text-logic";
+import { useT } from "@/lib/locale";
 
 // The ground that moves is drawn by code of its own, fetched beside the board
 // rather than before it. The change player is mounted with every board: a
@@ -324,6 +325,7 @@ export const BattleMapGrid = memo(
     // BattleMapPanel: set while rendering because the prop changed. A board
     // just opened, or a new map, starts with none, so what the party found
     // before stands still instead of flashing.
+    const t = useT();
     const [reveal, setReveal] = useState({ mapId: view.mapId, terrain: view.terrain, found: NO_FOUND });
     if (reveal.mapId !== view.mapId || reveal.terrain !== view.terrain) {
       setReveal({
@@ -460,7 +462,7 @@ export const BattleMapGrid = memo(
           !isPainted && "bg-stone-950",
         )}
         role="img"
-        aria-label="Battle map"
+        aria-label={t("Battle map")}
         onClick={handleSvgClick}
         onPointerDown={(event) => {
           pointerTypeRef.current = event.pointerType;
