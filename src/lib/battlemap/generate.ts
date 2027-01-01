@@ -44,6 +44,8 @@ export type GenerateInput = {
   // Ground kept clear behind the party on a wide board, in tiles, for one who
   // stands farther from the enemies than the rest (boardForOpening).
   behindTiles?: number;
+  // The words named one room, a closet or a great hall: no wall across it.
+  oneRoom?: boolean;
   // One side caught the other unawares (start_encounter's ambush or
   // surprised): it struck from close by.
   ambush?: boolean;
@@ -72,6 +74,8 @@ export const MAP_SIZE = { minWidth: 12, maxWidth: 64, minHeight: 10, maxHeight: 
 // 120 feet off stood in its firelight (player report, 2026-12-31).
 export const BOARD = { width: 20, height: 15 } as const;
 const FIELD_WIDTH = 30;
+// Past this the two sides stand about the board's middle, ground behind each.
+const WIDE = 24;
 
 // How far apart a fight in the open begins when nothing says: what opposite
 // edges of the smaller board gave. The room a wider one adds is behind the two
@@ -85,23 +89,55 @@ const FIELD_DARK_TILES = 6;
 const PARTY_COLUMNS = 4;
 const FOE_COLUMNS = 3;
 
+// A place the story calls cramped or vast: a cellar held the board of a great
+// hall, and the hall the board of a cellar. An alley or a clearing keeps the
+// plain board and loses the room an open field has.
+export type RoomSize = "small" | "large";
+const SMALL_ROOM = { width: 12, height: 10 } as const;
+const LARGE_ROOM = { width: 28, height: 20 } as const;
+// How near a fight in a cramped room begins when nothing says: fifteen feet.
+const SMALL_ROOM_TILES = 3;
+// Floor for every square the two sides fill: the plain board is right for
+// some eighteen creatures, and a horde or a dragon takes a bigger one.
+const FLOOR_EACH = 13;
+
+function roomFor(
+  base: { width: number; height: number },
+  crowd: { squares: number; largest: number },
+): { width: number; height: number } {
+  const inner = { width: base.width - 2, height: base.height - 2 };
+  const grow = Math.sqrt(Math.max(1, (crowd.squares * FLOOR_EACH) / (inner.width * inner.height)));
+  // Ground for the biggest of them to turn on and be walked around.
+  const turn = crowd.largest > 1 ? crowd.largest * 4 : 0;
+  return {
+    width: Math.max(Math.ceil(inner.width * grow), turn) + 2,
+    height: Math.min(MAP_SIZE.maxHeight, Math.max(Math.ceil(inner.height * grow), turn) + 2),
+  };
+}
+
 // How a fight that opens `tiles` apart is laid out: the board that holds it,
-// and the ground behind the party for whoever hangs back `farther` than that.
+// by its place, its crowd and its distance, and the ground behind the party for
+// whoever hangs back `farther` than that.
 // Along its height for a building whose door faces north or south.
 export function boardForOpening(
   theme: MapTheme,
-  opening: { tiles?: number; farther?: number; close?: boolean; dark?: boolean; upright?: boolean; building?: boolean },
+  opening: { tiles?: number; farther?: number; close?: boolean; dark?: boolean; upright?: boolean; building?: boolean; room?: RoomSize; squares?: number; largest?: number },
 ): { width: number; height: number; tiles: number | undefined; behind: number } {
   const open = theme !== "interior" && theme !== "cave" && !opening.building;
-  const tiles = opening.tiles ?? (open && !opening.close ? (opening.dark ? FIELD_DARK_TILES : FIELD_OPENING_TILES) : undefined);
+  const plain = opening.building || !opening.room ? { width: open ? FIELD_WIDTH : BOARD.width, height: BOARD.height } : open ? (opening.room === "small" ? BOARD : { width: FIELD_WIDTH, height: LARGE_ROOM.height }) : opening.room === "small" ? SMALL_ROOM : LARGE_ROOM;
+  const size = roomFor(plain, { squares: opening.squares ?? 0, largest: opening.largest ?? 1 });
+  // A big cave opens at a field's distance, not edge to edge.
+  const spacious = open || (theme === "cave" && !opening.building && size.width > WIDE);
+  const cramped = plain === SMALL_ROOM && opening.tiles === undefined;
+  const tiles = opening.tiles ?? (cramped ? SMALL_ROOM_TILES : spacious && !opening.close ? (opening.dark ? FIELD_DARK_TILES : FIELD_OPENING_TILES) : undefined);
   // All of it behind the party: an enemy can stand in the column beside theirs
   // and still be its distance off, up or down the board.
   const behind = opening.farther ?? 0;
-  const needed = 2 + behind + PARTY_COLUMNS + (tiles ?? CLOSE_OPENING_TILES) + FOE_COLUMNS;
+  const needed = cramped && !behind ? 0 : 2 + behind + PARTY_COLUMNS + (tiles ?? CLOSE_OPENING_TILES) + FOE_COLUMNS;
   if (opening.upright) {
-    return { width: BOARD.width, height: Math.min(MAP_SIZE.maxHeight, Math.max(BOARD.height, needed)), tiles, behind };
+    return { width: size.width, height: Math.min(MAP_SIZE.maxHeight, Math.max(size.height, needed)), tiles, behind };
   }
-  return { width: Math.min(MAP_SIZE.maxWidth, Math.max(open ? FIELD_WIDTH : BOARD.width, needed)), height: BOARD.height, tiles, behind };
+  return { width: Math.min(MAP_SIZE.maxWidth, Math.max(size.width, needed)), height: size.height, tiles, behind };
 }
 
 export function fnv1a(text: string): number {
@@ -271,13 +307,16 @@ function carveRiver(tiles: string[], width: number, height: number, rng: () => n
 }
 
 // Interior: pillars on a loose lattice plus one internal wall with a gap.
-function carveInterior(tiles: string[], width: number, height: number, rng: () => number) {
+function carveInterior(tiles: string[], width: number, height: number, rng: () => number, oneRoom = false) {
   for (let y = 3; y < height - 3; y += 4) {
     for (let x = 3; x < width - 3; x += 4) {
       if (rng() < 0.6) {
         tiles[tileIndex(width, x, y)] = TERRAIN.wall;
       }
     }
+  }
+  if (oneRoom) {
+    return;
   }
   const wallX = Math.floor(width * (0.35 + rng() * 0.3));
   const gapY = 1 + Math.floor(rng() * (height - 3));
@@ -434,7 +473,7 @@ export function generateBattleMap(input: GenerateInput): GeneratedMap {
   // As much to fight around on a big board as on a small one. Sizes a board
   // could have before (24x18 at most) are drawn as they were, so a saved seed
   // still gives its map.
-  const spread = width > 24 || height > 18 ? Math.max(1, Math.round((width * height) / (BOARD.width * BOARD.height))) : 1;
+  const spread = width > WIDE || height > 18 ? Math.max(1, Math.round((width * height) / (BOARD.width * BOARD.height))) : 1;
   if (theme === "cave") {
     carveCave(tiles, width, height, rng);
     scatterBlobs(tiles, width, height, rng, TERRAIN.difficult, 3 * spread, 2);
@@ -449,7 +488,7 @@ export function generateBattleMap(input: GenerateInput): GeneratedMap {
     carveRiver(tiles, width, height, rng);
     scatterBlobs(tiles, width, height, rng, TERRAIN.wall, 4 * spread, 2);
   } else if (theme === "interior") {
-    carveInterior(tiles, width, height, rng);
+    carveInterior(tiles, width, height, rng, input.oneRoom);
   } else {
     scatterBlobs(tiles, width, height, rng, TERRAIN.wall, 5 * spread, 2);
     scatterBlobs(tiles, width, height, rng, TERRAIN.difficult, 3 * spread, 2);
@@ -469,7 +508,7 @@ export function generateBattleMap(input: GenerateInput): GeneratedMap {
   const opening = input.enemyDistanceTiles ?? (input.ambush || theme === "interior" ? CLOSE_OPENING_TILES : undefined);
   // On a wide board the two sides stand about the middle of it, with ground
   // behind each to fall back into.
-  const wide = width > 24 && opening !== undefined;
+  const wide = width > WIDE && opening !== undefined;
   const spare = wide ? width - 2 - PARTY_COLUMNS - Math.round(opening) - FOE_COLUMNS : 0;
   const from = 1 + Math.min(Math.max(0, spare), Math.max(Math.floor(Math.max(0, spare) / 2), input.behindTiles ?? 0));
   const pcRange: [number, number] = wide

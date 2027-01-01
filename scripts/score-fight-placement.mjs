@@ -348,6 +348,7 @@ async function askOnly(entry) {
     unseen: (placed.unseen ?? []).map(named),
     sprungOn: placed.ambush === "enemies",
     light: placed.foeLight ?? "",
+    size: placed.room ?? "",
     roofed: placed.scene || entry.bed ? roofed(sceneTheme(placed.scene ?? entry.bed)) : false,
   };
   return { got, opens, ms: Date.now() - started, error: seen.length ? null : "the question was never asked", refused: 0, opening: "" };

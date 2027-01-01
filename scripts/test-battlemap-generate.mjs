@@ -219,6 +219,32 @@ test("the board is as big as the fight's opening needs, the distance told is kep
   assert.ok(north.height >= 30 && north.width === 20, "a house whose door faces north needs its yard to the north");
 });
 
+test("a board fits its place and its crowd: a closet, a great hall, a horde, a dragon", () => {
+  const size = (theme, asked) => { const board = boardForOpening(theme, asked); return [board.width, board.height]; };
+  const few = { squares: 6, largest: 1 };
+  assert.deepEqual(size("interior", few), [20, 15]);
+  assert.deepEqual(size("interior", { ...few, room: "small" }), [12, 10]);
+  assert.deepEqual(size("interior", { ...few, room: "large" }), [28, 20]);
+  assert.deepEqual(size("field", { ...few, room: "small" })[1], 15);
+  assert.ok(size("field", { ...few, room: "small" })[0] < size("field", few)[0], "an alley is not an open field");
+  const [width, height] = size("interior", { squares: 34 });
+  assert.ok(width > 20 && height > 15, "a horde is not squeezed into an ordinary room");
+  assert.ok(size("interior", { ...few, room: "small", squares: 20 })[0] > 12, "nor a crowd into a closet");
+  const dragon = size("cave", { squares: 20, largest: 4 });
+  assert.ok(dragon[0] >= 18 && dragon[1] >= 18, `a dragon has ground to turn on: ${dragon}`);
+  assert.ok(size("interior", { ...few, room: "small", tiles: 10 })[0] > 12, "a distance told is still kept");
+  assert.ok(size("field", { squares: 900, largest: 4 }).every((side, index) => side <= [MAP_SIZE.maxWidth, MAP_SIZE.maxHeight][index]));
+  for (const [scene, asked, pcs, foes] of [["tavern", { room: "small", squares: 7 }, 4, 3], ["cave", { room: "small", squares: 7 }, 4, 3], ["tavern", { room: "large", squares: 8 }, 4, 4], ["cave", { room: "large", squares: 8 }, 4, 4], ["plains", { squares: 34 }, 4, 30], ["cave", { squares: 44 }, 4, 40]]) {
+    const board = boardForOpening(sceneTheme(scene), asked);
+    for (let seed = 1; seed <= 25; seed += 1) {
+      const map = generateBattleMap({ seed: seed * 7919, scene, width: board.width, height: board.height, pcCount: pcs, enemyCount: foes, enemyDistanceTiles: board.tiles, oneRoom: Boolean(asked.room) });
+      const said = `${scene} ${JSON.stringify(asked)}, seed ${seed}`;
+      assert.equal(new Set([...map.pcSpawns, ...map.enemySpawns].map((spot) => tileIndex(map.width, spot.x, spot.y))).size, pcs + foes, said);
+      if (board.tiles) assert.ok(Math.abs(tilesBetweenSides(map.pcSpawns, map.enemySpawns) - board.tiles) <= 1, said);
+    }
+  }
+});
+
 test("one who hangs back stands that far off, on the party's side, with the rest where they were told", () => {
   for (const [near, back] of [[1, 40], [2, 30], [6, 20], [undefined, 24]]) {
     const board = boardForOpening("field", { tiles: near, farther: back });

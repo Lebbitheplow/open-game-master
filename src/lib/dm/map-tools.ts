@@ -48,7 +48,7 @@ import { planTeleportFx } from "@/lib/battlemap/fx-plan";
 import { placeTeleported } from "@/lib/dm/teleport-place";
 import { publishFx } from "@/lib/dm/fx";
 import { buildingSkin, drawBuilding, groundSkin, holdsBuilding, type BuildingPlan } from "@/lib/battlemap/building";
-import { boardForOpening, generateBattleMap, fnv1a, sceneTheme, spotAtDistance, spotsBesideParty, spotsForTokens, tilesBetweenSides } from "@/lib/battlemap/generate";
+import { boardForOpening, generateBattleMap, fnv1a, sceneTheme, spotAtDistance, spotsBesideParty, spotsForTokens, tilesBetweenSides, type RoomSize } from "@/lib/battlemap/generate";
 import { findPath, squeezedAt, walkPathWithBudget } from "@/lib/battlemap/movement";
 import { coverBetweenSpaces, hasLineOfSightBetween } from "@/lib/battlemap/los";
 import { footprintLookup, occupiedTiles } from "@/lib/battlemap/view";
@@ -183,6 +183,8 @@ export function createBattleMapForEncounter(
   fartherFeet: ReadonlyMap<string, number> = new Map(),
   // How the words have the enemies lit (fight-placement-logic.ts).
   foeLight: AmbientLight | null = null,
+  // A place the words make cramped or vast.
+  room?: RoomSize,
 ): { map: BattleMap; formation: string; distance?: string; building?: string; features?: string; positions?: string } | null {
   const location = getCurrentLocation(campaign.id);
   const askedTiles = distanceFeet ? Math.max(1, Math.round(distanceFeet / TILE_FEET)) : undefined;
@@ -201,11 +203,15 @@ export function createBattleMapForEncounter(
   // As big as the story's distance needs (battlemap/generate.ts): a shot from
   // 120 feet off used to open at 65 to 85, the most the one size held.
   const light = lightForFight(campaign.id, { theme: sceneTheme(ground), scene, building: Boolean(building), said: foeLight });
+  const bodies = [...enemies, ...beside].map((row) => enemyFootprint(row));
   const board = boardForOpening(sceneTheme(ground), {
     tiles: askedTiles,
     dark: light.level === "dark" && !light.onFoes,
     farther: Math.max(0, ...backTiles.values()),
     close: ambush,
+    room,
+    squares: together.length + bodies.reduce((sum, side) => sum + side ** 2, 0),
+    largest: Math.max(1, ...bodies),
     building: Boolean(building),
     upright: building?.enemySide === "north" || building?.enemySide === "south",
   });
@@ -214,6 +220,7 @@ export function createBattleMapForEncounter(
     width: board.width,
     height: board.height,
     behindTiles: board.behind,
+    oneRoom: Boolean(room),
     scene: ground,
     ...(light.ambient ? { ambient: light.ambient } : {}),
     pcCount: together.length + beside.length,

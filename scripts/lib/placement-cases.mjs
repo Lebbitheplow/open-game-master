@@ -868,6 +868,62 @@ export const OPENING_CASES = [
     apart: {},
     opens: { feet: 30, ground: "underground", light: null },
   },
+  // How big the place of the fight is, where the words say.
+  {
+    id: "size-pantry",
+    place: "The Widow's Cottage",
+    story: [
+      ["GM", "The pantry is barely wider than its shelves. Avery, Bram and Cora stand shoulder to shoulder in it when the two cutthroats behind the flour sacks straighten up with knives in hand."],
+      ["Bram", "I punch the nearest one."],
+    ],
+    apart: {},
+    opens: { ground: "indoors", size: "small", sprungOn: null },
+  },
+  {
+    id: "size-crawlway-spanish",
+    place: "La Mina Vieja",
+    language: "spanish",
+    bed: "mine",
+    story: [
+      ["GM", "El túnel es tan estrecho que Avery, Bram y Cora avanzan en fila, rozando las paredes con los hombros. Tres kobolds les cierran el paso, a cinco metros."],
+      ["Avery", "Disparo al primero."],
+    ],
+    apart: {},
+    opens: { feet: 16, ground: "underground", size: "small" },
+  },
+  {
+    id: "size-great-hall",
+    place: "Castle Orlen",
+    bed: "castle_hall",
+    story: [
+      ["GM", "The great hall of Castle Orlen could hold a village: two rows of pillars run away into the gloom, and the roof is lost above the banners. From the dais four household knights march down on Avery, Bram and Cora."],
+      ["Cora", "I shoot the one in front."],
+    ],
+    apart: {},
+    opens: { ground: "indoors", size: "large" },
+  },
+  {
+    id: "size-cavern",
+    place: "Under Mount Sorrow",
+    bed: "cave",
+    story: [
+      ["GM", "The passage opens on a cavern so wide that the lamplight finds no far wall. Sixty feet out on the bare rock two ogres look up from their kill at Avery, Bram and Cora."],
+      ["Bram", "I charge them."],
+    ],
+    apart: {},
+    opens: { feet: 60, ground: "underground", size: "large" },
+  },
+  {
+    id: "size-unsaid",
+    place: "The Speckled Hen",
+    bed: "tavern",
+    story: [
+      ["GM", "The taproom goes quiet. Three dockhands push back their stools and come round the table at Avery, Bram and Cora."],
+      ["Avery", "I hit the first with my tankard."],
+    ],
+    apart: {},
+    opens: { ground: "indoors", size: "" },
+  },
 ];
 
 // What an opening got wrong of `opens`. `got` is the same, as the board or the
@@ -882,5 +938,6 @@ export function openingFaults(opens, got) {
     ...(got.sprungOn !== null && opens.sprungOn !== null && got.sprungOn !== (opens.sprungOn ?? false) ? ["ambush"] : []),
     ...(got.roofed !== null && opens.ground && got.roofed !== (opens.ground !== "outdoors") ? ["ground"] : []),
     ...(typeof got.light === "string" && typeof opens.light === "string" && got.light !== opens.light ? ["light"] : []),
+    ...(typeof got.size === "string" && typeof opens.size === "string" && got.size !== opens.size ? ["size"] : []),
   ];
 }

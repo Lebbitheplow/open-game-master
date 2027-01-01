@@ -1,4 +1,4 @@
-import { sceneRough, sceneTheme } from "@/lib/battlemap/generate";
+import { sceneRough, sceneTheme, type RoomSize } from "@/lib/battlemap/generate";
 import { replyJsonObject } from "@/lib/reply-json-logic";
 import { textKey, words } from "@/lib/language/text-logic";
 
@@ -49,6 +49,8 @@ export type Opening = {
   // How well the enemies can be seen, when the words say: a fire they sit at, a
   // moon over them.
   light: "bright" | "dim" | "dark" | null;
+  // A place the words make cramped or vast.
+  room: RoomSize | null;
   // The ground it is fought on when that is not the place's own (an ambience
   // bed id, battlemap/generate.ts sceneTheme).
   scene: string | null;
@@ -105,8 +107,9 @@ const OPENING_LINES = [
   `- "light": what the words say the enemies can be seen by, with those words as its quote. Its level is "bright" (daylight, or a fire, lamp or torch beside them), "dim" (the moon, stars, dusk or a far glow), "dark" (nothing: the words call it pitch dark or say nobody can see them). null when the words give no light.`,
   `- "ground": what the fight is fought on: "indoors" (a room, a hall, a barn, a cellar under a house), "underground" (a cave, a mine, a crypt, a dungeon), or "outdoors" (anywhere under the sky, also a deck, a garden, a street, or beside or in the yard of a building).`,
   `- "land": outdoors, the nearest of "street", "field", "forest", "swamp", "shore", "mountain", "snow", "desert", "ruins"; otherwise null.`,
+  `- "size": "small" when the words make the place of the fight cramped (a closet, a cell, one room of a cottage, a narrow tunnel, an alley), "large" when they make it vast (a great hall, a cathedral, a warehouse, a huge cavern); otherwise null.`,
 ];
-const OPENING_JSON = '"distance":{"feet":30,"quote":"the exact words from the story"},"farther":[{"name":"","feet":100,"quote":""}],"unseen":[{"name":"","quote":""}],"ambush":{"quote":""},"light":{"level":"dim","quote":""},"ground":"outdoors","land":"field"';
+const OPENING_JSON = '"distance":{"feet":30,"quote":"the exact words from the story"},"farther":[{"name":"","feet":100,"quote":""}],"unseen":[{"name":"","quote":""}],"ambush":{"quote":""},"light":{"level":"dim","quote":""},"ground":"outdoors","land":"field","size":null';
 
 export const PLACEMENT_PROMPT_START = "A fight is breaking out in a tabletop game. You read the end of the story";
 
@@ -294,6 +297,7 @@ export function readOpening(reply: string, scene: Pick<PlacementScene, "people" 
     sprungOn,
     light: quoted(said.light) ? lightOf((said.light as { level?: unknown }).level) : null,
     scene: sceneOf(said.ground, said.land, scene.bed ?? null, scene.building),
+    room: said.size === "small" || said.size === "large" ? said.size : null,
   };
 }
 
@@ -348,7 +352,7 @@ function ambushOf(args: Args, opening: Opening): "enemies" | "party" | null {
 
 // The call with what was read, in the fields a person or an agent program
 // fills in, so every door into a fight places people by the same rules. What
-// the call says itself stands. `unseen`, `farther` and `foeLight` are the app's own
+// the call says itself stands. `unseen`, `farther`, `foeLight` and `room` are the app's own
 // (encounter-tools.ts startArgsSchema): nobody is asked for them.
 export function withPlacement(args: Args, placement: Placement, opening: Opening | null = null): Args {
   const building = buildingOf(args);
@@ -376,6 +380,7 @@ export function withPlacement(args: Args, placement: Placement, opening: Opening
     ...(feetOf(args.distanceFeet) === null && opening.feet !== null ? { distanceFeet: opening.feet } : {}),
     ...(farther.length ? { farther } : {}),
     ...(opening.light ? { foeLight: opening.light } : {}),
+    ...(opening.room ? { room: opening.room } : {}),
     ...(typeof args.scene !== "string" && opening.scene ? { scene: opening.scene } : {}),
   };
 }
