@@ -239,5 +239,49 @@ await test("One axe of a pair let fall leaves that hand empty, and both are take
   assert.match(JSON.stringify(more), /Only 1 lay there, not 2/);
 });
 
+await test("A hidden hero's Hide says they are hidden already, not that somebody sees them", async () => {
+  await open({ enemies: [{ monster: "guard" }], scene: "plains" }, 1, 15, 10);
+  kit.openField();
+  const [guard] = foes();
+  kit.place(fen.id, 4, 5);
+  kit.place(guard.id, 10, 5);
+  const seen = hideRefusal(world.campaign(), world.encounter().id, world.sheet(fen.id));
+  assert.match(seen.error, /sees them clearly/);
+  world.patch(fen.id, { conditions: ["hidden"] });
+  const hidden = hideRefusal(world.campaign(), world.encounter().id, world.sheet(fen.id));
+  assert.match(hidden.error, /^Fen is already hidden\./);
+  world.patch(fen.id, { conditions: [] });
+});
+
+await test("A walk for a clear line that still has the named friend in it says so, with the square that is clear", async () => {
+  const [guard] = foes();
+  kit.place(hedda.id, 7, 5);
+  kit.giveTurn(fen.id);
+  // Whoever the dice put first has gone.
+  const { markEnemyActed } = await import("../src/lib/dm/can-act.ts");
+  const fight = world.encounter();
+  for (const each of world.enemies()) markEnemyActed(fight, each.id);
+  kit.saveEncounter(fight);
+  world.say("dm", "The guard lifts his spear.");
+  world.say("player", "I move to where Hedda isn't between me and the guard.", fen);
+  ai.fresh();
+  const walked = await ai.invoke("move_token", { token: fen.id, x: 4, y: 6 });
+  assert.equal(walked.ok, true, walked.error);
+  kit.place(fen.id, 4, 5);
+  const back = await ai.invoke("move_token", { token: fen.id, x: 3, y: 5 });
+  assert.equal(back.ok, true, back.error);
+  assert.match(back.result.stillInTheWay ?? "", /Hedda still stands between Fen and Guard/, JSON.stringify(back.result));
+  const [, x, y] = back.result.stillInTheWay.match(/clear from \((\d+),(\d+)\)/) ?? [];
+  const { creatureCover } = await import("../src/lib/dm/attack-spatial.ts");
+  kit.place(fen.id, Number(x), Number(y));
+  assert.equal(creatureCover(world.encounter().id, fen.id, guard.id), null, "the square offered is clear");
+  // A walk whose words name nobody says nothing of it.
+  kit.place(fen.id, 4, 5);
+  world.say("dm", "He waits.");
+  world.say("player", "I step back.", fen);
+  const quiet = await ai.invoke("move_token", { token: fen.id, x: 3, y: 5 });
+  assert.equal(quiet.result?.stillInTheWay, undefined);
+});
+
 await finish();
 world.close();
