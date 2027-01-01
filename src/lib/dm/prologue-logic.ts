@@ -58,19 +58,19 @@ export const PROLOGUE_PROMPT_START = "You write the prologue a table hears befor
 // `players`: the heroes the players play, without companions. One player is
 // spoken to, several are told of by name, as the scenes after it do.
 export function prologueSystem(heroes: number, players: number): string {
-  const drawn = "drawn from what their player wrote. Hint at a past and leave its secret for its player to tell. Say what can be seen and heard, never what a hero thinks, feels, wants or decides.";
+  const drawn = "drawn from what their player wrote and true to it. Of a backstory tell only what others could have heard: where they come from, what they did for a living, how they are spoken of. What they did wrong, fled or hide is for their player to tell, and you do not say that there is something untold. Say what can be seen and heard, never what a hero thinks, feels, wants or decides.";
   const party =
     players === 1
-      ? `Then the hero of the one player who is listening, told to them as "you" from the first word to the last, with the hero's name said once: what people notice about you first and one thing they say of you or have seen you do, ${drawn}${heroes > 1 ? " Whoever travels with them is told of by name, after them." : ""}`
+      ? `Then the hero of the one player who is listening, told to them as "you" from the first word to the last, with the hero's name said once: what people notice about you first and one thing they say of you or have seen you do, ${drawn}${heroes > 1 ? " Whoever travels with them is told of by name, after them." : " This hero has come alone: nobody else is hired, sent or travelling with them."}`
       : `Then the heroes, by name and in the third person, each in about as many words as the others: what the others noticed first and one thing people say of them or have seen them do, ${drawn}`;
   return `${PROLOGUE_PROMPT_START} The players have only just made their heroes and know nothing of this world. When it ends they know what kind of place this is, who stands beside them and why they are here, and they want to begin.
 
 Write it as ${prologueWords(heroes)} words of plain, spoken prose in short paragraphs, in this order:
 First the world, as somebody who lives there would tell it: how people here live and earn, one custom or fear they all share, and what has lately gone wrong. Two or three concrete things, no history lesson.
 ${party}
-Last, what brings them together and what they have been asked or have come to do. End with the place where the first scene opens in front of them, before anybody there has moved or spoken, them included.
+Last, what ${heroes > 1 ? "brings them together and what they have" : "brings them here and what they have"} been asked or have come to do. Then set the place where the first scene opens in front of them in two or three sentences, what can be seen, heard and smelled on getting there, and stop.
 
-Tell only what everybody knows: what stands below, and ordinary life around it. Nothing is told that happens out of the heroes' sight. The trouble is the one you are told of: bring in no second one, and where you are not told something, leave it out. Name no person who is not named below, and do not hint at who or what is behind the trouble. Say nothing as your own opinion, ask the players nothing and settle nothing for them. No title, no headings, no lists, no long dashes. Answer with the prologue alone.`;
+Tell only what everybody knows: what stands below, and ordinary life around it. Nothing is told that happens out of the heroes' sight. The trouble is exactly the one you are told of: no second one, no dead, no victims and no powers it was not given, and no hint at who or what is behind it. Where you are not told something, leave it out. Somebody who has no name below is called by their trade or standing: the reeve, a clerk. Say nothing as your own opinion, ask the players nothing and settle nothing for them. No title, no headings, no lists, no long dashes. Answer with the prologue alone.`;
 }
 
 const oneLine = (text: string, max: number) => clipText(text.replace(/\s+/g, " ").trim(), max);

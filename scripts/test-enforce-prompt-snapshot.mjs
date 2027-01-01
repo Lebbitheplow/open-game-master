@@ -866,7 +866,7 @@ await test("The opening turn goes on from the rules its lobby read, and a server
   server.slots.cached = 20_000;
   // The turn's calls push out what the server could go back to: the first
   // request after it is told nothing was kept, and after a restore 20,000.
-  server.slots.progress = () => (server.slotLog.some((entry) => entry.action === "restore") ? 20_000 : 0);
+  server.slots.progress = (body) => (!sentAhead(body) ? null : server.slotLog.some((entry) => entry.action === "restore") ? 20_000 : 0);
   server.script([reply({ text: "The salt road runs white to the hills." })]);
   const began = Date.now();
   await server.turn(table, "I shade my eyes and look down the road.", mira.id, mira.userId);
