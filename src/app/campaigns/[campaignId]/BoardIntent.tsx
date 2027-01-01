@@ -212,7 +212,12 @@ export function IntentLayer({
               left: `${((actor.x + footprint / 2) / boardWidth) * 100}%`,
               // Above the figure, except along the top rows, where the initiative
               // rail would cover it: there it hangs below instead.
-              top: `${((actor.y < 2 ? actor.y + footprint + 0.34 : actor.y - 0.34) / boardHeight) * 100}%`,
+              // Clear of it by its own half height at least: on a long board at
+              // rest a square is smaller than the badge.
+              top:
+                actor.y < 2
+                  ? `calc(${((actor.y + footprint) / boardHeight) * 100}% + max(${(0.34 / boardHeight) * 100}%, 12px))`
+                  : `calc(${(actor.y / boardHeight) * 100}% - max(${(0.34 / boardHeight) * 100}%, 12px))`,
             }}
           >
             <span
