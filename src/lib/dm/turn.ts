@@ -125,7 +125,7 @@ import { withoutPlanningOpening } from "@/lib/dm/planning-talk-logic";
 import { undoneLine } from "@/lib/dm/refused-calls-logic";
 import { noteRefusedCalls } from "@/lib/dm/refused-calls";
 import { notePassedOver } from "@/lib/dm/left-out";
-import { calledBy, numbersIn, withKeptDrafts, type SetAsideDraft } from "@/lib/dm/draft-keep-logic";
+import { calledBy, goesOnFrom, numbersIn, withKeptDrafts, type SetAsideDraft } from "@/lib/dm/draft-keep-logic";
 import { clearWatchAnswered, markWatchAnswered } from "@/lib/dm/held-call";
 import { backstopTurn } from "@/lib/dm/backstop-calls";
 import { resumeBackstop } from "@/lib/dm/backstop-resume";
@@ -1197,7 +1197,8 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   // the full epic run of 2027-01-01 came back as its last paragraph, for a
   // strand of sea-rope nobody had granted (#9). `why` is what it is held back
   // for after all, when the call is refused or the answer is another telling.
-  let booking = null as { narration: string; why: Aside } | null;
+  // `after`: what a reply sent for those calls told beyond it.
+  let booking = null as { narration: string; why: Aside; after?: string } | null;
   // Every draft the turn takes back is set aside with what it was taken back
   // for, and what the final narration does not tell again goes back in front
   // of it when the turn ends (draft-keep-logic.ts): the reply after a
@@ -1778,8 +1779,8 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // nobody was then asked for, and the turn ended on the empty-turn line.
     const told = withoutToolTalk(story).trim() ? story : "";
     // Sent to write down what the standing telling told, the reply made those
-    // calls and no other: whatever it says beside them was said already. A
-    // reply of words alone is the telling put right (nothing changed hands,
+    // calls and no other: what it says beside them was said already, or goes on
+    // from there (`after` below). A reply of words alone is the telling put right (nothing changed hands,
     // nobody arrived), and any other call has a result to tell: either way
     // the telling goes back, and what stands is what follows.
     const booksOnly = booked !== null && toolCalls.length > 0 && toolCalls.every((toolCall) => BOOKS_ONLY.has(offeredAs(toolCall.name)));
@@ -3076,16 +3077,23 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     settleEarlyTicks(campaignId, beatBefore, ran, { enemyNames: foesBefore, accepted, refused });
 
     if (booked && booksOnly) {
+      const after = [booked.after, goesOnFrom(`${booked.narration}\n\n${booked.after ?? ""}`, told, numbersIn(turn.conversation.flatMap((message) => (message.role === "tool" && typeof message.content === "string" ? [message.content] : []))))].filter(Boolean).join("\n\n");
       // Every call was carried out and nothing else came of them: no dice, no
       // fight, nobody's card. The telling that stands is the turn's.
       if (!refused.size && !parkedAny && turn.rollIds.length === rolledBefore && Boolean(getActiveEncounter(campaignId)) === inEncounter) {
+        if (after) {
+          turn.narrationParts.push(after);
+          if (read) {
+            partReads.set(after, read);
+          }
+        }
         saveDmTurn(turn);
         break;
       }
       const answers = turn.conversation.slice(-toolCalls.length).map((message) => (message.role === "tool" && typeof message.content === "string" ? argsObject(message.content) : {}));
       if (!parkedAny && turn.callIndex < MAX_MODEL_CALLS - 1 && answers.every((answer) => typeof answer.error !== "string" || answer.retry === true)) {
         // A slip in the call itself is sent again, and the telling waits for it.
-        booking = booked;
+        booking = { ...booked, ...(after ? { after } : {}) };
       } else {
         // Turned down, or with a result of its own: told again from that.
         retractStanding(booked);

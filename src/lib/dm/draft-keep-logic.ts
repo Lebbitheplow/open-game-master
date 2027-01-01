@@ -222,6 +222,18 @@ export function keptOfDraft(draft: SetAsideDraft, finalText: string, rolled: Rea
   );
 }
 
+// What a reply wrote beside the calls that only book what a standing telling
+// told (turn.ts `booking`), less what that telling told already: the story
+// that goes on from it. Nearly all of them say the telling again; the one that
+// tears the page out and looks down the stair Vesh named goes on (arc run
+// 2026-12-26, turn 51bb8b). Empty when it adds nothing.
+export function goesOnFrom(standing: string, beside: string, rolled: ReadonlySet<number>): string {
+  const told = new Set(meaningOf(standing));
+  return paragraphsOf(beside)
+    .filter((paragraph) => sharedWith(paragraph, told) < PARAGRAPH_RETOLD && !madeUpDice(paragraph, rolled) && meaningOf(paragraph).length >= MIN_PARAGRAPH_WORDS)
+    .join("\n\n");
+}
+
 // The turn's narration parts with what its set-aside drafts still hold put
 // back where each stood. Null when nothing comes back.
 export function withKeptDrafts(parts: readonly string[], drafts: readonly SetAsideDraft[], rolled: ReadonlySet<number>): string[] | null {

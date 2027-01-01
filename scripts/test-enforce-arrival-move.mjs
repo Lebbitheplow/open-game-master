@@ -48,11 +48,12 @@ const atSignpost = async () => {
 const arrived = (quote, place = null) => ({ kind: "arrived", place, quote });
 const move = () => call("move_party", { name: PASTURE, visionClear: false, layoutDescription: "Eine Weide mit einer blauen Bank." });
 
-await test("The reported turn: the crossing told with no move stands while it is sent once to move_party, the map follows, and nothing is told a second time.", async () => {
+await test("The reported turn: the crossing told with no move stands while it is sent once to move_party, the map follows, and what the reply goes on to is read after it.", async () => {
   await atSignpost();
   const quote = "erreicht die andere Seite";
   const told = `Ihr überquert gemeinsam die Holzbrücke und ${quote}. Vor euch liegt die Weide, und mitten im Gras steht die blaue Bank.`;
-  model.script([reply({ text: told }), reply({ calls: [move()] })]);
+  const after = "Das Gras der Weide ist feucht vom Tau, und hinter der Bank wartet eine fremde Gestalt mit einer verbeulten Laterne.";
+  model.script([reply({ text: told }), reply({ text: `${told}\n\n${after}`, calls: [move()] })]);
   model.claims([{ for: "Holzbrücke", claims: [arrived(quote)] }]);
   const dm = await model.turn(world, CROSS, mira.id, mira.userId);
   const [read] = askedArrival();
@@ -61,10 +62,11 @@ await test("The reported turn: the crossing told with no move stands while it is
   assert.equal(correction(1), unmovedArrivalPrompt({ kind: "arrived", place: "", quote }, SIGNPOST, null, true), `the model was not sent back to move_party: ${correction(1)}`);
   // The move made the crossing true, so the telling that waited on it is the
   // turn's: told again it came back word for word, ten seconds later (full epic
-  // run 2027-01-01, #9).
+  // run 2027-01-01, #9). What follows it is not lost to the correction (arc run
+  // 2026-12-26, src/lib/dm/draft-keep-logic.ts).
   assert.equal(model.served(), 2);
   assert.equal(getCurrentLocation(world.campaignId)?.name, PASTURE, "the map did not follow the crossing");
-  assert.ok(dm?.content.startsWith(told), `the crossing the move made true was lost: ${dm?.content}`);
+  assert.equal(dm?.content, `${told}\n\n${after}`, `the crossing the move made true was lost, or told twice: ${dm?.content}`);
 });
 
 await test("Not there yet: told again without the arrival, the party stays where the map has them.", async () => {

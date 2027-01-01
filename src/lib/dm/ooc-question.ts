@@ -219,9 +219,9 @@ export function withoutOocLabels(text: string): string {
 // slot spent and a party split that never happened on the map (arc run
 // 2026-12-26: "I'll have the server correct it", "I'll correct it now", with
 // no tool to do it with). Nothing here rolls a die, passes time, starts or
-// moves a fight, or asks the players anything: those are the story's. Nor
-// does it move anybody: where the party stands is the story's too, and the
-// party lead puts a wrong place right on the Map panel.
+// moves a fight, or asks the players anything: those are the story's.
+// A place on the record that is wrong is put right here as well, and only that
+// (placeNotAskedAbout below).
 export const OOC_RECORD_TOOLS: ReadonlySet<string> = new Set([
   "update_sheet",
   "set_condition",
@@ -241,6 +241,8 @@ export const OOC_RECORD_TOOLS: ReadonlySet<string> = new Set([
   "write_campaign_note",
   "set_npc",
   "npc_state",
+  "move_party",
+  "update_location",
   "set_effect",
   "clear_effect",
 ]);
@@ -269,10 +271,31 @@ export function personNotAskedAbout(tool: string, args: Record<string, unknown>,
   return named ? null : { error: `The question does not speak of ${name}, so their record was left as it is. What happens to them belongs to the table's next turn. Answer the question.`, refused: "rules" };
 }
 
+// The party is moved only for a question that says it stands somewhere else
+// than the record has it. Asked what Vesper had read in the letters, the GM
+// took everybody up to the terrace their open moves were about to climb to,
+// with no story told (full epic run 2027-01-01, seq 2192, #42). In English
+// that is read from how a table says so; in any language, from the place's own
+// name in the question.
+const PLACE_IS_WRONG =
+  /\b(?:wrong|old) (?:place|location|spot|map|scene)\b|\bwhere (?:(?:are|were|is) (?:we|the party|everyone)|(?:we|the party) (?:are|is|were))\b|\b(?:map|record|location|app|tracker)\b[^.!?]{0,60}\b(?:us|we|the party|everyone|wrong|still|never)\b|\byou(?:['\u2019]ve| have| had| still| never)?(?: got| have| had| put| moved| left)?\s+(?:us|the party|everyone)\b/i;
+const PARTY_STANDS = /\b(?:we|the party|everyone|all of us)(?:\s+(?:all|already|actually|just|never|did|have|had|should|are|were|is|was))*(?:['\u2019](?:re|ve|d)|n['\u2019]t)?\s*(?:\w+\s+){0,3}(?:at|in|on|to|into|inside|outside|aboard|by|up|down|left|reached)\b/i;
+
+export function placeNotAskedAbout(tool: string, args: Record<string, unknown>, question: string, english: boolean): { error: string; refused: "rules" } | null {
+  if (tool !== "move_party" || !question.trim()) {
+    return null;
+  }
+  const place = typeof args.name === "string" ? args.name : "";
+  const words = place.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((word) => word.length >= 3 && word !== "the");
+  const names = (text: string) => words.some((word) => text.toLowerCase().includes(word));
+  const asked = english ? PLACE_IS_WRONG.test(question) || question.split(/[.!?:;,]+/).some((clause) => PARTY_STANDS.test(clause) && names(clause)) : names(question);
+  return asked ? null : { error: `The question does not say the party is anywhere else than the record has it, so nobody was moved. Going to ${place || "another place"} belongs to the table's next turn. Answer the question.`, refused: "rules" };
+}
+
 // An answer that says it will change the record, in English, when it called
 // nothing: read only at an English table, as a net under the instruction
 // (which serves every language). A miss leaves the answer as it was written.
-const PROMISES_CHANGE = /\b(?:I(?:'|’)ll|I will|let me|I(?:'|’)m going to|I am going to)\b[^.!?\n]{0,60}\b(?:correct|fix|restore|add|put|update|mark|adjust|remove|refund|set|give|return|change|record)\b/i;
+const PROMISES_CHANGE = /\b(?:I(?:'|’)ll|I will|let me|I(?:'|’)m going to|I am going to)\b[^.!?\n]{0,60}\b(?:correct|fix|restore|add|put|update|mark|adjust|remove|refund|set|give|return|change|record|move (?:us|you|the party|everyone|all of you)\b[^.!?\n]{0,40}\b(?:back|on the map|on the record))\b/i;
 
 export function promisesChange(answer: string): boolean {
   return PROMISES_CHANGE.test(answer);
@@ -309,4 +332,4 @@ export function withinAnAnswer(answer: string): string {
 }
 
 export const OOC_ANSWER_INSTRUCTION =
-  "[System] The newest table talk asks you, the GM, something out of character. Answer that question and nothing else, as a person running the table would: a ruling, a judgment call, what the characters can tell, how a rule applies here. Your first sentence answers it, and two or three are enough. What the characters are doing or saying is not part of it, and the table's next turn takes it up: narrate nothing, move nobody, pass no time, resolve no action and ask for no rolls. If the answer depends on a roll, say which roll the player could ask for when they act. Keep to what the players may know; never reveal a secret, a hidden motive or what lies ahead, and say so plainly if the answer is something their characters would have to find out. Say it in the words people use at a table, with no word of tools, calls, an engine or a server. Only when the question asks you to put the record right (a sheet, an item, coins, a quest, a person's record) and the player is right, make the change now with the tool for it, answer the question, and say in one sentence what you changed; only tools that change the record work here. Never say you will change something later: what no tool of yours can change, say so plainly, and that a player can change their own sheet and the party lead can adjust any hero's sheet, set where the party is on the map, or revert the turn.";
+  "[System] The newest table talk asks you, the GM, something out of character. Answer that question and nothing else, as a person running the table would: a ruling, a judgment call, what the characters can tell, how a rule applies here. Your first sentence answers it, and two or three are enough. What the characters are doing or saying is not part of it, and the table's next turn takes it up: narrate nothing, move nobody, pass no time, resolve no action and ask for no rolls. If the answer depends on a roll, say which roll the player could ask for when they act. Keep to what the players may know; never reveal a secret, a hidden motive or what lies ahead, and say so plainly if the answer is something their characters would have to find out. Say it in the words people use at a table, with no word of tools, calls, an engine or a server. Only when the question asks you to put the record right (a sheet, an item, coins, a quest, a person's record, where the party is) and the player is right, make the change now with the tool for it, answer the question, and say in one sentence what you changed; only tools that change the record work here. Never say you will change something later: what no tool of yours can change, say so plainly, and that a player can change their own sheet and the party lead can adjust any hero's sheet or revert the turn.";

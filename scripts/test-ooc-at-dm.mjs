@@ -13,7 +13,7 @@ import { call, failure, fakeModel, reply } from "./lib/enforce-narrator.mjs";
 
 const { test, finish } = suite("test-ooc-at-dm");
 
-const { addressesDm, answerAlone, personNotAskedAbout, questionLine, isNarration, moveAwaitsTurn, oocQuestionKind, oocQuestionPending, oocAnswer, OOC_ANSWER_INSTRUCTION, OOC_PROMISE_PROMPT, OOC_RECORD_TOOLS, OOC_UNANSWERED_PREFIX, promisesChange, saidAloud, withinAnAnswer } =
+const { addressesDm, answerAlone, personNotAskedAbout, placeNotAskedAbout, questionLine, isNarration, moveAwaitsTurn, oocQuestionKind, oocQuestionPending, oocAnswer, OOC_ANSWER_INSTRUCTION, OOC_PROMISE_PROMPT, OOC_RECORD_TOOLS, OOC_UNANSWERED_PREFIX, promisesChange, saidAloud, withinAnAnswer } =
   await import("../src/lib/dm/ooc-question.ts");
 const { getDmTurn } = await import("../src/lib/db/dm-turns.ts");
 const { getLatestDmMessage, listRecentMessages } = await import("../src/lib/db/messages.ts");
@@ -149,10 +149,10 @@ await test("An answer promises no change it does not make, and stays an answer: 
   for (const plain of ["Yes, it's about ten feet. You can try it with an Athletics check when you act.", "I will say this much: the bell is under the chapel.", "Put back: the waterskin is on Pip's sheet again."]) {
     assert.equal(promisesChange(plain), false, plain);
   }
-  for (const tool of ["grant_item", "update_sheet", "tick_objective", "modify_gold"]) {
+  for (const tool of ["grant_item", "update_sheet", "tick_objective", "move_party", "update_location", "modify_gold"]) {
     assert.equal(OOC_RECORD_TOOLS.has(tool), true, tool);
   }
-  for (const tool of ["request_roll", "start_encounter", "take_rest", "pass_time", "complete_beat", "request_player_input", "pc_attack", "social_check", "move_party", "update_location"]) {
+  for (const tool of ["request_roll", "start_encounter", "take_rest", "pass_time", "complete_beat", "request_player_input", "pc_attack", "social_check"]) {
     assert.equal(OOC_RECORD_TOOLS.has(tool), false, tool);
   }
   // Turn 622eac: the answer went on into the last scene, which the next turn told again.
@@ -357,6 +357,26 @@ await test("@DM, the older mention, in a fight answers and moves nothing: the tu
     assert.deepEqual(lines().at(-1), ["dm", `(ooc) ${answer}`]);
   });
 
+  // Seq 2192: asked what the letters said, the GM moved the whole party up to
+  // the terrace their open moves were about to climb to, and told no story.
+  await test("An answer moves nobody for a question about something else, and puts the party where a player says it stands when the record is wrong.", async () => {
+    const { getCurrentLocation } = await import("../src/lib/db/locations.ts");
+    const stands = () => getCurrentLocation(table.campaignId)?.name ?? null;
+    const climb = () => call("move_party", { name: "The Middle Terrace", visionClear: false });
+    const before = stands();
+    const letters = "No roll needed for what Pip already read: Sable Cray's letters name Threepenny, and carry the physician's own seal.";
+    model.script([reply({ calls: [climb()] }), reply({ text: letters })]);
+    assert.equal(await act(table, pipUser, "@GM Last night I opened Sable Cray's sealed letters and read for Teague, Threepenny, the fish-hook-and-wave mark and who's paying. What did I find, or do you need a roll?", "ooc"), 202);
+    const [refused] = model.results(model.requests[1]).map((entry) => entry.result);
+    assert.match(refused.error, /nobody was moved\. Going to The Middle Terrace belongs to the table's next turn/);
+    assert.equal(stands(), before, "the party was moved unasked");
+    assert.deepEqual(lines().at(-1), ["dm", `(ooc) ${letters}`]);
+    model.script([reply({ calls: [climb()] }), reply({ text: "You're right, the map now has you on the Middle Terrace." })]);
+    assert.equal(await act(table, pipUser, "@GM the map still shows us down on the quay, but we climbed to the Middle Terrace last scene. Can you fix it?", "ooc"), 202);
+    assert.equal(stands(), "The Middle Terrace", "the wrong place was not put right");
+    assert.deepEqual(lines().at(-1), ["dm", "(ooc) You're right, the map now has you on the Middle Terrace."]);
+  });
+
   await test("A call that failed is made once more by itself, with no thought, and the answer comes.", async () => {
     model.script([failure(400), reply({ text: "Yes, take level 4 on your sheets now." })]);
     assert.equal(await act(table, pipUser, "@GM The act ended and said we level up: do we do level 4 on our sheets now?", "ooc"), 202);
@@ -395,6 +415,34 @@ await test("An answer in several paragraphs or a list stays whole, and so does o
   for (const labelled of ["(OOC) About ten feet.", "**OOC:** About ten feet.", "OOC: About ten feet.", "Out of character: about ten feet."]) {
     assert.equal(answerAlone(labelled, true), "About ten feet.", labelled);
   }
+});
+
+await test("The party is moved only for a question that says it stands somewhere else.", () => {
+  const to = (name, question, english = true) => placeNotAskedAbout("move_party", { name }, `The question: Jory Quill: @GM ${question}`, english)?.refused ?? "moved";
+  for (const question of [
+    "We're on the Middle Terrace by now, aren't we?",
+    "Did we not climb up to the middle terrace already?",
+    "You have us in the wrong place, we left the quay last scene.",
+    "The map still says the Keel, can you put that right?",
+    "Where are we, by the record?",
+    "you never moved us off the boat",
+  ]) {
+    assert.equal(to("The Middle Terrace", question), "moved", question);
+  }
+  // The run's other questions, and each place the open moves were going to.
+  for (const [place, question] of [
+    ["The Middle Terrace", "Last night I opened Sable Cray's sealed letters and read for Teague, Threepenny, the fish-hook-and-wave mark and who's paying. What did I find, or do you need a roll?"],
+    ["Threepenny", "The act ended and said we level up: do we do level 4 on our sheets now, and can we take a long rest on the way to Threepenny? I'm nearly out of slots and inspiration."],
+    ["Gullsay", "Sleep works on creatures within 90 feet, and I meant the man, not the boat. Was he out of range when I cast, and did I spend the slot or not?"],
+    ["The Tide-Mark Post", "Where is Muriella right now? We left her at Amberley Stair, a night's row back, so is the tide-mark post here in Threepenny, and can we reach it before second bell past the ebb?"],
+    ["The Eastern Quay", "We'd like a long rest in watches while Auntie runs east: Hedda first, then me, then Jory, and Vesper sleeps through. Can we finish it before we reach the quay, and wake us if anything comes near?"],
+  ]) {
+    assert.equal(to(place, question), "rules", question);
+  }
+  // In any other language, the place is named.
+  assert.equal(to("Die Weide", "Wir stehen doch l\u00e4ngst auf der Weide, oder?", false), "moved");
+  assert.equal(to("Die Weide", "Was steht in den Briefen?", false), "rules");
+  assert.equal(placeNotAskedAbout("update_location", {}, "The question: Jory Quill: @GM the map shows no door on the north wall", true), null);
 });
 
 await test("The record of a person is changed only for a question that speaks of them.", () => {

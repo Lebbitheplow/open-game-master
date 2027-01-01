@@ -27,6 +27,7 @@ import {
   oocAnswer,
   oocToolRefusal,
   personNotAskedAbout,
+  placeNotAskedAbout,
   promisesChange,
   questionLine,
   questionsToGm,
@@ -235,7 +236,8 @@ export async function answerOutOfCharacter(
         if (!OOC_RECORD_TOOLS.has(offeredAs(sent.name)) && !OOC_RECORD_TOOLS.has(sent.name)) {
           result = oocToolRefusal(sent.name);
         } else {
-          result = personNotAskedAbout(offeredAs(sent.name), argsObject(sent.rawArguments), question) ?? (await answerModelCall(context, turn, sent));
+          const args = argsObject(sent.rawArguments);
+          result = personNotAskedAbout(offeredAs(sent.name), args, question) ?? placeNotAskedAbout(offeredAs(sent.name), args, question, english) ?? (await answerModelCall(context, turn, sent));
           changed ||= !("error" in result) && !result[PARKED];
           // Nothing here waits on a player's dice: a call that would is told so.
           if (result[PARKED]) {
