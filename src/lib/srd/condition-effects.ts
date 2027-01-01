@@ -28,6 +28,7 @@ import { GENRE_GB_CONDITION_EFFECTS } from "@/lib/srd/genre-gb-conditions";
 import { LEVEL_UP_CONDITION_EFFECTS } from "@/lib/srd/level-up-conditions";
 import { NUMBERED_CONDITION_EFFECTS, STRIKE_CONDITION_EFFECTS } from "@/lib/srd/condition-effects-spells";
 import type { ConditionEffectRow, SaveAbilityId } from "@/lib/srd/condition-effect-types";
+import { STEADY_AIM_CONDITIONS } from "@/lib/srd/steady-aim-conditions";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 
 export type { ConditionEffectRow, SaveAbilityId } from "@/lib/srd/condition-effect-types";
@@ -860,6 +861,7 @@ export const CONDITION_EFFECTS: ConditionEffectRow[] = [
   ...GENRE_B_MYSTERY_CONDITION_EFFECTS,
   ...GENRE_B_PA_CONDITION_EFFECTS,
   ...LEVEL_UP_CONDITION_EFFECTS,
+  ...STEADY_AIM_CONDITIONS,
 ];
 
 // The registry row a condition name resolves to, or null: a row's term as

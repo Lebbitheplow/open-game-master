@@ -23,7 +23,7 @@ import { magicWeaponOfRow, type WeaponGear } from "@/lib/dm/gear-attack";
 import { bonusRouteFor, kiLeft, usesLeft, type BonusRoute, type MoveAction } from "@/lib/dm/bonus-routes";
 import { slowedSpeed } from "@/lib/dm/vitals-logic";
 import { martialArtsApplies } from "@/lib/dm/pc-attack-options";
-import { attackOptionsFor, bonusStrikeCards, fastHandsCards, kiCards } from "@/lib/battlemap/hand-class";
+import { attackOptionsFor, bonusStrikeCards, fastHandsCards, kiCards, steadyAimCards } from "@/lib/battlemap/hand-class";
 import { featContestRoute } from "@/lib/battlemap/hand-feats";
 import { beastAttackIcon } from "@/lib/battlemap/attack-art";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -519,6 +519,7 @@ const BASIC_RULE_KEY: Record<BasicActionId, string> = {
   mount: "Onto {mount}: half your speed.",
   wake: "An action: shake an ally within 5 ft out of Sleep or Hypnotic Pattern. They wake still prone.",
   study: "An action: an Insight check, DC {dc}, to tell who leads the enemy. A success marks the leader for the whole party.",
+  "steady-aim": "A bonus action, before you move: advantage on your next attack this turn, and your speed is 0 until the turn ends.",
 };
 
 // The basics' own words, keyed so a French reader's cards read like the
@@ -543,6 +544,7 @@ const BASIC_NAME_KEYS: Record<BasicActionId, string> = {
   mount: "Mount",
   wake: "Wake",
   study: "Study",
+  "steady-aim": "Steady Aim",
 };
 
 function basicCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders, board: HandOptions["board"], t: T = enT): HandCard[] {
@@ -769,6 +771,7 @@ export function deriveHand(sheet: CharacterSheet, turn: HandTurn = FRESH_TURN, o
     ...basicCards(sheet, turn, riders, options.board, t).map((card) => (card.id === "basic:ready" ? withReadySpells(card, spells, t) : card)),
     ...gearCards(sheet, turn, options.gear, options.board?.walled, t, options.board?.silence?.by ?? null, options.kindles),
     ...fastHandsCards(sheet, turn, t),
+    ...(options.steadyAim === false ? [] : steadyAimCards(sheet, turn, options.board?.moved === true, t)),
   ];
 }
 

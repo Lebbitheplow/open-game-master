@@ -421,6 +421,8 @@ export function directCardCall(intent: MessageIntent, characterId: string, conte
           // Insight (issue 1501, step 5, leader.ts): the engine rolls it, and
           // it needs a fight. Out of one the GM hears the sentence.
           return inFight ? { name: "take_action", args: { characterId, action: "search", skill: "insight" } } : null;
+        case "steady-aim":
+          return inFight ? { name: "take_action", args: { characterId, action: "steady_aim" } } : null;
         case "dismount":
           return { name: "dismount", args: { characterId } };
         case "mount":

@@ -407,6 +407,7 @@ const REFUSED_OK = {
   "use_reaction.opportunity_attack": "the engine takes opportunity attacks itself on the board (reaction-tools.ts), so the tool refuses one: see opportunity.enemy_walks_off",
   "take_action.use_object": "a consumable goes through use_item",
   "take_action.rally": "an enemy leader's action: a character sent it is told to send it with enemyId (action-tools.ts), and the saves it rolls are the enemies' own (test-enforce-rally.mjs)",
+  "take_action.steady_aim": "a rogue's of level 3 alone, which the seat here is not, and it rolls nothing itself: the next attack does (test-enforce-steady-aim.mjs)",
   "stabilize.spell": "the healer does not know Spare the Dying",
   "downtime.crafting": "the character has no tool proficiency",
   "relationship_beat.compliment": "a courtship beat before any courtship",

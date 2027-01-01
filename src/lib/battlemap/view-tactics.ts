@@ -22,6 +22,8 @@ import { attackSightVerdict } from "@/lib/dm/attack-sight";
 import { alliesSeen } from "@/lib/dm/allies-in-reach";
 import { movableNow } from "@/lib/dm/willing-move";
 import { unseenBecause } from "@/lib/dm/authored-saves";
+import { holdsSteadyAim } from "@/lib/dm/bonus-routes";
+import { walkedThisTurn } from "@/lib/dm/steady-aim";
 import type { PastSight } from "@/lib/dm/condition-logic";
 import { hideRefusal } from "@/lib/dm/hide-traits";
 import { silenceAround } from "@/lib/dm/zone-rules";
@@ -154,6 +156,8 @@ export function ownSquareFacts(campaignId: string, encounter: Pick<Encounter, "i
     .filter(({ does }) => does.kind === "temp_hp" && does.allies?.sight && !alliesSeen(campaignId, sheet, does.allies.rangeFt).seen.length)
     .map((spend) => spend.name);
   if (alone.length) out.alone = alone;
+  // Steady Aim is for a turn spent standing still (src/lib/dm/steady-aim.ts).
+  if (encounter.kind === "fight" && holdsSteadyAim(sheet) && walkedThisTurn(encounter.id, sheet.id)) out.moved = true;
   // Who each feature that moves another creature reaches (willing-move.ts).
   const moves = movableNow(campaignId, sheet);
   if (Object.keys(moves).length) out.moves = moves;

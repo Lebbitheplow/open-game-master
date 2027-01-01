@@ -33,7 +33,7 @@ export type HandCardType = "attack" | "rider" | "spell" | "control" | "mend" | "
 export type HandTarget = "enemy" | "ally" | "self" | "none";
 export type BasicActionId =
   | "dodge" | "dash" | "disengage" | "help" | "hide" | "ready" | "grapple" | "shove" | "use-object" | "end-turn"
-  | "search" | "escape" | "stand-up" | "stabilize" | "dismount" | "mount" | "wake" | "study";
+  | "search" | "escape" | "stand-up" | "stabilize" | "dismount" | "mount" | "wake" | "study" | "steady-aim";
 
 // What the structured commit carries beside the sentence. An optional extra
 // field on the action body: a server that does not know it drops it. The
@@ -472,6 +472,9 @@ export type HandOptions = {
   // for a host whose blade always burns (src/lib/capabilities.ts
   // kindledWeapons). Absent means it is.
   kindles?: boolean;
+  // Whether a rogue's Steady Aim is dealt: false for a host that does not
+  // resolve it (src/lib/capabilities.ts steadyAim). Absent means it is.
+  steadyAim?: boolean;
   // What the board says of the character's own square (PlayerMapView.self).
   board?: HandBoardFacts;
 };
@@ -494,12 +497,14 @@ export type HandOptions = {
 // `alone`: the character's spends that take the allies they can see and find
 // none in reach (allies-in-reach.ts alliesSeen: Mantle of Inspiration), which
 // use_resource refuses, so their cards are shut.
+// `moved`: the character has walked this turn, which shuts Steady Aim
+// (src/lib/dm/steady-aim.ts). Sent only to a character who holds it.
 // `moves`: for each of the character's features that move another creature
 // (src/lib/srd/paid-move-rows.ts, by its key), the characters on the board it
 // reaches now (willing-move.ts movableNow). Present only while the character
 // stands on a live board: the card then picks the creature and the square
 // (hand-paid-move.ts).
-export type HandBoardFacts = { hide?: string; silence?: { by: string }; bright?: string; attackAura?: { bonus: number; features: string[] }; walled?: string[]; alone?: string[]; moves?: Record<string, string[]> };
+export type HandBoardFacts = { hide?: string; silence?: { by: string }; bright?: string; attackAura?: { bonus: number; features: string[] }; walled?: string[]; alone?: string[]; moved?: boolean; moves?: Record<string, string[]> };
 
 // The board and the party as the gear cards read them: what lies on the
 // ground near this character (the board view's drops), the mount they ride,

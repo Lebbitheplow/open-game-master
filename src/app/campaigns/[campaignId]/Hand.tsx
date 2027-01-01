@@ -441,6 +441,7 @@ function HandInner({
   const cubeStorms = hostOffers(capabilities, "cubeStorms");
   // A host whose Flame Tongue always burns has no word to light it by.
   const kindles = hostOffers(capabilities, "kindledWeapons");
+  const steadyAim = hostOffers(capabilities, "steadyAim");
   const turnHeld = useTurnHeld(encounter);
   // Their own move is still with the GM: only the End turn card waits
   // (TurnAnswering.tsx); the rest of the hand plays on.
@@ -454,7 +455,7 @@ function HandInner({
     // The light on the square is read only from a host that says it sends it
     // (src/lib/capabilities.ts handSquareLight).
     const ownBoard = sheet.userId === meUserId ? boardFactsForHost(board, squareLight) : undefined;
-    const dealt = [...othersReactions, ...holdPendingCards(t, withReactions(reactions, deriveHand(sheet, turn, { spells, trackAmmo, gear, blasts, summons, items, magicAmmo, kindles, board: ownBoard }, t, locale)), waiting)].map((card) => (card.area ? { ...card, area: areaForHost(card.area, cubeStorms) } : card));
+    const dealt = [...othersReactions, ...holdPendingCards(t, withReactions(reactions, deriveHand(sheet, turn, { spells, trackAmmo, gear, blasts, summons, items, magicAmmo, kindles, steadyAim, board: ownBoard }, t, locale)), waiting)].map((card) => (card.area ? { ...card, area: areaForHost(card.area, cubeStorms) } : card));
     // Their End Turn is in and the move waits on a watcher's stop
     // (turn-hold.ts): the turn takes nothing more but a reaction, and every
     // other card says why, End turn's own included.
@@ -464,7 +465,7 @@ function HandInner({
     }
     const answering = turnAnswering ? turnAnsweringLine(t) : null;
     return answering ? dealt.map((card) => (card.intent.card === "basic" && card.intent.action === "end-turn" ? { ...card, disabled: answering } : card)) : dealt;
-  }, [sheet, turn, reactions, othersReactions, reactionsOnly, spells, trackAmmo, gear, blasts, summons, items, magicAmmo, flurryAims, cubeStorms, kindles, waiting, board, meUserId, turnHeld, turnAnswering, squareLight, t, locale]);
+  }, [sheet, turn, reactions, othersReactions, reactionsOnly, spells, trackAmmo, gear, blasts, summons, items, magicAmmo, flurryAims, cubeStorms, kindles, steadyAim, waiting, board, meUserId, turnHeld, turnAnswering, squareLight, t, locale]);
 
   // Cards that spend one thing (spell slots, ki, superiority dice, gear, the
   // basic actions) gather under one card each (issue 528, hand-groups.ts).

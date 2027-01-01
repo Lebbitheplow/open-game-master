@@ -88,6 +88,11 @@ export function hasFastHands(sheet: CharacterSheet): boolean {
   return holdsFeature(sheet, "fast hands") || (classLevelFor(sheet, "rogue") >= 3 && subclassNamed(sheet.subclass ?? "", "Thief"));
 }
 
+// Steady Aim (rogue 3): hold still for the turn and aim (steady-aim.ts).
+export function holdsSteadyAim(sheet: CharacterSheet): boolean {
+  return holdsFeature(sheet, "steady aim") || classLevelFor(sheet, "rogue") >= 3;
+}
+
 // Thief's Reflexes (Thief 17): two turns in the first round of a fight.
 export function holdsThiefsReflexes(sheet: CharacterSheet): boolean {
   return holdsFeature(sheet, "thief's reflexes") || (classLevelFor(sheet, "rogue") >= 17 && subclassNamed(sheet.subclass ?? "", "Thief"));
