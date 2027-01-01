@@ -13,7 +13,7 @@
 //
 // Pure, no "@/" imports, so a test loads it directly.
 
-const OOC_PREFIX = "(ooc)";
+export const OOC_PREFIX = "(ooc)";
 
 // "@GM" (or "@DM", the older name players still type) as a word, anywhere in
 // the line, any case.

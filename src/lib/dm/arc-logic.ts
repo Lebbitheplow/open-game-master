@@ -85,7 +85,9 @@ export type ArcBeat = {
 // (end_encounter), or anything else, which only the judge can settle.
 export const WAYPOINT_KINDS = ["place", "npc", "item", "objective", "fight", "narrative"] as const;
 export type WaypointKind = (typeof WAYPOINT_KINDS)[number];
-export type Waypoint = { kind: WaypointKind; text: string; done: boolean };
+// `fight`: on a fight step, the fight (an encounter's id) that ticked it, so
+// that one fight is never counted for the fight of a later beat as well.
+export type Waypoint = { kind: WaypointKind; text: string; done: boolean; fight?: string };
 
 export type SubArc = {
   // Server-allocated ("sa1", "sa2", ...); the refresh delta targets these.
@@ -530,6 +532,7 @@ export function normalizeWaypoints(raw: unknown): Waypoint[] {
       kind: (WAYPOINT_KINDS as readonly string[]).includes(kind) ? (kind as WaypointKind) : "narrative",
       text,
       done: fields?.done === true,
+      ...(fields?.done === true && typeof fields.fight === "string" && fields.fight ? { fight: fields.fight.slice(0, 64) } : {}),
     });
     if (out.length >= MAX_WAYPOINTS_PER_BEAT) {
       break;

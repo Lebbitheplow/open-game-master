@@ -79,9 +79,10 @@ import {
   type StoryArc,
   type Waypoint,
 } from "@/lib/dm/arc-logic";
-import { beatGated, lastBeat, markReady, openWaypoints, tickWaypoints } from "@/lib/dm/waypoint-logic";
+import { beatGated, lastBeat, lexicalMatch, markReady, openLeads, openWaypoints, tickWaypoints } from "@/lib/dm/waypoint-logic";
+import type { TableLanguage } from "@/lib/schemas/game-settings-options";
 import { settleRefreshClaims } from "@/lib/dm/beat-judge";
-import { awaitingAnswer, passageLines, playersSpokeSince, playSince } from "@/lib/dm/story-evidence";
+import { awaitingAnswer, passageLines, playersSpokeSince, playSince, toldBefore } from "@/lib/dm/story-evidence";
 import { greatestFight, recordBlock } from "@/lib/dm/recap-record-logic";
 import { stretchRecord, trueToRecord } from "@/lib/dm/recap-record";
 import { actRecord, judgeWaypoints } from "@/lib/dm/waypoint-tick";
@@ -1281,6 +1282,9 @@ async function detailNextAct(campaignId: string, arc: StoryArc): Promise<StoryAr
     .filter(Boolean)
     .join("\n");
   const facts = planFacts(campaignId);
+  // A plan the table overtook left its steps for a reason; they are no leads.
+  const overtaken = arc.saga?.turnedAt !== undefined && arc.saga.turnedAt === Math.max(0, ...listChapters(campaignId).filter((chapter) => chapter.status === "closed").map((chapter) => chapter.index));
+  const leads = overtaken ? [] : openLeads(arc, arc.acts);
   // The saga's last act has to reach its villain (arc-logic.ts
   // applyActDetail writes the fight when the planner will not).
   const finalBoss = lastSketchAct(arc, sketch) ? (arc.saga?.finaleBoss?.name ?? sketch.boss?.name ?? "") : "";
@@ -1290,6 +1294,7 @@ async function detailNextAct(campaignId: string, arc: StoryArc): Promise<StoryAr
       `Current arc:\n${renderArcForPrompt(arc)}`,
       villainLines(arc),
       `The next act's sketch:\n${sketchLines}`,
+      leads.length ? `Left open when the last act ended, for this act's first beat to take up: ${leads.join("; ")}` : "",
       storySoFarBlock(campaignId),
       tableTermsContext(campaignId),
       partyCapabilityContext(campaignId),
@@ -1313,11 +1318,25 @@ async function detailNextAct(campaignId: string, arc: StoryArc): Promise<StoryAr
   if (next === arc) {
     return arc;
   }
+  carryLeads(next, leads, campaign.gameSettings.tableLanguage);
   // The act's side quest goes on the party's log, unless it names what a later
   // act is keeping: what the table was told already is no secret.
   const told = [campaign.title, campaign.description, campaign.theme, ...listChapters(campaignId).map((chapter) => chapter.summary)].join("\n");
   const held = holdSpoilerThreads(next, told, new Set(next.subArcs.filter((subArc) => !had.has(subArc.id)).map((subArc) => subArc.id)));
   return withActDanger(repairPlannedBeats(held, facts, next.acts), facts, next.acts);
+}
+
+// What the last act left undone goes on, whether or not the planner wrote of
+// it: on the new act's first beat, where the GM reads what the table did. A
+// party was sent to sea with the ledger it had hunted for still in the hold
+// (full campaign of 2027-01-01).
+function carryLeads(arc: StoryArc, leads: readonly string[], language: TableLanguage) {
+  const act = arc.beats.filter((beat) => beat.act === arc.acts);
+  const written = act.flatMap((beat) => [beat.text, ...(beat.waypoints ?? []).map((step) => step.text)]);
+  const untold = leads.filter((lead) => !written.some((text) => lexicalMatch(text, lead, language)));
+  if (act[0] && untold.length) {
+    act[0].detail = `Still open from the act before: ${untold.join("; ")}`.slice(0, 200);
+  }
 }
 
 // Who is behind the story and what they are doing while the act is played,
@@ -2074,7 +2093,7 @@ async function writeActRecap(
       const lines = passageLines(parsed.recap.match(/[^.!?。]+[.!?。]+/g)?.slice(0, 6) ?? [parsed.recap], told, campaign, { passageChars: 500, totalChars: 4_000, perStep: 2 });
       parsed.recap = await trueToRecord(campaign, parsed.recap, {
         owed: fights,
-        sources: [known, ended.title, ended.resolution, ...told.map((line) => line.content), ...listSheets(campaignId).map((sheet) => sheet.name)].join("\n"),
+        sources: [known, ended.title, ended.resolution, ...told.map((line) => line.content), ...toldBefore(campaign), ...listSheets(campaignId).map((sheet) => sheet.name)].join("\n"),
         passages: `${known.slice(-5_000)}${lines.length ? `\n\nPassages of the play:\n${lines.join("\n")}` : ""}`,
         proofread: true,
       });

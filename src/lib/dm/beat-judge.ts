@@ -122,10 +122,14 @@ export async function settleRefreshClaims(campaignId: string, arc: StoryArc, del
     console.error(`[arc] campaign ${campaignId}: the refresh's finished beats could not be checked`, error);
   }
   const settled = getCampaignById(campaignId)?.storyArc ?? arc;
+  // A beat this same answer writes anew, or says the story stands in, is one
+  // it still wants played: it once skipped the beat it had just rewritten to
+  // "the party must reach the lower hold", and the act ended there.
+  const wanted = new Set([...delta.beatRewrites.map((rewrite) => rewrite.beat), delta.activeBeat]);
   return {
     ...delta,
     beatsDone: [],
-    beatsSkipped: skipsAllowed(settled, delta.beatsSkipped, actRecord(campaignId, settled).closed.length),
+    beatsSkipped: skipsAllowed(settled, delta.beatsSkipped.filter((number) => !wanted.has(number)), actRecord(campaignId, settled).closed.length),
     subArcUpdates: delta.subArcUpdates.filter((update) => update.status === "active" || !onLog.has(update.id)),
   };
 }

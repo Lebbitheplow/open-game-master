@@ -307,8 +307,14 @@ const detailOf = (part, act, acts, more = {}) =>
   const begun = completeBeat(arc, 1).arc;
   assert.deepEqual(skipsAllowed(begun, [2, 3, 4, 5], 1), [2, 3, 4], "the act's climax stays to be played");
   assert.deepEqual(skipsAllowed(begun, [2, 3], 1), [2, 3]);
-  assert.deepEqual(skipsAllowed(begun, [2, 3, 4, 5], 3), [2, 3, 4, 5], "an act told over three chapters may be let go");
-  assert.deepEqual(skipsAllowed([2, 3].reduce((at, beat) => completeBeat(at, beat).arc, begun), [4, 5], 1), [4, 5], "or one the table played most of");
+  // An act half played, or three chapters long, was let go with its goal still
+  // to reach (full campaign of 2027-01-01): its last beat waits for its steps.
+  const half = [2, 3].reduce((at, beat) => completeBeat(at, beat).arc, begun);
+  assert.deepEqual(skipsAllowed(begun, [2, 3, 4, 5], 3), [2, 3, 4], "the act's goal is open");
+  assert.deepEqual(skipsAllowed(half, [4, 5], 1), [4]);
+  const reached = (from) => ({ ...from, beats: from.beats.map((beat, at) => (at === 4 ? { ...beat, waypoints: beat.waypoints.map((step) => ({ ...step, done: true })) } : beat)) });
+  assert.deepEqual(skipsAllowed(reached(begun), [2, 3, 4, 5], 3), [2, 3, 4, 5], "an act told over three chapters may be let go once its goal is reached");
+  assert.deepEqual(skipsAllowed(reached(half), [4, 5], 1), [4, 5], "or one the table played most of");
 
   // Beats with nothing to show closed on the GM's word, and thin acts were taken as they came.
   const facts = { heroes: [], gone: [], held: [], company: [], fights: true, language: "english" };

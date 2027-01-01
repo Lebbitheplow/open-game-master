@@ -1,10 +1,11 @@
 import { campaignSeats, getCampaignById, latestSeq, setStoryArc } from "@/lib/db/campaigns";
 import { tickedObjective } from "@/lib/dm/binder-tools";
 import { getOpenChapter, listChapters } from "@/lib/db/chapters";
-import { getActiveEncounter, slainFoeNames } from "@/lib/db/encounters";
-import { getLocationByName } from "@/lib/db/locations";
+import { getActiveEncounter, getLatestEndedEncounter, slainFoeNames } from "@/lib/db/encounters";
+import { getLocationByName, listLocations } from "@/lib/db/locations";
 import { getNpcByName, listNpcs } from "@/lib/db/npcs";
 import { listSheets } from "@/lib/db/sheets";
+import { stems } from "@/lib/language/language";
 import { textKey } from "@/lib/language/text-logic";
 import { publishEphemeral } from "@/lib/events";
 import { hasHumanDm, narratorIsAi } from "@/lib/dm/viewer";
@@ -22,6 +23,7 @@ import {
   markReady,
   matchSignal,
   openActBeats,
+  placeFitsStep,
   setWaypointDone,
   signalFromToolCall,
   taggedWaypoint,
@@ -29,9 +31,10 @@ import {
   tickedOut,
   type WaypointSignal,
 } from "@/lib/dm/waypoint-logic";
-import { parseClaims, stepUnproven, type StoryRecord } from "@/lib/dm/story-evidence-logic";
-import { awaitingAnswer, passageLines as linesForSteps, playersSpokeSince, playSince, storyPlaces, storyRecord } from "@/lib/dm/story-evidence";
+import { fightShown, parseClaims, peopleNamedIn, stepUnproven, type StepClaim, type StoryRecord } from "@/lib/dm/story-evidence-logic";
+import { awaitingAnswer, passageLines as linesForSteps, peopleOnRecord, placesWithin, playersSpokeSince, playSince, storyPlaces, storyRecord } from "@/lib/dm/story-evidence";
 import { mergedCallText } from "@/lib/dm/tool-merge-logic";
+import { unnumbered } from "@/lib/dm/encounter-logic";
 import { GUESS_IS_NOT_EVENT } from "@/lib/dm/fact-logic";
 
 // Ticking the waypoints of the act in play (issue #31). Two sources, in order
@@ -77,7 +80,7 @@ export async function tickWaypointsFromCalls(
   if (!matched.size) {
     return [];
   }
-  return applyTicks(campaignId, campaign.storyArc, matched);
+  return applyTicks(campaignId, campaign.storyArc, matched, () => fightAtHand(campaignId));
 }
 
 type TickExtra = { enemyNames?: string[]; accepted?: ReadonlySet<ToolCall>; refused?: ReadonlySet<ToolCall> };
@@ -112,6 +115,89 @@ function elsewhere(campaignId: string, tool: string, signal: WaypointSignal): bo
   return Boolean(at) && !storyPlaces(campaignId).some((place) => [...place.names, ...place.within].some((name) => textKey(name) === textKey(at!.name)));
 }
 
+// Whether a tagged call is about the thing its step names, and not only of
+// its kind. A place has to be the step's own (waypoint-logic.ts
+// placeFitsStep); a step that names somebody on record is that person's; a
+// thing shares a word with its step. A fight, and a person nobody has on
+// record, is the GM's word.
+function tagFits(campaign: Campaign, step: Waypoint, signal: WaypointSignal, rawArguments: string): boolean {
+  const language = campaign.gameSettings.tableLanguage;
+  if (step.kind === "place") {
+    const places = listLocations(campaign.id);
+    return signal.names.some((name) => {
+      const place = getLocationByName(campaign.id, name);
+      const args = argsOf(rawArguments);
+      const told = ["description", "layoutDescription"].map((key) => args[key]).filter((text) => typeof text === "string");
+      return placeFitsStep(step.text, { names: [name, ...(place ? [place.name, ...place.aliases] : [])], within: place ? placesWithin(places, place) : [], told: [place?.layoutDescription ?? "", ...told].join(" ") }, language);
+    });
+  }
+  if (step.kind === "npc") {
+    const meant = peopleNamedIn(step.text, { people: peopleOnRecord(campaign.id), language });
+    return !meant.length || signal.names.some((name) => meant.some((person) => person.names.some((known) => textKey(known) === textKey(name))) || lexicalMatch(step.text, name, language));
+  }
+  if (step.kind === "item") {
+    const wanted = new Set(stems(step.text, language));
+    return signal.names.some((name) => stems(name, language).some((stem) => wanted.has(stem)));
+  }
+  return true;
+}
+
+function argsOf(rawArguments: string): Record<string, unknown> {
+  try {
+    return (JSON.parse(rawArguments || "{}") ?? {}) as Record<string, unknown>;
+  } catch {
+    return {};
+  }
+}
+
+// What a call is told when its `waypoint` tag named a step it is not about:
+// which step that is, and that it waits. Null when the tag fits, or there is
+// none. `mark`: the beats as they stood before the reply's calls.
+export function tagNote(campaignId: string, mark: BeatMark, call: ToolCall): string | null {
+  const campaign = getCampaignById(campaignId);
+  const now = mark?.find(({ beat }) => beat.status === "active");
+  const ran = mergedCallText(call.name, call.rawArguments);
+  const tagged = now ? taggedWaypoint(now.beat, ran.name, ran.rawArguments) : null;
+  const signal = tagged === null ? null : signalFromToolCall(ran.name, ran.rawArguments);
+  const step = tagged === null ? null : now!.beat.waypoints![tagged];
+  if (!campaign || !narratorIsAi(campaign.gameSettings.dmMode) || !signal || !step || tagFits(campaign, step, signal, ran.rawArguments)) {
+    return null;
+  }
+  return `Step ${tagged! + 1} is "${step.text}", and ${signal.names.join(", ")} is not that, so the step stays open. Tag it on the call that gets there.`;
+}
+
+// The fight the calls of this reply are ending, or have just ended.
+const fightAtHand = (campaignId: string) => (getActiveEncounter(campaignId) ?? getLatestEndedEncounter(campaignId))?.id ?? "";
+
+// The steps a won fight ticks. It is the fight of one beat: the nearest whose
+// steps its foes match, or the one the tag names. A deck crew put down for
+// one beat is not the fight the beat after it asks for, and one fight had
+// counted for both (full campaign of 2027-01-01). Inside that beat every step
+// takes a foe of its own. Asked again once the fight is counted, it answers
+// with what it ticked.
+function fightSteps(campaign: Campaign, beats: readonly OpenBeat[], signal: WaypointSignal, tagged: { number: number; index: number } | null, fight: string): Array<{ number: number; index: number }> {
+  const counted = (getCampaignById(campaign.id)?.storyArc?.beats ?? []).flatMap((beat, at) => (beat.waypoints ?? []).flatMap((step, index) => (fight && step.fight === fight ? [{ number: at + 1, index }] : [])));
+  if (counted.length) {
+    return counted;
+  }
+  const language = campaign.gameSettings.tableLanguage;
+  // Three deck hands are one foe here, by whatever number each goes.
+  const kind = (name: string) => textKey(unnumbered(name).base);
+  for (const { beat, number } of tagged ? beats.filter((entry) => entry.number === tagged.number) : beats) {
+    const spent = new Set<string>();
+    const steps = matchSignal(beat, signal, language).filter((index) => {
+      const own = signal.names.filter((name) => !spent.has(kind(name)) && lexicalMatch(beat.waypoints![index].text, name, language));
+      own.forEach((name) => spent.add(kind(name)));
+      return own.length > 0 || index === tagged?.index;
+    });
+    const all = tagged && !steps.includes(tagged.index) ? [tagged.index, ...steps] : steps;
+    if (all.length) {
+      return all.map((index) => ({ number, index }));
+    }
+  }
+  return [];
+}
+
 // The open waypoints of `beats` the calls satisfy. A `waypoint` tag names a
 // step of the [NOW] beat, the only checklist the DM is shown in full; a name
 // ticks whichever beat of the act lists it.
@@ -126,13 +212,20 @@ function matchCalls(campaign: Campaign, beats: readonly OpenBeat[], calls: ToolC
     // Read under the names it ran by: a retired tool, an older argument name.
     const ran = mergedCallText(call.name, call.rawArguments);
     const tagged = now && extra.accepted?.has(call) ? taggedWaypoint(now.beat, ran.name, ran.rawArguments) : null;
-    if (now && tagged !== null) {
-      addTick(matched, now.number, tagged);
-    }
     const signal = signalFromToolCall(ran.name, ran.rawArguments, {
       enemyNames: extra.enemyNames,
       objectiveText: ran.name === "tick_objective" ? objectiveText(campaign.id, ran.rawArguments) : undefined,
     });
+    if (ran.name === "end_encounter") {
+      const own = now && tagged !== null ? { number: now.number, index: tagged } : null;
+      for (const { number, index } of fightSteps(campaign, beats, signal ?? { kind: "fight", names: [] }, own, fightAtHand(campaign.id))) {
+        addTick(matched, number, index);
+      }
+      continue;
+    }
+    if (now && tagged !== null && (!signal || tagFits(campaign, now.beat.waypoints![tagged], signal, ran.rawArguments))) {
+      addTick(matched, now.number, tagged);
+    }
     if (signal && !elsewhere(campaign.id, ran.name, signal)) {
       // Writing somebody down is not meeting them. The [NOW] beat takes the
       // GM's word for it, since that is the scene being played; a beat ahead
@@ -220,11 +313,12 @@ function objectiveText(campaignId: string, rawArguments: string): string | undef
   }
 }
 
-function applyTicks(campaignId: string, arc: StoryArc, ticks: Ticks): string[] {
+// `fightOf`: the fight a fight step is ticked by, kept on the step.
+function applyTicks(campaignId: string, arc: StoryArc, ticks: Ticks, fightOf: (beat: number, index: number) => string): string[] {
   let next = arc;
   const ticked: string[] = [];
   for (const [beatNumber, indexes] of ticks) {
-    const after = tickWaypoints(next, beatNumber, [...indexes]);
+    const after = [...indexes].reduce((now, index) => tickWaypoints(now, beatNumber, [index], fightOf(beatNumber, index)), next);
     if (after === next) {
       continue;
     }
@@ -410,7 +504,44 @@ export function waypointJudgeRequest(campaign: Campaign, arc: StoryArc): { steps
   ]
     .filter(Boolean)
     .join("\n\n");
-  return { steps, user, record: storyRecord(campaign, play, since) };
+  return { steps, user, record: storyRecord(campaign, play, since, arc) };
+}
+
+// The judge's claims, each with what is missing before it counts (null when
+// nothing is). Read in the order of the plan, since what one step is proved
+// by is not there for the next beat's: a fight is the fight of one beat, and
+// one line of the play tells of one find. "A second survey page" and "the
+// survey pages recovered from the hold" were both given the same slate (full
+// campaign of 2027-01-01).
+export function provenClaims(claims: readonly StepClaim[], steps: readonly OpenStep[], record: StoryRecord): Array<{ step: OpenStep; missing: string | null; fight: string }> {
+  const spent = new Map(record.fights.flatMap((fight) => (fight.beat ? [[fight.id, fight.beat] as const] : [])));
+  const finds = new Map<string, number>();
+  return [...claims]
+    .sort((a, b) => a.at - b.at)
+    .map((claim) => {
+      const step = steps[claim.at];
+      const { kind, text } = step.waypoint;
+      const free = record.fights.filter((fight) => (spent.get(fight.id) ?? step.number) === step.number);
+      const missing = stepUnproven({ kind, text, beat: step.beat.text }, claim.quote, kind === "fight" ? { ...record, beaten: free.flatMap((fight) => fight.beaten) } : record);
+      if (kind === "fight") {
+        const fight = fightShown(text, claim.quote, record);
+        if (fight && (spent.get(fight.id) ?? step.number) !== step.number) {
+          return { step, missing: "counted for another beat", fight: "" };
+        }
+        if (fight && missing === null) {
+          spent.set(fight.id, step.number);
+        }
+        return { step, missing, fight: missing === null ? (fight?.id ?? "") : "" };
+      }
+      const line = kind === "item" && missing === null ? textKey(claim.quote) : "";
+      if (line && (finds.get(line) ?? step.number) !== step.number) {
+        return { step, missing: "counted for another beat", fight: "" };
+      }
+      if (line) {
+        finds.set(line, step.number);
+      }
+      return { step, missing, fight: "" };
+    });
 }
 
 // The backstop: one small call that reads the act's record and ticks
@@ -443,11 +574,8 @@ export async function judgeWaypoints(campaignId: string, options: { answering?: 
     }
     const raw = stripReasoningArtifacts(typeof message?.content === "string" ? message.content : "");
     // What it names is a claim until the record or its own quote proves it.
-    const claims = parseClaims(raw, asked.steps.length).map((claim) => {
-      const step = asked.steps[claim.at];
-      return { step, missing: stepUnproven({ kind: step.waypoint.kind, text: step.waypoint.text, beat: step.beat.text }, claim.quote, { ...asked.record, answering: options.answering }) };
-    });
-    const picked = claims.filter((claim) => claim.missing === null).map((claim) => claim.step);
+    const claims = provenClaims(parseClaims(raw, asked.steps.length), asked.steps, { ...asked.record, answering: options.answering });
+    const picked = claims.filter((claim) => claim.missing === null);
     if (process.env.DM_DEBUG) {
       console.log(`[dm-debug] waypoint judge: ${raw.slice(0, 40)} -> ${claims.map(({ step, missing }) => `${step.number}.${step.index + 1}${missing ? ` (${missing})` : ""}`).join(", ") || "none"}`);
     }
@@ -461,13 +589,15 @@ export async function judgeWaypoints(campaignId: string, options: { answering?: 
       return [];
     }
     const ticks: Ticks = new Map();
-    for (const step of picked) {
+    const fights = new Map<string, string>();
+    for (const { step, fight } of picked) {
       // By its words, not its place in a list that may have moved.
       if (arc.beats[step.number - 1]?.waypoints?.[step.index]?.text === step.waypoint.text) {
         addTick(ticks, step.number, step.index);
+        fights.set(`${step.number}.${step.index}`, fight);
       }
     }
-    return applyTicks(campaignId, arc, ticks);
+    return applyTicks(campaignId, arc, ticks, (number, index) => fights.get(`${number}.${index}`) ?? "");
   } catch {
     return [];
   }

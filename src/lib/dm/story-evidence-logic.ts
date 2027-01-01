@@ -22,23 +22,28 @@ import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import type { WaypointKind } from "./arc-logic.ts";
 import { parseJsonLeniently } from "./lenient-json.ts";
 import { closingQuestion } from "./narration-tidy-logic.ts";
+import { saysAbsent } from "./story-words.ts";
 import { lexicalMatch } from "./waypoint-logic.ts";
 
-export type PlayLine = { seq: number; who: "GM" | "Player"; content: string };
+// `at`: when it was written, for a claim that only counts from a moment on.
+export type PlayLine = { seq: number; who: "GM" | "Player"; content: string; at?: string };
 
 // ---- what a model claims ----
 
 // A listed step (by its place in the list, from 0) and the words given for it.
-export type StepClaim = { at: number; quote: string };
+// `answer`: what the story gave for everything the step asks, where the judge
+// was asked for it; absent from a reply that left the field out.
+export type StepClaim = { at: number; quote: string; answer?: string };
 
 const NUMBER_KEYS = ["step", "number", "n", "id"];
 const QUOTE_KEYS = ["quote", "evidence", "words"];
+const ANSWER_KEY = "answer";
 
 function claimsIn(value: unknown, count: number): StepClaim[] {
-  const claim = (number: unknown, quote: unknown): StepClaim[] => {
+  const claim = (number: unknown, quote: unknown, answer?: unknown): StepClaim[] => {
     const at = typeof number === "string" && /^\d+$/.test(number.trim()) ? Number(number) : number;
     return typeof at === "number" && Number.isInteger(at) && at >= 1 && at <= count
-      ? [{ at: at - 1, quote: typeof quote === "string" ? quote.trim() : "" }]
+      ? [{ at: at - 1, quote: typeof quote === "string" ? quote.trim() : "", ...(answer !== undefined ? { answer: typeof answer === "string" ? answer.trim() : "" } : {}) }]
       : [];
   };
   if (Array.isArray(value)) {
@@ -46,7 +51,7 @@ function claimsIn(value: unknown, count: number): StepClaim[] {
       if (entry && typeof entry === "object" && !Array.isArray(entry)) {
         const record = entry as Record<string, unknown>;
         const number = NUMBER_KEYS.map((key) => record[key]).find((found) => found !== undefined);
-        return claim(number, QUOTE_KEYS.map((key) => record[key]).find((found) => typeof found === "string"));
+        return claim(number, QUOTE_KEYS.map((key) => record[key]).find((found) => typeof found === "string"), record[ANSWER_KEY]);
       }
       return claim(entry, "");
     });
@@ -104,7 +109,7 @@ export function jsonValues(text: string): unknown[] {
 // Read strictly, one such line threw the whole answer away, and with it every
 // step it proved. The marks inside a copied line are escaped here; a line that
 // already reads as JSON is left as it is.
-const COPIED = /("(?:quote|antagonistQuote|stakesQuote|evidence|words|wrong|shown)"\s*:\s*)"([\s\S]*?)"(?=\s*(?:\}|,\s*"\w+"\s*:))/g;
+const COPIED = /("(?:quote|antagonistQuote|stakesQuote|evidence|words|wrong|shown|answer)"\s*:\s*)"([\s\S]*?)"(?=\s*(?:\}|,\s*"\w+"\s*:))/g;
 export function mendCopiedLines(text: string): string {
   return text.replace(COPIED, (whole, key: string, line: string) => {
     try {
@@ -223,6 +228,10 @@ export type StoryRecord = {
   held: readonly string[];
   // Foes a finished fight of this stretch put down or drove off.
   beaten: readonly string[];
+  // The fights finished in this stretch, each with the time it was told in,
+  // where it was fought and whom against. `beat`: the beat of the plan it has
+  // been counted for, 0 for none.
+  fights: ReadonlyArray<{ id: string; from: string; to: string; place: string; foes: readonly string[]; beaten: readonly string[]; beat: number }>;
   // The GM is reporting the beat right now (complete_beat): its reply is the
   // answer to the players' last posts, though it is not in the play yet.
   answering?: boolean;
@@ -230,12 +239,15 @@ export type StoryRecord = {
   // the map, so their telling that it came somewhere counts as the record does;
   // and the players may never post, so their telling on is the answer.
   spoken?: boolean;
+  // What was written before play began and may be told again in it: the
+  // premise, the prologue, the heroes' histories.
+  before?: readonly string[];
   // When the stretch being judged began.
   since: string;
   language: TableLanguage;
 };
 
-export type Unproven = "no quote" | "not in the play" | "about something else" | "only asked" | "only wanted" | "not answered" | "not there" | "not met";
+export type Unproven = "no quote" | "told before play" | "said to be missing" | "no answer" | "not in the play" | "about something else" | "only asked" | "only wanted" | "not answered" | "not there" | "not met";
 
 // The part of a step that names the thing, before its first aside.
 const head = (text: string) => text.split(/[,;:(\u2013\u2014]|\s-\s/)[0];
@@ -289,8 +301,36 @@ function placeProven(step: { text: string; beat?: string }, quoted: string, reco
   });
 }
 
-function peopleNamedIn(text: string, record: StoryRecord) {
+export function peopleNamedIn(text: string, record: Pick<StoryRecord, "people" | "language">) {
   return record.people.filter((person) => person.names.some((name) => lexicalMatch(head(text), name, record.language)));
+}
+
+type Fight = StoryRecord["fights"][number];
+const toldIn = (fight: Fight, line: PlayLine | undefined) => Boolean(line?.at) && line!.at! >= fight.from && line!.at! <= fight.to;
+
+// The fight a claim about a fight step stands on: the one its line was told
+// in, or, with no line found, the one whose foes the step names.
+export function fightShown(step: string, quote: string, record: StoryRecord): Fight | null {
+  const line = (quote ? findQuote(quote, record.play) : null)?.line;
+  const beats = (fight: Fight) => fight.beaten.some((name) => lexicalMatch(step, name, record.language));
+  return record.fights.find((fight) => toldIn(fight, line)) ?? record.fights.find((fight) => !fight.beat && beats(fight)) ?? record.fights.find(beats) ?? null;
+}
+
+// Whether the party fought at the place a step names. Nobody is moved onto
+// the deck of a ship whose crew boards them: the party stood on record at the
+// anchorage through three hundred lines of a fight on the Grey Passage's deck
+// (full campaign of 2027-01-01). The line has to be told in the fight and say
+// half of the place's name itself; who was fought, and where the board was
+// drawn, may say the rest.
+function foughtThere(step: string, found: FoundQuote | null, record: StoryRecord): boolean {
+  const fight = found && !found.asked && found.line.who === "GM" ? record.fights.find((entry) => toldIn(entry, found.line)) : undefined;
+  const wanted = [...new Set(stems(head(step), record.language))];
+  if (!fight || wanted.length < 2) {
+    return false;
+  }
+  const said = new Set(stems(found!.passage, record.language));
+  const known = new Set([...said, ...[fight.place, ...fight.foes].flatMap((name) => stems(name, record.language))]);
+  return wanted.filter((stem) => said.has(stem)).length * 2 >= wanted.length && wanted.every((stem) => known.has(stem));
 }
 
 // Whether the line answers for the claim by itself, whatever it is about.
@@ -303,6 +343,9 @@ function quoteStands(found: FoundQuote | null, quote: string, kind: WaypointKind
   }
   if (found.asked) {
     return "only asked";
+  }
+  if (retold(quote, record.before ?? [], record.language)) {
+    return "told before play";
   }
   const told = kind === "narrative" || kind === "objective";
   if (found.line.who === "Player") {
@@ -332,6 +375,43 @@ function quoteStands(found: FoundQuote | null, quote: string, kind: WaypointKind
   return speaksOf(found.passage, about, record.language, beat) ? null : "about something else";
 }
 
+// Whether a passage only tells again what was written before play began. The
+// guild's "one captain refused an order to fire on a grain boat, and people
+// still say which boat that was" is Hedda's own history out of a stranger's
+// mouth; it closed the quest to learn who gave the order (full campaign of
+// 2027-01-01). Most of the words of each of its sentences stand in two
+// sentences running of one such text, whoever says them and in whatever
+// order; a sentence too short to tell ("He scratches his chin") is passed over.
+const RETOLD_WORDS = 6;
+const RETOLD_SHARE = 0.7;
+export function retold(quote: string, before: readonly string[], language: TableLanguage): boolean {
+  const pairs = before.flatMap((text) => {
+    const told = sentencesOf(text).map((sentence) => stems(sentence, language));
+    return told.map((own, at) => new Set([...own, ...(told[at + 1] ?? [])]));
+  });
+  const old = (said: readonly string[]) => pairs.some((near) => said.filter((stem) => near.has(stem)).length >= said.length * RETOLD_SHARE);
+  const long = (text: string) => [...new Set(stems(text, language))];
+  const whole = long(quote);
+  const sentences = sentencesOf(quote).map(long).filter((said) => said.length >= RETOLD_WORDS);
+  return (whole.length >= RETOLD_WORDS && old(whole)) || (sentences.length > 0 && sentences.every(old));
+}
+
+// Whether the quoted words say the thing is not there: the clause of them
+// that speaks of the step, or a short one right after it ("She goes through
+// the coat for the orders, but the search comes up empty"). A clause with a
+// thing of its own tells of that thing: "the ledger lies under the boards, and
+// the lamp oil is gone from the shelf" is a ledger found.
+const SHORT_CLAUSE = 3;
+function toldMissing(quote: string, about: string, language: TableLanguage): boolean {
+  if (saysAbsent(about, language)) {
+    return false;
+  }
+  const want = new Set(stems(about, language));
+  const clauses = quote.split(/[,;:.!?…？؟\n\u2013\u2014]+/).map((text) => ({ text, said: stems(text, language) })).filter((clause) => clause.said.length || clause.text.trim());
+  const speaks = (at: number) => Boolean(clauses[at]?.said.some((stem) => want.has(stem)));
+  return clauses.some(({ text, said }, at) => saysAbsent(text, language) && (speaks(at) || (said.length <= SHORT_CLAUSE && speaks(at - 1))));
+}
+
 // What is missing before a step counts as done, or null when it is proved.
 export function stepUnproven(step: { kind: WaypointKind; text: string; beat?: string }, quote: string, record: StoryRecord): Unproven | null {
   const { language } = record;
@@ -344,7 +424,7 @@ export function stepUnproven(step: { kind: WaypointKind; text: string; beat?: st
   }
   if (step.kind === "place") {
     const stands = found && !found.asked && found.line.who === "GM" ? found.passage : "";
-    return placeProven(step, stands, record) || (record.spoken && quoteStands(found, quote, "place", step.text, step.beat ?? "", record) === null) ? null : "not there";
+    return placeProven(step, stands, record) || foughtThere(step.text, found, record) || (record.spoken && quoteStands(found, quote, "place", step.text, step.beat ?? "", record) === null) ? null : "not there";
   }
   if (step.kind === "npc") {
     const people = peopleNamedIn(step.text, record);
@@ -355,7 +435,7 @@ export function stepUnproven(step: { kind: WaypointKind; text: string; beat?: st
       return null;
     }
   }
-  return quoteStands(found, quote, step.kind, step.text, step.beat ?? "", record);
+  return quoteStands(found, quote, step.kind, step.text, step.beat ?? "", record) ?? (step.kind === "item" && toldMissing(quote, step.text, language) ? "said to be missing" : null);
 }
 
 // The same rule for a thing written as one sentence with no kind, a quest's
@@ -372,13 +452,33 @@ export function objectiveUnproven(objective: string, quote: string, record: Stor
   return null;
 }
 
+// Whether a quest's step is finished: by words of the play written since the
+// quest was made (`record.play` holds no others), and by the answer itself.
+// "Find out where they were shipped and what they are for" closed on "they are
+// on that ship, and whatever he wants them for, it is not the tide". The
+// answer has to say something the step does not say itself, and the story has
+// to have said it. A reply without the field is read by its quote alone, which
+// then has to bring that something.
+const ANSWER_SHARE = 0.5;
+export function questUnproven(objective: string, claim: Pick<StepClaim, "quote" | "answer">, record: StoryRecord, unseen: readonly string[]): Unproven | null {
+  const { language } = record;
+  const missing = objectiveUnproven(objective, claim.quote, record, unseen) ?? (toldMissing(claim.quote, objective, language) ? "said to be missing" : null);
+  if (missing) {
+    return missing;
+  }
+  const asked = new Set(stems(objective, language));
+  const fresh = [...new Set(stems(claim.answer ?? claim.quote, language))].filter((stem) => !asked.has(stem));
+  const told = new Set(record.play.flatMap((line) => stems(line.content, language)));
+  return fresh.length && fresh.filter((stem) => told.has(stem)).length >= fresh.length * ANSWER_SHARE ? null : "no answer";
+}
+
 // Whether a line bears out what the course check says of the plan (arc.ts
 // checkCourse): the antagonist beaten, the stakes settled, an act ahead done
 // with. Any of these can end an act, or the story, on the spot, and they were
 // taken at a small model's bare word. The line has to stand in the GM's own
 // telling, not as a question, and speak of the one it is given for: by a name
 // (`names`), or by two of the words of what the plan says of it (`about`).
-export function courseUnproven(claim: { about: string; names: readonly string[] }, quote: string, record: Pick<StoryRecord, "play" | "language">): Unproven | null {
+export function courseUnproven(claim: { about: string; names: readonly string[] }, quote: string, record: Pick<StoryRecord, "play" | "language" | "before">): Unproven | null {
   if (!quote) {
     return "no quote";
   }
@@ -391,6 +491,9 @@ export function courseUnproven(claim: { about: string; names: readonly string[] 
   }
   if (found.line.who === "Player") {
     return "only wanted";
+  }
+  if (retold(quote, record.before ?? [], record.language)) {
+    return "told before play";
   }
   return claim.names.some((name) => containsPhrase(found.passage, name)) || speaksOf(found.passage, claim.about, record.language) ? null : "about something else";
 }

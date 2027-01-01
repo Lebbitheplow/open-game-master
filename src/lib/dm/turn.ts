@@ -149,7 +149,7 @@ import { castAsked } from "@/lib/dm/cast-asked";
 import { takeBackItemCast } from "@/lib/dm/item-use";
 import { drawStopsCast, intentAnswered, intentCorrection, isStoredCast, returnedCardNote, unresolvedCards } from "@/lib/dm/intent-logic";
 import { claimBeat } from "@/lib/dm/arc";
-import { markActiveBeat, settleEarlyTicks, tickWaypointsFromCalls } from "@/lib/dm/waypoint-tick";
+import { markActiveBeat, settleEarlyTicks, tagNote, tickWaypointsFromCalls } from "@/lib/dm/waypoint-tick";
 import { settleQuestPay } from "@/lib/dm/quest-reward";
 import { enforceEngineBoundary, foughtThisTurn } from "@/lib/dm/narration-guard";
 import { noteUnstartedFight, settleFightTold } from "@/lib/dm/fight-told";
@@ -788,7 +788,8 @@ async function runHeldCalls(context: TurnContext, turn: DmTurn, watcherId: strin
     const left = "error" in outcome ? null : leftAfter(leftBefore, turnLeft(campaignId));
     // A save Flash of Genius or Favored by the Gods answered: the line says which.
     const helpKey = stop.power === "chronal_shift" ? "chronalShift" : "savedWith";
-    const told = { ...outcome, ...(portent ? { portent } : {}), ...(chronalShift ? { [helpKey]: chronalShift } : {}), ...(happened.length ? { fightEvents: firedEventsNote(happened) } : {}), ...(reactedFirst ? { reactedFirst } : {}), ...(left ? { leftThisTurn: left } : {}) };
+    const step = "error" in outcome ? null : tagNote(campaignId, beatBefore, credited);
+    const told = { ...outcome, ...(step ? { step } : {}), ...(portent ? { portent } : {}), ...(chronalShift ? { [helpKey]: chronalShift } : {}), ...(happened.length ? { fightEvents: firedEventsNote(happened) } : {}), ...(reactedFirst ? { reactedFirst } : {}), ...(left ? { leftThisTurn: left } : {}) };
     reactedFirst = null;
     turn.conversation.push({ role: "tool", ...(toolCall.id ? { tool_call_id: toolCall.id } : {}), content: JSON.stringify(told) });
     saveDmTurn(turn);
@@ -2977,10 +2978,12 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // before the first hero, no hero's card counts yet (turn-owner.ts).
       const opening = fightOpened ? turnOwner(fightOpened) : null;
       const queued = opening ? cardsAtFightStart(cards, opening.enemies.length ? { kind: "enemy", name: ENEMY_TURN_NAME } : opening.next) : null;
+      // Its `waypoint` tag named a step it is not about (waypoint-tick.ts).
+      const step = "error" in outcome ? null : tagNote(campaignId, beatBefore, toolCall);
       turn.conversation.push({
         role: "tool",
         ...(toolCall.id ? { tool_call_id: toolCall.id } : {}),
-        content: JSON.stringify({ ...told, ...(left ? { leftThisTurn: left } : {}), ...(queued ? { cards: queued } : {}), ...(happened.length ? { fightEvents: firedEventsNote(happened) } : {}) }),
+        content: JSON.stringify({ ...told, ...(step ? { step } : {}), ...(left ? { leftThisTurn: left } : {}), ...(queued ? { cards: queued } : {}), ...(happened.length ? { fightEvents: firedEventsNote(happened) } : {}) }),
       });
     }
 

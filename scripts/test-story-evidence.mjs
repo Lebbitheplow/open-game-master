@@ -19,7 +19,7 @@ function test(name, fn) {
 
 const gm = (seq, content) => ({ seq, who: "GM", content });
 const player = (seq, content) => ({ seq, who: "Player", content });
-const record = (parts = {}) => ({ play: [], places: [], people: [], held: [], beaten: [], since: "2026-12-28T10", language: "english", ...parts });
+const record = (parts = {}) => ({ play: [], places: [], people: [], held: [], beaten: [], fights: [], since: "2026-12-28T10", language: "english", ...parts });
 const place = (name, ...within) => ({ names: [name], within });
 
 // ---- the run's lines ---------------------------------------------------------------------

@@ -72,7 +72,10 @@ export function lastBeat(arc: StoryArc): number | null {
 // misreading. Its skips stand while something of the act is left to play, and
 // they may end the act only where the table has played it: half its beats
 // done, or this many chapters of it told. Otherwise the act's last open beat,
-// its climax, stays. The saga's last beat is never skipped here.
+// its climax, stays, and so it does while it has steps nobody has taken: an
+// act was ended by the skip of the beat that held its goal, in the answer that
+// had just written that beat anew (full campaign of 2027-01-01). The saga's
+// last beat is never skipped here.
 const CHAPTERS_OF_AN_ACT = 3;
 export function skipsAllowed(arc: StoryArc, skips: readonly number[], chaptersOfAct: number): number[] {
   const open = new Set(arc.beats.flatMap((beat, index) => (beat.status === "active" || beat.status === "pending" ? [index + 1] : [])));
@@ -83,13 +86,24 @@ export function skipsAllowed(arc: StoryArc, skips: readonly number[], chaptersOf
   const left = [...open].filter((number) => !asked.includes(number));
   const finale = Boolean(arc.saga) && !nextSketchAct(arc);
   const keep = new Set<number>();
-  if (!played && !left.some((number) => arc.beats[number - 1].act === act)) {
-    keep.add(Math.max(...asked.filter((number) => arc.beats[number - 1].act === act)));
+  const last = Math.max(0, ...asked.filter((number) => arc.beats[number - 1].act === act));
+  if (last && !left.some((number) => arc.beats[number - 1].act === act) && (!played || beatGated(arc.beats[last - 1]))) {
+    keep.add(last);
   }
   if (finale && !left.length) {
     keep.add(Math.max(...asked));
   }
   return asked.filter((number) => !keep.has(number));
+}
+
+// The steps an act was ended without: those of its beats that were let go
+// with something still to do in them. The next act's first beat takes them up.
+const LEADS = 3;
+export function openLeads(arc: StoryArc, act: number): string[] {
+  return arc.beats
+    .filter((beat) => beat.act === act && beat.status === "skipped")
+    .flatMap((beat) => openWaypoints(beat).map((waypoint) => waypoint.text))
+    .slice(-LEADS);
 }
 
 // Marks the line by which everything in a beat had been told.
@@ -341,15 +355,37 @@ export function taggedWaypoint(beat: ArcBeat, toolName: string, rawArguments: st
   return waypoint && !waypoint.done && waypoint.kind === kind ? tag - 1 : null;
 }
 
+// Whether a place is the one a step means, by more than the kind of step a
+// tag named: a move to the mooring basin, tagged as the step for the Salted
+// Keel tavern, ticked the tavern (full campaign of 2027-01-01). One of the
+// place's own names shares a word with the step, or the step is the bigger
+// place it lies in, or what was written of it holds most of the rest. The
+// bigger place's name alone settles nothing: both lie in the same town.
+export function placeFitsStep(step: string, place: { names: readonly string[]; within: readonly string[]; told: string }, language: TableLanguage): boolean {
+  const wanted = new Set(stems(step, language));
+  const parents = new Set(place.within.flatMap((name) => stems(name, language)));
+  const own = place.names.flatMap((name) => stems(name, language));
+  if (own.some((stem) => wanted.has(stem) && !parents.has(stem)) || place.names.some((name) => lexicalMatch(step, name, language))) {
+    return true;
+  }
+  const rest = [...wanted].filter((stem) => !parents.has(stem));
+  // "Reach Oakhollow": one word more than the bigger place's own name.
+  if (rest.length <= 1 && place.within.some((name) => lexicalMatch(step, name, language))) {
+    return true;
+  }
+  const told = new Set(stems(place.told, language));
+  return rest.length > 0 && rest.filter((stem) => told.has(stem)).length * 2 > rest.length;
+}
+
 // Records ticks on one beat. Out-of-range or already-done indexes are
 // ignored, so a stale tick can never throw a turn.
-export function tickWaypoints(arc: StoryArc, beatNumber: number, indexes: number[]): StoryArc {
+export function tickWaypoints(arc: StoryArc, beatNumber: number, indexes: number[], fight = ""): StoryArc {
   const beat = arc.beats[beatNumber - 1];
   if (!beat?.waypoints || !indexes.length) {
     return arc;
   }
   const waypoints = beat.waypoints.map((waypoint, index) =>
-    indexes.includes(index) && !waypoint.done ? { ...waypoint, done: true } : waypoint,
+    indexes.includes(index) && !waypoint.done ? { ...waypoint, done: true, ...(fight && waypoint.kind === "fight" ? { fight } : {}) } : waypoint,
   );
   if (waypoints.every((waypoint, index) => waypoint === beat.waypoints![index])) {
     return arc;
@@ -366,7 +402,7 @@ export function setWaypointDone(arc: StoryArc, beatNumber: number, index: number
   if (!beat?.waypoints?.[index] || beat.waypoints[index].done === done) {
     return arc;
   }
-  const waypoints = beat.waypoints.map((waypoint, at) => (at === index ? { ...waypoint, done } : waypoint));
+  const waypoints = beat.waypoints.map((waypoint, at) => (at === index ? { kind: waypoint.kind, text: waypoint.text, done } : waypoint));
   return {
     ...arc,
     beats: arc.beats.map((entry, at) => (at === beatNumber - 1 ? { ...entry, waypoints, ...(done ? {} : { readyAt: undefined }) } : entry)),
