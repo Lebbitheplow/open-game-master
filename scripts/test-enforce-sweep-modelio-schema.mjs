@@ -2019,7 +2019,8 @@ for (const table of TABLES) {
 // busiest table in a fight in a town one group holds in a land another
 // rules, with a third named in the lines, on a campaign with 12 factions
 // where the ruler is the holder's enemy and the named one's ally, one group
-// is outlawed in the town by a warrant and one by a secret one. No tool and
+// is outlawed in the town by a warrant, one in the land above it and one by a
+// secret warrant. The holder is no outlaw in the town it holds. No tool and
 // no field carries any of it: the cost is the marks and the ties on the
 // lines of the block, read off the same block with them cut from each line.
 {
@@ -2064,6 +2065,7 @@ for (const table of TABLES) {
       readLink({ id: "l_friend", from: group(ruler), to: group(named), label: "allied with" }),
       readLink({ id: "l_warrant", from: group(3), to: `location:${town.id}`, label: "outlawed in" }),
       readLink({ id: "l_quiet", from: group(4), to: `location:${land.id}`, label: "outlawed in", veracity: "hidden" }),
+      readLink({ id: "l_old_warrant", from: group(5), to: `location:${land.id}`, label: "outlawed in" }),
     ],
   });
   const block = factionsBlockFor(campaignId);
@@ -2093,9 +2095,10 @@ for (const table of TABLES) {
     assert.ok(!("error" in held), held.error);
     assert.equal(/outlawed|welcome|enemy of|allied with/.test(bare), false, "cut from the lines, the block says none of it");
     assert.ok(lineOf(ruler).endsWith(` | enemy of ${company(holder)}, allied with ${company(named)}`) || lineOf(ruler).endsWith(` | allied with ${company(named)}, enemy of ${company(holder)}`), lineOf(ruler));
-    assert.ok(lineOf(holder).endsWith(` | outlawed here | enemy of ${company(ruler)}`), lineOf(holder));
+    assert.ok(lineOf(holder).endsWith(` | enemy of ${company(ruler)}`) && !lineOf(holder).includes("outlawed"), lineOf(holder));
     assert.ok(lineOf(named).endsWith(` | allied with ${company(ruler)}`), lineOf(named));
     assert.ok(lineOf(3).endsWith(" | outlawed here"), lineOf(3));
+    assert.ok(lineOf(5).endsWith(" | outlawed here"), lineOf(5));
     assert.ok(lineOf(4).endsWith(" | outlawed here (secretly)"), lineOf(4));
     assert.equal(lineOf(3).includes("GOAL (GM-only)"), false, "a group off the scene keeps its short line under the mark");
     assert.deepEqual(fields, [], "allies, enemies and outlaws are no tool and no field of one");
