@@ -74,10 +74,10 @@ export const PLAN_SCHEMAS = {
   quest: { name: "quest_outline", schema: object({ title: text, premise: text, stakes: text, villain, parts: list(questPart), finale: text, finaleBoss: orNull(boss) }) },
   questRevision: { name: "quest_revision", schema: object({ villain, stakes: text, parts: list(questPart), finale: text, finaleBoss: orNull(boss) }) },
   part: { name: "quest_part_plan", schema: object({ previousResolution: text, ...sagaFields({ antagonist: text }) }) },
-  openingAct: { name: "opening_act", schema: object({ beats: list(beat), events: list(event) }) },
+  openingAct: { name: "opening_act", schema: object({ beats: list(beat), treasure: text, events: list(event) }) },
   actDetail: {
     name: "act_detail",
-    schema: object({ beats: list(beat), title: text, milestone: text, finale: text, bossEvent: orNull(event), newEvents: list(event), newCast: list(castMember), sideQuest: orNull(subArc) }),
+    schema: object({ beats: list(beat), treasure: text, title: text, milestone: text, finale: text, bossEvent: orNull(event), newEvents: list(event), newCast: list(castMember), sideQuest: orNull(subArc) }),
   },
   extension: { name: "next_act", schema: object({ beats: list(beat), finale: text, antagonist: text, newEvents: list(event) }) },
   replot: {
@@ -104,6 +104,7 @@ export const PLAN_SCHEMAS = {
       castUpdates: list(object({ id: text, notes: text, status: oneOf("active", "gone", AS_PLANNED) })),
       newCast: list(castWithNotes),
       sketchUpdates: list(object({ act: whole, milestone: text, boss: { anyOf: [boss, { type: "null" }, oneOf(AS_PLANNED)] }, allies: orNull(texts) })),
+      company: list(object({ name: text, with: { type: "boolean" }, where: text })),
       worldArcUpdates: list(object({ id: text, stance: oneOf("unaware", "ignoring", "opposing", "aiding", "fleeing"), consequence: text })),
     }),
   },
@@ -118,6 +119,8 @@ export const PLAN_SCHEMAS = {
       note: text,
     }),
   },
+  // The heroes' backstories as facts (hero-facts.ts).
+  heroFacts: { name: "hero_facts", schema: object({ heroes: list(object({ name: text, facts: texts })) }) },
   // What the narrator is told of a scene (scene-notes-logic.ts).
   sceneNotes: { name: "scene_notes", schema: object({ places: list(object({ name: text, detail: text })), people: list(object({ name: text, manner: text, wants: text })) }) },
   moment: { name: "moment_notes", schema: object({ first: text, line: text, press: text }) },

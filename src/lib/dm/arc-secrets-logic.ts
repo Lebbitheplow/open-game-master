@@ -1,6 +1,7 @@
 import { containsPhrase } from "../language/text-logic.ts";
 import { currentAct, nameTerms, type StoryArc } from "./arc-logic.ts";
-import { keptForPart } from "./main-quest-logic.ts";
+import { callsPerson, head, samePerson } from "./person-name-logic.ts";
+import { keptOnStage, keptPeople, type KeptPerson } from "./plan-people-logic.ts";
 
 // Whom the plan keeps for a later act.
 //
@@ -43,10 +44,46 @@ export function keptForAct(arc: StoryArc, person: string, met: readonly string[]
   return Number.isFinite(first) && first > currentAct(arc) ? first : null;
 }
 
+// Somebody the plan is keeping, for one reader of the plan. `met`: the table
+// has met them all the same, or the act in play has them on stage, so the
+// order to keep them is over and what is left to keep is who they are.
+//
+// The GM of an epic run read both orders at once: a step to speak with a
+// woman on the ferry, and "the plan keeps them for part 4, until then the
+// party hears of them and no more" (arc run 2027-01-01). One function answers
+// for the prompt and for the tool, so they cannot differ.
+export function keptMark(arc: StoryArc, person: string, met: readonly string[] = []): { until: string; met: boolean } | null {
+  const act = keptForAct(arc, person, met);
+  if (act) {
+    return { until: `act ${act}`, met: false };
+  }
+  if (!arc.saga) {
+    return null;
+  }
+  const now = currentAct(arc);
+  const one = keptPeople({ sketches: arc.saga.sketches, finaleBoss: arc.saga.finaleBoss, villain: arc.villain, mainQuest: arc.mainQuest }, now).find((entry) => samePerson(head(person), entry.name));
+  if (!one) {
+    return null;
+  }
+  return { until: one.until, met: met.some((name) => samePerson(name, one.name)) || onStage(arc, one, now) };
+}
+
+// Whether the act in play brings them on: a step to speak with or fight them,
+// or a meeting still planned for it.
+function onStage(arc: StoryArc, one: KeptPerson, act: number): boolean {
+  return (
+    arc.beats.some((beat) => beat.act === act && beat.waypoints?.some((step) => (step.kind === "npc" || step.kind === "fight") && callsPerson(head(step.text), one.name))) ||
+    arc.events.some((event) => event.status !== "dropped" && Boolean(keptOnStage(event, [one], act)))
+  );
+}
+
 // What the GM is told as they register someone the plan keeps for later.
 export function keptForNote(arc: StoryArc | null, person: string): string {
-  const act = arc ? keptForAct(arc, person) : null;
-  const part = arc && !act ? keptForPart(arc, person) : null;
-  const when = act ? `act ${act}` : part ? `part ${part} of the main quest` : "";
-  return when ? ` The plan keeps them for ${when}: until then the party hears of them, or sees them from afar, and no more.` : "";
+  const mark = arc ? keptMark(arc, person) : null;
+  if (!mark) {
+    return "";
+  }
+  return mark.met
+    ? ` The party may meet them now. Who they really are stays hidden until ${mark.until}.`
+    : ` The plan keeps them for ${mark.until}: until then the party hears of them, or sees them from afar, and no more.`;
 }

@@ -1,6 +1,6 @@
 import { stripReasoningArtifacts } from "../story-prompt.ts";
 import { readPlaceStateKind, type PlaceStateKind } from "../world/place-state-logic.ts";
-import { namesPattern, textKey } from "../language/text-logic.ts";
+import { containsPhrase, namesPattern, textKey } from "../language/text-logic.ts";
 
 // Pure world-arc logic, kept free of alias imports so node test scripts
 // (scripts/test-world-arcs.mjs) can load it directly.
@@ -88,16 +88,28 @@ function nextId(existing: WorldArc[]): string {
 // A rung's place effect as the generation pass or a stored arc wrote it.
 // Dropped when it names no place, a rung the arc does not have, or neither a
 // state nor a reveal; a state word outside the six is read as none.
-export function normalizeRungPlaces(raw: unknown, rungCount: number): RungPlace[] {
+//
+// An effect numbered one step off is put where its place is written: when its
+// own rung does not name the place and one other rung does, that one is meant.
+// A world of the epic run had "Rookmere, abandoned" on the rung that said the
+// rot had reached Candlewick's poor quarter, and "Candlewick poor quarter,
+// plagued" on the one about Rookmere, and the party was told that "Rookmere is
+// now abandoned: The rot reaches Candlewick's poor quarter" (#40).
+export function normalizeRungPlaces(raw: unknown, rungs: readonly string[]): RungPlace[] {
   const out: RungPlace[] = [];
+  const meant = (place: string, rung: number) => {
+    const named = rungs.flatMap((text, index) => (rungNames(text, place) ? [index] : []));
+    return named.length === 1 ? named[0] : rung;
+  };
   for (const entry of Array.isArray(raw) ? raw : []) {
     const record = entry as Record<string, unknown> | null;
     if (!record || typeof record !== "object") continue;
-    const rung = Math.floor(Number(record.rung));
+    const written = Math.floor(Number(record.rung));
     const place = str(record.place, PLACE_NAME_CAP);
     const state = readPlaceStateKind(record.state);
     const reveal = record.reveal === true;
-    if (!place || !Number.isFinite(rung) || rung < 0 || rung >= rungCount || (!state && !reveal)) continue;
+    if (!place || !Number.isFinite(written) || written < 0 || written >= rungs.length || (!state && !reveal)) continue;
+    const rung = rungNames(rungs[written], place) ? written : meant(place, written);
     // One effect per place per rung: the first wins.
     if (out.some((existing) => existing.rung === rung && textKey(existing.place) === textKey(place))) continue;
     out.push({ rung, place, state, faction: str(record.faction, NAME_CAP), reveal });
@@ -113,6 +125,19 @@ export function normalizeRungPlaces(raw: unknown, rungCount: number): RungPlace[
 export function drivenBy(arc: Pick<WorldArc, "driver">, names: readonly string[]): boolean {
   const driver = textKey(arc.driver.split(/[,;:(]|\s[\u2013\u2014-]\s/u)[0] ?? "");
   return Boolean(driver) && names.some((name) => textKey(name) === driver);
+}
+
+// Whether a rung's words name a place: "Candlewick's poor quarter" is the
+// Candlewick poor quarter.
+export function rungNames(rung: string, place: string): boolean {
+  const said = new Set(textKey(rung).split(" "));
+  return containsPhrase(rung, place) || textKey(place).split(" ").every((word) => said.has(word));
+}
+
+// What a place's change is said to come from: the rung, unless its words are
+// about some other place of the campaign.
+export function rungWhy(rung: string, place: string, others: readonly string[]): string {
+  return rungNames(rung, place) || !others.some((other) => textKey(other) !== textKey(place) && rungNames(rung, other)) ? rung : "";
 }
 
 // The effects of the rung an arc has just reached.
@@ -157,7 +182,7 @@ function normalizeWorldArc(raw: unknown, id: string): WorldArc | null {
       .filter(Boolean)
       .slice(0, MAX_CONSEQUENCES),
     status,
-    places: normalizeRungPlaces(record.places, rungs.length),
+    places: normalizeRungPlaces(record.places, rungs),
   };
 }
 

@@ -10,7 +10,7 @@ import type { GateContext, GateOutcome } from "@/lib/dm/ai-gate";
 import { applyDmMutation } from "@/lib/dm/mutations";
 import { resolveSheetRef } from "@/lib/dm/rolls";
 import { hasHumanDm } from "@/lib/dm/viewer";
-import { actMilestoneLine, actMilestoneXp, earnsExperience, FIGHT_SHARE, foeNamedIn, isStoryAward, levelAfterAct, sizedAwardNote, sizeStoryAward } from "@/lib/dm/story-xp-logic";
+import { actMilestoneLine, actMilestoneXp, earnsExperience, FIGHT_SHARE, foeNamedIn, isStoryAward, levelAfterAct, levelFacts, sizedAwardNote, sizeStoryAward } from "@/lib/dm/story-xp-logic";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { levelForXp, XP_THRESHOLDS } from "@/lib/srd";
@@ -168,5 +168,12 @@ export function awardActMilestone(campaignId: string, act: number, sagaIndex: nu
       }
     }
   }
-  return actMilestoneLine([...new Set(levelled)]) || null;
+  const reached = listSheets(campaignId).filter((sheet) => levelled.includes(sheet.name));
+  return actMilestoneLine(reached.map((sheet) => ({ name: sheet.name, level: levelForXp(sheet.xp) }))) || null;
+}
+
+// The party's levels for an answer outside the story (story-xp-logic.ts).
+export function partyLevelFacts(campaignId: string): string {
+  const heroes = listSheets(campaignId).filter((sheet) => earnsExperience(sheet) && !sheet.isCompanion && !sheet.deathSaves?.dead);
+  return levelFacts(heroes, XP_THRESHOLDS, levelForXp);
 }

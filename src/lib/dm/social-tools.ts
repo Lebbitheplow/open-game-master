@@ -130,11 +130,11 @@ export const socialTools: ToolDef[] = [
           goal: {
             type: "string",
             description:
-              "What they are working toward right now (a scheme, an errand, a hunt). The server advances it between chapters.",
+              "Something they mean to get done now (a scheme, an errand, a hunt), never a daily duty. The server advances it between chapters.",
           },
           ambition: {
             type: "string",
-            description: "Their long-term defining want, if the story has revealed one.",
+            description: "Their long-term defining want, once revealed.",
           },
         },
         required: ["name"],

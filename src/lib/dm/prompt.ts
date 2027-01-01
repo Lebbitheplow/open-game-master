@@ -43,6 +43,7 @@ import { nameRegisterHint } from "@/lib/genres";
 import { renderWorldPrimer } from "@/lib/worlds/primer-logic";
 import { packIds } from "@/lib/worlds/reskin-logic";
 import { genreClassIds } from "@/lib/classes";
+import { actHoardWaits } from "@/lib/dm/act-hoard";
 import { ARC_TURNING_HEADING, renderArcPrompt, renderedOpenSubArcs } from "@/lib/dm/arc-logic";
 import type { ArcTrace } from "@/lib/dm/arc-relevance";
 import type { LoreTrace } from "@/lib/dm/world-lore-logic";
@@ -133,6 +134,7 @@ import { conversationNote, type Conversation } from "@/lib/dm/conversation-logic
 import { declaredAgain, declaredAgainNote } from "@/lib/dm/declared-again-logic";
 import { ADVANTAGE_SOURCES } from "@/lib/dm/pc-attack-options";
 import { PLACE_DIRECTIONS, PLACE_DISTANCES } from "@/lib/overworld/places";
+import { heroTold, type HeroFacts } from "@/lib/dm/hero-facts-logic";
 import { heroFell } from "@/lib/characters/fallen-logic";
 import { personaLine } from "@/lib/backgrounds/persona-logic";
 import { hitDiceLeft, hitDicePoolsLeft } from "@/lib/srd/hit-dice-left";
@@ -813,7 +815,7 @@ export function describeSheet(
   return sheetLines(sheet, playedBy, options).map((line) => line.text).join("\n");
 }
 
-type DescribeSheetOptions = { encumbrance?: boolean; ownerUserId?: string; authors?: string[]; compact?: boolean; romance?: boolean; advances?: boolean };
+type DescribeSheetOptions = { encumbrance?: boolean; ownerUserId?: string; authors?: string[]; compact?: boolean; romance?: boolean; advances?: boolean; heroFacts?: readonly HeroFacts[] };
 
 // The same sheet in two parts, for a narrator whose server keeps the prompt
 // it read (buildGameStateBlock sheetsApart): who they are and what they can
@@ -1176,7 +1178,9 @@ function sheetLines(sheet: CharacterSheet, playedBy: string, options: DescribeSh
     // Whole: the builder promises the DM weaves it in, and a god, a rival or
     // a lost sibling sits as often in its last lines as its first (issue
     // #429: the first 400 characters of 2,000 used to be all the DM saw).
-    stands(`  Backstory: ${options.compact ? cutForRoom(sheet.backstory, COMPACT_TEXT_CHARS.backstory) : sheet.backstory}`);
+    // Where there is no room for the whole of a long one, its facts
+    // (hero-facts-logic.ts) lose less than its first lines do.
+    stands(`  Backstory: ${options.compact ? cutForRoom(heroTold(sheet.backstory, options.heroFacts), COMPACT_TEXT_CHARS.backstory) : sheet.backstory}`);
   }
   const personality = personaLine(sheet.persona);
   if (personality) {
@@ -1464,7 +1468,7 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
       enemies: (state.encounter?.enemies ?? []).map((enemy) => enemy.name).slice(0, 12),
       recent: state.recentPlayerLine ?? "",
     };
-    const play = { met: (state.npcs ?? []).filter((npc) => npc.met).map((npc) => npc.name) };
+    const play = { met: (state.npcs ?? []).filter((npc) => npc.met).map((npc) => npc.name), treasure: actHoardWaits(campaign) };
     const arc = renderArcPrompt(campaign.storyArc, cues, { turningApart: state.momentApart, play });
     state.arcTrace = arc.trace;
     sections.push(arc.text);
@@ -2077,6 +2081,7 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
             authors: spellAuthorsFor(state.campaign),
             compact: Boolean(state.ruleContext),
             romance: romanceOn,
+            heroFacts: state.campaign.storyArc?.heroFacts,
           },
         ] as const;
         const apart = sheetsApart ? describeSheetApart(...described) : null;

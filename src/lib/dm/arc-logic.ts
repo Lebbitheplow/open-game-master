@@ -7,9 +7,8 @@ import {
 } from "./world-arc-logic.ts";
 import { RENDER_EVENT_CHARS, selectPendingEvents, type ArcTrace, type SceneCues } from "./arc-relevance.ts";
 import { containsPhrase, textKey } from "../language/text-logic.ts";
-import { keptForAct } from "./arc-secrets-logic.ts";
+import { keptMark } from "./arc-secrets-logic.ts";
 import {
-  keptForPart,
   normalizeMainQuest,
   normalizeVillain,
   partNow,
@@ -25,7 +24,9 @@ import {
   type MainQuest,
   type Villain,
 } from "./main-quest-logic.ts";
+import { normalizeHeroFacts, type HeroFacts } from "./hero-facts-logic.ts";
 import { parseJsonLeniently } from "./lenient-json.ts";
+import { ARTICLE, TITLE_WORDS } from "./person-name-logic.ts";
 import { normalizeCreatureType, type CreatureType } from "../bestiary/creature-type.ts";
 
 // Pure story-arc logic, kept free of alias imports so node test scripts
@@ -218,6 +219,11 @@ export type ActSketch = {
   allies: string[];
   // 0-2 ways the act touches a party member's abilities, pets, or backstory.
   hooks: string[];
+  // Where the act's treasure lies, written with its beats (hoard.ts has what
+  // is in it). Without it the hoard of three acts running dropped out of the
+  // line that closed the act, and nobody in the story ever found it (full
+  // epic run, #38).
+  treasure?: string;
   status: "sketch" | "detailed" | "done";
 };
 
@@ -309,6 +315,9 @@ export type StoryArc = {
   // the card and the spoiler-free recap, kept so the story tab, timeline
   // and exports can show the saga's shape. Additive: [] on older arcs.
   actRecaps: ActRecap[];
+  // The heroes' long backstories as facts, for whoever plans and runs the
+  // story (hero-facts-logic.ts). Absent where every one is short.
+  heroFacts?: HeroFacts[];
   updatedAt: string;
 };
 
@@ -351,6 +360,9 @@ export type ArcDelta = {
   // Chapter-close stance judgments for the off-screen world arcs; ignoring
   // or fleeing may carry a permanent consequence.
   worldArcUpdates: WorldArcUpdate[];
+  // Who of the people met goes on with the party, and who stayed behind and
+  // where (company-at-close.ts). Not the plan's to keep.
+  company?: Array<{ name: string; with: boolean; where: string }>;
 };
 
 // The rest of a saga plotted again from what is true now, after the table
@@ -388,7 +400,7 @@ export type SagaPlan = {
 };
 
 // Act 1 as its own reply: the beats, and the saga's planned moments.
-export type OpeningAct = { beats: Array<{ text: string; waypoints: Waypoint[] }>; events: unknown[] };
+export type OpeningAct = { beats: Array<{ text: string; waypoints: Waypoint[] }>; events: unknown[]; treasure: string };
 
 // A whole new act, appended when the party plays past the current finale.
 export type ArcExtension = {
@@ -418,6 +430,8 @@ export type ActDetail = {
   milestone?: string;
   // The act's player-safe name for its title card.
   title?: string;
+  // Where the act's treasure lies (ActSketch).
+  treasure?: string;
   finale: string;
   // The act's planned boss as a set-piece event the DM steers toward.
   bossEvent: Omit<ArcEvent, "id" | "status"> | null;
@@ -638,6 +652,15 @@ function reshapedBeats(value: unknown): boolean {
   return Array.isArray(value) && value.some((entry) => looseWaypoint(unwrapBeat(entry)));
 }
 
+//
+// A step says one thing that has happened or has not. "Muriella says that
+// Eelpie bought the plates \u2014 and that the tide-singers know what the island
+// asked for" was ticked on its first half, and the second was never told.
+function oneFact(step: Waypoint): Waypoint {
+  const first = step.kind === "narrative" ? step.text.split(/;|\s[\u2013\u2014]\s/)[0].trim() : "";
+  return first.split(/\s+/).length >= 4 ? { ...step, text: first } : step;
+}
+
 function beatPlans(value: unknown, max: number): BeatPlan[] {
   const out: BeatPlan[] = [];
   for (const raw of Array.isArray(value) ? value : []) {
@@ -648,7 +671,7 @@ function beatPlans(value: unknown, max: number): BeatPlan[] {
     if (!text) {
       continue;
     }
-    out.push({ text, waypoints: fightsLast(normalizeWaypoints(fields?.waypoints)) });
+    out.push({ text, waypoints: fightsLast(normalizeWaypoints(fields?.waypoints).map(oneFact)) });
     if (out.length >= max) {
       break;
     }
@@ -716,7 +739,7 @@ function normalizeEvent(raw: unknown, fallbackId: string): ArcEvent | null {
   if (!record || typeof record !== "object") {
     return null;
   }
-  const name = str(record.name, 80);
+  const name = nameOf(record.name);
   const detail = str(record.detail, 300);
   if (!name || !detail) {
     return null;
@@ -753,7 +776,7 @@ function normalizeNpc(raw: unknown, fallbackId: string): ArcNpc | null {
   if (!record || typeof record !== "object") {
     return null;
   }
-  const name = str(record.name, 80);
+  const name = nameOf(record.name);
   if (!name) {
     return null;
   }
@@ -800,7 +823,7 @@ export function normalizeBoss(raw: unknown): PlannedBoss | null {
   if (!record || typeof record !== "object") {
     return null;
   }
-  const name = str(record.name, 80);
+  const name = nameOf(record.name);
   if (!name) {
     return null;
   }
@@ -821,6 +844,21 @@ export function revisedBoss(planned: PlannedBoss | null, revised: PlannedBoss | 
 
 const isKept = (detail: string) => !detail.trim() || textKey(detail) === "unchanged";
 
+// A name as a planner wrote it. "unchanged" is its word for "as planned"
+// (arc-schemas.ts AS_PLANNED) and nobody's name: an epic's plan kept it as a
+// boss's, and the GM was told to build toward "unchanged" (2027-01-01). The
+// same plans had ": The Plate-Thief".
+function nameOf(value: unknown): string {
+  const name = str(value, 80).replace(/^[\s:;,.\u2013\u2014-]+/, "");
+  return isKept(name) ? "" : name;
+}
+
+// A line of the plan, or "" where the reply leaves it as it is.
+function lineOf(value: unknown, cap: number): string {
+  const line = str(value, cap);
+  return isKept(line) ? "" : line;
+}
+
 const SKETCH_STATUSES: ActSketch["status"][] = ["sketch", "detailed", "done"];
 
 function normalizeSketch(raw: unknown): ActSketch | null {
@@ -835,11 +873,13 @@ function normalizeSketch(raw: unknown): ActSketch | null {
   }
   const title = str(record.title, ACT_TITLE_CAP);
   const place = str(record.place, 80);
+  const treasure = str(record.treasure, DETAIL_CAP);
   return {
     act,
     milestone,
     ...(title ? { title } : {}),
     ...(place ? { place } : {}),
+    ...(treasure ? { treasure } : {}),
     boss: normalizeBoss(record.boss),
     allies: strList(record.allies, MAX_SKETCH_EXTRAS, DETAIL_CAP),
     hooks: strList(record.hooks, MAX_SKETCH_EXTRAS, DETAIL_CAP),
@@ -1047,6 +1087,7 @@ export function normalizeStoryArc(raw: unknown): StoryArc | null {
   }
   const mainQuest = saga ? normalizeMainQuest(record.mainQuest) : null;
   const written = normalizeVillain(record.villain);
+  const heroFacts = normalizeHeroFacts(record.heroFacts);
   const antagonist = str(record.antagonist, 400) || (written ? villainLine(written) : "");
   // A villain is who the antagonist line names, or who the whole quest is
   // against. One the line has moved on from is history.
@@ -1067,6 +1108,7 @@ export function normalizeStoryArc(raw: unknown): StoryArc | null {
     subArcs,
     worldArcs: normalizeWorldArcs(record.worldArcs),
     actRecaps,
+    ...(heroFacts.length ? { heroFacts } : {}),
     updatedAt: str(record.updatedAt, 40) || new Date().toISOString(),
   };
 }
@@ -1442,6 +1484,7 @@ export function parseSagaJson(raw: string, profile: LengthProfile): StoryArc | n
     ...(typeof entry === "object" && entry !== null ? (entry as Record<string, unknown>) : {}),
     act: index + 1,
     status: index === 0 ? "detailed" : "sketch",
+    ...(index === 0 && record.act1Treasure ? { treasure: record.act1Treasure } : {}),
   }));
   const saga =
     sketches.length >= 2
@@ -1631,7 +1674,14 @@ export function parseArcDeltaJson(raw: string): ArcDelta | null {
     }
   }
 
+  const company = (Array.isArray(record.company) ? record.company : []).flatMap((entry) => {
+    const person = entry as Record<string, unknown> | null;
+    const name = str(person?.name, 80);
+    return name && typeof person?.with === "boolean" ? [{ name, with: person.with, where: str(person.where, 80) }] : [];
+  });
+
   return {
+    company: company.slice(0, MAX_CAST),
     beatsDone: beatNumbers(record.beatsDone),
     beatsSkipped: beatNumbers(record.beatsSkipped),
     beatAnnotations,
@@ -1822,15 +1872,15 @@ export function parseReplotJson(raw: string, maxActs: number): ArcReplot | null 
     keepEvents: strList(record.keepEvents, MAX_EVENTS, 12),
     newCast: parsePlannedCast(record.newCast, MAX_NEW_CAST),
   };
-  const stakes = str(record.stakes, 400);
+  const stakes = lineOf(record.stakes, 400);
   if (stakes) {
     replot.stakes = stakes;
   }
-  const antagonist = str(record.antagonist, 400);
+  const antagonist = lineOf(record.antagonist, 400);
   if (antagonist) {
     replot.antagonist = antagonist;
   }
-  const finale = str(record.finale, 400);
+  const finale = lineOf(record.finale, 400);
   if (finale) {
     replot.finale = finale;
   }
@@ -1927,13 +1977,13 @@ export function parseOpeningActJson(raw: string): OpeningAct | null {
   if (beats.length < 2) {
     return null;
   }
-  return { beats, events: Array.isArray(record.events) ? record.events : [] };
+  return { beats, events: Array.isArray(record.events) ? record.events : [], treasure: str(record.treasure, DETAIL_CAP) };
 }
 
 // The saga a plan and its opening act make together, through the one
 // parser every saga goes through. Null when the two do not make an arc.
 export function sagaWithOpeningAct(plan: SagaPlan, opening: OpeningAct, profile: LengthProfile): StoryArc | null {
-  return parseSagaJson(JSON.stringify({ ...plan.record, act1Beats: opening.beats, events: opening.events }), profile);
+  return parseSagaJson(JSON.stringify({ ...plan.record, act1Beats: opening.beats, events: opening.events, act1Treasure: opening.treasure }), profile);
 }
 
 // Planned (not yet allocated) forms: the id and status are the server's to
@@ -2009,10 +2059,10 @@ export function parseArcExtensionJson(raw: string): ArcExtension | null {
   const extension: ArcExtension = {
     beats,
     beatWaypoints: plans.map((plan) => plan.waypoints),
-    finale: str(record.finale, 400),
+    finale: lineOf(record.finale, 400),
     newEvents: parsePlannedEvents(record.newEvents, MAX_NEW_EVENTS),
   };
-  const antagonist = str(record.antagonist, 400);
+  const antagonist = lineOf(record.antagonist, 400);
   if (antagonist) {
     extension.antagonist = antagonist;
   }
@@ -2064,18 +2114,22 @@ export function parseActDetailJson(raw: string): ActDetail | null {
   const detail: ActDetail = {
     beats,
     beatWaypoints: plans.map((plan) => plan.waypoints),
-    finale: str(record.finale, 400),
+    finale: lineOf(record.finale, 400),
     bossEvent: bossEvents[0] ?? null,
     newEvents: parsePlannedEvents(record.newEvents, MAX_NEW_EVENTS),
     newCast: parsePlannedCast(record.newCast, MAX_NEW_CAST),
   };
-  const milestone = str(record.milestone, BEAT_CAP);
+  const milestone = lineOf(record.milestone, BEAT_CAP);
   if (milestone) {
     detail.milestone = milestone;
   }
-  const title = str(record.title, ACT_TITLE_CAP);
+  const title = lineOf(record.title, ACT_TITLE_CAP);
   if (title) {
     detail.title = title;
+  }
+  const treasure = lineOf(record.treasure, DETAIL_CAP);
+  if (treasure) {
+    detail.treasure = treasure;
   }
   const side = normalizeSubArc(record.sideQuest, "new");
   if (side) {
@@ -2190,7 +2244,7 @@ function cloneArc(arc: StoryArc): StoryArc {
 // the spine through annotations, skips, and the event/cast layers, plus the
 // clamped current-act rewrites and future-sketch revisions below. Invalid
 // indices and unknown ids are ignored, and additions are capped per refresh.
-export function applyArcDelta(arc: StoryArc, delta: ArcDelta): StoryArc {
+export function applyArcDelta(arc: StoryArc, delta: ArcDelta, same: SameThread = sameTitle): StoryArc {
   const next = cloneArc(arc);
 
   for (const beatNumber of delta.beatsDone) {
@@ -2262,7 +2316,7 @@ export function applyArcDelta(arc: StoryArc, delta: ArcDelta): StoryArc {
   }
 
   for (const raw of delta.newSubArcs.slice(0, MAX_NEW_SUB_ARCS)) {
-    if (!appendSubArc(next, raw)) {
+    if (roomForThread(next, raw, same) && !appendSubArc(next, raw)) {
       break;
     }
   }
@@ -2301,6 +2355,24 @@ export function applyArcDelta(arc: StoryArc, delta: ArcDelta): StoryArc {
 
   next.updatedAt = new Date().toISOString();
   return next;
+}
+
+// Whether two threads ask the same thing of the party. The server says so by
+// what the two are about (quest-goal-logic.ts sameGoal), in the table's
+// language; without it, by their names.
+type SameThread = (a: Pick<SubArc, "name" | "goal">, b: Pick<SubArc, "name" | "goal">) => boolean;
+const sameTitle: SameThread = (a, b) => textKey(a.name) === textKey(b.name);
+
+const isOpen = (subArc: SubArc) => subArc.status === "active" || subArc.status === "pending";
+
+// Whether the party can take this thread up too: their log has room for one,
+// which is as many as the GM is shown and a table follows, and none of those
+// on it is this one under another name. Eleven were open in three acts, two of
+// them one locked door (arc run 2027-01-01). One the plan holds back is on no
+// log.
+function roomForThread(arc: StoryArc, raw: Pick<SubArc, "name" | "goal">, same: SameThread): boolean {
+  const open = arc.subArcs.filter((subArc) => isOpen(subArc) && !threadHeld(subArc));
+  return open.length < RENDER_OPEN_SUB_ARCS && !arc.subArcs.some((subArc) => isOpen(subArc) && (sameTitle(subArc, raw) || same(subArc, raw)));
 }
 
 // A new thread under a fresh id. A full list sheds its oldest settled thread
@@ -2510,6 +2582,16 @@ export function appendBoardAct(
   return { arc: next, added: Math.min(fresh.length, room), eventsAdded };
 }
 
+// Where an act's treasure lies: as its planner wrote it, or, on a plan written
+// before it was asked for, with the act's boss or at the last place its beats
+// lead to.
+function treasureSpot(arc: StoryArc, act: number): string {
+  const sketch = arc.saga?.sketches.find((entry) => entry.act === act);
+  const places = arc.beats.filter((beat) => beat.act === act).flatMap((beat) => (beat.waypoints ?? []).filter((waypoint) => waypoint.kind === "place"));
+  const spot = sketch?.treasure || (sketch?.boss ? `with what ${sketch.boss.name} keeps` : (places.at(-1)?.text ?? ""));
+  return spot.replace(/[.\s]+$/, "");
+}
+
 // The first act still waiting as a sketch beyond the acts already written,
 // tolerant of numbering gaps a model may have left.
 export function nextSketchAct(arc: StoryArc): ActSketch | null {
@@ -2577,7 +2659,7 @@ export function storyRests(arc: StoryArc | null | undefined): boolean {
 // lazy-detail counterpart of applyArcExtension. Existing beats and their
 // statuses are never touched, the sketch flips to detailed, and the act's
 // planned boss lands as a set-piece event the DM can steer toward.
-export function applyActDetail(arc: StoryArc, detail: ActDetail): StoryArc {
+export function applyActDetail(arc: StoryArc, detail: ActDetail, same: SameThread = sameTitle): StoryArc {
   const sketch = nextSketchAct(arc);
   if (!sketch || arc.acts >= MAX_ACTS || arc.beats.length >= MAX_BEATS) {
     return arc;
@@ -2620,6 +2702,9 @@ export function applyActDetail(arc: StoryArc, detail: ActDetail): StoryArc {
       if (detail.title) {
         target.title = detail.title;
       }
+      if (detail.treasure) {
+        target.treasure = detail.treasure;
+      }
       // The last act's boss stays the saga's final boss: a set piece on the
       // way to it does not take its place.
       if (detail.bossEvent && !(finalBoss && !sameName(detail.bossEvent.name, finalBoss))) {
@@ -2640,9 +2725,8 @@ export function applyActDetail(arc: StoryArc, detail: ActDetail): StoryArc {
   }
   appendEvents(next, detail.newEvents.slice(0, MAX_NEW_EVENTS));
   appendCast(next, detail.newCast.slice(0, MAX_NEW_CAST), { makeRoom: true });
-  // The act's side quest, while the party's log has room for one: the GM is
-  // shown this many open threads and a table follows no more.
-  if (detail.sideQuest && renderedOpenSubArcs(next).length < RENDER_OPEN_SUB_ARCS && !next.subArcs.some((subArc) => textKey(subArc.name) === textKey(detail.sideQuest!.name))) {
+  // The act's side quest, while the party's log has room for one.
+  if (detail.sideQuest && roomForThread(next, detail.sideQuest, same) && !next.subArcs.some((subArc) => sameTitle(subArc, detail.sideQuest!))) {
     appendSubArc(next, detail.sideQuest);
   }
   reseatActiveBeat(next.beats, null);
@@ -2710,7 +2794,7 @@ export function applyArcUpgrade(arc: StoryArc, upgrade: SagaUpgrade): StoryArc {
 // cares about: the concluded saga joins priorSagas, unresolved quest threads
 // ride along under fresh ids, and surviving recurring cast the generation
 // did not already reuse fill the remaining cast slots with their notes.
-export function applySagaChain(oldArc: StoryArc, newArc: StoryArc, resolution: string): StoryArc {
+export function applySagaChain(oldArc: StoryArc, newArc: StoryArc, resolution: string, same: SameThread = sameTitle): StoryArc {
   const next = cloneArc(newArc);
   const priorEntry = {
     title: oldArc.saga?.title || str(oldArc.premise, 80),
@@ -2735,20 +2819,30 @@ export function applySagaChain(oldArc: StoryArc, newArc: StoryArc, resolution: s
       next.saga.turnedAt = oldArc.saga.turnedAt;
     }
   }
-  let carried = 0;
-  for (const subArc of oldArc.subArcs) {
-    if (carried >= 4 || next.subArcs.length >= MAX_SUB_ARCS) {
-      break;
+  // What the party has open stays open, under the ids its quests answer to: a
+  // thread dropped here takes its quest off their log unfinished (db/quests.ts
+  // syncArcQuests). The new saga always brings the first of its own, at the
+  // head of them, and the rest as the log has room; four old ones beside four
+  // new ones left a table eight to follow.
+  const fresh = next.subArcs;
+  next.subArcs = [];
+  for (const subArc of [...oldArc.subArcs.filter((subArc) => isOpen(subArc) && !threadHeld(subArc)), ...oldArc.subArcs.filter(threadHeld)]) {
+    if (next.subArcs.length < MAX_SUB_ARCS - 1 && !next.subArcs.some((entry) => sameTitle(entry, subArc))) {
+      next.subArcs.push({ ...subArc });
     }
-    if (subArc.status !== "active" && subArc.status !== "pending") {
+  }
+  let brought = 0;
+  for (const subArc of fresh) {
+    const double = next.subArcs.some((entry) => sameTitle(entry, subArc) || same(entry, subArc));
+    if (double || (brought > 0 && !threadHeld(subArc) && !roomForThread(next, subArc, same)) || next.subArcs.length >= MAX_SUB_ARCS) {
       continue;
     }
-    const key = textKey(subArc.name);
-    if (next.subArcs.some((entry) => textKey(entry.name) === key)) {
-      continue;
-    }
-    next.subArcs.push({ ...subArc, id: nextId("sa", next.subArcs) });
-    carried += 1;
+    const joined = { ...subArc, id: nextId("sa", next.subArcs) };
+    next.subArcs = brought ? [...next.subArcs, joined] : [joined, ...next.subArcs];
+    brought += 1;
+  }
+  if (oldArc.heroFacts) {
+    next.heroFacts = oldArc.heroFacts;
   }
   // What the table was told of the acts behind it stays on the timeline.
   next.actRecaps = [...oldArc.actRecaps.filter((recap) => !actRecapFor(next, recap.act, recap.sagaIndex)), ...next.actRecaps].slice(-MAX_ACT_RECAPS);
@@ -2848,6 +2942,27 @@ export function concludeSaga(arc: StoryArc, how: string, chapterIndex: number | 
 // `beaten`: the play has proved the antagonist beaten. A reply that keeps them
 // all the same, or says nothing of who the story is against now, would go on
 // against somebody dead: the one the plan names to follow takes it up here.
+//
+// Who a part of a main quest is against: one named somebody who stands until
+// its last act. A re-plot named "The Eelpie buyer's agent aboard the Grey
+// Passage", whom the party met and beat one act later, and the course check
+// then took the part's enemy for defeated. Where the line names nobody, or the
+// boss of an earlier act, it is whoever the part ends on.
+export function enemyOfPart(antagonist: string, sketches: ReadonlyArray<{ boss: PlannedBoss | null }>, finaleBoss: PlannedBoss | null): string {
+  const last = finaleBoss ?? sketches.at(-1)?.boss ?? null;
+  const name = antagonistName(antagonist);
+  const early = sketches.slice(0, -1).some((sketch) => sketch.boss && name && sameName(name, sketch.boss.name));
+  return last && (!name || early) ? `${last.name}${last.detail ? `, ${last.detail}` : ""}` : antagonist;
+}
+
+export function partEnemyProblems(antagonist: string, sketches: ReadonlyArray<{ boss: PlannedBoss | null }>, finaleBoss: PlannedBoss | null): string[] {
+  const last = finaleBoss ?? sketches.at(-1)?.boss ?? null;
+  return [
+    ...(last ? [] : ["This part ends on nobody: the last act's boss, and finaleBoss, are one named enemy who serves the villain."]),
+    ...(enemyOfPart(antagonist, sketches, last) === antagonist ? [] : ["antagonist is one named person, by name first, who still stands when the last act begins: not the boss of an act before it, and not a role."]),
+  ];
+}
+
 export function applyReplot(arc: StoryArc, replot: ArcReplot, chapterIndex: number | null = null, beaten = false, gone: readonly string[] = []): StoryArc {
   if (!arc.saga || arc.acts >= MAX_ACTS || arc.beats.length >= MAX_BEATS || !replot.sketches.length) {
     return arc;
@@ -2883,8 +2998,10 @@ export function applyReplot(arc: StoryArc, replot: ArcReplot, chapterIndex: numb
   if (replot.stakes) {
     next.stakes = replot.stakes;
   }
-  if (replot.antagonist) {
-    turnAgainst(next, replot.antagonist);
+  const against = replot.antagonist ?? arc.antagonist;
+  const enemy = partsAhead(arc).length ? enemyOfPart(against, fresh, saga.finaleBoss) : against;
+  if (replot.antagonist || enemy !== arc.antagonist) {
+    turnAgainst(next, enemy);
   }
   if (beaten) {
     succeedBeaten(next, arc, gone);
@@ -3010,11 +3127,6 @@ type PlanShape = Pick<SagaPlan, "antagonist" | "sketches" | "finaleBoss"> & { vi
 // held: pending, with the words it is held for, and on no log. The first
 // narration that says one of those words opens it (releaseThreadsNamedIn),
 // and so does the arc's own refresh when it marks the thread active.
-
-// A name's leading article, in the table languages.
-const ARTICLE = /^(?:the|an?|der|die|das|den|le|la|les|l'|el|los|las|il|lo|gli|i)\s+/i;
-// Words a name opens with that are not the name: said of half the cast.
-const TITLE_WORDS = new Set(["lord", "lady", "captain", "elder", "master", "mistress", "king", "queen", "prince", "princess", "baron", "count", "duke", "father", "mother", "brother", "sister", "doctor", "saint", "high", "great", "young"]);
 
 // The words one name is known by: the name whole, and each capitalised word
 // of it a line might use alone ("Malin" for "Malin Thorne").
@@ -3336,10 +3448,13 @@ export function renderArcForPrompt(arc: StoryArc, cues?: SceneCues): string {
 // before it: what a GM never read it cannot let slip two acts early, or walk
 // a scene toward. Whoever the plan keeps for a later act is marked with it
 // (arc-secrets-logic.ts); `met` are the people the table has met.
+//
+// `treasure`: the act's hoard has not been found yet (act-hoard.ts), so the GM
+// is told where it lies and what to call when the party comes to it.
 export function renderArcPrompt(
   arc: StoryArc,
   cues?: SceneCues,
-  options: { turningApart?: boolean; play?: { met: readonly string[] } } = {},
+  options: { turningApart?: boolean; play?: { met: readonly string[]; treasure?: boolean } } = {},
 ): { text: string; turning: string; trace: ArcTrace; events: string[] } {
   const trace: ArcTrace = { events: [], beats: { shown: 0, total: arc.beats.length }, chars: 0, budgetChars: 0 };
   // The planned events shown, one whole entry each (its text may run over
@@ -3363,14 +3478,16 @@ export function renderArcPrompt(
   // What the mark means is said the first time it stands.
   let meaning = ": until then heard of, never met";
   const kept = (person: string) => {
-    const act = options.play ? keptForAct(arc, person, options.play.met) : null;
-    const part = options.play && !act ? keptForPart(arc, person) : null;
-    if (!act && !part) {
+    const mark = options.play ? keptMark(arc, person, options.play.met) : null;
+    if (!mark) {
       return "";
     }
-    const mark = ` (KEEP FOR ${act ? `ACT ${act}` : `PART ${part} OF THE MAIN QUEST`}${meaning})`;
+    if (mark.met) {
+      return ` (MAY BE MET; who they really are stays hidden until ${mark.until.toUpperCase()})`;
+    }
+    const said = ` (KEEP FOR ${mark.until.toUpperCase()}${meaning})`;
     meaning = "";
-    return mark;
+    return said;
   };
   if (endedEarly) {
     lines.push(`The party ended this saga's central conflict ahead of the plan: ${endedEarly}`);
@@ -3480,6 +3597,11 @@ export function renderArcPrompt(
       turning.push(`   (the card this beat was written from, in full: read_card ${index + 1})`);
     }
   });
+
+  const spot = options.play?.treasure && activeIndex >= 0 ? treasureSpot(arc, currentAct) : "";
+  if (spot) {
+    turning.push(`This act's treasure, not found yet: ${spot}. When the party comes to it, call roll_treasure and tell them finding it.`);
+  }
 
   // Future acts render as their sketches: the next one in full (its planned
   // allies and party hooks are what the DM should be seeding now), the rest

@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { TRAINED } from "./lib/enforce-combat.mjs";
-import { aiEngine } from "./lib/enforce-narrator.mjs";
+import { aiEngine, fakeModel, reply } from "./lib/enforce-narrator.mjs";
 import { revertTurn } from "./lib/sweep-lifecycle.mjs";
 
 const { test, finish } = suite("test-enforce-treasure");
@@ -187,6 +187,27 @@ await test("the storyteller's roll_treasure finds the act's hoard, and a purse t
   assert.equal(treasureCall(world.campaign(), turn, { cr: 0.125, individual: true }).repeat, true);
   assert.equal(treasureCall(world.campaign(), turn, { cr: 3 }), null, "a second hoard of the act is the storyteller's own to roll");
   assert.deepEqual(gold(), paid);
+});
+
+await test("the storyteller reads where the act's treasure lies until the party has found it, and again when the finding is taken back", async () => {
+  const model = await fakeModel();
+  const { world, fighter } = await table();
+  model.pointAt(world);
+  const [act1, act2] = ARC.saga.sketches;
+  const lies = async (arc) => {
+    setStoryArc(world.campaignId, arc);
+    model.script([reply({ text: "Water drips somewhere below the grating, and the lamp hisses." })]);
+    await model.turn(world, "I look about.", fighter.id, fighter.userId);
+    const said = model.requests.at(-1).messages.map((message) => String(message.content)).join("\n");
+    return said.match(/This act's treasure, not found yet: [^\n]*/)?.[0] ?? null;
+  };
+  const written = { ...ARC, saga: { ...ARC.saga, sketches: [{ ...act1, treasure: "the founder's iron coffer, under the sub-chamber's altar." }, act2] } };
+  assert.equal(await lies(written), "This act's treasure, not found yet: the founder's iron coffer, under the sub-chamber's altar. When the party comes to it, call roll_treasure and tell them finding it.");
+  assert.match(await lies(ARC), /with what Warden Ibbeth keeps\. When/, "a plan written before it was asked for");
+  const finding = createDmTurn(world.campaignId, [], "ai");
+  assert.match(treasureCall(world.campaign(), finding, { cr: 3 }).treasure, /Tell the party finding it/);
+  assert.equal(await lies(written), null, "it has been found");
+  model.close();
 });
 
 await test("a person who runs the game hands out their own treasure, and a table that approves its items is offered it", async () => {

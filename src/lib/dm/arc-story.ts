@@ -3,8 +3,12 @@ import { listChapters } from "@/lib/db/chapters";
 import { slainFoeNames } from "@/lib/db/encounters";
 import { listMessagesInSeqRange } from "@/lib/db/messages";
 import { listNpcs, sameTitledNpc, type Npc } from "@/lib/db/npcs";
+import { listQuests } from "@/lib/db/quests";
 import { listSheets } from "@/lib/db/sheets";
 import { namedInPlay, renderStorySoFar, STORY_SO_FAR_RULE, type StorySoFar } from "@/lib/dm/arc-story-logic";
+import { kinOfHeroes } from "@/lib/dm/hero-facts";
+import { heroTold } from "@/lib/dm/hero-facts-logic";
+import { kinLine } from "@/lib/dm/hero-kin-logic";
 import { callingWords, raceWords } from "@/lib/sheet-words";
 
 // The story so far, read from the records for a planner (the rules and the
@@ -52,14 +56,16 @@ export function storySoFar(campaignId: string): StorySoFar {
     : "";
   const npcs = listNpcs(campaignId);
   const sheets = listSheets(campaignId);
+  const arc = getCampaignById(campaignId)?.storyArc ?? null;
   return {
     heroes: sheets.map((sheet) => ({
       name: sheet.name,
       gender: sheet.gender ?? "",
       build: `level ${sheet.level} ${raceWords(sheet)} ${callingWords(sheet)}`.replace(/\s+/g, " ").trim(),
-      backstory: sheet.backstory ?? "",
+      backstory: heroTold(sheet.backstory ?? "", arc?.heroFacts),
       companion: Boolean(sheet.isCompanion),
     })),
+    kin: kinLine(kinOfHeroes(campaignId)),
     // The Cast as play left it, the ones touched last first. Someone put
     // away (archived) is still someone the table met.
     people: onePersonEach(
@@ -85,12 +91,16 @@ export function storySoFar(campaignId: string): StorySoFar {
       };
     }),
     named: namedInPlay(
-      getCampaignById(campaignId)?.storyArc ?? null,
+      arc,
       listMessagesInSeqRange(campaignId, 0, latestSeq(campaignId))
         .filter((message) => message.authorType === "dm")
         .map((message) => message.content),
       [...npcs.flatMap((npc) => [npc.name, ...npc.aliases]), ...sheets.map((sheet) => sheet.name), ...fallen],
     ),
+    // The party's own log: what the GM keeps for itself is no lead they have.
+    quests: listQuests(campaignId)
+      .filter((quest) => quest.status === "active" && quest.visibility === "party")
+      .map((quest) => ({ name: quest.title, goal: quest.objectives.find((objective) => !objective.done)?.text ?? "" })),
     fallen,
     chapters: chapters
       .filter((chapter) => chapter.status === "closed")

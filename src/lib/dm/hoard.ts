@@ -3,6 +3,7 @@ import { campaignSeats, getCampaignById, type Campaign } from "@/lib/db/campaign
 import type { DmTurn } from "@/lib/db/dm-turns";
 import type { Encounter, EncounterEnemy } from "@/lib/db/encounters";
 import { getParty, setParty } from "@/lib/db/party";
+import { HOARD, hoardLeft } from "@/lib/dm/act-hoard";
 import { currentAct, foeIsBoss, romanNumeral, sagaIndexOf } from "@/lib/dm/arc-logic";
 import { tableNote } from "@/lib/dm/between-io";
 import { partyPrevailed } from "@/lib/dm/cast-foes-logic";
@@ -14,7 +15,7 @@ import { tableT } from "@/lib/dm/lend-character";
 import { payees } from "@/lib/dm/quest-reward";
 import { giveFromServer } from "@/lib/dm/server-gift";
 import type { ToolResult } from "@/lib/dm/tool-errors";
-import { ledgerTakenBack, turnLedger, writeTurnLedger } from "@/lib/dm/turn-marks";
+import { turnLedger, writeTurnLedger } from "@/lib/dm/turn-marks";
 import { hasHumanDm } from "@/lib/dm/viewer";
 import { localeOfTableLanguage } from "@/lib/i18n/locale";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -28,7 +29,6 @@ import { treasureTierForCr } from "@/lib/srd/treasure";
 type Found = { coin: string; each: string; items: Array<{ item: string; name: string; characterId: string }>; offered: boolean };
 
 const FIGHT = "treasure:fight";
-const HOARD = "treasure:hoard";
 const ASKED = "treasure:asked";
 
 // The coin split evenly and each item to whom it was picked for, through the
@@ -104,10 +104,10 @@ export function leaveActHoard(campaignId: string, turnId: string, act?: number, 
   }
   const at = act ?? currentAct(arc);
   const key = actHoardKey(sagaIndex ?? sagaIndexOf(arc), at);
-  const party = getParty(campaignId);
-  if (party.hoards.some((entry) => entry.key === key && !(entry.turnId && ledgerTakenBack(campaignId, entry.turnId, HOARD)))) {
+  if (hoardLeft(campaignId, key)) {
     return null;
   }
+  const party = getParty(campaignId);
   setParty(campaignId, { ...party, hoards: [...party.hoards.filter((entry) => entry.key !== key), { key, turnId }] });
   const tier = partyTier(heroes);
   const found = hand(campaign, turnId, heroes, hoardGold(tier, false), hoardItems(heroes, tier), `Treasure of act ${at}`, (finds) => tableT(campaign)("Treasure of Act {act}: {finds}.", { act: romanNumeral(at), finds }));

@@ -133,6 +133,7 @@ const opening = {
     { text: "The residue on the lake points above the old chapel", waypoints: [step("place", "Open lake above the old quarter")] },
     { text: "Three drowned corpses drag swimmers under", waypoints: [step("fight", "The Tide-Spawn")] },
   ],
+  treasure: "Orsk's tin box, under the boards of the net loft",
   events: [{ kind: "ally", name: "Ferryman Corl", detail: "He rows the party out", trigger: "the first time the party asks", actHint: 1 }],
 };
 // Act 3 as the model should have written it.
@@ -142,12 +143,25 @@ const act3 = {
     { text: "Ferryman Corl rows the party back over the chapel", waypoints: [step("npc", "Ferryman Corl"), step("place", "The shattered chapel")] },
     { text: "The Tidefather rises through the gap in the ward", waypoints: [step("place", "The chapel altar"), step("fight", "The Tidefather")] },
   ],
+  treasure: "the offering chest behind the chapel altar",
   title: "The Tide Rises",
   milestone: "The final choice is made",
   finale: "The party decides the Tidefather's fate.",
   bossEvent: { kind: "setpiece", name: "The Tidefather", detail: "It rises through the gap in the ward", trigger: "when the party stands at the altar", actHint: 3 },
   newEvents: [],
   newCast: [],
+};
+// And act 2, which ends on its own boss and only shows the villain's mark.
+const act2 = {
+  ...act3,
+  beats: [
+    { text: "The Tidefather's mark is found on the drowned quarter's gate", waypoints: [step("place", "The drowned quarter's gate")] },
+    { text: "Ferryman Corl tells what the rite needs", waypoints: [step("npc", "Ferryman Corl")] },
+    { text: "The Wardenless bars the way to the rite", waypoints: [step("place", "The flooded archive"), step("fight", "The Wardenless")] },
+  ],
+  title: "The Flooded Quarter",
+  milestone: "The party learns the rite",
+  bossEvent: null,
 };
 
 // The saga with its first `acts` acts played out and the next still a sketch.
@@ -412,6 +426,7 @@ function fits(schema, value, where = "reply") {
     if (!Array.isArray(value)) return `${where}: not a list`;
     return value.map((entry, index) => fits(schema.items, entry, `${where}[${index}]`)).find(Boolean) ?? "";
   }
+  if (schema.type === "boolean") return typeof value === "boolean" ? "" : `${where}: not a yes or no`;
   if (schema.type === "object") {
     if (typeof value !== "object" || value === null || Array.isArray(value)) return `${where}: not an object`;
     const missing = schema.required.find((key) => !(key in value));
@@ -465,6 +480,7 @@ function strict(schema, where) {
     eventsFired: ["ev1"], eventsDropped: [], newEvents: [],
     castUpdates: [{ id: "np1", notes: "Corl rowed them out and waits at the wharf.", status: "unchanged" }], newCast: [],
     sketchUpdates: [{ act: 3, milestone: "The party binds what rang the bell.", boss: "unchanged", allies: null }],
+    company: [{ name: "Ferryman Corl", with: true, where: "" }],
     worldArcUpdates: [{ id: "wa1", stance: "opposing", consequence: "" }],
   };
   assert.equal(fits(PLAN_SCHEMAS.refresh.schema, delta), "");
@@ -680,7 +696,7 @@ try {
   {
     const game = table("Schema refused", playedThrough(1));
     requests.length = 0;
-    script.details = [];
+    script.details = [act2];
     script.refuseSchema = true;
     assert.equal(await planExhaustedArc(game.id), true, "the act is planned all the same");
     assert.deepEqual(sent("detail").map((request) => Boolean(request.format)), [true, false], "refused once, then asked without");
@@ -700,6 +716,7 @@ try {
     // no text: no refusal to read, so the planner's own call asks again.
     const silent = table("Schema leaves it silent", playedThrough(1));
     requests.length = 0;
+    script.details = [act2];
     script.silentWithSchema = true;
     assert.equal(await planExhaustedArc(silent.id), true);
     assert.deepEqual(sent("detail").map((request) => Boolean(request.format)), [true, false]);

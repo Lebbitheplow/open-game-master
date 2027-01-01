@@ -1,7 +1,12 @@
 import { containsPhrase, namesPattern, textKey } from "../language/text-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { stems } from "../language/language.ts";
-import { foeIsBoss, nameTerms, seatBossFight, type ArcBeat, type StoryArc, type Waypoint } from "./arc-logic.ts";
+import { HOOK_RULE } from "./hero-facts-check.ts";
+import { DOUBLE_RULE, GROWTH_RULE, HOME_RULE } from "./act-ground-logic.ts";
+import { foeIsBoss, MAX_WAYPOINTS_PER_BEAT, nameTerms, seatBossFight, type ArcBeat, type StoryArc, type Waypoint } from "./arc-logic.ts";
+import { STEP_RULE } from "./main-quest-logic.ts";
+import { head } from "./person-name-logic.ts";
+import { keptOnStage, keptPerson, type KeptPerson, type PlannedMoment } from "./plan-people-logic.ts";
 import { lexicalMatch } from "./waypoint-logic.ts";
 
 // What a planner's beats are held to before they are kept (the full campaign
@@ -40,6 +45,9 @@ export type PlanFacts = {
   // Whether the table's acts hold a fight at all: false where it asked for
   // few of them (combatPace "rare").
   fights?: boolean;
+  // Whom the plan keeps for a later act or part (plan-people-logic.ts): heard
+  // of until then, and in no step, meeting or cast list before it.
+  kept?: readonly KeptPerson[];
   language: TableLanguage;
 };
 
@@ -70,13 +78,6 @@ function opensOnHero(text: string, calls: readonly string[]): boolean {
   return calls.some((call) => textKey(line.slice(0, call.length)) === textKey(call) && /^\s+\p{L}/u.test(line.slice(call.length)));
 }
 
-// The part of a step that says who or what it is: up to its first comma or
-// bracket. "Vesh, who can tell Ilvane what Maerin wanted" is a step about
-// Vesh.
-function head(text: string): string {
-  return text.split(/[,;:(\u2013\u2014]|\s-\s/)[0];
-}
-
 // Whether text names a hero as themselves: the name as whole words, not as
 // whose something is ("Pip's old crew").
 function namesHero(text: string, calls: readonly string[]): boolean {
@@ -92,7 +93,7 @@ function namesHero(text: string, calls: readonly string[]): boolean {
   return false;
 }
 
-export type StepFault = "scripted" | "hero" | "gone" | "held" | "company";
+export type StepFault = "scripted" | "hero" | "gone" | "kept" | "held" | "company";
 
 // The faults that keep a step from ever being ticked. Someone already at the
 // party's side can still be spoken with, so that one is only asked about.
@@ -121,6 +122,9 @@ export function stepFault(waypoint: Pick<Waypoint, "kind" | "text">, facts: Plan
   if (waypoint.kind === "fight" && facts.gone.some((name) => !numbered(name) && containsPhrase(waypoint.text, name))) {
     return "gone";
   }
+  if ((waypoint.kind === "npc" || waypoint.kind === "fight") && keptPerson(waypoint.text, facts.kept)) {
+    return "kept";
+  }
   if (waypoint.kind === "item" && facts.held.some((name) => stems(name, facts.language).length >= 2 && lexicalMatch(waypoint.text, name, facts.language))) {
     return "held";
   }
@@ -136,6 +140,7 @@ const FAULT_WORDS: Record<StepFault, string> = {
   scripted: "scripts what a player's hero does. A step waits on a place reached, a person of the world spoken with, a thing gained or a foe beaten; which hero does it is the players' to decide",
   hero: "names a player's hero as the person to speak with. A person step names someone of the world, never a hero",
   gone: "needs someone who is dead or gone",
+  kept: "brings on somebody the plan keeps for later. Until then the party hears of them, or finds what they left behind, and no more: name somebody else",
   held: "asks for a thing the party already carries",
   company: "waits on someone who already travels with the party. They are not found, met or freed again: make what they tell or decide a narrative step, or name someone else",
 };
@@ -145,7 +150,7 @@ const FAULT_WORDS: Record<StepFault, string> = {
 export function actPlanProblems(
   beats: readonly PlannedBeat[],
   facts: PlanFacts,
-  options: { finalBoss?: string; minBeats?: number; maxBeats?: number; minFights?: number } = {},
+  options: { finalBoss?: string; minBeats?: number; maxBeats?: number; minFights?: number; events?: readonly unknown[]; act?: number } = {},
 ): string[] {
   const problems: string[] = [];
   const calls = heroCalls(facts.heroes);
@@ -167,12 +172,20 @@ export function actPlanProblems(
       }
     }
   });
+  for (const event of options.events ?? []) {
+    const moment = event as PlannedMoment;
+    const one = keptOnStage(moment, facts.kept, options.act ?? 1);
+    if (one) {
+      problems.push(`The event "${moment.name}" ${FAULT_WORDS.kept} (${one.name} waits for ${one.until}).`);
+    }
+  }
   const boss = options.finalBoss?.trim() ?? "";
   if (boss && !beats.some((beat) => containsPhrase(beat.text, boss) || (beat.waypoints ?? []).some((waypoint) => waypoint.kind === "fight" && (containsPhrase(waypoint.text, boss) || containsPhrase(boss, waypoint.text))))) {
     problems.push(`This is the saga's last act and none of its beats faces ${boss}. Its last beat is the confrontation with ${boss}, with a fight step naming ${boss}.`);
   }
   if (facts.fights && beats.length) {
-    const fights = beats.filter((beat) => hasFight([beat])).length;
+    // A step about to be taken out is no fight the act has.
+    const fights = beats.filter((beat) => hasFight([beat], facts)).length;
     if (!fights) {
       problems.push(FIGHTLESS_ACT);
     } else if (fights < (options.minFights ?? 1)) {
@@ -191,21 +204,81 @@ const FIGHTLESS_ACT =
 // A longer campaign's act with its boss as its only fight: the way there is
 // all talk, and the act is over at the first blow struck.
 const ONE_FIGHT_ACT =
-  "Only one beat of the act has a fight step. Give another of its beats a danger of its own, against a different foe, on the way there: it may be one the party can talk down or slip past.";
+  "Only one beat of the act has a fight step. Give another of its beats a danger of its own, against a different foe, on the way there, and make one of the two hard: it may be one the party can talk down or slip past.";
 
-const hasFight = (beats: readonly PlannedBeat[]) => beats.some((beat) => beat.waypoints?.some((waypoint) => waypoint.kind === "fight"));
+// What a planner is asked to do better and is not held to: a plan that leaves
+// it out is still a plan.
+const ASKED_ONLY: readonly string[] = [STEP_RULE, GROWTH_RULE, HOME_RULE, DOUBLE_RULE, HOOK_RULE];
 
-// The act just written, with its sketch's own boss seated when its planner
-// left it without a fight (arc-logic.ts seatBossFight). An act whose sketch
-// names no boss stays as it was written.
-export function withActDanger(arc: StoryArc, facts: PlanFacts, act: number): StoryArc {
+const hasFight = (beats: readonly PlannedBeat[], facts: PlanFacts) => beats.some((beat) => beat.waypoints?.some((waypoint) => waypoint.kind === "fight" && !neverLands(stepFault(waypoint, facts))));
+
+// How much is wrong with a plan. Act III of an epic run was written twice: the
+// first had three fights and two steps the server puts right by itself, the
+// second one fight and one such step, and the second was kept for having
+// fewer faults (arc run 2027-01-01). So what is mended here weighs least and
+// what nothing can mend weighs most.
+const MENDED = 1;
+const WRONG = 3;
+const FIGHTLESS = 6;
+export function planWeight(problems: readonly string[]): number {
+  const mended = [...Object.values(FAULT_WORDS), ...ASKED_ONLY];
+  return problems.reduce((sum, problem) => sum + (problem === FIGHTLESS_ACT ? FIGHTLESS : mended.some((words) => problem.includes(words)) ? MENDED : WRONG), 0);
+}
+
+// Whether a second draft is the better of two.
+export function betterDraft(second: readonly string[], first: readonly string[]): boolean {
+  const change = planWeight(second) - planWeight(first);
+  return change < 0 || (change === 0 && second.length < first.length);
+}
+
+// The act just written, with the dangers its planner left out: its sketch's
+// own boss first (arc-logic.ts seatBossFight), then, where the campaign's
+// length asks an act for more than one (`minFights`), the enemies the plan
+// already has: its cast's, the newest first (whom this act brought in, before
+// the great name of the first act), and the group behind it all. Nobody is
+// invented, so an act of a plan with no such foe stays as it was written.
+export function withActDanger(arc: StoryArc, facts: PlanFacts, act: number, minFights = 1): StoryArc {
   const boss = arc.saga?.sketches.find((sketch) => sketch.act === act)?.boss?.name ?? "";
-  if (!facts.fights || !boss || hasFight(arc.beats.filter((beat) => beat.act === act)) || stepFault({ kind: "fight", text: boss }, facts)) {
+  const mine = (beat: ArcBeat) => beat.act === act;
+  const open = (beat: ArcBeat) => beat.status !== "done" && beat.status !== "skipped";
+  if (!facts.fights) {
     return arc;
   }
-  const beats = arc.beats.map((beat) => ({ ...beat }));
-  seatBossFight(beats, act, boss, { ensure: true });
-  return { ...arc, beats };
+  const sound = (foe: string) => !stepFault({ kind: "fight", text: foe }, facts);
+  let beats = arc.beats;
+  if (boss && !hasFight(beats.filter(mine), facts) && sound(boss)) {
+    beats = beats.map((beat) => ({ ...beat }));
+    seatBossFight(beats, act, boss, { ensure: true });
+  }
+  const group = arc.villain?.kind === "group" && !arc.villain.fallen ? [arc.villain.name] : [];
+  const foes = [...arc.cast.filter((npc) => npc.stance === "enemy" && npc.status === "active").map((npc) => npc.name).reverse(), ...group];
+  for (const foe of foes) {
+    const fights = beats.filter((beat) => mine(beat) && hasFight([beat], facts));
+    if (fights.length >= minFights) {
+      break;
+    }
+    // On the way there: neither the act's first scene nor its last, and where
+    // the plan already speaks of them if it does.
+    const way = beats.filter(mine).slice(1, -1).filter((beat) => open(beat) && !beat.cardId && !hasFight([beat], facts));
+    const seat = way.find((beat) => containsPhrase(beat.text, foe)) ?? way[0];
+    if (!seat || !sound(foe) || fights.some((beat) => beat.waypoints?.some((step) => step.kind === "fight" && (containsPhrase(step.text, foe) || containsPhrase(foe, step.text))))) {
+      continue;
+    }
+    const step: Waypoint = { kind: "fight", text: foe.slice(0, STEP_CHARS), done: false };
+    beats = beats.map((beat) => (beat === seat ? { ...beat, waypoints: [...(beat.waypoints ?? []).slice(0, MAX_WAYPOINTS_PER_BEAT - 1), step] } : beat));
+  }
+  return beats === arc.beats ? arc : { ...arc, beats };
+}
+
+// The plan without whoever it keeps for later, where a planner brought them on
+// all the same: a meeting planned for this act goes, and so does a place in
+// the cast of somebody who belongs to a later part of the main quest. One the
+// plan keeps for a later act of this saga stays in the cast, which marks them
+// (arc-logic.ts renderArcPrompt).
+export function withoutKept(arc: StoryArc, facts: PlanFacts, act: number): StoryArc {
+  const events = arc.events.filter((event) => event.status !== "pending" || event.cardId || !keptOnStage(event, facts.kept, act));
+  const cast = arc.cast.filter((npc) => npc.notes || keptPerson(npc.name, facts.kept)?.act !== null);
+  return events.length === arc.events.length && cast.length === arc.cast.length ? arc : { ...arc, events, cast };
 }
 
 // The same checks for steps written onto beats that already stand (the

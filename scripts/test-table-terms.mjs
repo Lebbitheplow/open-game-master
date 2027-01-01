@@ -245,7 +245,7 @@ try {
     assert.match(planAsk.user, /give an act a boss only when its story turns on a fight/, "and the table's pace reaches it");
     const [openingAsk] = sent("opening");
     assert.match(openingAsk.system, /when act 1 has no boss, the turning point that settles its milestone/, "act 1 need not end on a fight");
-    assert.match(openingAsk.system, /Write a fight step only where the beat cannot land without that fight/);
+    assert.match(openingAsk.system, /A fight step is for a foe with the will and the means to hurt the party\. They may still be talked down/);
     assert.ok(openingAsk.system.includes(TABLE_LIMITS_RULE));
     assert.equal(sent("plan").length + sent("opening").length, 2, "a plan with no boss is not plotted again");
     const arc = game.arc();

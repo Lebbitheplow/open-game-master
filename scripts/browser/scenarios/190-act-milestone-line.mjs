@@ -31,7 +31,7 @@ export default {
     await line.scrollIntoViewIfNeeded();
     await untilStill(page).catch(() => undefined);
     const text = ((await line.textContent()) ?? "").replace(/\s+/g, " ").trim();
-    check(/^The act's end brings Grusha Ashtusk and Pip Tansy the experience for a new level: level up from your sheet\.$/.test(text), `the line names who and what to do, to its end (${text})`);
+    check(/^The act's end brings Grusha Ashtusk and Pip Tansy the experience for a new level: you can now take level \d+ from your sheet\.$/.test(text), `the line names who and what to do, to its end (${text})`);
     const box = await line.boundingBox();
     const size = page.viewportSize();
     check(box && size && box.x >= 0 && box.x + box.width <= size.width + 1, `the line sits inside the window's width (${JSON.stringify(box)})`);

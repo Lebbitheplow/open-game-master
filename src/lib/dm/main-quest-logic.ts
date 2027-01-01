@@ -1,4 +1,5 @@
 import { containsPhrase, textKey } from "../language/text-logic.ts";
+import { ARTICLE } from "./person-name-logic.ts";
 import {
   antagonistName,
   currentAct,
@@ -43,7 +44,8 @@ export type Villain = {
   face?: string;
   goal: string;
   reason: string;
-  // Their plan, in order: what is under way while the party does other things.
+  // Their plan, in order: what their side does somewhere while the party does
+  // other things.
   steps: string[];
   // Who takes the plan up when the villain is beaten early.
   successor?: string;
@@ -171,16 +173,57 @@ export function villainAmong(villain: Villain, names: readonly string[]): boolea
     : names.some((name) => foeIsBoss(name, villainFace(villain)));
 }
 
-// The step of the villain's plan that is under way: spread over the acts of
-// one saga, or over the parts of a main quest.
-export function villainStep(arc: StoryArc): string {
+// A group with somebody at its head. An epic run was against "The Tide-Singers
+// of Eelpie", who had no leader to meet and a plan made of rules ("the island
+// will not return until..."), and in three acts the table never heard of them
+// (arc run 2027-01-01). Asked twice and still nobody, the plan's own people are
+// looked through: whom it ends on, then who was to follow the one it lacks.
+export function withFace(villain: Villain, finaleBoss: PlannedBoss | null | undefined): Villain {
+  if (villain.kind !== "group" || villain.face || villain.fallen) {
+    return villain;
+  }
+  const own = (name: string | undefined) => (name && !sameName(name, villain.name) && nameTerms(name).length ? name : "");
+  const { successor, ...rest } = villain;
+  const face = own(finaleBoss?.name) || own(successor);
+  return face ? { ...rest, face, ...(successor && !sameName(successor, face) ? { successor } : {}) } : villain;
+}
+
+// Where the villain's plan does not reach. Each part of a quest is a region of
+// its own with a step of the plan set in it; the steps of a single saga are
+// spread over more acts than there are of them, and each act's own planner
+// shows what they come to there (arc.ts villainLines).
+const unreached = (villain: Villain, parts: ReadonlyArray<{ place?: string }>) =>
+  parts.flatMap((part) => (part.place && textKey(part.place) && !villain.steps.some((step) => happensAt(step, part.place!)) ? [part.place] : []));
+
+const happensAt = (step: string, place: string) => placeTerms(place).some((term) => containsPhrase(step, term));
+
+// The words a place is known by: its names, or the whole of it where a planner
+// wrote it with none ("the carved cliff-steps above the northern sea").
+export function placeTerms(place: string): string[] {
+  const named = place.split(/[,;:(\u2013\u2014]/u).flatMap((piece) => {
+    const words = piece.trim().replace(ARTICLE, "");
+    return nameTerms(piece).filter((term) => term !== textKey(words) || /^\p{Lu}\S*$/u.test(words));
+  });
+  return named.length ? [...new Set(named)] : textKey(place) ? [textKey(place)] : [];
+}
+
+// The step of the villain's plan that is under way: the one set where the
+// story is now, else as they are spread over the acts of one saga, or over the
+// parts of a main quest. `act`: the act asked about, where it is not the one in
+// play.
+export function villainStep(arc: StoryArc, act = currentAct(arc)): string {
   const steps = arc.villain?.steps ?? [];
   if (!steps.length || arc.villain?.fallen) {
     return "";
   }
   const quest = arc.mainQuest;
   const now = quest ? partNow(quest) : null;
-  const [at, of] = quest && now ? [now.part - 1, quest.parts.length] : [currentAct(arc) - 1, arc.saga?.plannedActs ?? 1];
+  const place = (quest && now ? now.place : arc.saga?.sketches.find((sketch) => sketch.act === act)?.place) ?? "";
+  const here = steps.find((step) => happensAt(step, place));
+  if (here) {
+    return here;
+  }
+  const [at, of] = quest && now ? [now.part - 1, quest.parts.length] : [act - 1, arc.saga?.plannedActs ?? 1];
   return steps[Math.min(steps.length - 1, Math.max(0, Math.floor((at * steps.length) / Math.max(1, of))))];
 }
 
@@ -260,23 +303,6 @@ export function partsAhead(arc: Pick<StoryArc, "mainQuest">): QuestPart[] {
   return arc.mainQuest?.parts.filter((part) => part.status === "ahead") ?? [];
 }
 
-// The part the main quest keeps somebody for: the villain for its last, and
-// the boss of a part ahead for that one. Null for anybody else, and once
-// their part is in play.
-export function keptForPart(arc: StoryArc, person: string): number | null {
-  const ahead = partsAhead(arc);
-  const terms = nameTerms(person);
-  if (!ahead.length || !terms.length) {
-    return null;
-  }
-  const calls = (name: string | undefined) => Boolean(name) && nameTerms(name!).some((term) => terms.includes(term));
-  const villain = arc.villain && !arc.villain.fallen ? arc.villain : null;
-  if (villain && (calls(villain.face) || calls(villain.name))) {
-    return ahead[ahead.length - 1].part;
-  }
-  return ahead.find((part) => calls(part.boss?.name))?.part ?? null;
-}
-
 // ---- writing it ----
 
 export type QuestOutline = { quest: MainQuest; villain: Villain; premise: string };
@@ -347,11 +373,18 @@ function partProblems(parts: readonly QuestPart[], villain: Villain): string[] {
   return problems;
 }
 
+// What a step is asked for again with. Nothing here can mend one, and a plan
+// with such a step is still a plan (arc-plan-check.ts planWeight).
+export const STEP_RULE = "A step is one thing the villain's people do in a place, by the place's name, so that whoever comes there sees or feels it. It is never a rule, a secret or a wish.";
+
 // Whether the ending has anything to do with the villain. Read from their
 // name, so an ending about something they caused has to say whose doing it is.
 // A plan with no villain and nobody to fight in any act is a peaceful premise
 // kept (issue 1321), and is not asked for one.
-export function villainProblems(villain: Villain | null | undefined, ending: { finale: string; finaleBoss: PlannedBoss | null; sketches?: ReadonlyArray<{ boss: PlannedBoss | null }> }): string[] {
+export function villainProblems(
+  villain: Villain | null | undefined,
+  ending: { finale: string; finaleBoss: PlannedBoss | null; sketches?: ReadonlyArray<{ boss: PlannedBoss | null }>; parts?: ReadonlyArray<{ place?: string }> },
+): string[] {
   if (!villain) {
     const peaceful = !ending.finaleBoss && ending.sketches?.length && ending.sketches.every((sketch) => !sketch.boss);
     return peaceful ? [] : [
@@ -362,8 +395,16 @@ export function villainProblems(villain: Villain | null | undefined, ending: { f
   if (!villain.goal || !villain.reason) {
     problems.push(`The villain (${villain.name}) needs both a goal and a reason for it.`);
   }
+  if (villain.kind === "group" && !villain.face) {
+    problems.push(`The villain (${villain.name}) is a group with nobody at its head. Write as face the one person who leads it, by name: somebody the party hears of, and can meet in the end.`);
+  }
   if (villain.steps.length < 2) {
     problems.push(`The villain (${villain.name}) has no plan under way. Write 3 or 4 steps, in order, that they take while the party is busy elsewhere.`);
+  } else {
+    const nowhere = unreached(villain, ending.parts ?? []).map((place) => `"${place.slice(0, 80)}"`);
+    if (nowhere.length) {
+      problems.push(`No step of the villain's plan happens in ${nowhere.join(", ")}. ${STEP_RULE}`);
+    }
   }
   const told = `${ending.finale}\n${ending.finaleBoss?.name ?? ""}\n${ending.finaleBoss?.detail ?? ""}`;
   if (told.trim() && ![...nameTerms(villain.name), ...nameTerms(villain.face ?? "")].some((term) => containsPhrase(told, term))) {

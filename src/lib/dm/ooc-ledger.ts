@@ -6,11 +6,19 @@
 // roll behind the screen is not for this answer.
 import { listRecentRolls } from "@/lib/db/rolls";
 import { getSheetById } from "@/lib/db/sheets";
+import { partyLevelFacts } from "@/lib/dm/story-xp";
 import { rollerName } from "@/lib/roll-labels";
 
 const SHOWN = 14;
 
+// What the record says for an answer out of character: the heroes' levels (a
+// question about one was answered from the story's own pace, and wrong), and
+// the dice.
 export function oocLedger(campaignId: string): string {
+  return [partyLevelFacts(campaignId), seenDice(campaignId)].filter(Boolean).join("\n");
+}
+
+function seenDice(campaignId: string): string {
   const rolls = listRecentRolls(campaignId, SHOWN * 2).filter((roll) => roll.visibility === "public").slice(-SHOWN);
   if (!rolls.length) {
     return "";

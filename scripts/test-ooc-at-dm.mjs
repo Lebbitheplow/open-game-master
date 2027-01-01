@@ -172,7 +172,12 @@ await test("@GM gets an out-of-character answer at once: one call, written as ta
   // The turn's tools stay in the prompt so a local narrator's cache holds
   // (src/lib/dm/turn-context.ts proseOnlyTools); the answer may call none of them.
   assert.ok(request.tools?.length, "the answer's prompt lost the turn's tools");
-  assert.equal(request.messages.at(-1).content, OOC_ANSWER_INSTRUCTION);
+  // With nothing rolled, refused or undone, all it is sent beside the question
+  // is where each hero stands.
+  const [asked, ...facts] = request.messages.at(-1).content.split("\n").slice(-2);
+  assert.ok(OOC_ANSWER_INSTRUCTION.endsWith(asked), asked);
+  assert.equal(facts.length, 1);
+  assert.match(facts[0], /^Each hero's level as their sheet has it: /);
   assert.match(JSON.stringify(request.messages), /could I jump the gap/);
   assert.deepEqual(said().at(-1), ["dm", "(ooc) Yes, it's about ten feet. You can try it with a Strength (Athletics) check when you act."]);
   const stored = listRecentMessages(world.campaignId, 1)[0];

@@ -164,11 +164,41 @@ export function levelAfterAct(hero: { level: number; xp: number }, pace: Pace, l
   return Math.max(now, Math.min(20, pace.startingLevel + pace.actsEnded, now + 1));
 }
 
-// The line the table reads when an act's end brought heroes a level.
-export function actMilestoneLine(names: readonly string[]): string {
-  if (!names.length) {
+// The line the table reads when an act's end brought heroes a level. It names
+// the level: the GM was asked about a line that did not, agreed with the
+// number the player guessed, and told a 2nd level hero to take the 4th (full
+// epic run, #37).
+export function actMilestoneLine(heroes: readonly { name: string; level: number }[]): string {
+  const byLevel = new Map<number, string[]>();
+  for (const hero of heroes) {
+    byLevel.set(hero.level, [...(byLevel.get(hero.level) ?? []), hero.name]);
+  }
+  return [...byLevel]
+    .map(([level, names]) => {
+      const listed = names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+      return `The act's end brings ${listed} the experience for a new level: you can now take level ${level} from your sheet.`;
+    })
+    .join(" ");
+}
+
+// Each hero's level and the next one, for an answer outside the story: what a
+// player asks about a level is answered from these and not from the number in
+// the question.
+export function levelFacts(
+  heroes: readonly { name: string; level: number; xp: number }[],
+  thresholds: readonly number[],
+  levelForXp: (xp: number) => number,
+): string {
+  if (!heroes.length) {
     return "";
   }
-  const listed = names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
-  return `The act's end brings ${listed} the experience for a new level: level up from your sheet.`;
+  const said = heroes.map(({ name, level, xp }) => {
+    const reached = levelForXp(xp);
+    const next = thresholds[Math.max(level, reached)];
+    const later = next === undefined ? "" : `; level ${Math.max(level, reached) + 1} needs ${next} XP and is not earned yet`;
+    return reached > level
+      ? `${name} is level ${level} with ${xp} XP and can take level ${reached} now, from the sheet${later}`
+      : `${name} is level ${level} with ${xp} XP${later}`;
+  });
+  return `Each hero's level as their sheet has it: ${said.join(". ")}. If the question is about a level, answer with these numbers, also when the player names another one.`;
 }

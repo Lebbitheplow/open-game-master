@@ -200,6 +200,10 @@ const story = {
   assert.deepEqual(sequelProblems(fresh, concluded, story), [], "a new danger, and a new foe of an old kind, are a sequel");
   // Someone hostile, or met and gone their own way, may well be next.
   assert.deepEqual(sequelProblems({ antagonist: "Alderman Besskara, who wants the lake kept quiet", finaleBoss: boss("Alderman Besskara"), sketches: [] }, concluded, story), []);
+  // A prisoner is no friend, and the open quests are the party's leads.
+  const held = renderStorySoFar({ ...story, people: [person("Mattis Rennick", { withParty: true, captive: true, heldBy: "Hedda" })], quests: [{ name: "The Tide-Bells", goal: "Find out where the tide-bells were shipped" }] }, null);
+  assert.match(held, /^- Mattis Rennick, goes with the party, held prisoner by Hedda$/m);
+  assert.match(held, /^Quests the party has open:\n- The Tide-Bells: Find out where the tide-bells were shipped$/m);
   ok("a sequel whose villain is the old villain, a friend just won or someone dead is found; a new danger is not");
 }
 
