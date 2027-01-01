@@ -57,6 +57,7 @@ import {
   reactionAttitude,
   resolveSocialCheck,
   socialCheckDc,
+  ATTITUDE_SHOWS,
 } from "@/lib/dm/social";
 import { resolvedAdvantage, resolveRollExpression, resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
 import { heldDieWaits, rollExtrasFor, spendRollCarriers } from "@/lib/dm/forced-save";
@@ -456,7 +457,7 @@ export function handleNpcReaction(
       rolled: false,
       note: known.metAt
         ? `${npc.name} already knows the party and is ${npc.attitude}; a first impression is not rolled twice. Narrate them true to it: a social_check, or set_npc when the story itself changes how they feel, moves it.`
-        : `${npc.name}'s attitude was already set before this meeting: ${npc.attitude}. Narrate the greeting in that light: a social_check, or set_npc when the story itself changes how they feel, moves it.`,
+        : `${npc.name}'s attitude was already set before this meeting: ${npc.attitude}. ${ATTITUDE_SHOWS[npc.attitude]} Narrate the greeting in that light: a social_check, or set_npc when the story itself changes how they feel, moves it.`,
     };
   }
   // Somebody the plan already knows is not a stranger to be rolled for.
@@ -473,7 +474,7 @@ export function handleNpcReaction(
       npc: npc.name,
       attitude,
       rolled: false,
-      note: `${npc.name} is one of the story's own people${planned.role ? ` (${planned.role})` : ""}, so nothing was rolled: the plan starts them ${attitude} toward the party.${planned.agenda ? ` Secret, what they want: ${planned.agenda.replace(/[.\s]+$/, "")}.` : ""} Narrate the greeting true to that, and give none of the secret away.`,
+      note: `${npc.name} is one of the story's own people${planned.role ? ` (${planned.role})` : ""}, so nothing was rolled: the plan starts them ${attitude} toward the party. ${ATTITUDE_SHOWS[attitude]}${planned.agenda ? ` Secret, what they want: ${planned.agenda.replace(/[.\s]+$/, "")}.` : ""} Narrate the greeting true to that, and give none of the secret away.`,
     };
   }
   const modifier = args.modifier ?? 0;
@@ -512,7 +513,7 @@ export function handleNpcReaction(
     npc: npc.name,
     roll: outcome.total,
     attitude,
-    note: `${npc.name} reacts as ${attitude} (2d6${modifier ? ` with ${modifier >= 0 ? "+" : ""}${modifier}` : ""} = ${outcome.total}). Narrate the greeting in that light.`,
+    note: `${npc.name} reacts as ${attitude} (2d6${modifier ? ` with ${modifier >= 0 ? "+" : ""}${modifier}` : ""} = ${outcome.total}), which outranks the trait you gave them. ${ATTITUDE_SHOWS[attitude]} Narrate the greeting in that light.`,
   };
 }
 

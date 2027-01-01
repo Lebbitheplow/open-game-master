@@ -79,7 +79,7 @@ import {
   rollDcFor,
   type RollArgs,
 } from "@/lib/dm/rolls";
-import { saveNamingSkill } from "@/lib/dm/roll-args";
+import { rollMeant, saveNamingSkill } from "@/lib/dm/roll-args";
 import { strictnessShift } from "@/lib/dm/safety-logic";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -182,7 +182,8 @@ export function handleRequestRoll(
     return invalidArguments(needs, parsed.error, raw);
   }
   // The AI's save that names a skill is that skill's check (roll-args.ts).
-  let args: RollArgs = aiAsked ? saveNamingSkill(parsed.data) : parsed.data;
+  const meant = aiAsked ? rollMeant(saveNamingSkill(parsed.data)) : { args: parsed.data, note: null };
+  let args: RollArgs = meant.args;
   // A hit die is spent, not rolled as a check: a request_roll for one rolled
   // a d20 and healed nobody, and the narration healed the player anyway
   // (#932). Asked before anything is rolled.
@@ -204,11 +205,14 @@ export function handleRequestRoll(
   // resolved rolled the next check with no disadvantage, and a torch just
   // lit left a check by sight in the dark (play-test 2026-12-19).
   const missing = aiAsked && !args.characterId?.trim() ? alliesNamedIn(args.reason ?? "", sheets) : [];
-  const opened = resolveSheetRef(args.characterId, sheets, sheetsById) ?? (missing.length === 1 ? missing[0] : null);
+  // With one hero at the table there is nobody else a check could be for.
+  const heroes = sheets.filter((entry) => !entry.summon);
+  const only = aiAsked && !args.characterId?.trim() && heroes.length === 1 && canWaitOnRoll(args.kind) && args.kind !== "initiative" ? heroes[0] : null;
+  const opened = resolveSheetRef(args.characterId, sheets, sheetsById) ?? (missing.length === 1 ? missing[0] : only);
   // The storyteller left characterId out, and its reason names one character
   // and no other ("Wren asks the shadow-thing whether ..."): the roll is
   // theirs (arc run 2026-12-28, #76). Two names are not guessed between.
-  const rollerNote = opened && !args.characterId?.trim() ? `characterId was missing: rolled for ${opened.name}, whom the reason names.` : null;
+  const rollerNote = opened && !args.characterId?.trim() ? `characterId was missing: rolled for ${opened.name}, ${missing.length === 1 ? "whom the reason names" : "the only hero here"}.` : null;
   if (opened && rollerNote) {
     args = { ...args, characterId: opened.id };
   }
@@ -228,6 +232,12 @@ export function handleRequestRoll(
     const byAlly = args.advantage === "advantage" && (args.kind === "skill_check" || args.kind === "ability_check") && alliesNamedIn(args.advantageReason, sheets).some((ally) => ally.id !== sheet?.id);
     args = { ...args, advantageSource: byAlly ? "help" : "other" };
     taken.push(`advantageSource ${args.advantageSource}`);
+  }
+  // Inspiration they do not hold buys nothing, and the check is made without
+  // it: the call was sent back for a field no dice turn on.
+  if (aiAsked && args.useInspiration && sheet && !heldInspiration(sheet)) {
+    args = { ...args, useInspiration: undefined };
+    claimNote = `${sheet.name} holds no Inspiration, so this was rolled without it. The GM awards it with set_condition condition "inspiration".`;
   }
   const claimsHelp = turn.actor === "ai" && args.advantage === "advantage" && args.advantageSource === "help";
   if (turn.actor === "ai" && args.advantage && args.advantage !== "none") {
@@ -259,8 +269,8 @@ export function handleRequestRoll(
   }
   // What the answer says of a claim or a DC the server set aside, whichever
   // way the roll goes on (thrown here, or dealt to its player).
-  const kept: { dcNote: string | null; senseNote: string | null; againstNote: string | null; rollerNote: string | null; difficultyNote: string | null } = { dcNote: null, senseNote: null, againstNote: null, rollerNote, difficultyNote: null };
-  const claimFields = () => ({ ...(claimNote ? { advantageNote: claimNote } : {}), ...(kept.dcNote ? { dcNote: kept.dcNote } : {}), ...(kept.difficultyNote ? { difficultyNote: kept.difficultyNote } : {}), ...(kept.senseNote ? { senseNote: kept.senseNote } : {}), ...(kept.againstNote ? { againstNote: kept.againstNote } : {}), ...(kept.rollerNote ? { rollerNote: kept.rollerNote } : {}), ...(taken.length ? { taken: takenNote(taken) } : {}) });
+  const kept: { dcNote: string | null; senseNote: string | null; againstNote: string | null; rollerNote: string | null; difficultyNote: string | null; formNote: string | null } = { formNote: meant.note, dcNote: null, senseNote: null, againstNote: null, rollerNote, difficultyNote: null };
+  const claimFields = () => ({ ...(claimNote ? { advantageNote: claimNote } : {}), ...(kept.dcNote ? { dcNote: kept.dcNote } : {}), ...(kept.difficultyNote ? { difficultyNote: kept.difficultyNote } : {}), ...(kept.senseNote ? { senseNote: kept.senseNote } : {}), ...(kept.againstNote ? { againstNote: kept.againstNote } : {}), ...(kept.formNote ? { formNote: kept.formNote } : {}), ...(kept.rollerNote ? { rollerNote: kept.rollerNote } : {}), ...(taken.length ? { taken: takenNote(taken) } : {}) });
   // The dead roll nothing: not a check, not a save, not initiative. A pet's
   // check is the pet's roll, its owner only named in characterId.
   if (sheet && !args.petName) {

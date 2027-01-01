@@ -28,7 +28,7 @@ import { wornOnChecks } from "@/lib/dm/monster-abilities";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getClock } from "@/lib/db/clock";
 import { stealthyAlone } from "@/lib/dm/mt-srd-ranger";
-import { getActiveEncounter, type EncounterEnemy } from "@/lib/db/encounters";
+import { getActiveEncounter, getEncounter, getEnemy, type EncounterEnemy } from "@/lib/db/encounters";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { d20Expression, rollExpression } from "@/lib/dice";
 import { resolveMonster } from "@/lib/bestiary";
@@ -177,8 +177,17 @@ export function contestedBy(
   ref: { againstEnemyId?: string; againstMonster?: string; dc?: number },
   byAi: boolean,
 ): { opponent?: Opponent; dc?: number; note?: string } | ToolError {
-  const name = ref.againstMonster?.trim() ?? "";
-  if (!byAi || ref.againstEnemyId || !name) {
+  // An enemy's id sent with no fight running names who it was in the fight
+  // that had them, and a name sent there is the name it is: with nobody of
+  // either on record the check is judged by its DC, as an unknown name is.
+  const id = ref.againstEnemyId?.trim() ?? "";
+  const inFight = Boolean(id && getActiveEncounter(campaign.id));
+  const met = byAi && id && !inFight ? getEnemy(id) : null;
+  if (met && getEncounter(met.encounterId)?.campaignId === campaign.id) {
+    return { opponent: { name: met.displayName, stats: met.stats, conditions: met.conditions } };
+  }
+  const name = ref.againstMonster?.trim() || (inFight ? "" : id);
+  if (!byAi || inFight || !name) {
     const opponent = contestOpponent(campaign, { enemyId: ref.againstEnemyId, monster: ref.againstMonster });
     return "error" in opponent ? opponent : { opponent };
   }
