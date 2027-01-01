@@ -106,6 +106,11 @@ await test("A friend of the party leaves a man asleep alone when nobody told the
   assert.equal(leavesBe(fight, dorn, sleeping), true);
   assert.equal(leavesBe(fight, dorn, { conditions: ["prone"] }), false);
   assert.equal(leavesBe(fight, guard, sleeping), false, "a foe shows no such mercy to the party");
+  // One of the Cast who gave up and is held: nobody finishes them either.
+  upsertNpc({ campaignId: world.campaignId, name: "Sully Crane" });
+  assert.equal(leavesBe(fight, dorn, { conditions: [], npcId: getNpcByName(world.campaignId, "Sully Crane").id }), false);
+  state({ name: "Sully Crane", custody: "captive", heldBy: "Fen" });
+  assert.equal(leavesBe(fight, dorn, { conditions: [], npcId: getNpcByName(world.campaignId, "Sully Crane").id }), true);
   const tools = await import("../src/lib/dm/encounter-tools.ts");
   const { onPersonsTurn } = await import("../src/lib/dm/invoke.ts");
   kit.openField();
