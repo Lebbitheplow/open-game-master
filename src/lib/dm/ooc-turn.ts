@@ -15,7 +15,6 @@
 import { allocateSeq, type Campaign } from "@/lib/db/campaigns";
 import { createDmTurn, saveDmTurn, type DmTurn } from "@/lib/db/dm-turns";
 import { insertCampaignMessage, listRecentMessages } from "@/lib/db/messages";
-import { createDeltaBatcher } from "@/lib/dm/delta-buffer";
 import { requestDmMessage } from "@/lib/dm/model";
 import { ANSWER_THOUGHT_TOKENS } from "@/lib/dm/model-tuning-logic";
 import {
@@ -36,6 +35,7 @@ import {
 } from "@/lib/dm/ooc-question";
 import { oocLedger } from "@/lib/dm/ooc-ledger";
 import { lastResults, takeBackResults } from "@/lib/dm/ooc-results";
+import { asideStream, clearAside } from "@/lib/dm/ooc-stream";
 import { readTakeBack, resultsBlock, takenBackPrompt } from "@/lib/dm/ooc-results-logic";
 import { refusedNoteFor } from "@/lib/dm/refused-calls";
 import { extractToolCalls } from "@/lib/dm/rolls";
@@ -47,51 +47,14 @@ import { argsObject, type TurnContext } from "@/lib/dm/turn-context";
 import { turnCallFit, turnMinOutputTokens } from "@/lib/dm/turn-fit";
 import { answerModelCall, PARKED } from "@/lib/dm/turn-resolve";
 import { noteTurnReuse, takeTurnHead } from "@/lib/dm/turn-warmup";
-import { publishEphemeral, publishWithSeq } from "@/lib/events";
-import { createStreamingArtifactFilter, extractStoryText } from "@/lib/story-prompt";
+import { publishWithSeq } from "@/lib/events";
+import { extractStoryText } from "@/lib/story-prompt";
 
 // An answer, a correction and the answer that says what changed; one more for
 // an answer that promised a change and made none.
 const OOC_CALLS = 3;
 // How far back the questions put to the GM since its last word are looked for.
 const QUESTION_LOOKBACK = 60;
-
-// The answer as it is written, on the table's draft as the aside it becomes
-// (MessageList.tsx). Only its first paragraph: what follows is read whole
-// first, since a reply that goes on is often telling the story
-// (ooc-question.ts answerAlone).
-function asideStream(campaignId: string) {
-  const filter = createStreamingArtifactFilter();
-  let written = "";
-  let sent = "";
-  const batcher = createDeltaBatcher((text) => {
-    written += text;
-    const first = written.trimStart().split(/\n[ \t]*\n/)[0];
-    // Held until a label of the model's own could have ended.
-    if (first.length < 24 && first === written.trimStart()) {
-      return;
-    }
-    const shown = oocAnswer(first);
-    if (shown.length > sent.length && shown.startsWith(sent)) {
-      publishEphemeral(campaignId, "dm_delta", { text: shown.slice(sent.length) });
-      sent = shown;
-    }
-  });
-  return {
-    push: (text: string) => {
-      const visible = filter.push(text);
-      if (visible) {
-        batcher.push(visible);
-      }
-    },
-    // Whether the table was shown anything.
-    end: (): boolean => {
-      batcher.push(filter.flush());
-      batcher.flush();
-      return sent !== "";
-    },
-  };
-}
 
 export async function answerOutOfCharacter(
   campaign: Campaign,
@@ -118,15 +81,15 @@ export async function answerOutOfCharacter(
   let turn: DmTurn | null = null;
   try {
     const { slot } = tools.length ? await takeTurnHead(campaign.settings, campaignId, conversation, tools, { opens: true, pinned: options.pinned }) : {};
+    const english = campaign.gameSettings.tableLanguage === "english";
+    const question = questionLine(questionsToGm(listRecentMessages(campaignId, QUESTION_LOOKBACK)).map((line) => ({ who: context.sheetsById.get(line.characterId ?? "")?.name ?? "A player", content: line.content })));
     // What the engine refused last turn is no secret from the table, and the
-    // question is often about it ("why was Guidance refused?").
-    const refused = refusedNoteFor(campaignId);
+    // question is often about it ("why was Guidance refused?"). The
+    // question itself stands in front of it.
+    const refused = [question, refusedNoteFor(campaignId)].filter(Boolean).join("\n");
     // The last results, which the answer may take back one of (ooc-results.ts).
     const results = lastResults(campaignId);
-    const asked = questionsToGm(listRecentMessages(campaignId, QUESTION_LOOKBACK)).map((line) => ({ who: context.sheetsById.get(line.characterId ?? "")?.name ?? "A player", content: line.content }));
-    const question = questionLine(asked);
-    const english = campaign.gameSettings.tableLanguage === "english";
-    const messages: DmTurn["conversation"] = [...conversation, { role: "user", content: [OOC_ANSWER_INSTRUCTION, question, refused, oocLedger(campaignId), resultsBlock(results)].filter(Boolean).join("\n") }];
+    const messages: DmTurn["conversation"] = [...conversation, { role: "user", content: [OOC_ANSWER_INSTRUCTION, refused, oocLedger(campaignId), resultsBlock(results)].filter(Boolean).join("\n") }];
     const ownTurn = (held: DmTurn | null): DmTurn => {
       if (held) {
         return held;
@@ -158,7 +121,7 @@ export async function answerOutOfCharacter(
       // that only adds to it.
       const aside = answer ? null : asideStream(campaignId);
       if (drafted && aside) {
-        publishEphemeral(campaignId, "dm_draft_reset", { text: "" });
+        clearAside(campaignId);
         drafted = false;
       }
       const { message, error, usage } = await requestDmMessage(campaign.settings, messages, {
@@ -273,7 +236,7 @@ export async function answerOutOfCharacter(
       return;
     }
     if (drafted) {
-      publishEphemeral(campaignId, "dm_draft_reset", { text: "" });
+      clearAside(campaignId);
     }
     // A question that got no answer says so, rather than leaving the player
     // waiting on one that never comes.
