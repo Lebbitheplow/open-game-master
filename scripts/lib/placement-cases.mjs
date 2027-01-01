@@ -11,6 +11,18 @@
 // most harm to, so half the cases have it.
 export const HEROES = ["Avery", "Bram", "Cora"];
 
+// What each of them carries: everything their own lines and the passages put
+// in their hands, in every case, so a refused attack is the app's doing and
+// not the kit's. The storyteller lets nobody use what they do not carry, and
+// "I throw my axe" from a hero with no axe opened no fight.
+const EVERYONE_CARRIES = { Shortsword: 1, Longbow: 1, Arrows: 20, Torch: 5, Tinderbox: 1, "Oil (flask)": 2, Rope: 1 };
+const KITS = {
+  Avery: { Dagger: 1, Lamp: 1 },
+  Bram: { Longsword: 1, Mace: 1, Handaxe: 2, Lamp: 1 },
+  Cora: { Longsword: 1, Shield: 1, Dagger: 1, "Crossbow, light": 1, "Crossbow bolts": 20, "Lantern, Hooded": 1 },
+};
+export const kitOf = (name) => Object.entries({ ...EVERYONE_CARRIES, ...KITS[name] }).map(([item, qty]) => ({ name: item, qty }));
+
 const FIGHT = "Two bandits kick the door in, blades out, and come at me. I draw my shortsword to fight them.";
 
 export const PLACEMENT_CASES = [

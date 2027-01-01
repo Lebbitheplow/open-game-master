@@ -25,7 +25,7 @@ import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { combatKit } from "./lib/enforce-combat.mjs";
 import { call, fakeModel, reply } from "./lib/enforce-narrator.mjs";
-import { HEROES, OPENING_CASES, PLACEMENT_CASES } from "./lib/placement-cases.mjs";
+import { HEROES, kitOf, OPENING_CASES, PLACEMENT_CASES } from "./lib/placement-cases.mjs";
 
 const { test, finish } = suite("test-fight-placement");
 const logic = await import("../src/lib/dm/fight-placement-logic.ts");
@@ -48,6 +48,33 @@ await test("Every case of the scorer: its answer is in its own story, and read b
     assert.ok(entry.story.every(([who]) => who === "GM" || HEROES.includes(who)), entry.id);
   }
   assert.ok(PLACEMENT_CASES.filter((entry) => !Object.keys(entry.apart).length).length >= PLACEMENT_CASES.length / 2, "half the cases have everyone there");
+});
+
+await test("Every hero of the scorer's cases carries what the story puts in their hands, so a refused attack is the app's doing.", () => {
+  const THINGS = [
+    [/\b(?:axe|ascia)\b/i, /axe/i],
+    [/\bshield\b/i, /^shield$/i],
+    [/\bmace\b/i, /^mace$/i],
+    [/\b(?:knife|dagger|stab)\b/i, /^(?:dagger|shortsword)$/i],
+    [/\bcrossbow\b/i, /^crossbow/i],
+    [/(?<!cross)\b(?:bow|longbow|arrow|shoot|loose|disparo|schieße)\b/i, /^longbow$/i],
+    [/\b(?:sword|blade|spada|Schwert)\b/i, /^longsword$/i],
+    [/\b(?:shortsword|kurzschwert|espada corta|épée courte)\b/i, /^shortsword$/i],
+  ];
+  // What a passage puts in one hero's hands, by their name.
+  const HELD = [[/(\w+)'s lamp\b|(\w+) holds the lamp/, /^lamp$/i], [/(\w+)'s lantern/, /^lantern/i], [/(\w+) kneels behind the chimney with the crossbow/, /^crossbow/i], [/(\w+) has stayed up on the rim with the longbow/, /^longbow$/i]];
+  const has = (name, item) => kitOf(name).some((each) => item.test(each.name));
+  let checked = 0;
+  for (const { id, story } of [...PLACEMENT_CASES, ...OPENING_CASES]) {
+    for (const [who, words] of story) {
+      for (const [said, item] of who === "GM" ? [] : THINGS) if (said.test(words)) assert.ok((checked += 1) && has(who, item), `${id}: ${who} says "${words}"`);
+      for (const [said, item] of who === "GM" ? HELD : []) {
+        const name = said.exec(words)?.slice(1).find(Boolean);
+        if (HEROES.includes(name)) assert.ok((checked += 1) && has(name, item), `${id}: ${words}`);
+      }
+    }
+  }
+  assert.ok(checked >= 40, String(checked));
 });
 
 await test("The question: the people, the place and the newest words, with outside asked only of a building.", () => {

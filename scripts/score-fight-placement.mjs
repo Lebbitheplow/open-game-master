@@ -40,7 +40,7 @@ import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import { HEROES, OPENING_CASES, openingFaults, PLACEMENT_CASES } from "./lib/placement-cases.mjs";
+import { HEROES, kitOf, OPENING_CASES, openingFaults, PLACEMENT_CASES } from "./lib/placement-cases.mjs";
 
 const CASES = [...PLACEMENT_CASES, ...OPENING_CASES];
 
@@ -242,8 +242,7 @@ function sheet(name, cls, abilities) {
     ac: 15,
     hitDice: { die: "d8", total: 3, spent: 0 },
     proficiencies: { saves: ["dex", "int"], skills: ["perception", "athletics"], languages: ["common"], tools: [], armor: [], weapons: ["shortsword"] },
-    // A bow each: the storyteller lets nobody shoot what they do not carry.
-    equipment: [{ name: "Shortsword", qty: 1 }, { name: "Longbow", qty: 1 }, { name: "Arrows", qty: 20 }, { name: "Rope", qty: 1 }],
+    equipment: kitOf(name),
     gold: 12,
   });
 }
