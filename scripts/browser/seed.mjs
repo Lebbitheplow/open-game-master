@@ -6435,6 +6435,7 @@ const bench2Titles = {};
   const encounterRows = await import("../../src/lib/db/encounters.ts");
   const { initiativeFloorFor } = await import("../../src/lib/dm/encounter-tools.ts");
   const { createDmTurn } = await import("../../src/lib/db/dm-turns.ts");
+  const { petRef } = await import("../../src/lib/battlemap/pet-ref.ts");
   const { createCompanionUser } = await import("../../src/lib/db/users.ts");
   const { dice, clearDice } = await import("../lib/enforce-world.mjs");
   const slots = () => ({ 1: { max: 4, used: 0 }, 2: { max: 3, used: 0 }, 3: { max: 2, used: 0 } });
@@ -6731,7 +6732,8 @@ const bench2Titles = {};
       }
       const { rows, place } = await fightAt(table, player, [{ monster: "goblin", count: 2 }]);
       const [g1, g2] = [named(rows, "goblin", 0), named(rows, "goblin", 1)];
-      [[ranger.id, 0, 0], [g1.id, 1, 0], [ally.id, -2, 0], [g2.id, -3, 0]].forEach(([refId, dx, dy]) => place(refId, dx, dy));
+      // The feature asks for the drake within 30 feet.
+      [[ranger.id, 0, 0], [g1.id, 1, 0], [ally.id, -2, 0], [g2.id, -3, 0], [petRef(ranger.id, sheets.getSheetById(ranger.id).pets[0].name), 0, 2]].forEach(([refId, dx, dy]) => place(refId, dx, dy));
       turnOf(table, g1.id, { legendary: { due: [g1.id, g2.id] } });
       await pass(table, [[g1.id, ranger.id, [15, 3]], [g2.id, ally.id, [15, 3]]]);
       turnOf(table, ranger.id);

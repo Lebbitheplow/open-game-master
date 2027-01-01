@@ -521,7 +521,18 @@ export async function handRig() {
     });
   }
 
-  return { seat, inState, rolledBack, deal, play, setBudget, moveTo, withFoeType, textKey, db, src };
+  // The same board in dim light, under a roof since the hour lights an open
+  // one: what leaves from the dark (Shadow Walk) is rightly refused on the
+  // bright one everybody else is played on.
+  function inDimLight(table, run) {
+    return rolledBack(async () => {
+      const map = maps.getBattleMapForEncounter(table.world.encounter()?.id);
+      if (map) db().prepare("UPDATE battle_maps SET ambient = 'dim', outdoors = 0 WHERE id = ?").run(map.id);
+      return run();
+    });
+  }
+
+  return { seat, inState, rolledBack, deal, play, setBudget, moveTo, withFoeType, inDimLight, textKey, db, src };
 }
 
 export * from "./sweep-hand-read.mjs";
