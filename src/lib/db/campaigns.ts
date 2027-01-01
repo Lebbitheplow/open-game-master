@@ -853,7 +853,8 @@ export function setDmOutline(campaignId: string, outline: string) {
 // outgrows the cap, oldest settled events, then settled sub-arcs, then the
 // saga's history and sketch extras are shed rather than writing truncated
 // (corrupt) JSON. Pending plans and the beat spine are never dropped here.
-const STORY_ARC_CHAR_CAP = 32_000;
+// Room for an epic campaign's twenty acts: their recaps alone outgrow half of it.
+const STORY_ARC_CHAR_CAP = 64_000;
 
 // The sub-arcs as stored now, read raw: the threads a write compares itself
 // against.

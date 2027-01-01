@@ -30,6 +30,7 @@ import { openAddSession } from "@/app/campaigns/[campaignId]/session-upload-clie
 import { SessionRecapHost } from "@/app/campaigns/[campaignId]/SessionRecapReader";
 import { maySteerSessions } from "@/lib/dm/session-hold-logic";
 import { appConfirmWithCheck } from "@/components/ui/ConfirmDialog";
+import { isPrologue } from "@/lib/dm/ooc-question";
 import { mayResumeBreak } from "@/lib/dm/table-break-logic";
 import type { Speaker } from "@/lib/dm/speech";
 import type { MapLabel } from "@/lib/battlemap/scene";
@@ -796,11 +797,11 @@ export function SessionView({
   );
   // The campaign's opening narration gets everyone's full attention: while
   // it plays for this user, do/say/lead input waits (OOC stays open).
-  const firstDmMessageId = messages.find((message) => message.authorType === "dm")?.id;
+  // The prologue before it counts as part of it.
+  const openingPassages = messages.filter((message) => message.authorType === "dm");
   const openingNarrationPlaying =
-    Boolean(firstDmMessageId) &&
-    narration.playingMessageId === firstDmMessageId &&
-    messages.filter((message) => message.authorType === "dm").length === 1;
+    openingPassages.some((message) => message.id === narration.playingMessageId) &&
+    openingPassages.filter((message) => !isPrologue(message)).length <= 1;
   const myName = actingSheet?.name ?? t("your character");
   const meId = me?.id ?? "";
   // Muted by the party lead: the server refuses the send, so the box says

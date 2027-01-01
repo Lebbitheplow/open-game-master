@@ -11,6 +11,7 @@ import { withoutDeadNote } from "../dm/entity-logic.ts";
 import { textKey } from "../language/text-logic.ts";
 import { placeTree } from "../overworld/places.ts";
 import type { StoryArc } from "@/lib/dm/arc-logic";
+import type { MainQuest, Villain } from "@/lib/dm/main-quest-logic";
 import type { SplitLine } from "@/lib/dm/party-split-logic";
 import type { AbilityScores } from "@/lib/schemas/sheet";
 
@@ -262,6 +263,12 @@ export type StoryData = {
   stakes?: string;
   // Who or what the story is against, in the plan's words.
   antagonist?: string;
+  // Who is behind the whole story and the steps of their plan, where the plan
+  // wrote them out.
+  villain?: { name: string; kind: "person" | "group"; face?: string; goal: string; reason: string; steps: string[]; successor?: string };
+  // The long quest this saga is one part of, on an epic campaign: its parts in
+  // order, each played, in play or ahead.
+  mainQuest?: { title: string; stakes: string; finale: string; parts: Array<{ part: number; title: string; goal: string; place?: string; status: "done" | "now" | "ahead"; boss?: { name: string; detail: string } }> };
   finale?: string;
   // The fight the whole saga builds toward.
   finaleBoss?: { name: string; detail: string } | null;
@@ -356,6 +363,15 @@ export function splitsFrom(
       // The line that parted them is gone (a table rewound past it), so where
       // the others were is not known.
       continue;
+    } else if (line.kind === "corrected") {
+      // The record was wrong about these: they were never where the last
+      // entry has them, so it is put right and nobody parted anew.
+      settle(line.who, line.to);
+      const last = out[out.length - 1];
+      if (last && !last.metAt && groups.length > 1) {
+        last.groups = groups.map((group) => ({ heroes: [...group.ids], place: placeOf(group.place) }));
+      }
+      continue;
     } else if (line.kind === "joined") {
       scene = [...new Set([...scene, ...line.arrived])];
       settle(scene, line.to);
@@ -412,6 +428,23 @@ export function foeEnd(input: {
   }
   return input.outcome === "victory" || input.outcome === "enemies_fled" ? "overcome" : undefined;
 }
+
+const villainData = ({ name, kind, face, goal, reason, steps, successor }: Villain): NonNullable<StoryData["villain"]> => ({
+  name,
+  kind,
+  ...(face ? { face } : {}),
+  goal,
+  reason,
+  steps: [...steps],
+  ...(successor ? { successor } : {}),
+});
+
+const questData = (quest: MainQuest): NonNullable<StoryData["mainQuest"]> => ({
+  title: quest.title,
+  stakes: quest.stakes,
+  finale: quest.finale,
+  parts: quest.parts.map(({ part, title, goal, place, status, boss }) => ({ part, title, goal, ...(place ? { place } : {}), status, ...(boss ? { boss: { name: boss.name, detail: boss.detail } } : {}) })),
+});
 
 // The story section. `played`: the act and saga each chapter was played in,
 // so an act the table has reached is listed before it has a recap. `personOf`
@@ -480,6 +513,8 @@ export function storyFrom(
     premise: arc.premise,
     stakes: arc.stakes,
     antagonist: arc.antagonist,
+    ...(arc.villain ? { villain: villainData(arc.villain) } : {}),
+    ...(arc.mainQuest ? { mainQuest: questData(arc.mainQuest) } : {}),
     finale: arc.finale,
     finaleBoss: arc.saga?.finaleBoss ?? null,
     ...(arc.saga?.concluded ? { concluded: arc.saga.concluded } : {}),

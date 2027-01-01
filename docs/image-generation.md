@@ -228,7 +228,13 @@ fast/slow dial maps onto the quality tiers (`medium` and `high`), so **slow**
 is several times the price of **fast**. A model that takes other tiers (a
 dall-e model behind a proxy) is asked once more without the field, at its own
 default, and a size it refuses is replaced by one from the list its refusal
-names. Notes:
+names.
+
+OpenRouter works at `https://openrouter.ai/api/v1` with its own key. The
+picker lists the picture models from its images API, less the few a table
+cannot use: background removers, editors that need a picture to start from,
+and models that only draw SVG. Each picture is asked for in the fields that
+model lists, at 1K where it offers it. Notes:
 
 - Character portrait references are not used by this backend, same as ComfyUI;
   the picture comes from the text prompt alone.

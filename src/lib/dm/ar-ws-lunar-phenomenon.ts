@@ -29,6 +29,8 @@ import { withinFeet } from "@/lib/dm/authored-saves";
 import type { SpendContext } from "@/lib/dm/authored-spend-effects";
 import { addConditionInstance, type ConditionMeta, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { creditFeatureTeleport } from "@/lib/dm/feature-teleport";
+import type { Combatant } from "@/lib/dm/combatant";
+import { namedToMove, unwillingBecause, willingWords } from "@/lib/dm/willing-move";
 import { publishBattleMapUpdate, teleportSquareRefusal } from "@/lib/dm/map-tools";
 import { canRegain, regainHitPoints } from "@/lib/dm/regain";
 import { rollOwnDice } from "@/lib/dm/character-roll";
@@ -95,28 +97,33 @@ export function veil(ctx: SpendContext): { patch?: FullPatchSheetInput; line: st
   };
 }
 
-// The willing creature who goes with the holder: the character named in
-// targetCharacterId, within `feet` of them. None named, the holder goes alone.
-export function companionOf(ctx: SpendContext, feet: number): ToolError | { sheet: CharacterSheet | null } {
-  const id = ctx.args.targetCharacterId;
-  if (!id || id === ctx.sheet.id) {
-    return { sheet: null };
+// The willing creature who goes with the holder: the one the call names
+// (willing-move.ts namedToMove), within `feet` of them. None named, the
+// holder goes alone.
+export function companionOf(ctx: SpendContext, feet: number): ToolError | { other: Combatant | null } {
+  const other = namedToMove(ctx.campaign.id, ctx.sheet, ctx.args);
+  if (!other || "error" in other) {
+    return other ?? { other: null };
   }
-  const other = getSheetById(id);
-  if (!other || other.campaignId !== ctx.campaign.id || other.deathSaves?.dead) {
-    return { error: `${ctx.spend.name} takes one willing creature at the table: pass its targetCharacterId, or none to go alone. Nothing was spent.`, retry: true };
+  // On the holder's side (willing-move.ts); a downed friend comes along.
+  const unwilling = unwillingBecause(ctx.campaign.id, ctx.sheet, other.kind, other.id);
+  if (unwilling) {
+    return { error: `${unwilling}; ${ctx.spend.name} takes ${willingWords(ctx.sheet)}, or nobody. Nothing was spent.`, refused: "rules" };
   }
   if (ctx.encounter && !withinFeet(ctx.encounter.id, ctx.sheet.id, other.id, feet)) {
     return { error: `${other.name} is beyond ${feet} feet of ${ctx.sheet.name}; ${ctx.spend.name} takes a creature within ${feet} feet. Nothing was spent.`, refused: "rules" };
   }
-  return { sheet: other };
+  return { other };
 }
 
 // The companion arrives beside the holder. When the holder's token has moved
 // (the call named its square), the companion's goes to the first open square
-// within `feet` of it; otherwise both wait for move_token, the companion with
-// the same credit the holder has.
-export function companionGoes(ctx: SpendContext, companion: CharacterSheet, feet: number, range: number): string {
+// within `feet` of it; otherwise both wait for move_token. The companion's
+// move is credited to the holder, who spent it, for the companion's token
+// alone: move_token is told the holder as casterCharacterId, and the credit
+// was written on the companion's own sheet, where that call never found it
+// (it took the holder's own instead, and the holder's move was then unpaid).
+export function companionGoes(ctx: SpendContext, companion: Pick<Combatant, "id" | "name">, feet: number, range: number): string {
   const board = getActiveBoard(ctx.campaign.id);
   const map = board ? getBattleMapForEncounter(board.id) : null;
   const mine = map ? getTokenByRef(map.id, ctx.sheet.id) : null;
@@ -135,25 +142,28 @@ export function companionGoes(ctx: SpendContext, companion: CharacterSheet, feet
       }
     }
   }
-  creditFeatureTeleport(companion.id, ctx.spend.name, range + feet);
+  creditFeatureTeleport(ctx.sheet.id, ctx.spend.name, range + feet, { who: "other", only: companion.id });
   return `${companion.name} goes with them: if a battle map is live, move their token beside ${ctx.sheet.name}'s with move_token, teleport true, spell "${ctx.spend.name}" and casterCharacterId ${ctx.sheet.id}.`;
 }
 
 // The ward on the holder and the companion until the start of the holder's
 // next turn. The holder's comes back as the spend's patch; the companion's is
 // written here. Out of a fight no turn starts to end it, so the GM tells it.
-export function layLunarWard(ctx: SpendContext, ward: string, companion: CharacterSheet | null): { patch?: FullPatchSheetInput; line: string } {
+export function layLunarWard(ctx: SpendContext, ward: string, companion: Combatant | null): { patch?: FullPatchSheetInput; line: string } {
   const who = [ctx.sheet.name, ...(companion ? [companion.name] : [])].join(" and ");
   if (!ctx.encounter) {
     return { line: `${who} resist all damage until the start of ${ctx.sheet.name}'s next turn; with no fight on, the GM tells it in the story.` };
   }
   const meta: ConditionMeta = { source: ctx.sheet.id, untilTurnOf: ctx.sheet.id };
-  if (companion) {
-    const fresh = getSheetById(companion.id) ?? companion;
+  // A condition's resistances are read on a sheet alone: the damage an ally
+  // on a stat block takes is halved by the GM, who is told so.
+  const byHand = companion?.kind === "enemy" ? ` Halve the damage ${companion.name} takes until then: a stat block does not carry this resistance.` : "";
+  if (companion?.kind === "sheet") {
+    const fresh = getSheetById(companion.id) ?? companion.sheet;
     const updated = patchSheet(fresh.id, withCondition(fresh, ward, meta));
     if (updated) {
       publishPersisted(ctx.campaign.id, "sheet_updated", { sheet: updated });
     }
   }
-  return { patch: withCondition(ctx.sheet, ward, meta), line: `${who} resist all damage until the start of ${ctx.sheet.name}'s next turn.` };
+  return { patch: withCondition(ctx.sheet, ward, meta), line: `${who} resist all damage until the start of ${ctx.sheet.name}'s next turn.${byHand}` };
 }

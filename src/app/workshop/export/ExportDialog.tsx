@@ -1,28 +1,33 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { ChevronDown, Download, FileOutput, Loader2 } from "lucide-react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { ChevronDown, Download, Eye, FileOutput, Loader2 } from "lucide-react";
 import { Dialog } from "@/components/ui/Dialog";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
-import { useT, useTp } from "@/lib/locale";
+import { useLocale, useT, useTp } from "@/lib/locale";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { downloadBlob } from "@/lib/download";
 import { readLoad } from "@/lib/load-state";
 import { EXPORT_FORMAT_HINTS, EXPORT_FORMAT_INFO, EXPORT_FORMATS, type ExportEntry, type ExportFormat } from "@/lib/entry-export/export-entry-logic";
 import { downloadOf, runExport, type ExportResult } from "@/lib/entry-export/export-run-logic";
 import { entryStatus, exportEntriesOf, type ShelfRow } from "@/lib/entry-export/shelf-entries-logic";
 import { KIND_GLYPHS } from "@/app/workshop/homebrew/HomebrewIcon";
+import { BookLookField, useBookLook } from "@/app/workshop/book/BookLook";
 import { GameIcon } from "@/components/ui/GameIcon";
 
-// "Export for another tool": the author's creatures, spells, items and feats
-// written in another tool's files (src/lib/entry-export). Opened from one
+const PdfPreviewDialog = lazy(() => import("@/components/pdf/PdfPreviewDialog").then((module) => ({ default: module.PdfPreviewDialog })));
+
+// "Export": the author's creatures and homebrew set as a PDF to read and
+// print (src/lib/book), or written in another tool's files
+// (src/lib/entry-export). Opened from one
 // entry (that entry ticked), from a shelf (its kind ticked) or from the
 // workshop's Share panel (everything ticked); the list is always the whole
 // shelf, so a selection is a few more ticks away. Each format says what it
 // holds, an entry with no known licence says why it stays, and what a
 // format has no place for is listed before anything is saved.
 
-const KIND_WORDS: Record<ExportEntry["kind"], string> = { monster: "Creature", spell: "Spell", item: "Item", feat: "Feat", option_pool: "Option list" };
+const KIND_WORDS: Record<ExportEntry["kind"], string> = { monster: "Creature", spell: "Spell", item: "Item", feat: "Feat", option_pool: "Option list", race: "Species", class: "Class", archetype: "Subclass", background: "Background", enhancement: "Enhancement", language: "Language", hazard: "Hazard" };
 
 export function ExportDialog({
   open,
@@ -41,6 +46,10 @@ export function ExportDialog({
 }) {
   const t = useT();
   const tp = useTp();
+  const locale = useLocale();
+  // The PDF is set with the book's typefaces, which an older host has not got.
+  const offersPdf = hostOffers(useCapabilities(), "adventureBook");
+  const formats = EXPORT_FORMATS.filter((value) => value !== "pdf" || offersPdf);
   const [entries, setEntries] = useState<ExportEntry[] | null>(null);
   const [loadError, setLoadError] = useState("");
   const [attempt, setAttempt] = useState(0);
@@ -48,6 +57,8 @@ export function ExportDialog({
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [name, setName] = useState(title);
   const [credit, setCredit] = useState(author);
+  const look = useBookLook(null, open && format === "pdf");
+  const [previewing, setPreviewing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [said, setSaid] = useState<{ text: string; error: boolean; n: number } | null>(null);
 
@@ -63,7 +74,11 @@ export function ExportDialog({
       }
       const list = exportEntriesOf(outcome.payload.entries ?? []);
       setEntries(list);
-      setPicked(new Set(list.filter(preselect).map((entry) => entry.id)));
+      const start = list.filter(preselect);
+      setPicked(new Set(start.map((entry) => entry.id)));
+      // A class or a background goes in no other tool's file, so a shelf of
+      // them opens on the one format that holds it.
+      if (offersPdf && start.length && !start.some((entry) => EXPORT_FORMAT_INFO["5etools"].kinds.includes(entry.kind))) setFormat("pdf");
     });
     return () => {
       cancelled = true;
@@ -86,10 +101,16 @@ export function ExportDialog({
     });
   }
 
-  function save() {
+  async function save() {
     if (!result) return;
     setBusy(true);
     try {
+      if (format === "pdf") {
+        const [{ collectionPdf }, { savePdf }] = await Promise.all([import("@/lib/book/collection-download"), import("@/lib/book/book-download")]);
+        const file = savePdf(await collectionPdf(chosen, context, { t, locale, worn: look.worn }));
+        setSaid((before) => ({ text: t("Saved {name}.", { name: file }), error: false, n: (before?.n ?? 0) + 1 }));
+        return;
+      }
       const file = downloadOf(result, context);
       if (!file) {
         setSaid((before) => ({ text: t("Nothing ticked can go in this format."), error: true, n: (before?.n ?? 0) + 1 }));
@@ -104,16 +125,22 @@ export function ExportDialog({
     }
   }
 
+  // The collection as the preview shows it, set again when its theme changes.
+  const { worn, ready: themesRead } = look;
+  const make = useMemo(
+    () => (previewing && themesRead ? async () => (await import("@/lib/book/collection-download")).collectionPdf(chosen, context, { t, locale, worn }) : null),
+    [previewing, themesRead, chosen, context, t, locale, worn],
+  );
   const ready = result?.included.length ?? 0;
   const lost = result?.lost ?? [];
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange} title={t("Export for another tool")} icon={<FileOutput className="size-4" aria-hidden="true" />} width="w-[min(94vw,42rem)]">
+    <Dialog open={open} onOpenChange={onOpenChange} title={t("Export creatures and homebrew")} icon={<FileOutput className="size-4" aria-hidden="true" />} width="w-[min(94vw,42rem)]">
       <div className="flex flex-col gap-4" data-testid="export-dialog">
         <fieldset className="flex flex-col gap-1.5">
           <legend className="mb-1 text-xs uppercase tracking-wider text-stone-400">{t("Format")}</legend>
           <div role="radiogroup" aria-label={t("Format")} className="stagger grid gap-1.5 sm:grid-cols-2">
-            {EXPORT_FORMATS.map((value) => (
+            {formats.map((value) => (
               <label
                 key={value}
                 className={cn(
@@ -131,8 +158,9 @@ export function ExportDialog({
           </div>
         </fieldset>
 
-        {format === "5etools" ? (
-          // Only this format names a collection and its authors in the file.
+        {format === "5etools" || format === "pdf" ? (
+          // Only these name a collection and its authors: in the file's
+          // sources, or on the cover.
           <div className="reveal grid gap-2 sm:grid-cols-2">
             <label className="flex flex-col gap-1 text-xs text-stone-400">
               {t("Collection name")}
@@ -142,6 +170,12 @@ export function ExportDialog({
               {t("Author, as credited (optional)")}
               <input value={credit} onChange={(event) => setCredit(event.target.value.slice(0, 80))} className={cn(ui.input, "min-h-10")} />
             </label>
+          </div>
+        ) : null}
+
+        {format === "pdf" ? (
+          <div className="reveal">
+            <BookLookField choice={look} />
           </div>
         ) : null}
 
@@ -235,10 +269,16 @@ export function ExportDialog({
         ) : null}
 
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={save} disabled={busy || !ready} className={cn(ui.btnPrimary, "min-h-10")} data-testid="export-download">
+          <button type="button" onClick={() => void save()} disabled={busy || !ready} className={cn(ui.btnPrimary, "min-h-10")} data-testid="export-download">
             {busy ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Download className="size-4" aria-hidden="true" />}
             {t("Download")}
           </button>
+          {format === "pdf" ? (
+            <button type="button" onClick={() => setPreviewing(true)} disabled={busy || !ready} className={cn(ui.btnSecondary, "min-h-10")} data-testid="export-preview">
+              <Eye className="size-4" aria-hidden="true" />
+              {t("Preview")}
+            </button>
+          ) : null}
           {said ? (
             <p key={said.n} role={said.error ? "alert" : "status"} className={cn("text-xs", said.error ? "motion-shake text-red-400" : "live-in text-emerald-400")} data-testid="export-said">
               {said.text}
@@ -246,6 +286,13 @@ export function ExportDialog({
           ) : null}
         </div>
       </div>
+      {previewing ? (
+        <Suspense fallback={null}>
+          <PdfPreviewDialog title={t("Preview")} make={make} onOpenChange={setPreviewing}>
+            <BookLookField choice={look} />
+          </PdfPreviewDialog>
+        </Suspense>
+      ) : null}
     </Dialog>
   );
 }

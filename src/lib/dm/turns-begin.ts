@@ -13,6 +13,7 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter, getEncounter, orderEntryId, saveEncounter, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { canEnemyAct, markEnemyActed } from "@/lib/dm/can-act";
 import { startTurnConditions, turnHoldKeys } from "@/lib/dm/condition-tick";
+import { comeThroughDoor } from "@/lib/dm/fight-away";
 import { castingTurnBudget } from "@/lib/dm/long-casting";
 import { turnStartEffects } from "@/lib/dm/turn-start-effects";
 import { PET_REACTION_PREFIX, VIGILANT_PREFIX } from "@/lib/srd/authored-effects-more";
@@ -31,6 +32,19 @@ export type TurnsBeginning = {
   // What ended with that turn, posted first.
   endedLines: string[];
 };
+
+// The saves rolled as turns end and begin may cost a reaction (a companion's
+// Flash of Genius, after-roll-settle.ts), which is written on the stored row
+// while the encounter in hand is still to be saved over it: the reaction came
+// back the moment it was spent. Runs those saves, and puts what they newly
+// spent on the encounter in hand.
+export function keepingReactions<T>(encounter: Encounter, saves: () => T): T {
+  const before = getEncounter(encounter.id)?.reactionsUsed ?? [];
+  const result = saves();
+  const spent = (getEncounter(encounter.id)?.reactionsUsed ?? []).filter((id) => !before.includes(id) && !encounter.reactionsUsed.includes(id));
+  if (spent.length) encounter.reactionsUsed = [...encounter.reactionsUsed, ...spent];
+  return result;
+}
 
 // Changes the encounter in hand, which the caller saves. Returns the enemies
 // that could not act as their turn came.
@@ -58,13 +72,16 @@ export function beginTurnsOf(campaign: Campaign, encounter: Encounter, turns: Tu
   encounter.reactionsUsed = encounter.reactionsUsed.filter(
     (id) => !startsNow.includes(id) && !startsNow.some((owner) => id.startsWith(`${VIGILANT_PREFIX}${owner}:`) || id.startsWith(`${PET_REACTION_PREFIX}${owner}:`)),
   );
-  const { lostTurns } = startTurnConditions(campaign, encounter, starting, turns.endedTurn, heldTurn ? [heldTurn] : []);
+  const { lostTurns } = keepingReactions(encounter, () => startTurnConditions(campaign, encounter, starting, turns.endedTurn, heldTurn ? [heldTurn] : []));
   if (heldTurn) {
     encounter.legendary.turnStart = heldTurn;
+  } else if (landing) {
+    // Behind a door they can open, they open it now it is their turn.
+    comeThroughDoor(campaign, encounter, landing);
   }
   // What the turns now starting bring, posted as one table note
   // (src/lib/dm/turn-start-effects.ts).
-  turnStartEffects(campaign, encounter, starting, enemiesById, turns.endedLines);
+  keepingReactions(encounter, () => turnStartEffects(campaign, encounter, starting, enemiesById, turns.endedLines));
   // What holds the enemies walked past now that their turns have begun,
   // read after what their turns' starts lay: the saves at the next move are
   // against these only.

@@ -11,7 +11,7 @@ import { register } from "node:module";
 
 register("./lib/register-jsx.mjs", import.meta.url);
 
-await import("../src/lib/i18n/line-tables.ts");
+await import("../src/lib/i18n/line-readers-install.ts");
 const { rollNameLine, rollNoteLine, companionSpeechLine, COMPANION_SPEECHES, ROLL_AREAS, ROLL_POISONS, ROLL_TRAPS } = await import("../src/lib/i18n/roll-note-lines.ts");
 const { companionSpeechWords } = await import("../src/lib/i18n/line-readers.ts");
 const { personsNoteWords, rollCardLabel, rollKindsWords } = await import("../src/lib/roll-labels.ts");

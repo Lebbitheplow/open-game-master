@@ -26,9 +26,7 @@ import { TURN_CHANGE_WORDS } from "@/lib/dm/turn-rows-logic";
 import { contentName, partyIdentityName } from "@/lib/content/names";
 import { playerFaces } from "@/lib/speaker-faces";
 import { translateMoveLine } from "@/lib/battlemap/move-note-words";
-import { fightClauses, fightLine } from "@/lib/i18n/fight-lines";
-import { auditReasonWords, noteClauses, noteLine } from "@/lib/i18n/line-readers";
-import { pactLine, storyClauses, storyLine } from "@/lib/i18n/story-lines";
+import { auditReasonWords, fightClauses, fightLine, noteClauses, noteLine, pactLine, storyClauses, storyLine } from "@/lib/i18n/line-readers";
 import {
   ADVENTURE_BEGINS_NOTE,
   haltedTurnPrefix,
@@ -302,6 +300,18 @@ export function translateSystemNote(t: T, raw: string, calendar?: CalendarDefini
   m = /^The party is together again at (.+)\.$/.exec(raw);
   if (m) {
     return t("The party is together again at {place}.", { place: m[1] });
+  }
+  // The party's place put right by whoever steers the story (place-correction.ts).
+  m = /^Correction: the party is at (.+?)(?:, not at (.+))?\.$/.exec(raw);
+  if (m) {
+    return m[2] ? t("Correction: the party is at {place}, not at {from}.", { place: m[1], from: m[2] }) : t("Correction: the party is at {place}.", { place: m[1] });
+  }
+  // Some of a party that is split up, by name.
+  m = /^Correction: (.+?) (?:is|are) at (.+?)(?:, not at (.+))?\.$/.exec(raw);
+  if (m) {
+    const names = namesList(t, m[1]);
+    const said = m[3] ? t("Correction. At {place}, not at {from}: {names}.", { place: m[2], from: m[3], names }) : t("Correction. At {place}: {names}.", { place: m[2], names });
+    return said.startsWith("Correction. At ") ? raw : said;
   }
   m = /^Meanwhile, at (.+): (.+)\.$/.exec(raw);
   if (m) {

@@ -552,27 +552,30 @@
       "kind": "gear",
       "category": "item",
       "genre": "cyberpunk",
-      "subject": "One CLOSED compact professional tool case, all contents completely concealed, black and slate polymer shell with small cyan seam accents and two silver latches.",
-      "prompt": "One CLOSED compact professional tool case, all contents completely concealed, black and slate polymer shell with small cyan seam accents and two silver latches. Premium hand-painted tabletop RPG equipment illustration, crisp readable silhouette and material texture, isolated on genuinely transparent alpha background. Entire object within frame, generous empty margins on all four sides, centered three-quarter view, wide 2:1 composition. No people, hands, mannequins, text, logos, scenery, floor or shadow cloud. Readable as a small inventory icon.",
-      "sourceFile": "exec-83b254e8-fb6c-495a-a16b-76f79ef61c89.png",
-      "sourceSha256": "ad0159becbd1affc1c90281390abc80172412bc9ce7774d667713c2c00b88e99",
+      "subject": "An open black and cyan electronic kit with bright silver picks and a probe.",
+      "prompt": "Edit the provided inventory painting to create a single corrected, high-quality transparent RPG game item illustration. The item must be isolated on TRUE transparent alpha, ample clear margins, whole silhouette fully visible. NO floor, no cast shadow, no glow outside the object, no background, text, logo, labels or border. Center it in the frame, fill most of the canvas. Match the original set: richly hand-painted realistic materials, soft warm light from upper left, deep umber occlusion, luminous worn metal edges, subtle visible brushwork, medium contrast, no black ink outline, no photorealism. Bold, simplified, readable at tiny scale. OPEN the original thieves' tool case completely to reveal a striking organized set of five distinct silver fantasy lock picks with bold, easily readable different small curved, crooked, diamond, hooked or rake shaped tips and a tension wrench. Show the whole open kit from slightly above and in front. The tools are the focus, large, neatly lined in contrasting dark velvet or leather lining, NOT hidden or closed. Give visible handles, strong cool silver highlights on bright tool shafts. NO knives, no text or loose parts outside. Wide landscape shape about 1.5 times wider than tall. Cyberpunk. Preserve the chunky black angular hard shell, bright cyan trim, brushed aluminium clasps. Open lid with a small cyan-lit electronic probe and a coiled fine lead. Machined black grips with turquoise stripes.",
+      "sourceFile": "cyberpunk-thieves-tools.png",
+      "sourceSha256": "f97764a81af3d067f7bafdb42e189cafab66a2b1b4e8be541b05beb38c7078d2",
       "exports": {
         "cards": {
           "file": "/assets/icons/action/cyberpunk-gear-thieves-tools.webp",
           "width": 256,
           "height": 128,
-          "bytes": 9512,
-          "sha256": "96450eb888f4f050ab1f73719f829ef972633bb770e3210c9d4a60bee17b7d87"
+          "bytes": 10918,
+          "sha256": "0cf5c5f83dfe3a7ac0fc0ba76208dfb567160d8be36083515616e75068d33ffe"
         },
         "icons": {
           "file": "/assets/icons/item/cyberpunk-thieves-tools.webp",
           "width": 256,
           "height": 256,
-          "bytes": 6124,
-          "sha256": "98ae1072a81ba359afe0a3a38e34376553785f1d59f62dee5b6576e4b726d843"
+          "bytes": 6892,
+          "sha256": "796d6f59d6455392ad3a320d93fe1a90984d979d4a6f941e10e998120ea5d194"
         }
       },
-      "sourceLocation": "Original PNG retained in the local artwork archive; only WebP exports are shipped."
+      "sourceLocation": "Original PNG retained in the local artwork archive; only WebP exports are shipped.",
+      "previousSha256": "98ae1072a81ba359afe0a3a38e34376553785f1d59f62dee5b6576e4b726d843",
+      "rotationDegrees": 0,
+      "cardRotationDegrees": 0
     },
     {
       "id": "dark-fantasy-thieves-tools",
@@ -582,27 +585,30 @@
       "kind": "gear",
       "category": "item",
       "genre": "dark_fantasy",
-      "subject": "One CLOSED rolled medieval tool pouch, all contents completely concealed, weathered dark brown leather with two simple aged bronze buckles and a carrying loop.",
-      "prompt": "One CLOSED rolled medieval tool pouch, all contents completely concealed, weathered dark brown leather with two simple aged bronze buckles and a carrying loop. Premium hand-painted tabletop RPG equipment illustration, crisp readable silhouette and material texture, isolated on genuinely transparent alpha background. Entire object within frame, generous empty margins on all four sides, centered three-quarter view, wide 2:1 composition. No people, hands, mannequins, text, logos, scenery, floor or shadow cloud. Readable as a small inventory icon.",
-      "sourceFile": "exec-5fb8c880-e271-4e87-a1fb-da018114e1a8.png",
-      "sourceSha256": "06d74d929b6d7f8f7835b784cbbede2fd1d11e414400935a3b7885461f1c70ac",
+      "subject": "An open stitched brown leather roll of silver picks with brass buckles.",
+      "prompt": "Edit the provided inventory painting to create a single corrected, high-quality transparent RPG game item illustration. The item must be isolated on TRUE transparent alpha, ample clear margins, whole silhouette fully visible. NO floor, no cast shadow, no glow outside the object, no background, text, logo, labels or border. Center it in the frame, fill most of the canvas. Match the original set: richly hand-painted realistic materials, soft warm light from upper left, deep umber occlusion, luminous worn metal edges, subtle visible brushwork, medium contrast, no black ink outline, no photorealism. Bold, simplified, readable at tiny scale. Unroll the brown leather thieves' tools roll into an open display of lock picks. A long horizontal worn leather rectangle with the left edge still curled, five bright polished steel picks with distinct angular, hooked, diamond or rake tips seated upright in individual stitched chestnut pockets with their tips showing against deep brown lining, two brass buckled straps hanging at the right. Preserve the original's Dark Fantasy leather and aged brass details. Large silver tools, broad highlights for visibility at small size. No blades. Wide landscape aspect 1.5 to 1.",
+      "sourceFile": "dark-fantasy-thieves-tools.png",
+      "sourceSha256": "051233b6bd4c8370667912a323e502be9c6d4ee6e91dfade6bfed2edee7713f9",
       "exports": {
         "cards": {
           "file": "/assets/icons/action/dark-fantasy-gear-thieves-tools.webp",
           "width": 256,
           "height": 128,
-          "bytes": 12732,
-          "sha256": "85c4ac74116fea0ca834753fc8ec63285974461a225727e62545615facee8103"
+          "bytes": 15366,
+          "sha256": "86046aa4fd653b4f82f4002d8d5fa14269e7a303d50b9c705bdde13ce8755e2f"
         },
         "icons": {
           "file": "/assets/icons/item/dark-fantasy-thieves-tools.webp",
           "width": 256,
           "height": 256,
-          "bytes": 8784,
-          "sha256": "f8c1b6b4ebed6b89a305a59bc4147c8800f501c5e2ff5ed6fcc8a15574113f00"
+          "bytes": 5734,
+          "sha256": "723fa87ee84cd23d712521a0a04baed949a7acc3409ad4a83a5228b3df95490b"
         }
       },
-      "sourceLocation": "Original PNG retained in the local artwork archive; only WebP exports are shipped."
+      "sourceLocation": "Original PNG retained in the local artwork archive; only WebP exports are shipped.",
+      "previousSha256": "f8c1b6b4ebed6b89a305a59bc4147c8800f501c5e2ff5ed6fcc8a15574113f00",
+      "rotationDegrees": 0,
+      "cardRotationDegrees": 0
     },
     {
       "id": "horror-thieves-tools",
@@ -612,27 +618,30 @@
       "kind": "gear",
       "category": "item",
       "genre": "horror",
-      "subject": "One CLOSED early twentieth century compact tool case, all contents completely concealed, burgundy leather exterior and tarnished nickel latches.",
-      "prompt": "One CLOSED early twentieth century compact tool case, all contents completely concealed, burgundy leather exterior and tarnished nickel latches. Premium hand-painted tabletop RPG equipment illustration, crisp readable silhouette and material texture, isolated on genuinely transparent alpha background. Entire object within frame, generous empty margins on all four sides, centered three-quarter view, wide 2:1 composition. No people, hands, mannequins, text, logos, scenery, floor or shadow cloud. Readable as a small inventory icon.",
-      "sourceFile": "exec-e03e4014-b879-4f69-947f-1ecbf3c3fe43.png",
-      "sourceSha256": "e2f65f6532a5abd41dc206ff46ae3e2961551f5215597193c1211b5b5813399c",
+      "subject": "A worn oxblood leather case with brass fittings, five wood-handled steel picks and three angled tools.",
+      "prompt": "Edit the provided inventory painting to create a single corrected, high-quality transparent RPG game item illustration. The item must be isolated on TRUE transparent alpha, ample clear margins, whole silhouette fully visible. NO floor, no cast shadow, no glow outside the object, no background, text, logo, labels or border. Center it in the frame, fill most of the canvas. Match the original set: richly hand-painted realistic materials, soft warm light from upper left, deep umber occlusion, luminous worn metal edges, subtle visible brushwork, medium contrast, no black ink outline, no photorealism. Bold, simplified, readable at tiny scale. Illustrate the open version of the first game inventory icon, with the contents and organization illustrated in the second reference. Period horror setting circa 1890s, very understated and practical. One compact battered oxblood burgundy leather rectangular case, OPEN with lid tilted back, in three quarter view from slightly above, tarnished brass corners and handle like the first reference. Inside the case, charcoal lining, an orderly row of five bright, worn, slender steel fantasy rogue tools held in plain stitched leather loops, each has a dark wood handle. Use the second reference for their slender silhouettes, visible in the open case. Be restrained, plausible, unadorned and period appropriate. Rich deep wine reds, blackened wood and silvery glints. NO symbols, keys, skulls, bats, charms, motifs, text or emblems of any kind. No elaborate decoration. Wide format, clear chunky silhouette, thoroughly legible at small sizes.",
+      "sourceFile": "horror-thieves-tools.png",
+      "sourceSha256": "5d68ef92a10c3bd52b1237f9477692127c01cd348042c0f940e407e48d331ac3",
       "exports": {
         "cards": {
           "file": "/assets/icons/action/horror-gear-thieves-tools.webp",
           "width": 256,
           "height": 128,
-          "bytes": 12168,
-          "sha256": "235371381742fc6febeedea381b09140871eeeca14538574690da6961351e05e"
+          "bytes": 8042,
+          "sha256": "8e1be50870d3be290d08770fd32b095875c7762c3111e63b007505d474d993d0"
         },
         "icons": {
           "file": "/assets/icons/item/horror-thieves-tools.webp",
           "width": 256,
           "height": 256,
-          "bytes": 7096,
-          "sha256": "cfb3d039fdb89b2413e12fe9980a4f6f992903908f11d45519c9304f869b6ec9"
+          "bytes": 6290,
+          "sha256": "28f37915b67347da93cef5bbf62308fff35f37e976ce8ea1c61e9d194e3b7eaf"
         }
       },
-      "sourceLocation": "Original PNG retained in the local artwork archive; only WebP exports are shipped."
+      "sourceLocation": "Original PNG retained in the local artwork archive; only WebP exports are shipped.",
+      "previousSha256": "cfb3d039fdb89b2413e12fe9980a4f6f992903908f11d45519c9304f869b6ec9",
+      "rotationDegrees": 0,
+      "cardRotationDegrees": 0
     },
     {
       "id": "mystery-thieves-tools",
@@ -672,27 +681,30 @@
       "kind": "gear",
       "category": "item",
       "genre": "post_apocalyptic",
-      "subject": "One CLOSED salvaged compact tool case, all contents completely concealed, battered olive metal, a repaired handle and a restrained faded orange patch.",
-      "prompt": "One CLOSED salvaged compact tool case, all contents completely concealed, battered olive metal, a repaired handle and a restrained faded orange patch. Premium hand-painted tabletop RPG equipment illustration, crisp readable silhouette and material texture, isolated on genuinely transparent alpha background. Entire object within frame, generous empty margins on all four sides, centered three-quarter view, wide 2:1 composition. No people, hands, mannequins, text, logos, scenery, floor or shadow cloud. Readable as a small inventory icon.",
-      "sourceFile": "exec-10a51997-3e1d-418e-b3b6-5fd80f870564.png",
-      "sourceSha256": "c0fd9cf7e3383f355771d4d3b6fe2ac4f99197b3a83ff0d3b9d47c905ea97f72",
+      "subject": "An open olive metal case with mismatched scavenged picks, a wrapped handle and a faded orange stripe.",
+      "prompt": "Edit the provided inventory painting to create a single corrected, high-quality transparent RPG game item illustration. The item must be isolated on TRUE transparent alpha, ample clear margins, whole silhouette fully visible. NO floor, no cast shadow, no glow outside the object, no background, text, logo, labels or border. Center it in the frame, fill most of the canvas. Match the original set: richly hand-painted realistic materials, soft warm light from upper left, deep umber occlusion, luminous worn metal edges, subtle visible brushwork, medium contrast, no black ink outline, no photorealism. Bold, simplified, readable at tiny scale. OPEN the original thieves' tool case completely to reveal a striking organized set of five distinct silver fantasy lock picks with bold, easily readable different small curved, crooked, diamond, hooked or rake shaped tips and a tension wrench. Show the whole open kit from slightly above and in front. The tools are the focus, large, neatly lined in contrasting dark velvet or leather lining, NOT hidden or closed. Give visible handles, strong cool silver highlights on bright tool shafts. NO knives, no text or loose parts outside. Wide landscape shape about 1.5 times wider than tall. Post-apocalyptic. Preserve battered olive drab stamped metal lunchbox with rounded corners, old orange stripe and wrapped handle. Scavenged mismatched steel picks with small wrapped handles in worn tan canvas loops. Olive hinged lid with a few scratches.",
+      "sourceFile": "post-apocalyptic-thieves-tools.png",
+      "sourceSha256": "8eb9e13aed130376dc896c232736cd10ec19e8a24759a0d4fe7a01f571bf023c",
       "exports": {
         "cards": {
           "file": "/assets/icons/action/post-apocalyptic-gear-thieves-tools.webp",
           "width": 256,
           "height": 128,
-          "bytes": 14222,
-          "sha256": "62834204dbcc26260ee81cb07a6024bc6571065377b99ab5a9568fd64264229f"
+          "bytes": 10490,
+          "sha256": "44acc42476052b2e0f9d10ea868516aa2e87bd0131587f1bd71526cfdaa342c1"
         },
         "icons": {
           "file": "/assets/icons/item/post-apocalyptic-thieves-tools.webp",
           "width": 256,
           "height": 256,
-          "bytes": 8082,
-          "sha256": "902d372687b254a57e4bda80b0406dd74876591dff350a2a9db799ee236cc32c"
+          "bytes": 6678,
+          "sha256": "b8e8fe77d86f09c34ee3ed3e2dade5e73529a516e420ea495c7ab0f0a4fd3ae4"
         }
       },
-      "sourceLocation": "Original PNG retained in the local artwork archive; only WebP exports are shipped."
+      "sourceLocation": "Original PNG retained in the local artwork archive; only WebP exports are shipped.",
+      "previousSha256": "902d372687b254a57e4bda80b0406dd74876591dff350a2a9db799ee236cc32c",
+      "rotationDegrees": 0,
+      "cardRotationDegrees": 0
     },
     {
       "id": "steampunk-thieves-tools",
@@ -702,27 +714,30 @@
       "kind": "gear",
       "category": "item",
       "genre": "steampunk",
-      "subject": "One CLOSED Victorian compact tool case, all contents completely concealed, brown leather exterior, teal inset panels and restrained brass latches.",
-      "prompt": "One CLOSED Victorian compact tool case, all contents completely concealed, brown leather exterior, teal inset panels and restrained brass latches. Premium hand-painted tabletop RPG equipment illustration, crisp readable silhouette and material texture, isolated on genuinely transparent alpha background. Entire object within frame, generous empty margins on all four sides, centered three-quarter view, wide 2:1 composition. No people, hands, mannequins, text, logos, scenery, floor or shadow cloud. Readable as a small inventory icon.",
-      "sourceFile": "exec-1023c22b-62a5-4c7a-88c4-54155314e075.png",
-      "sourceSha256": "62eec7f999e53ec8bc188c3fc329a72a9bb6503e53a39f2c9317ab38af7dbc65",
+      "subject": "An open teal case of brass-handled picks with brass fittings.",
+      "prompt": "Edit the provided inventory painting to create a single corrected, high-quality transparent RPG game item illustration. The item must be isolated on TRUE transparent alpha, ample clear margins, whole silhouette fully visible. NO floor, no cast shadow, no glow outside the object, no background, text, logo, labels or border. Center it in the frame, fill most of the canvas. Match the original set: richly hand-painted realistic materials, soft warm light from upper left, deep umber occlusion, luminous worn metal edges, subtle visible brushwork, medium contrast, no black ink outline, no photorealism. Bold, simplified, readable at tiny scale. OPEN the original thieves' tool case completely to reveal a striking organized set of five distinct silver fantasy lock picks with bold, easily readable different small curved, crooked, diamond, hooked or rake shaped tips and a tension wrench. Show the whole open kit from slightly above and in front. The tools are the focus, large, neatly lined in contrasting dark velvet or leather lining, NOT hidden or closed. Give visible handles, strong cool silver highlights on bright tool shafts. NO knives, no text or loose parts outside. Wide landscape shape about 1.5 times wider than tall. Victorian steampunk. Preserve teal and brown leather-trimmed case with polished brass latch fittings. Ornate brass tool handles with machined ridges, contrasting rich petrol lining and one tiny brass cog in the lid.",
+      "sourceFile": "steampunk-thieves-tools.png",
+      "sourceSha256": "315b0d2fde76240cf850f40865683523969a6d231ff3b889056f9c175dfa936e",
       "exports": {
         "cards": {
           "file": "/assets/icons/action/steampunk-gear-thieves-tools.webp",
           "width": 256,
           "height": 128,
-          "bytes": 13362,
-          "sha256": "626a090eab9f9c77ffab001e6624e59f46f06ab020dbca3e0d326f721cc01f95"
+          "bytes": 9900,
+          "sha256": "afc5d030f494b4330bf9c6cd2a104a534df39af975213fc9f49329f3c74dfd59"
         },
         "icons": {
           "file": "/assets/icons/item/steampunk-thieves-tools.webp",
           "width": 256,
           "height": 256,
-          "bytes": 8800,
-          "sha256": "8f2bd56dd9ff614f7b07d087c4514345ce867400e1351d0cc24e4795bb1bdefd"
+          "bytes": 6812,
+          "sha256": "36a89f4de621f7bbe124c707f59f4dddcbbf4e830f115928542735f5380a78fb"
         }
       },
-      "sourceLocation": "Original PNG retained in the local artwork archive; only WebP exports are shipped."
+      "sourceLocation": "Original PNG retained in the local artwork archive; only WebP exports are shipped.",
+      "previousSha256": "8f2bd56dd9ff614f7b07d087c4514345ce867400e1351d0cc24e4795bb1bdefd",
+      "rotationDegrees": 0,
+      "cardRotationDegrees": 0
     },
     {
       "id": "cyberpunk-clothes-common",
@@ -1992,27 +2007,30 @@
       "kind": "gear",
       "category": "item",
       "genre": "cyberpunk",
-      "subject": "One compact futuristic climbing grappling hook with four fully visible curved steel prongs, black central shaft, restrained cyan accent and short loop of dark cord. Arrange diagonally inside the central 65 percent of the canvas. Every prong tip has generous transparent clearance from all frame edges. No clipping.",
-      "prompt": "One compact futuristic climbing grappling hook with four fully visible curved steel prongs, black central shaft, restrained cyan accent and short loop of dark cord. Arrange diagonally inside the central 65 percent of the canvas. Every prong tip has generous transparent clearance from all frame edges. No clipping. Premium hand-painted tabletop RPG equipment illustration, crisp readable silhouette and material texture, isolated on genuinely transparent alpha background. Entire object within frame, generous empty margins on all four sides, centered three-quarter view, wide 2:1 composition. No people, hands, mannequins, text, logos, scenery, floor or shadow cloud. Readable as a small inventory icon.",
-      "sourceFile": "exec-b8c1ffc3-3f05-42e6-9193-8e12ee39c71f.png",
-      "sourceSha256": "17567dfba04387d92a89f74da13727c312f9de90bcb2c3580813413da5dbdd80",
+      "subject": "Gunmetal grapnel with a swivel eye and teal bands",
+      "prompt": "Edit the single supplied game inventory painting. Make a beautiful faithful production replacement. IMPORTANT change its pose to exactly UPRIGHT, centered, long axis VERTICAL like a precise front elevation, top at 12 o'clock, bottom at 6 o'clock. It will be rotated later. Paint this as one single isolated item with clean transparent alpha, fully in frame, tall portrait, generous detail, modest clear margins, use nearly the whole height. Preserve the original identity, proportions, colors, materials and the OGM fantasy painted realism style. Rich hand-rendered brushwork with carved edge highlights, soft warm upper left key light, deep umber ambient occlusion, chunky simple readable shapes and dark contours that read well at 32 pixels. No drawn outline, no external glow, no lighting effects outside the silhouette, no ground or drop shadow, no border, no words, no guide lines, no background. Rebuild this as a mechanically credible three-dimensional grapnel. Crown at TOP, vertical central shank points DOWN to the rope eye at bottom. The three thick swept forged claws spread in 3D from the same solid central hub like the ribs of a partly opened umbrella. Two large outer arms curve out to left and right and then DOWNWARD and back inward, sharp tips aimed towards the rope end. One clearly foreshortened third hook curves out towards viewer and DOWN in front, overlapping the shank. Give it sculptural depth, strong negative space, a bold anchor-like silhouette. NO prongs pointing upward, no X shape, no flat pinwheel, no double ended picks. Cyberpunk model with sleek, brushed dark titanium steel claws with angular bevels, gunmetal and black machined short stem and two small teal cyan inset stripes in the dark mechanical hub. Black steel attachment loop at bottom. Hook only. No rope. No sparks. Compact tactical industrial design. Preserve the restrained cool palette and keep the claw highlights bright.",
+      "sourceFile": "cyberpunk-grappling-hook.png",
+      "sourceSha256": "9ce3d459d8e29de7e7a977beb8ac1b4e3e13b03c7a3be76d6181feb2bd0b46ac",
       "exports": {
         "cards": {
           "file": "/assets/icons/action/cyberpunk-gear-grappling-hook.webp",
           "width": 256,
           "height": 128,
-          "bytes": 7718,
-          "sha256": "5affa94f0d9953d620778cc5b25b2994e8113e65bea896d68116997dbe3e9ed8"
+          "bytes": 7806,
+          "sha256": "1ab408a5e30d6e5893b02db913d09b0628ab2bece98fd387a00116854468ecc7"
         },
         "icons": {
           "file": "/assets/icons/item/cyberpunk-grappling-hook.webp",
           "width": 256,
           "height": 256,
-          "bytes": 6104,
-          "sha256": "d69573cacaf62cf5bd51c39f7970bea81096ffa6f28ec44a848f764d5343e594"
+          "bytes": 5260,
+          "sha256": "b491e80270e138a68421b577fd5ca8433be22ca63d9b28a975b8ddf72a725d1e"
         }
       },
-      "sourceLocation": "Original PNG retained in the local artwork archive; only WebP exports are shipped."
+      "sourceLocation": "Original PNG retained in the local artwork archive; only WebP exports are shipped.",
+      "previousSha256": "d69573cacaf62cf5bd51c39f7970bea81096ffa6f28ec44a848f764d5343e594",
+      "rotationDegrees": 51,
+      "cardRotationDegrees": 86
     },
     {
       "id": "steampunk-grappling-hook",
@@ -2022,27 +2040,30 @@
       "kind": "gear",
       "category": "item",
       "genre": "steampunk",
-      "subject": "one sturdy four-pronged grappling hook attached to a short neatly coiled rope, all prongs visible, no launcher",
-      "prompt": "Use case: stylized-concept. Asset type: tabletop RPG equipment illustration for wide cards and circular inventory icons. Subject: one sturdy four-pronged grappling hook attached to a short neatly coiled rope, all prongs visible, no launcher. Art direction: Victorian steampunk: rich brown leather, teal fabric, burnished brass, practical riveted construction and elegant restrained ornament; no pointless gears, no glow. Choose only the materials and period details appropriate to this genre. Premium hand-painted game art, crisp believable materials, natural edge highlights, strong readable silhouette at 112x56 and 40 pixels. One compact coherent arrangement, shallow three-quarter view, all parts completely inside frame. Wide 2:1 composition with generous clear margins. Isolated on a genuinely transparent alpha background. No person, hands, body, mannequin, labels, text, logos, scenery, floor plane, drop-shadow cloud, frame, border or decorative streaks. Original unbranded design. Preserve the named object's function.",
-      "sourceFile": "exec-29217f48-ef9c-4538-9179-5cc39df34a1d.png",
-      "sourceSha256": "65a8f71a13f67ea4b848237e5f6c24a2f71ad31a7a5bde768bea50aa8e4c4391",
+      "subject": "Riveted brass and steel grapnel with a buckled hemp coil",
+      "prompt": "Edit the single supplied game inventory painting. Make a beautiful faithful production replacement. IMPORTANT change its pose to exactly UPRIGHT, centered, long axis VERTICAL like a precise front elevation, top at 12 o'clock, bottom at 6 o'clock. It will be rotated later. Paint this as one single isolated item with clean transparent alpha, fully in frame, tall portrait, generous detail, modest clear margins, use nearly the whole height. Preserve the original identity, proportions, colors, materials and the OGM fantasy painted realism style. Rich hand-rendered brushwork with carved edge highlights, soft warm upper left key light, deep umber ambient occlusion, chunky simple readable shapes and dark contours that read well at 32 pixels. No drawn outline, no external glow, no lighting effects outside the silhouette, no ground or drop shadow, no border, no words, no guide lines, no background. Rebuild this as a mechanically credible three-dimensional grapnel. Crown at TOP, vertical central shank points DOWN to the rope eye at bottom. The three thick swept forged claws spread in 3D from the same solid central hub like the ribs of a partly opened umbrella. Two large outer arms curve out to left and right and then DOWNWARD and back inward, sharp tips aimed towards the rope end. One clearly foreshortened third hook curves out towards viewer and DOWN in front, overlapping the shank. Give it sculptural depth, strong negative space, a bold anchor-like silhouette. NO prongs pointing upward, no X shape, no flat pinwheel, no double ended picks. Steampunk, thick dark gunmetal steel claws, old golden brass riveted collar, turned short solid shaft with brass fittings, a single sturdy brass attachment ring actually threaded with thick tan rope knotted onto it leading to a neatly bound compact coil beside the lower right of shaft. Keep the brown leather and teal brass-buckled strap around the coil. Large claws are the focal point, coil secondary. Very restrained ornament.",
+      "sourceFile": "steampunk-grappling-hook.png",
+      "sourceSha256": "853c084892d72a2180488e8a0d935f4031d5c62514c9f7cd72e080e27c21ce9f",
       "exports": {
         "cards": {
           "file": "/assets/icons/action/steampunk-gear-grappling-hook.webp",
           "width": 256,
           "height": 128,
-          "bytes": 14600,
-          "sha256": "ecc9a9de89e5acacef9b4b1c610d429036d95dea0353fe9f93a22e3aa0436714"
+          "bytes": 13520,
+          "sha256": "6d25f353150675b525f572449b89e5dfd1c2655fb7939c3b31ae557d5c094bc0"
         },
         "icons": {
           "file": "/assets/icons/item/steampunk-grappling-hook.webp",
           "width": 256,
           "height": 256,
-          "bytes": 7958,
-          "sha256": "bd1fc70b1c5c9978fb31714e13163e34e91f1cb2b8d1a2444299a0c7cfc1b8c2"
+          "bytes": 7006,
+          "sha256": "423130b58f343920443e348f8efc0e328a023198bf86b13261c22fb9f487e9e8"
         }
       },
-      "sourceLocation": "Original PNG retained in the local artwork archive; only WebP exports are shipped."
+      "sourceLocation": "Original PNG retained in the local artwork archive; only WebP exports are shipped.",
+      "previousSha256": "bd1fc70b1c5c9978fb31714e13163e34e91f1cb2b8d1a2444299a0c7cfc1b8c2",
+      "rotationDegrees": 38,
+      "cardRotationDegrees": -85
     },
     {
       "id": "post-apocalyptic-grappling-hook",
@@ -2052,27 +2073,30 @@
       "kind": "gear",
       "category": "item",
       "genre": "post_apocalyptic",
-      "subject": "one sturdy four-pronged grappling hook attached to a short neatly coiled rope, all prongs visible, no launcher",
-      "prompt": "Use case: stylized-concept. Asset type: tabletop RPG equipment illustration for wide cards and circular inventory icons. Subject: one sturdy four-pronged grappling hook attached to a short neatly coiled rope, all prongs visible, no launcher. Art direction: post-apocalyptic survival: visibly repaired olive canvas, patched faded orange cloth, mismatched salvaged metal fittings, sun-bleached wear; functional, no spikes or gratuitous weapons. Choose only the materials and period details appropriate to this genre. Premium hand-painted game art, crisp believable materials, natural edge highlights, strong readable silhouette at 112x56 and 40 pixels. One compact coherent arrangement, shallow three-quarter view, all parts completely inside frame. Wide 2:1 composition with generous clear margins. Isolated on a genuinely transparent alpha background. No person, hands, body, mannequin, labels, text, logos, scenery, floor plane, drop-shadow cloud, frame, border or decorative streaks. Original unbranded design. Preserve the named object's function.",
-      "sourceFile": "exec-c1c2bbaf-70d3-4c76-9731-e99a21212c48.png",
-      "sourceSha256": "71c0506aea2cc79dfb776ec20405f9ec552458dae81e3ffd236f2bb47cac506b",
+      "subject": "Salvaged steel grapnel with cloth wrapping and rope",
+      "prompt": "Edit the single supplied game inventory painting. Make a beautiful faithful production replacement. IMPORTANT change its pose to exactly UPRIGHT, centered, long axis VERTICAL like a precise front elevation, top at 12 o'clock, bottom at 6 o'clock. It will be rotated later. Paint this as one single isolated item with clean transparent alpha, fully in frame, tall portrait, generous detail, modest clear margins, use nearly the whole height. Preserve the original identity, proportions, colors, materials and the OGM fantasy painted realism style. Rich hand-rendered brushwork with carved edge highlights, soft warm upper left key light, deep umber ambient occlusion, chunky simple readable shapes and dark contours that read well at 32 pixels. No drawn outline, no external glow, no lighting effects outside the silhouette, no ground or drop shadow, no border, no words, no guide lines, no background. Rebuild this as a mechanically credible three-dimensional grapnel. Crown at TOP, vertical central shank points DOWN to the rope eye at bottom. The three thick swept forged claws spread in 3D from the same solid central hub like the ribs of a partly opened umbrella. Two large outer arms curve out to left and right and then DOWNWARD and back inward, sharp tips aimed towards the rope end. One clearly foreshortened third hook curves out towards viewer and DOWN in front, overlapping the shank. Give it sculptural depth, strong negative space, a bold anchor-like silhouette. NO prongs pointing upward, no X shape, no flat pinwheel, no double ended picks. Post-apocalyptic improvised, crudely bolted worn salvaged dull grey steel with rust freckles, three slightly mismatched claws but aligned construction. Thin faded olive canvas wrappings with a single burnt orange band around the stubby iron shaft. Iron attachment eye actually threaded with a short length of coarse dusty hemp rope leading to a compact bundled rope coil lower right beside shaft with olive and orange binding. The grapnel is dominant, coil much smaller. Worn functional kit, no gore.",
+      "sourceFile": "post-apocalyptic-grappling-hook.png",
+      "sourceSha256": "752277546f5d3474ccf462c9d4cfe2ec68ce23992409eacd8286f9afd2ffe5df",
       "exports": {
         "cards": {
           "file": "/assets/icons/action/post-apocalyptic-gear-grappling-hook.webp",
           "width": 256,
           "height": 128,
-          "bytes": 15268,
-          "sha256": "479659869eb38697efbebccd231198fc4dbb0750415855a5ed9a95038e719344"
+          "bytes": 11910,
+          "sha256": "e306ace1eed6c427a30e1ce5f3e37c06c9fb83380833ec98edbbf266a0dcbfcf"
         },
         "icons": {
           "file": "/assets/icons/item/post-apocalyptic-grappling-hook.webp",
           "width": 256,
           "height": 256,
-          "bytes": 8422,
-          "sha256": "9467a5385db76adeb42c1a3e1d04decca1b9ad1d18cde5a3fcc81ff9475d9a9c"
+          "bytes": 6526,
+          "sha256": "c2be3ede0863bb010352d9abe2ae08bce2da03507401f7c3331d3c2854de7f68"
         }
       },
-      "sourceLocation": "Original PNG retained in the local artwork archive; only WebP exports are shipped."
+      "sourceLocation": "Original PNG retained in the local artwork archive; only WebP exports are shipped.",
+      "previousSha256": "9467a5385db76adeb42c1a3e1d04decca1b9ad1d18cde5a3fcc81ff9475d9a9c",
+      "rotationDegrees": 39,
+      "cardRotationDegrees": -85
     },
     {
       "id": "mystery-playing-card-set",
@@ -2172,27 +2196,30 @@
       "kind": "gear",
       "category": "item",
       "genre": "mystery",
-      "subject": "three clearly recognizable six-sided gaming dice with inset pips, one small plain dice pouch behind them, no text or numerical labels",
-      "prompt": "Use case: stylized-concept. Asset type: tabletop RPG equipment illustration for wide cards and circular inventory icons. Subject: three clearly recognizable six-sided gaming dice with inset pips, one small plain dice pouch behind them, no text or numerical labels. Art direction: 1920s detective mystery: tidy tan leather, navy wool, polished nickel, practical period tailoring and equipment, understated and well maintained. Choose only the materials and period details appropriate to this genre. Premium hand-painted game art, crisp believable materials, natural edge highlights, strong readable silhouette at 112x56 and 40 pixels. One compact coherent arrangement, shallow three-quarter view, all parts completely inside frame. Wide 2:1 composition with generous clear margins. Isolated on a genuinely transparent alpha background. No person, hands, body, mannequin, labels, text, logos, scenery, floor plane, drop-shadow cloud, frame, border or decorative streaks. Original unbranded design. Preserve the named object's function.",
-      "sourceFile": "exec-5c6ed913-6a2a-4aaf-9beb-2a357e07ff9c.png",
-      "sourceSha256": "edca0cde5accd711e7635e46d6b16eb1e3d1764e4124394879e5d0619f0d3949",
+      "subject": "Two six-sided dice in front of a themed drawstring pouch. Visible top, left and right pips are 1/3/2 and 1/2/4.",
+      "prompt": "Edit the provided inventory painting to create a single corrected, high-quality transparent RPG game item illustration. The item must be isolated on TRUE transparent alpha, ample clear margins, whole silhouette fully visible. NO floor, no cast shadow, no glow outside the object, no background, text, logo, labels or border. Center it in the frame, fill most of the canvas. Match the original set: richly hand-painted realistic materials, soft warm light from upper left, deep umber occlusion, luminous worn metal edges, subtle visible brushwork, medium contrast, no black ink outline, no photorealism. Bold, simplified, readable at tiny scale. Correct the dice faces from scratch, preserving the dice pouch behind. Only TWO beautiful chunky ivory cubic six-sided dice, side by side with space between them, with a single small closed drawstring pouch BEHIND. Both dice stand upright and present three unobstructed faces. Classic round inset BLACK pips, very clearly spaced. ABSOLUTE PRIORITY: left cube TOP face one single black dot in center, LEFT face THREE black dots in a diagonal, RIGHT face TWO black dots in a diagonal. Right cube same orientation but rotated a quarter turn: TOP face one black dot, LEFT face TWO dots diagonally, RIGHT face FOUR dots in a square. These are ordinary gaming dice. Keep the edges clean and count the dots. No extra pips, no duplicate faces on a die. No numerals. Square composition. Retain the mystery navy velvet drawstring bag, small brown leather keeper and silver string ends. Smooth warm ivory dice.",
+      "sourceFile": "mystery-dice-set.png",
+      "sourceSha256": "83bd1ab730669dbf672984b72127962850b03898f1b7a0629238eca350fc4702",
       "exports": {
         "cards": {
           "file": "/assets/icons/action/mystery-gear-dice-set.webp",
           "width": 256,
           "height": 128,
-          "bytes": 8928,
-          "sha256": "b4dfa4f6e625287dd004743a80ee2bc3f2a5be0cb341ee1a0e07eb60e2b3acdc"
+          "bytes": 7908,
+          "sha256": "e32113e6d96a11535872abe1204cdfd06b4c38a41fac853ec7bd897c150692b5"
         },
         "icons": {
           "file": "/assets/icons/item/mystery-dice-set.webp",
           "width": 256,
           "height": 256,
-          "bytes": 9346,
-          "sha256": "d012f9347661fcceb405c3acd66e1d5ed465cd58388b121b83cdd5312df55197"
+          "bytes": 6988,
+          "sha256": "b2b982ac865eea73caa712c0f175c5e25e18ae279828d3e3716b073370ea2629"
         }
       },
-      "sourceLocation": "Original PNG retained in the local artwork archive; only WebP exports are shipped."
+      "sourceLocation": "Original PNG retained in the local artwork archive; only WebP exports are shipped.",
+      "previousSha256": "d012f9347661fcceb405c3acd66e1d5ed465cd58388b121b83cdd5312df55197",
+      "rotationDegrees": 0,
+      "cardRotationDegrees": 0
     },
     {
       "id": "steampunk-dice-set",
@@ -2202,27 +2229,30 @@
       "kind": "gear",
       "category": "item",
       "genre": "steampunk",
-      "subject": "three clearly recognizable six-sided gaming dice with inset pips, one small plain dice pouch behind them, no text or numerical labels",
-      "prompt": "Use case: stylized-concept. Asset type: tabletop RPG equipment illustration for wide cards and circular inventory icons. Subject: three clearly recognizable six-sided gaming dice with inset pips, one small plain dice pouch behind them, no text or numerical labels. Art direction: Victorian steampunk: rich brown leather, teal fabric, burnished brass, practical riveted construction and elegant restrained ornament; no pointless gears, no glow. Choose only the materials and period details appropriate to this genre. Premium hand-painted game art, crisp believable materials, natural edge highlights, strong readable silhouette at 112x56 and 40 pixels. One compact coherent arrangement, shallow three-quarter view, all parts completely inside frame. Wide 2:1 composition with generous clear margins. Isolated on a genuinely transparent alpha background. No person, hands, body, mannequin, labels, text, logos, scenery, floor plane, drop-shadow cloud, frame, border or decorative streaks. Original unbranded design. Preserve the named object's function.",
-      "sourceFile": "exec-e0e6c93f-9205-471c-9867-2e7846547916.png",
-      "sourceSha256": "bd97d8170d681c800978c79397eeef881b6e9137a0f5b0b2618e9d84d3d94e1a",
+      "subject": "Two six-sided dice in front of a themed drawstring pouch. Visible top, left and right pips are 1/3/2 and 1/2/4.",
+      "prompt": "Edit the provided inventory painting to create a single corrected, high-quality transparent RPG game item illustration. The item must be isolated on TRUE transparent alpha, ample clear margins, whole silhouette fully visible. NO floor, no cast shadow, no glow outside the object, no background, text, logo, labels or border. Center it in the frame, fill most of the canvas. Match the original set: richly hand-painted realistic materials, soft warm light from upper left, deep umber occlusion, luminous worn metal edges, subtle visible brushwork, medium contrast, no black ink outline, no photorealism. Bold, simplified, readable at tiny scale. Correct the dice faces from scratch, preserving the dice pouch behind. Only TWO beautiful chunky ivory cubic six-sided dice, side by side with space between them, with a single small closed drawstring pouch BEHIND. Both dice stand upright and present three unobstructed faces. Classic round inset BLACK pips, very clearly spaced. ABSOLUTE PRIORITY: left cube TOP face one single black dot in center, LEFT face THREE black dots in a diagonal, RIGHT face TWO black dots in a diagonal. Right cube same orientation but rotated a quarter turn: TOP face one black dot, LEFT face TWO dots diagonally, RIGHT face FOUR dots in a square. These are ordinary gaming dice. Keep the edges clean and count the dots. No extra pips, no duplicate faces on a die. No numerals. Square composition. Retain steampunk deep petrol teal fabric pouch, cognac leather bands with small brass rivets and golden fleur-de-lis, thin brass edges on dice.",
+      "sourceFile": "steampunk-dice-set.png",
+      "sourceSha256": "85ddcafc7f299bc8b086c3a1a665ae838676281e08c1f0e4d6feb6434a86eda9",
       "exports": {
         "cards": {
           "file": "/assets/icons/action/steampunk-gear-dice-set.webp",
           "width": 256,
           "height": 128,
-          "bytes": 10018,
-          "sha256": "5fa0798757784673e95191c4f03753a00460ad4c075f53e8109ff6940c537b64"
+          "bytes": 9074,
+          "sha256": "8745d476c397646a49389aa9309fe17c9affc00c7cf4a6afd27d2b0064728664"
         },
         "icons": {
           "file": "/assets/icons/item/steampunk-dice-set.webp",
           "width": 256,
           "height": 256,
-          "bytes": 11294,
-          "sha256": "009da7b95f8ee6902c0af374b502bdf87fee8b8418ecadb4d5c33ace0b4df2f8"
+          "bytes": 8592,
+          "sha256": "ae5d58a46c19b47c5c1d5d5c5c49480ff93c675f14a645e9658abcaca3f65b18"
         }
       },
-      "sourceLocation": "Original PNG retained in the local artwork archive; only WebP exports are shipped."
+      "sourceLocation": "Original PNG retained in the local artwork archive; only WebP exports are shipped.",
+      "previousSha256": "009da7b95f8ee6902c0af374b502bdf87fee8b8418ecadb4d5c33ace0b4df2f8",
+      "rotationDegrees": 0,
+      "cardRotationDegrees": 0
     },
     {
       "id": "post-apocalyptic-dice-set",
@@ -2232,27 +2262,30 @@
       "kind": "gear",
       "category": "item",
       "genre": "post_apocalyptic",
-      "subject": "three clearly recognizable six-sided gaming dice with inset pips, one small plain dice pouch behind them, no text or numerical labels",
-      "prompt": "Use case: stylized-concept. Asset type: tabletop RPG equipment illustration for wide cards and circular inventory icons. Subject: three clearly recognizable six-sided gaming dice with inset pips, one small plain dice pouch behind them, no text or numerical labels. Art direction: post-apocalyptic survival: visibly repaired olive canvas, patched faded orange cloth, mismatched salvaged metal fittings, sun-bleached wear; functional, no spikes or gratuitous weapons. Choose only the materials and period details appropriate to this genre. Premium hand-painted game art, crisp believable materials, natural edge highlights, strong readable silhouette at 112x56 and 40 pixels. One compact coherent arrangement, shallow three-quarter view, all parts completely inside frame. Wide 2:1 composition with generous clear margins. Isolated on a genuinely transparent alpha background. No person, hands, body, mannequin, labels, text, logos, scenery, floor plane, drop-shadow cloud, frame, border or decorative streaks. Original unbranded design. Preserve the named object's function.",
-      "sourceFile": "exec-fe12f341-9aab-45c4-a842-1f9d07e87122.png",
-      "sourceSha256": "6224dda20ca231ebed66dda9316fae8bd115a698a359cae5c8d793c3a8f7a898",
+      "subject": "Two six-sided dice in front of a themed drawstring pouch. Visible top, left and right pips are 1/3/2 and 1/2/4.",
+      "prompt": "Edit the provided inventory painting to create a single corrected, high-quality transparent RPG game item illustration. The item must be isolated on TRUE transparent alpha, ample clear margins, whole silhouette fully visible. NO floor, no cast shadow, no glow outside the object, no background, text, logo, labels or border. Center it in the frame, fill most of the canvas. Match the original set: richly hand-painted realistic materials, soft warm light from upper left, deep umber occlusion, luminous worn metal edges, subtle visible brushwork, medium contrast, no black ink outline, no photorealism. Bold, simplified, readable at tiny scale. Correct the dice faces from scratch, preserving the dice pouch behind. Only TWO beautiful chunky ivory cubic six-sided dice, side by side with space between them, with a single small closed drawstring pouch BEHIND. Both dice stand upright and present three unobstructed faces. Classic round inset BLACK pips, very clearly spaced. ABSOLUTE PRIORITY: left cube TOP face one single black dot in center, LEFT face THREE black dots in a diagonal, RIGHT face TWO black dots in a diagonal. Right cube same orientation but rotated a quarter turn: TOP face one black dot, LEFT face TWO dots diagonally, RIGHT face FOUR dots in a square. These are ordinary gaming dice. Keep the edges clean and count the dots. No extra pips, no duplicate faces on a die. No numerals. Square composition. Retain the post-apocalyptic khaki cloth pouch, orange square patch, frayed stitching and tarnished ring. Weathered bone dice with readable black pips.",
+      "sourceFile": "post-apocalyptic-dice-set.png",
+      "sourceSha256": "817d6b775d38dcd7464809f3385247f9a7fa605666acc858546981b02c202fcc",
       "exports": {
         "cards": {
           "file": "/assets/icons/action/post-apocalyptic-gear-dice-set.webp",
           "width": 256,
           "height": 128,
-          "bytes": 10540,
-          "sha256": "f93ae252402b560e48878e8d46e8a0fa422771f4d54f20e4783909a2a664017a"
+          "bytes": 8890,
+          "sha256": "0a024e429d496b7f4fd6204b9751051e2f8739b13d11ec1e2e201cc733330008"
         },
         "icons": {
           "file": "/assets/icons/item/post-apocalyptic-dice-set.webp",
           "width": 256,
           "height": 256,
-          "bytes": 10240,
-          "sha256": "d07774e09f010d5f067d596b81ba8ed0276f8761ee4415eb28bf3d67ad493c94"
+          "bytes": 8708,
+          "sha256": "48d8a67a2caab420cdb10fb4bb153eeb3ea855fb0d3499869ae634884926f471"
         }
       },
-      "sourceLocation": "Original PNG retained in the local artwork archive; only WebP exports are shipped."
+      "sourceLocation": "Original PNG retained in the local artwork archive; only WebP exports are shipped.",
+      "previousSha256": "d07774e09f010d5f067d596b81ba8ed0276f8761ee4415eb28bf3d67ad493c94",
+      "rotationDegrees": 0,
+      "cardRotationDegrees": 0
     },
     {
       "id": "cyberpunk-manacles",

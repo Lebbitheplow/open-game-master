@@ -40,6 +40,7 @@ export type FightTraces = {
   walked?: { after: string[]; holds: string[] };
   lostSaid?: true;
   aside?: true;
+  helpless?: true;
   // The round it lost its turn in, with the line that says so still owed.
   lost?: number;
   intent?: { round: number; intent: DeclaredIntent };
@@ -66,7 +67,7 @@ function listField<K extends string>(key: K, list: readonly string[] | undefined
 
 function legendaryWithout(state: LegendaryState, id: string): LegendaryState {
   const next: LegendaryState = { ...state, pools: withoutKeys(state.pools, id) };
-  for (const key of ["strikes", "due", "lost", "lostSaid", "aside", "walked"] as const) {
+  for (const key of ["strikes", "due", "lost", "lostSaid", "aside", "helpless", "walked"] as const) {
     delete next[key];
     Object.assign(next, listField(key, state[key], id));
   }
@@ -128,6 +129,7 @@ export function tracesOf(fight: Fight, id: string): FightTraces {
       : {}),
     ...(legendary.lostSaid?.includes(id) ? { lostSaid: true as const } : {}),
     ...(legendary.aside?.includes(id) ? { aside: true as const } : {}),
+    ...(legendary.helpless?.includes(id) ? { helpless: true as const } : {}),
     ...(legendary.lost?.includes(id) ? { lost: fight.round } : {}),
     ...(intent ? { intent: { round: fight.intents.round, intent } } : {}),
   };
@@ -229,6 +231,9 @@ export function seatBack<T extends Fight>(fight: T, id: string, traces: FightTra
   }
   if (traces.aside) {
     legendary.aside = [...(now.aside ?? []), id];
+  }
+  if (traces.helpless) {
+    legendary.helpless = [...(now.helpless ?? []), id];
   }
   if (traces.lost === fight.round) {
     legendary.lost = [...(now.lost ?? []), id];

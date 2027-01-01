@@ -39,3 +39,14 @@ export function forPlayers(text: string): string {
   const sentences = kept.split(/(?<=[.!?])\s+/).filter((sentence) => sentence.trim() && !TOOL.test(sentence));
   return sentences.join(" ").replace(/\s+([,.;:])/g, "$1").trim();
 }
+
+// A bracket that only says which field of a tool call names the creature,
+// "(targetCharacterId)", "(name it in targetCharacterId)": the card beside
+// the words has the chip for it. The field's name is the same in every
+// language, so a translated line loses its bracket too. A bracket that says
+// more than the field (a reach, a save) stays whole.
+const FIELD_ONLY = /\s*\((?:[^(),;:]*\s)?target(?:Character|Enemy)Id\)/g;
+
+export function withoutFieldNotes(text: string): string {
+  return text.replace(FIELD_ONLY, "");
+}

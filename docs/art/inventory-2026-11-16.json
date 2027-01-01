@@ -304,17 +304,19 @@
     {
       "id": "gear-caltrops",
       "label": "Caltrops",
-      "source": "Reused collaborative action-card artwork",
-      "sourceSha256": "c0892a90c002965d5fabfb29462cf994807a5e92a7c298aac1b21ac3dfeb00bd",
-      "prompt": null,
+      "source": "Built-in image_gen",
+      "sourceSha256": "dd2ffbaa822420c89308b6526c0d76496d438ec342850f44658446b5a81c8191",
+      "prompt": "Edit the provided inventory painting to create a single corrected, high-quality transparent RPG game item illustration. The item must be isolated on TRUE transparent alpha, ample clear margins, whole silhouette fully visible. NO floor, no cast shadow, no glow outside the object, no background, text, logo, labels or border. Center it in the frame, fill most of the canvas. Match the original set: richly hand-painted realistic materials, soft warm light from upper left, deep umber occlusion, luminous worn metal edges, subtle visible brushwork, medium contrast, no black ink outline, no photorealism. Bold, simplified, readable at tiny scale. Caltrops. A compact grouping. One prominent rugged forged iron caltrop in front of an open cinnamon leather drawstring bag with more points just visible inside. The main object is a true three dimensional tetrahedral jack with exactly FOUR moderately thick pointed steel spikes radiating from a small round dark forged hub, like the example. One spike points directly up and THREE splayed spikes form the tripod base, shown clearly from a slightly elevated off-axis three-quarter angle, one foot pointing towards us and left, one to the right and one receding behind the center to the left, all distinct. Emphasize foreshortening and the depth of the base triangle. Natural forged steel with bright silver highlights and dark facets. No flat stars or broad blades. Strong simple shape legible at thumbnail size. The spike cluster should be larger than the open brown leather bag nestled next to it on the right. Compact landscape orientation, slight overlap.",
       "export": {
         "src": "/assets/icons/inventory/gear-caltrops.webp",
-        "sha256": "de839634411493e65c59cebeb4acfc6c96ad48762108536e5c3e888b4d78d4da",
-        "bytes": 7038,
+        "sha256": "039ba36eb88f897007c01afaf675bf548c9ad6dc48d8ccaa63a008a676ccfb61",
+        "bytes": 11524,
         "width": 256,
         "height": 256
       },
-      "scale": 0.936
+      "scale": 0.9342,
+      "previousSha256": "de839634411493e65c59cebeb4acfc6c96ad48762108536e5c3e888b4d78d4da",
+      "rotationDegrees": 0
     },
     {
       "id": "gear-component-pouch",
@@ -990,16 +992,18 @@
       "id": "magic-headband",
       "label": "Headband",
       "source": "Built-in image_gen",
-      "sourceSha256": "641f1a4c829eb1e783045248ffdbd10ab7a1d5b8f1b727f43d52c89da1d8a0cd",
-      "prompt": "Use case: stylized-concept. One isolated premium hand-painted medieval fantasy RPG inventory object matching the accepted ODM action-card weapons: rich natural materials, warm ivory highlights on silver steel, restrained aged-brass trim, tactile brown leather, sculptural brushwork, bold clean silhouette. Square image, real transparent alpha, clear cutout edges. NO backdrop, glow, halo, fog, external shadow, magic particles, text, frame, painted circle or character. All physical parts fully visible, centered with generous margins for a circular slot; readable at 32–64px. Detail supports the form; no excessive filigree. Subject: A simple narrow brown leather forehead band laid in a compact oval loop, small rectangular silver clasp, two short tied ends at back. A clean product cutout. Empty transparent space throughout the loop and surrounding the object. No jewel, no glowing materials. Square canvas.",
+      "sourceSha256": "19e3be52e6097b1802b48e5a26baa38142be36e04fa031ac15af1f573922153c",
+      "prompt": "Edit the provided inventory painting to create a single corrected, high-quality transparent RPG game item illustration. The item must be isolated on TRUE transparent alpha, ample clear margins, whole silhouette fully visible. NO floor, no cast shadow, no glow outside the object, no background, text, logo, labels or border. Center it in the frame, fill most of the canvas. Match the original set: richly hand-painted realistic materials, soft warm light from upper left, deep umber occlusion, luminous worn metal edges, subtle visible brushwork, medium contrast, no black ink outline, no photorealism. Bold, simplified, readable at tiny scale. Redesign as a clearly wearable fantasy HEADBAND. A single wide soft russet-red fabric forehead wrap with gathered pleats, narrow subtle golden stitched trim, a small golden wing-shaped central ornament sewn on the front with a single lapis blue cabochon and a tied knot with two fluttering cloth tails extending on the RIGHT side. Three-quarter slightly overhead view showing the open oval inside. Keep it a headband, NO buckle, belt holes, clasp, rigid crown, mannequin or face. Bold simple shapes readable at 32px.",
       "export": {
         "src": "/assets/icons/inventory/magic-headband.webp",
-        "sha256": "50a8d874e8fbb45a6b7221b1ebbc0b4f5763cf1d39cd120c1199c62b6d6ee824",
-        "bytes": 15918,
+        "sha256": "d9b389690af329a2b549eafcb3c9db205e1cee62e1387b88f0d4fccf13860f60",
+        "bytes": 12168,
         "width": 256,
         "height": 256
       },
-      "scale": 0.9537
+      "scale": 0.9331,
+      "previousSha256": "50a8d874e8fbb45a6b7221b1ebbc0b4f5763cf1d39cd120c1199c62b6d6ee824",
+      "rotationDegrees": 0
     },
     {
       "id": "magic-helm",
@@ -1049,17 +1053,19 @@
     {
       "id": "magic-lantern",
       "label": "Lantern",
-      "source": "Reused collaborative action-card artwork",
-      "sourceSha256": "5b204ecaad4e1a00e55ebc0c48fe8282c4c5e8f9c224bdfb8a91f90a231e7310",
-      "prompt": null,
+      "source": "Built-in image_gen",
+      "sourceSha256": "17b553e706b65796deb4248db0f779ee56b90fbd4e67a0076fc2bdf8c3029dd0",
+      "prompt": "Edit the provided inventory painting to create a single corrected, high-quality transparent RPG game item illustration. The item must be isolated on TRUE transparent alpha, ample clear margins, whole silhouette fully visible. NO floor, no cast shadow, no glow outside the object, no background, text, logo, labels or border. Center it in the frame, fill most of the canvas. Match the original set: richly hand-painted realistic materials, soft warm light from upper left, deep umber occlusion, luminous worn metal edges, subtle visible brushwork, medium contrast, no black ink outline, no photorealism. Bold, simplified, readable at tiny scale. Replace this shuttered lantern with a traditional Victorian bullseye lantern in three quarter front view, squat cylindrical antique brass and dark bronze body, domed vented copper chimney, sturdy arched carry handle. Make a single very large convex circular crystal glass projection lens in a thick stepped polished brass bezel protruding from the front. Lens dominates about half the entire silhouette, fluted concentric glass bright amber ivory light at center and a crescent of cool pale blue glass highlight on top. Cast no light beam. No window or shutters. Distinct from ordinary lantern. Square format.",
       "export": {
         "src": "/assets/icons/inventory/magic-lantern.webp",
-        "sha256": "194469ec1a4977088b51b24e5d0c086308331c05d02019fb351c8ef6e563d13c",
-        "bytes": 5744,
+        "sha256": "852ba069593b98b46c101c5249dfdfcdf64e8b7ccbf3085e2a5dff12ff8a6acf",
+        "bytes": 17448,
         "width": 256,
         "height": 256
       },
-      "scale": 1.8
+      "scale": 0.9353,
+      "previousSha256": "194469ec1a4977088b51b24e5d0c086308331c05d02019fb351c8ef6e563d13c",
+      "rotationDegrees": 0
     },
     {
       "id": "magic-mirror",
@@ -1230,16 +1236,18 @@
       "id": "magic-wand",
       "label": "Wand",
       "source": "Built-in image_gen",
-      "sourceSha256": "3275c6e141ac382da35176c6d3f2879258a851baf1ddb577ff628e7bd106245c",
-      "prompt": "Use case: stylized-concept. ONE isolated medieval RPG equipment icon, premium hand-painted sculptural game art matching ODM's action-card weapons: warm ivory steel highlights, aged brass details, rich brown leather and honey wood, crisp silhouettes, restrained believable ornament. Square canvas with true transparent alpha. Physical object only, NO glow, fog, halo, backdrop, shadow outside object, golden swooshes, motion trails, text, border, circle, hands or character. Center the COMPLETE object inside a circle of diameter 82% of the square. Clearly readable at 32px, balanced substantial forms, slightly stylized but convincing construction. One elegant short slender dark walnut WAND with a small amethyst tip in a brass mount and wrapped grip. Near vertical 25 degree diagonal. Practical handheld magical implement, narrow tapered shaft, no bulky mace head, no spell effects.",
+      "sourceSha256": "dd6e50dad4885a7e86f9d369e0bde3fa164b0befd76eab529b418139cecdee4a",
+      "prompt": "Edit the provided inventory painting to create a single corrected, high-quality transparent RPG game item illustration. The item must be isolated on TRUE transparent alpha, ample clear margins, whole silhouette fully visible. NO floor, no cast shadow, no glow outside the object, no background, text, logo, labels or border. Center it in the frame, fill most of the canvas. Match the original set: richly hand-painted realistic materials, soft warm light from upper left, deep umber occlusion, luminous worn metal edges, subtle visible brushwork, medium contrast, no black ink outline, no photorealism. Bold, simplified, readable at tiny scale. Generic arcane wand, redraw perfectly UPRIGHT on a single vertical axis. A straight carved walnut stem spiraling grain with dark leather wrapped grip, antique gold ferrule and a MUCH larger luminous bright lilac and violet faceted crystal with lavender-white glints cradled in a gold setting. Crystal occupies the top quarter of the wand, casts soft reflections only onto the metal. Still a simple short slender wand, length about six times its head width. Precisely straight shaft from pommel to crystal. No exterior glow. Tall portrait format.",
       "export": {
         "src": "/assets/icons/inventory/magic-wand.webp",
-        "sha256": "ab3ef02e3a2747d91118ce4b3d3c16d93f09ced9b5e9efdad4ce995e59b9e284",
-        "bytes": 6510,
+        "sha256": "b76c1278133f78aaa4c69b116d7d015e0d1431508976c0ac38dc93fc60443bd5",
+        "bytes": 5350,
         "width": 256,
         "height": 256
       },
-      "scale": 0.8857
+      "scale": 0.9366,
+      "previousSha256": "ab3ef02e3a2747d91118ce4b3d3c16d93f09ced9b5e9efdad4ce995e59b9e284",
+      "rotationDegrees": 29
     },
     {
       "id": "weapon-battleaxe",
@@ -1350,16 +1358,19 @@
       "id": "weapon-greataxe",
       "label": "Greataxe",
       "source": "Built-in image_gen",
-      "sourceSha256": "e16899e5f5719e852d8f3f0f8ee92899d4f51a5e04d9ebed26e4084529f5d8e0",
-      "prompt": "Use case: stylized-concept. ONE isolated medieval RPG equipment icon, premium hand-painted sculptural game art matching ODM's action-card weapons: warm ivory steel highlights, aged brass details, rich brown leather and honey wood, crisp silhouettes, restrained believable ornament. Square canvas with true transparent alpha. Physical object only, NO glow, fog, halo, backdrop, shadow outside object, golden swooshes, motion trails, text, border, circle, hands or character. Center the COMPLETE object inside a circle of diameter 82% of the square. Clearly readable at 32px, balanced substantial forms, slightly stylized but convincing construction. A heavy two-handed GREATAXE, imposing symmetric double crescent steel axe head, long thick oak haft with two-handed leather grip. Near upright diagonal; broad head spans half the canvas.",
+      "sourceSha256": "d71687e2ed7a89d72f0bc99682941b1bbfbe41822c9c35ae9022107aa367bce9",
+      "prompt": "Precise object edit for a fantasy RPG inventory painting. Redraw the single greataxe in the reference. This is a corrected companion sprite for the SAME set, with the same recognisable details, quiet old-world palette and scale of detail. Reorient the entire object perfectly VERTICAL, head or blade at the TOP, handle at the bottom. Use a straight-on orthographic elevation, never a diagonal or three-quarter view. Centered, full length, including all tips, with clear margins, filling 90% of a tall portrait composition. Isolate ONE complete object on true transparent alpha. No lettering, guides, UI, scenery, background, glow, ground shadow, frame or additional objects. Preserve the original hand-painted realistic rendering, warm light from the upper left, restrained deep umber shadows, small worn highlights, tactile brushed surfaces, textured materials, clearly readable silhouette, no outlines, no cartoon or plastic 3D style. Rebuild the double-headed greataxe so its two matching crescent blades are EXACTLY mirror symmetrical in shape and size. Both upper horns meet the SAME horizontal level. Both lower horns meet another common level. Their horizontal axis is square to the perfectly straight vertical wooden haft. Single small centered brass spike, central diamond, aged brass fittings, symmetrical antique gold leaf inlay and bright worn steel edges as shown. Head spans about 54% of total weapon length. Preserve the honey oak center section with brown leather binding above and below, wide dark russet leather lower grip, bronze butt cap. No extra spikes.",
       "export": {
         "src": "/assets/icons/inventory/weapon-greataxe.webp",
-        "sha256": "868255079b7b28549e47b862bedcae37b4d204c2015a71f6a29a9bf6d0ac56e0",
-        "bytes": 15982,
+        "sha256": "d377364b5bcd963eed669b975c1fc02d76239a87f42f9a7044294abfc19997d8",
+        "bytes": 12634,
         "width": 256,
         "height": 256
       },
-      "scale": 0.7774
+      "scale": 0.7609,
+      "previousSha256": "868255079b7b28549e47b862bedcae37b4d204c2015a71f6a29a9bf6d0ac56e0",
+      "exportWidthFactor": 1.15,
+      "rotationDegrees": 33
     },
     {
       "id": "weapon-greatclub",
@@ -1380,16 +1391,19 @@
       "id": "weapon-greatsword",
       "label": "Greatsword",
       "source": "Reused collaborative action-card artwork",
-      "sourceSha256": "1951a5174ecb5f5621ea0c3373289b8b17e5e286d5523e1aeea55e60dc7f44c9",
-      "prompt": null,
+      "sourceSha256": "b633f7da48939c243e44acda5bd1135601cac11bf1aabc72d3152059af7d0ab6",
+      "prompt": "Edit the reference sword for a small hand-painted fantasy game inventory icon. One formidable medieval two-handed greatsword. Stand the weapon upright. Make the blade a THIRD LONGER and significantly broader than the reference, keeping a long straight two-handed leather grip. Long polished ivory steel blade, clear center ridge running unbroken from guard to centered sharp tip. The straight sides taper very slightly from the guard toward the top, then meet at an acute, elegant point. Broad horizontal brass crossguard with squared flared tips. A long two-hand grip in dark umber brown wound leather ends in a round steel pommel with a brass collar. Simple confident proportions. Blade must be 2.45 times the combined length of the hilt and pommel. Width of blade 1/11 overall sword length, wide enough to show at thumbnail size. No runes or gemstones. Match the original warm, dimensional, tactile oil-painted look, highlights from upper left, believable material texture and rich umber shadows. Entire sword isolated, point straight UP, orthographic frontal elevation, blade and grip on a perfectly straight centerline. Tall portrait format, full length with narrow clear margins. True transparency, nothing else, no backdrop, words, symbols, cast shadows, glow, border or UI.",
       "export": {
         "src": "/assets/icons/inventory/weapon-greatsword.webp",
-        "sha256": "e4839c00777399c0655d181e3b0a0ce352ab47f6bd57eaa026347d3830da5326",
-        "bytes": 5762,
+        "sha256": "c6aff818c8c64beef62d7bfb35b4121372c152cc22b92ba227e659a3187fc803",
+        "bytes": 6626,
         "width": 256,
         "height": 256
       },
-      "scale": 0.9256
+      "scale": 0.8555,
+      "previousSha256": "e4839c00777399c0655d181e3b0a0ce352ab47f6bd57eaa026347d3830da5326",
+      "exportWidthFactor": 1.24,
+      "rotationDegrees": 66
     },
     {
       "id": "weapon-halberd",
@@ -1425,16 +1439,19 @@
       "id": "weapon-handaxe",
       "label": "Handaxe",
       "source": "Reused collaborative action-card artwork",
-      "sourceSha256": "f35a99f58bd273a991610698a0791ce755bc550a96488635a9a91ba931a6d1a4",
-      "prompt": null,
+      "sourceSha256": "11dd86bd22c19a0deb6fbbb621c68fbf8ff46bd91108bf292a754312c88eefeb",
+      "prompt": "Precise edit of this handaxe inventory painting for a fantasy tabletop game. Keep the SAME style, materials, color and decoration as reference. This is an ICON used at just 32 pixels. Keep forms CHUNKY, exaggerated for readability, clear and bold. Straight-on upright view with the head at the TOP and the grip at the BOTTOM on a vertical axis. Show the entire thing centered with margins above and below. Warm upper-left directional light, hand painted realistic steel and leather, textured metal bevels, rich russet leather, aged golden brass accents, deep warm shadows, bright ivory highlights. Crisp silhouette, no outlines. One isolated object on real transparent alpha. Zero lettering, no guides, glow, background, cast shadow, hands, decoration outside the object or extra objects. ONE small bearded hatchet with a stout short hardwood handle and single broad crescent of bright steel to the right. Keep the original profile of the blade including the extended downward swept rear beard, the triangular diamond-engraved cheek and fine brass line. Large head spans 40% of total height. A short, thick leather-wrapped lower grip and warm polished wood at the top. Make the handle curve very slightly in one gentle continuous sweep between socket and butt. A slim band at mid-shaft lies flush with the unbroken curve. No kink or step. Keep the dark silver engraved butt cap. It should read as a small compact throwing axe.",
       "export": {
         "src": "/assets/icons/inventory/weapon-handaxe.webp",
-        "sha256": "3771586543220979e84f5cfa9b70c47100216fc4ec034774783be1a1e07cfbe8",
-        "bytes": 8484,
+        "sha256": "733bcbba150bdd8621cac4a27f5f96cb87b6066af40d609d2e47355b84fd8344",
+        "bytes": 10250,
         "width": 256,
         "height": 256
       },
-      "scale": 0.8837
+      "scale": 0.8811,
+      "previousSha256": "3771586543220979e84f5cfa9b70c47100216fc4ec034774783be1a1e07cfbe8",
+      "exportWidthFactor": 0.91,
+      "rotationDegrees": 68
     },
     {
       "id": "weapon-heavy-crossbow",
@@ -1530,46 +1547,54 @@
       "id": "weapon-longsword",
       "label": "Longsword",
       "source": "Built-in image_gen",
-      "sourceSha256": "f44929315e358b386397360ef797d67695d10126bfe855b3f1c9d7ed8a95dec7",
-      "prompt": "Use case: stylized-concept. ONE isolated medieval RPG equipment icon, premium hand-painted sculptural game art matching ODM's action-card weapons: warm ivory steel highlights, aged brass details, rich brown leather and honey wood, crisp silhouettes, restrained believable ornament. Square canvas with true transparent alpha. Physical object only, NO glow, fog, halo, backdrop, shadow outside object, golden swooshes, motion trails, text, border, circle, hands or character. Center the COMPLETE object inside a circle of diameter 82% of the square. Clearly readable at 32px, balanced substantial forms, slightly stylized but convincing construction. A straight one-handed steel LONGSWORD with long tapering double-edged blade, plain straight crossguard and leather grip for one hand. Full sword shown near-vertical on 25 degree diagonal, pommel lower left and tip upper right; blade three times grip length, distinguish from a short dagger.",
+      "sourceSha256": "803ea0ea456a459ccf20358be8c7b7602b254827b1b8cf686ef40411360e3ac0",
+      "prompt": "Edit this one medieval longsword illustration. Preserve the original attractive taper and incised line down the blade, polished warm silver metal, golden crossguard with subtle end caps, russet spiral leather handle and brass concentric wheel pommel. Extend just the grip by roughly one fifth for a proper hand and a half. Keep the blade broad at the guard, with its two straight edges gently converging to a fine, acute point. Full-length four-facet blade, bright ivory highlight stripe, shaded pewter facet. No bend anywhere along the sword. Slightly chunky bold proportions for a tiny 32px fantasy inventory icon, guard spans about one quarter of sword length. Rich natural color, detailed sculptural hand-painted realism, quiet weathering and warm light on metal, deep sepia shadows, authentic muted leather, match the reference. Front elevation. Rotate as one unit so the tip points vertically up. Keep the guard centered three quarters down from the tip, with handle and round pommel directly underneath. Tall portrait image. Only the sword isolated on completely transparent alpha, with the entire blade and pommel in frame, breathing room at both ends. No glow, cast shadow, letters, UI, other objects, backdrop or text.",
       "export": {
         "src": "/assets/icons/inventory/weapon-longsword.webp",
-        "sha256": "5f4cf078f75fde9ddb36d2a8ee420a45ce2ee7b96c42e4b265b43bc687b7af4e",
-        "bytes": 8628,
+        "sha256": "701dd9fafdf0031a9e2c72f45eaa62bef8e825ef4da4b8b5c49e292bf40a2a9e",
+        "bytes": 8040,
         "width": 256,
         "height": 256
       },
-      "scale": 0.724
+      "scale": 0.751,
+      "previousSha256": "5f4cf078f75fde9ddb36d2a8ee420a45ce2ee7b96c42e4b265b43bc687b7af4e",
+      "exportWidthFactor": 1.065,
+      "rotationDegrees": 37
     },
     {
       "id": "weapon-mace",
       "label": "Mace",
       "source": "Built-in image_gen",
-      "sourceSha256": "115ecc8ea2b828c13203e9cef5a86190ad5b0292b8dc56caf9a5fa8b7152ba78",
-      "prompt": "Use case: stylized-concept. ONE isolated medieval RPG equipment icon, premium hand-painted sculptural game art matching ODM's action-card weapons: warm ivory steel highlights, aged brass details, rich brown leather and honey wood, crisp silhouettes, restrained believable ornament. Square canvas with true transparent alpha. Physical object only, NO glow, fog, halo, backdrop, shadow outside object, golden swooshes, motion trails, text, border, circle, hands or character. Center the COMPLETE object inside a circle of diameter 82% of the square. Clearly readable at 32px, balanced substantial forms, slightly stylized but convincing construction. A one-handed flanged MACE, clearly readable six-fin steel striking head, brass collar, stout brown leather grip, rounded pommel, near upright diagonal. No spikes, chain, axe edge or wooden striking head.",
+      "sourceSha256": "e5ee75cad7461c02755e7fe9e56333e7596cab836fecabf49264d29e3939a087",
+      "prompt": "Precise edit of this mace inventory painting for a fantasy tabletop game. Keep the SAME style, materials, color and decoration as reference. This is an ICON used at just 32 pixels. Keep forms CHUNKY, exaggerated for readability, clear and bold. Straight-on upright view with the head at the TOP and the grip at the BOTTOM on a vertical axis. Show the entire thing centered with margins above and below. Warm upper-left directional light, hand painted realistic steel and leather, textured metal bevels, rich russet leather, aged golden brass accents, deep warm shadows, bright ivory highlights. Crisp silhouette, no outlines. One isolated object on real transparent alpha. Zero lettering, no guides, glow, background, cast shadow, hands, decoration outside the object or extra objects. A stout compact one-handed medieval iron mace. Keep the big bold flanged steel head like the original, but make the flanges evenly spaced and mirrored, the central flange perfectly centered with the small button stud on top, and all bite edges at a common height. The steel head alone should span ONE THIRD the height of the entire object and be as wide as it is tall. Keep the original golden engraved collar directly underneath. Add a short length of bare walnut haft between collar and thick red-brown winding leather grip, about a tenth of total length. Center the brass dome pommel, grip, haft, collar and head on the same straight line. Compact, brutal and heavy. This is a one-hand iron mace, not a long staff.",
       "export": {
         "src": "/assets/icons/inventory/weapon-mace.webp",
-        "sha256": "72bf8ef69490e7ab6576decc5514c214474fb5caf5691bd5f87597233244a023",
-        "bytes": 10884,
+        "sha256": "4b654d4727c0332bdf6b4de4a0ae8da5be1a1675e96e493dee345385ed2ad443",
+        "bytes": 9474,
         "width": 256,
         "height": 256
       },
-      "scale": 0.8634
+      "scale": 0.8252,
+      "previousSha256": "72bf8ef69490e7ab6576decc5514c214474fb5caf5691bd5f87597233244a023",
+      "exportWidthFactor": 0.9,
+      "rotationDegrees": 29
     },
     {
       "id": "weapon-maul",
       "label": "Maul",
-      "source": "Reused collaborative action-card artwork",
-      "sourceSha256": "b1227bfbcacd6c3d755df344b40ca10c883f084686159e789c14da6fa291bfa7",
-      "prompt": null,
+      "source": "Built-in image_gen",
+      "sourceSha256": "6cab84a7ffe1e99160b718c2e584e05c3756913516d48dc7727e01dadc9779ba",
+      "prompt": "Edit the provided inventory painting to create a single corrected, high-quality transparent RPG game item illustration. The item must be isolated on TRUE transparent alpha, ample clear margins, whole silhouette fully visible. NO floor, no cast shadow, no glow outside the object, no background, text, logo, labels or border. Center it in the frame, fill most of the canvas. Match the original set: richly hand-painted realistic materials, soft warm light from upper left, deep umber occlusion, luminous worn metal edges, subtle visible brushwork, medium contrast, no black ink outline, no photorealism. Bold, simplified, readable at tiny scale. Redraw the referenced weapon as a heavy TWO-HANDED WAR MAUL. FRONT ELEVATION perfectly straight upright, head at top, no diagonal. Massive solid forged dark steel double-faced head, squared ends, chamfered edges, a broad riveted antique brass reinforcing band around the middle. The striking block is almost HALF the weapon's total length in width and over a fifth of its length in height. Long perfectly straight thick wooden haft centered exactly under the head with dark red-brown crossed leather wrap for two hands, simple brass ferrules and pommel cap. Keep it a practical medieval sledgehammer, no spikes or magic. Tall portrait format.",
       "export": {
         "src": "/assets/icons/inventory/weapon-maul.webp",
-        "sha256": "70819fe905d622b02dee12cf2f73c1618ff386c787aaf9da1381c9572209ad13",
-        "bytes": 6572,
+        "sha256": "80fe80e4494ff195667914a244e435cec38a1e4da1f1341d24650494726fadc3",
+        "bytes": 7292,
         "width": 256,
         "height": 256
       },
-      "scale": 0.9675
+      "scale": 0.9353,
+      "previousSha256": "70819fe905d622b02dee12cf2f73c1618ff386c787aaf9da1381c9572209ad13",
+      "rotationDegrees": 62
     },
     {
       "id": "weapon-morningstar",
@@ -1605,16 +1630,18 @@
       "id": "weapon-pike",
       "label": "Pike",
       "source": "Built-in image_gen",
-      "sourceSha256": "cde748e10669c625f2eaad87420b6633ff5752d356f09f9723c131757af9276d",
-      "prompt": "Use case: stylized-concept. ONE isolated medieval RPG equipment icon, premium hand-painted sculptural game art matching ODM's action-card weapons: warm ivory steel highlights, aged brass details, rich brown leather and honey wood, crisp silhouettes, restrained believable ornament. Square canvas with true transparent alpha. Physical object only, NO glow, fog, halo, backdrop, shadow outside object, golden swooshes, motion trails, text, border, circle, hands or character. Center the COMPLETE object inside a circle of diameter 82% of the square. Clearly readable at 32px, balanced substantial forms, slightly stylized but convincing construction. A long thrusting PIKE: very narrow elongated triangular steel point above a long socket and reinforced straight wooden pole. Full weapon near-vertical, strong perspective shortening of the receding shaft so distinctive long steel head remains substantial in the circular composition. Iron butt cap visible. Different from broad-leaf spear: slender angular spike and long socket.",
+      "sourceSha256": "a3de8dc87047e5815de975610c8efc96b7bcf8546894ddb237d5a3c894955a70",
+      "prompt": "Edit the provided inventory painting to create a single corrected, high-quality transparent RPG game item illustration. The item must be isolated on TRUE transparent alpha, ample clear margins, whole silhouette fully visible. NO floor, no cast shadow, no glow outside the object, no background, text, logo, labels or border. Center it in the frame, fill most of the canvas. Match the original set: richly hand-painted realistic materials, soft warm light from upper left, deep umber occlusion, luminous worn metal edges, subtle visible brushwork, medium contrast, no black ink outline, no photorealism. Bold, simplified, readable at tiny scale. A straight medieval PIKE, exactly upright vertical, base perfectly centered below tip. Sturdy long honey oak pole, dark grip and brass band details. Top third is a single long narrow rigid triangular silver steel pike point with a high contrast central ridge, angular polished edges and bright metal socket. A steel butt cap. Simplify and THICKEN the pole for visual readability. About 10 times as tall as the width of the blade, the shaft is half the width of the blade. No curves, barbs, guard or tassels. Tall portrait format.",
       "export": {
         "src": "/assets/icons/inventory/weapon-pike.webp",
-        "sha256": "b317d0e89a1dae0febad85262e1789690f78b87d6cfa6702f2748a57f51e8232",
-        "bytes": 4000,
+        "sha256": "3378872413a7eedbe5a28d8bb821f27e8d55ccbb22fa797d82913a397e8ebb80",
+        "bytes": 4156,
         "width": 256,
         "height": 256
       },
-      "scale": 0.9116
+      "scale": 0.9392,
+      "previousSha256": "b317d0e89a1dae0febad85262e1789690f78b87d6cfa6702f2748a57f51e8232",
+      "rotationDegrees": 23
     },
     {
       "id": "weapon-quarterstaff",

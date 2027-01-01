@@ -16,7 +16,7 @@ export default {
     check(shop.ok(), "a workshop with a world");
     const shopId = (await shop.json()).workshop.id;
     const entities = `${base}/api/campaigns/${shopId}/world/entities`;
-    const table = await api.post(`${base}/api/campaigns`, { data: { title: `Harbour table ${stamp}`, gameSettings: { ttsEnabled: false } } });
+    const table = await api.post(`${base}/api/campaigns`, { data: { title: `Harbour table ${stamp}`, gameSettings: { ttsEnabled: false, playUnspoiled: false } } });
     check(table.ok(), `a campaign to bring it into (${table.status()})`);
     const campaignId = (await table.json()).campaign.id;
     try {

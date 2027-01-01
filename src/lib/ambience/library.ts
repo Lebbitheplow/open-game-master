@@ -3,7 +3,10 @@ import { createHash } from "node:crypto";
 import path from "node:path";
 import shippedSources from "./sources.json";
 import { cueById, cuesForLayer, type AmbienceLayer } from "@/lib/ambience/catalog";
-import { readLoopPoints, type LoopPoints } from "@/lib/ambience/loop-points-logic";
+import { readLoopPoints, type ByteReader, type LoopPoints } from "@/lib/ambience/loop-points-logic";
+import { readSongBook } from "@/lib/ambience/song-book";
+import { bySongPlace } from "@/lib/ambience/song-book-logic";
+import { readSongTags } from "@/lib/ambience/song-tags-logic";
 
 // What is actually on disk. The catalog says what cues EXIST; this says
 // which of them this install can play, and who to credit for each file.
@@ -46,6 +49,11 @@ export type InstalledTrack = {
   author: string;
   source: string;
   license: string;
+  // What an admin typed for it and where they put it among the cue's takes
+  // (src/lib/ambience/song-book-logic.ts). The title above stays the
+  // recording's own: a CC BY credit has to name it.
+  name?: string;
+  place?: number;
   // The loop the file's own tags mark (loop-points-logic.ts), if any.
   loop?: LoopPoints;
 };
@@ -131,7 +139,7 @@ export function shippedPins(): Record<string, TrackCredit & { sha256?: string }>
 // asks only of files whose lock credit and shipped pin disagree, and
 // carriesTune of the beds (35 MB as shipped).
 const hashes = new Map<string, { stamp: string; sha256: string }>();
-function fileSha256(file: string): string | null {
+export function fileSha256(file: string): string | null {
   const full = path.join(libraryRoot(), file);
   try {
     const stat = statSync(full);
@@ -157,6 +165,19 @@ function shippedFileHere(file: string, entry: TrackCredit): boolean {
   if (!pin?.sha256) return false;
   if (pin.url === entry.url && pin.author === entry.author && pin.license === entry.license && pin.title === entry.title) return false;
   return fileSha256(file) === pin.sha256;
+}
+
+// The title and artist a file the table supplied carries (issue 1683), or
+// null when its credit is the one to show. That is a file with no credit,
+// and one dropped over a shipped recording, which the shipped credit went on
+// naming: such a file has other bytes and a title of its own. The shipped
+// recordings carry none, so an older copy an app kept is never taken for a
+// song of the table's.
+function ownTags(file: string, credit: TrackCredit | undefined): { title: string; artist: string } | null {
+  const pin = shippedPins()[file];
+  if (credit && !(pin && pin.title === credit.title && pin.author === credit.author)) return null;
+  const tags = readFileBytes(path.join(/*turbopackIgnore: true*/ libraryRoot(), file), readSongTags);
+  return tags && (!credit || fileSha256(file) !== pin?.sha256) ? tags : null;
 }
 
 // Whether a bed's file may be a song, which the player then never plays under
@@ -239,17 +260,20 @@ type ManifestEntry = {
   license?: unknown;
   loopStart?: unknown;
   loopEnd?: unknown;
+  name?: unknown;
+  place?: unknown;
 };
 
-// The loop a file on disk declares, read once here at rebuild so a client
-// asking which cues exist costs no file reads.
-export function fileLoopPoints(file: string): LoopPoints | null {
+// Reads what a file says of itself in its first and last bytes: its loop and
+// its title. Read once here at rebuild, so a client asking which cues exist
+// costs no file reads.
+function readFileBytes<T>(file: string, read: (reader: ByteReader, extension: string) => T): T | null {
   let fd: number | null = null;
   try {
     fd = openSync(file, "r");
     const handle = fd;
     const size = fstatSync(handle).size;
-    return readLoopPoints(
+    return read(
       {
         size,
         read(offset, length) {
@@ -267,6 +291,10 @@ export function fileLoopPoints(file: string): LoopPoints | null {
       closeSync(fd);
     }
   }
+}
+
+export function fileLoopPoints(file: string): LoopPoints | null {
+  return readFileBytes(file, readLoopPoints);
 }
 
 function loopFields(loop: LoopPoints | null): Pick<ManifestEntry, "loopStart" | "loopEnd"> {
@@ -297,19 +325,41 @@ export function rebuildManifest(): number {
   const root = libraryRoot();
   mkdirSync(root, { recursive: true });
   const lock = readLock();
+  const book = readSongBook();
+  const noted = new Set(Object.values(book).map((note) => note.size));
   const tracks: Record<string, ManifestEntry[]> = {};
   for (const name of readdirSync(root).sort()) {
     const parsed = parseTrackFile(name);
     if (!parsed) {
       continue;
     }
-    const credit = lock[name];
-    const loop = loopFields(fileLoopPoints(path.join(/*turbopackIgnore: true*/ root, name)));
-    (tracks[parsed.cueId] ??= []).push(
-      credit
-        ? { file: name, title: credit.title, author: credit.author, source: credit.source, license: credit.license, ...loop }
-        : { file: name, title: parsed.cueId, author: "Supplied locally", source: "", license: "Declared by the operator", ...loop },
-    );
+    const full = path.join(/*turbopackIgnore: true*/ root, name);
+    // A link into a music folder that is not mounted right now: left out
+    // until it is back, never the end of the whole rescan.
+    const stat = statSync(full, { throwIfNoEntry: false });
+    if (!stat) {
+      continue;
+    }
+    const own = ownTags(name, lock[name]);
+    const credit = own ? undefined : lock[name];
+    // Only a file the size of one an admin named or placed is hashed.
+    const note = noted.has(stat.size) ? book[fileSha256(name) ?? ""] : undefined;
+    const place = note?.places?.[parsed.cueId];
+    (tracks[parsed.cueId] ??= []).push({
+      file: name,
+      ...(credit
+        ? { title: credit.title, author: credit.author, source: credit.source, license: credit.license }
+        : {
+            // With no title in the file, its name here at least says which file it is.
+            title: own?.title ?? path.basename(name, path.extname(name)),
+            author: own?.artist || "Supplied locally",
+            source: "",
+            license: "Declared by the operator",
+          }),
+      ...(note?.name ? { name: note.name } : {}),
+      ...(place ? { place } : {}),
+      ...loopFields(fileLoopPoints(full)),
+    });
   }
   for (const list of Object.values(tracks)) {
     list.sort((a, b) => (parseTrackFile(String(a.file))?.variant ?? 0) - (parseTrackFile(String(b.file))?.variant ?? 0));
@@ -337,6 +387,8 @@ export function parseManifest(parsed: unknown, exists: (file: string) => boolean
         continue;
       }
       const loop = manifestLoop(entry);
+      const name = text(entry?.name);
+      const place = typeof entry?.place === "number" && entry.place > 0 ? entry.place : 0;
       tracks.push({
         cueId,
         file,
@@ -346,11 +398,13 @@ export function parseManifest(parsed: unknown, exists: (file: string) => boolean
         author: text(entry?.author, "Unknown"),
         source: text(entry?.source),
         license: text(entry?.license, "Public domain"),
+        ...(name ? { name } : {}),
+        ...(place ? { place } : {}),
         ...(loop ? { loop } : {}),
       });
     }
   }
-  tracks.sort((a, b) => a.cueId.localeCompare(b.cueId) || a.variant - b.variant);
+  tracks.sort((a, b) => a.cueId.localeCompare(b.cueId) || bySongPlace(a, b));
   return tracks;
 }
 

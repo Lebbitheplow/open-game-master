@@ -12,7 +12,7 @@ import { register } from "node:module";
 register("./lib/register-jsx.mjs", import.meta.url);
 
 const { auditLine, AUDIT_EXACT, AUDIT_OPEN, AUDIT_SENTENCES, AUDIT_WIDE, AUDIT_FEATURES } = await import("../src/lib/i18n/audit-lines.ts");
-await import("../src/lib/i18n/line-tables.ts");
+await import("../src/lib/i18n/line-readers-install.ts");
 const { inMetres, readsMetres } = await import("../src/lib/i18n/distance.ts");
 const { translate, installCatalog } = await import("../src/lib/i18n/translate.ts");
 const { pluralOf } = await import("../src/lib/messages-logic.ts");

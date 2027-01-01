@@ -10,6 +10,7 @@ import {
   SQUARE_PICKED_EVENT,
   SQUARE_REQUEST_EVENT,
   areaCells,
+  boardAimOf,
   hoverPick,
   nextPick,
   pickHint,
@@ -66,9 +67,8 @@ export function useAreaAim(view: PlayerMapView, canDirect: boolean, hover: { x: 
   useEffect(() => {
     const onHandAim = (event: Event) => {
       const detail = (event as CustomEvent<HandAimDetail>).detail;
-      if (canDirect) return;
-      if (detail?.active && detail.cardId && detail.area) {
-        const area = detail.area;
+      const area = boardAimOf(detail?.area, canDirect);
+      if (detail?.active && detail.cardId && area) {
         const cardId = detail.cardId;
         // A target chip pressed with an area card raised (Fireball at Goblin
         // 2) centres the area on that creature, or points it at them, as a
@@ -76,7 +76,9 @@ export function useAreaAim(view: PlayerMapView, canDirect: boolean, hover: { x: 
         const key = `${cardId}:${detail.aimId ?? ""}`;
         const token = detail.aimId && key !== followed.current ? tokens.current.find((entry) => entry.refId === detail.aimId) : undefined;
         followed.current = key;
-        if (token && (area.pick === "point" || area.pick === "direction")) {
+        // A move's square is where a creature goes, not where one stands: a
+        // chip pressed for the creature moved leaves the square to be tapped.
+        if (token && !area.move && (area.pick === "point" || area.pick === "direction")) {
           const pick = nextPick(area, {}, { x: token.x, y: token.y });
           setAim({ source: "hand", cardId, area, pick });
           window.dispatchEvent(new CustomEvent<HandAreaDetail>(HAND_AREA_EVENT, { detail: { cardId, pick } }));
@@ -97,7 +99,7 @@ export function useAreaAim(view: PlayerMapView, canDirect: boolean, hover: { x: 
     window.addEventListener(HAND_AIM_EVENT, onHandAim);
     window.addEventListener(SQUARE_REQUEST_EVENT, onRequest);
     // A board opened after the card was raised asks for it again.
-    if (!canDirect) window.dispatchEvent(new Event(HAND_AIM_ASK_EVENT));
+    window.dispatchEvent(new Event(HAND_AIM_ASK_EVENT));
     return () => {
       window.removeEventListener(HAND_AIM_EVENT, onHandAim);
       window.removeEventListener(SQUARE_REQUEST_EVENT, onRequest);

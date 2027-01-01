@@ -14,6 +14,9 @@ import { getCurrentLocation } from "@/lib/db/locations";
 import { listNpcs, type Npc } from "@/lib/db/npcs";
 import { synthesizeStats } from "@/lib/bestiary/synthesize";
 import { personIsHere, standInCr } from "@/lib/dm/cast-foes-logic";
+import { bestiaryFor } from "@/lib/bestiary";
+import { underItsOwnName } from "@/lib/dm/foe-fit-logic";
+import { SRD_CREATURES } from "@/lib/srd/srd-creatures";
 import { plannedFoeStats } from "@/lib/dm/planned-foes-logic";
 import type { ResolvedEnemyRequest } from "@/lib/dm/encounter-spawn";
 import { holdingHint, type ToolError } from "@/lib/dm/tool-errors";
@@ -162,14 +165,24 @@ export function outsiderRefusal(campaignId: string, encounter: Encounter | null,
 // The refusal of a roster naming a monster nobody knows. It says how a
 // person of the story is fielded, and that the rest of the roster waits on
 // them: a refused boss used to be answered by a call without the boss.
-export function unknownMonsterRefusal(campaignId: string, monster: string, roster: number, picks = ""): ToolError {
+//
+// `campaign` and `levels`: the table and who fights, so the refusal can carry
+// the call that fields the name all the same (foe-fit-logic.ts).
+export function unknownMonsterRefusal(campaign: Pick<Campaign, "id" | "difficulty" | "gameSettings">, monster: string, enemies: ReadonlyArray<{ monster: string; name?: string; count?: number }>, levels: readonly number[], picks = ""): ToolError {
+  const campaignId = campaign.id;
+  const roster = enemies.length;
   const cast = listNpcs(campaignId).filter((npc) => !npc.archived && !npc.companionSheetId);
   const person = castMemberNamed(cast, monster);
   const who = person
     ? ` ${person.name} is in the Cast with no stat block: send ${rosterEntry(person)}.`
     : holdingHint(monster, namesHolding(cast, monster, (npc) => [npc.name]).map((npc) => npc.name));
+  // A mount nobody knows is no entry of its own, and a person of the Cast has
+  // their own way in above.
+  const asked = person ? undefined : enemies.find((entry) => entry.monster === monster);
+  const all = Math.min(enemies.reduce((sum, entry) => sum + (entry.count ?? 1), 0), 8);
+  const way = asked ? underItsOwnName(asked, standInCr(levels, [], [], all, campaign.difficulty), [...bestiaryFor(campaign.gameSettings), ...SRD_CREATURES]) : " Use a real monster slug or name, or pass cr for an invented enemy; for someone of the story, monster is the nearest creature and name is theirs.";
   return {
-    error: `Unknown monster "${monster}".${who} Use a real monster slug or name, or pass cr for an invented enemy; for someone of the story, monster is the nearest creature and name is theirs.${picks ? ` ${picks}` : ""}${roster > 1 ? " Nobody was fielded: send the whole list again with this one put right, not left out." : ""}`,
+    error: `Unknown monster "${monster}".${who}${way}${picks ? ` ${picks}` : ""}${roster > 1 ? " Nobody was fielded: send the whole list again with this one put right, not left out." : ""}`,
     retry: true,
   };
 }

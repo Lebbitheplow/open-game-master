@@ -576,5 +576,25 @@ await run("Broadside: the spent use lets the Attack action fire once at each cre
   assert.equal(again.ok, false, "the same creature was fired at twice");
 });
 
+await run("Terror of the Trade Winds: \"enemies who see you save\": a blinded creature is refused with the use unspent, its chip is shut on the Hand, and one that sees the aeronaut saves", async () => {
+  const row = feature("aeronaut", "Terror of the Trade Winds", 15);
+  const hero = rig.holder(row);
+  const { near } = await rig.fight(hero);
+  const id = "steampunk_terror_of_the_trade_winds";
+  kit.setEnemy(near.id, { conditions: ["blinded"] });
+  rig.myTurn(hero);
+  const blind = await useIt(hero, "Terror of the Trade Winds", { targetEnemyId: near.id });
+  assert.equal(blind.ok, false, "a blinded creature was frightened by what it cannot see");
+  assert.match(blind.error, /cannot see/);
+  assert.equal(used(hero, id), 0, "the refusal spent the use");
+  const { featureCards } = await load("lib/battlemap/hand-spells.ts");
+  const { aimUnseen } = await load("lib/battlemap/hand-play.ts");
+  const card = featureCards(world.sheet(hero.id), { myTurn: true, inFight: true, marks: [] }).find((entry) => entry.pool === id);
+  assert.equal(aimUnseen(card, { kind: "enemy", sight: { unseen: null, unseenBy: "it is blinded" } }), "it is blinded", "the chip stays open on a creature the spend refuses");
+  kit.setEnemy(near.id, { conditions: [] });
+  rig.must(await useIt(hero, "Terror of the Trade Winds", { targetEnemyId: near.id }), "Terror of the Trade Winds");
+  assert.equal(used(hero, id), 1);
+});
+
 rig.world.close();
 finish();

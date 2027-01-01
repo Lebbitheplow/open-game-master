@@ -707,6 +707,8 @@ html[data-theme="light"] .hand-wield[data-wield="in-hand"] { background: rgba(20
   .hand-head-side > * { order: 1; margin-block: -0.625rem; }
   .hand-head-side > :first-child:not(.hand-pip), .hand-head-side > .hand-pip + :not(.hand-pip) { margin-left: auto; }
   .hand-head-side > .hand-pip { order: 3; margin-block: 0; }
+  /* Suggest on your turn keeps that line as low as the others do. */
+  .hand-head > .hand-suggest-ask { height: 2rem; margin-block: -0.125rem; }
 }
 /* On a short phone the round and its buttons share a line, the order cut
    short: a row of their own hid End turn under the Hand's name. */

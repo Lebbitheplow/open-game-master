@@ -11,7 +11,7 @@ import { register } from "node:module";
 
 register("./lib/register-jsx.mjs", import.meta.url);
 
-await import("../src/lib/i18n/line-tables.ts");
+await import("../src/lib/i18n/line-readers-install.ts");
 const { turnNoteLine, turnNoteClauses, TURN_SENTENCES, QUAKE_SENTENCES, TURN_FEATURES } = await import("../src/lib/i18n/turn-note-lines.ts");
 const { inMetres, readsMetres } = await import("../src/lib/i18n/distance.ts");
 const { translate, installCatalog } = await import("../src/lib/i18n/translate.ts");

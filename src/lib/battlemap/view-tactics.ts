@@ -19,6 +19,8 @@ import {
 } from "@/lib/dm/attack-spatial";
 import { attackSenses, characterSenses, enemySenses } from "@/lib/dm/attack-light";
 import { attackSightVerdict } from "@/lib/dm/attack-sight";
+import { alliesSeen } from "@/lib/dm/allies-in-reach";
+import { movableNow } from "@/lib/dm/willing-move";
 import { unseenBecause } from "@/lib/dm/authored-saves";
 import type { PastSight } from "@/lib/dm/condition-logic";
 import { hideRefusal } from "@/lib/dm/hide-traits";
@@ -29,6 +31,7 @@ import { getEnemy, type Encounter } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
 import { genreBAuraAttack } from "@/lib/dm/genre-b-auras";
 import type { HandBoardFacts } from "@/lib/battlemap/hand-core";
+import { heldAuthored } from "@/lib/srd/authored-effects";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
 export type TargetEdge = {
@@ -145,5 +148,14 @@ export function ownSquareFacts(campaignId: string, encounter: Pick<Encounter, "i
   // creature only in a fight (shake-awake.ts reads the active fight).
   const walled = encounter.kind === "fight" ? wallsBeside(encounter.id, sheet.id) : [];
   if (walled.length) out.walled = walled;
+  // The spends that take the allies they can see, with none in reach.
+  const alone = heldAuthored(sheet)
+    .flatMap((held) => held.entry.spends ?? [])
+    .filter(({ does }) => does.kind === "temp_hp" && does.allies?.sight && !alliesSeen(campaignId, sheet, does.allies.rangeFt).seen.length)
+    .map((spend) => spend.name);
+  if (alone.length) out.alone = alone;
+  // Who each feature that moves another creature reaches (willing-move.ts).
+  const moves = movableNow(campaignId, sheet);
+  if (Object.keys(moves).length) out.moves = moves;
   return out;
 }

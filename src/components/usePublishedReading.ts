@@ -1,5 +1,5 @@
 "use client";
-import { hasPublicationCatalog } from "@/lib/content/publication-locales";
+import { hasPublicationKind } from "@/lib/content/publication-locales";
 import { createContext, useEffect, useState } from "react";
 import { useLocale } from "@/lib/locale";
 import type { ContentReading } from "@/lib/content/published-reading-logic";
@@ -12,7 +12,7 @@ export function usePublishedReading(kind: string, from: Source | undefined, enab
   const [result, setResult] = useState<{ key: string; reading: ContentReading } | null>(null);
   const key = JSON.stringify([locale, sourceKind, kind, sourceName, sourceDocument, sourceSlug]);
   useEffect(() => {
-    if (!hasPublicationCatalog(locale) || !enabled || !sourceName || sourceKind === "homebrew") return;
+    if (!hasPublicationKind(locale, kind) || !enabled || !sourceName || sourceKind === "homebrew") return;
     const abort = new AbortController();
     const options = { signal: abort.signal, headers: { "X-Odm-Locale": locale } };
     async function load() {

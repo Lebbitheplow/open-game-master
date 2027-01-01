@@ -183,14 +183,14 @@ export function WorldGroup({
       {aiNarrates ? (
         <div className="reveal flex flex-wrap items-center gap-2">
           <span className="pk-rowlabel">{t("Length", { context: "table.settings.row.length" })}</span>
-          <Tooltip content={t("How far the GM plans the story ahead (acts, bosses, side quests). Changing it mid-campaign applies when the next saga is planned; any length continues with a sequel saga if you play past the finale.")}>
+          <Tooltip content={t("How long the main story is. Epic is one main quest in up to four parts, against one villain, that ends near level 20. A change mid-campaign applies when the next story is planned. After a finale you can keep playing, and a new story is written.")}>
             <span className="inline-flex min-w-0 max-w-full">
               <Select<CampaignLengthSetting>
                 size="sm"
                 label={t("Campaign length")}
                 value={settings.campaignLength}
                 onChange={(campaignLength) => patch({ campaignLength })}
-                options={CAMPAIGN_LENGTHS.map((value) => ({ value, label: ({ "short": t("Short (3 acts, a focused adventure)"), "standard": t("Standard (4-5 acts)"), "epic": t("Epic (6-8 acts, a sprawling saga)") } as Record<string, string>)[value] ?? String(value) }))}
+                options={CAMPAIGN_LENGTHS.map((value) => ({ value, label: ({ "short": t("Short (3 acts, about 3 levels, a few sessions)"), "standard": t("Standard (5-6 acts, about 5 levels, 6 to 10 sessions)"), "epic": t("Epic (one long quest to level 20, dozens of sessions)") } as Record<string, string>)[value] ?? String(value) }))}
                 className={selectClass}
               />
             </span>

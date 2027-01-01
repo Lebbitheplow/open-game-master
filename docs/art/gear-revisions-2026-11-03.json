@@ -96,6 +96,30 @@
       "sourceFile": "exec-2dbccc42-b1c9-400d-b2e0-b66ff84a74b6.png",
       "sourceSha256": "13ab4ade317390e49afb89ce5a4d05d1eb61e954902f48db7f138d17da462d89",
       "prompt": "Make a precise sizing correction to these two transparent fantasy inventory illustrations, without redesigning the objects. Create a WIDE 2:1 transparent asset sheet divided into an invisible 2x2 grid of equal cells, each cell itself 2:1. TOP LEFT: the dagger from reference 1, centered, enlarged to occupy FIFTY PERCENT (50%) of its cell width. TOP RIGHT: the javelin from reference 2, centered, enlarged to occupy SIXTY-EIGHT PERCENT (68%) of its cell width. BOTTOM LEFT and BOTTOM RIGHT remain entirely empty transparent. Preserve the same shapes, angles, proportions within each object, colors, painted metal/wood/leather style, and all fittings. Only their displayed sizes change. Dagger should now be a substantial readable icon rather than a tiny speck, yet leave enough clear space that it still reads smaller than a shortsword. Javelin should have a clearly readable steel point and cord grip rather than looking miniature, while still leaving room around it. Complete objects with no clipping. Keep original shallow diagonal from lower left to upper right. Exactly two objects, no other weapons. No text labels gridlines frames scenery, people, action, background, shadows, floating effects or halos. True clean transparent background. Nonviolent game inventory art. The two requested objects must be substantially larger relative to their individual cells than in the reference images."
+    },
+    {
+      "id": "gear-caltropsSingle",
+      "sourceFile": "gear-caltrops.png",
+      "sourceSha256": "dd2ffbaa822420c89308b6526c0d76496d438ec342850f44658446b5a81c8191",
+      "prompt": "Edit the provided inventory painting to create a single corrected, high-quality transparent RPG game item illustration. The item must be isolated on TRUE transparent alpha, ample clear margins, whole silhouette fully visible. NO floor, no cast shadow, no glow outside the object, no background, text, logo, labels or border. Center it in the frame, fill most of the canvas. Match the original set: richly hand-painted realistic materials, soft warm light from upper left, deep umber occlusion, luminous worn metal edges, subtle visible brushwork, medium contrast, no black ink outline, no photorealism. Bold, simplified, readable at tiny scale. Caltrops. A compact grouping. One prominent rugged forged iron caltrop in front of an open cinnamon leather drawstring bag with more points just visible inside. The main object is a true three dimensional tetrahedral jack with exactly FOUR moderately thick pointed steel spikes radiating from a small round dark forged hub, like the example. One spike points directly up and THREE splayed spikes form the tripod base, shown clearly from a slightly elevated off-axis three-quarter angle, one foot pointing towards us and left, one to the right and one receding behind the center to the left, all distinct. Emphasize foreshortening and the depth of the base triangle. Natural forged steel with bright silver highlights and dark facets. No flat stars or broad blades. Strong simple shape legible at thumbnail size. The spike cluster should be larger than the open brown leather bag nestled next to it on the right. Compact landscape orientation, slight overlap.",
+      "rotationDegrees": 0,
+      "export": "Single image centered inside 246 by 119 pixels on a transparent 256 by 128 canvas. WebP quality 86."
+    },
+    {
+      "id": "weapon-maulSingle",
+      "sourceFile": "weapon-maul.png",
+      "sourceSha256": "6cab84a7ffe1e99160b718c2e584e05c3756913516d48dc7727e01dadc9779ba",
+      "prompt": "Edit the provided inventory painting to create a single corrected, high-quality transparent RPG game item illustration. The item must be isolated on TRUE transparent alpha, ample clear margins, whole silhouette fully visible. NO floor, no cast shadow, no glow outside the object, no background, text, logo, labels or border. Center it in the frame, fill most of the canvas. Match the original set: richly hand-painted realistic materials, soft warm light from upper left, deep umber occlusion, luminous worn metal edges, subtle visible brushwork, medium contrast, no black ink outline, no photorealism. Bold, simplified, readable at tiny scale. Redraw the referenced weapon as a heavy TWO-HANDED WAR MAUL. FRONT ELEVATION perfectly straight upright, head at top, no diagonal. Massive solid forged dark steel double-faced head, squared ends, chamfered edges, a broad riveted antique brass reinforcing band around the middle. The striking block is almost HALF the weapon's total length in width and over a fifth of its length in height. Long perfectly straight thick wooden haft centered exactly under the head with dark red-brown crossed leather wrap for two hands, simple brass ferrules and pommel cap. Keep it a practical medieval sledgehammer, no spikes or magic. Tall portrait format.",
+      "rotationDegrees": 73,
+      "export": "Single image centered inside 246 by 119 pixels on a transparent 256 by 128 canvas. WebP quality 86."
+    },
+    {
+      "id": "weapon-pikeSingle",
+      "sourceFile": "weapon-pike.png",
+      "sourceSha256": "a3de8dc87047e5815de975610c8efc96b7bcf8546894ddb237d5a3c894955a70",
+      "prompt": "Edit the provided inventory painting to create a single corrected, high-quality transparent RPG game item illustration. The item must be isolated on TRUE transparent alpha, ample clear margins, whole silhouette fully visible. NO floor, no cast shadow, no glow outside the object, no background, text, logo, labels or border. Center it in the frame, fill most of the canvas. Match the original set: richly hand-painted realistic materials, soft warm light from upper left, deep umber occlusion, luminous worn metal edges, subtle visible brushwork, medium contrast, no black ink outline, no photorealism. Bold, simplified, readable at tiny scale. A straight medieval PIKE, exactly upright vertical, base perfectly centered below tip. Sturdy long honey oak pole, dark grip and brass band details. Top third is a single long narrow rigid triangular silver steel pike point with a high contrast central ridge, angular polished edges and bright metal socket. A steel butt cap. Simplify and THICKEN the pole for visual readability. About 10 times as tall as the width of the blade, the shaft is half the width of the blade. No curves, barbs, guard or tassels. Tall portrait format.",
+      "rotationDegrees": 65,
+      "export": "Single image centered inside 246 by 119 pixels on a transparent 256 by 128 canvas. WebP quality 86."
     }
   ],
   "records": [
@@ -199,17 +223,15 @@
       "id": "weapon-maul",
       "label": "Maul",
       "category": "weapon",
-      "generation": "blunts",
-      "cell": {
-        "column": 0,
-        "row": 1
-      },
+      "generation": "weapon-maulSingle",
+      "cell": null,
       "preserveCellPadding": false,
-      "previousAssetSha256": "e812128a8e7146482819236b970858e4345cda3088fff2d77c4c87862ced29a4",
-      "assetSha256": "c8a90fbaab124d9d79de53715cc15b29f9d36b1a6a9fed1c8e33e5a1a024c940",
-      "bytes": 7896,
+      "previousAssetSha256": "c8a90fbaab124d9d79de53715cc15b29f9d36b1a6a9fed1c8e33e5a1a024c940",
+      "assetSha256": "d3982152214c46577386777aa50bab2427eb3ff4a7a369c8d69aa4054d324b3d",
+      "bytes": 7428,
       "revision1": "A heavier sledgehammer head and long grip, without the gold trails.",
-      "revision2": null
+      "revision2": null,
+      "revision3": "A broad two-handed steel maul with a riveted reinforcing band."
     },
     {
       "id": "weapon-flail",
@@ -263,17 +285,15 @@
       "id": "weapon-pike",
       "label": "Pike",
       "category": "weapon",
-      "generation": "polesDistinct",
-      "cell": {
-        "column": 0,
-        "row": 1
-      },
-      "preserveCellPadding": true,
-      "previousAssetSha256": "ab57093f5d2e696cd43c2a376baa425341319e725d38da69223c0526b1ff4449",
-      "assetSha256": "e096b1f0556799bc4c2b1c77afaf6d0999978b816bde09fc635baac77f635ce9",
-      "bytes": 5090,
+      "generation": "weapon-pikeSingle",
+      "cell": null,
+      "preserveCellPadding": false,
+      "previousAssetSha256": "e096b1f0556799bc4c2b1c77afaf6d0999978b816bde09fc635baac77f635ce9",
+      "assetSha256": "66962339be11317e2ee119e43b02a6b1e4fdd2b7bade6e481afc5be63be1cf1e",
+      "bytes": 5116,
       "revision1": "Long, thin pole with a small head; deliberately distinct from the spear.",
-      "revision2": "Made it larger than the javelin, with darker wood, a long steel socket and visible riveted reinforcement strips."
+      "revision2": "Made it larger than the javelin, with darker wood, a long steel socket and visible riveted reinforcement strips.",
+      "revision3": "An oak pike with a long, bright steel point."
     },
     {
       "id": "weapon-net",
@@ -407,14 +427,15 @@
       "id": "gear-caltrops",
       "label": "Caltrops",
       "category": "gear",
-      "generation": "caltropsRepair",
+      "generation": "gear-caltropsSingle",
       "cell": null,
       "preserveCellPadding": false,
-      "previousAssetSha256": "1b07d186f12f98d33cb57e599385113631eebf5a9f845637d01a6633dbd0b445",
-      "assetSha256": "08a8ede7131deac37eb189482a9fd4d1d7d84a1e360dcdab7563c71099d952bc",
-      "bytes": 8392,
+      "previousAssetSha256": "08a8ede7131deac37eb189482a9fd4d1d7d84a1e360dcdab7563c71099d952bc",
+      "assetSha256": "02451f0326f046c1c69a609524fc015ffe1406ab1e6d64885c58afc326cac069",
+      "bytes": 8064,
       "revision1": "Four-pointed forged spikes with a smaller pouch, replacing broad star-like blades.",
-      "revision2": null
+      "revision2": null,
+      "revision3": "A four-point forged steel caltrop beside an open leather pouch."
     }
   ]
 }

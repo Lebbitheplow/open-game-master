@@ -2,6 +2,8 @@ import { forgetKeptState } from "@/lib/dm/kept-state";
 import { sweepAwayFromRestored } from "@/lib/db/departures";
 import { getDatabase, nowIso } from "@/lib/db/core";
 import { forgetCampaignItemCasts } from "@/lib/db/item-cast-credits";
+import { forgetFeatureTeleports } from "@/lib/dm/feature-teleport";
+import { listSheets } from "@/lib/db/sheets";
 import { allocateSeq, getCampaignById } from "@/lib/db/campaigns";
 import { insertCampaignMessage, listRecentMessages } from "@/lib/db/messages";
 import { markRolledBack, recordRollbackCorrections } from "@/lib/db/turn-ledger";
@@ -17,12 +19,13 @@ import { resetChapterMemory } from "@/lib/dm/chapter-close";
 import { startChapterUpkeep } from "@/lib/dm/chapter-upkeep";
 import { floorWithoutDeparted } from "@/lib/dm/departed-floor";
 import { requestDmTurn } from "@/lib/dm/loop";
-import { lineAwaitsGm } from "@/lib/dm/ooc-question";
+import { isNarration, lineAwaitsGm } from "@/lib/dm/ooc-question";
 import { enqueueDmJobFirst, stopDmJob } from "@/lib/dm/queue";
 import { tableWaitRewound, waitsForTable } from "@/lib/dm/table-wait";
 import { REWOUND_REASON } from "@/lib/dm/job-stage-logic";
 import { setDmStatus } from "@/lib/dm/status";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
+import { reviveTies, tiesEndedInPlay } from "@/lib/world/war-ends";
 
 // Chapter rewind: restores the boundary snapshot taken when the target
 // chapter opened and deletes everything the campaign accumulated since.
@@ -151,7 +154,7 @@ export async function performRollback(
   // it as the rewind leaves the queue (src/lib/dm/loop.ts), by the wait's
   // own rules; any other table is woken here.
   const recent = result.ok ? listRecentMessages(campaignId, 50) : [];
-  const opening = targetChapterIndex === 1 && !recent.some((message) => message.authorType === "dm");
+  const opening = targetChapterIndex === 1 && !recent.some(isNarration);
   const campaign = result.ok ? getCampaignById(campaignId) : null;
   if (result.ok && (opening || (campaign && !waitsForTable(campaign) && lineAwaitsGm(recent)))) {
     requestDmTurn(campaignId);
@@ -245,6 +248,7 @@ function rollbackNow(
     // A spell an item paid for and nobody cast belongs to the timeline that
     // no longer happened (src/lib/db/item-cast-credits.ts).
     forgetCampaignItemCasts(campaignId);
+    forgetFeatureTeleports(listSheets(campaignId).map((sheet) => sheet.id));
     db.prepare(`DELETE FROM dm_whispers WHERE campaign_id = ? AND created_at > ?`).run(
       campaignId,
       capturedAt,
@@ -272,7 +276,11 @@ function rollbackNow(
       campaignId,
       targetChapterIndex - 1,
     );
+    const endedTies = tiesEndedInPlay(campaignId);
     restoreSnapshot(campaignId, snapshot.payload);
+    // The places came back; the World document keeps no snapshot, so an
+    // alliance a war since then ended is put back here.
+    reviveTies(campaignId, endedTies);
     // A player who has left the table since stays gone (issue 997).
     sweepAwayFromRestored(campaignId);
     // Nor does the restored floor wait on them.

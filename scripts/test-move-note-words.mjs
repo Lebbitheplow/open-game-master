@@ -15,7 +15,7 @@ register("./lib/register-jsx.mjs", import.meta.url);
 const { translateMoveLine, jumpNoteLine } = await import("../src/lib/battlemap/move-note-words.ts");
 const { damageTypeWord } = await import("../src/lib/dm/damage-logic.ts");
 // Installs the readers a language's catalog brings.
-await import("../src/lib/i18n/line-tables.ts");
+await import("../src/lib/i18n/line-readers-install.ts");
 const { moveNotesFrom } = await import("../src/lib/battlemap/board-move.ts");
 const { inMetres, readsMetres } = await import("../src/lib/i18n/distance.ts");
 const { translate, installCatalog } = await import("../src/lib/i18n/translate.ts");

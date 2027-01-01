@@ -17,6 +17,7 @@ import { contentName, type FrNamesTable } from "@/lib/content/names";
 import { DAMAGE_TYPES, damageTypeWord } from "@/lib/dm/damage-logic";
 import { compileLine, type CompiledLine, type EngineLine } from "@/lib/i18n/line-patterns";
 import type { LineT } from "@/lib/i18n/line-readers";
+import { attackPattern, attackWords } from "@/lib/i18n/turn-lines";
 import { featureWord, TURN_FEATURES } from "@/lib/i18n/turn-note-lines";
 import type { Locale } from "@/lib/i18n/translate";
 import { pluralOf } from "@/lib/messages-logic";
@@ -44,13 +45,8 @@ export const TABLE_SENTENCES: readonly EngineLine[] = [
   // enemy-attack.ts, delegate.ts, ally-turn-logic.ts
   "{name} was struck down on its way to {target} and never made the attack.",
   "{name} is calmed and holds.",
-  "{name} holds back this turn.",
-  "{name} keeps out of the fighting.",
-  "{name} holds their ground: no foe is within their reach.",
   // carried-logic.ts, enemy-found-logic.ts
   "{name} drinks its {item} and regains {hp} hit points.",
-  "{name} is in plain view and no longer hidden.",
-  "{name} searches and finds no one.",
   // enemy-flight.ts, morale-turn.ts, encounter-tools-extra.ts
   "{name} is {why}, cornered with nowhere to run: it takes the Dodge action.",
   "{name} is cornered and cannot run:",
@@ -68,11 +64,8 @@ export const TABLE_SENTENCES: readonly EngineLine[] = [
   "{name} obeys Command and comes toward its caster, walking to {square}.",
   "{name} obeys Command and comes toward its caster: within 5 feet of them, its turn ends.",
   "{name} obeys Command and comes toward its caster.",
-  "{name} is broken, and goes where {mount} carries it.",
   "{name} is broken but cannot get away:",
   "{name} is broken and runs for it.",
-  "{name} is broken and flees the fight.",
-  "{name} is broken and has nowhere to run: it yields.",
   "{name} was struck down as it broke away: it did not escape.",
   "{name} was stopped as it broke away: its speed is 0 for the rest of the turn, and it is still in the fight where it stood.",
   // rally-logic.ts
@@ -126,7 +119,6 @@ export const TABLE_SENTENCES: readonly EngineLine[] = [
 export const SHORT_TABLE_SENTENCES: readonly EngineLine[] = [
   "{name} holds.",
   "{name} acts.",
-  "{name} searches and finds {names}.",
   "{names} turns back to fight.",
   "{names} turn back to fight.",
   "{names} keeps running.",
@@ -250,27 +242,6 @@ export const TABLE_PHRASES = {
   why: ["turned", "fleeing", "falling back", { says: "broken", shows: "broken by fear" }],
   cause: ["damage", "combat", "fear"].map((cause) => ({ says: cause, shows: `set off by ${cause}` })),
   mapError: ["the map it was drawn on is no longer in the workshop's maps"],
-  // Why one swing of a routine was not made, or missed whatever it rolled
-  // (enemy-attack.ts, enemy-profile.ts, swallow.ts, underwater.ts,
-  // ally-thrown.ts, zone-rules.ts).
-  swing: [
-    "{owner}'s mount is out of this attack's reach",
-    "{owner}'s {name} is out of this attack's reach",
-    "{name} is out of this attack's reach",
-    "its Multiattack's melee attacks leave one attack at range a turn",
-    "its Multiattack's melee attacks leave {count} attacks at range a turn",
-    "it follows only a hit, and the attack before it missed",
-    "{name} fell to what answered its earlier swing and makes no more attacks",
-    "{name} is inside {other}: total cover against attacks and other effects from outside it.",
-    "{name} is inside {other}: from there only {other} can be reached.",
-    "underwater: a ranged attack past the {weapon}'s normal range misses",
-    {
-      says: "{name} threw their {weapon} and it lies {feet} ft away, by the creature it was thrown at: they use it again once they stand within 5 ft of it (move them there and it is picked up), or after the fight. Another attack of theirs can be made now.",
-      shows: "{name} threw their {weapon}, which lies {feet} ft away",
-    },
-    "{caster}'s Wind Wall stands between them: the shot at {name} is deflected upward and misses.",
-    "Wind Wall stands between them: the shot at {name} is deflected upward and misses.",
-  ],
   // What is said of a blow in its brackets (enemy-reactions.ts). A note none
   // of these fits whole stays as written, so a new row is all one needs.
   blow: [
@@ -577,11 +548,9 @@ function phrase(slot: string, value: string, t: LineT, locale: Locale): string |
   return null;
 }
 
-// ---- an enemy's attack (turn-lines-logic.ts attackLine) ----
+// ---- an enemy's attack (turn-lines.ts reads it) ----
 
-const ATTACK = new RegExp(`(?<=^|\\s)(${NAME}) attacks (${NAME}) with ((?:[^()\\n:;]|\\([^()\\n]*\\))+?) \\(`, "gu");
-// "MISS" and "CRIT" are the words of the notes stored before.
-const ROLLED = /^([^:]+?) vs AC (\d+): (HIT|CRIT|MISS|miss)(?: for (.+?))?( \(CRIT\))?$/;
+const ATTACK = attackPattern(NAME);
 
 type Read = { words: string; end: number };
 // What reads a line of another table's, as line-readers.ts hands it over.
@@ -596,51 +565,10 @@ function closes(raw: string, from: number): number {
   return -1;
 }
 
-const attackName = (value: string, t: LineT, locale: Locale) =>
-  STAND_INS.has(value) ? t(value) : value.split(", ").map((name) => fromTables(name, locale, ["actions", "items"])).join(", ");
-
-function rolledWords(swing: string, t: LineT): Record<string, string> | null {
-  const [, roll, ac, outcome, dmg, crit] = ROLLED.exec(swing) ?? [];
-  if (!roll) return null;
-  return { roll, ac, outcome: t(crit ? "CRIT" : outcome.toUpperCase()), ...(dmg ? { dmg } : {}) };
-}
-
-function swingWords(swing: string, t: LineT, locale: Locale): string | null {
-  const rolled = rolledWords(swing, t);
-  if (rolled) return rolled.dmg ? t("{roll} vs AC {ac}: {outcome} for {dmg}", rolled) : t("{roll} vs AC {ac}: {outcome}", rolled);
-  const duplicate = /^([^:]+): strikes a duplicate$/.exec(swing);
-  if (duplicate) return t("{roll}: strikes a duplicate", { roll: duplicate[1] });
-  const skipped = /^([^:]+?) not made: ([^]+)$/.exec(swing);
-  if (skipped) return t("{weapon} not made: {why}", { weapon: attackName(skipped[1], t, locale), why: phrase("swing", skipped[2], t, locale) ?? skipped[2] });
-  const missed = /^([^:]+?): ([^]+)$/.exec(swing);
-  const why = missed && phrase("swing", missed[2], t, locale);
-  return missed && why ? t("{weapon}: {why}", { weapon: attackName(missed[1], t, locale), why }) : null;
-}
-
-function attackAt(raw: string, found: RegExpExecArray, t: LineT, locale: Locale): Read | null {
-  const from = found.index + found[0].length;
-  const end = closes(raw, from);
-  if (end < 0 || raw[end] !== "." || !/^(?:\s|$)/.test(raw.slice(end + 1))) return null;
-  const swings = raw.slice(from, end - 1).split("; ");
-  const who = (name: string) => (STAND_INS.has(name) ? t(name) : name);
-  const vars = { enemy: who(found[1]), target: who(found[2]), weapon: attackName(found[3], t, locale) };
-  const rolled = swings.length === 1 ? rolledWords(swings[0], t) : null;
-  let words: string;
-  if (rolled) {
-    words = rolled.dmg
-      ? t("{enemy} attacks {target} with {weapon} ({roll} vs AC {ac}: {outcome} for {dmg}).", { ...vars, ...rolled })
-      : t("{enemy} attacks {target} with {weapon} ({roll} vs AC {ac}: {outcome}).", { ...vars, ...rolled });
-  } else {
-    const each = swings.map((swing) => swingWords(swing, t, locale));
-    if (each.includes(null)) return null;
-    words = t("{enemy} attacks {target} with {weapon} ({swings}).", { ...vars, swings: apart(each as string[], t) });
-  }
-  for (const [fate, key] of [[" dies!", "{target} dies!"], [" falls!", "{target} falls!"]]) {
-    const tail = ` ${found[2]}${fate}`;
-    if (raw.startsWith(tail, end + 1)) return { words: `${words} ${t(key, { target: vars.target })}`, end: end + 1 + tail.length };
-  }
-  return { words, end: end + 1 };
-}
+const attackAt = (_: string, found: RegExpExecArray, t: LineT, locale: Locale): Read | null => {
+  const words = attackWords(found.groups!, t, locale);
+  return words === null ? null : { words, end: found.index + found[0].length };
+};
 
 // ---- a character's opportunity attack on an enemy (opportunity-strike.ts) ----
 

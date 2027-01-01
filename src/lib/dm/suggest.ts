@@ -29,6 +29,7 @@ import { intentRefusal } from "@/lib/dm/intent-check";
 import { parseMessageIntent, type MessageIntent } from "@/lib/dm/intent-logic";
 import { createDmJobControl, runInDmJob } from "@/lib/dm/job-control";
 import { helperSharesLocalNarrator, requestUtilityMessage } from "@/lib/dm/model";
+import { isNarration } from "@/lib/dm/ooc-question";
 import { dmQueueDepth } from "@/lib/dm/queue";
 import { withLanguage } from "@/lib/dm/table-language-logic";
 import { withoutRollMarkers } from "@/lib/dm/tool-text";
@@ -385,7 +386,7 @@ export async function suggestSceneIdeas(
   }
   const messages = listRecentMessages(campaign.id, SCENE_MESSAGES);
   const last = messages[messages.length - 1];
-  if (!last || !messages.some((message) => message.authorType === "dm")) {
+  if (!last || !messages.some(isNarration)) {
     return { error: "Suggestions wait for the story to begin.", status: 409 };
   }
   const names = new Map(listSheets(campaign.id).map((entry) => [entry.id, entry.name]));

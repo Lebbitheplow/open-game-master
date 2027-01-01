@@ -39,7 +39,7 @@ await test("Benign Transposition's swap puts both creatures' teleports on record
   await kit.fight(1);
   kit.place(wizard.id, 5, 5);
   kit.place(friend.id, 7, 5);
-  const plan = planSwap(getCampaignById(world.campaignId), world.sheet(wizard.id), world.sheet(friend.id), "Benign Transposition", 30);
+  const plan = planSwap(getCampaignById(world.campaignId), world.sheet(wizard.id), { kind: "sheet", id: friend.id, name: world.sheet(friend.id).name }, "Benign Transposition", 30);
   assert.ok(plan.apply, plan.error);
   plan.apply();
   const squares = Object.fromEntries(teleports().map((entry) => [entry.forcer.id, entry.square]));

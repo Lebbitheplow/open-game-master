@@ -143,9 +143,12 @@ export async function combatKit(world) {
   // by accident. The generated board puts them somewhere new every fight.
   function scatter() {
     const board = map();
-    const perRow = Math.floor(board.width / 3);
+    // On the squares of a 20-wide board, whatever the fight's own is: suites
+    // count on who is in reach of whom from there.
+    const across = Math.min(board.width, 20);
+    const perRow = Math.floor(across / 3);
     maps.listTokens(board.id).forEach((entry, index) => {
-      const x = board.width - 1 - (index % perRow) * 3;
+      const x = across - 1 - (index % perRow) * 3;
       const y = board.height - 1 - Math.floor(index / perRow) * 3;
       maps.moveToken(entry.id, x, y, 0);
     });

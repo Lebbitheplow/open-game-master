@@ -1,10 +1,11 @@
-// "Export for another tool", the printed card and the handout
+// The shelf's "Export", the printed card and the handout
 // (src/app/workshop/export, src/app/workshop/print), on desktop and phone:
 //
-//   - In the Bestiary, "Export for another tool" lists the shelf with its
+//   - In the Bestiary, "Export" lists the shelf with its
 //     creature ticked; 5etools JSON downloads as one file crediting the
 //     collection, Foundry as a zip once a spell is ticked too, and an entry
-//     brought in with no known licence says why it stays.
+//     brought in with no known licence says why it stays. As a PDF the same
+//     ticks are one book, a kind no other tool's file holds among them.
 //   - A creature's printed block rolls its to-hit and damage in place, with
 //     motion, and prints a one-page card (PDF) and saves it as a picture
 //     (PNG); the half page picked once is kept for the next card.
@@ -15,6 +16,7 @@
 //     secret passage or a field kept for the author.
 import fs from "node:fs";
 import { PDFDocument } from "pdf-lib";
+import { readPdfInNode } from "../../lib/pdf-read-node.mjs";
 import { axeViolations, check, eventually, laidOutBox, newContext, openPanelTab, signIn, untilStill } from "../lib.mjs";
 
 export default {
@@ -42,6 +44,11 @@ export default {
       });
       check(pasted.ok(), `a pasted spell (${pasted.status()})`);
       created.push((await pasted.json()).entry.id);
+      const background = await api.post(`${base}/api/homebrew`, {
+        data: { kind: "background", name: `Moth Keeper ${stamp}`, data: { desc: "You kept the lights of a night market.", skill_proficiencies: "Insight, Animal Handling" } },
+      });
+      check(background.ok(), `a background (${background.status()})`);
+      created.push((await background.json()).entry.id);
       const lore = await api.post(`${base}/api/campaigns/${workshopId}/lore`, {
         data: { category: "history", title: `The Old Well ${stamp}`, body: "The well is older than the village.\n\n:::secret\nThe miller drowned his brother here.\n:::\n\nIts water tastes of iron.", visibility: "party", style: "parchment" },
       });
@@ -93,7 +100,7 @@ export default {
       // ---- the Bestiary: export ----
       await t.open(`/workshop/${workshopId}?system=bestiary`);
       const exportButton = page.locator(`${root}[data-testid="bestiary-export"]`).locator("visible=true").first();
-      await eventually(() => exportButton.isVisible(), { timeoutMs: 30_000, label: "the Bestiary's Export for another tool" });
+      await eventually(() => exportButton.isVisible(), { timeoutMs: 30_000, label: "the Bestiary's Export" });
       const box = await laidOutBox(exportButton);
       check(box && box.height >= 40, `a finger-sized button (${box?.height})`);
       await t.tap(exportButton);
@@ -137,6 +144,30 @@ export default {
       const refused = dialog.locator('[data-testid="export-refused"]');
       await eventually(() => refused.isVisible(), { label: "the refusal" });
       check(/no known licence/.test((await refused.textContent()) ?? ""), "the refusal does not say why");
+
+      // As a PDF: every kind on the shelf goes, a background too, under the
+      // collection's name.
+      await t.tap(dialog.locator('[data-testid="export-format-pdf"]'));
+      await t.tap(dialog.locator("label", { hasText: `Moth Keeper ${stamp}` }).locator('[data-testid="export-entry"]'));
+      await eventually(async () => /3 entries, as one PDF file/.test((await summary.textContent()) ?? ""), { label: "the summary for a PDF" });
+      const theme = dialog.locator('[data-testid="book-look"]').getByRole("button", { name: "Theme", exact: true });
+      await eventually(() => theme.isVisible(), { label: "the theme the PDF wears" });
+      check(((await theme.textContent()) ?? "").trim().length > 0, "it opens on a theme");
+      await themed("export-pdf", '[data-testid="export-dialog"]');
+      await t.tap(dialog.locator('[data-testid="export-preview"]'));
+      const pages = page.locator('[data-testid="pdf-preview"]').locator("visible=true").first();
+      await eventually(() => pages.locator('canvas[data-page="1"]').first().isVisible(), { timeoutMs: 60_000, label: "the collection's pages before it is saved" });
+      await untilStill(page).catch(() => undefined);
+      await t.shot("export-preview");
+      await page.keyboard.press("Escape");
+      await eventually(async () => (await pages.count()) === 0 && (await dialog.isVisible()), { label: "back in the export" });
+      const bookFile = await saved(() => t.tap(dialog.locator('[data-testid="export-download"]')), "the collection as a PDF", "application/pdf");
+      fs.writeFileSync(t.shotPath("collection").replace(/png$/, "pdf"), bookFile.bytes);
+      const collection = await PDFDocument.load(bookFile.bytes);
+      check(collection.getTitle() === `Ash Wastes ${stamp}`, `the PDF is titled for the collection (${collection.getTitle()})`);
+      const printed = (await readPdfInNode(new Uint8Array(bookFile.bytes))).pages.map((sheet) => sheet.runs.map((run) => run.s).join(" ")).join("\n");
+      for (const words of [`Ash Hound ${stamp}`, `Cinder Burst ${stamp}`, `Moth Keeper ${stamp}`, "System Reference Document 5.1"]) check(printed.includes(words), `the PDF holds "${words}"`);
+      check(!printed.includes("Borrowed Spark"), "the entry with no known licence stays out of the PDF too");
       await page.keyboard.press("Escape");
 
       // ---- the printed block: rolls in place, the card ----
@@ -154,6 +185,13 @@ export default {
       await untilStill(page).catch(() => undefined);
       await t.shot("printed-block-roll");
       const card = block.locator('[data-testid="print-card"]');
+      await t.tap(card.locator('[data-testid="print-card-preview"]'));
+      const sheet = page.locator('[data-testid="pdf-preview"]').locator("visible=true").first();
+      await eventually(() => sheet.locator('canvas[data-page="1"]').first().isVisible(), { timeoutMs: 60_000, label: "the card before it is printed" });
+      await untilStill(page).catch(() => undefined);
+      await t.shot("card-preview");
+      await page.keyboard.press("Escape");
+      await eventually(async () => (await sheet.count()) === 0, { label: "the card's preview closes" });
       const pdf = await saved(() => t.tap(card.locator('[data-testid="print-card-pdf"]')), "the card PDF", "application/pdf");
       const doc = await PDFDocument.load(pdf.bytes);
       check(doc.getPageCount() === 1, `one page (${doc.getPageCount()})`);

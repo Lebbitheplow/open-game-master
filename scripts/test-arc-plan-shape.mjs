@@ -437,11 +437,21 @@ function strict(schema, where) {
     assert.match(name, /^[a-z_]+$/, `${key}: a name every backend takes`);
     strict(schema, key);
   }
-  assert.equal(fits(PLAN_SCHEMAS.saga.schema, plan), "");
-  assert.equal(fits(PLAN_SCHEMAS.sequel.schema, { previousResolution: "The ward held.", ...plan }), "");
+  // A plan writes its villain out; the bare line is the older shape, still read.
+  const { antagonist, ...unnamed } = plan;
+  const villain = { name: "The Tidefather", kind: "person", face: "", goal: "To rise", reason: "It was bound for a crime it did not do", steps: ["The bell rings", "The ward cracks"], successor: "The Wardenless" };
+  assert.equal(fits(PLAN_SCHEMAS.saga.schema, { ...unnamed, villain }), "");
+  assert.equal(fits(PLAN_SCHEMAS.saga.schema, { ...unnamed, villain: null }), "", "a premise that rules a villain out goes without");
+  assert.match(fits(PLAN_SCHEMAS.saga.schema, plan), /no villain/);
+  assert.equal(fits(PLAN_SCHEMAS.sequel.schema, { previousResolution: "The ward held.", ...unnamed, villain }), "");
+  assert.equal(fits(PLAN_SCHEMAS.part.schema, { previousResolution: "", ...unnamed, antagonist }), "", "one part of a main quest names its own enemy in a line");
+  const parts = [1, 2].map((part) => ({ title: `Part ${part}`, place: "x", goal: "y", boss: boss("The Wardenless") }));
+  assert.equal(fits(PLAN_SCHEMAS.quest.schema, { title: "t", premise: "p", stakes: "s", villain, parts, finale: "f", finaleBoss: boss("The Tidefather") }), "");
+  assert.equal(fits(PLAN_SCHEMAS.questRevision.schema, { villain, stakes: "s", parts, finale: "f", finaleBoss: null }), "");
   assert.equal(fits(PLAN_SCHEMAS.openingAct.schema, opening), "");
-  assert.equal(fits(PLAN_SCHEMAS.actDetail.schema, act3), "");
-  assert.equal(fits(PLAN_SCHEMAS.actDetail.schema, { ...act3, bossEvent: null }), "");
+  const written3 = { ...act3, sideQuest: null };
+  assert.equal(fits(PLAN_SCHEMAS.actDetail.schema, written3), "");
+  assert.equal(fits(PLAN_SCHEMAS.actDetail.schema, { ...written3, bossEvent: null, sideQuest: { name: "n", goal: "g", hook: "h", beats: ["b"] } }), "");
   assert.equal(fits(PLAN_SCHEMAS.extension.schema, { beats: act3.beats, finale: "f", antagonist: "a", newEvents: [] }), "");
   assert.equal(fits(PLAN_SCHEMAS.replot.schema, { stakes: "s", antagonist: "a", actPlan, finale: "f", finaleBoss: null, keepEvents: ["ev1"], newCast: [] }), "");
   assert.equal(fits(PLAN_SCHEMAS.upgrade.schema, { title: "t", plannedActs: 3, sketches: actPlan, finaleBoss: boss("The Tidefather") }), "");
@@ -465,12 +475,12 @@ function strict(schema, where) {
   assert.deepEqual(parseArcDeltaJson(text({ ...delta, sketchUpdates: [{ act: 3, milestone: "", boss: null, allies: [] }] })).sketchUpdates, [{ act: 3, boss: null, allies: [] }], "null still says the planned boss is gone");
   assert.match(fits(PLAN_SCHEMAS.refresh.schema, { ...delta, sketchUpdates: [{ act: 3, milestone: "m" }] }), /sketchUpdates\[0\]: no boss/);
   assert.match(fits(PLAN_SCHEMAS.refresh.schema, { ...delta, castUpdates: [{ id: "np1", notes: "", status: "dead" }] }), /"dead" is not one of active, gone, unchanged/);
-  assert.equal(fits(PLAN_SCHEMAS.courseCheck.schema, { antagonist: "at large", stakes: "open", acts: [{ act: 3, state: "ahead" }], note: "" }), "");
-  assert.match(fits(PLAN_SCHEMAS.courseCheck.schema, { antagonist: "weakened", stakes: "open", acts: [], note: "" }), /"weakened" is not one of at large, defeated/);
+  assert.equal(fits(PLAN_SCHEMAS.courseCheck.schema, { antagonist: "at large", antagonistQuote: "", stakes: "open", stakesQuote: "", acts: [{ act: 3, state: "ahead", quote: "" }], note: "" }), "");
+  assert.match(fits(PLAN_SCHEMAS.courseCheck.schema, { antagonist: "weakened", antagonistQuote: "", stakes: "open", stakesQuote: "", acts: [], note: "" }), /"weakened" is not one of at large, defeated/);
   // The run's reply, as a backend holding the schema would have refused to write it.
-  const loose = { ...act3, beats: [act3.beats[0], step("npc", "Ferryman Corl, who rows the party back")] };
+  const loose = { ...written3, beats: [act3.beats[0], step("npc", "Ferryman Corl, who rows the party back")] };
   assert.match(fits(PLAN_SCHEMAS.actDetail.schema, loose), /beats\[1\]: no waypoints/);
-  assert.match(fits(PLAN_SCHEMAS.actDetail.schema, { ...act3, beats: [{ ...act3.beats[0], waypoints: [step("scene", "x")] }] }), /"scene" is not one of place, npc, item, objective, fight, narrative/);
+  assert.match(fits(PLAN_SCHEMAS.actDetail.schema, { ...written3, beats: [{ ...act3.beats[0], waypoints: [step("scene", "x")] }] }), /"scene" is not one of place, npc, item, objective, fight, narrative/);
   ok("every planner's reply has a schema a strict backend takes, which the good replies fit and the run's broken one does not");
 }
 

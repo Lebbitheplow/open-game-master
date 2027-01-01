@@ -11,11 +11,12 @@
 // existing rules have the rest of. A sentence this file does not know stays
 // as written. scripts/test-fight-lines.mjs reads the engine's files and fails
 // when one of them is reworded. Pure and database-free: the browser loads it.
-import { conditionWord } from "@/lib/battlemap/hand-display";
+import { chipName, conditionWord } from "@/lib/battlemap/hand-display";
 import { contentName, type FrNamesTable } from "@/lib/content/names";
 import { damageTypeWord } from "@/lib/dm/damage-logic";
 import { compileLine, type CompiledLine, type EngineLine } from "@/lib/i18n/line-patterns";
 import type { Locale, TranslateVars } from "@/lib/i18n/translate";
+import { TURN_SENTENCES, attackPattern, attackWords, unseenWord } from "@/lib/i18n/turn-lines";
 import { pluralOf } from "@/lib/messages-logic";
 
 type T = ((english: string, vars?: TranslateVars) => string) & { locale?: Locale };
@@ -142,6 +143,16 @@ export const FIGHT_SENTENCES: readonly EngineLine[] = [
   "{healer} tends to {name}, and Death's Old Acquaintance needs no Medicine check: {name} is stable (unconscious at 0 HP).",
   "{healer}'s Medicine check ({roll}) meets DC {dc}: {name} is stable (unconscious at 0 HP).",
   "{healer} sings Last Rites over {name}, who stabilizes and is warded against being raised as undead: {name} is stable (unconscious at 0 HP).",
+  // after-roll-settle.ts, ally-settle.ts: what the server spent for a seat
+  // with no card, on a roll the creature's turn forced. One shown sentence for
+  // a save, a death save and a check: each language would need its own three.
+  ...["save", "death save", "check"].flatMap((roll) => [
+    { says: `{name}: {feature} turned the failed ${roll}: {did}.`, shows: "{name}: {feature} turned the failed roll: {did}." },
+    { says: `{name}: {feature} was spent on the failed ${roll} and it still fails: {did}.`, shows: "{name}: {feature} was spent on the failed roll and it still fails: {did}." },
+    ...["use", "die"].map((kept) => ({ says: `{name}: {feature} did not carry the failed ${roll} ({change}), and its ${kept} is kept: {did}.`, shows: "{name}: {feature} did not carry the failed roll ({change}) and is kept: {did}." })),
+    { says: `{helper}: {feature} turned {roller}'s failed ${roll}: {did}.`, shows: "{helper}: {feature} turned {roller}'s failed roll: {did}." },
+    { says: `{helper}: {feature} was spent on {roller}'s failed ${roll} and it still fails: {did}.`, shows: "{helper}: {feature} was spent on {roller}'s failed roll and it still fails: {did}." },
+  ]),
 ];
 
 // Sentences so short that a person could write one too. They are read only in
@@ -153,6 +164,8 @@ export const SHORT_FIGHT_SENTENCES: readonly EngineLine[] = [
   "{rider} gets down from {mount}.",
   "{name} dismounts.",
   "{name} moves toward {target}.",
+  // enemy-found-logic.ts
+  "{name} searches and finds {names}.",
   // long-casting-logic.ts slotWords, in the lines of a finished casting
   "As a ritual it spends no slot.",
   "Its level {level} slot is spent then.",
@@ -200,18 +213,34 @@ export const FIGHT_PHRASES = {
   ],
   slot: ["level {level}: {left}/{max} left", "pact slot level {level}: {left}/{max} left", "{spell} cast as a ritual: no slot spent."],
   source: ["{spell}'s violet ray"],
+  // What a settled row did to the roll and what it cost, clause by clause.
+  did: [
+    "{from} became {to}",
+    "{total} stands",
+    "rolled again",
+    "rolled again with advantage",
+    "one more d20 and the higher kept",
+    "the d20 counts as a 10",
+    { says: "{left}/{max} left", shows: "{left} of {max} left" },
+    { says: "{pool} {left}/{max} left", shows: "{pool}: {left} of {max} left" },
+    { says: "a level of exhaustion, now {level}", shows: "Exhaustion {level}" },
+    "their reaction is spent",
+    "once a turn",
+  ],
+  pool: ["Channel Divinity", "Psionic Energy", { says: "luck points", shows: "Luck points" }, { says: "sorcery points", shows: "Sorcery points" }],
 } satisfies Record<string, readonly EngineLine[]>;
 
 // What a slot holds. A name never runs over the end of a sentence (in any
 // language: the neighbours may be translated already), so a sentence found
-// inside a note takes no word of the one before it.
-const NAME = "(?:[^.\\n:;!?。！？：；]|\\.(?!\\s|$))+?";
+// inside a note takes no word of the one before it. "Dr. Vex" and "St. Ivo"
+// are still names.
+const NAME = "(?:[^.\\n:;!?。！？：；]|\\.(?!\\s|$)|(?<=(?<!\\p{L})\\p{Lu}\\p{Ll}?)\\.(?= ))+?";
 // An effect's own name may carry a colon ("aspect of the wyrm: frighten").
 const EFFECT_NAME = "(?:[^.\\n;!?]|\\.(?!\\s|$))+?";
 const NUMBER = "-?\\d+";
 const REST = "[^\\n]+?";
 const SHAPES: Readonly<Record<string, string>> = {
-  ...Object.fromEntries(["ac", "bonus", "count", "damage", "dc", "feet", "hours", "hp", "left", "level", "lost", "max", "rolled"].map((slot) => [slot, NUMBER])),
+  ...Object.fromEntries(["ac", "bonus", "count", "damage", "dc", "feet", "hours", "hp", "left", "level", "lost", "max", "rolled", "from", "to", "total"].map((slot) => [slot, NUMBER])),
   roll: `${NUMBER}|an automatic failure`,
   condition: EFFECT_NAME,
   effect: EFFECT_NAME,
@@ -220,6 +249,9 @@ const SHAPES: Readonly<Record<string, string>> = {
   tool: "\\w+",
   type: "[a-z][a-z ]*?",
   cause: REST,
+  change: REST,
+  did: REST,
+  pool: "Channel Divinity|Psionic Energy|luck points|sorcery points",
   parry: REST,
   slot: REST,
   why: REST,
@@ -240,7 +272,7 @@ function amongOthers(line: EngineLine, shapes = SHAPES): CompiledLine {
 
 function tables(): Tables {
   if (!compiled) {
-    const sure = FIGHT_SENTENCES.map((line) => amongOthers(line));
+    const sure = [...FIGHT_SENTENCES, ...TURN_SENTENCES].map((line) => amongOthers(line));
     compiled = {
       sure,
       all: [...sure, ...SHORT_FIGHT_SENTENCES.map((line) => amongOthers(line, SHORT_SHAPES))],
@@ -289,11 +321,18 @@ function shownSlot(slot: string, value: string, t: T, locale: Locale): string {
       return t(value);
     case "roll":
       return value === "an automatic failure" ? t(value) : value;
+    case "name":
+      return unseenWord(value, t);
     case "names":
       return value.replace(/ and (?=(?:(?! and ).)*$)/, () => t(" and "));
     // Who a swallower left behind, each with the square they lie on.
     case "list":
       return value.replace(/ at (?=\(\d+,\d+\))/g, " ");
+    case "feature":
+      return t(value) === value ? chipName(value, locale) : t(value);
+    case "change":
+    case "did":
+      return apart(value.split(/, (?!now )/).map((clause) => phrase("did", clause, t, locale) ?? clause), t);
     // A check can fail for two reasons at once.
     case "why":
       return apart(value.split("; ").map((why) => phrase(slot, why, t, locale) ?? why), t);
@@ -318,6 +357,7 @@ function phrase(slot: string, value: string, t: T, locale: Locale): string | nul
 // ---- a creature's special action (enemy-special-logic.ts specialLine) ----
 
 const SPECIAL = new RegExp(`(?<=^|\\s)(${NAME}) (?:moves to (\\(\\d+,\\d+\\)) and )?uses (${NAME}) \\(([A-Z]{3}) save DC (\\d+)\\): ([^\\n]+?)\\.(?=\\s|$)`, "gu");
+const ATTACK = attackPattern(NAME);
 const CAUGHT = /^(.+?) (is immune to it|fails|saves)(?: \((-?\d+)\))?(?:, (\d+)(?: ([a-z][a-z ]*?))? damage)?(?:, (.+?))?( and dies| and falls)?$/u;
 
 // One creature it caught: its save, then what that cost it.
@@ -346,7 +386,7 @@ function specialWords(m: RegExpExecArray, t: T, locale: Locale): string | null {
   const [, name, square, ability, save, dc, rows] = m;
   const caught = rows.split("; ").map((row) => caughtWords(row, t, locale));
   if (caught.includes(null)) return null;
-  const vars = { name, ability: contentName("actions", ability, locale), save: t(save), dc, results: apart(caught as string[], t) };
+  const vars = { name: unseenWord(name, t), ability: contentName("actions", ability, locale), save: t(save), dc, results: apart(caught as string[], t) };
   return square
     ? t("{name} moves to {square} and uses {ability} ({save} save DC {dc}): {results}.", { ...vars, square })
     : t("{name} uses {ability} ({save} save DC {dc}): {results}.", vars);
@@ -409,6 +449,12 @@ export function fightLine(t: T, raw: string): string | null {
       const words = specialWords(special, t, locale);
       if (words) next = { words, end: SPECIAL.lastIndex };
     }
+    ATTACK.lastIndex = at;
+    const attack = next ? null : ATTACK.exec(raw);
+    if (attack?.index === at) {
+      const words = attackWords(attack.groups!, t, locale);
+      if (words) next = { words, end: ATTACK.lastIndex };
+    }
     for (const line of next ? [] : tables().all) {
       line.re.lastIndex = at;
       const found = line.re.exec(raw);
@@ -435,6 +481,7 @@ export function fightClauses(t: T, raw: string): string {
     .map((part, index) => {
       if (index % 2) return part;
       let out = part.replace(SPECIAL, (...m) => specialWords(m as unknown as RegExpExecArray, t, locale) ?? m[0]);
+      out = out.replace(ATTACK, (...m) => attackWords(m.at(-1) as Record<string, string>, t, locale) ?? m[0]);
       for (const line of tables().sure) {
         out = out.replace(line.re, (...m) => shown(line, m.at(-1) as Record<string, string>, t, locale));
       }

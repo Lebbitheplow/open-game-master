@@ -6,7 +6,7 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { fitCamera, minZoomFor, clampZoomTo, MIN_ZOOM, MAX_ZOOM } = await import("../src/lib/battlemap/camera-fit.ts");
+const { clearOfControls, fitCamera, minZoomFor, maxZoomFor, clampZoomTo, nearestTile, MIN_ZOOM, MAX_ZOOM } = await import("../src/lib/battlemap/camera-fit.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -55,6 +55,15 @@ test("the view may zoom out as far as the fit, and no further than before otherw
   assert.equal(clampZoomTo(1.5, MIN_ZOOM), 1.5);
 });
 
+test("a square of a wide board can be brought up to the size one has on the widest ordinary board", () => {
+  const largest = (width) => (390 / width) * clampZoomTo(99, MIN_ZOOM, maxZoomFor(width));
+  assert.equal(maxZoomFor(12), MAX_ZOOM);
+  assert.equal(maxZoomFor(24), MAX_ZOOM);
+  for (const width of [30, 33, 49, 64]) {
+    assert.ok(Math.abs(largest(width) - largest(24)) < 1e-9, `${width} across: ${largest(width)}px`);
+  }
+});
+
 // The docked initiative strip stands in the frame's top left corner (PR 770
 // moved it off the board below the docked layout only). A board that fills
 // the frame put its first tiles under it.
@@ -94,6 +103,49 @@ test("no strip, or one the margin already clears, leaves the fit as it was", () 
   assert.deepEqual(fitCamera({ width: 400, height: 900 }, { width: 20, height: 15 }, null), { zoom: 1, x: 0, y: 300 });
   assert.deepEqual(fitCamera({ width: 400, height: 900 }, { width: 20, height: 15 }, { width: 148, height: 90 }), { zoom: 1, x: 0, y: 300 });
   assert.deepEqual(fitCamera({ width: 400, height: 300 }, { width: 20, height: 15 }, { width: 0, height: 0 }), { zoom: 1, x: 0, y: 0 });
+});
+
+// A 200 foot shot on a phone: a board of 46 by 14 squares across a window of
+// 380 by 284, a hero two squares in from its right edge.
+const phone = { width: 380, height: 284 };
+const long = { width: 46, height: 14 };
+const inFrame = (fit, tile) => {
+  const square = (phone.width / long.width) * fit.zoom;
+  return { right: fit.x + (tile.x + 1) * square, bottom: fit.y + (tile.y + 1) * square };
+};
+const hidden = (fit, controls) =>
+  Array.from({ length: long.height }, (_, y) => inFrame(fit, { x: long.width - 3, y }))
+    .some((box) => box.right > controls.left && box.bottom > controls.top);
+
+test("a long board rests clear of the camera's buttons, both its ends on screen", () => {
+  const plain = fitCamera(phone, long);
+  // A player's four buttons: the board moves up and keeps its size.
+  const player = { left: 344, top: 152 };
+  assert.ok(hidden(plain, player), "at the plain fit the right end lies behind the buttons");
+  const up = clearOfControls(plain, phone, long, player);
+  assert.equal(up.zoom, 1);
+  assert.ok(!hidden(up, player) && up.y >= 0, JSON.stringify(up));
+  // A GM's six reach higher than the board is tall: a little smaller.
+  const gm = { left: 344, top: 90 };
+  const aside = clearOfControls(plain, phone, long, gm);
+  assert.ok(aside.zoom > 0.85 && aside.zoom < 1, JSON.stringify(aside));
+  assert.ok(!hidden(aside, gm) && aside.x >= 0 && aside.y >= 0, JSON.stringify(aside));
+});
+
+test("an ordinary board, and one with no room worth having, keep their fit beside the buttons", () => {
+  const plain = { width: 20, height: 15 };
+  const fit = fitCamera(phone, plain);
+  assert.deepEqual(clearOfControls(fit, phone, plain, { left: 344, top: 152 }), fit);
+  const rest = fitCamera(phone, long);
+  assert.deepEqual(clearOfControls(rest, phone, long, { left: 120, top: 40 }), rest, "buttons in a row across a low window");
+  assert.deepEqual(clearOfControls(rest, phone, long, { left: 344, top: 260 }), rest, "buttons under the board's own foot");
+  assert.deepEqual(clearOfControls(rest, phone, long, null), rest);
+});
+
+test("the figure nearest the middle is found, and nobody on an empty board", () => {
+  const tiles = [{ x: 2, y: 5 }, { x: 40, y: 5 }, { x: 34, y: 5 }];
+  assert.equal(nearestTile(tiles, { x: 24, y: 5 }), tiles[2]);
+  assert.equal(nearestTile([], { x: 24, y: 5 }), null);
 });
 
 console.log(`\n${passed} board fit checks passed`);

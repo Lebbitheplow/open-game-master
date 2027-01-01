@@ -925,10 +925,27 @@ for (const genre of GENRES) {
   }
 }
 
-for (const room of ["workshop", "maps", "cast", "bestiary", "encounters", "lore", "storyboard", "tables", "rulesets", "region", "party", "factions", "homebrew", "plugin", "share", "", "nope"]) {
+for (const room of ["workshop", "maps", "cast", "bestiary", "encounters", "lore", "storyboard", "tables", "themes", "rulesets", "region", "party", "factions", "homebrew", "plugin", "share", "", "nope"]) {
   check(R.workshopPlaceholder(room), `workshop ${room}`);
   if (room && room !== "nope" && R.workshopPlaceholder(room) !== `/assets/placeholders/workshop/${room}.webp`) {
     failures.push(`workshop ${room} did not resolve to its dedicated plate`);
+  }
+}
+
+// The hub once requested the bench for two rooms. A resolver test alone
+// cannot catch a card asking for another room's perfectly valid picture.
+{
+  const { createElement } = await import("react");
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const { SystemCards } = await import("../src/app/workshop/[workshopId]/SystemCards.tsx");
+  const { WORKSHOP_SYSTEMS } = await import("../src/app/workshop/[workshopId]/systems.ts");
+  const html = renderToStaticMarkup(createElement(SystemCards, {
+    workshop: { contents: {}, gameSettings: { targetParty: { size: 4, level: 1 } } },
+    bestiary: 0, homebrew: 0, onOpen() {},
+  }));
+  const plates = [...html.matchAll(/src="(\/assets\/placeholders\/workshop\/[^"]+)"/g)].map(match => match[1]);
+  if (new Set(plates).size !== WORKSHOP_SYSTEMS.length || !plates.includes(R.workshopPlaceholder("themes"))) {
+    failures.push("each workshop card needs its own plate");
   }
 }
 

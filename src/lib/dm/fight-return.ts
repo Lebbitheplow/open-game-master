@@ -119,7 +119,11 @@ function entryFor(fight: Encounter, enemy: EncounterEnemy, removal: FightRemoval
   if (!fight.orderReady || enemy.ledBy) {
     return null;
   }
-  const slot = removal.snapshot.traces.slot?.entry;
+  const { slot: { entry: slot } = { entry: undefined }, aside } = removal.snapshot.traces;
+  // Out of the order when they went (turn-seats.ts), and out of it still.
+  if (aside && !slot) {
+    return null;
+  }
   return { ...(slot ?? { initiative: enemy.initiative ?? 0 }), kind: "enemy", enemyId: enemy.id, name: enemy.displayName } as OrderEntry;
 }
 

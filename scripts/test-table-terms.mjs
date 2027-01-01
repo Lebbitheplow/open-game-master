@@ -50,11 +50,13 @@ const peacefulPlan = {
   title: "The Herbalist's Question",
   premise: PREMISE,
   stakes: "Mera's trust in the party's word.",
-  antagonist: "",
+  villain: null,
   actPlan: [
     { title: "Mint and Chamomile", place: "Mera's herbalist shop", milestone: "The party tells Mera the right price", boss: null, allies: [], hooks: [] },
     { title: "The Market Morning", place: "The market square", milestone: "The party settles a price dispute between two stalls", boss: null, allies: [], hooks: [] },
     { title: "The Guild Fair", place: "The guild hall", milestone: "The party judges the guild's tea contest", boss: null, allies: [], hooks: [] },
+    { title: "The Drying Lofts", place: "The drying lofts", milestone: "The party saves the wet harvest", boss: null, allies: [], hooks: [] },
+    { title: "The Long Table", place: "The harvest green", milestone: "The town sits down to one table", boss: null, allies: [], hooks: [] },
   ],
   finale: "The town's tea fair opens on the party's word.",
   finaleBoss: null,
@@ -65,6 +67,7 @@ const peacefulOpening = {
   beats: [
     { text: "Mera asks which tea holds mint", waypoints: [step("place", "Mera's herbalist shop"), step("npc", "Mera")] },
     { text: "The party reads the labels on the shelf", waypoints: [step("narrative", "Silver Tea is mint, 2 copper")] },
+    { text: "A label turns out to be in the wrong jar", waypoints: [step("narrative", "The jars are put right")] },
     { text: "Mera hears the right price", waypoints: [step("npc", "Mera")] },
   ],
   events: [{ kind: "npc_encounter", name: "A neighbour drops by", detail: "Asks after chamomile", trigger: "when the party reads the labels", actHint: 1 }],
@@ -73,6 +76,7 @@ const peacefulDetail = {
   beats: [
     { text: "Two stalls argue over a price", waypoints: [step("place", "The market square")] },
     { text: "The party finds the true scale", waypoints: [step("npc", "The weighmaster")] },
+    { text: "The scale is carried across the square", waypoints: [step("narrative", "Both stalls look on")] },
     { text: "The stalls agree on a price", waypoints: [step("narrative", "Both stalls agree")] },
   ],
   title: "The Market Morning",
@@ -110,7 +114,7 @@ const peacefulDetail = {
 {
   const arc = sagaWithOpeningAct(parseSagaPlanJson(text(peacefulPlan), standard), parseOpeningActJson(text(peacefulOpening)), standard);
   assert.ok(arc, "a plan with no boss is still a plan");
-  assert.deepEqual(arc.saga.sketches.map((sketch) => sketch.boss), [null, null, null]);
+  assert.deepEqual(arc.saga.sketches.map((sketch) => sketch.boss), [null, null, null, null, null]);
   assert.equal(arc.saga.finaleBoss, null);
   assert.equal(arc.beats.flatMap((beat) => beat.waypoints ?? []).filter((waypoint) => waypoint.kind === "fight").length, 0, "and act 1 ends on its turning point, not a fight");
   assert.deepEqual(sagaShapeProblems(arc), [], "nothing about it asks for another plot");
@@ -245,7 +249,8 @@ try {
     assert.ok(openingAsk.system.includes(TABLE_LIMITS_RULE));
     assert.equal(sent("plan").length + sent("opening").length, 2, "a plan with no boss is not plotted again");
     const arc = game.arc();
-    assert.deepEqual(arc.saga.sketches.map((sketch) => sketch.boss), [null, null, null]);
+    assert.deepEqual(arc.saga.sketches.map((sketch) => sketch.boss), [null, null, null, null, null]);
+    assert.equal(arc.villain, undefined, "and nobody is made up to be against");
     assert.equal(arc.saga.finaleBoss, null);
     assert.equal(arc.beats.flatMap((beat) => beat.waypoints ?? []).filter((waypoint) => waypoint.kind === "fight").length, 0);
     const [worldAsk] = sent("world");

@@ -29,6 +29,7 @@ import { getBattleMapForEncounter, handTokenTo, insertToken, listTokens, moveTok
 import { enemyMoveBudget } from "@/lib/dm/enemy-speed";
 import { getEncounter, getEnemy, listEnemies, saveEncounter, setEnemyMount, setEnemySlotOwed, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { enemyActedThisRound, markEnemyActed } from "@/lib/dm/can-act";
+import { keepsAside } from "@/lib/dm/legendary-logic";
 import { spliceIntoOrder } from "@/lib/dm/encounter-logic";
 import type { EnemyStats } from "@/lib/bestiary/statblock";
 import { sizeRank } from "@/lib/bestiary/enemy-numbers";
@@ -49,9 +50,10 @@ export function riderOf<T extends Linked>(enemies: readonly T[], mountId: string
 }
 
 // The enemies that take a turn of their own: everyone but a controlled
-// mount, which acts on its rider's turn and holds no place in the order.
-export function takingOwnTurn<T extends Pick<EncounterEnemy, "ledBy">>(enemies: readonly T[]): T[] {
-  return enemies.filter((enemy) => !enemy.ledBy);
+// mount, which acts on its rider's turn, and those the fight keeps out of the
+// order (turn-seats.ts: a bound prisoner). Neither holds a place in it.
+export function takingOwnTurn<T extends Pick<EncounterEnemy, "id" | "ledBy">>(enemies: readonly T[], fight: Pick<Encounter, "legendary">): T[] {
+  return enemies.filter((enemy) => !enemy.ledBy && !keepsAside(fight, enemy.id));
 }
 
 // Why a controlled mount does not do this, or null for anyone else. `what`

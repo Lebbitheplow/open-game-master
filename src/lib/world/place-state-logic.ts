@@ -73,6 +73,14 @@ export type PlaceState = {
   // Who did it. Left off what a player seat is sent unless it was the party's
   // own doing: who is behind a thing is the GM's to reveal.
   cause?: PlaceCause;
+  // A war (src/lib/world/war-ends.ts): whose the place was when this faction
+  // besieged, took or razed it. Kept with the deed, because who rules a place
+  // changes: read from today's ruler, a conqueror named the new ruler had
+  // never been at war, and the next ruler inherited a siege it had no part in.
+  against?: { id: string; name: string };
+  // The World links ("allied with") this deed ended, by id: put back when the
+  // deed is undone, and still standing to a party that has not heard of it.
+  endedTies?: string[];
 };
 
 // A history entry: a state the place had, or its return to peace (kind null).
@@ -80,6 +88,8 @@ export type PlaceHistoryEntry = Omit<PlaceState, "kind"> & { kind: PlaceStateKin
 
 export const PLACE_WHY_MAX = 200;
 export const PLACE_HISTORY_MAX = 12;
+// One public and one secret alliance a side is four; a file may carry more.
+const ENDED_TIES_MAX = 8;
 
 function text(value: unknown, cap: number): string {
   return typeof value === "string" ? value.replace(/\s+/g, " ").trim().slice(0, cap) : "";
@@ -130,6 +140,8 @@ function normalizeEntry(raw: unknown, allowPeace: boolean): PlaceHistoryEntry | 
   const at = text(source.at, 40);
   if (!at) return null;
   const faction = { id: text(source.factionId, 64), name: text(source.factionName, 80) };
+  const against = source.against && typeof source.against === "object" ? (source.against as Record<string, unknown>) : {};
+  const endedTies = (Array.isArray(source.endedTies) ? source.endedTies : []).map((id) => text(id, 64)).filter(Boolean).slice(0, ENDED_TIES_MAX);
   return {
     kind,
     factionId: faction.id,
@@ -140,6 +152,8 @@ function normalizeEntry(raw: unknown, allowPeace: boolean): PlaceHistoryEntry | 
     at,
     heard: source.heard === true,
     cause: normalizePlaceCause(source.cause, faction),
+    ...(text(against.id, 64) ? { against: { id: text(against.id, 64), name: text(against.name, 80) } } : {}),
+    ...(endedTies.length ? { endedTies } : {}),
   };
 }
 
@@ -177,6 +191,8 @@ export type PlaceChange = {
   at: string;
   heard: boolean;
   cause?: PlaceCause;
+  against?: { id: string; name: string };
+  endedTies?: string[];
 };
 
 export type PlaceChangeCheck = { error: string } | { change: PlaceChange };
@@ -217,6 +233,8 @@ export function applyPlaceChange(
     at: change.at,
     heard: change.heard,
     cause: normalizePlaceCause(change.cause, { id: change.factionId ?? "", name: change.factionName ?? "" }),
+    ...(change.against?.id ? { against: change.against } : {}),
+    ...(change.endedTies?.length ? { endedTies: change.endedTies } : {}),
   };
   const kept = current ? [...history, current] : history;
   // The return to peace is history in its own right ("the siege lifted on
@@ -241,7 +259,7 @@ export function placeStateForSeat(
   hidden: ReadonlySet<string> = new Set(),
 ): { state: PlaceState | null; history: PlaceHistoryEntry[] } {
   if (secrets) return { state, history };
-  const told = <Entry extends { cause?: PlaceCause; factionId: string; factionName: string }>(entry: Entry): Entry =>
+  const told = <Entry extends Pick<PlaceState, "cause" | "against" | "endedTies" | "factionId" | "factionName">>(entry: Entry): Entry =>
     withoutSecretCause(entry.factionId && hidden.has(entry.factionId) ? { ...entry, factionId: "", factionName: "" } : entry);
   const heardHistory = history.filter((entry) => entry.heard).map(told);
   if (!state || state.heard) return { state: state ? told(state) : null, history: heardHistory };
@@ -256,10 +274,13 @@ export function placeStateForSeat(
 // were there), any other cause is taken off. That a faction is behind a siege
 // already reads in the state's own words once the party has heard of it; who
 // set a plague loose is the GM's secret.
-function withoutSecretCause<Entry extends { cause?: PlaceCause }>(entry: Entry): Entry {
-  if (byTheParty(entry.cause)) return entry;
+// Whom it was done to and the alliances it ended are never the players'
+// copy's to carry: a tie is known to them by the World link alone.
+function withoutSecretCause<Entry extends Pick<PlaceState, "cause" | "against" | "endedTies">>(entry: Entry): Entry {
   const rest = { ...entry };
-  delete rest.cause;
+  delete rest.against;
+  delete rest.endedTies;
+  if (!byTheParty(entry.cause)) delete rest.cause;
   return rest;
 }
 

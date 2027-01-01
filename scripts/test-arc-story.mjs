@@ -56,6 +56,11 @@ const plan = {
   cast: [{ name: "Vesh", role: "Maerin's surviving apprentice", agenda: "Finish Maerin's ritual work and free the Tidefather" }],
   subArcs: [{ name: "The Ferry Job", goal: "Find out what is pulling people into the water", hook: "The bell is a signal", beats: ["Talk to the families"] }],
 };
+// The same plan as its planner writes it, with the villain set out.
+const written = {
+  ...plan,
+  villain: { name: "The Tidefather", kind: "person", face: "", goal: "to walk on land again", reason: "the town drowned him for a crime he did not do", steps: ["The bell rings", "The ward cracks", "He rises"], successor: "The Wardenless" },
+};
 const opening = {
   beats: [
     { text: "The party arrives on the evening ferry", waypoints: [step("place", "Harrowmere ferry house")] },
@@ -188,9 +193,9 @@ const story = {
   assert.match(problems[2], /^The sequel's act 2's boss \(The Wardenless Reawakened\) is The Wardenless, who is dead\. Nobody dead comes back as a boss\.$/);
 
   const fresh = {
-    antagonist: "Guildmaster Thorne, who buys what the lake gives up",
-    finaleBoss: boss("Guildmaster Thorne"),
-    sketches: [{ act: 1, boss: boss("The Tally-Man") }, { act: 2, boss: boss("A drowned sailor risen in the nets") }, { act: 3, boss: boss("Guildmaster Thorne") }],
+    antagonist: "Guildmaster Pell, who buys what the lake gives up",
+    finaleBoss: boss("Guildmaster Pell"),
+    sketches: [{ act: 1, boss: boss("The Tally-Man") }, { act: 2, boss: boss("A drowned sailor risen in the nets") }, { act: 3, boss: boss("Guildmaster Pell") }],
   };
   assert.deepEqual(sequelProblems(fresh, concluded, story), [], "a new danger, and a new foe of an old kind, are a sequel");
   // Someone hostile, or met and gone their own way, may well be next.
@@ -206,14 +211,14 @@ const freshSequel = {
   title: "The Quiet Ledger",
   premise: "With the lake quiet, the men who sold its relics come to collect.",
   stakes: "Harrowmere is bought house by house.",
-  antagonist: "Guildmaster Thorne, who buys what the lake gives up.",
+  antagonist: "Guildmaster Pell, who buys what the lake gives up.",
   actPlan: [
     { title: "The Tally", place: "Harrowmere market row", milestone: "The buyers are found", boss: boss("The Tally-Man"), allies: [], hooks: [] },
     { title: "The Cove", place: "Dried Cove", milestone: "The cargo is stopped", boss: boss("Captain Wren"), allies: [], hooks: [] },
-    { title: "The Guildhall", place: "The guildhall", milestone: "The ledger is opened", boss: boss("Guildmaster Thorne"), allies: [], hooks: [] },
+    { title: "The Guildhall", place: "The guildhall", milestone: "The ledger is opened", boss: boss("Guildmaster Pell"), allies: [], hooks: [] },
   ],
   finale: "The ledger is read aloud in the market.",
-  finaleBoss: boss("Guildmaster Thorne"),
+  finaleBoss: boss("Guildmaster Pell"),
   cast: [{ name: "Vesh", role: "the party's friend", agenda: "learn what Maerin never taught her" }],
   subArcs: [],
 };
@@ -255,7 +260,7 @@ const server = http.createServer((req, res) => {
     const replies = {
       sequel: () => script.sequels.shift() ?? freshSequel,
       opening: () => (user.includes("This is a sequel saga") ? sequelOpening : opening),
-      plan: () => script.plans.shift() ?? plan,
+      plan: () => script.plans.shift() ?? written,
       detail: () => act("The Flooded Quarter", ["The drowned quarter's gates are reached", "A dry side-chamber is found", "The flooded gallery is crossed"]),
       setup: () => ({ premise: "A bell rings under the lake.", openingScene: "The evening ferry.", secretOutline: "1. The bell." }),
       other: () => "{}",
@@ -348,7 +353,7 @@ try {
     const after = game.arc();
     assert.equal(after.saga.sagaIndex, 2);
     assert.equal(after.saga.title, "The Quiet Ledger", "and the sequel kept is the one that leaves the ending alone");
-    assert.match(after.antagonist, /Guildmaster Thorne/);
+    assert.match(after.antagonist, /Guildmaster Pell/);
     assert.match(sent("sequel")[0].system, /An antagonist the party killed, bound, drove off or won over stays so and is never the villain again, and nobody who ended the saga at the party's side turns on it\./);
     ok("the run's ending: the sequel is written from the story as played, and one that undoes it is plotted again");
   }
@@ -383,8 +388,8 @@ try {
     const game = table("Regenerated", null);
     upsertNpc({ campaignId: game.id, name: "Hobb Sedge", gender: "Male", trait: "A weathered ferryman who rows the evening crossing", location: "The stone pier at Harrowmere" });
     tell(game.id, ["The evening ferry groans against the stone pier. Hobb Sedge ships his oars and asks the strangers to find his niece Mira before the bell rings again."]);
-    const strangers = { ...plan, cast: [{ name: "Ferryman Aldous", role: "Ferryman and reluctant guide", agenda: "Protect his daughter Marin" }] };
-    const kept = { ...plan, cast: [{ name: "Hobb Sedge", role: "ferryman", agenda: "Find his niece Mira" }] };
+    const strangers = { ...written, cast: [{ name: "Ferryman Aldous", role: "Ferryman and reluctant guide", agenda: "Protect his daughter Marin" }] };
+    const kept = { ...written, cast: [{ name: "Hobb Sedge", role: "ferryman", agenda: "Find his niece Mira" }] };
     requests.length = 0;
     script.plans = [strangers, kept];
     await generateStoryArc(game.id, { force: true });
@@ -406,6 +411,8 @@ try {
     assert.doesNotMatch(sent("plan")[0].user, /THE STORY SO FAR/);
     assert.match(sent("plan")[0].user, /^- Pip Tansy \(he\/him\): level 1 /m, "the first plan still reads each hero's pronouns");
     assert.equal(sent("plan").length, 1);
+    assert.equal(sent("opening").length, 2, "an act that shows nobody behind it is written once more");
+    assert.match(sent("opening")[1].user, /Nothing in the act points at The Tidefather, who is behind the story\./);
     ok("a plan asked for once play has begun is written from what was told, and asked again when it renames the people in it");
   }
 

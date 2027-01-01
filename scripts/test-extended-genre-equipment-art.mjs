@@ -89,7 +89,7 @@ for (const ref of [{ kind: "spell", key: "Shield" }, { kind: "feature", key: "Da
 // An item outside this extension keeps the established fallback.
 assert.equal(cardArtwork({ kind: "item", key: "Longsword" }, "cyberpunk").key, "weapon-longsword");
 assert.equal(cardArtwork({ kind: "action", key: "attack" }, "cyberpunk").key, "cyberpunk-attack");
-assert.ok(renderToStaticMarkup(h(GameIcon, { icon: { kind: "item", key: "Dagger" } })).includes('/assets/icons/item/dagger.webp'));
+assert.ok(renderToStaticMarkup(h(GameIcon, { icon: { kind: "item", key: "Dagger" } })).includes('/assets/icons/inventory/weapon-dagger.webp'));
 for (const [name, expected] of [["rations", "cyberpunk-rations-1-day"], ["common clothes", "cyberpunk-clothes-common"], ["fine clothes", "cyberpunk-clothes-fine"], ["traveller's clothes", "cyberpunk-clothes-travelers"], ["thief's tools", "cyberpunk-thieves-tools"]]) {
   assert.equal(equipmentArtwork({kind: "item", key: name}, "cyberpunk", "inventory").key, expected);
 }

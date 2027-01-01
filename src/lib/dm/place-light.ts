@@ -8,7 +8,7 @@
 import { getActiveBattleMap, sheetDarkvisionTiles } from "@/lib/battlemap/view";
 import { getTokenByRef } from "@/lib/db/battle-maps";
 import { characterSenses } from "@/lib/dm/attack-light";
-import { squareLight } from "@/lib/dm/square-light";
+import { boardAmbient, squareLight } from "@/lib/dm/square-light";
 import { campaignLanguage } from "@/lib/db/campaigns";
 import { getClock } from "@/lib/db/clock";
 import { turnClockMinutes } from "@/lib/db/clock-moves";
@@ -18,10 +18,12 @@ import { getCurrentLocation } from "@/lib/db/locations";
 import { getPreparedMap } from "@/lib/db/prepared-maps";
 import { skyMomentAt } from "@/lib/dm/sun-logic";
 import { shedLight } from "@/lib/dm/light-timers";
-import { lightSeenBy, offBoardLight, placeKindOf, skyOverPlace, type Light, type PlaceRead, type SkyOver } from "@/lib/dm/notice-logic";
+import { lightSeenBy, lightTold, offBoardLight, placeKindOf, skyOverPlace, type Light, type PlaceKind, type PlaceRead, type SkyOver } from "@/lib/dm/notice-logic";
 import { burningSource } from "@/lib/dm/carried-light-logic";
 import { elsewhereBySheet } from "@/lib/dm/party-split";
+import { listRecentMessages } from "@/lib/db/messages";
 import { listSheets } from "@/lib/db/sheets";
+import { isNarration } from "@/lib/dm/ooc-question";
 import { textKey } from "@/lib/language/text-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
@@ -68,6 +70,31 @@ export function offBoardAmbient(campaignId: string, named: Light | null = null, 
   return march.length ? commonest(march.map(lightAt)) : lightAt(hourAt ?? clock.instant);
 }
 
+// The kind of place the party is in and its light at this hour, board or no
+// board: what a fight about to be laid out there opens in (fight-light.ts).
+// `scene`: other ground than the place's own, when it is of another kind; a
+// room the story moved to has nothing of the street's own words.
+export function placeLight(campaignId: string, scene?: string): { kind: PlaceKind | null; light: Light | null } {
+  const language = campaignLanguage(campaignId);
+  const here = currentPlace(campaignId);
+  const own = placeKindOf(here, language);
+  const other: PlaceRead | null = scene ? { scene } : null;
+  const place = other && placeKindOf(other, language) !== own ? other : here;
+  const clock = getClock(campaignId);
+  return { kind: placeKindOf(place, language), light: offBoardLight({ sky: skyMomentAt(clock.calendar, clock.instant), place, language }) };
+}
+
+// The heroes who see nothing where they stand, off a board: it is dark, and
+// neither a light with them nor eyes for the dark lift it. The storyteller is
+// told as it writes (prompt.ts): it described a hall to a player whose check
+// to look round it then failed for the dark (player report, 2026-12-31).
+// Not while the last passage itself has a light burning there: the story and
+// its storyteller read one light, and it is the one the table was just told.
+export function heroesInTheDark(campaignId: string): string[] {
+  const ambient = offBoardAmbient(campaignId);
+  return ambient === "dark" && !lightTold(listRecentMessages(campaignId, 30).findLast(isNarration)?.content ?? "", campaignLanguage(campaignId)) ? listSheets(campaignId).filter((sheet) => !sheet.deathSaves?.dead && sheet.currentHp > 0 && lightForSheet(ambient, sheet, campaignId) === "dark").map((sheet) => sheet.name) : [];
+}
+
 // The hours of the march this very turn made, while the party is still on it:
 // what a scout looks for "as we walk" is looked for along the way. The clock
 // stands at the march's end, and eight hours that began before noon failed
@@ -97,6 +124,12 @@ export function skyOverParty(campaignId: string): SkyOver | null {
     return map.outdoors ? "outdoors" : (skyOverPlace(place ? { ...place, outdoors: false } : { scene: null, outdoors: false }, campaignLanguage(campaignId)) ?? "indoors");
   }
   return skyOverPlace(place, campaignLanguage(campaignId));
+}
+
+// And the light there, the board's or the place's.
+export function lightOverParty(campaignId: string): Light | null {
+  const map = getActiveBattleMap(campaignId);
+  return map ? boardAmbient(map) : offBoardAmbient(campaignId);
 }
 
 // The living of the party who stand with this character off the board: all

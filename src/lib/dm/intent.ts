@@ -229,8 +229,11 @@ export type AimSpot = { x: number; y: number; footprint?: Footprint };
 // `aside`: they are in the room and not in the fight (legendary-logic.ts
 // keepsAside).
 export type AimHold = { barred?: boolean; feared?: boolean; aside?: boolean };
-// `barred`: it can strike none of these this turn.
-export type RankedAim = { id: string; tiles: number | null; barred?: true };
+// `barred`: it can strike none of these this turn. `why`: on the one it goes
+// for first, what sends it there, for the table's line (issue 1786): it is
+// the nearest, or already hurt and in reach. Left out with no board, where
+// nothing says who is near.
+export type RankedAim = { id: string; tiles: number | null; barred?: true; why?: "near" | "hurt" };
 
 type Weighed = { aim: Aim; index: number; tiles: number | null; crow: number };
 
@@ -332,6 +335,7 @@ export function rankAims(
   const among = (seen.length ? seen : open).sort(nearer);
   const fighting = among.filter((entry) => !entry.aim.aside);
   const pool = fighting.length ? fighting : among;
+  let why: RankedAim["why"] = pool.length > 1 && pool[0].tiles !== null ? "near" : undefined;
   if (actor.wits === "ordinary") {
     const walk = (actor.moveTiles ?? enemySpeedTiles(actor)) + reach;
     const beside = pool.filter((entry) => entry.tiles !== null && entry.tiles <= 1);
@@ -344,10 +348,11 @@ export function rankAims(
     if (weakest) {
       pool.splice(pool.indexOf(weakest), 1);
       pool.unshift(weakest);
+      why = pool.length > 1 ? "hurt" : why;
     }
   }
   return [
-    ...pool.map((entry) => ({ id: entry.aim.id, tiles: entry.tiles })),
+    ...pool.map((entry, at) => ({ id: entry.aim.id, tiles: entry.tiles, ...(at === 0 && why ? { why } : {}) })),
     ...(pool === fighting ? among.filter((entry) => entry.aim.aside).map((entry) => ({ id: entry.aim.id, tiles: entry.tiles })) : []),
     ...weighed.filter(cannot).sort(nearer).map((entry) => ({ id: entry.aim.id, tiles: entry.tiles, barred: true as const })),
   ];

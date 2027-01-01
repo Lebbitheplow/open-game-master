@@ -6,7 +6,12 @@ import { cn } from "@/lib/cn";
 import { replayAnimation } from "@/lib/motion/replay";
 import { useTableLanguages } from "@/components/useTableLanguages";
 import { OwnLanguageNotes } from "@/components/OwnLanguageNotes";
-import type { CharacterSheet } from "@/lib/schemas/sheet";
+import FeatChoicesFields from "@/app/characters/builder/FeatChoicesFields";
+import { contentName } from "@/lib/content/names";
+import { featChoice, type CharacterSheet } from "@/lib/schemas/sheet";
+import { skillLabel } from "@/lib/srd";
+import type { FeatPicks } from "@/lib/srd/feat-grants";
+import type { SubclassGrant } from "@/lib/srd/subclass-training";
 import { fightingStyleFeatureName } from "@/lib/srd/feature-effects";
 import { optionCost, optionFeatureName, remainingWords, slotTakes, type OptionSlot } from "@/lib/srd/options";
 import { owedChoiceGroups, owedChoicesSentences } from "@/lib/srd/owed-choices";
@@ -14,7 +19,7 @@ import { owedPickSlots } from "@/lib/srd/owed-picks-logic";
 import { subclassChoicePickName, subclassChoiceSummary } from "@/lib/content/subclass-choices";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { textKey } from "@/lib/language/text-logic";
-import { useT } from "@/lib/locale";
+import { useLocale, useT } from "@/lib/locale";
 
 // The two refusals sendOwed writes itself (the server's own error text rides
 // through as it came): matched by identity at the render site and said in
@@ -47,8 +52,11 @@ function refusalWords(t: (key: string, vars?: Record<string, string | number> & 
 // made here, on the player's own sheet, or at a level-up that offers them
 // on a host without the route (owed-choices.ts owedChoicesSentences).
 export function OwedPicks({ sheet, mine }: { sheet: CharacterSheet; mine: boolean }) {
-  const offered = hostOffers(useCapabilities(), "owedPicks");
-  const owed = owedPickSlots(sheet);
+  const capabilities = useCapabilities();
+  const offered = hostOffers(capabilities, "owedPicks");
+  const slots = owedPickSlots(sheet);
+  // A host before ritualBookPicks takes only the languages.
+  const owed = hostOffers(capabilities, "ritualBookPicks") ? slots : { ...slots, training: slots.training.filter(onlyLanguage) };
   const where = !mine ? "owner" : offered ? "here" : "level-up";
   const sentences = owedChoicesSentences(owedChoiceGroups(sheet), where);
   const pickers = where === "here" && (owed.options.length > 0 || owed.choices.length > 0 || owed.styles.count > 0 || owed.training.length > 0);
@@ -63,6 +71,11 @@ export function OwedPicks({ sheet, mine }: { sheet: CharacterSheet; mine: boolea
     </>
   );
 }
+
+const onlyLanguage = (grant: SubclassGrant) =>
+  grant.spec.languages === 1 && !anyPicks({ ...grant.spec, languages: 0 });
+const anyPicks = (spec: SubclassGrant["spec"]) =>
+  spec.languages + spec.skills + spec.expertise + spec.weapons + spec.tools + spec.any + spec.taught.cantrips + spec.taught.spells > 0;
 
 function OwedPickers({ sheet, owed }: { sheet: CharacterSheet; owed: ReturnType<typeof owedPickSlots> }) {
   const t = useT();
@@ -109,9 +122,9 @@ function OwedPickers({ sheet, owed }: { sheet: CharacterSheet; owed: ReturnType<
           }}
         />
       ) : null}
-      {owed.training.map((grant) => (
-        <LanguagePicker key={grant.name} sheet={sheet} grant={grant.name} />
-      ))}
+      {owed.training.map((grant) =>
+        onlyLanguage(grant) ? <LanguagePicker key={grant.name} sheet={sheet} grant={grant.name} /> : <GrantPicker key={grant.name} sheet={sheet} grant={grant} />,
+      )}
     </div>
   );
 }
@@ -228,6 +241,73 @@ function SlotPicker({
         >
           {busy ? <Loader2 className="size-3 animate-spin" aria-hidden /> : <Check className="size-3" aria-hidden />}
           {t("Keep {names}", { names: picked.join(t("and")) })}
+        </button>
+      ) : null}
+      {refusal ? (
+        <p ref={refusalRef} role="alert" className="animate-fade-up text-[11px] text-amber-300">
+          {refusalWords(t, refusal)}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+// Any other pick a feature brings (issue #1769): the two rituals of a
+// warlock's Book of Ancient Secrets, the skills of a Tiger's Aspect of the
+// Beast, with the pickers a level-up asks them with.
+function GrantPicker({ sheet, grant }: { sheet: CharacterSheet; grant: SubclassGrant }) {
+  const t = useT();
+  const locale = useLocale();
+  const [picks, setPicks] = useState<FeatPicks | undefined>(() => featChoice(sheet.featChoices, grant.name));
+  const [busy, setBusy] = useState(false);
+  const [refusal, setRefusal] = useState<string | null>(null);
+  const refusalRef = useRef<HTMLParagraphElement>(null);
+  const held = featChoice(sheet.featChoices, grant.name);
+  const namesIn = (from: FeatPicks | undefined) => [...(from?.spells ?? []), ...(from?.skills ?? []), ...(from?.languages ?? []), ...(from?.tools ?? [])].filter(Boolean);
+  const before = new Set(namesIn(held).map(textKey));
+  const fresh = namesIn(picks).filter((name) => !before.has(textKey(name)));
+  const spells = new Set((picks?.spells ?? []).map(textKey));
+  const said = fresh.map((name) => (spells.has(textKey(name)) ? contentName("spells", name, locale) : (picks?.skills ?? []).includes(name) ? skillLabel(name, locale) : name));
+
+  async function keep() {
+    setBusy(true);
+    const error = await sendOwed(sheet, { featChoices: { [grant.name]: picks } });
+    setBusy(false);
+    setRefusal(error);
+    if (error) {
+      replayAnimation(refusalRef.current, "shake-x var(--dur-beat) var(--ease-snap) both");
+    }
+  }
+
+  return (
+    <div className="space-y-1.5 text-xs" data-owed-grant={grant.name}>
+      <FeatChoicesFields
+        feat={grant.name}
+        spec={grant.spec}
+        picks={picks}
+        known={{
+          languages: sheet.proficiencies.languages,
+          skills: sheet.proficiencies.skills,
+          expertise: sheet.proficiencies.expertise ?? [],
+          weapons: sheet.proficiencies.weapons,
+          tools: sheet.proficiencies.tools,
+          armor: sheet.proficiencies.armor,
+        }}
+        onChange={(next) => {
+          setRefusal(null);
+          setPicks(next);
+        }}
+        source="owed"
+      />
+      {fresh.length ? (
+        <button
+          type="button"
+          onClick={() => void keep()}
+          disabled={busy}
+          className="reveal motion-press inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-amber-500/60 bg-amber-500/15 px-3 text-amber-100 hover:bg-amber-500/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400 sm:min-h-[32px]"
+        >
+          {busy ? <Loader2 className="size-3 animate-spin" aria-hidden /> : <Check className="size-3" aria-hidden />}
+          {t("Keep {names}", { names: said.join(", ") })}
         </button>
       ) : null}
       {refusal ? (

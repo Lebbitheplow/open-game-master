@@ -11,6 +11,7 @@ import { ui } from "@/lib/ui";
 import { ImportBundleButton } from "@/app/workshop/ImportBundleButton";
 import { PdfImportButton } from "@/app/workshop/pdf-import/PdfImportButton";
 import { AddonImportButton } from "@/app/workshop/AddonImportButton";
+import { QuickBookButton } from "@/app/workshop/book/QuickBook";
 import type { WorkshopSummary } from "@/app/workshop/types";
 import { CreateButton } from "@/app/workshop/[workshopId]/CreateChooser";
 import { SafetyCopies } from "@/app/workshop/[workshopId]/SafetyCopies";
@@ -221,6 +222,7 @@ export function WorkshopHeader({
           <PdfImportButton className={ui.btnSmall} />
           <AddonImportButton className={ui.btnSmall} />
         </div>
+        <QuickBookButton workshopId={workshop.id} className="min-h-10 sm:min-h-0" />
       </div>
     </header>
   );

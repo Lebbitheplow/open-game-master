@@ -46,27 +46,38 @@ const castWithNotes = object({ name: text, role: text, agenda: text, stance, not
 // act's milestone had to write boss null, which clears the planned boss.
 export const AS_PLANNED = "unchanged";
 
-const sagaFields: Record<string, Schema> = {
+// Who a story is against (main-quest-logic.ts Villain).
+const villain = object({ name: text, kind: oneOf("person", "group"), face: text, goal: text, reason: text, steps: texts, successor: text });
+
+const sagaFields = (against: Record<string, Schema>): Record<string, Schema> => ({
   title: text,
   premise: text,
   stakes: text,
-  antagonist: text,
+  ...against,
   actPlan: list(sketch),
   finale: text,
   finaleBoss: orNull(boss),
   cast: list(castMember),
   subArcs: list(subArc),
-};
+});
+
+const questPart = object({ title: text, place: text, goal: text, boss: orNull(boss) });
 
 export type PlanSchema = { name: string; schema: Schema };
 
 export const PLAN_SCHEMAS = {
-  saga: { name: "saga_plan", schema: object(sagaFields) },
-  sequel: { name: "sequel_saga_plan", schema: object({ previousResolution: text, ...sagaFields }) },
+  saga: { name: "saga_plan", schema: object(sagaFields({ villain: orNull(villain) })) },
+  sequel: { name: "sequel_saga_plan", schema: object({ previousResolution: text, ...sagaFields({ villain: orNull(villain) }) }) },
+  // An epic campaign's main quest, and what is left of it once a part has been
+  // played (main-quest.ts). One part of it is a saga against its own enemy;
+  // the villain is the quest's.
+  quest: { name: "quest_outline", schema: object({ title: text, premise: text, stakes: text, villain, parts: list(questPart), finale: text, finaleBoss: orNull(boss) }) },
+  questRevision: { name: "quest_revision", schema: object({ villain, stakes: text, parts: list(questPart), finale: text, finaleBoss: orNull(boss) }) },
+  part: { name: "quest_part_plan", schema: object({ previousResolution: text, ...sagaFields({ antagonist: text }) }) },
   openingAct: { name: "opening_act", schema: object({ beats: list(beat), events: list(event) }) },
   actDetail: {
     name: "act_detail",
-    schema: object({ beats: list(beat), title: text, milestone: text, finale: text, bossEvent: orNull(event), newEvents: list(event), newCast: list(castMember) }),
+    schema: object({ beats: list(beat), title: text, milestone: text, finale: text, bossEvent: orNull(event), newEvents: list(event), newCast: list(castMember), sideQuest: orNull(subArc) }),
   },
   extension: { name: "next_act", schema: object({ beats: list(beat), finale: text, antagonist: text, newEvents: list(event) }) },
   replot: {
@@ -100,9 +111,14 @@ export const PLAN_SCHEMAS = {
     name: "arc_course_check",
     schema: object({
       antagonist: oneOf("at large", "defeated"),
+      antagonistQuote: text,
       stakes: oneOf("open", "settled"),
-      acts: list(object({ act: whole, state: oneOf("ahead", "done", "moot") })),
+      stakesQuote: text,
+      acts: list(object({ act: whole, state: oneOf("ahead", "done", "moot"), quote: text })),
       note: text,
     }),
   },
+  // What the narrator is told of a scene (scene-notes-logic.ts).
+  sceneNotes: { name: "scene_notes", schema: object({ places: list(object({ name: text, detail: text })), people: list(object({ name: text, manner: text, wants: text })) }) },
+  moment: { name: "moment_notes", schema: object({ first: text, line: text, press: text }) },
 } as const satisfies Record<string, PlanSchema>;

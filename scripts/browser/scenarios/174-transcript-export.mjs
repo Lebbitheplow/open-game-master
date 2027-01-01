@@ -137,6 +137,15 @@ export default {
         check(!text.includes("Who rings a bell"), "one session's file holds that session alone");
         await eventually(() => dialog.getByText(/Ready: /).count(), { label: "the dialog saying the file is ready" });
       }
+      // A PDF is looked at first, and saved from there.
+      await t.tap(dialog.getByRole("radio", { name: /PDF/ }).first());
+      await t.tap(dialog.locator('[data-testid="story-preview"]'));
+      const pages = page.locator('[data-testid="pdf-preview"]').locator("visible=true").first();
+      await eventually(() => pages.locator('canvas[data-page="1"]').first().isVisible(), { timeoutMs: 60_000, label: "the session's pages before they are saved" });
+      await untilStill(page);
+      await t.shot("export-preview");
+      await page.keyboard.press("Escape");
+      await eventually(async () => (await pages.count()) === 0 && (await dialog.isVisible()), { label: "back in the export" });
       await page.keyboard.press("Escape");
 
       // Jumps into the chronicle (I1). A line of the story there carries its
@@ -144,6 +153,19 @@ export default {
       // view and flashing, bringing in lines older than the table's hundred
       // when it has to. On a phone the panel covers the story, so a jump
       // brings the story back first.
+      // The glow is written down as it starts, with whether the line was in
+      // view: it is over in 1.6 s, and a look that comes later than that on a
+      // busy machine would never see it.
+      await page.evaluate(() => {
+        window.__glowed = [];
+        document.addEventListener("animationstart", (event) => {
+          const pane = event.animationName === "app-arrive" && event.target.closest(".session-transcript")?.getBoundingClientRect();
+          if (pane) {
+            const box = event.target.getBoundingClientRect();
+            window.__glowed.push({ id: event.target.dataset.messageId, shown: box.bottom > pane.top + 8 && box.top < pane.bottom - 8 });
+          }
+        });
+      });
       const landed = async (label, messageId) => {
         const anchor = page.locator(`${root}.session-transcript [data-message-id="${messageId}"]`).first();
         await eventually(
@@ -153,10 +175,12 @@ export default {
               const pane = element.closest(".session-transcript").getBoundingClientRect();
               const box = element.getBoundingClientRect();
               const shown = pane.height > 0 && box.height > 0 && box.bottom > pane.top + 8 && box.top < pane.bottom - 8;
-              return shown && element.getAnimations().length > 0;
+              return shown && window.__glowed.some((glow) => glow.id === element.dataset.messageId);
             })),
           { timeoutMs: 20_000, label: `${label}: the line in view and flashing` },
         );
+        const glows = await page.evaluate((id) => window.__glowed.splice(0).filter((glow) => glow.id === id), messageId);
+        check(glows.every((glow) => glow.shown), `${label}: the glow waits until the line is in view`);
         check(Number(await anchor.getAttribute("data-seq")) > 0, `${label}: the line carries its seq`);
       };
       const transcriptTab = async () => {

@@ -866,7 +866,7 @@ await test("The opening turn goes on from the rules its lobby read, and a server
   server.slots.cached = 20_000;
   // The turn's calls push out what the server could go back to: the first
   // request after it is told nothing was kept, and after a restore 20,000.
-  server.slots.progress = () => (server.slotLog.some((entry) => entry.action === "restore") ? 20_000 : 0);
+  server.slots.progress = (body) => (!sentAhead(body) ? null : server.slotLog.some((entry) => entry.action === "restore") ? 20_000 : 0);
   server.script([reply({ text: "The salt road runs white to the hills." })]);
   const began = Date.now();
   await server.turn(table, "I shade my eyes and look down the road.", mira.id, mira.userId);
@@ -875,12 +875,12 @@ await test("The opening turn goes on from the rules its lobby read, and a server
   assert.deepEqual(opening.tools.map((tool) => tool.function.name), lobby[0].tools.map((tool) => tool.function.name), "the opening turn has other tools than its lobby read");
   assert.deepEqual([opening.tools, opening.messages[0]], [lobby[0].tools, lobby[0].messages[0]], "the opening turn does not open on what its lobby read");
   assert.ok(opening.tools.some((tool) => tool.function.name === "complete_beat"));
-  assert.equal(opening.return_progress, undefined, "a turn asked what was kept");
+  assert.equal(opening.return_progress, true, "a slow read of a first turn is silent, and is given up on as a dead server's is");
 
   const ahead = server.requests.filter(sentAhead);
   assert.deepEqual([ahead.length, server.slots.stopped], [2, 1], "the read-ahead that found nothing kept was not stopped, or not sent again");
   assert.deepEqual(ahead[1].messages, ahead[0].messages);
-  assert.ok(ahead[0].return_progress === true && ahead[1].return_progress === undefined, "what was kept was not asked, or asked again once known");
+  assert.ok(ahead.every((request) => request.return_progress === true), "what was kept was not asked");
   assert.deepEqual(server.slotLog.map((entry) => entry.action), ["restore", "save"], "the rules were not put back for the second try, or the story not saved after it");
   assert.equal(server.slotLog[0].file, rules);
   assert.match(server.slotLog[1].file, /-story-\d\.bin$/);
@@ -892,7 +892,6 @@ await test("The opening turn goes on from the rules its lobby read, and a server
   await server.turn(table, "I wait for the cart.", mira.id, mira.userId);
   await quiet(server, table);
   assert.equal(server.slotLog[0]?.action, "restore");
-  assert.ok(server.requests.every((request) => request.return_progress === undefined));
   server.close();
   table.close();
 });

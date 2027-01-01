@@ -57,6 +57,9 @@ export type ModelChoices = {
   // role's kind; "" when there is no obvious one, and always "" for the
   // storyteller's roles.
   recommended: string;
+  // The backend itself says every model it listed is of the role's kind, so
+  // a picker has nothing to narrow by name.
+  ofKind: boolean;
   catalog: CatalogStatus;
   // This machine, for the local provider: what the weights have to fit in.
   hardware: { summary: string; budgetGb: number } | null;
@@ -71,7 +74,7 @@ export type ModelChoicesInput = {
   harnessId?: string;
 };
 
-type Found = { id: string; label?: string; contextTokens?: number; note?: string; tools?: boolean | null; sizeGb?: number; parameters?: number };
+type Found = { id: string; label?: string; contextTokens?: number; note?: string; tools?: boolean | null; sizeGb?: number; parameters?: number; stated?: boolean };
 
 // Ollama resolves tags without regard to case ("Gemma4:31b" serves
 // gemma4:31b), so the local provider matches the same way.
@@ -99,7 +102,7 @@ function row(
     listed,
     selected: sameId(input.provider, found.id, input.selected),
     catalog,
-    verdict: assessModel(t, { role: input.role, id: found.id, catalog: judged, listed, local, tools: found.tools ?? null, memory, contextTokens: found.contextTokens, parameters: found.parameters ?? null }),
+    verdict: assessModel(t, { role: input.role, id: found.id, catalog: judged, listed, local, tools: found.tools ?? null, memory, contextTokens: found.contextTokens, parameters: found.parameters ?? null, stated: found.stated }),
     tested: input.provider === "harness" ? null : probeRecordFor(input.baseUrl, found.id),
     contextTokens: found.contextTokens || catalog?.contextTokens || 0,
     note: found.note ?? "",
@@ -131,6 +134,7 @@ export async function modelChoices(
     error: "",
     needsKey: false,
     recommended: "",
+    ofKind: false,
     catalog: catalogStatus(),
     hardware: null,
   };
@@ -205,7 +209,8 @@ export async function modelChoices(
         models: withSelected("images", [], make, selected, false),
       };
     }
-    const models = listing.models.map((id) => make({ id }, true));
+    const stated = new Set(listing.stated);
+    const models = listing.models.map((id) => make({ id, stated: stated.has(id) }, true));
     const recommended = recommendListed(listing.baseUrl, listing.models.map((id) => ({ id, label: id })), "image");
     return { ...base, baseUrl: listing.baseUrl, reachable: true, recommended, models: withSelected("images", models, make, selected, true) };
   }
@@ -214,7 +219,8 @@ export async function modelChoices(
     const baseUrl = input.baseUrl?.trim() ?? "";
     const hint = providerForBaseUrl(baseUrl, modelCatalog().providers);
     const make = (found: Found, listed: boolean | null) => row(t, { ...input, providerHint: hint, selected, baseUrl }, found, listed);
-    const listing = await listSpeechModels(baseUrl, input.apiKey ?? "");
+    const role = input.role === "narration" || input.role === "dictation" ? input.role : null;
+    const listing = await listSpeechModels(baseUrl, input.apiKey ?? "", role ?? undefined);
     if (!listing.ok) {
       return {
         ...base,
@@ -225,7 +231,6 @@ export async function modelChoices(
         models: withSelected("speech", [], make, selected, false),
       };
     }
-    const role = input.role === "narration" || input.role === "dictation" ? input.role : null;
     const named = role ? listing.models.filter((id) => isSpeechModelId(id, role)) : [];
     const models = listing.models.map((id) => make({ id }, true));
     return {
@@ -233,6 +238,7 @@ export async function modelChoices(
       baseUrl: listing.baseUrl,
       reachable: true,
       recommended: listing.models.length === 1 ? listing.models[0] : named.length === 1 ? named[0] : "",
+      ofKind: listing.models.length > 0 && listing.stated?.length === listing.models.length,
       models: withSelected("speech", models, make, selected, true),
     };
   }

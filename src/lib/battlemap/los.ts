@@ -92,15 +92,15 @@ export type MapForVision = {
   // Patches where the light is not the map's own: a lit shrine in a dark
   // crypt, a dark alcove in a bright hall (src/lib/battlemap/scene.ts).
   zones?: LightZone[];
-  // Weather: beyond this many tiles from the viewer the light reads as dim
-  // at best (heavy rain, fog). Infinity or absent when the air is clear
+  // Weather: beyond this many tiles from the viewer only what is lit shows
+  // (heavy rain, fog). Infinity or absent when the air is clear
   // (src/lib/srd/weather.ts).
   obscureBeyond?: number;
 };
 
-// How far a viewer can perceive unlit tiles under dim ambient light: dim
-// light is workable at short range even without darkvision.
-const DIM_SELF_RADIUS = 6;
+// How far a viewer can perceive unlit tiles through rain or fog that thickens
+// with the distance (obscureBeyond).
+const OBSCURED_SELF_RADIUS = 6;
 
 // Every tile lit by static lights and carried token lights, out to where
 // each one's dim light ends (a lamp's 45 feet, a torch's 40). A light only
@@ -167,13 +167,16 @@ export function visibleTiles(
       continue;
     }
     const local = zones.length ? ambientAt(zones, x, y, map.ambient) : map.ambient;
-    // Rain and fog: past the obscurement radius a bright tile reads as dim.
-    const ambient = distance > obscureBeyond && local === "bright" ? "dim" : local;
-    if (ambient === "bright") {
+    // Dim light hides nobody: it is lightly obscured, a disadvantage on
+    // Perception (SRD 5.1, Vision and Light), and attacks are rolled so
+    // (attack-light.ts). Here it hid all past 30 feet, so at dusk or in a
+    // tavern an enemy the rules let a hero shoot was not on their board. Rain
+    // and fog do hide what is past their radius.
+    if (local !== "dark" && distance <= obscureBeyond) {
       visible.add(idx);
       continue;
     }
-    const selfRadius = ambient === "dim" ? DIM_SELF_RADIUS : 0;
+    const selfRadius = local === "dark" ? 0 : OBSCURED_SELF_RADIUS;
     if (
       lit.has(idx) ||
       distance <= viewer.darkvisionTiles ||

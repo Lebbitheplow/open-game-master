@@ -43,7 +43,7 @@ function speechServer() {
 
 // Every media element the page plays, with what it asked for (the app's
 // shell keeps the host address in data-odm-src) and how often it started.
-function watchMedia() {
+export function watchMedia() {
   if (window.__odmMedia) return;
   const seen = [];
   window.__odmMedia = seen;
@@ -60,7 +60,7 @@ function watchMedia() {
 }
 
 // What each element is doing now, by the address the page gave it.
-function mediaNow() {
+export function mediaNow() {
   return window.__odmMedia.map(({ element, playing }, index) => ({
     index,
     asked: element.getAttribute("data-odm-src") || element.currentSrc || element.src,
@@ -199,6 +199,8 @@ export default {
       await eventually(async () => (await roomRepeat.getAttribute("aria-pressed")) === "true", { label: "room Repeat pressed" });
       check((await repeat.getAttribute("aria-pressed")) === "false", "the music's Repeat stays as it was");
       check((await page.evaluate(() => window.localStorage.getItem("odm_ambience_bed_repeat"))) === "1", "room Repeat is kept for this listener");
+      // As above: the player is told a moment after the button is drawn.
+      await sleep(1_000);
       const room = await running(tavernTake, "the tavern playing");
       const roomLaps = (await media()).length;
       await page.evaluate((index) => {

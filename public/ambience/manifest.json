@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T23:19:55.848Z",
+  "generatedAt": "2027-01-01T07:10:15.856Z",
   "tracks": {
     "ad_chime": [
       {
@@ -40,7 +40,7 @@
     "armor_steps": [
       {
         "file": "armor_steps.opus",
-        "title": "Armoured steps (mix)",
+        "title": "Armored steps (mix)",
         "author": "Nox_Sound, CAT-FOX_ALEX, kermite607",
         "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#armor_steps",
         "license": "Public domain (CC0)"
@@ -70,14 +70,16 @@
         "title": "Volatile Reaction",
         "author": "Kevin MacLeod (incompetech.com)",
         "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400039",
-        "license": "CC BY 4.0 (attribution required)"
+        "license": "CC BY 4.0 (attribution required)",
+        "place": 1
       },
       {
         "file": "battle-2.opus",
         "title": "Five Armies",
         "author": "Kevin MacLeod (incompetech.com)",
         "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100875",
-        "license": "CC BY 4.0 (attribution required)"
+        "license": "CC BY 4.0 (attribution required)",
+        "place": 2
       }
     ],
     "battle_cry": [

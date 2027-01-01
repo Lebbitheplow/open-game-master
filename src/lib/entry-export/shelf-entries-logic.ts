@@ -1,9 +1,8 @@
 import { draftFromData } from "../bestiary/monster-draft.ts";
 import { clearanceOf, EXPORT_FORMAT_INFO, EXPORT_KINDS, type ExportEntry, type ExportFormat, type ExportKind } from "./export-entry-logic.ts";
 
-// The author's shelf as the export dialog lists it: every creature, spell,
-// item and feat they keep (the other kinds have no place in these formats),
-// each with what the picker says beside it. Pure.
+// The author's shelf as the export dialog lists it: every creature and
+// homebrew entry they keep, each with what the picker says beside it. Pure.
 
 export type ShelfRow = { id: string; kind: string; name: string; data: Record<string, unknown> };
 

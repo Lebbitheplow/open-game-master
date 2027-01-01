@@ -11,7 +11,7 @@ import { register } from "node:module";
 
 register("./lib/register-jsx.mjs", import.meta.url);
 
-await import("../src/lib/i18n/line-tables.ts");
+await import("../src/lib/i18n/line-readers-install.ts");
 const { chronicleWords } = await import("../src/lib/i18n/line-readers.ts");
 const { CHRONICLE_SENTENCES } = await import("../src/lib/i18n/chronicle-lines.ts");
 const { translate, installCatalog } = await import("../src/lib/i18n/translate.ts");

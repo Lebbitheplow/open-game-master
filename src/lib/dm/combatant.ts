@@ -27,6 +27,7 @@ import {
   type CombatantKind,
 } from "@/lib/dm/combat-sides-logic";
 import { outsiderRefusal, takenOutLine } from "@/lib/dm/cast-foes";
+import { behindDoor } from "@/lib/dm/fight-away-logic";
 import { isDefeated } from "@/lib/dm/knockout";
 import { unknownRef, type ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
@@ -203,9 +204,10 @@ export function combatantDefeated(combatant: Combatant): boolean {
   return combatant.kind === "enemy" ? isDefeated(combatant.enemy) : sheetOutOfFight(combatant.sheet);
 }
 
-// The combatants on a side who are still in the fight.
+// The combatants on a side who are still in the fight, and in the room: one
+// behind a door they have yet to open is nobody's target through it.
 export function standingOn(campaignId: string, encounter: Encounter, side: CombatSide): Combatant[] {
-  return combatantsOf(campaignId, encounter).filter((combatant) => combatant.side === side && !combatantDefeated(combatant));
+  return combatantsOf(campaignId, encounter).filter((combatant) => combatant.side === side && !combatantDefeated(combatant) && !behindDoor(encounter, combatant.id));
 }
 
 // The character sheets fighting on a side, in order (party: the characters a

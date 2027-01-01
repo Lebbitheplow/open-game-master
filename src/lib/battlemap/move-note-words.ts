@@ -8,9 +8,8 @@
 // engine's English, so a new engine sentence shows as written until it is
 // added here.
 
-import { translateZoneNote } from "@/lib/battlemap/zone-note-words";
 import type { WordsT } from "@/lib/battlemap/zone-words";
-import { landedWords } from "@/lib/i18n/line-readers";
+import { landedWords, translateZoneNote } from "@/lib/i18n/line-readers";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
 

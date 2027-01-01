@@ -305,376 +305,6 @@
       "seed": 1371748035
     },
     {
-      "id": "item-club",
-      "group": "item",
-      "key": "Club",
-      "label": "Club",
-      "src": "/assets/icons/item/club.webp",
-      "bytes": 2136,
-      "seed": 2124947802,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-dagger",
-      "group": "item",
-      "key": "Dagger",
-      "label": "Dagger",
-      "src": "/assets/icons/item/dagger.webp",
-      "bytes": 2164,
-      "seed": 1606903911,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-greatclub",
-      "group": "item",
-      "key": "Greatclub",
-      "label": "Greatclub",
-      "src": "/assets/icons/item/greatclub.webp",
-      "bytes": 1868,
-      "seed": 722770822,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-handaxe",
-      "group": "item",
-      "key": "Handaxe",
-      "label": "Handaxe",
-      "src": "/assets/icons/item/handaxe.webp",
-      "bytes": 2416,
-      "seed": 1850141545,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-javelin",
-      "group": "item",
-      "key": "Javelin",
-      "label": "Javelin",
-      "src": "/assets/icons/item/javelin.webp",
-      "bytes": 1794,
-      "seed": 1014813784,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-light-hammer",
-      "group": "item",
-      "key": "Light Hammer",
-      "label": "Light Hammer",
-      "src": "/assets/icons/item/light-hammer.webp",
-      "bytes": 1620,
-      "seed": 785330349,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-mace",
-      "group": "item",
-      "key": "Mace",
-      "label": "Mace",
-      "src": "/assets/icons/item/mace.webp",
-      "bytes": 2006,
-      "seed": 1920878067,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-quarterstaff",
-      "group": "item",
-      "key": "Quarterstaff",
-      "label": "Quarterstaff",
-      "src": "/assets/icons/item/quarterstaff.webp",
-      "bytes": 1914,
-      "seed": 2051692960,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-sickle",
-      "group": "item",
-      "key": "Sickle",
-      "label": "Sickle",
-      "src": "/assets/icons/item/sickle.webp",
-      "bytes": 2256,
-      "seed": 1168458376,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-spear",
-      "group": "item",
-      "key": "Spear",
-      "label": "Spear",
-      "src": "/assets/icons/item/spear.webp",
-      "bytes": 1704,
-      "seed": 1401308122,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-light-crossbow",
-      "group": "item",
-      "key": "Light Crossbow",
-      "label": "Light Crossbow",
-      "src": "/assets/icons/item/light-crossbow.webp",
-      "bytes": 2260,
-      "seed": 1698055678,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-dart",
-      "group": "item",
-      "key": "Dart",
-      "label": "Dart",
-      "src": "/assets/icons/item/dart.webp",
-      "bytes": 1870,
-      "seed": 547737557,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-shortbow",
-      "group": "item",
-      "key": "Shortbow",
-      "label": "Shortbow",
-      "src": "/assets/icons/item/shortbow.webp",
-      "bytes": 1946,
-      "seed": 994325896,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-sling",
-      "group": "item",
-      "key": "Sling",
-      "label": "Sling",
-      "src": "/assets/icons/item/sling.webp",
-      "bytes": 1780,
-      "seed": 1528062834,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-battleaxe",
-      "group": "item",
-      "key": "Battleaxe",
-      "label": "Battleaxe",
-      "src": "/assets/icons/item/battleaxe.webp",
-      "bytes": 3134,
-      "seed": 1867453390,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-flail",
-      "group": "item",
-      "key": "Flail",
-      "label": "Flail",
-      "src": "/assets/icons/item/flail.webp",
-      "bytes": 2474,
-      "seed": 940010892,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-glaive",
-      "group": "item",
-      "key": "Glaive",
-      "label": "Glaive",
-      "src": "/assets/icons/item/glaive.webp",
-      "bytes": 2130,
-      "seed": 176836430,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-greataxe",
-      "group": "item",
-      "key": "Greataxe",
-      "label": "Greataxe",
-      "src": "/assets/icons/item/greataxe.webp",
-      "bytes": 2166,
-      "seed": 297945946,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-greatsword",
-      "group": "item",
-      "key": "Greatsword",
-      "label": "Greatsword",
-      "src": "/assets/icons/item/greatsword.webp",
-      "bytes": 2236,
-      "seed": 1056225176,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-halberd",
-      "group": "item",
-      "key": "Halberd",
-      "label": "Halberd",
-      "src": "/assets/icons/item/halberd.webp",
-      "bytes": 2496,
-      "seed": 1320988685,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-lance",
-      "group": "item",
-      "key": "Lance",
-      "label": "Lance",
-      "src": "/assets/icons/item/lance.webp",
-      "bytes": 1636,
-      "seed": 2066656368,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-longsword",
-      "group": "item",
-      "key": "Longsword",
-      "label": "Longsword",
-      "src": "/assets/icons/item/longsword.webp",
-      "bytes": 2122,
-      "seed": 1285302029,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-maul",
-      "group": "item",
-      "key": "Maul",
-      "label": "Maul",
-      "src": "/assets/icons/item/maul.webp",
-      "bytes": 1668,
-      "seed": 2107697542,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-morningstar",
-      "group": "item",
-      "key": "Morningstar",
-      "label": "Morningstar",
-      "src": "/assets/icons/item/morningstar.webp",
-      "bytes": 2706,
-      "seed": 730718359,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-pike",
-      "group": "item",
-      "key": "Pike",
-      "label": "Pike",
-      "src": "/assets/icons/item/pike.webp",
-      "bytes": 1668,
-      "seed": 298603791,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-rapier",
-      "group": "item",
-      "key": "Rapier",
-      "label": "Rapier",
-      "src": "/assets/icons/item/rapier.webp",
-      "bytes": 2152,
-      "seed": 1005473072,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-scimitar",
-      "group": "item",
-      "key": "Scimitar",
-      "label": "Scimitar",
-      "src": "/assets/icons/item/scimitar.webp",
-      "bytes": 1906,
-      "seed": 896365900,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-shortsword",
-      "group": "item",
-      "key": "Shortsword",
-      "label": "Shortsword",
-      "src": "/assets/icons/item/shortsword.webp",
-      "bytes": 2038,
-      "seed": 44613242,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-trident",
-      "group": "item",
-      "key": "Trident",
-      "label": "Trident",
-      "src": "/assets/icons/item/trident.webp",
-      "bytes": 3418,
-      "seed": 2143532696,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-war-pick",
-      "group": "item",
-      "key": "War Pick",
-      "label": "War Pick",
-      "src": "/assets/icons/item/war-pick.webp",
-      "bytes": 1994,
-      "seed": 1254558909,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-warhammer",
-      "group": "item",
-      "key": "Warhammer",
-      "label": "Warhammer",
-      "src": "/assets/icons/item/warhammer.webp",
-      "bytes": 2246,
-      "seed": 1535829179,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-whip",
-      "group": "item",
-      "key": "Whip",
-      "label": "Whip",
-      "src": "/assets/icons/item/whip.webp",
-      "bytes": 1786,
-      "seed": 1021338064,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-blowgun",
-      "group": "item",
-      "key": "Blowgun",
-      "label": "Blowgun",
-      "src": "/assets/icons/item/blowgun.webp",
-      "bytes": 2076,
-      "seed": 2095739942,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-hand-crossbow",
-      "group": "item",
-      "key": "Hand Crossbow",
-      "label": "Hand Crossbow",
-      "src": "/assets/icons/item/hand-crossbow.webp",
-      "bytes": 2430,
-      "seed": 131201712,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-heavy-crossbow",
-      "group": "item",
-      "key": "Heavy Crossbow",
-      "label": "Heavy Crossbow",
-      "src": "/assets/icons/item/heavy-crossbow.webp",
-      "bytes": 3110,
-      "seed": 205260487,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-longbow",
-      "group": "item",
-      "key": "Longbow",
-      "label": "Longbow",
-      "src": "/assets/icons/item/longbow.webp",
-      "bytes": 1794,
-      "seed": 1164425501,
-      "kind": "weapon"
-    },
-    {
-      "id": "item-net",
-      "group": "item",
-      "key": "Net",
-      "label": "Net",
-      "src": "/assets/icons/item/net.webp",
-      "bytes": 3956,
-      "seed": 444967044,
-      "kind": "weapon"
-    },
-    {
       "id": "item-pistol",
       "group": "item",
       "key": "pistol",
@@ -836,7 +466,7 @@
       "key": "sword-cane",
       "label": "Sword Cane",
       "src": "/assets/icons/item/sword-cane.webp",
-      "bytes": 3840,
+      "bytes": 4218,
       "generator": "image_gen",
       "width": 256,
       "height": 256,
@@ -907,116 +537,6 @@
       "height": 256,
       "genre": "shared",
       "kind": "weapon"
-    },
-    {
-      "id": "item-padded",
-      "group": "item",
-      "key": "Padded",
-      "label": "Padded",
-      "src": "/assets/icons/item/padded.webp",
-      "bytes": 3256,
-      "seed": 363832023,
-      "kind": "armor"
-    },
-    {
-      "id": "item-leather",
-      "group": "item",
-      "key": "Leather",
-      "label": "Leather",
-      "src": "/assets/icons/item/leather.webp",
-      "bytes": 3654,
-      "seed": 969350666,
-      "kind": "armor"
-    },
-    {
-      "id": "item-studded-leather",
-      "group": "item",
-      "key": "Studded Leather",
-      "label": "Studded Leather",
-      "src": "/assets/icons/item/studded-leather.webp",
-      "bytes": 2258,
-      "seed": 2047020688,
-      "kind": "armor"
-    },
-    {
-      "id": "item-hide",
-      "group": "item",
-      "key": "Hide",
-      "label": "Hide",
-      "src": "/assets/icons/item/hide.webp",
-      "bytes": 2984,
-      "seed": 865782954,
-      "kind": "armor"
-    },
-    {
-      "id": "item-chain-shirt",
-      "group": "item",
-      "key": "Chain Shirt",
-      "label": "Chain Shirt",
-      "src": "/assets/icons/item/chain-shirt.webp",
-      "bytes": 3364,
-      "seed": 1326996076,
-      "kind": "armor"
-    },
-    {
-      "id": "item-scale-mail",
-      "group": "item",
-      "key": "Scale Mail",
-      "label": "Scale Mail",
-      "src": "/assets/icons/item/scale-mail.webp",
-      "bytes": 2900,
-      "seed": 1114893136,
-      "kind": "armor"
-    },
-    {
-      "id": "item-breastplate",
-      "group": "item",
-      "key": "Breastplate",
-      "label": "Breastplate",
-      "src": "/assets/icons/item/breastplate.webp",
-      "bytes": 3134,
-      "seed": 745906037,
-      "kind": "armor"
-    },
-    {
-      "id": "item-half-plate",
-      "group": "item",
-      "key": "Half Plate",
-      "label": "Half Plate",
-      "src": "/assets/icons/item/half-plate.webp",
-      "bytes": 3318,
-      "seed": 1280795266,
-      "kind": "armor"
-    },
-    {
-      "id": "item-ring-mail",
-      "group": "item",
-      "key": "Ring Mail",
-      "label": "Ring Mail",
-      "src": "/assets/icons/item/ring-mail.webp",
-      "bytes": 3618,
-      "seed": 1621276477,
-      "kind": "armor"
-    },
-    {
-      "id": "item-chain-mail",
-      "group": "item",
-      "key": "Chain Mail",
-      "label": "Chain Mail",
-      "src": "/assets/icons/item/chain-mail.webp",
-      "bytes": 2754,
-      "seed": 804665430,
-      "kind": "armor"
-    },
-    {
-      "id": "item-splint",
-      "group": "item",
-      "key": "Splint",
-      "label": "Splint",
-      "src": "/assets/icons/item/splint.webp",
-      "bytes": 2920,
-      "seed": 538773972,
-      "kind": "armor"
     },
     {
       "id": "item-armorweave-vest",
@@ -1102,8 +622,10 @@
       "key": "adamantine-armor",
       "label": "Adamantine Armor",
       "src": "/assets/icons/item/adamantine-armor.webp",
-      "bytes": 3700,
-      "seed": 196803178,
+      "bytes": 3766,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1112,8 +634,10 @@
       "key": "amulet-of-proof-against-detection-and-location",
       "label": "Amulet of Proof against Detection and Location",
       "src": "/assets/icons/item/amulet-of-proof-against-detection-and-location.webp",
-      "bytes": 1776,
-      "seed": 704799196,
+      "bytes": 2648,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1122,8 +646,10 @@
       "key": "amulet-of-the-planes",
       "label": "Amulet of the Planes",
       "src": "/assets/icons/item/amulet-of-the-planes.webp",
-      "bytes": 3118,
-      "seed": 1089107100,
+      "bytes": 7462,
+      "generator": "image_gen",
+      "width": 160,
+      "height": 160,
       "kind": "magic_item"
     },
     {
@@ -1132,8 +658,10 @@
       "key": "animated-shield",
       "label": "Animated Shield",
       "src": "/assets/icons/item/animated-shield.webp",
-      "bytes": 2136,
-      "seed": 1440812854,
+      "bytes": 2938,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1142,8 +670,10 @@
       "key": "apparatus-of-the-crab",
       "label": "Apparatus of the Crab",
       "src": "/assets/icons/item/apparatus-of-the-crab.webp",
-      "bytes": 4300,
-      "seed": 267680175,
+      "bytes": 8602,
+      "generator": "image_gen",
+      "width": 160,
+      "height": 160,
       "kind": "magic_item"
     },
     {
@@ -1152,8 +682,10 @@
       "key": "armor-of-invulnerability",
       "label": "Armor of Invulnerability",
       "src": "/assets/icons/item/armor-of-invulnerability.webp",
-      "bytes": 3794,
-      "seed": 1913807028,
+      "bytes": 4390,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1162,8 +694,10 @@
       "key": "armor-of-resistance",
       "label": "Armor of Resistance",
       "src": "/assets/icons/item/armor-of-resistance.webp",
-      "bytes": 4212,
-      "seed": 1353715688,
+      "bytes": 3870,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1172,8 +706,10 @@
       "key": "armor-of-vulnerability",
       "label": "Armor of Vulnerability",
       "src": "/assets/icons/item/armor-of-vulnerability.webp",
-      "bytes": 2648,
-      "seed": 267531721,
+      "bytes": 2876,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1182,8 +718,10 @@
       "key": "arrow-of-slaying",
       "label": "Arrow of Slaying",
       "src": "/assets/icons/item/arrow-of-slaying.webp",
-      "bytes": 1820,
-      "seed": 224176987,
+      "bytes": 3546,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1192,8 +730,10 @@
       "key": "arrow-catching-shield",
       "label": "Arrow-Catching Shield",
       "src": "/assets/icons/item/arrow-catching-shield.webp",
-      "bytes": 3326,
-      "seed": 728636523,
+      "bytes": 3322,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1202,8 +742,10 @@
       "key": "bag-of-beans",
       "label": "Bag of Beans",
       "src": "/assets/icons/item/bag-of-beans.webp",
-      "bytes": 2170,
-      "seed": 709571583,
+      "bytes": 3576,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1212,8 +754,10 @@
       "key": "bag-of-devouring",
       "label": "Bag of Devouring",
       "src": "/assets/icons/item/bag-of-devouring.webp",
-      "bytes": 2038,
-      "seed": 1576792173,
+      "bytes": 3320,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1222,8 +766,10 @@
       "key": "bag-of-tricks",
       "label": "Bag of Tricks",
       "src": "/assets/icons/item/bag-of-tricks.webp",
-      "bytes": 2216,
-      "seed": 1493201648,
+      "bytes": 3144,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1232,8 +778,10 @@
       "key": "bead-of-force",
       "label": "Bead of Force",
       "src": "/assets/icons/item/bead-of-force.webp",
-      "bytes": 1300,
-      "seed": 236127739,
+      "bytes": 3098,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1242,8 +790,10 @@
       "key": "belt-of-dwarvenkind",
       "label": "Belt of Dwarvenkind",
       "src": "/assets/icons/item/belt-of-dwarvenkind.webp",
-      "bytes": 1560,
-      "seed": 1709682403,
+      "bytes": 2988,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1252,8 +802,10 @@
       "key": "berserker-axe",
       "label": "Berserker Axe",
       "src": "/assets/icons/item/berserker-axe.webp",
-      "bytes": 2410,
-      "seed": 1349265788,
+      "bytes": 2986,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1262,8 +814,10 @@
       "key": "boots-of-levitation",
       "label": "Boots of Levitation",
       "src": "/assets/icons/item/boots-of-levitation.webp",
-      "bytes": 2250,
-      "seed": 1954365917,
+      "bytes": 3608,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1272,8 +826,10 @@
       "key": "boots-of-speed",
       "label": "Boots of Speed",
       "src": "/assets/icons/item/boots-of-speed.webp",
-      "bytes": 2980,
-      "seed": 1383339151,
+      "bytes": 3370,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1282,8 +838,10 @@
       "key": "boots-of-striding-and-springing",
       "label": "Boots of Striding and Springing",
       "src": "/assets/icons/item/boots-of-striding-and-springing.webp",
-      "bytes": 2770,
-      "seed": 314048364,
+      "bytes": 3126,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1292,8 +850,10 @@
       "key": "boots-of-the-winterlands",
       "label": "Boots of the Winterlands",
       "src": "/assets/icons/item/boots-of-the-winterlands.webp",
-      "bytes": 2520,
-      "seed": 372028842,
+      "bytes": 3956,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1302,8 +862,10 @@
       "key": "bracers-of-archery",
       "label": "Bracers of Archery",
       "src": "/assets/icons/item/bracers-of-archery.webp",
-      "bytes": 3086,
-      "seed": 2119754636,
+      "bytes": 3852,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1312,8 +874,10 @@
       "key": "cape-of-the-mountebank",
       "label": "Cape of the Mountebank",
       "src": "/assets/icons/item/cape-of-the-mountebank.webp",
-      "bytes": 2556,
-      "seed": 1951244547,
+      "bytes": 3196,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1322,8 +886,10 @@
       "key": "chime-of-opening",
       "label": "Chime of Opening",
       "src": "/assets/icons/item/chime-of-opening.webp",
-      "bytes": 1922,
-      "seed": 962756959,
+      "bytes": 2018,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1332,8 +898,10 @@
       "key": "cloak-of-arachnida",
       "label": "Cloak of Arachnida",
       "src": "/assets/icons/item/cloak-of-arachnida.webp",
-      "bytes": 2170,
-      "seed": 301662926,
+      "bytes": 3224,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1342,8 +910,10 @@
       "key": "cloak-of-displacement",
       "label": "Cloak of Displacement",
       "src": "/assets/icons/item/cloak-of-displacement.webp",
-      "bytes": 1820,
-      "seed": 975502669,
+      "bytes": 3256,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1352,8 +922,10 @@
       "key": "cloak-of-elvenkind",
       "label": "Cloak of Elvenkind",
       "src": "/assets/icons/item/cloak-of-elvenkind.webp",
-      "bytes": 1836,
-      "seed": 675289486,
+      "bytes": 3364,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1362,8 +934,10 @@
       "key": "cloak-of-protection",
       "label": "Cloak of Protection",
       "src": "/assets/icons/item/cloak-of-protection.webp",
-      "bytes": 2702,
-      "seed": 1550245942,
+      "bytes": 3158,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1372,8 +946,10 @@
       "key": "cloak-of-the-bat",
       "label": "Cloak of the Bat",
       "src": "/assets/icons/item/cloak-of-the-bat.webp",
-      "bytes": 3320,
-      "seed": 938255059,
+      "bytes": 3158,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1382,8 +958,10 @@
       "key": "cloak-of-the-manta-ray",
       "label": "Cloak of the Manta Ray",
       "src": "/assets/icons/item/cloak-of-the-manta-ray.webp",
-      "bytes": 2752,
-      "seed": 1255120230,
+      "bytes": 2996,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1392,8 +970,10 @@
       "key": "cubic-gate",
       "label": "Cubic Gate",
       "src": "/assets/icons/item/cubic-gate.webp",
-      "bytes": 3498,
-      "seed": 1816158563,
+      "bytes": 3302,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1402,8 +982,10 @@
       "key": "dagger-of-venom",
       "label": "Dagger of Venom",
       "src": "/assets/icons/item/dagger-of-venom.webp",
-      "bytes": 1668,
-      "seed": 514494572,
+      "bytes": 2684,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1412,8 +994,10 @@
       "key": "dancing-sword",
       "label": "Dancing Sword",
       "src": "/assets/icons/item/dancing-sword.webp",
-      "bytes": 1954,
-      "seed": 326430759,
+      "bytes": 4402,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1422,8 +1006,10 @@
       "key": "decanter-of-endless-water",
       "label": "Decanter of Endless Water",
       "src": "/assets/icons/item/decanter-of-endless-water.webp",
-      "bytes": 2236,
-      "seed": 144195789,
+      "bytes": 4188,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1432,8 +1018,10 @@
       "key": "deck-of-illusions",
       "label": "Deck of Illusions",
       "src": "/assets/icons/item/deck-of-illusions.webp",
-      "bytes": 2918,
-      "seed": 662710219,
+      "bytes": 7468,
+      "generator": "image_gen",
+      "width": 160,
+      "height": 160,
       "kind": "magic_item"
     },
     {
@@ -1442,8 +1030,10 @@
       "key": "defender",
       "label": "Defender",
       "src": "/assets/icons/item/defender.webp",
-      "bytes": 2620,
-      "seed": 244413566,
+      "bytes": 1708,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1452,8 +1042,10 @@
       "key": "demon-armor",
       "label": "Demon Armor",
       "src": "/assets/icons/item/demon-armor.webp",
-      "bytes": 3224,
-      "seed": 564892106,
+      "bytes": 4198,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1462,8 +1054,10 @@
       "key": "dragon-scale-mail",
       "label": "Dragon Scale Mail",
       "src": "/assets/icons/item/dragon-scale-mail.webp",
-      "bytes": 2700,
-      "seed": 2140966636,
+      "bytes": 4040,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1472,8 +1066,10 @@
       "key": "dragon-slayer",
       "label": "Dragon Slayer",
       "src": "/assets/icons/item/dragon-slayer.webp",
-      "bytes": 3388,
-      "seed": 209681520,
+      "bytes": 2172,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1482,8 +1078,10 @@
       "key": "dust-of-disappearance",
       "label": "Dust of Disappearance",
       "src": "/assets/icons/item/dust-of-disappearance.webp",
-      "bytes": 1532,
-      "seed": 848834958,
+      "bytes": 3392,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1492,8 +1090,10 @@
       "key": "dust-of-dryness",
       "label": "Dust of Dryness",
       "src": "/assets/icons/item/dust-of-dryness.webp",
-      "bytes": 2202,
-      "seed": 1369286526,
+      "bytes": 3000,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1502,8 +1102,10 @@
       "key": "dust-of-sneezing-and-choking",
       "label": "Dust of Sneezing and Choking",
       "src": "/assets/icons/item/dust-of-sneezing-and-choking.webp",
-      "bytes": 3084,
-      "seed": 1790784467,
+      "bytes": 3176,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1512,8 +1114,10 @@
       "key": "dwarven-plate",
       "label": "Dwarven Plate",
       "src": "/assets/icons/item/dwarven-plate.webp",
-      "bytes": 3110,
-      "seed": 1580460458,
+      "bytes": 3972,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1522,8 +1126,10 @@
       "key": "dwarven-thrower",
       "label": "Dwarven Thrower",
       "src": "/assets/icons/item/dwarven-thrower.webp",
-      "bytes": 3930,
-      "seed": 4740538,
+      "bytes": 2714,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1532,8 +1138,10 @@
       "key": "efficient-quiver",
       "label": "Efficient Quiver",
       "src": "/assets/icons/item/efficient-quiver.webp",
-      "bytes": 2166,
-      "seed": 1720450554,
+      "bytes": 2898,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1542,8 +1150,10 @@
       "key": "elemental-gem",
       "label": "Elemental Gem",
       "src": "/assets/icons/item/elemental-gem.webp",
-      "bytes": 1690,
-      "seed": 1052443872,
+      "bytes": 2726,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1552,8 +1162,10 @@
       "key": "elven-chain",
       "label": "Elven Chain",
       "src": "/assets/icons/item/elven-chain.webp",
-      "bytes": 2492,
-      "seed": 1371543310,
+      "bytes": 3600,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1562,8 +1174,10 @@
       "key": "eversmoking-bottle",
       "label": "Eversmoking Bottle",
       "src": "/assets/icons/item/eversmoking-bottle.webp",
-      "bytes": 1870,
-      "seed": 1027532689,
+      "bytes": 3102,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1572,8 +1186,10 @@
       "key": "eyes-of-charming",
       "label": "Eyes of Charming",
       "src": "/assets/icons/item/eyes-of-charming.webp",
-      "bytes": 2118,
-      "seed": 2127621771,
+      "bytes": 3166,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1582,8 +1198,10 @@
       "key": "eyes-of-minute-seeing",
       "label": "Eyes of Minute Seeing",
       "src": "/assets/icons/item/eyes-of-minute-seeing.webp",
-      "bytes": 1558,
-      "seed": 733835553,
+      "bytes": 3636,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1592,8 +1210,10 @@
       "key": "eyes-of-the-eagle",
       "label": "Eyes of the Eagle",
       "src": "/assets/icons/item/eyes-of-the-eagle.webp",
-      "bytes": 3206,
-      "seed": 925826509,
+      "bytes": 3146,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1602,8 +1222,10 @@
       "key": "flame-tongue",
       "label": "Flame Tongue",
       "src": "/assets/icons/item/flame-tongue.webp",
-      "bytes": 1514,
-      "seed": 1605602695,
+      "bytes": 2214,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1612,8 +1234,10 @@
       "key": "folding-boat",
       "label": "Folding Boat",
       "src": "/assets/icons/item/folding-boat.webp",
-      "bytes": 2458,
-      "seed": 1261394076,
+      "bytes": 3306,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1622,8 +1246,10 @@
       "key": "frost-brand",
       "label": "Frost Brand",
       "src": "/assets/icons/item/frost-brand.webp",
-      "bytes": 2290,
-      "seed": 283604337,
+      "bytes": 2198,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1632,8 +1258,10 @@
       "key": "gem-of-brightness",
       "label": "Gem of Brightness",
       "src": "/assets/icons/item/gem-of-brightness.webp",
-      "bytes": 1806,
-      "seed": 1229575010,
+      "bytes": 3370,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1642,8 +1270,10 @@
       "key": "giant-slayer",
       "label": "Giant Slayer",
       "src": "/assets/icons/item/giant-slayer.webp",
-      "bytes": 2366,
-      "seed": 149541360,
+      "bytes": 2100,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1652,8 +1282,10 @@
       "key": "glamoured-studded-leather",
       "label": "Glamoured Studded Leather",
       "src": "/assets/icons/item/glamoured-studded-leather.webp",
-      "bytes": 2368,
-      "seed": 1055573858,
+      "bytes": 3604,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1662,8 +1294,10 @@
       "key": "gloves-of-swimming-and-climbing",
       "label": "Gloves of Swimming and Climbing",
       "src": "/assets/icons/item/gloves-of-swimming-and-climbing.webp",
-      "bytes": 2510,
-      "seed": 1681771025,
+      "bytes": 4276,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1672,8 +1306,10 @@
       "key": "hammer-of-thunderbolts",
       "label": "Hammer of Thunderbolts",
       "src": "/assets/icons/item/hammer-of-thunderbolts.webp",
-      "bytes": 2512,
-      "seed": 617063360,
+      "bytes": 2578,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1682,8 +1318,10 @@
       "key": "handy-haversack",
       "label": "Handy Haversack",
       "src": "/assets/icons/item/handy-haversack.webp",
-      "bytes": 1994,
-      "seed": 157426800,
+      "bytes": 3786,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1692,8 +1330,10 @@
       "key": "helm-of-brilliance",
       "label": "Helm of Brilliance",
       "src": "/assets/icons/item/helm-of-brilliance.webp",
-      "bytes": 3746,
-      "seed": 158942330,
+      "bytes": 4768,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1702,8 +1342,10 @@
       "key": "helm-of-telepathy",
       "label": "Helm of Telepathy",
       "src": "/assets/icons/item/helm-of-telepathy.webp",
-      "bytes": 1878,
-      "seed": 912617567,
+      "bytes": 2860,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1712,8 +1354,10 @@
       "key": "helm-of-teleportation",
       "label": "Helm of Teleportation",
       "src": "/assets/icons/item/helm-of-teleportation.webp",
-      "bytes": 1904,
-      "seed": 1604745717,
+      "bytes": 4342,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1722,8 +1366,10 @@
       "key": "holy-avenger",
       "label": "Holy Avenger",
       "src": "/assets/icons/item/holy-avenger.webp",
-      "bytes": 1958,
-      "seed": 2123162484,
+      "bytes": 2648,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1732,8 +1378,10 @@
       "key": "horn-of-valhalla",
       "label": "Horn of Valhalla",
       "src": "/assets/icons/item/horn-of-valhalla.webp",
-      "bytes": 2120,
-      "seed": 686903935,
+      "bytes": 3508,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1742,8 +1390,10 @@
       "key": "horseshoes-of-a-zephyr",
       "label": "Horseshoes of a Zephyr",
       "src": "/assets/icons/item/horseshoes-of-a-zephyr.webp",
-      "bytes": 3848,
-      "seed": 1784962547,
+      "bytes": 3522,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1752,8 +1402,10 @@
       "key": "immovable-rod",
       "label": "Immovable Rod",
       "src": "/assets/icons/item/immovable-rod.webp",
-      "bytes": 1684,
-      "seed": 962335300,
+      "bytes": 2326,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1762,8 +1414,10 @@
       "key": "instant-fortress",
       "label": "Instant Fortress",
       "src": "/assets/icons/item/instant-fortress.webp",
-      "bytes": 2040,
-      "seed": 57829495,
+      "bytes": 3120,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1772,8 +1426,10 @@
       "key": "ioun-stone",
       "label": "Ioun Stone",
       "src": "/assets/icons/item/ioun-stone.webp",
-      "bytes": 1680,
-      "seed": 351152938,
+      "bytes": 2428,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1782,8 +1438,10 @@
       "key": "iron-bands-of-binding",
       "label": "Iron Bands of Binding",
       "src": "/assets/icons/item/iron-bands-of-binding.webp",
-      "bytes": 2000,
-      "seed": 64510937,
+      "bytes": 2888,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1792,8 +1450,10 @@
       "key": "iron-flask",
       "label": "Iron Flask",
       "src": "/assets/icons/item/iron-flask.webp",
-      "bytes": 1986,
-      "seed": 1260247429,
+      "bytes": 2798,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1802,8 +1462,10 @@
       "key": "javelin-of-lightning",
       "label": "Javelin of Lightning",
       "src": "/assets/icons/item/javelin-of-lightning.webp",
-      "bytes": 4104,
-      "seed": 940010717,
+      "bytes": 1932,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1812,8 +1474,10 @@
       "key": "luck-blade",
       "label": "Luck Blade",
       "src": "/assets/icons/item/luck-blade.webp",
-      "bytes": 2452,
-      "seed": 1224050320,
+      "bytes": 2068,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1822,8 +1486,10 @@
       "key": "mace-of-disruption",
       "label": "Mace of Disruption",
       "src": "/assets/icons/item/mace-of-disruption.webp",
-      "bytes": 2552,
-      "seed": 410257515,
+      "bytes": 2522,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1832,8 +1498,10 @@
       "key": "mace-of-smiting",
       "label": "Mace of Smiting",
       "src": "/assets/icons/item/mace-of-smiting.webp",
-      "bytes": 1882,
-      "seed": 1411936402,
+      "bytes": 2322,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1842,8 +1510,10 @@
       "key": "mace-of-terror",
       "label": "Mace of Terror",
       "src": "/assets/icons/item/mace-of-terror.webp",
-      "bytes": 2016,
-      "seed": 593164628,
+      "bytes": 2688,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1852,8 +1522,10 @@
       "key": "mantle-of-spell-resistance",
       "label": "Mantle of Spell Resistance",
       "src": "/assets/icons/item/mantle-of-spell-resistance.webp",
-      "bytes": 2116,
-      "seed": 2111890708,
+      "bytes": 3274,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1862,8 +1534,10 @@
       "key": "manual-of-bodily-health",
       "label": "Manual of Bodily Health",
       "src": "/assets/icons/item/manual-of-bodily-health.webp",
-      "bytes": 2108,
-      "seed": 912915227,
+      "bytes": 3528,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1872,8 +1546,10 @@
       "key": "manual-of-gainful-exercise",
       "label": "Manual of Gainful Exercise",
       "src": "/assets/icons/item/manual-of-gainful-exercise.webp",
-      "bytes": 1952,
-      "seed": 1879716542,
+      "bytes": 3596,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1882,8 +1558,10 @@
       "key": "manual-of-golems",
       "label": "Manual of Golems",
       "src": "/assets/icons/item/manual-of-golems.webp",
-      "bytes": 3524,
-      "seed": 775873217,
+      "bytes": 3724,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1892,8 +1570,10 @@
       "key": "manual-of-quickness-of-action",
       "label": "Manual of Quickness of Action",
       "src": "/assets/icons/item/manual-of-quickness-of-action.webp",
-      "bytes": 1916,
-      "seed": 1205274778,
+      "bytes": 3804,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1902,8 +1582,10 @@
       "key": "marvelous-pigments",
       "label": "Marvelous Pigments",
       "src": "/assets/icons/item/marvelous-pigments.webp",
-      "bytes": 2624,
-      "seed": 880163964,
+      "bytes": 4026,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1912,8 +1594,10 @@
       "key": "medallion-of-thoughts",
       "label": "Medallion of Thoughts",
       "src": "/assets/icons/item/medallion-of-thoughts.webp",
-      "bytes": 1956,
-      "seed": 1517343873,
+      "bytes": 3250,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1922,8 +1606,10 @@
       "key": "mithral-armor",
       "label": "Mithral Armor",
       "src": "/assets/icons/item/mithral-armor.webp",
-      "bytes": 2804,
-      "seed": 224876976,
+      "bytes": 4470,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1932,8 +1618,10 @@
       "key": "necklace-of-adaptation",
       "label": "Necklace of Adaptation",
       "src": "/assets/icons/item/necklace-of-adaptation.webp",
-      "bytes": 2568,
-      "seed": 137745425,
+      "bytes": 3658,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1942,8 +1630,10 @@
       "key": "necklace-of-fireballs",
       "label": "Necklace of Fireballs",
       "src": "/assets/icons/item/necklace-of-fireballs.webp",
-      "bytes": 4242,
-      "seed": 274676707,
+      "bytes": 3808,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1952,8 +1642,10 @@
       "key": "nine-lives-stealer",
       "label": "Nine Lives Stealer",
       "src": "/assets/icons/item/nine-lives-stealer.webp",
-      "bytes": 3196,
-      "seed": 347504779,
+      "bytes": 2072,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1962,8 +1654,10 @@
       "key": "oathbow",
       "label": "Oathbow",
       "src": "/assets/icons/item/oathbow.webp",
-      "bytes": 2410,
-      "seed": 859786956,
+      "bytes": 2646,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1972,8 +1666,10 @@
       "key": "oil-of-etherealness",
       "label": "Oil of Etherealness",
       "src": "/assets/icons/item/oil-of-etherealness.webp",
-      "bytes": 2326,
-      "seed": 85446791,
+      "bytes": 2398,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1982,8 +1678,10 @@
       "key": "oil-of-sharpness",
       "label": "Oil of Sharpness",
       "src": "/assets/icons/item/oil-of-sharpness.webp",
-      "bytes": 2884,
-      "seed": 100104590,
+      "bytes": 2500,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -1992,8 +1690,10 @@
       "key": "oil-of-slipperiness",
       "label": "Oil of Slipperiness",
       "src": "/assets/icons/item/oil-of-slipperiness.webp",
-      "bytes": 3410,
-      "seed": 20390144,
+      "bytes": 3000,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2002,8 +1702,10 @@
       "key": "orb-of-dragonkind",
       "label": "Orb of Dragonkind",
       "src": "/assets/icons/item/orb-of-dragonkind.webp",
-      "bytes": 2388,
-      "seed": 1655057279,
+      "bytes": 2952,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2012,8 +1714,10 @@
       "key": "periapt-of-health",
       "label": "Periapt of Health",
       "src": "/assets/icons/item/periapt-of-health.webp",
-      "bytes": 1720,
-      "seed": 334976794,
+      "bytes": 2750,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2022,8 +1726,10 @@
       "key": "periapt-of-proof-against-poison",
       "label": "Periapt of Proof against Poison",
       "src": "/assets/icons/item/periapt-of-proof-against-poison.webp",
-      "bytes": 3076,
-      "seed": 829381940,
+      "bytes": 2790,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2032,8 +1738,10 @@
       "key": "periapt-of-wound-closure",
       "label": "Periapt of Wound Closure",
       "src": "/assets/icons/item/periapt-of-wound-closure.webp",
-      "bytes": 2426,
-      "seed": 1826855843,
+      "bytes": 2372,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2042,8 +1750,10 @@
       "key": "philter-of-love",
       "label": "Philter of Love",
       "src": "/assets/icons/item/philter-of-love.webp",
-      "bytes": 1278,
-      "seed": 1823891303,
+      "bytes": 2758,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2052,8 +1762,10 @@
       "key": "pipes-of-the-sewers",
       "label": "Pipes of the Sewers",
       "src": "/assets/icons/item/pipes-of-the-sewers.webp",
-      "bytes": 3200,
-      "seed": 664177335,
+      "bytes": 2802,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2062,8 +1774,10 @@
       "key": "plate-armor-of-etherealness",
       "label": "Plate Armor of Etherealness",
       "src": "/assets/icons/item/plate-armor-of-etherealness.webp",
-      "bytes": 3500,
-      "seed": 1035936374,
+      "bytes": 3852,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2072,8 +1786,10 @@
       "key": "portable-hole",
       "label": "Portable Hole",
       "src": "/assets/icons/item/portable-hole.webp",
-      "bytes": 2502,
-      "seed": 1777871375,
+      "bytes": 4266,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2082,8 +1798,10 @@
       "key": "potion-of-animal-friendship",
       "label": "Potion of Animal Friendship",
       "src": "/assets/icons/item/potion-of-animal-friendship.webp",
-      "bytes": 1576,
-      "seed": 41873417,
+      "bytes": 2752,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2092,8 +1810,10 @@
       "key": "potion-of-clairvoyance",
       "label": "Potion of Clairvoyance",
       "src": "/assets/icons/item/potion-of-clairvoyance.webp",
-      "bytes": 1576,
-      "seed": 1840966646,
+      "bytes": 2670,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2102,8 +1822,10 @@
       "key": "potion-of-climbing",
       "label": "Potion of Climbing",
       "src": "/assets/icons/item/potion-of-climbing.webp",
-      "bytes": 1610,
-      "seed": 1932589372,
+      "bytes": 2712,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2112,8 +1834,10 @@
       "key": "potion-of-diminution",
       "label": "Potion of Diminution",
       "src": "/assets/icons/item/potion-of-diminution.webp",
-      "bytes": 1596,
-      "seed": 1164851362,
+      "bytes": 2176,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2122,8 +1846,10 @@
       "key": "potion-of-flying",
       "label": "Potion of Flying",
       "src": "/assets/icons/item/potion-of-flying.webp",
-      "bytes": 2782,
-      "seed": 873807696,
+      "bytes": 8462,
+      "generator": "image_gen",
+      "width": 160,
+      "height": 160,
       "kind": "magic_item"
     },
     {
@@ -2132,8 +1858,10 @@
       "key": "potion-of-gaseous-form",
       "label": "Potion of Gaseous Form",
       "src": "/assets/icons/item/potion-of-gaseous-form.webp",
-      "bytes": 2200,
-      "seed": 973870317,
+      "bytes": 2598,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2142,8 +1870,10 @@
       "key": "potion-of-giant-strength",
       "label": "Potion of Giant Strength",
       "src": "/assets/icons/item/potion-of-giant-strength.webp",
-      "bytes": 2010,
-      "seed": 1786143619,
+      "bytes": 3038,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2152,18 +1882,10 @@
       "key": "potion-of-growth",
       "label": "Potion of Growth",
       "src": "/assets/icons/item/potion-of-growth.webp",
-      "bytes": 1914,
-      "seed": 1556727500,
-      "kind": "magic_item"
-    },
-    {
-      "id": "item-potion-of-healing",
-      "group": "item",
-      "key": "potion-of-healing",
-      "label": "Potion of Healing",
-      "src": "/assets/icons/item/potion-of-healing.webp",
-      "bytes": 2130,
-      "seed": 617673751,
+      "bytes": 2862,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2172,8 +1894,10 @@
       "key": "potion-of-heroism",
       "label": "Potion of Heroism",
       "src": "/assets/icons/item/potion-of-heroism.webp",
-      "bytes": 1910,
-      "seed": 598789171,
+      "bytes": 2864,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2182,8 +1906,10 @@
       "key": "potion-of-invisibility",
       "label": "Potion of Invisibility",
       "src": "/assets/icons/item/potion-of-invisibility.webp",
-      "bytes": 1518,
-      "seed": 1902035557,
+      "bytes": 5338,
+      "generator": "image_gen",
+      "width": 160,
+      "height": 160,
       "kind": "magic_item"
     },
     {
@@ -2192,8 +1918,10 @@
       "key": "potion-of-mind-reading",
       "label": "Potion of Mind Reading",
       "src": "/assets/icons/item/potion-of-mind-reading.webp",
-      "bytes": 2062,
-      "seed": 1099074246,
+      "bytes": 2886,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2202,8 +1930,10 @@
       "key": "potion-of-poison",
       "label": "Potion of Poison",
       "src": "/assets/icons/item/potion-of-poison.webp",
-      "bytes": 1724,
-      "seed": 1854290792,
+      "bytes": 2712,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2212,8 +1942,10 @@
       "key": "potion-of-resistance",
       "label": "Potion of Resistance",
       "src": "/assets/icons/item/potion-of-resistance.webp",
-      "bytes": 1800,
-      "seed": 1790352251,
+      "bytes": 2670,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2222,8 +1954,10 @@
       "key": "potion-of-speed",
       "label": "Potion of Speed",
       "src": "/assets/icons/item/potion-of-speed.webp",
-      "bytes": 1902,
-      "seed": 34130406,
+      "bytes": 6050,
+      "generator": "image_gen",
+      "width": 160,
+      "height": 160,
       "kind": "magic_item"
     },
     {
@@ -2232,8 +1966,10 @@
       "key": "potion-of-water-breathing",
       "label": "Potion of Water Breathing",
       "src": "/assets/icons/item/potion-of-water-breathing.webp",
-      "bytes": 1704,
-      "seed": 2604561,
+      "bytes": 2876,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2242,8 +1978,10 @@
       "key": "restorative-ointment",
       "label": "Restorative Ointment",
       "src": "/assets/icons/item/restorative-ointment.webp",
-      "bytes": 1384,
-      "seed": 5198741,
+      "bytes": 2922,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2252,8 +1990,10 @@
       "key": "ring-of-animal-influence",
       "label": "Ring of Animal Influence",
       "src": "/assets/icons/item/ring-of-animal-influence.webp",
-      "bytes": 1322,
-      "seed": 1573106064,
+      "bytes": 3190,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2262,8 +2002,10 @@
       "key": "ring-of-djinni-summoning",
       "label": "Ring of Djinni Summoning",
       "src": "/assets/icons/item/ring-of-djinni-summoning.webp",
-      "bytes": 2718,
-      "seed": 1801529519,
+      "bytes": 3560,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2272,8 +2014,10 @@
       "key": "ring-of-elemental-command",
       "label": "Ring of Elemental Command",
       "src": "/assets/icons/item/ring-of-elemental-command.webp",
-      "bytes": 1992,
-      "seed": 1941492924,
+      "bytes": 3318,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2282,8 +2026,10 @@
       "key": "ring-of-evasion",
       "label": "Ring of Evasion",
       "src": "/assets/icons/item/ring-of-evasion.webp",
-      "bytes": 2000,
-      "seed": 63325693,
+      "bytes": 3490,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2292,8 +2038,10 @@
       "key": "ring-of-feather-falling",
       "label": "Ring of Feather Falling",
       "src": "/assets/icons/item/ring-of-feather-falling.webp",
-      "bytes": 1924,
-      "seed": 706154203,
+      "bytes": 3102,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2302,8 +2050,10 @@
       "key": "ring-of-free-action",
       "label": "Ring of Free Action",
       "src": "/assets/icons/item/ring-of-free-action.webp",
-      "bytes": 1360,
-      "seed": 1974293786,
+      "bytes": 3362,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2312,8 +2062,10 @@
       "key": "ring-of-invisibility",
       "label": "Ring of Invisibility",
       "src": "/assets/icons/item/ring-of-invisibility.webp",
-      "bytes": 1822,
-      "seed": 2076918273,
+      "bytes": 3386,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2322,8 +2074,10 @@
       "key": "ring-of-jumping",
       "label": "Ring of Jumping",
       "src": "/assets/icons/item/ring-of-jumping.webp",
-      "bytes": 1324,
-      "seed": 1333732499,
+      "bytes": 3208,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2332,8 +2086,10 @@
       "key": "ring-of-mind-shielding",
       "label": "Ring of Mind Shielding",
       "src": "/assets/icons/item/ring-of-mind-shielding.webp",
-      "bytes": 1874,
-      "seed": 2085717633,
+      "bytes": 2952,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2342,8 +2098,10 @@
       "key": "ring-of-regeneration",
       "label": "Ring of Regeneration",
       "src": "/assets/icons/item/ring-of-regeneration.webp",
-      "bytes": 2616,
-      "seed": 2019497002,
+      "bytes": 3196,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2352,8 +2110,10 @@
       "key": "ring-of-resistance",
       "label": "Ring of Resistance",
       "src": "/assets/icons/item/ring-of-resistance.webp",
-      "bytes": 2964,
-      "seed": 916167431,
+      "bytes": 2602,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2362,8 +2122,10 @@
       "key": "ring-of-shooting-stars",
       "label": "Ring of Shooting Stars",
       "src": "/assets/icons/item/ring-of-shooting-stars.webp",
-      "bytes": 2606,
-      "seed": 351155995,
+      "bytes": 3268,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2372,8 +2134,10 @@
       "key": "ring-of-spell-storing",
       "label": "Ring of Spell Storing",
       "src": "/assets/icons/item/ring-of-spell-storing.webp",
-      "bytes": 2596,
-      "seed": 274049804,
+      "bytes": 3144,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2382,8 +2146,10 @@
       "key": "ring-of-spell-turning",
       "label": "Ring of Spell Turning",
       "src": "/assets/icons/item/ring-of-spell-turning.webp",
-      "bytes": 2522,
-      "seed": 301852052,
+      "bytes": 3462,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2392,8 +2158,10 @@
       "key": "ring-of-swimming",
       "label": "Ring of Swimming",
       "src": "/assets/icons/item/ring-of-swimming.webp",
-      "bytes": 2340,
-      "seed": 592644668,
+      "bytes": 3238,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2402,8 +2170,10 @@
       "key": "ring-of-telekinesis",
       "label": "Ring of Telekinesis",
       "src": "/assets/icons/item/ring-of-telekinesis.webp",
-      "bytes": 2370,
-      "seed": 589278777,
+      "bytes": 3352,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2412,8 +2182,10 @@
       "key": "ring-of-three-wishes",
       "label": "Ring of Three Wishes",
       "src": "/assets/icons/item/ring-of-three-wishes.webp",
-      "bytes": 1844,
-      "seed": 1487859882,
+      "bytes": 3308,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2422,8 +2194,10 @@
       "key": "ring-of-warmth",
       "label": "Ring of Warmth",
       "src": "/assets/icons/item/ring-of-warmth.webp",
-      "bytes": 1924,
-      "seed": 287248151,
+      "bytes": 2872,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2432,8 +2206,10 @@
       "key": "ring-of-water-walking",
       "label": "Ring of Water Walking",
       "src": "/assets/icons/item/ring-of-water-walking.webp",
-      "bytes": 2144,
-      "seed": 190071036,
+      "bytes": 3296,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2442,8 +2218,10 @@
       "key": "ring-of-x-ray-vision",
       "label": "Ring of X-ray Vision",
       "src": "/assets/icons/item/ring-of-x-ray-vision.webp",
-      "bytes": 3106,
-      "seed": 2089800751,
+      "bytes": 3030,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2452,8 +2230,10 @@
       "key": "ring-of-the-ram",
       "label": "Ring of the Ram",
       "src": "/assets/icons/item/ring-of-the-ram.webp",
-      "bytes": 3098,
-      "seed": 1170552184,
+      "bytes": 8172,
+      "generator": "image_gen",
+      "width": 160,
+      "height": 160,
       "kind": "magic_item"
     },
     {
@@ -2462,8 +2242,10 @@
       "key": "robe-of-eyes",
       "label": "Robe of Eyes",
       "src": "/assets/icons/item/robe-of-eyes.webp",
-      "bytes": 2092,
-      "seed": 738843693,
+      "bytes": 2804,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2472,8 +2254,10 @@
       "key": "robe-of-scintillating-colors",
       "label": "Robe of Scintillating Colors",
       "src": "/assets/icons/item/robe-of-scintillating-colors.webp",
-      "bytes": 2588,
-      "seed": 1652345254,
+      "bytes": 3742,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2482,8 +2266,10 @@
       "key": "robe-of-stars",
       "label": "Robe of Stars",
       "src": "/assets/icons/item/robe-of-stars.webp",
-      "bytes": 3714,
-      "seed": 1554965031,
+      "bytes": 7038,
+      "generator": "image_gen",
+      "width": 160,
+      "height": 160,
       "kind": "magic_item"
     },
     {
@@ -2492,8 +2278,10 @@
       "key": "robe-of-useful-items",
       "label": "Robe of Useful Items",
       "src": "/assets/icons/item/robe-of-useful-items.webp",
-      "bytes": 2462,
-      "seed": 920341446,
+      "bytes": 3542,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2502,8 +2290,10 @@
       "key": "rod-of-absorption",
       "label": "Rod of Absorption",
       "src": "/assets/icons/item/rod-of-absorption.webp",
-      "bytes": 2662,
-      "seed": 989794139,
+      "bytes": 2476,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2512,8 +2302,10 @@
       "key": "rod-of-alertness",
       "label": "Rod of Alertness",
       "src": "/assets/icons/item/rod-of-alertness.webp",
-      "bytes": 1730,
-      "seed": 662960604,
+      "bytes": 2756,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2522,8 +2314,10 @@
       "key": "rod-of-lordly-might",
       "label": "Rod of Lordly Might",
       "src": "/assets/icons/item/rod-of-lordly-might.webp",
-      "bytes": 1480,
-      "seed": 1281135814,
+      "bytes": 2640,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2532,8 +2326,10 @@
       "key": "rod-of-rulership",
       "label": "Rod of Rulership",
       "src": "/assets/icons/item/rod-of-rulership.webp",
-      "bytes": 2346,
-      "seed": 80385019,
+      "bytes": 2868,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2542,8 +2338,10 @@
       "key": "rod-of-security",
       "label": "Rod of Security",
       "src": "/assets/icons/item/rod-of-security.webp",
-      "bytes": 1380,
-      "seed": 1026333185,
+      "bytes": 2278,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2552,8 +2350,10 @@
       "key": "rope-of-climbing",
       "label": "Rope of Climbing",
       "src": "/assets/icons/item/rope-of-climbing.webp",
-      "bytes": 1888,
-      "seed": 1504274851,
+      "bytes": 4298,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2562,8 +2362,10 @@
       "key": "rope-of-entanglement",
       "label": "Rope of Entanglement",
       "src": "/assets/icons/item/rope-of-entanglement.webp",
-      "bytes": 1630,
-      "seed": 202720349,
+      "bytes": 4188,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2572,8 +2374,10 @@
       "key": "scarab-of-protection",
       "label": "Scarab of Protection",
       "src": "/assets/icons/item/scarab-of-protection.webp",
-      "bytes": 5366,
-      "seed": 1576939177,
+      "bytes": 3892,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2582,8 +2386,10 @@
       "key": "scimitar-of-speed",
       "label": "Scimitar of Speed",
       "src": "/assets/icons/item/scimitar-of-speed.webp",
-      "bytes": 2602,
-      "seed": 875999646,
+      "bytes": 2202,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2592,8 +2398,10 @@
       "key": "shield-of-missile-attraction",
       "label": "Shield of Missile Attraction",
       "src": "/assets/icons/item/shield-of-missile-attraction.webp",
-      "bytes": 2634,
-      "seed": 510497176,
+      "bytes": 3028,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2602,8 +2410,10 @@
       "key": "slippers-of-spider-climbing",
       "label": "Slippers of Spider Climbing",
       "src": "/assets/icons/item/slippers-of-spider-climbing.webp",
-      "bytes": 2080,
-      "seed": 607595898,
+      "bytes": 3410,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2612,18 +2422,10 @@
       "key": "sovereign-glue",
       "label": "Sovereign Glue",
       "src": "/assets/icons/item/sovereign-glue.webp",
-      "bytes": 2204,
-      "seed": 893913980,
-      "kind": "magic_item"
-    },
-    {
-      "id": "item-spell-scroll",
-      "group": "item",
-      "key": "spell-scroll",
-      "label": "Spell Scroll",
-      "src": "/assets/icons/item/spell-scroll.webp",
-      "bytes": 2706,
-      "seed": 850857786,
+      "bytes": 2294,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2632,8 +2434,10 @@
       "key": "spellguard-shield",
       "label": "Spellguard Shield",
       "src": "/assets/icons/item/spellguard-shield.webp",
-      "bytes": 2600,
-      "seed": 938326493,
+      "bytes": 2858,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2642,8 +2446,10 @@
       "key": "sphere-of-annihilation",
       "label": "Sphere of Annihilation",
       "src": "/assets/icons/item/sphere-of-annihilation.webp",
-      "bytes": 2176,
-      "seed": 2118560014,
+      "bytes": 2444,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2652,8 +2458,10 @@
       "key": "staff-of-charming",
       "label": "Staff of Charming",
       "src": "/assets/icons/item/staff-of-charming.webp",
-      "bytes": 2214,
-      "seed": 2111624994,
+      "bytes": 2018,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2662,8 +2470,10 @@
       "key": "staff-of-fire",
       "label": "Staff of Fire",
       "src": "/assets/icons/item/staff-of-fire.webp",
-      "bytes": 2090,
-      "seed": 603903608,
+      "bytes": 1948,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2672,8 +2482,10 @@
       "key": "staff-of-frost",
       "label": "Staff of Frost",
       "src": "/assets/icons/item/staff-of-frost.webp",
-      "bytes": 2128,
-      "seed": 464595647,
+      "bytes": 2732,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2682,8 +2494,10 @@
       "key": "staff-of-healing",
       "label": "Staff of Healing",
       "src": "/assets/icons/item/staff-of-healing.webp",
-      "bytes": 1678,
-      "seed": 270654611,
+      "bytes": 2214,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2692,8 +2506,10 @@
       "key": "staff-of-power",
       "label": "Staff of Power",
       "src": "/assets/icons/item/staff-of-power.webp",
-      "bytes": 1638,
-      "seed": 149845310,
+      "bytes": 2010,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2702,8 +2518,10 @@
       "key": "staff-of-striking",
       "label": "Staff of Striking",
       "src": "/assets/icons/item/staff-of-striking.webp",
-      "bytes": 1912,
-      "seed": 973829898,
+      "bytes": 1772,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2712,8 +2530,10 @@
       "key": "staff-of-swarming-insects",
       "label": "Staff of Swarming Insects",
       "src": "/assets/icons/item/staff-of-swarming-insects.webp",
-      "bytes": 2092,
-      "seed": 994155957,
+      "bytes": 2416,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2722,8 +2542,10 @@
       "key": "staff-of-thunder-and-lightning",
       "label": "Staff of Thunder and Lightning",
       "src": "/assets/icons/item/staff-of-thunder-and-lightning.webp",
-      "bytes": 3094,
-      "seed": 511688894,
+      "bytes": 2054,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2732,8 +2554,10 @@
       "key": "staff-of-withering",
       "label": "Staff of Withering",
       "src": "/assets/icons/item/staff-of-withering.webp",
-      "bytes": 1610,
-      "seed": 1780835326,
+      "bytes": 2584,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2742,8 +2566,10 @@
       "key": "staff-of-the-magi",
       "label": "Staff of the Magi",
       "src": "/assets/icons/item/staff-of-the-magi.webp",
-      "bytes": 2386,
-      "seed": 2124870668,
+      "bytes": 2408,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2752,8 +2578,10 @@
       "key": "staff-of-the-python",
       "label": "Staff of the Python",
       "src": "/assets/icons/item/staff-of-the-python.webp",
-      "bytes": 1958,
-      "seed": 1465608553,
+      "bytes": 2190,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2762,8 +2590,10 @@
       "key": "staff-of-the-woodlands",
       "label": "Staff of the Woodlands",
       "src": "/assets/icons/item/staff-of-the-woodlands.webp",
-      "bytes": 2836,
-      "seed": 1911065387,
+      "bytes": 2652,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2772,8 +2602,10 @@
       "key": "stone-of-controlling-earth-elementals",
       "label": "Stone of Controlling Earth Elementals",
       "src": "/assets/icons/item/stone-of-controlling-earth-elementals.webp",
-      "bytes": 1888,
-      "seed": 1685289495,
+      "bytes": 2868,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2782,8 +2614,10 @@
       "key": "sun-blade",
       "label": "Sun Blade",
       "src": "/assets/icons/item/sun-blade.webp",
-      "bytes": 2088,
-      "seed": 666138050,
+      "bytes": 2250,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2792,8 +2626,10 @@
       "key": "sword-of-life-stealing",
       "label": "Sword of Life Stealing",
       "src": "/assets/icons/item/sword-of-life-stealing.webp",
-      "bytes": 1916,
-      "seed": 1343945869,
+      "bytes": 2018,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2802,8 +2638,10 @@
       "key": "sword-of-sharpness",
       "label": "Sword of Sharpness",
       "src": "/assets/icons/item/sword-of-sharpness.webp",
-      "bytes": 2540,
-      "seed": 768913331,
+      "bytes": 2068,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2812,8 +2650,10 @@
       "key": "sword-of-wounding",
       "label": "Sword of Wounding",
       "src": "/assets/icons/item/sword-of-wounding.webp",
-      "bytes": 1600,
-      "seed": 1766155534,
+      "bytes": 2208,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2822,8 +2662,10 @@
       "key": "talisman-of-pure-good",
       "label": "Talisman of Pure Good",
       "src": "/assets/icons/item/talisman-of-pure-good.webp",
-      "bytes": 2352,
-      "seed": 1602019577,
+      "bytes": 4340,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2832,8 +2674,10 @@
       "key": "talisman-of-ultimate-evil",
       "label": "Talisman of Ultimate Evil",
       "src": "/assets/icons/item/talisman-of-ultimate-evil.webp",
-      "bytes": 2276,
-      "seed": 1994880261,
+      "bytes": 3666,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2842,8 +2686,10 @@
       "key": "talisman-of-the-sphere",
       "label": "Talisman of the Sphere",
       "src": "/assets/icons/item/talisman-of-the-sphere.webp",
-      "bytes": 2494,
-      "seed": 291363353,
+      "bytes": 3188,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2852,8 +2698,10 @@
       "key": "tome-of-leadership-and-influence",
       "label": "Tome of Leadership and Influence",
       "src": "/assets/icons/item/tome-of-leadership-and-influence.webp",
-      "bytes": 2466,
-      "seed": 1219107307,
+      "bytes": 3766,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2862,8 +2710,10 @@
       "key": "tome-of-understanding",
       "label": "Tome of Understanding",
       "src": "/assets/icons/item/tome-of-understanding.webp",
-      "bytes": 2050,
-      "seed": 275991016,
+      "bytes": 3738,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2872,8 +2722,10 @@
       "key": "trident-of-fish-command",
       "label": "Trident of Fish Command",
       "src": "/assets/icons/item/trident-of-fish-command.webp",
-      "bytes": 2312,
-      "seed": 1759352293,
+      "bytes": 2464,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2882,8 +2734,10 @@
       "key": "universal-solvent",
       "label": "Universal Solvent",
       "src": "/assets/icons/item/universal-solvent.webp",
-      "bytes": 2712,
-      "seed": 1125250366,
+      "bytes": 2720,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2892,8 +2746,10 @@
       "key": "vicious-weapon",
       "label": "Vicious Weapon",
       "src": "/assets/icons/item/vicious-weapon.webp",
-      "bytes": 2146,
-      "seed": 746053076,
+      "bytes": 2834,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2902,8 +2758,10 @@
       "key": "vorpal-sword",
       "label": "Vorpal Sword",
       "src": "/assets/icons/item/vorpal-sword.webp",
-      "bytes": 2596,
-      "seed": 1031952574,
+      "bytes": 2192,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2912,8 +2770,10 @@
       "key": "wand-of-binding",
       "label": "Wand of Binding",
       "src": "/assets/icons/item/wand-of-binding.webp",
-      "bytes": 1530,
-      "seed": 1395806352,
+      "bytes": 2524,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2922,8 +2782,10 @@
       "key": "wand-of-enemy-detection",
       "label": "Wand of Enemy Detection",
       "src": "/assets/icons/item/wand-of-enemy-detection.webp",
-      "bytes": 1852,
-      "seed": 1581231441,
+      "bytes": 2174,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2932,8 +2794,10 @@
       "key": "wand-of-fear",
       "label": "Wand of Fear",
       "src": "/assets/icons/item/wand-of-fear.webp",
-      "bytes": 1718,
-      "seed": 1419145844,
+      "bytes": 2174,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2942,8 +2806,10 @@
       "key": "wand-of-fireballs",
       "label": "Wand of Fireballs",
       "src": "/assets/icons/item/wand-of-fireballs.webp",
-      "bytes": 3290,
-      "seed": 32507757,
+      "bytes": 1998,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2952,8 +2818,10 @@
       "key": "wand-of-lightning-bolts",
       "label": "Wand of Lightning Bolts",
       "src": "/assets/icons/item/wand-of-lightning-bolts.webp",
-      "bytes": 3156,
-      "seed": 841917914,
+      "bytes": 2112,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2962,8 +2830,10 @@
       "key": "wand-of-magic-detection",
       "label": "Wand of Magic Detection",
       "src": "/assets/icons/item/wand-of-magic-detection.webp",
-      "bytes": 2636,
-      "seed": 1019262712,
+      "bytes": 2178,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2972,8 +2842,10 @@
       "key": "wand-of-magic-missiles",
       "label": "Wand of Magic Missiles",
       "src": "/assets/icons/item/wand-of-magic-missiles.webp",
-      "bytes": 1824,
-      "seed": 965531493,
+      "bytes": 2058,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2982,8 +2854,10 @@
       "key": "wand-of-paralysis",
       "label": "Wand of Paralysis",
       "src": "/assets/icons/item/wand-of-paralysis.webp",
-      "bytes": 2210,
-      "seed": 1606726176,
+      "bytes": 2064,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -2992,8 +2866,10 @@
       "key": "wand-of-polymorph",
       "label": "Wand of Polymorph",
       "src": "/assets/icons/item/wand-of-polymorph.webp",
-      "bytes": 1942,
-      "seed": 1601423027,
+      "bytes": 2122,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -3002,8 +2878,10 @@
       "key": "wand-of-secrets",
       "label": "Wand of Secrets",
       "src": "/assets/icons/item/wand-of-secrets.webp",
-      "bytes": 1982,
-      "seed": 402467171,
+      "bytes": 2566,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -3012,8 +2890,10 @@
       "key": "wand-of-web",
       "label": "Wand of Web",
       "src": "/assets/icons/item/wand-of-web.webp",
-      "bytes": 1794,
-      "seed": 1950564036,
+      "bytes": 3684,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -3022,8 +2902,10 @@
       "key": "wand-of-wonder",
       "label": "Wand of Wonder",
       "src": "/assets/icons/item/wand-of-wonder.webp",
-      "bytes": 1772,
-      "seed": 382160845,
+      "bytes": 2228,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -3032,8 +2914,10 @@
       "key": "wand-of-the-war-mage-1-2-or-3",
       "label": "Wand of the War Mage, +1, +2, or +3",
       "src": "/assets/icons/item/wand-of-the-war-mage-1-2-or-3.webp",
-      "bytes": 1794,
-      "seed": 1119911085,
+      "bytes": 1970,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -3042,8 +2926,10 @@
       "key": "weapon-1-2-or-3",
       "label": "Weapon, +1, +2, or +3",
       "src": "/assets/icons/item/weapon-1-2-or-3.webp",
-      "bytes": 1786,
-      "seed": 1225207366,
+      "bytes": 2204,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -3052,8 +2938,10 @@
       "key": "well-of-many-worlds",
       "label": "Well of Many Worlds",
       "src": "/assets/icons/item/well-of-many-worlds.webp",
-      "bytes": 2866,
-      "seed": 1135655055,
+      "bytes": 3340,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -3062,8 +2950,10 @@
       "key": "winged-boots",
       "label": "Winged Boots",
       "src": "/assets/icons/item/winged-boots.webp",
-      "bytes": 3024,
-      "seed": 1427272259,
+      "bytes": 7882,
+      "generator": "image_gen",
+      "width": 160,
+      "height": 160,
       "kind": "magic_item"
     },
     {
@@ -3072,8 +2962,10 @@
       "key": "wings-of-flying",
       "label": "Wings of Flying",
       "src": "/assets/icons/item/wings-of-flying.webp",
-      "bytes": 2178,
-      "seed": 1187929634,
+      "bytes": 4384,
+      "generator": "image_gen",
+      "width": 112,
+      "height": 112,
       "kind": "magic_item"
     },
     {
@@ -18266,7 +18158,7 @@
       "key": "weapon-maul",
       "label": "Maul",
       "src": "/assets/icons/action/weapon-maul.webp",
-      "bytes": 7896,
+      "bytes": 7428,
       "provenance": "docs/art/gear-revisions-2026-11-03.json"
     },
     {
@@ -18284,7 +18176,7 @@
       "key": "weapon-pike",
       "label": "Pike",
       "src": "/assets/icons/action/weapon-pike.webp",
-      "bytes": 5090,
+      "bytes": 5116,
       "provenance": "docs/art/gear-revisions-2026-11-03.json"
     },
     {
@@ -18491,7 +18383,7 @@
       "key": "gear-caltrops",
       "label": "Caltrops",
       "src": "/assets/icons/action/gear-caltrops.webp",
-      "bytes": 8392,
+      "bytes": 8064,
       "provenance": "docs/art/gear-revisions-2026-11-03.json"
     },
     {
@@ -20913,7 +20805,7 @@
       "key": "weapon-sword-cane",
       "label": "Sword Cane",
       "src": "/assets/icons/action/weapon-sword-cane.webp",
-      "bytes": 9434,
+      "bytes": 6036,
       "generator": "image_gen",
       "width": 256,
       "height": 128,
@@ -21707,7 +21599,7 @@
       "key": "cyberpunk-thieves-tools",
       "label": "Thieves' Tools",
       "src": "/assets/icons/item/cyberpunk-thieves-tools.webp",
-      "bytes": 6124,
+      "bytes": 6892,
       "generator": "image_gen",
       "width": 256,
       "height": 256,
@@ -21720,7 +21612,7 @@
       "key": "cyberpunk-gear-thieves-tools",
       "label": "Thieves' Tools",
       "src": "/assets/icons/action/cyberpunk-gear-thieves-tools.webp",
-      "bytes": 9512,
+      "bytes": 10918,
       "generator": "image_gen",
       "width": 256,
       "height": 128,
@@ -21732,7 +21624,7 @@
       "key": "dark-fantasy-thieves-tools",
       "label": "Thieves' Tools",
       "src": "/assets/icons/item/dark-fantasy-thieves-tools.webp",
-      "bytes": 8784,
+      "bytes": 5734,
       "generator": "image_gen",
       "width": 256,
       "height": 256,
@@ -21745,7 +21637,7 @@
       "key": "dark-fantasy-gear-thieves-tools",
       "label": "Thieves' Tools",
       "src": "/assets/icons/action/dark-fantasy-gear-thieves-tools.webp",
-      "bytes": 12732,
+      "bytes": 15366,
       "generator": "image_gen",
       "width": 256,
       "height": 128,
@@ -21757,7 +21649,7 @@
       "key": "horror-thieves-tools",
       "label": "Thieves' Tools",
       "src": "/assets/icons/item/horror-thieves-tools.webp",
-      "bytes": 7096,
+      "bytes": 6290,
       "generator": "image_gen",
       "width": 256,
       "height": 256,
@@ -21770,7 +21662,7 @@
       "key": "horror-gear-thieves-tools",
       "label": "Thieves' Tools",
       "src": "/assets/icons/action/horror-gear-thieves-tools.webp",
-      "bytes": 12168,
+      "bytes": 8042,
       "generator": "image_gen",
       "width": 256,
       "height": 128,
@@ -21807,7 +21699,7 @@
       "key": "post-apocalyptic-thieves-tools",
       "label": "Thieves' Tools",
       "src": "/assets/icons/item/post-apocalyptic-thieves-tools.webp",
-      "bytes": 8082,
+      "bytes": 6678,
       "generator": "image_gen",
       "width": 256,
       "height": 256,
@@ -21820,7 +21712,7 @@
       "key": "post-apocalyptic-gear-thieves-tools",
       "label": "Thieves' Tools",
       "src": "/assets/icons/action/post-apocalyptic-gear-thieves-tools.webp",
-      "bytes": 14222,
+      "bytes": 10490,
       "generator": "image_gen",
       "width": 256,
       "height": 128,
@@ -21832,7 +21724,7 @@
       "key": "steampunk-thieves-tools",
       "label": "Thieves' Tools",
       "src": "/assets/icons/item/steampunk-thieves-tools.webp",
-      "bytes": 8800,
+      "bytes": 6812,
       "generator": "image_gen",
       "width": 256,
       "height": 256,
@@ -21845,7 +21737,7 @@
       "key": "steampunk-gear-thieves-tools",
       "label": "Thieves' Tools",
       "src": "/assets/icons/action/steampunk-gear-thieves-tools.webp",
-      "bytes": 13362,
+      "bytes": 9900,
       "generator": "image_gen",
       "width": 256,
       "height": 128,
@@ -22907,7 +22799,7 @@
       "key": "cyberpunk-grappling-hook",
       "label": "Grappling Hook",
       "src": "/assets/icons/item/cyberpunk-grappling-hook.webp",
-      "bytes": 6104,
+      "bytes": 5260,
       "generator": "image_gen",
       "width": 256,
       "height": 256,
@@ -22920,7 +22812,7 @@
       "key": "cyberpunk-gear-grappling-hook",
       "label": "Grappling Hook",
       "src": "/assets/icons/action/cyberpunk-gear-grappling-hook.webp",
-      "bytes": 7718,
+      "bytes": 7806,
       "generator": "image_gen",
       "width": 256,
       "height": 128,
@@ -22932,7 +22824,7 @@
       "key": "steampunk-grappling-hook",
       "label": "Grappling Hook",
       "src": "/assets/icons/item/steampunk-grappling-hook.webp",
-      "bytes": 7958,
+      "bytes": 7006,
       "generator": "image_gen",
       "width": 256,
       "height": 256,
@@ -22945,7 +22837,7 @@
       "key": "steampunk-gear-grappling-hook",
       "label": "Grappling Hook",
       "src": "/assets/icons/action/steampunk-gear-grappling-hook.webp",
-      "bytes": 14600,
+      "bytes": 13520,
       "generator": "image_gen",
       "width": 256,
       "height": 128,
@@ -22957,7 +22849,7 @@
       "key": "post-apocalyptic-grappling-hook",
       "label": "Grappling Hook",
       "src": "/assets/icons/item/post-apocalyptic-grappling-hook.webp",
-      "bytes": 8422,
+      "bytes": 6526,
       "generator": "image_gen",
       "width": 256,
       "height": 256,
@@ -22970,7 +22862,7 @@
       "key": "post-apocalyptic-gear-grappling-hook",
       "label": "Grappling Hook",
       "src": "/assets/icons/action/post-apocalyptic-gear-grappling-hook.webp",
-      "bytes": 15268,
+      "bytes": 11910,
       "generator": "image_gen",
       "width": 256,
       "height": 128,
@@ -23057,7 +22949,7 @@
       "key": "mystery-dice-set",
       "label": "Dice Set",
       "src": "/assets/icons/item/mystery-dice-set.webp",
-      "bytes": 9346,
+      "bytes": 6988,
       "generator": "image_gen",
       "width": 256,
       "height": 256,
@@ -23070,7 +22962,7 @@
       "key": "mystery-gear-dice-set",
       "label": "Dice Set",
       "src": "/assets/icons/action/mystery-gear-dice-set.webp",
-      "bytes": 8928,
+      "bytes": 7908,
       "generator": "image_gen",
       "width": 256,
       "height": 128,
@@ -23082,7 +22974,7 @@
       "key": "steampunk-dice-set",
       "label": "Dice Set",
       "src": "/assets/icons/item/steampunk-dice-set.webp",
-      "bytes": 11294,
+      "bytes": 8592,
       "generator": "image_gen",
       "width": 256,
       "height": 256,
@@ -23095,7 +22987,7 @@
       "key": "steampunk-gear-dice-set",
       "label": "Dice Set",
       "src": "/assets/icons/action/steampunk-gear-dice-set.webp",
-      "bytes": 10018,
+      "bytes": 9074,
       "generator": "image_gen",
       "width": 256,
       "height": 128,
@@ -23107,7 +22999,7 @@
       "key": "post-apocalyptic-dice-set",
       "label": "Dice Set",
       "src": "/assets/icons/item/post-apocalyptic-dice-set.webp",
-      "bytes": 10240,
+      "bytes": 8708,
       "generator": "image_gen",
       "width": 256,
       "height": 256,
@@ -23120,7 +23012,7 @@
       "key": "post-apocalyptic-gear-dice-set",
       "label": "Dice Set",
       "src": "/assets/icons/action/post-apocalyptic-gear-dice-set.webp",
-      "bytes": 10540,
+      "bytes": 8890,
       "generator": "image_gen",
       "width": 256,
       "height": 128,
@@ -23630,7 +23522,7 @@
       "key": "gear-caltrops",
       "label": "Caltrops",
       "src": "/assets/icons/inventory/gear-caltrops.webp",
-      "bytes": 7038,
+      "bytes": 11524,
       "generator": "image_gen",
       "width": 256,
       "height": 256
@@ -24026,7 +23918,7 @@
       "key": "magic-headband",
       "label": "Headband",
       "src": "/assets/icons/inventory/magic-headband.webp",
-      "bytes": 15918,
+      "bytes": 12168,
       "generator": "image_gen",
       "width": 256,
       "height": 256
@@ -24070,7 +23962,7 @@
       "key": "magic-lantern",
       "label": "Lantern",
       "src": "/assets/icons/inventory/magic-lantern.webp",
-      "bytes": 5744,
+      "bytes": 17448,
       "generator": "image_gen",
       "width": 256,
       "height": 256
@@ -24202,7 +24094,7 @@
       "key": "magic-wand",
       "label": "Wand",
       "src": "/assets/icons/inventory/magic-wand.webp",
-      "bytes": 6510,
+      "bytes": 5350,
       "generator": "image_gen",
       "width": 256,
       "height": 256
@@ -24290,7 +24182,7 @@
       "key": "weapon-greataxe",
       "label": "Greataxe",
       "src": "/assets/icons/inventory/weapon-greataxe.webp",
-      "bytes": 15982,
+      "bytes": 12634,
       "generator": "image_gen",
       "width": 256,
       "height": 256
@@ -24312,7 +24204,7 @@
       "key": "weapon-greatsword",
       "label": "Greatsword",
       "src": "/assets/icons/inventory/weapon-greatsword.webp",
-      "bytes": 5762,
+      "bytes": 6626,
       "generator": "image_gen",
       "width": 256,
       "height": 256
@@ -24345,7 +24237,7 @@
       "key": "weapon-handaxe",
       "label": "Handaxe",
       "src": "/assets/icons/inventory/weapon-handaxe.webp",
-      "bytes": 8484,
+      "bytes": 10250,
       "generator": "image_gen",
       "width": 256,
       "height": 256
@@ -24422,7 +24314,7 @@
       "key": "weapon-longsword",
       "label": "Longsword",
       "src": "/assets/icons/inventory/weapon-longsword.webp",
-      "bytes": 8628,
+      "bytes": 8040,
       "generator": "image_gen",
       "width": 256,
       "height": 256
@@ -24433,7 +24325,7 @@
       "key": "weapon-mace",
       "label": "Mace",
       "src": "/assets/icons/inventory/weapon-mace.webp",
-      "bytes": 10884,
+      "bytes": 9474,
       "generator": "image_gen",
       "width": 256,
       "height": 256
@@ -24444,7 +24336,7 @@
       "key": "weapon-maul",
       "label": "Maul",
       "src": "/assets/icons/inventory/weapon-maul.webp",
-      "bytes": 6572,
+      "bytes": 7292,
       "generator": "image_gen",
       "width": 256,
       "height": 256
@@ -24477,7 +24369,7 @@
       "key": "weapon-pike",
       "label": "Pike",
       "src": "/assets/icons/inventory/weapon-pike.webp",
-      "bytes": 4000,
+      "bytes": 4156,
       "generator": "image_gen",
       "width": 256,
       "height": 256
@@ -24741,7 +24633,7 @@
       "key": "gear-abacus",
       "label": "Abacus",
       "src": "/assets/icons/inventory/gear-abacus.webp",
-      "bytes": 17872,
+      "bytes": 18026,
       "generator": "image_gen",
       "width": 256,
       "height": 256
@@ -24818,7 +24710,7 @@
       "key": "gear-bell",
       "label": "Bell",
       "src": "/assets/icons/inventory/gear-bell.webp",
-      "bytes": 7056,
+      "bytes": 9868,
       "generator": "image_gen",
       "width": 256,
       "height": 256
@@ -25258,7 +25150,7 @@
       "key": "gear-flute",
       "label": "Flute",
       "src": "/assets/icons/inventory/gear-flute.webp",
-      "bytes": 5274,
+      "bytes": 5708,
       "generator": "image_gen",
       "width": 256,
       "height": 256

@@ -9,7 +9,7 @@ import { isPrivateBackendHost } from "@/lib/backend-host";
 import { openAiSpeechConfig } from "@/lib/openai-images";
 import { paidAiAllowedNow, paidAiRefusal } from "@/lib/shared-host";
 import { encodeWav } from "@/lib/speech-wav";
-import { whisperModelFor, whisperUrl } from "@/lib/stt";
+import { whisperDoor, whisperModelFor, whisperUrl } from "@/lib/stt";
 import { currentSttBackend } from "@/lib/stt-backend";
 import { sessionSpeechModel, transcribeBuiltin } from "@/lib/stt-builtin";
 import type { SttBackend } from "@/lib/stt-logic";
@@ -73,7 +73,7 @@ export async function sessionEngine(): Promise<SessionEngine | null> {
       concurrency: 2,
       transcribe: async (samples, language) => {
         recordUsage({ kind: "stt", role: "session", backend: "whisper", paid: false, units: 1 });
-        return postWav(`${base}/v1/audio/transcriptions`, samples, model, language);
+        return postWav(whisperDoor(base), samples, model, language);
       },
     };
   }

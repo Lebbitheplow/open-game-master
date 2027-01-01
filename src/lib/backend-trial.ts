@@ -23,7 +23,8 @@ import { extractToolCalls, salvageXmlToolCalls, type ParsedToolCall } from "@/li
 import { stripToolText } from "@/lib/dm/tool-text";
 import { shopTools } from "@/lib/dm/shop-tools";
 import { socialTools } from "@/lib/dm/social-tools";
-import { compactTool, type ToolDefLike } from "@/lib/dm/tool-profiles";
+import { storytellerHasReaders } from "@/lib/dm/fight-placement";
+import { compactTool, withoutPlacementFields, type ToolDefLike } from "@/lib/dm/tool-profiles";
 import { worldTools } from "@/lib/dm/world-tools";
 import { storyContextTokens, type ChatMessage, type UpstreamResult } from "@/lib/model-client";
 import { extractReplyText, extractStoryText } from "@/lib/story-prompt";
@@ -105,8 +106,9 @@ export function trialShape(settings: StorySettings): TrialShape {
           ...restTools,
           handleItemTool,
         ];
+  const offered = storytellerHasReaders(settings) ? set.map(withoutPlacementFields) : set;
   return {
-    tools: tuning.toolProfile === "compact" ? set.map(compactTool) : set,
+    tools: tuning.toolProfile === "compact" ? offered.map(compactTool) : offered,
     rules: tuning.briefRules ? dmSystemText(false, BRIEF_CONTEXT) : DM_SYSTEM,
     tuning,
   };

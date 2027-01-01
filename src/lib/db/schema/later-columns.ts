@@ -4,6 +4,7 @@ import type { SqliteDatabase } from "@/lib/db/driver";
 import { repairFeatSpellMisreadings } from "@/lib/db/feat-spell-repair";
 import { backfillNpcHeard } from "@/lib/db/npc-heard-backfill";
 import { repairSkewedPersonalities } from "@/lib/db/npc-personality-repair";
+import { tellPrivateEntries } from "@/lib/db/private-entry-provenance";
 import { backfillPrivateFavour } from "@/lib/db/private-favour-backfill";
 import { backfillNpcMet, backfillWorkshopLinks } from "@/lib/db/schema/backfills";
 import { columnAdder } from "@/lib/db/schema/columns";
@@ -173,6 +174,16 @@ export function addLaterColumns(db: SqliteDatabase) {
     db.transaction(() => {
       repairFeatSpellMisreadings(db);
       db.prepare(`INSERT INTO app_settings (key, value_json, updated_at) VALUES (?, ?, ?)`).run("feat_spell_repair_done", "true", new Date().toISOString());
+    })();
+  }
+  // Creatures and items imported from a published book before entries kept
+  // where they came from say it now (src/lib/db/private-entry-provenance.ts).
+  // One pass, guarded by a marker: later marks are told as they are made.
+  const privateEntryMarker = db.prepare(`SELECT key FROM app_settings WHERE key = 'private_entries_told'`).get();
+  if (!privateEntryMarker) {
+    db.transaction(() => {
+      tellPrivateEntries(db);
+      db.prepare(`INSERT INTO app_settings (key, value_json, updated_at) VALUES (?, ?, ?)`).run("private_entries_told", "true", new Date().toISOString());
     })();
   }
 }

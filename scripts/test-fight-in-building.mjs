@@ -13,7 +13,7 @@ const { test, finish } = suite("test-fight-in-building");
 
 const { BUILDING_SIDES, MAX_OPENINGS, buildingSkin, drawBuilding, holdsBuilding } = await import("../src/lib/battlemap/building.ts");
 const { sceneSkin } = await import("../src/lib/battlemap/skins.ts");
-const { CLOSE_OPENING_TILES, fnv1a, generateBattleMap, sceneTheme, tilesBetweenSides } = await import("../src/lib/battlemap/generate.ts");
+const { boardForOpening, CLOSE_OPENING_TILES, fnv1a, generateBattleMap, sceneTheme, tilesBetweenSides } = await import("../src/lib/battlemap/generate.ts");
 const { TERRAIN, blocksMove, blocksMoveFor, blocksSight, moveCost, tileIndex } = await import("../src/lib/battlemap/types.ts");
 const { footprintTiles } = await import("../src/lib/battlemap/footprint.ts");
 const { findPath } = await import("../src/lib/battlemap/movement.ts");
@@ -22,6 +22,8 @@ const { sceneIds } = await import("../src/lib/ambience/catalog.ts");
 const { getBattleMapForEncounter, listTokens } = await import("../src/lib/db/battle-maps.ts");
 const { endEncounter, getActiveEncounter } = await import("../src/lib/db/encounters.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
+const { handleNpcState } = await import("../src/lib/dm/npc-state-tools.ts");
+const { upsertNpc } = await import("../src/lib/db/npcs.ts");
 const { startEncounterTool } = await import("../src/lib/dm/encounter-tool-defs.ts");
 const { compactTool } = await import("../src/lib/dm/tool-profiles.ts");
 const { adjudication } = await import("../src/lib/dm/invoke-catalog.ts");
@@ -377,7 +379,8 @@ await test("start_encounter with no building draws what the generator drew, with
   const result = await open({});
   assert.equal(result.ok, true, result.error);
   const { map } = boardNow();
-  const drawn = generateBattleMap({ seed: map.seed, scene: null, pcCount: 4, enemyCount: 3 });
+  const board = boardForOpening("field", {});
+  const drawn = generateBattleMap({ seed: map.seed, width: board.width, height: board.height, scene: null, pcCount: 4, enemyCount: 3, enemyDistanceTiles: board.tiles });
   assert.equal(map.terrain, drawn.terrain);
   assert.deepEqual(map.skin.bind, {});
   assert.equal(result.result.building, undefined);
@@ -496,6 +499,65 @@ await test("a place that is itself indoors gets its building on open ground", as
   assert.match(result.result.building, /inside a building/);
   close();
   setLocationLinks(getCurrentLocation(world.campaignId).id, { ambience: null });
+});
+
+// Issue 1787: a hero and a companion were in a mill, another companion and
+// the foe outside it, and everyone was put in one room and struck through
+// its walls.
+await test("those of the party who are outside stand on the enemies' side of the walls, on their own open squares, across seeds, sides and sizes", () => {
+  for (const seed of SEEDS) {
+    for (const enemySide of BUILDING_SIDES) {
+      for (const [party, outside, foes] of [[2, [1], [1]], [1, [1, 2], [1, 1, 2]], [6, [1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1]], [2, [3], [3, 1]]]) {
+        const base = generateBattleMap({ seed, scene: null, pcCount: party, enemyCount: foes.length });
+        const map = drawBuilding(base, { plan: { enemySide, openings: 1 }, seed, pcCount: party, enemyFootprints: foes, outsideFootprints: outside });
+        const label = `seed ${seed} ${enemySide} ${party}+${outside.length}`;
+        assertBuilding(map, enemySide, 1, party, foes, label);
+        assert.equal(map.outsideSpawns.length, outside.length, `${label}\n${board(map)}`);
+        const held = new Set([...map.enemySpawns.flatMap((spot, index) => footprintTiles(spot, foes[index]))].map((tile) => tileIndex(map.width, tile.x, tile.y)));
+        map.outsideSpawns.forEach((spot, index) => {
+          for (const tile of footprintTiles(spot, outside[index])) {
+            const at = tileIndex(map.width, tile.x, tile.y);
+            const { x0, y0, x1, y1 } = map.building;
+            assert.ok(tile.x < x0 || tile.x > x1 || tile.y < y0 || tile.y > y1, `${label}: in the house\n${board(map)}`);
+            assert.ok(!blocksMove(map.terrain[at]) && !held.has(at), `${label}: no ground of their own at ${tile.x},${tile.y}\n${board(map)}`);
+            held.add(at);
+          }
+        });
+      }
+    }
+  }
+});
+
+await test("start_encounter takes who is outside, a hero or an NPC of the party's side, and says so; the wall is between them and those inside", async () => {
+  const scout = world.addHero({ name: "Wren Ashe" });
+  upsertNpc({ campaignId: world.campaignId, name: "Old Harl", location: getCurrentLocation(world.campaignId)?.name ?? "" });
+  assert.ok(handleNpcState(world.campaign(), JSON.stringify({ name: "Old Harl", withParty: true })).ok);
+  const result = await open({ building: { enemySide: "south", openings: 1, outside: ["Wren Ashe", "Harl"] } });
+  assert.equal(result.ok, true, result.error);
+  assert.match(result.result.building, /Wren Ashe and Old Harl stand outside with the enemies/);
+  const { map, pcs, foes } = boardNow();
+  const lines = board(map).split("\n");
+  const walled = (token) => {
+    // In the house: a wall or an opening of it on every side.
+    const row = lines[token.y];
+    const column = lines.map((line) => line[token.x]).join("");
+    const shut = (text, at) => /[#+]/.test(text.slice(1, at)) && /[#+]/.test(text.slice(at + 1, -1));
+    return shut(row, token.x) && shut(column, token.y);
+  };
+  const outsiders = [pcs.find((pc) => pc.refId === scout.id), foes.find((token) => token.name === "Old Harl")];
+  for (const token of outsiders) {
+    assert.ok(token && !walled(token), `${token?.name} is in the house\n${board(map)}`);
+  }
+  const inside = pcs.filter((pc) => pc.refId !== scout.id);
+  assert.ok(inside.length && inside.every(walled), board(map));
+  close();
+  // Named outside and nobody left within: a fight in the open.
+  const all = await open({ building: { enemySide: "south", outside: world.sheets().map((sheet) => sheet.name) } });
+  assert.match(all.error, /nobody is in the building/);
+  const nobody = await open({ building: { enemySide: "south", outside: ["Stranger"] } });
+  assert.match(nobody.error, /"Stranger"/);
+  assert.equal(getActiveEncounter(world.campaignId), null);
+  handleNpcState(world.campaign(), JSON.stringify({ name: "Old Harl", withParty: false }));
 });
 
 await test("someone absent is not drawn in the building, and stands on a free tile when they arrive", async () => {

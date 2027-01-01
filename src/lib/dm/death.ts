@@ -1,3 +1,4 @@
+import { LUCK_SPEND } from "@/lib/dm/roll-riders";
 import { roadRageWakes } from "@/lib/dm/genre-gb-road-rage";
 import { WITNESSED } from "@/lib/dm/vitals-logic";
 import type { ConditionMetaMap } from "@/lib/dm/condition-logic";
@@ -24,6 +25,7 @@ import { conditionDeathSaveAdvantage } from "@/lib/srd/condition-effect-queries"
 import { horrorDeathSaveAdvantage } from "@/lib/srd/genre-a-horror-holds";
 import { resolveRollExpression, type RollArgs } from "@/lib/dm/rolls";
 import { heldDieWaits, rollExtrasFor, settleHeldDie, spendRollCarriers } from "@/lib/dm/forced-save";
+import { settleRows } from "@/lib/dm/after-roll-settle";
 import { rollCharacterD20 } from "@/lib/dm/character-roll";
 import {
   downConditions,
@@ -444,8 +446,15 @@ export function rollDeathSave(campaign: Campaign, characterId: string, turnId: s
     expression: resolved.expression,
     parts: deathSaveParts([]),
     dc: 10,
-    // A held die is added only to a death save it turns into a success.
-    settle: (thrown) => (waits ? settleHeldDie(campaign.id, sheet.id, thrown, 10, true) : thrown),
+    // A held die is added only to a death save it turns into a success, and
+    // then what a seat with no card holds for any failed save (Favored by the
+    // Gods), which a player's own card offers here too. No die added on a
+    // natural 1: two failures, whatever is added.
+    settle: (thrown) => {
+      const withDie = waits ? settleHeldDie(campaign.id, sheet.id, thrown, 10, true) : thrown;
+      // On a natural 1 the settle takes only what replaces the die (Lucky, Chronal Shift).
+      return settleRows(campaign, sheet, withDie, { kind: "saving_throw", dc: 10, death: true, luckRode: resolved.spendInspiration?.split("|").includes(LUCK_SPEND) === true });
+    },
   });
   // What the save spent (an inspiration die, a luck point) is gone from the
   // stored sheet. The writes below start from it: from the copy read before

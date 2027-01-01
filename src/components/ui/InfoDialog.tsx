@@ -1,6 +1,6 @@
 "use client";
 
-import { hasPublicationCatalog } from "@/lib/content/publication-locales";
+import { hasPublicationKind } from "@/lib/content/publication-locales";
 import { readingField, contentReadingData } from "@/lib/content/published-reading-logic";
 import { scopeQuery, useContentScope } from "@/lib/content-scope";
 import { MakeItYours, useCopyOffer } from "@/components/MakeItYours";
@@ -633,7 +633,7 @@ export function InfoBody({
       ) : null}
       <div className={cn("space-y-2 leading-relaxed text-stone-400", large ? "text-base" : "text-sm")}>
         {note ? <div className="rounded border border-amber-300/20 bg-amber-300/5 px-2.5 py-1.5 text-stone-300">{renderRules(note)}</div> : null}
-        {reference && reference.kind !== "items" && hasPublicationCatalog(t.locale) ? (
+        {reference && reference.kind !== "items" && hasPublicationKind(t.locale, reference.kind) ? (
           <ContentBody reference={reference} fallbackText={text} />
         ) : text?.trim() ? (
           renderRules(text)

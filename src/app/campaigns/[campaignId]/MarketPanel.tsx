@@ -11,8 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
 import { InfoDialog } from "@/components/ui/InfoDialog";
 import { contentSlug } from "@/lib/help";
-import { cardArtwork } from "@/lib/battlemap/card-art";
-import { useEquipmentGenre } from "@/components/ui/EquipmentArtProvider";
+import { inventoryItemIcon, stockItemIcon } from "@/lib/inventory-art-logic";
 import { cn } from "@/lib/cn";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { formatCopper, formatPrice } from "@/lib/srd/currency";
@@ -22,7 +21,8 @@ import type { StockLine } from "@/lib/dm/shop-logic";
 import type { MarketRequest } from "@/lib/dm/table-tabs";
 import { GameTerm } from "@/components/ui/GameTerm";
 import { useTourPrepare } from "@/lib/tours/prepare";
-import { useT } from "@/lib/locale";
+import { useLocale, useT } from "@/lib/locale";
+import { armorDisplayLabel } from "@/lib/srd/item-row";
 import { StarterPicker } from "@/app/workshop/StarterPicker";
 import { shopStarterOf } from "@/lib/workshop/starters/saved-logic";
 
@@ -38,7 +38,7 @@ import { shopStarterOf } from "@/lib/workshop/starters/saved-logic";
 
 // forRank: goods a faction sells only to holders of a rank (src/lib/dm/
 // faction-standing.ts), named by that rank; its supply never runs out.
-type StockView = { itemName: string; qty: number; priceCp: number; askingCp: number; note: string; forRank?: string };
+type StockView = StockLine & { askingCp: number; forRank?: string };
 type ShopView = {
   id: string;
   name: string;
@@ -151,8 +151,10 @@ export function MarketPanel({
   // Puts an action in the composer, for a sale only the DM can price.
   onAskKeeper?: (text: string) => void;
 }) {
-  const genre = useEquipmentGenre();
   const t = useT();
+  const locale = useLocale();
+  const shelfLabel = (line: Pick<StockLine, "itemName" | "srdName">) => locale === "en"
+    ? armorDisplayLabel({ name: line.itemName, srdName: line.srdName }) : line.itemName;
   const [shops, setShops] = useState<ShopView[] | null>(null);
   const [here, setHere] = useState<{ id: string; name: string; apart?: boolean } | null>(null);
   const [places, setPlaces] = useState<Named[]>([]);
@@ -357,11 +359,11 @@ export function MarketPanel({
         <InfoDialog
           open
           onOpenChange={(open) => !open && setDetails(null)}
-          title={details.itemName}
+          title={shelfLabel(details)}
           meta={t("{price} here, {qty} on the shelf", { price: formatPrice(details.askingCp), qty: details.qty })}
           note={details.note || undefined}
           reference={{ kind: "items", slug: contentSlug(details.itemName), name: details.itemName }}
-          icon={cardArtwork({ kind: "item", key: details.itemName, family: "item-gear" }, genre)}
+          icon={stockItemIcon(details)}
         />
       ) : null}
       <SectionHead
@@ -429,7 +431,7 @@ export function MarketPanel({
             ) : null}
             {draft.stock ? (
               <p className="live-in basis-full text-xs leading-relaxed text-stone-400">
-                {t("On its shelf: {items}.", { items: draft.stock.map((line) => `${line.itemName} (${formatPrice(line.priceCp)})`).join(", ") })}
+                {t("On its shelf: {items}.", { items: draft.stock.map((line) => `${shelfLabel(line)} (${formatPrice(line.priceCp)})`).join(", ") })}
               </p>
             ) : (
             <SettingToggle on={draft.stockFromPack} onToggle={() => setDraft({ ...draft, stockFromPack: !draft.stockFromPack })}>
@@ -580,12 +582,13 @@ export function MarketPanel({
             <ul className="stagger-up grid grid-cols-2 gap-1.5 @lg:grid-cols-3">
               {[...shop.stock, ...(shop.rankStock ?? [])].map((line) => {
                 const buying = busy === `${shop.id}:buy:${line.itemName}`;
+                const label = shelfLabel(line);
                 const cannotBuy = Boolean(busy) || purse < line.askingCp;
                 return (
                   <ContextMenu
                     as="li"
                     key={line.itemName}
-                    label={line.itemName}
+                    label={label}
                     items={[
                       { id: "details", label: t("Details"), glyph: "system-rules", onSelect: () => setDetails(line) },
                       ...(trades ? [{ id: "buy", label: t("Buy for {price}", { price: formatPrice(line.askingCp) }), glyph: coinGlyph(line.askingCp), disabled: cannotBuy, onSelect: () => void counter(shop, "buy", line.itemName) }] : []),
@@ -595,11 +598,11 @@ export function MarketPanel({
                     <button
                       type="button"
                       onClick={() => setDetails(line)}
-                      aria-label={t("Details of {item}", { item: line.itemName })}
+                      aria-label={t("Details of {item}", { item: label })}
                       className="pk-tap flex min-w-0 items-center gap-1.5 rounded text-left text-xs text-stone-200 hover:text-amber-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                     >
-                      <GameIcon icon={{ kind: "item", key: line.itemName, family: "item-gear" }} size="size-7" />
-                      <span className="truncate">{line.itemName}</span>
+                      <GameIcon icon={stockItemIcon(line)} size="size-8" />
+                      <span className="truncate">{label}</span>
                       <Info aria-hidden className="size-3.5 shrink-0 text-stone-500" />
                     </button>
                     <span className="mt-1.5 flex flex-wrap items-center justify-between gap-1">
@@ -635,8 +638,8 @@ export function MarketPanel({
                   {mySheet.equipment.map((item) => (
                     <li key={item.name}>
                       <KitButton disabled={Boolean(busy)} onClick={() => void counter(shop, "sell", item.name)}>
-                        <GameIcon icon={{ kind: "item", key: item.name, family: "item-gear" }} size="size-4" />
-                        {item.name}
+                        <GameIcon icon={inventoryItemIcon(item)} size="size-8" />
+                        {locale === "en" ? armorDisplayLabel(item) : item.name}
                         {item.qty > 1 ? ` x${item.qty}` : ""}
                       </KitButton>
                     </li>

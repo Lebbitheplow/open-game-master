@@ -9,7 +9,7 @@
 // sparks, a private message, a companion's leaving) and the rules a small
 // window is packed with. The prompt sent ahead passes none of it: the part
 // of a prompt it sends is read from the table alone, whatever was last said.
-import { skyOverParty } from "@/lib/dm/place-light";
+import { heroesInTheDark, lightOverParty, skyOverParty } from "@/lib/dm/place-light";
 import { placeRealms, realmScope, settingHere } from "@/lib/realms/realm-here";
 import { inRealm } from "@/lib/realms/realm-scope-logic";
 import { awayFrom, realmLineFor } from "@/lib/realms/realm-prompt";
@@ -72,6 +72,7 @@ import { factionsBlockFor } from "@/lib/dm/faction-attention";
 import { suggestEnemies } from "@/lib/bestiary";
 import { dmTurnToolTokens, dmTurnTuning, measureTurnTools, turnToolsCounted } from "@/lib/dm/turn-tools";
 import { directCards } from "@/lib/dm/turn-cards";
+import { sceneNotesFor } from "@/lib/dm/scene-notes";
 import { loadContext, recentRollsShown, type TurnContext } from "@/lib/dm/turn-context";
 import { buildEncounterState } from "@/lib/dm/turn-encounter-state";
 import { isStageEnabled } from "@/lib/dm/stages";
@@ -276,11 +277,14 @@ export function turnPromptState(campaign: Campaign, history: CampaignMessage[], 
           placeLines: placeStateLinesFor(campaignId),
           // Under ground or under a roof, for the sky line (place-light.ts).
           skyOver: skyOverParty(campaignId),
+          light: lightOverParty(campaignId),
+          inTheDark: heroesInTheDark(campaignId),
         }
       : null,
     ...(scope !== null ? { setting: settingHere(campaign) } : {}),
     recentPlayerLine: [...history].reverse().find((message) => message.authorType === "player")?.content.slice(0, 400) ?? "",
     npcMomentText,
+    sceneNotes: said.encounter || oocOnly ? "" : sceneNotesFor(campaignId, history, [campaign.scene, npcMomentText].filter(Boolean).join("\n")),
     namedRulesBlock: namedRulesBlock(campaign, context.sheets, history, { compact: Boolean(said.ruleContext) }),
     // Only this realm's places on a table of several: the GM is not
     // reminded of a harbour an ocean away as somewhere to walk to.

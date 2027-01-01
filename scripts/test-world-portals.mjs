@@ -262,11 +262,11 @@ test("the cover is the draft's, not a constant", () => {
   assert.equal(sheet.title, "Curse of the Ash Kingdom");
   assert.equal(sheet.theme, GENRE_PRESETS[0].defaultTheme);
   assert.equal(sheet.difficulty, "Deadly");
-  assert.equal(sheet.stampSub, "6-8 acts");
+  assert.equal(sheet.stampSub, "to level 20");
   assert.equal(sheet.party, "3 players · level 7");
   assert.equal(sheet.dice, "Physical dice allowed");
   assert.equal(sheet.setting, "High fantasy");
-  assert.deepEqual(sheet.chips, ["temperate sky", "epic · 6-8 acts"]);
+  assert.deepEqual(sheet.chips, ["temperate sky", "epic · to level 20"]);
 });
 
 test("the cover keeps the old read-back wording for solo, packs and a human narrator", () => {

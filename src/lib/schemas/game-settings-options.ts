@@ -40,9 +40,9 @@ export type CampaignLengthSetting = (typeof CAMPAIGN_LENGTHS)[number];
 
 // Shared by the create dialog and the lobby settings panel.
 export const CAMPAIGN_LENGTH_LABELS: Record<CampaignLengthSetting, string> = {
-  short: "Short (3 acts, a focused adventure)",
-  standard: "Standard (4-5 acts)",
-  epic: "Epic (6-8 acts, a sprawling saga)",
+  short: "Short (3 acts, about 3 levels, a few sessions)",
+  standard: "Standard (5-6 acts, about 5 levels, 6 to 10 sessions)",
+  epic: "Epic (one long quest to level 20, dozens of sessions)",
 };
 
 export const COMPANION_SETTINGS = ["auto", "full", "guests", "off"] as const;

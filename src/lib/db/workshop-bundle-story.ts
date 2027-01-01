@@ -21,9 +21,17 @@ type IndexOf = (id: string) => number | null;
 export function storyForBundle(
   workshopId: string,
   index: { beat: IndexOf; npc: IndexOf; location: IndexOf; faction: IndexOf },
-): Pick<WorkshopBundle, "clues" | "clocks"> {
+  // Part of a workshop (src/lib/book/book-pick-logic.ts), or null for all.
+  picks: ((kind: "clock" | "secret", id: string) => boolean) | null = null,
+): Pick<WorkshopBundle, "clues" | "clocks"> & { clockIds: string[] } {
   const secrets = new Set([...secretsIn(workshopId).keys(), ...listBeats(workshopId).map((beat) => beat.links.secretId)]);
-  const clues = listStoryClues(workshopId).map((clue) => ({
+  // A clue goes with the secret it reveals; one that reveals nothing yet goes
+  // with whoever or whatever it points at.
+  const clueKept = (clue: ReturnType<typeof listStoryClues>[number]) =>
+    clue.revelationId
+      ? index.beat(clue.revelationId) !== null || Boolean(picks?.("secret", clue.revelationId))
+      : Boolean(clue.target && clue.target.kind !== "item" && index[clue.target.kind](clue.target.id) !== null);
+  const clues = listStoryClues(workshopId).filter((clue) => !picks || clueKept(clue)).map((clue) => ({
     revelation: clue.revelationId ? index.beat(clue.revelationId) : null,
     ...(secrets.has(clue.revelationId) ? { secret: clue.revelationId } : {}),
     text: clue.text,
@@ -35,7 +43,8 @@ export function storyForBundle(
         }
       : null,
   }));
-  const clocks = listStoryClocks(workshopId).map((clock) => ({
+  const clockRows = listStoryClocks(workshopId).filter((clock) => !picks || picks("clock", clock.id));
+  const clocks = clockRows.map((clock) => ({
     name: clock.name,
     segments: clock.segments,
     filled: clock.filled,
@@ -50,7 +59,7 @@ export function storyForBundle(
     // the same in the workshop that opens the bundle.
     ...(clock.placeEffect ? { placeEffect: clock.placeEffect } : {}),
   }));
-  return { clues, clocks };
+  return { clues, clocks, clockIds: clockRows.map((clock) => clock.id) };
 }
 
 // In: each index read back through the ids the import gave the rows. A pick

@@ -17,6 +17,7 @@ import { FORGE_APPLY } from "@/lib/worldforge/forge-reading";
 import { appendLine } from "@/lib/worldforge/session-proposals-logic";
 import { accountInRow } from "@/lib/worldforge/account";
 import { companyOf, companyTacticsOf } from "@/lib/worldforge/company";
+import { standingSaved } from "@/lib/world/standing-logic";
 import { sayOf } from "@/lib/worldforge/say";
 import { firstSentence, readWorldForge, writeWorldForge, type ExportRecord, type WorldImport } from "@/lib/worldforge/format";
 import { GOD_TYPE_ID, LIMITS, LINK_LABELS, isPlaceBinding, newId, parseRef, readEntry, refOf, remapDoc, settleGodName, withoutTableMarks, type Binding, type Entry, type PlaceBindingKind, type WorldDoc, type WorldType } from "@/lib/worldforge/model";
@@ -733,7 +734,11 @@ export function applyForge(campaignId: string, input: { entities: unknown; links
       continue;
     }
     known.add(`${from}|${to}|${label}`);
-    doc.links.push({ id: newId("l"), from, to, label: label!, veracity: "known", oneway: false, rank: "" });
+    // A new word between two groups ends the old one, as in the link editor:
+    // kept beside it, "allied with" taken from a session would lose to the
+    // "enemy of" it replaces (src/lib/world/standing-logic.ts standingTies).
+    const link = { id: newId("l"), from, to, label: label!, veracity: "known" as const, oneway: false, rank: "" };
+    doc.links = standingSaved([...doc.links, link], link);
     linked += 1;
   }
   const stubNames = new Set(doc.stubs.map((stub) => textKey(stub.name)));

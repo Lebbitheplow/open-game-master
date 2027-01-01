@@ -15,7 +15,7 @@ register("./lib/register-jsx.mjs", import.meta.url);
 const lines = await import("../src/lib/i18n/table-note-lines.ts");
 const { tableNoteLine, tableNoteClauses, TABLE_SENTENCES, SHORT_TABLE_SENTENCES, PART_DOES, OBJECT_DOES, WHOLE_NOTES, TEST_SENTENCES, TABLE_PHRASES } = lines;
 // The chat's readers, installed as a language's catalog installs them.
-await import("../src/lib/i18n/line-tables.ts");
+await import("../src/lib/i18n/line-readers-install.ts");
 const { inMetres, readsMetres } = await import("../src/lib/i18n/distance.ts");
 const { translate, installCatalog } = await import("../src/lib/i18n/translate.ts");
 const { pluralOf } = await import("../src/lib/messages-logic.ts");
@@ -32,6 +32,7 @@ const { helpLine } = await import("../src/lib/dm/help-claim-logic.ts");
 const { failLine } = await import("../src/lib/dm/long-casting-logic.ts");
 const { describeMount } = await import("../src/lib/srd/mounts.ts");
 const { featureWord } = await import("../src/lib/i18n/turn-note-lines.ts");
+const { SWING_REASONS } = await import("../src/lib/i18n/turn-lines.ts");
 const { translateSystemNote } = await import("../src/app/campaigns/[campaignId]/MessageParts.tsx");
 
 const LOCALES = ["fr", "es", "de", "zh", "tr", "ru"];
@@ -266,9 +267,11 @@ test("the engine still writes the words of every sentence", () => {
 });
 
 const strike = (swings, over = {}) => attackLine({ name: "Goblin 1", target: "Bram", attack: "Scimitar", vsAc: 15, fell: false, swings, ...over });
-const HIT = "{enemy} attacks {target} with {weapon} ({roll} vs AC {ac}: {outcome} for {dmg}).";
-const MISS = "{enemy} attacks {target} with {weapon} ({roll} vs AC {ac}: {outcome}).";
+const HIT = "{roll} vs AC {ac}: {outcome} for {dmg}";
+const MISS = "{roll} vs AC {ac}: {outcome}";
 const MANY = "{enemy} attacks {target} with {weapon} ({swings}).";
+// The attack with one swing in its bracket.
+const one = (locale, swing, { roll, ac, outcome, dmg, ...who }) => expected(locale, MANY, { ...who, swings: expected(locale, swing, { roll, ac, outcome, dmg }) });
 const actionName = (name, locale) => {
   const action = contentName("actions", name, locale);
   return action === name ? contentName("items", name, locale) : action;
@@ -279,11 +282,11 @@ test("an enemy's blows read whole: hit, missed, critical, on a duplicate, not ma
     const t = tFor(locale);
     const base = { enemy: "Goblin 1", target: "Bram", weapon: actionName("Scimitar", locale), ac: 15 };
     const reads = (raw, want) => assert.equal(translateSystemNote(t, raw), want, `${locale}: ${raw}`);
-    reads(strike([{ rolled: 9 }]), expected(locale, MISS, { ...base, roll: 9, outcome: translate(locale, "MISS") }));
-    reads(strike([{ rolled: 18, hit: true, damage: 6 }]), expected(locale, HIT, { ...base, roll: 18, outcome: translate(locale, "HIT"), dmg: 6 }));
+    reads(strike([{ rolled: 9 }]), one(locale, MISS, { ...base, roll: 9, outcome: translate(locale, "MISS") }));
+    reads(strike([{ rolled: 18, hit: true, damage: 6 }]), one(locale, HIT, { ...base, roll: 18, outcome: translate(locale, "HIT"), dmg: 6 }));
     reads(
       strike([{ rolled: 27, hit: true, damage: 11, crit: true }], { fell: true }),
-      `${expected(locale, HIT, { ...base, roll: 27, outcome: translate(locale, "CRIT"), dmg: 11 })} ${expected(locale, "{target} falls!", { target: "Bram" })}`,
+      `${one(locale, HIT, { ...base, roll: 27, outcome: translate(locale, "CRIT"), dmg: 11 })} ${expected(locale, "{target} falls!", { target: "Bram" })}`,
     );
     reads(
       strike([{ rolled: 18, hit: true, damage: 6 }, { rolled: 12, duplicate: true }, { attack: "Bite", skipped: "it follows only a hit, and the attack before it missed" }], { attack: "Scimitar, Bite", died: true }),
@@ -302,7 +305,7 @@ test("an enemy's blows read whole: hit, missed, critical, on a duplicate, not ma
 });
 
 test("why a swing was not made, or missed whatever it rolled", () => {
-  for (const line of TABLE_PHRASES.swing) {
+  for (const line of SWING_REASONS) {
     const missed = says(line).includes("Wind Wall");
     const raw = strike([{ attack: "Ashen Claw", [missed ? "missed" : "skipped"]: fill(says(line)) }]);
     for (const locale of LOCALES) {
@@ -316,7 +319,7 @@ test("the lines after The monsters act are each read, and the model's reasons st
   const raw = `The monsters act: ${strike([{ rolled: 9 }])} (It hates elves. Badly.) Goblin 2 is fleeing: it takes the Dash action and runs to (3,4). Goblin 3 cannot reach Bram this turn. St. Orla holds.`;
   for (const locale of LOCALES) {
     const text = [
-      expected(locale, MISS, { enemy: "Goblin 1", target: "Bram", weapon: actionName("Scimitar", locale), roll: 9, ac: 15, outcome: translate(locale, "MISS") }),
+      one(locale, MISS, { enemy: "Goblin 1", target: "Bram", weapon: actionName("Scimitar", locale), roll: 9, ac: 15, outcome: translate(locale, "MISS") }),
       "(It hates elves. Badly.)",
       expected(locale, "{name} is {why}: it takes the Dash action and runs to {square}.", { name: "Goblin 2", why: expected(locale, "fleeing"), square: "(3,4)" }),
       expected(locale, "{name} cannot reach {target} this turn.", { name: "Goblin 3", target: "Bram" }),
@@ -412,10 +415,10 @@ test("a long rest says who gains nothing, why, and from when the next one counts
 });
 
 test("a sentence is read inside a note other rules have the rest of", () => {
-  const raw = `The bell tolls. ${strike([{ rolled: 9 }])} Sera is broken and flees the fight. The bell tolls.`;
+  const raw = `The bell tolls. ${strike([{ rolled: 9 }])} Sera swings at Goblin 2 as it breaks away and misses (9 vs AC 15). The bell tolls.`;
   for (const locale of LOCALES) {
-    const blow = expected(locale, MISS, { enemy: "Goblin 1", target: "Bram", weapon: actionName("Scimitar", locale), roll: 9, ac: 15, outcome: translate(locale, "MISS") });
-    assert.equal(tableNoteClauses(tFor(locale), raw), `The bell tolls. ${blow} ${expected(locale, "{name} is broken and flees the fight.", { name: "Sera" })} The bell tolls.`);
+    const blow = one(locale, MISS, { enemy: "Goblin 1", target: "Bram", weapon: actionName("Scimitar", locale), roll: 9, ac: 15, outcome: translate(locale, "MISS") });
+    assert.equal(tableNoteClauses(tFor(locale), raw), `The bell tolls. ${blow} ${expected(locale, "{name} swings at {target} as it breaks away and misses ({roll} vs AC {ac}).", { name: "Sera", target: "Goblin 2", roll: 9, ac: 15 })} The bell tolls.`);
   }
 });
 

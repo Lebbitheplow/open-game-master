@@ -16,6 +16,7 @@ import { useLocale, useT } from "@/lib/locale";
 import { contentName, trainingLanguageLabel } from "@/lib/content/names";
 import { skillLabel } from "@/lib/srd";
 import ContentPicker from "./ContentPicker";
+import { RitualPicks } from "./RitualPicks";
 import { PickPill } from "./steps/shared";
 
 // What the character already has, so a feat's pick is never one of them.
@@ -72,7 +73,8 @@ export default function FeatChoicesFields({
   desc?: string;
   // A subclass feature's training (src/lib/srd/subclass-training.ts) reads
   // the same, but is applied whole: it has no "rest" the DM runs.
-  source?: "feat" | "subclass";
+  // "owed": the same on the character sheet, where it is asked for late.
+  source?: "feat" | "subclass" | "owed";
 }) {
   const t = useT();
   const { languages: offeredLanguages, own: ownLanguage } = useTableLanguages();
@@ -171,11 +173,15 @@ export default function FeatChoicesFields({
     ...(engineTag ? [t("its combat rules")] : []),
   ];
   const coverage =
-    source === "subclass"
-      ? t("Your subclass grants this training; it goes on the sheet with the character.")
-      : applied.length
-        ? t("The table applies {applied}; the GM runs the rest from the feat's text.", { applied: applied.join(", ") })
-        : t("Nothing of this feat is applied by the table itself; the GM runs it from its text.");
+    source === "owed"
+      ? null
+      : source === "subclass"
+        ? taught.ritualBook
+          ? t("The two may wait: the character sheet offers them until they are chosen.")
+          : t("Your subclass grants this training; it goes on the sheet with the character.")
+        : applied.length
+          ? t("The table applies {applied}; the GM runs the rest from the feat's text.", { applied: applied.join(", ") })
+          : t("Nothing of this feat is applied by the table itself; the GM runs it from its text.");
   if (!hasPicks && !teaches && !fixed.length) {
     return (
       <p className="mt-1 text-sm text-stone-500" data-feat-coverage={feat}>
@@ -215,7 +221,8 @@ export default function FeatChoicesFields({
               feat: featName,
               level: level === 1 ? t("1st-level") : t("{level}th-level", { level }),
               school: taught.schools.length ? `${taught.schools.join(" or ")} ` : "",
-              ritual: taught.ritualBook ? t("ritual ") : "",
+              // A ritual book's have their own picker (RitualPicks).
+              ritual: "",
               n: index + 1,
             });
       return (
@@ -398,7 +405,13 @@ export default function FeatChoicesFields({
         </p>
       ) : null}
       {teaches && taught.cantrips > 0 ? <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">{spellSlots("cantrips", taught.cantrips, 0)}</div> : null}
-      {teaches && taught.spells > 0 ? <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">{spellSlots("spells", taught.spells, taught.spellLevel)}</div> : null}
+      {teaches && taught.ritualBook && taught.spells > 0 ? (
+        needsList ? (
+          <span className="text-xs text-stone-500">{t("Pick the spell list first.")}</span>
+        ) : (
+          <RitualPicks feat={featName} spec={taught} list={listParam} picked={spellPicks.spells} onChange={(spells) => onChange({ ...picks, spells })} />
+        )
+      ) : teaches && taught.spells > 0 ? <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">{spellSlots("spells", taught.spells, taught.spellLevel)}</div> : null}
       {slots("armor") > 0 ? (
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {Array.from({ length: slots("armor") }, (_, index) => (
@@ -444,9 +457,11 @@ export default function FeatChoicesFields({
           {t("Granted outright: {list}.", { list: fixed.map(capital).join(", ") })}
         </p>
       ) : null}
-      <p className="text-sm text-stone-500" data-feat-coverage={feat}>
-        {coverage}
-      </p>
+      {coverage ? (
+        <p className="text-sm text-stone-500" data-feat-coverage={feat}>
+          {coverage}
+        </p>
+      ) : null}
     </div>
   );
 }

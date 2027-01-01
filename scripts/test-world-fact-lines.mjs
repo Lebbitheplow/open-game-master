@@ -11,7 +11,7 @@ import { register } from "node:module";
 
 register("./lib/register-jsx.mjs", import.meta.url);
 
-await import("../src/lib/i18n/line-tables.ts");
+await import("../src/lib/i18n/line-readers-install.ts");
 const { factWords } = await import("../src/lib/i18n/line-readers.ts");
 const { WORLD_FACT_SENTENCES } = await import("../src/lib/i18n/world-fact-lines.ts");
 const { storyLine } = await import("../src/lib/i18n/story-lines.ts");
@@ -94,10 +94,12 @@ test("each faction's reason for thinking better or worse of the party is a sente
   for (const before of befores) {
     for (const kind of [...PLACE_STATES, null]) {
       for (const by of [F, G, { id: "h", name: "The Third" }]) settle(placeStakes("Saltmere", before, [state("held", F)], { kind, factionId: by.id, factionName: by.name }));
+      // A place taken back from whoever held it is its ruler's again.
+      settle(placeStakes("Saltmere", before, [state("held", F)], { kind }, G));
     }
   }
-  settle(fallStakes({ id: "x", name: "The Gilded Eel" }, { enemies: ["f"], allies: ["g"] }));
-  assert.equal(seen.size, 17, [...seen].join("; "));
+  settle(fallStakes({ id: "x", name: "The Gilded Eel" }, [{ id: "f", stance: "enemy", secret: false }, { id: "g", stance: "ally", secret: false }]));
+  assert.equal(seen.size, 18, [...seen].join("; "));
   const source = read("src/lib/world/place-credit.ts");
   assert.ok(source.includes("`The party's standing with ${faction.name} ${stake.delta > 0 ? \"rose\" : \"fell\"}: ${who} ${stake.why}.`"));
 });

@@ -271,8 +271,10 @@ export const AUTHORED_DATA_C: Record<string, AuthoredEntry> = {
         pool: { id: "sub_telekinetic_movement", fallback: "sub_psionic_energy" },
         action: "action",
         // The move is credited as a feature's is (feature-teleport.ts), for
-        // move_token to make: no touch is asked, the mind does it.
-        does: { kind: "teleport", feet: 30, touched: true, note: "by the mind alone, no touch needed (a Large or smaller loose object may be moved instead)" },
+        // move_token to make: no touch is asked, the mind does it, on a
+        // creature within 30 feet the psi warrior sees. No size is asked of
+        // a creature: "Large or smaller" is the loose object's (issue 1773).
+        does: { kind: "teleport", feet: 30, touched: "mind", withinFt: 30, sight: true, note: "or one loose object, Large or smaller, which the GM tells" },
       },
     ],
   },

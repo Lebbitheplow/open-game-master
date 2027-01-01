@@ -24,9 +24,21 @@ const scenario = {
       const response = await api.patch(endpoint, { data: { equipment, reason: "Synthetic inventory artwork regression" } });
       check(response.ok(), `inventory correction succeeds (${response.status()})`);
     };
+    // The same base painting can have different finishes. Check the painted
+    // canvas after the image and the on-demand renderer have both loaded.
+    const finishes = [
+      { label: "Flame Tongue Longsword +2", element: "fire" },
+      { label: "Frost Brand (Greatsword) +3", element: "cold" },
+      { label: "Mithral Plate", material: "mithral" },
+      { label: "Adamantine Half Plate", material: "adamantine" },
+      { label: "Mithral Shield of Cold Resistance +3", material: "mithral", element: "cold" },
+      { label: "Adamantine Plate of Fire Resistance +3", material: "adamantine", element: "fire" },
+    ];
+    const batches = [];
+    for (let i = 0; i < rows.length; i += 24) batches.push(rows.slice(i, i + 24));
+    batches.push(finishes);
     try {
-      for (let offset = 0; offset < rows.length; offset += 24) {
-        const batch = rows.slice(offset, offset + 24);
+      for (const [index, batch] of batches.entries()) {
         await patch(batch.map(row => ({ name: row.label, qty: 1 })));
         await t.open(`/campaigns/${campaignId}`);
         const card = page.locator(`${root}button[title="View full character sheet"]`).filter({ hasText: "Vex Halloran" }).locator("visible=true").first();
@@ -45,16 +57,26 @@ const scenario = {
         for (const row of batch) {
           const expected = equipmentArtwork(inventoryItemIcon({ name: row.label }), table.campaign.genre, "inventory");
           const src = iconPath(expected.kind, expected.key);
-          const img = sheet.locator(`img[src="${src}"], img[data-odm-src="${src}"]`).first();
+          const art = `img[src="${src}"], img[data-odm-src="${src}"]`;
+          const img = sheet.locator(art).first();
           await eventually(() => img.count(), { label: `${row.label} artwork in its chip` });
           await img.scrollIntoViewIfNeeded();
           await eventually(() => img.evaluate(image => image.complete && image.naturalWidth > 0), { label: `${row.label} artwork loaded` });
+          if (batch === finishes) {
+            const material = row.material ? `[data-material="${row.material}"]` : ":not([data-material])";
+            const element = row.element ? `[data-element="${row.element}"]` : ":not([data-element])";
+            const layer = sheet.locator(`:is(${art}) + canvas${material}${element}`).first();
+            await layer.scrollIntoViewIfNeeded();
+            await eventually(() => layer.evaluate(canvas =>
+              canvas.style.visibility === "visible" && canvas.previousElementSibling.style.opacity === "0"
+            ), { label: `${row.label} finish painted` });
+          }
         }
         const theme = await page.evaluate(() => document.documentElement.dataset.theme ?? "");
         for (const mode of ["dark", "light"]) {
           await page.evaluate(value => { document.documentElement.dataset.theme = value; }, mode);
           await untilStill(page);
-          await t.shot(`batch-${Math.floor(offset / 24) + 1}-${mode}`);
+          await t.shot(batch === finishes ? `finishes-${mode}` : `batch-${index + 1}-${mode}`);
         }
         await page.evaluate(value => { document.documentElement.dataset.theme = value; }, theme);
         const spill = await sheet.evaluate(dialog => dialog.scrollWidth - dialog.clientWidth);

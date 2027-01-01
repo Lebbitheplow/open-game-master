@@ -114,17 +114,20 @@ export function rulerOf(input: RulerInput): Ruler | null {
 // Why a companion who respects the law will not take what the party did to
 // the ruler of the land, or null when it will:
 //   fallen   the ruler's power is spent; it rules on paper and hears nobody
-//   enemy    the ruler is an enemy of the companion's own faction
+//   enemy    the companion's own faction counts the ruler an enemy
+//   outlawed the companion's own faction is outlawed in that land (issue
+//            1776; outlaw-logic.ts): it would be handing itself in
 //   values   the ruler honours a deed that breaks something the companion
 //            holds to (a crown that honours slaving, to one who hates tyranny)
-export type LawRefusal = "fallen" | "enemy" | "values";
+export type LawRefusal = "fallen" | "enemy" | "outlawed" | "values";
 
 export function lawRefusal(
   ruler: { id: string; power: number; honours: readonly string[] },
-  companion: { values: readonly CompanionValue[]; enemies: readonly string[] },
+  companion: { values: readonly CompanionValue[]; enemies: readonly string[]; outlawed?: boolean },
 ): LawRefusal | null {
   if (ruler.power <= 0) return "fallen";
   if (companion.enemies.includes(ruler.id)) return "enemy";
+  if (companion.outlawed) return "outlawed";
   if (ruler.honours.some((deed) => deedVerdict(companion.values, deed, "serious").broken.length > 0)) return "values";
   return null;
 }

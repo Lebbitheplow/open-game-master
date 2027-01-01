@@ -426,6 +426,7 @@ const WORKSHOP_TILES = [
   { id: "lore", subject: "A cabinet of pigeonholes stuffed with rolled scrolls and tied bundles of letters" },
   { id: "storyboard", subject: "A wall of pinned index cards joined by lengths of thread" },
   { id: "tables", subject: "A scatter of polygonal dice beside a printed column of numbered entries" },
+  { id: "themes", subject: "A palette and brush turning a mountain sketch into a painted aurora landscape" },
   { id: "rulesets", subject: "A stack of thick leather-bound rule tomes with ribbon markers" },
   { id: "region", subject: "A vast landscape of mountain passes, forests, rivers and a distant citadel" },
   { id: "party", subject: "A band of adventurers gathered around a map before their next journey" },

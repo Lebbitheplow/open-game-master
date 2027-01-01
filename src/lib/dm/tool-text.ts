@@ -116,6 +116,8 @@ export function withoutCardLines(text: string): string {
 const SYSTEM_OPENINGS = [
   // unheld-spell.ts unheldNote.
   "A spell a player named is not on their sheet",
+  // first-strike-logic.ts strikeNote.
+  "An attack a player declared goes ahead",
   "Direct instruction from the party lead",
   "Narrate this moment again",
   // ooc-results-logic.ts takenBackPrompt.

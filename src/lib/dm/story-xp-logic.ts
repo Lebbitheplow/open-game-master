@@ -142,18 +142,26 @@ export function foeNamedIn(reason: string, foes: readonly string[]): string | nu
 // many acts under the old pace is not thrown several levels at once; and
 // only what is still missing, so chapters and fights count toward it and a
 // party ahead of the pace gets nothing here.
+type Pace = { startingLevel: number; actsEnded: number };
 export function actMilestoneXp(
   hero: { level: number; xp: number },
-  pace: { startingLevel: number; actsEnded: number },
+  pace: Pace,
   thresholds: readonly number[],
   levelForXp: (xp: number) => number,
 ): number {
   const now = Math.max(hero.level, levelForXp(hero.xp));
-  const goal = Math.min(20, pace.startingLevel + pace.actsEnded, now + 1);
+  const goal = levelAfterAct(hero, pace, levelForXp);
   if (goal <= now) {
     return 0;
   }
   return Math.max(0, (thresholds[goal - 1] ?? 0) - hero.xp);
+}
+
+// The level a hero has once an act's end has been paid: what the acts to come
+// are planned for, before anybody has levelled up on their sheet.
+export function levelAfterAct(hero: { level: number; xp: number }, pace: Pace, levelForXp: (xp: number) => number): number {
+  const now = Math.max(hero.level, levelForXp(hero.xp));
+  return Math.max(now, Math.min(20, pace.startingLevel + pace.actsEnded, now + 1));
 }
 
 // The line the table reads when an act's end brought heroes a level.

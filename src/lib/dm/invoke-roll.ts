@@ -24,6 +24,7 @@ import { beforeRollWords, ownBeforeRollChoices } from "@/lib/dm/before-roll-logi
 import { recordRequestedSave } from "@/lib/dm/requested-save";
 import { afterRollOptions, canWaitOnRoll } from "@/lib/dm/after-roll-logic";
 import { allyChoicesFor, reactionFreeFor, rollsCanWait } from "@/lib/dm/after-roll";
+import { settleAllyHelp } from "@/lib/dm/ally-settle";
 import { noteShift, takeShift } from "@/lib/dm/chronal-shift";
 import { takeFate } from "@/lib/dm/fate-turn";
 import { takeLineage } from "@/lib/dm/lineage-watch";
@@ -59,6 +60,7 @@ import { publishPersisted, publishWithSeq } from "@/lib/events";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { heldDieWaits, rollExtrasFor, settleHeldDie, spendRollCarriers } from "@/lib/dm/forced-save";
+import { settleRows } from "@/lib/dm/after-roll-settle";
 import { autoApplyDamageRoll, serverLandsDamageRoll } from "@/lib/dm/enemy-damage";
 import { heldInitiative, recordInitiativeRoll } from "@/lib/dm/encounter-tools";
 import { applyInitiativeRefills } from "@/lib/dm/feature-hooks";
@@ -539,7 +541,7 @@ export function handleRequestRoll(
       ...claimFields(),
       note: `${sheet?.name ?? "The character"} automatically fails: ${resolved.notes.join("; ")}.${
         model ? " No dice are rolled; the table is shown the failure and its reason. Narrate it." : ""
-      }${unlitSight ? ` If what they look at is lit, send it again with seenIn: the table is not told of this failure until your turn ends, and not at all if the check then rolls.${lightOffers(campaignId, sheet!)}` : ""}`,
+      }${unlitSight ? ` If the story has already shown it to them, or it is lit, send it again with seenIn: the table is not told of this failure until your turn ends, and not at all if the check then rolls.${lightOffers(campaignId, sheet!)}` : ""}`,
     };
   }
   // The same check, rolling after all: a failure held for it is not told.
@@ -670,6 +672,11 @@ export function handleRequestRoll(
     if (settles && sheet && args.dc !== undefined) {
       outcome = settleHeldDie(campaignId, sheet.id, outcome, args.dc);
     }
+    if (sheet && !canWait && canWaitOnRoll(args.kind) && args.kind !== "initiative" && typeof args.dc === "number") {
+      // Then a fail-turning feature of a seat with no card
+      // (after-roll-settle.ts), a mote's die that burst at the throw or not.
+      outcome = settleRows(campaign, sheet, outcome, { kind: args.kind, dc: args.dc, check: { skill: args.kind === "skill_check" ? rollSkill(flight) : null, tool: args.tool }, save: args.kind === "saving_throw" ? rollAbility(flight) : null, luckRode: resolved.spendInspiration?.split("|").includes(LUCK_SPEND) === true });
+    }
     // The server threw it: the dice wait on the player when something they
     // hold could change the result, or a wizard beside them could make them
     // roll it again, and the model waits with them.
@@ -680,6 +687,11 @@ export function handleRequestRoll(
           ...allyChoicesFor(campaignId, fresh, { kind: args.kind, outcome, dc: args.dc ?? null, save: args.kind === "saving_throw" ? rollAbility(flight) : null }),
         ]
       : [];
+    if (sheet && !options.length && canWaitOnRoll(args.kind) && args.kind !== "initiative" && typeof args.dc === "number") {
+      // Nothing of the roller's own or another player's is left to ask: one
+      // seat with no card may help a roll that still fails (ally-settle.ts).
+      outcome = settleAllyHelp(campaign, sheet, outcome, { kind: args.kind, dc: args.dc, save: args.kind === "saving_throw" ? rollAbility(flight) : null });
+    }
     if (sheet && options.length) {
       const pending = createPendingRoll({
         campaignId,

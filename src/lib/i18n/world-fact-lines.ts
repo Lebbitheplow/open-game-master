@@ -58,6 +58,8 @@ const SEEN_BY_NOBODY: { says: string; shows: string }[] = [
 
 export const WORLD_FACT_SENTENCES: readonly EngineLine[] = [
   // Why a faction thinks better or worse of the party (place-credit-logic.ts).
+  // Before the next one, which would take "back" for the end of the name.
+  "The party's standing with {faction} rose: {who} won {place} back for them.",
   "The party's standing with {faction} rose: {who} won {place} for them.",
   "The party's standing with {faction} fell: {who} took {place} from them.",
   "The party's standing with {faction} fell: {who} cost them {place}, which they had under siege.",

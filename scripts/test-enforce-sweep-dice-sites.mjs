@@ -1118,6 +1118,7 @@ const SITES = {
   "lib/dm/feat-reactions.ts#lucky": "H the Lucky feat's d20 against an attacker", "lib/dm/feat-reactions.ts#reservesRecovery": "D a hit die",
   "lib/dm/feat-reactions.ts#secondChance": "F the attacker's d20 that a halfling's Second Chance makes it roll again",
   "lib/dm/bountiful-luck.ts#withOneRolledAgain": "H an ally's natural 1 rolled again from the after-the-roll card (Bountiful Luck)",
+  "lib/dm/hit-settle.ts#settleHitExtra": "D the Combat Inspiration die or Touch of Death's number a seat with no card adds to a hit's damage",
   "lib/dm/lineage-after-roll.ts#spendLineageAfterRoll": "D Lucky Footwork's d4 added to a failed Dexterity save",
   "lib/dm/forced-save.ts#rollCharacterSave": "H", "lib/dm/forced-save.ts#rollEnemySave": "F", "lib/dm/forced-save.ts#settleHeldDie": "D a held Bardic die",
   "lib/dm/foresight-more.ts#damageCeiling": "F no die: the most a blow could deal, to read whether it could drop the hero before the watch stop",

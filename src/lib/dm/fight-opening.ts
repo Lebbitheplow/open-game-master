@@ -28,14 +28,22 @@ import { storedRace } from "@/lib/npc-race";
 // startArgsSchema checks them again).
 export const openingOptionsSchema = z.object({
   absent: z.union([z.string().max(80), z.array(z.string().max(80)).max(12)]).optional(),
+  // Who comes through a door on their own turn (fight-away-logic.ts).
+  behindDoor: z.union([z.string().max(80), z.array(z.string().max(80)).max(12)]).optional(),
   // Who was ready before the fight began (encounter-open.ts readyForTheFight).
   readied: z.array(z.string().max(80)).max(12).optional(),
+  // Heroes nobody has noticed, and those who hang back, as the app reads them
+  // from the story (fight-placement-logic.ts withPlacement).
+  unseen: z.array(z.string().max(80)).max(12).optional(),
+  farther: z.array(z.object({ who: z.string().max(80), feet: z.number().int().min(5).max(600) })).max(12).optional(),
+  foeLight: z.enum(["bright", "dim", "dark"]).optional(),
+  room: z.enum(["small", "large"]).optional(),
   ambush: z.enum(["enemies", "party"]).optional(),
   surprised: z.enum(["none", "enemies", "party"]).optional(),
   scene: z.string().max(40).optional(),
   distanceFeet: z.number().int().min(5).max(600).optional(),
   building: z
-    .object({ enemySide: z.enum(BUILDING_SIDES), openings: z.number().int().min(1).max(MAX_OPENINGS).nullish() })
+    .object({ enemySide: z.enum(BUILDING_SIDES), openings: z.number().int().min(1).max(MAX_OPENINGS).nullish(), outside: z.array(z.string().max(80)).max(12).nullish() })
     .strict()
     .optional(),
   lair: z.boolean().optional(),

@@ -159,7 +159,7 @@ export const AUTHORED_DATA_B: Record<string, AuthoredEntry> = {
           kind: "buff",
           condition: "arms of the astral self",
           rounds: 100,
-          burst: { save: "dex", dcAbility: "wis", rangeFt: 10, dice: (level) => `2${martialDie(level)}`, type: "force" },
+          burst: { sight: true, save: "dex", dcAbility: "wis", rangeFt: 10, dice: (level) => `2${martialDie(level)}`, type: "force" },
         },
       },
     ],

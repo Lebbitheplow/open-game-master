@@ -22,6 +22,7 @@ import type { ToolError } from "@/lib/dm/tool-errors";
 import { COPPER_PER_GOLD, formatPurse, fromCopper, purseCopper } from "@/lib/srd/currency";
 import type { CharacterSheet, EquipmentItem, FullPatchSheetInput } from "@/lib/schemas/sheet";
 import { linesNamed } from "@/lib/srd/item-row";
+import { ritualBooksOf } from "@/lib/srd/ritual-book";
 import { casterViewsOf, spellbookOf, withCasterViews } from "@/lib/srd/spell-prep";
 import type { SpellFacts } from "@/lib/srd/spell-facts";
 import { textKey } from "@/lib/language/text-logic";
@@ -57,6 +58,9 @@ export function copyFromOwnBook(
   const views = casterViewsOf(sheet);
   const bookView = views.find((view) => view.style === "spellbook");
   if (!casting || !bookView) {
+    if (table.facts?.ritual && ritualBooksOf(sheet).length) {
+      return { error: `"own" is a wizard copying their own spellbook. ${table.facts.name} goes in ${sheet.name}'s ritual book with from "scroll" for a scroll they carry, or from "book" for another's book or a teacher. Nothing changed.`, retry: true };
+    }
     return { error: `Only a wizard copies spells from their own spellbook, and ${sheet.name} keeps none. Nothing changed.`, refused: "rules" };
   }
   const { facts } = table;

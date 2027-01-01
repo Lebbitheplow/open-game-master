@@ -333,6 +333,13 @@ export async function walkBuilds(group, builds, { states = STATES, baseline = nu
               }
             }
           }
+          // And so is one over the light where the character stands.
+          if (!card.disabled && first && /stands in bright light/.test(first.error)) {
+            played = await rig.inDimLight(table, async () => {
+              const redealt = rig.deal(table);
+              return rig.play(table, redealt, redealt.cards.find((entry) => entry.id === card.id) ?? card);
+            });
+          }
           for (const verdict of judge({ state, card, played, variant: "", heroId: table.hero.id })) push(state, card, "", verdict);
           if (state !== "fresh" || card.disabled) continue;
           // Ready with its trigger said and the card's own first pick (an

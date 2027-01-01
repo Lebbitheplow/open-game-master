@@ -11,6 +11,8 @@
 //   Cleansing Touch: "one willing creature that you touch".
 //   Bardic Inspiration: "one creature other than yourself within 60 feet of
 //     you who can hear you".
+//   Inspiring Leader: "friendly creatures within 30 feet who can hear and
+//     understand you".
 //
 // use_resource asks targetReachProblem once, after the counter's own gate and
 // before anything is spent (resource-tools.ts), and the features resolved
@@ -30,6 +32,7 @@ const REACH: Record<string, Reach> = {
   lay_on_hands: { feet: 5, touch: true, living: true },
   cleansing_touch: { feet: 5, touch: true },
   bardic_inspiration: { feet: 60, hears: true },
+  inspiring_leader: { feet: 30, hears: true },
 };
 
 // An undead or a construct, as a sheet says what it is: a summoned creature's

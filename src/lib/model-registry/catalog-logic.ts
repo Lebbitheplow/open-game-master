@@ -414,6 +414,9 @@ export function assessModel(
     listed: boolean | null;
     local?: boolean;
     tools?: boolean | null;
+    // The backend's own word that this model does the role's work (a list
+    // that says what each model makes); it outranks the catalog and the name.
+    stated?: boolean;
     // The weights' size on disk against what this machine can hold
     // (src/lib/model-registry/hardware.ts), for a model that runs here.
     memory?: { sizeGb: number; budgetGb: number } | null;
@@ -458,7 +461,7 @@ export function assessModel(
     unfit(t("About {count}B parameters: below {min}B the GM plays on short rules and a cut tool set, which Open Game Master does not support or test.", { count: Math.round(input.parameters / 1e8) / 10, min: SMALL_MODEL_PARAMS / 1e9 }));
   }
   if (!catalog) {
-    if (role === "image" && !isImageModelId(input.id)) {
+    if (role === "image" && !input.stated && !isImageModelId(input.id)) {
       warn(t("Not in the catalog, and its name does not say it paints. Open Game Master will try it as a picture model."));
     }
     return { fit: fit === "ok" ? "unknown" : fit, warnings, summary: describeCatalogModel(null) };
@@ -471,7 +474,7 @@ export function assessModel(
     warn(t("Marked {status} by its provider; it may change or go away.", { status: catalog.status }));
   }
   if (role === "image") {
-    if (!catalog.output.includes("image")) {
+    if (!input.stated && !catalog.output.includes("image")) {
       unfit(t("Does not paint pictures: it answers in text only."));
     }
   } else if (writes) {

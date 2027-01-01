@@ -8,6 +8,7 @@ import { Select, type SelectOption } from "@/components/ui/Select";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { NumberStepper } from "@/components/ui/NumberStepper";
 import { Switch } from "@/components/ui/Switch";
+import { ChipPicks } from "@/app/campaigns/[campaignId]/ChipPicks";
 import { OptionalNumber } from "@/app/campaigns/[campaignId]/DmConsoleParts";
 import type { CatalogField } from "@/lib/dm/invoke-catalog";
 import { fieldShown } from "@/lib/dm/catalog-types";
@@ -238,45 +239,6 @@ function HitDiceRows({
         );
       })}
     </ul>
-  );
-}
-
-// Several chips, each a creature: pressed ones are in.
-function ChipPicks({
-  label,
-  picked,
-  choices,
-  onChange,
-  empty,
-}: {
-  label: string;
-  picked: string[];
-  choices: Array<{ id: string; name: string }>;
-  onChange: (value: Value) => void;
-  empty: string;
-}) {
-  return (
-    <div className="stagger-pop flex flex-wrap gap-1.5" role="group" aria-label={label}>
-      {choices.map((choice) => {
-        const on = picked.includes(choice.id);
-        return (
-          <button
-            key={choice.id}
-            type="button"
-            aria-pressed={on}
-            onClick={() => onChange(on ? picked.filter((id) => id !== choice.id) : [...picked, choice.id])}
-            className={cn(
-              ui.btnSmall,
-              "min-h-10 px-2.5 py-1 text-xs sm:min-h-9",
-              on && "border-amber-500/70 bg-amber-400/10 text-amber-100 shadow-glow-gold",
-            )}
-          >
-            {choice.name}
-          </button>
-        );
-      })}
-      {choices.length === 0 ? <span className="text-xs text-stone-500">{empty}</span> : null}
-    </div>
   );
 }
 

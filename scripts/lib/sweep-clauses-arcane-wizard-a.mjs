@@ -188,6 +188,48 @@ export function probes(rig, shared) {
       assert.equal(far.ok, false, "a swap with a creature 35 feet away");
       assert.match(far.error, /35 ft away/);
       assert.deepEqual([budget()?.actionUsed ?? false, counter(con(), "sub_benign_transposition").used, kit.token(con().id).x], [false, 0, 5], "[the action, the use, the wizard's square] after the refusal");
+      // "A willing creature" (issue 1773): a friend at 0 hit points is
+      // swapped out of danger, nothing about them changed but the square; a
+      // dead one is a body, and one of the other side is not willing.
+      const { setEncounterSides } = await import("../../src/lib/db/encounters.ts");
+      const down = friend();
+      const refusedFree = async (why, label) => {
+        const no = await spend(con(), "Benign Transposition", { targetCharacterId: down.id });
+        assert.match(String(no.error), why, label);
+        assert.deepEqual([counter(con(), "sub_benign_transposition").used, kit.token(con().id).x], [0, 5], `[the use, the wizard's square] after ${label}`);
+      };
+      await stage(con(), { others: [down] });
+      world.patch(down.id, { currentHp: 0, deathSaves: { successes: 0, failures: 3, dead: true } });
+      await refusedFree(/is dead: a body is an object.*Nothing was spent/, "a swap with the dead");
+      world.patch(down.id, { currentHp: 0, conditions: ["unconscious", "prone"], deathSaves: { successes: 2, failures: 1 } });
+      setEncounterSides(world.encounter().id, { ...world.encounter().sides, [down.id]: "foe" });
+      await refusedFree(/is not on .*'s side, so is not willing.*Nothing was spent/, "a swap with a creature of the other side");
+      setEncounterSides(world.encounter().id, {});
+      const lying = () => { const now = sheet(down); return { hp: now.currentHp, conditions: [...now.conditions].sort(), deathSaves: now.deathSaves }; };
+      const [before, wizardAt, friendAt] = [lying(), kit.token(con().id).x, kit.token(down.id).x];
+      const pulled = await spend(con(), "Benign Transposition", { targetCharacterId: down.id });
+      assert.equal(pulled.ok, true, `a swap with a dying friend: ${pulled.error}`);
+      assert.deepEqual([kit.token(con().id).x, kit.token(down.id).x], [friendAt, wizardAt], "the dying friend and the wizard changed places");
+      assert.deepEqual(lying(), before, "hit points, conditions and death saves as they were");
+      rig.refill(down);
+      world.patch(down.id, { conditions: [], deathSaves: null });
+      // The Hand deals the card aimed at nobody: it offers no creature the
+      // swap would refuse.
+      const { deriveHand } = await import("../../src/lib/battlemap/hand.ts");
+      const card = deriveHand(sheet(con()), undefined, {}).find((entry) => entry.name === "Benign Transposition");
+      assert.equal(card?.target, "none", `the card's target: ${card?.target}`);
+      // An ally with no sheet, by its enemyId; an enemy named there is refused.
+      const [row] = await stage(con());
+      kit.place(row.id, 9, 5);
+      const foe = await spend(con(), "Benign Transposition", { targetEnemyId: row.id });
+      assert.match(String(foe.error), /is not on .*'s side, so is not willing.*Nothing was spent/, "a swap with an enemy");
+      assert.equal(counter(con(), "sub_benign_transposition").used, 0, "the use refused for an enemy");
+      setEncounterSides(world.encounter().id, { [row.id]: "party" });
+      const traded = await spend(con(), "Benign Transposition", { targetEnemyId: row.id });
+      assert.equal(traded.ok, true, `a swap with an ally on an enemy row: ${traded.error}`);
+      assert.deepEqual([kit.token(con().id).x, kit.token(row.id).x], [9, 5], "the ally and the wizard changed places");
+      setEncounterSides(world.encounter().id, {});
+      await stage(con(), { others: [friend()] });
       // The plain jump: 30 feet through the board's teleport, and no farther.
       const jump = await spend(con(), "Benign Transposition");
       assert.equal(jump.ok, true, jump.error);

@@ -1,3 +1,4 @@
+import { ANCIENT_SECRETS, ritualUnchosen } from "@/lib/srd/ritual-book";
 import { studiedRecords } from "@/lib/srd/studied-books";
 import { actionDoorRefusal } from "@/lib/dm/feature-action-doors";
 import { componentWorthFor } from "@/lib/dm/component-worth";
@@ -73,7 +74,7 @@ import { planCounterReaction } from "@/lib/dm/reaction-counters";
 import { channelOptions, optionCost, optionsInWords } from "@/lib/dm/option-costs";
 import { BONUS_ATTACK_COUNTERS } from "@/lib/dm/feature-bonus-attacks";
 import { sheetCounter } from "@/lib/srd/class-resources";
-import { bareSpendRefusal } from "@/lib/dm/after-roll";
+import { bareSpendRefusal, channelOnCardNote } from "@/lib/dm/after-roll";
 import { isAfterRollChannelOption } from "@/lib/dm/after-roll-logic";
 import { prepareUseItem } from "@/lib/dm/object-actions";
 import { chargedItemUse, paidItemCast } from "@/lib/dm/item-use";
@@ -85,6 +86,7 @@ import { characterCallUnasked } from "@/lib/dm/player-word";
 import { ZONE_ARGS, zoneArgsSchema, zonePlacement } from "@/lib/dm/zone-args";
 import { castHealingSpell } from "@/lib/dm/heal-spell";
 import { NPC_CAST } from "@/lib/dm/cast-redirect";
+import { noSheetToMove } from "@/lib/dm/willing-move";
 import { NPC_FEATURE, featureHelpsAnother, spendFeatureOnNpc, strangerNamed } from "@/lib/dm/feature-on-npc";
 import { healPet } from "@/lib/dm/pet-heal";
 import { spendWardDice } from "@/lib/dm/ar-ws-bastion";
@@ -137,6 +139,7 @@ import { spellRulesClassFor } from "@/lib/classes";
 import { planHealFx } from "@/lib/battlemap/fx-plan";
 import { publishFx, tokenPosition } from "@/lib/dm/fx";
 import { checklistClassSpell, isCantripName, spellsAgainstLimit } from "@/lib/srd/spell-lists";
+import { goesInRitualBook, writeRitual } from "@/lib/dm/ritual-copy";
 import { arcanumSplit, casterViewsOf, countingScores, mysticArcanumLevels, spellCapOf, spellbookOf, withCasterViews } from "@/lib/srd/spell-prep";
 import { subclassSpellsFor } from "@/lib/srd/features";
 import { waypointProperty } from "@/lib/dm/waypoint-logic";
@@ -416,7 +419,7 @@ export const mutationTools: ToolDef[] = [
     {
       action: { type: "string", enum: ["add", "remove"] },
       spell: { type: "string", description: "Exact spell name." },
-      from: { type: "string", enum: ["scroll", "book", "own"], description: "A wizard's copy: scroll, book (or a teacher) or own (into a spare)." },
+      from: { type: "string", enum: ["scroll", "book", "own"], description: "A copy into a wizard's book or a ritual book: scroll, book (or a teacher), own (into a spare)." },
     },
     ["action", "spell"],
   ),
@@ -1689,7 +1692,7 @@ function dmMutation(
       const stranger = helps && args.targetCharacterId && !resolve(args.targetCharacterId) ? strangerNamed(campaign.id, args.targetCharacterId) : null;
       const target = args.targetCharacterId && !stranger ? resolve(args.targetCharacterId) : sheet;
       if (!target) {
-        return { result: unknownSheetRef("targetCharacterId", args.targetCharacterId, sheets, helps ? NPC_FEATURE : "") };
+        return { result: unknownSheetRef("targetCharacterId", args.targetCharacterId, sheets, helps ? NPC_FEATURE : noSheetToMove(sheet, resourceName)) };
       }
       // An amount is a whole number of at least one; none at all means one.
       if (args.amount !== undefined && args.amount < 1) {
@@ -1827,7 +1830,8 @@ function dmMutation(
           return { result: turnGate };
         }
         const held = optionsInWords(callable);
-        const onCard = callable.length < options.length ? " The ones that answer a roll are chosen on the card after it, not here." : "";
+        // Worded for the seat: one with no card has no card to wait for (after-roll.ts).
+        const onCard = channelOnCardNote(sheet, options);
         const unknown = args.variant?.trim() ? `"${args.variant.trim()}" is not a Channel Divinity option ${sheet.name} holds. ` : "";
         return {
           result: {
@@ -2220,6 +2224,37 @@ function dmMutation(
       if (!spell || (action !== "add" && action !== "remove")) {
         return { result: { error: "learn_spell needs a spell name and action add|remove.", retry: true } };
       }
+      // A ritual for a ritual book (the Ritual Caster feat's, a warlock's Book
+      // of Ancient Secrets) is written there: no class list or count is asked
+      // (ritual-copy.ts, issue #1769).
+      const ritualFacts = action === "add" ? spellFactsFor(spell, spellAuthorsFor(campaign)) : null;
+      const tableExtras = subclassExtrasForTable(campaign.id, sheet.userId);
+      if (goesInRitualBook(sheet, ritualFacts, args.from, tableExtras)) {
+        return {
+          result: writeRitual(
+            campaign,
+            sheet,
+            ritualFacts,
+            args.from,
+            { extras: tableExtras, campaignId: campaign.id, spellOf: (name) => spellFactsFor(name, spellAuthorsFor(campaign)), turn },
+            (patch, detail, learned) => {
+              patchSheet(sheet.id, patch);
+              audit(campaign, turnId, sheet, "learn_spell", { action, spell: ritualFacts.name, ...detail }, reason, patch);
+              publishSheet(campaign, sheet.id);
+              if (learned) {
+                insertCharacterEvent({
+                  libraryCharacterId: sheet.libraryCharacterId,
+                  campaignCharacterId: sheet.id,
+                  campaignId: campaign.id,
+                  seq: allocateSeq(campaign.id),
+                  kind: "achievement",
+                  summary: `Wrote the ritual ${ritualFacts.name} in the ritual book.`,
+                });
+              }
+            },
+          ),
+        };
+      }
       if (!sheet.spellcasting) {
         return {
           result: { error: `${sheet.name} has no spellcasting; they cannot learn spells.`, refused: "rules" },
@@ -2569,12 +2604,12 @@ function dmMutation(
             }
           : {}),
       };
-      patchSheet(sheet.id, { spellcasting: nextSpellcasting });
-      audit(campaign, turnId, sheet, "learn_spell", { action, spell }, reason, {
-        spellcasting: nextSpellcasting,
-      });
+      const unchosen = ritualUnchosen(sheet, spell);
+      const removal = { spellcasting: nextSpellcasting, ...(unchosen ? { featChoices: unchosen } : {}) };
+      patchSheet(sheet.id, removal);
+      audit(campaign, turnId, sheet, "learn_spell", { action, spell }, reason, removal);
       publishSheet(campaign, sheet.id);
-      return { result: { ok: true, removed: spell } };
+      return { result: { ok: true, removed: spell, ...(unchosen ? { note: `It was one of the two rituals ${ANCIENT_SECRETS} gives: ${sheet.name} may choose another 1st-level ritual in its place, at no cost.` } : {}) } };
     }
     case "update_sheet": {
       let rawArgs: Record<string, unknown>;

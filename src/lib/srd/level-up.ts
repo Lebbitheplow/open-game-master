@@ -30,7 +30,7 @@ import type {
 import { ABILITIES } from "@/lib/schemas/sheet";
 import { XP_THRESHOLDS, findSkill, levelForXp } from "@/lib/srd";
 import { ABILITY_SCORE_CAP, applyAsiChoices, earnedAsiCountFor, raisedTowardCap } from "@/lib/srd/asi";
-import { applySubclassTraining, autoSubclassPicks, grantsForHeldTraining, subclassGrants, withSubclassChoiceRecords } from "@/lib/srd/subclass-training";
+import { applySubclassTraining, autoSubclassPicks, grantsForHeldTraining, subclassGrants, taughtByGrants, withSubclassChoiceRecords } from "@/lib/srd/subclass-training";
 import type { SubclassExtras } from "@/lib/srd/subclass-tables";
 import { asiTaken, withAsiLedger } from "@/lib/srd/asi-ledger";
 import { applyFeatIncrease, featSaveProficiency, featsAsRun } from "@/lib/srd/feat-effects";
@@ -67,7 +67,8 @@ import { isThirdCaster } from "@/lib/srd/third-caster";
 import { featureHitPoints, holdsFeature, withPrimalChampion } from "@/lib/srd/trait-rules";
 import { isChoiceFeature, unmetPrerequisite } from "@/lib/srd/legality/features";
 import { findOptionByFeatureName, openOptionSlots, optionReqProblem, pickInSpellbook, requiredPickProblem } from "@/lib/srd/options";
-import { sheetCantrips, sheetSpellbook } from "@/lib/srd/owed-picks-logic";
+import { sheetCantrips, sheetSpellbook, sheetSpellNames } from "@/lib/srd/owed-picks-logic";
+import { withoutChosenRituals } from "@/lib/srd/ritual-book";
 import { subclassChoicePickProblems } from "@/lib/srd/subclass-choice-picks";
 import { castingClassesOf } from "@/lib/srd/legality/spells";
 import {
@@ -392,6 +393,22 @@ export function buildLevelUp(
   const maxHp = Math.max(1, Math.min(500, sheet.maxHp + gain + backPay + featureHp));
   const currentHp = Math.min(maxHp, sheet.currentHp + hpGained);
 
+  // ---- the held choices this level changes (level-up-changes.ts) ----
+  // Before the training: an invocation swapped in brings its own picks (Book
+  // of Ancient Secrets' two rituals, issue #1769), and one swapped out takes
+  // its picks with it.
+  const { features: featuresBefore, featChoices: recordedBefore, spellcasting: castingBefore } = sheet;
+  if (request.levelUpChanges?.length) {
+    const changed = applyLevelUpChanges(sheet, classId, request.levelUpChanges, {
+      classLevel: (id) => classes.find((entry) => textKey(entry.id) === textKey(id))?.level ?? 0,
+      cantrips: sheetCantrips(sheet),
+    });
+    if ("error" in changed) {
+      return refuse(changed.error);
+    }
+    sheet = withoutChosenRituals({ ...sheet, features: changed.features });
+  }
+
   // ---- training and expertise ----
   let proficiencies: Proficiencies = featSaves.length
     ? { ...sheet.proficiencies, saves: [...new Set([...sheet.proficiencies.saves, ...featSaves])] }
@@ -458,7 +475,7 @@ export function buildLevelUp(
   // option gives (issue #833): read from the sheet's picks and this one's.
   const pickedNow = (request.features ?? []).filter((feature) => feature.source === "choice");
   const trainedBefore = new Set(
-    subclassGrants(before, context.subclassExtras, sheet.features).map((grant) => `${grant.classId}|${textKey(grant.name)}`),
+    subclassGrants(before, context.subclassExtras, featuresBefore).map((grant) => `${grant.classId}|${textKey(grant.name)}`),
   );
   const freshTraining = grantsForHeldTraining(
     subclassGrants(classes, context.subclassExtras, [...sheet.features, ...pickedNow]).filter(
@@ -467,7 +484,7 @@ export function buildLevelUp(
     proficiencies,
   );
   const trainingChoices = context.autoPicks
-    ? autoSubclassPicks(freshTraining, proficiencies, request.featChoices)
+    ? autoSubclassPicks(freshTraining, proficiencies, request.featChoices, sheetSpellNames(sheet))
     : (request.featChoices ?? {});
   if (freshTraining.length) {
     const trained = applySubclassTraining({
@@ -488,11 +505,14 @@ export function buildLevelUp(
     asked.choices.flatMap((choice) => (choice.mode === "feat" ? [[textKey(choice.feat), choice.ability ?? null] as const] : [])),
   );
   const taught = featSpellGrants({
-    feats: featsTaken.map((name) => {
-      const facts = context.featOf(name);
-      return { name: facts?.name ?? name, desc: facts?.desc ?? "" };
-    }),
-    choices: request.featChoices ?? {},
+    feats: [
+      ...featsTaken.map((name) => {
+        const facts = context.featOf(name);
+        return { name: facts?.name ?? name, desc: facts?.desc ?? "" };
+      }),
+      ...taughtByGrants(freshTraining),
+    ],
+    choices: trainingChoices,
     raisedAbility: (feat) => raisedThisLevel.get(textKey(feat)) ?? null,
     spellOf: context.spellOf,
     strict: true,
@@ -518,19 +538,6 @@ export function buildLevelUp(
       );
     }
     proficiencies = { ...proficiencies, expertise: [...held, ...picks] };
-  }
-
-
-  // ---- the held choices this level changes (level-up-changes.ts) ----
-  if (request.levelUpChanges?.length) {
-    const changed = applyLevelUpChanges(sheet, classId, request.levelUpChanges, {
-      classLevel: (id) => classes.find((entry) => textKey(entry.id) === textKey(id))?.level ?? 0,
-      cantrips: sheetCantrips(sheet),
-    });
-    if ("error" in changed) {
-      return refuse(changed.error);
-    }
-    sheet = { ...sheet, features: changed.features };
   }
 
   // ---- features ----
@@ -760,11 +767,11 @@ export function buildLevelUp(
     currentHp,
     proficiencies,
     features,
-    ...(Object.keys(recorded).length || Object.keys(choiceRecords).length
+    ...(Object.keys(recorded).length || Object.keys(choiceRecords).length || sheet.featChoices !== recordedBefore
       ? { featChoices: { ...(sheet.featChoices ?? {}), ...recorded, ...choiceRecords } }
       : {}),
     ...(asked.choices.length || primalChampion ? { abilities, feats } : {}),
-    ...(spellcasting !== sheet.spellcasting ? { spellcasting } : {}),
+    ...(spellcasting !== castingBefore ? { spellcasting } : {}),
     ...(multiclass ? { classes } : { level: target, subclass: classes[0].subclass }),
   };
   // A companion's and a drake's numbers follow the ranger's level (pet-level-logic.ts).

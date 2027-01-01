@@ -9,7 +9,7 @@ import { useLocale, useT } from "@/lib/locale";
 import { Tooltip } from "@/components/ui/Tooltip";
 import type { HandAttackOption, HandAttackOptionId, HandCard } from "@/lib/battlemap/hand";
 import { cardDisplayName } from "@/lib/battlemap/hand-display";
-import { handReady, shareList, type HandAim, type PreviewRow } from "@/lib/battlemap/hand-play";
+import { handReady, paidMoveOff, shareList, type HandAim, type PreviewRow } from "@/lib/battlemap/hand-play";
 import type { HandShare } from "@/lib/battlemap/hand-intent";
 import { hasPick, pickHint, pickWords, type AreaPick } from "@/lib/battlemap/hand-area";
 import { cardFullText } from "@/lib/battlemap/hand-full-text-logic";
@@ -342,7 +342,8 @@ export function HandAimBar({
   const displayName = cardDisplayName(card, locale);
   const toggles = options.filter((option) => !option.group);
   const grouped = options.filter((option) => option.group);
-  const needsTarget = card.target === "enemy" || card.target === "ally";
+  // A move that belongs to another option of the card's pick asks for nobody.
+  const needsTarget = (card.target === "enemy" || card.target === "ally") && !paidMoveOff(card, choice !== null ? { choice } : {});
   const needsTrigger = trigger !== null && !trigger.trim();
   // An area spell laid on a square picked on the board needs no creature
   // named: the area catches whoever stands in it.
@@ -361,6 +362,14 @@ export function HandAimBar({
   }, [ready, aim]);
   const hint = needsTrigger
     ? t("Say what you wait for.")
+    // A feature that moves another creature (hand-paid-move.ts) says which
+    // pick it still waits for.
+    : card.moves && !ready
+      ? card.moves.needs === "either"
+        ? t("Pick a target here, or tap the board where it goes.")
+        : card.moves.needs === "both" && !aim
+          ? t("Pick who it is for.")
+          : t("Tap the square to move to.")
     : areaPicked && !aim
       // A move (Mantle of Inspiration's stride) goes to its square; an area is laid.
       ? card.area?.move

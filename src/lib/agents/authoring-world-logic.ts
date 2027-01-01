@@ -72,6 +72,10 @@ function linkRead(world: WorldRows, link: WorldLink) {
     veracity: link.veracity,
     oneway: link.oneway,
     ...(link.rank ? { rank: link.rank } : {}),
+    // Which of several comes first, and the years and note of a tie that has
+    // ended: what an update would otherwise be blind to.
+    ...(link.first ? { first: true } : {}),
+    ...(link.past ? { past: link.past } : {}),
     base: rowHash(link),
   };
 }

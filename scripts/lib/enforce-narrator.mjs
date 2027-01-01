@@ -43,6 +43,16 @@ const REJOIN_PROMPT_START = "You read what the players at a tabletop RPG table j
 // The read of a turn for a pop scare (src/lib/dm/scare-judge.ts
 // SCARE_PROMPT_START), spelled here as the parting read's is.
 const SCARE_PROMPT_START = "You read one passage a horror tabletop game's narrator just told the players";
+// The prologue read before the first scene (src/lib/dm/prologue-logic.ts
+// PROLOGUE_PROMPT_START): none, unless the test writes one with
+// model.prologue(text).
+const PROLOGUE_PROMPT_START = "You write the prologue a table hears before the first scene";
+// The notes made for a scene between turns (src/lib/dm/scene-notes-logic.ts
+// SCENE_NOTES_PROMPT_START): a call no test scripts, answered with none.
+const SCENE_NOTES_PROMPT_START = "You prepare a tabletop RPG game master's private notes for the next scene";
+// The read of who is not where a fight breaks out (src/lib/dm/fight-placement-
+// logic.ts PLACEMENT_PROMPT_START), spelled here as the parting read's is.
+const PLACEMENT_PROMPT_START = "A fight is breaking out in a tabletop game. You read the end of the story";
 // The session recap's reads (src/lib/dm/session-recap-logic.ts PART_SYSTEM,
 // partyRecapSystem, seatRecapSystem), spelled here as the others are. A
 // session ending starts them in the background, so they are answered apart
@@ -213,8 +223,14 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
   let wordScript = [];
   const wordRequests = [];
   const proposalRequests = [];
+  let placementScript = [];
+  const placementRequests = [];
   let castAskedScript = [];
   const castAskedRequests = [];
+  let sceneNoteScript = [];
+  const sceneNoteRequests = [];
+  let prologueText = "";
+  const prologueRequests = [];
   let scareScript = [];
   const scareRequests = [];
   let recapScript = [];
@@ -413,12 +429,34 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
         res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(wordScript.shift()) } }] }));
         return;
       }
+      // The read of who is not at a fight as it opens: everyone is, unless the
+      // test says with model.placement([[{ name, how, quote }], ...]), or with
+      // the whole answer ({ apart, distance, unseen, ... }) in place of a list.
+      if (String(body.messages?.[0]?.content ?? "").startsWith(PLACEMENT_PROMPT_START)) {
+        placementRequests.push(body);
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(((next) => (Array.isArray(next) ? { apart: next } : { apart: [], ...next }))(placementScript.shift() ?? [])) } }] }));
+        return;
+      }
       // The read of a player's words for a cast nothing paid for: not asked
       // for, unless the test says with model.castAsked([...]).
       if (String(body.messages?.[0]?.content ?? "").startsWith(CAST_ASKED_PROMPT_START)) {
         castAskedRequests.push(body);
         res.writeHead(200, { "Content-Type": "application/json" });
         res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(castAskedScript.shift() ?? { casts: false, on: null }) } }] }));
+        return;
+      }
+      if (String(body.messages?.[0]?.content ?? "").startsWith(PROLOGUE_PROMPT_START)) {
+        prologueRequests.push(body);
+        (body.stream ? sse : completion)(res, reply({ text: prologueText || "None." }));
+        return;
+      }
+      // The notes made for a scene between turns: none, unless the test
+      // writes them with model.sceneNotes([...]).
+      if (String(body.messages?.[0]?.content ?? "").startsWith(SCENE_NOTES_PROMPT_START)) {
+        sceneNoteRequests.push(body);
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(sceneNoteScript.shift() ?? {}) } }] }));
         return;
       }
       // The read of a turn for a pop scare: no scare, unless the test says
@@ -652,6 +690,21 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
       castAskedRequests.length = 0;
     },
     castAskedRequests,
+    sceneNotes: (entries) => {
+      sceneNoteScript = [...entries];
+      sceneNoteRequests.length = 0;
+    },
+    sceneNoteRequests,
+    prologue(text) {
+      prologueText = text;
+      prologueRequests.length = 0;
+    },
+    prologueRequests,
+    placement: (entries) => {
+      placementScript = [...entries];
+      placementRequests.length = 0;
+    },
+    placementRequests,
     scares: (entries) => {
       scareScript = [...entries];
       scareRequests.length = 0;

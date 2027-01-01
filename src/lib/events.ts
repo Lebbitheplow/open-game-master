@@ -271,9 +271,9 @@ export function publishEphemeral(campaignId: string, type: string, payload: unkn
   send(() => {
     deliver(campaignId, undefined, type, stored, payload);
     globalThis.__odmVoiceEventHook?.(campaignId, type);
-    // A roster or world change is ephemeral too; the narration's own stream
-    // and the DM's status are not table changes.
-    if (type !== "dm_delta" && type !== "dm_status" && type !== "message_translating") {
+    // A roster or world change is ephemeral too; the narration's own stream,
+    // the DM's status and the music's next song are not table changes.
+    if (type !== "dm_delta" && type !== "dm_status" && type !== "message_translating" && type !== "ambience_song") {
       globalThis.__odmTurnHeadHook?.(campaignId);
     }
   });

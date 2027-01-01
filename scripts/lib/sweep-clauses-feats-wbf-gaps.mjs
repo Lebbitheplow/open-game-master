@@ -165,6 +165,11 @@ export function gapProbes(rig, P) {
     assert.equal(inFight.ok, false, "ten minutes of rallying in the middle of a fight");
     assert.equal(t.used(leader, "inspiring_leader"), 0, "the refusal spent a use");
     await t.kit.endFight();
+    // "who can hear and understand you".
+    t.patch(friends[0], { conditions: ["deafened"] });
+    const deaf = await t.use(leader, "Inspiring Leader", { targetCharacterId: friends[0].id });
+    assert.deepEqual([deaf.ok, t.sheet(friends[0]).tempHp, t.used(leader, "inspiring_leader")], [false, 0, 0], `a deafened friend heard the rally: ${JSON.stringify(deaf).slice(0, 300)}`);
+    t.patch(friends[0], { conditions: [] });
     const rallied = [];
     for (const friend of friends) rallied.push((await t.use(leader, "Inspiring Leader", { targetCharacterId: friend.id })).ok);
     assert.deepEqual(rallied, [true, true, true, true, true, true, false], "the seventh creature of one rally");

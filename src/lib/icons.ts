@@ -10,7 +10,10 @@
 // Pure, so scripts/test-icons.mjs drives it.
 
 import paintedIcons from "@/lib/painted-icons.json";
+import inventoryArt from "./inventory-art.json";
+import scales from "./inventory-genre-scales.json";
 import legacyInventoryArt from "@/lib/legacy-inventory-art.json";
+import { magicItemBonus, rowName } from "@/lib/srd/item-row";
 
 export type IconKind = "spell" | "item" | "inventory" | "feature" | "option" | "feat" | "condition" | "action" | "glyph" | "family";
 
@@ -167,8 +170,17 @@ const ICON_ALIASES: Record<string, { kind: IconKind; slug: string }> = {
 // apps carry each painting once.
 const INVENTORY_PAINTED = legacyInventoryArt as Record<string, string>;
 
+// Shops have a display name, while the inventory can also have a rules
+// row. Both bonus spellings of an item use the same compact picture.
+export function itemArtSlug(name: string): string {
+  const slug = iconSlug(rowName({ name }));
+  if (slug === "wand-of-the-war-mage") return "wand-of-the-war-mage-1-2-or-3";
+  if (slug === "weapon" && magicItemBonus(name)) return "weapon-1-2-or-3";
+  return slug;
+}
+
 export function iconPath(kind: IconKind, key: string): string {
-  const slug = iconSlug(key);
+  const slug = kind === "item" ? itemArtSlug(key) : iconSlug(key);
   const painting = INVENTORY_PAINTED[`${kind}/${slug}`];
   if (painting) return `/assets/icons/inventory/${painting}.webp`;
   const alias = ICON_ALIASES[`${kind}/${slug}`];
@@ -182,10 +194,21 @@ export function familyIconPath(family: string): string {
 
 // Inventory gear retains its canonical name so a genre painting can override
 // a shared form or a generic fallback. Unidentified items never carry it.
-export type IconRef = { kind: IconKind; key: string; family?: string | null; genreItem?: string };
+export type IconRef = {
+  kind: IconKind;
+  key: string;
+  family?: string | null;
+  genreItem?: string;
+  material?: "mithral" | "adamantine";
+  enchantment?: { glow: string; bonus?: number; element?: string };
+};
 
-// The slugs each kind has a painting for (written by scripts/generate-icons.mjs
-// beside the manifest; scripts/test-hand-look.mjs holds it to the folders).
+// Reuse the framing tables for the two equipment folders so the initial
+// bundle doesn't ship a second copy of all their filenames.
+export const itemArtScales: Readonly<Record<string, number>> = { ...scales.genre, ...scales.named };
+
+// The remaining slugs are written by scripts/generate-icons.mjs beside
+// the manifest. scripts/test-hand-look.mjs holds all three to the folders.
 // A path is still computed, never looked up, but a name with no painting is
 // no longer asked for: a level-up page of pack spells used to fire a hundred
 // requests for files that are not there. Glyphs are named in code only and
@@ -193,6 +216,8 @@ export type IconRef = { kind: IconKind; key: string; family?: string | null; gen
 const PAINTED: Record<string, Set<string>> = Object.fromEntries(
   Object.entries(paintedIcons as Record<string, string[]>).map(([kind, slugs]) => [kind, new Set(slugs)]),
 );
+PAINTED.item = new Set(Object.keys(itemArtScales));
+PAINTED.inventory = new Set(Object.keys(inventoryArt));
 
 // Whether the file an icon path names is one the catalogue painted.
 export function isPainted(src: string): boolean {

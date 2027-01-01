@@ -18,10 +18,12 @@ import { personIsHere } from "@/lib/dm/cast-foes-logic";
 import { KNOCKED_OUT } from "@/lib/dm/knockout";
 import { partyFollowers } from "@/lib/dm/npc-state-logic";
 import { sheetNamesById } from "@/lib/db/sheets";
+import { creatureBlockOf } from "@/lib/dm/npc-creature";
 import { castWithSheets, namedForKind } from "@/lib/dm/one-body";
 import { allyBlockAt, allyField, foeStateAfterFight, MOST_FRIENDS, roleBlockServes, spokenOf, stateAfterFight, UNARMED_ALLY_BLOCK, type AllyField } from "@/lib/dm/party-npcs-fight-logic";
 import { MAX_COMBATANTS, partyLevelsFor } from "@/lib/dm/party-budget";
 import { plannedEntry } from "@/lib/dm/planned-foes";
+import { openAside } from "@/lib/dm/turn-seats";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 
 // How far back a scene's own words reach: the last posts before the fight.
@@ -31,8 +33,8 @@ const SCENE_POSTS = 8;
 // the party's place in the record, friendly, and spoken of as the fight
 // opened. Being in the same town is not being in the room, so the place
 // alone fields nobody.
-function friendsHere(campaign: Campaign, encounter: Encounter, npcs: readonly Npc[], place: string): Set<string> {
-  const scene = [encounter.summary, ...listRecentMessages(campaign.id, SCENE_POSTS).filter((post) => post.authorType !== "system").map((post) => post.content)].filter(Boolean);
+function friendsHere(campaign: Campaign, summary: string, npcs: readonly Npc[], place: string): Set<string> {
+  const scene = [summary, ...listRecentMessages(campaign.id, SCENE_POSTS).filter((post) => post.authorType !== "system").map((post) => post.content)].filter(Boolean);
   const cast = npcs.map((npc) => ({ npc, names: [npc.name, ...npc.aliases] }));
   return new Set(
     spokenOf(cast, scene)
@@ -47,14 +49,22 @@ function friendsHere(campaign: Campaign, encounter: Encounter, npcs: readonly Np
 // until the GM has them act.
 function allyEntry(campaign: Campaign, npc: Npc, field: AllyField, travels: boolean, level: number): { entry: ResolvedEnemyRequest; joins: boolean } | null {
   const authors = { userIds: spellAuthorsFor(campaign) };
+  // One who is no person fights as what they are, bound or free: a manticore
+  // the party had won over took the ladder's shortsword (issue 1785). Its
+  // claws cannot be taken from it, so only captivity keeps it out.
+  const creature = creatureBlockOf(campaign, npc);
+  const free = creature ? npc.state.custody !== "captive" : field.block === null;
   const own = npc.statBlock ? resolveEnemyRequests(campaign.gameSettings, [{ monster: npc.name }], authors.userIds, campaign.id) : null;
   if (own && "resolved" in own && own.resolved[0]?.npcId === npc.id) {
-    return { entry: own.resolved[0], joins: field.block === null && own.resolved[0].slug !== UNARMED_ALLY_BLOCK };
+    return { entry: own.resolved[0], joins: free && own.resolved[0].slug !== UNARMED_ALLY_BLOCK };
   }
   const plain = (block: string) => {
     const outcome = resolveEnemyRequests(campaign.gameSettings, [{ monster: block, name: npc.name }]);
     return "resolved" in outcome ? outcome.resolved[0] : undefined;
   };
+  if (creature) {
+    return { entry: { slug: creature.slug, name: npc.name, stats: creature.stats }, joins: free };
+  }
   if (field.block) {
     const entry = plain(field.block);
     return entry ? { entry, joins: false } : null;
@@ -77,20 +87,40 @@ function allyEntry(campaign: Campaign, npc: Npc, field: AllyField, travels: bool
   return entry ? { entry, joins: travels || fighter } : null;
 }
 
+const castOnTheirOwn = (campaignId: string) => listNpcs(campaignId).filter((npc) => !npc.archived && !npc.companionSheetId);
+
+const followingParty = (campaignId: string, npcs: readonly Npc[]) =>
+  new Set(
+    partyFollowers(
+      npcs.map((npc) => ({ id: npc.id, name: npc.name, aliases: npc.aliases, state: npc.state })),
+      [...sheetNamesById(campaignId).values()],
+    ),
+  );
+
+// Recorded at another place than the party's (its textKey).
+const leftBehind = (npc: Npc, here: string) => here !== "" && npc.location.trim() !== "" && textKey(npc.location) !== here;
+
+// Who fieldPartyNpcs would look to field as a fight of this opening line
+// breaks out, asked before there is one (fight-placement.ts).
+export function npcsBesideParty(campaign: Campaign, summary: string): Npc[] {
+  const npcs = castOnTheirOwn(campaign.id);
+  const following = followingParty(campaign.id, npcs);
+  const place = getCurrentLocation(campaign.id)?.name ?? "";
+  const friends = friendsHere(campaign, summary, npcs, place);
+  const onSheets = castWithSheets(campaign.id, npcs);
+  return npcs.filter((npc) => !onSheets.has(npc.id) && allyField(npc.state) && (following.has(npc.id) ? !leftBehind(npc, textKey(place)) : friends.has(npc.id)));
+}
+
 // Every tracked NPC following the party, and every friend the scene has
 // beside it, on the board on its side. NPCs the fight already has (one named
 // among the foes) are left where the caller put them, and so is one who
 // has a sheet of their own at the table: a guest fights as that, and stood on
 // the board twice (one-body.ts). Rows carry no XP: nobody earns anything for
-// an ally.
-export function fieldPartyNpcs(campaign: Campaign, encounter: Encounter, taken: ReadonlySet<string>): EncounterEnemy[] {
-  const npcs = listNpcs(campaign.id).filter((npc) => !npc.archived && !npc.companionSheetId);
-  const following = new Set(
-    partyFollowers(
-      npcs.map((npc) => ({ id: npc.id, name: npc.name, aliases: npc.aliases, state: npc.state })),
-      [...sheetNamesById(campaign.id).values()],
-    ),
-  );
+// an ally. `arriving`: the one NPC who comes to a fight already on
+// (fight-away.ts), whatever place their record still has them at.
+export function fieldPartyNpcs(campaign: Campaign, encounter: Encounter, taken: ReadonlySet<string>, arriving?: string): EncounterEnemy[] {
+  const npcs = castOnTheirOwn(campaign.id);
+  const following = followingParty(campaign.id, npcs);
   const onSheets = castWithSheets(campaign.id, npcs);
   // A row of their name with no link to them (a name two of the Cast answer
   // to, one back from the dead) is them on the board already. A guard who is
@@ -104,7 +134,7 @@ export function fieldPartyNpcs(campaign: Campaign, encounter: Encounter, taken: 
   // does not take the board.
   const place = getCurrentLocation(campaign.id)?.name ?? "";
   const here = textKey(place);
-  const friends = friendsHere(campaign, encounter, npcs, place);
+  const friends = friendsHere(campaign, encounter.summary, npcs, place);
   const levels = partyLevelsFor(campaign);
   const level = Math.max(1, Math.floor(levels.reduce((sum, each) => sum + each, 0) / Math.max(1, levels.length)));
   const fielded: Array<{ entry: ResolvedEnemyRequest; field: AllyField; joins: boolean }> = [];
@@ -112,7 +142,10 @@ export function fieldPartyNpcs(campaign: Campaign, encounter: Encounter, taken: 
   // bystander, never the captain.
   for (const npc of [...npcs.filter((each) => following.has(each.id)), ...npcs.filter((each) => !following.has(each.id) && friends.has(each.id))]) {
     const travels = following.has(npc.id);
-    const elsewhere = travels && here !== "" && npc.location.trim() !== "" && textKey(npc.location) !== here;
+    if (arriving !== undefined && npc.id !== arriving) {
+      continue;
+    }
+    const elsewhere = arriving === undefined && travels && leftBehind(npc, here);
     if (elsewhere || taken.has(npc.id) || onSheets.has(npc.id) || shown.has(textKey(npc.name)) || fielded.length >= MAX_COMBATANTS) {
       continue;
     }
@@ -166,10 +199,12 @@ export function fieldPartyNpcs(campaign: Campaign, encounter: Encounter, taken: 
   });
   encounter.sides = sides;
   setEncounterSides(encounter.id, sides);
-  // One bound or senseless loses their turns as any creature does.
-  const aside = rows.filter((_, index) => !fielded[index].joins && !fielded[index].field.conditions.length).map((row) => row.id);
+  const aside = rows.flatMap((row, index) => {
+    const helpless = fielded[index].field.conditions.length > 0;
+    return helpless || !fielded[index].joins ? [{ id: row.id, helpless }] : [];
+  });
   if (aside.length) {
-    encounter.legendary.aside = aside;
+    openAside(encounter, aside);
     saveEncounter(encounter);
   }
   return rows;
@@ -191,9 +226,9 @@ export function settlePartyNpcs(encounter: Encounter, enemies: readonly Encounte
       continue;
     }
     const next = stateAfterFight(npc.state, row);
-    if (next.condition !== npc.state.condition) {
+    if (next.condition !== npc.state.condition || next.restraint !== npc.state.restraint) {
       setNpcState(npc.id, next);
-      changed.push(`${npc.name}: ${next.condition}`);
+      changed.push(`${npc.name}: ${next.condition !== npc.state.condition ? next.condition : "no longer bound"}`);
     }
   }
   return changed;

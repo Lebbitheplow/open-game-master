@@ -16,8 +16,9 @@
 
 import type { CharacterSheet, Proficiencies, SheetFeature } from "@/lib/schemas/sheet";
 import { featChoice, keyedFeatChoices, withFeatChoice } from "@/lib/schemas/sheet";
-import type { FeatChoices } from "@/lib/srd/feat-grants";
-import { applyFeatGrants, featPicksOwed } from "@/lib/srd/feat-grants";
+import type { FeatChoices, FeatPicks } from "@/lib/srd/feat-grants";
+import { applyFeatGrants, featOwed } from "@/lib/srd/feat-grants";
+import { featSpellGrants, withFeatSpells, type KnownSpell } from "@/lib/srd/feat-spells";
 import {
   chosenFightingStyles,
   fightingStyleFeatureName,
@@ -37,7 +38,7 @@ import {
 } from "@/lib/srd/options";
 import { bonusLanguagesOwed, LANGUAGES_TO_CHOOSE } from "@/lib/srd/owed-languages";
 import { featGrantSpec } from "@/lib/srd/feat-grant-text";
-import { applySubclassTraining, autoSubclassPicks, grantsForHeldTraining, subclassGrants, withSubclassChoiceRecords, type SubclassGrant } from "@/lib/srd/subclass-training";
+import { applySubclassTraining, autoSubclassPicks, grantsForHeldTraining, subclassGrants, taughtByGrants, withSubclassChoiceRecords, type SubclassGrant } from "@/lib/srd/subclass-training";
 import { textKey } from "@/lib/language/text-logic";
 import { dedupeNames, spellbookOf } from "@/lib/srd/spell-prep";
 import { featsAsRun } from "@/lib/srd/feat-effects";
@@ -87,11 +88,20 @@ export function sheetCantrips(sheet: Pick<OwedSheet, "spellcasting">): string[] 
   return dedupeNames([...(casting.cantrips ?? []), ...(casting.casters ?? []).flatMap((caster) => caster.cantrips ?? [])]);
 }
 
+// Every spell and cantrip the sheet holds, whichever list has it.
+export function sheetSpellNames(sheet: Pick<OwedSheet, "spellcasting">): string[] {
+  const casting = sheet.spellcasting;
+  return casting
+    ? dedupeNames([casting, ...(casting.casters ?? [])].flatMap((list) => [...(list.cantrips ?? []), ...list.known, ...list.prepared, ...(list.pending ?? []), ...(list.spellbook ?? [])]))
+    : [];
+}
+
 // The table's own catalog where the sheet's picks read it: its workshop and
 // pack subclasses (whose features open picks, and which the regrant must
 // keep), and the workshop feats run as the feats they copy (Martial Adept's
 // maneuvers). Without them the server regranted a workshop subclass bare.
-export type OwedContext = { extras?: SubclassExtras; campaignId?: string | null };
+// `spellOf`: a spell as the table knows it, which a pick of one is held to.
+export type OwedContext = { extras?: SubclassExtras; campaignId?: string | null; spellOf?: (name: string) => KnownSpell | null };
 
 export function owedPickSlots(stated: OwedSheet, context: OwedContext = {}): OwedPickSlots {
   const classes = classListFor(stated);
@@ -136,8 +146,10 @@ export function owedPickSlots(stated: OwedSheet, context: OwedContext = {}): Owe
   // has two), though the sheet lists the feature once by name.
   // (src/lib/srd/style-slots.ts, the count the level-up offers by too).
   const { count: styleCount, choices: styleChoices } = openStyleSlots(classes, sheet.features, context.extras, sheet.feats);
-  const training = grantsForHeldTraining(subclassGrants(classes, context.extras), sheet.proficiencies).filter(
-    (grant) => grant.optional && featPicksOwed(grant.name, grant.spec, featChoice(sheet.featChoices ?? {}, grant.name)) !== null,
+  // With the features: an invocation or an option held may leave picks of its
+  // own (Book of Ancient Secrets' two rituals, the Tiger's two skills).
+  const training = grantsForHeldTraining(subclassGrants(classes, context.extras, sheet.features), sheet.proficiencies).filter(
+    (grant) => grant.optional && featOwed(grant.name, grant.spec, featChoice(sheet.featChoices ?? {}, grant.name)) !== null,
   );
   // The languages the species and background leave to the player and the
   // sheet never recorded (owed-languages.ts): a pick of its own, made with
@@ -148,6 +160,17 @@ export function owedPickSlots(stated: OwedSheet, context: OwedContext = {}): Owe
   }
   const choices = subclassChoiceSlots(classes, sheet.features, context.extras).filter((slot) => !slot.chosen);
   return { options, choices, styles: { count: styleCount, choices: styleChoices }, training };
+}
+
+const several = (count: number, one: string, many: string) => (count === 1 ? one : `${count} ${many}`);
+
+// What one training grant still leaves open.
+function grantWords(grant: SubclassGrant, picks: FeatPicks | undefined): string {
+  const { languages, skills, taught } = grant.spec;
+  if (taught.ritualBook) {
+    return several(taught.spells - (picks?.spells ?? []).length, "a 1st-level ritual", "1st-level rituals");
+  }
+  return skills > 0 && !languages ? several(skills, "a skill", "skills") : several(languages, "a language", "languages");
 }
 
 // The owed picks in words, for the sheet's and the join's "Earned and not
@@ -165,7 +188,7 @@ export function owedPickLines(sheet: OwedSheet, context: OwedContext = {}): stri
     lines.push(owed.styles.count === 1 ? "a fighting style" : `${owed.styles.count} fighting styles`);
   }
   for (const grant of owed.training) {
-    lines.push(`${grant.name}: ${grant.spec.languages === 1 ? "a language" : `${grant.spec.languages} languages`}`);
+    lines.push(`${grant.name}: ${grantWords(grant, featChoice(sheet.featChoices ?? {}, grant.name))}`);
   }
   return lines;
 }
@@ -173,7 +196,7 @@ export function owedPickLines(sheet: OwedSheet, context: OwedContext = {}): stri
 export type OwedPicksRequest = { features?: string[]; featChoices?: FeatChoices };
 
 export type OwedPicksApplied =
-  | { ok: true; features: SheetFeature[]; proficiencies?: Proficiencies; featChoices?: FeatChoices; made: string[] }
+  | { ok: true; features: SheetFeature[]; proficiencies?: Proficiencies; featChoices?: FeatChoices; spellcasting?: CharacterSheet["spellcasting"]; made: string[] }
   | { ok: false; error: string };
 
 // The sheet with the picks made, or why one cannot be. Each pick is judged
@@ -295,9 +318,11 @@ export function applyOwedPicks(sheet: OwedSheet, request: OwedPicksRequest, cont
   }
   let proficiencies: Proficiencies | undefined = trainedBy;
   let featChoices: FeatChoices | undefined = choiceRecords;
+  let spellcasting: CharacterSheet["spellcasting"] | undefined;
   const keys = Object.keys(choices);
   if (keys.length) {
-    const owed = owedPickSlots(sheet, context).training;
+    // With the picks made above: an invocation and its rituals in one request.
+    const owed = owedPickSlots({ ...sheet, features }, context).training;
     let merged: FeatChoices = { ...(choiceRecords ?? sheet.featChoices ?? {}) };
     const grants: SubclassGrant[] = [];
     // The species' and background's languages are written to the sheet as
@@ -329,7 +354,13 @@ export function applyOwedPicks(sheet: OwedSheet, request: OwedPicksRequest, cont
       // go through it.
       const picks = featChoice(choices, key) ?? choices[key];
       if (picks) {
-        merged = withFeatChoice(merged, grant.name, picks);
+        // Rituals may be named one at a time: the ones written stay.
+        const written = grant.spec.taught.ritualBook ? (featChoice(merged, grant.name)?.spells ?? []) : [];
+        const spells = dedupeNames([...written, ...(picks.spells ?? [])]).slice(0, grant.spec.taught.spells);
+        if (grant.spec.taught.spells > 0 && spells.length <= written.length) {
+          return { ok: false, error: `Name a spell for ${grant.name} that is not written there yet.` };
+        }
+        merged = withFeatChoice(merged, grant.name, spells.length ? { ...picks, spells } : picks);
       }
       // Named here, the pick is held to the grant like any other.
       grants.push({ name: grant.name, classId: grant.classId, subclass: grant.subclass, level: grant.level, spec: grant.spec });
@@ -338,11 +369,24 @@ export function applyOwedPicks(sheet: OwedSheet, request: OwedPicksRequest, cont
     if (trained.problems.length) {
       return { ok: false, error: trained.problems[0] };
     }
+    const taught = featSpellGrants({
+      feats: taughtByGrants(grants).map((feat) => ({ ...feat, mayWait: true })),
+      choices: merged,
+      raisedAbility: () => null,
+      ...(context.spellOf ? { spellOf: context.spellOf } : {}),
+      strict: true,
+    });
+    if (taught.problems.length) {
+      return { ok: false, error: taught.problems[0] };
+    }
+    if (taught.grants.length) {
+      spellcasting = withFeatSpells(sheet.spellcasting ?? null, taught.grants);
+    }
     proficiencies = trained.proficiencies;
     featChoices = merged;
     made.push(...grants.map((grant) => grant.name));
   }
-  return { ok: true, features, made, ...(proficiencies ? { proficiencies } : {}), ...(featChoices ? { featChoices } : {}) };
+  return { ok: true, features, made, ...(proficiencies ? { proficiencies } : {}), ...(featChoices ? { featChoices } : {}), ...(spellcasting ? { spellcasting } : {}) };
 }
 
 // What this level's expertise may double: every skill held once the level
