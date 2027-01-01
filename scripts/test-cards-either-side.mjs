@@ -14,14 +14,15 @@ const model = await fakeModel();
 model.pointAt(world);
 const kit = await combatKit(world);
 const { deriveHand } = await import("../src/lib/battlemap/hand.ts");
-const { handReady, intentBody } = await import("../src/lib/battlemap/hand-play.ts");
+const { handReady, intentBody, previewRows } = await import("../src/lib/battlemap/hand-play.ts");
 const { cardTargets } = await import("../src/lib/battlemap/hand-suggest.ts");
+const { aimedCard } = await import("../src/lib/battlemap/hand-odds.ts");
 const { breakConcentration } = await import("../src/lib/dm/concentration.ts");
 
 const SPELLS = ["Polymorph", "True Polymorph", "Enlarge/Reduce", "Haste"];
 const mage = world.addHero({
   name: "Mira", class: "wizard", level: 17, maxHp: 80, abilities: { int: 20 }, equipment: [],
-  spellcasting: { ability: "int", slots: { 2: { max: 3, used: 0 }, 3: { max: 3, used: 0 }, 4: { max: 3, used: 0 }, 9: { max: 1, used: 0 } }, known: [], prepared: SPELLS, cantrips: [], spellbook: SPELLS },
+  spellcasting: { ability: "int", slots: { 2: { max: 8, used: 0 }, 3: { max: 3, used: 0 }, 4: { max: 3, used: 0 }, 9: { max: 1, used: 0 } }, known: [], prepared: SPELLS, cantrips: [], spellbook: SPELLS },
 });
 
 async function stage() {
@@ -46,6 +47,24 @@ await test("the cards offer the party and the enemies; a spell for a willing cre
     assert.equal(handReady(cardOf(spell), null), false, `${spell} waits for a target`);
   }
   assert.deepEqual(offered("Haste"), [mage.id]);
+});
+
+await test("aimed at an enemy the card shows the save it makes, and starts on Reduce; aimed at a friend it does neither", async () => {
+  const { foes, cardOf } = await stage();
+  const saveRow = (card, aim) => previewRows(card, aim).find((row) => row.tone === "save")?.value ?? null;
+  for (const [spell, save] of [["Polymorph", "WIS save vs DC 19"], ["True Polymorph", "WIS save vs DC 19"], ["Enlarge/Reduce", "CON save vs DC 19"]]) {
+    assert.equal(saveRow(aimedCard(cardOf(spell), foes[0], []), foes[0]), save, spell);
+    assert.equal(saveRow(aimedCard(cardOf(spell), self, []), self), null, `${spell} at herself`);
+  }
+  const card = cardOf("Enlarge/Reduce");
+  assert.equal(intentBody(aimedCard(card, foes[0], []), foes[0], [], {}).variant, "reduced");
+  assert.equal(intentBody(aimedCard(card, self, []), self, [], {}).variant, intentBody(card, self, [], {}).variant);
+  const effect = (aim, choices) => previewRows(aimedCard(card, aim, []), aim, [], choices).find((row) => row.key === "Effect")?.value;
+  assert.equal(effect(foes[0], {}), "reduced, -1d4");
+  assert.equal(effect(foes[0], { choice: "enlarged" }), "enlarged, 1d4");
+  assert.equal(effect(self, {}), "enlarged, 1d4");
+  assert.equal(effect(self, { choice: "reduced" }), "reduced, -1d4", "the choice decides, whoever it is for");
+  assert.equal(intentBody(aimedCard(card, foes[0], []), foes[0], [], { choice: "enlarged" }).variant, "enlarged", "the player's own pick stands");
 });
 
 await test("the Enlarge/Reduce card aimed at an enemy shrinks the one picked when it fails its save", async () => {
@@ -85,6 +104,21 @@ await test("a buff for the willing is still refused for an enemy, unspent", asyn
   const out = await world.invoke("cast_buff", { characterId: mage.id, spell: "Haste", targetEnemyId: foes[0].id });
   assert.match(JSON.stringify(out), /cannot be cast on an enemy/);
   assert.equal(world.sheet(mage.id).spellcasting.slots[3].used, before);
+});
+
+await test("a creature in a globe the spell cannot pass makes no save and spends nothing against it", async () => {
+  const { foes } = await stage();
+  const { saveZones } = await import("../src/lib/dm/zone-store.ts");
+  const map = kit.map();
+  kit.setEnemy(foes[0].id, { stats: { legendaryResistances: 3 } });
+  const cells = [];
+  for (let y = 6; y <= 8; y += 1) for (let x = 4; x <= 6; x += 1) cells.push(y * map.width + x);
+  saveZones(map.id, [...map.spellZones, { id: "globe", spell: "Globe of Invulnerability", casterId: foes[0].id, casterKind: "enemy", casterName: foes[0].name, origin: { x: 5, y: 7 }, cells, concentration: false, castRound: world.encounter().round, untilRound: null, slotLevel: 6, dc: null }]);
+  world.dice(1);
+  const { result: out } = await world.invoke("cast_buff", { characterId: mage.id, spell: "Enlarge/Reduce", targetEnemyId: foes[0].id, variant: "reduced" });
+  assert.match(out.noEffect ?? "", /Globe of Invulnerability/, JSON.stringify(out));
+  assert.doesNotMatch(out.noEffect ?? "", /save|legendary/i);
+  assert.deepEqual(enemy(foes[0].id).conditions, []);
 });
 
 await test("the Polymorph card aimed at an enemy turns it into the beast picked", async () => {

@@ -15,6 +15,14 @@ const UNWILLING_SAVES: Record<string, SaveAbility> = {
 
 const BY_KEY = new Map(Object.entries(UNWILLING_SAVES).map(([name, ability]) => [textKey(name), ability]));
 
+// What such a spell does to a creature it is meant to harm, where its card
+// carries a choice: the one the card starts on when it is aimed at a foe.
+const FOE_CHOICE = new Map([[textKey("enlarge/reduce"), "reduced"]]);
+
+export function unwillingChoiceFor(engine: string): string | null {
+  return FOE_CHOICE.get(textKey(engine)) ?? null;
+}
+
 export function unwillingSaveFor(engine: string): SaveAbility | null {
   return BY_KEY.get(textKey(engine)) ?? null;
 }

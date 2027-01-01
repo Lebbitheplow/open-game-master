@@ -591,7 +591,7 @@ export function handleCastBuff(
   // answers a spell aimed at an ally (Voice of Authority) reads it.
   recordCast(campaign.id, { id: sheet.id, name: sheet.name }, resolvedMech.name, typeof cast.slotLevel === "number" ? cast.slotLevel : resolvedMech.spellLevel, targetSheets.map((target) => target.id));
   // A target fighting against the caster saves as an unwilling creature.
-  for (const [id, line] of unwillingResist(campaign, turn, sheet as CastingSheet<CharacterSheet>, { name: resolvedMech.name, engine }, targetSheets, targetRows)) warded.set(id, line);
+  for (const [id, line] of unwillingResist(campaign, turn, sheet as CastingSheet<CharacterSheet>, { name: resolvedMech.name, engine }, targetSheets.filter((target) => !warded.has(target.id)), targetRows.filter((row) => !warded.has(row.id)))) warded.set(id, line);
   const slotLevel = typeof cast.slotLevel === "number" ? cast.slotLevel : null;
   const above = Math.max(0, (slotLevel ?? resolvedMech.spellLevel) - resolvedMech.spellLevel);
   if (buff.bySlot?.length) {

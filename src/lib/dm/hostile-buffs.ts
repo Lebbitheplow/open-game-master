@@ -62,7 +62,7 @@ export function unwillingResist(
     if (!live || !hostileTo(encounter, { kind: "sheet", id: caster.id }, { kind: "enemy", id: row.id })) {
       continue;
     }
-    const save = rollEnemySave(campaign.id, live, ability, dc, { magical: true, record: { turn, save: saveSaid("against", spell.name) } });
+    const save = rollEnemySave(campaign.id, live, ability, dc, { magical: true, origin: { ref: caster.id }, record: { turn, save: saveSaid("against", spell.name) } });
     if (save.success) {
       resisted.set(row.id, `${row.displayName} resists ${spell.name} (${ability.toUpperCase()} save ${save.total ?? "made"} vs DC ${dc}): the spell has no effect on it.`);
       continue;

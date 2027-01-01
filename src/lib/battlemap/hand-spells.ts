@@ -6,7 +6,7 @@ import { counterPaidMove } from "@/lib/srd/paid-move-rows";
 import { nameTables } from "@/lib/i18n/fr-tables";
 import { cardMetamagic } from "@/lib/dm/mt-srd-metamagic-logic";
 import { takesTheDead } from "@/lib/srd/dead-targets";
-import { unwillingSaveFor } from "@/lib/srd/unwilling-saves";
+import { unwillingChoiceFor, unwillingSaveFor } from "@/lib/srd/unwilling-saves";
 import { BEST_EFFORT_NOTE, BEST_EFFORT_SHORT } from "@/lib/content/reading-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { signatureCounter } from "@/lib/dm/slotless-casts-logic";
@@ -528,6 +528,10 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
     if (facts?.range.kind === "feet") return t("{feet} ft", { feet: facts.range.feet });
     return feet(fact.range, t);
   })();
+  const unwilling = unwillingSaveFor(engine);
+  // What the unwilling get of a spell with two ways: Reduce, which takes from
+  // a weapon's damage the die Enlarge adds.
+  const foeChoice = unwilling ? unwillingChoiceFor(engine) : null;
   const card: HandCard = {
     id: stored?.item?.id ?? (stored ? `spell:ring:${textKey(stored.ring)}:${textKey(name)}` : `spell:${textKey(name)}`),
     type,
@@ -548,7 +552,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
     target,
     // Revivify and the rest return the dead: their card is aimed at them.
     ...(takesTheDead({ revives: mech.revive }) ? { takesTheDead: true } : {}),
-    ...(target === "ally" && unwillingSaveFor(fact.runsAs ?? name) ? { eitherSide: true } : {}),
+    ...(target === "ally" && unwilling ? { eitherSide: { save: { ability: SAVE_LABEL[unwilling] ?? unwilling.toUpperCase(), dc: stored?.entry.saveDc ?? spellSaveDcFor(sheet, name) ?? 0 }, choice: foeChoice, ...(foeChoice ? { effect: `${conditionWord(foeChoice, t, locale, name)}${rolled ? `, -${rolled.dice}` : ""}` } : {}) } } : {}),
     toHit: struck ? struck.toHit : toHit,
     ...(struck?.toHitDice ? { toHitDice: struck.toHitDice } : {}),
     ...(struck?.rollAdvantage ? { rollAdvantage: struck.rollAdvantage } : {}),
