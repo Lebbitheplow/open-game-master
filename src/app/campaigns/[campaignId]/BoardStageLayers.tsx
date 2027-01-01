@@ -6,7 +6,9 @@ import { seededUnit } from "@/lib/battlemap/delivery";
 import type { StageToken } from "@/app/campaigns/[campaignId]/BoardStage";
 import type { PlayerMapView } from "@/lib/battlemap/view";
 import { HostSvgImage } from "@/components/ui/HostSvgImage";
+import { contentName } from "@/lib/content/names";
 import { iconCandidates } from "@/lib/icons";
+import { useT } from "@/lib/locale";
 import { matchArmor } from "@/lib/srd/armor";
 import { matchWeapon } from "@/lib/srd/weapons";
 
@@ -283,11 +285,24 @@ export function AimScrim({ width, height }: { width: number; height: number }) {
   );
 }
 
+// "2 Dagger on the ground, dropped by Mira: within reach". Four whole lines,
+// so no language has to follow the order the pieces have in English.
+function dropTitle(t: ReturnType<typeof useT>, drop: NonNullable<PlayerMapView["drops"]>[number], item: string): string {
+  const name = drop.name.slice(0, drop.name.length - item.length) + contentName("items", item, t.locale);
+  if (drop.by) {
+    return drop.reach
+      ? t("{item} on the ground, dropped by {name}: within reach", { item: name, name: drop.by })
+      : t("{item} on the ground, dropped by {name}", { item: name, name: drop.by });
+  }
+  return drop.reach ? t("{item} on the ground: within reach", { item: name }) : t("{item} on the ground", { item: name });
+}
+
 // Things dropped on the board (issue #424): each at the corner of its square,
 // over the figures so a sword at someone's feet still shows, and never in
 // the way of a tap. Several on one square sit side by side. One within the
 // viewer's reach wears a ring: it can be picked up from where they stand.
 export const DropLayer = memo(function DropLayer({ drops }: { drops: NonNullable<PlayerMapView["drops"]> }) {
+  const t = useT();
   if (!drops.length) {
     return null;
   }
@@ -309,7 +324,7 @@ export const DropLayer = memo(function DropLayer({ drops }: { drops: NonNullable
         const cy = drop.y * TILE + TILE - size / 2 - 3;
         return (
           <g key={drop.id} className="board-drop" data-drop-id={drop.id} data-reach={drop.reach ? "" : undefined}>
-            <title>{`${drop.name} on the ground${drop.by ? `, dropped by ${drop.by}` : ""}${drop.reach ? ": within reach" : ""}`}</title>
+            <title>{dropTitle(t, drop, item)}</title>
             {drop.reach ? <circle className="board-drop-reach" cx={cx} cy={cy} r={size * 0.68} fill="none" stroke="#f5d97a" strokeWidth={1.5} /> : null}
             <circle cx={cx} cy={cy} r={size * 0.56} fill="#0c0a09" fillOpacity={0.72} stroke="#d4ab3a" strokeWidth={1} />
             {src ? <HostSvgImage href={src} x={cx - size / 2} y={cy - size / 2} width={size} height={size} /> : null}

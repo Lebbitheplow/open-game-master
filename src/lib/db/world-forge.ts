@@ -49,7 +49,9 @@ import { companyRefFound, companyView, type CompanyView } from "@/lib/db/world-c
 import { companyOf, keepsCompany, readCompany, readCompanyTactics } from "@/lib/worldforge/company";
 import { byName, textKey } from "@/lib/language/text-logic";
 import { forgetRecordVersions, keepRecordVersion } from "@/lib/db/record-versions";
+import { lawBook } from "@/lib/world/law";
 import { rulerReader, type RulerHere } from "@/lib/world/ruler";
+import { standingFacts } from "@/lib/world/standing-logic";
 import { homelandOf, subjectFacts, subjectPlace } from "@/lib/world/subject-logic";
 
 // The workshop's WorldForge: one document beside the records it describes
@@ -292,6 +294,9 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
   // Who rules each place (src/lib/world/ruler.ts): its own "ruled by" link,
   // a bigger place's, or the kingdom painted under it.
   const rulerAt = rulerReader(campaignId, doc.links);
+  // The factions that openly rule somewhere: a group one of them publicly
+  // counts an enemy is outlawed in its lands (src/lib/world/law.ts).
+  const rulers = new Set<string>();
   // The places filed under each place, found once: asking every place for
   // its parts by reading the whole list was a place squared in a big world.
   const partsOf = new Map<string, string[]>();
@@ -329,6 +334,8 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
   for (const place of places) {
     const ref = refOf("location", place.id);
     const own = entry(ref);
+    const ruler = rulerAt(place.id);
+    if (ruler?.open && ruler.faction.power > 0) rulers.add(ruler.faction.id);
     out.push({
       ref, shelf: "location", id: place.id, name: place.name, tagline: "", text: place.layoutDescription, aliases: placeAliases(place, own), tags: own.tags, portrait: own.image, entry: own, createdAt: place.createdAt,
       // The region map's "Part of" (the place's own column) and the places
@@ -340,16 +347,28 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
         ...(place.hidden ? { hidden: true } : {}),
         partOf: place.parentName ?? "",
         parts: (partsOf.get(textKey(place.name)) ?? []).join(", "),
-        ...ruledFacts(rulerAt(place.id), placeNames),
+        ...ruledFacts(ruler, placeNames),
       },
       realmId: place.realmId ?? "",
     });
     const parent = place.parentName ? placeByName.get(textKey(place.parentName)) : undefined;
     held.set(ref, { parent: place.parentName ? { ref: parent ? refOf("location", parent.id) : "", name: parent?.name ?? place.parentName } : null });
   }
-  for (const faction of listFactions(campaignId)) {
+  const factions = listFactions(campaignId);
+  const book = lawBook(campaignId, doc.links);
+  for (const faction of factions) {
     const ref = refOf("faction", faction.id);
     const own = kindEntry(doc, entry(ref), faction.kind);
+    // How it stands with every other group and where it is outlawed (the
+    // factions design, step 3): worked out on each read from the ties an
+    // author wrote and what the table holds, so a war or a new ruler shows
+    // here without anyone writing it down.
+    const rows = factions.flatMap((other) => {
+      const standing = other.id === faction.id ? null : book.standing(faction.id, other.id);
+      return standing && (standing.acts || standing.open) ? [{ id: other.id, name: other.name, standing }] : [];
+    });
+    const lands = book.lands(faction.id).map((land) => ({ ...land, name: placeNames.get(land.placeId) ?? "" })).filter((land) => land.name);
+    const named = (status: "outlawed" | "welcome", open: boolean) => lands.filter((land) => land.law.status === status && land.law.open === open).map((land) => land.name);
     out.push({
       ref, shelf: "faction", id: faction.id, name: faction.name, tagline: faction.blurb, text: "", aliases: own.aliases, tags: faction.tags, portrait: faction.portraitPath, entry: own, createdAt: faction.createdAt,
       // A god (a faction of kind "deity", src/lib/dm/faction-ranks-logic.ts)
@@ -365,6 +384,14 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
         ...(faction.ranks.length ? { ranks: faction.ranks.map((rank) => rank.name).join(", ") } : {}),
         ...(faction.values.honours.length ? { honours: faction.values.honours.join(", ") } : {}),
         ...(faction.values.abhors.length ? { abhors: faction.values.abhors.join(", ") } : {}),
+        ...standingFacts({
+          rows,
+          outlawedIn: named("outlawed", true),
+          welcomeIn: named("welcome", true),
+          secretlyOutlawedIn: named("outlawed", false),
+          secretlyWelcomeIn: named("welcome", false),
+          outlawedUnder: factions.filter((other) => other.id !== faction.id && rulers.has(other.id) && book.standing(other.id, faction.id).open === "enemy").map((other) => other.name),
+        }),
       },
     });
   }

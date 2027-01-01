@@ -2030,6 +2030,40 @@ const fightInBuilding = {};
   }
 }
 
+// Fights opened for a long shot, per viewport: the archer 120 feet from the
+// goblins on a board of thirty-odd squares, and 200 on one of nearly fifty.
+const wideFight = { near: {}, far: {} };
+{
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    for (const [reach, distanceFeet] of [["near", 120], ["far", 200]]) {
+      const table = campaigns.createCampaign(world.owner.id, {
+        title: `Long Shot ${distanceFeet} (${viewport})`,
+        description: "A table whose fight opened across open ground.",
+        theme: "high-fantasy",
+        maxPlayers: 6,
+        startingLevel: 3,
+        difficulty: "normal",
+        gameSettings: { ttsEnabled: false, dmMode: "human" },
+      });
+      const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+      if ("error" in seated) {
+        throw new Error(`could not seat the player at the long shot table: ${seated.error}`);
+      }
+      campaigns.setCampaignStatus(table.id, "active");
+      sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Tamsin Reed", class: "ranger", level: 3 }));
+      const started = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: world.owner.id }, {
+        name: "start_encounter",
+        args: { enemies: [{ monster: "goblin", count: 2 }], distanceFeet, scene: "plains" },
+      });
+      if (!started.ok) {
+        throw new Error(`the long shot table's fight did not start: ${started.error}`);
+      }
+      wideFight[reach][viewport] = table.id;
+    }
+  }
+}
+
 // A person's table where two goblins act before the hero, per viewport
 // (table function audit 2026-10-26, T11 and T09): the goblins win
 // initiative, so the fight opens held for their turns, and the second is
@@ -3592,6 +3626,78 @@ const tidesOfChaos = {};
     encounterRows.saveEncounter({ ...encounter, orderReady: true, turnIndex: place, turnBudget: null, legendary: { ...encounter.legendary, due: [] } });
     campaigns.setFloor(table.id, initiativeFloorFor(table.id) ?? { mode: "open" });
     tidesOfChaos[viewport] = { id: table.id, sorcerer: sorcerer.id };
+  }
+}
+
+// The features that move another creature (scenario paid-move-card, issue
+// 1773): per row and viewport, the holder's turn in a fight on a cleared
+// board, one ally in the feature's reach and one out of it.
+const paidMoveTables = {};
+{
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  const encounterRows = await import("../../src/lib/db/encounters.ts");
+  const maps = await import("../../src/lib/db/battle-maps.ts");
+  const { initiativeFloorFor } = await import("../../src/lib/dm/encounter-tools.ts");
+  const rows = {
+    telekinetic: { hero: { name: "Sera Holt", class: "fighter", subclass: "Psi Warrior", level: 5 }, near: [6, 3] },
+    hiddenPaths: { hero: { name: "Wren Alder", class: "druid", subclass: "Circle of Dreams", level: 10 }, near: [4, 3] },
+    benign: { hero: { name: "Ilse Marrin", class: "wizard", subclass: "School of Conjuration", level: 6 }, near: [6, 3] },
+    crescent: { hero: { name: "Nyx Callow", class: "sorcerer", subclass: "Lunar Sorcery", level: 18 }, near: [4, 3], phase: "Crescent Moon" },
+    misty: { hero: { name: "Tam Rill", class: "ranger", subclass: "Fey Wanderer", level: 15 }, near: [4, 3] },
+  };
+  // A GM who plays a character of their own: the same card at a table the
+  // lead runs, where the board took no square from the Hand.
+  rows.gm = { ...rows.telekinetic, runs: true };
+  for (const [row, { hero, near, phase, runs }] of Object.entries(rows)) {
+    paidMoveTables[row] = {};
+    const gmId = runs ? world.owner.id : player.id;
+    for (const viewport of ["desktop", "phone"]) {
+      const title = `Paid Move Table (${row}, ${viewport})`;
+      const table = campaigns.createCampaign(gmId, {
+        title,
+        description: "A feature that moves a friend, and two friends.",
+        theme: "high-fantasy",
+        maxPlayers: 6,
+        startingLevel: hero.level,
+        difficulty: "normal",
+        gameSettings: { ttsEnabled: false, dmMode: "human" },
+      });
+      const seated = campaigns.joinByInviteCode(runs ? player.id : world.owner.id, campaigns.getCampaignById(table.id).inviteCode);
+      if ("error" in seated) {
+        throw new Error(`could not seat the lead at ${title}: ${seated.error}`);
+      }
+      campaigns.setCampaignStatus(table.id, "active");
+      const holder = sheets.createSheet(table.id, world.owner.id, hero.level, heroInput({ ...hero, maxHp: 60, abilities: { str: 14, dex: 14, con: 14, int: 16, wis: 16, cha: 16 } }));
+      const nearAlly = sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Bram Near", class: "rogue", level: 3, maxHp: 24 }));
+      const farAlly = sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Odo Far", class: "rogue", level: 3, maxHp: 24 }));
+      const asGm = { kind: "human", userId: gmId };
+      if (phase) {
+        const chosen = await invokeEngine(campaigns.getCampaignById(table.id), asGm, { name: "use_resource", args: { characterId: holder.id, resource: "Lunar Phase", variant: phase } });
+        if (!chosen.ok) {
+          throw new Error(`${title}: the phase was not chosen: ${chosen.error}`);
+        }
+      }
+      const started = await invokeEngine(campaigns.getCampaignById(table.id), asGm, { name: "start_encounter", args: { enemies: [{ monster: "goblin", count: 1 }] } });
+      if (!started.ok) {
+        throw new Error(`the fight of ${title} did not start: ${started.error}`);
+      }
+      const encounter = encounterRows.getActiveEncounter(table.id);
+      const place = encounter.order.findIndex((entry) => entry.characterId === holder.id);
+      if (place < 0) {
+        throw new Error(`${title}: the holder has no place in the order`);
+      }
+      const board = maps.getBattleMapForEncounter(encounter.id);
+      maps.setBattleMapTerrain(board.id, ".".repeat(board.width * board.height));
+      getDatabase().prepare("UPDATE battle_maps SET doors_json = '{}' WHERE id = ?").run(board.id);
+      const put = (refId, x, y) => maps.moveToken(maps.getTokenByRef(board.id, refId).id, x, y, 0);
+      put(holder.id, 3, 3);
+      put(nearAlly.id, ...near);
+      put(farAlly.id, 12, 8);
+      put(encounterRows.listEnemies(encounter.id)[0].id, 3, 8);
+      encounterRows.saveEncounter({ ...encounter, orderReady: true, turnIndex: place, turnBudget: null, legendary: { ...encounter.legendary, due: [] } });
+      campaigns.setFloor(table.id, initiativeFloorFor(table.id) ?? { mode: "open" });
+      paidMoveTables[row][viewport] = { id: table.id, holder: holder.id, near: nearAlly.id, far: farAlly.id };
+    }
   }
 }
 
@@ -6329,6 +6435,7 @@ const bench2Titles = {};
   const encounterRows = await import("../../src/lib/db/encounters.ts");
   const { initiativeFloorFor } = await import("../../src/lib/dm/encounter-tools.ts");
   const { createDmTurn } = await import("../../src/lib/db/dm-turns.ts");
+  const { petRef } = await import("../../src/lib/battlemap/pet-ref.ts");
   const { createCompanionUser } = await import("../../src/lib/db/users.ts");
   const { dice, clearDice } = await import("../lib/enforce-world.mjs");
   const slots = () => ({ 1: { max: 4, used: 0 }, 2: { max: 3, used: 0 }, 3: { max: 2, used: 0 } });
@@ -6625,7 +6732,8 @@ const bench2Titles = {};
       }
       const { rows, place } = await fightAt(table, player, [{ monster: "goblin", count: 2 }]);
       const [g1, g2] = [named(rows, "goblin", 0), named(rows, "goblin", 1)];
-      [[ranger.id, 0, 0], [g1.id, 1, 0], [ally.id, -2, 0], [g2.id, -3, 0]].forEach(([refId, dx, dy]) => place(refId, dx, dy));
+      // The feature asks for the drake within 30 feet.
+      [[ranger.id, 0, 0], [g1.id, 1, 0], [ally.id, -2, 0], [g2.id, -3, 0], [petRef(ranger.id, sheets.getSheetById(ranger.id).pets[0].name), 0, 2]].forEach(([refId, dx, dy]) => place(refId, dx, dy));
       turnOf(table, g1.id, { legendary: { due: [g1.id, g2.id] } });
       await pass(table, [[g1.id, ranger.id, [15, 3]], [g2.id, ally.id, [15, 3]]]);
       turnOf(table, ranger.id);
@@ -6832,6 +6940,25 @@ const bench2Titles = {};
       messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "system", glyph: "cue-bell", content });
     }
     bench2.actMilestone[viewport] = { id: table.id, line };
+  }
+  // prologue (204): a table that has just begun, as setup, the prologue
+  // (src/lib/dm/prologue.ts) and the opening scene leave its log.
+  bench2.prologue = {};
+  for (const viewport of ["desktop", "phone"]) {
+    const { PROLOGUE_GLYPH } = await import("../../src/lib/dm/ooc-question.ts");
+    const table = tableFor(`Prologue Table (${viewport})`, world.owner, player, { dmMode: "ai" });
+    sheets.createSheet(table.id, world.owner.id, 1, heroInput({ name: "Brannoc", class: "fighter", level: 1, maxHp: 12 }));
+    sheets.createSheet(table.id, player.id, 1, heroInput({ name: "Pella", class: "rogue", level: 1, maxHp: 9 }));
+    const told = [
+      "Aldermere lives by the river. Barges bring grain down from the hill farms, and everybody sets their day by the bell at the ferry house. Nine days ago the bell went silent, and since that morning the fog has not lifted.",
+      "Brannoc is broad and grey at the temples, with a burn scar over the left hand. People say he soldiered in the north. Pella came down the river with one bag, and the ferryman says she counted the exits before she sat.",
+      "The reeve has asked for two people who are not afraid of the fog. The ferry house stands at the end of the quay, its door open, its rope hanging without a bell.",
+    ].join("\n\n");
+    const scene = "The reeve is waiting under the bare bell rope, hat in hand, and she looks at the two of you as if you were late.\n\n**GM:** Brannoc, Pella, what do you do?";
+    for (const line of [{ authorType: "system", glyph: "cue-bell", content: "The party is assembled and the adventure begins." }, { authorType: "dm", glyph: PROLOGUE_GLYPH, content: told }, { authorType: "dm", content: scene }]) {
+      messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), ...line });
+    }
+    bench2.prologue[viewport] = { id: table.id };
   }
   // hand-share (140): the turn of a companion the lead commands, on the
   // lead's own board. On a short board the turn's heading gives way, and the
@@ -7721,6 +7848,7 @@ const ids = {
   witchBolt,
   flurryTables,
   tidesOfChaos,
+  paidMoveTables,
   speciesSpells,
   noticeTables,
   suggestTables,
@@ -7821,6 +7949,7 @@ const ids = {
   longOpening,
   storyLanguages,
   fightInBuilding,
+  wideFight,
   enemyTurns,
   takeOut,
   revealTables,

@@ -148,7 +148,8 @@ export async function promptTableCases() {
     // A cloud provider and the Ollama provider read the same: the state after
     // the rules as one message.
     "chat provider (cloud, Ollama)": () => ({ stateAfterRules: true }),
-    "agent program": () => ({}),
+    // One names who is not at a fight itself (src/lib/dm/fight-placement.ts).
+    "agent program": () => ({ campaign: { ...base.campaign, settings: { ...base.campaign.settings, textProvider: "harness" } } }),
     "state asked after the transcript": () => ({ stateAfterRules: true, momentAfterHistory: true }),
     // A custom address whose server did not show that it keeps a slot.
     "custom address": () => ({ stateAfterRules: true, momentApart: true }),

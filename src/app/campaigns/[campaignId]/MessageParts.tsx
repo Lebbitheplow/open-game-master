@@ -26,6 +26,7 @@ import { TURN_CHANGE_WORDS } from "@/lib/dm/turn-rows-logic";
 import { contentName, partyIdentityName } from "@/lib/content/names";
 import { playerFaces } from "@/lib/speaker-faces";
 import { translateMoveLine } from "@/lib/battlemap/move-note-words";
+import { fightClauses, fightLine, pactLine, storyClauses, storyLine } from "@/lib/i18n/line-readers";
 import {
   ADVENTURE_BEGINS_NOTE,
   haltedTurnPrefix,
@@ -213,9 +214,12 @@ export function translateSystemNote(t: T, raw: string, calendar?: CalendarDefini
   if (halted) {
     return t("The GM ran into a problem: {reason}", { reason: translateHaltedReason(t, raw.slice(halted.length)) });
   }
+  // The fight's and the story's own notes, each a table of whole sentences.
+  const told = fightLine(t, raw) ?? storyLine(t, raw);
+  if (told !== null) return told;
   // An opportunity attack on a walk: the board's own note, posted here too
   // (src/lib/dm/opportunity.ts tableNote), read the same way.
-  const moved = translateMoveLine(t, raw);
+  const moved = translateMoveLine(t, raw, true);
   if (moved !== raw) return moved;
   if (raw === "The fight is over.") return t("The fight is over.");
   if (raw === "Every character is down and none can rise on their own.") {
@@ -512,34 +516,8 @@ export function translateSystemNote(t: T, raw: string, calendar?: CalendarDefini
   out = out.replace(/([^.\s\n][^.\n]*?) does not attack this turn\./g, (_, name) =>
     t("{name} does not attack this turn.", { name: name.trim() }),
   );
-  out = out.replace(
-    /([^:;]+) attacks ([^:]+?) with ([^(:]+) \(([^)]+) vs AC (\d+): (HIT|CRIT|MISS)(?: for ([^)]+(?:\([^)]*\))?))?\)\./g,
-    (_, enemy, target, weapon, roll, ac, outcome, dmg) => {
-      const outcomeFr =
-        outcome === "HIT" ? t("HIT") : outcome === "CRIT" ? t("CRIT") : t("MISS");
-      return dmg
-        ? t("{enemy} attacks {target} with {weapon} ({roll} vs AC {ac}: {outcome} for {dmg}).", {
-            enemy: enemy.trim(),
-            target: target.trim(),
-            weapon: weapon.trim(),
-            roll,
-            ac,
-            outcome: outcomeFr,
-            dmg,
-          })
-        : t("{enemy} attacks {target} with {weapon} ({roll} vs AC {ac}: {outcome}).", {
-            enemy: enemy.trim(),
-            target: target.trim(),
-            weapon: weapon.trim(),
-            roll,
-            ac,
-            outcome: outcomeFr,
-          });
-    },
-  );
-  out = out.replace(/ ([^.\n!]+) falls!/g, (_, target) => ` ${t("{target} falls!", { target })}`);
   out = out.replace(/^Combat begins\. Initiative order: /, () => `${t("Combat begins. Initiative order:")} `);
-  return out;
+  return storyClauses(t, fightClauses(t, out));
 }
 
 // A player's line as it is shown: the sentence a played card wrote reads in
@@ -667,7 +645,7 @@ export function SystemMessage({ content, glyph }: { content: string; glyph?: Sys
           <VenetianMask className="size-3.5" aria-hidden="true" />
           {t("Revealed")}
         </p>
-        <p className="mt-0.5 text-sm leading-snug text-violet-50">{content.slice(PACT_REVEAL_PREFIX.length)}</p>
+        <p className="mt-0.5 text-sm leading-snug text-violet-50">{pactLine(t, content.slice(PACT_REVEAL_PREFIX.length))}</p>
       </div>
     );
   }
@@ -708,7 +686,7 @@ export function ShopOpenLine({ content, onBrowse }: { content: string; onBrowse?
   return (
     <p className="session-sysline">
       <GameIcon icon={{ kind: "glyph", key: "cue-coin" }} size="size-6" />
-      <span id={lineId} className="min-w-0">{content}</span>
+      <span id={lineId} className="min-w-0">{storyLine(t, content) ?? content}</span>
       {onBrowse ? (
         <button type="button" onClick={onBrowse} aria-describedby={lineId} data-browse-wares="" className={kitButtonClass("small", "shrink-0 not-italic text-amber-100")}>
           <GameIcon icon={{ kind: "glyph", key: "tab-market" }} size="size-5" />

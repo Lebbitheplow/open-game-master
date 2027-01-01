@@ -4,6 +4,7 @@ import { layFightSetup } from "@/lib/workshop/fight-setup";
 import { getActiveEncounter, getEncounterNote, getEncounterSource, listEnemies } from "@/lib/db/encounters";
 import { fightPrep, sourceTacticsLine } from "@/lib/dm/fight-prep-logic";
 import { listRemovals } from "@/lib/db/fight-removals";
+import { listNpcs } from "@/lib/db/npcs";
 import { getPreparedMap } from "@/lib/db/prepared-maps";
 import { describeExtras, fightNoteLine, formatRoster, rosterSummary, savedMapNote } from "@/lib/dm/encounter-template-logic";
 import { preparedFit, withoutDoubles } from "@/lib/dm/prepared-fit";
@@ -89,8 +90,9 @@ export const runPreparedEncounterTool: ToolDef = {
         absent: {
           type: "array",
           items: { type: "string" },
-          description: "Those not at it, as for start_encounter.",
+          description: "Those not at it, as for start_encounter; [] if none.",
         },
+        behindDoor: { type: "array", items: { type: "string" } },
         // The ground, lair and edge when the fight has none of its own (WAVE1
         // ruling R9). Measured: the three cost 46 tokens of the compact set
         // (331 to 377 for this tool, scripts/test-prompt-window.mjs and
@@ -105,11 +107,12 @@ export const runPreparedEncounterTool: ToolDef = {
           properties: {
             enemySide: { type: "string", enum: [...BUILDING_SIDES] },
             openings: { type: "integer", maximum: MAX_OPENINGS },
+            outside: { type: "array", items: { type: "string" } },
           },
           required: ["enemySide"],
         },
       },
-      required: ["name"],
+      required: ["name", "absent", "behindDoor"],
     },
   },
 };
@@ -160,9 +163,9 @@ function takenOutLine(encounterId: string): string {
 // The sheets an `absent` names with what goes with them, read as
 // start_encounter reads it; none when it names nobody it can place, which
 // start_encounter then refuses.
-function awayIdsAsked(absent: unknown, party: CharacterSheet[]): string[] {
+function awayIdsAsked(campaign: Campaign, absent: unknown, party: CharacterSheet[]): string[] {
   const names = typeof absent === "string" ? [absent] : Array.isArray(absent) ? absent.filter((name): name is string => typeof name === "string") : [];
-  const away = names.length ? resolveAwayNames(names, party) : null;
+  const away = names.length ? resolveAwayNames(names, party, listNpcs(campaign.id)) : null;
   return away && "ids" in away ? withFollowers(away.ids, party) : [];
 }
 
@@ -208,7 +211,7 @@ export function runPreparedEncounter(
   // is to who is at the fight: measured against someone away, it ran whole
   // and start_encounter refused it as too deadly, which this tool cannot cut.
   const party = fightingParty(campaign);
-  const here = atTheFight({ awayIds: awayIdsAsked(args.absent, party) }, party);
+  const here = atTheFight({ awayIds: awayIdsAsked(campaign, args.absent, party) }, party);
   // Somebody of the roster who has joined the party since stays out of it as
   // a foe. A fight that was only them is start_encounter's to refuse, by name.
   const joined = withoutDoubles(campaign, template.enemies);

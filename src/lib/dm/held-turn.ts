@@ -30,6 +30,7 @@ import { getDmTurn } from "@/lib/db/dm-turns";
 import { activePublicEncounter } from "@/lib/db/encounter-view";
 import { publishPersisted } from "@/lib/events";
 import { countTurnStarts, endTurnStartHolds, turnHoldKeys } from "@/lib/dm/condition-tick";
+import { comeThroughDoor } from "@/lib/dm/fight-away";
 import { partyRegenerates } from "@/lib/dm/party-traits";
 import { beginTurns } from "@/lib/dm/turn-end";
 import { lateFor } from "@/lib/dm/last-hit";
@@ -70,6 +71,7 @@ export function startHeldTurn(campaign: Campaign, encounter: Encounter): string 
     return null;
   }
   delete encounter.legendary.turnStart;
+  comeThroughDoor(campaign, encounter, id);
   encounter.reactionsUsed = withoutReactionsOf(encounter.reactionsUsed, id);
   partyRegenerates(campaign, [id]);
   endTurnStartHolds(campaign, encounter.id, new Set([id]));

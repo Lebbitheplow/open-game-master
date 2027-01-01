@@ -698,6 +698,10 @@ test("every combat form sends only fields its handler reads", () => {
 // (src/lib/dm/encounter-logic.ts resolveEncounterOutcome).
 const HANDLER_FILLS_IN = {
   end_encounter: ["outcome"],
+  // And a fight with nobody named absent has everyone there: the model is asked
+  // every time so that it thinks of it (issue 1787), a person sees the row.
+  start_encounter: ["absent", "behindDoor"],
+  run_prepared_encounter: ["absent", "behindDoor"],
 };
 
 // What a tool requires, as a form sends it. The last `required` in the
@@ -812,8 +816,11 @@ const OMITTED_ON_PURPOSE = {
   // any of these keys (src/lib/dm/update-sheet-args.ts).
   update_sheet: "*",
   // The roster is one text field the façade parses (parseRoster), so the
-  // model's per-enemy object keys never appear as form fields.
-  start_encounter: ["enemies"],
+  // model's per-enemy object keys never appear as form fields. Nor who is
+  // behind a door they will open (issues 740 and 1787): it keeps the model
+  // from striking them through it, and a person running the fight sees who is
+  // where, and rolls for no blow they would not allow.
+  start_encounter: ["enemies", "behindDoor"],
   // A person runs one character's downtime per form; the model may batch
   // several in activities, each with the same fields the form offers.
   downtime: ["activities"],

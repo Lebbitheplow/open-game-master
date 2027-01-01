@@ -19,7 +19,7 @@ import {
 } from "@/lib/battlemap/hand-groups";
 import { costLabel, previewRows, type HandAim } from "@/lib/battlemap/hand-play";
 import { cardDisplayName, conditionWord } from "@/lib/battlemap/hand-display";
-import { castRefusalLine } from "@/lib/battlemap/cast-refusal-words";
+import { castRefusalLine } from "@/lib/i18n/line-readers";
 import { HandPreviewRows, typeLabel, WIELD_LABEL } from "@/app/campaigns/[campaignId]/HandCardFace";
 import { HandFindTools } from "@/app/campaigns/[campaignId]/HandGroups";
 

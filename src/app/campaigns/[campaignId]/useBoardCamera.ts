@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { TILE } from "@/app/campaigns/[campaignId]/battleMapCells";
 import { prefersReducedMotion } from "@/lib/effects-mode";
-import { clampZoomTo, fitCamera, minZoomFor } from "@/lib/battlemap/camera-fit";
+import { clampZoomTo, clearOfControls, fitCamera, maxZoomFor, minZoomFor, nearestTile } from "@/lib/battlemap/camera-fit";
 import type { CameraEvent } from "@/lib/scene/state";
 
 // Zoom and pan for the live board (docs/vtt-parity-implementation-plan.md
@@ -31,6 +31,7 @@ const NO_PAN = "[data-token-id], [data-no-pan], button, a, input, select, textar
 const CLEAR_SELECTOR = ":scope > [data-fit-clear]";
 // Room between that chrome and the first tile.
 const CLEAR_GAP = 6;
+const CONTROLS_SELECTOR = ".board-cam";
 
 // What stands over the frame's bottom: the Hand on the fight stage, a
 // sibling of the board in the stage's frame (SessionView.tsx), not a child of
@@ -235,6 +236,17 @@ function cornerToClear(frame: HTMLElement | null): { width: number; height: numb
   return { width: corner.offsetLeft + corner.offsetWidth + CLEAR_GAP, height: corner.offsetTop + corner.offsetHeight + CLEAR_GAP };
 }
 
+// The camera's own buttons, in the frame's bottom right corner. With the Hand
+// over the board they ride on its top edge, which moves as the cards come and
+// go, so the resting view only reckons with them where they stand still.
+function controlsToClear(frame: HTMLElement | null): { left: number; top: number } | null {
+  const buttons = frame?.querySelector<HTMLElement>(CONTROLS_SELECTOR);
+  if (!frame || !buttons?.offsetWidth || footToClear(frame) > 0) return null;
+  const around = frame.getBoundingClientRect();
+  const box = buttons.getBoundingClientRect();
+  return { left: box.left - around.left - CLEAR_GAP, top: box.top - around.top - CLEAR_GAP };
+}
+
 export function useBoardCamera(
   boardWidth: number,
   boardHeight: number,
@@ -242,6 +254,10 @@ export function useBoardCamera(
     enabled?: boolean;
     followTurn: boolean;
     turnTile: { x: number; y: number } | null;
+    // Every figure on the board, for a step in while nobody single has the turn.
+    figures: readonly { x: number; y: number }[];
+    // The viewer's own hero, who a step in goes to first at such a time.
+    own: { x: number; y: number } | null;
     remote: CameraEvent | null;
     onRemoteHandled: () => void;
     // The DM steering everyone else's view is not steered themselves.
@@ -358,9 +374,12 @@ export function useBoardCamera(
 
   const fit = useCallback((): Camera => {
     const m = metrics();
-    return m ? fitCamera({ width: m.width, height: m.whole }, { width: boardWidth, height: boardHeight }, cornerToClear(frameRef.current)) : IDENTITY;
+    if (!m) return IDENTITY;
+    const frame = { width: m.width, height: m.whole };
+    const board = { width: boardWidth, height: boardHeight };
+    return clearOfControls(fitCamera(frame, board, cornerToClear(frameRef.current)), frame, board, controlsToClear(frameRef.current));
   }, [metrics, boardWidth, boardHeight]);
-  const clampZoom = useCallback((zoom: number) => clampZoomTo(zoom, minZoomFor(fit())), [fit]);
+  const clampZoom = useCallback((zoom: number) => clampZoomTo(zoom, minZoomFor(fit()), maxZoomFor(boardWidth)), [fit, boardWidth]);
 
   const zoomAt = useCallback(
     (nextZoom: number, px: number, py: number) => {
@@ -420,7 +439,7 @@ export function useBoardCamera(
   );
 
   // Follow the turn: pan to the current token when it is off screen.
-  const { followTurn, turnTile } = options;
+  const { followTurn, turnTile, figures, own } = options;
   const turnKey = turnTile ? `${turnTile.x},${turnTile.y}` : "";
   useEffect(() => {
     if (!followTurn || !turnTile) {
@@ -529,7 +548,7 @@ export function useBoardCamera(
       }
       // The turn's heading changes width with whose turn it is, and the row
       // with Undo move, which comes after a walk.
-      for (const part of frameEl.querySelectorAll(`${TURN_HUD_SELECTOR}, .board-endturn`)) {
+      for (const part of frameEl.querySelectorAll(`${TURN_HUD_SELECTOR}, .board-endturn, ${CONTROLS_SELECTOR}`)) {
         if (!watched.has(part)) {
           watched.add(part);
           observer.observe(part);
@@ -679,6 +698,26 @@ export function useBoardCamera(
   // taking it too zoomed the board along with the page, and once the page
   // reflowed and the board lost focus the zoom back out never reached it,
   // leaving a few huge tiles (issue 67).
+  // Where a step in goes: the middle of the view, or from the whole board to
+  // whoever's turn it is, and while the enemies act together to the viewer's
+  // own hero, or for a GM to the figure nearest the middle. The middle of a board opened for a long shot is the
+  // empty ground between the sides.
+  const stepIn = useCallback(
+    (factor: number) => {
+      const m = metrics();
+      if (!m) {
+        return;
+      }
+      const target = fittedRef.current ? (turnTile ?? own ?? nearestTile(figures, { x: (boardWidth - 1) / 2, y: (boardHeight - 1) / 2 })) : null;
+      if (target) {
+        centreOn(target, camera.zoom * factor);
+      } else {
+        zoomAt(camera.zoom * factor, m.width / 2, m.height / 2);
+      }
+    },
+    [metrics, zoomAt, centreOn, camera.zoom, turnTile, own, figures, boardWidth, boardHeight],
+  );
+
   const onKeyDown = useCallback(
     (event: React.KeyboardEvent) => {
       if (locked || event.ctrlKey || event.metaKey || event.altKey) {
@@ -701,10 +740,7 @@ export function useBoardCamera(
           y: current.y + moves[event.key][1],
         }));
       } else if (event.key === "+" || event.key === "=") {
-        const m = metrics();
-        if (m) {
-          zoomAt(camera.zoom * 1.2, m.width / 2, m.height / 2);
-        }
+        stepIn(1.2);
       } else if (event.key === "-") {
         const m = metrics();
         if (m) {
@@ -714,15 +750,10 @@ export function useBoardCamera(
         reset();
       }
     },
-    [locked, metrics, zoomAt, camera.zoom, reset],
+    [locked, metrics, zoomAt, stepIn, camera.zoom, reset],
   );
 
-  const zoomIn = useCallback(() => {
-    const m = metrics();
-    if (m) {
-      zoomAt(camera.zoom * 1.25, m.width / 2, m.height / 2);
-    }
-  }, [metrics, zoomAt, camera.zoom]);
+  const zoomIn = useCallback(() => stepIn(1.25), [stepIn]);
   const zoomOut = useCallback(() => {
     const m = metrics();
     if (m) {

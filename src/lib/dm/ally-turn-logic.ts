@@ -30,23 +30,83 @@ export function alliesDueLine(allies: readonly Named[], before: string, after = 
 }
 
 // What start_encounter's result says of who stands beside the party.
-// `aside`: friends of the scene who are no fighters. Whoever is in neither
-// list is bound or senseless.
-export function alliesFieldedNote(every: readonly string[], fighting: readonly string[], aside: readonly string[]): string {
+// `out`: those with no turn (turn-seats.ts), and why. `untold`: those nothing
+// on record says the kind of (npc-creature.ts kindUntold).
+export function alliesFieldedNote(every: readonly string[], fighting: readonly string[], out: ReadonlyArray<{ name: string; why: OutWhy }>, untold: readonly string[] = []): string {
+  const aside = out.filter((entry) => entry.why === "aside").map((entry) => entry.name);
+  const helpless = out.filter((entry) => entry.why !== "aside");
   return [
-    `${listed(every)} ${every.length === 1 ? "stands" : "stand"} on the party's side of the board with a token and initiative: foes may strike them.`,
+    `${listed(every)} ${every.length === 1 ? "stands" : "stand"} on the party's side of the board with a token.`,
     fighting.length
-      ? `${listed(fighting)} ${fighting.length === 1 ? "takes" : "take"} part: on their turn play them with enemy_attack against a foe, or leave it and they make a plain attack of their own (a prisoner in bonds does nothing). end_turn with their enemyId holds them back that turn, when someone orders it.`
+      ? `${listed(fighting)} ${fighting.length === 1 ? "takes" : "take"} part: on their turn play them with enemy_attack against a foe, or leave it and they make a plain attack of their own. Foes may strike them. end_turn with their enemyId holds them back that turn, when someone orders it.`
+      : "",
+    untold.length
+      ? `Nothing on record says what ${listed(untold)} ${untold.length === 1 ? "is, so they fight as a person" : "are, so they fight as people"} under arms: for a creature, send set_npc with race naming it (manticore) before they act.`
       : "",
     aside.length ? `${listed(aside)} ${aside.length === 1 ? "keeps" : "keep"} out of the fighting until you play them with enemy_attack.` : "",
+    helpless.length ? `${listed(helpless.map((entry) => `${entry.name} (${entry.why})`))} ${helpless.length === 1 ? "has" : "have"} no turn and no place in the order. ${HELPLESS_RULE}` : "",
     "If one falls, their record follows when the fight ends. One the story left behind earlier is not here: send npc_state withParty false for them (for a prisoner, heldBy whoever holds them now) so no later fight fields them.",
   ]
     .filter(Boolean)
     .join(" ");
 }
 
+// Why somebody at the party's side has no turn: tied up, senseless, or no
+// fighter.
+export type OutWhy = "bound" | "senseless" | "aside";
+
+export function outWhy(conditions: readonly string[]): OutWhy {
+  return conditions.includes("unconscious") ? "senseless" : conditions.includes("restrained") ? "bound" : "aside";
+}
+
+const HELPLESS_RULE = "Foes go for those who fight: send a blow at one so helpless only when the story gives that foe a reason to. Freed (npc_state) or brought round, they take their place in the order.";
+
+// The table's line for one of them as the fight opens (issue 1786).
+export function outOfOrderLine(name: string, why: OutWhy): string {
+  switch (why) {
+    case "bound":
+      return `${name} is bound and takes no turns.`;
+    case "senseless":
+      return `${name} lies senseless and takes no turns.`;
+    case "aside":
+      return `${name} keeps out of the fighting.`;
+  }
+}
+
+// The table's line for one a fight goes on without (issue 1787).
+export function notAtFightLine(name: string): string {
+  return `${name} is not at this fight.`;
+}
+
+// And for one in the order who is still behind a door they can open.
+export function behindDoorLine(name: string): string {
+  return `${name} is behind a shut door and comes in on their own turn.`;
+}
+
+// The same for the GM, in the opening's result and in GAME STATE.
+export function behindDoorNote(names: readonly string[]): string {
+  return `${names.join(", ")}: behind a shut door, in the order with no token yet. Nothing crosses it to them or from them until their own turn, when the server puts them on the board: narrate them opening it then.`;
+}
+
+export function throughDoorLine(name: string): string {
+  return `${name} opens the door and comes into the fight.`;
+}
+
+// How the GM brings such an NPC in: they have no initiative to ask for.
+export function awayNpcsArrive(names: readonly string[]): string {
+  return `When ${listed(names)} ${names.length === 1 ? "comes" : "come"} through to it, npc_state withParty true puts them on the board and in the order.`;
+}
+
+// And when they take their place in it after all.
+export function takesPlaceLine(name: string): string {
+  return `${name} joins the turn order.`;
+}
+
 // The Sides entry of an ally: how she is played and how she is targeted.
-export function allySidesEntry(ally: Named): string {
+export function allySidesEntry(ally: Named & { out?: OutWhy }): string {
+  if (ally.out && ally.out !== "aside") {
+    return `${tagged(ally)} is with the party and ${ally.out}: no turn, no place in the order. ${HELPLESS_RULE}`;
+  }
   return `${tagged(ally)} is an ALLY at the party's side of their own will, controlled by nobody: on their turn enemy_attack takes a foe's enemyId as targetCharacterId; a foe's enemy_attack takes ${ally.enemyId} as targetCharacterId, and the party's buffs reach them (cast_buff targetCharacterIds)`;
 }
 

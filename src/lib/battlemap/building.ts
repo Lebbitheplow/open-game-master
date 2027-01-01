@@ -35,6 +35,9 @@ export type BuildingPlan = {
   enemySide: BuildingSide;
   // A door plus windows, 1 to MAX_OPENINGS.
   openings?: number | null;
+  // Who of the party's side stands outside with the enemies, by name (issue
+  // 1787). start_encounter reads the names; the drawing takes their sizes.
+  outside?: string[] | null;
 };
 
 export type BuildingFacts = {
@@ -98,8 +101,10 @@ export function drawBuilding(
     // One per enemy, in the order their tokens are placed.
     enemyFootprints: Footprint[];
     enemyDistanceTiles?: number;
+    // One per creature of the party's side who is not in the house.
+    outsideFootprints?: Footprint[];
   },
-): GeneratedMap & { building: BuildingFacts } {
+): GeneratedMap & { building: BuildingFacts; outsideSpawns: XY[] } {
   const { width, height } = map;
   const side = input.plan.enemySide;
   const openings = Math.min(MAX_OPENINGS, Math.max(1, input.plan.openings ?? DEFAULT_OPENINGS));
@@ -118,13 +123,14 @@ export function drawBuilding(
 
   // A creature larger than the doorway squeezes through one size smaller
   // (movement.ts), so the door is as wide as that: a Huge one still gets in.
-  const largest = Math.max(1, ...input.enemyFootprints);
+  const largest = Math.max(1, ...input.enemyFootprints, ...(input.outsideFootprints ?? []));
   const doorWidth = Math.max(1, largest - 1);
 
   // The yard keeps room for every enemy and the way to the door, and what is
   // left over is the most the house can take: a party that does not fit
   // makes it grow, along the long side first.
-  const enemyArea = input.enemyFootprints.reduce((sum, footprint) => sum + footprint * footprint, 0);
+  const outside = input.outsideFootprints ?? [];
+  const enemyArea = [...input.enemyFootprints, ...outside].reduce((sum, footprint) => sum + footprint * footprint, 0);
   const yardDepth = Math.max(2, Math.ceil((enemyArea * 2) / Math.max(1, alongMax - 2)) + 1);
   const back = 2;
   const deepest = Math.max(2, depthMax - 2 - yardDepth - back - 1);
@@ -316,8 +322,37 @@ export function drawBuilding(
   }
   const enemySpawns = enemySpots.flatMap((spot) => (spot ? [spot] : []));
 
+  // Those of the party's side who are out there too: on the enemies' side of
+  // the wall, as far from them as the fight opens and no farther from the door
+  // than that asks. Where the yard is full they stand round the house, like
+  // an enemy it had no room for.
+  const enemyTiles = enemySpots.flatMap((spot, index) => (spot ? footprintTiles(spot, input.enemyFootprints[index]) : []));
+  const outsideSpawns = outside.flatMap((footprint): XY[] => {
+    const inYard = anchors.filter((anchor) => standable(anchor, footprint, false));
+    const [pick] = (inYard.length ? inYard : everywhere.filter((anchor) => besideHouse(anchor, footprint, true)))
+      .map((anchor) => {
+        const own = footprintTiles(anchor, footprint);
+        const away = enemyTiles.length ? tilesBetweenSides(enemyTiles, own) : opening;
+        return { anchor, short: Math.max(0, opening - away), walk: tilesBetweenSides(door, own) };
+      })
+      .sort((a, b) => a.short - b.short || a.walk - b.walk);
+    if (!pick) {
+      return [];
+    }
+    for (const tile of footprintTiles(pick.anchor, footprint)) {
+      const at = tileIndex(width, tile.x, tile.y);
+      taken.add(at);
+      if (blocksMove(tiles[at])) {
+        tiles[at] = TERRAIN.floor;
+      }
+    }
+    return [pick.anchor];
+  });
+
   // Every enemy can walk to the door: a fence or a thicket that cut one off
-  // gets a gap, in the yard, so it never touches the house.
+  // gets a gap, in the yard, so it never touches the house. So can whoever of
+  // the party's side is out there with them.
+  const outThere = [...enemySpawns, ...outsideSpawns];
   const startAt = frame.at(doorAt, front + 1);
   const reached = new Set<number>([tileIndex(width, startAt.x, startAt.y)]);
   const queue: XY[] = [startAt];
@@ -340,7 +375,7 @@ export function drawBuilding(
   flood();
   for (const tile of yard) {
     const spot = frame.at(tile.along, tile.depth);
-    if (!enemySpawns.some((enemy) => enemy.x === spot.x && enemy.y === spot.y) || reached.has(tileIndex(width, spot.x, spot.y))) {
+    if (!outThere.some((enemy) => enemy.x === spot.x && enemy.y === spot.y) || reached.has(tileIndex(width, spot.x, spot.y))) {
       continue;
     }
     const step = tile.along < doorAt ? 1 : -1;
@@ -367,6 +402,7 @@ export function drawBuilding(
     lights: map.lights.filter((light) => !blocksMove(terrain[tileIndex(width, light.x, light.y)])),
     pcSpawns,
     enemySpawns,
+    outsideSpawns,
     building: {
       x0: Math.min(corners[0].x, corners[1].x),
       y0: Math.min(corners[0].y, corners[1].y),

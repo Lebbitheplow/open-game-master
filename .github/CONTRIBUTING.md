@@ -130,6 +130,8 @@ artwork, the addon framework, settings and controls, releases.
    `node scripts/score-cards.mjs --model <name>` plays the Hand's cards
    against it and counts how many the right tool resolved, before and
    after the change (the script's header has the details).
+   `node scripts/score-fight-placement.mjs --model <name>` does the same for
+   who is at a fight as it opens, and scores another checkout with `--root`.
 
 ### A new route
 

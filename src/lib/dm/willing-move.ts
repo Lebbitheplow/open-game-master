@@ -30,6 +30,7 @@
 
 import { isPetToken, petRefParts } from "@/lib/battlemap/pet-ref";
 import type { BattleToken } from "@/lib/battlemap/types";
+import { getBattleMapForEncounter, getTokenByRef, listTokens } from "@/lib/db/battle-maps";
 import { getActiveBoard, getActiveEncounter, getEnemy } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
 import { tilesBetween } from "@/lib/dm/attack-spatial";
@@ -41,6 +42,7 @@ import type { ToolError } from "@/lib/dm/tool-errors";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { authoredSpendFor } from "@/lib/srd/authored-effects";
 import { sheetCounter } from "@/lib/srd/class-resources";
+import { paidMoveRows } from "@/lib/srd/paid-move-rows";
 
 // Who these features move, said in a refusal.
 export function willingWords(spender: Pick<CharacterSheet, "name">): string {
@@ -119,6 +121,37 @@ export function beyondFeature(campaignId: string, spender: CharacterSheet, other
   }
   const unseen = measured ? unseenBecause(measured.id, spender, other, { hidden: false }) : unseenByConditions(null, spender, other, { hidden: false });
   return unseen ? `${spender.name} cannot see ${name} (${unseen}); ${feature} moves a creature they can see` : null;
+}
+
+// Who each of the spender's features that move another creature reaches now,
+// by the row's key (src/lib/srd/paid-move-rows.ts): the characters on the
+// board who are willing (unwillingBecause) and within the feature's feet and
+// sight (beyondFeature), the two answers a spend and a move_token are refused
+// by. The Hand aims the feature's card at these and no others
+// (src/lib/battlemap/hand-paid-move.ts), so the card and a typed request
+// cannot disagree. Empty with no board, or no token of the spender's on it:
+// the card is then what it was, and the move is the GM's to make.
+//
+// Characters, and the creatures on a stat block that fight beside them (an NPC
+// ally, one a Dominate spell holds), whom the spend takes by enemyId. One the
+// GM keeps off the board is not named. A pet has neither a sheet nor an
+// enemyId, so it stays on the typed route (namedToMove, move_token).
+export function movableNow(campaignId: string, spender: CharacterSheet): Record<string, string[]> {
+  const rows = paidMoveRows(spender);
+  const board = rows.length ? getActiveBoard(campaignId) : null;
+  const map = board ? getBattleMapForEncounter(board.id) : null;
+  if (!map || !getTokenByRef(map.id, spender.id)) {
+    return {};
+  }
+  const others = listTokens(map.id)
+    .filter((token) => (token.kind === "pc" && token.refId !== spender.id) || (token.kind === "enemy" && !token.hidden))
+    .filter((token) => !unwillingBecause(campaignId, spender, token.kind === "enemy" ? "enemy" : "sheet", token.refId))
+    .flatMap((token): Looker[] => {
+      const other = token.kind === "enemy" ? getEnemy(token.refId) : getSheetById(token.refId);
+      return other ? [other] : [];
+    });
+  // One that moves its holder alone names nobody: its card picks the square.
+  return Object.fromEntries(rows.filter((row) => !row.fight || board?.kind !== "scene").map((row) => [row.key, row.alone ? [] : others.filter((other) => !beyondFeature(campaignId, spender, other, row.key, row)).map((other) => other.id)]));
 }
 
 // The table's own furniture (src/lib/battlemap/types.ts): no stat block, no

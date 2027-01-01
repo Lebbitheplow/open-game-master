@@ -47,6 +47,8 @@ import { tableFeatsFrom } from "@/lib/db/table-feats";
 import { tableFeatureActionsFrom, tableFeatureEffectsFrom } from "@/lib/db/table-uses";
 import { getDatabase } from "@/lib/db/core";
 import { campaignThemeLook } from "@/lib/db/custom-themes";
+import { tellPrologue } from "@/lib/dm/prologue";
+import { prepareSceneNotes } from "@/lib/dm/scene-notes";
 import { requestDmTurn } from "@/lib/dm/loop";
 import { openPreStoryTies } from "@/lib/dm/known-before";
 import { hasHumanDm, isPrimaryDm, lobbyBlocker, narratorIsAi } from "@/lib/dm/viewer";
@@ -433,14 +435,21 @@ export async function PATCH(
     // An assisted table asked for this in the wizard ("the AI fills this in
     // if left blank"), so the premise pass runs for it as well; only a fully
     // human table never gets one. The arc below stays the AI table's alone.
+    const seed = { premise: "" };
     if (narratorIsAi(campaign.gameSettings.dmMode) && campaign.gameSettings.aiStorySetup) {
-      enqueueDmJob(campaignId, () => runStorySetup(campaignId));
+      enqueueDmJob(campaignId, async () => {
+        seed.premise = await runStorySetup(campaignId);
+      });
     }
     // Every AI-run campaign gets a structured story arc built from the
     // premise (whether the table wrote it or the setup pass just did); the
     // kickoff narration behind it on the queue already steers by the arc.
     if (!humanDm) {
+      // Read while the story is planned, which takes minutes.
+      enqueueDmJob(campaignId, () => tellPrologue(campaignId, seed));
       enqueueDmJob(campaignId, () => generateStoryArc(campaignId));
+      // The opening is the one scene no turn comes before.
+      enqueueDmJob(campaignId, () => prepareSceneNotes(campaignId));
     }
     // Chapter 1's rewind point: the settled pre-adventure world (setup and
     // arc done, opening narration not yet written).

@@ -16,6 +16,7 @@ import { requestDmMessage } from "@/lib/dm/model";
 import { partyStoryOf, partyStorySetupLines } from "@/lib/dm/party-story";
 import { backgroundWords, callingWords, raceWords } from "@/lib/sheet-words";
 import { heroLine } from "@/lib/dm/arc-story-logic";
+import { freshNamed, pitchStory } from "@/lib/dm/story-pitch";
 import { defaultClock } from "@/lib/dm/calendar";
 import { getClock, setClockInstant } from "@/lib/db/clock";
 import { fileUnderPlace, getCurrentLocation, upsertCurrentLocation } from "@/lib/db/locations";
@@ -34,11 +35,13 @@ const OPENING_PLACE_RULE =
 
 // Pre-session story setup: one model call that invents a premise, opening
 // scene, and a SECRET outline the DM steers by. Runs on the campaign's DM
-// queue right before the kickoff narration.
-export async function runStorySetup(campaignId: string) {
+// queue right before the kickoff narration. Returns the premise it wrote, ""
+// when it wrote none: a table with a premise of its own keeps that one, and
+// the prologue draws on both (prologue.ts).
+export async function runStorySetup(campaignId: string): Promise<string> {
   const campaign = getCampaignById(campaignId);
   if (!campaign || !campaign.gameSettings.aiStorySetup || campaign.dmOutline) {
-    return;
+    return "";
   }
   const preset = presetFor(settingHere(campaign));
   const sheets = listSheets(campaignId);
@@ -77,6 +80,15 @@ export async function runStorySetup(campaignId: string) {
         .filter(Boolean)
         .join("\n")
     : "";
+  const partyLine = `Difficulty: ${campaign.difficulty}. Party:\n${party}`;
+  // With no arc brought in, the story is chosen first, in prose, from what
+  // the server drew for it (story-pitch.ts). Asked for the premise, the
+  // villain, the twists and the finale in one JSON reply, a local model wrote
+  // the same campaign for every table.
+  const pitch = prepared ? null : await pitchStory(campaignId, `${partyLine}\n\n${worldHints}`);
+  const told = pitch
+    ? `The story this campaign tells, already settled. Players never see it:\n${pitch}`
+    : prepared;
   const { message, error } = await requestDmMessage(
     campaign.settings,
     [
@@ -86,6 +98,10 @@ export async function runStorySetup(campaignId: string) {
           `You design the seed of a D&D 5e campaign. Reply with ONLY a JSON object, no code fences, shaped exactly: {"premise": string, "openingScene": string, "secretOutline": string, ${OPENING_FIELDS_SHAPE}}. premise: 2-3 sentences the players will read. openingScene: one sentence naming where the story opens. secretOutline: 6-10 numbered beats for the GM only, with a central antagonist, two twists, and a finale; players never see this.${OPENING_FIELDS_RULE}${
             prepared
               ? " The table has prepared a story arc: the premise restates it, the opening scene is where its first beat begins, and the secret outline follows its beats in their order, adding detail rather than a different plot."
+              : ""
+          }${
+            pitch
+              ? " The story is settled and you are given it: the secret outline tells it in order with its people, their reasons, its turn and its price, changing none of them, and the premise and opening scene say only what everybody believes at the start: what looks wrong and what the heroes are there to do about it. Who or what is behind it, how it is done, and any person the heroes have yet to find stay out of both."
               : ""
           }${
             // The table's own start stands (issue 1318): an outline that
@@ -101,7 +117,7 @@ export async function runStorySetup(campaignId: string) {
       },
       {
         role: "user",
-        content: `Difficulty: ${campaign.difficulty}. Party:\n${party}\n\n${worldHints}${prepared ? `\n\n${prepared}` : ""}`,
+        content: `${partyLine}\n\n${worldHints}${told ? `\n\n${told}` : ""}`,
       },
     ],
     { meta: { task: "story_setup" } },
@@ -115,13 +131,15 @@ export async function runStorySetup(campaignId: string) {
         .catch(() => null);
       console.log("[dm-debug] story setup: model call failed:", JSON.stringify(payload));
     }
-    return;
+    return "";
   }
   // Raw content, not extractStoryText: that helper reinterprets JSON-shaped
   // replies as the solo story schema and would swallow our setup JSON.
-  const text = stripReasoningArtifacts(
-    typeof message?.content === "string" ? message.content : "",
-  ).trim();
+  const text = freshNamed(
+    campaignId,
+    stripReasoningArtifacts(typeof message?.content === "string" ? message.content : "").trim(),
+    `${partyLine}\n\n${worldHints}\n\n${told}`,
+  );
   const cleaned = text.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "").trim();
   let premise = "";
   let openingScene = "";
@@ -140,8 +158,8 @@ export async function runStorySetup(campaignId: string) {
     secretOutline = cleaned.slice(0, 6_000);
   }
 
-  if (!secretOutline && !premise) {
-    return;
+  if (!secretOutline && !premise && !pitch) {
+    return "";
   }
   if (premise && !campaign.description) {
     getDatabase()
@@ -152,12 +170,15 @@ export async function runStorySetup(campaignId: string) {
     setCampaignScene(campaignId, openingScene);
     openStoryAt(campaignId, opening);
   }
-  setDmOutline(campaignId, secretOutline);
+  // The story whole, then its beats: the arc planner and Ask the GM read the
+  // outline, and ten beats keep none of what made the story worth choosing.
+  setDmOutline(campaignId, [pitch, secretOutline].filter(Boolean).join("\n\n"));
   const updated = getCampaignById(campaignId);
   publishPersisted(campaignId, "campaign_updated", {
     description: updated?.description ?? premise,
     scene: openingScene,
   });
+  return premise;
 }
 
 // The clock and the map, as the opening scene has them

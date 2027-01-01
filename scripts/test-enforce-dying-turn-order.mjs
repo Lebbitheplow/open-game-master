@@ -283,7 +283,7 @@ await test("The AI's own end_turn: a hero the enemies kill after her save is not
   world.clearDice();
   const lines = transcript(world);
   assert.equal(world.sheet(hero("Vesper").id).deathSaves?.dead, true, `the goblin did not kill Vesper: ${lines.slice(-5).join(" | ")}`);
-  assert.ok(lines.some((line) => /^Skipped enemy turns resolve automatically: Goblin 1 attacks Vesper .*\. Vesper dies!/.test(line)), `the blow that killed her is told as a fall: ${lines.slice(-5).join(" | ")}`);
+  assert.ok(lines.some((line) => /^Skipped enemy turns resolve automatically: Goblin 1 goes for Vesper, who is already hurt\. Goblin 1 attacks Vesper .*\. Vesper dies!/.test(line)), `the blow that killed her is told as a fall: ${lines.slice(-5).join(" | ")}`);
   const died = lines.findLastIndex((line) => /Vesper (?:dies|is killed|has died)/.test(line));
   for (const line of lines.slice(died + 1)) {
     assert.doesNotMatch(line, /Vesper is dying/, `the dead hero is named dying: ${lines.slice(-5).join(" | ")}`);

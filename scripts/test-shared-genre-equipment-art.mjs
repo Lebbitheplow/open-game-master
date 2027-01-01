@@ -121,5 +121,5 @@ for (const ref of [{ kind: "spell", key: "Shield" }, { kind: "feature", key: "Da
 // No cyberpunk longsword is painted in this starting-kit pass.
 assert.equal(cardArtwork({ kind: "item", key: "Longsword" }, "cyberpunk").key, "weapon-longsword");
 assert.equal(cardArtwork({ kind: "action", key: "attack" }, "cyberpunk").key, "cyberpunk-attack");
-assert.ok(renderToStaticMarkup(h(GameIcon, { icon: { kind: "item", key: "Dagger" } })).includes('/assets/icons/item/dagger.webp'));
+assert.ok(renderToStaticMarkup(h(GameIcon, { icon: { kind: "item", key: "Dagger" } })).includes('/assets/icons/inventory/weapon-dagger.webp'));
 console.log("shared genre equipment: 49 mappings (of 136 with the everyday set), 98 exports, hashes, alpha, framing, generator preservation and fallbacks passed");

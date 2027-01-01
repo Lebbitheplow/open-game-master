@@ -419,7 +419,16 @@ export async function handRig() {
       const encounter = table.world.encounter();
       const map = encounter ? maps.getBattleMapForEncounter(encounter.id) : null;
       const token = map ? maps.getTokenByRef(map.id, table.near.id) : null;
-      if (token) {
+      // A move goes to a free square: one beside the creature moved (the ally
+      // a card must name) or beside the holder.
+      const mover = map && card.area.move ? maps.getTokenByRef(map.id, card.moves?.needs === "both" ? table.ally.id : table.hero.id) : null;
+      if (mover) {
+        const taken = new Set(maps.listTokens(map.id).map((entry) => `${entry.x},${entry.y}`));
+        const at = [[0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1], [0, 2], [0, -2]]
+          .map(([dx, dy]) => ({ x: mover.x + dx, y: mover.y + dy }))
+          .find((spot) => spot.x >= 0 && spot.y >= 0 && spot.x < map.width && spot.y < map.height && !taken.has(`${spot.x},${spot.y}`));
+        if (at) choices.area = { at };
+      } else if (token) {
         const at = { x: token.x, y: token.y };
         choices.area = card.area.pick === "point" ? { at } : card.area.pick === "wall" ? { at, toward: { x: at.x, y: at.y + 2 } } : { toward: at };
       }
@@ -512,7 +521,18 @@ export async function handRig() {
     });
   }
 
-  return { seat, inState, rolledBack, deal, play, setBudget, moveTo, withFoeType, textKey, db, src };
+  // The same board in dim light, under a roof since the hour lights an open
+  // one: what leaves from the dark (Shadow Walk) is rightly refused on the
+  // bright one everybody else is played on.
+  function inDimLight(table, run) {
+    return rolledBack(async () => {
+      const map = maps.getBattleMapForEncounter(table.world.encounter()?.id);
+      if (map) db().prepare("UPDATE battle_maps SET ambient = 'dim', outdoors = 0 WHERE id = ?").run(map.id);
+      return run();
+    });
+  }
+
+  return { seat, inState, rolledBack, deal, play, setBudget, moveTo, withFoeType, inDimLight, textKey, db, src };
 }
 
 export * from "./sweep-hand-read.mjs";

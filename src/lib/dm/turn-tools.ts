@@ -24,8 +24,10 @@ import {
   type ToolGroupId,
   type ToolProfile,
   withoutPetFields,
+  withoutPlacementFields,
 } from "@/lib/dm/tool-profiles";
 import { casts } from "@/lib/dm/rule-context";
+import { appPlacesFighters } from "@/lib/dm/fight-placement";
 import { companionMode } from "@/lib/dm/companion-tools";
 import { groupGuidance, tracksAmmunition } from "@/lib/dm/prompt-rules";
 import { getMounts } from "@/lib/db/mounts";
@@ -170,6 +172,7 @@ function turnToolDefinitions(
   steady = false,
 ): ToolDefLike[] {
   const sheets = listSheets(campaign.id);
+  const appPlaces = appPlacesFighters(campaign);
   // The GM's clues, secrets and clocks (src/lib/dm/story-tool.ts): marked
   // between fights, only on a table that has any, and not on the trimmed
   // set, which had 2 tokens to spare on the busiest table
@@ -279,7 +282,7 @@ function turnToolDefinitions(
     // server from a picture and a startling sting (src/lib/dm/scare.ts), so
     // a table that plays them pays nothing more for it (issue 1343).
     ...(imageEnabled && !(leanTools && inEncounter) ? [generateImageTool] : []),
-    ] as ToolDefLike[];
+    ].map((tool) => (appPlaces ? withoutPlacementFields(tool as ToolDefLike) : tool)) as ToolDefLike[];
   // A table with no pet is offered no pet's fields (tool-profiles.ts
   // COMPACT_PET_FIELDS), on every profile: request_roll's petName (issue
   // 1219) left a 48K window under the trimmed set's spare room. A call that

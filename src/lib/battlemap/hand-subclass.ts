@@ -7,6 +7,8 @@
 // offered for a spend use_resource would refuse for want of the feature.
 //
 // Pure; scripts/test-hand-engine.mjs drives it.
+import { paidMoveAim } from "@/lib/battlemap/hand-paid-move";
+import { spendPaidMove } from "@/lib/srd/paid-move-rows";
 import { hasMessage, type Locale } from "@/lib/i18n/translate";
 import { attunedItems } from "@/lib/dm/soul-of-artifice";
 import { SNEAK_HIT, WEAPON_HIT } from "@/lib/dm/action-budget";
@@ -262,9 +264,11 @@ export function subclassSpendCards(sheet: CharacterSheet, turn: HandTurn, taken:
 // The cards of the spend a counter of its own name stands for, dealt in the
 // counter's place among the feature cards (hand-spells.ts featureCards): dealt
 // after every other feature, a level 20 paladin's capstone went behind More.
-export function counterSpendCards(sheet: CharacterSheet, turn: HandTurn, name: string, t: T = enT): HandCard[] {
+export function counterSpendCards(sheet: CharacterSheet, turn: HandTurn, name: string, t: T = enT, board?: HandBoardFacts): HandCard[] {
   const found = authoredSpendFor(sheet, name);
-  return found ? spendCards(sheet, turn, found.held, found.spend, undefined, t) : [];
+  // Only who a move reaches is passed on (hand-paid-move.ts): these cards
+  // were dealt with no other fact of the board, and still are.
+  return found ? spendCards(sheet, turn, found.held, found.spend, board?.moves ? { moves: board.moves } : undefined, t) : [];
 }
 
 // The ways a spend aims, each its own card: one, or for a spend that either
@@ -405,6 +409,23 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
       // offers the charmed alone, and the engine judges whose charm it is.
       ...(does.kind === "strip_memory" ? { aimHolds: "charmed" } : {}),
     };
+    // A spend that moves a creature picks it and its square on a live board
+    // (hand-paid-move.ts).
+    // The option played: the card's own, else the one a choice made elsewhere
+    // fixes (Lunar Phenomenon releases the phase Lunar Embodiment is in).
+    const played = aim.variant ?? (does.kind === "variants" && fixed ? Object.keys(does.options).find((option) => textKey(option) === textKey(fixed)) : undefined);
+    // One option of a card that picks among several (Hidden Paths' touch,
+    // beside the option that moves the druid) asks for its creature only
+    // while that option is the pick: `when`. Its own option goes with no
+    // square picked, as it did.
+    const picks: Array<[string | undefined, SpendDoes]> = played || does.kind !== "variants" ? [[played, aimDoes(does, played)]] : Object.entries(does.options).map(([variant, option]) => [variant, option.does]);
+    for (const [variant, moved] of picks) {
+      const move = spendPaidMove(moved);
+      if (move && action !== "reaction" && !(move.alone && variant && !played)) {
+        Object.assign(card, paidMoveAim(move, { name: spend.name, variant, ...(variant && !played ? { when: variant } : {}) }, board, t));
+        break;
+      }
+    }
     // Controlled Chaos picks one of the two wild magic rolls the surge left.
     if (does.kind === "chaos_pick") {
       card.choice = { arg: "variant", label: t("Surge", { context: "table.hand.pick.surge" }), options: chaosFaces(sheet).map((face) => ({ value: String(face), label: `${face}: ${WILD_SURGE_TABLE[face - 1]?.name ?? "?"}` })) };
@@ -430,6 +451,10 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
         options: Object.entries(does.options)
           .filter(([, option]) => option.does.kind !== "wild_surge" || !option.does.pick || (pendingSurge(sheet) ?? []).includes(option.does.pick) || !pendingSurge(sheet))
           .filter(([, option]) => option.does.kind !== "arcane_shot" || shotsKnown(sheet.features).includes(option.does.option))
+          // The option a choice made elsewhere fixes is the only one the
+          // engine takes (Lunar Phenomenon's phase): the card offered all
+          // three, and sent the first whatever the phase was.
+          .filter(([value]) => !played || value === played)
           .map(([value]) => pickOption(value, t)),
       };
     }

@@ -162,6 +162,9 @@ await test("a player's line, the board and a hidden copy's secret go by the name
   const { playerWord } = await import("../src/lib/dm/player-word.ts");
   assert.equal(playerWord(world.campaignId, hero.id).declares, true, JSON.stringify(playerWord(world.campaignId, hero.id)));
   kit.openField();
+  // Everyone off the square it is sent to: the fight's seed may have stood one
+  // of them there.
+  listTokens(getBattleMapForEncounter(world.encounter().id).id).forEach((token, index) => kit.place(token.refId, 1 + index, 2));
   const { handleTeleportToken } = await import("../src/lib/dm/map-tools.ts");
   const { sheets, sheetsById } = context();
   const jumped = handleTeleportToken(world.campaign(), JSON.stringify({ token: short, x: 6, y: 8 }), sheets, sheetsById);

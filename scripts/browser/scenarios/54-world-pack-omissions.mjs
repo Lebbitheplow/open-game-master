@@ -62,7 +62,9 @@ export default {
       const report = page.locator(`${root}[data-testid="pack-omissions"]`).locator("visible=true").first();
       const kind = (key) => report.locator(`[data-omission="${key}"]`);
       await eventually(async () => (await kind("atlas").count()) > 0, { timeoutMs: 30_000, label: "the list of what the pack leaves out" });
-      const said = async (key) => (await kind(key).count() ? kind(key).innerText() : "");
+      // The words of a folded kind too: a long one starts folded, and the
+      // lead's shelf holds the monsters earlier scenarios left on it.
+      const said = async (key) => (await kind(key).count() ? ((await kind(key).textContent()) ?? "") : "");
       check((await said("not-pulled")).includes(`Faction: ${factionName}`), `the native faction is named as not in the draft: ${JSON.stringify((await said("not-pulled")).slice(0, 200))}`);
       const expected = {
         atlas: `Saltmarch from the cliffs ${stamp}`,

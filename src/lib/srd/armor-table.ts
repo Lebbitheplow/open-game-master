@@ -30,7 +30,12 @@ export type SrdArmor = {
 // before or after it ("Plate Armor"). Read by the armor engine (armor.ts) and
 // the composite magic names (magic-gear.ts: "Plate Armor of Fire
 // Resistance").
-export const armorSpellings = (core: string) => [core, `${core} armor`, `${core} armour`, `armor ${core}`, `armour ${core}`];
+export function armorSpellings(core: string): string[] {
+  // Keep SRD rows and saved references keyed by Plate and Splint. Both the
+  // mundane and composite matchers also accept the explicit UI name.
+  const names = /^plate$/i.test(core) ? [core, "Full Plate"] : /^splint$/i.test(core) ? [core, "Splint Mail"] : [core];
+  return names.flatMap((name) => [name, `${name} armor`, `${name} armour`, `armor ${name}`, `armour ${name}`]);
+}
 
 export const SRD_ARMOR: SrdArmor[] = [
   { name: "Padded", category: "light", baseAc: 11, stealthDisadvantage: true, weightLb: 8 },

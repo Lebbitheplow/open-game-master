@@ -31,7 +31,8 @@ const { test, finish } = suite("test-begin-first-turn");
 process.env.TTS_PROVIDER = "off";
 
 const campaigns = await import("../src/lib/db/campaigns.ts");
-const { insertCampaignMessage, listRecentMessages } = await import("../src/lib/db/messages.ts");
+const { getLatestDmMessage, insertCampaignMessage, listRecentMessages } = await import("../src/lib/db/messages.ts");
+const { isNarration, isPrologue } = await import("../src/lib/dm/ooc-question.ts");
 const { requestDmTurn } = await import("../src/lib/dm/loop.ts");
 const { getBoundarySnapshot } = await import("../src/lib/db/snapshots.ts");
 const { getDmStatus } = await import("../src/lib/dm/status.ts");
@@ -41,7 +42,7 @@ const { STARTER_ONE_SHOT } = await import("../src/lib/starter/one-shot.ts");
 const OUTLINE = "1. The sexton rang the bell for the smugglers. 2. The crypt opens on the river.";
 const SETUP = JSON.stringify({
   premise: "The chapel bell has stopped and the sexton is gone.",
-  openingScene: "The council room above the granary, at dusk.",
+  openingScene: "The council room above the granary, at dusk, with Tamsin Reed at the ledger.",
   secretOutline: OUTLINE,
 });
 const ARC = JSON.stringify({
@@ -49,10 +50,11 @@ const ARC = JSON.stringify({
   stakes: "The village loses its nerve and its river trade.",
   antagonist: "The Hook, a smuggling crew working under the chapel.",
   acts: [
-    { beats: ["The council hires the party", "The sexton's ledger is found", "The crypt gate is forced"] },
+    { beats: ["Tamsin Reed hires the party for the council", "The sexton's ledger is found", "The crypt gate is forced"] },
     { beats: ["The Hook's cache under the chapel", "The bell is raised again"] },
   ],
   finale: "Ring the bell again with the Hook driven off.",
+  cast: [{ name: "Tamsin Reed", role: "council clerk", agenda: "Keep the granary's books shut" }],
 });
 
 async function send(world, user, name, method, body, campaignId = world.campaignId) {
@@ -73,6 +75,11 @@ const begin = (world, user, campaignId) =>
   send(world, user, "campaigns/[campaignId]", "PATCH", { status: "active" }, campaignId);
 const ready = (world, user, campaignId) =>
   send(world, user, "campaigns/[campaignId]/ready", "POST", { ready: true }, campaignId);
+
+// The story chosen before the setup pass writes it out (story-pitch.ts): what
+// follows the mark is kept.
+const STORY = "Ansel Birch, the sexton, sells the bell metal a pound at a time to pay his brother's keep. ".repeat(5).trim();
+const PITCH = `Three pitches.\n\n===\n${STORY}`;
 
 // A DM turn's request offers the DM's tools; setup and the arc ask for JSON,
 // each under its own system prompt (src/lib/dm/setup.ts, src/lib/dm/arc.ts).
@@ -97,7 +104,8 @@ await test("Begin is refused until the table is ready, then runs setup, the arc,
   world.addHero({ name: "Kara", class: "fighter", level: 1 });
   const model = await fakeModel();
   model.pointAt(world);
-  model.script([reply({ text: SETUP }), reply({ text: ARC })]);
+  model.script([reply({ text: PITCH }), reply({ text: SETUP }), reply({ text: ARC })]);
+  model.sceneNotes([{ people: [{ name: "Tamsin Reed", manner: "Reads every sum twice.", wants: "The party gone before the auditor comes." }] }, { first: "The clapper is carried in on a door.", line: "Tamsin Reed: \"Mind the ledger.\"", press: "The door bearers will not wait." }]);
 
   const early = await begin(world, world.owner);
   assert.equal(early.status, 400, JSON.stringify(early.json));
@@ -116,7 +124,7 @@ await test("Begin is refused until the table is ready, then runs setup, the arc,
 
   const campaign = world.campaign();
   assert.equal(campaign.status, "active");
-  assert.equal(campaign.dmOutline, OUTLINE, "the setup pass did not run");
+  assert.equal(campaign.dmOutline, `${STORY}\n\n${OUTLINE}`, "the setup pass did not run, or lost the story it was told");
   assert.ok(campaign.storyArc, "the arc planner wrote no arc");
 
   const { kickoff, dm } = transcript(world.campaignId);
@@ -127,6 +135,10 @@ await test("Begin is refused until the table is ready, then runs setup, the arc,
   assert.doesNotMatch(kickoff[0].content, /Introduce the opening scene/, "the DM's instruction is in the table's note");
   const opening = model.requests.find(isTurnRequest);
   assert.match(JSON.stringify(opening?.messages ?? []), /The party is assembled and the adventure begins\. Introduce the opening scene/, "the opening turn was not asked for the opening scene");
+  // The opening has its notes: no turn comes before it to make them after.
+  assert.match(JSON.stringify(opening?.messages ?? []), /- Tamsin Reed talks like this: Reads every sum twice\. Wants now: The party gone before the auditor comes\./, "the opening was told without its notes");
+  assert.deepEqual(model.sceneNoteRequests.slice(0, 2).map((body) => body.response_format?.json_schema.name), ["scene_notes", "moment_notes"], "each ask carries the shape of its own reply");
+  assert.match(JSON.stringify(opening?.messages ?? []), /How you open [^"]*- What happens: The clapper is carried in on a door\./, "nobody worked out how the story opens");
   // Issue 1318: a job the premise gives the party is where the story opens,
   // and it goes on the quest log even when the arc's planner left it off.
   assert.match(JSON.stringify(opening?.messages ?? []), /A job the premise already gives them goes on the quest log: add it with set_quest unless the quest log already holds it/);
@@ -143,18 +155,22 @@ await test("Begin is refused until the table is ready, then runs setup, the arc,
   const snapshot = getBoundarySnapshot(world.campaignId, 1);
   assert.ok(snapshot, "no chapter 1 rewind point");
   assert.ok(snapshot.meta.boundarySeq < dm[0].seq, "the rewind point was taken after the opening");
-  assert.equal(snapshot.payload.campaign.dm_outline, OUTLINE, "the rewind point was taken before the setup pass");
+  assert.equal(snapshot.payload.campaign.dm_outline, `${STORY}\n\n${OUTLINE}`, "the rewind point was taken before the setup pass");
   assert.match(String(snapshot.payload.campaign.story_arc_json ?? ""), /The sexton's ledger is found/, "the rewind point was taken before the arc");
 
-  // Each scripted reply reached the call it was written for: setup first,
-  // then the arc.
-  assert.match(systemPrompt(model.requests[0]), SETUP_PROMPT, "the first call was not the setup pass");
-  assert.match(systemPrompt(model.requests[1]), ARC_PROMPT, "the second call was not the arc planner");
+  // Each scripted reply reached the call it was written for: the pitch, the
+  // setup pass that writes it out, then the arc, which reads the outline and
+  // pitches nothing of its own.
+  assert.match(systemPrompt(model.requests[0]), /First pitch three different stories/, "the first call was not the pitch");
+  assert.match(systemPrompt(model.requests[1]), SETUP_PROMPT, "the second call was not the setup pass");
+  assert.ok(model.requests[1].messages[1].content.includes(STORY), "the setup pass was not told the story");
+  assert.match(systemPrompt(model.requests[2]), ARC_PROMPT, "the third call was not the arc planner");
+  assert.ok(model.requests[2].messages[1].content.includes(STORY), "the arc planner was not told the story");
   // Both ran before the turn, and the turn read what they wrote: with an arc
   // in place the prompt carries the arc instead of the outline
   // (src/lib/dm/prompt.ts), so the arc's beats are the proof.
   const firstTurn = model.requests.findIndex(isTurnRequest);
-  assert.ok(firstTurn >= 2, `the turn ran before setup and the arc (request ${firstTurn})`);
+  assert.ok(firstTurn >= 3, `the turn ran before setup and the arc (request ${firstTurn})`);
   assert.match(JSON.stringify(model.requests[firstTurn].messages), /The sexton's ledger is found/);
   assert.equal(getDmStatus(world.campaignId), "idle");
 
@@ -220,7 +236,7 @@ async function begun() {
   world.addHero({ name: "Kara", class: "fighter", level: 1 });
   const model = await fakeModel();
   model.pointAt(world);
-  model.script([reply({ text: SETUP }), reply({ text: ARC })]);
+  model.script([reply({ text: PITCH }), reply({ text: SETUP }), reply({ text: ARC })]);
   assert.equal((await ready(world, world.owner)).status, 200);
   assert.equal((await begin(world, world.owner)).status, 200);
   await settleQueue(world.campaignId);
@@ -230,6 +246,67 @@ async function begun() {
 
 const rewindToChapterOne = (world) =>
   send(world, world.owner, "campaigns/[campaignId]/chapters/rollback", "POST", { chapterIndex: 1, confirm: true });
+
+// What the table is read before the first scene (src/lib/dm/prologue.ts).
+const PROLOGUE = [
+  "Folk here live by the river and the granary, and nobody fords after the bell. It has not rung for nine days. The sexton went up to grease it and did not come down, and the council has locked the chapel until somebody will say why.",
+  "Kara is the one with the soldier's boots. The carter who brought her says she walked beside the mules the whole way and never once asked how far it was.",
+  "The council has asked her up to the room above the granary, where there is a lamp lit and a chair drawn out for her.",
+].join("\n\n");
+
+await test("The table is read a prologue while the story is planned: once, from what it may know, and the opening goes on from it.", async () => {
+  const world = await openWorld({ status: "lobby", gameSettings: { ttsEnabled: false, aiStorySetup: true } });
+  world.addHero({ name: "Kara", class: "fighter", level: 1, backstory: "Walked home from a war that had already ended." });
+  const model = await fakeModel();
+  model.pointAt(world);
+  model.script([reply({ text: PITCH }), reply({ text: SETUP }), reply({ text: ARC })]);
+  model.prologue(`**Prologue**\n\n${PROLOGUE}\n\nWhat do you do?`);
+  assert.equal((await ready(world, world.owner)).status, 200);
+  assert.equal((await begin(world, world.owner)).status, 200);
+  await settleQueue(world.campaignId);
+
+  const { kickoff, dm } = transcript(world.campaignId);
+  assert.equal(dm.length, 2, "the prologue and the opening scene");
+  const [prologue, opening] = dm;
+  assert.equal(prologue.content, PROLOGUE, "the title and the closing question are not part of it");
+  assert.ok(isPrologue(prologue) && !isNarration(prologue) && isNarration(opening));
+  assert.ok(kickoff[0].seq < prologue.seq && prologue.seq < opening.seq);
+  assert.match(opening.content, OPENING, "the table read the prologue and never got its first scene");
+
+  // It is told what the players may know and nothing of the secret story.
+  assert.equal(model.prologueRequests.length, 1);
+  const asked = JSON.stringify(model.prologueRequests[0].messages);
+  assert.match(asked, /The chapel bell has stopped and the sexton is gone/);
+  assert.match(asked, /The council room above the granary/);
+  assert.match(asked, /Walked home from a war/);
+  assert.match(asked, /told to them as/, "one player is spoken to");
+  assert.doesNotMatch(asked, /smugglers|Ansel Birch|crypt opens/, "the prologue was told the secret story");
+
+  // The planner keeps to it, and plans a story that has not begun.
+  const plan = model.requests.find((body) => ARC_PROMPT.test(systemPrompt(body)));
+  assert.ok(plan.messages[1].content.includes(PROLOGUE), "the plan was made without what the players were told");
+  assert.doesNotMatch(plan.messages[1].content, /already under way/, "the prologue was taken for play");
+
+  // The opening turn reads it once, in the note it answers, and is not asked
+  // to introduce what the table has just read.
+  const lines = model.requests.find(isTurnRequest).messages;
+  assert.equal(JSON.stringify(lines).split("nobody fords after the bell").length - 1, 1);
+  assert.equal(lines.findLast((line) => line.role !== "system").role, "user", "the opening answered a line of its own");
+  assert.match(JSON.stringify(lines), /Begin the first scene where the prologue left off[^"]*Open where the premise puts the party/);
+  assert.doesNotMatch(JSON.stringify(lines), /Introduce the opening scene/);
+
+  // The passage a reroll or a picture means is the opening, and a rewind to
+  // chapter 1 keeps the prologue and tells the opening again.
+  assert.equal(getLatestDmMessage(world.campaignId).id, opening.id);
+  model.script([]);
+  assert.equal((await rewindToChapterOne(world)).status, 200);
+  await settleQueue(world.campaignId);
+  const after = transcript(world.campaignId).dm;
+  assert.deepEqual([after.length, after[0].id], [2, prologue.id], "the prologue is read once, and the opening told again");
+  assert.match(JSON.stringify(model.requests.find(isTurnRequest)?.messages ?? []), /Begin the first scene where the prologue left off/);
+  model.close();
+  world.close();
+});
 
 await test("A rewind to chapter 1 takes the opening with it, and the DM tells the opening again on its own.", async () => {
   const { world, model } = await begun();

@@ -204,33 +204,6 @@
       "That change predates undo support.",
       "That change was already undone."
     ],
-    "app/api/campaigns/[campaignId]/battle-map/draw/route.ts": [
-      "Drawing on the board is off at this table.",
-      "Nothing of yours to erase.",
-      "Say which drawing.",
-      "That is not a drawing.",
-      "That is not a drawing.",
-      "There is no board to draw on.",
-      "There is no board."
-    ],
-    "app/api/campaigns/[campaignId]/battle-map/move/route.ts": [
-      "Dragging a grappled creature halves {…}'s speed: that move costs {…} feet and {…} are left this turn.",
-      "It is {…}'s turn to move.",
-      "Moving carefully at half speed doubles every square: that move costs {…} feet and {…} are left this turn.",
-      "The door there is locked.",
-      "There is no room beside ({…},{…}) to set down the creature {…} drags. Choose another square.",
-      "You are prone: standing costs half your speed and every foot crawled costs one extra. You cannot reach that tile this turn.",
-      "You cannot move while {…} holds you (speed 0).",
-      "You cannot reach that tile this turn.",
-      "another combatant",
-      "exhaustion level {…}",
-      "{…} is not grappling anyone on the board, so there is nothing to drag. Move without dragging.",
-      "{…} is prone; they stand up before dragging anyone."
-    ],
-    "app/api/campaigns/[campaignId]/battle-map/ping/route.ts": [
-      "Invalid ping.",
-      "There is no board to point at."
-    ],
     "app/api/campaigns/[campaignId]/calendar/events/[eventId]/route.ts": [
       "No such event."
     ],
@@ -1491,35 +1464,10 @@
       "No such picture.",
       "No such picture."
     ],
-    "app/campaigns/[campaignId]/AddonBoardView.tsx": [
-      "{…} board view, from {…}"
-    ],
-    "app/campaigns/[campaignId]/AddonViewSwitch.tsx": [
-      ". They change how the board is drawn here, nothing else.",
-      "For this device only,",
-      "Options",
-      "by",
-      "by",
-      "{…} options",
-      "{…} options",
-      "{…} options",
-      "{…}, from {…}"
-    ],
-    "app/campaigns/[campaignId]/BattleMapGrid.tsx": [
-      "Battle map"
-    ],
-    "app/campaigns/[campaignId]/BattleMapPanel.tsx": [
-      "esc"
-    ],
     "app/campaigns/[campaignId]/BoardFx.tsx": [
       "a door",
       "slain",
       "{…} ends"
-    ],
-    "app/campaigns/[campaignId]/BoardStageLayers.tsx": [
-      ", dropped by {…}",
-      ": within reach",
-      "{…} on the ground{…}{…}"
     ],
     "app/campaigns/[campaignId]/CampaignPrep.tsx": [
       "Campaign prep"

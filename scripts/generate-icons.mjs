@@ -196,10 +196,11 @@ for (const e of ALL) {
 mkdirSync(OUT_DIR, { recursive: true });
 writeFileSync(manifestPath, `${JSON.stringify({ px: SHIP_PX, icons }, null, 2)}\n`);
 // The slugs src/lib/icons.ts may ask for, so a screen never requests a
-// painting that was not made. Glyphs are named in code and not listed.
+// painting that was not made. Glyphs are named in code. The two equipment
+// folders already have a complete index in their framing metadata.
 const painted = {};
 for (const icon of icons) {
-  if (icon.group === "glyph") continue;
+  if (["glyph", "item", "inventory"].includes(icon.group)) continue;
   (painted[icon.group] ??= []).push(icon.src.split("/").pop().replace(/\.webp$/, ""));
 }
 for (const group of Object.keys(painted)) painted[group].sort();

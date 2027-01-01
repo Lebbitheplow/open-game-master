@@ -48,7 +48,7 @@ import { luckPointsLeft } from "@/lib/srd/class-resources";
 import { rollsWrathDice } from "@/lib/dm/destructive-wrath-logic";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { markReactionUsed } from "@/lib/dm/turn-budget";
-import { inPlay } from "@/lib/dm/roster";
+import { inPlay, sameScene } from "@/lib/dm/roster";
 import { combatDie, unfailingDieKept } from "@/lib/dm/ar-wbf-bard-dice-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolError } from "@/lib/dm/tool-errors";
@@ -215,7 +215,7 @@ export function allyChoicesFor(
   const skip = new Set([sheet.id, ...(done.shiftedBy ?? []), ...(done.declined ?? [])]);
   const others = listSheets(campaignId)
     .map((stale) => getSheetById(stale.id) ?? stale)
-    .filter((other) => !skip.has(other.id) && rollsCanWait(other) && playerAtTable(campaignId, other) && inPlay(campaignId, other) && canReactNow(campaignId, other));
+    .filter((other) => !skip.has(other.id) && rollsCanWait(other) && playerAtTable(campaignId, other) && inPlay(campaignId, other) && sameScene(campaignId, other, sheet) && canReactNow(campaignId, other));
   const fight = getActiveEncounter(campaignId);
   // "Within N feet" and, where the text asks for it, "a creature you can
   // see". War God's Blessing asks for 30 feet and not for sight, so a cleric

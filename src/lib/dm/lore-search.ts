@@ -24,6 +24,7 @@ import { sheetNamesById } from "@/lib/db/sheets";
 import { normalizeReach, powerWords } from "@/lib/dm/faction-logic";
 import { ruledSentence } from "@/lib/world/ruler-logic";
 import { rulerReader } from "@/lib/world/ruler";
+import { standingSentences } from "@/lib/world/standing-logic";
 import { subjectSentence } from "@/lib/world/subject-logic";
 import { culturesSaid, cultureTies } from "@/lib/worldforge/culture-ties";
 
@@ -397,7 +398,11 @@ function worldForgeCandidates(campaignId: string, category: string): LoreCandida
       entity.shelf === "location" ? ruled(entity)
       : entity.shelf === "faction" && entity.table.reach ? `${powerWords({ power: Number(entity.table.power), reach: normalizeReach(entity.table.reach) })}.`
       : "";
-    const body = [article, fields, kept, belongs(entity), entity.entry.hiddenTruth ? `(secretly: ${entity.entry.hiddenTruth})` : ""].filter(Boolean).join(" ");
+    // How a group stands with the others and where it is outlawed (the
+    // factions design, step 3): the block names only the ties of the scene,
+    // so the rest is answered here. What the world does not know is a secret.
+    const stands = entity.shelf === "faction" ? standingSentences(entity.table) : { open: "", secret: "" };
+    const body = [article, fields, kept, belongs(entity), stands.open, secretly(stands.secret), entity.entry.hiddenTruth ? `(secretly: ${entity.entry.hiddenTruth})` : ""].filter(Boolean).join(" ");
     if (!body.trim()) {
       continue;
     }

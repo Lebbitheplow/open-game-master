@@ -14,9 +14,10 @@ import { lashOutTarget } from "@/lib/dm/confusion";
 import type { SystemGlyph } from "@/lib/system-glyphs";
 import { holdsOn } from "@/lib/dm/vitals-logic";
 import { fieldedSheets } from "@/lib/dm/roster";
-import { atTheFight, resolveAwayNames, withFollowers } from "@/lib/dm/fight-away-logic";
+import { atTheFight, behindDoor, resolveAwayNames, withFollowers } from "@/lib/dm/fight-away-logic";
 import { elsewhereBySheet } from "@/lib/dm/party-split";
-import { arriveAtFight } from "@/lib/dm/fight-away";
+import { arriveAtFight, comeThroughDoor } from "@/lib/dm/fight-away";
+import { creatureTypeOf } from "@/lib/bestiary/creature-type";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { sceneIds } from "@/lib/ambience/catalog";
 import { getClock, setTravelPace } from "@/lib/db/clock";
@@ -63,8 +64,9 @@ import { endTurnAnsweringLine, ownLineWaiting } from "@/lib/dm/own-line-waits-lo
 import { turnEndLine, type TurnEndReason } from "@/lib/dm/turn-end-reason-logic";
 import { keepDeeds } from "@/lib/dm/fight-deeds";
 import { keptDeed, keptForGm, keptForTable } from "@/lib/dm/kept-deeds";
-import { alliesFieldedNote, alliesHandedLine, allyHoldsLine, foeEndTurnRefusal } from "@/lib/dm/ally-turn-logic";
-import { getNpcById } from "@/lib/db/npcs";
+import { alliesFieldedNote, behindDoorLine, behindDoorNote, alliesHandedLine, allyHoldsLine, foeEndTurnRefusal, outOfOrderLine, awayNpcsArrive, notAtFightLine, takesPlaceLine } from "@/lib/dm/ally-turn-logic";
+import { getNpcById, listNpcs } from "@/lib/db/npcs";
+import { guessedPeople } from "@/lib/dm/npc-creature";
 import { closeStandInTurn, getDmTurn, listOpenPendingRolls, listPendingForTurn, openStandInTurn, saveDmTurn, setPendingAttack, type DmTurn } from "@/lib/db/dm-turns";
 import { currentTurnId, runInTurnScope } from "@/lib/dm/job-control";
 import { endTurnToolLine, endTurnWaitsLine, attackRollWithPlayer } from "@/lib/dm/open-roll-logic";
@@ -72,13 +74,14 @@ import { rollExpression } from "@/lib/dice";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
 import { computeSheetDerived } from "@/lib/srd";
 import { fitStandIns, fittedLine, hostilesNotIn, unknownMonsterRefusal } from "@/lib/dm/cast-foes";
+import { smallerRoster } from "@/lib/dm/foe-fit-logic";
 import { fightOverRefusal, noFightRefusal } from "@/lib/dm/cast-foes-scene";
 import { notInFightLine } from "@/lib/dm/cast-foes-logic";
 import { repeatedWave } from "@/lib/dm/repeated-wave";
 import { fightingParty, keepThePeople, MAX_COMBATANTS, rosterBudget } from "@/lib/dm/party-budget";
 import { suggestEnemies } from "@/lib/bestiary";
 import { paintFightingCast } from "@/lib/dm/fight-portraits";
-import { arrivalSounds, carriedIndexes, enemyRequestSchema, enterHidden, fieldedCopies, fieldedStats, groupInitiatives, ledIndexes, pairLine, resolveEnemyRequests, UNSEEN_SPAWN_NOTE } from "@/lib/dm/encounter-spawn";
+import { arrivalSounds, carriedIndexes, enemyRequestSchema, enterHidden, fieldedCopies, fieldedStats, fitFoe, groupInitiatives, ledIndexes, pairLine, resolveEnemyRequests, UNSEEN_SPAWN_NOTE } from "@/lib/dm/encounter-spawn";
 import { linkPairs, onOwnToken, seatFreedMounts, takingOwnTurn, unseatLedMounts } from "@/lib/dm/enemy-riders";
 import { doubleInRoster } from "@/lib/dm/one-body";
 import { arrivalsFor, unknownReturning } from "@/lib/dm/foe-return";
@@ -91,7 +94,7 @@ import { registerFightStarter } from "@/lib/dm/turncoat";
 import { askThoseTheOpeningLeft } from "@/lib/dm/fight-opening-ask";
 import { releaseGrapplesHeldByAny } from "@/lib/dm/grapple";
 import { hasHumanDm } from "@/lib/dm/viewer";
-import { carryHides, decideAmbush, readyForTheFight, rollOpeningInitiative } from "@/lib/dm/encounter-open";
+import { carryHides, decideAmbush, readyForTheFight, rollOpeningInitiative, rollUnseen } from "@/lib/dm/encounter-open";
 import { textKey } from "@/lib/language/text-logic";
 import { sceneFromWord } from "@/lib/dm/scene-word-logic";
 import { heldRollUserIds, seatHolds } from "@/lib/dice/held-rolls";
@@ -173,7 +176,7 @@ import {
 } from "@/lib/dm/action-tools";
 import { incapacitatedBy, isIncapacitated } from "@/lib/dm/condition-logic";
 import { spellTurnHold } from "@/lib/srd/condition-effect-queries";
-import { attackLine, attackStopOf, standStillLine, stillFromStop, tableName, type StandStill } from "@/lib/dm/turn-lines-logic";
+import { aimLine, attackLine, attackStopOf, standStillLine, stillFromStop, tableName, type StandStill } from "@/lib/dm/turn-lines-logic";
 import { endTurnSaves, tickEncounterConditions } from "@/lib/dm/condition-tick";
 import { endTurns } from "@/lib/dm/turn-end";
 import { isHeldPark, registerNamedHeldRunner, runHeld } from "@/lib/dm/held-call";
@@ -195,6 +198,7 @@ import { tilesApart } from "@/lib/dm/board-reach";
 import { initLegendaryPools } from "@/lib/dm/legendary-tools";
 import { LEGENDARY_NOTE, legendaryOfferLine, openLegendaryOffer, spendLegendaryLeft } from "@/lib/dm/legendary-offer";
 import { settleLegendaryFollowUp } from "@/lib/dm/legendary-purchase";
+import { outOfOrder, seatRecovered, takeSeat } from "@/lib/dm/turn-seats";
 import { keepsAside, lairCountPassed } from "@/lib/dm/legendary-logic";
 import { publishTitleCard } from "@/lib/dm/scene-state";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -271,8 +275,11 @@ function crLabel(cr: number): string {
 // Who is not at this fight. A weak caller's one string ("Alice" or "Alice,
 // Bob") counts as the list; any other shape is refused, because dropping it
 // would stage the very character the GM just said is not there.
+const namesArg = z.preprocess((value) => (value === null ? undefined : typeof value === "string" ? [value] : value), z.array(z.string().max(200)).max(40).optional());
 const absentArg = {
-  absent: z.preprocess((value) => (value === null ? undefined : typeof value === "string" ? [value] : value), z.array(z.string().max(200)).max(40).optional()),
+  absent: namesArg,
+  // And who is at it, behind a door they can open (fight-away-logic.ts).
+  behindDoor: namesArg,
 };
 
 // The party inside a building, the enemies outside (issue 743). Unlike the
@@ -284,6 +291,7 @@ const buildingArgSchema = z.preprocess(
   z.object({
     enemySide: z.enum(BUILDING_SIDES),
     openings: z.number().int().min(1).max(MAX_OPENINGS).nullish(),
+    outside: z.preprocess((value) => (typeof value === "string" ? [value] : value), z.array(z.string().max(200)).max(40).nullish()),
   }).strict().optional(),
 );
 
@@ -299,6 +307,15 @@ const startArgsSchema = z.object({
   // Heroes who were ready before the fight began (encounter-open.ts
   // readyForTheFight). Anything that is no list of names is none given.
   readied: z.preprocess((value) => (Array.isArray(value) ? value.filter((entry) => typeof entry === "string").slice(0, 12) : undefined), z.array(z.string()).optional()),
+  // Heroes no enemy has noticed as it opens, and heroes who stand farther off
+  // than the rest: read from the story by the app (fight-placement-logic.ts
+  // withPlacement), and in no tool's definition.
+  unseen: z.array(z.string()).max(40).optional().catch(undefined),
+  farther: z.array(z.object({ who: z.string(), feet: z.number().min(5).max(600) })).max(40).optional().catch(undefined),
+  // How the words have the enemies lit (fight-light.ts).
+  foeLight: z.enum(["bright", "dim", "dark"]).optional().catch(undefined),
+  // A place the words make cramped or vast (battlemap/generate.ts boardForOpening).
+  room: z.enum(["small", "large"]).optional().catch(undefined),
   scene: z.string().max(40).optional(),
   // Feet between the party and the nearest enemy as the fight opens. A
   // value that is no distance (null, "", 0 from a weak tool caller) is the
@@ -334,9 +351,11 @@ function parseStartArgs(rawArguments: string): { args: z.infer<typeof startArgsS
     .safeParse(raw);
   if (flat.success) {
     // Every field an enemy takes, so one added to enemyRequestSchema (a
-    // race, a gender) is not dropped from a weak model's flat call.
-    const { summary, absent, building, ...enemy } = flat.data;
-    return { args: { enemies: [enemy], summary, absent, building } };
+    // race, a gender) is not dropped from a weak model's flat call; and every
+    // field of the fight, an ambush or a distance beside the monster too.
+    const { summary, absent, behindDoor: atDoor, building, ...enemy } = flat.data;
+    const whole = startArgsSchema.safeParse({ ...(raw as object), enemies: [enemy] });
+    return { args: whole.success ? whole.data : { enemies: [enemy], summary, absent, behindDoor: atDoor, building } };
   }
   return { fields: [...new Set(nested.error.issues.map((issue) => issue.path.join(".")).filter(Boolean))] };
 }
@@ -362,7 +381,7 @@ function handleStartEncounter(
   const parsed = parseStartArgs(rawArguments);
   if (!("args" in parsed)) {
     return {
-      error: `Invalid start_encounter arguments${parsed.fields.length ? ` (fix or leave out: ${parsed.fields.join(", ")})` : ""}. Send {"enemies":[{"monster":"goblin","count":3}],"summary":"..."}.${parsed.fields.some((field) => field.split(".")[0] === "absent") ? ' absent is a list of character names: {"absent":["Alice","Bob"]}. No fight was started.' : ""}${parsed.fields.some((field) => field.split(".")[0] === "building") ? ` building takes {"enemySide":"north","openings":2}: enemySide is north, east, south or west, openings is 1 to ${MAX_OPENINGS}. No fight was started.` : ""}`,
+      error: `Invalid start_encounter arguments${parsed.fields.length ? ` (fix or leave out: ${parsed.fields.join(", ")})` : ""}. Send {"enemies":[{"monster":"goblin","count":3}],"summary":"..."}.${parsed.fields.some((field) => field.split(".")[0] === "absent") ? ' absent is a list of character names: {"absent":["Alice","Bob"]}. No fight was started.' : ""}${parsed.fields.some((field) => field.split(".")[0] === "building") ? ` building takes {"enemySide":"north","openings":2}: enemySide is north, east, south or west, openings is 1 to ${MAX_OPENINGS}, outside is a list of names. No fight was started.` : ""}`,
       retry: true,
     };
   }
@@ -399,7 +418,7 @@ function handleStartEncounter(
     return double;
   }
   if ("unknownMonster" in outcome) {
-    return unknownMonsterRefusal(campaign.id, outcome.unknownMonster, args.enemies.length, `Good picks for this world: ${suggestionLines(campaign, sheets)}.`);
+    return unknownMonsterRefusal(campaign, outcome.unknownMonster, args.enemies, fightingParty(campaign, sheets).map((sheet) => sheet.level), `Good blocks for this world: ${suggestionLines(campaign, sheets)}.`);
   }
   if ("unknownReturning" in outcome) {
     return unknownReturning(campaign.id, outcome.unknownReturning);
@@ -442,14 +461,24 @@ function handleStartEncounter(
   const foes = [...named, ...turnedFoes(campaign.id).filter((foe) => foe.kind === "turned" && !namedIds.has(foe.sheetId))];
   const turnedIds = sheetFoeIds(foes);
   sheets = sheets.filter((sheet) => !turnedIds.has(sheet.id));
-  const away = resolveAwayNames(args.absent ?? [], sheets);
+  // An NPC who goes with the party is as absent as a character can be (issue
+  // 1787): one in the cellar was on the board and struck through the floor.
+  const cast = listNpcs(campaign.id).filter((npc) => !npc.archived && !npc.companionSheetId);
+  const away = resolveAwayNames(args.absent ?? [], sheets, cast);
   if ("error" in away) {
     return { error: away.error, retry: true };
   }
+  // A shut door they can open keeps nobody out of the order (issue 740), so
+  // one named here is no absentee, whatever `absent` says of them too.
+  const atDoor = resolveAwayNames(args.behindDoor ?? [], sheets, cast, "behindDoor");
+  if ("error" in atDoor) {
+    return { error: atDoor.error, retry: true };
+  }
+  const awayNpcs = cast.filter((npc) => away.ids.includes(npc.id) && !atDoor.ids.includes(npc.id));
   // Whoever is elsewhere while the party is split up is not at it either
   // (issue 951), named in `absent` or not: the fight is where the scene is.
   const elsewhere = [...elsewhereBySheet(campaign.id, sheets).keys()];
-  const awayIds = withFollowers([...new Set([...away.ids, ...elsewhere])], sheets);
+  const awayIds = withFollowers([...new Set([...away.ids.filter((id) => !atDoor.ids.includes(id)), ...elsewhere])], sheets);
   const awaySheets = sheets.filter((sheet) => awayIds.includes(sheet.id));
   // A creature carrying a rider as a controlled mount fights under them; an
   // independent one rolls its own initiative (mount-link.ts takesOwnTurn).
@@ -457,9 +486,28 @@ function handleStartEncounter(
   // Nobody left would roll, so the order would never close.
   if (awayIds.length && !fightingParty(campaign, sheets).length) {
     return {
-      error: "Every character who could fight is listed in absent, so nobody is at this fight and none was started. Someone close but out of sight, behind a door or in the next room, is not absent.",
+      error: "Every character who could fight is listed in absent, so nobody is at this fight and none was started. absent is for those shut off from the foes with no way through, or far from them: whoever faces the foes is not.",
       retry: true,
     };
+  }
+  // Who stands outside the building with the enemies, the walls between them
+  // and the rest (issue 1787).
+  const outsideNames = resolveAwayNames(args.building?.outside ?? [], [...sheets, ...awaySheets], cast, "building outside");
+  if ("error" in outsideNames) {
+    return { error: outsideNames.error, retry: true };
+  }
+  const outsideIds = new Set(outsideNames.ids);
+  if (outsideIds.size && !fightingParty(campaign, sheets).some((sheet) => !outsideIds.has(sheet.id))) {
+    return {
+      error: "Everyone who fights is listed in building outside, so nobody is in the building. Leave building out for a fight in the open. No fight was started.",
+      retry: true,
+    };
+  }
+  // Those who come through a door on their own turn. With nobody else there
+  // to face the foes the door is the fight's own way in, and they stand at it.
+  const behind = new Set(withFollowers(atDoor.ids, sheets).filter((id) => !awayIds.includes(id) && !outsideIds.has(id)));
+  if (!fightingParty(campaign, sheets).some((sheet) => !behind.has(sheet.id))) {
+    behind.clear();
   }
 
   // 5e budget check: refuse fights the party cannot plausibly survive,
@@ -469,8 +517,11 @@ function handleStartEncounter(
   fitStandIns(campaign, partyLevels, standingRoster);
   const { evaluation, ceiling, stagedXp, tooDeadly } = rosterBudget(campaign, partyLevels, standingRoster);
   if (tooDeadly) {
+    // The picks are a last resort: listed beside a way to keep the story's
+    // foe, they had it swapped for a bandit.
+    const smaller = smallerRoster(partyLevels, ceiling, standingRoster.map(fitFoe));
     return {
-      error: `Too deadly for this party: adjusted XP ${stagedXp} vs an allowed ceiling of ${ceiling} (difficulty ${campaign.difficulty}). Use fewer or weaker enemies.${fitWords(partyLevels, ceiling, { asked: standingRoster.filter((entry) => !entry.led).length })}${keepThePeople(campaign, partyLevels, standingRoster)} Good picks for this world: ${suggestionLines(campaign, sheets)}.`,
+      error: `Too deadly for this party: adjusted XP ${stagedXp} vs an allowed ceiling of ${ceiling} (difficulty ${campaign.difficulty}). Use fewer or weaker enemies.${fitWords(partyLevels, ceiling, { asked: standingRoster.filter((entry) => !entry.led).length })}${keepThePeople(campaign, partyLevels, standingRoster)}${smaller || ` Good picks for this world: ${suggestionLines(campaign, sheets)}.`}`,
       retry: true,
     };
   }
@@ -544,6 +595,9 @@ function handleStartEncounter(
   // decided per creature, Stealth against passive Perception; a side named
   // outright overrides it.
   let ambushLines: string[] = [];
+  const unseen = new Set((args.unseen ?? []).map(textKey));
+  const isUnseen = (sheet: CharacterSheet) => (unseen.has(textKey(sheet.id)) || unseen.has(textKey(sheet.name))) && !behind.has(sheet.id);
+  const unseenHeroes = sheets.filter(isUnseen);
   if (args.surprised === "enemies") {
     encounter.surprisedIds = enemies.map((enemy) => enemy.id);
   } else if (args.surprised === "party") {
@@ -552,10 +606,18 @@ function handleStartEncounter(
       .filter((sheet) => !cannotBeSurprised(getSheetById(sheet.id) ?? sheet, enemies))
       .map((sheet) => sheet.id);
   } else if (args.ambush) {
-    // One lying knocked out lies in wait for nobody.
-    const ambush = decideAmbush(campaign, args.ambush, enemies.filter((enemy) => !isKnockedOut(enemy)), sheets);
+    // One lying knocked out lies in wait for nobody, nor does a hero behind a
+    // shut door, whose clatter there would give away those who do.
+    const waiting = args.ambush === "party" ? sheets.filter((sheet) => !behind.has(sheet.id)) : sheets;
+    const ambush = decideAmbush(campaign, args.ambush, enemies.filter((enemy) => !isKnockedOut(enemy)), waiting, new Set(unseenHeroes.map((sheet) => sheet.id)));
     encounter.surprisedIds = ambush.surprisedIds;
     ambushLines = ambush.lines;
+  }
+  // One or two of them unseen while the rest are in plain sight surprise
+  // nobody, but each starts hidden on their own Stealth, rolled here when the
+  // story had them slip away with no roll made of it (carryHides below).
+  if (args.surprised !== "party" && !args.ambush) {
+    rollUnseen(campaign, unseenHeroes, enemies.filter((enemy) => !isKnockedOut(enemy)));
   }
   // Feral Instinct: a surprised barbarian keeps their first turn if they rage
   // first (mt-srd-barbarian.ts).
@@ -580,7 +642,20 @@ function handleStartEncounter(
   // Whoever travels with the party is at its fight, on its side
   // (src/lib/dm/party-npcs-fight.ts): the captain, her guards, the prisoners
   // on the cart, struck and striking like anyone on the board.
-  const allies = fieldPartyNpcs(campaign, encounter, new Set(resolved.flatMap((entry) => (entry.npcId ? [entry.npcId] : []))));
+  const allies = fieldPartyNpcs(campaign, encounter, new Set([...resolved.flatMap((entry) => (entry.npcId ? [entry.npcId] : [])), ...awayNpcs.map((npc) => npc.id)]));
+  // Ambushed with the whole of it: they stood ready beside a party caught
+  // sleeping, and had a round of their own before anyone in it.
+  if (sheets.length && sheets.every((sheet) => encounter.surprisedIds.includes(sheet.id))) {
+    encounter.surprisedIds.push(...allies.map((ally) => ally.id));
+    saveEncounter(encounter);
+  }
+  // No token until they come in, so nothing on the board reaches them.
+  const isBehind = (each: { id: string; npcId?: string | null }) => behind.has(each.id) || Boolean(each.npcId && behind.has(each.npcId));
+  const door = [...sheets, ...allies].filter(isBehind);
+  if (door.length) {
+    encounter.legendary.door = door.map((each) => each.id);
+    saveEncounter(encounter);
+  }
   const caughtUnawares = Boolean(args.ambush) || (args.surprised !== undefined && args.surprised !== "none");
   // A board that could not be written ends the fight it was for: an open fight
   // with no board has nobody to move and no way to go on (issue 741).
@@ -588,9 +663,10 @@ function handleStartEncounter(
   try {
     // Whoever carries a rider stands on the rider's token (mount-link.ts onFoot).
     // Those asked for unseen go down hidden (encounter-spawn.ts hidden).
-    const unseen = new Set(made.flatMap((enemy, index) => (rows[index].hidden ? [enemy.id] : [])));
-    enterHidden(enemies, unseen);
-    placed = createBattleMapForEncounter(campaign, encounter, onOwnToken(enemies), onFoot(campaign.id, sheets), args.distanceFeet, args.scene, args.from, caughtUnawares, args.building, allies, unseen);
+    const hiddenFoes = new Set(made.flatMap((enemy, index) => (rows[index].hidden ? [enemy.id] : [])));
+    enterHidden(enemies, hiddenFoes);
+    const farther = new Map(sheets.flatMap((sheet) => (args.farther ?? []).filter((each) => [textKey(sheet.id), textKey(sheet.name)].includes(textKey(each.who))).map((each) => [sheet.id, each.feet] as const)));
+    placed = createBattleMapForEncounter(campaign, encounter, onOwnToken(enemies), onFoot(campaign.id, sheets.filter((sheet) => !isBehind(sheet))), args.distanceFeet, args.scene, args.from, caughtUnawares, args.building, allies.filter((ally) => !isBehind(ally)), hiddenFoes, new Set([...outsideIds, ...allies.flatMap((ally) => (ally.npcId && outsideIds.has(ally.npcId) ? [ally.id] : []))]), farther, args.foeLight ?? null, args.room);
   } catch (error) {
     endEncounter(encounter.id, "the board could not be set");
     throw error;
@@ -638,7 +714,7 @@ function handleStartEncounter(
   // What the heroes did before the fight carries into it (encounter-open.ts):
   // a hide that beats the foes' passive Perception, and a readied action,
   // which is advantage on the initiative rolled below.
-  const startsHidden = carryHides(campaign, enemies.filter((enemy) => !isKnockedOut(enemy)), sheets, encounter.surprisedIds);
+  const startsHidden = carryHides(campaign, enemies.filter((enemy) => !isKnockedOut(enemy)), sheets, encounter.surprisedIds, new Set(unseenHeroes.map((sheet) => sheet.id)));
   const readyRefs = new Set((args.readied ?? []).map((ref) => textKey(ref)));
   // Named on the call (the console's field), or ready already by a Ready
   // taken before the fight (object-actions.ts readyAction).
@@ -660,10 +736,20 @@ function handleStartEncounter(
   const rollList = asked
     .map((sheet) => `${sheet.name} (characterId=${sheet.id})`)
     .join(", ");
+  // Why some of those on the board take no turns, said to the table once.
+  // And who is no part of it, so nobody looks for them on the board.
+  const out = outOfOrder(encounter, allies);
+  const missing = [...awaySheets.map((sheet) => sheet.name), ...awayNpcs.map((npc) => npc.name)];
+  // Said of those the opening's own first turns have not brought in already.
+  const fightNow = getActiveEncounter(campaign.id) ?? encounter;
+  const stillBehind = door.filter((each) => behindDoor(fightNow, each.id)).map((each) => ("displayName" in each ? each.displayName : each.name));
+  if (out.length || missing.length || stillBehind.length) {
+    tableNote(campaign, [...out.map((entry) => outOfOrderLine(entry.name, entry.why)), ...missing.map(notAtFightLine), ...stillBehind.map(behindDoorLine)].join(" "), "cue-battle");
+  }
   const outside = actor === "ai" ? hostilesNotIn(campaign, encounter).map((npc) => npc.name) : [];
   const surprisedNames = [
     ...sheets.filter((sheet) => encounter.surprisedIds.includes(sheet.id)).map((sheet) => sheet.name),
-    ...enemies.filter((enemy) => encounter.surprisedIds.includes(enemy.id)).map((enemy) => enemy.displayName),
+    ...[...enemies, ...allies].filter((enemy) => encounter.surprisedIds.includes(enemy.id)).map((enemy) => enemy.displayName),
   ];
   return {
     ok: true,
@@ -693,8 +779,9 @@ function handleStartEncounter(
           allies: allies.map((ally) => ({ enemyId: ally.id, name: ally.displayName, ac: ally.ac, hp: `${ally.currentHp}/${ally.maxHp}`, ...(ally.conditions.length ? { conditions: ally.conditions.join(", ") } : {}) })),
           alliesNote: alliesFieldedNote(
             allies.map((ally) => ally.displayName),
-            allies.filter((ally) => !keepsAside(encounter, ally.id) && !ally.conditions.length).map((ally) => ally.displayName),
-            allies.filter((ally) => keepsAside(encounter, ally.id)).map((ally) => ally.displayName),
+            allies.filter((ally) => !keepsAside(encounter, ally.id)).map((ally) => ally.displayName),
+            outOfOrder(encounter, allies),
+            guessedPeople(allies, cast),
           ),
         }
       : {}),
@@ -722,9 +809,16 @@ function handleStartEncounter(
     ...(sceneRead.note ? { scene: sceneRead.note } : {}),
     ...(startsHidden.length ? { startsHidden: startsHidden.join(" ") } : {}),
     ...(ready.length ? { readied: `${ready.join(", ")} ${ready.length === 1 ? "was" : "were"} ready before the fight began: initiative with advantage, which the roll's card says.` } : {}),
-    ...(awaySheets.length
-      ? { absent: `${awaySheets.map((sheet) => sheet.name).join(", ")}: not at this fight, with no initiative and no token. When the story brings one here, ${actor === "ai" ? "call request_roll kind=initiative for them" : "ask for their initiative"} and they join the order and the board.` }
+    ...(missing.length
+      ? {
+          absent: [
+            `${missing.join(", ")}: not at this fight, with no initiative and no token.`,
+            awaySheets.length ? `When the story brings one here, ${actor === "ai" ? "call request_roll kind=initiative for them" : "ask for their initiative"} and they join the order and the board.` : "",
+            awayNpcs.length ? awayNpcsArrive(awayNpcs.map((npc) => npc.name)) : "",
+          ].filter(Boolean).join(" "),
+        }
       : {}),
+    ...(stillBehind.length ? { behindDoor: behindDoorNote(stillBehind) } : {}),
     ...(surprisedNames.length
       ? {
           surprise: `Surprised: ${surprisedNames.join(", ")}. The server skips their turns for the first round. Narrate the ambush landing.`,
@@ -986,7 +1080,7 @@ function placeInitiativeRoll(
     withReflexTurns(staged, reflexes, encounter.surprisedIds),
     // A controlled mount acts on its rider's turn and takes no place of its
     // own (enemy-riders.ts takingOwnTurn).
-    takingOwnTurn(enemies).map((enemy) => ({
+    takingOwnTurn(enemies, encounter).map((enemy) => ({
       enemyId: enemy.id,
       name: enemy.displayName,
       initiative: enemy.initiative ?? 0,
@@ -1068,7 +1162,8 @@ function openAfterAmbush(
   encounter.turnIndex = first.turnIndex;
   encounter.turnBudget = null;
   encounter.waitingSeq = latestSeq(campaignId);
-  const ambushers = takingOwnTurn(enemies).filter((enemy) => enemy.status === "alive");
+  // Those beside the party were ambushed with it.
+  const ambushers = takingOwnTurn(enemies, encounter).filter((enemy) => enemy.status === "alive" && encounter.sides[enemy.id] !== "party");
   oweEnemiesAnAction(
     encounter,
     ambushers.map((enemy) => enemy.id),
@@ -1612,8 +1707,9 @@ function noteAllyJoins(campaign: Campaign, rawArguments: string, result: ToolRes
   }
   const row = typeof ref === "string" ? resolveEnemyRef(encounter.id, ref) : null;
   if (row && keepsAside(encounter, row.id)) {
-    encounter.legendary.aside = encounter.legendary.aside.filter((id) => id !== row.id);
+    takeSeat(encounter, row);
     saveEncounter(encounter);
+    tableNote(campaign, takesPlaceLine(row.displayName), "cue-battle");
   }
 }
 
@@ -1628,7 +1724,9 @@ function allyKeepsOut(live: Encounter, enemy: EncounterEnemy, name: string): str
     return [];
   }
   const state = enemy.npcId ? getNpcById(enemy.npcId)?.state : undefined;
-  return state?.disarmed || state?.custody === "captive" || !enemy.stats.attacks.some((attack) => !attack.bonusAction) ? [allyHoldsLine(name, "unarmed")] : null;
+  // Nobody takes a beast's claws from it (npc-creature.ts).
+  const unarmed = state?.disarmed && creatureTypeOf(enemy.stats) === "humanoid";
+  return unarmed || state?.custody === "captive" || !enemy.stats.attacks.some((attack) => !attack.bonusAction) ? [allyHoldsLine(name, "unarmed")] : null;
 }
 
 // An ally this badly hurt strikes from where they stand and walks into
@@ -2123,8 +2221,12 @@ function advancePointer(
   // One steered from the middle of the fight has given its place up (issue
   // 1091), made sure of here for the same reason.
   const unseated = unseatLedMounts(encounter);
-  if (seatFreedMounts(encounter, { settle: true }) || unseated) {
+  const recovered = seatRecovered(encounter);
+  if (seatFreedMounts(encounter, { settle: true }) || unseated || recovered.length) {
     saveEncounter(encounter);
+  }
+  if (recovered.length) {
+    tableNote(campaign, recovered.map(takesPlaceLine).join(" "), "cue-battle");
   }
   const enemiesById = new Map(listEnemies(encounter.id).map((enemy) => [enemy.id, enemy]));
   // A turn held for the enemies before it has begun by the time the pointer
@@ -2218,6 +2320,11 @@ function advancePointer(
     if (enemy.ledBy && enemy.status === "alive" && starting.includes(enemy.ledBy)) {
       starting.push(enemy.id);
     }
+  }
+  // Nor has one kept out of the order a turn to start: theirs start with the
+  // round, so what burns the ground they lie on burns them.
+  if (wraps) {
+    starting.push(...(encounter.legendary.aside ?? []).filter((id) => enemiesById.get(id)?.status === "alive"));
   }
   // The enemies whose turns this walk hands out. A walk that turns the
   // round over passed none before the wrap that could act (passWaits stops
@@ -2600,6 +2707,9 @@ function playSkippedEnemyNow(
   if (keptOut) {
     return keptOut;
   }
+  if (comeThroughDoor(campaign, live, enemy.id)) {
+    saveEncounter(live);
+  }
   const stay = ally && enemy.currentHp <= enemy.maxHp * ALLY_STAYS_AT;
   // Turned, fleeing Fear or told to flee, it spends its turn running: its
   // attack was played here and refused, so it stood still (issue #621).
@@ -2675,7 +2785,8 @@ function playSkippedEnemyNow(
   // Whom its wits send it for, best first (issue 1501, wits-turn.ts): the
   // ranking the board's badge showed the table before this turn came.
   // The fight read again: Command's walk above spent some of its movement.
-  const ranked = forced ? [forced] : rankFoes(campaign, getActiveEncounter(campaign.id) ?? live, enemy, aimable).map((aim) => aim.id);
+  const aims = forced ? [] : rankFoes(campaign, getActiveEncounter(campaign.id) ?? live, enemy, aimable);
+  const ranked = forced ? [forced] : aims.map((aim) => aim.id);
   // Its breath, or another limited action of its block, when one is ready
   // and worth the turn (src/lib/dm/enemy-special.ts): before this the turn
   // the server played only ever swung an attack, so a dragon the storyteller
@@ -2708,7 +2819,10 @@ function playSkippedEnemyNow(
     if (!result.error) {
       // Read again: an attack from hiding may have shown where it stands.
       const stillHidden = hiddenNow(encounter.id).has(enemy.id);
+      // Why this one of several, while it is the one its wits sent it for.
+      const why = aims[0]?.id === targetId ? aims[0].why : undefined;
       lines.push(
+        ...(why ? [aimLine(tableName(enemy.displayName, stillHidden), targetName, why)] : []),
         attackLine({
           name: tableName(enemy.displayName, stillHidden),
           target: targetName,

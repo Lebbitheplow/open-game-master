@@ -5,6 +5,7 @@ import { listAllMessages, listMessagesInSeqRange } from "@/lib/db/messages";
 import { translate } from "@/lib/messages-logic";
 import { listSheets } from "@/lib/db/sheets";
 import { listQuests } from "@/lib/db/quests";
+import { isPrologue } from "@/lib/dm/ooc-question";
 import { questLogForExport } from "@/lib/dm/quest-logic";
 import { slugOf } from "@/lib/language/text-logic";
 import { ENGLISH_LABELS, type ExportFormat, type ExportItem, type ExportLabels, type ExportSection } from "@/lib/export/export-model";
@@ -152,7 +153,7 @@ function chaptersOf(
         kind: message.authorType === "dm" ? "dm" : "player",
         speaker:
           message.authorType === "dm"
-            ? t("Game Master")
+            ? isPrologue(message) ? t("Prologue") : t("Game Master")
             : (message.characterId && sheetNames.get(message.characterId)) ||
               (message.userId && memberNames.get(message.userId)) ||
               t("Adventurer"),

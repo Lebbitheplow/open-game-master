@@ -38,8 +38,9 @@ const byName = new Map<string, SrdArmor>();
 for (const pass of [(key: string) => [key], pluralForms]) {
   for (const armor of [...SRD_ARMOR, ...PACK_ARMOR]) {
     for (const form of [armor.name, ...(ARMOR_ALIASES[armor.name] ?? [])].flatMap((name) => pass(armorKey(name))).flatMap(around)) {
-      if (!byName.has(form)) {
-        byName.set(form, armor);
+      const key = armorKey(form);
+      if (!byName.has(key)) {
+        byName.set(key, armor);
       }
     }
   }

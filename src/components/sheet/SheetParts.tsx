@@ -25,7 +25,6 @@ import { rowName, srdNameWithBonus } from "@/lib/srd/item-row";
 import { carriedItemLabel } from "@/lib/content/item-labels";
 import { backgroundFeatureName, classFeatureName, contentName, speciesTraitName } from "@/lib/content/names";
 import { matchWeapon } from "@/lib/srd/weapons";
-import { cardArtwork } from "@/lib/battlemap/card-art";
 import { ITEM_CATEGORY_LABEL, itemCategory, itemToneStyle, type CategoryItem } from "@/lib/srd/item-category-logic";
 import { inventoryItemIcon } from "@/lib/inventory-art-logic";
 
@@ -401,12 +400,13 @@ export function EquipmentChips({
     <InfoChipList
       items={equipment.map((item, index) => {
         const category = itemCategory(item);
+        const icon = inventoryItemIcon(item);
         return {
           id: item.name,
           grab: grab?.(index) ?? false,
           name: `${carriedItemLabel(item, locale)}${item.qty > 1 ? ` x${item.qty}` : ""}`,
-          icon: cardArtwork({ kind: "item" as const, key: item.name, family: "item-gear" }),
-          lead: { icon: inventoryItemIcon(item), label: ITEM_CATEGORY_LABEL[category], tone: category, style: itemToneStyle(category, "chip") },
+          icon,
+          lead: { icon, label: ITEM_CATEGORY_LABEL[category], tone: category, style: itemToneStyle(category, "chip") },
           note:
             [
               wornNote(item),

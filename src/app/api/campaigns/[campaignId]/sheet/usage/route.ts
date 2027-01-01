@@ -13,6 +13,7 @@ import { canAct } from "@/lib/dm/can-act";
 import { enemiesAhead, heldTurnLine, heldTurnRefusal } from "@/lib/dm/held-turn";
 import { dominatedRefusal } from "@/lib/dm/companion-command";
 import { recordManualTicks } from "@/lib/dm/manual-ticks";
+import { engineLine } from "@/lib/i18n/engine-lines";
 import { requestT } from "@/lib/request-locale";
 import { cannotDoff } from "@/lib/srd/cursed-items";
 import { attunementRefusal, gearChanges, gearPatch, usageLowers, usageSpendsHitDice } from "@/lib/dm/usage-rules";
@@ -87,6 +88,7 @@ export async function POST(
   if (isErrorResponse(context)) {
     return context;
   }
+  const t = requestT(request);
 
   const raw = await request.json().catch(() => ({}));
   // The DM seats hold no character of their own, so the sheet has to be
@@ -158,7 +160,7 @@ export async function POST(
     // plays them until the charm ends (src/lib/dm/companion-command.ts).
     const held = encounter && !corrects ? dominatedRefusal(campaignId, sheet) : null;
     if (held) {
-      return Response.json({ error: held, dominated: true }, { status: 409 });
+      return Response.json({ error: engineLine(held, t), dominated: true }, { status: 409 });
     }
     if (Object.keys(parsed.data.gear).some((name) => !sheet.equipment.some((item) => item.name === name))) {
       return Response.json(
@@ -176,7 +178,7 @@ export async function POST(
     // Demon Armor stays on its wearer until remove curse frees them.
     const stuck = sheet.equipment.find((item) => parsed.data.gear?.[item.name]?.equipped === false && cannotDoff(item, sheet.equipment));
     if (stuck) {
-      return refuse(requestT(request)("{item} is cursed: {name} cannot take it off until remove curse or similar magic is cast on them.", { item: stuck.name, name: sheet.name }));
+      return refuse(t("{item} is cursed: {name} cannot take it off until remove curse or similar magic is cast on them.", { item: stuck.name, name: sheet.name }));
     }
     // Equipping is opt-in per sheet; what a never-touched sheet wore stays
     // on when it first says, and a second cloak, pair of boots or helmet is
@@ -269,11 +271,11 @@ export async function POST(
     if (changes.shields.length) {
       const able = canAct({ sheet, encounter, kind: "action" });
       if (!able.ok) {
-        return refuse(able.error);
+        return refuse(engineLine(able.error, t));
       }
       // In the player's words: heldTurnRefusal's sentence is the model's.
       if (heldTurnRefusal(encounter, sheet)) {
-        return refuse(heldTurnLine(sheet.name, encounter ? enemiesAhead(encounter, sheet.id) : [], "acts"));
+        return refuse(engineLine(heldTurnLine(sheet.name, encounter ? enemiesAhead(encounter, sheet.id) : [], "acts"), t));
       }
       const budget = budgetFor(encounter, sheet.id, attacksAllowedFor(sheet));
       if (!budget) {
@@ -292,11 +294,11 @@ export async function POST(
     if (changes.held.length) {
       const able = canAct({ sheet, encounter, kind: "free" });
       if (!able.ok) {
-        return refuse(able.error);
+        return refuse(engineLine(able.error, t));
       }
       // In the player's words: heldTurnRefusal's sentence is the model's.
       if (heldTurnRefusal(encounter, sheet)) {
-        return refuse(heldTurnLine(sheet.name, encounter ? enemiesAhead(encounter, sheet.id) : [], "acts"));
+        return refuse(engineLine(heldTurnLine(sheet.name, encounter ? enemiesAhead(encounter, sheet.id) : [], "acts"), t));
       }
       let budget = shieldBudget?.ok ? shieldBudget.budget : budgetFor(encounter, sheet.id, attacksAllowedFor(sheet));
       if (!budget) {

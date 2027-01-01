@@ -13,6 +13,7 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter, getEncounter, orderEntryId, saveEncounter, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { canEnemyAct, markEnemyActed } from "@/lib/dm/can-act";
 import { startTurnConditions, turnHoldKeys } from "@/lib/dm/condition-tick";
+import { comeThroughDoor } from "@/lib/dm/fight-away";
 import { castingTurnBudget } from "@/lib/dm/long-casting";
 import { turnStartEffects } from "@/lib/dm/turn-start-effects";
 import { PET_REACTION_PREFIX, VIGILANT_PREFIX } from "@/lib/srd/authored-effects-more";
@@ -74,6 +75,9 @@ export function beginTurnsOf(campaign: Campaign, encounter: Encounter, turns: Tu
   const { lostTurns } = keepingReactions(encounter, () => startTurnConditions(campaign, encounter, starting, turns.endedTurn, heldTurn ? [heldTurn] : []));
   if (heldTurn) {
     encounter.legendary.turnStart = heldTurn;
+  } else if (landing) {
+    // Behind a door they can open, they open it now it is their turn.
+    comeThroughDoor(campaign, encounter, landing);
   }
   // What the turns now starting bring, posted as one table note
   // (src/lib/dm/turn-start-effects.ts).

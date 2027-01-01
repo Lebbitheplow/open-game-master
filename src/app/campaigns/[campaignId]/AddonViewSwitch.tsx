@@ -3,7 +3,8 @@
 import { Puzzle, SlidersHorizontal } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState, useSyncExternalStore, type CSSProperties } from "react";
-import { AddonByline, addonByText } from "@/components/addons/AddonByline";
+import { T } from "@/components/T";
+import { AddonByline } from "@/components/addons/AddonByline";
 import { AddonFields, type FieldValues } from "@/components/addons/AddonFields";
 import { Dialog } from "@/components/ui/Dialog";
 import type { OfferedBoardView } from "@/lib/addons/offered";
@@ -24,6 +25,15 @@ const KEY = "odm.boardView";
 const OPTIONS_KEY = "odm.boardViewOptions";
 const CHOICE_EVENT = "odm:board-view";
 let choiceInMemory: string | null = null;
+
+// Where a view comes from, for a tooltip: "Tabletop, from Isometric Tabletop
+// by Laurent Sparks". One whole line per shape, since the order of the names
+// is the language's.
+function viewCredit(t: ReturnType<typeof useT>, view: string, owner: Pick<OfferedBoardView, "addonName" | "addonAuthor">): string {
+  return owner.addonAuthor
+    ? t("{view}, from {addon} by {author}", { view, addon: owner.addonName, author: owner.addonAuthor })
+    : t("{view}, from {addon}", { view, addon: owner.addonName });
+}
 
 export function boardViewKey(view: Pick<OfferedBoardView, "addonId" | "id">): string {
   return `${view.addonId}:${view.id}`;
@@ -150,7 +160,7 @@ export function AddonViewSwitch({
   const more = pointer && canInstall === true;
   if (!views.length && !more) return null;
   const active = views.find((view) => boardViewKey(view) === value) ?? null;
-  const options = [{ key: "", label: t("Board"), hint: t("The built-in board") }, ...views.map((view) => ({ key: boardViewKey(view), label: view.title, hint: `${view.description || view.title}, from ${addonByText(view)}` }))];
+  const options = [{ key: "", label: t("Board"), hint: t("The built-in board") }, ...views.map((view) => ({ key: boardViewKey(view), label: view.title, hint: viewCredit(t, view.description || view.title, view) }))];
   // Shaped like the Move pills beside it (BoardMoveModes.tsx), in the board
   // chrome's fixed colours: the board stays dark in the day theme, where the
   // amber scale turns dark brown and would vanish here.
@@ -201,17 +211,19 @@ export function AddonViewSwitch({
           <button
             type="button"
             onClick={() => setOptionsOpen(true)}
-            aria-label={`${active.title} options`}
-            title={`${active.title} options`}
+            aria-label={t("{view} options", { view: active.title })}
+            title={t("{view} options", { view: active.title })}
             className="motion-press inline-flex min-h-8 items-center gap-1 rounded-full border border-[rgba(107,99,148,0.5)] px-2.5 text-[11px] text-[#aeaac6] hover:border-[rgba(212,171,58,0.6)] hover:text-[#e9e6f4]"
           >
             <SlidersHorizontal className="size-3.5" aria-hidden="true" />
-            Options
+            {t("Options")}
           </button>
-          <Dialog open={optionsOpen} onOpenChange={setOptionsOpen} title={`${active.title} options`}>
+          <Dialog open={optionsOpen} onOpenChange={setOptionsOpen} title={t("{view} options", { view: active.title })}>
             <p className="mb-3 text-xs leading-5 text-stone-400">
-              For this device only, <AddonByline owner={active} prefix="from " className="text-xs text-stone-400" />. They change how the
-              board is drawn here, nothing else.
+              <T
+                k="For this device only, from {addon}. They change how the board is drawn here, nothing else."
+                slots={{ addon: <AddonByline owner={active} prefix="" className="text-xs text-stone-400" /> }}
+              />
             </p>
             <AddonFields
               idPrefix={`view-${active.addonId}-${active.id}`}
@@ -229,13 +241,13 @@ export function AddonViewSwitch({
             href={active.addonUrl}
             target="_blank"
             rel="noreferrer"
-            title={`${active.title}, from ${addonByText(active)}`}
+            title={viewCredit(t, active.title, active)}
             className="motion-press inline-flex min-h-8 items-center rounded-full px-1.5 text-[10px] text-[#8a86a6] underline-offset-2 hover:text-[#e9e6f4] hover:underline focus-visible:outline-2 focus-visible:outline-[rgba(212,171,58,0.8)]"
           >
-            by {active.addonAuthor}
+            {t("by {author}", { author: active.addonAuthor })}
           </a>
         ) : (
-          <span className="inline-flex min-h-8 items-center px-1.5 text-[10px] text-[#8a86a6]">by {active.addonAuthor}</span>
+          <span className="inline-flex min-h-8 items-center px-1.5 text-[10px] text-[#8a86a6]">{t("by {author}", { author: active.addonAuthor })}</span>
         )
       ) : null}
       </div>

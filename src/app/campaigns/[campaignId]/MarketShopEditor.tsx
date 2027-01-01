@@ -4,6 +4,7 @@ import { Plus, RotateCw, X } from "lucide-react";
 import { useState } from "react";
 import { ContentPick } from "@/components/ui/ContentPick";
 import { GameIcon } from "@/components/ui/GameIcon";
+import { stockItemIcon } from "@/lib/inventory-art-logic";
 import { NumberStepper } from "@/components/ui/NumberStepper";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/cn";
@@ -267,7 +268,7 @@ export function MarketShopEditor({
       <ul className="stagger space-y-1" aria-label={t("The shelf")}>
         {lines.map((line, index) => (
           <li key={index} className="flex flex-wrap items-center gap-1 rounded-md border border-stone-800/80 bg-stone-950/40 p-1.5">
-            <GameIcon icon={{ kind: "item", key: line.itemName || "pack", family: "item-gear" }} size="size-6" />
+            <GameIcon icon={stockItemIcon(line)} size="size-8" />
             <input
               value={line.itemName}
               onChange={(event) => setLine(index, { itemName: event.target.value })}

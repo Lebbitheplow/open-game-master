@@ -168,7 +168,7 @@
     "label": "Thieves' Tools",
     "kind": "gear",
     "genre": "cyberpunk",
-    "subject": "One CLOSED compact professional tool case, all contents completely concealed, black and slate polymer shell with small cyan seam accents and two silver latches."
+    "subject": "An open black and cyan electronic kit with bright silver picks and a probe."
   },
   {
     "id": "dark-fantasy-thieves-tools",
@@ -177,7 +177,7 @@
     "label": "Thieves' Tools",
     "kind": "gear",
     "genre": "dark_fantasy",
-    "subject": "One CLOSED rolled medieval tool pouch, all contents completely concealed, weathered dark brown leather with two simple aged bronze buckles and a carrying loop."
+    "subject": "An open stitched brown leather roll of silver picks with brass buckles."
   },
   {
     "id": "horror-thieves-tools",
@@ -186,7 +186,7 @@
     "label": "Thieves' Tools",
     "kind": "gear",
     "genre": "horror",
-    "subject": "One CLOSED early twentieth century compact tool case, all contents completely concealed, burgundy leather exterior and tarnished nickel latches."
+    "subject": "A worn oxblood leather case with brass fittings, five wood-handled steel picks and three angled tools."
   },
   {
     "id": "mystery-thieves-tools",
@@ -204,7 +204,7 @@
     "label": "Thieves' Tools",
     "kind": "gear",
     "genre": "post_apocalyptic",
-    "subject": "One CLOSED salvaged compact tool case, all contents completely concealed, battered olive metal, a repaired handle and a restrained faded orange patch."
+    "subject": "An open olive metal case with mismatched scavenged picks, a wrapped handle and a faded orange stripe."
   },
   {
     "id": "steampunk-thieves-tools",
@@ -213,7 +213,7 @@
     "label": "Thieves' Tools",
     "kind": "gear",
     "genre": "steampunk",
-    "subject": "One CLOSED Victorian compact tool case, all contents completely concealed, brown leather exterior, teal inset panels and restrained brass latches."
+    "subject": "An open teal case of brass-handled picks with brass fittings."
   },
   {
     "id": "cyberpunk-clothes-common",
@@ -654,7 +654,7 @@
     "label": "Dice Set",
     "kind": "gear",
     "genre": "mystery",
-    "subject": "three clearly recognizable six-sided gaming dice with inset pips, one small plain dice pouch behind them, no text or numerical labels"
+    "subject": "Two six-sided dice in front of a themed drawstring pouch. Visible top, left and right pips are 1/3/2 and 1/2/4."
   },
   {
     "id": "steampunk-dice-set",
@@ -663,7 +663,7 @@
     "label": "Dice Set",
     "kind": "gear",
     "genre": "steampunk",
-    "subject": "three clearly recognizable six-sided gaming dice with inset pips, one small plain dice pouch behind them, no text or numerical labels"
+    "subject": "Two six-sided dice in front of a themed drawstring pouch. Visible top, left and right pips are 1/3/2 and 1/2/4."
   },
   {
     "id": "post-apocalyptic-dice-set",
@@ -672,7 +672,7 @@
     "label": "Dice Set",
     "kind": "gear",
     "genre": "post_apocalyptic",
-    "subject": "three clearly recognizable six-sided gaming dice with inset pips, one small plain dice pouch behind them, no text or numerical labels"
+    "subject": "Two six-sided dice in front of a themed drawstring pouch. Visible top, left and right pips are 1/3/2 and 1/2/4."
   },
   {
     "id": "cyberpunk-manacles",

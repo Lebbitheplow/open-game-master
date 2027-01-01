@@ -73,6 +73,12 @@ export type AfterRollWhen = "short" | "hit";
 // watch route's refusal when it can no longer be paid.
 export type AfterRollWatch = { hint: string; button: string; title: string; spentError: string };
 
+// What a row costs a seat with no card, as the settle ranks it: nothing; a
+// die paid only when it turns the roll; a use (the rest); a reroll with few
+// uses, held back; and the feat's points, last.
+export type AfterRollSettleCost = "free" | "if_it_turns" | "use" | "held_back" | "last";
+export const SETTLE_COSTS: readonly AfterRollSettleCost[] = ["free", "if_it_turns", "use", "held_back", "last"];
+
 export type AfterRollRow = {
   id: string;
   // The feature's name as a sheet holds it, and as the card and the logs say it.
@@ -112,8 +118,28 @@ export type AfterRollRow = {
   // Fail-turning, and so applied by the server at the roll for a seat with
   // no card, as a held Bardic Inspiration die is (after-roll-settle.ts, the
   // ruling on issue #1732): only when the roll fails as it stands and the
-  // row would carry it.
+  // row would carry it. The five of the ruling on issue #1732, and the rows
+  // on the holder's own roll the ruling on issue #1789 added.
   settles?: boolean;
+  // Where it stands among the rows that could carry one roll, of which only
+  // one is spent (the ruling on issue #1789: "rows that cost nothing first,
+  // then rows paid only when they work, then the rest in table order, then
+  // Chronal Shift, and Lucky last"). Unsaid, it is one of the rest.
+  settleCost?: AfterRollSettleCost;
+  // The holder's own rolls it answers on such a seat, where fewer than
+  // `kinds` (Chronal Shift and Lucky: "saves and death saves only").
+  settleKinds?: readonly AfterRollKind[];
+  // Its last use is kept for a death save ("the last luck point is spent
+  // only on a death save").
+  lastForDeath?: boolean;
+  // A seat with no card spends it on an ally's failed roll (the ruling on
+  // issue #1789, point 3; ally-settle.ts), and what it costs there, by which
+  // one of several is chosen: `free` the reaction alone, `last` what is
+  // dearest. `settleKinds` keeps it to fewer rolls here too.
+  helps?: AfterRollSettleCost;
+  // Only a death save that would kill the ally, and a holder with no
+  // exhaustion (Convergent Future).
+  helpsOnlyDying?: boolean;
   // The holder's own use is offered among the helpers' choices, after
   // theirs, where whether its reaction is free is read from the fight
   // (after-roll.ts allyChoicesFor), not with the roller's own options.
@@ -139,6 +165,10 @@ export const AFTER_ROLL_ROWS = [
     whose: "own",
     effect: "extra_d20",
     when: "short",
+    settles: true,
+    settleCost: "last",
+    settleKinds: ["save"],
+    lastForDeath: true,
     label: "Lucky: roll another d20",
     note: "Spend a luck point: roll another d20, then choose which die counts.",
   },
@@ -185,6 +215,10 @@ export const AFTER_ROLL_ROWS = [
     sight: true,
     effect: "reroll",
     when: "short",
+    settles: true,
+    settleCost: "held_back",
+    helps: "held_back",
+    settleKinds: ["save"],
     watch: {
       hint: "use Chronal Shift on it",
       button: "Roll it again {when}",
@@ -265,6 +299,7 @@ export const AFTER_ROLL_ROWS = [
     when: "short",
     cardOnly: true,
     settles: true,
+    helps: "use",
     ownAmongHelpers: true,
     watch: {
       hint: "add your Intelligence modifier to a save that fails",
@@ -313,6 +348,7 @@ export const AFTER_ROLL_ROWS = [
     effect: "add_flat",
     amount: { kind: "flat", value: 10 },
     when: "short",
+    helps: "use",
     cardOnly: true,
     label: "War God's Blessing: add {amount}",
     note: "Use your reaction and a use of Channel Divinity: add {amount} to this attack roll.",
@@ -416,6 +452,8 @@ export const AFTER_ROLL_ROWS = [
     effect: "own",
     module: "mt-mr-offers-logic.ts",
     when: "short",
+    settles: true,
+    settleCost: "free",
     label: "Unerring Accuracy: roll it again",
     note: "Once on each of your turns: roll this missed monk-weapon attack again, and the new roll stands.",
   },
@@ -431,6 +469,8 @@ export const AFTER_ROLL_ROWS = [
     effect: "own",
     module: "mt-mr-offers-logic.ts",
     when: "short",
+    settles: true,
+    settleCost: "free",
     label: "Extinction: roll it again",
     note: "Once on each of your turns: roll this missed attack on your Quarry again, and the new roll stands.",
   },
@@ -447,6 +487,8 @@ export const AFTER_ROLL_ROWS = [
     module: "mt-mr-offers-logic.ts",
     when: "short",
     cardOnly: true,
+    settles: true,
+    settleCost: "if_it_turns",
     label: "Homing Strikes: add 1{amount}",
     note: "Roll a Psionic Energy die and add it to this attack roll. The die is spent only if it turns the miss into a hit.",
   },
@@ -464,6 +506,7 @@ export const AFTER_ROLL_ROWS = [
     when: "short",
     cardOnly: true,
     settles: true,
+    settleCost: "if_it_turns",
     label: "Psi-Bolstered Knack: add 1{amount}",
     note: "Roll a Psionic Energy die and add it to this check. The die is spent only if it turns the failure into a success.",
   },
@@ -480,6 +523,7 @@ export const AFTER_ROLL_ROWS = [
     effect: "own",
     module: "mt-mr-offers-logic.ts",
     when: "short",
+    settles: true,
     label: "Draconic Presence: roll it again",
     note: "Use your reaction to roll this check again; the new roll stands. Once it turns a failure into a success, it waits for a long rest.",
   },
@@ -498,6 +542,8 @@ export const AFTER_ROLL_ROWS = [
     effect: "own",
     module: "fate-turn-logic.ts",
     when: "short",
+    helps: "last",
+    helpsOnlyDying: true,
     watch: {
       hint: "decide a save or check with Convergent Future",
       button: "Decide it {when}",
@@ -522,6 +568,8 @@ export const AFTER_ROLL_ROWS = [
     effect: "own",
     module: "fate-turn-logic.ts",
     when: "short",
+    helps: "use",
+    settleKinds: ["save"],
     watch: {
       hint: "bend a save or check by 1d4",
       button: "Bend it 1d4 {when}",
@@ -546,6 +594,7 @@ export const AFTER_ROLL_ROWS = [
     effect: "own",
     module: "bountiful-luck.ts",
     when: "short",
+    helps: "free",
     watch: {
       hint: "let an ally roll a 1 on the d20 again",
       button: "Let them roll the 1 again {when}",
@@ -601,6 +650,8 @@ export const AFTER_ROLL_ROWS = [
     effect: "own",
     module: "mt-fb-runes.ts",
     when: "short",
+    helps: "free",
+    settles: true,
     label: "Prophetic State: roll with advantage",
     note: "Use your reaction (the Storm Rune's prophetic state): this {what} has advantage, one more d20 and the higher kept.",
     otherLabel: "Prophetic State: {name} rolls with advantage",
@@ -621,6 +672,7 @@ export const AFTER_ROLL_ROWS = [
     effect: "own",
     module: "lineage-after-roll.ts",
     when: "short",
+    settles: true,
     watch: {
       hint: "add +1 for each ally you see to a roll of yours that falls short",
       button: "Use Saving Face {when}",
@@ -642,6 +694,7 @@ export const AFTER_ROLL_ROWS = [
     effect: "own",
     module: "lineage-after-roll.ts",
     when: "short",
+    settles: true,
     watch: {
       hint: "add 1d4 to your Dexterity save if it fails",
       button: "Add 1d4 {when}",
@@ -665,6 +718,7 @@ export const AFTER_ROLL_ROWS = [
     effect: "own",
     module: "lineage-after-roll.ts",
     when: "short",
+    settles: true,
     watch: {
       hint: "make a low d20 on your check count as a 10",
       button: "Make the d20 a 10 {when}",
@@ -835,7 +889,12 @@ export const AFTER_ROLL_OWN_OPTIONS: readonly string[] = AFTER_ROLL_ROWS.flatMap
 export const BARE_REFUSED_ROWS: readonly AfterRollRow[] = (AFTER_ROLL_ROWS as readonly AfterRollRow[]).filter((row) => row.cardOnly && !row.bareDoor);
 // The rows the server applies at the roll for a seat with no card
 // (after-roll-settle.ts), in the order they are tried.
-export const SETTLED_ROWS: readonly AfterRollRow[] = (AFTER_ROLL_ROWS as readonly AfterRollRow[]).filter((row) => row.settles);
+const settleRank = (row: AfterRollRow) => SETTLE_COSTS.indexOf(row.settleCost ?? "use");
+// By what they cost, and in the table's order within one cost (a sort keeps it).
+export const SETTLED_ROWS: readonly AfterRollRow[] = (AFTER_ROLL_ROWS as readonly AfterRollRow[]).filter((row) => row.settles).sort((a, b) => settleRank(a) - settleRank(b));
+
+// The rows a seat with no card helps an ally with, cheapest first.
+export const HELPER_ROWS: readonly AfterRollRow[] = (AFTER_ROLL_ROWS as readonly AfterRollRow[]).filter((row) => row.helps).sort((a, b) => SETTLE_COSTS.indexOf(a.helps!) - SETTLE_COSTS.indexOf(b.helps!));
 
 // The roll's kind in the table's words.
 export function kindOf(rollKind: string): AfterRollKind | null {

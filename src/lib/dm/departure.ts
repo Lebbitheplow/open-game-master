@@ -35,7 +35,7 @@ import { textKey } from "@/lib/language/text-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { ownTurnOf } from "@/lib/dm/held-turn";
-import { lawFor } from "@/lib/world/ruler";
+import { lawFor } from "@/lib/world/law";
 
 // A lasting companion leaving the party (issue 503 Phase 2), the rim around
 // src/lib/dm/departure-logic.ts. At a table set to Leave or Turn, a
@@ -87,7 +87,7 @@ function leaves(campaign: Campaign): "leave" | "turn" | null {
 
 // Who a dutiful companion tells: the faction it is loyal to, when the table
 // tracks it; for one who respects the law, the ruler of where it
-// stands (src/lib/world/ruler.ts). The local ruler is the law, and a ruler
+// stands (src/lib/world/law.ts). The local ruler is the law, and a ruler
 // this companion will not go to (an enemy of its own faction, one that
 // honours what it cannot stand, one fallen) leaves it nobody to tell: the
 // law here is that ruler or none. Only in a land nobody has said who rules

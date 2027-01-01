@@ -122,3 +122,12 @@ export function deadAllyTargets(sheets: CharacterSheet[], selfId: string | undef
     .filter((entry) => entry.id !== selfId && entry.deathSaves?.dead && sideOf(entry.id) === mine)
     .map((entry) => ({ id: entry.id, name: entry.name, kind: "ally", conditions: entry.conditions, note: "dead" }));
 }
+
+// Every creature on a stat block by name, whichever side it is on. An ally of
+// the table's (an NPC travelling with the party, a dominated creature) is left
+// out of the chips above, which are the other side's; a feature that moves a
+// willing creature may take one, and the server says which
+// (hand-suggest.ts cardTargets, willing-move.ts movableNow).
+export function statBlockTargets(enemies: PublicEncounter["enemies"]): HandTargetChip[] {
+  return enemies.filter((enemy) => enemy.status === "alive").map((enemy) => ({ id: enemy.id, name: enemy.name, kind: "enemy", conditions: enemy.conditions, note: "" }));
+}

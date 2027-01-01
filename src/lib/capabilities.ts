@@ -909,6 +909,13 @@ export const SERVER_FEATURES = {
   // link). An older host keeps the words and drops the years and the note
   // unread, so the editor's "This has ended" waits for this flag.
   pastTies: true,
+  // How groups stand with one another and where one is outlawed (the
+  // factions design, step 3; src/lib/world/standing-logic.ts, outlaw-
+  // logic.ts): "allied with" and "enemy of" between two groups are ties the
+  // game reads, a new one ends the older, and "outlawed in" and "welcome
+  // in" say so for one land. An older host reads all four as plain words,
+  // so the editor says what they do, and ends the older tie, only here.
+  groupStandings: true,
   // A faction's reach (the factions design, step 4): how far it reaches,
   // set on the faction routes and read with its power. An older host drops
   // the field, so the picker is not offered there.

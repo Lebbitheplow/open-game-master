@@ -15,6 +15,8 @@ import { useT } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { tieKind } from "@/lib/worldforge/group-ties";
 import { cultureShape } from "@/lib/worldforge/culture-ties";
+import { isLawTie, lawOfWords } from "@/lib/world/outlaw-logic";
+import { isStandingTie, stanceOfWords } from "@/lib/world/standing-logic";
 import { isHomelandTie } from "@/lib/world/subject-logic";
 import { PAST_NOTE_MAX, PAST_WORDS_MAX, PAST_YEAR_MAX, isPast, liveWords, pastWords } from "@/lib/worldforge/formerly";
 
@@ -98,6 +100,12 @@ export function LinkEditor({
   );
   const offersFirstCulture = cultureTie && otherCultures && hostOffers(capabilities, "cultureTies");
   const homelandWords = target !== null && isHomelandTie(label, from.shelf, target.shelf);
+  // How two groups stand, and where a group is outlawed (the factions
+  // design, step 3). An older host reads these as plain words, so the notes
+  // wait for one that acts on them.
+  const offersStandings = hostOffers(capabilities, "groupStandings");
+  const standingWords = offersStandings && target !== null && isStandingTie(label, from.shelf, target.shelf);
+  const lawWords = offersStandings && target !== null && isLawTie(label, from.shelf, target.shelf);
 
   // The years and the note, each only when written, and only on a tie that
   // has ended (model.ts readLink keeps them the same way).
@@ -175,48 +183,73 @@ export function LinkEditor({
               <input className={cn(ui.input, "text-xs")} maxLength={60} placeholder={t("Second Warden")} value={rank} onChange={(event) => setRank(event.target.value)} />
             </label>
           ) : null}
-          {from.shelf === "npc" && playField ? (
-            <p className="text-[11px] text-stone-500 @lg:col-span-2" data-testid="world-link-play-note">
-              {past
-                ? t("Play keeps its own {field} for {name}. Ending this link leaves it as it is: change it in the Cast.", { field: playField, name: from.name })
-                : t("Play keeps its own {field} for {name}. This link changes it only when you choose it under In play on this entry.", { field: playField, name: from.name })}
-            </p>
-          ) : null}
-          {from.shelf === "location" && playField ? (
-            <p className="text-[11px] text-stone-500 @lg:col-span-2" data-testid="world-link-play-note">
-              {past
-                ? t("The region map keeps its own Part of for {name}. Ending this link leaves it as it is: change it on the region map.", { name: from.name })
-                : t("The region map keeps its own Part of for {name}. This link sets it when you choose it under In play on this entry.", { name: from.name })}
-            </p>
-          ) : null}
-          {cultureWords ? (
-            <p className="text-[11px] text-stone-500 @lg:col-span-2" data-testid="world-link-culture-note">
-              {from.table.god
-                ? t("A god has no culture of its own: this link stays a plain fact.")
-                : !isCulture(target)
-                  ? t("Only an entry filed under Culture is a culture: this link stays a plain fact.")
-                  : veracity === "believed"
-                    ? t("A false belief names no culture: it is what the world thinks, not how they were raised.")
-                    : from.shelf === "faction"
-                      ? t("One of this group's cultures. A fight of theirs is fought their first culture's way where neither they nor a group they serve says how they fight.")
-                      : t("One of {name}'s cultures: how they were raised. It carries no duty, so enemies can share one.", { name: from.name })}
-            </p>
-          ) : null}
-          {homelandWords ? (
-            <p className="text-[11px] text-stone-500 @lg:col-span-2" data-testid="world-link-homeland-note">
-              {veracity === "believed"
-                ? t("A false belief names no homeland: {name} stays a subject of whoever rules where they truly are from or live.", { name: from.name })
-                : t("{name} is a subject of whoever rules this place, wherever they live now. With no homeland named, of whoever rules where they live.", { name: from.name })}
-            </p>
-          ) : null}
-          {isRulerTie(label, from.shelf, target.shelf) ? (
-            <p className="text-[11px] text-stone-500 @lg:col-span-2" data-testid="world-link-ruler-note">
-              {veracity === "believed"
-                ? t("A false belief names no ruler: the law of this place stays whoever truly rules it.")
-                : t("The ruler is the law in this place and in the places that are part of it, unless one of them names its own ruler.")}
-            </p>
-          ) : null}
-          <label className="flex items-center gap-2 text-xs text-stone-400">
+          {/* What the link does, which changes with its words and with who
+              knows it: read out as it changes, since the keyboard stays on the
+              picker above. */}
+          <div className="contents" aria-live="polite" data-testid="world-link-notes">
+            {from.shelf === "npc" && playField ? (
+              <p className="text-[11px] text-stone-500 @lg:col-span-2" data-testid="world-link-play-note">
+                {past
+                  ? t("Play keeps its own {field} for {name}. Ending this link leaves it as it is: change it in the Cast.", { field: playField, name: from.name })
+                  : t("Play keeps its own {field} for {name}. This link changes it only when you choose it under In play on this entry.", { field: playField, name: from.name })}
+              </p>
+            ) : null}
+            {from.shelf === "location" && playField ? (
+              <p className="text-[11px] text-stone-500 @lg:col-span-2" data-testid="world-link-play-note">
+                {past
+                  ? t("The region map keeps its own Part of for {name}. Ending this link leaves it as it is: change it on the region map.", { name: from.name })
+                  : t("The region map keeps its own Part of for {name}. This link sets it when you choose it under In play on this entry.", { name: from.name })}
+              </p>
+            ) : null}
+            {cultureWords ? (
+              <p className="text-[11px] text-stone-500 @lg:col-span-2" data-testid="world-link-culture-note">
+                {from.table.god
+                  ? t("A god has no culture of its own: this link stays a plain fact.")
+                  : !isCulture(target)
+                    ? t("Only an entry filed under Culture is a culture: this link stays a plain fact.")
+                    : veracity === "believed"
+                      ? t("A false belief names no culture: it is what the world thinks, not how they were raised.")
+                      : from.shelf === "faction"
+                        ? t("One of this group's cultures. A fight of theirs is fought their first culture's way where neither they nor a group they serve says how they fight.")
+                        : t("One of {name}'s cultures: how they were raised. It carries no duty, so enemies can share one.", { name: from.name })}
+              </p>
+            ) : null}
+            {homelandWords ? (
+              <p className="text-[11px] text-stone-500 @lg:col-span-2" data-testid="world-link-homeland-note">
+                {veracity === "believed"
+                  ? t("A false belief names no homeland: {name} stays a subject of whoever rules where they truly are from or live.", { name: from.name })
+                  : t("{name} is a subject of whoever rules this place, wherever they live now. With no homeland named, of whoever rules where they live.", { name: from.name })}
+              </p>
+            ) : null}
+            {isRulerTie(label, from.shelf, target.shelf) ? (
+              <p className="text-[11px] text-stone-500 @lg:col-span-2" data-testid="world-link-ruler-note">
+                {veracity === "believed"
+                  ? t("A false belief names no ruler: the law of this place stays whoever truly rules it.")
+                  : t("The ruler is the law in this place and in the places that are part of it, unless one of them names its own ruler.")}
+              </p>
+            ) : null}
+            {standingWords ? (
+              <p className="text-[11px] text-stone-500 @lg:col-span-2" data-testid="world-link-standing-note">
+                {veracity === "believed"
+                  ? t("A false belief makes no ally and no enemy: it is what the world thinks, not how they stand.")
+                  : stanceOfWords(label) === "ally"
+                    ? t("The game reads this: {name} counts them an ally, and they count {name} one unless this is one way. It replaces an older tie between the two, and ends if one of them besieges, takes or razes the other's place in play.", { name: from.name })
+                    : t("The game reads this: {name} counts them an enemy, and they count {name} one unless this is one way. A group is outlawed where the ruler openly counts it an enemy. It replaces an older tie between the two.", { name: from.name })}
+                {veracity === "hidden" ? <span className="block">{t("As a hidden truth the game still goes by it, but it outlaws nobody and players are not shown it. It can stand beside a known tie.")}</span> : null}
+              </p>
+            ) : null}
+            {lawWords ? (
+              <p className="text-[11px] text-stone-500 @lg:col-span-2" data-testid="world-link-law-note">
+                {veracity === "believed"
+                  ? t("A false belief is no law: it changes nothing about where they are outlawed.")
+                  : lawOfWords(label) === "outlawed"
+                    ? t("{name} is outlawed in this place and the places that are part of it, whatever the ruler thinks of them. A part with a different ruler keeps its own law.", { name: from.name })
+                    : t("{name} is welcome in this place and the places that are part of it, even where the ruler counts them an enemy. A part with a different ruler keeps its own law.", { name: from.name })}
+                {veracity === "hidden" ? <span className="block">{t("As a hidden truth it is a secret: the storyteller is told, players are not.")}</span> : null}
+              </p>
+            ) : null}
+          </div>
+          <label className="flex min-h-10 items-center gap-2 text-xs text-stone-400">
             <input type="checkbox" checked={oneway} onChange={(event) => setOneway(event.target.checked)} className="accent-amber-400" />
             {t("One way: how {name} sees it, not returned", { name: from.name })}
           </label>
@@ -270,7 +303,7 @@ export function LinkEditor({
             </div>
           ) : null}
           {offersMark ? (
-            <label className="flex items-center gap-2 text-xs text-stone-400" data-testid="world-link-party-knows">
+            <label className="flex min-h-10 items-center gap-2 text-xs text-stone-400" data-testid="world-link-party-knows">
               <input type="checkbox" checked={partyKnows} onChange={(event) => setPartyKnows(event.target.checked)} className="accent-amber-400" />
               {t("The party knows this link")}
             </label>

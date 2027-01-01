@@ -8,13 +8,17 @@
 // engine's English, so a new engine sentence shows as written until it is
 // added here.
 
+import type { WordsT } from "@/lib/battlemap/zone-words";
+import { translateZoneNote } from "@/lib/i18n/line-readers";
+
 type T = (key: string, vars?: Record<string, string | number>) => string;
 
 // "{attacker} takes an opportunity attack as {walker} pulls away[ with
 // {owner}]" then ": [a critical hit|hit] for {damage} damage[ ({detail})]."
 // or " and misses ({roll} vs AC {ac})." The rest of the note (a rider
 // condition, a ward, a retort such as Hellish Rebuke) is the engine's own
-// further sentences, kept as written after the translated one.
+// further sentences: what an area or a fall did reads in the language too
+// (zone-note-words.ts), the others stay as written.
 const OPPORTUNITY =
   /^(.+?) takes an opportunity attack as (.+?) pulls away(?: with (.+?))?(?:: (a critical hit|hit) for (\d+) damage(?: \(([^()]*)\))?| and misses \((\d+) vs AC (\d+)\))\.(?= |$)/;
 
@@ -44,10 +48,10 @@ function opportunityLead(t: T, m: RegExpExecArray): string {
 }
 
 // One engine line about a walk, translated where its wording is known.
-export function translateMoveLine(t: T, raw: string): string {
+export function translateMoveLine(t: WordsT, raw: string, fromStart = false): string {
   const m = OPPORTUNITY.exec(raw);
-  if (!m) return raw;
-  return `${opportunityLead(t, m)}${raw.slice(m[0].length)}`;
+  if (!m) return translateZoneNote(t, raw, fromStart);
+  return `${opportunityLead(t, m)}${translateZoneNote(t, raw.slice(m[0].length))}`;
 }
 
 export type JumpReport = { feet: number; landed: string; highJumpFeet?: number; highJumpDie?: number };

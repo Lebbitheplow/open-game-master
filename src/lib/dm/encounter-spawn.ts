@@ -46,6 +46,8 @@ import { initiativeParts, nameTarget } from "@/lib/roll-parts";
 import { argumentsRefusal, type ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { fieldSheetFoes, sheetFoesByName, type SheetFoe, type SheetFoeEntry } from "@/lib/dm/sheet-foes";
+import { smallerRoster, type FitFoe } from "@/lib/dm/foe-fit-logic";
+import { creatureBlockOf } from "@/lib/dm/npc-creature";
 import { castMemberNamed, fieldsByName, fitStandIns, fittedLine, unknownMonsterRefusal } from "@/lib/dm/cast-foes";
 import { plannedEntry } from "@/lib/dm/planned-foes";
 import type { PlannedFoe } from "@/lib/dm/planned-foes-logic";
@@ -146,6 +148,18 @@ export type ResolvedEnemyRequest = {
   // sent for it, which it never fights above.
   planned?: { foe: PlannedFoe; seed: string; asked?: number };
 };
+
+// A resolved foe as the refusals that offer a smaller roster read it.
+export function fitFoe(entry: ResolvedEnemyRequest): FitFoe {
+  return {
+    slug: entry.slug,
+    name: entry.name,
+    cr: entry.stats.cr,
+    type: entry.stats.type,
+    ...(entry.npcId || entry.sheetFoe || entry.returning || entry.fitted ? { fixed: true } : {}),
+    ...(entry.carries || entry.led ? { paired: true } : {}),
+  };
+}
 
 // The rider whose initiative each row takes, by index: a controlled mount
 // rolls none ("The initiative of a controlled mount changes to match yours
@@ -440,6 +454,12 @@ function castStandIn(campaignId: string, cast: readonly Npc[], request: EnemyReq
   if (!campaign) {
     return null;
   }
+  // One the record says is a creature fights as that creature, not as a
+  // challenge rating with one plain blow (issue 1785).
+  const creature = creatureBlockOf(campaign, npc);
+  if (creature) {
+    return { slug: creature.slug, name: request.name?.trim() || npc.name, stats: creature.stats, npcId: npc.id };
+  }
   // One the plan names as a foe is made as the plan describes them.
   const planned = plannedEntry(campaignId, { monster: npc.name })?.planned;
   const entry: ResolvedEnemyRequest = { slug: "custom", name: request.name?.trim() || npc.name, stats: synthesizeStats(0), npcId: npc.id, fitted: true, ...(planned ? { planned } : {}) };
@@ -621,7 +641,7 @@ export function handleAddEnemies(
     return double;
   }
   if ("unknownMonster" in outcome) {
-    return unknownMonsterRefusal(campaign.id, outcome.unknownMonster, args.enemies.length);
+    return unknownMonsterRefusal(campaign, outcome.unknownMonster, args.enemies, fightingParty(campaign, atTheFight(encounter, sheets)).map((sheet) => sheet.level));
   }
   if ("unknownReturning" in outcome) {
     return unknownReturning(campaign.id, outcome.unknownReturning);
@@ -643,25 +663,27 @@ export function handleAddEnemies(
   // Who is standing against the party now: one knocked out, dead or fled
   // is out of the fight and takes no place under the cap nor in the budget
   // (issue #667: a knocked-out goblin kept a reinforcement out).
-  const standing = existing.filter((enemy) => !isDefeated(enemy));
+  // Nor does an ally: the captain at the party's side counted as one of the
+  // foes, and she and her guards made the smallest reinforcement too deadly.
+  const standing = existing.filter((enemy) => !isDefeated(enemy) && encounter.sides[enemy.id] !== "party");
   const arrivingStanding = outcome.resolved.filter((entry) => {
     const rowIndex = rows.indexOf(entry);
     return rowIndex < 0 || !arrivals.carries[rowIndex]?.knockedOut;
   });
   // A controlled mount takes no turn and is no combatant under the cap, nor
   // in the multiplier; its XP counts (issue 1055, ruling 3).
-  if (takingOwnTurn(standing).length + arrivingStanding.filter((entry) => !entry.led).length > MAX_COMBATANTS) {
+  if (takingOwnTurn(standing, encounter).length + arrivingStanding.filter((entry) => !entry.led).length > MAX_COMBATANTS) {
     return { error: `Too many combatants: keep the fight to ${MAX_COMBATANTS} living enemies or fewer.`, retry: true };
   }
   // Budget check over the whole living opposition, reinforcements included,
   // against the characters fighting it (src/lib/dm/party-budget.ts).
   const partyLevels = fightingParty(campaign, atTheFight(encounter, sheets)).map((sheet) => sheet.level);
   fitStandIns(campaign, partyLevels, arrivingStanding, {
-    own: takingOwnTurn(standing).map((enemy) => enemy.cr),
+    own: takingOwnTurn(standing, encounter).map((enemy) => enemy.cr),
     led: standing.filter((enemy) => enemy.ledBy).map((enemy) => enemy.cr),
   });
   const evaluation = evaluateEncounter(partyLevels, [
-    ...takingOwnTurn(standing).map((enemy) => enemy.cr),
+    ...takingOwnTurn(standing, encounter).map((enemy) => enemy.cr),
     ...arrivingStanding.filter((entry) => !entry.led).map((entry) => entry.stats.cr),
   ], [
     ...standing.filter((enemy) => enemy.ledBy).map((enemy) => enemy.cr),
@@ -670,7 +692,7 @@ export function handleAddEnemies(
   const ceiling = encounterCeiling(campaign.difficulty, evaluation.thresholds.deadly);
   if (evaluation.adjustedXp > ceiling) {
     return {
-      error: `Too deadly: with these reinforcements the adjusted XP is ${evaluation.adjustedXp} vs an allowed ceiling of ${ceiling}. Add fewer or weaker enemies.${fitWords(partyLevels, ceiling, { asked: arrivingStanding.filter((entry) => !entry.led).length, beside: takingOwnTurn(standing).map((enemy) => enemy.cr), led: standing.filter((enemy) => enemy.ledBy).map((enemy) => enemy.cr) })}${keepThePeople(campaign, partyLevels, arrivingStanding, standing.length > 0)}`,
+      error: `Too deadly: with these reinforcements the adjusted XP is ${evaluation.adjustedXp} vs an allowed ceiling of ${ceiling}. Add fewer or weaker enemies.${fitWords(partyLevels, ceiling, { asked: arrivingStanding.filter((entry) => !entry.led).length, beside: takingOwnTurn(standing, encounter).map((enemy) => enemy.cr), led: standing.filter((enemy) => enemy.ledBy).map((enemy) => enemy.cr) })}${keepThePeople(campaign, partyLevels, arrivingStanding, standing.length > 0)}${smallerRoster(partyLevels, ceiling, arrivingStanding.map(fitFoe), { own: takingOwnTurn(standing, encounter).map((enemy) => enemy.cr), led: standing.filter((enemy) => enemy.ledBy).map((enemy) => enemy.cr) })}`,
       retry: true,
     };
   }
@@ -764,7 +786,7 @@ export function handleAddEnemies(
   // PC; during initiative collection the order builds later from the DB.
   if (encounter.orderReady) {
     // A controlled mount takes no place of its own (enemy-riders.ts).
-    const newEntries: OrderEntry[] = takingOwnTurn(inserted).map((enemy) => ({
+    const newEntries: OrderEntry[] = takingOwnTurn(inserted, encounter).map((enemy) => ({
       kind: "enemy",
       enemyId: enemy.id,
       name: enemy.displayName,

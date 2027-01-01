@@ -14,6 +14,9 @@ export type FitCamera = { zoom: number; x: number; y: number };
 
 export const MIN_ZOOM = 0.6;
 export const MAX_ZOOM = 3;
+// The widest board MAX_ZOOM has to serve. An older server draws none wider and
+// takes no pulled view closer than it, so the ceiling starts to rise here.
+const PLAIN_WIDTH = 24;
 
 // `clear` is the frame's top left corner the chrome stands in (the docked
 // initiative strip, BoardChrome.tsx), measured from the frame's own corner.
@@ -64,12 +67,55 @@ export function fitCamera(
   return best.zoom > 0 ? best : fit;
 }
 
+// Under this share of the fit a board moved clear of the buttons is smaller
+// than what that is worth.
+const CLEAR_WORTH = 0.85;
+
+// A board opened for a long shot is a low strip across a phone's window, with
+// a side of the fight at either end: the one at the right edge stood behind
+// the camera's buttons, its own hero among them. Such a board rests above the
+// buttons where the window has the room, and else a little smaller, above or
+// beside them. `controls` is where the buttons begin, from the frame's top
+// left corner; they run from there to its bottom right. An ordinary board
+// keeps its fit: its figures start well inside it.
+export function clearOfControls(
+  fit: FitCamera,
+  frame: { width: number; height: number },
+  board: { width: number; height: number },
+  controls: { left: number; top: number } | null,
+): FitCamera {
+  if (!controls || board.width <= PLAIN_WIDTH || frame.width <= 0) return fit;
+  const tall = (frame.width * board.height) / board.width;
+  const bottom = fit.y + tall * fit.zoom;
+  if (fit.x + frame.width * fit.zoom <= controls.left || bottom <= controls.top) return fit;
+  const aboveZoom = Math.min(fit.zoom, controls.top / tall);
+  const besideZoom = Math.min(fit.zoom, (controls.left - fit.x) / frame.width);
+  if (Math.max(aboveZoom, besideZoom) < fit.zoom * CLEAR_WORTH) return fit;
+  return aboveZoom >= besideZoom
+    ? { zoom: aboveZoom, x: (frame.width - frame.width * aboveZoom) / 2, y: controls.top - tall * aboveZoom }
+    : { zoom: besideZoom, x: fit.x, y: fit.y + (tall * (fit.zoom - besideZoom)) / 2 };
+}
+
 // The furthest out a view may go: the usual floor, or the fit when a tall
 // board in a short window needs to go further to show whole.
 export function minZoomFor(fit: FitCamera): number {
   return Math.min(MIN_ZOOM, fit.zoom);
 }
 
-export function clampZoomTo(zoom: number, floor: number): number {
-  return Math.min(MAX_ZOOM, Math.max(floor, zoom));
+// The furthest in. Zoom 1 is the board as wide as its frame, so a square of
+// a board opened for a long shot starts smaller than one of an ordinary
+// board: a fixed ceiling left it too small on a phone for a finger however
+// far the view was pulled in. It rises with the width, so a square can be
+// brought up to the same size on any board.
+export function maxZoomFor(boardWidth: number): number {
+  return MAX_ZOOM * Math.max(1, boardWidth / PLAIN_WIDTH);
+}
+
+export function clampZoomTo(zoom: number, floor: number, ceiling = MAX_ZOOM): number {
+  return Math.min(ceiling, Math.max(floor, zoom));
+}
+
+export function nearestTile<T extends { x: number; y: number }>(tiles: readonly T[], to: { x: number; y: number }): T | null {
+  const away = (tile: T) => (tile.x - to.x) ** 2 + (tile.y - to.y) ** 2;
+  return tiles.reduce<T | null>((best, tile) => (!best || away(tile) < away(best) ? tile : best), null);
 }

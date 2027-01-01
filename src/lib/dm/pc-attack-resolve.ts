@@ -14,6 +14,8 @@ import { noteShift, takeShift } from "@/lib/dm/chronal-shift";
 import { takeLineage } from "@/lib/dm/lineage-watch";
 import { settleAttackDie } from "@/lib/dm/forced-save";
 import { settleRows } from "@/lib/dm/after-roll-settle";
+import { settleAllyHelp } from "@/lib/dm/ally-settle";
+import { settleHitExtra } from "@/lib/dm/hit-settle";
 import { recordRoll } from "@/lib/dm/roll-record";
 import { d20Expression, rollExpression, type RollResult } from "@/lib/dice";
 import type { RollVisibility } from "@/lib/battlemap/fx-plan";
@@ -130,8 +132,13 @@ export function rollPcAttack(plan: AttackPlan, strike: Strike, mote: HeldMote | 
   }
   // A miss a seat with no card would turn with Guided Strike, Master Duelist
   // or Favored by the Gods (after-roll-settle.ts); a player's own waited on
-  // their card above.
-  const hitOutcome = theirs ? withDie : settleRows(campaign, sheet, withDie, { kind: "attack", ac: recordTargetAc(campaign.id, record), critRange: record.critRange ?? 20, advantage: plan.advantage, elvenAccuracy: record.elvenAccuracy === true });
+  // their card above. The record goes with it, for the rows that read the
+  // weapon, the turn and the creature attacked (Unerring Accuracy, Extinction,
+  // Homing Strikes), as the card reads them.
+  const ownOutcome = theirs ? withDie : settleRows(campaign, sheet, withDie, { kind: "attack", ac: recordTargetAc(campaign.id, record), critRange: record.critRange ?? 20, advantage: plan.advantage, elvenAccuracy: record.elvenAccuracy === true, swing: record });
+  // Then one seat with no card may help a miss that stands (ally-settle.ts):
+  // a player's own card, where there was one, has closed by now.
+  const hitOutcome = settleAllyHelp(campaign, sheet, ownOutcome, { kind: "attack", ac: recordTargetAc(campaign.id, record), critRange: record.critRange ?? 20, advantage: plan.advantage, elvenAccuracy: record.elvenAccuracy === true });
   const hitRoll = recordRoll({
     campaignId: campaign.id,
     characterId: sheet.id,
@@ -208,9 +215,15 @@ export function rollPcAttack(plan: AttackPlan, strike: Strike, mote: HeldMote | 
 
 // The server's damage dice for a hit or a graze: thrown, shown, and landed.
 // `parts` is what the damage roll says of itself, which makes its words.
-export function serverBlow(scene: SwingScene, record: AttackRecord, ask: DamageAsk, hitOutcome: RollResult, visibility: RollVisibility, parts: WordedParts, notes: string[]): Record<string, unknown> {
+export function serverBlow(scene: SwingScene, record: AttackRecord, asked: DamageAsk, hitOutcome: RollResult, visibility: RollVisibility, parts: WordedParts, notes: string[]): Record<string, unknown> {
   const { campaign, turn, sheet } = scene;
-  const outcome = throwDamage(ask, sheet.name, notes);
+  const thrown = throwDamage(asked, sheet.name, notes);
+  // What a seat with no card adds now the damage is known (hit-settle.ts).
+  const extra = settleHitExtra(campaign, { ...record, attackerId: record.attackerId ?? sheet.id }, scene.enemy.id, asked, hitOutcome, thrown);
+  if (extra) {
+    notes.push(extra.note);
+  }
+  const { outcome, ask } = extra ?? { outcome: thrown, ask: asked };
   const damageRoll = recordRoll({
     campaignId: campaign.id,
     characterId: sheet.id,

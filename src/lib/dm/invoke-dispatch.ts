@@ -82,6 +82,7 @@ import { awayCall, gateAiCall } from "@/lib/dm/ai-gate";
 import { sceneSheets } from "@/lib/dm/party-split";
 import { afterArrival, hurtBy, moveWithSpell } from "@/lib/dm/magic-arrival";
 import { conductGate } from "@/lib/dm/party-conduct";
+import { placeFighters } from "@/lib/dm/fight-placement";
 import { characterCallUnasked, moveHeldOff, prepareWordFor } from "@/lib/dm/player-word";
 import { EXPLORE_TOOL_NAMES, handleExploreCall } from "@/lib/dm/explore-tools";
 import { watchRungs } from "@/lib/dm/romance-stage-lines";
@@ -195,13 +196,14 @@ async function dispatchCall(
     return partsResult(outcomes, PART_LISTS[name].key);
   }
   // "false" sent as a string is false (src/lib/dm/arg-coerce.ts).
-  const coerced = strictBooleanArgs(sentArguments);
+  let coerced = strictBooleanArgs(sentArguments);
   adoptPetName(campaign, coerced, sheets, sheetsById);
   // A connected agent program is held to its player's words as the AI is
   // (src/lib/dm/player-word.ts); at a table in another language they are
-  // read once first.
+  // read once first. A fight it opens places everyone as the AI's does
+  // (src/lib/dm/fight-placement.ts).
   if (!context.engine) {
-    await prepareWordFor(campaign, turn ?? null, coerced, name);
+    [, coerced] = await Promise.all([prepareWordFor(campaign, turn ?? null, coerced, name), context.prepared ? coerced : placeFighters(campaign, turn ?? null, name, coerced)]);
   }
   // The model's damage, healing and binding conditions are the server's to
   // roll (src/lib/dm/ai-gate.ts); the console keeps its free hand.

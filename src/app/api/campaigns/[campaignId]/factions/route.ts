@@ -1,6 +1,7 @@
 import { isErrorResponse, requireMember, requireStoryAuthority, seesGmSide } from "@/lib/campaign-api";
 import { insertFaction, listFactions } from "@/lib/db/factions";
 import { getWorldDoc, hasWorldDoc, saysOf } from "@/lib/db/world-forge";
+import { standingShelf } from "@/lib/world/law";
 import { groupShelf } from "@/lib/worldforge/group-ties";
 import { factionTypeFor, refOf } from "@/lib/worldforge/model";
 import { withSay } from "@/lib/worldforge/say";
@@ -49,13 +50,17 @@ export async function GET(
   // The widest reach first among the tops and among brothers, a group
   // nobody sized last (the factions design, step 4).
   const shelf = groupShelf(listed.map((faction) => ({ id: faction.id, name: faction.name, rank: reachOrder(faction.reach) })), doc?.links ?? [], dm);
+  // How the groups stand with one another and whether each is outlawed
+  // where the party stands (the factions design, step 3), cut for this
+  // reader as the ties above are.
+  const stands = standingShelf(campaignId, listed, dm, doc?.links);
   // The type its WorldForge entry is filed under, for the shelf's filter.
   // An author's own types are prep, so a player reads only "god" or not.
   const typeOf = (faction: (typeof listed)[number]) => {
     const entry = dm && doc ? doc.entries[refOf("faction", faction.id)] : null;
     return entry && doc ? factionTypeFor(doc, entry, faction.kind === "deity").name : "";
   };
-  const factions = listed.map((faction) => ({ ...withSay(factionView(faction, { party, npcs, sheets, dm, mine }), says), ties: shelf.ties[faction.id] ?? [], ...(typeOf(faction) ? { type: typeOf(faction) } : {}) }));
+  const factions = listed.map((faction) => ({ ...withSay(factionView(faction, { party, npcs, sheets, dm, mine }), says), ties: shelf.ties[faction.id] ?? [], ...(stands[faction.id] ?? {}), ...(typeOf(faction) ? { type: typeOf(faction) } : {}) }));
   return Response.json({ factions, tree: shelf.tree });
 }
 

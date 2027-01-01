@@ -18,7 +18,7 @@
 import { searchItems } from "@/lib/content";
 import { magicItemNamed } from "@/lib/srd/magic-items";
 import { bonusItemValue, easilySold, magicItemValue, type PricedRarity } from "@/lib/srd/magic-item-value";
-import { magicItemBonus, rowName, srdNameWithBonus, withoutBonus, type RowItem } from "@/lib/srd/item-row";
+import { armorRowOfLabel, magicItemBonus, rowName, srdNameWithBonus, withoutBonus, type RowItem } from "@/lib/srd/item-row";
 import { COPPER_PER_GOLD, packCostCopper } from "@/lib/srd/currency";
 import { textKey } from "@/lib/language/text-logic";
 import { hasItemTag, type TaggedItem } from "@/lib/srd/item-tags";
@@ -71,7 +71,9 @@ function packItemsNamed(bare: string): ReturnType<typeof searchItems> {
       break;
     }
   }
-  return found;
+  // The name a screen shows for heavy armor is no row of the pack's.
+  const labelled = found.length ? null : armorRowOfLabel(bare);
+  return labelled ? packItemsNamed(labelled) : found;
 }
 
 // A piece of ordinary gear the pack prices (a Signet Ring at 5 gp): it sells

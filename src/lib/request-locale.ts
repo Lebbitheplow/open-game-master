@@ -14,6 +14,7 @@ import "@/lib/i18n/de-catalog";
 import "@/lib/i18n/zh-catalog";
 import "@/lib/i18n/tr-catalog";
 import "@/lib/i18n/ru-catalog";
+import "@/lib/i18n/line-readers-install";
 
 export type BookLocale = Locale;
 

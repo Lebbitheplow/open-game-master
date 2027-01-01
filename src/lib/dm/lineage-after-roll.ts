@@ -20,7 +20,7 @@ import {
   savingFaceBonus,
   withKeptFace,
 } from "@/lib/dm/lineage-after-roll-logic";
-import { inPlay } from "@/lib/dm/roster";
+import { inPlay, sameScene } from "@/lib/dm/roster";
 import { markReactionUsed } from "@/lib/dm/turn-budget";
 import { holdsFeature } from "@/lib/srd/feature-names";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -32,7 +32,7 @@ import type { Ability } from "@/lib/srd/authored-effects-types";
 export function alliesInSight(campaignId: string, sheet: CharacterSheet, feet = SAVING_FACE_FEET): number {
   return listSheets(campaignId)
     .map((stale) => getSheetById(stale.id) ?? stale)
-    .filter((other) => other.id !== sheet.id && !other.deathSaves?.dead && other.currentHp > 0 && inPlay(campaignId, other) && inShiftReach(campaignId, sheet, other, feet)).length;
+    .filter((other) => other.id !== sheet.id && !other.deathSaves?.dead && other.currentHp > 0 && inPlay(campaignId, other) && sameScene(campaignId, sheet, other) && inShiftReach(campaignId, sheet, other, feet)).length;
 }
 
 type Roll =

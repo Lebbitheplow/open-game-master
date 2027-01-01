@@ -24,8 +24,8 @@ import { layGround, newTrace, traceWall, type Portal } from "@/lib/battlemap/uvt
 import { TERRAIN, type AmbientLight, type MapLight } from "@/lib/battlemap/types";
 import type { MapTheme } from "@/lib/battlemap/generate";
 
-// Bigger than any generated map (MAP_SIZE caps at 24x18), because an
-// imported map is somebody else's drawing and is routinely larger, and
+// As wide as the widest generated map (generate.ts MAP_SIZE) and taller,
+// because an imported map is somebody else's drawing, routinely large, and
 // bounded so a malformed header cannot ask for a hundred million tiles.
 export const UVTT_SIZE = { min: 4, max: 64 } as const;
 

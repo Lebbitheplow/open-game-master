@@ -123,9 +123,10 @@ await test("The saga planner and story setup read it, and nothing when blank", a
   model.script([]);
   await generateStoryArc(blank.campaignId);
   await runStorySetup(blank.campaignId);
-  // The planner asks once more for a plan it could not read, then setup.
-  assert.equal(model.requests.length, 3);
-  for (const index of [0, 1, 2]) {
+  // The planner pitches, plans, and asks once more for a plan it could not
+  // read; then setup pitches and writes.
+  assert.equal(model.requests.length, 5);
+  for (const index of [0, 1, 2, 3, 4]) {
     assert.ok(!/party backstory|shared story/i.test(userContent(index)), userContent(index));
   }
   blank.close();
@@ -139,8 +140,10 @@ await test("The saga planner and story setup read it, and nothing when blank", a
   await runStorySetup(filled.campaignId);
   const arc = userContent(0);
   assert.ok(arc.includes(`- Their shared backstory: ${BACKSTORY}`), arc);
-  const setup = userContent(2);
+  assert.ok(userContent(1).includes(`- Their shared backstory: ${BACKSTORY}`), "the plan itself");
+  const setup = userContent(4);
   assert.ok(setup.includes(`Table's shared party backstory: ${BACKSTORY}`), setup);
+  assert.ok(userContent(3).includes(`Table's shared party backstory: ${BACKSTORY}`), "the pitch before it");
   // The setup pass reads it and never rewrites it.
   assert.equal(getParty(filled.campaignId).backstory, BACKSTORY);
   filled.close();

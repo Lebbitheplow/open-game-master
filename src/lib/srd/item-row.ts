@@ -53,6 +53,27 @@ export function rowName(item: RowItem): string {
   return ITEM_EN_BY_FR[textKey(bare)] ?? bare;
 }
 
+// English display aliases for heavy armor, including common metal variants.
+// Keep named artifacts (Dwarven Plate), Half Plate and free text intact.
+export function armorDisplayLabel(item: RowItem): string {
+  if (item.identified === false || item.gear || isWorkshopRow(item)) return item.name;
+  const bare = withoutBonus(item.name);
+  if (!/^(?:(?:mithr[ai]l|adamantine) )?(?:plate|splint)(?: armou?r)?$/i.test(bare)
+    && !/^(?:plate|splint) of (?:acid|cold|fire|force|lightning|necrotic|poison|psychic|radiant|thunder) resistance$/i.test(bare)
+    && !/^armor of resistance \((?:plate|splint)\)$/i.test(bare)) return item.name;
+  if (item.srdName && textKey(item.srdName) !== textKey(bare)) return item.name;
+  return item.name.replace(/\bplate\b/i, "Full Plate").replace(/\bsplint(?: armou?r)?\b/i, "Splint Mail");
+}
+
+// The row a screen's armor label names: a player reads "Full Plate", says
+// it, and the pack prices Plate. Null for any other name.
+const LABELLED_ARMOR = new Map(
+  [["Full Plate", "Plate"], ["Splint Mail", "Splint"]].flatMap(([label, row]) => [label, `${label} armor`, `${label} armour`].map((name) => [textKey(name), row])),
+);
+export function armorRowOfLabel(name: string): string | null {
+  return LABELLED_ARMOR.get(textKey(name)) ?? null;
+}
+
 // Whether the line is a workshop entry's: its slug names the entry
 // ("homebrew:<id>", how src/lib/db/homebrew.ts hydrateHomebrewGear finds it),
 // so its mechanics are the snapshot it carries in `gear` and never a
@@ -117,7 +138,11 @@ export function srdNameWithBonus(item: RowItem): string {
 function namedLines<T extends RowItem>(items: readonly T[], name: string): { tier: number; lines: T[] } {
   const wanted = textKey(name);
   if (wanted) {
-    for (const [tier, nameOf] of [(item: RowItem) => item.name, srdNameWithBonus, rowName, (item: RowItem) => baseName(rowName(item))].entries()) {
+    const names = [(item: RowItem) => item.name, srdNameWithBonus, rowName, (item: RowItem) => baseName(rowName(item))];
+    if (wanted.includes("full plate") || wanted.includes("splint mail")) {
+      names.push(armorDisplayLabel, (item) => withoutBonus(armorDisplayLabel(item)));
+    }
+    for (const [tier, nameOf] of names.entries()) {
       const lines = items.filter((item) => textKey(nameOf(item)) === wanted);
       if (lines.length) {
         return { tier, lines };

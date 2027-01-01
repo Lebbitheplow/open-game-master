@@ -46,6 +46,7 @@ import { potionTurn } from "@/lib/dm/carried";
 import { searchTurn } from "@/lib/dm/enemy-search-turn";
 import { WITS_WORDS } from "@/lib/dm/intent";
 import { aimHold, witsIn } from "@/lib/dm/wits";
+import { beyondReach } from "@/lib/dm/fight-away-logic";
 import { dominationOrderOf, otherSide, type CombatSide } from "@/lib/dm/combat-sides-logic";
 import { sideOf, type Combatant } from "@/lib/dm/combatant";
 import { isDefeated } from "@/lib/dm/knockout";
@@ -184,10 +185,10 @@ function standingAgainst(campaignId: string, encounter: Encounter, side: CombatS
   const unseen = hiddenNow(encounter.id);
   return [
     ...listSheets(campaignId)
-      .filter((sheet) => sheet.currentHp > 0 && !encounter.awayIds.includes(sheet.id) && sideOf(encounter, "sheet", sheet.id, sheet) === against)
+      .filter((sheet) => sheet.currentHp > 0 && !beyondReach(encounter, sheet.id) && sideOf(encounter, "sheet", sheet.id, sheet) === against)
       .map((sheet) => ({ kind: "sheet" as const, id: sheet.id, name: sheet.name, side: against, sheet })),
     ...listEnemies(encounter.id)
-      .filter((row) => !isDefeated(row) && !unseen.has(row.id) && sideOf(encounter, "enemy", row.id, row) === against)
+      .filter((row) => !isDefeated(row) && !unseen.has(row.id) && !beyondReach(encounter, row.id) && sideOf(encounter, "enemy", row.id, row) === against)
       .map((row) => ({ kind: "enemy" as const, id: row.id, name: row.displayName, side: against, enemy: row })),
   ];
 }

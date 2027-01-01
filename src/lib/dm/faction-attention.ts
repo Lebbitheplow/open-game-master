@@ -12,7 +12,11 @@ import { factionsNamedSince, factionsToSettle, renderFactionsForPrompt, type Fac
 import { getActiveEncounter, getEncounterSource } from "@/lib/db/encounters";
 import { findNamed } from "@/lib/language/text-logic";
 import { placeFactionsFor } from "@/lib/world/place-changes";
+import { getCurrentLocation } from "@/lib/db/locations";
+import { lawBook, partyLawBook } from "@/lib/world/law";
+import { outlawSaid } from "@/lib/world/outlaw-logic";
 import { rulerHere } from "@/lib/world/ruler";
+import { standingSaid } from "@/lib/world/standing-logic";
 import { isNarration } from "@/lib/dm/ooc-question";
 
 // The lines of play read for names: about the last few exchanges.
@@ -104,5 +108,27 @@ export function factionsBlockFor(campaignId: string, options: { forTable?: boole
   const characters = factions.some((faction) => faction.kind === "deity")
     ? listSheets(campaignId).filter((sheet) => !sheet.isCompanion).map((sheet) => ({ id: sheet.id, name: sheet.name }))
     : [];
-  return renderFactionsForPrompt(factions, party.reputation, true, factionAttention(campaignId), { favour: options.forTable ? {} : party.favour, patrons: party.patrons, characters, namesOnly: options.forTable });
+  return renderFactionsForPrompt(factions, party.reputation, true, factionAttention(campaignId), { favour: options.forTable ? {} : party.favour, patrons: party.patrons, characters, namesOnly: options.forTable }, lawWords(campaignId, factions, options.forTable === true));
+}
+
+// What the block says of the law and of the ties between groups (the
+// factions design, step 3; issue 1776): whether each group is outlawed
+// where the party stands, and how two groups of the scene stand with one
+// another. Asked of the one book every reader asks (src/lib/world/law.ts),
+// once a turn and only for what the block lists. `forTable`: the words are
+// read by every player, so only what the party knows of what the world
+// knows: no secret warrant, no hidden tie, nothing of a group or a war it
+// has not heard of.
+function lawWords(campaignId: string, factions: readonly Faction[], forTable: boolean): { mark: (factionId: string) => string; tie: (fromId: string, toId: string) => string } {
+  let book: ReturnType<typeof lawBook> | null = null;
+  const read = () => (book ??= (forTable ? partyLawBook : lawBook)(campaignId));
+  const here = getCurrentLocation(campaignId);
+  const byId = new Map(factions.map((faction) => [faction.id, faction]));
+  return {
+    mark: (factionId) => (here ? outlawSaid(read().outlawry(factionId, here.id, { party: forTable, marker: true })) : ""),
+    tie: (fromId, toId) => {
+      const other = byId.get(toId);
+      return other ? standingSaid({ id: toId, name: other.name, standing: read().standing(fromId, toId) }, forTable) : "";
+    },
+  };
 }

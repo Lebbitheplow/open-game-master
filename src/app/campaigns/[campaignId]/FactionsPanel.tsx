@@ -6,6 +6,7 @@ import { Pencil, Plus, Trash2, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 import type { TieView } from "@/lib/worldforge/group-ties";
+import type { LawView, StandView } from "@/lib/world/law";
 import { compareNames } from "@/lib/language/text-logic";
 import { InfoButton } from "@/components/ui/InfoDialog";
 import { Switch } from "@/components/ui/Switch";
@@ -87,6 +88,11 @@ export type FactionView = {
   // as far as this reader may know them. The type its WorldForge entry is
   // filed under goes to whoever steers the story.
   ties?: TieView[];
+  // A host that reads how groups stand (the factions design, step 3): this
+  // one's allies and enemies, and whether it is outlawed where the party
+  // stands, as far as this reader may know either.
+  stands?: StandView[];
+  law?: LawView;
   type?: string;
   // How far it reaches (capabilities factionReach), where someone has said:
   // sent with power, to whoever steers the story alone.
@@ -101,6 +107,15 @@ function tieWords(t: (key: string, vars?: Record<string, string | number>) => st
   const name = tie.rank ? t("{name} ({rank})", { name: tie.name, rank: tie.rank }) : tie.name;
   if (again) return name;
   return tie.kind === "serves" ? t("Serves {name}", { name }) : t("Member of {name}", { name });
+}
+
+// Why a group is outlawed where the party stands, or welcome though it
+// would be outlawed: the ruler that counts it an enemy, or the place a link
+// names.
+function lawWords(t: (key: string, vars?: Record<string, string | number>) => string, law: LawView): string {
+  if (law.status === "welcome") return law.place ? t("Welcome in {place}, where they would otherwise be outlawed.", { place: law.place }) : t("Welcome here, where they would otherwise be outlawed.");
+  if (law.ruler) return t("Outlawed here: {ruler} rules here and counts them an enemy.", { ruler: law.ruler });
+  return law.place ? t("Outlawed in {place}.", { place: law.place }) : t("Outlawed here.");
 }
 
 // How far a group is set in under the one it serves first. Past the fourth
@@ -563,6 +578,23 @@ export function FactionsPanel({
                           {index < (faction.ties?.length ?? 0) - 1 ? <span aria-hidden="true">·</span> : null}
                         </span>
                       ))}
+                    </p>
+                  ) : null}
+                  {faction.stands?.length ? (
+                    <p className="reveal flex flex-wrap items-center gap-x-1 text-xs leading-5 text-stone-400" data-testid="faction-stands">
+                      {faction.stands.map((stand, index) => (
+                        <span key={`${stand.stance}-${stand.id}-${stand.secret ? "s" : "o"}`} className="inline-flex items-center gap-1">
+                          {stand.stance === "ally" ? t("Allied with {name}", { name: stand.name }) : t("Enemy of {name}", { name: stand.name })}
+                          {stand.secret ? <GlyphChip glyph="quest-hidden">{t("Hidden truth")}</GlyphChip> : null}
+                          {index < (faction.stands?.length ?? 0) - 1 ? <span aria-hidden="true">·</span> : null}
+                        </span>
+                      ))}
+                    </p>
+                  ) : null}
+                  {faction.law ? (
+                    <p className="reveal flex flex-wrap items-center gap-x-1 text-xs leading-5 text-amber-200/90" data-testid="faction-law" data-status={faction.law.status}>
+                      {lawWords(t, faction.law)}
+                      {faction.law.secret ? <GlyphChip glyph="quest-hidden">{t("Hidden truth")}</GlyphChip> : null}
                     </p>
                   ) : null}
                   {showsStanding && faction.kind === "deity" ? (

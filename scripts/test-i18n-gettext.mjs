@@ -32,6 +32,39 @@ for (const locale of ["fr", "es", "de", "zh", "tr", "ru"]) {
     assert.ok(fs.readFileSync(new URL(file, import.meta.url), "utf8").includes(`i18n/${locale}-catalog`), `${file} installs the ${locale} catalog on the server`);
   }
 }
+// 0b. So are the readers of the engine's notes: 12 KiB gzip of sentence tables
+// that an English screen never uses. Imported where they are shown, they put
+// the table page over its budget.
+{
+  const LINE_READERS = ["i18n/fight-lines", "i18n/story-lines", "i18n/returned-lines", "battlemap/zone-note-words", "battlemap/cast-refusal-words", "i18n/line-readers-install"];
+  const MAY = ["src/lib/i18n/line-readers-install.ts", "src/lib/i18n/catalog-loader.ts", "src/lib/request-locale.ts", "src/app/layout.tsx", "src/instrumentation.ts"];
+  const root = new URL("../", import.meta.url);
+  const importers = fs.readdirSync(new URL("src/", root), { recursive: true })
+    .map((file) => `src/${String(file).replaceAll("\\", "/")}`)
+    // A route answers with them from the server, where their weight costs no page.
+    .filter((file) => /\.tsx?$/.test(file) && !MAY.includes(file) && !file.startsWith("src/app/api/"))
+    .filter((file) => {
+      const text = fs.readFileSync(new URL(file.replaceAll("[", "%5B").replaceAll("]", "%5D"), root), "utf8");
+      return LINE_READERS.some((module) => new RegExp(`from "(?:@/lib|\\.\\.?)/(?:[a-z0-9]+/)*${module.split("/").pop()}(?:\\.ts)?"`).test(text));
+    });
+  assert.deepEqual(importers, [], "only the installer imports the readers of the engine's notes");
+  for (const file of MAY.slice(2)) {
+    assert.ok(fs.readFileSync(new URL(file, root), "utf8").includes("i18n/line-readers-install"), `${file} installs the readers on the server`);
+  }
+  // A browser gets them with the first language that needs them.
+  const { fightLine } = await import("../src/lib/i18n/line-readers.ts");
+  const { loadCatalog } = await import("../src/lib/i18n/catalog-loader.ts");
+  const note = "Bram has died of their wounds.";
+  const spanish = Object.assign((key, vars) => translate("es", key, vars), { locale: "es" });
+  assert.equal(fightLine(spanish, note), null, "not in yet: the engine's English");
+  await loadCatalog("en");
+  assert.equal(fightLine(spanish, note), null, "English never fetches them");
+  await loadCatalog("es");
+  assert.equal(fightLine(spanish, note), translate("es", "{name} has died of their wounds.", { name: "Bram" }));
+  assert.notEqual(fightLine(spanish, note), note);
+  // Out again: the checks below start with no catalog in.
+  delete globalThis.__odmI18nCatalogs.es;
+}
 await import("../src/lib/i18n/fr-catalog.ts");
 assert.equal(catalogInstalled("fr"), true);
 assert.equal(catalogInstalled("es"), false, "one language's catalog is not another's");

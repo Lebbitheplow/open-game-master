@@ -119,6 +119,7 @@ export function IntentLayer({
   boardWidth,
   boardHeight,
   round,
+  picking = false,
   faceOf,
 }: {
   intents: TokenIntent[] | null | undefined;
@@ -127,6 +128,9 @@ export function IntentLayer({
   boardWidth: number;
   boardHeight: number;
   round?: number;
+  // A square is being picked: the badges let the taps through to the squares
+  // they stand over, a handful of them on a phone's wide board.
+  picking?: boolean;
   faceOf: (token: StageToken) => Array<string | null | undefined>;
 }) {
   const [litId, setLitId] = useState<string | null>(null);
@@ -204,7 +208,8 @@ export function IntentLayer({
               setLitId((current) => (current === actor.id ? null : actor.id));
             }}
             className={cn(
-              "intent-badge pointer-events-auto absolute flex cursor-help items-center gap-1 rounded-full border bg-[rgba(8,6,18,0.9)] py-0.5 pl-0.5 pr-1.5",
+              picking ? "pointer-events-none opacity-60" : "pointer-events-auto",
+              "intent-badge absolute flex cursor-help items-center gap-1 rounded-full border bg-[rgba(8,6,18,0.9)] py-0.5 pl-0.5 pr-1.5",
               isLit ? "border-[#f87171]" : "border-[rgba(220,38,38,0.5)]",
               likely && !isLit && "border-dashed",
             )}
@@ -212,7 +217,12 @@ export function IntentLayer({
               left: `${((actor.x + footprint / 2) / boardWidth) * 100}%`,
               // Above the figure, except along the top rows, where the initiative
               // rail would cover it: there it hangs below instead.
-              top: `${((actor.y < 2 ? actor.y + footprint + 0.34 : actor.y - 0.34) / boardHeight) * 100}%`,
+              // Clear of it by its own half height at least: on a long board at
+              // rest a square is smaller than the badge.
+              top:
+                actor.y < 2
+                  ? `calc(${((actor.y + footprint) / boardHeight) * 100}% + max(${(0.34 / boardHeight) * 100}%, 12px))`
+                  : `calc(${(actor.y / boardHeight) * 100}% - max(${(0.34 / boardHeight) * 100}%, 12px))`,
             }}
           >
             <span

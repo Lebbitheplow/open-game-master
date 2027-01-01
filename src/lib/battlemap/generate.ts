@@ -41,6 +41,11 @@ export type GenerateInput = {
   // must not open across the field). Absent, an ambush and a fight indoors
   // open CLOSE_OPENING_TILES apart, and anything else on opposite edges.
   enemyDistanceTiles?: number;
+  // Ground kept clear behind the party on a wide board, in tiles, for one who
+  // stands farther from the enemies than the rest (boardForOpening).
+  behindTiles?: number;
+  // The words named one room, a closet or a great hall: no wall across it.
+  oneRoom?: boolean;
   // One side caught the other unawares (start_encounter's ambush or
   // surprised): it struck from close by.
   ambush?: boolean;
@@ -60,8 +65,80 @@ export const MAP_THEMES: MapTheme[] = [
 ];
 
 // The size band generateBattleMap clamps to, published so a size control can
-// offer exactly the range the generator will honour.
-export const MAP_SIZE = { minWidth: 12, maxWidth: 24, minHeight: 10, maxHeight: 18 } as const;
+// offer exactly the range the generator will honour. 64 is the largest board the engine holds (uvtt.ts UVTT_SIZE), and what a
+// longbow shot takes.
+export const MAP_SIZE = { minWidth: 12, maxWidth: 64, minHeight: 10, maxHeight: 40 } as const;
+
+// The board most fights open on, and the one under the open sky: a hundred
+// feet across held no shot longer than 85, so a hero who drew on a camp from
+// 120 feet off stood in its firelight (player report, 2026-12-31).
+export const BOARD = { width: 20, height: 15 } as const;
+const FIELD_WIDTH = 30;
+// Past this the two sides stand about the board's middle, ground behind each.
+const WIDE = 24;
+
+// How far apart a fight in the open begins when nothing says: what opposite
+// edges of the smaller board gave. The room a wider one adds is behind the two
+// sides, to fall back into, and not more ground to walk in the first round.
+const FIELD_OPENING_TILES = 12;
+// And in the dark: near enough that a torch shows them.
+const FIELD_DARK_TILES = 6;
+
+// The columns the party stands in on a wide board, and the ground kept behind
+// the nearest enemy for the rest of its side.
+const PARTY_COLUMNS = 4;
+const FOE_COLUMNS = 3;
+
+// A place the story calls cramped or vast: a cellar held the board of a great
+// hall, and the hall the board of a cellar. An alley or a clearing keeps the
+// plain board and loses the room an open field has.
+export type RoomSize = "small" | "large";
+const SMALL_ROOM = { width: 12, height: 10 } as const;
+const LARGE_ROOM = { width: 28, height: 20 } as const;
+// How near a fight in a cramped room begins when nothing says: fifteen feet.
+const SMALL_ROOM_TILES = 3;
+// Floor for every square the two sides fill: the plain board is right for
+// some eighteen creatures, and a horde or a dragon takes a bigger one.
+const FLOOR_EACH = 13;
+
+function roomFor(
+  base: { width: number; height: number },
+  crowd: { squares: number; largest: number },
+): { width: number; height: number } {
+  const inner = { width: base.width - 2, height: base.height - 2 };
+  const grow = Math.sqrt(Math.max(1, (crowd.squares * FLOOR_EACH) / (inner.width * inner.height)));
+  // Ground for the biggest of them to turn on and be walked around.
+  const turn = crowd.largest > 1 ? crowd.largest * 4 : 0;
+  return {
+    width: Math.max(Math.ceil(inner.width * grow), turn) + 2,
+    height: Math.min(MAP_SIZE.maxHeight, Math.max(Math.ceil(inner.height * grow), turn) + 2),
+  };
+}
+
+// How a fight that opens `tiles` apart is laid out: the board that holds it,
+// by its place, its crowd and its distance, and the ground behind the party for
+// whoever hangs back `farther` than that.
+// Along its height for a building whose door faces north or south.
+export function boardForOpening(
+  theme: MapTheme,
+  opening: { tiles?: number; farther?: number; close?: boolean; dark?: boolean; upright?: boolean; building?: boolean; room?: RoomSize; squares?: number; largest?: number },
+): { width: number; height: number; tiles: number | undefined; behind: number } {
+  const open = theme !== "interior" && theme !== "cave" && !opening.building;
+  const plain = opening.building || !opening.room ? { width: open ? FIELD_WIDTH : BOARD.width, height: BOARD.height } : open ? (opening.room === "small" ? BOARD : { width: FIELD_WIDTH, height: LARGE_ROOM.height }) : opening.room === "small" ? SMALL_ROOM : LARGE_ROOM;
+  const size = roomFor(plain, { squares: opening.squares ?? 0, largest: opening.largest ?? 1 });
+  // A big cave opens at a field's distance, not edge to edge.
+  const spacious = open || (theme === "cave" && !opening.building && size.width > WIDE);
+  const cramped = plain === SMALL_ROOM && opening.tiles === undefined;
+  const tiles = opening.tiles ?? (cramped ? SMALL_ROOM_TILES : spacious && !opening.close ? (opening.dark ? FIELD_DARK_TILES : FIELD_OPENING_TILES) : undefined);
+  // All of it behind the party: an enemy can stand in the column beside theirs
+  // and still be its distance off, up or down the board.
+  const behind = opening.farther ?? 0;
+  const needed = cramped && !behind ? 0 : 2 + behind + PARTY_COLUMNS + (tiles ?? CLOSE_OPENING_TILES) + FOE_COLUMNS;
+  if (opening.upright) {
+    return { width: size.width, height: Math.min(MAP_SIZE.maxHeight, Math.max(size.height, needed)), tiles, behind };
+  }
+  return { width: Math.min(MAP_SIZE.maxWidth, Math.max(size.width, needed)), height: size.height, tiles, behind };
+}
 
 export function fnv1a(text: string): number {
   let hash = 0x811c9dc5;
@@ -230,13 +307,16 @@ function carveRiver(tiles: string[], width: number, height: number, rng: () => n
 }
 
 // Interior: pillars on a loose lattice plus one internal wall with a gap.
-function carveInterior(tiles: string[], width: number, height: number, rng: () => number) {
+function carveInterior(tiles: string[], width: number, height: number, rng: () => number, oneRoom = false) {
   for (let y = 3; y < height - 3; y += 4) {
     for (let x = 3; x < width - 3; x += 4) {
       if (rng() < 0.6) {
         tiles[tileIndex(width, x, y)] = TERRAIN.wall;
       }
     }
+  }
+  if (oneRoom) {
+    return;
   }
   const wallX = Math.floor(width * (0.35 + rng() * 0.3));
   const gapY = 1 + Math.floor(rng() * (height - 3));
@@ -269,16 +349,36 @@ function pickSpawnsAtDistance(
   distance: number,
   count: number,
   taken: Set<number>,
+  // The side of the party the enemies are on, where there is ground on both.
+  side?: "left" | "right",
 ): XY[] {
+  const edge = side === "left" ? Math.min(...party.map((spot) => spot.x)) : Math.max(...party.map((spot) => spot.x));
   const open: Array<XY & { away: number }> = [];
+  const shut: typeof open = [];
   for (let y = 1; y < height - 1; y += 1) {
     for (let x = 1; x < width - 1; x += 1) {
       const idx = tileIndex(width, x, y);
-      if (tiles[idx] !== TERRAIN.floor || taken.has(idx)) {
+      if (taken.has(idx) || (side === "left" ? x >= edge : side === "right" && x <= edge)) {
         continue;
       }
-      open.push({ x, y, away: tilesBetweenSides(party, [{ x, y }]) });
+      const spot = { x, y, away: tilesBetweenSides(party, [{ x, y }]) };
+      if (tiles[idx] === TERRAIN.floor) {
+        open.push(spot);
+      } else if (spot.away >= distance) {
+        shut.push(spot);
+      }
     }
+  }
+  // The story's distance outranks the seed's rock. In a narrow tunnel the only
+  // floor past the party could lie twice as far as the words say, or nearer
+  // than they do (about one small cave in forty), and five feet opened at ten: the ground is cleared there,
+  // and the corridor below joins it to the party.
+  const beyond = open.filter((spot) => spot.away >= distance);
+  const gap = beyond.length && Math.min(...beyond.map((spot) => spot.away)) > distance;
+  shut.sort((a, b) => a.away - b.away);
+  for (const spot of shut.slice(0, Math.max(gap ? 1 : 0, count - beyond.length))) {
+    tiles[tileIndex(width, spot.x, spot.y)] = TERRAIN.floor;
+    open.push(spot);
   }
   // Deterministic shuffle, then nearest first: ties fall as the seed has them.
   for (let i = open.length - 1; i > 0; i -= 1) {
@@ -371,8 +471,8 @@ function pickSpawns(
 export const CLOSE_OPENING_TILES = 6;
 
 export function generateBattleMap(input: GenerateInput): GeneratedMap {
-  const width = Math.min(MAP_SIZE.maxWidth, Math.max(MAP_SIZE.minWidth, input.width ?? 20));
-  const height = Math.min(MAP_SIZE.maxHeight, Math.max(MAP_SIZE.minHeight, input.height ?? 15));
+  const width = Math.min(MAP_SIZE.maxWidth, Math.max(MAP_SIZE.minWidth, input.width ?? BOARD.width));
+  const height = Math.min(MAP_SIZE.maxHeight, Math.max(MAP_SIZE.minHeight, input.height ?? BOARD.height));
   const rng = mulberry32(input.seed);
   const theme = input.theme ?? sceneTheme(input.scene);
   const ambient = input.ambient ?? defaultAmbient(theme);
@@ -387,44 +487,55 @@ export function generateBattleMap(input: GenerateInput): GeneratedMap {
     tiles[tileIndex(width, width - 1, y)] = TERRAIN.wall;
   }
 
+  // As much to fight around on a big board as on a small one. Sizes a board
+  // could have before (24x18 at most) are drawn as they were, so a saved seed
+  // still gives its map.
+  const spread = width > WIDE || height > 18 ? Math.max(1, Math.round((width * height) / (BOARD.width * BOARD.height))) : 1;
   if (theme === "cave") {
     carveCave(tiles, width, height, rng);
-    scatterBlobs(tiles, width, height, rng, TERRAIN.difficult, 3, 2);
+    scatterBlobs(tiles, width, height, rng, TERRAIN.difficult, 3 * spread, 2);
   } else if (theme === "forest") {
-    scatterBlobs(tiles, width, height, rng, TERRAIN.wall, 8, 2);
-    scatterBlobs(tiles, width, height, rng, TERRAIN.difficult, 5, 2);
+    scatterBlobs(tiles, width, height, rng, TERRAIN.wall, 8 * spread, 2);
+    scatterBlobs(tiles, width, height, rng, TERRAIN.difficult, 5 * spread, 2);
   } else if (theme === "swamp") {
-    scatterBlobs(tiles, width, height, rng, TERRAIN.water, 6, 3);
-    scatterBlobs(tiles, width, height, rng, TERRAIN.difficult, 6, 2);
-    scatterBlobs(tiles, width, height, rng, TERRAIN.wall, 4, 1);
+    scatterBlobs(tiles, width, height, rng, TERRAIN.water, 6 * spread, 3);
+    scatterBlobs(tiles, width, height, rng, TERRAIN.difficult, 6 * spread, 2);
+    scatterBlobs(tiles, width, height, rng, TERRAIN.wall, 4 * spread, 1);
   } else if (theme === "riverside") {
     carveRiver(tiles, width, height, rng);
-    scatterBlobs(tiles, width, height, rng, TERRAIN.wall, 4, 2);
+    scatterBlobs(tiles, width, height, rng, TERRAIN.wall, 4 * spread, 2);
   } else if (theme === "interior") {
-    carveInterior(tiles, width, height, rng);
+    carveInterior(tiles, width, height, rng, input.oneRoom);
   } else {
-    scatterBlobs(tiles, width, height, rng, TERRAIN.wall, 5, 2);
-    scatterBlobs(tiles, width, height, rng, TERRAIN.difficult, 3, 2);
+    scatterBlobs(tiles, width, height, rng, TERRAIN.wall, 5 * spread, 2);
+    scatterBlobs(tiles, width, height, rng, TERRAIN.difficult, 3 * spread, 2);
     // A farm fence or a field wall, with a gap: something to fight across.
     if (rng() < 0.45) {
       carveFence(tiles, width, height, rng);
     }
   }
   if (sceneRough(input.scene)) {
-    scatterBlobs(tiles, width, height, rng, TERRAIN.difficult, 5, 2);
+    scatterBlobs(tiles, width, height, rng, TERRAIN.difficult, 5 * spread, 2);
   }
 
   // Spawns: party on one edge band, enemies on the other.
   const flip = rng() < 0.5;
   const band = Math.max(3, Math.floor(width / 4));
   const taken = new Set<number>();
-  const pcRange: [number, number] = flip ? [width - 1 - band, width - 1] : [1, 1 + band];
+  const opening = input.enemyDistanceTiles ?? (input.ambush || theme === "interior" ? CLOSE_OPENING_TILES : undefined);
+  // On a wide board the two sides stand about the middle of it, with ground
+  // behind each to fall back into.
+  const wide = width > WIDE && opening !== undefined;
+  const spare = wide ? width - 2 - PARTY_COLUMNS - Math.round(opening) - FOE_COLUMNS : 0;
+  const from = 1 + Math.min(Math.max(0, spare), Math.max(Math.floor(Math.max(0, spare) / 2), input.behindTiles ?? 0));
+  const pcRange: [number, number] = wide
+    ? flip ? [width - from - PARTY_COLUMNS, width - from] : [from, from + PARTY_COLUMNS]
+    : flip ? [width - 1 - band, width - 1] : [1, 1 + band];
   const enemyRange: [number, number] = flip ? [1, 1 + band] : [width - 1 - band, width - 1];
   let pcSpawns = pickSpawns(tiles, width, height, rng, pcRange[0], pcRange[1], input.pcCount, taken);
-  const opening = input.enemyDistanceTiles ?? (input.ambush || theme === "interior" ? CLOSE_OPENING_TILES : undefined);
   const pickEnemies = (party: XY[]) =>
     opening && party.length
-      ? pickSpawnsAtDistance(tiles, width, height, rng, party, Math.max(1, Math.round(opening)), input.enemyCount, taken)
+      ? pickSpawnsAtDistance(tiles, width, height, rng, party, Math.max(1, Math.round(opening)), input.enemyCount, taken, wide ? (flip ? "left" : "right") : undefined)
       : pickSpawns(tiles, width, height, rng, enemyRange[0], enemyRange[1], input.enemyCount, taken);
   let enemySpawns = pickEnemies(pcSpawns);
 
@@ -436,10 +547,16 @@ export function generateBattleMap(input: GenerateInput): GeneratedMap {
         tiles[tileIndex(width, x, y)] = TERRAIN.floor;
       }
     }
-    pcSpawns = pcSpawns.length < input.pcCount
-      ? pickSpawns(tiles, width, height, rng, pcRange[0], pcRange[1], input.pcCount, taken)
-      : pcSpawns;
-    enemySpawns = enemySpawns.length < input.enemyCount ? pickEnemies(pcSpawns) : enemySpawns;
+    const moved = pcSpawns.length < input.pcCount;
+    if (moved) {
+      // Enemies who stand at a distance stand that far from the party's new
+      // squares, not from the ones it just left.
+      for (const spot of opening ? [...pcSpawns, ...enemySpawns] : []) {
+        taken.delete(tileIndex(width, spot.x, spot.y));
+      }
+      pcSpawns = pickSpawns(tiles, width, height, rng, pcRange[0], pcRange[1], input.pcCount, taken);
+    }
+    enemySpawns = (moved && opening) || enemySpawns.length < input.enemyCount ? pickEnemies(pcSpawns) : enemySpawns;
   }
 
   // Connectivity guarantee: every spawn must reach the first PC spawn.
@@ -485,6 +602,29 @@ export function spotsForTokens(map: Pick<GeneratedMap, "terrain" | "width" | "he
     spots.push(spot);
   }
   return spots;
+}
+
+// The open square `tiles` from the nearest enemy, or as near to that as the
+// board has, for one who stands farther off than the rest of the party: on the
+// party's own side of the fight, and never cut off from it.
+export function spotAtDistance(map: Pick<GeneratedMap, "terrain" | "width" | "height">, foes: readonly XY[], party: readonly XY[], tiles: number, taken: ReadonlySet<number>): XY | null {
+  if (!foes.length || !party.length) {
+    return null;
+  }
+  const reached = reachableFrom([...map.terrain], map.width, map.height, party[0]);
+  let best: { spot: XY; off: number; near: number } | null = null;
+  for (const index of reached) {
+    const spot = { x: index % map.width, y: Math.floor(index / map.width) };
+    if (map.terrain[index] !== TERRAIN.floor || taken.has(index)) {
+      continue;
+    }
+    const off = Math.abs(tilesBetweenSides([spot], [...foes]) - tiles);
+    const near = tilesBetweenSides([spot], [...party]);
+    if (!best || off < best.off || (off === best.off && near < best.near)) {
+      best = { spot, off, near };
+    }
+  }
+  return best?.spot ?? null;
 }
 
 // Where the NPCs who travel with the party stand as a fight opens: on the

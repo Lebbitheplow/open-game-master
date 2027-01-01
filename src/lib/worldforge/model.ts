@@ -404,9 +404,12 @@ export const LIMITS = {
 // "rules" a realm, and the faction's or the realm's own page says "led by"
 // or "ruled by". "culture is" names a culture someone is of (culture-ties.ts)
 // and "homeland is" the land a Cast member is from (world/subject-logic.ts).
+// "allied with" and "enemy of" between two groups are how they stand
+// (world/standing-logic.ts), and "outlawed in" and "welcome in" say where a
+// group is outside the law or within it (world/outlaw-logic.ts).
 export const LINK_LABELS = [
   "allied with", "enemy of", "friend of", "rival of", "loves", "fears", "serves", "mentor of",
-  "member of", "leads", "led by", "rules", "ruled by", "lives in", "located in", "culture is", "homeland is", "worships", "guards", "seeks", "created", "destroyed",
+  "member of", "leads", "led by", "rules", "ruled by", "outlawed in", "welcome in", "lives in", "located in", "culture is", "homeland is", "worships", "guards", "seeks", "created", "destroyed",
   "parent of", "child of", "spouse of", "sibling of", "descended from",
   "superior of", "reports to", "liege of", "vassal of",
 ] as const;

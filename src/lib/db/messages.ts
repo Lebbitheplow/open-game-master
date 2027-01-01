@@ -4,6 +4,7 @@ import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { touchCampaign } from "@/lib/db/campaigns";
 import type { GeneratedImage, ImageRequest } from "@/lib/types";
 import { parseMessageIntent, type MessageIntent } from "@/lib/dm/intent-logic";
+import type { PROLOGUE_GLYPH } from "@/lib/dm/ooc-question";
 import { isSystemGlyph, type SystemGlyph } from "@/lib/system-glyphs";
 import { noteNamesHeard } from "@/lib/dm/cast";
 import { noteFactionsHeard } from "@/lib/dm/factions-heard";
@@ -173,11 +174,12 @@ export function insertCampaignMessage(
     dmTurnId?: string;
     speaker?: Speaker | null;
     intent?: MessageIntent | null;
-    // A system line always carries its icon (src/lib/system-glyphs.ts), and a
+    // A system line always carries its icon (src/lib/system-glyphs.ts), the
+    // prologue has one by which it is told from a narration, and a
     // DM message who speaks its quoted lines (src/lib/dm/speech.ts).
   } & (
     | { authorType: "player"; glyph?: never; speech?: never; original?: { content: string; locale: Locale } | null }
-    | { authorType: "dm"; glyph?: never; speech: readonly SpokenLine[]; ritualOutcomes?: readonly RitualOutcome[] }
+    | { authorType: "dm"; glyph?: typeof PROLOGUE_GLYPH; speech: readonly SpokenLine[]; ritualOutcomes?: readonly RitualOutcome[] }
     | { authorType: "system"; glyph: SystemGlyph; speech?: never; shopId?: string; rollIds?: readonly string[] }
   ),
 ): CampaignMessage {
@@ -533,12 +535,12 @@ export function setMessageSpeech(messageId: string, content: string, speech: rea
 // An out-of-character answer is not narration (src/lib/dm/ooc-question.ts),
 // and neither is a companion's line the server posts after a narration that
 // left out what the table was owed (issue 615, ooc-question.ts
-// voicedByServer): a reroll, a continue, an X-card's withdrawal and a picture
+// voicedByServer), nor the prologue (isPrologue): a reroll, a continue, an X-card's withdrawal and a picture
 // all mean the passage before it.
 export function getLatestDmMessage(campaignId: string): CampaignMessage | null {
   const row = getDatabase()
     .prepare(
-      `SELECT * FROM campaign_messages WHERE campaign_id = ? AND author_type = 'dm' AND content NOT LIKE '(ooc)%'
+      `SELECT * FROM campaign_messages WHERE campaign_id = ? AND author_type = 'dm' AND content NOT LIKE '(ooc)%' AND glyph IS NULL
          AND NOT COALESCE(user_id IS NULL AND dm_turn_id IS NULL AND json_array_length(speech_json) = 1 AND json_extract(speech_json, '$[0].speaker.kind') = 'pc', 0)
        ORDER BY seq DESC LIMIT 1`,
     )

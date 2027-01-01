@@ -152,6 +152,29 @@ function saidLit(place: PlaceRead | null | undefined, language?: TableLanguage):
   return language === "english" && (place?.description ?? "").split(/(?<=[.!?;])\s+/).some((sentence) => ENGLISH_LIT.test(sentence) && !ENGLISH_LIT_DENIED.test(sentence));
 }
 
+// A light the GM's own last passage has burning: "In the torchlight four
+// ghouls lift their heads", "Avery's lamp finds two hook horrors". The sheets
+// know nothing of it where nobody used a torch, and the line for a hero in the
+// dark ("Nothing is lit here") was written over it: the next passage took the
+// light away again and the hero swung at nothing (2026-12-31). The newest word
+// of a light wins, so one that went out is out.
+const ENGLISH_LIGHT_TOLD = new RegExp(
+  `\\b(?:torch|lamp|lantern|candle|fire|brazier)[- ]?light\\b|\\b(?:campfire|bonfire|embers)\\b|(?:['’]s|\\b(?:his|her|their|your|my|the|a|an|every|each|one|two|three|of)) (?:\\w+ )?(?:lamps?|lanterns?|torch(?:es)?|candles?|braziers?)\\b`,
+  "i",
+);
+const LIGHT_WORDS = "torch(?:es)?|lamps?|lanterns?|candles?|flames?|fires?|campfire|embers|lights?";
+const ENGLISH_LIGHT_GONE = new RegExp(
+  `\\b(?:puts?|blows?|blew|snuffs?|snuffed|quenche[sd]|douse[sd]?|extinguish\\w*|smothers?|smothered|unlit|dead|no|without (?:a |any )?) ?(?:out )?(?:(?:the|his|her|their|your|my|every|last) )*(?:${LIGHT_WORDS})\\b|\\b(?:${LIGHT_WORDS})\\b[^.;]{0,20}\\b(?:out|dies|died|dead|cold|unlit|gone|quenched|doused|extinguished|(?:goes|go|went|falls|fell) dark)\\b|\\bpitch[- ]?(?:black|dark)\\b|\\bdarkness (?:swallows|closes|falls|takes)\\b`,
+  "i",
+);
+
+export function lightTold(passage: string, language?: TableLanguage): boolean {
+  if (language !== "english") {
+    return false;
+  }
+  return passage.split(/(?<=[.!?;])\s+/).reduce((lit, sentence) => (ENGLISH_LIGHT_GONE.test(sentence) ? false : lit || ENGLISH_LIGHT_TOLD.test(sentence) || ENGLISH_LIT.test(sentence)), false);
+}
+
 // The place off the board, as its scene, its prepared map and (at an English
 // table) its words settle it. No location recorded: the party is taken to be
 // under the sky. Null where nothing settles it.
@@ -227,7 +250,10 @@ export function skyOverPlace(place: PlaceRead | null | undefined, language?: Tab
 // mild, a low grey overcast" was told in a flooded tunnel under a lake, and
 // the narration let daylight in through the brick (arc run 2026-12-26, #19).
 // Under a roof both are outside.
-export function skyWords(over: SkyOver | null | undefined, sun: SunLight, weather: string): string {
+//
+// `light`: the light where they stand, where it is not the sky's own: a town's
+// streets by night, which the checks take as dim while this said "It is dark".
+export function skyWords(over: SkyOver | null | undefined, sun: SunLight, weather: string, light?: Light | null): string {
   const outside = sun === "dark" ? "dark" : sun === "dim" ? "twilight" : "daylight";
   if (over === "underground") {
     return "Underground: no sky and no weather reach here, and it is dark where nothing is lit.";
@@ -239,8 +265,15 @@ export function skyWords(over: SkyOver | null | undefined, sun: SunLight, weathe
     return `Indoors; outside it is ${outside}.${weather ? ` ${weather}` : ""}`;
   }
   return `${
-    sun === "dark" ? "It is dark; light sources, darkvision and stealth apply." : sun === "dim" ? "It is twilight: dim light under the open sky." : "It is daylight."
+    sun === "dark" && light && light !== "dark" ? "It is night, and lamps, fires or lit windows give dim light here." : sun === "dark" ? "It is dark; light sources, darkvision and stealth apply." : sun === "dim" ? "It is twilight: dim light under the open sky." : "It is daylight."
   }${weather ? ` ${weather} The server enforces it: Perception, sight, ranged attacks and travel already account for the sky; narrate it, never restate the numbers.` : ""}`;
+}
+
+// Said beside that line while somebody sees nothing where they stand
+// (place-light.ts heroesInTheDark), so the passage is written to it and not
+// taken back by the first check.
+export function inTheDarkWords(names: readonly string[]): string {
+  return names.length ? ` Nothing is lit here: ${names.join(", ")} ${names.length === 1 ? "sees" : "see"} nothing. Give them only what they hear, smell and touch, or light it first (use_item on a torch or lantern).` : "";
 }
 
 // The light a character sees by: their own lit torch or lantern brightens
@@ -278,7 +311,7 @@ export function senseInLight(light: Light | null | undefined): "sight" | "hearin
 // What the answer says of the sense taken for the call.
 export function senseTaken(name: string, light: Light | null | undefined): string {
   return light === "dark"
-    ? `${name} stands in darkness and sees nothing there, so this was rolled by hearing and touch: tell only what can be heard, felt or smelled. If what they look at is lit, send the check with by 'sight' and seenIn.`
+    ? `${name} stands in darkness and sees nothing there, so this was rolled by hearing and touch: tell only what can be heard, felt or smelled. If the story has already shown it to them, or it is lit, send the check with by 'sight' and seenIn.`
     : `${name} stands in dim light, so this was rolled by sight, at disadvantage. By ear, send by 'hearing'.`;
 }
 

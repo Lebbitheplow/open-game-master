@@ -181,23 +181,28 @@ export function applyTemplateExtras(campaign: Campaign, userId: string, template
     }
     if (map) {
       const tokens = listTokens(map.id);
-      const taken = occupiedTiles(map, tokens, null);
-      const moveTo = (tokenId: string, from: { x: number; y: number }, current: { x: number; y: number }) => {
-        taken.delete(tileIndex(map.width, current.x, current.y));
+      const party = extras.entry ? tokens.filter((entry) => entry.kind === "pc") : [];
+      const planned = extras.placements.flatMap((placement) => {
+        const enemy = matched.get(placement.slot);
+        const token = enemy ? getTokenByRef(map.id, enemy.id) : null;
+        return token ? [{ id: token.id, to: placement }] : [];
+      });
+      // Whoever the plan moves is lifted off the board before anybody is set
+      // down: a hero still standing where the first board had them took a
+      // planned square, and the creature meant for it stood beside it.
+      const lifted = new Set([...planned, ...party].map((token) => token.id));
+      const taken = occupiedTiles(map, tokens.filter((token) => !lifted.has(token.id)), null);
+      const moveTo = (tokenId: string, from: { x: number; y: number }) => {
         const spot = nearestOpenTile(map.terrain, map.width, map.height, from, taken);
         taken.add(tileIndex(map.width, spot.x, spot.y));
         placeToken(tokenId, spot.x, spot.y);
       };
-      for (const placement of extras.placements) {
-        const enemy = matched.get(placement.slot);
-        const token = enemy ? getTokenByRef(map.id, enemy.id) : null;
-        if (token) {
-          moveTo(token.id, placement, token);
-        }
+      for (const token of planned) {
+        moveTo(token.id, token.to);
       }
       if (extras.entry) {
-        for (const token of tokens.filter((entry) => entry.kind === "pc")) {
-          moveTo(token.id, extras.entry, token);
+        for (const token of party) {
+          moveTo(token.id, extras.entry);
         }
         // The party was set down a square each by the entry; a rider needs
         // the mount's space there (issue 1055).

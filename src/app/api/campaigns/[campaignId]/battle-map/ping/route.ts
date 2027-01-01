@@ -3,6 +3,7 @@ import { capsFor, isErrorResponse, requireMember } from "@/lib/campaign-api";
 import { getActiveBattleMap } from "@/lib/battlemap/view";
 import { pingBoard } from "@/lib/dm/board";
 import { getSheetForUser } from "@/lib/db/sheets";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -26,13 +27,14 @@ export async function POST(
   if (isErrorResponse(context)) {
     return context;
   }
+  const t = requestT(request);
   const parsed = pingSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Invalid ping." }, { status: 400 });
+    return Response.json({ error: t("Invalid ping.") }, { status: 400 });
   }
   const map = getActiveBattleMap(campaignId);
   if (!map || parsed.data.x >= map.width || parsed.data.y >= map.height) {
-    return Response.json({ error: "There is no board to point at." }, { status: 404 });
+    return Response.json({ error: t("There is no board to point at.") }, { status: 404 });
   }
   const caps = capsFor(context);
   const sheet = getSheetForUser(campaignId, context.user.id);

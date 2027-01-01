@@ -7,7 +7,7 @@ import { awardActMilestone, partyLevelAfterAct } from "@/lib/dm/story-xp";
 import { leaveActHoard } from "@/lib/dm/hoard";
 import { listQuests, retireArcQuests } from "@/lib/db/quests";
 import { hasHumanDm, narratorIsAi } from "@/lib/dm/viewer";
-import { getLatestDmMessage, listMessagesInSeqRange } from "@/lib/db/messages";
+import { getLatestDmMessage, listMessagesInSeqRange, listRecentMessages } from "@/lib/db/messages";
 import { listSheets } from "@/lib/db/sheets";
 import { personaLine } from "@/lib/backgrounds/persona-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -134,6 +134,9 @@ import {
 import { partBrief, plotMainQuest, reviseMainQuest, VILLAIN_RULE, VILLAIN_SHAPE } from "@/lib/dm/main-quest";
 import { courseProof } from "@/lib/dm/course-proof";
 import { mendCopiedLines } from "@/lib/dm/story-evidence-logic";
+import { freshNamed, pitchStory } from "@/lib/dm/story-pitch";
+import { isPrologue } from "@/lib/dm/ooc-question";
+import { drawSeed, seedLines, wrinkleLine } from "@/lib/dm/story-seed-logic";
 
 // Story-arc generation and upkeep. The arc is the DM's secret spine: a saga
 // sized by the lead's campaign-length setting is generated once at campaign
@@ -334,7 +337,7 @@ function partyCapabilityContext(campaignId: string): string {
 // rescue it at the table without abandoning the beat, so it must never be
 // written in the first place. Nor may a beat's key lie past its own obstacle,
 // or a beat gate a way the premise opens (issue 1320, the DM's rule's twin).
-const SOLVABLE_RULE = `Every beat, sub-arc step, and event must be reachable by THIS party, so read the roster before you write one. Never make the only way forward a spell, proficiency, or item nobody has: no "dispel the ward" with no caster who could, no "read the Draconic tablet" with no reader. A key never lies past the obstacle it opens: no door that opens only for words written on the far side of it. Where the premise says how the way opens (a keeper who admits whoever asks), keep it so. Build the obstacle around what these characters can actually do, or write in the ally, item, or second route that gets them through.`;
+const SOLVABLE_RULE = `Every beat, sub-arc step, and event must be reachable by THIS party, so read the roster before you write one. Never make the only way forward a spell, proficiency, or item nobody has: nothing only a caster could undo at a table without one, nothing written in a tongue none of them reads. A key never lies past the obstacle it opens: no door that opens only for words written on the far side of it. Where the premise says how the way opens (a keeper who admits whoever asks), keep it so. Build the obstacle around what these characters can actually do, or write in the ally, item, or second route that gets them through.`;
 
 // The sub-arcs are the party's quest log (db/quests.ts syncArcQuests), and a
 // premise that opened on a stated job ("find the time on the notice, have
@@ -351,7 +354,7 @@ const EVENT_SHAPE =
 // the model broke them in verification: it wrote "Beat 5 occurs" as a
 // trigger, and it wrote a "twist" that merely restated the antagonist line
 // the DM already has in front of it.
-const EVENT_RULES = `Two rules for every event you write. trigger is something that HAPPENS IN THE STORY and that the GM can recognise at the table ("the first time the party sleeps outside the walls", "when they open the reliquary"); it may never be a beat, act, chapter, or turn number, and never the word "beat" followed by a number. A twist or betrayal must reveal something that is NOT already stated in the premise, the stakes, the antagonist line, or any beat; if the GM already knows it, it reveals nothing and is not a twist.`;
+const EVENT_RULES = `Two rules for every event you write. trigger is something that HAPPENS IN THE STORY and that the GM can recognise at the table (where the party goes, what they take, tell or refuse, whom they cross); it may never be a beat, act, chapter, or turn number, and never the word "beat" followed by a number. A twist or betrayal must reveal something that is NOT already stated in the premise, the stakes, the antagonist line, or any beat; if the GM already knows it, it reveals nothing and is not a twist.`;
 
 const BOSS_SHAPE = '{"name": string, "detail": string, "kind": string}';
 // A boss's kind is one of the engine's creature types: the server makes the
@@ -402,7 +405,7 @@ const PART_PLAN_SHAPE = sagaShape(`"antagonist": string`);
 // Acts are announced to the players on title cards (issue #31), so every
 // act carries a name that is safe to show them, separate from the
 // milestone that states the plan.
-const ACT_TITLE_RULE = `title is a short, evocative, spoiler-free name for the act, two to five words, fit to show the players on a title card ("The Drowned Road"); never a plan, a reveal, or a villain's name.`;
+const ACT_TITLE_RULE = `title is a short, evocative, spoiler-free name for the act, two to five words, fit to show the players on a title card; never a plan, a reveal, or a villain's name.`;
 
 // One table's four acts were four stages of a single errand, with its
 // villain waiting at the end of the first: the party finished the whole
@@ -430,13 +433,13 @@ function sagaFieldRules(profile: LengthProfile, against = VILLAIN_RULE): string 
 ${against}
 actPlan: ${profile.actsText} acts, ordered, escalating to the finale. Each entry is a SKETCH of one act: ${ACT_TITLE_RULE} ${ACT_SKETCH_RULES} The acts stay sketches on purpose; each is written into beats when the party reaches it, so keep them broad enough to survive whatever the table does first. ${ACT_SHAPE_RULE}
 finaleBoss: the last act's boss is the saga's final boss; repeat them here, or null when the last act has no boss.
-cast: 2 to 4 recurring NPCs the campaign returns to, each with a concrete name and something they personally want. The villain may be one of them. ${STANCE_RULE}
+cast: 2 to 4 recurring NPCs the campaign returns to, each with a concrete name, a role that gives their trade and one particular thing they do, carry or say, and something they personally want as their agenda. The villain may be one of them. ${STANCE_RULE}
 subArcs: ${profile.subArcsText} opening quest- or dungeon-scale threads; name and goal are player-safe and may appear in a quest log, hook is a GM-only secret tying the quest to the main story, beats are 2 to 4 expected steps.`;
 }
 
 // Act 1, written from the saga's plan (see SAGA_SHAPE). The saga's planned
 // moments come with it, since they hang on act 1's people and places.
-const openingActSystem = (length: LengthProfile) => `You are writing the opening act of the secret story saga an AI Game Master will steer a long D&D 5e campaign by. The saga is already plotted and you are given its plan. Write act 1 ONLY. Keep it brief and answer quickly.
+const openingActSystem = (length: LengthProfile) => `You are writing the opening act of the secret story saga an AI Game Master will steer a long D&D 5e campaign by. The saga is already plotted and you are given its plan. Write act 1 ONLY.
 
 Reply with ONLY a strict JSON object, no code fences, shaped exactly: {"beats": [${BEAT_PLAN_SHAPE}], "events": [${EVENT_SHAPE}]}
 
@@ -451,7 +454,10 @@ ${TABLE_LIMITS_RULE}
 
 Name people and places exactly as the plan names them, carry any twists a premise or outline you are given already names into events, and keep every promise in the party composition notes when they are given. Every string under 200 characters. Players never see any of this.`;
 
-const SAGA_STYLE_RULES = `Name concrete people, factions, and places instead of roles ("Vicar Osseth", "the Ashen Concord", "the drowned undercroft"), and stay consistent with any premise or outline you are given. Hook at least one boss or cast member to each party member's own background, abilities, or backstory, and keep every promise in the party composition notes when they are given. Every string under 200 characters. Players never see any of this.`;
+// No example names in here, nor in any rule above: a planner copies them. The
+// ones that stood here and in ACT_TITLE_RULE were in 15, 15 and 8 of 88
+// captured plans, at tables that had asked for none of them.
+const SAGA_STYLE_RULES = `Name concrete people, factions, and places instead of roles, and stay consistent with any premise or outline you are given. What is particular in it (a trade, a habit, an object, a reason, a place's one strange thing) goes into the plan as it is, and is never flattened into a type. Hook at least one boss or cast member to each party member's own background, abilities, or backstory, and keep every promise in the party composition notes when they are given. Every string under 200 characters. Players never see any of this.`;
 
 function sagaGenerateSystem(profile: LengthProfile): string {
   return `You plot the secret story saga an AI Game Master will steer a long D&D 5e campaign by. It is a loose guideline of people and events to keep the story moving, not a script: the table will wander, and the GM must be able to improvise around it.
@@ -615,9 +621,15 @@ export async function generateStoryArc(
     // niece, and gated its first beat on them (2026-12-26).
     const played = Boolean(getLatestDmMessage(campaignId));
     const story = played ? storySoFar(campaignId) : null;
+    const world = [worldContext(campaignId), partyCompositionContext(campaignId)].filter(Boolean).join("\n\n");
+    // A campaign nobody has written an outline for gets its story chosen
+    // first (setup.ts does the same before it writes one).
+    const pitch = played || campaign.dmOutline ? null : await pitchStory(campaignId, world);
+    const prologue = played ? "" : (listRecentMessages(campaignId, 20).find(isPrologue)?.content ?? "");
     const given = [
-      worldContext(campaignId),
-      partyCompositionContext(campaignId),
+      world,
+      prologue ? `What the players were read before the first scene. It is true and they know it, so nothing in the plan contradicts it:\n${prologue}` : "",
+      pitch ? `The story this campaign tells, already settled; plan this one, with its people, its reasons and its turn:\n${pitch}` : "",
       campaign.dmOutline
         ? `The GM's existing secret outline; keep the arc consistent with it${story ? ", and where it differs from the story so far, the story so far is what happened" : ""}:\n${campaign.dmOutline}`
         : "",
@@ -662,7 +674,7 @@ export async function generateStoryArc(
       }
       return;
     }
-    const raw = typeof message?.content === "string" ? message.content : "";
+    const raw = typeof message?.content === "string" ? freshNamed(campaignId, message.content, context) : "";
     const plotted = await sagaFromPlan(campaignId, system, context, profile, raw, {
       schema,
       against: (plan) => strangers(JSON.stringify(plan.record)),
@@ -904,7 +916,7 @@ const REFRESH_SYSTEM = `You maintain the AI GM's secret story arc between chapte
 Be conservative. Empty arrays are a correct answer when little changed. ${GUESS_IS_NOT_EVENT}
 - beatsDone: mark a main beat done only if the chapter, or an earlier chapter of this act, clearly accomplished it; a beat ahead of [NOW] counts when the party already did what it is about, and not when it was planned, offered or seen from afar. Never renumber existing beats.
 - beatsSkipped: use only when the party's own choices made a beat genuinely moot and it will never happen. This is how a story that went its own way keeps moving instead of stalling on a beat nobody will reach.
-- beatAnnotations: at most 3. Attach what the table specifically did to the beat it touched, so later scenes can call back to it by name ("they let Marl go free and he owes them"). This is the normal way play changes the main beats; the beat's own text stays exactly as written. An annotation says what the table DID, never what it has not done yet: the GM reads it every turn, and \"has not yet found the letter\" sends a table back to a scene it played two chapters ago.
+- beatAnnotations: at most 3. Attach what the table specifically did to the beat it touched, so later scenes can call back to it by name (whom they let go, and what that person owes them). This is the normal way play changes the main beats; the beat's own text stays exactly as written. An annotation says what the table DID, never what it has not done yet: the GM reads it every turn, and \"has not yet found the letter\" sends a table back to a scene it played two chapters ago.
 - beatRewrites: at most 2, and ONLY when the players killed, exposed, or permanently altered the very thing a not-yet-played beat depends on, so the beat as written can no longer happen at all; rewrite it to the nearest beat that CAN happen. Prefer beatsSkipped plus a new sub-arc when the story merely went around a beat. Never rewrite a done or skipped beat, or a beat from a past act.
 - eventsFired: ids of planned events the chapter, or an earlier chapter of this act, actually delivered: an event that has happened is fired whenever it happened, and is never left planned for the GM to stage again. eventsDropped: ids the story has moved past or made impossible. Dropping an event that no longer fits is correct and expected, not a failure.
 - newEvents: at most 2, only for genuinely new special moments the players' own choices have set up.
@@ -919,7 +931,7 @@ The plan follows the table, never the other way round. Never add a sub-arc, an e
 
 ${TABLE_LIMITS_RULE}`;
 
-const actDetailSystem = (length: LengthProfile) => `The party of a D&D 5e campaign has finished the current act of the AI GM's secret story arc, and the next act exists only as a sketch. Write that act's real beats now, growing out of what the table actually did. Keep it brief and answer quickly.
+const actDetailSystem = (length: LengthProfile) => `The party of a D&D 5e campaign has finished the current act of the AI GM's secret story arc, and the next act exists only as a sketch. Write that act's real beats now, growing out of what the table actually did.
 
 Reply with ONLY a strict JSON object, no code fences, shaped exactly: {"beats": [${BEAT_PLAN_SHAPE}], "title": string, "milestone": string, "finale": string, "bossEvent": ${EVENT_SHAPE}|null, "newEvents": [${EVENT_SHAPE}], "newCast": [{"name": string, "role": string, "agenda": string, ${STANCE_SHAPE}}], "sideQuest": {"name": string, "goal": string, "hook": string, "beats": string[]}|null}
 
@@ -1012,7 +1024,7 @@ ${TABLE_LIMITS_RULE}
 
 Never plan what the party has already done: no act or boss may replay, undo or return to anything the arc or the chapters show as finished, and nobody dead comes back as the villain. Grow the new plan out of the consequences of what the table did, reuse the campaign's surviving cast and open quests instead of inventing a fresh world, and honor the party composition notes when they are given. Every string under 200 characters. Players never see this.`;
 
-const EXTEND_SYSTEM = `The party has played through every beat of an AI GM's secret story arc for a D&D 5e campaign, and the campaign is still running. Write the next act. Keep it brief and answer quickly.
+const EXTEND_SYSTEM = `The party has played through every beat of an AI GM's secret story arc for a D&D 5e campaign, and the campaign is still running. Write the next act.
 
 Reply with ONLY a strict JSON object, no code fences, shaped exactly: {"beats": [${BEAT_PLAN_SHAPE}], "finale": string, "antagonist": string, "newEvents": [${EVENT_SHAPE}]}
 
@@ -1050,7 +1062,7 @@ const unanswered = new Set<string>();
 const failedBecause = (campaignId: string) => (unanswered.has(campaignId) ? "unreachable" : "unreadable");
 
 // Whether this storyteller is still sent reply schemas.
-function planSchemaFor(settings: Parameters<typeof storyRouteKey>[0]): boolean {
+export function planSchemaFor(settings: Parameters<typeof storyRouteKey>[0]): boolean {
   return !schemaFailed.has(storyRouteKey(settings));
 }
 
@@ -1096,7 +1108,7 @@ async function arcModelCall(
     return null;
   }
   unanswered.delete(campaignId);
-  return typeof message?.content === "string" ? message.content : "";
+  return typeof message?.content === "string" ? freshNamed(campaignId, message.content, user) : "";
 }
 
 // An act as its parser hands it over (texts beside their steps), as the
@@ -1282,6 +1294,7 @@ async function detailNextAct(campaignId: string, arc: StoryArc): Promise<StoryAr
       tableTermsContext(campaignId),
       partyCapabilityContext(campaignId),
       partyCompositionContext(campaignId),
+      wrinkleLine(Math.random),
     ]
       .filter(Boolean)
       .join("\n\n"),
@@ -1366,6 +1379,9 @@ async function chainSaga(campaignId: string, arc: StoryArc): Promise<StoryArc> {
     factionLine(campaignId),
     partyCapabilityContext(campaignId),
     partyCompositionContext(campaignId),
+    // A new story after the last one ended is drawn for as the first was; the
+    // next part of a quest is outlined already.
+    next ? "" : seedLines(drawSeed(Math.random)),
   ]
     .filter(Boolean)
     .join("\n\n");

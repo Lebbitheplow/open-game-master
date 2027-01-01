@@ -1,6 +1,8 @@
 // Spell and class-feature cards for the Hand (docs/visual-overhaul-plan.md
 // 5.2): what a prepared spell or a limited-use feature costs, rolls and
 // spends, read from the same tables the cast and use_resource tools read.
+import { paidMoveAim } from "@/lib/battlemap/hand-paid-move";
+import { counterPaidMove } from "@/lib/srd/paid-move-rows";
 import { nameTables } from "@/lib/i18n/fr-tables";
 import { cardMetamagic } from "@/lib/dm/mt-srd-metamagic-logic";
 import { takesTheDead } from "@/lib/srd/dead-targets";
@@ -77,6 +79,7 @@ import {
   type SpellFact,
   failedSaveGate,
   rerollGate,
+  type HandBoardFacts,
 } from "@/lib/battlemap/hand-core";
 import { splitDamageExpression } from "@/lib/dm/aoe-parts";
 import { spellDamageRiders, type SpellDamageRiders } from "@/lib/srd/spell-damage-riders";
@@ -84,7 +87,7 @@ import type { ToolError } from "@/lib/dm/tool-errors";
 import type { StoredSpell } from "@/lib/srd/spell-storing";
 import { compareNames, textKey } from "@/lib/language/text-logic";
 import { featureSpellReachFeet } from "@/lib/dm/ar-wbf-bard-casting-logic";
-import { forPlayers } from "@/lib/language/player-text";
+import { forPlayers, withoutFieldNotes } from "@/lib/language/player-text";
 import { INFUSE_COUNTER, infusionPicks } from "@/lib/srd/infusion-picks";
 import { countersSpentByActions } from "@/lib/srd/action-cost";
 import { heldFeatureActions } from "@/lib/srd/workshop-actions";
@@ -748,7 +751,7 @@ function counterPick(def: ResourceDef, sheet: CharacterSheet, t: T = enT): HandC
   return { arg: "variant", label: t("Choose"), options: does.options.map((value) => pickOption(value, t)) };
 }
 
-export function featureCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT, locale: Locale = "en"): HandCard[] {
+export function featureCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT, locale: Locale = "en", board?: HandBoardFacts): HandCard[] {
   const derived = computeSheetDerived(sheet);
   // The card's dice read the character's proficiency bonus as the spend
   // does (resource-tools.ts): Healing Hands' d4s, a Chef's treat.
@@ -780,7 +783,7 @@ export function featureCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT, 
     // A spend the server resolves is its own card, dealt here in its
     // counter's place (hand-subclass.ts counterSpendCards).
     if (playedAsSpendCard(sheet, def.displayName)) {
-      cards.push(...counterSpendCards(sheet, turn, def.displayName, t));
+      cards.push(...counterSpendCards(sheet, turn, def.displayName, t, board));
       continue;
     }
     // A spend of the counter's own name whose option is not chosen (an
@@ -864,7 +867,7 @@ export function featureCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT, 
       dice = `+${damage}`;
       target = "enemy";
     }
-    const guidance = resourceGuidance(id, locale) ?? def.guidance;
+    const guidance = withoutFieldNotes(resourceGuidance(id, locale) ?? def.guidance);
     const name = resourceDisplayName(id, locale) ?? def.displayName;
     const picked = counterPick(def, sheet, t);
     const card: HandCard = {
@@ -925,6 +928,11 @@ export function featureCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT, 
           ? { card: "reaction", feature: def.displayName }
           : { card: "feature", resourceId: id },
     };
+    // A counter that moves a creature picks it and its square on a live board
+    // (hand-paid-move.ts).
+    if (cost !== "reaction") {
+      Object.assign(card, paidMoveAim(counterPaidMove(def, derived.proficiencyBonus), { name: def.displayName }, board, t));
+    }
     cards.push(
       gated(
         card,

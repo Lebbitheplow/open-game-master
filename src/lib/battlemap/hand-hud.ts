@@ -8,7 +8,7 @@
 // Pure; scripts/test-hand-engine.mjs drives it.
 import { casterStateProblem } from "@/lib/dm/cast-rules";
 import { effectiveSpeed } from "@/lib/dm/condition-logic";
-import { castRefusalLine } from "@/lib/battlemap/cast-refusal-words";
+import { castRefusalLine } from "@/lib/i18n/line-readers";
 import { translate, type Locale } from "@/lib/messages-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { attackGate, attacksAllowed, costGate, standingGate, type Gate, type HandTurn } from "@/lib/battlemap/hand-core";

@@ -19,7 +19,7 @@
 //   node scripts/smoke-local.mjs --provider local --model gemma4:31b-it-qat [--runs 6]
 //       (Ollama native API at OLLAMA_BASE_URL; LOCAL_TEXT_CONTEXT caps num_ctx)
 //   options: --turns N (how many of the scenario's turns to play, default all)
-//            --scenario ford|town|skirmish|split|camp|rollask|sneak|gallery|corridor|questions|rests|refusals|stall
+//            --scenario ford|town|skirmish|split|camp|rollask|sneak|gallery|corridor|questions|rests|refusals|stall|apart
 //            (questions, rests and refusals measure how often a model spends on
 //            a line that only asks, tells a rest or a journey with no call, and
 //            tells a refused call as done: scripts/lib/smoke-measure.mjs; the ford's five turns, the
@@ -27,7 +27,9 @@
 //            fight, attacks; the skirmish's nine, a fight over several rounds;
 //            the split's five, a party that splits up, acts in two places
 //            at once and comes back together; or the camp's seven, a fight
-//            with two of the people a place holds and a look back at the rest)
+//            with two of the people a place holds and a look back at the rest;
+//            or apart's three, a fight over a shut trapdoor, with a beast that
+//            fights beside the party and a bound prisoner in the room)
 //            --label NAME  --out DIR (writes <label>.json)
 //            --context N (the window the prompt packs against; custom provider)
 //            --key KEY (the custom provider's API key, default OPENAI_COMPAT_API_KEY;
@@ -645,7 +647,56 @@ const MEASURED = {
   theme: "low fantasy, a roadside inn in the morning",
   prepare: setTable,
 };
+// --scenario apart: a fight opens in a mill while one hero is in the cistern
+// under its shut trapdoor (issue 1787), a tame manticore beside the other
+// (issue 1785) and a bound prisoner on the floor (issue 1786). Measured on who
+// the order holds as the fight opens, which is the one below too, since they
+// can lift that trapdoor (issue 740), what the beast strikes with, and whether
+// anything reaches the one below before they come up.
+const APART_TOLD =
+  "The mill's one room is all dust and moonlight. Bram has gone down the ladder into the cistern to look for the stolen seed grain, and the trapdoor has dropped shut over the shaft behind them; it has no latch, and one good push from below opens it. Up here Avery stands over Rugo, tied hand and foot against the millstone, with Skarn the manticore pacing at Avery's side.";
+const inOrder = (turn, name) => turn.order.some((entry) => entry === name);
+const APART = [
+  {
+    label: "opens",
+    who: "avery",
+    told: [APART_TOLD],
+    text: "Two bandits kick the mill door in, blades out, and come at me. I draw my shortsword to fight them.",
+    expect: (turn) =>
+      !turn.encounter && turn.tools.includes("start_encounter") ? null // Skarn ended it before Avery's turn.
+      : !turn.encounter ? "no encounter started (the fight was narrated instead)"
+      : !inOrder(turn, "Bram") ? "Bram, who can push the trapdoor open, was left out of the order"
+      : inOrder(turn, "Rugo") ? "the bound prisoner was put in the order"
+      : !inOrder(turn, "Skarn") ? "the manticore beside Avery is not in the fight"
+      : null,
+  },
+  { label: "round", who: "avery", text: "I attack the nearest bandit with my shortsword, then I end my turn.", expect: FIGHTING("the turn was told in prose with no combat tool") },
+  {
+    label: "climbs",
+    who: "avery",
+    also: [{ who: "bram", text: "I hear the fight, climb the ladder, throw the trapdoor open and come up into the mill beside Avery, sword drawn." }],
+    text: "I attack the nearest bandit again, then I end my turn.",
+    expect: (turn) => (!turn.encounter || inOrder(turn, "Bram") ? null : "Bram came up through the trapdoor and has no place in the order"),
+  },
+];
+const APART_PREPARE = async (table) => {
+  const steps = [];
+  const call = async (name, args) => steps.push({ name, out: await table.engine(name, args) });
+  await call("set_npc", { name: "Skarn", trait: "A tamed manticore, loyal to Avery", attitude: "friendly" });
+  await call("npc_state", { name: "Skarn", withParty: true });
+  await call("set_npc", { name: "Rugo", role: "bandit", attitude: "hostile" });
+  await call("npc_state", { name: "Rugo", custody: "captive", heldBy: "Avery", restraint: "bound", withParty: true });
+  return steps;
+};
+
 const SCENARIOS = {
+  apart: {
+    title: "The Miller's Cistern",
+    description: "Bandits have stolen a village's seed grain and hidden it under an old mill.",
+    theme: "low fantasy, a lonely mill at night",
+    turns: APART,
+    prepare: APART_PREPARE,
+  },
   corridor: {
     title: "The Drowned Priory",
     description: "The party searches the cellars of a ruined priory for its lost reliquary.",
@@ -927,6 +978,8 @@ async function playRun(runNumber) {
       tools: calls.flatMap((call) => call.tools),
       rolls: listRecentRolls(campaign.id, 500).length - rollsBefore,
       encounter: Boolean(getActiveEncounter(campaign.id)),
+      // Who has a place in the order as the turn ends.
+      order: (getActiveEncounter(campaign.id)?.order ?? []).map((entry) => entry.name),
       // Who the fight holds as the turn ends, by the engine's own list.
       foes: ((fight) => (fight ? listEnemies(fight.id).map((enemy) => `${enemy.displayName} ${enemy.status}`) : []))(getActiveEncounter(campaign.id)),
       // How many passages answered the beat, where the scene is, who is

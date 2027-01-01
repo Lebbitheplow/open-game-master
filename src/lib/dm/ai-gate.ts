@@ -25,6 +25,7 @@ import { payOnTurn, type DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter, getEnemy } from "@/lib/db/encounters";
 import { hiddenNow } from "@/lib/dm/board-hidden";
 import { getRoll, type StoredRoll } from "@/lib/db/rolls";
+import { allyComesIn } from "@/lib/dm/fight-away";
 import { awayRefusal, canCrossAway } from "@/lib/dm/fight-away-logic";
 import { sceneCallRefusal } from "@/lib/dm/party-split";
 import { LOOK_GATED, lentGearHeld, lookedOnly, lootLookedOnly, moveUnstated, spendUnasked } from "@/lib/dm/player-word";
@@ -94,10 +95,15 @@ const NUMBER_TOOLS = new Set(["apply_damage", "heal", "damage_enemy", "split_dam
 // A call that lists its parts is asked whole, before it is split: a part
 // refused later would come after the others had landed and spent.
 export function awayCall(name: string, args: Record<string, unknown>, ctx: Pick<GateContext, "campaign" | "sheetsById">): ToolError | null {
-  const awayIds = canCrossAway(name, args) ? (getActiveEncounter(ctx.campaign.id)?.awayIds ?? []) : [];
+  const fight = canCrossAway(name, args) ? getActiveEncounter(ctx.campaign.id) : null;
+  const door = new Set(fight?.legendary.door ?? []);
+  const beyond = [...(fight?.awayIds ?? []), ...door].flatMap((id) => {
+    const row = ctx.sheetsById.has(id) ? null : getEnemy(id);
+    return ctx.sheetsById.get(id) ?? (row ? { id, name: row.displayName } : []);
+  });
   // Nor does it cross between the groups of a party that split up (issue
   // 951): a call names only who is in the scene.
-  const error = (awayIds.length ? awayRefusal(name, args, awayIds.flatMap((id) => ctx.sheetsById.get(id) ?? [])) : null) ?? sceneCallRefusal(ctx.campaign, name, args, ctx.sheetsById);
+  const error = (beyond.length ? awayRefusal(name, args, beyond, door) : null) ?? sceneCallRefusal(ctx.campaign, name, args, ctx.sheetsById);
   return error ? { error, retry: true } : null;
 }
 
@@ -126,6 +132,7 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
   if (beyond) {
     return { result: beyond };
   }
+  allyComesIn(ctx.campaign, ctx.turn, name, args);
   // Dice sent to a damage or healing tool are rolled by the server whoever
   // sends them (the console's forms take dice too).
   if (ctx.turn.actor !== "ai" || ctx.engine) {

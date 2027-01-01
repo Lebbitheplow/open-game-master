@@ -11,7 +11,10 @@ import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { textKey } from "@/lib/language/text-logic";
 import { asTheyLie } from "@/lib/overworld/filing-logic";
 import { placeTree } from "@/lib/overworld/places";
+import { lawBook } from "@/lib/world/law";
 import { creditPlaceChange } from "@/lib/world/place-credit";
+import { placeOwner } from "@/lib/world/place-credit-logic";
+import { tiesMoved, warEnds, warOf } from "@/lib/world/war-ends";
 import {
   applyPlaceChange,
   byTheParty,
@@ -59,7 +62,8 @@ export type PlaceChangeRequest = {
 };
 
 // `standing`: what the change did to the party's standing and its gods'
-// favour, in the storyteller's words. Empty unless the party caused it.
+// favour, in the storyteller's words, and an alliance it ended (warEnds).
+// Empty unless the party caused it or two allies came to blows.
 export type PlaceChanged = { record: PlaceRecord; news: WorldFact | null; changed: boolean; standing: string[] };
 
 function announce(campaignId: string) {
@@ -140,7 +144,15 @@ export function changePlace(campaignId: string, request: PlaceChangeRequest): Pl
   if (sameState(record.state, checked.change)) {
     return { record, news: null, changed: false, standing: [] };
   }
-  const next = applyPlaceChange(record.state, record.history, checked.change);
+  // Whose the place was before this: read before the change is written.
+  const book = lawBook(campaignId);
+  const ruler = book.openRuler(location.id);
+  const owner = placeOwner(record.state, record.history, ruler);
+  // Held for the one they serve: nothing was taken from anybody.
+  const garrisoned = checked.change.kind === "held" && Boolean(faction.id && owner?.id && book.garrison(faction.id, owner.id));
+  const foe = garrisoned ? null : warOf(checked.change.kind, faction, owner);
+  const ended = warEnds(campaignId, location.name, checked.change.kind, faction, foe, checked.change.when);
+  const next = applyPlaceChange(record.state, record.history, { ...checked.change, ...(foe ? { against: foe } : {}), endedTies: ended.endedTies });
   savePlaceRecord(campaignId, location.id, next.state, next.history);
   const news = insertFact({
     campaignId,
@@ -152,9 +164,14 @@ export function changePlace(campaignId: string, request: PlaceChangeRequest): Pl
     news: true,
   });
   const campaign = cause && byTheParty(cause) ? getCampaignById(campaignId) : null;
-  const standing = campaign && cause ? creditPlaceChange(campaign, { place: location.name, before: record.state, history: record.history, change: checked.change, cause }) : [];
+  // A garrison set or sent home is between the ruler and its own people: the
+  // ruler neither lost the town to them nor won it back from them.
+  const holder = checked.change.kind === "held" ? faction.id : checked.change.kind === null && record.state?.kind === "held" ? record.state.factionId : "";
+  const garrisonOf = Boolean(holder && ruler && book.garrison(holder, ruler.id));
+  const standing = campaign && cause ? creditPlaceChange(campaign, { place: location.name, before: record.state, history: record.history, change: checked.change, cause, ruler: garrisonOf ? null : ruler }) : [];
   announce(campaignId);
-  return { record: getPlaceRecord(campaignId, location.id)!, news, changed: true, standing };
+  if (ended.endedTies.length) tiesMoved(campaignId);
+  return { record: getPlaceRecord(campaignId, location.id)!, news, changed: true, standing: [...standing, ...ended.said] };
 }
 
 // A rung that brings a place onto the map (the drowned city surfaces): it is
@@ -185,10 +202,12 @@ export function revealPlace(campaignId: string, name: string): CampaignLocation 
 export function hearPlaces(campaignId: string, names: readonly string[]): boolean {
   const keys = new Set(names.filter(Boolean).map(textKey));
   let changed = false;
+  let toldOfWar = false;
   for (const record of listPlaceRecords(campaignId)) {
     if (!keys.has(textKey(record.name))) continue;
     const heard = hearPlaceState(record.state, record.history);
     if (heard.changed) {
+      toldOfWar ||= [...record.history, ...(record.state ? [record.state] : [])].some((entry) => !entry.heard && entry.endedTies?.length);
       savePlaceRecord(campaignId, record.locationId, heard.state, heard.history);
       // Who holds it, or held it, is part of what they hear.
       noteFactionsHeard(campaignId, [heard.state, ...heard.history].map((entry) => entry?.factionName ?? "").join("\n"));
@@ -196,6 +215,8 @@ export function hearPlaces(campaignId: string, names: readonly string[]): boolea
     }
   }
   if (changed) publishEphemeral(campaignId, "places_updated", { at: Date.now() });
+  // The alliance that war ended is over for them too, from now (war-ends.ts).
+  if (toldOfWar) tiesMoved(campaignId);
   return changed;
 }
 

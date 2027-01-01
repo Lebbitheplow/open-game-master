@@ -118,4 +118,7 @@ export const PLAN_SCHEMAS = {
       note: text,
     }),
   },
+  // What the narrator is told of a scene (scene-notes-logic.ts).
+  sceneNotes: { name: "scene_notes", schema: object({ places: list(object({ name: text, detail: text })), people: list(object({ name: text, manner: text, wants: text })) }) },
+  moment: { name: "moment_notes", schema: object({ first: text, line: text, press: text }) },
 } as const satisfies Record<string, PlanSchema>;
