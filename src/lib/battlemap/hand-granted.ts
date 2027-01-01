@@ -21,6 +21,7 @@ import type { GrantedAttack } from "@/lib/srd/condition-effect-types";
 import { grantedAttackDice } from "@/lib/srd/granted-attacks";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { textKey } from "@/lib/language/text-logic";
+import { listedAbilityGlyph } from "@/lib/battlemap/ability-glyphs";
 import { namedSpellGlyph } from "@/lib/battlemap/hand-spells";
 import { addFlat, attackGate, costGate, gated, grantedRideMark, signed, standingGate, type HandCard, type HandTurn } from "@/lib/battlemap/hand-core";
 import { dmgWithType } from "@/lib/battlemap/hand";
@@ -83,7 +84,7 @@ export function grantedAttackCards(sheet: CharacterSheet, turn: HandTurn, allowe
     const meta = metaOf[condition];
     const spell = meta?.spell ?? attack.name;
     const named = namedSpellGlyph(spell);
-    const glyph = meta?.spell || named !== "unknown" ? named : null;
+    const glyph = meta?.spell || named !== "unknown" ? named : listedAbilityGlyph(attack.name);
     // A spell an item cast strikes with the numbers it was cast with.
     const fromItemCast = runningItemSpell(sheet, spell);
     const dice = grantedAttackDice(attack, sheet.level, meta?.slotLevel ?? fromItemCast?.level ?? null);
@@ -105,11 +106,8 @@ export function grantedAttackCards(sheet: CharacterSheet, turn: HandTurn, allowe
       resource: "",
       condition: "",
       icon: { kind: "spell", key: meta?.spell ?? attack.name, family: null },
-      // The spell that grants it wears its glyph here too (issue 845), also
-      // when the condition was set with no casting behind it (a storyteller's
-      // set_condition leaves no meta) but the strike is a spell's own: its
-      // icon is that spell's painting, which no spell is drawn with now.
-      ...(glyph ? { glyph, targetWords: t("1 creature") } : {}),
+      glyph,
+      targetWords: t("1 creature"),
       target: "enemy",
       toHit,
       damage,

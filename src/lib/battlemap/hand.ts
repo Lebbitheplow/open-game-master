@@ -6,6 +6,7 @@
 // a card never promises something pc_attack or the cast tools would refuse.
 // Pure and database-free: scripts/test-hand.mjs drives every branch. What a
 // card says once it is played lives next door in hand-play.ts.
+import { withAbilityGlyph } from "@/lib/battlemap/ability-glyphs";
 import { actionCards } from "@/lib/battlemap/hand-actions";
 import { hasMessage } from "@/lib/i18n/translate";
 import { racialNaturalWeapon } from "@/lib/srd/racial-weapons";
@@ -437,7 +438,9 @@ function riderCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders,
             dice: use === "grapple" ? t("+{die} Athletics", { die }) : `+${die}`,
             rules: t(rules),
             resource: t("Dice {left}/{max}", { left, max: pool.max }),
-            icon: { kind: "feature", key: name, family: "class-fighter" },
+            icon: picks.length
+              ? { kind: "option", key: `Maneuver: ${name}`, family: "option-maneuver" }
+              : { kind: "feature", key: name, family: "class-fighter" },
             damage: use === "grapple" ? null : die,
             damageType: "",
             pool: "sub_superiority_dice",
@@ -752,7 +755,7 @@ export function deriveHand(sheet: CharacterSheet, turn: HandTurn = FRESH_TURN, o
   const features = featureCards(sheet, turn, t, locale, options.board).filter((card) => !card.pool || !DOOR_COUNTERS.includes(card.pool)).map((card) => darkBound(card, options.board));
   // By name, and by the spend a card plays (Arcane Jolt's two cards are one spend, and so are Cauterizing Flames' two reactions).
   const taken = new Set(features.flatMap((card) => [textKey(card.name), ...(card.intent.card === "reaction" ? [textKey(card.intent.feature)] : []), ...(card.intent.card === "feature" && card.intent.resourceId ? [textKey(card.intent.resourceId)] : [])]));
-  return [
+  const cards: HandCard[] = [
     ...attacks,
     ...riderCards(sheet, turn, riders, t),
     ...spells,
@@ -770,6 +773,7 @@ export function deriveHand(sheet: CharacterSheet, turn: HandTurn = FRESH_TURN, o
     ...gearCards(sheet, turn, options.gear, options.board?.walled, t, options.board?.silence?.by ?? null, options.kindles),
     ...fastHandsCards(sheet, turn, t),
   ];
+  return cards.map((card) => withAbilityGlyph(card, t));
 }
 
 // Ready commits to one action (SRD 5.1; src/lib/dm/readied-kinds.ts): an

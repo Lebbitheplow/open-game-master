@@ -15,12 +15,13 @@ const PUBLIC = path.join(ROOT, "public");
 const onDisk = (src) => existsSync(path.join(PUBLIC, src.replace(/^\//, "")));
 
 const { deriveHand, FRESH_TURN } = await import("../src/lib/battlemap/hand.ts");
-const { withReactions } = await import("../src/lib/battlemap/hand-react.ts");
+const { reactionCards, withReactions } = await import("../src/lib/battlemap/hand-react.ts");
 const { characterHealthWord } = await import("../src/lib/battlemap/view-stage.ts");
 const { healthWord } = await import("../src/lib/battlemap/health-words.ts");
 const { allGlyphIds, conditionIconKey, glyphIconKey } = await import("../src/lib/battlemap/condition-glyphs.ts");
+const { listedAbilityGlyph } = await import("../src/lib/battlemap/ability-glyphs.ts");
 const { iconCandidates, iconPath } = await import("../src/lib/icons.ts");
-const { cardArtwork } = await import("../src/lib/battlemap/card-art.ts");
+const { cardArtwork, handCardArtwork } = await import("../src/lib/battlemap/card-art.ts");
 const { describeAdjudicationResult } = await import("../src/lib/dm/catalog-result.ts");
 const { knownZoneCells } = await import("../src/lib/battlemap/zone-known.ts");
 const { resolveAttackWeapon, weaponAttackProfile } = await import("../src/lib/dm/attack-logic.ts");
@@ -30,16 +31,10 @@ const { findSpellByName, spellDamageFor } = await import("../src/lib/content/ind
 const { bundledSpellFacts } = await import("../src/lib/srd/spell-facts.ts");
 const { thirdCasterPickRefusal } = await import("../src/app/campaigns/[campaignId]/level-up-preview.ts");
 const { isWornGear } = await import("../src/components/sheet/sheet-state.ts");
-const { RESOURCE_DEFS } = await import("../src/lib/srd/class-resources.ts");
+const { RESOURCE_DEFS, populateResources } = await import("../src/lib/srd/class-resources.ts");
+const { classFeaturesFor, subclassNamesFor } = await import("../src/lib/srd/features.ts");
+const { GENRE_AUTHORED } = await import("../src/lib/srd/authored-effects-genre.ts");
 const { AUTHORED_TABLE } = await import("../src/lib/srd/authored-effects.ts");
-const { AUTHORED_DATA_CHANNEL } = await import("../src/lib/srd/authored-effects-channel.ts");
-// Every option the Channel Divinity pool pays for, whichever table holds its
-// row (the channel table, or a later package's): the Hand dresses any of them
-// in the pool's painting while it has none of its own (hand-subclass.ts).
-const CHANNEL_OPTIONS = new Set([
-  ...Object.values(AUTHORED_DATA_CHANNEL).flatMap((entry) => (entry.spends ?? []).map((spend) => spend.name)),
-  ...Object.values(AUTHORED_TABLE).flatMap((entry) => (entry.spends ?? []).filter((spend) => spend.pool?.id === "channel_divinity").map((spend) => spend.name)),
-]);
 
 let passed = 0;
 function test(name, fn) {
@@ -186,7 +181,7 @@ test("every Hand card's icon is a file that exists (Search, Escape, Stand up, Fl
   assert.ok(onDisk(iconPath("feature", "Flurry of Blows")));
 });
 
-test("every feature the Hand deals by name has its own painting, not its class's emblem", () => {
+test("every feature the Hand deals by name resolves to a known effect", () => {
   // An innate spell counter (a tiefling's Hellish Rebuke) is painted as its spell.
   const manifest = JSON.parse(readFileSync(path.join(ROOT, "src", "lib", "srd", "manifest", "spells.json"), "utf8"));
   const spellNames = new Set((Array.isArray(manifest) ? manifest : manifest.spells ?? Object.values(manifest)).map((spell) => spell.n.toLowerCase()));
@@ -195,16 +190,132 @@ test("every feature the Hand deals by name has its own painting, not its class's
     if (def.passive || def.into || def.id === "ki" || def.id === "sub_superiority_dice" || def.effect.kind === "recover_slots") continue;
     if (!spellNames.has(def.displayName.toLowerCase())) names.add(def.displayName);
   }
-  for (const entry of Object.values(AUTHORED_TABLE)) {
-    // A Channel Divinity option of src/lib/srd/authored-effects-channel.ts wears
-    // the pool's painting until it has its own (hand-subclass.ts), as its option
-    // card did; the pool's painting is checked below.
-    for (const spend of entry.spends ?? []) if (!spend.gm && spend.fight !== "out" && spend.does.kind !== "choose" && !CHANNEL_OPTIONS.has(spend.name)) names.add(spend.name);
+  for (const entry of [...Object.values(AUTHORED_TABLE), ...GENRE_AUTHORED.map((row) => row.entry)]) {
+    for (const spend of entry.spends ?? []) {
+      if (spend.gm || spend.fight === "out" || spend.does.kind === "choose") continue;
+      names.add(spend.pool?.id === "channel_divinity" ? `Channel Divinity: ${spend.name}` : spend.name);
+    }
     for (const reaction of entry.reactions ?? []) names.add(reaction.name);
   }
   names.add("Channel Divinity");
-  const bare = [...names].filter((name) => !iconCandidates({ kind: "feature", key: name, family: null }).length);
-  assert.deepEqual(bare, [], "paint them: node scripts/generate-icons.mjs --only feature");
+  assert.deepEqual([...names].filter((name) => listedAbilityGlyph(name) === "unknown"), [], "the Hand must not wait for the passive feature index");
+  const read = (file) => JSON.parse(readFileSync(path.join(ROOT, "src/lib", file), "utf8"));
+  for (const { name } of read("srd/authored-feats.json").feats) names.add(name);
+  for (const { traits } of read("srd/races.json").races) for (const trait of traits) names.add(trait);
+  for (const file of ["srd/class-features.json", "classes/feature-names.json"]) {
+    for (const id of Object.keys(read(file).classes)) {
+      for (const subclass of ["", ...subclassNamesFor(id)]) {
+        for (const { name } of classFeaturesFor(id, subclass, 20)) names.add(name);
+      }
+    }
+  }
+  const bare = [...names].filter((name) => iconPath("feature", name) === iconPath("glyph", "spell-unknown"));
+  assert.deepEqual(bare, []);
+});
+
+test("the Hand, small cards and sheet agree on the 60 prototype abilities", () => {
+  const expected = new Map([
+    ["fighter/Disarming Attack", "disarm"],
+    ["fighter/Pushing Attack", "push"],
+    ["fighter/Trip Attack", "knockdown"],
+    ["fighter/Menacing Attack", "fear"],
+    ["cleric/Radiance of the Dawn", "radiant"],
+    ["cleric/Turn Undead", "turn"],
+    ["cleric/Preserve Life", "heal"],
+    ["cleric/Twilight Sanctuary", "guard"],
+    ["cleric/Destructive Wrath", "buff"],
+    ["netrunner/ICE Pick", "guard"],
+    ["esper/Feedback Loop", "psychic"],
+    ["packmaster/Blood Bond", "intercept"],
+    ["steam_knight/Intercept Protocol", "intercept"],
+    ["fighter/Precision Attack", "buff"],
+    ["fighter/Feinting Attack", "buff"],
+    ["fighter/Goading Attack", "debuff"],
+    ["fighter/Distracting Strike", "buff"],
+    ["fighter/Maneuvering Attack", "move"],
+    ["fighter/Grappling Strike", "restrain"],
+    ["fighter/Lunging Attack", "buff"],
+    ["fighter/Quick Toss", "physical"],
+    ["fighter/Sweeping Attack", "physical"],
+    ["monk/Quivering Palm", "debuff"],
+    ["monk/Cloak of Shadows", "stealth"],
+    ["street_samurai/Whirl of Edges", "physical"],
+    ["alchemist/Corrosive Focus", "acid"],
+    ["detective/Nemesis Study", "buff"],
+    ["enforcer/Working Class Hero", "buff"],
+    ["muckraker/Investigated", "detection"],
+    ["rogue/Psychic Whispers", "utility"],
+    ["penitent/Ashen Hymn", "debuff"],
+    ["exorcist/Candlelight Vigil", "guard"],
+    ["spirit_medium/Direct the Procession", "command"],
+    ["packmaster/Command Beast", "command"],
+    ["machinist/Wind-Up Ally", "command"],
+    ["cleric/Read Thoughts", "detection"],
+    ["cleric/Cloak of Shadows", "stealth"],
+    ["cleric/Invoke Duplicity", "utility"],
+    ["cleric/Knowledge of the Ages", "buff"],
+    ["cleric/Charm Animals and Plants", "debuff"],
+    ["cleric/Arcane Abjuration", "turn"],
+    ["cleric/Balm of Peace", "heal"],
+    ["cleric/Order's Demand", "disarm"],
+    ["cleric/Path to the Grave", "debuff"],
+    ["paladin/Sacred Weapon", "buff"],
+    ["paladin/Vow of Enmity", "buff"],
+    ["paladin/Abjure Enemy", "fear"],
+    ["paladin/Nature's Wrath", "restrain"],
+    ["paladin/Watcher's Will", "guard"],
+    ["paladin/Turn the Tide", "heal"],
+    ["paladin/Inspiring Smite", "guard"],
+    ["paladin/Champion Challenge", "debuff"],
+    ["paladin/Turn the Unholy", "turn"],
+    ["paladin/Abjure the Extraplanar", "turn"],
+    ["paladin/Turn the Faithless", "turn"],
+    ["paladin/Control Undead", "command"],
+    ["paladin/Emissary of Peace", "buff"],
+    ["paladin/Conquering Presence", "fear"],
+    ["paladin/Peerless Athlete", "buff"],
+    ["paladin/Dreadful Aspect", "fear"],
+  ]);
+  const maneuvers = JSON.parse(readFileSync(path.join(ROOT, "src/lib/srd/options.json"), "utf8")).options
+    .filter((option) => option.k === "maneuver").map((option) => `Maneuver: ${option.n}`);
+  const hit = { characterId: "s1", attacker: "Foe", attackerId: "e2", attack: "Bolt", type: "fire", ranged: true, source: "attack", spell: "Fire Bolt", hit: true, hits: 1, damage: 7, answered: [] };
+  const seen = new Set();
+  const riders = new Set();
+  for (const id of new Set([...expected.keys()].map((key) => key.split("/")[0]))) {
+    const subclasses = subclassNamesFor(id);
+    for (const subclass of subclasses.length ? subclasses : [""]) {
+      const classes = [{ id, level: 20, subclass }];
+      const features = classFeaturesFor(id, subclass, 20).map(({ name }) => ({ name, classId: id }));
+      if (subclass === "Battle Master") features.push(...maneuvers.map((name) => ({ name, classId: id })));
+      const resources = populateResources(features, 20, { str: 3, dex: 2, con: 2, wis: 3, int: 3, cha: 3 }, {}, classes);
+      const hero = sheet({ class: id, level: 20, subclass, features, classes, resources, conditions: ["quiet court"] });
+      const party = [hero, { id: "s2", name: "Ally" }];
+      const cards = [
+        ...deriveHand(hero, FRESH_TURN),
+        ...reactionCards(hero, FRESH_TURN, [hit], party),
+        ...reactionCards(hero, FRESH_TURN, [{ ...hit, characterId: "s2" }], party, undefined, { s2: 5 }),
+      ];
+      for (const card of cards) {
+        const key = `${id}/${card.name}`;
+        if (["feature", "option", "feat"].includes(card.icon.kind)) {
+          assert.ok(card.glyph && card.glyph !== "unknown", key);
+          const [src] = iconCandidates(handCardArtwork(card));
+          assert.equal(iconCandidates(card.icon)[0], src, key);
+          assert.ok(onDisk(src), src);
+        }
+        if (!expected.has(key)) continue;
+        assert.equal(card.glyph, expected.get(key), key);
+        if (subclass === "Battle Master" && card.intent.card === "rider" && card.intent.rider === card.name) {
+          assert.equal(iconPath("feature", `Maneuver: ${card.name}`), iconCandidates(handCardArtwork(card))[0], key);
+          riders.add(card.name);
+        }
+        seen.add(key);
+      }
+    }
+  }
+  assert.deepEqual([...expected.keys()].filter((key) => !seen.has(key)), []);
+  assert.equal(riders.size, 13);
+  assert.equal(expected.size, 60);
 });
 
 test("every condition glyph id resolves to an existing painting", () => {

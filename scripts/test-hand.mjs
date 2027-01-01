@@ -343,13 +343,15 @@ test("unknown anatomy stays neutral unless the attack identifies its body part",
   }
 });
 
-test("bonus unarmed strikes also use fist artwork", () => {
+test("bonus strikes show the granting ability, while an ordinary unarmed strike keeps the fist", () => {
   for (const [className, feature, id] of [
     ["monk", "Martial Arts", "attack:unarmed strike:martial-arts"],
     ["barbarian", "Frenzy", "attack:unarmed strike:frenzy"],
   ]) {
     const cards = deriveHand(sheet({ class: className, features: [{ name: feature, source: "class" }] }));
-    assert.equal(byId(cards, id).icon.key, "unarmed-strike");
+    assert.equal(byId(cards, "attack:unarmed strike").icon.key, "unarmed-strike");
+    assert.equal(byId(cards, id).glyph, feature === "Frenzy" ? "extra" : "physical");
+    assert.equal(byId(cards, id).icon.kind, "feature");
     assert.equal(iconCandidates(byId(cards, id).icon).length, 1);
   }
 });

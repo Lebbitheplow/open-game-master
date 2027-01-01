@@ -10,7 +10,7 @@
 
 import table from "@/lib/battlemap/spell-glyph-table.json";
 import { textKey } from "@/lib/language/text-logic";
-import { glyphFromMech, type SpellGlyph } from "@/lib/battlemap/spell-glyph-logic";
+import { glyphKey, glyphFromMech, type SpellGlyph } from "@/lib/battlemap/spell-glyph-logic";
 import type { IconRef } from "@/lib/icons";
 import type { SpellMech } from "@/lib/srd/spell-mech-types";
 
@@ -42,5 +42,5 @@ export function listedSpellGlyph(name: string, runsAs?: string | null, mech?: un
 
 // The icon GameIcon draws for it.
 export function spellGlyphIcon(name: string, runsAs?: string | null, mech?: unknown): IconRef {
-  return { kind: "glyph", key: `spell-${listedSpellGlyph(name, runsAs, mech)}` };
+  return { kind: "glyph", key: glyphKey(listedSpellGlyph(name, runsAs, mech)) };
 }

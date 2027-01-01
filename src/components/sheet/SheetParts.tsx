@@ -8,6 +8,9 @@ import { GameTerm } from "@/components/ui/GameTerm";
 import { InfoChipList } from "@/components/ui/InfoDialog";
 import { CountPop } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
+import { abilityIcon } from "@/lib/battlemap/ability-glyphs";
+import { heldEntries, type EffectHolder } from "@/lib/srd/workshop-effects";
+import { featureActionTableOf } from "@/lib/srd/workshop-actions-registry";
 import { conditionIconKey } from "@/lib/battlemap/condition-glyphs";
 import { describeConditionDuration } from "@/lib/dm/condition-logic";
 import { backgroundFeatureReference, contentSlug, describeFeature, speciesTraitReference } from "@/lib/help";
@@ -426,13 +429,21 @@ export function EquipmentChips({
   );
 }
 
+function sheetAbilityIcon(holder: EffectHolder, kind: "feature" | "feat", name: string) {
+  const table = holder.campaignId ? featureActionTableOf(holder.campaignId) : null;
+  const actions = table?.size ? heldEntries(table, holder, name, kind === "feat").flatMap(({ entry }) => entry.actions) : [];
+  return abilityIcon(kind, name, actions);
+}
+
 export function FeatureChips({
+  holder,
   features,
   classId,
   subclass,
   background,
   raceId,
 }: {
+  holder: EffectHolder;
   features: Array<{ name: string; source?: string; level?: number; classId?: string }>;
   classId: string;
   subclass?: string | null;
@@ -460,7 +471,7 @@ export function FeatureChips({
               : feature.source === "background"
                 ? backgroundFeatureName(feature.name, locale)
                 : classFeatureName(feature.classId ?? classId, feature.name, locale),
-        icon: { kind: "feature" as const, key: feature.name, family: `class-${classId.toLowerCase()}` },
+        icon: sheetAbilityIcon(holder, "feature", feature.name),
         note: feature.source === "story" ? t("(story)") : undefined,
         meta: feature.level ? t("Level {level}", { level: feature.level }) : undefined,
         text: describeFeature(classId, subclass ?? "", feature.name, locale) ?? undefined,
@@ -476,11 +487,13 @@ export function FeatureChips({
 }
 
 export function FeatChips({
+  holder,
   feats,
   extraFeats,
   classId,
   subclass,
 }: {
+  holder: EffectHolder;
   feats: string[];
   // The ones beyond what the character earned (issue 1542): each says on its
   // chip who gave it.
@@ -504,7 +517,7 @@ export function FeatChips({
         // The stored English name reads in the reader's language (the
         // official maps); the reference lookup stays the stored name.
         name: contentName("feats", feat, locale),
-        icon: { kind: "feat" as const, key: feat },
+        icon: sheetAbilityIcon(holder, "feat", feat),
         note: giftOf[index] ? `(${giftWords(giftOf[index], t)})` : undefined,
         meta: giftOf[index] ? giftWords(giftOf[index], t) : undefined,
         text: describeFeature(classId, subclass ?? "", feat, locale) ?? undefined,

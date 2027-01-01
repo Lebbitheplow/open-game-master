@@ -15,11 +15,12 @@ import { isAfterRollChannelOption, isAfterRollOwnOption } from "@/lib/dm/after-r
 import { VOW_OF_ENMITY } from "@/lib/srd/vow-of-enmity";
 import { authoredSpendFor, heldReaction } from "@/lib/srd/authored-effects";
 import { maneuverDieFor } from "@/lib/dm/maneuver-rules";
-import { iconPath, isPainted, type IconRef } from "@/lib/icons";
+import type { IconRef } from "@/lib/icons";
 import {
   CHOSEN_CREATURES,
   type HandShares,
   costGate,
+  featureArtKey,
   gated,
   primaryClass,
   standingGate,
@@ -63,10 +64,9 @@ function card(
     rules: option.rules,
     resource: state ? `${pool.label} ${left}/${state.max}` : "",
     condition: "",
-    // The option's own painting, else its pool's, else the class emblem.
     icon: option.icon ?? {
       kind: "feature",
-      key: isPainted(iconPath("feature", option.name)) ? option.name : pool.label,
+      key: featureArtKey(option.name, pool.id),
       family: `class-${primaryClass(sheet)}`,
     },
     target: option.target ?? "none",

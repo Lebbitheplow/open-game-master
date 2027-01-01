@@ -757,6 +757,7 @@ export function CharacterSheetDialog({
           {sheet.features.length ? (
             <SheetBlock className="mt-4" title={t("Features and traits")}>
               <FeatureChips
+                holder={sheet}
                 features={sheet.features}
                 classId={sheet.class}
                 subclass={sheet.subclass}
@@ -769,7 +770,7 @@ export function CharacterSheetDialog({
 
           {sheet.feats.length ? (
             <SheetBlock className="mt-4" title={t("Feats")}>
-              <FeatChips feats={sheet.feats} extraFeats={sheet.extraFeats} classId={sheet.class} subclass={sheet.subclass} />
+              <FeatChips holder={sheet} feats={sheet.feats} extraFeats={sheet.extraFeats} classId={sheet.class} subclass={sheet.subclass} />
             </SheetBlock>
           ) : null}
 

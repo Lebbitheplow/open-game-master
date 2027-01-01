@@ -11,7 +11,7 @@ import { previewRows, type HandAim, type PreviewRow } from "@/lib/battlemap/hand
 import { cardDisplayName, conditionWord } from "@/lib/battlemap/hand-display";
 import { castRefusalLine } from "@/lib/i18n/line-readers";
 import { useLocale, useT } from "@/lib/locale";
-import { spellGlyphLabel, spellGlyphSrc, targetLines, type SpellGlyph } from "@/lib/battlemap/spell-glyph-logic";
+import { spellGlyphLabel, spellGlyphSrc, targetLines, type CardGlyph } from "@/lib/battlemap/spell-glyph-logic";
 import { WIELD_LABEL as SHEET_WIELD_LABEL } from "@/components/sheet/sheet-state";
 
 // One card of the Hand and the outcome preview that floats over it. Styles
@@ -74,9 +74,10 @@ export function typeTone(type: HandCardType): string {
   return TYPE_TONE[type];
 }
 
-function SpellGlyphArt({ glyph, words }: { glyph: SpellGlyph; words?: string }) {
+function SpellGlyphArt({ glyph, words }: { glyph: CardGlyph; words?: string }) {
   const lines = targetLines(words ?? "");
-  const longest = Math.max(0, ...lines.map((line) => line.length));
+  // A wide capital such as the W in Weapon needs two average letter widths.
+  const longest = Math.max(0, ...lines.map((line) => line.replace(/[WM]/g, "ww").length));
   return (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}

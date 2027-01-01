@@ -13,7 +13,7 @@ import {
   MAX_BADGES,
 } from "@/lib/battlemap/condition-glyphs";
 import { HEALTH_RING, healthLabel, type HealthWord } from "@/lib/battlemap/health-words";
-import { iconPath } from "@/lib/icons";
+import { iconPath } from "@/lib/icon-files";
 import { variantUrl } from "@/lib/image-variant-url";
 import { HostSvgImage } from "@/components/ui/HostSvgImage";
 import type { Footprint } from "@/lib/battlemap/footprint";

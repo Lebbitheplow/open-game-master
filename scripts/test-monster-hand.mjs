@@ -155,6 +155,8 @@ test("the hand holds one card per attack, one per ability, and Flee, with the en
   assert.deepEqual(biteCard.intent, { card: "monster", enemyId: "e1", action: "attack", attackName: "Bite" });
   const breath = cards[3];
   assert.equal(breath.type, "spell");
+  assert.equal(breath.glyph, "fire");
+  assert.equal(breath.targetWords, undefined);
   assert.equal(breath.dice, "4d6 fire");
   assert.equal(breath.roll, "DEX save DC 12");
   assert.deepEqual(breath.save, { ability: "DEX", dc: 12 });
@@ -164,6 +166,7 @@ test("the hand holds one card per attack, one per ability, and Flee, with the en
   assert.equal(fear.type, "control");
   assert.equal(fear.dice, "frightened");
   assert.equal(fear.condition, "frightened");
+  assert.equal(fear.glyph, "fear");
   assert.match(fear.rules, /Lasts 10 rounds/);
   const flee = cards[5];
   assert.equal(flee.type, "basic");

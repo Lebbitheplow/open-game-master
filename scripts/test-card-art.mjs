@@ -130,4 +130,8 @@ test("the generator catalogue retains genre art and does not regenerate it as sq
   }
 });
 
+test("the generator cannot reintroduce per-name spell and ability paintings", () => {
+  assert.deepEqual(catalogue.filter(({ group }) => ["spell", "feat", "feature", "option"].includes(group)), []);
+});
+
 console.log(`card art: ${passed} checks passed`);

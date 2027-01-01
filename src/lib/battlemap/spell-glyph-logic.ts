@@ -47,18 +47,31 @@ export const EFFECT_GLYPHS = ["heal", "restore", "guard", "dispel", "buff", "deb
 // block of its own, or a pack spell whose text the reader could not place.
 export const SPELL_GLYPHS = [...DAMAGE_GLYPHS, ...EFFECT_GLYPHS, "choice", "unknown"] as const;
 
-export type SpellGlyph = (typeof SPELL_GLYPHS)[number];
+// Abilities share the spell effects and add a few distinct tactical effects.
+// A shared effect always uses the same file, even on a non-spell card.
+export const ABILITY_EFFECTS = {
+  command: "command", counter: "counterattack", disarm: "disarm", extra: "extra action",
+  fear: "fear", intercept: "intercept", knockdown: "knockdown", move: "movement",
+  push: "forced movement", recover: "resource recovery", reroll: "reroll",
+  restrain: "restraint", stealth: "concealment", transform: "transformation", turn: "turn creatures",
+} as const;
+export type CardGlyph = (typeof SPELL_GLYPHS)[number] | keyof typeof ABILITY_EFFECTS;
+export type SpellGlyph = CardGlyph;
+export const CARD_GLYPHS = [...SPELL_GLYPHS, ...(Object.keys(ABILITY_EFFECTS) as CardGlyph[])];
 
-// The painting each glyph is drawn with (docs/art/spell-glyphs-2026-11-10).
-export function spellGlyphSrc(glyph: SpellGlyph): string {
-  return `/assets/icons/glyph/spell-${glyph}.webp`;
+export function glyphKey(glyph: CardGlyph): string {
+  return `${glyph in ABILITY_EFFECTS ? "ability" : "spell"}-${glyph}`;
 }
 
-// A card's picture wherever it is drawn small (the More sheet, the arrange
-// list, a group card's fan of three, a hero tip): a spell's glyph, else the
-// card's own icon.
-export function cardIcon(card: { icon: IconRef; glyph?: SpellGlyph }): IconRef {
-  return card.glyph ? { kind: "glyph", key: `spell-${card.glyph}` } : card.icon;
+export function spellGlyphSrc(glyph: CardGlyph): string {
+  return `/assets/icons/glyph/${glyphKey(glyph)}.webp`;
+}
+
+export const EFFECT_GLYPH_PATHS = new Set(CARD_GLYPHS.map(spellGlyphSrc));
+
+// Use the face's glyph in More, arrange, group fans and hero tips too.
+export function cardIcon(card: { icon: IconRef; glyph?: CardGlyph }): IconRef {
+  return card.glyph ? { kind: "glyph", key: glyphKey(card.glyph) } : card.icon;
 }
 
 // An effect glyph in plain words, as the card's own lines are written:
@@ -78,7 +91,8 @@ const EFFECT_WORDS: Record<(typeof EFFECT_GLYPHS)[number], string> = {
 };
 
 // The glyph in words, for a screen reader; "" where it would say nothing.
-export function spellGlyphLabel(glyph: SpellGlyph): string {
+export function spellGlyphLabel(glyph: CardGlyph): string {
+  if (glyph in ABILITY_EFFECTS) return ABILITY_EFFECTS[glyph as keyof typeof ABILITY_EFFECTS];
   if (glyph === "unknown") return "";
   if (glyph === "choice") return "damage type of your choice";
   if (glyph === "physical") return "weapon damage";
@@ -93,18 +107,36 @@ const BY_NAME = new Map<string, SpellGlyph>(
 const PHYSICAL = new Set(["slashing", "piercing", "bludgeoning", "physical"]);
 const DAMAGE = new Set<string>(DAMAGE_GLYPHS);
 
+export function damageGlyph(damageType: string): SpellGlyph | null {
+  const type = textKey(damageType);
+  return PHYSICAL.has(type) ? "physical" : DAMAGE.has(type) ? (type as SpellGlyph) : null;
+}
+
+// The same condition glyph on a spell, workshop action or monster ability.
+export function conditionGlyph(condition: string | undefined): CardGlyph | null {
+  if (typeof condition !== "string") return null;
+  switch (textKey(condition)) {
+    case "frightened": return "fear";
+    case "prone": return "knockdown";
+    case "grappled":
+    case "restrained": return "restrain";
+    case "invisible": return "stealth";
+    default: return null;
+  }
+}
+
 // What a mechanics row says the spell does, or null when it does not say.
 // Damage first: a spell that hurts and holds (Ray of Frost's slow) is read
 // by its damage, as the card's dice line leads with it.
 export function glyphFromMech(mech: SpellMech | null | undefined): SpellGlyph | null {
   if (!mech) return null;
-  if (mech.damageType) {
-    const type = textKey(mech.damageType);
-    return PHYSICAL.has(type) ? "physical" : DAMAGE.has(type) ? (type as SpellGlyph) : null;
-  }
+  if (mech.damageType) return damageGlyph(mech.damageType);
   if (mech.resolution === "heal" || mech.revive) return "heal";
   if (mech.cures) return "restore";
   if (mech.resolution === "summon") return "summon";
+  if (mech.riders?.pushFeet || mech.riders?.pullFeet) return "push";
+  const effect = conditionGlyph(mech.condition?.name ?? mech.buff?.condition);
+  if (effect) return effect;
   if (mech.condition) return "debuff";
   if (mech.resolution === "buff") return "buff";
   return null;

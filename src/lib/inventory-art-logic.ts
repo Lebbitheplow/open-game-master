@@ -1,4 +1,4 @@
-import { iconSlug, iconPath, isPainted, itemArtSlug, type IconRef } from "@/lib/icons";
+import { iconSlug, iconPath, isPainted, itemArtSlug, type IconRef } from "@/lib/icon-files";
 import inventoryArt from "./inventory-art.json";
 import { textKey } from "@/lib/language/text-logic";
 import itemScales from "./inventory-genre-scales.json";

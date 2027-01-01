@@ -15,7 +15,8 @@ import { heldActionNumbers } from "@/lib/srd";
 import { textKey } from "@/lib/language/text-logic";
 import { spellAttackLines } from "@/lib/battlemap/hand-attack-lines";
 import { blastAreaFor } from "@/lib/battlemap/hand-area";
-import { spellGlyph, spellTargetWords } from "@/lib/battlemap/spell-glyph-logic";
+import { actionGlyph } from "@/lib/battlemap/ability-glyphs";
+import { spellTargetWords } from "@/lib/battlemap/spell-glyph-logic";
 import { spellShares } from "@/lib/battlemap/hand-spells";
 import { damageTypeWord } from "@/lib/dm/damage-logic";
 import { conditionWord } from "@/lib/battlemap/hand-display";
@@ -101,7 +102,7 @@ export function actionCard(sheet: CharacterSheet, turn: HandTurn, held: HeldActi
     ...(pool ? { pool } : {}),
     condition: mech.condition?.name ?? "",
     icon: { kind: "feature", key: held.source, family: `class-${primaryClass(sheet)}` },
-    glyph: spellGlyph({ name: action.name, ownBlock: true, mech, published: null }),
+    glyph: actionGlyph(action.steps),
     target,
     toHit: struck ? struck.toHit : null,
     ...(struck?.toHitDice ? { toHitDice: struck.toHitDice } : {}),

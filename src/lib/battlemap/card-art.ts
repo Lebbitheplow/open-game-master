@@ -1,6 +1,6 @@
-import { iconSlug, isPainted, iconPath, type IconRef } from "@/lib/icons";
+import { iconSlug, isPainted, iconPath, type IconRef } from "@/lib/icon-files";
 import { weaponNamed } from "@/lib/srd/weapons";
-import { cardIcon, type SpellGlyph } from "@/lib/battlemap/spell-glyph-logic";
+import { cardIcon, type CardGlyph } from "@/lib/battlemap/spell-glyph-logic";
 import itemArtwork from "./card-art.json";
 import { equipmentArtwork } from "@/lib/equipment-art-logic";
 
@@ -58,8 +58,7 @@ export function cardArtwork(icon: IconRef, genre?: string | null): IconRef {
   return isPainted(iconPath("action", baseKey)) ? { kind: "action", key: baseKey, family: icon.family } : icon;
 }
 
-// A Hand card's picture in a list row (the More sheet): a spell's glyph
-// (issue 845, spell-glyph-logic.ts), else the card's own artwork.
-export function handCardArtwork(card: { icon: IconRef; glyph?: SpellGlyph }, genre?: string | null): IconRef {
+// The More sheet uses the same effect glyph or genre artwork as the face.
+export function handCardArtwork(card: { icon: IconRef; glyph?: CardGlyph }, genre?: string | null): IconRef {
   return cardArtwork(cardIcon(card), genre);
 }

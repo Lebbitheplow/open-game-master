@@ -285,7 +285,9 @@ export function bonusStrikeCards(
       ...(notes.length ? { description: [rules, ...notes].join(" ") } : {}),
       resource: "",
       condition: "",
-      icon: srd ? { kind: "item", key: srd.name, family: "item-weapon" } : { kind: "action", key: "unarmed-strike" },
+      // A bonus strike is dealt by the ability that grants it. Ordinary
+      // weapon and unarmed strikes keep their own artwork in hand.ts.
+      icon: { kind: feat ? "feat" : "feature", key: engineFeature ?? bonusAttack },
       target: "enemy",
       toHit: rolled.toHit,
       ...(rolled.toHitDice ? { toHitDice: rolled.toHitDice } : {}),
@@ -411,7 +413,7 @@ export function fastHandsCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT
     rules: `${t("Drink, pull, light, throw: say what.")} ${t("Fast Hands: a bonus action.")}`,
     resource: "",
     condition: "",
-    icon: { kind: "action", key: "use-object" },
+    icon: { kind: "feature", key: "Fast Hands" },
     target: "none",
     toHit: null,
     damage: null,
