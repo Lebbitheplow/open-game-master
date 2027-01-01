@@ -12633,7 +12633,7 @@
     "({x},{y}) is inside {spell}: no teleport works into it or out of it.": "({x},{y}), {spell} içinde: oraya veya oradan ışınlanılamaz.",
     "{name} cannot see ({x},{y}) from where they stand.": "{name}, durduğu yerden ({x},{y}) konumunu göremiyor.",
     "({x},{y}) is in bright light, and {feature} arrives in dim light or darkness.": "({x},{y}) parlak ışıkta; {feature} yalnızca loş ışığa veya karanlığa götürür.",
-    "{feature} moves {name} on the battle map, and they have no token there.": "{feature}, {name} karakterini savaş haritasında hareket ettirir, ama orada taşı yok.",
+    "{feature} moves {name} on the battle map, and they have no token there.": "{feature}, {name} karakterini savaş haritasında hareket ettirir, ama orada piyonu yok.",
     "The party takes a short rest ({duration})": "Grup kısa dinlenme yapar ({duration})",
     "Inside the genie's vessel, the party takes a short rest ({duration})": "Cinin kabının içinde grup kısa dinlenme yapar ({duration})",
     "The party takes a short rest ({duration}) after {wait} in camp": "Grup kampta {wait} bekledikten sonra kısa dinlenme yapar ({duration})",

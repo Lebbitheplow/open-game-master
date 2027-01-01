@@ -13652,7 +13652,7 @@
     "{name} is broken and flees the fight.": "{name} теряет волю к бою и бежит.",
     "{name} is broken and has nowhere to run: it yields.": "{name} теряет волю к бою и сдаётся: бежать некуда.",
     "{name} is broken, and goes where {steed} carries it.": "{name} теряет волю к бою и движется туда, куда несёт {steed}.",
-    "{enemy} attacks {target} with {weapon} ({swings}).": "{enemy} атакует цель {target}, {weapon} ({swings}).",
+    "{enemy} attacks {target} with {weapon} ({swings}).": "{enemy} атакует {target}: {weapon} ({swings}).",
     "{roll} vs AC {ac}: {outcome} for {dmg}": "{roll} против КД {ac}: {outcome}, урон {dmg}",
     "{roll} vs AC {ac}: {outcome}": "{roll} против КД {ac}: {outcome}",
     "{roll}: strikes a duplicate": "{roll}: удар приходится на двойника",
