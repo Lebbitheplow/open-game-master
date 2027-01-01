@@ -26,12 +26,15 @@ import type { PastSight } from "@/lib/dm/condition-logic";
 import { hideRefusal } from "@/lib/dm/hide-traits";
 import { silenceAround } from "@/lib/dm/zone-rules";
 import { brightSquare } from "@/lib/dm/one-with-shadows";
+import { getBattleMapForEncounter } from "@/lib/db/battle-maps";
 import { getCampaignById } from "@/lib/db/campaigns";
+import { getClock } from "@/lib/db/clock";
 import { getEnemy, type Encounter } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
 import { genreBAuraAttack } from "@/lib/dm/genre-b-auras";
 import type { HandBoardFacts } from "@/lib/battlemap/hand-core";
 import { heldAuthored } from "@/lib/srd/authored-effects";
+import { weatherRangedRider } from "@/lib/srd/weather";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
 export type TargetEdge = {
@@ -48,6 +51,9 @@ export type TargetEdge = {
   // pc_attack reads it (attack-light.ts attackSenses); absent when neither
   // side's reaches.
   senses?: { attacker: PastSight; target: PastSight };
+  // A gale blows over this board: a weapon's shot is at disadvantage
+  // (src/lib/srd/weather.ts). Absent when none does.
+  gale?: true;
 };
 
 // Sight as the roll reads it against one creature (attack-sight.ts): the
@@ -80,6 +86,8 @@ export function targetEdges(input: {
   const hostileBeside = characterShootsInMelee(encounterId, characterId, input.characterConditions);
   const edges: Record<string, TargetEdge> = {};
   const sheet = getSheetById(characterId);
+  // Strong wind over an outdoor board, as the roll reads it (weather.ts).
+  const gale = getBattleMapForEncounter(encounterId)?.outdoors === true && weatherRangedRider(getClock(input.campaignId).weather, { ranged: true, spell: false }).disadvantage;
   for (const enemyId of input.enemyIds) {
     const tiles = tilesBetween(encounterId, characterId, enemyId);
     if (tiles === null) {
@@ -93,6 +101,7 @@ export function targetEdges(input: {
       blocked: wallBetween(encounterId, characterId, enemyId),
       hostileBeside,
       feet: tiles * 5,
+      ...(gale ? { gale: true as const } : {}),
     };
     const enemy = getEnemy(enemyId);
     const senses = sheet && enemy ? attackSenses(encounterId, { refId: characterId, senses: characterSenses(sheet) }, { refId: enemyId, senses: enemySenses(enemy) }) : null;

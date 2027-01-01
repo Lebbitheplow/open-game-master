@@ -302,13 +302,10 @@ export function attackSituation(input: {
   if (heavyLoad) {
     conditionContext.notes.push(heavyLoad);
   }
-  // A gale over an outdoor board: disadvantage on ranged attacks past 30 ft.
+  // A gale over an outdoor board: disadvantage on ranged weapon attacks. A
+  // handaxe swung at whoever stands beside its bearer is no ranged one.
   const gale = spatials.outdoors
-    ? weatherRangedRider(
-        normalizeClock(campaign.clock).weather,
-        profile.ranged || profile.thrown,
-        spatials.distanceTiles,
-      )
+    ? weatherRangedRider(normalizeClock(campaign.clock).weather, { ranged: atRange, spell: kind === "spell" })
     : { disadvantage: false, note: null };
   if (gale.note) {
     conditionContext.notes.push(gale.note);

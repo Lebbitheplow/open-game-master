@@ -171,16 +171,18 @@ export function weatherObscurementTiles(weather: Weather | null): number {
   return Infinity;
 }
 
-// A gale gives disadvantage on ranged weapon attacks past thirty feet.
+// SRD 5.1, Strong Wind: "disadvantage on ranged weapon attack rolls", at any
+// distance. A gale is the one wind here that strong. It names weapons: a spell
+// attack flies straight, and a creature's spell attack with it. A limit of
+// thirty feet stood here, which no rule has.
 export function weatherRangedRider(
   weather: Weather | null,
-  ranged: boolean,
-  distanceTiles: number,
+  shot: { ranged: boolean; spell: boolean },
 ): { disadvantage: boolean; note: string | null } {
-  if (!weather || !ranged || weather.wind !== "gale" || distanceTiles <= 6) {
+  if (!weather || !shot.ranged || shot.spell || weather.wind !== "gale") {
     return { disadvantage: false, note: null };
   }
-  return { disadvantage: true, note: "A gale: disadvantage on ranged attacks past 30 ft." };
+  return { disadvantage: true, note: "A gale: disadvantage on ranged weapon attacks." };
 }
 
 // Frigid and hot air are the extreme cold and heat hazards on a long leg.

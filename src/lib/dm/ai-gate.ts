@@ -225,6 +225,9 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
       }
       return { args: rawArguments };
     case "enemy_attack":
+      // No advantage claimed for a creature counts, whatever it names
+      // (first-strike.ts creatureClaim), so there is nothing to ask for.
+      return args.advantage === "advantage" ? { args: rawArguments } : claimSource(args, rawArguments);
     case "request_roll":
       return claimSource(args, rawArguments);
     case "use_spell_slot":

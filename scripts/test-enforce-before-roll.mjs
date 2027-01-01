@@ -190,7 +190,9 @@ await test("Woe at the stop: the goblin's attack waits, and a d6 comes off its r
 await test("Restore Balance at the stop: an attack with advantage is thrown with one d20; one with none costs nothing.", async () => {
   holder(BALANCE());
   assert.equal((await toggle(true)).status, 200);
-  await goblinTurn([modelCall("enemy_attack", { enemyId: goblin.id, targetCharacterId: ally.id, advantage: "advantage", advantageSource: "other", advantageReason: "the goblin stands on higher ground" })]);
+  // The advantage is one the server reads for itself: the ally is down.
+  world.patch(ally.id, { conditions: ["prone"] });
+  await goblinTurn([modelCall("enemy_attack", { enemyId: goblin.id, targetCharacterId: ally.id })]);
   let [stop] = stops();
   assert.equal(stop?.watch.power, "restore_balance");
   world.dice(3, 18);
@@ -199,6 +201,7 @@ await test("Restore Balance at the stop: an attack with advantage is thrown with
   world.clearDice();
   assert.equal(attacks().at(-1).breakdown.natural, 3, "the first d20 alone");
   assert.equal(used("sub_restore_balance"), 1);
+  world.patch(ally.id, { conditions: [] });
   await goblinTurn([modelCall("enemy_attack", { enemyId: goblin.id, targetCharacterId: ally.id })]);
   [stop] = stops();
   assert.ok(stop);
@@ -216,8 +219,9 @@ await test("The GM's use_resource of either once the roll is on record is refuse
     holder(patch);
     const encounter = world.encounter();
     saveEncounter({ ...encounter, turnIndex: encounter.order.findIndex((entry) => entry.enemyId === goblin.id || entry.id === goblin.id), turnBudget: null, reactionsUsed: [], legendary: { ...encounter.legendary, due: [goblin.id], acted: null } });
+    world.patch(ally.id, { conditions: name === "Restore Balance" ? ["prone"] : [] });
     world.dice(15, 3, 1);
-    const swing = await world.invoke("enemy_attack", { enemyId: goblin.id, targetCharacterId: ally.id, advantage: "advantage", advantageSource: "other", advantageReason: "the goblin stands on higher ground" });
+    const swing = await world.invoke("enemy_attack", { enemyId: goblin.id, targetCharacterId: ally.id });
     world.clearDice();
     assert.equal(swing.ok, true, swing.error);
     const out = await world.invoke("use_resource", { characterId: druid.id, resource: name });
@@ -234,6 +238,7 @@ await test("The GM's use_resource of either once the roll is on record is refuse
 
 await test("Out of a fight the toggle holds an ally's check for the druid's Weal; off, it is thrown at once.", async () => {
   await kit.endFight();
+  world.patch(ally.id, { conditions: [] });
   holder(OMEN("weal"));
   assert.equal((await toggle(true)).status, 200);
   assert.equal(world.sheet(druid.id).watchingEncounterId, logic.TABLE_WATCH);

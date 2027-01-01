@@ -48,7 +48,7 @@ export type HandAim = {
   ac?: number;
   cr?: number;
   conditions?: string[];
-  edge?: { cover: 0 | 2 | 5; flanking: boolean; adjacent: boolean; blocked?: boolean; hostileBeside?: boolean; feet?: number; senses?: { attacker: PastSight; target: PastSight } };
+  edge?: { cover: 0 | 2 | 5; flanking: boolean; adjacent: boolean; blocked?: boolean; hostileBeside?: boolean; feet?: number; senses?: { attacker: PastSight; target: PastSight }; gale?: true };
   // Sight as the roll reads it against this creature (PlayerMapView.sight).
   sight?: TargetSight;
   // The attacker's features that give advantage against it (hand-edge.ts).

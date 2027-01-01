@@ -228,6 +228,7 @@ export function enemyStrikesEnemy(
       longRange: mode.longRange,
       distance: spatial.distance,
       outdoorsOnMap: Boolean(attackerPos && targetPos && board?.outdoors),
+      spell: attack.spellAttack === true,
       riders,
     });
     const advantage = odds.advantage;
