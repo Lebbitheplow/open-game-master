@@ -10,7 +10,8 @@
 import type { BattleToken } from "@/lib/battlemap/types";
 import { listEnemies, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { enemyActedThisRound } from "@/lib/dm/can-act";
-import { foeRows } from "@/lib/dm/combatant";
+import { dominatorOf } from "@/lib/dm/combat-sides-logic";
+import { foeRows, sideOf } from "@/lib/dm/combatant";
 import { incapacitatedBy, instancesOf, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { charmedBy } from "@/lib/dm/enemy-profile";
 import { enemyMoveBudget } from "@/lib/dm/enemy-speed";
@@ -74,6 +75,20 @@ export function aimHold(enemy: Held, foe: Held): AimHold {
       swallowerBetween(swallowerIn(enemy.conditions, enemy.conditionMeta), swallowerIn(foe.conditions, foe.conditionMeta), foe.id),
     feared: frightened !== undefined && instancesOf(meta[frightened]).some((instance) => instance.source === foe.id),
   };
+}
+
+// Whether a creature fighting beside the party leaves this foe be when nobody
+// has told it whom to strike: one asleep, knocked out or lying unconscious is
+// no threat, and the party may want them alive. A clerk shot a man asleep
+// from the wizard's spell, whom the party had put to sleep to question (arc
+// run 2027-01-01). The GM still sends a blow at them when a hero asks for it.
+// Not a creature under a Dominate spell, which has no mercy of its own.
+export function leavesBe(encounter: Fight, enemy: EncounterEnemy, foe: Held): boolean {
+  return (
+    foe.conditions.some((entry) => isConditionNamed(entry, "unconscious")) &&
+    dominatorOf(enemy.conditions, enemy.conditionMeta) === null &&
+    sideOf(encounter, "enemy", enemy.id, enemy) === "party"
+  );
 }
 
 // The squares an enemy's next walk allows, from the count its walks use:

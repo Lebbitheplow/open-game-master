@@ -2785,7 +2785,7 @@ function playSkippedEnemyNow(
         if (foe.kind !== "sheet") {
           // One the party has not been shown is not named by a creature
           // fighting for the party: its badge does not mark it either.
-          return foe.side === "foe" && hidden.has(foe.id) ? [] : [foe];
+          return (foe.side === "foe" && hidden.has(foe.id)) || leavesBe(live, enemy, foe.enemy) ? [] : [foe];
         }
         const settled = settleFinding(campaign, live, enemy, foe.sheet);
         if (settled.note) {
@@ -2796,6 +2796,10 @@ function playSkippedEnemyNow(
       });
   // All of them hidden from it: it looks for them (enemy-search-turn.ts).
   const searched = aimable.length ? null : searchTurn(campaign, turn, enemy, name);
+  // Every foe left lies asleep or knocked out: a friend does not finish them.
+  if (!forced && foes.length && foes.every((foe) => foe.kind !== "sheet" && leavesBe(live, enemy, foe.enemy))) {
+    return [...lines, allyHoldsLine(name, "held")];
+  }
   if (searched) {
     return [...lines, searched];
   }

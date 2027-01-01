@@ -29,6 +29,30 @@ const ALLY_LADDER: ReadonlyArray<{ from: number; block: string }> = [
   { from: 1, block: "guard" },
 ];
 
+// Trades nobody fights by. A role that holds one of these words, and no word
+// the bestiary knows as a fighter's, is a person with a commoner's numbers who
+// keeps out of a fight: a customs clerk in the party's boat stood up as a
+// scout with a longbow (arc run 2027-01-01). A role not in this list, in any
+// language, stays on the ladder, so no sellsword is ever sent to the back.
+const PLAIN_TRADES = new Set(
+  "accountant apprentice archivist baker barber barkeep beggar bookkeeper brewer butcher butler carpenter chandler child clerk cobbler cook cooper farmer ferryman fisher fisherman fishmonger fishwife gardener gravedigger grocer groom herald host housekeeper innkeeper jeweler keeper labourer laborer lamplighter laundress librarian maid mason merchant midwife miller musician notary nurse painter pedlar peddler porter potter publican scribe seamstress secretary servant shepherd shopkeeper stablehand stabler steward tailor tavernkeeper teacher tinker trader tutor undertaker valet vintner weaver".split(" "),
+);
+
+// Words that make somebody a fighter whatever else they do for a living, past
+// those the bestiary has.
+const FIGHTING_TRADES = new Set("archer bodyguard duelist fighter hunter marine marksman mercenary pirate raider ranger sellsword soldier swordsman warrior".split(" "));
+// A trait names the trade as it begins: "Customs clerk who keeps the freight".
+const TRADE_LEADS = 3;
+
+// `trait`: where the storyteller writes what somebody does (set_npc has no
+// field for it), read while the record holds no role.
+export function plainTrade(npc: { role: string; trait: string }, fights: (word: string) => boolean): boolean {
+  const wordsOf = (text: string) => textKey(text).split(/[^\p{L}]+/u).filter(Boolean);
+  const said = npc.role.trim() ? wordsOf(npc.role) : wordsOf(npc.trait.split(/[.;]/)[0]);
+  const lead = npc.role.trim() ? said : said.slice(0, TRADE_LEADS);
+  return lead.some((word) => PLAIN_TRADES.has(word)) && !said.some((word) => !PLAIN_TRADES.has(word) && (FIGHTING_TRADES.has(word) || fights(word)));
+}
+
 export function allyBlockAt(level: number): string {
   return (ALLY_LADDER.find((rung) => level >= rung.from) ?? ALLY_LADDER.at(-1)!).block;
 }

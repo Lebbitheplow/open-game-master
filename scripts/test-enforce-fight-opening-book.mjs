@@ -67,5 +67,57 @@ await test("A side caught out by a friend in plain sight is the story's to say",
   assert.deepEqual(surprised(), [foes()[0].id]);
 });
 
+await test("A clerk, a freed prisoner and a charmed man stand there as commoners and keep out of it; a sellsword fights", async () => {
+  const fights = (word) => ["guard", "scout", "knight", "captain"].includes(word);
+  const plain = (role, trait = "") => plainTrade({ role, trait }, fights);
+  for (const role of ["customs clerk", "Clerk", "the ferryman", "apprentice chart-keeper's scribe"]) assert.equal(plain(role), true, role);
+  for (const role of ["sellsword", "captain of the guard", "merchant guard", "", "Söldner", "smuggler"]) assert.equal(plain(role), false, role);
+  // The storyteller writes the trade into the trait, as the run did.
+  for (const trait of ["Customs clerk who keeps the sealed freight; flat, clipped answers", "Retired chart-keeper of thirty-one years; ink-stained fingers"]) assert.equal(plain("", trait), true, trait);
+  for (const trait of ["Scarred smuggler who robbed the clerk.", "Former merchant turned pirate, quick to laugh", "Quiet; watches the door"]) assert.equal(plain("", trait), false, trait);
+  await kit.endFight();
+  for (const [name, trait] of [["Wendel Ash", "Customs clerk, flat answers"], ["Dorn Hale", "A sellsword with one ear"], ["Mildred Pike", "A smuggler, tired of running"]]) {
+    upsertNpc({ campaignId: world.campaignId, name, trait });
+  }
+  state({ name: "Mildred Pike", custody: "captive", heldBy: "Fen" });
+  state({ name: "Mildred Pike", custody: "free" });
+  for (const name of ["Wendel Ash", "Dorn Hale", "Mildred Pike"]) state({ name, withParty: true });
+  await open({ enemies: [{ monster: "guard" }] });
+  const inOrder = (name) => world.encounter().order.some((entry) => entry.enemyId === row(name)?.id);
+  assert.equal(row("Wendel Ash")?.slug, "commoner", JSON.stringify(world.enemies().map((each) => [each.displayName, each.slug])));
+  assert.equal(row("Mildred Pike")?.slug, "commoner");
+  assert.notEqual(row("Dorn Hale")?.slug, "commoner");
+  assert.deepEqual([inOrder("Wendel Ash"), inOrder("Mildred Pike"), inOrder("Dorn Hale")], [false, false, true]);
+  // Charmed in the last fight and brought along, he is a friend for as long as
+  // the spell has him, and no soldier of theirs; free of it he is as before.
+  kit.setEnemy(row("Dorn Hale").id, { conditions: ["charmed"], conditionMeta: { charmed: { source: "Fen", rounds: 600 } } });
+  await open({ enemies: [{ monster: "guard" }] });
+  assert.deepEqual([row("Dorn Hale").conditions, inOrder("Dorn Hale")], [["charmed"], false]);
+  kit.setEnemy(row("Dorn Hale").id, { conditions: [] });
+  await open({ enemies: [{ monster: "guard" }] });
+  assert.equal(inOrder("Dorn Hale"), true);
+});
+
+await test("A friend of the party leaves a man asleep alone when nobody told them otherwise, and takes the one still standing", async () => {
+  const dorn = row("Dorn Hale");
+  const [guard] = foes();
+  const fight = world.encounter();
+  const sleeping = { conditions: ["unconscious"] };
+  assert.equal(leavesBe(fight, dorn, sleeping), true);
+  assert.equal(leavesBe(fight, dorn, { conditions: ["prone"] }), false);
+  assert.equal(leavesBe(fight, guard, sleeping), false, "a foe shows no such mercy to the party");
+  const tools = await import("../src/lib/dm/encounter-tools.ts");
+  const { onPersonsTurn } = await import("../src/lib/dm/invoke.ts");
+  kit.openField();
+  kit.place(dorn.id, 8, 8);
+  kit.place(guard.id, 9, 8);
+  kit.setEnemy(guard.id, { conditions: ["unconscious"], maxHp: 40, currentHp: 40 });
+  const sheets = world.sheets();
+  world.dice(18, 5, 5, 5, 5);
+  onPersonsTurn(world.campaign(), (turn) => tools.autoActSkippedEnemies(world.campaign(), turn, world.encounter(), [dorn.id], sheets, new Map(sheets.map((sheet) => [sheet.id, sheet]))));
+  world.clearDice();
+  assert.equal(kit.enemy(guard.id).currentHp, 40, "Dorn cut a sleeping man");
+});
+
 await finish();
 world.close();
