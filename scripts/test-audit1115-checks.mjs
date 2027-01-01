@@ -428,7 +428,7 @@ await test("K10: Gloves of Thievery add +5 to a Dexterity check to pick a lock, 
   assert.equal(resolved(picker.id, { ...tools, about: "locks" }).expression, "1d20+9", "picking a lock takes the gloves' +5");
   assert.equal(resolved(picker.id, { kind: "ability_check", ability: "str", about: "locks" }).expression, "1d20", "a Strength check on a lock is not a Dexterity check");
   assert.equal(resolved(picker.id, { kind: "skill_check", skill: "sleight_of_hand", about: "locks" }).expression, "1d20+7", "Sleight of Hand to pick a lock takes the +5 once");
-  // The AI GM is asked what a gloved character's Dexterity check is for.
+  // The AI GM's check with thieves' tools that names nothing is a lock's.
   const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
   const { dispatchAdjudication } = await import("../src/lib/dm/invoke-dispatch.ts");
   world.say("player", "I work the lock.", picker);
@@ -436,8 +436,8 @@ await test("K10: Gloves of Thievery add +5 to a Dexterity check to pick a lock, 
   const asked = await dispatchAdjudication("request_roll", JSON.stringify({ ...tools, characterId: picker.id, difficulty: "moderate", reason: "the cell door" }), {
     campaign: world.campaign(), turn: createDmTurn(world.campaignId, []), sheets, sheetsById: new Map(sheets.map((sheet) => [sheet.id, sheet])), realDiceUserIds: new Set(),
   });
-  assert.equal(asked.retry, true, `rolled without asking: ${JSON.stringify(asked).slice(0, 200)}`);
-  assert.match(asked.error, /about: locks, or 'none'/, asked.error);
+  assert.equal(asked.ok, true, asked.error);
+  assert.match(asked.taken, /about locks/, JSON.stringify(asked));
   // The shared check door: the tool's proficiency and the gloves on a lock.
   const { rollCharacterCheck } = await import("../src/lib/dm/contest-roll.ts");
   const { checkSaid } = await import("../src/lib/roll-parts.ts");

@@ -40,6 +40,12 @@ function currentPlace(campaignId: string): PlaceRead | null {
     : null;
 }
 
+// Whether the party is under the sky, a roof or the ground, off the board;
+// null where nothing on record settles it.
+export function placeKindHere(campaignId: string): PlaceKind | null {
+  return placeKindOf(currentPlace(campaignId), campaignLanguage(campaignId));
+}
+
 // Whether the party stands under the open sky: the board's own word, or off
 // it the place's. A place nothing settles counts as outdoors, as the weather
 // on a Perception check reads it (check-tools.ts).
@@ -48,7 +54,7 @@ export function underOpenSky(campaignId: string): boolean {
   if (map) {
     return map.outdoors;
   }
-  const kind = placeKindOf(currentPlace(campaignId), campaignLanguage(campaignId));
+  const kind = placeKindHere(campaignId);
   return kind === "outdoors" || kind === null;
 }
 

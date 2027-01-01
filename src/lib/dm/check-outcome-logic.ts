@@ -151,8 +151,8 @@ export function unnoticedNote(input: { sense: string; dc: number; why: string; m
   return `No one notices ${hidden ?? "it"}: ${input.why}. ${kept} Tell the scene as it looks without ${hidden ? "them" : "it"}. A hero who then searches rolls for it (request_roll ${sense}, DC ${dc})${hidden ? `, and ${hidden} is seen once they act in the open` : ""}.`;
 }
 
-// A check sent with no difficulty cannot fail, and the narrator judged the
-// number as it liked (22 of one campaign's 80 checks). The total is read
+// A card with no DC cannot fail. Every check has one before its dice now
+// (check-memory.ts assumedDc), and only a card dealt before that is read
 // against the ladder, so the telling is held to what it beats.
 export function ladderReading(total: number, shift = 0): string {
   const rungs = DIFFICULTY_TIERS.map((tier) => ({ tier, dc: dcForDifficulty(tier, shift) }));

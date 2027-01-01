@@ -5,7 +5,8 @@
 // dead. There is one now. The model's call differs in three things only:
 // a parked roll remembers the tool call it answers, so the model can be
 // resumed with the result, the refusals are worded for a model, and a field
-// it leaves unnamed that the character's traits would read is asked for.
+// it leaves unnamed that the character's traits would read is taken from the
+// record (roll-fields.ts).
 // A roll an AI GM asked for here is marked so, on its record or on the card
 // dealt for it (`aiAsked` below, which every caller says): the mark is what
 // lets its total pay for a number that GM sends afterwards
@@ -32,14 +33,18 @@ import { LUCK_SPEND } from "@/lib/dm/roll-riders";
 import { foretoldLeft } from "@/lib/dm/foretold-logic";
 import { claimedAdvantage } from "@/lib/dm/pc-attack-options";
 import { giveHelp, rulingOnHelp } from "@/lib/dm/help-claim";
-import { checkTask, ruleDc, settleCheck, takeOverruled, tellRaisedDc } from "@/lib/dm/check-memory";
+import { assumedDc, checkTask, ruleDc, settleCheck, takeOverruled, tellRaisedDc } from "@/lib/dm/check-memory";
 import { alliesNamedIn } from "@/lib/dm/help-claim-logic";
-import { ladderReading, outcomeMeans } from "@/lib/dm/check-outcome-logic";
+import { outcomeMeans } from "@/lib/dm/check-outcome-logic";
 import { countTowardGoal, GOAL_HINT } from "@/lib/dm/scene-goal";
 import { heldHelp } from "@/lib/dm/help-logic";
 import { heldInspiration } from "@/lib/dm/roll-riders";
 import { mergeAdvantage } from "@/lib/dm/condition-logic";
-import { askedFields, unnamedTraitFields } from "@/lib/dm/roll-feature-riders";
+import { handleGroupCheck } from "@/lib/dm/check-tools";
+import { sneakingGroup } from "@/lib/dm/group-sneak";
+import { nameList } from "@/lib/dm/party-split-logic";
+import { fieldsTaken } from "@/lib/dm/roll-fields";
+import { takenNote } from "@/lib/dm/roll-fields-logic";
 import { lightHangsOnSense, senseInLight, senseTaken } from "@/lib/dm/notice-logic";
 import { lightOffers, rollerLight } from "@/lib/dm/place-light";
 import { dimLightSpares } from "@/lib/dm/dim-sight";
@@ -74,12 +79,12 @@ import {
   rollDcFor,
   type RollArgs,
 } from "@/lib/dm/rolls";
-import { saveNamingSkill } from "@/lib/dm/roll-args";
+import { rollMeant, saveNamingSkill } from "@/lib/dm/roll-args";
 import { strictnessShift } from "@/lib/dm/safety-logic";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { moteAfterRoll, moteOf } from "@/lib/dm/authored-mote";
-import { applyRollGates, throwGatedContest } from "@/lib/dm/roll-gates";
+import { applyRollGates, throwGatedContest, tieMeans } from "@/lib/dm/roll-gates";
 import { afterRollDeadline, armAfterRollKeep } from "@/lib/dm/after-roll-timer";
 import { badArguments, invalidArguments, toolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { deedUnasked, swayUnasked } from "@/lib/dm/player-word";
@@ -87,6 +92,8 @@ import { companionCheckRefusal } from "@/lib/dm/companion-question";
 import { deedCheck, swaySkill } from "@/lib/dm/player-word-logic";
 import { rollPetCheck } from "@/lib/dm/pet-check-roll";
 import { rollAbility, rollSkill } from "@/lib/roll-parts";
+
+const skillRowOf = (skill: string | undefined) => findSkill(textKey(skill ?? "").replace(/[\s-]+/g, "_"));
 
 // A roll the model names as a hit die (#932).
 const HIT_DIE = /\bhit[\s-]*di(?:e|ce)\b/i;
@@ -175,7 +182,8 @@ export function handleRequestRoll(
     return invalidArguments(needs, parsed.error, raw);
   }
   // The AI's save that names a skill is that skill's check (roll-args.ts).
-  let args: RollArgs = aiAsked ? saveNamingSkill(parsed.data) : parsed.data;
+  const meant = aiAsked ? rollMeant(saveNamingSkill(parsed.data)) : { args: parsed.data, note: null };
+  let args: RollArgs = meant.args;
   // A hit die is spent, not rolled as a check: a request_roll for one rolled
   // a d20 and healed nobody, and the narration healed the player anyway
   // (#932). Asked before anything is rolled.
@@ -212,6 +220,14 @@ export function handleRequestRoll(
   // dropped in silence, a helped check rolled one d20 and nobody was told
   // (arc run 2026-12-26, F30).
   let claimNote: string | null = null;
+  // What the call left out and the server took from the record, for the answer.
+  const taken: string[] = [];
+  // Inspiration they do not hold buys nothing, and the check is made without
+  // it: the call was sent back for a field no dice turn on.
+  if (aiAsked && args.useInspiration && sheet && !heldInspiration(sheet)) {
+    args = { ...args, useInspiration: undefined };
+    claimNote = `${sheet.name} holds no Inspiration, so this was rolled without it. The GM awards it with set_condition condition "inspiration".`;
+  }
   const claimsHelp = turn.actor === "ai" && args.advantage === "advantage" && args.advantageSource === "help";
   if (turn.actor === "ai" && args.advantage && args.advantage !== "none") {
     if (claimsHelp && (args.kind === "skill_check" || args.kind === "ability_check")) {
@@ -242,8 +258,8 @@ export function handleRequestRoll(
   }
   // What the answer says of a claim or a DC the server set aside, whichever
   // way the roll goes on (thrown here, or dealt to its player).
-  const kept: { dcNote: string | null; senseNote: string | null; againstNote: string | null; rollerNote: string | null } = { dcNote: null, senseNote: null, againstNote: null, rollerNote };
-  const claimFields = () => ({ ...(claimNote ? { advantageNote: claimNote } : {}), ...(kept.dcNote ? { dcNote: kept.dcNote } : {}), ...(kept.senseNote ? { senseNote: kept.senseNote } : {}), ...(kept.againstNote ? { againstNote: kept.againstNote } : {}), ...(kept.rollerNote ? { rollerNote: kept.rollerNote } : {}) });
+  const kept: { dcNote: string | null; senseNote: string | null; againstNote: string | null; rollerNote: string | null; difficultyNote: string | null; formNote: string | null } = { formNote: meant.note, dcNote: null, senseNote: null, againstNote: null, rollerNote, difficultyNote: null };
+  const claimFields = () => ({ ...(claimNote ? { advantageNote: claimNote } : {}), ...(kept.dcNote ? { dcNote: kept.dcNote } : {}), ...(kept.difficultyNote ? { difficultyNote: kept.difficultyNote } : {}), ...(kept.senseNote ? { senseNote: kept.senseNote } : {}), ...(kept.againstNote ? { againstNote: kept.againstNote } : {}), ...(kept.formNote ? { formNote: kept.formNote } : {}), ...(kept.rollerNote ? { rollerNote: kept.rollerNote } : {}), ...(taken.length ? { taken: takenNote(taken) } : {}) });
   // The dead roll nothing: not a check, not a save, not initiative. A pet's
   // check is the pet's roll, its owner only named in characterId.
   if (sheet && !args.petName) {
@@ -318,6 +334,23 @@ export function handleRequestRoll(
   }
   args = gated.args;
   kept.againstNote = gated.note ?? null;
+  // Nobody is quiet for somebody else: one hero's Stealth that is told as
+  // several sneaking is the group's check (group-sneak-logic.ts), and one
+  // that is theirs alone says so.
+  let aloneNote: string | null = null;
+  if (aiAsked && roller && !args.petName && args.kind === "skill_check" && skillRowOf(args.skill)?.id === "stealth" && (getActiveEncounter(campaignId)?.kind ?? "scene") === "scene") {
+    const { group, beside } = sneakingGroup(campaign, turn, roller, sheets, args.reason ?? "");
+    if (group.length > 1) {
+      const { about, creature, terrain, by, seenIn, dc, reason } = args;
+      const spent = args.useInspiration || args.luck ? ` ${roller.name}'s ${args.useInspiration ? "Inspiration" : "luck point"} was not spent.` : "";
+      return {
+        ...handleGroupCheck(campaign, turn, JSON.stringify({ skill: "stealth", characterIds: group.map((sheet) => sheet.id), about, creature, terrain, by, seenIn, dc, reason }), group, sheetsById, gated.opponent),
+        ...claimFields(),
+        groupNote: `${nameList(group.map((sheet) => sheet.name))} sneak together, so this was rolled as their group_check: each rolled their own Stealth, and it holds when at least half make it.${spent}`,
+      };
+    }
+    aloneNote = beside.length ? `This hides ${roller.name} alone. Anyone who goes along rolls their own: group_check with skill stealth and their characterIds.` : null;
+  }
   // A repeated try at the same task keeps the DC it had, unless the call
   // says what made it harder (check-memory.ts): a rite was DC 20 three times
   // and DC 25 on the fourth, once the party had brought what was asked for
@@ -325,9 +358,16 @@ export function handleRequestRoll(
   // and a person at the console rules freely.
   const checked =
     sheet && !args.petName && (args.kind === "skill_check" || args.kind === "ability_check")
-      ? { skill: args.kind === "skill_check" ? (findSkill(textKey(args.skill ?? "").replace(/[\s-]+/g, "_"))?.id ?? null) : null, ability: args.ability ?? null, tool: args.tool ?? null }
+      ? { skill: args.kind === "skill_check" ? (skillRowOf(args.skill)?.id ?? null) : null, ability: args.ability ?? null, tool: args.tool ?? null }
       : null;
   const task = checked && !gated.opponent ? checkTask(campaign, sheets.map((entry) => entry.name), checked, args.reason) : null;
+  // No difficulty sent: the bar stands before the dice are read
+  // (check-memory.ts assumedDc), for a check as for a save.
+  if (aiAsked && sheet && args.dc === undefined && !gated.opponent && (checked || args.kind === "saving_throw")) {
+    const assumed = assumedDc(campaign, task);
+    args = { ...args, dc: assumed.dc };
+    kept.difficultyNote = assumed.note;
+  }
   const dcRuling = task && aiAsked && typeof args.dc === "number" ? ruleDc(campaign, task, args.dc, args.harder) : null;
   if (dcRuling) {
     args = { ...args, dc: dcRuling.dc };
@@ -369,7 +409,7 @@ export function handleRequestRoll(
   // person at the console rolls what they rule.
   if (aiAsked && sheet) {
     const action = fightActionRefusal(
-      { kind: args.kind, skillId: findSkill(textKey(args.skill ?? "").replace(/[\s-]+/g, "_"))?.id ?? null, againstEnemyId: args.againstEnemyId, againstMonster: args.againstMonster },
+      { kind: args.kind, skillId: skillRowOf(args.skill)?.id ?? null, againstEnemyId: args.againstEnemyId, againstMonster: args.againstMonster },
       sheet.name,
       ownTurnOf(getActiveEncounter(campaignId), sheet.id),
     );
@@ -482,17 +522,17 @@ export function handleRequestRoll(
   const extras = sheet
     ? { ...rollExtrasFor(campaign, sheet, args.kind), ...(seenIn ? { light: seenIn } : {}), ...(charmedTarget ? { charmedTarget } : {}), keepHeldDie: canWait || settles }
     : { encumbrance: campaign.gameSettings.variantRules.encumbrance };
-  // A trait of the character's that a field the model left unnamed would
-  // call on (src/lib/dm/roll-about.ts): it names the field, or 'none', before
-  // anything is rolled, so the trait is never lost to an omission.
-  const skillRow = args.kind === "skill_check" ? findSkill(textKey(args.skill ?? "").replace(/[\s-]+/g, "_")) : null;
+  // A trait of the character's may read a field the model left unnamed
+  // (src/lib/dm/roll-about.ts): the server takes it from the record, rolls,
+  // and the answer says what was taken (roll-fields.ts). The roll was sent
+  // back for it, and a ranger's every check took two calls (#4).
+  const skillRow = args.kind === "skill_check" ? skillRowOf(args.skill) : null;
   if (turn.actor === "ai" && sheet) {
-    const asked = unnamedTraitFields(sheet, args);
-    if (asked.length) {
-      return {
-        error: `${sheet.name} holds a trait this roll can call on. Name ${askedFields(asked)}, as the fiction is, and send the roll again. Nothing was rolled.`,
-        retry: true,
-      };
+    const light = "light" in extras ? extras.light : null;
+    const filled = fieldsTaken(campaign, getSheetById(sheet.id) ?? sheet, args, { opponent: gated.opponent, light });
+    if (filled) {
+      args = { ...args, ...(filled.fields as Partial<RollArgs>) };
+      taken.push(...filled.taken);
     }
     // The light they stand in decides a check by sight (SRD 5.1, Vision and
     // Light), which the engine reads only when the call names the sense: a
@@ -500,7 +540,6 @@ export function handleRequestRoll(
     // (finding K08).
     // The light answers it, and the result says what was taken
     // (notice-logic.ts senseInLight).
-    const light = "light" in extras ? extras.light : null;
     if (args.kind === "skill_check" && args.by === undefined && lightHangsOnSense(light, skillRow?.id, Boolean(dimLightSpares(sheet)))) {
       args = { ...args, by: senseInLight(light) };
       kept.senseNote = `${senseTaken(sheet.name, light)}${light === "dark" ? lightOffers(campaignId, sheet) : ""}`;
@@ -593,7 +632,7 @@ export function handleRequestRoll(
     }
     return settleCheck(campaign, turn.id, sheet.id, checked, task, { reason: args.reason ?? "", dc: args.dc, success, total, ...(dcRuling?.raised ? { raisedFrom: dcRuling.raised.from } : {}) });
   };
-  const contestLine = contest ? `${contest.contest.name} rolled ${contest.contest.skill} ${contest.contest.total}; ${contest.contest.answering ? "a tie goes to the character" : "the character must beat it"}.` : null;
+  const contestLine = contest ? `${contest.contest.name} rolled ${contest.contest.skill} ${contest.contest.total}; ${tieMeans(contest.contest)}.` : null;
   // Portent replaces the d20 before it is thrown, so a wizard holding a number
   // decides here: the roll waits unthrown, and the model waits with it. So
   // does a druid's Weal or a sorcerer's Restore Balance on their own roll
@@ -806,10 +845,8 @@ export function handleRequestRoll(
       ...(goal ? { goal: goal.goal, ...(goal.ended ? { goalEnded: goal.ended } : {}) } : {}),
       ...(goalHint ? { goalHint } : {}),
       ...(freeCheck ? { action: freeCheck } : {}),
-      // A check sent with no difficulty cannot fail: the total is read
-      // against the ladder, so the telling is held to what it beats.
-      ...(aiAsked && checked && args.dc === undefined ? { ladder: ladderReading(roll.total, strictnessShift(campaign.gameSettings.gm?.strictness ?? "standard")) } : {}),
       ...(contestLine ? { contest: contestLine } : {}),
+      ...(aloneNote ? { alone: aloneNote } : {}),
       ...(outcome.crit ? { crit: outcome.crit } : {}),
       ...(resolved.conditionNotes ? { conditionEffects: resolved.conditionNotes } : {}),
       ...claimFields(),

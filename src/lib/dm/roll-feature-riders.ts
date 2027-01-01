@@ -70,9 +70,9 @@ export function heldRollKeys(sheet: CharacterSheet): Array<RollKey & { feat?: st
 
 // The fields a model's request_roll leaves unnamed that a trait the roller
 // holds reads, with the values that would answer it (src/lib/srd/roll-keys.ts):
-// the model is asked for them before anything is rolled, so the trait is
-// never lost to an omission. Only the held traits are read, the same ones
-// the riders below apply; a roller who holds none is never asked.
+// the server takes them from the record before anything is rolled
+// (roll-fields.ts). Only the held traits are read, the same ones the riders
+// below apply.
 export function unnamedTraitFields(sheet: CharacterSheet, args: RollArgs): RollGap[] {
   const roll = args.kind === "saving_throw" ? "save" : args.kind === "skill_check" || args.kind === "ability_check" ? "check" : null;
   if (!roll) {
@@ -86,22 +86,6 @@ export function unnamedTraitFields(sheet: CharacterSheet, args: RollArgs): RollG
     { roll, skill: skill?.id, ability: args.ability ?? skill?.ability, proficient: proficientIn(sheet, skill?.id), about: args.about, creature: args.creature, terrain: args.terrain, by: args.by, against: args.against, magical: args.magical, casterType: args.casterType },
     keys,
   );
-}
-
-// The fields an ask names, with the values that would answer them, merged
-// over every roller asked (request_roll, group_check).
-export function askedFields(gaps: RollGap[]): string {
-  const merged = new Map<RollGap["field"], Set<string>>();
-  for (const gap of gaps) {
-    const values = merged.get(gap.field) ?? new Set<string>();
-    gap.values.forEach((value) => values.add(value));
-    merged.set(gap.field, values);
-  }
-  return [...merged]
-    .map(([field, values]) =>
-      field === "magical" ? "magical: true or false" : field === "creature" ? "creature: its type by the rules name, or 'none'" : `${field}: ${[...values].join(", ")}, or 'none'`,
-    )
-    .join("; ");
 }
 
 export type RollFeatureRiders = {

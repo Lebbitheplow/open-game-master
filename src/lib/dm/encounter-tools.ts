@@ -1404,7 +1404,11 @@ function handleEndEncounter(
         note: `The server already ended this fight (${ended.outcome}). Narrate how it ended.`,
       };
     }
-    return { error: "No active encounter: there is no fight to end.", retry: true };
+    // What the AI asks for is already so: told as an answer, not as a mistake
+    // to send again. A person at the console is told there is no fight.
+    return turn.actor === "ai"
+      ? { ok: true, alreadyEnded: true, outcome: ended?.outcome ?? null, note: "No fight is running, so nothing was left to end and nothing changed. Narrate on." }
+      : { error: "No active encounter: there is no fight to end.", retry: true };
   }
   // A refused parse keeps the outcome it can read: one unreadable optional
   // field (reason null, or a list) discarded the readable "victory" beside

@@ -1,3 +1,4 @@
+import { matchGear } from "@/lib/srd/adventuring-gear";
 import { textKey } from "@/lib/language/text-logic";
 import type { EquipmentItem } from "@/lib/schemas/sheet";
 import { matchArmor } from "@/lib/srd/armor";
@@ -6,7 +7,7 @@ import { ITEM_EN_BY_FR } from "@/lib/srd/item-names-fr";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { healsByEntry, healsOf, itemRow, itemTags, type TaggedItem } from "@/lib/srd/item-tags";
 import { magicItemNamed, matchMagicItem } from "@/lib/srd/magic-items";
-import { lineNamed, linesNamed, magicItemBonus, usedAsName, type RowItem } from "@/lib/srd/item-row";
+import { lineNamed, linesNamed, magicItemBonus, rowName, usedAsName, type RowItem } from "@/lib/srd/item-row";
 import type { ItemTag } from "@/lib/schemas/item-tags";
 import { compositeGearNamed } from "@/lib/srd/magic-gear";
 import { gearWeaponFor } from "@/lib/srd/gear-weapons";
@@ -108,6 +109,20 @@ export function itemUseProblem(item: TaggedItem & { attuned?: boolean }): ToolEr
     return { error: "it is kept, not consumed: a wand or staff spends charges on a cast, and worn items work while worn. Narrate its use without use_item.", retry: true };
   }
   return null;
+}
+
+// Plain gear that is used and stays what it was: a rope tied, a crowbar leant
+// on, a drink from a waterskin, a keepsake shown. Nothing of the sheet changes
+// by it, so there is nothing to refuse the storyteller either. A weapon, armor
+// and a thing with magic in it have a tool or a rule of their own to be told.
+export function usedAndKept(item: TaggedItem & { attuned?: boolean }): boolean {
+  // A crowbar is a tool on the gear list as well as a club.
+  const gear = matchGear(rowName(item));
+  if (!itemUseProblem(item) || (matchWeapon(item) && !gear) || matchArmor(item) || matchMagicItem(item) || item.gear?.weapon || item.gear?.armor || item.gear?.magic) {
+    return false;
+  }
+  const tags = itemTags(item);
+  return Boolean(gear) || tags.includes("durable") || tags.includes("water") || isKeepsake(item.name);
 }
 
 // A flask thrown or splashed at a creature in a fight is an attack (SRD 5.1

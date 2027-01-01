@@ -59,6 +59,7 @@ import type { ToolError, ToolResult } from "@/lib/dm/tool-errors";
 import { listedAgainst } from "@/lib/dm/roll-about";
 import { heldSaveTraits } from "@/lib/srd/trait-rules";
 import { unnamedRollKeys } from "@/lib/srd/roll-keys";
+import { magicIn } from "@/lib/dm/roll-fields-logic";
 import { HEALING_POTIONS, hasItemTag, itemRow } from "@/lib/srd/item-tags";
 import { listedItemTags } from "@/lib/schemas/item-tags";
 import { sentItemTags } from "@/lib/dm/item-logic";
@@ -710,13 +711,12 @@ function bind(ctx: GateContext, args: Record<string, unknown>): GateOutcome {
     return { result: AI_BIND_REFUSAL(sheet.name, wanted) };
   }
   // Whether the binding is magic, when a trait of theirs answers it (Gnome
-  // Cunning): asked for rather than guessed (src/lib/dm/roll-about.ts).
+  // Cunning) and the call leaves it out: a charm is, and so is what the
+  // call's own words call one (roll-fields-logic.ts magicIn).
   const against = listedAgainst(wanted);
   const gaps = unnamedRollKeys({ roll: "save", ability, against, magical: args.magical === undefined ? undefined : args.magical === true }, heldSaveTraits(sheet));
-  if (gaps.some((gap) => gap.field === "magical")) {
-    return { result: { error: `${sheet.name} holds a trait that answers a save against magic. Name magical: true or false, as the fiction is, and send the call again. Nothing changed.`, retry: true } };
-  }
-  const save = rollCharacterSave(ctx.campaign, ctx.turn, sheet, ability as SaveAbility, dc, saveSaid("being", conditionUsed(wanted)), { against, ...(args.magical === true ? { magical: true } : {}) });
+  const magical = gaps.some((gap) => gap.field === "magical") ? magicIn(`${args.reason ?? ""} ${args.source ?? ""}`, against) : args.magical === true;
+  const save = rollCharacterSave(ctx.campaign, ctx.turn, sheet, ability as SaveAbility, dc, saveSaid("being", conditionUsed(wanted)), { against, ...(magical ? { magical: true } : {}) });
   if (save.success) {
     return {
       result: { ok: true, name: sheet.name, saved: true, note: `${sheet.name} makes the ${ability.toUpperCase()} save (${save.total} vs DC ${dc}): no ${wanted}.` },

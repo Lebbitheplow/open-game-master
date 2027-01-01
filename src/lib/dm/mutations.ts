@@ -145,7 +145,7 @@ import { subclassSpellsFor } from "@/lib/srd/features";
 import { waypointProperty } from "@/lib/dm/waypoint-logic";
 import { badArguments, invalidArguments, toolError, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { worthProblem } from "@/lib/dm/trade-value";
-import { PLAIN_ITEM_NOTE, coinGrantProblem, findCarriedItem, fittingTags, leftOffNote, notCarried, sentItemTags, srdNameFor } from "@/lib/dm/item-logic";
+import { PLAIN_ITEM_NOTE, coinGrantProblem, findCarriedItem, fittingTags, leftOffNote, notCarried, sentItemTags, srdNameFor, usedAndKept } from "@/lib/dm/item-logic";
 import { lightCarriedLight } from "@/lib/dm/light-timers";
 import { stillToBuy } from "@/lib/dm/purchase-count";
 import { isTableGearName } from "@/lib/db/homebrew";
@@ -1553,6 +1553,13 @@ function dmMutation(
       // (src/lib/dm/object-actions.ts); asked before anything is rolled.
       const objectCharge = prepareUseItem(campaign, sheet, target, itemName);
       if ("error" in objectCharge) {
+        // A rope tied out of a fight is used and still theirs (item-logic.ts
+        // usedAndKept): the AI is told so, not sent back to say it again. In
+        // a fight the use is an action, which take_action spends.
+        const kept = findCarriedItem(sheet.equipment, itemName);
+        if (kept && usedAndKept(kept) && !getActiveEncounter(campaign.id) && getDmTurn(turnId)?.actor === "ai") {
+          return { result: { ok: true, used: kept.name, kept: true, note: `${sheet.name} uses ${kept.name} and keeps it: nothing was spent. Narrate its use; gear like this needs no use_item.` } };
+        }
         return { result: objectCharge };
       }
       // A scroll off the reader's class list stays unread (consumables.ts).

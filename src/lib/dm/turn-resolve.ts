@@ -323,7 +323,9 @@ export async function resolveModelCall(
     if (result.parked) {
       return { [PARKED]: true };
     }
-    return typeof result.total === "number"
+    // A Stealth check made by several answers as their group_check does
+    // (invoke-roll.ts), in its own words.
+    return typeof result.total === "number" && !("passed" in result)
       ? { ...result, note: ROLL_RESULT_NOTE }
       : result;
   }

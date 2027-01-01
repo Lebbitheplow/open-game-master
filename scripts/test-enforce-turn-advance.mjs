@@ -1332,7 +1332,8 @@ await test("The model's end_encounter on a fight the server just ended for a dea
   await tick();
   narrate("The darkness takes them.");
   const late = await endEncounter();
-  assert.match(late.error ?? "", /No active encounter/);
+  assert.equal(late.ok, true, late.error);
+  assert.match(JSON.stringify(late), /No fight is running, so nothing was left to end/);
 });
 
 // Last: it adds the column to the one database every test here shares.

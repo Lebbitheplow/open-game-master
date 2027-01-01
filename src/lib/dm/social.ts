@@ -102,6 +102,17 @@ export function reactionAttitude(rollTotal: number): Attitude {
   return "indifferent";
 }
 
+// What an attitude looks like in the scene that opens with it. A greeting
+// rolled friendly was told as a shut door and an accusation (epic run
+// 2027-01-01, B20): the word alone lost to the wary trait the GM had just
+// written beside it. SRD 5.1 names the three attitudes nowhere, so the words
+// are the table's usual ones.
+export const ATTITUDE_SHOWS: Record<Attitude, string> = {
+  friendly: "They want the party to do well: whatever their manner, they give something the party can use (an answer, a name, a fair price), refuse nothing without offering another way, and open with no accusation.",
+  indifferent: "They neither help nor hinder: they deal fairly, and want a reason before they go out of their way.",
+  hostile: "They work against the party where they can: they refuse, mislead or call others, which is not yet a fight.",
+};
+
 // The social skill each approach rolls.
 export const APPROACH_SKILL: Record<string, "persuasion" | "deception" | "intimidation"> = {
   persuade: "persuasion",

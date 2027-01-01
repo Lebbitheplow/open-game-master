@@ -8,6 +8,7 @@ import { getCheckMemory, setCheckMemory } from "@/lib/db/check-memory";
 import { getDmTurn, type PendingRoll } from "@/lib/db/dm-turns";
 import { insertCampaignMessage, listRecentMessages } from "@/lib/db/messages";
 import { getRoll, type StoredRoll } from "@/lib/db/rolls";
+import { dcForDifficulty } from "@/lib/srd/dc";
 import { listRevelations, listStoryClues } from "@/lib/db/story-clues";
 import { listSheets } from "@/lib/db/sheets";
 import {
@@ -73,6 +74,19 @@ export function ruleDc(campaign: Campaign, task: { key: string; stems: string[] 
   const prior = priorTry(checkMemory(campaign.id), task.key, task.stems);
   const ruling = keptDc(prior, sent, harder);
   return { ...ruling, note: keptDcNote(ruling), repeated: prior !== null };
+}
+
+// The DC of an AI GM's roll that named no difficulty, set before the dice are
+// read: the one the same task stood at, else moderate with the table's
+// strictness. Nine rolls of one campaign named none, and the number was
+// judged after it was seen: a 9 opened one lock and a 14 failed at another.
+export function assumedDc(campaign: Campaign, task: { key: string; stems: string[] } | null): { dc: number; note: string } {
+  const prior = task ? priorTry(checkMemory(campaign.id), task.key, task.stems) : null;
+  if (prior) {
+    return { dc: prior.dc, note: `No difficulty was sent, so it was judged at DC ${prior.dc}, where the same task stood before ("${prior.reason}").` };
+  }
+  const dc = dcForDifficulty("moderate", strictnessShift(campaign.gameSettings.gm?.strictness ?? "standard"));
+  return { dc, note: `No difficulty was sent, so it was judged at moderate (DC ${dc}). Send difficulty next time.` };
 }
 
 // The line the table reads when a task got harder, posted as the roll is made.
@@ -191,6 +205,7 @@ export function ladderOfLanded(pending: Pick<PendingRoll, "campaignId" | "kind" 
   if ((pending.kind !== "skill_check" && pending.kind !== "ability_check") || pending.dc !== null) {
     return null;
   }
+  // Only a card dealt before every check had its DC (assumedDc above).
   return ladderReading(total, strictnessShift(getCampaignById(pending.campaignId)?.gameSettings.gm?.strictness ?? "standard"));
 }
 

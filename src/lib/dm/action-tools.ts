@@ -17,7 +17,7 @@ import { ACTIONS, priceAction, type Price } from "@/lib/dm/action-price";
 import { attacksAllowedFor, budgetFor, storeBudget } from "@/lib/dm/turn-budget";
 import { chargerShove } from "@/lib/dm/ar-wbf-feat-turn";
 import { canAct, canEnemyAct } from "@/lib/dm/can-act";
-import { heldTurnRefusal } from "@/lib/dm/held-turn";
+import { heldTurnRefusal, ownTurnOf } from "@/lib/dm/held-turn";
 import { holdsFeat } from "@/lib/srd/feat-effects";
 import { spendHitDice } from "@/lib/dm/hit-dice";
 import { resolveEnemyRef } from "@/lib/dm/enemy-damage";
@@ -381,10 +381,16 @@ export function handleTakeAction(
     const issue = parsed.error.issues[0];
     return { error: `Invalid arguments: take_action field ${issue.path.join(".")}: ${issue.message}. Nothing was spent.`, retry: true };
   }
-  const args = parsed.data;
+  // A hero's action at an enemy, its id in enemyId with no target named: "Hedda
+  // walks up to the labourer and grapples him" is Hedda's grapple of him. It
+  // was sent back with nothing done (epic run 2027-01-01, S4).
+  // Only on that hero's own turn: on the enemy's, the two ids read the other way.
+  const acting = parsed.data.enemyId?.trim() ? resolveSheetRef(parsed.data.characterId, sheets, sheetsById) : null;
+  const aimed = turn.actor === "ai" && acting && !parsed.data.targetEnemyId?.trim() && !parsed.data.targetCharacterId?.trim() && ownTurnOf(getActiveEncounter(campaign.id), acting.id);
+  const args = aimed ? { ...parsed.data, targetEnemyId: parsed.data.enemyId, enemyId: undefined } : parsed.data;
   // An enemy's action (src/lib/dm/enemy-actions.ts, issue #621). With both
-  // ids, which creature acts is the model's to say, not the server's to
-  // guess.
+  // ids and a target besides, which creature acts is the model's to say, not
+  // the server's to guess.
   if (args.enemyId?.trim()) {
     if (args.characterId?.trim()) {
       return { error: "take_action is one creature's action: characterId for a character or enemyId for an enemy, not both. Drop enemyId for the character's action, or characterId for the enemy's. Nothing was spent.", retry: true };

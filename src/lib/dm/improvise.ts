@@ -29,7 +29,8 @@ import { getBattleMapForEncounter, getTokenByRef, moveToken } from "@/lib/db/bat
 import { sceneSinceSeq } from "@/lib/db/campaigns";
 import { getCurrentLocation } from "@/lib/db/locations";
 import { listDmMessagesSince } from "@/lib/db/messages";
-import { getSheetById, patchSheet } from "@/lib/db/sheets";
+import { getSheetById, listSheets, patchSheet } from "@/lib/db/sheets";
+import { assumedDc, checkTask, ruleDc, settleCheck } from "@/lib/dm/check-memory";
 import type { SaveAbility } from "@/lib/bestiary/statblock";
 import { proneCharge } from "@/lib/battlemap/board-move";
 import { speedToTiles } from "@/lib/battlemap/movement";
@@ -179,6 +180,33 @@ function boardWalk(
   };
 }
 
+// An improvised attempt with no fight running: the character's check against
+// the difficulty sent, or moderate when none was (check-memory.ts assumedDc).
+// Null with no check named, or aimed at somebody, who would resist it.
+function plainCheck(campaign: Campaign, turn: DmTurn, sheet: CharacterSheet, args: ImproviseArgs): ToolResult | null {
+  const check = args.skill ? { skill: args.skill } : args.ability ? { ability: args.ability } : null;
+  if (!check || args.targetEnemyId?.trim()) {
+    return null;
+  }
+  const checked = { skill: args.skill ?? null, ability: args.ability ?? null };
+  const reason = (args.reason ?? "").trim();
+  const task = checkTask(campaign, listSheets(campaign.id).map((entry) => entry.name), checked, reason);
+  const assumed = args.difficulty ? null : assumedDc(campaign, task);
+  const ruling = ruleDc(campaign, task, args.difficulty ? dcForDifficulty(args.difficulty, strictnessShift(campaign.gameSettings.gm?.strictness ?? "standard")) : assumed!.dc, undefined);
+  const mine = rollCharacterCheck(campaign, sheet, { ...check, dc: ruling.dc }, checkSaid("improvise", { named: true }), turn);
+  const success = !mine.autoFailed && mine.total >= ruling.dc;
+  const means = settleCheck(campaign, turn.id, sheet.id, checked, task, { reason, dc: ruling.dc, success, total: mine.total });
+  return {
+    ok: true,
+    action: "A check, with no fight running and no action to spend",
+    check: `${args.skill ? (findSkill(args.skill)?.name ?? args.skill) : ABILITY_NAMES[args.ability!]} ${mine.total} vs DC ${ruling.dc}`,
+    success,
+    ...(assumed ? { difficultyNote: assumed.note } : {}),
+    ...(means ? { means } : {}),
+    note: "Narrate this real result. Out of a fight request_roll makes such a check.",
+  };
+}
+
 export function improviseAction(
   campaign: Campaign,
   turn: DmTurn,
@@ -190,6 +218,14 @@ export function improviseAction(
   sheetsById: Map<string, CharacterSheet>,
   spendAction: () => void,
 ): ToolResult {
+  // Out of a fight the same attempt is a plain check, with no action to spend
+  // and no scene to measure: the AI's is rolled as that, and only a harm or a
+  // hold laid on somebody is a fight's. Sent back for request_roll, the second
+  // call went wrong in its turn (epic run 2027-01-01, S4).
+  const plain = scene && !encounter && !args.condition && !args.damage ? plainCheck(campaign, turn, sheet, args) : null;
+  if (plain) {
+    return plain;
+  }
   if (!encounter) {
     return {
       error: "An improvised action is a fight's: out of one nothing is rationed, so a check is request_roll's. Nothing was spent.",
@@ -244,7 +280,10 @@ export function improviseAction(
     const walkTo = boardWalk(campaign.id, encounter, sheet, scene.released);
     // A thing found on the character's own sheet and nowhere in the scene is
     // in their hands: 0 feet, with no word from the model.
-    const distanceFt = scene.distanceFt ?? (reading.held.length > 0 && reading.shown.length === 0 ? 0 : undefined);
+    // Nor is one asked for when what they hold does the work and the attempt is
+    // aimed at no creature: "lowering the row of bells on his own rope" was
+    // sent back for how far the rope was (epic run 2027-01-01, S4).
+    const distanceFt = scene.distanceFt ?? (reading.held.length > 0 && (reading.shown.length === 0 || !args.targetEnemyId) ? 0 : undefined);
     // Everything the call still lacks, asked at once: one at a time, a call
     // short of a distance, a check and a difficulty was sent back three
     // times, and the turn has four calls.
