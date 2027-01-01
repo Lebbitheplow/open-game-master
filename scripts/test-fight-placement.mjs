@@ -180,6 +180,8 @@ await test("The call as it goes on: what it says itself stands, and one hero hid
   assert.deepEqual(on({ ambush: "party" }, one), { unseen: ["a"] });
   assert.deepEqual(on({ ambush: "party" }, STILL), { ambush: "party" }, "the narrator's word, with nothing read against it");
   assert.deepEqual(on({ ambush: "enemies" }, all), { ambush: "enemies" }, "enemies it has only now thought of");
+  assert.deepEqual(on({ ambush: "enemies" }, read({ feet: 70 })), { distanceFeet: 70 }, "enemies the story has in plain sight, seventy feet off, sprang on nobody");
+  assert.deepEqual(on({ ambush: "enemies", surprised: "party" }, read({ feet: 70 })), { ambush: "enemies", surprised: "party", distanceFeet: 70 });
   assert.deepEqual(on({ surprised: "party" }, read({ sprungOn: true })), { surprised: "party" });
   assert.deepEqual(on({ surprised: "enemies" }, all), { surprised: "enemies", unseen: ["a", "b"] });
   assert.deepEqual(on({}, read({ sprungOn: true, feet: 5 })), { ambush: "enemies", distanceFeet: 5 });

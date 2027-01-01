@@ -338,9 +338,15 @@ export function foeNames(args: Args): Set<string> {
 
 // Who lay in wait, from the call and the words. A side the call names is the
 // narrator's own to say: enemies it has just thought of are in no line yet.
-// But a party with one of it hidden and the others in plain sight is no ambush.
+// But a party with one of it hidden and the others in plain sight is no ambush,
+// and enemies the words already have so many feet off, springing from nowhere,
+// lay in wait for nobody: the call said they did in five openings of forty-nine,
+// and each time the party would have lost its first turn to it.
 function ambushOf(args: Args, opening: Opening): "enemies" | "party" | null {
   const told = args.ambush === "enemies" || args.ambush === "party" ? args.ambush : null;
+  if (told === "enemies" && args.surprised === undefined && !opening.sprungOn && opening.feet !== null) {
+    return null;
+  }
   if (args.surprised === "enemies" || args.surprised === "party" || told === "enemies") {
     return told;
   }
@@ -375,7 +381,7 @@ export function withPlacement(args: Args, placement: Placement, opening: Opening
   const farther = opening.farther.filter((each) => there(each.who));
   return {
     ...rest,
-    ...(ambush ? { ambush } : told !== undefined && told !== "party" ? { ambush: told } : {}),
+    ...(ambush ? { ambush } : told !== undefined && told !== "party" && told !== "enemies" ? { ambush: told } : {}),
     ...(unseen.length ? { unseen } : {}),
     ...(feetOf(args.distanceFeet) === null && opening.feet !== null ? { distanceFeet: opening.feet } : {}),
     ...(farther.length ? { farther } : {}),

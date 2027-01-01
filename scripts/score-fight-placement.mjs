@@ -12,7 +12,7 @@
 //   node scripts/score-fight-placement.mjs --model <name> --url <server>/v1 --label after --out /tmp/placement --runs 3
 //   node scripts/score-fight-placement.mjs --compare /tmp/placement/before.json /tmp/placement/after.json
 //
-//   options: --only <id>    cases whose id holds this
+//   options: --only <id>    cases whose id holds this, or one of several with commas
 //            --set apart    only those with somebody to be elsewhere, or
 //            --set opens    only those told how far off, unseen and where
 //            --context N    the window the prompt packs against, where the
@@ -124,7 +124,7 @@ if (!args.model) {
   console.error("--model is required (or --list, --compare)");
   process.exit(2);
 }
-const cases = (args.set === "opens" ? OPENING_CASES : args.set === "apart" ? PLACEMENT_CASES : CASES).filter((entry) => entry.id.includes(args.only));
+const cases = (args.set === "opens" ? OPENING_CASES : args.set === "apart" ? PLACEMENT_CASES : CASES).filter((entry) => args.only.split(",").some((part) => entry.id.includes(part)));
 if (!cases.length) {
   console.error(`--only ${args.only} matches no case; see --list`);
   process.exit(2);
