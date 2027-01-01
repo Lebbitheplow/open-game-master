@@ -195,21 +195,15 @@ await test("A group check is rolled at once too: the ground is taken for the ran
   assert.equal(plainOnly.taken, undefined);
 });
 
-await test("An advantage claimed with its reason but no source is a circumstance of the story, or the help of the ally it names, and is rolled at once.", async () => {
-  const faces = () => d20Faces(listRecentRolls(world.campaignId, 3).filter((roll) => roll.characterId === plain.id).at(-1)).length;
-  const claim = (more) => ai("request_roll", { kind: "skill_check", characterId: plain.id, skill: "athletics", difficulty: "moderate", advantage: "advantage", reason: "spingere il goblin", ...more }, plain);
+await test("An advantage claimed with its reason but no source is asked where it comes from, never set aside; with source 'other' it stands.", async () => {
+  const asked = await ai("request_roll", { kind: "skill_check", characterId: plain.id, skill: "athletics", difficulty: "moderate", advantage: "advantage", advantageReason: "il goblin è impigliato nella tenda", reason: "spingere il goblin" }, plain);
+  assert.equal(asked.retry, true, "the claim was rolled without its source");
+  assert.match(asked.error, /names no advantageSource/);
   world.dice(3, 18);
-  const ruled = await claim({ advantageReason: "il goblin è impigliato nella tenda" });
+  const ruled = await ai("request_roll", { kind: "skill_check", characterId: plain.id, skill: "athletics", difficulty: "moderate", advantage: "advantage", advantageSource: "other", advantageReason: "il goblin è impigliato nella tenda", reason: "spingere il goblin" }, plain);
   world.clearDice();
   assert.equal(ruled.ok, true, ruled.error);
-  assert.match(ruled.taken, /advantageSource other/);
-  assert.equal(faces(), 2, "the ruling's two d20s");
-  const helped = await claim({ advantageReason: `${gnome.name} pushes beside them` });
-  assert.equal(helped.ok, true, helped.error);
-  assert.match(helped.taken, /advantageSource help/);
-  const sourced = await claim({ advantageSource: "other", advantageReason: "il goblin è impigliato nella tenda" });
-  assert.equal(sourced.taken, undefined);
-  assert.equal(faces(), 2);
+  assert.equal(d20Faces(listRecentRolls(world.campaignId, 3).filter((roll) => roll.characterId === plain.id).at(-1)).length, 2, "the ruling's two d20s");
 });
 
 await test("GAME STATE names the fields a character's traits read, from the same keys the server fills, so a call can name them itself; a character with none gets no line.", () => {

@@ -205,14 +205,11 @@ export function handleRequestRoll(
   // resolved rolled the next check with no disadvantage, and a torch just
   // lit left a check by sight in the dark (play-test 2026-12-19).
   const missing = aiAsked && !args.characterId?.trim() ? alliesNamedIn(args.reason ?? "", sheets) : [];
-  // With one hero at the table there is nobody else a check could be for.
-  const heroes = sheets.filter((entry) => !entry.summon);
-  const only = aiAsked && !args.characterId?.trim() && heroes.length === 1 && canWaitOnRoll(args.kind) && args.kind !== "initiative" ? heroes[0] : null;
-  const opened = resolveSheetRef(args.characterId, sheets, sheetsById) ?? (missing.length === 1 ? missing[0] : only);
+  const opened = resolveSheetRef(args.characterId, sheets, sheetsById) ?? (missing.length === 1 ? missing[0] : null);
   // The storyteller left characterId out, and its reason names one character
   // and no other ("Wren asks the shadow-thing whether ..."): the roll is
   // theirs (arc run 2026-12-28, #76). Two names are not guessed between.
-  const rollerNote = opened && !args.characterId?.trim() ? `characterId was missing: rolled for ${opened.name}, ${missing.length === 1 ? "whom the reason names" : "the only hero here"}.` : null;
+  const rollerNote = opened && !args.characterId?.trim() ? `characterId was missing: rolled for ${opened.name}, whom the reason names.` : null;
   if (opened && rollerNote) {
     args = { ...args, characterId: opened.id };
   }
@@ -225,14 +222,6 @@ export function handleRequestRoll(
   let claimNote: string | null = null;
   // What the call left out and the server took from the record, for the answer.
   const taken: string[] = [];
-  // A claim with its reason and no source is the ally it names helping, else a
-  // circumstance the server cannot see: the roll was sent back to be told
-  // which of the two.
-  if (turn.actor === "ai" && args.advantage && args.advantage !== "none" && args.advantageSource === undefined && args.advantageReason?.trim()) {
-    const byAlly = args.advantage === "advantage" && (args.kind === "skill_check" || args.kind === "ability_check") && alliesNamedIn(args.advantageReason, sheets).some((ally) => ally.id !== sheet?.id);
-    args = { ...args, advantageSource: byAlly ? "help" : "other" };
-    taken.push(`advantageSource ${args.advantageSource}`);
-  }
   // Inspiration they do not hold buys nothing, and the check is made without
   // it: the call was sent back for a field no dice turn on.
   if (aiAsked && args.useInspiration && sheet && !heldInspiration(sheet)) {

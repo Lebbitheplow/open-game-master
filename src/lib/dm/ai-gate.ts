@@ -225,8 +225,8 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
         }
       }
       return { args: rawArguments };
-    // request_roll reads a claim that names no source itself (invoke-roll.ts).
     case "enemy_attack":
+    case "request_roll":
       return claimSource(args, rawArguments);
     case "use_spell_slot":
       return slotCast(ctx, args, rawArguments);

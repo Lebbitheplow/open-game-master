@@ -139,16 +139,17 @@ await test("Hide out of a fight sends the model to one request_roll against the 
   assert.doesNotMatch(answer.result.error ?? "", /check_notice for the watchers/);
 });
 
-await test("A check sent with no characterId is rolled for the only hero at the table, and says so.", async () => {
+await test("A check sent with no characterId is refused with the party named, so the model can send it again and the sneak is rolled.", async () => {
   const blind = call("request_roll", { kind: "skill_check", skill: "stealth", difficulty: "hard", reason: "sneak upstairs" });
-  model.script([reply({ calls: [blind] }), reply({ text: "The stairs creak once, and you freeze until the house falls quiet." })]);
+  model.script([reply({ calls: [blind] }), reply({ calls: [stealth()] }), reply({ text: "The stairs creak once, and you freeze until the house falls quiet." })]);
   model.claims([]);
   const before = rolled();
   await model.turn(world, "Later that night I sneak upstairs.", ash.id, ash.userId);
   const [answer] = model.results(model.requests[1]);
-  assert.equal(answer.result.ok, true, answer.result.error);
-  assert.match(answer.result.rollerNote, /rolled for Ashley\b.*the only hero here/);
-  assert.equal(rolled() - before, 1);
+  assert.match(answer.result.error ?? "", /Ashley \(/, `the refusal did not name who can roll: ${answer.result.error}`);
+  assert.ok(answer.result.error.includes(ash.id));
+  assert.match(answer.result.error, /send it again with their characterId/);
+  assert.ok(rolled() - before >= 1, "the Stealth check sent again was not rolled");
 });
 
 // Issue 1687: "I kill the courier" was told as done with no encounter, no

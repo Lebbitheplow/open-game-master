@@ -56,7 +56,7 @@ async function ai(name, args) {
   return dispatchAdjudication(name, JSON.stringify(args), { campaign: world.campaign(), turn, sheets, sheetsById: new Map(sheets.map((sheet) => [sheet.id, sheet])), realDiceUserIds: new Set(), aiCall: true });
 }
 
-await test("An ability sent as a skill check, a custom check with no dice, and a check with no name on it for the one hero there is, are rolled.", async () => {
+await test("An ability sent as a skill check and a custom check with no dice are rolled.", async () => {
   world.dice(12);
   const bolt = await ai("request_roll", { kind: "skill_check", characterId: hedda.id, ability: "str", difficulty: "moderate", about: "devices", reason: "Hedda jams her crowbar behind the door's bolt and forces it" });
   assert.equal(bolt.total, 16, bolt.error);
@@ -64,11 +64,7 @@ await test("An ability sent as a skill check, a custom check with no dice, and a
   world.dice(14);
   const names = await ai("request_roll", { kind: "custom", characterId: hedda.id, difficulty: "moderate", about: "none", creature: "none", reason: "Hedda says the drowned name to the water, once" });
   assert.deepEqual([names.total, names.dc, names.success], [14, 15, false], JSON.stringify(names));
-  world.dice(10);
-  const alone = await ai("request_roll", { kind: "skill_check", skill: "athletics", difficulty: "easy", reason: "the climb" });
   world.clearDice();
-  assert.equal(alone.ok, true, alone.error);
-  assert.match(alone.rollerNote, /the only hero here/);
 });
 
 await test("Inspiration nobody holds costs the call nothing, and the answer says it was not spent.", async () => {

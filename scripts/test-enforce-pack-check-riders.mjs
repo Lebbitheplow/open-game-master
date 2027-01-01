@@ -179,7 +179,7 @@ await test("A request_roll with the blade carried and no creature named rolls, a
   assert.equal(unnamed.ok, true, unnamed.error);
   assert.match(unnamed.taken, /creature none/);
   assert.notEqual(latestRoll(envoy.id).advantage, "advantage");
-  const named = await ai("request_roll", { kind: "skill_check", characterId: envoy.id, skill: "persuasion", difficulty: "moderate", reason: "talking the next guard round", creature: "humanoid" }, envoy);
+  const named = await ai("request_roll", { kind: "skill_check", characterId: envoy.id, skill: "persuasion", difficulty: "moderate", reason: "talking the guard round", creature: "humanoid" }, envoy);
   assert.equal(named.ok, true, named.error);
   assert.ok((named.conditionEffects ?? []).some((line) => /Glazed Blade/.test(line)), JSON.stringify(named.conditionEffects));
 });
