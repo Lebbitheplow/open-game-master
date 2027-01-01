@@ -1566,7 +1566,10 @@ async function requestCustomMessageNow(
     }
     if (options.slot !== undefined) {
       requestPayload.id_slot = options.slot;
-      if (options.onPromptKept && onDelta) {
+      // Said batch by batch while it reads, which also keeps the call's
+      // silence short: a laptop's graphics take longer over the rules of a
+      // first turn than the whole time a silent backend is given.
+      if (onDelta) {
         requestPayload.return_progress = true;
       }
     }
