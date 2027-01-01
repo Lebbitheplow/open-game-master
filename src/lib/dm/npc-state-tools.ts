@@ -11,6 +11,7 @@ import { publishEncounter } from "@/lib/dm/enemy-damage";
 import { npcArrivesAtFight } from "@/lib/dm/fight-away";
 import { bondsInFight } from "@/lib/dm/turn-seats";
 import {
+  npcIsNow,
   applyNpcStatePatch,
   keptByParty,
   partyFollowers,
@@ -166,7 +167,7 @@ export function handleNpcState(campaign: Campaign, rawArguments: string): ToolRe
     npc: name,
     ...(renameTo ? { formerly: npc.name } : {}),
     state: words || "free and on their feet",
-    note: `${name} is now ${words || "free and on their feet"} on the record; their roster line says so every turn until npc_state changes it.${
+    note: `${name} ${npcIsNow(state)} on the record; their roster line says so every turn until npc_state changes it.${
       strange
         ? ` ${strange} is neither one of the party nor a tracked NPC, so ${name} stays here with them when the party moves; if the party takes ${name} along, send withParty true.`
         : handedOver

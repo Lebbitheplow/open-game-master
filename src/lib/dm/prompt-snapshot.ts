@@ -22,6 +22,8 @@
 //   - after a turn or a warm-up, a first message with no snapshot is saved;
 //   - a server that keeps the slot and still cannot go back to the first
 //     message (below) has it put back after each turn, while the table reads;
+//   - a server that reports it reused nothing between two calls of one turn
+//     has the slot put back before the next (Narrator.lost);
 //   - after a turn the next one's prompt is read ahead as far as it is known
 //     (src/lib/dm/turn-ahead.ts), and for such a server the slot is saved
 //     again when that took much reading, so the file follows the story.
@@ -59,6 +61,7 @@ import { createHash } from "node:crypto";
 import { getAppSetting, setAppSetting } from "@/lib/db/app-settings";
 import { normalizeBaseUrl } from "@/lib/dm/context-probe-logic";
 import {
+  besideSlotFor,
   fileToWrite,
   helperSlotFor,
   slotActionsOffered,
@@ -137,6 +140,14 @@ type Narrator = {
   // Slots whose next first call was sent to a prompt they were believed to
   // hold: what it reuses says whether the server forgot it.
   expected: Set<number>;
+  // Slots whose call was sent to a prompt the server has shown it can go on
+  // from, and how often in this turn it reused none of it all the same. Three
+  // calls of one turn each read 66,000 tokens again, minutes in front of the
+  // players, with the story's file on the disk beside them (full epic run
+  // 2027-01-01, #45): the slot was believed to hold the prompt, so nobody
+  // looked at the file.
+  believed: Set<number>;
+  lost: Map<number, number>;
   // Slots put back to their first message with nothing sent since, and those
   // being put back.
   fresh: Set<number>;
@@ -243,6 +254,8 @@ async function probe(address: NarratorAddress): Promise<Narrator | null> {
     saving: new Set(),
     restored: new Map(),
     expected: new Set(),
+    believed: new Set(),
+    lost: new Map(),
     fresh: new Set(),
     ahead: new Set(),
     refreshing: new Map(),
@@ -272,6 +285,8 @@ async function probe(address: NarratorAddress): Promise<Narrator | null> {
     narrator.helpers.clear();
     narrator.restored.clear();
     narrator.expected.clear();
+    narrator.believed.clear();
+    narrator.lost.clear();
     narrator.fresh.clear();
     narrator.ahead.clear();
   }
@@ -457,6 +472,21 @@ export async function readyPromptHead(
       narrator.expected.add(slot);
     }
   }
+  // Lost once this turn: the story's file holds the state and the transcript,
+  // so it goes back before the next call. The rules' alone would throw away
+  // what the last call has just read, and is worth it only when that was lost
+  // as well.
+  if (check) {
+    narrator.lost.delete(slot);
+  }
+  const losses = narrator.lost.get(slot) ?? 0;
+  if (held === key && losses > 0 && readEntries(narrator).some((entry) => entry.key === story || (losses > 1 && entry.key === key))) {
+    held = null;
+  }
+  narrator.believed.delete(slot);
+  if (held === key && !narrator.expected.has(slot)) {
+    narrator.believed.add(slot);
+  }
   if (held !== key) {
     narrator.ahead.delete(slot);
     const entries = readEntries(narrator);
@@ -506,6 +536,10 @@ export function notePromptReuse(
   }
   if (narrator.expected.delete(slot) && reread) {
     noteForgets(narrator);
+  }
+  if (narrator.believed.delete(slot) && reread && !file) {
+    narrator.lost.set(slot, (narrator.lost.get(slot) ?? 0) + 1);
+    console.warn("[dm] the model server lost the table's prompt between two calls and read all of it again; the saved one is put back before the next");
   }
   // After a read-ahead the slot holds the story, whose checkpoints may no
   // longer reach back to the rules: nothing of it is saved as theirs.
@@ -688,13 +722,23 @@ async function writeSnapshot(narrator: Narrator, slot: number, key: string, made
   }
 }
 
+// Whether two helper calls can run at once without taking a turn's slot, as
+// far as the server has said: one that reported no slots is asked one thing
+// after another.
+export function helperRoom(address: NarratorAddress): boolean {
+  const narrator = knownNarrator(address);
+  return Boolean(narrator && besideSlotFor(narrator.totalSlots, "second") !== null);
+}
+
 // Where a call that is not a table's turn goes on a narrator that keeps
 // snapshots: the slot that holds its first message (a turn's rescue, the
 // guard's rewrite, an out-of-character answer: the turn's own prompt), else
 // the helper slot. On a server with one slot the call takes the turn's, and
 // what that slot held is forgotten, so the next turn restores it. Undefined
 // for any other narrator.
-export function slotForOtherCall(address: NarratorAddress, first: unknown, tools: readonly unknown[] | undefined): number | undefined {
+// `side`: the call belongs to one of two pieces of work that run side by side
+// (side-by-side.ts), which keep to a helper slot each.
+export function slotForOtherCall(address: NarratorAddress, first: unknown, tools: readonly unknown[] | undefined, side: "first" | "second" | null = null): number | undefined {
   const narrator = knownNarrator(address);
   if (!narrator) {
     return undefined;
@@ -715,7 +759,14 @@ export function slotForOtherCall(address: NarratorAddress, first: unknown, tools
     // More tables than slots: their turns are not pinned, nor is this.
     return undefined;
   }
-  const helper = helperSlotFor(narrator.totalSlots, long, narrator.helpers, narrator.actions ? undefined : Math.max(0, ...kept) + 1);
+  const turns = narrator.actions ? undefined : Math.max(0, ...kept) + 1;
+  const own = side ? besideSlotFor(narrator.totalSlots, side, turns) : null;
+  if (own !== null) {
+    // What a reader's instructions left there is gone.
+    narrator.helpers.delete(own);
+    return narrator.actions ? own : unsavedSlot(narrator.totalSlots, own);
+  }
+  const helper = helperSlotFor(narrator.totalSlots, long, narrator.helpers, turns);
   if (helper === null) {
     narrator.holds.clear();
     narrator.fresh.clear();

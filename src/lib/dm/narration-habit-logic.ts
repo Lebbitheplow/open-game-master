@@ -8,7 +8,7 @@
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { QUOTE } from "./quote-logic.ts";
 import { closingQuestion } from "./narration-tidy-logic.ts";
-import { textKey } from "../language/text-logic.ts";
+import { tableLowerCase, textKey } from "../language/text-logic.ts";
 
 // A habit is told by three of the last four replies: a table hears it by the
 // third, and one reply without it does not end it.
@@ -27,7 +27,57 @@ const firstWord = (text: string) => textKey(bare(text)).split(" ")[0] ?? "";
 
 type Habit = { count: number; note: string };
 
-function habitsOf(narrations: readonly string[], language: TableLanguage): Habit[] {
+// A turn of phrase one telling in five leans on is worn out, whatever the last
+// four did: "the worn nub of his pencil" stood in six passages of thirty and
+// never in three running (full epic run 2027-01-01, C15). Read in the telling
+// alone, and never with a name in it: a place is called what it is called.
+const WORN_WINDOW = 20;
+const WORN_IN = 4;
+const WORN_WORDS = [4, 7] as const;
+const WORN_CONTENT = 2;
+const WORN_TOLD = 3;
+const CLAUSE = /[^.!?;:,()\n\u2014\u2013]+/gu;
+
+export function wornPhrases(narrations: readonly string[], language: TableLanguage, stopWords: ReadonlySet<string>): string[] {
+  const told = new Map<string, number>();
+  const recent = narrations.slice(-WORN_WINDOW).map(bare);
+  for (const text of recent) {
+    const here = new Set<string>();
+    for (const clause of text.replace(QUOTE, " . ").match(CLAUSE) ?? []) {
+      const words = clause.match(/[\p{L}\p{N}]+(?:['\u2019-][\p{L}\p{N}]+)*/gu) ?? [];
+      // The first word of a sentence may be anything; a capital past it is a name.
+      const named = words.map((word, at) => at > 0 && /^\p{Lu}/u.test(word));
+      for (let from = 0; from + WORN_WORDS[0] <= words.length; from += 1) {
+        for (let size: number = WORN_WORDS[0]; size <= WORN_WORDS[1] && from + size <= words.length; size += 1) {
+          if (named.slice(from, from + size).some(Boolean)) {
+            break;
+          }
+          const phrase = words.slice(from, from + size).map((word) => tableLowerCase(word, language));
+          if (phrase.filter((word) => !stopWords.has(word)).length >= WORN_CONTENT) {
+            here.add(phrase.join(" "));
+          }
+        }
+      }
+    }
+    for (const phrase of here) {
+      told.set(phrase, (told.get(phrase) ?? 0) + 1);
+    }
+  }
+  const worn: string[] = [];
+  for (const [phrase] of [...told].filter(([, count]) => count >= WORN_IN).sort((a, b) => b[1] - a[1] || b[0].length - a[0].length)) {
+    if (!worn.some((kept) => kept.includes(phrase) || phrase.includes(kept))) {
+      worn.push(phrase);
+    }
+  }
+  return worn.slice(0, WORN_TOLD);
+}
+
+// Who could say a line: the people of the story where the party is. Told of no
+// name, the note had its line given to a player's own hero, or to nobody
+// ("She's not a porter yet.", the same run, C14).
+const speaker = (here: readonly string[]) => (here.length ? here.slice(0, 2).join(" or ") : "");
+
+function habitsOf(narrations: readonly string[], language: TableLanguage, here: readonly string[]): Habit[] {
   const recent = narrations.slice(-WINDOW).map(bare).filter(Boolean);
   const count = (has: (text: string) => boolean) => recent.filter(has).length;
   const opening = recent.length ? firstWord(recent[recent.length - 1]) : "";
@@ -38,11 +88,13 @@ function habitsOf(narrations: readonly string[], language: TableLanguage): Habit
     },
     {
       count: count((text) => !spoken(text)),
-      note: "had almost nobody speak. If anyone is there who can, open on what they say, in their own way of talking.",
+      note: speaker(here)
+        ? `had almost nobody speak. Open on what ${speaker(here)} says, in their own way of talking, and say who speaks. A player's hero is given no line: what they say is the player's.`
+        : "had almost nobody speak. If someone who is no player's hero is there and can, open on what they say, in their own way of talking, and say who speaks.",
     },
     {
       count: opening ? count((text) => firstWord(text) === opening) : 0,
-      note: `nearly all opened on the word "${opening}". Open this one on a spoken line, somebody's name or what they are doing: its first word is not "${opening}".`,
+      note: `nearly all opened on the word "${opening}". Open this one on ${speaker(here) ? `what ${speaker(here)} says or does` : "a sound, a thing in sight or what somebody who is no player's hero does"}, and give no hero a line: its first word is not "${opening}".`,
     },
   ];
   if (language === "english") {
@@ -68,7 +120,14 @@ function habitsOf(narrations: readonly string[], language: TableLanguage): Habit
 // time: told of three at once, a small model writes to the list. They take
 // turns, so that a habit the scene cannot break (nobody is there to speak)
 // never keeps the others from being told.
-export function habitNote(narrations: readonly string[], language: TableLanguage): string {
-  const habits = habitsOf(narrations, language).filter((habit) => habit.count >= HABIT);
+//
+// `here`: the people of the story who are with the party, by name, never a
+// player's hero. `stopWords`: the table language's (language.ts stopWordsFor).
+export function habitNote(narrations: readonly string[], language: TableLanguage, here: readonly string[] = [], stopWords: ReadonlySet<string> = new Set()): string {
+  const habits = habitsOf(narrations, language, here).filter((habit) => habit.count >= HABIT);
+  const worn = stopWords.size ? wornPhrases(narrations, language, stopWords) : [];
+  if (worn.length) {
+    habits.push({ count: HABIT, note: `keep coming back to the same words: ${worn.map((phrase) => `"${phrase}"`).join(", ")}. Use none of them here, nor the same picture in other words.` });
+  }
   return habits.length ? `[Variety] Your last replies ${habits[narrations.length % habits.length].note}` : "";
 }

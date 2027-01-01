@@ -28,6 +28,10 @@ const SPEECH_MARK = /["“”„«»]/;
 // up the camp before you come.*"
 const ITALIC = /^\s*[*_](?![*_])/;
 const OUT_OF_CHARACTER = /^[\s*_(>[]*ooc\b/i;
+const RULING = /^[\s*_]*\((?:ooc|out of character)\b/i;
+
+// The dice a check can be read off, for "on the stealth ladder".
+const SKILLS = "acrobatics|arcana|athletics|deception|history|insight|intimidation|investigation|medicine|nature|perception|performance|persuasion|religion|skill|stealth|survival";
 
 // Each phrasing is one no scene says of itself. "Unrolled" alone is a map on
 // a table, and "the server" may carry a tray: both are held to the words that
@@ -75,6 +79,26 @@ const ENGINE_WORDS = new RegExp(
     // The attitude alone. "His men are hostile to the party and will not open
     // the gate" tells what they do about it.
     "\\b(?:is|are) (?:still )?(?:indifferent|hostile|friendly) to the party(?: as a whole)?(?=\\s*(?:[.!\\u2014\\u2013]|$))",
+    // The next group is from the full epic run of 2027-01-01 (#43), where one
+    // passage in six spoke of the rules. What a hero still has to spend this
+    // turn, which the table's own screen shows:
+    "\\bbonus action\\b",
+    "\\bhas (?:still |only )?(?:(?:his|her|their) movement|movement (?:left|and an? (?:re)?action))\\b",
+    "\\b(?:has|left is) (?:his|her|their) (?:re)?action\\b(?= left| still| and|,|[.!])",
+    "\\baction (?:is|was) spent\\b",
+    "\\baction went into\\b",
+    "\\bspent every die\\b",
+    "\\bno (?:swings?|attacks?|strikes?) left\\b",
+    "['\\u2019]s player still owes\\b",
+    "\\bturn is still (?:his|hers|theirs)\\b",
+    "\\bare (?:all )?held for their turns\\b",
+    "\\breadied (?:trigger|action)\\b",
+    // A check told as a thing of its own, and a die in somebody's hand:
+    `\\b(?:${SKILLS}) check (?:has|had) not (?:yet )?been (?:made|rolled)\\b`,
+    "\\bthe d(?:4|6|8|10|12|20)\\b",
+    // What a failed look means, explained:
+    "^[\\s*_]*(?:that|this|it) (?:is not|isn['\\u2019]t) the same as (?:nothing being|(?:\\p{L}+ ){1,5}being (?:clear|empty|safe|unwatched|there|gone|alone))\\b",
+    "\\ba miss (?:here|there) (?:is not|isn['\\u2019]t|only means|means)\\b",
   ].join("|"),
   "iu",
 );
@@ -84,9 +108,6 @@ const ENGINE_WORDS = new RegExp(
 const SHEET_WORDS = /(?<!\p{L})(?:STR|DEX|CON|INT|WIS|CHA) (?:save|check|saving throw)s?(?!\p{L})|^[\s*_]*The party is split: \p{Lu}/u;
 const isEngineTalk = (text: string) => ENGINE_WORDS.test(text) || SHEET_WORDS.test(text);
 
-// The dice a check can be read off, for "on the stealth ladder".
-const SKILLS = "acrobatics|arcana|athletics|deception|history|insight|intimidation|investigation|medicine|nature|perception|performance|persuasion|religion|skill|stealth|survival";
-
 // Words of the engine's inside a sentence that is otherwise the story's: they
 // go and the sentence stays.
 const TUCKED_IN: readonly [RegExp, string][] = [
@@ -94,6 +115,22 @@ const TUCKED_IN: readonly [RegExp, string][] = [
   [new RegExp(`(?<!\\p{L})at [\\p{L}\\d-]+ on the (?:${SKILLS}) ladder,? `, "giu"), ""],
   // "She is indifferent to them, guarded, and she has no reason yet ..."
   [/(?<!\p{L})(is|are) (?:still )?(?:indifferent|hostile|friendly) to (?:them|you|the party), (?=\p{L}+(?:,| and))/giu, "$1 "],
+  // "his Survival check reads the room like a chart" is the hero reading it.
+  [new RegExp(`(?<!\\p{L})(\\p{Lu}\\p{L}+)['\\u2019]s (?:${SKILLS}) check (?=(?:reads|finds|tells|catches|picks|spots|turns up)(?!\\p{L}))`, "giu"), "$1 "],
+  [new RegExp(`(?<!\\p{L})his (?:${SKILLS}) check (?=(?:reads|finds|tells|catches|picks|spots|turns up)(?!\\p{L}))`, "giu"), "he "],
+  [new RegExp(`(?<!\\p{L})her (?:${SKILLS}) check (?=(?:reads|finds|tells|catches|picks|spots|turns up)(?!\\p{L}))`, "giu"), "she "],
+  // "Fen binds him up with a Medicine check that holds."
+  [new RegExp(` with an? (?:${SKILLS}) check that (?:holds|lands|succeeds)(?!\\p{L})`, "giu"), ""],
+  // "a d6 of luck she can spend when it counts"
+  [/(?<!\p{L})a d(?:6|8|10|12) of (?=\p{L})/giu, "a measure of "],
+  // "there is no sound of oars anywhere, which is not the same as no oars anywhere"
+  [/, which (?:is not|isn['\u2019]t) the same as (?:no|nothing|there being)(?!\p{L})[^.!?\n]*/giu, ""],
+  // "Fen's hand hovers over the axe, but the card names nothing"
+  [/,? (?:but|and) the card names (?:nothing|nobody|no one)(?!\p{L})/giu, ""],
+  // "her Action Surge refilled and her count steady"
+  [/(?<=, )(?:his|her|their) (?:Action Surge|Second Wind|hit dice|spell slots) (?:refilled|restored|back),? (?:and )?/gu, ""],
+  [/(?<!\p{L})Action Surge (?:opens|gives|buys|grants) (?:him |her |them )?(?:a second|another|one more) action, and /gu, ""],
+  [/(?<!\p{L})\p{Lu}\p{L}+ spends (?:his|her|their|a|one|two|three) hit (?:die|dice), and /gu, ""],
 ];
 
 // A clause this long told something before the engine's words began.
@@ -163,8 +200,19 @@ export function withoutEngineTalk(text: string, language: TableLanguage): string
       return paragraph;
     }
     let told = "";
+    // A ruling the GM gives in brackets inside the story is the GM's to give,
+    // in the words of the rules.
+    let ruling = false;
     for (const piece of cutPieces(paragraph, SENTENCE)) {
-      const said = SPEECH_MARK.test(piece.text) ? piece.text : TUCKED_IN.reduce((sentence, [words, left]) => sentence.replace(words, left), piece.text);
+      ruling ||= RULING.test(piece.text);
+      if (ruling) {
+        told += piece.text;
+        ruling = !piece.text.includes(")");
+        continue;
+      }
+      const cut = SPEECH_MARK.test(piece.text) ? piece.text : TUCKED_IN.reduce((sentence, [words, left]) => sentence.replace(words, left), piece.text);
+      // Words that opened the sentence are gone: what follows opens it now.
+      const said = cut !== piece.text && /^\s*\p{Lu}/u.test(piece.text) ? cut.replace(/^(\s*)(\p{Ll})/u, (_, gap: string, letter: string) => gap + letter.toUpperCase()) : cut;
       told += isEngineTalk(said) && !SPEECH_MARK.test(said) ? toldWithout(said) : said;
     }
     if (told === paragraph) {

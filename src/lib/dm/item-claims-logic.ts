@@ -546,13 +546,22 @@ export function foundThing(claim: ItemClaim, carried: ReadonlyArray<{ name: stri
   return { name: "grant_item", args: { characterId: claim.character, items: [{ item: claim.item, ...(claim.qty && claim.qty > 1 ? { qty: claim.qty } : {}) }], reason: "Taken in the story" } };
 }
 
+// Whether a telling is true once these things are on the sheets, so that it
+// stands while the calls are made: all of it but for an amount of coin that is
+// not the amount that moved.
+export function tellingStands(open: readonly ItemClaim[]): boolean {
+  return open.every((claim) => claim.moved === undefined);
+}
+
 // What sends the narrator back, once a turn, for the claims the engine does
-// not settle itself. The reply that told them is withheld and told again from
-// the tools' results, as a spell cast in prose is (slotless-cast-logic.ts);
-// and as with a fight announced in prose (engine-boundary.ts
-// fakeEncounterPrompt) the narrator may answer that nothing changed hands: it
-// alone knows whether the ledger was taken or only held out.
-export function unrecordedItemsPrompt(open: readonly ItemClaim[]): string {
+// not settle itself. Asked for the calls alone where the telling stands (not
+// when it goes back for something else besides, story-round-logic.ts), and
+// else for the moment again from the tools' results, as a spell cast in prose
+// is (slotless-cast-logic.ts). As with a fight announced in prose
+// (engine-boundary.ts fakeEncounterPrompt) the narrator may answer that
+// nothing changed hands: it alone knows whether the ledger was taken or only
+// held out.
+export function unrecordedItemsPrompt(open: readonly ItemClaim[], stands = tellingStands(open)): string {
   // A copy written on a hero's own paper was sent back as that paper
   // changing hands, and granted as "a clean page of paper" (arc run
   // 2026-12-26, F136): the story's finished rite reached a pack as a shop
@@ -568,7 +577,7 @@ ${open
   .slice(0, 6)
   .map((claim) => `- ${claimLine(claim)}`)
   .join("\n")}
-Make each one real with its tool now, then narrate the moment again from the results: grant_item for a thing gained (a gift, loot, something picked up and kept); remove_item for a thing given to someone outside the party, taken or destroyed; handle_item with action hand for a thing passed to a party member; use_item for something eaten, drunk or used up; purchase for a sale or a buy, the goods and the coin in one call (never grant_item or remove_item beside modify_gold); modify_gold when only coins move.${made}${short} If nothing changed hands (it was only offered, shown or asked for), call no tool and give the same narration again.`;
+${stands ? "The table keeps your narration as it is. Make each one real with its tool now and write nothing beside the calls" : "Make each one real with its tool now, then narrate the moment again from the results"}: grant_item for a thing gained (a gift, loot, something picked up and kept); remove_item for a thing given to someone outside the party, taken or destroyed; handle_item with action hand for a thing passed to a party member; use_item for something eaten, drunk or used up; purchase for a sale or a buy, the goods and the coin in one call (never grant_item or remove_item beside modify_gold); modify_gold when only coins move.${made}${short} If nothing changed hands (it was only offered, shown or asked for), call no tool and ${stands ? "tell the moment again so that it says so" : "give the same narration again"}.`;
 }
 
 // The notes a turn leaves the GM for what is still open when it ends, as

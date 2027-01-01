@@ -52,13 +52,13 @@ await test("Two swings: the first result says one attack is left, the second tha
   model.script([reply({ calls: [swing()] }), reply({ text: "The arrow bites into the ogre's thigh, and it bellows loud enough to shake dust from the beams. Sarnivax has one more swing in him this turn." })]);
   const first = await model.turn(world, "I shoot the ogre with my longbow.", sarn.id, sarn.userId);
   const [one] = results(1);
-  assert.match(one.leftThisTurn ?? "", /^Sarnivax has 1 attack left.*30 feet of movement\.$/, JSON.stringify(one));
+  assert.match(one.leftThisTurn ?? "", /^For you, not for the story, .*Sarnivax's turn still allows 1 attack left.*; move 30 ft\. Tell what happened and count nothing\.$/, JSON.stringify(one));
   assert.match(first.content, /one more swing/, "a swing that is still there is still offered");
   world.dice(13, 4);
   model.script([reply({ calls: [swing()] }), reply({ text: "A second shaft opens the ogre's belt and the hide under it, and the thing staggers a pace into the table. Sarnivax has one more swing in him this turn." })]);
   const second = await model.turn(world, "And I shoot the ogre again.", sarn.id, sarn.userId);
   const [two] = results(1);
-  assert.match(two.leftThisTurn ?? "", /no attack left this turn, so offer none/, JSON.stringify(two));
+  assert.match(two.leftThisTurn ?? "", / Offer no attack\./, JSON.stringify(two));
   assert.doesNotMatch(second.content, /one more swing/);
   assert.match(second.content, /staggers a pace into the table\./);
   world.close();
@@ -235,6 +235,19 @@ await test("The notes the server leaves the next turn are no facts of the world 
   const found = JSON.stringify(await handleSearchLore(world.campaignId, JSON.stringify({ query: "lantern" })));
   assert.match(found, /lies about it/);
   assert.doesNotMatch(found, /last narration|does not know Guidance|asks? the keeper/);
+  world.close();
+});
+
+await test("A speech an earlier scene gave comes back from another mouth inside a new paragraph: the table reads the new part alone.", async () => {
+  const { world, heroes: [vesper] } = await table([{ name: "Vesper Ilmarin", class: "wizard", level: 4 }]);
+  const BELLS = "But I'll tell you what I never said to a clerk, because you asked before anyone else did. Those crates the grey coats loaded at the weighbridge, I heard them off the deck before she left.";
+  const turn = async (text, line) => {
+    model.script([reply({ text })]);
+    return (await model.turn(world, line, vesper.id, vesper.userId)).content;
+  };
+  await turn(`The clerk swallows before each sentence, his eyes on the rain. "${BELLS}"`, "I ask the clerk what he heard.");
+  const now = `Bren wipes the rail and does not look up from it. "There's a fisher's wife on the outer moorings who keeps the tide-bell schedule. ${BELLS}" The quay comes up out of the rain behind him.`;
+  assert.equal(await turn(now, "I ask the skipper who knows the bells."), "Bren wipes the rail and does not look up from it. \"There's a fisher's wife on the outer moorings who keeps the tide-bell schedule.\" The quay comes up out of the rain behind him.");
   world.close();
 });
 

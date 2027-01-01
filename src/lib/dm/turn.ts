@@ -42,7 +42,7 @@ import { haltDmTurn } from "@/lib/dm/turn-halt";
 import { assertJobLive, DmJobStopped, jobAbandoned, runInTurnScope, setJobStage } from "@/lib/dm/job-control";
 import { noteTurnCall, turnCallOptions } from "@/lib/dm/turn-fit";
 import { MORE_TOOLS } from "@/lib/dm/tool-profiles";
-import { DECIDE_NOW_NOTE, SMALL_MODEL_REASONING_CHARS } from "@/lib/dm/model-tuning-logic";
+import { DECIDE_NOW_NOTE, REFUSED_THOUGHT_TOKENS, SMALL_MODEL_REASONING_CHARS } from "@/lib/dm/model-tuning-logic";
 import { doneParts } from "@/lib/dm/action-parts-logic";
 import { listRecentMessages, type CampaignMessage } from "@/lib/db/messages";
 import { narrationShown, takeNarrationSeq } from "@/lib/dm/narration-slot";
@@ -126,10 +126,11 @@ import { spokenClaim, type SpokenLine } from "@/lib/dm/speech";
 import { draftSpeech } from "@/lib/dm/draft-speech";
 import { pcLineCuts } from "@/lib/dm/pc-speech-logic";
 import type { ToolResult } from "@/lib/dm/tool-errors";
+import { withoutPlanningOpening } from "@/lib/dm/planning-talk-logic";
 import { undoneLine } from "@/lib/dm/refused-calls-logic";
 import { noteRefusedCalls } from "@/lib/dm/refused-calls";
 import { notePassedOver } from "@/lib/dm/left-out";
-import { calledBy, numbersIn, withKeptDrafts, type SetAsideDraft } from "@/lib/dm/draft-keep-logic";
+import { calledBy, goesOnFrom, numbersIn, withKeptDrafts, type SetAsideDraft } from "@/lib/dm/draft-keep-logic";
 import { clearWatchAnswered, markWatchAnswered } from "@/lib/dm/held-call";
 import { backstopTurn } from "@/lib/dm/backstop-calls";
 import { resumeBackstop } from "@/lib/dm/backstop-resume";
@@ -168,7 +169,7 @@ import { recordDeclaredDeeds, settleStoryMoves } from "@/lib/dm/story-moves-sett
 import { itemsReadable, openItems, readItemMoves, settleItemClaims, standingClaims } from "@/lib/dm/item-claims";
 import { awardAlreadyPaid } from "@/lib/dm/ai-gate";
 import { salesInPieces } from "@/lib/dm/sale-pieces";
-import { coinBesidePurchases, unrecordedItemsPrompt } from "@/lib/dm/item-claims-logic";
+import { coinBesidePurchases, tellingStands, unrecordedItemsPrompt } from "@/lib/dm/item-claims-logic";
 import { type CallReader, handOffsBesideRolls, rollDecides, rollingBeat, type WaitingCall } from "@/lib/dm/roll-decides-logic";
 import { callsAfterRoll, heldForRoll, rollPassed, waitsForRoll } from "@/lib/dm/roll-order-logic";
 import { taskStems } from "@/lib/dm/check-memory-logic";
@@ -411,6 +412,9 @@ const TOLD_FROM_RESULT = new Set(["purchase", "take_rest", "travel", "pass_time"
 // first word (full arc run 2026-12-28, #4).
 const SEEN_REPLY_NOTE =
   "The table has already read what you wrote beside this call. Go on from there: tell what the result adds, and repeat none of it.";
+// The same for a telling that stood while its call was asked for, and could not.
+const UNSEEN_TELLING_NOTE =
+  "Your last telling is withdrawn and the table has not read it: tell the moment again, from what this result says really happened.";
 const UNSEEN_REPLY_NOTE =
   "The table has seen nothing you wrote beside this call: tell the moment again, from what this result says really happened.";
 
@@ -998,6 +1002,9 @@ function skillCalled(made: { name: string; args: Record<string, unknown> }): str
 // Any call after the draft makes it true, so long as none was refused.
 const ANY_CALL = "*";
 const ITEM_TOOLS = ["grant_item", "remove_item", "handle_item", "use_item", "purchase", "modify_gold"] as const;
+// The calls that only write down what a telling already told: answered, they
+// leave nothing new to tell (`booking` in runAdvance).
+const BOOKS_ONLY: ReadonlySet<string> = new Set([...ITEM_TOOLS, "move_party", "update_location", "record_event", "set_npc", "npc_state", "complete_beat", "set_ambience", "request_player_input", "generate_image", "write_campaign_note"]);
 
 async function runAdvance(context: TurnContext, turn: DmTurn) {
   const { campaign, sheets, sheetsById } = context;
@@ -1172,6 +1179,16 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   // gave no narration" (issue 1100). What it claims is still held to the
   // turn's results by the guard below.
   let withheld = null as { narration: string; read: PartRead | null } | null;
+  // A telling sent back only for a call that writes down what it told: a
+  // thing that changed hands, a place reached, a step of the story. It was
+  // true but for that call, so it stays on the table while the call is made,
+  // and the turn ends on it. It used to be taken back and told again: three
+  // in four came back word for word ten seconds later, and the best scene of
+  // the full epic run of 2027-01-01 came back as its last paragraph, for a
+  // strand of sea-rope nobody had granted (#9). `why` is what it is held back
+  // for after all, when the call is refused or the answer is another telling.
+  // `after`: what a reply sent for those calls told beyond it.
+  let booking = null as { narration: string; why: Aside; after?: string } | null;
   // Every draft the turn takes back is set aside with what it was taken back
   // for, and what the final narration does not tell again goes back in front
   // of it when the turn ends (draft-keep-logic.ts): the reply after a
@@ -1196,7 +1213,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       ...(why.deed ? { others: sheets.filter((sheet) => !sheet.isCompanion).map((sheet) => calledBy(sheet.name, true)).filter((word) => word && !ruledFor.includes(word)) } : {}),
       ...(why.beside ? { beside: resolvedBefore ? ("later" as const) : ("first" as const) } : {}),
       mends: why.mends ?? [],
-      from: turn.conversation.length,
+      from: why.from ?? turn.conversation.length,
     });
     if (turn.contextTrace) {
       turn.contextTrace.drafts = setAside;
@@ -1247,6 +1264,16 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         spotlightSet = false;
       }
     }
+  };
+  // A telling that stood while its calls were asked for (`booking`), taken
+  // back after all: off the table's draft too, where it was left.
+  const retractStanding = (stood: { narration: string; why: Aside }) => {
+    const at = turn.narrationParts.length;
+    if (!at || turn.narrationParts[at - 1] !== stood.narration) {
+      return;
+    }
+    holdBack(stood.why);
+    resetDraftIfWithheld(campaignId, turn, stood.narration, at - 1);
   };
   // What the current call streamed to the draft, and how many narration
   // parts the turn held before it. Settled once the call's text is kept or
@@ -1332,19 +1359,28 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // The call that narrates with no tools is told first what the turn was
     // refused and never made good, so it does not tell it as done
     // (refused-calls-logic.ts undoneLine): once, and only on such a turn.
+    let refusedFirst = false;
     if (finalCall && !resolvesCard) {
       const undone = undoneLine(turnCalls(turn.conversation, []), [...sheets, ...(encounterNow ? listEnemies(encounterNow.id).map((enemy) => ({ id: enemy.id, name: enemy.displayName })) : [])]);
       if (undone && !turn.conversation.some((message) => message.role === "user" && message.content === undone)) {
         turn.conversation.push({ role: "user", content: undone });
       }
+      refusedFirst = undone !== null;
     }
     // Fresh reasoning-artifact filter per model call; each call is its own
     // stream. Withheld trailing text is flushed after the call completes.
     const filter = createStreamingArtifactFilter();
     const closers = createOrphanCloserFilter();
     const stream = draftStreamer(campaign, turn);
+    // What is written beside a call asked for alone is not the table's: the
+    // telling it stands under is (`booking`). One that takes that telling's
+    // place is put there whole, when it is known to.
+    const booked = booking;
+    booking = null;
     const batcher = createDeltaBatcher((text) => {
-      shown += stream.push(text);
+      if (!booked) {
+        shown += stream.push(text);
+      }
     });
     // A fight begun after the turn's prompt was built has its rules said once,
     // at the end of the conversation (issue 1401): the rules and the tools at
@@ -1414,6 +1450,10 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // A turn that is only a question to a companion answers without
       // thinking on its first call (src/lib/dm/dialogue-turn-logic.ts).
       thinking: !finalCall && !decidesNow && tuning.thinking && !(turn.callIndex === 0 && !inEncounter && companionQuestionTurn(context, turn)),
+      // Told what it was refused, it has something to work out, and worked it
+      // out in the reply: a short thought takes that, where the server holds
+      // one to its length (planning-talk-logic.ts has what the table read).
+      ...(refusedFirst && !decidesNow && tuning.thinking ? { thinking: true, thinkingTokens: REFUSED_THOUGHT_TOKENS, thinkingWhereHeld: true as const } : {}),
       // A small model's thought is cut and the call asked again without it
       // when it runs long, on a server that sets no budget of its own.
       ...(tuning.briefRules ? { reasoningBudgetChars: SMALL_MODEL_REASONING_CHARS } : {}),
@@ -1518,7 +1558,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
           ". The context window is likely too small for the prompt plus a reply: raise it (OPENAI_COMPAT_CONTEXT) or set DM_LEAN_TOOLS=1.",
       );
     }
-    if (lastReplyEmpty && !finalCall && !emptyRetried) {
+    if (lastReplyEmpty && !finalCall && !emptyRetried && !booked) {
       emptyRetried = true;
       // Cut at the cap mid-thought: asked again at once, without thinking,
       // the note last so what the narrator read still stands before it.
@@ -1732,19 +1772,29 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // own context. The final call's prose was not read above, so its asides
     // are read on their own: it goes to the table as it is.
     const story = withoutOrphanClosers(
-      withoutAsides(prose, read ? claims : finalCall && prose ? await readAsides(campaign, sheets, turn, prose) : [], campaign.gameSettings.tableLanguage),
+      withoutPlanningOpening(withoutAsides(prose, read ? claims : finalCall && prose ? await readAsides(campaign, sheets, turn, prose) : [], campaign.gameSettings.tableLanguage)),
     );
     // Words that only name a tool ("send_whisper" beside that call,
     // Qwen4-35B, issue 1609) are cut from what the table reads when the turn
     // closes. Kept here as the turn's story, they stood in for the narration
     // nobody was then asked for, and the turn ended on the empty-turn line.
-    const narration = withoutToolTalk(story).trim() ? story : "";
+    const told = withoutToolTalk(story).trim() ? story : "";
+    // Sent to write down what the standing telling told, the reply made those
+    // calls and no other: what it says beside them was said already, or goes on
+    // from there (`after` below). A reply of words alone is the telling put right (nothing changed hands,
+    // nobody arrived), and any other call has a result to tell: either way
+    // the telling goes back, and what stands is what follows.
+    const booksOnly = booked !== null && toolCalls.length > 0 && toolCalls.every((toolCall) => BOOKS_ONLY.has(offeredAs(toolCall.name)));
+    if (booked && !booksOnly && (told || toolCalls.length)) {
+      retractStanding(booked);
+    }
+    const narration = booksOnly ? "" : told;
     // Nothing of the story left: the reply was only the model's plan. Beside
     // tool calls nothing of it is kept, and the turn owes the narration of
     // what those calls did (needsFollowUp below); with none, it is sent back
     // once (planNudged). On the final call it is simply not kept.
     const planOnly = Boolean(prose) && !story;
-    const planBesideCalls = planOnly && toolCalls.length > 0 && !finalCall;
+    const planBesideCalls = planOnly && toolCalls.length > 0 && !finalCall && !booksOnly;
     // On the last call the tools never run (toolChoice "none"; a leaked call
     // is dropped), so its prose is the only narration there will be, unless
     // it is an earlier passage said again (issue 942): that is asked for
@@ -1811,6 +1861,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     );
     const worldCalls = runnable.filter((toolCall) => WORLD_RUN_NAMES.has(toolCall.name));
 
+    const rolledBefore = turn.rollIds.length;
     const accepted = new Set<(typeof toolCalls)[number]>();
     // The calls the engine ran and turned down, which tick no waypoint.
     const refused = new Set<(typeof toolCalls)[number]>();
@@ -2107,7 +2158,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       }
       switch (toolCall.name) {
         case "request_player_input":
-          return playerInputResult(spotlightSet, inFight, narrateNow, parseSpotlightSheets(inputCalls.find((call) => call === toolCall)?.rawArguments ?? "", sheets, sheetsById));
+          return playerInputResult(spotlightSet, inFight, narrateNow, parseSpotlightSheets(inputCalls.find((call) => call === toolCall)?.rawArguments ?? "", sheets, sheetsById), unasked !== null);
         case "generate_image":
           return { ok: true, note: "The picture is queued with this turn." };
         case "move_party":
@@ -2166,6 +2217,8 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // Location-only calls with narration already in hand are pure
     // bookkeeping (applied above); the turn can end without another call.
     const needsFollowUp =
+      // Calls asked for alone are answered below, where one refused is seen.
+      booksOnly ||
       // A move kept for its place in the order runs with the engine's calls.
       movesInOrder.size > 0 ||
       rollCalls.length > 0 ||
@@ -2248,6 +2301,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       askedCheckNudged ||= asks.length > 0;
       const unrolled = asks.filter((ask) => !deeds.some((deed) => deed.character === ask.characterId));
       const arrival = open && here && toolsLeft ? unmovedArrival(claims) : null;
+      const across = arrival ? placeAcrossRealms(campaignId, arrival.place) : null;
       const told = open && clockOpen && toolsLeft && turnClockMinutes(campaignId, turn.id) < 60 ? untoldTime(claims) : null;
       const untold = arrival && told?.kind === "elapsed" ? null : told;
       const short = open && hoursPassed && toolsLeft ? toldPastClock(claims, turnClockMinutes(campaignId, turn.id)) : null;
@@ -2256,7 +2310,14 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       return [
         ...deeds.map((deed) => ({ prompt: uncheckedAttemptPrompt(deed), aside: { quotes: [deed.quote], ruledFor: calledAs([], [deed.name]), deed: true } })),
         ...(unrolled.length ? [{ prompt: askedCheckPrompt(unrolled), aside: { ruledFor: calledAs(unrolled.map((check) => check.characterId)), deed: true } }] : []),
-        ...(arrival && here ? [{ prompt: unmovedArrivalPrompt(arrival, here, placeAcrossRealms(campaignId, arrival.place)), aside: { quotes: [arrival.quote], rests: true, mends: ["move_party"] } }] : []),
+        // Another realm is days of travel away: what was told there rests on them.
+        ...(arrival && here
+          ? [{
+              prompt: unmovedArrivalPrompt(arrival, here, across),
+              ...(across ? {} : { standing: unmovedArrivalPrompt(arrival, here, null, true) }),
+              aside: { quotes: [arrival.quote], rests: true, mends: ["move_party"] },
+            }]
+          : []),
         ...(untold ? [{ prompt: untoldTimePrompt(untold), aside: { quotes: [untold.quote], rests: true } }] : []),
         ...(short ? [{ prompt: timeShortPrompt(short), aside: { quotes: [short.quote], rests: true } }] : []),
         ...(misread.length || madeUp.length ? [{ prompt: faithPrompt(faithFaults(misread, madeUp, toolsLeft)), aside: { quotes: faithCuts(misread) } }] : []),
@@ -2351,8 +2412,8 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // narrate the moment.
       if (!finalCall && toolsLeft && !arcNudged && !toolCalls.length && narration && turn.narrationParts[turn.narrationParts.length - 1] === narration && ARC_MARKER.test(prose)) {
         arcNudged = true;
-        // The story it told stands once the calls behind it are made.
-        holdBack({ rests: true, mends: [ANY_CALL] });
+        // The story it told stands while the calls behind it are made.
+        booking = { narration, why: { rests: true, mends: [ANY_CALL], from: turn.conversation.length } };
         turn.conversation.push({ role: "assistant", content: visibleText || "", ...carried });
         turn.conversation.push({ role: "user", content: arcBookkeepingPrompt(prose) });
         saveDmTurn(turn);
@@ -2545,8 +2606,14 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
           : [];
       if (itemsOwed.length) {
         itemNudged = true;
-        // Once the things it moved are on the sheets, all of it was true.
-        faults.push({ prompt: unrecordedItemsPrompt(itemsOwed), aside: { quotes: itemsOwed.map((claim) => claim.quote), mends: ITEM_TOOLS } });
+        // Once the things it moved are on the sheets, all of it was true: it
+        // stands while they are put there. An amount told that is not the
+        // amount that moved is told again.
+        faults.push({
+          prompt: unrecordedItemsPrompt(itemsOwed, false),
+          ...(tellingStands(itemsOwed) ? { standing: unrecordedItemsPrompt(itemsOwed) } : {}),
+          aside: { quotes: itemsOwed.map((claim) => claim.quote), mends: ITEM_TOOLS },
+        });
       }
       // A post the telling passes over: three wrote a line each, one was
       // rolled for and told, and the two who had spoken were never answered
@@ -2565,7 +2632,12 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         storyNudged = true;
         // Words spoken before the party set out are answered before it does.
         const setOut = movedParty(turn.conversation, toolCalls);
-        if (faults.length) {
+        // True but for its call, and nothing else owed: it stays on the table
+        // while that call is made (`booking`).
+        const standing = faults.length === 1 && !passedOver.length ? faults[0].standing : undefined;
+        if (standing) {
+          booking = { narration, why: { ...faults[0].aside, from: turn.conversation.length } };
+        } else if (faults.length) {
           // Held back as every correction's reply is: the model is asked to
           // tell it again, so when nothing follows it is still the turn's story.
           holdBack(mergedAside(faults));
@@ -2582,7 +2654,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         }
         turn.conversation.push({
           role: "user",
-          content: oneCorrection([...faults.map((fault) => fault.prompt), ...(passedOver.length ? [leftOutPrompt(passedOver, setOut, faults.length > 0)] : [])]),
+          content: oneCorrection([...faults.map((fault) => standing ?? fault.prompt), ...(passedOver.length ? [leftOutPrompt(passedOver, setOut, faults.length > 0)] : [])]),
         });
         saveDmTurn(turn);
         continue;
@@ -2934,6 +3006,34 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     const ran = toolCalls.slice(0, ranCalls).map((call) => credited.get(call) ?? call);
     await tickWaypointsFromCalls(campaignId, ran, { enemyNames: foesBefore, accepted, refused });
     settleEarlyTicks(campaignId, beatBefore, ran, { enemyNames: foesBefore, accepted, refused });
+
+    if (booked && booksOnly) {
+      const after = [booked.after, goesOnFrom(`${booked.narration}\n\n${booked.after ?? ""}`, told, numbersIn(turn.conversation.flatMap((message) => (message.role === "tool" && typeof message.content === "string" ? [message.content] : []))))].filter(Boolean).join("\n\n");
+      // Every call was carried out and nothing else came of them: no dice, no
+      // fight, nobody's card. The telling that stands is the turn's.
+      if (!refused.size && !parkedAny && turn.rollIds.length === rolledBefore && Boolean(getActiveEncounter(campaignId)) === inEncounter) {
+        if (after) {
+          turn.narrationParts.push(after);
+          if (read) {
+            partReads.set(after, read);
+          }
+        }
+        saveDmTurn(turn);
+        break;
+      }
+      const answers = turn.conversation.slice(-toolCalls.length).map((message) => (message.role === "tool" && typeof message.content === "string" ? argsObject(message.content) : {}));
+      if (!parkedAny && turn.callIndex < MAX_MODEL_CALLS - 1 && answers.every((answer) => typeof answer.error !== "string" || answer.retry === true)) {
+        // A slip in the call itself is sent again, and the telling waits for it.
+        booking = { ...booked, ...(after ? { after } : {}) };
+      } else {
+        // Turned down, or with a result of its own: told again from that.
+        retractStanding(booked);
+        const last = turn.conversation[turn.conversation.length - 1];
+        if (last?.role === "tool" && typeof last.content === "string") {
+          last.content = JSON.stringify({ ...argsObject(last.content), table: UNSEEN_TELLING_NOTE });
+        }
+      }
+    }
 
     if (parkedAny) {
       // Park: the queue job ends here. Submissions resume the turn.

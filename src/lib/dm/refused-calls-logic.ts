@@ -195,9 +195,9 @@ export function undoneLine(calls: readonly AnsweredCall[], known: readonly Named
   const faults = undone.filter((entry) => entry.fault).length;
   const how =
     faults === undone.length
-      ? `Nothing of it was tried in the story: the call was at fault, not the character, and nothing was spent. Never tell ${these} as an attempt that failed, and invent no reason it did not work. Narrate what did happen in the story's own words, and leave this for the character still to do.`
+      ? `Nothing of it was tried in the story: the call was at fault, not the character, and nothing was spent. Never tell ${these} as an attempt that failed, and invent no reason it did not work. Narrate what did happen in the story's own words and pass over the rest: the story never says that something is still to do, still owed or not yet done.`
       : `${faults ? "A call that was only at fault was never tried: never tell it as an attempt that failed. " : ""}Narrate what did happen, and what stopped this if the table should know, in the story's own words.`;
-  return `[System] ${UNDONE_OPENING} (the call was refused): ${undone.map((entry) => toldAs(entry)).join("; ")}. Do not narrate ${these} as done or as having any effect. ${how} Say nothing of calls, refusals or the game's bookkeeping.`;
+  return `[System] ${UNDONE_OPENING} (the call was refused): ${undone.map((entry) => toldAs(entry)).join("; ")}. Do not narrate ${these} as done or as having any effect. ${how} No call can be sent or sent again now: write the story from its first word, with no plan, and nothing of calls, refusals or the game's bookkeeping.`;
 }
 
 // The same, as the one note the GM reads on the next turn and in an

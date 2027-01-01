@@ -207,6 +207,14 @@ export type ChatRequestOptions = {
   // Ollama has no budget of its own, and Qwen3.5 9B there thought 18,700
   // characters to the reply cap and wrote nothing.
   reasoningBudgetChars?: number;
+  // The most tokens this call may think, below what the admin's budget allows:
+  // held by the server where it takes a budget, by this app's own cut on any
+  // other local backend.
+  thinkingTokens?: number;
+  // `thinking` only where the server holds the thought to that length and
+  // goes on to the answer in the same call; anywhere else without, since a
+  // thought cut from here is a call asked twice.
+  thinkingWhereHeld?: true;
   // The second ask of a call whose thought was cut: it is not cut again.
   decidesNow?: true;
   // The most this call's reply may run to: what the window leaves after the
@@ -1085,7 +1093,8 @@ function reasoningCap(options: ChatRequestOptions, local: boolean): number | und
   if (options.decidesNow) {
     return undefined;
   }
-  return options.reasoningBudgetChars ?? (local ? thinkingBudgetChars(serverEnv("DM_THINKING_BUDGET")) || undefined : undefined);
+  const held = local ? thinkingBudgetChars(serverEnv("DM_THINKING_BUDGET"), options.thinkingTokens) || undefined : undefined;
+  return options.reasoningBudgetChars === undefined ? held : Math.min(options.reasoningBudgetChars, held ?? options.reasoningBudgetChars);
 }
 
 // A reply that arrived whole cannot be stopped early, but one that may only
@@ -1345,8 +1354,9 @@ async function requestCustomMessageNow(
   model: string,
   apiKey: string,
   messages: ChatMessage[],
-  options: ChatRequestOptions = {},
+  asked: ChatRequestOptions = {},
 ): Promise<UpstreamResult> {
+  let options = asked;
   const { tools, toolChoice, temperature, onDelta } = options;
   const trimmedBase = (baseUrl || "").trim();
 
@@ -1417,6 +1427,9 @@ async function requestCustomMessageNow(
   const routeKey = contextCacheKey(trimmedBase, resolvedModel);
   const route: OpenAiToolRoute = learnedToolRoutes.get(routeKey) ?? "chat";
   const viaResponses = route === "responses";
+  if (options.thinkingWhereHeld && !(caps.allowTemplateKwargs && reasoningKnobs.get(routeKey) === "switch")) {
+    options = { ...options, thinking: false };
+  }
   const dropped = new Set([
     ...(rememberedDrops.get(routeKey) ?? []),
     ...(options.dropParams ?? []),
@@ -1459,7 +1472,7 @@ async function requestCustomMessageNow(
   });
   const facts = templateFacts.get(routeKey);
   const steadyThinking = Boolean(tools?.length) && facts?.thinkingLeads === true;
-  const thinkingBudget = options.thinking === true ? thinkingBudgetTokens(serverEnv("DM_THINKING_BUDGET")) : 0;
+  const thinkingBudget = options.thinking === true ? thinkingBudgetTokens(serverEnv("DM_THINKING_BUDGET"), options.thinkingTokens) : 0;
   const requestPayload: Record<string, unknown> = viaResponses
     ? responsesPayload({
         model: resolvedModel,
@@ -2002,7 +2015,7 @@ async function requestLocalMessageNow(
   // this spends most of the token budget on a hidden channel before any
   // story text. A model with no thinking channel refuses the field, and the
   // retry sends none (omitThink).
-  const think = options.omitThink ? null : options.thinking === true;
+  const think = options.omitThink ? null : options.thinking === true && !options.thinkingWhereHeld;
   const baseUrl = serverEnv("OLLAMA_BASE_URL", "http://127.0.0.1:11434").replace(/\/$/, "");
   // A blank setting runs the one chat model Ollama has, when it has exactly
   // one; the model's own window is learned before the prompt is packed.

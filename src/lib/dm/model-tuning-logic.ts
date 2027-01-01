@@ -82,15 +82,25 @@ export const THINKING_BUDGET_TOKENS = 4_096;
 // takes the budget always acts first.
 const THINKING_CHARS_PER_TOKEN = 5;
 
-export function thinkingBudgetTokens(value: string | undefined): number {
+// `most`: what one call may think at the most, whatever the host allows.
+export function thinkingBudgetTokens(value: string | undefined, most?: number): number {
   const raw = (value ?? "").trim();
   const asked = raw ? Number(raw) : Number.NaN;
-  return Number.isFinite(asked) && asked >= 0 ? Math.floor(asked) : THINKING_BUDGET_TOKENS;
+  const budget = Number.isFinite(asked) && asked >= 0 ? Math.floor(asked) : THINKING_BUDGET_TOKENS;
+  return most === undefined ? budget : budget > 0 ? Math.min(budget, most) : most;
 }
 
-export function thinkingBudgetChars(value: string | undefined): number {
-  return thinkingBudgetTokens(value) * THINKING_CHARS_PER_TOKEN;
+export function thinkingBudgetChars(value: string | undefined, most?: number): number {
+  return thinkingBudgetTokens(value, most) * THINKING_CHARS_PER_TOKEN;
 }
+
+// The thought of a turn's last call when the turn was refused something, and of
+// an out-of-character answer. The first is over in seconds and keeps the plan
+// out of the story; the second ran to 15,720 characters for a question about
+// one line of a sheet, and the next timed out after three minutes (full
+// campaign of 2027-01-01).
+export const REFUSED_THOUGHT_TOKENS = 300;
+export const ANSWER_THOUGHT_TOKENS = 500;
 
 // What a server that takes a thinking budget writes at the end of a thought
 // it cuts (llama-server's reasoning_budget_message): the model's own words,

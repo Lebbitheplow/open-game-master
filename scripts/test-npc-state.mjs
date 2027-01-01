@@ -26,6 +26,13 @@ const sheetOf = (name) => getNpcByName(world.campaignId, name).state;
 
 // ---- Pure rules ----------------------------------------------------------
 
+await test("what somebody carries is told as what they carry, never as what they are (full epic run 2027-01-01)", () => {
+  const carrying = { ...logic.DEFAULT_NPC_STATE, carries: ["the sealed ledger", "a brass whistle"] };
+  assert.equal(logic.npcIsNow(carrying), "is now free and on their feet and carries the sealed ledger; a brass whistle");
+  assert.equal(logic.npcIsNow({ ...carrying, condition: "wounded" }), "is now wounded and carries the sealed ledger; a brass whistle");
+  assert.equal(logic.npcIsNow(logic.DEFAULT_NPC_STATE), "is now free and on their feet");
+});
+
 await test("a row written before the sheet reads as free, unbound and standing", () => {
   for (const raw of ["", null, undefined, "not json", "[]", '{"custody":"sideways"}']) {
     assert.deepEqual(logic.parseNpcState(raw), logic.DEFAULT_NPC_STATE);

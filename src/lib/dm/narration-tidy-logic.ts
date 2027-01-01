@@ -7,6 +7,7 @@
 import { namesPattern, textKey } from "../language/text-logic.ts";
 import { withoutOocLabels } from "./ooc-question.ts";
 import { withoutEngineTalk } from "./engine-talk-logic.ts";
+import { withoutPlanningOpening } from "./planning-talk-logic.ts";
 import { cutPieces, emphasisSpans, enoughLeft, QUOTE, quotedText, setPiece, speechMarkLeft, UNSPOKEN_MARKS, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
 import { ARC_MARKER, DM_TOOL_NAME_PATTERN, withoutRollMarkers, withoutWithdrawnPassage } from "./tool-text.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
@@ -19,7 +20,7 @@ const MIN_REPEAT_CHARS = 30;
 // English one, and so does the « of a line set »…«. A French line closes on
 // a » after a space (« Bien. »), unless a word follows it at once: that » opens
 // the next line set the German way.
-const SENTENCE = /[^.!?\n]+(?:[.!?]+(?:["'”’“«)\]]|[ \u00a0\u202f]»(?![\p{L}\p{N}]))*)?\s*|\s+/gu;
+export const SENTENCE = /[^.!?\n]+(?:[.!?]+(?:["'”’“«)\]]|[ \u00a0\u202f]»(?![\p{L}\p{N}]))*)?\s*|\s+/gu;
 
 const sentencesToCut = (text: string): string[] => {
   const pieces = cutPieces(text, SENTENCE).map((piece) => piece.text);
@@ -108,7 +109,10 @@ const TOOL_NAME = new RegExp(`\\b(?:${DM_TOOL_NAME_PATTERN.split("|").filter((na
 const SELF_TALK =
   /\b(?:we|i)\s+(?:now\s+)?(?:should|need\s+to|must|have\s+to|will|can|could)\s+(?:now\s+|then\s+|just\s+)?narrate\b|\b(?:now|next|let'?s|let\s+us|time\s+to)\s+narrate\b|\bwe\s+have\s+the\s+[a-z_ ]{0,30}\bresult\b|\bthe\s+tool\s+(?:call|result)s?\b/i;
 
-export function withoutToolTalk(text: string): string {
+export function withoutToolTalk(told: string): string {
+  // A whole opening of it goes first: cut sentence by sentence it left the
+  // plan standing with holes in it (planning-talk-logic.ts).
+  const text = withoutPlanningOpening(told);
   const talk = (piece: string) => TOOL_NAME.test(piece) || ARC_MARKER.test(piece) || SELF_TALK.test(piece);
   if (!talk(text)) {
     return text;
@@ -634,7 +638,7 @@ export function freshPartOfRepeat(text: string, earlier: readonly string[]): str
 // How many of the GM's newest passages a reply is held against.
 export const REPEAT_LOOKBACK = 8;
 
-const WORD = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
+export const WORD = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
 
 // The sentences of a passage long enough to count as told again, as their
 // words.
@@ -648,7 +652,7 @@ function longSentences(text: string): string[][] {
 // dead bandit, your breath pluming in the cold air." after "You stand over
 // the dead Sentry, ...". Most of the longer one's words, counted with their
 // repeats: `share` of them.
-function sameSentence(now: readonly string[], before: readonly string[], share = 0.85): boolean {
+export function sameSentence(now: readonly string[], before: readonly string[], share = 0.85): boolean {
   const longer = Math.max(now.length, before.length);
   if (Math.min(now.length, before.length) < 6) {
     return now.join(" ") === before.join(" ");
@@ -800,7 +804,7 @@ export function withoutRepeatedParagraphs(parts: readonly string[], earlier: rea
 // marked sentences so it knows which ones.
 export function arcBookkeepingPrompt(text: string): string {
   const marked = (text.match(/[^.!?\n]+[.!?]*/g) ?? []).map((piece) => piece.trim()).filter((piece) => ARC_MARKER.test(piece));
-  return `[System] That reply wrote the story arc's bookkeeping into the story (${marked.map((piece) => `"${piece}"`).join(", ")}). The table never reads it, and it changes nothing: a waypoint is ticked only by the call that does what it names (grant_item for a thing gained, move_party for a place reached, set_npc or npc_reaction for a person met, end_encounter for a fight won), with that step's number as \`waypoint\`, and a beat ends only with complete_beat. Make the calls this moment needs, then narrate it to the players without any marker.`;
+  return `[System] That reply wrote the story arc's bookkeeping into the story (${marked.map((piece) => `"${piece}"`).join(", ")}). The table never reads it, and it changes nothing: a waypoint is ticked only by the call that does what it names (grant_item for a thing gained, move_party for a place reached, set_npc or npc_reaction for a person met, end_encounter for a fight won), with that step's number as \`waypoint\`, and a beat ends only with complete_beat. Make the calls this moment needs and write nothing beside them: the table keeps the rest of that reply as the story.`;
 }
 
 // The players' newest lines may be a question as well as a move: a table

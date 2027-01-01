@@ -19,11 +19,14 @@
 // none of it is kept.
 // `beside`: it stood beside dice or a call the engine turned down. `deed`:
 // one hero's deed told with nothing behind it, so only what plainly belongs
-// to another hero is kept.
-export type Aside = { quotes?: readonly string[]; rests?: boolean; ruledFor?: readonly string[]; mends?: readonly string[]; premised?: boolean; beside?: boolean; deed?: boolean };
+// to another hero is kept. `from`: where the turn's conversation stood when it
+// was sent back, for a telling that stood while its calls were made.
+export type Aside = { quotes?: readonly string[]; rests?: boolean; ruledFor?: readonly string[]; mends?: readonly string[]; premised?: boolean; beside?: boolean; deed?: boolean; from?: number };
 
 // One fault of a telling: what goes back for it and how its draft is kept.
-export type StoryFault = { prompt: string; aside: Aside };
+// `standing`: what goes back instead when the telling is true but for a call
+// that writes it down and has no other fault, so it stays on the table.
+export type StoryFault = { prompt: string; standing?: string; aside: Aside };
 
 const union = (lists: ReadonlyArray<readonly string[] | undefined>) => [...new Set(lists.flatMap((list) => list ?? []))];
 

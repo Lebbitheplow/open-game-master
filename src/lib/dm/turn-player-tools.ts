@@ -175,6 +175,8 @@ export function playerInputResult(
   inFight: boolean,
   narrateNow: boolean | "after",
   named: SpotlightNamed | null = null,
+  // The question went back with the passage beside it, which a check held.
+  takenBack = false,
 ): { ok: boolean; note: string } {
   const stop = !narrateNow
     ? ""
@@ -190,6 +192,14 @@ export function playerInputResult(
     return {
       ok: true,
       note: `The initiative order keeps the floor and nobody sees this prompt: put the question in your narration.${stop}`,
+    };
+  }
+  // Told that nobody was named where four were, a model dropped its question
+  // and the turn ended asking nothing (full epic run 2027-01-01, A7).
+  if (takenBack && named?.sheets.length) {
+    return {
+      ok: false,
+      note: `Nobody has read this question: it went back with the passage beside it, which is to be put right first. ${named.sheets.map((sheet) => sheet.name).join(" and ")} ${named.sheets.length > 1 ? "were" : "was"} named rightly. Ask it again beside the corrected passage.${stop}`,
     };
   }
   return {

@@ -875,6 +875,19 @@ const lastCalls = (n) =>
   assert.equal(free.reasoning_budget_tokens, undefined, "no cap was asked for");
   assert.equal(free.reasoning_budget_message, undefined);
   delete process.env.DM_THINKING_BUDGET;
+  // A call may ask for less, and a short thought is had only where the server
+  // holds it to its length: anywhere else the call goes without one.
+  const short = { tools, toolChoice: "none", thinking: true, thinkingTokens: 300 };
+  assert.equal((await ask("leads", short)).reasoning_budget_tokens, 300, "the call's own cap was not sent");
+  process.env.DM_THINKING_BUDGET = "0";
+  assert.equal((await ask("leads", short)).reasoning_budget_tokens, 300, "a host with no cap has no short thought either");
+  process.env.DM_THINKING_BUDGET = "128";
+  assert.equal((await ask("leads", short)).reasoning_budget_tokens, 128, "the host's own cap is the lower");
+  delete process.env.DM_THINKING_BUDGET;
+  const held = { ...short, thinkingWhereHeld: true };
+  const heldHere = await ask("tail", held);
+  assert.deepEqual([heldHere.chat_template_kwargs.enable_thinking, heldHere.reasoning_budget_tokens], [true, 300]);
+  assert.equal((await ask("effort", held)).chat_template_kwargs.enable_thinking, false, "a thought nobody can hold to its length was asked for");
   // A template that thinks by effort is held by its effort: the budget its
   // server was started with is not replaced.
   const byEffort = await ask("effort", { tools, toolChoice: "auto", thinking: true });
