@@ -87,6 +87,10 @@ const scenario = {
       await eventually(() => note.isVisible(), { label: "what an enemy link does" });
       check(/The game reads this: The River Crown counts them an enemy/.test(await note.innerText()) && /outlawed where the ruler openly counts it an enemy/.test(await note.innerText()), `the note says what the tie does (${await note.innerText()})`);
       check(!/hidden truth/i.test(await note.innerText()), "a known tie says nothing of secrets");
+      check(await note.evaluate((node) => node.closest('[aria-live="polite"]') !== null), "the note is read out as it changes");
+      const oneway = page.getByRole("checkbox", { name: /^One way/ }).locator("visible=true").last();
+      const tall = await oneway.evaluate((node) => node.closest("label").getBoundingClientRect().height);
+      check(tall >= 40, `"One way" decides whom the tie speaks for: a finger finds it (${tall}px)`);
       await untilStill(page).catch(() => undefined);
       await clean(note, "link-enemy");
       await keep();
