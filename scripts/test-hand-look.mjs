@@ -148,12 +148,17 @@ test("the actual dealt unarmed card uses the genre fist, with its original fanta
 
 test("the painted icon index matches the icon folders, so no screen asks for a missing file", () => {
   const index = JSON.parse(readFileSync(path.join(ROOT, "src", "lib", "painted-icons.json"), "utf8"));
+  const scales = JSON.parse(readFileSync(path.join(ROOT, "src", "lib", "inventory-genre-scales.json"), "utf8"));
+  const inventory = JSON.parse(readFileSync(path.join(ROOT, "src", "lib", "inventory-art.json"), "utf8"));
+  assert.ok(!index.item && !index.inventory, "the equipment folders are already indexed by their framing tables");
+  index.item = [...Object.keys(scales.genre), ...Object.keys(scales.named)].sort();
+  index.inventory = Object.keys(inventory).sort();
   for (const [kind, slugs] of Object.entries(index)) {
     const files = readdirSync(path.join(PUBLIC, "assets", "icons", kind))
       .filter((file) => file.endsWith(".webp"))
       .map((file) => file.slice(0, -5))
       .sort();
-    assert.deepEqual(slugs, files, `${kind}: painted-icons.json is stale; re-run scripts/generate-icons.mjs --reencode`);
+    assert.deepEqual(slugs, files, `${kind}: the painting index does not match the shipped files`);
   }
 });
 

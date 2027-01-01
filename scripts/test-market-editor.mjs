@@ -24,6 +24,17 @@ const render = (stock) =>
   );
 const line = (itemName, srdName) => ({ itemName, qty: 1, priceCp: 1500, note: "", ...(srdName ? { srdName } : {}) });
 
+{
+  const html = render([line("Winter +3", "Frost Brand (Greatsword)"), line("Vicious Mace"), line("Shield +1")]);
+  assert.match(html, /weapon-greatsword\.webp/);
+  assert.match(html, /#65e5ff/);
+  assert.match(html, />\+3<\/text>/);
+  assert.match(html, /weapon-mace\.webp/);
+  assert.match(html, /armor-shield\.webp/);
+  assert.match(html, />\+1<\/text>/);
+  assert.doesNotMatch(html, /vicious-weapon\.webp/);
+}
+
 // A renamed line names its row, and can be made no listed item.
 {
   const html = render([line("Spada lunga", "Longsword")]);

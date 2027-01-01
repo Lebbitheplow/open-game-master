@@ -60,7 +60,7 @@
     "item": "shield"
   },
   "gear-abacus": {
-    "scale": 0.8497,
+    "scale": 0.9361,
     "item": "Abacus"
   },
   "gear-acid": {
@@ -112,7 +112,7 @@
     "item": "bedroll"
   },
   "gear-bell": {
-    "scale": 0.9105,
+    "scale": 0.9349,
     "item": "Bell"
   },
   "gear-bit-and-bridle": {
@@ -152,7 +152,7 @@
     "item": "Calligrapher's Supplies"
   },
   "gear-caltrops": {
-    "scale": 0.936,
+    "scale": 0.9342,
     "item": "caltrops"
   },
   "gear-camel": {
@@ -284,7 +284,7 @@
     "item": "Flask"
   },
   "gear-flute": {
-    "scale": 0.8077,
+    "scale": 0.9348,
     "item": "Flute"
   },
   "gear-forgery-kit": {
@@ -693,7 +693,7 @@
     "scale": 0.7929
   },
   "magic-headband": {
-    "scale": 0.9537
+    "scale": 0.9331
   },
   "magic-helm": {
     "scale": 0.9512
@@ -705,7 +705,7 @@
     "scale": 0.8424
   },
   "magic-lantern": {
-    "scale": 1.8
+    "scale": 0.9353
   },
   "magic-mirror": {
     "scale": 0.859
@@ -741,7 +741,7 @@
     "scale": 0.968
   },
   "magic-wand": {
-    "scale": 0.8857
+    "scale": 0.9366
   },
   "weapon-battleaxe": {
     "scale": 0.8112,
@@ -772,7 +772,7 @@
     "item": "glaive"
   },
   "weapon-greataxe": {
-    "scale": 0.7774,
+    "scale": 0.7609,
     "item": "greataxe"
   },
   "weapon-greatclub": {
@@ -780,7 +780,7 @@
     "item": "greatclub"
   },
   "weapon-greatsword": {
-    "scale": 0.9256,
+    "scale": 0.8555,
     "item": "greatsword"
   },
   "weapon-halberd": {
@@ -792,7 +792,7 @@
     "item": "hand-crossbow"
   },
   "weapon-handaxe": {
-    "scale": 0.8837,
+    "scale": 0.8811,
     "item": "handaxe"
   },
   "weapon-heavy-crossbow": {
@@ -820,15 +820,15 @@
     "item": "longbow"
   },
   "weapon-longsword": {
-    "scale": 0.724,
+    "scale": 0.751,
     "item": "longsword"
   },
   "weapon-mace": {
-    "scale": 0.8634,
+    "scale": 0.8252,
     "item": "mace"
   },
   "weapon-maul": {
-    "scale": 0.9675,
+    "scale": 0.9353,
     "item": "maul"
   },
   "weapon-morningstar": {
@@ -840,7 +840,7 @@
     "item": "net"
   },
   "weapon-pike": {
-    "scale": 0.9116,
+    "scale": 0.9392,
     "item": "pike"
   },
   "weapon-quarterstaff": {

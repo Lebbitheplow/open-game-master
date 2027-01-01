@@ -378,38 +378,45 @@
       "id": "sword-cane",
       "category": "weapon",
       "label": "Sword Cane",
-      "subject": "one period sword cane with its slender straight steel blade partly withdrawn from a black walking-cane sheath, curved dark wood handle, sheath and blade aligned and clearly separate, minimal silver collar",
+      "subject": "A period sword cane with a drawn steel blade, curved walnut handle and separate black cane sheath laid parallel.",
       "genre": "mystery",
-      "prompt": "Use case: stylized-concept. A painted inventory icon for a fictional tabletop mystery roleplaying game: an antique sword cane shown as two separated objects, its slim straight silver blade with curved dark wooden handle and its plain black cane sheath lying alongside. This is decorative game artwork only, with no diagram, measurements, instructions, or internal mechanism. Beautiful painterly steel and polished dark wood. Wide 2:1 canvas, shallow diagonal arrangement, full objects centered with generous transparent margins. Genuine transparent background. No people, hands, text, numbers, logos, scenery, frame, extra objects, or motion lines.",
+      "prompt": "Edit the provided inventory painting to create a single corrected, high-quality transparent RPG game item illustration. The item must be isolated on TRUE transparent alpha, ample clear margins, whole silhouette fully visible. NO floor, no cast shadow, no glow outside the object, no background, text, logo, labels or border. Center it in the frame, fill most of the canvas. Match the original set: richly hand-painted realistic materials, soft warm light from upper left, deep umber occlusion, luminous worn metal edges, subtle visible brushwork, medium contrast, no black ink outline, no photorealism. Bold, simplified, readable at tiny scale. Redraw this elegant sword cane with TWO SEPARATE clearly spaced pieces. Landscape. Exactly horizontal composition, both pointing LEFT. On top a long straight shining silver tapered blade with a single dark walnut walking-stick curved crook handle and a silver ferrule at the right. Below it a detached glossy straight black tubular cane scabbard with brass foot and gold mouth, long enough to enclose the blade. The pieces are parallel and distinctly separate with an open gap equal to THREE scabbard diameters, nothing touching or crossing. Bright cold steel and ivory edge reflections, dark rich wood grain on handle. Thicken blade and tube so readable as an icon. Wide landscape, no other loose parts.",
       "generationHistory": [
         {
           "prompt": "Use case: stylized-concept. Asset type: tabletop RPG equipment illustration. Premium hand-painted game art, crisp believable materials, natural edge highlights, readable strong silhouette at 112x56 pixels. Isolated on genuine transparent alpha background. Wide 2:1 composition; complete subject centered with 8 percent safe margin. No person, hands, text, labels, logos, frame, border, scenery, decorative streaks or extra objects. Original unbranded design. Subject: one period sword cane with its slender straight steel blade partly withdrawn from a black walking-cane sheath, curved dark wood handle, sheath and blade aligned and clearly separate, minimal silver collar. Full object in a shallow diagonal from lower left to upper right, side view with minimal foreshortening.",
           "result": "Output rejected by image service safety filter; no asset returned."
+        },
+        {
+          "prompt": "Edit the provided inventory painting to create a single corrected, high-quality transparent RPG game item illustration. The item must be isolated on TRUE transparent alpha, ample clear margins, whole silhouette fully visible. NO floor, no cast shadow, no glow outside the object, no background, text, logo, labels or border. Center it in the frame, fill most of the canvas. Match the original set: richly hand-painted realistic materials, soft warm light from upper left, deep umber occlusion, luminous worn metal edges, subtle visible brushwork, medium contrast, no black ink outline, no photorealism. Bold, simplified, readable at tiny scale. Redraw this elegant sword cane with TWO SEPARATE clearly spaced pieces. Landscape. Exactly horizontal composition, both pointing LEFT. On top a long straight shining silver tapered blade with a single dark walnut walking-stick curved crook handle and a silver ferrule at the right. Below it a detached glossy straight black tubular cane scabbard with brass foot and gold mouth, long enough to enclose the blade. The pieces are parallel and distinctly separate with an open gap equal to THREE scabbard diameters, nothing touching or crossing. Bright cold steel and ivory edge reflections, dark rich wood grain on handle. Thicken blade and tube so readable as an icon. Wide landscape, no other loose parts.",
+          "result": "Selected for inventory and action cards."
         }
       ],
-      "sourceFile": "exec-4a8f62ef-8273-4e42-8b9a-ef75da02ace3.png",
-      "sourceSha256": "bbdb87977b4d2379359dee17acb1c7d8b1df99d8d3045763f0d3546e4361e417",
+      "sourceFile": "sword-cane.png",
+      "sourceSha256": "6ef23b14c0a920f5ec533638c624971321cba36f35d301378162eaa0d31ceaa0",
       "exports": {
         "cards": {
           "file": "/assets/icons/action/weapon-sword-cane.webp",
           "width": 256,
           "height": 128,
-          "bytes": 9434,
-          "sha256": "77a36ac277bc07c6bd46c4a48d77d5fab1606d1786a68c0ee6fd3ce25b1bb29f"
+          "bytes": 6036,
+          "sha256": "efc6d5dfad052692869e98be316b8b74cc7ba26a718058d3a8f2369657b65e3c"
         },
         "icons": {
           "file": "/assets/icons/item/sword-cane.webp",
           "width": 256,
           "height": 256,
-          "bytes": 3840,
-          "sha256": "c4b9b0e39fee771b592ba13e508f33a9c5dadef848086b36763f0d32e194e5a1"
+          "bytes": 4218,
+          "sha256": "e44ed96320d43b19c453da52be60e4f880753f3cc43fe36acceb3b407e3d9f39"
         }
       },
       "sourceLocation": "Original generated PNG retained in the local art archive; not shipped in the repository.",
       "previousInventory": {
         "src": "/assets/icons/item/sword-cane.webp",
         "bytes": 1642
-      }
+      },
+      "previousSha256": "c4b9b0e39fee771b592ba13e508f33a9c5dadef848086b36763f0d32e194e5a1",
+      "rotationDegrees": -20,
+      "cardRotationDegrees": 0
     },
     {
       "id": "machete",

@@ -64,7 +64,7 @@ export function ItemPicker({
             const name = carriedItemLabel(item, locale);
             const line = (
               <>
-                <GameIcon icon={inventoryItemIcon(item)} size="size-6" />
+                <GameIcon icon={inventoryItemIcon(item)} size="size-8" />
                 <span className="min-w-0 flex-1 break-words">{name}</span>
                 {item.qty > 1 ? <span className="shrink-0 font-mono text-xs text-stone-400">x{item.qty}</span> : null}
               </>

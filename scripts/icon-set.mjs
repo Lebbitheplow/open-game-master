@@ -230,13 +230,23 @@ export async function buildIconList() {
 
   // Adventuring gear, SRD magic items and feats from the content pack.
   const dbPath = path.join(ROOT, "data", "content", "open5e.sqlite");
+  // Named paintings ship even without a local content pack. Never render
+  // a second version from a pack row when rebuilding the catalogue.
+  const namedItems = readJson("src/lib/named-item-art.json");
+  const namedSizes = new Map(["workshop-and-items-2026-12-30", "magic-items-2026-12-30"].flatMap(batch =>
+    readJson("docs/art/" + batch + ".json").records.map(row => [row.id, row.export])
+  ));
+  for (const [slug, label] of Object.entries(namedItems)) {
+    const { width, height } = namedSizes.get(slug);
+    list.push(entry("item", slug, label, label, { kind: "magic_item", externalArt: true, width, height }));
+  }
   if (existsSync(dbPath)) {
     const { DatabaseSync } = await import("node:sqlite");
     const db = new DatabaseSync(dbPath, { readOnly: true });
     const have = new Set(list.filter((e) => e.group === "item").map((e) => e.key.toLowerCase()));
     const items = db.prepare("select slug, name, kind, category, rarity from items where document_slug = ? order by kind, name").all("wotc-srd");
     for (const it of items) {
-      if (have.has(it.name.toLowerCase())) continue;
+      if (have.has(it.name.toLowerCase()) || Object.hasOwn(namedItems, it.slug)) continue;
       if (it.kind === "weapon" || it.kind === "armor") continue;
       const rarity = it.rarity && it.rarity !== "" ? `${it.rarity} rarity` : "";
       list.push(entry("item", it.slug, it.name, `${it.name.toLowerCase()}, ${ITEM_KIND_HINT[it.kind] || ITEM_KIND_HINT.gear}${rarity ? `, ${rarity}` : ""}`, { kind: it.kind, category: it.category, rarity: it.rarity }));
@@ -483,7 +493,7 @@ export async function buildIconList() {
   // sends them to icons/inventory) keep no file of their own: a copy there
   // shipped the same bytes twice in every app, and a generator rebuild must
   // not paint the superseded artwork back.
-  const replaced = new Set(readJson("docs/art/legacy-inventory-replacements-2026-11-18.json").records.map(({ group, key }) => `${group}-${key}`));
+  const replaced = new Set(Object.keys(readJson("src/lib/legacy-inventory-art.json")).map(key => key.replace("/", "-")));
   for (let at = list.length - 1; at >= 0; at -= 1) if (replaced.has(list[at].id)) list.splice(at, 1);
 
   const ids = new Set();

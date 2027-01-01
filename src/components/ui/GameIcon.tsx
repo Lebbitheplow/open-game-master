@@ -1,12 +1,11 @@
 "use client";
 
-import { useState } from "react";
-import { iconCandidates, iconPath, type IconRef } from "@/lib/icons";
+import { useEffect, useRef, useState } from "react";
+import { iconCandidates, iconPath, itemArtScales, type IconRef } from "@/lib/icons";
 import { cn } from "@/lib/cn";
 import { equipmentArtwork } from "@/lib/equipment-art-logic";
 import { useEquipmentGenre } from "@/components/ui/EquipmentArtProvider";
 import inventoryArt from "@/lib/inventory-art.json";
-import inventoryGenreScales from "@/lib/inventory-genre-scales.json";
 
 // Action illustrations are wide paintings (256x128): they fill the box the
 // caller gives them, uncropped and unzoomed. Every other icon sits on the lit
@@ -15,6 +14,40 @@ import inventoryGenreScales from "@/lib/inventory-genre-scales.json";
 // behind an action painting too), then renders nothing, so a homebrew thing
 // never shows a broken image (src/lib/icons.ts).
 const SNUG_KINDS = new Set<IconRef["kind"]>(["glyph", "condition"]);
+
+function EquipmentSurface({ icon, base, compact }: { icon: IconRef; base: string; compact: boolean }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = ref.current;
+    const img = canvas?.previousElementSibling;
+    if (!canvas || !(img instanceof HTMLImageElement)) return;
+    // Keep canvas painting off the initial load. Plain gear and bonus-only
+    // icons use the image alone, even if the optional chunk is unavailable.
+    let active = true;
+    const draw = () => {
+      if (!img.naturalWidth) return;
+      void import("@/lib/equipment-surface").then(({ paintEquipment }) => {
+        if (active) paintEquipment(img, canvas);
+      }).catch(() => {
+        // The original painting stays visible if the chunk cannot load.
+      });
+    };
+    if (img.complete) draw();
+    else img.addEventListener("load", draw, { once: true });
+    return () => {
+      active = false;
+      img.removeEventListener("load", draw);
+    };
+  }, []);
+  return (
+    <canvas
+      ref={ref} width={256} height={256}
+      data-compact={compact || undefined}
+      data-base={base} data-material={icon.material} data-element={icon.enchantment?.element} data-glow={icon.enchantment?.glow}
+      style={{ position: "absolute", left: "-16.6667%", top: "-16.6667%", width: "133.3333%", height: "133.3333%", visibility: "hidden" }}
+    />
+  );
+}
 
 export function GameIcon({ icon, size = "size-6", className }: { icon: IconRef; size?: string; className?: string }) {
   const genre = useEquipmentGenre();
@@ -37,8 +70,27 @@ export function GameIcon({ icon, size = "size-6", className }: { icon: IconRef; 
   const genreKey = /^\/assets\/icons\/item\/([^/]+)\.webp$/.exec(candidates[attempt])?.[1];
   const inventoryScale = inventoryKey
     ? (inventoryArt as Record<string, { scale: number }>)[inventoryKey]?.scale
-    : genreKey ? (inventoryGenreScales as Record<string, number>)[genreKey] : undefined;
-  return (
+    : genreKey ? itemArtScales[genreKey] : undefined;
+  const magic = icon.enchantment;
+  const surface = (icon.material || magic?.element) && (inventoryKey ?? genreKey);
+  // Frame the torso in compact rows. Broaden the thin blades across
+  // their own axes so the guard and tip stay in the circle. These trims
+  // belong to the source paintings, never to other genre variants.
+  const compact = size === "size-8";
+  // Match the warm leather to the rest of the set before adding magic.
+  const paintFilter = inventoryKey === "weapon-mace" || inventoryKey === "weapon-handaxe" ? "saturate(.68)" : undefined;
+  const flames = magic?.element === "fire";
+  const room = flames && inventoryKey !== "weapon-scimitar" && !(compact && inventoryKey === "weapon-longsword") ? "translateY(5%) scale(.89)"
+    : surface && inventoryKey === "armor-shield" ? "scale(.95)" : "";
+  const framing = inventoryKey === "armor-plate" && compact ? "translateY(34%) scale(1.95)"
+    : inventoryKey === "armor-chain-mail" && compact ? "translateY(10%) scale(1.28)"
+    : inventoryKey === "weapon-longsword" && compact && magic?.element ? "rotate(-52deg) scaleY(1.4) rotate(52deg)"
+    : inventoryKey === "weapon-greatsword" && compact && magic?.bonus ? "translateY(-5%)"
+    : inventoryKey === "weapon-scimitar" ? "rotate(-27deg) scaleY(1.35) rotate(25deg)" : "";
+  const finish = inventoryKey === "weapon-scimitar" ? `brightness(${compact ? 1.7 : 1.32}) saturate(.7)`
+    : inventoryKey === "armor-chain-mail" ? "brightness(1.32) saturate(.5)"
+    : inventoryKey === "armor-wooden-shield" ? "saturate(.65)" : "brightness(1.16)";
+  const plate = (
     <span
       aria-hidden="true"
       className={cn(
@@ -46,24 +98,50 @@ export function GameIcon({ icon, size = "size-6", className }: { icon: IconRef; 
         actionArt
           ? "rounded-md"
           : "rounded-full border border-amber-700/50 bg-[radial-gradient(circle_at_50%_36%,#5b4c3a,#1d1712_80%)] p-px shadow-inner",
-        size,
+        magic ? "size-full" : size,
         className,
       )}
+      style={magic ? {
+        backgroundImage: "radial-gradient(circle at 50% 36%, #302723, #0f0b0a 80%)",
+        // Keep the white halo inside a dark keyline even on parchment.
+        boxShadow: magic.glow === "#ffffff"
+          ? "inset 0 0 3px 1px white, 0 0 0 1px white, 0 0 0 3px #170f09, 0 0 6px 2px #fffc"
+          : "inset 0 0 4px #170f09, 0 0 0 1px #271c15",
+        borderColor: magic.element ? "#92764b" : magic.glow,
+      } : undefined}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={candidates[attempt]}
-        alt=""
-        loading="lazy"
-        decoding="async"
+      <span
+        key={[candidates[attempt], icon.material, magic?.element, magic?.glow, compact].join("|")}
         className={cn(
-          "size-full object-contain",
-          !actionArt && "[filter:drop-shadow(0_0_1px_rgba(255,224,160,0.75))_brightness(1.06)]",
+          "relative size-full shrink-0",
+          !magic && !actionArt && "[filter:drop-shadow(0_0_1px_rgba(255,224,160,0.75))_brightness(1.06)]",
           !actionArt && inventoryScale === undefined && (SNUG_KINDS.has(icon.kind) ? "scale-[1.25]" : "scale-[1.7]"),
         )}
-        style={inventoryScale === undefined ? undefined : { transform: `scale(${inventoryScale})` }}
-        onError={() => setAttempt((n) => n + 1)}
-      />
+        style={{
+          transform: inventoryScale === undefined ? undefined : `${room} ${framing} scale(${inventoryScale})`.trim(),
+          filter: magic?.element ? `drop-shadow(0 0 ${compact ? 1 : 1.25}px ${magic.glow})`
+            : icon.material && !magic ? "drop-shadow(0 0 .65px #d3d5d6)"
+            : compact && inventoryKey === "armor-plate" && !magic ? "contrast(1.2) brightness(1.15)"
+            : magic ? `${finish} contrast(1.1) drop-shadow(0 0 1px ${magic.glow})` : undefined,
+        }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={candidates[attempt]} alt="" loading="lazy" decoding="async" className="size-full object-contain" style={paintFilter ? { filter: paintFilter } : undefined} onError={() => setAttempt((n) => n + 1)} />
+        {surface ? <EquipmentSurface icon={icon} base={surface} compact={compact} /> : null}
+      </span>
+    </span>
+  );
+  if (!magic) return plate;
+  // Keep the badge outside the plate's circular clip.
+  return (
+    <span aria-hidden="true" className={cn("relative inline-flex shrink-0", size)}>
+      {plate}
+      {magic.bonus ? (
+        <svg viewBox="0 0 18 13" className="pointer-events-none absolute -right-[3px] -bottom-0.5 w-[60%] max-w-[24px]">
+          <rect x=".5" y=".5" width="17" height="12" rx="4" fill="#191515" stroke={magic.glow} strokeWidth=".8" />
+          <text x="9" y="10.6" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="750" fontSize="11.4" fill="white">+{magic.bonus}</text>
+        </svg>
+      ) : null}
     </span>
   );
 }

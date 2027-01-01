@@ -132,10 +132,10 @@ export function SheetGearRow({
       data-doll-carry={carry ? item.name : undefined}
       data-tone={category}
       style={itemToneStyle(category, "row")}
-      className={cn("flex items-center gap-2 text-xs text-stone-300", carry && "cursor-grab select-none")}
+      className={cn("flex flex-wrap items-center gap-1 text-xs text-stone-300 sm:gap-2", carry && "cursor-grab select-none")}
     >
-      <GameIcon icon={inventoryItemIcon(item)} size="size-6" className="tone-rim" />
-      <span className="min-w-0 grow truncate">
+      <GameIcon icon={inventoryItemIcon(item)} size="size-8" className="tone-rim" />
+      <span className="min-w-10 flex-1 truncate">
         <span className="sr-only">{ITEM_CATEGORY_LABEL[category]}: </span>
         {shownName}
       </span>
