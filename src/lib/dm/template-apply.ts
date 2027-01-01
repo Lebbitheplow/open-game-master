@@ -224,7 +224,7 @@ export function applyTemplateExtras(campaign: Campaign, userId: string, template
   const laid = encounter ? getBattleMapForEncounter(encounter.id) : null;
   if (encounter && laid) {
     const fixed = new Set(extras.placements.flatMap((placement) => matched.get(placement.slot)?.id ?? []));
-    const seated = seatBigFoes(laid.id, fixed);
+    const seated = seatBigFoes(laid.id, fixed, true);
     if (restandLeader(encounter, laid, fixed) || seated || named) {
       publishBattleMapUpdate(campaign.id);
     }

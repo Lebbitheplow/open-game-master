@@ -13,7 +13,9 @@ const { test, finish } = suite("test-enforce-leader-stand");
 
 const world = await openWorld({ campaign: { maxPlayers: 4 } });
 const kit = await combatKit(world);
-const { getBattleMapForEncounter, listTokens } = await import("../src/lib/db/battle-maps.ts");
+const { getBattleMapForEncounter, listTokens, placeToken, replaceBattleMapTerrain } = await import("../src/lib/db/battle-maps.ts");
+const { seatBigFoes } = await import("../src/lib/dm/mount-space.ts");
+const { restandLeader } = await import("../src/lib/dm/leader-stand.ts");
 const { leaderOf } = await import("../src/lib/dm/morale-logic.ts");
 
 const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
@@ -25,18 +27,31 @@ const heroes = ["Kara", "Orin"].map((name) =>
 );
 const BOARDS = 8;
 
-// One opened fight as the board was first laid: each enemy's tiles to its
-// nearest hero, and the side's leader as morale reads it.
+// The fight's board as it stands: each enemy's tiles to its nearest hero, and
+// the side's leader as morale reads it. A body is measured whole, from the
+// square of it nearest the party: a Large creature's token is kept at one
+// corner of its space, and the corner alone reads a square too far on the
+// side its body lies.
+function standing() {
+  const tokens = listTokens(getBattleMapForEncounter(world.encounter().id).id);
+  const party = tokens.filter((token) => token.kind === "pc");
+  const side = world.enemies();
+  const tiles = (enemy) => {
+    const token = tokens.find((each) => each.refId === enemy.id);
+    const reach = enemyFootprint(enemy) - 1;
+    const gap = (from, to) => (from < to ? to - from : Math.max(0, from - to - reach));
+    return Math.min(...party.map((hero) => Math.max(gap(hero.x, token.x), gap(hero.y, token.y))));
+  };
+  const leaderId = leaderOf(side.map((enemy) => ({ id: enemy.id, cr: enemy.cr })));
+  const far = new Map(side.map((enemy) => [enemy.id, tiles(enemy)]));
+  return { side, leaderId, far, squares: new Set(tokens.map((token) => `${token.x},${token.y}`)), count: tokens.length };
+}
+
+// One opened fight as the board was first laid.
 async function opened(roster, args = {}) {
   await kit.endFight();
   await world.beginFight(roster, { heroFaces: Object.fromEntries(heroes.map((hero) => [hero.id, 20])), ...args });
-  const tokens = listTokens(getBattleMapForEncounter(world.encounter().id).id);
-  const party = tokens.filter((token) => token.kind === "pc");
-  const tiles = (token) => Math.min(...party.map((hero) => Math.max(Math.abs(hero.x - token.x), Math.abs(hero.y - token.y))));
-  const side = world.enemies();
-  const leaderId = leaderOf(side.map((enemy) => ({ id: enemy.id, cr: enemy.cr })));
-  const far = new Map(side.map((enemy) => [enemy.id, tiles(tokens.find((token) => token.refId === enemy.id))]));
-  return { side, leaderId, far, squares: new Set(tokens.map((token) => `${token.x},${token.y}`)), count: tokens.length };
+  return standing();
 }
 
 await test("a captain stands behind the bandits it leads, on every board", async () => {
@@ -63,6 +78,103 @@ await test("a pack's strongest beast stands in front of it", async () => {
       // fit where it would lead from, and stands one square back.
       assert.ok(fight.far.get(enemy.id) >= own - 1, `board ${board}: ${enemy.displayName} at ${fight.far.get(enemy.id)} tiles stands in front of the dire wolf at ${own}`);
     }
+  }
+});
+
+const PACK = [{ monster: "wolf", count: 4 }, { monster: "dire-wolf", count: 1 }];
+
+await test("a pack led by a Large beast opens exactly as far off as the story told, its leader's body the nearest", async () => {
+  for (const feet of [30, 60]) {
+    for (let board = 0; board < BOARDS; board += 1) {
+      const fight = await opened(PACK, { distanceFeet: feet });
+      assert.equal(Math.min(...fight.far.values()), feet / 5, `${feet} feet, board ${board}`);
+      assert.equal(fight.far.get(fight.leaderId), feet / 5, `${feet} feet, board ${board}: the dire wolf's body is the nearest`);
+    }
+  }
+});
+
+await test("a Large leader that leads from behind opens with nobody behind it, and its side as far off as the story told", async () => {
+  for (let board = 0; board < BOARDS; board += 1) {
+    const fight = await opened([{ monster: "ogre", count: 1 }, { monster: "wolf", count: 4 }]);
+    const ogre = fight.side.find((enemy) => enemy.id === fight.leaderId);
+    assert.match(ogre?.displayName ?? "", /Ogre/, "the ogre leads");
+    assert.equal(Math.min(...fight.far.values()), 12, `board ${board}`);
+    assert.equal(fight.far.get(ogre.id), Math.max(...fight.far.values()), `board ${board}: somebody stands behind the ogre`);
+  }
+});
+
+// Two boards a fight drew on main, kept as they were laid before anyone took
+// a whole space: the ground, and the one square the board picked each
+// creature, all twelve tiles off. On the first the wolf under the dire wolf
+// had rock above and the wall below, and stepped a square nearer the party,
+// in front of its leader; on the second the party stood on the side the dire
+// wolf's body lies, which reached a square nearer than the story told.
+const LAID = [
+  {
+    name: "a wolf with rock above and the wall below",
+    terrain: [
+      "##############################",
+      "#............................#",
+      "#...............,............#",
+      "#............................#",
+      "#................##.#........#",
+      "#................##..........#",
+      "#.,,,.#......................#",
+      "#.,,,...,...............##.#.#",
+      "#.........|||||||..|||||##...#",
+      "#..#.........................#",
+      "#....#.......,,.....##.......#",
+      "#............,,.....##....,,##",
+      "#..........##.............,,##",
+      "#..........##................#",
+      "##############################",
+    ],
+    party: [{ x: 8, y: 11 }, { x: 7, y: 10 }],
+    foes: { "Dire Wolf": { x: 20, y: 12 }, "Wolf 1": { x: 20, y: 1 }, "Wolf 2": { x: 20, y: 9 }, "Wolf 3": { x: 20, y: 13 }, "Wolf 4": { x: 20, y: 7 } },
+  },
+  {
+    name: "the party on the side the dire wolf's body lies",
+    terrain: [
+      "##############################",
+      "#............................#",
+      "#.....................##.....#",
+      "#...............##..##..#....#",
+      "#.........|.....##..##..,,...#",
+      "#.........|..........#..,,...#",
+      "#.........|..,,..............#",
+      "#............,,...,...,......#",
+      "#...##.........#.............#",
+      "#...##....|..........,.......#",
+      "#....##...|..................#",
+      "#....##...|..................#",
+      "#.....................,,.....#",
+      "#.....................,,.....#",
+      "##############################",
+    ],
+    party: [{ x: 22, y: 6 }, { x: 23, y: 8 }],
+    foes: { "Dire Wolf": { x: 10, y: 1 }, "Wolf 1": { x: 10, y: 2 }, "Wolf 2": { x: 10, y: 12 }, "Wolf 3": { x: 10, y: 13 }, "Wolf 4": { x: 10, y: 8 } },
+  },
+];
+
+await test("two boards that opened a pack wrongly, laid again square for square", async () => {
+  for (const board of LAID) {
+    await kit.endFight();
+    await world.beginFight(PACK, { heroFaces: Object.fromEntries(heroes.map((hero) => [hero.id, 20])) });
+    const encounter = world.encounter();
+    const map = getBattleMapForEncounter(encounter.id);
+    replaceBattleMapTerrain(map.id, { width: board.terrain[0].length, height: board.terrain.length, terrain: board.terrain.join(""), ambient: map.ambient, theme: map.theme, lights: [], seed: map.seed });
+    const tokens = listTokens(map.id);
+    tokens.filter((token) => token.kind === "pc").forEach((token, index) => placeToken(token.id, board.party[index].x, board.party[index].y));
+    for (const token of tokens.filter((each) => each.kind === "enemy")) {
+      placeToken(token.id, board.foes[token.name].x, board.foes[token.name].y);
+    }
+    // The opening's own two steps (map-tools.ts): every body takes its whole
+    // space, then the leader stands where it leads from.
+    seatBigFoes(map.id);
+    restandLeader(encounter, getBattleMapForEncounter(encounter.id), new Set());
+    const fight = standing();
+    assert.deepEqual([...fight.far.values()], [12, 12, 12, 12, 12], board.name);
+    assert.deepEqual(unseated(), [], board.name);
   }
 });
 
