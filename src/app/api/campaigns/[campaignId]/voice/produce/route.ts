@@ -34,7 +34,6 @@ export async function POST(
     return Response.json({ error: "You are not on the call." }, { status: 409 });
   }
   const producerId = await produceAudio(
-    campaignId,
     peer,
     parsed.data.transportId,
     parsed.data.rtpParameters as unknown as RtpParameters,

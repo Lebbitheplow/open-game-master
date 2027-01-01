@@ -3170,7 +3170,7 @@ button.cine-chronicle-earlier:focus-visible { outline: 2px solid #f4e0a6; outlin
      down the cards' whole side: most of that was under the edge, its word
      cut in half and its middle past reach. */
   .cine-fight-board[data-hand-tuck] .hand-back {
-    top: 34px;
+    top: min(34px, calc(100% - var(--hand-tuck) - 65px));
     bottom: calc(var(--hand-tuck) + 5px);
     width: 4.5rem;
     max-width: 76px;

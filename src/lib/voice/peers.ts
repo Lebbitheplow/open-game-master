@@ -219,7 +219,6 @@ export async function restartIce(peer: VoicePeer, transportId: string) {
 }
 
 export async function produceAudio(
-  campaignId: string,
   peer: VoicePeer,
   transportId: string,
   rtpParameters: RtpParameters,

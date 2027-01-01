@@ -59,6 +59,11 @@ export default {
             const apart = await cards.evaluateAll((all) => !all[0]?.closest(".cine-fight-hand") || all.slice(1).some((entry, at) => entry.parentElement.offsetLeft >= all[at].parentElement.offsetLeft + all[at].offsetWidth));
             if (apart) faults.push(`${theme || "default"} ${group ? "open group" : "fan"} ${width}x${height}: the cards are set apart, not overlapped on the board`);
           }
+          // At rest the cards of an open group lie low, the map over them.
+          if (group && width >= 1024 && height >= 768) {
+            const shown = await cards.first().evaluate((entry) => entry.closest(".hand").offsetHeight - parseFloat(getComputedStyle(entry).getPropertyValue("--hand-tuck") || "0"));
+            if (shown > height * 0.28 + 2) faults.push(`${theme || "default"} ${width}x${height}: an open group at rest stands ${Math.round(shown)}px tall`);
+          }
           for (const how of ["focus", "hover"]) {
             // By its head: a resting card's middle is under the frame's edge.
             await (how === "focus" ? card.focus() : card.hover({ force: true, position: { x: 30, y: 14 } }));
