@@ -7,7 +7,6 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { withSide } from "@/lib/dm/combat-sides-logic";
 import { getCurrentLocation } from "@/lib/db/locations";
 import { textKey } from "@/lib/language/text-logic";
-import { resolveMonster } from "@/lib/bestiary";
 import { getNpcById, listNpcs, setNpcState, type Npc } from "@/lib/db/npcs";
 import { listRecentMessages } from "@/lib/db/messages";
 import { insertEnemy, listEnemies, saveEncounter, setEncounterSides, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
@@ -25,6 +24,7 @@ import { MAX_COMBATANTS, partyLevelsFor } from "@/lib/dm/party-budget";
 import { plannedEntry } from "@/lib/dm/planned-foes";
 import { openAside } from "@/lib/dm/turn-seats";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
+import { roleBlock } from "@/lib/dm/tracked-opponent";
 
 // How far back a scene's own words reach: the last posts before the fight.
 const SCENE_POSTS = 8;
@@ -74,7 +74,7 @@ function allyEntry(campaign: Campaign, npc: Npc, field: AllyField, travels: bool
   if (planned) {
     return { entry: planned, joins: true };
   }
-  const trade = npc.role ? resolveMonster(npc.role, campaign.gameSettings, authors) : null;
+  const trade = roleBlock(campaign, npc.role);
   const fighter = trade !== null && trade.slug !== UNARMED_ALLY_BLOCK;
   // A passer-by is what their trade says; somebody the story counts on
   // stands as firmly as the party's level asks of anyone beside it.
