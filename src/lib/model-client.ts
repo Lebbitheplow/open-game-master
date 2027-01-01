@@ -922,8 +922,11 @@ function createRequestTimeout(ms: number) {
 }
 
 // A call that got no reply, as every caller is handed it: what to tell the
-// table, the status, and the backend's own words where it had some.
+// table, the status, and the backend's own words where it had some. Logged as
+// well: not every caller says why its call came to nothing, and a server log
+// with no word of a model that refuses reads as one that is broken.
 function failedResult(status: number, error: string, detail?: string): UpstreamResult {
+  console.warn(`[model] ${error} (${status})${detail?.trim() ? `: ${detail.trim()}` : ""}`);
   return { error: Response.json(detail === undefined ? { error } : { error, detail }, { status }) };
 }
 

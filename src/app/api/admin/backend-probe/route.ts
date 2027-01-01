@@ -142,9 +142,17 @@ export async function POST(request: Request) {
       remember(played as unknown as Parameters<typeof recordModelProbe>[2]);
       return Response.json({ ...played, window });
     }
+    // The test turn logs its own failure; a quick check that failed before it
+    // is said here, so the Server log holds why this backend was turned down.
+    if (!result.ok) {
+      const { streaming, toolCall } = result.stages;
+      const failed = !streaming.ok ? "no streamed text came back" : !toolCall.ok ? "it did not call the test tool as asked" : "it said nothing after the tool's result";
+      console.warn(`[backend-probe] ${resolvedModel} at ${resolvedBaseUrl}: ${failed}`);
+    }
     remember(result as unknown as Parameters<typeof recordModelProbe>[2]);
     return Response.json(window ? { ...result, window } : result);
   } catch (error) {
+    console.warn(`[backend-probe] ${resolvedModel} at ${resolvedBaseUrl}: ${error instanceof Error ? error.message : "the test failed"}`);
     return Response.json(
       { ok: false, error: error instanceof Error ? error.message : "Probe failed." },
       { status: 502 },
