@@ -281,7 +281,9 @@ const CHECK_ITEMS = ["Gloves of Thievery", "Stone of Good Luck (Luckstone)", "Cl
 // magic item row (SRD and pack) the magic-gear table carries.
 function itemRows() {
   const rows = [
-    ...SRD_WEAPONS.map((weapon) => ({ name: weapon.name, kind: "weapon" })),
+    // A tool (a crowbar) is no weapon to copy: its copy is gear, swung as an
+    // improvised weapon like any other thing in hand.
+    ...SRD_WEAPONS.filter((weapon) => weapon.category !== "improvised").map((weapon) => ({ name: weapon.name, kind: "weapon" })),
     ...SRD_ARMOR.map((armor) => ({ name: armor.name, kind: "armor" })),
     ...magicItemsJson.items.map((item) => ({ name: item.name, kind: "magic_item" })),
     // The items whose numbers ride checks (src/lib/srd/item-check-riders.ts),

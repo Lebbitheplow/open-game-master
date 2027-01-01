@@ -543,7 +543,7 @@ export function weaponAttackProfile(
       // The row the name is, for the roll's words: the engine's own name for
       // an unarmed strike, the weapon an improvised one still is. An object
       // picked up by a name of the model's has none.
-      ...(resolved.unarmed ? { named: { kind: "weapon" as const, name: UNARMED_STRIKE } } : resolved.improvisedFrom && textKey(resolved.displayName) === textKey(resolved.improvisedFrom.name) ? { named: { kind: "weapon" as const, name: resolved.improvisedFrom.name } } : tool && textKey(resolved.displayName) === textKey(tool.name) ? { named: { kind: "weapon" as const, name: tool.name } } : {}),
+      ...(resolved.unarmed ? { named: { kind: "weapon" as const, name: UNARMED_STRIKE } } : resolved.improvisedFrom && textKey(resolved.displayName) === textKey(resolved.improvisedFrom.name) ? { named: { kind: "weapon" as const, name: resolved.improvisedFrom.name } } : {}),
       ...(martial ? { martialArts: true } : {}),
       // Junkyard Strikes: the improvised weapon "counts as magical".
       ...(fist.attack > 0 || (!resolved.unarmed && strike.improvisedMagical) ? { magicWeapon: true } : {}),

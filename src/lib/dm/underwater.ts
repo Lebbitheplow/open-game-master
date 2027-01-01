@@ -97,7 +97,7 @@ function riderOf(campaignId: string, sheetId: string): string | null {
   return null;
 }
 
-// Whether the water at a square is over a creature's head: water on every
+// Whether the water at a water square is over a creature's head: water on every
 // side as well, the board's edge counting as more of the same.
 function isDeep(map: { terrain: string; width: number; height: number }, x: number, y: number): boolean {
   for (let dy = -1; dy <= 1; dy += 1) {
@@ -126,7 +126,7 @@ export function isImmersed(campaignId: string, refId: string): boolean {
   if (!map || !token || token.movement === "fly") {
     return false;
   }
-  return isDeep(map, token.x, token.y);
+  return tileAt(map.terrain, map.width, token.x, token.y) === TERRAIN.water && isDeep(map, token.x, token.y);
 }
 
 // The resistance immersion adds to a creature's own: "fire", or "".
