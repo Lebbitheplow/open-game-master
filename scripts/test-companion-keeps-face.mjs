@@ -8,12 +8,13 @@ import { suite } from "./lib/enforce-harness.mjs";
 
 const { test, finish } = suite("test-companion-keeps-face");
 const { upsertNpc, getNpcByName, rememberNpcAlias, setNpcPortrait, setNpcVoice } = await import("../src/lib/db/npcs.ts");
-const { portraitOnFile } = await import("../src/lib/db/companion-npcs.ts");
+const { companionRepainted, portraitOnFile } = await import("../src/lib/db/companion-npcs.ts");
 const { listSheets, getSheetById, patchSheet } = await import("../src/lib/db/sheets.ts");
 const { portraitStatus } = await import("../src/lib/portrait.ts");
 const { finalizeNewCompanion } = await import("../src/lib/dm/companion-tools.ts");
 const { createSheetSchema } = await import("../src/lib/schemas/sheet.ts");
 const { voiceRoster } = await import("../src/lib/tts-roster.ts");
+const { setCampaignVoice } = await import("../src/lib/db/voices.ts");
 const { saveGlobalConfig } = await import("../src/lib/db/app-settings.ts");
 const { enqueueMediaJob } = await import("../src/lib/media-queue.ts");
 
@@ -107,6 +108,23 @@ await test("one who left and comes back wears the face the table saw while they 
   assert.equal(getNpcByName(world.campaignId, NAME).portraitUrl, FACE, "away, he looks as he did before he joined");
   assert.equal(npc.id, getNpcByName(world.campaignId, NAME).id);
   assert.equal((await recruit()).portrait.url, FACE);
+});
+
+await test("a companion painted again in the party, or heard in another voice, leaves and comes back with those", async () => {
+  const { world, npc, recruit } = await table();
+  setNpcVoice(world.campaignId, npc.id, { voiceId: "am_onyx", speed: 1 });
+  const first = await recruit();
+  const fresh = "/uploads/corwin-painted-again.png";
+  companionRepainted(patchSheet(first.id, { portrait: { url: fresh } }));
+  const voice = { voiceId: "bm_george", speed: 1.1 };
+  setCampaignVoice(world.campaignId, `pc:${first.id}`, NAME, voice);
+  assert.ok((await world.invoke("dismiss_companion", { characterId: first.id })).ok);
+  const away = getNpcByName(world.campaignId, NAME);
+  assert.equal(away.portraitUrl, fresh);
+  assert.deepEqual(away.voice, voice);
+  const back = await recruit();
+  assert.equal(back.portrait.url, fresh);
+  assert.deepEqual(voiceRoster(world.campaignId).find((entry) => entry.key === `pc:${back.id}`).voice, voice);
 });
 
 finish();

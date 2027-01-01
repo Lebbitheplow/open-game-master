@@ -1,10 +1,11 @@
 import { getDatabase, nowIso } from "@/lib/db/core";
-import { getNpcById, getNpcByName, listNpcs, setNpcPortrait, touchCast, type Npc } from "@/lib/db/npcs";
+import { getNpcById, getNpcByName, listNpcs, setNpcPortrait, setNpcVoice, touchCast, type Npc } from "@/lib/db/npcs";
 import { attractionBlank, attractionJson, type Attraction } from "@/lib/attraction";
 import { derivePersonality } from "@/lib/dm/npc-logic";
 import { defaultValues } from "@/lib/dm/companion-values-logic";
 import { departedSheet, saveDepartedSheet, seedCompanionValues, type DepartedSheet } from "@/lib/db/companion-conscience";
 import { companionDeparture } from "@/lib/db/companion-departures";
+import { listCampaignVoices, setCampaignVoice } from "@/lib/db/voices";
 import { textKey } from "@/lib/language/text-logic";
 import { isUploadedImagePath } from "@/lib/uploads";
 import type { CharacterSheet, SheetAttachment } from "@/lib/schemas/sheet";
@@ -151,6 +152,34 @@ export function rememberDepartingSheet(sheet: CharacterSheet) {
   const url = sheet.portrait?.url;
   if (!npc.portraitUrl && isUploadedImagePath(url)) {
     setNpcPortrait(npc.id, url);
+  }
+  // And the voice they were heard in while they travelled along, which the
+  // table may have changed since they joined.
+  const voice = listCampaignVoices(sheet.campaignId).find((entry) => entry.key === `pc:${sheet.id}`)?.voice;
+  if (voice) {
+    setNpcVoice(sheet.campaignId, npc.id, voice);
+  }
+}
+
+// A companion in the party was given a new face on purpose (painted again, or
+// a picture uploaded). The row behind them has to know: it is the face they
+// leave with and come back with. A row with no face yet takes the sheet's as
+// they leave (rememberDepartingSheet).
+export function companionRepainted(sheet: CharacterSheet) {
+  const npc = companionNpcFor(sheet);
+  const url = sheet.portrait?.url;
+  if (npc?.portraitUrl && isUploadedImagePath(url) && url !== npc.portraitUrl) {
+    setNpcPortrait(npc.id, url);
+  }
+}
+
+// The voice someone was heard in, carried to the sheet they join on: a sheet's
+// voice is kept apart from an NPC's (src/lib/tts-roster.ts), so without it the
+// reader cast them anew.
+export function bringVoice(sheet: Pick<CharacterSheet, "id" | "campaignId" | "name">, described = "") {
+  const voice = getNpcByName(sheet.campaignId, sheet.name, described)?.voice;
+  if (voice) {
+    setCampaignVoice(sheet.campaignId, `pc:${sheet.id}`, sheet.name, voice);
   }
 }
 

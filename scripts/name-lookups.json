@@ -1788,7 +1788,7 @@
     "lib/db/campaigns.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/db/character-file.ts#partial": [["key",2,"the portable ref prefix, and a workshop class id"]],
     "lib/db/character-file.ts#whole": [["identity",3,"the owner's entry a sheet names, by textKey of the whole name, a subclass under its class id"]],
-    "lib/db/companion-npcs.ts#whole": [["identity",2,"the row behind a lasting companion, and the row a departed one left, by its whole name (textKey)"]],
+    "lib/db/companion-npcs.ts#whole": [["identity",2,"the row behind a lasting companion, and the row a departed one left, by its whole name (textKey)"],["key",1,"a campaign voice by its whole stored key (pc: and the sheet's id)"]],
     "lib/db/companion-npcs.ts#partial": [["key",1,"the file extension of a stored portrait's own address, for its image type (no text names it)"]],
     "lib/db/content-import-refs.ts#keyed": [["identity",3,"a source name to its copy's name by textKey of the whole name; a pin's row by id"]],
     "lib/db/content-import-refs.ts#partial": [["key",10,"\"kind:id\" keys of the import's copies, split at the colon, the rows it wrote by kind, and the page ref a prepared fight keeps, split into shelf and id"],["identity",1,"the bigger place a place is part of, repointed by whole name to the name it was copied under (issue 548)"]],

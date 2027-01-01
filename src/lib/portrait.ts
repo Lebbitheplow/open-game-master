@@ -7,6 +7,7 @@ import type { LibraryCharacter } from "@/lib/db/characters";
 import { getCharacter, updateCharacterPortrait } from "@/lib/db/characters";
 import { listSheetsForLibraryCharacter, patchSheet } from "@/lib/db/sheets";
 import { setNpcPortrait } from "@/lib/db/npcs";
+import { companionRepainted } from "@/lib/db/companion-npcs";
 import { publishPersisted } from "@/lib/events";
 import { enqueueMediaJob } from "@/lib/media-queue";
 import { recordsChanged } from "@/lib/workshop/record-events";
@@ -223,6 +224,7 @@ export function queueCompanionPortrait(
       const updated = patchSheet(sheet.id, { portrait });
       if (updated) {
         publishPersisted(campaign.id, "sheet_updated", { sheet: updated });
+        companionRepainted(updated);
       }
       // A companion kept in its builder's library wears the same face there,
       // until somebody gives the entry one of its own.
