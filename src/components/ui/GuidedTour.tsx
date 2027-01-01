@@ -56,6 +56,22 @@ export function GuidedTour({
   // skipped onward rather than bouncing them back.
   const direction = useRef<1 | -1>(1);
 
+  // The host's two callbacks, as it last gave them. A host that declares
+  // them in its component body hands over new functions on every render (the
+  // two workshop pages did), and an effect that listed them ran again each
+  // time: the step's prepare was broadcast again, its target scrolled back
+  // into view, the focus taken back to Next and the card laid again for 600
+  // ms, whenever the page behind the tour drew itself. Read through a ref,
+  // the latest function is the one called and no effect waits on which
+  // function it is, so no host has to remember useCallback.
+  const hostClose = useRef(onClose);
+  const hostPrepare = useRef(onPrepare);
+  useLayoutEffect(() => {
+    hostClose.current = onClose;
+    hostPrepare.current = onPrepare;
+  });
+  const close = useCallback((how: TourEnd) => hostClose.current(how), []);
+
   // Which steps apply is decided against the page a moment after the tour
   // opens, once the table has laid itself out; before that the page may
   // still be settling and every anchor would look absent. The state lands
@@ -108,12 +124,12 @@ export function GuidedTour({
   // skipped rather than shown pointing at nothing.
   useEffect(() => {
     if (!current) return;
-    if (current.step.prepare) onPrepare?.(current.step.prepare);
+    if (current.step.prepare) hostPrepare.current?.(current.step.prepare);
     const timers = [0, 80, 260, 600].map((delay) =>
       window.setTimeout(() => {
         if (delay === 260 && current.anchor && !current.step.lazy && !findAnchor(current.anchor)) {
           const next = skipVanished(index, direction.current, total);
-          if (next < 0) onClose("done");
+          if (next < 0) close("done");
           else setIndex(next);
           return;
         }
@@ -126,7 +142,7 @@ export function GuidedTour({
       }, delay),
     );
     return () => timers.forEach((timer) => clearTimeout(timer));
-  }, [current, onPrepare, position, index, total, onClose]);
+  }, [current, position, index, total, close]);
 
   useEffect(() => {
     if (!current) return;
@@ -146,12 +162,12 @@ export function GuidedTour({
       direction.current = delta < 0 ? -1 : 1;
       const next = index + delta;
       if (next >= total) {
-        onClose("done");
+        close("done");
         return;
       }
       setIndex(Math.max(0, next));
     },
-    [index, total, onClose],
+    [index, total, close],
   );
 
   // Listening from a layout effect, so the keys are heard from the moment
@@ -163,7 +179,7 @@ export function GuidedTour({
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        onClose("ended");
+        close("ended");
       } else if (event.key === "ArrowRight" || event.key === "Enter") {
         event.preventDefault();
         step(1);
@@ -174,7 +190,7 @@ export function GuidedTour({
     };
     document.addEventListener("keydown", onKey, true);
     return () => document.removeEventListener("keydown", onKey, true);
-  }, [current, step, onClose]);
+  }, [current, step, close]);
 
   if (!current) return null;
   const copy = tourCopy(current.step, locale, t);
@@ -191,7 +207,7 @@ export function GuidedTour({
       <div
         data-guided-tour
         className={cn("pointer-events-auto fixed inset-0 z-[80]", !spot && "bg-[#05030d]/75")}
-        onClick={() => onClose("ended")}
+        onClick={() => close("ended")}
         aria-hidden
       />
       {spot ? (
@@ -219,7 +235,7 @@ export function GuidedTour({
           </span>
           <button
             type="button"
-            onClick={() => onClose("ended")}
+            onClick={() => close("ended")}
             aria-label={t("End the tour")}
             className="rounded-md p-1 text-stone-500 transition-colors hover:bg-stone-800 hover:text-stone-200"
           >
