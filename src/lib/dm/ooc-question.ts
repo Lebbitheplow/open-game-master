@@ -135,8 +135,64 @@ export function voicedByServer(line: {
 // and the page all read it as an aside. A model that labels its own answer
 // ("OOC: ...", seen from Codex) does not get the label twice.
 export function oocAnswer(text: string): string {
-  const answer = text.trim().replace(/^(?:\(ooc\)\s*)?(?:ooc\s*[:\-]\s*)?/i, "");
-  return `${OOC_PREFIX} ${answer}`;
+  return `${OOC_PREFIX} ${text.trim().replace(OOC_OWN_LABEL, "").replace(OOC_OWN_LABEL, "")}`;
+}
+
+// The label a model puts on its own answer: "(OOC)", "OOC:", "**OOC:**",
+// "Out of character:", "OOC, again:" (full epic run 2027-01-01).
+const OOC_OWN_LABEL = /^[\s*_]*(?:\((?:ooc|out of character)\)|(?:ooc|out of character)(?:,? again)?[\s*_]*[:\u2013\u2014-])[\s*_]*/i;
+const RULE_LINE = /^[\s*_\u2013\u2014-]{3,}$/;
+const LISTED = /^\s*(?:[-*\u2022|#]|\d+[.)])/;
+// A line of speech in any of the quotation marks a table writes, long enough
+// to be somebody talking and not a word being named.
+const SPOKEN = /["“„«»「『][^"“”„«»「」『』]{2,}["”“»«」』]/gu;
+const SPOKEN_WORDS = 6;
+// What a person running the table speaks of in English and a story told of
+// other people does not: themselves, the player, the game.
+const TABLE_WORDS = /\b(?:I|I['\u2019]\w+|me|my|you|your|yours|we|us|our|rolls?|check|save|DC|levels?|rules?|spells?|sheets?|slots?|action|players?|characters?|party lead|record|table|XP|hit points|scene)\b/i;
+
+function tellsStory(paragraph: string, english: boolean): boolean {
+  if (LISTED.test(paragraph)) {
+    return false;
+  }
+  const spoken = paragraph.match(SPOKEN) ?? [];
+  return spoken.some((line) => line.split(/\s+/).length >= SPOKEN_WORDS) || (english && !TABLE_WORDS.test(paragraph.replace(SPOKEN, " ")));
+}
+
+// The answer in a reply that went on into the story, or came to the question
+// after it. Three of eleven answers of the full epic run of 2027-01-01 told
+// the players' open moves as well, below a rule or a blank line, and the next
+// turn told them again; one told them first and then wrote "OOC, again:". The
+// answer is the paragraph that opens the reply, or the last one the model
+// labelled as out of character, with what follows it up to the first
+// paragraph of story.
+export function answerAlone(reply: string, english: boolean): string {
+  const paragraphs = reply.split(/\n[ \t]*\n+/).map((paragraph) => paragraph.trim()).filter(Boolean);
+  const from = Math.max(0, paragraphs.findLastIndex((paragraph) => OOC_OWN_LABEL.test(paragraph)));
+  const kept: string[] = [];
+  for (const paragraph of paragraphs.slice(from)) {
+    if (kept.length && (RULE_LINE.test(paragraph) || tellsStory(paragraph, english))) {
+      break;
+    }
+    if (!RULE_LINE.test(paragraph)) {
+      kept.push(paragraph);
+    }
+  }
+  return kept.join("\n\n").replace(OOC_OWN_LABEL, "").replace(/^\p{Ll}/u, (letter) => letter.toUpperCase());
+}
+
+// The table talk the answer is for: each line put to the GM since its last
+// word, in the order asked. Named in the instruction, since the players' open
+// moves stand in front of it in the prompt and were answered in its place.
+export function questionsToGm<T extends Line>(history: readonly T[]): T[] {
+  return history
+    .slice(history.findLastIndex((line) => line.authorType === "dm") + 1)
+    .filter((line) => line.authorType === "player" && line.content.startsWith(OOC_PREFIX) && addressesDm(line.content));
+}
+
+export function questionLine(asked: ReadonlyArray<{ who: string; content: string }>): string {
+  const lines = asked.map((entry) => `${entry.who}: ${entry.content.slice(OOC_PREFIX.length).replace(/\s+/g, " ").trim()}`);
+  return lines.length ? `The question${lines.length > 1 ? "s, each to be answered" : ""}: ${lines.join(" / ")}` : "";
 }
 
 export function isOocAnswer(content: string): boolean {
@@ -163,7 +219,9 @@ export function withoutOocLabels(text: string): string {
 // slot spent and a party split that never happened on the map (arc run
 // 2026-12-26: "I'll have the server correct it", "I'll correct it now", with
 // no tool to do it with). Nothing here rolls a die, passes time, starts or
-// moves a fight, or asks the players anything: those are the story's.
+// moves a fight, or asks the players anything: those are the story's. Nor
+// does it move anybody: where the party stands is the story's too, and the
+// party lead puts a wrong place right on the Map panel.
 export const OOC_RECORD_TOOLS: ReadonlySet<string> = new Set([
   "update_sheet",
   "set_condition",
@@ -183,8 +241,6 @@ export const OOC_RECORD_TOOLS: ReadonlySet<string> = new Set([
   "write_campaign_note",
   "set_npc",
   "npc_state",
-  "move_party",
-  "update_location",
   "set_effect",
   "clear_effect",
 ]);
@@ -197,17 +253,43 @@ export function oocToolRefusal(name: string): { error: string; refused: "rules" 
   };
 }
 
+// The record of a person is changed only for a question that speaks of them.
+// Asked whether a Sleep had cost its slot, the GM set a prisoner free on the
+// record instead, for a move that still waited its turn (full epic run
+// 2027-01-01, #42).
+const PERSON_TOOLS: ReadonlySet<string> = new Set(["set_npc", "npc_state"]);
+
+export function personNotAskedAbout(tool: string, args: Record<string, unknown>, question: string): { error: string; refused: "rules" } | null {
+  const name = [args.npc, args.name].find((value): value is string => typeof value === "string" && value.trim() !== "");
+  if (!PERSON_TOOLS.has(tool) || !name || !question.trim()) {
+    return null;
+  }
+  const asked = question.toLowerCase();
+  const named = name.toLowerCase().split(/[^\p{L}\p{N}]+/u).some((word) => word.length >= 3 && word !== "the" && asked.includes(word));
+  return named ? null : { error: `The question does not speak of ${name}, so their record was left as it is. What happens to them belongs to the table's next turn. Answer the question.`, refused: "rules" };
+}
+
 // An answer that says it will change the record, in English, when it called
 // nothing: read only at an English table, as a net under the instruction
 // (which serves every language). A miss leaves the answer as it was written.
-const PROMISES_CHANGE = /\b(?:I(?:'|’)ll|I will|let me|I(?:'|’)m going to|I am going to)\b[^.!?\n]{0,60}\b(?:correct|fix|restore|add|put|update|mark|adjust|remove|refund|move|set|give|return|change|record)\b/i;
+const PROMISES_CHANGE = /\b(?:I(?:'|’)ll|I will|let me|I(?:'|’)m going to|I am going to)\b[^.!?\n]{0,60}\b(?:correct|fix|restore|add|put|update|mark|adjust|remove|refund|set|give|return|change|record)\b/i;
 
 export function promisesChange(answer: string): boolean {
   return PROMISES_CHANGE.test(answer);
 }
 
+// The answer as it was given, less the promise that was since made good or
+// taken back: the sentence that says which goes behind it.
+export function withoutPromise(answer: string): string {
+  return answer
+    .split(/(?<=[.!?\u2026])\s+/u)
+    .filter((sentence) => !promisesChange(sentence))
+    .join(" ")
+    .trim();
+}
+
 export const OOC_PROMISE_PROMPT =
-  "[System] That answer says you will change the record, and you called no tool: nothing changed. Make the change now with the tool for it and say in one sentence what you changed. If no tool of yours can do it, answer again and say so plainly, and who can: a player on their own sheet, the party lead on any hero's sheet or by reverting the turn. Never say you will do it later.";
+  "[System] That answer says you will change the record, and you called no tool: nothing changed. The rest of your answer stands. Make the change now with the tool for it and say in one sentence what you changed. If no tool of yours can do it, say so in one sentence, and who can: a player on their own sheet, the party lead on any hero's sheet or by reverting the turn. Never say you will do it later.";
 
 // An out-of-character answer is a few sentences. A longer one has slid into
 // telling the story (arc run 2026-12-26: "Both quests are closed in the log.
@@ -227,4 +309,4 @@ export function withinAnAnswer(answer: string): string {
 }
 
 export const OOC_ANSWER_INSTRUCTION =
-  "[System] The newest table talk asks you, the GM, something out of character. Answer it out of character, as a person running the table would: a ruling, a judgment call, what the characters can tell, how a rule applies here. Be brief, two or three sentences. Keep to what the players may know; never reveal a secret, a hidden motive or what lies ahead, and say so plainly if the answer is something their characters would have to find out. Do not narrate, move the story, pass time or resolve any action, and do not ask for rolls: if the answer depends on a roll, say which roll the player could ask for when they act. If the player asks you to put the record right (a sheet, an item, coins, a quest, a person's record, where the party is) and they are right, make the change now with the tool for it, then say in one sentence what you changed; only tools that change the record work here. Never say you will change something later: what no tool of yours can change, say so plainly, and that a player can change their own sheet and the party lead can adjust any hero's sheet or revert the turn.";
+  "[System] The newest table talk asks you, the GM, something out of character. Answer that question and nothing else, as a person running the table would: a ruling, a judgment call, what the characters can tell, how a rule applies here. Your first sentence answers it, and two or three are enough. What the characters are doing or saying is not part of it, and the table's next turn takes it up: narrate nothing, move nobody, pass no time, resolve no action and ask for no rolls. If the answer depends on a roll, say which roll the player could ask for when they act. Keep to what the players may know; never reveal a secret, a hidden motive or what lies ahead, and say so plainly if the answer is something their characters would have to find out. Say it in the words people use at a table, with no word of tools, calls, an engine or a server. Only when the question asks you to put the record right (a sheet, an item, coins, a quest, a person's record) and the player is right, make the change now with the tool for it, answer the question, and say in one sentence what you changed; only tools that change the record work here. Never say you will change something later: what no tool of yours can change, say so plainly, and that a player can change their own sheet and the party lead can adjust any hero's sheet, set where the party is on the map, or revert the turn.";

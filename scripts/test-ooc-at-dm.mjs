@@ -13,7 +13,7 @@ import { call, failure, fakeModel, reply } from "./lib/enforce-narrator.mjs";
 
 const { test, finish } = suite("test-ooc-at-dm");
 
-const { addressesDm, isNarration, moveAwaitsTurn, oocQuestionKind, oocQuestionPending, oocAnswer, OOC_ANSWER_INSTRUCTION, OOC_PROMISE_PROMPT, OOC_RECORD_TOOLS, OOC_UNANSWERED_PREFIX, promisesChange, saidAloud, withinAnAnswer } =
+const { addressesDm, answerAlone, personNotAskedAbout, questionLine, isNarration, moveAwaitsTurn, oocQuestionKind, oocQuestionPending, oocAnswer, OOC_ANSWER_INSTRUCTION, OOC_PROMISE_PROMPT, OOC_RECORD_TOOLS, OOC_UNANSWERED_PREFIX, promisesChange, saidAloud, withinAnAnswer } =
   await import("../src/lib/dm/ooc-question.ts");
 const { getDmTurn } = await import("../src/lib/db/dm-turns.ts");
 const { getLatestDmMessage, listRecentMessages } = await import("../src/lib/db/messages.ts");
@@ -149,10 +149,10 @@ await test("An answer promises no change it does not make, and stays an answer: 
   for (const plain of ["Yes, it's about ten feet. You can try it with an Athletics check when you act.", "I will say this much: the bell is under the chapel.", "Put back: the waterskin is on Pip's sheet again."]) {
     assert.equal(promisesChange(plain), false, plain);
   }
-  for (const tool of ["grant_item", "update_sheet", "tick_objective", "move_party", "modify_gold"]) {
+  for (const tool of ["grant_item", "update_sheet", "tick_objective", "modify_gold"]) {
     assert.equal(OOC_RECORD_TOOLS.has(tool), true, tool);
   }
-  for (const tool of ["request_roll", "start_encounter", "take_rest", "pass_time", "complete_beat", "request_player_input", "pc_attack", "social_check"]) {
+  for (const tool of ["request_roll", "start_encounter", "take_rest", "pass_time", "complete_beat", "request_player_input", "pc_attack", "social_check", "move_party", "update_location"]) {
     assert.equal(OOC_RECORD_TOOLS.has(tool), false, tool);
   }
   // Turn 622eac: the answer went on into the last scene, which the next turn told again.
@@ -172,7 +172,10 @@ await test("@GM gets an out-of-character answer at once: one call, written as ta
   // The turn's tools stay in the prompt so a local narrator's cache holds
   // (src/lib/dm/turn-context.ts proseOnlyTools); the answer may call none of them.
   assert.ok(request.tools?.length, "the answer's prompt lost the turn's tools");
-  assert.equal(request.messages.at(-1).content, OOC_ANSWER_INSTRUCTION);
+  const [told, asked] = request.messages.at(-1).content.split("\n");
+  assert.equal(told, OOC_ANSWER_INSTRUCTION);
+  assert.equal(asked, "The question: Kara: @GM could I jump the gap to the far ledge?", "the question is not named beside the instruction");
+  assert.equal(request.stream, true, "the answer is not streamed, so its time-out is for the whole reply");
   assert.match(JSON.stringify(request.messages), /could I jump the gap/);
   assert.deepEqual(said().at(-1), ["dm", "(ooc) Yes, it's about ten feet. You can try it with a Strength (Athletics) check when you act."]);
   const stored = listRecentMessages(world.campaignId, 1)[0];
@@ -235,12 +238,13 @@ await test("A question while a spotlight waits on another player is answered, an
 });
 
 await test("A question the backend could not answer says so, and asking again is still a question.", async () => {
-  model.script([failure(500), failure(500), failure(500), failure(500)]);
+  model.script(Array.from({ length: 12 }, () => failure(500)));
   assert.equal(await act(world, userId, "@GM is the rope still there?", "ooc"), 202);
   assert.ok(model.served() >= 1);
   const [author, content] = said().at(-1);
   assert.equal(author, "system");
-  assert.ok(content.startsWith(OOC_UNANSWERED_PREFIX), content);
+  // In plain words: what the backend said of itself is for the server's log.
+  assert.equal(content, `${OOC_UNANSWERED_PREFIX}. Ask again, or carry on.`);
   assert.equal(getDmStatus(world.campaignId), "idle");
   model.script([reply({ text: "It is, tied off on this side." })]);
   assert.equal(await act(world, userId, "@GM is the rope still there?", "ooc"), 202);
@@ -312,7 +316,7 @@ await test("@DM, the older mention, in a fight answers and moves nothing: the tu
     assert.equal(model.served(), 3);
     assert.equal(model.requests[1].messages.at(-1).content, OOC_PROMISE_PROMPT);
     assert.ok(carries("Crowbar"), "the promised correction was never made");
-    assert.deepEqual(lines().at(-1), ["dm", "(ooc) Done: the crowbar is back on Pip's sheet."]);
+    assert.deepEqual(lines().at(-1), ["dm", "(ooc) Good catch. Done: the crowbar is back on Pip's sheet."]);
     assert.ok(!lines().some(([, content]) => content.includes("I'll have the server")), "the promise reached the table");
   });
 
@@ -337,8 +341,69 @@ await test("@DM, the older mention, in a fight answers and moves nothing: the tu
     assert.deepEqual(lines().slice(-2), [["dm", "(ooc) Guidance needs a free hand, and Tobin's were full."], ["dm", "Grusha plants her boots on the planks, and the lake stirs once behind her."]]);
   });
 
+  // ---- full epic run 2027-01-01, #42 ----
+
+  // Seq 1269: asked whether a Sleep had cost its slot, the GM set the prisoner
+  // free on the record, for a move that still waited, and was then asked what
+  // it had not done: its defence of itself was the only answer posted.
+  await test("The answer stands when it ends on what the GM will do next, a person the question does not name is left alone, and no call is spent on a promise nobody made.", async () => {
+    const free = call("npc_state", { npc: "Aldous Peen", state: "with_party", reason: "freed from his bonds at his own asking" });
+    const answer = "You were right about the range: the man with the punt had drifted out on the tide, so the spell found nobody and the slot was not spent. The Gullsay run is yours to declare next turn, and I'll move Auntie out on it then.";
+    model.script([reply({ calls: [free] }), reply({ text: `Out of character: ${answer}` })]);
+    assert.equal(await act(table, pipUser, "@GM Sleep works on creatures within 90 feet, and I meant the man, not the boat. Was he out of range when I cast, and did I spend the slot or not?", "ooc"), 202);
+    assert.equal(model.served(), 2, "the answer was sent back for a promise");
+    const [refused] = model.results(model.requests[1]).map((entry) => entry.result);
+    assert.match(refused.error, /The question does not speak of Aldous Peen/);
+    assert.deepEqual(lines().at(-1), ["dm", `(ooc) ${answer}`]);
+  });
+
+  await test("A call that failed is made once more by itself, with no thought, and the answer comes.", async () => {
+    model.script([failure(400), reply({ text: "Yes, take level 4 on your sheets now." })]);
+    assert.equal(await act(table, pipUser, "@GM The act ended and said we level up: do we do level 4 on our sheets now?", "ooc"), 202);
+    assert.deepEqual(lines().at(-1), ["dm", "(ooc) Yes, take level 4 on your sheets now."]);
+  });
+
   table.close();
 }
+
+// The replies of the run, whole, and the answer in each.
+const TOLD_FIRST = "The whistle goes out twice into the rain and Fen's head stays tilted, listening \u2014 nothing answers it yet, and whether the sea has anything to say to that call is a matter for the next turn's dice, not mine.\n\nOOC, again: the Act I milestone put each of you at 300 XP, which is the level 2 step \u2014 level 3 is 900, so level 3 was never on offer. Your sheets already read level 2 with the level-up waiting on them, so yes, take it from your sheets during tonight's long rest; nothing further is needed from me.";
+const TOLD_AFTER = "Yes \u2014 the act's milestone XP is on the record, so each of you can now take level 4 on your own sheets in the app; the level-up itself (HP, features, spells) is yours to choose there, and I can't set it for you. And yes, a long rest on the way is fine \u2014 say the word in-fiction and it's yours.\n\nThe water gave Fen an answer, though not the one he wanted. Muriella watched his hand and the slipway and said, flat and low: \"It heard you, Oakapple. It sent your two notes back \u2014 but from water that is not near, and it sent them the way it sends nothing else: away.\" She did not soften it. \"Gullsay heard your sisters' names and your own. Whether it wants to be found by you yet is not mine to say, and I will not pretend otherwise.\" Fen tied the goodberry he shaped to the top step of Amberley Stair with a hook of string, a mark left the way he found a place, and turned back to the boat.\n\nHedda counted heads aboard \u2014 every soul accounted for, the bells hanging quiet on Auntie's rail \u2014 and the party pushed off from the tide-kept mark into the hard wind, heading south along the Grey Passage's wake toward Threepenny. Muriella did not come with them, but she did not stay silent either: as the shore fell behind, she called up from the stair where Teague can be found \u2014 that the harbourmaster keeps his own hours now, and that the grey coats answer to no bell but his. Whether the Terraces hold the second verse of the hanged man's song is a question for Threepenny, not for this water.\n\nThe oar-strokes settled into a rhythm, and the wind had its back taken off it as the coast opened south. Jory, sung dry and spent, leaned back with the lute across his knees. The long rest is yours to take whenever you call it \u2014 the water is calm enough to sleep on.";
+const BELOW_A_RULE = "**OOC:** You're right on the record \u2014 the server awarded each of you the chapter 10 milestone XP, but it has not flagged you as ready to level up, so your sheets are still showing 3. Level-ups happen on your own sheets once the server says a character can take one; if the table feels the milestone should have opened level 4, the party lead can adjust the record or grant it from the console. Nothing you need to roll for \u2014 it's purely bookkeeping on your side.\n\n---\n\n\"Two pull, two rest, and nobody talks on the swap,\" Hedda says, and her crossbow sits loaded and dry against her knee while she takes the oar again. The rhythm is good work: Fen at the tiller, Jory on the rest turns humming Lobb's verse low enough that only the water hears it, and the ebb and the gale doing most of the pulling for them. Two hours out of Threepenny, the shelf has closed behind them and there is nothing ahead but open southeast water running clean and weak under a clear sky.\n\nVesper has spent her watch on the stern and the answer is nothing. No boat of Sela's comes out of the terraces behind them, no sail on the horizon, no oar-strings in the wake \u2014 whatever Sela's crew decided on the guild-house stair, they stayed on the shelf. The water ahead is the colour Lobb named, not the colour of the crust, and a single gull drops out of the wind, lands thirty feet off the starboard bow, and sits on the water without trying to fly off.\n\nFen leans over the rail, squints at her, and says, very seriously, \"Mrs. Button. You can come aboard, love, if you like the herring.\" The gull does not move, but it does not leave either, and it rides the swell alongside them like a passenger who has decided the ferry is better than the shelf. The oars are still in the water \u2014 say the word, and the party rows on through the day.";
+const ANSWERED_BOTH = "Two things, Vesper. First, the OOC question: the act's milestone XP is already banked on your sheets, so you can take level 5 right now from your own character sheets \u2014 no long rest needed, and Counterspell is on the sorcerer list at 3rd level, so it's yours the moment you hit 5. Second, the spring: Muriella's answer is the whole of it, and the water running east out of this chamber is the same water the shelf carries to the sea. That is the proof.\n\nFen wades on east, torch up, calling for his sisters by name, and the channel answers the way it answered everything \u2014 the water takes the words and gives them back as the run's own sound, and the pale shrimp he names Gerald scuttle off the ledge and are gone. He looks for fresh footprints and finds none: the spring's run is too steady and too warm to hold a print, and the ledge east of the hooks is bare. What the dark does hold is the crust, thicker the further he goes, and the seam coming out of the rock every twenty paces, and the water going on east with no end he can see. Dorrit is not here. The run is not finished.\n\nHedda takes the front beside him, greatsword out, counting heads the way she always does, and the dark holds \u2014 no shape, no sound but the water and the drip of the seam. Behind her Muriella watches the chamber she has just named the source of, and Jory's line lands on her: *if Dorrit isn't at the end of this, we take it to him and make him tell us his price.* Muriella does not soften. \"The physician is beaten by the rot because he has been selling the cure and never asking where it comes from,\" she says. \"Take the crust, take the phrase, take the proof of the spring, and go to him with all three. He will want the price before he will want the answer. That is not a threat, it is the trade.\"\n\nThe proof is in Hedda's tinderbox and on the back of Jory's pages. The run goes on east into the dark, and the way back is the black stair they came down. The choice of what to do with the source of the rot, and with the physician who will want his price, is theirs.";
+
+await test("Of a reply that also told the players' open moves, the table reads the answer alone, with no label of the model's own.", () => {
+  assert.match(answerAlone(TOLD_FIRST, true), /^The Act I milestone put each of you at 300 XP.*nothing further is needed from me\.$/s);
+  assert.match(answerAlone(TOLD_AFTER, true), /^Yes .*say the word in-fiction and it's yours\.$/s);
+  assert.match(answerAlone(BELOW_A_RULE, true), /^You're right on the record.*bookkeeping on your side\.$/s);
+  assert.match(answerAlone(ANSWERED_BOTH, true), /^Two things, Vesper\..*That is the proof\.$/s);
+  // Where the words of a table are not known, a line of speech ends the answer.
+  for (const reply of [TOLD_FIRST, TOLD_AFTER, BELOW_A_RULE]) {
+    assert.equal(answerAlone(reply, false), answerAlone(reply, true));
+  }
+});
+
+await test("An answer in several paragraphs or a list stays whole, and so does one that quotes a rule's name or a word.", () => {
+  const two = "Yes, a short rest gives Second Wind back.\n\nYou can also spend hit dice while you are at it.";
+  assert.equal(answerAlone(two, true), two);
+  const list = "Three ways over the wall:\n\n- the rope Fen left\n- the gate, if somebody has the key\n\nEach needs its own check when you act.";
+  assert.equal(answerAlone(list, true), list);
+  const word = "The word \"lunge\" is only flavour.\n\nFor the rule you want \"Ready\", on your own turn.";
+  assert.equal(answerAlone(word, true), word);
+  const german = "Ja, das geht.\n\nEine Aktion reicht daf\u00fcr, und der Zauberplatz bleibt.";
+  assert.equal(answerAlone(german, false), german);
+  for (const labelled of ["(OOC) About ten feet.", "**OOC:** About ten feet.", "OOC: About ten feet.", "Out of character: about ten feet."]) {
+    assert.equal(answerAlone(labelled, true), "About ten feet.", labelled);
+  }
+});
+
+await test("The record of a person is changed only for a question that speaks of them.", () => {
+  const question = questionLine([{ who: "Vesper Ilmarin", content: "(ooc) @GM did I spend the slot on the man in the punt?" }]);
+  assert.equal(personNotAskedAbout("npc_state", { npc: "Aldous Peen" }, question)?.refused, "rules");
+  assert.equal(personNotAskedAbout("npc_state", { npc: "Aldous Peen" }, "The question: Hedda: @GM Peen is still tied up on our list, can you fix it?"), null);
+  assert.equal(personNotAskedAbout("set_npc", { name: "The Warden" }, "The question: Hedda: @GM why is the warden listed as dead?"), null);
+  assert.equal(personNotAskedAbout("grant_item", { name: "Crowbar" }, question), null, "only a person's record is held to this");
+});
 
 model.close();
 world.close();

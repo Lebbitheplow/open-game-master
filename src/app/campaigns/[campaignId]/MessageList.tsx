@@ -16,7 +16,7 @@ import { useReadingPlace } from "@/app/campaigns/[campaignId]/useReadingPlace";
 import { dmStatusPhrase } from "@/app/campaigns/[campaignId]/dmStatusPhrases";
 import { useDmDraftContent, useDmDraftLines, useDmDraftSeq } from "@/app/campaigns/[campaignId]/liveStore";
 import { useLocale, useT } from "@/lib/locale";
-import { isNarration, voicedByServer } from "@/lib/dm/ooc-question";
+import { isNarration, isOocAnswer, voicedByServer } from "@/lib/dm/ooc-question";
 import { anchorFor, centeredTop } from "@/lib/chronicle-jump-logic";
 import { prefersReducedMotion } from "@/lib/effects-mode";
 import { flashArrival, onArrival } from "@/lib/motion/replay";
@@ -58,6 +58,19 @@ const DmDraftBubble = memo(function DmDraftBubble({
     follow(dmDraft ? "auto" : "smooth");
   }, [dmDraft, dmStatus, follow]);
 
+  if (isOocAnswer(dmDraft)) {
+    // The GM's answer to table talk, as the aside it becomes (MessageItem).
+    return (
+      <div data-draft="" className="session-dm-aside max-w-[92%] animate-fade-up sm:max-w-2xl">
+        <p className="mb-1 flex items-center gap-1.5">
+          <span className="session-speaker truncate">{t("Game Master, out of character")}</span>
+        </p>
+        <div className="session-bubble session-bubble-ooc session-bubble-dm">
+          <p className="whitespace-pre-wrap text-pretty">{dmDraft}</p>
+        </div>
+      </div>
+    );
+  }
   if (dmDraft) {
     // Built as the passage it becomes (MessageItem): same heading, same body.
     return (
