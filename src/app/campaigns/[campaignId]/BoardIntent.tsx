@@ -119,6 +119,7 @@ export function IntentLayer({
   boardWidth,
   boardHeight,
   round,
+  picking = false,
   faceOf,
 }: {
   intents: TokenIntent[] | null | undefined;
@@ -127,6 +128,9 @@ export function IntentLayer({
   boardWidth: number;
   boardHeight: number;
   round?: number;
+  // A square is being picked: the badges let the taps through to the squares
+  // they stand over, a handful of them on a phone's wide board.
+  picking?: boolean;
   faceOf: (token: StageToken) => Array<string | null | undefined>;
 }) {
   const [litId, setLitId] = useState<string | null>(null);
@@ -204,7 +208,8 @@ export function IntentLayer({
               setLitId((current) => (current === actor.id ? null : actor.id));
             }}
             className={cn(
-              "intent-badge pointer-events-auto absolute flex cursor-help items-center gap-1 rounded-full border bg-[rgba(8,6,18,0.9)] py-0.5 pl-0.5 pr-1.5",
+              picking ? "pointer-events-none opacity-60" : "pointer-events-auto",
+              "intent-badge absolute flex cursor-help items-center gap-1 rounded-full border bg-[rgba(8,6,18,0.9)] py-0.5 pl-0.5 pr-1.5",
               isLit ? "border-[#f87171]" : "border-[rgba(220,38,38,0.5)]",
               likely && !isLit && "border-dashed",
             )}

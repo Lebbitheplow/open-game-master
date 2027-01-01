@@ -1772,6 +1772,7 @@ export function BattleMapPanel({
             boardWidth={view.width}
             boardHeight={view.height}
             round={view.round}
+            picking={areaAim.active}
             faceOf={faceOfToken}
           />
         ) : null}

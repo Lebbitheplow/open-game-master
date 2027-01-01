@@ -109,6 +109,12 @@ export default {
         await t.tap(person);
         await untilStill(page).catch(() => undefined);
       }
+      // The Ready step has no Skip either, and its Addons line comes once the
+      // catalog has answered: Begin would leave the setup without it.
+      if (!(await skip.isVisible())) {
+        await eventually(() => row.isVisible(), { timeoutMs: 3_000, label: "the Addons line" }).catch(() => undefined);
+        if (await row.isVisible()) break;
+      }
       await t.tap((await skip.isVisible()) ? skip : next);
       await untilStill(page).catch(() => undefined);
     }
