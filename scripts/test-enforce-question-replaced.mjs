@@ -46,6 +46,11 @@ await test("The run's turn: the dawn question goes with the telling the rest gua
   assert.equal(now.mode, "spotlight", JSON.stringify(now));
   assert.equal(now.prompt, TAPPING, `the table reads the question of a telling that was taken back: ${now.prompt}`);
   assert.deepEqual(now.userIds, [pip.userId], "Pip's answer waits on players who were asked nothing");
+  // Told that nobody was named, where all four were, a model dropped its
+  // question and the turn asked nothing (full epic run 2027-01-01, A7).
+  const first = JSON.stringify(model.results(model.requests[1]));
+  assert.match(first, /Nobody has read this question: it went back with the passage beside it.*Grusha and Pip were named rightly\. Ask it again beside the corrected passage/);
+  assert.doesNotMatch(first, /No player's character was named/);
   // The model was told the truth about the first question's fate: after the
   // correction the floor was nobody's until it asked again.
   const second = model.results(model.requests[3]).at(-1).result;

@@ -172,6 +172,14 @@ export function npcStateWords(state: NpcState, apart = ""): string {
     .join(", ");
 }
 
+// The same as the end of a sentence about them. What they carry is no state
+// they are in: "Lobb is now carries the ledger" was told to the model as its
+// own record (full epic run 2027-01-01, S2).
+export function npcIsNow(state: NpcState): string {
+  const words = npcStateWords({ ...state, carries: [] }) || "free and on their feet";
+  return `is now ${words}${state.carries.length ? ` and carries ${state.carries.join("; ")}` : ""}`;
+}
+
 // Who cows them now, or null: the threat holds while the party is where it
 // was made (a mark with no place holds until it is lifted). Intimidation
 // makes someone comply, never a friend, and only while the one who made the

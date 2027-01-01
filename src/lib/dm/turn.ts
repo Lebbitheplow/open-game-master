@@ -2151,7 +2151,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       }
       switch (toolCall.name) {
         case "request_player_input":
-          return playerInputResult(spotlightSet, inFight, narrateNow, parseSpotlightSheets(inputCalls.find((call) => call === toolCall)?.rawArguments ?? "", sheets, sheetsById));
+          return playerInputResult(spotlightSet, inFight, narrateNow, parseSpotlightSheets(inputCalls.find((call) => call === toolCall)?.rawArguments ?? "", sheets, sheetsById), unasked !== null);
         case "generate_image":
           return { ok: true, note: "The picture is queued with this turn." };
         case "move_party":
