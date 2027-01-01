@@ -16,7 +16,8 @@ import { departureNote, departureOpenings } from "@/lib/dm/departure";
 import { currentTurnId } from "@/lib/dm/job-control";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { fightingParty } from "@/lib/dm/party-budget";
-import { comingTo } from "@/lib/dm/party-rejoin-logic";
+import { partingSpoken } from "@/lib/dm/parting-words";
+import { comingTo, groupsComingTo } from "@/lib/dm/party-rejoin-logic";
 import { oneSceneMove, type OneScene } from "@/lib/dm/same-site";
 import {
   awayIdsOf,
@@ -179,8 +180,9 @@ function placeOnRecord(campaignId: string, to: string, here: string): string {
 // table's outcome check on, the built-in storyteller (a connected agent
 // program names who goes itself, and a read through it would start a
 // program), no fight, two or more of the party in the scene, and a move in
-// the lines this turn answers that is not only speech. A read that fails
-// finds nothing, so it never stops play.
+// the lines this turn answers that is not only speech and, at an English
+// table, speaks of a parting at all. A read that fails finds nothing, so it
+// never stops play.
 export async function readParting(
   campaign: Campaign,
   history: readonly CampaignMessage[],
@@ -210,10 +212,17 @@ export async function readParting(
     return clear();
   }
   const place = getCurrentLocation(campaign.id)?.name ?? "";
+  const english = isEnglish(campaign);
+  const posts = lines.map((line) => ({ id: line.characterId, text: line.content }));
+  // Nobody's post speaks of staying, going alone or a second place: there is
+  // nothing to ask, and the round does not wait for the answer
+  // (parting-words.ts).
+  if (english && !partingSpoken(posts, present)) {
+    return clear();
+  }
   const words = lines.map((line) => `[${sheets.find((sheet) => sheet.id === line.characterId)?.name ?? "Unknown"}] ${line.content.slice(0, 600)}`);
   const reply = await read(partingReading({ party: present.map((sheet) => sheet.name), place, words }));
-  const english = (campaign.gameSettings.tableLanguage ?? "english") === "english";
-  const found = reply === null ? null : parseParting(reply, present, lines.map((line) => line.content).join("\n"), place, { english });
+  const found = reply === null ? null : parseParting(reply, present, posts, place, { english });
   if (!found) {
     return clear();
   }
@@ -259,6 +268,29 @@ export function partingOwed(campaign: Campaign): { name: string; characterIds: s
   return oneSceneMove(campaign, { to: now.to, partOf: "", distance: null, goers: characterIds, present }) ? null : { name: now.to, characterIds };
 }
 
+const isEnglish = (campaign: Campaign) => (campaign.gameSettings.tableLanguage ?? "english") === "english";
+
+// Those a move of this very turn left behind, by the AI's own naming of who
+// went. A storyteller that answers both halves of a round in one passage sends
+// "move_party Second Chance" for the ferryman and then "move_party The Salted
+// Keel" with no names, meaning the others: read as a move of the scene's own,
+// it took the ferryman along to the tavern and left the three who sat there on
+// record at the quay (full epic run 2027-01-01). In memory: a restart in the
+// middle of a turn ends the turn.
+const leftThisTurn = new Map<string, { turnId: string; ids: string[] }>();
+
+function othersOfThisTurn(campaign: Campaign, to: string): string[] {
+  const left = leftThisTurn.get(campaign.id);
+  if (!left || left.turnId !== currentTurnId()) {
+    return [];
+  }
+  const away = getParty(campaign.id).away;
+  const still = left.ids.filter((id) => away.some((group) => group.ids.includes(id)));
+  // Only where their own posts put them: a second room the one who went walks
+  // on into is named the same way.
+  return still.length && groupsComingTo(away, listRecentMessages(campaign.id, 60), to, isEnglish(campaign)).some((id) => still.includes(id)) ? still : [];
+}
+
 // Who a move_party names, as ids: none for a move of everyone in the scene.
 function whoGoes(campaign: Campaign, party: readonly CharacterSheet[], refs: unknown, to: string, from: string, byPerson: boolean): { named: string[]; all: boolean } {
   const wanted = Array.isArray(refs) ? refs.filter((ref): ref is string => typeof ref === "string").map((ref) => ref.trim()) : [];
@@ -268,8 +300,9 @@ function whoGoes(campaign: Campaign, party: readonly CharacterSheet[], refs: unk
   const said = party.filter((sheet) => all || wanted.some((ref) => ref === sheet.id || textKey(ref) === textKey(sheet.name))).map((sheet) => sheet.id);
   // The AI's move of "everyone", in a turn whose players parted the party
   // (readParting): a move of those who go.
-  const parting = byPerson || said.length || samePlaceName(to, from) ? null : partingNow(campaign);
-  return { named: parting ? parting.goes.map((sheet) => sheet.id) : said, all };
+  const unsaid = !byPerson && !said.length && !samePlaceName(to, from);
+  const parting = unsaid ? partingNow(campaign) : null;
+  return { named: parting ? parting.goes.map((sheet) => sheet.id) : unsaid ? othersOfThisTurn(campaign, to) : said, all };
 }
 
 // A move of some of those in the scene to a place that is part of where they
@@ -415,6 +448,12 @@ export function settlePartyMove(campaign: Campaign, move: PartyMove, madeId: str
   // follows it (party-split-logic.ts sceneLines).
   const handed = !move.byPerson && Boolean(currentTurnId());
   const waiting = came && handed ? waitingLines(campaign.id, outcome.arrived, roster) : [];
+  const turnId = move.byPerson ? null : currentTurnId();
+  if (turnId && outcome.stayed.length) {
+    leftThisTurn.set(campaign.id, { turnId, ids: outcome.stayed });
+  } else {
+    leftThisTurn.delete(campaign.id);
+  }
   const clock = getClock(campaign.id).instant;
   const { made: madeBefore, cut: cutBefore } = getParty(campaign.id);
   const owed = Object.fromEntries(Object.entries(cutOwed(listRecentMessages(campaign.id, 60), cutBefore)).filter(([id]) => !gone.has(id)));
@@ -488,6 +527,21 @@ export function splitBlocksFor(campaign: Campaign, sheets: readonly CharacterShe
   return { standing: splitStateBlock({ here, place, away: party.away, roster: sheets, behind: fresh ? restCredit(party.cut, getClock(campaign.id).instant) : 0 }), parting };
 }
 
+// Whoever a refused call names, and their own waiting posts put in this scene:
+// they are here, and the record is put right before the call runs. Refused, a
+// hero's sleight of hand and the stub another tore from a ledger were lost
+// with the turn, both done in the very tavern the scene was at (full epic run
+// 2027-01-01). False when the posts say nothing of the kind.
+function joinedByTheirWords(campaign: Campaign, name: string, args: Record<string, unknown>, roster: readonly { id: string; name: string; place: string }[], here: string): boolean {
+  const coming = groupsComingTo(getParty(campaign.id).away, listRecentMessages(campaign.id, 60), here, isEnglish(campaign));
+  const left = roster.filter((sheet) => !coming.includes(sheet.id));
+  if (!coming.length || left.length === roster.length || sceneRefusal(name, args, left, here)) {
+    return false;
+  }
+  joinScene(campaign, coming);
+  return true;
+}
+
 // A call that names someone who is not in the scene. A fight's own absentees
 // are the fight's to refuse (fight-away-logic.ts): their initiative roll is
 // how they arrive, and that call names them.
@@ -500,7 +554,9 @@ export function sceneCallRefusal(campaign: Campaign, name: string, args: Record<
   const sheets = [...sheetsById.values()];
   const elsewhere = elsewhereBySheet(campaign.id, sheets);
   const roster = sheets.filter((sheet) => elsewhere.has(sheet.id) && !atFight.has(sheet.id)).map((sheet) => ({ id: sheet.id, name: sheet.name, place: elsewhere.get(sheet.id) ?? "" }));
-  return roster.length ? sceneRefusal(name, args, roster, getCurrentLocation(campaign.id)?.name ?? "") : null;
+  const here = getCurrentLocation(campaign.id)?.name ?? "";
+  const refused = roster.length ? sceneRefusal(name, args, roster, here) : null;
+  return refused && !getActiveEncounter(campaign.id) && joinedByTheirWords(campaign, name, args, roster, here) ? null : refused;
 }
 
 // The time the scene was away from those it is with now, still unspent: a

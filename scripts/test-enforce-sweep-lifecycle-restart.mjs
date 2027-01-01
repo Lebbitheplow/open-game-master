@@ -60,6 +60,7 @@ const REGISTRY = {
   "feature-teleport.ts:credits": { kind: "ruling", what: "\"A restart forgets them; the move is then refused as an unpaid teleport, and nothing was moved for free.\"" },
   "hands-full-ask.ts:asked": { kind: "ruling", what: "\"A restart forgets which characters' full hands wait on their player; the storyteller turn it was noted in ends with the restart, so nothing waits on it.\"" },
   "manual-ticks.ts:ticks": { kind: "ruling", what: "\"A restart forgets them, which costs only the old behaviour (the cast spends).\"" },
+  "party-split.ts:leftThisTurn": { kind: "plumbing", what: "who the running turn's own move left behind; a restart gives the turn up" },
   "world-tools.ts:marchesAsked": { kind: "ruling", what: "\"A restart forgets the question, and it is asked once more.\"" },
   "journey-casts.ts:heldIn": { kind: "ruling", what: "\"A restart forgets it, and a casting is held once more, which costs the turn one call.\"" },
   "provoking-move-logic.ts:asked": { kind: "ruling", what: "\"A restart forgets them, and the move is asked about once more.\"" },

@@ -1,3 +1,5 @@
+import { GOES, leftBehind, partingSpoken, type PostLine } from "@/lib/dm/parting-words";
+import { SPOKEN_SPAN, spokenAside } from "@/lib/dm/spoken-aside";
 import { LIST_REF, SINGLE_REF } from "@/lib/dm/arg-coerce";
 import { containsPhrase, textKey, words as wordsOf } from "@/lib/language/text-logic";
 
@@ -751,10 +753,6 @@ export function partingReading(input: { party: readonly string[]; place: string;
 // which ends too much else to read).
 const ASKED = /[?？]["'”’»)\]\s]*$/u;
 
-// What a line holds between double quotation marks, of any script's kind: the
-// words a character says aloud. A mark left open runs to the end of its line.
-const SPOKEN_SPAN = /["“”«»„‹›「」『』][^"“”«»„‹›「」『』\n]*["“”«»„‹›「」『』]?/gu;
-
 // ---- what a reading is held to (arc run 2026-12-26) ----
 //
 // A full campaign on a 35B local reader parted the party four times, and all
@@ -767,14 +765,11 @@ const SPOKEN_SPAN = /["“”«»„‹›「」『』][^"“”«»„‹›「
 // plainly goes somewhere the others do not: an act and not a line spoken, to
 // a place the players named. Whatever is unsure keeps the party together.
 //
-// The three lists below are English, read only at an English table and only
-// to hold a parting back: every other table is read by the reader alone, as
+// The two lists below and the words of staying and going apart
+// (parting-words.ts) are English, read only at an English table and only to
+// hold a parting back: every other table is read by the reader alone, as
 // before, and by the checks that need no words (spoken only, a destination
 // nobody wrote, no destination). A miss in any of them parts nobody.
-
-// The plain English ways a character sets off.
-const GOES =
-  /\b(?:go|goes|going|went|walk|walks|head|heads|heading|leave|leaves|leaving|slip|slips|sneak|sneaks|creep|creeps|steal|steals|scout|scouts|run|runs|ride|rides|row|rows|sail|sails|swim|swims|climb|climbs|cross|crosses|enter|enters|follow|follows|return|returns|hurry|hurries|dash|dashes|rush|rushes|march|marches|wander|wanders|depart|departs|travel|travels|come|comes|descend|descends|ascend|ascends|trail|trails|tail|tails|shadow|shadows|make for|makes for|set off|sets off|set out|sets out|duck out|ducks out)\b/i;
 
 // A destination that is no place: a direction, or a way through to the next
 // spot of the same scene. "Through the door", "outside", "a few steps ahead"
@@ -788,15 +783,7 @@ const NO_PLACE_WORDS = new Set(
 // "Let's go home", "Take us", "we follow", "takes the lead", "wait for us".
 // Said by anyone the reading places, they make the move everyone's.
 const GROUP_GOES =
-  /\b(?:let['’]?s|let us)\s+(?:all\s+)?(?:go|get|head|move|leave|follow|be off|press on|make for|return|keep going|keep moving)\b|\b(?:take|takes|lead|leads|bring|brings|show|shows|guide|guides|get|gets|row|rows|ferry|ferries|carry|carries|walk|walks)\s+us\b|\bwe(?:\s+all)?\s+(?:go|head|leave|follow|move|press on|make for|set off|set out|return|walk|ride|row|climb|cross|enter)\b|\b(?:take|takes|taking|took)\s+the\s+lead\b|\b(?:lead|leads|leading)\s+(?:the\s+)?(?:way|party|others|group|rest|them)\b|\b(?:all|everyone|everybody)\s+(?:together|go|goes|follow|follows)\b|\bnobody\s+stays\b|\bwait(?:s|ing)?\s+(?:up|for\s+(?:me|us|him|her|them|the\s+(?:others|rest)))\b/i;
-
-// A text with the words its characters say aloud set aside, line by line.
-export function spokenAside(text: string): string {
-  return text
-    .split("\n")
-    .map((line) => line.replace(SPOKEN_SPAN, " "))
-    .join("\n");
-}
+  /\b(?:let['’]?s|let us)\s+(?:all\s+)?(?:go|get|head|move|leave|follow|be off|press on|make for|return|keep going|keep moving)\b|\b(?:take|takes|lead|leads|bring|brings|show|shows|guide|guides|get|gets|row|rows|ferry|ferries|carry|carries|walk|walks)\s+us\b|\b(?:come|comes|coming|walk|walks|go|goes)\s+with\s+us\b|\bwe(?:\s+all)?\s+(?:go|head|leave|follow|move|press on|make for|set off|set out|return|walk|ride|row|climb|cross|enter)\b|\b(?:take|takes|taking|took)\s+the\s+lead\b|\b(?:lead|leads|leading)\s+(?:the\s+)?(?:way|party|others|group|rest|them)\b|\b(?:all|everyone|everybody)\s+(?:together|go|goes|follow|follows)\b|\bnobody\s+stays\b|\bwait(?:s|ing)?\s+(?:up|for\s+(?:me|us|him|her|them|the\s+(?:others|rest)))\b/i;
 
 // The part of a quote the players wrote as an act: what is left of it once
 // the words said aloud are set aside, and found in the players' own acts
@@ -830,7 +817,17 @@ type Placed = { id: string; name: string; way: number; to: string; quote: string
 // reply cannot be read, says nobody has set off, places nobody away from the
 // rest, or leaves nobody to go; one gone no further than within call of the
 // others has not left.
-export function parseParting(reply: string, party: readonly Named[], words: string, place: string, table: { english?: boolean } = {}): { ids: string[]; to: string } | null {
+//
+// `lines`: the posts, each with the hero who acts in it. One who stays is held
+// to an act as one who leaves is: a run's bard handed over some pages, or only
+// said "walk with us", and was left behind by it twice (full epic run
+// 2027-01-01). At an English table the players' own words must part them too
+// (parting-words.ts leftBehind).
+export function parseParting(reply: string, party: readonly Named[], lines: readonly PostLine[], place: string, table: { english?: boolean } = {}): { ids: string[]; to: string } | null {
+  if (table.english && !partingSpoken(lines, party)) {
+    return null;
+  }
+  const words = lines.map((line) => line.text).join("\n");
   const start = reply.indexOf("{");
   const end = reply.lastIndexOf("}");
   if (start < 0 || end <= start) {
@@ -899,7 +896,12 @@ export function parseParting(reply: string, party: readonly Named[], words: stri
     return null;
   }
   const goes = new Set(standing.filter((entry) => entry.way === followed).map((entry) => entry.id));
-  const ids = [...new Set(standing.filter((entry) => !goes.has(entry.id)).map((entry) => entry.id))];
+  // Who only spoke has said nothing of staying, in any language.
+  const apart = (entry: Placed) =>
+    !goes.has(entry.id) &&
+    (entry.way !== 0 || !entry.held || Boolean(entry.acted)) &&
+    (!table.english || leftBehind(lines, party, entry.id, [...goes], ways.has(entry.way)));
+  const ids = [...new Set(standing.filter(apart).map((entry) => entry.id))];
   if (!ids.length || ids.length >= party.length) {
     return null;
   }
