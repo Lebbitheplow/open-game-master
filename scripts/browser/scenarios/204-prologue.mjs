@@ -9,7 +9,7 @@ export default {
   async run(t) {
     const { page, root, ids, viewport } = t;
     await t.open(`/campaigns/${ids.bench2.prologue[viewport].id}`);
-    const told = page.locator(root).getByText("Aldermere lives by the river").first();
+    const told = page.locator(`${root}p`).filter({ hasText: "Aldermere lives by the river" }).first();
     await eventually(() => told.count(), { timeoutMs: 30_000, label: "the prologue in the log" });
     const headings = await page.evaluate(() => [...document.querySelectorAll("*")].filter((node) => node.children.length === 0 && /^(Prologue|Game Master)$/i.test(node.textContent.trim()) && node.getClientRects().length).map((node) => node.textContent.trim().toLowerCase()));
     check(headings.filter((text) => text === "prologue").length === 1, `the passage is headed Prologue once (${headings.join(", ")})`);
