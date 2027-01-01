@@ -4498,6 +4498,8 @@
     "lib/db/sheet-resync.ts#LIKE": [["key",1,"JSON sheets"]],
     "lib/db/sheet-resync.ts#str-eq": [["key",1,"SQL column names, types, DDL, provider ids and NODE_ENV values"]],
     "lib/db/sheet-resync.ts#toLowerCase": [["key",1,"class slug"]],
+    "lib/db/companion-npcs.ts#str-eq": [["key",1,"the file extension jpg, for its image type"]],
+    "lib/db/companion-npcs.ts#toLowerCase": [["key",1,"the file extension of a stored portrait's own address, for its image type"]],
     "app/campaigns/[campaignId]/SessionsPanel.tsx#str-eq": [["key",2,"a recap's stored status and the action busy, fixed choices"]],
     "lib/i18n/distance.ts#\\b": [["key",4,"the interface's own English catalog keys (developer-written source lines) and the metres languages' codes, read to find a line's distance placeholders; never a record's name or words a person wrote"]],
     "lib/i18n/distance.ts#\\w": [["key",3,"the interface's own English catalog keys (developer-written source lines) and the metres languages' codes, read to find a line's distance placeholders; never a record's name or words a person wrote"]],

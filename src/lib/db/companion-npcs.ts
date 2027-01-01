@@ -1,5 +1,5 @@
 import { getDatabase, nowIso } from "@/lib/db/core";
-import { getNpcById, listNpcs, setNpcPortrait, touchCast, type Npc } from "@/lib/db/npcs";
+import { getNpcById, getNpcByName, listNpcs, setNpcPortrait, touchCast, type Npc } from "@/lib/db/npcs";
 import { attractionBlank, attractionJson, type Attraction } from "@/lib/attraction";
 import { derivePersonality } from "@/lib/dm/npc-logic";
 import { defaultValues } from "@/lib/dm/companion-values-logic";
@@ -7,7 +7,7 @@ import { departedSheet, saveDepartedSheet, seedCompanionValues, type DepartedShe
 import { companionDeparture } from "@/lib/db/companion-departures";
 import { textKey } from "@/lib/language/text-logic";
 import { isUploadedImagePath } from "@/lib/uploads";
-import type { CharacterSheet } from "@/lib/schemas/sheet";
+import type { CharacterSheet, SheetAttachment } from "@/lib/schemas/sheet";
 
 // The person behind a lasting AI companion (#503 Phase 0.1, landed with
 // issue 501). A companion's sheet carries a free-text personality brief and
@@ -113,6 +113,26 @@ export function companionAttraction(sheet: CompanionLike, npc: Npc | null): Attr
     return sheet.attraction ?? null;
   }
   return npc && !attractionBlank(npc.attraction) ? npc.attraction : null;
+}
+
+// The face the table already knows someone by, as the portrait of the sheet
+// they join the party on. Null for a stranger, and for one of the Cast nobody
+// has painted. Joining used to start a sheet with no portrait, so a lasting
+// companion was painted a second, different face and a guest fell back to a
+// stand-in, while the face they were met with stayed on their own row.
+// `described` is what the recruiter says of them (getNpcByName).
+export function portraitOnFile(campaignId: string, name: string, described = ""): SheetAttachment | null {
+  const url = getNpcByName(campaignId, name, described)?.portraitUrl;
+  if (!url) {
+    return null;
+  }
+  const extension = url.split(".").pop()?.toLowerCase() ?? "";
+  return {
+    id: crypto.randomUUID(),
+    name: `${name} portrait`.slice(0, 120),
+    type: extension === "jpg" ? "image/jpeg" : `image/${extension}`,
+    url,
+  };
 }
 
 // Written as a lasting companion is dismissed, before its sheet goes: the
