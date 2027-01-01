@@ -179,5 +179,49 @@ async function win(before = async () => undefined) {
 }
 const pay = (args) => ai.invoke("modify_gold", { characterId: hedda.id, ...args });
 
+await test("The purse the server paid is not paid again a turn later, however the GM words it; another sum is", async () => {
+  await win();
+  const { listAuditSince } = await import("../src/lib/db/sheet-audit.ts");
+  const share = listAuditSince(world.campaignId, world.campaign().createdAt).findLast((entry) => entry.characterId === hedda.id && entry.reason === PURSE_REASON);
+  assert.ok(share, "the server paid Hedda's share");
+  const held = gold();
+  ai.fresh();
+  world.say("player", "I pocket my share.", hedda);
+  // The run's own words, and two more.
+  for (const reason of ["Hedda's share of the coin found on the fallen Grey Passage crew", "coins from the Deck Hand's pockets"]) {
+    const again = await pay({ delta: 4, reason });
+    assert.match(again.error ?? "", /was paid as the fight ended/, reason);
+  }
+  const same = await pay({ delta: Number(share.delta.copper) / 100, reason: "her cut" });
+  assert.match(same.error ?? "", /was paid as the fight ended/, "the same sum under no name at all");
+  const split = await ai.invoke("party_award", { characterIds: [fen.id, hedda.id], gold: 6, reason: "the coin on the fallen, shared out" });
+  assert.match(split.error ?? "", /was paid as the fight ended.*party_award again without gold/, JSON.stringify(split));
+  assert.equal(gold(), held);
+  const rolled = await ai.invoke("roll_treasure", { cr: 1, individual: true, reason: "the pockets of the dead" });
+  assert.match(rolled.error ?? "", /already: nothing was rolled/, JSON.stringify(rolled));
+  // What is not the purse goes through: another sum for another reason, and
+  // one the GM says is another.
+  const harbour = await pay({ delta: 37, reason: "the harbourmaster pays for the bells" });
+  assert.equal(harbour.ok, true, harbour.error);
+  const more = await pay({ delta: 5, reason: "a second purse sewn in the Deck Hand's coat", additional: true });
+  assert.equal(more.ok, true, more.error);
+});
+
+await test("Coin the GM already took off them while the fight was on is the purse: the server adds none at its end", async () => {
+  await win(async () => {
+    const taken = await pay({ delta: 6, reason: "cut from the Deck Hand's belt", additional: true });
+    assert.equal(taken.ok, true, taken.error);
+  });
+  const { listAuditSince } = await import("../src/lib/db/sheet-audit.ts");
+  const { getLatestEndedEncounter } = await import("../src/lib/db/encounters.ts");
+  const since = getLatestEndedEncounter(world.campaignId).createdAt;
+  const paid = listAuditSince(world.campaignId, since).filter((entry) => entry.kind === "modify_gold" && entry.characterId === hedda.id);
+  assert.deepEqual(paid.map((entry) => entry.reason), ["cut from the Deck Hand's belt"]);
+});
+
+// ---- hands, hiding, and a line of fire -----------------------------------
+
+const axes = () => world.sheet(hedda.id).equipment.find((item) => item.name === "Handaxe");
+
 await finish();
 world.close();

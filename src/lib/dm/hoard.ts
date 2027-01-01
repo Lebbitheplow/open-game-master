@@ -8,6 +8,7 @@ import { tableNote } from "@/lib/dm/between-io";
 import { partyPrevailed } from "@/lib/dm/cast-foes-logic";
 import { actBossFell, actHoardKey, carriesCoin, hoardGold, hoardItems, partyTier } from "@/lib/dm/hoard-logic";
 import type { ItemCall } from "@/lib/dm/item-claims-logic";
+import { pocketsEmptied, purseAlreadyTaken, PURSE_REASON } from "@/lib/dm/fight-purse";
 import { isKnockedOut } from "@/lib/dm/knockout";
 import { tableT } from "@/lib/dm/lend-character";
 import { payees } from "@/lib/dm/quest-reward";
@@ -28,6 +29,7 @@ type Found = { coin: string; each: string; items: Array<{ item: string; name: st
 
 const FIGHT = "treasure:fight";
 const HOARD = "treasure:hoard";
+const ASKED = "treasure:asked";
 
 // The coin split evenly and each item to whom it was picked for, through the
 // one door for what the server gives (server-gift.ts), and the line the table
@@ -76,14 +78,17 @@ function note(campaign: Campaign, turnId: string, key: string, found: Found) {
 
 // A won fight against foes with pockets leaves one purse, by the strongest of
 // them, shared by whoever was in it.
-export function leavePockets(campaign: Campaign, turn: DmTurn, outcome: string, beaten: readonly EncounterEnemy[], heroes: readonly CharacterSheet[]): string | null {
+export function leavePockets(campaign: Campaign, turn: DmTurn, outcome: string, beaten: readonly EncounterEnemy[], heroes: readonly CharacterSheet[], encounter?: Encounter): string | null {
   const sharing = heroes.filter((sheet) => !sheet.summon && !sheet.isCompanion);
   const foes = beaten.filter((enemy) => enemy.xp > 0 && carriesCoin(creatureTypeOf(enemy.stats)));
   if (!partyPrevailed(outcome) || !foes.length || !sharing.length || hasHumanDm(campaignSeats(campaign))) {
     return null;
   }
+  if (encounter && purseAlreadyTaken(campaign, encounter, foes.map((enemy) => enemy.displayName))) {
+    return "the coin on the fallen was paid out while the fight was on: there is no more of it, so pay, grant and roll nothing for them.";
+  }
   const tier = treasureTierForCr(Math.max(...foes.map((enemy) => enemy.cr)));
-  const found = hand(campaign, turn.id, sharing, hoardGold(tier, true), [], "Found on the fallen", (finds) => tableT(campaign)("Found on the fallen: {finds}.", { finds }));
+  const found = hand(campaign, turn.id, sharing, hoardGold(tier, true), [], PURSE_REASON, (finds) => tableT(campaign)("Found on the fallen: {finds}.", { finds }));
   note(campaign, turn.id, FIGHT, found);
   return toldAs(found);
 }
@@ -122,7 +127,7 @@ export function leaveSpoils(campaign: Campaign, turn: DmTurn, encounter: Encount
   const arc = getCampaignById(campaign.id)?.storyArc;
   const boss = arc && actBossFell(arc, currentAct(arc), beaten.map((enemy) => enemy.displayName), foeIsBoss);
   // One or the other: a boss's hoard is what was on them too.
-  return (boss ? leaveActHoard(campaign.id, turn.id) : null) ?? leavePockets(campaign, turn, outcome, beaten, heroes);
+  return (boss ? leaveActHoard(campaign.id, turn.id) : null) ?? leavePockets(campaign, turn, outcome, beaten, heroes, encounter);
 }
 
 // The storyteller's own roll_treasure. A foe's purse the fight already left is
@@ -132,6 +137,13 @@ export function treasureCall(campaign: Campaign, turn: DmTurn, args: Record<stri
   const already = turnLedger(campaign.id, turn.id, args.individual ? FIGHT : HOARD) ?? (args.individual ? turnLedger(campaign.id, turn.id, HOARD) : null);
   if (already) {
     return { ok: true, repeat: true, treasure: String(already.treasure), note: "This turn's treasure was already found; nothing more was rolled." };
+  }
+  // A turn or two after the fight, the fallen have nothing left on them: said
+  // once, and another's purse is rolled when the call comes again.
+  const emptied = args.individual && !turnLedger(campaign.id, turn.id, ASKED) ? pocketsEmptied(campaign) : null;
+  if (emptied) {
+    writeTurnLedger(campaign.id, turn.id, ASKED, {});
+    return { error: `${emptied.treasure}: nothing was rolled. Tell them pocketing it. Only for the purse of somebody else, send this again.`, retry: true };
   }
   const found = args.individual ? null : leaveActHoard(campaign.id, turn.id);
   return found ? { ok: true, treasure: found } : null;
