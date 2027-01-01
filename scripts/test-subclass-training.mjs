@@ -198,6 +198,8 @@ await test("A bard who takes College of Lore at level 3 is asked for the three s
   const refused = buildLevelUp(bardAt2, levelRequest(), context);
   assert.ok("error" in refused);
   assert.match(refused.error, /Bonus Proficiencies \(Lore\): pick 3 skills/);
+  // And where the request names them, for an app that fills it in by key.
+  assert.equal(refused.field, "featChoices.Bonus Proficiencies (Lore).skills");
   const taken = buildLevelUp(bardAt2, levelRequest({ featChoices: keyedFeatChoices({ "Bonus Proficiencies (Lore)": { skills: ["arcana", "history", "stealth"] } }) }), context);
   assert.ok(!("error" in taken), taken.error);
   for (const skill of ["arcana", "history", "stealth", "acrobatics"]) {

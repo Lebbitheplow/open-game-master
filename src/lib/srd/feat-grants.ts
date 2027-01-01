@@ -93,6 +93,15 @@ export function featPicksOwed(feat: string, spec: FeatGrantSpec, picks: FeatPick
   return owed.length ? `${feat}: pick ${owed.join(", ")}.` : null;
 }
 
+// The same picks by where a request names them ("featChoices.Linguist.languages"):
+// the sentence is the player's, and an app or an agent filling the request in
+// by key could not tell from it which key the pick belongs to.
+export function featPicksField(feat: string, spec: FeatGrantSpec, picks: FeatPicks | undefined): string {
+  const open = (["languages", "skills", "expertise", "weapons", "tools"] as const).find((kind) => spec[kind] > named(picks?.[kind]).length);
+  const kind = open ?? (spec.any > anyPicksMade(spec, picks) ? spec.anyKinds[0] : "damageType");
+  return `featChoices.${feat}.${kind}`;
+}
+
 // Everything a feat still waits for, training and spells alike: the one
 // sentence the builder's gate and the level-up dialog show.
 export function featOwed(feat: string, spec: FeatGrantSpec, picks: FeatPicks | undefined): string | null {
@@ -119,7 +128,9 @@ export type FeatGrantInput = {
 };
 
 // `owed`: the picks still to make, when they may wait (picksMayWait).
-export type FeatGrantVerdict = { proficiencies: Proficiencies; problems: string[]; owed?: string[] };
+// `field`: where the request names the first pick left open, when that is the
+// first problem.
+export type FeatGrantVerdict = { proficiencies: Proficiencies; problems: string[]; owed?: string[]; field?: string };
 
 const WEAPON_NAMES = new Set(SRD_WEAPONS.map((weapon) => lower(weapon.name)));
 const WEAPON_KINDS = new Map(SRD_WEAPONS.map((weapon) => [lower(weapon.name), weapon.kind]));
@@ -129,6 +140,7 @@ const weaponName = (name: string) => SRD_WEAPONS.find((weapon) => lower(weapon.n
 // picks as the sheet records them, held to the feat's text when strict.
 export function applyFeatGrants(input: FeatGrantInput): FeatGrantVerdict {
   const problems: string[] = [];
+  let field: string | undefined;
   const owedPicks: string[] = [];
   let languages = [...input.proficiencies.languages];
   let skills = [...input.proficiencies.skills];
@@ -175,6 +187,9 @@ export function applyFeatGrants(input: FeatGrantInput): FeatGrantVerdict {
     if (input.strict) {
       const owed = featPicksOwed(feat.name, spec, picks);
       if (owed) {
+        if (!input.picksMayWait && !problems.length) {
+          field = featPicksField(feat.name, spec, picks);
+        }
         (input.picksMayWait ? owedPicks : problems).push(owed);
       }
       const element = lower(picks.damageType ?? "");
@@ -330,6 +345,7 @@ export function applyFeatGrants(input: FeatGrantInput): FeatGrantVerdict {
     problems,
     proficiencies: { ...input.proficiencies, languages, skills, expertise, weapons, tools, armor },
     ...(owedPicks.length ? { owed: owedPicks } : {}),
+    ...(field ? { field } : {}),
   };
 }
 

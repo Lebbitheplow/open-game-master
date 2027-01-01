@@ -10,7 +10,7 @@
       "cssGzipKiB": 148
     },
     "campaigns/[campaignId]/table/page": {
-      "jsGzipKiB": 1000,
+      "jsGzipKiB": 1010,
       "cssGzipKiB": 148
     },
     "workshop/page": {

@@ -1,7 +1,6 @@
 "use client";
 
 import { SheetFaith } from "./SheetFaith";
-import { owedChoices } from "@/lib/srd/owed-choices";
 import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { returnFocus } from "@/components/ui/return-focus";
@@ -749,11 +748,7 @@ export function CharacterSheetDialog({
 
           {evolvingItems ? <SheetItemMagic sheet={sheet} steersStory={steersStory} className="mt-4" /> : null}
 
-          {owedChoices(sheet).length ? (
-            <SheetBlock className="mt-4" title={t("Choices owed")}>
-              <OwedPicks sheet={sheet} mine={mine} />
-            </SheetBlock>
-          ) : null}
+          <OwedPicks sheet={sheet} mine={mine} />
           {sheet.features.length ? (
             <SheetBlock className="mt-4" title={t("Features and traits")}>
               <FeatureChips

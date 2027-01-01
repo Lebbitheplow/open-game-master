@@ -271,6 +271,20 @@ export function featSpellsOwed(feat: string, spec: FeatSpellSpec, picks: FeatSpe
   return owed.length ? `${feat}: pick ${owed.join(", ")}.` : null;
 }
 
+// Where a request names them, as featPicksField does for the training.
+function featSpellsField(feat: string, spec: FeatSpellSpec, picks: FeatSpellPicks | undefined): string {
+  const has = (list: string[] | undefined) => (list ?? []).filter((entry) => entry && entry.trim()).length;
+  const kind =
+    spec.listChoice && !(picks?.list ?? "").trim()
+      ? "list"
+      : spec.ability === "choice" && !picks?.ability
+        ? "ability"
+        : spec.cantrips > has(picks?.cantrips)
+          ? "cantrips"
+          : "spells";
+  return `featChoices.${feat}.${kind}`;
+}
+
 // A spell the legality judge can see: its level, class lists, school and
 // ritual tag where known.
 export type KnownSpell = { name: string; level: number; classes: string[]; school?: string | null; ritual?: boolean };
@@ -310,11 +324,13 @@ export type FeatSpellInput = {
   picksMayWait?: boolean;
 };
 
-export type FeatSpellVerdict = { grants: FeatSpellGrant[]; problems: string[]; owed?: string[] };
+// `field`: as FeatGrantVerdict has it (feat-grants.ts).
+export type FeatSpellVerdict = { grants: FeatSpellGrant[]; problems: string[]; owed?: string[]; field?: string };
 
 // The spells every feat on the sheet teaches, with the picks as recorded.
 export function featSpellGrants(input: FeatSpellInput): FeatSpellVerdict {
   const problems: string[] = [];
+  let field: string | undefined;
   const owedPicks: string[] = [];
   const grants: FeatSpellGrant[] = [];
   for (const feat of input.feats) {
@@ -326,7 +342,11 @@ export function featSpellGrants(input: FeatSpellInput): FeatSpellVerdict {
     if (input.strict) {
       const owed = featSpellsOwed(feat.name, spec, picks);
       if (owed) {
-        (input.picksMayWait || feat.mayWait ? owedPicks : problems).push(owed);
+        const waits = input.picksMayWait || feat.mayWait;
+        if (!waits && !problems.length) {
+          field = featSpellsField(feat.name, spec, picks);
+        }
+        (waits ? owedPicks : problems).push(owed);
       }
     }
     const list = spec.listChoice ? textKey(picks.list ?? "") || null : null;
@@ -393,7 +413,7 @@ export function featSpellGrants(input: FeatSpellInput): FeatSpellVerdict {
       ability,
     });
   }
-  return { grants, problems, ...(owedPicks.length ? { owed: owedPicks } : {}) };
+  return { grants, problems, ...(field ? { field } : {}), ...(owedPicks.length ? { owed: owedPicks } : {}) };
 }
 
 // Each word's first letter, not the one after a possessive's apostrophe

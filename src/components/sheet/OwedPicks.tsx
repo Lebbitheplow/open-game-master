@@ -20,24 +20,9 @@ import { subclassChoicePickName, subclassChoiceSummary } from "@/lib/content/sub
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { textKey } from "@/lib/language/text-logic";
 import { useLocale, useT } from "@/lib/locale";
-
-// The two refusals sendOwed writes itself (the server's own error text rides
-// through as it came): matched by identity at the render site and said in
-// the reader's language there (the engineRefusalKey pattern,
-// src/lib/battlemap/hand-core.ts). Values stay the English the route's
-// callers have always read.
-const REFUSED = "The pick was refused.";
-const UNREACHABLE = "Could not reach the server.";
-
-// A refusal as the reader reads it: the sheet's own two words in the
-// reader's language, a server error as the server said it.
-function refusalWords(t: (key: string, vars?: Record<string, string | number> & { context?: string }) => string, refusal: string): string {
-  return refusal === REFUSED
-    ? t("The pick was refused.")
-    : refusal === UNREACHABLE
-      ? t("Could not reach the server.", { context: "sheet.owed.unreachable" })
-      : refusal;
-}
+import { LateChoices, useSheetOwed } from "./LateChoices";
+import { owedRefusalWords, sendOwed } from "./owed-send";
+import { SheetBlock } from "./SheetParts";
 
 // The picks a character's levels earned and no level-up offered, made right
 // on the sheet (issue #833): a sorcerer saved before Dragon Ancestor was a
@@ -47,28 +32,35 @@ function refusalWords(t: (key: string, vars?: Record<string, string | number> & 
 // "Keep" to save it through POST /sheet/owed, which holds it to the slots
 // the classes give (src/lib/srd/owed-picks-logic.ts). An older host has no
 // such route: the sheet then only lists what is owed.
-// The block's words come first, each true for what it lists: the next
-// level-up takes the class's own choices, and a class feature's picks are
-// made here, on the player's own sheet, or at a level-up that offers them
-// on a host without the route (owed-choices.ts owedChoicesSentences).
+// What the level itself left (a subclass, an improvement, a wizard's two
+// spells) is made here too, with the confirm sheet's pickers (LateChoices.tsx).
+// The block's words come first, each true for what it lists
+// (owed-choices.ts owedChoicesSentences). Nothing owed, no block.
 export function OwedPicks({ sheet, mine }: { sheet: CharacterSheet; mine: boolean }) {
+  const t = useT();
   const capabilities = useCapabilities();
   const offered = hostOffers(capabilities, "owedPicks");
+  const late = hostOffers(capabilities, "owedOnSheet");
+  const open = useSheetOwed(sheet, mine && late);
   const slots = owedPickSlots(sheet);
   // A host before ritualBookPicks takes only the languages.
   const owed = hostOffers(capabilities, "ritualBookPicks") ? slots : { ...slots, training: slots.training.filter(onlyLanguage) };
   const where = !mine ? "owner" : offered ? "here" : "level-up";
-  const sentences = owedChoicesSentences(owedChoiceGroups(sheet), where);
+  const sentences = owedChoicesSentences(owedChoiceGroups(sheet), where, late);
   const pickers = where === "here" && (owed.options.length > 0 || owed.choices.length > 0 || owed.styles.count > 0 || owed.training.length > 0);
+  if (!sentences.length && !open) {
+    return null;
+  }
   return (
-    <>
+    <SheetBlock className="mt-4" title={t("Choices owed")}>
       {sentences.map((line) => (
         <p key={line} className="text-sm text-amber-200/90">
           {line}
         </p>
       ))}
+      {open ? <LateChoices sheet={sheet} owed={open} /> : null}
       {pickers ? <OwedPickers sheet={sheet} owed={owed} /> : null}
-    </>
+    </SheetBlock>
   );
 }
 
@@ -127,23 +119,6 @@ function OwedPickers({ sheet, owed }: { sheet: CharacterSheet; owed: ReturnType<
       )}
     </div>
   );
-}
-
-async function sendOwed(sheet: CharacterSheet, body: Record<string, unknown>): Promise<string | null> {
-  try {
-    const response = await fetch(`/api/campaigns/${sheet.campaignId}/sheet/owed`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ characterId: sheet.id, ...body }),
-    });
-    if (!response.ok) {
-      const data = (await response.json().catch(() => ({}))) as { error?: string };
-      return data.error || REFUSED;
-    }
-    return null;
-  } catch {
-    return UNREACHABLE;
-  }
 }
 
 function SlotPicker({
@@ -245,7 +220,7 @@ function SlotPicker({
       ) : null}
       {refusal ? (
         <p ref={refusalRef} role="alert" className="animate-fade-up text-[11px] text-amber-300">
-          {refusalWords(t, refusal)}
+          {owedRefusalWords(t, refusal)}
         </p>
       ) : null}
     </div>
@@ -312,7 +287,7 @@ function GrantPicker({ sheet, grant }: { sheet: CharacterSheet; grant: SubclassG
       ) : null}
       {refusal ? (
         <p ref={refusalRef} role="alert" className="animate-fade-up text-[11px] text-amber-300">
-          {refusalWords(t, refusal)}
+          {owedRefusalWords(t, refusal)}
         </p>
       ) : null}
     </div>
@@ -348,7 +323,7 @@ function LanguagePicker({ sheet, grant }: { sheet: CharacterSheet; grant: string
         value={language}
         onChange={(event) => setLanguage(event.target.value)}
         disabled={busy}
-        className="min-h-[40px] rounded-lg border border-stone-600 bg-stone-950 px-2 text-stone-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400 sm:min-h-[32px]"
+        className="min-h-[40px] rounded-lg border border-stone-600 bg-stone-950 pl-2 pr-8 text-stone-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400 sm:min-h-[32px]"
       >
         <option value="">{t("Choose a language")}</option>
         {options.map((entry) => (
@@ -371,7 +346,7 @@ function LanguagePicker({ sheet, grant }: { sheet: CharacterSheet; grant: string
       <OwnLanguageNotes names={[language]} own={own} />
       {refusal ? (
         <p role="alert" className="w-full animate-fade-up text-[11px] text-amber-300">
-          {refusalWords(t, refusal)}
+          {owedRefusalWords(t, refusal)}
         </p>
       ) : null}
     </div>
