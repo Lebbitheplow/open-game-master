@@ -154,7 +154,9 @@ export function tableTies(places: readonly TiePlace[], npcs: readonly TieNpc[]):
     const sequence = [...place.history, ...(place.state ? [place.state] : [])];
     sequence.forEach((entry, index) => {
       if (!entry.kind || !entry.factionId || !["held", "besieged", "razed"].includes(entry.kind)) return;
-      const owner = placeOwner(null, sequence.slice(0, index), place.ruler ?? null);
+      // Whose it was is kept with the deed (place-state-logic.ts against). A
+      // deed from before that was kept is read by who rules there now.
+      const owner = entry.against ?? placeOwner(null, sequence.slice(0, index), place.ruler ?? null);
       if (!owner?.id || owner.id === entry.factionId) return;
       const key = pair(owner.id, entry.factionId);
       wars.set(key, { heard: entry.heard || wars.get(key)?.heard === true });

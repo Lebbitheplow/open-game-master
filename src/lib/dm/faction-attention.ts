@@ -13,7 +13,7 @@ import { getActiveEncounter, getEncounterSource } from "@/lib/db/encounters";
 import { findNamed } from "@/lib/language/text-logic";
 import { placeFactionsFor } from "@/lib/world/place-changes";
 import { getCurrentLocation } from "@/lib/db/locations";
-import { lawBook } from "@/lib/world/law";
+import { lawBook, partyLawBook } from "@/lib/world/law";
 import { outlawSaid } from "@/lib/world/outlaw-logic";
 import { rulerHere } from "@/lib/world/ruler";
 import { standingSaid } from "@/lib/world/standing-logic";
@@ -121,7 +121,7 @@ export function factionsBlockFor(campaignId: string, options: { forTable?: boole
 // has not heard of.
 function lawWords(campaignId: string, factions: readonly Faction[], forTable: boolean): { mark: (factionId: string) => string; tie: (fromId: string, toId: string) => string } {
   let book: ReturnType<typeof lawBook> | null = null;
-  const read = () => (book ??= lawBook(campaignId));
+  const read = () => (book ??= (forTable ? partyLawBook : lawBook)(campaignId));
   const here = getCurrentLocation(campaignId);
   const byId = new Map(factions.map((faction) => [faction.id, faction]));
   return {

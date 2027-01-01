@@ -143,7 +143,7 @@ test("A war ends every true alliance between the two, whichever way it points, a
   assert.deepEqual(readLink(after.links[0]).past, after.links[0].past);
   assert.deepEqual(between(after.links.slice(0, 4), "crown", "guild"), NONE, "the ended tie is a tie to nobody");
   // Nothing to end leaves the list as it came, and a date nobody keeps leaves no year.
-  assert.deepEqual(standing.linksAfterWar(links, "reeds", "guild", "", ""), { links, ended: 0 });
+  assert.deepEqual(standing.linksAfterWar(links, "reeds", "guild", "", ""), { links, ended: 0, endedIds: [] });
   assert.equal(standing.linksAfterWar([tie("crown", "allied with", "guild")], "crown", "guild", "", "").links[0].past, undefined);
 });
 

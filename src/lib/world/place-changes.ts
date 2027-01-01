@@ -1,5 +1,4 @@
 import { getCampaignById } from "@/lib/db/campaigns";
-import { getWorldDoc, hasWorldDoc, saveWorldDoc } from "@/lib/db/world-forge";
 import { getClock } from "@/lib/db/clock";
 import { insertFact, type WorldFact } from "@/lib/db/facts";
 import { getFaction, listFactions } from "@/lib/db/factions";
@@ -15,7 +14,7 @@ import { placeTree } from "@/lib/overworld/places";
 import { lawBook } from "@/lib/world/law";
 import { creditPlaceChange } from "@/lib/world/place-credit";
 import { placeOwner } from "@/lib/world/place-credit-logic";
-import { linksAfterWar } from "@/lib/world/standing-logic";
+import { tiesMoved, warEnds, warOf } from "@/lib/world/war-ends";
 import {
   applyPlaceChange,
   byTheParty,
@@ -66,31 +65,6 @@ export type PlaceChangeRequest = {
 // favour, in the storyteller's words, and an alliance it ended (warEnds).
 // Empty unless the party caused it or two allies came to blows.
 export type PlaceChanged = { record: PlaceRecord; news: WorldFact | null; changed: boolean; standing: string[] };
-
-const WAR_WORDS: Partial<Record<PlaceStateKind, string>> = { held: "took", besieged: "besieged", razed: "razed" };
-
-// A war at the table ends an alliance (issue 1776: "If one group besieges,
-// takes or razes the other's place during the campaign, any authored tie
-// that says otherwise ends and the two are enemies"). The alliance is kept
-// as history, "formerly allied with", with the day and the deed; the two are
-// enemies from here by what the table works out (place-credit-logic.ts
-// tableTies), and a tie written after this wins again, so peace can be
-// made. Only at a table: a campaign plays on its own copy of the world, so
-// the Workshop world it came from keeps its alliance, and a place changed in
-// a workshop is its author's history, who wrote the ties to match. Returns
-// the storyteller's line, or none.
-function warEnds(campaignId: string, place: string, kind: PlaceStateKind | null, aggressor: { id: string; name: string }, owner: { id: string; name: string } | null, when: string): string[] {
-  const deed = kind ? WAR_WORDS[kind] : undefined;
-  if (!deed || !aggressor.id || !owner?.id || owner.id === aggressor.id || !hasWorldDoc(campaignId) || getCampaignById(campaignId)?.kind === "workshop") {
-    return [];
-  }
-  const doc = getWorldDoc(campaignId);
-  const after = linksAfterWar(doc.links, aggressor.id, owner.id, when, `Ended when ${aggressor.name} ${deed} ${place}.`);
-  if (!after.ended) return [];
-  saveWorldDoc(campaignId, { ...doc, links: after.links });
-  publishEphemeral(campaignId, "factions_updated", { at: Date.now() });
-  return [`${aggressor.name} ${deed} ${place}, which was ${owner.name}'s: the alliance between them is over, and they are enemies now. By the server; the tie is kept as "formerly allied with".`];
-}
 
 function announce(campaignId: string) {
   publishEphemeral(campaignId, "places_updated", { at: Date.now() });
@@ -173,7 +147,9 @@ export function changePlace(campaignId: string, request: PlaceChangeRequest): Pl
   // Whose the place was before this: read before the change is written.
   const ruler = lawBook(campaignId).openRuler(location.id);
   const owner = placeOwner(record.state, record.history, ruler);
-  const next = applyPlaceChange(record.state, record.history, checked.change);
+  const foe = warOf(checked.change.kind, faction, owner);
+  const ended = warEnds(campaignId, location.name, checked.change.kind, faction, foe, checked.change.when);
+  const next = applyPlaceChange(record.state, record.history, { ...checked.change, ...(foe ? { against: foe } : {}), endedTies: ended.endedTies });
   savePlaceRecord(campaignId, location.id, next.state, next.history);
   const news = insertFact({
     campaignId,
@@ -186,9 +162,9 @@ export function changePlace(campaignId: string, request: PlaceChangeRequest): Pl
   });
   const campaign = cause && byTheParty(cause) ? getCampaignById(campaignId) : null;
   const standing = campaign && cause ? creditPlaceChange(campaign, { place: location.name, before: record.state, history: record.history, change: checked.change, cause, ruler }) : [];
-  const ended = warEnds(campaignId, location.name, checked.change.kind, faction, owner, checked.change.when);
   announce(campaignId);
-  return { record: getPlaceRecord(campaignId, location.id)!, news, changed: true, standing: [...standing, ...ended] };
+  if (ended.endedTies.length) tiesMoved(campaignId);
+  return { record: getPlaceRecord(campaignId, location.id)!, news, changed: true, standing: [...standing, ...ended.said] };
 }
 
 // A rung that brings a place onto the map (the drowned city surfaces): it is
@@ -219,10 +195,12 @@ export function revealPlace(campaignId: string, name: string): CampaignLocation 
 export function hearPlaces(campaignId: string, names: readonly string[]): boolean {
   const keys = new Set(names.filter(Boolean).map(textKey));
   let changed = false;
+  let toldOfWar = false;
   for (const record of listPlaceRecords(campaignId)) {
     if (!keys.has(textKey(record.name))) continue;
     const heard = hearPlaceState(record.state, record.history);
     if (heard.changed) {
+      toldOfWar ||= [...record.history, ...(record.state ? [record.state] : [])].some((entry) => !entry.heard && entry.endedTies?.length);
       savePlaceRecord(campaignId, record.locationId, heard.state, heard.history);
       // Who holds it, or held it, is part of what they hear.
       noteFactionsHeard(campaignId, [heard.state, ...heard.history].map((entry) => entry?.factionName ?? "").join("\n"));
@@ -230,6 +208,8 @@ export function hearPlaces(campaignId: string, names: readonly string[]): boolea
     }
   }
   if (changed) publishEphemeral(campaignId, "places_updated", { at: Date.now() });
+  // The alliance that war ended is over for them too, from now (war-ends.ts).
+  if (toldOfWar) tiesMoved(campaignId);
   return changed;
 }
 

@@ -26,7 +26,7 @@
 // directly; the rim is src/lib/world/law.ts.
 
 import { textKey } from "../language/text-logic.ts";
-import { PAST_NOTE_MAX, PAST_YEAR_MAX, pastWords, type PastMark } from "../worldforge/formerly.ts";
+import { PAST_NOTE_MAX, PAST_YEAR_MAX, isPast, liveWords, pastWords, type PastMark } from "../worldforge/formerly.ts";
 import { parseRef } from "../worldforge/model.ts";
 
 export const ALLIED_WITH = "allied with";
@@ -180,16 +180,50 @@ const year = (when: string) => when.trim().slice(0, PAST_YEAR_MAX);
 // the world knew of it, has ended. It is kept as "formerly allied with",
 // with when it ended and why. A false belief is no tie and is left as it
 // is. `ended`: how many ties that was; none leaves the list as it came.
-export function linksAfterWar<L extends StandingLink>(links: readonly L[], a: string, b: string, when: string, why: string): { links: L[]; ended: number } {
+export function linksAfterWar<L extends StandingLink>(links: readonly L[], a: string, b: string, when: string, why: string): { links: L[]; ended: number; endedIds: string[] } {
   let ended = 0;
+  const endedIds: string[] = [];
   const next = links.map((link) => {
     const ends = tieEnds(link);
     if (!ends || ends.stance !== "ally" || !((ends.from === a && ends.to === b) || (ends.from === b && ends.to === a))) return link;
     ended += 1;
+    if (link.id) endedIds.push(link.id);
     const past: PastMark = { ...(year(when) ? { until: year(when) } : {}), ...(why.trim() ? { note: why.trim().slice(0, PAST_NOTE_MAX) } : {}) };
     return { ...link, label: pastWords(link.label), ...(Object.keys(past).length ? { past } : {}) };
   });
-  return { links: ended ? next : [...links], ended };
+  return { links: ended ? next : [...links], ended, endedIds };
+}
+
+// An alliance a deed of play ended, as it was before the deed.
+function standingAgain<L extends StandingLink>(link: L): L {
+  const before = { ...link, label: liveWords(link.label) };
+  delete before.past;
+  return before;
+}
+const endedAlly = (link: StandingLink, ids: ReadonlySet<string>) => Boolean(link.id && ids.has(link.id) && isPast(link.label) && stanceOfWords(liveWords(link.label)) === "ally");
+
+// The links as a party that has not heard of the deeds behind `ids` knows
+// them: the alliance still stands, as a town razed in secret still reads as
+// the town they knew (place-state-logic.ts placeStateForSeat).
+export function linksBeforeNews<L extends StandingLink>(links: readonly L[], ids: ReadonlySet<string>): L[] {
+  return ids.size ? links.map((link) => (endedAlly(link, ids) ? standingAgain(link) : link)) : [...links];
+}
+
+// The links once the deeds that ended `ids` are undone (a turn taken back, a
+// chapter rewound): each alliance stands again, unless a tie written since
+// speaks for one of its sides. A link its author has reopened, reworded or
+// deleted since is left as they left it.
+export function linksAfterUndo<L extends StandingLink>(links: readonly L[], ids: ReadonlySet<string>): { links: L[]; revived: number } {
+  const taken = new Set(links.flatMap((link) => sidesOf(link).map((side) => `${link.veracity}|${side}`)));
+  let revived = 0;
+  const next = links.map((link) => {
+    if (!endedAlly(link, ids)) return link;
+    const again = standingAgain(link);
+    if (sidesOf(again).some((side) => taken.has(`${link.veracity}|${side}`))) return link;
+    revived += 1;
+    return again;
+  });
+  return { links: revived ? next : [...links], revived };
 }
 
 // ---- what is told ----

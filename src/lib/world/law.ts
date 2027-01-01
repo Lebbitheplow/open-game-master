@@ -12,7 +12,9 @@ import { LAW_WORDS, landLaws, landsNamed, outlawryOf, type LandLaw, type Outlawr
 import { tableTies, workedTie, type TableTies } from "@/lib/world/place-credit-logic";
 import { rulerHere } from "@/lib/world/ruler";
 import { lawRefusal, rulerOf, rulerTies, RULER_WORDS, type Ruler } from "@/lib/world/ruler-logic";
-import { authoredTie, standingOf, standingTies, STANDING_WORDS, type Stance, type Standing } from "@/lib/world/standing-logic";
+import { ALLIED_WITH, authoredTie, standingOf, standingTies, STANDING_WORDS, type Stance, type Standing } from "@/lib/world/standing-logic";
+import { linksAsHeard } from "@/lib/world/war-ends";
+import { pastWords } from "@/lib/worldforge/formerly";
 import type { WorldLink } from "@/lib/worldforge/model";
 
 // How groups stand with one another and where one is outlawed, at a table
@@ -28,7 +30,7 @@ import type { WorldLink } from "@/lib/worldforge/model";
 
 const BOOK_WORDS: readonly string[] = [...RULER_WORDS, ...STANDING_WORDS, ...LAW_WORDS];
 
-type BookLink = Pick<WorldLink, "from" | "to" | "label" | "veracity" | "oneway"> & { partyKnows?: true };
+type BookLink = Pick<WorldLink, "id" | "from" | "to" | "label" | "veracity" | "oneway"> & { partyKnows?: true };
 
 export type LawBook = {
   // One group's standing toward another (standing-logic.ts standingOf).
@@ -102,6 +104,13 @@ export function lawBook(campaignId: string, links: readonly BookLink[] = worldLi
   return { standing, outlawry, openRuler, lands: (factionId) => landsNamed(laws, factionId) };
 }
 
+// The same book as the party knows it, for the words a player reads: an
+// alliance ended by a war the party has not heard of still stands in it
+// (src/lib/world/war-ends.ts linksAsHeard).
+export function partyLawBook(campaignId: string, links: readonly BookLink[] = worldLinksWorded(campaignId, [...BOOK_WORDS, pastWords(ALLIED_WITH)])): LawBook {
+  return lawBook(campaignId, linksAsHeard(campaignId, links));
+}
+
 // How a group stands, as the Factions shelf reads it: the other group by id
 // and name. `secret` goes to whoever steers the story alone.
 export type StandView = { id: string; name: string; stance: Stance; secret?: true };
@@ -118,7 +127,7 @@ export type LawView = { status: "outlawed" | "welcome"; ruler?: string; place?: 
 // heard of, a warrant it knows, between groups it has heard of. The answer
 // is cut here, so what a player may not know is not in it at all.
 export function standingShelf(campaignId: string, listed: ReadonlyArray<Pick<Faction, "id" | "name">>, dm: boolean, links?: readonly BookLink[]): Record<string, { stands: StandView[]; law?: LawView }> {
-  const book = lawBook(campaignId, links);
+  const book = (dm ? lawBook : partyLawBook)(campaignId, links);
   const here = getCurrentLocation(campaignId);
   const names = new Map(listed.map((faction) => [faction.id, faction.name]));
   let placeNames: Map<string, string> | null = null;

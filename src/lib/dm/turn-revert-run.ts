@@ -23,6 +23,7 @@ import { bringBackTakenRows, takeBackTurnChanges, turnChangeWarnings, turnRevert
 import { publishPersisted } from "@/lib/events";
 import { revertAuditEntry, undoConflictWarnings } from "@/lib/sheet-undo";
 import { translate } from "@/lib/i18n/translate";
+import { reviveTies, tiesEndedInPlay } from "@/lib/world/war-ends";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
 const enT: T = (key, vars) => translate("en", key, vars);
@@ -151,7 +152,11 @@ export function runTurnRevert(
     }
     // After the sheets too: the fight's events, the test dice, the cards.
     const keptRows = rows ? listKeptRows(turnId) : [];
+    const endedTies = rows ? tiesEndedInPlay(campaignId) : new Set<string>();
     const takenBack = changes.length || rows ? takeBackTurnChanges(campaign, turnId, changes) : 0;
+    // A war the turn told of is taken back with the place it was fought over;
+    // the alliance it ended is a World link, which no turn's rows keep.
+    reviveTies(campaignId, endedTies);
     if (takenBack) {
       // `reverted`: the event log stops offering what the turn kept.
       publishPersisted(campaignId, "turn_changed", { reverted: turnId });

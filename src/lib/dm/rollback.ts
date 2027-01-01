@@ -25,6 +25,7 @@ import { tableWaitRewound, waitsForTable } from "@/lib/dm/table-wait";
 import { REWOUND_REASON } from "@/lib/dm/job-stage-logic";
 import { setDmStatus } from "@/lib/dm/status";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
+import { reviveTies, tiesEndedInPlay } from "@/lib/world/war-ends";
 
 // Chapter rewind: restores the boundary snapshot taken when the target
 // chapter opened and deletes everything the campaign accumulated since.
@@ -275,7 +276,11 @@ function rollbackNow(
       campaignId,
       targetChapterIndex - 1,
     );
+    const endedTies = tiesEndedInPlay(campaignId);
     restoreSnapshot(campaignId, snapshot.payload);
+    // The places came back; the World document keeps no snapshot, so an
+    // alliance a war since then ended is put back here.
+    reviveTies(campaignId, endedTies);
     // A player who has left the table since stays gone (issue 997).
     sweepAwayFromRestored(campaignId);
     // Nor does the restored floor wait on them.
