@@ -11,6 +11,14 @@ These browser captures use the game's card faces in a fixed preview layout. The 
 | 390 px | [Phone](cards-390-light.webp) | [Phone](cards-390-dark.webp) |
 | 1440 px | [Desktop](cards-1440-light.webp) | [Desktop](cards-1440-dark.webp) |
 
+## Physical damage
+
+The hammer means bludgeoning, the arrow means piercing and the curved blade means slashing. The straight sword covers physical damage when the type depends on a weapon or spans multiple types. Use the concrete type when the card supplies it. A tactical effect such as Trip Attack keeps its own glyph.
+
+Ordinary weapon cards keep the weapon painting and name the type beside the dice. For example, a longbow can show `1d8+2 piercing`. A Polearm Master butt-end strike uses the hammer even when the weapon head deals slashing damage.
+
+[Day](damage-390-light.webp) and [night](damage-390-dark.webp) previews show the same seven card faces at a 390 px viewport in the browser.
+
 ## Choosing a glyph
 
 - The spell resolver reads a spell’s own mechanics and the published spell table. Fear, Fly and Polymorph use the same fear, movement and transformation symbols as abilities. Update the exceptions in `spell-glyph-names.ts` and run `node scripts/build-spell-glyph-table.mjs` when changing a published spell.

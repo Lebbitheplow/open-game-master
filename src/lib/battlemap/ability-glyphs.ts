@@ -107,10 +107,14 @@ function abilityWords(card: HandCard, t: T): string {
 // Spells and workshop actions already carry the result of their own
 // mechanics. Never replace it with a name lookup or change a card's aim.
 export function withAbilityGlyph(card: HandCard, t: T): HandCard {
-  if (card.glyph) return card;
+  if (card.glyph && card.glyph !== "physical") return card;
   const { kind, key } = card.icon;
   if (kind !== "feature" && kind !== "option" && kind !== "feat" && kind !== "spell") return card;
-  const glyph = kind === "spell" ? listedSpellGlyph(key) : listedAbilityGlyph(key);
+  const listed = card.glyph ?? (kind === "spell" ? listedSpellGlyph(key) : listedAbilityGlyph(key));
+  // A weapon-dependent move can have a concrete type once dealt. Keep
+  // tactical glyphs (Trip Attack, for example) even when the hit has damage.
+  const glyph = listed === "physical" && card.damageType ? damageGlyph(card.damageType) ?? listed : listed;
+  if (card.glyph) return glyph === card.glyph ? card : { ...card, glyph };
   const words = card.targetWords ?? abilityWords(card, t);
   return { ...card, glyph, ...(words ? { targetWords: words } : {}) };
 }

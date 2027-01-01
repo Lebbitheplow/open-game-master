@@ -1542,7 +1542,7 @@
     "lib/battlemap/ability-glyphs.ts#first": [["key",2,"Use the common glyph only if every action of a feature has that glyph."]],
     "lib/battlemap/ability-glyphs.ts#switch": [["key",1,"A canonical ability slug selects a short cue."]],
     "lib/battlemap/spell-glyph-logic.ts#switch": [["key",1,"An exact condition key selects the same glyph on spells and other abilities."]],
-    "lib/battlemap/spell-glyph-logic.ts#keyed": [["identity",1,"a spell's glyph by its whole name (or the published spell it runs as) through textKey, from the reviewed name table; a miss reads the spell's mechanics row, then unknown (issue 845)"],["key",2,"damage types (engine vocabulary)"]],
+    "lib/battlemap/spell-glyph-logic.ts#keyed": [["identity",1,"a spell's glyph by its whole name (or the published spell it runs as) through textKey, from the reviewed name table; a miss reads the spell's mechanics row, then unknown (issue 845)"],["key",1,"damage types (engine vocabulary)"]],
     "lib/battlemap/spell-glyph-logic.ts#partial": [["parse",1,"the target words split into lines after their size or count (no record named)"],["key",1,"a glyph id among the damage glyphs"]],
     "lib/battlemap/spell-glyph-table.ts#keyed": [["identity",2,"a spell's glyph by its whole name, or the published spell it runs as, through textKey, from the table the Hand's answers were written to; a miss wears the unknown glyph (issue 845)"]],
     "lib/battlemap/hand-full-text-logic.ts#partial": [["parse",2,"a card's own full text split into its paragraphs, and the start that repeats its rules line taken off (no record's name)"]],

@@ -3,6 +3,12 @@
     "corrosive-focus",
     "vitriol-ampoule"
   ],
+  "bludgeoning": [
+    "collapse-instinct",
+    "flurry-of-blows",
+    "martial-arts",
+    "polearm-master"
+  ],
   "buff": [
     "agile-parry",
     "arcane-shot",
@@ -517,25 +523,23 @@
     "lunar-phenomenon",
     "necrotic-husk",
     "spreading-spores",
+    "tainted-blood",
     "touch-of-the-long-death",
     "wails-from-the-grave"
   ],
   "physical": [
-    "collapse-instinct",
     "deft-strike",
-    "flurry-of-blows",
     "fury-of-the-small",
-    "hungry-jaws",
     "kenseis-shot",
     "maneuver-quick-toss",
     "maneuver-sweeping-attack",
-    "martial-arts",
     "pact-of-the-blade",
-    "polearm-master",
     "spirit-projection",
-    "tainted-blood",
     "totemic-attunement",
     "whirl-of-edges"
+  ],
+  "piercing": [
+    "hungry-jaws"
   ],
   "psychic": [
     "dread-lord",

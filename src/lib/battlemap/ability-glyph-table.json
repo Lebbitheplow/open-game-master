@@ -4,6 +4,11 @@
     "dragon-ancestor-copper",
     "etching-acid"
   ],
+  "bludgeoning": [
+    "genie-kind-dao",
+    "iron-jaw",
+    "totem-attunement-elk"
+  ],
   "buff": [
     "a-new-face",
     "acolyte-of-nature",
@@ -856,9 +861,7 @@
     "wild-surge"
   ],
   "physical": [
-    "arcane-shot-piercing-arrow",
     "avatar-of-battle",
-    "battlerager-armor",
     "brutal-attack",
     "brutal-critical",
     "brutal-critical-1-die",
@@ -866,32 +869,31 @@
     "brutal-critical-3-dice",
     "colossus-slayer",
     "full-of-stars",
-    "genie-kind-dao",
     "horde-breaker",
     "hunter-multiattack-volley",
     "hunter-multiattack-whirlwind-attack",
     "hunters-prey-colossus-slayer",
     "hunters-prey-horde-breaker",
-    "iron-jaw",
     "multiattack",
     "option-hunter-multiattack",
     "pact-boon-pact-of-the-blade",
-    "piercer",
-    "piercing-arrow",
     "quick-toss",
     "scar-tissue",
-    "scarred-hide",
     "sharpshooter-attack",
-    "slasher",
     "sneak-attack",
-    "spiked-retribution",
     "superiority-die-attack",
     "supernatural-resistance",
     "sweeping-attack",
     "tavern-brawler",
-    "totem-attunement-elk",
     "volley",
     "whirlwind-attack"
+  ],
+  "piercing": [
+    "arcane-shot-piercing-arrow",
+    "battlerager-armor",
+    "piercer",
+    "piercing-arrow",
+    "spiked-retribution"
   ],
   "poison": [
     "acid-resistant-apron",
@@ -1000,6 +1002,10 @@
     "invocation-chains-of-carceri",
     "natures-wrath",
     "rune-fire-rune"
+  ],
+  "slashing": [
+    "scarred-hide",
+    "slasher"
   ],
   "stealth": [
     "ambush",

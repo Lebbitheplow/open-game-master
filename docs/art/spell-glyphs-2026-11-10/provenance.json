@@ -1,7 +1,7 @@
 {
  "issue": "https://github.com/Lebbitheplow/open-game-master/issues/845",
  "review": "https://github.com/Lebbitheplow/open-game-master/issues/845#issuecomment-6758787273",
- "encoding": "WebP with alpha. grokbot's originals ship as he encoded them (128x128, quality 90, alpha 95, method 6); the Codex paintings and the code recolours are 256x256, sharp quality 92, alpha quality 95. Every glyph ships byte for byte as the council approved it (fromSha256 equals sha256).",
+ "encoding": "WebP with alpha. grokbot's originals ship as he encoded them (128x128, quality 90, alpha 95, method 6); the Codex paintings and the code recolours are 256x256, sharp quality 92, alpha quality 95. Every glyph ships byte for byte as the council approved it (fromSha256 equals sha256). The three dedicated physical damage glyphs use 256x256 WebP, quality 83 and alpha quality 85.",
  "glyphs": [
   {
    "glyph": "acid",
@@ -80,6 +80,42 @@
    "width": 256,
    "height": 256,
    "bytes": 23584
+  },
+  {
+   "glyph": "bludgeoning",
+   "file": "public/assets/icons/glyph/spell-bludgeoning.webp",
+   "source": "Codex",
+   "generator": "OpenAI image generation",
+   "from": "Physical damage glyphs, original three-icon sheet",
+   "fromSha256": "ef457ceb02fa5a5f5a80de4af5b66465a0603102b62267e84250b1ec3bafc0b1",
+   "sha256": "cf136d75d3f02ac68a0819e2e02d6ec1a945b730f9eb41beabf2480593565af9",
+   "width": 256,
+   "height": 256,
+   "bytes": 11514
+  },
+  {
+   "glyph": "piercing",
+   "file": "public/assets/icons/glyph/spell-piercing.webp",
+   "source": "Codex",
+   "generator": "OpenAI image generation",
+   "from": "Physical damage glyphs, original three-icon sheet",
+   "fromSha256": "ef457ceb02fa5a5f5a80de4af5b66465a0603102b62267e84250b1ec3bafc0b1",
+   "sha256": "7876e1b565589782f2d7d15b7aa18f4cf81e4116a732b03503946f5bedb20a42",
+   "width": 256,
+   "height": 256,
+   "bytes": 7918
+  },
+  {
+   "glyph": "slashing",
+   "file": "public/assets/icons/glyph/spell-slashing.webp",
+   "source": "Codex",
+   "generator": "OpenAI image generation",
+   "from": "Physical damage glyphs, original three-icon sheet",
+   "fromSha256": "ef457ceb02fa5a5f5a80de4af5b66465a0603102b62267e84250b1ec3bafc0b1",
+   "sha256": "6e8c1819d2a5f501a8828d45a593db396072e7308ab03dae31ffac4178ba955d",
+   "width": 256,
+   "height": 256,
+   "bytes": 10592
   },
   {
    "glyph": "physical",

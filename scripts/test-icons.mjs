@@ -13,7 +13,7 @@ register("./lib/register-alias.mjs", import.meta.url);
 
 const { iconSlug, iconPath, familyIconPath, iconCandidates } = await import("../src/lib/icons.ts");
 const { ABILITY_EFFECTS, SPELL_GLYPHS, spellGlyphSrc, spellGlyphLabel } = await import("../src/lib/battlemap/spell-glyph-logic.ts");
-const { actionGlyph, abilityIcon, withAbilityGlyph } = await import("../src/lib/battlemap/ability-glyphs.ts");
+const { actionGlyph, abilityIcon, monsterEffectGlyph, withAbilityGlyph } = await import("../src/lib/battlemap/ability-glyphs.ts");
 const { slugify } = await import("./icon-set.mjs");
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -170,12 +170,28 @@ test("every published ability has a unique key, an accessible effect and a shipp
   for (const { k, n } of options) assert.ok(keys.has(iconSlug(`${k}-${n}`)), n);
 });
 
+test("a weapon-dependent ability uses its damage type when the card supplies one", () => {
+  const effect = (key, damageType) => withAbilityGlyph({ icon: { kind: "feature", key }, damageType, targetWords: "" }, (s) => s).glyph;
+  const wielded = { icon: { kind: "feature", key: "Workshop strike" }, glyph: "physical", damageType: "slashing" };
+  assert.deepEqual(withAbilityGlyph(wielded, (s) => s), { ...wielded, glyph: "slashing" });
+  assert.equal(monsterEffectGlyph("bludgeoning/cold", "prone"), "bludgeoning");
+  assert.equal(effect("Maneuver: Quick Toss"), "physical");
+  assert.equal(effect("Maneuver: Quick Toss", "piercing"), "piercing");
+  assert.equal(effect("Maneuver: Sweeping Attack", "slashing"), "slashing");
+  assert.equal(effect("Maneuver: Trip Attack", "bludgeoning"), "knockdown");
+  assert.equal(iconPath("feat", "Polearm Master"), spellGlyphSrc("bludgeoning"));
+  assert.equal(iconPath("feat", "Slasher"), spellGlyphSrc("slashing"));
+  assert.equal(iconPath("feature", "Hungry Jaws"), spellGlyphSrc("piercing"));
+});
+
 test("workshop steps override the published name on cards and chips", () => {
   for (const [steps, glyph] of [
     [[{ kind: "move", direction: "pull" }], "push"],
     [[{ kind: "condition", condition: "prone" }], "knockdown"],
     [[{ kind: "condition", condition: "frightened" }], "fear"],
     [[{ kind: "damage", type: "acid" }], "acid"],
+    [[{ kind: "damage", type: "piercing" }], "piercing"],
+    [[{ kind: "attack", wielded: true }], "physical"],
     [[{ kind: "heal" }], "heal"],
     [[{ kind: "temp_hp" }], "guard"],
   ]) {
