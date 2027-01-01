@@ -13,8 +13,8 @@ assert.ok(prologueSystem(2, 2).startsWith(PROLOGUE_PROMPT_START));
 assert.ok(prologueWords(1) < prologueWords(4));
 assert.equal(prologueWords(12), prologueWords(6));
 // One player is spoken to even with a companion along; several are told of.
-assert.match(prologueSystem(2, 1), /tell of their own hero as "you"/);
-assert.match(prologueSystem(3, 3), /by name, in the third person/);
+assert.match(prologueSystem(2, 1), /told to them as "you"[^\n]*told of by name/);
+assert.match(prologueSystem(3, 3), /by name and in the third person/);
 
 const asked = prologueRequest(facts({ heroes: [hero({ backstory: "Owes\n forty gold.", deeds: ["Broke the Salt Gate."] }), hero({ who: "Moss (they/them)", companion: true })], together: "Cousins." }));
 assert.match(asked, /backstory: Owes forty gold\.; known for: Broke the Salt Gate\./);

@@ -279,7 +279,7 @@ await test("The table is read a prologue while the story is planned: once, from 
   assert.match(asked, /The chapel bell has stopped and the sexton is gone/);
   assert.match(asked, /The council room above the granary/);
   assert.match(asked, /Walked home from a war/);
-  assert.match(asked, /tell of their own hero as/, "one player is spoken to");
+  assert.match(asked, /told to them as/, "one player is spoken to");
   assert.doesNotMatch(asked, /smugglers|Ansel Birch|crypt opens/, "the prologue was told the secret story");
 
   // The planner keeps to it, and plans a story that has not begun.
