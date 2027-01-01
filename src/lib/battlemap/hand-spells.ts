@@ -91,7 +91,7 @@ import { forPlayers, withoutFieldNotes } from "@/lib/language/player-text";
 import { INFUSE_COUNTER, infusionPicks } from "@/lib/srd/infusion-picks";
 import { countersSpentByActions } from "@/lib/srd/action-cost";
 import { heldFeatureActions } from "@/lib/srd/workshop-actions";
-import { conditionCantripsOnly } from "@/lib/srd/condition-effect-queries";
+import { conditionCantripsOnly, conditionMarksCreature } from "@/lib/srd/condition-effect-queries";
 
 // ---- spells ----
 
@@ -372,7 +372,11 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
     mech.resolution === "heal"
       ? "ally"
       : mech.resolution === "buff"
-        ? mech.buff?.target === "self" || selfOnly ? "self" : "ally"
+        ? // A mark (Hunter's Mark, Hex) is a condition its caster holds about
+          // one enemy: "self" in the row says who carries it, not whom the
+          // spell is cast on, and the card named the caster with no way to
+          // pick the creature.
+          conditionMarksCreature(mech.buff?.condition) ? "enemy" : mech.buff?.target === "self" || selfOnly ? "self" : "ally"
         : mech.resolution === "attack" || mech.resolution === "save" || mech.resolution === "auto"
           ? "enemy"
           : "none";

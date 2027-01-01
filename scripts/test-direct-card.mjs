@@ -926,5 +926,42 @@ await test("The call that opens a fight is told whose queued card counts now and
   assert.equal(cardsAtFightStart([], { kind: "pc", characterId: "ilvane", name: "Ilvane Merrow" }), null);
 });
 
+// At a live table the Hand's Hunter's Mark and Hex cards named their
+// own caster as the target and offered no enemy to pick, because the spell's
+// row says "self" of who holds the mark.
+await test("Hunter's Mark and Hex cards ask for an enemy, and the engine marks the one picked, not the first.", async () => {
+  const { deriveHand } = await import("../src/lib/battlemap/hand.ts");
+  const { handReady, intentBody } = await import("../src/lib/battlemap/hand-play.ts");
+  const { cardTargets } = await import("../src/lib/battlemap/hand-suggest.ts");
+  const ranger = world.addHero({ name: "Rana", class: "ranger", level: 3, maxHp: 28, abilities: { dex: 16, wis: 14 }, proficiencies: TRAINED, equipment: [{ name: "Shortbow", qty: 1, equipped: true }],
+    spellcasting: { ability: "wis", slots: { 1: { max: 3, used: 0 } }, known: ["Hunter's Mark"], prepared: [], cantrips: [] } });
+  const warlock = world.addHero({ name: "Wim", class: "warlock", level: 3, maxHp: 24, abilities: { cha: 16 }, equipment: [{ name: "Dagger", qty: 1, equipped: true }],
+    spellcasting: { ability: "cha", slots: {}, known: ["Hex"], prepared: [], cantrips: [], pact: { level: 2, max: 2, used: 0 } } });
+  for (const [hero, spell, condition] of [[ranger, "Hunter's Mark", "hunter's mark"], [warlock, "Hex", "hexing"]]) {
+    await kit.endFight();
+    await kit.fight(2);
+    const enemies = world.enemies();
+    kit.place(hero.id, 5, 5);
+    enemies.forEach((enemy, index) => kit.place(enemy.id, 5 + index, 7));
+    kit.giveTurn(hero.id);
+    const card = deriveHand(world.sheet(hero.id), { myTurn: true, actionUsed: false, bonusUsed: false, reactionUsed: false, attacksMade: 0 }).find((entry) => entry.name === spell);
+    assert.ok(card, `${spell} is dealt`);
+    assert.equal(card.target, "enemy", spell);
+    assert.equal(card.targetWords, "1 creature", spell);
+    const foes = enemies.map((enemy) => ({ id: enemy.id, name: enemy.displayName, kind: "enemy" }));
+    const self = { id: hero.id, name: hero.name, kind: "self" };
+    assert.deepEqual(cardTargets(card, { enemies: foes, party: [self], dead: [] }).map((entry) => entry.id), foes.map((entry) => entry.id), `${spell} offers the enemies and not its caster`);
+    assert.equal(handReady(card, null), false, `${spell} waits for a target`);
+    model.script([reply({ text: "The mark settles on the second dummy." })]);
+    await model.turn(world, `${hero.name} casts ${spell}.`, hero.id, hero.userId, { intent: intentBody(card, foes[1]) });
+    const first = firstCall(model.requests[0]);
+    assert.equal(first?.name, "cast_buff", spell);
+    assert.equal(first.args.targetEnemyId, foes[1].id, spell);
+    const after = world.sheet(hero.id);
+    assert.ok(after.conditions.includes(condition), `${spell} holds: ${JSON.stringify(results(model.requests[0]))}`);
+    assert.equal(after.conditionMeta[condition].quarry, foes[1].id, `${spell} marks the creature picked`);
+  }
+});
+
 model.close();
 await finish();
