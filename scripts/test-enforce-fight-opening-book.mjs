@@ -130,5 +130,54 @@ await test("A listed creature asked for at another challenge comes at that chall
   assert.match(JSON.stringify(result), /Scaled from challenge 1\/8 to the 2/, JSON.stringify(result).slice(0, 700));
 });
 
+await test("People who were talking start at talking distance; a stranger, and a distance the story gave, are as before", async () => {
+  const apart = (name) => {
+    const tokens = listTokens(getBattleMapForEncounter(world.encounter().id).id);
+    const [me, them] = [tokens.filter((token) => token.kind === "pc"), tokens.find((token) => token.refId === row(name).id)];
+    return 5 * Math.min(...me.map((token) => Math.max(Math.abs(token.x - them.x), Math.abs(token.y - them.y))));
+  };
+  await kit.endFight();
+  for (const name of ["Wendel Ash", "Dorn Hale", "Mildred Pike"]) state({ name, withParty: false });
+  upsertNpc({ campaignId: world.campaignId, name: "Bren Coxon" });
+  const bren = getNpcByName(world.campaignId, "Bren Coxon");
+  const foe = { monster: "bandit", name: "Bren Coxon" };
+  world.say("dm", "The quay is empty but for a rope maker mending a line.");
+  await open({ enemies: [foe], scene: "plains" });
+  const far = apart("Bren Coxon");
+  assert.ok(far > 15, `a stranger across the quay: ${far} ft`);
+  await kit.endFight();
+  insertCampaignMessage({
+    campaignId: world.campaignId,
+    seq: allocateSeq(world.campaignId),
+    authorType: "dm",
+    content: 'Bren sits down on the step beside them. "You have my word," he says.',
+    speech: [{ line: "You have my word,", speaker: { kind: "npc", id: bren.id, name: bren.name } }],
+  });
+  world.say("player", '"Your word was no good last time," I say, and go for my knife.', fen);
+  await open({ enemies: [foe], scene: "plains" });
+  assert.ok(apart("Bren Coxon") <= 15, `two people talking stood ${apart("Bren Coxon")} ft apart`);
+  await open({ enemies: [foe], scene: "plains", distanceFeet: 60 });
+  assert.ok(apart("Bren Coxon") >= 50, "the story's own distance stands");
+  await kit.endFight();
+  state({ name: "Bren Coxon", withParty: true });
+  world.say("dm", "They walk on in silence.");
+  world.say("dm", "Nobody speaks.");
+  await open({ enemies: [foe], scene: "plains" });
+  assert.ok(apart("Bren Coxon") <= 15, "one who walked with them turns on them from across a field");
+});
+
+// ---- what is left after it -----------------------------------------------
+
+const gold = () => world.sheet(hedda.id).gold;
+async function win(before = async () => undefined) {
+  await open({ enemies: [{ monster: "bandit", name: "Deck Hand" }] });
+  await before();
+  for (const enemy of foes()) patchEnemyHp(enemy.id, 0, "dead");
+  const ended = await ai.invoke("end_encounter", { outcome: "victory" });
+  assert.equal(ended.ok, true, JSON.stringify(ended));
+  return ended.result;
+}
+const pay = (args) => ai.invoke("modify_gold", { characterId: hedda.id, ...args });
+
 await finish();
 world.close();

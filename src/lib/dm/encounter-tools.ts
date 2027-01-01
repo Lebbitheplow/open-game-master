@@ -673,6 +673,8 @@ function handleStartEncounter(
     encounter.legendary.door = door.map((each) => each.id);
     saveEncounter(encounter);
   }
+  // Nobody said how far off, and they were talking: close (talking-distance.ts).
+  const apart = args.distanceFeet ?? (actor === "ai" && !args.building && !rows.some((entry) => entry.hidden) ? talkingFeet(campaign, rows.flatMap((entry) => (entry.npcId ? [entry.npcId] : []))) : undefined);
   const caughtUnawares = Boolean(args.ambush) || (args.surprised !== undefined && args.surprised !== "none");
   // A board that could not be written ends the fight it was for: an open fight
   // with no board has nobody to move and no way to go on (issue 741).
@@ -683,7 +685,7 @@ function handleStartEncounter(
     const hiddenFoes = new Set(made.flatMap((enemy, index) => (rows[index].hidden ? [enemy.id] : [])));
     enterHidden(enemies, hiddenFoes);
     const farther = new Map(sheets.flatMap((sheet) => (args.farther ?? []).filter((each) => [textKey(sheet.id), textKey(sheet.name)].includes(textKey(each.who))).map((each) => [sheet.id, each.feet] as const)));
-    placed = createBattleMapForEncounter(campaign, encounter, onOwnToken(enemies), onFoot(campaign.id, sheets.filter((sheet) => !isBehind(sheet))), args.distanceFeet, args.scene, args.from, caughtUnawares, args.building, allies.filter((ally) => !isBehind(ally)), hiddenFoes, new Set([...outsideIds, ...allies.flatMap((ally) => (ally.npcId && outsideIds.has(ally.npcId) ? [ally.id] : []))]), farther, args.foeLight ?? null, args.room);
+    placed = createBattleMapForEncounter(campaign, encounter, onOwnToken(enemies), onFoot(campaign.id, sheets.filter((sheet) => !isBehind(sheet))), apart, args.scene, args.from, caughtUnawares, args.building, allies.filter((ally) => !isBehind(ally)), hiddenFoes, new Set([...outsideIds, ...allies.flatMap((ally) => (ally.npcId && outsideIds.has(ally.npcId) ? [ally.id] : []))]), farther, args.foeLight ?? null, args.room);
   } catch (error) {
     endEncounter(encounter.id, "the board could not be set");
     throw error;
@@ -2794,12 +2796,12 @@ function playSkippedEnemyNow(
         const fresh = settled.found ? getSheetById(foe.id) : null;
         return fresh ? [{ ...foe, sheet: fresh }] : [];
       });
-  // All of them hidden from it: it looks for them (enemy-search-turn.ts).
-  const searched = aimable.length ? null : searchTurn(campaign, turn, enemy, name);
   // Every foe left lies asleep or knocked out: a friend does not finish them.
   if (!forced && foes.length && foes.every((foe) => foe.kind !== "sheet" && leavesBe(live, enemy, foe.enemy))) {
     return [...lines, allyHoldsLine(name, "held")];
   }
+  // All of them hidden from it: it looks for them (enemy-search-turn.ts).
+  const searched = aimable.length ? null : searchTurn(campaign, turn, enemy, name);
   if (searched) {
     return [...lines, searched];
   }
