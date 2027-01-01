@@ -30,9 +30,9 @@
 //     no sheet and for the table; against the number it was rolled against,
 //     and on the turn of the call that made it;
 //   - a French table's card reads in French, and here and there a Spanish
-//     one in Spanish. A feature's name is shown as written in every
-//     language: the features' names have no table a bare name is looked up
-//     in.
+//     one in Spanish. A feature of the engine's own reads by its name in
+//     the reader's language where it has one (roll-note-lines.ts), and as
+//     written where it has none.
 //
 // The sites, each by the real call that reaches it (a GM's tool through the
 // console's door, or a turn passing; none is called by its own function):
@@ -636,7 +636,7 @@ await test("a Channel Divinity that frightens (use_resource Channel Divinity, va
     who: asEnemy(conquest.foes.Goblin),
     dc: 15,
     turn: presence.out.turnId,
-    french: "Goblin : jet de sauvegarde de SAG contre Conquering Presence",
+    french: "Goblin : jet de sauvegarde de SAG contre Présence conquérante",
   });
   assert.ok(conquest.kit.enemy(conquest.foes.Goblin.id).conditions.includes("frightened"), "the failed save frightens it");
 
@@ -646,7 +646,7 @@ await test("a Channel Divinity that frightens (use_resource Channel Divinity, va
   // The imp's two d20s at disadvantage: the 3 is kept, short of DC 15.
   const { out, made } = await rolled(world, [18, 3], () => spend(world, aria, "Channel Divinity", { variant: "abjure enemy", targetEnemyId: imp.id }));
   assert.deepEqual(kinds(made), ["saving_throw"]);
-  holdsSave(made[0], { before: "Imp: WIS save against Abjure Enemy", ability: "wis", from: feature("Abjure Enemy"), who: asEnemy(imp), dc: 15, turn: out.turnId, french: "Imp : jet de sauvegarde de SAG contre Abjure Enemy" });
+  holdsSave(made[0], { before: "Imp: WIS save against Abjure Enemy", ability: "wis", from: feature("Abjure Enemy"), who: asEnemy(imp), dc: 15, turn: out.turnId, french: "Imp : jet de sauvegarde de SAG contre Abjuration d’ennemi" });
   assert.equal(made[0].total, 3);
 });
 
@@ -657,7 +657,7 @@ await test("Control Undead (use_resource Channel Divinity, variant control undea
   // The zombie's d20 (a 2 fails DC 14).
   const { out, made } = await rolled(world, [2], () => spend(world, aria, "Channel Divinity", { variant: "control undead", targetEnemyId: zombie.id }));
   assert.deepEqual(kinds(made), ["saving_throw"]);
-  holdsSave(made[0], { before: "Zombie: WIS save against Control Undead", ability: "wis", from: feature("Control Undead"), who: asEnemy(zombie), dc: 14, turn: out.turnId, french: "Zombie : jet de sauvegarde de SAG contre Control Undead" });
+  holdsSave(made[0], { before: "Zombie: WIS save against Control Undead", ability: "wis", from: feature("Control Undead"), who: asEnemy(zombie), dc: 14, turn: out.turnId, french: "Zombie : jet de sauvegarde de SAG contre Contrôle des morts-vivants" });
   assert.ok(kit.enemy(zombie.id).conditions.includes("charmed"), "the failed save hands it to the paladin");
 });
 
@@ -697,7 +697,7 @@ await test("a counter whose use makes creatures save (use_resource Breath Weapon
   // The breath's 2d6, rolled once, then the goblin's d20 (a 1 fails).
   const { out, made } = await rolled(world, [3, 4, 1], () => spend(world, aria, "Breath Weapon", { targetEnemyId: goblin.id }));
   assert.deepEqual(kinds(made), ["damage", "saving_throw"]);
-  holdsSave(made[1], { before: "Goblin: DEX save against Breath Weapon", ability: "dex", from: feature("Breath Weapon"), who: asEnemy(goblin), dc: 13, turn: out.turnId, french: "Goblin : jet de sauvegarde de DEX contre Breath Weapon" });
+  holdsSave(made[1], { before: "Goblin: DEX save against Breath Weapon", ability: "dex", from: feature("Breath Weapon"), who: asEnemy(goblin), dc: 13, turn: out.turnId, french: "Goblin : jet de sauvegarde de DEX contre Souffle" });
 });
 
 await test("Death Strike (pc_attack by an Assassin that hits a surprised creature): the creature's save is against the feature, after the blow's own two rolls", async () => {
@@ -728,7 +728,7 @@ await test("Draconic Presence (use_resource raises the aura, end_turn starts the
   // The goblin's d20 as its turn starts (a 1 fails DC 18).
   const { out, made } = await rolled(world, [1], () => world.invoke("end_turn", { characterId: aria.id }));
   assert.deepEqual(kinds(made), ["saving_throw"]);
-  holdsSave(made[0], { before: "Goblin: WIS save against Draconic Presence", ability: "wis", from: feature("Draconic Presence"), who: asEnemy(goblin), dc: 18, turn: out.turnId, french: "Goblin : jet de sauvegarde de SAG contre Draconic Presence" });
+  holdsSave(made[0], { before: "Goblin: WIS save against Draconic Presence", ability: "wis", from: feature("Draconic Presence"), who: asEnemy(goblin), dc: 18, turn: out.turnId, french: "Goblin : jet de sauvegarde de SAG contre Présence draconique" });
   assert.ok(kit.enemy(goblin.id).conditions.includes("frightened"), "the failed save frightens it");
 });
 
@@ -745,7 +745,7 @@ await test("Quivering Palm (pc_attack unarmed, use_resource sets the vibrations,
   // The goblin's d20 (a 1 fails: it drops to 0, and no 10d10 is rolled).
   const { out, made } = await rolled(world, [1], () => spend(world, aria, "Quivering Palm", { targetEnemyId: goblin.id }));
   assert.deepEqual(kinds(made), ["saving_throw"]);
-  holdsSave(made[0], { before: "Goblin: CON save against Quivering Palm", ability: "con", from: feature("Quivering Palm"), who: asEnemy(goblin), dc: 17, turn: out.turnId, french: "Goblin : jet de sauvegarde de CON contre Quivering Palm" });
+  holdsSave(made[0], { before: "Goblin: CON save against Quivering Palm", ability: "con", from: feature("Quivering Palm"), who: asEnemy(goblin), dc: 17, turn: out.turnId, french: "Goblin : jet de sauvegarde de CON contre Paume vibratoire" });
   assert.equal(kit.enemy(goblin.id).currentHp, 0, "the failed save drops it to 0");
 });
 
@@ -1288,7 +1288,7 @@ await test("Nature's Sanctuary (enemy_attack by a beast at a Land druid): the be
     of: asSheet(aria),
     who: asEnemy(wolf),
     dc: 17,
-    french: "Wolf : jet de sauvegarde de SAG contre Nature's Sanctuary de Aria",
+    french: "Wolf : jet de sauvegarde de SAG contre Sanctuaire de dame Nature de Aria",
     spanish: "Wolf: salvación de SAB contra Nature's Sanctuary de Aria",
   });
   assert.equal(rollHomes(made[0].id).turns.length, 1, "the save is on the turn of the call that made it");
@@ -1337,10 +1337,10 @@ await test("Relentless Rage (apply_damage drops a raging barbarian, and enemy_at
     sheet: aria,
     dc: 10,
     turn: fell.out.turnId,
-    french: "Aria : jet de sauvegarde de CON, Relentless Rage",
+    french: "Aria : jet de sauvegarde de CON, Rage implacable",
     spanish: "Aria: salvación de CON, Relentless Rage",
   });
-  assert.equal(rollCardLabel(fr, fell.made[0], aria.name), "Aria · Jet de sauvegarde (jet de sauvegarde de CON, Relentless Rage)");
+  assert.equal(rollCardLabel(fr, fell.made[0], aria.name), "Aria · Jet de sauvegarde (jet de sauvegarde de CON, Rage implacable)");
   assert.equal(world.sheet(aria.id).currentHp, 0, "the failed save lets them fall");
 
   // Up again and raging, the goblin beside them: the second use is against
@@ -1361,7 +1361,7 @@ await test("Relentless Rage (apply_damage drops a raging barbarian, and enemy_at
     sheet: aria,
     dc: 15,
     turn: held.out.turnId,
-    french: "Aria : jet de sauvegarde de CON, Relentless Rage",
+    french: "Aria : jet de sauvegarde de CON, Rage implacable",
   });
   assert.equal(world.sheet(aria.id).currentHp, 1, "the save made leaves them at 1");
 });
@@ -1407,11 +1407,11 @@ await test("Indomitable (request_roll fails a Dexterity save and then a Wisdom s
     worded: FEATURE_WORDS_VERSION,
     sheet: aria,
     dc: 15,
-    french: "Aria : jet de sauvegarde de SAG, relance de Indomitable",
+    french: "Aria : jet de sauvegarde de SAG, relance de Inflexible",
     spanish: "Aria: salvación de SAB, nueva tirada de Indomitable",
   };
   holdsSave(first.made[0], { ...reroll, turn: first.out.turnId });
-  assert.equal(rollCardLabel(fr, first.made[0], aria.name), "Aria · Jet de sauvegarde (jet de sauvegarde de SAG, relance de Indomitable)");
+  assert.equal(rollCardLabel(fr, first.made[0], aria.name), "Aria · Jet de sauvegarde (jet de sauvegarde de SAG, relance de Inflexible)");
   assert.ok(first.made[0].total < first.made[0].dc, "the reroll did not fail");
   // The second reroll's d20 (a 19 makes it). The save failed last is now the
   // first reroll's own row: a use that read no ability of it would be
@@ -1441,7 +1441,7 @@ await test("Bulwark (request_roll fails an ally's Wisdom save and the fighter's;
     sheet: aria,
     dc: 15,
     turn: out.turnId,
-    french: "Aria : jet de sauvegarde de SAG, relance de Indomitable",
+    french: "Aria : jet de sauvegarde de SAG, relance de Inflexible",
   });
   holdsSave(made[1], {
     before: "Borin: WIS save, Bulwark reroll",
@@ -1770,7 +1770,7 @@ await test("Lucky Footwork's reader and a feature's save that waits on its card 
   const landed = listRecentRolls(world.campaignId, 200).filter((roll) => !known.has(roll.id));
   assert.deepEqual(landed.map((roll) => [roll.kind, roll.detail, roll.characterId, roll.dc, roll.total, rollAbility(roll)]), [["saving_throw", "Aria: DEX save, Indomitable reroll", aria.id, 15, 15, "dex"]]);
   assert.deepEqual(landed[0].parts.save, { say: "rerolled", from: feature("Indomitable"), who: asSheet(aria) });
-  assert.equal(rollCardLabel(fr, landed[0], aria.name).startsWith("Aria · Jet de sauvegarde (jet de sauvegarde de DEX, relance de Indomitable"), true, rollCardLabel(fr, landed[0], aria.name));
+  assert.equal(rollCardLabel(fr, landed[0], aria.name).startsWith("Aria · Jet de sauvegarde (jet de sauvegarde de DEX, relance de Inflexible"), true, rollCardLabel(fr, landed[0], aria.name));
 });
 
 // ---- a creature the table has not seen ----
@@ -1860,7 +1860,7 @@ await test("a hidden creature's save against a character's own feature (use_reso
   const theirs = sentTo(wild.world.campaignId, wild.heroes[0].id, saveOf(turned.made));
   assert.equal(theirs.detail, "Someone unseen: WIS save against Aria's Nature's Sanctuary");
   assert.deepEqual(theirs.parts.save, { say: "against", from: feature("Nature's Sanctuary"), of: asSheet(wild.heroes[0]), who: { kind: "unseen" } });
-  assert.equal(rollCardLabel(fr, theirs, undefined), "Jet de sauvegarde (Quelqu’un hors de vue : jet de sauvegarde de SAG contre Nature's Sanctuary de Aria)");
+  assert.equal(rollCardLabel(fr, theirs, undefined), "Jet de sauvegarde (Quelqu’un hors de vue : jet de sauvegarde de SAG contre Sanctuaire de dame Nature de Aria)");
 });
 
 await finish();

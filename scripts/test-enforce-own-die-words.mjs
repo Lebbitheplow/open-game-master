@@ -28,7 +28,7 @@
 //   - a French table's card reads in French, a Spanish and a German one in
 //     theirs. A spell reads by its name in the reader's language ("Image
 //     miroir"), a creature's action where the reader's language has it, a
-//     feature's name as written.
+//     feature by its name there, or as written where it has none.
 //
 // The sites, each by the real call that reaches it (a GM's tool through the
 // console's door):
@@ -300,8 +300,9 @@ function holds(roll, { before, parts, kind = "custom", sheet = null, by = null, 
 }
 
 // A die said plain with its roller in front reads the same in Spanish and
-// German as in English, and with a space before the colon in French.
-const named = (who, name) => ({ before: `${who}: ${name}`, french: `${who} : ${name}`, spanish: `${who}: ${name}`, german: `${who}: ${name}` });
+// German as in English, and with a space before the colon in French. `said`:
+// the feature's name in each language that has one.
+const named = (who, name, said = {}) => ({ before: `${who}: ${name}`, french: `${who} : ${said.french ?? name}`, spanish: `${who}: ${said.spanish ?? name}`, german: `${who}: ${said.german ?? name}` });
 
 // ---- a die taken off a blow ----
 
@@ -341,7 +342,7 @@ await test("Deflect Missiles (enemy_attack with a shortbow hits a monk, use_reac
   // A 1 and the monk's 3 and 5 leave a point of the 8: nothing is caught.
   const { out, made } = await rolled(world, [1], () => react(world, mae, "Deflect Missiles"), { keep: true });
   assert.equal(made.length, 1);
-  holds(made[0], { ...named("Mae", "Deflect Missiles"), parts: plain(feature("Deflect Missiles"), asSheet(mae)), sheet: mae, turn: out.turnId });
+  holds(made[0], { ...named("Mae", "Deflect Missiles", { french: "Parade de projectiles" }), parts: plain(feature("Deflect Missiles"), asSheet(mae)), sheet: mae, turn: out.turnId });
 });
 
 await test("Cutting Words (enemy_attack hits another character, use_reaction by a Lore bard): the Bardic Inspiration die is \"Lyra: Cutting Words\", the bard's roll on the bard's sheet", async () => {
@@ -352,7 +353,7 @@ await test("Cutting Words (enemy_attack hits another character, use_reaction by 
   await club(world, kit, goblin, borin);
   const { out, made } = await rolled(world, [3], () => react(world, lyra, "Cutting Words", { targetCharacterId: borin.id }), { keep: true });
   assert.equal(made.length, 1);
-  holds(made[0], { ...named("Lyra", "Cutting Words"), parts: plain(feature("Cutting Words"), asSheet(lyra)), sheet: lyra, turn: out.turnId });
+  holds(made[0], { ...named("Lyra", "Cutting Words", { french: "Mots cinglants" }), parts: plain(feature("Cutting Words"), asSheet(lyra)), sheet: lyra, turn: out.turnId });
 });
 
 await test("Warding Maneuver (enemy_attack hits another character, use_reaction by a Cavalier beside them): the d8 is \"Cade: Warding Maneuver\"", async () => {
@@ -464,16 +465,16 @@ await test("a barbarian's Wild Surge, shadowy tendrils (use_resource Rage, the s
   const { out, made } = await rolled(world, [1, 5, 2, 7], () => spend(world, bryn, "Rage"));
   const [die, tendrils, temporary] = customs(made);
   assert.equal(customs(made).length, 3);
-  holds(die, { ...named("Bryn", "Wild Surge"), parts: plain(WILD_SURGE, asSheet(bryn)), sheet: bryn, by: asSheet(bryn), turn: out.turnId });
+  holds(die, { ...named("Bryn", "Wild Surge", { french: "Déferlement sauvage", spanish: "Oleada salvaje", german: "Wilde Woge" }), parts: plain(WILD_SURGE, asSheet(bryn)), sheet: bryn, by: asSheet(bryn), turn: out.turnId });
   holds(tendrils, {
     before: "Bryn: Wild Surge, shadowy tendrils",
     parts: own("shadowy_tendrils", WILD_SURGE, { who: asSheet(bryn) }),
     sheet: bryn,
     by: asSheet(bryn),
     turn: out.turnId,
-    french: "Bryn : Wild Surge, vrilles d’ombre",
-    spanish: "Bryn: Wild Surge, zarcillos de sombra",
-    german: "Bryn: Wild Surge, Schattenranken",
+    french: "Bryn : Déferlement sauvage, vrilles d’ombre",
+    spanish: "Bryn: Oleada salvaje, zarcillos de sombra",
+    german: "Bryn: Wilde Woge, Schattenranken",
   });
   holds(temporary, {
     before: "Bryn: Wild Surge, temporary hit points",
@@ -481,9 +482,9 @@ await test("a barbarian's Wild Surge, shadowy tendrils (use_resource Rage, the s
     sheet: bryn,
     by: asSheet(bryn),
     turn: out.turnId,
-    french: "Bryn : Wild Surge, points de vie temporaires",
-    spanish: "Bryn: Wild Surge, puntos de golpe temporales",
-    german: "Bryn: Wild Surge, temporäre Trefferpunkte",
+    french: "Bryn : Déferlement sauvage, points de vie temporaires",
+    spanish: "Bryn: Oleada salvaje, puntos de golpe temporales",
+    german: "Bryn: Wilde Woge, temporäre Trefferpunkte",
   });
 });
 
@@ -497,9 +498,9 @@ await test("a barbarian's Wild Surge, the spirit that bursts and the bolt of lig
     sheet: spirit.bryn,
     by: asSheet(spirit.bryn),
     turn: burst.out.turnId,
-    french: "Bryn : Wild Surge, l’explosion de l’esprit",
-    spanish: "Bryn: Wild Surge, el estallido del espíritu",
-    german: "Bryn: Wild Surge, die Explosion des Geistes",
+    french: "Bryn : Déferlement sauvage, l’explosion de l’esprit",
+    spanish: "Bryn: Oleada salvaje, el estallido del espíritu",
+    german: "Bryn: Wilde Woge, die Explosion des Geistes",
   });
   const light = await surgingBarbarian();
   // The surge's d8, the bolt's d6, then the goblin's d20.
@@ -510,9 +511,9 @@ await test("a barbarian's Wild Surge, the spirit that bursts and the bolt of lig
     sheet: light.bryn,
     by: asSheet(light.bryn),
     turn: bolt.out.turnId,
-    french: "Bryn : Wild Surge, trait de lumière",
-    spanish: "Bryn: Wild Surge, rayo de luz",
-    german: "Bryn: Wild Surge, Lichtstrahl",
+    french: "Bryn : Déferlement sauvage, trait de lumière",
+    spanish: "Bryn: Oleada salvaje, rayo de luz",
+    german: "Bryn: Wilde Woge, Lichtstrahl",
   });
 });
 
@@ -527,9 +528,9 @@ await test("Controlled Surge (use_resource Rage at 14th level): the second d8 is
     sheet: bryn,
     by: asSheet(bryn),
     turn: out.turnId,
-    french: "Bryn : Wild Surge (Controlled Surge)",
-    spanish: "Bryn: Wild Surge (Controlled Surge)",
-    german: "Bryn: Wild Surge (Controlled Surge)",
+    french: "Bryn : Déferlement sauvage (Controlled Surge)",
+    spanish: "Bryn: Oleada salvaje (Controlled Surge)",
+    german: "Bryn: Wilde Woge (Controlled Surge)",
   });
 });
 
@@ -564,7 +565,7 @@ await test("Divine Intervention (use_resource by a cleric of 10th level): the d1
     parts: own("at_or_under", feature("Divine Intervention"), { at: 10, who: asSheet(cora) }),
     sheet: cora,
     turn: out.turnId,
-    french: "Cora : Divine Intervention (10 ou moins)",
+    french: "Cora : Intervention divine (10 ou moins)",
     spanish: "Cora: Divine Intervention (10 o menos)",
     german: "Cora: Divine Intervention (10 oder weniger)",
   });

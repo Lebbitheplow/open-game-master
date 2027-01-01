@@ -30,9 +30,9 @@
 //     the table, against no number, and on the turn of the call that made
 //     it;
 //   - a French table's card reads in French, and here and there a Spanish
-//     and a German one in theirs. A feature's name is shown as written in
-//     every language: the features' names have no table a bare name is
-//     looked up in.
+//     and a German one in theirs. A feature or a poison of the engine's own
+//     reads by its name in the reader's language where it has one
+//     (roll-note-lines.ts), and as written where it has none.
 //
 // The sites, each by the real call that reaches it (a GM's tool through the
 // console's door, a turn passing, or the player's own End Turn):
@@ -303,15 +303,23 @@ const LABEL = { attack: "Attack roll", damage: "Damage" };
 // brackets.
 const cardIn = (locale, kind, by, words) => `${by.name} · ${translate(locale, LABEL[kind])} (${words})`;
 // A feature and whom it strikes on a French card: "c/" where the sentence
-// says "vs" and "sur" where it says "on", both names as written. A feature
-// alone, and what a player typed, read as stored.
+// says "vs" and "sur" where it says "on", the feature by its French name where it has one.
+// What a player typed reads as stored.
+const NAMED_FR = {
+  "Basic poison": "Poison standard",
+  "Breath Weapon": "Souffle",
+  "Dread Lord": "Seigneur de l’effroi",
+  "Hurl Through Hell": "Traversée des enfers",
+  Overchannel: "Surcharge magique",
+};
 function inFrench(parts, before) {
   if (!parts.used || !parts.targets.length) {
-    return before;
+    return NAMED_FR[before] ?? before;
   }
   const [english, french] = parts.aim === "on" ? [" on ", " sur "] : [" vs ", " c/ "];
   const at = before.lastIndexOf(english);
-  return `${before.slice(0, at)}${french}${before.slice(at + english.length)}`;
+  const name = before.slice(0, at);
+  return `${NAMED_FR[name] ?? name}${french}${before.slice(at + english.length)}`;
 }
 
 // One roll held to its sentence, its parts, who it is recorded for and its
@@ -370,7 +378,7 @@ await test("Quivering Palm (pc_attack unarmed, use_resource sets the vibrations,
     parts: versus("Quivering Palm", asEnemy(goblin)),
     sheet: aria,
     turn: out.turnId,
-    french: "Quivering Palm c/ Goblin",
+    french: "Paume vibratoire c/ Goblin",
     spanish: "Quivering Palm contra Goblin",
     german: "Quivering Palm gegen Goblin",
   });
@@ -404,7 +412,7 @@ await test("a blade's coat of poison (use_item Poison, basic (vial), then pc_att
   // the poison's d4.
   const { out, made } = await rolled(world, [15, 4, 1, 3], () => strikes(world, aria, goblin));
   assert.deepEqual(kinds(made), ["attack", "damage", "damage"]);
-  holds(made[2], { before: "Basic poison vs Goblin", parts: versus("Basic poison", asEnemy(goblin), { kind: "item", name: "Basic poison" }), sheet: aria, turn: out.turnId, french: "Basic poison c/ Goblin", spanish: "Basic poison contra Goblin" });
+  holds(made[2], { before: "Basic poison vs Goblin", parts: versus("Basic poison", asEnemy(goblin), { kind: "item", name: "Basic poison" }), sheet: aria, turn: out.turnId, french: "Poison standard c/ Goblin", spanish: "Veneno básico contra Goblin" });
 });
 
 await test("a missile caught and thrown back (enemy_attack with a shortbow hits a monk, use_reaction Deflect Missiles names the archer): the attack and its damage are both \"Caught missile vs Goblin\", the monk's rolls, and a French card says an attack roll and damage", async () => {
@@ -941,7 +949,7 @@ await test("a creature the GM keeps off the board that a feature's damage lands 
   assert.ok(sent(poison), "the seat is not sent the poison's damage");
   assert.equal(sent(poison).detail, "Basic poison vs someone unseen");
   assert.deepEqual(sent(poison).parts, { used: { kind: "item", name: "Basic poison" }, targets: [{ kind: "unseen" }], aim: "vs", worded: WORDS_VERSION });
-  assert.equal(rollCardLabel(fr, sent(poison), borin.name), "Borin · Dégâts (Basic poison c/ quelqu’un hors de vue)");
+  assert.equal(rollCardLabel(fr, sent(poison), borin.name), "Borin · Dégâts (Poison standard c/ quelqu’un hors de vue)");
 
   assert.ok(sent(harder), "the seat is not sent the wizard's die");
   assert.equal(sent(harder).detail, "Violent Attraction: Borin's hit on someone unseen");
