@@ -105,7 +105,7 @@ export default {
       // Loop points for the calm takes, as a file's LOOPSTART and LOOPLENGTH
       // tags would give them (issue 1262): the shipped files carry none. And
       // a second take for the tavern, as a table that adds room takes has:
-      // every shipped room has one, which loops without a Repeat.
+      // it ships with one, which loops without a Repeat.
       await page.route("**/api/ambience", async (route) => {
         const response = await route.fetch();
         const library = await response.json();
@@ -226,6 +226,30 @@ export default {
         async () => (await media()).some((entry) => /\/ambience\/bell\.opus/.test(entry.asked) && entry.playing > (entry.index === bell.index ? bell.playing : 0) && !entry.paused),
         { timeoutMs: 20_000, label: "the bell sounding a second time" },
       );
+
+      // A sound with several recordings does not repeat the same one: the
+      // server's time picks, so a few shots in a row draw at least two.
+      const shots = new Set();
+      await eventually(
+        async () => {
+          await steer({ sting: "gunshot" });
+          await sleep(700);
+          for (const entry of await media()) {
+            if (/\/ambience\/gunshot(-\d+)?\.opus/.test(entry.asked) && entry.playing > 0) shots.add(entry.asked);
+          }
+          return shots.size > 1;
+        },
+        { timeoutMs: 20_000, label: "two different gunshots" },
+      );
+
+      // A room of the 2027-01 set plays like any other.
+      await steer({ bed: "starship" });
+      await running(/\/ambience\/starship(-\d+)?\.opus/, "the starship's hum playing");
+      await t.tap(page.locator(`${root}button[aria-label="Sound"]`).locator("visible=true").first());
+      await eventually(() => page.getByText("Starship").locator("visible=true").count(), { label: "the room's name in the Sound panel" });
+      await t.shot("new-room");
+      await page.keyboard.press("Escape");
+      await steer({ bed: "none" });
       await t.shot("sound");
 
       // ---- F07: Settings reach the passage being read ----

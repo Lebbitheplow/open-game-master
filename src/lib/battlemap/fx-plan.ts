@@ -9,6 +9,7 @@
 // scripts/test-fx-plan.mjs drives it directly. src/lib/dm/fx.ts is the
 // thin publisher that hands a plan to the event bus.
 
+import type { BlowSound } from "@/lib/battlemap/blow-sound-logic";
 import { damageTone } from "@/lib/battlemap/damage-palette";
 import type { XY } from "@/lib/battlemap/types";
 
@@ -92,7 +93,18 @@ function fxId(prefix: string): string {
 }
 
 // Attack stings by outcome and reach. All are cue ids the catalog defines.
-function attackSting(outcome: FxOutcome, ranged: boolean): string {
+// A gun goes off whether or not it hits, and a spell's attack sounds of its
+// damage, as a spell with a save does.
+function attackSting(outcome: FxOutcome, ranged: boolean, sound: BlowSound | undefined, damageType: string | undefined): string {
+  if (sound === "gun") {
+    return "gunshot";
+  }
+  if (sound === "energy") {
+    return "energy_shot";
+  }
+  if (sound === "spell") {
+    return spellSting(damageType);
+  }
   if (outcome === "crit") {
     return "hit_crit";
   }
@@ -137,6 +149,8 @@ export type AttackPlan = {
   crit: boolean;
   fumble?: boolean;
   ranged?: boolean;
+  // Absent for a blade, a bow or a claw (blow-sound-logic.ts).
+  sound?: BlowSound;
   damage?: number;
   damageType?: string;
   visibility?: RollVisibility;
@@ -171,7 +185,7 @@ export function planAttackFx(input: AttackPlan): FxEvent | null {
     ranged,
     ...(input.hit && input.damage ? { amount: input.damage } : {}),
     ...(input.damageType ? { damageType: input.damageType } : {}),
-    sting: attackSting(outcome, ranged),
+    sting: attackSting(outcome, ranged, input.sound, input.damageType),
     numbers: input.secretNumbers ? "dm" : "all",
     at: Date.now(),
   };

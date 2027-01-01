@@ -70,7 +70,7 @@ export const ambienceTools: ToolDef[] = [
           hold: {
             type: "boolean",
             description:
-              "Stop automatic changes until you change this layer.",
+              "Keep it until you change this layer.",
           },
         },
       },
@@ -81,7 +81,7 @@ export const ambienceTools: ToolDef[] = [
     function: {
       name: "play_sting",
       description:
-        "Play one sound over the scene. Combat already plays hits and spells.",
+        "One sound over the scene. Combat already plays hits and spells.",
       parameters: {
         type: "object",
         additionalProperties: false,

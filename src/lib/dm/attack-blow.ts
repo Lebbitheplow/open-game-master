@@ -22,7 +22,7 @@ import type { RollResult } from "@/lib/dice";
 import type { RollVisibility } from "@/lib/battlemap/fx-plan";
 import { hurlThroughHell, HURL_THROUGH_HELL, openHandOnHit, poisonOnHit, spendFeatureUse } from "@/lib/dm/attack-onhit";
 import type { AttackRecord, DamageAsk } from "@/lib/dm/attack-record";
-import { attackStage, attackTurn, emitAttackFx, finishSwing, markAttackTurn, PUSH_OWED, type SwingScene } from "@/lib/dm/attack-swing";
+import { attackStage, attackTurn, blowSound, emitAttackFx, finishSwing, markAttackTurn, PUSH_OWED, type SwingScene } from "@/lib/dm/attack-swing";
 import { spellBombardment } from "@/lib/dm/ar-ws-bombardment";
 import { authoredOnHit } from "@/lib/dm/authored-hooks";
 import { steampunkHitMarks } from "@/lib/dm/genre-b-steampunk-hits";
@@ -159,7 +159,7 @@ function landSwing(
   }
   const hitLog = isSheetFoe(enemy) ? openLastHit(campaign.id, enemy.id) : null;
   emitAttackFx(campaign, attackStage(campaign.id, sheet, enemy), {
-    hit: true, crit, ranged: record.ranged === true, damage: dealt, damageType: record.damageType ?? "", visibility,
+    hit: true, crit, ranged: record.ranged === true, sound: blowSound(record), damage: dealt, damageType: record.damageType ?? "", visibility,
   }, roll.visibility === "public" && toHit ? record : undefined);
   // Death Strike: a surprised creature's failed save doubles the blow.
   const doubled = deathStrikeDoubles({ campaignId: campaign.id, turn: scene.turn, encounter, sheet, enemy, notes });

@@ -2387,7 +2387,7 @@ export const requestPlayerInputTool = {
 const sceneProperty = {
   type: "string",
   enum: sceneIds(),
-  description: "Place kind on arrival for sound, map, picture and light.",
+  description: "Place kind for sound, map, picture and light.",
 } as const;
 
 // What both location tools write about a place, worded once.

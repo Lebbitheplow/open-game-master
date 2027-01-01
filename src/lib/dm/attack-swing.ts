@@ -51,6 +51,8 @@ import { NATURAL_HIT } from "@/lib/srd/mt-fb-run";
 import { BOW_HIT, isBow } from "@/lib/srd/mt-fb-arcane-shot";
 import { authoredNaturalWeapon } from "@/lib/srd/authored-effects-more";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
+import { weaponNamed } from "@/lib/srd/weapons";
+import { weaponSound, type BlowSound } from "@/lib/battlemap/blow-sound-logic";
 import { planAttackFx, type RollVisibility } from "@/lib/battlemap/fx-plan";
 import { GREAT_WEAPON_MASTER_READY, BRUTAL_ATTACK_USED, brutalAttackApplies, ORCISH_FURY, PIERCER_USED, SAVAGE_ATTACKER_USED, savageAttackerApplies } from "@/lib/srd/feat-combat";
 import { holdsFeat } from "@/lib/srd/feat-effects";
@@ -267,6 +269,7 @@ export function missSwing(scene: SwingScene, record: AttackRecord, judged: Judge
     crit: false,
     fumble: judged.natural1,
     ranged: record.ranged === true,
+    sound: blowSound(record),
     damageType: record.damageType ?? "",
     visibility,
   }, record);
@@ -359,7 +362,7 @@ export function hitSwing(scene: SwingScene, record: AttackRecord, judged: Judged
   // water on a creature neither fiend nor undead (gear-weapon-hit.ts).
   const markOnly = record.gearWeapon ? gearHitWithoutDamage(campaign, getFoe(enemy.id) ?? enemy, record.gearWeapon) : null;
   if (markOnly) {
-    emitAttackFx(campaign, stage, { hit: true, crit: false, ranged: record.ranged === true, damageType: record.damageType ?? "", visibility });
+    emitAttackFx(campaign, stage, { hit: true, crit: false, ranged: record.ranged === true, sound: blowSound(record), damageType: record.damageType ?? "", visibility });
     pushLine(notes, finishSwing(scene, record, { hit: true, damage: 0 }));
     return { done: { damage: 0, ...(record.damageType ? { damageType: record.damageType } : {}), note: markOnly } };
   }
@@ -539,10 +542,17 @@ export function attackStage(campaignId: string, sheet: CharacterSheet, enemy: En
   return { from: from.at, to: to.at, fromTokenId: from.tokenId, toTokenId: to.tokenId };
 }
 
+// What a sheet's attack sounds like: its spell, or the gun it fires.
+export function blowSound(record: AttackRecord): BlowSound | undefined {
+  return record.kind === "spell"
+    ? "spell"
+    : weaponSound({ ranged: record.ranged === true, firearm: weaponNamed(record.base ?? record.weapon)?.category === "firearm", names: [record.base, record.weapon] });
+}
+
 export function emitAttackFx(
   campaign: Campaign,
   stage: AttackStage,
-  outcome: { hit: boolean; crit: boolean; fumble?: boolean; ranged: boolean; damage?: number; damageType?: string; visibility: RollVisibility },
+  outcome: { hit: boolean; crit: boolean; fumble?: boolean; ranged: boolean; sound?: BlowSound; damage?: number; damageType?: string; visibility: RollVisibility },
   record?: AttackRecord,
 ) {
   if (!stage) {

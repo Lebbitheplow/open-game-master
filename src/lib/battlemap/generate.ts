@@ -180,6 +180,13 @@ const SCENE_THEMES: Partial<Record<string, MapTheme>> = {
   library: "interior",
   forge: "interior",
   arcane: "interior",
+  alchemy_lab: "interior",
+  engine_room: "interior",
+  kitchen: "interior",
+  stable: "interior",
+  starship: "interior",
+  train_car: "interior",
+  workshop: "interior",
   forest: "forest",
   deep_forest: "forest",
   jungle: "forest",
@@ -192,7 +199,7 @@ const SCENE_THEMES: Partial<Record<string, MapTheme>> = {
 };
 
 // Ground that slows every step: sand, snow, rubble, scree, mud.
-const ROUGH_SCENES = new Set(["desert", "tundra", "ruins", "mine", "mountain", "swamp"]);
+const ROUGH_SCENES = new Set(["desert", "tundra", "ruins", "mine", "mountain", "swamp", "wasteland"]);
 
 export function sceneRough(scene: string | null | undefined): boolean {
   return Boolean(scene && ROUGH_SCENES.has(scene));

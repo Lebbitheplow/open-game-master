@@ -2,14 +2,14 @@
 // what the table is hearing.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { register } from "node:module";
 import { withSearchTerms } from "./lib/ambience-search.mjs";
 import { AMBIENCE_PROMPTS } from "./lib/ambience-prompts.mjs";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { AMBIENCE_CUES, BED_CUES, MUSIC_CUES, STING_CUES, bedUnderMusic, cueById, cueIds, cueOptions } =
+const { AMBIENCE_CUES, BED_CUES, MUSIC_CUES, STING_CUES, bedUnderMusic, cueById, cueIds, cueOptions, fightSceneIds, sceneIds } =
   await import("../src/lib/ambience/catalog.ts");
 const {
   EMPTY_AMBIENCE,
@@ -174,7 +174,7 @@ console.log(`ambience: ${passed} tests passed`);
 
 // ---- the library on disk, the fetch gates, the pack and the player ----
 
-const { nextTrackFile, parseManifest, parseTrackFile } = await import("../src/lib/ambience/library.ts");
+const { carriesTune, nextTrackFile, parseManifest, parseTrackFile } = await import("../src/lib/ambience/library.ts");
 const { buildPack, installPack, readPack } = await import("../src/lib/ambience/pack.ts");
 const { AmbiencePlayer, CROSSFADE_MS, DUCK } = await import("../src/lib/ambience/player.ts");
 const { acceptLicense, admit, durationOk, redistributable, relevant, spokenWord, verifiedRecording } = await import("./lib/ambience-gate.mjs");
@@ -468,6 +468,58 @@ test("older packs retain their spell sounds until a specific take is available",
   player.setTracks({ ...tracks, spell_acid: ["acid.opus"] });
   player.sting("spell_acid");
   assert.equal(fake.made.at(-1).src, "acid.opus");
+});
+
+// Every blow of a fight was the same recording: only a cue's first take ever
+// played. The server's time picks, so phones round one table agree.
+test("a sound with several takes varies, and every device picks the same one", () => {
+  const heard = (at) => {
+    const { player, fake } = makePlayer();
+    player.setUnlocked(true);
+    player.setLevels({ master: 1, bed: 1, music: 1, muted: false, ducked: false });
+    player.setTracks({ hit_melee: ["a.opus", "b.opus", "c.opus"] });
+    player.sting("hit_melee", at);
+    return fake.made.at(-1).src;
+  };
+  assert.deepEqual([300, 301, 302, 303].map(heard), ["a.opus", "b.opus", "c.opus", "a.opus"]);
+  assert.equal(heard(301), heard(301));
+  assert.equal(heard(undefined), "a.opus");
+  // The library as shipped: each blow a fight plays by itself has takes to vary.
+  const shipped = Object.keys(JSON.parse(readFileSync(new URL("../src/lib/ambience/sources.json", import.meta.url), "utf8")));
+  for (const id of ["hit_melee", "hit_ranged", "hit_crit", "swing_miss", "gunshot", "energy_shot", "spell_fire", "spell_cold", "spell_thunder", "magic_cast"]) {
+    assert.ok(shipped.filter((file) => parseTrackFile(file)?.cueId === id).length >= 3, id);
+  }
+});
+
+// A borrowed picture that borrows one itself left an empty tile.
+test("every cue's tile in the Sound panel has a picture", () => {
+  const missing = AMBIENCE_CUES.filter((cue) => !existsSync(new URL(`../public/assets/icons/glyph/cue-${(cue.glyph ?? cue.id).replaceAll("_", "-")}.webp`, import.meta.url)));
+  assert.deepEqual(missing.map((cue) => cue.id), []);
+});
+
+test("a fight's map names no room a party walks into first, and every one is a place to walk into", () => {
+  const places = new Set(sceneIds());
+  const grounds = fightSceneIds();
+  assert.ok(grounds.every((id) => places.has(id)));
+  for (const id of ["starship", "kitchen", "arena"]) {
+    assert.ok(places.has(id), id);
+    assert.ok(!grounds.includes(id), id);
+  }
+  for (const id of ["dungeon", "forest", "arcane"]) assert.ok(grounds.includes(id), id);
+});
+
+test("a server with an older pack hears the arrow for a gun", () => {
+  const { player, fake } = makePlayer();
+  player.setUnlocked(true);
+  player.setLevels({ master: 1, bed: 1, music: 1, muted: false, ducked: false });
+  player.setTracks({ hit_ranged: ["arrow.opus"] });
+  player.sting("gunshot", 5);
+  assert.equal(fake.made.at(-1).src, "arrow.opus");
+});
+
+// The neon city has a street in the rain and two pieces of music.
+test("a shipped recording marked as music counts as a tune, and its neighbours do not", () => {
+  assert.deepEqual(["neon_city.opus", "neon_city-2.opus", "neon_city-3.opus"].map((file) => carriesTune({ cueId: "neon_city", file })), [false, true, true]);
 });
 
 test("a library installed before the creature calls still answers a scare", () => {

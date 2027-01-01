@@ -71,7 +71,9 @@ function sameWhole(one: string, other: string): boolean {
 }
 
 // The kinds of place whose parts lie a street or a corridor apart.
-const TOWN_SCENES = new Set(["town", "city", "market", "crowd", "harbour", "tavern", "keep", "temple", "library", "forge", "arcane"]);
+const TOWN_SCENES = new Set([
+  "town", "city", "neon_city", "market", "crowd", "harbour", "tavern", "keep", "temple", "library", "forge", "arcane", "arena", "workshop", "kitchen", "stable", "alchemy_lab",
+]);
 
 // Standing in the way between two places: "I stay in the doorway behind
 // them". Read in the languages listed; at any other table a split told this

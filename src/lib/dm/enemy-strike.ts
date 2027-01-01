@@ -27,6 +27,7 @@ import { landRoll } from "@/lib/db/rolls";
 import { recordRoll } from "@/lib/dm/roll-record";
 import type { EnemyAttack } from "@/lib/bestiary/statblock";
 import { synthesizeStats } from "@/lib/bestiary/synthesize";
+import { weaponSound } from "@/lib/battlemap/blow-sound-logic";
 import { planAttackFx } from "@/lib/battlemap/fx-plan";
 import { d20Expression, rollExpression } from "@/lib/dice";
 import { actionParts, foeTarget } from "@/lib/roll-parts";
@@ -260,7 +261,7 @@ export function enemyStrikesEnemy(
     const hit = struck && !parry;
     const crit = natCrit || (hit && odds.autoCrit);
     if (attackerPos && targetPos && !attackerPos.hidden) {
-      publishFx(campaign.id, planAttackFx({ from: attackerPos.at, to: targetPos.at, fromTokenId: attackerPos.tokenId, toTokenId: targetPos.tokenId, hit, crit, ranged: mode.ranged, damageType: attack.type, visibility: hitRoll.visibility }));
+      publishFx(campaign.id, planAttackFx({ from: attackerPos.at, to: targetPos.at, fromTokenId: attackerPos.tokenId, toTokenId: targetPos.tokenId, hit, crit, ranged: mode.ranged, sound: weaponSound({ ranged: mode.ranged, names: [attack.name] }), damageType: attack.type, visibility: hitRoll.visibility }));
     }
     if (!hit) {
       swings.push({ attack: attack.name, rolled: toHit.total, hit: false, ...(toHit.crit === "nat1" ? { fumble: true } : {}), ...(parry ? { reaction: parry.note } : {}) });
