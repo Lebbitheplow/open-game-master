@@ -135,7 +135,7 @@ await test("The story plan's cast speaks before the narrator registers them, and
   model.claims([[{ kind: "speaker", ref: `plan:${mira.id}`, quote: "Word’s that the bandit lord" }]]);
   const message = await model.turn(english, "I head to the tavern.", jason.id);
   const turnRead = model.readerRequests.findLast((request) => /Speaker refs:/.test(request.messages[1].content));
-  assert.match(turnRead.messages[1].content, new RegExp(`"plan:${mira.id}" for Captain Mira`), "the reader is offered the planned speaker");
+  assert.match(turnRead.messages[1].content, /"v\d+" for Captain Mira/, "the reader is offered the planned speaker");
   const row = npcs.getNpcByName(english.campaignId, "Captain Mira");
   assert.ok(row, "the line registered her");
   assert.equal(row.arcCastId, mira.id, "linked to the plan's cast, as set_npc links her");

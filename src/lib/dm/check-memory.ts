@@ -20,11 +20,13 @@ import {
   priorTry,
   raisedDcLine,
   rememberCheck,
+  sameTask,
   taskStems,
   type CheckMemo,
   type DcRuling,
 } from "@/lib/dm/check-memory-logic";
-import { ladderReading, outcomeMeans } from "@/lib/dm/check-outcome-logic";
+import { checkFamily, ladderReading, missGetsThrough, outcomeMeans } from "@/lib/dm/check-outcome-logic";
+import type { JudgedCheck } from "@/lib/dm/story-faith-logic";
 import { strictnessShift } from "@/lib/dm/safety-logic";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { activeBeat, openWaypoints } from "@/lib/dm/waypoint-logic";
@@ -32,6 +34,8 @@ import { publishWithSeq } from "@/lib/events";
 import { stems } from "@/lib/language/language";
 import { rollAbility, rollSkill } from "@/lib/roll-parts";
 import { openClues } from "@/lib/story/clues-logic";
+import { SRD_SKILLS } from "@/lib/srd";
+import { ABILITY_NAMES } from "@/lib/srd/legality/types";
 
 type Checked = { skill?: string | null; ability?: string | null; tool?: string | null };
 
@@ -142,6 +146,43 @@ export function settleCheck(
     }),
   );
   return means;
+}
+
+// The checks a telling is held to (story-faith-logic.ts): those of this turn
+// whose dice are in, and a miss of an earlier turn whose question a post takes
+// up again with nothing new rolled for it. Asked once, missed, and asked again
+// a turn later, the same question was answered in full for nothing (epic run
+// 2027-01-01, turn at 2674).
+const JUDGED_MAX = 8;
+export function checksJudged(campaign: Campaign, turnId: string, posts: readonly string[], sheets: ReadonlyArray<{ id: string; name: string }>): JudgedCheck[] {
+  const memory = checkMemory(campaign.id);
+  const mine = memory.filter((memo) => memo.turnId === turnId && memo.success !== null);
+  const names = sheets.map((sheet) => sheet.name);
+  const asked = posts.map((post) => taskStems(post, campaign.gameSettings.tableLanguage, names));
+  const open = memory.filter(
+    (memo, at) =>
+      memo.turnId !== turnId &&
+      memo.success === false &&
+      asked.some((words) => sameTask(memo.stems, words)) &&
+      !memory.slice(at + 1).some((later) => sameTask(later.stems, memo.stems)),
+  );
+  return [...mine, ...open].slice(0, JUDGED_MAX).map((memo, at) => {
+    const [by, named] = [memo.check.slice(0, memo.check.indexOf(":")), memo.check.slice(memo.check.indexOf(":") + 1)];
+    const family = checkFamily({ [by]: named });
+    const before = memory.slice(0, memory.indexOf(memo));
+    return {
+      ref: `c${at + 1}`,
+      characterId: memo.characterId,
+      name: sheets.find((sheet) => sheet.id === memo.characterId)?.name ?? "the party",
+      label: by === "skill" ? (SRD_SKILLS.find((skill) => skill.id === named)?.name ?? named) : by === "ability" ? `${ABILITY_NAMES[named] ?? named} check` : named,
+      family,
+      passed: memo.success === true,
+      reason: memo.reason,
+      earlier: memo.turnId !== turnId,
+      through: memo.success === false && missGetsThrough(missesBefore(before, memo.check, memo.stems), standsInBeat(campaign, memo.stems)),
+      answered: mine.some((other) => other.success === true && (other.characterId === memo.characterId || sameTask(other.stems, memo.stems)) && ["lore", "search", "read"].includes(checkFamily({ [other.check.slice(0, other.check.indexOf(":"))]: other.check.slice(other.check.indexOf(":") + 1) }))),
+    };
+  });
 }
 
 // A check a player rolled for a call that named no difficulty: the total read

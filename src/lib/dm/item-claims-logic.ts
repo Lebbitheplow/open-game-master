@@ -183,8 +183,17 @@ export function unrecordedItems(claims: readonly ItemClaim[], calls: readonly It
   const open: ItemClaim[] = [];
   // Named gains take their calls first, so a nameless match never spends the
   // call another claim names.
+  // A grant under another name answers a gain the story tells in its own
+  // words, unless the story names that granted thing as well: Fen took a brass
+  // whistle and a chalk tally, one grant_item gave the whistle, and it passed
+  // for the tally too (epic run 2027-01-01, #38).
+  const isAnother = (item: string, claim: ItemClaim) => {
+    const granted = told ? stems(item, told.language) : [];
+    const said = new Set(told ? stems(told.text, told.language) : []);
+    return granted.length > 0 && granted.every((stem) => said.has(stem)) && !stems(claim.item, told?.language ?? "english").some((stem) => granted.includes(stem));
+  };
   const gainOf = (claim: ItemClaim, named: boolean) =>
-    moves.find((move) => !spent.has(move) && move.way === "in" && !move.money && mine(move, claim) && (move.item === undefined || !named || textKey(move.item) === textKey(claim.item)));
+    moves.find((move) => !spent.has(move) && move.way === "in" && !move.money && mine(move, claim) && (move.item === undefined || (named ? textKey(move.item) === textKey(claim.item) : !isAnother(move.item, claim))));
   const unique = claims.filter((claim) => {
     const key = `${claim.character}|${claim.change === "gains" ? "in" : "out"}|${textKey(claim.item)}`;
     return seen.has(key) ? false : Boolean(seen.add(key));

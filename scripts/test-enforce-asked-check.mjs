@@ -124,7 +124,7 @@ await test("A check's tool the turn called answers the ask when the engine ran i
     // A call that names nobody is made for the whole party.
     assert.deepEqual(checksAskedUnrolled(ASKED, [moved, { name: tool, result: { ok: true }, rolledFor: null }], []), [], `${tool} for everyone`);
   }
-  assert.deepEqual(checksAskedUnrolled(ASKED, [moved], ["c1"]), []);
+  assert.deepEqual(checksAskedUnrolled(ASKED, [moved], [{ characterId: "c1" }]), []);
 });
 
 // Arc run 2026-12-26 (F13): four players posted, one hero's check was
@@ -137,13 +137,13 @@ await test("A roll or a check's call for one character answers nobody else's ask
     { characterId: "pip", name: "Pip", lines: ["Pip stays at the wall by the thin man's door and keeps listening."] },
   ];
   const pipRolled = { name: "request_roll", result: { ok: true, total: 20 }, rolledFor: ["pip"] };
-  assert.deepEqual(checksAskedUnrolled(table, [pipRolled], ["pip"]).map((ask) => ask.characterId), ["tobin", "ilvane"]);
-  assert.deepEqual(checksAskedUnrolled(table, [pipRolled, { name: "request_roll", result: null, rolledFor: ["tobin"] }], ["pip"]).map((ask) => ask.characterId), ["ilvane"]);
-  assert.deepEqual(checksAskedUnrolled(table, [], ["tobin", "ilvane"]), []);
+  assert.deepEqual(checksAskedUnrolled(table, [pipRolled], [{ characterId: "pip" }]).map((ask) => ask.characterId), ["tobin", "ilvane"]);
+  assert.deepEqual(checksAskedUnrolled(table, [pipRolled, { name: "request_roll", result: null, rolledFor: ["tobin"] }], [{ characterId: "pip" }]).map((ask) => ask.characterId), ["ilvane"]);
+  assert.deepEqual(checksAskedUnrolled(table, [], [{ characterId: "tobin" }, { characterId: "ilvane" }]), []);
   // A foe's own roll (a contest's side) is nobody's check.
-  assert.equal(checksAskedUnrolled(table, [], ["someone-else"]).length, 2);
+  assert.equal(checksAskedUnrolled(table, [], [{ characterId: "someone-else" }]).length, 2);
   // One note names every ask still open.
-  const note = askedCheckPrompt(checksAskedUnrolled(table, [pipRolled], ["pip"]));
+  const note = askedCheckPrompt(checksAskedUnrolled(table, [pipRolled], [{ characterId: "pip" }]));
   assert.match(note, /Tobin \(".*\(Insight\)", characterId=tobin\) and Ilvane \("She works it through from what she knows \(Arcana\)\.", characterId=ilvane\)/);
 });
 
@@ -162,7 +162,7 @@ await test("A check's tool answered with a mistake in the call (retry) rolled no
   const mistaken = { name: "request_roll", result: { error: "Unknown skill.", retry: true }, rolledFor: ["c1"] };
   assert.equal(checksAskedUnrolled(ASKED, [moved, mistaken], []).length, 1);
   assert.deepEqual(checksAskedUnrolled(ASKED, [mistaken, { name: "request_roll", result: { total: 12 }, rolledFor: ["c1"] }], []), [], "sent again and rolled");
-  assert.deepEqual(checksAskedUnrolled(ASKED, [mistaken], ["c1"]), [], "a die the turn rolled for them still answers");
+  assert.deepEqual(checksAskedUnrolled(ASKED, [mistaken], [{ characterId: "c1" }]), [], "a die the turn rolled for them still answers");
 });
 
 await test("The audit's turn: request_roll refused as a mistake, then the check told in prose, is sent back once and rolled.", async () => {

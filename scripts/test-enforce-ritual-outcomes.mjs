@@ -99,7 +99,10 @@ try {
       { kind: "ritual-completed", casterId: id, caster: "Rowan", spell: "Detect Magic", minutes: 10 },
     ]);
     const sent = [...model.requests, ...model.readerRequests].flatMap((request) => request.messages).map((entry) => String(entry.content));
-    assert.ok(sent.some((entry) => entry.includes(`Requested ritual: ${JSON.stringify({ casterId: id, spell: "Detect Magic" })}`) && entry.includes(claim.quote)),
+    // The caster goes by the short ref the same message lists them under
+    // (claims-logic.ts shortRefs).
+    const asked = sent.flatMap((entry) => (entry.includes(claim.quote) ? [...entry.matchAll(/Requested ritual: \{"casterId":"(\w+)","spell":"Detect Magic"\}/g)].map((match) => [match[1], entry]) : []));
+    assert.ok(asked.some(([ref, entry]) => entry.includes(`"${ref}" for Rowan`)),
       "the existing reader receives the exact ritual reference beside the nameless Qwen prose");
     assert.ok(sent.some((entry) => /ritual has now been resolved by the server/.test(entry)));
   });
