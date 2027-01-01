@@ -41,6 +41,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { HEROES, kitOf, OPENING_CASES, openingFaults, PLACEMENT_CASES } from "./lib/placement-cases.mjs";
+import { removeTempDir } from "./lib/remove-temp-dir.mjs";
 
 const CASES = [...PLACEMENT_CASES, ...OPENING_CASES];
 
@@ -446,5 +447,5 @@ if (args.out) {
   say(`report: ${file}`);
 }
 between.close();
-fs.rmSync(dir, { recursive: true, force: true });
+removeTempDir(dir);
 process.exit(0);
