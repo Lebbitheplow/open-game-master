@@ -38,7 +38,7 @@ export function saidAloud(content: string): boolean {
 }
 
 // `intent.aside`: a line said out of turn in a fight (fight-aside-logic.ts).
-type Line = { authorType: string; content: string; intent?: unknown };
+type Line = { authorType: string; content: string; intent?: unknown; glyph?: string | null };
 
 const saidAside = (line: Line) => Boolean((line.intent as { aside?: unknown } | null | undefined)?.aside);
 
@@ -102,9 +102,18 @@ export function lineAwaitsGm(history: readonly Line[]): boolean {
 // A DM line that is story: anything the DM wrote but an out-of-character
 // answer. "Since the DM last narrated" (the moves a turn answers, the newest
 // passage a reroll may take, a join notice still unanswered) is counted from
-// these, so a question answered in between changes none of it.
+// these, so a question answered in between changes none of it. Nor is the
+// prologue one: the story has yet to begin when it is read.
 export function isNarration(line: Line): boolean {
-  return line.authorType === "dm" && !isOocAnswer(line.content);
+  return line.authorType === "dm" && !isOocAnswer(line.content) && !isPrologue(line);
+}
+
+// The prologue the table is read before the first scene
+// (src/lib/dm/prologue.ts) is the GM's line, voiced and printed like any
+// other, and told apart by its icon, which no narration carries.
+export const PROLOGUE_GLYPH = "cue-bell";
+export function isPrologue(line: Pick<Line, "authorType" | "glyph">): boolean {
+  return line.authorType === "dm" && line.glyph === PROLOGUE_GLYPH;
 }
 
 // A companion's line the server posts after a narration that left out what

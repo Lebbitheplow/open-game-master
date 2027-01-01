@@ -152,8 +152,13 @@ export const ADVENTURE_BEGINS_NOTE = "The party is assembled and the adventure b
 // arc's planner left it off (issue 1318). Said as a job the premise already
 // gives, so it does not undo "taking the job is theirs to choose" for one
 // offered in the scene.
-export const OPENING_SCENE_BASE_CUE =
-  "Introduce the opening scene, set the premise, and give the party their first decision. Open where the premise puts the party, or the current scene where the premise does not say, and take no step for them: going in, taking the job or following someone is theirs to choose. A place you file now is the spot where they stand: before a building is outside it, not inside.";
+const OPENING_PLACE_CUE =
+  "Open where the premise puts the party, or the current scene where the premise does not say, and take no step for them: going in, taking the job or following someone is theirs to choose. A place you file now is the spot where they stand: before a building is outside it, not inside.";
+export const OPENING_SCENE_BASE_CUE = `Introduce the opening scene, set the premise, and give the party their first decision. ${OPENING_PLACE_CUE}`;
+// The same for a table that has been read the prologue (src/lib/dm/prologue.ts):
+// the world, the heroes and the errand are told, and a scene that tells them
+// again is the prologue twice.
+export const OPENING_AFTER_PROLOGUE_CUE = `Begin the first scene where the prologue left off. The table has just read it, so do not tell its world, its trouble or its heroes again: show this place as it is at this moment, let something happen in it or somebody speak to the party, and give them their first decision. ${OPENING_PLACE_CUE}`;
 export const OPENING_JOB_CUE = "A job the premise already gives them goes on the quest log: add it with set_quest unless the quest log already holds it.";
 export const OPENING_SCENE_CUE = `${OPENING_SCENE_BASE_CUE} ${OPENING_JOB_CUE}`;
 // The cue as the opening turn reads it. A log that already holds an open
@@ -161,8 +166,18 @@ export const OPENING_SCENE_CUE = `${OPENING_SCENE_BASE_CUE} ${OPENING_JOB_CUE}`;
 // not asked about one: asked, gpt-oss-20b restated the planner's quest with
 // set_quest all the same and replaced its objective with lines of dots (live
 // table of 2026-12-12), and the call cost the opening a model round.
-export function openingSceneCue(logHoldsQuest: boolean): string {
-  return logHoldsQuest ? OPENING_SCENE_BASE_CUE : OPENING_SCENE_CUE;
+export function openingSceneCue(logHoldsQuest: boolean, afterPrologue = false): string {
+  const scene = afterPrologue ? OPENING_AFTER_PROLOGUE_CUE : OPENING_SCENE_BASE_CUE;
+  return logHoldsQuest ? scene : `${scene} ${OPENING_JOB_CUE}`;
+}
+
+// The note the opening turn answers, with the prologue the table was read
+// inside it: one message, so the transcript never ends on a line of the GM's
+// own, which a backend may go on writing instead of answering.
+export function adventureBeginsLine(prologue: string, logHoldsQuest: boolean): string {
+  return prologue
+    ? `[Table note] ${ADVENTURE_BEGINS_NOTE} The table has been read this prologue, and it is true:\n<prologue>\n${prologue}\n</prologue>\n${openingSceneCue(logHoldsQuest, true)}`
+    : `[Table note] ${ADVENTURE_BEGINS_NOTE} ${openingSceneCue(logHoldsQuest)}`;
 }
 
 // Marks the system message a halted DM turn writes. The client pairs it with

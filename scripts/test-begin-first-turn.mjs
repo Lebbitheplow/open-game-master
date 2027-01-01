@@ -31,7 +31,8 @@ const { test, finish } = suite("test-begin-first-turn");
 process.env.TTS_PROVIDER = "off";
 
 const campaigns = await import("../src/lib/db/campaigns.ts");
-const { insertCampaignMessage, listRecentMessages } = await import("../src/lib/db/messages.ts");
+const { getLatestDmMessage, insertCampaignMessage, listRecentMessages } = await import("../src/lib/db/messages.ts");
+const { isNarration, isPrologue } = await import("../src/lib/dm/ooc-question.ts");
 const { requestDmTurn } = await import("../src/lib/dm/loop.ts");
 const { getBoundarySnapshot } = await import("../src/lib/db/snapshots.ts");
 const { getDmStatus } = await import("../src/lib/dm/status.ts");
@@ -245,6 +246,67 @@ async function begun() {
 
 const rewindToChapterOne = (world) =>
   send(world, world.owner, "campaigns/[campaignId]/chapters/rollback", "POST", { chapterIndex: 1, confirm: true });
+
+// What the table is read before the first scene (src/lib/dm/prologue.ts).
+const PROLOGUE = [
+  "Folk here live by the river and the granary, and nobody fords after the bell. It has not rung for nine days. The sexton went up to grease it and did not come down, and the council has locked the chapel until somebody will say why.",
+  "Kara is the one with the soldier's boots. The carter who brought her says she walked beside the mules the whole way and never once asked how far it was.",
+  "The council has asked her up to the room above the granary, where there is a lamp lit and a chair drawn out for her.",
+].join("\n\n");
+
+await test("The table is read a prologue while the story is planned: once, from what it may know, and the opening goes on from it.", async () => {
+  const world = await openWorld({ status: "lobby", gameSettings: { ttsEnabled: false, aiStorySetup: true } });
+  world.addHero({ name: "Kara", class: "fighter", level: 1, backstory: "Walked home from a war that had already ended." });
+  const model = await fakeModel();
+  model.pointAt(world);
+  model.script([reply({ text: PITCH }), reply({ text: SETUP }), reply({ text: ARC })]);
+  model.prologue(`**Prologue**\n\n${PROLOGUE}\n\nWhat do you do?`);
+  assert.equal((await ready(world, world.owner)).status, 200);
+  assert.equal((await begin(world, world.owner)).status, 200);
+  await settleQueue(world.campaignId);
+
+  const { kickoff, dm } = transcript(world.campaignId);
+  assert.equal(dm.length, 2, "the prologue and the opening scene");
+  const [prologue, opening] = dm;
+  assert.equal(prologue.content, PROLOGUE, "the title and the closing question are not part of it");
+  assert.ok(isPrologue(prologue) && !isNarration(prologue) && isNarration(opening));
+  assert.ok(kickoff[0].seq < prologue.seq && prologue.seq < opening.seq);
+  assert.match(opening.content, OPENING, "the table read the prologue and never got its first scene");
+
+  // It is told what the players may know and nothing of the secret story.
+  assert.equal(model.prologueRequests.length, 1);
+  const asked = JSON.stringify(model.prologueRequests[0].messages);
+  assert.match(asked, /The chapel bell has stopped and the sexton is gone/);
+  assert.match(asked, /The council room above the granary/);
+  assert.match(asked, /Walked home from a war/);
+  assert.match(asked, /tell of their own hero as/, "one player is spoken to");
+  assert.doesNotMatch(asked, /smugglers|Ansel Birch|crypt opens/, "the prologue was told the secret story");
+
+  // The planner keeps to it, and plans a story that has not begun.
+  const plan = model.requests.find((body) => ARC_PROMPT.test(systemPrompt(body)));
+  assert.ok(plan.messages[1].content.includes(PROLOGUE), "the plan was made without what the players were told");
+  assert.doesNotMatch(plan.messages[1].content, /already under way/, "the prologue was taken for play");
+
+  // The opening turn reads it once, in the note it answers, and is not asked
+  // to introduce what the table has just read.
+  const lines = model.requests.find(isTurnRequest).messages;
+  assert.equal(JSON.stringify(lines).split("nobody fords after the bell").length - 1, 1);
+  assert.equal(lines.findLast((line) => line.role !== "system").role, "user", "the opening answered a line of its own");
+  assert.match(JSON.stringify(lines), /Begin the first scene where the prologue left off[^"]*Open where the premise puts the party/);
+  assert.doesNotMatch(JSON.stringify(lines), /Introduce the opening scene/);
+
+  // The passage a reroll or a picture means is the opening, and a rewind to
+  // chapter 1 keeps the prologue and tells the opening again.
+  assert.equal(getLatestDmMessage(world.campaignId).id, opening.id);
+  model.script([]);
+  assert.equal((await rewindToChapterOne(world)).status, 200);
+  await settleQueue(world.campaignId);
+  const after = transcript(world.campaignId).dm;
+  assert.deepEqual([after.length, after[0].id], [2, prologue.id], "the prologue is read once, and the opening told again");
+  assert.match(JSON.stringify(model.requests.find(isTurnRequest)?.messages ?? []), /Begin the first scene where the prologue left off/);
+  model.close();
+  world.close();
+});
 
 await test("A rewind to chapter 1 takes the opening with it, and the DM tells the opening again on its own.", async () => {
   const { world, model } = await begun();

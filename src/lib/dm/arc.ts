@@ -7,7 +7,7 @@ import { awardActMilestone, partyLevelAfterAct } from "@/lib/dm/story-xp";
 import { leaveActHoard } from "@/lib/dm/hoard";
 import { listQuests, retireArcQuests } from "@/lib/db/quests";
 import { hasHumanDm, narratorIsAi } from "@/lib/dm/viewer";
-import { getLatestDmMessage, listMessagesInSeqRange } from "@/lib/db/messages";
+import { getLatestDmMessage, listMessagesInSeqRange, listRecentMessages } from "@/lib/db/messages";
 import { listSheets } from "@/lib/db/sheets";
 import { personaLine } from "@/lib/backgrounds/persona-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -135,6 +135,7 @@ import { partBrief, plotMainQuest, reviseMainQuest, VILLAIN_RULE, VILLAIN_SHAPE 
 import { courseProof } from "@/lib/dm/course-proof";
 import { mendCopiedLines } from "@/lib/dm/story-evidence-logic";
 import { freshNamed, pitchStory } from "@/lib/dm/story-pitch";
+import { isPrologue } from "@/lib/dm/ooc-question";
 import { drawSeed, seedLines, wrinkleLine } from "@/lib/dm/story-seed-logic";
 
 // Story-arc generation and upkeep. The arc is the DM's secret spine: a saga
@@ -624,8 +625,10 @@ export async function generateStoryArc(
     // A campaign nobody has written an outline for gets its story chosen
     // first (setup.ts does the same before it writes one).
     const pitch = played || campaign.dmOutline ? null : await pitchStory(campaignId, world);
+    const prologue = played ? "" : (listRecentMessages(campaignId, 20).find(isPrologue)?.content ?? "");
     const given = [
       world,
+      prologue ? `What the players were read before the first scene. It is true and they know it, so nothing in the plan contradicts it:\n${prologue}` : "",
       pitch ? `The story this campaign tells, already settled; plan this one, with its people, its reasons and its turn:\n${pitch}` : "",
       campaign.dmOutline
         ? `The GM's existing secret outline; keep the arc consistent with it${story ? ", and where it differs from the story so far, the story so far is what happened" : ""}:\n${campaign.dmOutline}`

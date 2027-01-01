@@ -11,7 +11,7 @@ import { sceneIds } from "@/lib/ambience/catalog";
 import type { CampaignMessage } from "@/lib/db/messages";
 import type { StoredRoll } from "@/lib/db/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { ADVENTURE_BEGINS_NOTE, haltedTurnPrefix, LEAD_NOTE_PREFIX, openingSceneCue, type CampaignMember } from "@/lib/campaign-types";
+import { ADVENTURE_BEGINS_NOTE, adventureBeginsLine, haltedTurnPrefix, LEAD_NOTE_PREFIX, type CampaignMember } from "@/lib/campaign-types";
 import { heldHandsOf } from "@/lib/dice/held-rolls";
 import { computeSheetDerived, findClass, findSkill, formatModifier, lineageSize, sheetSize, spellAbilityFor, spellSaveDcFor, speedFor, SRD_SKILLS } from "@/lib/srd";
 import { innateSpellsFor } from "@/lib/srd/racial-grants";
@@ -54,7 +54,7 @@ import { FIGHT_STATE_CUE, MOMENT_INSTRUCTION, RIGHT_NOW_HEADING, splitAtMoment, 
 import { phraseVarietyNote, repeatedPhrase } from "@/lib/dm/text-repair-logic";
 import { habitNote } from "@/lib/dm/narration-habit-logic";
 import { closingVarietyNote, repeatedClosing, repeatedSpeech, speechVarietyNote, withoutLineLabels } from "@/lib/dm/narration-tidy-logic";
-import { isNarration, isOocAnswer, saidAloud } from "@/lib/dm/ooc-question";
+import { isNarration, isOocAnswer, isPrologue, saidAloud } from "@/lib/dm/ooc-question";
 import { companionMode } from "@/lib/dm/companion-tools";
 import { companionRitualOptions } from "@/lib/dm/companion-rituals";
 import { conscienceSetting, consciousCompanions, souredLeaving } from "@/lib/dm/conscience";
@@ -2667,11 +2667,16 @@ export function buildDmMessages(
   // A halted turn's notice ("The GM ran into a problem: ...") is for the
   // table, not the story: a turn started over by Retry read it as a table
   // note and could narrate the server's trouble into the scene.
-  const told = history.filter((message) => !(message.authorType === "system" && (haltedTurnPrefix(message.content) || isOocAnswer(message.content))));
+  const begun = history.some((message) => message.authorType === "system" && message.content === ADVENTURE_BEGINS_NOTE);
+  // The prologue goes inside the note it was read after (adventureBeginsLine).
+  const prologue = begun ? history.find(isPrologue) : undefined;
+  const told = history.filter(
+    (message) => message !== prologue && !(message.authorType === "system" && (haltedTurnPrefix(message.content) || isOocAnswer(message.content))),
+  );
   // Whether the party's log already holds an open quest, for the opening
   // cue (campaign-types.ts openingSceneCue). Read only where the cue is.
   const logHoldsQuest =
-    told.some((message) => message.authorType === "system" && message.content === ADVENTURE_BEGINS_NOTE) &&
+    begun &&
     listQuests(state.campaign.id).some((quest) => quest.status === "active" && quest.visibility === "party");
   const rendered = told.map((message) => {
     const name = message.characterId
@@ -2689,7 +2694,7 @@ export function buildDmMessages(
             : message.content.startsWith(OFFER_NOTE_PREFIX)
               ? `[An offer was settled by the player's own answer; authoritative, and never to be offered or asked again] ${message.content.slice(OFFER_NOTE_PREFIX.length)}`
               : message.content === ADVENTURE_BEGINS_NOTE
-                ? `[Table note] ${ADVENTURE_BEGINS_NOTE} ${openingSceneCue(logHoldsQuest)}`
+                ? adventureBeginsLine(prologue ? dmText(prologue.content) : "", logHoldsQuest)
                 : `[Table note] ${message.content}`
           : saidAloud(message.content) || message.content.startsWith("(ooc)")
             ? `[${name}] ${message.content}`

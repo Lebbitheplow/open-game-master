@@ -19,7 +19,7 @@ import { resetChapterMemory } from "@/lib/dm/chapter-close";
 import { startChapterUpkeep } from "@/lib/dm/chapter-upkeep";
 import { floorWithoutDeparted } from "@/lib/dm/departed-floor";
 import { requestDmTurn } from "@/lib/dm/loop";
-import { lineAwaitsGm } from "@/lib/dm/ooc-question";
+import { isNarration, lineAwaitsGm } from "@/lib/dm/ooc-question";
 import { enqueueDmJobFirst, stopDmJob } from "@/lib/dm/queue";
 import { tableWaitRewound, waitsForTable } from "@/lib/dm/table-wait";
 import { REWOUND_REASON } from "@/lib/dm/job-stage-logic";
@@ -153,7 +153,7 @@ export async function performRollback(
   // it as the rewind leaves the queue (src/lib/dm/loop.ts), by the wait's
   // own rules; any other table is woken here.
   const recent = result.ok ? listRecentMessages(campaignId, 50) : [];
-  const opening = targetChapterIndex === 1 && !recent.some((message) => message.authorType === "dm");
+  const opening = targetChapterIndex === 1 && !recent.some(isNarration);
   const campaign = result.ok ? getCampaignById(campaignId) : null;
   if (result.ok && (opening || (campaign && !waitsForTable(campaign) && lineAwaitsGm(recent)))) {
     requestDmTurn(campaignId);

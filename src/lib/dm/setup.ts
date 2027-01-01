@@ -35,11 +35,13 @@ const OPENING_PLACE_RULE =
 
 // Pre-session story setup: one model call that invents a premise, opening
 // scene, and a SECRET outline the DM steers by. Runs on the campaign's DM
-// queue right before the kickoff narration.
-export async function runStorySetup(campaignId: string) {
+// queue right before the kickoff narration. Returns the premise it wrote, ""
+// when it wrote none: a table with a premise of its own keeps that one, and
+// the prologue draws on both (prologue.ts).
+export async function runStorySetup(campaignId: string): Promise<string> {
   const campaign = getCampaignById(campaignId);
   if (!campaign || !campaign.gameSettings.aiStorySetup || campaign.dmOutline) {
-    return;
+    return "";
   }
   const preset = presetFor(settingHere(campaign));
   const sheets = listSheets(campaignId);
@@ -129,7 +131,7 @@ export async function runStorySetup(campaignId: string) {
         .catch(() => null);
       console.log("[dm-debug] story setup: model call failed:", JSON.stringify(payload));
     }
-    return;
+    return "";
   }
   // Raw content, not extractStoryText: that helper reinterprets JSON-shaped
   // replies as the solo story schema and would swallow our setup JSON.
@@ -157,7 +159,7 @@ export async function runStorySetup(campaignId: string) {
   }
 
   if (!secretOutline && !premise && !pitch) {
-    return;
+    return "";
   }
   if (premise && !campaign.description) {
     getDatabase()
@@ -176,6 +178,7 @@ export async function runStorySetup(campaignId: string) {
     description: updated?.description ?? premise,
     scene: openingScene,
   });
+  return premise;
 }
 
 // The clock and the map, as the opening scene has them

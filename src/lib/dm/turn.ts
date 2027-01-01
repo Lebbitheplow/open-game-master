@@ -19,7 +19,7 @@ import { noteToolCallHealth } from "@/lib/tool-call-health";
 import { spellMechanicsFor } from "@/lib/content";
 import { getCampaignById, getFloor, listMembers, setFloor, type Campaign, type Floor } from "@/lib/db/campaigns";
 import { spotlightOn, spotlightWaiting as spotlightStillWaits } from "@/lib/dm/spotlight-logic";
-import { isOocAnswer, moveAwaitsTurn, oocQuestionKind, type OocKind } from "@/lib/dm/ooc-question";
+import { isOocAnswer, isPrologue, moveAwaitsTurn, oocQuestionKind, type OocKind } from "@/lib/dm/ooc-question";
 import { fightOwesTurn } from "@/lib/dm/quiet-handoff";
 import { tableGathering } from "@/lib/dm/table-wait";
 import {
@@ -499,9 +499,10 @@ export async function startDmTurn(campaignId: string, carried: CarriedTurn = {})
   // wrongly skip itself.
   const pendingWhispers = listPendingPlayerWhispers(campaignId);
   // An out-of-character answer is the GM's line too, but no reply to a move
-  // posted before it: that move is still owed its turn.
+  // posted before it: that move is still owed its turn. Nor is the prologue a
+  // reply: the opening scene follows it.
   const newest = history[history.length - 1];
-  if (history.length && newest.authorType === "dm" && !pendingWhispers.length && !(isOocAnswer(newest.content) && moveAwaitsTurn(history))) {
+  if (history.length && newest.authorType === "dm" && !isPrologue(newest) && !pendingWhispers.length && !(isOocAnswer(newest.content) && moveAwaitsTurn(history))) {
     setDmStatus(campaignId, "idle");
     return;
   }

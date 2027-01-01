@@ -8,6 +8,7 @@ import { planSchemaFor } from "@/lib/dm/arc";
 import { PLAN_SCHEMAS, type PlanSchema } from "@/lib/dm/arc-schemas";
 import { requestUtilityMessage } from "@/lib/dm/model";
 import { agencyFragment } from "@/lib/dm/npc-logic";
+import { isNarration, isPrologue } from "@/lib/dm/ooc-question";
 import { npcStateKeepsInView } from "@/lib/dm/npc-state-logic";
 import {
   castInScene,
@@ -96,15 +97,16 @@ export async function prepareSceneNotes(campaignId: string): Promise<void> {
   }
   const lines = listRecentMessages(campaignId, 20);
   // Before the opening is told, the scene it opens on.
-  const recent = recentText(lines) || campaign.scene || "";
+  const recent = recentText(lines.filter((entry) => !isPrologue(entry))) || campaign.scene || "";
+  const prologue = lines.find(isPrologue)?.content ?? "";
   const scene = sceneOf(campaign, recent);
   const notes = getSceneNotes(campaignId);
   const ask = sceneNotesOwed(notes, scene);
-  const ahead = momentAhead(campaign.storyArc.beats, lines.some((entry) => entry.authorType === "dm"));
+  const ahead = momentAhead(campaign.storyArc.beats, lines.some(isNarration));
   const moment = ahead && !momentNote(notes, ahead) ? ahead : null;
   const background = {
     story: clipText(campaign.dmOutline || [campaign.storyArc.premise, campaign.storyArc.antagonist].join("\n"), STORY_CHARS),
-    known: clipText(campaign.description ?? "", KNOWN_CHARS),
+    known: [campaign.description ?? "", prologue].map((text) => clipText(text, KNOWN_CHARS)).filter(Boolean).join("\n\n"),
     beat: scene.beat,
     recent,
   };
@@ -145,7 +147,7 @@ export function sceneNotesFor(campaignId: string, history: readonly CampaignMess
   if (!notes.places.length && !notes.people.length && !notes.moments.length) {
     return "";
   }
-  const moment = momentAhead(getCampaignById(campaignId)?.storyArc?.beats ?? [], history.some((entry) => entry.authorType === "dm"));
+  const moment = momentAhead(getCampaignById(campaignId)?.storyArc?.beats ?? [], history.some(isNarration));
   const here = getCurrentLocation(campaignId);
   const everyone = listCastNpcs(campaignId);
   const tracked = new Set(everyone.flatMap((npc) => [npc.name, ...npc.aliases].map(textKey)));
