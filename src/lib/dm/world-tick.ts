@@ -5,7 +5,7 @@ import {
   setWorldTickJson,
 } from "@/lib/db/campaigns";
 import { getActiveEncounter } from "@/lib/db/encounters";
-import { getCurrentLocation, getLocationByName } from "@/lib/db/locations";
+import { getCurrentLocation, getLocationByName, listLocations } from "@/lib/db/locations";
 import { recordExtractedFacts } from "@/lib/db/facts";
 import { publishEphemeral } from "@/lib/events";
 import { advanceNpcAgency } from "@/lib/dm/npc-agency";
@@ -15,7 +15,7 @@ import { clampPower, factionsNamedBy } from "@/lib/dm/faction-logic";
 import { shiftFactionPower } from "@/lib/dm/faction-tools";
 import { dangerHere } from "@/lib/realms/realm-here";
 import { partsAhead } from "@/lib/dm/main-quest-logic";
-import { rungPlaceEffects, standsAtBrink, type WorldArc } from "@/lib/dm/world-arc-logic";
+import { rungPlaceEffects, rungWhy, standsAtBrink, type WorldArc } from "@/lib/dm/world-arc-logic";
 import { sharesWord } from "@/lib/dm/npc-goal-logic";
 import type { Campaign } from "@/lib/db/campaigns";
 import { changePlace, partyIsAt, revealPlace } from "@/lib/world/place-changes";
@@ -117,22 +117,13 @@ function persistTickResult(campaignId: string, result: TickResult) {
           result.worldArcs.find((advanced) => advanced.id === worldArc.id) ?? worldArc,
       ),
     });
-    const inserted = recordExtractedFacts(
-      campaignId,
-      result.reachedRungs.map((reached) => ({
-        category: "world" as const,
-        subject: reached.arc.name,
-        fact: `Off-screen, "${reached.arc.name}" advanced: ${reached.rung}`,
-      })),
-      "simulation",
-      { knownBy: "dm", news: true },
-    );
-    if (inserted.length) {
-      publishEphemeral(campaignId, "facts_updated", {});
-    }
     // A rung written with a place effect changes that place, or brings it
     // onto the map, as it is reached: by code, from what the arc's one
     // generation call wrote (src/lib/dm/world-arc-logic.ts RungPlace).
+    // The news of it tells the rung in its own words, so the rung is no second
+    // piece of news beside it: one notice read the same sentence twice.
+    const names = listLocations(campaignId).map((location) => location.name);
+    const told = new Set<string>();
     for (const reached of result.reachedRungs) {
       for (const effect of rungPlaceEffects(reached.arc)) {
         if (effect.reveal) {
@@ -142,9 +133,30 @@ function persistTickResult(campaignId: string, result: TickResult) {
         // is the played scene's to say.
         const there = getLocationByName(campaignId, effect.place);
         if (effect.state && !(there && partyIsAt(campaignId, there))) {
-          changePlace(campaignId, { place: effect.place, kind: effect.state, faction: effect.faction, why: reached.rung, by: "arc" });
+          const why = rungWhy(reached.rung, effect.place, names);
+          const changed = changePlace(campaignId, { place: effect.place, kind: effect.state, faction: effect.faction, why, by: "arc" });
+          if (why && "news" in changed && changed.news) {
+            told.add(reached.arc.id);
+          }
         }
       }
+    }
+    const inserted = [false, true].flatMap((news) =>
+      recordExtractedFacts(
+        campaignId,
+        result.reachedRungs
+          .filter((reached) => told.has(reached.arc.id) !== news)
+          .map((reached) => ({
+            category: "world" as const,
+            subject: reached.arc.name,
+            fact: `Off-screen, "${reached.arc.name}" advanced: ${reached.rung}`,
+          })),
+        "simulation",
+        { knownBy: "dm", news },
+      ),
+    );
+    if (inserted.length) {
+      publishEphemeral(campaignId, "facts_updated", {});
     }
     // An arc that names a faction moves that faction's power when a rung
     // is reached (docs/vtt-parity-implementation-plan.md section 6).

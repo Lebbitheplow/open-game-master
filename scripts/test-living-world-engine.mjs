@@ -31,6 +31,7 @@ const { getDatabase } = await import("../src/lib/db/core.ts");
 const listMessages = (campaignId) => getDatabase().prepare(`SELECT content FROM campaign_messages WHERE campaign_id = ? ORDER BY seq`).all(campaignId);
 const { normalizeStoryArc } = await import("../src/lib/dm/arc-logic.ts");
 const { tickWorldState } = await import("../src/lib/dm/world-tick.ts");
+const { rungWhy } = await import("../src/lib/dm/world-arc-logic.ts");
 const { moveStoryClock } = await import("../src/lib/dm/story-progress.ts");
 const { advanceNpcAgency } = await import("../src/lib/dm/npc-agency.ts");
 const { changePlace, placeStateLinesFor } = await import("../src/lib/world/place-changes.ts");
@@ -141,6 +142,29 @@ await test("a world arc's rung changes a place and brings another onto the map, 
   const news = newsForSeat(table.id, false).map((item) => item.text);
   assert.ok(news.includes("The Black Camp is spoken of for the first time."), JSON.stringify(news));
   assert.ok(!news.some((text) => text.startsWith("Greywater")));
+  // The rung that burned Greywater is told with the place, and not twice.
+  const burned = newsForSeat(table.id, true).map((item) => item.text).filter((text) => /Greywater burns/.test(text));
+  assert.deepEqual(burned, ["Greywater is now razed by Iron Hand: Greywater burns."]);
+});
+
+await test("a place's news gives no reason that is about another place, and an effect numbered one step off is put where its place is written", () => {
+  // The epic run's thread as its planner wrote it, its two effects swapped.
+  const rungs = [
+    "A coastal fishing town reports pale blisters on nets",
+    "Threepenny's market price for sealed salt doubles",
+    "Two more coastal towns report the rot",
+    "Cray's letters arrive in three holds, but the fourth, Rookmere, receives only a blank page",
+    "The rot reaches Candlewick's poor quarter; the physician's hall gates are sealed",
+  ];
+  const arc = normalizeStoryArc({
+    premise: "p",
+    beats: [{ text: "b1", status: "active", act: 1 }, { text: "b2", act: 1 }],
+    worldArcs: [{ id: "wa1", name: "Salt-Rot on the Coastline", driver: "a physician", rungs, places: [{ rung: 3, place: "Candlewick poor quarter", state: "plagued" }, { rung: 4, place: "Rookmere", state: "abandoned", reveal: true }, { rung: 1, place: "Lonely Cove", state: "ruined" }] }],
+  });
+  assert.deepEqual(arc.worldArcs[0].places.map(({ rung, place }) => [rung, place]), [[4, "Candlewick poor quarter"], [3, "Rookmere"], [1, "Lonely Cove"]], "named by no step, it stays where it was numbered");
+  assert.equal(rungWhy(rungs[4], "Rookmere", ["Candlewick poor quarter", "Rookmere"]), "");
+  assert.equal(rungWhy(rungs[3], "Rookmere", ["Threepenny", "Rookmere"]), rungs[3]);
+  assert.equal(rungWhy("The garrison opens its gates", "Rookmere", ["Threepenny", "Rookmere"]), "The garrison opens its gates", "words that name no place are about this one");
 });
 
 await test("a filled clock changes its place, held by the clock's own faction", () => {
