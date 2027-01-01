@@ -196,6 +196,21 @@ test("a distance the board holds is kept exactly", () => {
 });
 
 // Player report, 2026-12-31: a bow shot from 120 feet opened at 20.
+// One narrow tunnel in forty had no floor where the words put the enemy, and
+// opened a fight told at fifteen feet at twenty-five to forty.
+test("a cramped cave keeps the distance told, whatever rock the seed drew there", () => {
+  for (const tiles of [1, 3, 6, 12]) {
+    const board = boardForOpening("cave", { room: "small", tiles, squares: 5, largest: 1 });
+    for (let seed = 1; seed <= 600; seed += 1) {
+      const map = generateBattleMap({ seed: seed * 7919, scene: "mine", width: board.width, height: board.height, behindTiles: board.behind, oneRoom: true, pcCount: 3, enemyCount: 2, enemyDistanceTiles: board.tiles });
+      const apart = tilesBetweenSides(map.pcSpawns, map.enemySpawns);
+      assert.ok(apart >= tiles && apart <= tiles + 1, `told ${tiles} squares, seed ${seed}: ${apart}`);
+      const squares = [...map.pcSpawns, ...map.enemySpawns].map((spot) => `${spot.x},${spot.y}`);
+      assert.equal(new Set(squares).size, 5, `seed ${seed}: two on one square`);
+    }
+  }
+});
+
 test("the board is as big as the fight's opening needs, the distance told is kept, and nobody is squeezed out", () => {
   const cases = [
     ["plains", { tiles: 24 }], ["forest", { tiles: 24 }], ["river", { tiles: 24 }], ["swamp", { tiles: 30 }], ["plains", { tiles: 50 }],

@@ -354,14 +354,31 @@ function pickSpawnsAtDistance(
 ): XY[] {
   const edge = side === "left" ? Math.min(...party.map((spot) => spot.x)) : Math.max(...party.map((spot) => spot.x));
   const open: Array<XY & { away: number }> = [];
+  const shut: typeof open = [];
   for (let y = 1; y < height - 1; y += 1) {
     for (let x = 1; x < width - 1; x += 1) {
       const idx = tileIndex(width, x, y);
-      if (tiles[idx] !== TERRAIN.floor || taken.has(idx) || (side === "left" ? x >= edge : side === "right" && x <= edge)) {
+      if (taken.has(idx) || (side === "left" ? x >= edge : side === "right" && x <= edge)) {
         continue;
       }
-      open.push({ x, y, away: tilesBetweenSides(party, [{ x, y }]) });
+      const spot = { x, y, away: tilesBetweenSides(party, [{ x, y }]) };
+      if (tiles[idx] === TERRAIN.floor) {
+        open.push(spot);
+      } else if (spot.away >= distance) {
+        shut.push(spot);
+      }
     }
+  }
+  // The story's distance outranks the seed's rock. In a narrow tunnel the only
+  // floor past the party could lie twice as far as the words say, or nearer
+  // than they do (about one small cave in forty): the ground is cleared there,
+  // and the corridor below joins it to the party.
+  const beyond = open.filter((spot) => spot.away >= distance);
+  const gap = beyond.length && Math.min(...beyond.map((spot) => spot.away)) > distance + 1;
+  shut.sort((a, b) => a.away - b.away);
+  for (const spot of shut.slice(0, Math.max(gap ? 1 : 0, count - beyond.length))) {
+    tiles[tileIndex(width, spot.x, spot.y)] = TERRAIN.floor;
+    open.push(spot);
   }
   // Deterministic shuffle, then nearest first: ties fall as the seed has them.
   for (let i = open.length - 1; i > 0; i -= 1) {
@@ -530,10 +547,16 @@ export function generateBattleMap(input: GenerateInput): GeneratedMap {
         tiles[tileIndex(width, x, y)] = TERRAIN.floor;
       }
     }
-    pcSpawns = pcSpawns.length < input.pcCount
-      ? pickSpawns(tiles, width, height, rng, pcRange[0], pcRange[1], input.pcCount, taken)
-      : pcSpawns;
-    enemySpawns = enemySpawns.length < input.enemyCount ? pickEnemies(pcSpawns) : enemySpawns;
+    const moved = pcSpawns.length < input.pcCount;
+    if (moved) {
+      // Enemies who stand at a distance stand that far from the party's new
+      // squares, not from the ones it just left.
+      for (const spot of opening ? [...pcSpawns, ...enemySpawns] : []) {
+        taken.delete(tileIndex(width, spot.x, spot.y));
+      }
+      pcSpawns = pickSpawns(tiles, width, height, rng, pcRange[0], pcRange[1], input.pcCount, taken);
+    }
+    enemySpawns = (moved && opening) || enemySpawns.length < input.enemyCount ? pickEnemies(pcSpawns) : enemySpawns;
   }
 
   // Connectivity guarantee: every spawn must reach the first PC spawn.
