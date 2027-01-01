@@ -265,14 +265,6 @@ export function groupInitiatives(campaignId: string, rows: ResolvedEnemyRequest[
   return totals.map((total, index) => (follows[index] === undefined ? total : (totals[follows[index]] ?? total)));
 }
 
-// Resolves every requested enemy before anything is created. Returns the
-// flat per-individual list, or the first unresolvable monster reference.
-//
-// `authors` is whose hand-built monsters count as resolvable
-// (src/lib/bestiary/homebrew-monsters.ts): everyone who runs the table
-// (src/lib/db/homebrew.ts tableAuthors) rather than whoever pressed the
-// button, because a monster prepared for this table by any of its DM seats
-// should answer to its name no matter which seat starts the fight.
 // A listed creature asked for at another challenge than it prints, scaled to
 // it by the workshop's own scaling (bestiary/adjust-logic.ts). The rating was
 // read only for a name the bestiary lacks, so an act's boss sent as a bandit
@@ -285,6 +277,14 @@ function atChallenge(stats: EnemyStats, asked: number | undefined): { stats: Ene
   return { stats: applyRecipe(draftFromStats("", stats), { cr: asked }).stats, from: stats.cr };
 }
 
+// Resolves every requested enemy before anything is created. Returns the
+// flat per-individual list, or the first unresolvable monster reference.
+//
+// `authors` is whose hand-built monsters count as resolvable
+// (src/lib/bestiary/homebrew-monsters.ts): everyone who runs the table
+// (src/lib/db/homebrew.ts tableAuthors) rather than whoever pressed the
+// button, because a monster prepared for this table by any of its DM seats
+// should answer to its name no matter which seat starts the fight.
 export function resolveEnemyRequests(
   setting: SettingRef,
   requests: EnemyRequest[],
