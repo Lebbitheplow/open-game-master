@@ -52,6 +52,7 @@ import { factLine, renderFactsForPrompt, sceneFacts, type FactLike } from "@/lib
 import { companionCapabilityCue } from "@/lib/dm/companion-question";
 import { FIGHT_STATE_CUE, MOMENT_INSTRUCTION, RIGHT_NOW_HEADING, splitAtMoment, splitAtNow, splitAtRound, THIS_FIGHT_HEADING, THIS_MOMENT_HEADING, THIS_ROUND_HEADING, THIS_TURN_HEADING } from "@/lib/prompt-boundary";
 import { phraseVarietyNote, repeatedPhrase } from "@/lib/dm/text-repair-logic";
+import { habitNote } from "@/lib/dm/narration-habit-logic";
 import { closingVarietyNote, repeatedClosing, repeatedSpeech, speechVarietyNote, withoutLineLabels } from "@/lib/dm/narration-tidy-logic";
 import { isNarration, isOocAnswer, saidAloud } from "@/lib/dm/ooc-question";
 import { companionMode } from "@/lib/dm/companion-tools";
@@ -2974,10 +2975,15 @@ export function buildDmMessages(
   // And a player who had to declare the same thing again. Not in a fight,
   // where the same attack each round is the game.
   const again = state.encounter ? [] : declaredAgain(history, (id) => sheetsById.get(id)?.name);
+  // And a habit that comes back in other words, when none of those had
+  // anything to say. Not in a fight, whose rounds are told alike and whose
+  // prompt has the rules to follow.
+  const habit = state.encounter || sameClosing || saidAgain || refrain ? "" : habitNote(history.filter(isNarration).map((message) => message.content), state.campaign.gameSettings?.tableLanguage ?? "english");
   const variety = [
     sameClosing ? closingVarietyNote(sameClosing) : "",
     saidAgain ? speechVarietyNote(saidAgain) : "",
     refrain ? phraseVarietyNote(refrain) : "",
+    habit,
     again.length ? declaredAgainNote(again) : "",
   ]
     .filter(Boolean)

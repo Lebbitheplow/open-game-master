@@ -2864,6 +2864,8 @@
     "lib/dm/story-seed-logic.ts#whole-single": [["search",1,"the server's own lists of worn and fresh names (story-seed-tables.ts), swapped whole in a planner's reply before it is read; no record is looked up, and a miss leaves the name the model wrote"]],
     "lib/dm/story-seed-logic.ts#helper": [["search",4,"the server's own lists of worn and fresh names (story-seed-tables.ts), swapped whole in a planner's reply before it is read; no record is looked up, and a miss leaves the name the model wrote"]],
     "lib/dm/story-seed-tables.ts#partial": [["parse",1,"the authored name lists, cut at their commas"]],
+    "lib/dm/narration-habit-logic.ts#partial": [["pattern",7,"a habit of the narrator's last replies, read for a nudge in the next prompt: a fixed pattern or the first word of a passage, never a record's name"]],
+    "lib/dm/narration-habit-logic.ts#whole-single": [["pattern",1,"a habit of the narrator's last replies, read for a nudge in the next prompt: a fixed pattern or the first word of a passage, never a record's name"]],
     "lib/dm/story-moves-logic.ts#keyed": [["key",3,"the reader's refs, by the ref the request listed"]],
     "lib/dm/story-moves-logic.ts#partial": [["search",3,"the tracked people a passage names, quoted lines included, read as namedSpeakers reads them"]],
     "lib/dm/story-moves-logic.ts#whole-single": [["key",1,"a bond's two refs, as the request listed them"]],
