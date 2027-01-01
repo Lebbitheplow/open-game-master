@@ -9,6 +9,8 @@ import { languageNoteFor, withLanguage } from "@/lib/dm/table-language-logic";
 import { justRested } from "@/lib/db/clock";
 import { leftAfter, turnLeft } from "@/lib/dm/turn-left";
 import { unheldLine, unheldNote, unheldSpells } from "@/lib/dm/unheld-spell";
+import { strikeDeclared, strikeNoteFor, strikeUnanswered } from "@/lib/dm/hero-strike";
+import { unopenedStrikePrompt } from "@/lib/dm/first-strike-logic";
 import { settleTimeTold } from "@/lib/dm/time-told";
 import { placeAcrossRealms } from "@/lib/realms/realm-here";
 import { hurtBy, moveBesideSpell, moveWithSpell } from "@/lib/dm/magic-arrival";
@@ -1052,6 +1054,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   // One shot at fixing a fight announced in prose without start_encounter; a
   // model that ignores the correction keeps its text rather than looping.
   let encounterNudged = false;
+  // The same, sent for a strike a player declared: its narrator was told of
+  // the one way to settle it, and is not asked a second time.
+  let strikeNudged = false;
   // And the same single shot for a fight the prose ended while the encounter
   // runs on, with no end_encounter behind it (issue 1316).
   let endNudged = false;
@@ -1269,6 +1274,14 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       for (const spell of unheld) {
         tableLine(campaign, unheldLine(campaign, spell));
       }
+    }
+    // A strike that could be lost to something small (a shield nobody
+    // carries, "I lunge" with nobody named): the narrator hears that it goes
+    // ahead, and whom it can only mean, before it rules (hero-strike.ts).
+    const strikeLine = getActiveEncounter(campaignId) ? "" : strikeNoteFor(campaign, context.sheetsById, turn.createdAt);
+    if (strikeLine && !turn.conversation.some((message) => message.content === strikeLine)) {
+      turn.conversation.push({ role: "user", content: strikeLine });
+      saveDmTurn(turn);
     }
   }
 
@@ -2200,7 +2213,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // Out of a fight, a deed the prose let succeed or fail with no check of
     // its character this turn (issue 1226).
     const deedUnrolled = () =>
-      !finalCall && !attemptNudged && !inEncounter && read && keptProse() ? uncheckedAttempt(claims, rollsMade(turn.conversation, sheets), foughtThisTurn(campaignId, turn) || struckByCall(turn.conversation)) : null;
+      !finalCall && !attemptNudged && !inEncounter && read && keptProse() ? uncheckedAttempt(claims, rollsMade(turn.conversation, sheets), strikeNudged || foughtThisTurn(campaignId, turn) || struckByCall(turn.conversation)) : null;
     // A check a player asked for by name that nothing this turn rolled
     // (issue 1219). A turn that rolled any die or called a check's tool
     // answered it, with the dice or the engine's refusal; a character the AI
@@ -2337,6 +2350,30 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         answerRanAbove(fightOwnsFloor(campaignId), false);
         turn.conversation.push({ role: "user", content: fakeEncounterPrompt(claims) });
         // Saved again: the save above still carried the withheld announcement.
+        saveDmTurn(turn);
+        continue;
+      }
+      // And a hero who struck first while the reply let it come to nothing:
+      // "I lunge" answered "at whom?", a swing at nobody in the dark. It
+      // shares the one correction above, and runs only when nothing of the
+      // turn took the strike up (strikeUnanswered). A blow the reply told as
+      // settled has its own, closer correction below (deedUnrolled).
+      const struck =
+        !finalCall && toolsLeft && !encounterNudged && !inEncounter && keptProse() && strikeUnanswered(turn.conversation, turnRolls(turn).length, narration) && !claims.some((claim) => claim.kind === "settled" && claim.skill === "attack")
+          ? await strikeDeclared(campaign, context.sheetsById, turn.createdAt)
+          : null;
+      if (struck) {
+        encounterNudged = true;
+        strikeNudged = true;
+        holdBack({ rests: true });
+        turn.conversation.push({
+          role: "assistant",
+          ...carried,
+          content: visibleText || "",
+          tool_calls: echoedToolCalls,
+        });
+        answerRanAbove(fightOwnsFloor(campaignId), false);
+        turn.conversation.push({ role: "user", content: unopenedStrikePrompt(struck.name, struck.strike) });
         saveDmTurn(turn);
         continue;
       }
