@@ -3,108 +3,126 @@
   "skills": [
     {
       "id": "acrobatics",
+      "description": "Keep your balance on a narrow ledge or land a difficult tumble.",
       "name": "Acrobatics",
       "ability": "dex",
       "fr": "Acrobaties"
     },
     {
       "id": "animal_handling",
+      "description": "Calm a frightened animal, read its intentions or control a mount.",
       "name": "Animal Handling",
       "ability": "wis",
       "fr": "Dressage"
     },
     {
       "id": "arcana",
+      "description": "Recall what you know about spells, magical symbols and other planes.",
       "name": "Arcana",
       "ability": "int",
       "fr": "Arcanes"
     },
     {
       "id": "athletics",
+      "description": "Climb a steep wall, swim against a current or grapple a foe.",
       "name": "Athletics",
       "ability": "str",
       "fr": "Athlétisme"
     },
     {
       "id": "deception",
+      "description": "Mislead someone with a lie, a disguise or a convincing bluff.",
       "name": "Deception",
       "ability": "cha",
       "fr": "Tromperie"
     },
     {
       "id": "history",
+      "description": "Recall past events, famous people and the origins of places or cultures.",
       "name": "History",
       "ability": "int",
       "fr": "Histoire"
     },
     {
       "id": "insight",
+      "description": "Read body language and tone of voice to judge someone’s intentions.",
       "name": "Insight",
       "ability": "wis",
       "fr": "Perspicacité"
     },
     {
       "id": "intimidation",
+      "description": "Use threats or a show of force to make someone back down.",
       "name": "Intimidation",
       "ability": "cha",
       "fr": "Intimidation"
     },
     {
       "id": "investigation",
+      "description": "Piece together clues to work out what happened or how a mechanism works.",
       "name": "Investigation",
       "ability": "int",
       "fr": "Investigation"
     },
     {
       "id": "medicine",
+      "description": "Stabilize a dying creature or diagnose an illness.",
       "name": "Medicine",
       "ability": "wis",
       "fr": "Médecine"
     },
     {
       "id": "nature",
+      "description": "Recall facts about plants, animals, terrain and weather.",
       "name": "Nature",
       "ability": "int",
       "fr": "Nature"
     },
     {
       "id": "perception",
+      "description": "Notice a hidden creature, a faint sound or a distant movement.",
       "name": "Perception",
       "ability": "wis",
       "fr": "Perception"
     },
     {
       "id": "performance",
+      "description": "Entertain an audience with music, dance, acting or storytelling.",
       "name": "Performance",
       "ability": "cha",
       "fr": "Représentation"
     },
     {
       "id": "persuasion",
+      "description": "Win someone over with tact, good manners or a reasoned argument.",
       "name": "Persuasion",
       "ability": "cha",
       "fr": "Persuasion"
     },
     {
       "id": "religion",
+      "description": "Recall the beliefs, rites and sacred symbols of different faiths.",
       "name": "Religion",
       "ability": "int",
       "fr": "Religion"
     },
     {
       "id": "sleight_of_hand",
+      "description": "Palm a small object, pick a pocket or slip a key into someone’s bag unnoticed.",
       "name": "Sleight of Hand",
       "ability": "dex",
       "fr": "Escamotage"
     },
     {
       "id": "stealth",
+      "description": "Hide from view or move quietly past someone without being noticed.",
       "name": "Stealth",
       "ability": "dex",
       "fr": "Discrétion"
     },
     {
       "id": "survival",
+      "description": "Follow tracks, find food and water or navigate the wilderness.",
       "name": "Survival",
       "ability": "wis",
       "fr": "Survie"

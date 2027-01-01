@@ -85,8 +85,11 @@ function FileIcon({ icon, size = "size-6", className }: IconProps) {
   // A base card after a failed genre variant is still a wide painting;
   // only the family fallback belongs inside the circular frame.
   const actionArt = icon.kind === "action" && candidates[attempt]?.startsWith("/assets/icons/action/");
-  // Effect glyphs fill their square already. Leave the tips inside the round frame.
+  // These paintings already fill their circle. Check the actual path so
+  // an item falling back to a family badge keeps its tips inside the rim.
   const effectGlyph = EFFECT_GLYPH_PATHS.has(candidates[attempt]);
+  const schoolBadge = !effectGlyph && candidates[attempt].startsWith("/assets/icons/family/spell-");
+  const identity = schoolBadge || (!effectGlyph && /^\/assets\/icons\/(?:family\/(?:class|item)|glyph\/(?:ability|skill))-/.test(candidates[attempt]));
   const inventoryKey = /^\/assets\/icons\/inventory\/([^/]+)\.webp$/.exec(candidates[attempt])?.[1];
   const genreKey = /^\/assets\/icons\/item\/([^/]+)\.webp$/.exec(candidates[attempt])?.[1];
   const inventoryScale = inventoryKey
@@ -98,8 +101,10 @@ function FileIcon({ icon, size = "size-6", className }: IconProps) {
   // their own axes so the guard and tip stay in the circle. These trims
   // belong to the source paintings, never to other genre variants.
   const compact = size === "size-8";
-  // Match the warm leather to the rest of the set before adding magic.
-  const paintFilter = inventoryKey === "weapon-mace" || inventoryKey === "weapon-handaxe" ? "saturate(.68)" : undefined;
+  // School colors need to read at 16px. Keep portrait badges quieter.
+  const paintFilter = schoolBadge ? "saturate(.73) sepia(.09) brightness(1.04)"
+    : identity ? "saturate(.54) sepia(.16) brightness(.95)"
+    : inventoryKey === "weapon-mace" || inventoryKey === "weapon-handaxe" ? "saturate(.68)" : undefined;
   const flames = magic?.element === "fire";
   const room = flames && inventoryKey !== "weapon-scimitar" && !(compact && inventoryKey === "weapon-longsword") ? "translateY(5%) scale(.89)"
     : surface && inventoryKey === "armor-shield" ? "scale(.95)" : "";
@@ -136,7 +141,7 @@ function FileIcon({ icon, size = "size-6", className }: IconProps) {
         className={cn(
           "relative size-full shrink-0",
           !magic && !actionArt && "[filter:drop-shadow(0_0_1px_rgba(255,224,160,0.75))_brightness(1.06)]",
-          !actionArt && !effectGlyph && inventoryScale === undefined && (SNUG_KINDS.has(icon.kind) ? "scale-[1.25]" : "scale-[1.7]"),
+          !actionArt && !effectGlyph && !identity && inventoryScale === undefined && (SNUG_KINDS.has(icon.kind) ? "scale-[1.25]" : "scale-[1.7]"),
         )}
         style={{
           transform: inventoryScale === undefined ? undefined : `${room} ${framing} scale(${inventoryScale})`.trim(),

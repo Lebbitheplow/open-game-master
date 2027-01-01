@@ -7,8 +7,10 @@
       "key": "spell-abjuration",
       "label": "abjuration spell",
       "src": "/assets/icons/family/spell-abjuration.webp",
-      "bytes": 4158,
-      "seed": 1076146361
+      "bytes": 5238,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "family-spell-conjuration",
@@ -16,8 +18,10 @@
       "key": "spell-conjuration",
       "label": "conjuration spell",
       "src": "/assets/icons/family/spell-conjuration.webp",
-      "bytes": 4620,
-      "seed": 53852546
+      "bytes": 4268,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "family-spell-divination",
@@ -25,8 +29,10 @@
       "key": "spell-divination",
       "label": "divination spell",
       "src": "/assets/icons/family/spell-divination.webp",
-      "bytes": 7722,
-      "seed": 1718718601
+      "bytes": 5198,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "family-spell-enchantment",
@@ -34,8 +40,10 @@
       "key": "spell-enchantment",
       "label": "enchantment spell",
       "src": "/assets/icons/family/spell-enchantment.webp",
-      "bytes": 3122,
-      "seed": 1186620422
+      "bytes": 4196,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "family-spell-evocation",
@@ -43,8 +51,10 @@
       "key": "spell-evocation",
       "label": "evocation spell",
       "src": "/assets/icons/family/spell-evocation.webp",
-      "bytes": 3414,
-      "seed": 1196487293
+      "bytes": 4940,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "family-spell-illusion",
@@ -52,8 +62,10 @@
       "key": "spell-illusion",
       "label": "illusion spell",
       "src": "/assets/icons/family/spell-illusion.webp",
-      "bytes": 3848,
-      "seed": 1449759955
+      "bytes": 3988,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "family-spell-necromancy",
@@ -61,8 +73,10 @@
       "key": "spell-necromancy",
       "label": "necromancy spell",
       "src": "/assets/icons/family/spell-necromancy.webp",
-      "bytes": 5622,
-      "seed": 1727193834
+      "bytes": 4734,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "family-spell-transmutation",
@@ -70,8 +84,10 @@
       "key": "spell-transmutation",
       "label": "transmutation spell",
       "src": "/assets/icons/family/spell-transmutation.webp",
-      "bytes": 3128,
-      "seed": 1371748035
+      "bytes": 3804,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "item-pistol",
@@ -2743,8 +2759,10 @@
       "key": "item-weapon",
       "label": "weapon",
       "src": "/assets/icons/family/item-weapon.webp",
-      "bytes": 1918,
-      "seed": 583825739
+      "bytes": 4136,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "family-item-gear",
@@ -2752,8 +2770,10 @@
       "key": "item-gear",
       "label": "gear",
       "src": "/assets/icons/family/item-gear.webp",
-      "bytes": 1600,
-      "seed": 1290052102
+      "bytes": 3380,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "family-item-magic-item",
@@ -2761,8 +2781,10 @@
       "key": "item-magic_item",
       "label": "magic item",
       "src": "/assets/icons/family/item-magic-item.webp",
-      "bytes": 1888,
-      "seed": 1401700939
+      "bytes": 5392,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "family-class-artificer",
@@ -2770,8 +2792,10 @@
       "key": "class-artificer",
       "label": "artificer",
       "src": "/assets/icons/family/class-artificer.webp",
-      "bytes": 4106,
-      "seed": 1724002297
+      "bytes": 5502,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "family-class-barbarian",
@@ -2779,8 +2803,10 @@
       "key": "class-barbarian",
       "label": "barbarian",
       "src": "/assets/icons/family/class-barbarian.webp",
-      "bytes": 3404,
-      "seed": 313462751
+      "bytes": 4328,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "family-class-bard",
@@ -2788,8 +2814,10 @@
       "key": "class-bard",
       "label": "bard",
       "src": "/assets/icons/family/class-bard.webp",
-      "bytes": 4454,
-      "seed": 1321009201
+      "bytes": 4338,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "family-class-cleric",
@@ -2797,8 +2825,10 @@
       "key": "class-cleric",
       "label": "cleric",
       "src": "/assets/icons/family/class-cleric.webp",
-      "bytes": 4582,
-      "seed": 1520626127
+      "bytes": 6272,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "family-class-druid",
@@ -2806,8 +2836,10 @@
       "key": "class-druid",
       "label": "druid",
       "src": "/assets/icons/family/class-druid.webp",
-      "bytes": 3788,
-      "seed": 1871247733
+      "bytes": 4488,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "family-class-fighter",
@@ -2815,8 +2847,10 @@
       "key": "class-fighter",
       "label": "fighter",
       "src": "/assets/icons/family/class-fighter.webp",
-      "bytes": 4180,
-      "seed": 1639074936
+      "bytes": 3212,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "family-class-monk",
@@ -2824,8 +2858,10 @@
       "key": "class-monk",
       "label": "monk",
       "src": "/assets/icons/family/class-monk.webp",
-      "bytes": 2108,
-      "seed": 2084011473
+      "bytes": 4762,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "family-class-paladin",
@@ -2833,8 +2869,10 @@
       "key": "class-paladin",
       "label": "paladin",
       "src": "/assets/icons/family/class-paladin.webp",
-      "bytes": 2990,
-      "seed": 1681367442
+      "bytes": 4004,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "family-class-ranger",
@@ -2842,8 +2880,10 @@
       "key": "class-ranger",
       "label": "ranger",
       "src": "/assets/icons/family/class-ranger.webp",
-      "bytes": 3134,
-      "seed": 1288758630
+      "bytes": 4428,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "family-class-rogue",
@@ -2851,8 +2891,10 @@
       "key": "class-rogue",
       "label": "rogue",
       "src": "/assets/icons/family/class-rogue.webp",
-      "bytes": 1326,
-      "seed": 769112204
+      "bytes": 3194,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "family-class-sorcerer",
@@ -2860,8 +2902,10 @@
       "key": "class-sorcerer",
       "label": "sorcerer",
       "src": "/assets/icons/family/class-sorcerer.webp",
-      "bytes": 4326,
-      "seed": 621759318
+      "bytes": 4650,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "family-class-warlock",
@@ -2869,8 +2913,10 @@
       "key": "class-warlock",
       "label": "warlock",
       "src": "/assets/icons/family/class-warlock.webp",
-      "bytes": 4670,
-      "seed": 18916192
+      "bytes": 4674,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "family-class-wizard",
@@ -2878,8 +2924,10 @@
       "key": "class-wizard",
       "label": "wizard",
       "src": "/assets/icons/family/class-wizard.webp",
-      "bytes": 2986,
-      "seed": 1816466173
+      "bytes": 4080,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "family-class-marshal",
@@ -2887,8 +2935,10 @@
       "key": "class-marshal",
       "label": "marshal",
       "src": "/assets/icons/family/class-marshal.webp",
-      "bytes": 3842,
-      "seed": 165740999
+      "bytes": 4200,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "family-class-mechanist",
@@ -2896,8 +2946,10 @@
       "key": "class-mechanist",
       "label": "mechanist",
       "src": "/assets/icons/family/class-mechanist.webp",
-      "bytes": 6634,
-      "seed": 70547016
+      "bytes": 4214,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "family-class-netrunner",
@@ -2905,8 +2957,11 @@
       "key": "class-netrunner",
       "label": "Netrunner",
       "src": "/assets/icons/family/class-netrunner.webp",
-      "bytes": 6396,
-      "seed": 1747631160
+      "bytes": 3998,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "cyberpunk"
     },
     {
       "id": "family-class-street-samurai",
@@ -2914,8 +2969,11 @@
       "key": "class-street_samurai",
       "label": "Street Samurai",
       "src": "/assets/icons/family/class-street-samurai.webp",
-      "bytes": 5678,
-      "seed": 364533944
+      "bytes": 4742,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "cyberpunk"
     },
     {
       "id": "family-class-rigger",
@@ -2923,8 +2981,11 @@
       "key": "class-rigger",
       "label": "Rigger",
       "src": "/assets/icons/family/class-rigger.webp",
-      "bytes": 6030,
-      "seed": 1934193067
+      "bytes": 3586,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "cyberpunk"
     },
     {
       "id": "family-class-fixer",
@@ -2932,8 +2993,11 @@
       "key": "class-fixer",
       "label": "Fixer",
       "src": "/assets/icons/family/class-fixer.webp",
-      "bytes": 4896,
-      "seed": 711848257
+      "bytes": 3662,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "cyberpunk"
     },
     {
       "id": "family-class-esper",
@@ -2941,8 +3005,11 @@
       "key": "class-esper",
       "label": "Esper",
       "src": "/assets/icons/family/class-esper.webp",
-      "bytes": 4178,
-      "seed": 254068282
+      "bytes": 3966,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "cyberpunk"
     },
     {
       "id": "family-class-trauma-doc",
@@ -2950,8 +3017,11 @@
       "key": "class-trauma_doc",
       "label": "Trauma Doc",
       "src": "/assets/icons/family/class-trauma-doc.webp",
-      "bytes": 7562,
-      "seed": 1679750554
+      "bytes": 4610,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "cyberpunk"
     },
     {
       "id": "family-class-witch-hunter",
@@ -2959,8 +3029,11 @@
       "key": "class-witch_hunter",
       "label": "Witch Hunter",
       "src": "/assets/icons/family/class-witch-hunter.webp",
-      "bytes": 3616,
-      "seed": 2037716668
+      "bytes": 3092,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "dark-fantasy"
     },
     {
       "id": "family-class-plague-doctor",
@@ -2968,8 +3041,11 @@
       "key": "class-plague_doctor",
       "label": "Plague Doctor",
       "src": "/assets/icons/family/class-plague-doctor.webp",
-      "bytes": 3288,
-      "seed": 252371144
+      "bytes": 4162,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "dark-fantasy"
     },
     {
       "id": "family-class-grave-knight",
@@ -2977,8 +3053,11 @@
       "key": "class-grave_knight",
       "label": "Grave Knight",
       "src": "/assets/icons/family/class-grave-knight.webp",
-      "bytes": 4104,
-      "seed": 840169778
+      "bytes": 4040,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "dark-fantasy"
     },
     {
       "id": "family-class-penitent",
@@ -2986,8 +3065,11 @@
       "key": "class-penitent",
       "label": "Penitent",
       "src": "/assets/icons/family/class-penitent.webp",
-      "bytes": 4168,
-      "seed": 520770776
+      "bytes": 3868,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "dark-fantasy"
     },
     {
       "id": "family-class-dirgesinger",
@@ -2995,8 +3077,11 @@
       "key": "class-dirgesinger",
       "label": "Dirgesinger",
       "src": "/assets/icons/family/class-dirgesinger.webp",
-      "bytes": 5784,
-      "seed": 1567922530
+      "bytes": 3066,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "dark-fantasy"
     },
     {
       "id": "family-class-vermin-lord",
@@ -3004,8 +3089,11 @@
       "key": "class-vermin_lord",
       "label": "Ratcatcher",
       "src": "/assets/icons/family/class-vermin-lord.webp",
-      "bytes": 5094,
-      "seed": 889163333
+      "bytes": 4778,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "dark-fantasy"
     },
     {
       "id": "family-class-exorcist",
@@ -3013,8 +3101,11 @@
       "key": "class-exorcist",
       "label": "Exorcist",
       "src": "/assets/icons/family/class-exorcist.webp",
-      "bytes": 4184,
-      "seed": 1285735356
+      "bytes": 5406,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "horror"
     },
     {
       "id": "family-class-occultist",
@@ -3022,8 +3113,11 @@
       "key": "class-occultist",
       "label": "Occultist",
       "src": "/assets/icons/family/class-occultist.webp",
-      "bytes": 5042,
-      "seed": 1302970484
+      "bytes": 4784,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "horror"
     },
     {
       "id": "family-class-survivor",
@@ -3031,8 +3125,11 @@
       "key": "class-survivor",
       "label": "Survivor",
       "src": "/assets/icons/family/class-survivor.webp",
-      "bytes": 6136,
-      "seed": 1495460717
+      "bytes": 2852,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "horror"
     },
     {
       "id": "family-class-slayer",
@@ -3040,8 +3137,11 @@
       "key": "class-slayer",
       "label": "Slayer",
       "src": "/assets/icons/family/class-slayer.webp",
-      "bytes": 6946,
-      "seed": 1288726350
+      "bytes": 3216,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "horror"
     },
     {
       "id": "family-class-parapsychologist",
@@ -3049,8 +3149,11 @@
       "key": "class-parapsychologist",
       "label": "Parapsychologist",
       "src": "/assets/icons/family/class-parapsychologist.webp",
-      "bytes": 5476,
-      "seed": 518217124
+      "bytes": 4464,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "horror"
     },
     {
       "id": "family-class-apostate",
@@ -3058,8 +3161,11 @@
       "key": "class-apostate",
       "label": "Apostate",
       "src": "/assets/icons/family/class-apostate.webp",
-      "bytes": 3126,
-      "seed": 304553312
+      "bytes": 5160,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "horror"
     },
     {
       "id": "family-class-detective",
@@ -3067,8 +3173,11 @@
       "key": "class-detective",
       "label": "Detective",
       "src": "/assets/icons/family/class-detective.webp",
-      "bytes": 1880,
-      "seed": 1950332779
+      "bytes": 2608,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "mystery"
     },
     {
       "id": "family-class-alienist",
@@ -3076,8 +3185,11 @@
       "key": "class-alienist",
       "label": "Alienist",
       "src": "/assets/icons/family/class-alienist.webp",
-      "bytes": 3106,
-      "seed": 590333414
+      "bytes": 3674,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "mystery"
     },
     {
       "id": "family-class-grifter",
@@ -3085,8 +3197,11 @@
       "key": "class-grifter",
       "label": "Grifter",
       "src": "/assets/icons/family/class-grifter.webp",
-      "bytes": 7858,
-      "seed": 2076795969
+      "bytes": 3870,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "mystery"
     },
     {
       "id": "family-class-enforcer",
@@ -3094,8 +3209,11 @@
       "key": "class-enforcer",
       "label": "Enforcer",
       "src": "/assets/icons/family/class-enforcer.webp",
-      "bytes": 5098,
-      "seed": 1087169672
+      "bytes": 3366,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "mystery"
     },
     {
       "id": "family-class-muckraker",
@@ -3103,8 +3221,11 @@
       "key": "class-muckraker",
       "label": "Muckraker",
       "src": "/assets/icons/family/class-muckraker.webp",
-      "bytes": 3712,
-      "seed": 913556065
+      "bytes": 2946,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "mystery"
     },
     {
       "id": "family-class-spirit-medium",
@@ -3112,8 +3233,11 @@
       "key": "class-spirit_medium",
       "label": "Spirit Medium",
       "src": "/assets/icons/family/class-spirit-medium.webp",
-      "bytes": 4750,
-      "seed": 351199666
+      "bytes": 3592,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "mystery"
     },
     {
       "id": "family-class-scavenger",
@@ -3121,8 +3245,11 @@
       "key": "class-scavenger",
       "label": "Scavenger",
       "src": "/assets/icons/family/class-scavenger.webp",
-      "bytes": 3300,
-      "seed": 378974261
+      "bytes": 5032,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "post-apocalyptic"
     },
     {
       "id": "family-class-road-warrior",
@@ -3130,8 +3257,11 @@
       "key": "class-road_warrior",
       "label": "Road Warrior",
       "src": "/assets/icons/family/class-road-warrior.webp",
-      "bytes": 3346,
-      "seed": 1309264775
+      "bytes": 4172,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "post-apocalyptic"
     },
     {
       "id": "family-class-aberrant",
@@ -3139,8 +3269,11 @@
       "key": "class-aberrant",
       "label": "Aberrant",
       "src": "/assets/icons/family/class-aberrant.webp",
-      "bytes": 3828,
-      "seed": 1772967220
+      "bytes": 4740,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "post-apocalyptic"
     },
     {
       "id": "family-class-salvage-tech",
@@ -3148,8 +3281,11 @@
       "key": "class-salvage_tech",
       "label": "Salvage Tech",
       "src": "/assets/icons/family/class-salvage-tech.webp",
-      "bytes": 3090,
-      "seed": 644321439
+      "bytes": 4760,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "post-apocalyptic"
     },
     {
       "id": "family-class-waste-preacher",
@@ -3157,8 +3293,11 @@
       "key": "class-waste_preacher",
       "label": "Waste Preacher",
       "src": "/assets/icons/family/class-waste-preacher.webp",
-      "bytes": 3334,
-      "seed": 774109970
+      "bytes": 4214,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "post-apocalyptic"
     },
     {
       "id": "family-class-packmaster",
@@ -3166,8 +3305,11 @@
       "key": "class-packmaster",
       "label": "Packmaster",
       "src": "/assets/icons/family/class-packmaster.webp",
-      "bytes": 2828,
-      "seed": 1118848876
+      "bytes": 3964,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "post-apocalyptic"
     },
     {
       "id": "family-class-machinist",
@@ -3175,8 +3317,11 @@
       "key": "class-machinist",
       "label": "Machinist",
       "src": "/assets/icons/family/class-machinist.webp",
-      "bytes": 4100,
-      "seed": 1503819404
+      "bytes": 4356,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "steampunk"
     },
     {
       "id": "family-class-aeronaut",
@@ -3184,8 +3329,11 @@
       "key": "class-aeronaut",
       "label": "Aeronaut",
       "src": "/assets/icons/family/class-aeronaut.webp",
-      "bytes": 5030,
-      "seed": 2085330622
+      "bytes": 4026,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "steampunk"
     },
     {
       "id": "family-class-alchemist",
@@ -3193,8 +3341,11 @@
       "key": "class-alchemist",
       "label": "Alchemist",
       "src": "/assets/icons/family/class-alchemist.webp",
-      "bytes": 5164,
-      "seed": 1390949886
+      "bytes": 4600,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "steampunk"
     },
     {
       "id": "family-class-gadgeteer",
@@ -3202,8 +3353,11 @@
       "key": "class-gadgeteer",
       "label": "Gadgeteer",
       "src": "/assets/icons/family/class-gadgeteer.webp",
-      "bytes": 4702,
-      "seed": 1743352614
+      "bytes": 4706,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "steampunk"
     },
     {
       "id": "family-class-aether-channeler",
@@ -3211,8 +3365,11 @@
       "key": "class-aether_channeler",
       "label": "Aether Channeler",
       "src": "/assets/icons/family/class-aether-channeler.webp",
-      "bytes": 4780,
-      "seed": 1595947119
+      "bytes": 5290,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "steampunk"
     },
     {
       "id": "family-class-steam-knight",
@@ -3220,8 +3377,11 @@
       "key": "class-steam_knight",
       "label": "Steam Knight",
       "src": "/assets/icons/family/class-steam-knight.webp",
-      "bytes": 3544,
-      "seed": 692310170
+      "bytes": 4678,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128,
+      "genre": "steampunk"
     },
     {
       "id": "glyph-skill-acrobatics",
@@ -3229,8 +3389,10 @@
       "key": "skill-acrobatics",
       "label": "Acrobatics",
       "src": "/assets/icons/glyph/skill-acrobatics.webp",
-      "bytes": 4344,
-      "seed": 463512987
+      "bytes": 4042,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "glyph-skill-animal-handling",
@@ -3238,8 +3400,10 @@
       "key": "skill-animal_handling",
       "label": "Animal Handling",
       "src": "/assets/icons/glyph/skill-animal-handling.webp",
-      "bytes": 2772,
-      "seed": 824908498
+      "bytes": 5862,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "glyph-skill-arcana",
@@ -3247,8 +3411,10 @@
       "key": "skill-arcana",
       "label": "Arcana",
       "src": "/assets/icons/glyph/skill-arcana.webp",
-      "bytes": 5500,
-      "seed": 1358814250
+      "bytes": 3938,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "glyph-skill-athletics",
@@ -3256,8 +3422,10 @@
       "key": "skill-athletics",
       "label": "Athletics",
       "src": "/assets/icons/glyph/skill-athletics.webp",
-      "bytes": 3682,
-      "seed": 1797770674
+      "bytes": 3412,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "glyph-skill-deception",
@@ -3265,8 +3433,10 @@
       "key": "skill-deception",
       "label": "Deception",
       "src": "/assets/icons/glyph/skill-deception.webp",
-      "bytes": 6534,
-      "seed": 1808153632
+      "bytes": 3854,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "glyph-skill-history",
@@ -3274,8 +3444,10 @@
       "key": "skill-history",
       "label": "History",
       "src": "/assets/icons/glyph/skill-history.webp",
-      "bytes": 1824,
-      "seed": 2118016705
+      "bytes": 4084,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "glyph-skill-insight",
@@ -3283,8 +3455,10 @@
       "key": "skill-insight",
       "label": "Insight",
       "src": "/assets/icons/glyph/skill-insight.webp",
-      "bytes": 3914,
-      "seed": 1911915004
+      "bytes": 3496,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "glyph-skill-intimidation",
@@ -3292,8 +3466,10 @@
       "key": "skill-intimidation",
       "label": "Intimidation",
       "src": "/assets/icons/glyph/skill-intimidation.webp",
-      "bytes": 3086,
-      "seed": 465030044
+      "bytes": 4076,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "glyph-skill-investigation",
@@ -3301,8 +3477,10 @@
       "key": "skill-investigation",
       "label": "Investigation",
       "src": "/assets/icons/glyph/skill-investigation.webp",
-      "bytes": 4530,
-      "seed": 252917203
+      "bytes": 3398,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "glyph-skill-medicine",
@@ -3310,8 +3488,10 @@
       "key": "skill-medicine",
       "label": "Medicine",
       "src": "/assets/icons/glyph/skill-medicine.webp",
-      "bytes": 4314,
-      "seed": 1799297129
+      "bytes": 4206,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "glyph-skill-nature",
@@ -3319,8 +3499,10 @@
       "key": "skill-nature",
       "label": "Nature",
       "src": "/assets/icons/glyph/skill-nature.webp",
-      "bytes": 2662,
-      "seed": 446305019
+      "bytes": 3748,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "glyph-skill-perception",
@@ -3328,8 +3510,10 @@
       "key": "skill-perception",
       "label": "Perception",
       "src": "/assets/icons/glyph/skill-perception.webp",
-      "bytes": 9700,
-      "seed": 1181183283
+      "bytes": 4082,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "glyph-skill-performance",
@@ -3337,8 +3521,10 @@
       "key": "skill-performance",
       "label": "Performance",
       "src": "/assets/icons/glyph/skill-performance.webp",
-      "bytes": 4782,
-      "seed": 2117184191
+      "bytes": 3752,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "glyph-skill-persuasion",
@@ -3346,8 +3532,10 @@
       "key": "skill-persuasion",
       "label": "Persuasion",
       "src": "/assets/icons/glyph/skill-persuasion.webp",
-      "bytes": 4300,
-      "seed": 1013138686
+      "bytes": 3878,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "glyph-skill-religion",
@@ -3355,8 +3543,10 @@
       "key": "skill-religion",
       "label": "Religion",
       "src": "/assets/icons/glyph/skill-religion.webp",
-      "bytes": 5488,
-      "seed": 1776098307
+      "bytes": 4678,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "glyph-skill-sleight-of-hand",
@@ -3364,8 +3554,10 @@
       "key": "skill-sleight_of_hand",
       "label": "Sleight of Hand",
       "src": "/assets/icons/glyph/skill-sleight-of-hand.webp",
-      "bytes": 4354,
-      "seed": 309264815
+      "bytes": 3560,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "glyph-skill-stealth",
@@ -3373,8 +3565,10 @@
       "key": "skill-stealth",
       "label": "Stealth",
       "src": "/assets/icons/glyph/skill-stealth.webp",
-      "bytes": 4306,
-      "seed": 658958727
+      "bytes": 3532,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "glyph-skill-survival",
@@ -3382,8 +3576,10 @@
       "key": "skill-survival",
       "label": "Survival",
       "src": "/assets/icons/glyph/skill-survival.webp",
-      "bytes": 6170,
-      "seed": 742242382
+      "bytes": 4544,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "glyph-ability-str",
@@ -3391,8 +3587,10 @@
       "key": "ability-str",
       "label": "Strength",
       "src": "/assets/icons/glyph/ability-str.webp",
-      "bytes": 4056,
-      "seed": 1763015332
+      "bytes": 4036,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "glyph-ability-dex",
@@ -3400,8 +3598,10 @@
       "key": "ability-dex",
       "label": "Dexterity",
       "src": "/assets/icons/glyph/ability-dex.webp",
-      "bytes": 1934,
-      "seed": 2019178362
+      "bytes": 4582,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "glyph-ability-con",
@@ -3409,8 +3609,10 @@
       "key": "ability-con",
       "label": "Constitution",
       "src": "/assets/icons/glyph/ability-con.webp",
-      "bytes": 1842,
-      "seed": 1053754375
+      "bytes": 4498,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "glyph-ability-int",
@@ -3418,8 +3620,10 @@
       "key": "ability-int",
       "label": "Intelligence",
       "src": "/assets/icons/glyph/ability-int.webp",
-      "bytes": 6340,
-      "seed": 1959918027
+      "bytes": 3890,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "glyph-ability-wis",
@@ -3427,8 +3631,10 @@
       "key": "ability-wis",
       "label": "Wisdom",
       "src": "/assets/icons/glyph/ability-wis.webp",
-      "bytes": 6560,
-      "seed": 376406750
+      "bytes": 4538,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "glyph-ability-cha",
@@ -3436,8 +3642,10 @@
       "key": "ability-cha",
       "label": "Charisma",
       "src": "/assets/icons/glyph/ability-cha.webp",
-      "bytes": 7902,
-      "seed": 870039209
+      "bytes": 5662,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
     },
     {
       "id": "glyph-coin-cp",

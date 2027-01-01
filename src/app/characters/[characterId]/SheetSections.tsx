@@ -12,6 +12,7 @@ import {
   EquipmentChips,
   FeatChips,
   FeatureChips,
+  ProficiencyLegend,
   SkillRows,
   VitalTiles, TrainingLines } from "@/components/sheet/SheetParts";
 import { SheetSpells } from "@/components/sheet/SheetSpells";
@@ -50,16 +51,21 @@ const KIND_LABELS: Record<string, string> = {
 // reads like the wizard that made it.
 function SheetPanel({
   title,
+  aside,
   children,
   className,
 }: {
   title: ReactNode;
+  aside?: ReactNode;
   children: ReactNode;
   className?: string;
 }) {
   return (
     <section className={cn(ui.card, "p-4", className)}>
-      <Ribbon className="mb-3">{title}</Ribbon>
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        <Ribbon className="grow">{title}</Ribbon>
+        {aside}
+      </div>
       {children}
     </section>
   );
@@ -100,7 +106,7 @@ export function SheetSections({
           abilities={sheet.abilities}
           mods={derived.abilityMods}
           saves={derived.saves}
-          saveProficiencies={sheet.proficiencies.saves}
+          saveProficiencies={derived.saveProficiencies}
           explainSave={(ability) => explain(derived.parts.saves[ability])}
         />
         <div className="mt-3">
@@ -138,10 +144,10 @@ export function SheetSections({
         </div>
       </SheetPanel>
 
-      <SheetPanel title={<GameTerm id="skill">Skills</GameTerm>}>
+      <SheetPanel title={<GameTerm id="skill">Skills</GameTerm>} aside={<ProficiencyLegend />}>
         <SkillRows
           skills={derived.skills}
-          proficient={sheet.proficiencies.skills}
+          proficient={derived.skillProficiencies}
           explain={(skillId) => explain(derived.parts.skills[skillId])}
         />
       </SheetPanel>

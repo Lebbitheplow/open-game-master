@@ -1,0 +1,151 @@
+{
+  "generator": "image_gen",
+  "reference": "Shared effect glyphs in the game, shown on dark at three sizes",
+  "style": "Create ONE square transparent PNG icon for an original tabletop RPG interface. The attached sheet is ONLY the style reference, not an edit target. Match its hand-painted game glyphs: one strong chunky silhouette, vivid jewel colors, restrained gouache shading, beveled highlights and dark colored edge, luminous contrast on both ivory and midnight backgrounds. Icon fills about 82% of square, centered with full silhouette inside a circular safe area. Readable at 20px. Minimize tiny detail. No writing, numbers, borders, glow clouds, frames, medallion, tile, backing shape, drop shadow or scene. Genuine transparent background. Single icon only, no grid or duplicate sizes. Subject: ",
+  "subjects": {
+    "family-class-fighter": "Fighter — a broad steel longsword angled up toward the right, bold brass crossguard, short scarlet cloth pennant streaming left from the grip.",
+    "family-class-barbarian": "Barbarian — diagonal double-bit axe with broad chipped silver edges, small oxblood insets and a thick wrapped grip.",
+    "family-class-bard": "Bard — a golden pear-shaped lute with a plum sound hole, three strings, and red silk bow. Diagonal neck.",
+    "family-class-cleric": "Cleric — simple holy symbol of a golden eight-ray sun with turquoise jewel hanging from a short loop of blue cord.",
+    "family-class-druid": "Druid — spring green oak leaf cradling a single rich amber acorn, two strong interlocking silhouettes.",
+    "family-class-monk": "Monk — a vertical closed fist wrapped in ivory martial arts bandages, orange sash tails flying to the right.",
+    "family-class-paladin": "Paladin — cobalt blue kite shield with brilliant golden wing ornaments sprouting from its top edges, white four-point star in center.",
+    "family-class-ranger": "Ranger — a thick curved golden yew bow with one horizontal green-fletched arrow and a broad silver arrowhead pointing left.",
+    "family-class-rogue": "Rogue — plum pointed thief hood with two bright gold eyes inside a black opening, lower face veiled.",
+    "family-class-sorcerer": "Sorcerer — a rising twisting crimson magical flame with a bright gold diamond-shaped spark at its core.",
+    "family-class-warlock": "Warlock — one luminous violet vertical slit eye cupped between two sweeping dark indigo horns with lilac edges.",
+    "family-class-wizard": "Wizard — one floppy, crooked, midnight-blue pointed wizard hat, brass buckle and a single golden star.",
+    "family-class-artificer": "Artificer — squat chunky bronze gear with a luminous sky-blue faceted crystal occupying its center.",
+    "family-class-marshal": "Marshal — windblown crimson swallowtail military standard, strong gold edging with a single gold chevron and short gold spear pole.",
+    "family-class-mechanist": "Mechanist — iron open wrench crossed with a brass screwdriver, two stout handles, teal grips.",
+    "family-class-aeronaut": "Aeronaut — little plump ivory airship with three copper ribs, ultramarine tail fins and underslung golden gondola. Side silhouette.",
+    "family-class-aether-channeler": "Aether Channeler — radiant pale cyan lightning captured between two fat bronze prongs like a tuning fork.",
+    "family-class-alchemist": "Alchemist — round glass flask filled with vivid lime green bubbling elixir, tilted, cork and two floating bubbles.",
+    "family-class-gadgeteer": "Gadgeteer — chunky brass clockwork wind-up key with two holes and a short teal mechanical stem.",
+    "family-class-machinist": "Machinist — brass piston with thick dark steel connecting rod, turned diagonally, one short puff of white steam.",
+    "family-class-steam-knight": "Steam Knight — front view of a rounded bronze armored greathelm with glowing teal visor slit and two short steam chimneys.",
+    "family-class-netrunner": "Netrunner — electric cyan microchip diamond with four branching neon magenta circuit traces, simple and graphic.",
+    "family-class-street-samurai": "Street Samurai — futuristic red samurai helmet, broad upturned gold crescent crest, black faceplate and one cyan visor slit.",
+    "family-class-rigger": "Rigger — a compact olive drone with two pairs of horizontal blades, a solid angular airframe and one bold blue camera lens.",
+    "family-class-fixer": "Fixer — a steel-blue leather briefcase with an open brass handle, square gold clasp and the tip of a green banknote.",
+    "family-class-esper": "Esper — lavender human head in profile with two magenta telepathic waves radiating from the forehead.",
+    "family-class-trauma-doc": "Trauma Doc — futuristic white emergency kit, cyan handle and large bright green medical plus on its face.",
+    "family-class-exorcist": "Exorcist — small ringing silver sanctuary bell with a bright gold clapper and a violet spirit wisp being expelled.",
+    "family-class-occultist": "Occultist — closed purple forbidden grimoire with brass corner guards and an upright silver crescent moon on the cover.",
+    "family-class-survivor": "Survivor — orange emergency flashlight angled upward with a short wide ivory triangular cone of light.",
+    "family-class-slayer": "Slayer — sharpened wooden vampire stake with red grip and a short silver band, angled down with an ivory fang beside it.",
+    "family-class-parapsychologist": "Parapsychologist — black retro handheld ghost detector with short antenna, three broad green yellow red lights and a pale mint ghost above it.",
+    "family-class-apostate": "Apostate — a golden halo visibly snapped into two jagged halves with a small violet flame rising through the break.",
+    "family-class-detective": "Detective — dark navy noir fedora with champagne hatband and a broad brim, tilted down, no face.",
+    "family-class-alienist": "Alienist — side silhouette of a blue human head in profile with a large contrasting cream jigsaw puzzle piece inset at the temple.",
+    "family-class-grifter": "Grifter — a pair of fanned ivory playing cards displaying a bold black spade and a scarlet heart. Suit shapes alone, no face, no rank.",
+    "family-class-enforcer": "Enforcer — single closed fist wearing a weathered dark oxblood leather driving glove, warm brass cuff with a rectangular brass clasp, broad knuckles, raised upright in a silhouette of determination. Noir setting, sober natural colors and matte leather.",
+    "family-class-muckraker": "Muckraker — a simplified vintage press camera with a dominant sapphire lens, silver ring and one raised flash reflector.",
+    "family-class-spirit-medium": "Spirit Medium — glowing mint spectral wisp with two dark oval eyes rising from a purple crystal ball on a gold pedestal.",
+    "family-class-scavenger": "Scavenger — rugged patched mustard canvas backpack with bulging pockets and a tiny rolled teal sleeping mat on top.",
+    "family-class-road-warrior": "Road Warrior — a rugged black tire with bold lit tread blocks, copper hub and two short red flames.",
+    "family-class-aberrant": "Aberrant — original mutant emblem of a thick, curling, acid-green tentacle with three large purple suckers and two sharp dorsal spikes, no face.",
+    "family-class-salvage-tech": "Salvage Tech — rusty orange horseshoe scrapyard magnet with silver tips lifting a single dark iron hex nut.",
+    "family-class-waste-preacher": "Waste Preacher — battered teal megaphone with gold cone and two short orange sound strokes.",
+    "family-class-packmaster": "Packmaster — golden wolf head in profile howling, charcoal ears, against a single small ivory crescent moon.",
+    "family-class-witch-hunter": "Witch Hunter — a dark leather hunter hat with a bright amber brim, square brass buckle and a scarlet feather.",
+    "family-class-plague-doctor": "Plague Doctor — ivory beaked plague mask with one large black round brass-rimmed lens, side view, deep teal hood.",
+    "family-class-grave-knight": "Grave Knight — black iron gothic greathelm with bright violet eye slits and a spectral green flame forming the crest.",
+    "family-class-penitent": "Penitent — a simple hanging loop of large burgundy prayer beads ending in a heavy gold teardrop pendant.",
+    "family-class-dirgesinger": "Dirgesinger — single large purple eighth note whose round head is a small ivory skull with dark eye sockets. Solemn, decorative.",
+    "family-class-vermin-lord": "Vermin Lord — a snarling charcoal rat in left profile with a prominent pink ear and a separate three-point gold crown.",
+    "family-spell-abjuration": "Abjuration magic — a silver and cerulean heater shield with a luminous blue four-point star at the center and a silver arc over it.",
+    "family-spell-conjuration": "Conjuration magic — a large floating gold cube emerging above a single horizontal turquoise portal ring, without sparks.",
+    "family-spell-divination": "Divination magic — one wide open ivory eye with luminous blue four-point star pupil, simple three golden rays above. No skin.",
+    "family-spell-enchantment": "Enchantment magic — faceted bright rose heart pierced by a graceful gold magic wand, two small sparkles.",
+    "family-spell-evocation": "Evocation magic — a sharp eight-point blazing fireburst with a white center, gold inner rays and scarlet outer rays.",
+    "family-spell-illusion": "Illusion magic — two overlapping smooth comedy theater masks in violet and translucent lilac facing opposite directions.",
+    "family-spell-necromancy": "Necromancy magic — frontal ivory skull without lower jaw; eerie green ghost flame rises from dark hollow eyes.",
+    "family-spell-transmutation": "Transmutation magic — one diamond silhouette split diagonally between rough silver stone and faceted gold crystal with a luminous turquoise seam.",
+    "family-item-gear": "Equipment category — a simple chestnut leather belt pouch with a big gold clasp and flap seen from the front, no coins.",
+    "family-item-magic-item": "Magic item category — a single tilted polished gold ring with oversized faceted purple gemstone and a small brilliant sparkle.",
+    "family-item-weapon": "Weapon category — symmetric pair of crossed silver short swords with blue grips and gold guards, tips up.",
+    "glyph-ability-str": "Strength score — flexed muscular human arm in profile, biceps bulging, strong bronze skin with a thick red wristband, simple fist.",
+    "glyph-ability-dex": "Dexterity score — fanned pair of sleek sky blue, white edged feathers, swept to the right with two small motion strokes.",
+    "glyph-ability-con": "Constitution score — red heart protected by a thick steel and gold lower armor plate, bold rivets, strong outline.",
+    "glyph-ability-int": "Intelligence score — stylized pink human brain, simple side view, three large curving grooves, one small golden star spark above.",
+    "glyph-ability-wis": "Wisdom score — front face of a great horned owl, warm chestnut feathers, ivory brows and two luminous gold eyes, no body.",
+    "glyph-ability-cha": "Charisma score — glinting gold three point crown with a radiant pink jewel, two bright sparkles, no head.",
+    "glyph-skill-acrobatics": "Acrobatics skill — an inverted teal cartwheel figure with spread legs, arms framing a round head, and one short gold arc.",
+    "glyph-skill-animal-handling": "Animal Handling skill — warmly colored paw print, four golden toe pads and a large amber central pad with a forest-green heart inset.",
+    "glyph-skill-arcana": "Arcana skill — open indigo spellbook, unmarked ivory pages with a violet four-point star hovering above the fold.",
+    "glyph-skill-athletics": "Athletics skill — a single bright orange wingless running shoe in side view with two golden speed marks, toe pointed right.",
+    "glyph-skill-deception": "Deception skill — sly smiling half-face masquerade mask in emerald green with pointed gold flared ends and dark eyeholes.",
+    "glyph-skill-history": "History skill — ancient rolled parchment with one curled edge partially unfurled, a single red wax seal, blank ochre surface.",
+    "glyph-skill-insight": "Insight skill — a warm amber almond-shaped eye with a large luminous gold keyhole in its dark iris.",
+    "glyph-skill-intimidation": "Intimidation skill — a snarling front-facing charcoal wolf with raised silver muzzle, red eyes and two large ivory fangs.",
+    "glyph-skill-investigation": "Investigation skill — single detective magnifying glass, rich brass rim, light teal glass lens, short wooden handle angled lower right.",
+    "glyph-skill-medicine": "Medicine skill — short rolled white bandage with one loose end and large bright green plus on it.",
+    "glyph-skill-nature": "Nature skill — a fresh green sprout with two big curved leaves rising from a small dark brown mound of earth.",
+    "glyph-skill-perception": "Perception skill — blue iris in a wide open white eye, three turquoise alert rays on the right, bold silhouette, no face.",
+    "glyph-skill-performance": "Performance skill — a bright gold comedy theatre mask with a big open smile and a single scarlet feather, happy stage symbol.",
+    "glyph-skill-persuasion": "Persuasion skill — warm gold speech balloon containing one bright ruby heart, simple pointed tail at lower left.",
+    "glyph-skill-religion": "Religion skill — a single white votive candle with bright golden flame, three rays above, in a small metallic gold holder.",
+    "glyph-skill-sleight-of-hand": "Sleight of Hand skill — a cornflower blue leather glove pinching a large plain gold coin between the index finger and thumb.",
+    "glyph-skill-stealth": "Stealth skill — purple soft-soled robber boot on tiptoe with two little pale dotted footprints behind it. No wing.",
+    "glyph-skill-survival": "Survival skill — small brass compass with a bold red and cream needle pointing upper right across a deep teal face, brass hanging loop, no letters or numbers."
+  },
+  "revisions": {
+    "family-class-ranger": {
+      "artist": "OpenAI image_gen",
+      "sha256": "482452e51f28d50f8fe3a6c0e8df193bb4e7a8927b01b2981948765683258153"
+    },
+    "family-class-rigger": {
+      "artist": "OpenAI image_gen",
+      "sha256": "3ea48a9182f93ecc512ee53ad39292a22dcec393851ce2ea3f5dfc7df6a841d8"
+    },
+    "family-class-fixer": {
+      "artist": "OpenAI image_gen",
+      "sha256": "83736f3dfb588c06afa36c6530269f0d2ba488d4464079b8d2e90030752e8498"
+    },
+    "family-class-muckraker": {
+      "artist": "OpenAI image_gen",
+      "sha256": "aa04a484bc29d9766f2ca0ff2efcce3995e60fac336a3dd81bae2a14f366f78f"
+    },
+    "family-class-witch-hunter": {
+      "artist": "OpenAI image_gen",
+      "sha256": "c8d953205c9886074f941be6b78c741c5a2feb04124f008eade2097a65d42391"
+    },
+    "family-class-vermin-lord": {
+      "artist": "OpenAI image_gen",
+      "sha256": "286784f53bdf0d5b9c9c05e949e87dbbc701ff20429907bc8b4f598b1e18e78c"
+    },
+    "glyph-skill-insight": {
+      "artist": "OpenAI image_gen",
+      "sha256": "e1e6849e7203604009a2ec830aed59ddf6be284428f8cbcb11958c22b5af05bb"
+    },
+    "glyph-skill-sleight-of-hand": {
+      "artist": "OpenAI image_gen",
+      "sha256": "d3088124f895ebbd1a934ac901ef7f38fb3a68bbee31f643be7cbde1f760e3a3"
+    },
+    "family-class-barbarian": {
+      "artist": "OpenAI image_gen",
+      "sha256": "90b25eeea4f96fd049a184de2eaece640c5ec2bb5225d62c3da2db08ccbe1da7"
+    },
+    "family-class-road-warrior": {
+      "artist": "OpenAI image_gen",
+      "sha256": "a7c89fa98e8e5a5c1eefbf548fd958c6c6c2ce0107530a8d518a8f8d445b5fc3"
+    },
+    "family-spell-conjuration": {
+      "artist": "OpenAI image_gen",
+      "sha256": "e25f86dec1519f7405c4431dc56199b7996bc8ee89e0a6ed9202c9de51c311e8"
+    },
+    "family-spell-transmutation": {
+      "artist": "OpenAI image_gen",
+      "sha256": "ecf20be6cde929a3e01b49eb897346c6231ea5438e5358e1cae166e906dcd0c2"
+    },
+    "glyph-skill-acrobatics": {
+      "artist": "OpenAI image_gen",
+      "sha256": "a4e96752065fd398b4011419ad8a91002e62ef721b243a8eea5f6c6274e2cd8d"
+    },
+    "glyph-skill-intimidation": {
+      "artist": "OpenAI image_gen",
+      "sha256": "61c6d6376bc31f1700dcea5764c5d5848183a41df8c44be38ec4cff8daad91c2"
+    }
+  }
+}

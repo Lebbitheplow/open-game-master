@@ -14,7 +14,7 @@ register("./lib/register-alias.mjs", import.meta.url);
 const { iconSlug, iconPath, familyIconPath, iconCandidates } = await import("../src/lib/icons.ts");
 const { ABILITY_EFFECTS, SPELL_GLYPHS, spellGlyphSrc, spellGlyphLabel } = await import("../src/lib/battlemap/spell-glyph-logic.ts");
 const { actionGlyph, abilityIcon, withAbilityGlyph } = await import("../src/lib/battlemap/ability-glyphs.ts");
-const { slugify } = await import("./icon-set.mjs");
+const { buildIconList, slugify } = await import("./icon-set.mjs");
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ICONS = path.join(ROOT, "public", "assets", "icons");
@@ -79,6 +79,21 @@ test("the glyph a page's header names ships in public/", () => {
 
 if (existsSync(path.join(ICONS, "manifest.json"))) {
   const manifest = JSON.parse(readFileSync(path.join(ICONS, "manifest.json"), "utf8"));
+
+  const catalogue = new Map((await buildIconList()).map((entry) => [entry.id, entry]));
+  test("the generator preserves the authored class, school, item, score and skill icons", () => {
+    const { subjects } = JSON.parse(readFileSync(path.join(ROOT, "docs/art/identity-icons/prompts.json"), "utf8"));
+    const identities = manifest.icons.filter(({ id }) => /^(family-(class|spell|item)|glyph-(ability|skill))-/.test(id));
+    assert.deepEqual(identities.map(({ id }) => id).sort(), Object.keys(subjects).sort());
+    for (const icon of identities) {
+      const entry = catalogue.get(icon.id);
+      assert.ok(entry?.externalArt, icon.id);
+      assert.equal(entry.subject, subjects[icon.id], icon.id);
+      assert.equal(icon.generator, "image_gen", icon.id);
+      assert.equal(icon.bytes, statSync(path.join(ROOT, "public", icon.src)).size, icon.id);
+      assert.deepEqual([icon.width, icon.height], [128, 128], icon.id);
+    }
+  });
 
   test("every shipped icon is where the library looks for it", () => {
     const lost = [];

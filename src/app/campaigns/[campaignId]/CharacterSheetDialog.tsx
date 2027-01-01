@@ -45,6 +45,7 @@ import {
   HpBar,
   PortraitMedallion,
   SheetBlock,
+  ProficiencyLegend,
   SkillRows,
   VitalTiles, TrainingLines } from "@/components/sheet/SheetParts";
 import { SheetSpells } from "@/components/sheet/SheetSpells";
@@ -488,15 +489,15 @@ export function CharacterSheetDialog({
               abilities={sheet.abilities}
               mods={derived.abilityMods}
               saves={derived.saves}
-              saveProficiencies={sheet.proficiencies.saves}
+              saveProficiencies={derived.saveProficiencies}
               explainSave={(ability) => explainParts(t, derived.parts.saves[ability])}
             />
           </SheetBlock>
 
-          <SheetBlock className="mt-4" title={<GameTerm id="skill">{t("Skills")}</GameTerm>}>
+          <SheetBlock className="mt-4" title={<GameTerm id="skill">{t("Skills")}</GameTerm>} aside={<ProficiencyLegend />}>
             <SkillRows
               skills={derived.skills}
-              proficient={sheet.proficiencies.skills}
+              proficient={derived.skillProficiencies}
               explain={(skillId) => explainParts(t, derived.parts.skills[skillId])}
             />
           </SheetBlock>
