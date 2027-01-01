@@ -55,12 +55,12 @@ test("the view may zoom out as far as the fit, and no further than before otherw
   assert.equal(clampZoomTo(1.5, MIN_ZOOM), 1.5);
 });
 
-test("a square of a wide board can be brought up to the size one has on an ordinary board", () => {
+test("a square of a wide board can be brought up to the size one has on the widest ordinary board", () => {
   const largest = (width) => (390 / width) * clampZoomTo(99, MIN_ZOOM, maxZoomFor(width));
   assert.equal(maxZoomFor(12), MAX_ZOOM);
-  assert.equal(maxZoomFor(20), MAX_ZOOM);
+  assert.equal(maxZoomFor(24), MAX_ZOOM);
   for (const width of [30, 33, 49, 64]) {
-    assert.ok(Math.abs(largest(width) - largest(20)) < 1e-9, `${width} across: ${largest(width)}px`);
+    assert.ok(Math.abs(largest(width) - largest(24)) < 1e-9, `${width} across: ${largest(width)}px`);
   }
 });
 

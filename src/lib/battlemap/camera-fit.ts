@@ -14,8 +14,9 @@ export type FitCamera = { zoom: number; x: number; y: number };
 
 export const MIN_ZOOM = 0.6;
 export const MAX_ZOOM = 3;
-// The board MAX_ZOOM was measured on.
-const PLAIN_WIDTH = 20;
+// The widest board MAX_ZOOM has to serve. An older server draws none wider and
+// takes no pulled view closer than it, so the ceiling starts to rise here.
+const PLAIN_WIDTH = 24;
 
 // `clear` is the frame's top left corner the chrome stands in (the docked
 // initiative strip, BoardChrome.tsx), measured from the frame's own corner.
