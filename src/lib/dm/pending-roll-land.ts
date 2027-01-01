@@ -18,7 +18,7 @@ import {
   type PendingRoll,
 } from "@/lib/db/dm-turns";
 import { getDatabase } from "@/lib/db/core";
-import { kindAndRoller, type StoredRoll } from "@/lib/db/rolls";
+import { getRoll, kindAndRoller, type StoredRoll } from "@/lib/db/rolls";
 import { cardRoller } from "@/lib/dm/roll-card";
 import { recordRoll } from "@/lib/dm/roll-record";
 import { getSheetById } from "@/lib/db/sheets";
@@ -26,6 +26,7 @@ import { heldDieWaits, settleAttackDie, settleHeldDie } from "@/lib/dm/forced-sa
 import { rollsCanWait } from "@/lib/dm/after-roll";
 import { settleRows } from "@/lib/dm/after-roll-settle";
 import { settleAllyHelp } from "@/lib/dm/ally-settle";
+import { settleHitExtra } from "@/lib/dm/hit-settle";
 import { rollAbility, rollSkill } from "@/lib/roll-parts";
 import { afterToHitLanded, runQueuedParts } from "@/lib/dm/pc-attack-parts";
 import { moteAfterRoll } from "@/lib/dm/authored-mote";
@@ -131,7 +132,8 @@ function carryEndTurn(campaign: Campaign, pending: PendingRoll) {
 
 const isCheckOrSave = (kind: string) => kind === "saving_throw" || kind === "skill_check" || kind === "ability_check";
 
-function landOne(campaign: Campaign, pending: PendingRoll, thrown: RollResult, landing: RollLanding): Landed | null {
+function landOne(campaign: Campaign, card: PendingRoll, thrown: RollResult, landing: RollLanding): Landed | null {
+  let pending = card;
   if (pending.carry?.call) {
     return landHeld(campaign, pending, thrown, landing);
   }
@@ -185,7 +187,22 @@ function landOne(campaign: Campaign, pending: PendingRoll, thrown: RollResult, l
           : own;
   // Paid under the turn the card was dealt on, as what a player spends on the
   // card is, so its revert gives the uses back (issue #622).
-  const outcome = lost ? thrown : runInTurnScope(pending.turnId, () => settleAlly(settleOwn()));
+  let outcome = lost ? thrown : runInTurnScope(pending.turnId, () => settleAlly(settleOwn()));
+  // The same seat's damage roll, thrown for it or entered by its player: what
+  // it adds to a hit once the damage is known (hit-settle.ts) joins the roll
+  // before it is recorded, and the blow reads its riders with it.
+  const swing = pending.kind === "damage" ? (pending.attack as AttackRecord | null) : null;
+  const ask = swing?.damage;
+  if (swing && ask && pending.targetEnemyId) {
+    const attackerId = swing.attackerId ?? pending.characterId ?? undefined;
+    const targetId = pending.targetEnemyId;
+    const extra = runInTurnScope(pending.turnId, () => settleHitExtra(campaign, { ...swing, attackerId }, targetId, ask, swing.toHitRollId ? (getRoll(swing.toHitRollId)?.breakdown ?? null) : null, thrown, settledLines));
+    if (extra) {
+      outcome = extra.outcome;
+      const landed: AttackRecord = { ...swing, damage: extra.ask };
+      pending = { ...pending, attack: landed };
+    }
+  }
   if (outcome !== thrown) {
     // The server threw that die: the roll is no longer the player's alone.
     landing = { ...landing, physical: false };
@@ -307,7 +324,7 @@ function landOne(campaign: Campaign, pending: PendingRoll, thrown: RollResult, l
       const over = pending.attack ? attackTurnOver(campaignId, pending.attack as AttackRecord, pending.characterId) : true;
       const note = pending.attack ? resolvePendingPcDamage(pending, roll) : applyPendingDamageRoll(pending, roll);
       if (note) {
-        setPendingCombatNote(pending.id, note);
+        setPendingCombatNote(pending.id, settledLines.length ? `${settledLines.join("; ")}; ${note}` : note);
       }
       // The attacks of the call that waited behind this blow: made now that
       // it has landed, unless the turn they belong to is over.

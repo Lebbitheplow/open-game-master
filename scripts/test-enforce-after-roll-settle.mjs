@@ -1207,8 +1207,38 @@ await check("A Valor bard's die on a companion: added to a hit's damage only whe
   assert.ok(holds(), "a blow that drops it by itself keeps the die");
   await kit.endFight();
   world.patch(mate.id, { conditions: [], conditionMeta: {} });
-  const { wouldDrop } = await import("../src/lib/dm/hit-settle.ts");
-  assert.deepEqual([wouldDrop(5, 8), wouldDrop(9, 8), wouldDrop(0, 8), wouldDrop(8, 8)], [true, false, false, true], "one test for both: standing, and within the most it adds");
+});
+
+await check("What is added joins the one damage roll and the one blow: on the card as rolled, doubled and put in place on a critical, and never spent where the creature's own defenses would stop it.", async () => {
+  const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
+  const lastDamage = () => listRecentRolls(world.campaignId, 50).filter((roll) => roll.kind === "damage").sort((one, other) => (one.createdAt < other.createdAt ? -1 : 1)).at(-1);
+  const revoke = asAgentSeat();
+  const against = async (patch, stats, hp, faces, who = hero) => {
+    const enemy = await stage(patch, 15, who);
+    const row = kit.enemy(enemy.id);
+    kit.setEnemy(enemy.id, { maxHp: 400, currentHp: hp, stats: { ...row.stats, ...stats } });
+    const out = await swing(enemy, faces, who);
+    return { out, enemy: kit.enemy(enemy.id) };
+  };
+  await against(TOUCH, {}, 10, [17, 4]);
+  assert.equal(lastDamage().total, 12, "the 5 is on the roll the table saw");
+  const bones = await against(TOUCH, { immune: "necrotic" }, 10, [17, 4]);
+  assert.equal(used("channel_divinity"), 0, "necrotic damage does nothing to it");
+  assert.equal(bones.enemy.currentHp, 3);
+  const shade = await against(TOUCH, { resist: "necrotic" }, 10, [17, 4]);
+  assert.equal(used("channel_divinity"), 0, "half of 5 leaves it at 1");
+  assert.equal(shade.enemy.currentHp, 3);
+  revoke();
+  const hide = await against(COMBAT, { resist: "slashing" }, 12, [17, 4], mate);
+  assert.ok(world.sheet(mate.id).conditions.includes(DIE), "7 and an 8 halved come to 7 of 12: kept");
+  assert.equal(hide.enemy.currentHp, 9);
+  // A zombie's Undead Fortitude asks for no save against a critical hit, the die's share of it included.
+  const risen = await against(COMBAT, { traits: ["Undead Fortitude: If damage reduces the zombie to 0 hit points, it must make a Constitution saving throw with a DC of 5 + the damage taken, unless the damage is radiant or from a critical hit."] }, 20, [20, 4, 4, 6, 5], mate);
+  assert.equal(risen.out.result.damage, 22, "4, 4 and 3, and the die doubled: 6 and 5");
+  assert.equal(lastDamage().total, 22);
+  assert.notEqual(risen.enemy?.status, "alive", JSON.stringify(risen.out.result));
+  await kit.endFight();
+  world.patch(mate.id, { conditions: [], conditionMeta: {} });
 });
 
 // ---- A seat with no card helps an ally's failed roll (ally-settle.ts; the ruling on issue #1789, point 3) ----

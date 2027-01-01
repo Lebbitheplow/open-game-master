@@ -15,6 +15,7 @@ import { takeLineage } from "@/lib/dm/lineage-watch";
 import { settleAttackDie } from "@/lib/dm/forced-save";
 import { settleRows } from "@/lib/dm/after-roll-settle";
 import { settleAllyHelp } from "@/lib/dm/ally-settle";
+import { settleHitExtra } from "@/lib/dm/hit-settle";
 import { recordRoll } from "@/lib/dm/roll-record";
 import { d20Expression, rollExpression, type RollResult } from "@/lib/dice";
 import type { RollVisibility } from "@/lib/battlemap/fx-plan";
@@ -214,9 +215,15 @@ export function rollPcAttack(plan: AttackPlan, strike: Strike, mote: HeldMote | 
 
 // The server's damage dice for a hit or a graze: thrown, shown, and landed.
 // `parts` is what the damage roll says of itself, which makes its words.
-export function serverBlow(scene: SwingScene, record: AttackRecord, ask: DamageAsk, hitOutcome: RollResult, visibility: RollVisibility, parts: WordedParts, notes: string[]): Record<string, unknown> {
+export function serverBlow(scene: SwingScene, record: AttackRecord, asked: DamageAsk, hitOutcome: RollResult, visibility: RollVisibility, parts: WordedParts, notes: string[]): Record<string, unknown> {
   const { campaign, turn, sheet } = scene;
-  const outcome = throwDamage(ask, sheet.name, notes);
+  const thrown = throwDamage(asked, sheet.name, notes);
+  // What a seat with no card adds now the damage is known (hit-settle.ts).
+  const extra = settleHitExtra(campaign, { ...record, attackerId: record.attackerId ?? sheet.id }, scene.enemy.id, asked, hitOutcome, thrown);
+  if (extra) {
+    notes.push(extra.note);
+  }
+  const { outcome, ask } = extra ?? { outcome: thrown, ask: asked };
   const damageRoll = recordRoll({
     campaignId: campaign.id,
     characterId: sheet.id,
