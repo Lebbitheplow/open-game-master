@@ -41,7 +41,7 @@ import { publishPersisted, publishWithSeq } from "@/lib/events";
 import type { EquipmentItem } from "@/lib/schemas/sheet";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
-import { lawFor } from "@/lib/world/ruler";
+import { lawFor } from "@/lib/world/law";
 
 // A pact's plan going off (issue 503 Phases 5 and 7): its harmless sabotage
 // first, through real rules (theft moves inventory, a false trail costs a
@@ -156,7 +156,7 @@ export function firePact(campaign: Campaign, turnId: string, stale: Pact, where:
   // members on the party where they stand; anything else leaves.
   const striking = pact.plan === "strike" && where === "fight" && setting === "turn" && Boolean(getActiveEncounter(campaign.id));
   // A pact that denounces the party goes to the law as its leader would
-  // (src/lib/world/ruler.ts lawFor): the ruler of where the leader stands,
+  // (src/lib/world/law.ts lawFor): the ruler of where the leader stands,
   // nobody when the leader will not go to that ruler, and the strongest
   // power the party has heard of where nobody has said who rules.
   const leaderNpc = leader ? companionNpcFor(leader) : null;

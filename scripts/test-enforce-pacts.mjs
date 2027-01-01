@@ -367,7 +367,7 @@ await test("denouncing moves reputation: the leader reports the party to the pow
 });
 
 // The factions design, step 2: the law a pact denounces the party to is the
-// ruler of where the party stands (src/lib/world/ruler.ts lawFor), as it is
+// ruler of where the party stands (src/lib/world/law.ts lawFor), as it is
 // for a lone companion at her breaking point.
 async function denounceUnder({ rulerPower }) {
   const t = await table({ thorne: { class: "cleric" } });

@@ -37,6 +37,7 @@ import { EditingNotice, LastEdited } from "@/app/workshop/coauthors/EditingNotic
 import { readWrite } from "@/lib/load-state";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { linksWith } from "@/lib/worldforge/group-ties";
+import { standingSaved } from "@/lib/world/standing-logic";
 import { pastYears } from "@/lib/worldforge/formerly";
 import { worldHandoutOf } from "@/lib/book/card-logic";
 import { HandoutDialog } from "@/app/workshop/print/HandoutDialog";
@@ -78,6 +79,19 @@ const TABLE_WORDS: Record<string, string> = {
   subjectByHomeland: "As ruler of their homeland",
   subjectByHome: "As ruler of where they live",
   subjectSecret: "The world does not know whose subject",
+  // How a group stands with the others and where it is outlawed (src/lib/
+  // world/standing-logic.ts): what its ties say, and what the table works
+  // out where nobody wrote one: a war, how their people feel, a ruler's
+  // enmity.
+  allies: "Allies",
+  enemies: "Enemies",
+  secretAllies: "Secret allies",
+  secretEnemies: "Secret enemies",
+  outlawedIn: "Outlawed in",
+  outlawedUnder: "Outlawed wherever these rule",
+  welcomeIn: "Welcome in",
+  secretlyOutlawedIn: "Secretly outlawed in",
+  secretlyWelcomeIn: "Secretly welcome in",
   power: "Power",
   goal: "Goal",
   // A god the characters can worship, and the ranks a faction or a god
@@ -170,6 +184,9 @@ export function EntityPage({
   // only where there is a second realm, and only on a host that says which
   // realm a place is in.
   const offersGod = hostOffers(useCapabilities(), "godFromLore");
+  // A new tie between two groups ends the older one (the factions design,
+  // step 3), on a host that reads them as ties.
+  const endsOlderTie = hostOffers(useCapabilities(), "groupStandings");
   const offersPlaceMove = hostOffers(useCapabilities(), "placeRealmMove");
   const [movingRealm, setMovingRealm] = useState(false);
   const realms = useMemo<RealmEntry[]>(
@@ -526,7 +543,7 @@ export function EntityPage({
             link={linking === "new" ? null : linking}
             atTable={atTable}
             onCancel={() => setLinking(null)}
-            onSave={(link) => saveLinks(linksWith(doc.links, link))}
+            onSave={(link) => saveLinks(endsOlderTie ? standingSaved(linksWith(doc.links, link), link) : linksWith(doc.links, link))}
           />
         ) : null}
         {linkRows.length ? ownRows : linking === null && !told.length ? <p className="text-xs text-stone-500">{t("No links yet.")}</p> : null}

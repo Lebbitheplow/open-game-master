@@ -15,6 +15,8 @@ import { useT } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { tieKind } from "@/lib/worldforge/group-ties";
 import { cultureShape } from "@/lib/worldforge/culture-ties";
+import { isLawTie, lawOfWords } from "@/lib/world/outlaw-logic";
+import { isStandingTie, stanceOfWords } from "@/lib/world/standing-logic";
 import { isHomelandTie } from "@/lib/world/subject-logic";
 import { PAST_NOTE_MAX, PAST_WORDS_MAX, PAST_YEAR_MAX, isPast, liveWords, pastWords } from "@/lib/worldforge/formerly";
 
@@ -98,6 +100,12 @@ export function LinkEditor({
   );
   const offersFirstCulture = cultureTie && otherCultures && hostOffers(capabilities, "cultureTies");
   const homelandWords = target !== null && isHomelandTie(label, from.shelf, target.shelf);
+  // How two groups stand, and where a group is outlawed (the factions
+  // design, step 3). An older host reads these as plain words, so the notes
+  // wait for one that acts on them.
+  const offersStandings = hostOffers(capabilities, "groupStandings");
+  const standingWords = offersStandings && target !== null && isStandingTie(label, from.shelf, target.shelf);
+  const lawWords = offersStandings && target !== null && isLawTie(label, from.shelf, target.shelf);
 
   // The years and the note, each only when written, and only on a tie that
   // has ended (model.ts readLink keeps them the same way).
@@ -214,6 +222,26 @@ export function LinkEditor({
               {veracity === "believed"
                 ? t("A false belief names no ruler: the law of this place stays whoever truly rules it.")
                 : t("The ruler is the law in this place and in the places that are part of it, unless one of them names its own ruler.")}
+            </p>
+          ) : null}
+          {standingWords ? (
+            <p className="text-[11px] text-stone-500 @lg:col-span-2" data-testid="world-link-standing-note">
+              {veracity === "believed"
+                ? t("A false belief makes no ally and no enemy: it is what the world thinks, not how they stand.")
+                : stanceOfWords(label) === "ally"
+                  ? t("The game reads this: {name} counts them an ally, and they count {name} one unless this is one way. It replaces an older tie between the two, and ends if one of them besieges, takes or razes the other's place in play.", { name: from.name })
+                  : t("The game reads this: {name} counts them an enemy, and they count {name} one unless this is one way. A group is outlawed where the ruler openly counts it an enemy. It replaces an older tie between the two.", { name: from.name })}
+              {veracity === "hidden" ? <span className="block">{t("As a hidden truth the game still goes by it, but it outlaws nobody and players are not shown it. It can stand beside a known tie.")}</span> : null}
+            </p>
+          ) : null}
+          {lawWords ? (
+            <p className="text-[11px] text-stone-500 @lg:col-span-2" data-testid="world-link-law-note">
+              {veracity === "believed"
+                ? t("A false belief is no law: it changes nothing about where they are outlawed.")
+                : lawOfWords(label) === "outlawed"
+                  ? t("{name} is outlawed in this place and the places that are part of it, whatever the ruler thinks of them, up to one that names its own ruler.", { name: from.name })
+                  : t("{name} is welcome in this place and the places that are part of it, even where the ruler counts them an enemy, up to one that names its own ruler.", { name: from.name })}
+              {veracity === "hidden" ? <span className="block">{t("As a hidden truth it is a secret: the storyteller is told, players are not.")}</span> : null}
             </p>
           ) : null}
           <label className="flex items-center gap-2 text-xs text-stone-400">

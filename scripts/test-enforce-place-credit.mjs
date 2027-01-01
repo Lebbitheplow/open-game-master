@@ -101,7 +101,8 @@ await test("enemies are read from places taken and besieged and from grudges; al
   const ties = factionTies("hand", places, npcs);
   assert.deepEqual(ties.enemies.sort(), ["court", "millers"]);
   assert.deepEqual(ties.allies, ["salt"]);
-  assert.deepEqual(deltas(fallStakes({ id: "hand", name: "Iron Hand" }, ties)), { hand: -2, court: 1, millers: 1, salt: -1 });
+  const views = [...ties.enemies.map((id) => ({ id, stance: "enemy", secret: false })), ...ties.allies.map((id) => ({ id, stance: "ally", secret: false }))];
+  assert.deepEqual(deltas(fallStakes({ id: "hand", name: "Iron Hand" }, views)), { hand: -2, court: 1, millers: 1, salt: -1 });
 });
 
 // ---- at a table -------------------------------------------------------------
