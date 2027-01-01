@@ -2,6 +2,15 @@
 
 Spells and special abilities use a single effect glyph on the card, in groups and lists, and on the sheet. An ability that heals uses the same heart as Cure Wounds. The target words use the reader's units. A maneuver or a reaction can describe what happens to a target already chosen.
 
+## Card previews
+
+These browser captures use the game's card faces in a fixed preview layout. The phone view shows four Battle Master maneuvers. The desktop view adds five cleric cards.
+
+| Viewport | Day | Night |
+| --- | --- | --- |
+| 390 px | [Phone](cards-390-light.webp) | [Phone](cards-390-dark.webp) |
+| 1440 px | [Desktop](cards-1440-light.webp) | [Desktop](cards-1440-dark.webp) |
+
 ## Choosing a glyph
 
 - The spell resolver reads a spell’s own mechanics and the published spell table. Fear, Fly and Polymorph use the same fear, movement and transformation symbols as abilities. Update the exceptions in `spell-glyph-names.ts` and run `node scripts/build-spell-glyph-table.mjs` when changing a published spell.
