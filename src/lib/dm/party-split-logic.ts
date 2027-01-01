@@ -1,4 +1,4 @@
-import { GOES, leftBehind, partingSpoken, type PostLine } from "@/lib/dm/parting-words";
+import { GOES, goneAfter, leftBehind, staysAlong, type PostLine } from "@/lib/dm/parting-words";
 import { SPOKEN_SPAN, spokenAside } from "@/lib/dm/spoken-aside";
 import { LIST_REF, SINGLE_REF } from "@/lib/dm/arg-coerce";
 import { containsPhrase, textKey, words as wordsOf } from "@/lib/language/text-logic";
@@ -765,11 +765,10 @@ const ASKED = /[?？]["'”’»)\]\s]*$/u;
 // plainly goes somewhere the others do not: an act and not a line spoken, to
 // a place the players named. Whatever is unsure keeps the party together.
 //
-// The two lists below and the words of staying and going apart
-// (parting-words.ts) are English, read only at an English table and only to
-// hold a parting back: every other table is read by the reader alone, as
-// before, and by the checks that need no words (spoken only, a destination
-// nobody wrote, no destination). A miss in any of them parts nobody.
+// The two lists below and the words of parting-words.ts are English, read only
+// at an English table and only to hold a parting back: every other table is
+// read by the reader alone, as before, and by the checks that need no words
+// (spoken only, a destination nobody wrote, no destination). A miss in any of them parts nobody.
 
 // A destination that is no place: a direction, or a way through to the next
 // spot of the same scene. "Through the door", "outside", "a few steps ahead"
@@ -782,7 +781,7 @@ const NO_PLACE_WORDS = new Set(
 // Words that say the group goes, or that the speaker means to come along:
 // "Let's go home", "Take us", "we follow", "takes the lead", "wait for us".
 // Said by anyone the reading places, they make the move everyone's.
-const GROUP_GOES =
+export const GROUP_GOES =
   /\b(?:let['’]?s|let us)\s+(?:all\s+)?(?:go|get|head|move|leave|follow|be off|press on|make for|return|keep going|keep moving)\b|\b(?:take|takes|lead|leads|bring|brings|show|shows|guide|guides|get|gets|row|rows|ferry|ferries|carry|carries|walk|walks)\s+us\b|\b(?:come|comes|coming|walk|walks|go|goes)\s+with\s+us\b|\bwe(?:\s+all)?\s+(?:go|head|leave|follow|move|press on|make for|set off|set out|return|walk|ride|row|climb|cross|enter)\b|\b(?:take|takes|taking|took)\s+the\s+lead\b|\b(?:lead|leads|leading)\s+(?:the\s+)?(?:way|party|others|group|rest|them)\b|\b(?:all|everyone|everybody)\s+(?:together|go|goes|follow|follows)\b|\bnobody\s+stays\b|\bwait(?:s|ing)?\s+(?:up|for\s+(?:me|us|him|her|them|the\s+(?:others|rest)))\b/i;
 
 // The part of a quote the players wrote as an act: what is left of it once
@@ -818,15 +817,11 @@ type Placed = { id: string; name: string; way: number; to: string; quote: string
 // rest, or leaves nobody to go; one gone no further than within call of the
 // others has not left.
 //
-// `lines`: the posts, each with the hero who acts in it. One who stays is held
-// to an act as one who leaves is: a run's bard handed over some pages, or only
-// said "walk with us", and was left behind by it twice (full epic run
-// 2027-01-01). At an English table the players' own words must part them too
-// (parting-words.ts leftBehind).
+// `lines`: the posts, each with the hero who acts in it. One who stays is left
+// behind in whatever words say so, as the reader read them, but not by a line
+// spoken to somebody: a run's bard said "walk with us", and told a girl which
+// pages to read, and was left behind by it twice (full epic run 2027-01-01).
 export function parseParting(reply: string, party: readonly Named[], lines: readonly PostLine[], place: string, table: { english?: boolean } = {}): { ids: string[]; to: string } | null {
-  if (table.english && !partingSpoken(lines, party)) {
-    return null;
-  }
   const words = lines.map((line) => line.text).join("\n");
   const start = reply.indexOf("{");
   const end = reply.lastIndexOf("}");
@@ -896,11 +891,14 @@ export function parseParting(reply: string, party: readonly Named[], lines: read
     return null;
   }
   const goes = new Set(standing.filter((entry) => entry.way === followed).map((entry) => entry.id));
+  // The way somebody who goes is catching up with is no way apart.
+  const joined = new Set(table.english ? standing.filter((entry) => !goes.has(entry.id) && goneAfter(lines, party, entry.id, [...goes])).map((entry) => entry.way) : []);
   // Who only spoke has said nothing of staying, in any language.
   const apart = (entry: Placed) =>
     !goes.has(entry.id) &&
+    !joined.has(entry.way) &&
     (entry.way !== 0 || !entry.held || Boolean(entry.acted)) &&
-    (!table.english || leftBehind(lines, party, entry.id, [...goes], ways.has(entry.way)));
+    (!table.english || entry.way !== 0 || leftBehind(lines, party, entry.id, [...goes]) || !staysAlong(lines, party, entry.id, [...goes], entry.acted));
   const ids = [...new Set(standing.filter(apart).map((entry) => entry.id))];
   if (!ids.length || ids.length >= party.length) {
     return null;

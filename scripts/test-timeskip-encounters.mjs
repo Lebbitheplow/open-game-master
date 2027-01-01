@@ -45,7 +45,7 @@ await test("a long rest whose night rolls an encounter says so in its result; a 
   assert.equal(found.left, "7 hours");
   assert.deepEqual(found.rested, []);
   assert.equal(world.sheet(hero.id).currentHp, 5, "a broken rest healed");
-  assert.match(told(), /The party's rest is broken after 1 hour, with 7 hours of it left: \S.*\. It is now/);
+  assert.match(told(), /The party's rest is broken after 1 hour, with 7 hours of it left\. Something finds them: \S.*\. It is now/);
   assert.ok(told().includes(found.foundThem) && found.disturbed.includes(found.foundThem), "the table and the storyteller read the same thing");
 });
 

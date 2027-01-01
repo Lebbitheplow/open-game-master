@@ -1,26 +1,17 @@
 import { says, spokenAside } from "@/lib/dm/spoken-aside";
 
-// Whether the players' own posts speak of the party parting (full epic run
-// 2027-01-01). Two rules lean on it, both at an English table only:
+// What the players' own posts say of the party parting, in plain English (full
+// epic run 2027-01-01). Two rules lean on it, both at an English table only:
 //
-//   - the reader that tells who parts (party-split-logic.ts partingReading) is
-//     asked only when a post speaks of staying, going alone or a second place.
-//     It was asked before every round of play, 108 times in three acts, held
-//     each of those rounds up for eleven seconds, and nobody had parted in
-//     any of them;
-//   - what it answers leaves a hero behind only on words like these. It took
-//     "Here are the pages, I hold them dry" and "Walk with us" for two heroes
-//     staying behind while their friends went on, and the party was apart on
-//     the record for rounds of play that had everybody side by side.
+//   - a round whose posts speak of staying, going alone or a second place asks
+//     the reader that tells who parts before the storyteller writes. Any other
+//     asks it where its answer first matters (parting-ask-logic.ts), so words
+//     missing here cost no parting;
+//   - a hero the reader has staying behind is not left there by a line spoken
+//     to somebody, or against their own post, which comes along.
 //
-// The ruling both follow: the party stays together unless a player's own
-// words say their hero stays or goes elsewhere. Any doubt means together, and
-// a word spoken to someone is never a wish to stay, so what is said aloud is
-// set aside before anything is read. A miss costs little: the storyteller's
-// own move_party still parts whoever it names.
-//
-// The words are English. A table in another language is asked every round, as
-// before, and its answers are held to the checks that need no words.
+// A word spoken to someone is never a wish to stay, so what is said aloud is
+// set aside before anything is read.
 //
 // Pure.
 
@@ -59,9 +50,17 @@ function setsApart(acts: string, others: readonly Named[]): boolean {
   });
 }
 
-// A hero whose own post comes along is nobody left behind, whatever another's
-// post says of them.
-const COMES_ALONG = /\b(?:follow|follows|following|(?:come|comes|go|goes)\s+(?:too|along|with\s+(?:him|her|them|you))|after\s+(?:him|her|them)|(?:catch|catches)\s+up)\b/i;
+// A hero whose own post comes along with one who goes is nobody left behind,
+// whatever another's post says of them. Looking after someone, or following
+// with the eyes, is no coming along.
+function comesAlong(acts: string, goers: readonly Named[], others: readonly string[] = ["him", "her", "them"]): boolean {
+  const names = goers.map((goer) => goer.name.trim().split(/\s+/)[0]?.replace(/[^\p{L}\p{N}'’-]/gu, "") ?? "").filter((name) => name.length >= 2);
+  const whom = `(?:${[...others, ...names].join("|")})(?![\\p{L}'’-])`;
+  if (!names.length) {
+    return false;
+  }
+  return says(acts, new RegExp(`\\b(?:(?:follow|follows|following)\\s+(?:on\\s+)?(?:behind\\s+|after\\s+)?${whom}|(?:come|comes|go|goes|walk|walks)\\s+(?:(?:along\\s+)?with\\s+${whom}|(?:too|along)\\b)|(?:go|goes|down|up|on|in|out)\\s+after\\s+${whom}|(?:catch|catches)\\s+up\\s+(?:with|to)\\s+${whom})`, "iu"));
+}
 
 // A word of setting off with the place right after it, up to where the place's
 // name ends: "I head back to the temple", "make for the docks".
@@ -80,10 +79,11 @@ function destinations(acts: string): string[][] {
     .filter((place) => place.length > 0);
 }
 
+const among = (party: readonly Named[], ids: readonly string[]) => party.filter((sheet) => ids.includes(sheet.id));
 const ownActs = (lines: readonly PostLine[], id: string) => spokenAside(lines.filter((line) => line.id === id).map((line) => line.text).join("\n"));
 
 // Two heroes whose posts set off for places with no word in common.
-export function goTwoWays(lines: readonly PostLine[], one: string, other: string): boolean {
+function goTwoWays(lines: readonly PostLine[], one: string, other: string): boolean {
   const [here, there] = [destinations(ownActs(lines, one)), destinations(ownActs(lines, other))];
   return here.length > 0 && there.length > 0 && here.every((place) => there.every((second) => !place.some((word) => second.includes(word))));
 }
@@ -103,20 +103,30 @@ export function partingSpoken(lines: readonly PostLine[], party: readonly Named[
   );
 }
 
-// Whether the players' words leave this hero where they are while `goers`
-// go: their own post stays, or a goer's post goes apart from the rest and
-// theirs does not come along. `elsewhere`: the reading sends them another way
-// of their own, which takes a place of their own too.
-export function leftBehind(lines: readonly PostLine[], party: readonly Named[], id: string, goers: readonly string[], elsewhere: boolean): boolean {
+// Whether the players' words leave this hero where they are while `goers` go:
+// their own post stays, or a goer's goes apart from the rest and theirs does
+// not come along.
+export function leftBehind(lines: readonly PostLine[], party: readonly Named[], id: string, goers: readonly string[]): boolean {
   const own = ownActs(lines, id);
-  if (elsewhere && goers.some((goer) => goTwoWays(lines, id, goer))) {
-    return true;
-  }
-  if (!elsewhere && staysBehind(own)) {
-    return true;
-  }
-  if (COMES_ALONG.test(own)) {
-    return false;
-  }
-  return goers.some((goer) => setsApart(ownActs(lines, goer), party.filter((sheet) => sheet.id !== goer))) || (elsewhere && setsApart(own, party.filter((sheet) => sheet.id !== id)));
+  return staysBehind(own) || (!comesAlong(own, among(party, goers)) && goers.some((goer) => setsApart(ownActs(lines, goer), party.filter((sheet) => sheet.id !== goer))));
+}
+
+// A line spoken to somebody who is none of the party, written with no marks
+// round it: "Muriella, here are Lobb's pages: you read the notation".
+function saidToAnother(quote: string, party: readonly Named[]): boolean {
+  const called = quote.trim().match(/^(\p{Lu}[\p{L}'’-]+)(?:\s+\p{Lu}[\p{L}'’-]+)?,\s+(?!I\b)/u)?.[1].toLowerCase();
+  return Boolean(called) && /\byou(?:r|rs|rself)?\b/i.test(quote) && !party.some((sheet) => sheet.name.toLowerCase().split(/\s+/).includes(called ?? ""));
+}
+
+// Whether the reader's words for a hero who stays are none: only spoken to
+// somebody, or set against a post of their own that comes along.
+export function staysAlong(lines: readonly PostLine[], party: readonly Named[], id: string, goers: readonly string[], quote: string): boolean {
+  return saidToAnother(quote, party) || comesAlong(ownActs(lines, id), among(party, goers));
+}
+
+// Whether one of those who go is on the way to this hero, by name: "I take my
+// candle east up the spring run and catch up with Fen" was read as leaving
+// Fen behind (the same run). A hero whose own post stays is left all the same.
+export function goneAfter(lines: readonly PostLine[], party: readonly Named[], id: string, goers: readonly string[]): boolean {
+  return !staysBehind(ownActs(lines, id)) && goers.some((goer) => comesAlong(ownActs(lines, goer), among(party, [id]), []));
 }

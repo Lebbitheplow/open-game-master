@@ -7,6 +7,7 @@ import { register } from "node:module";
 register("./lib/register-alias.mjs", import.meta.url);
 
 const { partingSpoken } = await import("../src/lib/dm/parting-words.ts");
+const { partingAsk } = await import("../src/lib/dm/parting-ask-logic.ts");
 const {
   awayIdsOf,
   cutDue,
@@ -588,7 +589,7 @@ test("the real partings still part: an act, a place the players named, and nobod
   assert.deepEqual(parseParting(reading([kael, bram]), party, [post("k", said)], "The Quay", english), { ids: ["b"], to: "The chandler's warehouse" });
   const scouting = "I scout ahead to the mill. Bram, wait here with Tovin.";
   assert.deepEqual(parseParting(reading([goes("Kael", "I scout ahead to the mill", "the mill"), stays("Bram", "Bram, wait here with Tovin"), stays("Tovin", "Bram, wait here with Tovin")]), party, [post("k", scouting)], "The Quay", english), { ids: ["b", "t"], to: "The mill" });
-  const errands = [post("k", "I head to the temple to ask about the curse."), post("b", "Then I will go down to the docks and find the smuggler. Tovin comes with me.")];
+  const errands = [post("k", "I head to the temple to ask about the curse. Then I will go down to the docks and find the smuggler. Tovin comes with me.")];
   assert.deepEqual(parseParting(reading([goes("Kael", "I head to the temple", "the temple"), goes("Bram", "go down to the docks", "the docks", { way: 2 }), goes("Tovin", "Tovin comes with me", "the docks", { way: 2 })]), party, errands, "The Inn", english), { ids: ["k"], to: "The docks" });
   // One who only stands somewhere new, with no word of going, has not left.
   const stance = "Kael stands in the doorway of the mill. Bram stays on the quay.";
@@ -599,8 +600,8 @@ test("the real partings still part: an act, a place the players named, and nobod
   const outside = "Kael goes outside. Bram stays on the quay.";
   assert.equal(parseParting(reading([goes("Kael", "Kael goes outside", "outside"), bram]), party, [post("k", outside)], "The Quay", english), null);
   // Of two ways, one that fails the checks is dropped and the other stands.
-  const mixed = [post("k", "Kael walks to the temple."), post("b", `"Let me see the docks."`), post("t", "Tovin stays on the quay.")];
-  assert.deepEqual(parseParting(reading([goes("Kael", "Kael walks to the temple", "the temple"), goes("Bram", "Let me see the docks", "the docks", { way: 2 }), stays("Tovin", "Tovin stays on the quay")]), party, mixed, "The Quay", english), { ids: ["t"], to: "The temple" });
+  const mixed = [post("k", `Kael walks to the temple. Bram says "Let me see the docks" and stays on the quay.`)];
+  assert.deepEqual(parseParting(reading([goes("Kael", "Kael walks to the temple", "the temple"), goes("Bram", "Let me see the docks", "the docks", { way: 2 }), stays("Tovin", "stays on the quay")]), party, mixed, "The Quay", english), { ids: ["t"], to: "The temple" });
 });
 
 // The two partings of the epic run of 2027-01-01, both wrong, as the reader
@@ -640,7 +641,47 @@ test("a hero who hands over pages, or only says 'walk with us', has not stayed b
   assert.deepEqual(parseParting(kept, run, stays, "The Low-Water Gap", { english: true })?.ids, ["j"]);
 });
 
-test("the reader is asked only when a post speaks of staying, going alone or a second place", () => {
+// A parting the reader finds stands in any words: no list of ours has to know
+// them. Main parted each of these, and so does this.
+test("a parting said in words no list knows still parts", () => {
+  const english = { english: true };
+  const goesTo = goes("Kael", "I walk to the custom-house", "the custom-house");
+  const ids = (who, lines) => parseParting(reading([goesTo, ...who]), party, lines, "The Quay", english)?.ids ?? null;
+  const walks = "I walk to the custom-house.";
+  for (const words of ["Bram minds the boat.", "The boat is Bram's to look after.", "Bram has a net to mend."]) {
+    assert.deepEqual(ids([stays("Bram", words)], [post("k", `${walks} ${words}`)]), ["b"], words);
+  }
+  for (const words of ["I mend the net.", "I keep the kettle on and my eye on the tide.", "You go. I mind the boat.", "Kael, you go, I mind the boat.", "Meanwhile, I keep you covered from the mast.", "I look after her and the boat.", "I follow with my eyes until he turns the corner."]) {
+    assert.deepEqual(ids([stays("Bram", words)], [post("k", walks), post("b", words)]), ["b"], words);
+  }
+  // Two who go one way, and one busy in words of his own.
+  assert.deepEqual(ids([goes("Tovin", "I go with Kael", "the custom-house"), stays("Bram", "I tar the seams.")], [post("k", walks), post("t", "I go with Kael."), post("b", "I tar the seams.")]), ["b"]);
+});
+
+// The same run, one room on: three went ahead, and the fourth said he would
+// catch up. The reader had them at the spring, and him leaving them.
+test("one who goes after the others by name has left nobody", () => {
+  const english = { english: true };
+  const run = (acts, fen) => parseParting(reading([stays("Kael", fen), stays("Bram", "I move up beside Kael"), goes("Tovin", acts, "east up the spring run")]), party, [post("k", fen), post("b", "I move up beside Kael."), post("t", `${acts}.`)], "The Spring", english)?.ids ?? null;
+  assert.equal(run("I take my candle east up the spring run and catch up with Kael", "I go on ahead slowly"), null);
+  assert.deepEqual(run("I go east up the spring run with Kael's torch", "I look at the water"), ["k", "b"]);
+  assert.deepEqual(run("I go after Kael, east up the spring run", "I wait here"), ["k", "b"], "his own post stays");
+});
+
+test("when the reader is asked: never where nobody sets off, first where the storyteller must know, and else where its answer first matters", () => {
+  const places = ["The Custom-house", "The Salted Keel"];
+  const ask = (...lines) => partingAsk(lines, run, places);
+  assert.equal(ask(post("h", "I open the black book."), post("f", "I watch the door.")), "never");
+  assert.equal(ask(post("h", "We all walk up to the old mill.")), "never");
+  assert.equal(ask(post("h", `"Go to the Custom-house!" I keep my hand on the rope.`)), "never", "only said");
+  assert.equal(ask(post("h", "I slip off alone to the chandlery.")), "first");
+  assert.equal(ask(post("h", "I walk to the custom-house."), post("f", "I mind the boat.")), "first", "a place on record, set off for");
+  assert.equal(ask(post("h", "I walk down to the chandlery."), post("f", "I mind the boat.")), "move", "words no list knows, and a place the story has not got");
+  assert.equal(ask(post("h", "I walk down the steps. The Custom-house is where the ledgers are.")), "end");
+  assert.equal(ask(...toTheGap), "move");
+});
+
+test("the words that have the reader asked first speak of staying, going alone or a second place", () => {
   const spoken = (...lines) => partingSpoken(lines, run);
   // Rounds of that run nobody needed to wait for.
   assert.equal(spoken(...toTheGap), false);

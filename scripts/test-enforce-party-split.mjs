@@ -126,6 +126,63 @@ await test("a storyteller that records no move at all is put right by the server
   assert.equal(getParty(unnamed.world.campaignId).parting, null);
 });
 
+// Nobody's words are on any list here, so the storyteller starts at once. The
+// reading is made where its answer first matters, and the parting still stands.
+await test("a parting in words no list knows is read where everyone is moved, or as the turn ends, and nowhere else", async () => {
+  const words = "I walk down to the old mill.";
+  const mind = "I mind the boat.";
+  const reading = () => ({
+    who: [
+      { name: "Kael", way: 1, to: "the old mill", near: false, quote: words },
+      { name: "Bram", way: 0, to: "", near: false, quote: mind },
+      { name: "Mira", way: 0, to: "", near: false, quote: "I help Bram." },
+      { name: "Tovin", way: 0, to: "", near: false, quote: "I splice a rope." },
+    ],
+    done: true,
+  });
+  const posts = (run) => {
+    run.world.say("player", mind, run.bram);
+    run.world.say("player", "I help Bram.", run.mira);
+    run.world.say("player", "I splice a rope.", run.tovin);
+  };
+  // A place the story has not got: asked when the storyteller moves everyone.
+  const moved = await table({ split: false });
+  posts(moved);
+  model.script([
+    reply({ calls: [call("move_party", { name: "The Old Mill", layoutDescription: "A leaning mill by a dry race." })] }),
+    reply({ text: "Kael slips through the mill's broken door." }),
+    reply({ text: "On the quay the rope comes together." }),
+  ]);
+  model.parting([reading()]);
+  await model.turn(moved.world, words, moved.kael.id, moved.kael.userId);
+  assert.equal(model.partingRequests.length, 1, "one read, at the move");
+  assert.doesNotMatch(prompt(model.requests[0]), /parts ways/, "the storyteller did not wait for it");
+  assert.ok(moved.lines("system").some((message) => message.content === "The party splits up: Kael goes to The Old Mill, and Mira, Bram and Tovin stay at The Docks."));
+  await settleQueue(moved.world.campaignId);
+  // No move in the whole turn, and a place on record was named: read at the end.
+  const told = await table({ split: false });
+  await told.move({ name: "The Old Mill", layoutDescription: "A leaning mill by a dry race." });
+  await told.move({ name: "The Docks" });
+  posts(told);
+  const later = "I walk down the steps. The old mill has to be looked at.";
+  model.script([reply({ text: "Kael slips off along the dry race toward the mill." }), reply({ text: "On the quay the rope comes together." })]);
+  const late = reading();
+  late.who[0].quote = later;
+  model.parting([late]);
+  await model.turn(told.world, later, told.kael.id, told.kael.userId);
+  assert.equal(model.partingRequests.length, 1, "one read, as the turn ended");
+  assert.ok(told.lines("system").some((message) => message.content === "The party splits up: Kael goes to The Old Mill, and Mira, Bram and Tovin stay at The Docks."));
+  await settleQueue(told.world.campaignId);
+  // A round nobody is moved in asks for nothing at all.
+  const quiet = await table({ split: false });
+  posts(quiet);
+  model.parting([]);
+  model.script([reply({ text: "Kael looks over the steps." })]);
+  await model.turn(quiet.world, "I walk down the steps and look at the water.", quiet.kael.id, quiet.kael.userId);
+  assert.equal(model.partingRequests.length, 0);
+  assert.deepEqual(quiet.away(), []);
+});
+
 // Arc run 2026-12-26: the reader answered "through the door" for a hero who
 // stood in front of one, the server moved her there by itself, and a place
 // called "Through the door" stood on the map and in the export from then on.

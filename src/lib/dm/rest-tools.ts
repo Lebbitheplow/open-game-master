@@ -540,7 +540,7 @@ function breakOffRest(campaign: Campaign, sheets: CharacterSheet[], minutes: num
   refreshSky(campaign.id, { before, minutes: moved.minutes });
   const now = describeInstant(moved.clock.calendar, moved.clock.instant);
   const what = whatFinds(campaign.id, "rest");
-  tableNote(campaign, `The party's rest is broken after ${describeDuration(after)}, with ${left} of it left: ${what}. It is now ${now}.`, "rest-long");
+  tableNote(campaign, `The party's rest is broken after ${describeDuration(after)}, with ${left} of it left. Something finds them: ${what}. It is now ${now}.`, "rest-long");
   return {
     ok: true,
     kind: "long",

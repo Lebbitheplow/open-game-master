@@ -64,6 +64,7 @@ const REGISTRY = {
   "stopped-journey.ts:asked": { kind: "ruling", what: "\"A restart forgets the question, and it is asked once more.\" What is left of the journey is on the clock." },
   "march-place.ts:cameThisTurn": { kind: "plumbing", what: "where the running turn's own move came from; a restart gives the turn up" },
   "party-split.ts:leftThisTurn": { kind: "plumbing", what: "who the running turn's own move left behind; a restart gives the turn up" },
+  "party-split.ts:unread": { kind: "plumbing", what: "the running turn's posts whose parting is not read yet; a restart gives the turn up" },
   "posted-light.ts:litFromPosts": { kind: "plumbing", what: "the lights the running turn's posts lit; the light itself is on the sheet" },
   "world-tools.ts:marchesAsked": { kind: "ruling", what: "\"A restart forgets the question, and it is asked once more.\"" },
   "journey-casts.ts:heldIn": { kind: "ruling", what: "\"A restart forgets it, and a casting is held once more, which costs the turn one call.\"" },

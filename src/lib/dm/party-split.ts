@@ -16,7 +16,7 @@ import { departureNote, departureOpenings } from "@/lib/dm/departure";
 import { currentTurnId } from "@/lib/dm/job-control";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { fightingParty } from "@/lib/dm/party-budget";
-import { partingSpoken } from "@/lib/dm/parting-words";
+import { partingAsk, type PartingAsk } from "@/lib/dm/parting-ask-logic";
 import { comingTo, groupsComingTo } from "@/lib/dm/party-rejoin-logic";
 import { oneSceneMove, type OneScene } from "@/lib/dm/same-site";
 import {
@@ -154,6 +154,16 @@ export function noteWalk(campaignId: string, from: string) {
 
 type PartingReader = (messages: { role: "system" | "user"; content: string }[]) => Promise<string | null>;
 
+// Every name on record of a place the story has, but for the one at hand.
+function namesElsewhere(campaignId: string, here: string): { name: string; place: string }[] {
+  return listLocations(campaignId)
+    .filter((location) => !samePlaceName(location.name, here) && !isUnnamedPlace(location.name))
+    .flatMap((location) => [location.name, ...location.aliases].map((name) => ({ name, place: location.name })))
+    .filter((entry) => textKey(entry.name) !== "");
+}
+
+const placesElsewhere = (campaignId: string) => namesElsewhere(campaignId, getCurrentLocation(campaignId)?.name ?? "").map((entry) => entry.name);
+
 // The place on record that the players' word for where they go names, by the
 // name the record has it under, or "". The server only ever moves the scene
 // by itself to a place the story already has: a table's reader once answered
@@ -166,10 +176,8 @@ function placeOnRecord(campaignId: string, to: string, here: string): string {
   if (!to) {
     return "";
   }
-  const names = listLocations(campaignId)
-    .filter((location) => !samePlaceName(location.name, here) && !isUnnamedPlace(location.name))
-    .flatMap((location) => [location.name, ...location.aliases].map((name) => ({ name, place: location.name })))
-    .filter((entry) => textKey(entry.name) && containsPhrase(to, entry.name))
+  const names = namesElsewhere(campaignId, here)
+    .filter((entry) => containsPhrase(to, entry.name))
     .sort((a, b) => textKey(b.name).length - textKey(a.name).length);
   return names[0]?.place ?? "";
 }
@@ -180,23 +188,22 @@ function placeOnRecord(campaignId: string, to: string, here: string): string {
 // table's outcome check on, the built-in storyteller (a connected agent
 // program names who goes itself, and a read through it would start a
 // program), no fight, two or more of the party in the scene, and a move in
-// the lines this turn answers that is not only speech and, at an English
-// table, speaks of a parting at all. A read that fails finds nothing, so it
-// never stops play.
-export async function readParting(
-  campaign: Campaign,
-  history: readonly CampaignMessage[],
-  read: PartingReader = async (messages) => {
+// the lines this turn answers that is not only speech. At an English table it
+// waits until its answer can matter (parting-ask-logic.ts). A read that fails
+// finds nothing, so it never stops play.
+const askPartingReader =
+  (campaign: Campaign): PartingReader =>
+  async (messages) => {
     const reply = await askReader(campaign.settings, messages, { task: "party_split" });
     return reply === null ? null : stripReasoningArtifacts(reply);
-  },
-): Promise<void> {
-  const before = getParty(campaign.id);
-  const clear = () => {
-    if (before.parting) {
-      updateParty(campaign.id, (current) => ({ ...current, parting: null }));
-    }
   };
+
+// The posts of the running turn whose reading waits, and for what. A restart
+// gives the turn up, and its reading with it.
+const unread = new Map<string, { lines: readonly CampaignMessage[]; ask: PartingAsk }>();
+
+export async function readParting(campaign: Campaign, history: readonly CampaignMessage[], read: PartingReader = askPartingReader(campaign)): Promise<void> {
+  clearParting(campaign.id);
   const lines = unanswered(history);
   if (
     !campaign.gameSettings.narrationGuard ||
@@ -204,29 +211,60 @@ export async function readParting(
     !lines.some((line) => !saidAloud(line.content)) ||
     getActiveEncounter(campaign.id)
   ) {
-    return clear();
+    return;
   }
-  const sheets = listSheets(campaign.id);
-  const present = inScene(before.away, members(campaign, sheets));
+  const present = inScene(getParty(campaign.id).away, members(campaign));
   if (present.length < 2) {
-    return clear();
+    return;
+  }
+  if (isEnglish(campaign)) {
+    const ask = partingAsk(lines.map((line) => ({ id: line.characterId, text: line.content })), present, placesElsewhere(campaign.id));
+    if (ask !== "first") {
+      if (ask !== "never") {
+        unread.set(campaign.id, { lines, ask });
+      }
+      return;
+    }
+  }
+  await readLines(campaign, lines, read);
+}
+
+async function readLines(campaign: Campaign, lines: readonly CampaignMessage[], read: PartingReader) {
+  const sheets = listSheets(campaign.id);
+  const present = inScene(getParty(campaign.id).away, members(campaign, sheets));
+  if (present.length < 2 || getActiveEncounter(campaign.id)) {
+    return;
   }
   const place = getCurrentLocation(campaign.id)?.name ?? "";
-  const english = isEnglish(campaign);
   const posts = lines.map((line) => ({ id: line.characterId, text: line.content }));
-  // Nobody's post speaks of staying, going alone or a second place: there is
-  // nothing to ask, and the round does not wait for the answer
-  // (parting-words.ts).
-  if (english && !partingSpoken(posts, present)) {
-    return clear();
-  }
   const words = lines.map((line) => `[${sheets.find((sheet) => sheet.id === line.characterId)?.name ?? "Unknown"}] ${line.content.slice(0, 600)}`);
   const reply = await read(partingReading({ party: present.map((sheet) => sheet.name), place, words }));
-  const found = reply === null ? null : parseParting(reply, present, posts, place, { english });
-  if (!found) {
-    return clear();
+  const found = reply === null ? null : parseParting(reply, present, posts, place, { english: isEnglish(campaign) });
+  if (found) {
+    updateParty(campaign.id, (current) => ({ ...current, parting: { ids: found.ids, to: placeOnRecord(campaign.id, found.to, place), at: lines.at(-1)?.seq ?? 0 } }));
   }
-  updateParty(campaign.id, (current) => ({ ...current, parting: { ids: found.ids, to: placeOnRecord(campaign.id, found.to, place), at: lines.at(-1)?.seq ?? 0 } }));
+}
+
+// The reading that waited, before a move of the storyteller's that names
+// nobody: it takes only those the players' words send (whoGoes).
+export async function readPartingForMove(campaign: Campaign, moves: readonly Record<string, unknown>[], read: PartingReader = askPartingReader(campaign)): Promise<void> {
+  const waiting = unread.get(campaign.id);
+  const here = getCurrentLocation(campaign.id)?.name ?? "";
+  const everyone = moves.some((args) => !(Array.isArray(args.characterIds) && args.characterIds.length) && typeof args.name === "string" && !samePlaceName(args.name, here));
+  if (waiting && everyone) {
+    unread.delete(campaign.id);
+    await readLines(campaign, waiting.lines, read);
+  }
+}
+
+// And once the passage is written with no move: the players may have named a
+// place on record, where the server takes those who go (partingOwed).
+export async function readPartingAtEnd(campaign: Campaign, read: PartingReader = askPartingReader(campaign)): Promise<void> {
+  const waiting = unread.get(campaign.id);
+  if (waiting?.ask === "end") {
+    unread.delete(campaign.id);
+    await readLines(campaign, waiting.lines, read);
+  }
 }
 
 // What the read found for the turn that is running, while it still holds:
@@ -245,6 +283,7 @@ function partingNow(campaign: Campaign, sheets?: CharacterSheet[]): { stays: Cha
 
 // The read is spent: applied by a move, or the turn it was read for is over.
 export function clearParting(campaignId: string) {
+  unread.delete(campaignId);
   if (getParty(campaignId).parting) {
     updateParty(campaignId, (current) => ({ ...current, parting: null }));
   }
