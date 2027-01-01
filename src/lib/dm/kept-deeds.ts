@@ -41,8 +41,31 @@ export function keptLines(campaignId: string, characterId: string): CampaignMess
   }
   const messages = listRecentMessages(campaignId, LOOK_BACK);
   const budget = encounter.turnBudget?.ownerId === characterId ? encounter.turnBudget : null;
-  const told = messages.slice(messages.findLastIndex((message) => ids.includes(message.id)) + 1).some(isNarration);
-  return told && !untouched(budget) ? [] : messages.filter((message) => ids.includes(message.id));
+  const lines = messages.filter((message) => ids.includes(message.id));
+  const told = after(messages, lines).some(isNarration);
+  // Cards played and nothing else said: a potion's bonus action leaves the
+  // plan where it was, and only the action it needed being gone ends it.
+  const since = saidAfter(messages, characterId, lines);
+  const spent = since.length && since.every((line) => line.intent?.card) ? Boolean(budget?.actionUsed || budget?.attacksMade) : !untouched(budget);
+  return told && spent ? [] : lines;
+}
+
+const after = (messages: CampaignMessage[], lines: readonly Pick<CampaignMessage, "id">[]) =>
+  messages.slice(messages.findLastIndex((message) => lines.some((line) => line.id === message.id)) + 1);
+
+// What the hero's player has put in since those lines, cards included. A
+// reaction answers somebody else's turn, and a card handed back never was.
+const saidAfter = (messages: CampaignMessage[], characterId: string, lines: readonly Pick<CampaignMessage, "id">[]) =>
+  after(messages, lines).filter(
+    (message) => message.authorType === "player" && message.characterId === characterId && !message.content.startsWith("(ooc)") && message.intent?.card !== "reaction" && !message.cardReturned,
+  );
+
+// Whether the hero's newest line after these was a card from the Hand. A card
+// is only that card: "I stow my Longbow" had the GM also play the plan from
+// before the fight, which took the hero's action (arc run 2027-01-01). The
+// plan then waits for the player's word, and stays kept until they give it.
+export function cardSince(campaignId: string, characterId: string, lines: readonly Pick<CampaignMessage, "id">[]): boolean {
+  return Boolean(saidAfter(listRecentMessages(campaignId, LOOK_BACK), characterId, lines).at(-1)?.intent?.card);
 }
 
 // The deed as the table and the GM read it back, or null.
@@ -62,7 +85,10 @@ export function keptForTable(campaignId: string, characterId: string): string {
 }
 
 // What the GM reads as that turn comes: in end_turn's result, and in GAME
-// STATE for as long as it holds.
-export function keptForGm(name: string, deed: string): string {
+// STATE for as long as it holds. `waits`: a card was played since (cardSince).
+export function keptForGm(name: string, deed: string, waits = false): string {
+  if (waits) {
+    return `${name}'s player has played a card: do that card and no more. What they said before the fight waits for their word and has not happened, so play none of it: “${deed}”`;
+  }
   return `${name}'s player said before the fight what ${name} does with this turn: “${deed}” It has not happened yet. Play it now with its tools, unless their newer words say otherwise.`;
 }

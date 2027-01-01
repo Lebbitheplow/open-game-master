@@ -149,7 +149,7 @@ export function handleItemCall(
   // draw sent together would otherwise see the hands as they were before
   // the drop. The sheet as it stands now.
   const sheet = getSheetById(named.id) ?? named;
-  const unasked = characterCallUnasked(campaign.id, turn, rawArguments, "characterId");
+  const unasked = characterCallUnasked(campaign.id, turn, rawArguments, "characterId", false, true);
   if (unasked) {
     return unasked;
   }
