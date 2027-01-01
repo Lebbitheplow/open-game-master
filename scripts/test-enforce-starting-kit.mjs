@@ -260,6 +260,12 @@ await test("each of ODM's setting classes starts with a small fixed kit of its o
     const weapons = items.map((item) => matchWeapon(item)).filter(Boolean);
     assert.ok(weapons.length >= 1, `${klass.id} starts unarmed`);
     for (const weapon of weapons) {
+      // The scavenger's crowbar is an improvised weapon, which Improvised
+      // Weapon Mastery covers and no weapon training does.
+      if (weapon.category === "improvised") {
+        assert.equal(klass.id, "scavenger");
+        continue;
+      }
       assert.ok(isWeaponProficient(klass.weapons, weapon), `${klass.id}: ${weapon.name}`);
     }
     for (const armor of items.map((item) => matchArmor(item)).filter(Boolean)) {
