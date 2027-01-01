@@ -60,6 +60,8 @@ await test("A shield nobody carries costs the shield and not the attack", async 
   await turn(GHOULS, "I raise my shield and attack.", [fight("ghoul", 1), opened]);
   assert.match(notes()[0], /Bram has no shield: say so in half a sentence, and they strike with what they do carry \(Rapier\)/);
   assert.match(notes()[0], /it can only be the ghouls of your last passage/);
+  // The standing rule says the same of every missing thing, in any language.
+  assert.match(String(model.requests[0].messages[0].content), /only that does not happen, even if written as fact: say so in half a sentence, and the rest goes ahead with what they have/);
 });
 
 await test("An attack with what they carry at somebody named adds nothing to the prompt", async () => {
