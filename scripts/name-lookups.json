@@ -2559,7 +2559,7 @@
     "lib/dm/natural-onhit.ts#whole": [["key",3,"condition names and creature types compared as the engine stores them"]],
     "lib/dm/net-hold.ts#keyed": [["key",1,"a creature's conditionMeta by the condition key it was written under"]],
     "lib/dm/net-hold.ts#whole": [["key",1,"the place a ground item lies, as the party's current location stored it"],["key",1,"a ground item by its id"]],
-    "lib/dm/notice-logic.ts#partial": [["pattern",12,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
+    "lib/dm/notice-logic.ts#partial": [["pattern",12,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["pattern",4,"the English words of a light burning in the GM's own last passage, and of one put out (lightTold), read only at an English table as an extra: a hit only keeps the line \"Nothing is lit here\" from contradicting the passage, and any other table keeps that line as it was"]],
     "lib/dm/npc-advance.ts#whole": [["identity",2,"a relationship's subject by whole name (textKey)"]],
     "lib/dm/npc-agency.ts#partial": [["search",1,"an NPC named in the transcript"],["identity",2,"a subject's standing with the party, keyed by the whole name through textKey"]],
     "lib/dm/npc-agency.ts#whole": [["key",4,"two holders of one collision, by the name the collision copied: in the outcome's loop and in the filter that skips a rivalry already settled"]],

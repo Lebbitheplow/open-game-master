@@ -18,10 +18,12 @@ import { getCurrentLocation } from "@/lib/db/locations";
 import { getPreparedMap } from "@/lib/db/prepared-maps";
 import { skyMomentAt } from "@/lib/dm/sun-logic";
 import { shedLight } from "@/lib/dm/light-timers";
-import { lightSeenBy, offBoardLight, placeKindOf, skyOverPlace, type Light, type PlaceKind, type PlaceRead, type SkyOver } from "@/lib/dm/notice-logic";
+import { lightSeenBy, lightTold, offBoardLight, placeKindOf, skyOverPlace, type Light, type PlaceKind, type PlaceRead, type SkyOver } from "@/lib/dm/notice-logic";
 import { burningSource } from "@/lib/dm/carried-light-logic";
 import { elsewhereBySheet } from "@/lib/dm/party-split";
+import { listRecentMessages } from "@/lib/db/messages";
 import { listSheets } from "@/lib/db/sheets";
+import { isNarration } from "@/lib/dm/ooc-question";
 import { textKey } from "@/lib/language/text-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
@@ -86,9 +88,11 @@ export function placeLight(campaignId: string, scene?: string): { kind: PlaceKin
 // neither a light with them nor eyes for the dark lift it. The storyteller is
 // told as it writes (prompt.ts): it described a hall to a player whose check
 // to look round it then failed for the dark (player report, 2026-12-31).
+// Not while the last passage itself has a light burning there: the story and
+// its storyteller read one light, and it is the one the table was just told.
 export function heroesInTheDark(campaignId: string): string[] {
   const ambient = offBoardAmbient(campaignId);
-  return ambient === "dark" ? listSheets(campaignId).filter((sheet) => !sheet.deathSaves?.dead && sheet.currentHp > 0 && lightForSheet(ambient, sheet, campaignId) === "dark").map((sheet) => sheet.name) : [];
+  return ambient === "dark" && !lightTold(listRecentMessages(campaignId, 30).findLast(isNarration)?.content ?? "", campaignLanguage(campaignId)) ? listSheets(campaignId).filter((sheet) => !sheet.deathSaves?.dead && sheet.currentHp > 0 && lightForSheet(ambient, sheet, campaignId) === "dark").map((sheet) => sheet.name) : [];
 }
 
 // The hours of the march this very turn made, while the party is still on it:

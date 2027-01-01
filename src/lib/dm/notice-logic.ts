@@ -152,6 +152,29 @@ function saidLit(place: PlaceRead | null | undefined, language?: TableLanguage):
   return language === "english" && (place?.description ?? "").split(/(?<=[.!?;])\s+/).some((sentence) => ENGLISH_LIT.test(sentence) && !ENGLISH_LIT_DENIED.test(sentence));
 }
 
+// A light the GM's own last passage has burning: "In the torchlight four
+// ghouls lift their heads", "Avery's lamp finds two hook horrors". The sheets
+// know nothing of it where nobody used a torch, and the line for a hero in the
+// dark ("Nothing is lit here") was written over it: the next passage took the
+// light away again and the hero swung at nothing (2026-12-31). The newest word
+// of a light wins, so one that went out is out.
+const ENGLISH_LIGHT_TOLD = new RegExp(
+  `\\b(?:torch|lamp|lantern|candle|fire|brazier)[- ]?light\\b|\\b(?:campfire|bonfire|embers)\\b|(?:['’]s|\\b(?:his|her|their|your|my|the|a|an|every|each|one|two|three|of)) (?:\\w+ )?(?:lamps?|lanterns?|torch(?:es)?|candles?|braziers?)\\b`,
+  "i",
+);
+const LIGHT_WORDS = "torch(?:es)?|lamps?|lanterns?|candles?|flames?|fires?|campfire|embers|lights?";
+const ENGLISH_LIGHT_GONE = new RegExp(
+  `\\b(?:puts?|blows?|blew|snuffs?|snuffed|quenche[sd]|douse[sd]?|extinguish\\w*|smothers?|smothered|unlit|dead|no|without (?:a |any )?) ?(?:out )?(?:(?:the|his|her|their|your|my|every|last) )*(?:${LIGHT_WORDS})\\b|\\b(?:${LIGHT_WORDS})\\b[^.;]{0,20}\\b(?:out|dies|died|dead|cold|unlit|gone|quenched|doused|extinguished|(?:goes|go|went|falls|fell) dark)\\b|\\bpitch[- ]?(?:black|dark)\\b|\\bdarkness (?:swallows|closes|falls|takes)\\b`,
+  "i",
+);
+
+export function lightTold(passage: string, language?: TableLanguage): boolean {
+  if (language !== "english") {
+    return false;
+  }
+  return passage.split(/(?<=[.!?;])\s+/).reduce((lit, sentence) => (ENGLISH_LIGHT_GONE.test(sentence) ? false : lit || ENGLISH_LIGHT_TOLD.test(sentence) || ENGLISH_LIT.test(sentence)), false);
+}
+
 // The place off the board, as its scene, its prepared map and (at an English
 // table) its words settle it. No location recorded: the party is taken to be
 // under the sky. Null where nothing settles it.

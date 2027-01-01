@@ -12,9 +12,11 @@ const { tilesBetweenSides } = await import("../src/lib/battlemap/generate.ts");
 const { buildPlayerMapView } = await import("../src/lib/battlemap/view.ts");
 const { getBattleMapForEncounter, listTokens } = await import("../src/lib/db/battle-maps.ts");
 const { endEncounter, getActiveEncounter } = await import("../src/lib/db/encounters.ts");
+const { allocateSeq } = await import("../src/lib/db/campaigns.ts");
+const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
 const { getClock, setClockInstant } = await import("../src/lib/db/clock.ts");
 const { attackSight, characterSenses } = await import("../src/lib/dm/attack-light.ts");
-const { inTheDarkWords, skyWords } = await import("../src/lib/dm/notice-logic.ts");
+const { inTheDarkWords, lightTold, skyWords } = await import("../src/lib/dm/notice-logic.ts");
 const { heroesInTheDark, lightOverParty, offBoardAmbient, rollerLight } = await import("../src/lib/dm/place-light.ts");
 const { boardAmbient } = await import("../src/lib/dm/square-light.ts");
 const { buildMapText } = await import("../src/lib/dm/turn-encounter-state.ts");
@@ -27,6 +29,7 @@ const SHOWN = /^(all|clear)$/;
 const NONE = { darkvision: 0, blindsight: 0, tremorsense: 0, truesight: 0, devilsSight: 0 };
 const setHour = (hour) => setClockInstant(world.campaignId, (Math.floor(getClock(world.campaignId).instant / 1440) + 1) * 1440 + hour * 60);
 const go = (name, scene, layoutDescription = "") => world.invoke("move_party", { name, scene, visionClear: false, layoutDescription });
+const tell = (content) => insertCampaignMessage({ campaignId: world.campaignId, seq: allocateSeq(world.campaignId), authorType: "dm", userId: null, characterId: null, content });
 const carry = (equipment) => [wren, isk].forEach((hero) => world.patch(hero.id, { equipment }));
 
 // A fight there at that hour: its board, who each hero sees by the rules and on
@@ -156,8 +159,39 @@ await test("Off the board the storyteller hears who sees nothing before it write
   assert.equal((await world.invoke("use_item", { characterId: isk.id, item: "Torch" })).ok, true);
   assert.deepEqual(heroesInTheDark(world.campaignId), []);
   assert.notEqual(rollerLight(world.campaignId, world.sheet(wren.id)), "dark");
+  // A light the last passage has burning is the table's light, lit by a tool
+  // or not: "In the torchlight four ghouls lift their heads" was followed by
+  // "Nothing is lit here", and the hero swung at nothing.
+  carry([]);
+  tell("The slab grinds shut. In the torchlight four ghouls lift their heads from a coffin.");
+  assert.deepEqual(heroesInTheDark(world.campaignId), []);
+  tell("The last torch goes out with a hiss, and the cellar is pitch black.");
+  assert.deepEqual(heroesInTheDark(world.campaignId).sort(), ["Isk", "Wren"]);
   assert.match(skyWords("outdoors", "dark", "", "dim"), /lamps, fires or lit windows give dim light here/);
   assert.match(skyWords("outdoors", "dark", "", "dark"), /^It is dark;/);
+});
+
+await test("The light a passage tells is read at its newest word, and a light put out is out.", () => {
+  for (const lit of [
+    "The gallery opens into a black cavern, water dripping somewhere. Avery's lamp finds two hook horrors on the far side.",
+    "Cora's lantern shows the gallery for thirty feet and no more.",
+    "The raiders are asleep around the embers.",
+    "Avery holds the lantern up against the dark, and something cold moves past its light.",
+    "The lamp burns with a steady light.",
+    "Torches gutter in their brackets along the wall.",
+    "The passage opens on a cavern so wide that the lamplight finds no far wall.",
+  ]) assert.equal(lightTold(lit, "english"), true, lit);
+  for (const dark of [
+    "The stairs go down into the black. Something drips.",
+    "The last torch goes out with a hiss, and the cellar is pitch black.",
+    "In the torchlight the ghouls rise. Then the torch dies.",
+    "Bram blows out the candle.",
+    "The lanterns go dark one by one.",
+    "An unlit lantern hangs on a hook.",
+    "There is no light here at all.",
+    "Her face lights up.",
+  ]) assert.equal(lightTold(dark, "english"), false, dark);
+  assert.equal(lightTold("Im Fackelschein heben vier Ghule den Kopf.", "german"), false);
 });
 
 world.close();
