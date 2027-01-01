@@ -106,7 +106,8 @@ export const READING_KINDS = ["spell", "monster", "feat", "race", "class", "back
 //      Imprisonment (its five prisons as choices), Foresight, Greater
 //      Restoration, Holy Aura, Pass without Trace, Water Breathing, Water
 //      Walk and Wind Walk, and Glibness, which had no row.
-export const READER_REVISION = 18;
+// 19: Compelled Duel reads as a Wisdom save that goads its creature.
+export const READER_REVISION = 19;
 export type ReadingKind = (typeof READING_KINDS)[number];
 export type ReadingSource = "hand-written" | "parsed" | "missing";
 

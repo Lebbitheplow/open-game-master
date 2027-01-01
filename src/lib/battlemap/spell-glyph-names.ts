@@ -38,7 +38,7 @@ export const SPELL_GLYPH_NAMES: Partial<Record<SpellGlyph, string[]>> = {
     "Snowball Swarm",
   ],
   debuff: [
-    "Cause Fear", "Charm Monster", "Color Spray", "Compelled Duel", "Compulsion", "Control Winds",
+    "Cause Fear", "Charm Monster", "Color Spray", "Compulsion", "Control Winds",
     "Crown of Madness", "Darkness", "Divine Word", "Draconic Mischief", "Earthbind", "Elemental Bane",
     "Enemies Abound", "Ensnaring Strike", "Enthrall", "Forcecage", "Grasping Vine", "Gust", "Gust of Wind",
     "Hunter's Mark", "Illusory Dragon", "Immovable Object", "Magic Jar", "Planar Binding", "Power Word Kill",
