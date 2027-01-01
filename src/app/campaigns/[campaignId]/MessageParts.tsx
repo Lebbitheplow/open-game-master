@@ -26,8 +26,7 @@ import { TURN_CHANGE_WORDS } from "@/lib/dm/turn-rows-logic";
 import { contentName, partyIdentityName } from "@/lib/content/names";
 import { playerFaces } from "@/lib/speaker-faces";
 import { translateMoveLine } from "@/lib/battlemap/move-note-words";
-import { fightClauses, fightLine } from "@/lib/i18n/fight-lines";
-import { pactLine, storyClauses, storyLine } from "@/lib/i18n/story-lines";
+import { fightClauses, fightLine, pactLine, storyClauses, storyLine } from "@/lib/i18n/line-readers";
 import {
   ADVENTURE_BEGINS_NOTE,
   haltedTurnPrefix,

@@ -14,6 +14,8 @@ register("./lib/register-jsx.mjs", import.meta.url);
 const LOCALES = ["fr", "es", "de", "zh", "tr", "ru"];
 // The name tables come with each language's catalog.
 for (const code of LOCALES) await import(`../src/lib/i18n/${code}-catalog.ts`);
+// And so do the readers of the engine's notes (line-readers.ts).
+await import("../src/lib/i18n/line-readers-install.ts");
 
 const { zoneName, zoneLabel, stageRowLabel, stageRowNote, SILENCE_NOTE } = await import("../src/lib/battlemap/zone-words.ts");
 const { translateZoneNote } = await import("../src/lib/battlemap/zone-note-words.ts");

@@ -18,6 +18,7 @@ export async function register() {
     await import("@/lib/i18n/zh-catalog");
     await import("@/lib/i18n/tr-catalog");
     await import("@/lib/i18n/ru-catalog");
+    await import("@/lib/i18n/line-readers-install");
 
     // What a world move or import cut short by a restart left on the disk
     // (src/lib/ops/world-archive.ts). A swap it cut short is taken back, and
