@@ -8,7 +8,7 @@
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { QUOTE } from "./quote-logic.ts";
 import { closingQuestion } from "./narration-tidy-logic.ts";
-import { textKey } from "../language/text-logic.ts";
+import { tableLowerCase, textKey } from "../language/text-logic.ts";
 
 // A habit is told by three of the last four replies: a table hears it by the
 // third, and one reply without it does not end it.
@@ -38,7 +38,7 @@ const WORN_CONTENT = 2;
 const WORN_TOLD = 3;
 const CLAUSE = /[^.!?;:,()\n\u2014\u2013]+/gu;
 
-export function wornPhrases(narrations: readonly string[], stopWords: ReadonlySet<string>): string[] {
+export function wornPhrases(narrations: readonly string[], language: TableLanguage, stopWords: ReadonlySet<string>): string[] {
   const told = new Map<string, number>();
   const recent = narrations.slice(-WORN_WINDOW).map(bare);
   for (const text of recent) {
@@ -52,7 +52,7 @@ export function wornPhrases(narrations: readonly string[], stopWords: ReadonlySe
           if (named.slice(from, from + size).some(Boolean)) {
             break;
           }
-          const phrase = words.slice(from, from + size).map((word) => word.toLowerCase());
+          const phrase = words.slice(from, from + size).map((word) => tableLowerCase(word, language));
           if (phrase.filter((word) => !stopWords.has(word)).length >= WORN_CONTENT) {
             here.add(phrase.join(" "));
           }
@@ -125,7 +125,7 @@ function habitsOf(narrations: readonly string[], language: TableLanguage, here: 
 // player's hero. `stopWords`: the table language's (language.ts stopWordsFor).
 export function habitNote(narrations: readonly string[], language: TableLanguage, here: readonly string[] = [], stopWords: ReadonlySet<string> = new Set()): string {
   const habits = habitsOf(narrations, language, here).filter((habit) => habit.count >= HABIT);
-  const worn = stopWords.size ? wornPhrases(narrations, stopWords) : [];
+  const worn = stopWords.size ? wornPhrases(narrations, language, stopWords) : [];
   if (worn.length) {
     habits.push({ count: HABIT, note: `keep coming back to the same words: ${worn.map((phrase) => `"${phrase}"`).join(", ")}. Use none of them here, nor the same picture in other words.` });
   }

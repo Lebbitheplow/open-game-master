@@ -12,6 +12,7 @@
 // contradicted.
 //
 // Pure, no "@/" imports, so a test loads it directly.
+import { textKey } from "../language/text-logic.ts";
 
 const OOC_PREFIX = "(ooc)";
 
@@ -261,14 +262,19 @@ export function oocToolRefusal(name: string): { error: string; refused: "rules" 
 // 2027-01-01, #42).
 const PERSON_TOOLS: ReadonlySet<string> = new Set(["set_npc", "npc_state"]);
 
+// Whether a question speaks of somebody or somewhere by any word of the name:
+// "the warden" is The Warden, and "Peen" is Aldous Peen.
+function speaksOf(question: string, name: string): boolean {
+  const asked = textKey(question);
+  return textKey(name).split(" ").some((word) => word.length >= 3 && word !== "the" && asked.includes(word));
+}
+
 export function personNotAskedAbout(tool: string, args: Record<string, unknown>, question: string): { error: string; refused: "rules" } | null {
   const name = [args.npc, args.name].find((value): value is string => typeof value === "string" && value.trim() !== "");
   if (!PERSON_TOOLS.has(tool) || !name || !question.trim()) {
     return null;
   }
-  const asked = question.toLowerCase();
-  const named = name.toLowerCase().split(/[^\p{L}\p{N}]+/u).some((word) => word.length >= 3 && word !== "the" && asked.includes(word));
-  return named ? null : { error: `The question does not speak of ${name}, so their record was left as it is. What happens to them belongs to the table's next turn. Answer the question.`, refused: "rules" };
+  return speaksOf(question, name) ? null : { error: `The question does not speak of ${name}, so their record was left as it is. What happens to them belongs to the table's next turn. Answer the question.`, refused: "rules" };
 }
 
 // The party is moved only for a question that says it stands somewhere else
@@ -286,9 +292,7 @@ export function placeNotAskedAbout(tool: string, args: Record<string, unknown>, 
     return null;
   }
   const place = typeof args.name === "string" ? args.name : "";
-  const words = place.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((word) => word.length >= 3 && word !== "the");
-  const names = (text: string) => words.some((word) => text.toLowerCase().includes(word));
-  const asked = english ? PLACE_IS_WRONG.test(question) || question.split(/[.!?:;,]+/).some((clause) => PARTY_STANDS.test(clause) && names(clause)) : names(question);
+  const asked = english ? PLACE_IS_WRONG.test(question) || question.split(/[.!?:;,]+/).some((clause) => PARTY_STANDS.test(clause) && speaksOf(clause, place)) : speaksOf(question, place);
   return asked ? null : { error: `The question does not say the party is anywhere else than the record has it, so nobody was moved. Going to ${place || "another place"} belongs to the table's next turn. Answer the question.`, refused: "rules" };
 }
 

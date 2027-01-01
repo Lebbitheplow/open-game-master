@@ -451,6 +451,8 @@ await test("The record of a person is changed only for a question that speaks of
   assert.equal(personNotAskedAbout("npc_state", { npc: "Aldous Peen" }, "The question: Hedda: @GM Peen is still tied up on our list, can you fix it?"), null);
   assert.equal(personNotAskedAbout("set_npc", { name: "The Warden" }, "The question: Hedda: @GM why is the warden listed as dead?"), null);
   assert.equal(personNotAskedAbout("grant_item", { name: "Crowbar" }, question), null, "only a person's record is held to this");
+  // An accent typed as a mark of its own is the same name.
+  assert.equal(personNotAskedAbout("set_npc", { name: "Dré Tólv" }, "The question: Hedda: @GM is DRE\u0301 still at the quay?"), null);
 });
 
 model.close();
