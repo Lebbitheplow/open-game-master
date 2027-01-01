@@ -18275,7 +18275,26 @@
     "{pool}: {left} of {max} left": "{pool} : {left} sur {max} restants",
     "Luck points": "Points de chance",
     "their reaction is spent": "sa réaction est dépensée",
-    "once a turn": "une fois par tour"
+    "once a turn": "une fois par tour",
+    "Recent scene": "Scène récente",
+    "Speaking": "Parle",
+    "1 bonus action": "1 action bonus",
+    "1 reaction": "1 réaction",
+    "Attacks": "Attaques",
+    "Class and level": "Classe et niveau",
+    "Current": "Actuels",
+    "Darkvision": "Vision dans le noir",
+    "Failures": "Échecs",
+    "Maximum": "Maximum",
+    "Passive Investigation": "Investigation passive",
+    "Proficiencies and languages": "Maîtrises et langues",
+    "Resources": "Ressources",
+    "Successes": "Réussites",
+    "Temporary": "Temporaires",
+    "Tick a box when its slot is spent.": "Coche une case quand son emplacement est dépensé.",
+    "Unarmed strike": "Attaque à mains nues",
+    "Unlimited": "Illimitée",
+    "{n} hr": "{n} h"
   },
   "contexts": {
     "this": {

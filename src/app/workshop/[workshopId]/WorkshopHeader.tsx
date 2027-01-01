@@ -215,7 +215,9 @@ export function WorkshopHeader({
           <CoauthorsDialog workshopId={workshop.id} title={workshop.title} open={coauthorsOpen} onOpenChange={setCoauthorsOpen} onChanged={onCoauthors} />
         </Suspense>
       ) : null}
-      <div className="flex flex-wrap gap-2">
+      {/* A PDF being read puts its progress under its button, and a row that
+          stretches its items drew every other button as tall as that. */}
+      <div className="flex flex-wrap items-start gap-2">
         <CreateButton onClick={onCreate} />
         <div data-tour="hub-import" className="flex w-fit flex-wrap items-start gap-2">
           <ImportBundleButton label={t("Import a bundle")} className={ui.btnSmall} />

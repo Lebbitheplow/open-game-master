@@ -25352,7 +25352,22 @@
     "{pool}: {left} of {max} left": "{pool}: осталось {left} из {max}",
     "Luck points": "Единицы удачи",
     "their reaction is spent": "реакция потрачена",
-    "once a turn": "раз за ход"
+    "once a turn": "раз за ход",
+    "Recent scene": "Недавняя сцена",
+    "Speaking": "Говорит",
+    "Attacks": "Атаки",
+    "Class and level": "Класс и уровень",
+    "Current": "Текущие",
+    "Darkvision": "Тёмное зрение",
+    "Failures": "Провалы",
+    "Maximum": "Максимум",
+    "Passive Investigation": "Пассивный Анализ",
+    "Proficiencies and languages": "Владения и языки",
+    "Resources": "Ресурсы",
+    "Successes": "Успехи",
+    "Temporary": "Временные",
+    "Tick a box when its slot is spent.": "Отметьте клетку, когда ячейка потрачена.",
+    "{n} hr": "{n} ч"
   },
   "contexts": {
     "Home": {

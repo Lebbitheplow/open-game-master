@@ -18,6 +18,7 @@ import {
   type LoreCheckResult,
 } from "@/lib/dm/lore-logic";
 import { useT } from "@/lib/locale";
+import { citationLabel } from "@/lib/dm/citation-words";
 
 // The lore-check flow: pick a complaint category, the server cross-checks
 // the flagged passage against its whole record (facts, chapters, verbatim
@@ -195,8 +196,7 @@ export function LoreCheckDialog({
                       className="panel rounded-md p-2 text-[11px] leading-4 text-stone-400"
                     >
                       <span className="eyebrow mr-1 rounded bg-stone-800 px-1 text-(length:--text-caps) text-amber-300/80">
-                        {citation.kind}
-                        {citation.ref ? ` ${citation.ref}` : ""}
+                        {citationLabel(t, citation)}
                       </span>
                       {citation.quote}
                     </p>

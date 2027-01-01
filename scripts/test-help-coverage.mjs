@@ -22,6 +22,8 @@ const {
   starterSpellsFor,
 } = await import("../src/lib/help/index.ts");
 const { SRD_CLASSES } = await import("../src/lib/srd/index.ts");
+const { FEATURE_EFFECTS } = await import("../src/lib/srd/feature-effects.ts");
+const { RESOURCE_DEFS } = await import("../src/lib/srd/class-resources.ts");
 const { bundledSpellSchool } = await import("../src/lib/srd/spell-facts.ts");
 const { translate } = await import("../src/lib/messages-logic.ts");
 // The help module builds its sentences for the screen; the test reads them in English.
@@ -275,6 +277,24 @@ test("a pack row's \"no\" is no: Light is neither concentration nor a ritual", (
   const light = spellSummary({ level: 0, school: "evocation", concentration: "no", ritual: "no" });
   assert.doesNotMatch(light, /concentration|ritual/);
   assert.match(spellSummary({ level: 1, school: "divination", concentration: "yes", ritual: "yes" }), /concentration · ritual/);
+});
+
+// The engine's notes on a feature are written to the GM model, and a feature
+// with no other words showed its player "Call pc_attack with smite set so the
+// server spends the slot", on the sheet's card and on the printed sheet.
+test("no class feature reads its player a note to the GM model", () => {
+  const TO_MODEL = /\b[a-z]+(?:_[a-z]+)+\b|\b(?:targetEnemyId|targetCharacterId|halfOnSave)\b|\bin variant\b|\bnever add it\b/i;
+  const names = [...FEATURE_EFFECTS.flatMap((def) => def.match), ...Object.values(RESOURCE_DEFS).map((def) => def.name)];
+  for (const { id } of SRD_CLASSES) names.push(...Object.values(classFeatures[id]?.levels ?? {}).flat().map((entry) => (typeof entry === "string" ? entry : (entry.n ?? entry.name))));
+  assert.ok(names.includes("divine smite"));
+  for (const name of new Set(names.filter(Boolean))) {
+    const text = describeFeature("", "", name);
+    assert.doesNotMatch(text ?? "", TO_MODEL, name);
+  }
+  for (const name of ["Divine Smite", "Evasion", "Ki", "Channel Divinity (2/rest)", "Extra Attack (3)", "Bardic Inspiration (d10)", "Fighting Style: Dueling", "Aura of Protection"]) {
+    const text = describeFeature("", "", name);
+    assert.ok(text && text.length > 30 && !/the server|^dueling:/i.test(text), `${name}: ${text}`);
+  }
 });
 
 console.log(`\ntest-help-coverage: ${passed} passed`);

@@ -18275,7 +18275,26 @@
     "{pool}: {left} of {max} left": "{pool}: {left} von {max} übrig",
     "Luck points": "Glückspunkte",
     "their reaction is spent": "die Reaktion ist verbraucht",
-    "once a turn": "einmal pro Zug"
+    "once a turn": "einmal pro Zug",
+    "Recent scene": "Jüngste Szene",
+    "Speaking": "Spricht",
+    "1 bonus action": "1 Bonusaktion",
+    "1 reaction": "1 Reaktion",
+    "Attacks": "Angriffe",
+    "Class and level": "Klasse und Stufe",
+    "Current": "Aktuell",
+    "Darkvision": "Dunkelsicht",
+    "Failures": "Fehlschläge",
+    "Maximum": "Maximum",
+    "Passive Investigation": "Passive Nachforschungen",
+    "Proficiencies and languages": "Übungen und Sprachen",
+    "Resources": "Ressourcen",
+    "Successes": "Erfolge",
+    "Temporary": "Temporär",
+    "Tick a box when its slot is spent.": "Kreuze ein Kästchen an, wenn der Zauberplatz verbraucht ist.",
+    "Unarmed strike": "Unbewaffneter Schlag",
+    "Unlimited": "Unbegrenzt",
+    "{n} hr": "{n} Std."
   },
   "contexts": {
     "this": {

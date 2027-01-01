@@ -17,7 +17,6 @@ import {
   replaceDmDraft,
   setDmDraftSeq,
   resetLiveStores,
-  setVoiceSpeaking,
 } from "@/app/campaigns/[campaignId]/liveStore";
 import type { CastMember } from "@/lib/dm/cast";
 import type { EncounterSummary } from "@/lib/dm/encounter-summary";
@@ -47,6 +46,7 @@ import type { WorldFact } from "@/lib/db/facts";
 import type { SideThread } from "@/lib/db/side-chat";
 import { EMPTY_AMBIENCE, type AmbienceState } from "@/lib/ambience/logic";
 import type { PlayerMapView } from "@/lib/battlemap/view";
+import { boardArrives, farewellWait, type HeldBoard } from "@/lib/battlemap/board-farewell-logic";
 import { redactFx, type FxEvent } from "@/lib/battlemap/fx-plan";
 import type { CameraEvent, HandoutShown, ScareEvent, SceneState, TitleCard } from "@/lib/scene/state";
 import type { MapPing } from "@/lib/dm/board-logic";
@@ -371,6 +371,9 @@ export type CampaignState = {
   disputes: RulingDispute[];
   // The caller's fogged battle-map projection; null outside combat.
   battleMap: PlayerMapView | null;
+  // What replaces a finished fight's board once its last effects have played
+  // (board-farewell-logic.ts); null while the board on screen is the current one.
+  heldBoard: HeldBoard | null;
   // The last person to point at the board. Ephemeral by nature: a ping is
   // only true while somebody is making it, so it is never replayed and the
   // panel drops it after its animation (src/lib/dm/board.ts).
@@ -464,8 +467,8 @@ export type CampaignState = {
   // the stream directly: the roster is small, identical for every seat, and
   // contains nothing private.
   voiceRoster: VoiceRosterEntry[] | null;
-  // Who is talking rides liveStore.ts (useVoiceSpeaking) for the same reason
-  // the draft does: it ticks constantly and only the voice dock cares.
+  // Who is talking is heard in this browser (speaking-meter.ts) and rides
+  // liveStore.ts: it ticks constantly and only the voice dock cares.
   // Bumped by the contentless voice_audibility_changed ephemeral. Gains are
   // per-listener, so like the fogged battle map each client fetches its own
   // row rather than the stream carrying everyone's.
@@ -547,6 +550,7 @@ const initialState: CampaignState = {
   itemProposals: [],
   disputes: [],
   battleMap: null,
+  heldBoard: null,
   mapPing: null,
   ambience: EMPTY_AMBIENCE,
   ambienceSting: null,
@@ -591,6 +595,7 @@ type Action =
   | { type: "asks"; asks: CampaignAsk[] }
   | { type: "facts"; facts: WorldFact[] }
   | { type: "battleMap"; view: PlayerMapView | null }
+  | { type: "boardReleased" }
   | { type: "mapPing"; ping: MapPing }
   | { type: "fxPlayed"; ids: string[] }
   | { type: "sting"; cue: string }
@@ -690,7 +695,9 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
     case "facts":
       return { ...state, facts: action.facts };
     case "battleMap":
-      return { ...state, battleMap: action.view };
+      return { ...state, ...boardArrives(state, action.view) };
+    case "boardReleased":
+      return state.heldBoard ? { ...state, battleMap: state.heldBoard.next, heldBoard: null } : state;
     case "mapPing":
       return { ...state, mapPing: action.ping };
     case "sting":
@@ -1405,9 +1412,8 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
           return next;
         default:
           // An event the reducer has no hand in (a contentless ping whose
-          // refetch the handler runs, or voice_speaking, which goes to the
-          // live store) changes nothing; returning the same state lets React
-          // skip the render. A persisted one still has to record its seq.
+          // refetch the handler runs) changes nothing; returning the same
+          // state lets React skip the render. A persisted one still has to record its seq.
           return action.seq === null ? state : next;
       }
     }
@@ -1562,7 +1568,6 @@ const EPHEMERAL_EVENTS = [
   // replayed to a reconnecting client.
   "voice_roster",
   // Who is talking. Even more so.
-  "voice_speaking",
   // Contentless: each listener pulls their own gains.
   "voice_audibility_changed",
   // Mesh signaling nudge; the payload stays in a per-user server mailbox.
@@ -2082,8 +2087,6 @@ export function useCampaignStream(campaignId: string, options: { tableView?: boo
             replaceDmDraft(String(payload.text ?? ""));
           } else if (eventType === "dm_draft_seq") {
             setDmDraftSeq(typeof payload.seq === "number" ? payload.seq : null);
-          } else if (eventType === "voice_speaking") {
-            setVoiceSpeaking({ userId: String(payload.userId ?? ""), at: Date.now() });
           } else if (eventType === "message_added" && endsDmTurn(payload.message as CampaignMessage)) {
             landDmDraft((payload.message as CampaignMessage).id);
           } else if (eventType === "message_updated" || eventType === "message_translated") {
@@ -2209,6 +2212,17 @@ export function useCampaignStream(campaignId: string, options: { tableView?: boo
     refreshEncounter,
     refreshRolls,
   ]);
+
+  // A finished fight's board goes once its effects have played.
+  const boardHeld = Boolean(state.heldBoard);
+  const fxLeft = state.fx.length;
+  useEffect(() => {
+    if (!boardHeld) {
+      return;
+    }
+    const timer = setTimeout(() => dispatch({ type: "boardReleased" }), farewellWait(fxLeft));
+    return () => clearTimeout(timer);
+  }, [boardHeld, fxLeft]);
 
   const markFxPlayed = useCallback((ids: string[]) => dispatch({ type: "fxPlayed", ids }), []);
   const markTitleCardShown = useCallback(

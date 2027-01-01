@@ -529,6 +529,25 @@ html[data-theme="light"] .session-dm-body { border-image: linear-gradient(180deg
   [aria-current="page"] > .rail-glyph { scale: 1; }
 }
 
+/* Somebody is talking: a lit ring breathes round their microphone, and round
+   the header's voice button while the menu is shut. */
+.session-voice-mic { position: relative; display: inline-flex; flex: none; border-radius: 999px; color: var(--color-emerald-700); transition: color var(--dur-quick) var(--ease-snap); }
+.session-voice-speaking { color: var(--color-emerald-300); }
+.session-voice-speaking::after, .session-hbtn-speaking::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--color-emerald-400);
+  border-radius: inherit;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.55);
+  pointer-events: none;
+  animation: voice-speaking 1.1s ease-in-out infinite;
+}
+@keyframes voice-speaking { 50% { opacity: 0.4; } }
+html[data-theme="light"] .session-voice-speaking { color: #065f46; }
+html[data-theme="light"] :is(.session-voice-speaking, .session-hbtn-speaking)::after { border-color: #047857; }
+@media (prefers-reduced-motion: reduce) { :is(.session-voice-speaking, .session-hbtn-speaking)::after { animation: none; } }
+
 /* Roster-row controls: small on a desktop dock, finger-sized on the sheet. */
 .session-voice-mini {
   display: inline-flex;

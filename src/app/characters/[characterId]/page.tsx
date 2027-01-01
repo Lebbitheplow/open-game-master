@@ -118,8 +118,8 @@ export default function CharacterDetailPage({
     }
     preview(character.name, async () => {
       // The PDF builder (pdf-lib) loads on demand; see lib/pdf/download.
-      const { libraryToPdfCharacter } = await import("@/lib/pdf/character-sheet-pdf");
-      return characterSheetPdf(libraryToPdfCharacter(character));
+      const { libraryToPdfCharacter } = await import("@/lib/pdf/pdf-character");
+      return characterSheetPdf(libraryToPdfCharacter(character), { t, locale });
     });
   }
 
@@ -360,8 +360,8 @@ export default function CharacterDetailPage({
           label: character.name,
           extension: "pdf",
           make: async () => {
-            const { libraryToPdfCharacter } = await import("@/lib/pdf/character-sheet-pdf");
-            return characterSheetPdfBlob(libraryToPdfCharacter(character));
+            const { libraryToPdfCharacter } = await import("@/lib/pdf/pdf-character");
+            return characterSheetPdfBlob(libraryToPdfCharacter(character), { t, locale });
           },
         });
       },

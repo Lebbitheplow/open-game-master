@@ -1428,7 +1428,7 @@ export function SessionView({
   const fightStaged = boardStaged || sessionLayout;
   // The Hand lies on the staged board's lower edge (the slot below), and
   // the desk under it is the message box alone. An addon's own stage lays
-  // its session out itself, and a short window keeps the Hand's rail.
+  // its session out itself, and a very low window keeps the Hand's rail.
   const handOnBoard = boardStaged && !sessionLayout && handRoom;
   // On a phone the board is a tab of its own and the desk another, so a
   // player chose a card on one screen and its target on the next. While the

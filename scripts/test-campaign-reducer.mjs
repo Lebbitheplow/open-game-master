@@ -26,6 +26,31 @@ const loaded = campaignReducer(INITIAL_CAMPAIGN_STATE, {
   payload: { lastSeq: 10, dmStatus: "idle" },
 });
 
+// The blow that ends a fight takes its board with it in the same moment, so
+// the fallen enemy's effect had no board left to play on.
+test("a fight's board stays until its last effect has played, then gives way", () => {
+  const fight = { mapId: "m1", board: "fight", tokens: [], turn: { tokenId: "pc", round: 3 }, reachable: [4, 5], reachableCost: [1, 2], budgetLeft: 6 };
+  const show = (state, view) => campaignReducer(state, { type: "battleMap", view });
+  const fighting = show(loaded, fight);
+  const struck = campaignReducer(fighting, event("fx", { id: "death-1", kind: "death", numbers: "all" }));
+  const ended = show(struck, null);
+  assert.equal(ended.battleMap?.mapId, "m1", "the board is still there for the death");
+  assert.equal(ended.battleMap.turn, null, "nobody's turn on a fight that is over");
+  assert.deepEqual(ended.battleMap.reachable, []);
+  assert.deepEqual(ended.heldBoard, { next: null });
+  const scene = { ...fight, mapId: "m2", board: "scene" };
+  const waiting = show(campaignReducer(ended, { type: "fxPlayed", ids: ["death-1"] }), scene);
+  assert.equal(waiting.battleMap.mapId, "m1", "what comes next waits its turn too");
+  const released = campaignReducer(waiting, { type: "boardReleased" });
+  assert.equal(released.battleMap, scene);
+  assert.equal(released.heldBoard, null);
+  assert.equal(campaignReducer(released, { type: "boardReleased" }), released);
+  assert.equal(show(fighting, null).battleMap, null, "with nothing left to play the board goes at once");
+  const next = { ...fight, mapId: "m3" };
+  assert.equal(show(ended, next).battleMap, next, "a new fight never waits");
+  assert.equal(show(ended, next).heldBoard, null);
+});
+
 test("stream interruption warns the table without clearing or duplicating pending rolls", () => {
   const pendingRolls = [{ id: "held-roll" }];
   const before = campaignReducer(loaded, { type: "snapshot", payload: { lastSeq: 10, pendingRolls } });
@@ -52,7 +77,7 @@ test("E1: a rolls refetch replaces the visible list", () => {
 
 test("an unknown seq-less event returns the same state object", () => {
   assert.equal(campaignReducer(loaded, event("battle_map_updated")), loaded);
-  assert.equal(campaignReducer(loaded, event("voice_speaking", { userId: "u1" })), loaded);
+  assert.equal(campaignReducer(loaded, event("no_such_event", { userId: "u1" })), loaded);
   assert.equal(campaignReducer(loaded, event("side_activity")), loaded);
 });
 

@@ -44,7 +44,8 @@ export function createValueStore<T>(initial: T): ValueStore<T> {
   };
 }
 
-export type VoiceSpeaking = { userId: string; at: number } | null;
+// The user ids of whoever is heard talking on the call right now.
+const NOBODY: readonly string[] = [];
 
 export const dmDraftStore = createValueStore("");
 // Who speaks the draft's quoted lines, as far as its words have said (the
@@ -57,7 +58,7 @@ export const dmDraftLinesStore = createValueStore<readonly SpokenLine[]>(NO_LINE
 // the draft bubble sits there, above that reply, instead of below it. Null
 // while nobody has interjected; the bubble then stays at the bottom.
 export const dmDraftSeqStore = createValueStore<number | null>(null);
-export const voiceSpeakingStore = createValueStore<VoiceSpeaking>(null);
+export const voiceSpeakingStore = createValueStore<readonly string[]>(NOBODY);
 
 // The dice cards of the turn so far, and where in the draft they stand: before
 // the words of the call that tells them (the `rolls` of dm_delta).
@@ -99,7 +100,7 @@ export function setDmDraftSeq(seq: number | null) {
   dmDraftSeqStore.set(seq);
 }
 
-export function setVoiceSpeaking(speaking: VoiceSpeaking) {
+export function setVoiceSpeaking(speaking: readonly string[]) {
   voiceSpeakingStore.set(speaking);
 }
 
@@ -144,12 +145,12 @@ export function resetLiveStores() {
   dmDraftLinesStore.set(NO_LINES);
   dmDraftRollsStore.set(null);
   dmDraftSeqStore.set(null);
-  voiceSpeakingStore.set(null);
+  voiceSpeakingStore.set(NOBODY);
 }
 
 const serverDraft = () => "";
 const serverDraftSeq = (): number | null => null;
-const serverSpeaking = (): VoiceSpeaking => null;
+const serverSpeaking = (): readonly string[] => NOBODY;
 
 // The DM's passage as it streams in. Empty between turns.
 export function useDmDraft(): string {
@@ -181,10 +182,9 @@ export function useDmDraftSeq(): number | null {
   return useSyncExternalStore(dmDraftSeqStore.subscribe, dmDraftSeqStore.get, serverDraftSeq);
 }
 
-// Who mediasoup's dominant-speaker detection last named, and when. The
-// timestamp is what lets the indicator fade: the event says who started
-// talking, never who stopped.
-export function useVoiceSpeaking(): VoiceSpeaking {
+// Who is talking, heard from the call's own sound (speaking-meter.ts), so it
+// says the same on either transport and names everyone who talks at once.
+export function useVoiceSpeaking(): readonly string[] {
   return useSyncExternalStore(
     voiceSpeakingStore.subscribe,
     voiceSpeakingStore.get,

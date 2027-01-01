@@ -98,10 +98,10 @@ await test("the draft grows per delta, clears on the passage, and resets with th
   clearDmDraft();
   assert.equal(dmDraftStore.get(), "");
   appendDmDraft("again");
-  setVoiceSpeaking({ userId: "u1", at: 5 });
+  setVoiceSpeaking(["u1"]);
   resetLiveStores();
   assert.equal(dmDraftStore.get(), "");
-  assert.equal(voiceSpeakingStore.get(), null);
+  assert.deepEqual(voiceSpeakingStore.get(), []);
   unsubscribe();
 });
 

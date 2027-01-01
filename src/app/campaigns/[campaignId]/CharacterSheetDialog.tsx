@@ -812,7 +812,7 @@ export function CharacterSheetDialog({
                   kind: "file",
                   label: sheet.name,
                   extension: "pdf",
-                  make: () => characterSheetPdfBlob(sheet),
+                  make: () => characterSheetPdfBlob(sheet, { t, locale }),
                   campaignId: where?.campaignId,
                 })
               }
@@ -823,7 +823,7 @@ export function CharacterSheetDialog({
             </button>
             <button
               type="button"
-              onClick={() => preview(sheet.name, () => characterSheetPdf(sheet))}
+              onClick={() => preview(sheet.name, () => characterSheetPdf(sheet, { t, locale }))}
               className={ui.btnSmall}
               title={t("Download this character sheet as a fillable PDF")}
             >

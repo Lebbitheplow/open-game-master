@@ -18275,7 +18275,26 @@
     "{pool}: {left} of {max} left": "{pool}: {left}/{max} kaldı",
     "Luck points": "Şans puanları",
     "their reaction is spent": "tepkisi harcandı",
-    "once a turn": "sırada bir kez"
+    "once a turn": "sırada bir kez",
+    "Recent scene": "Son sahne",
+    "Speaking": "Konuşuyor",
+    "1 bonus action": "1 bonus eylem",
+    "1 reaction": "1 tepki",
+    "Attacks": "Saldırılar",
+    "Class and level": "Sınıf ve seviye",
+    "Current": "Mevcut",
+    "Darkvision": "Karanlık Görüş",
+    "Failures": "Başarısızlıklar",
+    "Maximum": "Azami",
+    "Passive Investigation": "Pasif Araştırma",
+    "Proficiencies and languages": "Ustalıklar ve diller",
+    "Resources": "Kaynaklar",
+    "Successes": "Başarılar",
+    "Temporary": "Geçici",
+    "Tick a box when its slot is spent.": "Yuvası harcanınca bir kutuyu işaretleyin.",
+    "Unarmed strike": "Silahsız vuruş",
+    "Unlimited": "Sınırsız",
+    "{n} hr": "{n} saat"
   },
   "contexts": {
     "this": {

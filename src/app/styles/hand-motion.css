@@ -201,8 +201,8 @@ html[data-theme="light"] .hand-played { border-color: #a6842a; box-shadow: 0 0 0
 }
 
 @media (max-width: 639px), (max-height: 719px) {
-  .hand-played { top: 34px; }
-  .hand-fan[data-folding="true"] .hand-slot { animation-name: hand-rail-out; }
+  .hand-played:where(:not(.cine-fight-hand *)) { top: 34px; }
+  .hand-fan[data-folding="true"] .hand-slot:where(:not(.cine-fight-hand *)) { animation-name: hand-rail-out; }
 }
 
 /* ---- Suggest (issue 1410) ---- */

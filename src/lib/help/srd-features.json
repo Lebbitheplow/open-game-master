@@ -1,6 +1,6 @@
 {
   "_license": "Original content for Open Game Master. One plain-language line per SRD class feature that has no rules text elsewhere in the app, written for a player who has never played 5e. These state mechanics in our own wording; no publisher's descriptive text is reproduced. See docs/LICENSES.md.",
-  "_shape": "features[name] = text. byClass[classId][name] = text overrides it where two classes give the same feature name different meanings. Resolution order lives in src/lib/help/index.ts; scripts/test-help-coverage.mjs fails if any grantable feature ends up with no text.",
+  "_shape": "features[name] = text. byClass[classId][name] = text overrides it where two classes give the same feature name different meanings. players[name] = the player's line for a feature whose engine guidance is written to the GM model. Resolution order lives in src/lib/help/index.ts; scripts/test-help-coverage.mjs fails if any grantable feature ends up with no text.",
   "features": {
     "Additional Fighting Style": "You pick a second Fighting Style, and both apply at once.",
     "Additional Magical Secrets": "You learn two more spells from any class's list. They count as bard spells for you.",
@@ -156,5 +156,29 @@
     "druid": {
       "Timeless Body": "You age at a tenth of the normal rate."
     }
+  },
+  "players": {
+    "Action Surge (1 use)": "Once on your turn you take one additional action on top of your regular one. It comes back on a short or long rest.",
+    "Action Surge (2 uses)": "On your turn you take one additional action on top of your regular one, once a turn. You have two uses, back on a short or long rest.",
+    "Aura of Protection": "You and every friendly creature within 10 feet of you (30 feet from 18th level) add your Charisma modifier, at least +1, to saving throws while you are conscious.",
+    "Bardic Inspiration": "As a bonus action, give another creature within 60 feet that can hear you an inspiration die. In the next 10 minutes it can add the die to one ability check, attack roll or saving throw, after seeing its roll. From 5th level the uses come back on a short rest too.",
+    "Brutal Critical": "On a critical hit with a melee weapon you roll extra weapon damage dice: one from 9th level, two from 13th and three from 17th.",
+    "Channel Divinity": "You channel divine energy into one of the effects your class and subclass give you. The uses come back on a short or long rest.",
+    "Channel Divinity: Preserve Life": "As an action, restore hit points equal to five times your cleric level, divided as you choose among creatures within 30 feet of you, none of them past half its maximum.",
+    "Channel Divinity: Sacred Weapon": "As an action, a weapon you hold adds your Charisma modifier, at least +1, to its attack rolls for 1 minute, counts as magical and sheds bright light 20 feet around.",
+    "Channel Divinity: Turn Undead": "As an action, each undead within 30 feet that can see or hear you makes a Wisdom save or is turned for 1 minute, or until it takes damage.",
+    "Channel Divinity: Turn the Unholy": "As an action, each fiend and undead within 30 feet that can hear you makes a Wisdom save or is turned for 1 minute, or until it takes damage.",
+    "Danger Sense": "You have advantage on Dexterity saving throws against effects you can see, such as traps and spells, unless you are blinded, deafened or incapacitated.",
+    "Divine Smite": "When you hit with a melee weapon attack, you can spend a spell slot to deal 2d8 extra radiant damage, 1d8 more for each slot level above 1st (5d8 at most), and another 1d8 against an undead or a fiend.",
+    "Evasion": "When an effect lets you make a Dexterity save for half damage, you take none on a success and half on a failure.",
+    "Extra Attack": "You attack twice, instead of once, whenever you take the Attack action.",
+    "Extra Attack (2)": "You attack three times whenever you take the Attack action.",
+    "Extra Attack (3)": "You attack four times whenever you take the Attack action.",
+    "Font of Magic": "You have as many sorcery points as your sorcerer level, back after a long rest. They pay for Metamagic, and as a bonus action you turn them into a spell slot (2, 3, 5, 6 or 7 points for a slot of 1st to 5th level) or a slot into points equal to its level.",
+    "Ki": "You have as many ki points as your monk level, back after a short or long rest. Spend one for Flurry of Blows (two unarmed strikes as a bonus action after the Attack action), Patient Defense (Dodge as a bonus action) or Step of the Wind (Dash or Disengage as a bonus action, your jump doubled).",
+    "Rage": "As a bonus action you rage for up to 1 minute: resistance to bludgeoning, piercing and slashing damage, bonus damage on melee Strength attacks, and advantage on Strength checks and saves, none of it in heavy armor. It ends early if you end it, fall unconscious, or end a turn without having attacked or taken damage since your last one.",
+    "Relentless Rage": "When damage drops you to 0 hit points while you rage and does not kill you outright, make a Constitution save: DC 10, plus 5 for each use since your last rest. On a success you drop to 1 hit point instead.",
+    "Reliable Talent": "On any ability check you are proficient in, a d20 roll of 9 or lower counts as a 10.",
+    "Sneak Attack": "Once per turn you deal extra d6s on a hit with a finesse or ranged weapon when you have advantage, or when another enemy of the target is within 5 feet of it and you do not have disadvantage."
   }
 }
