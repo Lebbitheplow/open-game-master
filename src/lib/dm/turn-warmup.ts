@@ -34,7 +34,7 @@ import { interactiveInFlight } from "@/lib/dm/inference-gate";
 import { requestDmMessage, storyRouteKey } from "@/lib/dm/model";
 import { turnRulesMessage } from "@/lib/dm/prompt";
 import { createHash } from "node:crypto";
-import { REUSED_AT_LEAST_TOKENS, SNAPSHOT_ACTION_TIMEOUT_MS, askPromptSlots, keepPromptAhead, keepPromptHead, keepsPromptSlots, keepsPromptSnapshots, notePromptForgotten, notePromptInReading, notePromptRead, notePromptReuse, promptHeadKey, promptInDoubt, readyPromptHead, storySnapshotKey, type NarratorAddress } from "@/lib/dm/prompt-snapshot";
+import { REUSED_AT_LEAST_TOKENS, SNAPSHOT_ACTION_TIMEOUT_MS, askPromptSlots, helperRoom, keepPromptAhead, keepPromptHead, keepsPromptSlots, keepsPromptSnapshots, notePromptForgotten, notePromptInReading, notePromptRead, notePromptReuse, promptHeadKey, promptInDoubt, readyPromptHead, storySnapshotKey, type NarratorAddress } from "@/lib/dm/prompt-snapshot";
 import { digestsOf, fightRulesOf, forgetTurnsAhead, noteSentAhead, opensOn, readAheadMarks, slotsAhead, storiesSaved, turnParted } from "@/lib/dm/turn-ahead";
 import { keepStateBuiltAhead } from "@/lib/dm/kept-state";
 import { getDmStatus } from "@/lib/dm/status";
@@ -127,6 +127,10 @@ export function turnHeadKey(settings: StorySettings, rules: string, tools: reado
 function narratorAddress(settings: StorySettings): NarratorAddress {
   return { baseUrl: settings.customBaseUrl || "", model: knownCustomModel(settings.customBaseUrl || "", settings.customModel), apiKey: settings.customApiKey };
 }
+
+// Whether a table's work behind play may run two calls at once on its
+// narrator (side-by-side.ts).
+export const roomBesidePlay = (settings: StorySettings): boolean => helperRoom(narratorAddress(settings));
 
 // Before a turn's call with this first message, on a narrator that keeps
 // prompt snapshots (src/lib/dm/prompt-snapshot.ts): the slot the call is

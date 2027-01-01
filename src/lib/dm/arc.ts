@@ -17,6 +17,8 @@ import { presetFor, packWorldHints } from "@/lib/worlds/preset";
 import { settingHere } from "@/lib/realms/realm-here";
 import { nameRegisterHint } from "@/lib/genres";
 import {
+  type ActRecap,
+  actRecapFor,
   activeBeatNumber,
   applyActDetail,
   applyArcDelta,
@@ -96,6 +98,7 @@ import { requestDmMessage, storyRouteKey } from "@/lib/dm/model";
 import { stripReasoningArtifacts } from "@/lib/story-prompt";
 import { setDmStatus } from "@/lib/dm/status";
 import { renderWorldArcsForPrompt } from "@/lib/dm/world-arc-logic";
+import { sideBySide } from "@/lib/dm/side-by-side";
 import { settleActEnd } from "@/lib/dm/story-settled";
 import { ensureWorldArcs } from "@/lib/dm/world-arc";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
@@ -1684,12 +1687,17 @@ export function arcUpkeepSteps(
   // chapter-close.ts already showed the "End of Act" card when the arc was
   // visibly exhausted at the close; the recap is still written here.
   // `since` is when the closed chapter opened, for the fights it held.
-  options: { endAnnounced?: boolean; since?: string } = {},
+  // `beside`: work of the caller's that goes beside the arc's, handed in only
+  // where the model server can take two calls at once (side-by-side.ts). Then
+  // the act's recap is written beside the refresh as well.
+  options: { endAnnounced?: boolean; since?: string; beside?: () => Promise<void> } = {},
 ): Array<() => Promise<void>> {
   // What the steps hand each other: the arc as it stood before any of them
   // (what the table was last told of acts), the foes that fell, whether the
-  // refresh was read, and whether there is an arc of the engine's to keep.
-  const shared: { before: StoryArc | null; fallenLine: string; refreshed: boolean; skip: boolean } = {
+  // refresh was read, whether there is an arc of the engine's to keep, and the
+  // act whose end the table has been told of ahead of the next one's plan.
+  const shared: { before: StoryArc | null; fallenLine: string; refreshed: boolean; skip: boolean; told: ActRecap | null } = {
+    told: null,
     before: null,
     fallenLine: "",
     refreshed: false,
@@ -1801,16 +1809,48 @@ export function arcUpkeepSteps(
       setDmStatus(campaignId, "idle");
     }
   };
+  // An act that is over is told as soon as it is: its recap, its milestone and
+  // what it left to find. They waited behind the refresh, the course check and
+  // the whole plan of the next act, three minutes after the "End of Act" card
+  // (full epic run 2027-01-01, #46). The end of a saga stays with the last
+  // step: how it ended is what the refresh and the course check find out.
+  const ending = async () => {
+    const campaign = getCampaignById(campaignId);
+    const arc = campaign?.storyArc;
+    if (shared.skip || shared.told || !campaign || !arc || !narratorIsAi(campaign.gameSettings.dmMode) || hasHumanDm(campaignSeats(campaign)) || sagaComplete(arc)) {
+      return;
+    }
+    const { ended } = actTransition(arc, arc);
+    if (!ended) {
+      return;
+    }
+    try {
+      const recap = await announceActEnd(campaignId, ended, Boolean(options.endAnnounced));
+      shared.told = recap;
+      // Put on the arc as it stands now: the refresh may have written it
+      // while the recap was.
+      const stored = getCampaignById(campaignId)?.storyArc;
+      if (stored) {
+        // What the act was about is settled off stage as well
+        // (story-settled.ts), before the next one is planned.
+        storeArc(campaignId, settleActEnd(campaignId, arc, recordActRecap(stored, recap), false), stored);
+      }
+    } catch (error) {
+      console.error(`[arc] campaign ${campaignId}: the end of an act could not be told`, error);
+    }
+  };
+  // Whether the plan ahead still fits never waits on the delta.
+  const course = step("course", (arc) => changeCourse(campaignId, arc, closedChapter, shared.fallenLine));
+  const { beside } = options;
   return [
-    refresh,
-    // Whether the plan ahead still fits never waits on the delta.
-    step("course", (arc) => changeCourse(campaignId, arc, closedChapter, shared.fallenLine)),
+    ...(beside && options.endAnnounced ? [() => sideBySide(refresh, ending)] : options.endAnnounced ? [ending, refresh] : [refresh, ending]),
+    beside ? () => sideBySide(course, beside) : course,
     // Planning the next act never waits on the refresh delta either: an
     // unparseable delta on a finished act used to leave the arc exhausted,
     // and every chapter after that closed at the floor as a retry.
     step("next act", (arc) => planNextAct(campaignId, arc)),
     step("acts", async (arc) => {
-      const told = await announceActs(campaignId, shared.before ?? arc, arc, Boolean(options.endAnnounced));
+      const told = await announceActs(campaignId, shared.before ?? arc, arc, Boolean(options.endAnnounced), shared.told);
       // Replenish the off-screen clocks only when none are live (so at most
       // once per act in practice); no-op while any world arc still ticks.
       return shared.refreshed ? ensureWorldArcs(campaignId, told) : told;
@@ -1931,44 +1971,24 @@ async function announceActs(
   before: StoryArc,
   after: StoryArc,
   endAnnounced: boolean,
+  // The act whose end the table has read already, this same close.
+  told: ActRecap | null = null,
 ): Promise<StoryArc> {
-  const transition = actTransition(before, after);
-  let next = after;
-  if (transition.ended) {
+  const untold = (arc: StoryArc): StoryArc => (told ? { ...arc, actRecaps: arc.actRecaps.filter((recap) => recap.act !== told.act || recap.sagaIndex !== told.sagaIndex) } : arc);
+  // The recap told is on the arc, whatever was written over it meanwhile.
+  let next = told && !actRecapFor(after, told.act, told.sagaIndex) ? recordActRecap(after, told) : after;
+  const transition = actTransition(untold(before), next);
+  // The course check may find the saga over once the act's end was told: what
+  // is left to say is how it ended, with the next part's plan standing or with
+  // nothing planned after it.
+  const sagaOver = told ? (sagaIndexOf(next) > told.sagaIndex ? transition.ended : sagaComplete(next) ? actTransition(untold(next), untold(next)).ended : null) : null;
+  if (told) {
+    next = sagaOver ? sagaEndsWith(campaignId, before, next, sagaOver, told) : next;
+  } else if (transition.ended) {
     const ended = transition.ended;
-    const written = await writeActRecap(campaignId, ended);
-    next = recordActRecap(next, {
-      act: ended.act,
-      sagaIndex: ended.sagaIndex,
-      title: written.title,
-      recap: written.recap,
-    });
-    if (!endAnnounced) {
-      publishActEndCard(campaignId, ended.act, written.title);
-    }
-    const numeral = romanNumeral(ended.act);
-    const named = written.title ? `, "${written.title}",` : "";
-    noteAtTable(
-      campaignId,
-      ended.part
-        ? `Act ${numeral}${named} comes to a close, and with it part ${ended.part.part} of ${ended.part.of} of "${ended.part.quest}": "${ended.sagaTitle}". ${written.recap}`
-        : ended.sagaEnded && ended.sagaTitle
-        ? `Act ${numeral}${named} comes to a close, and with it the saga of "${ended.sagaTitle}". ${written.recap}`
-        : `Act ${numeral}${named} comes to a close. ${written.recap}`,
-    );
+    next = recordActRecap(next, await announceActEnd(campaignId, ended, endAnnounced));
     // What the act was about is settled off stage as well (story-settled.ts).
     next = settleActEnd(campaignId, before, next, ended.sagaEnded && !ended.part);
-    // An act's end is a milestone: each hero is brought to the level the
-    // story's pace calls for by now (src/lib/dm/story-xp.ts). A short story
-    // paid a third of a level an act, and met its finale at the level it
-    // began.
-    const milestone = awardActMilestone(campaignId, ended.act, ended.sagaIndex);
-    if (milestone) {
-      noteAtTable(campaignId, milestone);
-    }
-    // And what the act left to find, where its boss did not already leave it
-    // (src/lib/dm/hoard.ts).
-    leaveActHoard(campaignId, "", ended.act, ended.sagaIndex);
   }
   if (transition.began) {
     const began = transition.began;
@@ -1985,6 +2005,49 @@ async function announceActs(
     );
   }
   return next;
+}
+
+type ActEnd = NonNullable<ReturnType<typeof actTransition>["ended"]>;
+
+// The line that closes an act at the table. What follows it is how it went, or
+// how its saga ended.
+function actEndLine(ended: ActEnd, title: string, rest: string): string {
+  const numeral = romanNumeral(ended.act);
+  const named = title ? `, "${title}",` : "";
+  return ended.part
+    ? `Act ${numeral}${named} comes to a close, and with it part ${ended.part.part} of ${ended.part.of} of "${ended.part.quest}": "${ended.sagaTitle}". ${rest}`
+    : ended.sagaEnded && ended.sagaTitle
+      ? `Act ${numeral}${named} comes to a close, and with it the saga of "${ended.sagaTitle}". ${rest}`
+      : `Act ${numeral}${named} comes to a close. ${rest}`;
+}
+
+// An act's end as the table reads it: the card, the recap, the milestone and
+// what the act left to find. Returns the recap to put on the arc.
+async function announceActEnd(campaignId: string, ended: ActEnd, endAnnounced: boolean): Promise<ActRecap> {
+  const written = await writeActRecap(campaignId, ended);
+  if (!endAnnounced) {
+    publishActEndCard(campaignId, ended.act, written.title);
+  }
+  noteAtTable(campaignId, actEndLine(ended, written.title, written.recap));
+  // An act's end is a milestone: each hero is brought to the level the
+  // story's pace calls for by now (src/lib/dm/story-xp.ts). A short story
+  // paid a third of a level an act, and met its finale at the level it
+  // began.
+  const milestone = awardActMilestone(campaignId, ended.act, ended.sagaIndex);
+  if (milestone) {
+    noteAtTable(campaignId, milestone);
+  }
+  // And what the act left to find, where its boss did not already leave it
+  // (src/lib/dm/hoard.ts).
+  leaveActHoard(campaignId, "", ended.act, ended.sagaIndex);
+  return { act: ended.act, sagaIndex: ended.sagaIndex, title: written.title, recap: written.recap };
+}
+
+// The saga that turned out to end with an act the table already read the end
+// of.
+function sagaEndsWith(campaignId: string, before: StoryArc, after: StoryArc, ended: ActEnd, told: ActRecap): StoryArc {
+  noteAtTable(campaignId, actEndLine(ended, told.title, ended.resolution).trim());
+  return settleActEnd(campaignId, before, after, ended.sagaEnded && !ended.part);
 }
 
 // The "End of Act" card. Exported for chapter-close.ts, which shows it

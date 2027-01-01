@@ -28,6 +28,7 @@ import { fitRequest, requestTokens, toolDefinitionTokens, type FitMessage } from
 import { calibrationFor, noteRefusedInput, noteReportedInput } from "@/lib/dm/token-calibration";
 import { measureRequestTokens, measureToolTokens, measuredToolTokens } from "@/lib/dm/tool-cost";
 import { slotForOtherCall } from "@/lib/dm/prompt-snapshot";
+import { sideOfWork } from "@/lib/dm/side-by-side";
 import { asInteractive, waitForInteractive } from "@/lib/dm/inference-gate";
 import { duringStorytellerCall, storytellerHost, waitForPictures } from "@/lib/gpu-share";
 import { currentModelTask } from "@/lib/usage/task-scope";
@@ -526,7 +527,7 @@ async function attempt(
   const slot =
     route.provider !== "custom" || options.slot !== undefined
       ? options.slot
-      : slotForOtherCall({ baseUrl: route.baseUrl, model: served, apiKey: route.apiKey }, messages[0]?.content, options.tools);
+      : slotForOtherCall({ baseUrl: route.baseUrl, model: served, apiKey: route.apiKey }, messages[0]?.content, options.tools, sideOfWork());
   const call = () =>
     send(route, sent, {
       ...transport,

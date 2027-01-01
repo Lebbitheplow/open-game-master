@@ -61,6 +61,7 @@ import { createHash } from "node:crypto";
 import { getAppSetting, setAppSetting } from "@/lib/db/app-settings";
 import { normalizeBaseUrl } from "@/lib/dm/context-probe-logic";
 import {
+  besideSlotFor,
   fileToWrite,
   helperSlotFor,
   slotActionsOffered,
@@ -721,13 +722,23 @@ async function writeSnapshot(narrator: Narrator, slot: number, key: string, made
   }
 }
 
+// Whether two helper calls can run at once without taking a turn's slot, as
+// far as the server has said: one that reported no slots is asked one thing
+// after another.
+export function helperRoom(address: NarratorAddress): boolean {
+  const narrator = knownNarrator(address);
+  return Boolean(narrator && besideSlotFor(narrator.totalSlots, "second") !== null);
+}
+
 // Where a call that is not a table's turn goes on a narrator that keeps
 // snapshots: the slot that holds its first message (a turn's rescue, the
 // guard's rewrite, an out-of-character answer: the turn's own prompt), else
 // the helper slot. On a server with one slot the call takes the turn's, and
 // what that slot held is forgotten, so the next turn restores it. Undefined
 // for any other narrator.
-export function slotForOtherCall(address: NarratorAddress, first: unknown, tools: readonly unknown[] | undefined): number | undefined {
+// `side`: the call belongs to one of two pieces of work that run side by side
+// (side-by-side.ts), which keep to a helper slot each.
+export function slotForOtherCall(address: NarratorAddress, first: unknown, tools: readonly unknown[] | undefined, side: "first" | "second" | null = null): number | undefined {
   const narrator = knownNarrator(address);
   if (!narrator) {
     return undefined;
@@ -748,7 +759,14 @@ export function slotForOtherCall(address: NarratorAddress, first: unknown, tools
     // More tables than slots: their turns are not pinned, nor is this.
     return undefined;
   }
-  const helper = helperSlotFor(narrator.totalSlots, long, narrator.helpers, narrator.actions ? undefined : Math.max(0, ...kept) + 1);
+  const turns = narrator.actions ? undefined : Math.max(0, ...kept) + 1;
+  const own = side ? besideSlotFor(narrator.totalSlots, side, turns) : null;
+  if (own !== null) {
+    // What a reader's instructions left there is gone.
+    narrator.helpers.delete(own);
+    return narrator.actions ? own : unsavedSlot(narrator.totalSlots, own);
+  }
+  const helper = helperSlotFor(narrator.totalSlots, long, narrator.helpers, turns);
   if (helper === null) {
     narrator.holds.clear();
     narrator.fresh.clear();

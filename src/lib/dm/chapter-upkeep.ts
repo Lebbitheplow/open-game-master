@@ -27,6 +27,7 @@ import { captureBoundarySnapshot } from "@/lib/db/snapshots";
 import { indexChapter } from "@/lib/dm/memory-index";
 import { currentAct, sagaIndexOf } from "@/lib/dm/arc-logic";
 import { arcUpkeepSteps } from "@/lib/dm/arc";
+import { roomBesidePlay } from "@/lib/dm/turn-warmup";
 import { checkQuests } from "@/lib/dm/quest-check";
 import { arcTextTimeoutMs, utilityContextTokens } from "@/lib/model-client";
 import { estimateTokens } from "@/lib/dm/context-budget";
@@ -413,12 +414,18 @@ function planFor(campaignId: string, owed: { chapter: Chapter; upkeep: "summary"
       }
     });
   }
-  steps.push(...arcUpkeepSteps(campaignId, closed, { endAnnounced: endsAct, since: chapter.createdAt }));
   // The quest log follows the story: steps the chapter finished are ticked
-  // and a job the party took on is written down (quest-check.ts).
-  steps.push(async () => {
+  // and a job the party took on is written down (quest-check.ts). Beside the
+  // arc's own work where the model server has the room, after it otherwise.
+  const quests = async () => {
     await checkQuests(campaignId, closed);
-  });
+  };
+  const settings = getCampaignById(campaignId)?.settings;
+  const room = Boolean(settings && roomBesidePlay(settings));
+  steps.push(...arcUpkeepSteps(campaignId, closed, { endAnnounced: endsAct, since: chapter.createdAt, ...(room ? { beside: quests } : {}) }));
+  if (!room) {
+    steps.push(quests);
+  }
   steps.push(async () => {
     seals.delete(chapter.id);
     finishUpkeep(campaignId, closed, endsAct);
