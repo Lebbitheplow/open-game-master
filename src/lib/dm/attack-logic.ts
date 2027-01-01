@@ -466,7 +466,9 @@ export function weaponAttackProfile(
   resolved: ResolvedWeapon,
   stance: AttackStance = {},
 ): AttackProfile {
-  const { srd } = resolved;
+  // A tool of the table that is no weapon (a crowbar) is an improvised one.
+  const tool = resolved.srd?.category === "improvised" ? resolved.srd : null;
+  const srd = tool ? null : resolved.srd;
   const riders = stance.riders;
   const notes: string[] = [];
   const martialArtsDie = stance.martialArts === false ? null : (riders?.martialArtsDie ?? null);

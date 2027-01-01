@@ -427,13 +427,20 @@ export function reactionCards(
   // Shield answers an attack, and a Magic Missile aimed at them.
   const shieldable = mine.filter((hit) => (hit.source === "attack" || hit.source === "missile") && !answered(hit, "Shield"));
   if (shieldable.length) {
+    // The slot is the player's to spend, so a Shield that cannot turn the blow
+    // stays in the hand and says so (arc run 2027-01-01: a 20 against AC 15).
+    const shieldRules = shieldable.every((hit) => hit.pastShield)
+      ? t("This lands all the same: +5 AC does not turn it. The bonus holds until your next turn.")
+      : shieldable.length > 1
+        ? t("+5 AC against these attacks: every swing the +5 beats misses.")
+        : t("+5 AC against the attack that hit: a swing the +5 beats misses.");
     const shield = spellReaction(
       t,
       sheet,
       turn,
       "Shield",
       whatAll(t, shieldable, self),
-      shieldable.length > 1 ? t("+5 AC against these attacks: every swing the +5 beats misses.") : t("+5 AC against the attack that hit: a swing the +5 beats misses."),
+      shieldRules,
       "none",
       shieldable[0],
       "",
@@ -447,7 +454,7 @@ export function reactionCards(
         turn,
         "Shield",
         whatAll(t, shieldable, self),
-        shieldable.length > 1 ? t("+5 AC against these attacks: every swing the +5 beats misses.") : t("+5 AC against the attack that hit: a swing the +5 beats misses."),
+        shieldRules,
         "none",
         shieldable[0],
       ).map(coversLater),

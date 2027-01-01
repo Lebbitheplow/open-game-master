@@ -82,7 +82,7 @@ await test("A dominated wolf has Pack Tactics' advantage on a goblin with a part
   assert.equal(kit.enemy(goblinA.id).conditionMeta.prone?.source, wolf.id);
 });
 
-await test("The model's claim of advantage for a dominated creature is held to the rule a claim on a character is: flanking is set aside, a named circumstance stands", async () => {
+await test("The model's claim of advantage for a dominated creature is set aside like a foe's: two d20s come from what the server can read, a prone target here", async () => {
   const { hob, goblinA } = await stage();
   dominate(hob);
   kit.place(hob.id, 12, 8);
@@ -99,9 +99,15 @@ await test("The model's claim of advantage for a dominated creature is held to t
   assert.equal(d20s(flanked), 1, "one d20: flanking is the server's to decide");
   kit.freshRound();
   upNext();
-  const netted = await mk.forced([18, 4, 4], () => mk.ai(mk.aiTurn(), "enemy_attack", { enemyId: hob.id, targetCharacterId: goblinA.id, attack: "Longsword", advantage: "advantage", advantageSource: "other", advantageReason: "the goblin is tangled in its own net" }));
-  assert.equal(netted.ok, true, netted.error);
-  assert.equal(d20s(netted), 2, "two d20s for a circumstance the server cannot see");
+  const claimed = await mk.forced([18, 4, 4], () => mk.ai(mk.aiTurn(), "enemy_attack", { enemyId: hob.id, targetCharacterId: goblinA.id, attack: "Longsword", advantage: "advantage", advantageSource: "other", advantageReason: "the goblin is tangled in its own net" }));
+  assert.equal(claimed.ok, true, claimed.error);
+  assert.equal(d20s(claimed), 1, "one d20: nothing on record says the goblin is tangled");
+  kit.freshRound();
+  kit.setEnemy(goblinA.id, { conditions: ["prone"] });
+  upNext();
+  const felled = await mk.forced([18, 4, 4], () => mk.ai(mk.aiTurn(), "enemy_attack", { enemyId: hob.id, targetCharacterId: goblinA.id, attack: "Longsword" }));
+  assert.equal(felled.ok, true, felled.error);
+  assert.equal(d20s(felled), 2, "two d20s against a prone goblin, with no claim at all");
 });
 
 await test("A dominated hobgoblin adds Martial Advantage's 2d6 beside a party member, and not beside the goblin's own kin", async () => {

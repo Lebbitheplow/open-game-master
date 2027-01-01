@@ -364,11 +364,14 @@ await test("A blow aimed at the ridden steed meets the steed's own defenses type
 });
 
 await test("A ridden steed stands in the water its rider stands in: a blow's fire on it is halved.", async () => {
-  const wet = OPEN().map((row, y) => (y === 3 ? `${row.slice(0, 3)}~${row.slice(4)}` : row));
+  // Water all around them: the one wet square in a dry field is no more than
+  // a puddle, and covers nobody.
+  const wet = OPEN().map((row, y) => (y <= 6 ? `${"~".repeat(8)}${row.slice(8)}` : row));
   const swim = await riddenSteed(wet);
   await giveAttacks(swim.world, swim.enemy, [{ name: "Flame Bite", toHit: 4, damage: "2d6", type: "fire" }]);
   swim.world.clearDice();
-  swim.world.dice(15, 4, 4);
+  // Two d20s: a bite without a swimming speed is at disadvantage under water.
+  swim.world.dice(15, 15, 4, 4);
   const flame = await swim.world.invoke("enemy_attack", { enemyId: swim.enemy.id, targetCharacterId: swim.paladin.id, targetMount: true });
   swim.world.clearDice();
   assert.equal(flame.ok, true, flame.error);

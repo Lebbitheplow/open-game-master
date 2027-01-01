@@ -1,7 +1,10 @@
 // Underwater combat (SRD 5.1, Combat: Underwater Combat). On the board a
-// creature standing in a water square ("~", a swim) is under the water:
-// ODM's water squares are the deep kind every walker swims through, so they
-// are read as full immersion. A creature flying over them is not in them.
+// creature is under the water in a water square ("~", a swim) with water on
+// every side of it. One beside dry ground is the shallows, where it stands
+// with its head and its arms out: it wades, which costs movement and nothing
+// else. Every water square was full immersion once, so a hero ankle deep at a
+// ford swung her sword at disadvantage at a man on the bank and shrugged off
+// half a fire (arc run 2027-01-01). A creature flying over water is not in it.
 //   - A melee weapon attack by a creature without a swimming speed is at
 //     disadvantage unless the weapon is a dagger, javelin, shortsword, spear
 //     or trident.
@@ -94,7 +97,21 @@ function riderOf(campaignId: string, sheetId: string): string | null {
   return null;
 }
 
-// Whether a combatant stands in a water square of the board in play. A
+// Whether the water at a water square is over a creature's head: water on every
+// side as well, the board's edge counting as more of the same.
+function isDeep(map: { terrain: string; width: number; height: number }, x: number, y: number): boolean {
+  for (let dy = -1; dy <= 1; dy += 1) {
+    for (let dx = -1; dx <= 1; dx += 1) {
+      const inside = x + dx >= 0 && y + dy >= 0 && x + dx < map.width && y + dy < map.height;
+      if (inside && tileAt(map.terrain, map.width, x + dx, y + dy) !== TERRAIN.water) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+// Whether a combatant is under the water of the board in play. A
 // creature carrying a rider has no token of its own and stands in its rider's
 // square (mount-link.ts), so it is in the water its rider is in: a ridden
 // steed's sheet stood in none.
@@ -109,7 +126,7 @@ export function isImmersed(campaignId: string, refId: string): boolean {
   if (!map || !token || token.movement === "fly") {
     return false;
   }
-  return tileAt(map.terrain, map.width, token.x, token.y) === TERRAIN.water;
+  return tileAt(map.terrain, map.width, token.x, token.y) === TERRAIN.water && isDeep(map, token.x, token.y);
 }
 
 // The resistance immersion adds to a creature's own: "fire", or "".

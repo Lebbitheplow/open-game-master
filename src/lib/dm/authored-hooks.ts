@@ -498,8 +498,10 @@ function markEnemy(encounter: Encounter, sheet: CharacterSheet, target: Encounte
     if (effect.weapon && textKey(effect.weapon) !== textKey(weaponName ?? "")) {
       continue;
     }
-    // An improvised weapon is a thing no SRD weapon row names (a chair leg).
-    if (effect.improvised && (!weaponName || weaponNamed(weaponName) || authoredNaturalWeapon(sheet, weaponName))) {
+    // An improvised weapon is a thing no SRD weapon row names (a chair leg),
+    // or a tool whose row says so (a crowbar).
+    const row = effect.improvised && weaponName ? weaponNamed(weaponName) : null;
+    if (effect.improvised && (!weaponName || (row && row.category !== "improvised") || authoredNaturalWeapon(sheet, weaponName))) {
       continue;
     }
     if (effect.firstRoundOnly && encounter.round > 1) {

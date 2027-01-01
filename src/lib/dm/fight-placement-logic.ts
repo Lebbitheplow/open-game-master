@@ -347,6 +347,11 @@ function ambushOf(args: Args, opening: Opening): "enemies" | "party" | null {
   if (told === "enemies" && args.surprised === undefined && !opening.sprungOn && opening.feet !== null) {
     return null;
   }
+  // Surprised by somebody who sprang out of nowhere: who notices them in time
+  // is rolled, hero by hero (encounter-tools.ts handleStartEncounter).
+  if (args.surprised === "party" && opening.sprungOn) {
+    return "enemies";
+  }
   if (args.surprised === "enemies" || args.surprised === "party" || told === "enemies") {
     return told;
   }

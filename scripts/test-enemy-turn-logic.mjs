@@ -105,10 +105,10 @@ test("Aggressive's speed takes only steps that do not end farther from the neare
   assert.deepEqual(turns.towardSteps({ x: 5, y: 0 }, east, 0, nearest), east, "sideways at the same distance is still toward");
 });
 
-test("only Dash, Disengage, Dodge and Escape are an enemy's take_action", () => {
-  assert.deepEqual([...turns.ENEMY_TAKE_ACTIONS], ["dash", "disengage", "dodge", "escape", "wake", "rally", "search"]);
+test("the actions an enemy may take are the book's, Help among them", () => {
+  assert.deepEqual([...turns.ENEMY_TAKE_ACTIONS], ["dash", "disengage", "dodge", "escape", "wake", "rally", "search", "help"]);
   assert.equal(turns.isEnemyTakeAction("dash"), true);
-  assert.equal(turns.isEnemyTakeAction("help"), false);
+  assert.equal(turns.isEnemyTakeAction("help"), true);
   assert.equal(turns.isEnemyTakeAction("hide"), false);
 });
 

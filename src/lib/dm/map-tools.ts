@@ -110,6 +110,7 @@ import { longRangeTilesOf, pastNormalRange } from "@/lib/dm/attack-rules";
 import { dragLandings, draggedWords, enemyDrag, setDownDragged } from "@/lib/dm/drag-move";
 import { walkCostFactor } from "@/lib/dm/drag";
 import { flightOf, markSqueezing } from "@/lib/dm/token-state";
+import { friendInTheLine } from "@/lib/dm/walk-cover";
 import { livePurchase } from "@/lib/dm/legendary-logic";
 import { swallowRowWalk } from "@/lib/dm/swallow";
 import { badArguments, toolError, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
@@ -857,7 +858,8 @@ export function handleMoveToken(
       // opportunity attack (provoking-move-logic.ts); a companion it plays
       // is its own to risk.
       const askFirst = turn.actor === "ai" && !aiPlaysSheet(campaign, fresh) ? turn.id : undefined;
-      return walkCharacter(campaign, encounter, map, fresh, resolved.token, { x: args.x, y: args.y }, { drag: args.drag, careful: args.careful, ...(askFirst ? { askFirst } : {}) });
+      const walked = walkCharacter(campaign, encounter, map, fresh, resolved.token, { x: args.x, y: args.y }, { drag: args.drag, careful: args.careful, ...(askFirst ? { askFirst } : {}) });
+      return askFirst && !("error" in walked) ? { ...walked, ...friendInTheLine(campaign, encounter, map, fresh) } : walked;
     }
     // The move a character readied releases off their turn, by whoever runs
     // the table (readied-release.ts: their reaction, up to their speed).

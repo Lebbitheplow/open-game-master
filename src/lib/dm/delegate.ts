@@ -45,7 +45,7 @@ import { rallyTurn } from "@/lib/dm/rally-turn";
 import { potionTurn } from "@/lib/dm/carried";
 import { searchTurn } from "@/lib/dm/enemy-search-turn";
 import { WITS_WORDS } from "@/lib/dm/intent";
-import { aimHold, witsIn } from "@/lib/dm/wits";
+import { aimHold, leavesBe, witsIn } from "@/lib/dm/wits";
 import { beyondReach } from "@/lib/dm/fight-away-logic";
 import { dominationOrderOf, otherSide, type CombatSide } from "@/lib/dm/combat-sides-logic";
 import { sideOf, type Combatant } from "@/lib/dm/combatant";
@@ -338,7 +338,10 @@ export async function playMonsterTurns(campaign: Campaign): Promise<MonsterTurnO
         // Nor is it shown one it cannot strike at all (its charmer, a hero in
         // another creature's belly): the model's choice of them was refused
         // and the turn lost.
-        const open = inSight.filter((foe) => !aimHold(fresh, foe.kind === "sheet" ? foe.sheet : foe.enemy).barred);
+        const open = inSight.filter((foe) => {
+          const body = foe.kind === "sheet" ? foe.sheet : foe.enemy;
+          return !aimHold(fresh, body).barred && !leavesBe(fight, fresh, body);
+        });
         // A Dominate spell's order says whom it attacks, and no model is asked.
         const order = dominationOrderOf(fresh.conditions, fresh.conditionMeta as Record<string, Record<string, unknown>>);
         const sent = open.find((foe) => foe.id === order);

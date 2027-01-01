@@ -13,7 +13,10 @@ import { gearDefFor } from "@/lib/srd/magic-gear";
 
 export type SrdWeapon = {
   name: string;
-  category: "simple" | "martial" | "firearm" | "exotic";
+  // "improvised": a tool held and drawn like a weapon that nobody trains with
+  // (a crowbar). It swings as SRD 5.1's improvised weapon, whatever this row's
+  // holder knows (src/lib/dm/attack-logic.ts weaponAttackProfile).
+  category: "simple" | "martial" | "firearm" | "exotic" | "improvised";
   kind: "melee" | "ranged";
   damage: string;
   // Mechanical properties the attack engine reads (finesse, thrown,
@@ -101,7 +104,9 @@ const WEAPON_ROWS: SrdWeapon[] = [
   { name: "Heavy Spanner", category: "exotic", kind: "melee", damage: "1d8 bludgeoning" },
   { name: "Sword Cane", category: "exotic", kind: "melee", damage: "1d6 piercing", properties: ["finesse", "light"] },
   { name: "Machete", category: "simple", kind: "melee", damage: "1d6 slashing", properties: ["light"] },
-  { name: "Crowbar", category: "simple", kind: "melee", damage: "1d6 bludgeoning" },
+  // SRD 5.1 lists it as gear. It was a trained 1d6 against a man and an
+  // improvised 1d4 against a door (arc run 2027-01-01, B17).
+  { name: "Crowbar", category: "improvised", kind: "melee", damage: "1d4 bludgeoning" },
   { name: "Silvered Stake", category: "simple", kind: "melee", damage: "1d4 piercing", properties: ["finesse", "light", "thrown"], rangeFt: 20 },
   { name: "Censer Mace", category: "simple", kind: "melee", damage: "1d6 bludgeoning" },
   { name: "Hurled Vial", category: "simple", kind: "ranged", damage: "1d6 acid", properties: ["thrown"], rangeFt: 20 },

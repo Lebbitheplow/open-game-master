@@ -26,6 +26,9 @@ import { storedRace } from "@/lib/npc-race";
 import { GENDERS, type Gender } from "@/lib/gender";
 import { pickedGender } from "@/lib/actor-sex-logic";
 import { synthesizeStats } from "@/lib/bestiary/synthesize";
+import { applyRecipe } from "@/lib/bestiary/adjust-logic";
+import { crRowIndex } from "@/lib/bestiary/derive-cr";
+import { draftFromStats } from "@/lib/bestiary/monster-draft";
 import { madeUpFoeStats } from "@/lib/bestiary/made-up-foe";
 import { encounterCeiling, evaluateEncounter, fitWords } from "@/lib/srd/encounter-math";
 import { nameArrivals, spliceIntoOrder, unnumbered } from "@/lib/dm/encounter-logic";
@@ -143,6 +146,9 @@ export type ResolvedEnemyRequest = {
   // A Cast NPC with no stat block, at a challenge fitted to the party
   // (cast-foes.ts fitStandIns).
   fitted?: true;
+  // A listed creature asked for at another challenge than its own, and the
+  // one its block prints (atChallenge).
+  rated?: { from: number };
   // A foe the story's plan names (planned-foes.ts), fitted the same way and
   // made as the creature the plan describes. `asked`: the challenge the GM
   // sent for it, which it never fights above.
@@ -156,7 +162,7 @@ export function fitFoe(entry: ResolvedEnemyRequest): FitFoe {
     name: entry.name,
     cr: entry.stats.cr,
     type: entry.stats.type,
-    ...(entry.npcId || entry.sheetFoe || entry.returning || entry.fitted ? { fixed: true } : {}),
+    ...(entry.npcId || entry.sheetFoe || entry.returning || entry.fitted || entry.rated ? { fixed: true } : {}),
     ...(entry.carries || entry.led ? { paired: true } : {}),
   };
 }
@@ -257,6 +263,18 @@ export function groupInitiatives(campaignId: string, rows: ResolvedEnemyRequest[
     return total;
   });
   return totals.map((total, index) => (follows[index] === undefined ? total : (totals[follows[index]] ?? total)));
+}
+
+// A listed creature asked for at another challenge than it prints, scaled to
+// it by the workshop's own scaling (bestiary/adjust-logic.ts). The rating was
+// read only for a name the bestiary lacks, so an act's boss sent as a bandit
+// at challenge 2 stood with a bandit's 11 hit points and fell to one arrow
+// (arc run 2027-01-01). Null when nothing changes.
+function atChallenge(stats: EnemyStats, asked: number | undefined): { stats: EnemyStats; from: number } | null {
+  if (asked === undefined || crRowIndex(asked) === crRowIndex(stats.cr)) {
+    return null;
+  }
+  return { stats: applyRecipe(draftFromStats("", stats), { cr: asked }).stats, from: stats.cr };
 }
 
 // Resolves every requested enemy before anything is created. Returns the
@@ -373,7 +391,10 @@ export function resolveEnemyRequests(
     }
     // A name the bestiary does not know, with a rating: what its name says it
     // is decides its kind (made-up-foe.ts).
-    const stats = match ? match.stats : madeUpFoeStats(request.cr ?? 0.5, `${request.monster} ${request.name ?? ""}`);
+    const printed = match ? match.stats : madeUpFoeStats(request.cr ?? 0.5, `${request.monster} ${request.name ?? ""}`);
+    const scaled = match && !npc ? atChallenge(match.stats, request.cr) : null;
+    const stats = scaled?.stats ?? printed;
+    const rated = scaled ? { rated: { from: scaled.from } } : {};
     const displayName =
       request.name?.trim() || match?.reskinName || match?.baseName || request.monster.trim();
     if (npc && campaignId) {
@@ -414,15 +435,15 @@ export function resolveEnemyRequests(
         field({
           slug: match?.slug ?? "custom",
           name: displayName,
-          stats,
+          // Back from an earlier fight, they are who they were there.
+          ...(lastRow ? { stats: printed, returning: lastRow.id } : { stats, ...rated }),
           npcId: named.id,
-          ...(lastRow ? { returning: lastRow.id } : {}),
         }, request, group);
       }
       continue;
     }
     for (let index = 0; index < count; index += 1) {
-      field({ slug: match?.slug ?? "custom", name: displayName, stats, group, ...look }, request, group);
+      field({ slug: match?.slug ?? "custom", name: displayName, stats, group, ...rated, ...look }, request, group);
     }
   }
   if (trouble.unknown) {

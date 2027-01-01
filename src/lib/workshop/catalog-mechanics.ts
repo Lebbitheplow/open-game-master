@@ -56,7 +56,9 @@ export function itemMechanicsOf(row: Row): Record<string, unknown> | null {
   const worn = magicItemNamed(name);
   // The weapon or suit the engine reads it as, so a copy of another
   // document's row (a Kite shield, a Wormsilk Whip) keeps its block too.
-  const named = rowWeapon({ name });
+  // A tool swung as an improvised weapon (a crowbar) is gear, as any other.
+  const carried = rowWeapon({ name });
+  const named = carried?.category === "improvised" ? null : carried;
   const def = gearDefNamed(name);
   const checks = checkRidersNamed(name);
   const spells = itemSpellsOf(name);

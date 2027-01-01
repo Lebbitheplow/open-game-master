@@ -104,7 +104,16 @@ export function drop(
     item: handedOverRow(row, removal.removed, { from: sheet.id }),
     droppedBy: sheet.name,
   });
-  saveEquipment(campaign, turn, sheet, removal.equipment, "drop_item", { name: row.name, dropped: removal.removed }, reason || `Dropped ${row.name}`);
+  // The hand that held one is empty now, as after a throw (throwToGround): a
+  // second axe of the pair is drawn before it is used. Left "in hand", it
+  // kept a hero from her two-handed crossbow with nothing in her fists (arc
+  // run 2027-01-01).
+  const rest = lineNamed(removal.equipment, row.name);
+  const equipment =
+    kind === "weapon" && row.equipped === true && row.qty > removal.removed && rest >= 0
+      ? removal.equipment.map((item, at) => (at === rest ? { ...item, equipped: false } : item))
+      : removal.equipment;
+  saveEquipment(campaign, turn, sheet, equipment, "drop_item", { name: row.name, dropped: removal.removed }, reason || `Dropped ${row.name}`);
   if (map) {
     publishBattleMapUpdate(campaign.id);
   }
@@ -287,7 +296,22 @@ export function pickUp(
     budget = spent.budget;
     cost = spent.note ?? "";
   }
-  const taken = Math.min(qty, found.item.item.qty);
+  // The rest of what was asked for, from the same thing lying beside it: two
+  // axes dropped one at a time are two entries, and "both" took one and said
+  // it was done. In a fight, only from the square the hand is already at.
+  const more: Array<{ id: string; take: number }> = [];
+  let taken = Math.min(qty, found.item.item.qty);
+  for (const { item, apart } of candidates) {
+    if (taken >= qty) {
+      break;
+    }
+    const same = item.id !== found.item.id && item.ownerId === found.item.ownerId && textKey(item.item.name) === textKey(found.item.item.name);
+    if (same && (encounter ? apart !== null && apart <= 1 && item.x === found.item.x && item.y === found.item.y : true)) {
+      const take = Math.min(qty - taken, item.item.qty);
+      more.push({ id: item.id, take });
+      taken += take;
+    }
+  }
   const fresh = getSheetById(sheet.id) ?? sheet;
   // A row its owner let go of as they fell comes back still attuned
   // (fallen-gear.ts): letting go never ends an attunement; a hand-over does.
@@ -299,7 +323,10 @@ export function pickUp(
   if (tooHeavy) {
     return { ...tooHeavy, error: `${tooHeavy.error} It stays where it lies.` };
   }
-  takeFromDroppedItem(found.item.id, taken);
+  takeFromDroppedItem(found.item.id, taken - more.reduce((sum, entry) => sum + entry.take, 0));
+  for (const entry of more) {
+    takeFromDroppedItem(entry.id, entry.take);
+  }
   saveEquipment(campaign, turn, fresh, hold.equipment, "pick_up_item", { name: found.item.item.name, taken }, reason || `Picked up ${found.item.item.name}`);
   if (encounter && budget) {
     storeBudget(encounter, budget);
@@ -307,7 +334,7 @@ export function pickUp(
   publishBattleMapUpdate(campaign.id);
   return {
     ok: true,
-    applied: `${sheet.name} picks up ${taken > 1 ? `${taken} ` : ""}${found.item.item.name}${found.item.droppedBy && textKey(found.item.droppedBy) !== textKey(sheet.name) ? ` (dropped by ${found.item.droppedBy})` : ""}${hold.held ? "" : "; their hands are full, so it goes in the pack"}.`,
+    applied: `${sheet.name} picks up ${taken > 1 ? `${taken} ` : ""}${found.item.item.name}${found.item.droppedBy && textKey(found.item.droppedBy) !== textKey(sheet.name) ? ` (dropped by ${found.item.droppedBy})` : ""}${hold.held ? "" : "; their hands are full, so it goes in the pack"}.${taken < qty ? ` Only ${taken} lay there, not ${qty}.` : ""}`,
     ...(cost ? { cost } : {}),
   };
 }

@@ -75,6 +75,7 @@ import { jobSwing } from "@/lib/dm/job-swing";
 import { alternativeBlow, attackNamed, charmedBy, enemyAttackProfile, pastRangedLimit, plannedSwings, swingMode, type EnemyAttackProfile } from "@/lib/dm/enemy-profile";
 import { publishFx, tokenPosition } from "@/lib/dm/fx";
 import { hasTrait, multiattackAbilities } from "@/lib/dm/monster-abilities";
+import { spendFoeHelp } from "@/lib/dm/enemy-help";
 import { creatureTraitOdds, enemySwingOdds, hasFeatureNamed } from "@/lib/dm/enemy-swing-odds";
 import { creatureClaim } from "@/lib/dm/first-strike";
 import { openLastHit } from "@/lib/dm/last-hit";
@@ -943,6 +944,7 @@ function attackRoutine(
       longRange: mode.longRange,
       distance: spatial.distance,
       outdoorsOnMap: Boolean(attackerPos && targetPos && boardForWeather?.outdoors),
+      spell: attack.spellAttack === true,
       underwater,
       riders,
       defended,
@@ -964,6 +966,7 @@ function attackRoutine(
           longRange: mode.longRange,
           distance: spatial.distance,
           outdoorsOnMap: Boolean(attackerPos && targetPos && boardForWeather?.outdoors),
+          spell: attack.spellAttack === true,
           underwater,
           riders,
           defended,
@@ -980,6 +983,13 @@ function attackRoutine(
     });
     // A one-shot rider (Vicious Mockery) is spent by the roll it rode (spell-retort.ts).
     weighing = spendEnemyRiders(standing, riders) ?? weighing;
+    // Another creature's Help was for the first attack roll (enemy-help.ts).
+    const unhelped = spendFoeHelp(standing.id, target.id);
+    if (unhelped) {
+      standing.conditions = unhelped.conditions;
+      standing.conditionMeta = unhelped.conditionMeta;
+      weighing = unhelped.conditions;
+    }
     const hitRoll = recordRoll({
       campaignId: campaign.id,
       characterId: target.id,

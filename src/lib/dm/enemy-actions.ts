@@ -48,6 +48,7 @@ import { listSheets } from "@/lib/db/sheets";
 import { shakeAwake } from "@/lib/dm/shake-awake";
 import { rallyBy } from "@/lib/dm/rally";
 import { searchBy } from "@/lib/dm/enemy-search";
+import { foeHelpPlan, layFoeHelp } from "@/lib/dm/enemy-help";
 
 // Slow: an action or a bonus action on its turn, not both (SRD 5.1), and
 // strife's third level with it. The refusal, or null.
@@ -325,6 +326,30 @@ function manacleUse(campaign: Campaign, turn: DmTurn, enemy: EncounterEnemy, enc
   return done ?? { error: "Manacles need a target: targetCharacterId names the character bound or freed. Nothing was spent.", retry: true };
 }
 
+// Help for a friend's attack at a character beside the helper (enemy-help.ts).
+function helpFriend(campaign: Campaign, enemy: EncounterEnemy, encounter: Encounter, bonus: boolean, args: { targetCharacterId?: string; targetEnemyId?: string }): ToolResult {
+  const route = routeFor(encounter, enemy, bonus, null, false, "Help");
+  if (typeof route !== "string") {
+    return route;
+  }
+  const plan = foeHelpPlan(campaign, encounter, enemy, args);
+  if ("error" in plan) {
+    return plan;
+  }
+  const live = getActiveEncounter(campaign.id) ?? encounter;
+  spendEnemyAction(live, enemy.id);
+  noteSpent(live, enemy.id, route, "help");
+  saveEncounter(live);
+  layFoeHelp(enemy.id, plan.friend, plan.against.id);
+  publishEncounter(campaign.id);
+  return {
+    ok: true,
+    action: "Help",
+    cost: COSTS[route],
+    applied: `${plan.friend.displayName} has advantage on its first attack against ${plan.against.name} before ${enemy.displayName}'s next turn; the server spends it on that roll.`,
+  };
+}
+
 // Shaking an ally awake out of Sleep or Hypnotic Pattern (shake-awake.ts):
 // its action, paid once the sleeper is named and beside it.
 function wake(campaign: Campaign, enemy: EncounterEnemy, encounter: Encounter, bonus: boolean, args: { targetCharacterId?: string; targetEnemyId?: string }): ToolResult {
@@ -422,13 +447,13 @@ export function handleEnemyTakeAction(
   }
   if (!isEnemyTakeAction(args.action)) {
     // What bars the act comes first (tool-errors.ts): a stunned goblin is
-    // told it is stunned before it is told Help is no action of its.
+    // told it is stunned before it is told Hide is no action of its.
     const allowed = canEnemyAct({ enemy, encounter, kind: bonus ? "bonus" : "action" });
     if (!allowed.ok) {
       return toolError(allowed);
     }
     return {
-      error: `An enemy's take_action is dash, disengage, dodge, escape, wake, search, a leader's rally, or use_object with Manacles on a character; ${args.action.replace(/_/g, " ")} is a character's here. Its attacks are enemy_attack, its spells and abilities cast_at_player or aoe_damage. Nothing was spent.`,
+      error: `An enemy's take_action is dash, disengage, dodge, escape, wake, search, help, a leader's rally, or use_object with Manacles on a character; ${args.action.replace(/_/g, " ")} is a character's here. Its attacks are enemy_attack, its spells and abilities cast_at_player or aoe_damage. Nothing was spent.`,
       retry: true,
     };
   }
@@ -458,6 +483,8 @@ export function handleEnemyTakeAction(
       return wake(campaign, enemy, encounter, bonus, args);
     case "rally":
       return rally(campaign, turn, enemy, encounter, bonus);
+    case "help":
+      return helpFriend(campaign, enemy, encounter, bonus, args);
     case "search":
       return search(campaign, turn, enemy, encounter, bonus);
   }

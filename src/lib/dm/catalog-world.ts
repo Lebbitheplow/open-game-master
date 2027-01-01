@@ -289,7 +289,7 @@ export const WORLD_ADJUDICATIONS: CatalogEntry[] = [
         options: [
           { value: "calm", label: "Calm" },
           { value: "breeze", label: "Breeze" },
-          { value: "gale", label: "Gale (ranged attacks past 30 ft at disadvantage)" },
+          { value: "gale", label: "Gale (ranged weapon attacks at disadvantage)" },
         ],
       },
       {

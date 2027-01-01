@@ -16,6 +16,7 @@ import { synthesizeStats } from "@/lib/bestiary/synthesize";
 import { personIsHere, standInCr } from "@/lib/dm/cast-foes-logic";
 import { bestiaryFor } from "@/lib/bestiary";
 import { underItsOwnName } from "@/lib/dm/foe-fit-logic";
+import { formatCr } from "@/lib/srd/beast-forms";
 import { SRD_CREATURES } from "@/lib/srd/srd-creatures";
 import { plannedFoeStats } from "@/lib/dm/planned-foes-logic";
 import type { ResolvedEnemyRequest } from "@/lib/dm/encounter-spawn";
@@ -71,7 +72,10 @@ export function fitStandIns(campaign: Pick<Campaign, "difficulty">, levels: read
 }
 
 // What a result says of one fielded so, on their row.
-export function fittedLine(entry: Pick<ResolvedEnemyRequest, "fitted" | "stats" | "planned"> | undefined): { fitted?: string } {
+export function fittedLine(entry: Pick<ResolvedEnemyRequest, "fitted" | "stats" | "planned" | "rated"> | undefined): { fitted?: string } {
+  if (entry?.rated) {
+    return { fitted: `Scaled from challenge ${formatCr(entry.rated.from)} to the ${formatCr(entry.stats.cr)} asked for. Its attacks and defences are on its row.` };
+  }
   if (!entry?.fitted) {
     return {};
   }

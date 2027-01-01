@@ -37,6 +37,7 @@ import { castUnasked } from "@/lib/dm/cast-unasked";
 import { slotRedirect } from "@/lib/dm/cast-redirect";
 import { castSpell } from "@/lib/dm/cast-guard";
 import { spellHeldProblem } from "@/lib/dm/cast-rules";
+import { fightPurseTwice } from "@/lib/dm/fight-purse";
 import { treasureCall } from "@/lib/dm/hoard";
 import { questPayRefusal } from "@/lib/dm/quest-reward";
 import { resolveSheetRef } from "@/lib/dm/rolls";
@@ -225,6 +226,9 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
       }
       return { args: rawArguments };
     case "enemy_attack":
+      // No advantage claimed for a creature counts, whatever it names
+      // (first-strike.ts creatureClaim), so there is nothing to ask for.
+      return args.advantage === "advantage" ? { args: rawArguments } : claimSource(args, rawArguments);
     case "request_roll":
       return claimSource(args, rawArguments);
     case "use_spell_slot":
@@ -232,7 +236,7 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
     // A won fight's experience is the server's (fightXpTwice below).
     case "award_xp":
     case "party_award": {
-      const twice = fightXpTwice(ctx, name, args) ?? questPayRefusal(ctx.campaign, ctx.turn, name, args, ctx.sheetsById);
+      const twice = fightXpTwice(ctx, name, args) ?? questPayRefusal(ctx.campaign, ctx.turn, name, args, ctx.sheetsById) ?? awardPurseTwice(ctx, name, args);
       // Then by the foes' names, and sized by level (story-xp.ts).
       return twice ? { result: twice } : storyAwardGate(ctx, name, args, rawArguments);
     }
@@ -398,6 +402,17 @@ function coinShort(ctx: GateContext, args: Record<string, unknown>): ToolError |
   };
 }
 
+// The fallen's purse in a party_award's gold, which it splits among them.
+function awardPurseTwice(ctx: GateContext, name: string, args: Record<string, unknown>): ToolError | null {
+  const named = Array.isArray(args.characterIds) ? args.characterIds : [];
+  const share = Math.floor((Number(args.gold) || 0) * 100 / Math.max(1, named.length));
+  if (name !== "party_award" || share <= 0) {
+    return null;
+  }
+  const sheets = named.flatMap((ref) => resolveSheetRef(String(ref), [...ctx.sheetsById.values()], ctx.sheetsById) ?? []);
+  return sheets.reduce<ToolError | null>((found, sheet) => found ?? fightPurseTwice(ctx.campaign, sheet, share, String(args.reason ?? ""), true), null);
+}
+
 // The same find paid a second time (arc run 2026-12-26, F117). A hero found
 // 28 gp "from a hidden compartment behind the drowned shelves"; a turn later
 // their player counted the purse aloud, and the GM paid "the hidden
@@ -419,6 +434,10 @@ function samePurseTwice(ctx: GateContext, args: Record<string, unknown>): ToolEr
   const why = typeof args.reason === "string" ? args.reason : "";
   if (!sheet || "problem" in move || move.copper <= 0 || args.additional === true || !why.trim()) {
     return null;
+  }
+  const fallen = fightPurseTwice(ctx.campaign, sheet, move.copper, why);
+  if (fallen) {
+    return fallen;
   }
   const language = ctx.campaign.gameSettings.tableLanguage;
   const mine = new Set(stems(why, language));

@@ -68,6 +68,8 @@ export function previewAdvantage(
   // disadvantage; the board says whether one is.
   if (edge?.hostileBeside && !melee) sources.push("disadvantage");
   if (range === "long") sources.push("disadvantage");
+  // A gale blows a weapon's shot off its line, never a spell's.
+  if (edge?.gale && !melee && card.intent?.card === "attack") sources.push("disadvantage");
   return { advantage: mergeAdvantage(sources), melee, range };
 }
 

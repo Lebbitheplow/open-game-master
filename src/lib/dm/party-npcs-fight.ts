@@ -24,6 +24,7 @@ import { allyBlockAt, allyField, foeStateAfterFight, MOST_FRIENDS, roleBlockServ
 import { MAX_COMBATANTS, partyLevelsFor } from "@/lib/dm/party-budget";
 import { plannedEntry } from "@/lib/dm/planned-foes";
 import { openAside } from "@/lib/dm/turn-seats";
+import { isConditionNamed } from "@/lib/srd/feature-names";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 
 // How far back a scene's own words reach: the last posts before the fight.
@@ -76,6 +77,13 @@ function allyEntry(campaign: Campaign, npc: Npc, field: AllyField, travels: bool
   }
   const trade = npc.role ? resolveMonster(npc.role, campaign.gameSettings, authors) : null;
   const fighter = trade !== null && trade.slug !== UNARMED_ALLY_BLOCK;
+  // Somebody the party had held goes along with it and owes it no fight: they
+  // stand there as themselves, out of the fighting, until the GM has them act.
+  const wasHeld = Boolean(npc.state.freedBy) && [...sheetNamesById(campaign.id).values()].some((name) => textKey(name) === textKey(npc.state.freedBy ?? ""));
+  if (!fighter && wasHeld) {
+    const entry = plain(UNARMED_ALLY_BLOCK);
+    return entry ? { entry, joins: false } : null;
+  }
   // A passer-by is what their trade says; somebody the story counts on
   // stands as firmly as the party's level asks of anyone beside it.
   if (!travels && !npc.arcCastId) {
@@ -84,7 +92,7 @@ function allyEntry(campaign: Campaign, npc: Npc, field: AllyField, travels: bool
   }
   const ladder = plain(allyBlockAt(level)) ?? plain("guard");
   const entry = ladder && trade && fighter && roleBlockServes(trade.stats, ladder.stats, level) ? { slug: trade.slug, name: npc.name, stats: trade.stats } : ladder;
-  return entry ? { entry, joins: travels || fighter } : null;
+  return entry ? { entry, joins: !wasHeld && (travels || fighter) } : null;
 }
 
 const castOnTheirOwn = (campaignId: string) => listNpcs(campaignId).filter((npc) => !npc.archived && !npc.companionSheetId);
@@ -201,7 +209,9 @@ export function fieldPartyNpcs(campaign: Campaign, encounter: Encounter, taken: 
   setEncounterSides(encounter.id, sides);
   const aside = rows.flatMap((row, index) => {
     const helpless = fielded[index].field.conditions.length > 0;
-    return helpless || !fielded[index].joins ? [{ id: row.id, helpless }] : [];
+    // Friendly only while a spell has them so: no fighter of the party's.
+    const charmed = row.conditions.some((entry) => isConditionNamed(entry, "charmed"));
+    return helpless || charmed || !fielded[index].joins ? [{ id: row.id, helpless }] : [];
   });
   if (aside.length) {
     openAside(encounter, aside);
