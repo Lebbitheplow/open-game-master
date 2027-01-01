@@ -20,7 +20,7 @@ const MIN_REPEAT_CHARS = 30;
 // English one, and so does the « of a line set »…«. A French line closes on
 // a » after a space (« Bien. »), unless a word follows it at once: that » opens
 // the next line set the German way.
-const SENTENCE = /[^.!?\n]+(?:[.!?]+(?:["'”’“«)\]]|[ \u00a0\u202f]»(?![\p{L}\p{N}]))*)?\s*|\s+/gu;
+export const SENTENCE = /[^.!?\n]+(?:[.!?]+(?:["'”’“«)\]]|[ \u00a0\u202f]»(?![\p{L}\p{N}]))*)?\s*|\s+/gu;
 
 const sentencesToCut = (text: string): string[] => {
   const pieces = cutPieces(text, SENTENCE).map((piece) => piece.text);
@@ -638,7 +638,7 @@ export function freshPartOfRepeat(text: string, earlier: readonly string[]): str
 // How many of the GM's newest passages a reply is held against.
 export const REPEAT_LOOKBACK = 8;
 
-const WORD = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
+export const WORD = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
 
 // The sentences of a passage long enough to count as told again, as their
 // words.
@@ -652,7 +652,7 @@ function longSentences(text: string): string[][] {
 // dead bandit, your breath pluming in the cold air." after "You stand over
 // the dead Sentry, ...". Most of the longer one's words, counted with their
 // repeats: `share` of them.
-function sameSentence(now: readonly string[], before: readonly string[], share = 0.85): boolean {
+export function sameSentence(now: readonly string[], before: readonly string[], share = 0.85): boolean {
   const longer = Math.max(now.length, before.length);
   if (Math.min(now.length, before.length) < 6) {
     return now.join(" ") === before.join(" ");

@@ -225,5 +225,18 @@ await test("The notes the server leaves the next turn are no facts of the world 
   world.close();
 });
 
+await test("A speech an earlier scene gave comes back from another mouth inside a new paragraph: the table reads the new part alone.", async () => {
+  const { world, heroes: [vesper] } = await table([{ name: "Vesper Ilmarin", class: "wizard", level: 4 }]);
+  const BELLS = "But I'll tell you what I never said to a clerk, because you asked before anyone else did. Those crates the grey coats loaded at the weighbridge, I heard them off the deck before she left.";
+  const turn = async (text, line) => {
+    model.script([reply({ text })]);
+    return (await model.turn(world, line, vesper.id, vesper.userId)).content;
+  };
+  await turn(`The clerk swallows before each sentence, his eyes on the rain. "${BELLS}"`, "I ask the clerk what he heard.");
+  const now = `Bren wipes the rail and does not look up from it. "There's a fisher's wife on the outer moorings who keeps the tide-bell schedule. ${BELLS}" The quay comes up out of the rain behind him.`;
+  assert.equal(await turn(now, "I ask the skipper who knows the bells."), "Bren wipes the rail and does not look up from it. \"There's a fisher's wife on the outer moorings who keeps the tide-bell schedule.\" The quay comes up out of the rain behind him.");
+  world.close();
+});
+
 model.close();
 finish();
