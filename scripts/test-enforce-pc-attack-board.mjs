@@ -283,7 +283,7 @@ await test("Escape the Horde (a Hunter's Defensive Tactics): opportunity attacks
   assert.equal(newRoll(before).advantage, "disadvantage");
 });
 
-await test("The AI's advantage on an enemy's attack needs a named circumstance the engine does not already decide.", async () => {
+await test("The AI gives an enemy's attack no advantage from a reason of its own; a hindrance the server cannot see still counts.", async () => {
   const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
   const { invokeEngine } = await import("../src/lib/dm/invoke.ts");
   const [enemy] = await stage(human);
@@ -315,9 +315,16 @@ await test("The AI's advantage on an enemy's attack needs a named circumstance t
   const bare = await attack({ advantage: "advantage" });
   assert.equal(bare.out.ok, true, bare.out.error);
   assert.equal(bare.roll.advantage, "none");
+  // Somebody down on the ice is prone, and goes on record as it: a named
+  // reason alone gave a creature two dice at whoever the story liked (arc run
+  // 2027-01-01, #17).
   const ruled = await attack({ advantage: "advantage", advantageSource: "other", advantageReason: "the fighter slipped on the ice" });
   assert.equal(ruled.out.ok, true, ruled.out.error);
-  assert.equal(ruled.roll.advantage, "advantage");
+  assert.equal(ruled.roll.advantage, "none");
+  assert.match(JSON.stringify(ruled.out.result), /A real circumstance goes on record first: set_condition/);
+  const hindered = await attack({ advantage: "disadvantage", advantageSource: "other", advantageReason: "smoke in its eyes" });
+  assert.equal(hindered.out.ok, true, hindered.out.error);
+  assert.equal(hindered.roll.advantage, "disadvantage");
 });
 
 await kit.endFight();
