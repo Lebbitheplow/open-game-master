@@ -13,7 +13,7 @@
 // else as a commoner, with the Deception their nature gives so the same
 // person lies equally well whichever tool asks.
 
-import { resolveMonster } from "@/lib/bestiary";
+import { resolveMonster, type ResolvedMonster } from "@/lib/bestiary";
 import type { EnemyStats } from "@/lib/bestiary/statblock";
 import type { Campaign } from "@/lib/db/campaigns";
 import { nearestNpcName } from "@/lib/db/npcs";
@@ -25,11 +25,21 @@ import { plannedOpponent } from "@/lib/dm/planned-foes";
 import { deceptionFromNature } from "@/lib/dm/scheme-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import type { ToolError } from "@/lib/dm/tool-errors";
+import { textKey } from "@/lib/language/text-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
 // The block an ordinary person is rolled with when nothing says otherwise
 // (SRD 5.1, Nonplayer Characters).
 export const ORDINARY_PERSON_BLOCK = "commoner";
+
+// The block a person's role gives them, where the bestiary has one of exactly
+// that name. The bestiary's own search is wider, for a storyteller who writes
+// "wolf" for a Dire Wolf: it read a clerk as a Kobold Spellclerk and a merchant
+// as a Merchant Captain, so a clerk slept at 21 hit points and not at 4.
+export function roleBlock(campaign: Campaign, role: string | null | undefined): ResolvedMonster | null {
+  const found = role ? resolveMonster(role, campaign.gameSettings, { userIds: spellAuthorsFor(campaign) }) : null;
+  return found && [found.baseName, found.reskinName ?? ""].some((name) => textKey(name) === textKey(role ?? "")) ? found : null;
+}
 
 // The tracked NPC or companion a contest names, or null when the name is
 // neither: the bestiary's stat block by that name answers instead.
@@ -51,7 +61,7 @@ export function trackedOpponent(campaign: Campaign, rawName: string, sheets: Cha
   }
   // Somebody the plan names as a foe is the creature a fight would field.
   const planned = plannedOpponent(campaign, subject.name);
-  const ordinary = planned ?? (subject.npc?.role ? resolveMonster(subject.npc.role, campaign.gameSettings, authors) : null) ?? resolveMonster(ORDINARY_PERSON_BLOCK, campaign.gameSettings, authors);
+  const ordinary = planned ?? roleBlock(campaign, subject.npc?.role) ?? resolveMonster(ORDINARY_PERSON_BLOCK, campaign.gameSettings, authors);
   const stats = (ordinary?.stats ?? {}) as EnemyStats;
   return {
     name: subject.name,

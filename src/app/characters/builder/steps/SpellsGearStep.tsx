@@ -3,6 +3,7 @@
 import { hasMessage } from "@/lib/i18n/translate";
 import { Star } from "lucide-react";
 import { useId, useRef, useState, useSyncExternalStore } from "react";
+import { MaterialNote } from "@/components/sheet/MaterialNote";
 import { SpellBook, type SpellTile } from "@/components/sheet/SpellBook";
 import { AnyListSpellGroup } from "@/components/sheet/AnyListSpellGroup";
 import { ANY_SPELL_LIST, useSpellLookups, useSpellPool, useWiderSpellPool } from "@/components/sheet/useSpellPool";
@@ -907,6 +908,11 @@ export function SpellsSection({
           ) : null
         }
         searchLabel={anyGroup ? t("Find a {class} spell", { class: classLabel }) : undefined}
+      />
+      {/* Read against the gear as it stands below, the class's kit included. */}
+      <MaterialNote
+        hero={{ name: state.name.trim() || t("This character"), class: klass.id, classes: [], equipment: derived.fullEquipment }}
+        spells={[...chosenCantrips, ...chosenSpells].map((name) => tiles.find((tile) => textKey(tile.name) === textKey(name)) ?? { name })}
       />
       {anyGroup ? (
         <div className="mt-3">

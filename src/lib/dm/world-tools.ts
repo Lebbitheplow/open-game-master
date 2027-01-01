@@ -785,6 +785,8 @@ export function handlePassTime(
     ...(moved.deathSaves.length ? { deathSaves: moved.deathSaves } : {}),
     // A commanded undead's hourly save (ar-ws-command-hours.ts), rolled the same way.
     ...(moved.hourSaves.length ? { hourlySaves: moved.hourSaves } : {}),
+    // A charm that ran out in it (mind-hold.ts).
+    ...(moved.mindsFreed.length ? { spellsEnded: moved.mindsFreed } : {}),
     // Something found the party while the time passed (world-tick-logic.ts).
     ...(found !== null ? { disturbed: disturbanceNote("wait", describeDuration(waited), waited < span.minutes ? describeDuration(span.minutes - waited) : null, what) } : {}),
   };

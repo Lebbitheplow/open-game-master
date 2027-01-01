@@ -33,6 +33,7 @@ import { authoredConcentrationGuard } from "@/lib/srd/authored-effects-more";
 import { rollCharacterSave } from "@/lib/dm/forced-save";
 import { saveSaid } from "@/lib/roll-parts";
 import { textKey } from "@/lib/language/text-logic";
+import { endMindsOfSpell } from "@/lib/dm/mind-hold";
 import { mindSharpenerSave } from "@/lib/dm/infusion-charges";
 
 // Server-tracked concentration: casting a concentration spell sets it (and
@@ -134,6 +135,8 @@ export function setConcentration(
 // spell of a minute or more still being cast fails (long-casting-logic.ts).
 function endHeldSpell(campaign: Campaign, sheet: CharacterSheet, spell: string, casting: ReturnType<typeof castingHeldBy>, cause: string) {
   clearSpellConditionsByName(campaign, spell, sheet.userId, sheet.id);
+  // And what it held on the mind of somebody of the story (mind-hold.ts).
+  endMindsOfSpell(campaign.id, sheet.id, spell);
   if (casting) {
     castingFailedNote(campaign, sheet.id, failLine(sheet.name, casting.spell, cause));
   }

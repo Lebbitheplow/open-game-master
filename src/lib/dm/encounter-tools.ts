@@ -1,3 +1,4 @@
+import { layMindsOnRow } from "@/lib/dm/mind-hold";
 import { fitWords } from "@/lib/srd/encounter-math";
 import { takeSettledLines } from "@/lib/dm/after-roll-settle";
 import { dominationOrderOf, otherSide } from "@/lib/dm/combat-sides-logic";
@@ -581,7 +582,7 @@ function handleStartEncounter(
       revealed: entry.revealed,
       ...(carry ? { arrives: carry.arrives } : {}),
     });
-  });
+  }).map((enemy) => layMindsOnRow(campaign.id, enemy));
   // What a creature new to the story's fights is found with (issue 1500,
   // magic items on enemies, step 2; rolled-items.ts): its lots after its
   // group's initiative die and its own hit dice, so those fall as they

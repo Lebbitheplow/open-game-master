@@ -82,6 +82,7 @@ import {
   levelUpHpPreview,
   thirdCasterPickRefusal,
 } from "./level-up-preview";
+import { MaterialNote } from "@/components/sheet/MaterialNote";
 import { SpellBook, type SpellTile } from "@/components/sheet/SpellBook";
 import { AnyListSpellGroup } from "@/components/sheet/AnyListSpellGroup";
 import { classSpellGrants } from "@/lib/srd/class-spell-grants";
@@ -806,6 +807,10 @@ export function LevelUpDialog({
   const remainingCantrips = cantripRoom === null || !anyGroup ? cantripRoom : rooms.cantrips;
   const classPickKeys = new Set([...spellPicks, ...cantripPicks].map((name) => textKey(name)));
   const levelStyle = caster.style;
+  // A class that prepares from its whole list leaves no spell unlearned.
+  const spellsLeftOpen =
+    (levelStyle !== "prepared" && (maxCastable ?? 0) > 0 && remainingPicks !== null && regularPicks.length < remainingPicks) ||
+    (remainingCantrips !== null && cantripPicks.length < remainingCantrips);
   // A sorcerer origin's own spell this level may replace, offered with the
   // spells its feature's rule lets take its place, as the route judges them
   // (src/lib/dm/ar-ws-origin-swap.ts originSwapOffer). A spell already picked
@@ -1073,7 +1078,11 @@ export function LevelUpDialog({
                 ? stepTraining.some(grantOpen)
               : step === "options"
                 ? openSlots.some((slot) => slot.remaining > 0) || choicesDue.some((slot) => !choicePicked(slot.label))
-                : false;
+                // Spells left unpicked went without a word, a wizard's two
+                // for good; the sheet takes them now.
+                : step === "spells" && hostOffers(capabilities, "owedOnSheet")
+                  ? spellsLeftOpen
+                  : false;
   // A subclass grant's picks are the one open choice the server will not
   // take a level without, so that step holds the button until they are made.
   // One that may wait (a ranger's language, a ritual book's two) does not.
@@ -1940,8 +1949,20 @@ export function LevelUpDialog({
                 </>
               ) : null}
 
+              {step === "spells" ? (
+                // Judged as the class that teaches them casts them: a focus
+                // serves its own class's spells.
+                <MaterialNote
+                  hero={{ ...sheet, class: classChoice, classes: [], spellcasting: null }}
+                  spells={[...cantripPicks, ...spellPicks, ...anyChosen].map(
+                    (name) => [...spellPool, ...anyPool].find((spell) => textKey(spell.name) === textKey(name)) ?? { name },
+                  )}
+                />
+              ) : null}
               {stepOpen ? (
-                <p className="reveal text-xs text-stone-500">{t("You can leave this open and take the level now; it stays open for a later level.")}</p>
+                <p className="reveal text-xs text-stone-500">{hostOffers(capabilities, "owedOnSheet")
+                    ? t("You can leave this open and take the level now; the character sheet offers it at any time.")
+                    : t("You can leave this open and take the level now; it stays open for a later level.")}</p>
               ) : null}
               <div className="flex gap-2">
                 <button

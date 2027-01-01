@@ -2,6 +2,7 @@
 // spell planned by aoe-spell.ts, an enemy's breath or spell by enemy-casting.ts,
 // a trap). Split out of encounter-tools-extra.ts; never imports encounter-tools.
 
+import { storySpellHint } from "@/lib/dm/story-saves";
 import { petNamedOn, petOfRef } from "@/lib/dm/pet-on-board";
 import { petCreatureType } from "@/lib/dm/pet-build";
 import { tilesApart } from "@/lib/dm/board-reach";
@@ -123,7 +124,7 @@ export function handleAoeDamage(
 ): ToolResult {
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return noFightRefusal(campaign.id, "No active encounter: aoe_damage hits creatures in a fight. Call start_encounter first.", rawArguments);
+    return noFightRefusal(campaign.id, `No active encounter: aoe_damage hits creatures in a fight. Call start_encounter first.${storySpellHint(campaign, rawArguments)}`, rawArguments);
   }
   let args: z.infer<typeof aoeArgsSchema>;
   try {

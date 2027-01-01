@@ -134,7 +134,7 @@ await test("#25: Insight that ties a liar's Deception tells the hero nothing; on
   assert.equal(tied.total, 10, JSON.stringify(tied));
   assert.equal(tied.dc, 11);
   assert.equal(tied.success, false);
-  assert.match(tied.means, /cannot read this person/);
+  assert.match(tied.means, /cannot tell what this person is about/);
   world.dice(deception("Muriella Vance", 10), insight(11));
   const beaten = await read("Muriella Vance");
   world.clearDice();

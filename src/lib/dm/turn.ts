@@ -2640,9 +2640,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         const setOut = movedParty(turn.conversation, toolCalls);
         // True but for its call, and nothing else owed: it stays on the table
         // while that call is made (`booking`).
-        const standing = faults.length === 1 && !passedOver.length ? faults[0].standing : undefined;
-        if (standing) {
-          booking = { narration, why: { ...faults[0].aside, from: turn.conversation.length } };
+        const only = faults.length === 1 && !passedOver.length ? faults.find((fault) => fault.standing) : undefined;
+        if (only) {
+          booking = { narration, why: { ...only.aside, from: turn.conversation.length } };
         } else if (faults.length) {
           // Held back as every correction's reply is: the model is asked to
           // tell it again, so when nothing follows it is still the turn's story.
@@ -2660,7 +2660,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         }
         turn.conversation.push({
           role: "user",
-          content: oneCorrection([...faults.map((fault) => standing ?? fault.prompt), ...(passedOver.length ? [leftOutPrompt(passedOver, setOut, faults.length > 0)] : [])]),
+          content: oneCorrection([...faults.map((fault) => only?.standing ?? fault.prompt), ...(passedOver.length ? [leftOutPrompt(passedOver, setOut, faults.length > 0)] : [])]),
         });
         saveDmTurn(turn);
         continue;

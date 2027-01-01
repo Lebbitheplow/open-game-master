@@ -196,6 +196,11 @@ const INSPIRATION_ROUNDS = 100;
 // created. The reverse direction refunds points equal to the slot's level.
 const FONT_SLOT_COST: Record<number, number> = { 1: 2, 2: 3, 3: 5, 4: 6, 5: 7 };
 
+// The level of the slot these points pay for exactly, if any.
+function slotBoughtWith(points: number): number | null {
+  return [1, 2, 3, 4, 5].find((level) => FONT_SLOT_COST[level] === points) ?? null;
+}
+
 type FontDirection = "create_slot" | "recover_points";
 
 // The two conversions by the variant the Sorcery Points guidance names (a
@@ -225,15 +230,16 @@ function computeFontOfMagic(
   const key = String(level);
   if (direction === "create_slot") {
     const cost = FONT_SLOT_COST[level];
-    if (!cost) {
-      return { error: `Font of Magic cannot create a slot above 5th level.`, refused: "rules" };
-    }
     const left = state.max - state.used;
-    if (left < cost) {
-      return {
-        error: `Creating a level-${level} slot costs ${cost} sorcery points; ${sheet.name} has ${left}/${state.max} left.`,
-        refused: "rules",
-      };
+    if (!cost || left < cost) {
+      const why = cost
+        ? `Creating a level-${level} slot costs ${cost} sorcery points; ${sheet.name} has ${left}/${state.max} left.`
+        : `Font of Magic cannot create a slot above 5th level.`;
+      // The points sent where the level belongs: what they pay for is named.
+      const meant = slotBoughtWith(level);
+      return meant && level <= left
+        ? { error: `${why} The amount is the slot's level, not the points: ${level} points make a level-${meant} slot, so for that one send amount ${meant}. Nothing was spent.`, retry: true }
+        : { error: why, refused: "rules" };
     }
     const slot = slots[key];
     // A spent slot returns first; otherwise a bonus slot rides on max until
@@ -548,7 +554,7 @@ export function computeUseResource(
     const option = variant?.trim() ? optionsOfKind("metamagic").find((entry) => textKey(entry.n) === textKey(variant)) : undefined;
     if (variant?.trim() && !option) {
       return {
-        error: `${def.displayName} takes variant 'create slot' or 'convert slot' (Font of Magic, the slot's level in amount), 'Quickened Spell', or a Metamagic option by its name; "${variant}" is none of them. For a Metamagic spend give the points in amount. Nothing was spent.`,
+        error: `${def.displayName} takes variant 'create slot' or 'convert slot' (Font of Magic, the slot's level in amount, never the points), 'Quickened Spell', or a Metamagic option by its name; "${variant}" is none of them. For a Metamagic spend give the points in amount. Nothing was spent.`,
         retry: true,
       };
     }

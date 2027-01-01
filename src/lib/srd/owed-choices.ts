@@ -4,9 +4,9 @@
 // subclass at its class's level, and the picks a class feature opens (a
 // dragon ancestor, invocations, a fighting style: owed-picks-logic.ts, which
 // the sheet takes outside a level-up, issue #833). Level-up leaves them open
-// rather than refusing the level (a companion levels without them); the
-// class's own carry to the next level-up, which takes them, a class
-// feature's are made on the sheet, and the sheet shows both until then.
+// rather than refusing the level (a companion levels without them). The sheet
+// takes both at any time (POST /sheet/owed), and the next level-up offers the
+// class's own again.
 //
 // Pure: the sheet dialog asks the same as the server.
 
@@ -79,6 +79,10 @@ export function owedChoiceGroups(sheet: Owing, context: OwedContext = {}): OwedC
   return { levelUp: out, onSheet: owedPickLines(sheet, context) };
 }
 
+// `late`: the sheet takes the level-up's choices too, at any time
+// (src/lib/characters/owed-on-sheet.ts); an older host has no such door, and
+// there they wait for the next level-up.
+//
 // Where the sheet's reader makes the class feature's picks: right there
 // (their own sheet, on a host that takes them), on the player's own sheet
 // (anyone else reading it), or at a level-up that offers them (a host older
@@ -89,9 +93,15 @@ export type OwedPicksWhere = "here" | "owner" | "level-up";
 // next level-up takes, one for the class feature's picks, saying where those
 // are made. "The next level-up takes them" once closed a list whose picks
 // the sheet itself offered just below.
-export function owedChoicesSentences(groups: OwedChoiceGroups, where: OwedPicksWhere): string[] {
+export function owedChoicesSentences(groups: OwedChoiceGroups, where: OwedPicksWhere, late = false): string[] {
   const lines: string[] = [];
-  if (groups.levelUp.length) {
+  if (groups.levelUp.length && late) {
+    lines.push(
+      `Earned and not yet made: ${groups.levelUp.join("; ")}. ${
+        where === "here" ? "Made below, now, or with a later level-up." : "Made on the player's own sheet at any time, or with a later level-up."
+      }`,
+    );
+  } else if (groups.levelUp.length) {
     lines.push(`Earned and not yet made: ${groups.levelUp.join("; ")}. The next level-up takes them.`);
   }
   if (groups.onSheet.length) {
@@ -111,10 +121,13 @@ export function owedChoicesSentences(groups: OwedChoiceGroups, where: OwedPicksW
 // The join confirmation's word on the choices the seat leaves open, said
 // where each is made. `onSheet` is the part the character sheet makes (a
 // host older than it sends none, so all are the level-up's, as there).
-export function joinOwedNote(name: string, owed: string[], onSheet: string[] = []): string {
+export function joinOwedNote(name: string, owed: string[], onSheet: string[] = [], late = false): string {
   const sheetSide = owed.filter((line) => onSheet.includes(line));
   const levelUp = owed.filter((line) => !onSheet.includes(line));
   const lead = `This level earned them and ${name} has not made them yet.`;
+  if (late) {
+    return `${lead} Once seated, they are made on the character sheet under Choices owed at any time, and a level-up offers what is still open.`;
+  }
   if (!sheetSide.length) {
     return `${lead} The first level-up at this table offers every one, with the usual pickers, and the character sheet lists them until then.`;
   }
@@ -126,7 +139,10 @@ export function joinOwedNote(name: string, owed: string[], onSheet: string[] = [
 
 // After the confirm sheet's own pickers: what stays for the first level-up,
 // and what the character sheet makes once seated.
-export function joinOwedLeft(owed: string[], onSheet: string[] = []): string[] {
+export function joinOwedLeft(owed: string[], onSheet: string[] = [], late = false): string[] {
+  if (late) {
+    return owed.length ? [`Left open, for the character sheet or a later level-up: ${owed.join("; ")}.`] : [];
+  }
   const levelUp = owed.filter((line) => !onSheet.includes(line));
   const sheetSide = owed.filter((line) => onSheet.includes(line));
   return [

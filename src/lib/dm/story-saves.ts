@@ -25,8 +25,12 @@ import { breakConcentration } from "@/lib/dm/concentration";
 import { mergeAdvantage } from "@/lib/dm/condition-logic";
 import { rollCharacterCheck } from "@/lib/dm/contest-roll";
 import { conditionSaveLean, rollCharacterSave, rollEnemySave } from "@/lib/dm/forced-save";
+import { immuneToCondition } from "@/lib/dm/damage-logic";
 import { hasTrait } from "@/lib/dm/monster-abilities";
 import { metamagicPaid } from "@/lib/dm/mt-srd-metamagic";
+import { endMindsByMagic, layMindHolds } from "@/lib/dm/mind-hold";
+import { mindRuleFor } from "@/lib/dm/mind-hold-logic";
+import { extendedMeta } from "@/lib/dm/mt-srd-metamagic-logic";
 import { peopleHere } from "@/lib/dm/people-here";
 import { playerLinesSinceDm } from "@/lib/dm/player-lines";
 import { recordRoll } from "@/lib/dm/roll-record";
@@ -35,13 +39,14 @@ import { resolveTargetFoe } from "@/lib/dm/sheet-foe";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { lastCastOf, spellDurationRounds } from "@/lib/dm/spell-effects";
 import { namesListed, storyRollLine, storySaveRow, type StoryRoll, type StorySave } from "@/lib/dm/story-saves-logic";
+import { settlesUnsaved, settleUnsaved, tierWords, type HitPointTiers } from "@/lib/dm/story-hit-points";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { ORDINARY_PERSON_BLOCK, trackedOpponent } from "@/lib/dm/tracked-opponent";
 import { textKey } from "@/lib/language/text-logic";
-import { checkSaid, forcedSaveParts, saveParts, saveSaid, type RollUsed } from "@/lib/roll-parts";
+import { checkSaid, featureUsed, forcedSaveParts, saveParts, saveSaid, type RollUsed } from "@/lib/roll-parts";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { spellSaveDcFor, type CastingSheet } from "@/lib/srd";
-import { castShares } from "@/lib/srd/spell-mechanics";
+import { castShares, type SpellMech } from "@/lib/srd/spell-mechanics";
 
 // The most people one casting over a place rolls for: a crowd is told, not
 // thrown one by one.
@@ -128,6 +133,26 @@ export function rollStorySaves(campaign: Campaign, turnId: string | undefined, n
   return names.map((name) => rollStorySave(campaign, turn, personNamed(campaign, name), against));
 }
 
+// The same of a feature that charms, with what it leaves on the minds of those
+// who failed (mind-hold.ts): a grifter's ten minutes of everybody's friendship,
+// a bard's hour. The lines its use answers with.
+export function featureOnPeople(
+  campaign: Campaign,
+  turnId: string | undefined,
+  sheet: CharacterSheet,
+  names: readonly string[],
+  spec: { name: string; save: SaveAbility; dc: number; magical?: boolean; condition?: string; rounds?: number; endsOnDamage?: boolean },
+): string[] {
+  const rolls = rollStorySaves(campaign, turnId, names, { ability: spec.save, dc: spec.dc, from: featureUsed(spec.name), magical: Boolean(spec.magical), ...(spec.condition ? { condition: spec.condition } : {}) });
+  const rule = mindRuleFor(spec.name, spec);
+  const failed = rolls.filter((roll) => !roll.saved).map((roll) => roll.name);
+  return [
+    ...rolls.map((roll) => `${storyRollLine(roll, spec.save, {}, spec.condition ?? null)} The server rolled this; tell exactly this outcome.`),
+    // A use that lasts a turn is over as it is told.
+    ...(rule && (spec.rounds ?? 0) > 1 ? layMindHolds(campaign, sheet, failed, { spell: spec.name, rule, rounds: spec.rounds ?? null }) : []),
+  ];
+}
+
 // Whether an earlier casting of the spell still stands, so that naming a
 // creature is a use of it and not a second casting: held by concentration, or
 // cast within its duration. A card played for it since is a casting of its own.
@@ -162,7 +187,22 @@ export type StoryCast = {
   // The casting lands and asks nothing yet.
   waits: boolean;
   heightened: boolean;
+  // What a failed save does, by hit points (Divine Word).
+  tiers?: HitPointTiers;
+  // The condition nobody immune to it can be taken by.
+  turnsAside?: string;
+  // No save is asked: hit points settle it, or nothing does.
+  unsaved?: { mech: SpellMech; spellLevel: number };
 };
+
+// Sleep cast at a scene with people in it and nobody named: whom it caught is
+// asked before the slot is spent, since the dice are spent on them.
+function poolWantsNames(campaign: Campaign, spell: string): ToolError | null {
+  const near = peopleHere(campaign.id).filter((person) => person.near);
+  return near.length
+    ? { error: `${spell} takes creatures by their hit points, which the server rolls: send it again with onNpc naming everyone in its area, set apart by commas, by their tracked name or a few words for a stranger ("the watchman under the arch"). Near the party: ${near.slice(0, MOST_HERE).map(({ npc }) => npc.name).join(", ")}. Nothing was spent.`, retry: true }
+    : null;
+}
 
 // The people a casting reaches and what it asks of them, or null for a spell
 // that asks nothing of anybody named. Refused before a slot is spent.
@@ -172,15 +212,21 @@ export function storyCastOf(campaign: Campaign, sheet: CharacterSheet, spell: st
   const row = storySaveRow(name);
   const mech = resolved?.mech;
   const ability = row?.save ?? (mech?.resolution === "save" ? mech.save : undefined) ?? null;
-  if ((!ability && !row?.contest) || (!onNpc && !row?.everyone)) {
+  const encounter = getActiveEncounter(campaign.id);
+  // Settled by hit points, or by nothing at all, where no save is asked
+  // (story-hit-points.ts).
+  const unsaved = settlesUnsaved(mech);
+  if (unsaved === "pool" && !onNpc && !encounter) {
+    return poolWantsNames(campaign, name);
+  }
+  if ((!ability && !row?.contest && !unsaved) || (!onNpc && !row?.everyone)) {
     return null;
   }
-  const encounter = getActiveEncounter(campaign.id);
   const tracked = onNpc ? trackedOpponent(campaign, onNpc) : null;
   const names = onNpc ? (tracked ? [onNpc] : namesListed(onNpc)) : [];
   const foes = encounter ? names.flatMap((name) => resolveTargetFoe(campaign.id, encounter, name)?.displayName ?? []) : [];
-  if (foes.length && mech?.resolution === "save") {
-    return { error: `${foes.join(" and ")} ${foes.length === 1 ? "is" : "are"} in the fight: cast it with cast_at_enemy, and the server rolls the save there. Nothing was spent.`, retry: true };
+  if (foes.length && (mech?.resolution === "save" || unsaved)) {
+    return { error: `${foes.join(" and ")} ${foes.length === 1 ? "is" : "are"} in the fight: cast it with ${unsaved === "pool" ? "aoe_damage, naming everyone in its area, and the server rolls its dice" : "cast_at_enemy, and the server rolls the save"} there. Nothing was spent.`, retry: true };
   }
   // The dead choose nothing and save against nothing: a spell that asks a save
   // takes a creature, and a corpse is an object (SRD 5.1).
@@ -202,10 +248,13 @@ export function storyCastOf(campaign: Campaign, sheet: CharacterSheet, spell: st
     return { error: `${name} takes ${most} creature${most === 1 ? "" : "s"} from this casting and ${people.length} were named (${people.map((person) => person.name).join(", ")}): send it again naming ${most === 1 ? "one" : most}. Nothing was spent.`, retry: true };
   }
   return {
+    ...(unsaved && mech ? { unsaved: { mech, spellLevel: level } } : {}),
     spell: name,
     row: row ?? { when: "cast" },
     ability,
     condition: mech?.condition?.name ?? null,
+    ...(mech?.immuneIfImmuneTo || mech?.condition ? { turnsAside: mech.immuneIfImmuneTo ?? mech.condition?.name } : {}),
+    ...(!unsaved && mech?.riders?.hpTiers ? { tiers: mech.riders.hpTiers } : {}),
     people,
     standing,
     waits: row?.when === "later" && !standing,
@@ -224,11 +273,26 @@ function everyoneHere(campaign: Campaign): Person[] {
 // start_encounter is the way there.
 export function asksStorySave(campaign: Campaign, spell: string): boolean {
   const mech = spellMechanicsFor({ spell, userIds: spellAuthorsFor(campaign) })?.mech;
-  return Boolean(storySaveRow(spell)) || (mech?.resolution === "save" && !mech.dice && !mech.area);
+  return Boolean(storySaveRow(spell)) || settlesUnsaved(mech) !== null || (mech?.resolution === "save" && !mech.dice && !mech.area);
+}
+
+// What a refusal for want of a fight adds when the call's spell needs none:
+// Sleep on a clerk at his shutter starts no fight.
+export function storySpellHint(campaign: Campaign, rawArguments: string): string {
+  let spell: unknown;
+  try {
+    spell = JSON.parse(rawArguments || "{}")?.spell;
+  } catch {
+    return "";
+  }
+  return typeof spell === "string" && spell.trim() && asksStorySave(campaign, spell.trim())
+    ? ` For people of the story and no fight, send use_spell_slot with ${spell.trim()} and onNpc naming them: the server settles it for each.`
+    : "";
 }
 
 // The rolls, once the casting is paid for: what the call's answer adds.
-export function rollStoryCast(campaign: Campaign, turnId: string, sheet: CharacterSheet, cast: StoryCast): Record<string, unknown> {
+// `paid`: the slot it was cast from, and what the call says it was cast for.
+export function rollStoryCast(campaign: Campaign, turnId: string, sheet: CharacterSheet, cast: StoryCast, paid: { slotLevel?: number | null; what?: string } = {}): Record<string, unknown> {
   const { spell, row, ability, condition, people } = cast;
   if (cast.waits) {
     const who = people.map((person) => person.name).join(", ");
@@ -239,8 +303,19 @@ export function rollStoryCast(campaign: Campaign, turnId: string, sheet: Charact
   }
   const turn = getDmTurn(turnId);
   const dc = spellSaveDcFor(sheet as CastingSheet, spell);
+  if (cast.unsaved) {
+    const settled = settleUnsaved(campaign, turnId, sheet, people, { spell, ...cast.unsaved, slotLevel: paid.slotLevel ?? null, dc });
+    return {
+      noSave: settled.lines,
+      ...(settled.keeps.length ? { keeps: settled.keeps } : {}),
+      onTarget: "The server settled this by their hit points. Tell exactly this outcome, and say no number.",
+    };
+  }
   const thrown = row.damage ? rollExpression(row.damage.dice).total : 0;
   const rolls = people.map((person, index): StoryRoll => {
+    if (cast.turnsAside && !person.sheetId && immuneToCondition({ stats: person.stats }, cast.turnsAside)) {
+      return { name: person.name, saved: true, total: null, dc };
+    }
     const roll = row.contest
       ? contested(campaign, turn, sheet, person)
       : rollStorySave(campaign, turn, person, { ability: ability ?? "wis", dc, from: spell, ...(condition ? { condition } : {}), ...(cast.heightened && index === 0 ? { disadvantage: true } : {}) });
@@ -248,13 +323,48 @@ export function rollStoryCast(campaign: Campaign, turnId: string, sheet: Charact
     return damage ? { ...roll, damage } : roll;
   });
   const oneUse = row.when === "cast" && !row.everyone && !row.again;
+  const failed = rolls.filter((roll) => !roll.saved).map((roll) => roll.name);
+  // A hero's own mind is their sheet's, and a combatant's the board's.
+  const ofTheStory = people.filter((person) => !person.sheetId && !person.enemyId && failed.includes(person.name)).map((person) => person.name);
+  const keeps = mindsOfCast(campaign, sheet, cast, ofTheStory, paid);
   const ended = rolls.every((roll) => roll.saved) && (row.ends || oneUse) && breakConcentration(campaign, turnId, sheet.id, "nobody is held by it") !== null;
   return {
-    saves: rolls.map((roll) => storyRollLine(roll, ability ?? "", row, condition)),
-    ...(row.learns ? { casterLearns: row.learns } : {}),
+    saves: rolls.map((roll, index) => storyRollLine(roll, ability ?? "", roll.saved || !cast.tiers ? row : { ...row, failed: tierWords(campaign, people[index], cast.tiers) }, condition)),
+    ...(row.learns && !(row.learnsOnFailure && !failed.length) ? { casterLearns: row.learns } : {}),
+    ...(keeps.length ? { keeps } : {}),
     ...(ended ? { concentrationEnded: `${spell} holds nobody, so ${sheet.name} is no longer concentrating on it.` } : {}),
     onTarget: "The server rolled this. Tell exactly this outcome; no other save is made for it.",
   };
+}
+
+// What the casting leaves on the minds of those who failed, kept until it ends.
+function mindsOfCast(campaign: Campaign, sheet: CharacterSheet, cast: Pick<StoryCast, "spell" | "condition">, names: readonly string[], paid: { slotLevel?: number | null; what?: string }): string[] {
+  const authors = spellAuthorsFor(campaign);
+  const mech = spellMechanicsFor({ spell: cast.spell, userIds: authors })?.mech;
+  const rule = mindRuleFor(cast.spell, { condition: cast.condition, endsOnDamage: mech?.condition?.endsOnDamage });
+  if (!rule || !names.length) {
+    return [];
+  }
+  const slotLevel = paid.slotLevel ?? spellFactsFor(cast.spell, authors)?.level ?? null;
+  const rounds = rule.rounds ?? spellDurationRounds(cast.spell, authors, slotLevel);
+  // Extended Spell doubles it (mt-srd-metamagic-logic.ts).
+  const held = rounds === null ? null : (extendedMeta(getSheetById(sheet.id) ?? sheet, { rounds }).rounds ?? rounds);
+  return layMindHolds(campaign, sheet, names, { spell: cast.spell, rule, rounds: held, slotLevel, ...(paid.what ? { what: paid.what } : {}) });
+}
+
+// A spell cast on somebody with no sheet that asks no save of them: one that
+// makes a friend of them (Awaken), or that lifts what is on their mind (Dispel
+// Magic with its check, Remove Curse, Greater Restoration). The lines of it.
+export function unresistedOnMinds(campaign: Campaign, turnId: string, sheet: CharacterSheet, spell: string, onNpc: string, slotLevel: number | null): string[] {
+  const resolved = spellMechanicsFor({ spell, userIds: spellAuthorsFor(campaign) })?.name ?? spell;
+  const npc = getNpcByName(campaign.id, onNpc);
+  if (mindRuleFor(resolved)?.willing) {
+    return npc?.state.condition === "dead" ? [] : mindsOfCast(campaign, sheet, { spell: resolved, condition: null }, npc ? [npc.name] : namesListed(onNpc), { slotLevel });
+  }
+  const turn = getDmTurn(turnId);
+  return npc
+    ? endMindsByMagic(npc, resolved, slotLevel ?? 0, (held, dc) => dc <= rollCharacterCheck(campaign, sheet, { ability: sheet.spellcasting?.ability ?? "int", dc, spell: resolved }, checkSaid("dispel", { from: held }), turn).total)
+    : [];
 }
 
 // Telekinesis: the caster's spellcasting ability against the creature's

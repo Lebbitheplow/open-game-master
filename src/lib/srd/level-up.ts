@@ -21,6 +21,7 @@ import type {
   AbilityScores,
   AsiChoice,
   CharacterSheet,
+  ClassEntry,
   FullPatchSheetInput,
   PatchSheetInput,
   Proficiencies,
@@ -34,10 +35,10 @@ import { applySubclassTraining, autoSubclassPicks, grantsForHeldTraining, subcla
 import type { SubclassExtras } from "@/lib/srd/subclass-tables";
 import { asiTaken, withAsiLedger } from "@/lib/srd/asi-ledger";
 import { applyFeatIncrease, featSaveProficiency, featsAsRun } from "@/lib/srd/feat-effects";
-import { applyFeatGrants, featGrantSpec } from "@/lib/srd/feat-grants";
+import { applyFeatGrants, featGrantSpec, type FeatChoices } from "@/lib/srd/feat-grants";
 import { elementalAdeptFeatureName } from "@/lib/srd/feat-combat";
 import { featRepeatRefusal } from "@/lib/srd/feat-repeat";
-import { featSpellGrants, freeCastFeatures, heldFeatSpellNames, withFeatSpells } from "@/lib/srd/feat-spells";
+import { featSpellGrants, freeCastFeatures, heldFeatSpellNames, withFeatSpells, type FeatSpellGrant } from "@/lib/srd/feat-spells";
 import { chosenFightingStyles, fightingStyleChoices, newStyleFits } from "@/lib/srd/feature-effects";
 import { styleSlotFeatures } from "@/lib/srd/style-slots";
 import {
@@ -117,9 +118,11 @@ export type LevelUpResult =
       rolled?: { hp: number };
       hpGained: number;
     }
-  | { error: string; status?: number };
+  // `field`: where the request names the pick it left out
+  // ("featChoices.Linguist.languages"), for whoever fills it in by key.
+  | { error: string; status?: number; field?: string };
 
-const refuse = (error: string, status = 400): LevelUpResult => ({ error, status });
+const refuse = (error: string, status = 400, field?: string): LevelUpResult => ({ error, status, ...(field ? { field } : {}) });
 
 type AbilityScoresKey = keyof AbilityScores;
 
@@ -192,7 +195,7 @@ export function applyChoices(scores: AbilityScores, choices: AsiChoice[]): Abili
   return next;
 }
 
-function emptyView(classId: string, ability: CasterView["ability"], style: CasterView["style"], progression?: CasterView["progression"]): CasterView {
+export function emptyView(classId: string, ability: CasterView["ability"], style: CasterView["style"], progression?: CasterView["progression"]): CasterView {
   return {
     classId,
     ...(progression ? { progression } : {}),
@@ -206,6 +209,68 @@ function emptyView(classId: string, ability: CasterView["ability"], style: Caste
     pending: [],
     spellbook: [],
   };
+}
+
+type CastingClasses = ReturnType<typeof castingClassesOf>;
+
+// A sheet's spell lists by the class that holds them. One with no per-class
+// entries keeps one list, and it belongs to `owner`, the first of its classes
+// that casts. A level-up and the picks made late on the sheet
+// (src/lib/characters/owed-on-sheet.ts) read them here.
+export function ownedViews(sheet: CharacterSheet, owner: ClassEntry | undefined, casting: CastingClasses, extras?: SubclassExtras): CasterView[] {
+  return (sheet.spellcasting ? casterViewsOf(sheet, extras) : [])
+    .map((view) =>
+      sheet.spellcasting?.casters?.length || !owner
+        ? view
+        : { ...view, classId: owner.id, level: owner.level, subclass: owner.subclass ?? "" },
+    )
+    .filter((view) => casting.some((entry) => textKey(entry.entry.id) === textKey(view.classId)));
+}
+
+// The lists written back. On a multiclass sheet each caster class keeps its
+// own; the top-level ones mirror their union for every reader that predates
+// the per-class entries.
+export function writtenViews(held: Spellcasting, views: CasterView[], casting: CastingClasses, multiclass: boolean): NonNullable<Spellcasting> {
+  const shaped: NonNullable<Spellcasting> = held ?? {
+    ability: casting[0].ability,
+    slots: {},
+    prepared: [],
+    known: [],
+    cantrips: [],
+    ...(casting[0].progression ? { progression: casting[0].progression } : {}),
+  };
+  const perClass = multiclass
+    ? {
+        ...shaped,
+        casters: views.map((view) => ({
+          classId: view.classId,
+          ability: casting.find((entry) => textKey(entry.entry.id) === textKey(view.classId))?.ability ?? view.ability,
+          ...(view.progression ? { progression: view.progression } : {}),
+          known: view.known,
+          prepared: view.prepared,
+          cantrips: view.cantrips,
+          ...(view.pending.length ? { pending: view.pending } : {}),
+          ...(view.style === "spellbook" || view.spellbook.length ? { spellbook: view.spellbook } : {}),
+        })),
+      }
+    : shaped;
+  return views.length ? withCasterViews(perClass, views) : perClass;
+}
+
+// The features a feat's picks put on the sheet: the free casts of the spells
+// it teaches, and the element an Elemental Adept chose.
+export function featFeatures(
+  taken: string[],
+  choices: FeatChoices | undefined,
+  taught: FeatSpellGrant[],
+  featOf: LevelUpContext["featOf"],
+): SheetFeature[] {
+  const elements = taken.flatMap((name) => {
+    const spec = featGrantSpec(featOf(name)?.desc ?? "");
+    const picked = textKey(featChoice(choices, name)?.damageType ?? "");
+    return spec.damageTypes.length && spec.damageTypes.includes(picked) ? [elementalAdeptFeatureName(picked)] : [];
+  });
+  return [...freeCastFeatures(taught), ...elements].map((name) => ({ name: name.slice(0, 80), source: "story" as const }));
 }
 
 export function buildLevelUp(
@@ -462,7 +527,7 @@ export function buildLevelUp(
       strict: true,
     });
     if (granted.problems.length) {
-      return refuse(granted.problems[0]);
+      return refuse(granted.problems[0], 400, granted.field);
     }
     proficiencies = granted.proficiencies;
   }
@@ -495,7 +560,7 @@ export function buildLevelUp(
       abilities,
     });
     if (trained.problems.length) {
-      return refuse(trained.problems[0]);
+      return refuse(trained.problems[0], 400, trained.field);
     }
     proficiencies = trained.proficiencies;
   }
@@ -518,7 +583,7 @@ export function buildLevelUp(
     strict: true,
   });
   if (taught.problems.length) {
-    return refuse(taught.problems[0]);
+    return refuse(taught.problems[0], 400, taught.field);
   }
   if (request.expertise) {
     const held = proficiencies.expertise ?? [];
@@ -617,12 +682,7 @@ export function buildLevelUp(
       }
     }
   }
-  const elementPicks = featsTaken.flatMap((name) => {
-    const spec = featGrantSpec(context.featOf(name)?.desc ?? "");
-    const picked = textKey(featChoice(request.featChoices, name)?.damageType ?? "");
-    return spec.damageTypes.length && spec.damageTypes.includes(picked) ? [elementalAdeptFeatureName(picked)] : [];
-  });
-  const freeCasts = [...freeCastFeatures(taught.grants), ...elementPicks].map((name) => ({ name: name.slice(0, 80), source: "story" as const }));
+  const freeCasts = featFeatures(featsTaken, request.featChoices, taught.grants, context.featOf);
   // A table's workshop copy of Martial Adept opens its slots as the feat it
   // runs as.
   const featsRun = featsAsRun(feats, sheet.campaignId);
@@ -642,23 +702,7 @@ export function buildLevelUp(
     // The lists as the sheet holds them. A sheet with no per-class entries
     // keeps one list, and it belongs to the first of its classes that casts.
     const owner = castingClassesOf(before, context.classOf, context.subclassExtras, sheet.spellcasting)[0]?.entry;
-    const views = (sheet.spellcasting ? casterViewsOf(sheet, context.subclassExtras) : [])
-      .map((view) =>
-        sheet.spellcasting?.casters?.length || !owner
-          ? view
-          : { ...view, classId: owner.id, level: owner.level, subclass: owner.subclass },
-      )
-      .filter((view) =>
-        casting.some((entry) => textKey(entry.entry.id) === textKey(view.classId)),
-      );
-    let shaped: NonNullable<Spellcasting> = sheet.spellcasting ?? {
-      ability: casting[0].ability,
-      slots: {},
-      prepared: [],
-      known: [],
-      cantrips: [],
-      ...(casting[0].progression ? { progression: casting[0].progression } : {}),
-    };
+    const views = ownedViews(sheet, owner, casting, context.subclassExtras);
     let nextViews = views;
     if (mine) {
       const held =
@@ -709,24 +753,7 @@ export function buildLevelUp(
         ? views.map((view) => (view.classId.toLowerCase() === classId ? learned.view : view))
         : [...views, learned.view];
     }
-    if (multiclass) {
-      // Each caster class keeps its own lists; the top-level ones mirror
-      // their union for every reader that predates the per-class entries.
-      shaped = {
-        ...shaped,
-        casters: nextViews.map((view) => ({
-          classId: view.classId,
-          ability: casting.find((entry) => textKey(entry.entry.id) === textKey(view.classId))?.ability ?? view.ability,
-          ...(view.progression ? { progression: view.progression } : {}),
-          known: view.known,
-          prepared: view.prepared,
-          cantrips: view.cantrips,
-          ...(view.pending.length ? { pending: view.pending } : {}),
-          ...(view.style === "spellbook" || view.spellbook.length ? { spellbook: view.spellbook } : {}),
-        })),
-      };
-    }
-    const written = nextViews.length ? withCasterViews(shaped, nextViews) : shaped;
+    const written = writtenViews(sheet.spellcasting, nextViews, casting, multiclass);
     spellcasting = settleSlots(
       {
         class: classes[0].id,
@@ -782,7 +809,7 @@ export function buildLevelUp(
   return { patch, hpGained, ...(rolls ? { rolled: { hp: face } } : {}) };
 }
 
-function emptyStyle(classId: string): CasterView["style"] {
+export function emptyStyle(classId: string): CasterView["style"] {
   return casterViewsOf({
     class: classId,
     subclass: "",

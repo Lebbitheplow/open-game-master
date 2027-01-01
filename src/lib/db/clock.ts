@@ -13,6 +13,7 @@ import { poisonClockTick } from "@/lib/dm/affliction-poisons";
 import { hitDiseaseClockTick } from "@/lib/dm/hit-disease";
 import { fireCalendarEvents } from "@/lib/dm/calendar-fire";
 import { tickClockConditions, type ClockSpare } from "@/lib/dm/condition-tick";
+import { settleMindsByClock } from "@/lib/dm/mind-hold";
 import { commandedHourlySaves } from "@/lib/dm/ar-ws-command-hours";
 import { settleInfusions } from "@/lib/dm/infuse-item";
 import { oathsAtDawn } from "@/lib/dm/oathbow";
@@ -83,7 +84,7 @@ export function advanceClock(
   // of hit dice after a short rest open, and do not count down what the turn
   // they belong to has only just laid (ClockSpare).
   options: { meal?: boolean; lifestyle?: Record<string, number>; resting?: boolean; onTheRoad?: boolean; automatic?: ClockSpare } = {},
-): { clock: CampaignClock; minutes: number; deathSaves: string[]; hourSaves: string[] } | ToolError {
+): { clock: CampaignClock; minutes: number; deathSaves: string[]; hourSaves: string[]; mindsFreed: string[] } | ToolError {
   const current = getClock(campaignId);
   const moved = advance(current.instant, amount, unit);
   if ("error" in moved) {
@@ -161,6 +162,8 @@ export function advanceClock(
   // Command Undead: a commanded undead of Intelligence 12 repeats its save
   // as each hour ends, in a fight or out (src/lib/dm/ar-ws-command-hours.ts).
   const hourSaves = commandedHourlySaves(campaignId, current.instant, moved.instant);
+  // A charm's hour on somebody of the story (src/lib/dm/mind-hold.ts).
+  const mindsFreed = settleMindsByClock(campaignId, moved.instant, options.automatic?.since);
   // An artificer's infusions outlast their death by days (infuse-item.ts).
   const infusedIn = getCampaignById(campaignId);
   if (infusedIn) {
@@ -213,7 +216,7 @@ export function advanceClock(
     clock: after,
     ...(turnId ? { move: clockTurnOf(campaignId, turnId) } : {}),
   });
-  return { clock: after, minutes: moved.minutes, deathSaves, hourSaves };
+  return { clock: after, minutes: moved.minutes, deathSaves, hourSaves, mindsFreed };
 }
 
 // The whole clock as the turn found it and left it, from the campaign row

@@ -70,7 +70,7 @@ export default {
     await eventually(async () => (await sheet.locator('[data-join-rules="pass"]').count()) === 1, { timeoutMs: 20_000, label: "the picks pass the table's rules" });
     const picked = (await sheet.innerText()).replace(/\s+/g, " ");
     check(/with these picks/.test(picked), `the check says it judged the picks (${picked.slice(-300)})`);
-    check(/Left for the first level-up: .*Ability Score Improvement/.test(picked), `the improvement left is said to stay owed (${picked.slice(-300)})`);
+    check(/Left open, for the character sheet or a later level-up: .*Ability Score Improvement/.test(picked), `the improvement left is said to stay owed (${picked.slice(-300)})`);
     await t.shot("subclass-picked");
 
     const joined = page.waitForResponse(

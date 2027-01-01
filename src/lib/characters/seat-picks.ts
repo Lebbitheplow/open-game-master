@@ -44,7 +44,8 @@ import { unmetPrerequisite } from "@/lib/srd/legality/features";
 import type { ClassGrants, FeatFacts, SpellFacts } from "@/lib/srd/legality/types";
 import { classListFor } from "@/lib/srd/multiclass";
 import { subclassOwed } from "@/lib/srd/owed-choices";
-import { applySubclassTraining, grantsForHeldTraining, subclassGrants } from "@/lib/srd/subclass-training";
+import { classOptionOf, grantedSkillsOf } from "@/lib/srd/owed-languages";
+import { applySubclassTraining, grantsForHeldTraining, subclassGrants, type SubclassGrant } from "@/lib/srd/subclass-training";
 import type { SubclassExtras } from "@/lib/srd/subclass-tables";
 import { textKey } from "@/lib/language/text-logic";
 
@@ -97,18 +98,31 @@ export function hasSeatPicks(picks: SeatPicks | null | undefined): picks is Seat
   );
 }
 
-const classesOf = (sheet: CreateSheetInput, level: number): ClassEntry[] =>
+// What the picks read of a sheet: a hero about to sit down, or one in play
+// (src/lib/characters/owed-on-sheet.ts).
+export type PickSheet = Pick<
+  CreateSheetInput,
+  "name" | "race" | "class" | "subclass" | "classes" | "abilities" | "maxHp" | "proficiencies"
+> &
+  Partial<Pick<CreateSheetInput, "background" | "features" | "feats" | "featChoices" | "asiChoices" | "spellcasting">>;
+
+const classesOf = (sheet: PickSheet, level: number): ClassEntry[] =>
   classListFor({ class: sheet.class, subclass: sheet.subclass, classes: sheet.classes, level }).map((entry) => ({ ...entry }));
 
 // The first class's skill picks left: its list, less what the hero holds.
-function skillsLeft(sheet: CreateSheetInput, classes: ClassEntry[]): { count: number; options: string[] } {
-  const first = SRD_CLASSES.find((entry) => entry.id === (classes[0]?.id ?? sheet.class));
+// The skills the species and background give are theirs, not class picks, as
+// the owed list counts them (owed-choices.ts): a soldier fighter who owed two
+// was listed as owing them and offered none to pick.
+function skillsLeft(sheet: PickSheet, classes: ClassEntry[]): { count: number; options: string[] } {
+  const firstId = classes[0]?.id ?? sheet.class;
+  const first = SRD_CLASSES.find((entry) => entry.id === firstId) ?? classOptionOf(firstId);
   if (!first?.skillChoices?.count) {
     return { count: 0, options: [] };
   }
   const held = new Set(sheet.proficiencies.skills.map(textKey));
   const offered = first.skillChoices.from;
-  const count = Math.max(0, first.skillChoices.count - offered.filter((id) => held.has(textKey(id))).length);
+  const granted = new Set([...grantedSkillsOf(sheet)].map(textKey));
+  const count = Math.max(0, first.skillChoices.count - offered.filter((id) => held.has(textKey(id)) && !granted.has(textKey(id))).length);
   return { count, options: count ? offered.filter((id) => !held.has(textKey(id))) : [] };
 }
 
@@ -121,7 +135,7 @@ function expertiseLeft(skills: string[], held: string[], tools: string[], classe
 }
 
 // What a seated hero still owes, as the pickers need it; null when nothing.
-export function owedPicksOf(seated: CreateSheetInput, level: number, context: Pick<SeatPicksContext, "subclassesOf">): OwedPicks | null {
+export function owedPicksOf(seated: PickSheet, level: number, context: Pick<SeatPicksContext, "subclassesOf">): OwedPicks | null {
   const classes = classesOf(seated, level);
   const subclasses = classes
     .filter((entry) => subclassOwed(entry, entry.level))
@@ -165,7 +179,12 @@ export function owedPicksOf(seated: CreateSheetInput, level: number, context: Pi
   };
 }
 
-export type PicksApplied = { ok: true; sheet: CreateSheetInput } | { ok: false; problems: string[] };
+// With the sheet: what a subclass picked here trains its hero in and the
+// score each half-feat raised, for whoever writes the spells they teach.
+export type PicksApplied<S = CreateSheetInput> =
+  | { ok: true; sheet: S; training: SubclassGrant[]; featsTaken: string[]; raisedBy: Map<string, keyof AbilityScores | null> }
+  // `field`: where the request names the pick the first problem is about.
+  | { ok: false; problems: string[]; field?: string };
 
 // The hit points the picks add for the levels the hero already holds, as a
 // level-up pays them back (src/lib/srd/level-up.ts): a Constitution raised
@@ -174,7 +193,7 @@ export type PicksApplied = { ok: true; sheet: CreateSheetInput } | { ok: false; 
 // takes the average or the maximum, but keeps a rolled table's hit points
 // while they are in range, so they are added here.
 function maxHpWithPicks(
-  seated: CreateSheetInput,
+  seated: PickSheet,
   level: number,
   before: ClassEntry[],
   after: ClassEntry[],
@@ -199,13 +218,14 @@ function maxHpWithPicks(
 
 // The seated sheet with the picks made, or what is wrong with them. The
 // sheet still goes through the stored door after this (seat-preview.ts).
-export function applySeatPicks(
-  seated: CreateSheetInput,
+export function applySeatPicks<S extends PickSheet>(
+  seated: S,
   level: number,
   picks: SeatPicks,
   context: SeatPicksContext,
-): PicksApplied {
+): PicksApplied<S> {
   const problems: string[] = [];
+  let field: string | undefined;
   const name = seated.name;
   const before = classesOf(seated, level);
   const classes = before.map((entry) => ({ ...entry }));
@@ -245,6 +265,7 @@ export function applySeatPicks(
   );
   if (freshTraining.length) {
     const trained = applySubclassTraining({ proficiencies, grants: freshTraining, choices, strict: true, abilities: seated.abilities });
+    field ??= problems.length ? undefined : trained.field;
     problems.push(...trained.problems);
     proficiencies = trained.proficiencies;
   }
@@ -332,6 +353,7 @@ export function applySeatPicks(
   if (featsTaken.length) {
     const described = featsTaken.map((feat) => ({ name: feat, desc: context.featOf(feat)?.desc ?? "" }));
     const granted = applyFeatGrants({ proficiencies, feats: described, choices, strict: true });
+    field ??= problems.length ? undefined : granted.field;
     problems.push(...granted.problems);
     proficiencies = granted.proficiencies;
     // The spells a feat teaches (Magic Initiate's) are named in full here;
@@ -343,6 +365,7 @@ export function applySeatPicks(
       spellOf: context.spellOf,
       strict: true,
     });
+    field ??= problems.length ? undefined : taught.field;
     problems.push(...taught.problems);
   }
   if (featSaves.length) {
@@ -367,7 +390,7 @@ export function applySeatPicks(
   }
 
   if (problems.length) {
-    return { ok: false, problems: [...new Set(problems)] };
+    return { ok: false, problems: [...new Set(problems)], ...(field ? { field } : {}) };
   }
 
   // The picks applied, recorded beside the ones the sheet already keeps, as
@@ -384,6 +407,9 @@ export function applySeatPicks(
     : (seated.features ?? []);
   return {
     ok: true,
+    training: freshTraining,
+    featsTaken,
+    raisedBy,
     sheet: {
       ...seated,
       subclass: classes[0].subclass ?? "",

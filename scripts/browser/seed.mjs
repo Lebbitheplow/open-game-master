@@ -1568,6 +1568,52 @@ for (const viewport of ["desktop", "phone"]) {
 }
 
 const { withAsiLedger } = await import("../../src/lib/srd/asi-ledger.ts");
+// A rogue past 3rd level with no archetype, who takes one on the sheet
+// (scenario 229-late-choices), one table per viewport, since the pick is made;
+// and a ranger with 2nd level earned and no component pouch, for the note on
+// the spells picked (scenario 230-component-pouch). Its level is not taken.
+const lateTables = {};
+for (const viewport of ["desktop", "phone"]) {
+  const table = campaigns.createCampaign(world.owner.id, {
+    title: `Nameless Rogue (${viewport})`,
+    description: "A rogue who never said what kind.",
+    theme: "high-fantasy",
+    maxPlayers: 6,
+    startingLevel: 4,
+    difficulty: "normal",
+    gameSettings: { ttsEnabled: false, genre: "high_fantasy" },
+  });
+  campaigns.setCampaignStatus(table.id, "active");
+  const hero = sheets.createSheet(
+    table.id,
+    world.owner.id,
+    4,
+    heroInput({
+      name: "Fen Oakapple", class: "rogue", level: 4, abilities: { str: 8, dex: 17, con: 14, int: 12, wis: 13, cha: 10 },
+      features: withAsiLedger([], 1),
+      proficiencies: { saves: ["dex", "int"], skills: ["stealth", "acrobatics", "perception", "deception"], expertise: ["stealth", "perception"], languages: ["Common"], tools: ["thieves' tools"], armor: ["light"], weapons: ["simple"] },
+    }),
+  );
+  lateTables[viewport] = { id: table.id, hero: hero.id };
+}
+const pouchTable = campaigns.createCampaign(world.owner.id, {
+  title: "Pouch Table",
+  description: "A ranger about to learn a first spell.",
+  theme: "high-fantasy",
+  maxPlayers: 6,
+  startingLevel: 1,
+  difficulty: "normal",
+  gameSettings: { ttsEnabled: false, genre: "high_fantasy" },
+});
+campaigns.setCampaignStatus(pouchTable.id, "active");
+const unpouched = sheets.createSheet(
+  pouchTable.id,
+  world.owner.id,
+  1,
+  heroInput({ name: "Bren", class: "ranger", level: 1, abilities: { str: 12, dex: 16, con: 14, int: 10, wis: 14, cha: 8 }, equipment: [{ name: "Longbow", qty: 1 }] }),
+);
+getDatabase().prepare(`UPDATE character_sheets SET xp = ? WHERE id = ?`).run(300, unpouched.id);
+
 // Issue #1769: a Pact of the Tome warlock with 6th level earned, who may give
 // Repelling Blast up for Book of Ancient Secrets as the level is taken
 // (scenario 182-ritual-book), one table per viewport.
@@ -8022,6 +8068,8 @@ const ids = {
   levelTableId: levelTable.id,
   secretsTableId: secretsTable.id,
   dragonTables,
+  lateTables,
+  pouchTableId: pouchTable.id,
   ritualTables,
   commandTableId: commandTable.id,
   replayTableId: replayTable.id,
@@ -8064,6 +8112,8 @@ const ids = {
     [creatorAudit.initiateTableId]: "Initiate Table",
     [secretsTable.id]: "Secrets Table",
     ...Object.fromEntries(Object.entries(dragonTables).map(([viewport, table]) => [table.id, `Dragon Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(lateTables).map(([viewport, table]) => [table.id, `Nameless Rogue (${viewport})`])),
+    [pouchTable.id]: "Pouch Table",
     ...Object.fromEntries(Object.entries(ritualTables).filter(([key]) => key !== "library").map(([viewport, table]) => [table.id, `Ritual Table (${viewport})`])),
     [commandTable.id]: COMMAND_TITLE,
     [replayTable.id]: REPLAY_TITLE,

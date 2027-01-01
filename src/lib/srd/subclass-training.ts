@@ -570,6 +570,7 @@ export function applySubclassTraining(input: {
   const owed = [...(applied.owed ?? []), ...(input.strict ? (optional.owed ?? []) : [])];
   return {
     problems: [...applied.problems, ...optional.problems],
+    ...(applied.field ? { field: applied.field } : {}),
     proficiencies: { ...optional.proficiencies, saves },
     ...(owed.length ? { owed } : {}),
   };

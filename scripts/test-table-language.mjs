@@ -98,7 +98,9 @@ await test("the lead changes the language; any other value is refused and so is 
 
   for (const tableLanguage of ["klingon", "it", "French", ""]) {
     const refused = await call(settingsRoute, "PATCH", { tableLanguage }, { campaignId });
-    assert.deepEqual(refused, { status: 400, json: { error: "Invalid game settings." } }, tableLanguage);
+    assert.equal(refused.status, 400, tableLanguage);
+    assert.match(refused.json.error, /^Could not read table language: /, tableLanguage);
+    assert.equal(refused.json.field, "tableLanguage");
   }
 
   as(player);

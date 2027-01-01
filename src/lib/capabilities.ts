@@ -486,6 +486,12 @@ export const SERVER_FEATURES = {
   // older host drops the first unread and refuses the second, so neither is
   // offered there.
   ritualBookPicks: true,
+  // Every choice a level left open, made on the character sheet at any time
+  // (src/lib/characters/owed-on-sheet.ts): GET /api/campaigns/[id]/sheet/owed
+  // says which (a subclass, improvements, skills, expertise, spells) and
+  // POST's `picks` makes them. An older host leaves them to the next
+  // level-up, so the sheet only lists them there.
+  owedOnSheet: true,
   // A workshop subclass's own choices (issue #833): the archetype's
   // `choices` field (a bloodline, an element, each option's damage type,
   // resistances, skills, languages and spells), which the workshop's

@@ -7,16 +7,12 @@ import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { odmLocaleHeaders, useT } from "@/lib/locale";
 import { refusalText } from "@/app/characters/builder/refusal";
-import {
-  EMPTY_DRAFT,
-  OwedPicksFields,
-  picksFromDraft,
-  useFeatDescOf,
-  type PicksDraft,
-} from "@/app/campaigns/[campaignId]/OwedPicksFields";
+import { OwedPicksFields, useFeatDescOf } from "@/app/campaigns/[campaignId]/OwedPicksFields";
+import { EMPTY_DRAFT, picksFromDraft, type PicksDraft } from "@/app/campaigns/[campaignId]/owed-picks-draft";
 import type { SeatPicks } from "@/lib/characters/seat-picks";
 import type { JoinPreview } from "@/lib/characters/join-changes";
 import { joinOwedLeft, joinOwedNote } from "@/lib/srd/owed-choices";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import type { CreateSheetInput } from "@/lib/schemas/sheet";
 
 // A hero about to take a seat: one from the player's library (their own, or
@@ -106,6 +102,7 @@ export function JoinConfirmDialog({
 }) {
   // The confirm sheet's words follow the interface's language.
   const t = useT();
+  const capabilities = useCapabilities();
   // The server's answer, kept with the hero it answers for: a sheet opened
   // on another hero shows its own check, never the last one's.
   const heroKey = hero ? `${hero.kind}:${hero.id}:${flow}` : "";
@@ -194,6 +191,8 @@ export function JoinConfirmDialog({
   }
 
   const name = preview?.name || hero?.name || t("this hero");
+  // A host whose character sheet takes every owed choice, not a feature's alone.
+  const late = hostOffers(capabilities, "owedOnSheet");
   const owedLeft = shown?.owed ?? preview?.owed ?? [];
   return (
     <Dialog
@@ -244,7 +243,9 @@ export function JoinConfirmDialog({
               <section className="space-y-2" data-join-owed>
                 <h3 className={ui.sectionEyebrow}>{t("Choices to make now")}</h3>
                 <p className="text-xs text-stone-400">
-                  {t("This level earned them and {name} has not made them yet. Pick them here, or leave any of them: the first level-up at this table offers what is left, and the character sheet lists it until then.", { name })}
+                  {late
+                    ? t("This level earned them and {name} has not made them yet. Pick them here, or leave any of them: the character sheet takes what is left at any time, and so does a level-up.", { name })
+                    : t("This level earned them and {name} has not made them yet. Pick them here, or leave any of them: the first level-up at this table offers what is left, and the character sheet lists it until then.", { name })}
                 </p>
                 <OwedPicksFields
                   owed={owed}
@@ -298,11 +299,11 @@ export function JoinConfirmDialog({
                     <li key={line}>{line}</li>
                   ))}
                 </ul>
-                <p className="text-xs text-stone-400">{joinOwedNote(name, owedLeft, shown?.owedOnSheet ?? preview?.owedOnSheet)}</p>
+                <p className="text-xs text-stone-400">{joinOwedNote(name, owedLeft, shown?.owedOnSheet ?? preview?.owedOnSheet, late)}</p>
               </section>
             ) : shown?.ok && owed && owedLeft.length ? (
               <div className="space-y-1 text-xs text-amber-100" data-join-owed-left>
-                {joinOwedLeft(owedLeft, shown?.owedOnSheet ?? preview?.owedOnSheet).map((line) => (
+                {joinOwedLeft(owedLeft, shown?.owedOnSheet ?? preview?.owedOnSheet, late).map((line) => (
                   <p key={line}>{line}</p>
                 ))}
               </div>

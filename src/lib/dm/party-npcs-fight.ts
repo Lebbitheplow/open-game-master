@@ -3,11 +3,11 @@
 // are src/lib/dm/party-npcs-fight-logic.ts; this file reads the roster and
 // writes the rows. Ported from carlitose's fork (PR #1000).
 
+import { layMindsOnRow } from "@/lib/dm/mind-hold";
 import type { Campaign } from "@/lib/db/campaigns";
 import { withSide } from "@/lib/dm/combat-sides-logic";
 import { getCurrentLocation } from "@/lib/db/locations";
 import { textKey } from "@/lib/language/text-logic";
-import { resolveMonster } from "@/lib/bestiary";
 import { getNpcById, listNpcs, setNpcState, type Npc } from "@/lib/db/npcs";
 import { listRecentMessages } from "@/lib/db/messages";
 import { insertEnemy, listEnemies, saveEncounter, setEncounterSides, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
@@ -26,6 +26,7 @@ import { plannedEntry } from "@/lib/dm/planned-foes";
 import { openAside } from "@/lib/dm/turn-seats";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
+import { roleBlock } from "@/lib/dm/tracked-opponent";
 
 // How far back a scene's own words reach: the last posts before the fight.
 const SCENE_POSTS = 8;
@@ -75,7 +76,7 @@ function allyEntry(campaign: Campaign, npc: Npc, field: AllyField, travels: bool
   if (planned) {
     return { entry: planned, joins: true };
   }
-  const trade = npc.role ? resolveMonster(npc.role, campaign.gameSettings, authors) : null;
+  const trade = roleBlock(campaign, npc.role);
   const fighter = trade !== null && trade.slug !== UNARMED_ALLY_BLOCK;
   // Somebody the party had held goes along with it and owes it no fight: they
   // stand there as themselves, out of the fighting, until the GM has them act.
@@ -203,7 +204,7 @@ export function fieldPartyNpcs(campaign: Campaign, encounter: Encounter, taken: 
       },
     });
     sides = withSide(sides, "enemy", row.id, "party");
-    return row;
+    return layMindsOnRow(campaign.id, row);
   });
   encounter.sides = sides;
   setEncounterSides(encounter.id, sides);
