@@ -352,7 +352,7 @@ export const COMBAT_ADJUDICATIONS: CatalogEntry[] = [
       { name: "spell", label: "Spell", kind: "text", required: true },
       { name: "targetCharacterIds", label: "Targets", kind: "characters", help: "Empty targets the caster." },
       { name: "level", label: "Slot level", kind: "number", min: 1, max: 9, help: "Empty for a cantrip or the spell's own level." },
-      { name: "targetEnemyId", label: "Enemy", kind: "enemy", help: "Hunter's Mark and Hex: the quarry. Dispel Magic: whose spells end. Polymorph and True Polymorph: the creature to turn into the form below. Other buffs refuse an enemy." },
+      { name: "targetEnemyId", label: "Enemy", kind: "enemy", help: "Hunter's Mark and Hex: the quarry. Dispel Magic: whose spells end. Polymorph and True Polymorph: the creature to turn into the form below. Enlarge/Reduce: the creature it is cast at. Other buffs refuse an enemy." },
       {
         name: "variant",
         label: "Choice",

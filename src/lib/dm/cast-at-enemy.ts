@@ -42,6 +42,7 @@ import type { DmTurn } from "@/lib/db/dm-turns";
 import { isValidExpression } from "@/lib/dice";
 import { spellSaveDcFor, castsSpells } from "@/lib/srd";
 import { spellDamageFor, spellFactsFor, spellMechanicsFor } from "@/lib/content";
+import { unwillingSaveFor } from "@/lib/srd/unwilling-saves";
 import { castRedirect } from "@/lib/dm/cast-redirect";
 import { CAST_ON_THEMSELF, selfSpellRefusal } from "@/lib/dm/self-spell";
 import { castInStorm } from "@/lib/dm/cast-storm";
@@ -269,6 +270,12 @@ export function handleCastAtEnemy(
       beguilingBroken(campaign.id, sheet.id, enemy.id);
     }
     return shaped;
+  }
+  // Enlarge/Reduce at a creature on a stat block: cast_buff lays it, with the
+  // creature's save (hostile-buffs.ts).
+  if (resolvedMech?.mech.buff && unwillingSaveFor(resolvedMech.runsAs ?? resolvedMech.name)) {
+    const asBuff = { characterId: sheet.id, spell: args.spell, targetEnemyId: enemy.id, variant: args.variant ?? args.condition, level: args.level, reason: args.reason };
+    return handleCastBuff(campaign, turn, JSON.stringify(asBuff), sheets, sheetsById);
   }
   const redirect = castRedirect(resolvedMech, "save");
   if (redirect) {

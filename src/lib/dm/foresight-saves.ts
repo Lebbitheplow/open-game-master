@@ -20,7 +20,6 @@ import { spellEngineName } from "@/lib/content";
 import { bindsCreature } from "@/lib/dm/ai-boundary";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
 import { hostileTo } from "@/lib/dm/combatant";
-import { enemyShapeSpellFor } from "@/lib/dm/enemy-polymorph-logic";
 import { formationView } from "@/lib/dm/formation-logic";
 import { withinFeet } from "@/lib/dm/authored-saves";
 import { channelSaveReach } from "@/lib/dm/feature-spends";
@@ -28,7 +27,7 @@ import { exposureShrug } from "@/lib/dm/hazard-tools";
 import { pickNaturalAttack } from "@/lib/dm/natural-attack";
 import { findPet } from "@/lib/dm/pet-tools";
 import { QUIVERING } from "@/lib/dm/quivering-logic";
-import { unwillingSaveFor } from "@/lib/dm/hostile-buffs";
+import { unwillingSaveFor } from "@/lib/srd/unwilling-saves";
 import { formationPartyIds } from "@/lib/dm/roster";
 import { canonicalCondition } from "@/lib/dm/set-condition";
 import { getFoe } from "@/lib/dm/sheet-foe";
@@ -169,7 +168,7 @@ function shapeAbout(campaign: Campaign, encounter: Encounter, args: Record<strin
   if (isNamed(engine, "dispel magic")) {
     return contestAbout(caster, null, ` to end the spell`);
   }
-  if (typeof args.targetEnemyId === "string" && enemyShapeSpellFor(engine)) {
+  if (typeof args.targetEnemyId === "string" && unwillingSaveFor(engine)) {
     return oneFoe(getFoe(args.targetEnemyId), (who) => says(WATCH_LINES.cast, { who: caster.name, spell, targets: who }), caster.id);
   }
   if (!unwillingSaveFor(engine) || !Array.isArray(args.targetCharacterIds)) {

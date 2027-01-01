@@ -6,6 +6,7 @@ import { counterPaidMove } from "@/lib/srd/paid-move-rows";
 import { nameTables } from "@/lib/i18n/fr-tables";
 import { cardMetamagic } from "@/lib/dm/mt-srd-metamagic-logic";
 import { takesTheDead } from "@/lib/srd/dead-targets";
+import { unwillingSaveFor } from "@/lib/srd/unwilling-saves";
 import { BEST_EFFORT_NOTE, BEST_EFFORT_SHORT } from "@/lib/content/reading-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { signatureCounter } from "@/lib/dm/slotless-casts-logic";
@@ -547,6 +548,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
     target,
     // Revivify and the rest return the dead: their card is aimed at them.
     ...(takesTheDead({ revives: mech.revive }) ? { takesTheDead: true } : {}),
+    ...(target === "ally" && unwillingSaveFor(fact.runsAs ?? name) ? { eitherSide: true } : {}),
     toHit: struck ? struck.toHit : toHit,
     ...(struck?.toHitDice ? { toHitDice: struck.toHitDice } : {}),
     ...(struck?.rollAdvantage ? { rollAdvantage: struck.rollAdvantage } : {}),

@@ -1,0 +1,20 @@
+// The spells that help a willing creature and may be cast at an unwilling
+// one, with the save it makes. Pure: the Hand offers both sides for them
+// (hand-spells.ts), and the cast rolls the save (src/lib/dm/hostile-buffs.ts).
+
+import type { SaveAbility } from "@/lib/bestiary/statblock";
+import { textKey } from "@/lib/language/text-logic";
+
+// The save each such spell's text gives an unwilling target, by the spell's
+// rule (a workshop copy runs as its published spell).
+const UNWILLING_SAVES: Record<string, SaveAbility> = {
+  polymorph: "wis",
+  "true polymorph": "wis",
+  "enlarge/reduce": "con",
+};
+
+const BY_KEY = new Map(Object.entries(UNWILLING_SAVES).map(([name, ability]) => [textKey(name), ability]));
+
+export function unwillingSaveFor(engine: string): SaveAbility | null {
+  return BY_KEY.get(textKey(engine)) ?? null;
+}

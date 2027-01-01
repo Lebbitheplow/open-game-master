@@ -59,7 +59,7 @@ import { castShapeAtEnemy, enemyShapeSpellFor } from "@/lib/dm/enemy-polymorph";
 import { unnamedRecipients } from "@/lib/dm/buff-party";
 import { makeRoom } from "@/lib/dm/mount-space";
 import { allyRowRefusal, allyRowsOf, layBuffOnRows } from "@/lib/dm/cast-buff-allies";
-import { unwillingResist } from "@/lib/dm/hostile-buffs";
+import { unwillingFoe, unwillingResist } from "@/lib/dm/hostile-buffs";
 import { badArguments, holdingHint, invalidArguments, noneNamed, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { heldByCompanion } from "@/lib/dm/companion-question";
 import { zoneArgsSchema, zonePlacement } from "@/lib/dm/zone-args";
@@ -333,7 +333,21 @@ export function handleCastBuff(
   const strikes = strikeWith?.withActivation ? strikeWith : null;
   const fightNow = strikes && args.targetEnemyId ? getActiveEncounter(campaign.id) : null;
   const struck = fightNow && args.targetEnemyId ? resolveTargetFoe(campaign.id, fightNow, args.targetEnemyId) : null;
+  // A spell whose text lets an unwilling creature save (Enlarge/Reduce) may
+  // be cast at a creature of the other side: it lands on its row or sheet, and
+  // the creature saves below (hostile-buffs.ts).
+  const unwilling = args.targetEnemyId && !marking ? unwillingFoe(campaign.id, sheet, engine, args.targetEnemyId) : null;
+  if (unwilling && "error" in unwilling) {
+    return unwilling;
+  }
+  if (unwilling?.sheet) {
+    args = { ...args, targetCharacterIds: [...(args.targetCharacterIds ?? []), unwilling.sheet], targetEnemyId: undefined };
+  }
   const allies = allyRowsOf(campaign.id, sheet.id, marking ? [] : [...(args.targetCharacterIds ?? []), ...(args.targetEnemyId && !struck ? [args.targetEnemyId] : [])]);
+  if (unwilling?.row) {
+    allies.rows.push(unwilling.row);
+    allies.rest = allies.rest.filter((ref) => ref !== args.targetEnemyId);
+  }
   const sheetRefs = (marking ? (args.targetCharacterIds ?? []) : allies.rest).filter((ref) => ref !== args.targetEnemyId);
   if (args.targetEnemyId && !marking && allies.rest.includes(args.targetEnemyId)) {
     return {
@@ -577,7 +591,7 @@ export function handleCastBuff(
   // answers a spell aimed at an ally (Voice of Authority) reads it.
   recordCast(campaign.id, { id: sheet.id, name: sheet.name }, resolvedMech.name, typeof cast.slotLevel === "number" ? cast.slotLevel : resolvedMech.spellLevel, targetSheets.map((target) => target.id));
   // A target fighting against the caster saves as an unwilling creature.
-  for (const [id, line] of unwillingResist(campaign, turn, sheet as CastingSheet<CharacterSheet>, { name: resolvedMech.name, engine }, targetSheets)) warded.set(id, line);
+  for (const [id, line] of unwillingResist(campaign, turn, sheet as CastingSheet<CharacterSheet>, { name: resolvedMech.name, engine }, targetSheets, targetRows)) warded.set(id, line);
   const slotLevel = typeof cast.slotLevel === "number" ? cast.slotLevel : null;
   const above = Math.max(0, (slotLevel ?? resolvedMech.spellLevel) - resolvedMech.spellLevel);
   if (buff.bySlot?.length) {
