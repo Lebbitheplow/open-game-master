@@ -465,4 +465,19 @@ await test("Ask and search_lore answer how a group stands and where it is outlaw
   assert.doesNotMatch(quiet, /Enemy of|Outlawed/);
 });
 
+// What a session or a forged text adds (src/lib/db/world-forge-io.ts
+// applyForge) is saved outside the link editor, and the ruling is the same:
+// one public tie per pair, and a new one ends the old.
+await test("a tie taken from a session's proposals ends the one it replaces, as the link editor does", async () => {
+  const t = await table();
+  const { applyForge } = await import("../src/lib/db/world-forge-io.ts");
+  tie(t.campaignId, group(t.crown), "enemy of", group(t.guild));
+  tie(t.campaignId, group(t.crown), "enemy of", group(t.guild), { veracity: "hidden" });
+  const row = { from: group(t.guild), to: group(t.crown), label: "allied with" };
+  const applied = applyForge(t.campaignId, { entities: [], links: [row], stubs: [] });
+  assert.equal(applied.links, 1, JSON.stringify(applied));
+  const said = getWorldDoc(t.campaignId).links.map((link) => `${link.veracity} ${link.label}`);
+  assert.deepEqual(said, ["known formerly enemy of", "hidden enemy of", "known allied with"]);
+});
+
 await finish();
