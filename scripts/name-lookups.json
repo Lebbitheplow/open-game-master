@@ -9,6 +9,7 @@
     "authoring": "the workshop's and WorldForge's authoring tools, which read what an author writes as they go"
   },
   "sites": {
+    "lib/battlemap/hand-paid-move.ts#keyed": [["key",1,"who a feature reaches now, in the list the server sent, by the row's own key (paidMoveKey on both sides: srd/paid-move-rows.ts); a miss leaves the card as it was, aimed at nobody"]],
     "lib/content/authored-archetypes.ts#keyed": [["key",1,"a pack row of our own document by the class and English name both were built from, as stored; a miss keeps the pack's own text"]],
     "lib/content/authored-archetypes.ts#number": [["parse",2,"the levels of a bundled table, in order"]],
     "lib/dm/main-quest-logic.ts#helper": [["search",25,"a villain's or a part boss's name read as whole words in the plan's own names, in its ending, or among the foes and people on record (villainAmong, keptForPart, villainProblems, partProblems, titleProblems, beatenProblems, villainAfter, villainFell): a miss leaves the plan as it was written, a wrong hit asks a planner once more or keeps somebody for a later part"]],
@@ -627,7 +628,7 @@
     "lib/dm/pc-damage.ts#keyed": [["identity",1,"a feat by its whole name, a damage type of the engine's words (textKey on both sides)"]],
     "lib/dm/authored-save-effect-extras.ts#keyed": [["identity",1,"a condition or a feature's held instance, by whole name (textKey on both sides)"],["identity",3,"a condition or a feature's held instance, by whole name (textKey on both sides)"]],
     "lib/dm/authored-save-effect-extras.ts#whole": [["identity",1,"a condition or a feature's held instance, by whole name (textKey on both sides)"],["identity",2,"a condition or a feature's held instance, by whole name (textKey on both sides)"]],
-    "lib/battlemap/hand-subclass.ts#whole": [["identity",1,"the feature a choice belongs to and its option, by whole name (textKey on both sides)"],["identity",1,"the feature a choice belongs to and its option, by whole name (textKey on both sides)"],["identity",1,"the summon form a spend names, by whole name (textKey on both sides)"]],
+    "lib/battlemap/hand-subclass.ts#whole": [["identity",1,"the feature a choice belongs to and its option, by whole name (textKey on both sides)"],["identity",1,"the feature a choice belongs to and its option, by whole name (textKey on both sides)"],["identity",1,"the summon form a spend names, by whole name (textKey on both sides)"],["identity",1,"the option of a spend that a choice made elsewhere fixes (Lunar Phenomenon's phase), by whole name (textKey on both sides); a miss leaves the card with every option"]],
     "lib/dm/authored-spends.ts#whole-single": [["identity",1,"the feature a choice belongs to and its option, by whole name (textKey on both sides)"]],
     "lib/dm/authored-spend-effects.ts#whole-single": [["identity",2,"the option a feature holds against the option asked for, textKey on both sides"],["identity",1,"the feature a choice belongs to and its option, by whole name (textKey on both sides)"],["identity",2,"the summon form a spend names, by whole name (textKey on both sides)"]],
     "lib/dm/arg-coerce.ts#first": [["identity",1,"the one sheet a whole name names; a name two sheets share names neither"]],

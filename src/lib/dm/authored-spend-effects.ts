@@ -695,8 +695,9 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
       if ("error" in companion) {
         return companion;
       }
-      // With its square named the holder goes there now (ar-ws-shadow-walk.ts).
-      const jump = jumpToSquare(ctx, does);
+      // With its square named the holder goes there now, or the creature
+      // named does for a spend that moves one (ar-ws-shadow-walk.ts).
+      const jump = jumpToSquare(ctx, does, named);
       if (jump && "error" in jump) {
         return jump;
       }

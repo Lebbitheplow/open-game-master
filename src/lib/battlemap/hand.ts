@@ -749,7 +749,7 @@ export function deriveHand(sheet: CharacterSheet, turn: HandTurn = FRESH_TURN, o
   const spells = spellCards(sheet, turn, riders, options, t, locale).map(swung);
   // Arcane Abeyance's and Master Scrivener's counters are the door cards'
   // (hand-feature-doors.ts), which name the spell their engines need.
-  const features = featureCards(sheet, turn, t, locale).filter((card) => !card.pool || !DOOR_COUNTERS.includes(card.pool)).map((card) => darkBound(card, options.board));
+  const features = featureCards(sheet, turn, t, locale, options.board).filter((card) => !card.pool || !DOOR_COUNTERS.includes(card.pool)).map((card) => darkBound(card, options.board));
   // By name, and by the spend a card plays (Arcane Jolt's two cards are one spend, and so are Cauterizing Flames' two reactions).
   const taken = new Set(features.flatMap((card) => [textKey(card.name), ...(card.intent.card === "reaction" ? [textKey(card.intent.feature)] : []), ...(card.intent.card === "feature" && card.intent.resourceId ? [textKey(card.intent.resourceId)] : [])]));
   return [

@@ -353,6 +353,23 @@ await test("A capstone is dealt in its counter's place, among the feature cards,
   assert.ok(checked >= 5, String(checked));
 });
 
+await test("Lunar Phenomenon's card offers the phase the sorcerer is in and no other, as use_resource takes no other.", async () => {
+  const lunar = world.addHero({ user: world.owner, class: "sorcerer", subclass: "Lunar Sorcery", level: 18, abilities, maxHp: 60, proficiencies: TRAINED, portrait: { url: "/uploads/test.png" } });
+  // The phase is chosen outside a fight.
+  await kit.endFight();
+  const phase = await world.invoke("use_resource", { characterId: lunar.id, resource: "Lunar Phase", variant: "Crescent Moon" });
+  assert.equal(phase.ok, true, phase.error);
+  await stage(lunar);
+  const card = deriveHand(world.sheet(lunar.id), FRESH_TURN, {}).find((entry) => entry.name === "Lunar Phenomenon");
+  assert.deepEqual(card.choice.options.map((option) => option.value), ["crescent moon"]);
+  // The engine's side of it: another phase's option is refused.
+  const other = await play(lunar, "use_resource", { characterId: lunar.id, resource: "Lunar Phenomenon", variant: "full moon" });
+  assert.match(String(other.error), /crescent moon, not full moon/i);
+  const call = directCardCall({ ...card.intent, variant: card.choice.options[0].value }, lunar.id, { inFight: true });
+  const out = await play(lunar, call.name, call.args);
+  assert.equal(out.ok, true, out.error);
+});
+
 await test("A call by the counter's id does what a call by the feature's name does.", async () => {
   for (const build of builds) {
     for (const spend of build.spends) {

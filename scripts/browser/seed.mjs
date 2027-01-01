@@ -3595,6 +3595,74 @@ const tidesOfChaos = {};
   }
 }
 
+// The features that move another creature (scenario paid-move-card, issue
+// 1773): per row and viewport, the holder's turn in a fight on a cleared
+// board, one ally in the feature's reach and one out of it.
+const paidMoveTables = {};
+{
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  const encounterRows = await import("../../src/lib/db/encounters.ts");
+  const maps = await import("../../src/lib/db/battle-maps.ts");
+  const { initiativeFloorFor } = await import("../../src/lib/dm/encounter-tools.ts");
+  const rows = {
+    telekinetic: { hero: { name: "Sera Holt", class: "fighter", subclass: "Psi Warrior", level: 5 }, near: [6, 3] },
+    hiddenPaths: { hero: { name: "Wren Alder", class: "druid", subclass: "Circle of Dreams", level: 10 }, near: [4, 3] },
+    benign: { hero: { name: "Ilse Marrin", class: "wizard", subclass: "School of Conjuration", level: 6 }, near: [6, 3] },
+    crescent: { hero: { name: "Nyx Callow", class: "sorcerer", subclass: "Lunar Sorcery", level: 18 }, near: [4, 3], phase: "Crescent Moon" },
+    misty: { hero: { name: "Tam Rill", class: "ranger", subclass: "Fey Wanderer", level: 15 }, near: [4, 3] },
+  };
+  for (const [row, { hero, near, phase }] of Object.entries(rows)) {
+    paidMoveTables[row] = {};
+    for (const viewport of ["desktop", "phone"]) {
+      const title = `Paid Move Table (${row}, ${viewport})`;
+      const table = campaigns.createCampaign(player.id, {
+        title,
+        description: "A feature that moves a friend, and two friends.",
+        theme: "high-fantasy",
+        maxPlayers: 6,
+        startingLevel: hero.level,
+        difficulty: "normal",
+        gameSettings: { ttsEnabled: false, dmMode: "human" },
+      });
+      const seated = campaigns.joinByInviteCode(world.owner.id, campaigns.getCampaignById(table.id).inviteCode);
+      if ("error" in seated) {
+        throw new Error(`could not seat the lead at ${title}: ${seated.error}`);
+      }
+      campaigns.setCampaignStatus(table.id, "active");
+      const holder = sheets.createSheet(table.id, world.owner.id, hero.level, heroInput({ ...hero, maxHp: 60, abilities: { str: 14, dex: 14, con: 14, int: 16, wis: 16, cha: 16 } }));
+      const nearAlly = sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Bram Near", class: "rogue", level: 3, maxHp: 24 }));
+      const farAlly = sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Odo Far", class: "rogue", level: 3, maxHp: 24 }));
+      const asGm = { kind: "human", userId: player.id };
+      if (phase) {
+        const chosen = await invokeEngine(campaigns.getCampaignById(table.id), asGm, { name: "use_resource", args: { characterId: holder.id, resource: "Lunar Phase", variant: phase } });
+        if (!chosen.ok) {
+          throw new Error(`${title}: the phase was not chosen: ${chosen.error}`);
+        }
+      }
+      const started = await invokeEngine(campaigns.getCampaignById(table.id), asGm, { name: "start_encounter", args: { enemies: [{ monster: "goblin", count: 1 }] } });
+      if (!started.ok) {
+        throw new Error(`the fight of ${title} did not start: ${started.error}`);
+      }
+      const encounter = encounterRows.getActiveEncounter(table.id);
+      const place = encounter.order.findIndex((entry) => entry.characterId === holder.id);
+      if (place < 0) {
+        throw new Error(`${title}: the holder has no place in the order`);
+      }
+      const board = maps.getBattleMapForEncounter(encounter.id);
+      maps.setBattleMapTerrain(board.id, ".".repeat(board.width * board.height));
+      getDatabase().prepare("UPDATE battle_maps SET doors_json = '{}' WHERE id = ?").run(board.id);
+      const put = (refId, x, y) => maps.moveToken(maps.getTokenByRef(board.id, refId).id, x, y, 0);
+      put(holder.id, 3, 3);
+      put(nearAlly.id, ...near);
+      put(farAlly.id, 12, 8);
+      put(encounterRows.listEnemies(encounter.id)[0].id, 3, 8);
+      encounterRows.saveEncounter({ ...encounter, orderReady: true, turnIndex: place, turnBudget: null, legendary: { ...encounter.legendary, due: [] } });
+      campaigns.setFloor(table.id, initiativeFloorFor(table.id) ?? { mode: "open" });
+      paidMoveTables[row][viewport] = { id: table.id, holder: holder.id, near: nearAlly.id, far: farAlly.id };
+    }
+  }
+}
+
 // A tiefling fighter's Infernal Legacy (scenario species-spells, issue
 // #833): per viewport, on her turn in a fight, a 5th-level fighter whose race casts
 // thaumaturgy, hellish rebuke and darkness with no Spellcasting of its own.
@@ -7721,6 +7789,7 @@ const ids = {
   witchBolt,
   flurryTables,
   tidesOfChaos,
+  paidMoveTables,
   speciesSpells,
   noticeTables,
   suggestTables,
