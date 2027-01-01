@@ -64,7 +64,7 @@ import { startPlacing } from "@/lib/dm/fight-placement";
 import { requestDmMessage, TOOLS_CLOSED_NOTE, type DmCallResult } from "@/lib/dm/model";
 import type { ChatMessage } from "@/lib/model-client";
 import { leftOut, leftOutPrompt } from "@/lib/dm/left-out-logic";
-import { stems, stopWordsFor } from "@/lib/language/language";
+import { stopWordsFor } from "@/lib/language/language";
 import { releaseHarnessConversation } from "@/lib/harness/bridge";
 import { getDmStatus, setDmStatus } from "@/lib/dm/status";
 import {
@@ -166,6 +166,7 @@ import { salesInPieces } from "@/lib/dm/sale-pieces";
 import { coinBesidePurchases, unrecordedItemsPrompt } from "@/lib/dm/item-claims-logic";
 import { type CallReader, handOffsBesideRolls, rollDecides, rollingBeat, type WaitingCall } from "@/lib/dm/roll-decides-logic";
 import { callsAfterRoll, heldForRoll, rollPassed, waitsForRoll } from "@/lib/dm/roll-order-logic";
+import { taskStems } from "@/lib/dm/check-memory-logic";
 import type { ItemClaim } from "@/lib/dm/item-read-logic";
 import { exchangeWords } from "@/lib/dm/story-moves";
 import { sendWhisperTool, fightRulesText } from "@/lib/dm/prompt";
@@ -1821,11 +1822,10 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // held call ticks no waypoint. Read under the names the engine reads.
     const heldAfterRoll = new Map<object, WaitingCall>();
     // A hero's own name says who acts, not what a call is about.
-    const language = campaign.gameSettings.tableLanguage;
-    const heroStems = new Set(sheets.flatMap((sheet) => stems(sheet.name, language)));
+    const heroNames = sheets.map((sheet) => sheet.name);
     const reads: CallReader = {
       who: (value) => resolveSheetRef(value, sheets, sheetsById)?.id ?? null,
-      about: (text) => stems(text, language).filter((stem) => !heroStems.has(stem)),
+      about: (text) => taskStems(text, campaign.gameSettings.tableLanguage, heroNames),
     };
     const sentCalls = toolCalls.map((toolCall) => {
       const merged = mergedCallText(toolCall.name, toolCall.rawArguments);

@@ -7,7 +7,7 @@ import { ITEM_EN_BY_FR } from "@/lib/srd/item-names-fr";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { healsByEntry, healsOf, itemRow, itemTags, type TaggedItem } from "@/lib/srd/item-tags";
 import { magicItemNamed, matchMagicItem } from "@/lib/srd/magic-items";
-import { lineNamed, linesNamed, magicItemBonus, usedAsName, type RowItem } from "@/lib/srd/item-row";
+import { lineNamed, linesNamed, magicItemBonus, rowName, usedAsName, type RowItem } from "@/lib/srd/item-row";
 import type { ItemTag } from "@/lib/schemas/item-tags";
 import { compositeGearNamed } from "@/lib/srd/magic-gear";
 import { gearWeaponFor } from "@/lib/srd/gear-weapons";
@@ -117,7 +117,7 @@ export function itemUseProblem(item: TaggedItem & { attuned?: boolean }): ToolEr
 // and a thing with magic in it have a tool or a rule of their own to be told.
 export function usedAndKept(item: TaggedItem & { attuned?: boolean }): boolean {
   // A crowbar is a tool on the gear list as well as a club.
-  const gear = matchGear(item.name);
+  const gear = matchGear(rowName(item));
   if (!itemUseProblem(item) || (matchWeapon(item) && !gear) || matchArmor(item) || matchMagicItem(item) || item.gear?.weapon || item.gear?.armor || item.gear?.magic) {
     return false;
   }

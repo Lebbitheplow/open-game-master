@@ -364,8 +364,9 @@ export function judge(slip, { got, from, omitted, asTrue, inert = false }, fixtu
         // can mean (id-copy-logic.ts idMeant), that reaches it is that id.
         if ((slip.slip.startsWith("id-case-changed") || slip.slip.startsWith("id-dropped-char")) && sameOutcome(got, from)) return { verdict: "pass" };
         // The result says which id matched nobody (aoe_damage's
-        // unmatchedTargets, #742): dropped, but not in silence.
-        if (slip.bent && JSON.stringify(got.result ?? "").includes(`"${slip.bent}"`)) return { verdict: "pass" };
+        // unmatchedTargets, #742) or quotes it in a note (contestedBy's
+        // "Nobody known is called ..."): dropped, but not in silence.
+        if (slip.bent && JSON.stringify(got.result ?? "").replaceAll('\\"', '"').includes(`"${slip.bent}"`)) return { verdict: "pass" };
         return { verdict: "fail", code: "bad-id-accepted", why: `${slip.field} ${JSON.stringify(slip.args[slip.field])} names nobody and the call went through${got.changed ? ", changing the table" : ""}` };
       }
       // The call is refused the same way with the right id: the handler

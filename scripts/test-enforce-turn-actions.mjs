@@ -536,14 +536,16 @@ await test("Standing up for the walk keeps what the action ended: One with Shado
   assert.deepEqual(published.at(-1)?.payload.sheet.conditions, [], "the last sheet published is the stood one");
 });
 
-await test("Out of a fight an improvised action is refused for request_roll: nothing is rationed there, and nothing is spent or rolled.", async () => {
+await test("Out of a fight an improvised action is rolled as the check it is: nothing is rationed there, so nothing of a turn is spent.", async () => {
   await kit.endFight();
   world.say("dm", "A shelf of jars stands against the wall.");
-  const rolls = kit.lastRolls(50).length;
+  const rolls = kit.lastRolls(5000).length;
+  world.dice(12);
   const out = await aiAct(fighter, { reason: "topples the shelf", skill: "athletics", difficulty: "moderate", scene: "the shelf" });
-  assert.equal(out.refused, "rules");
-  assert.match(out.error, /request_roll/);
-  assert.equal(kit.lastRolls(50).length, rolls);
+  world.clearDice();
+  assert.equal(out.ok, true, out.error);
+  assert.match(JSON.stringify(out), /Athletics \d+ vs DC 15/);
+  assert.equal(kit.lastRolls(5000).length, rolls + 1);
 });
 
 await test("What an improvised action does lands beside the thing it uses: a creature farther than the thing plus 5 feet is refused, and nothing is spent.", async () => {
