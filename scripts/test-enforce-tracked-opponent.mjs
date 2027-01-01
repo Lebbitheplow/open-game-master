@@ -16,7 +16,15 @@ import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 
-const { test, finish } = suite("test-enforce-tracked-opponent");
+const { test: inSuite, finish } = suite("test-enforce-tracked-opponent");
+// Each case is a question of its own: the same one asked again is answered
+// with the first roll (test-question-asked-again.mjs).
+const { setCheckMemory } = await import("../src/lib/db/check-memory.ts");
+const test = (name, run) =>
+  inSuite(name, () => {
+    setCheckMemory(world.campaignId, []);
+    return run();
+  });
 const world = await openWorld({ gameSettings: { ttsEnabled: false } });
 const { trackedOpponent, unknownOpponent } = await import("../src/lib/dm/tracked-opponent.ts");
 const { npcDeceiver } = await import("../src/lib/dm/scheme-tools.ts");
@@ -135,6 +143,7 @@ await test("#25: Insight that ties a liar's Deception tells the hero nothing; on
   assert.equal(tied.dc, 11);
   assert.equal(tied.success, false);
   assert.match(tied.means, /cannot read this person/);
+  setCheckMemory(world.campaignId, []);
   world.dice(deception("Muriella Vance", 10), insight(11));
   const beaten = await read("Muriella Vance");
   world.clearDice();
@@ -156,6 +165,7 @@ await test("#25: the same person lies once the storyteller says so, or while an 
   assert.match((await read("Sergeant Holt", { contestSkill: "deception" })).contest, /^Sergeant Holt rolled Deception/);
   const pair = relationships.ensureRelationship({ campaignId: world.campaignId, characterId: pip.id, characterName: pip.name, subjectKind: "npc", subjectId: getNpcByName(world.campaignId, "Sergeant Holt").id, subjectName: "Sergeant Holt" });
   relationships.patchRelationship(pair.id, { pretense: { motive: "paid to watch them", shown: 20, started: "2026-10-23T00:00:00.000Z", exposedTo: [], revealed: false } });
+  setCheckMemory(world.campaignId, []);
   assert.match((await read("Sergeant Holt")).contest, /^Sergeant Holt rolled Deception/);
 });
 
