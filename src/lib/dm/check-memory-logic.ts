@@ -12,11 +12,14 @@
 //     made it harder (keptDc);
 //   - a miss is counted against the task, so the answer can say when the
 //     check is not to be asked again (missesBefore);
-//   - a ruling overruled is judged against the DC the task stood at.
+//   - a ruling overruled is judged against the DC the task stood at;
+//   - the same hero's same question, asked again with nothing changed since
+//     the miss, is answered with that roll (standingMiss).
 // "The same task" is the same skill, ability or tool, on a reason that
 // shares its main words: the GM writes a reason on every call, and the same
 // deed is told in the same nouns from one try to the next.
 
+import { checkFamily } from "@/lib/dm/check-outcome-logic";
 import { stems } from "@/lib/language/language";
 import type { TableLanguage } from "@/lib/schemas/game-settings-options";
 
@@ -42,6 +45,24 @@ export type CheckMemo = {
   // memo's DC, so the same check asked again is answered with it; without,
   // a new roll is made as that one was (`advantage`, `dice`).
   overruled?: { seq: number; stands: boolean; advantage: boolean; dice: string[] };
+  // How things stood once the roll was made, for a question only (asksQuestion):
+  // standingMiss reads them.
+  asked?: AskedUnder;
+};
+
+export type AskedUnder = {
+  // Where they stood, in what light and under which conditions, as one text
+  // that is only ever compared whole.
+  scene: string;
+  // The clock's minute the dice were thrown at.
+  instant: number;
+  // The roll had advantage.
+  eased: boolean;
+  // Who the question was contested by, for a contest. Its DC was the other
+  // side's roll, so no later try takes it over (priorTry).
+  against?: string;
+  // No dice: an earlier miss answered this asking.
+  stood?: boolean;
 };
 
 export const CHECK_MEMORY_MAX = 24;
@@ -77,7 +98,72 @@ export function sameTask(a: readonly string[], b: readonly string[]): boolean {
 
 // The latest try at this task with this check, or null.
 export function priorTry(memory: readonly CheckMemo[], check: string, task: readonly string[]): CheckMemo | null {
-  return memory.findLast((memo) => memo.check === check && sameTask(memo.stems, task)) ?? null;
+  return memory.findLast((memo) => memo.asked?.against === undefined && memo.check === check && sameTask(memo.stems, task)) ?? null;
+}
+
+// Whether a check asks something: what one knows, finds, or reads in a person.
+// A deed can plainly be tried again, a lock as often as the night allows, and
+// so can a word to sway someone. So can Medicine, which stops a bleeding as
+// often as it names a poison.
+export function asksQuestion(check: { skill?: string | null; ability?: string | null; tool?: string | null }): boolean {
+  return check.skill !== "medicine" && ["lore", "search", "read"].includes(checkFamily(check));
+}
+
+// A question told again in nearly the same words. Closer than sameTask, which
+// only keeps a DC: this one withholds a roll, and a ledger read "for names,
+// seals and who pays him" is not the strongbox gone through "for names, seals
+// and receipts". `known`: every word must have been there before.
+function sameQuestion(before: readonly string[], now: readonly string[], known: boolean): boolean {
+  const had = new Set(before);
+  const shared = now.filter((stem) => had.has(stem)).length;
+  return shared === now.length ? shared >= 2 : !known && shared >= 3 && shared / now.length >= 3 / 4;
+}
+
+// What changes a question: half an hour gone by, which the scenes between
+// add up to by themselves, or ten minutes of this turn that the storyteller
+// says were spent.
+const LATER_MINUTES = 30;
+const SPENT_MINUTES = 10;
+
+// The miss that answers a question asked again. Before, asking was worth a
+// fresh d20 each time, so a search came up with something if it was only
+// asked often enough. An ordinary table gives a new roll for a new approach,
+// help or time spent; SRD 5.1 leaves it to the GM. So the miss stands while
+// it is the same hero, check and words, in the same place, light and
+// conditions, with no new advantage and the same DC. Null when it is a new
+// question, or anything is different.
+export function standingMiss(
+  memory: readonly CheckMemo[],
+  now: { check: string; characterId: string; turnId: string; stems: readonly string[]; asked: AskedUnder; dc: number | null; spent: number },
+): CheckMemo | null {
+  const at = memory.findLastIndex((memo) => memo.check === now.check && memo.characterId === now.characterId && memo.asked !== undefined && memo.asked.against === now.asked.against && sameQuestion(memo.stems, now.stems, false));
+  const miss = memory[at];
+  if (!miss?.asked || miss.success !== false || miss.total === null || miss.overruled) {
+    return null;
+  }
+  // Asked again in the very turn the miss was given back: the storyteller was
+  // told to name what is new, so one new word is enough.
+  if (miss.asked.stood && miss.turnId === now.turnId && !sameQuestion(miss.stems, now.stems, true)) {
+    return null;
+  }
+  // Somebody has found it out since.
+  if (memory.slice(at + 1).some((memo) => memo.success === true && sameTask(memo.stems, miss.stems))) {
+    return null;
+  }
+  const gone = now.asked.instant - miss.asked.instant;
+  const changed =
+    miss.asked.scene !== now.asked.scene ||
+    gone >= LATER_MINUTES ||
+    Math.min(gone, now.spent) >= SPENT_MINUTES ||
+    (now.asked.eased && !miss.asked.eased) ||
+    (now.dc !== null && now.dc !== miss.dc);
+  return changed ? null : miss;
+}
+
+// What the answer says of it, beside what the miss means. It names no outcome
+// of its own, so the two never pull the telling two ways.
+export function standsNote(miss: Pick<CheckMemo, "total" | "dc">): string {
+  return `This is the roll they made before (${miss.total} against DC ${miss.dc}): the same question by the same hero, with nothing changed since. Nothing was rolled again. Another approach, help or time spent (pass_time) is a new try: when the player's words give one, send the check again with it in reason.`;
 }
 
 // The lore skills: a question one of them could not answer is the same
@@ -91,7 +177,7 @@ const LORE = new Set(["skill:arcana", "skill:history", "skill:nature", "skill:re
 export function missesBefore(memory: readonly CheckMemo[], check: string, task: readonly string[]): number {
   let misses = 0;
   for (const memo of [...memory].reverse()) {
-    if (!(memo.check === check || (LORE.has(memo.check) && LORE.has(check))) || !sameTask(memo.stems, task) || memo.success === null) {
+    if (memo.asked?.against !== undefined || !(memo.check === check || (LORE.has(memo.check) && LORE.has(check))) || !sameTask(memo.stems, task) || memo.success === null) {
       continue;
     }
     if (memo.success) {
@@ -156,6 +242,20 @@ function overruledOf(raw: unknown): CheckMemo["overruled"] | null {
   };
 }
 
+function askedOf(raw: unknown): AskedUnder | null {
+  const record = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : null;
+  if (!record || typeof record.scene !== "string" || typeof record.instant !== "number") {
+    return null;
+  }
+  return {
+    scene: record.scene,
+    instant: record.instant,
+    eased: record.eased === true,
+    ...(typeof record.against === "string" ? { against: record.against } : {}),
+    ...(record.stood === true ? { stood: true } : {}),
+  };
+}
+
 // The overruled roll a check asked again answers to: the latest memo of this
 // character, check and task that the table's ruling marked, or null.
 export function overruledTry(memory: readonly CheckMemo[], characterId: string, check: string, task: readonly string[]): CheckMemo | null {
@@ -191,6 +291,7 @@ export function normalizeCheckMemory(raw: unknown): CheckMemo[] {
           at: String(record.at ?? ""),
           ...(typeof record.raisedFrom === "number" && Number.isFinite(record.raisedFrom) ? { raisedFrom: record.raisedFrom } : {}),
           ...(overruledOf(record.overruled) ? { overruled: overruledOf(record.overruled) as NonNullable<CheckMemo["overruled"]> } : {}),
+          ...(askedOf(record.asked) ? { asked: askedOf(record.asked) as AskedUnder } : {}),
         },
       ];
     })

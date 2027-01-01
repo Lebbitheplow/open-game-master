@@ -218,9 +218,9 @@ await test("A roll that passes carries what was sent after it, in the order sent
 
 await test("A thing found, sent before the check that reads it, is granted once the check passes (turn dbac6c) and held when it fails.", async () => {
   const find = () => call("grant_item", { characterId: kaia.id, items: [{ item: "a water-stained ledger", tags: [] }], reason: "found in the vault's hidden shelf" });
-  const read = () => call("request_roll", { kind: "skill_check", skill: "investigation", characterId: kaia.id, dc: 12, by: "none", reason: "reading the ledger's margin notes" });
+  const read = (reason) => call("request_roll", { kind: "skill_check", skill: "investigation", characterId: kaia.id, dc: 12, by: "none", reason });
   const has = () => world.sheet(kaia.id).equipment.some((line) => /water-stained ledger/i.test(line.name));
-  let sent = [find(), read()];
+  let sent = [find(), read("reading the ledger's margin notes")];
   model.script([reply({ calls: sent }), reply({ text: "The margins give nothing up." })]);
   model.claims([]);
   world.dice(2);
@@ -228,7 +228,7 @@ await test("A thing found, sent before the check that reads it, is granted once 
   world.clearDice();
   assert.match(String(answers(model.requests[1]).get(sent[0].id)?.error), /^Nothing changed: grant_item was sent in the same reply as request_roll/);
   assert.equal(has(), false, "the find was granted on a failed check");
-  sent = [find(), read()];
+  sent = [find(), read("holding the ledger's margins close to the lamp to bring up the faded notes")];
   model.script([reply({ calls: sent }), reply({ text: "The margins name a second key." })]);
   model.claims([]);
   world.dice(18);
