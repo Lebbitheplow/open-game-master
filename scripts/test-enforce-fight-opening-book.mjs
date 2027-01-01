@@ -223,5 +223,21 @@ await test("Coin the GM already took off them while the fight was on is the purs
 
 const axes = () => world.sheet(hedda.id).equipment.find((item) => item.name === "Handaxe");
 
+await test("One axe of a pair let fall leaves that hand empty, and both are taken up with one word", async () => {
+  await kit.endFight();
+  world.patch(hedda.id, { equipment: [{ name: "Handaxe", qty: 2, equipped: true }, { name: "Crossbow, Light", qty: 1 }] });
+  const first = await world.invoke("handle_item", { characterId: hedda.id, action: "drop", item: "Handaxe", qty: 1 });
+  assert.equal(first.ok, true, first.error);
+  assert.deepEqual([axes().qty, Boolean(axes().equipped)], [1, false], "the other axe is still in the fist");
+  const second = await world.invoke("handle_item", { characterId: hedda.id, action: "drop", item: "Handaxe", qty: 1 });
+  assert.equal(second.ok, true, second.error);
+  const both = await world.invoke("handle_item", { characterId: hedda.id, action: "pick_up", item: "Handaxe", qty: 2 });
+  assert.equal(both.ok, true, both.error);
+  assert.equal(axes().qty, 2, JSON.stringify(both));
+  await world.invoke("handle_item", { characterId: hedda.id, action: "drop", item: "Handaxe", qty: 1 });
+  const more = await world.invoke("handle_item", { characterId: hedda.id, action: "pick_up", item: "Handaxe", qty: 2 });
+  assert.match(JSON.stringify(more), /Only 1 lay there, not 2/);
+});
+
 await finish();
 world.close();
