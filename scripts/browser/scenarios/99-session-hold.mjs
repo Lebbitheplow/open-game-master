@@ -7,7 +7,7 @@
 // "between sessions" and the date. Start session 2 picks play up where it
 // stopped, and the chronicle reads in sessions.
 import { request } from "playwright-core";
-import { axeViolations, check, eventually, untilStill } from "../lib.mjs";
+import { axeViolations, check, eventually, slidersOverBanner, untilStill } from "../lib.mjs";
 
 export default {
   name: "session-hold",
@@ -104,40 +104,10 @@ export default {
           await eventually(() => tip.count().then((count) => count === 0), { label: `the hover words of ${selector} leaving` });
         }
       }
-      // The banner floats where the header's volume sliders open (under the
-      // narration and sound buttons, world.css): on a window narrow enough to
-      // put the two in one place, the slider is the one on top and in reach.
+      // The banner floats where the header's volume sliders open: the slider
+      // is the one on top.
       if (viewport !== "phone") {
-        const size = page.viewportSize();
-        await page.setViewportSize({ width: 1100, height: size.height });
-        const sounds = page.locator(`${root}.cine-header .session-sound`).locator("visible=true");
-        const tried = [];
-        for (let index = 0; index < (await sounds.count()); index += 1) {
-          const sound = sounds.nth(index);
-          const slider = sound.locator(".session-volume");
-          if ((await slider.count()) === 0) {
-            continue;
-          }
-          await sound.locator("button").first().hover();
-          await eventually(() => slider.evaluate((element) => getComputedStyle(element).opacity === "1"), { label: "a volume slider opening under its button" });
-          const box = await slider.boundingBox();
-          const under = await banner.boundingBox();
-          const covered = box.x < under.x + under.width && box.x + box.width > under.x && box.y + box.height > under.y;
-          const onTop = await slider.evaluate((element) => {
-            const rect = element.getBoundingClientRect();
-            const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.bottom - 4);
-            return Boolean(hit && element.contains(hit));
-          });
-          tried.push({ covered, onTop });
-          if (covered && tried.filter((one) => one.covered).length === 1) {
-            await untilStill(page);
-            await t.shot("slider");
-          }
-          await page.mouse.move(600, 700, { steps: 4 });
-        }
-        check(tried.some((one) => one.covered), `a volume slider opens where the banner floats (${JSON.stringify(tried)})`);
-        check(tried.every((one) => one.onTop), `every volume slider is on top of the banner (${JSON.stringify(tried)})`);
-        await page.setViewportSize(size);
+        await slidersOverBanner(t, banner, "slider");
       }
       await t.tap(banner.locator("[data-session-schedule]"));
       const schedule = page.getByRole("dialog").filter({ hasText: /Friday/ }).locator("visible=true").first();

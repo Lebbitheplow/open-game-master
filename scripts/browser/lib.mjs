@@ -779,3 +779,44 @@ export async function laidOutBox(locator) {
     })
     .catch(() => null);
 }
+
+// The header's volume sliders open just under their buttons (world.css),
+// where the "Session N is over" and "On a break" banners float. On a window
+// narrowed until the two share a place, every slider must be the one on top
+// and in reach. `shot` names the picture of the first slider over the banner.
+export async function slidersOverBanner(t, banner, shot) {
+  const { page, root } = t;
+  const size = page.viewportSize();
+  await page.setViewportSize({ width: 1100, height: size.height });
+  try {
+    const sounds = page.locator(`${root}.cine-header .session-sound`).locator("visible=true");
+    const tried = [];
+    for (let index = 0; index < (await sounds.count()); index += 1) {
+      const sound = sounds.nth(index);
+      const slider = sound.locator(".session-volume");
+      if ((await slider.count()) === 0) {
+        continue;
+      }
+      await sound.locator("button").first().hover();
+      await eventually(() => slider.evaluate((element) => getComputedStyle(element).opacity === "1"), { label: "a volume slider opening under its button" });
+      const box = await slider.boundingBox();
+      const under = await banner.boundingBox();
+      const covered = box.x < under.x + under.width && box.x + box.width > under.x && box.y + box.height > under.y;
+      const onTop = await slider.evaluate((element) => {
+        const rect = element.getBoundingClientRect();
+        const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.bottom - 4);
+        return Boolean(hit && element.contains(hit));
+      });
+      tried.push({ covered, onTop });
+      if (covered && tried.filter((one) => one.covered).length === 1) {
+        await untilStill(page);
+        await t.shot(shot);
+      }
+      await page.mouse.move(600, 700, { steps: 4 });
+    }
+    check(tried.some((one) => one.covered), `a volume slider opens where the banner floats (${JSON.stringify(tried)})`);
+    check(tried.every((one) => one.onTop), `every volume slider is on top of the banner (${JSON.stringify(tried)})`);
+  } finally {
+    await page.setViewportSize(size);
+  }
+}
