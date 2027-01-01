@@ -121,7 +121,7 @@ await test("What a miss means, by the kind of check, and when the same question 
   assert.match(lore, /^A miss: they do not know\. .*Never the answer or a hunch of it, and never that there is nothing to know/);
   assert.match(outcomeMeans({ check: { skill: "investigation" }, success: false, missesBefore: 0, guardsBeat: false }), /^A miss: they cannot tell\. Say what they went through, and that they cannot say whether there is anything there\. Never that the place is clear, safe, honest or empty .*never the find or a hint of it/);
   assert.match(outcomeMeans({ check: { skill: "insight" }, success: false, missesBefore: 0, guardsBeat: false }), /Never what is hidden, never that the person is honest or hides nothing, and the person does not give it away/);
-  assert.match(outcomeMeans({ check: { skill: "stealth" }, success: false, missesBefore: 0, guardsBeat: false }), /If something was at stake it costs them one thing now: seen or heard.*Name that price once.*apply_hazard or apply_damage for harm, pass_time for time lost.*Whoever is alerted acts on it in this same telling/);
+  assert.match(outcomeMeans({ check: { skill: "stealth" }, success: false, missesBefore: 0, guardsBeat: false }), /^A miss costs something now: seen or heard.*Name that price once.*apply_hazard or apply_damage for harm, pass_time for time lost.*Whoever is alerted acts on it in this same telling/);
   assert.match(outcomeMeans({ check: { skill: "persuasion" }, success: false, missesBefore: 0, guardsBeat: false }), /the person is not moved\. Show their answer/);
   assert.match(outcomeMeans({ check: { skill: "athletics" }, success: false, missesBefore: 0, guardsBeat: false, group: true }), /^A failed group check costs the group something now/);
   // A success states a fact (arc run 2026-12-28, #57); a deed's or a word's
@@ -144,7 +144,6 @@ await test("What a miss means, by the kind of check, and when the same question 
       assert.equal(only.match(/name the price once/g).length, 1);
     }
   }
-  assert.match(outcomeMeans({ check: { skill: "investigation" }, success: false, missesBefore: 0, guardsBeat: false }), /a new roll takes a new approach, help or more time\.$/);
   assert.match(hit("survival"), /never "a number they can use"/);
   assert.deepEqual([checkFamily({ ability: "dex", tool: "thieves' tools" }), checkFamily({ ability: "int" }), checkFamily({ ability: "wis" }), checkFamily({ ability: "cha" }), checkFamily({ skill: "survival" })], ["deed", "lore", "search", "sway", "search"]);
   assert.equal(guardsBeat(words(RITE[2]), ["The party binds the Tidefather at Osseth's altar in the drowned chapel"], "english"), true);

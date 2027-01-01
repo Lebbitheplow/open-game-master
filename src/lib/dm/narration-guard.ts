@@ -180,7 +180,7 @@ async function readNarration(
   return {
     contradictions: [
       ...ruleClaims(
-        claims.filter((claim) => kinds.includes(claim.kind) && claim.kind !== "deed"),
+        claims.filter((claim) => claim.kind !== "deed" && claim.kind !== "unanswered" && kinds.includes(claim.kind)),
         outcomes,
       ),
       // A grapple the prose breaks while the board holds it: read from the
@@ -196,10 +196,10 @@ async function readNarration(
     // And the romantic moves and kindnesses (src/lib/dm/story-moves-settle.ts).
     bonds: claims.flatMap((claim) => (claim.kind === "bond" ? [claim] : [])),
     arrival: here ? unmovedArrival(arrivals) : null,
-    // A post is passed over by the whole telling, so only the reading of its
+    // A question is passed over by the whole telling, so only the reading of its
     // last passage says so, with what was told before it in view.
-    faith: [...claims.filter(isFaith).filter((claim) => claim.kind !== "unanswered"), ...lastClaims.filter(isFaith).filter((claim) => claim.kind === "unanswered")],
-    postsRead: lastRead ? !lastRead.unread && lastRead.kinds.includes("unanswered") : !readFailed && faith !== undefined,
+    faith: [...claims.filter((claim) => claim.kind === "check"), ...lastClaims.filter((claim) => claim.kind === "unanswered")],
+    postsRead: lastRead ? !lastRead.unread && lastRead.kinds.includes("question") : !readFailed && faith !== undefined,
     unread: failedRead && kinds.length > 0,
   };
 }
@@ -247,7 +247,7 @@ export type SlotlessCast = { rolled: boolean; ritual?: boolean } | { refused: st
 // src/lib/narrator-quality.ts GuardOutcome), rather than only a log line.
 // And what it told of the fight: an end, or a foe gone from it (issue 1316).
 // And where it does not keep to the dice and the posts (story-faith-logic.ts);
-// `postsRead`: a reading was asked which posts it passes over.
+// `postsRead`: a reading was asked which questions it passes over.
 export type GuardedNarration = { spoken: SpokenLine[]; deeds: DeedClaim[]; bonds?: BondClaim[]; fight?: FightClaim[]; faith?: FaithClaim[]; postsRead?: boolean; guard: GuardReport };
 
 // The contradiction kinds found, and a line crossed, by name only.
@@ -258,8 +258,6 @@ function kindsOf(contradictions: readonly Contradiction[], crossed: readonly str
   }
   return [...kinds];
 }
-
-const isFaith = (claim: NarrationClaim): claim is FaithClaim => (FAITH_KINDS as readonly string[]).includes(claim.kind);
 
 type DeedClaim = Extract<NarrationClaim, { kind: "deed" }>;
 type ArrivalClaim = Extract<NarrationClaim, { kind: "arrived" }>;

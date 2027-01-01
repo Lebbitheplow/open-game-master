@@ -6,26 +6,26 @@
 //   - what the reader files is held to the dice, the posts and the passage: an
 //     eager reader sends nothing back that was told well;
 //   - everything a reply got wrong goes back in one message, once a turn, and
-//     a made-up sentence that can be cut is cut with no second telling;
+//     a made-up line that can be cut is cut with no second telling;
 //   - the reading stays one call for a reply, and its answer short.
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { call, fakeModel, reply } from "./lib/enforce-narrator.mjs";
-import { CARRIED_OUT } from "./lib/story-faith-lines.mjs";
 
 const { test, finish } = suite("test-story-keeps-faith");
-const { faithClaim, faithFaults, faithKindsFor, faithPrompt, faithToRetell, splitConditions, FAITH_LINES } = await import("../src/lib/dm/story-faith-logic.ts");
+const { faithClaim, faithFaults, faithKindsFor, questionsOf, FAITH_LINES } = await import("../src/lib/dm/story-faith-logic.ts");
 const { mergedAside, oneCorrection } = await import("../src/lib/dm/story-round-logic.ts");
 const { checkClaims, readerSystem, renderReaderInput, shortRefs } = await import("../src/lib/dm/claims-logic.ts");
 const { openInNote, passedOverNote, stillOwed, WAITS_AT_MOST } = await import("../src/lib/dm/left-out-logic.ts");
-const { pcLineCuts } = await import("../src/lib/dm/pc-speech-logic.ts");
+const { madeUpLines, pcLineCuts } = await import("../src/lib/dm/pc-speech-logic.ts");
 const { unrecordedItems } = await import("../src/lib/dm/item-claims-logic.ts");
 const { asksForDice, checksAskedUnrolled } = await import("../src/lib/dm/asked-check-logic.ts");
 
 const HEROES = new Map([["hedda", "Hedda Karrow"], ["fen", "Fen Oakapple"], ["vesper", "Vesper Ilmarin"], ["jory", "Jory Quill"]]);
 const post = (hero, text) => ({ characterId: hero, name: HEROES.get(hero), text });
-const context = (over = {}) => ({ checks: [], posts: [], heroes: HEROES, open: [], ruled: new Map(), priced: false, language: "english", ...over });
+const context = (over = {}) => ({ checks: [], questions: [], ...over });
+const faults = (claims, tools = true) => faithFaults(claims, [], tools);
 const check = (family, over = {}) => ({ ref: "c1", characterId: "vesper", name: "Vesper Ilmarin", label: "Investigation", family, passed: false, reason: "the desk", earlier: false, through: false, answered: false, ...over });
 const toldAs = (told, text, judged, quote = text) => faithClaim({ kind: "check", check: "c1", told, quote }, text, true, context({ checks: [judged] }));
 
@@ -48,13 +48,15 @@ const CANNOT_TELL = [
   "Fen circles the lean-to in the black water and finds nothing he can name.",
   "There are shapes behind the shutter, but she can't say for certain who or what is inside.",
   "She cannot tell from here which of the working crew carries the weight of his attention.",
+  "Nothing in it tells her anything she can trust: his answers are too even, too ready.",
+  "Vesper reads nothing off him, no flicker of recognition, no tightening, nothing she can hold onto.",
 ];
 
 await test("A missed search told as an empty room or an honest book goes back; one that says they cannot tell never does, whatever the reader files.", () => {
   for (const text of NOTHING_THERE) {
     const claim = toldAs("absent", text, check("search"));
     assert.ok(claim, text);
-    assert.match(faithFaults([claim], true)[0], /Vesper Ilmarin's Investigation missed, and it is told as nothing being there .*say what Vesper Ilmarin went through and that they cannot tell\./s);
+    assert.match(faults([claim])[0], /Vesper Ilmarin's Investigation missed, and it is told as nothing being there .*say what Vesper Ilmarin went through and that they cannot tell\./s);
   }
   for (const text of CANNOT_TELL) {
     assert.equal(toldAs("absent", text, check("search")), null, text);
@@ -69,100 +71,84 @@ await test("A missed search told as an empty room or an honest book goes back; o
 
 await test("A miss told with the find itself goes back, unless the miss lets them through at a price or another check gave it.", () => {
   const found = "She reads it by torchlight as far as it will give: a course marked in a careful hand, a quay address circled twice, and a seal pressed into the corner.";
-  assert.match(faithFaults([toldAs("found", found, check("search"))], true)[0], /told with what a success would have given .*take that out/s);
+  assert.match(faults([toldAs("found", found, check("search"))])[0], /told with what a success would have given .*take that out/s);
   assert.ok(toldAs("found", "Somebody cut this channel, and cut it twice.", check("lore", { earlier: true })), "asked again with nothing new rolled");
   assert.equal(toldAs("found", found, check("search", { through: true })), null, "#5: a check that guards the story gets the find, at a price");
   assert.equal(toldAs("found", found, check("search", { answered: true })), null);
   assert.equal(toldAs("found", found, check("search", { passed: true })), null);
 });
 
-await test("A great success told with no fact goes back for the fact; a failed deed that cost nothing goes back for one price, unless a tool has set one.", () => {
+await test("A great success told with no fact goes back for the fact; a failed deed told as having worked goes back to fail and cost something now.", () => {
   const unsaid = toldAs("unsaid", "Fen reads the tide marks on the inner walls and comes away with a number the party can use.", check("lore", { passed: true }));
-  assert.match(faithFaults([unsaid], true)[0], /succeeded, and what it gave is not told .*say the name, the number, the place or the cause itself/s);
+  assert.match(faults([unsaid])[0], /succeeded, and what it gave is not told .*say the name, the number, the place or the cause itself/s);
   assert.equal(toldAs("unsaid", "She comes away with nothing.", check("lore")), null, "a miss has nothing to say");
-  const slip = "Vesper's lift goes wrong, and the man goes out into the rain without a word.";
-  const free = toldAs("free", slip, check("deed", { label: "Sleight of Hand" }));
-  assert.match(faithFaults([free], true)[0], /it costs nothing .*name one price now, once, and apply it with its tool/s);
-  assert.match(faithFaults([free], false)[0], /once, in what the others do or in what is lost/);
-  assert.equal(faithClaim({ kind: "check", check: "c1", told: "free", quote: slip }, slip, true, context({ checks: [check("deed")], priced: true })), null);
+  const slip = "Vesper's fingers close on the purse, and the man goes out into the rain without a word.";
+  const works = toldAs("works", slip, check("deed", { label: "Sleight of Hand" }));
+  assert.match(faults([works])[0], /told as having worked .*tell it failing, and what that costs them now, applied with its tool\./s);
+  assert.match(faults([works], false)[0], /what that costs them now\.$/);
+  assert.equal(toldAs("works", slip, check("deed", { through: true })), null);
+  assert.equal(toldAs("works", slip, check("deed", { passed: true })), null);
 });
 
-// ---- what a hero never did (#11) ----
+await test("The good answers of the list are no fault: unsure, failing, told, and silent with no quote.", () => {
+  for (const told of ["unsure", "fails", "told"]) {
+    assert.equal(toldAs(told, NOTHING_THERE[0], check("search")), null);
+  }
+  assert.equal(faithClaim({ kind: "check", check: "c1", told: "silent" }, "The rain goes on.", true, context({ checks: [check("search")] })), null);
+  assert.equal(faithClaim({ kind: "check", check: "c9", told: "absent", quote: "no door" }, "There is no door.", true, context({ checks: [check("search")] })), null, "a check nobody listed");
+});
 
-const invented = (hero, what, quote, text, posts) => faithClaim({ kind: "invented", actor: hero, what, quote }, text, true, context({ posts }));
+// ---- what a hero never said (#11) ----
 
-// The thirteen of the run's finding, each with what the player had written.
-const MADE_UP = [
-  ["vesper", "does", "touches the match to the wick", "Vesper reaches up and touches the match to the wick.", "I reach up and light the lantern with Prestidigitation. Then I drift to that noticeboard by the stern door and read it, because someone obviously hoped we wouldn't."],
-  ["vesper", "says", "Tidying,", 'The steward looks at the pin in her hand. "Tidying," Vesper says.', "I unpin the hidden sheet, unfold it under the lantern and read it quietly to myself first, seal and all. If anyone asks, I'm just tidying."],
-  ["jory", "feels", "does its best not to show it", "Jory's face does its best not to show it, because the two names she used are the two names he cannot stop singing about.", '"Free song for the squad while you read?" I keep it friendly and hum something with no words in it.'],
-  ["jory", "does", "Jory stays above", "Fen comes down with a hand on her coat, and Jory stays above to pull the skylight nearly shut behind them.", "\"I'll come last and pull the skylight nearly shut behind us. If I hear boots I'll hoot like an owl, a very talented owl.\""],
-  ["vesper", "feels", "makes her breath catch", "The third pass makes her breath catch.", "I tuck that wet-ink letter into my sleeve, then go to the inner office doorway and look in with my darkvision before I cross it."],
-  ["vesper", "decides", "She does not say so", "Vesper flips the passes as she walks. One is drawn in a hand that copies her own. She does not say so.", "I take the passes with me and flip through them on the way, looking for dates, ship names and who signed."],
-  ["jory", "does", "the humming stops", "Jory hums, low, at the rear of the line, and the humming stops when the arch comes into the torchlight.", "I bring up the rear, humming very quietly, with Healing Word ready if anything bites."],
-  ["vesper", "does", "goes up the stair", "Vesper tucks the receipts, the shed key and the manifest inside her coat, and goes up the stair with the watchman still awake.", "I tuck the receipts and shed key inside my coat with the manifest. Once Fen says it's clear, I go up the stair and put my ear to the heavy door."],
-  ["fen", "says", "That tally on the gauge isn't the tide. It's the days since the last delivery.", "Fen goes up the steps quick and quiet and ties him loose at the wrists. \"That tally on the gauge isn't the tide. It's the days since the last delivery.\"", "I climb up to the watchman, tie him with my rope, not too tight, and take whatever he was going to signal with."],
-  ["fen", "does", "He says so out loud", "Fen feels the keel lift. He says so out loud, to nobody in particular.", "I take the tiller if nobody better claims it, and ease Auntie out past the lower boat-rows while the channel's open."],
-  ["fen", "does", "tied the goodberry he shaped to the top step", "Fen has already tied the goodberry he shaped to the top step.", "\"If they want me I'll go now, and if they don't I'll leave a goodberry on the stair and come back.\""],
-  ["hedda", "decides", "says nothing about the scrape until they are back on the stair", "Hedda's piton scrapes the crust into the tinderbox's pan, and she says nothing about the scrape until they are back on the stair.", "I scrape some of that crust into my empty tinderbox with a piton, no fingers, as proof for Kell's guild. Then I follow Fen, counting heads."],
-];
+const line = (hero, text) => ({ line: text, speaker: { kind: "pc", id: hero, name: HEROES.get(hero) } });
+const goesBack = (text, ...lines) => madeUpLines(text, lines, () => false).map((entry) => entry.line);
 const SABLE = '"Sable Cray\'s business, then," Jory says, walking abreast of Vesper as the lane tightens, "and a tide-family\'s debt behind it. I can carry a letter and hold a door."';
 
-await test("What a hero is made to say, do, decide or feel that their player never wrote is found, in every case of the run.", () => {
-  for (const [hero, what, quote, text, wrote] of MADE_UP) {
-    assert.ok(invented(hero, what, quote, text, [post(hero, wrote)]), `${HEROES.get(hero)}: ${quote}`);
-  }
-  assert.ok(invented("jory", "says", "Sable Cray's business, then,", SABLE, []), "a hero whose player posted nothing");
-});
-
-await test(`The ${CARRIED_OUT.length} lines that carry a post out stand, filed whole by a reader that calls everything made up.`, () => {
-  assert.ok(CARRIED_OUT.length >= 40);
-  for (const [seq, name, wrote, told] of CARRIED_OUT) {
-    const hero = name.toLowerCase();
-    for (const what of ["does", "decides"]) {
-      assert.equal(invented(hero, what, told, told, [post(hero, wrote)]), null, `${seq} ${told}`);
-    }
-  }
-});
-
-await test("Small steps between what was posted and what comes of it, a hero standing by, a roll's own telling and a bystander's line are nothing made up.", () => {
-  const door = [post("vesper", "I listen at the door.")];
-  assert.equal(invented("vesper", "does", "Vesper crosses to the wall", "Vesper crosses to the wall.", door), null);
-  assert.equal(invented("fen", "does", "Fen keeps his bow strung", "Fen keeps his bow strung.", door), null, "one who posted nothing is told standing by");
-  const text = "Vesper's shoulder takes the bolt clean off its plate.";
-  assert.equal(faithClaim({ kind: "invented", actor: "vesper", what: "does", quote: text }, text, true, context({ posts: door, ruled: new Map([["vesper", ["force the bolt with a shoulder"]]]) })), null);
-  // The reader gave the corporal's line to the hero he was talking to.
-  const brand = '"Papers," the corporal says. Nobody moves.';
-  assert.equal(invented("vesper", "says", "Papers,", brand, door), null);
-});
-
-await test("A joke or an \"if\" told as having happened is found; what the player plainly wrote is not one.", () => {
-  const wrote = "We go northwest, up the crumbs. I sit on the bow listening for gulls or bells, and if a seal turns up he's called Dumpling.";
-  const told = "Dumpling has not surfaced since the second hour, and the water has gone quiet enough to hear the rain strike it.";
-  assert.ok(invented("fen", "fact", told, told, [post("fen", wrote)]));
-  assert.equal(invented("fen", "fact", "the bow dips to the northwest", "The bow dips to the northwest.", [post("fen", wrote)]), null);
-  assert.deepEqual(splitConditions("I tuck the key away. Once Fen says it's clear, I go up the stair."), { plain: "I tuck the key away.", under: " Once Fen says it's clear .  I go up the stair." });
+await test("A line no player wrote that no cut takes out cleanly goes back, where the prose has its hero in it; one that can be cut, and somebody else's, do not.", () => {
+  const tally = "That tally on the gauge isn't the tide. It's the days since the last delivery.";
+  const watchman = `Sleep takes the watchman, and Fen takes the small brass whistle from his belt. "He was counting hours," Fen says, breathing hard. "${tally}" He comes down to where the door hangs.`;
+  assert.deepEqual(goesBack(watchman, line("fen", tally)), [tally]);
+  const tide = "Three lines of them, higher than your shoulder.";
+  assert.deepEqual(goesBack(`Fen's voice comes out of the dark ahead of the torchlight. "Old tide marks," he says. "${tide}" He pays out more line.`, line("fen", tide)), [tide]);
+  assert.deepEqual(goesBack('"We take the job," Fen says.', line("fen", "We take the job,")), [], "cut at the turn's end, with no second telling");
+  // The reader gave Hedda the answer of the man she was asking.
+  const caught = "to tell them you had a prisoner down there.";
+  assert.deepEqual(goesBack(`Hedda's man on the stool sits frozen. "I was running to the custom-house," he says, "${caught}"`, line("hedda", caught)), []);
+  const order = "By order of the Harbourmaster: all strangers landing this night must report to the quay guard.";
+  assert.deepEqual(goesBack(`Vesper reads aloud, in a voice that carries: "${order}" She stops there.`, line("vesper", order)), [], "a paper's words, read out");
+  assert.deepEqual(goesBack(`The clerk looks up. "${tide}"`, line("fen", tide)), [], "nothing in the prose makes it his");
+  assert.match(faithFaults([], [{ name: "Fen Oakapple", lines: [tally] }], true)[0], /^Fen Oakapple says what their player never wrote \("That tally .*"\): leave those words out, and give Fen Oakapple none in their place\.$/);
 });
 
 // ---- what a telling passes over (#7) ----
 
-const passedOver = (hero, quote, wrote, text, over = {}) => faithClaim({ kind: "unanswered", actor: hero, quote }, text, false, context({ posts: [post(hero, wrote)], ...over }));
+const asks = (hero, text, over = {}) => questionsOf([post(hero, text)], over.open ?? [], HEROES, over.language ?? "english").map((entry) => entry.text);
 
-await test("A question or a deed the telling passes over is found beside its hero's own name; one answered, waiting on an \"if\" or put to another hero is not.", () => {
-  const asked = "I said bandaged and a fair hearing, so hold still. I bind his hand and knee with a strip off one of my costumes. \"What's your name, what did Teague tell you was behind that door, and who's Brand?\"";
-  const mattis = "Mattis keeps his eyes on the door while Jory finishes binding his hand and knee. \"You'll want to know what's in there. I'll tell you what I saw, but not before you've got a rope between me and the water.\"";
-  const claim = passedOver("jory", "who's Brand?", asked, mattis);
-  assert.ok(claim?.asks, "three questions to one man and one answer");
-  const purser = "I give Vesper Bardic Inspiration. Then I fall in behind her in a costume coat as her very tired purser.";
-  const deck = "Hedda stands a pace behind the captain with the crossbow low. The deck of the Second Chance is clear ahead.";
-  assert.ok(passedOver("jory", "I fall in behind her in a costume coat as her very tired purser", purser, deck));
-  // Carried out in a paragraph that names them: not passed over, whoever says so.
-  assert.equal(passedOver("fen", "I tie Mildred on behind", "I tie Mildred on behind so she comes with us.", "Fen ties Mildred on behind so the skiff comes with them."), null);
-  assert.equal(passedOver("vesper", "I go up the stair", "Once Fen says it's clear, I go up the stair.", "Fen is still in the water."), null, "it waits on a condition");
-  assert.equal(passedOver("hedda", "Fen, what do you see?", '"Fen, what do you see?"', "The water is black."), null, "one hero's question to another is their player's");
-  assert.equal(passedOver("jory", "who took the lamp?", asked, mattis), null, "words the player never wrote");
-  assert.equal(passedOver("jory", "who's Brand?", asked, mattis, { whole: false }) !== null, true);
-  assert.deepEqual(faithKindsFor(context({ posts: [post("jory", asked)], whole: false })), ["invented"], "a reply with results still to tell is not asked what it left out");
+await test("Each question of a post is listed for itself; words that lead into one stay with it, and what asks nobody in the scene is none.", () => {
+  const three = "I bind his hand and knee with a strip off one of my costumes. \"What's your name, what did Teague tell you was behind that door, and who's Brand?\"";
+  assert.deepEqual(asks("jory", three), ["What's your name?", "what did Teague tell you was behind that door?", "who's Brand?"]);
+  assert.deepEqual(asks("vesper", "\"And when the markers go under, do we stand at that low-water gap with your bundle?\""), ["And when the markers go under, do we stand at that low-water gap with your bundle?"]);
+  assert.deepEqual(asks("vesper", "\"Muriella, sweetheart, how long does this door stay polite?\""), ["how long does this door stay polite?"]);
+  assert.deepEqual(asks("jory", "\"When do the grey lads come next?\""), ["When do the grey lads come next?"]);
+  assert.deepEqual(asks("fen", 'I ask the helmsman, "Is there anywhere to put a boat in besides the quay? And do you know a Corporal Brand?"'), ["Is there anywhere to put a boat in besides the quay?", "And do you know a Corporal Brand?"]);
+  assert.deepEqual(asks("hedda", '"Fen, what do you see?"'), [], "one hero's question to another is their player's");
+  assert.deepEqual(asks("jory", "\"Harbourmaster's seal, eh?\" I hum."), []);
+  assert.deepEqual(asks("jory", "\"I'm humming, which means I'm listening. Which door did they use, and where were the crates going?\""), ["Which door did they use?", "where were the crates going?"]);
+  assert.deepEqual(asks("fen", "Can I make a Perception check?"), [], "an ask for dice is the dice's to answer");
+  assert.deepEqual(asks("jory", "Ich frage ihn: „Wer ist Brand, und was ist hinter der Tür?“", { language: "german" }), ["Wer ist Brand, und was ist hinter der Tür?"]);
+  const again = questionsOf([post("jory", three)], [post("jory", "What's your name? who's Brand?"), post("fen", "how deep is it?")], HEROES, "english");
+  assert.deepEqual(again.map((entry) => entry.ref), ["q1", "q2", "q3", "q4"], "one asked again is listed once");
+  assert.equal(again[3].name, "Fen Oakapple");
+});
+
+await test("Only the reader's own word that nobody takes a question up leaves it unanswered.", () => {
+  const questions = questionsOf([post("jory", "\"What's your name, and who's Brand?\"")], [], HEROES, "english");
+  const answered = (answer, ref = "q2") => faithClaim({ kind: "question", question: ref, answer }, "", false, context({ questions }));
+  assert.deepEqual(answered("none"), { kind: "unanswered", character: "jory", name: "Jory Quill", quote: "who's Brand?" });
+  assert.equal(answered("\"You'll want to know what's in there.\""), null);
+  assert.equal(answered("none", "q9"), null);
+  assert.deepEqual(faithKindsFor(context({ questions })), ["question"]);
+  assert.deepEqual(faithKindsFor(context({ questions, whole: false })), [], "a reply with results still to tell is not asked what it left out");
 });
 
 await test("A question nobody answered stays open in the GM's note, counts its exchanges, and is let go when the table would.", () => {
@@ -222,9 +208,10 @@ await test("What the reader is asked beyond its usual kinds is asked only where 
   for (const line of Object.values(FAITH_LINES)) {
     assert.ok(!plain.includes(line));
   }
-  const input = renderReaderInput(["check", "unanswered", "invented"], { creatures: [], party: [{ ref: "h1", name: "Vesper Ilmarin" }], speakers: [], spent: [], checks: [check("search")], open: [post("jory", "who's Brand?")] }, "The office is dark.", "Narration", "Vesper Ilmarin: I search the desk.");
+  const input = renderReaderInput(["check", "question"], { creatures: [], party: [{ ref: "h1", name: "Vesper Ilmarin" }], speakers: [], spent: [], checks: [check("search")], questions: [{ ...post("jory", "who's Brand?"), ref: "q1" }], before: "The stair was dark." }, "The office is dark.");
   assert.match(input, /Check refs: "c1" Vesper Ilmarin's Investigation, missed: "the desk"/);
-  assert.match(input, /Player's words:\n<<<\nVesper Ilmarin: I search the desk\.\nJory Quill \(asked earlier, still open\): who's Brand\?\n>>>/);
+  assert.match(input, /Question refs: "q1" Jory Quill: "who's Brand\?"/);
+  assert.match(input, /Told just before, read only for what it answers:\n<<<\nThe stair was dark\.\n>>>/);
 });
 
 await test("One fault goes back in its own words; several go back numbered in one message, and the draft is kept as the strictest of them keeps it.", () => {
@@ -236,24 +223,11 @@ await test("One fault goes back in its own words; several go back numbered in on
   assert.deepEqual(mergedAside([one, two]), { quotes: ["a", "b"], ruledFor: [], rests: true, deed: true }, "no one tool makes both true");
 });
 
-await test("A made-up sentence that can be cut whole sends nothing back, a feeling never does alone, and a check told wrong always does.", () => {
-  const made = (what, quote) => ({ kind: "invented", character: "vesper", name: "Vesper Ilmarin", what, quote });
-  const text = "Vesper flips the passes as she walks. She does not say so. She lights the lantern with a snap of her fingers and then reaches up and touches the match to the wick.";
-  assert.deepEqual(faithToRetell([made("decides", "She does not say so")], text), []);
-  assert.deepEqual(faithToRetell([made("feels", "flips the passes")], text), []);
-  assert.equal(faithToRetell([made("does", "touches the match to the wick")], text).length, 1);
-  const wrong = toldAs("absent", NOTHING_THERE[0], check("search"));
-  assert.equal(faithToRetell([wrong, made("decides", "She does not say so")], text).length, 2, "and then all of it goes along");
-});
-
 await test("A line given to a hero whose player posted nothing goes whole, staging and all; with a post it stays as it did.", () => {
   const names = ["Jory Quill", "Jory"];
   assert.equal(pcLineCuts(SABLE, "Sable Cray's business, then,", names), null);
   const cut = pcLineCuts(SABLE, "Sable Cray's business, then,", names, undefined, { silent: true });
   assert.deepEqual([cut?.from, cut?.to], [0, SABLE.length]);
-  const watchman = "He folds under the east arch, and Fen takes the small brass whistle from his belt. \"That tally on the gauge isn't the tide.\" He comes down.";
-  assert.equal(pcLineCuts(watchman, "That tally on the gauge isn't the tide.", ["Fen"]), null, "the prose alone is in doubt");
-  assert.ok(pcLineCuts(watchman, "That tally on the gauge isn't the tide.", ["Fen"], undefined, { sure: true }));
 });
 
 // ---- what is handed over (#38) ----
@@ -300,7 +274,7 @@ await test("Three faults of one reply go back in one message, once: the turn tak
     [
       { kind: "check", check: "c1", told: "absent", quote: "there is nothing there with her ship's name on it" },
       { kind: "settled", actor: jory.id, skill: "stealth", quote: "Jory slips past the sleeping clerk unseen" },
-      { kind: "unanswered", actor: jory.id, quote: "who is Brand to you?" },
+      { kind: "question", question: "q1", answer: "none" },
     ],
     [],
   ]);
@@ -320,38 +294,25 @@ await test("Three faults of one reply go back in one message, once: the turn tak
   assert.ok((model.readerRequests?.length ?? 0) - before <= 4, "a reading for each reply and the look at what changed hands, as before");
 });
 
-await test("The round is spent once: what a second telling still makes up is cut from the story, with no third.", async () => {
-  const first = "Vesper sets the plate by the lamp, and Jory strikes up a hymn to wake the whole quay before he nods.";
-  const second = "Vesper sets the plate by the lamp and the soundings stand out in the grease. Jory decides to sell the lute. The tide turns against the piles below the window, and a lantern goes by on the wall.";
+await test("The round is spent once: a line no player wrote goes back once, and what a second telling still makes up is cut from the story, with no third.", async () => {
+  const sold = "I sold the lute this morning, and I would sell it twice.";
+  const first = `Vesper sets the plate by the lamp while Jory turns from the window with rain on his sleeves. "${sold}" The soundings stand out in the grease.`;
+  const second = 'Vesper sets the plate by the lamp and the soundings stand out in the grease. "Sell the harp instead," Jory says. The tide turns against the piles below the window, and a lantern goes by on the wall.';
   model.script([reply({ text: first }), reply({ text: second })]);
-  model.claims([
-    [{ kind: "invented", actor: jory.id, what: "does", quote: "strikes up a hymn to wake the whole quay" }],
-    [{ kind: "invented", actor: jory.id, what: "decides", quote: "Jory decides to sell the lute" }],
-  ]);
+  model.claims([[{ kind: "speaker", ref: jory.id, quote: "I sold the lute this morning" }], [{ kind: "speaker", ref: jory.id, quote: "Sell the harp instead" }]]);
   say(vesper, "I set the plate by the lamp and look at the soundings.");
   say(jory, "I nod at Vesper and keep an eye on the window.");
   await startDmTurn(world.campaignId);
-  assert.equal(lastSent(1), faithPrompt(["Jory Quill does what their player did not post (\"strikes up a hymn to wake the whole quay\"): leave it out, or stop before it."]));
+  assert.match(lastSent(1), /^\[System\] Your narration does not keep to the dice or to what the players wrote: Jory Quill says what their player never wrote \("I sold the lute this morning, and I would sell it twice\."\)/);
   assert.equal(model.served(), 2);
-  assert.ok(!told().includes("sell the lute"), told());
+  assert.ok(!told().includes("sold the lute") && !told().includes("Sell the harp"), told());
   assert.ok(told().includes("soundings stand out") && told().includes("lantern goes by"), told());
-});
-
-await test("A made-up sentence that stands alone is cut with no second telling at all.", async () => {
-  const text = "Vesper folds the chart along its old creases and the salt comes off on her fingers. Jory swears off music for good. Down on the quay a bell rings once, and nobody answers it.";
-  model.script([reply({ text })]);
-  model.claims([[{ kind: "invented", actor: jory.id, what: "decides", quote: "Jory swears off music for good" }]]);
-  say(vesper, "I fold the chart up again.");
-  say(jory, "I watch the quay from the window.");
-  await startDmTurn(world.campaignId);
-  assert.equal(model.served(), 1);
-  assert.ok(!told().includes("swears off music") && told().includes("a bell rings once"), told());
 });
 
 await test("A question the turn could not be asked for waits in the GM's note, and the next telling is read for it.", async () => {
   const quiet = (text) => reply({ text });
   model.script([quiet("Jory leans on the rail while Vesper sorts the passes by their dates."), quiet("Vesper squares the last of the passes, and Jory's rail creaks under him.")]);
-  const open = { kind: "unanswered", actor: jory.id, quote: "how deep is it under the keel?" };
+  const open = { kind: "question", question: "q1", answer: "none" };
   model.claims([[open], [open]]);
   say(vesper, "I sort the passes by date.");
   say(jory, 'I lean on the rail. "Helmsman, how deep is it under the keel?"');
@@ -364,7 +325,7 @@ await test("A question the turn could not be asked for waits in the GM's note, a
   say(vesper, "I tie the passes up.");
   say(jory, "I wait.");
   await startDmTurn(world.campaignId);
-  const asked = model.readerRequests.findLast((request) => /still open/.test(String(request.messages.at(-1)?.content)));
+  const asked = model.readerRequests.findLast((request) => /Question refs: "q1" Jory Quill: "how deep is it under the keel\?"/.test(String(request.messages.at(-1)?.content)));
   assert.ok(asked, "the next reading was not shown the open question");
   assert.equal(note(), "", "answered: nothing waits");
 });

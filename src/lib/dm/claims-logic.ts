@@ -18,7 +18,7 @@ import { DEED_KINDS, type DeedKind } from "./companion-values-logic.ts";
 import { BOND_MOVES, bondClaim, bondKindLine, type BondClaim } from "./story-moves-logic.ts";
 import { kneelsOnly, measureFigure, tellsWhatIsLeft, withinTheHour } from "./claim-facts-logic.ts";
 import { ARC_MARKER } from "./tool-text.ts";
-import { FAITH_KINDS, FAITH_LINES, INVENTED_AS, TOLD_AS, faithClaim, renderBefore, renderChecks, renderOpen, type FaithClaim, type FaithContext, type FaithKind, type HeroPost, type JudgedCheck } from "./story-faith-logic.ts";
+import { FAITH_KINDS, FAITH_LINES, TOLD_AS, faithClaim, renderBefore, renderChecks, renderQuestions, type FaithClaim, type FaithContext, type FaithKind, type JudgedCheck, type PostQuestion } from "./story-faith-logic.ts";
 import { cutPieces, enoughLeft, speechMarkLeft, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
 
 export const CLAIM_KINDS = ["hit", "miss", "dies", "downed", "amount", "cast", "fight_start", "fight_end", "flees", "roll_ask", "aside", "speaker", "turn_over", "deed", "bond", "settled", "arrived", "rested", "elapsed", ...FAITH_KINDS] as const;
@@ -85,8 +85,8 @@ export type NarrationClaim =
   // sky stayed at its hour (the gap issue 1315 named beside the map's).
   | { kind: "rested"; rest: "short" | "long"; quote: string }
   | { kind: "elapsed"; hours: number; quote: string }
-  // A check told other than it fell, a post passed over, and what a hero
-  // never said or did (story-faith-logic.ts).
+  // A check told other than it fell, and a question passed over
+  // (story-faith-logic.ts).
   | FaithClaim;
 
 // Which claims a piece of narration could contradict or trigger, from
@@ -459,7 +459,6 @@ export function readerSystem(
       (clock || (kind !== "rested" && kind !== "elapsed")) &&
       (!(FAITH_KINDS as readonly string[]).includes(kind) || faith.includes(kind as FaithKind)),
   );
-  const posts = faith.includes("unanswered") || faith.includes("invented");
   const line = (kind: ClaimKind) => (kind === "bond" ? bondKindLine(bonds === "romance") : KIND_LINES[kind]);
   return `You read one passage of a tabletop RPG game master's narration and list what it states as happening now, as claims. You do not judge whether a claim is true: the game engine does that. The narration may be in any language; spell names in claims are the English SRD names (the narration may use its own language's name).
 
@@ -471,8 +470,8 @@ SKILL is one of: ${skillIds.join(", ")}.
 
 Rules:
 ${
-    bonds || posts
-      ? `- A passage headed "Player's words" holds what each player wrote this turn, after their character's name: it is read only for turn_over${bonds ? " and bond, and there what the player says or does toward someone is a move their character makes now" : ""}${posts ? `${bonds ? "; and" : " and"} for unanswered and invented, which hold the narration to it` : ""}. Every other kind comes from the narration alone.`
+    bonds
+      ? `- A passage headed "Player's words" holds what each player wrote this turn, after their character's name: it is read only for turn_over and bond, and there what the player says or does toward someone is a move their character makes now. Every other kind comes from the narration alone.`
       : `- A passage headed "Player's words" is asked only for turn_over: there the player's own word that their turn ends is the claim.`
   }
 - In the narration, "you" is a party character: the one whose player wrote, or the only one when the party has one ("the guard's blade bites into you" is a hit on them). When the passage does not make clear which, leave a claim on "you" out.
@@ -506,10 +505,10 @@ export type ReaderRefs = {
   people?: Array<{ ref: string; name: string }>;
   // Where the map has the party, when an arrival is asked.
   location?: string;
-  // The checks the passage is held to, and the questions earlier exchanges
-  // left open (story-faith-logic.ts).
+  // The checks and the questions the passage is held to, and what was told
+  // before it (story-faith-logic.ts).
   checks?: readonly JudgedCheck[];
-  open?: readonly HeroPost[];
+  questions?: readonly PostQuestion[];
   before?: string;
   // The party character "you" means, when one player wrote this turn: a
   // read for deeds alone at a table of two was told to leave a claim on an
@@ -542,11 +541,9 @@ export function renderReaderInput(
       : "";
   const bond = kinds.includes("bond");
   const people = bond ? `\nPeople refs: ${(refs.people ?? []).map((entry) => `"${entry.ref}" for ${entry.name}`).join(", ") || "(none)"}` : "";
-  const posts = kinds.includes("unanswered") || kinds.includes("invented");
-  const written = [words.trim(), kinds.includes("unanswered") ? renderOpen(refs.open ?? []) : ""].filter(Boolean).join("\n");
-  const said = (bond || posts) && written ? `Player's words:\n<<<\n${written}\n>>>\n\n` : "";
-  const before = kinds.includes("unanswered") ? renderBefore(refs.before ?? "") : "";
-  const checks = kinds.includes("check") ? renderChecks(refs.checks ?? []) : "";
+  const said = bond && words.trim() ? `Player's words:\n<<<\n${words}\n>>>\n\n` : "";
+  const before = kinds.includes("question") ? renderBefore(refs.before ?? "") : "";
+  const checks = `${kinds.includes("check") ? renderChecks(refs.checks ?? []) : ""}${kinds.includes("question") ? renderQuestions(refs.questions ?? []) : ""}`;
   const ritualHint = ritual && kinds.includes("cast")
     ? `\nRequested ritual: ${JSON.stringify(ritual)}. This request is not evidence. If the narration says this character actually completed the requested ritual or reports what it revealed, file a cast with this caster and English spell name, even if the narration only calls it “the ritual”. A promise, preparation, beginning, refusal, interruption, or hypothetical is not a cast. Quote the actual completion or result, not the request.`
     : "";
@@ -609,9 +606,8 @@ const claimSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("arrived"), place: z.string().trim().max(120).nullable().optional(), quote: quoteField }),
   z.object({ kind: z.literal("rested"), rest: z.enum(["short", "long"]), quote: quoteField }),
   z.object({ kind: z.literal("elapsed"), hours: z.coerce.number().positive().max(10000), quote: quoteField }),
-  z.object({ kind: z.literal("check"), check: z.string().min(1).max(120), told: z.enum(TOLD_AS), quote: quoteField }),
-  z.object({ kind: z.literal("unanswered"), actor: z.string().min(1).max(120), quote: quoteField }),
-  z.object({ kind: z.literal("invented"), actor: z.string().min(1).max(120), what: z.enum(INVENTED_AS), quote: quoteField }),
+  z.object({ kind: z.literal("check"), check: z.string().min(1).max(120), told: z.enum(TOLD_AS), quote: quoteField.optional().catch(undefined) }),
+  z.object({ kind: z.literal("question"), question: z.string().min(1).max(120), answer: z.string().trim().min(1).max(600) }),
 ]);
 const replySchema = z.object({ claims: z.array(z.unknown()).max(40) });
 
@@ -658,7 +654,7 @@ export type ClaimContext = {
   words?: ReadonlyArray<{ characterId: string; name: string; text: string }>;
   // Where the map has the party, for an arrival (issue 1315).
   location?: string;
-  // What a check, a post and a hero's words are held to (story-faith-logic.ts).
+  // What a check and a question are held to (story-faith-logic.ts).
   faith?: FaithContext;
 };
 
@@ -845,14 +841,15 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
       continue;
     }
     const claim = parsed.data;
-    const quote = squash(claim.quote);
+    // A question is answered in the passage or by nobody, and a check the
+    // passage is silent on quotes nothing.
+    const quote = squash((claim.kind === "question" ? "" : claim.quote) ?? "");
     const inNarration = text.includes(quote);
     // A bond may quote the players' words; every other kind the narration.
     // A speaker's quote is held to the passage's own quoted lines below
     // (speakerLines), where the halves of a line its tag splits may be
     // copied as the one sentence they are.
-    // So is an unanswered post, which quotes that post.
-    if (!asked.has(claim.kind) || (!inNarration && claim.kind !== "bond" && claim.kind !== "speaker" && claim.kind !== "unanswered")) {
+    if (!asked.has(claim.kind) || (!inNarration && claim.kind !== "bond" && claim.kind !== "speaker")) {
       continue;
     }
     switch (claim.kind) {
@@ -1005,9 +1002,8 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
         break;
       }
       case "check":
-      case "unanswered":
-      case "invented": {
-        const held = context.faith && !(claim.kind !== "unanswered" && quoteAsks(context.text, claim.quote)) ? faithClaim(claim, context.text, inNarration, context.faith) : null;
+      case "question": {
+        const held = context.faith && !(claim.kind === "check" && quoteAsks(context.text, claim.quote ?? "")) ? faithClaim(claim, context.text, inNarration, context.faith) : null;
         if (held) {
           kept.push(held);
         }

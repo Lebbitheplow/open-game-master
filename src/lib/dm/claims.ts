@@ -457,7 +457,7 @@ export async function readClaims(
     location?: string;
     // The party character the narration's "you" means (readMissedDeeds).
     you?: string;
-    // The checks and the posts the passage is held to (story-faith.ts).
+    // The checks and the questions the passage is held to (story-faith.ts).
     faith?: FaithContext;
   },
 ): Promise<NarrationClaim[]> {
@@ -528,12 +528,12 @@ export async function readClaims(
           spent,
           people: bonds ? [...bonds.people].map(([ref, name]) => ({ ref, name })) : [],
           location: input.location,
-          ...(input.faith ? { checks: input.faith.checks, open: input.faith.open, before: input.faith.before } : {}),
+          ...(input.faith ? { checks: input.faith.checks, questions: input.faith.questions, before: input.faith.before } : {}),
           ...(input.you && party.has(input.you) ? { you: { ref: refs.of(input.you), name: party.get(input.you) as string } } : {}),
         },
         input.text,
         input.heading,
-        bonds?.words ?? (input.faith ? (input.words ?? []).map((entry) => `${entry.name}: ${entry.text}`).join("\n") : ""),
+        bonds?.words ?? "",
         input.ritual ? { ...input.ritual, casterId: refs.of(input.ritual.casterId) } : undefined,
       ),
     },
@@ -687,7 +687,7 @@ export async function readReply(
       unread = true;
     },
     ...(state.faith ? { faith: state.faith } : {}),
-    ...(kinds.includes("bond") || state.faith ? { words: exchangeWords(campaign.id, sheets, turn.createdAt) } : {}),
+    ...(kinds.includes("bond") ? { words: exchangeWords(campaign.id, sheets, turn.createdAt) } : {}),
   });
   // The wide read can miss an otherwise explicit hit in a busy exchange.
   // Give the same reader a narrow second pass only for possible combat

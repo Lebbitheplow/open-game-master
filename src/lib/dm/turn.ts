@@ -65,8 +65,8 @@ import { requestDmMessage, TOOLS_CLOSED_NOTE, type DmCallResult } from "@/lib/dm
 import type { ChatMessage } from "@/lib/model-client";
 import { leftOut, leftOutPrompt, stillOwed, type TurnLine } from "@/lib/dm/left-out-logic";
 import { mergedAside, oneCorrection, type Aside, type StoryFault } from "@/lib/dm/story-round-logic";
-import { openQuestions, storyFaith, tellsItWhole } from "@/lib/dm/story-faith";
-import { faithCuts, faithFaults, faithPrompt, faithToRetell, type FaithClaim } from "@/lib/dm/story-faith-logic";
+import { madeUpIn, openQuestions, storyFaith, tellsItWhole, unsaidHeroLines } from "@/lib/dm/story-faith";
+import { faithCuts, faithFaults, faithPrompt } from "@/lib/dm/story-faith-logic";
 import { stopWordsFor } from "@/lib/language/language";
 import { releaseHarnessConversation } from "@/lib/harness/bridge";
 import { getDmStatus, setDmStatus } from "@/lib/dm/status";
@@ -122,9 +122,9 @@ import {
   withoutToolTalk,
 } from "@/lib/dm/narration-tidy-logic";
 import { liveStateFor, readAsides, readReply, readTurnEndInWords, registeringNames, ruledFor, turnOverFor } from "@/lib/dm/claims";
-import type { SpokenLine } from "@/lib/dm/speech";
+import { spokenClaim, type SpokenLine } from "@/lib/dm/speech";
 import { draftSpeech } from "@/lib/dm/draft-speech";
-import { pcLineCuts, unsaidPlayerLines, writtenInEnglish, ENGLISH_LIGHT_WORDS } from "@/lib/dm/pc-speech-logic";
+import { pcLineCuts } from "@/lib/dm/pc-speech-logic";
 import type { ToolResult } from "@/lib/dm/tool-errors";
 import { undoneLine } from "@/lib/dm/refused-calls-logic";
 import { noteRefusedCalls } from "@/lib/dm/refused-calls";
@@ -1601,7 +1601,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
           arrival: here,
           clock: clockOpen,
           hours: hoursPassed,
-          // The checks and the posts the reply is held to (story-faith.ts).
+          // The checks and the questions the reply is held to (story-faith.ts).
           faith: inEncounter ? undefined : storyFaith(campaign, sheets, turn, { before: turn.narrationParts.join("\n\n"), whole: tellsItWhole(structuredCalls) }),
         })
       : null;
@@ -2243,14 +2243,15 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       const told = open && clockOpen && toolsLeft && turnClockMinutes(campaignId, turn.id) < 60 ? untoldTime(claims) : null;
       const untold = arrival && told?.kind === "elapsed" ? null : told;
       const short = open && hoursPassed && toolsLeft ? toldPastClock(claims, turnClockMinutes(campaignId, turn.id)) : null;
-      const faith = open ? faithToRetell(claims.filter((claim): claim is FaithClaim => claim.kind === "check" || claim.kind === "invented"), narration) : [];
+      const misread = open ? claims.filter((claim) => claim.kind === "check") : [];
+      const madeUp = open ? madeUpIn(campaign, sheets, turn, narration, claims.flatMap((claim) => (claim.kind === "speaker" ? [spokenClaim(claim)] : []))) : [];
       return [
         ...deeds.map((deed) => ({ prompt: uncheckedAttemptPrompt(deed), aside: { quotes: [deed.quote], ruledFor: calledAs([], [deed.name]), deed: true } })),
         ...(unrolled.length ? [{ prompt: askedCheckPrompt(unrolled), aside: { ruledFor: calledAs(unrolled.map((check) => check.characterId)), deed: true } }] : []),
         ...(arrival && here ? [{ prompt: unmovedArrivalPrompt(arrival, here, placeAcrossRealms(campaignId, arrival.place)), aside: { quotes: [arrival.quote], rests: true, mends: ["move_party"] } }] : []),
         ...(untold ? [{ prompt: untoldTimePrompt(untold), aside: { quotes: [untold.quote], rests: true } }] : []),
         ...(short ? [{ prompt: timeShortPrompt(short), aside: { quotes: [short.quote], rests: true } }] : []),
-        ...(faith.length ? [{ prompt: faithPrompt(faithFaults(faith, toolsLeft)), aside: { quotes: faithCuts(faith) } }] : []),
+        ...(misread.length || madeUp.length ? [{ prompt: faithPrompt(faithFaults(misread, madeUp, toolsLeft)), aside: { quotes: faithCuts(misread) } }] : []),
       ];
     };
 
@@ -3113,25 +3114,10 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // turn is cut, read off the speakers the guard's reads already named
     // (play-test 2026-12-19, src/lib/dm/pc-speech-logic.ts).
     const began = Date.parse(turn.createdAt);
-    const wrote = new Set(playerLinesSinceDm(campaign.id).flatMap((line) => (line.characterId && Date.parse(line.createdAt) <= began ? [line.characterId] : [])));
     const playerWords = playerLinesSinceDm(campaign.id)
       .filter((line) => Date.parse(line.createdAt) <= began)
       .map((line) => line.content);
-    // Words written in English at a table of another language share none
-    // with the story told in that language: nothing is compared, nothing cut.
-    const unsaid = writtenInEnglish(playerWords, stopWordsFor(tableLanguage), stopWordsFor("english"))
-      ? []
-      : unsaidPlayerLines(
-          spoken,
-          // A companion is never a player's to voice, commanded or not: in solo
-          // play the player commands it, and its answers were cut (r14 play).
-          new Set(sheets.filter((sheet) => !sheet.isCompanion && !aiPlaysSheet(campaign, sheet)).map((sheet) => sheet.id)),
-          playerWords,
-          tableLanguage === "english" ? new Set([...stopWordsFor(tableLanguage), ...ENGLISH_LIGHT_WORDS]) : stopWordsFor(tableLanguage),
-          // Held to its own character's player, not to the table
-          // (pc-speech-logic.ts).
-          (characterId) => playerLinesSinceDm(campaign.id).filter((line) => line.characterId === characterId && Date.parse(line.createdAt) <= began).map((line) => line.content),
-        );
+    const { unsaid, silent } = unsaidHeroLines(campaign, sheets, turn, spoken);
     // What a passage was read as moving covers what a cut leaves of it, less a
     // claim quoted from the cut line: read again at the turn's end as a passage
     // no read covered, each cut cost one more reader call.
@@ -3142,30 +3128,21 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         partItems.set(text, read.then((claims) => claims.filter((claim) => left.includes(textKey(claim.quote)))));
       }
     };
-    // And one the reader filed as made up in the same reading, whoever it
-    // gave the line to (story-faith-logic.ts). `sure`: both agree on it, so a
-    // line with no tag in a paragraph of theirs goes too.
-    const invented = (guarded.faith ?? []).flatMap((claim) => (claim.kind === "invented" && claim.what === "says" ? [claim] : []));
-    const sure = (entry: SpokenLine) => invented.some((claim) => claim.character === entry.speaker.id && (textKey(claim.quote).includes(textKey(entry.line)) || textKey(entry.line).includes(textKey(claim.quote))));
-    const madeLines: SpokenLine[] = invented
-      .map((claim) => ({ line: claim.quote.replace(/^[\s"“”„«»]+|[\s"“”„«»]+$/gu, ""), speaker: { kind: "pc" as const, id: claim.character, name: claim.name } }))
-      .filter((made) => made.line && !unsaid.some((entry) => textKey(entry.line).includes(textKey(made.line)) || textKey(made.line).includes(textKey(entry.line))));
-    const cuttable = [...unsaid, ...madeLines];
     // Only where the prose itself makes the line theirs: the reader's
     // speaker alone gave a companion's answers to the player's character.
     // Each line is cut from its own span of the passage, and the passage is
     // read again for the next.
     const cutLines: SpokenLine[] = [];
-    const unsaidLines = new Set(cuttable.map((entry) => entry.line));
+    const unsaidLines = new Set(unsaid.map((entry) => entry.line));
     const voiced = turn.narrationParts
       .map((part) => {
         let text = part;
-        for (const entry of cuttable) {
+        for (const entry of unsaid) {
           const name = entry.speaker.name.trim();
-          const found = pcLineCuts(text, entry.line, [name, name.split(/\s+/)[0], ...(entry.speaker.aliases ?? [])].filter(Boolean), unsaidLines, { silent: !wrote.has(entry.speaker.id), sure: sure(entry) });
+          const found = pcLineCuts(text, entry.line, [name, name.split(/\s+/)[0], ...(entry.speaker.aliases ?? [])].filter(Boolean), unsaidLines, { silent: silent(entry.speaker.id) });
           if (found) {
             const span = text.slice(found.from, found.to);
-            cutLines.push(entry, ...(found.pieces.length ? [] : cuttable.filter((other) => other !== entry && span.includes(other.line))));
+            cutLines.push(entry, ...(found.pieces.length ? [] : unsaid.filter((other) => other !== entry && span.includes(other.line))));
             text = `${text.slice(0, found.from)}${found.pieces.length ? withoutSentences(span, found.pieces) : ""}${text.slice(found.to)}`
               .replace(/[ \t]{2,}/g, " ")
               .replace(/[ \t]+\n/g, "\n")
@@ -3182,17 +3159,16 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       spoken = spoken.filter((entry) => !cutLines.includes(entry));
       console.warn(`[dm-turn] turn ${turn.id}: cut ${cutLines.length} line(s) the story gave a player's character that no player wrote`);
     }
-    // What the last telling still gives a hero that no player posted, and a
-    // miss it still tells as an empty room or as the find, goes the same way
-    // (story-faith-logic.ts): no call is left to tell it again.
-    const madeUp = faithCuts(guarded.faith ?? []);
-    const kept = madeUp.length ? turn.narrationParts.map((part) => withoutOrphans(part, withoutSentences(part, madeUp)).trim()) : [];
+    // A miss the last telling still tells as an empty room or as the find goes
+    // the same way (story-faith-logic.ts): no call is left to tell it again.
+    const wrongly = faithCuts(guarded.faith ?? []);
+    const kept = wrongly.length ? turn.narrationParts.map((part) => withoutOrphans(part, withoutSentences(part, wrongly)).trim()) : [];
     if (kept.length && kept.join("") !== turn.narrationParts.map((part) => part.trim()).join("") && enoughLeft(turn.narrationParts.join("\n\n"), kept.join("\n\n"))) {
       kept.forEach((text, at) => keepItemRead(turn.narrationParts[at], text));
       turn.narrationParts = kept.filter(Boolean);
       const shown = textKey(turn.narrationParts.join("\n\n"));
       spoken = spoken.filter((entry) => shown.includes(textKey(entry.line)));
-      console.warn(`[dm-turn] turn ${turn.id}: cut ${madeUp.length} thing(s) the dice or the players' posts never gave the story`);
+      console.warn(`[dm-turn] turn ${turn.id}: cut ${wrongly.length} missed check(s) told as an answer`);
     }
     // A deed the narration showed that no relationship_beat recorded is
     // noted for the DM (issue 503, src/lib/dm/deed-claims.ts).

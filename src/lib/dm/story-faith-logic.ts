@@ -1,35 +1,43 @@
 // Whether a telling keeps to the dice and to the posts. Pure.
 //
 // The claims reader (claims-logic.ts) says what a passage tells; this module
-// holds three of its readings to what the server knows, and words what goes
-// back to the narrator. Each comes from one campaign played through three
-// acts (epic run 2027-01-01):
+// holds what it says to what the server knows, and words what goes back to the
+// narrator. Each rule comes from one campaign played through three acts (epic
+// run 2027-01-01):
 //   - `check`: a check told other than it fell. A failed search was told as
 //     an empty room or as the find itself (a 2 against 15: "a course marked in
-//     a careful hand ... and a seal"), a failed deed as free, and a 26 as "a
-//     number the party can use", with no number (#5, #28, #40);
-//   - `unanswered`: what of a post the telling passes over. Three questions to
-//     one man and one answer; a head count asked for and never given (#7);
-//   - `invented`: what a hero says, does, decides or feels that their player
-//     never posted, and a joke or an "if" of a post told as having happened
-//     (#11, #40).
-// The reader rides its usual call, one for the reply: these are three more
-// kinds of claim in it, never a call of their own. Its word alone acts on
-// nothing. What it files is dropped here wherever the dice, the post or the
-// passage itself say otherwise, so an eager reader costs the table nothing.
+//     a careful hand ... and a seal"), and a 26 as "a number the party can
+//     use", with no number (#5, #28, #40);
+//   - `question`: a question of a post nobody takes up. Three questions to one
+//     man and one answer (#7).
+// A line a hero says that their player never wrote (#11) is found with no
+// reading of its own, from who speaks it and what was posted
+// (pc-speech-logic.ts madeUpLines).
+//
+// How the reader is asked was measured on that campaign's own readings, with a
+// local 35B model. Asked to look for faults, it called "he does not get an
+// answer he can trust" an empty room told, one time in two, and found one made
+// up deed in eleven and hardly a question nobody answered. Handed a list and
+// asked for one answer to each entry, with the good answer among the choices,
+// it does both well: so the server lists the checks and the questions, and a
+// kind that only hunts for faults is not worth adding here.
+// Its word alone acts on nothing: what it files is dropped where the dice or
+// the passage itself say otherwise.
 
-import { stems } from "../language/language.ts";
 import { textKey } from "../language/text-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
+import { asksForDice } from "./asked-check-logic.ts";
 import type { CheckFamily } from "./check-outcome-logic.ts";
 import { QUOTE, quotedText } from "./quote-logic.ts";
 import { sentencesOf } from "./speech-prose.ts";
 
-export const FAITH_KINDS = ["check", "unanswered", "invented"] as const;
+// What the reader is asked, one answer to each entry of a list.
+export const FAITH_KINDS = ["check", "question"] as const;
 export type FaithKind = (typeof FAITH_KINDS)[number];
 
-export const TOLD_AS = ["absent", "found", "free", "unsaid"] as const;
-export const INVENTED_AS = ["says", "does", "decides", "feels", "fact"] as const;
+// How a check is told. Only the last four are faults.
+export const TOLD_AS = ["unsure", "fails", "told", "silent", "absent", "found", "works", "unsaid"] as const;
+type ToldWrong = "absent" | "found" | "works" | "unsaid";
 
 // A check as the reader is shown it and its claim is ruled on.
 export type JudgedCheck = {
@@ -53,45 +61,32 @@ export type JudgedCheck = {
 
 // What one hero's player wrote this exchange.
 export type HeroPost = { characterId: string; name: string; text: string };
+// One question of a post, as the reader is shown it.
+export type PostQuestion = HeroPost & { ref: string };
 
 export type FaithContext = {
   checks: readonly JudgedCheck[];
-  posts: readonly HeroPost[];
-  // The heroes whose players speak for them: a companion the GM plays is the
-  // GM's to voice.
-  heroes: ReadonlyMap<string, string>;
-  // Questions earlier exchanges left open, by hero.
-  open: readonly HeroPost[];
-  // What the turn's own calls say a hero did (a check's reason, a spell): as
-  // good as posted.
-  ruled: ReadonlyMap<string, readonly string[]>;
-  // A tool put a price on something this turn, so a miss was not free.
-  priced: boolean;
-  language: TableLanguage;
+  questions: readonly PostQuestion[];
   // What the turn told ahead of the passage, and whether the passage ends the
-  // telling: a post is passed over by all of it or not at all.
+  // telling: a question is passed over by all of it or not at all.
   before?: string;
   whole?: boolean;
 };
 
 export type FaithClaim =
-  | { kind: "check"; check: JudgedCheck; told: (typeof TOLD_AS)[number]; quote: string }
-  | { kind: "unanswered"; character: string; name: string; asks: boolean; quote: string }
-  | { kind: "invented"; character: string; name: string; what: (typeof INVENTED_AS)[number]; quote: string };
+  | { kind: "check"; check: JudgedCheck; told: ToldWrong; quote: string }
+  | { kind: "unanswered"; character: string; name: string; quote: string };
 
 // ---- what the reader is asked ----
 
-// The kinds a context gives anything to be held to: no check to read with none
-// on record, no post to pass over with none written.
+// The kinds a context gives anything to be held to.
 export function faithKindsFor(context: FaithContext | undefined): FaithKind[] {
-  const asks = context !== undefined && context.whole !== false && (context.posts.length > 0 || context.open.length > 0);
-  return context ? [...(context.checks.length ? (["check"] as const) : []), ...(asks ? (["unanswered"] as const) : []), ...(context.posts.length ? (["invented"] as const) : [])] : [];
+  return context ? [...(context.checks.length ? (["check"] as const) : []), ...(context.questions.length && context.whole !== false ? (["question"] as const) : [])] : [];
 }
 
 export const FAITH_LINES: Record<FaithKind, string> = {
-  check: `{"kind":"check","check":CHECK_REF,"told":"absent"|"found"|"free"|"unsaid","quote":Q}: the narration tells a listed check other than it fell. A missed look, search, recollection or reading of a person: "absent" when it says nothing is there, or the place, thing or person is clear, safe, ordinary or honest ("finds nothing hidden", "the columns add up"); "found" when it gives what the check was after. A missed deed or persuasion: "free" when it works anyway, or fails and nothing comes of it. A check that passed: "unsaid" when something is learned but not told ("a number they can use", "what it means is plain to her"). Never when the narration says they cannot tell or are not sure, or that finding nothing proves nothing.`,
-  unanswered: `{"kind":"unanswered","actor":PARTY_REF,"quote":Q}: a part of that character's own "Player's words" the narration passes over: a question to someone present that nobody answers, refuses or turns aside; a look or a deed with no sign of it nor of what came of it. quote is copied from the player's words, only the part passed over. Being named is no answer. Never for: what is answered in other words, under way, stopped or put off; talk between party characters; words that ask nothing; what waits on an "if" that has not come true.`,
-  invented: `{"kind":"invented","actor":PARTY_REF,"what":"says"|"does"|"decides"|"feels"|"fact","quote":Q}: the narration has a party character say, do, decide or feel what is not in their "Player's words"; or ("fact") tells as having happened what those words only joke about or put as an "if". quote is only the words made up. Never for: carrying out what they posted, in any words, and the steps it takes; going on with what they were doing; what the world does to their senses or body; what a roll or a spell brought about.`,
+  check: `{"kind":"check","check":CHECK_REF,"told":TOLD,"quote":Q}: one for every listed check, saying how the narration tells it. TOLD for a missed look, search, recollection or reading of a person: "unsure" when they learn nothing, cannot tell, cannot read the person or get nothing they can trust; "absent" only when the narration itself states that nothing is there, or that the place, paper or person is clear, safe, in order or honest ("there is no door", "the columns add up"); "found" when it gives them what they were after. TOLD for a missed deed or persuasion: "fails", or "works" when it works anyway. TOLD for a check that passed: "told", or "unsaid" when the narration says something was learned and never says what ("a number they can use"). "silent" when the narration says nothing of it, and then quote is left out.`,
+  question: `{"kind":"question","question":QUESTION_REF,"answer":Q|"none"}: one for every listed question. answer is the first words of the narration that answer it, refuse it, turn it aside or show what it asks, by anyone and in any words; "none" when the narration goes past it and nobody takes it up. Having the question told again is not an answer.`,
 };
 
 const checkLine = (check: JudgedCheck) =>
@@ -103,58 +98,94 @@ export function renderChecks(checks: readonly JudgedCheck[]): string {
   return checks.length ? `\nCheck refs: ${checks.map(checkLine).join("; ")}` : "";
 }
 
-// What the turn told before the passage, for a post it may have answered there.
+export function renderQuestions(questions: readonly PostQuestion[]): string {
+  return questions.length ? `\nQuestion refs: ${questions.map((entry) => `"${entry.ref}" ${entry.name}: ${JSON.stringify(entry.text)}`).join("; ")}` : "";
+}
+
+// What the turn told before the passage, for a question it may have answered
+// there.
 export function renderBefore(before: string): string {
   return before.trim() ? `Told just before, read only for what it answers:\n<<<\n${before.trim()}\n>>>\n\n` : "";
 }
 
-// Questions still open from earlier exchanges, beside this one's words.
-export function renderOpen(open: readonly HeroPost[]): string {
-  return open.map((entry) => `${entry.name} (asked earlier, still open): ${entry.text}`).join("\n");
+// ---- the questions of a post ----
+
+const ASKS = /[?？]["'”’»)\]]*$/;
+const MARKS = /^[\s"“”„«»¿]+|[\s"“”„«»]+$/gu;
+// English: "what's your name, what did Teague tell you, and who's Brand?" is
+// three questions to one man, and an answer to the first is none to the last.
+// "I'm humming, which means I'm listening" goes on, it asks nothing.
+const ASKING = "who|whose|whom|what|where|why|how|which(?! (?:means|makes|is|was|has|had|i|we|he|she|they|you|it)(?!\\p{L}))|is|are|was|were|do|does|did|can|could|will|would|should|has|have";
+// "When" opens a question before a verb ("when do they come?") and a clause
+// before anything else ("when the markers go under").
+const OPENS = `(?:(?:${ASKING})(?:['’]s)?(?!\\p{L})|when(?:['’]s| (?:is|are|was|were|do|does|did|can|could|will|would|should|has|have))(?!\\p{L}))`;
+const NEXT_QUESTION = new RegExp(`\\s*(?:[,;:]\\s*(?:and |or |then |so )*|\\s(?:and|or)\\s)(?=${OPENS})`, "iu");
+const HOLDS_QUESTION = new RegExp(`(?<!\\p{L})${OPENS}`, "iu");
+// "Harbourmaster's seal, eh?" asks nobody anything.
+const TAIL = /,\s*(?:eh|hm+|huh|right|yes|no|ok(?:ay)?|aye)[?？]$/iu;
+// As many as a telling could take up, and a reading stays short.
+const QUESTIONS_AT_MOST = 6;
+
+const wordCount = (text: string) => text.match(/[\p{L}\p{N}]+/gu)?.length ?? 0;
+
+function asked(sentence: string, language: TableLanguage): string[] {
+  if (language !== "english") {
+    return [sentence];
+  }
+  // Words that open on no question belong to the one they lead into.
+  const out: string[] = [];
+  let lead = "";
+  for (const piece of sentence.split(NEXT_QUESTION)) {
+    if (HOLDS_QUESTION.test(piece)) {
+      out.push(lead && wordCount(lead) > 2 ? `${lead}, ${piece}` : piece);
+      lead = "";
+    } else {
+      lead = lead ? `${lead}, ${piece}` : piece;
+    }
+  }
+  return lead ? [...out.slice(0, -1), out.length ? `${out[out.length - 1]}, ${lead}` : lead] : out;
+}
+
+// The questions a post puts to the scene, said aloud or not. Not one put to
+// another hero, which is their player's to answer, and not an ask for dice.
+// `open`: questions earlier exchanges left open, which come last.
+export function questionsOf(posts: readonly HeroPost[], open: readonly HeroPost[], heroes: ReadonlyMap<string, string>, language: TableLanguage): PostQuestion[] {
+  const found: HeroPost[] = [];
+  for (const post of posts) {
+    const others = [...heroes].filter(([id]) => id !== post.characterId).map(([, name]) => textKey(name).split(" ")[0]);
+    const aloud = [...post.text.matchAll(QUOTE)].map(quotedText);
+    for (const passage of [...aloud, post.text.replace(QUOTE, "\n")]) {
+      for (const { text } of sentencesOf(passage)) {
+        const sentence = text.trim().replace(MARKS, "");
+        const words = textKey(sentence).split(/[^\p{L}\p{N}]+/u);
+        if (!ASKS.test(sentence) || TAIL.test(sentence) || asksForDice(sentence) || others.some((name) => words.includes(name))) {
+          continue;
+        }
+        for (const text of asked(sentence, language).filter((part) => wordCount(part) > 1)) {
+          // Each keeps a mark of its own, which the note reads it back by
+          // (left-out-logic.ts openInNote).
+          found.push({ characterId: post.characterId, name: post.name, text: ASKS.test(text) ? text : `${text}?` });
+        }
+      }
+    }
+  }
+  // The note puts one hero's questions in one line.
+  const waiting = open.flatMap((entry) => (entry.text.match(/[^?？]+[?？]+/gu) ?? [entry.text]).map((text) => ({ ...entry, text: text.trim() })));
+  const all = [...found, ...waiting.filter((entry) => !found.some((other) => textKey(other.text) === textKey(entry.text)))];
+  return all.slice(0, QUESTIONS_AT_MOST).map((entry, at) => ({ ...entry, ref: `q${at + 1}` }));
 }
 
 // ---- what of it stands ----
-
-// English words that put a part of a post under a condition. The reader is
-// told of it at every table; these only keep words under an "if" from
-// standing as posted ("I come up once Fen says it's clear").
-const CONDITION = /(?<!\p{L})(?:if|once|when|whenever|unless|until|till|in case|as soon as)(?!\p{L})/iu;
-const CLAUSE = /[,;:]|(?<!\p{L})(?:and|but|then|so)(?!\p{L})/iu;
-
-// A post's words in two: what its player plainly says and does, and what
-// waits on a condition. A clause that holds the condition is under it, and so
-// is all that follows in the sentence.
-export function splitConditions(text: string): { plain: string; under: string } {
-  const plain: string[] = [];
-  const under: string[] = [];
-  for (const sentence of sentencesOf(text)) {
-    let held = false;
-    for (const clause of sentence.text.split(CLAUSE)) {
-      held ||= CONDITION.test(clause);
-      (held ? under : plain).push(clause);
-    }
-  }
-  return { plain: plain.join(" . "), under: under.join(" . ") };
-}
 
 // Words that say a search came to no answer, which is what a miss gives:
 // "That is not the same as the wall being clear", "and she makes no claim
 // either way", "finds nothing he can name". The reader is told so at every
 // table; these hold it to it in English.
 const CANNOT_TELL =
-  /(?<!\p{L})(?:not the same (?:as|thing)|(?:is|are|was|were) not (?:a |an )?(?:clear|empty|safe)|(?:can(?:not|['’]t| not)|could(?: not|n['’]t)) (?:\p{L}+ )?(?:tell|say|be (?:sure|certain)|swear|make out|place|read|name|know)|no claim|either way|not sure|unsure|uncertain|for (?:certain|sure)|(?:he|she|they|you|\p{Lu}\p{L}+) can name|proves nothing|does not (?:mean|prove))(?!\p{L})/u;
-
-// Short movement between what was posted and what comes of it: "she crosses to
-// the door" from "I open the door".
-const STEPS = /(?<!\p{L})(?:cross|step|walk|turn|come|go|move|lean|follow|stand|rise|bend|glance|look|nod|settle|wait|listen)(?:s|es|ing|ed)?(?!\p{L})|(?<!\p{L})(?:came|went|stood|rose|bent)(?!\p{L})/iu;
-const STEP_WORDS = 9;
-// What a post set going and the telling has stop: "the humming stops when the
-// arch comes into the torchlight", for a player who posted the humming.
-const STOPS = /(?<!\p{L})(?:stop(?:s|ped)?|cease[sd]?|breaks? off|broke off|falls? silent|fell silent|goes quiet|went quiet|gives? up|gave up)(?!\p{L})/iu;
+  /(?<!\p{L})(?:not the same (?:as|thing)|(?:is|are|was|were) not (?:a |an )?(?:clear|empty|safe)|(?:can(?:not|['’]t| not)|could(?: not|n['’]t)) (?:\p{L}+ )?(?:tell|say|be (?:sure|certain)|swear|make out|place|read|name|know)|no claim|either way|not sure|unsure|uncertain|for (?:certain|sure)|(?:he|she|they|you|\p{Lu}\p{L}+) can (?:name|trust|hold)|(?:comes|came|come) (?:back|up) empty|proves nothing|does not (?:mean|prove))(?!\p{L})/u;
 
 const squash = (text: string) => textKey(text.replace(/[“”«»„"]/g, '"').replace(/[‘’]/g, "'"));
 const KNOWLEDGE: ReadonlySet<CheckFamily> = new Set(["lore", "search", "read"]);
-const wordCount = (text: string) => text.match(/[\p{L}\p{N}]+/gu)?.length ?? 0;
 
 // The sentences of a text a quote touches, by place.
 function touched(sentences: readonly string[], quote: string): number[] {
@@ -174,170 +205,49 @@ function inSpeech(text: string, quote: string): boolean {
 }
 
 // The reader's raw claim, shaped (claims-logic.ts claimSchema).
-export type RawFaith =
-  | { kind: "check"; check: string; told: (typeof TOLD_AS)[number]; quote: string }
-  | { kind: "unanswered"; actor: string; quote: string }
-  | { kind: "invented"; actor: string; what: (typeof INVENTED_AS)[number]; quote: string };
+export type RawFaith = { kind: "check"; check: string; told: (typeof TOLD_AS)[number]; quote?: string } | { kind: "question"; question: string; answer: string };
 
 function checkClaim(claim: Extract<RawFaith, { kind: "check" }>, text: string, context: FaithContext): FaithClaim | null {
   const check = context.checks.find((entry) => entry.ref === claim.check);
-  if (!check || inSpeech(text, claim.quote)) {
+  const { told, quote } = claim;
+  if (!check || !quote || inSpeech(text, quote)) {
     return null;
   }
   const knows = KNOWLEDGE.has(check.family);
-  const fits =
-    claim.told === "unsaid"
-      ? check.passed && knows
-      : claim.told === "free"
-        ? !check.passed && !check.earlier && !knows && !context.priced
-        : claim.told === "found"
-          ? !check.passed && knows && !check.through && !check.answered
-          : !check.passed && knows && !check.through && !check.earlier;
-  if (!fits) {
-    return null;
-  }
-  // The sentence itself says that they cannot tell, or, for a place told as
-  // empty, the one after it does.
-  if (claim.told === "absent" || claim.told === "found") {
-    const sentences = sentenceTexts(text);
-    const at = touched(sentences, claim.quote);
-    if (at.length && CANNOT_TELL.test(sentences.slice(at[0], at[at.length - 1] + (claim.told === "absent" ? 2 : 1)).join(" "))) {
-      return null;
+  switch (told) {
+    case "unsaid":
+      return check.passed && knows ? { kind: "check", check, told, quote } : null;
+    case "works":
+      return !check.passed && !check.earlier && !knows && !check.through ? { kind: "check", check, told, quote } : null;
+    case "absent":
+    case "found": {
+      if (check.passed || !knows || check.through || (told === "found" ? check.answered : check.earlier)) {
+        return null;
+      }
+      // The sentence itself says that they cannot tell, or, for a place told
+      // as empty, the one after it does.
+      const sentences = sentenceTexts(text);
+      const at = touched(sentences, quote);
+      const unsure = at.length > 0 && CANNOT_TELL.test(sentences.slice(at[0], at[at.length - 1] + (told === "absent" ? 2 : 1)).join(" "));
+      return unsure ? null : { kind: "check", check, told, quote };
     }
-  }
-  return { kind: "check", check, told: claim.told, quote: claim.quote };
-}
-
-const ASKS = /[?？]["'”’»)\]]*$/;
-
-function unansweredClaim(claim: Extract<RawFaith, { kind: "unanswered" }>, text: string, context: FaithContext): FaithClaim | null {
-  const name = context.heroes.get(claim.actor);
-  const post = [...context.posts, ...context.open].find((entry) => entry.characterId === claim.actor && squash(entry.text).includes(squash(claim.quote)));
-  if (!name || !post || wordCount(claim.quote) < 2) {
-    return null;
-  }
-  const sentences = sentenceTexts(post.text);
-  const held = touched(sentences, claim.quote).map((at) => sentences[at]);
-  // What one hero asks another is their players' to answer.
-  const others = [...context.heroes].filter(([id]) => id !== claim.actor).flatMap(([, other]) => textKey(other).split(" ").slice(0, 1));
-  const asks = held.some((sentence) => ASKS.test(sentence));
-  if (asks && held.some((sentence) => textKey(sentence).split(/[^\p{L}\p{N}]+/u).some((word) => others.includes(word)))) {
-    return null;
-  }
-  // What waits on a condition has not come due.
-  const plain = squash(splitConditions(post.text).plain);
-  const own = new Set(stems(claim.quote, context.language));
-  const plainStems = new Set(stems(plain, context.language));
-  if (own.size && ![...own].some((stem) => plainStems.has(stem))) {
-    return null;
-  }
-  // A deed told in a paragraph that names its hero and holds half its words
-  // is no deed passed over, whatever the reader says.
-  if (!asks && own.size) {
-    const first = textKey(name).split(" ")[0];
-    const told = `${context.before ?? ""}\n\n${text}`.split(/\n{2,}/).some((paragraph) => {
-      const said = new Set(stems(paragraph, context.language));
-      return textKey(paragraph).split(/[^\p{L}\p{N}]+/u).includes(first) && [...own].filter((stem) => said.has(stem)).length * 2 >= own.size;
-    });
-    if (told) {
+    default:
       return null;
-    }
   }
-  return { kind: "unanswered", character: claim.actor, name, asks, quote: claim.quote };
 }
 
-// Whether a quote names its hero only as somebody's owner.
-function onlyOwner(quote: string, name: string): boolean {
-  const first = textKey(name).split(" ")[0];
-  const said = textKey(quote.replace(/[‘’]/g, "'")).split(/[^\p{L}\p{N}']+/u);
-  return said.some((word) => word.startsWith(`${first}'`)) && !said.includes(first);
-}
-
-// Whether the paragraph a line stands in names a hero outside its quotation
-// marks.
-function saidBeside(text: string, quote: string, name: string): boolean {
-  const first = textKey(name).split(" ")[0];
-  const key = squash(quote);
-  return text.split(/\n{2,}/).some((paragraph) => squash(paragraph).includes(key) && textKey(paragraph.replace(QUOTE, " ")).split(/[^\p{L}\p{N}]+/u).includes(first));
-}
-
-// How much of a quote must be the post's own words for it to be the post told.
-const OWN_SHARE = 1 / 3;
-// Of a long quote two of its own words will do: it holds the scene around the
-// deed too, where the reader was asked for the made-up words alone.
-const LONG_QUOTE = 8;
-const LONG_SHARED = 2;
-
-function inventedClaim(claim: Extract<RawFaith, { kind: "invented" }>, text: string, context: FaithContext): FaithClaim | null {
-  const name = context.heroes.get(claim.actor);
-  if (!name) {
-    return null;
-  }
-  const post = context.posts.find((entry) => entry.characterId === claim.actor);
-  // Of one who posted nothing only words and choices are made up: a hero who
-  // stands by is told standing by.
-  if (!post && claim.what !== "says" && claim.what !== "decides") {
-    return null;
-  }
-  // A hero's spoken line stands in quotation marks; the rest never does.
-  if (claim.what !== "says" && inSpeech(text, claim.quote)) {
-    return null;
-  }
-  // And only the prose makes a line theirs: the reader has given a bystander's
-  // answer to the hero asked (pc-speech-logic.ts holds its own cut to this).
-  if (claim.what === "says" && context.heroes.size > 1 && !saidBeside(text, claim.quote, name)) {
-    return null;
-  }
-  const { plain, under } = splitConditions(post?.text ?? "");
-  const people = new Set([...context.heroes.values()].flatMap((hero) => stems(hero, context.language)));
-  const made = [...new Set(stems(claim.quote, context.language))].filter((stem) => !people.has(stem));
-  const waits = new Set(stems(under, context.language));
-  if (claim.what === "fact") {
-    // Only what the post itself put as an "if", or said aloud, as a joke is.
-    const aloud = [...(post?.text ?? "").matchAll(QUOTE)].flatMap((match) => stems(quotedText(match), context.language));
-    const meant = new Set([...waits, ...aloud]);
-    return made.some((stem) => meant.has(stem)) ? { kind: "invented", character: claim.actor, name, what: "fact", quote: claim.quote } : null;
-  }
-  const own = new Set(stems([plain, ...(context.ruled.get(claim.actor) ?? [])].join(" . "), context.language));
-  const shared = made.filter((stem) => own.has(stem)).length;
-  const early = made.some((stem) => waits.has(stem) && !own.has(stem));
-  const stops = claim.what === "does" && STOPS.test(claim.quote) && !STOPS.test(post?.text ?? "");
-  if (!stops && (made.length ? shared >= Math.min(Math.max(1, made.length * OWN_SHARE), made.length > LONG_QUOTE ? LONG_SHARED : made.length) : claim.what !== "says")) {
-    return null;
-  }
-  // "Vesper's pass catches the light", "Fen's rope goes tight": a thing of
-  // theirs does something, and they do nothing.
-  if ((claim.what === "does" || claim.what === "decides") && onlyOwner(claim.quote, name)) {
-    return null;
-  }
-  if (claim.what === "does" && !early && STEPS.test(claim.quote) && wordCount(claim.quote) <= STEP_WORDS) {
-    return null;
-  }
-  return { kind: "invented", character: claim.actor, name, what: claim.what, quote: claim.quote };
-}
-
-// A claim of these kinds held to what the server knows; null when it falls.
-// `inText`: the quote stands in the passage, as every quote of it must but one
-// copied from a post.
+// A claim of these kinds held to what the server knows; null when nothing is
+// wrong or the claim falls. `inText`: what it quotes stands in the passage.
 export function faithClaim(claim: RawFaith, text: string, inText: boolean, context: FaithContext): FaithClaim | null {
-  if (claim.kind === "unanswered") {
-    return unansweredClaim(claim, text, context);
+  if (claim.kind === "check") {
+    return inText ? checkClaim(claim, text, context) : null;
   }
-  if (!inText) {
-    return null;
-  }
-  return claim.kind === "check" ? checkClaim(claim, text, context) : inventedClaim(claim, text, context);
+  const question = context.questions.find((entry) => entry.ref === claim.question);
+  // Left out is not "none": only its word that nobody takes the question up is.
+  return question && textKey(claim.answer) === "none" ? { kind: "unanswered", character: question.characterId, name: question.name, quote: question.text } : null;
 }
 
 // ---- what goes back ----
-
-const UNPOSTED: Record<(typeof INVENTED_AS)[number], (name: string, quote: string) => string> = {
-  says: (name, quote) => `${name} says what their player never wrote ("${quote}"): leave those words out.`,
-  does: (name, quote) => `${name} does what their player did not post ("${quote}"): leave it out, or stop before it.`,
-  decides: (name, quote) => `a choice is made for ${name} ("${quote}"): leave it to their player.`,
-  feels: (name, quote) => `${name} is told what to feel ("${quote}"): show what is there, and leave the feeling to their player.`,
-  fact: (name, quote) => `${name}'s player only joked or said "if", and it is told as having happened ("${quote}"): it has not.`,
-};
 
 function checkFault(claim: Extract<FaithClaim, { kind: "check" }>, tools: boolean): string {
   const { name, label } = claim.check;
@@ -346,46 +256,33 @@ function checkFault(claim: Extract<FaithClaim, { kind: "check" }>, tools: boolea
       return `${name}'s ${label} missed, and it is told as nothing being there ("${claim.quote}"): say what ${name} went through and that they cannot tell.`;
     case "found":
       return `${name}'s ${label} missed, and it is told with what a success would have given ("${claim.quote}"): take that out, and say what ${name} went through and that they cannot tell.`;
-    case "free":
-      return `${name}'s ${label} missed, and it costs nothing ("${claim.quote}"): if something was at stake, name one price now, once${tools ? ", and apply it with its tool" : ", in what the others do or in what is lost"}.`;
+    case "works":
+      return `${name}'s ${label} missed, and it is told as having worked ("${claim.quote}"): tell it failing, and what that costs them now${tools ? ", applied with its tool" : ""}.`;
     case "unsaid":
       return `${name}'s ${label} succeeded, and what it gave is not told ("${claim.quote}"): say the name, the number, the place or the cause itself.`;
   }
 }
 
+// A hero's lines their player never wrote, by hero (pc-speech-logic.ts
+// madeUpLines).
+export type MadeUp = { name: string; lines: readonly string[] };
+
 // One line for each fault of a telling that has to be told again; `tools`:
 // the next call can still run some.
-export function faithFaults(claims: readonly FaithClaim[], tools: boolean): string[] {
-  return claims.flatMap((claim) => (claim.kind === "check" ? [checkFault(claim, tools)] : claim.kind === "invented" ? [UNPOSTED[claim.what](claim.name, claim.quote)] : []));
+export function faithFaults(claims: readonly FaithClaim[], madeUp: readonly MadeUp[], tools: boolean): string[] {
+  return [
+    ...claims.flatMap((claim) => (claim.kind === "check" ? [checkFault(claim, tools)] : [])),
+    ...madeUp.map(({ name, lines }) => `${name} says what their player never wrote (${lines.map((line) => `"${line}"`).join(", ")}): leave those words out, and give ${name} none in their place.`),
+  ];
 }
 
 export function faithPrompt(faults: readonly string[]): string {
   return `[System] Your narration does not keep to the dice or to what the players wrote: ${faults.join(" Also, ")} Tell the moment again with only that changed.`;
 }
 
-// How much of its sentence a quote must be for the cut of that sentence to
-// take out the made-up words and nothing else.
-const WHOLE_SENTENCE = 0.6;
-
-// What of a reading is worth sending the telling back for. A check told wrong
-// always is: no cut puts right what a miss or a success means. Something made
-// up is only where cutting it out would take the rest of its sentence along, and
-// for a line of speech, which is cut more narrowly yet (pc-speech-logic.ts),
-// and a feeling alone never is: the server cuts both out when the turn is told,
-// and the table waits for no second telling.
-export function faithToRetell(claims: readonly FaithClaim[], text: string): FaithClaim[] {
-  const sentences = sentenceTexts(text);
-  const cutClean = (quote: string, what: string) =>
-    what !== "says" &&
-    touched(sentences, quote).every((at) => wordCount(quote) >= wordCount(sentences[at]) * WHOLE_SENTENCE);
-  const wrong = claims.filter((claim) => claim.kind !== "unanswered");
-  return wrong.some((claim) => claim.kind === "check" || (claim.kind === "invented" && claim.what !== "feels" && !cutClean(claim.quote, claim.what))) ? wrong : [];
-}
-
-// The sentences to cut when no call is left to tell the moment again: what was
-// made up, and a miss told as an empty room or as the find. A price nobody
-// named and a fact nobody told are not mended by a cut, and a line of speech
-// is cut by its own rules (pc-speech-logic.ts pcLineCuts).
+// The sentences to cut when no call is left to tell the moment again: a miss
+// told as an empty room or as the find. A fact nobody told and a deed told as
+// done are not mended by a cut.
 export function faithCuts(claims: readonly FaithClaim[]): string[] {
-  return claims.flatMap((claim) => ((claim.kind === "invented" && claim.what !== "says") || (claim.kind === "check" && (claim.told === "absent" || claim.told === "found")) ? [claim.quote] : []));
+  return claims.flatMap((claim) => (claim.kind === "check" && (claim.told === "absent" || claim.told === "found") ? [claim.quote] : []));
 }

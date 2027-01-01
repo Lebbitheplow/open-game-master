@@ -67,7 +67,7 @@ const MISS: Record<CheckFamily, string> = {
   search: "A miss: they cannot tell. Say what they went through, and that they cannot say whether there is anything there. Never that the place is clear, safe, honest or empty (\"no trap\", \"nobody near\", \"the columns add up\"), and never the find or a hint of it.",
   read: "A miss: they cannot tell what this person is about. Never what is hidden, never that the person is honest or hides nothing, and the person does not give it away in the same breath.",
   sway: "A miss: the person is not moved. Show their answer, in words or in what they do.",
-  deed: `A miss: the attempt fails; never narrate it as having worked, nor as done and then undone. If something was at stake it costs them one thing now: seen or heard, time or footing lost, hurt, a thing broken or dropped. Name that price once and ${PRICE}. Whoever is alerted acts on it in this same telling.`,
+  deed: `A miss costs something now: seen or heard, time or footing lost, hurt, a thing broken or dropped. Name that price once and ${PRICE}, and tell it; never narrate the attempt as having worked, nor as done and then undone. Whoever is alerted acts on it in this same telling.`,
 };
 
 // What a success gives. It was told as a mood: a Perception of 26, a Nature
@@ -130,9 +130,7 @@ export function outcomeMeans(input: {
   if (input.missesBefore === 1) {
     return `${miss} This is the second miss at the same question: do not ask for the same check again unless something has changed. Offer another way.`;
   }
-  // The same look again, a minute later, is the same answer: a new roll takes
-  // something new.
-  return family === "lore" || family === "search" || family === "read" ? `${miss} Trying the same again changes nothing: a new roll takes a new approach, help or more time.` : miss;
+  return miss;
 }
 
 
