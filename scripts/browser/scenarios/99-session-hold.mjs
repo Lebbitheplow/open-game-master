@@ -79,6 +79,31 @@ export default {
       const day = await axeViolations(page, `${root}.session-hold-banner`);
       check(!day.length, `the banner passes axe in the day theme (${day.map((violation) => violation.id).join(", ")})`);
       await page.evaluate((mode) => (document.documentElement.dataset.theme = mode), theme);
+      // A mouse over a banner button reads what it does, as over the
+      // header's own: "Next session" was taken for the way to begin one.
+      if (viewport !== "phone") {
+        const says = [
+          ["[data-session-schedule]", /The schedule: when the table meets next/],
+          ["[data-session-add]", /Bring in a session played somewhere else/],
+          ["[data-session-start]", /Pick the story up where it stopped/],
+        ];
+        for (const [selector, words] of says) {
+          const button = banner.locator(selector);
+          if ((await button.count()) === 0) {
+            check(selector === "[data-session-add]", `the banner has no ${selector}`);
+            continue;
+          }
+          await button.hover();
+          const tip = page.getByRole("tooltip").filter({ hasText: words });
+          await eventually(() => tip.count(), { label: `the hover words of ${selector}` });
+          if (selector === "[data-session-schedule]") {
+            await untilStill(page);
+            await t.shot("hover");
+          }
+          await page.mouse.move(600, 700, { steps: 4 });
+          await eventually(() => tip.count().then((count) => count === 0), { label: `the hover words of ${selector} leaving` });
+        }
+      }
       await t.tap(banner.locator("[data-session-schedule]"));
       const schedule = page.getByRole("dialog").filter({ hasText: /Friday/ }).locator("visible=true").first();
       await eventually(() => schedule.count(), { label: "the schedule opened from the banner" });

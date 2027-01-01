@@ -8117,6 +8117,7 @@
     "Session {n} is over": "第 {n} 场次已结束",
     "The story waits where it stopped. Sheets, the chronicle and OOC table talk stay open.": "故事停在原处等待。角色卡、编年史和场外跑团桌聊天仍保持开放。",
     "The schedule": "日程",
+    "The schedule: when the table meets next, and whether everyone can make it.": "日程：下次跑团的时间，以及大家能否参加。",
     "No next session is set yet.": "尚未设定下一场次。",
     "Next session: {when} · {coming}": "下一场次：{when} · {coming}",
     "Session {n} ends.": "第 {n} 场次结束。",
