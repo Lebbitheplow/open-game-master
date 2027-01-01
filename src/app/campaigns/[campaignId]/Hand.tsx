@@ -26,7 +26,7 @@ import { HandSuggestButton, readFightPicks } from "@/app/campaigns/[campaignId]/
 import { HandSuggestContext } from "@/app/campaigns/[campaignId]/HandSuggestMarks";
 import { useHints } from "@/lib/hints-pref";
 import { useSuggest } from "@/app/campaigns/[campaignId]/useSuggest";
-import { deadAllyTargets, handTargets } from "@/app/campaigns/[campaignId]/handTargets";
+import { deadAllyTargets, handTargets, statBlockTargets } from "@/app/campaigns/[campaignId]/handTargets";
 import { useHandCoversBoard, usePhone } from "@/app/campaigns/[campaignId]/useDocked";
 import { holdPendingCards, useHandChoices, useHandPending } from "@/app/campaigns/[campaignId]/useHandChoices";
 import { deriveHand, waitingHand, type HandCard, type HandGearContext } from "@/lib/battlemap/hand";
@@ -554,6 +554,7 @@ function HandInner({
   // A card that takes the dead (Revivify, Hand of Ultimate Mercy) is aimed at
   // them alone (src/lib/srd/dead-targets.ts).
   const deadTargets = useMemo(() => deadAllyTargets(sheets, sheet?.id, encounter.sides), [sheets, sheet?.id, encounter.sides]);
+  const rowTargets = useMemo(() => statBlockTargets(encounter.enemies), [encounter.enemies]);
   // A redirect's creature may be friend or foe, the acting hero too when the
   // card is another hero's (reactionPicks leaves out the holder and the attacker).
   const redirects = picked?.pickWithin !== undefined || picked?.pickOf !== undefined;
@@ -570,8 +571,8 @@ function HandInner({
   // Everyone a card could be aimed at; which of them a given card is offered
   // is cardTargets' to say (hand-suggest.ts), for the aim bar and for Suggest.
   const pools = useMemo<AimPools<HandTargetChip>>(
-    () => ({ enemies: enemyTargets, party: partyTargets, dead: deadTargets, feet: ownFeet }),
-    [enemyTargets, partyTargets, deadTargets, ownFeet],
+    () => ({ enemies: enemyTargets, party: partyTargets, dead: deadTargets, rows: rowTargets, feet: ownFeet }),
+    [enemyTargets, partyTargets, deadTargets, rowTargets, ownFeet],
   );
   const offered = useMemo(() => (fixedChip ? [fixedChip] : picked ? cardTargets(picked, pools) : []), [fixedChip, picked, pools]);
   const self = partyTargets.find((target) => target.kind === "self") ?? null;

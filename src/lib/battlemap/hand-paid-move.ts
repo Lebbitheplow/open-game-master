@@ -7,7 +7,8 @@
 // the characters the server says the feature reaches now
 // (src/lib/dm/willing-move.ts movableNow, the same two answers a spend and a
 // move_token are refused by), and the square, tapped on the board as Mantle
-// of Inspiration's stride is (hand-area.ts HandArea.move). use_resource takes
+// of Inspiration's stride is (hand-area.ts HandArea.move). An NPC ally and a
+// dominated creature are among them, sent by their enemyId. use_resource takes
 // them as its target and its x and y (src/lib/dm/intent-logic.ts) and moves
 // the creature in the spend (src/lib/dm/ar-ws-shadow-walk.ts jumpToSquare,
 // resource-tools.ts, ar-ws-lunar-phenomenon.ts, ar-ws-transposition.ts).
@@ -23,9 +24,8 @@
 //
 // With no board, or no token of the holder's on it, the server names nobody
 // and the card is what it was: aimed at nothing, the move left to the GM. So
-// is a card that must name its creature while nobody is in its reach. An
-// ally with no sheet, a pet and a loose object have no chip in the Hand, and
-// stay a typed request.
+// is a card that must name its creature while nobody is in its reach. A pet
+// and a loose object have no chip in the Hand, and stay a typed request.
 //
 // Pure. Read by hand-subclass.ts (an authored spend's card) and
 // hand-spells.ts (a counter's card); the rows are srd/paid-move-rows.ts.

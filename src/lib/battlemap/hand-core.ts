@@ -184,9 +184,10 @@ export type HandCard = {
   // names them (the creature an unarmed strike just hit): the aim bar offers
   // these and no others.
   aimAmong?: string[];
-  // A feature that moves another creature, played on a live board: the
-  // characters it reaches now, and what the card must carry before it goes
-  // (hand-paid-move.ts). The aim bar offers these characters and no others.
+  // A feature that moves another creature, played on a live board: those it
+  // reaches now (characters, and allies on a stat block), and what the card
+  // must carry before it goes (hand-paid-move.ts). The aim bar offers these
+  // and no others.
   // `when`: the one option of the card's pick the move belongs to; with
   // another option picked the card goes as it always did.
   moves?: { needs: "both" | "square" | "either"; among: string[]; when?: string };

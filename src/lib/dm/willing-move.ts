@@ -132,8 +132,10 @@ export function beyondFeature(campaignId: string, spender: CharacterSheet, other
 // cannot disagree. Empty with no board, or no token of the spender's on it:
 // the card is then what it was, and the move is the GM's to make.
 //
-// Characters only: the Hand has a chip for nobody else. An ally with no sheet
-// and a pet stay on the typed route (namedToMove, move_token).
+// Characters, and the creatures on a stat block that fight beside them (an NPC
+// ally, one a Dominate spell holds), whom the spend takes by enemyId. One the
+// GM keeps off the board is not named. A pet has neither a sheet nor an
+// enemyId, so it stays on the typed route (namedToMove, move_token).
 export function movableNow(campaignId: string, spender: CharacterSheet): Record<string, string[]> {
   const rows = paidMoveRows(spender);
   const board = rows.length ? getActiveBoard(campaignId) : null;
@@ -142,10 +144,13 @@ export function movableNow(campaignId: string, spender: CharacterSheet): Record<
     return {};
   }
   const others = listTokens(map.id)
-    .filter((token) => token.kind === "pc" && token.refId !== spender.id)
-    .flatMap((token) => getSheetById(token.refId) ?? [])
-    .filter((sheet) => !unwillingBecause(campaignId, spender, "sheet", sheet.id));
-  return Object.fromEntries(rows.map((row) => [row.key, others.filter((sheet) => !beyondFeature(campaignId, spender, sheet, row.key, row)).map((sheet) => sheet.id)]));
+    .filter((token) => (token.kind === "pc" && token.refId !== spender.id) || (token.kind === "enemy" && !token.hidden))
+    .filter((token) => !unwillingBecause(campaignId, spender, token.kind === "enemy" ? "enemy" : "sheet", token.refId))
+    .flatMap((token): Looker[] => {
+      const other = token.kind === "enemy" ? getEnemy(token.refId) : getSheetById(token.refId);
+      return other ? [other] : [];
+    });
+  return Object.fromEntries(rows.map((row) => [row.key, others.filter((other) => !beyondFeature(campaignId, spender, other, row.key, row)).map((other) => other.id)]));
 }
 
 // The table's own furniture (src/lib/battlemap/types.ts): no stat block, no

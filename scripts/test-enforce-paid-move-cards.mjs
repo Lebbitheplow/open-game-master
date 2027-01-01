@@ -26,7 +26,7 @@ const { ownSquareFacts } = await import("../src/lib/battlemap/view-tactics.ts");
 const { featureCredits } = await import("../src/lib/dm/feature-teleport.ts");
 const { paidMoveKey } = await import("../src/lib/srd/paid-move-rows.ts");
 const { saveEncounter, setEncounterAway, setEncounterSides } = await import("../src/lib/db/encounters.ts");
-const { deleteToken } = await import("../src/lib/db/battle-maps.ts");
+const { deleteToken, setTokenHidden } = await import("../src/lib/db/battle-maps.ts");
 const { saveZones } = await import("../src/lib/dm/zone-store.ts");
 const { invokeAsAi } = await import("./lib/enforce-spell-kit.mjs");
 
@@ -288,6 +288,23 @@ await test("Misty Wanderer: the card picks the ranger's square and may pick who 
   const typed = await world.invoke("use_resource", { characterId: wanderer.id, resource: "Misty Wanderer", targetCharacterId: near.id });
   assert.equal(typed.ok, true, typed.error);
   assert.equal(featureCredits(wanderer.id, "Misty Wanderer").length, 2);
+});
+
+await test("An ally on a stat block (an NPC at the party's side, a dominated creature) is offered and moved by its card; a foe and one the GM keeps off the board are not.", async () => {
+  const { statBlockTargets } = await import("../src/app/campaigns/[campaignId]/handTargets.ts");
+  const foe = await stage(psi, [9, 5]);
+  const row = { ...pools(psi), rows: statBlockTargets([{ ...foe, name: foe.displayName }]) };
+  const card = () => hand(psi).find((entry) => entry.name === "Telekinetic Movement");
+  const chips = () => cardTargets(card(), row).map((target) => target.id);
+  assert.deepEqual(chips(), [near.id], "a foe was offered");
+  setEncounterSides(world.encounter().id, { [foe.id]: "party" });
+  assert.deepEqual(chips(), [near.id, foe.id]);
+  const { call, out } = await play(psi, card(), { aim: row.rows[0], area: square(8, 8) });
+  assert.deepEqual(call.args, { characterId: psi.id, resource: "Telekinetic Movement", targetEnemyId: foe.id, x: 8, y: 8 });
+  assert.equal(out.ok, true, out.error);
+  assert.deepEqual(at(foe), [8, 8]);
+  setTokenHidden(kit.token(foe.id).id, true);
+  assert.deepEqual(chips(), [near.id], "a creature off the players' board was offered");
 });
 
 await test("A card is refused where move_token is: nothing teleports into or out of a Grounding Rig's area, and nothing is spent.", async () => {
