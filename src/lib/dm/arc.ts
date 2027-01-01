@@ -129,6 +129,7 @@ import {
   villainFace,
   villainProblems,
   villainStep,
+  withFace,
   type MainQuest,
   type Villain,
 } from "@/lib/dm/main-quest-logic";
@@ -586,6 +587,10 @@ async function sagaFromPlan(
     }
   }
   const kept = plan;
+  if (kept.villain) {
+    kept.villain = withFace(kept.villain, kept.finaleBoss);
+    kept.record = { ...kept.record, villain: kept.villain };
+  }
   const villain = part?.villain ?? kept.villain;
   const facts = planFacts(campaignId, { plan: { sketches: kept.sketches, finaleBoss: kept.finaleBoss, villain, mainQuest: part?.quest }, act: 1 });
   // A part's own enemy is in every act of it: only a sign of the villain
@@ -1351,10 +1356,10 @@ function villainLines(arc: StoryArc): string {
   if (!arc.villain) {
     return "";
   }
-  const step = villainStep(arc);
+  const step = villainStep(arc, arcExhausted(arc) ? arc.acts + 1 : undefined);
   return [
     arc.mainQuest ? renderMainQuest(arc.mainQuest, arc.villain) : renderVillain(arc.villain),
-    step ? `Under way during the act you write: ${step}. The party meets what comes of it, whether or not they know whose doing it is.` : "",
+    step ? `Under way during the act you write: ${step}. It reaches this act's place: in one beat the party sees or feels what it does there, and somebody says whose doing it is, by name.` : "",
   ]
     .filter(Boolean)
     .join("\n");

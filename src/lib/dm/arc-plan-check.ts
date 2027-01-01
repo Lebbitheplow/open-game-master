@@ -2,6 +2,7 @@ import { containsPhrase, namesPattern, textKey } from "../language/text-logic.ts
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { stems } from "../language/language.ts";
 import { foeIsBoss, MAX_WAYPOINTS_PER_BEAT, nameTerms, seatBossFight, type ArcBeat, type StoryArc, type Waypoint } from "./arc-logic.ts";
+import { STEP_RULE } from "./main-quest-logic.ts";
 import { head } from "./person-name-logic.ts";
 import { keptOnStage, keptPerson, type KeptPerson, type PlannedMoment } from "./plan-people-logic.ts";
 import { lexicalMatch } from "./waypoint-logic.ts";
@@ -205,7 +206,7 @@ const ONE_FIGHT_ACT =
 
 // What a planner is asked to do better and is not held to: a plan that leaves
 // it out is still a plan.
-const ASKED_ONLY: readonly string[] = [];
+const ASKED_ONLY: readonly string[] = [STEP_RULE];
 
 const hasFight = (beats: readonly PlannedBeat[], facts: PlanFacts) => beats.some((beat) => beat.waypoints?.some((waypoint) => waypoint.kind === "fight" && !neverLands(stepFault(waypoint, facts))));
 

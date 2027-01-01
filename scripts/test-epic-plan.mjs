@@ -13,6 +13,7 @@ const { renderArcPrompt, normalizeStoryArc } = await import("../src/lib/dm/arc-l
 const { actPlanProblems, betterDraft, planWeight, repairPlannedBeats, stepFault, withActDanger, withoutKept } = await import("../src/lib/dm/arc-plan-check.ts");
 const { callsPerson, samePerson } = await import("../src/lib/dm/person-name-logic.ts");
 const { keptOnStage, keptPeople } = await import("../src/lib/dm/plan-people-logic.ts");
+const { parseQuestOutline, questOutlineProblems, villainProblems, villainStep, withFace } = await import("../src/lib/dm/main-quest-logic.ts");
 const { keptForNote, keptMark } = await import("../src/lib/dm/arc-secrets-logic.ts");
 
 const ok = (what) => console.log(`ok  ${what}`);
@@ -178,6 +179,73 @@ const arcOf = (more = {}) =>
   const alone = { ...thin, cast: [], villain: undefined };
   assert.equal(withActDanger(alone, facts({ kept }), 1, 2), alone);
   ok("an act a fight short gets one against an enemy the plan already has");
+}
+
+// ---- #30: the villain is somebody, and does things somewhere -------------------------------
+{
+  // The outline of the run as it was written and kept.
+  const outlineOf = (villain = {}) =>
+    parseQuestOutline(
+      JSON.stringify({
+        title: "The Chart and the Tide",
+        premise: "Every spring the charts have begun to lie.",
+        stakes: "War over the vanished places.",
+        villain: {
+          name: "The Tide-Singers of Eelpie",
+          kind: "group",
+          face: "",
+          goal: "Enforce the old rule",
+          reason: "The sea remembers what is asked of it",
+          steps: [
+            "Gullsay has chosen to hide; the island will not return until Dorrit's own wish changes.",
+            "The tide-notations Muriella carries are the key to the rule.",
+            "Each harbourmaster who tries to force the island's return will fail.",
+            "When the Houses meet to declare war, more will be lost to the sea that Gullsay chose.",
+          ],
+          successor: "Muriella Lightfoot",
+          ...villain,
+        },
+        parts: [
+          { title: "The Ferry to Candlewick", place: "The night ferry crossing and Candlewick harbour", goal: "Find out what vanished", boss: boss("Harbourmaster Teague") },
+          { title: "The Feast of the Keel", place: "Saltmere, during its spring festival", goal: "Understand the burning", boss: boss("The Salt-Singers of Threepenny") },
+          { title: "Amberley Stair", place: "The carved cliff-steps above the northern sea", goal: "Get her to come down", boss: boss("The Keeper of the Narrows", "", "monstrosity") },
+          { title: "The Island That Asked", place: "The waters around Eelpie and the threshold where Gullsay surfaces", goal: "Ask it to return", boss: boss("Muriella Lightfoot") },
+        ],
+        finale: "The Tide-Singers demand that the island stay hidden.",
+        finaleBoss: boss("Muriella Lightfoot"),
+      }),
+      [5, 5, 5, 4],
+    );
+  const written = outlineOf();
+  const problems = questOutlineProblems(written, 4);
+  assert.equal(problems.length, 2, problems.join(" | "));
+  assert.match(problems[0], /is a group with nobody at its head/);
+  assert.match(problems[1], /^No step of the villain's plan happens in "The night ferry crossing and Candlewick harbour", "Saltmere, during its spring festival", "The carved cliff-steps above the northern sea"\. A step is one thing/);
+  // Written as it is now asked for.
+  const deeds = ["The singers of Eelpie buy the charts out of Candlewick harbour", "They burn the last chart-ship at Saltmere", "They cut the carved cliff-steps above the northern sea", "They sing Gullsay under for good"];
+  assert.deepEqual(questOutlineProblems(outlineOf({ face: "Mother Ysolde Reed", steps: deeds }), 4), []);
+  assert.equal(planWeight([problems[1]]), 1, "a step without a place is asked about, and costs no better plan");
+
+  // Nobody at its head after the second ask: the plan's own people.
+  const led = withFace(written.villain, written.quest.finaleBoss);
+  assert.deepEqual([led.face, led.successor], ["Muriella Lightfoot", undefined], "whom the quest ends on, who cannot follow themselves");
+  assert.equal(withFace(written.villain, boss("The Tide-Singers of Eelpie")).face, "Muriella Lightfoot", "else whoever was to follow");
+  assert.equal(withFace({ ...written.villain, successor: undefined }, null).face, undefined, "and nobody is invented");
+  const person = { name: "Queen Maelis", kind: "person", goal: "a", reason: "b", steps: [] };
+  assert.equal(withFace(person, boss("Sexton Grale")), person);
+
+  // A single saga is held to its acts' places, each step to any of them.
+  const acts = [{ boss: null, place: "Candlewick" }, { boss: null, place: "Threepenny" }, { boss: null, place: "Saltmere" }];
+  const saga = { finale: "Queen Maelis falls.", finaleBoss: null, sketches: acts };
+  assert.deepEqual(villainProblems({ ...person, steps: ["Threepenny's wells are fouled", "Candlewick's gates are shut"] }, saga), []);
+  assert.match(villainProblems({ ...person, steps: ["Threepenny's wells are fouled", "Her anger grows"] }, saga)[0], /happens where an act is set: "Her anger grows"\. A step is/);
+  // The step the GM is shown is the one where the story is.
+  const arc = arcOf({ mainQuest: undefined, villain: { ...person, steps: ["The quay of the night ferry crossing is watched", "The poor quarter is shut off"] }, antagonist: "Queen Maelis, who wants the crown" });
+  assert.match(villainStep(arc), /^The quay/);
+  assert.match(villainStep(arc, 3), /^The poor quarter/);
+  assert.match(villainStep(arc, 4), /^The poor quarter/, "where no step names the act's place, they are spread over the acts");
+  assert.deepEqual(villainProblems({ ...person, steps: ["井戸に毒を入れる", "門を閉じる"] }, { ...saga, sketches: [{ boss: null }] }), [], "a plan that names no places is not asked for them");
+  ok("a villain is somebody who can be met, and their plan happens where the party will be");
 }
 
 console.log("\nAll epic plan checks passed.");

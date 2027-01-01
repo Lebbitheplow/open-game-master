@@ -10,6 +10,7 @@ import {
   questRevisionProblems,
   questSizes,
   renderMainQuest,
+  withFace,
   type MainQuest,
   type QuestOutline,
   type QuestRevision,
@@ -32,7 +33,7 @@ export type AskPlanner = <Plan>(
 export const VILLAIN_SHAPE = `{"name": string, "kind": "person"|"group", "face": string, "goal": string, "reason": string, "steps": string[], "successor": string}`;
 
 // Every plan that is not one part of a longer one names its villain by this.
-export const VILLAIN_RULE = `villain: who is behind the story's trouble, the same one from its first act to its finale. kind is "person", or "group" for a faction, a cult, a court, a company. face is the one person who leads a group and is met at the end; leave it empty for a person. When a faction of this world already fits, the villain is that faction under its exact name, not a new one like it, and when the premise says whose doing the trouble is, the villain is them. goal is what they want, and reason is why, as they would say it themselves. steps is their plan: 3 or 4 steps in order, each something that happens in the world whether or not the party is there. successor is a named lieutenant who would carry the plan on if they fell early. The finale is won against the villain, or against something they caused, by name. The villain is null only when the premise rules a villain out.`;
+export const VILLAIN_RULE = `villain: who is behind the story's trouble, the same one from its first act to its finale. kind is "person", or "group" for a faction, a cult, a court, a company. face is the one person who leads a group, by name: a group always has one, whom the party hears of and can meet in the end; leave it empty for a person. When a faction of this world already fits, the villain is that faction under its exact name, not a new one like it, and when the premise says whose doing the trouble is, the villain is them. goal is what they want, and reason is why, as they would say it themselves. steps is their plan: 3 or 4 steps in order, each one thing their people do in a place the plan names, so that whoever comes there sees or feels it; never a rule, a secret or a wish. successor is a named lieutenant who would carry the plan on if they fell early. The finale is won against the villain, or against something they caused, by name. The villain is null only when the premise rules a villain out.`;
 
 const PART_SHAPE = `{"title": string, "place": string, "goal": string, "boss": {"name": string, "detail": string, "kind": string}|null}`;
 
@@ -43,7 +44,7 @@ const QUEST_SYSTEM = (parts: number) => `You plan the main quest of a very long 
 Reply with ONLY a strict JSON object, no code fences, shaped exactly: {"title": string, "premise": string, "stakes": string, "villain": ${VILLAIN_SHAPE}, "parts": [${PART_SHAPE}], "finale": string, "finaleBoss": {"name": string, "detail": string, "kind": string}|null}
 
 title: a name for the whole campaign's quest, safe to show the players. premise: what is wrong in the world and how the party comes into it. stakes: what is lost if nobody stops it.
-${VILLAIN_RULE} Give one step of the plan for each part.
+${VILLAIN_RULE} Give one step of the plan for each part, set in that part's place.
 parts: exactly ${parts}, in order. ${PART_RULE}
 finale: how the whole quest ends, in its last part. finaleBoss: who is fought there.
 
@@ -78,7 +79,7 @@ export async function plotMainQuest(ask: AskPlanner, campaignId: string, input: 
     parse: (raw) => parseQuestOutline(raw, sizes),
     problems: (outline) => [...questOutlineProblems(outline, sizes.length), ...(input.against?.(outline) ?? [])],
   });
-  return written?.plan ?? null;
+  return written ? { ...written.plan, villain: withFace(written.plan.villain, written.plan.quest.finaleBoss) } : null;
 }
 
 // The parts ahead, written again now that one is over. Null leaves them as
@@ -97,7 +98,7 @@ export async function reviseMainQuest(ask: AskPlanner, campaignId: string, arc: 
     parse: (raw) => parseQuestRevision(raw, ahead),
     problems: (revision) => questRevisionProblems(revision, ahead, input.gone),
   });
-  return written?.plan ?? null;
+  return written ? { ...written.plan, villain: withFace(written.plan.villain, written.plan.finaleBoss) } : null;
 }
 
 // What the planner of one part is told of the quest around it.

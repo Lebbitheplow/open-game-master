@@ -52,7 +52,7 @@ const VILLAIN = {
   face: "",
   goal: "to crown herself over the living and the dead",
   reason: "her own children were left unburied",
-  steps: ["Graves are emptied", "The river towns are sealed", "The bells are silenced", "The crown is raised"],
+  steps: ["The graves of Willowmere are emptied", "The river Tarn is closed to every boat", "The bells of the high cloisters are silenced", "The crown is raised in the barrow city"],
   successor: "Chancellor Orrin",
 };
 const PARTS = [
@@ -199,7 +199,7 @@ const detailOf = (part, act, acts, more = {}) =>
   assert.deepEqual(plannedBossesAhead(arc)[0], { name: "Queen Maelis", act: null, villain: true });
   const render = renderArcForPrompt(arc);
   assert.match(render, /^Main quest: "The Unburied Crown", part 1 of 4: "The Empty Graves", act 1 of 5 planned\.$/m);
-  assert.match(render, /^The villain behind it all: Queen Maelis: .* \| SECRET, their plan now: Graves are emptied$/m);
+  assert.match(render, /^The villain behind it all: Queen Maelis: .* \| SECRET, their plan now: The graves of Willowmere are emptied$/m);
   assert.doesNotMatch(render, /Admiral Voss|Abbess Ineth|high cloisters/, "the parts ahead are not in the GM's prompt");
   assert.deepEqual(keptMark(arc, "Queen Maelis"), { until: "part 4 of the main quest", met: false });
   assert.deepEqual(keptMark(arc, "Admiral Voss"), { until: "part 2 of the main quest", met: false });
@@ -250,7 +250,7 @@ const detailOf = (part, act, acts, more = {}) =>
   const chained = applySagaChain(arc, { ...saga, villain: after.villain, mainQuest: next }, "Grale was beaten.");
   assert.equal(chained.saga.sagaIndex, 2);
   assert.deepEqual(chained.actRecaps.map((recap) => recap.recap), ["You freed Alder."], "what the table was told of the acts behind it stays");
-  assert.equal(quest.villainStep(chained), "The river towns are sealed", "and the villain's plan has moved on");
+  assert.equal(quest.villainStep(chained), "The river Tarn is closed to every boat", "and the villain's plan has moved on");
   ok("a part's end is not the story's: the next begins from what the table did, with the villain or whoever follows them");
 }
 
