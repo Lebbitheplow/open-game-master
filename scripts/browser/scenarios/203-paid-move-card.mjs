@@ -122,14 +122,20 @@ export default {
         await eventually(() => aimBar().count(), { label: `${row}: the aim bar still open after the square` });
       }
       await eventually(async () => !(await commit.isDisabled()), { label: `${row}: the card ready with its picks` });
-      await t.tap(commit);
-      // What the card sent: the creature and the square in one play. The
-      // table's GM is a person, so the play waits for them, and nothing has
-      // moved yet; the move the engine makes of this same play is
-      // scripts/test-enforce-paid-move-cards.mjs.
+      // What the card sends: the creature and the square in one play.
       const sent = new RegExp(`I use [^.]*Bram Near${to ? `[^.]*\\(${to[0]},\\s*${to[1]}\\)` : ""}`);
-      await eventually(() => page.evaluate((source) => new RegExp(source).test(document.body.textContent ?? ""), sent.source), { timeoutMs: 30_000, label: `${row}: the play posted with its creature${to ? ` and (${to})` : ""}` });
-      await eventually(async () => !(await aimBar().count()), { label: `${row}: the aim bar closed after the play` });
+      const words = `its creature${to ? ` and (${to})` : ""}`;
+      check(sent.test((await aimBar().first().textContent()) ?? ""), `${row}: the card says it sends ${words}`);
+      await t.tap(commit);
+      await eventually(async () => !(await aimBar().count()), { timeoutMs: 30_000, label: `${row}: the aim bar closed after the play` });
+      // A player's play is posted, and read once the card and its own words
+      // are gone. The table's GM is a person, so the play waits for them, and
+      // nothing has moved yet; the move the engine makes of this same play is
+      // scripts/test-enforce-paid-move-cards.mjs. A GM's is made at once and
+      // posts no line.
+      if (!runs) {
+        await eventually(() => page.evaluate((source) => new RegExp(source).test(document.body.textContent ?? ""), sent.source), { timeoutMs: 30_000, label: `${row}: the play posted with ${words}` });
+      }
       // A GM's own play waits for nobody: the friend stands on the square.
       const wanted = JSON.stringify(runs ? { ...before, near: to } : before);
       await eventually(async () => JSON.stringify(await where()) === wanted, { label: `${row}: the tokens stand at ${wanted}` });
