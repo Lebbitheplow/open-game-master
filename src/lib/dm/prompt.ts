@@ -410,6 +410,9 @@ export type DmGameState = {
     // Whose land this is and what the region map draws close by (issue 1590,
     // src/lib/db/overworld-here.ts); none while nobody has drawn on it.
     regionLines?: string[];
+    // Where the places the party came from lie, and what is left of a journey
+    // something stopped (ways.ts, stopped-journey.ts); none on most tables.
+    wayLines?: string[];
     // Who rules here, by name (src/lib/world/ruler.ts): absent where nobody
     // has said, and for a ruler the party has not heard of.
     ruledBy?: string;
@@ -1588,7 +1591,7 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
     if (location.realmLine) {
       lines.push(location.realmLine);
     }
-    lines.push(...(location.regionLines ?? []));
+    lines.push(...(location.regionLines ?? []), ...(location.wayLines ?? []));
     if (location.layoutDescription) {
       lines.push(`Layout: ${location.layoutDescription}`);
     }

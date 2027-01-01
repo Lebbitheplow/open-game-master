@@ -2,7 +2,11 @@
 // move_party.
 import { noteMove } from "@/lib/dm/scene-time";
 import { getClock, setArrival, setMarchSetOut, setTravelPace } from "@/lib/db/clock";
-import { filedAtSetOut } from "@/lib/dm/march-place";
+import { arrivedAt, filedAtSetOut } from "@/lib/dm/march-place";
+import { arrivesTooSoon } from "@/lib/dm/stopped-journey";
+import { hoursLeftOut, moveAsked } from "@/lib/dm/ways";
+import { distanceOf } from "@/lib/dm/ways-logic";
+import { describeDuration } from "@/lib/dm/calendar";
 import { HOME_REALM } from "@/lib/realms/realm-logic";
 import { discoverRealm, getRealmByName } from "@/lib/db/realms";
 import { arrivalAllows, crossingNeeded } from "@/lib/dm/realm-travel";
@@ -29,7 +33,7 @@ import {
 import { placeArrival } from "@/lib/db/overworld-arrival";
 import { settleArrival } from "@/lib/db/overworld-here";
 import { filePlace } from "@/lib/dm/place-filing";
-import { normalizeDirection, normalizeDistance } from "@/lib/overworld/places";
+import { normalizeDirection, normalizeDistance, type PlaceDirection } from "@/lib/overworld/places";
 import { sceneHoldsSettlement, villageTerrainOf } from "@/lib/overworld/settlement";
 import { hearNewsOnArrival } from "@/lib/world/news";
 import { sceneIds } from "@/lib/ambience/catalog";
@@ -146,6 +150,12 @@ export function handleLocationCall(
   let cutTo = false;
   // Things lying aboard what the party travels on, carried along.
   let carried = 0;
+  // Hours the way took before and no travel has passed (ways.ts).
+  let untold: { minutes: number; name: string } | null = null;
+  // And the minutes this move takes for it, over a way gone before.
+  let takes = 0;
+  // The way the party came, for where a new place lands on the region map.
+  let way: { direction: PlaceDirection | null; minutes: number } | null = null;
   // Whether the whole party walked in, and from where: peopling a new place
   // and hearing its news wait until the place is filed and has its kind.
   let wholeParty = false;
@@ -196,6 +206,22 @@ export function handleLocationCall(
     if (!byPerson && previous && !cutTo && intoRealm !== here && !arrivalAllows(campaign.id, intoRealm, onRecord?.name ?? name)) {
       return { error: crossingNeeded(campaign.id, onRecord?.name ?? name, intoRealm), refused: "rules" };
     }
+    // Hours that have not passed (stopped-journey.ts, ways.ts): asked once,
+    // before anything is recorded. Not of a cut to the others, of a spell that
+    // carries them, or of a person at the console, who is told of it instead.
+    const offTheClock = previous && previous.id !== onRecord?.id && !cutTo && intoRealm === here && !getClock(campaign.id).passage && args.aboard !== true;
+    if (offTheClock) {
+      // A distance the call names is the storyteller's own word on the way.
+      untold = distance || (byPerson && !onRecord) ? null : hoursLeftOut(campaign.id, previous.id, onRecord ? { id: onRecord.id, text: "" } : { text: `${name} ${partOf} ${layoutDescription ?? ""}` });
+      const tooSoon = byPerson ? null : arrivesTooSoon(campaign.id, onRecord?.name ?? name) ?? (onRecord ? moveAsked(campaign.id, previous.id, onRecord, untold) : null);
+      if (tooSoon) {
+        return tooSoon;
+      }
+      if (onRecord && !byPerson && untold) {
+        takes = untold.minutes;
+        untold = null;
+      }
+    }
     // A new place made in another realm lies there: one a crossing or a
     // spell let the party into by name, or where a spell that lands "in or
     // near" a place (Plane Shift with no circle) lets the GM say where.
@@ -230,9 +256,6 @@ export function handleLocationCall(
     // stealth on a normal-pace march, and two turns stalled). The next
     // travel sets a pace again. Not a cut to the others of a split party,
     // and not a move aboard a vessel still under way.
-    if (movedToNewLocation && getClock(campaign.id).setOut) {
-      setMarchSetOut(campaign.id, null);
-    }
     if (movedToNewLocation && previous && !cutTo && args.aboard !== true && getClock(campaign.id).travelPace) {
       setTravelPace(campaign.id, null);
     }
@@ -277,9 +300,13 @@ export function handleLocationCall(
       noteWalk(campaign.id, previous.name);
       // The walk takes its time (scene-time.ts): not a step below decks of a
       // vessel under way, whose hours are the journey's.
-      if (args.aboard !== true) {
-        noteMove(campaign, { from: previous, to: location, partOf, distance, byPerson });
+      const walked = args.aboard !== true ? noteMove(campaign, { from: previous, to: location, partOf, distance, byPerson, known: takes }) : 0;
+      if (!move?.outcome.stayed.length && previous.realmId === location.realmId) {
+        way = arrivedAt(campaign.id, previous.id, location.id, direction, walked);
       }
+    }
+    if (movedToNewLocation && getClock(campaign.id).setOut) {
+      setMarchSetOut(campaign.id, null);
     }
   } else {
     previousLayout = getCurrentLocation(campaign.id)?.layoutDescription ?? "";
@@ -309,7 +336,7 @@ export function handleLocationCall(
     publishPersisted(campaign.id, "location_updated", { location: filed.parentMade });
   }
   if (madeIds.length) {
-    placeArrival(campaign.id, { locationId: location.id, fromId: setOutFrom, newIds: madeIds, direction, distance });
+    placeArrival(campaign.id, { locationId: location.id, fromId: setOutFrom, newIds: madeIds, direction: direction ?? way?.direction ?? null, distance: distance ?? (way?.direction && way.minutes ? distanceOf(way.minutes) : null) });
   }
   // After the place has its spot. A scene cut to the rest of a split party
   // walked nobody over a border, and a step below decks leaves the ship where
@@ -400,6 +427,8 @@ export function handleLocationCall(
       (carried ? ` ${carried} thing(s) lying aboard came along and lie here now.` : "") +
       (split ? ` ${split}` : "") +
       (oneScene ? ` ${oneScene}` : "") +
+      (takes ? ` The way here takes about ${describeDuration(takes)}, as it did before: the clock moves on by it as this reply ends, so tell the hours too.` : "") +
+      (untold ? ` ${untold.name} was about ${describeDuration(untold.minutes)} from where they were, and the clock has not moved for it: if this is there, ${byPerson ? "move the clock for the way" : "call travel for the way before you tell of it"}.` : "") +
       (seenHere.length ? ` What has become of this place since they knew it, for them to see: ${seenHere.join(" ")}` : "") +
       (heardNews.length ? ` Word the party hears here (the table has read it; let the people of the place speak of it, without reading it out again): ${heardNews.join(" ")}` : "") +
       sceneNote,

@@ -56,6 +56,8 @@ import { placeTree } from "@/lib/overworld/places";
 import { placeStateLinesFor } from "@/lib/world/place-changes";
 import { narratorKeepsPromptStart, narratorKeepsTableSlot } from "@/lib/dm/turn-warmup";
 import { regionLinesFor } from "@/lib/db/overworld-here";
+import { wayLines } from "@/lib/dm/ways";
+import { stoppedJourneyLine } from "@/lib/dm/stopped-journey";
 import { namedRulesBlock } from "@/lib/dm/named-rules";
 import { rulerNameHere } from "@/lib/world/ruler";
 import { npcRosterForPrompt } from "@/lib/dm/social-tools";
@@ -271,6 +273,7 @@ export function turnPromptState(campaign: Campaign, history: CampaignMessage[], 
           partOf: currentPartOf,
           ...(scope !== null ? { realmLine: realmLineFor(campaignId, scope) } : {}),
           regionLines: regionLinesFor(campaignId),
+          wayLines: [...wayLines(campaignId, currentLocation.id), ...[stoppedJourneyLine(campaignId)].filter((line): line is string => line !== null)],
           ...(ruledBy ? { ruledBy } : {}),
           // What has happened here and where the routes lead (the living
           // world): only places that have a state, so most tables send none.

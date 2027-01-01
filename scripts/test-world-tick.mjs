@@ -358,12 +358,13 @@ test("a rest, a journey or a wait rolls each four-hour stretch for something fin
   assert.equal(disturbedAfter({ index: 0, stretches: 3, minutes: 480, step: 60, rng: always }), 60);
   assert.equal(disturbedAfter({ index: 2, stretches: 3, minutes: 480, step: 60, rng: never }), 420);
   assert.equal(disturbedAfter({ index: 0, stretches: 1, minutes: 60, step: 10, rng: () => 0.5 }), 30, "an hour's rest is broken in its hour");
-  const night = disturbanceNote("rest", "2 hours", "6 hours");
-  assert.match(night, /While the party rested, something found them after 2 hours, and the clock stopped there/);
+  const night = disturbanceNote("rest", "2 hours", "6 hours", "a thief at their packs");
+  assert.match(night, /While the party rested, something found them after 2 hours, and the clock stopped there: a thief at their packs\./);
+  assert.match(night, /tell in a sentence how it passes them by; never leave it out/);
   assert.match(night, /kept watch/);
   assert.match(night, /start_encounter only if violence/);
   assert.match(night, /Nobody has the rest's benefits yet: 6 hours of it are left/);
-  const road = disturbanceNote("journey", "8 hours", null);
+  const road = disturbanceNote("journey", "8 hours", null, "riders coming up fast from behind");
   assert.match(road, /On the road, something found the party as those 8 hours ended/);
   assert.doesNotMatch(road, /benefits/, "only a rest talks of the rest");
   // The roll is d1000 under the pace's permille, per stretch.

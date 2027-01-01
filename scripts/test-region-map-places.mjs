@@ -242,7 +242,7 @@ await test("The DM files an area under a bigger place from the Map tab, lifts it
 
 await test("The DM's own filing stands: the model's partOf does not overturn a place the DM called a place of its own", async () => {
   await ai.invoke("move_party", { ...quiet, name: "Thornhollow" });
-  const moved = await ai.invoke("move_party", { ...quiet, name: "Briarwatch Tower", partOf: "Thornhollow" });
+  const moved = await ai.invoke("move_party", { ...quiet, name: "Briarwatch Tower", partOf: "Thornhollow", distance: "half a day" });
   assert.equal(moved.ok, true, moved.error);
   assert.match(moved.result.note, /partOf was not applied: Briarwatch Tower is already a place of its own/);
   assert.equal(named("Briarwatch Tower").parentName, "");
