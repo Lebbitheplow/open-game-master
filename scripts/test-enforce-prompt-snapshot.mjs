@@ -708,12 +708,13 @@ await test("A turn that starts while its own read-ahead is in flight does not st
   assert.ok(ahead && ahead.messages.length > 3, "no prefix was being read ahead: the fixture proves nothing");
   const warming = globalThis.__odmTurnWarmups.get(table.campaignId);
   assert.ok(warming, "the read-ahead is not in flight");
-  // The player answers. The parting reader is asked first, and held long
-  // enough for the read-ahead's watch to have looked several times.
+  // The player answers, and speaks of parting, or the reader is never asked
+  // (parting-words.ts). It is asked first, and held long enough for the
+  // read-ahead's watch to have looked several times.
   const parting = two.holdParting();
   two.parting([]);
   two.script([reply({ text: "Brom wades in to the knee." })]);
-  const turn = two.turn(table, "I wade in, slowly.", brom.id, brom.userId);
+  const turn = two.turn(table, "I go across alone.", brom.id, brom.userId);
   await parting.reached;
   await new Promise((resolve) => setTimeout(resolve, 900));
   assert.equal(warming.control.controller.signal.aborted, false, "the turn's own parting read stopped its read-ahead");

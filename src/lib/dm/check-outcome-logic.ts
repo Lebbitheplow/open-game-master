@@ -80,6 +80,11 @@ const HIT: Partial<Record<CheckFamily, string>> = {
   read: "A success: they read this person. State outright what the person wants, fears or keeps back, not that something is off.",
 };
 
+// A miss is the miss of one deed. Vesper cast Message to the roof and crept up
+// to the door, and the Stealth that failed took the whisper with it: "it never
+// leaves her lips" (full epic run 2027-01-01, B21).
+const ONLY_THIS = "Only what was rolled for failed: a spell cast, a word spoken and anything else their post did still happens.";
+
 // A group that failed its swim "coughed once" and went on unharmed (F57).
 const GROUP_MISS = `A failed group check costs the group something now: harm, exhaustion, time or gear lost, or a worse place to stand on the far side. Name that price once and ${PRICE}. They may still get where they were going, not unscathed.`;
 
@@ -126,7 +131,7 @@ export function outcomeMeans(input: {
   if (missGetsThrough(input.missesBefore, input.guardsBeat)) {
     return `${through(family)}${input.missesBefore >= 2 ? ` This is miss ${input.missesBefore + 1} at the same question: it is not rolled again.` : ""}`;
   }
-  const miss = input.group && family === "deed" ? GROUP_MISS : MISS[family];
+  const miss = family === "deed" ? `${input.group ? GROUP_MISS : MISS.deed} ${ONLY_THIS}` : MISS[family];
   if (input.missesBefore === 1) {
     return `${miss} This is the second miss at the same question: do not ask for the same check again unless something has changed. Offer another way.`;
   }

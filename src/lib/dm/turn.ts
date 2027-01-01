@@ -162,7 +162,7 @@ import { noteUnstartedFight, settleFightTold } from "@/lib/dm/fight-told";
 import { UNWRITTEN, type SpokenWords } from "@/lib/language/spoken-logic";
 import { lostBrackets, sealedStream, sealTakes, withOpenQuotes } from "@/lib/language/spoken-words";
 import { mostlyEnglishNarration, textKey } from "@/lib/language/text-logic";
-import { partingOwed, readParting, sceneCutDue, sceneHistory } from "@/lib/dm/party-split";
+import { partingOwed, readParting, readPartingAtEnd, readPartingForMove, sceneCutDue, sceneHistory } from "@/lib/dm/party-split";
 import { rejoinIfSaid } from "@/lib/dm/party-rejoin";
 import { noteUnrecordedDeeds } from "@/lib/dm/deed-claims";
 import { recordDeclaredDeeds, settleStoryMoves } from "@/lib/dm/story-moves-settle";
@@ -1601,6 +1601,11 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       ...salvage.calls,
     ];
     const replyRead = !finalCall && Boolean(salvage.text.trim()) && !structuredCalls.some(resolvesOutcome);
+    // A parting the players may have spoken of and nobody was asked about:
+    // read here, with the passage written, where the server may owe its move.
+    if (salvage.text.trim() && !inEncounter && !movedParty(turn.conversation, structuredCalls)) {
+      await readPartingAtEnd(campaign);
+    }
     // Where the map has the party, while an arrival told with no move can
     // still be sent back to move_party: nothing moved them this turn (or
     // moves them in this reply), the players' own parting is not owed a move
@@ -1901,6 +1906,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       campaign.gameSettings.mapsEnabled &&
       imageProducerReady(campaign.settings) &&
       (await imagesAvailable(campaign.settings));
+    await readPartingForMove(campaign, locationCalls.filter((toolCall) => toolCall.name === "move_party").map((toolCall) => argsObject(toolCall.rawArguments)));
     // A move sent after a call the engine carries out runs in its place in
     // the order sent, not ahead of it (arc run 2026-12-26). "Ilvane buys her
     // ink" came before the move that took two others across the row, and the

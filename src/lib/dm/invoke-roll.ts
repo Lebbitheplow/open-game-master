@@ -46,6 +46,7 @@ import { nameList } from "@/lib/dm/party-split-logic";
 import { fieldsTaken } from "@/lib/dm/roll-fields";
 import { takenNote } from "@/lib/dm/roll-fields-logic";
 import { lightHangsOnSense, senseInLight, senseTaken } from "@/lib/dm/notice-logic";
+import { otherSense } from "@/lib/dm/light-words";
 import { lightOffers, rollerLight } from "@/lib/dm/place-light";
 import { dimLightSpares } from "@/lib/dm/dim-sight";
 import { findSkill } from "@/lib/srd";
@@ -541,8 +542,9 @@ export function handleRequestRoll(
     // The light answers it, and the result says what was taken
     // (notice-logic.ts senseInLight).
     if (args.kind === "skill_check" && args.by === undefined && lightHangsOnSense(light, skillRow?.id, Boolean(dimLightSpares(sheet)))) {
-      args = { ...args, by: senseInLight(light) };
-      kept.senseNote = `${senseTaken(sheet.name, light)}${light === "dark" ? lightOffers(campaignId, sheet) : ""}`;
+      const sense = senseInLight(light, campaign.gameSettings.tableLanguage === "english" ? otherSense(args.reason ?? "") : null);
+      args = { ...args, by: sense };
+      kept.senseNote = `${senseTaken(sheet.name, light, sense)}${light === "dark" ? lightOffers(campaignId, sheet) : ""}`;
     }
   }
   const resolved = resolveRollExpression(args, sheet, extras);

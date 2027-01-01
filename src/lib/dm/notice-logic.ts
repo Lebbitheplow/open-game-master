@@ -112,8 +112,14 @@ const SETTLED_SCENES: ReadonlySet<string> = new Set(["town", "city", "market", "
 const ENGLISH_LEFT_DARK = /\b(abandoned|derelict|deserted|ruined|drowned|flooded|sunken)\b/i;
 const ENGLISH_UNLIT = /\b(unlit|lightless|pitch[- ]?black|pitch[- ]?dark|no light|without (?:a )?light|in (?:total |utter |complete )?darkness)\b/i;
 
+// Or shut up with nobody in it, where the layout has no light: the heroes read
+// the desks and ledgers of a custom-house nailed shut from within as if its
+// lamps burned (full epic run 2027-01-01, #26).
+const ENGLISH_SHUT_UP = /\b(?:nailed|boarded) (?:shut|up|over)\b|\bno (?:lamp|lantern|torch|candle|fire)s? (?:burns?|(?:is|are) lit)\b/i;
+
 function saidUnlit(place: PlaceRead | null | undefined, language?: TableLanguage): boolean {
-  return language === "english" && Boolean(place) && (ENGLISH_LEFT_DARK.test(place?.name ?? "") || ENGLISH_UNLIT.test(place?.description ?? ""));
+  const layout = place?.description ?? "";
+  return language === "english" && Boolean(place) && (ENGLISH_LEFT_DARK.test(place?.name ?? "") || ENGLISH_UNLIT.test(layout) || (ENGLISH_SHUT_UP.test(layout) && !lightTold(layout, language)));
 }
 
 // What the end of a place's name says it is, where its sound says otherwise:
@@ -173,6 +179,29 @@ export function lightTold(passage: string, language?: TableLanguage): boolean {
     return false;
   }
   return passage.split(/(?<=[.!?;])\s+/).reduce((lit, sentence) => (ENGLISH_LIGHT_GONE.test(sentence) ? false : lit || ENGLISH_LIGHT_TOLD.test(sentence) || ENGLISH_LIT.test(sentence)), false);
+}
+
+// The dark the GM's own last passage told, where no later sentence of it has a
+// light: "Just then the lantern goes out, and everyone aboard stands in the
+// dark", "No lamp burns anywhere". The server read a ferry cabin by day and a
+// shut custom-house as lit, so the storyteller was not told who can see there:
+// two heroes with darkvision stood as blind as the rest, and one without it
+// read the desks and ledgers of a black room (full epic run 2027-01-01).
+const ENGLISH_DARK_TOLD = new RegExp(
+  `\\b(?:everyone|everybody|you all|all of you|the (?:whole )?party)\\b[^.;]{0,40}\\bin the (?:dark|darkness|black)(?=\\s*(?:[.,;!?]|$|with\\b|and\\b))|\\bno (?:${LIGHT_WORDS}) (?:(?:burns?|shines?|is lit|are lit) )?(?:anywhere|inside|in here|below)\\b|\\b(?:it is|it's|(?:room|hall|cellar|cabin|chamber|hold|passage|tunnel|corridor|house|place) is|(?:room|hall|cellar|cabin|chamber|hold|passage|tunnel|corridor|house|place) (?:goes|falls)) (?:now |all )?pitch[- ]?(?:black|dark)\\b`,
+  "i",
+);
+
+// A light that is not theirs: "the lamp has turned away", a lantern across the
+// water.
+const ENGLISH_LIGHT_ELSEWHERE = /\bturn(?:s|ed|ing)? away\b|\b(?:outside|distant|far off|across the|on the quay|no longer)\b/i;
+
+export function darkTold(passage: string, language?: TableLanguage): boolean {
+  if (language !== "english") {
+    return false;
+  }
+  const lights = (sentence: string) => !ENGLISH_LIGHT_GONE.test(sentence) && !ENGLISH_LIGHT_ELSEWHERE.test(sentence) && (ENGLISH_LIGHT_TOLD.test(sentence) || ENGLISH_LIT.test(sentence));
+  return passage.split(/(?<=[.!?;])\s+/).reduce((dark, sentence) => (ENGLISH_DARK_TOLD.test(sentence) ? true : dark && !lights(sentence)), false);
 }
 
 // The place off the board, as its scene, its prepared map and (at an English
@@ -269,11 +298,31 @@ export function skyWords(over: SkyOver | null | undefined, sun: SunLight, weathe
   }${weather ? ` ${weather} The server enforces it: Perception, sight, ranged attacks and travel already account for the sky; narrate it, never restate the numbers.` : ""}`;
 }
 
-// Said beside that line while somebody sees nothing where they stand
-// (place-light.ts heroesInTheDark), so the passage is written to it and not
-// taken back by the first check.
-export function inTheDarkWords(names: readonly string[]): string {
-  return names.length ? ` Nothing is lit here: ${names.join(", ")} ${names.length === 1 ? "sees" : "see"} nothing. Give them only what they hear, smell and touch, or light it first (use_item on a torch or lantern).` : "";
+// Who sees what in a place where nothing is lit (place-light.ts
+// sightInTheDark): those who see nothing, those who see by darkvision and how
+// far, and those the dark does not touch (Devil's Sight, truesight).
+export type DarkSight = { blind: string[]; darkvision: { name: string; feet: number }[]; clear: string[] };
+
+const namesOf = (names: readonly string[]) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
+
+// Said beside that line while nothing is lit where they stand, so the passage
+// is written to it and not taken back by the first check. Who sees is said as
+// well as who does not: told only of the blind, or of nobody, the storyteller
+// had a whole ferry grope about, two heroes with darkvision among them (full
+// epic run 2027-01-01). SRD 5.1, Darkvision: darkness within its reach is dim
+// light, and "can't discern color in darkness, only shades of gray".
+export function inTheDarkWords(sight: DarkSight | null | undefined): string {
+  if (!sight || sight.blind.length + sight.darkvision.length + sight.clear.length === 0) {
+    return "";
+  }
+  const reaches = [...new Set(sight.darkvision.map((entry) => entry.feet))].sort((a, b) => b - a);
+  const seers = reaches.map((feet) => {
+    const names = sight.darkvision.filter((entry) => entry.feet === feet).map((entry) => entry.name);
+    return `${namesOf(names)} ${names.length === 1 ? "sees" : "see"} ${feet} feet by darkvision, as in dim light and only in shades of grey`;
+  });
+  const clear = sight.clear.length ? [`${namesOf(sight.clear)} ${sight.clear.length === 1 ? "sees" : "see"} as by day`] : [];
+  const blind = sight.blind.length ? [`${namesOf(sight.blind)} ${sight.blind.length === 1 ? "sees" : "see"} nothing`] : [];
+  return ` Nothing is lit here: ${[...clear, ...seers, ...blind].join("; ")}.${sight.blind.length ? ` Give ${namesOf(sight.blind)} only what they hear, smell and touch, or light it first (use_item on a torch or lantern).` : ""}`;
 }
 
 // The light a character sees by: their own lit torch or lantern brightens
@@ -304,12 +353,21 @@ export function lightHangsOnSense(light: Light | null | undefined, skill: string
 // campaign, for a question the light answers by itself (arc run 2026-12-28,
 // #76): in dim light the roller looks, with the disadvantage that costs; in
 // darkness they see nothing, and hear and feel their way.
-export function senseInLight(light: Light | null | undefined): "sight" | "hearing" {
-  return light === "dark" ? "hearing" : "sight";
+//
+// `named`: a sense beside sight that the check's own reason names
+// (light-words.ts otherSense). Light matters to sight alone, so a check made by
+// ear or by touch is no check by sight in dim light either: under a boat,
+// "feel which way the current pulls and listen for bells" was rolled at
+// disadvantage for the dark water (full epic run 2027-01-01).
+export function senseInLight(light: Light | null | undefined, named: "hearing" | "touch" | null = null): "sight" | "hearing" | "none" {
+  return named === "touch" ? "none" : light === "dark" || named === "hearing" ? "hearing" : "sight";
 }
 
 // What the answer says of the sense taken for the call.
-export function senseTaken(name: string, light: Light | null | undefined): string {
+export function senseTaken(name: string, light: Light | null | undefined, sense: "sight" | "hearing" | "none" = senseInLight(light)): string {
+  if (light !== "dark" && sense !== "sight") {
+    return `${name} stands in dim light, which costs only what is seen: this was rolled ${sense === "hearing" ? "by hearing" : "by touch and smell"}, with no disadvantage.`;
+  }
   return light === "dark"
     ? `${name} stands in darkness and sees nothing there, so this was rolled by hearing and touch: tell only what can be heard, felt or smelled. If the story has already shown it to them, or it is lit, send the check with by 'sight' and seenIn.`
     : `${name} stands in dim light, so this was rolled by sight, at disadvantage. By ear, send by 'hearing'.`;

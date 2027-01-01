@@ -365,6 +365,19 @@ export function setMarchSetOut(campaignId: string, setOut: CampaignClock["setOut
   setClock(campaignId, setOut ? { ...rest, setOut } : rest);
 }
 
+// The ways gone between places (src/lib/dm/ways.ts).
+export function setWays(campaignId: string, ways: NonNullable<CampaignClock["ways"]>) {
+  setClock(campaignId, { ...getClock(campaignId), ways });
+}
+
+// What is left of a journey something stopped, or (null) none
+// (src/lib/dm/stopped-journey.ts).
+export function setStoppedJourney(campaignId: string, stopped: CampaignClock["stopped"] | null) {
+  const { stopped: _was, ...rest } = getClock(campaignId);
+  void _was;
+  setClock(campaignId, stopped ? { ...rest, stopped } : rest);
+}
+
 // A stretch of travel that just ended and who travelled it, kept for the
 // day after it (src/lib/srd/travel.ts forcedMarchSpan). `carried`: ridden
 // aboard a vehicle, no hour of it marched.

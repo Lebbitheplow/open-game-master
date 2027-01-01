@@ -16,7 +16,7 @@ import {
   shortRestResourcePatch,
 } from "@/lib/dm/rest-logic";
 import { resolveSheetRef } from "@/lib/dm/rolls";
-import { rollDisturbance, tickWorldTimeskip } from "@/lib/dm/world-tick";
+import { rollDisturbance, tickWorldTimeskip, whatFinds } from "@/lib/dm/world-tick";
 import { disturbanceNote } from "@/lib/dm/world-tick-logic";
 import { courseOfRest, courseWords } from "@/lib/dm/rest-plan";
 import { departureNote, departureOpenings } from "@/lib/dm/departure";
@@ -539,7 +539,8 @@ function breakOffRest(campaign: Campaign, sheets: CharacterSheet[], minutes: num
   tickWorldTimeskip(campaign.id, Math.max(1, Math.round(after / 240)));
   refreshSky(campaign.id, { before, minutes: moved.minutes });
   const now = describeInstant(moved.clock.calendar, moved.clock.instant);
-  tableNote(campaign, `The party's rest is broken after ${describeDuration(after)}, with ${left} of it left. It is now ${now}.`, "rest-long");
+  const what = whatFinds(campaign.id, "rest");
+  tableNote(campaign, `The party's rest is broken after ${describeDuration(after)}, with ${left} of it left. Something finds them: ${what}. It is now ${now}.`, "rest-long");
   return {
     ok: true,
     kind: "long",
@@ -550,7 +551,8 @@ function breakOffRest(campaign: Campaign, sheets: CharacterSheet[], minutes: num
     now,
     ...(living.length ? { lifestyle: living } : {}),
     ...(moved.deathSaves.length ? { deathSaves: moved.deathSaves } : {}),
-    disturbed: disturbanceNote("rest", describeDuration(after), left),
+    foundThem: what,
+    disturbed: disturbanceNote("rest", describeDuration(after), left, what),
     note: "The rest is broken off, not over: narrate up to what found them, and stop there.",
   };
 }

@@ -158,6 +158,7 @@ import { swallowCoverError } from "@/lib/dm/swallow";
 import { classWords } from "@/lib/sheet-words";
 import { healCeiling } from "@/lib/dm/afflictions";
 import { spreadGear } from "@/lib/dm/gear-zones";
+import { litByPost } from "@/lib/dm/posted-light";
 import { actorOfCall, calledOnItsOwn, withActor } from "@/lib/dm/acting-party";
 import { openEffect } from "@/lib/dm/last-hit";
 import { harmSource, UNNAMED_HARM } from "@/lib/roll-sources";
@@ -1548,6 +1549,12 @@ function dmMutation(
       const charged = chargedItemUse(campaign, turnId, sheet, itemName, args.charges, args.spell);
       if (charged) {
         return { result: charged };
+      }
+      // The player's own words lit it as the turn opened (posted-light.ts):
+      // the storyteller's call for the same words is not the putting out.
+      const named = findCarriedItem(sheet.equipment, itemName);
+      if (getDmTurn(turnId)?.actor === "ai" && litByPost(sheet.id, named)) {
+        return { result: { ok: true, used: named?.name, lit: true, applied: `${sheet.name}'s ${named?.name} is lit already: the server lit it from the player's own words as this turn began. Nothing more is needed for it.` } };
       }
       // Using an object is an action, and only for someone who can take one
       // (src/lib/dm/object-actions.ts); asked before anything is rolled.

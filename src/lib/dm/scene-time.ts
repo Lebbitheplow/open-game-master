@@ -46,14 +46,15 @@ const walkedByTurn = new Map<string, number>();
 // control, pass_time, travel): their move passes nothing by itself.
 export function noteMove(
   campaign: Campaign,
-  move: { from: PlaceRow; to: PlaceRow; partOf: string; distance: PlaceDistance | null; byPerson: boolean },
+  move: { from: PlaceRow; to: PlaceRow; partOf: string; distance: PlaceDistance | null; byPerson: boolean; known?: number },
 ): number {
   const turnId = currentTurnId();
   if (move.byPerson || !turnId || getActiveEncounter(campaign.id)) {
     return 0;
   }
   const language = campaign.gameSettings.tableLanguage;
-  const minutes = moveMinutes({
+  // `known`: what the same way took the party before (ways.ts).
+  const minutes = move.known || moveMinutes({
     distance: move.distance,
     from: { name: move.from.name, partOf: move.from.parentName ?? "", kind: kindOf(campaign.id, move.from, language) },
     to: { name: move.to.name, partOf: move.partOf || (move.to.parentName ?? ""), kind: kindOf(campaign.id, move.to, language) },

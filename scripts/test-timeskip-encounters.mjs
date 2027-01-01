@@ -45,7 +45,8 @@ await test("a long rest whose night rolls an encounter says so in its result; a 
   assert.equal(found.left, "7 hours");
   assert.deepEqual(found.rested, []);
   assert.equal(world.sheet(hero.id).currentHp, 5, "a broken rest healed");
-  assert.match(told(), /The party's rest is broken after 1 hour, with 7 hours of it left\. It is now/);
+  assert.match(told(), /The party's rest is broken after 1 hour, with 7 hours of it left\. Something finds them: \S.*\. It is now/);
+  assert.ok(told().includes(found.foundThem) && found.disturbed.includes(found.foundThem), "the table and the storyteller read the same thing");
 });
 
 await test("a broken rest goes on within the hour for what it had left, and then gives a long rest's benefits", async () => {
@@ -110,6 +111,10 @@ await test("a journey of days stops where something found the party", async () =
   assert.equal(trip.legs[0].hours, 1, "the leg ended where something found them");
   assert.equal(trip.legs[0].miles, 3);
   assert.equal(trip.legs[0].hoursAsked, 8);
+  // What found them stands in the journey's own line, and what is left of the
+  // road stays on the clock.
+  assert.match(told(), /^The party travels for 1 hour\..* Something finds them: /);
+  assert.match(trip.note, /about 2 days 23 hours|about 23 hours/);
   // Setting out again the same day walks what is left of its 8 hours.
   await world.invoke("set_weather", { sky: "clear", temperature: "mild", wind: "calm" });
   const calm = await rolled(0.999, () => world.invoke("travel", { days: 2 }));

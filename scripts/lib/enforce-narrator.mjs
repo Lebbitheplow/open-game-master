@@ -749,7 +749,11 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
       const released = new Promise((resolve) => (release = resolve));
       const waiting = new Promise((resolve) => (reached = resolve));
       partingGate = { released, reached };
-      return { reached: waiting, release };
+      // A post that does not speak of parting asks for no reading
+      // (parting-words.ts): that is said, and not waited on for ever.
+      const unasked = new Promise((_, reject) => setTimeout(() => reject(new Error("the parting reader was never asked: the post must speak of parting")), 60_000).unref());
+      unasked.catch(() => {});
+      return { reached: Promise.race([waiting, unasked]), release };
     },
     slotLog,
     slots: {

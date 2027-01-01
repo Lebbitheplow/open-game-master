@@ -198,7 +198,7 @@ async function turn(model, line, replies) {
 }
 
 {
-  const good = await turn("good", "I open the black book.", [`A cold whisper presses at the edge of thought. ${ASK}`, "The whisper fades."]);
+  const good = await turn("good", "I slip off alone to the study and open the black book.", [`A cold whisper presses at the edge of thought. ${ASK}`, "The whisper fades."]);
   assert.equal(good.rolls, 1, "the reader's claim has the server make the roll");
   const readers = seen.filter((entry) => entry.kind !== "story");
   assert.deepEqual([...new Set(readers.map((entry) => entry.kind))].sort(), ["claims", "items", "parting"], "the turn's three reads");
@@ -206,7 +206,7 @@ async function turn(model, line, replies) {
     assert.equal(entry.body.max_tokens, READER_REPLY_TOKENS, `${entry.kind}: the read is capped`);
   }
 
-  const blank = await turn("blank-once", "I open the red book.", [`The red cover is warm under the hand, and something behind the eyes pushes back. ${ASK}`, "The warmth drains from the cover."]);
+  const blank = await turn("blank-once", "I slip off alone to the study and open the red book.", [`The red cover is warm under the hand, and something behind the eyes pushes back. ${ASK}`, "The warmth drains from the cover."]);
   assert.equal(blank.rolls, 1, "an empty first reply no longer loses the roll");
   assert.deepEqual(
     [blank.claims, blank.items, blank.parting],
@@ -214,7 +214,7 @@ async function turn(model, line, replies) {
     "each read came back empty once and was asked once more",
   );
 
-  const reasoning = await turn("reasoning", "I open the grey book.", [`Grey dust lifts from the pages and hangs there, humming a single low note. ${ASK}`, "The dust settles on the floorboards."]);
+  const reasoning = await turn("reasoning", "I slip off alone to the study and open the grey book.", [`Grey dust lifts from the pages and hangs there, humming a single low note. ${ASK}`, "The dust settles on the floorboards."]);
   assert.equal(reasoning.rolls, 1, "the claim is read out of reasoning_content");
   assert.equal(reasoning.calls, good.calls, "with no call more than a turn whose reader answers in content");
   ok("a roll the narrator asked for in prose is made when the claims reader's first reply is empty, or its answer is in reasoning_content");

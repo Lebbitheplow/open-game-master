@@ -1,3 +1,8 @@
+import { pickFound, type FoundWhere } from "@/lib/dm/found-them-logic";
+import { placeLight } from "@/lib/dm/place-light";
+import { sceneHoldsSettlement } from "@/lib/overworld/settlement";
+import { vesselMph, type Conveyance } from "@/lib/srd/travel";
+import type { TimeskipKind } from "@/lib/dm/world-tick-logic";
 import {
   getCampaignById,
   getWorldTickJson,
@@ -230,6 +235,22 @@ export function rollDisturbance(campaignId: string, input: { minutes: number; st
   }
   const index = timeskipDisturbance(input.stretches, campaign.gameSettings.combatPace, Math.random, dangerHere(campaignId));
   return index === null ? null : disturbedAfter({ index, stretches: input.stretches, minutes: input.minutes, step: input.step ?? 10, rng: Math.random });
+}
+
+// What it is that finds them (found-them-logic.ts), by where they are:
+// afloat, on the road, under ground, among people, or in the wild by day or
+// by night.
+export function whatFinds(campaignId: string, kind: TimeskipKind, aboard?: Conveyance): string {
+  const here = getCurrentLocation(campaignId);
+  const { kind: place, light } = placeLight(campaignId);
+  const scene = here?.ambience?.bed;
+  const where: FoundWhere =
+    vesselMph(aboard) || scene === "ship" ? "water"
+    : kind === "journey" ? "road"
+    : place === "underground" ? "underground"
+    : place === "indoors" || (scene && sceneHoldsSettlement(scene)) ? "settled"
+    : light === "dark" ? "wild_night" : "wild_day";
+  return pickFound(where, Math.random);
 }
 
 // Pending sparks are consumed on read: the caller is about to put them in a

@@ -1,3 +1,6 @@
+import { normalizeDirection } from "@/lib/overworld/places";
+import { WAYS_MAX, type Way } from "@/lib/dm/ways-logic";
+
 // What the campaign clock keeps for the road and for the pauses between
 // scenes: the pace the party marches at, the days each character has gone
 // short of food and water, how much water can be found, a short rest whose hit
@@ -10,6 +13,7 @@
 // an interruption of under an hour of fighting or walking does not undo a long
 // rest, and the same hour is what the table has to come back to it.
 export const REST_GOES_ON_MINUTES = 60;
+const MINUTES_A_DAY = 24 * 60;
 
 export type MarchState = {
   // The pace the party is marching at, set by travel and cleared when they
@@ -40,8 +44,28 @@ export type MarchState = {
   brokenRest?: { at: number; left: number };
   // Where the party's march set out and the miles walked since: the place
   // the map still has them at until move_party names where the road ended
-  // (march-place.ts). Gone once they move.
-  setOut?: { placeId: string; miles: number };
+  // (march-place.ts), with the minutes of it and the course made good (ways-
+  // logic.ts). Gone once they move.
+  setOut?: { placeId: string; miles: number; minutes?: number; course?: { x: number; y: number } };
+  // The ways the party has gone between places, by location id, with the
+  // bearing and the minutes of each (ways-logic.ts).
+  ways?: Way[];
+  // What is left of a journey something stopped (stopped-journey.ts): when it
+  // stopped, the minutes to go, the minutes of a day of it (0 for a journey of
+  // one stretch), what stopped it and in which turn, and how they were going.
+  stopped?: {
+    at: number;
+    minutes: number;
+    dayMinutes: number;
+    reason: string;
+    what?: string;
+    turnId?: string;
+    aboard?: string;
+    pace?: "fast" | "normal" | "slow";
+    terrain?: "normal" | "difficult";
+    land?: string;
+    ids: string[];
+  };
   // Each named object by its name in lower case: the damage it has taken,
   // so a door struck twice remembers the first blow, and what the first call
   // naming it decided it is, so a later call that names no material or size
@@ -139,6 +163,29 @@ function normalizeSupplies(raw: unknown): MarchState["supplies"] {
   return entries.length ? Object.fromEntries(entries) : undefined;
 }
 
+function normalizeStopped(raw: unknown): MarchState["stopped"] {
+  const entry = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : null;
+  const at = bounded(entry?.at, 0, Number.MAX_SAFE_INTEGER);
+  const minutes = bounded(entry?.minutes, 1, 1_000_000);
+  if (!entry || at === undefined || minutes === undefined) {
+    return undefined;
+  }
+  const words = (key: string, max: number) => (typeof entry[key] === "string" && entry[key] ? { [key]: entry[key].slice(0, max) } : {});
+  return {
+    at,
+    minutes,
+    dayMinutes: bounded(entry.dayMinutes, 0, MINUTES_A_DAY) ?? 0,
+    reason: typeof entry.reason === "string" ? entry.reason.slice(0, 240) : "",
+    ...words("what", 160),
+    ...words("turnId", 80),
+    ...words("aboard", 40),
+    ...words("land", 40),
+    ...(entry.pace === "fast" || entry.pace === "normal" || entry.pace === "slow" ? { pace: entry.pace } : {}),
+    ...(entry.terrain === "normal" || entry.terrain === "difficult" ? { terrain: entry.terrain } : {}),
+    ids: Array.isArray(entry.ids) ? entry.ids.filter((id): id is string => typeof id === "string" && id.length <= 80).slice(0, 20) : [],
+  };
+}
+
 // The party is still aboard what it rode: the last leg on the road was ridden
 // aboard a wagon or a ship (travel's `aboard`) and the clock has not moved
 // since it ended. move_party then carries what lies on the deck along.
@@ -171,10 +218,15 @@ export function normalizeMarch(record: Record<string, unknown>): MarchState {
   const brokenAt = bounded(brokenRaw?.at, 0, Number.MAX_SAFE_INTEGER);
   const brokenLeft = bounded(brokenRaw?.left, 1, 14 * 24 * 60);
   const brokenRest = brokenAt !== undefined && brokenLeft !== undefined ? { at: brokenAt, left: brokenLeft } : undefined;
-  const setOutRaw = record.setOut as { placeId?: unknown; miles?: unknown } | null | undefined;
+  const setOutRaw = record.setOut as { placeId?: unknown; miles?: unknown; minutes?: unknown; course?: { x?: unknown; y?: unknown } } | null | undefined;
   const setOut =
     typeof setOutRaw?.placeId === "string" && setOutRaw.placeId && setOutRaw.placeId.length <= 80 && Number(setOutRaw.miles) > 0
-      ? { placeId: setOutRaw.placeId, miles: Math.min(100_000, Number(setOutRaw.miles)) }
+      ? {
+          placeId: setOutRaw.placeId,
+          miles: Math.min(100_000, Number(setOutRaw.miles)),
+          ...(Number(setOutRaw.minutes) > 0 ? { minutes: Math.min(1_000_000, Number(setOutRaw.minutes)) } : {}),
+          ...(Number.isFinite(setOutRaw.course?.x) && Number.isFinite(setOutRaw.course?.y) ? { course: { x: Number(setOutRaw.course?.x), y: Number(setOutRaw.course?.y) } } : {}),
+        }
       : undefined;
   const marched = (Array.isArray(record.marched) ? record.marched : [])
     .map((leg: { end?: unknown; minutes?: unknown; ids?: unknown; carried?: unknown } | null) => ({
@@ -233,7 +285,20 @@ export function normalizeMarch(record: Record<string, unknown>): MarchState {
     .map(([id, count]): [string, number | undefined] => [id, bounded(count, 1, 100_000)])
     .filter((entry): entry is [string, number] => entry[1] !== undefined)
     .slice(-300);
+  const ways = (Array.isArray(record.ways) ? record.ways : [])
+    .map((way: { from?: unknown; to?: unknown; direction?: unknown; minutes?: unknown } | null) => ({
+      from: text(way?.from, 80),
+      to: text(way?.to, 80),
+      direction: normalizeDirection(way?.direction),
+      minutes: bounded(way?.minutes, 0, 1_000_000) ?? 0,
+    }))
+    .filter((way) => way.from !== "" && way.to !== "" && way.from !== way.to)
+    .map(({ direction, ...way }): Way => ({ ...way, ...(direction ? { direction } : {}) }))
+    .slice(-WAYS_MAX);
+  const stopped = normalizeStopped(record.stopped);
   return {
+    ...(ways.length ? { ways } : {}),
+    ...(stopped ? { stopped } : {}),
     ...(journey ? { journey } : {}),
     ...(arrival ? { arrival } : {}),
     ...(passage ? { passage } : {}),

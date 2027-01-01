@@ -1240,6 +1240,47 @@ const regionTables = {};
   }
 }
 
+// A journey something stopped (the full epic run of 2027-01-01, #36): ten
+// hours of rowing toward Amberley Stair, found after one. The dice are set, so
+// what finds them is the same every time. One per viewport: the scenario rows
+// the rest.
+const stoppedJourneyTables = {};
+{
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  const dice = Math.random;
+  const encounters = process.env.TIMESKIP_ENCOUNTERS;
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Tide Road (${viewport})`,
+      description: "A rowboat on a dark coast, and a long way left to go.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human", worldSimulation: true },
+    });
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Fen Oakapple", class: "ranger", level: 3 }));
+    const run = async (name, args) => {
+      const out = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: world.owner.id }, { name, args });
+      if (!out.ok) {
+        throw new Error(`the stopped journey's ${name}: ${out.error}`);
+      }
+    };
+    await run("move_party", { name: "Threepenny", scene: "harbour", visionClear: false, layoutDescription: "A terraced fishing town climbing the cliff." });
+    process.env.TIMESKIP_ENCOUNTERS = "rolled";
+    Math.random = () => 0;
+    try {
+      await run("travel", { aboard: "rowboat", pace: "normal", hours: 10, reason: "Auntie rows south toward Amberley Stair" });
+    } finally {
+      Math.random = dice;
+      if (encounters === undefined) delete process.env.TIMESKIP_ENCOUNTERS;
+      else process.env.TIMESKIP_ENCOUNTERS = encounters;
+    }
+    stoppedJourneyTables[viewport] = table.id;
+  }
+}
+
 // Issue 1352: a table that spans three realms. The party stands at home on
 // Saltmarsh Quay, whose ship sails 420 miles to Cinder Harbour in the
 // Ashlands (a continent the players know); from Millbrook a portal the
@@ -8008,6 +8049,7 @@ const ids = {
   pip: pip.id,
   // Issue 548's made-up world, one table per viewport.
   regionTables,
+  stoppedJourneyTables,
   // Issue 1590's two towns, one table per viewport.
   kingdomTables,
   // Issue 1352's three realms, one table per viewport.
@@ -8098,6 +8140,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(extraFeatTables).map(([viewport, table]) => [table.id, `${EXTRA_FEATS_TITLE} (${viewport})`])),
     [quiet.id]: QUIET_TITLE,
     [marketTable.id]: MARKET_TITLE,
+    ...Object.fromEntries(Object.entries(stoppedJourneyTables).map(([viewport, id]) => [id, `Tide Road (${viewport})`])),
     ...Object.fromEntries(Object.entries(regionTables).map(([viewport, id]) => [id, `${REGION_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(kingdomTables).map(([viewport, id]) => [id, `${KINGDOMS_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(realmTables).map(([viewport, table]) => [table.id, `${REALMS_TITLE} (${viewport})`])),

@@ -18,7 +18,9 @@ import { getCurrentLocation } from "@/lib/db/locations";
 import { getPreparedMap } from "@/lib/db/prepared-maps";
 import { skyMomentAt } from "@/lib/dm/sun-logic";
 import { shedLight } from "@/lib/dm/light-timers";
-import { lightSeenBy, lightTold, offBoardLight, placeKindOf, skyOverPlace, type Light, type PlaceKind, type PlaceRead, type SkyOver } from "@/lib/dm/notice-logic";
+import { darkTold, lightSeenBy, lightTold, offBoardLight, placeKindOf, skyOverPlace, type DarkSight, type Light, type PlaceKind, type PlaceRead, type SkyOver } from "@/lib/dm/notice-logic";
+import { arrivedThisTurn } from "@/lib/dm/march-place";
+import { lightJustPosted, magicLightAmong } from "@/lib/dm/posted-light";
 import { burningSource } from "@/lib/dm/carried-light-logic";
 import { elsewhereBySheet } from "@/lib/dm/party-split";
 import { listRecentMessages } from "@/lib/db/messages";
@@ -72,6 +74,12 @@ export function offBoardAmbient(campaignId: string, named: Light | null = null, 
   const place = currentPlace(campaignId);
   const language = campaignLanguage(campaignId);
   const lightAt = (instant: number) => offBoardLight({ sky: skyMomentAt(clock.calendar, instant), named, place, language });
+  // The dark the last passage told, until a post lights something, the party
+  // stands elsewhere or the hours have gone by. Under a bright sky no lamp
+  // that goes out makes it dark.
+  if (!named && hourAt === undefined && darkTold(lastPassage(campaignId), language) && !lightJustPosted(campaignId) && !arrivedThisTurn(campaignId) && !hoursPassedNow(campaignId)) {
+    return placeKindOf(place, language) === "outdoors" && lightAt(clock.instant) === "bright" ? "bright" : "dark";
+  }
   const march = named || hourAt !== undefined ? [] : hoursJustMarched(campaignId, clock);
   return march.length ? commonest(march.map(lightAt)) : lightAt(hourAt ?? clock.instant);
 }
@@ -90,15 +98,44 @@ export function placeLight(campaignId: string, scene?: string): { kind: PlaceKin
   return { kind: placeKindOf(place, language), light: offBoardLight({ sky: skyMomentAt(clock.calendar, clock.instant), place, language }) };
 }
 
-// The heroes who see nothing where they stand, off a board: it is dark, and
-// neither a light with them nor eyes for the dark lift it. The storyteller is
-// told as it writes (prompt.ts): it described a hall to a player whose check
-// to look round it then failed for the dark (player report, 2026-12-31).
-// Not while the last passage itself has a light burning there: the story and
-// its storyteller read one light, and it is the one the table was just told.
-export function heroesInTheDark(campaignId: string): string[] {
-  const ambient = offBoardAmbient(campaignId);
-  return ambient === "dark" && !lightTold(listRecentMessages(campaignId, 30).findLast(isNarration)?.content ?? "", campaignLanguage(campaignId)) ? listSheets(campaignId).filter((sheet) => !sheet.deathSaves?.dead && sheet.currentHp > 0 && lightForSheet(ambient, sheet, campaignId) === "dark").map((sheet) => sheet.name) : [];
+// Who sees and who is blind where nothing is lit, off a board: null while
+// there is light. The storyteller is told as it writes (prompt.ts): it
+// described a hall to a player whose check to look round it then failed for
+// the dark (player report, 2026-12-31). Not while the last passage itself has
+// a light burning there, or a hero holds one: the story and its storyteller
+// read one light, and it is the one the table was just told.
+export function sightInTheDark(campaignId: string): DarkSight | null {
+  if (offBoardAmbient(campaignId) !== "dark" || lightTold(lastPassage(campaignId), campaignLanguage(campaignId))) {
+    return null;
+  }
+  // Those in the scene: whoever is elsewhere stands in another light.
+  const party = listSheets(campaignId);
+  const elsewhere = elsewhereBySheet(campaignId, party);
+  const here = party.filter((sheet) => !sheet.deathSaves?.dead && sheet.currentHp > 0 && !elsewhere.has(sheet.id));
+  if (here.some((sheet) => shedLight(sheet).radius > 0) || magicLightAmong(campaignId, here.map((sheet) => sheet.id))) {
+    return null;
+  }
+  const sight: DarkSight = { blind: [], darkvision: [], clear: [] };
+  for (const sheet of here) {
+    const light = lightForSheet("dark", sheet, campaignId);
+    if (light === "bright") {
+      sight.clear.push(sheet.name);
+    } else if (light === "dim") {
+      sight.darkvision.push({ name: sheet.name, feet: sheetDarkvisionTiles(sheet) * 5 });
+    } else {
+      sight.blind.push(sheet.name);
+    }
+  }
+  return sight;
+}
+
+function hoursPassedNow(campaignId: string): boolean {
+  const turnId = currentTurnId();
+  return Boolean(turnId) && turnClockMinutes(campaignId, turnId ?? "") >= 60;
+}
+
+function lastPassage(campaignId: string): string {
+  return listRecentMessages(campaignId, 30).findLast(isNarration)?.content ?? "";
 }
 
 // The hours of the march this very turn made, while the party is still on it:
@@ -166,7 +203,9 @@ export function lightForSheet(ambient: Light, sheet: CharacterSheet, campaignId?
   if (ambient === "dark" && seesInDarkness(sheet)) {
     return "bright";
   }
-  const lit = shedLight(sheet).radius > 0 || (campaignId ? standingWith(campaignId, sheet).some((other) => shedLight(other).radius > 0) : false);
+  const beside = campaignId ? standingWith(campaignId, sheet) : [];
+  // A cantrip's glow a post tells of is a light as well (posted-light.ts).
+  const lit = [sheet, ...beside].some((other) => shedLight(other).radius > 0) || (ambient !== "bright" && campaignId ? magicLightAmong(campaignId, [sheet.id, ...beside.map((other) => other.id)]) : false);
   return lightSeenBy(ambient, lit, sheetDarkvisionTiles(sheet) > 0);
 }
 

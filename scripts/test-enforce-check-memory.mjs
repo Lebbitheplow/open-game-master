@@ -122,6 +122,9 @@ await test("What a miss means, by the kind of check, and when the same question 
   assert.match(outcomeMeans({ check: { skill: "investigation" }, success: false, missesBefore: 0, guardsBeat: false }), /^A miss: they cannot tell\. Say what they went through, and that they cannot say whether there is anything there\. Never that the place is clear, safe, honest or empty .*never the find or a hint of it/);
   assert.match(outcomeMeans({ check: { skill: "insight" }, success: false, missesBefore: 0, guardsBeat: false }), /Never what is hidden, never that the person is honest or hides nothing, and the person does not give it away/);
   assert.match(outcomeMeans({ check: { skill: "stealth" }, success: false, missesBefore: 0, guardsBeat: false }), /^A miss costs something now: seen or heard.*Name that price once.*apply_hazard or apply_damage for harm, pass_time for time lost.*Whoever is alerted acts on it in this same telling/);
+  // The whisper cast beside a failed creep still arrives (B21).
+  assert.match(outcomeMeans({ check: { skill: "stealth" }, success: false, missesBefore: 0, guardsBeat: false }), /Only what was rolled for failed: a spell cast, a word spoken and anything else their post did still happens/);
+  assert.equal(outcomeMeans({ check: { skill: "stealth" }, success: true, missesBefore: 0, guardsBeat: false }), null);
   assert.match(outcomeMeans({ check: { skill: "persuasion" }, success: false, missesBefore: 0, guardsBeat: false }), /the person is not moved\. Show their answer/);
   assert.match(outcomeMeans({ check: { skill: "athletics" }, success: false, missesBefore: 0, guardsBeat: false, group: true }), /^A failed group check costs the group something now/);
   // A success states a fact (arc run 2026-12-28, #57); a deed's or a word's

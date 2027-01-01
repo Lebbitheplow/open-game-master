@@ -4,6 +4,7 @@ import { patchSheetAudited } from "@/lib/dm/audited-patch";
 import { burningSource, lightIn, litLight, putOutIn } from "@/lib/dm/carried-light-logic";
 import { burnOutLight, shedLight } from "@/lib/dm/light-timers";
 import { offBoardAmbient } from "@/lib/dm/place-light";
+import { keepsToTheDark, magicLightAmong } from "@/lib/dm/posted-light";
 import { elsewhereBySheet } from "@/lib/dm/party-split";
 import { tableNote } from "@/lib/dm/between-io";
 import { getCampaignById } from "@/lib/db/campaigns";
@@ -24,6 +25,10 @@ import { isConditionNamed } from "@/lib/srd/feature-names";
 //  - one light kept for each group in a place dark at every hour (an unlit
 //    dungeon or cave), by a living, waking bearer who cannot see in the dark,
 //    and the next lit as it gutters, unless the time is a rest or the road.
+//    Nobody whose own post has them swimming, diving, hiding or sneaking is
+//    handed one, and a light made by magic that a post tells of is the
+//    group's light (posted-light.ts): a hero under water, and one scouting
+//    unseen, had a torch lit in their hand (full epic run 2027-01-01).
 //    Every such bearer used to light their own, and the road out of a sealed
 //    chamber counted as the chamber: three torches went in one wait and more
 //    on the next day's march (full arc run 2026-12-28, #87). A party walking
@@ -93,13 +98,13 @@ function burnGroup(campaignId: string, group: readonly string[], from: number, t
   for (const id of lit) {
     burnt(told, now(id)?.name ?? "", burnOutLight(campaignId, id, to));
   }
-  if (!kept) {
+  if (!kept || magicLightAmong(campaignId, group)) {
     return;
   }
   // Whoever carried the last light first, then the others in turn.
   for (const id of [...lit, ...group.filter((entry) => !lit.includes(entry))]) {
     const sheet = now(id);
-    if (lightUntil >= to || !sheet || !seesByTheLight(sheet)) {
+    if (lightUntil >= to || !sheet || !seesByTheLight(sheet) || keepsToTheDark(campaignId, id)) {
       continue;
     }
     const equipment = lightIn(sheet.equipment, lightUntil);
