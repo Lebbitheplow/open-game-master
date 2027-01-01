@@ -36,7 +36,9 @@ export default {
       await page.setViewportSize({ width: 1920, height: 1080 });
       await t.open(`/campaigns/${ids.spellbook.desktop.id}`);
       await page.evaluate((id) => (id ? localStorage.setItem("odm.appearance", id) : localStorage.removeItem("odm.appearance")), theme);
-      await page.reload({ waitUntil: "load" });
+      // Opened again, not reloaded: the app comes back from a reload on its home.
+      await t.open(`/campaigns/${ids.spellbook.desktop.id}`);
+      if (theme) await eventually(() => page.evaluate((id) => document.documentElement.dataset.appearance === id, theme), { label: `the ${theme} appearance` });
       await hydrated(page);
       await settle(page);
       const selector = `${root}.hand-fan .hand-card`;

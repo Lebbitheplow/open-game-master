@@ -222,6 +222,10 @@ export function CharacterSheetDialog({
   // The usage route's own refusal for a dead character's spend.
   const deadNote = dead && !corrects ? t("{name} is dead and spends nothing.", { name: sheet.name }) : null;
 
+  // A character with no portrait shows the plate the sheet shows for them, on
+  // a card and on the PDF.
+  const plate = portraitFallback || characterPlaceholder({ race: sheet.race, class: sheet.class, gender: sheet.gender });
+
   // What the sheet looks like to everyone at the table: the private notes and
   // hopes never reach a card.
   function shareCharacter() {
@@ -229,8 +233,7 @@ export function CharacterSheetDialog({
       ? classAndSubclassWords(sheet, classShown, (classId, subclass) => subclassName(classId, subclass, locale))
       : `${classShown(sheet.class)}${subclassShown ? ` (${subclassShown === sheet.subclass ? titleCase(sheet.subclass) : subclassShown})` : ""}`;
     const hook = sheet.persona?.trait || sheet.backstory || "";
-    // A character with no portrait shows the plate the sheet shows for them.
-    const portraitUrl = sheet.portrait?.url || portraitFallback || characterPlaceholder({ race: sheet.race, class: sheet.class, gender: sheet.gender });
+    const portraitUrl = sheet.portrait?.url || plate;
     const spec = sheet.deathSaves?.dead
       ? deathCard({ t, name: sheet.name, level: sheet.level, epitaph: hook, portraitUrl, campaignName: where?.campaignName })
       : characterCard({
@@ -812,7 +815,7 @@ export function CharacterSheetDialog({
                   kind: "file",
                   label: sheet.name,
                   extension: "pdf",
-                  make: () => characterSheetPdfBlob(sheet, { t, locale }),
+                  make: () => characterSheetPdfBlob(sheet, { t, locale, face: plate }),
                   campaignId: where?.campaignId,
                 })
               }
@@ -823,7 +826,7 @@ export function CharacterSheetDialog({
             </button>
             <button
               type="button"
-              onClick={() => preview(sheet.name, () => characterSheetPdf(sheet, { t, locale }))}
+              onClick={() => preview(sheet.name, () => characterSheetPdf(sheet, { t, locale, face: plate }))}
               className={ui.btnSmall}
               title={t("Download this character sheet as a fillable PDF")}
             >

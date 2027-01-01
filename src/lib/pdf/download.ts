@@ -66,12 +66,19 @@ async function portraitBytes(url: string | null | undefined): Promise<Uint8Array
   }
 }
 
-export type SheetReader = { t: T; locale: Locale };
+// The character's own picture, or the one the app shows in its place.
+export async function sheetPicture(own: string | null | undefined, face: string | null | undefined): Promise<Uint8Array | undefined> {
+  return (await portraitBytes(own)) ?? portraitBytes(face);
+}
+
+// `face` is the picture the app shows for a character with no portrait of its
+// own (characterPlaceholder, or a world pack's), so the sheet has it too.
+export type SheetReader = { t: T; locale: Locale; face?: string | null };
 
 // The sheet in the theme it is looked at in, its words in the reader's
 // language. The typefaces, the art and the texts are each left out when they
 // will not come: offline it is a plainer sheet, never none.
-async function sheetBytes(character: PdfCharacter, { t, locale }: SheetReader): Promise<Uint8Array> {
+async function sheetBytes(character: PdfCharacter, { t, locale, face }: SheetReader): Promise<Uint8Array> {
   // pdf-lib, the book's typefaces and the theme's art only load when someone
   // asks for the sheet, so the table and the character page do not carry them
   // up front.
@@ -82,7 +89,7 @@ async function sheetBytes(character: PdfCharacter, { t, locale }: SheetReader): 
     import("./sheet-texts"),
   ]);
   const or = <Value>(made: Promise<Value>) => made.catch(() => undefined);
-  const [fonts, dress, texts, portrait] = await Promise.all([or(book.fonts(t)), or(bookDress("book")), or(sheetTexts(character, { t, locale })), portraitBytes(character.portrait?.url)]);
+  const [fonts, dress, texts, portrait] = await Promise.all([or(book.fonts(t)), or(bookDress("book")), or(sheetTexts(character, { t, locale })), sheetPicture(character.portrait?.url, face)]);
   return buildCharacterSheetPdf(character, {
     fonts,
     rasterizer: book.systemRasterizer(),

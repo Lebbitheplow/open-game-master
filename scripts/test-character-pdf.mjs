@@ -97,6 +97,27 @@ await test("pre-fetched portrait bytes are embedded without a fetch", async () =
   assert.equal(doc.getPageCount(), 1);
 });
 
+// The browser half: a character nobody has painted a portrait for (or whose
+// picture is gone) has the plate the app shows for them, not an empty frame.
+await test("with no portrait of its own, the sheet has the picture the app shows", async () => {
+  const { sheetPicture } = await import("../src/lib/pdf/download.ts");
+  const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==", "base64");
+  const real = globalThis.fetch;
+  try {
+    for (const [own, found, wanted] of [[null, "/plate.png", ["/plate.png"]], ["/mine.png", "/mine.png", ["/mine.png"]], ["/gone.png", "/plate.png", ["/gone.png", "/plate.png"]]]) {
+      const asked = [];
+      globalThis.fetch = async (url) => {
+        asked.push(url);
+        return url === found ? new Response(png) : new Response("", { status: 404 });
+      };
+      assert.deepEqual(Buffer.from((await sheetPicture(own, "/plate.png")) ?? []), png, `${own}: the sheet has a picture`);
+      assert.deepEqual(asked, wanted);
+    }
+  } finally {
+    globalThis.fetch = real;
+  }
+});
+
 // ---- what the sheet says ----
 const textsOf = (doc) => doc.getForm().getFields().map((field) => (typeof field.getText === "function" ? (field.getText() ?? "") : ""));
 const build = async (over = {}, play = {}, options = {}) =>
