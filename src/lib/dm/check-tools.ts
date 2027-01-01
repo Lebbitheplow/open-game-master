@@ -35,7 +35,7 @@ import { lightHangsOnSense, senseInLight, senseTaken, sightPassiveShift, unaware
 import { boardLightFor, lightForSheet, offBoardAmbient, rollerLight } from "@/lib/dm/place-light";
 import { unlitLightNote } from "@/lib/dm/light-timers";
 import { dimLightSpares } from "@/lib/dm/dim-sight";
-import { contestedBy, marchStealthProblem, rollContest } from "@/lib/dm/roll-gates";
+import { contestedBy, marchStealthProblem, type Opponent, rollContest, tieMeans } from "@/lib/dm/roll-gates";
 import { weatherPerceptionRider } from "@/lib/srd/weather";
 import { obscuredFor, silencedImmunity } from "@/lib/dm/zone-rules";
 import { senseCheckFailure } from "@/lib/srd/sense-checks";
@@ -237,6 +237,9 @@ export function handleGroupCheck(
   rawArguments: string,
   sheets: CharacterSheet[],
   sheetsById: Map<string, CharacterSheet>,
+  // Who the group is up against, for one hero's contest that stands for
+  // several (group-sneak.ts): one roll of theirs sets the bar for everyone.
+  opponent?: Opponent,
 ): ToolResult {
   let args: z.infer<typeof groupCheckSchema>;
   try {
@@ -270,9 +273,8 @@ export function handleGroupCheck(
   const checked = { skill: args.skill ? (findSkill(textKey(args.skill).replace(/[\s-]+/g, "_"))?.id ?? args.skill) : null, ability: args.skill ? null : (args.ability ?? null) };
   const task = checkTask(campaign, sheets.map((sheet) => sheet.name), checked, args.reason);
   // With no difficulty sent, the DC the same task stood at (check-memory.ts).
-  const assumed = sent.assumed ? assumedDc(campaign, task) : null;
-  const ruling = turn.actor === "ai" ? ruleDc(campaign, task, assumed?.dc ?? sent.dc, undefined) : null;
-  const dc = ruling ? { dc: ruling.dc, label: difficultyOfDc(ruling.dc) } : sent;
+  const assumed = sent.assumed && !opponent ? assumedDc(campaign, task) : null;
+  const ruling = turn.actor === "ai" && !opponent ? ruleDc(campaign, task, assumed?.dc ?? sent.dc, undefined) : null;
   // A group's check is each participant's attempt, held to the words as
   // request_roll holds one character's (invoke-roll.ts): a question sways
   // no one and chooses no climb (issue 1189: "How do we get up there?" rolled
@@ -318,6 +320,10 @@ export function handleGroupCheck(
     }
   }
 
+  // Thrown once nothing can refuse the group's own rolls, as for one hero.
+  const contest = opponent ? rollContest(campaign, turn, opponent, { skill: args.skill, ability: args.ability }) : null;
+  const bar = contest?.dc ?? ruling?.dc;
+  const dc = bar === undefined ? sent : { dc: bar, label: difficultyOfDc(bar) };
   const results: Array<{ name: string; total: number; success: boolean; why?: string }> = [];
   for (const stale of targets) {
     const sheet = getSheetById(stale.id) ?? stale;
@@ -384,7 +390,7 @@ export function handleGroupCheck(
   const successes = results.filter((entry) => entry.success).length;
   const passed = successes * 2 >= results.length;
   // What the miss means and costs, and the try put on record.
-  const means = settleCheck(campaign, turn.id, "", checked, task, { reason: args.reason ?? "", dc: dc.dc, success: passed, total: null, group: true });
+  const means = contest ? null : settleCheck(campaign, turn.id, "", checked, task, { reason: args.reason ?? "", dc: dc.dc, success: passed, total: null, group: true });
   return {
     ok: true,
     check: args.skill ?? args.ability,
@@ -396,6 +402,7 @@ export function handleGroupCheck(
     results,
     ...(ruling?.kept ? { dcNote: `rolled at DC ${ruling.dc}, not the ${ruling.kept.sent} sent: this is the same task as before ("${ruling.kept.prior.reason}"), and a repeated try keeps its DC. A task that has changed is told as the new task it is in reason.` } : {}),
     ...(assumed ? { difficultyNote: assumed.note } : {}),
+    ...(contest ? { contest: `${contest.name} rolled ${contest.skill} ${contest.total}; ${tieMeans(contest)}.` } : {}),
     ...(senseNotes.length ? { senseNotes } : {}),
     ...(taken.length ? { taken: takenNote(taken) } : {}),
     ...(means ? { means } : {}),

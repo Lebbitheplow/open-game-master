@@ -40,6 +40,9 @@ import { countTowardGoal, GOAL_HINT } from "@/lib/dm/scene-goal";
 import { heldHelp } from "@/lib/dm/help-logic";
 import { heldInspiration } from "@/lib/dm/roll-riders";
 import { mergeAdvantage } from "@/lib/dm/condition-logic";
+import { handleGroupCheck } from "@/lib/dm/check-tools";
+import { sneakingGroup } from "@/lib/dm/group-sneak";
+import { nameList } from "@/lib/dm/party-split-logic";
 import { fieldsTaken } from "@/lib/dm/roll-fields";
 import { takenNote } from "@/lib/dm/roll-fields-logic";
 import { lightHangsOnSense, senseInLight, senseTaken } from "@/lib/dm/notice-logic";
@@ -89,6 +92,8 @@ import { companionCheckRefusal } from "@/lib/dm/companion-question";
 import { deedCheck, swaySkill } from "@/lib/dm/player-word-logic";
 import { rollPetCheck } from "@/lib/dm/pet-check-roll";
 import { rollAbility, rollSkill } from "@/lib/roll-parts";
+
+const skillRowOf = (skill: string | undefined) => findSkill(textKey(skill ?? "").replace(/[\s-]+/g, "_"));
 
 // A roll the model names as a hit die (#932).
 const HIT_DIE = /\bhit[\s-]*di(?:e|ce)\b/i;
@@ -330,6 +335,23 @@ export function handleRequestRoll(
   }
   args = gated.args;
   kept.againstNote = gated.note ?? null;
+  // Nobody is quiet for somebody else: one hero's Stealth that is told as
+  // several sneaking is the group's check (group-sneak-logic.ts), and one
+  // that is theirs alone says so.
+  let aloneNote: string | null = null;
+  if (aiAsked && roller && !args.petName && args.kind === "skill_check" && skillRowOf(args.skill)?.id === "stealth" && (getActiveEncounter(campaignId)?.kind ?? "scene") === "scene") {
+    const { group, beside } = sneakingGroup(campaign, turn, roller, sheets, args.reason ?? "");
+    if (group.length > 1) {
+      const { about, creature, terrain, by, seenIn, dc, reason } = args;
+      const spent = args.useInspiration || args.luck ? ` ${roller.name}'s ${args.useInspiration ? "Inspiration" : "luck point"} was not spent.` : "";
+      return {
+        ...handleGroupCheck(campaign, turn, JSON.stringify({ skill: "stealth", characterIds: group.map((sheet) => sheet.id), about, creature, terrain, by, seenIn, dc, reason }), group, sheetsById, gated.opponent),
+        ...claimFields(),
+        groupNote: `${nameList(group.map((sheet) => sheet.name))} sneak together, so this was rolled as their group_check: each rolled their own Stealth, and it holds when at least half make it.${spent}`,
+      };
+    }
+    aloneNote = beside.length ? `This hides ${roller.name} alone. Anyone who goes along rolls their own: group_check with skill stealth and their characterIds.` : null;
+  }
   // A repeated try at the same task keeps the DC it had, unless the call
   // says what made it harder (check-memory.ts): a rite was DC 20 three times
   // and DC 25 on the fourth, once the party had brought what was asked for
@@ -337,7 +359,7 @@ export function handleRequestRoll(
   // and a person at the console rules freely.
   const checked =
     sheet && !args.petName && (args.kind === "skill_check" || args.kind === "ability_check")
-      ? { skill: args.kind === "skill_check" ? (findSkill(textKey(args.skill ?? "").replace(/[\s-]+/g, "_"))?.id ?? null) : null, ability: args.ability ?? null, tool: args.tool ?? null }
+      ? { skill: args.kind === "skill_check" ? (skillRowOf(args.skill)?.id ?? null) : null, ability: args.ability ?? null, tool: args.tool ?? null }
       : null;
   const task = checked && !gated.opponent ? checkTask(campaign, sheets.map((entry) => entry.name), checked, args.reason) : null;
   // No difficulty sent: the bar stands before the dice are read
@@ -388,7 +410,7 @@ export function handleRequestRoll(
   // person at the console rolls what they rule.
   if (aiAsked && sheet) {
     const action = fightActionRefusal(
-      { kind: args.kind, skillId: findSkill(textKey(args.skill ?? "").replace(/[\s-]+/g, "_"))?.id ?? null, againstEnemyId: args.againstEnemyId, againstMonster: args.againstMonster },
+      { kind: args.kind, skillId: skillRowOf(args.skill)?.id ?? null, againstEnemyId: args.againstEnemyId, againstMonster: args.againstMonster },
       sheet.name,
       ownTurnOf(getActiveEncounter(campaignId), sheet.id),
     );
@@ -505,7 +527,7 @@ export function handleRequestRoll(
   // (src/lib/dm/roll-about.ts): the server takes it from the record, rolls,
   // and the answer says what was taken (roll-fields.ts). The roll was sent
   // back for it, and a ranger's every check took two calls (#4).
-  const skillRow = args.kind === "skill_check" ? findSkill(textKey(args.skill ?? "").replace(/[\s-]+/g, "_")) : null;
+  const skillRow = args.kind === "skill_check" ? skillRowOf(args.skill) : null;
   if (turn.actor === "ai" && sheet) {
     const light = "light" in extras ? extras.light : null;
     const filled = fieldsTaken(campaign, getSheetById(sheet.id) ?? sheet, args, { opponent: gated.opponent, light });
@@ -825,6 +847,7 @@ export function handleRequestRoll(
       ...(goalHint ? { goalHint } : {}),
       ...(freeCheck ? { action: freeCheck } : {}),
       ...(contestLine ? { contest: contestLine } : {}),
+      ...(aloneNote ? { alone: aloneNote } : {}),
       ...(outcome.crit ? { crit: outcome.crit } : {}),
       ...(resolved.conditionNotes ? { conditionEffects: resolved.conditionNotes } : {}),
       ...claimFields(),

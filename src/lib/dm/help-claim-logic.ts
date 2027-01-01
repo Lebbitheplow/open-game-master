@@ -43,7 +43,7 @@ export type HelpCandidate = {
 // The spellings a candidate is found by in a sentence: the whole name, and
 // its first word where no other candidate shares it ("Tobin" for "Tobin
 // Brackenhelm"; never "Ferryman" when two ferrymen stand there).
-function spellings(candidate: { name: string }, all: readonly { name: string }[]): string[] {
+export function spellings(candidate: { name: string }, all: readonly { name: string }[]): string[] {
   const whole = candidate.name.trim();
   const first = whole.split(/\s+/)[0] ?? "";
   const shared = all.filter((other) => textKey(other.name.trim().split(/\s+/)[0] ?? "") === textKey(first)).length > 1;
