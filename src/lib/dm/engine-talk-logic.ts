@@ -28,6 +28,7 @@ const SPEECH_MARK = /["“”„«»]/;
 // up the camp before you come.*"
 const ITALIC = /^\s*[*_](?![*_])/;
 const OUT_OF_CHARACTER = /^[\s*_(>[]*ooc\b/i;
+const RULING = /^[\s*_]*\((?:ooc|out of character)\b/i;
 
 // The dice a check can be read off, for "on the stealth ladder".
 const SKILLS = "acrobatics|arcana|athletics|deception|history|insight|intimidation|investigation|medicine|nature|perception|performance|persuasion|religion|skill|stealth|survival";
@@ -199,7 +200,16 @@ export function withoutEngineTalk(text: string, language: TableLanguage): string
       return paragraph;
     }
     let told = "";
+    // A ruling the GM gives in brackets inside the story is the GM's to give,
+    // in the words of the rules.
+    let ruling = false;
     for (const piece of cutPieces(paragraph, SENTENCE)) {
+      ruling ||= RULING.test(piece.text);
+      if (ruling) {
+        told += piece.text;
+        ruling = !piece.text.includes(")");
+        continue;
+      }
       const cut = SPEECH_MARK.test(piece.text) ? piece.text : TUCKED_IN.reduce((sentence, [words, left]) => sentence.replace(words, left), piece.text);
       // Words that opened the sentence are gone: what follows opens it now.
       const said = cut !== piece.text && /^\s*\p{Lu}/u.test(piece.text) ? cut.replace(/^(\s*)(\p{Ll})/u, (_, gap: string, letter: string) => gap + letter.toUpperCase()) : cut;

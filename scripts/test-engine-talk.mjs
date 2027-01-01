@@ -225,6 +225,7 @@ check("turns, cards, debts and dice of the story's own stay", () => {
     "The water has movement and weight, and no light.",
     "The captain calls for action, and nobody moves.",
     "\"That's my bonus action gone,\" the jester says, and nobody laughs.",
+    "The guard stumbles back against the rail. (OOC: I'll allow the shove as a bonus action this once. Your action is spent.) The rail holds.",
   ]) {
     assert.equal(tidy(told), told, told);
   }
