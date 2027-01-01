@@ -6674,6 +6674,27 @@ const bench2Titles = {};
       turnOf(table, corin.id);
       at.fall = { id: table.id, corin: { id: corin.id, name: corin.name }, mara: { id: mara.id, name: mara.name } };
     }
+    // ---- 13: a blow Shield does not turn (225-shield-lands-anyway): a 20
+    // against a wizard's AC of 12 ----
+    {
+      const table = tableFor(`Past the Shield Table (${viewport})`, player, world.owner);
+      const isolde = sheets.createSheet(table.id, world.owner.id, 5, heroInput({
+        name: "Isolde Wren", class: "wizard", level: 5, maxHp: 40, abilities: { int: 16 },
+        spellcasting: { ability: "int", slots: { 1: { max: 4, used: 0 } }, prepared: ["Shield"], known: [], cantrips: [] },
+      }));
+      sheets.patchSheet(isolde.id, { ac: 12, acOverride: true });
+      const { rows, place } = await fightAt(table, player, [{ monster: "goblin", count: 1 }]);
+      const goblin = named(rows, "goblin", 0);
+      place(isolde.id, 0, 0);
+      place(goblin.id, 1, 0);
+      turnOf(table, goblin.id, { legendary: { due: [goblin.id] } });
+      await pass(table, [[goblin.id, isolde.id, [16, 3]]]);
+      if (sheets.getSheetById(isolde.id).currentHp >= 40) {
+        throw new Error("the goblin did not hit Isolde");
+      }
+      turnOf(table, goblin.id);
+      at.pastShield = { id: table.id, isolde: { id: isolde.id, name: isolde.name } };
+    }
     // ---- 10: a paladin's reaction for an ally hit, inside its reach and out ----
     // Glorious Defense covers a creature within 10 feet: Bran stands beside
     // Sela, Tam 25 feet off, and a goblin's hit is open on each.

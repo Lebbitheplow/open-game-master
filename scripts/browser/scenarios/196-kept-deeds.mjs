@@ -4,8 +4,8 @@
 //
 // Two players say what they do in the same breath, and the storyteller (a
 // stand-in that opens the fight and then narrates) answers both with
-// start_encounter. Whoever is not up first reads their own words back, whole,
-// night and day, at phone width; Mother Quill stands on the party's side. The
+// start_encounter. Both read their own words back, the one up first too (arc
+// run 2027-01-01), whole, night and day, at phone width; Mother Quill stands on the party's side. The
 // rules are held by scripts/test-enforce-kept-deeds.mjs and
 // scripts/test-party-npcs-fight.mjs.
 import { check, eventually, openPanelTab, standInNarrator, untilStill } from "../lib.mjs";
@@ -70,7 +70,7 @@ export default {
       const line = page.getByText(OPENS).locator("visible=true").first();
       await eventually(() => line.count(), { timeoutMs: 60_000, label: "the line that says what is kept" });
       const words = (await line.textContent()) ?? "";
-      check(words.includes(`Wren Hale, “${WREN_SAYS}”`) || words.includes(`Corin Vale, “${table.corinSays}”`), `it says back what the one not up first said (${words})`);
+      check(words.includes(`Wren Hale, “${WREN_SAYS}”`) && words.includes(`Corin Vale, “${table.corinSays}”`), `it says back what each of them said, whoever is up first (${words})`);
       await line.scrollIntoViewIfNeeded().catch(() => undefined);
       await untilStill(page);
       const fit = await line.evaluate((node) => {
