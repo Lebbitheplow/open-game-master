@@ -435,10 +435,10 @@ export async function PATCH(
     // An assisted table asked for this in the wizard ("the AI fills this in
     // if left blank"), so the premise pass runs for it as well; only a fully
     // human table never gets one. The arc below stays the AI table's alone.
-    let premise = "";
+    const seed = { premise: "" };
     if (narratorIsAi(campaign.gameSettings.dmMode) && campaign.gameSettings.aiStorySetup) {
       enqueueDmJob(campaignId, async () => {
-        premise = await runStorySetup(campaignId);
+        seed.premise = await runStorySetup(campaignId);
       });
     }
     // Every AI-run campaign gets a structured story arc built from the
@@ -446,7 +446,7 @@ export async function PATCH(
     // kickoff narration behind it on the queue already steers by the arc.
     if (!humanDm) {
       // Read while the story is planned, which takes minutes.
-      enqueueDmJob(campaignId, () => tellPrologue(campaignId, premise));
+      enqueueDmJob(campaignId, () => tellPrologue(campaignId, seed));
       enqueueDmJob(campaignId, () => generateStoryArc(campaignId));
       // The opening is the one scene no turn comes before.
       enqueueDmJob(campaignId, () => prepareSceneNotes(campaignId));

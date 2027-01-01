@@ -69,15 +69,16 @@ function prologueFacts(campaignId: string, premise: string): PrologueFacts | nul
 
 // Told once, after the story's seed is set (setup.ts) and before its plan is
 // made (arc.ts), which takes minutes the table has nothing else to read in.
-// `premise`: the seed's own, which a table that wrote its own never sees.
+// `seed`: what setup.ts wrote; a table with a premise of its own never sees
+// the one in it.
 // A prologue that could not be had is left out: the opening scene then
 // introduces everything itself, as its cue says (campaign-types.ts).
-export async function tellPrologue(campaignId: string, premise = ""): Promise<void> {
+export async function tellPrologue(campaignId: string, seed: { premise: string } = { premise: "" }): Promise<void> {
   const campaign = getCampaignById(campaignId);
   if (!campaign || listRecentMessages(campaignId, 20).some(isNarration)) {
     return;
   }
-  const facts = prologueFacts(campaignId, premise);
+  const facts = prologueFacts(campaignId, seed.premise);
   if (!facts) {
     return;
   }
