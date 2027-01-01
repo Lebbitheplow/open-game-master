@@ -257,6 +257,11 @@ export function addPlayColumns(db: SqliteDatabase) {
     // filled from (issue 1500, part 2; src/lib/dm/template-apply.ts): one of
     // src/lib/worldforge/company.ts COMPANY_JOBS, or '' for none.
     ["company_job", `TEXT NOT NULL DEFAULT ''`],
+    // Who killed it, and with what: {"kind", "ref", "with"} as the blow that
+    // did it landed (src/lib/db/encounters.ts patchEnemyHp), or ''. What a
+    // summary, an act's ending or a recorded deed says of a kill is read
+    // against it (src/lib/dm/recap-record.ts).
+    ["felled_by", `TEXT NOT NULL DEFAULT ''`],
   ]);
   db.exec(`
     CREATE INDEX IF NOT EXISTS idx_encounter_enemies_npc ON encounter_enemies(campaign_id, npc_id);

@@ -72,6 +72,12 @@ const HELD_BACK: Record<TableLanguage, readonly string[]> = {
   turkish: ["hazır bekliyorum", "hazırda", "pusuda", "pusu", "bekliyorum"],
 };
 
+// What stands before the one who struck, where a blow is told from the side
+// of the one it fell on: "killed by the agent". One list for all the
+// languages that do it with a word of its own.
+const STRUCK_BY = new Set(["by", "af", "av", "door", "par", "von", "vom", "durch", "oleh", "ag", "da", "dal", "dalla", "por", "pelo", "pela"]);
+export const isStruckBy = (word: string): boolean => STRUCK_BY.has(word);
+
 // An apostrophe is written two ways.
 const plain = (text: string) => text.replace(/[\u2018\u2019]/g, "'");
 const says = (text: string, phrases: readonly string[]) => phrases.some((phrase) => containsPhrase(plain(text), phrase));

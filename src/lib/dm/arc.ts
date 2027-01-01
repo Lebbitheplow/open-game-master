@@ -83,8 +83,8 @@ import { beatGated, lastBeat, lexicalMatch, markReady, openLeads, openWaypoints,
 import type { TableLanguage } from "@/lib/schemas/game-settings-options";
 import { settleRefreshClaims } from "@/lib/dm/beat-judge";
 import { awaitingAnswer, passageLines, playersSpokeSince, playSince, toldBefore } from "@/lib/dm/story-evidence";
-import { greatestFight, recordBlock } from "@/lib/dm/recap-record-logic";
-import { stretchRecord, trueToRecord } from "@/lib/dm/recap-record";
+import { fallFact, greatestFight, recordBlock } from "@/lib/dm/recap-record-logic";
+import { killsPutRight, stretchRecord, trueToRecord } from "@/lib/dm/recap-record";
 import { actRecord, judgeWaypoints } from "@/lib/dm/waypoint-tick";
 import { publishTitleCard } from "@/lib/dm/scene-state";
 import { insertCampaignMessage } from "@/lib/db/messages";
@@ -2066,7 +2066,14 @@ async function writeActRecap(
   const ends = listMessagesInSeqRange(campaignId, from, to).filter((message) => message.authorType !== "system");
   const record = stretchRecord(campaignId, { seq: from, at: ends[0]?.createdAt ?? pool[0].createdAt }, { seq: to, at: ends.at(-1)?.createdAt ?? "" });
   const fights = greatestFight(record.fights);
-  const known = [recordBlock({ ...record, fights }), `Its chapters:\n${source}`].filter(Boolean).join("\n\n");
+  // The act tells its greatest fight, and may speak of any.
+  const falls = record.fights.flatMap((fight) => fight.falls);
+  const others = falls.filter((fall) => fall.by && !fights.some((fight) => fight.falls.includes(fall))).slice(0, 12);
+  const facts = [recordBlock({ ...record, fights }), others.length ? `In its other fights: ${others.map(fallFact).join("; ")}.` : ""].filter(Boolean).join("\n");
+  const known = [facts, `Its chapters:\n${source}`].filter(Boolean).join("\n\n");
+  // The refresh that ended the act wrote this before anyone held it to the record.
+  fallback.recap = killsPutRight(campaign, fallback.recap, falls);
+  const resolution = killsPutRight(campaign, ended.resolution, falls);
   try {
     const { message, error } = await trackUtilityCall(campaignId, "act", () =>
       requestUtilityMessage(
@@ -2076,7 +2083,7 @@ async function writeActRecap(
           {
             role: "user",
             content: `Act ${romanNumeral(ended.act)}${ended.title ? ` ("${ended.title}")` : ""} has just ended.${
-              ended.resolution ? ` How it ended: ${ended.resolution}` : ""
+              resolution ? ` How it ended: ${resolution}` : ""
             }\n\n${known}`,
           },
         ],
@@ -2093,8 +2100,10 @@ async function writeActRecap(
       const lines = passageLines(parsed.recap.match(/[^.!?。]+[.!?。]+/g)?.slice(0, 6) ?? [parsed.recap], told, campaign, { passageChars: 500, totalChars: 4_000, perStep: 2 });
       parsed.recap = await trueToRecord(campaign, parsed.recap, {
         owed: fights,
+        fights: record.fights,
+        own: `${source}\n${resolution}`,
         sources: [known, ended.title, ended.resolution, ...told.map((line) => line.content), ...toldBefore(campaign), ...listSheets(campaignId).map((sheet) => sheet.name)].join("\n"),
-        passages: `${known.slice(-5_000)}${lines.length ? `\n\nPassages of the play:\n${lines.join("\n")}` : ""}`,
+        passages: `${facts}\n\n${source.slice(-5_000)}${lines.length ? `\n\nPassages of the play:\n${lines.join("\n")}` : ""}`,
         proofread: true,
       });
     }

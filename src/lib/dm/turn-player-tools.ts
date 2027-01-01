@@ -11,6 +11,7 @@ import {
   CHARACTER_EVENT_KINDS,
 } from "@/lib/db/character-events";
 import { fightOwnsFloor } from "@/lib/dm/encounter-tools";
+import { killOnRecord } from "@/lib/dm/recap-record";
 import { heroFell } from "@/lib/characters/fallen-logic";
 
 // request_player_input: hands the floor to named players and waits for them.
@@ -67,6 +68,12 @@ export function handleRecordEvent(
   const summary = String(args.summary ?? "").trim().slice(0, 300);
   if (!summary) {
     return { error: "record_event needs a one-sentence summary.", retry: true };
+  }
+  // What is recorded here is read back as what happened: by the chapter's
+  // summary, the act's ending and the plan of the next act.
+  const killed = killOnRecord(campaign, summary);
+  if (killed) {
+    return { error: `The fight's record has it otherwise: ${killed}. Nothing was recorded. Send it again as it happened, for the one who did it.`, retry: true };
   }
   if (hasRecentIdenticalEvent(sheet.id, summary)) {
     return { ok: true, note: "Already recorded." };

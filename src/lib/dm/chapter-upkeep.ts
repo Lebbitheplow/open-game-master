@@ -40,8 +40,8 @@ import {
   spanTokensFor,
   transcriptBudgetTokens,
 } from "@/lib/dm/chapter-summary-logic";
-import { kindOf, recordBlock, type StretchRecord } from "@/lib/dm/recap-record-logic";
-import { fightTold, stretchRecord, trueToRecord } from "@/lib/dm/recap-record";
+import { fightsIn, kindOf, recordBlock, type StretchRecord } from "@/lib/dm/recap-record-logic";
+import { fightTold, killsPutRight, stretchRecord, trueToRecord } from "@/lib/dm/recap-record";
 import { passageLines, playSince } from "@/lib/dm/story-evidence";
 import { stripMilestoneBlock } from "@/lib/dm/compaction";
 import { extractStoryText } from "@/lib/story-prompt";
@@ -144,7 +144,7 @@ async function writeChapterSummary(
       campaign.settings,
       [
         { role: "system", content: withLanguage(SPAN_SYSTEM, language) },
-        { role: "user", content: span.join("\n\n") },
+        { role: "user", content: [recordBlock({ fights: fightsIn(span.join("\n"), record.fights, language), met: [], deeds: [] }), span.join("\n\n")].filter(Boolean).join("\n\n") },
       ],
       { timeoutMs: arcTextTimeoutMs(), thinking: false, maxOutputTokens: SPAN_REPLY_TOKENS, meta: { task: "chapter_span" } },
     );
@@ -179,10 +179,13 @@ async function writeChapterSummary(
     const passages = passageLines(foes, told.filter((line) => line.who === "GM"), campaign, { passageChars: 500, totalChars: 5_000, perStep: 4 });
     parsed.summary = await trueToRecord(campaign, parsed.summary, {
       owed: record.fights,
+      fights: record.fights,
       sources: [context, ...told.map((line) => line.content), ...play.lines, ...listSheets(campaignId).map((sheet) => sheet.name)].join("\n"),
       passages: passages.length ? `Passages of the play:\n${passages.join("\n")}` : "",
     });
   }
+  const falls = record.fights.flatMap((fight) => fight.falls);
+  parsed.highlights = parsed.highlights.map((line) => killsPutRight(campaign, line, falls));
   return { reply, parsed };
 }
 

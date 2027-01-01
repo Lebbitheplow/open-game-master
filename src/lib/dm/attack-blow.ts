@@ -73,7 +73,8 @@ export function landSwingBlow(
   // What struck, for a kill's growth: real dice land here in a later request
   // than the attack's, so it is read from the record, not the call.
   // And who struck: the request that brings real dice is no tool call of theirs.
-  return withActor({ kind: "sheet", ref: scene.sheet.id }, () =>
+  const using = record.spell || record.weapon;
+  return withActor({ kind: "sheet", ref: scene.sheet.id, ...(using ? { using } : {}) }, () =>
     withStriker(strikerOfRecord(scene.sheet, record), () =>
       withMeleeBlow(record.ranged === false || record.melee === true, () => landSwing(scene, record, ask, roll, toHit, visibility, notes)),
     ),
