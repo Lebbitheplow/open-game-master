@@ -606,8 +606,10 @@ function handleStartEncounter(
       .filter((sheet) => !cannotBeSurprised(getSheetById(sheet.id) ?? sheet, enemies))
       .map((sheet) => sheet.id);
   } else if (args.ambush) {
-    // One lying knocked out lies in wait for nobody.
-    const ambush = decideAmbush(campaign, args.ambush, enemies.filter((enemy) => !isKnockedOut(enemy)), sheets, new Set(unseenHeroes.map((sheet) => sheet.id)));
+    // One lying knocked out lies in wait for nobody, nor does a hero behind a
+    // shut door, whose clatter there would give away those who do.
+    const waiting = args.ambush === "party" ? sheets.filter((sheet) => !behind.has(sheet.id)) : sheets;
+    const ambush = decideAmbush(campaign, args.ambush, enemies.filter((enemy) => !isKnockedOut(enemy)), waiting, new Set(unseenHeroes.map((sheet) => sheet.id)));
     encounter.surprisedIds = ambush.surprisedIds;
     ambushLines = ambush.lines;
   }

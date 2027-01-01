@@ -41,8 +41,10 @@ export function storytellerHasReaders(settings: Campaign["settings"]): boolean {
 
 const OPENS_A_FIGHT = new Set(["start_encounter", RUN_PREPARED_ENCOUNTER]);
 
-// Enough posts to fill the question's room at the shortest a table writes.
-const POSTS_READ = 40;
+// Enough posts to fill the question's room at the shortest a table writes, the
+// log of a long fight between them: a round is a dozen lines of it, and forty
+// posts back a hero who went down a shaft before the last fight was forgotten.
+const POSTS_READ = 200;
 
 // What the narrator has written in the reply this call came with: a door that
 // slams as the fight breaks out is in no message yet.

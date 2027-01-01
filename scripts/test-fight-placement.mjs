@@ -425,6 +425,20 @@ await test("A prepared fight, and a connected agent's door, are placed the same 
   await kit.endFight();
 });
 
+await test("A hero behind a shut door is no part of the party's ambush: only those who lie in wait roll Stealth for it.", async () => {
+  const told = await openedWith({ apart: [{ name: "Bram", how: "door", quote: QUOTE }], unseen: ["Avery", "Cora"].map((name) => ({ name, quote: QUOTE })) });
+  assert.match(told.ambush, /^The party's Stealth: \d+, \d+\./);
+});
+
+await test("The log of a long fight does not push the story out of the question: who went below before it is still below.", async () => {
+  await kit.endFight();
+  for (let line = 0; line < 120; line += 1) {
+    insertCampaignMessage({ campaignId: world.campaignId, seq: allocateSeq(world.campaignId), authorType: "system", userId: null, characterId: null, content: "Goblin 1 attacks Avery with Scimitar.", speech: [] });
+  }
+  await openedWith({ apart: [{ name: "Bram", how: "door", quote: QUOTE }] });
+  assert.ok(model.placementRequests[0].messages[1].content.includes(QUOTE));
+});
+
 // ---- what the narrator is sent ------------------------------------------------------
 
 await test("Exactly one of the two places people: the fields and the rule go to a table whose app does not, on every profile, and cost the others nothing.", () => {
@@ -521,10 +535,10 @@ await test("The scorer scores the fight the engine holds, the question asked whi
     for (const label of ["turns", "question"]) {
       const { summary, results } = JSON.parse(fs.readFileSync(path.join(out, `${label}.json`), "utf8"));
       assert.equal(summary.played, cases.length, turns);
-      assert.deepEqual(results.filter((each) => each.faults.length).map((each) => [each.id, each.faults, each.opens]).filter(([id]) => id !== "across-field"), [], turns);
+      assert.deepEqual(results.filter((each) => each.faults.length).map((each) => [each.id, each.faults, each.opens]).filter(([id]) => id !== "across-field"), []);
       assert.deepEqual([summary.opens, summary.opensRight, summary.distance], [OPENING_CASES.length, OPENING_CASES.length - 1, 1]);
-      assert.equal(summary.noFight, 0, turns);
-      assert.deepEqual(results.filter((each) => !each.right).map((each) => each.id), ["came-back"], turns);
+      assert.deepEqual(results.filter((each) => !each.got).map((each) => [each.id, each.error]), []);
+      assert.deepEqual(results.filter((each) => !each.right).map((each) => each.id), ["came-back"]);
       assert.equal(summary.keptOut, 1);
       assert.equal(summary.missed, 0);
       assert.equal(summary.storyCut, 0, "the narrator was not sent the story");
