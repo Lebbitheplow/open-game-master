@@ -1,15 +1,17 @@
-// The readers that show the engine's English notes in another language
+// The readers that show the engine's English in another language
 // (fight-lines.ts, story-lines.ts, returned-lines.ts,
-// battlemap/zone-note-words.ts) are about
-// 12 KiB gzip of sentence tables that an English screen never uses. So they
-// are installed beside a catalog (line-readers-install.ts) instead of riding in
-// the table page's first load: on the server at start, in a browser with the
-// reader's language (catalog-loader.ts). Until they are in, and for English,
-// a note reads as the engine wrote it. The store sits on globalThis for the
-// reason translate.ts gives.
+// battlemap/zone-note-words.ts, battlemap/cast-refusal-words.ts) are some
+// 15 KiB gzip of sentence tables that an English screen never uses. So they
+// are installed beside a catalog (line-readers-install.ts) instead of riding
+// with the table page and with every chunk that draws the chat: on the server
+// at start, in a browser with the reader's language (catalog-loader.ts). Until
+// they are in, and for English, a line reads as the engine wrote it. The store
+// sits on globalThis for the reason translate.ts gives.
 import type { WordsT } from "@/lib/battlemap/zone-words";
+import type { Locale } from "@/lib/i18n/translate";
 
 export type LineReaders = {
+  castRefusalLine: (error: string, t: (key: string, vars?: Record<string, string | number>) => string, locale: Locale) => string;
   fightLine: (t: WordsT, raw: string) => string | null;
   fightClauses: (t: WordsT, raw: string) => string;
   storyLine: (t: WordsT, raw: string) => string | null;
@@ -27,6 +29,7 @@ export function installLineReaders(readers: LineReaders): void {
 
 const readers = (): LineReaders | undefined => (globalThis as typeof globalThis & { [STORE]?: LineReaders })[STORE];
 
+export const castRefusalLine: LineReaders["castRefusalLine"] = (error, t, locale) => readers()?.castRefusalLine(error, t, locale) ?? error;
 export const fightLine: LineReaders["fightLine"] = (t, raw) => readers()?.fightLine(t, raw) ?? null;
 export const fightClauses: LineReaders["fightClauses"] = (t, raw) => readers()?.fightClauses(t, raw) ?? raw;
 export const storyLine: LineReaders["storyLine"] = (t, raw) => readers()?.storyLine(t, raw) ?? null;

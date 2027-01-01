@@ -8,7 +8,7 @@ import type { CSSProperties, Dispatch, RefObject, SetStateAction } from "react";
 import { flushSync } from "react-dom";
 import { cn } from "@/lib/cn";
 import { useLocale, useT, useTp } from "@/lib/locale";
-import { castRefusalLine } from "@/lib/battlemap/cast-refusal-words";
+import { castRefusalLine } from "@/lib/i18n/line-readers";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { askConcentrationSwap, isConcentrationQuestion } from "@/components/concentration-prompt";
 import type { ConcentrationSwap } from "@/lib/dm/concentration-confirm-logic";
