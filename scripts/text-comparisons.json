@@ -2234,7 +2234,7 @@
     "lib/dm/object-damage.ts#toLowerCase": [["key",1,"damage type"]],
     "lib/dm/ooc-question.ts#re-affix": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/ooc-question.ts#re-word": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["key",1,"the (ooc) marker ODM writes on table talk, and the OOC: a model writes for it, at the head of a line of a turn's own narration (withoutOocLabels): the server's own label, the same at every table"],["english-extra",1,"PROMISES_CHANGE: an out-of-character answer that says in English it will change the record (\"I'll correct it\") when it called no tool, read only at an English table as a net under the instruction that serves every language; a miss leaves the answer as it was written, which is what every other table gets"]],
-    "lib/dm/ooc-question.ts#str-eq": [["key",6,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
+    "lib/dm/ooc-question.ts#str-eq": [["key",7,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/open-roll-logic.ts#str-eq": [["key",6,"a roll kind the engine fixes, ids and the turn key a card was parked on"]],
     "lib/dm/opportunity-strike.ts#str-eq": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["key",1,"an unarmed strike by the engine's own attack name, which credits no item with a kill's growth"]],
     "lib/dm/opportunity-strike.ts#str-includes": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],

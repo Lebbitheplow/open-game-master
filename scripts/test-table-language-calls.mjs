@@ -331,6 +331,7 @@ const CLASSIFIED = {
   "src/lib/image-english.ts": { prose: 0, machine: 1 },
   // The story chosen before a campaign is planned: names and places the players will read.
   "src/lib/dm/story-pitch.ts": { prose: 1, machine: 0 },
+  "src/lib/dm/prologue.ts": { prose: 1, machine: 0 },
   "src/lib/dm/scene-notes.ts": { prose: 1, machine: 0 },
   // A story message put into one player's language, or a player's line put
   // into the table's: its prompt names the language itself, which the

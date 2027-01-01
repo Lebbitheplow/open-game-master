@@ -67,9 +67,9 @@ export function prologueSystem(heroes: number, players: number): string {
 Write it as ${prologueWords(heroes)} words of plain, spoken prose in short paragraphs, in this order:
 First the world, as somebody who lives there would tell it: how people here live and earn, one custom or fear they all share, and what has lately gone wrong. Two or three concrete things, no history lesson.
 Then the heroes. For each, what the others noticed first and one thing people say of them or have seen them do, drawn from what their player wrote. Hint at a past and leave its secret for its player to tell. Say what can be seen and heard of a hero, never what they think, feel, want or decide. ${who}
-Last, what brings them together and what they have been asked or have come to do. End as they reach the place where the first scene opens, before anything happens there.
+Last, what brings them together and what they have been asked or have come to do. End with the place where the first scene opens in front of them, before anybody there has moved or spoken, them included.
 
-Tell only what everybody knows: what stands below, and ordinary life around it. The trouble is the one you are told of: bring in no second one, and where you are not told something, leave it out. Name no person who is not named below, and do not hint at who or what is behind the trouble. Ask the players nothing and settle nothing for them. No title, no headings, no lists, no long dashes. Answer with the prologue alone.`;
+Tell only what everybody knows: what stands below, and ordinary life around it. The trouble is the one you are told of: bring in no second one, and where you are not told something, leave it out. Name no person who is not named below, and do not hint at who or what is behind the trouble. Say nothing as your own opinion, ask the players nothing and settle nothing for them. No title, no headings, no lists, no long dashes. Answer with the prologue alone.`;
 }
 
 const oneLine = (text: string, max: number) => clipText(text.replace(/\s+/g, " ").trim(), max);
