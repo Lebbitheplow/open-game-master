@@ -1,3 +1,4 @@
+import { toldNewsLine } from "@/lib/world/news-told-logic";
 import { getDatabase, parseJson } from "@/lib/db/core";
 import { codexMarks, latestRename, markKey, type CodexRename } from "@/lib/db/codex";
 import { listFactsVisibleTo } from "@/lib/db/facts";
@@ -89,7 +90,7 @@ function readRows(campaignId: string, afterSeq: number, toSeq: number): CodexRec
   return rows.map((row) => ({
     seq: row.seq,
     authorType: row.author_type,
-    content: row.content,
+    content: row.author_type === "system" ? toldNewsLine(row.content) : row.content,
     speakers: parseJson<Array<{ speaker?: { name?: unknown } }>>(row.speech_json ?? "[]", [])
       .map((line) => (typeof line?.speaker?.name === "string" ? line.speaker.name : ""))
       .filter(Boolean),

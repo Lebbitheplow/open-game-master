@@ -7,7 +7,7 @@ import { suite } from "./lib/enforce-harness.mjs";
 import { read, routes } from "./lib/table-reader.mjs";
 
 const { test, finish } = suite("test-news-told");
-const { insertFact, getFactById, listNewsFacts, markNewsHeard, recordExtractedFacts } = await import("../src/lib/db/facts.ts");
+const { insertFact, getFactById, listNewsFacts, markNewsHeard, recordExtractedFacts, updateFactText } = await import("../src/lib/db/facts.ts");
 const { insertCampaignMessage, listRecentMessages } = await import("../src/lib/db/messages.ts");
 const { allocateSeq } = await import("../src/lib/db/campaigns.ts");
 const { insertFaction } = await import("../src/lib/db/factions.ts");
@@ -22,6 +22,8 @@ const { placeNewsText } = await import("../src/lib/world/place-state-logic.ts");
 const { hearNewsOnArrival } = await import("../src/lib/world/news.ts");
 const { toldNews, toldNewsLine } = await import("../src/lib/world/news-told-logic.ts");
 const { newsLineWords, newsWords } = await import("../src/lib/world/news-words.ts");
+const { handleSearchLore } = await import("../src/lib/dm/lore-search.ts");
+const { previewRename, applyRename } = await import("../src/lib/codex/rename.ts");
 const { translate } = await import("../src/lib/i18n/translate.ts");
 for (const locale of ["de", "fr", "es", "zh", "tr", "ru"]) await import(`../src/lib/i18n/${locale}-catalog.ts`);
 
@@ -120,6 +122,41 @@ await test("a table that hears it: nothing a player is sent holds the note, and 
   assert.deepEqual(recordExtractedFacts(world.campaignId, [again], "simulation", { knownBy: "dm", news: true }), []);
   const next = recordExtractedFacts(world.campaignId, [{ ...again, fact: 'Off-screen, "The Zorq Pact" advanced: Smoke stands over the harbour and nobody may leave by the north gate.' }], "simulation", { knownBy: "dm", news: true });
   assert.match(getFactById(next[0].id).fact, LEAK, "untold news stays whole for the GM");
+  world.close();
+});
+
+await test("the GM's note outlives an edit, a search and a rename, and none of them tells it", async () => {
+  const world = await openWorld({});
+  const lead = world.addHero({ name: "Lead" });
+  const ona = upsertNpc({ campaignId: world.campaignId, name: "Ona" });
+  const arc = insertFact({ campaignId: world.campaignId, category: "world", subject: "The Zorq Pact", fact: 'Off-screen, "The Zorq Pact" advanced: Ona has lost three boats.', knownBy: "dm", source: "simulation", news: true });
+  const goal = insertFact({ campaignId: world.campaignId, category: "npc", subject: "Ona", fact: `Off-screen, Ona achieved what they were working toward: ${GOAL}`, knownBy: "dm", source: "simulation", news: true });
+  insertCampaignMessage({ campaignId: world.campaignId, seq: allocateSeq(world.campaignId), authorType: "system", content: `Word reaches you in Mill Lane: Ona gained ground toward: ${GOAL}` });
+  markNewsHeard(world.campaignId, [arc.id, goal.id]);
+  const row = (id) => getDatabase().prepare("SELECT subject, fact, category FROM world_facts WHERE id = ?").get(id);
+
+  // The form sends back the words it was shown, and another field alone.
+  const before = row(goal.id);
+  assert.equal(updateFactText(goal.id, { fact: getFactById(goal.id).fact }).fact, "Ona is said to have got what they were after.");
+  assert.deepEqual(row(goal.id), before, "saved unchanged, the note stays");
+  updateFactText(arc.id, { category: "lore" });
+  assert.match(row(arc.id).subject, LEAK);
+  assert.match(row(arc.id).fact, LEAK);
+  assert.equal(updateFactText(arc.id, { fact: "Ona's boats came home." }).fact, "Ona's boats came home.", "words of the GM's own are theirs");
+  updateFactText(arc.id, { fact: 'Off-screen, "The Zorq Pact" advanced: Ona has lost three boats.' });
+
+  const found = JSON.stringify(await handleSearchLore(world.campaignId, JSON.stringify({ query: "Ona lost three boats" })));
+  assert.match(found, /lost three boats/);
+  assert.doesNotMatch(found, LEAK);
+
+  const seat = { userId: lead.userId, storyteller: false };
+  const preview = previewRename(world.campaignId, "person", ona.id, "Irsa", seat);
+  assert.ok(preview.groups.some((group) => group.group === "facts" && group.quiet === 2), JSON.stringify(preview.groups));
+  assert.doesNotMatch(JSON.stringify(preview), LEAK);
+  assert.match(JSON.stringify(previewRename(world.campaignId, "person", ona.id, "Irsa", { ...seat, storyteller: true })), LEAK, "a GM who runs the story reads it");
+  applyRename({ campaignId: world.campaignId, kind: "person", id: ona.id, to: "Irsa", skip: [], ...seat });
+  assert.equal(getFactById(goal.id).fact, "Irsa is said to have got what they were after.");
+  assert.match(row(goal.id).fact, LEAK);
   world.close();
 });
 

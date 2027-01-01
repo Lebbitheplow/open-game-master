@@ -1,4 +1,4 @@
-import { toldNews } from "@/lib/world/news-told-logic";
+import { toldFact } from "@/lib/world/news-told-logic";
 import type { WorldLoreEntry } from "@/lib/dm/world-lore-logic";
 import { markFences } from "@/lib/dm/world-lore-logic";
 import { hasInlineDice } from "@/lib/dm/inline-dice-logic";
@@ -220,7 +220,7 @@ export async function handleSearchLore(
   const factCategories = category === "any" ? null : (FACT_CATEGORY_MAP[category] ?? null);
   const factRows = db
     .prepare(
-      `SELECT id, category, subject, fact, known_by, embedding FROM world_facts
+      `SELECT id, category, subject, fact, known_by, source, embedding FROM world_facts
        WHERE campaign_id = ? AND status = 'active'`,
     )
     .all(campaignId) as Array<{
@@ -229,6 +229,7 @@ export async function handleSearchLore(
     subject: string;
     fact: string;
     known_by: string;
+    source: string;
     embedding: Buffer | null;
   }>;
   for (const row of factRows) {
@@ -238,13 +239,14 @@ export async function handleSearchLore(
     if (factCategories && !factCategories.includes(row.category)) {
       continue;
     }
+    // What the party heard is told as they heard it, so no secret behind it,
+    // an arc's own name among them, reads as something they know.
+    const told = toldFact(row);
     candidates.push({
       id: `fact:${row.id}`,
       source: "fact",
-      ref: `${row.category}${row.subject ? `: ${row.subject}` : ""}`,
-      // What the party heard is told as they heard it, so no secret behind it
-      // reads as something they know.
-      text: (row.known_by === "party" ? toldNews(row.fact).text : row.fact).slice(0, TEXT_CLIP),
+      ref: `${row.category}${told.subject ? `: ${told.subject}` : ""}`,
+      text: told.fact.slice(0, TEXT_CLIP),
       haystack: `${row.subject} ${row.fact}`,
       embedding: row.embedding,
     });

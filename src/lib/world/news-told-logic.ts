@@ -71,6 +71,14 @@ export function toldNews(fact: string): ToldNews {
   return { text: toldNote(first[0], said.slice(0, first.index).trim(), first[1]), namesArc: false };
 }
 
+// A row of world facts as everyone but the record itself reads it: news the
+// party has heard is what word told them, and the rest is as written.
+export function toldFact(row: { subject: string; fact: string; known_by: string; source: string }): { subject: string; fact: string } {
+  if (row.source !== "simulation" || row.known_by !== "party") return { subject: row.subject, fact: row.fact };
+  const told = toldNews(row.fact);
+  return { subject: told.namesArc ? "" : row.subject, fact: told.text };
+}
+
 const NEWS_LINE = /^(Word reaches you(?: in (.+?))?)(?:, \d+ pieces of news)?: ([\s\S]+)$/u;
 
 export function newsLineParts(content: string): { place: string; news: string } | null {
