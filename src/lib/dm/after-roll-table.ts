@@ -132,6 +132,14 @@ export type AfterRollRow = {
   // Its last use is kept for a death save ("the last luck point is spent
   // only on a death save").
   lastForDeath?: boolean;
+  // A seat with no card spends it on an ally's failed roll (the ruling on
+  // issue #1789, point 3; ally-settle.ts), and what it costs there, by which
+  // one of several is chosen: `free` the reaction alone, `last` what is
+  // dearest. `settleKinds` keeps it to fewer rolls here too.
+  helps?: AfterRollSettleCost;
+  // Only a death save that would kill the ally, and a holder with no
+  // exhaustion (Convergent Future).
+  helpsOnlyDying?: boolean;
   // The holder's own use is offered among the helpers' choices, after
   // theirs, where whether its reaction is free is read from the fight
   // (after-roll.ts allyChoicesFor), not with the roller's own options.
@@ -209,6 +217,7 @@ export const AFTER_ROLL_ROWS = [
     when: "short",
     settles: true,
     settleCost: "held_back",
+    helps: "held_back",
     settleKinds: ["save"],
     watch: {
       hint: "use Chronal Shift on it",
@@ -290,6 +299,7 @@ export const AFTER_ROLL_ROWS = [
     when: "short",
     cardOnly: true,
     settles: true,
+    helps: "use",
     ownAmongHelpers: true,
     watch: {
       hint: "add your Intelligence modifier to a save that fails",
@@ -338,6 +348,7 @@ export const AFTER_ROLL_ROWS = [
     effect: "add_flat",
     amount: { kind: "flat", value: 10 },
     when: "short",
+    helps: "use",
     cardOnly: true,
     label: "War God's Blessing: add {amount}",
     note: "Use your reaction and a use of Channel Divinity: add {amount} to this attack roll.",
@@ -531,6 +542,8 @@ export const AFTER_ROLL_ROWS = [
     effect: "own",
     module: "fate-turn-logic.ts",
     when: "short",
+    helps: "last",
+    helpsOnlyDying: true,
     watch: {
       hint: "decide a save or check with Convergent Future",
       button: "Decide it {when}",
@@ -555,6 +568,8 @@ export const AFTER_ROLL_ROWS = [
     effect: "own",
     module: "fate-turn-logic.ts",
     when: "short",
+    helps: "use",
+    settleKinds: ["save"],
     watch: {
       hint: "bend a save or check by 1d4",
       button: "Bend it 1d4 {when}",
@@ -579,6 +594,7 @@ export const AFTER_ROLL_ROWS = [
     effect: "own",
     module: "bountiful-luck.ts",
     when: "short",
+    helps: "free",
     watch: {
       hint: "let an ally roll a 1 on the d20 again",
       button: "Let them roll the 1 again {when}",
@@ -634,6 +650,7 @@ export const AFTER_ROLL_ROWS = [
     effect: "own",
     module: "mt-fb-runes.ts",
     when: "short",
+    helps: "free",
     settles: true,
     label: "Prophetic State: roll with advantage",
     note: "Use your reaction (the Storm Rune's prophetic state): this {what} has advantage, one more d20 and the higher kept.",
@@ -875,6 +892,9 @@ export const BARE_REFUSED_ROWS: readonly AfterRollRow[] = (AFTER_ROLL_ROWS as re
 const settleRank = (row: AfterRollRow) => SETTLE_COSTS.indexOf(row.settleCost ?? "use");
 // By what they cost, and in the table's order within one cost (a sort keeps it).
 export const SETTLED_ROWS: readonly AfterRollRow[] = (AFTER_ROLL_ROWS as readonly AfterRollRow[]).filter((row) => row.settles).sort((a, b) => settleRank(a) - settleRank(b));
+
+// The rows a seat with no card helps an ally with, cheapest first.
+export const HELPER_ROWS: readonly AfterRollRow[] = (AFTER_ROLL_ROWS as readonly AfterRollRow[]).filter((row) => row.helps).sort((a, b) => SETTLE_COSTS.indexOf(a.helps!) - SETTLE_COSTS.indexOf(b.helps!));
 
 // The roll's kind in the table's words.
 export function kindOf(rollKind: string): AfterRollKind | null {

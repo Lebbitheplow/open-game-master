@@ -108,7 +108,7 @@ export function takeSettledLines(): string[] {
 }
 
 const deathSave = (roll: SettledRoll) => "death" in roll && roll.death === true;
-const fails = (outcome: RollResult, roll: SettledRoll) => ("ac" in roll ? !attackHits(outcome, roll.ac) : outcome.total < roll.dc || (deathSave(roll) && outcome.natural === 1));
+export const fails = (outcome: RollResult, roll: SettledRoll) => ("ac" in roll ? !attackHits(outcome, roll.ac) : outcome.total < roll.dc || (deathSave(roll) && outcome.natural === 1));
 
 // Whether the row answers this roll on a seat with no card, beyond what the
 // card would offer: the kinds it is kept to, its last use kept for a death
@@ -158,7 +158,7 @@ const ONCE_A_TURN = ["unerring_accuracy", "extinction"];
 // The pool a row is paid from, as the line names it, and its uses. None for a
 // row that costs the reaction alone (Lucky Footwork) or is once a turn
 // (Unerring Accuracy, Extinction).
-function poolOf(sheet: CharacterSheet | null, row: AfterRollRow): { id: string; label: string; left: string } | null {
+export function poolOf(sheet: CharacterSheet | null, row: AfterRollRow): { id: string; label: string; left: string } | null {
   const psionic = PSIONIC_ROWS.includes(row.id);
   const id = row.cost === "channel_divinity" ? CHANNEL_DIVINITY : row.cost === "luck_point" ? LUCK_POINTS : psionic ? PSIONIC_ENERGY : row.counter;
   const state = id ? sheet?.resources?.[id] : undefined;

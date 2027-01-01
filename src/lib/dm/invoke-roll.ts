@@ -24,6 +24,7 @@ import { beforeRollWords, ownBeforeRollChoices } from "@/lib/dm/before-roll-logi
 import { recordRequestedSave } from "@/lib/dm/requested-save";
 import { afterRollOptions, canWaitOnRoll } from "@/lib/dm/after-roll-logic";
 import { allyChoicesFor, reactionFreeFor, rollsCanWait } from "@/lib/dm/after-roll";
+import { settleAllyHelp } from "@/lib/dm/ally-settle";
 import { noteShift, takeShift } from "@/lib/dm/chronal-shift";
 import { takeFate } from "@/lib/dm/fate-turn";
 import { takeLineage } from "@/lib/dm/lineage-watch";
@@ -686,6 +687,11 @@ export function handleRequestRoll(
           ...allyChoicesFor(campaignId, fresh, { kind: args.kind, outcome, dc: args.dc ?? null, save: args.kind === "saving_throw" ? rollAbility(flight) : null }),
         ]
       : [];
+    if (sheet && !options.length && canWaitOnRoll(args.kind) && args.kind !== "initiative" && typeof args.dc === "number") {
+      // Nothing of the roller's own or another player's is left to ask: one
+      // seat with no card may help a roll that still fails (ally-settle.ts).
+      outcome = settleAllyHelp(campaign, sheet, outcome, { kind: args.kind, dc: args.dc, save: args.kind === "saving_throw" ? rollAbility(flight) : null });
+    }
     if (sheet && options.length) {
       const pending = createPendingRoll({
         campaignId,

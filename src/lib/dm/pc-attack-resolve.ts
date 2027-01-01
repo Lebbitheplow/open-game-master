@@ -14,6 +14,7 @@ import { noteShift, takeShift } from "@/lib/dm/chronal-shift";
 import { takeLineage } from "@/lib/dm/lineage-watch";
 import { settleAttackDie } from "@/lib/dm/forced-save";
 import { settleRows } from "@/lib/dm/after-roll-settle";
+import { settleAllyHelp } from "@/lib/dm/ally-settle";
 import { recordRoll } from "@/lib/dm/roll-record";
 import { d20Expression, rollExpression, type RollResult } from "@/lib/dice";
 import type { RollVisibility } from "@/lib/battlemap/fx-plan";
@@ -133,7 +134,10 @@ export function rollPcAttack(plan: AttackPlan, strike: Strike, mote: HeldMote | 
   // their card above. The record goes with it, for the rows that read the
   // weapon, the turn and the creature attacked (Unerring Accuracy, Extinction,
   // Homing Strikes), as the card reads them.
-  const hitOutcome = theirs ? withDie : settleRows(campaign, sheet, withDie, { kind: "attack", ac: recordTargetAc(campaign.id, record), critRange: record.critRange ?? 20, advantage: plan.advantage, elvenAccuracy: record.elvenAccuracy === true, swing: record });
+  const ownOutcome = theirs ? withDie : settleRows(campaign, sheet, withDie, { kind: "attack", ac: recordTargetAc(campaign.id, record), critRange: record.critRange ?? 20, advantage: plan.advantage, elvenAccuracy: record.elvenAccuracy === true, swing: record });
+  // Then one seat with no card may help a miss that stands (ally-settle.ts):
+  // a player's own card, where there was one, has closed by now.
+  const hitOutcome = settleAllyHelp(campaign, sheet, ownOutcome, { kind: "attack", ac: recordTargetAc(campaign.id, record), critRange: record.critRange ?? 20, advantage: plan.advantage, elvenAccuracy: record.elvenAccuracy === true });
   const hitRoll = recordRoll({
     campaignId: campaign.id,
     characterId: sheet.id,
