@@ -46,6 +46,7 @@ import { initiativeParts, nameTarget } from "@/lib/roll-parts";
 import { argumentsRefusal, type ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { fieldSheetFoes, sheetFoesByName, type SheetFoe, type SheetFoeEntry } from "@/lib/dm/sheet-foes";
+import { smallerRoster, type FitFoe } from "@/lib/dm/foe-fit-logic";
 import { creatureBlockOf } from "@/lib/dm/npc-creature";
 import { castMemberNamed, fieldsByName, fitStandIns, fittedLine, unknownMonsterRefusal } from "@/lib/dm/cast-foes";
 import { plannedEntry } from "@/lib/dm/planned-foes";
@@ -147,6 +148,18 @@ export type ResolvedEnemyRequest = {
   // sent for it, which it never fights above.
   planned?: { foe: PlannedFoe; seed: string; asked?: number };
 };
+
+// A resolved foe as the refusals that offer a smaller roster read it.
+export function fitFoe(entry: ResolvedEnemyRequest): FitFoe {
+  return {
+    slug: entry.slug,
+    name: entry.name,
+    cr: entry.stats.cr,
+    type: entry.stats.type,
+    ...(entry.npcId || entry.sheetFoe || entry.returning || entry.fitted ? { fixed: true } : {}),
+    ...(entry.carries || entry.led ? { paired: true } : {}),
+  };
+}
 
 // The rider whose initiative each row takes, by index: a controlled mount
 // rolls none ("The initiative of a controlled mount changes to match yours
@@ -628,7 +641,7 @@ export function handleAddEnemies(
     return double;
   }
   if ("unknownMonster" in outcome) {
-    return unknownMonsterRefusal(campaign.id, outcome.unknownMonster, args.enemies.length);
+    return unknownMonsterRefusal(campaign, outcome.unknownMonster, args.enemies, fightingParty(campaign, atTheFight(encounter, sheets)).map((sheet) => sheet.level));
   }
   if ("unknownReturning" in outcome) {
     return unknownReturning(campaign.id, outcome.unknownReturning);
@@ -679,7 +692,7 @@ export function handleAddEnemies(
   const ceiling = encounterCeiling(campaign.difficulty, evaluation.thresholds.deadly);
   if (evaluation.adjustedXp > ceiling) {
     return {
-      error: `Too deadly: with these reinforcements the adjusted XP is ${evaluation.adjustedXp} vs an allowed ceiling of ${ceiling}. Add fewer or weaker enemies.${fitWords(partyLevels, ceiling, { asked: arrivingStanding.filter((entry) => !entry.led).length, beside: takingOwnTurn(standing, encounter).map((enemy) => enemy.cr), led: standing.filter((enemy) => enemy.ledBy).map((enemy) => enemy.cr) })}${keepThePeople(campaign, partyLevels, arrivingStanding, standing.length > 0)}`,
+      error: `Too deadly: with these reinforcements the adjusted XP is ${evaluation.adjustedXp} vs an allowed ceiling of ${ceiling}. Add fewer or weaker enemies.${fitWords(partyLevels, ceiling, { asked: arrivingStanding.filter((entry) => !entry.led).length, beside: takingOwnTurn(standing, encounter).map((enemy) => enemy.cr), led: standing.filter((enemy) => enemy.ledBy).map((enemy) => enemy.cr) })}${keepThePeople(campaign, partyLevels, arrivingStanding, standing.length > 0)}${smallerRoster(partyLevels, ceiling, arrivingStanding.map(fitFoe), { own: takingOwnTurn(standing, encounter).map((enemy) => enemy.cr), led: standing.filter((enemy) => enemy.ledBy).map((enemy) => enemy.cr) })}`,
       retry: true,
     };
   }

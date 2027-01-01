@@ -74,13 +74,14 @@ import { rollExpression } from "@/lib/dice";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
 import { computeSheetDerived } from "@/lib/srd";
 import { fitStandIns, fittedLine, hostilesNotIn, unknownMonsterRefusal } from "@/lib/dm/cast-foes";
+import { smallerRoster } from "@/lib/dm/foe-fit-logic";
 import { fightOverRefusal, noFightRefusal } from "@/lib/dm/cast-foes-scene";
 import { notInFightLine } from "@/lib/dm/cast-foes-logic";
 import { repeatedWave } from "@/lib/dm/repeated-wave";
 import { fightingParty, keepThePeople, MAX_COMBATANTS, rosterBudget } from "@/lib/dm/party-budget";
 import { suggestEnemies } from "@/lib/bestiary";
 import { paintFightingCast } from "@/lib/dm/fight-portraits";
-import { arrivalSounds, carriedIndexes, enemyRequestSchema, enterHidden, fieldedCopies, fieldedStats, groupInitiatives, ledIndexes, pairLine, resolveEnemyRequests, UNSEEN_SPAWN_NOTE } from "@/lib/dm/encounter-spawn";
+import { arrivalSounds, carriedIndexes, enemyRequestSchema, enterHidden, fieldedCopies, fieldedStats, fitFoe, groupInitiatives, ledIndexes, pairLine, resolveEnemyRequests, UNSEEN_SPAWN_NOTE } from "@/lib/dm/encounter-spawn";
 import { linkPairs, onOwnToken, seatFreedMounts, takingOwnTurn, unseatLedMounts } from "@/lib/dm/enemy-riders";
 import { doubleInRoster } from "@/lib/dm/one-body";
 import { arrivalsFor, unknownReturning } from "@/lib/dm/foe-return";
@@ -417,7 +418,7 @@ function handleStartEncounter(
     return double;
   }
   if ("unknownMonster" in outcome) {
-    return unknownMonsterRefusal(campaign.id, outcome.unknownMonster, args.enemies.length, `Good picks for this world: ${suggestionLines(campaign, sheets)}.`);
+    return unknownMonsterRefusal(campaign, outcome.unknownMonster, args.enemies, fightingParty(campaign, sheets).map((sheet) => sheet.level), `Good blocks for this world: ${suggestionLines(campaign, sheets)}.`);
   }
   if ("unknownReturning" in outcome) {
     return unknownReturning(campaign.id, outcome.unknownReturning);
@@ -516,8 +517,11 @@ function handleStartEncounter(
   fitStandIns(campaign, partyLevels, standingRoster);
   const { evaluation, ceiling, stagedXp, tooDeadly } = rosterBudget(campaign, partyLevels, standingRoster);
   if (tooDeadly) {
+    // The picks are a last resort: listed beside a way to keep the story's
+    // foe, they had it swapped for a bandit.
+    const smaller = smallerRoster(partyLevels, ceiling, standingRoster.map(fitFoe));
     return {
-      error: `Too deadly for this party: adjusted XP ${stagedXp} vs an allowed ceiling of ${ceiling} (difficulty ${campaign.difficulty}). Use fewer or weaker enemies.${fitWords(partyLevels, ceiling, { asked: standingRoster.filter((entry) => !entry.led).length })}${keepThePeople(campaign, partyLevels, standingRoster)} Good picks for this world: ${suggestionLines(campaign, sheets)}.`,
+      error: `Too deadly for this party: adjusted XP ${stagedXp} vs an allowed ceiling of ${ceiling} (difficulty ${campaign.difficulty}). Use fewer or weaker enemies.${fitWords(partyLevels, ceiling, { asked: standingRoster.filter((entry) => !entry.led).length })}${keepThePeople(campaign, partyLevels, standingRoster)}${smaller || ` Good picks for this world: ${suggestionLines(campaign, sheets)}.`}`,
       retry: true,
     };
   }
