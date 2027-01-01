@@ -18237,7 +18237,22 @@
     "Lucky Footwork: add 1d4": "Paso afortunado: añade 1d4",
     "Use your reaction: roll 1d4 and add it to this Dexterity save.": "Usa tu reacción: tira 1d4 y súmalo a esta salvación de Destreza.",
     "Inspired Ingenuity: make the d20 a 10": "Ingenio inspirado: convierte el d20 en un 10",
-    "Use your reaction and Inspired Ingenuity (once a short rest): the d20 of this check counts as a 10.": "Usa tu reacción e Ingenio inspirado (una vez por descanso corto): el d20 de esta prueba cuenta como un 10."
+    "Use your reaction and Inspired Ingenuity (once a short rest): the d20 of this check counts as a 10.": "Usa tu reacción e Ingenio inspirado (una vez por descanso corto): el d20 de esta prueba cuenta como un 10.",
+    "{name}: {feature} turned the failed roll: {did}.": "{name}: {feature} convierte en éxito la tirada fallida: {did}.",
+    "{name}: {feature} was spent on the failed roll and it still fails: {did}.": "{name}: {feature} se gastó en la tirada fallida y aun así falla: {did}.",
+    "{name}: {feature} did not carry the failed roll ({change}) and is kept: {did}.": "{name}: {feature} no bastó para salvar la tirada fallida ({change}) y se conserva: {did}.",
+    "{helper}: {feature} turned {roller}'s failed roll: {did}.": "{helper}: {feature} convierte en éxito la tirada fallida de {roller}: {did}.",
+    "{helper}: {feature} was spent on {roller}'s failed roll and it still fails: {did}.": "{helper}: {feature} se gastó en la tirada fallida de {roller} y aun así falla: {did}.",
+    "{from} became {to}": "{from} pasa a {to}",
+    "{total} stands": "{total} se mantiene",
+    "rolled again": "nueva tirada",
+    "rolled again with advantage": "nueva tirada con ventaja",
+    "one more d20 and the higher kept": "otro d20 y se queda el más alto",
+    "the d20 counts as a 10": "el d20 cuenta como un 10",
+    "{pool}: {left} of {max} left": "{pool}: quedan {left} de {max}",
+    "Luck points": "Puntos de suerte",
+    "their reaction is spent": "su reacción queda gastada",
+    "once a turn": "una vez por turno"
   },
   "contexts": {
     "this": {

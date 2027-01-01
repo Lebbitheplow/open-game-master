@@ -108,6 +108,8 @@ export function takeSettledLines(): string[] {
 }
 
 const deathSave = (roll: SettledRoll) => "death" in roll && roll.death === true;
+// The failed roll, as the line names it (ally-settle.ts too).
+export const failedRoll = (roll: SettledRoll) => (deathSave(roll) ? "failed death save" : kindOf(roll.kind) === "save" ? "failed save" : "failed check");
 export const fails = (outcome: RollResult, roll: SettledRoll) => ("ac" in roll ? !attackHits(outcome, roll.ac) : outcome.total < roll.dc || (deathSave(roll) && outcome.natural === 1));
 
 // Whether the row answers this roll on a seat with no card, beyond what the
@@ -180,7 +182,7 @@ function costOf(row: AfterRollRow, left: string | undefined, kept: boolean, reac
 // What the row did to the roll, in a few words.
 function lineFor(row: AfterRollRow, roll: SettledRoll, before: RollResult, after: RollResult, spent: boolean, cost: string): string {
   const kind = kindOf(roll.kind);
-  const failure = kind === "attack" ? "miss" : kind === "save" ? "failed save" : "failed check";
+  const failure = kind === "attack" ? "miss" : failedRoll(roll);
   const did =
     row.effect === "reroll_edge"
       ? `rolled again with advantage, ${before.total} became ${after.total}`

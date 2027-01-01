@@ -18237,7 +18237,22 @@
     "Lucky Footwork: add 1d4": "Lucky Footwork: 1d4 ekle",
     "Use your reaction: roll 1d4 and add it to this Dexterity save.": "Tepkinizi kullanın: 1d4 atıp bu Çeviklik kurtarışına ekleyin.",
     "Inspired Ingenuity: make the d20 a 10": "Inspired Ingenuity: d20'yi 10 yap",
-    "Use your reaction and Inspired Ingenuity (once a short rest): the d20 of this check counts as a 10.": "Tepkinizi ve Inspired Ingenuity'yi kullanın (kısa dinlenme başına bir): bu testin d20'si 10 sayılır."
+    "Use your reaction and Inspired Ingenuity (once a short rest): the d20 of this check counts as a 10.": "Tepkinizi ve Inspired Ingenuity'yi kullanın (kısa dinlenme başına bir): bu testin d20'si 10 sayılır.",
+    "{name}: {feature} turned the failed roll: {did}.": "{name}: {feature} başarısız atışı başarıya çevirdi: {did}.",
+    "{name}: {feature} was spent on the failed roll and it still fails: {did}.": "{name}: {feature} başarısız atışa harcandı ama atış yine başarısız: {did}.",
+    "{name}: {feature} did not carry the failed roll ({change}) and is kept: {did}.": "{name}: {feature} başarısız atışı kurtaramadı ({change}) ve harcanmadı: {did}.",
+    "{helper}: {feature} turned {roller}'s failed roll: {did}.": "{helper}: {feature}, {roller} için başarısız atışı başarıya çevirdi: {did}.",
+    "{helper}: {feature} was spent on {roller}'s failed roll and it still fails: {did}.": "{helper}: {feature}, {roller} için başarısız atışa harcandı ama atış yine başarısız: {did}.",
+    "{from} became {to}": "{from} yerine {to}",
+    "{total} stands": "{total} olarak kaldı",
+    "rolled again": "yeniden atıldı",
+    "rolled again with advantage": "avantajla yeniden atıldı",
+    "one more d20 and the higher kept": "bir d20 daha, yüksek olan geçerli",
+    "the d20 counts as a 10": "d20 10 sayılır",
+    "{pool}: {left} of {max} left": "{pool}: {left}/{max} kaldı",
+    "Luck points": "Şans puanları",
+    "their reaction is spent": "tepkisi harcandı",
+    "once a turn": "sırada bir kez"
   },
   "contexts": {
     "this": {

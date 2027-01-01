@@ -60,10 +60,10 @@ const EVERY = [...FIGHT_SENTENCES, ...SHORT_FIGHT_SENTENCES];
 
 // A value for each slot that reads the same in every language: numbers, and
 // names no table knows.
-const NUMBERS = { ac: 15, bonus: 2, count: 4, damage: 8, dc: 13, feet: 10, hours: 3, hp: 7, left: 24, level: 5, lost: 6, max: 30, rolled: 18, roll: 17 };
-const NAMES = { attacker: "Goblin 1", walker: "Bram", healer: "Kara", rider: "Grusha", mount: "Dapple", target: "Goblin 2", ally: "Tovin", caster: "Ilvane", creature: "Goblin 1", list: "Fern, Moss", names: "Fern", spell: "Ashfall Hymn", effect: "Ashfall Hymn", source: "Ashfall Hymn", condition: "Ashmarked", item: "Ashen Loop", weapon: "Ashen Claw", tool: "resolve_spell", cause: "the tide turned", why: "the tide turned", slot: "the tide turned", parry: "the tide turned" };
+const NUMBERS = { ac: 15, bonus: 2, count: 4, damage: 8, dc: 13, feet: 10, hours: 3, hp: 7, left: 24, level: 5, lost: 6, max: 30, rolled: 18, roll: 17, from: 5, to: 14, total: 9 };
+const NAMES = { attacker: "Goblin 1", walker: "Bram", healer: "Kara", rider: "Grusha", mount: "Dapple", target: "Goblin 2", ally: "Tovin", caster: "Ilvane", creature: "Goblin 1", list: "Fern, Moss", names: "Fern", spell: "Ashfall Hymn", effect: "Ashfall Hymn", source: "Ashfall Hymn", condition: "Ashmarked", item: "Ashen Loop", weapon: "Ashen Claw", tool: "resolve_spell", cause: "the tide turned", why: "the tide turned", slot: "the tide turned", parry: "the tide turned", helper: "Ottilie", roller: "Bram", feature: "Ashen Favour", change: "+3", did: "+3", pool: "Channel Divinity" };
 const SAMPLE = { name: "Sera", ...NUMBERS, ...NAMES, ability: "WIS", check: "Perception", type: "fire" };
-const inLanguage = (locale) => ({ ...SAMPLE, ability: translate(locale, "WIS"), check: translate(locale, "Perception"), type: damageTypeWord("fire", locale) });
+const inLanguage = (locale) => ({ ...SAMPLE, ability: translate(locale, "WIS"), check: translate(locale, "Perception"), type: damageTypeWord("fire", locale), pool: translate(locale, "Channel Divinity") });
 const fill = (line, vars = SAMPLE) => line.replace(/\{(\w+)\}/g, (_, slot) => {
   assert.ok(vars[slot] !== undefined, `a sample for {${slot}}`);
   return String(vars[slot]);
@@ -126,6 +126,17 @@ const PIECES = {
   " casts Shield (its reaction, a level-": [" casts Shield (its reaction${cost.slot ? `, a level-${cost.slot} slot`"],
   " slot): +5 AC until its next turn turns ": ["): +5 AC until its next turn turns "],
   " casts Shield (its reaction): +5 AC until its next turn turns ": ["): +5 AC until its next turn turns "],
+  ...Object.fromEntries(
+    ["save", "death save", "check"].flatMap((roll) => [
+      [` turned the failed ${roll}: `, [" turned the ${failure}: ", `"failed ${roll}"`]],
+      [` was spent on the failed ${roll} and it still fails: `, [" was spent on the ${failure} and it still ", '"misses" : "fails"}: ', `"failed ${roll}"`]],
+      [` did not carry the failed ${roll} (`, [" did not carry the ${failure} (", `"failed ${roll}"`]],
+      [`'s failed ${roll}: `, ["turned ${roller.name}'s ${failure}`", `"failed ${roll}"`]],
+      [`'s failed ${roll} and it still fails: `, ["was spent on ${roller.name}'s ${failure} and it still ", '"misses" : "fails"}`', `"failed ${roll}"`]],
+    ]),
+  ),
+  "), and its use is kept: ": ['), and its ${ROLLS_AGAIN.includes(row.id) ? "use" : "die"} is kept: '],
+  "), and its die is kept: ": ['), and its ${ROLLS_AGAIN.includes(row.id) ? "use" : "die"} is kept: '],
   "pact slot level ": ['"pact slot " : ""}level '],
 };
 test("the engine still writes the words of every sentence", () => {
@@ -270,7 +281,7 @@ const special = specialLine({
 });
 function specialIn(locale) {
   const t = tFor(locale);
-  const hurt = (damage) => expected(locale, "{damage} {type} damage", { damage, type: damageTypeWord("fire", locale) });
+  const hurt = (damage) => expected(locale, "{damage} {type} damage", { damage, type: damageTypeWord("fire", locale), pool: translate(locale, "Channel Divinity") });
   return expected(locale, "{name} moves to {square} and uses {ability} ({save} save DC {dc}): {results}.", {
     name: "Ember Wyrm", square: "(4,5)", ability: contentName("actions", "Fire Breath", locale), save: translate(locale, "DEX"), dc: 17,
     results: [
@@ -298,6 +309,36 @@ test("a clause is read beside a turn line the chat has already translated", () =
     assert.ok(out.includes(expected(locale, "{name} is dying: their turn is a death save.", { name: "Sera" })), out);
     assert.ok(out.includes(expected(locale, "Initiative 20: the lair stirs.")), out);
     assert.ok(!/lair_action|Kara ends/.test(out), out);
+  }
+});
+
+test("what the server spent for a seat with no card reads clause by clause", () => {
+  for (const locale of LOCALES) {
+    const t = tFor(locale);
+    const said = (...clauses) => clauses.reduceRight((rest, first) => expected(locale, "{first}; {rest}", { first, rest }));
+    const became = (from, to) => expected(locale, "{from} became {to}", { from, to });
+    const left = (count, max) => expected(locale, "{left} of {max} left", { left: count, max });
+    assert.equal(
+      fightLine(t, "Mirel: Chronal Shift turned Bram's failed save: 5 became 18, 1/2 left."),
+      expected(locale, "{helper}: {feature} turned {roller}'s failed roll: {did}.", { helper: "Mirel", feature: expected(locale, "Chronal Shift"), roller: "Bram", did: said(became(5, 18), left(1, 2)) }),
+    );
+    assert.equal(
+      fightLine(t, "Sera: Lucky was spent on the failed death save and it still fails: one more d20 and the higher kept, 3 became 6, luck points 2/3 left."),
+      expected(locale, "{name}: {feature} was spent on the failed roll and it still fails: {did}.", {
+        name: "Sera",
+        feature: expected(locale, "Lucky"),
+        did: said(expected(locale, "one more d20 and the higher kept"), became(3, 6), expected(locale, "{pool}: {left} of {max} left", { pool: expected(locale, "Luck points"), left: 2, max: 3 })),
+      }),
+    );
+    assert.equal(
+      fightLine(t, "Ottilie: War God's Blessing turned Bram's failed check: 4 became 14, a level of exhaustion, now 1, their reaction is spent."),
+      expected(locale, "{helper}: {feature} turned {roller}'s failed roll: {did}.", {
+        helper: "Ottilie",
+        feature: expected(locale, "War God's Blessing"),
+        roller: "Bram",
+        did: said(became(4, 14), expected(locale, "Exhaustion {level}", { level: 1 }), expected(locale, "their reaction is spent")),
+      }),
+    );
   }
 });
 

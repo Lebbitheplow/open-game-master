@@ -25314,7 +25314,22 @@
     "Lucky Footwork: add 1d4": "Сильные ноги: добавить 1к4",
     "Use your reaction: roll 1d4 and add it to this Dexterity save.": "Используйте реакцию: бросьте 1к4 и добавьте к этому спасброску Ловкости.",
     "Inspired Ingenuity: make the d20 a 10": "Вдохновенная изобретательность: сделать к20 равным 10",
-    "Use your reaction and Inspired Ingenuity (once a short rest): the d20 of this check counts as a 10.": "Используйте реакцию и Вдохновенную изобретательность (раз за короткий отдых): к20 этой проверки считается равным 10."
+    "Use your reaction and Inspired Ingenuity (once a short rest): the d20 of this check counts as a 10.": "Используйте реакцию и Вдохновенную изобретательность (раз за короткий отдых): к20 этой проверки считается равным 10.",
+    "{name}: {feature} turned the failed roll: {did}.": "{name}: «{feature}» превращает проваленный бросок в успех: {did}.",
+    "{name}: {feature} was spent on the failed roll and it still fails: {did}.": "{name}: «{feature}» потрачено на проваленный бросок, но это всё равно провал: {did}.",
+    "{name}: {feature} did not carry the failed roll ({change}) and is kept: {did}.": "{name}: «{feature}» не спасает проваленный бросок ({change}) и не тратится: {did}.",
+    "{helper}: {feature} turned {roller}'s failed roll: {did}.": "{helper}: «{feature}» превращает проваленный бросок ({roller}) в успех: {did}.",
+    "{helper}: {feature} was spent on {roller}'s failed roll and it still fails: {did}.": "{helper}: «{feature}» потрачено на проваленный бросок ({roller}), но это всё равно провал: {did}.",
+    "{from} became {to}": "{from} становится {to}",
+    "{total} stands": "{total} без изменений",
+    "rolled again": "переброс",
+    "rolled again with advantage": "переброс с преимуществом",
+    "one more d20 and the higher kept": "ещё одна d20, остаётся большая",
+    "the d20 counts as a 10": "d20 считается за 10",
+    "{pool}: {left} of {max} left": "{pool}: осталось {left} из {max}",
+    "Luck points": "Единицы удачи",
+    "their reaction is spent": "реакция потрачена",
+    "once a turn": "раз за ход"
   },
   "contexts": {
     "Home": {

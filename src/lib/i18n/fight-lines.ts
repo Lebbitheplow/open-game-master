@@ -11,7 +11,7 @@
 // existing rules have the rest of. A sentence this file does not know stays
 // as written. scripts/test-fight-lines.mjs reads the engine's files and fails
 // when one of them is reworded. Pure and database-free: the browser loads it.
-import { conditionWord } from "@/lib/battlemap/hand-display";
+import { chipName, conditionWord } from "@/lib/battlemap/hand-display";
 import { contentName, type FrNamesTable } from "@/lib/content/names";
 import { damageTypeWord } from "@/lib/dm/damage-logic";
 import { compileLine, type CompiledLine, type EngineLine } from "@/lib/i18n/line-patterns";
@@ -142,6 +142,16 @@ export const FIGHT_SENTENCES: readonly EngineLine[] = [
   "{healer} tends to {name}, and Death's Old Acquaintance needs no Medicine check: {name} is stable (unconscious at 0 HP).",
   "{healer}'s Medicine check ({roll}) meets DC {dc}: {name} is stable (unconscious at 0 HP).",
   "{healer} sings Last Rites over {name}, who stabilizes and is warded against being raised as undead: {name} is stable (unconscious at 0 HP).",
+  // after-roll-settle.ts, ally-settle.ts: what the server spent for a seat
+  // with no card, on a roll the creature's turn forced. One shown sentence for
+  // a save, a death save and a check: each language would need its own three.
+  ...["save", "death save", "check"].flatMap((roll) => [
+    { says: `{name}: {feature} turned the failed ${roll}: {did}.`, shows: "{name}: {feature} turned the failed roll: {did}." },
+    { says: `{name}: {feature} was spent on the failed ${roll} and it still fails: {did}.`, shows: "{name}: {feature} was spent on the failed roll and it still fails: {did}." },
+    ...["use", "die"].map((kept) => ({ says: `{name}: {feature} did not carry the failed ${roll} ({change}), and its ${kept} is kept: {did}.`, shows: "{name}: {feature} did not carry the failed roll ({change}) and is kept: {did}." })),
+    { says: `{helper}: {feature} turned {roller}'s failed ${roll}: {did}.`, shows: "{helper}: {feature} turned {roller}'s failed roll: {did}." },
+    { says: `{helper}: {feature} was spent on {roller}'s failed ${roll} and it still fails: {did}.`, shows: "{helper}: {feature} was spent on {roller}'s failed roll and it still fails: {did}." },
+  ]),
 ];
 
 // Sentences so short that a person could write one too. They are read only in
@@ -194,6 +204,20 @@ export const FIGHT_PHRASES = {
   ],
   slot: ["level {level}: {left}/{max} left", "pact slot level {level}: {left}/{max} left", "{spell} cast as a ritual: no slot spent."],
   source: ["{spell}'s violet ray"],
+  // What a settled row did to the roll and what it cost, clause by clause.
+  did: [
+    "{from} became {to}",
+    "{total} stands",
+    "rolled again",
+    "rolled again with advantage",
+    "one more d20 and the higher kept",
+    "the d20 counts as a 10",
+    { says: "{left}/{max} left", shows: "{left} of {max} left" },
+    { says: "{pool} {left}/{max} left", shows: "{pool}: {left} of {max} left" },
+    { says: "a level of exhaustion, now {level}", shows: "Exhaustion {level}" },
+    "their reaction is spent",
+    "once a turn",
+  ],
 } satisfies Record<string, readonly EngineLine[]>;
 
 // What a slot holds. A name never runs over the end of a sentence (in any
@@ -205,7 +229,7 @@ const EFFECT_NAME = "(?:[^.\\n;!?]|\\.(?!\\s|$))+?";
 const NUMBER = "-?\\d+";
 const REST = "[^\\n]+?";
 const SHAPES: Readonly<Record<string, string>> = {
-  ...Object.fromEntries(["ac", "bonus", "count", "damage", "dc", "feet", "hours", "hp", "left", "level", "lost", "max", "rolled"].map((slot) => [slot, NUMBER])),
+  ...Object.fromEntries(["ac", "bonus", "count", "damage", "dc", "feet", "hours", "hp", "left", "level", "lost", "max", "rolled", "from", "to", "total"].map((slot) => [slot, NUMBER])),
   roll: `${NUMBER}|an automatic failure`,
   condition: EFFECT_NAME,
   effect: EFFECT_NAME,
@@ -214,6 +238,9 @@ const SHAPES: Readonly<Record<string, string>> = {
   tool: "\\w+",
   type: "[a-z][a-z ]*?",
   cause: REST,
+  change: REST,
+  did: REST,
+  pool: "Channel Divinity|Psionic Energy|luck points|sorcery points",
   parry: REST,
   slot: REST,
   why: REST,
@@ -288,6 +315,13 @@ function shownSlot(slot: string, value: string, t: T, locale: Locale): string {
     // Who a swallower left behind, each with the square they lie on.
     case "list":
       return value.replace(/ at (?=\(\d+,\d+\))/g, " ");
+    case "feature":
+      return t(value) === value ? chipName(value, locale) : t(value);
+    case "pool":
+      return t(value[0].toUpperCase() + value.slice(1));
+    case "change":
+    case "did":
+      return apart(value.split(/, (?!now )/).map((clause) => phrase("did", clause, t, locale) ?? clause), t);
     // A check can fail for two reasons at once.
     case "why":
       return apart(value.split("; ").map((why) => phrase(slot, why, t, locale) ?? why), t);

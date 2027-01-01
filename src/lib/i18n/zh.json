@@ -18351,7 +18351,22 @@
     "Lucky Footwork: add 1d4": "幸运步法：追加 1d4",
     "Use your reaction: roll 1d4 and add it to this Dexterity save.": "使用你的反应：掷 1d4 并加到这次敏捷豁免上。",
     "Inspired Ingenuity: make the d20 a 10": "灵感巧思：让 d20 视为 10",
-    "Use your reaction and Inspired Ingenuity (once a short rest): the d20 of this check counts as a 10.": "使用你的反应和灵感巧思（每次短休一次）：本次检定的 d20 视为 10。"
+    "Use your reaction and Inspired Ingenuity (once a short rest): the d20 of this check counts as a 10.": "使用你的反应和灵感巧思（每次短休一次）：本次检定的 d20 视为 10。",
+    "{name}: {feature} turned the failed roll: {did}.": "{name}：{feature}让失败的掷骰转为成功：{did}。",
+    "{name}: {feature} was spent on the failed roll and it still fails: {did}.": "{name}：{feature}用在了失败的掷骰上，但结果仍是失败：{did}。",
+    "{name}: {feature} did not carry the failed roll ({change}) and is kept: {did}.": "{name}：{feature}未能挽回失败的掷骰（{change}），因此没有消耗：{did}。",
+    "{helper}: {feature} turned {roller}'s failed roll: {did}.": "{helper}：{feature}让{roller}失败的掷骰转为成功：{did}。",
+    "{helper}: {feature} was spent on {roller}'s failed roll and it still fails: {did}.": "{helper}：{feature}用在了{roller}失败的掷骰上，但结果仍是失败：{did}。",
+    "{from} became {to}": "{from} 变为 {to}",
+    "{total} stands": "{total} 保持不变",
+    "rolled again": "重新掷骰",
+    "rolled again with advantage": "以优势重新掷骰",
+    "one more d20 and the higher kept": "再掷一个 d20 并取较高者",
+    "the d20 counts as a 10": "d20 视为 10",
+    "{pool}: {left} of {max} left": "{pool}：剩余 {left}/{max}",
+    "Luck points": "幸运点",
+    "their reaction is spent": "其反应已用掉",
+    "once a turn": "每回合一次"
   },
   "contexts": {
     "this": {

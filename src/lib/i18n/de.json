@@ -18237,7 +18237,22 @@
     "Lucky Footwork: add 1d4": "Glückliche Beinarbeit: 1W4 addieren",
     "Use your reaction: roll 1d4 and add it to this Dexterity save.": "Nutze deine Reaktion: Würfle 1W4 und addiere ihn zu diesem Rettungswurf auf Geschicklichkeit.",
     "Inspired Ingenuity: make the d20 a 10": "Inspirierter Einfallsreichtum: den d20 zu einer 10 machen",
-    "Use your reaction and Inspired Ingenuity (once a short rest): the d20 of this check counts as a 10.": "Nutze deine Reaktion und Inspirierter Einfallsreichtum (einmal pro kurzer Rast): Der d20 dieses Wurfs zählt als 10."
+    "Use your reaction and Inspired Ingenuity (once a short rest): the d20 of this check counts as a 10.": "Nutze deine Reaktion und Inspirierter Einfallsreichtum (einmal pro kurzer Rast): Der d20 dieses Wurfs zählt als 10.",
+    "{name}: {feature} turned the failed roll: {did}.": "{name}: {feature} macht aus dem misslungenen Wurf einen Erfolg: {did}.",
+    "{name}: {feature} was spent on the failed roll and it still fails: {did}.": "{name}: {feature} wurde für den misslungenen Wurf eingesetzt, er misslingt trotzdem: {did}.",
+    "{name}: {feature} did not carry the failed roll ({change}) and is kept: {did}.": "{name}: {feature} hätte den misslungenen Wurf nicht gerettet ({change}) und bleibt erhalten: {did}.",
+    "{helper}: {feature} turned {roller}'s failed roll: {did}.": "{helper}: {feature} macht aus dem misslungenen Wurf von {roller} einen Erfolg: {did}.",
+    "{helper}: {feature} was spent on {roller}'s failed roll and it still fails: {did}.": "{helper}: {feature} wurde für den misslungenen Wurf von {roller} eingesetzt, er misslingt trotzdem: {did}.",
+    "{from} became {to}": "aus {from} wird {to}",
+    "{total} stands": "{total} bleibt stehen",
+    "rolled again": "neu gewürfelt",
+    "rolled again with advantage": "neu gewürfelt mit Vorteil",
+    "one more d20 and the higher kept": "ein weiterer W20, der höhere zählt",
+    "the d20 counts as a 10": "der W20 zählt als 10",
+    "{pool}: {left} of {max} left": "{pool}: {left} von {max} übrig",
+    "Luck points": "Glückspunkte",
+    "their reaction is spent": "die Reaktion ist verbraucht",
+    "once a turn": "einmal pro Zug"
   },
   "contexts": {
     "this": {

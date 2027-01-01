@@ -18237,7 +18237,22 @@
     "Lucky Footwork: add 1d4": "Jeu de jambes chanceux : ajouter 1d4",
     "Use your reaction: roll 1d4 and add it to this Dexterity save.": "Utilise ta réaction : lance 1d4 et ajoute-le à ce jet de sauvegarde de Dextérité.",
     "Inspired Ingenuity: make the d20 a 10": "Ingéniosité inspirée : le d20 devient un 10",
-    "Use your reaction and Inspired Ingenuity (once a short rest): the d20 of this check counts as a 10.": "Utilise ta réaction et Ingéniosité inspirée (une fois par repos court) : le d20 de ce test compte comme un 10."
+    "Use your reaction and Inspired Ingenuity (once a short rest): the d20 of this check counts as a 10.": "Utilise ta réaction et Ingéniosité inspirée (une fois par repos court) : le d20 de ce test compte comme un 10.",
+    "{name}: {feature} turned the failed roll: {did}.": "{name} : {feature} transforme le jet raté en réussite : {did}.",
+    "{name}: {feature} was spent on the failed roll and it still fails: {did}.": "{name} : {feature} a été dépensé sur le jet raté, qui reste un échec : {did}.",
+    "{name}: {feature} did not carry the failed roll ({change}) and is kept: {did}.": "{name} : {feature} n’a pas suffi à sauver le jet raté ({change}) et n’est pas dépensé : {did}.",
+    "{helper}: {feature} turned {roller}'s failed roll: {did}.": "{helper} : {feature} transforme le jet raté de {roller} en réussite : {did}.",
+    "{helper}: {feature} was spent on {roller}'s failed roll and it still fails: {did}.": "{helper} : {feature} a été dépensé sur le jet raté de {roller}, qui reste un échec : {did}.",
+    "{from} became {to}": "{from} devient {to}",
+    "{total} stands": "{total} ne change pas",
+    "rolled again": "dé relancé",
+    "rolled again with advantage": "dé relancé avec avantage",
+    "one more d20 and the higher kept": "un d20 de plus, le plus haut est gardé",
+    "the d20 counts as a 10": "le d20 compte comme un 10",
+    "{pool}: {left} of {max} left": "{pool} : {left} sur {max} restants",
+    "Luck points": "Points de chance",
+    "their reaction is spent": "sa réaction est dépensée",
+    "once a turn": "une fois par tour"
   },
   "contexts": {
     "this": {

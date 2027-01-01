@@ -29,7 +29,7 @@ import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { playedByPerson, reactionFreeFor, spendAfterRoll } from "@/lib/dm/after-roll";
 import { helperOption, shiftCanHelp, type AfterRollId } from "@/lib/dm/after-roll-logic";
-import { fails, poolOf, sayOnCall, type SettledRoll } from "@/lib/dm/after-roll-settle";
+import { failedRoll, fails, poolOf, sayOnCall, type SettledRoll } from "@/lib/dm/after-roll-settle";
 import { HELPER_ROWS, kindOf, type AfterRollRow } from "@/lib/dm/after-roll-table";
 import { withinFeet } from "@/lib/dm/authored-saves";
 import { bountifulLuckChoicesFor } from "@/lib/dm/bountiful-luck";
@@ -73,11 +73,12 @@ function offers(campaign: Campaign, helper: CharacterSheet, row: AfterRollRow, r
   return reaches && helperOption(helper, id, judged, { rollerName: roller.name, modifier }) !== null;
 }
 
-// What it cost the helper, as the line ends.
-function costOf(row: AfterRollRow, before: CharacterSheet, after: CharacterSheet | null, reacted: boolean): string {
+// What it cost the helper, as the line ends. Nothing is said of a reaction
+// given outside a fight, where nobody counts them.
+function costOf(row: AfterRollRow, after: CharacterSheet | null, reacted: boolean): string {
   const pool = row.id === "bend_luck" ? after?.resources?.sorcery_points : null;
   const said = pool ? `sorcery points ${pool.max - pool.used}/${pool.max} left` : row.id === "convergent_future" ? `a level of exhaustion, now ${after?.exhaustion ?? 0}` : poolOf(after, row)?.left;
-  return [said, ...(reacted && (!said || row.id === "convergent_future") ? ["their reaction is spent"] : [])].filter(Boolean).join(", ") || `${before.name} pays nothing more`;
+  return [said, ...(reacted && (!said || row.id === "convergent_future") ? ["their reaction is spent"] : [])].filter(Boolean).map((cost) => `, ${cost}`).join("");
 }
 
 // The roll with one such helper's row on it, paid for; the same object back
@@ -103,10 +104,10 @@ export function settleAllyHelp(campaign: Campaign, stale: Pick<CharacterSheet, "
       const spent = spendAfterRoll(campaign, roller, row.id as AfterRollId, outcome, "ac" in roll ? (roll.advantage ?? "none") : "none", helper, "ac" in roll && roll.elvenAccuracy === true, "ac" in roll ? roll.ac : roll.dc);
       if (!spent) continue;
       const kind = kindOf(roll.kind);
-      const failure = kind === "attack" ? "miss" : deathSave(roll) ? "failed death save" : kind === "save" ? "failed save" : "failed check";
+      const failure = kind === "attack" ? "miss" : failedRoll(roll);
       const did = spent.outcome.total === outcome.total ? `${outcome.total} stands` : `${outcome.total} became ${spent.outcome.total}`;
       const turned = fails(spent.outcome, roll) ? `was spent on ${roller.name}'s ${failure} and it still ${kind === "attack" ? "misses" : "fails"}` : `turned ${roller.name}'s ${failure}`;
-      const line = `${helper.name}: ${row.feature} ${turned}: ${did}, ${costOf(row, helper, getSheetById(helper.id), !reactionFreeFor(campaign.id, helper.id))}`;
+      const line = `${helper.name}: ${row.feature} ${turned}: ${did}${costOf(row, getSheetById(helper.id), !reactionFreeFor(campaign.id, helper.id))}`;
       if (lines) {
         lines.push(line);
       } else {
