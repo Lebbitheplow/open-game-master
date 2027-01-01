@@ -171,9 +171,12 @@ const glassWaste = (more = {}) =>
   const delta = { beatsDone: [], beatsSkipped: [], beatAnnotations: [], activeBeat: null, subArcUpdates: [], newSubArcs: [{ name: "New", goal: "g", hook: "", beats: [] }], eventsFired: [], eventsDropped: [], newEvents: [], castUpdates: [], newCast: [], beatRewrites: [], sketchUpdates: [], worldArcUpdates: [] };
   assert.deepEqual(applyArcDelta(full, delta).subArcs.map((entry) => entry.id), full.subArcs.map((entry) => entry.id), "sixteen open threads: the new one waits");
   const one = { ...full, subArcs: full.subArcs.map((entry) => (entry.id === "sa7" ? { ...entry, status: "resolved" } : entry)) };
-  const after = applyArcDelta(one, delta).subArcs;
+  assert.deepEqual(applyArcDelta(one, delta).subArcs.map((entry) => entry.id), full.subArcs.map((entry) => entry.id), "nor while the party has four or more open");
+  // Three open and a long past: the oldest settled one makes room.
+  const settledLog = { ...full, subArcs: full.subArcs.map((entry, index) => (index > 0 && index < 14 ? { ...entry, status: "resolved" } : entry)) };
+  const after = applyArcDelta(settledLog, delta).subArcs;
   assert.equal(after.length, 16);
-  assert.ok(!after.some((entry) => entry.id === "sa7") && after.some((entry) => entry.id === "sa1") && after.at(-1).name === "New");
+  assert.ok(!after.some((entry) => entry.id === "sa2") && after.some((entry) => entry.id === "sa1") && after.at(-1).name === "New");
   ok("a full list makes room from what is settled, never from an open quest");
 }
 

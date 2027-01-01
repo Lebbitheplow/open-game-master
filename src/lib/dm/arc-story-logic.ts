@@ -55,6 +55,8 @@ export type StorySoFar = {
   people: StoryPerson[];
   // People of the plan the story has named and nobody registered.
   named?: StoryNamed[];
+  // The quests the party has open, by their titles and goals.
+  quests?: Array<{ name: string; goal: string }>;
   // Foes killed in a fight, by the name the fight gave them.
   fallen: string[];
   // Closed chapters, oldest first.
@@ -96,7 +98,7 @@ export function heroLine(hero: Pick<StoryHero, "name" | "gender">): string {
 function personLine(person: StoryPerson): string {
   const standing = [
     person.dead ? "DEAD" : "",
-    person.withParty ? "travels with the party as their friend" : "",
+    person.withParty ? (person.captive ? "goes with the party" : "travels with the party as their friend") : "",
     person.captive ? `held prisoner${person.heldBy ? ` by ${person.heldBy}` : ""}` : "",
     !person.dead && !person.withParty ? person.attitude : "",
   ]
@@ -199,6 +201,7 @@ export function renderStorySoFar(story: StorySoFar, arc: StoryArc | null): strin
     story.named?.length
       ? `People of the plan the story has named, in its own last words about them (met or only heard of, as the words say):\n${story.named.map((entry) => `- ${entry.name}: "${clip(entry.passage, NAMED_CHARS)}"`).join("\n")}`
       : "",
+    story.quests?.length ? `Quests the party has open:\n${story.quests.map((quest) => `- ${quest.name}: ${clip(quest.goal, NOTE_CHARS)}`).join("\n")}` : "",
     story.fallen.length ? `Killed in a fight: ${[...new Set(story.fallen)].slice(0, 24).join("; ")}.` : "",
     acts.length ? `Beats already played:\n${acts.join("\n")}` : "",
     story.chapters.length ? `What happened, chapter by chapter, oldest first:\n${chapterLines(story.chapters).join("\n")}` : "",
@@ -209,14 +212,14 @@ export function renderStorySoFar(story: StorySoFar, arc: StoryArc | null): strin
 
 // What every planner given that block is told to do with it.
 export const STORY_SO_FAR_RULE =
-  "You are given THE STORY SO FAR. Plan only from what it says is true now. Everyone in it keeps their name, their kin and their pronouns exactly as listed, and a role one of them already holds is never given to a new person. Whoever the party has met, found or freed is not met, found or freed again. Nothing it shows as done, found, learned, killed, bound or settled is planned again, and nobody dead returns. What a hero's backstory or pack already holds is theirs: no beat or step sends the party to find it.";
+  "You are given THE STORY SO FAR. Plan only from what it says is true now. Everyone in it keeps their name, their kin and their pronouns exactly as listed, and a role one of them already holds is never given to a new person. Whoever the party has met, found or freed is not met, found or freed again. Nothing it shows as done, found, learned, killed, bound or settled is planned again, and nobody dead returns. What comes next grows out of what they brought with them: whoever goes with the party, a prisoner, a ship or a place they took, a quest still open. Whoever is listed as last at a place lives there: meet them there, or leave them out. What a hero's backstory or pack already holds is theirs: no beat or step sends the party to find it.";
 
 // ---- what code can check of a plan against the story --------------------------------------
 
 // The words a person is found by in a plan: the name whole, and each
 // capitalised word of it that is not what they are ("Corl" for "Ferryman
 // Corl", whose note calls him a ferryman).
-function calledBy(person: StoryPerson): string[] {
+export function calledBy(person: StoryPerson): string[] {
   const about = person.note;
   const words = person.name
     .split(/\s+/)

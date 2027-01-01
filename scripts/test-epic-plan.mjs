@@ -9,11 +9,13 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { renderArcPrompt, normalizeStoryArc } = await import("../src/lib/dm/arc-logic.ts");
+const { applyActDetail, applyArcDelta, applySagaChain, renderArcPrompt, normalizeStoryArc } = await import("../src/lib/dm/arc-logic.ts");
 const { actPlanProblems, betterDraft, planWeight, repairPlannedBeats, stepFault, withActDanger, withoutKept } = await import("../src/lib/dm/arc-plan-check.ts");
 const { callsPerson, samePerson } = await import("../src/lib/dm/person-name-logic.ts");
 const { keptOnStage, keptPeople } = await import("../src/lib/dm/plan-people-logic.ts");
 const { parseQuestOutline, questOutlineProblems, villainProblems, villainStep, withFace } = await import("../src/lib/dm/main-quest-logic.ts");
+const { sameGoal } = await import("../src/lib/dm/quest-goal-logic.ts");
+const { doubleQuestProblems, growthProblems, movedPeopleProblems } = await import("../src/lib/dm/act-ground-logic.ts");
 const { keptForNote, keptMark } = await import("../src/lib/dm/arc-secrets-logic.ts");
 
 const ok = (what) => console.log(`ok  ${what}`);
@@ -246,6 +248,80 @@ const arcOf = (more = {}) =>
   assert.match(villainStep(arc, 4), /^The poor quarter/, "where no step names the act's place, they are spread over the acts");
   assert.deepEqual(villainProblems({ ...person, steps: ["井戸に毒を入れる", "門を閉じる"] }, { ...saga, sketches: [{ boss: null }] }), [], "a plan that names no places is not asked for them");
   ok("a villain is somebody who can be met, and their plan happens where the party will be");
+}
+
+// ---- #33: a log a table can follow ---------------------------------------------------------
+{
+  const RUN = {
+    nailed: { name: "What Nailed the Doors", goal: "Find out who nailed the customs house from the inside and what was sealed in the inner office beyond the dark door" },
+    second: { name: "The Second Verse", goal: "Find out who nailed the customs house from the inside and what was sealed in the inner office beyond the dark door." },
+    undoes: { name: "The Song That Undoes", goal: "Write the song that undoes what the first song about Teague cost, and look Tam Fennimore's mother in the eye" },
+    mother: { name: "Tam's Mother's Song", goal: "Deliver the second verse to Tam Fennimore's mother and hear her say the hanged man was innocent" },
+    whistled: { name: "The Song the Hanged Man Whistled", goal: "Reconstruct the second verse Jory never wrote down from the tide-charmers' memory of the song the hanged man was whistling" },
+    bells: { name: "The Tide-Bells", goal: "Find out where Teague's men shipped the tide-bells and what they are used for on the Grey Passage." },
+    cargo: { name: "The Grey Coat's Cargo", goal: "Board the Grey Passage and recover the survey pages, ledger, and sleeping crew before the cargo is moved or destroyed" },
+    vanished: { name: "The Vanished Places", goal: "Find out what happened to the islands, sandbanks and lighthouses that have disappeared from every chart" },
+    mark: { name: "The Tide-Kept Mark", goal: "Follow the labourer in the clay-spatched coat ashore to learn what the tide-kept mark means and why the bells ring with the chain at a different time than the honest chart shows" },
+  };
+  const same = (a, b) => sameGoal(a, b, "english");
+  assert.ok(same(RUN.nailed, RUN.second), "one locked door under two names");
+  assert.ok(same(RUN.undoes, RUN.mother), "one song owed to one mother");
+  for (const [a, b] of [["bells", "cargo"], ["nailed", "vanished"], ["bells", "mark"], ["second", "whistled"], ["undoes", "vanished"], ["cargo", "mark"]]) {
+    assert.ok(!same(RUN[a], RUN[b]), `${a} and ${b} are two quests`);
+  }
+  assert.ok(sameGoal({ name: "Das Lied der Mutter", goal: "Bringt der Mutter von Tam die zweite Strophe des Liedes" }, { name: "Die zweite Strophe", goal: "Die zweite Strophe des Liedes zur Mutter von Tam bringen" }, "german"), "read in the table's own language");
+
+  const thread = (id, quest, status = "active") => ({ id, ...quest, hook: "", beats: [], status });
+  const arc = arcOf({ subArcs: [thread("sa1", RUN.nailed), thread("sa2", RUN.undoes)] });
+  const delta = (...newSubArcs) => ({ beatsDone: [], beatsSkipped: [], beatAnnotations: [], activeBeat: null, subArcUpdates: [], newSubArcs: newSubArcs.map((quest) => ({ ...quest, hook: "", beats: [] })), eventsFired: [], eventsDropped: [], newEvents: [], castUpdates: [], newCast: [] });
+  const names = (next) => next.subArcs.map((subArc) => subArc.name);
+  assert.deepEqual(names(applyArcDelta(arc, delta(RUN.second, RUN.bells), same)), ["What Nailed the Doors", "The Song That Undoes", "The Tide-Bells"], "a second name for an open quest opens nothing");
+  const settled = arcOf({ subArcs: [thread("sa1", RUN.nailed, "resolved"), thread("sa2", RUN.undoes)] });
+  assert.ok(names(applyArcDelta(settled, delta(RUN.second), same)).includes("The Second Verse"), "one that is over may come back");
+  const full = arcOf({ subArcs: [thread("sa1", RUN.nailed), thread("sa2", RUN.undoes), thread("sa3", RUN.bells), thread("sa4", RUN.vanished)] });
+  assert.equal(applyArcDelta(full, delta(RUN.mark, RUN.cargo), same).subArcs.length, 4, "four are open: a fifth waits");
+  const closing = { ...delta(RUN.mark, RUN.cargo), subArcUpdates: [{ id: "sa1", status: "resolved", resolution: "Brand did" }] };
+  assert.deepEqual(applyArcDelta(full, closing, same).subArcs.filter((subArc) => subArc.status === "active").length, 4, "until one is settled");
+
+  const act = (sideQuest) => ({ beats: ["a", "b"], finale: "", bossEvent: null, newEvents: [], newCast: [], sideQuest: { ...sideQuest, hook: "", beats: [] } });
+  assert.deepEqual(names(applyActDetail(arc, act(RUN.mother), same)), ["What Nailed the Doors", "The Song That Undoes"]);
+  assert.deepEqual(names(applyActDetail(arc, act(RUN.cargo), same)).at(-1), "The Grey Coat's Cargo");
+  assert.match(doubleQuestProblems(RUN.mother, arc.subArcs, same)[0], /^The side quest "Tam's Mother's Song" asks for what "The Song That Undoes" asks, which is a quest the party has open already\./);
+  assert.deepEqual(doubleQuestProblems(RUN.cargo, arc.subArcs, same), []);
+
+  // The next part of the quest: what is open stays open, under its own id.
+  const part = arcOf({ subArcs: [thread("sa1", RUN.cargo), thread("sa2", RUN.mother), thread("sa3", RUN.mark), thread("sa4", RUN.whistled)] });
+  const chained = applySagaChain(arc, part, "", same);
+  assert.deepEqual(chained.subArcs.map((subArc) => [subArc.id, subArc.name]), [["sa3", "The Grey Coat's Cargo"], ["sa1", "What Nailed the Doors"], ["sa2", "The Song That Undoes"], ["sa4", "The Tide-Kept Mark"]]);
+  const crowded = applySagaChain(arcOf({ subArcs: [...full.subArcs, thread("sa5", RUN.whistled)] }), part, "", same);
+  assert.deepEqual(names(crowded), ["The Grey Coat's Cargo", "What Nailed the Doors", "The Song That Undoes", "The Tide-Bells", "The Vanished Places", "The Song the Hanged Man Whistled"], "five open ones are kept, and the new story brings one");
+  ok("the party never has two quests for one thing, nor more of them than a table can follow");
+}
+
+// ---- #33: an act grows out of what was played ----------------------------------------------
+{
+  const person = (name, more = {}) => ({ name, aliases: [], gender: "", note: "", attitude: "friendly", location: "", dead: false, withParty: false, captive: false, ...more });
+  const MAREN = person("Maren Vess", { note: "Apothecary who sells blue cure-water against the salt-rot", location: "The Middle Terrace, Threepenny" });
+  const WENDEL = person("Wendel Ash", { note: "Retired chart-keeper of thirty-one years", withParty: true, location: "The Spring's Run" });
+  const MATTIS = person("Mattis Rennick", { withParty: true, captive: true });
+  // Act IV of the run, as it was planned.
+  const act = [
+    planned("The party returns to Candlewick with spring-chamber proof in hand, and Hedda's old guard contacts reveal that Teague has placed a bounty on anyone carrying Threepenny notation south.", step("place", "The lower town taverns and back lanes near the old guard quarter")),
+    planned("A contact in the physician quarter reveals that Sable Cray is hiding in the poor quarter.", step("place", "The physician hall or a cure-water woman's shop in the poor quarter"), step("npc", "Maren Vess, the apothecary who sells blue cure-water against the salt-rot")),
+  ];
+  const PLACE = "Candlewick's physician hall and the poor quarter";
+  assert.match(growthProblems(act, [MAREN, WENDEL, MATTIS])[0], /^The party comes into this act with Wendel Ash, Mattis Rennick \(their prisoner\), and no beat has anything for them\./);
+  assert.deepEqual(growthProblems([...act, planned("Wendel reads the plates at the custom-house")], [WENDEL, MATTIS]), []);
+  assert.deepEqual(growthProblems(act, [MAREN]), [], "a party that goes alone is asked for nobody");
+  const moved = movedPeopleProblems(act, [MAREN, WENDEL], PLACE);
+  assert.equal(moved.length, 1);
+  assert.match(moved[0], /^Beat 2 meets Maren Vess, who is at The Middle Terrace, Threepenny, and this act is set in Candlewick's physician hall and the poor quarter\./);
+  assert.deepEqual(movedPeopleProblems([planned("They sail back to Threepenny", step("npc", "Maren Vess"))], [MAREN], PLACE), [], "the beat goes where she is");
+  assert.deepEqual(movedPeopleProblems(act, [MAREN], "The terraces of Threepenny"), [], "the act is set where she lives");
+  assert.deepEqual(movedPeopleProblems(act, [{ ...MAREN, attitude: "hostile" }], PLACE), [], "an enemy goes where they like");
+  assert.deepEqual(movedPeopleProblems(act, [{ ...MAREN, location: "" }], PLACE), []);
+  assert.equal(planWeight([...moved, ...growthProblems(act, [WENDEL])]), 2, "asked about once, and no reason to take a worse act");
+  ok("a new act has something for whoever came along, and meets people where they live");
 }
 
 console.log("\nAll epic plan checks passed.");

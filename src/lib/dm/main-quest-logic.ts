@@ -203,7 +203,7 @@ const happensAt = (step: string, place: string) => placeTerms(place).some((term)
 
 // The words a place is known by: its names, or the whole of it where a planner
 // wrote it with none ("the carved cliff-steps above the northern sea").
-function placeTerms(place: string): string[] {
+export function placeTerms(place: string): string[] {
   const named = place.split(/[,;:(\u2013\u2014]/u).flatMap((piece) => {
     const words = piece.trim().replace(ARTICLE, "");
     return nameTerms(piece).filter((term) => term !== textKey(words) || /^\p{Lu}\S*$/u.test(words));

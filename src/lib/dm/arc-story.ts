@@ -3,6 +3,7 @@ import { listChapters } from "@/lib/db/chapters";
 import { slainFoeNames } from "@/lib/db/encounters";
 import { listMessagesInSeqRange } from "@/lib/db/messages";
 import { listNpcs, sameTitledNpc, type Npc } from "@/lib/db/npcs";
+import { listQuests } from "@/lib/db/quests";
 import { listSheets } from "@/lib/db/sheets";
 import { namedInPlay, renderStorySoFar, STORY_SO_FAR_RULE, type StorySoFar } from "@/lib/dm/arc-story-logic";
 import { callingWords, raceWords } from "@/lib/sheet-words";
@@ -91,6 +92,10 @@ export function storySoFar(campaignId: string): StorySoFar {
         .map((message) => message.content),
       [...npcs.flatMap((npc) => [npc.name, ...npc.aliases]), ...sheets.map((sheet) => sheet.name), ...fallen],
     ),
+    // The party's own log: what the GM keeps for itself is no lead they have.
+    quests: listQuests(campaignId)
+      .filter((quest) => quest.status === "active" && quest.visibility === "party")
+      .map((quest) => ({ name: quest.title, goal: quest.objectives.find((objective) => !objective.done)?.text ?? "" })),
     fallen,
     chapters: chapters
       .filter((chapter) => chapter.status === "closed")

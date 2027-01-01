@@ -181,7 +181,7 @@ export function lengthProfile(length: CampaignLength): LengthProfile {
     // (main-quest-logic.ts partProfile); this is one saga of it, for a
     // campaign whose quest could not be plotted.
     case "epic":
-      return { minActs: 6, maxActs: 8, actsText: "6 to 8", subArcsText: "4 to 5", minBeats: 5, maxBeats: 7, minFights: 2 };
+      return { minActs: 6, maxActs: 8, actsText: "6 to 8", subArcsText: "3 to 4", minBeats: 5, maxBeats: 7, minFights: 2 };
     default:
       return { minActs: 5, maxActs: 6, actsText: "5 or 6", subArcsText: "3 to 4", minBeats: 4, maxBeats: 6, minFights: 2 };
   }
@@ -2187,7 +2187,7 @@ function cloneArc(arc: StoryArc): StoryArc {
 // the spine through annotations, skips, and the event/cast layers, plus the
 // clamped current-act rewrites and future-sketch revisions below. Invalid
 // indices and unknown ids are ignored, and additions are capped per refresh.
-export function applyArcDelta(arc: StoryArc, delta: ArcDelta): StoryArc {
+export function applyArcDelta(arc: StoryArc, delta: ArcDelta, same: SameThread = sameTitle): StoryArc {
   const next = cloneArc(arc);
 
   for (const beatNumber of delta.beatsDone) {
@@ -2259,7 +2259,7 @@ export function applyArcDelta(arc: StoryArc, delta: ArcDelta): StoryArc {
   }
 
   for (const raw of delta.newSubArcs.slice(0, MAX_NEW_SUB_ARCS)) {
-    if (!appendSubArc(next, raw)) {
+    if (roomForThread(next, raw, same) && !appendSubArc(next, raw)) {
       break;
     }
   }
@@ -2298,6 +2298,24 @@ export function applyArcDelta(arc: StoryArc, delta: ArcDelta): StoryArc {
 
   next.updatedAt = new Date().toISOString();
   return next;
+}
+
+// Whether two threads ask the same thing of the party. The server says so by
+// what the two are about (quest-goal-logic.ts sameGoal), in the table's
+// language; without it, by their names.
+type SameThread = (a: Pick<SubArc, "name" | "goal">, b: Pick<SubArc, "name" | "goal">) => boolean;
+const sameTitle: SameThread = (a, b) => textKey(a.name) === textKey(b.name);
+
+const isOpen = (subArc: SubArc) => subArc.status === "active" || subArc.status === "pending";
+
+// Whether the party can take this thread up too: their log has room for one,
+// which is as many as the GM is shown and a table follows, and none of those
+// on it is this one under another name. Eleven were open in three acts, two of
+// them one locked door (arc run 2027-01-01). One the plan holds back is on no
+// log.
+function roomForThread(arc: StoryArc, raw: Pick<SubArc, "name" | "goal">, same: SameThread): boolean {
+  const open = arc.subArcs.filter((subArc) => isOpen(subArc) && !threadHeld(subArc));
+  return open.length < RENDER_OPEN_SUB_ARCS && !arc.subArcs.some((subArc) => isOpen(subArc) && (sameTitle(subArc, raw) || same(subArc, raw)));
 }
 
 // A new thread under a fresh id. A full list sheds its oldest settled thread
@@ -2574,7 +2592,7 @@ export function storyRests(arc: StoryArc | null | undefined): boolean {
 // lazy-detail counterpart of applyArcExtension. Existing beats and their
 // statuses are never touched, the sketch flips to detailed, and the act's
 // planned boss lands as a set-piece event the DM can steer toward.
-export function applyActDetail(arc: StoryArc, detail: ActDetail): StoryArc {
+export function applyActDetail(arc: StoryArc, detail: ActDetail, same: SameThread = sameTitle): StoryArc {
   const sketch = nextSketchAct(arc);
   if (!sketch || arc.acts >= MAX_ACTS || arc.beats.length >= MAX_BEATS) {
     return arc;
@@ -2637,9 +2655,8 @@ export function applyActDetail(arc: StoryArc, detail: ActDetail): StoryArc {
   }
   appendEvents(next, detail.newEvents.slice(0, MAX_NEW_EVENTS));
   appendCast(next, detail.newCast.slice(0, MAX_NEW_CAST), { makeRoom: true });
-  // The act's side quest, while the party's log has room for one: the GM is
-  // shown this many open threads and a table follows no more.
-  if (detail.sideQuest && renderedOpenSubArcs(next).length < RENDER_OPEN_SUB_ARCS && !next.subArcs.some((subArc) => textKey(subArc.name) === textKey(detail.sideQuest!.name))) {
+  // The act's side quest, while the party's log has room for one.
+  if (detail.sideQuest && roomForThread(next, detail.sideQuest, same) && !next.subArcs.some((subArc) => sameTitle(subArc, detail.sideQuest!))) {
     appendSubArc(next, detail.sideQuest);
   }
   reseatActiveBeat(next.beats, null);
@@ -2707,7 +2724,7 @@ export function applyArcUpgrade(arc: StoryArc, upgrade: SagaUpgrade): StoryArc {
 // cares about: the concluded saga joins priorSagas, unresolved quest threads
 // ride along under fresh ids, and surviving recurring cast the generation
 // did not already reuse fill the remaining cast slots with their notes.
-export function applySagaChain(oldArc: StoryArc, newArc: StoryArc, resolution: string): StoryArc {
+export function applySagaChain(oldArc: StoryArc, newArc: StoryArc, resolution: string, same: SameThread = sameTitle): StoryArc {
   const next = cloneArc(newArc);
   const priorEntry = {
     title: oldArc.saga?.title || str(oldArc.premise, 80),
@@ -2732,20 +2749,27 @@ export function applySagaChain(oldArc: StoryArc, newArc: StoryArc, resolution: s
       next.saga.turnedAt = oldArc.saga.turnedAt;
     }
   }
-  let carried = 0;
-  for (const subArc of oldArc.subArcs) {
-    if (carried >= 4 || next.subArcs.length >= MAX_SUB_ARCS) {
-      break;
+  // What the party has open stays open, under the ids its quests answer to: a
+  // thread dropped here takes its quest off their log unfinished (db/quests.ts
+  // syncArcQuests). The new saga always brings the first of its own, at the
+  // head of them, and the rest as the log has room; four old ones beside four
+  // new ones left a table eight to follow.
+  const fresh = next.subArcs;
+  next.subArcs = [];
+  for (const subArc of [...oldArc.subArcs.filter((subArc) => isOpen(subArc) && !threadHeld(subArc)), ...oldArc.subArcs.filter(threadHeld)]) {
+    if (next.subArcs.length < MAX_SUB_ARCS - 1 && !next.subArcs.some((entry) => sameTitle(entry, subArc))) {
+      next.subArcs.push({ ...subArc });
     }
-    if (subArc.status !== "active" && subArc.status !== "pending") {
+  }
+  let brought = 0;
+  for (const subArc of fresh) {
+    const double = next.subArcs.some((entry) => sameTitle(entry, subArc) || same(entry, subArc));
+    if (double || (brought > 0 && !threadHeld(subArc) && !roomForThread(next, subArc, same)) || next.subArcs.length >= MAX_SUB_ARCS) {
       continue;
     }
-    const key = textKey(subArc.name);
-    if (next.subArcs.some((entry) => textKey(entry.name) === key)) {
-      continue;
-    }
-    next.subArcs.push({ ...subArc, id: nextId("sa", next.subArcs) });
-    carried += 1;
+    const joined = { ...subArc, id: nextId("sa", next.subArcs) };
+    next.subArcs = brought ? [...next.subArcs, joined] : [joined, ...next.subArcs];
+    brought += 1;
   }
   // What the table was told of the acts behind it stays on the timeline.
   next.actRecaps = [...oldArc.actRecaps.filter((recap) => !actRecapFor(next, recap.act, recap.sagaIndex)), ...next.actRecaps].slice(-MAX_ACT_RECAPS);

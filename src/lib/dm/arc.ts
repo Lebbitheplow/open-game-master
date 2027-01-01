@@ -1,4 +1,6 @@
 import { GUESS_IS_NOT_EVENT } from "@/lib/dm/fact-logic";
+import { doubleQuestProblems, growthProblems, movedPeopleProblems } from "@/lib/dm/act-ground-logic";
+import { sameGoal } from "@/lib/dm/quest-goal-logic";
 import { withLanguage } from "@/lib/dm/table-language-logic";
 import { campaignSeats, getCampaignById, latestSeq, setStoryArc } from "@/lib/db/campaigns";
 import { getOpenChapter, listChapters, setChapterAct } from "@/lib/db/chapters";
@@ -251,7 +253,13 @@ function planFacts(campaignId: string, keeping?: Keeping | null): PlanFacts {
   };
 }
 
-// The same, as the planner of an act is told it.
+// Whether two quests are one, as this table's language says it.
+function sameQuest(campaignId: string) {
+  const language = getCampaignById(campaignId)?.gameSettings.tableLanguage ?? "english";
+  return (a: { name: string; goal: string }, b: { name: string; goal: string }) => sameGoal(a, b, language);
+}
+
+// Whom a planner keeps for later, as the planner of an act is told it.
 function keptLine(kept: readonly KeptPerson[] | undefined): string {
   return kept?.length ? `Kept for later: ${kept.map((one) => `${one.name} (${one.until})`).join(", ")}. None of them is met, spoken with or fought in the act you write, in any step, event or cast entry. The party may hear of them, or find what they did or left behind.` : "";
 }
@@ -946,7 +954,7 @@ Be conservative. Empty arrays are a correct answer when little changed. ${GUESS_
 - eventsFired: ids of planned events the chapter, or an earlier chapter of this act, actually delivered: an event that has happened is fired whenever it happened, and is never left planned for the GM to stage again. eventsDropped: ids the story has moved past or made impossible. Dropping an event that no longer fits is correct and expected, not a failure.
 - newEvents: at most 2, only for genuinely new special moments the players' own choices have set up.
 - castUpdates: notes record how an NPC now stands with the party; status "gone" when they die or leave for good, "unchanged" when only the notes change. newCast: at most 2, for people the players made important; ${STANCE_RULE}
-- newSubArcs: at most 2, only for genuinely new threads.
+- newSubArcs: at most 2, only for genuinely new threads: a new turn in a thread already listed is no new one.
 - sketchUpdates: at most 2, only for FUTURE acts (listed as "ahead, sketch only") whose plan this chapter invalidated, for example when the party already slew a planned boss. Set boss to null if the planned boss is gone, name the replacement, or write "unchanged" to keep the boss as planned; allies null keeps the allies as planned, and an empty milestone keeps the milestone.
 - worldArcUpdates: for each listed off-screen world arc (ids "wa1"...), judge the party's stance from the chapter: "unaware" (they have not learned of it), "ignoring" (they know and chose to look away), "opposing", "aiding", or "fleeing". When they knowingly ignored or fled a direct threat, also record a one-sentence permanent consequence of that choice. Omit arcs whose stance is unchanged.
 
@@ -965,7 +973,7 @@ milestone: the sketch's milestone, revised only if play has changed what this ac
 bossEvent: the act's planned boss as a set-piece event with a trigger the GM can recognise in the fiction. If play already killed or dissolved the planned boss, name who or what fills that role now; null when the sketch planned no boss, or when this act genuinely no longer has one.
 finale: what this act escalates toward.
 newEvents: at most 2 additional planned moments for the act; include one ally event if the sketch planned allies. newCast: at most 2.
-sideQuest: a smaller adventure of this act that the party can take up or leave, best when it grows out of someone they have met or something they left unfinished; null when the open quests already give them enough. name and goal are safe to show the players in a quest log and spoil nothing of what is ahead; hook is a GM-only secret saying what it has to do with the main story, or with the villain; beats are 2 to 4 expected steps.
+sideQuest: a smaller adventure of this act that the party can take up or leave, best when it grows out of someone they have met or something they left unfinished; null when the open quests already give them enough, and never the goal of a quest still open under a new name. name and goal are safe to show the players in a quest log and spoil nothing of what is ahead; hook is a GM-only secret saying what it has to do with the main story, or with the villain; beats are 2 to 4 expected steps.
 
 ${EVENT_RULES}
 
@@ -1307,6 +1315,8 @@ async function detailNextAct(campaignId: string, arc: StoryArc): Promise<StoryAr
     .filter(Boolean)
     .join("\n");
   const facts = planFacts(campaignId);
+  const story = storySoFar(campaignId);
+  const same = sameQuest(campaignId);
   // The saga's last act has to reach its villain (arc-logic.ts
   // applyActDetail writes the fight when the planner will not).
   const finalBoss = lastSketchAct(arc, sketch) ? (arc.saga?.finaleBoss?.name ?? sketch.boss?.name ?? "") : "";
@@ -1317,7 +1327,7 @@ async function detailNextAct(campaignId: string, arc: StoryArc): Promise<StoryAr
       villainLines(arc),
       keptLine(facts.kept),
       `The next act's sketch:\n${sketchLines}`,
-      storySoFarBlock(campaignId),
+      storySoFarBlock(campaignId, story),
       tableTermsContext(campaignId),
       partyCapabilityContext(campaignId),
       partyCompositionContext(campaignId),
@@ -1331,6 +1341,9 @@ async function detailNextAct(campaignId: string, arc: StoryArc): Promise<StoryAr
     parse: parseActDetailJson,
     problems: (written) => [
       ...actPlanProblems(plannedBeats(written), facts, { ...length, finalBoss, events: written.newEvents, act: arc.acts + 1 }),
+      ...growthProblems(plannedBeats(written), story.people),
+      ...movedPeopleProblems(plannedBeats(written), story.people, sketch.place ?? ""),
+      ...doubleQuestProblems(written.sideQuest, arc.subArcs, same),
       ...(finalBoss || !arc.villain || arc.villain.fallen ? [] : villainSignProblems([arc.villain.name, arc.villain.face], { beats: plannedBeats(written), events: [written.bossEvent, ...written.newEvents] }, facts.language)),
     ],
   });
@@ -1339,7 +1352,7 @@ async function detailNextAct(campaignId: string, arc: StoryArc): Promise<StoryAr
     return arc;
   }
   const had = new Set(arc.subArcs.map((subArc) => subArc.id));
-  const next = applyActDetail(arc, detail.plan);
+  const next = applyActDetail(arc, detail.plan, same);
   if (next === arc) {
     return arc;
   }
@@ -1447,7 +1460,7 @@ async function chainSaga(campaignId: string, arc: StoryArc): Promise<StoryArc> {
   const told = [campaign.title, campaign.description, campaign.theme, ...listChapters(campaignId).map((chapter) => chapter.summary)].join("\n");
   // A sequel written in the older whole-arc shape never went through the
   // opening act's checks: its steps are read here, as a first plan's are.
-  return applySagaChain(arc, repairPlannedBeats(holdSpoilerThreads(sequel.arc, told), planFacts(campaignId, null)), extractPreviousResolution(sequel.raw));
+  return applySagaChain(arc, repairPlannedBeats(holdSpoilerThreads(sequel.arc, told), planFacts(campaignId, null)), extractPreviousResolution(sequel.raw), sameQuest(campaignId));
 }
 
 // The main quest the next saga belongs to, or null for a sequel of one saga.
@@ -1817,7 +1830,7 @@ export function arcUpkeepSteps(
         // the rest goes onto the arc as those checks left it.
         const checked = await settleRefreshClaims(campaignId, getCampaignById(campaignId)?.storyArc ?? arc, delta, threadsOnLog(campaignId));
         const stored = getCampaignById(campaignId)?.storyArc ?? arc;
-        storeArc(campaignId, applyArcDelta(stored, checked), stored);
+        storeArc(campaignId, applyArcDelta(stored, checked, sameQuest(campaignId)), stored);
       }
       // A villain killed parts before their time: their successor has the plan
       // from here.
