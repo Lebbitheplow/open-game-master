@@ -3,7 +3,7 @@
 // cards open (Spells) the raised card lost its top at every ordinary laptop
 // and desktop size. On a desktop-wide window the cards stay the overlapping fan on
 // the board however low it is (600px and up); a narrower low window has the rail.
-import { check, eventually, hydrated, settle, sleep } from "../lib.mjs";
+import { check, eventually, settle, sleep } from "../lib.mjs";
 
 const SIZES = [[1366, 768], [1920, 1080], [1280, 720], [1366, 680], [1280, 620], [900, 680]];
 
@@ -39,7 +39,6 @@ export default {
       // Opened again, not reloaded: the app comes back from a reload on its home.
       await t.open(`/campaigns/${ids.spellbook.desktop.id}`);
       if (theme) await eventually(() => page.evaluate((id) => document.documentElement.dataset.appearance === id, theme), { label: `the ${theme} appearance` });
-      await hydrated(page);
       await settle(page);
       const selector = `${root}.hand-fan .hand-card`;
       const cards = page.locator(selector).locator("visible=true");
