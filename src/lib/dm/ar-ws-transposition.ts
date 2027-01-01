@@ -32,6 +32,7 @@ import { planTeleportFx } from "@/lib/battlemap/fx-plan";
 import { TILE_FEET } from "@/lib/battlemap/types";
 import { tilesApart } from "@/lib/dm/board-reach";
 import { publishFx } from "@/lib/dm/fx";
+import { horrorTeleportRefusal } from "@/lib/dm/genre-a-horror-wards";
 import { publishBattleMapUpdate } from "@/lib/dm/map-tools";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import type { Combatant } from "@/lib/dm/combatant";
@@ -66,6 +67,11 @@ export function planSwap(campaign: Campaign, sheet: CharacterSheet, target: Pick
   const suppressed = antimagicTravel(map, mine, theirs);
   if (suppressed) {
     return { error: `${suppressed} Nothing was spent.`, refused: "rules" };
+  }
+  // Either of them leaving or entering a Grounding Rig's area.
+  const warded = horrorTeleportRefusal(campaign.id, map, mine, theirs, feature) ?? horrorTeleportRefusal(campaign.id, map, theirs, mine, feature);
+  if (warded) {
+    return { ...warded, error: `${warded.error} Nothing was spent.` };
   }
   return {
     apply: () => {

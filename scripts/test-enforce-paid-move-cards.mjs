@@ -25,7 +25,9 @@ const { directCardCall } = await import("../src/lib/dm/intent-logic.ts");
 const { ownSquareFacts } = await import("../src/lib/battlemap/view-tactics.ts");
 const { featureCredits } = await import("../src/lib/dm/feature-teleport.ts");
 const { paidMoveKey } = await import("../src/lib/srd/paid-move-rows.ts");
-const { setEncounterSides } = await import("../src/lib/db/encounters.ts");
+const { saveEncounter, setEncounterAway, setEncounterSides } = await import("../src/lib/db/encounters.ts");
+const { deleteToken } = await import("../src/lib/db/battle-maps.ts");
+const { saveZones } = await import("../src/lib/dm/zone-store.ts");
 const { invokeAsAi } = await import("./lib/enforce-spell-kit.mjs");
 
 const abilities = { str: 16, dex: 16, con: 14, int: 16, wis: 16, cha: 16 };
@@ -286,6 +288,51 @@ await test("Misty Wanderer: the card picks the ranger's square and may pick who 
   const typed = await world.invoke("use_resource", { characterId: wanderer.id, resource: "Misty Wanderer", targetCharacterId: near.id });
   assert.equal(typed.ok, true, typed.error);
   assert.equal(featureCredits(wanderer.id, "Misty Wanderer").length, 2);
+});
+
+await test("A card is refused where move_token is: nothing teleports into or out of a Grounding Rig's area, and nothing is spent.", async () => {
+  const layRig = (cells) => {
+    const map = kit.map();
+    world.patch(far.id, { conditions: ["grounding rig"] });
+    saveZones(map.id, [{ id: "rig", spell: "Grounding Rig", casterId: far.id, casterKind: "pc", casterName: sheet(far).name, concentration: false, castRound: 1, slotLevel: null, dc: null, origin: { x: 9, y: 2 }, cells: cells.map(([x, y]) => y * map.width + x), untilRound: null }]);
+  };
+  const refused = (who, card, out) => {
+    assert.match(String(out.error), /nothing teleports there.*Nothing was spent/);
+    assert.equal(usedOf(who, card), 0);
+  };
+  // The creature moved (ar-ws-shadow-walk.ts).
+  await stage(psi, [9, 5]);
+  layRig([[9, 2]]);
+  const movement = hand(psi).find((entry) => entry.name === "Telekinetic Movement");
+  refused(psi, movement, (await play(psi, movement, { aim: chip(near), area: square(9, 2) })).out);
+  assert.deepEqual(at(near), [9, 5]);
+  // The holder, with and without somebody along (feature-move.ts).
+  await stage(wanderer, [6, 5]);
+  layRig([[9, 2]]);
+  const misty = hand(wanderer).find((entry) => entry.name === "Misty Wanderer");
+  refused(wanderer, misty, (await play(wanderer, misty, { area: square(9, 2) })).out);
+  assert.deepEqual(at(wanderer), [5, 5]);
+  // The swap (ar-ws-transposition.ts).
+  await stage(conjurer, [9, 5]);
+  layRig([[9, 5]]);
+  const swap = hand(conjurer).find((entry) => entry.name === "Benign Transposition");
+  refused(conjurer, swap, (await play(conjurer, swap, { aim: chip(near) })).out);
+  assert.deepEqual([at(conjurer), at(near)], [[5, 5], [9, 5]]);
+});
+
+await test("Somebody behind a door, or whom the fight goes on without, is neither offered nor moved.", async () => {
+  for (const away of ["door", "elsewhere"]) {
+    await stage(conjurer, [9, 5]);
+    const fight = world.encounter();
+    deleteToken(kit.token(near.id).id);
+    saveEncounter(away === "door" ? { ...fight, legendary: { ...fight.legendary, door: [near.id] } } : { ...fight, awayIds: [near.id] });
+    if (away === "elsewhere") setEncounterAway(fight.id, [near.id]);
+    assert.deepEqual(facts(conjurer).moves?.[paidMoveKey("Benign Transposition")], [], away);
+    // Named all the same, in words (fight-away-logic.ts beyondReach, asked of every call).
+    const out = await world.invoke("use_resource", { characterId: conjurer.id, resource: "Benign Transposition", targetCharacterId: near.id });
+    assert.match(String(out.error), /Nothing was (rolled or )?spent/, `${away}: ${JSON.stringify(out)}`);
+    assert.equal(Object.values(sheet(conjurer).resources).some((state) => state.used > 0), false, `${away}: a use was spent`);
+  }
 });
 
 await finish();
