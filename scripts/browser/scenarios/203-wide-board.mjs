@@ -36,11 +36,21 @@ export default {
             const y = box.top + box.height / 2;
             return x > around.left && x < around.right && y > around.top && y < around.bottom;
           }).length;
-          return { across, square: drawing.getBoundingClientRect().width / across, inside };
+          // The figures a button of the board lies over, where a finger would
+          // press the button and not see who stands there.
+          const covered = [...frame.querySelectorAll("[data-token-id]")].filter((token) => {
+            const box = token.getBoundingClientRect();
+            return [...frame.querySelectorAll(".board-cam button")].some((button) => {
+              const over = button.getBoundingClientRect();
+              return over.width > 0 && over.left < box.right && over.right > box.left && over.top < box.bottom && over.bottom > box.top;
+            });
+          }).length;
+          return { across, square: drawing.getBoundingClientRect().width / across, inside, covered };
         });
       const rest = await seen();
       check(rest.across >= (reach === "near" ? 28 : 44), `the board is as long as the shot (${rest.across} squares)`);
       check(rest.inside === 3, `both sides are on screen as the fight opens (${rest.inside} of 3)`);
+      check(rest.covered === 0, `and nobody stands behind the camera's buttons (${rest.covered})`);
 
       const zoomIn = page.locator(`${root}[aria-label="Zoom in"]`).locator("visible=true").first();
       for (let press = 0; press < 14; press += 1) {
