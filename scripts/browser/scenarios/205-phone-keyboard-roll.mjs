@@ -4,11 +4,11 @@
 // minus keys (seen with advantage, on Android). As in phone-keyboard (177) no
 // keyboard can be raised here, so the window loses its height.
 import { request } from "playwright-core";
-import { check, eventually, untilStill } from "../lib.mjs";
+import { check, eventually, sleep, untilStill } from "../lib.mjs";
 
 const SIZES = [
   { width: 360, height: 740, keyboard: 330 },
-  { width: 360, height: 640, keyboard: 260 },
+  { width: 360, height: 640, keyboard: 260, theme: "light" },
   { width: 412, height: 892, keyboard: 300 },
 ];
 
@@ -16,13 +16,13 @@ export default {
   name: "phone-keyboard-roll",
   viewports: ["phone"],
   async run(t) {
-    const { page, root, ids, base } = t;
+    const { page, root, ids, base, api } = t;
     const table = ids.digitalDiceTables.phone;
     const gm = await request.newContext();
     try {
       const signed = await gm.post(`${base}/api/auth/login`, { data: { username: ids.player, password: ids.password } });
       check(signed.ok(), `the GM signed in (${signed.status()})`);
-      const real = await page.request.patch(`${base}/api/campaigns/${table.id}/members/me`, { data: { diceRolls: { initiative: "physical", attack: "physical", check: "physical", save: "physical", other: "physical" } } });
+      const real = await api.patch(`${base}/api/campaigns/${table.id}/members/me`, { data: { diceRolls: { initiative: "physical", attack: "physical", check: "physical", save: "physical", other: "physical" } } });
       check(real.ok(), `the player rolls real dice (${real.status()})`);
       // The roll waits only for a player who is at the table.
       await t.open(`/campaigns/${table.id}`);
@@ -54,8 +54,9 @@ export default {
           });
         });
 
-      for (const { width, height, keyboard } of SIZES) {
+      for (const { width, height, keyboard, theme = "dark" } of SIZES) {
         const where = `${width}x${height}`;
+        await page.evaluate((to) => (document.documentElement.dataset.theme = to), theme);
         await page.setViewportSize({ width, height });
         await untilStill(page);
         check(await bar.isVisible(), `the tab bar is there at rest at ${where}`);
@@ -84,6 +85,37 @@ export default {
       await dice.nth(1).fill("9");
       await t.tap(submit);
       await eventually(async () => (await waiting.count()) < before, { timeoutMs: 15_000, label: "the roll sent" });
+
+      // The Hand has a field of its own, the search of a full spellbook. The
+      // Hand stands down for a die's field, but not for this one: a field
+      // hidden under its writer loses the focus, and the keyboard with it.
+      const hand = ids.spellbook.phone;
+      const tab = page.locator(`${root}button, ${root}[role="tab"]`).filter({ hasText: /^\s*table\s*$/i }).locator("visible=true");
+      const spells = page.locator(`${root}button.hand-group-card[data-group-id="group:spells"]`).first();
+      const search = page.locator(`${root}.hand-group input[type="search"]`).first();
+      await page.setViewportSize({ width: 360, height: 740 });
+      await t.open(`/campaigns/${hand.id}`);
+      if (await tab.count()) await t.tap(tab.first());
+      await eventually(() => spells.count(), { timeoutMs: 30_000, label: "the Spells card in the fan" });
+      await untilStill(page);
+      await t.tap(spells);
+      await eventually(() => search.count(), { label: "the spellbook's search" });
+      for (const { width, height, keyboard, theme = "dark" } of SIZES) {
+        const where = `${width}x${height}`;
+        await page.evaluate((to) => (document.documentElement.dataset.theme = to), theme);
+        await page.setViewportSize({ width, height });
+        await untilStill(page);
+        await t.tap(search);
+        await page.setViewportSize({ width, height: height - keyboard });
+        await eventually(async () => !(await bar.isVisible()), { timeoutMs: 5_000, label: `the tab bar standing down for the search at ${where}` });
+        // The late reading of a field that lost the focus (useSoftKeyboard.ts).
+        await sleep(600);
+        await untilStill(page);
+        await t.shot(`phone-keyboard-search-${where}`);
+        const kept = await search.evaluate((node) => node === document.activeElement && node.checkVisibility());
+        check(kept && (await inReach(search)), `the Hand's search keeps the keyboard it raised at ${where}`);
+        await search.evaluate((node) => node.blur());
+      }
     } finally {
       await gm.dispose();
     }

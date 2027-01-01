@@ -696,13 +696,16 @@ html[data-theme="light"] .hand-wield[data-wield="in-hand"] { background: rgba(20
   .session-desk:has(.check-card):not(:has(.hand)) { flex: 0 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
 }
 /* What is being answered has what is left: the header, the message box, the
-   Hand and the strips over them stand down. The die's picture leaves its column to the words, so
-   the dice and Submit share the screen with them. They all stay mounted, so a
-   draft is kept. The message box and an open Ask have rules of their own. */
+   Hand and the strips over them stand down. The die's picture leaves its
+   column to the words, so the dice and Submit share the screen with them. They
+   all stay mounted, so a draft is kept. The message box and an open Ask have
+   rules of their own. Whichever of them holds the field stays: the Hand has a
+   spellbook's search and a readied action's trigger, and a field hidden under
+   its writer loses the focus, and the keyboard with it. */
 @media (max-width: 63.98rem) and (max-height: 500px) {
-  main.theme-table.cine-stage:has(> [data-soft-keyboard]) header.cine-header.cine-header.cine-header { display: none; }
-  .cine-stage:has(> [data-soft-keyboard]) .session-desk:not([data-keyboard]) :is(.session-compose-entry, .session-compose-hand),
-  .cine-stage:has(> [data-soft-keyboard]) .session-compose-support:not(:has([data-ask-dock][data-open])) { display: none; }
+  main.theme-table.cine-stage:has(> [data-soft-keyboard]) header.cine-header.cine-header.cine-header:not(:has(:focus)) { display: none; }
+  .cine-stage:has(> [data-soft-keyboard]) .session-desk:not([data-keyboard]) :is(.session-compose-entry, .session-compose-hand):not(:has(:focus)),
+  .cine-stage:has(> [data-soft-keyboard]) .session-compose-support:not(:has([data-ask-dock][data-open], :focus)) { display: none; }
   .cine-stage:has(> [data-soft-keyboard]) .session-desk:not([data-keyboard]) { padding-block: 4px; }
   .cine-stage:has(> [data-soft-keyboard]) .session-desk:not([data-keyboard]) .check-card .check-well:has(.check-die-body) { display: none; }
 }
