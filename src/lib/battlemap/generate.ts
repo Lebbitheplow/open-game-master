@@ -371,10 +371,10 @@ function pickSpawnsAtDistance(
   }
   // The story's distance outranks the seed's rock. In a narrow tunnel the only
   // floor past the party could lie twice as far as the words say, or nearer
-  // than they do (about one small cave in forty): the ground is cleared there,
+  // than they do (about one small cave in forty), and five feet opened at ten: the ground is cleared there,
   // and the corridor below joins it to the party.
   const beyond = open.filter((spot) => spot.away >= distance);
-  const gap = beyond.length && Math.min(...beyond.map((spot) => spot.away)) > distance + 1;
+  const gap = beyond.length && Math.min(...beyond.map((spot) => spot.away)) > distance;
   shut.sort((a, b) => a.away - b.away);
   for (const spot of shut.slice(0, Math.max(gap ? 1 : 0, count - beyond.length))) {
     tiles[tileIndex(width, spot.x, spot.y)] = TERRAIN.floor;

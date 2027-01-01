@@ -204,7 +204,7 @@ test("a cramped cave keeps the distance told, whatever rock the seed drew there"
     for (let seed = 1; seed <= 600; seed += 1) {
       const map = generateBattleMap({ seed: seed * 7919, scene: "mine", width: board.width, height: board.height, behindTiles: board.behind, oneRoom: true, pcCount: 3, enemyCount: 2, enemyDistanceTiles: board.tiles });
       const apart = tilesBetweenSides(map.pcSpawns, map.enemySpawns);
-      assert.ok(apart >= tiles && apart <= tiles + 1, `told ${tiles} squares, seed ${seed}: ${apart}`);
+      assert.equal(apart, tiles, `told ${tiles} squares, seed ${seed}`);
       const squares = [...map.pcSpawns, ...map.enemySpawns].map((spot) => `${spot.x},${spot.y}`);
       assert.equal(new Set(squares).size, 5, `seed ${seed}: two on one square`);
     }
