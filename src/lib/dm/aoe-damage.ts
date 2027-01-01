@@ -12,6 +12,7 @@ import { sheetIntelligence, sparedByIntelligence } from "@/lib/dm/spell-spares-l
 import { proofUnresisted } from "@/lib/dm/genre-gh-proof";
 import { echoAreaSave } from "@/lib/dm/mt-fb-echo";
 import { beguilingBroken } from "@/lib/dm/mt-fb-arrow-riders";
+import { duelBroken } from "@/lib/dm/compelled-duel";
 import { magicImmunityNote } from "@/lib/dm/monster-traits";
 import { abilityAreaShape, areaProblem, spellAreaShape, type AreaShape } from "@/lib/dm/aoe-shape";
 import { aimAtHero, aimsAtNamed } from "@/lib/dm/enemy-found";
@@ -827,6 +828,8 @@ export function handleAoeDamage(
     const one = aimed.length ? heightenedOne(aimed, true) : heightenedOne(foes.length ? foes : savers, !caughtByArea);
     return one && heightenedSave(campaign, caster.id).disadvantage ? one : null;
   })();
+  // A harmful area that catches anyone but the foe of the caster's duel ends it.
+  const duelEnded = plan && !repeating ? duelBroken(campaign, turn.id, plan.caster.id, enemyTargets.map((enemy) => enemy.id)) : null;
   // Enemy saves roll silently from stat blocks; results ride the table.
   for (const [index, enemy] of enemyTargets.entries()) {
     // A Beguiling Arrow's charm ends on its ally's damage or forced save.
@@ -1183,6 +1186,7 @@ export function handleAoeDamage(
     halfOnSave,
     results,
     ...(corrections.length ? { corrected: corrections } : {}),
+    ...(duelEnded ? { duelEnded } : {}),
     ...(unmatched.length ? { unmatchedTargets: unmatched } : {}),
     ...(skippedDead.length ? { skippedDead } : {}),
     ...(enemyConcentration ? { enemyConcentration } : {}),

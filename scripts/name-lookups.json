@@ -50,6 +50,8 @@
     "lib/dm/arc-plan-check.ts#partial": [["search",6,"a planner's step or beat read for a hero's name, for someone dead or gone, or for a thing already carried (stepFault): a miss leaves the step in the plan as it was written; a wrong hit drops one step and loosens one beat's gate"],["search",1,"whether a hero is written with more than one name, so that a first name alone never makes a villain of a namesake (villainFactProblems)"]],
     "lib/dm/arc-logic.ts#fallback": [["search",2,"seatBossFight: the beat a boss fight is seated on, the one whose sentence names the boss and else the act's last; a miss leaves the fight on the last beat, as before"]],
     "lib/dm/arc.ts#keyed": [["key",1,"the storyteller's route key (provider, address and model)"]],
+    "lib/dm/compelled-duel.ts#whole-single": [["identity",1,"whether a stored spell is Compelled Duel, by textKey of its whole engine name"]],
+    "lib/dm/compelled-duel.ts#keyed": [["key",2,"a creature's conditionMeta by the condition key it was written under"]],
     "lib/dm/condition-end-logic.ts#whole": [["identity",1,"the spell a condition's own record names, against the condition's name, by textKey on both sides"]],
     "lib/dm/scene-time.ts#whole": [["key",1,"a sheet's condition labels against its own list as the turn found it, lower-cased on both sides (engine vocabulary)"]],
     "lib/dm/scene-time.ts#partial": [["key",1,"the tool names of the turn's own calls (engine vocabulary)"]],

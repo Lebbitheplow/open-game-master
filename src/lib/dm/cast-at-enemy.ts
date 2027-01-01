@@ -64,6 +64,7 @@ import { captureDirectFx, publishDirectFx } from "@/lib/dm/resolved-area-fx";
 import { rollEnemySave, settleFailedSave } from "@/lib/dm/forced-save";
 import { charmedBy } from "@/lib/dm/enemy-profile";
 import { beguilingBroken } from "@/lib/dm/mt-fb-arrow-riders";
+import { duelBroken } from "@/lib/dm/compelled-duel";
 import { majestyFailsSave } from "@/lib/dm/ar-wbf-bard-casting-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { castDamageType } from "@/lib/dm/ar-ws-awakened";
@@ -488,6 +489,8 @@ export function handleCastAtEnemy(
   // casts at it: harm or a save either way (mt-fb-arrow-riders.ts). A cast
   // refused above has done neither.
   beguilingBroken(campaign.id, sheet.id, enemy.id);
+  // Nor is a duel one with somebody else (compelled-duel.ts).
+  const duelEnded = duelBroken(campaign, turn.id, sheet.id, [enemy.id]);
   if (beam) {
     noteBeamAction(campaign.id, sheet.id);
   }
@@ -640,6 +643,9 @@ export function handleCastAtEnemy(
   }
   if (corrections.length) {
     base.corrected = corrections;
+  }
+  if (duelEnded) {
+    base.duelEnded = duelEnded;
   }
   const beyondReach = mechCondition?.hpAtMost !== undefined && enemy.currentHp > mechCondition.hpAtMost;
   if (beyondReach) {

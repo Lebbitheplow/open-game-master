@@ -47,6 +47,7 @@ import { openLastHit } from "@/lib/dm/last-hit";
 import { chargedBudget } from "@/lib/dm/mt-fb-charge";
 import { growBeastForm } from "@/lib/dm/mt-fb-beast";
 import { beguilingBroken } from "@/lib/dm/mt-fb-arrow-riders";
+import { duelBroken } from "@/lib/dm/compelled-duel";
 import { NATURAL_HIT } from "@/lib/srd/mt-fb-run";
 import { BOW_HIT, isBow } from "@/lib/srd/mt-fb-arcane-shot";
 import { authoredNaturalWeapon } from "@/lib/srd/authored-effects-more";
@@ -135,6 +136,11 @@ export function judgeSwing(scene: SwingScene, record: AttackRecord, toHit: RollR
   // A Beguiling Arrow's charm ends when the ally it charmed the creature by
   // attacks it (mt-fb-arrow-riders.ts).
   beguilingBroken(campaign.id, scene.sheet.id, record.targetEnemyId);
+  // An attack at anyone but the foe of their Compelled Duel ends it.
+  const duelEnded = duelBroken(campaign, null, scene.sheet.id, [record.targetEnemyId]);
+  if (duelEnded) {
+    notes.push(duelEnded);
+  }
   // The natural weapon a rage grows is the first one it attacks with (mt-fb-beast.ts).
   growBeastForm(campaign.id, scene.sheet.id, authoredNaturalWeapon(scene.sheet, record.weapon));
   const foeSlayer = turn && !turn.budget.oncePerTurn.includes(FOE_SLAYER) ? (record.extras?.foeSlayer ?? 0) : 0;

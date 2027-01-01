@@ -111,13 +111,14 @@ export const SRD_TAIL_ROWS: Record<string, SpellMech> = {
   // Compelled Duel: on a failed save the creature is goaded, which its attack
   // rolls read (src/lib/dm/goaded.ts). It stood among the spells the table
   // narrates, so its card asked for nobody and the save was never rolled. The
-  // 30 feet it may not leave, and what the caster does to end it, are told.
+  // 30 feet it saves to leave, and what the caster does to end it, are the
+  // server's too (src/lib/dm/compelled-duel.ts).
   "compelled duel": {
     resolution: "save",
     save: "wis",
     condition: { name: "goaded", rounds: MINUTE },
     noDamage: true,
-    note: "Goaded for a minute: disadvantage on attacks at anyone but the caster, and a Wisdom save to move more than 30 feet from them. It ends if the caster attacks or casts a harmful spell at anyone else, or ends a turn more than 30 feet away.",
+    note: "Goaded for a minute: disadvantage on attacks at anyone but the caster, and a Wisdom save to move more than 30 feet from them. It ends if the caster attacks or casts a harmful spell at anyone else, or ends a turn more than 30 feet away. The server rolls the save and ends the spell.",
   },
   "charm person": {
     resolution: "save",
