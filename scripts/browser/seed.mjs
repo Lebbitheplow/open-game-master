@@ -6935,6 +6935,25 @@ const bench2Titles = {};
     }
     bench2.actMilestone[viewport] = { id: table.id, line };
   }
+  // prologue (204): a table that has just begun, as setup, the prologue
+  // (src/lib/dm/prologue.ts) and the opening scene leave its log.
+  bench2.prologue = {};
+  for (const viewport of ["desktop", "phone"]) {
+    const { PROLOGUE_GLYPH } = await import("../../src/lib/dm/ooc-question.ts");
+    const table = tableFor(`Prologue Table (${viewport})`, world.owner, player, { dmMode: "ai" });
+    sheets.createSheet(table.id, world.owner.id, 1, heroInput({ name: "Brannoc", class: "fighter", level: 1, maxHp: 12 }));
+    sheets.createSheet(table.id, player.id, 1, heroInput({ name: "Pella", class: "rogue", level: 1, maxHp: 9 }));
+    const told = [
+      "Aldermere lives by the river. Barges bring grain down from the hill farms, and everybody sets their day by the bell at the ferry house. Nine days ago the bell went silent, and since that morning the fog has not lifted.",
+      "Brannoc is broad and grey at the temples, with a burn scar over the left hand. People say he soldiered in the north. Pella came down the river with one bag, and the ferryman says she counted the exits before she sat.",
+      "The reeve has asked for two people who are not afraid of the fog. The ferry house stands at the end of the quay, its door open, its rope hanging without a bell.",
+    ].join("\n\n");
+    const scene = "The reeve is waiting under the bare bell rope, hat in hand, and she looks at the two of you as if you were late.\n\n**GM:** Brannoc, Pella, what do you do?";
+    for (const line of [{ authorType: "system", glyph: "cue-bell", content: "The party is assembled and the adventure begins." }, { authorType: "dm", glyph: PROLOGUE_GLYPH, content: told }, { authorType: "dm", content: scene }]) {
+      messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), ...line });
+    }
+    bench2.prologue[viewport] = { id: table.id };
+  }
   // hand-share (140): the turn of a companion the lead commands, on the
   // lead's own board. On a short board the turn's heading gives way, and the
   // plate still has to say whose stats it shows.
