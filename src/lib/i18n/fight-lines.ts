@@ -218,6 +218,7 @@ export const FIGHT_PHRASES = {
     "their reaction is spent",
     "once a turn",
   ],
+  pool: ["Channel Divinity", "Psionic Energy", { says: "luck points", shows: "Luck points" }, { says: "sorcery points", shows: "Sorcery points" }],
 } satisfies Record<string, readonly EngineLine[]>;
 
 // What a slot holds. A name never runs over the end of a sentence (in any
@@ -317,8 +318,6 @@ function shownSlot(slot: string, value: string, t: T, locale: Locale): string {
       return value.replace(/ at (?=\(\d+,\d+\))/g, " ");
     case "feature":
       return t(value) === value ? chipName(value, locale) : t(value);
-    case "pool":
-      return t(value[0].toUpperCase() + value.slice(1));
     case "change":
     case "did":
       return apart(value.split(/, (?!now )/).map((clause) => phrase("did", clause, t, locale) ?? clause), t);
