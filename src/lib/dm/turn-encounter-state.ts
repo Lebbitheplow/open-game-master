@@ -14,7 +14,7 @@ import { describeConditionDuration, incapacitatedBy } from "@/lib/dm/condition-l
 import { canAct } from "@/lib/dm/can-act";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { ownTurnOf } from "@/lib/dm/held-turn";
-import { cardSince, keptForGm, keptLines, shownDeed } from "@/lib/dm/kept-deeds";
+import { keptDeed, keptForGm } from "@/lib/dm/kept-deeds";
 import { awaitingPlayerState, characterHeld } from "@/lib/dm/player-word";
 import { hitIdOf, openHits } from "@/lib/dm/last-hit";
 import { aiPlaysSheet } from "@/lib/dm/companion-command";
@@ -179,9 +179,8 @@ export function buildEncounterState(campaignId: string, sheets: CharacterSheet[]
 // "Play it now" waits, as the turn does, for the enemies before them.
 function keptForState(campaignId: string, encounter: Encounter, sheets: CharacterSheet[]): { keptDeed?: string } {
   const up = sheets.find((sheet) => ownTurnOf(encounter, sheet.id));
-  const lines = up ? keptLines(campaignId, up.id) : [];
-  const deed = shownDeed(lines);
-  return up && deed ? { keptDeed: keptForGm(up.name, deed, cardSince(campaignId, up.id, lines)) } : {};
+  const deed = up ? keptDeed(campaignId, up.id) : null;
+  return up && deed ? { keptDeed: keptForGm(up.name, deed) } : {};
 }
 
 // The turn line of a character who can no longer act on it, or null.

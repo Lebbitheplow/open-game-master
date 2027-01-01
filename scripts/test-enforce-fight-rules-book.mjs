@@ -79,6 +79,7 @@ await test("The GM's own reason gives a creature no advantage, and the roll says
   assert.equal(claimed.ok, true, claimed.error);
   assert.equal(d20s(claimed), 1, "a reason nobody can check rolled two dice");
   assert.ok(JSON.stringify(claimed.result).includes(UNREAD_ADVANTAGE), JSON.stringify(claimed.result));
+  assert.match(UNREAD_ADVANTAGE, /set_condition/, "the note names the way a real circumstance counts");
   kit.freshRound();
   due(foe.id);
   // Without a source it used to be asked for one; there is none to name.

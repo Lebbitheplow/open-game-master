@@ -117,7 +117,7 @@ const CLAIMS: Array<{ says: RegExp; pack: boolean }> = [
 // own reason for hitting a hero more often: "the fighter with a crowbar
 // standing in the open" rolled two dice at them (arc run 2027-01-01).
 export const UNREAD_ADVANTAGE =
-  "the advantage claimed was set aside: a creature has it only from what the server reads itself: conditions on either side, sight and hiding, its own traits, Help from another creature. Set the cause with its tool first";
+  "the advantage claimed was set aside: a creature has it only from what the server reads itself: conditions on either side, sight and hiding, its own traits, Help from another creature. A real circumstance goes on record first: set_condition (restrained, prone, blinded), then attack";
 
 // The AI's advantage claim on a creature's attack (pc-attack-options.ts
 // claimedAdvantage), and past it the claim that names a trait the server

@@ -859,11 +859,6 @@ export function unaskedRefusal(name: string, word: Pick<PlayerWord, "why">): str
   }
 }
 
-// Of an action for a hero whose player only handled gear this turn.
-export function gearOnlyRefusal(name: string, said: string): string {
-  return `${name}'s player only played a card: "${said.slice(0, 120)}" That is all ${name} does until they say more, and any plan from before the fight waits for their word. Nothing was spent. Narrate that and ask what ${name} does next.`;
-}
-
 // The refusal of a walk the words held still.
 export function heldRefusal(name: string, quote: string | null, tail = " Nothing was spent."): string {
   return `${name}'s player said ${name} stays where they are${quote ? ` ("${quote}")` : ""}, so the server will not walk them.${tail} Resolve only what they asked from where they stand, or ask them.`;

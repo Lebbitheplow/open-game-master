@@ -1,6 +1,6 @@
 // How a fight opens, who fights in it and what is left after it, by the book
 // (arc run 2027-01-01): each creature notices a hidden party for itself; a
-// prisoner, a clerk and somebody charmed are no soldiers of the party's, and
+// prisoner let go and somebody charmed are no soldiers of the party's, and
 // its friends leave a sleeping man alone; the challenge asked for is the one
 // that comes; people who were talking start close; the purse is paid once; a
 // dropped axe is out of the hand and "both" means both.
@@ -19,7 +19,6 @@ const { upsertNpc, getNpcByName } = await import("../src/lib/db/npcs.ts");
 const { handleNpcState } = await import("../src/lib/dm/npc-state-tools.ts");
 const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
 const { allocateSeq } = await import("../src/lib/db/campaigns.ts");
-const { plainTrade } = await import("../src/lib/dm/party-npcs-fight-logic.ts");
 const { leavesBe } = await import("../src/lib/dm/wits.ts");
 const { hideRefusal } = await import("../src/lib/dm/hide-traits.ts");
 const { patchEnemyHp } = await import("../src/lib/db/encounters.ts");
@@ -67,14 +66,7 @@ await test("A side caught out by a friend in plain sight is the story's to say",
   assert.deepEqual(surprised(), [foes()[0].id]);
 });
 
-await test("A clerk, a freed prisoner and a charmed man stand there as commoners and keep out of it; a sellsword fights", async () => {
-  const fights = (word) => ["guard", "scout", "knight", "captain"].includes(word);
-  const plain = (role, trait = "") => plainTrade({ role, trait }, fights);
-  for (const role of ["customs clerk", "Clerk", "the ferryman", "apprentice chart-keeper's scribe"]) assert.equal(plain(role), true, role);
-  for (const role of ["sellsword", "captain of the guard", "merchant guard", "", "Söldner", "smuggler"]) assert.equal(plain(role), false, role);
-  // The storyteller writes the trade into the trait, as the run did.
-  for (const trait of ["Customs clerk who keeps the sealed freight; flat, clipped answers", "Retired chart-keeper of thirty-one years; ink-stained fingers"]) assert.equal(plain("", trait), true, trait);
-  for (const trait of ["Scarred smuggler who robbed the clerk.", "Former merchant turned pirate, quick to laugh", "Quiet; watches the door"]) assert.equal(plain("", trait), false, trait);
+await test("A freed prisoner and a charmed man keep out of it; a friend who travels with the party fights, whatever their trade", async () => {
   await kit.endFight();
   for (const [name, trait] of [["Wendel Ash", "Customs clerk, flat answers"], ["Dorn Hale", "A sellsword with one ear"], ["Mildred Pike", "A smuggler, tired of running"]]) {
     upsertNpc({ campaignId: world.campaignId, name, trait });
@@ -84,10 +76,9 @@ await test("A clerk, a freed prisoner and a charmed man stand there as commoners
   for (const name of ["Wendel Ash", "Dorn Hale", "Mildred Pike"]) state({ name, withParty: true });
   await open({ enemies: [{ monster: "guard" }] });
   const inOrder = (name) => world.encounter().order.some((entry) => entry.enemyId === row(name)?.id);
-  assert.equal(row("Wendel Ash")?.slug, "commoner", JSON.stringify(world.enemies().map((each) => [each.displayName, each.slug])));
-  assert.equal(row("Mildred Pike")?.slug, "commoner");
-  assert.notEqual(row("Dorn Hale")?.slug, "commoner");
-  assert.deepEqual([inOrder("Wendel Ash"), inOrder("Mildred Pike"), inOrder("Dorn Hale")], [false, false, true]);
+  assert.equal(row("Mildred Pike")?.slug, "commoner", JSON.stringify(world.enemies().map((each) => [each.displayName, each.slug])));
+  for (const name of ["Wendel Ash", "Dorn Hale"]) assert.notEqual(row(name)?.slug, "commoner", name);
+  assert.deepEqual([inOrder("Wendel Ash"), inOrder("Mildred Pike"), inOrder("Dorn Hale")], [true, false, true]);
   // Charmed in the last fight and brought along, he is a friend for as long as
   // the spell has him, and no soldier of theirs; free of it he is as before.
   kit.setEnemy(row("Dorn Hale").id, { conditions: ["charmed"], conditionMeta: { charmed: { source: "Fen", rounds: 600 } } });

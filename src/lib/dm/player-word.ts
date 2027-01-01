@@ -19,12 +19,12 @@ import type { DmTurn } from "@/lib/db/dm-turns";
 import { getCampaignById } from "@/lib/db/campaigns";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { listRecentMessages } from "@/lib/db/messages";
-import { getSheetById, listSheets } from "@/lib/db/sheets";
+import { getSheetById } from "@/lib/db/sheets";
 import { canAct } from "@/lib/dm/can-act";
 import { aiPlaysSheet, borrowerNow } from "@/lib/dm/companion-command";
 import { gearLeaving, lentGearRefusal } from "@/lib/lent-character-logic";
 import { claimedBy } from "@/lib/dm/narration-slot";
-import { ownTurnOf, releasesReadiedOffTurn } from "@/lib/dm/held-turn";
+import { releasesReadiedOffTurn } from "@/lib/dm/held-turn";
 import { isNarration, saidAloud } from "@/lib/dm/ooc-question";
 import { resolveSheetRef } from "@/lib/dm/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -34,8 +34,8 @@ import { getClock } from "@/lib/db/clock";
 import { listEnemies } from "@/lib/db/encounters";
 import { getCurrentLocation } from "@/lib/db/locations";
 import { ridingAboard } from "@/lib/dm/march-state";
-import { movedUnstatedRefusal, statesNoGoing, lookedOnlyRefusal, lookedLootRefusal, namesPlace, onlyLooks, onlyLooksOver, askedDeedRefusal, askedSpendRefusal, askedSwayRefusal, deedCheck, gearOnlyRefusal, heldOff, heldOffRefusal, heldRefusal, onlyAsked, onlyAskedAbout, onlySpoke, readPlayerWord, spokenDeedRefusal, unaskedRefusal, type PlayerWord } from "@/lib/dm/player-word-logic";
-import { cardSince, keptLines } from "@/lib/dm/kept-deeds";
+import { movedUnstatedRefusal, statesNoGoing, lookedOnlyRefusal, lookedLootRefusal, namesPlace, onlyLooks, onlyLooksOver, askedDeedRefusal, askedSpendRefusal, askedSwayRefusal, deedCheck, heldOff, heldOffRefusal, heldRefusal, onlyAsked, onlyAskedAbout, onlySpoke, readPlayerWord, spokenDeedRefusal, unaskedRefusal, type PlayerWord } from "@/lib/dm/player-word-logic";
+import { keptLines } from "@/lib/dm/kept-deeds";
 import { keptWordReading, readWords } from "@/lib/dm/player-word-read";
 import { LEAD_NOTE_PREFIX } from "@/lib/campaign-types";
 import { ENGLISH_ENDS_TURN, englishEndsTurn } from "@/lib/dm/claims-logic";
@@ -65,11 +65,7 @@ export function linesSinceDm(campaignId: string, characterId: string): CampaignM
 // out (kept-deeds.ts), while they have said nothing newer.
 function ownWordsNow(campaignId: string, characterId: string, until?: string) {
   const since = ownWordsSinceDm(campaignId, characterId, until);
-  if (since.length) {
-    return since;
-  }
-  const kept = keptLines(campaignId, characterId);
-  return kept.length && cardSince(campaignId, characterId, kept) ? [] : kept;
+  return since.length ? since : keptLines(campaignId, characterId);
 }
 
 // Every line since the DM last spoke. An out-of-character answer in between
@@ -628,8 +624,6 @@ export function characterCallUnasked(
   // end_turn: a player who chose to stay put and do nothing has ended
   // nothing yet, but the turn may pass on their word.
   ending = false,
-  // The call is the gear's own (handle_item), which a gear card asks for.
-  gear = false,
 ): ToolError | null {
   if (turn?.actor !== "ai") {
     return null;
@@ -651,9 +645,6 @@ export function characterCallUnasked(
     };
   }
   const sheet = characterAwaitingPlayer(campaignId);
-  if (!sheet && !ending && !gear) {
-    return gearCardOnly(campaignId, ref);
-  }
   if (!sheet || !resolveSheetRef(ref, [sheet], new Map([[sheet.id, sheet]]))) {
     return null;
   }
@@ -666,25 +657,6 @@ export function characterCallUnasked(
     return null;
   }
   return { error: unaskedRefusal(sheet.name, word), retry: true };
-}
-
-// A turn in which the player has only handled gear: a bow slung, an axe let
-// fall. Those cards cost no action, so an attack or a spell beside them is
-// nobody's word, be it a plan from before the fight (kept-deeds.ts) or the
-// storyteller's own idea. Anything typed beside the card is a word.
-const HANDLED = new Set<unknown>(["equip", "unequip", "drop", "pick_up", "hand"]);
-
-function gearCardOnly(campaignId: string, ref: string): ToolError | null {
-  const encounter = getActiveEncounter(campaignId);
-  const sheet = encounter && encounter.kind !== "scene" ? listSheets(campaignId).find((each) => ownTurnOf(encounter, each.id)) : undefined;
-  if (!sheet || aiPlaysSheet(getCampaignById(campaignId), sheet) || !resolveSheetRef(ref, [sheet], new Map([[sheet.id, sheet]]))) {
-    return null;
-  }
-  const lines = ownWordsSinceDm(campaignId, sheet.id);
-  if (!lines.length || !lines.every((line) => line.intent?.card === "gear" && HANDLED.has(line.intent.action))) {
-    return null;
-  }
-  return { error: gearOnlyRefusal(sheet.name, lines.map((line) => line.content).join(" ")), retry: true };
 }
 
 // The player's character whose turn this DM turn already played and ended,

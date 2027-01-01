@@ -6,6 +6,7 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { saveEncounter, type Encounter } from "@/lib/db/encounters";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { aiPlaysSheet } from "@/lib/dm/companion-command";
+import { ownTurnOf } from "@/lib/dm/held-turn";
 import { shownDeed } from "@/lib/dm/kept-deeds";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { linesSinceDm, playerWord } from "@/lib/dm/player-word";
@@ -29,16 +30,18 @@ export function keepDeeds(campaign: Campaign, encounter: Encounter, sheets: read
   }
   encounter.legendary.kept = Object.fromEntries(said.map(({ sheet, ids }) => [sheet.id, ids]));
   saveEncounter(encounter);
-  // The one up first is on the list too: theirs was left off it, and a reply
-  // that only described the opening left their player no trace of it.
-  const seq = tableNoteSeq(campaign.id);
-  const message = insertCampaignMessage({
-    campaignId: campaign.id,
-    seq,
-    authorType: "system",
-    glyph: "cue-battle",
-    content: `The fight goes by turns now. Kept for their own turn (say go when it comes): ${said.map(({ sheet, deed }) => `${sheet.name}, “${deed}”`).join("; ")}`,
-  });
-  publishWithSeq(campaign.id, seq, "message_added", { message });
+  // The one up first, with nothing before them, does it in this same reply.
+  const later = said.filter(({ sheet }) => !ownTurnOf(encounter, sheet.id));
+  if (later.length) {
+    const seq = tableNoteSeq(campaign.id);
+    const message = insertCampaignMessage({
+      campaignId: campaign.id,
+      seq,
+      authorType: "system",
+      glyph: "cue-battle",
+      content: `The fight goes by turns now. Kept for their own turn (say go when it comes): ${later.map(({ sheet, deed }) => `${sheet.name}, “${deed}”`).join("; ")}`,
+    });
+    publishWithSeq(campaign.id, seq, "message_added", { message });
+  }
   return `Said as the fight broke out, and not done yet, so tell none of it as done: ${said.map(({ sheet, deed }) => `${sheet.name}, “${deed}”`).join("; ")}. The server keeps each for that hero's first turn, and the players were told so. Play one only when its turn comes.`;
 }
