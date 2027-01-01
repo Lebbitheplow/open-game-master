@@ -1,6 +1,10 @@
 import type { Campaign } from "@/lib/db/campaigns";
 import { getCampaignById, listMembers } from "@/lib/db/campaigns";
+import { getActiveEncounter } from "@/lib/db/encounters";
+import { getParty } from "@/lib/db/party";
 import { listSheets } from "@/lib/db/sheets";
+import { beyondReach } from "@/lib/dm/fight-away-logic";
+import { placeAway } from "@/lib/dm/party-split-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { fieldedOf } from "@/lib/player-characters";
 import { heroFell } from "@/lib/characters/fallen-logic";
@@ -30,6 +34,26 @@ export function inPlay(campaignId: string, sheet: CharacterSheet): boolean {
     return true;
   }
   return fieldedSheets(campaign, listSheets(campaignId).filter((entry) => entry.userId === sheet.userId)).some((entry) => entry.id === sheet.id);
+}
+
+// Whether two characters stand in one scene, so that one could answer the
+// other's roll at all: asked beside inPlay by everything that offers or spends
+// such help. Range and sight cannot tell: they are read off two tokens, and
+// with one missing, or no board, both are taken as open. In a fight neither
+// may be away from it nor behind a door not yet opened (fight-away-logic.ts);
+// out of one, a party that split up (party-split-logic.ts) helps within its
+// own group only.
+export function sameScene(campaignId: string, one: Pick<CharacterSheet, "id">, other: Pick<CharacterSheet, "id">): boolean {
+  const fight = getActiveEncounter(campaignId);
+  if (fight) {
+    return !beyondReach(fight, one.id) && !beyondReach(fight, other.id);
+  }
+  const away = getParty(campaignId).away;
+  if (!away.length) {
+    return true;
+  }
+  const sheets = listSheets(campaignId);
+  return placeAway(away, one.id, sheets) === placeAway(away, other.id, sheets);
 }
 
 // The characters a travel formation arranges (issue 230): the ones in play,

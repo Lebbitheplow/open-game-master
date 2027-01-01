@@ -37,8 +37,11 @@ import { canReactNow, canShiftNow, inShiftReach, SHIFT_RANGE_FEET } from "@/lib/
 import { fateChoicesFor } from "@/lib/dm/fate-turn";
 import { isFatePower } from "@/lib/dm/fate-turn-logic";
 import { propheticChoicesFor } from "@/lib/dm/mt-fb-runes";
-import { inPlay } from "@/lib/dm/roster";
+import { storedSide } from "@/lib/dm/combat-sides-logic";
+import { sideOf } from "@/lib/dm/combatant";
+import { inPlay, sameScene } from "@/lib/dm/roster";
 import { computeSheetDerived } from "@/lib/srd";
+import { formTakesFeatures } from "@/lib/srd/form-sees";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
 const deathSave = (roll: SettledRoll) => "death" in roll && roll.death === true;
@@ -84,9 +87,16 @@ export function settleAllyHelp(campaign: Campaign, stale: Pick<CharacterSheet, "
   if (!roller || !fails(outcome, roll)) {
     return outcome;
   }
+  // An ally is one on the roller's side of the fight: a companion turned
+  // against the party is its enemy. A friend under a foe's Dominate swings
+  // for the foe, so nobody helps that; their save is still a friend's, and
+  // the one that would break the hold most of all.
+  const fight = getActiveEncounter(campaign.id);
+  const side = (sheet: CharacterSheet) => (fight ? sideOf(fight, "sheet", sheet.id, sheet) : null);
+  const rollerSide = fight && kindOf(roll.kind) === "save" ? storedSide(fight.sides, "sheet", roller.id) : side(roller);
   const helpers = listSheets(campaign.id)
     .map((entry) => getSheetById(entry.id) ?? entry)
-    .filter((helper) => helper.id !== roller.id && !playedByPerson(helper) && inPlay(campaign.id, helper) && canReactNow(campaign.id, helper));
+    .filter((helper) => helper.id !== roller.id && !playedByPerson(helper) && !formTakesFeatures(helper) && inPlay(campaign.id, helper) && sameScene(campaign.id, helper, roller) && side(helper) === rollerSide && canReactNow(campaign.id, helper));
   for (const row of HELPER_ROWS) {
     for (const helper of helpers) {
       if (!offers(campaign, helper, row, roller, outcome, roll)) continue;

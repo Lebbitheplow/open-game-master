@@ -1419,5 +1419,90 @@ await check("A swing whose turn is over lands on nothing, so no companion pays t
   await camp();
 });
 
+await check("Whoever is away from the fight, behind a door, on the other side, or in another group of a split party neither helps nor is helped.", async () => {
+  const { setEncounterAway, setEncounterSides, saveEncounter } = await import("../src/lib/db/encounters.ts");
+  const { getParty, setParty } = await import("../src/lib/db/party.ts");
+  await camp();
+  await kit.fight(1);
+  world.patch(mate.id, { ...BARE, ...BEND });
+  // Bend Luck has no range of its own, so only who is there can say no.
+  const helps = async () => {
+    world.patch(mate.id, BEND);
+    const fight = world.encounter();
+    if (fight) saveEncounter({ ...fight, reactionsUsed: [] });
+    return lines(await save(12, [10, 3])).length === 1;
+  };
+  const id = world.encounter().id;
+  assert.equal(await helps(), true, "both at the fight");
+  for (const who of [mate, hero]) {
+    setEncounterAway(id, [who.id]);
+    assert.equal(await helps(), false, `${who.name ?? "the hero"} is away`);
+    setEncounterAway(id, []);
+    saveEncounter({ ...world.encounter(), legendary: { ...world.encounter().legendary, door: [who.id] } });
+    assert.equal(await helps(), false, `${who.name ?? "the hero"} is behind the door`);
+    saveEncounter({ ...world.encounter(), legendary: { ...world.encounter().legendary, door: undefined } });
+    setEncounterSides(id, { [who.id]: "foe" });
+    assert.equal(await helps(), false, `${who.name ?? "the hero"} fights for the other side`);
+    setEncounterSides(id, {});
+  }
+  assert.equal(await helps(), true, "and together again");
+  await kit.endFight();
+  const party = getParty(world.campaignId);
+  setParty(world.campaignId, { ...party, away: [{ place: "The mill", ids: [mate.id], heard: 0, left: 0 }] });
+  assert.equal(await helps(), false, "out of a fight, the companion is at the mill");
+  setParty(world.campaignId, { ...party, away: [{ place: "The mill", ids: [mate.id, hero.id], heard: 0, left: 0 }] });
+  const { settleAllyHelp } = await import("../src/lib/dm/ally-settle.ts");
+  const { rollExpression } = await import("../src/lib/dice.ts");
+  world.patch(mate.id, BEND);
+  const said = [];
+  settleAllyHelp(world.campaign(), hero, rollExpression("1d20", () => 11), { kind: "saving_throw", dc: 12 }, said);
+  assert.equal(said.length, 1, "both at the mill");
+  setParty(world.campaignId, party);
+  await camp();
+});
+
+await check("A friend under a foe's Dominate: nobody helps their swing, and a companion still helps their save.", async () => {
+  const enemy = await stage({});
+  world.patch(mate.id, { ...BARE, ...FLASH, ...BLESS, features: [...FLASH.features, ...BLESS.features], resources: { ...FLASH.resources, ...BLESS.resources } });
+  kit.place(mate.id, 4, 5);
+  kit.giveTurn(mate.id);
+  world.patch(hero.id, { conditions: ["charmed"], conditionMeta: { charmed: { spell: "dominate person", source: enemy.id } } });
+  const { sideOf } = await import("../src/lib/dm/combatant.ts");
+  assert.equal(sideOf(world.encounter(), "sheet", hero.id), "foe");
+  const { settleAllyHelp } = await import("../src/lib/dm/ally-settle.ts");
+  const { rollExpression } = await import("../src/lib/dice.ts");
+  const low = rollExpression("1d20+6", () => 5);
+  assert.equal(settleAllyHelp(world.campaign(), hero, low, { kind: "attack", ac: 15 }, []), low, "the swing is the foe's");
+  const said = [];
+  assert.equal(settleAllyHelp(world.campaign(), hero, rollExpression("1d20", () => 10), { kind: "saving_throw", dc: 12 }, said).total, 13);
+  assert.match(said[0], /^Mate: Flash of Genius turned/);
+  await kit.endFight();
+  await camp();
+});
+
+await check("A helper who can take no reaction keeps out of it: surprised, slowed, or a beast by Polymorph.", async () => {
+  const { saveEncounter } = await import("../src/lib/db/encounters.ts");
+  await camp();
+  await kit.fight(1);
+  const fight = world.encounter();
+  const helps = async (patch = {}, more = {}) => {
+    world.patch(mate.id, { ...BARE, ...FLASH, ...patch });
+    saveEncounter({ ...world.encounter(), reactionsUsed: [], surprisedIds: [], ...more });
+    return lines(await save(12, [10])).length === 1;
+  };
+  kit.place(hero.id, 5, 5);
+  kit.place(mate.id, 4, 5);
+  assert.equal(await helps(), true, "the same save, helped");
+  const turnIndex = 0;
+  const order = [...fight.order].sort((one) => (one.characterId === hero.id ? -1 : 1));
+  assert.equal(await helps({}, { round: 1, orderReady: true, order, turnIndex, surprisedIds: [mate.id] }), false, "surprised, and their first turn has not passed");
+  assert.equal(await helps({ conditions: ["slowed"] }), false, "slowed");
+  assert.equal(await helps({ currentHp: 0, conditions: ["unconscious"] }), false, "down");
+  assert.equal(await helps({ wildShape: { kind: "polymorph", form: "Sheep", hp: 1, maxHp: 1 } }), false, "a sheep has no features");
+  world.patch(mate.id, { ...BARE, wildShape: null });
+  await kit.endFight();
+  await camp();
+});
+
 world.close();
 finish();

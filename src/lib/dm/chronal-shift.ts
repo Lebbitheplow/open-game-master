@@ -38,11 +38,13 @@ import { computeSheetDerived } from "@/lib/srd";
 import { onlineUserIds } from "@/lib/events";
 import { spendFeatureUse } from "@/lib/dm/attack-onhit";
 import { unseenBecause, withinFeet } from "@/lib/dm/authored-saves";
+import { isSurprised } from "@/lib/dm/can-act";
 import { incapacitatedBy } from "@/lib/dm/condition-logic";
 import { markReactionUsed } from "@/lib/dm/turn-budget";
-import { inPlay } from "@/lib/dm/roster";
+import { inPlay, sameScene } from "@/lib/dm/roster";
 import { textKey } from "@/lib/language/text-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
+import { conditionBlocksReactions } from "@/lib/srd/condition-effects";
 import { holdsFeature } from "@/lib/srd/feature-names";
 
 export const SHIFT_RANGE_FEET = 30;
@@ -62,9 +64,18 @@ export function playerAtTable(campaignId: string, sheet: Pick<CharacterSheet, "u
 }
 
 // Whether the character could take a reaction now: theirs is free, and they
-// are able to take one.
+// are able to take one. A surprised creature has none until its first turn has
+// passed, and Slow and its kin take it away, as a reaction called for by name
+// is refused (reaction-gate.ts reactionRefusal).
 export function canReactNow(campaignId: string, sheet: CharacterSheet): boolean {
-  return sheet.currentHp > 0 && !sheet.deathSaves?.dead && !incapacitatedBy(sheet.conditions) && reactionFreeFor(campaignId, sheet.id);
+  return (
+    sheet.currentHp > 0 &&
+    !sheet.deathSaves?.dead &&
+    !incapacitatedBy(sheet.conditions) &&
+    !conditionBlocksReactions(sheet.conditions) &&
+    !isSurprised(getActiveEncounter(campaignId), sheet.id, true) &&
+    reactionFreeFor(campaignId, sheet.id)
+  );
 }
 
 // Whether a stop can ask this character's own player: a seat with a card to
@@ -108,7 +119,7 @@ export function allyShifters(
   const skip = new Set([roller.id, ...(done.shiftedBy ?? []), ...(done.declined ?? [])]);
   return listSheets(campaignId)
     .map((stale) => getSheetById(stale.id) ?? stale)
-    .filter((wizard) => !skip.has(wizard.id) && rollsCanWait(wizard) && playerAtTable(campaignId, wizard) && inPlay(campaignId, wizard) && canShiftNow(campaignId, wizard) && inShiftReach(campaignId, wizard, roller))
+    .filter((wizard) => !skip.has(wizard.id) && rollsCanWait(wizard) && playerAtTable(campaignId, wizard) && inPlay(campaignId, wizard) && sameScene(campaignId, wizard, roller) && canShiftNow(campaignId, wizard) && inShiftReach(campaignId, wizard, roller))
     .map((wizard) => allyShiftOption(wizard.id, roller.name, kind));
 }
 
