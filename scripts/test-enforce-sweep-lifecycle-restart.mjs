@@ -105,6 +105,7 @@ const REGISTRY = {
   "model.ts:__odmUtilityBreakers": { kind: PLUMBING, what: "circuit breakers" },
   "narration-slot.ts:__odmNarrationSlots": { kind: PLUMBING, what: "narration in flight; the place a parked turn's narration holds is kept on its row and its slot opened again at boot (test-real-dice-restart)" },
   "cast-asked.ts:readings": { kind: PLUMBING, what: "a cache of a model's reading of whether a player asked for a cast; read again when empty" },
+  "story-words.ts:fellingStems": { kind: PLUMBING, what: "the stems of each language's verbs for a killing blow, built again from the word list when empty" },
   "turned-down-logic.ts:patterns": { kind: PLUMBING, what: "a cache of each language's refusal patterns, built again from the word lists when empty" },
   "player-word.ts:lossesHeld": { kind: PLUMBING, what: "the losses refused once in a turn for a player who only looked; after a restart the GM is asked once more" },
   "player-word-read.ts:readings": { kind: PLUMBING, what: "a cache of a model's reading of a player's words; read again when empty" },
