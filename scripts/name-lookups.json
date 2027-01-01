@@ -2873,6 +2873,7 @@
     "lib/dm/scene-notes-logic.ts#whole": [["identity",5,"a scene note against the place or person it was written for: both names are the server's own records, whole through textKey; a miss leaves the note untold"]],
     "lib/dm/scene-notes-logic.ts#helper": [["search",1,"who of the cast is in the scene: names and aliases as whole phrases in the newest lines, or their recorded place against the party's, as the prompt's own roster ranks them (npc-rank-logic.ts)"]],
     "lib/dm/scene-notes.ts#whole": [["identity",1,"the story plan's person a tracked NPC is, by the link the row keeps or the whole name through textKey, for the line that says who they are"]],
+    "lib/dm/prologue.ts#helper": [["search",1,"the table's safety lines looked for in the prologue, as the narration guard looks for them in a turn"]],
     "lib/dm/prologue.ts#partial": [["key",1,"whether the setup pass's premise is the campaign's own description already, by its opening words, so it is not told twice"]],
     "lib/dm/prologue-logic.ts#first": [["pattern",2,"the reply's own first paragraph, dropped when it is only a label, and the stop its last whole sentence ends on"]],
     "lib/dm/prologue-logic.ts#partial": [["pattern",8,"the prologue's reply read for its shape: paragraphs, a title or label line around it, where its last whole sentence ends; no record is named"]],
