@@ -29,6 +29,10 @@ export default {
       },
       { timeoutMs: 60_000, every: 1_000, label: "the Hand" },
     );
+    // The fight's title card plays over the table as the page meets the fight.
+    const title = page.getByText(/^roll initiative$/i).locator("visible=true");
+    await eventually(async () => (await title.count()) > 0, { timeoutMs: 8_000, label: "the title card" }).catch(() => undefined);
+    await eventually(async () => (await title.count()) === 0, { timeoutMs: 30_000, label: "the title card gone" });
     const shield = hand.getByRole("button", { name: /^Shield/ }).first();
     await eventually(() => shield.isVisible(), { timeoutMs: 30_000, label: "Shield, offered for the hit" });
     check((await shield.getAttribute("aria-disabled")) !== "true", "Shield is hers to play");
@@ -41,7 +45,7 @@ export default {
       return { left: box.left, right: box.right, cut: node.scrollWidth > node.clientWidth + 1 || node.scrollHeight > node.clientHeight + 1, wide: window.innerWidth, size: parseFloat(getComputedStyle(node).fontSize) };
     });
     check(fit.left >= 0 && fit.right <= fit.wide + 1 && !fit.cut && fit.size >= 12, `it shows whole, at a size that reads (${JSON.stringify(fit)})`);
-    await rules.evaluate((node) => node.setAttribute("data-lands", "1"));
+    await rules.evaluate((node) => (node.parentElement ?? node).setAttribute("data-lands", "1"));
     const theme = await page.evaluate(() => document.documentElement.dataset.theme ?? "");
     for (const mode of ["dark", "light"]) {
       await page.evaluate((value) => (document.documentElement.dataset.theme = value), mode);
