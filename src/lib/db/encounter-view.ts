@@ -295,6 +295,9 @@ export type PublicTurn = {
   interactionUsed?: boolean;
 };
 
+// What the Shield spell adds to AC (SRD 5.1).
+const SHIELD_AC = 5;
+
 export type PublicLastHit = {
   // The hit's id, which a reaction card sends to answer this hit and no
   // other (use_reaction's `hit`). Absent from an older host, which kept one
@@ -324,6 +327,9 @@ export type PublicLastHit = {
   turnsOnto?: string[];
   // The hit named above was a spell's attack (ICE Pick answers no other).
   spell?: boolean;
+  // Every attack of it that hit hits all the same at 5 more AC (Shield's): a
+  // natural 20, or a total that clears it. Absent from an older host.
+  pastShield?: true;
   // Whether any swing hit, and how many did.
   hit: boolean;
   hits: number;
@@ -437,6 +443,7 @@ function lastHitView(encounter: Encounter, record: LastHit, hidden: Set<string>,
     ...(maker && cuttingWordsImmunity(maker) ? { deafToWords: true as const } : {}),
     ...(answered?.advantage === "advantage" ? { advantaged: true as const } : {}),
     ...(onto ? { turnsOnto: onto.filter((id) => showNumbers || !hidden.has(id)) } : {}),
+    ...(record.source === "attack" && record.swings.some((swing) => swing.hit) && record.swings.every((swing) => !swing.hit || swing.natural === 20 || swing.total >= swing.vsAc + SHIELD_AC) ? { pastShield: true as const } : {}),
     hit: record.source === "fall" || record.source === "effect" || record.swings.some((swing) => swing.hit),
     hits: record.swings.filter((swing) => swing.hit).length,
     damage: answered?.raw ?? 0,
