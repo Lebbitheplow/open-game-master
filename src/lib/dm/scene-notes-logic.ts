@@ -18,14 +18,21 @@ import { replyJsonObject } from "../reply-json-logic.ts";
 export type PlaceNote = { name: string; detail: string };
 // `beat`: the beat of the story their want was written for.
 export type PersonNote = { name: string; manner: string; wants: string; beat: string };
-export type SceneNotes = { places: PlaceNote[]; people: PersonNote[] };
+// How one of the story's big moments is played: what is already happening,
+// the words that are said, what it asks of the party. `beat`: the beat it is
+// for, "" for the opening.
+export const MOMENTS = ["opening", "climax"] as const;
+export type MomentKind = (typeof MOMENTS)[number];
+export type MomentNote = { kind: MomentKind; beat: string; first: string; line: string; press: string };
+export type SceneNotes = { places: PlaceNote[]; people: PersonNote[]; moments: MomentNote[] };
 
-export const NO_SCENE_NOTES: SceneNotes = { places: [], people: [] };
+export const NO_SCENE_NOTES: SceneNotes = { places: [], people: [], moments: [] };
 
 // Kept a campaign: the oldest go first, and are written again if the party
 // comes back.
 const PLACES_KEPT = 24;
 const PEOPLE_KEPT = 40;
+const MOMENTS_KEPT = 3;
 // Asked for in one call, so it stays a short one.
 const PLACES_ASKED = 2;
 const PEOPLE_ASKED = 4;
@@ -35,6 +42,7 @@ const PEOPLE_TOLD = 3;
 export const PLACE_DETAIL_REPLIES = 3;
 const NAME_CHARS = 120;
 const NOTE_CHARS = 220;
+const BEAT_CHARS = 400;
 
 const line = (value: unknown, max = NOTE_CHARS) => (typeof value === "string" ? clipText(value.replace(/\s+/g, " ").trim(), max) : "");
 const rows = (value: unknown) => (Array.isArray(value) ? value.filter((row): row is Record<string, unknown> => Boolean(row) && typeof row === "object") : []);
@@ -47,9 +55,12 @@ export function normalizeSceneNotes(raw: unknown): SceneNotes {
       .filter((note) => note.name)
       .slice(-PLACES_KEPT),
     people: rows(record.people)
-      .map((row) => ({ name: line(row.name, NAME_CHARS), manner: line(row.manner), wants: line(row.wants), beat: line(row.beat, 400) }))
+      .map((row) => ({ name: line(row.name, NAME_CHARS), manner: line(row.manner), wants: line(row.wants), beat: line(row.beat, BEAT_CHARS) }))
       .filter((note) => note.name)
       .slice(-PEOPLE_KEPT),
+    moments: rows(record.moments)
+      .flatMap((row) => MOMENTS.filter((kind) => kind === row.kind).map((kind) => ({ kind, beat: line(row.beat, BEAT_CHARS), first: line(row.first), line: line(row.line), press: line(row.press) })))
+      .slice(-MOMENTS_KEPT),
   };
 }
 
@@ -69,7 +80,7 @@ export function sceneNotesOwed(notes: SceneNotes, scene: { places: readonly stri
   };
   const places = scene.places.filter((name) => once(name) && !placed.has(textKey(name))).slice(0, PLACES_ASKED);
   seen.clear();
-  const beat = line(scene.beat, 400);
+  const beat = line(scene.beat, BEAT_CHARS);
   const people = scene.people
     .filter((person) => once(person.name) && known.get(textKey(person.name))?.beat !== beat)
     .slice(0, PEOPLE_ASKED)
@@ -116,6 +127,7 @@ export function readSceneNotes(reply: string, ask: SceneAsk, beat: string): Scen
       const note = read.people.find((entry) => textKey(entry.name) === textKey(person.name));
       return { name: person.name, manner: person.manner ?? note?.manner ?? "", wants: note?.wants ?? "", beat };
     }),
+    moments: [],
   };
 }
 
@@ -124,7 +136,58 @@ export function withSceneNotes(notes: SceneNotes, read: SceneNotes): SceneNotes 
     const renewed = new Set(fresh.map((note) => textKey(note.name)));
     return [...kept.filter((note) => !renewed.has(textKey(note.name))), ...fresh];
   };
-  return normalizeSceneNotes({ places: merged(notes.places, read.places), people: merged(notes.people, read.people) });
+  return normalizeSceneNotes({ places: merged(notes.places, read.places), people: merged(notes.people, read.people), moments: [...notes.moments, ...read.moments] });
+}
+
+// The big moment the party is coming to, or null: the opening before anything
+// is told, and the last beat of an act while it is the one being played.
+export function momentAhead(beats: ReadonlyArray<{ text: string; status: string; act: number }>, told: boolean): { kind: MomentKind; beat: string } | null {
+  if (!told) {
+    return { kind: "opening", beat: "" };
+  }
+  const active = beats.find((beat) => beat.status === "active");
+  const more = active && beats.some((beat) => beat.act === active.act && beat.status === "pending");
+  return active && !more ? { kind: "climax", beat: line(active.text, BEAT_CHARS) } : null;
+}
+
+export const momentNote = (notes: SceneNotes, moment: { kind: MomentKind; beat: string }): MomentNote | undefined =>
+  notes.moments.find((note) => note.kind === moment.kind && note.beat === moment.beat);
+
+// A reply written cold opens on the weather and lands an act's end like any
+// other turn. Rewriting it once it was told would cost the table the wait and
+// could change what the dice had settled, so the moment is worked out before
+// it comes and the turn is told once.
+const MOMENT_ASKS: Record<MomentKind, string> = {
+  opening: `the opening of the adventure. Answer with exactly one JSON object and nothing else: {"first":"","line":"","press":""}
+first: what is already happening, in motion, the moment the characters look up: one odd, concrete event at this exact place that no other story opens on. Not weather, light, silence, or someone collapsing or arriving with a message.
+line: the first words someone says to the characters, as they would say them, in the middle of what they are doing, and who says them.
+press: what makes the characters act in the next minute: something that will be lost or decided if they only watch.
+The players know only what stands under "What the players were told". What else the plan keeps secret is neither shown nor said here, not even in part.`,
+  climax: `the end of an act, when what the party has worked toward comes to a head. Answer with exactly one JSON object and nothing else: {"first":"","line":"","press":""}
+first: the one concrete thing that happens as it comes to a head, at the place it happens, that cannot be taken back. Something seen or heard, drawn from what this story has already shown.
+line: what the person who stands against them says then, in their own words, as someone who believes they are right, and who says it.
+press: what the characters have to choose or do at once, and what each way costs.`,
+};
+
+export const momentSystem = (kind: MomentKind) =>
+  `${SCENE_NOTES_PROMPT_START}, one of the story's big moments: ${MOMENT_ASKS[kind]}
+The players never see it. One sentence each, under 35 words. Keep to the story and to what has happened. Settle nothing: the players and the dice decide how it goes. Invent no deaths, and give away none of the story's secrets before its time: nobody says where to find who or what the characters are after, or who is behind the trouble. Put in nothing uncanny the story does not hold.`;
+
+// The reply as this moment's note, blank when it holds none, so it is asked
+// for once.
+export function readMomentNote(reply: string, moment: { kind: MomentKind; beat: string }): SceneNotes {
+  const read = replyJsonObject(reply);
+  return normalizeSceneNotes({ moments: [{ ...(read && typeof read === "object" ? read : {}), ...moment }] });
+}
+
+const MOMENT_HEADINGS: Record<MomentKind, string> = {
+  opening: "How you open (yours alone: play it, in your own words, all of it in this reply):",
+  climax: "How this act comes to a head (yours alone: hold it until play gets there, then play it in your own words; what has happened at the table outranks it):",
+};
+
+export function momentBlock(note: MomentNote | undefined): string {
+  const lines = note ? [["What happens", note.first], ["What is said", note.line], ["What it asks of them", note.press]].filter(([, text]) => text) : [];
+  return note && lines.length ? [MOMENT_HEADINGS[note.kind], ...lines.map(([label, text]) => `- ${label}: ${text}`)].join("\n") : "";
 }
 
 export type CastMember = { name: string; location: string; aliases?: readonly string[]; inView?: boolean };

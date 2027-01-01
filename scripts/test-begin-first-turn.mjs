@@ -104,7 +104,7 @@ await test("Begin is refused until the table is ready, then runs setup, the arc,
   const model = await fakeModel();
   model.pointAt(world);
   model.script([reply({ text: PITCH }), reply({ text: SETUP }), reply({ text: ARC })]);
-  model.sceneNotes([{ people: [{ name: "Tamsin Reed", manner: "Reads every sum twice.", wants: "The party gone before the auditor comes." }] }]);
+  model.sceneNotes([{ people: [{ name: "Tamsin Reed", manner: "Reads every sum twice.", wants: "The party gone before the auditor comes." }] }, { first: "The clapper is carried in on a door.", line: "Tamsin Reed: \"Mind the ledger.\"", press: "The door bearers will not wait." }]);
 
   const early = await begin(world, world.owner);
   assert.equal(early.status, 400, JSON.stringify(early.json));
@@ -136,6 +136,8 @@ await test("Begin is refused until the table is ready, then runs setup, the arc,
   assert.match(JSON.stringify(opening?.messages ?? []), /The party is assembled and the adventure begins\. Introduce the opening scene/, "the opening turn was not asked for the opening scene");
   // The opening has its notes: no turn comes before it to make them after.
   assert.match(JSON.stringify(opening?.messages ?? []), /- Tamsin Reed talks like this: Reads every sum twice\. Wants now: The party gone before the auditor comes\./, "the opening was told without its notes");
+  assert.deepEqual(model.sceneNoteRequests.slice(0, 2).map((body) => body.response_format?.json_schema.name), ["scene_notes", "moment_notes"], "each ask carries the shape of its own reply");
+  assert.match(JSON.stringify(opening?.messages ?? []), /How you open [^"]*- What happens: The clapper is carried in on a door\./, "nobody worked out how the story opens");
   // Issue 1318: a job the premise gives the party is where the story opens,
   // and it goes on the quest log even when the arc's planner left it off.
   assert.match(JSON.stringify(opening?.messages ?? []), /A job the premise already gives them goes on the quest log: add it with set_quest unless the quest log already holds it/);

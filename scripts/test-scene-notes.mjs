@@ -6,12 +6,12 @@ import { fakeModel, reply, settleQueue } from "./lib/enforce-narrator.mjs";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 const logic = await import("../src/lib/dm/scene-notes-logic.ts");
-const { NO_SCENE_NOTES, sceneNotesOwed, sceneNotesRequest, readSceneNotes, withSceneNotes, castInScene, sceneNotesBlock, PLACE_DETAIL_REPLIES } = logic;
+const { momentAhead, momentBlock, momentNote, readMomentNote, NO_SCENE_NOTES, sceneNotesOwed, sceneNotesRequest, readSceneNotes, withSceneNotes, castInScene, sceneNotesBlock, PLACE_DETAIL_REPLIES } = logic;
 
 const { test, finish } = suite("test-scene-notes");
 const BEAT = "Find who sold the ferry's bell";
 const pella = { name: "Pella Roke", about: "ferrywoman" };
-const written = { places: [{ name: "The Low Quay", detail: "Every mooring post wears a child's shoe." }], people: [{ name: "Pella Roke", manner: "Answers in prices.", wants: "Her oar back before the tide.", beat: BEAT }] };
+const written = { places: [{ name: "The Low Quay", detail: "Every mooring post wears a child's shoe." }], people: [{ name: "Pella Roke", manner: "Answers in prices.", wants: "Her oar back before the tide.", beat: BEAT }], moments: [] };
 
 await test("A scene is asked about once: what has its notes is not asked for again.", () => {
   const scene = { places: ["The Low Quay"], people: [pella], beat: BEAT };
@@ -40,6 +40,7 @@ await test("A reply is read for who was asked about, whatever else it names; one
   assert.deepEqual(read, {
     places: [{ name: "The Low Quay", detail: "A gull with a ribbon." }],
     people: [{ name: "Pella Roke", manner: "Counts aloud.", wants: "", beat: BEAT }, { name: "Ott", manner: "", wants: "", beat: BEAT }],
+    moments: [],
   });
   const blank = withSceneNotes(NO_SCENE_NOTES, readSceneNotes("I cannot do that.", ask, BEAT));
   assert.equal(sceneNotesOwed(blank, { ...ask, beat: BEAT }), null);
@@ -59,6 +60,25 @@ await test("The narrator is told of who is here, and of the place while it is ne
   assert.match(told(0), /^Your notes for this scene \(yours alone[^\n]*\n- Here: Every mooring post wears a child's shoe\.\n- Pella Roke talks like this: Answers in prices\. Wants now: Her oar back before the tide\.$/);
   assert.doesNotMatch(told(PLACE_DETAIL_REPLIES), /mooring/);
   assert.equal(told(PLACE_DETAIL_REPLIES, []), "");
+});
+
+await test("The big moments are the opening, and an act's last beat while it is played.", () => {
+  const beats = (now, later) => [{ text: "Meet", status: "done", act: 1 }, { text: "Unmask her", status: now, act: 1 }, { text: "Flee", status: later, act: 1 }, { text: "Sail", status: "pending", act: 2 }];
+  assert.deepEqual(momentAhead(beats("active", "pending"), false), { kind: "opening", beat: "" });
+  assert.equal(momentAhead(beats("active", "pending"), true), null);
+  assert.deepEqual(momentAhead(beats("active", "skipped"), true), { kind: "climax", beat: "Unmask her" });
+  assert.equal(momentAhead([], true), null);
+});
+
+await test("A moment's note is told for its own beat; one that cannot be read is told to nobody and not asked for again.", () => {
+  const climax = { kind: "climax", beat: "Unmask her" };
+  const read = withSceneNotes(written, readMomentNote('{"first":"The bell rings under water.","line":"Pella: \\"I was paid.\\"","press":"Let her row or lose the bell.","kind":"opening"}', climax));
+  assert.deepEqual(read.people, written.people);
+  assert.match(momentBlock(momentNote(read, climax)), /^How this act comes to a head \(yours alone: hold it until play gets there[^\n]*\n- What happens: The bell rings under water\.\n- What is said: Pella: "I was paid\."\n- What it asks of them: Let her row or lose the bell\.$/);
+  assert.equal(momentNote(read, { kind: "climax", beat: "Flee" }), undefined);
+  const blank = readMomentNote("No.", climax);
+  assert.ok(momentNote(blank, climax));
+  assert.equal(momentBlock(momentNote(blank, climax)), "");
 });
 
 await test("The request says who each person is and what was told; empty parts are left out.", () => {
