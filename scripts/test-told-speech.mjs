@@ -59,6 +59,8 @@ check("what a story says twice on purpose stays", () => {
     ["Hedda turns on the stair. \"Down! Everybody down, and stay down!\" The bolt goes over them.", "\"Down! Everybody down, and stay down!\" she had shouted on the quay."],
     // A question to the players.
     ["The guard has not moved. \"Who sent you up this stair at this hour of the night?\"", "\"Who sent you up this stair at this hour of the night?\" asks the guard."],
+    // A blow like the one before it.
+    ["Avery's scimitar bites deep into the goblin's side, and it staggers back against the cart. It does not fall.", "Avery's scimitar bites deep into the goblin's side, and it staggers back against the cart."],
     // Other words for a like thing.
     ["\"The harbourmaster signs the freight, and he signs the passes too, if the coin is good.\" She shrugs at the rain.", "\"The harbourmaster signs nothing for free, and the freight least of all, whatever the coin.\""],
   ]) {

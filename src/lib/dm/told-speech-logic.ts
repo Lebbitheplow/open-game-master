@@ -14,8 +14,10 @@ import { cutPieces, enoughLeft, QUOTE, quotedText, setPiece, speechMarkLeft, wit
 const SPOKEN_WORDS = 8;
 const SPOKEN_SHARE = 0.85;
 // A sentence of the telling itself has to be longer and nearer: a place may
-// well be seen twice in like words.
-const TOLD_WORDS = 14;
+// well be seen twice in like words, and a second blow that lands like the
+// first is news ("Avery's scimitar bites deep into the goblin's side, and it
+// staggers back.").
+const TOLD_WORDS = 20;
 const TOLD_SHARE = 0.9;
 // "..., she says" beside the line goes with it. A tag that tells more keeps it.
 const TAG_WORDS = 4;

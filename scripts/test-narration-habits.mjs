@@ -3,6 +3,7 @@
 // two full campaigns of 2026-12-26 and 28.
 import { describe, expect, it } from "vitest";
 import { habitNote } from "../src/lib/dm/narration-habit-logic.ts";
+import { stopWordsFor } from "../src/lib/language/language.ts";
 
 const plain = [
   'Reed sets the crate down. "Two silver, and you carry it yourself," he says.',
@@ -51,5 +52,24 @@ describe("a habit", () => {
   it("is read in the story, not in what is said aloud", () => {
     const said = plain.map((line) => `${line} "Keep quiet, it is not him, but his brother."`);
     expect(habitNote(said, "english")).toBe("");
+  });
+  // Full epic run 2027-01-01, C14: the line the note asked for was given to a
+  // player's own hero twice, and once to nobody.
+  it("that asks for a spoken line says whose, and never a hero's", () => {
+    const silent = ["Rain on the tiles.", "A cart rolls by.", "Smoke over the yard.", "Two gulls fight for a crust."];
+    expect(habitNote(silent, "english", ["Wendel Ash", "Bren Tarrow", "Sela Crone"])).toMatch(/Open on what Wendel Ash or Bren Tarrow says.*say who speaks.*hero is given no line/);
+    expect(habitNote(silent, "english")).toMatch(/no player's hero/);
+    const same = plain.map((line) => `Hedda waits. ${line}`);
+    expect(habitNote(same, "english", ["Wendel Ash"])).toMatch(/what Wendel Ash says or does, and give no hero a line: its first word is not "hedda"/);
+  });
+  it("is a phrase four of the last twenty tellings lean on, and no place's name", () => {
+    const pencil = "Wendel taps the worn nub of his pencil on the slate. A bell hangs in the Hall of the Drowned Bell.";
+    const many = Array.from({ length: 16 }, (_, at) => `"${at} silver," he says. Crate ${at} stands by door ${at}.${at % 4 === 0 ? ` ${pencil}` : ""}`);
+    const note = habitNote(many, "english", [], stopWordsFor("english"));
+    expect(note).toMatch(/^\[Variety\] Your last replies keep coming back to the same words: .*the worn nub of his pencil/);
+    expect(note).not.toMatch(/drowned/i);
+    expect(habitNote(many.slice(0, 12), "english", [], stopWordsFor("english"))).not.toMatch(/same words/);
+    // What people say aloud is their own way of talking.
+    expect(habitNote(many.map((text) => text.replace(pencil, `"I keep the worn nub of his pencil," she says.`)), "english", [], stopWordsFor("english"))).not.toMatch(/same words/);
   });
 });

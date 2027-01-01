@@ -1225,6 +1225,16 @@ export function fitNoteBodies<T extends { body: string }>(notes: T[], compact: b
   });
 }
 
+// The people of the story who stand where the party does and can talk, for a
+// note that asks for a spoken line (narration-habit-logic.ts).
+function speakersHere(state: DmGameState): string[] {
+  const place = textKey(state.currentLocation?.name ?? "");
+  return (state.npcs ?? [])
+    .filter((npc) => npc.met && !npc.away && !/(?<!\p{L})(?:dead|unconscious|NOT IN THIS SCENE)(?!\p{L})/u.test(npc.state ?? ""))
+    .filter((npc) => (npc.state ?? "").includes("with the party") || (place && textKey(npc.location) === place))
+    .map((npc) => npc.name);
+}
+
 // Whether the numbers of a fight are told after the transcript, right before
 // the lines this turn answers. For a narrator whose server keeps the prompt
 // it read (momentApart). Every blow changes the fight's numbers, and with
@@ -3003,7 +3013,7 @@ export function buildDmMessages(
   // And a habit that comes back in other words, when none of those had
   // anything to say. Not in a fight, whose rounds are told alike and whose
   // prompt has the rules to follow.
-  const habit = state.encounter || sameClosing || saidAgain || refrain ? "" : habitNote(history.filter(isNarration).map((message) => message.content), state.campaign.gameSettings?.tableLanguage ?? "english");
+  const habit = state.encounter || sameClosing || saidAgain || refrain ? "" : habitNote(history.filter(isNarration).map((message) => message.content), state.campaign.gameSettings?.tableLanguage ?? "english", speakersHere(state), stopWordsFor(state.campaign.gameSettings?.tableLanguage ?? "english"));
   const variety = [
     sameClosing ? closingVarietyNote(sameClosing) : "",
     saidAgain ? speechVarietyNote(saidAgain) : "",
