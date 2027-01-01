@@ -6,6 +6,9 @@ import { listNpcs, sameTitledNpc, type Npc } from "@/lib/db/npcs";
 import { listQuests } from "@/lib/db/quests";
 import { listSheets } from "@/lib/db/sheets";
 import { namedInPlay, renderStorySoFar, STORY_SO_FAR_RULE, type StorySoFar } from "@/lib/dm/arc-story-logic";
+import { kinOfHeroes } from "@/lib/dm/hero-facts";
+import { heroTold } from "@/lib/dm/hero-facts-logic";
+import { kinLine } from "@/lib/dm/hero-kin-logic";
 import { callingWords, raceWords } from "@/lib/sheet-words";
 
 // The story so far, read from the records for a planner (the rules and the
@@ -53,14 +56,16 @@ export function storySoFar(campaignId: string): StorySoFar {
     : "";
   const npcs = listNpcs(campaignId);
   const sheets = listSheets(campaignId);
+  const arc = getCampaignById(campaignId)?.storyArc ?? null;
   return {
     heroes: sheets.map((sheet) => ({
       name: sheet.name,
       gender: sheet.gender ?? "",
       build: `level ${sheet.level} ${raceWords(sheet)} ${callingWords(sheet)}`.replace(/\s+/g, " ").trim(),
-      backstory: sheet.backstory ?? "",
+      backstory: heroTold(sheet.backstory ?? "", arc?.heroFacts),
       companion: Boolean(sheet.isCompanion),
     })),
+    kin: kinLine(kinOfHeroes(campaignId)),
     // The Cast as play left it, the ones touched last first. Someone put
     // away (archived) is still someone the table met.
     people: onePersonEach(
@@ -86,7 +91,7 @@ export function storySoFar(campaignId: string): StorySoFar {
       };
     }),
     named: namedInPlay(
-      getCampaignById(campaignId)?.storyArc ?? null,
+      arc,
       listMessagesInSeqRange(campaignId, 0, latestSeq(campaignId))
         .filter((message) => message.authorType === "dm")
         .map((message) => message.content),

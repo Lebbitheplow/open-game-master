@@ -15,6 +15,9 @@ const { callsPerson, samePerson } = await import("../src/lib/dm/person-name-logi
 const { keptOnStage, keptPeople } = await import("../src/lib/dm/plan-people-logic.ts");
 const { parseQuestOutline, questOutlineProblems, villainProblems, villainStep, withFace } = await import("../src/lib/dm/main-quest-logic.ts");
 const { sameGoal } = await import("../src/lib/dm/quest-goal-logic.ts");
+const { checkedFacts, hookProblems } = await import("../src/lib/dm/hero-facts-check.ts");
+const { factsKey, heroTold } = await import("../src/lib/dm/hero-facts-logic.ts");
+const { heroKin, kinLine, kinProblems } = await import("../src/lib/dm/hero-kin-logic.ts");
 const { doubleQuestProblems, growthProblems, movedPeopleProblems } = await import("../src/lib/dm/act-ground-logic.ts");
 const { keptForNote, keptMark } = await import("../src/lib/dm/arc-secrets-logic.ts");
 
@@ -236,17 +239,15 @@ const arcOf = (more = {}) =>
   const person = { name: "Queen Maelis", kind: "person", goal: "a", reason: "b", steps: [] };
   assert.equal(withFace(person, boss("Sexton Grale")), person);
 
-  // A single saga is held to its acts' places, each step to any of them.
-  const acts = [{ boss: null, place: "Candlewick" }, { boss: null, place: "Threepenny" }, { boss: null, place: "Saltmere" }];
-  const saga = { finale: "Queen Maelis falls.", finaleBoss: null, sketches: acts };
-  assert.deepEqual(villainProblems({ ...person, steps: ["Threepenny's wells are fouled", "Candlewick's gates are shut"] }, saga), []);
-  assert.match(villainProblems({ ...person, steps: ["Threepenny's wells are fouled", "Her anger grows"] }, saga)[0], /happens where an act is set: "Her anger grows"\. A step is/);
+  // The steps of a single saga are spread over its acts as they always were.
+  const saga = { finale: "Queen Maelis falls.", finaleBoss: null, sketches: [{ boss: null }] };
+  assert.deepEqual(villainProblems({ ...person, steps: ["Threepenny's wells are fouled", "Her anger grows"] }, saga), []);
   // The step the GM is shown is the one where the story is.
   const arc = arcOf({ mainQuest: undefined, villain: { ...person, steps: ["The quay of the night ferry crossing is watched", "The poor quarter is shut off"] }, antagonist: "Queen Maelis, who wants the crown" });
   assert.match(villainStep(arc), /^The quay/);
   assert.match(villainStep(arc, 3), /^The poor quarter/);
   assert.match(villainStep(arc, 4), /^The poor quarter/, "where no step names the act's place, they are spread over the acts");
-  assert.deepEqual(villainProblems({ ...person, steps: ["井戸に毒を入れる", "門を閉じる"] }, { ...saga, sketches: [{ boss: null }] }), [], "a plan that names no places is not asked for them");
+  assert.deepEqual(villainProblems({ ...person, steps: ["井戸に毒を入れる", "門を閉じる"] }, { ...saga, parts: [{ place: "" }] }), [], "a part that names no place is not asked for a step there");
   ok("a villain is somebody who can be met, and their plan happens where the party will be");
 }
 
@@ -322,6 +323,63 @@ const arcOf = (more = {}) =>
   assert.deepEqual(movedPeopleProblems(act, [{ ...MAREN, location: "" }], PLACE), []);
   assert.equal(planWeight([...moved, ...growthProblems(act, [WENDEL])]), 2, "asked about once, and no reason to take a worse act");
   ok("a new act has something for whoever came along, and meets people where they live");
+}
+
+// ---- #34: a backstory is told as it happened -----------------------------------------------
+{
+  const HEDDA = { name: "Hedda Karrow", told: "Hedda was a sergeant of the Candlewick harbour guard. She refused an order to fire on a grain boat and was put off the roll the same night. The boat sank anyway." };
+  const VESPER = { name: "Vesper Ilmarin", told: "Vesper sold shares in ships that did not exist until one of the ships came into port. Its crew knew her name and thanked her for the voyage." };
+  const hooked = (text) => hookProblems([{ act: 2, text }], [HEDDA, VESPER], "english");
+  assert.match(hooked("Vesper recognises Teague's seal on forged shipping passes she once sold shares against")[0], /^Act 2's hook ".*" tells Vesper Ilmarin's past otherwise than it is: Vesper sold shares in ships that did not exist/);
+  for (const hook of [
+    "Vesper realises the ships she sold shares in were bought with Teague's chart-plates",
+    "Hedda gets the order \u2014 the voice that told her to fire \u2014 named in his own defence",
+    "Hedda's old sergeant's instincts spot the harbour guard's new orders posted inside the ferry cabin",
+    "Vesper's eye for forged documents spots the ledger's true entries hidden beneath plausible ones",
+    "The harbour bell rings at the turn of the tide",
+  ]) {
+    assert.deepEqual(hooked(hook), [], hook);
+  }
+  assert.equal(planWeight(hooked("Vesper recognises Teague's seal on forged shipping passes she once sold shares against")), 1, "asked about, never held against a better plan");
+
+  // Whose sister she is.
+  const FEN = { name: "Fen Oakapple", told: "One morning the gulls were gone, and so was the island he grew up on, with his two sisters on it.\nTo find the island of Gullsay and his sisters Pim and Dorrit, and to have an animal of his own beside him." };
+  const JORY = { name: "Jory Quill", told: "To write the song that undoes what the first one did, and to look Tam Fennimore's mother in the eye." };
+  const kin = heroKin([FEN, JORY], "english");
+  assert.deepEqual(kin.map((entry) => `${entry.name}, ${entry.kin} of ${entry.hero}`), ["Pim, sister of Fen Oakapple", "Dorrit, sister of Fen Oakapple"]);
+  assert.equal(kinLine(kin), "Kin of the heroes, and nobody else's: Pim (Fen Oakapple's sister), Dorrit (Fen Oakapple's sister).");
+  assert.equal(kinLine([]), "");
+  const PITCH = "Muriella did it because her daughter Dorrit \u2014 Fen's sister \u2014 is dying of something that medicine cannot touch.";
+  assert.match(kinProblems(PITCH, kin, "english")[0], /^Dorrit is Fen Oakapple's sister, and is called a daughter here\./);
+  assert.deepEqual(kinProblems("Fen's sister Dorrit is alive. Pim, his sister, keeps the light. Muriella wants her daughter home.", kin, "english"), []);
+  assert.deepEqual(kinProblems("Fen sucht seine Schwester Dorrit.", heroKin([{ name: "Fen", told: "Fen sucht seine Schwestern Pim und Dorrit." }], "german"), "german"), []);
+  assert.match(kinProblems("Muriella trauert um ihre Tochter Dorrit.", heroKin([{ name: "Fen", told: "Fen sucht seine Schwestern Pim und Dorrit." }], "german"), "german")[0], /called a daughter/);
+  assert.match(kinProblems("Dorrit, la hija de Muriella, se muere.", heroKin([{ name: "Fen", told: "Fen busca a sus hermanas Pim y Dorrit." }], "spanish"), "spanish")[0], /called a daughter/);
+  assert.equal(heroKin([{ name: "Fen", told: "Fen kardeşi Dorrit için döndü." }], "turkish")[0].kin, "sibling");
+  assert.deepEqual(kinProblems("Fen kız kardeşi Dorrit", [{ name: "Dorrit", kin: "sister", hero: "Fen" }], "turkish"), [], "a word that does not say which agrees with either");
+
+  // A page of backstory as its facts: nobody it names is lost (issue 429).
+  const PAGE =
+    "Ilsabet Thorne grew up in the salt town of Morrow, the youngest of a cooper's children, and she remembers the smell of wet oak better than she remembers her mother's voice. She learned her letters from Brother Aldous at the chapel of Saint Merrin, who let her read the forbidden ledgers by candle when the others slept. When she was 14 the reeve Corwin Vane burned the cooperage for a debt her father had already paid. She walked nine days through the winter with nothing but a hoop iron and a grudge, and she has kept both. Years afterwards she heard that her brother Tobin had taken the reeve's coin and wears his badge now.";
+  const WRITTEN = ["Ilsabet Thorne is a cooper's youngest child from the salt town of Morrow.", "Brother Aldous of the chapel of Saint Merrin taught her letters from forbidden ledgers.", "When she was 14 the reeve Corwin Vane burned the cooperage for a debt her father had already paid."];
+  const facts = checkedFacts(PAGE, WRITTEN, "english");
+  assert.deepEqual(facts.slice(0, 3), WRITTEN);
+  assert.match(facts.at(-1), /her brother Tobin had taken the reeve's coin/, "the last line names somebody, and is kept as it stands");
+  assert.ok(facts.join(" ").length < PAGE.length * 0.8);
+  assert.ok(!checkedFacts(PAGE, [...WRITTEN, "Duke Halric hunts her for the murder of a priest."], "english").some((fact) => /Halric/.test(fact)), "what the backstory does not say is no fact of it");
+  assert.ok(!checkedFacts(PAGE, [...WRITTEN, "She was 40 when the reeve burned the cooperage."], "english").some((fact) => /40/.test(fact)));
+  assert.equal(checkedFacts(PAGE, [], "english"), null, "an answer with nothing in it leaves the text whole");
+  assert.equal(checkedFacts("彼女は塩の町で育った。".repeat(40), ["彼女は塩の町で育った。", "彼女は町で育った。"], "english"), null, "and so does a script with no capitals to tell a name by");
+
+  const known = [{ of: factsKey(PAGE), facts }];
+  assert.equal(heroTold(PAGE, known), facts.join(" "));
+  assert.equal(heroTold(`${PAGE} She has since married.`, known), `${PAGE} She has since married.`, "an edited backstory is read whole until it is made into facts again");
+  assert.equal(heroTold(HEDDA.told, known), HEDDA.told, "a short one is its own facts");
+  const stored = normalizeStoryArc(JSON.parse(JSON.stringify(arcOf({ heroFacts: known }))));
+  assert.deepEqual(stored.heroFacts, known);
+  assert.deepEqual(applySagaChain(stored, arcOf({}), "").heroFacts, known, "they go on into the next part");
+  assert.equal(normalizeStoryArc(JSON.parse(JSON.stringify(arcOf({})))).heroFacts, undefined);
+  ok("a hero's past is a few facts that stay as they are, and their kin is nobody else's");
 }
 
 console.log("\nAll epic plan checks passed.");

@@ -1,6 +1,10 @@
 import { GUESS_IS_NOT_EVENT } from "@/lib/dm/fact-logic";
 import { doubleQuestProblems, growthProblems, movedPeopleProblems } from "@/lib/dm/act-ground-logic";
 import { sameGoal } from "@/lib/dm/quest-goal-logic";
+import { kinOfHeroes, withHeroFacts } from "@/lib/dm/hero-facts";
+import { HOOK_RULE, hookProblems } from "@/lib/dm/hero-facts-check";
+import { heroTold, type HeroFacts } from "@/lib/dm/hero-facts-logic";
+import { kinLine, kinProblems } from "@/lib/dm/hero-kin-logic";
 import { withLanguage } from "@/lib/dm/table-language-logic";
 import { campaignSeats, getCampaignById, latestSeq, setStoryArc } from "@/lib/db/campaigns";
 import { getOpenChapter, listChapters, setChapterAct } from "@/lib/db/chapters";
@@ -78,6 +82,7 @@ import {
   type ArcReplot,
   type CourseCheck,
   type LengthProfile,
+  type ActSketch,
   type StoryArc,
   type Waypoint,
 } from "@/lib/dm/arc-logic";
@@ -157,7 +162,7 @@ import { drawSeed, seedLines, wrinkleLine } from "@/lib/dm/story-seed-logic";
 // path is a silent no-op: the campaign falls back to dm_outline (or
 // nothing) and generation retries at the next chapter close.
 
-function worldContext(campaignId: string): string {
+function worldContext(campaignId: string, heroFacts?: readonly HeroFacts[]): string {
   const campaign = getCampaignById(campaignId);
   if (!campaign) {
     return "";
@@ -168,12 +173,13 @@ function worldContext(campaignId: string): string {
       (sheet) =>
         // With their pronouns: a plan called a hero "her" whose sheet says
         // he is a man, and the GM read the plan every turn.
-        `- ${heroLine({ name: sheet.name, gender: sheet.gender ?? "" })}: level ${sheet.level} ${raceWords(sheet)} ${callingWords(sheet)}, background ${backgroundWords(sheet) || "unknown"}, ${sheet.spellcasting ? "casts spells" : "casts nothing at all"}${sheet.backstory ? `\n  backstory: ${sheet.backstory}` : ""}${sheet.hopes ? `\n  their player hopes the story holds: ${sheet.hopes}` : ""}`,
+        `- ${heroLine({ name: sheet.name, gender: sheet.gender ?? "" })}: level ${sheet.level} ${raceWords(sheet)} ${callingWords(sheet)}, background ${backgroundWords(sheet) || "unknown"}, ${sheet.spellcasting ? "casts spells" : "casts nothing at all"}${sheet.backstory ? `\n  backstory, exactly as it happened: ${heroTold(sheet.backstory, heroFacts)}` : ""}${sheet.hopes ? `\n  their player hopes the story holds: ${sheet.hopes}` : ""}`,
     )
     .join("\n");
   return [
     `Difficulty: ${campaign.difficulty}.`,
     party ? `Party:\n${party}` : "",
+    kinLine(kinOfHeroes(campaignId)),
     campaign.theme ? `World/theme set by the table: ${campaign.theme}` : "",
     campaign.description ? `Premise: ${campaign.description}` : "",
     campaign.gameSettings.genre === "custom"
@@ -407,7 +413,7 @@ const WAYPOINT_RULE = `Each beat carries 2 to 4 waypoints: concrete steps the pa
 // One act as a planner sketches it. `place` is asked for so that every act
 // is somewhere of its own.
 const ACT_SKETCH_FIELDS = `"title": string, "place": string, "milestone": string, "boss": ${BOSS_SHAPE}|null, "allies": string[], "hooks": string[]`;
-const ACT_SKETCH_RULES = `place is where the act is set, a named place or region that no other act is set in; milestone is one sentence saying what the act accomplishes; boss names the major set-piece fight the act builds toward, with one sentence of detail, or is null when the act builds to something other than a fight (a deal, a truth told, a rescue, a contest won). ${BOSS_KIND_RULE} allies is 0 to 2 planned companion or temporary-ally encounters for the act; hooks is 0 to 2 ways the act touches a specific party member's abilities, pets, or backstory.`;
+const ACT_SKETCH_RULES = `place is where the act is set, a named place or region that no other act is set in; milestone is one sentence saying what the act accomplishes; boss names the major set-piece fight the act builds toward, with one sentence of detail, or is null when the act builds to something other than a fight (a deal, a truth told, a rescue, a contest won). ${BOSS_KIND_RULE} allies is 0 to 2 planned companion or temporary-ally encounters for the act; hooks is 0 to 2 ways the act touches a specific party member's abilities, pets, or backstory. ${HOOK_RULE}: it ties somebody or something of the act to what they did, and a hero's kin is nobody else's.`;
 
 // The saga's plan: its acts as sketches, and no beats. Act 1's beats are a
 // second reply (OPENING_ACT_SYSTEM below), written from this plan. Asked
@@ -580,6 +586,7 @@ async function sagaFromPlan(
     ...sagaPlanProblems(written, profile.minActs),
     ...(part ? partPlanProblems(written, part.quest, part.villain) : villainProblems(written.villain, written)),
     ...villainFactProblems([written.villain?.name, written.villain?.face, antagonistName(written.antagonist), written.finaleBoss?.name, ...written.sketches.map((sketch) => sketch.boss?.name)], planFacts(campaignId)),
+    ...heroProblems(campaignId, written.sketches, JSON.stringify(written.record)),
     ...against(written),
   ];
   const planProblems = problemsOf(plan);
@@ -654,7 +661,10 @@ export async function generateStoryArc(
     // niece, and gated its first beat on them (2026-12-26).
     const played = Boolean(getLatestDmMessage(campaignId));
     const story = played ? storySoFar(campaignId) : null;
-    const world = [worldContext(campaignId), partyCompositionContext(campaignId)].filter(Boolean).join("\n\n");
+    // The long backstories as facts, written once: a plan made again for the
+    // same heroes reads the ones it has.
+    const heroFacts = await withHeroFacts(askPlanner, campaignId, campaign.storyArc?.heroFacts);
+    const world = [worldContext(campaignId, heroFacts), partyCompositionContext(campaignId)].filter(Boolean).join("\n\n");
     // A campaign nobody has written an outline for gets its story chosen
     // first (setup.ts does the same before it writes one).
     const pitch = played || campaign.dmOutline ? null : await pitchStory(campaignId, world);
@@ -725,7 +735,7 @@ export async function generateStoryArc(
     // until the story says it (arc-logic.ts holdSpoilerThreads). A reply in
     // the older whole-arc shape never went through the opening act's checks,
     // so its steps are read here.
-    const arc = repairPlannedBeats(holdSpoilerThreads(plotted.arc, [campaign.title, campaign.description, campaign.theme].join("\n")), planFacts(campaignId, null));
+    const arc = { ...repairPlannedBeats(holdSpoilerThreads(plotted.arc, [campaign.title, campaign.description, campaign.theme].join("\n")), planFacts(campaignId, null)), ...(heroFacts?.length ? { heroFacts: [...heroFacts] } : {}) };
     // A regenerated arc numbers its threads from the start again.
     const retired = retireArcQuests(campaignId);
     if (!storeArc(campaignId, arc) && retired) {
@@ -1344,6 +1354,7 @@ async function detailNextAct(campaignId: string, arc: StoryArc): Promise<StoryAr
       ...growthProblems(plannedBeats(written), story.people),
       ...movedPeopleProblems(plannedBeats(written), story.people, sketch.place ?? ""),
       ...doubleQuestProblems(written.sideQuest, arc.subArcs, same),
+      ...heroProblems(campaignId, [], JSON.stringify(written)),
       ...(finalBoss || !arc.villain || arc.villain.fallen ? [] : villainSignProblems([arc.villain.name, arc.villain.face], { beats: plannedBeats(written), events: [written.bossEvent, ...written.newEvents] }, facts.language)),
     ],
   });
@@ -1372,7 +1383,7 @@ function villainLines(arc: StoryArc): string {
   const step = villainStep(arc, arcExhausted(arc) ? arc.acts + 1 : undefined);
   return [
     arc.mainQuest ? renderMainQuest(arc.mainQuest, arc.villain) : renderVillain(arc.villain),
-    step ? `Under way during the act you write: ${step}. It reaches this act's place: in one beat the party sees or feels what it does there, and somebody says whose doing it is, by name.` : "",
+    step ? `Under way during the act you write: ${step}. The party meets what comes of it, whether or not they know whose doing it is: in one beat they see or feel what it does in this act's place, and somebody there speaks of whoever is behind it, by name.` : "",
   ]
     .filter(Boolean)
     .join("\n");
@@ -1383,10 +1394,22 @@ function partyLevel(campaignId: string): number {
   return Math.max(1, ...listSheets(campaignId).filter((sheet) => !sheet.isCompanion).map((sheet) => sheet.level));
 }
 
+// What a plan makes of the heroes: their past told otherwise than it is, or
+// their kin made somebody else's.
+function heroProblems(campaignId: string, sketches: ReadonlyArray<Pick<ActSketch, "act" | "hooks">>, planText: string): string[] {
+  const campaign = getCampaignById(campaignId);
+  const language = campaign?.gameSettings.tableLanguage ?? "english";
+  const heroes = listSheets(campaignId).map((sheet) => ({ name: sheet.name, told: heroTold(sheet.backstory ?? "", campaign?.storyArc?.heroFacts) }));
+  return [...hookProblems(sketches.flatMap((sketch) => sketch.hooks.map((text) => ({ act: sketch.act, text }))), heroes, language), ...kinProblems(planText, kinOfHeroes(campaignId), language)];
+}
+
 // Whom a quest's outline is against, read against who the heroes are and who
 // is dead.
 function questFactProblems(campaignId: string, { quest, villain }: { quest: MainQuest; villain: Villain }): string[] {
-  return villainFactProblems([villain.name, villain.face, quest.finaleBoss?.name, ...quest.parts.map((part) => part.boss?.name)], planFacts(campaignId));
+  return [
+    ...villainFactProblems([villain.name, villain.face, quest.finaleBoss?.name, ...quest.parts.map((part) => part.boss?.name)], planFacts(campaignId)),
+    ...heroProblems(campaignId, [], JSON.stringify({ quest, villain })),
+  ];
 }
 
 // Who is dead, or stands with the party now: nobody a plan can go on against.
@@ -1527,6 +1550,7 @@ async function replotSaga(
       const antagonist = plan.antagonist ?? arc.antagonist;
       return [
         ...sagaPlanProblems({ antagonist, finaleBoss: plan.finaleBoss, sketches }, acts),
+        ...heroProblems(campaignId, sketches, JSON.stringify(plan)),
         ...(verdict.beaten ? beatenProblems(arc, antagonist, plan.finaleBoss) : []),
       ];
     },
@@ -1789,6 +1813,11 @@ export function arcUpkeepSteps(
       }
       if (needsWaypoints(arc)) {
         arc = await fillWaypoints(campaignId, arc);
+      }
+      // A hero who joined with a long backstory, or one that was edited.
+      const heroFacts = await withHeroFacts(askPlanner, campaignId, arc.heroFacts);
+      if (heroFacts && heroFacts !== arc.heroFacts) {
+        arc = { ...arc, heroFacts: [...heroFacts] };
       }
 
       const chapterLines = [

@@ -118,6 +118,8 @@ export const PLAN_SCHEMAS = {
       note: text,
     }),
   },
+  // The heroes' backstories as facts (hero-facts.ts).
+  heroFacts: { name: "hero_facts", schema: object({ heroes: list(object({ name: text, facts: texts })) }) },
   // What the narrator is told of a scene (scene-notes-logic.ts).
   sceneNotes: { name: "scene_notes", schema: object({ places: list(object({ name: text, detail: text })), people: list(object({ name: text, manner: text, wants: text })) }) },
   moment: { name: "moment_notes", schema: object({ first: text, line: text, press: text }) },

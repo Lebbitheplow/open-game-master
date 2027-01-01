@@ -24,6 +24,7 @@ import {
   type MainQuest,
   type Villain,
 } from "./main-quest-logic.ts";
+import { normalizeHeroFacts, type HeroFacts } from "./hero-facts-logic.ts";
 import { parseJsonLeniently } from "./lenient-json.ts";
 import { ARTICLE, TITLE_WORDS } from "./person-name-logic.ts";
 import { normalizeCreatureType, type CreatureType } from "../bestiary/creature-type.ts";
@@ -181,7 +182,7 @@ export function lengthProfile(length: CampaignLength): LengthProfile {
     // (main-quest-logic.ts partProfile); this is one saga of it, for a
     // campaign whose quest could not be plotted.
     case "epic":
-      return { minActs: 6, maxActs: 8, actsText: "6 to 8", subArcsText: "3 to 4", minBeats: 5, maxBeats: 7, minFights: 2 };
+      return { minActs: 6, maxActs: 8, actsText: "6 to 8", subArcsText: "4 to 5", minBeats: 5, maxBeats: 7, minFights: 2 };
     default:
       return { minActs: 5, maxActs: 6, actsText: "5 or 6", subArcsText: "3 to 4", minBeats: 4, maxBeats: 6, minFights: 2 };
   }
@@ -307,6 +308,9 @@ export type StoryArc = {
   // the card and the spoiler-free recap, kept so the story tab, timeline
   // and exports can show the saga's shape. Additive: [] on older arcs.
   actRecaps: ActRecap[];
+  // The heroes' long backstories as facts, for whoever plans and runs the
+  // story (hero-facts-logic.ts). Absent where every one is short.
+  heroFacts?: HeroFacts[];
   updatedAt: string;
 };
 
@@ -1044,6 +1048,7 @@ export function normalizeStoryArc(raw: unknown): StoryArc | null {
   }
   const mainQuest = saga ? normalizeMainQuest(record.mainQuest) : null;
   const written = normalizeVillain(record.villain);
+  const heroFacts = normalizeHeroFacts(record.heroFacts);
   const antagonist = str(record.antagonist, 400) || (written ? villainLine(written) : "");
   // A villain is who the antagonist line names, or who the whole quest is
   // against. One the line has moved on from is history.
@@ -1064,6 +1069,7 @@ export function normalizeStoryArc(raw: unknown): StoryArc | null {
     subArcs,
     worldArcs: normalizeWorldArcs(record.worldArcs),
     actRecaps,
+    ...(heroFacts.length ? { heroFacts } : {}),
     updatedAt: str(record.updatedAt, 40) || new Date().toISOString(),
   };
 }
@@ -2770,6 +2776,9 @@ export function applySagaChain(oldArc: StoryArc, newArc: StoryArc, resolution: s
     const joined = { ...subArc, id: nextId("sa", next.subArcs) };
     next.subArcs = brought ? [...next.subArcs, joined] : [joined, ...next.subArcs];
     brought += 1;
+  }
+  if (oldArc.heroFacts) {
+    next.heroFacts = oldArc.heroFacts;
   }
   // What the table was told of the acts behind it stays on the timeline.
   next.actRecaps = [...oldArc.actRecaps.filter((recap) => !actRecapFor(next, recap.act, recap.sagaIndex)), ...next.actRecaps].slice(-MAX_ACT_RECAPS);

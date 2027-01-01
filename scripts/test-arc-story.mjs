@@ -59,7 +59,7 @@ const plan = {
 // The same plan as its planner writes it, with the villain set out.
 const written = {
   ...plan,
-  villain: { name: "The Tidefather", kind: "person", face: "", goal: "to walk on land again", reason: "the town drowned him for a crime he did not do", steps: ["The bell rings at Harrowmere", "His thralls dig out the drowned old quarter", "He walks into the chapel above the prison"], successor: "The Wardenless" },
+  villain: { name: "The Tidefather", kind: "person", face: "", goal: "to walk on land again", reason: "the town drowned him for a crime he did not do", steps: ["The bell rings", "The ward cracks", "He rises"], successor: "The Wardenless" },
 };
 const opening = {
   beats: [

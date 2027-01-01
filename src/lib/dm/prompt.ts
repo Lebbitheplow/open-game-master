@@ -133,6 +133,7 @@ import { conversationNote, type Conversation } from "@/lib/dm/conversation-logic
 import { declaredAgain, declaredAgainNote } from "@/lib/dm/declared-again-logic";
 import { ADVANTAGE_SOURCES } from "@/lib/dm/pc-attack-options";
 import { PLACE_DIRECTIONS, PLACE_DISTANCES } from "@/lib/overworld/places";
+import { heroTold, type HeroFacts } from "@/lib/dm/hero-facts-logic";
 import { heroFell } from "@/lib/characters/fallen-logic";
 import { personaLine } from "@/lib/backgrounds/persona-logic";
 import { hitDiceLeft, hitDicePoolsLeft } from "@/lib/srd/hit-dice-left";
@@ -813,7 +814,7 @@ export function describeSheet(
   return sheetLines(sheet, playedBy, options).map((line) => line.text).join("\n");
 }
 
-type DescribeSheetOptions = { encumbrance?: boolean; ownerUserId?: string; authors?: string[]; compact?: boolean; romance?: boolean; advances?: boolean };
+type DescribeSheetOptions = { encumbrance?: boolean; ownerUserId?: string; authors?: string[]; compact?: boolean; romance?: boolean; advances?: boolean; heroFacts?: readonly HeroFacts[] };
 
 // The same sheet in two parts, for a narrator whose server keeps the prompt
 // it read (buildGameStateBlock sheetsApart): who they are and what they can
@@ -1176,7 +1177,9 @@ function sheetLines(sheet: CharacterSheet, playedBy: string, options: DescribeSh
     // Whole: the builder promises the DM weaves it in, and a god, a rival or
     // a lost sibling sits as often in its last lines as its first (issue
     // #429: the first 400 characters of 2,000 used to be all the DM saw).
-    stands(`  Backstory: ${options.compact ? cutForRoom(sheet.backstory, COMPACT_TEXT_CHARS.backstory) : sheet.backstory}`);
+    // A long one as its facts (hero-facts-logic.ts), which lose nobody it names.
+    const told = heroTold(sheet.backstory, options.heroFacts);
+    stands(`  Backstory: ${options.compact ? cutForRoom(told, COMPACT_TEXT_CHARS.backstory) : told}`);
   }
   const personality = personaLine(sheet.persona);
   if (personality) {
@@ -2077,6 +2080,7 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
             authors: spellAuthorsFor(state.campaign),
             compact: Boolean(state.ruleContext),
             romance: romanceOn,
+            heroFacts: state.campaign.storyArc?.heroFacts,
           },
         ] as const;
         const apart = sheetsApart ? describeSheetApart(...described) : null;

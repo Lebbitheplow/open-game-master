@@ -1,4 +1,6 @@
 import { getCampaignById } from "@/lib/db/campaigns";
+import { kinOfHeroes } from "@/lib/dm/hero-facts";
+import { kinProblems } from "@/lib/dm/hero-kin-logic";
 import { requestDmMessage } from "@/lib/dm/model";
 import { withLanguage } from "@/lib/dm/table-language-logic";
 import {
@@ -26,25 +28,34 @@ export async function pitchStory(campaignId: string, context: string): Promise<s
     return null;
   }
   const pool = campaignNames(campaignId);
-  const { message, error } = await requestDmMessage(
-    campaign.settings,
-    [
-      { role: "system", content: withLanguage(PITCH_SYSTEM, campaign.gameSettings.tableLanguage) },
-      {
-        role: "user",
-        content: [context, seedLines(drawSeed(Math.random)), pool ? namesLine(offeredNames(pool, campaignId, Math.random)) : ""].filter(Boolean).join("\n\n"),
-      },
-    ],
-    { meta: { task: "story_pitch" }, timeoutMs: arcTextTimeoutMs() },
-  );
-  const story = error || typeof message?.content !== "string" ? null : parsePitch(stripReasoningArtifacts(message.content));
-  if (!story) {
-    if (process.env.DM_DEBUG) {
+  const seed = seedLines(drawSeed(Math.random));
+  const names = pool ? namesLine(offeredNames(pool, campaignId, Math.random)) : "";
+  const kin = kinOfHeroes(campaignId);
+  const language = campaign.gameSettings.tableLanguage;
+  const ask = async (again: string) => {
+    const { message, error } = await requestDmMessage(
+      campaign.settings,
+      [
+        { role: "system", content: withLanguage(PITCH_SYSTEM, language) },
+        { role: "user", content: [context, seed, names, again].filter(Boolean).join("\n\n") },
+      ],
+      { meta: { task: "story_pitch" }, timeoutMs: arcTextTimeoutMs() },
+    );
+    const story = error || typeof message?.content !== "string" ? null : parsePitch(stripReasoningArtifacts(message.content));
+    if (!story && process.env.DM_DEBUG) {
       console.log(`[dm-debug] story pitch: ${error ? "model call failed" : "no story in the reply"}, planning from the premise`);
     }
-    return null;
+    return story;
+  };
+  let story = await ask("");
+  // Every plan after this one is made of it, so it is told once when it gives
+  // a hero's sister to somebody else.
+  const taken = story ? kinProblems(story, kin, language) : [];
+  if (taken.length) {
+    const second = await ask(`Your last story had these problems. Tell it again, whole, without them:\n${taken.map((line) => `- ${line}`).join("\n")}`);
+    story = second && kinProblems(second, kin, language).length < taken.length ? second : story;
   }
-  return withFreshNames(story, context, pool, campaignId);
+  return story ? withFreshNames(story, context, pool, campaignId) : null;
 }
 
 // The names this campaign's plans draw on, or null (namePoolFor).

@@ -13,6 +13,8 @@ import { nameRegisterHint } from "@/lib/genres";
 import { publishPersisted } from "@/lib/events";
 import { stripReasoningArtifacts } from "@/lib/story-prompt";
 import { requestDmMessage } from "@/lib/dm/model";
+import { kinOfHeroes } from "@/lib/dm/hero-facts";
+import { kinLine } from "@/lib/dm/hero-kin-logic";
 import { partyStoryOf, partyStorySetupLines } from "@/lib/dm/party-story";
 import { backgroundWords, callingWords, raceWords } from "@/lib/sheet-words";
 import { heroLine } from "@/lib/dm/arc-story-logic";
@@ -58,6 +60,8 @@ export async function runStorySetup(campaignId: string): Promise<string> {
     // Why the party is together, when the table said: the premise invented
     // here should fit it. Read only; both stay the table's to write.
     ...partyStorySetupLines(partyStoryOf(campaign)),
+    // And whose kin its people are (hero-kin-logic.ts).
+    kinLine(kinOfHeroes(campaignId)),
     campaign.gameSettings.genre === "custom"
       ? campaign.gameSettings.customGenreText
       : `Genre: ${preset.name}. ${preset.dmFlavor} ${nameRegisterHint(preset.nameHints)}`,

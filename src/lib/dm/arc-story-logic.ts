@@ -51,6 +51,8 @@ export type StoryChapter = { index: number; title: string; summary: string; high
 
 export type StorySoFar = {
   heroes: StoryHero[];
+  // Whose kin the heroes' people are (hero-kin-logic.ts kinLine).
+  kin?: string;
   // The people the table has met, the ones seen last first.
   people: StoryPerson[];
   // People of the plan the story has named and nobody registered.
@@ -78,7 +80,7 @@ const clip = (text: string, max: number) => {
 };
 
 const MAX_PEOPLE = 14;
-const BACKSTORY_CHARS = 320;
+const BACKSTORY_CHARS = 700;
 const NOTE_CHARS = 140;
 const DETAIL_CHARS = 200;
 const MAX_NAMED = 6;
@@ -197,6 +199,7 @@ export function renderStorySoFar(story: StorySoFar, arc: StoryArc | null): strin
           .map((hero) => `- ${named(hero.name, hero.gender)}: ${hero.build}${hero.companion ? " (a companion the GM plays)" : ""}${hero.backstory ? `. Backstory, known and theirs from the start: ${clip(hero.backstory, BACKSTORY_CHARS)}` : ""}`)
           .join("\n")}`
       : "",
+    story.kin ?? "",
     people.length ? `People the table has met:\n${people.map(personLine).join("\n")}` : "",
     story.named?.length
       ? `People of the plan the story has named, in its own last words about them (met or only heard of, as the words say):\n${story.named.map((entry) => `- ${entry.name}: "${clip(entry.passage, NAMED_CHARS)}"`).join("\n")}`
