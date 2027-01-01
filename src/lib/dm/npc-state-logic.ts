@@ -11,6 +11,7 @@
 // Dependency-free so scripts/test-npc-state.mjs can drive it.
 
 import { containsPhrase, textKey } from "../language/text-logic.ts";
+import { parseMindHolds, parseMindKnown, type MindHold, type MindKnown } from "./mind-hold-logic.ts";
 
 export const NPC_CUSTODY = ["free", "captive"] as const;
 export const NPC_RESTRAINTS = ["none", "bound", "chained", "locked_up"] as const;
@@ -40,6 +41,10 @@ export type NpcState = {
   // where. They comply while the threat holds, which is while the party is
   // still at that place; set only while it stands (npcCowedBy).
   cowed?: { by: string; place: string };
+  // What a spell or a feature has put on their mind, each until it ends
+  // (mind-hold.ts), and the charm they found out about when it was over.
+  minds?: MindHold[];
+  known?: MindKnown;
 };
 
 export const DEFAULT_NPC_STATE: NpcState = { custody: "free", heldBy: "", restraint: "none", condition: "up", withParty: false, disarmed: false, carries: [] };
@@ -67,8 +72,12 @@ export function parseNpcState(raw: string | null | undefined): NpcState {
   const custody = oneOf(NPC_CUSTODY, record.custody, DEFAULT_NPC_STATE.custody);
   const threat = record.cowed && typeof record.cowed === "object" ? (record.cowed as Record<string, unknown>) : null;
   const cowed = threat && typeof threat.by === "string" && threat.by.trim() ? { by: threat.by.trim().slice(0, 80), place: typeof threat.place === "string" ? threat.place.trim().slice(0, 120) : "" } : null;
+  const minds = parseMindHolds(record.minds);
+  const known = parseMindKnown(record.known);
   return {
     ...(cowed ? { cowed } : {}),
+    ...(minds.length ? { minds } : {}),
+    ...(known ? { known } : {}),
     custody,
     heldBy: custody === "captive" && typeof record.heldBy === "string" ? record.heldBy.trim().slice(0, 80) : "",
     restraint: oneOf(NPC_RESTRAINTS, record.restraint, DEFAULT_NPC_STATE.restraint),
@@ -89,7 +98,9 @@ export function isDefaultNpcState(state: NpcState): boolean {
     state.withParty === DEFAULT_NPC_STATE.withParty &&
     !state.disarmed &&
     state.carries.length === 0 &&
-    !state.cowed
+    !state.cowed &&
+    !state.minds?.length &&
+    !state.known
   );
 }
 

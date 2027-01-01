@@ -7,6 +7,7 @@ import { planRename } from "@/lib/dm/entity-review-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
 import { sheetNamesById } from "@/lib/db/sheets";
+import { endMindsByHarm, wakeMinds } from "@/lib/dm/mind-hold";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
 import { npcArrivesAtFight } from "@/lib/dm/fight-away";
 import { bondsInFight } from "@/lib/dm/turn-seats";
@@ -136,6 +137,9 @@ export function handleNpcState(campaign: Campaign, rawArguments: string): ToolRe
     !followsByKeeper(campaign, npc.id, applied.state);
   const state: NpcState = handedOver ? { ...applied.state, withParty: false } : applied.state;
   setNpcState(npc.id, state);
+  // Harm ends a charm and wakes a sleeper, and so does a shake (mind-hold.ts).
+  const hurt = args.condition && args.condition !== "up" && args.condition !== npc.state.condition;
+  const freed = hurt ? endMindsByHarm({ ...npc, state }, args.condition === "dead") : args.condition === "up" ? wakeMinds({ ...npc, state }) : [];
   const inFight = bondsInFight(npc, npc.state, state);
   if (inFight) {
     publishEncounter(campaign.id);
@@ -166,6 +170,7 @@ export function handleNpcState(campaign: Campaign, rawArguments: string): ToolRe
     npc: name,
     ...(renameTo ? { formerly: npc.name } : {}),
     state: words || "free and on their feet",
+    ...(freed.length ? { spellsEnded: freed } : {}),
     note: `${name} is now ${words || "free and on their feet"} on the record; their roster line says so every turn until npc_state changes it.${
       strange
         ? ` ${strange} is neither one of the party nor a tracked NPC, so ${name} stays here with them when the party moves; if the party takes ${name} along, send withParty true.`

@@ -1,3 +1,4 @@
+import { layMindsOnRow } from "@/lib/dm/mind-hold";
 import { z } from "zod";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
@@ -759,7 +760,7 @@ export function handleAddEnemies(
       revealed: arrival.entry.revealed,
       ...(arrival.carry ? { arrives: arrival.carry.arrives } : {}),
     }),
-  );
+  ).map((enemy) => layMindsOnRow(campaign.id, enemy));
   // What a newcomer is found with (rolled-items.ts), as at a fight's start:
   // after its initiative and its hit dice.
   const fresh = arrived.flatMap((enemy, index) => (!arriving[index].carry && !arriving[index].entry.npcId && !arriving[index].entry.sheetFoe ? [enemy.id] : []));

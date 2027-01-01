@@ -78,7 +78,7 @@ import { bareSpendRefusal, channelOnCardNote } from "@/lib/dm/after-roll";
 import { isAfterRollChannelOption } from "@/lib/dm/after-roll-logic";
 import { prepareUseItem } from "@/lib/dm/object-actions";
 import { chargedItemUse, paidItemCast } from "@/lib/dm/item-use";
-import { rollStoryCast, storyCastOf } from "@/lib/dm/story-saves";
+import { rollStoryCast, storyCastOf, unresistedOnMinds } from "@/lib/dm/story-saves";
 import { releaseStoredSpell, storeSpell } from "@/lib/dm/spell-storing";
 import { applyConsumable, consumableRefusal, scrollSpellFor } from "@/lib/dm/consumables";
 import { castSpell } from "@/lib/dm/cast-guard";
@@ -2172,13 +2172,14 @@ function dmMutation(
       // (src/lib/dm/cast-guard.ts): who may cast, what they hold, what it
       // costs of the slots, the purse and the turn.
       const onNpc = (args.onNpc ?? "").trim();
+      const paidFor = (slotLevel: number | undefined) => ({ slotLevel: slotLevel || null, ...(reason ? { what: reason } : {}) });
       // Whoever it is cast on saves against it, sheet or none (story-saves.ts).
       const story = !spell || (args.via ?? "slot") !== "slot" || args.dryRun ? null : storyCastOf(campaign, sheet, spell, onNpc, turnId, args.level);
       if (story && "error" in story) {
         return { result: story };
       }
       if (story?.standing) {
-        return { result: { ok: true, spell: story.spell, slot: "none spent: the spell still stands", ...rollStoryCast(campaign, turnId, sheet, story) } };
+        return { result: { ok: true, spell: story.spell, slot: "none spent: the spell still stands", ...rollStoryCast(campaign, turnId, sheet, story, paidFor(args.level)) } };
       }
       const cast = castSpell(
           campaign,
@@ -2207,8 +2208,14 @@ function dmMutation(
       if (story && typeof cast.error !== "string" && !cast.casting) {
         // What the tables leave to the GM is said again only while nothing is rolled.
         const { manual, ...paid } = cast;
-        const rolled = rollStoryCast(campaign, turnId, sheet, story);
+        const rolled = rollStoryCast(campaign, turnId, sheet, story, paidFor(typeof cast.slotLevel === "number" ? cast.slotLevel : args.level));
         return { result: { ...paid, ...(manual && !rolled.saves ? { manual } : {}), ...(onNpc ? { target: onNpc } : {}), ...rolled } };
+      }
+      // One that asks no save and changes a mind all the same, and magic that
+      // frees one (mind-hold.ts).
+      const minds = spell && onNpc && cast.ok && !cast.dryRun && !cast.casting ? unresistedOnMinds(campaign, turnId, sheet, spell, onNpc, typeof cast.slotLevel === "number" ? cast.slotLevel : null) : [];
+      if (minds.length) {
+        return { result: { ...cast, target: onNpc, onTarget: minds.join(" ") } };
       }
       return {
         result:

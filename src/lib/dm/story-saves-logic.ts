@@ -28,6 +28,10 @@ export type StorySave = {
   made?: string;
   // Told to the caster, or known to the target, whatever the roll.
   learns?: string;
+  // True of somebody who failed, and of nobody who saved: a man who shook a
+  // Charm Person off was said to know he had been charmed (epic run
+  // 2027-01-01, B22).
+  learnsOnFailure?: true;
   // A success ends the spell.
   ends?: true;
   // Rolled as somebody fails or saves for half.
@@ -107,7 +111,7 @@ const ROWS: Record<string, StorySave> = {
   seeming: { save: "cha", when: "cast", failed: "wears the look the caster gives it", made: "keeps its own look" },
   compulsion: { save: "wis", when: "cast", failed: "must go the way the caster points on each of its turns, and saves again after it", made: "is not compelled" },
   symbol: { save: "con", when: "later", failed: "suffers the symbol the caster chose", made: "resists the symbol" },
-  "charm person": { when: "cast", learns: "When the spell ends it knows the caster charmed it." },
+  "charm person": { when: "cast", learnsOnFailure: true, learns: "When the spell ends it knows the caster charmed it." },
   suggestion: { when: "cast", failed: "follows the course suggested as best it can", made: "does not follow it" },
   "mass suggestion": { when: "cast", failed: "follows the course suggested as best it can", made: "does not follow it" },
   "modify memory": { when: "cast", failed: "is charmed and its memory of up to 10 minutes can be reshaped", made: "keeps its memory" },

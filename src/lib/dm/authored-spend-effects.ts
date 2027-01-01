@@ -83,6 +83,8 @@ import { magicAwareness, unerringEye } from "@/lib/dm/sense-magic";
 import { isConditionNamed, isNamed, nameChoice } from "@/lib/srd/feature-names";
 import { swallowCoverBetween, swallowCoverError } from "@/lib/dm/swallow";
 import { resourceName } from "@/lib/srd/class-resources";
+import { featureOnPeople } from "@/lib/dm/story-saves";
+import { trackedOpponent } from "@/lib/dm/tracked-opponent";
 import { resolveCounterSave } from "@/lib/dm/counter-saves";
 import { regainSlot } from "@/lib/dm/authored-spend-counters";
 import { divineSpend } from "@/lib/dm/authored-spend-divine";
@@ -486,6 +488,10 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
       return { patch, result: { applied: lines } };
     }
     case "save_effect": {
+      const aside = charmOnPeople(ctx, does, ctx.args.targetEnemyId ? [ctx.args.targetEnemyId] : []);
+      if (aside) {
+        return aside;
+      }
       const enemy = targetEnemy(ctx);
       if ("error" in enemy) {
         return enemy;
@@ -1081,6 +1087,31 @@ function burst(ctx: SpendContext, spec: NonNullable<Extract<SpendDoes, { kind: "
   return lines;
 }
 
+// A feature that charms, used on people of the story with no fight on: each
+// named saves, and the charm is kept on those who fail (story-saves.ts). null
+// wherever the use is not that.
+function charmOnPeople(ctx: SpendContext, does: Extract<SpendDoes, { kind: "save_effect" | "save_area" }>, named: readonly string[]): { result: { applied: string[] } } | null {
+  const people = does.condition === "charmed" && !does.dice && !getActiveEncounter(ctx.campaign.id) ? named.flatMap((name) => trackedOpponent(ctx.campaign, name) ?? []) : [];
+  const fit = people.filter((person) => !does.types || does.types.includes(creatureTypeOf(person.stats)));
+  if (!fit.length) {
+    return null;
+  }
+  const endsOnDamage = "endsOnDamage" in does && does.endsOnDamage;
+  return {
+    result: {
+      applied: featureOnPeople(ctx.campaign, ctx.turnId, ctx.sheet, fit.map((person) => person.name), {
+        name: ctx.spend.name,
+        save: does.save,
+        dc: saveDc(ctx, does.dcAbility),
+        magical: true,
+        condition: does.condition,
+        ...(does.rounds ? { rounds: does.rounds } : {}),
+        ...(endsOnDamage ? { endsOnDamage } : {}),
+      }),
+    },
+  };
+}
+
 function saveArea(ctx: SpendContext, does: Extract<SpendDoes, { kind: "save_area" }>): Resolution {
   // What rides the saves (Lunar Phenomenon's healing and veil) is asked
   // first and given after them (ar-ws-lunar-phenomenon.ts).
@@ -1110,6 +1141,10 @@ function saveAreaSaves(ctx: SpendContext, does: Extract<SpendDoes, { kind: "save
   // GM narrates it (Charm Animals and Plants is used on a trail as often as in a
   // fight), as a buff aimed at a creature is.
   if (!encounter) {
+    const aside = charmOnPeople(ctx, does, ctx.args.targetEnemyIds?.length ? ctx.args.targetEnemyIds : ctx.args.targetEnemyId ? [ctx.args.targetEnemyId] : []);
+    if (aside) {
+      return aside;
+    }
     // A scene's board (a map with no fight on it) holds its darkness all the
     // same: Radiance of the Dawn ends what it reaches there, and says so of
     // any other only in the story.

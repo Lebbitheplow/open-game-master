@@ -384,7 +384,7 @@ export function handleTakeRest(
   // those dawns feed them.
   const lifestyle = args.kind === "long" ? Object.fromEntries(resting.map((id) => [id, 0])) : undefined;
   const clockAfter = meanwhile
-    ? { clock: starts, minutes: 0, deathSaves: [] as string[], hourSaves: [] as string[] }
+    ? { clock: starts, minutes: 0, deathSaves: [] as string[], hourSaves: [] as string[], mindsFreed: [] as string[] }
     : advanceClock(campaign.id, restedMinutes, "minutes", { meal: Boolean(args.meal), lifestyle, resting: true });
   if (meanwhile) {
     spendMeanwhile(campaign.id, restedMinutes);
@@ -394,6 +394,8 @@ export function handleTakeRest(
   // the GM narrates the rest from this result, and without them told a
   // character who died in the night that they still lay dying at dawn.
   const deathSaves = "error" in clockAfter ? [] : clockAfter.deathSaves;
+  // And the charms that ran out in them (mind-hold.ts).
+  const spellsEnded = "error" in clockAfter ? [] : clockAfter.mindsFreed;
   // The rest's own hours, and the time in camp before them said apart.
   const restedFor = describeDuration(restedMinutes - course.waited);
   const why = courseWords(course, args.kind, length);
@@ -488,6 +490,7 @@ export function handleTakeRest(
       ...(omens.length ? { omens } : {}),
       ...(portents.length ? { portents } : {}),
       ...(deathSaves.length ? { deathSaves } : {}),
+      ...(spellsEnded.length ? { spellsEnded } : {}),
       restedFor,
       ...(nowReads ? { now: nowReads } : {}),
       note: rested.length
@@ -512,6 +515,7 @@ export function handleTakeRest(
     restedFor,
     ...(meanwhile ? { meanwhile: passed } : {}),
     ...(deathSaves.length ? { deathSaves } : {}),
+    ...(spellsEnded.length ? { spellsEnded } : {}),
     ...(nowReads ? { now: nowReads } : {}),
     results: gains.results.length ? gains.results : waiting.length ? "No hit dice spent by the server." : "Nobody needed to spend hit dice.",
     ...shortRestGainsResult(gains),
@@ -550,6 +554,7 @@ function breakOffRest(campaign: Campaign, sheets: CharacterSheet[], minutes: num
     now,
     ...(living.length ? { lifestyle: living } : {}),
     ...(moved.deathSaves.length ? { deathSaves: moved.deathSaves } : {}),
+    ...(moved.mindsFreed.length ? { spellsEnded: moved.mindsFreed } : {}),
     disturbed: disturbanceNote("rest", describeDuration(after), left),
     note: "The rest is broken off, not over: narrate up to what found them, and stop there.",
   };

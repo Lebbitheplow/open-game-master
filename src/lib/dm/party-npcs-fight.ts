@@ -3,6 +3,7 @@
 // are src/lib/dm/party-npcs-fight-logic.ts; this file reads the roster and
 // writes the rows. Ported from carlitose's fork (PR #1000).
 
+import { layMindsOnRow } from "@/lib/dm/mind-hold";
 import type { Campaign } from "@/lib/db/campaigns";
 import { withSide } from "@/lib/dm/combat-sides-logic";
 import { getCurrentLocation } from "@/lib/db/locations";
@@ -195,7 +196,7 @@ export function fieldPartyNpcs(campaign: Campaign, encounter: Encounter, taken: 
       },
     });
     sides = withSide(sides, "enemy", row.id, "party");
-    return row;
+    return layMindsOnRow(campaign.id, row);
   });
   encounter.sides = sides;
   setEncounterSides(encounter.id, sides);
