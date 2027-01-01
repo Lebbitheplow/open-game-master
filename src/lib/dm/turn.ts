@@ -64,7 +64,7 @@ import { startPlacing } from "@/lib/dm/fight-placement";
 import { requestDmMessage, TOOLS_CLOSED_NOTE, type DmCallResult } from "@/lib/dm/model";
 import type { ChatMessage } from "@/lib/model-client";
 import { leftOut, leftOutPrompt } from "@/lib/dm/left-out-logic";
-import { stopWordsFor } from "@/lib/language/language";
+import { stems, stopWordsFor } from "@/lib/language/language";
 import { releaseHarnessConversation } from "@/lib/harness/bridge";
 import { getDmStatus, setDmStatus } from "@/lib/dm/status";
 import {
@@ -163,7 +163,8 @@ import { recordDeclaredDeeds, settleStoryMoves } from "@/lib/dm/story-moves-sett
 import { itemsReadable, openItems, readItemMoves, settleItemClaims, standingClaims } from "@/lib/dm/item-claims";
 import { awardAlreadyPaid } from "@/lib/dm/ai-gate";
 import { salesInPieces } from "@/lib/dm/sale-pieces";
-import { coinBesidePurchases, handOffsBesideRolls, type WaitingCall, rollDecides, rollingBeat, unrecordedItemsPrompt } from "@/lib/dm/item-claims-logic";
+import { coinBesidePurchases, unrecordedItemsPrompt } from "@/lib/dm/item-claims-logic";
+import { type CallReader, handOffsBesideRolls, rollDecides, rollingBeat, type WaitingCall } from "@/lib/dm/roll-decides-logic";
 import { callsAfterRoll, heldForRoll, rollPassed, waitsForRoll } from "@/lib/dm/roll-order-logic";
 import type { ItemClaim } from "@/lib/dm/item-read-logic";
 import { exchangeWords } from "@/lib/dm/story-moves";
@@ -1819,12 +1820,18 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // below, which ran such a call before the roll whatever their order; a
     // held call ticks no waypoint. Read under the names the engine reads.
     const heldAfterRoll = new Map<object, WaitingCall>();
-    const whoIs = (value: string) => resolveSheetRef(value, sheets, sheetsById)?.id ?? null;
+    // A hero's own name says who acts, not what a call is about.
+    const language = campaign.gameSettings.tableLanguage;
+    const heroStems = new Set(sheets.flatMap((sheet) => stems(sheet.name, language)));
+    const reads: CallReader = {
+      who: (value) => resolveSheetRef(value, sheets, sheetsById)?.id ?? null,
+      about: (text) => stems(text, language).filter((stem) => !heroStems.has(stem)),
+    };
     const sentCalls = toolCalls.map((toolCall) => {
       const merged = mergedCallText(toolCall.name, toolCall.rawArguments);
       return { name: merged.name, args: argsObject(merged.rawArguments) };
     });
-    for (const [at, held] of callsAfterRoll(sentCalls, (name) => Boolean(getNpcByName(campaignId, name)), whoIs)) {
+    for (const [at, held] of callsAfterRoll(sentCalls, (name) => Boolean(getNpcByName(campaignId, name)), reads)) {
       // An award for a fight already paid waits on no roll: its own answer
       // says so, where "send it again then" had it sent again.
       if (awardAlreadyPaid({ campaign, turn, sheetsById }, sentCalls[at].name, sentCalls[at].args)) {
@@ -2809,7 +2816,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // A card whose use_item did not pay for its cast runs no spell's tool after it.
     const castStopped = new Map<string, ToolResult>();
     // A thing or coin sent beside the roll that decides it waits for the
-    // result (issue 1165, item-claims-logic.ts): read under the names the
+    // result (issue 1165, roll-decides-logic.ts): read under the names the
     // engine reads, so a retired name is held too. A coin move beside a
     // purchase for the same character is refused (issue 1317).
     const replyCalls = toolCalls.map((toolCall) => {
@@ -2818,7 +2825,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     });
     const sellerSaid = (id: string) => turnLines(context, turn).filter((line) => line.name === context.sheetsById.get(id)?.name).map((line) => line.content).join("\n");
     const handOffsHeld = new Map([...salesInPieces(campaign, replyCalls, turnCalls(turn.conversation, []), sellerSaid), ...coinBesidePurchases(replyCalls)]);
-    const handOffsBesideRoll = handOffsBesideRolls(replyCalls, whoIs);
+    const handOffsBesideRoll = handOffsBesideRolls(replyCalls, reads);
     // What waits for rolls of this reply is carried out by the server once
     // those have all come back a success, in the order sent, and refused as it
     // was when one did not (roll-order-logic.ts rollPassed): no call of the
@@ -2843,12 +2850,13 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
           return offersTool(catalogue, toolCall.name) ? await answerModelCall(context, turn, toolCall) : { error: `The engine has no action called "${toolCall.name}".`, retry: true };
       }
     };
-    // The first call of this reply that waits on a player's own dice out of
-    // a fight (audit 2026-12-06 E4): XP and a quest written as done stood on
-    // screen while the die was still in the player's hand. What a roll's
-    // result can turn down (roll-order-logic.ts) waits behind it, as behind
-    // a check sent before it; a fight's open cards keep their own handling.
-    let waitsOnDice: number | null = null;
+    // The calls of this reply that wait on a player's own dice out of a fight
+    // (audit 2026-12-06 E4): XP and a quest written as done stood on screen
+    // while the die was still in the player's hand. What a roll's result can
+    // turn down (roll-order-logic.ts) waits behind the roll that decides it,
+    // as behind a check sent before it; a fight's open cards keep their own
+    // handling.
+    const waitsOnDice: number[] = [];
     let ranCalls = toolCalls.length;
     for (const [at, toolCall] of toolCalls.entries()) {
       // Someone watching for Portent may answer this roll before it is made:
@@ -2877,11 +2885,12 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         continue;
       }
       const above = answeredAbove(toolCall);
+      const behindDice = waitsForRoll(offeredAs(toolCall.name)) ? waitsOnDice.find((rolled) => rollDecides(replyCalls[rolled], replyCalls[at], reads)) : undefined;
       const outcome: ToolResult =
         (cardKey ? castStopped.get(cardKey) : null) ??
         handOffsHeld.get(at) ??
         above ??
-        (waitsOnDice !== null && waitsForRoll(offeredAs(toolCall.name)) && rollDecides(replyCalls[waitsOnDice], replyCalls[at], whoIs) ? heldForRoll(offeredAs(toolCall.name), offeredAs(toolCalls[waitsOnDice].name)) : null) ??
+        (behindDice !== undefined ? heldForRoll(offeredAs(toolCall.name), offeredAs(toolCalls[behindDice].name)) : null) ??
         (movesInOrder.has(toolCall)
           ? runLocationCall(toolCall)
           : offersTool(catalogue, toolCall.name)
@@ -2923,7 +2932,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       if (outcome[PARKED]) {
         parkedAny = true;
         if (!getActiveEncounter(campaignId)) {
-          waitsOnDice ??= at;
+          waitsOnDice.push(at);
         }
         // The parts of a pc_attack that needed no roll are answered now;
         // each roll takes its part's place when the turn resumes.
@@ -2986,10 +2995,10 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
 
     // The calls that waited on rolls of this reply: carried out now when every
     // roll that decides them came back a success, answered "nothing changed" otherwise.
-    // A roll parked for a player's dice, or a stop for a watcher, is no result.
-    const heldByDice = parkedAny;
+    // A roll parked for a player's dice, or a stop for a watcher, is no result,
+    // and holds only what it decides.
     for (const waiting of waitingOnRolls) {
-      const rollsPassed = !heldByDice && waiting.held.rolls.every((at) => rollPassed(decided.get(at)));
+      const rollsPassed = waiting.held.rolls.every((at) => rollPassed(decided.get(at)));
       const outcome: ToolResult = rollsPassed ? (handOffsHeld.get(waiting.at) ?? (await runWaitingCall(waiting.toolCall))) : waiting.held.answer;
       if (outcome[PARKED]) {
         parkedAny = true;

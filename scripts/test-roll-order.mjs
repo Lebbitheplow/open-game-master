@@ -32,11 +32,13 @@ const { getNpcByName } = await import("../src/lib/db/npcs.ts");
 
 // ---- the rule ----
 
-await test("A deciding roll passed only when its answer says so: a failure, a refusal, an answer with no pass in it and a roll not yet made are no pass.", () => {
+await test("What waited for a roll runs once its answer is a pass, or a refusal, which rolled nothing; a failure, an answer with no pass in it and a roll not yet made hold it.", () => {
   assert.equal(logic.rollPassed({ ok: true, total: 17, dc: 15, success: true }), true);
   assert.equal(logic.rollPassed({ passed: true, results: [] }), true, "a group check");
   assert.equal(logic.rollPassed({ ok: true, total: 9, dc: 15, success: false }), false);
-  assert.equal(logic.rollPassed({ error: "No stat block.", retry: true }), false);
+  assert.equal(logic.rollPassed({ ok: true, anyNoticed: true }), true, "a hidden thing noticed");
+  assert.equal(logic.rollPassed({ ok: true, anyNoticed: false }), false);
+  assert.equal(logic.rollPassed({ error: "No stat block.", retry: true }), true, "a roll never made decides nothing");
   assert.equal(logic.rollPassed({ ok: true, npc: "Vesh", attitude: "friendly" }), false, "a reaction roll has no pass or fail");
   assert.equal(logic.rollPassed({ ok: true, total: 14 }), false, "a roll with no DC decides nothing by itself");
   assert.equal(logic.rollPassed(undefined), false);
@@ -59,9 +61,10 @@ await test("What comes after a check, a social roll or a charming beat waits; wh
   assert.deepEqual(held([roll, { name: "update_location", args: {} }, { name: "travel", args: {} }, { name: "npc_state", args: {} }, { name: "complete_beat", args: {} }, { name: "tick_objective", args: {} }]), [1, 2, 3, 4, 5]);
   assert.deepEqual(held([move, roll]), [], "the party arrives, then looks around");
   assert.deepEqual(held([move, roll, { name: "complete_beat", args: {} }]), [2]);
-  for (const name of ["group_check", "social_check", "npc_reaction", "romance_advance"]) {
+  for (const name of ["group_check", "social_check", "romance_advance"]) {
     assert.deepEqual(held([{ name, args: {} }, move]), [1], name);
   }
+  assert.deepEqual(held([{ name: "npc_reaction", args: {} }, move]), [], "how a stranger greets them decides nothing else");
   const guard = { name: "set_npc", args: { name: "Vault Guard", attitude: "friendly" } };
   assert.deepEqual(held([{ name: "relationship_beat", args: { beat: "gift" } }, guard]), [1], "a gift's Persuasion roll decides how they stand");
   assert.deepEqual(held([{ name: "relationship_beat", args: { beat: "helped" } }, guard]), [], "a deed rolls nothing");
@@ -82,7 +85,7 @@ await test("What comes after a check, a social roll or a charming beat waits; wh
 // took off its hook, twice, and his question to the lamp sellers held the
 // potion Wren bought elsewhere.
 await test("A roll holds what its own hero does and what the whole table does; a call about other heroes alone is not its business.", () => {
-  const held = (calls, who) => [...logic.callsAfterRoll(calls, () => true, who).entries()].map(([at, entry]) => [at, entry.rolls]);
+  const held = (calls, who) => [...logic.callsAfterRoll(calls, () => true, { who }).entries()].map(([at, entry]) => [at, entry.rolls]);
   const listens = { name: "request_roll", args: { kind: "skill_check", skill: "perception", characterId: "sarnivax" } };
   const deed = (characterId) => ({ name: "record_event", args: { characterId, kind: "discovery" } });
   const award = (...characterIds) => ({ name: "party_award", args: { characterIds, xp: 50 } });
@@ -100,6 +103,31 @@ await test("A roll holds what its own hero does and what the whole table does; a
   assert.deepEqual(held([listens, deed("nobody anyone knows")], who), [[1, [0]]], "a name nobody bears holds, as before");
   // How a stranger takes to the party says nothing of what it has earned.
   assert.deepEqual(held([{ name: "npc_reaction", args: { name: "The Rod-Bearer" } }, award("isk")]), []);
+});
+
+// The epic run of 2027-01-01, #41: 13 calls were told nothing had changed, 11
+// of them over a roll about something else. The calls as they were sent.
+await test("What is written down waits only for a roll about the same thing or person.", () => {
+  const held = (calls) => [...logic.callsAfterRoll(calls, () => true).keys()];
+  const check = (skill, reason, extra = {}) => ({ name: "request_roll", args: { kind: "skill_check", skill, characterId: "vesper", reason, ...extra } });
+  const ledger = check("investigation", "Vesper reads the clerk's ledger newest pages first: who pays him, who gives orders; opens the sealed letter too.");
+  const shakes = { name: "social_check", args: { characterId: "jory", npc: "Aldous Peen", approach: "intimidate", reason: "Jory shakes the tied, sleeping clerk awake and asks who pays him" } };
+  const room = { name: "update_location", args: { layoutDescription: "One clerk's desk under a low lamp, and a wall of pigeonhole shelves stuffed with letters.", visionClear: true } };
+  assert.deepEqual(held([ledger, shakes, room]), [], "the room is as it is, whatever the ledger says");
+  const strongbox = check("investigation", "Vesper goes through the strongbox receipts for names, dates, and anything signed for her ship");
+  assert.deepEqual(held([strongbox, { name: "npc_state", args: { name: "The Grey Coat", revealedName: "Bren Tarrow", withParty: true } }]), []);
+  assert.deepEqual(held([{ name: "npc_reaction", args: { name: "Maren Vess" } }, { name: "set_npc", args: { name: "Mattis Rennick", location: "Aboard Auntie, Threepenny quay" } }]), []);
+  const tails = check("perception", "Fen tails the satchel man from the Keel as far as the corner");
+  assert.deepEqual(held([tails, { name: "npc_state", args: { name: "Wendel Ash", withParty: true } }, { name: "move_party", args: { name: "Second Chance", visionClear: true } }]), []);
+  const lifts = check("sleight_of_hand", "Lifting a letter off the letter-collector as she brushes past him");
+  assert.deepEqual(held([lifts, { name: "complete_beat", args: {} }]), [1], "a deed may be what the chapter turned on: it waits for the dice, and a refusal lets it run");
+  // What a roll is about still holds what follows from it.
+  assert.deepEqual(held([shakes, { name: "set_npc", args: { name: "Aldous Peen", attitude: "friendly" } }]), [1]);
+  assert.deepEqual(held([shakes, { name: "npc_state", args: { name: "Mattis Rennick", withParty: true } }]), [], "another man's record is his own");
+  assert.deepEqual(held([check("stealth", "Vesper slips past the watch"), { name: "move_party", args: { name: "Inner Vault" } }]), [1]);
+  assert.deepEqual(held([check("perception", "Vesper listens for the watch on the vault stair"), { name: "move_party", args: { name: "Inner Vault", layoutDescription: "A round room." } }]), [1]);
+  assert.deepEqual(held([strongbox, { name: "record_event", args: { kind: "discovery", characterId: "vesper", summary: "The receipts name the Second Chance." } }]), [1]);
+  assert.deepEqual(held([check("insight", "Vesper weighs the ferryman's story"), { name: "move_party", args: { name: "The ferryman's hut" } }]), [], "what she makes of him keeps nobody from going");
 });
 
 // ---- whole turns ----
@@ -232,6 +260,20 @@ await test("What another hero takes in the same reply is theirs whatever the rol
   assert.equal(has(kaia.id, "Brass Lamp-Key"), false);
 });
 
+await test("A roll the server refused holds nothing: what came after it is written down.", async () => {
+  const sent = [
+    call("request_roll", { kind: "skill_check", skill: "stealth", characterId: "Nobody Known", dc: 12, reason: "slipping out behind the porter" }),
+    arrive("Porter's Stair"),
+  ];
+  model.script([reply({ calls: sent }), reply({ text: "The stair drops away under a single lamp." })]);
+  model.claims([]);
+  await model.turn(world, "We take the porter's stair.", kaia.id, kaia.userId);
+  const told = answers(model.requests[1]);
+  assert.ok(told.get(sent[0].id)?.error, "the roll was made");
+  assert.equal(told.get(sent[1].id)?.error, undefined, JSON.stringify(told.get(sent[1].id)));
+  assert.equal(place(), "Porter's Stair");
+});
+
 await test("Sent before the roll, an arrival runs: the party arrives, then listens.", async () => {
   const sent = [arrive("Counting Room"), call("request_roll", { kind: "skill_check", skill: "perception", characterId: kaia.id, dc: 12, reason: "listening in the counting room" })];
   model.script([reply({ text: "Kaia steps into the counting room.", calls: sent }), reply({ text: "Coins tick somewhere behind the far wall." })]);
@@ -307,6 +349,24 @@ world.close();
       assert.equal(told.get(held.id)?.retry, true);
     }
     assert.equal(table.sheet(kara.id).xp, 0);
+  });
+
+  await test("What a parked roll does not decide runs at once, and only what it decides waits for her dice.", async () => {
+    const sent = [
+      call("request_roll", { kind: "skill_check", skill: "investigation", characterId: kara.id, dc: 12, reason: "working out how the old winch was rigged" }),
+      call("set_npc", { name: "Bren Tarrow", gender: "Male", location: "Aboard the ferry" }),
+      call("record_event", { characterId: kara.id, kind: "discovery", summary: "Kara learned how the winch was rigged." }),
+    ];
+    await table.invoke("set_npc", { name: "Bren Tarrow", gender: "Male", attitude: "indifferent" });
+    dm.script([reply({ calls: sent }), reply({ text: "The winch keeps its secret." })]);
+    dm.claims([]);
+    await dm.turn(table, "I study the winch.", kara.id, userId);
+    assert.equal(getDmTurn(getLatestDmTurnId(table.campaignId)).status, "awaiting_rolls");
+    assert.equal(getNpcByName(table.campaignId, "Bren Tarrow")?.location, "Aboard the ferry");
+    await land(2);
+    const told = new Map(dm.results(dm.requests.at(-1)).map((entry) => [entry.id, entry.result]));
+    assert.equal(told.get(sent[1].id)?.error, undefined, JSON.stringify(told.get(sent[1].id)));
+    assert.match(String(told.get(sent[2].id)?.error), /^Nothing changed: record_event/);
   });
 
   dm.close();

@@ -1071,8 +1071,11 @@ await test("A connected agent program's narration is read the same way and told 
 
 // ---- a hand-off sent beside the roll that decides it (issue 1165) ----
 
+const rolls = await import("../src/lib/dm/roll-decides-logic.ts");
+const { stems } = await import("../src/lib/language/language.ts");
+
 await test("A thing or coin sent in the same reply as a check, a social roll or a charming beat is held; beside a deed, an attack or nothing it runs.", () => {
-  const held = (calls) => [...logic.handOffsBesideRolls(calls).keys()];
+  const held = (calls) => [...rolls.handOffsBesideRolls(calls).keys()];
   const remove = { name: "remove_item", args: { item: "roher Stahlblock" } };
   const gift = { name: "relationship_beat", args: { beat: "gift", subject: "Bram Quill" } };
   assert.deepEqual(held([gift, remove]), [1], "the issue's reply: the gift's Persuasion roll decides it");
@@ -1087,13 +1090,13 @@ await test("A thing or coin sent in the same reply as a check, a social roll or 
   assert.deepEqual(held([{ name: "relationship_beat", args: { beat: "helped" } }, remove]), [], "a deed rolls nothing");
   assert.deepEqual(held([{ name: "pc_attack", args: {} }, remove]), []);
   assert.deepEqual(held([remove]), []);
-  const [{ answer: error }] = logic.handOffsBesideRolls([gift, remove]).values();
+  const [{ answer: error }] = rolls.handOffsBesideRolls([gift, remove]).values();
   assert.equal(error.retry, true);
   assert.match(error.error, /^Nothing changed: remove_item was sent in the same reply as relationship_beat, whose result decides whether this happens/);
 });
 
 await test("A hand-off waits for its own hero's roll, and for a social roll with the person it names; another hero's shopping does not wait.", () => {
-  const held = (calls) => [...logic.handOffsBesideRolls(calls).entries()].map(([at, entry]) => [at, entry.rolls]);
+  const held = (calls) => [...rolls.handOffsBesideRolls(calls).entries()].map(([at, entry]) => [at, entry.rolls]);
   const asks = { name: "request_roll", args: { kind: "skill_check", skill: "persuasion", characterId: "sarnivax" } };
   const buys = (characterId) => ({ name: "purchase", args: { characterId, action: "buy", items: [{ item: "Potion of Healing" }], shop: "The Salt-Market Apothecary" } });
   assert.deepEqual(held([asks, buys("wren")]), [], "the run's reply: Wren's potion");
@@ -1104,6 +1107,24 @@ await test("A hand-off waits for its own hero's roll, and for a social roll with
   const key = (reason) => ({ name: "grant_item", args: { characterId: "wren", items: [{ item: "Iron key" }], reason } });
   assert.deepEqual(held([talks, key("Bram Quill hands Wren the gate key")]), [[1, [0]]]);
   assert.deepEqual(held([talks, key("found under the mat")]), []);
+});
+
+// The epic run of 2027-01-01, #41: the calls as they were sent.
+await test("A thing or coin waits only for a roll about it: not for Insight on the man who held it, a search of something else, or a stranger's first greeting.", () => {
+  // Read as the turn reads them: a hero's own name is no word in common.
+  const about = (text) => stems(text, "english").filter((stem) => stem !== "vesper");
+  const held = (calls) => [...rolls.handOffsBesideRolls(calls, { about }).entries()].map(([at, entry]) => [at, entry.rolls]);
+  const key = { name: "handle_item", args: { action: "pick_up", item: "blackened key", characterId: "vesper", reason: "Vesper takes the old key off the surrendered man's palm." } };
+  const check = (skill, reason) => ({ name: "request_roll", args: { kind: "skill_check", skill, characterId: "vesper", difficulty: "moderate", reason } });
+  assert.deepEqual(held([check("insight", "Vesper reads whether Mattis is telling the truth about the sealed channel"), key]), [], "what she reads in him moves no key");
+  assert.deepEqual(held([check("sleight_of_hand", "Vesper palms something while he talks"), key]), [[1, [0]]], "lifted by sleight of hand, it turns on the roll");
+  const share = (characterId) => ({ name: "modify_gold", args: { characterId, delta: 3, reason: "Vesper's share of the coin found on the fallen" } });
+  const coat = check("investigation", "Vesper searches the oilskin agent's coat, the captain's cabin, and opens locked and sealed things aboard the Grey Passage");
+  assert.deepEqual(held([coat, share("vesper")]), [], "coin already counted out does not hang on the coat");
+  assert.deepEqual(held([coat, { name: "grant_item", args: { characterId: "vesper", items: [{ item: "sealed orders" }], reason: "sewn into the agent's coat" } }]), [[1, [0]]], "what the coat hides does");
+  const greets = { name: "npc_reaction", args: { name: "The ferryman" } };
+  assert.deepEqual(held([greets, share("hedda"), share("fen"), share("vesper"), share("jory")]), []);
+  assert.deepEqual(held([{ name: "request_roll", args: { kind: "custom", expression: "1d100", reason: "which ship is in", characterId: "vesper" } }, share("vesper")]), [], "a bare die decides nothing on record");
 });
 
 // ---- a coin move sent beside a purchase (issue 1317) ----
