@@ -2,8 +2,8 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { getFactById, listNewsFacts, markNewsHeard, retireUntoldNews, type WorldFact } from "@/lib/db/facts";
 import { listFactions } from "@/lib/db/factions";
 import { listLocations, type CampaignLocation } from "@/lib/db/locations";
-import { listNpcs } from "@/lib/db/npcs";
-import { clipText, textKey } from "@/lib/language/text-logic";
+import { listCastNpcs, listNpcs } from "@/lib/db/npcs";
+import { textKey } from "@/lib/language/text-logic";
 import { tableNote } from "@/lib/dm/between-io";
 import { heardKey, namesHeard } from "@/lib/dm/cast-logic";
 import { publishEphemeral } from "@/lib/events";
@@ -12,7 +12,7 @@ import { placeTree } from "@/lib/overworld/places";
 import { listShops } from "@/lib/db/shops";
 import { hearPlaces } from "@/lib/world/place-changes";
 import { peopleNow } from "@/lib/world/people-now";
-import { arrivalNewsLine, freshNews, NEWS_FROM_ELSEWHERE, newsArrival, newsLineText, newsStands, overtakenPlaceNews, seenHere, sharedNewsLine, newsFeed, newsHeardOnArrival, newsText, untoldNews, wordReaches, type NewsFact, type NewsItem, type NewsPlace } from "@/lib/world/news-logic";
+import { arrivalNewsLine, freshNews, NEWS_FROM_ELSEWHERE, newsArrival, newsLineText, newsStands, overtakenPlaceNews, seenHere, sharedNewsLine, newsFeed, newsHeardOnArrival, untoldNews, wordReaches, type NewsFact, type NewsItem, type NewsPlace } from "@/lib/world/news-logic";
 
 // Word around town, the rim (src/lib/world/news-logic.ts): what a seat's news
 // view reads, what an arrival lets the party hear, and the GM letting the
@@ -120,7 +120,10 @@ export function hearNewsOnArrival(campaign: Campaign, location: CampaignLocation
   // or a god kept from them: a die would give the author's secret away, not
   // the story. The GM reads it, and may let them hear it. Who holds a place is
   // for anyone who comes there to see.
-  const unheard = listFactions(campaign.id).filter((faction) => faction.hidden);
+  // The same for a person the table has neither met nor heard named: an
+  // imported adventure's whole cast is on file, and its names are the story's
+  // to bring up (src/lib/dm/cast-logic.ts).
+  const unheard = [...listFactions(campaign.id).filter((faction) => faction.hidden), ...listCastNpcs(campaign.id).filter((npc) => !npc.metAt && !npc.heardAt)];
   const everything = listNewsFacts(campaign.id).map(asNews);
   const untold = everything.filter(untoldNews);
   const people = untold.length ? peopleNow(campaign.id) : [];
@@ -131,7 +134,7 @@ export function hearNewsOnArrival(campaign: Campaign, location: CampaignLocation
   const seen = markNewsHeard(campaign.id, seenHere(kept, standing).map((fact) => fact.id));
   const facts = kept
     .filter((fact) => !seen.includes(fact.id))
-    .filter((fact) => fact.category === "location" || !namesHeard(unheard, [heardKey(`${fact.subject}\n${fact.fact}`)]).length);
+    .filter((fact) => fact.category === "location" || !namesHeard(unheard, [heardKey(newsLineText(fact.fact))]).length);
   const ids =
     arrival.elsewhere === "fresh"
       ? freshNews(facts).slice(0, NEWS_FROM_ELSEWHERE).map((fact) => fact.id)
@@ -146,7 +149,7 @@ export function hearNewsOnArrival(campaign: Campaign, location: CampaignLocation
   // stand in.
   const told = facts.filter((fact) => heard.includes(fact.id) && fact.category === "location").map((fact) => fact.subject);
   hearPlaces(campaign.id, arrival.local ? [...here, ...told] : seen.length ? [...standing, ...told] : told);
-  const lines = facts.filter((fact) => heard.includes(fact.id)).map((fact) => newsLineText(fact.fact));
+  const lines = [...new Set(facts.filter((fact) => heard.includes(fact.id)).map((fact) => newsLineText(fact.fact)))];
   if (heard.length) {
     tableNote(campaign, arrivalNewsLine(top.name, lines), "cue-bell");
   }
@@ -173,7 +176,7 @@ export function shareNews(campaign: Campaign, factId: string): { error: string }
   // heard alone, it waited in GAME STATE, and on the default local model the
   // storyteller made up other news at the tavern and never told it, even
   // when a player asked about that very place (live run 2026-12-21).
-  tableNote(campaign, sharedNewsLine(clipText(newsText(fact.fact), 240)), "cue-bell");
+  tableNote(campaign, sharedNewsLine(newsLineText(fact.fact)), "cue-bell");
   announce(campaign.id);
   return null;
 }

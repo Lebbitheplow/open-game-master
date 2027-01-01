@@ -1,3 +1,4 @@
+import { toldNewsLine } from "@/lib/world/news-told-logic";
 import { readRitualOutcomes, type RitualOutcome } from "@/lib/dm/ritual-outcome";
 import { normalizeSpeaker, normalizeSpokenLines, type Speaker, type SpokenLine } from "@/lib/dm/speech";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
@@ -139,7 +140,8 @@ function mapMessage(row: MessageRow): CampaignMessage {
     authorType: row.author_type,
     userId: row.user_id,
     characterId: row.character_id,
-    content: row.content,
+    // A line of news written when it still carried the GM's notes.
+    content: row.author_type === "system" ? toldNewsLine(row.content) : row.content,
     ...(row.original_content && isLocale(row.original_locale) ? { original: { content: row.original_content, locale: row.original_locale } } : {}),
     imageRequest: parseJson<ImageRequest | undefined>(row.image_request_json, undefined),
     generatedImage: parseJson<GeneratedImage | undefined>(row.generated_image_json, undefined),

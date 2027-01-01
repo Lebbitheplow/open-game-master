@@ -6,6 +6,7 @@ import { Sheet } from "@/components/ui/Sheet";
 import { cn } from "@/lib/cn";
 import { readLoad, readWrite } from "@/lib/load-state";
 import { SayLine } from "@/components/SayLine";
+import { newsWords } from "@/lib/world/news-words";
 import { useT } from "@/lib/locale";
 import type { CodexDetail, CodexLink } from "@/lib/codex/codex";
 import type { CodexKind } from "@/lib/codex/codex-logic";
@@ -227,7 +228,7 @@ export function CodexEntrySheet({
                   {shown.facts.map((fact) => (
                     <li key={fact.id} className="flex items-start gap-1.5 text-xs leading-5 text-stone-300">
                       {fact.secret ? <Lock className="mt-1 size-3 shrink-0 text-amber-400" aria-label={t("Secret: only you know this")} /> : <span className="mt-2 size-1 shrink-0 rounded-full bg-amber-400/70" aria-hidden="true" />}
-                      <span>{fact.text}</span>
+                      <span>{newsWords(t, fact.text)}</span>
                     </li>
                   ))}
                 </ul>

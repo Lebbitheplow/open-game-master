@@ -304,7 +304,7 @@ await test("a new room under the town hears nothing; coming back up among people
   // Back to the town's market: an arrival among people.
   const up = move({ name: "Harrowmere market row", scene: "market", partOf: "Harrowmere", layoutDescription: "Nets on every fence." });
   assert.match(String(up.note), /Word the party hears here \(the table has read it/);
-  assert.deepEqual(words(), ['Word reaches you in Harrowmere: "The Pulling Tide" advanced: Three fishing boats fail to return.']);
+  assert.deepEqual(words(), ['Word reaches you in Harrowmere: Three fishing boats fail to return.']);
   assert.deepEqual(consumePendingSparks(lake.id).map((spark) => spark.kind), ["world"]);
   // Down and up again inside the town: what was written meanwhile is heard
   // on the way up, though the town is the same one.

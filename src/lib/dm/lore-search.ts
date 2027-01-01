@@ -1,3 +1,4 @@
+import { toldNews } from "@/lib/world/news-told-logic";
 import type { WorldLoreEntry } from "@/lib/dm/world-lore-logic";
 import { markFences } from "@/lib/dm/world-lore-logic";
 import { hasInlineDice } from "@/lib/dm/inline-dice-logic";
@@ -241,7 +242,9 @@ export async function handleSearchLore(
       id: `fact:${row.id}`,
       source: "fact",
       ref: `${row.category}${row.subject ? `: ${row.subject}` : ""}`,
-      text: row.fact.slice(0, TEXT_CLIP),
+      // What the party heard is told as they heard it, so no secret behind it
+      // reads as something they know.
+      text: (row.known_by === "party" ? toldNews(row.fact).text : row.fact).slice(0, TEXT_CLIP),
       haystack: `${row.subject} ${row.fact}`,
       embedding: row.embedding,
     });

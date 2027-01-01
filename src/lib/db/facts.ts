@@ -2,6 +2,7 @@ import { latestSeq } from "@/lib/db/campaigns";
 import { parseWitnesses, serializeWitnesses } from "@/lib/dm/witness-logic";
 import { getDatabase, nowIso } from "@/lib/db/core";
 import { noteFactionsHeard } from "@/lib/dm/factions-heard";
+import { toldNews } from "@/lib/world/news-told-logic";
 import { realmTagFor } from "@/lib/realms/realm-here";
 import {
   classifyCandidate,
@@ -71,7 +72,19 @@ type WorldFactRow = {
   updated_at: string;
 };
 
+// A fact as everything outside this file reads it: news the party has heard is
+// what word told them, not the GM's note it was written from
+// (src/lib/world/news-told-logic.ts). The row keeps the note.
 function mapFact(row: WorldFactRow): WorldFact {
+  const fact = storedFact(row);
+  if (fact.source !== "simulation" || fact.knownBy !== "party") {
+    return fact;
+  }
+  const told = toldNews(fact.fact);
+  return { ...fact, fact: told.text, subject: told.namesArc ? "" : fact.subject };
+}
+
+function storedFact(row: WorldFactRow): WorldFact {
   return {
     id: row.id,
     campaignId: row.campaign_id,
@@ -103,7 +116,11 @@ export function getFactById(factId: string): WorldFact | null {
 
 // Active facts newest-first; the prompt renderer applies pinning and caps.
 export function listActiveFacts(campaignId: string, limit = 200): WorldFact[] {
-  const rows = getDatabase()
+  return activeRows(campaignId, limit).map(mapFact);
+}
+
+function activeRows(campaignId: string, limit = 200): WorldFactRow[] {
+  return getDatabase()
     .prepare(
       `
         SELECT ${FACT_COLUMNS} FROM world_facts
@@ -113,7 +130,6 @@ export function listActiveFacts(campaignId: string, limit = 200): WorldFact[] {
       `,
     )
     .all(campaignId, limit) as WorldFactRow[];
-  return rows.map(mapFact);
 }
 
 // NULL until embedded (src/lib/dm/memory-index.ts embedPendingFacts).
@@ -327,7 +343,8 @@ export function recordExtractedFacts(
 ): WorldFact[] {
   const inserted: WorldFact[] = [];
   for (const candidate of candidates) {
-    const existing = listActiveFacts(campaignId);
+    // As stored, so an arc's next rung still replaces the last one heard.
+    const existing = activeRows(campaignId).map(storedFact);
     const verdict = classifyCandidate(candidate, existing);
     if (verdict === "duplicate") {
       continue;
