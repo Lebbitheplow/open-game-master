@@ -93,12 +93,18 @@ await test("a group the ruler here openly counts an enemy reads \"outlawed here\
   // Every other line of the block is as it was.
   const others = (text) => text.split("\n").filter((line) => !line.startsWith(`- ${t.guild.name} `)).join("\n");
   assert.equal(others(block), others(before));
-  // In the scene (it holds the town): a whole line, the mark, and the tie
-  // both ways, since both groups matter now.
-  assert.ok(!("error" in changePlace(t.campaignId, { locationId: t.marrowgate.id, kind: "held", faction: t.guild.id, by: "gm" })));
+  // In the scene (it lays siege to the town): a whole line, the mark, and
+  // the tie both ways, since both groups matter now.
+  assert.ok(!("error" in changePlace(t.campaignId, { locationId: t.marrowgate.id, kind: "besieged", faction: t.guild.id, by: "gm" })));
   const whole = t.block();
   assert.match(lineOf(whole, t.guild), /\| outlawed here \| enemy of the Crown of Vessen$/);
   assert.match(lineOf(whole, t.crown), /\| enemy of the Salt Guild$/);
+  // It takes the town: the town is theirs now, and nobody there outlaws
+  // them. The land around it still does.
+  assert.ok(!("error" in changePlace(t.campaignId, { locationId: t.marrowgate.id, kind: "held", faction: t.guild.id, by: "gm" })));
+  assert.match(lineOf(t.block(), t.guild), /\| enemy of the Crown of Vessen$/);
+  assert.doesNotMatch(lineOf(t.block(), t.guild), /outlawed/);
+  assert.equal(lawBook(t.campaignId).outlawry(t.guild.id, t.vessen.id)?.status, "outlawed");
 });
 
 await test("the ruler's own open view outlaws: a one-way tie from the ruler does, one from the group does not, a hidden one does not, a false belief does not, a grudge does not, a war does", async () => {
@@ -311,6 +317,31 @@ await test("a companion whose own group is outlawed where she stands does not re
   tie(allied.campaignId, group(allied.lamp), "allied with", group(allied.crown));
   assert.equal(lawBook(allied.campaignId).standing(allied.lamp.id, allied.crown.id).acts, "ally", "what the author wrote wins");
   assert.equal((await allied.atrocity()).result.departed, "Left to report the party to the Crown of Vessen");
+});
+
+// ---- a garrison ----------------------------------------------------------------
+
+await test("a group that openly serves the ruler and holds its town for it is no enemy and no outlaw, and their alliance stands; its siege is a war", async () => {
+  const t = await table();
+  ruledBy(t.campaignId, t.vessen, t.crown);
+  tie(t.campaignId, group(t.guild), "serves", group(t.crown));
+  tie(t.campaignId, group(t.guild), "allied with", group(t.crown));
+  const held = changePlace(t.campaignId, { locationId: t.marrowgate.id, kind: "held", faction: t.guild.id, by: "gm", cause: { kind: "party" } });
+  assert.ok(!("error" in held), held.error);
+  assert.equal(held.standing.some((line) => /alliance/.test(line)), false, JSON.stringify(held.standing));
+  assert.equal(t.standing(t.crown), 0, "the party handed the Crown's town to the Crown's own");
+  assert.equal(lawBook(t.campaignId).standing(t.crown.id, t.guild.id).acts, "ally");
+  assert.ok(!("error" in changePlace(t.campaignId, { locationId: t.marrowgate.id, kind: null, by: "gm" })));
+  const siege = changePlace(t.campaignId, { locationId: t.marrowgate.id, kind: "besieged", faction: t.guild.id, by: "gm" });
+  assert.ok(siege.standing.some((line) => /alliance between them is over/.test(line)));
+  assert.equal(lawBook(t.campaignId).standing(t.crown.id, t.guild.id).open, "enemy");
+
+  // Served in secret: to the world it is a town taken.
+  const secret = await table();
+  ruledBy(secret.campaignId, secret.vessen, secret.crown);
+  tie(secret.campaignId, group(secret.guild), "serves", group(secret.crown), { veracity: "hidden" });
+  assert.ok(!("error" in changePlace(secret.campaignId, { locationId: secret.marrowgate.id, kind: "held", faction: secret.guild.id, by: "gm" })));
+  assert.equal(lawBook(secret.campaignId).standing(secret.crown.id, secret.guild.id).open, "enemy");
 });
 
 // ---- a war at the table -------------------------------------------------------

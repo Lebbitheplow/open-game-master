@@ -64,7 +64,8 @@ const other = (faction: Named | null, than: Named | null): Named | null => (fact
 //   besieged by F            the party fights F's war (+1); its owner (-1)
 //   razed (for F) / ruined   its owner (-2); F, whose work it was (+1)
 //   plagued / abandoned      its owner (-1)
-//   at peace again           held by P before: P lost it (-2)
+//   at peace again           held by P before: P lost it (-2), and it is its
+//                            ruler's again (+2)
 //                            besieged by B before: B (-1), its owner (+2)
 //                            anything else before: its owner has it back (+1)
 export function placeStakes(
@@ -99,7 +100,7 @@ export function placeStakes(
       return gather([stake(owner, -1, `emptied ${place}, which is theirs`)]);
     case null:
       if (!before) return [];
-      if (before.kind === "held") return gather([stake(owner, -2, `freed ${place} from them`)]);
+      if (before.kind === "held") return gather([stake(owner, -2, `freed ${place} from them`), stake(other(ruler, owner), 2, `won ${place} back for them`)]);
       if (before.kind === "besieged") {
         return gather([stake(other(besieger, owner), -1, `broke their siege of ${place}`), stake(other(owner, besieger), 2, `lifted the siege of ${place}`)]);
       }
@@ -148,7 +149,10 @@ const pair = (a: string, b: string) => (a < b ? `${a}|${b}` : `${b}|${a}`);
 // the deeds.
 export type TableTies = { wars: ReadonlyMap<string, { heard: boolean }>; warmth: ReadonlyMap<string, number> };
 
-export function tableTies(places: readonly TiePlace[], npcs: readonly TieNpc[]): TableTies {
+// `sameSide`: whether one of two factions openly serves the other (src/lib/
+// world/law.ts garrison). Holding a town for the one it serves is a garrison,
+// not a town taken; a siege or a razing is war whoever serves whom.
+export function tableTies(places: readonly TiePlace[], npcs: readonly TieNpc[], sameSide: (a: string, b: string) => boolean = () => false): TableTies {
   const wars = new Map<string, { heard: boolean }>();
   for (const place of places) {
     const sequence = [...place.history, ...(place.state ? [place.state] : [])];
@@ -158,6 +162,7 @@ export function tableTies(places: readonly TiePlace[], npcs: readonly TieNpc[]):
       // deed from before that was kept is read by who rules there now.
       const owner = entry.against ?? placeOwner(null, sequence.slice(0, index), place.ruler ?? null);
       if (!owner?.id || owner.id === entry.factionId) return;
+      if (!entry.against && entry.kind === "held" && sameSide(owner.id, entry.factionId)) return;
       const key = pair(owner.id, entry.factionId);
       wars.set(key, { heard: entry.heard || wars.get(key)?.heard === true });
     });

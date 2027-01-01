@@ -79,6 +79,10 @@ test("The authored tie wins over what the table works out, and nothing set means
   assert.deepEqual(between([], "crown", "guild", { ...war, warHeard: false }).partyKnows, false);
   assert.deepEqual(between([], "crown", "guild", grudge), { acts: "enemy", open: null, secret: false, partyKnows: false });
   assert.deepEqual(between([], "crown", "guild", warm), { acts: "ally", open: null, secret: false, partyKnows: false });
+  // An enmity the party was never told of, and a war it has heard of: it
+  // knows they are enemies. An alliance is not learned from a war.
+  assert.equal(between([tie("crown", "enemy of", "guild")], "crown", "guild", war).partyKnows, true);
+  assert.equal(between([tie("crown", "enemy of", "guild")], "crown", "guild", { ...war, warHeard: false }).partyKnows, false);
   // One way from the other side leaves this side to the table.
   assert.equal(between([tie("guild", "allied with", "crown", { oneway: true })], "crown", "guild", grudge).acts, "enemy");
 });
@@ -118,9 +122,12 @@ test("A one-way tie from each side stands together; a secret tie stands beside t
   // A link that is no tie ends nothing: a false belief, a plain fact.
   const belief = tie("crown", "enemy of", "guild", { veracity: "believed" });
   assert.deepEqual(standing.standingSaved([open, belief], belief), [open, belief]);
-  // A mutual tie ends a one-way from either side; a one-way ends the mutual one.
+  // A mutual tie ends a one-way from either side that says otherwise; a
+  // one-way ends the mutual one. One that says the same has not ended.
   const mutual = tie("crown", "enemy of", "guild");
-  assert.deepEqual(standing.standingSaved([trust, hate, mutual], mutual).map((entry) => isPast(entry.label)), [true, true, false]);
+  assert.deepEqual(standing.standingSaved([trust, hate, mutual], mutual).map((entry) => isPast(entry.label)), [true, false, false]);
+  const twice = tie("guild", "enemy of", "crown");
+  assert.deepEqual(standing.standingSaved([mutual, twice], twice), [mutual, twice], "two enemies are never \"formerly enemies\" because each side's page says so");
   assert.deepEqual(standing.standingSaved([mutual, trust], trust).map((entry) => isPast(entry.label)), [true, false]);
 });
 
@@ -195,6 +202,23 @@ test("The party's standing moves with the ruler of a town nobody held, and with 
   assert.deepEqual(deltas(credit.placeStakes("Marrowgate", null, [], { kind: "besieged", factionId: "hand", factionName: "Hand" }, crown)), { hand: 1, crown: -1 });
   assert.deepEqual(deltas(credit.placeStakes("Marrowgate", null, [], { kind: "held", factionId: "hand", factionName: "Hand" }, crown)), { hand: 2, crown: -2 });
   assert.deepEqual(deltas(credit.placeStakes("Marrowgate", null, [], { kind: "besieged", factionId: "hand", factionName: "Hand" })), { hand: 1 });
+});
+
+test("A town freed from whoever held it is its ruler's again, and the ruler is glad of it.", () => {
+  const deltas = (stakes) => Object.fromEntries(stakes.map((stake) => [stake.factionId, stake.delta]));
+  const crown = { id: "crown", name: "Crown" };
+  assert.deepEqual(deltas(credit.placeStakes("Marrowgate", entry("held", "hand"), [], { kind: null }, crown)), { hand: -2, crown: 2 });
+  assert.deepEqual(deltas(credit.placeStakes("Marrowgate", entry("held", "hand"), [], { kind: null })), { hand: -2 });
+  assert.deepEqual(deltas(credit.placeStakes("Marrowgate", entry("held", "crown"), [], { kind: null }, crown)), { crown: -2 }, "freed from the ruler itself");
+});
+
+test("A group that holds a town for the one it serves is its garrison, not its enemy; a siege or a razing is war whoever serves whom.", () => {
+  const ruler = { id: "crown", name: "Crown" };
+  const sameSide = (a, b) => [a, b].sort().join() === "crown,vane";
+  const held = { state: entry("held", "vane"), history: [], ruler };
+  assert.equal(credit.workedTie(credit.tableTies([held], [], sameSide), "vane", "crown").war, false);
+  assert.equal(credit.workedTie(credit.tableTies([held], []), "vane", "crown").war, true);
+  assert.equal(credit.workedTie(credit.tableTies([{ ...held, state: entry("besieged", "vane") }], [], sameSide), "vane", "crown").war, true);
 });
 
 test("When a faction falls, whoever counts it an enemy is glad and whoever counts it an ally is not; one who does so in secret is marked.", () => {
@@ -285,12 +309,42 @@ test("The nearest answer wins: the place's own link, then its own ruler, then th
   assert.equal(outlawed("guild", "docks", [tie("crown", "enemy of", "guild"), ruledBy("marrowgate", "council")], { input: { kingdomRuler: "crown" } }), null);
 });
 
+test("A town that names the land's own ruler is no free city: the land's links reach it. One with another ruler is.", () => {
+  const towns = [ruledBy("vessen", "crown"), ruledBy("marrowgate", "crown")];
+  const banned = link(group("guild"), "outlawed in", place("vessen"));
+  assert.equal(outlawed("guild", "docks", [...towns, banned])?.by, "link");
+  assert.equal(outlawed("guild", "docks", [...towns, tie("crown", "enemy of", "guild"), link(group("guild"), "welcome in", place("vessen"))])?.status, "welcome");
+  assert.deepEqual(outlawed("guild", "docks", [...towns, tie("crown", "enemy of", "guild")]), byRuler("vessen"));
+  assert.equal(outlawed("guild", "docks", [ruledBy("vessen", "crown"), ruledBy("marrowgate", "council"), banned]), null);
+  // The same over a painted kingdom with that ruler.
+  assert.deepEqual(outlawed("guild", "docks", [ruledBy("marrowgate", "crown"), tie("crown", "enemy of", "guild")], { input: { kingdomRuler: "crown" } }), byRuler("", "crown"));
+});
+
+test("A ruler the world does not know of changes no town's law: the open ruler above still answers.", () => {
+  const veiled = [ruledBy("vessen", "crown"), ruledBy("marrowgate", "cult", { veracity: "hidden" }), tie("crown", "enemy of", "guild"), tie("cult", "enemy of", "reeds")];
+  assert.deepEqual(outlawed("guild", "docks", veiled), byRuler("vessen"));
+  assert.equal(outlawed("reeds", "docks", veiled), null, "and the hidden one outlaws nobody");
+});
+
+test("Nobody is outlawed in a place it holds.", () => {
+  const land = [ruledBy("vessen", "crown"), tie("crown", "enemy of", "guild")];
+  const input = { holder: (id) => (id === "marrowgate" ? "guild" : "") };
+  assert.equal(outlawed("guild", "docks", land, { input }), null, "nor in a part of it");
+  assert.deepEqual(outlawed("guild", "vessen", land, { input }), byRuler("vessen"), "the land around it is the ruler's still");
+  assert.deepEqual(outlawed("reeds", "docks", [...land, tie("crown", "enemy of", "reeds")], { input }), byRuler("vessen"));
+});
+
 test("\"Welcome in\" says \"welcome here\" only where it overrides an answer that would have outlawed the group.", () => {
   const welcome = link(group("guild"), "welcome in", place("marrowgate"));
   assert.equal(outlawed("guild", "docks", [welcome]), null, "a welcome with nothing to override says nothing");
   assert.equal(outlawed("guild", "docks", [welcome, ruledBy("vessen", "crown")]), null);
   const land = [ruledBy("vessen", "crown"), tie("crown", "enemy of", "guild")];
-  assert.deepEqual(outlawed("guild", "docks", [...land, welcome]), { status: "welcome", by: "link", placeId: "marrowgate", rulerId: "", secret: false, partyKnows: false });
+  assert.deepEqual(outlawed("guild", "docks", [...land, welcome]), { status: "welcome", by: "link", placeId: "marrowgate", rulerId: "", secret: false, partyKnows: false, overRuler: "crown" });
+  // The party knows a welcome only when it knows what it stands against:
+  // "where they would otherwise be outlawed" names the enmity.
+  const told = link(group("guild"), "welcome in", place("marrowgate"), { partyKnows: true });
+  assert.equal(outlawed("guild", "docks", [...land, told]).partyKnows, false);
+  assert.equal(outlawed("guild", "docks", [ruledBy("vessen", "crown"), tie("crown", "enemy of", "guild", { partyKnows: true }), told]).partyKnows, true);
   assert.deepEqual(outlawed("guild", "vessen", [...land, welcome]), byRuler("vessen"), "for one land: the bigger place keeps its law");
   // It overrides an "outlawed in" further up as well, and the town's own ruler.
   assert.equal(outlawed("guild", "docks", [welcome, link(group("guild"), "outlawed in", place("vessen"))]).status, "welcome");
@@ -307,7 +361,11 @@ test("A hidden \"outlawed in\" is a secret warrant: real to whoever steers the s
   // A secret welcome over an open enemy ruler: the world still sees an outlaw.
   const land = [ruledBy("vessen", "crown"), tie("crown", "enemy of", "guild")];
   const quiet = link(group("guild"), "welcome in", place("marrowgate"), { veracity: "hidden" });
-  assert.equal(outlaw.outlawSaid(outlawed("guild", "docks", [...land, quiet])), "welcome here (secretly)");
+  assert.equal(outlaw.outlawSaid(outlawed("guild", "docks", [...land, quiet])), "outlawed here, secretly welcome");
+  // A secret welcome against a secret warrant: all of it is secret.
+  assert.equal(outlaw.outlawSaid(outlawed("guild", "docks", [secret, quiet])), "welcome here (secretly)");
+  // A secret warrant where everybody knows they are outlawed is no secret.
+  assert.deepEqual(outlawed("guild", "docks", [...land, secret]), byRuler("vessen"));
   assert.deepEqual(outlawed("guild", "docks", [...land, quiet], { input: { secrets: false } }), byRuler("vessen"));
   // A false belief is no warrant.
   assert.equal(outlawed("guild", "docks", [link(group("guild"), "outlawed in", place("vessen"), { veracity: "believed" })]), null);
@@ -331,7 +389,8 @@ test("The storyteller is told the stance the game goes by, a secret one as a sec
   assert.equal(standing.standingSaid(row({})), "");
   assert.equal(standing.standingSaid(row({ acts: "enemy", open: "enemy" })), "enemy of the Guild");
   assert.equal(standing.standingSaid(row({ acts: "ally" })), "allied with the Guild");
-  assert.equal(standing.standingSaid(row({ acts: "enemy", open: "ally", secret: true })), "secretly enemy of the Guild");
+  assert.equal(standing.standingSaid(row({ acts: "enemy", open: "ally", secret: true })), "openly allied with the Guild, secretly its enemy");
+  assert.equal(standing.standingSaid(row({ acts: "enemy", secret: true })), "secretly enemy of the Guild");
   assert.equal(standing.standingSaid(row({ acts: "enemy", open: "ally", secret: true, partyKnows: true }), true), "allied with the Guild");
   assert.equal(standing.standingSaid(row({ acts: "enemy", open: "enemy" }), true), "", "a tie the party has not learned");
   assert.equal(standing.standingSaid(row({ acts: "enemy", open: null, secret: true }), true), "");

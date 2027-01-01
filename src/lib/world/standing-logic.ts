@@ -141,7 +141,7 @@ export function standingOf(tie: AuthoredTie | undefined, worked: WorkedTie = NOT
     acts,
     open,
     secret: Boolean(tie?.hidden) && tie?.hidden?.stance !== open,
-    partyKnows: tie?.open ? tie.open.partyKnows : worked.war && worked.warHeard,
+    partyKnows: tie?.open ? tie.open.partyKnows || (open === "enemy" && worked.war && worked.warHeard) : worked.war && worked.warHeard,
   };
 }
 
@@ -158,14 +158,17 @@ function sidesOf(link: StandingLink): string[] {
 // The world's links after one was saved in the editor ("One public tie per
 // pair, and a new one ends the old"): every other live standing tie of the
 // same kind of knowledge (public with public, secret with secret) that
-// speaks for a side the saved one speaks for has ended, and is kept as
-// history ("formerly allied with"). A secret tie beside a public one is left
+// speaks for a side the saved one speaks for and says otherwise has ended,
+// and is kept as history ("formerly allied with"). One that says the same is
+// left: an older world often has the enmity on both groups' pages, and two
+// enemies are not "formerly enemies" because one page was touched. A secret tie beside a public one is left
 // standing: that is the point of it. `links` already holds the saved link.
 export function standingSaved<L extends StandingLink & { id: string }>(links: readonly L[], saved: L): L[] {
   const sides = new Set(sidesOf(saved));
+  const stance = stanceOfWords(saved.label);
   if (!sides.size) return [...links];
   return links.map((link) => {
-    if (link.id === saved.id || link.veracity !== saved.veracity || !sidesOf(link).some((side) => sides.has(side))) return link;
+    if (link.id === saved.id || link.veracity !== saved.veracity || stanceOfWords(link.label) === stance || !sidesOf(link).some((side) => sides.has(side))) return link;
     return { ...link, label: pastWords(link.label) };
   });
 }
@@ -234,14 +237,18 @@ export type StandingRow = { id: string; name: string; standing: Standing };
 
 // What the storyteller is told on a group's line of another group in the
 // scene: "enemy of X", "allied with X", and where the game goes by a tie
-// the world does not know of, "secretly enemy of X". "" with nothing set.
+// the world does not know of, "secretly enemy of X", with the face they show
+// beside it ("openly allied with X, secretly its enemy"): told the secret
+// alone, a storyteller plays two open allies as open enemies. "" with nothing
+// set.
 // `forTable`: the words are read by the players too, so only what the party
 // knows of what the world knows.
 export function standingSaid(row: StandingRow, forTable = false): string {
   const words = (stance: Stance) => `${stance === "ally" ? ALLIED_WITH : ENEMY_OF} ${row.name}`;
   if (forTable) return row.standing.open && row.standing.partyKnows ? words(row.standing.open) : "";
   if (!row.standing.acts) return "";
-  return row.standing.secret ? `secretly ${words(row.standing.acts)}` : words(row.standing.acts);
+  if (!row.standing.secret) return words(row.standing.acts);
+  return row.standing.open ? `openly ${words(row.standing.open)}, secretly its ${row.standing.acts}` : `secretly ${words(row.standing.acts)}`;
 }
 
 // What a group's entry shows of how it stands (world-forge.ts

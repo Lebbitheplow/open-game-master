@@ -10,12 +10,14 @@ import type { Faction } from "@/lib/dm/faction-logic";
 import { placeTree } from "@/lib/overworld/places";
 import { LAW_WORDS, landLaws, landsNamed, outlawryOf, type LandLaw, type Outlawry } from "@/lib/world/outlaw-logic";
 import { tableTies, workedTie, type TableTies } from "@/lib/world/place-credit-logic";
+import { placeStateForSeat } from "@/lib/world/place-state-logic";
 import { rulerHere } from "@/lib/world/ruler";
 import { lawRefusal, rulerOf, rulerTies, RULER_WORDS, type Ruler } from "@/lib/world/ruler-logic";
 import { ALLIED_WITH, authoredTie, standingOf, standingTies, STANDING_WORDS, type Stance, type Standing } from "@/lib/world/standing-logic";
 import { linksAsHeard } from "@/lib/world/war-ends";
 import { pastWords } from "@/lib/worldforge/formerly";
-import type { WorldLink } from "@/lib/worldforge/model";
+import { MEMBER_OF, SERVES, servesChain, tieKind } from "@/lib/worldforge/group-ties";
+import { refOf, type WorldLink } from "@/lib/worldforge/model";
 
 // How groups stand with one another and where one is outlawed, at a table
 // (the factions design, step 3; issue 1776). The pure halves are
@@ -28,7 +30,7 @@ import type { WorldLink } from "@/lib/worldforge/model";
 // between two groups is, whether a group is outlawed in a place and why,
 // and whose a place is.
 
-const BOOK_WORDS: readonly string[] = [...RULER_WORDS, ...STANDING_WORDS, ...LAW_WORDS];
+const BOOK_WORDS: readonly string[] = [...RULER_WORDS, ...STANDING_WORDS, ...LAW_WORDS, SERVES, MEMBER_OF];
 
 type BookLink = Pick<WorldLink, "id" | "from" | "to" | "label" | "veracity" | "oneway"> & { partyKnows?: true };
 
@@ -38,12 +40,16 @@ export type LawBook = {
   // Whether a group is outlawed in a place, and why. `party`: only what a
   // player may be shown: what the world knows, where the party knows the
   // tie behind it and has heard of both groups. `marker` as kingdomFinder
-  // takes it.
-  outlawry: (factionId: string, placeId: string, options?: { party?: boolean; marker?: boolean }) => Outlawry | null;
+  // takes it. `atLarge`: the law of the land itself, for a place the group
+  // holds (a companion asks whether that ruler would take it in).
+  outlawry: (factionId: string, placeId: string, options?: { party?: boolean; marker?: boolean; atLarge?: boolean }) => Outlawry | null;
   // The faction that openly rules a place, for whose the place is
   // (place-credit-logic.ts placeOwner): never a ruler the world does not
   // know of.
   openRuler: (placeId: string) => { id: string; name: string } | null;
+  // Whether one of two groups openly serves the other, or is a member of it:
+  // a town one holds for the other is garrisoned, not taken.
+  garrison: (a: string, b: string) => boolean;
   // The places an "outlawed in" or "welcome in" link of a group names.
   lands: (factionId: string) => Array<{ placeId: string; law: LandLaw }>;
 };
@@ -67,18 +73,36 @@ export function lawBook(campaignId: string, links: readonly BookLink[] = worldLi
     const faction = ruler?.open ? factions.get(ruler.factionId) : undefined;
     return faction ? { id: faction.id, name: faction.name } : null;
   };
+  const serves = (low: string, high: string) => {
+    const [from, to] = [refOf("faction", low), refOf("faction", high)];
+    const open = (link: Pick<WorldLink, "veracity">) => link.veracity === "known";
+    return links.some((link) => link.from === from && link.to === to && open(link) && tieKind(link) !== null) || servesChain(links, from, (ref) => ref, open).includes(to);
+  };
+  const garrison = (a: string, b: string) => serves(a, b) || serves(b, a);
+  // What has become of each place, and who holds it: as the party has heard
+  // it for the party's own view.
+  let records: ReturnType<typeof listPlaceRecords> | null = null;
+  const placeRecords = () => (records ??= listPlaceRecords(campaignId));
+  const holderOf = (placeId: string, party: boolean) => {
+    const record = placeRecords().find((entry) => entry.locationId === placeId);
+    const state = record && party ? placeStateForSeat(record.state, record.history, false).state : record?.state;
+    return state?.kind === "held" ? state.factionId : "";
+  };
   // What the table works out, read once and only when a pair has no word
   // from an author on both of its questions.
   let worked: TableTies | null = null;
   const table = () =>
     (worked ??= tableTies(
-      listPlaceRecords(campaignId).map((record) => ({ state: record.state, history: record.history, ruler: openRuler(record.locationId) })),
+      placeRecords().map((record) => ({ state: record.state, history: record.history, ruler: openRuler(record.locationId) })),
       listNpcs(campaignId).map((npc) => ({ name: npc.name, factionId: npc.factionId, relations: npc.agency.relations })),
+      garrison,
     ));
   const standing = (fromId: string, toId: string): Standing => {
     const tie = authoredTie(authored, fromId, toId);
-    // A public tie settles both questions; the table is read for the rest.
-    return tie?.open ? standingOf(tie) : standingOf(tie, workedTie(table(), fromId, toId));
+    // A public tie settles both questions. The table is read for the rest,
+    // and for whether the party has seen an enmity it was never told of.
+    const settled = tie?.open && (tie.open.stance === "ally" || tie.open.partyKnows);
+    return settled ? standingOf(tie) : standingOf(tie, workedTie(table(), fromId, toId));
   };
   const outlawry: LawBook["outlawry"] = (factionId, placeId, options = {}) => {
     const { parentOf, kingdomOf } = places();
@@ -95,13 +119,15 @@ export function lawBook(campaignId: string, links: readonly BookLink[] = worldLi
         const view = standing(rulerId, factionId);
         return { enemy: view.open === "enemy", partyKnows: view.partyKnows };
       },
+      holder: options.atLarge ? undefined : (at) => holderOf(at, options.party === true),
       secrets: !options.party,
     });
     if (!found || !options.party) return found;
     const heard = (id: string) => factions.get(id)?.hidden === false;
-    return found.partyKnows && heard(factionId) && (!found.rulerId || heard(found.rulerId)) ? found : null;
+    const rulers = [found.rulerId, found.overRuler ?? ""].filter(Boolean);
+    return found.partyKnows && heard(factionId) && rulers.every(heard) ? found : null;
   };
-  return { standing, outlawry, openRuler, lands: (factionId) => landsNamed(laws, factionId) };
+  return { standing, outlawry, openRuler, garrison, lands: (factionId) => landsNamed(laws, factionId) };
 }
 
 // The same book as the party knows it, for the words a player reads: an
@@ -184,7 +210,7 @@ export function lawFor(campaignId: string, companion: Reporter): Faction | null 
     {
       values: companion.values,
       enemies: book?.standing(own, ruler.faction.id).acts === "enemy" ? [ruler.faction.id] : [],
-      outlawed: book?.outlawry(own, place.id, { marker: place.id === current?.id })?.status === "outlawed",
+      outlawed: book?.outlawry(own, place.id, { marker: place.id === current?.id, atLarge: true })?.status === "outlawed",
     },
   );
   return refused ? null : ruler.faction;

@@ -145,9 +145,12 @@ export function changePlace(campaignId: string, request: PlaceChangeRequest): Pl
     return { record, news: null, changed: false, standing: [] };
   }
   // Whose the place was before this: read before the change is written.
-  const ruler = lawBook(campaignId).openRuler(location.id);
+  const book = lawBook(campaignId);
+  const ruler = book.openRuler(location.id);
   const owner = placeOwner(record.state, record.history, ruler);
-  const foe = warOf(checked.change.kind, faction, owner);
+  // Held for the one they serve: nothing was taken from anybody.
+  const garrisoned = checked.change.kind === "held" && Boolean(faction.id && owner?.id && book.garrison(faction.id, owner.id));
+  const foe = garrisoned ? null : warOf(checked.change.kind, faction, owner);
   const ended = warEnds(campaignId, location.name, checked.change.kind, faction, foe, checked.change.when);
   const next = applyPlaceChange(record.state, record.history, { ...checked.change, ...(foe ? { against: foe } : {}), endedTies: ended.endedTies });
   savePlaceRecord(campaignId, location.id, next.state, next.history);
@@ -161,7 +164,11 @@ export function changePlace(campaignId: string, request: PlaceChangeRequest): Pl
     news: true,
   });
   const campaign = cause && byTheParty(cause) ? getCampaignById(campaignId) : null;
-  const standing = campaign && cause ? creditPlaceChange(campaign, { place: location.name, before: record.state, history: record.history, change: checked.change, cause, ruler }) : [];
+  // A garrison set or sent home is between the ruler and its own people: the
+  // ruler neither lost the town to them nor won it back from them.
+  const holder = checked.change.kind === "held" ? faction.id : checked.change.kind === null && record.state?.kind === "held" ? record.state.factionId : "";
+  const garrisonOf = Boolean(holder && ruler && book.garrison(holder, ruler.id));
+  const standing = campaign && cause ? creditPlaceChange(campaign, { place: location.name, before: record.state, history: record.history, change: checked.change, cause, ruler: garrisonOf ? null : ruler }) : [];
   announce(campaignId);
   if (ended.endedTies.length) tiesMoved(campaignId);
   return { record: getPlaceRecord(campaignId, location.id)!, news, changed: true, standing: [...standing, ...ended.said] };
