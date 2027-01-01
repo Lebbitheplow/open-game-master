@@ -150,7 +150,7 @@ const SPOKEN = /["“„«»「『][^"“”„«»「」『』]{2,}["”“»«
 const SPOKEN_WORDS = 6;
 // What a person running the table speaks of in English and a story told of
 // other people does not: themselves, the player, the game.
-const TABLE_WORDS = /\b(?:I|I['\u2019]\w+|me|my|you|your|yours|we|us|our|rolls?|check|save|DC|levels?|rules?|spells?|sheets?|slots?|action|players?|characters?|party lead|record|table|XP|hit points|scene)\b/i;
+const TABLE_WORDS = /\b(?:I|I['\u2019]\w+|me|my|you|your|yours|we|us|our|rolls?|check|save|DC|levels?|rules?|spells?|sheets?|slots?|action|players?|characters?|party lead|record|table|XP|hit (?:points|dice)|scene|(?:short|long) rests?|(?:dis)?advantage|concentration|proficiency|cantrips?|saving throws?|armou?r class|speed of \d+|bonus|once per|lasts (?:up to|for)|(?:ends|counts|applies|stacks?) (?:once|when|only|on|until|as))\b/i;
 
 function tellsStory(paragraph: string, english: boolean): boolean {
   if (LISTED.test(paragraph)) {

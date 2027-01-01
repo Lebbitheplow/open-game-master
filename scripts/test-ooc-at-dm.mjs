@@ -406,6 +406,10 @@ await test("Of a reply that also told the players' open moves, the table reads t
 await test("An answer in several paragraphs or a list stays whole, and so does one that quotes a rule's name or a word.", () => {
   const two = "Yes, a short rest gives Second Wind back.\n\nYou can also spend hit dice while you are at it.";
   assert.equal(answerAlone(two, true), two);
+  // A paragraph that only states a rule names nobody at the table.
+  for (const rule of ["Guidance lasts up to a minute and ends once it is used.", "Advantage and disadvantage cancel out, however many of each there are.", "A grappled creature has a speed of 0 and nothing more.", "Long rests restore everything; short rests give back hit dice."]) {
+    assert.equal(answerAlone(`Yes, that works.\n\n${rule}`, true), `Yes, that works.\n\n${rule}`, rule);
+  }
   const list = "Three ways over the wall:\n\n- the rope Fen left\n- the gate, if somebody has the key\n\nEach needs its own check when you act.";
   assert.equal(answerAlone(list, true), list);
   const word = "The word \"lunge\" is only flavour.\n\nFor the rule you want \"Ready\", on your own turn.";
