@@ -1247,7 +1247,7 @@
     "components/ui/Book.tsx#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/ui/ContentPick.tsx#str-eq": [["key",6,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/ui/DateTimePicker.tsx#str-list": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
-    "components/ui/GuidedTour.tsx#str-eq": [["key",4,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "components/ui/GuidedTour.tsx#str-eq": [["key",5,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/ui/ImageLightbox.tsx#re-word": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/ui/ImageLightbox.tsx#toLowerCase": [["key",1,"file extension"]],
     "components/ui/InfoDialog.tsx#str-eq": [["key",3,"UI: ids, fixed choices, DOM and keyboard names, stored values"],["english-source",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
