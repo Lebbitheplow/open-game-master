@@ -11,6 +11,7 @@
 // own refusals (can-act, the cast guard's rules, the reaction budget).
 //
 // Pure; scripts/test-hand-engine.mjs drives it.
+import { withAbilityGlyph } from "@/lib/battlemap/ability-glyphs";
 import { heldSituational, SITUATIONAL_AC } from "@/lib/srd/situational-bonus";
 import { petRef } from "@/lib/battlemap/pet-ref";
 import { zoneFeetKey } from "@/lib/battlemap/zone-feet";
@@ -709,7 +710,8 @@ export function reactionCards(
   cards.push(...wardCards(sheet, turn, hits, t));
   // The move a Glamour bard's mantle lends (hand-feature-doors.ts).
   cards.push(...mantleStrideCards(sheet, turn, t));
-  return formOnly ? cards.filter((card) => card.intent?.card !== "reaction" || card.id === "reaction:commanders-strike" || card.id === "reaction:mantle-of-inspiration") : cards;
+  const visible = formOnly ? cards.filter((card) => card.intent?.card !== "reaction" || card.id === "reaction:commanders-strike" || card.id === "reaction:mantle-of-inspiration") : cards;
+  return visible.map((card) => withAbilityGlyph(card, t));
 }
 
 // A save made against a creature on Intelligence, Wisdom or Charisma, the one

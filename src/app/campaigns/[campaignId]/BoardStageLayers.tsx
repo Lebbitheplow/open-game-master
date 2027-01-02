@@ -7,7 +7,7 @@ import type { StageToken } from "@/app/campaigns/[campaignId]/BoardStage";
 import type { PlayerMapView } from "@/lib/battlemap/view";
 import { HostSvgImage } from "@/components/ui/HostSvgImage";
 import { contentName } from "@/lib/content/names";
-import { iconCandidates } from "@/lib/icons";
+import { iconCandidates } from "@/lib/icon-files";
 import { useT } from "@/lib/locale";
 import { matchArmor } from "@/lib/srd/armor";
 import { matchWeapon } from "@/lib/srd/weapons";

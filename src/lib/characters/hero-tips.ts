@@ -219,7 +219,7 @@ function attackTip(card: HandCard, sheet: CharacterSheet, t: T = enT): HeroTip {
       detail: `${card.roll || t("{bonus} to hit", { bonus: formatModifier(card.toHit ?? 0) })}, ${damageOf(card)}`,
     }),
     note: sneak ? t("Sneak Attack: +{dice}d6 once a turn, when you have advantage or an ally is beside the target", { dice: riders.sneakAttackDice }) : "",
-    icon: card.icon,
+    icon: cardIcon(card),
   };
 }
 
@@ -296,7 +296,7 @@ function featureTip(found: { card: HandCard; uses: number; recharge: "short" | "
     kind: "feature",
     text: card.dice ? t("{use}: {detail}", { use, detail: card.dice }) : use,
     note: usesLine(found.uses, found.recharge, t),
-    icon: card.icon,
+    icon: cardIcon(card),
   };
 }
 

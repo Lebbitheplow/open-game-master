@@ -38,6 +38,7 @@ import { holdsFeature } from "@/lib/srd/trait-rules";
 import {
   CHOSEN_CREATURES,
   costGate,
+  featureArtKey,
   gated,
   primaryClass,
   standingGate,
@@ -55,7 +56,6 @@ import { mrCardGate } from "@/lib/battlemap/mt-mr-hand";
 import { textKey } from "@/lib/language/text-logic";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 import { DISARMED, freeSpendKey } from "@/lib/srd/genre-b-steampunk-attacks";
-import { iconPath, isPainted } from "@/lib/icons";
 import { inFightOf } from "@/lib/battlemap/hand-counters";
 import { TRIGGERED_COUNTERS } from "@/lib/srd/trigger-table";
 import { dealtByTrigger } from "@/lib/battlemap/hand-react-triggers";
@@ -381,9 +381,7 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
       ...(counter ? { description: resourceGuidance(counter.id, locale) ?? counter.guidance } : {}),
       resource: counter && state && left !== null ? t("Uses {left}/{max}", { left, max: state.max }) : state && left !== null ? `${poolLabel(pool!.id)} ${left}/${state.max}` : "",
       condition: lines.condition,
-      // A shared pool's option with no painting of its own wears the pool's, as
-      // its option card did (hand-options.ts).
-      icon: { kind: "feature", key: pool && !isPainted(iconPath("feature", spend.name)) && isPainted(iconPath("feature", resourceName(pool.id))) ? resourceName(pool.id) : spend.name, family: `class-${primaryClass(sheet)}` },
+      icon: { kind: "feature", key: featureArtKey(spend.name, pool?.id), family: `class-${primaryClass(sheet)}` },
       target: aim.target,
       toHit: null,
       damage: null,

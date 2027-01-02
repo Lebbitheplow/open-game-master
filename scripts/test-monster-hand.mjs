@@ -155,6 +155,8 @@ test("the hand holds one card per attack, one per ability, and Flee, with the en
   assert.deepEqual(biteCard.intent, { card: "monster", enemyId: "e1", action: "attack", attackName: "Bite" });
   const breath = cards[3];
   assert.equal(breath.type, "spell");
+  assert.equal(breath.glyph, "fire");
+  assert.equal(breath.targetWords, undefined);
   assert.equal(breath.dice, "4d6 fire");
   assert.equal(breath.roll, "DEX save DC 12");
   assert.deepEqual(breath.save, { ability: "DEX", dc: 12 });
@@ -164,6 +166,9 @@ test("the hand holds one card per attack, one per ability, and Flee, with the en
   assert.equal(fear.type, "control");
   assert.equal(fear.dice, "frightened");
   assert.equal(fear.condition, "frightened");
+  assert.equal(fear.glyph, "fear");
+  const slow = deriveMonsterHand({ ...drake, actions: enemyActionsView(encounter(), enemy({ stats: { ...enemy().stats, specials: [{ name: "Slowing Breath", recharge: 5, save: "con", dc: 11 }] } })) }).find((card) => card.name === "Slowing Breath");
+  assert.equal(slow.glyph, "debuff", "a save with no damage and no condition still hinders");
   assert.match(fear.rules, /Lasts 10 rounds/);
   const flee = cards[5];
   assert.equal(flee.type, "basic");
@@ -378,6 +383,7 @@ test("the legendary cards come only from a host that offers them, and each plays
   const [detect, tail, wing] = cards.filter((card) => card.cost === "legendary");
   assert.deepEqual([detect.name, tail.name, wing.name], ["Detect", "Tail Attack", "Wing Attack"]);
   assert.equal(cards.at(-1).name, "Flee", "Flee stays last");
+  assert.equal(detect.glyph, "detection", "Detect looks for hidden things; it is no spell");
   // Detect: the spend alone, no target; the server rolls the check.
   assert.equal(detect.target, "none");
   assert.deepEqual(monsterCalls(detect, []), [{ name: "legendary_action", args: { enemyId: "e1", action: "Detect" } }]);

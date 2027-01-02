@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Calculator, Columns3, Loader2, MessageCircleQuestion, Search } from "lucide-react";
 import type { IconKind } from "@/lib/icons";
 import { GameIcon } from "@/components/ui/GameIcon";
+import { abilityIcon } from "@/lib/battlemap/ability-glyphs";
 import { spellGlyphIcon } from "@/lib/battlemap/spell-glyph-table";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
@@ -152,6 +153,7 @@ function ResultIcon({ kind, name, data }: { kind: Kind; name: string; data?: Rec
     );
   }
   const own = REFERENCE_ICON_KIND[kind];
+  if (own === "feat") return <GameIcon icon={abilityIcon(own, name, data?.actions)} size="size-8" />;
   return (
     <span className="relative inline-flex size-8 shrink-0">
       <GameIcon icon={{ kind: "glyph", key: categoryGlyph(kind) }} size="size-8" />

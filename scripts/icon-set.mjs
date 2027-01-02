@@ -1,15 +1,5 @@
-// The catalogue of icons: one painted picture per thing a card, a sheet, a
-// picker or a log line can name (docs/visual-overhaul-plan.md 8b.2).
-//
-// Every entry is keyed the way the app looks things up: a spell by its slug,
-// an item by its slug, a class feature by its name, an option by its id, a
-// condition by its id, a basic action by its id. Families give every kind a
-// fallback so a homebrew spell still gets its school's icon.
-//
-// The sources are the app's own data: the SRD spell manifest, the SRD weapon
-// and armour tables, the class feature table, the option table, the condition
-// glyph table, and the content pack (data/content/open5e.sqlite) for
-// adventuring gear, SRD magic items and feats when it is installed.
+// Painted icons, class emblems and UI glyphs. Spells and special abilities
+// share the effect glyphs in src/lib/battlemap and have no per-name art.
 //
 // Consumed by scripts/generate-icons.mjs. `buildIconList()` reads data and
 // returns the list; the prompt assembly is pure.
@@ -44,7 +34,6 @@ const SCHOOL_HINT = {
   necromancy: "in sickly green and black tones",
   transmutation: "in amber tones",
 };
-const LEVEL_WORD = ["a cantrip", "a first level spell", "a second level spell", "a third level spell", "a fourth level spell", "a fifth level spell", "a sixth level spell", "a seventh level spell", "an eighth level spell", "a ninth level spell"];
 
 const CLASS_TONE = {
   artificer: "brass, gears and arcane blue", barbarian: "red rage and iron", bard: "gold and music", cleric: "holy gold and white",
@@ -192,26 +181,9 @@ function glyphEntry(group, key, label, subject, extra = {}) {
   return { ...entry(group, key, label, subject, extra), prompt: `${subject}, ${GLYPH_STYLE}`, negative: GLYPH_NEGATIVE, model: "qwen" };
 }
 
-// The spell paintings a class feature still wears (src/lib/icons.ts
-// ICON_ALIASES entries whose kind is "spell").
-export const SPELL_PAINTINGS_WORN = new Set(["arms-of-hadar", "clairvoyance", "command", "cure-wounds", "daylight", "disguise-self", "enthrall", "fear", "fog-cloud", "guiding-bolt", "heroes-feast", "invisibility", "jump", "knock", "minor-illusion", "modify-memory", "protection-from-energy", "protection-from-evil-and-good", "shield", "summon-draconic-spirit", "warding-bond"]);
-
 export async function buildIconList() {
   const list = [];
 
-  // Spells: the SRD manifest, keyed by the slug of the SRD name. A spell is
-  // drawn as its glyph everywhere (src/lib/battlemap/spell-glyph-logic.ts), so
-  // only the paintings a class feature still wears through ICON_ALIASES in
-  // src/lib/icons.ts are kept and painted; scripts/test-icons.mjs holds this
-  // list to those aliases. The other 508 were retired after 0.35.0.
-  const rawSpells = readJson("src/lib/srd/manifest/spells.json");
-  const spells = Array.isArray(rawSpells) ? rawSpells : rawSpells.spells || Object.values(rawSpells);
-  for (const s of spells) {
-    const level = Number(s.l) || 0;
-    const school = String(s.s || "").toLowerCase();
-    const painting = entry("spell", s.n, s.n, `a symbolic icon representing the fantasy spell ${s.n}, ${LEVEL_WORD[level] || "a spell"} of ${school}, ${SCHOOL_HINT[school] || "in arcane colours"}, pure imagery of what the spell does, a wordless pictogram`, { school, level });
-    if (SPELL_PAINTINGS_WORN.has(painting.id.slice("spell-".length))) list.push(painting);
-  }
   for (const [school, hint] of Object.entries(SCHOOL_HINT)) {
     list.push(entry("family", `spell-${school}`, `${school} spell`, `a symbol of ${school} magic, ${hint}`));
   }
@@ -228,7 +200,7 @@ export async function buildIconList() {
     list.push(entry("item", a.name, a.name, `${name.toLowerCase()}, ${ITEM_KIND_HINT.armor}`, { kind: "armor" }));
   }
 
-  // Adventuring gear, SRD magic items and feats from the content pack.
+  // Adventuring gear, SRD magic items from the content pack.
   const dbPath = path.join(ROOT, "data", "content", "open5e.sqlite");
   // Named paintings ship even without a local content pack. Never render
   // a second version from a pack row when rebuilding the catalogue.
@@ -251,27 +223,14 @@ export async function buildIconList() {
       const rarity = it.rarity && it.rarity !== "" ? `${it.rarity} rarity` : "";
       list.push(entry("item", it.slug, it.name, `${it.name.toLowerCase()}, ${ITEM_KIND_HINT[it.kind] || ITEM_KIND_HINT.gear}${rarity ? `, ${rarity}` : ""}`, { kind: it.kind, category: it.category, rarity: it.rarity }));
     }
-    const feats = db.prepare("select slug, name from feats where document_slug in ('wotc-srd', 'a5e', 'kp') order by name limit 60").all();
-    for (const f of feats) {
-      list.push(entry("feat", f.slug, f.name, `a symbolic icon representing the heroic feat ${f.name}, a symbol of the talent, warm gold and steel, a wordless pictogram`));
-    }
     db.close();
   }
   for (const [kind, hint] of Object.entries(ITEM_KIND_HINT)) {
     list.push(entry("family", `item-${kind}`, `${kind.replace("_", " ")}`, `a symbol of ${hint}`));
   }
 
-  // Class features, every class and level, once per unique name.
   const features = readJson("src/lib/srd/class-features.json");
-  const seen = new Set();
-  for (const [classId, klass] of Object.entries(features.classes)) {
-    for (const names of Object.values(klass.levels)) {
-      for (const name of names) {
-        if (seen.has(name)) continue;
-        seen.add(name);
-        list.push(entry("feature", name, name, `a symbolic icon representing the ${classId} class ability ${name}, ${CLASS_TONE[classId] || "steel and gold"}, a wordless pictogram, pure imagery of what it does`, { classId }));
-      }
-    }
+  for (const classId of Object.keys(features.classes)) {
     list.push(entry("family", `class-${classId}`, classId, `the emblem of the ${classId} class, ${CLASS_TONE[classId] || "steel and gold"}`));
   }
 
@@ -281,98 +240,12 @@ export async function buildIconList() {
   list.push(entry("family", "class-marshal", "marshal", "the emblem of the marshal class, a war banner over crossed longswords, steel and crimson with gold"));
   list.push(entry("family", "class-mechanist", "mechanist", "the emblem of the mechanist class, interlocking brass gears around a wrench, brass and arcane blue"));
 
-  // Genre classes (src/lib/classes/*.json): six settings, six classes each,
-  // with their own feature tables. Same treatment as the SRD classes so a
-  // netrunner's card carries a painted icon like a wizard's.
   for (const genre of Object.keys(GENRE_TONE)) {
     const klasses = readJson(`src/lib/classes/${genre}.json`).classes;
-    const tables = readJson(`src/lib/classes/${genre}-features.json`).classes;
     for (const klass of klasses) {
       const tone = GENRE_TONE[genre];
-      for (const level of Object.values(tables[klass.id]?.levels || {})) {
-        for (const feature of level) {
-          if (seen.has(feature.n)) continue;
-          seen.add(feature.n);
-          list.push(entry("feature", feature.n, feature.n, `a symbolic icon representing the ${klass.name.toLowerCase()} ability ${feature.n}, ${tone}, a wordless pictogram, pure imagery of what it does`, { classId: klass.id, genre }));
-        }
-      }
       list.push(entry("family", `class-${klass.id}`, klass.name, `the emblem of the ${klass.name.toLowerCase()}, a ${GENRE_WORD[genre]} character class, ${tone}`, { genre }));
     }
-  }
-
-  // Combat cards: the Hand deals a card by the name of every class counter
-  // (src/lib/srd/class-resources.ts) and every subclass spend and reaction
-  // the authored layer resolves (src/lib/srd/authored-effects.ts), and asks
-  // a few reactions by name (src/lib/battlemap/hand-react.ts). Most are
-  // subclass features the table above never names, so without these a card
-  // fell back to its class's emblem, or for a reaction showed nothing. The
-  // subclass's own line on the feature says what to paint.
-  register("./lib/register-alias.mjs", import.meta.url);
-  const { RESOURCE_DEFS } = await import("../src/lib/srd/class-resources.ts");
-  const { AUTHORED_TABLE } = await import("../src/lib/srd/authored-effects.ts");
-  const { iconPath } = await import("../src/lib/icons.ts");
-  const told = new Map();
-  for (const [classId, subclasses] of Object.entries(readJson("src/lib/srd/subclasses.json").classes)) {
-    for (const subclass of subclasses) {
-      for (const level of Object.values(subclass.levels || {})) {
-        for (const feature of level) {
-          if (!told.has(feature.n.toLowerCase())) told.set(feature.n.toLowerCase(), { classId, does: feature.d || "" });
-        }
-      }
-    }
-  }
-  // An invocation the Hand deals as a card (One with Shadows) is a warlock's,
-  // and its line in the option table says what to paint. Without this it was
-  // painted as a classless hero's ability in steel and gold.
-  for (const option of readJson("src/lib/srd/options.json").options) {
-    if (option.k === "invocation" && !told.has(option.n.toLowerCase())) told.set(option.n.toLowerCase(), { classId: "warlock", does: option.d });
-  }
-  const genreOf = new Map();
-  for (const genre of Object.keys(GENRE_TONE)) {
-    for (const klass of readJson(`src/lib/classes/${genre}.json`).classes) genreOf.set(klass.id, genre);
-  }
-  const cardNames = new Map();
-  const deal = (name, classId) => {
-    if (!cardNames.has(name)) cardNames.set(name, classId);
-  };
-  for (const def of RESOURCE_DEFS) {
-    if (def.passive || def.into || def.id === "ki" || def.id === "sub_superiority_dice" || def.effect.kind === "recover_slots") continue;
-    // An innate spell counter is named for its spell, painted as a spell.
-    if (spells.some((s) => s.n.toLowerCase() === def.displayName.toLowerCase())) continue;
-    deal(def.displayName, def.classIds?.[0] ?? def.grantedBy?.[0] ?? null);
-  }
-  for (const [key, entry] of Object.entries(AUTHORED_TABLE)) {
-    const classId = key.split("::")[0];
-    for (const spend of entry.spends ?? []) {
-      if (spend.fight !== "out" && spend.does.kind !== "choose") deal(spend.name, classId);
-    }
-    for (const reaction of entry.reactions ?? []) deal(reaction.name, classId);
-  }
-  for (const [name, classId] of [["Flurry of Blows", "monk"], ["Uncanny Dodge", "rogue"], ["Deflect Missiles", "monk"], ["Slow Fall", "monk"], ["Cutting Words", "bard"], ["Protection", "fighter"]]) {
-    deal(name, classId);
-  }
-  for (const [name, dealtBy] of cardNames) {
-    const slug = slugify(name);
-    // Seen already, or lent a painting on purpose (src/lib/icons.ts aliases).
-    if (seen.has(name) || list.some((e) => e.id === `feature-${slug}`)) continue;
-    if (iconPath("feature", name) !== `/assets/icons/feature/${slug}.webp`) continue;
-    seen.add(name);
-    const lore = told.get(name.toLowerCase());
-    const classId = dealtBy ?? lore?.classId ?? null;
-    const tone = CLASS_TONE[classId] || GENRE_TONE[genreOf.get(classId)] || "steel and gold";
-    // What it does, without the bookkeeping (uses, rests, bonuses) that
-    // gives the model nothing to paint.
-    const does = (lore?.does ?? "")
-      .split(/(?<=\.)\s/)[0]
-      .replace(/\.$/, "")
-      .split(", ")
-      .filter((part) => !/\b(rest|times|proficiency|modifier|once|per|bonus action|reaction)\b/i.test(part))
-      .join(", ")
-      .toLowerCase();
-    const subject = does
-      ? `a symbolic icon representing a ${genreOf.has(classId) ? classId.replace(/_/g, " ") : classId || "hero"}'s ability that does this: ${does}, ${tone}, a wordless pictogram, pure imagery of what it does`
-      : `a symbolic icon representing the ${classId || "hero"} class ability ${name}, ${tone}, a wordless pictogram, pure imagery of what it does`;
-    list.push(entry("feature", name, name, subject, { classId, ...(genreOf.has(classId) ? { genre: genreOf.get(classId) } : {}) }));
   }
 
   // Sheet, log and picker glyphs: skills, abilities, coins, dice, rests,
@@ -405,16 +278,6 @@ export async function buildIconList() {
     const id = rawId.replace(/_/g, "-");
     const what = layer === "sting" ? `the sound of ${label.toLowerCase()}, a single dramatic moment` : `${label.toLowerCase()}, a place or a mood`;
     list.push(entry("glyph", `cue-${id}`, label, `a symbolic icon evoking ${what}, painted in muted tones`, { layer }));
-  }
-
-  // Options: invocations, maneuvers, metamagic, boons, infusions, runes, disciplines.
-  const options = readJson("src/lib/srd/options.json");
-  for (const o of options.options) {
-    const kind = options.kinds[o.k];
-    list.push(entry("option", `${o.k}-${o.n}`, o.n, `a symbolic icon representing the ${kind?.label?.toLowerCase() || o.k} ${o.n}, a wordless pictogram, pure imagery of what it does`, { kind: o.k }));
-  }
-  for (const [k, kind] of Object.entries(options.kinds)) {
-    list.push(entry("family", `option-${k}`, kind.label, `a symbol of ${kind.label.toLowerCase()}s`));
   }
 
   // Conditions and basic actions.

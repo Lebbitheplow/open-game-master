@@ -166,6 +166,7 @@ export function SheetSections({
       {sheet.features?.length ? (
         <SheetPanel title={t("Features and traits")}>
           <FeatureChips
+            holder={sheet}
             features={sheet.features}
             classId={sheet.class}
             subclass={sheet.subclass}
@@ -178,7 +179,7 @@ export function SheetSections({
       {sheet.feats.length || onExtraFeats ? (
         <SheetPanel title={t("Feats")}>
           {sheet.feats.length ? (
-            <FeatChips feats={sheet.feats} extraFeats={sheet.extraFeats} classId={sheet.class} subclass={sheet.subclass} />
+            <FeatChips holder={sheet} feats={sheet.feats} extraFeats={sheet.extraFeats} classId={sheet.class} subclass={sheet.subclass} />
           ) : (
             <p className="text-xs text-stone-500">{t("No feats yet. A level's improvement can be one.")}</p>
           )}

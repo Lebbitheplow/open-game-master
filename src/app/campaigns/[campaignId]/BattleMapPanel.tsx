@@ -101,7 +101,7 @@ import { BoardCameraControls, BoardKeyStrip, BoardOrderDialog, BoardOrderStrip, 
 import type { StageToken } from "@/app/campaigns/[campaignId]/BoardStage";
 import { TakenOutStrip, TakeOutButton, useTakeOut, type Combatant } from "@/app/campaigns/[campaignId]/TakeOutOfFight";
 import type { TokenIntent } from "@/lib/battlemap/intent";
-import { familyIconPath } from "@/lib/icons";
+import { familyIconPath } from "@/lib/icon-files";
 import { TabletopOrder } from "@/app/campaigns/[campaignId]/CinematicParts";
 import { AddonBoardView, postTo, useAnchor } from "@/app/campaigns/[campaignId]/AddonBoardView";
 import { AddonViewSwitch, boardViewKey, useBoardView, useBoardViewOptions } from "@/app/campaigns/[campaignId]/AddonViewSwitch";
@@ -290,7 +290,7 @@ export function BattleMapPanel({
       const sheet = sheetsById.get(refId);
       return [sheet && sheetFormFace(sheet, genre) ? null : sheet?.portrait?.url, faces.get(refId), sheet ? familyIconPath(`class-${sheet.class}`) : null];
     },
-    [sheetsById, faces],
+    [sheetsById, faces, genre],
   );
   const faceOfToken = useCallback((token: StageToken) => faceOfRef(token.refId), [faceOfRef]);
   // The mount under a figure, for its plate: an enemy's or a steed's face by

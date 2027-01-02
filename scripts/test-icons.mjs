@@ -12,7 +12,9 @@ import { register } from "node:module";
 register("./lib/register-alias.mjs", import.meta.url);
 
 const { iconSlug, iconPath, familyIconPath, iconCandidates } = await import("../src/lib/icons.ts");
-const { slugify, SPELL_PAINTINGS_WORN } = await import("./icon-set.mjs");
+const { ABILITY_EFFECTS, SPELL_GLYPHS, spellGlyphSrc, spellGlyphLabel } = await import("../src/lib/battlemap/spell-glyph-logic.ts");
+const { actionGlyph, abilityIcon, withAbilityGlyph } = await import("../src/lib/battlemap/ability-glyphs.ts");
+const { slugify } = await import("./icon-set.mjs");
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ICONS = path.join(ROOT, "public", "assets", "icons");
@@ -37,7 +39,7 @@ test("the library slugs a name exactly as the catalogue does", () => {
 });
 
 test("paths are root relative and the fallback chain is own icon, then family", () => {
-  assert.equal(iconPath("spell", "Magic Missile"), "/assets/icons/spell/magic-missile.webp");
+  assert.equal(iconPath("spell", "Magic Missile"), "/assets/icons/glyph/spell-force.webp");
   assert.equal(familyIconPath("spell-evocation"), "/assets/icons/family/spell-evocation.webp");
   assert.deepEqual(iconCandidates({ kind: "item", key: "Chain Mail", family: "item-armor" }), [
     "/assets/icons/inventory/armor-chain-mail.webp",
@@ -49,8 +51,8 @@ test("paths are root relative and the fallback chain is own icon, then family", 
   assert.deepEqual(iconCandidates({ kind: "item", key: "Rope, hempen (50 feet)", family: "item-gear" }), [
     "/assets/icons/family/item-gear.webp",
   ]);
-  assert.deepEqual(iconCandidates({ kind: "feat", key: "Athletic" }), ["/assets/icons/feat/athletic.webp"]);
-  assert.deepEqual(iconCandidates({ kind: "feat", key: "Alert" }), [], "no painting, no family: nothing is asked for");
+  assert.deepEqual(iconCandidates({ kind: "feat", key: "Athletic" }), ["/assets/icons/glyph/ability-move.webp"]);
+  assert.deepEqual(iconCandidates({ kind: "feat", key: "Alert" }), ["/assets/icons/glyph/spell-detection.webp"]);
 });
 
 test("the glyph a page's header names ships in public/", () => {
@@ -126,27 +128,105 @@ if (existsSync(path.join(ICONS, "manifest.json"))) {
   });
 }
 
-// A spell is drawn as its glyph everywhere (spell-glyph-logic.ts), so the
-// per-spell paintings were retired after 0.35.0; only the ones a class
-// feature still wears through ICON_ALIASES stay. The generator's list, the
-// folder, the manifest and the painted index all name exactly those, so a
-// new alias to a spell painting fails here until its file is kept, and a
-// generator run never paints the retired ones back.
-test("the spell paintings kept are exactly the ones a class feature wears", () => {
-  const source = readFileSync(path.join(ROOT, "src", "lib", "icons.ts"), "utf8");
-  const worn = [...source.matchAll(/\{ kind: "spell", slug: "([a-z0-9-]+)" \}/g)].map((match) => match[1]).sort();
-  assert.ok(worn.length > 0, "icons.ts has spell aliases to read");
-  assert.deepEqual([...SPELL_PAINTINGS_WORN].sort(), [...new Set(worn)], "icon-set.mjs SPELL_PAINTINGS_WORN matches the spell aliases in icons.ts");
-  const files = readdirSync(path.join(ICONS, "spell")).map((file) => file.replace(/\.webp$/, "")).sort();
-  assert.deepEqual(files, [...SPELL_PAINTINGS_WORN].sort(), "public/assets/icons/spell holds the worn paintings and nothing else");
-  const manifest = JSON.parse(readFileSync(path.join(ICONS, "manifest.json"), "utf8"));
-  const listed = manifest.icons.filter((icon) => icon.group === "spell").map((icon) => icon.src.split("/").pop().replace(/\.webp$/, "")).sort();
-  assert.deepEqual(listed, files, "the manifest lists the same spell paintings");
-  const painted = JSON.parse(readFileSync(path.join(ROOT, "src", "lib", "painted-icons.json"), "utf8"));
-  assert.deepEqual([...painted.spell].sort(), files, "painted-icons.json lists the same spell paintings");
-  // A spell with no painting asks for none: its card falls to the school.
-  assert.deepEqual(iconCandidates({ kind: "spell", key: "Magic Missile", family: "spell-evocation" }), ["/assets/icons/family/spell-evocation.webp"]);
-  assert.deepEqual(iconCandidates({ kind: "feature", key: "Chef's Treats" }), ["/assets/icons/spell/heroes-feast.webp"]);
+test("retired spell and ability paintings stay out of the app and its indexes", () => {
+  const manifest = JSON.parse(readFileSync(path.join(ICONS, "manifest.json")));
+  const painted = JSON.parse(readFileSync(path.join(ROOT, "src/lib/painted-icons.json")));
+  for (const group of ["feat", "feature", "option", "spell"]) {
+    const dir = path.join(ICONS, group);
+    if (existsSync(dir)) assert.deepEqual(readdirSync(dir), []);
+    assert.ok(!manifest.icons.some((icon) => icon.group === group));
+    assert.ok(!(group in painted));
+  }
+  assert.deepEqual(iconCandidates({ kind: "spell", key: "Magic Missile", family: "spell-evocation" }), ["/assets/icons/glyph/spell-force.webp"]);
+  assert.deepEqual(iconCandidates({ kind: "feature", key: "Chef's Treats" }), ["/assets/icons/glyph/spell-guard.webp"]);
+  assert.equal(iconPath("feature", "Second Wind"), iconPath("spell", "Cure Wounds"));
+  assert.equal(iconPath("option", "Maneuver: Trip Attack"), iconPath("feature", "Trip Attack"));
+});
+
+test("a name nobody listed keeps its class emblem or a feat's own glyph, never a question mark", () => {
+  const emblem = "/assets/icons/family/class-cleric.webp";
+  assert.deepEqual(iconCandidates({ kind: "feature", key: "A Gift From the Story", family: "class-cleric" }), [emblem]);
+  assert.deepEqual(iconCandidates(abilityIcon("feature", "A Gift From the Story", [], "class-cleric")), [emblem]);
+  assert.deepEqual(iconCandidates(abilityIcon("feature", "A Gift From the Story", [{ steps: [] }], "class-cleric")), [emblem], "an action still being written");
+  assert.equal(iconPath("feat", "An unwritten feat"), "/assets/icons/glyph/rest-inspiration.webp");
+  assert.ok(existsSync(path.join(ROOT, "public", iconPath("feat", "An unwritten feat"))));
+  assert.equal(iconPath("feature", "An unwritten feature"), iconPath("glyph", "spell-unknown"));
+  const card = { icon: { kind: "feature", key: "A Gift From the Story", family: "class-cleric" } };
+  assert.equal(withAbilityGlyph(card, (s) => s).glyph, undefined, "its card keeps the emblem too");
+  assert.equal(withAbilityGlyph({ ...card, glyph: "unknown" }, (s) => s).glyph, undefined);
+});
+
+test("an icon kept from an older version, by name or by the old file's own id, still draws a picture", () => {
+  for (const [kind, key] of [["feature", "sneak-attack"], ["feature", "Sneak Attack"], ["option", "maneuver-trip-attack"], ["feat", "athletic"], ["spell", "fireball"], ["spell", "heroes-feast"], ["family", "option-maneuver"]]) {
+    const [src] = iconCandidates({ kind, key });
+    assert.ok(src?.startsWith("/assets/icons/glyph/"), `${kind}/${key}: ${src}`);
+    assert.ok(existsSync(path.join(ROOT, "public", src)), src);
+    assert.notEqual(src, iconPath("glyph", "spell-unknown"), `${kind}/${key}`);
+  }
+});
+
+// What the SRD 5.1 text of each does, so a later sort of the table by eye
+// cannot quietly swap them.
+test("SRD abilities wear the glyph of what their text does", () => {
+  for (const [glyph, names] of Object.entries({
+    guard: ["Danger Sense", "Steel Will", "Aura of Courage", "Aura of Devotion", "Relentless Rage", "Divine Health", "Purity of Body", "Purity of Spirit", "Tranquility", "Mindless Rage", "Elusive", "Slippery Mind", "Fey Ancestry", "Countercharm", "Sculpt Spells", "Metamagic: Careful Spell", "Evasion", "Uncanny Dodge"],
+    move: ["Natural Explorer", "Land's Stride", "Fast Movement"],
+    stealth: ["Empty Body", "Hide in Plain Sight", "Vanish"],
+    detection: ["Feral Senses", "Divine Sense"],
+    buff: ["Feral Instinct", "Favored Enemy", "Foe Slayer", "Stroke of Luck", "Jack of All Trades", "Remarkable Athlete", "Primal Champion", "Overchannel", "Empowered Evocation", "Bardic Inspiration"],
+    heal: ["Survivor", "Lay on Hands", "Second Wind"],
+    recover: ["Superior Inspiration", "Sorcerous Restoration", "Arcane Recovery", "Natural Recovery"],
+    reroll: ["Indomitable"],
+    extra: ["Action Surge", "Extra Attack"],
+    transform: ["Wild Shape", "Circle Forms", "Archdruid"],
+    turn: ["Channel Divinity: Turn Undead", "Destroy Undead (CR 1/2)"],
+    knockdown: ["Open Hand Technique"],
+    choice: ["Draconic Ancestry"],
+  })) {
+    for (const name of names) assert.equal(iconPath("feature", name), spellGlyphSrc(glyph), name);
+  }
+});
+
+test("every published ability has a unique key, an accessible effect and a shipped glyph", () => {
+  const table = {};
+  for (const file of ["hand-glyph-table.json", "ability-glyph-table.json"]) {
+    const rows = JSON.parse(readFileSync(path.join(ROOT, "src/lib/battlemap", file)));
+    for (const [glyph, names] of Object.entries(rows)) (table[glyph] ??= []).push(...names);
+  }
+  const known = new Set([...SPELL_GLYPHS, ...Object.keys(ABILITY_EFFECTS)]);
+  const keys = new Set();
+  for (const [glyph, names] of Object.entries(table)) {
+    assert.ok(known.has(glyph) && spellGlyphLabel(glyph), glyph);
+    const src = spellGlyphSrc(glyph);
+    assert.ok(existsSync(path.join(ROOT, "public", src)), src);
+    for (const name of names) {
+      assert.ok(!keys.has(name), name);
+      keys.add(name);
+      assert.equal(iconPath("feature", name), src, name);
+      const bare = name.replace(/^(channel-divinity|maneuver|gadget|discipline|invocation|rune|infusion|metamagic|arcane-shot)-/, "");
+      if (bare !== name && !/^\d/.test(bare)) assert.equal(iconPath("feature", bare), src, name);
+    }
+  }
+  for (const glyph of Object.keys(ABILITY_EFFECTS)) assert.ok(table[glyph]?.length, glyph);
+  const { options, kinds } = JSON.parse(readFileSync(path.join(ROOT, "src/lib/srd/options.json")));
+  for (const kind of Object.keys(kinds)) assert.ok(keys.has(iconSlug(`option-${kind}`)), kind);
+  for (const { k, n } of options) assert.ok(keys.has(iconSlug(`${k}-${n}`)), n);
+});
+
+test("workshop steps override the published name on cards and chips", () => {
+  for (const [steps, glyph] of [
+    [[{ kind: "move", direction: "pull" }], "push"],
+    [[{ kind: "condition", condition: "prone" }], "knockdown"],
+    [[{ kind: "condition", condition: "frightened" }], "fear"],
+    [[{ kind: "damage", type: "acid" }], "acid"],
+    [[{ kind: "heal" }], "heal"],
+    [[{ kind: "temp_hp" }], "guard"],
+  ]) {
+    const icon = abilityIcon("feat", "Action Surge", [{ steps }]);
+    assert.deepEqual(iconCandidates(icon), [spellGlyphSrc(glyph)]);
+    const card = { icon: { kind: "feature", key: "Action Surge" }, glyph: actionGlyph(steps) };
+    assert.equal(withAbilityGlyph(card, (s) => s).glyph, glyph);
+  }
 });
 
 console.log(`icons: ${passed} checks passed`);

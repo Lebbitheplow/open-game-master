@@ -9,7 +9,7 @@
 // under data/icon-src (which git ignores).
 //
 //   node scripts/generate-icons.mjs --dry-run
-//   node scripts/generate-icons.mjs --only spell            (a group: spell, item, feature, option, condition, action, feat, family, glyph)
+//   node scripts/generate-icons.mjs --only item             (a group: item, condition, action, family, glyph)
 //   node scripts/generate-icons.mjs --only fireball,cure-wounds
 //   node scripts/generate-icons.mjs --reencode
 //   node scripts/generate-icons.mjs --sheet

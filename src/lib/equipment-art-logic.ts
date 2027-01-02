@@ -1,4 +1,4 @@
-import { iconSlug, iconPath, isPainted, type IconRef } from "@/lib/icons";
+import { iconSlug, iconPath, isPainted, type IconRef } from "@/lib/icon-files";
 import { withoutBonus } from "@/lib/srd/item-row";
 import equipmentArt from "./equipment-art.json";
 import equipmentAliases from "./equipment-art-aliases.json";

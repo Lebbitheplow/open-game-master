@@ -1,3 +1,4 @@
+import { monsterEffectGlyph } from "@/lib/battlemap/ability-glyphs";
 import { signed, type HandCard, type MonsterAbilityUse, type MonsterMove } from "@/lib/battlemap/hand-core";
 import type { PublicEnemyAbility, PublicEnemyActions, PublicEnemyAttack } from "@/lib/dm/enemy-actions-view";
 import { BASE, cardKey, saveWord, type MonsterHandEnemy } from "@/lib/battlemap/monster-hand-parts";
@@ -58,6 +59,7 @@ function attackCard(t: Translator, enemy: MonsterHandEnemy, actions: PublicEnemy
     rules: [swingsLine(t, attack.swings), attack.spellAttack ? t("A spell attack.") : ""].filter(Boolean).join(" "),
     condition: attack.onHit ?? "",
     icon: monsterAttackIcon(enemy.name, attack.name, Boolean(attack.spellAttack)),
+    ...(attack.spellAttack ? { glyph: monsterEffectGlyph(attack.type, attack.onHit) } : {}),
     target: "enemy",
     toHit: attack.toHit,
     damage: attack.damage || null,
@@ -104,6 +106,7 @@ function abilityCard(t: Translator, enemy: MonsterHandEnemy, actions: PublicEnem
     rules,
     resource: ability.resource,
     condition: ability.condition ?? "",
+    glyph: monsterEffectGlyph(ability.damageType, ability.condition, true),
     icon: { kind: "action", key: "cast" },
     target: "enemy",
     toHit: null,

@@ -14,7 +14,7 @@ import { canAct, type ActKind, type ActingEncounter, type CannotActReason } from
 import { translate } from "@/lib/messages-logic";
 import type { OrderEntry } from "@/lib/db/encounters";
 import type { IconRef } from "@/lib/icons";
-import type { SpellGlyph } from "@/lib/battlemap/spell-glyph-logic";
+import type { CardGlyph } from "@/lib/battlemap/spell-glyph-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { standingForReroll } from "@/lib/dm/save-reroll-logic";
 import { conditionBlocksReactions } from "@/lib/srd/condition-effects";
@@ -24,6 +24,11 @@ import type { HandArea } from "@/lib/battlemap/hand-area";
 // A type alone: the catalogue's stat blocks stay on the server.
 import type { SummonCatalogue } from "@/lib/srd/summon-spells";
 import { pluralOf } from "@/lib/messages-logic";
+
+// Use the sheet's canonical name even when a card only prints the option.
+export function featureArtKey(name: string, poolId?: string): string {
+  return poolId === "channel_divinity" ? `Channel Divinity: ${name}` : name;
+}
 
 // "legendary" and "lair" are the GM's monsters' Hand only: a legendary
 // creature's action at the end of another creature's turn, and the lair's own
@@ -126,10 +131,10 @@ export type HandCard = {
   // interaction (src/lib/dm/gear-hands.ts). Absent on every other card.
   wield?: "in-hand" | "stowed";
   icon: IconRef;
-  // A spell card's glyph and the words beside it (issue 845,
-  // spell-glyph-logic.ts): what the spell mainly does, and the area or the
+  // A spell or ability card's glyph and the words beside it (issue 845,
+  // spell-glyph-logic.ts): the primary effect, and the area or the
   // creatures it takes. The card face draws these in place of the icon.
-  glyph?: SpellGlyph;
+  glyph?: CardGlyph;
   targetWords?: string;
   target: HandTarget;
   toHit: number | null;

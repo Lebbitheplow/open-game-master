@@ -18,16 +18,16 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const out = path.join(ROOT, "src", "lib", "battlemap", "spell-glyph-table.json");
 
 const { namedSpellGlyph } = await import("../src/lib/battlemap/hand-spells.ts");
-const { SPELL_GLYPHS } = await import("../src/lib/battlemap/spell-glyph-logic.ts");
+const { CARD_GLYPHS } = await import("../src/lib/battlemap/spell-glyph-logic.ts");
 
 const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "src", "lib", "srd", "manifest", "spells.json"), "utf8")).spells;
-const glyphs = Object.fromEntries(SPELL_GLYPHS.map((glyph) => [glyph, []]));
+const glyphs = Object.fromEntries(CARD_GLYPHS.map((glyph) => [glyph, []]));
 // Under every name the checklist prints it: a page that holds a spell by its
 // other name ("Bigby's Hand", a wizard's name the SRD dropped) draws the same
 // glyph as one that holds it by its own.
 for (const spell of manifest) glyphs[namedSpellGlyph(spell.n)].push(spell.n, ...(spell.a ?? []));
 for (const names of Object.values(glyphs)) names.sort((a, b) => a.localeCompare(b, "en"));
-for (const glyph of SPELL_GLYPHS) if (!glyphs[glyph].length) delete glyphs[glyph];
+for (const glyph of CARD_GLYPHS) if (!glyphs[glyph].length) delete glyphs[glyph];
 
 const text = `${JSON.stringify(
   {

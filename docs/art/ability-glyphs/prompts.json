@@ -1,0 +1,30 @@
+{
+  "generator": "image_gen",
+  "groups": [
+    {
+      "style": "One NEW square functional effect glyph, matching the provided game spell symbol sheet. Use the sheet only as a reference for the style, not an edit target. Single centered, simple, very chunky pictogram with softly hand painted gouache surface and subtle beveled highlights and dark edge. Legible by silhouette at 20 pixels. Clear silhouette with a small empty margin all sides, real alpha transparent background, no outlines outside the symbol, no border, circle badge, glow, shadow, decoration or words. No letters or numbers. Subject: ",
+      "subjects": {
+        "disarm": "A small angled silver sword with gold hilt falling AWAY from a simple open orange palm beneath it, two short ivory impact flicks at the hilt. Very bold, few shapes.",
+        "push": "One thick cyan horizontal arrow pointing to the right, with two short cyan speed bars trailing behind and an ivory impact star at the tail. Turquoise and sky blue.",
+        "knockdown": "A solid ivory human pictogram tumbling backwards, round head on the right, legs up in the air at left, one arm raised, above a short orange ground line with an orange impact burst. Make it a clear falling person sign.",
+        "fear": "A single violet screaming face with a big black open oval mouth and wide fearful black eyes, two short radiating lavender panic strokes on each side. Strong simple mask shape.",
+        "intercept": "Two overlapping rounded triangular shields, the front one shiny turquoise, the rear one pale ivory and smaller. Visibly a PAIR, offset diagonally, simple bold forms.",
+        "turn": "A stark little bone-white skull turned to the right, fleeing to the right from one bright gold four-pointed holy star on its left. Two simple gold speed streaks follow the skull. This is the symbol for repelling undead and spirits.",
+        "command": "A short gold signal horn, a curved brass hunting horn, large flared mouth opening to the upper right and two gold sound wedges coming out. One blue wrap. Clear silhouette for giving orders."
+      }
+    },
+    {
+      "style": "A single original square 2D tabletop RPG effect symbol. The uploaded image is a style reference for the game's glyphs only. Match those chunky simple pictograms and soft faceted painterly highlights, with a subtle dark rim. A bold readable silhouette at 20 pixels with few details and a small clear margin. One centered glyph only. No ground, backdrop, other icons, external glow, frame, letters, text or numerals. Fully transparent alpha background. Subject: ",
+      "subjects": {
+        "extra": "Two parallel chunky golden lightning bolts, a larger one and a smaller one beside it, tilted to the right with strong amber shading. A pair signifying an extra action.",
+        "reroll": "One small ivory six-sided die with dark round pips, surrounded by one thick bright blue circular arrow curving clockwise. This is a roll again symbol.",
+        "counter": "A single short silver sword pointing diagonally up-left, with a chunky curved red U-turn arrow sweeping back toward the tip from beneath the blade. Counterattack.",
+        "transform": "Split silhouette of a face, a pale human profile on the left and a green wolf head on the right, joined along one sharp lightning shaped seam. A very simple shapeshift pictogram.",
+        "move": "A single leather boot with a small cream wing on its heel in mid-stride toward the right. Golden amber leather with bright ivory wing. Speed and movement.",
+        "recover": "A cyan-blue faceted diamond crystal with a bold green plus sign overlapping the lower right corner. Restore magical energy.",
+        "stealth": "A single stylized closed indigo eye with a thick diagonal silver slash across it. A stealth or invisibility symbol, no face.",
+        "restrain": "Two thick interlocked dark silver chain links at a diagonal with a small bright golden closed padlock in front. A symbol for holding in place."
+      }
+    }
+  ]
+}
