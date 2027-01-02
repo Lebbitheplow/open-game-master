@@ -113,13 +113,14 @@ await test("Before the hero's first turn: the server gives it by itself, claimed
   }
 });
 
-await test("A trait the block does not have gives nothing, and a circumstance that is no trait still stands", () => {
+await test("A trait the block does not have gives nothing, and neither does any other reason of the GM's own", () => {
   const base = { requested: "advantage", source: "other", byAi: true, attacker: { displayName: "Reed Stalker", stats: { traits: [] } }, targetName: "Ode", first: false, pack: false };
   assert.match(creatureClaim({ ...base, reason: REASON }).note, /Reed Stalker's stat block has no such trait/);
   assert.match(creatureClaim({ ...base, reason: "Pack Tactics", attacker: { displayName: "Wolf", stats: { traits: ["Pack Tactics: The wolf has advantage."] } } }).note, /no ally of Wolf, up and able, is within 5 feet of Ode/);
-  // The run's own rulings, and one that only sounds like a trait.
+  // The run's own rulings, and one that only sounds like a trait: nothing the
+  // server can check (arc run 2027-01-01).
   for (const reason of ["Six sentries stand to the tower with their backs to the camp, and thick fog cuts visibility to a few paces", "Soldier 3 is bleeding out and cannot set his feet against the spear", "The pack drops on them from the ambush in the reeds"]) {
-    assert.equal(creatureClaim({ ...base, reason }).requested, "advantage", reason);
+    assert.equal(creatureClaim({ ...base, reason }).requested, "none", reason);
   }
   assert.equal(creatureClaim({ ...base, reason: REASON, byAi: false }).requested, "advantage", "a person running the table rules as they like");
   assert.equal(creatureClaim({ ...base, requested: "disadvantage", reason: REASON }).requested, "disadvantage");

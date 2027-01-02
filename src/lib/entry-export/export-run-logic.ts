@@ -25,7 +25,7 @@ export type ExportResult = {
   lost: Array<{ name: string; what: string[] }>;
 };
 
-const KIND_WORDS: Record<ExportKind, string> = { monster: "creatures", spell: "spells", item: "items", feat: "feats", option_pool: "option lists" };
+const KIND_WORDS: Record<ExportKind, string> = { monster: "creatures", spell: "spells", item: "items", feat: "feats", option_pool: "option lists", race: "species", class: "classes", archetype: "subclasses", background: "backgrounds", enhancement: "enhancements", language: "languages", hazard: "hazards" };
 
 type Cleared = { entry: ExportEntry; clearance: Clearance & { ok: true } };
 
@@ -111,6 +111,8 @@ export function runExport(format: ExportFormat, entries: ExportEntry[], context:
       break;
     }
   }
+  // A PDF is set in the browser, with its typefaces, from the same cleared
+  // entries (collection-download.ts), so it has no file here.
   const names = uniqueNames(result.files.map((file) => file.name));
   result.files = result.files.map((file, index) => ({ ...file, name: names[index] }));
   return result;

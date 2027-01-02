@@ -16,10 +16,10 @@ import { useReadingPlace } from "@/app/campaigns/[campaignId]/useReadingPlace";
 import { dmStatusPhrase } from "@/app/campaigns/[campaignId]/dmStatusPhrases";
 import { useDmDraftContent, useDmDraftLines, useDmDraftSeq } from "@/app/campaigns/[campaignId]/liveStore";
 import { useLocale, useT } from "@/lib/locale";
-import { isNarration, voicedByServer } from "@/lib/dm/ooc-question";
+import { isNarration, isOocAnswer, voicedByServer } from "@/lib/dm/ooc-question";
 import { anchorFor, centeredTop } from "@/lib/chronicle-jump-logic";
 import { prefersReducedMotion } from "@/lib/effects-mode";
-import { flashArrival } from "@/lib/motion/replay";
+import { flashArrival, onArrival } from "@/lib/motion/replay";
 import type { ChronicleJumpRequest } from "@/app/campaigns/[campaignId]/chronicle-jump";
 import type {
   CampaignLocation,
@@ -58,6 +58,19 @@ const DmDraftBubble = memo(function DmDraftBubble({
     follow(dmDraft ? "auto" : "smooth");
   }, [dmDraft, dmStatus, follow]);
 
+  if (isOocAnswer(dmDraft)) {
+    // The GM's answer to table talk, as the aside it becomes (MessageItem).
+    return (
+      <div data-draft="" className="session-dm-aside max-w-[92%] animate-fade-up sm:max-w-2xl">
+        <p className="mb-1 flex items-center gap-1.5">
+          <span className="session-speaker truncate">{t("Game Master, out of character")}</span>
+        </p>
+        <div className="session-bubble session-bubble-ooc session-bubble-dm">
+          <p className="whitespace-pre-wrap text-pretty">{dmDraft}</p>
+        </div>
+      </div>
+    );
+  }
   if (dmDraft) {
     // Built as the passage it becomes (MessageItem): same heading, same body.
     return (
@@ -385,6 +398,7 @@ export function MessageList({
     nearBottomRef.current = false;
     let frames = 0;
     let frame = 0;
+    let stopWaiting = () => {};
     const land = () => {
       const el = containerRef.current;
       const anchors = el ? Array.from(el.querySelectorAll<HTMLElement>("[data-message-id]")) : [];
@@ -416,10 +430,15 @@ export function MessageList({
       nearBottomRef.current = false;
       el.scrollTo({ top, behavior: prefersReducedMotion() ? "auto" : "smooth" });
       lastTopRef.current = top;
-      flashArrival(line);
+      // Once the scroll is there: from the far end of a long story it takes
+      // most of the glow's time, which was spent before the line was in view.
+      stopWaiting = onArrival(el, top, () => flashArrival(line));
     };
     frame = requestAnimationFrame(land);
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(frame);
+      stopWaiting();
+    };
   }, [jumpTo]);
   // The pane changed size (a phone's keyboard, the Hand dealt under it, the
   // Table tab shown again): a reader at the end stays there.

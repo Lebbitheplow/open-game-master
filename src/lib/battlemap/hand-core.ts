@@ -14,7 +14,7 @@ import { canAct, type ActKind, type ActingEncounter, type CannotActReason } from
 import { translate } from "@/lib/messages-logic";
 import type { OrderEntry } from "@/lib/db/encounters";
 import type { IconRef } from "@/lib/icons";
-import type { SpellGlyph } from "@/lib/battlemap/spell-glyph-logic";
+import type { CardGlyph } from "@/lib/battlemap/spell-glyph-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { standingForReroll } from "@/lib/dm/save-reroll-logic";
 import { conditionBlocksReactions } from "@/lib/srd/condition-effects";
@@ -25,6 +25,11 @@ import type { HandArea } from "@/lib/battlemap/hand-area";
 import type { SummonCatalogue } from "@/lib/srd/summon-spells";
 import { pluralOf } from "@/lib/messages-logic";
 
+// Use the sheet's canonical name even when a card only prints the option.
+export function featureArtKey(name: string, poolId?: string): string {
+  return poolId === "channel_divinity" ? `Channel Divinity: ${name}` : name;
+}
+
 // "legendary" and "lair" are the GM's monsters' Hand only: a legendary
 // creature's action at the end of another creature's turn, and the lair's own
 // on initiative count 20 (src/lib/battlemap/monster-hand.ts).
@@ -33,7 +38,7 @@ export type HandCardType = "attack" | "rider" | "spell" | "control" | "mend" | "
 export type HandTarget = "enemy" | "ally" | "self" | "none";
 export type BasicActionId =
   | "dodge" | "dash" | "disengage" | "help" | "hide" | "ready" | "grapple" | "shove" | "use-object" | "end-turn"
-  | "search" | "escape" | "stand-up" | "stabilize" | "dismount" | "mount" | "wake" | "study";
+  | "search" | "escape" | "stand-up" | "stabilize" | "dismount" | "mount" | "wake" | "study" | "steady-aim";
 
 // What the structured commit carries beside the sentence. An optional extra
 // field on the action body: a server that does not know it drops it. The
@@ -126,10 +131,10 @@ export type HandCard = {
   // interaction (src/lib/dm/gear-hands.ts). Absent on every other card.
   wield?: "in-hand" | "stowed";
   icon: IconRef;
-  // A spell card's glyph and the words beside it (issue 845,
-  // spell-glyph-logic.ts): what the spell mainly does, and the area or the
+  // A spell or ability card's glyph and the words beside it (issue 845,
+  // spell-glyph-logic.ts): the primary effect, and the area or the
   // creatures it takes. The card face draws these in place of the icon.
-  glyph?: SpellGlyph;
+  glyph?: CardGlyph;
   targetWords?: string;
   target: HandTarget;
   toHit: number | null;
@@ -167,6 +172,12 @@ export type HandCard = {
   // An ally card the holder cannot aim at themselves (Blessing of the
   // Trickster's "other than yourself"): the aim bar leaves out their chip.
   othersOnly?: boolean;
+  // A card for an ally that a creature of the other side may be picked for
+  // too, which then saves (Polymorph, Enlarge/Reduce): the save it makes and
+  // the choice the card starts on, both shown once it is aimed at one
+  // (hand-odds.ts aimedCard). `effect` is what that choice does, which the
+  // preview shows in place of the other's while it is the one picked.
+  eitherSide?: { save: NonNullable<HandCard["save"]>; choice: string | null; effect?: string };
   // An ally card whose engine takes the dead, never the living (Revivify,
   // Hand of Ultimate Mercy: src/lib/srd/dead-targets.ts): the aim bar offers
   // the dead allies' chips and no others.
@@ -184,6 +195,13 @@ export type HandCard = {
   // names them (the creature an unarmed strike just hit): the aim bar offers
   // these and no others.
   aimAmong?: string[];
+  // A feature that moves another creature, played on a live board: those it
+  // reaches now (characters, and allies on a stat block), and what the card
+  // must carry before it goes (hand-paid-move.ts). The aim bar offers these
+  // and no others.
+  // `when`: the one option of the card's pick the move belongs to; with
+  // another option picked the card goes as it always did.
+  moves?: { needs: "both" | "square" | "either"; among: string[]; when?: string };
   // The class options this attack may carry, each already judged by the
   // engine's checkAttackOptions (Reckless Attack, Stunning Strike, knock out).
   options?: HandAttackOption[];
@@ -465,6 +483,9 @@ export type HandOptions = {
   // for a host whose blade always burns (src/lib/capabilities.ts
   // kindledWeapons). Absent means it is.
   kindles?: boolean;
+  // Whether a rogue's Steady Aim is dealt: false for a host that does not
+  // resolve it (src/lib/capabilities.ts steadyAim). Absent means it is.
+  steadyAim?: boolean;
   // What the board says of the character's own square (PlayerMapView.self).
   board?: HandBoardFacts;
 };
@@ -484,7 +505,20 @@ export type HandOptions = {
 // `walled`: the creatures within 5 feet a wall stands between, by id
 // (attack-spatial.ts wallsBeside): take_action refuses to shake one awake
 // through it, so the Wake card is not dealt for them.
-export type HandBoardFacts = { hide?: string; silence?: { by: string }; bright?: string; attackAura?: { bonus: number; features: string[] }; walled?: string[] };
+// `alone`: the character's spends that take the allies they can see and find
+// none in reach (allies-in-reach.ts alliesSeen: Mantle of Inspiration), which
+// use_resource refuses, so their cards are shut.
+// `moved`: the character has walked this turn, which shuts Steady Aim
+// (src/lib/dm/steady-aim.ts). Sent only to a character who holds it.
+// `markMoves`: the spells (Hunter's Mark, Hex) whose marked creature has fallen,
+// by text key: their card moves the mark for a bonus action and no slot
+// (src/lib/dm/mark-move.ts).
+// `moves`: for each of the character's features that move another creature
+// (src/lib/srd/paid-move-rows.ts, by its key), the characters on the board it
+// reaches now (willing-move.ts movableNow). Present only while the character
+// stands on a live board: the card then picks the creature and the square
+// (hand-paid-move.ts).
+export type HandBoardFacts = { hide?: string; silence?: { by: string }; bright?: string; attackAura?: { bonus: number; features: string[] }; walled?: string[]; alone?: string[]; moved?: boolean; markMoves?: string[]; moves?: Record<string, string[]> };
 
 // The board and the party as the gear cards read them: what lies on the
 // ground near this character (the board view's drops), the mount they ride,
@@ -542,8 +576,8 @@ export type Gate = { reason: string; spent: boolean } | null;
 // refuses it then ("has no failed saving throw to reroll"). Out of a fight
 // nothing is recorded, so the card is shut there too. SRD 5.1
 // fighter, Indomitable: "you can reroll a saving throw that you fail."
-export function failedSaveGate(name: string, turn: Pick<HandTurn, "failedSave">): Gate {
-  return turn.failedSave === false ? { reason: `${name} rerolls a saving throw you have just failed, and there is none on record.`, spent: false } : null;
+export function failedSaveGate(name: string, turn: Pick<HandTurn, "failedSave">, t: T = enT): Gate {
+  return turn.failedSave === false ? { reason: t("{name} rerolls a saving throw you have just failed, and there is none on record.", { name }), spent: false } : null;
 }
 
 // The fight as canAct reads it, built from the public projection. The order

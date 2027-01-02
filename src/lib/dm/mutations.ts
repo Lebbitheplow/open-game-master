@@ -1,3 +1,4 @@
+import { ANCIENT_SECRETS, ritualUnchosen } from "@/lib/srd/ritual-book";
 import { studiedRecords } from "@/lib/srd/studied-books";
 import { actionDoorRefusal } from "@/lib/dm/feature-action-doors";
 import { componentWorthFor } from "@/lib/dm/component-worth";
@@ -70,12 +71,14 @@ import { wbfAfterSpend, wbfDoorSpend } from "@/lib/dm/ar-wbf-doors";
 import { plungeAfterSpend } from "@/lib/dm/fathomless-plunge";
 import { projectionAfterSpend } from "@/lib/dm/spirit-projection";
 import { planCounterReaction } from "@/lib/dm/reaction-counters";
-import { channelOptions, channelOptionsHeld, optionCost } from "@/lib/dm/option-costs";
+import { channelOptions, optionCost, optionsInWords } from "@/lib/dm/option-costs";
 import { BONUS_ATTACK_COUNTERS } from "@/lib/dm/feature-bonus-attacks";
 import { sheetCounter } from "@/lib/srd/class-resources";
+import { bareSpendRefusal, channelOnCardNote } from "@/lib/dm/after-roll";
+import { isAfterRollChannelOption } from "@/lib/dm/after-roll-logic";
 import { prepareUseItem } from "@/lib/dm/object-actions";
 import { chargedItemUse, paidItemCast } from "@/lib/dm/item-use";
-import { rollStoryCast, storyCastOf } from "@/lib/dm/story-saves";
+import { rollStoryCast, storyCastOf, unresistedOnMinds } from "@/lib/dm/story-saves";
 import { releaseStoredSpell, storeSpell } from "@/lib/dm/spell-storing";
 import { applyConsumable, consumableRefusal, scrollSpellFor } from "@/lib/dm/consumables";
 import { castSpell } from "@/lib/dm/cast-guard";
@@ -83,6 +86,7 @@ import { characterCallUnasked } from "@/lib/dm/player-word";
 import { ZONE_ARGS, zoneArgsSchema, zonePlacement } from "@/lib/dm/zone-args";
 import { castHealingSpell } from "@/lib/dm/heal-spell";
 import { NPC_CAST } from "@/lib/dm/cast-redirect";
+import { noSheetToMove } from "@/lib/dm/willing-move";
 import { NPC_FEATURE, featureHelpsAnother, spendFeatureOnNpc, strangerNamed } from "@/lib/dm/feature-on-npc";
 import { healPet } from "@/lib/dm/pet-heal";
 import { spendWardDice } from "@/lib/dm/ar-ws-bastion";
@@ -124,7 +128,7 @@ import {
 import { dicedParts, featureUsed } from "@/lib/roll-parts";
 import { resourceTools } from "@/lib/dm/resource-tool-defs";
 import { applyDamageTool, clearConditionTool, setConditionTool } from "@/lib/dm/merged-tool-defs";
-import { searchSpells, spellFactsFor, spellNameMatches, spellSchoolFor } from "@/lib/content";
+import { searchSpells, spellFactsFor, spellMechanicsFor, spellNameMatches, spellSchoolFor } from "@/lib/content";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { featFactsFor } from "@/lib/characters/catalog";
 import { withGifts } from "@/lib/characters/extra-feats";
@@ -133,14 +137,17 @@ import { suggestedSpellCount } from "@/lib/content/mechanics";
 import { abilityMod } from "@/lib/srd";
 import { spellRulesClassFor } from "@/lib/classes";
 import { planHealFx } from "@/lib/battlemap/fx-plan";
-import { publishFx, tokenPosition } from "@/lib/dm/fx";
+import { publishFx, soundOffBoard, tokenPosition } from "@/lib/dm/fx";
+import { playMoment } from "@/lib/dm/table-sounds";
+import { castSound, usedSound } from "@/lib/ambience/moment-sounds-logic";
 import { checklistClassSpell, isCantripName, spellsAgainstLimit } from "@/lib/srd/spell-lists";
+import { goesInRitualBook, writeRitual } from "@/lib/dm/ritual-copy";
 import { arcanumSplit, casterViewsOf, countingScores, mysticArcanumLevels, spellCapOf, spellbookOf, withCasterViews } from "@/lib/srd/spell-prep";
 import { subclassSpellsFor } from "@/lib/srd/features";
 import { waypointProperty } from "@/lib/dm/waypoint-logic";
 import { badArguments, invalidArguments, toolError, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { worthProblem } from "@/lib/dm/trade-value";
-import { PLAIN_ITEM_NOTE, coinGrantProblem, findCarriedItem, fittingTags, leftOffNote, notCarried, sentItemTags, srdNameFor } from "@/lib/dm/item-logic";
+import { PLAIN_ITEM_NOTE, coinGrantProblem, findCarriedItem, fittingTags, leftOffNote, notCarried, sentItemTags, srdNameFor, usedAndKept } from "@/lib/dm/item-logic";
 import { lightCarriedLight } from "@/lib/dm/light-timers";
 import { stillToBuy } from "@/lib/dm/purchase-count";
 import { isTableGearName } from "@/lib/db/homebrew";
@@ -153,6 +160,7 @@ import { swallowCoverError } from "@/lib/dm/swallow";
 import { classWords } from "@/lib/sheet-words";
 import { healCeiling } from "@/lib/dm/afflictions";
 import { spreadGear } from "@/lib/dm/gear-zones";
+import { litByPost } from "@/lib/dm/posted-light";
 import { actorOfCall, calledOnItsOwn, withActor } from "@/lib/dm/acting-party";
 import { openEffect } from "@/lib/dm/last-hit";
 import { harmSource, UNNAMED_HARM } from "@/lib/roll-sources";
@@ -414,7 +422,7 @@ export const mutationTools: ToolDef[] = [
     {
       action: { type: "string", enum: ["add", "remove"] },
       spell: { type: "string", description: "Exact spell name." },
-      from: { type: "string", enum: ["scroll", "book", "own"], description: "A wizard's copy: scroll, book (or a teacher) or own (into a spare)." },
+      from: { type: "string", enum: ["scroll", "book", "own"], description: "A copy into a wizard's book or a ritual book: scroll, book (or a teacher), own (into a spare)." },
     },
     ["action", "spell"],
   ),
@@ -1261,6 +1269,8 @@ function dmMutation(
             campaign.id,
             planHealFx({ to: pos.at, toTokenId: pos.tokenId, amount: restored }),
           );
+        } else if (restored > 0) {
+          soundOffBoard(campaign.id, (nowhere) => planHealFx({ to: nowhere, amount: restored }));
         }
       }
       // Any healing ends the dying state.
@@ -1330,6 +1340,9 @@ function dmMutation(
         { gold: change.purse.gold, copper: change.purse.copper },
       );
       publishSheet(campaign, sheet.id);
+      if (change.applied) {
+        playMoment(campaign, "coin");
+      }
       return {
         result: {
           ok: true,
@@ -1544,10 +1557,23 @@ function dmMutation(
       if (charged) {
         return { result: charged };
       }
+      // The player's own words lit it as the turn opened (posted-light.ts):
+      // the storyteller's call for the same words is not the putting out.
+      const named = findCarriedItem(sheet.equipment, itemName);
+      if (getDmTurn(turnId)?.actor === "ai" && litByPost(sheet.id, named)) {
+        return { result: { ok: true, used: named?.name, lit: true, applied: `${sheet.name}'s ${named?.name} is lit already: the server lit it from the player's own words as this turn began. Nothing more is needed for it.` } };
+      }
       // Using an object is an action, and only for someone who can take one
       // (src/lib/dm/object-actions.ts); asked before anything is rolled.
       const objectCharge = prepareUseItem(campaign, sheet, target, itemName);
       if ("error" in objectCharge) {
+        // A rope tied out of a fight is used and still theirs (item-logic.ts
+        // usedAndKept): the AI is told so, not sent back to say it again. In
+        // a fight the use is an action, which take_action spends.
+        const kept = findCarriedItem(sheet.equipment, itemName);
+        if (kept && usedAndKept(kept) && !getActiveEncounter(campaign.id) && getDmTurn(turnId)?.actor === "ai") {
+          return { result: { ok: true, used: kept.name, kept: true, note: `${sheet.name} uses ${kept.name} and keeps it: nothing was spent. Narrate its use; gear like this needs no use_item.` } };
+        }
         return { result: objectCharge };
       }
       // A scroll off the reader's class list stays unread (consumables.ts).
@@ -1566,6 +1592,7 @@ function dmMutation(
       }
       patchSheet(sheet.id, outcome.patch);
       Object.assign(outcome.result, objectCharge.commit());
+      playMoment(campaign, usedSound(findCarriedItem(sheet.equipment, itemName)));
       // What the potion or scroll does, applied by the engine.
       const used = String(outcome.result.used ?? itemName);
       Object.assign(outcome.result, applyConsumable(campaign, turnId, sheet, target, sheet.equipment.find((item) => item.name === used) ?? { name: used }) ?? {});
@@ -1648,6 +1675,7 @@ function dmMutation(
         outcome.patch,
       );
       publishSheet(campaign, sheet.id);
+      playMoment(campaign, "coin");
       if (outcome.event) {
         insertCharacterEvent({
           libraryCharacterId: sheet.libraryCharacterId,
@@ -1669,6 +1697,12 @@ function dmMutation(
       if (!resourceName) {
         return { result: { error: "use_resource needs a resource name.", retry: true } };
       }
+      // A feature chosen after a roll, on the card, has no roll to ride here
+      // (after-roll.ts bareSpendRefusal, issue #1732).
+      const afterRoll = bareSpendRefusal(sheet, "use_resource", [resourceName, args.variant ?? ""], sheetCounter(resourceName, sheet)?.id ?? null);
+      if (afterRoll) {
+        return { result: afterRoll };
+      }
       // A workshop feature's action, or the uses its actions spend: played
       // through the spell tools (src/lib/dm/feature-action-doors.ts).
       const actionDoor = actionDoorRefusal(sheet, resourceName);
@@ -1681,7 +1715,7 @@ function dmMutation(
       const stranger = helps && args.targetCharacterId && !resolve(args.targetCharacterId) ? strangerNamed(campaign.id, args.targetCharacterId) : null;
       const target = args.targetCharacterId && !stranger ? resolve(args.targetCharacterId) : sheet;
       if (!target) {
-        return { result: unknownSheetRef("targetCharacterId", args.targetCharacterId, sheets, helps ? NPC_FEATURE : "") };
+        return { result: unknownSheetRef("targetCharacterId", args.targetCharacterId, sheets, helps ? NPC_FEATURE : noSheetToMove(sheet, resourceName)) };
       }
       // An amount is a whole number of at least one; none at all means one.
       if (args.amount !== undefined && args.amount < 1) {
@@ -1808,17 +1842,23 @@ function dmMutation(
         if ("error" in payment) {
           return { result: payment };
         }
-        const costs = channelOptions(sheet).map((entry) => entry.cost);
+        // One chosen on the card after a roll (Guided Strike) refuses a call of
+        // its own (after-roll.ts bareSpendRefusal), so it is not offered here.
+        const options = channelOptions(sheet);
+        const callable = options.filter((entry) => !isAfterRollChannelOption(entry.name));
+        const costs = callable.map((entry) => entry.cost);
         const cheapest = (["none", "bonus", "reaction", "action"] as const).find((cost) => costs.includes(cost)) ?? "action";
         const turnGate = prepareResourceCharge(campaign, sheet, resourceName, cheapest);
         if ("error" in turnGate) {
           return { result: turnGate };
         }
-        const held = channelOptionsHeld(sheet);
+        const held = optionsInWords(callable);
+        // Worded for the seat: one with no card has no card to wait for (after-roll.ts).
+        const onCard = channelOnCardNote(sheet, options);
         const unknown = args.variant?.trim() ? `"${args.variant.trim()}" is not a Channel Divinity option ${sheet.name} holds. ` : "";
         return {
           result: {
-            error: `${unknown}Channel Divinity is always one of its options, each with its own cost: name it in variant${held.length ? ` (${sheet.name} has ${held.join(", ")})` : ""}. Ask the player which, unless they named one. Nothing was spent.`,
+            error: `${unknown}Channel Divinity is always one of its options, each with its own cost: name it in variant${held.length ? ` (${sheet.name} has ${held.join(", ")})` : ""}. Ask the player which, unless they named one.${onCard} Nothing was spent.`,
             retry: true,
           },
         };
@@ -2155,13 +2195,14 @@ function dmMutation(
       // (src/lib/dm/cast-guard.ts): who may cast, what they hold, what it
       // costs of the slots, the purse and the turn.
       const onNpc = (args.onNpc ?? "").trim();
+      const paidFor = (slotLevel: number | undefined) => ({ slotLevel: slotLevel || null, ...(reason ? { what: reason } : {}) });
       // Whoever it is cast on saves against it, sheet or none (story-saves.ts).
       const story = !spell || (args.via ?? "slot") !== "slot" || args.dryRun ? null : storyCastOf(campaign, sheet, spell, onNpc, turnId, args.level);
       if (story && "error" in story) {
         return { result: story };
       }
       if (story?.standing) {
-        return { result: { ok: true, spell: story.spell, slot: "none spent: the spell still stands", ...rollStoryCast(campaign, turnId, sheet, story) } };
+        return { result: { ok: true, spell: story.spell, slot: "none spent: the spell still stands", ...rollStoryCast(campaign, turnId, sheet, story, paidFor(args.level)) } };
       }
       const cast = castSpell(
           campaign,
@@ -2187,11 +2228,22 @@ function dmMutation(
             publish: () => publishSheet(campaign, sheet.id),
           },
         );
+      // Heard as it is cast; what strikes or heals is heard where it lands.
+      if (spell && typeof cast.error !== "string" && !cast.casting && !args.dryRun && ["slot", "buff", "reaction"].includes(args.via ?? "slot")) {
+        const named = spellMechanicsFor({ spell, userIds: spellAuthorsFor(campaign) });
+        playMoment(campaign, castSound(spellFactsFor(spell, spellAuthorsFor(campaign))?.runsAs ?? named?.name ?? spell, named?.mech ?? null, Boolean(getActiveEncounter(campaign.id))));
+      }
       if (story && typeof cast.error !== "string" && !cast.casting) {
         // What the tables leave to the GM is said again only while nothing is rolled.
         const { manual, ...paid } = cast;
-        const rolled = rollStoryCast(campaign, turnId, sheet, story);
+        const rolled = rollStoryCast(campaign, turnId, sheet, story, paidFor(typeof cast.slotLevel === "number" ? cast.slotLevel : args.level));
         return { result: { ...paid, ...(manual && !rolled.saves ? { manual } : {}), ...(onNpc ? { target: onNpc } : {}), ...rolled } };
+      }
+      // One that asks no save and changes a mind all the same, and magic that
+      // frees one (mind-hold.ts).
+      const minds = spell && onNpc && cast.ok && !cast.dryRun && !cast.casting ? unresistedOnMinds(campaign, turnId, sheet, spell, onNpc, typeof cast.slotLevel === "number" ? cast.slotLevel : null) : [];
+      if (minds.length) {
+        return { result: { ...cast, target: onNpc, onTarget: minds.join(" ") } };
       }
       return {
         result:
@@ -2206,6 +2258,37 @@ function dmMutation(
       const action = args.action ?? (spell ? "add" : undefined);
       if (!spell || (action !== "add" && action !== "remove")) {
         return { result: { error: "learn_spell needs a spell name and action add|remove.", retry: true } };
+      }
+      // A ritual for a ritual book (the Ritual Caster feat's, a warlock's Book
+      // of Ancient Secrets) is written there: no class list or count is asked
+      // (ritual-copy.ts, issue #1769).
+      const ritualFacts = action === "add" ? spellFactsFor(spell, spellAuthorsFor(campaign)) : null;
+      const tableExtras = subclassExtrasForTable(campaign.id, sheet.userId);
+      if (goesInRitualBook(sheet, ritualFacts, args.from, tableExtras)) {
+        return {
+          result: writeRitual(
+            campaign,
+            sheet,
+            ritualFacts,
+            args.from,
+            { extras: tableExtras, campaignId: campaign.id, spellOf: (name) => spellFactsFor(name, spellAuthorsFor(campaign)), turn },
+            (patch, detail, learned) => {
+              patchSheet(sheet.id, patch);
+              audit(campaign, turnId, sheet, "learn_spell", { action, spell: ritualFacts.name, ...detail }, reason, patch);
+              publishSheet(campaign, sheet.id);
+              if (learned) {
+                insertCharacterEvent({
+                  libraryCharacterId: sheet.libraryCharacterId,
+                  campaignCharacterId: sheet.id,
+                  campaignId: campaign.id,
+                  seq: allocateSeq(campaign.id),
+                  kind: "achievement",
+                  summary: `Wrote the ritual ${ritualFacts.name} in the ritual book.`,
+                });
+              }
+            },
+          ),
+        };
       }
       if (!sheet.spellcasting) {
         return {
@@ -2556,12 +2639,12 @@ function dmMutation(
             }
           : {}),
       };
-      patchSheet(sheet.id, { spellcasting: nextSpellcasting });
-      audit(campaign, turnId, sheet, "learn_spell", { action, spell }, reason, {
-        spellcasting: nextSpellcasting,
-      });
+      const unchosen = ritualUnchosen(sheet, spell);
+      const removal = { spellcasting: nextSpellcasting, ...(unchosen ? { featChoices: unchosen } : {}) };
+      patchSheet(sheet.id, removal);
+      audit(campaign, turnId, sheet, "learn_spell", { action, spell }, reason, removal);
       publishSheet(campaign, sheet.id);
-      return { result: { ok: true, removed: spell } };
+      return { result: { ok: true, removed: spell, ...(unchosen ? { note: `It was one of the two rituals ${ANCIENT_SECRETS} gives: ${sheet.name} may choose another 1st-level ritual in its place, at no cost.` } : {}) } };
     }
     case "update_sheet": {
       let rawArgs: Record<string, unknown>;

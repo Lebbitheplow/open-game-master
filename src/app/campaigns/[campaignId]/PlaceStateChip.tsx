@@ -4,6 +4,9 @@ import { Biohazard, DoorOpen, EyeOff, Flag, Flame, Landmark, Swords, type Lucide
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/locale";
 import { byTheParty, factionHue, placeCauseWords, type PlaceCause, type PlaceHistoryEntry, type PlaceState, type PlaceStateKind } from "@/lib/world/place-state-logic";
+import { placeStateLabel } from "@/lib/world/place-state-words";
+
+export { placeStateLabel };
 
 // What has happened to a place, as the place card, the region map's key and
 // the GM's dialog show it: one icon and one plain phrase, the faction's
@@ -20,24 +23,6 @@ export const PLACE_STATE_ICONS: Record<PlaceStateKind, LucideIcon> = {
 };
 
 type T = ReturnType<typeof useT>;
-
-export function placeStateLabel(t: T, state: Pick<PlaceState, "kind" | "factionName">): string {
-  const faction = state.factionName;
-  switch (state.kind) {
-    case "held":
-      return faction ? t("Held by {faction}", { faction }) : t("Held by a faction");
-    case "besieged":
-      return faction ? t("Besieged by {faction}", { faction }) : t("Besieged");
-    case "razed":
-      return faction ? t("Razed by {faction}", { faction }) : t("Razed");
-    case "ruined":
-      return t("In ruins");
-    case "plagued":
-      return t("Stricken by plague");
-    case "abandoned":
-      return t("Abandoned");
-  }
-}
 
 // "The party's doing", "Brakka's doing": said only of the party's own acts,
 // which is all a player's seat is sent of a cause.

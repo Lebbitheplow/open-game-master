@@ -8,7 +8,7 @@ register("./lib/register-alias.mjs", import.meta.url);
 const { translate } = await import("../src/lib/i18n/translate.ts");
 await import("../src/lib/i18n/de-catalog.ts");
 const { LocaleProvider } = await import("../src/lib/locale.tsx");
-const { EquipmentChips, SkillRows } = await import("../src/components/sheet/SheetParts.tsx");
+const { EquipmentChips, ProficiencyLegend, SkillRows } = await import("../src/components/sheet/SheetParts.tsx");
 const { alignmentLabel } = await import("../src/lib/characters/alignment-labels.ts");
 const { carriedItemLabel } = await import("../src/lib/content/item-labels.ts");
 const { contentName } = await import("../src/lib/content/names.ts");
@@ -27,7 +27,13 @@ const render = async (locale, element) => {
 const skillRows = await render("de", createElement(SkillRows, { skills: {}, proficient: ["athletics"] }));
 const englishRows = await render("en", createElement(SkillRows, { skills: {}, proficient: [] }));
 
+const legend = await render("de", createElement(ProficiencyLegend));
+assert.ok(legend.includes(de("Proficient")) && legend.includes(de("Not proficient")));
+assert.equal(skillRows.match(/sheet-pip-on/g)?.length, 1);
+assert.equal(skillRows.match(/aria-haspopup="dialog"/g)?.length, SRD_SKILLS.length);
 for (const skill of SRD_SKILLS) {
+  assert.ok(skill.description, skill.id);
+  assert.notEqual(de(skill.description), skill.description, skill.id);
   const name = skillLabel(skill.id, "de");
   assert.ok(skillRows.includes(`>${name}</span>`), skill.id);
   assert.ok(englishRows.includes(`>${skill.name}</span>`), skill.id);

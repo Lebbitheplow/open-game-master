@@ -107,7 +107,11 @@ await test("An act's end brings a hero to the level the pace calls for, one leve
   assert.equal(pay({ level: 5, xp: 6500 }, 5, 1), 7500);
   // Nobody passes level 20.
   assert.equal(pay({ level: 20, xp: 355000 }, 1, 30), 0);
-  assert.equal(logic.actMilestoneLine(["Grusha", "Tobin", "Ilvane", "Pip"]), "The act's end brings Grusha, Tobin, Ilvane and Pip the experience for a new level: level up from your sheet.");
+  assert.equal(logic.actMilestoneLine(["Grusha", "Tobin", "Ilvane", "Pip"].map((name) => ({ name, level: 3 }))), "The act's end brings Grusha, Tobin, Ilvane and Pip the experience for a new level: you can now take level 3 from your sheet.");
+  assert.equal(
+    logic.actMilestoneLine([{ name: "Grusha", level: 3 }, { name: "Pip", level: 4 }]),
+    "The act's end brings Grusha the experience for a new level: you can now take level 3 from your sheet. The act's end brings Pip the experience for a new level: you can now take level 4 from your sheet.",
+  );
   assert.equal(logic.actMilestoneLine([]), "");
 });
 
@@ -289,7 +293,7 @@ await test("An act's end pays each living hero up to the pace, says so at the ta
   assert.equal(table.sheet(tobin.id).xp, 300);
   assert.equal(table.sheet(ahead.id).xp, 327, "ahead of the pace: nothing more");
   assert.equal(table.sheet(fallen.id).xp, 127, "the dead earn nothing");
-  assert.match(line, /^The act's end brings (Pip and Tobin|Tobin and Pip) the experience for a new level: level up from your sheet\.$/);
+  assert.match(line, /^The act's end brings (Pip and Tobin|Tobin and Pip) the experience for a new level: you can now take level 2 from your sheet\.$/);
   const rows = listAuditSince(table.campaignId, new Date(Date.now() - 60_000).toISOString()).filter((entry) => entry.reason === "act 1 milestone");
   assert.deepEqual(rows.map((entry) => entry.delta.amount).sort((a, b) => a - b), [173, 203]);
   assert.equal(awardActMilestone(table.campaignId, 1, 1), null, "a second call finds nothing missing");

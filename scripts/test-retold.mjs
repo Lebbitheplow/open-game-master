@@ -104,6 +104,13 @@ check("a line the story leans on stays: nobody else is named", () => {
   assert.deepEqual(withoutEchoedLines([reply], [`"I counted four stones behind us. Now I count three."`]), [reply]);
 });
 
+// Full epic run 2027-01-01, C8: the table read "her voice carries to the cabin when."
+check("the sentence that led into a player's line does not stop on a hanging word", () => {
+  const line = "Vesper, take the agent's coat and the cabin; we're gone inside ten minutes.";
+  const reply = `She binds the two breathing ones hand and foot with her hempen rope, tight enough that no man slips it, and her voice carries to the cabin when she says, "${line}"\n\nVesper goes through the coat, and the agent's purse is light.`;
+  assert.deepEqual(withoutEchoedLines([reply], [line]), ["She binds the two breathing ones hand and foot with her hempen rope, tight enough that no man slips it, and her voice carries to the cabin.\n\nVesper goes through the coat, and the agent's purse is light."]);
+});
+
 // Issue 1684: the arrival told beside the move, and told again in other words
 // by the call that read the move's result.
 const ARRIVES = "The last light stretches along the ridge, and by the time the path tops out the fog has burned off the slope entirely. Pip and Vesh drop flat behind a line of bent pines, and the quarry camp lies below them in a shallow clearing \u2014 a dozen men, a watchtower of poles and canvas, crates stacked under oilcloth, and a cook fire throwing long shadows across the grass.\n\nVesh watches from the same cover, her voice low. \"Two guards on the ridge path, a third by the crates. That one's the rider.\"\n\nThe guards' backs are partly turned as the light fails, and the rider stands alone near the tower.";

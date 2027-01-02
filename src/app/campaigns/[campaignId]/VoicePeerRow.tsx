@@ -70,15 +70,16 @@ export function VoicePeerRow({
         ) : peer.muted || !peer.producing ? (
           <MicOff className="size-3.5 shrink-0 text-stone-600" />
         ) : (
-          <Mic
-            className={cn("size-3.5 shrink-0", speaking ? "text-emerald-300" : "text-emerald-700")}
-          />
+          <span className={cn("session-voice-mic", speaking && "session-voice-speaking")}>
+            <Mic className="size-3.5" />
+            {speaking ? <span className="sr-only">{t("Speaking")}</span> : null}
+          </span>
         )}
         <span
           className={cn(
             "truncate",
-            speaking && "text-stone-100",
-            isMe ? "text-amber-200" : "text-stone-300",
+            "transition-colors",
+            isMe ? (speaking ? "text-amber-100" : "text-amber-200") : speaking ? "text-stone-100" : "text-stone-300",
           )}
         >
           {peer.username}

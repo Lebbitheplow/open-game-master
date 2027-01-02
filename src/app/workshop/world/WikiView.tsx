@@ -153,14 +153,14 @@ export function WikiView({
           >
             <div className="flex flex-wrap gap-1" role="radiogroup" aria-label={t("Type name")}>
               {doc.types.map((type) => (
-                <button key={type.id} type="button" role="radio" aria-checked={newType === type.id} onClick={() => setNewType(type.id)} className={cn("rounded-md border px-1.5 py-0.5 text-[11px] motion-press", newType === type.id ? "text-stone-950" : "text-stone-300")} style={newType === type.id ? { background: type.color, borderColor: type.color } : { borderColor: tint(type.color, 0.4) }}>
+                <button key={type.id} type="button" role="radio" aria-checked={newType === type.id} onClick={() => setNewType(type.id)} className={cn("rounded-md border px-1.5 py-0.5 text-[11px] motion-press pointer-coarse:min-h-10 pointer-coarse:min-w-10", newType === type.id ? "text-stone-950" : "text-stone-300")} style={newType === type.id ? { background: type.color, borderColor: type.color } : { borderColor: tint(type.color, 0.4) }}>
                   {typeName(t, type)}
                 </button>
               ))}
             </div>
             <p className="text-[11px] text-stone-500">{t("Lands in {shelf}{category}.", { shelf: t(SHELF_LABELS[chosenType.shelf]), category: chosenType.shelf === "lore" ? ` (${t(LORE_CATEGORY_LABELS[chosenType.loreCategory])})` : "" })}</p>
             {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the form opens because the author just pressed New entry */}
-            <input className={cn(ui.input, "text-sm")} placeholder={t("A {type}'s name", { type: typeName(t, chosenType).toLowerCase() })} aria-label={t("Name")} maxLength={80} value={newName} onChange={(event) => setNewName(event.target.value)} autoFocus />
+            <input className={cn(ui.input, "pk-tap text-sm")} placeholder={t("A {type}'s name", { type: typeName(t, chosenType).toLowerCase() })} aria-label={t("Name")} maxLength={80} value={newName} onChange={(event) => setNewName(event.target.value)} autoFocus />
             {api.error ? <PanelError>{api.error}</PanelError> : null}
             <div className="flex justify-end gap-1.5">
               <KitButton tone="small" onClick={() => setMaking(false)}>
@@ -176,7 +176,7 @@ export function WikiView({
         <label className="relative block">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-stone-500" />
           <input
-            className={cn(ui.input, "pl-8 text-xs")}
+            className={cn(ui.input, "pk-tap pl-8 text-xs")}
             placeholder={t("Find by name, a word or a field")}
             aria-label={t("Find an entry")}
             value={query}
@@ -190,13 +190,13 @@ export function WikiView({
         </label>
 
         <div className="flex flex-wrap gap-1" role="group" aria-label={t("Types")}>
-          <button type="button" onClick={() => setTypeFilter("")} className={cn("rounded-md border border-stone-700 px-1.5 py-0.5 text-[11px] motion-press", !typeFilter ? "bg-amber-400/10 text-amber-100" : "text-stone-400")}>
+          <button type="button" onClick={() => setTypeFilter("")} className={cn("rounded-md border border-stone-700 px-1.5 py-0.5 text-[11px] motion-press pointer-coarse:min-h-10 pointer-coarse:min-w-10", !typeFilter ? "bg-amber-400/10 text-amber-100" : "text-stone-400")}>
             {t("All {count}", { count: entities.length })}
           </button>
           {doc.types.map((type) => {
             const count = typeCounts.get(type.id) ?? 0;
             return count ? (
-              <button key={type.id} type="button" onClick={() => setTypeFilter(typeFilter === type.id ? "" : type.id)} className="rounded-md border px-1.5 py-0.5 text-[11px] motion-press" style={typeFilter === type.id ? { background: tint(type.color, 0.25), borderColor: type.color, color: "#f5f0e6" } : { borderColor: tint(type.color, 0.35), color: type.color }}>
+              <button key={type.id} type="button" onClick={() => setTypeFilter(typeFilter === type.id ? "" : type.id)} className="rounded-md border px-1.5 py-0.5 text-[11px] motion-press pointer-coarse:min-h-10 pointer-coarse:min-w-10" style={typeFilter === type.id ? { background: tint(type.color, 0.25), borderColor: type.color, color: "#f5f0e6" } : { borderColor: tint(type.color, 0.35), color: type.color }}>
                 {typeName(t, type)} {count}
               </button>
             ) : null;
@@ -213,7 +213,7 @@ export function WikiView({
           {folderName !== null ? (
             <form className="motion-pop flex gap-1" onSubmit={(event) => { event.preventDefault(); void addFolder(); }}>
               {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the box opens because the author just pressed New folder */}
-              <input className={cn(ui.input, "py-1 text-xs")} placeholder={t("Townsfolk")} aria-label={t("Folder name")} maxLength={60} value={folderName} onChange={(event) => setFolderName(event.target.value)} autoFocus />
+              <input className={cn(ui.input, "pk-tap py-1 text-xs")} placeholder={t("Townsfolk")} aria-label={t("Folder name")} maxLength={60} value={folderName} onChange={(event) => setFolderName(event.target.value)} autoFocus />
               <KitButton tone="small" type="submit" disabled={!folderName.trim()}>{t("Add")}</KitButton>
             </form>
           ) : null}
@@ -222,7 +222,7 @@ export function WikiView({
           <div className="flex max-h-48 flex-col gap-0.5 overflow-y-auto pr-1" data-testid="world-folders">
             {[{ id: "", name: t("Everything"), depth: 0 }, ...folderTree(doc.folders).map(({ folder: entry, depth }) => ({ id: entry.id, name: entry.name, depth })), ...(doc.folders.length ? [{ id: "__none", name: t("In no folder"), depth: 0 }] : [])].map((entry) => (
               <div key={entry.id || "all"} className="group flex shrink-0 items-center">
-                <button type="button" onClick={() => setFolder(entry.id)} className={cn("flex flex-1 items-center gap-1.5 rounded-md px-1.5 py-1 text-left text-xs motion-press", folder === entry.id ? "bg-amber-400/10 text-amber-100" : "text-stone-400 hover:text-stone-200")} style={{ paddingLeft: `${0.375 + entry.depth * 0.75}rem` }}>
+                <button type="button" onClick={() => setFolder(entry.id)} className={cn("flex flex-1 items-center gap-1.5 rounded-md px-1.5 py-1 text-left text-xs motion-press pointer-coarse:min-h-10", folder === entry.id ? "bg-amber-400/10 text-amber-100" : "text-stone-400 hover:text-stone-200")} style={{ paddingLeft: `${0.375 + entry.depth * 0.75}rem` }}>
                   <FolderOpen className="size-3.5 shrink-0" /> {entry.name}
                 </button>
                 {entry.id && entry.id !== "__none" ? (
@@ -252,7 +252,7 @@ export function WikiView({
                   <p className="text-xs text-stone-400">{t("WorldForge keeps the story: its people, places, factions and lore. A monster to fight, an item to hold or a map to stand on is made in its own tool, and Create takes you there; an entry here can then link to it.")}</p>
                   <div className="flex flex-wrap gap-2">
                     {onDraftWorld ? (
-                      <button type="button" onClick={onDraftWorld} className={ui.btnSmall} data-testid="world-empty-outline">
+                      <button type="button" onClick={onDraftWorld} className={cn(ui.btnSmall, "pointer-coarse:min-h-10")} data-testid="world-empty-outline">
                         <Wand2 className="size-4" /> {t("Draft a world from an idea")}
                       </button>
                     ) : null}

@@ -13,7 +13,7 @@ import { jobAlreadyLogged, parseQuestCheck, questSteps, renderQuestSteps } from 
 import { payQuestReward, promiseReward } from "@/lib/dm/quest-reward";
 import { readReward } from "@/lib/dm/quest-reward-logic";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
-import { objectiveUnproven } from "@/lib/dm/story-evidence-logic";
+import { questUnproven } from "@/lib/dm/story-evidence-logic";
 import { passageLines, playSince, storyRecord, unseenPlaces } from "@/lib/dm/story-evidence";
 import { hasHumanDm, narratorIsAi } from "@/lib/dm/viewer";
 import { insertCampaignMessage } from "@/lib/db/messages";
@@ -30,9 +30,9 @@ import { stripReasoningArtifacts } from "@/lib/story-prompt";
 // whose steps are all ticked reads done. With no model, or a reply that
 // cannot be read, no quest changes.
 
-const QUEST_CHECK_SYSTEM = `You keep the quest log of a D&D campaign true to its story. You are given the party's open quests with their open steps, numbered, and what the story has told: the chapters so far, the chapter that just closed, and how it ended. Reply with ONLY a strict JSON object, no code fences, shaped exactly: {"done": [{"step": int, "quote": string}], "taken": {"title": string, "goal": string, "pay": string}|null, "promised": [{"step": int, "pay": string}]}
+const QUEST_CHECK_SYSTEM = `You keep the quest log of a D&D campaign true to its story. You are given the party's open quests with their open steps, numbered, and what the story has told: the chapters so far, the chapter that just closed, and how it ended. Reply with ONLY a strict JSON object, no code fences, shaped exactly: {"done": [{"step": int, "quote": string, "answer": string}], "taken": {"title": string, "goal": string, "pay": string}|null, "promised": [{"step": int, "pay": string}]}
 
-done: the steps the story shows as finished, at any time so far, each with a sentence or two copied word for word from the play given to you that tells of it happening. A step you cannot quote is not finished. A step is finished when what it asks for has happened, however it came about: found, learned, delivered, settled, or made impossible to need because the party resolved it another way. Working toward a step is not the step, and neither is planning it, being offered it or hearing of it. An act or a chapter ending finishes no quest by itself. ${GUESS_IS_NOT_EVENT} Reply [] when none is.
+done: the steps the story shows as finished, at any time so far, each with a sentence or two copied word for word from the play given to you that tells of it happening, and as answer, in a few words, what the story gave for everything the step asks for: the name, the place, the reason, the thing. A step you cannot quote is not finished, nor is one that still has a part without an answer. A step is finished when what it asks for has happened, however it came about: found, learned, delivered, settled, or made impossible to need because the party resolved it another way. Working toward a step is not the step, and neither is planning it, being offered it or hearing of it. An act or a chapter ending finishes no quest by itself. ${GUESS_IS_NOT_EVENT} Reply [] when none is.
 taken: one job somebody asked of the party in the chapter that just closed and the party agreed to take, when it is on no quest listed above: a short title, and as goal one line saying what is to be done, for whom, and what was promised for it; and as pay the coin promised for it, as the story gave it and by whom ("50 gp each from Mira", or "200 gp from Mira" for a sum to share), or "" when no coin was named. null when there is none, when the party did not agree, or when a listed quest already covers it.
 promised: for a listed quest with no pay beside it, the number of any step of it and the coin somebody has promised the party for it, written the same way. Only an amount the story names; coin already handed over counts as part of it. Reply [] when there is none.`;
 
@@ -63,9 +63,12 @@ export async function checkQuests(campaignId: string, chapter: ClosedChapter): P
       return nothing;
     }
     const quests = listQuests(campaignId).filter((quest) => quest.status !== "hidden");
-    const steps = questSteps(quests);
+    const chapters = listChapters(campaignId);
+    // The next chapter opened as this one was sealed.
+    const sealed = chapters.find((entry) => entry.index === chapter.index + 1)?.createdAt ?? "";
+    const steps = questSteps(quests, sealed);
     const arc = campaign.storyArc;
-    const earlier = listChapters(campaignId).filter((entry) => entry.status === "closed" && entry.index < chapter.index).slice(-CHAPTERS_BEFORE);
+    const earlier = chapters.filter((entry) => entry.status === "closed" && entry.index < chapter.index).slice(-CHAPTERS_BEFORE);
     const chapterLines: string[] = [];
     let spent = 0;
     for (const entry of [...earlier].reverse()) {
@@ -88,7 +91,9 @@ export async function checkQuests(campaignId: string, chapter: ClosedChapter): P
     // The whole play, for the lines that speak of each step and for the words
     // the answer gives.
     const play = steps.length ? playSince(campaignId, 0) : [];
-    const passages = steps.length ? passageLines(steps.map((step) => step.text), play, campaign, PASSAGES) : [];
+    // What was told before a quest was made is no answer to it.
+    const since = steps.map((step) => play.filter((line) => (line.at ?? "") > step.since));
+    const passages = steps.length ? passageLines(steps.map((step) => step.text), play, campaign, PASSAGES, since.map((lines) => lines[0]?.seq ?? Infinity)) : [];
     // What the arc itself knows is done: the beats of the act in play that
     // the story has finished, and a saga whose central conflict is settled.
     const act = arc ? currentAct(arc) : 0;
@@ -122,7 +127,7 @@ export async function checkQuests(campaignId: string, chapter: ClosedChapter): P
     const check = parseQuestCheck(raw, steps.length);
     const record = storyRecord(campaign, play, "");
     const unseen = check.done.length ? unseenPlaces(campaignId) : [];
-    const claims = check.done.map((claim) => ({ at: claim.at, missing: objectiveUnproven(steps[claim.at].text, claim.quote, record, unseen) }));
+    const claims = check.done.map((claim) => ({ at: claim.at, missing: questUnproven(steps[claim.at].text, claim, { ...record, play: since[claim.at] }, unseen) }));
     if (process.env.DM_DEBUG) {
       console.log(`[dm-debug] quest check: ${raw.slice(0, 120)} -> done ${claims.map(({ at, missing }) => `${at + 1}${missing ? ` (${missing})` : ""}`).join(", ") || "none"}, taken ${check.taken?.title ?? "none"}`);
     }

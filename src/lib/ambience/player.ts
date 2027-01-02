@@ -1,5 +1,6 @@
 import { bedUnderMusic, cueById } from "@/lib/ambience/catalog";
 import { loopWithin, wrappedTime, type LoopPoints } from "@/lib/ambience/loop-points-logic";
+import type { TableSong, TableSongs } from "@/lib/ambience/table-song-logic";
 
 // The table's sound, as a machine: two looping layers and a pool of
 // one-shots, with every rule about how they fade in, hand over and sit under
@@ -14,6 +15,11 @@ import { loopWithin, wrappedTime, type LoopPoints } from "@/lib/ambience/loop-po
 // A listener can make a layer repeat its take (issue 1262), and a take that
 // comes back after itself and marks loop points jumps back on the same
 // element instead (loop-points-logic.ts).
+//
+// Which take is the table's to say where it says one (issue 1683,
+// table-song-logic.ts): a device goes on to the next at its own song's end,
+// says so, and follows when the table moves. A listener who pressed Next for
+// themselves is apart from it until the next song.
 //
 // Framework-free and element-agnostic: the hook hands in how to make an
 // element and how to let it go (the output router wants to know about every
@@ -44,6 +50,8 @@ export type PlayerDeps = {
   // How an element is made this loud: not every device lets a page set its
   // volume (src/lib/media-level.ts). Left out, the volume is set.
   setLevel?: (audio: AudioLike, level: number) => void;
+  // This device played the table's song, the one from `at`, to its end.
+  songEnded?: (layer: AmbienceLayerName, at: number) => void;
   now: () => number;
 };
 
@@ -64,6 +72,8 @@ export type LayerSnapshot = {
   playing: boolean;
   // Playing, and held silent because the music has a tune and so has this.
   hushed: boolean;
+  // On a song of this listener's own while the table is on another.
+  apart: boolean;
 };
 
 export type PlayerSnapshot = {
@@ -77,7 +87,16 @@ export const CROSSFADE_MS = 1500;
 // How far the room drops while the DM's narration is being read aloud. Not
 // silence: the room should still be there behind the voice.
 export const DUCK = 0.3;
-const STING_POOL = 3;
+// Three sounds can start together (sting-queue-logic.ts), and the fourth is
+// for a longer one they land on, such as a scare's scream, which they would
+// otherwise cut off.
+const STING_POOL = 4;
+
+type Sting = { audio: AudioLike; gain: number; ready: string; starting: Promise<void> | null };
+
+// Free for another sound. One still loading is not: taken, its own sound
+// would never be heard.
+const idle = (entry: Sting) => !entry.starting && (entry.audio.paused || entry.audio.ended);
 
 type Voice = {
   audio: AudioLike;
@@ -111,6 +130,12 @@ type Layer = {
   retiring: Voice[];
   // A play() the browser refused, to be retried on unlock.
   blocked: boolean;
+  // The last of the table's songs this layer went along with, or chose not
+  // to: only a later one moves it.
+  followed: number;
+  // The table's song this device last said had ended: until the answer it is
+  // ahead of the table, not apart from it.
+  reported: number;
 };
 
 function clamp(value: number): number {
@@ -123,6 +148,8 @@ function clamp(value: number): number {
 // scare on such a table would play nothing at all.
 const OLDER_PACK_STING: Record<string, string> = {
   spell_acid: "spell_dark",
+  gunshot: "hit_ranged",
+  energy_shot: "hit_ranged",
   spell_poison: "spell_dark",
   spell_psychic: "magic_cast",
   teleport: "magic_cast",
@@ -144,21 +171,28 @@ export class AmbiencePlayer {
   private tunes: ReadonlySet<string> = new Set();
   // Layers the listener asked to stay on their take.
   private repeat: Record<AmbienceLayerName, boolean> = { bed: false, music: false };
+  // Layers on repeat for the whole table: its song comes back, and a listener
+  // apart from it still comes back to it.
+  private tableRepeat: Record<AmbienceLayerName, boolean> = { bed: false, music: false };
   // What the table asked for, kept apart from what is resolved: the scene
   // usually arrives before the library does, and must be tried again then.
   private wanted: Record<AmbienceLayerName, string | null> = { bed: null, music: null };
+  // The song the table is on, for the cues it says one for.
+  private songs: TableSongs = {};
   private levels: Levels = { master: 0.6, bed: 1, music: 1, muted: false, ducked: false };
   private unlocked = false;
   // `ready` is the file an idle element was handed ahead of its sting.
-  private stings: { audio: AudioLike; gain: number; ready: string }[] = [];
+  // `starting` is a play() still unanswered: the apps fetch a sound before
+  // they start it, and until then its element looks paused.
+  private stings: Sting[] = [];
   private listeners = new Set<() => void>();
   private disposed = false;
 
   constructor(deps: PlayerDeps) {
     this.deps = deps;
     this.layers = {
-      bed: { name: "bed", cueId: null, urls: [], index: 0, current: null, retiring: [], blocked: false },
-      music: { name: "music", cueId: null, urls: [], index: 0, current: null, retiring: [], blocked: false },
+      bed: { name: "bed", cueId: null, urls: [], index: 0, current: null, retiring: [], blocked: false, followed: 0, reported: 0 },
+      music: { name: "music", cueId: null, urls: [], index: 0, current: null, retiring: [], blocked: false, followed: 0, reported: 0 },
     };
   }
 
@@ -176,10 +210,22 @@ export class AmbiencePlayer {
 
   // What the table is hearing. A cue with no file here is silence, not an
   // error: the library is installed separately and may be partial.
-  setScene(bed: string | null, music: string | null) {
+  setScene(bed: string | null, music: string | null, songs: TableSongs = {}) {
+    const before = this.wanted;
     this.wanted = { bed, music };
-    this.setLayer("bed", bed);
-    this.setLayer("music", music);
+    for (const name of ["bed", "music"] as const) {
+      const known = this.songs[name];
+      const told = songs[name];
+      // The page may still hold the state from before an answer the player
+      // already has (followSongs).
+      this.songs[name] = told && known && before[name] === this.wanted[name] && known.at > told.at ? known : told;
+      this.setLayer(name, this.wanted[name]);
+    }
+  }
+
+  // Where the table is, answered to a song this device said had ended.
+  followSongs(songs: TableSongs) {
+    this.setScene(this.wanted.bed, this.wanted.music, songs);
   }
 
   setLevels(levels: Partial<Levels>) {
@@ -220,8 +266,9 @@ export class AmbiencePlayer {
 
   // Stay on the take that is playing rather than moving to the next one at
   // its end. Takes effect at the next end: nothing is cut.
-  setRepeat(name: AmbienceLayerName, repeat: boolean) {
+  setRepeat(name: AmbienceLayerName, repeat: boolean, table = false) {
     this.repeat[name] = repeat;
+    this.tableRepeat[name] = table;
   }
 
   // The next take of whatever this layer is playing, now rather than at the
@@ -232,6 +279,7 @@ export class AmbiencePlayer {
     if (!layer.cueId || !layer.urls.length) {
       return;
     }
+    layer.reported = 0;
     this.start(layer, (layer.index + 1) % layer.urls.length, true);
     this.changed();
   }
@@ -240,19 +288,23 @@ export class AmbiencePlayer {
   // together the second one is simply the one you hear. A few elements are
   // reused rather than one made per sound, because each stays registered
   // with the output router for as long as it exists.
-  sting(cueId: string) {
+  //
+  // A cue with several recordings plays another from one blow to the next.
+  // `at` is the moment the server gave the event, so every device in the room
+  // picks the same one.
+  sting(cueId: string, at = 0) {
     // An older pack can still play the cue this event used before the
     // specialised effects shipped. A missing manual effect stays silent.
     if (!this.tracks[cueId]?.length) {
       cueId = OLDER_PACK_STING[cueId] ?? cueId;
     }
-    const url = this.tracks[cueId]?.[0];
-    if (!url || !this.unlocked || this.levels.muted) {
+    const takes = this.tracks[cueId] ?? [];
+    if (!takes.length || !this.unlocked || this.levels.muted) {
       return;
     }
-    const idle = (entry: { audio: AudioLike }) => entry.audio.paused || entry.audio.ended;
-    let sting = this.stings.find((entry) => entry.ready === url && idle(entry));
+    let sting = this.stings.find((entry) => takes.includes(entry.ready) && idle(entry));
     const primed = Boolean(sting);
+    const url = sting?.ready || takes[Math.abs(Math.trunc(at)) % takes.length];
     // Another sound leaves a primed element for its own sting while the
     // pool has room, and takes it only when it does not.
     sting ??= this.stings.find((entry) => !entry.ready && idle(entry));
@@ -261,7 +313,7 @@ export class AmbiencePlayer {
     }
     if (!sting) {
       if (this.stings.length < STING_POOL) {
-        sting = { audio: this.deps.create(url), gain: 0, ready: "" };
+        sting = { audio: this.deps.create(url), gain: 0, ready: "", starting: null };
         this.stings.push(sting);
       } else {
         sting = this.stings[0];
@@ -275,7 +327,15 @@ export class AmbiencePlayer {
     sting.ready = "";
     sting.gain = cueById(cueId)?.gain ?? 0.7;
     this.setLevel(sting.audio, clamp(this.levels.master * sting.gain));
-    void sting.audio.play().catch(() => {});
+    const entry = sting;
+    const starting = entry.audio.play();
+    entry.starting = starting;
+    const answered = () => {
+      if (entry.starting === starting) {
+        entry.starting = null;
+      }
+    };
+    starting.then(answered, answered);
   }
 
   // A sting the table is about to hear at a set moment (a pop scare's):
@@ -288,7 +348,6 @@ export class AmbiencePlayer {
     if (!url || this.levels.muted) {
       return;
     }
-    const idle = (entry: { audio: AudioLike }) => entry.audio.paused || entry.audio.ended;
     if (this.stings.some((entry) => entry.ready === url && idle(entry))) {
       return;
     }
@@ -297,7 +356,7 @@ export class AmbiencePlayer {
       if (this.stings.length >= STING_POOL) {
         return;
       }
-      sting = { audio: this.deps.create(url), gain: 0, ready: "" };
+      sting = { audio: this.deps.create(url), gain: 0, ready: "", starting: null };
       this.stings.push(sting);
     }
     sting.audio.preload = "auto";
@@ -329,7 +388,7 @@ export class AmbiencePlayer {
           // element reports a duration and is actually running, so a take
           // still buffering is not pushed out by a stale number.
           if (!voice.audio.paused && left <= CROSSFADE_MS / 1000 && voice.audio.currentTime > CROSSFADE_MS / 1000) {
-            this.start(layer, this.nextIndex(layer), false);
+            this.handOver(layer, false);
           }
         }
       }
@@ -349,6 +408,7 @@ export class AmbiencePlayer {
       takes: layer.urls.length,
       playing: Boolean(layer.current && !layer.current.audio.paused),
       hushed: layer.current?.under.to === 0,
+      apart: this.isApart(layer) && layer.reported !== this.songs[layer.name]?.at,
     });
     return {
       bed: info(this.layers.bed),
@@ -400,13 +460,18 @@ export class AmbiencePlayer {
     if (resolved === layer.cueId) {
       const tracksChanged = urls.length !== layer.urls.length || urls.some((url, index) => url !== layer.urls[index]);
       if (!tracksChanged) {
+        this.follow(layer);
         return;
       }
       const currentIndex = layer.current ? urls.indexOf(layer.current.url) : -1;
       layer.urls = urls;
       if (currentIndex >= 0) {
         layer.index = currentIndex;
+        this.follow(layer);
         this.changed();
+        return;
+      }
+      if (this.follow(layer)) {
         return;
       }
       layer.index = Math.min(layer.index, urls.length - 1);
@@ -419,9 +484,11 @@ export class AmbiencePlayer {
     layer.cueId = resolved;
     layer.urls = urls;
     this.aimUnder();
-    // A fresh cue starts on whichever take comes up, so two tables in the
-    // same tavern are not in lockstep and a long session hears them all.
-    layer.index = urls.length ? Math.floor(Math.random() * urls.length) : 0;
+    // A fresh cue starts on the table's song. Where the table names none, on
+    // whichever take comes up, so a long session hears them all.
+    const song = this.tableSong(layer);
+    layer.followed = song?.at ?? 0;
+    layer.index = song ? urls.indexOf(song.url) : urls.length ? Math.floor(Math.random() * urls.length) : 0;
     if (!resolved) {
       this.stop(layer);
     } else if (this.unlocked) {
@@ -475,7 +542,7 @@ export class AmbiencePlayer {
         }
         // The tick missed the tail (a throttled background tab): hand over
         // now, with a cut rather than silence.
-        this.start(layer, this.nextIndex(layer), true);
+        this.handOver(layer, true);
         this.changed();
       },
     };
@@ -490,17 +557,65 @@ export class AmbiencePlayer {
     this.play(layer, voice);
   }
 
-  // The take that follows this one: itself when the listener asked the
-  // layer to repeat.
-  private nextIndex(layer: Layer): number {
-    return this.repeat[layer.name] ? layer.index : (layer.index + 1) % layer.urls.length;
+  // The take that follows the one ending: itself when the layer repeats, the
+  // table's when this listener was on one of their own, or else the next, and
+  // the table is told so the others come along.
+  private handOver(layer: Layer, cut: boolean) {
+    const song = this.tableSong(layer);
+    if (song && this.isApart(layer) && !this.repeat[layer.name]) {
+      this.start(layer, layer.urls.indexOf(song.url), cut);
+    } else if (this.repeats(layer)) {
+      this.start(layer, layer.index, cut);
+    } else {
+      this.start(layer, (layer.index + 1) % layer.urls.length, cut);
+      if (song) {
+        layer.reported = song.at;
+        this.deps.songEnded?.(layer.name, song.at);
+      }
+    }
+  }
+
+  // Whether the take that is on comes back after itself.
+  private repeats(layer: Layer): boolean {
+    return this.repeat[layer.name] || (this.tableRepeat[layer.name] && !this.isApart(layer));
+  }
+
+  // The table's song, where this device's list has it.
+  private tableSong(layer: Layer): TableSong | null {
+    const song = this.songs[layer.name];
+    return song && layer.urls.includes(song.url) ? song : null;
+  }
+
+  private isApart(layer: Layer): boolean {
+    const song = this.tableSong(layer);
+    return Boolean(song && layer.urls[layer.index] !== song.url);
+  }
+
+  // Goes along with a song the table went to since the last one, and says
+  // whether it moved. A song this listener repeats is only left for one
+  // somebody picked.
+  private follow(layer: Layer): boolean {
+    const song = this.tableSong(layer);
+    if (!song || song.at <= layer.followed) {
+      return false;
+    }
+    layer.followed = song.at;
+    if (!this.isApart(layer) || (this.repeat[layer.name] && !song.picked)) {
+      return false;
+    }
+    layer.index = layer.urls.indexOf(song.url);
+    if (this.unlocked) {
+      this.start(layer, layer.index, true);
+    }
+    this.changed();
+    return true;
   }
 
   // The loop this voice keeps to, or null when it plays to the end and hands
   // over: a take moving on to another plays its outro first.
   private loopOf(layer: Layer, voice: Voice): LoopPoints | null {
     const loop = this.loops[voice.url];
-    return loop && (this.repeat[layer.name] || layer.urls.length === 1) ? loopWithin(loop, voice.audio.duration) : null;
+    return loop && (this.repeats(layer) || layer.urls.length === 1) ? loopWithin(loop, voice.audio.duration) : null;
   }
 
   private play(layer: Layer, voice: Voice) {

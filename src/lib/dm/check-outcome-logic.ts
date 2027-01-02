@@ -12,19 +12,19 @@
 //   - what a miss gives (nothing of what a success would have told) and
 //     what it must not be told as;
 //   - that a deed's miss costs something, and the tools that apply a price;
-//   - when the same question has been missed before, that it is not asked
-//     again and the story goes on at a price or by another door;
+//   - when the same question has been missed before, or the check guards the
+//     story's beat, only that the story goes on at a price or by another door;
 //   - what a success gives: a fact, stated;
 //   - and for a check sent with no difficulty, where the total falls.
 
 import { DIFFICULTY_TIERS, dcForDifficulty } from "@/lib/srd/dc";
 
-type Family = "lore" | "search" | "read" | "sway" | "deed";
+export type CheckFamily = "lore" | "search" | "read" | "sway" | "deed";
 
 // Each skill's family. A check with a tool, or a bare Strength, Dexterity or
 // Constitution check, is a deed; a bare Intelligence check is lore, a bare
 // Wisdom check a search, a bare Charisma check a sway.
-const SKILL_FAMILY: Record<string, Family> = {
+const SKILL_FAMILY: Record<string, CheckFamily> = {
   arcana: "lore",
   history: "lore",
   nature: "lore",
@@ -44,40 +44,71 @@ const SKILL_FAMILY: Record<string, Family> = {
   sleight_of_hand: "deed",
   animal_handling: "deed",
 };
-const ABILITY_FAMILY: Record<string, Family> = { str: "deed", dex: "deed", con: "deed", int: "lore", wis: "search", cha: "sway" };
+const ABILITY_FAMILY: Record<string, CheckFamily> = { str: "deed", dex: "deed", con: "deed", int: "lore", wis: "search", cha: "sway" };
 
-export function checkFamily(check: { skill?: string | null; ability?: string | null; tool?: string | null }): Family {
+export function checkFamily(check: { skill?: string | null; ability?: string | null; tool?: string | null }): CheckFamily {
   if (check.tool) {
     return "deed";
   }
   return (check.skill ? SKILL_FAMILY[check.skill] : undefined) ?? ABILITY_FAMILY[check.ability ?? ""] ?? "deed";
 }
 
-const PRICE = "Name the price and apply it with its tool (apply_hazard or apply_damage for harm, pass_time for time lost, remove_item for a thing lost, set_condition for a state)";
+const PRICE = "apply it with its tool (apply_hazard or apply_damage for harm, pass_time for time lost, remove_item for a thing lost, set_condition for a state)";
 
-const MISS: Record<Family, string> = {
-  lore: "A miss: they do not learn it. Tell nothing a success would have told, not as a hunch either; say what is plain without the roll, and where the answer might be had.",
-  search: "A miss: they find nothing, which is not the same as nothing being there. Never tell the place as clear or safe (\"no trap\", \"nobody near\"), and give no hint of what was missed.",
-  read: "A miss: they cannot read this person. Do not tell what is hidden, and do not have the person give it away in the same breath.",
+// One instruction each. A failed search was told "they find nothing" beside
+// "that is not nothing being there", and the table read the first half: "one
+// unbroken face of rock, no worked edge, no door, no hollow" where there was a
+// door, "the columns add up" over a cooked book; and once the find itself, on
+// a 2 against 15 (epic run 2027-01-01, #5). So a miss says what was gone
+// through and that they cannot tell, which neither clears the place nor gives
+// the find.
+const MISS: Record<CheckFamily, string> = {
+  lore: "A miss: they do not know. Say what they tried to recall or work out, and that it does not come. Never the answer or a hunch of it, and never that there is nothing to know; say where it might be had.",
+  search: "A miss: they cannot tell. Say what they went through, and that they cannot say whether there is anything there. Never that the place is clear, safe, honest or empty (\"no trap\", \"nobody near\", \"the columns add up\"), and never the find or a hint of it.",
+  read: "A miss: they cannot tell what this person is about. Never what is hidden, never that the person is honest or hides nothing, and the person does not give it away in the same breath.",
   sway: "A miss: the person is not moved. Show their answer, in words or in what they do.",
-  deed: `A miss costs something now: seen or heard, time or footing lost, hurt, a thing broken or dropped. ${PRICE}, and tell it; never narrate the attempt as having worked, nor as done and then undone.`,
+  deed: `A miss costs something now: seen or heard, time or footing lost, hurt, a thing broken or dropped. Name that price once and ${PRICE}, and tell it; never narrate the attempt as having worked, nor as done and then undone. Whoever is alerted acts on it in this same telling.`,
 };
 
 // What a success gives. It was told as a mood: a Perception of 26, a Nature
 // of 24 and an Investigation of 13 on one turn found "something the party will
 // have to walk closer to hear" (arc run 2026-12-28, #57). A deed or a word
 // that works shows itself in what happens next.
-const HIT: Partial<Record<Family, string>> = {
-  lore: "A success. If they were working something, it works. If they were asking, answer: state outright one new fact they can act on (a name, a cause, a weakness, a place, a number). Not that it feels old, wrong or meaningful, and not that they would have to look closer.",
-  search: "A success: they find something. State outright what it is and where, how many or which way, and what it opens to them. If nothing is hidden here, say they are sure of that, and give the one useful thing the place does show. Not a feeling, and not that they would have to look closer.",
+const HIT: Partial<Record<CheckFamily, string>> = {
+  lore: "A success. If they were working something, it works. If they were asking, answer: state outright one new fact they can act on, the name, cause, weakness, place or number itself. Not that it feels old, wrong or meaningful, and not that they would have to look closer.",
+  search: "A success: they find something. State outright what it is and where, the count or the way itself (\"four men and a boat\", never \"a number they can use\"), and what it opens to them. If nothing is hidden here, say they are sure of that, and give the one useful thing the place does show. Not a feeling, and not that they would have to look closer.",
   read: "A success: they read this person. State outright what the person wants, fears or keeps back, not that something is off.",
 };
 
-// A group that failed its swim "coughed once" and went on unharmed (F57).
-const GROUP_MISS = `A failed group check costs the group something now: harm, exhaustion, time or gear lost, or a worse place to stand on the far side. ${PRICE}, and tell it. They may still get where they were going, not unscathed.`;
+// A miss is the miss of one deed. Vesper cast Message to the roof and crept up
+// to the door, and the Stealth that failed took the whisper with it: "it never
+// leaves her lips" (full epic run 2027-01-01, B21).
+const ONLY_THIS = "Only what was rolled for failed: a spell cast, a word spoken and anything else their post did still happens.";
 
-// The story does not stop on a check.
-const THROUGH = "The story does not stop here: they get through at a price (time, a resource, harm, a complication, an enemy forewarned) or another way opens now. Say which.";
+// A group that failed its swim "coughed once" and went on unharmed (F57).
+const GROUP_MISS = `A failed group check costs the group something now: harm, exhaustion, time or gear lost, or a worse place to stand on the far side. Name that price once and ${PRICE}. They may still get where they were going, not unscathed.`;
+
+// The story does not stop on a check. This is said in place of what a miss
+// means, never beside it: a check that guarded the story was answered with
+// "tell nothing they would have learned" and "they get through at a price" in
+// one note, and each narrator kept the half it liked (epic run 2027-01-01,
+// #5).
+const THROUGH: Record<CheckFamily, string> = {
+  lore: "they get the answer they were after, at a price",
+  search: "they find what they were after, at a price",
+  read: "they read this person, at a price",
+  sway: "the person gives way, at a price",
+  deed: "they get through, at a price",
+};
+const through = (family: CheckFamily) => `A miss that does not stop the story: ${THROUGH[family]} (time, a resource, harm, a complication, an enemy forewarned), or another way opens now. Say which, name the price once and ${PRICE}.`;
+
+// Whether a miss lets them through at a price instead of closing the door: the
+// check guards the story's current beat, or this is the third miss at the
+// same question. What the claims reader must not take for a miss told as a
+// success (src/lib/dm/story-faith-logic.ts).
+export function missGetsThrough(missesBefore: number, guardsBeat: boolean): boolean {
+  return guardsBeat || missesBefore >= 2;
+}
 
 // What the result means, for the note the GM narrates from. `missesBefore`:
 // how many times running this question was missed before this roll.
@@ -97,15 +128,14 @@ export function outcomeMeans(input: {
     const hit = HIT[family];
     return hit ? `${hit}${input.untold ? ` ${input.untold}` : ""}` : null;
   }
-  const said = [input.group && family === "deed" ? GROUP_MISS : MISS[family]];
-  if (input.missesBefore >= 2) {
-    said.push(`This is miss ${input.missesBefore + 1} at the same question: it is not rolled again. ${THROUGH}`);
-  } else if (input.guardsBeat) {
-    said.push(`This check stands in the way of the story's current beat, and a miss must not close it. ${THROUGH}`);
-  } else if (input.missesBefore === 1) {
-    said.push("This is the second miss at the same question: do not ask for the same check again unless something has changed. Offer another way.");
+  if (missGetsThrough(input.missesBefore, input.guardsBeat)) {
+    return `${through(family)}${input.missesBefore >= 2 ? ` This is miss ${input.missesBefore + 1} at the same question: it is not rolled again.` : ""}`;
   }
-  return said.join(" ");
+  const miss = family === "deed" ? `${input.group ? GROUP_MISS : MISS.deed} ${ONLY_THIS}` : MISS[family];
+  if (input.missesBefore === 1) {
+    return `${miss} This is the second miss at the same question: do not ask for the same check again unless something has changed. Offer another way.`;
+  }
+  return miss;
 }
 
 
@@ -126,8 +156,8 @@ export function unnoticedNote(input: { sense: string; dc: number; why: string; m
   return `No one notices ${hidden ?? "it"}: ${input.why}. ${kept} Tell the scene as it looks without ${hidden ? "them" : "it"}. A hero who then searches rolls for it (request_roll ${sense}, DC ${dc})${hidden ? `, and ${hidden} is seen once they act in the open` : ""}.`;
 }
 
-// A check sent with no difficulty cannot fail, and the narrator judged the
-// number as it liked (22 of one campaign's 80 checks). The total is read
+// A card with no DC cannot fail. Every check has one before its dice now
+// (check-memory.ts assumedDc), and only a card dealt before that is read
 // against the ladder, so the telling is held to what it beats.
 export function ladderReading(total: number, shift = 0): string {
   const rungs = DIFFICULTY_TIERS.map((tier) => ({ tier, dc: dcForDifficulty(tier, shift) }));

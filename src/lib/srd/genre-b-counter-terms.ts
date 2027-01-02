@@ -17,6 +17,8 @@ type Terms = {
   passive?: boolean;
   // The holder's state a use asks for (src/lib/srd/counter-rules.ts counterGate).
   requires?: "below_half";
+  // Used only in a fight (counterGate, the card's shut reason and the tool's refusal).
+  fightOnly?: boolean;
 };
 
 const GENRE_B_COUNTER_TERMS: Record<string, Terms> = {
@@ -30,6 +32,10 @@ const GENRE_B_COUNTER_TERMS: Record<string, Terms> = {
   // "when an ally within 30 ft drops to 0 HP, they instead drop to WIS-mod x 5
   // HP": the damage path spends it (src/lib/dm/genre-b-drops.ts).
   post_apocalyptic_stand_at_the_dawn: { passive: true },
+  // "1/long rest, when you drop to 0 HP, keep fighting": the drop itself spends
+  // it (src/lib/dm/death.ts witnessedUse), so no card is dealt and a
+  // use_resource call of its own, which spent the use for nothing, is refused.
+  post_apocalyptic_witnessed: { passive: true },
   // "When your beast would drop to 0 HP, 1/long rest it drops to 1 instead; the
   // same holds for you while it lives": the damage path spends it
   // (src/lib/dm/genre-b-post-apocalyptic-beast.ts).
@@ -50,6 +56,10 @@ const GENRE_B_COUNTER_TERMS: Record<string, Terms> = {
   steampunk_overpressure_valve: { upgrades: [{ match: "Perpetual Motion", uses: 2 }] },
   steampunk_catalyst_stone: { upgrades: [{ match: "Improved Catalyst", uses: 3 }] },
   steampunk_overclock: { upgrades: [{ match: "Fourth Gadget", uses: 2 }] },
+  // Used on the holder's own turn in a fight: the cantrip a surge moves to
+  // the bonus action is the turn's (src/lib/dm/resource-turn.ts castMarkCharge).
+  post_apocalyptic_surge_of_change: { fightOnly: true },
+  steampunk_surge_casting: { fightOnly: true },
 };
 
 // The terms one generated row takes, its own upgrade lines kept.

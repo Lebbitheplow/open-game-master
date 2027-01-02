@@ -205,6 +205,9 @@ const LEAD_IN_WORDS = 8;
 // "... and leans in, and says quietly," before a line: what is left of the
 // sentence when the line goes ends before the speaking.
 const SPEAKING_TAIL = new RegExp(`[,;]?\\s*(?:(?:and|then|und|et|y|e)\\s+)*(?:(?:he|she|they|it|er|sie|il|elle|ella|él|lui|lei)\\s+)?${SPEAKS}(?!\\p{L})(?:\\s+[^\\s,.;:]+){0,3}\\s*[,:]?\\s*$`, "iu");
+// "... and her voice carries to the cabin when she says," loses the speaking
+// and must not stop on the "when" (full epic run 2027-01-01, C8).
+const HANGING_WORD = /[\s,;:\u2013\u2014-]+(?:when|as|while|before|after|until|because|if|and|but|or|that|with|then|als|wenn|während|bevor|bis|weil|und|aber|quand|lorsque|comme|avant|et|mais|cuando|mientras|antes|y|pero|quando|mentre|prima|e|ma|mas|enquanto)$/iu;
 const LEANS_BACK = /^\s*(?:he|she|they|it|his|her|their|its|er|sie|es|il|elle|ils|elles|lui|lei|ella|él|ele|ela)(?!\p{L})/iu;
 const STOP = /[.!?…]["'”’»)\]*_]*\s+|\n+/gu;
 
@@ -234,7 +237,8 @@ function echoCut(text: string, echo: Echo): { from: number; to: number; instead:
   const to = echo.to + after.length;
   let instead = "";
   if (before) {
-    const told = before.replace(SPEAKING_TAIL, "").replace(/[\s,;:\u2013\u2014-]+$/u, "");
+    const spoken = before.replace(SPEAKING_TAIL, "").replace(/[\s,;:\u2013\u2014-]+$/u, "");
+    const told = spoken === before ? before : spoken.replace(HANGING_WORD, "");
     if (spokenWords(textKey(told)) >= 4) {
       // A line set into the grammar of its sentence cannot leave it.
       if (told === before) {

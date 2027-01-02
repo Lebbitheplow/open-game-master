@@ -22,11 +22,11 @@ const ai = await aiEngine(world);
 const route = await world.route("campaigns/[campaignId]/overworld");
 const ctx = { params: Promise.resolve({ campaignId }) };
 
-async function call(method, body) {
+async function call(method, body, locale) {
   const response = await route[method](
     new Request(`http://local/api/campaigns/${campaignId}/overworld`, {
       method,
-      headers: { "content-type": "application/json" },
+      headers: { "content-type": "application/json", ...(locale ? { "x-odm-locale": locale } : {}) },
       ...(body ? { body: JSON.stringify(body) } : {}),
     }),
     ctx,
@@ -132,6 +132,14 @@ await test("Renamed, taken off and put back: the land follows its kingdom.", asy
   await call("PATCH", { kingdomGrid: before.grid });
   assert.ok(!getOverworld(campaignId).kingdoms.grid.includes("B"), "an undo brings back no land for a kingdom that is gone");
   assert.equal((await call("PATCH", { kingdomGrid: "AAA" })).status, 400, "a grid of another size");
+});
+
+await test("A kingdom's refusal reads in the GM's language.", async () => {
+  world.signIn(owner);
+  const refused = async (locale) => (await call("PATCH", { kingdomRuler: { id: "A", ruler: "nobody" } }, locale)).body.error;
+  assert.equal(await refused("en"), "That is not a faction of this world.");
+  assert.equal(await refused("fr"), "Ce n’est pas une faction de ce monde.");
+  assert.equal((await call("PATCH", { kingdomRuler: { id: "Z", ruler: "" } }, "de")).body.error, "Dieses Königreich ist nicht mehr auf dieser Karte.");
 });
 
 finish();

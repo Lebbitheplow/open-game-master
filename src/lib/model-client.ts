@@ -207,6 +207,14 @@ export type ChatRequestOptions = {
   // Ollama has no budget of its own, and Qwen3.5 9B there thought 18,700
   // characters to the reply cap and wrote nothing.
   reasoningBudgetChars?: number;
+  // The most tokens this call may think, below what the admin's budget allows:
+  // held by the server where it takes a budget, by this app's own cut on any
+  // other local backend.
+  thinkingTokens?: number;
+  // `thinking` only where the server holds the thought to that length and
+  // goes on to the answer in the same call; anywhere else without, since a
+  // thought cut from here is a call asked twice.
+  thinkingWhereHeld?: true;
   // The second ask of a call whose thought was cut: it is not cut again.
   decidesNow?: true;
   // The most this call's reply may run to: what the window leaves after the
@@ -255,6 +263,11 @@ export type ChatRequestOptions = {
   // of a streamed call pinned to a slot; a server that knows no such field
   // never calls it.
   onPromptKept?: (tokens: number) => void;
+  // Told the name of each tool call as the model begins its arguments, so work
+  // the call will need can start while they are still being written. Only from
+  // a stream that sends a call in pieces (Chat Completions); a caller must not
+  // count on being told, and a call asked again may be told of twice.
+  onToolCall?: (name: string) => void;
   // Only read by the "harness" provider (src/lib/harness/bridge.ts). An agent
   // program reads its tool list once, when it starts, so the DM loop hands
   // over every tool the turn could offer; the bridge still refuses a call
@@ -917,8 +930,11 @@ function createRequestTimeout(ms: number) {
 }
 
 // A call that got no reply, as every caller is handed it: what to tell the
-// table, the status, and the backend's own words where it had some.
+// table, the status, and the backend's own words where it had some. Logged as
+// well: not every caller says why its call came to nothing, and a server log
+// with no word of a model that refuses reads as one that is broken.
 function failedResult(status: number, error: string, detail?: string): UpstreamResult {
+  console.warn(`[model] ${error} (${status})${detail?.trim() ? `: ${detail.trim()}` : ""}`);
   return { error: Response.json(detail === undefined ? { error } : { error, detail }, { status }) };
 }
 
@@ -1080,7 +1096,8 @@ function reasoningCap(options: ChatRequestOptions, local: boolean): number | und
   if (options.decidesNow) {
     return undefined;
   }
-  return options.reasoningBudgetChars ?? (local ? thinkingBudgetChars(serverEnv("DM_THINKING_BUDGET")) || undefined : undefined);
+  const held = local ? thinkingBudgetChars(serverEnv("DM_THINKING_BUDGET"), options.thinkingTokens) || undefined : undefined;
+  return options.reasoningBudgetChars === undefined ? held : Math.min(options.reasoningBudgetChars, held ?? options.reasoningBudgetChars);
 }
 
 // A reply that arrived whole cannot be stopped early, but one that may only
@@ -1340,8 +1357,9 @@ async function requestCustomMessageNow(
   model: string,
   apiKey: string,
   messages: ChatMessage[],
-  options: ChatRequestOptions = {},
+  asked: ChatRequestOptions = {},
 ): Promise<UpstreamResult> {
+  let options = asked;
   const { tools, toolChoice, temperature, onDelta } = options;
   const trimmedBase = (baseUrl || "").trim();
 
@@ -1412,6 +1430,9 @@ async function requestCustomMessageNow(
   const routeKey = contextCacheKey(trimmedBase, resolvedModel);
   const route: OpenAiToolRoute = learnedToolRoutes.get(routeKey) ?? "chat";
   const viaResponses = route === "responses";
+  if (options.thinkingWhereHeld && !(caps.allowTemplateKwargs && reasoningKnobs.get(routeKey) === "switch")) {
+    options = { ...options, thinking: false };
+  }
   const dropped = new Set([
     ...(rememberedDrops.get(routeKey) ?? []),
     ...(options.dropParams ?? []),
@@ -1454,7 +1475,7 @@ async function requestCustomMessageNow(
   });
   const facts = templateFacts.get(routeKey);
   const steadyThinking = Boolean(tools?.length) && facts?.thinkingLeads === true;
-  const thinkingBudget = options.thinking === true ? thinkingBudgetTokens(serverEnv("DM_THINKING_BUDGET")) : 0;
+  const thinkingBudget = options.thinking === true ? thinkingBudgetTokens(serverEnv("DM_THINKING_BUDGET"), options.thinkingTokens) : 0;
   const requestPayload: Record<string, unknown> = viaResponses
     ? responsesPayload({
         model: resolvedModel,
@@ -1561,7 +1582,10 @@ async function requestCustomMessageNow(
     }
     if (options.slot !== undefined) {
       requestPayload.id_slot = options.slot;
-      if (options.onPromptKept && onDelta) {
+      // Said batch by batch while it reads, which also keeps the call's
+      // silence short: a laptop's graphics take longer over the rules of a
+      // first turn than the whole time a silent backend is given.
+      if (onDelta) {
         requestPayload.return_progress = true;
       }
     }
@@ -1898,7 +1922,13 @@ async function requestCustomMessageNow(
           guardedDelta?.(delta.content);
         }
         if (Array.isArray(delta?.tool_calls)) {
+          const begun = toolCalls.map((call) => Boolean(call?.function.arguments));
           addToolCallPieces(toolCalls, delta.tool_calls);
+          toolCalls.forEach((call, index) => {
+            if (call?.function.arguments && !begun[index]) {
+              options.onToolCall?.(call.function.name);
+            }
+          });
         }
       }, noteJobProgress);
     } catch (error) {
@@ -1988,7 +2018,7 @@ async function requestLocalMessageNow(
   // this spends most of the token budget on a hidden channel before any
   // story text. A model with no thinking channel refuses the field, and the
   // retry sends none (omitThink).
-  const think = options.omitThink ? null : options.thinking === true;
+  const think = options.omitThink ? null : options.thinking === true && !options.thinkingWhereHeld;
   const baseUrl = serverEnv("OLLAMA_BASE_URL", "http://127.0.0.1:11434").replace(/\/$/, "");
   // A blank setting runs the one chat model Ollama has, when it has exactly
   // one; the model's own window is learned before the prompt is packed.

@@ -49,6 +49,8 @@ test("the recap keeps the words a stored line has always had", () => {
 // English when the French sync matched both verbs with one key.
 const { translateSystemNote } = await import("../src/app/campaigns/[campaignId]/MessageParts.tsx");
 const { translate } = await import("../src/lib/i18n/translate.ts");
+// As the app does at start: the chat asks for its readers through this.
+await import("../src/lib/i18n/line-readers-install.ts");
 await import("../src/lib/i18n/fr-catalog.ts");
 const en = (key, vars) => translate("en", key, vars);
 const fr = (key, vars) => translate("fr", key, vars);
@@ -112,6 +114,32 @@ test("a halted turn's notice, once retried, reads in the table's language, and i
   const odd = translateSystemNote(fr, "The GM ran into a problem: something odd.");
   assert.doesNotMatch(odd, /ran into a problem/);
   assert.match(odd, /something odd\./);
+});
+
+// Issues 1786 and 1787: who has no turn and why, who is not at the fight, and
+// why a foe went for whom it did.
+const FIGHT_REASONS = [
+  ["{name} is bound and takes no turns.", { name: "Rugo" }],
+  ["{name} lies senseless and takes no turns.", { name: "Pell" }],
+  ["{name} keeps out of the fighting.", { name: "Mother Quill" }],
+  ["{name} is not at this fight.", { name: "Cora Vale" }],
+  ["{name} joins the turn order.", { name: "Rugo" }],
+  ["{name} is behind a shut door and comes in on their own turn.", { name: "Bram" }],
+  ["{name} opens the door and comes into the fight.", { name: "Bram" }],
+  ["{name} goes for {target}, who is already hurt.", { name: "Goblin 2", target: "Kara" }],
+  ["{name} goes for {target}, the nearest.", { name: "Goblin 3", target: "Bram" }],
+];
+for (const locale of ["es", "de", "fr", "ru", "tr", "zh"]) {
+  await import(`../src/lib/i18n/${locale}-catalog.ts`);
+}
+test("a fight's reasons read in the reader's language, several in one note, and in English as written", () => {
+  const note = FIGHT_REASONS.map(([key, vars]) => translate("en", key, vars)).join(" ");
+  assert.equal(translateSystemNote(en, note), note);
+  for (const locale of ["es", "de", "fr", "ru", "tr", "zh"]) {
+    const read = FIGHT_REASONS.map(([key, vars]) => translate(locale, key, vars));
+    read.forEach((line, index) => assert.notEqual(line, translate("en", ...FIGHT_REASONS[index]), `${locale}: ${line}`));
+    assert.equal(translateSystemNote(Object.assign((key, vars) => translate(locale, key, vars), { locale }), note), read.join(" "), locale);
+  }
 });
 
 test("words kept from before a fight, and a legendary action, are said in the reader's language around the player's own", () => {

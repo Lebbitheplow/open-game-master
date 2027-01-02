@@ -1,8 +1,10 @@
+import { layMindsOnRow } from "@/lib/dm/mind-hold";
 import { z } from "zod";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import {
   getActiveEncounter,
+  getEncounter,
   getEnemy,
   insertEnemy,
   listEnemies,
@@ -25,10 +27,16 @@ import { storedRace } from "@/lib/npc-race";
 import { GENDERS, type Gender } from "@/lib/gender";
 import { pickedGender } from "@/lib/actor-sex-logic";
 import { synthesizeStats } from "@/lib/bestiary/synthesize";
+import { applyRecipe } from "@/lib/bestiary/adjust-logic";
+import { crRowIndex } from "@/lib/bestiary/derive-cr";
+import { draftFromStats } from "@/lib/bestiary/monster-draft";
 import { madeUpFoeStats } from "@/lib/bestiary/made-up-foe";
 import { encounterCeiling, evaluateEncounter, fitWords } from "@/lib/srd/encounter-math";
 import { nameArrivals, spliceIntoOrder, unnumbered } from "@/lib/dm/encounter-logic";
+import { plainAttackName } from "@/lib/bestiary/attack-text";
+import { searchedBlock } from "@/lib/dm/carried-logic";
 import { fieldKit } from "@/lib/dm/kit";
+import { fieldRolledItems } from "@/lib/dm/rolled-items";
 import { findSpawnTiles } from "@/lib/battlemap/tactics";
 import { occupiedTiles } from "@/lib/battlemap/view";
 import { enemyFootprint } from "@/lib/battlemap/footprint";
@@ -42,12 +50,15 @@ import { initiativeParts, nameTarget } from "@/lib/roll-parts";
 import { argumentsRefusal, type ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { fieldSheetFoes, sheetFoesByName, type SheetFoe, type SheetFoeEntry } from "@/lib/dm/sheet-foes";
+import { smallerRoster, type FitFoe } from "@/lib/dm/foe-fit-logic";
+import { creatureBlockOf } from "@/lib/dm/npc-creature";
 import { castMemberNamed, fieldsByName, fitStandIns, fittedLine, unknownMonsterRefusal } from "@/lib/dm/cast-foes";
 import { plannedEntry } from "@/lib/dm/planned-foes";
 import type { PlannedFoe } from "@/lib/dm/planned-foes-logic";
 import { fightingParty, keepThePeople, MAX_COMBATANTS, partyLevelsFor } from "@/lib/dm/party-budget";
 import { atTheFight } from "@/lib/dm/fight-away-logic";
-import { arrivalsFor, minutesSinceFight, returningRow, STILL_ABOUT_MINUTES, survivorNamed, unknownReturning } from "@/lib/dm/foe-return";
+import { doubleInRoster } from "@/lib/dm/one-body";
+import { arrivalsFor, minutesSinceFight, returningRow, searchedFoes, STILL_ABOUT_MINUTES, survivorNamed, unknownReturning } from "@/lib/dm/foe-return";
 import { initLegendaryPools } from "@/lib/dm/legendary-tools";
 import { isDefeated } from "@/lib/dm/knockout";
 import { linkPairs, mountSizeProblem, onOwnToken, takingOwnTurn } from "@/lib/dm/enemy-riders";
@@ -136,11 +147,26 @@ export type ResolvedEnemyRequest = {
   // A Cast NPC with no stat block, at a challenge fitted to the party
   // (cast-foes.ts fitStandIns).
   fitted?: true;
+  // A listed creature asked for at another challenge than its own, and the
+  // one its block prints (atChallenge).
+  rated?: { from: number };
   // A foe the story's plan names (planned-foes.ts), fitted the same way and
   // made as the creature the plan describes. `asked`: the challenge the GM
   // sent for it, which it never fights above.
   planned?: { foe: PlannedFoe; seed: string; asked?: number };
 };
+
+// A resolved foe as the refusals that offer a smaller roster read it.
+export function fitFoe(entry: ResolvedEnemyRequest): FitFoe {
+  return {
+    slug: entry.slug,
+    name: entry.name,
+    cr: entry.stats.cr,
+    type: entry.stats.type,
+    ...(entry.npcId || entry.sheetFoe || entry.returning || entry.fitted || entry.rated ? { fixed: true } : {}),
+    ...(entry.carries || entry.led ? { paired: true } : {}),
+  };
+}
 
 // The rider whose initiative each row takes, by index: a controlled mount
 // rolls none ("The initiative of a controlled mount changes to match yours
@@ -240,6 +266,18 @@ export function groupInitiatives(campaignId: string, rows: ResolvedEnemyRequest[
   return totals.map((total, index) => (follows[index] === undefined ? total : (totals[follows[index]] ?? total)));
 }
 
+// A listed creature asked for at another challenge than it prints, scaled to
+// it by the workshop's own scaling (bestiary/adjust-logic.ts). The rating was
+// read only for a name the bestiary lacks, so an act's boss sent as a bandit
+// at challenge 2 stood with a bandit's 11 hit points and fell to one arrow
+// (arc run 2027-01-01). Null when nothing changes.
+function atChallenge(stats: EnemyStats, asked: number | undefined): { stats: EnemyStats; from: number } | null {
+  if (asked === undefined || crRowIndex(asked) === crRowIndex(stats.cr)) {
+    return null;
+  }
+  return { stats: applyRecipe(draftFromStats("", stats), { cr: asked }).stats, from: stats.cr };
+}
+
 // Resolves every requested enemy before anything is created. Returns the
 // flat per-individual list, or the first unresolvable monster reference.
 //
@@ -307,7 +345,10 @@ export function resolveEnemyRequests(
     }
     const survivor = campaignId ? survivorNamed(campaignId, setting, request) : null;
     if (survivor) {
-      field(carriedEntry(survivor), request, group);
+      // One who fought before the Cast had them is theirs from here on, or
+      // their record would field them a second time (party-npcs-fight.ts).
+      const known = survivor.npcId ? null : castMemberNamed(everyone, survivor.displayName);
+      field({ ...carriedEntry(survivor), ...(known ? { npcId: known.id } : {}) }, request, group);
       continue;
     }
     const npc = cast.find((entry) => textKey(entry.name) === wanted || entry.aliases.some((alias) => textKey(alias) === wanted));
@@ -351,7 +392,10 @@ export function resolveEnemyRequests(
     }
     // A name the bestiary does not know, with a rating: what its name says it
     // is decides its kind (made-up-foe.ts).
-    const stats = match ? match.stats : madeUpFoeStats(request.cr ?? 0.5, `${request.monster} ${request.name ?? ""}`);
+    const printed = match ? match.stats : madeUpFoeStats(request.cr ?? 0.5, `${request.monster} ${request.name ?? ""}`);
+    const scaled = match && !npc ? atChallenge(match.stats, request.cr) : null;
+    const stats = scaled?.stats ?? printed;
+    const rated = scaled ? { rated: { from: scaled.from } } : {};
     const displayName =
       request.name?.trim() || match?.reskinName || match?.baseName || request.monster.trim();
     if (npc && campaignId) {
@@ -392,15 +436,15 @@ export function resolveEnemyRequests(
         field({
           slug: match?.slug ?? "custom",
           name: displayName,
-          stats,
+          // Back from an earlier fight, they are who they were there.
+          ...(lastRow ? { stats: printed, returning: lastRow.id } : { stats, ...rated }),
           npcId: named.id,
-          ...(lastRow ? { returning: lastRow.id } : {}),
         }, request, group);
       }
       continue;
     }
     for (let index = 0; index < count; index += 1) {
-      field({ slug: match?.slug ?? "custom", name: displayName, stats, group, ...look }, request, group);
+      field({ slug: match?.slug ?? "custom", name: displayName, stats, group, ...rated, ...look }, request, group);
     }
   }
   if (trouble.unknown) {
@@ -432,6 +476,12 @@ function castStandIn(campaignId: string, cast: readonly Npc[], request: EnemyReq
   if (!campaign) {
     return null;
   }
+  // One the record says is a creature fights as that creature, not as a
+  // challenge rating with one plain blow (issue 1785).
+  const creature = creatureBlockOf(campaign, npc);
+  if (creature) {
+    return { slug: creature.slug, name: request.name?.trim() || npc.name, stats: creature.stats, npcId: npc.id };
+  }
   // One the plan names as a foe is made as the plan describes them.
   const planned = plannedEntry(campaignId, { monster: npc.name })?.planned;
   const entry: ResolvedEnemyRequest = { slug: "custom", name: request.name?.trim() || npc.name, stats: synthesizeStats(0), npcId: npc.id, fitted: true, ...(planned ? { planned } : {}) };
@@ -459,10 +509,14 @@ function carriedEntry(row: EncounterEnemy): ResolvedEnemyRequest {
   // before the column keeps the pick the board drew it with, from its id. A
   // Cast NPC's is read from the Cast instead.
   const gender = row.gender || (row.npcId ? "" : pickedGender(row.id));
+  // One spared at the end of a fight the party held left what it had there,
+  // for them to take, once (carried-logic.ts searchedBlock).
+  const fight = getEncounter(row.encounterId);
+  const stats = fight && fight.status !== "active" && searchedFoes(fight).some((enemy) => enemy.id === row.id) ? searchedBlock(row.stats) : row.stats;
   return {
     slug: row.slug,
-    name: row.displayName,
-    stats: row.stats,
+    name: stats !== row.stats && row.stats.kit ? plainAttackName(row.displayName) : row.displayName,
+    stats,
     returning: row.id,
     ...(row.npcId ? { npcId: row.npcId } : {}),
     ...(row.race ? { race: row.race } : {}),
@@ -604,8 +658,12 @@ export function handleAddEnemies(
     return argumentsRefusal('Invalid add_enemies arguments. Send {"enemies":[{"monster":"goblin","count":2}]}.', addArgsSchema, rawArguments);
   }
   const outcome = resolveEnemyRequests(campaign.gameSettings, args.enemies, spellAuthorsFor(campaign), campaign.id);
+  const double = doubleInRoster(campaign, outcome);
+  if (double) {
+    return double;
+  }
   if ("unknownMonster" in outcome) {
-    return unknownMonsterRefusal(campaign.id, outcome.unknownMonster, args.enemies.length);
+    return unknownMonsterRefusal(campaign, outcome.unknownMonster, args.enemies, fightingParty(campaign, atTheFight(encounter, sheets)).map((sheet) => sheet.level));
   }
   if ("unknownReturning" in outcome) {
     return unknownReturning(campaign.id, outcome.unknownReturning);
@@ -627,25 +685,27 @@ export function handleAddEnemies(
   // Who is standing against the party now: one knocked out, dead or fled
   // is out of the fight and takes no place under the cap nor in the budget
   // (issue #667: a knocked-out goblin kept a reinforcement out).
-  const standing = existing.filter((enemy) => !isDefeated(enemy));
+  // Nor does an ally: the captain at the party's side counted as one of the
+  // foes, and she and her guards made the smallest reinforcement too deadly.
+  const standing = existing.filter((enemy) => !isDefeated(enemy) && encounter.sides[enemy.id] !== "party");
   const arrivingStanding = outcome.resolved.filter((entry) => {
     const rowIndex = rows.indexOf(entry);
     return rowIndex < 0 || !arrivals.carries[rowIndex]?.knockedOut;
   });
   // A controlled mount takes no turn and is no combatant under the cap, nor
   // in the multiplier; its XP counts (issue 1055, ruling 3).
-  if (takingOwnTurn(standing).length + arrivingStanding.filter((entry) => !entry.led).length > MAX_COMBATANTS) {
+  if (takingOwnTurn(standing, encounter).length + arrivingStanding.filter((entry) => !entry.led).length > MAX_COMBATANTS) {
     return { error: `Too many combatants: keep the fight to ${MAX_COMBATANTS} living enemies or fewer.`, retry: true };
   }
   // Budget check over the whole living opposition, reinforcements included,
   // against the characters fighting it (src/lib/dm/party-budget.ts).
   const partyLevels = fightingParty(campaign, atTheFight(encounter, sheets)).map((sheet) => sheet.level);
   fitStandIns(campaign, partyLevels, arrivingStanding, {
-    own: takingOwnTurn(standing).map((enemy) => enemy.cr),
+    own: takingOwnTurn(standing, encounter).map((enemy) => enemy.cr),
     led: standing.filter((enemy) => enemy.ledBy).map((enemy) => enemy.cr),
   });
   const evaluation = evaluateEncounter(partyLevels, [
-    ...takingOwnTurn(standing).map((enemy) => enemy.cr),
+    ...takingOwnTurn(standing, encounter).map((enemy) => enemy.cr),
     ...arrivingStanding.filter((entry) => !entry.led).map((entry) => entry.stats.cr),
   ], [
     ...standing.filter((enemy) => enemy.ledBy).map((enemy) => enemy.cr),
@@ -654,7 +714,7 @@ export function handleAddEnemies(
   const ceiling = encounterCeiling(campaign.difficulty, evaluation.thresholds.deadly);
   if (evaluation.adjustedXp > ceiling) {
     return {
-      error: `Too deadly: with these reinforcements the adjusted XP is ${evaluation.adjustedXp} vs an allowed ceiling of ${ceiling}. Add fewer or weaker enemies.${fitWords(partyLevels, ceiling, { asked: arrivingStanding.filter((entry) => !entry.led).length, beside: takingOwnTurn(standing).map((enemy) => enemy.cr), led: standing.filter((enemy) => enemy.ledBy).map((enemy) => enemy.cr) })}${keepThePeople(campaign, partyLevels, arrivingStanding, standing.length > 0)}`,
+      error: `Too deadly: with these reinforcements the adjusted XP is ${evaluation.adjustedXp} vs an allowed ceiling of ${ceiling}. Add fewer or weaker enemies.${fitWords(partyLevels, ceiling, { asked: arrivingStanding.filter((entry) => !entry.led).length, beside: takingOwnTurn(standing, encounter).map((enemy) => enemy.cr), led: standing.filter((enemy) => enemy.ledBy).map((enemy) => enemy.cr) })}${keepThePeople(campaign, partyLevels, arrivingStanding, standing.length > 0)}${smallerRoster(partyLevels, ceiling, arrivingStanding.map(fitFoe), { own: takingOwnTurn(standing, encounter).map((enemy) => enemy.cr), led: standing.filter((enemy) => enemy.ledBy).map((enemy) => enemy.cr) })}`,
       retry: true,
     };
   }
@@ -707,7 +767,7 @@ export function handleAddEnemies(
     arriving.map(nameOf),
     ledIndexes(arriving.map((arrival) => arrival.entry)),
   );
-  const made = arriving.map((arrival, index) =>
+  const arrived = arriving.map((arrival, index) =>
     insertEnemy({
       encounterId: encounter.id,
       campaignId: campaign.id,
@@ -721,7 +781,11 @@ export function handleAddEnemies(
       revealed: arrival.entry.revealed,
       ...(arrival.carry ? { arrives: arrival.carry.arrives } : {}),
     }),
-  );
+  ).map((enemy) => layMindsOnRow(campaign.id, enemy));
+  // What a newcomer is found with (rolled-items.ts), as at a fight's start:
+  // after its initiative and its hit dice.
+  const fresh = arrived.flatMap((enemy, index) => (!arriving[index].carry && !arriving[index].entry.npcId && !arriving[index].entry.sheetFoe ? [enemy.id] : []));
+  const made = fieldRolledItems(campaign, encounter.id, fresh) ? arrived.map((enemy) => getEnemy(enemy.id) ?? enemy) : arrived;
   // Each rider on its mount (enemy-riders.ts). One who rejoins on the row it
   // fled on is not among these, so its mount arrives beside it, unridden.
   const inserted = linkPairs(made, carriedIndexes(arriving.map((arrival) => arrival.entry)), arriving.map((arrival) => arrival.entry.led));
@@ -744,7 +808,7 @@ export function handleAddEnemies(
   // PC; during initiative collection the order builds later from the DB.
   if (encounter.orderReady) {
     // A controlled mount takes no place of its own (enemy-riders.ts).
-    const newEntries: OrderEntry[] = takingOwnTurn(inserted).map((enemy) => ({
+    const newEntries: OrderEntry[] = takingOwnTurn(inserted, encounter).map((enemy) => ({
       kind: "enemy",
       enemyId: enemy.id,
       name: enemy.displayName,

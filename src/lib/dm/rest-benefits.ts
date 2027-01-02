@@ -233,6 +233,7 @@ export function passRestingDays(
   const nights = Math.min(whole, NIGHTS_ONE_BY_ONE);
   const deathSaves: string[] = [];
   const hourSaves: string[] = [];
+  const mindsFreed: string[] = [];
   const tally = new Map<string, { name: string; nights: number }>();
   const missed = new Set<string>();
   const days: RestingDays = { rested: [], unaffected: [], afflictions: [], omens: [], portents: [], restTempHp: [] };
@@ -245,6 +246,7 @@ export function passRestingDays(
     if (!("error" in moved)) {
       deathSaves.push(...moved.deathSaves);
       hourSaves.push(...moved.hourSaves);
+      mindsFreed.push(...moved.mindsFreed);
     }
     return moved;
   };
@@ -278,7 +280,7 @@ export function passRestingDays(
   }
   days.rested = [...tally.values()];
   days.unaffected = [...missed];
-  return { clock: getClock(campaign.id), minutes, deathSaves, hourSaves, rests: nights ? days : null };
+  return { clock: getClock(campaign.id), minutes, deathSaves, hourSaves, mindsFreed, rests: nights ? days : null };
 }
 
 // The chronicle's words for the nights slept through the days.

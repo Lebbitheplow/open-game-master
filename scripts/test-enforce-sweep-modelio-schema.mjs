@@ -28,7 +28,7 @@ import assert from "node:assert/strict";
 process.env.OPENAI_COMPAT_CONTEXT = "16384";
 process.env.DM_THINKING = "0";
 
-const { openWorld } = await import("./lib/enforce-world.mjs");
+const { openWorld, dice, clearDice, diceLog, hasPack } = await import("./lib/enforce-world.mjs");
 const { suite } = await import("./lib/enforce-harness.mjs");
 const { call, fakeModel, reply } = await import("./lib/enforce-narrator.mjs");
 const { toolUniverse, lintTool, keywordCensus, toolShape, everythingOn } = await import("./lib/sweep-modelio-tools.mjs");
@@ -565,6 +565,213 @@ for (const table of TABLES) {
     assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
 }
+// The same answers on a faction's page (issue 1500, step 4's faction and
+// culture pickers): the busiest table in a prepared fight that names a
+// faction which says all three and nothing of how it fights. The engine reads
+// them off the fight's row; the call carries no word of them and no tool and
+// no field for them. (The faction's name is in the call as any faction of
+// the table is, named or not by a fight.)
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
+  const { applyTemplateExtras } = await import("../src/lib/dm/template-apply.ts");
+  const { createWorldEntity } = await import("../src/lib/db/world-forge.ts");
+  const { listEnemies } = await import("../src/lib/db/encounters.ts");
+  const { sideLeadWays } = await import("../src/lib/dm/lead-ways.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  const faction = createWorldEntity(tableWorld.campaignId, { typeId: "t_faction", name: "The Sworn Company of the Ashen Ford", tagline: "They hold the crossing.", leadWays: { shows: "found", stands: "front", falls: "next" } });
+  applyTemplateExtras(
+    tableWorld.campaign(),
+    tableWorld.owner.id,
+    insertEncounterTemplate({
+      campaignId: tableWorld.campaignId,
+      name: "The ford",
+      enemies: busiest.fight,
+      battlefield: "",
+      map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null },
+      notes: "",
+      extras: { source: faction.entity?.ref },
+      createdByUserId: tableWorld.owner.id,
+    }),
+  );
+  const answers = sideLeadWays(tableWorld.encounter(), listEnemies(tableWorld.encounter().id));
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+  tableWorld.close();
+  const sent = first ? JSON.stringify(first.messages) : "";
+  const said = ["leadWays", "lead_ways", "prepared_source", 'shows\\":', 'stands\\":', 'falls\\":', "Plain to see", "has to find it", "next one takes over", "They fight on"].filter((words) => sent.includes(words));
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /leadWays|lead_ways|^shows$|^stands$|^falls$/i.test(name)) : [];
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const spare = need === null ? null : window - REPLY_FLOOR - need;
+  budgetLines.push(
+    `48K trimmed, four heroes in a prepared fight that names a faction which says how its sides are led: call ${need} tokens, 0 of them for the answers, ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:faction-leader-nerve", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.deepEqual(answers, { shows: "found", stands: "front", falls: "next" }, "the engine reads the faction's answers on this table's fight");
+    assert.deepEqual(said, [], "the storyteller's call says nothing of how the side is led");
+    assert.deepEqual(fields, [], "the answers are no tool and no field of one");
+    assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
+
+// A fighting style from above (the factions design, step 1: "Fighting style
+// is inherited, and a group's own always wins"): the busiest table in a
+// prepared fight that names a vassal with no word of its own, which serves,
+// by a hidden tie, an overlord that says how it fights at full length and
+// how its sides are led. The server walks the chain when the fight begins;
+// the call carries the one line a fight's faction already had (the
+// faction-in-a-fight row above), under the vassal's name, and no tool, no
+// field and no other word for where it came from. What the line costs is
+// read off this call, with and without it.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
+  const { applyTemplateExtras } = await import("../src/lib/dm/template-apply.ts");
+  const { createWorldEntity, getWorldDoc, saveWorldDoc } = await import("../src/lib/db/world-forge.ts");
+  const { readLink } = await import("../src/lib/worldforge/model.ts");
+  const { sourceTacticsLine } = await import("../src/lib/dm/fight-prep-logic.ts");
+  const { COMPANY_TACTICS_MAX } = await import("../src/lib/worldforge/company.ts");
+  const { listEnemies } = await import("../src/lib/db/encounters.ts");
+  const { sideLeadWays } = await import("../src/lib/dm/lead-ways.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const name = "The Sworn Company of the Ashen Ford and its Outriders of the Far Bank".slice(0, 80).trimEnd();
+  const tactics = `${"Hold the ford behind shields while the slingers work the far bank, and break for the boats ".repeat(3)}`.slice(0, COMPANY_TACTICS_MAX - 1).trimEnd().concat(".");
+  const line = sourceTacticsLine({ name, tactics });
+  const inJson = JSON.stringify(line).slice(1, -1);
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  const vassal = createWorldEntity(tableWorld.campaignId, { typeId: "t_faction", name, tagline: "They hold the crossing." });
+  const lord = createWorldEntity(tableWorld.campaignId, { typeId: "t_faction", name: "The River Crown", tagline: "It rules the river.", tactics, leadWays: { shows: "found", stands: "front", falls: "next" } });
+  const doc = getWorldDoc(tableWorld.campaignId);
+  saveWorldDoc(tableWorld.campaignId, { ...doc, links: [...doc.links, readLink({ id: "l_serves", from: vassal.entity?.ref, to: lord.entity?.ref, label: "serves", veracity: "hidden" })] });
+  applyTemplateExtras(
+    tableWorld.campaign(),
+    tableWorld.owner.id,
+    insertEncounterTemplate({
+      campaignId: tableWorld.campaignId,
+      name: "The ford",
+      enemies: busiest.fight,
+      battlefield: "",
+      map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null },
+      notes: "",
+      extras: { source: vassal.entity?.ref },
+      createdByUserId: tableWorld.owner.id,
+    }),
+  );
+  const answers = sideLeadWays(tableWorld.encounter(), listEnemies(tableWorld.encounter().id));
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+  tableWorld.close();
+  const sent = first ? JSON.stringify(first.messages) : "";
+  const carries = sent.includes(inJson);
+  const rest = sent.split(inJson).join("");
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const added = need !== null && carries ? need - requestTokens(JSON.parse(rest), first.tools) : null;
+  const said = estimateTokens(line);
+  // A tie as a row, a view or a card would carry it, and the engine's words for it.
+  const told = ["serves", "servesFirst", "serves_first", "member of", "prepared_source", "groupTies", 'first\\":'].filter((words) => rest.includes(words));
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((field) => /serves|memberOf|member_of|overlord|inherit|groupTie/i.test(field)) : [];
+  const spare = need === null ? null : window - REPLY_FLOOR - need;
+  budgetLines.push(
+    `48K trimmed, four heroes in a prepared fight that names a vassal whose overlord says how they fight at full length (${tactics.length} characters, a name of ${name.length}): call ${need} tokens (${added} of them the one line, itself ${said}, the same a faction's own text costs; 0 for the tie), ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:inherited-fighting-style", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(vassal.entity && lord.entity, "the groups were not made");
+    assert.equal(carries, true, "how the overlord fights is in the first call of the turn, under the vassal's name");
+    assert.equal(rest.includes("slingers work the far bank"), false, "it is said once, in its own line");
+    assert.deepEqual(answers, { shows: "found", stands: "front", falls: "next" }, "the engine reads the overlord's answers on this table's fight");
+    assert.deepEqual(told, [], "the call says something of the tie");
+    assert.deepEqual(fields, [], "the tie is no tool and no field of one");
+    assert.ok(added !== null && added > 0 && added <= said + 16, `the line added ${added} tokens to the call; the line itself is ${said}`);
+    assert.ok(spare >= 1_500, `with the line the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
+
+// A full shelf of factions (the factions design, step 4; ruled in the dev
+// chat, 2026-12-29: "the AI gets full details only for the groups that
+// matter in the scene", and "Wherever the storyteller is told a group's
+// power, it is told the reach with it"): the busiest table in a fight, on a
+// campaign with fourteen factions, each with a blurb, a goal and a reach,
+// one of them named in the last line of play. The block lists twelve, as it
+// always has: the one that matters whole, the other eleven by name,
+// standing and power alone. Both numbers are read off this one call: as it
+// was sent, and with the block it would have carried before this step put
+// back in its place (every line whole, and no reach).
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { insertFaction, listFactions } = await import("../src/lib/db/factions.ts");
+  const { factionAttention, factionsBlockFor } = await import("../src/lib/dm/faction-attention.ts");
+  const { FACTION_REACHES, renderFactionsForPrompt } = await import("../src/lib/dm/faction-logic.ts");
+  const { getParty } = await import("../src/lib/db/party.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  const SHELF = 14;
+  const blurb = (index) => `The ${index + 1}th company of the coast keeps its own ledgers, its own oaths and its own quarrels, and has outlived three charters, two fires and a plague by trusting nobody from outside its walls.`;
+  const goal = (index) => `Buy the harbour court before the spring assize, ruin house ${index + 1} quietly, and have a friend on the bench when the charter is read.`;
+  for (let index = 0; index < SHELF; index += 1) {
+    insertFaction(tableWorld.campaignId, { name: `The Ledger Company ${String.fromCharCode(65 + index)}`, blurb: blurb(index), goal: goal(index), power: (index % 5) + 1, reach: FACTION_REACHES[index % FACTION_REACHES.length] });
+  }
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  tableWorld.say("dm", "A runner in the colours of The Ledger Company C watches the fight from the wall.");
+  const after = factionsBlockFor(tableWorld.campaignId);
+  const { named, settle } = factionAttention(tableWorld.campaignId);
+  const party = getParty(tableWorld.campaignId);
+  const unsized = listFactions(tableWorld.campaignId).map((faction) => ({ ...faction, reach: "" }));
+  const before = renderFactionsForPrompt(unsized, party.reputation, true, { named, settle }, { favour: party.favour, patrons: party.patrons, characters: [] });
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+  tableWorld.close();
+  const inJson = (text) => JSON.stringify(text).slice(1, -1);
+  const sent = first ? JSON.stringify(first.messages) : "";
+  const carries = sent.split(inJson(after)).length === 2;
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const was = need !== null && carries ? requestTokens(JSON.parse(sent.split(inJson(after)).join(inJson(before))), first.tools) : null;
+  const listed = (block) => block.split("\n").filter((line) => line.startsWith("- "));
+  const whole = listed(after).filter((line) => line.includes("GOAL (GM-only)"));
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((field) => /reach|preset|scene_faction/i.test(field)) : [];
+  const spare = need === null ? null : window - REPLY_FLOOR - need;
+  budgetLines.push(
+    `48K trimmed, four heroes in a fight on a campaign with ${SHELF} factions, each with a blurb (${blurb(0).length} characters), a goal (${goal(0).length}) and a reach, one named in the last line: call ${need} tokens; the same call with every listed faction's whole line and no reach, as before this step, ${was} (${was === null || need === null ? "?" : was - need} fewer now; the block itself ${estimateTokens(before)} then, ${estimateTokens(after)} now), ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:full-shelf-of-factions", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.equal(carries, true, "the factions block is in the first call of the turn, once");
+    assert.equal(listed(before).length, 12, "twelve were listed before");
+    assert.equal(listed(after).length, 12, "and twelve are listed now: no more lines than before");
+    assert.deepEqual(whole.map((line) => line.slice(2).split(" (")[0]), ["The Ledger Company C"], "the one group in the scene keeps its whole line");
+    assert.match(whole[0], /\| power 3\/5 in a region$/, "with its reach after its power");
+    assert.ok(listed(after).filter((line) => !line.includes("GOAL")).every((line) => / \| power \d\/5 (in|across) [a-z ]+$/.test(line)), "the rest say who they are to the party and how strong");
+    assert.deepEqual(fields, [], "reach is no tool and no field of one");
+    assert.ok(was !== null && need < was, `the call is ${need} tokens; before this step it was ${was}`);
+    assert.ok(estimateTokens(after) < estimateTokens(before), "the block itself is smaller");
+    assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
 
 // Mixed kit and the prize (issue 1500, part 3): the busiest table against
 // four copies of a Workshop creature armed from its author's list. The kit is
@@ -639,6 +846,159 @@ for (const table of TABLES) {
     // Each name is said a handful of times in a call (the order, the state, the board).
     assert.ok(added !== null && added > 0 && added <= armed.suffix * 8 + 16, `the names added ${added} tokens to the call; the four weapons are ${armed.suffix} said once`);
     assert.ok(spare >= 1_500, `with armed copies the call is ${armed.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
+// Magic items on enemies, step 1 (issue 1500: "Placed by the author only, as
+// a picked catalog item"): the same busiest table, its four goblins laid from
+// a plan that places as much as a plan can mean: a +1 weapon, a weapon of
+// another kind at +2, two healing potions and a wand. The items are the
+// engine's: a list on each carrier's own block. The storyteller is given no
+// tool and no field for them, and no word of them in its call but a magic
+// weapon's own name where the block's attack is said. That cost is read off
+// this one call, the same messages with the two names put back to the
+// block's own (two fights rolled apart differ by more than the names weigh).
+// The two lines said when something happens are weighed beside it: the
+// drink, and what the fallen leave.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
+  const { applyTemplateExtras } = await import("../src/lib/dm/template-apply.ts");
+  const { listEnemies } = await import("../src/lib/db/encounters.ts");
+  const { carriedLine, drinkLine } = await import("../src/lib/dm/carried-logic.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  applyTemplateExtras(
+    tableWorld.campaign(),
+    tableWorld.owner.id,
+    insertEncounterTemplate({
+      campaignId: tableWorld.campaignId,
+      name: "The treeline",
+      enemies: busiest.fight,
+      battlefield: "",
+      map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null },
+      notes: "",
+      extras: {
+        overrides: [
+          { slot: 0, items: [{ name: "Scimitar +1" }, { name: "Potion of Healing" }] },
+          { slot: 1, items: [{ name: "Wand of Magic Missiles" }] },
+          { slot: 2, items: [{ name: "Potion of Healing" }] },
+          { slot: 3, items: [{ name: "Longsword +2" }] },
+        ],
+      },
+      createdByUserId: tableWorld.owner.id,
+    }),
+  );
+  const fielded = listEnemies(tableWorld.encounter().id);
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+  tableWorld.close();
+  const sent = first ? JSON.stringify(first.messages) : "";
+  const carriers = fielded.filter((enemy) => enemy.stats.carried?.length);
+  const inHand = fielded.flatMap((enemy) => enemy.stats.attacks.map((attack) => attack.name)).filter((name) => /\+[12]$/.test(name));
+  // What only a carried thing would put in a call: the list's own name as a
+  // row or a view would carry it, and the things nobody wields.
+  const said = ['carried\\":', 'items\\":', "Potion of Healing", "Wand of Magic Missiles", "drinks its"].filter((words) => sent.includes(words));
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /carried|carries|potion|^items$/i.test(name)) : [];
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const needPlain = first ? requestTokens(JSON.parse(sent.split("Scimitar +1").join("Scimitar").split("Longsword +2").join("Scimitar")), first.tools) : null;
+  const added = need === null || needPlain === null ? null : need - needPlain;
+  const spare = need === null ? null : window - REPLY_FLOOR - need;
+  const drink = estimateTokens(drinkLine("Goblin 1", { name: "Potion of Healing" }, 7));
+  const left = estimateTokens(carriedLine(carriers.map((enemy) => ({ displayName: enemy.displayName, stats: enemy.stats }))) ?? "");
+  budgetLines.push(
+    `48K trimmed, four heroes in a prepared fight whose plan places a +1 weapon, a +2 weapon, two healing potions and a wand on its four goblins: call ${need} tokens (${added} of them the two magic weapons' names), ${spare} spare of ${window - REPLY_FLOOR}; a drink's line is ${drink} tokens when it happens, and what all four leave is ${left} at the fight's end`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:placed-items", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.equal(carriers.length, 4, "every placed creature carries what the plan gave it");
+    assert.deepEqual(inHand.sort(), ["Longsword +2", "Scimitar +1"], "the two weapons are written into their holders' attack lines");
+    assert.deepEqual(said, [], "the storyteller's call says nothing of what is carried");
+    assert.deepEqual(fields, [], "the items are no tool and no field of one");
+    assert.ok(added !== null && added >= 0 && added <= 24, `the weapons' names added ${added} tokens to the call`);
+    assert.ok(drink <= 24 && left <= 80, `the drink's line is ${drink} tokens and the fallen's ${left}`);
+    assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
+// Magic items on enemies, step 2 (issue 1500: "Random items, rolled at spawn
+// and capped by the party's level and the creature's challenge rating"): the
+// same busiest table with the roll switched on and every lot a hit, which is
+// the most the rule ever gives it: each of the four goblins is found with a
+// thing. The lots are thrown by the rule's own door (rolled-items.ts
+// fieldRolledItems) on the fight as it was begun, with their faces named,
+// since the harness that begins a fight queues the heroes' dice behind the
+// enemies'. A goblin's challenge rating caps what it carries at a common
+// thing, so here that is a Potion of Healing each, and the call says no word
+// of it: the cost is read off this one call, as nothing in it to take away.
+// A rolled +N weapon would say its name where the block's attack is said, as
+// a placed one does; that is weighed in the row above. The two lines said
+// when something happens are weighed beside the call.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { listEnemies } = await import("../src/lib/db/encounters.ts");
+  const { carriedLine, drinkLine } = await import("../src/lib/dm/carried-logic.ts");
+  const { fieldRolledItems } = await import("../src/lib/dm/rolled-items.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  const was = process.env.ENEMY_ITEMS;
+  process.env.ENEMY_ITEMS = "rolled";
+  clearDice();
+  diceLog();
+  // One lot each, one chance in twenty, and each the one. A content pack has
+  // more than one common thing, so there a second lot says which.
+  dice(...(hasPack ? [1, 1, 1, 1, 1, 1, 1, 1] : [1, 1, 1, 1]));
+  fieldRolledItems(tableWorld.campaign(), tableWorld.encounter().id, listEnemies(tableWorld.encounter().id).map((enemy) => enemy.id));
+  const lots = diceLog().map((die) => die.sides);
+  const unthrown = clearDice();
+  process.env.ENEMY_ITEMS = was;
+  const fielded = listEnemies(tableWorld.encounter().id);
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+  tableWorld.close();
+  const sent = first ? JSON.stringify(first.messages) : "";
+  const carriers = fielded.filter((enemy) => enemy.stats.carried?.length);
+  const things = carriers.flatMap((enemy) => enemy.stats.carried.map((item) => item.name));
+  const said = ['carried\\":', 'items\\":', "drinks its", ...new Set(things)].filter((words) => sent.includes(words));
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /carried|carries|potion|rarity|^items$/i.test(name)) : [];
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const spare = need === null ? null : window - REPLY_FLOOR - need;
+  const drink = estimateTokens(drinkLine("Goblin 1", { name: "Potion of Healing" }, 7));
+  const left = estimateTokens(carriedLine(carriers.map((enemy) => ({ displayName: enemy.displayName, stats: enemy.stats }))) ?? "");
+  budgetLines.push(
+    `48K trimmed, four heroes against four goblins each found with a rolled thing (${[...new Set(things)].join(", ") || "nothing"}): call ${need} tokens, none of them the things', ${spare} spare of ${window - REPLY_FLOOR}; a drink's line is ${drink} tokens when it happens, and what all four leave is ${left} at the fight's end`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:rolled-items", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    if (hasPack) {
+      assert.deepEqual([lots.length, lots.filter((_, index) => index % 2 === 0), unthrown], [8, [20, 20, 20, 20], 0], "one lot for each goblin, and one to say which thing");
+    } else {
+      assert.deepEqual([lots, unthrown], [[20, 20, 20, 20], 0], "one lot for each goblin, and none to say which thing");
+    }
+    assert.equal(carriers.length, 4, "every goblin was found with a thing");
+    if (hasPack) {
+      assert.equal(new Set(things).size, 1, `the first common thing of the pack, for each: ${things.join(", ")}`);
+    } else {
+      assert.deepEqual([...new Set(things)], ["Potion of Healing"], "a goblin's challenge rating caps it at a common thing");
+    }
+    assert.deepEqual(said, [], "the storyteller's call says nothing of what is carried");
+    assert.deepEqual(fields, [], "the items are no tool and no field of one");
+    assert.ok(drink <= 24 && left <= 80, `the drink's line is ${drink} tokens and the fallen's ${left}`);
+    assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
 }
 // Morale in the game state (issue 1501, step 1): the same busiest table, in a
@@ -1149,6 +1509,89 @@ for (const table of TABLES) {
     assert.ok(spare >= 1_500, `with the line the call is ${told.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
 }
+// Which faction is in a fight (issue 1500; src/lib/dm/fight-prep-logic.ts):
+// the same busiest table in a prepared fight with no notes, whose creatures
+// say nothing of how they fight, and which names a faction that says it at
+// the full length its page allows under the longest name the line keeps.
+// That is the most this piece ever adds: with notes or a creature that says
+// how it fights, the faction's text is not read at all. The cost is read
+// off the one call (the call against itself with the line taken out), since
+// two separately rolled fights differ by more than the line weighs.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
+  const { applyTemplateExtras } = await import("../src/lib/dm/template-apply.ts");
+  const { createWorldEntity } = await import("../src/lib/db/world-forge.ts");
+  const { sourceTacticsLine } = await import("../src/lib/dm/fight-prep-logic.ts");
+  const { COMPANY_TACTICS_MAX } = await import("../src/lib/worldforge/company.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const name = "The Sworn Company of the Ashen Ford and its Outriders of the Far Bank".slice(0, 80).trimEnd();
+  const tactics = `${"Hold the ford behind shields while the slingers work the far bank, and break for the boats ".repeat(3)}`.slice(0, COMPANY_TACTICS_MAX - 1).trimEnd().concat(".");
+  const line = sourceTacticsLine({ name, tactics });
+  const inJson = JSON.stringify(line).slice(1, -1);
+  const measure = async (named) => {
+    const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+    const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+    model.pointAt(tableWorld);
+    await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+    // The faction is on the table either way; only the fight's pointer differs.
+    const faction = createWorldEntity(tableWorld.campaignId, { typeId: "t_faction", name, tagline: "They hold the crossing.", tactics });
+    const template = insertEncounterTemplate({
+      campaignId: tableWorld.campaignId,
+      name: "The ford",
+      enemies: busiest.fight,
+      battlefield: "",
+      map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null },
+      notes: "",
+      extras: named ? { source: faction.entity?.ref } : {},
+      createdByUserId: tableWorld.owner.id,
+    });
+    applyTemplateExtras(tableWorld.campaign(), tableWorld.owner.id, template);
+    model.script([reply({ text: "The moment holds. What do you do?" })]);
+    await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+    const first = model.requests.find((body) => Array.isArray(body.tools));
+    const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+    const sent = first ? JSON.stringify(first.messages) : "";
+    const measured = {
+      profile: turn?.contextTrace?.profile?.name,
+      error: String(turn?.error ?? "").slice(0, 200),
+      made: Boolean(faction.entity),
+      need: first ? requestTokens(first.messages, first.tools) : null,
+      offered: first ? names(first.tools) : [],
+      tools: first ? JSON.stringify(first.tools) : "",
+      carries: sent.includes(inJson),
+      // Anything of the text anywhere else in the call.
+      elsewhere: sent.split(inJson).join("").includes("slingers work the far bank"),
+      needWithout: first && sent.includes(inJson) ? requestTokens(JSON.parse(sent.split(inJson).join("")), first.tools) : null,
+    };
+    tableWorld.close();
+    return measured;
+  };
+  const plain = await measure(false);
+  const named = await measure(true);
+  const added = named.need === null || named.needWithout === null ? null : named.need - named.needWithout;
+  const said = estimateTokens(line);
+  const spare = named.need === null ? null : window - REPLY_FLOOR - named.need;
+  budgetLines.push(
+    `48K trimmed, four heroes in a prepared fight that names a faction saying how it fights at full length (${tactics.length} characters, a name of ${name.length}): call ${named.need} tokens (${added} of them the faction's line, itself ${said}; ${plain.need} on another table where the fight names nobody), ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:faction-in-a-fight", () => {
+    assert.equal(plain.profile, "lean", `a ${window} window plays on the trimmed profile: ${plain.error}`);
+    assert.equal(named.profile, "lean", `a ${window} window plays on the trimmed profile: ${named.error}`);
+    assert.ok(plain.made && named.made, "the faction was not made");
+    assert.ok(plain.need !== null && named.need !== null, `a turn was refused for room: ${plain.error} ${named.error}`);
+    assert.equal(plain.carries, false, "a fight that names nobody reads a faction's text");
+    assert.equal(plain.elsewhere, false, "a faction's text reached a call whose fight does not name it");
+    assert.equal(named.carries, true, "how the faction fights is in the first call of the turn");
+    assert.equal(named.elsewhere, false, "it is said once, in its own line");
+    assert.equal(named.tools, plain.tools, "naming a faction changed a tool or a field of one");
+    assert.deepEqual(named.offered, plain.offered, "the line costs the call a tool");
+    assert.ok(added !== null && added > 0 && added <= said + 16, `the line added ${added} tokens to the call; the line itself is ${said}`);
+    assert.ok(spare >= 1_500, `with the line the call is ${named.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
 // A faction's usual company (issue 1500, part 2): the same busiest table,
 // where a faction of the table's WorldForge lists the very creatures of the
 // fight as its usual company, each with a job and a size. The list is the
@@ -1359,6 +1802,313 @@ for (const table of TABLES) {
       assert.ok(all.spare >= floor, `the call is ${all.need} tokens: ${all.spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves, under ${floor}`);
     });
   }
+}
+// The local ruler (the factions design, step 2): the busiest table of the
+// matrix in a fight, standing in a town whose land names its ruler by a
+// World link. Who rules is the server's to read (the law a companion
+// reports to), so the storyteller has no tool and no field for it; what it
+// is told is the ruler's name on the location line it already reads. What
+// that costs is read off one call: the same call with the words taken out.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { insertFaction } = await import("../src/lib/db/factions.ts");
+  const { insertKnownLocation, upsertCurrentLocation, setLocationParent } = await import("../src/lib/db/locations.ts");
+  const { getWorldDoc, saveWorldDoc } = await import("../src/lib/db/world-forge.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  const land = insertKnownLocation({ campaignId: tableWorld.campaignId, name: "Vessen" });
+  const town = upsertCurrentLocation({ campaignId: tableWorld.campaignId, name: "Marrowgate" });
+  setLocationParent(tableWorld.campaignId, town.id, "Vessen");
+  const crown = insertFaction(tableWorld.campaignId, { name: "the Crown of Vessen", power: 3 });
+  const doc = getWorldDoc(tableWorld.campaignId);
+  doc.links.push({ id: "l_ruler", from: `location:${land.id}`, to: `faction:${crown.id}`, label: "ruled by", veracity: "known", oneway: false, rank: "" });
+  saveWorldDoc(tableWorld.campaignId, doc);
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+  tableWorld.close();
+  const words = ", ruled by the Crown of Vessen";
+  const sent = first ? JSON.stringify(first.messages) : "";
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const without = first ? requestTokens(JSON.parse(sent.split(words).join("")), first.tools) : null;
+  const added = need === null || without === null ? null : need - without;
+  const spare = need === null ? null : window - REPLY_FLOOR - need;
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /ruler|ruled/i.test(name)) : [];
+  budgetLines.push(`48K trimmed, four heroes in a fight in a town whose land names its ruler: call ${need} tokens, ${added} of them for the ruler's name, ${spare} spare of ${window - REPLY_FLOOR}`);
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:local-ruler", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.equal(sent.split(words).length, 2, "the ruler is named once, on the location line");
+    assert.ok(sent.includes(`Current location: Marrowgate (part of Vessen)${words}`), "the name rides the line the storyteller already reads");
+    assert.deepEqual(fields, [], "who rules is no tool and no field of one");
+    assert.ok(added <= estimateTokens(words) + 2, `the ruler's name added ${added} tokens to the call; the words are ${estimateTokens(words)}`);
+    assert.ok(spare >= 1_500, `with the ruler named the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
+// Every group a scene can bring in at once (the factions design, steps 1, 2
+// and 4 together): the busiest table in a prepared fight, in a town another
+// group holds, in a land a third one rules, on a campaign with fourteen
+// factions, each with a blurb, a goal and a reach. The fight names a vassal
+// that fights as its overlord does, at full length; the fight's group, the
+// ruler, the holder and the one named in the last line of play each keep a
+// whole line, and the ruler's name and the town's state are told beside them.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { insertFaction, updateFaction } = await import("../src/lib/db/factions.ts");
+  const { insertKnownLocation, upsertCurrentLocation, setLocationParent } = await import("../src/lib/db/locations.ts");
+  const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
+  const { applyTemplateExtras } = await import("../src/lib/dm/template-apply.ts");
+  const { createWorldEntity, getWorldDoc, saveWorldDoc } = await import("../src/lib/db/world-forge.ts");
+  const { parseRef, readLink } = await import("../src/lib/worldforge/model.ts");
+  const { changePlace } = await import("../src/lib/world/place-changes.ts");
+  const { factionsBlockFor } = await import("../src/lib/dm/faction-attention.ts");
+  const { FACTION_REACHES } = await import("../src/lib/dm/faction-logic.ts");
+  const { sourceTacticsLine } = await import("../src/lib/dm/fight-prep-logic.ts");
+  const { COMPANY_TACTICS_MAX } = await import("../src/lib/worldforge/company.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  const campaignId = tableWorld.campaignId;
+  const company = (index) => `The Ledger Company ${String.fromCharCode(65 + index)}`;
+  const words = (index) => ({
+    blurb: `The ${index + 1}th company of the coast keeps its own ledgers, its own oaths and its own quarrels, and has outlived three charters, two fires and a plague by trusting nobody from outside its walls.`,
+    goal: `Buy the harbour court before the spring assize, ruin house ${index + 1} quietly, and have a friend on the bench when the charter is read.`,
+    power: (index % 5) + 1,
+    reach: FACTION_REACHES[index % FACTION_REACHES.length],
+  });
+  const tactics = `${"Hold the ford behind shields while the slingers work the far bank, and break for the boats ".repeat(3)}`.slice(0, COMPANY_TACTICS_MAX - 1).trimEnd().concat(".");
+  // The last two on the shelf are the fight's: a vassal and its overlord.
+  const shelf = Array.from({ length: 12 }, (_, index) => insertFaction(campaignId, { name: company(index), ...words(index) }));
+  const [vassal, lord] = [12, 13].map((index) => createWorldEntity(campaignId, { typeId: "t_faction", name: company(index), tagline: words(index).blurb, ...(index === 13 ? { tactics } : {}) }).entity);
+  updateFaction(parseRef(vassal.ref).id, words(12));
+  updateFaction(parseRef(lord.ref).id, words(13));
+  const land = insertKnownLocation({ campaignId, name: "Vessen" });
+  const town = upsertCurrentLocation({ campaignId, name: "Marrowgate" });
+  setLocationParent(campaignId, town.id, "Vessen");
+  const doc = getWorldDoc(campaignId);
+  saveWorldDoc(campaignId, {
+    ...doc,
+    links: [...doc.links, readLink({ id: "l_serves", from: vassal.ref, to: lord.ref, label: "serves" }), readLink({ id: "l_ruler", from: `location:${land.id}`, to: `faction:${shelf[10].id}`, label: "ruled by" })],
+  });
+  const held = changePlace(campaignId, { locationId: town.id, kind: "held", faction: shelf[11].id, by: "gm" });
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  applyTemplateExtras(
+    tableWorld.campaign(),
+    tableWorld.owner.id,
+    insertEncounterTemplate({
+      campaignId,
+      name: "The ford",
+      enemies: busiest.fight,
+      battlefield: "",
+      map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null },
+      notes: "",
+      extras: { source: vassal.ref },
+      createdByUserId: tableWorld.owner.id,
+    }),
+  );
+  tableWorld.say("dm", `A runner in the colours of ${company(2)} watches the fight from the wall.`);
+  const block = factionsBlockFor(campaignId);
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(campaignId));
+  tableWorld.close();
+  const sent = first ? JSON.stringify(first.messages) : "";
+  const inJson = (text) => JSON.stringify(text).slice(1, -1);
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const spare = need === null ? null : window - REPLY_FLOOR - need;
+  const listed = block.split("\n").filter((line) => line.startsWith("- "));
+  const whole = listed.filter((line) => line.includes("GOAL (GM-only)")).map((line) => line.slice(2).split(" (")[0]);
+  budgetLines.push(
+    `48K trimmed, four heroes in a fight of a vassal that fights as its overlord does, in a town a second group holds in a land a third rules, on a campaign with 14 factions: call ${need} tokens (the factions block ${estimateTokens(block)} with ${whole.length} whole lines), ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:every-faction-of-a-scene", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(!("error" in held), held.error);
+    assert.deepEqual([...whole].sort(), [company(2), company(10), company(11), company(12)], "the named one, the ruler, the holder and the fight's, and nobody else");
+    assert.equal(listed.length, 9, "each whole line past the first stands in place of a group the party has nothing with");
+    assert.equal(sent.split(inJson(block)).length, 2, "the block is in the first call of the turn, once");
+    assert.ok(sent.includes(`Marrowgate (part of Vessen), ruled by ${company(10)}`), "the ruler is named where the party stands");
+    assert.ok(sent.includes(inJson(sourceTacticsLine({ name: company(12), tactics }))), "and how the fight's group fights is told");
+    assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
+// Where someone is from (the factions design, step 5; ruled in the dev chat,
+// 2026-12-28: "several, with one first", "the optional homeland field" and
+// "the AI gets full details only for the groups that matter in the scene"):
+// the busiest table in a fight, on a world where one of the Cast has two
+// cultures and a homeland another group rules. The storyteller has no tool
+// and no field for any of it and the call it is sent says none of it; it
+// reads the three sentences when it looks that person up, and what they add
+// to that answer is read off the same answer with the ties taken away.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { createWorldEntity, getWorldDoc, saveWorldDoc } = await import("../src/lib/db/world-forge.ts");
+  const { readLink } = await import("../src/lib/worldforge/model.ts");
+  const { handleSearchLore } = await import("../src/lib/dm/lore-search.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  const campaignId = tableWorld.campaignId;
+  const made = (input) => createWorldEntity(campaignId, input).entity;
+  const mira = made({ typeId: "t_character", name: "Mira of the Ford", tagline: "A ferrywoman.", hiddenTruth: "She owes the ferry guild a season of crossings." });
+  const folk = made({ typeId: "t_culture", name: "River Folk", text: "They live by the water." });
+  const hill = made({ typeId: "t_culture", name: "Hill Clans", text: "They keep the high passes." });
+  const orrin = made({ typeId: "t_location", name: "Orrin" });
+  const reed = made({ typeId: "t_faction", name: "The Reed Clan", tagline: "They hold Orrin." });
+  const plain = getWorldDoc(campaignId);
+  const link = (id, from, to, label, extra = {}) => readLink({ id, from: from.ref, to: to.ref, label, ...extra });
+  saveWorldDoc(campaignId, {
+    ...plain,
+    links: [
+      ...plain.links,
+      link("l_c1", mira, folk, "culture is", { first: true }),
+      link("l_c2", mira, hill, "culture is"),
+      link("l_home", mira, orrin, "homeland is"),
+      link("l_rule", orrin, reed, "ruled by"),
+    ],
+  });
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(campaignId));
+  const look = async () => JSON.stringify(await handleSearchLore(campaignId, JSON.stringify({ query: "Mira of the Ford" })));
+  const answer = await look();
+  // The same world with her three ties gone: the land keeps its ruler.
+  saveWorldDoc(campaignId, { ...getWorldDoc(campaignId), links: getWorldDoc(campaignId).links.filter((entry) => entry.from !== mira.ref) });
+  const before = await look();
+  tableWorld.close();
+  const words = "Cultures: River Folk (first), Hill Clans. Homeland: Orrin. A subject of The Reed Clan, who rules their homeland, Orrin.";
+  const sent = first ? JSON.stringify(first.messages) : "";
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const added = estimateTokens(answer) - estimateTokens(before);
+  const spare = need === null ? null : window - REPLY_FLOOR - need - estimateTokens(answer);
+  const told = ["Cultures: ", "Culture: ", "Homeland: ", "A subject of"].filter((part) => sent.includes(part));
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /culture|homeland|subject_?of|formerly/i.test(name)) : [];
+  budgetLines.push(
+    `48K trimmed, four heroes in a fight where one of the Cast has two cultures and a ruled homeland: call ${need} tokens, 0 of them for where she is from; looked up, her answer is ${estimateTokens(answer)} tokens, ${added} of them the three sentences (themselves ${estimateTokens(words)}), ${spare} spare of ${window - REPLY_FLOOR} with the answer read`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:cultures-homeland-subject", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.deepEqual(told, [], "the call says where she is from before anyone looks her up");
+    assert.deepEqual(fields, [], "culture, homeland and whose subject are no tool and no field of one");
+    assert.ok(answer.includes(words), `looked up, she is told whole: ${answer.slice(0, 400)}`);
+    assert.equal(before.includes("Cultures: ") || before.includes("Homeland: ") || before.includes("A subject of"), false, "with the ties gone the answer says none of it");
+    assert.ok(before.includes("Mira of the Ford"), "she is in the answer either way, so the difference is the sentences alone");
+    assert.ok(added > 0 && added <= estimateTokens(words) + 4, `the three sentences added ${added} tokens to the answer; the words are ${estimateTokens(words)}`);
+    assert.ok(spare >= 1_500, `with the answer read the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
+// How the groups stand (the factions design, step 3; issue 1776: "the
+// storyteller is told", "only the ties of the groups in the scene"): the
+// busiest table in a fight in a town one group holds in a land another
+// rules, with a third named in the lines, on a campaign with 12 factions
+// where the ruler is the holder's enemy and the named one's ally, one group
+// is outlawed in the town by a warrant, one in the land above it and one by a
+// secret warrant. The holder is no outlaw in the town it holds. No tool and
+// no field carries any of it: the cost is the marks and the ties on the
+// lines of the block, read off the same block with them cut from each line.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { insertFaction } = await import("../src/lib/db/factions.ts");
+  const { insertKnownLocation, upsertCurrentLocation, setLocationParent } = await import("../src/lib/db/locations.ts");
+  const { getWorldDoc, saveWorldDoc } = await import("../src/lib/db/world-forge.ts");
+  const { readLink } = await import("../src/lib/worldforge/model.ts");
+  const { changePlace } = await import("../src/lib/world/place-changes.ts");
+  const { factionsBlockFor } = await import("../src/lib/dm/faction-attention.ts");
+  const { FACTION_REACHES } = await import("../src/lib/dm/faction-logic.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  const campaignId = tableWorld.campaignId;
+  const company = (index) => `The Ledger Company ${String.fromCharCode(65 + index)}`;
+  const shelf = Array.from({ length: 12 }, (_, index) =>
+    insertFaction(campaignId, {
+      name: company(index),
+      blurb: `The ${index + 1}th company of the coast keeps its own ledgers, its own oaths and its own quarrels, and has outlived three charters, two fires and a plague by trusting nobody from outside its walls.`,
+      goal: `Buy the harbour court before the spring assize, ruin house ${index + 1} quietly, and have a friend on the bench when the charter is read.`,
+      power: (index % 5) + 1,
+      reach: FACTION_REACHES[index % FACTION_REACHES.length],
+    }),
+  );
+  const land = insertKnownLocation({ campaignId, name: "Vessen" });
+  const town = upsertCurrentLocation({ campaignId, name: "Marrowgate" });
+  setLocationParent(campaignId, town.id, "Vessen");
+  const group = (index) => `faction:${shelf[index].id}`;
+  const [ruler, holder, named] = [10, 11, 2];
+  const doc = getWorldDoc(campaignId);
+  const ruled = { ...doc, links: [...doc.links, readLink({ id: "l_ruler", from: `location:${land.id}`, to: group(ruler), label: "ruled by" })] };
+  saveWorldDoc(campaignId, ruled);
+  const held = changePlace(campaignId, { locationId: town.id, kind: "held", faction: shelf[holder].id, by: "gm" });
+  tableWorld.say("dm", `A runner in the colours of ${company(named)} watches the fight from the wall.`);
+  saveWorldDoc(campaignId, {
+    ...ruled,
+    links: [
+      ...ruled.links,
+      readLink({ id: "l_foe", from: group(ruler), to: group(holder), label: "enemy of" }),
+      readLink({ id: "l_friend", from: group(ruler), to: group(named), label: "allied with" }),
+      readLink({ id: "l_warrant", from: group(3), to: `location:${town.id}`, label: "outlawed in" }),
+      readLink({ id: "l_quiet", from: group(4), to: `location:${town.id}`, label: "outlawed in", veracity: "hidden" }),
+      readLink({ id: "l_old_warrant", from: group(5), to: `location:${town.id}`, label: "outlawed in" }),
+      // The land's own warrant: it waits outside a town somebody occupies.
+      readLink({ id: "l_land_warrant", from: group(6), to: `location:${land.id}`, label: "outlawed in" }),
+    ],
+  });
+  const block = factionsBlockFor(campaignId);
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(campaignId));
+  tableWorld.close();
+  const sent = first ? JSON.stringify(first.messages) : "";
+  const inJson = (text) => JSON.stringify(text).slice(1, -1);
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  // The same lines without what step 3 says on them.
+  const bare = block.split("\n").map((line) => line.replace(/ \| (?:enemy of|allied with) .*$/, "").replace(/ \| outlawed here(?: \(secretly\))?$/, "")).join("\n");
+  const added = estimateTokens(block) - estimateTokens(bare);
+  const spare = need === null ? null : window - REPLY_FLOOR - need;
+  const lineOf = (index) => block.split("\n").find((line) => line.startsWith(`- ${company(index)} `)) ?? "";
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /outlaw|allied|enem(y|ies)_?of|welcome_?in/i.test(name)) : [];
+  budgetLines.push(
+    `48K trimmed, four heroes in a fight in a held town of a ruled land, with two ties of the scene's groups and three groups outlawed here, on a campaign with 12 factions: call ${need} tokens (the factions block ${estimateTokens(block)}, ${added} of them the marks and the ties), ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:allies-enemies-outlaws", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(!("error" in held), held.error);
+    assert.equal(/outlawed|welcome|enemy of|allied with/.test(bare), false, "cut from the lines, the block says none of it");
+    assert.ok(lineOf(ruler).endsWith(` | enemy of ${company(holder)}, allied with ${company(named)}`) || lineOf(ruler).endsWith(` | allied with ${company(named)}, enemy of ${company(holder)}`), lineOf(ruler));
+    assert.ok(lineOf(holder).endsWith(` | enemy of ${company(ruler)}`) && !lineOf(holder).includes("outlawed"), lineOf(holder));
+    assert.ok(lineOf(named).endsWith(` | allied with ${company(ruler)}`), lineOf(named));
+    assert.ok(lineOf(3).endsWith(" | outlawed here"), lineOf(3));
+    assert.ok(lineOf(5).endsWith(" | outlawed here"), lineOf(5));
+    assert.ok(lineOf(4).endsWith(" | outlawed here (secretly)"), lineOf(4));
+    assert.ok(lineOf(6) && !lineOf(6).includes("outlawed"), lineOf(6));
+    assert.equal(lineOf(3).includes("GOAL (GM-only)"), false, "a group off the scene keeps its short line under the mark");
+    assert.deepEqual(fields, [], "allies, enemies and outlaws are no tool and no field of one");
+    assert.equal(sent.split(inJson(block)).length, 2, "the block is in the first call of the turn, once");
+    assert.ok(added > 0 && added <= 80, `the marks and the ties added ${added} tokens to the block`);
+    assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
 }
 model.close();
 process.env.OPENAI_COMPAT_CONTEXT = "16384";

@@ -11,6 +11,7 @@
 // Dependency-free so scripts/test-npc-state.mjs can drive it.
 
 import { containsPhrase, textKey } from "../language/text-logic.ts";
+import { parseMindHolds, parseMindKnown, type MindHold, type MindKnown } from "./mind-hold-logic.ts";
 
 export const NPC_CUSTODY = ["free", "captive"] as const;
 export const NPC_RESTRAINTS = ["none", "bound", "chained", "locked_up"] as const;
@@ -40,6 +41,13 @@ export type NpcState = {
   // where. They comply while the threat holds, which is while the party is
   // still at that place; set only while it stands (npcCowedBy).
   cowed?: { by: string; place: string };
+  // Who had held them when they were last let go. Somebody the party held
+  // goes along with it and is no fighter of its own (party-npcs-fight.ts).
+  freedBy?: string;
+  // What a spell or a feature has put on their mind, each until it ends
+  // (mind-hold.ts), and the charm they found out about when it was over.
+  minds?: MindHold[];
+  known?: MindKnown;
 };
 
 export const DEFAULT_NPC_STATE: NpcState = { custody: "free", heldBy: "", restraint: "none", condition: "up", withParty: false, disarmed: false, carries: [] };
@@ -67,8 +75,13 @@ export function parseNpcState(raw: string | null | undefined): NpcState {
   const custody = oneOf(NPC_CUSTODY, record.custody, DEFAULT_NPC_STATE.custody);
   const threat = record.cowed && typeof record.cowed === "object" ? (record.cowed as Record<string, unknown>) : null;
   const cowed = threat && typeof threat.by === "string" && threat.by.trim() ? { by: threat.by.trim().slice(0, 80), place: typeof threat.place === "string" ? threat.place.trim().slice(0, 120) : "" } : null;
+  const minds = parseMindHolds(record.minds);
+  const known = parseMindKnown(record.known);
   return {
     ...(cowed ? { cowed } : {}),
+    ...(typeof record.freedBy === "string" && record.freedBy.trim() ? { freedBy: record.freedBy.trim().slice(0, 80) } : {}),
+    ...(minds.length ? { minds } : {}),
+    ...(known ? { known } : {}),
     custody,
     heldBy: custody === "captive" && typeof record.heldBy === "string" ? record.heldBy.trim().slice(0, 80) : "",
     restraint: oneOf(NPC_RESTRAINTS, record.restraint, DEFAULT_NPC_STATE.restraint),
@@ -89,7 +102,10 @@ export function isDefaultNpcState(state: NpcState): boolean {
     state.withParty === DEFAULT_NPC_STATE.withParty &&
     !state.disarmed &&
     state.carries.length === 0 &&
-    !state.cowed
+    !state.cowed &&
+    !state.freedBy &&
+    !state.minds?.length &&
+    !state.known
   );
 }
 
@@ -107,6 +123,9 @@ export function applyNpcStatePatch(current: NpcState, patch: NpcStatePatch): { s
     next.condition = patch.condition;
   }
   if (patch.custody === "free") {
+    if (current.custody === "captive" && current.heldBy) {
+      next.freedBy = current.heldBy;
+    }
     next.custody = "free";
     next.heldBy = "";
     next.restraint = "none";
@@ -170,6 +189,14 @@ export function npcStateWords(state: NpcState, apart = ""): string {
   ]
     .filter(Boolean)
     .join(", ");
+}
+
+// The same as the end of a sentence about them. What they carry is no state
+// they are in: "Lobb is now carries the ledger" was told to the model as its
+// own record (full epic run 2027-01-01, S2).
+export function npcIsNow(state: NpcState): string {
+  const words = npcStateWords({ ...state, carries: [] }) || "free and on their feet";
+  return `is now ${words}${state.carries.length ? ` and carries ${state.carries.join("; ")}` : ""}`;
 }
 
 // Who cows them now, or null: the threat holds while the party is where it

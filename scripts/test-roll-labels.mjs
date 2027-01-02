@@ -207,8 +207,8 @@ await test("No file but roll-sources.ts writes a source out: every other one ask
   const fs = await import("node:fs");
   const path = await import("node:path");
   const root = path.join(import.meta.dirname, "..", "src");
-  // The module that builds them, the type that describes them, and an unrelated visual effect of the same word.
-  const allowed = new Set(["lib/roll-sources.ts", "lib/db/rolls.ts", "lib/battlemap/fx-plan.ts"]);
+  // The module that builds them, the type that describes them, and two of the same word that are no roll: a visual effect and a homebrew book's shelf of hazards.
+  const allowed = new Set(["lib/roll-sources.ts", "lib/db/rolls.ts", "lib/battlemap/fx-plan.ts", "lib/book/book-entry-logic.ts"]);
   const found = [];
   const walk = (dir) => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -227,13 +227,13 @@ await test("No file but roll-sources.ts writes a source out: every other one ask
   assert.deepEqual(found, [], `a source is written out by hand in: ${found.join(", ")}`);
 });
 
-await test("The two sources that are never given a name are read in the table's language, by what they are and never by their name; a trap keeps the name it was given.", async () => {
+await test("The two sources that are never given a name are read in the table's language, by what they are and never by their name; a trap of the engine's own reads by its name there, and one the GM named keeps its name.", async () => {
   await import("../src/lib/i18n/fr-catalog.ts");
   const frT = Object.assign((key, vars) => translate("fr", key, vars), { locale: "fr" });
   assert.ok(rollCardLabel(frT, sourced[1], "Aria").startsWith("La chute · "), rollCardLabel(frT, sourced[1], "Aria"));
   assert.ok(rollToastLead(frT, sourced[3], "Aria").startsWith("Le MJ · "), rollToastLead(frT, sourced[3], "Aria"));
   assert.ok(rollChronicleLead(frT, sourced[1], "Aria").startsWith("La chute · "), rollChronicleLead(frT, sourced[1], "Aria"));
-  assert.ok(rollCardLabel(frT, sourced[0], "Aria").startsWith("Spiked Pit · "), rollCardLabel(frT, sourced[0], "Aria"));
+  assert.ok(rollCardLabel(frT, sourced[0], "Aria").startsWith("Fosse hérissée de pieux · "), rollCardLabel(frT, sourced[0], "Aria"));
   // A creature, or a hazard the GM named, that happens to be called "The fall" keeps its name.
   assert.ok(rollCardLabel(frT, { ...sourced[1], attacker: { kind: "enemy", id: "e", name: "The fall" } }, "Aria").startsWith("The fall · "));
   assert.ok(rollCardLabel(frT, { ...sourced[1], attacker: source("named", "The fall") }, "Aria").startsWith("The fall · "));

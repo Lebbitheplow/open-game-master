@@ -11,10 +11,18 @@ import { listTokens, type BattleMap } from "@/lib/db/battle-maps";
 import { effectiveAmbient } from "@/lib/battlemap/daylight";
 import { hasLineOfSight } from "@/lib/battlemap/los";
 import { ambientAt, magicalDarknessAt } from "@/lib/battlemap/scene";
-import { carriedDimRadius, chebyshev } from "@/lib/battlemap/types";
+import { carriedDimRadius, chebyshev, type AmbientLight } from "@/lib/battlemap/types";
 import type { Light } from "@/lib/dm/notice-logic";
 import { skyMomentOf } from "@/lib/dm/sun-logic";
 import { lightSourcesWithZones, lightsWithZones } from "@/lib/dm/zone-rules";
+
+// The light of the board as a whole, in a word: the sky's by the hour, or what
+// is laid over all of it (a town's lamps by night, fight-light.ts).
+export function boardAmbient(map: BattleMap): AmbientLight {
+  const clock = getClock(map.campaignId);
+  const base = effectiveAmbient(map.ambient, map.outdoors, skyMomentOf(clock), clock.weather);
+  return map.zones.reduce((light, zone) => (zone.kind === "light" && zone.x0 === 0 && zone.y0 === 0 && zone.x1 === map.width - 1 && zone.y1 === map.height - 1 ? zone.ambient : light), base);
+}
 
 export function squareLight(map: BattleMap, at: { x: number; y: number }): Light | "magical_dark" {
   const zones = lightsWithZones(map);

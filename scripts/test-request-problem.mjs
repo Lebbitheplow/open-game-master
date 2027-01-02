@@ -8,7 +8,7 @@ import { register } from "node:module";
 register("./lib/register-alias.mjs", import.meta.url);
 
 const { z } = await import("zod");
-const { requestProblem } = await import("../src/lib/schemas/request-problem-logic.ts");
+const { requestField, requestProblem } = await import("../src/lib/schemas/request-problem-logic.ts");
 const { proficienciesSchema, TRAINING_LIST_MAX } = await import("../src/lib/schemas/sheet.ts");
 
 let passed = 0;
@@ -59,6 +59,15 @@ test("a missing field says so; one with no name keeps zod's words", () => {
   const bare = z.array(z.string()).max(1);
   const error = bare.safeParse(["a", "b"]).error;
   assert.equal(requestProblem(error, ["a", "b"], english, "fallback"), error.issues[0].message);
+});
+
+// A script creating a campaign read "Invalid campaign settings." and could
+// not tell which of thirty settings was meant (arc run acts I to III).
+test("the refused field is named by its place in the request, for whoever fills it in by key", () => {
+  const schema = z.object({ gameSettings: z.object({ hpMethod: z.enum(["average", "rolled"]) }) });
+  const error = schema.safeParse({ gameSettings: { hpMethod: "max" } }).error;
+  assert.deepEqual(requestField(error), { field: "gameSettings.hpMethod" });
+  assert.deepEqual(requestField(z.array(z.string()).safeParse("no").error), {});
 });
 
 test("the words go through the route's translator", () => {

@@ -17,6 +17,7 @@ import { blocksMove, tileAt, tileIndex, TILE_FEET } from "@/lib/battlemap/types"
 import { footprintLookup, occupiedTiles } from "@/lib/battlemap/view";
 import { planTeleportFx } from "@/lib/battlemap/fx-plan";
 import { publishFx } from "@/lib/dm/fx";
+import { horrorTeleportRefusal } from "@/lib/dm/genre-a-horror-wards";
 import { placeTeleported } from "@/lib/dm/teleport-place";
 import { openSquaresBeside } from "@/lib/dm/companion-approach";
 import { publishBattleMapUpdate } from "@/lib/dm/map-tools";
@@ -65,6 +66,12 @@ export function planFeatureMove(
   const suppressed = input.teleport ? antimagicTravel(map, token, input.square) : null;
   if (suppressed) {
     return { error: `${suppressed} Nothing was spent.`, retry: true };
+  }
+  // What move_token asks of a teleport beside that: a Grounding Rig's area,
+  // and a square Walk Between's holder cannot see.
+  const warded = input.teleport ? horrorTeleportRefusal(campaign.id, map, token, input.square, input.what) : null;
+  if (warded) {
+    return { ...warded, error: `${warded.error} Nothing was spent.` };
   }
   const friend = input.along ? getTokenByRef(map.id, input.along.refId) : null;
   if (input.along && friend && tilesApart(token, friend) * TILE_FEET > input.along.withinFeet) {

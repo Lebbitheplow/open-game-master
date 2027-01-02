@@ -39,6 +39,7 @@ import { publishWithSeq } from "@/lib/events";
 import { spellFactsFor } from "@/lib/content";
 import { acBreakdownFor } from "@/lib/srd";
 import { reactionFreeFor } from "@/lib/dm/after-roll";
+import { askedKey } from "@/lib/dm/at-the-hit";
 import { tilesBetween } from "@/lib/dm/attack-spatial";
 import { spellHeldProblem } from "@/lib/dm/cast-rules";
 import { isIncapacitated } from "@/lib/dm/condition-logic";
@@ -59,8 +60,9 @@ import { storerHolding } from "@/lib/srd/spell-storing";
 import { subclassNamed } from "@/lib/srd/subclass-name";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
-// The roll of the swing, as a reaction meets it, and who made it.
-export type SwingRoll = { total: number; natural20: boolean; vsAc: number; melee: boolean; attackerId?: string | null };
+// The roll of the swing, as a reaction meets it, and who made it. `asked`: the
+// reactions let go as it hit, which turn it no more (last-hit.ts SwingRecord).
+export type SwingRoll = { total: number; natural20: boolean; vsAc: number; melee: boolean; attackerId?: string | null; asked?: string[] };
 
 const up = (sheet: CharacterSheet) => (sheet.currentHp > 0 || Boolean(sheet.wildShape)) && !sheet.deathSaves?.dead;
 
@@ -100,7 +102,7 @@ function bardFaces(sheet: CharacterSheet): number {
 function cuttingWords(sheet: CharacterSheet, roll: SwingRoll, encounterId: string | null): boolean {
   const lore = (subclassNamed(sheet.subclass ?? "", "College of Lore") && classLevelFor(sheet, "bard") >= 3) || holdsFeature(sheet, "cutting words");
   const pool = sheet.resources?.bardic_inspiration;
-  const turns = lore && Boolean(pool && pool.used < pool.max) && !roll.natural20 && roll.total - bardFaces(sheet) < roll.vsAc;
+  const turns = lore && !letGo(roll, "Cutting Words", sheet) && Boolean(pool && pool.used < pool.max) && !roll.natural20 && roll.total - bardFaces(sheet) < roll.vsAc;
   return turns && near(encounterId, sheet.id, roll.attackerId, 60) && !cuttingWordsImmunity(roll.attackerId ? getFoe(roll.attackerId) : null);
 }
 
@@ -157,16 +159,18 @@ function turnsAllysHit(does: ReactionDoes, holder: CharacterSheet, struck: Chara
 
 // The holder's own authored reactions with a use left and their gate open
 // that `fits` (turnsOwnHit for their own hit, turnsAllysHit for another's).
-function authoredTurns(sheet: CharacterSheet, fits: (does: ReactionDoes) => boolean): boolean {
+function authoredTurns(sheet: CharacterSheet, roll: SwingRoll, fits: (does: ReactionDoes) => boolean): boolean {
   return heldAuthored(sheet).some((held) =>
     (held.entry.reactions ?? []).some((reaction) => {
       const pool = reaction.pool;
       const state = pool && "id" in pool ? sheet.resources?.[pool.id] : null;
       const left = !pool || !("id" in pool) || Boolean(state && state.max - state.used >= (pool.amount ?? 1));
-      return (reaction.usedBy ?? "holder") === "holder" && fits(reaction.does) && left && gateHolds(reaction.gate, sheet, held);
+      return (reaction.usedBy ?? "holder") === "holder" && !letGo(roll, reaction.name, sheet) && fits(reaction.does) && left && gateHolds(reaction.gate, sheet, held);
     }),
   );
 }
+
+const letGo = (roll: SwingRoll, reaction: string, holder: CharacterSheet) => Boolean(roll.asked?.includes(askedKey(reaction, holder.id)));
 
 // Whether a reaction could still turn this swing into a miss: the struck
 // character's own while their reaction is theirs (Shield from a slot or a
@@ -177,10 +181,10 @@ function authoredTurns(sheet: CharacterSheet, fits: (does: ReactionDoes) => bool
 export function reactionCouldTurn(campaignId: string, struck: CharacterSheet, roll: SwingRoll): boolean {
   const encounterId = getActiveEncounter(campaignId)?.id ?? null;
   if (free(campaignId, struck)) {
-    const shield = !roll.natural20 && roll.total < roll.vsAc + 5 && shieldAtHand(struck);
+    const shield = !roll.natural20 && roll.total < roll.vsAc + 5 && !letGo(roll, "Shield", struck) && shieldAtHand(struck);
     const duelist = defensiveDuelistBonus(struck, proficiencyBonusOf(struck));
-    const parry = roll.melee && !roll.natural20 && duelist !== null && roll.total < roll.vsAc + duelist;
-    if (shield || parry || cuttingWords(struck, roll, encounterId) || authoredTurns(struck, turnsOwnHit)) {
+    const parry = roll.melee && !roll.natural20 && duelist !== null && !letGo(roll, "Defensive Duelist", struck) && roll.total < roll.vsAc + duelist;
+    if (shield || parry || cuttingWords(struck, roll, encounterId) || authoredTurns(struck, roll, turnsOwnHit)) {
       return true;
     }
   }
@@ -189,11 +193,11 @@ export function reactionCouldTurn(campaignId: string, struck: CharacterSheet, ro
       ally.id !== struck.id &&
       up(ally) &&
       free(campaignId, ally) &&
-      (cuttingWords(ally, roll, encounterId) || protects(ally, struck, encounterId) || authoredTurns(ally, (does) => turnsAllysHit(does, ally, struck, roll, encounterId))),
+      (cuttingWords(ally, roll, encounterId) || (!letGo(roll, "Protection", ally) && protects(ally, struck, encounterId)) || authoredTurns(ally, roll, (does) => turnsAllysHit(does, ally, struck, roll, encounterId))),
   );
 }
 
-const rollOf = (record: LastHit, swing: SwingRecord): SwingRoll => ({ total: swing.total, natural20: swing.natural === 20, vsAc: swing.vsAc, melee: !(swing.ranged ?? record.ranged), attackerId: attackerFoeId(record) });
+const rollOf = (record: LastHit, swing: SwingRecord): SwingRoll => ({ total: swing.total, natural20: swing.natural === 20, vsAc: swing.vsAc, melee: !(swing.ranged ?? record.ranged), attackerId: attackerFoeId(record), asked: swing.asked });
 
 // While answers land, what a death among them sets off (the fight's end,
 // enemy-damage.ts finishEncounter) lands none of them again.

@@ -2,6 +2,7 @@
 
 import { InfoButton } from "@/components/ui/InfoDialog";
 import { cn } from "@/lib/cn";
+import { useT } from "@/lib/locale";
 import { textKey } from "@/lib/language/text-logic";
 import { parseSubclassChoicePick, subclassChoiceSummary } from "@/lib/content/subclass-choices";
 import type { SubclassChoiceSlot } from "@/lib/srd/subclass-choice-picks";
@@ -19,11 +20,12 @@ export function SubclassChoicePick({
   picked: string | undefined;
   onPick: (name: string) => void;
 }) {
+  const t = useT();
   const chosen = picked ? parseSubclassChoicePick(picked)?.option : undefined;
   return (
     <div role="group" aria-label={`${slot.subclass}: ${slot.label}`}>
       <p className="mb-1 mt-2 text-xs uppercase tracking-wide text-amber-200/80">
-        {slot.label}: {chosen ? 1 : 0}/1 chosen
+        {t("{label}: {chosen}/{total} chosen", { label: slot.label, chosen: chosen ? 1 : 0, total: 1 })}
       </p>
       <div className="max-h-56 space-y-1.5 overflow-y-auto pr-1">
         {slot.options.map((option) => {

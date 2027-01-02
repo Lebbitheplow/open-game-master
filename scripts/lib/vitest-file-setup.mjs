@@ -12,6 +12,10 @@ process.env.ENEMY_HIT_POINTS ??= "average";
 // Nor a morale save when a side is losing (src/lib/dm/morale.ts), for the
 // same reason: its dice, and the attack a creature that ran no longer makes.
 process.env.ENEMY_MORALE ??= "steady";
+// Nor an enemy found with a magic item nobody placed on it
+// (src/lib/dm/rolled-items.ts), for the same reason: its lots, and the
+// blade a creature that drew one swings.
+process.env.ENEMY_ITEMS ??= "none";
 // Nor something finding the party in the hours of a rest, a wait or a road
 // (src/lib/dm/world-tick.ts rollDisturbance): it breaks them off there.
 process.env.TIMESKIP_ENCOUNTERS ??= "none";

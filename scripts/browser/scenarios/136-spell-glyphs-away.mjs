@@ -11,7 +11,7 @@
 import { check, eventually, untilStill } from "../lib.mjs";
 
 // The website serves icons under /assets/icons, the app shell under /game/icons.
-const glyphOf = (src) => /\/icons\/glyph\/spell-([a-z]+)\.webp(?:[?#]|$)/.exec(src ?? "")?.[1] ?? null;
+const glyphOf = (src) => /\/icons\/glyph\/(?:spell|ability)-([a-z]+)\.webp(?:[?#]|$)/.exec(src ?? "")?.[1] ?? null;
 
 // Every image inside a scope: where it comes from and whether it drew.
 const images = (locator) =>
@@ -19,7 +19,7 @@ const images = (locator) =>
     [...node.querySelectorAll("img")].map((img) => ({ src: img.getAttribute("src") ?? "", drawn: img.complete && img.naturalWidth > 0 })),
   );
 
-export default {
+const scenario = {
   name: "spell-glyphs-away",
   viewports: ["desktop", "phone"],
   async run(t) {
@@ -159,3 +159,5 @@ export default {
     check(asked.length === 0, `no per-spell painting is asked for (${asked.slice(0, 5).join(", ")})`);
   },
 };
+
+export default scenario;

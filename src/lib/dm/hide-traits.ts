@@ -61,6 +61,11 @@ export function hideRefusal(campaign: Campaign, encounterId: string, sheet: Char
   if (watcher && !options.plain && vanishesInPlainSight(sheet)) {
     return null;
   }
+  // Hidden already, from where they hid: the verdict is on hiding anew, and
+  // told bare it read as if they were seen (arc run 2027-01-01).
+  if (watcher && sheet.conditions.some((entry) => isConditionNamed(entry, "hidden"))) {
+    return { error: `${sheet.name} is already hidden. Hiding anew from this square would fail: ${watcher} has a clear line to it.`, refused: "rules" };
+  }
   return watcher
     ? { error: `${sheet.name} cannot hide: ${watcher} sees them clearly. They move out of its sight, behind cover or into darkness first, then hide.${options.spots ? hidingSpotWords(encounterId, sheet) : ""}`, refused: "rules" }
     : null;

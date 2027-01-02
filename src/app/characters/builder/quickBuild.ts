@@ -633,7 +633,7 @@ export function fillRound(ctx: FillContext): FillRound {
     tools,
     weapons: new Set((derived.training.weapons ?? []).map((weapon) => textKey(weapon))),
     spells: new Set(
-      [...fields.cantrips, ...fields.spells, ...derived.racialCantrips, ...derived.featSpells.cantrips, ...derived.featSpells.spells, ...(derived.subclassSpells ?? [])].map(textKey),
+      [...fields.cantrips, ...fields.spells, ...derived.racialCantrips, ...derived.featSpells.cantrips, ...derived.featSpells.spells, ...(derived.featSpells.rituals ?? []), ...(derived.subclassSpells ?? [])].map(textKey),
     ),
   };
   const featFacts: FeatFillFacts = {

@@ -30,7 +30,7 @@
 import type { EnemyAttack, EnemyStats, RoutineStep } from "@/lib/bestiary/statblock";
 import { parseAttack, type RawAttackRow } from "@/lib/bestiary/attack-parse";
 import { unnumbered } from "@/lib/dm/encounter-logic";
-import { onlyTwoHanded } from "@/lib/bestiary/attack-text";
+import { attackNameBonus, onlyTwoHanded, plainAttackName } from "@/lib/bestiary/attack-text";
 import { namesPattern, phraseOffsets, textKey } from "@/lib/language/text-logic";
 import { pluralForms } from "@/lib/srd/name-forms";
 import { SRD_WEAPONS, weaponNamed, type SrdWeapon } from "@/lib/srd/weapons";
@@ -52,7 +52,9 @@ const average = (dice: string) => {
 };
 
 // An attack's name without the tag a block prints in brackets or a "+1".
-const bareName = (name: string) => name.replace(/\([^)]*\)/g, " ").replace(/^\s*[+-]\d+\s+/, "").trim();
+export const bareName = (name: string) => plainAttackName(name.replace(/\([^)]*\)/g, " "));
+// The magic bonus an attack's name says it has (a Vila's "+1 Shortsword").
+export const nameBonus = (name: string) => attackNameBonus(name.replace(/\([^)]*\)/g, " "));
 
 // The weapons whose names are also what a creature does ("they dart from
 // cover to cover, and maul the weakest"): said so, the word arms nobody.
@@ -151,7 +153,9 @@ const signed = (value: number) => (value < 0 ? `-${Math.abs(value)}` : `+${value
 // weapon with no long range written reaches twice its normal one, as
 // weapons.ts says of such a row.
 // `dice` are the ones it rolls there (diceInHand), the table's unless told.
-export function kitAttackRow(weapon: SrdWeapon, toHit: number, modifier: number, dice = weaponDie(weapon)?.dice): RawAttackRow | null {
+// `bonus` is a magic weapon's (carried-logic.ts): in the name, as an item
+// list writes it ("Longsword +1"), and already in the two numbers given.
+export function kitAttackRow(weapon: SrdWeapon, toHit: number, modifier: number, dice = weaponDie(weapon)?.dice, bonus = 0): RawAttackRow | null {
   const die = weaponDie(weapon);
   if (!die || !dice) {
     return null;
@@ -165,7 +169,7 @@ export function kitAttackRow(weapon: SrdWeapon, toHit: number, modifier: number,
   const amount = Math.max(1, Math.floor(average(dice) + modifier));
   const rolled = modifier ? `${dice} ${modifier < 0 ? "-" : "+"} ${Math.abs(modifier)}` : dice;
   return {
-    name: weapon.name,
+    name: bonus > 0 ? `${weapon.name} +${bonus}` : weapon.name,
     desc: `${kind} Weapon Attack: ${signed(toHit)} to hit, ${where}, one target. Hit: ${amount} (${rolled}) ${die.type} damage.`,
   };
 }
@@ -199,26 +203,42 @@ function renamedText(stats: EnemyStats, from: string, to: string): Partial<Enemy
   };
 }
 
-// A block with one weapon swapped in: the attack it replaces written again
-// (its place in the list kept, so the block's first attack stays its first),
-// the routines and the lines that named it renamed, and the weapon noted. The block
-// itself when the weapon cannot be handed to this creature.
-export function withKitWeapon(stats: EnemyStats, weapon: SrdWeapon, prize = false): EnemyStats {
-  const replaced = attackReplaced(stats.attacks, weapon);
+// A block with one weapon written into it: the attack it replaces written
+// again (its place in the list kept, so the block's first attack stays its
+// first), and the routines and the lines that named it renamed. Null when
+// the weapon cannot be put in this creature's hand. `bonus`: a magic
+// weapon's, on the attack roll and the damage alike (SRD 5.1, Magic Items,
+// Weapon +1, +2, or +3), which also makes the blow a magical one. The bonus
+// of the weapon it replaces goes with that weapon: two do not add up. `from`:
+// the attack to write over, when the caller knows which; else the first the
+// kit's own rule finds (attackReplaced).
+export function withWeaponWritten(stats: EnemyStats, weapon: SrdWeapon, bonus = 0, from: EnemyAttack | null = attackReplaced(stats.attacks, weapon)): { stats: EnemyStats; attack: EnemyAttack } | null {
+  const replaced = from && stats.attacks.includes(from) ? from : null;
   const modifier = replaced ? flatModifier(replaced.damage) : null;
-  const row = replaced && modifier !== null ? kitAttackRow(weapon, replaced.toHit, modifier, diceInHand(weapon, stats, replaced) ?? undefined) : null;
-  const written = row ? parseAttack(row) : null;
-  if (!replaced || !written) {
-    return stats;
+  const more = bonus - (replaced ? nameBonus(replaced.name) : 0);
+  const row = replaced && modifier !== null ? kitAttackRow(weapon, replaced.toHit + more, modifier + more, diceInHand(weapon, stats, replaced) ?? undefined, bonus) : null;
+  const parsed = row ? parseAttack(row) : null;
+  if (!replaced || !parsed) {
+    return null;
   }
+  const written = bonus > 0 ? { ...parsed, magical: true } : parsed;
   const routines = renamedRoutines(stats.routines, replaced.name, written.name);
   return {
-    ...stats,
-    ...renamedText(stats, bareName(replaced.name), written.name),
-    attacks: stats.attacks.map((attack) => (attack === replaced ? written : attack)),
-    ...(routines ? { routines } : {}),
-    kit: { weapon: weapon.name, ...(prize ? { prize: true as const } : {}) },
+    attack: written,
+    stats: {
+      ...stats,
+      ...renamedText(stats, bareName(replaced.name), written.name),
+      attacks: stats.attacks.map((attack) => (attack === replaced ? written : attack)),
+      ...(routines ? { routines } : {}),
+    },
   };
+}
+
+// A block with one weapon of its kit swapped in, and the weapon noted. The
+// block itself when the weapon cannot be handed to this creature.
+export function withKitWeapon(stats: EnemyStats, weapon: SrdWeapon, prize = false): EnemyStats {
+  const written = withWeaponWritten(stats, weapon);
+  return written ? { ...written.stats, kit: { weapon: weapon.name, ...(prize ? { prize: true as const } : {}) } } : stats;
 }
 
 // The weapons of a text this block's copies can in fact be handed.

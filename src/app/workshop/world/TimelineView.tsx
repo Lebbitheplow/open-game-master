@@ -72,10 +72,10 @@ export function TimelineView({ api, world, onOpen, openEvent, onOpenedEvent, cha
           <span key={entry.id} className="pk-chip motion-pop group text-[11px]">
             <span className="text-amber-100">{entry.abbrev || entry.name}</span>
             <span className="text-stone-500">{entry.name}{entry.epochOffset ? t(", year 0 at {offset}", { offset: entry.epochOffset }) : ""}</span>
-            <button type="button" aria-label={t("Edit {name}", { name: entry.name })} onClick={() => setCalendar(entry)} className="reveal-on-hover text-stone-500 hover:text-amber-200">
+            <button type="button" aria-label={t("Edit {name}", { name: entry.name })} onClick={() => setCalendar(entry)} className="reveal-on-hover inline-flex items-center justify-center text-stone-500 hover:text-amber-200 pointer-coarse:min-h-10 pointer-coarse:min-w-10">
               <Pencil className="size-3" />
             </button>
-            <button type="button" aria-label={t("Remove {name}", { name: entry.name })} onClick={() => dropCalendar(entry)} className="reveal-on-hover text-stone-500 hover:text-red-300">
+            <button type="button" aria-label={t("Remove {name}", { name: entry.name })} onClick={() => dropCalendar(entry)} className="reveal-on-hover inline-flex items-center justify-center text-stone-500 hover:text-red-300 pointer-coarse:min-h-10 pointer-coarse:min-w-10">
               <X className="size-3" />
             </button>
           </span>
@@ -152,7 +152,7 @@ export function TimelineView({ api, world, onOpen, openEvent, onOpenedEvent, cha
                     {event.refs.map((ref) => {
                       const entity = byRef.get(ref);
                       return entity ? (
-                        <button key={ref} type="button" onClick={() => onOpen(ref)} className="pk-chip motion-press text-[11px]">
+                        <button key={ref} type="button" onClick={() => onOpen(ref)} className="pk-chip motion-press text-[11px] pointer-coarse:min-h-10">
                           <EntityAvatar entity={entity} type={typeOf(doc, entity)} size="size-4" /> {entity.name}
                         </button>
                       ) : null;
@@ -180,9 +180,9 @@ function CalendarForm({ calendar, onSave, onCancel }: { calendar: Calendar; onSa
   return (
     <form className="panel motion-pop grid gap-2 rounded-lg p-3 @lg:grid-cols-[1fr_6rem_8rem]" onSubmit={(event) => { event.preventDefault(); if (draft.name.trim()) onSave(draft); }}>
       {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the form opens because the author just asked to add or edit a calendar */}
-      <input className={ui.input} placeholder={t("Reckoning of Tides")} aria-label={t("Calendar name")} maxLength={80} value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} autoFocus />
-      <input className={ui.input} placeholder="RT" aria-label={t("Abbreviation")} maxLength={12} value={draft.abbrev} onChange={(event) => setDraft({ ...draft, abbrev: event.target.value })} />
-      <input className={ui.input} type="number" aria-label={t("Where its year 0 falls")} value={draft.epochOffset} onChange={(event) => setDraft({ ...draft, epochOffset: Math.round(Number(event.target.value) || 0) })} />
+      <input className={cn(ui.input, "pk-tap")} placeholder={t("Reckoning of Tides")} aria-label={t("Calendar name")} maxLength={80} value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} autoFocus />
+      <input className={cn(ui.input, "pk-tap")} placeholder="RT" aria-label={t("Abbreviation")} maxLength={12} value={draft.abbrev} onChange={(event) => setDraft({ ...draft, abbrev: event.target.value })} />
+      <input className={cn(ui.input, "pk-tap")} type="number" aria-label={t("Where its year 0 falls")} value={draft.epochOffset} onChange={(event) => setDraft({ ...draft, epochOffset: Math.round(Number(event.target.value) || 0) })} />
       <p className="text-[11px] text-stone-500 @lg:col-span-3">{t("The last box places this calendar's year 0 on the shared line: give the first calendar 0, and a later reckoning that began 1240 years after it 1240.")}</p>
       <div className="flex justify-end gap-1.5 @lg:col-span-3">
         <KitButton tone="small" onClick={onCancel}><X className="size-3.5" /> {t("Cancel")}</KitButton>
@@ -202,8 +202,8 @@ function EventForm({ event, world, eras, onSave, onCancel }: { event: WorldEvent
     <form className="panel motion-pop flex flex-col gap-2 rounded-lg p-3" onSubmit={(submit) => { submit.preventDefault(); if (draft.title.trim()) onSave(draft); }}>
       <div className="grid gap-2 @lg:grid-cols-[1fr_7rem_9rem]">
         {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the form opens because the author just asked to add or edit an event */}
-        <input className={ui.input} placeholder={t("The Wall Breaks")} aria-label={t("What happened")} maxLength={120} value={draft.title} onChange={(change) => setDraft({ ...draft, title: change.target.value })} autoFocus />
-        <input className={ui.input} type="number" aria-label={t("Year")} placeholder={t("Year")} value={draft.when.yearNum ?? ""} onChange={(change) => setDraft({ ...draft, when: { ...draft.when, yearNum: change.target.value === "" ? null : Math.round(Number(change.target.value)) } })} />
+        <input className={cn(ui.input, "pk-tap")} placeholder={t("The Wall Breaks")} aria-label={t("What happened")} maxLength={120} value={draft.title} onChange={(change) => setDraft({ ...draft, title: change.target.value })} autoFocus />
+        <input className={cn(ui.input, "pk-tap")} type="number" aria-label={t("Year")} placeholder={t("Year")} value={draft.when.yearNum ?? ""} onChange={(change) => setDraft({ ...draft, when: { ...draft.when, yearNum: change.target.value === "" ? null : Math.round(Number(change.target.value)) } })} />
         {doc.calendars.length ? (
           <Select label={t("Calendar")} value={draft.when.calendarId} onChange={(calendarId) => setDraft({ ...draft, when: { ...draft.when, calendarId } })} options={doc.calendars.map((entry) => ({ value: entry.id, label: entry.abbrev || entry.name, hint: entry.name }))} />
         ) : (
@@ -211,13 +211,13 @@ function EventForm({ event, world, eras, onSave, onCancel }: { event: WorldEvent
         )}
       </div>
       <div className="flex flex-wrap items-center gap-1.5">
-        <input className={cn(ui.input, "max-w-48 text-xs")} placeholder={t("Era (Second Tide)")} aria-label={t("Era")} maxLength={60} value={draft.era} onChange={(change) => setDraft({ ...draft, era: change.target.value })} />
+        <input className={cn(ui.input, "pk-tap max-w-48 text-xs")} placeholder={t("Era (Second Tide)")} aria-label={t("Era")} maxLength={60} value={draft.era} onChange={(change) => setDraft({ ...draft, era: change.target.value })} />
         {eras.filter((era) => era !== draft.era).map((era) => (
-          <button key={era} type="button" onClick={() => setDraft({ ...draft, era })} className="rounded-md border border-stone-700 px-1.5 py-0.5 text-[11px] text-stone-400 hover:text-amber-100 motion-press">{era}</button>
+          <button key={era} type="button" onClick={() => setDraft({ ...draft, era })} className="rounded-md border border-stone-700 px-1.5 py-0.5 text-[11px] text-stone-400 hover:text-amber-100 motion-press pointer-coarse:min-h-10 pointer-coarse:min-w-10">{era}</button>
         ))}
         <div className="ml-auto flex gap-1" role="radiogroup" aria-label={t("Canon")}>
           {CANON_STATES.map((state) => (
-            <button key={state} type="button" role="radio" aria-checked={draft.canon === state} onClick={() => setDraft({ ...draft, canon: state })} className={cn("rounded-md border border-stone-700 px-1.5 py-0.5 text-[11px] motion-press", draft.canon === state ? "bg-amber-400/10 text-amber-100" : "text-stone-500")}>{state}</button>
+            <button key={state} type="button" role="radio" aria-checked={draft.canon === state} onClick={() => setDraft({ ...draft, canon: state })} className={cn("rounded-md border border-stone-700 px-1.5 py-0.5 text-[11px] motion-press pointer-coarse:min-h-10 pointer-coarse:min-w-10", draft.canon === state ? "bg-amber-400/10 text-amber-100" : "text-stone-500")}>{state}</button>
           ))}
         </div>
       </div>
@@ -227,7 +227,7 @@ function EventForm({ event, world, eras, onSave, onCancel }: { event: WorldEvent
         {draft.refs.map((ref) => {
           const entity = entities.find((entry) => entry.ref === ref);
           return entity ? (
-            <button key={ref} type="button" onClick={() => toggle(ref)} className="pk-chip motion-pop text-[11px]" aria-label={t("Take {name} off", { name: entity.name })}>
+            <button key={ref} type="button" onClick={() => toggle(ref)} className="pk-chip motion-pop text-[11px] pointer-coarse:min-h-10" aria-label={t("Take {name} off", { name: entity.name })}>
               <EntityAvatar entity={entity} type={typeOf(doc, entity)} size="size-4" /> {entity.name} <X className="size-3" />
             </button>
           ) : null;

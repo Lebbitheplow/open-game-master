@@ -189,6 +189,23 @@ await test("Second Wind with no use left, sent three times: the second and third
   assert.equal(last.messages.filter((message) => typeof message.content === "string" && message.content.startsWith("[System] Not done this turn")).length, 1);
 });
 
+// The full epic run of 2027-01-01 (#8): told what it was refused on a call
+// with no thought, the narrator thought in the reply, and the table read it.
+await test("Told what it was refused, the last call is given a short thought where the server holds one, and a plan it opens on all the same never reaches the table.", async () => {
+  await world.invoke("use_resource", { characterId: bram.id, resource: "second_wind" });
+  const wind = () => call("use_resource", { characterId: bram.id, resource: "second_wind", reason: "catching his breath" });
+  const plan = "The Second Wind was refused. The engine says Bram has no use left, so I should not narrate it as done. I can't call any more tools. Let me narrate the story now.";
+  const story = "Bram leans on the cold stone, and his breath comes ragged and slow.";
+  model.script([reply({ calls: [wind()] }), reply({ calls: [wind()] }), reply({ calls: [wind()] }), reply({ text: `${plan}\n\n${story}` })]);
+  model.claims([]);
+  const message = await model.turn(world, "I try for my breath again, slower.", bram.id, bram.userId);
+  const last = model.requests.at(-1);
+  assert.equal(last.tool_choice, "none");
+  assert.match(last.messages.at(-1).content, /no call can be sent or sent again now/i);
+  assert.ok((message?.content ?? "").includes(story), message?.content);
+  assert.doesNotMatch(message?.content ?? "", /refused|engine|tools|narrate/i);
+});
+
 await test("The next turn is told what the last one was refused, and the note is gone once a turn is refused nothing.", async () => {
   const noted = () => listActiveFacts(world.campaignId).filter((fact) => fact.fact.startsWith("Last turn the engine refused"));
   assert.equal(noted().length, 1, "the turn that was refused Second Wind left no note");

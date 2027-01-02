@@ -7,6 +7,7 @@ import { takeBack, undoableMove } from "@/lib/battlemap/move-undo";
 import { buildPlayerMapView } from "@/lib/battlemap/view";
 import { publishBattleMapUpdate } from "@/lib/dm/map-tools";
 import { refuseDuringBreak } from "@/lib/dm/table-break";
+import { engineLine } from "@/lib/i18n/engine-lines";
 import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
@@ -27,7 +28,7 @@ export async function POST(
   }
   const t = requestT(request);
   // Tokens stay where they stood while the table is on a break.
-  const paused = refuseDuringBreak(campaignId);
+  const paused = refuseDuringBreak(campaignId, undefined, request);
   if (paused) {
     return paused;
   }
@@ -40,13 +41,13 @@ export async function POST(
   // A character somebody plays for its own player is theirs to walk back.
   const lent = lentRefusal(sheet, context.user.id);
   if (lent) {
-    return Response.json({ error: lent }, { status: 409 });
+    return Response.json({ error: engineLine(lent, t) }, { status: 409 });
   }
   // A dominated character's walk is the GM's (companion-command.ts), so is
   // taking one back, as the move route refuses its player the walk.
   const held = sheet ? dominatedRefusal(campaignId, sheet) : null;
   if (held) {
-    return Response.json({ error: held, dominated: true }, { status: 409 });
+    return Response.json({ error: engineLine(held, t), dominated: true }, { status: 409 });
   }
   const step = sheet ? undoableMove(encounter, map.id, sheet.id) : null;
   if (!step) {

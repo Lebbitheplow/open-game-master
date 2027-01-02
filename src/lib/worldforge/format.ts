@@ -2,9 +2,10 @@ import {
   CANON_STATES,
   LIMITS,
   LORE_CATEGORIES,
-  defaultTypes, loreDeityType,
+  defaultTypes, linkFingerprint, loreDeityType,
   readDoc,
   readEntry,
+  readLink,
   refOf,
   typeFor,
   type Entry,
@@ -15,6 +16,7 @@ import {
 } from "./model.ts";
 import { ROW_TEXT, accountOf, leadOf } from "./account.ts";
 import { textKey } from "../language/text-logic.ts";
+import { normalizeReach, type FactionReach } from "../dm/faction-logic.ts";
 import { readScenes, type ImportedBeat, type SceneLoss } from "./scenes.ts";
 
 // WorldForge's own file, both ways: its JSON export (format version 4) read
@@ -30,6 +32,45 @@ type Raw = Record<string, unknown>;
 const rec = (value: unknown): Raw => (value && typeof value === "object" && !Array.isArray(value) ? (value as Raw) : {});
 const list = (value: unknown, max: number): unknown[] => (Array.isArray(value) ? value.slice(0, max) : []);
 const str = (value: unknown, max: number) => (typeof value === "string" ? value.trim().slice(0, max) : typeof value === "number" && Number.isFinite(value) ? String(value) : "");
+// As long as the document keeps an id (model.ts idOf).
+const LINK_ID_MAX = 80;
+
+function shortHash(text: string): string {
+  let hash = 5381;
+  for (let index = 0; index < text.length; index += 1) hash = ((hash << 5) + hash + text.charCodeAt(index)) | 0;
+  return (hash >>> 0).toString(36);
+}
+
+// A link in a WorldForge file has no id, so one is made of its two ends and
+// its words, and cut to the length the document keeps. This workshop's own
+// ids are so long that the cut takes the words off, and words in another
+// alphabet leave nothing behind, so two links between the same two entries
+// ("formerly serves" and "enemy of", or a membership held twice) came out
+// with one id, and all but the first were dropped without a word. Links that
+// share an id are told apart by their words here, and by their count where
+// even those are the same. A link alone between its ends keeps the id it
+// always had, so a world imported before this still knows it; one whose id
+// changes is found again by its words (world-link-merge.ts). The same link
+// written twice is still one.
+function linksApart<L extends { id: string; from: string; to: string; label: string }>(links: L[]): L[] {
+  const groups = new Map<string, Array<{ link: L; print: string }>>();
+  const kept = links.filter((link) => {
+    const read = readLink(link);
+    if (!read) return false;
+    const group = groups.get(link.id) ?? [];
+    groups.set(link.id, group);
+    const print = linkFingerprint(read);
+    return !group.some((other) => other.print === print) && group.push({ link, print });
+  });
+  return kept.map((link) => {
+    const group = groups.get(link.id)!;
+    if (group.length === 1) return link;
+    const said = (one: L) => `${one.from}|${one.to}|${textKey(one.label)}`;
+    const nth = group.filter((other) => said(other.link) === said(link)).findIndex((other) => other.link === link);
+    return { ...link, id: `${link.id.slice(0, 40)}-${shortHash(`${link.id}|${said(link)}`)}${nth ? `-${nth + 1}` : ""}` };
+  });
+}
+
 const wfKey = (value: unknown) => str(value, 80).replace(/[^\w.-]/g, "_");
 
 export const IMAGE_DATA_URL = /^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/;
@@ -86,6 +127,8 @@ export type ImportedRecord = {
   dmOnly?: boolean;
   // A god characters can worship (a faction of kind "deity").
   god?: boolean;
+  // How far a faction reaches, where its author said (odmReach).
+  reach?: FactionReach;
   portrait: string;
   entry: Entry;
 };
@@ -172,6 +215,7 @@ export function readWorldForge(raw: unknown): WorldImport | { error: string } {
       shelf,
       loreCategory: LORE_CATEGORIES.includes(type.loreCategory as LoreCategory) ? type.loreCategory : loreCategoryForTypeName(name),
       ...(shelf === "faction" && type.god === true ? { god: true as const } : {}),
+      ...(shelf === "faction" && typeof type.reach === "string" ? { reach: type.reach } : {}),
       fields: list(type.fields, LIMITS.fieldsPerType).map(rec).map((field) => ({ ...field, id: wfKey(field.id) })),
     } as WorldType;
   });
@@ -246,6 +290,10 @@ export function readWorldForge(raw: unknown): WorldImport | { error: string } {
       aliases: entity.aliases,
       // ODM's own extension: how the name is said (say.ts).
       say: entity.odmSay,
+      // And how a faction or a culture fights and is led (company.ts). Its
+      // usual company names stat blocks, which this file does not carry.
+      tactics: entity.odmFights,
+      leadWays: entity.odmLeads,
       wfId: id,
     });
     records.push({
@@ -260,22 +308,25 @@ export function readWorldForge(raw: unknown): WorldImport | { error: string } {
       entry,
       ...((type.shelf === "lore" || type.shelf === "faction") && entity.odmVisibility === "dm" ? { dmOnly: true } : {}),
       ...(type.shelf === "faction" && (type.god || entity.odmGod === true) ? { god: true } : {}),
+      ...(type.shelf === "faction" && normalizeReach(entity.odmReach) ? { reach: normalizeReach(entity.odmReach) } : {}),
     });
   }
   if (repeated) losses.push(`${plural(repeated, "entry repeats", "entries repeat")} another's id, and ${repeated === 1 ? "is" : "are"} left out.`);
   const refOfWf = (value: unknown) => refById.get(wfKey(value)) ?? "";
 
-  const links = entities.flatMap((entity) =>
+  const links = linksApart(entities.flatMap((entity) =>
     list(entity.links, 60).map(rec).map((link) => ({
-      id: `l_${wfKey(entity.id)}_${wfKey(link.targetId)}_${str(link.label, 40).replace(/\W+/g, "-")}`,
+      id: `l_${wfKey(entity.id)}_${wfKey(link.targetId)}_${str(link.label, 40).replace(/\W+/g, "-")}`.slice(0, LINK_ID_MAX),
       from: refOfWf(entity.id),
       to: refOfWf(link.targetId),
       label: str(link.label, 60),
       veracity: link.veracity,
       oneway: link.oneway === true,
       rank: link.rank,
+      first: link.first === true,
+      past: link.past,
     })),
-  );
+  ));
 
   const doc = readDoc({
     types,
@@ -361,7 +412,7 @@ export function readWorldForge(raw: unknown): WorldImport | { error: string } {
 
 // ---- out ----
 
-export type ExportRecord = { ref: string; shelf: Shelf; name: string; tagline: string; text: string; tags: string[]; portrait: string; entry: Entry; createdAt: string; dmOnly?: boolean; god?: boolean };
+export type ExportRecord = { ref: string; shelf: Shelf; name: string; tagline: string; text: string; tags: string[]; portrait: string; entry: Entry; createdAt: string; dmOnly?: boolean; god?: boolean; reach?: FactionReach };
 export type ExportBeat = { id: string; title: string; body: string; pov: string; place: string };
 
 export function writeWorldForge(input: {
@@ -412,6 +463,7 @@ export function writeWorldForge(input: {
       // Said on the entry as well as its type: a god keeps being one where
       // its author has filed it under a type of their own.
       ...(record.god ? { odmGod: true } : {}),
+      ...(record.reach ? { odmReach: record.reach } : {}),
       ...(record.entry.folderId ? { categoryId: record.entry.folderId } : {}),
       aliases: record.entry.aliases,
       summary: accountOf(record) || record.tagline,
@@ -425,6 +477,8 @@ export function writeWorldForge(input: {
       // ODM's extension, written only for an entry that has one: how its
       // name is said (say.ts). Other readers ignore it.
       ...(record.entry.say ? { odmSay: record.entry.say } : {}),
+      ...(record.entry.tactics ? { odmFights: record.entry.tactics } : {}),
+      ...(record.entry.leadWays ? { odmLeads: record.entry.leadWays } : {}),
       tags: record.tags,
       canon: record.entry.canon,
       // ODM's extension, written only when it says something: a lore entry
@@ -441,11 +495,13 @@ export function writeWorldForge(input: {
           ...(link.veracity !== "known" ? { veracity: link.veracity } : {}),
           ...(link.oneway ? { oneway: true } : {}),
           ...(link.rank ? { rank: link.rank } : {}),
+          ...(link.first ? { first: true } : {}),
+          ...(link.past ? { past: link.past } : {}),
         })),
     })),
     // `shelf` and `loreCategory` are this workshop's, for a round trip;
     // WorldForge reads past keys it does not know.
-    types: doc.types.map((type) => ({ id: type.id, name: type.name, color: type.color, fields: type.fields, shelf: type.shelf, loreCategory: type.loreCategory, ...(type.god ? { god: true } : {}) })),
+    types: doc.types.map((type) => ({ id: type.id, name: type.name, color: type.color, fields: type.fields, shelf: type.shelf, loreCategory: type.loreCategory, ...(type.god ? { god: true } : {}), ...(type.reach ? { reach: type.reach } : {}) })),
     categories: doc.folders.map((folder) => ({ id: folder.id, name: folder.name, parentId: folder.parentId || null })),
     calendars: doc.calendars,
     events: doc.events.map((event) => ({

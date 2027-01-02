@@ -82,7 +82,7 @@ export function ClueForm({
           value={text}
           onChange={(event) => setText(event.target.value.slice(0, CLUE_TEXT_MAX))}
           placeholder={t("The ferryman's ledger has a page torn out")}
-          className={panelField}
+          className={`${panelField} pk-tap`}
         />
       </label>
       <label className="flex flex-col gap-0.5 text-[11px] text-stone-400">

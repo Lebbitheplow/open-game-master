@@ -8,6 +8,10 @@
 // does not know, or one worded for the model (the ritual and unknown-spell
 // refusals, a slot "Ask the player which"), keeps the engine's English.
 //
+// The other sentences the engine shuts a card with are read here too: what an
+// action's price finds missing, a ring nobody wears, a creature no bestiary
+// holds, a square too bright, a spell that must come first.
+//
 // Each pattern below is the engine's sentence with its names as captures;
 // the spell, the armor and the condition named in it read through the name
 // tables too. Pure and database-free.
@@ -17,7 +21,7 @@ import type { Locale } from "@/lib/messages-logic";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
 
-type Words = { spell: (name: string) => string; armor: (worn: string) => string; condition: (word: string) => string; t: T };
+type Words = { item: (name: string) => string; spell: (name: string) => string; armor: (worn: string) => string; condition: (word: string) => string; t: T };
 
 type Refusal = { re: RegExp; line: (m: RegExpExecArray, w: Words) => string };
 
@@ -93,6 +97,52 @@ const REFUSALS: Refusal[] = [
     re: /^(.+) has already used their action this turn; casting (.+) needs one\. Extra Attack gives more weapon attacks, not a second casting\.$/,
     line: (m, w) => w.t("{name} has already used their action this turn; casting {spell} needs one. Extra Attack gives more weapon attacks, not a second casting.", { name: m[1], spell: w.spell(m[2]) }),
   },
+  {
+    // action-cost.ts actionPrice
+    re: /^(.+) spends a charge of (.+), which holds none\.$/,
+    line: (m, w) => w.t("{action} spends a charge of {item}, which holds none.", { action: m[1], item: w.item(m[2]) }),
+  },
+  {
+    re: /^(.+) spends a use of (.+), which has no uses on (.+)'s sheet\.$/,
+    line: (m, w) => w.t("{action} spends a use of {feature}, which has no uses on {name}'s sheet.", { action: m[1], feature: m[2], name: m[3] }),
+  },
+  {
+    re: /^(.+) spends (.+), and (.+) has none\.$/,
+    line: (m, w) => w.t("{action} spends {pool}, and {name} has none.", { action: m[1], pool: m[2], name: m[3] }),
+  },
+  {
+    // action-cost.ts actionPriceShort; the card drops its last sentence.
+    re: /^(.+) has (\d+)\/(\d+) (.+) left, and (.+) spends (\d+)\.(?: Nothing was spent\.)?$/,
+    line: (m, w) => w.t("{name} has {left}/{max} {pool} left, and {action} spends {need}.", { name: m[1], left: m[2], max: m[3], pool: m[4], action: m[5], need: m[6] }),
+  },
+  {
+    re: /^(.+) has no charges left for (.+?)\.(?: Nothing was spent\.)?$/,
+    line: (m, w) => w.t("{item} has no charges left for {action}.", { item: w.item(m[1]), action: m[2] }),
+  },
+  {
+    // content/index.ts, an action that summons a creature of a workshop
+    re: /^(.+) summons (.+), and no bestiary of this table's GMs holds a creature of that name \(it may have been renamed, deleted, or never brought with the action\)\. Nothing was spent: the GM builds \2 in the workshop's Bestiary, or picks another creature in the action\.$/,
+    line: (m, w) => w.t("{action} summons {creature}, and no bestiary of this table's GMs holds a creature of that name (it may have been renamed, deleted, or never brought with the action). Nothing was spent: the GM builds {creature} in the workshop's Bestiary, or picks another creature in the action.", { action: m[1], creature: m[2] }),
+  },
+  {
+    // srd/spell-storing.ts ringBarrier
+    re: /^(.+) works only for someone attuned to it, and (.+) is not; attuning takes a short rest with the item\. Nothing was spent\.$/,
+    line: (m, w) => w.t("{item} works only for someone attuned to it, and {name} is not; attuning takes a short rest with the item. Nothing was spent.", { item: w.item(m[1]), name: m[2] }),
+  },
+  {
+    re: /^(.+) casts its spells only while it is worn, and (.+) is not wearing it\. Nothing was spent\.$/,
+    line: (m, w) => w.t("{item} casts its spells only while it is worn, and {name} is not wearing it. Nothing was spent.", { item: w.item(m[1]), name: m[2] }),
+  },
+  {
+    // ar-ws-tempest-logic.ts castFirstReason
+    re: /^(.+) follows a spell of 1st level or higher, and (.+) has cast none this turn: cast the spell first\.$/,
+    line: (m, w) => w.t("{feature} follows a spell of 1st level or higher, and {name} has cast none this turn: cast the spell first.", { feature: m[1], name: m[2] }),
+  },
+  {
+    // one-with-shadows.ts brightSquare, joined by hand.ts darkBound
+    re: /^(.+) stands in bright light at \((\d+),(\d+)\); (.+) works only in dim light or darkness\.$/,
+    line: (m, w) => w.t("{name} stands in bright light at ({x},{y}); {feature} works only in dim light or darkness.", { name: m[1], x: m[2], y: m[3], feature: m[4] }),
+  },
 ];
 
 // A cast guard refusal as the reader reads it; any other text unchanged.
@@ -101,6 +151,7 @@ export function castRefusalLine(error: string, t: T, locale: Locale): string {
   const words: Words = {
     t,
     spell: (name) => contentName("spells", name, locale),
+    item: (name) => contentName("items", name, locale),
     // cast-rules.ts joins the armor and the shield with " and ", and names
     // "their armor" when neither is known. The two read joined by the
     // reader's own "and".

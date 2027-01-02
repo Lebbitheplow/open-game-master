@@ -74,6 +74,7 @@ await test("Polearm Master's butt-end strike is a card: shut before the Attack a
   assert.ok(before, handOf(polearm).map((entry) => entry.name).join(", "));
   assert.equal(before.cost, "bonus");
   assert.equal(before.disabled, FEAT_BONUS_ATTACK_RULES["Polearm Master"], "shut in the feat's own words");
+  assert.equal(before.glyph, "bludgeoning");
   assert.equal(before.dice, `1d4+${abilityMod(16)} bludgeoning`, "the butt end, not the glaive's head");
   assert.equal((await kit.swing(polearm.id, enemy.id, [15, 5, 5], { weapon: "Glaive" })).ok, true);
   const open = card(polearm, "Polearm Master attack");

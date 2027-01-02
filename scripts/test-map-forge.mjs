@@ -21,6 +21,7 @@ globalThis.__odmEmbedderPromise = Promise.resolve((texts) =>
 
 const forge = await import("../src/app/workshop/maps/forge.ts");
 const { MAP_SIZE, generateBattleMap } = await import("../src/lib/battlemap/generate.ts");
+const { resolveSkin } = await import("../src/lib/battlemap/skins.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -119,6 +120,7 @@ test("the client's preview and the server's saved map agree on ten seeds", () =>
     { scene: "river", theme: "", ambient: "" },
     { scene: "tundra", theme: "", ambient: "dim" },
     { scene: "forest", theme: "interior", ambient: "" },
+    { scene: "desert", theme: "forest", ambient: "" },
   ];
   let seed = 20260915;
   for (let index = 0; index < 10; index += 1) {
@@ -131,6 +133,9 @@ test("the client's preview and the server's saved map agree on ten seeds", () =>
     const saved = createLibraryMap(workshop, { name: `Roll ${index}`, ...body }).map;
     assert.equal(saved.terrain, previewed.terrain, `seed ${roll.seed}: the ground differs`);
     assert.equal(saved.theme, previewed.theme);
+    const genre = workshop.gameSettings.genre;
+    assert.deepEqual(saved.skin, forge.forgeSkin(genre, roll) ?? { id: "", bind: {} }, `seed ${roll.seed}: painted as something else`);
+    assert.equal(resolveSkin(genre, saved.theme, saved.skin).id, forge.forgeDefaultSkin(genre, roll), "the picker names another default");
     assert.equal(saved.ambient, previewed.ambient);
     assert.deepEqual(saved.lights, previewed.lights);
     assert.equal(saved.seed, roll.seed);

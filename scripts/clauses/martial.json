@@ -882,12 +882,18 @@
   "source": "src/lib/srd/subclasses.json",
   "group": "Psi Warrior",
   "level": 3,
-  "sha": "e60a50011c17",
+  "sha": "fa7a89ddcee4",
   "clauses": [
    {
-    "c": "Move a Large or smaller object or willing creature 30 feet with your mind",
+    "c": "Move one loose object that is Large or smaller",
     "is": "left",
-    "why": "src/lib/srd/authored-effects-data4.ts fighter::Telekinetic Movement narrated: \"Moving an object or a willing creature 30 feet is a move_token the GM makes; the die it may spend is the Psionic Energy counter.\""
+    "why": "issue 1773: the size cap is the object's and an object has no sheet; moving one, and judging its size, is the GM's narration (the table's own prop pieces are not asked by src/lib/dm/willing-move.ts paidMoveRefusal)"
+   },
+   {
+    "c": "or one willing creature other than yourself, 30 feet with your mind",
+    "is": "held",
+    "probe": "scripts/test-enforce-sweep-clauses-martial-fighter.mjs: telekinetic-movement-willing-creature",
+    "by": "src/lib/dm/authored-spend-effects.ts teleport (the creature named: on the spender's side, not dead, within 30 feet, seen) + src/lib/dm/willing-move.ts paidMoveRefusal in src/lib/dm/map-tools.ts handleTeleportToken (the token moved, and the 30 feet)"
    },
    {
     "c": "free once per short rest or by spending a die",
@@ -1423,7 +1429,7 @@
    {
     "c": "Bear gives each hostile creature within 5 feet of you disadvantage on attacks against anyone but you or another with this feature",
     "is": "held",
-    "by": "guard_aura rangeFt 5: src/lib/dm/authored-hooks.ts authoredIncomingAttack",
+    "by": "guard_aura rangeFt 5: src/lib/dm/authored-hooks.ts authoredIncomingAttack, which asks nothing for an attack on another holder of the bear",
     "probe": "scripts/test-enforce-sweep-clauses-martial-barbarian.mjs: totemic-attunement-bear"
    },
    {
@@ -3209,7 +3215,7 @@
     "is": "held",
     "by": "src/lib/dm/spell-thief.ts (reaction-counters.ts, on the cast record)",
     "probe": "scripts/test-enforce-sweep-clauses-martial-rogue.mjs: spell-thief-steals",
-    "note": "The caster's own casting of the stolen spell is marked (spell stolen) for the GM, who plays the creature's spells.",
+    "note": "The caster's own casting of the stolen spell is refused while its mark (spell stolen) lasts: src/lib/dm/enemy-casting.ts, casting-answered.ts.",
     "read_only": true,
     "stopped": "not run: no probe of this sweep stages it"
    },

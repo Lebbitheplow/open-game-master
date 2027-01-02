@@ -42,9 +42,11 @@ import { modelLines } from "@/lib/dm/speech-lines";
 import { extractStoryText, stripReasoningArtifacts } from "@/lib/story-prompt";
 import { canEnemyAct } from "@/lib/dm/can-act";
 import { rallyTurn } from "@/lib/dm/rally-turn";
+import { potionTurn } from "@/lib/dm/carried";
 import { searchTurn } from "@/lib/dm/enemy-search-turn";
 import { WITS_WORDS } from "@/lib/dm/intent";
-import { aimHold, witsIn } from "@/lib/dm/wits";
+import { aimHold, leavesBe, witsIn } from "@/lib/dm/wits";
+import { beyondReach } from "@/lib/dm/fight-away-logic";
 import { dominationOrderOf, otherSide, type CombatSide } from "@/lib/dm/combat-sides-logic";
 import { sideOf, type Combatant } from "@/lib/dm/combatant";
 import { isDefeated } from "@/lib/dm/knockout";
@@ -183,10 +185,10 @@ function standingAgainst(campaignId: string, encounter: Encounter, side: CombatS
   const unseen = hiddenNow(encounter.id);
   return [
     ...listSheets(campaignId)
-      .filter((sheet) => sheet.currentHp > 0 && !encounter.awayIds.includes(sheet.id) && sideOf(encounter, "sheet", sheet.id, sheet) === against)
+      .filter((sheet) => sheet.currentHp > 0 && !beyondReach(encounter, sheet.id) && sideOf(encounter, "sheet", sheet.id, sheet) === against)
       .map((sheet) => ({ kind: "sheet" as const, id: sheet.id, name: sheet.name, side: against, sheet })),
     ...listEnemies(encounter.id)
-      .filter((row) => !isDefeated(row) && !unseen.has(row.id) && sideOf(encounter, "enemy", row.id, row) === against)
+      .filter((row) => !isDefeated(row) && !unseen.has(row.id) && !beyondReach(encounter, row.id) && sideOf(encounter, "enemy", row.id, row) === against)
       .map((row) => ({ kind: "enemy" as const, id: row.id, name: row.displayName, side: against, enemy: row })),
   ];
 }
@@ -286,6 +288,13 @@ export async function playMonsterTurns(campaign: Campaign): Promise<MonsterTurnO
           notes.push(broke);
           continue;
         }
+        // Badly hurt and carrying a healing potion, it drinks (issue 1500,
+        // carried.ts): the engine's to play, as the backstop plays it.
+        const drank = potionTurn(campaign, turn, fresh);
+        if (drank) {
+          notes.push(drank);
+          continue;
+        }
         // A leader whose side has broken calls it back (rally-turn.ts): the
         // engine's to play, with no word asked of the monster's model.
         const rallied = rallyTurn(campaign, turn, fresh);
@@ -329,7 +338,10 @@ export async function playMonsterTurns(campaign: Campaign): Promise<MonsterTurnO
         // Nor is it shown one it cannot strike at all (its charmer, a hero in
         // another creature's belly): the model's choice of them was refused
         // and the turn lost.
-        const open = inSight.filter((foe) => !aimHold(fresh, foe.kind === "sheet" ? foe.sheet : foe.enemy).barred);
+        const open = inSight.filter((foe) => {
+          const body = foe.kind === "sheet" ? foe.sheet : foe.enemy;
+          return !aimHold(fresh, body).barred && !leavesBe(fight, fresh, body);
+        });
         // A Dominate spell's order says whom it attacks, and no model is asked.
         const order = dominationOrderOf(fresh.conditions, fresh.conditionMeta as Record<string, Record<string, unknown>>);
         const sent = open.find((foe) => foe.id === order);

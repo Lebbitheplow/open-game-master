@@ -5,7 +5,7 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { CLOSE_OPENING_TILES, generateBattleMap, fnv1a, mulberry32, spotsForTokens, tilesBetweenSides } = await import("../src/lib/battlemap/generate.ts");
+const { boardForOpening, CLOSE_OPENING_TILES, generateBattleMap, fnv1a, MAP_SIZE, mulberry32, sceneTheme, spotAtDistance, spotsForTokens, tilesBetweenSides } = await import("../src/lib/battlemap/generate.ts");
 const { TERRAIN, blocksMove, tileIndex } = await import("../src/lib/battlemap/types.ts");
 
 let passed = 0;
@@ -73,6 +73,29 @@ test("all spawns are mutually reachable", () => {
     }
     for (const spot of [...map.pcSpawns, ...map.enemySpawns]) {
       assert.ok(seen.has(tileIndex(map.width, spot.x, spot.y)), `${seedText} spawn unreachable`);
+    }
+  }
+});
+
+test("a fence pens no combatant in: a corridor opens the way as it does through rock", () => {
+  // Fields whose fence met a boulder and shut a hero off from the rest.
+  for (const seed of [2478053921, 2622459395, 4159780973, 2284078444, 1774165784]) {
+    const map = generateBattleMap({ seed, scene: null, pcCount: 2, enemyCount: 1 });
+    const start = map.pcSpawns[0];
+    const seen = new Set([tileIndex(map.width, start.x, start.y)]);
+    const queue = [start];
+    while (queue.length) {
+      const { x, y } = queue.pop();
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const idx = tileIndex(map.width, x + dx, y + dy);
+        if (!seen.has(idx) && !blocksMove(map.terrain[idx])) {
+          seen.add(idx);
+          queue.push({ x: x + dx, y: y + dy });
+        }
+      }
+    }
+    for (const spot of [...map.pcSpawns, ...map.enemySpawns]) {
+      assert.ok(seen.has(tileIndex(map.width, spot.x, spot.y)), `seed ${seed}: a combatant is penned in`);
     }
   }
 });
@@ -170,6 +193,88 @@ test("a distance the board holds is kept exactly", () => {
       assert.equal(tilesBetweenSides(map.pcSpawns, map.enemySpawns), 10, `${scene}, seed ${seed}`);
     }
   }
+});
+
+// Player report, 2026-12-31: a bow shot from 120 feet opened at 20.
+// One narrow tunnel in forty had no floor where the words put the enemy, and
+// opened a fight told at fifteen feet at twenty-five to forty.
+test("a cramped cave keeps the distance told, whatever rock the seed drew there", () => {
+  for (const tiles of [1, 3, 6, 12]) {
+    const board = boardForOpening("cave", { room: "small", tiles, squares: 5, largest: 1 });
+    for (let seed = 1; seed <= 600; seed += 1) {
+      const map = generateBattleMap({ seed: seed * 7919, scene: "mine", width: board.width, height: board.height, behindTiles: board.behind, oneRoom: true, pcCount: 3, enemyCount: 2, enemyDistanceTiles: board.tiles });
+      const apart = tilesBetweenSides(map.pcSpawns, map.enemySpawns);
+      assert.equal(apart, tiles, `told ${tiles} squares, seed ${seed}`);
+      const squares = [...map.pcSpawns, ...map.enemySpawns].map((spot) => `${spot.x},${spot.y}`);
+      assert.equal(new Set(squares).size, 5, `seed ${seed}: two on one square`);
+    }
+  }
+});
+
+test("the board is as big as the fight's opening needs, the distance told is kept, and nobody is squeezed out", () => {
+  const cases = [
+    ["plains", { tiles: 24 }], ["forest", { tiles: 24 }], ["river", { tiles: 24 }], ["swamp", { tiles: 30 }], ["plains", { tiles: 50 }],
+    ["cave", { tiles: 24 }], ["tavern", { tiles: 16 }], ["plains", { tiles: 1 }], ["forest", { close: true }], ["plains", {}],
+  ];
+  for (const [scene, asked] of cases) {
+    const board = boardForOpening(sceneTheme(scene), asked);
+    for (let seed = 1; seed <= 25; seed += 1) {
+      const map = generateBattleMap({ seed: seed * 7919, scene, width: board.width, height: board.height, behindTiles: board.behind, pcCount: 4, enemyCount: 6, enemyDistanceTiles: board.tiles, ambush: asked.close });
+      const said = `${scene} ${JSON.stringify(asked)}, seed ${seed}`;
+      assert.equal(map.pcSpawns.length + map.enemySpawns.length, 10, said);
+      const apart = tilesBetweenSides(map.pcSpawns, map.enemySpawns);
+      const want = asked.tiles ?? (asked.close ? CLOSE_OPENING_TILES : 12);
+      assert.ok(Math.abs(apart - want) <= 1, `${said}: ${apart} tiles`);
+    }
+  }
+  assert.deepEqual([boardForOpening("field", {}).width, boardForOpening("interior", {}).width, boardForOpening("cave", {}).width], [30, 20, 20]);
+  assert.equal(boardForOpening("field", { tiles: 24 }).width, 33);
+  assert.equal(boardForOpening("field", { tiles: 200 }).width, MAP_SIZE.maxWidth, "never past the largest board");
+  const north = boardForOpening("field", { tiles: 24, building: true, upright: true });
+  assert.ok(north.height >= 30 && north.width === 20, "a house whose door faces north needs its yard to the north");
+});
+
+test("a board fits its place and its crowd: a closet, a great hall, a horde, a dragon", () => {
+  const size = (theme, asked) => { const board = boardForOpening(theme, asked); return [board.width, board.height]; };
+  const few = { squares: 6, largest: 1 };
+  assert.deepEqual(size("interior", few), [20, 15]);
+  assert.deepEqual(size("interior", { ...few, room: "small" }), [12, 10]);
+  assert.deepEqual(size("interior", { ...few, room: "large" }), [28, 20]);
+  assert.deepEqual(size("field", { ...few, room: "small" })[1], 15);
+  assert.ok(size("field", { ...few, room: "small" })[0] < size("field", few)[0], "an alley is not an open field");
+  const [width, height] = size("interior", { squares: 34 });
+  assert.ok(width > 20 && height > 15, "a horde is not squeezed into an ordinary room");
+  assert.ok(size("interior", { ...few, room: "small", squares: 20 })[0] > 12, "nor a crowd into a closet");
+  const dragon = size("cave", { squares: 20, largest: 4 });
+  assert.ok(dragon[0] >= 18 && dragon[1] >= 18, `a dragon has ground to turn on: ${dragon}`);
+  assert.ok(size("interior", { ...few, room: "small", tiles: 10 })[0] > 12, "a distance told is still kept");
+  assert.ok(size("field", { squares: 900, largest: 4 }).every((side, index) => side <= [MAP_SIZE.maxWidth, MAP_SIZE.maxHeight][index]));
+  for (const [scene, asked, pcs, foes] of [["tavern", { room: "small", squares: 7 }, 4, 3], ["cave", { room: "small", squares: 7 }, 4, 3], ["tavern", { room: "large", squares: 8 }, 4, 4], ["cave", { room: "large", squares: 8 }, 4, 4], ["plains", { squares: 34 }, 4, 30], ["cave", { squares: 44 }, 4, 40]]) {
+    const board = boardForOpening(sceneTheme(scene), asked);
+    for (let seed = 1; seed <= 25; seed += 1) {
+      const map = generateBattleMap({ seed: seed * 7919, scene, width: board.width, height: board.height, pcCount: pcs, enemyCount: foes, enemyDistanceTiles: board.tiles, oneRoom: Boolean(asked.room) });
+      const said = `${scene} ${JSON.stringify(asked)}, seed ${seed}`;
+      assert.equal(new Set([...map.pcSpawns, ...map.enemySpawns].map((spot) => tileIndex(map.width, spot.x, spot.y))).size, pcs + foes, said);
+      if (board.tiles) assert.ok(Math.abs(tilesBetweenSides(map.pcSpawns, map.enemySpawns) - board.tiles) <= 1, said);
+    }
+  }
+});
+
+test("one who hangs back stands that far off, on the party's side, with the rest where they were told", () => {
+  for (const [near, back] of [[1, 40], [2, 30], [6, 20], [undefined, 24]]) {
+    const board = boardForOpening("field", { tiles: near, farther: back });
+    for (let seed = 1; seed <= 25; seed += 1) {
+      const map = generateBattleMap({ seed: seed * 104729, scene: "plains", width: board.width, height: board.height, behindTiles: board.behind, pcCount: 2, enemyCount: 4, enemyDistanceTiles: board.tiles });
+      const taken = new Set([...map.pcSpawns, ...map.enemySpawns].map((spot) => tileIndex(map.width, spot.x, spot.y)));
+      const spot = spotAtDistance(map, map.enemySpawns, map.pcSpawns, back, taken);
+      const said = `${near} and ${back}, seed ${seed}`;
+      assert.ok(spot && !taken.has(tileIndex(map.width, spot.x, spot.y)) && map.terrain[tileIndex(map.width, spot.x, spot.y)] === TERRAIN.floor, said);
+      assert.ok(Math.abs(tilesBetweenSides([spot], map.enemySpawns) - back) <= 1, `${said}: ${tilesBetweenSides([spot], map.enemySpawns)}`);
+      const side = (list) => list.reduce((sum, each) => sum + each.x, 0) / list.length;
+      assert.equal(Math.sign(spot.x - side(map.enemySpawns)), Math.sign(side(map.pcSpawns) - side(map.enemySpawns)), said);
+    }
+  }
+  assert.equal(spotAtDistance({ terrain: "", width: 0, height: 0 }, [], [], 5, new Set()), null);
 });
 
 test("a token with no spawn stands on open ground of its own, never on nothing", () => {

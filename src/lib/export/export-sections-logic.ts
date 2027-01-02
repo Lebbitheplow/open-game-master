@@ -1,3 +1,4 @@
+import { newsWords } from "@/lib/world/news-words";
 import { isSecretFact, type FactCategory, type FactKnownBy } from "@/lib/dm/fact-logic";
 import { labelFences } from "@/lib/dm/lore-fences-logic";
 import { stripSecretBlocks, type LoreReader } from "@/lib/dm/world-lore-logic";
@@ -32,7 +33,8 @@ function categoryTitle(t: T, category: FactCategory): string {
 }
 
 function factLine(t: T, fact: FactLike, gmCopy: boolean): string {
-  const text = fact.subject.trim() ? `${fact.subject.trim()}: ${fact.fact.trim()}` : fact.fact.trim();
+  const said = newsWords(t, fact.fact.trim());
+  const text = fact.subject.trim() ? `${fact.subject.trim()}: ${said}` : said;
   return gmCopy && isSecretFact(fact.knownBy) ? `[${t("Secret")}] ${text}` : text;
 }
 

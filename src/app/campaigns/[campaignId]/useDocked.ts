@@ -48,9 +48,11 @@ export function usePhone(): boolean {
 }
 
 // A window tall enough for the Hand to lie on the staged board's lower edge
-// with the board still showing above it. Under it the Hand is the rail in
-// the desk, as it is on a tablet on its side (hand.css).
-const HAND_ON_BOARD_QUERY = "(min-height: 45rem)";
+// with the board still showing above it: a laptop's with the browser's bars
+// open too, where the cards used to leave the board for a rail in the desk,
+// set apart and with their tops cut off. Under it the Hand is that rail, as
+// it is on a tablet on its side (hand.css).
+const HAND_ON_BOARD_QUERY = "(min-height: 37.5rem)";
 
 function subscribeHandOnBoard(callback: () => void) {
   const media = window.matchMedia(HAND_ON_BOARD_QUERY);

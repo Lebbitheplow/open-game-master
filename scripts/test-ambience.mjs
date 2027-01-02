@@ -2,14 +2,14 @@
 // what the table is hearing.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { register } from "node:module";
 import { withSearchTerms } from "./lib/ambience-search.mjs";
 import { AMBIENCE_PROMPTS } from "./lib/ambience-prompts.mjs";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { AMBIENCE_CUES, BED_CUES, MUSIC_CUES, STING_CUES, bedUnderMusic, cueById, cueIds, cueOptions } =
+const { AMBIENCE_CUES, BED_CUES, MUSIC_CUES, STING_CUES, bedUnderMusic, cueById, cueIds, cueOptions, sceneIds } =
   await import("../src/lib/ambience/catalog.ts");
 const {
   EMPTY_AMBIENCE,
@@ -174,7 +174,7 @@ console.log(`ambience: ${passed} tests passed`);
 
 // ---- the library on disk, the fetch gates, the pack and the player ----
 
-const { nextTrackFile, parseManifest, parseTrackFile } = await import("../src/lib/ambience/library.ts");
+const { carriesTune, nextTrackFile, parseManifest, parseTrackFile } = await import("../src/lib/ambience/library.ts");
 const { buildPack, installPack, readPack } = await import("../src/lib/ambience/pack.ts");
 const { AmbiencePlayer, CROSSFADE_MS, DUCK } = await import("../src/lib/ambience/player.ts");
 const { acceptLicense, admit, durationOk, redistributable, relevant, spokenWord, verifiedRecording } = await import("./lib/ambience-gate.mjs");
@@ -470,16 +470,93 @@ test("older packs retain their spell sounds until a specific take is available",
   assert.equal(fake.made.at(-1).src, "acid.opus");
 });
 
+// Every blow of a fight was the same recording: only a cue's first take ever
+// played. The server's time picks, so phones round one table agree.
+test("a sound with several takes varies, and every device picks the same one", () => {
+  const heard = (at) => {
+    const { player, fake } = makePlayer();
+    player.setUnlocked(true);
+    player.setLevels({ master: 1, bed: 1, music: 1, muted: false, ducked: false });
+    player.setTracks({ hit_melee: ["a.opus", "b.opus", "c.opus"] });
+    player.sting("hit_melee", at);
+    return fake.made.at(-1).src;
+  };
+  assert.deepEqual([300, 301, 302, 303].map(heard), ["a.opus", "b.opus", "c.opus", "a.opus"]);
+  assert.equal(heard(301), heard(301));
+  assert.equal(heard(undefined), "a.opus");
+  // The library as shipped: each blow a fight plays by itself has takes to vary.
+  const shipped = Object.keys(JSON.parse(readFileSync(new URL("../src/lib/ambience/sources.json", import.meta.url), "utf8")));
+  for (const id of ["hit_melee", "hit_ranged", "hit_crit", "swing_miss", "gunshot", "energy_shot", "spell_fire", "spell_cold", "spell_thunder", "magic_cast"]) {
+    assert.ok(shipped.filter((file) => parseTrackFile(file)?.cueId === id).length >= 3, id);
+  }
+});
+
+// A borrowed picture that borrows one itself left an empty tile.
+test("every cue's tile in the Sound panel has a picture", () => {
+  const missing = AMBIENCE_CUES.filter((cue) => !existsSync(new URL(`../public/assets/icons/glyph/cue-${(cue.glyph ?? cue.id).replaceAll("_", "-")}.webp`, import.meta.url)));
+  assert.deepEqual(missing.map((cue) => cue.id), []);
+});
+
+test("a server with an older pack hears the arrow for a gun", () => {
+  const { player, fake } = makePlayer();
+  player.setUnlocked(true);
+  player.setLevels({ master: 1, bed: 1, music: 1, muted: false, ducked: false });
+  player.setTracks({ hit_ranged: ["arrow.opus"] });
+  player.sting("gunshot", 5);
+  assert.equal(fake.made.at(-1).src, "arrow.opus");
+});
+
+// The apps fetch a sound before they start it. A healing potion is two sounds
+// close together, and the second took the first one's element while it loaded.
+await (async () => {
+  const landings = [];
+  const made = [];
+  const create = (src) => {
+    const audio = { src, paused: true, ended: false, volume: 1, pause() {}, play: () => new Promise((resolve) => landings.push(() => resolve((audio.paused = false)))) };
+    made.push(audio);
+    return audio;
+  };
+  const player = new AmbiencePlayer({ create, release: () => {}, now: () => 0 });
+  player.setUnlocked(true);
+  player.setTracks({ drink: ["drink.opus"], heal: ["heal.opus"], coin: ["coin.opus"] });
+  player.sting("drink");
+  player.sting("heal");
+  assert.deepEqual(made.map((audio) => audio.src), ["drink.opus", "heal.opus"]);
+  // Heard out, each element is free again and no more are made.
+  landings.forEach((land) => land());
+  await flush();
+  made.forEach((audio) => (audio.ended = true));
+  player.sting("coin");
+  assert.deepEqual(made.map((audio) => audio.src), ["coin.opus", "heal.opus"]);
+  passed += 1;
+})();
+
+test("three sounds on top of a scare's scream do not cut it off", () => {
+  const { player, fake } = makePlayer();
+  player.setUnlocked(true);
+  player.setTracks({ scream: ["scream.opus"], drink: ["drink.opus"], heal: ["heal.opus"], coin: ["coin.opus"] });
+  player.prime("scream");
+  for (const cue of ["scream", "drink", "heal", "coin"]) player.sting(cue);
+  assert.deepEqual(fake.made.map((audio) => audio.src), ["scream.opus", "drink.opus", "heal.opus", "coin.opus"]);
+});
+
+// The neon city has a street in the rain and two pieces of music.
+test("a shipped recording marked as music counts as a tune, and its neighbours do not", () => {
+  assert.deepEqual(["neon_city.opus", "neon_city-2.opus", "neon_city-3.opus"].map((file) => carriesTune({ cueId: "neon_city", file })), [false, true, true]);
+});
+
 test("a library installed before the creature calls still answers a scare", () => {
   const { player, fake } = makePlayer();
   player.setUnlocked(true);
   player.setLevels({ master: 1, bed: 1, music: 1, muted: false, ducked: false });
   player.setTracks({ roar: ["roar.opus"], scream_close: ["close.opus"], scream: ["scream.opus"] });
-  for (const cue of ["beast_roar", "dragon_roar", "monster_snarl", "monster_screech", "horror_sting", "banshee_wail"]) {
+  const older = { beast_roar: "roar", dragon_roar: "roar", monster_snarl: "roar", monster_screech: "roar", horror_sting: "close", banshee_wail: "scream" };
+  for (const [cue, file] of Object.entries(older)) {
     assert.equal(cueById(cue)?.startle, true, `${cue} is offered to the scare reader`);
     player.sting(cue);
+    fake.made.forEach((audio) => (audio.heard = [...(audio.heard ?? []), audio.src]));
+    assert.ok(fake.made.some((audio) => audio.heard.includes(`${file}.opus`)), cue);
   }
-  assert.deepEqual(fake.made.map((audio) => audio.src).sort(), ["close.opus", "roar.opus", "scream.opus"]);
 });
 
 await (async () => {
@@ -696,22 +773,19 @@ await (async () => {
   player.setTracks({ thunder: ["/ambience/thunder.ogg"] });
   player.setLevels({ master: 1, bed: 1, music: 1, muted: false, ducked: false });
   player.setUnlocked(true);
-  player.sting("thunder");
-  player.sting("thunder");
-  player.sting("thunder");
-  player.sting("thunder");
+  for (let n = 0; n < 5; n += 1) player.sting("thunder");
   await flush();
-  assert.equal(fake.made.length, 3, "stings share a pool of three elements");
+  assert.equal(fake.made.length, 4, "stings share a pool of four elements");
   player.setLevels({ muted: true });
   assert.ok(fake.made.every((audio) => audio.volume === 0), "mute silences stings already playing");
   player.sting("thunder");
-  assert.equal(fake.made.length, 3, "a muted listener hears no sting");
+  assert.equal(fake.made.length, 4, "a muted listener hears no sting");
   player.setLevels({ muted: false, master: 0.25 });
   assert.ok(fake.made.every((audio) => audio.volume === 0.25 * cueById("thunder").gain), "active stings follow the master slider");
   player.setLevels({ master: 0 });
   assert.ok(fake.made.every((audio) => audio.volume === 0), "zero master volume silences active stings");
   player.dispose();
-  assert.equal(fake.released.length, 3);
+  assert.equal(fake.released.length, 4);
   passed += 1;
 })();
 

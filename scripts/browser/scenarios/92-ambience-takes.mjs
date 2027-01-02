@@ -43,7 +43,7 @@ function speechServer() {
 
 // Every media element the page plays, with what it asked for (the app's
 // shell keeps the host address in data-odm-src) and how often it started.
-function watchMedia() {
+export function watchMedia() {
   if (window.__odmMedia) return;
   const seen = [];
   window.__odmMedia = seen;
@@ -60,7 +60,7 @@ function watchMedia() {
 }
 
 // What each element is doing now, by the address the page gave it.
-function mediaNow() {
+export function mediaNow() {
   return window.__odmMedia.map(({ element, playing }, index) => ({
     index,
     asked: element.getAttribute("data-odm-src") || element.currentSrc || element.src,
@@ -105,7 +105,7 @@ export default {
       // Loop points for the calm takes, as a file's LOOPSTART and LOOPLENGTH
       // tags would give them (issue 1262): the shipped files carry none. And
       // a second take for the tavern, as a table that adds room takes has:
-      // every shipped room has one, which loops without a Repeat.
+      // it ships with one, which loops without a Repeat.
       await page.route("**/api/ambience", async (route) => {
         const response = await route.fetch();
         const library = await response.json();
@@ -148,6 +148,10 @@ export default {
       await t.tap(repeat);
       await eventually(async () => (await repeat.getAttribute("aria-pressed")) === "true", { label: "Repeat pressed" });
       check((await page.evaluate(() => window.localStorage.getItem("odm_ambience_music_repeat"))) === "1", "Repeat is kept for this listener");
+      // The button is drawn pressed a moment before the player is told
+      // (useAmbienceAudio.ts, an effect), and no listener presses it in the
+      // song's last quarter of a second.
+      await sleep(1_000);
       const song = await eventually(
         async () => (await media()).findLast((entry) => /\/ambience\/tension(-\d+)?\.opus/.test(entry.asked) && !entry.paused && entry.time > 0.2),
         { timeoutMs: 20_000, label: "the song on repeat playing" },
@@ -195,6 +199,8 @@ export default {
       await eventually(async () => (await roomRepeat.getAttribute("aria-pressed")) === "true", { label: "room Repeat pressed" });
       check((await repeat.getAttribute("aria-pressed")) === "false", "the music's Repeat stays as it was");
       check((await page.evaluate(() => window.localStorage.getItem("odm_ambience_bed_repeat"))) === "1", "room Repeat is kept for this listener");
+      // As above: the player is told a moment after the button is drawn.
+      await sleep(1_000);
       const room = await running(tavernTake, "the tavern playing");
       const roomLaps = (await media()).length;
       await page.evaluate((index) => {
@@ -220,6 +226,47 @@ export default {
         async () => (await media()).some((entry) => /\/ambience\/bell\.opus/.test(entry.asked) && entry.playing > (entry.index === bell.index ? bell.playing : 0) && !entry.paused),
         { timeoutMs: 20_000, label: "the bell sounding a second time" },
       );
+
+      // Two sounds in one instant, as a potion is drunk and heals: both are
+      // heard. The second used to take the first one's place.
+      // An element is used again for the next sound, so each is looked for by
+      // the address it is on while it runs.
+      await Promise.all([steer({ sting: "drink" }), steer({ sting: "heal" })]);
+      const both = new Set();
+      await eventually(
+        async () => {
+          for (const entry of await media()) {
+            const name = /\/ambience\/(drink|heal)(-\d+)?\.opus/.exec(entry.asked)?.[1];
+            if (name && entry.playing > 0 && entry.time > 0) both.add(name);
+          }
+          return both.size === 2;
+        },
+        { timeoutMs: 20_000, label: "the drink and the healing both heard" },
+      );
+
+      // A sound with several recordings does not repeat the same one: the
+      // server's time picks, so a few shots in a row draw at least two.
+      const shots = new Set();
+      await eventually(
+        async () => {
+          await steer({ sting: "gunshot" });
+          await sleep(700);
+          for (const entry of await media()) {
+            if (/\/ambience\/gunshot(-\d+)?\.opus/.test(entry.asked) && entry.playing > 0) shots.add(entry.asked);
+          }
+          return shots.size > 1;
+        },
+        { timeoutMs: 20_000, label: "two different gunshots" },
+      );
+
+      // A room of the 2027-01 set plays like any other.
+      await steer({ bed: "starship" });
+      await running(/\/ambience\/starship(-\d+)?\.opus/, "the starship's hum playing");
+      await t.tap(page.locator(`${root}button[aria-label="Sound"]`).locator("visible=true").first());
+      await eventually(() => page.getByText("Starship").locator("visible=true").count(), { label: "the room's name in the Sound panel" });
+      await t.shot("new-room");
+      await page.keyboard.press("Escape");
+      await steer({ bed: "none" });
       await t.shot("sound");
 
       // ---- F07: Settings reach the passage being read ----

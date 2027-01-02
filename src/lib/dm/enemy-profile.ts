@@ -1,4 +1,5 @@
 import type { EnemyAttack, EnemyStats, RoutineStep } from "@/lib/bestiary/statblock";
+import { attackNameBonus, plainAttackName } from "@/lib/bestiary/attack-text";
 import { textKey } from "@/lib/language/text-logic";
 import { pluralForms } from "@/lib/srd/name-forms";
 
@@ -95,17 +96,25 @@ export function swingMode(
   return null;
 }
 
-const attackKey = (name: string) => textKey(name.replace(/\([^)]*\)/g, ""));
+const untagged = (name: string) => name.replace(/\([^)]*\)/g, "");
+const attackKey = (name: string) => textKey(untagged(name));
+// The weapon an attack with a magic bonus in its name is; null for one with none.
+const magicWeaponKey = (name: string) => (attackNameBonus(untagged(name)) ? textKey(plainAttackName(untagged(name))) : null);
 
 // The attack a name is, whole, with or without a tag in brackets ("Fire
-// Breath (Recharge 5-6)"). Null for any other name: never the attack whose
-// name holds it, nor the first.
+// Breath (Recharge 5-6)"), else the magic weapon that is one of those: the
+// captain's "longsword" is the Longsword +1 it was handed. Null for any other
+// name: never the attack whose name holds it, nor the first.
 export function attackNamed(attacks: EnemyAttack[], wanted: string): EnemyAttack | null {
   const key = textKey(wanted);
   if (!key) {
     return null;
   }
-  return attacks.find((attack) => textKey(attack.name) === key || attackKey(attack.name) === attackKey(wanted)) ?? null;
+  return (
+    attacks.find((attack) => textKey(attack.name) === key || attackKey(attack.name) === attackKey(wanted)) ??
+    attacks.find((attack) => magicWeaponKey(attack.name) !== null && magicWeaponKey(attack.name) === (magicWeaponKey(wanted) ?? attackKey(wanted))) ??
+    null
+  );
 }
 
 // A step that follows only a hit (the grick's beak) is marked on the swing,

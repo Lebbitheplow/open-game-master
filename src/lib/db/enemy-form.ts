@@ -18,6 +18,15 @@ export function writeEnemyForm(enemyId: string, stats: EnemyStats) {
     .run(JSON.stringify(stats), stats.ac, stats.maxHp, stats.maxHp, nowIso(), enemyId);
 }
 
+// The block somebody already on the board should have had: the record named
+// what they are only once the fight was on (npc-creature.ts blockNow).
+export function writeEnemyBlock(enemyId: string, slug: string, stats: EnemyStats, currentHp: number) {
+  keepRow("encounter_enemies", enemyId);
+  getDatabase()
+    .prepare(`UPDATE encounter_enemies SET slug = ?, stat_json = ?, ac = ?, max_hp = ?, current_hp = ?, updated_at = ? WHERE id = ?`)
+    .run(slug, JSON.stringify(stats), stats.ac, stats.maxHp, currentHp, nowIso(), enemyId);
+}
+
 // The creature's own block and hit points, as the spell found them. The
 // polymorphed condition is dropped here too, so a revert from damage leaves
 // no condition behind to end it a second time.
@@ -63,8 +72,9 @@ export function writeEnemyPhase(enemyId: string, stats: EnemyStats, maxHp: numbe
 }
 
 // The block and the name of a copy whose kit changed hands (the prize a
-// prepared fight's named leader takes: src/lib/dm/kit.ts passPrize). Its
-// hit points and armor are no part of a weapon and stay as they are.
+// prepared fight's named leader takes: src/lib/dm/kit.ts passPrize), or
+// whose author placed an item on it (src/lib/dm/carried.ts). Its hit points
+// and armor are no part of a weapon and stay as they are.
 export function setEnemyKit(enemyId: string, stats: EnemyStats, displayName: string) {
   keepRow("encounter_enemies", enemyId);
   getDatabase()

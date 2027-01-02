@@ -28,7 +28,7 @@ const { workbenchCall, workbenchTools } = await import("../src/lib/agents/workbe
 const { getHomebrew } = await import("../src/lib/db/homebrew.ts");
 const { getRollTable } = await import("../src/lib/db/roll-tables.ts");
 const { getLoreEntry } = await import("../src/lib/db/lore.ts");
-const { worldView } = await import("../src/lib/db/world-forge.ts");
+const { getWorldDoc, saveWorldDoc, worldView } = await import("../src/lib/db/world-forge.ts");
 const logic = await import("../src/lib/agents/authoring-logic.ts");
 const marks = await import("../src/lib/provenance/provenance-logic.ts");
 
@@ -296,6 +296,21 @@ try {
     assert.match(stale.json.error, /changed since you read it/);
     assert.equal(calls.length, before, "no route was reached");
     assert.equal(linkOf(joined).rank, "Captain");
+  });
+
+  await test("the read tells a link's \"first\" mark and the years and note of a tie that has ended, and an update keeps them", async () => {
+    const kept = worldView(workshop.id).doc;
+    const past = { since: "1203", until: "1210", note: "Left after the purge." };
+    const folk = await entry("River Folk", kept.types.find((type) => type.id === "t_culture").id);
+    saveWorldDoc(workshop.id, { ...getWorldDoc(workshop.id), links: [...kept.links, { id: "l_was", from: mira, to: saltcoats, label: "formerly serves", veracity: "known", past }, { id: "l_folk", from: mira, to: folk, label: "culture is", veracity: "known", first: true }] });
+    const rows = (await run("odm_workshop_drafts", { workshopId: workshop.id, what: "links" })).json.links;
+    const row = (id) => rows.find((link) => link.id === id);
+    assert.deepEqual([row("l_was").past, "first" in row("l_was"), row("l_folk").first, "past" in row("l_folk")], [past, false, true, false]);
+    assert.ok(!("past" in row(joined)) && !("first" in row(joined)), "a link with neither reads as it did");
+    const hidden = await run("odm_draft_world_link", { workshopId: workshop.id, id: "l_was", base: row("l_was").base, veracity: "hidden" });
+    assert.equal(hidden.isError, false, hidden.text);
+    assert.deepEqual([linkOf("l_was").veracity, linkOf("l_was").past], ["hidden", past]);
+    saveWorldDoc(workshop.id, { ...getWorldDoc(workshop.id), links: kept.links });
   });
 
   await test("a link the world would drop in silence is refused with the field to fix", async () => {

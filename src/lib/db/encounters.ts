@@ -1,3 +1,4 @@
+import { currentActor, currentMeans } from "@/lib/dm/acting-party";
 import { keptConditions } from "@/lib/dm/condition-cap-logic";
 import { normalizeLegendaryState, type LegendaryState } from "@/lib/dm/legendary-logic";
 import type { EncounterSummary } from "@/lib/dm/encounter-summary";
@@ -26,6 +27,7 @@ import { drainedBlock } from "@/lib/srd/creature-drain-logic";
 import { keepNew, keepRow } from "@/lib/db/turn-rows";
 import { isCompanyJob, type CompanyJob } from "@/lib/worldforge/company";
 import { leadWays, saysLeadWays, type LeadWays } from "@/lib/dm/lead-ways-logic";
+import { readFightSource, type FightSource } from "@/lib/dm/fight-prep-logic";
 
 // Server-authoritative combat state. Enemy HP lives here and changes ONLY
 // through the encounter tools; the AI DM narrates from tool results, never
@@ -674,6 +676,30 @@ export function getEncounterLeaderRead(encounterId: string): string {
   return row?.leader_read ?? "";
 }
 
+// Whose fight it is and how they fight (issue 1500, src/lib/dm/
+// fight-prep-logic.ts): the GM's prep, kept off the Encounter for the reason
+// its notes are.
+export function setEncounterSource(encounterId: string, source: FightSource) {
+  keepRow("encounters", encounterId);
+  getDatabase()
+    .prepare(`UPDATE encounters SET prepared_source = ?, updated_at = ? WHERE id = ?`)
+    .run(JSON.stringify(source), nowIso(), encounterId);
+}
+
+export function getEncounterSource(encounterId: string): FightSource | null {
+  const row = getDatabase().prepare(`SELECT prepared_source FROM encounters WHERE id = ?`).get(encounterId) as
+    | { prepared_source?: string | null }
+    | undefined;
+  if (!row?.prepared_source) {
+    return null;
+  }
+  try {
+    return readFightSource(JSON.parse(row.prepared_source));
+  } catch {
+    return null;
+  }
+}
+
 // How the enemy side is led, as its prepared fight said (issue 1500, step
 // 4, src/lib/dm/lead-ways-logic.ts): the answers as JSON, or '' for a fight
 // that says none. Apart from saveEncounter for the reason setEncounterSides
@@ -850,6 +876,22 @@ export function slainFoeNames(campaignId: string, since: string): string[] {
   return rows.map((row) => row.name);
 }
 
+// The dead of one fight, each with who killed it and with what, by name; ""
+// where nothing on record says (a hazard, a hand on the GM's console). Not on
+// EncounterEnemy: the players' view of the board has no use for it.
+export type Fall = { foe: string; by: string; with: string };
+export function listFalls(encounterId: string): Fall[] {
+  const rows = getDatabase()
+    .prepare(`SELECT id, display_name AS name, status, felled_by AS felled FROM encounter_enemies WHERE encounter_id = ? ORDER BY created_at ASC`)
+    .all(encounterId) as Array<{ id: string; name: string; status: string; felled: string | null }>;
+  return rows.filter((row) => row.status === "dead").map(({ name, felled }) => {
+    const blow = parseJson<{ kind?: string; ref?: string; with?: string } | null>(felled || "null", null);
+    // A call may name a creature by its id or by its name on the board.
+    const by = blow?.ref ? (blow.kind === "sheet" ? getSheetById(blow.ref)?.name : rows.find((row) => row.id === blow.ref || row.name === blow.ref)?.name) : "";
+    return { foe: name, by: by ?? "", with: blow?.with ?? "" };
+  });
+}
+
 // The foes of the fights that ended since `since` and were worth
 // experience, by the names they fought under: what a later award's reason is
 // read against, so a fight the server paid is not paid again under its foes'
@@ -931,6 +973,12 @@ export function patchEnemyHp(
       `UPDATE encounter_enemies SET current_hp = ?, status = ?, updated_at = ? WHERE id = ?`,
     )
     .run(currentHp, status, nowIso(), enemyId);
+  if (before && (before.status === "dead") !== (status === "dead")) {
+    const actor = status === "dead" ? currentActor() : null;
+    getDatabase()
+      .prepare(`UPDATE encounter_enemies SET felled_by = ? WHERE id = ?`)
+      .run(actor ? JSON.stringify({ kind: actor.kind, ref: actor.ref, with: currentMeans() }) : "", enemyId);
+  }
   if (before) {
     let conditions = before.conditions;
     let meta: ConditionMetaMap = { ...before.conditionMeta };

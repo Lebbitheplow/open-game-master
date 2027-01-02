@@ -22,6 +22,7 @@ import {
 } from "@/lib/addons/board-bridge";
 import type { OfferedBoardView } from "@/lib/addons/offered";
 import { normalizeOptionValues } from "@/lib/addons/contracts";
+import { MAX_ZOOM } from "@/lib/battlemap/camera-fit";
 import type { FxEvent } from "@/lib/battlemap/fx-plan";
 import { boardScenery, loadManifests } from "@/lib/battlemap/render/painted";
 import type { TokenIntent } from "@/lib/battlemap/intent";
@@ -37,6 +38,8 @@ import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { offeredStyle } from "@/lib/addons/pc-style-logic";
 import { attachNativeBoard, nativeFileUrls, postNativeBoard, NATIVE_IMAGE_MAX_BYTES } from "@/lib/addons/native-board-client";
 import { useThemePrefs } from "@/lib/theme-mode";
+import { useT } from "@/lib/locale";
+import { zoneLabel } from "@/lib/battlemap/zone-words";
 import { usePartName } from "@/app/campaigns/[campaignId]/usePartName";
 
 // An addon's board view: its own page in a sandboxed frame where the grid
@@ -65,6 +68,18 @@ const CREDENTIALLESS = { credentialless: true } as Record<string, boolean>;
 export function postTo(frame: HTMLIFrameElement | null, message: HostMessageBody, transfer: Transferable[] = []) {
   postNativeBoard(frame, message);
   frame?.contentWindow?.postMessage({ odm: BOARD_BRIDGE_VERSION, ...message }, "*", transfer);
+}
+
+// The board's own words for a tabletop that would not start. They travel the
+// way an addon's own report does, so they are kept in English and read in the
+// reader's language where they show; an addon's own words stay as it wrote them.
+const NATIVE_GONE_BACK = "Native tabletop unavailable. Returning to the Board.";
+const NATIVE_GONE_HERE = "Native tabletop unavailable here. Choose Board under the map to keep playing.";
+
+function problemWords(t: ReturnType<typeof useT>, problem: string): string {
+  if (problem === NATIVE_GONE_BACK) return t("Native tabletop unavailable. Returning to the Board.");
+  if (problem === NATIVE_GONE_HERE) return t("Native tabletop unavailable here. Choose Board under the map to keep playing.");
+  return problem;
 }
 
 const NO_FX: FxEvent[] = [];
@@ -236,6 +251,7 @@ export function AddonBoardView({
   }, [src, readyAt, hasFailureHandler]);
 
   const partName = usePartName();
+  const t = useT();
   useEffect(() => {
     if (readyAt || nativeActive) {
       // Native startup must not wait for a cached iframe's one-time ready event.
@@ -247,7 +263,10 @@ export function AddonBoardView({
       send(frame.current, {
         type: "snapshot",
         sessionLayout: boardView.sessionLayout,
-        snapshot: boardSnapshot(view, boardView.addonId, {
+        // The addon draws the areas' lines as they come, so they go out in the
+        // reader's language; `spell` stays the engine's name, which a view may
+        // tell one area from another by.
+        snapshot: boardSnapshot({ ...view, spellZones: view.spellZones?.map((zone) => ({ ...zone, label: zoneLabel(zone, t) })) }, boardView.addonId, {
           canDirect,
           genre,
           appearance,
@@ -263,7 +282,7 @@ export function AddonBoardView({
         }),
       });
     }
-  }, [readyAt, view, canDirect, genre, appearance, styles, boardView.addonId, boardView.options, boardView.sessionLayout, boardView.parts, looks, intents, moveAim, assetsUrl, viewOptions, nativeActive, scenery, partName]);
+  }, [readyAt, view, canDirect, genre, appearance, styles, boardView.addonId, boardView.options, boardView.sessionLayout, boardView.parts, looks, intents, moveAim, assetsUrl, viewOptions, nativeActive, scenery, partName, t]);
 
 
 
@@ -307,7 +326,10 @@ export function AddonBoardView({
   useEffect(() => {
     if (!readyAt || !view || !camera || camera.at === sentCamera.current) return;
     sentCamera.current = camera.at;
-    postTo(frame.current, { type: "camera", mode: camera.mode, x: camera.x ?? null, y: camera.y ?? null, zoom: camera.zoom ?? null });
+    // The server's own board goes further in on a wide board; an addon was
+    // promised no more than MAX_ZOOM (docs/addons/extension-points.md).
+    const zoom = camera.zoom === undefined ? null : Math.min(MAX_ZOOM, camera.zoom);
+    postTo(frame.current, { type: "camera", mode: camera.mode, x: camera.x ?? null, y: camera.y ?? null, zoom });
   }, [readyAt, camera, view]);
 
   useLayoutEffect(() => {
@@ -518,8 +540,8 @@ export function AddonBoardView({
       setActionsSupported(false);
       if (nativeOnly) {
         const message = latest.current.onFailure
-          ? "Native tabletop unavailable. Returning to the Board."
-          : "Native tabletop unavailable here. Choose Board under the map to keep playing.";
+          ? NATIVE_GONE_BACK
+          : NATIVE_GONE_HERE;
         nativeReceiver.current({ type: "error", message });
       }
     };
@@ -534,7 +556,7 @@ export function AddonBoardView({
         ref={frame}
         key={src}
         src={src}
-        title={`${boardView.title} board view, from ${boardView.addonName}`}
+        title={t("{view} board view, from {addon}", { view: boardView.title, addon: boardView.addonName })}
         sandbox="allow-scripts"
         {...CREDENTIALLESS}
         referrerPolicy="no-referrer"
@@ -543,7 +565,7 @@ export function AddonBoardView({
       />
       {problem ? (
         <p role="status" className="live-in absolute inset-x-2 bottom-2 rounded-md bg-stone-950/85 px-2 py-1 text-[11px] text-amber-200">
-          {boardView.addonName}: {problem}
+          {t("{name}: {what}", { name: boardView.addonName, what: problemWords(t, problem) })}
         </p>
       ) : null}
     </div>

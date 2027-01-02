@@ -20,8 +20,11 @@ const {
   planTeleportFx,
   redactFx,
 } = await import("../src/lib/battlemap/fx-plan.ts");
+const { weaponSound } = await import("../src/lib/battlemap/blow-sound-logic.ts");
 const { damageTone, DAMAGE_PALETTE } = await import("../src/lib/battlemap/damage-palette.ts");
 const { STING_CUES } = await import("../src/lib/ambience/catalog.ts");
+const { tableFx } = await import("../src/lib/battlemap/tv-projection.ts");
+const { projectDirectFx } = await import("../src/lib/battlemap/area-fx-view.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -74,6 +77,43 @@ test("melee and ranged hits pick their own sting and flag", () => {
   const ranged = planAttackFx({ from: A, to: B, hit: true, crit: false, damage: 5, ranged: true });
   assert.equal(ranged.ranged, true);
   assert.equal(ranged.sting, "hit_ranged");
+});
+
+// A pistol, a plasma rifle and a Fire Bolt all landed as an arrow.
+test("a gun goes off, an energy weapon discharges, and an attack spell sounds of its damage", () => {
+  const shot = { from: A, to: B, crit: false, ranged: true };
+  for (const hit of [true, false]) {
+    assert.equal(planAttackFx({ ...shot, hit, sound: "gun" }).sting, "gunshot");
+    assert.equal(planAttackFx({ ...shot, hit, sound: "energy" }).sting, "energy_shot");
+  }
+  assert.equal(planAttackFx({ ...shot, hit: true, crit: true, sound: "gun" }).sting, "gunshot");
+  assert.equal(planAttackFx({ ...shot, hit: true, sound: "spell", damageType: "fire" }).sting, "spell_fire");
+  for (const id of ["gunshot", "energy_shot"]) assert.ok(stingIds.has(id), id);
+});
+
+// A dart from a wall was heard as magic.
+test("a trap's points, blades and blows are not heard as a spell; its fire is fire", () => {
+  const sting = (damageType, hazard = true) => planSpellFx({ to: B, resolution: "save", saved: false, halfOnSave: true, damageType, hazard }).sting;
+  assert.equal(sting("piercing"), "hit_ranged");
+  assert.equal(sting("slashing"), "hit_melee");
+  assert.equal(sting("bludgeoning"), "heavy_impact");
+  assert.equal(sting("fire"), "spell_fire");
+  assert.equal(sting("piercing", false), "magic_cast", "a spell's spikes are a spell's");
+});
+
+test("a weapon is a gun by its row or its name, and a bow never is", () => {
+  const sound = (...names) => weaponSound({ ranged: true, names });
+  for (const name of ["Pistol", "Hunting Rifle", "Sawed-off Scattergun", "Hand Cannon", "Musket", "Service Revolver", "Twin Machine Guns", "SMG Burst"]) {
+    assert.equal(sound(name), "gun", name);
+  }
+  for (const name of ["Laser Rifle", "Plasma Cutter", "Railgun", "Arc Pistol", "Blasters"]) {
+    assert.equal(sound(name), "energy", name);
+  }
+  for (const name of ["Longbow", "Blowgun", "Pistol Crossbow", "Net Gun", "Rock", "Spine", "Gunnar's Spear"]) {
+    assert.equal(sound(name), undefined, name);
+  }
+  assert.equal(weaponSound({ ranged: true, firearm: true, names: ["Old Faithful"] }), "gun", "a named gun is known by its row");
+  assert.equal(weaponSound({ ranged: false, firearm: true, names: ["Pistol"] }), undefined, "a pistol whip is a blow");
 });
 
 test("a fire spell plans fire: ember tone, fire sting", () => {
@@ -169,6 +209,46 @@ test("no effect is planned for a roll the table cannot see", () => {
     }),
     null,
   );
+});
+
+test("a direct spell name rides only the explicit, public resolution", () => {
+  const attack = { from: A, to: B, hit: false, crit: false, damageType: "fire" };
+  assert.equal(planAttackFx(attack).spell, undefined);
+  assert.equal(planAttackFx({ ...attack, spell: "Fire Bolt" }).spell, "Fire Bolt");
+  assert.equal(planAttackFx({ ...attack, spell: "Fire Bolt", visibility: "self" }).spell, undefined);
+  assert.equal(planSpellFx({ to: B, resolution: "auto", spell: "Magic Missile" }).spell, "Magic Missile");
+  assert.equal(planSpellFx({ to: B, resolution: "auto", spell: "Magic Missile", visibility: "dm" }), null);
+});
+
+test("the GM's TV cannot show a direct spell from a hidden caster", () => {
+  const fx = planSpellFx({ from: A, to: B, fromTokenId: "caster", toTokenId: "target", resolution: "auto", spell: "Magic Missile" });
+  assert.deepEqual(tableFx([{ ...fx, tableHides: ["caster"] }]), []);
+});
+
+test("a direct spell requires both authorized anchors on the exact map", () => {
+  const fx = planSpellFx({
+    from: A, to: B, fromTokenId: "caster", toTokenId: "target", resolution: "auto",
+    spell: "Magic Missile", damage: 7, secretNumbers: true,
+  });
+  const resolved = { ...fx, mapId: "map", seen: {} };
+  const sight = {
+    mapId: "map", width: 8, height: 4, visible: [18, 21],
+    tokens: [{ id: "caster", ...A }, { id: "target", ...B }],
+  };
+  const shown = projectDirectFx(resolved, sight, false);
+  assert.equal(shown.spell, "Magic Missile");
+  assert.equal(shown.seen, undefined);
+  assert.equal(shown.amount, undefined);
+  assert.equal(projectDirectFx(resolved, sight, true).amount, 7);
+  for (const view of [
+    null,
+    { ...sight, mapId: "stale" },
+    { ...sight, visible: [18] },
+    { ...sight, visible: [21] },
+    { ...sight, tokens: [sight.tokens[1]] },
+    { ...sight, tokens: [sight.tokens[0]] },
+    { ...sight, tokens: [{ ...sight.tokens[0], x: 5 }, sight.tokens[1]] },
+  ]) assert.equal(projectDirectFx(resolved, view, false), null);
 });
 
 test("heal, death, door, hazard and teleport carry catalog stings", () => {

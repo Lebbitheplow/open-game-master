@@ -280,6 +280,9 @@ export async function invokeEngine(
   campaign: Campaign,
   actor: Actor,
   call: Adjudication,
+  // What the server knows of the call and the caller does not send: a
+  // start_encounter that opens a prepared fight (encounter-templates.ts).
+  server: { prepared?: boolean } = {},
 ): Promise<InvokeOutcome> {
   // A retired name (issue #471) is the form that took its place, with the
   // old form's fields mapped: an app whose console was compiled from older
@@ -343,6 +346,7 @@ export async function invokeEngine(
         sheetsById,
         realDiceUserIds: realDiceUsers(campaign),
         ...(actor.kind === "ai" ? { aiCall: true } : {}),
+        ...(server.prepared ? { prepared: true } : {}),
       });
     } catch (error) {
       return { thrown: error instanceof Error ? error.message : "The engine could not resolve that." };

@@ -9,6 +9,7 @@
 // scripts/test-fx-plan.mjs drives it directly. src/lib/dm/fx.ts is the
 // thin publisher that hands a plan to the event bus.
 
+import type { BlowSound } from "@/lib/battlemap/blow-sound-logic";
 import { damageTone } from "@/lib/battlemap/damage-palette";
 import type { XY } from "@/lib/battlemap/types";
 
@@ -46,14 +47,14 @@ export type FxEvent = {
   outcome?: FxOutcome;
   // Per-target outcomes for an area, parallel to `to` when it is a list.
   outcomes?: FxOutcome[];
-  // Resolved area metadata. Arrays are parallel to the target squares/IDs.
+  // Resolved spell metadata. Area arrays are parallel to the target squares/IDs.
   // The server projects these per viewer before anything reaches the wire.
   mapId?: string;
   spell?: string;
   amounts?: Array<number | null>;
   landings?: boolean[];
   damageType?: string;
-  // Tokens in this area only the GM sees. Sent to the seats that see the
+  // Tokens in this effect only the GM sees. Sent to the seats that see the
   // whole map, so a TV opened from the GM's seat can leave them out
   // (tv-projection.ts tableFx).
   tableHides?: string[];
@@ -92,7 +93,18 @@ function fxId(prefix: string): string {
 }
 
 // Attack stings by outcome and reach. All are cue ids the catalog defines.
-function attackSting(outcome: FxOutcome, ranged: boolean): string {
+// A gun goes off whether or not it hits, and a spell's attack sounds of its
+// damage, as a spell with a save does.
+function attackSting(outcome: FxOutcome, ranged: boolean, sound: BlowSound | undefined, damageType: string | undefined): string {
+  if (sound === "gun") {
+    return "gunshot";
+  }
+  if (sound === "energy") {
+    return "energy_shot";
+  }
+  if (sound === "spell") {
+    return spellSting(damageType);
+  }
   if (outcome === "crit") {
     return "hit_crit";
   }
@@ -102,7 +114,7 @@ function attackSting(outcome: FxOutcome, ranged: boolean): string {
   return ranged ? "hit_ranged" : "hit_melee";
 }
 
-function spellSting(damageType: string | undefined): string {
+export function spellSting(damageType: string | undefined): string {
   switch (damageType) {
     case "fire":
       return "spell_fire";
@@ -127,6 +139,8 @@ function spellSting(damageType: string | undefined): string {
 }
 
 export type AttackPlan = {
+  // The verified spell behind a spell attack, never a weapon's name.
+  spell?: string;
   from: XY;
   to: XY;
   fromTokenId?: string;
@@ -135,6 +149,8 @@ export type AttackPlan = {
   crit: boolean;
   fumble?: boolean;
   ranged?: boolean;
+  // Absent for a blade, a bow or a claw (blow-sound-logic.ts).
+  sound?: BlowSound;
   damage?: number;
   damageType?: string;
   visibility?: RollVisibility;
@@ -160,6 +176,7 @@ export function planAttackFx(input: AttackPlan): FxEvent | null {
   return {
     id: fxId("atk"),
     kind: "attack",
+    ...(input.spell && input.visibility !== "self" ? { spell: input.spell } : {}),
     from: input.from,
     to: input.to,
     ...(input.fromTokenId ? { fromTokenId: input.fromTokenId } : {}),
@@ -168,13 +185,15 @@ export function planAttackFx(input: AttackPlan): FxEvent | null {
     ranged,
     ...(input.hit && input.damage ? { amount: input.damage } : {}),
     ...(input.damageType ? { damageType: input.damageType } : {}),
-    sting: attackSting(outcome, ranged),
+    sting: attackSting(outcome, ranged, input.sound, input.damageType),
     numbers: input.secretNumbers ? "dm" : "all",
     at: Date.now(),
   };
 }
 
 export type SpellPlan = {
+  // A canonical name supplied by the resolver, never inferred from damage.
+  spell?: string;
   from?: XY;
   to: XY;
   fromTokenId?: string;
@@ -189,7 +208,25 @@ export type SpellPlan = {
   damageType?: string;
   visibility?: RollVisibility;
   secretNumbers?: boolean;
+  // A trap's or a hazard's harm, which is no spell: a dart strikes as an
+  // arrow does, where a spell of the same type would sound of magic.
+  hazard?: boolean;
 };
+
+// Blades, points and blows that no magic made. An element sounds of itself
+// whatever made it.
+function hazardSting(damageType: string | undefined): string {
+  switch (damageType) {
+    case "piercing":
+      return "hit_ranged";
+    case "slashing":
+      return "hit_melee";
+    case "bludgeoning":
+      return "heavy_impact";
+    default:
+      return spellSting(damageType);
+  }
+}
 
 // A single-target spell: beam in the damage colour, burst at the target.
 export function planSpellFx(input: SpellPlan): FxEvent | null {
@@ -208,6 +245,7 @@ export function planSpellFx(input: SpellPlan): FxEvent | null {
   return {
     id: fxId("spl"),
     kind: "spell",
+    ...(input.spell && input.visibility !== "self" ? { spell: input.spell } : {}),
     ...(input.from ? { from: input.from } : {}),
     to: input.to,
     ...(input.fromTokenId ? { fromTokenId: input.fromTokenId } : {}),
@@ -216,7 +254,7 @@ export function planSpellFx(input: SpellPlan): FxEvent | null {
     ranged: true,
     ...(landed && input.damage ? { amount: input.damage } : {}),
     ...(input.damageType ? { damageType: input.damageType } : {}),
-    sting: spellSting(input.damageType),
+    sting: input.hazard ? hazardSting(input.damageType) : spellSting(input.damageType),
     numbers: input.secretNumbers ? "dm" : "all",
     at: Date.now(),
   };

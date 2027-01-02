@@ -549,19 +549,30 @@ export function entryRerolls(expression: string): EntryReroll[] {
 // before they enter a face, said on their roll card. With advantage or
 // disadvantage only one of the dice is rerolled (SRD 5.1, Advantage and
 // Disadvantage).
-export function entryRerollNotes(expression: string): string[] {
+// `t` is the reader's; without one the notes are the keys' own English, filled
+// in here because this file imports no other.
+const plain = (key: string, vars: Record<string, string | number> = {}) => Object.entries(vars).reduce((line, [name, value]) => line.replaceAll(`{${name}}`, String(value)), key);
+export function entryRerollNotes(expression: string, t: (key: string, vars?: Record<string, string | number>) => string = plain): string[] {
   const notes: string[] = [];
   for (const { match } of termsOf(expression).terms) {
     const below = match[5] ? Number(match[5]) : 0;
     if (match[7] !== undefined || below < 1) {
       continue;
     }
-    const face = below === 1 ? "a 1" : `${below} or less`;
-    const count = Number(match[1]);
+    const sides = match[2];
+    const several = Boolean(match[3]) && Number(match[1]) > 1;
+    if (below === 1) {
+      notes.push(
+        several
+          ? t("A d{sides} that shows a 1: roll one of them again, once, and enter the new number.", { sides })
+          : t("A d{sides} that shows a 1: roll it again, once, and enter the new number.", { sides }),
+      );
+      continue;
+    }
     notes.push(
-      match[3] && count > 1
-        ? `A d${match[2]} that shows ${face}: roll one of them again, once, and enter the new number.`
-        : `A d${match[2]} that shows ${face}: roll it again, once, and enter the new number.`,
+      several
+        ? t("A d{sides} that shows {value} or less: roll one of them again, once, and enter the new number.", { sides, value: below })
+        : t("A d{sides} that shows {value} or less: roll it again, once, and enter the new number.", { sides, value: below }),
     );
   }
   return notes;

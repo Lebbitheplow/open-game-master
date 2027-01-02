@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { useLocale, useT } from "@/lib/locale";
 import type { HandCard } from "@/lib/battlemap/hand";
-import { castRefusalLine } from "@/lib/battlemap/cast-refusal-words";
+import { castRefusalLine } from "@/lib/i18n/line-readers";
 import { cardDisplayName } from "@/lib/battlemap/hand-display";
 
 // The reaction prompt: an attack the engine recorded against this player's

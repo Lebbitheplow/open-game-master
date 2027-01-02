@@ -359,6 +359,12 @@ export function buildAttackProfile(
     // by the row's own, the roll's key and its name disagreed wherever the
     // two differ, and the card read in English.
     profile = { ...(melee ? { ...spellProfile, ranged: false, reachTiles: 1, rangeTiles: 1 } : spellProfile), ...(facts ? { named: { kind: "spell" as const, name: spellName } } : {}) };
+    // The roll's label keeps the declared spelling. For FX, carry only a
+    // public catalog name, never the caller's words or a workshop action.
+    if (facts && !facts.homebrew && !facts.runsAs && !heldAction &&
+        resolvedMech?.name === facts.name && resolvedMech.mech.resolution === "attack" && !resolvedMech.runsAs) {
+      profile.fxSpell = facts.name;
+    }
     kind = "spell";
     // An action's damage adds the ability its author picked (a claw's
     // Strength), as a weapon's does.

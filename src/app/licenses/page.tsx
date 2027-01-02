@@ -7,6 +7,7 @@ import { installedTracks } from "@/lib/ambience/library";
 import { cueById } from "@/lib/ambience/catalog";
 import { addonCredits } from "@/lib/addons/offered";
 import { T } from "@/components/T";
+import { TranslationNotice } from "@/components/TranslationNotice";
 
 export const dynamic = "force-dynamic";
 
@@ -46,6 +47,7 @@ export default function LicensesPage() {
         </Link>
       }
     >
+      <TranslationNotice />
       <PageSection bodyClassName="space-y-3 text-sm leading-6 text-stone-300">
         <p>
           <T k="Open Game Master bundles game content from the System Reference Document 5.1 (SRD 5.1) by Wizards of the Coast LLC, available under the Creative Commons Attribution 4.0 International License (CC-BY-4.0)." />

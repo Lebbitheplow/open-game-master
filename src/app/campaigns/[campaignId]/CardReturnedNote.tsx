@@ -5,6 +5,7 @@ import { useState } from "react";
 import { askConcentrationSwap, isConcentrationQuestion } from "@/components/concentration-prompt";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
+import { returnedLine } from "@/lib/i18n/line-readers";
 import { useT } from "@/lib/locale";
 import type { CampaignMessage } from "@/lib/db/messages";
 import type { ConcentrationSwap } from "@/lib/dm/concentration-confirm-logic";
@@ -16,7 +17,7 @@ import type { ConcentrationSwap } from "@/lib/dm/concentration-confirm-logic";
 // with the same sentence and the same choices.
 type T = ReturnType<typeof useT>;
 
-function translateCardReturnedReason(t: T, raw: string): string {
+export function translateCardReturnedReason(t: T, raw: string): string {
   let m = /^(.+?) is (\d+) ft from (.+?), out of melee reach \((\d+) ft\)\.(.*)$/.exec(raw);
   if (m) {
     return t("{attacker} is {distance} ft from {target}, out of melee reach ({reach} ft).", {
@@ -35,7 +36,7 @@ function translateCardReturnedReason(t: T, raw: string): string {
       range: m[4],
     });
   }
-  return raw;
+  return returnedLine(t, raw) ?? raw;
 }
 
 export function CardReturnedNote({ message, mine, name }: { message: CampaignMessage; mine: boolean; name: string }) {

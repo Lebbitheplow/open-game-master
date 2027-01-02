@@ -384,7 +384,7 @@
    {
     "c": "You can spend 10 minutes rallying up to six friendly creatures within 30 feet who can hear and understand you.",
     "is": "held",
-    "by": "src/lib/srd/class-resources.ts inspiring_leader (six uses a rest, outOfFight: refused in a fight by counter-rules.ts counterGate). The 30 feet and 'can hear and understand you' are the GM's to judge: out of a fight no board measures them",
+    "by": "src/lib/srd/class-resources.ts inspiring_leader (six uses a rest, outOfFight: refused in a fight by counter-rules.ts counterGate). A deafened creature is refused, and one beyond 30 feet while a board is up (src/lib/dm/mt-srd-reach.ts inspiring_leader); a shared language is the GM's to judge",
     "probe": "scripts/test-enforce-sweep-clauses-feats.mjs: feat.inspiring-leader.rally"
    },
    {

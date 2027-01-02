@@ -10,6 +10,7 @@ import { listSheets, patchSheet } from "@/lib/db/sheets";
 import { regainedSettle } from "@/lib/dm/vitals-logic";
 import { liveTurnChanges } from "@/lib/db/turn-changes";
 import { forgetTurnItemCasts } from "@/lib/db/item-cast-credits";
+import { forgetTurnFeatureTeleports } from "@/lib/dm/feature-teleport";
 import { listKeptRows, REVERT_WINDOW_TURNS, revertWindowStart, turnHasKeptRows } from "@/lib/db/turn-rows";
 import { describeInstant } from "@/lib/dm/calendar";
 import { floorWithoutDeparted } from "@/lib/dm/departed-floor";
@@ -22,6 +23,7 @@ import { bringBackTakenRows, takeBackTurnChanges, turnChangeWarnings, turnRevert
 import { publishPersisted } from "@/lib/events";
 import { revertAuditEntry, undoConflictWarnings } from "@/lib/sheet-undo";
 import { translate } from "@/lib/i18n/translate";
+import { reviveTies, tiesEndedInPlay } from "@/lib/world/war-ends";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
 const enT: T = (key, vars) => translate("en", key, vars);
@@ -129,6 +131,7 @@ export function runTurnRevert(
     // open to be answered again (the refund and the spend are its audit rows).
     forgetTurnAnswers(campaignId, turnId);
     forgetTurnItemCasts(campaignId, turnId);
+    forgetTurnFeatureTeleports(turnId);
     // After the sheets, so what their undo wrote to the clock (a long rest
     // forgotten) is kept, and before the turn's rows are marked taken back:
     // the clock as the turn found it is read from them (clock.ts).
@@ -149,7 +152,11 @@ export function runTurnRevert(
     }
     // After the sheets too: the fight's events, the test dice, the cards.
     const keptRows = rows ? listKeptRows(turnId) : [];
+    const endedTies = rows ? tiesEndedInPlay(campaignId) : new Set<string>();
     const takenBack = changes.length || rows ? takeBackTurnChanges(campaign, turnId, changes) : 0;
+    // A war the turn told of is taken back with the place it was fought over;
+    // the alliance it ended is a World link, which no turn's rows keep.
+    reviveTies(campaignId, endedTies);
     if (takenBack) {
       // `reverted`: the event log stops offering what the turn kept.
       publishPersisted(campaignId, "turn_changed", { reverted: turnId });

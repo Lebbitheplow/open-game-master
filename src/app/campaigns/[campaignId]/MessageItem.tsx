@@ -22,7 +22,7 @@ import { cn } from "@/lib/cn";
 import { encodeImageForUpload } from "@/lib/image-encode";
 import { ui } from "@/lib/ui";
 import { haltedTurnPrefix, type CampaignMember } from "@/lib/campaign-types";
-import { isOocAnswer } from "@/lib/dm/ooc-question";
+import { isOocAnswer, isPrologue } from "@/lib/dm/ooc-question";
 import type { CastMember } from "@/lib/dm/cast";
 import type { CampaignMessage } from "@/lib/db/messages";
 import type { StoredRoll } from "@/lib/db/rolls";
@@ -47,6 +47,7 @@ import {
 import type { CampaignLocation, MediaStatus } from "@/app/campaigns/[campaignId]/useCampaignStream";
 import { locationMapSlot, scenePictureSlot } from "@/app/campaigns/[campaignId]/mediaSlot";
 import { useT } from "@/lib/locale";
+import { companionSpeechWords } from "@/lib/i18n/line-readers";
 import { useShare } from "@/components/share/useShare";
 import { useShareCampaign } from "@/components/share/share-context";
 import { selectedTextIn, shareAction } from "@/components/share/share-action";
@@ -140,7 +141,7 @@ export const MessageItem = memo(function MessageItem({
 }) {
   const t = useT();
   // The passage in this seat's language, or the table's own words.
-  const shown = useShownWords(message);
+  const shown = companionSpeechWords(t, useShownWords(message));
   // What the GM remembers and the record holds is the table's words: these
   // actions take the reader's selection only out of those.
   const fromTable = (action: () => void) => () => {
@@ -413,7 +414,7 @@ export const MessageItem = memo(function MessageItem({
     // Reroll takes: the counter only appears once a second one exists.
     const variants = message.variants ?? [];
     const variantIndex = message.variantIndex ?? 0;
-    const title = message.speaker ? t("{name}, through the GM", { name: message.speaker.name }) : t("Game Master");
+    const title = message.speaker ? t("{name}, through the GM", { name: message.speaker.name }) : isPrologue(message) ? t("Prologue") : t("Game Master");
     return (
       <div
         className={cn("session-dm group", !streamed && "animate-fade-up")}

@@ -6,6 +6,7 @@ import { Fragment, useCallback, useEffect, useState, type ReactNode } from "reac
 import { Dialog } from "@/components/ui/Dialog";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { cn } from "@/lib/cn";
+import { newsWords } from "@/lib/world/news-words";
 import { useLocale, useT } from "@/lib/locale";
 import { replaceAddress } from "@/lib/navigation";
 import { sessionLength } from "@/lib/dm/session-recap-logic";
@@ -393,7 +394,7 @@ function Linked({ text, links }: { text: string; links: RecapLink[] }) {
           {shown.facts.length ? (
             <span className="mt-1 block space-y-0.5">
               {shown.facts.map((fact, at) => (
-                <span key={at} className="block">{fact}</span>
+                <span key={at} className="block">{newsWords(t, fact)}</span>
               ))}
             </span>
           ) : (

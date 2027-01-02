@@ -184,7 +184,7 @@ export function OutlineView({ api, world, onOpen, onOpenSystem }: { api: WorldAp
           </p>
           <textarea className={cn(ui.input, "min-h-28")} placeholder={t("A drowned kingdom where the tide-priests ration dry land, and smugglers trade in the bones of sea giants...")} aria-label={t("Your idea for the world")} maxLength={4_000} value={idea} onChange={(event) => setIdea(event.target.value)} />
           <div className="flex flex-wrap items-center gap-2">
-            <input className={cn(ui.input, "max-w-md flex-1 text-xs")} placeholder={t("Steer it (optional): grim, low magic, say")} aria-label={t("Steer the outline")} maxLength={300} value={hint} onChange={(event) => setHint(event.target.value)} />
+            <input className={cn(ui.input, "pk-tap max-w-md flex-1 text-xs")} placeholder={t("Steer it (optional): grim, low magic, say")} aria-label={t("Steer the outline")} maxLength={300} value={hint} onChange={(event) => setHint(event.target.value)} />
             <KitButton tone="primary" busy={drafting} disabled={drafting || !idea.trim()} onClick={draft} data-tour="world-outline">
               {drafting ? null : <Wand2 className="size-3.5" />} {t("Draft an outline")}
             </KitButton>
@@ -286,7 +286,7 @@ export function OutlineView({ api, world, onOpen, onOpenSystem }: { api: WorldAp
                   <div className="flex flex-wrap items-center gap-2">
                     {task.state === "made" ? <Check className="size-4 text-emerald-400" aria-hidden="true" /> : task.state === "failed" ? <CircleAlert className="size-4 text-ember-300" aria-hidden="true" /> : task.state === "making" ? <Loader2 className="size-4 animate-spin text-amber-300" aria-hidden="true" /> : <span className="size-4 rounded-full border border-stone-600" aria-hidden="true" />}
                     {task.state === "failed" ? (
-                      <input className={cn(ui.input, "w-48 py-1 text-sm")} aria-label={t("Name for {slug}", { slug: row.name })} maxLength={80} value={names[row.key] ?? row.name} onChange={(event) => setNames((now) => ({ ...now, [row.key]: event.target.value }))} />
+                      <input className={cn(ui.input, "pk-tap w-48 py-1 text-sm")} aria-label={t("Name for {slug}", { slug: row.name })} maxLength={80} value={names[row.key] ?? row.name} onChange={(event) => setNames((now) => ({ ...now, [row.key]: event.target.value }))} />
                     ) : (
                       <span className="text-sm text-stone-100">{names[row.key] ?? row.name}</span>
                     )}
@@ -353,9 +353,9 @@ function OutlineRow({ name, summary, picked, existing, onPick, onName, onOpen, c
         <label className={TICK}>
           <input type="checkbox" className="size-4 accent-amber-400" aria-label={t("Make {name}", { name })} checked={picked} disabled={existing} onChange={(event) => onPick(event.target.checked)} />
         </label>
-        <input className={cn(ui.input, "w-48 max-w-full py-1 text-sm")} aria-label={t("Name")} maxLength={80} value={name} disabled={existing} onChange={(event) => onName(event.target.value)} />
+        <input className={cn(ui.input, "pk-tap w-48 max-w-full py-1 text-sm")} aria-label={t("Name")} maxLength={80} value={name} disabled={existing} onChange={(event) => onName(event.target.value)} />
         {existing && onOpen ? (
-          <button type="button" onClick={onOpen} className="pk-chip text-[11px] text-stone-400">{t("already in the world")}</button>
+          <button type="button" onClick={onOpen} className="pk-chip text-[11px] text-stone-400 pointer-coarse:min-h-10">{t("already in the world")}</button>
         ) : null}
         {children}
       </div>

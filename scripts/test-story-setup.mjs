@@ -18,6 +18,12 @@ const en = (key, vars) => translate("en", key, vars);
 
 const { test, finish } = suite("test-story-setup");
 
+// The story chosen before the setup pass writes it out, at a
+// table that brought no arc (story-pitch.ts): what
+// follows the mark is kept.
+const STORY = "Ansel Birch, the sexton, sells the bell metal a pound at a time to pay his brother's keep. ".repeat(5).trim();
+const PITCH = `Three pitches.\n\n===\n${STORY}`;
+
 await test("The warning is for a one-time pass still to run, at a table the AI narrates.", () => {
   const base = { status: "lobby", dmMode: "ai", aiStorySetup: true, outlineWritten: false };
   assert.equal(storySetupWillRun(base), true);
@@ -109,9 +115,12 @@ await test("A premise the table wrote holds the opening scene to where it starts
     const table = await openWorld({ status: "lobby", campaign: { description } });
     const model = await fakeModel();
     model.pointAt(table);
-    model.script([reply({ text: '{"premise":"A lighthouse has gone dark.","openingScene":"Before the workshop door.","secretOutline":"1. The lens is cracked."}' })]);
+    model.script([reply({ text: PITCH }), reply({ text: '{"premise":"A lighthouse has gone dark.","openingScene":"Before the workshop door.","secretOutline":"1. The lens is cracked."}' })]);
     await runStorySetup(table.campaignId);
-    const [system, user] = model.requests[0].messages;
+    const [system, user] = model.requests[1].messages;
+    assert.ok(user.content.includes(STORY), "the pass was not told the story");
+    assert.match(system.content, /The story is settled and you are given it/);
+    assert.match(system.content, /any person the heroes have yet to find stay out of both/, "the premise the players read may tell the secret");
     if (description) {
       assert.match(system.content, /premise notes say where the party begins, openingScene puts them at exactly that spot/);
       assert.match(user.content, /Table's own premise notes: Die Gruppe beginnt vor der Werkstatt/);
@@ -161,7 +170,7 @@ await test("The setup pass keeps the start and the first job a premise names.", 
   const sent = [];
   for (const table of [written, blank]) {
     model.pointAt(table);
-    model.script([reply({ text: '{"premise":"Ein Auftrag im Rathaus.","openingScene":"Das Rathaus.","secretOutline":"1. Die Uhrzeit am Aushang."}' })]);
+    model.script([reply({ text: PITCH }), reply({ text: '{"premise":"Ein Auftrag im Rathaus.","openingScene":"Das Rathaus.","secretOutline":"1. Die Uhrzeit am Aushang."}' })]);
     await runStorySetup(table.campaignId);
     sent.push(model.requests.at(-1).messages);
   }
@@ -190,9 +199,9 @@ await test("The opening scene's season, time of day and spot are laid on the clo
   const table = await openWorld({ status: "lobby", campaign: { description: "The miller of Harrow Ford has not been seen in three days.", theme: "a river village in autumn" } });
   const model = await fakeModel();
   model.pointAt(table);
-  model.script([setup({ startPlace: "The Old Mill Gate", season: "Autumn", timeOfDay: "night" })]);
+  model.script([reply({ text: PITCH }), setup({ startPlace: "The Old Mill Gate", season: "Autumn", timeOfDay: "night" })]);
   await runStorySetup(table.campaignId);
-  assert.match(model.requests[0].messages[0].content, /"startPlace": string, "season": .*"timeOfDay": /, "the pass is asked when and where it opens");
+  assert.match(model.requests[1].messages[0].content, /"startPlace": string, "season": .*"timeOfDay": /, "the pass is asked when and where it opens");
   const clock = getClock(table.campaignId);
   const date = breakDown(clock.calendar, clock.instant);
   assert.equal(seasonOf(clock.calendar, date.month), "autumn");
@@ -208,7 +217,7 @@ await test("The opening scene's season, time of day and spot are laid on the clo
   const plain = await openWorld({ status: "lobby" });
   const second = await fakeModel();
   second.pointAt(plain);
-  second.script([setup({ startPlace: "The party stands at the edge of the village. They look at the mill.", season: "the rainy months", timeOfDay: "" })]);
+  second.script([reply({ text: PITCH }), setup({ startPlace: "The party stands at the edge of the village. They look at the mill.", season: "the rainy months", timeOfDay: "" })]);
   await runStorySetup(plain.campaignId);
   assert.equal(getClock(plain.campaignId).instant, defaultClock().instant);
   assert.equal(listLocations(plain.campaignId).length, 0);
@@ -220,7 +229,7 @@ await test("The opening scene's season, time of day and spot are laid on the clo
   const own = setClockInstant(dated.campaignId, defaultClock().instant + 3 * 24 * 60).instant;
   const third = await fakeModel();
   third.pointAt(dated);
-  third.script([setup({ startPlace: "Harrow Ford", season: "winter", timeOfDay: "dusk" })]);
+  third.script([reply({ text: PITCH }), setup({ startPlace: "Harrow Ford", season: "winter", timeOfDay: "dusk" })]);
   await runStorySetup(dated.campaignId);
   assert.equal(getClock(dated.campaignId).instant, own, "a clock somebody set is not moved");
   assert.equal(getCurrentLocation(dated.campaignId)?.name, "Harrow Ford");
@@ -232,9 +241,9 @@ await test("The opening scene's season, time of day and spot are laid on the clo
   const pier = await openWorld({ status: "lobby" });
   const fourth = await fakeModel();
   fourth.pointAt(pier);
-  fourth.script([setup({ startPlace: "stone pier, Harrowmere", season: "autumn", timeOfDay: "evening" })]);
+  fourth.script([reply({ text: PITCH }), setup({ startPlace: "stone pier, Harrowmere", season: "autumn", timeOfDay: "evening" })]);
   await runStorySetup(pier.campaignId);
-  assert.match(fourth.requests[0].messages[0].content, /"startTown": string/, "the pass is asked which town the spot lies in");
+  assert.match(fourth.requests[1].messages[0].content, /"startTown": string/, "the pass is asked which town the spot lies in");
   assert.deepEqual([getCurrentLocation(pier.campaignId)?.name, getCurrentLocation(pier.campaignId)?.parentName], ["Stone pier", "Harrowmere"]);
   const town = listLocations(pier.campaignId).find((place) => place.name === "Harrowmere");
   assert.deepEqual([town?.visited, town?.isCurrent, town?.parentName ?? null], [false, false, null], "the town is a place of its own, and the party stands in a part of it");
@@ -244,7 +253,7 @@ await test("The opening scene's season, time of day and spot are laid on the clo
   const wharf = await openWorld({ status: "lobby" });
   const fifth = await fakeModel();
   fifth.pointAt(wharf);
-  fifth.script([setup({ startPlace: "Harrowmere wharf", startTown: "Harrowmere", season: "", timeOfDay: "" })]);
+  fifth.script([reply({ text: PITCH }), setup({ startPlace: "Harrowmere wharf", startTown: "Harrowmere", season: "", timeOfDay: "" })]);
   await runStorySetup(wharf.campaignId);
   assert.deepEqual([getCurrentLocation(wharf.campaignId)?.name, getCurrentLocation(wharf.campaignId)?.parentName], ["Harrowmere wharf", "Harrowmere"]);
   fifth.close();

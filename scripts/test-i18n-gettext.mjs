@@ -32,6 +32,41 @@ for (const locale of ["fr", "es", "de", "zh", "tr", "ru"]) {
     assert.ok(fs.readFileSync(new URL(file, import.meta.url), "utf8").includes(`i18n/${locale}-catalog`), `${file} installs the ${locale} catalog on the server`);
   }
 }
+// 0b. So are the readers of the engine's notes: 12 KiB gzip of sentence tables
+// that an English screen never uses. Imported where they are shown, they put
+// the table page over its budget.
+{
+  const LINE_READERS = ["i18n/fight-lines", "i18n/story-lines", "i18n/returned-lines", "battlemap/zone-note-words", "battlemap/cast-refusal-words", "i18n/turn-note-lines", "i18n/table-note-lines", "i18n/roll-note-lines", "i18n/audit-lines", "i18n/chronicle-lines", "i18n/world-fact-lines", "i18n/line-readers-install"];
+  const MAY = ["src/lib/i18n/line-readers-install.ts", "src/lib/i18n/catalog-loader.ts", "src/lib/request-locale.ts", "src/app/layout.tsx", "src/instrumentation.ts"];
+  const root = new URL("../", import.meta.url);
+  const importers = fs.readdirSync(new URL("src/", root), { recursive: true })
+    .map((file) => `src/${String(file).replaceAll("\\", "/")}`)
+    // A route answers with them from the server, where their weight costs no page.
+    .filter((file) => /\.tsx?$/.test(file) && !MAY.includes(file) && !file.startsWith("src/app/api/"))
+    // One reader may ask another: they load together.
+    .filter((file) => !LINE_READERS.some((module) => file === `src/lib/${module}.ts`))
+    .filter((file) => {
+      const text = fs.readFileSync(new URL(file.replaceAll("[", "%5B").replaceAll("]", "%5D"), root), "utf8");
+      return LINE_READERS.some((module) => new RegExp(`from "(?:@/lib|\\.\\.?)/(?:[a-z0-9]+/)*${module.split("/").pop()}(?:\\.ts)?"`).test(text));
+    });
+  assert.deepEqual(importers, [], "only the installer imports the readers of the engine's notes");
+  for (const file of MAY.slice(2)) {
+    assert.ok(fs.readFileSync(new URL(file, root), "utf8").includes("i18n/line-readers-install"), `${file} installs the readers on the server`);
+  }
+  // A browser gets them with the first language that needs them.
+  const { fightLine } = await import("../src/lib/i18n/line-readers.ts");
+  const { loadCatalog } = await import("../src/lib/i18n/catalog-loader.ts");
+  const note = "Bram has died of their wounds.";
+  const spanish = Object.assign((key, vars) => translate("es", key, vars), { locale: "es" });
+  assert.equal(fightLine(spanish, note), null, "not in yet: the engine's English");
+  await loadCatalog("en");
+  assert.equal(fightLine(spanish, note), null, "English never fetches them");
+  await loadCatalog("es");
+  assert.equal(fightLine(spanish, note), translate("es", "{name} has died of their wounds.", { name: "Bram" }));
+  assert.notEqual(fightLine(spanish, note), note);
+  // Out again: the checks below start with no catalog in.
+  delete globalThis.__odmI18nCatalogs.es;
+}
 await import("../src/lib/i18n/fr-catalog.ts");
 assert.equal(catalogInstalled("fr"), true);
 assert.equal(catalogInstalled("es"), false, "one language's catalog is not another's");
@@ -340,7 +375,7 @@ assert.equal(translate("es", "Save"), "Guardar");
 assert.equal(translate("es", "Save", { context: "workshop.bestiary.attack.save" }), "Salvación");
 assert.equal(translate("es", "Cover"), "Portada", "a campaign's cover");
 assert.equal(translate("es", "Cover", { context: "rulebook.quick" }), "Cobertura", "cover from an arrow");
-assert.equal(translate("fr", "Cover", { context: "rulebook.quick" }), "Couverture", "French says both with one word");
+assert.equal(translate("fr", "Cover", { context: "rulebook.quick" }), "Abri", "the French book's own heading, where a campaign's cover is Couverture");
 assert.equal(translate("es", "Conditions"), "Estados", "the official word, as the Spanish book's appendix has it");
 assert.equal(translate("de", "Save"), "Speichern");
 assert.equal(translate("de", "Save", { context: "workshop.bestiary.attack.save" }), "Rettungswurf");
@@ -356,9 +391,33 @@ for (const [name, catalog] of [["es.json", esCatalog], ["de.json", deCatalog], [
   }
 }
 
-// The legal pages read whole in Russian: every line they hand <T> has a
-// Russian entry, and it keeps each {slot} the English has, so a link or a
-// bold lead the page puts in it still shows. A sentence stays one line,
+// How a faction's company fights, a companion who is here already and the
+// kingdoms' refusals: shown in every language.
+for (const [name, catalog] of [["fr.json", frCatalog], ["es.json", esCatalog], ["de.json", deCatalog], ["zh.json", zhCatalog], ["tr.json", trCatalog], ["ru.json", ruCatalog]]) {
+  for (const line of [
+    "{name} is already at this table.",
+    "{name} is already in this fight. They can join the party once it is over.",
+    "For whoever leads a prepared fight filled from this company. The game plays by these itself: the storyteller is not told, and neither are the players. The fight's own answers and the leader's own creature are read first.",
+    "This is {name}'s fight. While it has no notes and none of its creatures says how it fights, the storyteller plays it by how {name} fights.",
+    "The roster stays; the fight is no longer played by how they fight",
+    "Not theirs",
+    "How they fight",
+    "How they fight did not save.",
+    "Someone else changed how they fight meanwhile. Here it is as it is now; try again.",
+    "The leader and nerve answers did not save.",
+    "Someone else changed these answers meanwhile. Here they are as they are now; try again.",
+    "Hold the line while the archers work; break when the officer falls.",
+    "For the storyteller, never shown to players. A prepared fight filled from this company is played by it while the fight has no notes and none of its creatures says how it fights.",
+    "That is not a faction of this world.",
+    "This map holds no more kingdoms.",
+  ]) {
+    assert.ok(catalog.messages[line], `${name} lacks: ${line}`);
+  }
+}
+
+// The legal pages read whole in every language: every line they hand <T> has
+// an entry, and it keeps each {slot} the English has, so a link or a bold
+// lead the page puts in it still shows. A sentence stays one line,
 // never fragments around a link that a translation cannot reorder.
 {
   const keys = new Set();
@@ -370,17 +429,25 @@ for (const [name, catalog] of [["es.json", esCatalog], ["de.json", deCatalog], [
   }
   assert.ok(keys.size > 100, "the legal pages hand their text to <T>");
   const slots = (text) => (text.match(/\{\w+\}/g) ?? []).sort().join();
-  for (const key of keys) {
-    const russian = key === "this" ? ruCatalog.contexts.this?.["privacy.this-server"] : ruCatalog.messages[key];
-    assert.ok(russian, `ru.json lacks a legal page line: ${key}`);
-    assert.equal(slots(russian), slots(key), `the Russian keeps the slots of: ${key}`);
+  for (const [name, catalog] of [
+    ["fr.json", frCatalog],
+    ["es.json", esCatalog],
+    ["de.json", deCatalog],
+    ["zh.json", zhCatalog],
+    ["tr.json", trCatalog],
+    ["ru.json", ruCatalog],
+  ]) {
+    for (const key of keys) {
+      const said = key === "this" ? catalog.contexts.this?.["privacy.this-server"] : catalog.messages[key];
+      assert.ok(said, `${name} lacks a legal page line: ${key}`);
+      assert.equal(slots(said), slots(key), `${name} keeps the slots of: ${key}`);
+    }
   }
   assert.equal(
     translate("ru", "The {terms} cover who is responsible for what on a given server."),
     "Кто за что отвечает на конкретном сервере, определяют {terms}.",
     "a slot moves where Russian puts it",
   );
-  assert.equal(translate("fr", "No cookies or tracking technologies."), "No cookies or tracking technologies.", "a language without the line reads English");
 }
 
 // The encounter tracker's health words (healthy, wounded, bloodied, near

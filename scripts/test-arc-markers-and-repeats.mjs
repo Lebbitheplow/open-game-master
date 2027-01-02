@@ -364,14 +364,24 @@ await check("a copy a correction held back is not posted either when the rescue 
 const postedNow = (result) => result.dm.slice(4).map((m) => m.content).join("\n\n");
 const once = (whole, part) => assert.equal(whole.split(part).length - 1, 1, `not told once: ${part.slice(0, 40)}`);
 
+// The draft sent back for its calls alone stands while they are asked for
+// (full epic run 2027-01-01, #9): an empty answer leaves it, and costs no more.
+await check("a draft asked only for the calls behind it stands when the answer is empty, once, with no call more", async () => {
+  const result = await run("Draft, then nothing", ["journal", "empty"]);
+  assert.equal(result.calls, 2, "the standing draft cost a call");
+  assert.equal(postedNow(result), JOURNAL_CLEAN, "the table does not read the draft, and only it");
+});
+
+// Another call than the ones asked for takes the draft back, to be told again
+// from that call's result.
 await check("a rescue that only copies leaves the held-back draft standing, once, with no call more", async () => {
-  const result = await run("Draft, then copies", ["journal", "empty", "empty", "loot", "loot"]);
+  const result = await run("Draft, then copies", ["journal", "unknown-tool", "loot", "loot", "loot"]);
   assert.equal(result.calls, 5, "the held-back draft cost a call");
   assert.equal(postedNow(result), JOURNAL_CLEAN, "the table does not read the draft, and only it");
 });
 
 await check("the new part of a rescue's second copy and the held-back draft are each told once, the copy never", async () => {
-  const result = await run("Draft, then a copy with more", ["journal", "empty", "empty", "loot", "loot-and-more"]);
+  const result = await run("Draft, then a copy with more", ["journal", "unknown-tool", "loot", "loot", "loot-and-more"]);
   assert.equal(result.calls, 5);
   const posted = postedNow(result);
   once(posted, AFTER_LOOT);
@@ -380,7 +390,7 @@ await check("the new part of a rescue's second copy and the held-back draft are 
 });
 
 await check("a reply cut mid-thought, then a draft held back, then a rescue that copies: one narration, no call more than each asks", async () => {
-  const result = await run("Cap, draft, copy", ["cut-mid-thought", "journal", "empty", "loot", "narrate"]);
+  const result = await run("Cap, draft, copy", ["cut-mid-thought", "journal", "unknown-tool", "loot", "narrate"]);
   assert.equal(result.calls, 5);
   const posted = postedNow(result);
   once(posted, NARRATION);

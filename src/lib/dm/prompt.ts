@@ -1,3 +1,4 @@
+import { ritualBooksOf } from "@/lib/srd/ritual-book";
 import { dragonAncestorType } from "@/lib/srd/dragon-ancestor";
 import { subclassChoicePickDescription } from "@/lib/srd/subclass-choice-picks";
 import { ADVANCE_RULE } from "@/lib/dm/advance-logic";
@@ -10,7 +11,7 @@ import { sceneIds } from "@/lib/ambience/catalog";
 import type { CampaignMessage } from "@/lib/db/messages";
 import type { StoredRoll } from "@/lib/db/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { ADVENTURE_BEGINS_NOTE, haltedTurnPrefix, LEAD_NOTE_PREFIX, openingSceneCue, type CampaignMember } from "@/lib/campaign-types";
+import { ADVENTURE_BEGINS_NOTE, adventureBeginsLine, haltedTurnPrefix, LEAD_NOTE_PREFIX, type CampaignMember } from "@/lib/campaign-types";
 import { heldHandsOf } from "@/lib/dice/held-rolls";
 import { computeSheetDerived, findClass, findSkill, formatModifier, lineageSize, sheetSize, spellAbilityFor, spellSaveDcFor, speedFor, SRD_SKILLS } from "@/lib/srd";
 import { innateSpellsFor } from "@/lib/srd/racial-grants";
@@ -27,10 +28,7 @@ import { selectedCharacter } from "@/lib/player-characters";
 import "@/lib/classes/feature-text-all";
 import { rechargeOf, resourceDef } from "@/lib/srd/class-resources";
 import { foretoldStateLine } from "@/lib/dm/foretold-logic";
-import { featEngineTag } from "@/lib/srd/feat-combat";
-import { featFactsFor } from "@/lib/characters/catalog";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
-import { featTwinOf } from "@/lib/srd/feat-effects";
 import { subclassFeatureDescription } from "@/lib/srd/features";
 import { subclassExtrasForTable } from "@/lib/db/subclass-extras";
 import { authoredFeatureTags } from "@/lib/srd/authored-effects";
@@ -45,6 +43,7 @@ import { nameRegisterHint } from "@/lib/genres";
 import { renderWorldPrimer } from "@/lib/worlds/primer-logic";
 import { packIds } from "@/lib/worlds/reskin-logic";
 import { genreClassIds } from "@/lib/classes";
+import { actHoardWaits } from "@/lib/dm/act-hoard";
 import { ARC_TURNING_HEADING, renderArcPrompt, renderedOpenSubArcs } from "@/lib/dm/arc-logic";
 import type { ArcTrace } from "@/lib/dm/arc-relevance";
 import type { LoreTrace } from "@/lib/dm/world-lore-logic";
@@ -54,8 +53,9 @@ import { factLine, renderFactsForPrompt, sceneFacts, type FactLike } from "@/lib
 import { companionCapabilityCue } from "@/lib/dm/companion-question";
 import { FIGHT_STATE_CUE, MOMENT_INSTRUCTION, RIGHT_NOW_HEADING, splitAtMoment, splitAtNow, splitAtRound, THIS_FIGHT_HEADING, THIS_MOMENT_HEADING, THIS_ROUND_HEADING, THIS_TURN_HEADING } from "@/lib/prompt-boundary";
 import { phraseVarietyNote, repeatedPhrase } from "@/lib/dm/text-repair-logic";
+import { habitNote } from "@/lib/dm/narration-habit-logic";
 import { closingVarietyNote, repeatedClosing, repeatedSpeech, speechVarietyNote, withoutLineLabels } from "@/lib/dm/narration-tidy-logic";
-import { isNarration, isOocAnswer, saidAloud } from "@/lib/dm/ooc-question";
+import { isNarration, isOocAnswer, isPrologue, saidAloud } from "@/lib/dm/ooc-question";
 import { companionMode } from "@/lib/dm/companion-tools";
 import { companionRitualOptions } from "@/lib/dm/companion-rituals";
 import { conscienceSetting, consciousCompanions, souredLeaving } from "@/lib/dm/conscience";
@@ -65,7 +65,7 @@ import { DEED_KINDS } from "@/lib/dm/companion-values-logic";
 import { commanderOf } from "@/lib/dm/companion-command";
 import { describeInstant, normalizeClock } from "@/lib/dm/calendar";
 import { skyMomentOf, sunLight } from "@/lib/dm/sun-logic";
-import { skyWords, type SkyOver } from "@/lib/dm/notice-logic";
+import { inTheDarkWords, skyWords, type DarkSight, type Light, type SkyOver } from "@/lib/dm/notice-logic";
 import { describeWeather } from "@/lib/srd/weather";
 import { describeParty, normalizeParty } from "@/lib/dm/party-logic";
 import { heldDiceBlock } from "@/lib/dm/held-dice-logic";
@@ -107,13 +107,16 @@ import { describeIntent, ENGINE_RESOLVED } from "@/lib/dm/intent-logic";
 import { withoutServerLines } from "@/lib/dm/tool-text";
 import { withoutWrittenCalls } from "@/lib/dm/written-calls";
 import { describeEquipmentItem } from "@/lib/dm/equipment-line";
+import { featPromptLine } from "@/lib/dm/feat-line";
+import { entriesAt } from "@/lib/dm/item-text";
 import { summonStateLine } from "@/lib/dm/summon-rules";
 import { owedSummonLines } from "@/lib/dm/standing-summons";
 import { owedFeatureLines } from "@/lib/dm/owed-feature-lines";
+import { appPlacesFighters } from "@/lib/dm/fight-placement";
 import { dmSystemText, encounterRulesText, tracksAmmunition, type RuleContext } from "@/lib/dm/prompt-rules";
 import { healthState } from "@/lib/bestiary/health";
 import { fightRosterLine } from "@/lib/dm/foe-carry-logic";
-import { alliesDueLine, alliesRosterLine, allySidesEntry } from "@/lib/dm/ally-turn-logic";
+import { alliesDueLine, alliesRosterLine, allySidesEntry, awayNpcsArrive, behindDoorNote, type OutWhy } from "@/lib/dm/ally-turn-logic";
 import { ALL_BROKEN_LINE } from "@/lib/dm/morale-logic";
 import { rollerName } from "@/lib/roll-labels";
 import { tableHazards } from "@/lib/srd/table-hazards";
@@ -126,10 +129,12 @@ import { CREATURE_TYPES } from "@/lib/bestiary/creature-type";
 import { CHECK_KEY_PROPERTIES, NONE, SAVE_AGAINST } from "@/lib/dm/roll-about";
 import { stopWordsFor } from "@/lib/language/language";
 import { separateQuestLogTail, textKey } from "@/lib/language/text-logic";
+import { spellStyleFor } from "@/lib/srd/spell-prep";
 import { conversationNote, type Conversation } from "@/lib/dm/conversation-logic";
 import { declaredAgain, declaredAgainNote } from "@/lib/dm/declared-again-logic";
 import { ADVANTAGE_SOURCES } from "@/lib/dm/pc-attack-options";
 import { PLACE_DIRECTIONS, PLACE_DISTANCES } from "@/lib/overworld/places";
+import { heroTold, type HeroFacts } from "@/lib/dm/hero-facts-logic";
 import { heroFell } from "@/lib/characters/fallen-logic";
 import { personaLine } from "@/lib/backgrounds/persona-logic";
 import { hitDiceLeft, hitDicePoolsLeft } from "@/lib/srd/hit-dice-left";
@@ -170,7 +175,7 @@ export function buildDmSystem(
     ...(ruleContext?.brief
       ? []
       : [campaign.gameSettings.narrationGuard ? `${ENGINE_BOUNDARY_RULES}${ENGINE_BOUNDARY_CHECK}` : ENGINE_BOUNDARY_RULES]),
-    dmSystemText(tracksAmmunition(campaign), ruleContext),
+    dmSystemText(tracksAmmunition(campaign), ruleContext, appPlacesFighters(campaign)),
   ];
   const gmBlock = renderGmBlock(normalizeGm(campaign.gameSettings.gm));
   if (gmBlock) {
@@ -217,6 +222,10 @@ export type DmEncounterState = {
   awaitingInitiative: string[];
   // The characters this fight goes on without until they arrive (issue 740).
   away?: string[];
+  // And the NPCs of the party's side it goes on without (issue 1787).
+  awayNpcs?: string[];
+  // In the order, and behind a door they come through on their own turn.
+  behindDoor?: string[];
   // What the combatant whose turn it is still has to spend, or null before
   // they have spent anything (src/lib/dm/action-budget.ts).
   turnBudget: string | null;
@@ -287,7 +296,7 @@ export type DmEncounterState = {
   // character turned against the party, a creature the party dominates.
   // `ally`: an enemy row with the party of its own will (an NPC who travels
   // with it), not one a Dominate spell holds.
-  sides?: Array<{ id: string; name: string; kind: "sheet" | "enemy"; side: "party" | "foe"; ally?: true }>;
+  sides?: Array<{ id: string; name: string; kind: "sheet" | "enemy"; side: "party" | "foe"; ally?: true; out?: OutWhy }>;
   // A hero lying at 0 HP on a water square: what the rules make of it
   // (src/lib/dm/drowning-logic.ts). Absent when nobody is.
   downInWater?: string[];
@@ -403,11 +412,20 @@ export type DmGameState = {
     // Whose land this is and what the region map draws close by (issue 1590,
     // src/lib/db/overworld-here.ts); none while nobody has drawn on it.
     regionLines?: string[];
+    // Where the places the party came from lie, and what is left of a journey
+    // something stopped (ways.ts, stopped-journey.ts); none on most tables.
+    wayLines?: string[];
+    // Who rules here, by name (src/lib/world/ruler.ts): absent where nobody
+    // has said, and for a ruler the party has not heard of.
+    ruledBy?: string;
     // What has happened to this place and the places its routes lead to
     // (src/lib/world/place-changes.ts placeStateLinesFor); none on most tables.
     placeLines?: string[];
     // What stands over the party there, for the sky line: unsaid, the open sky.
     skyOver?: SkyOver | null;
+    // The light there, and the heroes who see nothing in it.
+    light?: Light | null;
+    inTheDark?: DarkSight | null;
   } | null;
   // The setting the party plays in now, when a realm of several gives it one
   // of its own (src/lib/realms/realm-here.ts settingHere); else the
@@ -492,6 +510,9 @@ export type DmGameState = {
   // are here.
   storytellerLines?: string[];
   storytellerBlock?: string;
+  // The notes made for this scene between turns, "" with none
+  // (src/lib/dm/scene-notes-logic.ts).
+  sceneNotes?: string;
   // A prompt whose answer goes to the whole table (an out-of-character
   // answer): built without the storyteller's secrets.
   withholdStorytellerSecrets?: boolean;
@@ -556,6 +577,9 @@ export type DmGameState = {
   // The newest lines, for which tracked NPCs the roster lists first when it
   // cannot list them all (src/lib/dm/npc-rank-logic.ts).
   npcMomentText?: string;
+  // The whole text of the items and feats the players' newest lines name
+  // (src/lib/dm/named-rules.ts), usually none: the sheet's lines sum them up.
+  namedRulesBlock?: string;
   // Each lasting companion's values, conscience rung and any ultimatum
   // (issue 503, src/lib/dm/conscience.ts), in the moment: rungs move turn
   // to turn.
@@ -606,10 +630,10 @@ export function companionRules(campaign: Campaign, mode: "full" | "guests"): str
       : `Only kind 'guest' is allowed at this table: scene-scoped allies (a town soldier joining one battle, a guide for one stretch of road). A guest MUST be dismissed with dismiss_companion when their scene or battle ends; never keep one around as a de-facto party member.`;
   return `AI companions: you may write allied characters with REAL sheets into the story. ${kinds}
 ${setting}
-- A friendly NPC who joins one fight (a guard who takes your side, a stranger who draws a blade with the party) is a 'guest': add_companion them so the server tracks their HP, initiative, and attacks, and let them go afterwards. When a fight ends, every guest is dismissed AUTOMATICALLY and a table note says so; narrate their goodbye, and add_companion them again if the story keeps them around.
-- An ally who will fight or be targeted MUST go through add_companion BEFORE you narrate them joining, exactly like add_enemies for the other side; an ally who never went through add_companion has no sheet and cannot fight, be attacked, or be healed. Ordinary background NPCs (shopkeepers, quest-givers) are NOT companions; only use add_companion for someone who will act alongside the party.
+- A friendly NPC who joins one fight (a guard who takes your side) is a 'guest': add_companion them so the server tracks their HP, initiative, and attacks. When a fight ends, every guest is dismissed AUTOMATICALLY and a table note says so; narrate their goodbye, and add_companion them again if the story keeps them around.
+- An ally who will fight or be targeted MUST go through add_companion BEFORE you narrate them joining; without it an ally has no sheet and cannot fight, be attacked, or be healed. A creature (a tamed manticore) joins with its own stat block instead: set_npc with race naming it, then npc_state withParty true. Background NPCs (shopkeepers, quest-givers) are NOT companions.
 - A character's OWN bound creature (a familiar from Find Familiar, a Beast Master's companion, a Drakewarden's drake, a story pet) is a pet on their sheet, not a companion: a caster's Find Familiar is cast with cast_buff (the form in variant), and the others come with summon_pet (refused to characters who lack the feature). It stands on the map and follows its owner; when they send it to scout or to a place, call move_token with its name on their turn. It attacks with pet_attack on the owner's own turn (it costs what the bond says: a Beast Master's companion the owner's action, a drake the bonus action, a Pact of the Chain familiar one attack of the Attack action; ordinary familiars cannot attack); an enemy's attack at it is enemy_attack with targetPet, other damage apply_damage with its petName and type (its own hit points, never the owner's), a save forced on it alone with cast_at_player and its petName (aoe_damage catches pets by their own square), and dismiss_pet ends the bond. Pets listed in GAME STATE are real; a pet not listed there does not exist.
-- You play companions fully. Speak their dialogue inline in your narration with a voice matching their personality brief. They are supporting cast: they advise, banter, and fight, but never make the party's decisions, never outshine the players, and never speak for a player character.
+- Speak companions' dialogue inline in your narration with a voice matching their personality brief. They are supporting cast: they advise, banter, and fight, but never make the party's decisions, never outshine the players, and never speak for a player character.
 - In combat, on a companion's initiative turn, act for them: move_token with no forced if they need to reposition (it spends their speed and draws opportunity attacks like any walk), then pc_attack or cast_at_enemy with their characterId (or another tool that fits), then end_turn for them if no attack fits. Their turn ends with your reply: a move after their action is yours to make now with move_token, never a question to the players. If you do nothing on their turn, the server makes a basic attack for them automatically.
 - A companion GAME STATE says a player commands in fights is the exception: on its turn that player gives its orders, and you resolve them from the player's message exactly as you resolve a player character's, never moving or attacking for it on your own. Its voice and choices out of fights stay yours.
 - All sheet rules apply to companions: their tools, spells, slots, and resources work exactly like a player character's, through the same tool calls.
@@ -627,9 +651,9 @@ ${setting}
 // src/lib/dm/conscience.ts souredLeaving).
 export function relationshipRules(romance: boolean, leaving: SouredLeaving = "dm"): string {
   return `Relationships (how people actually feel about each character):
-- Every tracked NPC and AI companion carries a server-owned approval meter toward EACH character, running hostile, disliked, wary, neutral, cordial, friendly, close, devoted. It persists across sessions and appears in GAME STATE. This is separate from an NPC's attitude toward the party as a whole: a guard captain can be friendly to the party and still despise the one who mocked her. Narrate every character's dealings with someone true to that person's standing with THEM.
+- Every tracked NPC and AI companion carries a server-owned approval meter toward EACH character, running hostile, disliked, wary, neutral, cordial, friendly, close, devoted. GAME STATE shows it. This is separate from an NPC's attitude toward the party as a whole: a guard captain can be friendly to the party and still despise the one who mocked her. Narrate every character's dealings with someone true to that person's standing with THEM.
 - When a player's declared words or actions would land with someone watching, call relationship_beat with their characterId, the subject's name, and the beat, BEFORE narrating the reaction. Earning regard: helped, kept_word, generosity, mercy, courage, honesty, defended, shared_peril, confided, gift. Costing it: broke_word, cruelty, greed, deceit, cowardice, endangered, ignored, insult, betrayal. Do not call it for every passing pleasantry; call it when a real choice was made in front of someone who would care.
-- The same deed does NOT land the same on everyone. The server weighs each beat against that person's own nature (every tracked NPC and lasting companion has one) and tells you whether it suited them: mercy moves a kind healer and irritates a hard-bitten mercenary, recklessness that frightens a cautious scholar impresses a bold one. When the result says the deed grated on them, narrate that reaction, NOT gratitude. This is the heart of playing these people well.
+- The same deed does NOT land the same on everyone. The server weighs each beat against that person's own nature (every tracked NPC and lasting companion has one) and tells you whether it suited them: mercy moves a kind healer and irritates a hard-bitten mercenary, recklessness that frightens a cautious scholar impresses a bold one. When the result says the deed grated on them, narrate that reaction, NOT gratitude.
 - Charming overtures (gift${romance ? ", flirt, compliment, grand_gesture" : ""}) roll the character's real Persuasion or Performance; never decide yourself whether one lands. Repeating the same move is worth steadily less: when the result says it barely registers because they have seen it before, narrate it falling flat.
 - When someone's standing sinks to disliked or hostile, play it. They argue, refuse favors, withhold help, and say so. ${
     leaving === "dm"
@@ -690,12 +714,15 @@ function spellListLabel(lists: {
   cantrips?: string[];
   pending?: string[];
   spellbook?: string[];
-}, ritualOptionsShown = false): string {
+}, classId: string, ritualOptionsShown = false, readsRitualBook = true): string {
   const cantrips = lists.cantrips ?? [];
   const spells = [...lists.known, ...lists.prepared];
   const ready = new Set([...spells, ...cantrips].map((name) => textKey(name)));
   const pending = lists.pending ?? [];
-  const bookOnly = (lists.spellbook ?? []).filter(
+  // The Ritual Caster feat's book or a warlock's Book of Shadows
+  // (src/lib/srd/ritual-book.ts): the same list, never prepared from.
+  const wizard = spellStyleFor(classId) === "spellbook";
+  const bookOnly = (wizard ? (lists.spellbook ?? []) : []).filter(
     (name) => !ready.has(textKey(name)) && !pending.some((entry) => textKey(entry) === textKey(name)),
   );
   const normally = ritualOptionsShown ? " normally" : "";
@@ -704,6 +731,7 @@ function spellListLabel(lists: {
     spells.length ? `spells: ${spells.join(", ")}` : "",
     pending.length ? `prepared after the next long rest (NOT castable${normally} yet): ${pending.join(", ")}` : "",
     bookOnly.length ? `in spellbook, not prepared (NOT castable${normally}): ${bookOnly.join(", ")}` : "",
+    !wizard && readsRitualBook && lists.spellbook?.length ? `in ritual book (cast ONLY with ritual true: no slot, 10 minutes longer): ${lists.spellbook.join(", ")}` : "",
   ].filter(Boolean);
   return parts.join("; ") || "none";
 }
@@ -790,7 +818,7 @@ export function describeSheet(
   return sheetLines(sheet, playedBy, options).map((line) => line.text).join("\n");
 }
 
-type DescribeSheetOptions = { encumbrance?: boolean; ownerUserId?: string; authors?: string[]; compact?: boolean; romance?: boolean; advances?: boolean };
+type DescribeSheetOptions = { encumbrance?: boolean; ownerUserId?: string; authors?: string[]; compact?: boolean; romance?: boolean; advances?: boolean; heroFacts?: readonly HeroFacts[] };
 
 // The same sheet in two parts, for a narrator whose server keeps the prompt
 // it read (buildGameStateBlock sheetsApart): who they are and what they can
@@ -1051,6 +1079,8 @@ function sheetLines(sheet: CharacterSheet, playedBy: string, options: DescribeSh
   if (sheet.spellcasting) {
     const rituals = companionRitualOptions(sheet, options.authors, extras);
     const ritualOptionsShown = rituals.length > 0;
+    // One whose invocation was given up is on the sheet, and casts nothing.
+    const readsRitualBook = ritualBooksOf(sheet).length > 0;
     const pact = sheet.spellcasting.pact;
     const pactLabel = pact
       ? ` | Pact slots (short-rest): L${pact.level} ${pact.max - pact.used}/${pact.max}`
@@ -1060,7 +1090,7 @@ function sheetLines(sheet: CharacterSheet, playedBy: string, options: DescribeSh
       // pool is shared across them (Pact Magic apart).
       now(`  Spell slots (SHARED across their caster classes): ${slots || "none"}${pactLabel}`);
       for (const caster of sheet.spellcasting.casters) {
-        const casterSpells = spellListLabel(caster, ritualOptionsShown);
+        const casterSpells = spellListLabel(caster, caster.classId, ritualOptionsShown, readsRitualBook);
         // The sheet's derived DC with this class's ability in place of the
         // first one's, so what a worn item adds (Robe of the Archmagi's +2)
         // stays in, as the engine rolls it (spellSaveDcFor). Worked out as
@@ -1082,7 +1112,7 @@ function sheetLines(sheet: CharacterSheet, playedBy: string, options: DescribeSh
         now(`${beyond}${sheet.concentratingOn ? ` Concentrating on: ${sheet.concentratingOn}` : ""}`);
       }
     } else {
-      const spellList = spellListLabel(sheet.spellcasting, ritualOptionsShown);
+      const spellList = spellListLabel(sheet.spellcasting, sheet.class, ritualOptionsShown, readsRitualBook);
       const slotWords = `  Spell slots: ${slots || "none"}${pactLabel}`;
       const listWords = `Save DC ${derived.spellSaveDc} | Spells (complete list${besides}, they can cast nothing else): ${spellList}`;
       const holds = sheet.concentratingOn ? ` | Concentrating on: ${sheet.concentratingOn}` : "";
@@ -1108,10 +1138,11 @@ function sheetLines(sheet: CharacterSheet, playedBy: string, options: DescribeSh
   // The purse always prints, even with an empty pack: the model cannot keep a
   // purse it never sees (missed modify_gold calls on purchases). All of it, so
   // a hero with only silver left does not read as having nothing.
+  const entryOf = entriesAt(sheet.campaignId);
   now(
     `  Equipment (complete inventory, they carry nothing else): ${
       sheet.equipment.length
-        ? sheet.equipment.map((item) => describeEquipmentItem(item, sheet.equipment)).join(", ")
+        ? sheet.equipment.map((item) => describeEquipmentItem(item, sheet.equipment, entryOf)).join(", ")
         : "none"
     } | Purse: ${formatPrice(purseCopper({ gold: sheet.gold, copper: sheet.copper ?? 0 }))}`,
   );
@@ -1150,7 +1181,9 @@ function sheetLines(sheet: CharacterSheet, playedBy: string, options: DescribeSh
     // Whole: the builder promises the DM weaves it in, and a god, a rival or
     // a lost sibling sits as often in its last lines as its first (issue
     // #429: the first 400 characters of 2,000 used to be all the DM saw).
-    stands(`  Backstory: ${options.compact ? cutForRoom(sheet.backstory, COMPACT_TEXT_CHARS.backstory) : sheet.backstory}`);
+    // Where there is no room for the whole of a long one, its facts
+    // (hero-facts-logic.ts) lose less than its first lines do.
+    stands(`  Backstory: ${options.compact ? cutForRoom(heroTold(sheet.backstory, options.heroFacts), COMPACT_TEXT_CHARS.backstory) : sheet.backstory}`);
   }
   const personality = personaLine(sheet.persona);
   if (personality) {
@@ -1197,6 +1230,16 @@ export function fitNoteBodies<T extends { body: string }>(notes: T[], compact: b
     left = Math.max(0, left - text.length);
     return text;
   });
+}
+
+// The people of the story who stand where the party does and can talk, for a
+// note that asks for a spoken line (narration-habit-logic.ts).
+function speakersHere(state: DmGameState): string[] {
+  const place = textKey(state.currentLocation?.name ?? "");
+  return (state.npcs ?? [])
+    .filter((npc) => npc.met && !npc.away && !/(?<!\p{L})(?:dead|unconscious|NOT IN THIS SCENE)(?!\p{L})/u.test(npc.state ?? ""))
+    .filter((npc) => (npc.state ?? "").includes("with the party") || (place && textKey(npc.location) === place))
+    .map((npc) => npc.name);
 }
 
 // Whether the numbers of a fight are told after the transcript, right before
@@ -1410,7 +1453,7 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   const clock = normalizeClock(campaign.clock);
   const sun = sunLight(skyMomentOf(clock));
   // Under ground or under a roof the line says so (notice-logic.ts skyWords).
-  state.skyLine = `Date and time: ${describeInstant(clock.calendar, clock.instant)}. ${skyWords(state.currentLocation?.skyOver, sun, clock.weather ? describeWeather(clock.weather) : "")}`;
+  state.skyLine = `Date and time: ${describeInstant(clock.calendar, clock.instant)}. ${skyWords(state.currentLocation?.skyOver, sun, clock.weather ? describeWeather(clock.weather) : "", state.currentLocation?.light)}${inTheDarkWords(state.currentLocation?.inTheDark)}`;
   // The turn's own minutes move the clock every story turn (scene-time.ts):
   // before the transcript it had the state and the whole transcript read
   // again by every turn's first call, 4,100 to 5,600 tokens of a short scene.
@@ -1438,7 +1481,7 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
       enemies: (state.encounter?.enemies ?? []).map((enemy) => enemy.name).slice(0, 12),
       recent: state.recentPlayerLine ?? "",
     };
-    const play = { met: (state.npcs ?? []).filter((npc) => npc.met).map((npc) => npc.name) };
+    const play = { met: (state.npcs ?? []).filter((npc) => npc.met).map((npc) => npc.name), treasure: actHoardWaits(campaign) };
     const arc = renderArcPrompt(campaign.storyArc, cues, { turningApart: state.momentApart, play });
     state.arcTrace = arc.trace;
     sections.push(arc.text);
@@ -1558,11 +1601,11 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   }
   if (state.currentLocation) {
     const location = state.currentLocation;
-    const lines = [`Current location: ${location.name}${location.partOf ? ` (part of ${location.partOf})` : ""}`];
+    const lines = [`Current location: ${location.name}${location.partOf ? ` (part of ${location.partOf})` : ""}${location.ruledBy ? `, ruled by ${location.ruledBy}` : ""}`];
     if (location.realmLine) {
       lines.push(location.realmLine);
     }
-    lines.push(...(location.regionLines ?? []));
+    lines.push(...(location.regionLines ?? []), ...(location.wayLines ?? []));
     if (location.layoutDescription) {
       lines.push(`Layout: ${location.layoutDescription}`);
     }
@@ -1664,10 +1707,14 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
         }. Call request_roll with kind=initiative for each character listed.`,
       );
     }
-    if (encounter.away?.length) {
+    const missing = [...(encounter.away ?? []), ...(encounter.awayNpcs ?? [])];
+    if (missing.length) {
       lines.push(
-        `Not at this fight: ${encounter.away.join(", ")}, with no place in the order and no token. When the story brings one here, call request_roll kind=initiative for them.`,
+        `Not at this fight: ${missing.join(", ")}, with no place in the order and no token. No blow, spell or shot crosses to them or from them.${encounter.away?.length ? " When the story brings one here, call request_roll kind=initiative for them." : ""}${encounter.awayNpcs?.length ? ` ${awayNpcsArrive(encounter.awayNpcs)}` : ""}`,
       );
+    }
+    if (encounter.behindDoor?.length) {
+      lines.push(behindDoorNote(encounter.behindDoor));
     }
     lines.push(
       "Enemies (GM-SECRET numbers, never revealed to players; HP and AC are server-authoritative and change only through tool results: pc_attack and the spell tools for the party's blows, enemy_attack for theirs, apply_damage only for harm that is neither an attack nor a spell):",
@@ -1759,7 +1806,7 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
             entry.kind === "sheet"
               ? `${entry.name} [characterId=${entry.id}] fights AGAINST the party: you play their turns from their own sheet (pc_attack, cast_at_enemy at the party, cast_at_player with casterEnemyId=${entry.id}), and the party strikes them with pc_attack or cast_at_enemy, targetEnemyId=${entry.id} (a buff spell such as Polymorph takes their save)`
               : entry.ally
-                ? allySidesEntry({ enemyId: entry.id, name: entry.name })
+                ? allySidesEntry({ enemyId: entry.id, name: entry.name, ...(entry.out ? { out: entry.out } : {}) })
                 : `${entry.name} [enemyId=${entry.id}] fights FOR the party while it is dominated: its enemy_attack takes a foe's enemyId as targetCharacterId and a foe's takes ${entry.id}, the party's buffs reach it (cast_buff targetCharacterIds), and declare_intent's target is its standing order`,
           )
           .join("; ")}.`,
@@ -1903,6 +1950,9 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
       now.push(`On file about who and what the table's last lines name (canon; keep to it):\n${aboutNew.join("\n")}`);
     }
   }
+  if (state.namedRulesBlock) {
+    (nowApart ? now : moment).push(state.namedRulesBlock);
+  }
   if (state.npcs?.length) {
     // The ones here and the ones just named first (src/lib/dm/npc-rank-logic.ts).
     const ranked = rankNpcsForPrompt(state.npcs, {
@@ -1958,6 +2008,11 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   if (state.storytellerLines?.length && !state.withholdStorytellerSecrets) {
     state.storytellerBlock = `Storyteller secrets (yours alone: never said or hinted at the table, in narration, a note or an out-of-character answer, and no player sees them, the party lead included):\n${state.storytellerLines.join("\n")}`;
     moment.push(state.storytellerBlock);
+  }
+  // Told last where the prompt is read ahead: they land between turns, and
+  // follow who the newest lines name.
+  if (state.sceneNotes) {
+    once.push(state.sceneNotes);
   }
   if (state.recentWhispers?.length) {
     turning.push(
@@ -2039,6 +2094,7 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
             authors: spellAuthorsFor(state.campaign),
             compact: Boolean(state.ruleContext),
             romance: romanceOn,
+            heroFacts: state.campaign.storyArc?.heroFacts,
           },
         ] as const;
         const apart = sheetsApart ? describeSheetApart(...described) : null;
@@ -2629,11 +2685,16 @@ export function buildDmMessages(
   // A halted turn's notice ("The GM ran into a problem: ...") is for the
   // table, not the story: a turn started over by Retry read it as a table
   // note and could narrate the server's trouble into the scene.
-  const told = history.filter((message) => !(message.authorType === "system" && (haltedTurnPrefix(message.content) || isOocAnswer(message.content))));
+  const begun = history.some((message) => message.authorType === "system" && message.content === ADVENTURE_BEGINS_NOTE);
+  // The prologue goes inside the note it was read after (adventureBeginsLine).
+  const prologue = begun ? history.find(isPrologue) : undefined;
+  const told = history.filter(
+    (message) => message !== prologue && !(message.authorType === "system" && (haltedTurnPrefix(message.content) || isOocAnswer(message.content))),
+  );
   // Whether the party's log already holds an open quest, for the opening
   // cue (campaign-types.ts openingSceneCue). Read only where the cue is.
   const logHoldsQuest =
-    told.some((message) => message.authorType === "system" && message.content === ADVENTURE_BEGINS_NOTE) &&
+    begun &&
     listQuests(state.campaign.id).some((quest) => quest.status === "active" && quest.visibility === "party");
   const rendered = told.map((message) => {
     const name = message.characterId
@@ -2651,7 +2712,7 @@ export function buildDmMessages(
             : message.content.startsWith(OFFER_NOTE_PREFIX)
               ? `[An offer was settled by the player's own answer; authoritative, and never to be offered or asked again] ${message.content.slice(OFFER_NOTE_PREFIX.length)}`
               : message.content === ADVENTURE_BEGINS_NOTE
-                ? `[Table note] ${ADVENTURE_BEGINS_NOTE} ${openingSceneCue(logHoldsQuest)}`
+                ? adventureBeginsLine(prologue ? dmText(prologue.content) : "", logHoldsQuest)
                 : `[Table note] ${message.content}`
           : saidAloud(message.content) || message.content.startsWith("(ooc)")
             ? `[${name}] ${message.content}`
@@ -2957,10 +3018,15 @@ export function buildDmMessages(
   // And a player who had to declare the same thing again. Not in a fight,
   // where the same attack each round is the game.
   const again = state.encounter ? [] : declaredAgain(history, (id) => sheetsById.get(id)?.name);
+  // And a habit that comes back in other words, when none of those had
+  // anything to say. Not in a fight, whose rounds are told alike and whose
+  // prompt has the rules to follow.
+  const habit = state.encounter || sameClosing || saidAgain || refrain ? "" : habitNote(history.filter(isNarration).map((message) => message.content), state.campaign.gameSettings?.tableLanguage ?? "english", speakersHere(state), stopWordsFor(state.campaign.gameSettings?.tableLanguage ?? "english"));
   const variety = [
     sameClosing ? closingVarietyNote(sameClosing) : "",
     saidAgain ? speechVarietyNote(saidAgain) : "",
     refrain ? phraseVarietyNote(refrain) : "",
+    habit,
     again.length ? declaredAgainNote(again) : "",
   ]
     .filter(Boolean)
@@ -3012,19 +3078,4 @@ export function buildDmMessages(
   };
   state.contextTrace.historyEvicted = fitted.dropped;
   return messages;
-}
-
-
-// A feat on the prompt: its name, the tag of what the server applies, the
-// feat ODM knows it as when a content pack's feat has the same rules, and
-// its rules text (ODM's own words, or the pack's) cut at a sentence near
-// 360 characters. The model used to see the name alone, and a Level Up or
-// Tome of Heroes feat meant nothing to it (issue #147).
-function featPromptLine(feat: string, ownerUserId: string | string[] | undefined, campaignId?: string): string {
-  const tag = featEngineTag(feat, campaignId);
-  const twin = featTwinOf(feat, campaignId);
-  const known = twin !== textKey(feat) ? ` (${twin.replace(/\b[a-z]/g, (letter) => letter.toUpperCase())}'s rules)` : "";
-  const text = (featFactsFor(feat, ownerUserId)?.desc ?? "").replace(/\s+/g, " ").trim();
-  const cut = text.length <= 360 ? text : `${text.slice(0, 360).replace(/\s+\S*$/, "")}...`;
-  return `${feat}${known}${tag ? ` ${tag}` : ""}${cut ? `: ${cut}` : ""}`;
 }

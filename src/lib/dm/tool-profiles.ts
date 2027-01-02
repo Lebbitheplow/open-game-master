@@ -402,7 +402,11 @@ export const COMPACT_OMITS: Record<string, string[]> = {
   // list: the 16K core had under ten tokens to spare when it came (a shop
   // turn's group no longer fitted beside it), and a pair fielded at the
   // console or by a larger model is told in GAME STATE all the same.
-  start_encounter: ["enemies[].mount", "enemies[].controlled"],
+  // And who stands outside a building with the foes (issue 1787): one left out
+  // of the fight is named in absent, which it keeps. And who opens a door to
+  // come in (issue 740): left unsaid, they are in the room and roll the same.
+  start_encounter: ["enemies[].mount", "enemies[].controlled", "building.outside", "behindDoor"],
+  run_prepared_encounter: ["behindDoor"],
   add_enemies: ["enemies[].mount", "enemies[].controlled"],
   // Where an enemy steps down from its mount (issue 1091): with neither, the
   // nearest open square beside it.
@@ -446,15 +450,63 @@ export function withoutPetFields<T extends ToolDefLike>(tool: T): T {
   return { ...tool, function: { ...tool.function, parameters: { ...schema, properties: Object.fromEntries(Object.entries(schema.properties).filter(([key]) => !omit.includes(key))) } } };
 }
 
+// Who is not where a fight breaks out, how far off it opens and on what ground:
+// read from the story by the app at a table where it can
+// (src/lib/dm/fight-placement.ts), which offers its narrator none of these. A
+// call that names one anyway is still read. Who lay in wait stays, though the
+// app reads that too: enemies the narrator has only now thought of springing on
+// the party are in no line of the story yet.
+export const PLACEMENT_FIELDS: Record<string, string[]> = {
+  start_encounter: ["absent", "behindDoor", "building.outside", "distanceFeet", "scene"],
+  run_prepared_encounter: ["absent", "behindDoor", "building.outside", "distanceFeet", "scene"],
+};
+
+// The building's words, where they would speak of the fields left out above.
+const BUILDING_ALONE: Record<string, string> = {
+  start_encounter: "Party inside a building, enemies outside on enemySide. A besieged house, a barricaded inn: the door faces them, and the result says how far off they stand.",
+};
+
+// `tool` as a table whose app places people is offered it.
+export function withoutPlacementFields<T extends ToolDefLike>(tool: T): T {
+  const omit = PLACEMENT_FIELDS[tool.function.name];
+  if (!omit) {
+    return tool;
+  }
+  const parameters = withoutFields(omit, tool.function.parameters) as { properties?: Record<string, object> } | undefined;
+  const words = BUILDING_ALONE[tool.function.name];
+  const building = parameters?.properties?.building;
+  return {
+    ...tool,
+    function: { ...tool.function, parameters: words && building ? { ...parameters, properties: { ...parameters.properties, building: { ...building, description: words } } } : parameters },
+  };
+}
+
 function withoutOmitted(name: string, parameters: unknown): unknown {
-  const omit = COMPACT_OMITS[name];
-  const schema = parameters as { properties?: Record<string, unknown> } | undefined;
+  return withoutFields(COMPACT_OMITS[name], parameters);
+}
+
+function withoutFields(omit: readonly string[] | undefined, parameters: unknown): unknown {
+  const schema = parameters as { properties?: Record<string, unknown>; required?: string[] } | undefined;
   if (!omit || !schema?.properties) {
     return parameters;
   }
   const kept = Object.entries(schema.properties).filter(([key]) => !omit.includes(key));
-  // "list[].field" names a field of a list's entries.
-  return { ...schema, properties: Object.fromEntries(kept.map(([key, value]) => [key, withoutEntryFields(value, omit.flatMap((entry) => (entry.startsWith(`${key}[].`) ? [entry.slice(key.length + 3)] : [])))])) };
+  // "list[].field" names a field of a list's entries, "group.field" one of a
+  // group's own.
+  const under = (prefix: string) => omit.flatMap((entry) => (entry.startsWith(prefix) ? [entry.slice(prefix.length)] : []));
+  return {
+    ...schema,
+    properties: Object.fromEntries(kept.map(([key, value]) => [key, withoutGroupFields(withoutEntryFields(value, under(`${key}[].`)), under(`${key}.`))])),
+    ...(schema.required ? { required: schema.required.filter((key) => !omit.includes(key)) } : {}),
+  };
+}
+
+function withoutGroupFields(group: unknown, fields: string[]): unknown {
+  const schema = group as { properties?: Record<string, unknown> } | undefined;
+  if (!fields.length || !schema?.properties) {
+    return group;
+  }
+  return { ...schema, properties: Object.fromEntries(Object.entries(schema.properties).filter(([key]) => !fields.includes(key))) };
 }
 
 function withoutEntryFields(list: unknown, fields: string[]): unknown {

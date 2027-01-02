@@ -7,7 +7,7 @@
 
 import { petRef, petRefParts } from "@/lib/battlemap/pet-ref";
 import { randomUUID } from "node:crypto";
-import { actionUsed, effectUsed, namedUsed, saveSaid } from "@/lib/roll-parts";
+import { actionUsed, effectUsed, featureUsed, namedUsed, saveSaid } from "@/lib/roll-parts";
 import { cursedPart } from "@/lib/dm/creature-spell-hit";
 import { maskKeepsOut } from "@/lib/dm/genre-cc-a-drones";
 import { zoneRowFor } from "@/lib/battlemap/zones-spells";
@@ -63,6 +63,9 @@ export function aoeOnCharacters(input: {
   type?: string;
   spell?: string;
   reason?: string;
+  // The character's feature the area is (Piercing Arrow), by its stored
+  // name: the saves are said to be against it, and the harm is put down to it.
+  feature?: string;
   sheets: CharacterSheet[];
   sheetsById: Map<string, CharacterSheet>;
   // The cover each character has against the area's origin, for a DEX save.
@@ -109,7 +112,7 @@ export function aoeOnCharacters(input: {
       sheet,
       ability,
       input.dc,
-      saveSaid("vs", effectUsed("area")),
+      saveSaid("vs", input.feature ? featureUsed(input.feature) : effectUsed("area")),
       // What the save resists, so a trait keyed to it applies (a dwarf
       // against poison, a gnome against a spell); an enemy's spell names its
       // caster's type (Holy Nimbus).
@@ -181,7 +184,7 @@ export function aoeOnCharacters(input: {
     const hpBefore = getSheetById(sheet.id)?.currentHp ?? sheet.currentHp;
     const parts: DamagePart[] = cursed ? [...taken, cursed] : taken;
     const landing = parts.filter((entry) => entry.amount > 0);
-    const reason = (input.reason ?? "area effect").slice(0, 200);
+    const reason = (input.reason ?? input.feature ?? "area effect").slice(0, 200);
     // Two types are one wound, each meeting its own defences. Landed one type
     // at a time, the second was a hit at 0 hit points: a death-save failure no
     // blow earned, no massive damage where the whole would kill, and a second
@@ -291,7 +294,7 @@ export function aoeOnCharacters(input: {
     // is in the order, so the model names it) has its own row here, and was
     // struck a second time under its rider.
     const underneath = getMounts(campaign.id)[sheet.id]?.sheetId;
-    const ridden = underneath && pcTargets.some((target) => target.id === underneath) ? null : areaOnMount({ campaign, turn, rider: getSheetById(sheet.id) ?? sheet, ability, dc: input.dc, halfOnSave, total: partsTotal(blast), parts: blast, spell: Boolean(input.spell), magical: Boolean(enemyUse?.magical), reason, said: saveSaid("vs", input.reason !== undefined ? namedUsed(reason) : effectUsed("area")), sheets, sheetsById });
+    const ridden = underneath && pcTargets.some((target) => target.id === underneath) ? null : areaOnMount({ campaign, turn, rider: getSheetById(sheet.id) ?? sheet, ability, dc: input.dc, halfOnSave, total: partsTotal(blast), parts: blast, spell: Boolean(input.spell), magical: Boolean(enemyUse?.magical), reason, said: saveSaid("vs", input.feature ? featureUsed(input.feature) : input.reason !== undefined ? namedUsed(reason) : effectUsed("area")), sheets, sheetsById });
     if (ridden) {
       row.mount = ridden;
     }
@@ -319,7 +322,7 @@ export function aoeOnCharacters(input: {
       magical: Boolean(input.spell) || Boolean(enemyUse?.magical),
       // The area by the GM's own words for it, the spell it is, the
       // creature's use, or the engine's name for one nothing names.
-      said: saveSaid("vs", input.reason !== undefined ? namedUsed(input.reason.slice(0, 120)) : (input.spell ?? (enemyUse ? actionUsed({ name: enemyUse.name }) : effectUsed("the_area")))),
+      said: saveSaid("vs", input.feature ? featureUsed(input.feature) : input.reason !== undefined ? namedUsed(input.reason.slice(0, 120)) : (input.spell ?? (enemyUse ? actionUsed({ name: enemyUse.name }) : effectUsed("the_area")))),
       spell: input.spell,
       // What a failure lays, as on the character beside them.
       lays: {

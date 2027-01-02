@@ -32,8 +32,7 @@ import { hurtEnemy } from "@/lib/dm/spell-aura";
 import { swallowCoverBetween } from "@/lib/dm/swallow";
 import { unseenBecause, withinFeet } from "@/lib/dm/authored-saves";
 import { creatureTypeOf } from "@/lib/bestiary/creature-type";
-import { rollStorySaves } from "@/lib/dm/story-saves";
-import { storyRollLine } from "@/lib/dm/story-saves-logic";
+import { featureOnPeople } from "@/lib/dm/story-saves";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { trackedOpponent } from "@/lib/dm/tracked-opponent";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -58,6 +57,9 @@ export type CounterSave = {
   // one they can see.
   rangeFt?: number;
   sight?: boolean;
+  // The other way round: the creature must be able to see the holder (Terror
+  // of the Trade Winds: "enemies who see you save").
+  seesHolder?: boolean;
   // The creatures named must stand in one cone from the holder.
   cone?: boolean;
   // The creature types it takes ("humanoid" for Words of Terror).
@@ -93,8 +95,7 @@ export function resolveCounterSave(campaign: Campaign, sheet: CharacterSheet, sp
   if (!encounter) {
     const people = namedRefs(aim).filter((name) => trackedOpponent(campaign, name));
     if (people.length) {
-      const rolls = rollStorySaves(campaign, aim.turnId, people, { ability: spec.save, dc: spec.dc, from: featureUsed(spec.name), magical: Boolean(spec.magical), ...(spec.condition ? { condition: spec.condition } : {}) });
-      return { result: { ...numbers, applied: rolls.map((roll) => `${storyRollLine(roll, spec.save, {}, spec.condition ?? null)} The server rolled this; tell exactly this outcome.`) } };
+      return { result: { ...numbers, applied: featureOnPeople(campaign, aim.turnId, sheet, people, spec) } };
     }
     return { result: { ...numbers, applied: [`${spec.name}: there is no fight, so no creature on the board saves; the GM resolves it in the story on the creature the player names.`] } };
   }
@@ -126,6 +127,10 @@ export function resolveCounterSave(campaign: Campaign, sheet: CharacterSheet, sp
     const unseen = spec.sight ? unseenBecause(encounter.id, sheet, enemy) : null;
     if (unseen) {
       return { error: `${sheet.name} cannot see ${enemy.displayName} (${unseen}), and ${spec.name} takes a creature they can see. Nothing was spent.`, refused: "rules" };
+    }
+    const blind = spec.seesHolder ? unseenBecause(encounter.id, enemy, sheet) : null;
+    if (blind) {
+      return { error: `${enemy.displayName} cannot see ${sheet.name} (${blind}), and ${spec.name} takes creatures that see them. Nothing was spent.`, refused: "rules" };
     }
     if (spec.types && !spec.types.includes(creatureTypeOf(enemy.stats))) {
       return { error: `${enemy.displayName} is not ${spec.types.join(" or ")} (${creatureTypeOf(enemy.stats)}); ${spec.name} takes one. Nothing was spent.`, refused: "rules" };

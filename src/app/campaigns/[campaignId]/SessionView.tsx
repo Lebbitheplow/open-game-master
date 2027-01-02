@@ -30,6 +30,7 @@ import { openAddSession } from "@/app/campaigns/[campaignId]/session-upload-clie
 import { SessionRecapHost } from "@/app/campaigns/[campaignId]/SessionRecapReader";
 import { maySteerSessions } from "@/lib/dm/session-hold-logic";
 import { appConfirmWithCheck } from "@/components/ui/ConfirmDialog";
+import { isPrologue } from "@/lib/dm/ooc-question";
 import { mayResumeBreak } from "@/lib/dm/table-break-logic";
 import type { Speaker } from "@/lib/dm/speech";
 import type { MapLabel } from "@/lib/battlemap/scene";
@@ -86,6 +87,7 @@ import {
 } from "@/app/campaigns/[campaignId]/SessionTabs";
 import { browseWares, type MarketRequest } from "@/lib/dm/table-tabs";
 import { SessionChatColumn } from "@/app/campaigns/[campaignId]/SessionChatColumn";
+import { SoftKeyboardWatch } from "@/app/campaigns/[campaignId]/SoftKeyboardWatch";
 import { AddonViewSwitch, boardViewKey, useBoardView, useBoardViewOptions } from "@/app/campaigns/[campaignId]/AddonViewSwitch";
 import { AddonBoardView } from "@/app/campaigns/[campaignId]/AddonBoardView";
 import { SessionHeader } from "@/app/campaigns/[campaignId]/SessionHeader";
@@ -796,11 +798,11 @@ export function SessionView({
   );
   // The campaign's opening narration gets everyone's full attention: while
   // it plays for this user, do/say/lead input waits (OOC stays open).
-  const firstDmMessageId = messages.find((message) => message.authorType === "dm")?.id;
+  // The prologue before it counts as part of it.
+  const openingPassages = messages.filter((message) => message.authorType === "dm");
   const openingNarrationPlaying =
-    Boolean(firstDmMessageId) &&
-    narration.playingMessageId === firstDmMessageId &&
-    messages.filter((message) => message.authorType === "dm").length === 1;
+    openingPassages.some((message) => message.id === narration.playingMessageId) &&
+    openingPassages.filter((message) => !isPrologue(message)).length <= 1;
   const myName = actingSheet?.name ?? t("your character");
   const meId = me?.id ?? "";
   // Muted by the party lead: the server refuses the send, so the box says
@@ -1427,7 +1429,7 @@ export function SessionView({
   const fightStaged = boardStaged || sessionLayout;
   // The Hand lies on the staged board's lower edge (the slot below), and
   // the desk under it is the message box alone. An addon's own stage lays
-  // its session out itself, and a short window keeps the Hand's rail.
+  // its session out itself, and a very low window keeps the Hand's rail.
   const handOnBoard = boardStaged && !sessionLayout && handRoom;
   // On a phone the board is a tab of its own and the desk another, so a
   // player chose a card on one screen and its target on the next. While the
@@ -1552,6 +1554,7 @@ export function SessionView({
       data-addon-theme={sessionTheme ? "" : undefined}
       style={sessionTheme ? { "--session-surface": sessionTheme.surface, "--session-accent": sessionTheme.accent } as CSSProperties : undefined}>
       <ThemeOrnaments surface="table" />
+      <SoftKeyboardWatch />
       {/* The cinematic frame ("ODM World Concepts" 3b): the scene's painting
           behind everything, the party down the left, the turn order along
           the top, the last roll as a pill. CinematicParts.tsx. */}
@@ -1927,7 +1930,7 @@ export function SessionView({
           steersStory: caps.steersStory,
           leadReads: caps.secretStory || !campaign.gameSettings?.playUnspoiled,
           aiTable: campaign.gameSettings?.dmMode === "ai" || campaign.gameSettings?.dmMode === "steered",
-        })}
+        }, t)}
       />
       ) : null}
 

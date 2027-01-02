@@ -364,11 +364,14 @@ await test("A blow aimed at the ridden steed meets the steed's own defenses type
 });
 
 await test("A ridden steed stands in the water its rider stands in: a blow's fire on it is halved.", async () => {
-  const wet = OPEN().map((row, y) => (y === 3 ? `${row.slice(0, 3)}~${row.slice(4)}` : row));
+  // Water all around them: the one wet square in a dry field is no more than
+  // a puddle, and covers nobody.
+  const wet = OPEN().map((row, y) => (y <= 6 ? `${"~".repeat(8)}${row.slice(8)}` : row));
   const swim = await riddenSteed(wet);
   await giveAttacks(swim.world, swim.enemy, [{ name: "Flame Bite", toHit: 4, damage: "2d6", type: "fire" }]);
   swim.world.clearDice();
-  swim.world.dice(15, 4, 4);
+  // Two d20s: a bite without a swimming speed is at disadvantage under water.
+  swim.world.dice(15, 15, 4, 4);
   const flame = await swim.world.invoke("enemy_attack", { enemyId: swim.enemy.id, targetCharacterId: swim.paladin.id, targetMount: true });
   swim.world.clearDice();
   assert.equal(flame.ok, true, flame.error);
@@ -1019,6 +1022,26 @@ await test("A standing companion its holder has not made is named in GAME STATE 
   // A character with no such feature is owed nothing.
   const fighter = world.addHero({ class: "fighter", level: 5, maxHp: 44 });
   assert.doesNotMatch(describeSheet(world.sheet(fighter.id), "Ori"), /has none out yet/);
+  world.close();
+});
+
+// The steel defender is built out of a fight (src/lib/dm/summon-defender.ts),
+// and its card stayed open through one: every play was refused.
+await test("Steel Defender's card is shut while a fight is on, as use_resource refuses it there, and open out of one.", async () => {
+  const { deriveHand, FRESH_TURN } = await import("../src/lib/battlemap/hand.ts");
+  const { combatKit } = await import("./lib/enforce-combat.mjs");
+  const world = await openWorld();
+  const kit = await combatKit(world);
+  const smith = world.addHero({ class: "artificer", subclass: "Battle Smith", level: 3, maxHp: 24 });
+  const card = (table) => deriveHand(world.sheet(smith.id), { ...FRESH_TURN, table }, {}).find((entry) => entry.intent.card === "feature" && entry.intent.resourceId === "Steel Defender");
+  assert.equal(card(null).disabled, null, `out of a fight: ${card(null).disabled}`);
+  await kit.fight(1, { heroFaces: { [smith.id]: 19 } });
+  kit.giveTurn(smith.id);
+  const fight = { round: 1, orderReady: true, acting: { id: smith.id, name: world.sheet(smith.id).name }, surprised: { acting: [], reacting: [] } };
+  assert.match(card(fight).disabled ?? "", /rebuilt after the fight/, "open in the middle of a fight");
+  assert.equal(card(fight).spent, false);
+  const refused = await world.invoke("use_resource", { characterId: smith.id, resource: "Steel Defender", reason: "test" });
+  assert.match(refused.error ?? "", /cannot be made in the middle of one/, JSON.stringify(refused));
   world.close();
 });
 

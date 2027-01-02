@@ -5,18 +5,18 @@ import { InfoButton } from "@/components/ui/InfoDialog";
 import { cn } from "@/lib/cn";
 import { describeSkill } from "@/lib/help";
 import { subclassBlurb } from "@/lib/srd/features";
-import { authoredFeatDesc, featAbilityIncrease } from "@/lib/srd/feat-effects";
-import { featGrantSpec, type FeatChoices, type FeatPicks } from "@/lib/srd/feat-grants";
-import { grantsForHeldTraining, subclassGrants } from "@/lib/srd/subclass-training";
+import { authoredFeatDesc } from "@/lib/srd/feat-effects";
+import { featGrantSpec, type FeatPicks } from "@/lib/srd/feat-grants";
 import { textKey } from "@/lib/language/text-logic";
-import { featChoice, withFeatChoice, type AsiChoice } from "@/lib/schemas/sheet";
-import type { OwedPicks, SeatPicks } from "@/lib/characters/seat-picks";
-import { useLocale, useT } from "@/lib/locale";
+import { featChoice, withFeatChoice } from "@/lib/schemas/sheet";
+import type { OwedPicks } from "@/lib/characters/seat-picks";
+import { useLocale, useT, useTp } from "@/lib/locale";
 import { skillLabel } from "@/lib/srd";
 import { expertiseOptionsAfter } from "@/lib/srd/owed-picks-logic";
 import AsiFeatEditor from "@/app/characters/builder/AsiFeatEditor";
 import FeatChoicesFields from "@/app/characters/builder/FeatChoicesFields";
 import { useFeatDescs } from "@/app/characters/builder/useFeatDescs";
+import { trainingFor, type PicksDraft } from "./owed-picks-draft";
 
 // The confirm sheet's pickers for the choices a hero owes as it sits down
 // (JoinConfirmDialog.tsx, src/lib/characters/seat-picks.ts): the subclass
@@ -26,17 +26,6 @@ import { useFeatDescs } from "@/app/characters/builder/useFeatDescs";
 // improvement editor and the picks a feat or a subclass leaves open. Every
 // pick may be left; what is left stays owed for the first level-up.
 
-export type PicksDraft = {
-  subclasses: Record<string, string>;
-  asiChoices: Array<AsiChoice | null>;
-  featChoices: FeatChoices;
-  skills: string[];
-  expertise: string[];
-};
-
-export const EMPTY_DRAFT: PicksDraft = { subclasses: {}, asiChoices: [], featChoices: {}, skills: [], expertise: [] };
-
-
 // The pressable itself is the whole chip, a finger-sized target with a focus
 // ring of its own; a skill's ⓘ sits beside it, never inside it.
 const chip = (picked: boolean) =>
@@ -44,55 +33,6 @@ const chip = (picked: boolean) =>
     "inline-flex min-h-11 items-center rounded-full border px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/70",
     picked ? "border-amber-600 bg-stone-900 text-amber-100" : "border-stone-700 hover:border-amber-800 hover:bg-stone-900",
   );
-
-// The training a subclass picked here brings at the class's level (a Lore
-// bard's three skills), which the server asks to be named in full.
-function trainingFor(owed: OwedPicks, draft: PicksDraft) {
-  return owed.subclasses.flatMap((entry) => {
-    const chosen = draft.subclasses[entry.classId];
-    return chosen
-      ? grantsForHeldTraining(subclassGrants([{ id: entry.classId, subclass: chosen, level: entry.classLevel }]), owed.known)
-      : [];
-  });
-}
-
-// What the draft sends: the picks made, nothing for what was left. A
-// half-feat with a choice of score raises the first it offers when the
-// player left the choice, as the level-up dialog sends it.
-export function picksFromDraft(owed: OwedPicks | null, draft: PicksDraft, featDescOf: (name: string) => string): SeatPicks | null {
-  if (!owed) {
-    return null;
-  }
-  const subclasses = Object.fromEntries(Object.entries(draft.subclasses).filter(([, name]) => name));
-  const asiChoices = draft.asiChoices.flatMap((choice) => {
-    if (!choice) {
-      return [];
-    }
-    if (choice.mode !== "feat" || choice.ability) {
-      return [choice];
-    }
-    const from = featAbilityIncrease(choice.feat, featDescOf(choice.feat))?.from ?? [];
-    return [from.length > 1 ? { ...choice, ability: from[0] } : choice];
-  });
-  const named = [
-    ...asiChoices.flatMap((choice) => (choice.mode === "feat" ? [choice.feat] : [])),
-    ...trainingFor(owed, draft).map((grant) => grant.name),
-  ];
-  const featChoices = Object.fromEntries(
-    named.flatMap((name) => {
-      const picks = featChoice(draft.featChoices, name);
-      return picks ? [[name, picks] as const] : [];
-    }),
-  );
-  const picks: SeatPicks = {
-    ...(Object.keys(subclasses).length ? { subclasses } : {}),
-    ...(asiChoices.length ? { asiChoices } : {}),
-    ...(Object.keys(featChoices).length ? { featChoices } : {}),
-    ...(draft.skills.length ? { skills: draft.skills } : {}),
-    ...(draft.expertise.length ? { expertise: draft.expertise } : {}),
-  };
-  return Object.keys(picks).length ? picks : null;
-}
 
 export function useFeatDescOf(draft: PicksDraft) {
   const feats = draft.asiChoices.flatMap((choice) => (choice?.mode === "feat" ? [choice.feat] : []));
@@ -114,6 +54,7 @@ export function OwedPicksFields({
   featDescOf: (name: string) => string;
 }) {
   const t = useT();
+  const tp = useTp();
   const locale = useLocale();
   const training = useMemo(() => trainingFor(owed, draft), [owed, draft]);
   const setFeatPicks = (feat: string, picks: FeatPicks) =>
@@ -145,7 +86,7 @@ export function OwedPicksFields({
       {owed.subclasses.map((entry) => (
         <fieldset key={entry.classId} className="space-y-1.5" data-owed-subclass={entry.classId}>
           <legend className="text-stone-200">
-            {entry.className} subclass <span className="text-xs text-stone-400">(due at {entry.className} level {entry.dueAt})</span>
+            {t("{class} subclass", { class: entry.className })} <span className="text-xs text-stone-400">{t("(due at {class} level {level})", { class: entry.className, level: entry.dueAt })}</span>
           </legend>
           <div className="max-h-56 space-y-1.5 overflow-y-auto pr-1">
             {entry.options.map((option) => {
@@ -187,7 +128,7 @@ export function OwedPicksFields({
       {owed.skills.count ? (
         <fieldset className="space-y-1.5" data-owed-skills>
           <legend className="text-stone-200">
-            Class skills: pick {owed.skills.count}
+            {t("Class skills: pick {count}", { count: owed.skills.count })}
           </legend>
           <div className="flex flex-wrap gap-1.5">
             {owed.skills.options.map((id) => {
@@ -208,7 +149,7 @@ export function OwedPicksFields({
       {owed.asi ? (
         <div className="space-y-1.5" data-owed-asi>
           <p className="text-stone-200">
-            {owed.asi === 1 ? "An Ability Score Improvement" : `${owed.asi} Ability Score Improvements`}: two points, or a feat, each.
+            {tp("An Ability Score Improvement: two points, or a feat, each.", "{count} Ability Score Improvements: two points, or a feat, each.", { count: owed.asi })}
           </p>
           <AsiFeatEditor
             slotLevels={owed.asiLevels}
@@ -227,7 +168,7 @@ export function OwedPicksFields({
       {owed.expertise.count ? (
         <fieldset className="space-y-1.5" data-owed-expertise>
           <legend className="text-stone-200">
-            Expertise: pick {owed.expertise.count} of {name}&apos;s skills to double their proficiency bonus in
+            {t("Expertise: pick {count} of {name}'s skills to double their proficiency bonus in", { count: owed.expertise.count, name })}
           </legend>
           <div className="flex flex-wrap gap-1.5">
             {expertiseOptions.map((id) => {

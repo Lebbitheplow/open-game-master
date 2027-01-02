@@ -2,11 +2,13 @@
 
 import { Check, Loader2, X } from "lucide-react";
 import { useState } from "react";
+import { AmbienceSongs } from "@/app/admin/AmbienceSongs";
 import { useAmbienceInstall, type AmbienceCounts } from "@/app/admin/useAmbienceInstall";
 import { PageSection } from "@/components/PageShell";
 import { ui } from "@/lib/ui";
 import { useT, useTp } from "@/lib/locale";
 import type { MessageKey } from "@/lib/messages-logic";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
 // The sound library in the admin panel: how much of the catalog has audio,
 // one button that installs the release's sound pack, and a rescan for files
@@ -32,6 +34,8 @@ export function AmbienceLibraryCard() {
   const tp = useTp();
   const { status, error, installing, percent, install, rescan } = useAmbienceInstall();
   const [url, setUrl] = useState("");
+  const [rescans, setRescans] = useState(0);
+  const offersSongs = hostOffers(useCapabilities(), "librarySongs");
 
   const total = status ? LAYER.reduce((sum, layer) => sum + status.counts[layer.key].total, 0) : 0;
   const have = status ? LAYER.reduce((sum, layer) => sum + status.counts[layer.key].installed, 0) : 0;
@@ -41,7 +45,7 @@ export function AmbienceLibraryCard() {
       id="admin-ambience"
       heading={t("Sound library")}
       glyph="tab-ambience"
-      intro={t("The rooms, music and one-shot sounds every table can play: public-domain and Creative Commons recordings, credited on the licenses page. A server set up from the source has the library already; the desktop and phone apps leave it out to stay small, and one tap here downloads it (about 75 MB, kept across updates). The server can fetch more (docs/configuration.md).")}
+      intro={t("The rooms, music and one-shot sounds every table can play: public-domain and Creative Commons recordings, credited on the licenses page. A server set up from the source has the library already; the desktop and phone apps leave it out to stay small, and one tap here downloads it (about 97 MB, kept across updates). The server can fetch more (docs/configuration.md).")}
     >
       <div className="space-y-4">
         {status ? (
@@ -85,7 +89,7 @@ export function AmbienceLibraryCard() {
                   ? t("Install a sound pack")
                   : t("Download the sound library")}
           </button>
-          <button type="button" onClick={rescan} disabled={!status || installing} className={ui.btnSecondary}>
+          <button type="button" onClick={() => void rescan().then(() => setRescans((count) => count + 1))} disabled={!status || installing} className={ui.btnSecondary}>
             {t("Rescan the folder")}
           </button>
           {status?.status === "ready" && status.result ? (
@@ -122,6 +126,7 @@ export function AmbienceLibraryCard() {
           {t("Tracks dropped into public/ambience by hand show up after a rescan (tavern.mp3, or tavern-2.mp3 for a second take). On the server, npm run fetch-ambience resolves the library from OpenGameArt, Kevin MacLeod's catalogue, Wikimedia Commons, Freesound and the Internet Archive.")}
         </p>
         {error ? <p className="text-sm text-red-300">{error}</p> : null}
+        {offersSongs && have ? <AmbienceSongs version={`${rescans}:${status?.status}`} /> : null}
       </div>
     </PageSection>
   );

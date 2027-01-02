@@ -339,7 +339,7 @@ await test("The narrator is told what moved, which tool makes each real, and tha
   assert.match(prompt, /Jason gains soot-stained ledger \("presses a ledger into your hands"\)/);
   assert.match(prompt, /Jason loses 2 Rations \(1 day\)/);
   assert.match(prompt, /grant_item for a thing gained/);
-  assert.match(prompt, /If nothing changed hands .* call no tool and give the same narration again/);
+  assert.match(prompt, /If nothing changed hands .* call no tool and tell the moment again so that it says so/);
   assert.match(logic.itemNote([claim({ change: "gains", item: "soot-stained ledger", carried: undefined })]), /make it real now with grant_item; if it did not/);
 });
 
@@ -489,14 +489,64 @@ await test("A thing the world hands a hero in prose alone sends the narrator bac
   model.script([
     reply({ text: pressed }),
     reply({ calls: [call("grant_item", { characterId: jason.id, items: [{ item: "Soot-stained Ledger", tags: [] }] })] }),
-    reply({ text: pressed.replace("charred", "burnt") }),
   ]);
   model.items([[gains], [gains], [gains]]);
   const message = await model.turn(world, "Are you alright here by yourself?", jason.id, jason.userId);
   assert.ok(asked().some((text) => /no tool moved this turn/.test(text) && /Jason gains soot-stained ledger/.test(text)), asked().join("\n---\n").slice(0, 800));
   assert.equal(pack("Soot-stained Ledger"), 1, "the ledger is in the pack");
-  assert.match(message?.content ?? "", /burnt at the edges/, "the moment is told again from the tool's result");
+  assert.match(message?.content ?? "", /charred at the edges/, "the first telling stands");
+  assert.equal(model.requests.length, 2, "booked, it is not told a second time");
   assert.equal(notes().length, 0);
+});
+
+// The best scene of the full epic run of 2027-01-01 (#9): sent back for one
+// strand of sea-rope nobody had granted, the narrator booked it and told only
+// the scene's last paragraph again.
+const RITE = [
+  "Fen does it quickly, as he said he would: the bowl's rim is swept clean, the spring water runs over his own hands, and the hook goes into the shallow water with Pim and Dorrit written on the rope above his fist.",
+  "The spring's flow stops for one breath, as if the shelf had inhaled, and comes back warmer, and up out of the channel's east end a single strand of old sea-rope drifts to his fingers.",
+  "Hedda's count says half an hour and she does not argue twice: she hauls Fen in on the rope, counts heads at the ledge, and they go back west along the run. Fen keeps the sea-rope strand in his pocket with his own name written beside it.",
+];
+const strand = { kind: "item", who: jason.id, change: "gains", item: "sea-rope strand", quote: "Fen keeps the sea-rope strand in his pocket" };
+const grantStrand = (more = {}) => call("grant_item", { characterId: jason.id, items: [{ item: "a strand of sea-rope fibre", tags: [], ...more }] });
+
+await test("A scene sent back only for a grant stands whole once it is made: what is written beside the call is not told after it, and no call tells it again.", async () => {
+  fresh();
+  model.script([reply({ text: RITE.join("\n\n") }), reply({ text: `Done. ${RITE[2]}`, calls: [grantStrand()] }), reply({ text: RITE[2] })]);
+  model.items([[strand], [strand], [strand]]);
+  const message = await model.turn(world, "I wash the bowl, and ask the water after my sisters.", jason.id, jason.userId);
+  assert.equal(model.requests.length, 2);
+  assert.match(asked().find((text) => /no tool moved this turn/.test(text)) ?? "", /table keeps your narration as it is.*write nothing beside the calls/);
+  for (const paragraph of RITE) {
+    assert.equal((message?.content ?? "").split(paragraph).length, 2, `told once: ${paragraph.slice(0, 50)}`);
+  }
+  assert.doesNotMatch(message?.content ?? "", /Done\./);
+  assert.equal(pack("a strand of sea-rope fibre"), 1);
+});
+
+await test("A grant refused for a slip in the call is sent again while the scene stands; one the rules refuse takes the scene back, to be told without it.", async () => {
+  fresh();
+  const scene = "The bowl fills a second time, slower, and gives up one more thread of the rope. Jason winds it round his thumb and keeps it there.";
+  const thread = { ...strand, item: "thread of rope", quote: "Jason winds it round his thumb and keeps it there" };
+  model.script([reply({ text: scene }), reply({ calls: [call("grant_item", { characterId: "nobody-here", items: [{ item: "a strand of sea-rope fibre", tags: [] }] })] }), reply({ calls: [grantStrand()] })]);
+  model.items([[thread], [thread], [thread]]);
+  const message = await model.turn(world, "I wash the bowl once more.", jason.id, jason.userId);
+  assert.equal(model.requests.length, 3, "sent again, and told no second time");
+  assert.match(message?.content ?? "", /gives up one more thread of the rope/);
+  assert.equal(pack("a strand of sea-rope fibre"), 1);
+  fresh();
+  const pays = { kind: "item", who: jason.id, change: "gives", item: "500 gp", quote: "Jason counts out five hundred gold for the boat" };
+  model.script([
+    reply({ text: `Jason counts out five hundred gold for the boat.${LONG}` }),
+    reply({ calls: [call("modify_gold", { characterId: jason.id, delta: -500, reason: "the boat" })] }),
+    reply({ text: `The boatwright names five hundred, and Jason's purse is nowhere near it.${LONG}` }),
+  ]);
+  model.items([[pays], [], []]);
+  const short = await model.turn(world, "I pay the boatwright five hundred gold for the boat.", jason.id, jason.userId);
+  assert.match(short?.content ?? "", /nowhere near it/);
+  assert.doesNotMatch(short?.content ?? "", /counts out five hundred/);
+  const told = model.requests.at(-1).messages.at(-1);
+  assert.match(JSON.stringify(model.requests.at(-1).messages.slice(-2)), /Your last telling is withdrawn/, JSON.stringify(told).slice(0, 200));
 });
 
 await test("A narrator that answers nothing changed hands keeps its story, nothing moves, and it reads a note next turn that the turn after clears.", async () => {
@@ -993,14 +1043,13 @@ await test("In a fight the exchange is read only when a player's own words name 
   // as used up, it is the narrator's to take.
   world.patch(jason.id, { equipment: [...world.sheet(jason.id).equipment, { name: "tide-relic", qty: 1 }] });
   kit.giveTurn(jason.id);
-  const before = model.itemRequests.length;
   const sunk = { kind: "item", who: jason.id, change: "loses", item: "tide-relic", said: false, quote: "the tide-relic sinks into the mark like a key into a lock, and the mark drinks it" };
   const sinks = `The word lands, and the tide-relic sinks into the mark like a key into a lock, and the mark drinks it.${LONG}`;
   model.script([reply({ text: sinks }), reply({ calls: [call("remove_item", { characterId: jason.id, item: "tide-relic", reason: "the mark drinks it" })] }), reply({ text: sinks.replace("drinks", "swallows") })]);
   model.items([[sunk], [sunk], [sunk]]);
   model.looks([true]);
   await model.turn(world, "I hold my ground beside the altar and shout the last line.", jason.id, jason.userId);
-  assert.ok(model.itemRequests.length > before, "a fight's narration that names a carried story item is read");
+  assert.ok(model.itemRequests.some((request) => JSON.stringify(request).includes("the tide-relic sinks into the mark")), "a fight's narration that names a carried story item is read");
   assert.equal(pack("tide-relic"), 0, "and the relic is out of the pack");
   await kit.endFight();
 });
@@ -1071,8 +1120,11 @@ await test("A connected agent program's narration is read the same way and told 
 
 // ---- a hand-off sent beside the roll that decides it (issue 1165) ----
 
+const rolls = await import("../src/lib/dm/roll-decides-logic.ts");
+const { stems } = await import("../src/lib/language/language.ts");
+
 await test("A thing or coin sent in the same reply as a check, a social roll or a charming beat is held; beside a deed, an attack or nothing it runs.", () => {
-  const held = (calls) => [...logic.handOffsBesideRolls(calls).keys()];
+  const held = (calls) => [...rolls.handOffsBesideRolls(calls).keys()];
   const remove = { name: "remove_item", args: { item: "roher Stahlblock" } };
   const gift = { name: "relationship_beat", args: { beat: "gift", subject: "Bram Quill" } };
   assert.deepEqual(held([gift, remove]), [1], "the issue's reply: the gift's Persuasion roll decides it");
@@ -1087,13 +1139,13 @@ await test("A thing or coin sent in the same reply as a check, a social roll or 
   assert.deepEqual(held([{ name: "relationship_beat", args: { beat: "helped" } }, remove]), [], "a deed rolls nothing");
   assert.deepEqual(held([{ name: "pc_attack", args: {} }, remove]), []);
   assert.deepEqual(held([remove]), []);
-  const [{ answer: error }] = logic.handOffsBesideRolls([gift, remove]).values();
+  const [{ answer: error }] = rolls.handOffsBesideRolls([gift, remove]).values();
   assert.equal(error.retry, true);
   assert.match(error.error, /^Nothing changed: remove_item was sent in the same reply as relationship_beat, whose result decides whether this happens/);
 });
 
 await test("A hand-off waits for its own hero's roll, and for a social roll with the person it names; another hero's shopping does not wait.", () => {
-  const held = (calls) => [...logic.handOffsBesideRolls(calls).entries()].map(([at, entry]) => [at, entry.rolls]);
+  const held = (calls) => [...rolls.handOffsBesideRolls(calls).entries()].map(([at, entry]) => [at, entry.rolls]);
   const asks = { name: "request_roll", args: { kind: "skill_check", skill: "persuasion", characterId: "sarnivax" } };
   const buys = (characterId) => ({ name: "purchase", args: { characterId, action: "buy", items: [{ item: "Potion of Healing" }], shop: "The Salt-Market Apothecary" } });
   assert.deepEqual(held([asks, buys("wren")]), [], "the run's reply: Wren's potion");
@@ -1104,6 +1156,24 @@ await test("A hand-off waits for its own hero's roll, and for a social roll with
   const key = (reason) => ({ name: "grant_item", args: { characterId: "wren", items: [{ item: "Iron key" }], reason } });
   assert.deepEqual(held([talks, key("Bram Quill hands Wren the gate key")]), [[1, [0]]]);
   assert.deepEqual(held([talks, key("found under the mat")]), []);
+});
+
+// The epic run of 2027-01-01, #41: the calls as they were sent.
+await test("A thing or coin waits only for a roll about it: not for Insight on the man who held it, a search of something else, or a stranger's first greeting.", () => {
+  // Read as the turn reads them: a hero's own name is no word in common.
+  const about = (text) => stems(text, "english").filter((stem) => stem !== "vesper");
+  const held = (calls) => [...rolls.handOffsBesideRolls(calls, { about }).entries()].map(([at, entry]) => [at, entry.rolls]);
+  const key = { name: "handle_item", args: { action: "pick_up", item: "blackened key", characterId: "vesper", reason: "Vesper takes the old key off the surrendered man's palm." } };
+  const check = (skill, reason) => ({ name: "request_roll", args: { kind: "skill_check", skill, characterId: "vesper", difficulty: "moderate", reason } });
+  assert.deepEqual(held([check("insight", "Vesper reads whether Mattis is telling the truth about the sealed channel"), key]), [], "what she reads in him moves no key");
+  assert.deepEqual(held([check("sleight_of_hand", "Vesper palms something while he talks"), key]), [[1, [0]]], "lifted by sleight of hand, it turns on the roll");
+  const share = (characterId) => ({ name: "modify_gold", args: { characterId, delta: 3, reason: "Vesper's share of the coin found on the fallen" } });
+  const coat = check("investigation", "Vesper searches the oilskin agent's coat, the captain's cabin, and opens locked and sealed things aboard the Grey Passage");
+  assert.deepEqual(held([coat, share("vesper")]), [], "coin already counted out does not hang on the coat");
+  assert.deepEqual(held([coat, { name: "grant_item", args: { characterId: "vesper", items: [{ item: "sealed orders" }], reason: "sewn into the agent's coat" } }]), [[1, [0]]], "what the coat hides does");
+  const greets = { name: "npc_reaction", args: { name: "The ferryman" } };
+  assert.deepEqual(held([greets, share("hedda"), share("fen"), share("vesper"), share("jory")]), []);
+  assert.deepEqual(held([{ name: "request_roll", args: { kind: "custom", expression: "1d100", reason: "which ship is in", characterId: "vesper" } }, share("vesper")]), [], "a bare die decides nothing on record");
 });
 
 // ---- a coin move sent beside a purchase (issue 1317) ----

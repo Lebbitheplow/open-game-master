@@ -1,3 +1,4 @@
+import { monsterEffectGlyph } from "@/lib/battlemap/ability-glyphs";
 import { signed, type HandCard, type MonsterAbilityUse, type MonsterMove } from "@/lib/battlemap/hand-core";
 import type { PublicEnemyAbility, PublicEnemyActions, PublicEnemyAttack } from "@/lib/dm/enemy-actions-view";
 import { BASE, cardKey, saveWord, type MonsterHandEnemy } from "@/lib/battlemap/monster-hand-parts";
@@ -6,7 +7,8 @@ import { lairCard, legendaryCard } from "@/lib/battlemap/monster-hand-legendary"
 export type { MonsterHandEnemy } from "@/lib/battlemap/monster-hand-parts";
 export { lairTitle } from "@/lib/battlemap/monster-hand-legendary";
 import { monsterAttackIcon } from "@/lib/battlemap/attack-art";
-import { translate } from "@/lib/messages-logic";
+import { enemyRefusalLine } from "@/lib/battlemap/enemy-refusal-words";
+import { translate, type Locale } from "@/lib/messages-logic";
 import { pluralOf } from "@/lib/messages-logic";
 import { conditionBlocksDash } from "@/lib/srd/condition-effect-queries";
 
@@ -57,6 +59,7 @@ function attackCard(t: Translator, enemy: MonsterHandEnemy, actions: PublicEnemy
     rules: [swingsLine(t, attack.swings), attack.spellAttack ? t("A spell attack.") : ""].filter(Boolean).join(" "),
     condition: attack.onHit ?? "",
     icon: monsterAttackIcon(enemy.name, attack.name, Boolean(attack.spellAttack)),
+    ...(attack.spellAttack ? { glyph: monsterEffectGlyph(attack.type, attack.onHit) } : {}),
     target: "enemy",
     toHit: attack.toHit,
     damage: attack.damage || null,
@@ -103,6 +106,7 @@ function abilityCard(t: Translator, enemy: MonsterHandEnemy, actions: PublicEnem
     rules,
     resource: ability.resource,
     condition: ability.condition ?? "",
+    glyph: monsterEffectGlyph(ability.damageType, ability.condition, true),
     icon: { kind: "action", key: "cast" },
     target: "enemy",
     toHit: null,
@@ -210,6 +214,9 @@ export function deriveMonsterHand(
     return [];
   }
   const legendary = options.legendaryCards ? actions.legendary : undefined;
+  // The engine's refusals arrive in its English: every card says them in the
+  // reader's words, on its face and to a screen reader, not only once pressed.
+  const locale = (t as { locale?: Locale }).locale ?? "en";
   return [
     ...actions.attacks.map((attack) => attackCard(t, enemy, actions, attack)),
     ...actions.abilities.map((ability) => abilityCard(t, enemy, actions, ability)),
@@ -219,7 +226,7 @@ export function deriveMonsterHand(
       : []),
     ...(options.legendaryCards ? (actions.lair ?? []).map((option) => lairCard(enemy, option, t)) : []),
     fleeCard(t, enemy),
-  ];
+  ].map((card) => (card.disabled ? { ...card, disabled: enemyRefusalLine(card.disabled, t, locale) } : card));
 }
 
 // Whether the card takes several targets at once (a breath weapon catches

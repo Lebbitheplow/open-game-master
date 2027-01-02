@@ -5,7 +5,7 @@ type Table = Record<string, ReadingRecord>;
 export type PublicationLoaders = Record<string, () => Promise<{ default: unknown }>>;
 
 // Each language owns its cache. A missing kind never loads another book.
-export function publicationReaders(loaders: PublicationLoaders) {
+export function publicationReaders(loaders: PublicationLoaders, options: { preserveMonsterData?: boolean } = {}) {
   const tables = new Map<string, Promise<Table>>();
   async function tableFor(kind: string): Promise<Table | null> {
     if (!Object.hasOwn(loaders, kind)) return null;
@@ -33,11 +33,13 @@ export function publicationReaders(loaders: PublicationLoaders) {
   }
 
   function answer<T>(kind: string, entry: T, table: Table, detail: boolean, mechanics = false): T {
-    const read = projectReading(entry, table, detail);
+    const read = projectReading(entry, table, detail, options.preserveMonsterData);
     // Builder lists also register rules from their data. Preserve those inputs;
     // their description readers consume the optional translation witnesses.
-    // Creatures keep v0.46.2's established desc projection.
-    return (!mechanics && kind === "monsters") || read === entry ? read : { ...read, data: (entry as { data?: unknown }).data };
+    // Older catalogs project creature descriptions directly. A full action
+    // translation must stay separate from the attack parser's input.
+    const projectCreature = !options.preserveMonsterData && !mechanics && kind === "monsters";
+    return projectCreature || read === entry ? read : { ...read, data: (entry as { data?: unknown }).data };
   }
 
   // Borrowed features keep their engine name/text. Only a source-qualified

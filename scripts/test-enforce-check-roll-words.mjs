@@ -335,7 +335,7 @@ await test("a shove and a grapple: the character's Athletics says the creature i
   kit.place(goblin.id, 5, 6);
   for (const [action, french, against, spanish, againstEs] of [
     ["shove", "pour bousculer", "test opposé à la bousculade", "para empujar a", "prueba enfrentada contra el empujón"],
-    ["grapple", "pour empoigner", "test opposé à l’empoignade", undefined, undefined],
+    ["grapple", "pour agripper", "test opposé à la lutte", undefined, undefined],
   ]) {
     turnOf(kit, aria);
     lay(kit, goblin, []);
@@ -432,7 +432,7 @@ await test("a shove and a grapple with a side thrown again by a Chronal Shift: t
     again: true,
     visibility: "public",
     turn: theirs.out.turnId,
-    french: "Goblin : test opposé à l’empoignade, relancé",
+    french: "Goblin : test opposé à la lutte, relancé",
   });
 });
 
@@ -458,7 +458,7 @@ await test("an escape from a creature's grapple: against the number its stat blo
     dc: 12,
     sheet: aria,
     turn: printed.out.turnId,
-    french: `Aria : ${skillFr(skill)} pour se libérer de l’empoignade de Goblin (DD 12) : ${skillFr(skill)}`,
+    french: `Aria : ${skillFr(skill)} pour se libérer de la lutte de Goblin (DD 12) : ${skillFr(skill)}`,
     spanish: "Aria: Athletics para zafarse del agarre de Goblin (CD 12): Athletics",
   });
   assert.equal(printed.made[0].detail, "Aria: athletics to escape Goblin's grapple (DC 12): athletics");
@@ -475,7 +475,7 @@ await test("an escape from a creature's grapple: against the number its stat blo
     who: asSheet(aria),
     sheet: aria,
     turn: contest.out.turnId,
-    french: `Aria : ${skillFr(skill)} pour se libérer de l’empoignade : ${skillFr(skill)}`,
+    french: `Aria : ${skillFr(skill)} pour se libérer de la lutte : ${skillFr(skill)}`,
   });
   holdsCheck(contest.made[1], {
     before: `${holderName}: Athletics to hold the grapple`,
@@ -484,7 +484,7 @@ await test("an escape from a creature's grapple: against the number its stat blo
     who: asEnemy(goblin),
     visibility: "public",
     turn: contest.out.turnId,
-    french: `Goblin : ${skillFr("athletics")} pour maintenir l’empoignade`,
+    french: `Goblin : ${skillFr("athletics")} pour maintenir la lutte`,
   });
 });
 
@@ -508,7 +508,7 @@ await test("an escape with a side thrown again by a Chronal Shift: the character
     again: true,
     sheet: aria,
     turn: mine.out.turnId,
-    french: `Aria : ${skillFr(skill)} pour se libérer de l’empoignade, relancé : ${skillFr(skill)}`,
+    french: `Aria : ${skillFr(skill)} pour se libérer de la lutte, relancé : ${skillFr(skill)}`,
   });
 
   turnOf(kit, aria);
@@ -523,7 +523,7 @@ await test("an escape with a side thrown again by a Chronal Shift: the character
     again: true,
     visibility: "public",
     turn: theirs.out.turnId,
-    french: `Goblin : ${skillFr("athletics")} pour maintenir l’empoignade, relancé`,
+    french: `Goblin : ${skillFr("athletics")} pour maintenir la lutte, relancé`,
   });
   assert.equal(theirs.made[2].detail, "Goblin: Athletics to hold the grapple, rolled again");
 });
@@ -546,7 +546,7 @@ await test("a character holding another character, and a creature's own escape f
     who: asSheet(borin),
     sheet: borin,
     turn: friendly.out.turnId,
-    french: `Borin : ${skillFr("athletics")} pour maintenir l’empoignade : ${skillFr("athletics")}`,
+    french: `Borin : ${skillFr("athletics")} pour maintenir la lutte : ${skillFr("athletics")}`,
   });
 
   // The creature a character holds tries to get away on its own turn: its
@@ -563,7 +563,7 @@ await test("a character holding another character, and a creature's own escape f
     who: asEnemy(wolf),
     visibility: "public",
     turn: its.out.turnId,
-    french: "Wolf : se libérer de l’empoignade",
+    french: "Wolf : se libérer de la lutte",
   });
   holdsCheck(its.made[1], {
     before: viaHelper(`${holder.name}: Athletics to hold the grapple`, "athletics"),
@@ -572,7 +572,7 @@ await test("a character holding another character, and a creature's own escape f
     who: asSheet(aria),
     sheet: aria,
     turn: its.out.turnId,
-    french: `Aria : ${skillFr("athletics")} pour maintenir l’empoignade : ${skillFr("athletics")}`,
+    french: `Aria : ${skillFr("athletics")} pour maintenir la lutte : ${skillFr("athletics")}`,
   });
 });
 
@@ -826,7 +826,7 @@ await test("a net: the Strength check that breaks it names its roller in front, 
   assert.equal(its.made[0].detail, "Goblin: STR check to break free of the net");
 });
 
-await test("a trap's hold: the check that breaks it says the trap by the name its rolls carry, shown as written in French too; a character's is on their sheet, a creature's on the GM's dice, and a character fighting the party makes it as the character they are, on their sheet and for the table", async () => {
+await test("a trap's hold: the check that breaks it says the trap by the name its rolls carry, which a French table reads \"Filet suspendu\"; a character's is on their sheet, a creature's on the GM's dice, and a character fighting the party makes it as the character they are, on their sheet and for the table", async () => {
   const { world, kit, heroes: [aria, aldric], foes: { Goblin: goblin } } = await table([fighter("Aria"), fighter("Aldric")], [{ name: "Goblin" }]);
   kit.place(aria.id, 5, 5);
   kit.place(goblin.id, 5, 7);
@@ -847,7 +847,7 @@ await test("a trap's hold: the check that breaks it says the trap by the name it
     who: asSheet(aria),
     sheet: aria,
     turn: own.out.turnId,
-    french: `Aria : test de ${codeFr("str")} pour se libérer de Falling Net : ${codeFr("str")}`,
+    french: `Aria : test de ${codeFr("str")} pour se libérer de Filet suspendu : ${codeFr("str")}`,
   });
 
   lay(kit, goblin, ...caught);
@@ -859,7 +859,7 @@ await test("a trap's hold: the check that breaks it says the trap by the name it
     before: `${goblin.displayName}: ${hold.ability.toUpperCase()} check to break free of the ${hold.trap}`,
     who: asEnemy(goblin),
     turn: its.out.turnId,
-    french: `Goblin : test de ${codeFr("str")} pour se libérer de Falling Net`,
+    french: `Goblin : test de ${codeFr("str")} pour se libérer de Filet suspendu`,
   });
 
   // A character turned against the party, caught in the same net. No tool
@@ -879,7 +879,7 @@ await test("a trap's hold: the check that breaks it says the trap by the name it
     who: asSheet(aldric),
     sheet: aldric,
     turn: turn.id,
-    french: `Aldric : test de ${codeFr("str")} pour se libérer de Falling Net : ${codeFr("str")}`,
+    french: `Aldric : test de ${codeFr("str")} pour se libérer de Filet suspendu : ${codeFr("str")}`,
   });
   assert.equal(theirs.made[0].detail, "Aldric: STR check to break free of the Falling Net: str");
 });
@@ -1336,7 +1336,7 @@ await test("a creature the GM keeps off the board that a character shoves, or wh
   const shown = sent(escaped.made[0]);
   assert.equal(shown.detail, "Aria: athletics to escape someone unseen's grapple (DC 12): athletics");
   assert.deepEqual(shown.parts.check, { say: "escape_from", of: { kind: "unseen" }, who: asSheet(aria), dc: 12, tail: true });
-  assert.equal(rollCardLabel(fr, shown, aria.name), "Aria · Test de compétence (Athlétisme pour se libérer de l’empoignade de quelqu’un hors de vue (DD 12) : Athlétisme)");
+  assert.equal(rollCardLabel(fr, shown, aria.name), "Aria · Test de compétence (Athlétisme pour se libérer de la lutte de quelqu’un hors de vue (DD 12) : Athlétisme)");
   assert.equal(leaks(shown), false, "the escape names the hidden creature");
 
   // The captain, whom the table sees, is still the captain: the bandit's

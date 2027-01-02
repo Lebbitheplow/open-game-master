@@ -558,6 +558,19 @@ export function releaseHarnessConversation(conversation: object) {
   state().byConversation.get(conversation)?.close();
 }
 
+// A table plays one turn at a time, so a program that has answered and still
+// holds a slot when that table's next turn starts was left behind by a caller
+// that never released it. It is closed here rather than waited on; were its
+// conversation asked again after all, the program is started anew on it.
+function closeFinishedTurns(campaignId: string) {
+  for (const session of [...state().byToken.values()]) {
+    if (session.isTurn && session.campaignId === campaignId && session.idle && !session.closed) {
+      console.warn("[harness] closed a finished program that still held a turn slot");
+      session.close();
+    }
+  }
+}
+
 // A later ask continues a live session when its messages begin with exactly
 // the messages that session has already seen: the same array grown in place
 // (the DM loop) or a copy with more appended (Ask's second hop).
@@ -720,6 +733,9 @@ async function startSession(
   }
   const { config, binary, cwd, env, model, speed, adapter } = prepared;
   const kind = context.turn ? "turn" : "other";
+  if (context.turn && context.campaignId) {
+    closeFinishedTurns(context.campaignId);
+  }
   if (!(await acquireSlot(kind, config.maxConcurrent, timeoutMs))) {
     removeRunDir(cwd);
     return { error: harnessError("Every agent slot is busy with other tables; try again in a moment.", "timeout") };

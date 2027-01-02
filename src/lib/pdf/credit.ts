@@ -8,7 +8,9 @@ import { CREDIT_LINE, OGM_SITE } from "@/lib/share/caption-logic";
 
 export const PDF_CREDIT_TEXT = "Made with Open Game Master · opengamemaster.com";
 
-export function addPdfCredit(doc: PDFDocument, font: PDFFont, options: { size?: number; y?: number } = {}): void {
+// `from`: the first page that carries it, for a book whose cover names the
+// maker itself.
+export function addPdfCredit(doc: PDFDocument, font: PDFFont, options: { size?: number; y?: number; from?: number } = {}): void {
   const size = options.size ?? 7;
   const y = options.y ?? 9;
   // Helvetica (WinAnsi) has the middle dot; a font without it would throw,
@@ -21,7 +23,7 @@ export function addPdfCredit(doc: PDFDocument, font: PDFFont, options: { size?: 
   }
   doc.setCreator("Open Game Master");
   doc.setProducer("Open Game Master");
-  for (const page of doc.getPages()) {
+  for (const page of doc.getPages().slice(options.from ?? 0)) {
     const { width } = page.getSize();
     const textWidth = font.widthOfTextAtSize(text, size);
     const x = (width - textWidth) / 2;

@@ -1,4 +1,5 @@
 import { recordRoll } from "@/lib/dm/roll-record";
+import { playMoment } from "@/lib/dm/table-sounds";
 import { checkParts, checkSaid, namedUsed, saidCheckParts, sheetTarget } from "@/lib/roll-parts";
 import { z } from "zod";
 import { sellsAtFullValue } from "@/lib/dm/genre-cc-a-fixer";
@@ -559,6 +560,7 @@ export function handleBuyItem(campaign: Campaign, rawArguments: string, at: Trad
   publishSheet(campaign, sheet.id);
   publishShops(campaign.id);
   publishEphemeral(campaign.id, "coins", { characterId: sheet.id, direction: "out", amountCp: total, at: Date.now() });
+  playMoment(campaign, "coin");
   if (at.atCounter) {
     announceTrade(campaign, `${sheet.name} buys ${line.itemName}${args.qty > 1 ? ` x${args.qty}` : ""} at ${shop.name} for ${formatPrice(total)}.`);
   }
@@ -673,6 +675,7 @@ export function handleSellItem(campaign: Campaign, rawArguments: string, at: Tra
   publishSheet(campaign, sheet.id);
   publishShops(campaign.id);
   publishEphemeral(campaign.id, "coins", { characterId: sheet.id, direction: "in", amountCp: total, at: Date.now() });
+  playMoment(campaign, "coin");
   if (at.atCounter) {
     announceTrade(campaign, `${sheet.name} sells ${carried}${removal.removed > 1 ? ` x${removal.removed}` : ""} at ${shop.name} for ${formatPrice(total)}.`);
   }

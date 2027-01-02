@@ -219,7 +219,6 @@ export async function restartIce(peer: VoicePeer, transportId: string) {
 }
 
 export async function produceAudio(
-  campaignId: string,
   peer: VoicePeer,
   transportId: string,
   rtpParameters: RtpParameters,
@@ -233,19 +232,6 @@ export async function produceAudio(
   }
   const producer = await peer.sendTransport.produce({ kind: "audio", rtpParameters });
   peer.producer = producer;
-  // Register with the room's speaker detection, and remember whose producer
-  // this is so a dominantspeaker event can name a person.
-  const room = getRoom(campaignId);
-  if (room) {
-    room.producerOwners.set(producer.id, peer.userId);
-    producer.on("@close", () => {
-      room.producerOwners.delete(producer.id);
-    });
-    if (room.speakerObserver) {
-      // Never fatal: losing the indicator is better than losing the voice.
-      await room.speakerObserver.addProducer({ producerId: producer.id }).catch(() => {});
-    }
-  }
   // Honour a mute chosen before the mic finished publishing, which is easy to
   // hit because the browser's permission prompt can outlast the click. Also
   // catches somebody who joined while the DM was holding the floor.

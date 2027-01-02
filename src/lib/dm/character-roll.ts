@@ -29,15 +29,17 @@ import type { Campaign } from "@/lib/db/campaigns";
 import type { RollKind, RollVisibility, StoredRoll } from "@/lib/db/rolls";
 import { getSheetById } from "@/lib/db/sheets";
 import { parkReasonFor } from "@/lib/dice/held-rolls";
-import { afterAttackOptions, afterRollOptions, gmSituationalOptions, type AfterRollOption } from "@/lib/dm/after-roll-logic";
+import { afterAttackOptions, afterRollOptions, gmSituationalOptions, luckRodeThrow, type AfterRollOption } from "@/lib/dm/after-roll-logic";
 import { afterRollRow } from "@/lib/dm/after-roll-table";
-import { allyChoicesFor, reactionFreeFor, rollsCanWait } from "@/lib/dm/after-roll";
+import { allyChoicesFor, rollsCanWait } from "@/lib/dm/after-roll";
 import { gmOf, gmSettles } from "@/lib/dm/situational-auto";
 import { afterRollDeadline } from "@/lib/dm/after-roll-timer";
-import { heldDieWaits, settleHeldDie } from "@/lib/dm/forced-save";
+import { heldDieWaits, settleAttackDie, settleHeldDie } from "@/lib/dm/forced-save";
+import { settleRows } from "@/lib/dm/after-roll-settle";
 import { foretoldLeft } from "@/lib/dm/foretold-logic";
 import { inHeldCall, parkHeldCall, takeDecided, tapeMark } from "@/lib/dm/held-call";
-import { noteShift, shiftArmedFor, takeSaveHelp, takeShift } from "@/lib/dm/chronal-shift";
+import { settleAllyHelp } from "@/lib/dm/ally-settle";
+import { canReactNow, noteShift, shiftArmedFor, takeSaveHelp, takeShift } from "@/lib/dm/chronal-shift";
 import { takeFate } from "@/lib/dm/fate-turn";
 import { takeLineage } from "@/lib/dm/lineage-watch";
 import { tranceFloored } from "@/lib/dm/ar-ws-trance-floor";
@@ -108,7 +110,7 @@ function seatParks(campaign: Campaign, sheet: CharacterSheet, kind: string): "re
 type SaidRoll = Omit<CharacterRoll, "parts"> & { detail: string; parts?: RollParts };
 
 function choicesFor(campaign: Campaign, sheet: CharacterSheet, roll: SaidRoll, outcome: RollResult): AfterRollOption[] {
-  const reactionFree = reactionFreeFor(campaign.id, sheet.id);
+  const reactionFree = canReactNow(campaign.id, sheet);
   if (roll.attack) {
     const critRange = roll.attack.critRange ?? 20;
     // A hit's choices (Touch of Death, Combat Inspiration, Violent
@@ -182,9 +184,47 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
   // tranceResolved leaves those kinds alone.
   const said: SaidRoll = { ...asked, detail: rollSentence(asked) };
   const roll = said.kind === "damage" || said.kind === "custom" ? said : { ...said, expression: tranceFloored(sheet, said.expression) };
+  // What a roll that waits for nobody takes once its dice are seen: a held
+  // die where it carries the roll, then a fail-turning feature of a seat with
+  // no card (after-roll-settle.ts), on an attack as on a check or a save.
+  const settle = (outcome: RollResult): RollResult => {
+    if (roll.attack) {
+      // A player's own miss is their card's to turn, the die they hold too.
+      if (rollsCanWait(sheet)) return outcome;
+      const { ac, critRange = 20 } = roll.attack;
+      return settleRows(campaign, sheet, settleAttackDie(campaign.id, sheet, outcome, ac), { kind: "attack", ac, critRange, advantage: roll.advantage });
+    }
+    if (roll.settle) {
+      return roll.settle(outcome);
+    }
+    // A site that settles the held die says false for a mote's, which burst at
+    // the throw; the features are asked about all the same.
+    return roll.settleHeldDie !== undefined && typeof roll.dc === "number"
+      ? settleRows(campaign, sheet, roll.settleHeldDie && heldDieWaits(sheet, roll.dc) ? settleHeldDie(campaign.id, sheet.id, outcome, roll.dc) : outcome, { kind: roll.kind, dc: roll.dc, check: { skill: roll.kind === "skill_check" ? rollSkill(inFlight(roll)) : null, tool: roll.tool }, save: savedWith(roll), luckRode: luckRodeThrow(roll.expression, roll.advantage ?? "none") })
+      : outcome;
+  };
+  // Last, where the roll lands and still fails: one seat with no card may
+  // help it (ally-settle.ts), after the roller's own and a player's card.
+  const helped = (outcome: RollResult): RollResult => {
+    if (roll.attack) {
+      return settleAllyHelp(campaign, sheet, outcome, { kind: "attack", ac: roll.attack.ac, critRange: roll.attack.critRange ?? 20, advantage: roll.advantage });
+    }
+    return typeof roll.dc === "number" && (roll.kind === "saving_throw" || roll.kind === "skill_check" || roll.kind === "ability_check")
+      ? settleAllyHelp(campaign, sheet, outcome, { kind: roll.kind, dc: roll.dc, save: savedWith(roll), death: roll.tag?.kind === "death_save" })
+      : outcome;
+  };
   const decided = takeDecided(sheet.id, roll.kind);
   if (decided) {
-    return { outcome: decided.raw && roll.adjust ? roll.adjust(decided.outcome) : decided.outcome, landing: decided.landing ?? null };
+    const came = decided.raw && roll.adjust ? roll.adjust(decided.outcome) : decided.outcome;
+    // An agent's seat that throws its own dice, and a companion whose GM has
+    // answered for a bonus: the roll was theirs, and there was still no card
+    // to choose a feature on.
+    const outcome = helped(rollsCanWait(sheet) ? came : settle(came));
+    if (outcome !== came && decided.landing) {
+      // The server threw that die: the roll is no longer all the player's.
+      decided.landing = { ...decided.landing, physical: false };
+    }
+    return { outcome, landing: decided.landing ?? null };
   }
   const tag = roll.tag ?? heroRollTag(roll.kind, sheet.name);
   const held = inHeldCall();
@@ -224,7 +264,7 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
   // Portent replaces the d20 before it is thrown: a wizard holding a number
   // decides here, as on a requested check (invoke-roll.ts). So does a druid's
   // Weal or a sorcerer's Restore Balance (before-roll-logic.ts, issue #908).
-  const beforeOwn = waits && !roll.attack ? ownBeforeRollChoices(sheet, { kind: roll.kind, expression: roll.expression, reactionFree: reactionFreeFor(campaign.id, sheet.id) }) : [];
+  const beforeOwn = waits && !roll.attack ? ownBeforeRollChoices(sheet, { kind: roll.kind, expression: roll.expression, reactionFree: canReactNow(campaign.id, sheet) }) : [];
   if (waits && !roll.attack && roll.kind !== "initiative" && (foretoldLeft(sheet).length > 0 || beforeOwn.length > 0)) {
     parkHeldCall({ ...card, parkedFor: "foretold", note: `Waiting on ${sheet.name} to roll or to use ${beforeRollWords(sheet, beforeOwn)}.` });
   }
@@ -245,7 +285,7 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
         mark,
       );
     }
-    return thrownHere(thrown);
+    return thrownHere(helped(settle(thrown)));
   }
   if (waits) {
     const options = choicesFor(campaign, sheet, roll, thrown);
@@ -260,11 +300,10 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
         mark,
       );
     }
-    return thrownHere(thrown);
+    // Nothing of their own to choose: the roll lands now.
+    return thrownHere(helped(thrown));
   }
-  const settle = (outcome: RollResult) =>
-    roll.settle ? roll.settle(outcome) : roll.settleHeldDie && typeof roll.dc === "number" && heldDieWaits(sheet, roll.dc) ? settleHeldDie(campaign.id, sheet.id, outcome, roll.dc) : outcome;
-  return thrownHere(answerArmed(campaign.id, sheet.name, tag, roll.dc, settle(thrown), () => settle(throwOnce()), savedWith(roll)));
+  return thrownHere(helped(answerArmed(campaign.id, sheet.name, tag, roll.dc, settle(thrown), () => settle(throwOnce()), savedWith(roll))));
 }
 
 // The other dice of a character's own that a call rolls: the healing or the

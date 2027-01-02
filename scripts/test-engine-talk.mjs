@@ -85,7 +85,7 @@ check("the GM's notes, the sheet's words and a turn order read out go (full arc 
 check("a sentence that tells the story as well keeps what it tells", () => {
   for (const [told, left] of [
     ["The road runs flat and grey for the first hour of the march, and then the server of the day stops them: the clock stands at eight in the morning, and a full day's march from here would run an hour past the eight-hour mark.", "The road runs flat and grey for the first hour of the march."],
-    ["At twenty-five on the stealth ladder he crosses the last hundred yards.", "he crosses the last hundred yards."],
+    ["At twenty-five on the stealth ladder he crosses the last hundred yards.", "He crosses the last hundred yards."],
     ["She is indifferent to them, guarded, and she has no reason yet to hand over a year of work.", "She is guarded, and she has no reason yet to hand over a year of work."],
     ["She is still hostile to the party as a whole — she has no reason to trust the people who came up out of the fog with blood on them — but she stands aside for Sarnivax.", "She has no reason to trust the people who came up out of the fog with blood on them — but she stands aside for Sarnivax."],
     ["Wren's wild shape is refused — a dire wolf is too big for a druid of her level.", "Wren's wild shape is refused."],
@@ -159,6 +159,73 @@ check("what a call wrote down and what the server will roll are not told as the 
     "The engine rolls into the station in a cloud of steam.",
     "The insult barely registered with the party.",
     "His name is recorded in the guild's ledger.",
+  ]) {
+    assert.equal(tidy(told), told, told);
+  }
+});
+
+// The full epic run of 2027-01-01 (#43): one passage in six counted out a turn
+// or explained a roll. Every line below was read by the table.
+check("what a hero has left to spend, and what a roll means, is none of the story", () => {
+  const STORY = "The fog closes behind the skiff.";
+  for (const told of [
+    "Jory has his action still this turn.",
+    "He has his movement and his bonus action.",
+    "Jory has his action left and fifteen feet to move.",
+    "Fen has his bonus action and a free hand.",
+    "Jory has his action and ten feet of movement.",
+    "He has movement left and the whole forward deck to read.",
+    "Her action is spent on the run; nothing else of the turn is left but a word.",
+    "No swing left this turn \u2014 her action went into the run.",
+    "It cost her bonus action, and that's done.",
+    "What she has left is her action, a reaction, and thirty feet of walk.",
+    "Her turn is still hers.",
+    "Jory's player still owes the rest of their turn: a bonus action, a word, or the end of it.",
+    "Vesper's Sleep, Hedda's shot and Jory's mockery are all held for their turns.",
+    "Fen's Survival check has not been made yet.",
+    "The d6 Jory gave her still turns in her hand.",
+    "That is not the same as the wall being clear, and he says so from the water.",
+    "That is not the same as the room beyond being empty, and she makes no claim either way.",
+    "That is not the same as nothing being there.",
+  ]) {
+    assert.equal(tidy(`${STORY} ${told}`).trim(), STORY, told);
+  }
+});
+
+check("a sentence that counts and tells keeps what it tells", () => {
+  for (const [told, left] of [
+    ["Jory has movement and a reaction left this turn \u2014 anything else, or does he end his turn?", "Anything else, or does he end his turn?"],
+    ["Jory's low hum carries across the water to Hedda \u2014 a small bright note laid into her grip, a d6 of luck she'll spend when it matters most.", "Jory's low hum carries across the water to Hedda \u2014 a small bright note laid into her grip, a measure of luck she'll spend when it matters most."],
+    ["Fen's hand hovers over the dropped handaxe on the basin floor, but the card names nothing \u2014 what is he reaching for?", "Fen's hand hovers over the dropped handaxe on the basin floor \u2014 what is he reaching for?"],
+    ["One breathes, shallow and slow, and Fen binds him up with a Medicine check that holds.", "One breathes, shallow and slow, and Fen binds him up."],
+    ["Vesper spends her hit die, and the bronze scales along her jaw go back under powder.", "The bronze scales along her jaw go back under powder."],
+    ["Hedda's wind comes back with the rest, her Action Surge refilled and her count steady, her rope still coiled at her belt.", "Hedda's wind comes back with the rest, her count steady, her rope still coiled at her belt."],
+    ["There is no sound of oars anywhere, which is not the same as no oars anywhere.", "There is no sound of oars anywhere."],
+    ["Fen kneels by the prints and his Survival check reads the room like a chart.", "Fen kneels by the prints and he reads the room like a chart."],
+  ]) {
+    assert.equal(tidy(told), left);
+  }
+});
+
+check("turns, cards, debts and dice of the story's own stay", () => {
+  for (const told of [
+    "The engine coughs once more and dies.",
+    "His name was struck off the roll in the spring.",
+    "The tide turns, and the lamp turns with it.",
+    "He turns the key and the sea owes you an answer.",
+    "The ebb is spent, and the ten minutes are spent with it.",
+    "She studies him like a card she has not finished reading.",
+    "His card clatters off the board.",
+    "They take the long rest in turns.",
+    "What does Fen do this turn?",
+    "It's Jory's move \u2014 anything else, or does he end his turn?",
+    "Jory, it's your turn.",
+    "It is not much, but that is not the same as nothing.",
+    "That is not the same as being safe.",
+    "The water has movement and weight, and no light.",
+    "The captain calls for action, and nobody moves.",
+    "\"That's my bonus action gone,\" the jester says, and nobody laughs.",
+    "The guard stumbles back against the rail. (OOC: I'll allow the shove as a bonus action this once. Your action is spent.) The rail holds.",
   ]) {
     assert.equal(tidy(told), told, told);
   }

@@ -54,7 +54,7 @@ import type { Advantage } from "@/lib/dice";
 import { publishPersisted } from "@/lib/events";
 import { computeSheetDerived } from "@/lib/srd";
 import { formulaMods } from "@/lib/srd/proficiency";
-import { activeAuthored, resolveFormula } from "@/lib/srd/authored-effects";
+import { activeAuthored, heldAuthored, resolveFormula } from "@/lib/srd/authored-effects";
 import { hitSavesOnHit } from "@/lib/dm/hit-save";
 import type { ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { hurtEnemy } from "@/lib/dm/spell-aura";
@@ -220,8 +220,10 @@ export function authoredIncomingAttack(input: {
     }
   }
   // Totemic Attunement (Bear): a creature within 5 feet of the raging
-  // barbarian attacks anyone else at disadvantage.
-  for (const guardian of fielded(input.campaignId)) {
+  // barbarian attacks anyone else at disadvantage: "anyone but you or another
+  // with this feature", so another bear is no better guarded for it.
+  const guards = heldAuthored(target).some((held) => held.entry.effects?.some((effect) => effect.kind === "guard_aura" && effect.gate?.choice === held.choice));
+  for (const guardian of guards ? [] : fielded(input.campaignId)) {
     if (guardian.id === target.id) {
       continue;
     }
@@ -496,8 +498,10 @@ function markEnemy(encounter: Encounter, sheet: CharacterSheet, target: Encounte
     if (effect.weapon && textKey(effect.weapon) !== textKey(weaponName ?? "")) {
       continue;
     }
-    // An improvised weapon is a thing no SRD weapon row names (a chair leg).
-    if (effect.improvised && (!weaponName || weaponNamed(weaponName) || authoredNaturalWeapon(sheet, weaponName))) {
+    // An improvised weapon is a thing no SRD weapon row names (a chair leg),
+    // or a tool whose row says so (a crowbar).
+    const row = effect.improvised && weaponName ? weaponNamed(weaponName) : null;
+    if (effect.improvised && (!weaponName || (row && row.category !== "improvised") || authoredNaturalWeapon(sheet, weaponName))) {
       continue;
     }
     if (effect.firstRoundOnly && encounter.round > 1) {

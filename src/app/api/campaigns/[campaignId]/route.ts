@@ -19,7 +19,7 @@ import { ensureOpenChapter, listChaptersForSnapshot } from "@/lib/db/chapters";
 import { castForSeat } from "@/lib/dm/cast";
 import { currentCoordination } from "@/lib/dm/coordination";
 import { currentTableWait } from "@/lib/dm/table-wait";
-import { getAmbience } from "@/lib/db/ambience";
+import { tableAmbience } from "@/lib/dm/ambience-tools";
 import { captureBoundarySnapshot } from "@/lib/db/snapshots";
 import { listRecentCampaignEvents } from "@/lib/db/character-events";
 import { libraryRolesFor } from "@/lib/db/characters";
@@ -47,6 +47,8 @@ import { tableFeatsFrom } from "@/lib/db/table-feats";
 import { tableFeatureActionsFrom, tableFeatureEffectsFrom } from "@/lib/db/table-uses";
 import { getDatabase } from "@/lib/db/core";
 import { campaignThemeLook } from "@/lib/db/custom-themes";
+import { tellPrologue } from "@/lib/dm/prologue";
+import { prepareSceneNotes } from "@/lib/dm/scene-notes";
 import { requestDmTurn } from "@/lib/dm/loop";
 import { openPreStoryTies } from "@/lib/dm/known-before";
 import { hasHumanDm, isPrimaryDm, lobbyBlocker, narratorIsAi } from "@/lib/dm/viewer";
@@ -71,6 +73,7 @@ import { tableAuthors, workshopClassesFor } from "@/lib/db/homebrew";
 import { testFightSource } from "@/lib/db/test-fights";
 import { isPlaytest } from "@/lib/workshop/kind";
 import { translate } from "@/lib/messages-logic";
+import { requestField, requestProblem } from "@/lib/schemas/request-problem-logic";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -269,7 +272,7 @@ export async function GET(
     // What is playing. The ambience_changed event keeps it live from here;
     // without the snapshot a reload mid-scene would sit in silence until the
     // next place or fight changed it.
-    ambience: getAmbience(campaignId),
+    ambience: tableAmbience(campaign),
     // The sky over the table: hour and weather, so the board and the scene
     // art are lit right from a fresh load (src/lib/dm/sky.ts).
     scene: currentScene(campaign),
@@ -332,7 +335,7 @@ export async function PATCH(
   const raw = await request.json().catch(() => ({}));
   const parsed = patchSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid update." }, { status: 400 });
+    return Response.json({ error: requestProblem(parsed.error, raw, t, "Invalid update."), ...requestField(parsed.error) }, { status: 400 });
   }
 
   const { status: nextStatus, ...info } = parsed.data;
@@ -433,14 +436,21 @@ export async function PATCH(
     // An assisted table asked for this in the wizard ("the AI fills this in
     // if left blank"), so the premise pass runs for it as well; only a fully
     // human table never gets one. The arc below stays the AI table's alone.
+    const seed = { premise: "" };
     if (narratorIsAi(campaign.gameSettings.dmMode) && campaign.gameSettings.aiStorySetup) {
-      enqueueDmJob(campaignId, () => runStorySetup(campaignId));
+      enqueueDmJob(campaignId, async () => {
+        seed.premise = await runStorySetup(campaignId);
+      });
     }
     // Every AI-run campaign gets a structured story arc built from the
     // premise (whether the table wrote it or the setup pass just did); the
     // kickoff narration behind it on the queue already steers by the arc.
     if (!humanDm) {
+      // Read while the story is planned, which takes minutes.
+      enqueueDmJob(campaignId, () => tellPrologue(campaignId, seed));
       enqueueDmJob(campaignId, () => generateStoryArc(campaignId));
+      // The opening is the one scene no turn comes before.
+      enqueueDmJob(campaignId, () => prepareSceneNotes(campaignId));
     }
     // Chapter 1's rewind point: the settled pre-adventure world (setup and
     // arc done, opening narration not yet written).

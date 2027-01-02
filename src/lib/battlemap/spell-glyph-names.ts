@@ -21,12 +21,20 @@
 import type { SpellGlyph } from "@/lib/battlemap/spell-glyph-logic";
 
 export const SPELL_GLYPH_NAMES: Partial<Record<SpellGlyph, string[]>> = {
+  command: ["Command"],
+  fear: ["Cause Fear"],
+  move: ["Expeditious Retreat", "Fly", "Jump", "Longstrider", "Wind Walk"],
+  stealth: ["Pass without Trace"],
+  transform: ["Alter Self", "Animal Shapes", "Gaseous Form", "Mass Polymorph", "Polymorph", "Shapechange", "True Polymorph"],
+  push: ["Gust", "Telekinesis", "Grasping Vine"],
+  restrain: ["Snare"],
+  reroll: ["Silvery Barbs"],
   acid: [
     "Caustic Brew", "Primal Savagery", "Vitriolic Sphere",
   ],
   buff: [
-    "Alter Self", "Awaken", "Beast Bond", "Borrowed Knowledge", "Darkvision", "Fortune's Favor", "Friends",
-    "Mass Polymorph", "Telepathic Bond", "Seeming", "Skill Empowerment",
+    "Awaken", "Beast Bond", "Borrowed Knowledge", "Darkvision", "Fortune's Favor", "Friends",
+    "Telepathic Bond", "Seeming", "Skill Empowerment",
     "Sudden Awakening",
   ],
   choice: [
@@ -38,12 +46,12 @@ export const SPELL_GLYPH_NAMES: Partial<Record<SpellGlyph, string[]>> = {
     "Snowball Swarm",
   ],
   debuff: [
-    "Cause Fear", "Charm Monster", "Color Spray", "Compelled Duel", "Compulsion", "Control Winds",
+    "Charm Monster", "Color Spray", "Compulsion", "Control Winds",
     "Crown of Madness", "Darkness", "Divine Word", "Draconic Mischief", "Earthbind", "Elemental Bane",
-    "Enemies Abound", "Ensnaring Strike", "Enthrall", "Forcecage", "Grasping Vine", "Gust", "Gust of Wind",
+    "Enemies Abound", "Ensnaring Strike", "Enthrall", "Forcecage",
     "Hunter's Mark", "Illusory Dragon", "Immovable Object", "Magic Jar", "Planar Binding", "Power Word Kill",
     "Puppet", "Ray of Enfeeblement", "Reality Break", "Reverse Gravity", "Silence",
-    "Silvery Barbs", "Sleep", "Snare", "Soul Cage", "Stinking Cloud", "Symbol", "Telekinesis",
+    "Sleep", "Soul Cage", "Stinking Cloud", "Symbol",
     "Temporal Shunt", "Time Stop", "Transmute Rock", "Wall of Sand", "Watery Sphere", "Zone of Truth",
   ],
   detection: [
@@ -73,7 +81,7 @@ export const SPELL_GLYPH_NAMES: Partial<Record<SpellGlyph, string[]>> = {
     "Fog Cloud", "Freedom of Movement", "Gentle Repose", "Globe of Invulnerability", "Guards and Wards",
     "Hallow", "Holy Aura", "Intellect Fortress", "Investiture of Stone", "Tiny Hut", "Mage Armor",
     "Magic Circle", "Meld into Stone", "Mind Blank", "Private Sanctum", "Nondetection",
-    "Resilient Sphere", "Pass without Trace", "Platinum Shield", "Primordial Ward",
+    "Resilient Sphere", "Platinum Shield", "Primordial Ward",
     "Prismatic Wall", "Protection from Energy", "Protection from Evil and Good", "Protection from Poison",
     "Resistance", "Sanctuary", "Sequester", "Shield", "Shield of Faith", "Stoneskin", "Temple of the Gods",
     "Wall of Force", "Wall of Stone", "Wall of Water", "Warding Bond", "Warding Wind",
@@ -88,12 +96,14 @@ export const SPELL_GLYPH_NAMES: Partial<Record<SpellGlyph, string[]>> = {
     "Arms of Hadar", "Enervation", "Hex", "Horrid Wilting", "Negative Energy Flood", "Sapping Sting",
     "Shadow of Moil", "Time Ravage", "Toll the Dead",
   ],
-  physical: [
-    "Bones of the Earth", "Catapult", "Conjure Barrage", "Conjure Volley", "Cordon of Arrows", "Dust Devil",
-    "Earth Tremor", "Earthen Grasp", "Erupting Earth", "Hail of Thorns", "Investiture of Wind", "Maelstrom",
-    "Magic Stone", "Spike Growth", "Spray of Cards", "Thorn Whip", "Tidal Wave", "Tsunami", "Whirlwind",
-    "Wrath of Nature",
+  bludgeoning: [
+    "Bones of the Earth", "Catapult", "Dust Devil", "Earth Tremor", "Earthen Grasp", "Erupting Earth",
+    "Investiture of Wind", "Maelstrom", "Magic Stone", "Tidal Wave", "Tsunami", "Whirlwind", "Wrath of Nature",
   ],
+  // These copy the damage type of the ammunition or weapon used to cast them.
+  physical: ["Conjure Barrage", "Conjure Volley"],
+  piercing: ["Cordon of Arrows", "Hail of Thorns", "Spike Growth", "Thorn Whip"],
+  slashing: ["Spray of Cards"],
   poison: [
     "Infestation", "Ray of Sickness",
   ],

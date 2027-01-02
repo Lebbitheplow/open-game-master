@@ -82,6 +82,7 @@ import { awayCall, gateAiCall } from "@/lib/dm/ai-gate";
 import { sceneSheets } from "@/lib/dm/party-split";
 import { afterArrival, hurtBy, moveWithSpell } from "@/lib/dm/magic-arrival";
 import { conductGate } from "@/lib/dm/party-conduct";
+import { placeFighters } from "@/lib/dm/fight-placement";
 import { characterCallUnasked, moveHeldOff, prepareWordFor } from "@/lib/dm/player-word";
 import { EXPLORE_TOOL_NAMES, handleExploreCall } from "@/lib/dm/explore-tools";
 import { watchRungs } from "@/lib/dm/romance-stage-lines";
@@ -121,6 +122,10 @@ export type DispatchContext = {
   aiCall?: boolean;
   // The server's own call (ai-gate.ts GateContext.engine).
   engine?: boolean;
+  // A start_encounter that opens a fight a person prepared
+  // (encounter-templates.ts deployTemplate), as the storyteller's
+  // run_prepared_encounter says of its own (encounter-tools.ts).
+  prepared?: boolean;
 };
 
 export async function dispatchAdjudication(
@@ -144,7 +149,9 @@ export async function dispatchAdjudication(
   // Their owners' creatures come along (pet-walk.ts), and what that drew is
   // told with the call that drew it.
   const { notes } = settleBoard(context.campaign.id);
-  return landed.length || notes.length ? { ...result, ...(landed.length ? { answersLanded: landed } : {}), ...(notes.length ? { petsOnTheWay: notes } : {}) } : result;
+  return landed.length || notes.length
+    ? { ...result, ...(landed.length ? { answersLanded: landed } : {}), ...(notes.length ? { petsOnTheWay: notes } : {}) }
+    : result;
 }
 
 async function dispatchCall(
@@ -189,13 +196,14 @@ async function dispatchCall(
     return partsResult(outcomes, PART_LISTS[name].key);
   }
   // "false" sent as a string is false (src/lib/dm/arg-coerce.ts).
-  const coerced = strictBooleanArgs(sentArguments);
+  let coerced = strictBooleanArgs(sentArguments);
   adoptPetName(campaign, coerced, sheets, sheetsById);
   // A connected agent program is held to its player's words as the AI is
   // (src/lib/dm/player-word.ts); at a table in another language they are
-  // read once first.
+  // read once first. A fight it opens places everyone as the AI's does
+  // (src/lib/dm/fight-placement.ts).
   if (!context.engine) {
-    await prepareWordFor(campaign, turn ?? null, coerced, name);
+    [, coerced] = await Promise.all([prepareWordFor(campaign, turn ?? null, coerced, name), context.prepared ? coerced : placeFighters(campaign, turn ?? null, name, coerced)]);
   }
   // The model's damage, healing and binding conditions are the server's to
   // roll (src/lib/dm/ai-gate.ts); the console keeps its free hand.
@@ -249,6 +257,7 @@ function engineCall(
     return applyEncounterCall(campaign, turn, name, rawArguments, sheets, sheetsById, {
       realDiceUserIds: context.realDiceUserIds,
       toolCallId: context.toolCallId ?? null,
+      ...(context.prepared ? { prepared: true } : {}),
     }).result;
   }
 
@@ -394,7 +403,7 @@ function engineCall(
     case "set_ambience":
       return handleSetAmbience(campaign, rawArguments);
     case "play_sting":
-      return handlePlaySting(campaign, rawArguments, (cueId) => takeStartleSting(campaign, turn, cueId));
+      return handlePlaySting(campaign, rawArguments, turn, (cueId) => takeStartleSting(campaign, turn, cueId));
     case "mount_up":
       return handleMountUp(campaign, rawArguments, sheets, sheetsById, turn);
     case "dismount":

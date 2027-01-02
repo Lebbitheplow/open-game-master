@@ -173,7 +173,7 @@ export function CampaignLengthField({ draft, patch, gates }: StepProps) {
       <FieldLabel>
         <span className="flex items-center gap-1">
           {t("Campaign length")}
-          <InfoButton label={t("Campaign length")} text={t("How far ahead the GM plans the secret story: how many acts the arc spans, and how many villains and threads it seeds at the start.\n\n**Short**: three acts, one focused adventure. A handful of sessions.\n\n**Standard**: four or five acts. The default shape of a campaign.\n\n**Epic**: six to eight acts, several threads running at once.\n\nNo length ever cuts you off. Play past the finale and a sequel saga picks up where the last one ended")} />
+          <InfoButton label={t("Campaign length")} text={t("How long the GM's secret main story is. Every story has a main villain, a person or a group, whose plan moves along while you play.\n\n**Short**: three acts, one focused adventure. About three levels, in a handful of sessions.\n\n**Standard**: five or six acts. About five levels, in six to ten sessions.\n\n**Epic**: one main quest that ends near level 20, in up to four parts: trouble close to home, a danger to a whole region, one to the world, and the villain at the end. Every part is an adventure you can win. Count on dozens of sessions.\n\nThe sessions are a guess, for evenings of about four hours: your table sets the pace. After the finale you can keep playing, and a new story is written from where this one ended")} />
         </span>
       </FieldLabel>
       <Select<CampaignLengthSetting>
@@ -183,7 +183,7 @@ export function CampaignLengthField({ draft, patch, gates }: StepProps) {
         className="w-full"
         options={CAMPAIGN_LENGTHS.map((value) => ({ value, label: t(CAMPAIGN_LENGTH_LABELS[value]) }))}
       />
-      <p className="mt-1 text-xs text-stone-500">{t("How far the GM plans the story ahead. Any length keeps going if you play past the finale: a sequel saga picks up where the last one ended.")}</p>
+      <p className="mt-1 text-xs text-stone-500">{t("How long the main story is. After its finale you can keep playing, and a new story is written from where this one ended.")}</p>
     </label>
   );
 }

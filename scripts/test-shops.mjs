@@ -194,6 +194,9 @@ test("a magic item is priced by its rarity under the 2014 rules: the top of each
   assert.equal(value("Ring of Regeneration", "Very Rare ", "ring"), 5000000);
   assert.equal(value("Staff of the Magi", "legendary", "staff"), null, "a legendary item has no price");
   assert.equal(value("Vorpal Sword", "legendary", "weapon (any sword)"), null, "which sword it is was left open");
+  assert.equal(value("Weapon +3", "uncommon", "weapon"), null, "which weapon it is was left open, and +3 is not uncommon");
+  assert.equal(value("Armor +1, +2, or +3", "common", "armor"), null, "a family of armor is no one suit");
+  assert.equal(value("Shield +1", "uncommon", "armor"), 50000, "a shield is one thing");
   assert.equal(value("Belt of Giant Strength", "rarity varies", "wondrous item"), null);
   assert.equal(value("Spell Scroll", "common", "scroll"), null, "a scroll is priced by a spell level the row does not give");
   assert.equal(value("Scroll of Conjuring", "uncommon", "scroll"), 25000, "a scroll that holds no spell is its own rarity, as a consumable");

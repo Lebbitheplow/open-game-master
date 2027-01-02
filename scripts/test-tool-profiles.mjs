@@ -568,7 +568,7 @@ await test("a window the full set fits keeps the full set, uncut", async () => {
   const first = requests.find((body) => Array.isArray(body.tools));
   assert.equal(dmTurnTuning(campaign).toolProfile, "full");
   assert.deepEqual(first.tools, JSON.parse(JSON.stringify(dmTurnTools(campaign, false, false, false))), "the full set, as before");
-  assert.ok(String(first.messages[0].content).includes(rules.DM_SYSTEM), "every rule, word for word");
+  assert.ok(String(first.messages[0].content).includes(rules.dmSystemText(false, null, true)), "every rule, word for word");
   process.env.OPENAI_COMPAT_CONTEXT = "16384";
 });
 

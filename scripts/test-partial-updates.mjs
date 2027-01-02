@@ -201,7 +201,9 @@ await test("settings: an invalid value and a player are refused as before", asyn
   const campaignId = await newCampaign(CUSTOM_SETTINGS);
   const stored = storedSettingsJson(campaignId);
   const invalid = await call(settingsRoute, "PATCH", { dicePolicy: "loaded" }, { campaignId });
-  assert.deepEqual(invalid, { status: 400, json: { error: "Invalid game settings." } });
+  assert.equal(invalid.status, 400);
+  assert.match(invalid.json.error, /^Could not read dice policy: /);
+  assert.equal(invalid.json.field, "dicePolicy");
   await joinAs(player, campaignId);
   const refused = await call(settingsRoute, "PATCH", { ttsEnabled: true }, { campaignId });
   assert.equal(refused.status, 403);
@@ -541,6 +543,23 @@ await test("one invalid stored game setting falls back alone", async () => {
     campaignId,
   );
   assert.deepEqual(getCampaignById(campaignId).gameSettings, { ...stored, dicePolicy: "digital_only" });
+});
+
+await test("a campaign refused at creation names the field and the limit, and nothing is created", async () => {
+  as(lead);
+  const create = (body) => call(campaignsRoute, "POST", body);
+  const count = () => db.prepare("SELECT COUNT(*) AS n FROM campaigns").get().n;
+  const before = count();
+  const untitled = await create({ gameSettings: {} });
+  assert.deepEqual([untitled.status, untitled.json], [400, { error: "Missing: title.", field: "title" }]);
+  const long = await create({ title: "x".repeat(81) });
+  assert.equal(long.json.error, "Too long: title ran to 81 characters, and the most that fits is 80.");
+  const method = await create({ title: "Candlewick", gameSettings: { dicePolicy: "loaded" } });
+  assert.match(method.json.error, /^Could not read dice policy: /);
+  assert.equal(method.json.field, "gameSettings.dicePolicy");
+  const party = await create({ title: "Candlewick", maxPlayers: 9 });
+  assert.match(party.json.error, /^Could not read max players: /);
+  assert.equal(count(), before);
 });
 
 await test("one invalid stored server setting falls back alone", async () => {

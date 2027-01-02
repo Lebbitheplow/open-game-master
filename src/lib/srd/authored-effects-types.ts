@@ -617,7 +617,9 @@ export type SpendDoes =
       // enters it or starts its turn in it (src/lib/dm/aura-menace.ts).
       // `untilNextTurnEnds`: the burst's condition lasts until the end of the
       // holder's next turn (Hour of Reaping), not a count of rounds.
-      burst?: { save: Ability; dcAbility: Ability | "spell"; rangeFt: number; dice?: Formula; type?: string; condition?: string; mark?: string; rounds?: number; endsOnDamage?: boolean; aura?: boolean; untilNextTurnEnds?: boolean };
+      // `sight`: only the creatures the holder can see are caught ("each
+      // creature of your choice you can see": Arms of the Astral Self).
+      burst?: { sight?: boolean; save: Ability; dcAbility: Ability | "spell"; rangeFt: number; dice?: Formula; type?: string; condition?: string; mark?: string; rounds?: number; endsOnDamage?: boolean; aura?: boolean; untilNextTurnEnds?: boolean };
       // Until the end of the holder's next turn, not a count of rounds (Cloak
       // of Shadows). `rounds` still states its length on the card.
       untilNextTurnEnds?: boolean;
@@ -794,7 +796,9 @@ export type SpendDoes =
   // standing (Empowered Healing: src/lib/dm/ar-ws-empowered-healing.ts).
   | { kind: "reroll_heal" }
   // Temporary hit points: to the holder, or to allies in range.
-  | { kind: "temp_hp"; formula: Formula; allies?: { rangeFt: number; count: Formula } }
+  // `sight`: only the allies the holder can see are chosen ("creatures you
+  // can see": Mantle of Inspiration).
+  | { kind: "temp_hp"; formula: Formula; allies?: { rangeFt: number; count: Formula; sight?: boolean } }
   // A ward of dice on a creature in reach, one die for each unit spent, which
   // the creature spends off damage it takes until its next long rest (Bastion
   // of Law: src/lib/dm/ar-ws-bastion.ts).
@@ -835,14 +839,18 @@ export type SpendDoes =
   // `target`, `othersOnly`, `rangeFt`: what the Hand's card asks and prints,
   // as a buff's do.
   | { kind: "wastes"; call: "shepherd" | "testify" | "genome"; target?: "ally"; othersOnly?: boolean; rangeFt?: number }
-  // `touched`: a willing creature the holder touches is the one moved.
+  // `touched`: a willing creature the holder touches is the one moved
+  // (Hidden Paths), or with "mind" one they need not touch (Telekinetic
+  // Movement); never the holder ("other than yourself"). `withinFt` and
+  // `sight`: how near the holder that creature must be, and that they must
+  // see it (issue 1773: Telekinetic Movement's is 30 feet, in sight).
   // `shadows`: only from dim light or darkness to dim light or darkness
   // (Shadow Walk: src/lib/dm/ar-ws-shadow-light.ts).
   // `companionFt`: one willing creature within that many feet, named in
   // targetCharacterId, goes too; `ward`: a condition on the holder and the
   // companion until the start of the holder's next turn (Crescent Moon:
   // src/lib/dm/ar-ws-lunar-phenomenon.ts).
-  | { kind: "teleport"; feet: number; note?: string; touched?: boolean; shadows?: boolean; companionFt?: number; ward?: string }
+  | { kind: "teleport"; feet: number; note?: string; touched?: boolean | "mind"; withinFt?: number; sight?: boolean; shadows?: boolean; companionFt?: number; ward?: string }
   // Dice of damage onto the creature the holder just hit.
   // `afterSneak`: it answers the turn's Sneak Attack hit (action-budget.ts
   // SNEAK_HIT) and lands on a second creature within `rangeFt` of the one the
@@ -1236,7 +1244,7 @@ export type ReactionDoes =
   // `also`: conditions laid with it that end with it, and `saveEnds`: the
   // creature saves again at the end of each of its turns, one roll ending them
   // all (the Stone Rune's charm: incapacitated, speed 0, for a minute).
-  | { kind: "save_condition"; save: Ability; dcAbility: Ability | "spell"; condition: string; rounds?: number; variants?: Record<string, string>; pullFeet?: number; attackWithin?: number; also?: string[]; saveEnds?: true }
+  | { kind: "save_condition"; save: Ability; dcAbility: Ability | "spell"; condition: string; maxSize?: string; rounds?: number; variants?: Record<string, string>; pullFeet?: number; attackWithin?: number; also?: string[]; saveEnds?: true }
   // The holder gains a condition (Tokens of the Departed's soul trinket).
   | { kind: "gain_condition"; condition: string; rounds: number }
   // The attack's die is lowered by a die (Bend Luck).
@@ -1292,7 +1300,8 @@ export type AuthoredReaction = {
   // attacker (Warding Flare). On a board, line of sight decides; off one, it
   // is open. "both": the attacker and the ally it struck (Warding Flare with
   // Improved Flare: "a creature you can see within 30 feet attacks ... a
-  // creature other than you that you can see").
+  // creature other than you that you can see"). A creature that has just died
+  // is the "attacker" of a reaction to its death (Tokens of the Departed).
   sees?: "target" | "attacker" | "both";
   does: ReactionDoes;
 };

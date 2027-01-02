@@ -5,9 +5,11 @@ instead of a painting per spell (issue
 [#845](https://github.com/Lebbitheplow/open-game-master/issues/845)). The
 glyph is the spell's lead damage type, or else its effect:
 
-- **Damage (11):** acid, cold, fire, force, lightning, necrotic, physical
-  (a sword: bludgeoning, piercing and slashing), poison, psychic, radiant,
-  thunder.
+- **Damage (14)** includes acid, bludgeoning (hammer), cold, fire, force,
+  lightning, necrotic, physical (straight sword), piercing (arrow), poison,
+  psychic, radiant, slashing (curved blade) and thunder. Conjure Barrage and
+  Conjure Volley use the sword because the weapon or ammunition determines
+  the type.
 - **Effect (10):** heal, restore (ends a condition or a curse), guard,
   dispel (ends a spell), buff, debuff, summon, teleport, detection, utility.
 - **choice:** the caster, or a die, picks the damage type as the spell is
@@ -22,11 +24,11 @@ not settle). `scripts/test-spell-glyphs.mjs` holds both.
 
 ## Files
 
-The 23 glyphs ship as `public/assets/icons/glyph/spell-<glyph>.webp`.
+The 26 glyphs ship as `public/assets/icons/glyph/spell-<glyph>.webp`.
 [provenance.json](provenance.json) records, for each one, who drew it,
-where the approved file came from, its SHA-256 before and after (they
-match: every file ships byte for byte as approved), its size, and the Codex
-prompt and style references where one was used.
+the source and shipped hashes, and the size. The original set had 23 glyphs.
+The three dedicated physical damage glyphs were added after comparing two
+paintings per type at 16, 20, 28 and 40 pixels in both themes.
 
 - **grokbot** drew the first set (acid, cold, fire, force, lightning,
   radiant, thunder, buff, and the shield that became guard). His originals,
@@ -63,9 +65,10 @@ tips and the workshop. Away from the Hand the glyph is read from
 `scripts/build-spell-glyph-table.mjs` writes from the Hand's own answers. The
 per-spell paintings are no longer drawn for a spell, and after 0.35.0 the 508
 that nothing drew were deleted (a run of every browser scenario, on the
-website and in the app shell, asked for none of them). `public/assets/icons/spell/`
-keeps the nine that class features still borrow as their icon (`ICON_ALIASES`
-in `src/lib/icons.ts`), and `SPELL_PAINTINGS_WORN` in `scripts/icon-set.mjs`
-paints only those, so a generator run never brings the rest back.
-`scripts/test-icons.mjs` holds the folder, the manifest and the painted index
-to the aliases.
+website and in the app shell, asked for none of them). The nine that class
+features still borrowed went with the feature, feat and option paintings when
+those took the same glyphs (`docs/art/ability-glyphs/`): an ability's glyph is
+read by its name from `src/lib/battlemap/hand-glyph-table.json` and
+`ability-glyph-table.json`, and a name in neither keeps its class emblem.
+`scripts/test-icons.mjs` holds those folders empty and out of the manifest and
+the painted index.

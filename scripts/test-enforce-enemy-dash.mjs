@@ -162,11 +162,11 @@ await test("take_action names one creature: both ids are a retry that says which
 
 await test("An action enemies do not take here is a retry naming the ones they do, after what bars the act.", async () => {
   const goblin = await stage();
-  const help = await act(goblin, "help");
-  assert.equal(help.retry, true);
-  assert.match(help.error, /dash, disengage, dodge, escape, wake, search, a leader's rally, or use_object with Manacles/);
+  const hide = await act(goblin, "hide");
+  assert.equal(hide.retry, true);
+  assert.match(hide.error, /dash, disengage, dodge, escape, wake, search, help, a leader's rally, or use_object with Manacles/);
   kit.setEnemy(goblin.id, { conditions: ["stunned"] });
-  const stunned = await act(goblin, "help");
+  const stunned = await act(goblin, "hide");
   assert.equal(stunned.refused, "rules");
   assert.match(stunned.error, /stunned/);
 });

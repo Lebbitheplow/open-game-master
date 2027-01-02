@@ -35,6 +35,8 @@ export const ACTIONS = [
   // A leader calls its broken side back (issue 1501, rally.ts): an enemy's
   // alone, sent with enemyId. One word here, as ruled, and no tool of its own.
   "rally",
+  // A rogue's bonus action, priced by its own handler (steady-aim.ts).
+  "steady_aim",
 ] as const;
 
 // The words each action is priced under. Haste's extra action reads them
@@ -56,6 +58,7 @@ const ACTION_WORDS: Record<(typeof ACTIONS)[number], string> = {
   improvise: "an improvised action",
   wake: "shaking a sleeper awake",
   rally: "a rally",
+  steady_aim: "steady aim",
 };
 
 const MOVES = new Set<string>(["dodge", "dash", "disengage", "hide"]);

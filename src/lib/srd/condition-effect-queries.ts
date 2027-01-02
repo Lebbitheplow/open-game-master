@@ -5,7 +5,7 @@
 // reach, and what the next attack against a target spends. Split from the
 // registry file so it does not grow past reading. Pure and database-free.
 
-import { activeConditionEffects } from "@/lib/srd/condition-effects";
+import { activeConditionEffects, conditionEffectsFor } from "@/lib/srd/condition-effects";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 
 // The conditions on a TARGET that the next attack against it spends
@@ -58,6 +58,13 @@ export function conditionStrikesMagical(conditions: string[]): boolean {
 // The effect stopping the holder from casting, or from attacking, or null.
 export function conditionBlocksCasting(conditions: string[]): string | null {
   return activeConditionEffects(conditions).find(({ row }) => row.noCasting)?.condition ?? null;
+}
+
+// Whether an effect its caster holds is about one creature it marked
+// (Hunter's Mark, Hex). The Hand asks which creature, and cast_buff takes it
+// as targetEnemyId, by this one answer.
+export function conditionMarksCreature(condition: string | undefined): boolean {
+  return Boolean(condition && conditionEffectsFor(condition)?.marksTarget);
 }
 
 // The effect that leaves the holder its cantrips and no other spell, or null.

@@ -706,7 +706,7 @@ await test("Who speaks is read from the public cast, the party and an NPC the re
     ["Sei tornato.", "Marla Venn", marla.id],
     ["Benvenuti.", "Bruno", ""],
   ]);
-  assert.match(model.readerRequests[0].messages[1].content, new RegExp(`^Speaker refs: "${marla.id}" for Marla Venn, "new:Bruno" for Bruno$`, "m"), "only the people the passage names are listed");
+  assert.match(model.readerRequests[0].messages[1].content, /^Speaker refs: "v1" for Marla Venn, "v2" for Bruno$/m, "only the people the passage names are listed");
   // A passage that quotes someone and names nobody listed is still read, for
   // a newcomer the narrator named and never registered (issue 1027); the
   // name stays only proposed until the prose confirms it (speech-lines.ts).
@@ -869,14 +869,32 @@ await test("A settled deed is kept for a party character only, \"you\" being the
   assert.deepEqual(checkClaims([{ kind: "settled", actor: mira.id, skill: "stealth", quote }], context(text, ALL)), [], "not asked, not kept");
 });
 
-await test("Only a deed no check of its character decided this turn is sent back; any check of theirs decides it, initiative does not.", async () => {
-  const { uncheckedAttempt } = await import("../src/lib/dm/engine-boundary.ts");
+await test("Only a deed that no check able to decide it was rolled for is sent back.", async () => {
+  const { uncheckedAttempts, uncheckedAttemptPrompt } = await import("../src/lib/dm/engine-boundary.ts");
   const deed = { kind: "settled", character: mira.id, name: "Mira", skill: "stealth", quote: "none of them see you" };
-  assert.deepEqual(uncheckedAttempt([deed], []), deed);
-  assert.equal(uncheckedAttempt([deed], [{ characterId: mira.id, kind: "skill_check" }]), null);
-  assert.equal(uncheckedAttempt([deed], [{ characterId: mira.id, kind: "ability_check" }]), null);
-  assert.deepEqual(uncheckedAttempt([deed], [{ characterId: "b2", kind: "skill_check" }]), deed, "someone else's roll decides nothing for her");
-  assert.deepEqual(uncheckedAttempt([deed], [{ characterId: mira.id, kind: "initiative" }]), deed);
+  const rolled = (skill, kind = "skill_check", characterId = mira.id) => ({ characterId, kind, skill });
+  assert.deepEqual(uncheckedAttempts([deed], []), [deed]);
+  assert.deepEqual(uncheckedAttempts([deed], [rolled("stealth")]), []);
+  assert.deepEqual(uncheckedAttempts([deed], [rolled("acrobatics")]), [], "the GM's own pick of the body's checks");
+  assert.deepEqual(uncheckedAttempts([deed], [rolled(null, "ability_check")]), []);
+  assert.deepEqual(uncheckedAttempts([deed], [rolled("stealth", "skill_check", "b2")]), [deed], "someone else's roll decides nothing for her");
+  assert.deepEqual(uncheckedAttempts([deed], [rolled(null, "initiative")]), [deed]);
+  // Epic run 2027-01-01, #6: what she noticed or knew does not hide her.
+  assert.deepEqual(uncheckedAttempts([deed], [rolled("perception")]), [deed]);
+  assert.deepEqual(uncheckedAttempts([deed], [rolled("history")]), [deed]);
+  const lie = { ...deed, skill: "deception", quote: "the mate takes her for the captain" };
+  assert.deepEqual(uncheckedAttempts([lie], [rolled("stealth")]), [lie], "a sneak decides no lie");
+  for (const skill of ["deception", "persuasion", "performance", "intimidation", null]) {
+    assert.deepEqual(uncheckedAttempts([lie], [rolled(skill)]), [], String(skill));
+  }
+  // Rolled once: the disguise that passed last turn is not rolled again. A
+  // sneak is: it is a new one.
+  assert.deepEqual(uncheckedAttempts([lie], [], false, [rolled("deception")]), []);
+  assert.deepEqual(uncheckedAttempts([deed], [], false, [rolled("stealth")]), [deed]);
+  // A party that slips past together is sent back once, two deeds both.
+  assert.deepEqual(uncheckedAttempts([deed, { ...deed, character: "b2", name: "Brom" }], []), [deed]);
+  assert.equal(uncheckedAttempts([deed, { ...lie, character: "b2", name: "Brom" }], []).length, 2);
+  assert.match(uncheckedAttemptPrompt(lie), /approach "deceive".*forgery or disguise kit.*rolled once.*nobody had a reason to doubt it/s);
 });
 
 // Issue 1315: the party told arriving somewhere with nothing moving them,

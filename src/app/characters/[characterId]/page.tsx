@@ -12,7 +12,8 @@ import { GameIcon } from "@/components/ui/GameIcon";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import { cn } from "@/lib/cn";
 import { downloadBlob } from "@/lib/download";
-import { characterSheetPdfBlob, downloadCharacterSheetPdf } from "@/lib/pdf/download";
+import { usePdfPreview } from "@/components/pdf/usePdfPreview";
+import { characterSheetPdf, characterSheetPdfBlob } from "@/lib/pdf/download";
 import { useShare } from "@/components/share/useShare";
 import { characterCard } from "@/lib/share/specs-logic";
 import { characterPlaceholder } from "@/lib/placeholders";
@@ -67,6 +68,10 @@ type LibraryCharacter = {
 // never resolves the job.
 const PORTRAIT_POLL_LIMIT = 240;
 
+// A character with no portrait shows the plate the page shows for them, on a
+// card and on the PDF.
+const plateOf = (character: LibraryCharacter) => characterPlaceholder({ race: character.race, class: character.class, gender: character.sheet.gender });
+
 function titleCase(value: string) {
   return value.replace(/[-_]/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
@@ -93,7 +98,7 @@ export default function CharacterDetailPage({
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<CharacterLoadFailure | null>(null);
   const [loadAttempt, setLoadAttempt] = useState(0);
-  const [pdfBusy, setPdfBusy] = useState(false);
+  const { preview, dialog: pdfDialog } = usePdfPreview();
   const [cloning, setCloning] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState("");
@@ -111,18 +116,15 @@ export default function CharacterDetailPage({
   const pollCount = useRef(0);
   const { share, dialog: shareDialog } = useShare();
 
-  async function handleDownloadPdf() {
+  function handleDownloadPdf() {
     if (!character) {
       return;
     }
-    setPdfBusy(true);
-    try {
+    preview(character.name, async () => {
       // The PDF builder (pdf-lib) loads on demand; see lib/pdf/download.
-      const { libraryToPdfCharacter } = await import("@/lib/pdf/character-sheet-pdf");
-      await downloadCharacterSheetPdf(libraryToPdfCharacter(character));
-    } finally {
-      setPdfBusy(false);
-    }
+      const { libraryToPdfCharacter } = await import("@/lib/pdf/pdf-character");
+      return characterSheetPdf(libraryToPdfCharacter(character), { t, locale, face: plateOf(character) });
+    });
   }
 
   // The whole character as one JSON file, portrait inlined, for carrying to
@@ -320,8 +322,7 @@ export default function CharacterDetailPage({
   // right-click or long press on the header. Each hint is the sentence the
   // old button carried as its tooltip.
   const shareCard = () => {
-    // A character with no portrait shows the plate the page shows for them.
-    const portraitUrl = sheet.portrait?.url || characterPlaceholder({ race: character.race, class: character.class, gender: sheet.gender });
+    const portraitUrl = sheet.portrait?.url || plateOf(character);
     share({
       kind: "card",
       label: character.name,
@@ -362,19 +363,18 @@ export default function CharacterDetailPage({
           label: character.name,
           extension: "pdf",
           make: async () => {
-            const { libraryToPdfCharacter } = await import("@/lib/pdf/character-sheet-pdf");
-            return characterSheetPdfBlob(libraryToPdfCharacter(character));
+            const { libraryToPdfCharacter } = await import("@/lib/pdf/pdf-character");
+            return characterSheetPdfBlob(libraryToPdfCharacter(character), { t, locale, face: plateOf(character) });
           },
         });
       },
     },
     {
       id: "pdf",
-      label: pdfBusy ? t("Preparing...") : t("Download PDF", { context: "characters.action.pdf" }),
+      label: t("Download PDF", { context: "characters.action.pdf" }),
       hint: t("Download this character sheet as a fillable PDF"),
       glyph: "ui-export",
-      disabled: pdfBusy,
-      onSelect: () => void handleDownloadPdf(),
+      onSelect: handleDownloadPdf,
     },
     {
       id: "export",
@@ -439,7 +439,7 @@ export default function CharacterDetailPage({
         ]
       : []),
   ];
-  const working = pdfBusy || exporting || cloning || painting;
+  const working = exporting || cloning || painting;
   // Opened from a workshop's Party tool, back leads there (workshopReturnPath).
   const backTo = workshopReturnPath(currentQuery().get("from"));
 
@@ -447,6 +447,7 @@ export default function CharacterDetailPage({
     <main className="mx-auto w-full max-w-3xl flex-1 p-4 sm:p-6">
       <AppHeader />
       {shareDialog}
+      {pdfDialog}
       <ContextMenu items={actions} label={character.name} className={cn(ui.card, "ornate texture-noise mb-4 p-4 sm:p-5")}>
         <Link href={backTo ?? "/characters"} className="-my-1 inline-flex min-h-10 items-center gap-1.5 text-sm text-stone-400 hover:text-amber-200">
           <ArrowLeft className="size-4" /> {backTo ? t("Back to the workshop") : t("Back to your characters")}
@@ -561,13 +562,7 @@ export default function CharacterDetailPage({
           </span>
           {working || portraitPending ? (
             <span role="status" className="live-in text-xs text-stone-400">
-              {pdfBusy
-                ? t("Preparing the PDF...")
-                : exporting
-                  ? t("Exporting...")
-                  : cloning
-                    ? t("Copying...")
-                    : t("Painting the portrait...")}
+              {exporting ? t("Exporting...") : cloning ? t("Copying...") : t("Painting the portrait...")}
             </span>
           ) : null}
         </div>

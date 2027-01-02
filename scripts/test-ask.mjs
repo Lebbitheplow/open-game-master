@@ -67,10 +67,16 @@ test("parseAskJson survives code fences and surrounding prose", () => {
 
 test("parseAskJson rejects unusable replies", () => {
   assert.equal(parseAskJson("", "story"), null);
-  assert.equal(parseAskJson("no json at all", "story"), null);
+  assert.equal(parseAskJson("```\nno json\n```", "story"), null);
   assert.equal(parseAskJson("{not valid json}", "story"), null);
   assert.equal(parseAskJson('{"citations":[]}', "story"), null, "an answerless reply is unusable");
   assert.equal(parseAskJson('{"answer":"   "}', "story"), null);
+});
+
+// Live, one local model in eight answered in prose, rightly, and the player
+// was told the answer was unusable (issue 1668).
+test("parseAskJson keeps an answer given in plain prose", () => {
+  assert.deepEqual(parseAskJson("No. It is packed away.", "sheet"), { answer: "No. It is packed away.", citations: [], scope: "sheet" });
 });
 
 test("parseAskJson drops malformed citations but keeps the answer", () => {

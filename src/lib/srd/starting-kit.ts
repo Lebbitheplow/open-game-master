@@ -37,7 +37,7 @@ export function classKitFor(classId: string): ClassKit | null {
 
 // Weapons of ODM's settings that the table files under "simple". "Any simple
 // weapon" in an SRD kit means the SRD's.
-const SETTING_SIMPLE = new Set(["Machete", "Crowbar", "Silvered Stake", "Censer Mace", "Hurled Vial"]);
+const SETTING_SIMPLE = new Set(["Machete", "Silvered Stake", "Censer Mace", "Hurled Vial"]);
 
 export function isFocusSlot(slot: KitSlot): slot is KitSlot & { filter: FocusFilter } {
   return Object.hasOwn(FOCUS_FORMS, slot.filter);

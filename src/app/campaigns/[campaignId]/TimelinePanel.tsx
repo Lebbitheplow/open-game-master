@@ -10,6 +10,7 @@ import { cn } from "@/lib/cn";
 import { LoadFailed, PanelLoading } from "./PanelKit";
 import { translateCalendarDate } from "./MessageParts";
 import type { TimelineKind, TimelineRow } from "@/lib/dm/timeline-logic";
+import { newsWords } from "@/lib/world/news-words";
 import { useT } from "@/lib/locale";
 
 // The campaign on one axis (docs/vtt-parity-implementation-plan.md 5.5):
@@ -139,7 +140,7 @@ export function TimelinePanel({ campaignId, refreshKey }: { campaignId: string; 
           const left = index % 2 === 0;
           const title = row.kind === "now" ? t("Now") : t(row.title);
           const when = row.when ? translateCalendarDate(t, row.when, calendar) : "";
-          const detail = row.detail === row.when ? "" : row.kind === "now" && row.detail ? translateCalendarDate(t, row.detail, calendar) : row.detail;
+          const detail = row.detail === row.when ? "" : row.kind === "now" && row.detail ? translateCalendarDate(t, row.detail, calendar) : row.kind === "fact" ? newsWords(t, row.detail) : row.detail;
           return (
             <li key={row.id} className={cn("lg:flex", left ? "lg:justify-start lg:pr-[52%]" : "lg:justify-end lg:pl-[52%]")}>
               <article

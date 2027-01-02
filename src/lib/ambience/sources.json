@@ -492,12 +492,12 @@
     "sha256": "08f3ea82ae81eb13fb24888aee5f1e125a7e434ac56c32a694bfa8d1694e2d60"
   },
   "spell_fire.opus": {
-    "title": "SSE Library: FIRE",
-    "author": "Unknown",
-    "license": "Public domain (CC0 or PD Mark)",
-    "source": "https://archive.org/details/SSE_Library_FIRE",
-    "url": "https://archive.org/download/SSE_Library_FIRE/WHOOSH%2FFIREWhsh_Flare%20whoosh_CS_USC.mp3",
-    "sha256": "68ca6f7e2633094fc998ba07e6aea95af916cc933e33ca498d33764e9fc2724e"
+    "title": "Short-Fireball-Woosh.flac (excerpt)",
+    "author": "wjl",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#spell_fire",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/spell_fire.opus#sha256=02e95462379ed11199e57d52f4bcd482aa46bb59a8557e6dec2b256d7a6387d4",
+    "sha256": "02e95462379ed11199e57d52f4bcd482aa46bb59a8557e6dec2b256d7a6387d4"
   },
   "sewer.opus": {
     "title": "Water Through Drain (With Reverb).wav",
@@ -596,60 +596,60 @@
     "sha256": "7f1b26233dbb072787d379d76a47b3c6b485831ec38c3ff0fdd8dfc23b466de9"
   },
   "sword_clash.opus": {
-    "title": "Swords Clash - High Quality #1",
-    "author": "Christopherderp",
-    "license": "Public domain (CC0 or PD Mark)",
-    "source": "https://freesound.org/people/Christopherderp/sounds/364529/",
-    "url": "https://cdn.freesound.org/previews/364/364529_3908740-hq.mp3",
-    "sha256": "ee233f3148a2881544b9f9ff2516cd78b9a8de7d7f2523267de80b091e721f97"
+    "title": "Sword Clash (excerpt)",
+    "author": "loudernoises",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#sword_clash",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/sword_clash.opus#sha256=49f2dc5933d0078b664fcdb8a43cee836f91b2df20d35f518d33ccd9cd8db73b",
+    "sha256": "49f2dc5933d0078b664fcdb8a43cee836f91b2df20d35f518d33ccd9cd8db73b"
   },
   "magic_cast.opus": {
-    "title": "Magic Healing Spell SFX - Fantasy RPG Restore Effect",
-    "author": "TommasoMotteran",
-    "license": "CC BY (attribution required)",
-    "source": "https://freesound.org/people/TommasoMotteran/sounds/853303/",
-    "url": "https://cdn.freesound.org/previews/853/853303_18681946-hq.mp3",
-    "sha256": "1da73a43db82c8284f9f334ed7417ff16cc564df302d1093f411854c8fd78937"
+    "title": "Magic SFX for Games (excerpt)",
+    "author": "suntemple",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#magic_cast",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/magic_cast.opus#sha256=346df7fa11cc5554dfe18ca7d60b08c03c3dcfc61fb179426c53c0e925beeea6",
+    "sha256": "346df7fa11cc5554dfe18ca7d60b08c03c3dcfc61fb179426c53c0e925beeea6"
   },
   "hit_melee.opus": {
-    "title": "custom_heavy_punch_kick_thud_impact_sound_10022025",
-    "author": "Artninja",
-    "license": "CC BY (attribution required)",
-    "source": "https://freesound.org/people/Artninja/sounds/828412/",
-    "url": "https://cdn.freesound.org/previews/828/828412_10996917-hq.mp3",
-    "sha256": "d7b9f6f6278d36efc60868c3f9c81f0be99d88528a06597c8f56b795c890b426"
+    "title": "Hit Impact Sword 3 (excerpt)",
+    "author": "CogFireStudios",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#hit_melee",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/hit_melee.opus#sha256=6553704f17137a340247a5ecbc46dd71fc0fd6cefe5b773b04142351c4fff6b1",
+    "sha256": "6553704f17137a340247a5ecbc46dd71fc0fd6cefe5b773b04142351c4fff6b1"
   },
   "hit_ranged.opus": {
-    "title": "Hit ranged (mix)",
-    "author": "Cultureshock007, 000600, Ali_6868",
+    "title": "Arrow Impact 1 (excerpt)",
+    "author": "Ali_6868",
     "license": "Public domain (CC0)",
     "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#hit_ranged",
-    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/hit_ranged.opus#sha256=8f56a17efdd36bdf03d82ce4c764a712b8a9f7711071359402e39e050f235612",
-    "sha256": "8f56a17efdd36bdf03d82ce4c764a712b8a9f7711071359402e39e050f235612"
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/hit_ranged.opus#sha256=9daf8072d5a0707f614543603530df3ca0a83384c83f9f6ed841b149f2e92ffc",
+    "sha256": "9daf8072d5a0707f614543603530df3ca0a83384c83f9f6ed841b149f2e92ffc"
   },
   "hit_crit.opus": {
-    "title": "Hit crit (mix)",
-    "author": "rubberduck, Qvantor, JC Sounds",
-    "license": "CC BY 4.0",
+    "title": "slashkut.wav (excerpt)",
+    "author": "Abyssmal",
+    "license": "Public domain (CC0)",
     "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#hit_crit",
-    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/hit_crit.opus#sha256=2273989c9922b1bf55eff45263753a839cbef7a15472fa06795e44e193848cd7",
-    "sha256": "2273989c9922b1bf55eff45263753a839cbef7a15472fa06795e44e193848cd7"
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/hit_crit.opus#sha256=fb1cfd1c0cdc3e876e454f721c8654fcd6aca21307ac2dc01c5efd95dcb665b3",
+    "sha256": "fb1cfd1c0cdc3e876e454f721c8654fcd6aca21307ac2dc01c5efd95dcb665b3"
   },
   "swing_miss.opus": {
-    "title": "Sword_whoosh_sound.mp3",
-    "author": "Artninja",
-    "license": "CC BY (attribution required)",
-    "source": "https://freesound.org/people/Artninja/sounds/700220/",
-    "url": "https://cdn.freesound.org/previews/700/700220_10996917-hq.mp3",
-    "sha256": "845d1b8d72e438688ff508d56df099723423bd592912f764928d1b3a87c29867"
+    "title": "Swosh Sword Swing (excerpt)",
+    "author": "qubodup",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#swing_miss",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/swing_miss.opus#sha256=238e08abfc121fabebc2a7c0f4fc1c0d3f7b141ba01b8f26a7b0680474610de0",
+    "sha256": "238e08abfc121fabebc2a7c0f4fc1c0d3f7b141ba01b8f26a7b0680474610de0"
   },
   "spell_cold.opus": {
-    "title": "Freeze Spell Magic – Ice Frost Cast",
-    "author": "TommasoMotteran",
-    "license": "CC BY (attribution required)",
-    "source": "https://freesound.org/people/TommasoMotteran/sounds/871078/",
-    "url": "https://cdn.freesound.org/previews/871/871078_18681946-hq.mp3",
-    "sha256": "75b2b49c1a40088e8468e415e6c6be64fc0d80b79307cef5f33bc7a1a81fb585"
+    "title": "Ice Magic Arrow_type 01 (excerpt)",
+    "author": "lotteria001",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#spell_cold",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/spell_cold.opus#sha256=89a50c7203d641858d743f611657fb942312a52274a3c032fcb199da75b8afb4",
+    "sha256": "89a50c7203d641858d743f611657fb942312a52274a3c032fcb199da75b8afb4"
   },
   "spell_radiant.opus": {
     "title": "User Interface Magic Chimes",
@@ -716,12 +716,12 @@
     "sha256": "9d05e41e048a4316ef2417d0ac46d556876796481fc89e70d02cbc8d0d0028e6"
   },
   "spell_thunder.opus": {
-    "title": "Sähköisiä räsähdyksiä / Electrical, short crackling, cracking, hissing sounds, like short-circuit, electric fault or electric shock, a close sound",
-    "author": "YleArkisto",
-    "license": "CC BY (attribution required)",
-    "source": "https://freesound.org/people/YleArkisto/sounds/367700/",
-    "url": "https://cdn.freesound.org/previews/367/367700_4415905-hq.mp3",
-    "sha256": "cdeba939eb59ecefe963cbe304fc9dda8c59f9a58dd2d8533384d38d639eb8a4"
+    "title": "ELECTRIC_ZAP_001.wav (excerpt)",
+    "author": "JoelAudio",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#spell_thunder",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/spell_thunder.opus#sha256=655b1eea45c229ff62d5c70bf72c7b4ef1357fc0a760ddbdc23212406998395d",
+    "sha256": "655b1eea45c229ff62d5c70bf72c7b4ef1357fc0a760ddbdc23212406998395d"
   },
   "armor_clatter.opus": {
     "title": "metal_falling_01.ogg (excerpt)",
@@ -1180,12 +1180,12 @@
     "sha256": "b9d9e55f7a43e98b1f393c9ecb12ab54cb7bc0ef60cf6bc76a3c3ef8085948c3"
   },
   "shield_block.opus": {
-    "title": "Shield block (mix)",
-    "author": "xkeril",
+    "title": "Block - [Rpg] 1 (excerpt)",
+    "author": "colorsCrimsonTears",
     "license": "Public domain (CC0)",
-    "source": "https://freesound.org/people/xkeril/sounds/815763/",
-    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/shield_block.opus#sha256=e6eb596a5a4e3de9cb9b17f2eb2de504da66865d6c89c7c9d277821c550c65fa",
-    "sha256": "e6eb596a5a4e3de9cb9b17f2eb2de504da66865d6c89c7c9d277821c550c65fa"
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#shield_block",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/shield_block.opus#sha256=12d8868ff878d5ebe366f0b8473508d948a6e775efd22ac8650a372464d04d95",
+    "sha256": "12d8868ff878d5ebe366f0b8473508d948a6e775efd22ac8650a372464d04d95"
   },
   "snowstorm.opus": {
     "title": "Snowstorm (loop)",
@@ -1858,5 +1858,743 @@
     "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#heavy_electric_arc",
     "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/heavy_electric_arc.opus#sha256=a52e1853c5884af999b94087e6275dcbc8d1d7a3207dbdfd390231ec7e9c12ea",
     "sha256": "a52e1853c5884af999b94087e6275dcbc8d1d7a3207dbdfd390231ec7e9c12ea"
+  },
+  "neon_city.opus": {
+    "title": "steady rain in the city.wav (excerpt)",
+    "author": "roofusj",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#neon_city",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/neon_city.opus#sha256=64fc4120105349d9a7112a67d610cad23b55894ddc1e2b20ec5ba4a416a0bd3a",
+    "sha256": "64fc4120105349d9a7112a67d610cad23b55894ddc1e2b20ec5ba4a416a0bd3a"
+  },
+  "neon_city-2.opus": {
+    "title": "Cyberpunk Atmosphere (excerpt)",
+    "author": "lindseysewell",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#neon_city-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/neon_city-2.opus#sha256=6d53501092aae517b343653eb4dda9b8d80304ce1445bebc40ba54a63e8941a6",
+    "sha256": "6d53501092aae517b343653eb4dda9b8d80304ce1445bebc40ba54a63e8941a6",
+    "tune": true
+  },
+  "neon_city-3.opus": {
+    "title": "Outside an urban rave (excerpt)",
+    "author": "OSFX",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#neon_city-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/neon_city-3.opus#sha256=94c45462dbc435974fa98fb3fab1cda6d6091b3f7240f5d9912818e901d9c04a",
+    "sha256": "94c45462dbc435974fa98fb3fab1cda6d6091b3f7240f5d9912818e901d9c04a",
+    "tune": true
+  },
+  "engine_room.opus": {
+    "title": "Industrial/Factory Fans (excerpt)",
+    "author": "IanStarGem",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#engine_room",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/engine_room.opus#sha256=f510f4a787b087ed4edf10815aaaae08428a4569f5efef0b053a1a601ef285a9",
+    "sha256": "f510f4a787b087ed4edf10815aaaae08428a4569f5efef0b053a1a601ef285a9"
+  },
+  "engine_room-2.opus": {
+    "title": "Engine room (Engine Order telegraph or chadbourn).mp3 (excerpt)",
+    "author": "Lewooz",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#engine_room-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/engine_room-2.opus#sha256=13b97c98a8d3a5251d44252d45cb6efa4eafb5a1c0d03922179be70db2385d4a",
+    "sha256": "13b97c98a8d3a5251d44252d45cb6efa4eafb5a1c0d03922179be70db2385d4a"
+  },
+  "engine_room-3.opus": {
+    "title": "EnginesTurbinesOne.wav (excerpt)",
+    "author": "pushkin",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#engine_room-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/engine_room-3.opus#sha256=f12241f63acb0525f3e7405992b9d76fca8b722b039e44bb7f60a5da87b02209",
+    "sha256": "f12241f63acb0525f3e7405992b9d76fca8b722b039e44bb7f60a5da87b02209"
+  },
+  "engine_room-4.opus": {
+    "title": "Ferry Boat Ambience (excerpt)",
+    "author": "Sotiris_Laskaris",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#engine_room-4",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/engine_room-4.opus#sha256=57bc57275be4c4e7cef379d528e48432dcca72eb58e56bca52c5eee993d13d29",
+    "sha256": "57bc57275be4c4e7cef379d528e48432dcca72eb58e56bca52c5eee993d13d29"
+  },
+  "starship.opus": {
+    "title": "Spaceship Ambience (excerpt)",
+    "author": "nick121087",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#starship",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/starship.opus#sha256=02fcbf0709076fb2aabecf438b064753756aa071d7384c13b2b8fba672bc290e",
+    "sha256": "02fcbf0709076fb2aabecf438b064753756aa071d7384c13b2b8fba672bc290e"
+  },
+  "starship-2.opus": {
+    "title": "deep_space_cargo_bay.wav (excerpt)",
+    "author": "JetSmith88",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#starship-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/starship-2.opus#sha256=0ff0cedfea578c47ac46651f7fc9d32aad3deb5d15aac462719fa73270c07d63",
+    "sha256": "0ff0cedfea578c47ac46651f7fc9d32aad3deb5d15aac462719fa73270c07d63"
+  },
+  "starship-3.opus": {
+    "title": "Energy shield (excerpt)",
+    "author": "Eevan",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#starship-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/starship-3.opus#sha256=f371ee17ab66475394131eb94eb07965ea1de2f1a902d7ad76def7fdd0d934fc",
+    "sha256": "f371ee17ab66475394131eb94eb07965ea1de2f1a902d7ad76def7fdd0d934fc"
+  },
+  "workshop.opus": {
+    "title": "Woodshop sawing planing.wav (excerpt)",
+    "author": "BitsyMcNics",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#workshop",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/workshop.opus#sha256=7a2f7a334b1239075c8abc799a3ef15a599006c4c7085aafe1712a95677cf9b3",
+    "sha256": "7a2f7a334b1239075c8abc799a3ef15a599006c4c7085aafe1712a95677cf9b3"
+  },
+  "workshop-2.opus": {
+    "title": "Old Mechanism (excerpt)",
+    "author": "qubodup",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#workshop-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/workshop-2.opus#sha256=b609934dec96a5612a86230fc3b2fa5374facfe52fba24ba583c824cf963dff6",
+    "sha256": "b609934dec96a5612a86230fc3b2fa5374facfe52fba24ba583c824cf963dff6"
+  },
+  "workshop-3.opus": {
+    "title": "Artists Workshop.wav (excerpt)",
+    "author": "Alex_hears_things",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#workshop-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/workshop-3.opus#sha256=9249ca2684e6a1165d839934e0a653b822f923d0a4a1ee09e434f680d82f416a",
+    "sha256": "9249ca2684e6a1165d839934e0a653b822f923d0a4a1ee09e434f680d82f416a"
+  },
+  "kitchen.opus": {
+    "title": "Bubbling Cauldron, A Witch Cooking (excerpt)",
+    "author": "LilMati",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#kitchen",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/kitchen.opus#sha256=1f16cf1bf2ade8cafb592b990b5a19898e34876b81b5efda6a073f503746b2d5",
+    "sha256": "1f16cf1bf2ade8cafb592b990b5a19898e34876b81b5efda6a073f503746b2d5"
+  },
+  "kitchen-2.opus": {
+    "title": "Kitchen Ambience (excerpt)",
+    "author": "brunoboselli",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#kitchen-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/kitchen-2.opus#sha256=6ec4a5497a09d4329ee26a06da3473d5565eb529f72038421acd8d1fe6f5e294",
+    "sha256": "6ec4a5497a09d4329ee26a06da3473d5565eb529f72038421acd8d1fe6f5e294"
+  },
+  "train_car.opus": {
+    "title": "Steam Train Interior.MP3 (excerpt)",
+    "author": "allh",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#train_car",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/train_car.opus#sha256=afb46fda17ed099656615a07345c121b1d3ccac76fa25152998bf326e763347a",
+    "sha256": "afb46fda17ed099656615a07345c121b1d3ccac76fa25152998bf326e763347a"
+  },
+  "train_car-2.opus": {
+    "title": "Interieur_train (excerpt)",
+    "author": "FloLogramm",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#train_car-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/train_car-2.opus#sha256=becc28f60fc8a97cf012dca408c28293cf66a145cde045e9776df00fdc5a0a1f",
+    "sha256": "becc28f60fc8a97cf012dca408c28293cf66a145cde045e9776df00fdc5a0a1f"
+  },
+  "train_car-3.opus": {
+    "title": "train interior ambience 1a (excerpt)",
+    "author": "Yoyodaman234",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#train_car-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/train_car-3.opus#sha256=fafd4c1c6e98b4d6fb5608bd4a4eb0886bfb02c72a46603846088f13976d9d31",
+    "sha256": "fafd4c1c6e98b4d6fb5608bd4a4eb0886bfb02c72a46603846088f13976d9d31"
+  },
+  "stable.opus": {
+    "title": "20149317_horse-being-brushed-while-shes-eating_ore-e-refineries_cool1_48000-16bit-mono_xxx_e-1-a_hevoslinja_aud.wav (excerpt)",
+    "author": "ldezem",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#stable",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/stable.opus#sha256=77f3e20c0524d41bc5c7af98d069eeea309ca5dd0a5bbc3ad11c667366d90e66",
+    "sha256": "77f3e20c0524d41bc5c7af98d069eeea309ca5dd0a5bbc3ad11c667366d90e66"
+  },
+  "stable-2.opus": {
+    "title": "S15-16 Horse trots in stable; movement in background.wav (excerpt)",
+    "author": "craigsmith",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#stable-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/stable-2.opus#sha256=d08ae6fca22db4dec47e9d3ea000e53371bdc18dabdbd8133fbeeecb311c6784",
+    "sha256": "d08ae6fca22db4dec47e9d3ea000e53371bdc18dabdbd8133fbeeecb311c6784"
+  },
+  "wasteland.opus": {
+    "title": "Dystopian Winds (excerpt)",
+    "author": "Alien_I_Trust",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#wasteland",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/wasteland.opus#sha256=4114b567b781e5534442f870a5093fbedcb192633dd20f4dfb7e2c33e20e616f",
+    "sha256": "4114b567b781e5534442f870a5093fbedcb192633dd20f4dfb7e2c33e20e616f"
+  },
+  "wasteland-2.opus": {
+    "title": "Inside an old factory in the ghost town of Humberstone (Chile). (excerpt)",
+    "author": "felix.blume",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#wasteland-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/wasteland-2.opus#sha256=a68f427e5e4edeea21ea9f8ef1c65a9755da55738c3a5668e12dc9ff0bdea721",
+    "sha256": "a68f427e5e4edeea21ea9f8ef1c65a9755da55738c3a5668e12dc9ff0bdea721"
+  },
+  "wasteland-3.opus": {
+    "title": "wind_howling_02.wav (excerpt)",
+    "author": "Fasolt",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#wasteland-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/wasteland-3.opus#sha256=3ddc379427c173777ebc5d16c24437be85e60834cf862cb31b985d208034abdb",
+    "sha256": "3ddc379427c173777ebc5d16c24437be85e60834cf862cb31b985d208034abdb"
+  },
+  "wasteland-4.opus": {
+    "title": "creaky boxcars.wav (excerpt)",
+    "author": "cognito perceptu",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#wasteland-4",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/wasteland-4.opus#sha256=d003683a3c6ddf86488237a4fed1fbd010a28baa5a5927d75aee936f72284312",
+    "sha256": "d003683a3c6ddf86488237a4fed1fbd010a28baa5a5927d75aee936f72284312"
+  },
+  "arena.opus": {
+    "title": "CRWDReac-SOCCER_Millerntor Stadium Crowd Reaction General Ambience 01_PHILIPP FEIT_FCSP 29.546_Sound Of Sankt Pauli (excerpt)",
+    "author": "itmightgetloud",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#arena",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/arena.opus#sha256=850f42223c4968c6e6ad23fcc2e41f6de91375ca3e49fc03f8ffde3cda115fb3",
+    "sha256": "850f42223c4968c6e6ad23fcc2e41f6de91375ca3e49fc03f8ffde3cda115fb3"
+  },
+  "arena-2.opus": {
+    "title": "noise#01.aif (excerpt)",
+    "author": "huubjeroen",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#arena-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/arena-2.opus#sha256=c0353608273a11ca70a19321dcba42fb3dd41083f944820424a019952f33abe1",
+    "sha256": "c0353608273a11ca70a19321dcba42fb3dd41083f944820424a019952f33abe1"
+  },
+  "arena-3.opus": {
+    "title": "Norwegian football match / soccer game ambience XY to ORTF, AB and Binaural (excerpt)",
+    "author": "Vogyik",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#arena-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/arena-3.opus#sha256=ca00679643d0545af6935d3374352a38181f298eaa781402f3e0b54ff91e2121",
+    "sha256": "ca00679643d0545af6935d3374352a38181f298eaa781402f3e0b54ff91e2121"
+  },
+  "alchemy_lab.opus": {
+    "title": "SCIENTIFIC LABORATORY AMBIENCE (excerpt)",
+    "author": "Elenalostale",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#alchemy_lab",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/alchemy_lab.opus#sha256=cc153a881dc30189f85a6e9544a624ecf186d482e5b3be07a61d5e3cf13dca31",
+    "sha256": "cc153a881dc30189f85a6e9544a624ecf186d482e5b3be07a61d5e3cf13dca31"
+  },
+  "alchemy_lab-2.opus": {
+    "title": "Boiling Liquid 1 (excerpt)",
+    "author": "Yoyodaman234",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#alchemy_lab-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/alchemy_lab-2.opus#sha256=76a38c26355a313bfcd76556aaa581806706eea045e05d999a27cb44ca131c53",
+    "sha256": "76a38c26355a313bfcd76556aaa581806706eea045e05d999a27cb44ca131c53"
+  },
+  "hit_melee-2.opus": {
+    "title": "Hit Swing Sword Small 3 (excerpt)",
+    "author": "CogFireStudios",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#hit_melee-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/hit_melee-2.opus#sha256=0499141472c971160fec53972abe52a613a5e762154f4e9d8c4b1f70269ba2ad",
+    "sha256": "0499141472c971160fec53972abe52a613a5e762154f4e9d8c4b1f70269ba2ad"
+  },
+  "hit_melee-3.opus": {
+    "title": "Sword Impact (excerpt)",
+    "author": "TheBuilder15",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#hit_melee-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/hit_melee-3.opus#sha256=58014f75ae6c02014fd80439883623eaa7fcb0cb27fa294337334adfb1dcb47e",
+    "sha256": "58014f75ae6c02014fd80439883623eaa7fcb0cb27fa294337334adfb1dcb47e"
+  },
+  "hit_melee-4.opus": {
+    "title": "Slash1.ogg (excerpt)",
+    "author": "Wenpire",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#hit_melee-4",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/hit_melee-4.opus#sha256=6d51c095b236224647fa989af5a239961e277cd9b483da50db1a1bd30ee45f06",
+    "sha256": "6d51c095b236224647fa989af5a239961e277cd9b483da50db1a1bd30ee45f06"
+  },
+  "hit_melee-5.opus": {
+    "title": "body_hit.wav (excerpt)",
+    "author": "insanity54",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#hit_melee-5",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/hit_melee-5.opus#sha256=dd5d4f9c9428f3069194a7f9613b8979d1d52d77901e37633d19be1413cb80c6",
+    "sha256": "dd5d4f9c9428f3069194a7f9613b8979d1d52d77901e37633d19be1413cb80c6"
+  },
+  "hit_ranged-2.opus": {
+    "title": "Arrow Impact 4 (excerpt)",
+    "author": "Ali_6868",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#hit_ranged-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/hit_ranged-2.opus#sha256=a23420bfc068869ecd553cde529098ddd92a68ade640f08c20d30a86d9dd652a",
+    "sha256": "a23420bfc068869ecd553cde529098ddd92a68ade640f08c20d30a86d9dd652a"
+  },
+  "hit_ranged-3.opus": {
+    "title": "Arrow.mp3 (excerpt)",
+    "author": "thecrow_br",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#hit_ranged-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/hit_ranged-3.opus#sha256=62051eef0c8dd395adc672e66fd699521d9136f719241ba256c8ff7b78fe867f",
+    "sha256": "62051eef0c8dd395adc672e66fd699521d9136f719241ba256c8ff7b78fe867f"
+  },
+  "hit_crit-2.opus": {
+    "title": "samurai slash (excerpt)",
+    "author": "nekoninja",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#hit_crit-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/hit_crit-2.opus#sha256=28c27cf6568a6036027ce4a47c1b4103d42702a55932849b0ae1773675aacd34",
+    "sha256": "28c27cf6568a6036027ce4a47c1b4103d42702a55932849b0ae1773675aacd34"
+  },
+  "hit_crit-3.opus": {
+    "title": "Pound of Flesh 1 (excerpt)",
+    "author": "magnuswaker",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#hit_crit-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/hit_crit-3.opus#sha256=f33c31f3548e965dc56964c69c542c8636450dfe9b4bb4385c3fcdf5c6353ea8",
+    "sha256": "f33c31f3548e965dc56964c69c542c8636450dfe9b4bb4385c3fcdf5c6353ea8"
+  },
+  "hit_crit-4.opus": {
+    "title": "Hard Candy / Bone Crunch (excerpt)",
+    "author": "clif_creates",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#hit_crit-4",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/hit_crit-4.opus#sha256=041d56efd9b9449e999bc9c89e8c6ffa100a9dd4cc5b48d97152e16914791b25",
+    "sha256": "041d56efd9b9449e999bc9c89e8c6ffa100a9dd4cc5b48d97152e16914791b25"
+  },
+  "swing_miss-2.opus": {
+    "title": "Woosh 2.mp3 (excerpt)",
+    "author": "XxChr0nosxX",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#swing_miss-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/swing_miss-2.opus#sha256=2e54db469354ac7ee13e5515f5e0d8d98ef64a53e1fc1b386cc641a9e10ca1be",
+    "sha256": "2e54db469354ac7ee13e5515f5e0d8d98ef64a53e1fc1b386cc641a9e10ca1be"
+  },
+  "swing_miss-3.opus": {
+    "title": "Loud Swosh 16 (excerpt)",
+    "author": "qubodup",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#swing_miss-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/swing_miss-3.opus#sha256=dacf50ea971566b6f24992542a0027433238651d3af047e1a92295f0534f6433",
+    "sha256": "dacf50ea971566b6f24992542a0027433238651d3af047e1a92295f0534f6433"
+  },
+  "swing_miss-4.opus": {
+    "title": "swing.mp3 (excerpt)",
+    "author": "GaussTheWizard",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#swing_miss-4",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/swing_miss-4.opus#sha256=06020c74a0612987a86cd48c7e3adceb3176d290677b9b8a254c9d92838a72dd",
+    "sha256": "06020c74a0612987a86cd48c7e3adceb3176d290677b9b8a254c9d92838a72dd"
+  },
+  "sword_clash-2.opus": {
+    "title": "Sword_Clash (7).wav (excerpt)",
+    "author": "JohnBuhr",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#sword_clash-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/sword_clash-2.opus#sha256=f0fd7ceae2aaa6e9bb8c4187dd5f53c0e9db287287d9fdf6ce717de226d5bae9",
+    "sha256": "f0fd7ceae2aaa6e9bb8c4187dd5f53c0e9db287287d9fdf6ce717de226d5bae9"
+  },
+  "sword_clash-3.opus": {
+    "title": "Sword_Clash (20).wav (excerpt)",
+    "author": "JohnBuhr",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#sword_clash-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/sword_clash-3.opus#sha256=167ac310084ed80cf992cd4daec2e28f4d5d139189c212e8a7d7ad0db19d32cf",
+    "sha256": "167ac310084ed80cf992cd4daec2e28f4d5d139189c212e8a7d7ad0db19d32cf"
+  },
+  "magic_cast-2.opus": {
+    "title": "Teleport - Rpg (excerpt)",
+    "author": "colorsCrimsonTears",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#magic_cast-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/magic_cast-2.opus#sha256=49ae11eb4a972365155d30341fd76a5e048d8a223429ff99e62e96ddf131a5c1",
+    "sha256": "49ae11eb4a972365155d30341fd76a5e048d8a223429ff99e62e96ddf131a5c1"
+  },
+  "magic_cast-3.opus": {
+    "title": "rpgPowerup.wav (excerpt)",
+    "author": "colorsCrimsonTears",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#magic_cast-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/magic_cast-3.opus#sha256=8fb47005455f1e6258363256fa8e9690a1ca7b33355819776042ca82afae1fc8",
+    "sha256": "8fb47005455f1e6258363256fa8e9690a1ca7b33355819776042ca82afae1fc8"
+  },
+  "spell_fire-2.opus": {
+    "title": "Fireball Explosion.wav (excerpt)",
+    "author": "Blankened",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#spell_fire-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/spell_fire-2.opus#sha256=410a57b5419df899e95b60a7625fafc7ee404d294b9448ea2b452f005d802f07",
+    "sha256": "410a57b5419df899e95b60a7625fafc7ee404d294b9448ea2b452f005d802f07"
+  },
+  "spell_fire-3.opus": {
+    "title": "Fire Burst Flash (excerpt)",
+    "author": "Za-Games",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#spell_fire-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/spell_fire-3.opus#sha256=4efc9904994633ec090d375d487ddcaf597caa89451fc896034ae8edfb73d629",
+    "sha256": "4efc9904994633ec090d375d487ddcaf597caa89451fc896034ae8edfb73d629"
+  },
+  "spell_fire-4.opus": {
+    "title": "Fire 2 - Rpg (excerpt)",
+    "author": "colorsCrimsonTears",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#spell_fire-4",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/spell_fire-4.opus#sha256=684301bc7daf6d2690b491f173eb69be650c7be298229bf9fecba8d6a42cc5a4",
+    "sha256": "684301bc7daf6d2690b491f173eb69be650c7be298229bf9fecba8d6a42cc5a4"
+  },
+  "spell_thunder-2.opus": {
+    "title": "thunder3.ogg (excerpt)",
+    "author": "Josh74000MC",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#spell_thunder-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/spell_thunder-2.opus#sha256=0013a43c0482d22e639c238b1b76eaaf560851c6ee83f92e6ff9f2cb12d3d0ea",
+    "sha256": "0013a43c0482d22e639c238b1b76eaaf560851c6ee83f92e6ff9f2cb12d3d0ea"
+  },
+  "spell_thunder-3.opus": {
+    "title": "Electricity 4 (excerpt)",
+    "author": "PureAudioNinja",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#spell_thunder-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/spell_thunder-3.opus#sha256=f0a3da287be4e7424017a386a0abb7cec34a677ea8d69aa2209b131b1dcc1299",
+    "sha256": "f0a3da287be4e7424017a386a0abb7cec34a677ea8d69aa2209b131b1dcc1299"
+  },
+  "spell_thunder-4.opus": {
+    "title": "strike 3 sec.wav (excerpt)",
+    "author": "Littlebrojay",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#spell_thunder-4",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/spell_thunder-4.opus#sha256=d35349031102ced7f220e21e84c92f1db38c2f9744a448d89169c9925396f239",
+    "sha256": "d35349031102ced7f220e21e84c92f1db38c2f9744a448d89169c9925396f239"
+  },
+  "spell_cold-2.opus": {
+    "title": "iceSpell.wav (excerpt)",
+    "author": "Relenzo2",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#spell_cold-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/spell_cold-2.opus#sha256=6da764e7c68177af8d1081b138aa19feb2c6c64bbd2301adec4c03cd1d85ab45",
+    "sha256": "6da764e7c68177af8d1081b138aa19feb2c6c64bbd2301adec4c03cd1d85ab45"
+  },
+  "spell_cold-3.opus": {
+    "title": "Freeze (excerpt)",
+    "author": "lori.mortimer",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#spell_cold-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/spell_cold-3.opus#sha256=c8957a4e25b2cf4b5be421e3eb0d7553b2d153c861450255ffc550cb7b34ba1e",
+    "sha256": "c8957a4e25b2cf4b5be421e3eb0d7553b2d153c861450255ffc550cb7b34ba1e"
+  },
+  "spell_cold-4.opus": {
+    "title": "ICEBrk_Break04_InMotionAudio_FREESampleSunday (excerpt)",
+    "author": "InMotionAudio",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#spell_cold-4",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/spell_cold-4.opus#sha256=20a902082afab3fb343827cd6e2c80324e01bcfc19d42030499fa68609ce2cc2",
+    "sha256": "20a902082afab3fb343827cd6e2c80324e01bcfc19d42030499fa68609ce2cc2"
+  },
+  "shield_block-2.opus": {
+    "title": "Attack Blocked.wav (excerpt)",
+    "author": "LilMati",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#shield_block-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/shield_block-2.opus#sha256=c1a9b2604b52ecd26cd45eab32c1687055593c8c0c6fa9b2480df08c00a788c9",
+    "sha256": "c1a9b2604b52ecd26cd45eab32c1687055593c8c0c6fa9b2480df08c00a788c9"
+  },
+  "shield_block-3.opus": {
+    "title": "block3.wav (excerpt)",
+    "author": "Empiremonkey",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#shield_block-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/shield_block-3.opus#sha256=b1913069289a13e0e83ecf3e3b1f20a196d038bb031801c328f8e425fbc938e3",
+    "sha256": "b1913069289a13e0e83ecf3e3b1f20a196d038bb031801c328f8e425fbc938e3"
+  },
+  "gunshot.opus": {
+    "title": "Single Pistol Gunshot 3.wav (excerpt)",
+    "author": "morganpurkis",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#gunshot",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/gunshot.opus#sha256=31858037fca5973620e51f290bbb53709785e0ac1d876b7fd135c509774283f3",
+    "sha256": "31858037fca5973620e51f290bbb53709785e0ac1d876b7fd135c509774283f3"
+  },
+  "gunshot-2.opus": {
+    "title": "Single Pistol Gunshot 3.3.wav (excerpt)",
+    "author": "morganpurkis",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#gunshot-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/gunshot-2.opus#sha256=5f187549647c5f2e136d41c03b31d39f44c79dd6964e83bb3ab940d9ac27a74e",
+    "sha256": "5f187549647c5f2e136d41c03b31d39f44c79dd6964e83bb3ab940d9ac27a74e"
+  },
+  "gunshot-3.opus": {
+    "title": "Gunshot.wav (excerpt)",
+    "author": "Cloud-10",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#gunshot-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/gunshot-3.opus#sha256=544189c85b1125ec4e20f2488b0e3f6e84632daf68c1da17d993fa7df4ce1829",
+    "sha256": "544189c85b1125ec4e20f2488b0e3f6e84632daf68c1da17d993fa7df4ce1829"
+  },
+  "gunshot-4.opus": {
+    "title": "357 Magnum Revolver Gunshot with Tail (excerpt)",
+    "author": "Shark_Anthony",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#gunshot-4",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/gunshot-4.opus#sha256=abb617d5e358c0822ef5ef2c492745a7c7cba59eaf425a9cbb4b0290eb124151",
+    "sha256": "abb617d5e358c0822ef5ef2c492745a7c7cba59eaf425a9cbb4b0290eb124151"
+  },
+  "energy_shot.opus": {
+    "title": "Projectile Shoot (excerpt)",
+    "author": "unfa",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#energy_shot",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/energy_shot.opus#sha256=fdc401b78d2ea24b798de447fea30e29f6a7a7e509b7a1562d542f254dddee6f",
+    "sha256": "fdc401b78d2ea24b798de447fea30e29f6a7a7e509b7a1562d542f254dddee6f"
+  },
+  "energy_shot-2.opus": {
+    "title": "PlasmaCannon.wav (excerpt)",
+    "author": "BigDino1995",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#energy_shot-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/energy_shot-2.opus#sha256=fd5780010c748641522860db32c84eb493ec1ceaec795f5c461fc949549a5765",
+    "sha256": "fd5780010c748641522860db32c84eb493ec1ceaec795f5c461fc949549a5765"
+  },
+  "energy_shot-3.opus": {
+    "title": "SciFi Gun - Plasma Slinger (excerpt)",
+    "author": "dpren",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#energy_shot-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/energy_shot-3.opus#sha256=f9775a41c3847c3af3fc7fddc2ae8afe13e11a65aacb878812b676ed529dc57b",
+    "sha256": "f9775a41c3847c3af3fc7fddc2ae8afe13e11a65aacb878812b676ed529dc57b"
+  },
+  "gun_reload.opus": {
+    "title": "Revolver Cocking.wav (excerpt)",
+    "author": "ajoyce86",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#gun_reload",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/gun_reload.opus#sha256=3d5cfb2320bf815c6139de8e4242496b468f16c4e9b451e2aa6e2eb4854d2477",
+    "sha256": "3d5cfb2320bf815c6139de8e4242496b468f16c4e9b451e2aa6e2eb4854d2477"
+  },
+  "gun_reload-2.opus": {
+    "title": "Mag reload (excerpt)",
+    "author": "SamsterBirdies",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#gun_reload-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/gun_reload-2.opus#sha256=47fc08cd10439141073e2b637ca84b5a91a5d05a1e61b4330578ee8d56c46d56",
+    "sha256": "47fc08cd10439141073e2b637ca84b5a91a5d05a1e61b4330578ee8d56c46d56"
+  },
+  "gun_reload-3.opus": {
+    "title": "GunRack2.mp3 (excerpt)",
+    "author": "AKkingStudio",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#gun_reload-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/gun_reload-3.opus#sha256=1b5bf5ad437ac6d346f968444ba10c1e362ff9ee77c054e3f1ba07cf3221cc58",
+    "sha256": "1b5bf5ad437ac6d346f968444ba10c1e362ff9ee77c054e3f1ba07cf3221cc58"
+  },
+  "cannon.opus": {
+    "title": "Cannon shot (excerpt)",
+    "author": "SamsterBirdies",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#cannon",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/cannon.opus#sha256=6dd0a47eb27483f5288e495f4679a879a5e216c8559be861ba724215a989f5f5",
+    "sha256": "6dd0a47eb27483f5288e495f4679a879a5e216c8559be861ba724215a989f5f5"
+  },
+  "cannon-2.opus": {
+    "title": "Gun Cannon (excerpt)",
+    "author": "SamsterBirdies",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#cannon-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/cannon-2.opus#sha256=1249adf2078665eb1d357e909a19ffcaccae46d8018bd8d1e6c67f2765b6c7f4",
+    "sha256": "1249adf2078665eb1d357e909a19ffcaccae46d8018bd8d1e6c67f2765b6c7f4"
+  },
+  "toast.opus": {
+    "title": "Cheers!.wav (excerpt)",
+    "author": "dazza007",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#toast",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/toast.opus#sha256=5439f4b3c4f172422cd2dae1d7a6f8b8043475b238f1ca421ec08b18287954f0",
+    "sha256": "5439f4b3c4f172422cd2dae1d7a6f8b8043475b238f1ca421ec08b18287954f0"
+  },
+  "toast-2.opus": {
+    "title": "glasses clinking (excerpt)",
+    "author": "waheegle",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#toast-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/toast-2.opus#sha256=e347054f4078bacabbaa1d7c524e1a4a9a9db11cb6a32dfbe7990c3d9b625852",
+    "sha256": "e347054f4078bacabbaa1d7c524e1a4a9a9db11cb6a32dfbe7990c3d9b625852"
+  },
+  "toast-3.opus": {
+    "title": "Glass Ding / Toast with champagne glasses (excerpt)",
+    "author": "Breviceps",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#toast-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/toast-3.opus#sha256=047ace789f526d57b77d8767fffc5f547bead1bfb31584f7bf79d6d4e8c29a00",
+    "sha256": "047ace789f526d57b77d8767fffc5f547bead1bfb31584f7bf79d6d4e8c29a00"
+  },
+  "toast-4.opus": {
+    "title": "GLASS CLINK.wav (excerpt)",
+    "author": "trexlasso",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#toast-4",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/toast-4.opus#sha256=4ee3c9d0f71ff6fb124e6a3068d496347c08023b192d01e2c663662617c46ebc",
+    "sha256": "4ee3c9d0f71ff6fb124e6a3068d496347c08023b192d01e2c663662617c46ebc"
+  },
+  "drink.opus": {
+    "title": "Drink / Drinking liquid (excerpt)",
+    "author": "Breviceps",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#drink",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/drink.opus#sha256=a8c5575e41d15d29f6dcbcfd67726d8bd4df0eb4ac9d4a1f6af9291f0b3d4c49",
+    "sha256": "a8c5575e41d15d29f6dcbcfd67726d8bd4df0eb4ac9d4a1f6af9291f0b3d4c49"
+  },
+  "drink-2.opus": {
+    "title": "Champagne Cork (excerpt)",
+    "author": "KenRT",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#drink-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/drink-2.opus#sha256=438e09e3c6009855a972eb833540b78b832b7e82fd293bec1ff9df9234494257",
+    "sha256": "438e09e3c6009855a972eb833540b78b832b7e82fd293bec1ff9df9234494257"
+  },
+  "drink-3.opus": {
+    "title": "bottle_open.flac (excerpt)",
+    "author": "drummy",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#drink-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/drink-3.opus#sha256=395f6ccd04c614632faf43e0ed865a69f76d4549e61a040f8c9000d1e525fa1a",
+    "sha256": "395f6ccd04c614632faf43e0ed865a69f76d4549e61a040f8c9000d1e525fa1a"
+  },
+  "quill.opus": {
+    "title": "Pencil Writing on Paper (excerpt)",
+    "author": "elliotlp",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#quill",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/quill.opus#sha256=cff8fda020419380ba3fe0a8489404ad4f8d97c6e8115fc67415d0cc4c91f80a",
+    "sha256": "cff8fda020419380ba3fe0a8489404ad4f8d97c6e8115fc67415d0cc4c91f80a"
+  },
+  "quill-2.opus": {
+    "title": "Signing document, writing quickly (excerpt)",
+    "author": "UnderASpell",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#quill-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/quill-2.opus#sha256=d351601e37001c2a96e916128562d8cea9c62537b779443d80220908b79d1bf6",
+    "sha256": "d351601e37001c2a96e916128562d8cea9c62537b779443d80220908b79d1bf6"
+  },
+  "quill-3.opus": {
+    "title": "Pencil writing on paper (4 strokes) (excerpt)",
+    "author": "ani_music",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#quill-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/quill-3.opus#sha256=06c39785b452cb6e497e293a8e1d8fe4cf22105f30563d032d397289bb34d96d",
+    "sha256": "06c39785b452cb6e497e293a8e1d8fe4cf22105f30563d032d397289bb34d96d"
+  },
+  "quill-4.opus": {
+    "title": "PEN SIGNATURE SIGNING 2.wav (excerpt)",
+    "author": "ListenTonyBoy",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#quill-4",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/quill-4.opus#sha256=42c52677c1f4fc4b04e6ba4043db83cb0f7968117174904ff2e8c5094c0e3dc8",
+    "sha256": "42c52677c1f4fc4b04e6ba4043db83cb0f7968117174904ff2e8c5094c0e3dc8"
+  },
+  "dig.opus": {
+    "title": "Digging in wet course sand (1) (excerpt)",
+    "author": "f3bbbo",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#dig",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/dig.opus#sha256=10aa77d6d932b08a3af156585a9d1c3fc966fdce51b9bd2036b59946b9b272f4",
+    "sha256": "10aa77d6d932b08a3af156585a9d1c3fc966fdce51b9bd2036b59946b9b272f4"
+  },
+  "dig-2.opus": {
+    "title": "Digging dirt (and grass) loop (excerpt)",
+    "author": "modusmogulus",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#dig-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/dig-2.opus#sha256=ee9b3ce3252b93b2ae2b446490e561d89ba8b6808fc8e75f2cc576c697e933c2",
+    "sha256": "ee9b3ce3252b93b2ae2b446490e561d89ba8b6808fc8e75f2cc576c697e933c2"
+  },
+  "dig-3.opus": {
+    "title": "shoveling-dirt (excerpt)",
+    "author": "JeffPearson",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#dig-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/dig-3.opus#sha256=cf6c0a6565ff2dce257e45ec574921cec8836a5c0e0117b0cbd2a3394e9d14c8",
+    "sha256": "cf6c0a6565ff2dce257e45ec574921cec8836a5c0e0117b0cbd2a3394e9d14c8"
+  },
+  "dig-4.opus": {
+    "title": "S04-30 Digging with shovel; poking ground.wav (excerpt)",
+    "author": "craigsmith",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#dig-4",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/dig-4.opus#sha256=7e33332aaa487150c264745244ab8b4e3da321c98157cd157288e7bbb8b5703c",
+    "sha256": "7e33332aaa487150c264745244ab8b4e3da321c98157cd157288e7bbb8b5703c"
+  },
+  "horse_gallop.opus": {
+    "title": "Horse Galloping.wav (excerpt)",
+    "author": "Max_Headroom",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#horse_gallop",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/horse_gallop.opus#sha256=8ee773868afdf126cf16e63c64179db0bc87462fec9520280b60dd1a48d6f7e5",
+    "sha256": "8ee773868afdf126cf16e63c64179db0bc87462fec9520280b60dd1a48d6f7e5"
+  },
+  "horse_gallop-2.opus": {
+    "title": "Horse Gallop - Loopable.mp3 (excerpt)",
+    "author": "HebronTheatre",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#horse_gallop-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/horse_gallop-2.opus#sha256=0d1df22d03521ba216192010c7c81eb95d454204b0d1fcf42fd0700ee37e9fdd",
+    "sha256": "0d1df22d03521ba216192010c7c81eb95d454204b0d1fcf42fd0700ee37e9fdd"
+  },
+  "horse_gallop-3.opus": {
+    "title": "HorseGallop1.wav (excerpt)",
+    "author": "gbnelso",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#horse_gallop-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/horse_gallop-3.opus#sha256=72002a7bd4cf2696eba8380e584ae81d54978501c65c8fefaf963ed3b114587e",
+    "sha256": "72002a7bd4cf2696eba8380e584ae81d54978501c65c8fefaf963ed3b114587e"
+  },
+  "anvil.opus": {
+    "title": "Anvil Hit 2 (excerpt)",
+    "author": "michorvath",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#anvil",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/anvil.opus#sha256=be14867ec0af03bb71f22b501d7f96d4b2396e24a4298bde073ee1d66185707a",
+    "sha256": "be14867ec0af03bb71f22b501d7f96d4b2396e24a4298bde073ee1d66185707a"
+  },
+  "anvil-2.opus": {
+    "title": "Anvil Hit 1 (excerpt)",
+    "author": "michorvath",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#anvil-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/anvil-2.opus#sha256=bfcebd870262218ea0f161719297c6999fbbe35b94c0a9d5525dd8d3dac8a5ea",
+    "sha256": "bfcebd870262218ea0f161719297c6999fbbe35b94c0a9d5525dd8d3dac8a5ea"
+  },
+  "anvil-3.opus": {
+    "title": "Metal Plate Hit 6 (excerpt)",
+    "author": "loganzsound",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#anvil-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/anvil-3.opus#sha256=5c851d05713577b4d97be0f05587deaafb702b97e2b4cde30be7b7ddbd58e01b",
+    "sha256": "5c851d05713577b4d97be0f05587deaafb702b97e2b4cde30be7b7ddbd58e01b"
+  },
+  "applause.opus": {
+    "title": "Small applause (excerpt)",
+    "author": "Breviceps",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#applause",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/applause.opus#sha256=82a5d8c2b10e031c5dba409f74b3d6fc5557538684b8e55f80c98f20135f2ccc",
+    "sha256": "82a5d8c2b10e031c5dba409f74b3d6fc5557538684b8e55f80c98f20135f2ccc"
+  },
+  "applause-2.opus": {
+    "title": "Cheer 1 short.wav (excerpt)",
+    "author": "jayfrosting",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#applause-2",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/applause-2.opus#sha256=b519edee938f5d2e0b8fbe5e93ec8a686a72eb23f319ee496d0e9ae8674fb68a",
+    "sha256": "b519edee938f5d2e0b8fbe5e93ec8a686a72eb23f319ee496d0e9ae8674fb68a"
+  },
+  "applause-3.opus": {
+    "title": "smallcrowd.wav (excerpt)",
+    "author": "moxobna",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#applause-3",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/applause-3.opus#sha256=e6e9db17f74ecbf6d8ab40f30964bc6495cb6c544f1ad061269c5190bf581abc",
+    "sha256": "e6e9db17f74ecbf6d8ab40f30964bc6495cb6c544f1ad061269c5190bf581abc"
   }
 }

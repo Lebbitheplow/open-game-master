@@ -260,6 +260,55 @@ await test("The Hand deals the lizardfolk's bite, the bonus attacks, and no use_
   assert.ok(card.disabled, "the War Priest card is open before the Attack action");
 });
 
+// The counters whose use is charged by another call and that the engine takes
+// only in a fight (the spell a surge moves is the turn's, the crown's swarm
+// falls on a fight's enemies): one row flag, read by the card and the tool
+// (src/lib/srd/counter-rules.ts counterGate). Their cards stayed open out of a
+// fight, where every play was refused.
+await test("Embodiment of the Law, the genre surges and The Crown Descends are shut out of a fight, as use_resource refuses them there; Adrenaline Surge and Vanish stay open.", async () => {
+  const { FRESH_TURN } = await import("../src/lib/battlemap/hand.ts");
+  const table = await openWorld({ campaign: { maxPlayers: 12 } });
+  const fights = await combatKit(table);
+  const holder = (id, name, build) => ({ id, name, hero: table.addHero({ maxHp: 60, proficiencies: TRAINED, ...build }) });
+  const FIGHT_ONLY = [
+    holder("sub_embodiment_of_the_law", "Embodiment of the Law", { class: "cleric", subclass: "Order Domain", level: 6 }),
+    holder("cyberpunk_surge_momentum", "Surge Momentum", { class: "esper", subclass: "Mindburner", level: 5 }),
+    holder("horror_the_rite_remembers", "The Rite Remembers", { class: "apostate", subclass: "Scarred Initiate", level: 5 }),
+    holder("post_apocalyptic_surge_of_change", "Surge of Change", { class: "aberrant", subclass: "Chimeric Strain", level: 5 }),
+    holder("steampunk_surge_casting", "Surge Casting", { class: "aether_channeler", subclass: "Storm Dynamo", level: 5 }),
+    holder("dark_fantasy_the_crown_descends", "The Crown Descends", { class: "vermin_lord", subclass: "King Beneath the Streets", level: 15 }),
+  ];
+  const EITHER = [
+    holder("horror_adrenaline_surge", "Adrenaline Surge", { class: "survivor", subclass: "The Last One Standing", level: 1 }),
+    holder("mystery_vanish", "Vanish", { class: "grifter", subclass: "The Long Con", level: 18 }),
+  ];
+  const cardOf = (entry, turn) => deriveHand(table.sheet(entry.hero.id), turn, {}).find((card) => card.id === `feature:${entry.id}`);
+  const fight = (entry) => ({ round: 1, orderReady: true, acting: { id: entry.hero.id, name: table.sheet(entry.hero.id).name }, surprised: { acting: [], reacting: [] } });
+  for (const entry of [...FIGHT_ONLY, ...EITHER]) {
+    assert.ok(table.sheet(entry.hero.id).resources[entry.id], `${entry.name}: the holder carries no such counter`);
+    assert.ok(cardOf(entry, { ...FRESH_TURN, table: null }), `${entry.name}: no card`);
+  }
+  for (const entry of FIGHT_ONLY) {
+    const shut = cardOf(entry, { ...FRESH_TURN, table: null });
+    assert.match(shut.disabled ?? "", /works on the creatures of a fight; there is none|is used in a fight, on a creature in it/, `${entry.name}: open with no fight on`);
+    assert.equal(shut.spent, false, entry.name);
+    const refused = await table.invoke("use_resource", { characterId: entry.hero.id, resource: entry.name });
+    // The tool's own check answers first, in its own words; either way it is a fight it asks for.
+    assert.equal(refused.ok, false, `${entry.name}: taken with no fight on`);
+    assert.match(refused.error ?? "", /fight.*Nothing was spent\./, `${entry.name}: ${JSON.stringify(refused)}`);
+    assert.equal(table.sheet(entry.hero.id).resources[entry.id].used, 0, `${entry.name}: the refusal spent a use`);
+    // In a fight, on the holder's own turn, the same rule leaves the card open.
+    assert.doesNotMatch(cardOf(entry, { ...FRESH_TURN, table: fight(entry) }).disabled ?? "", /creatures of a fight|is used in a fight/, entry.name);
+  }
+  for (const entry of EITHER) {
+    assert.equal(cardOf(entry, { ...FRESH_TURN, table: null }).disabled, null, `${entry.name}: shut out of a fight`);
+    const taken = await table.invoke("use_resource", { characterId: entry.hero.id, resource: entry.name });
+    assert.equal(taken.ok, true, `${entry.name}: ${taken.error}`);
+  }
+  await fights.endFight();
+  table.close();
+});
+
 casters.close();
 world.close();
 finish();

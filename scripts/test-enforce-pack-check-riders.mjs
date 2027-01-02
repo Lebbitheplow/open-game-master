@@ -173,11 +173,12 @@ await test("A Belt of Dwarvenkind's Persuasion rides a social check with a dwarf
   assert.notEqual(latestRoll(envoy.id).advantage, "advantage");
 });
 
-await test("A request_roll with the blade carried and no creature named is asked for one; named, it rolls with advantage.", async () => {
+await test("A request_roll with the blade carried and no creature named rolls, and says it took nobody the blade works on; named, it rolls with advantage.", async () => {
   world.patch(envoy.id, { equipment: [BLADE] });
-  const asked = await ai("request_roll", { kind: "skill_check", characterId: envoy.id, skill: "persuasion", difficulty: "moderate", reason: "talking the guard round" }, envoy);
-  assert.equal(asked.retry, true, "rolled without asking who the check is with");
-  assert.match(asked.error, /creature: its type/);
+  const unnamed = await ai("request_roll", { kind: "skill_check", characterId: envoy.id, skill: "persuasion", difficulty: "moderate", reason: "talking the guard round" }, envoy);
+  assert.equal(unnamed.ok, true, unnamed.error);
+  assert.match(unnamed.taken, /creature none/);
+  assert.notEqual(latestRoll(envoy.id).advantage, "advantage");
   const named = await ai("request_roll", { kind: "skill_check", characterId: envoy.id, skill: "persuasion", difficulty: "moderate", reason: "talking the guard round", creature: "humanoid" }, envoy);
   assert.equal(named.ok, true, named.error);
   assert.ok((named.conditionEffects ?? []).some((line) => /Glazed Blade/.test(line)), JSON.stringify(named.conditionEffects));

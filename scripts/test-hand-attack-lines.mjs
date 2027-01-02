@@ -101,6 +101,12 @@ test("Hex rides a spell attack's damage, as pc_attack adds it", () => {
   assert.equal(spellAttackLines(sheet({ conditions: ["hunter's mark (caster)"] }), 6, false).onHit, attackOnHitDice(sheet({ conditions: ["hunter's mark (caster)"] }), "spell", false).suffix);
 });
 
+test("a mark's card is aimed at an enemy; a buff its caster keeps is still their own", () => {
+  const known = ["Hunter's Mark", "Hex", "Divine Favor", "Mirror Image", "Expeditious Retreat", "Shield of Faith"];
+  const cards = deriveHand(sheet({ class: "warlock", spellcasting: { ability: "cha", slots: { 1: { max: 4, used: 0 }, 2: { max: 2, used: 0 } }, known, prepared: [], cantrips: [] } }), mine());
+  assert.deepEqual(known.map((name) => cards.find((card) => card.name === name)?.target), ["enemy", "enemy", "self", "self", "self", "ally"]);
+});
+
 // ---- the roll ----
 
 test("a blessed attacker's card names Bless's d4 beside its bonus, and the odds count it", () => {

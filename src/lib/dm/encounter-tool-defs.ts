@@ -43,7 +43,7 @@ export const startEncounterTool: ToolDef = {
               cr: {
                 type: "number",
                 description:
-                  "Only for an invented enemy with no matching monster: its challenge rating.",
+                  "Its challenge rating, when not the monster's own: a boss, or an invented enemy.",
               },
               returning: { type: "string", description: "An earlier fight's enemyId." },
               race: { type: "string", description: "A humanoid's people (elf, dwarf...), for their face." },
@@ -60,7 +60,12 @@ export const startEncounterTool: ToolDef = {
           type: "array",
           items: { type: "string" },
           description:
-            "Too far to reach it in a few rounds, or unaware of it; behind a door is NOT absent. They roll no initiative and get no place in the order and no token until request_roll kind=initiative brings them in. Someone close but out of sight hears the fight, rolls initiative now and acts on their own turn. Omit it when everyone is near.",
+            "Party and NPCs too far off, unaware, or with no way through (barred, not just shut); [] if none. No initiative, token or harm until request_roll kind=initiative (an NPC: npc_state withParty true). Someone close but out of sight is NOT absent.",
+        },
+        behindDoor: {
+          type: "array",
+          items: { type: "string" },
+          description: "Those in the next room or below, behind a shut door or hatch they can open. They roll now, enter on their turn.",
         },
         ambush: {
           type: "string",
@@ -72,7 +77,7 @@ export const startEncounterTool: ToolDef = {
           type: "string",
           enum: ["none", "enemies", "party"],
           description:
-            "A whole side the story already caught off guard, overriding ambush. Default: 'none'.",
+            "A whole side caught off guard with nobody hiding. Default: 'none'.",
         },
         scene: {
           type: "string",
@@ -107,11 +112,16 @@ export const startEncounterTool: ToolDef = {
               maximum: MAX_OPENINGS,
               description: "A door, then windows. At least 1. Default: 2. A window is seen and shot through, and only a flier or a jump crosses it.",
             },
+            outside: { type: "array", items: { type: "string" }, description: "Who of the party's side is outside too." },
           },
           required: ["enemySide"],
         },
       },
-      required: ["enemies"],
+      // absent is asked for every time: left optional, a narrator who had just
+      // told of a hero shut in the cellar fielded them in the hall all the same
+      // (issue 1787). behindDoor beside it, so a door is not taken for a wall.
+      // A call without them still runs, with everyone there.
+      required: ["enemies", "absent", "behindDoor"],
     },
   },
 };
@@ -138,15 +148,15 @@ export const enemyAttackTool: ToolDef = {
         advantage: {
           type: "string",
           enum: ["none", "advantage", "disadvantage"],
-          description: "Situational advantage the server cannot see: needs advantageSource 'other' and advantageReason. Conditions, light, cover, range, flanking, spells and Pack Tactics are the server's already.",
+          description: "A disadvantage the server cannot see: needs advantageSource 'other' and advantageReason. Any advantage, and what comes of conditions, light, cover, range and spells, is the server's already.",
         },
         advantageSource: {
           type: "string",
           enum: [...ADVANTAGE_SOURCES],
           description:
-            "Where the advantage or disadvantage comes from; only 'other' counts.",
+            "Where the disadvantage comes from; only 'other' counts.",
         },
-        advantageReason: { type: "string", description: "The circumstance behind advantage, in a few words." },
+        advantageReason: { type: "string", description: "The circumstance behind it, in a few words." },
         nonlethal: {
           type: "boolean",
           description: "Melee, to take them alive: dropped to 0 HP they are stable, not dying.",

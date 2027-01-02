@@ -3,7 +3,7 @@ import { deployPreparedMap } from "@/lib/dm/map-library";
 import { applyStudioMap } from "@/lib/dm/map-studio";
 import type { EncounterTemplate } from "@/lib/db/encounter-templates";
 import { allocateSeq } from "@/lib/db/campaigns";
-import { getActiveEncounter, listEnemies, nameEnemyLeader, patchEnemyIdentity, setEncounterLeadWays, setEncounterNote, type EncounterEnemy } from "@/lib/db/encounters";
+import { getActiveEncounter, listEnemies, nameEnemyLeader, patchEnemyIdentity, setEncounterLeadWays, setEncounterNote, setEncounterSource, type EncounterEnemy } from "@/lib/db/encounters";
 import {
   getBattleMapForEncounter,
   getTokenByRef,
@@ -14,6 +14,9 @@ import {
 } from "@/lib/db/battle-maps";
 import { restandLeader } from "@/lib/dm/leader-stand";
 import { passPrize } from "@/lib/dm/kit";
+import { placeCarried } from "@/lib/dm/carried";
+import { fieldRolledItems } from "@/lib/dm/rolled-items";
+import { fightSource } from "@/lib/dm/company-fill";
 import { seatBigFoes, seatMountedParty } from "@/lib/dm/mount-space";
 import { insertNote } from "@/lib/db/notes";
 import { nearestOpenTile } from "@/lib/battlemap/paint";
@@ -89,7 +92,9 @@ export function asFielded(started: Record<string, unknown>, encounterId: string 
 // made: a slot the roster no longer has, or a tile that is now rock, is
 // skipped rather than undoing a fight the enemies are already rolled into.
 // Returns what the events that open the fight told the table.
-export function applyTemplateExtras(campaign: Campaign, userId: string, template: EncounterTemplate): string[] {
+// `groupsOf`: the table whose factions and cultures the plan names, this one
+// but for a test fight, whose table has none of its workshop's.
+export function applyTemplateExtras(campaign: Campaign, userId: string, template: EncounterTemplate, groupsOf = campaign.id): string[] {
   const extras = template.extras;
   const hasBoardWork = extras.placements.length || extras.hidden.length || extras.overrides.length || extras.entry;
   const encounter = getActiveEncounter(campaign.id);
@@ -103,6 +108,13 @@ export function applyTemplateExtras(campaign: Campaign, userId: string, template
   if (encounter && note) {
     setEncounterNote(encounter.id, note);
   }
+  // Whose fight it is, with how they fight as their page says today (issue
+  // 1500; src/lib/dm/fight-prep-logic.ts): read once, here, and kept with
+  // the fight as its notes are.
+  const source = encounter && extras.source ? fightSource(groupsOf, extras.source) : null;
+  if (encounter && source) {
+    setEncounterSource(encounter.id, source);
+  }
   // The creature the author named leads the side (issue 1501, ruling 3):
   // marked on its row, where morale, the rally, the wits and the party's
   // reading of the side all look first.
@@ -112,6 +124,30 @@ export function applyTemplateExtras(campaign: Campaign, userId: string, template
     // The leader holds its kind's prize (issue 1500; src/lib/dm/kit.ts):
     // the lots were thrown before the plan could say who leads.
     passPrize(encounter.id, named);
+  }
+  // What the author placed on a creature (issue 1500, magic items on
+  // enemies; src/lib/dm/carried.ts): on its own block, a weapon in its hand.
+  // After the prize has found its holder, which a placed weapon replaces,
+  // and before an override names the creature, which is the last word on
+  // what it is called.
+  let carrying = false;
+  if (encounter) {
+    for (const override of extras.overrides) {
+      const enemy = override.items?.length ? matched.get(override.slot) : null;
+      if (enemy && placeCarried(campaign, enemy, override.items ?? [])) {
+        carrying = true;
+      }
+    }
+    // And what the rest are found with (issue 1500, step 2;
+    // rolled-items.ts): thrown here for a prepared fight, not as its
+    // creatures were made, so the author's word wins. One they placed
+    // anything on is passed over, and the leader they named is the leader.
+    // A Cast NPC has things of their own, and one come back from an earlier
+    // fight is as that fight left it.
+    const fresh = listEnemies(encounter.id).flatMap((enemy) => (enemy.npcId || enemy.carriedFrom ? [] : [enemy.id]));
+    if (fieldRolledItems(campaign, encounter.id, fresh)) {
+      carrying = true;
+    }
   }
   // Each creature's job in the side (issue 1500, part 2), by the roster line
   // it was made from: on its row, where the engine reads it when it picks
@@ -145,23 +181,28 @@ export function applyTemplateExtras(campaign: Campaign, userId: string, template
     }
     if (map) {
       const tokens = listTokens(map.id);
-      const taken = occupiedTiles(map, tokens, null);
-      const moveTo = (tokenId: string, from: { x: number; y: number }, current: { x: number; y: number }) => {
-        taken.delete(tileIndex(map.width, current.x, current.y));
+      const party = extras.entry ? tokens.filter((entry) => entry.kind === "pc") : [];
+      const planned = extras.placements.flatMap((placement) => {
+        const enemy = matched.get(placement.slot);
+        const token = enemy ? getTokenByRef(map.id, enemy.id) : null;
+        return token ? [{ id: token.id, to: placement }] : [];
+      });
+      // Whoever the plan moves is lifted off the board before anybody is set
+      // down: a hero still standing where the first board had them took a
+      // planned square, and the creature meant for it stood beside it.
+      const lifted = new Set([...planned, ...party].map((token) => token.id));
+      const taken = occupiedTiles(map, tokens.filter((token) => !lifted.has(token.id)), null);
+      const moveTo = (tokenId: string, from: { x: number; y: number }) => {
         const spot = nearestOpenTile(map.terrain, map.width, map.height, from, taken);
         taken.add(tileIndex(map.width, spot.x, spot.y));
         placeToken(tokenId, spot.x, spot.y);
       };
-      for (const placement of extras.placements) {
-        const enemy = matched.get(placement.slot);
-        const token = enemy ? getTokenByRef(map.id, enemy.id) : null;
-        if (token) {
-          moveTo(token.id, placement, token);
-        }
+      for (const token of planned) {
+        moveTo(token.id, token.to);
       }
       if (extras.entry) {
-        for (const token of tokens.filter((entry) => entry.kind === "pc")) {
-          moveTo(token.id, extras.entry, token);
+        for (const token of party) {
+          moveTo(token.id, extras.entry);
         }
         // The party was set down a square each by the entry; a rider needs
         // the mount's space there (issue 1055).
@@ -190,7 +231,7 @@ export function applyTemplateExtras(campaign: Campaign, userId: string, template
   }
   // Every screen drew the fight as it was made: who leads it, and what each
   // copy is called once the prize has changed hands, are told now.
-  if (encounter && (hasBoardWork || named || extras.leadWays)) {
+  if (encounter && (hasBoardWork || named || extras.leadWays || source?.leadWays || carrying)) {
     publishEncounter(campaign.id);
   }
   const lines = describeExtras(extras, template.enemies);

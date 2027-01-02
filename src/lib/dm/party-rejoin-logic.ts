@@ -1,4 +1,6 @@
-import { heardOf, narratedPart, spokenAside, type PartyGroup, type SceneLine } from "@/lib/dm/party-split-logic";
+import { heardOf, narratedPart, type PartyGroup, type SceneLine } from "@/lib/dm/party-split-logic";
+import { staysBehind } from "@/lib/dm/parting-words";
+import { spokenAside } from "@/lib/dm/spoken-aside";
 import { containsPhrase, textKey, words as wordsOf } from "@/lib/language/text-logic";
 
 // A split party coming back together, read from the players' own words (arc
@@ -56,6 +58,38 @@ export function comingTo(away: readonly PartyGroup[], history: readonly SceneLin
 }
 
 const ASKED = /[?？]["'”’»)\]\s]*$/u;
+
+// Whether a post's acts put its hero at the place: the place's whole name, or
+// at an English table its last word after a word of being or going there ("by
+// the Keel door" for The Salted Keel).
+function placesAt(text: string, place: string, english: boolean): boolean {
+  const acts = spokenAside(text);
+  if (containsPhrase(acts, place)) {
+    return true;
+  }
+  const last = wordsOf(place).at(-1) ?? "";
+  return english && last.length >= 4 && ["at", "in", "into", "inside", "to", "by", "through"].some((word) => containsPhrase(acts, `${word} the ${last}`));
+}
+
+// Everybody of the groups one of whom has written that they are at `place`,
+// but for whoever's own words stay where they are. The record had three heroes
+// at a basin they had left together, and two of their posts sat and played in
+// the tavern the scene was at (full epic run 2027-01-01): the third had only
+// "taken a corner table", and her roll was refused as made elsewhere. The
+// party stays together unless a hero's own words say otherwise.
+export function groupsComingTo(away: readonly PartyGroup[], history: readonly SceneLine[], place: string, english: boolean): string[] {
+  const elsewhere = textKey(place) ? away.filter((group) => textKey(group.place) !== textKey(place)) : [];
+  return elsewhere.flatMap((group) => {
+    const lines = waitingElsewhere([group], history).filter((line) => !ASKED.test(line.content));
+    if (!lines.some((line) => placesAt(line.content, place, english))) {
+      return [];
+    }
+    return group.ids.filter((id) => {
+      const own = lines.filter((line) => line.characterId === id);
+      return own.some((line) => placesAt(line.content, place, english)) || !english || !own.some((line) => staysBehind(spokenAside(line.content)));
+    });
+  });
+}
 
 export const REJOIN_PROMPT_START = "You read what the players at a tabletop RPG table just said, and tell whether characters who are apart come together";
 

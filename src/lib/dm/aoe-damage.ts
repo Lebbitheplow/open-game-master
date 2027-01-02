@@ -2,6 +2,7 @@
 // spell planned by aoe-spell.ts, an enemy's breath or spell by enemy-casting.ts,
 // a trap). Split out of encounter-tools-extra.ts; never imports encounter-tools.
 
+import { storySpellHint } from "@/lib/dm/story-saves";
 import { petNamedOn, petOfRef } from "@/lib/dm/pet-on-board";
 import { petCreatureType } from "@/lib/dm/pet-build";
 import { tilesApart } from "@/lib/dm/board-reach";
@@ -12,6 +13,7 @@ import { sheetIntelligence, sparedByIntelligence } from "@/lib/dm/spell-spares-l
 import { proofUnresisted } from "@/lib/dm/genre-gh-proof";
 import { echoAreaSave } from "@/lib/dm/mt-fb-echo";
 import { beguilingBroken } from "@/lib/dm/mt-fb-arrow-riders";
+import { duelBroken } from "@/lib/dm/compelled-duel";
 import { magicImmunityNote } from "@/lib/dm/monster-traits";
 import { abilityAreaShape, areaProblem, spellAreaShape, type AreaShape } from "@/lib/dm/aoe-shape";
 import { aimAtHero, aimsAtNamed } from "@/lib/dm/enemy-found";
@@ -30,7 +32,7 @@ import { harmSource } from "@/lib/roll-sources";
 import { getBattleMapForEncounter, getTokenByRef, listHiddenRefIds } from "@/lib/db/battle-maps";
 import { actionUsed, areaParts, damageNote, effectUsed, foeTarget, keptTarget, type NamedTarget, saveSaid, sheetTarget, spellUsed, thrownSaid } from "@/lib/roll-parts";
 import type { DmTurn } from "@/lib/db/dm-turns";
-import { isValidExpression, rollExpression } from "@/lib/dice";
+import { rollExpression } from "@/lib/dice";
 import { spendWrath, wrathApplies, WRATH_NOTE } from "@/lib/dm/destructive-wrath";
 import { expressionMaximum } from "@/lib/dm/destructive-wrath-logic";
 import type { SaveAbility } from "@/lib/bestiary/statblock";
@@ -70,7 +72,7 @@ import { sheetCreatureType } from "@/lib/dm/summon-rules";
 import { textKey } from "@/lib/language/text-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { spellReachProblem, spellWardOn } from "@/lib/dm/cast-reach";
-import { partsTaken, partsTotal, splitDamageExpression, type DamagePart } from "@/lib/dm/aoe-parts";
+import { areaEffectProblem, partsTaken, partsTotal, splitDamageExpression, type DamagePart } from "@/lib/dm/aoe-parts";
 import { endingOf, landTypedParts } from "@/lib/dm/enemy-blow";
 import { moraleAfterBlow } from "@/lib/dm/morale";
 import { castingHold, outOfReach } from "@/lib/dm/spell-planes";
@@ -123,7 +125,7 @@ export function handleAoeDamage(
 ): ToolResult {
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return noFightRefusal(campaign.id, "No active encounter: aoe_damage hits creatures in a fight. Call start_encounter first.", rawArguments);
+    return noFightRefusal(campaign.id, `No active encounter: aoe_damage hits creatures in a fight. Call start_encounter first.${storySpellHint(campaign, rawArguments)}`, rawArguments);
   }
   let args: z.infer<typeof aoeArgsSchema>;
   try {
@@ -515,6 +517,7 @@ export function handleAoeDamage(
       casterCharacterId: args.casterCharacterId,
       level: args.level,
       damage: args.damage,
+      laysZone: areaOnly,
       overchannel: args.overchannel,
       sparedCharacterIds: args.sparedCharacterIds,
       ...(args.saveAbility ? { saveAbility: args.saveAbility as SaveAbility } : {}),
@@ -591,6 +594,12 @@ export function handleAoeDamage(
     if (args.damage === undefined && !prepared.condition && !(prepared.strain && tracksPlayed(campaign)) && !prepared.hitPointPool && !zoneRowFor(prepared.name)) {
       return { error: `${prepared.name} forces no save with damage or a condition on ${prepared.enemy.displayName}'s block; narrate what it does, or use its attacks.`, retry: true };
     }
+    // Asked before it pays: a block that lists nothing keeps the caller's
+    // dice, and dice the server cannot read cost the creature its action.
+    const unread = prepared.hitPointPool ? null : areaEffectProblem(args.damage, Boolean(prepared.condition || (prepared.strain && tracksPlayed(campaign)) || laysCondition || areaOnly));
+    if (unread) {
+      return unread;
+    }
     // One breath, one cone: everyone caught fits one placement of the shape
     // the block prints (src/lib/dm/aoe-shape.ts).
     const area = laidArea = args.enemyAbility ? abilityAreaShape(prepared.enemy.stats, args.enemyAbility) : args.spell ? spellAreaShape(args.spell, spellAuthorsFor(campaign)) : null;
@@ -641,8 +650,11 @@ export function handleAoeDamage(
   if (plan?.mech?.hitPointPool) {
     return aoePool(campaign, encounter.id, plan, enemyTargets, corrections);
   }
-  if (args.damage === undefined && !plan?.conditions.length && !plan?.mech?.riders && !enemyUse?.condition && !(enemyUse?.strain && tracksPlayed(campaign)) && !laysCondition && !areaOnly) {
-    return { error: "aoe_damage needs damage (dice or a number), a condition, or a known spell that lays one.", retry: true };
+  if (!plan && !enemyUse) {
+    const problem = areaEffectProblem(args.damage, Boolean(laysCondition || areaOnly));
+    if (problem) {
+      return problem;
+    }
   }
 
   // The damage rolls once for the whole effect; a spell that deals none
@@ -680,9 +692,6 @@ export function handleAoeDamage(
   if (typeof args.damage === "number") {
     total = args.damage;
   } else if (args.damage) {
-    if (!isValidExpression(args.damage)) {
-      return { error: `Invalid damage expression "${args.damage}".`, retry: true };
-    }
     // A creature's spell as well as a character's (a mage's Ice Storm).
     const secondType = plan?.secondType ?? plan?.mech?.secondType ?? enemyUse?.secondType;
     // A character's plan split its dice before the riders' joined (aoe-spell.ts).
@@ -820,6 +829,8 @@ export function handleAoeDamage(
     const one = aimed.length ? heightenedOne(aimed, true) : heightenedOne(foes.length ? foes : savers, !caughtByArea);
     return one && heightenedSave(campaign, caster.id).disadvantage ? one : null;
   })();
+  // A harmful area that catches anyone but the foe of the caster's duel ends it.
+  const duelEnded = plan && !repeating ? duelBroken(campaign, turn.id, plan.caster.id, enemyTargets.map((enemy) => enemy.id)) : null;
   // Enemy saves roll silently from stat blocks; results ride the table.
   for (const [index, enemy] of enemyTargets.entries()) {
     // A Beguiling Arrow's charm ends on its ally's damage or forced save.
@@ -1176,6 +1187,7 @@ export function handleAoeDamage(
     halfOnSave,
     results,
     ...(corrections.length ? { corrected: corrections } : {}),
+    ...(duelEnded ? { duelEnded } : {}),
     ...(unmatched.length ? { unmatchedTargets: unmatched } : {}),
     ...(skippedDead.length ? { skippedDead } : {}),
     ...(enemyConcentration ? { enemyConcentration } : {}),

@@ -125,8 +125,12 @@ export type HomebrewGearDef = {
   cursed?: boolean;
 };
 
+// A weapon somebody writes is one people train with: never the "improvised" a
+// tool is (src/lib/srd/weapons.ts).
+type HomebrewWeapon = SrdWeapon & { category: (typeof WEAPON_CATEGORIES)[number] };
+
 export type HomebrewGear = {
-  weapon?: SrdWeapon;
+  weapon?: HomebrewWeapon;
   armor?: SrdArmor;
   magic?: HomebrewMagic;
   def?: HomebrewGearDef;
@@ -186,7 +190,7 @@ export function damageProblem(dice: string): string | null {
     : null;
 }
 
-export function normalizeWeapon(raw: unknown, name: string): Outcome<SrdWeapon> {
+export function normalizeWeapon(raw: unknown, name: string): Outcome<HomebrewWeapon> {
   const source = (raw ?? {}) as Raw;
   const damage = text(source.damage, 40);
   if (!damage) {

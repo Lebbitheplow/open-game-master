@@ -652,7 +652,8 @@ export function castSpell(
   // own turn with the free object interaction unspent, a weapon is put away
   // first (cast-rules.ts weaponToStow), at the spend below. A reaction has
   // no object interaction, so its hands are as they are.
-  const asHeld = castComponents(sheet, facts, grant, extras, { handsFree: !inFight });
+  const sold = () => noMarketHere(campaign.id, sheet.id);
+  const asHeld = castComponents(sheet, facts, grant, extras, { handsFree: !inFight, noMarket: sold });
   const handsOnly = inFight && asHeld.problem !== null && castComponents(sheet, facts, grant, extras, { handsFree: true }).problem === null;
   // A spell cast into a bead or a ring is cast like any other (the Hand's
   // Arcane Abeyance card stays open on the same terms, hand-spells.ts), and
@@ -671,7 +672,7 @@ export function castSpell(
     handsOnly && !noHandAsked && !reactionTime && encounter && ownTurnOf(encounter, sheet.id) && !ownBudget(encounter, sheet)?.interaction
       ? weaponToStow(sheet)
       : null;
-  const made = stow ? castComponents(sheet, facts, grant, extras, { handsFree: true }) : asHeld;
+  const made = stow ? castComponents(sheet, facts, grant, extras, { handsFree: true, noMarket: sold }) : asHeld;
   const byPoints = pointsPayFirst(campaign.id, sheet, pointsOffer, made, { inFight, units: input.units });
   const components = byPoints && pointsOffer?.bare ? { facts: bareFacts(facts), problem: null } : made;
   const castFacts = components.facts;

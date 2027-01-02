@@ -24,6 +24,7 @@ import { boardCatchesCast } from "@/lib/dm/area-casting";
 import { summonSpellFor } from "@/lib/srd/summon-spells";
 import { isFindFamiliar } from "@/lib/srd/familiar-forms";
 import { describeCastingTime } from "@/lib/srd/spell-facts";
+import { asTakenWillingly } from "@/lib/srd/unwilling-saves";
 import type { DirectContext, MessageIntent } from "@/lib/dm/intent-logic";
 
 export function directContextFor(campaignId: string, intent: MessageIntent, authors: string[], characterId: string): DirectContext {
@@ -90,6 +91,7 @@ export function directContextFor(campaignId: string, intent: MessageIntent, auth
     ...((summoning || familiar) && typeof facts?.castingTime === "number" && heldHere ? { long: true } : {}),
     ...(pick && zone ? { lasting: { pick, ...(zone.catchesWhenLaid && !boardCatches ? { catches: true } : {}) } } : {}),
     ...(facts?.range.kind === "self" ? { selfOnly: true } : {}),
+    ...(mech && runsAs && asTakenWillingly(runsAs, mech) ? { willing: true } : {}),
     ...(mech?.dispel ? { dispel: true } : {}),
     ...(beam ? { beam: true } : {}),
     ...(ringBegins ? { ringBegins: true } : {}),

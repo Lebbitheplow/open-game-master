@@ -18,11 +18,13 @@ import {
   type CasterView,
 } from "@/lib/srd/spell-prep";
 import { SpellBook, type SpellTile } from "./SpellBook";
+import { MaterialNote } from "./MaterialNote";
 import { useLocale, useT } from "@/lib/locale";
 import { useSpellLookups, useWiderSpellPool, type PoolSpell } from "./useSpellPool";
 import { textKey } from "@/lib/language/text-logic";
 import { revisedOnlySpellProblem } from "@/lib/content/edition";
 import { contentName } from "@/lib/content/names";
+import { ritualBookShown } from "@/lib/srd/ritual-book";
 import { speciesSpellsShown, type SpeciesSpellSheet } from "@/lib/srd/species-spell-view";
 
 // A character's spells as a spell book, one per caster class. The owner of a
@@ -43,9 +45,14 @@ export function SheetSpells({
     // The species and what it gave (issue #833): its spells get a book of
     // their own, a character with no Spellcasting included.
     race?: string;
+    // Who they are and what they carry, for what a spell's material takes.
+    name?: string;
+    equipment?: CharacterSheet["equipment"];
     features?: CharacterSheet["features"];
     resources?: CharacterSheet["resources"];
     racialChoices?: { variant?: string } | null;
+    feats?: string[];
+    featChoices?: CharacterSheet["featChoices"];
   };
   // The owner, in a campaign: may change prepared spells.
   editable?: boolean;
@@ -61,7 +68,10 @@ export function SheetSpells({
       : { ...view, classId: "feats", style: "known" as const, known: [...view.known, ...view.prepared], prepared: [], pending: [] },
   );
   const casting = sheet.spellcasting;
-  if (!views.length && casting && (casting.known.length || casting.cantrips.length || casting.prepared.length || casting.spellbook?.length)) {
+  // A ritual book (issue #1769) is drawn as its own, below: a fighter with
+  // Ritual Caster alone has no other.
+  const book = ritualBookShown(sheet);
+  if (!views.length && casting && (casting.known.length || casting.cantrips.length || casting.prepared.length)) {
     views = [
       {
         classId: "feats",
@@ -73,12 +83,13 @@ export function SheetSpells({
         prepared: [],
         cantrips: casting.cantrips,
         pending: [],
-        spellbook: casting.spellbook ?? [],
+        spellbook: [],
       },
     ];
   }
+  views = views.filter((view) => view.classId !== "feats" || view.known.length || view.cantrips.length);
   const species = sheet.race ? speciesSpellsShown(sheet as SpeciesSpellSheet, t) : [];
-  if (!views.length && !species.length) {
+  if (!views.length && !species.length && !book) {
     return null;
   }
   return (
@@ -89,10 +100,43 @@ export function SheetSpells({
           view={view}
           sheet={sheet}
           editable={editable && Boolean(sheet.campaignId)}
-          showClass={views.length > 1 || species.length > 0}
+          showClass={views.length > 1 || species.length > 0 || Boolean(book)}
         />
       ))}
+      {book ? <RitualBook book={book} /> : null}
       {species.length ? <SpeciesBook entries={species} titled={views.length > 0} /> : null}
+    </div>
+  );
+}
+
+// The rituals of the Ritual Caster feat's book or a warlock's Book of Shadows
+// (src/lib/srd/ritual-book.ts): apart from the cantrips and the spells known,
+// which they never count against.
+function RitualBook({ book }: { book: NonNullable<ReturnType<typeof ritualBookShown>> }) {
+  const t = useT();
+  const locale = useLocale();
+  const lookups = useSpellLookups(book.rituals);
+  const tiles: SpellTile[] = book.rituals.map((name) => {
+    const row = lookups.get(textKey(name));
+    return { name, level: row?.level ?? spellLevelOf(name), state: "inBook", data: row?.data, slug: row?.slug, homebrew: row?.source === "homebrew" };
+  });
+  return (
+    <div data-ritual-book={book.rituals.length} className="reveal">
+      <p className="eyebrow mb-1.5 text-[10px] text-amber-400/80">{t("Ritual book")}</p>
+      <SpellBook
+        tiles={tiles}
+        maxLevel={Math.max(1, ...tiles.map((tile) => tile.level ?? 1))}
+        counters={[{ label: book.sources.map((source) => contentName("feats", source, locale)).join(", ") || t("Ritual book"), value: book.rituals.length }]}
+        canToggle={() => false}
+        stateWords={{ inBook: t("Ritual only") }}
+        searchLabel={t("Find a ritual")}
+        emptyText={t("No ritual written yet.")}
+        footer={
+          <p className="mt-2 text-[11px] text-stone-500">
+            {book.sources.length ? t("Cast these as rituals only: ten minutes longer, with no spell slot. They do not count against the spells you know, and a ritual found on the road can be copied in for 50 gp and 2 hours a level.") : t("Nothing on this sheet lets you cast from this book now.")}
+          </p>
+        }
+      />
     </div>
   );
 }
@@ -136,6 +180,8 @@ function CasterBook({
   const [editing, setEditing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ tone: "note" | "error"; text: string } | null>(null);
+  // The spell just prepared, for what its material takes (MaterialNote).
+  const [chosen, setChosen] = useState<SpellTile | null>(null);
   const maxLevel = maxSpellLevelOf(view);
   const canPrepare = editable && view.style !== "known";
   // The whole class list is only needed while a prepared caster edits.
@@ -198,6 +244,7 @@ function CasterBook({
       tile.state === "pending" ? "cancel" : tile.state === "ready" ? "unprepare" : "prepare";
     setBusy(true);
     setMessage(null);
+    setChosen(null);
     try {
       const response = await fetch(`/api/campaigns/${sheet.campaignId}/sheet/spells`, {
         method: "POST",
@@ -205,6 +252,7 @@ function CasterBook({
         body: JSON.stringify({ action, spell: tile.name, classId: view.classId, sheetId: sheet.id }),
       });
       const data = (await response.json().catch(() => ({}))) as { error?: string; note?: string };
+      setChosen(response.ok && action === "prepare" ? tile : null);
       setMessage(
         response.ok
           ? { tone: "note", text: data.note ?? t("Done.", { context: "sheet.spells.done" }) }
@@ -277,6 +325,7 @@ function CasterBook({
                 {message.text}
               </p>
             ) : null}
+            {editing && chosen && sheet.name && sheet.equipment ? <MaterialNote hero={{ ...sheet, name: sheet.name, equipment: sheet.equipment }} spells={[chosen]} /> : null}
           </>
         }
       />

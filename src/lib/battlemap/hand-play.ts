@@ -48,7 +48,7 @@ export type HandAim = {
   ac?: number;
   cr?: number;
   conditions?: string[];
-  edge?: { cover: 0 | 2 | 5; flanking: boolean; adjacent: boolean; blocked?: boolean; hostileBeside?: boolean; feet?: number; senses?: { attacker: PastSight; target: PastSight } };
+  edge?: { cover: 0 | 2 | 5; flanking: boolean; adjacent: boolean; blocked?: boolean; hostileBeside?: boolean; feet?: number; senses?: { attacker: PastSight; target: PastSight }; gale?: true };
   // Sight as the roll reads it against this creature (PlayerMapView.sight).
   sight?: TargetSight;
   // The attacker's features that give advantage against it (hand-edge.ts).
@@ -145,10 +145,20 @@ export function aimLacks(card: HandCard, aim: Pick<HandAim, "id" | "kind" | "con
   return (aim.conditions ?? []).some((entry) => isConditionNamed(entry, card.aimHolds!)) ? null : `${card.name} reaches only a creature that is ${card.aimHolds}.`;
 }
 
+// A card whose move belongs to one option of its pick (HandCard.moves.when:
+// Hidden Paths' touch), with another option picked: it asks for no creature
+// and no square.
+export function paidMoveOff(card: HandCard, choices: HandChoices = {}): boolean {
+  return card.moves?.when !== undefined && chosenValue(card, choices) !== card.moves.when;
+}
+
 export function handReady(card: HandCard, aim: HandAim | null, choices: HandChoices = {}): boolean {
+  if (paidMoveOff(card, choices)) return true;
   return (!(card.target === "enemy" || card.target === "ally") || aim !== null || hasPick(card.area, choices.area ?? {}))
     // A move goes nowhere until its square is picked.
-    && (!card.area?.move || hasPick(card.area, choices.area ?? {}))
+    && (!card.area?.move || hasPick(card.area, choices.area ?? {}) || (card.moves?.needs === "either" && aim !== null))
+    // A feature that moves another creature goes with that creature named.
+    && (card.moves?.needs !== "both" || aim !== null)
     // A card that needs a second creature named (HandShares.min) waits for it.
     && (!card.shares?.min || shareList(card, aim, choices).length >= card.shares.min)
     && !aimUnseen(card, aim)
@@ -261,7 +271,9 @@ export function previewRows(
   const rolled = thrownNow ? card.thrownDamage! : card.damage;
   const damage = rolled && trade ? `${rolled}+${trade.damage}` : rolled;
   if (card.dice) {
-    const dice = thrownNow ? `${card.thrownDamage} ${card.damageType}`.trim() : card.dice;
+    const foe = card.eitherSide;
+    const effect = foe?.effect && chosenValue(card, choices) === foe.choice ? foe.effect : card.dice;
+    const dice = thrownNow ? `${card.thrownDamage} ${card.damageType}`.trim() : effect;
     rows.push({ key: card.heals ? t("Restores") : card.damage ? t("Damage", { context: "table.hand.preview.damage" }) : t("Effect"), value: trade ? `${dice} +${trade.damage}` : dice, tone: card.heals ? "heal" : card.damage ? "damage" : "plain" });
   }
   if (damage) {
@@ -412,7 +424,10 @@ export function composeSentence(
     const picked = chosenLabel(card, choices, true);
     const named = `${card.engineName ?? card.name}${picked ? ` (${picked})` : ""}`;
     const options = (choices.options ?? []).map((id) => OPTION_CLAUSE[id]).join("");
-    return card.compose ? `I use ${named}${where} for  ${card.unit ?? "hit points"}.` : `I use ${named}${where}${how}.${options}`;
+    // The square a feature moves a creature to (hand-paid-move.ts), in the
+    // engine's (x,y); a swap goes with its creature alone.
+    const to = card.area?.move && hasPick(card.area, choices.area) && !(card.moves?.needs === "either" && aim) ? ` ${describePick(card.area, choices.area ?? {})}` : "";
+    return card.compose ? `I use ${named}${where} for  ${card.unit ?? "hit points"}.` : `I use ${named}${where}${to}${how}.${options}`;
   }
   if (intent.card === "rider") {
     return `I use ${intent.rider} on my next hit.`;
@@ -488,6 +503,8 @@ export function composeSentence(
       return `I shake ${who || "my ally"} awake.`;
     case "study":
       return "I study the enemy to tell who leads them.";
+    case "steady-aim":
+      return "I hold still and take Steady Aim.";
     case "dismount":
       return "I dismount.";
     case "mount": {
@@ -575,7 +592,8 @@ export function composeDisplaySentence(
     const how = card.cost === "bonus" ? ` ${t("as a bonus action")}` : "";
     const picked = chosenLabel(card, choices);
     const named = `${displayCard}${picked ? ` (${picked})` : ""}`;
-    return card.compose ? t("I use {named}{where} for  {unit}.", { named, where, unit: t(card.unit ?? "hit points") }) : t("I use {named}{where}{how}.", { named, where, how }) + (choices.options ?? []).map((id) => ` ${t(OPTION_CLAUSE[id].trim())}`).join("");
+    const to = card.area?.move && hasPick(card.area, choices.area) && !(card.moves?.needs === "either" && aim) ? ` ${pickWords(t, card.area, choices.area ?? {})}` : "";
+    return card.compose ? t("I use {named}{where} for  {unit}.", { named, where, unit: t(card.unit ?? "hit points") }) : t("I use {named}{where}{how}.", { named, where: `${where}${to}`, how }) + (choices.options ?? []).map((id) => ` ${t(OPTION_CLAUSE[id].trim())}`).join("");
   }
   if (intent.card === "rider") return t("I use {rider} on my next hit.", { rider: displayCard });
   if (intent.card === "monster") return "";
@@ -648,6 +666,8 @@ export function composeDisplaySentence(
       return t("I shake {who} awake.", { who: who || t("my ally") });
     case "study":
       return t("I study the enemy to tell who leads them.");
+    case "steady-aim":
+      return t("I hold still and take Steady Aim.");
     case "dismount":
       return t("I dismount.");
     case "mount": {
@@ -706,7 +726,11 @@ export function intentBody(
           ? { readyAction: value.slice(1) }
           : { readySpell: value, ...(card.choice.levels?.[value] ? { readyLevel: card.choice.levels[value] } : {}) }
         : { [card.choice.arg]: value };
-  const area = card.area && choices.area ? areaArgs(card.area, choices.area) : {};
+  // A swap (Benign Transposition) goes with its creature alone: a square sent
+  // beside it would be the plain jump instead (hand-paid-move.ts).
+  // A move that belongs to another option of the pick names nobody.
+  const who = paidMoveOff(card, choices) ? null : aim;
+  const area = card.area && choices.area && !(card.moves?.needs === "either" && who) ? areaArgs(card.area, choices.area) : {};
   // Sent even for one creature taking every dart or ray, so the engine
   // throws them all rather than one (issue 570).
   const shared = shareList(card, aim, choices);
@@ -717,7 +741,7 @@ export function intentBody(
     ...pick,
     ...area,
     ...(shared.length ? { shares: shared } : {}),
-    ...(aim ? { targetId: aim.id, targetName: aim.name, targetKind: aim.kind } : {}),
+    ...(who ? { targetId: who.id, targetName: who.name, targetKind: who.kind } : {}),
     ...(riders.length ? { riders: riders.map((rider) => rider.name) } : {}),
   };
 }

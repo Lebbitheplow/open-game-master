@@ -6,18 +6,16 @@
 // shown.
 
 import { describeSituational } from "@/lib/srd/situational-bonus";
-import { searchItems } from "@/lib/content";
-import { bundledItemRows } from "@/lib/rulebook/catalog-rows";
+import { isBookItem, itemText, type EntryOf } from "@/lib/dm/item-text";
 import { chargeMax, chargeRuleOf, chargesLeft } from "@/lib/dm/item-charges";
-import { armorOfRow, isWorn } from "@/lib/srd/armor";
+import { armorNamed, armorOfRow, isWorn } from "@/lib/srd/armor";
 import { oneOfKind, wearSlotOf, wornButIdle } from "@/lib/srd/wear-slots";
-import { gearDefOfRow } from "@/lib/srd/magic-gear";
+import { baseUnsaid, gearDefOfRow, type GearDef } from "@/lib/srd/magic-gear";
 import { matchMagicItem, type MagicItemEffect } from "@/lib/srd/magic-items";
 import type { EquipmentItem } from "@/lib/schemas/sheet";
-import { textKey } from "@/lib/language/text-logic";
 import { isSpellStorer, storedSpellsLine } from "@/lib/srd/spell-storing";
 import { unsaidKinds } from "@/lib/srd/item-families";
-import { isWorkshopRow, magicItemBonus, rowName } from "@/lib/srd/item-row";
+import { magicItemBonus } from "@/lib/srd/item-row";
 import { isTack, onMount } from "@/lib/srd/tack";
 
 function effectWords(effect: MagicItemEffect): string {
@@ -55,26 +53,40 @@ function effectWords(effect: MagicItemEffect): string {
   }
 }
 
-// The first sentence of a magic item's text: the content pack's row, else
-// the bundled SRD 5.1 book's page (src/lib/rulebook/catalog-rows.ts), so a
-// table with no pack still tells the model what a Bag of Holding does
-// instead of calling it "magic". The pack marks italics with underscores and
-// the book with asterisks; both are dropped, as the model reads them as text.
-function itemSentence(name: string): string | null {
-  const wanted = textKey(name);
-  const row =
-    // By its own name, whatever it needs: the hero holds it already.
-    searchItems({ q: name.trim(), kind: "magic_item", limit: 5, unoffered: true }).find((item) => textKey(item.name) === wanted) ??
-    bundledItemRows(name.trim()).find((item) => textKey(item.name) === wanted);
-  const desc = String(row?.data?.desc ?? "")
-    .replace(/(\*+|_+)(?=\S)([^*_]+?)(?<=\S)\1/g, "$2")
-    .replace(/\s+/g, " ")
-    .trim();
-  if (!desc) {
+// The first sentence of a magic item's text (item-text.ts), and whether there
+// is more of it: a line that gave the opening as if it were the whole had the
+// GM rule that an item lacks what its next sentence says (issue 1668).
+function narrated(item: EquipmentItem, entryOf?: EntryOf): string | null {
+  const text = itemText(item, entryOf)?.replace(/\s+/g, " ");
+  if (!text) {
     return null;
   }
-  const first = desc.split(/(?<=[.!?])\s+/)[0] ?? desc;
-  return first.length > 160 ? `${first.slice(0, 157)}...` : first;
+  const first = text.split(/(?<=[.!?])\s+/)[0] ?? text;
+  const said = first.length > 160 ? `${first.slice(0, 157)}...` : first;
+  // A workshop weapon or suit is swung and worn by its own block, so its line
+  // is not called narrated: only its text is.
+  const marks = [...(item.gear?.weapon || item.gear?.armor ? [] : ["narrated"]), ...(said.length < text.length ? ["its text says more"] : [])];
+  return marks.length ? `${said} (${marks.join("; ")})` : said;
+}
+
+// What a magic suit changes of the one it is built on, as the armor engine
+// applies it (armor.ts armorOfRow).
+function suitWords(def: GearDef | null): string[] {
+  const riders = def?.armor;
+  if (!def || !riders) {
+    return [];
+  }
+  const suit = armorNamed(def.base?.name ?? "");
+  const caps = (["medium", "heavy"] as const).filter((category) => riders.dexCap?.[category] !== undefined);
+  // Both, where the name has not said which suit it is.
+  const said = def.base?.of ? caps : caps.filter((category) => category === suit?.category);
+  return [
+    ...said.map((category) => `up to +${riders.dexCap?.[category]} DEX to AC${def.base?.of ? ` as ${category} armor` : ""}`),
+    ...(riders.noStrength ? ["no Strength requirement"] : []),
+    ...(riders.noStealthPenalty ? ["no Stealth disadvantage"] : []),
+    ...(riders.asLight ? ["worn as light armor, all of DEX to AC"] : []),
+    ...(riders.critProof ? ["critical hits on the wearer are normal hits"] : []),
+  ];
 }
 
 // "Flame Tongue: longsword, +2d6 fire; attuned, worn" or null for an
@@ -82,7 +94,10 @@ function itemSentence(name: string): string | null {
 // worn is read the armor engine's way, and a worn second cloak says its magic
 // is not in effect (src/lib/srd/wear-slots.ts), so the model does not narrate
 // both.
-export function magicItemLine(item: EquipmentItem, equipment: readonly EquipmentItem[] = [item]): string | null {
+//
+// `entryOf` finds the workshop entry a line is, for the text of an item whose
+// author gave it no mechanics.
+export function magicItemLine(item: EquipmentItem, equipment: readonly EquipmentItem[] = [item], entryOf?: EntryOf): string | null {
   // A workshop item's own magic rides on its line (gearDefOfRow); its effects
   // are the ones magic-items.ts reads off the same line.
   const def = gearDefOfRow(item);
@@ -97,13 +112,16 @@ export function magicItemLine(item: EquipmentItem, equipment: readonly Equipment
     return `${item.name}: gives nothing ${settle}`;
   }
   if (!def && !worn && !magicItemBonus(item.name)) {
-    // A workshop entry is not the published item it may share a name with.
-    const sentence = isWorkshopRow(item) ? null : itemSentence(rowName(item));
-    return sentence ? `${item.name}: ${sentence} (narrated)` : null;
+    const sentence = narrated(item, entryOf);
+    return sentence ? `${item.name}: ${sentence}` : null;
   }
   const parts: string[] = [];
   if (def?.base) {
-    parts.push(def.base.name.toLowerCase());
+    const suit = def.base.kind === "armor" && baseUnsaid(item, def) ? armorNamed(def.base.name) : null;
+    // Its category too: told only "chain mail", a model called it medium armor
+    // and gave it the medium suit's Dexterity.
+    const unsaid = suit ? ` (${suit.category} armor; its name says no suit, so it is run as this one until it does)` : "";
+    parts.push(`${def.base.name.toLowerCase()}${unsaid}`);
   }
   const weapon = def?.weapon;
   if (weapon?.bonus) {
@@ -113,6 +131,7 @@ export function magicItemLine(item: EquipmentItem, equipment: readonly Equipment
     parts.push(`+${extra.dice} ${extra.type === "weapon" ? "damage" : extra.type}${extra.vs ? ` vs ${extra.vs.join("/")}` : ""}`);
   }
   const armor = armorOfRow(item);
+  parts.push(...suitWords(def));
   if (def?.armor?.rangedAc) {
     parts.push(`+${def.armor.rangedAc} AC against ranged attacks`);
   }
@@ -168,7 +187,16 @@ export function magicItemLine(item: EquipmentItem, equipment: readonly Equipment
   }
   // An item in the table only for its attunement has nothing above to say, so
   // the model still gets the pack's sentence to narrate it from.
-  const sentence = parts.length || isWorkshopRow(item) ? null : itemSentence(rowName(item));
-  const says = parts.join(", ") || (sentence ? `${sentence} (narrated)` : "magic");
+  // Another document's item whose base is all the engines read of it says what
+  // it is as well, and one with more to it than its numbers says so: "hide, +1
+  // AC" was all the GM had of a suit that lets its wearer grapple.
+  const told = parts.length - (def?.base ? 1 : 0) > 0;
+  const beyond = (def ?? worn) && !item.gear && !isBookItem(def ?? listed ?? item) ? narrated(item, entryOf) : null;
+  if (beyond && !told) {
+    parts.push(beyond);
+  } else if (beyond) {
+    state.push("its text says more");
+  }
+  const says = parts.join(", ") || narrated(item, entryOf) || "magic";
   return `${item.name}: ${says}${state.length ? `; ${state.join(", ")}` : ""}`;
 }

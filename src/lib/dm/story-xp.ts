@@ -10,7 +10,7 @@ import type { GateContext, GateOutcome } from "@/lib/dm/ai-gate";
 import { applyDmMutation } from "@/lib/dm/mutations";
 import { resolveSheetRef } from "@/lib/dm/rolls";
 import { hasHumanDm } from "@/lib/dm/viewer";
-import { actMilestoneLine, actMilestoneXp, earnsExperience, FIGHT_SHARE, foeNamedIn, isStoryAward, sizedAwardNote, sizeStoryAward } from "@/lib/dm/story-xp-logic";
+import { actMilestoneLine, actMilestoneXp, earnsExperience, FIGHT_SHARE, foeNamedIn, isStoryAward, levelAfterAct, levelFacts, sizedAwardNote, sizeStoryAward } from "@/lib/dm/story-xp-logic";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { levelForXp, XP_THRESHOLDS } from "@/lib/srd";
@@ -122,6 +122,15 @@ function actsEnded(campaignId: string, act: number, sagaIndex: number): number {
   return act + before.size;
 }
 
+// The highest hero's level once the act being closed has been paid: what a
+// main quest's next part is sized by (arc.ts questForChain). It is planned at
+// the same close, before the milestone lands.
+export function partyLevelAfterAct(campaignId: string, act: number, sagaIndex: number): number {
+  const campaign = getCampaignById(campaignId);
+  const pace = { startingLevel: campaign?.startingLevel ?? 1, actsEnded: actsEnded(campaignId, act, sagaIndex) };
+  return Math.max(1, ...listSheets(campaignId).filter((sheet) => earnsExperience(sheet) && !sheet.isCompanion).map((sheet) => levelAfterAct(sheet, pace, levelForXp)));
+}
+
 // The milestone an act's end pays (story-xp-logic.ts actMilestoneXp), and the
 // line the table reads for it, or null when nobody was owed anything. At a
 // table a person runs the Game Master awards experience themselves, as with
@@ -159,5 +168,12 @@ export function awardActMilestone(campaignId: string, act: number, sagaIndex: nu
       }
     }
   }
-  return actMilestoneLine([...new Set(levelled)]) || null;
+  const reached = listSheets(campaignId).filter((sheet) => levelled.includes(sheet.name));
+  return actMilestoneLine(reached.map((sheet) => ({ name: sheet.name, level: levelForXp(sheet.xp) }))) || null;
+}
+
+// The party's levels for an answer outside the story (story-xp-logic.ts).
+export function partyLevelFacts(campaignId: string): string {
+  const heroes = listSheets(campaignId).filter((sheet) => earnsExperience(sheet) && !sheet.isCompanion && !sheet.deathSaves?.dead);
+  return levelFacts(heroes, XP_THRESHOLDS, levelForXp);
 }

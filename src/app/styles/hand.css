@@ -521,10 +521,12 @@ html[data-theme="light"] .hand-wield[data-wield="in-hand"] { background: rgba(20
 /* ---- the phone: a snapping rail ----
    Also any window too short for the fan, however wide: a 7-inch tablet on
    its side is 960 by 600, where the fan alone is half the height and pushed
-   the message box under the tab bar. */
+   the message box under the tab bar. The Hand that lies on a staged board
+   (.cine-fight-hand) is never this rail: there the cards overlap in their fan
+   however low the window is (useDocked.ts useHandOnBoardRoom). */
 
 @media (max-width: 639px), (max-height: 719px) {
-  .hand { --card-w: calc(136px * var(--ui-scale, 1)); --card-h: calc(204px * var(--ui-scale, 1)); --ribbon-h: 1.125rem; }
+  .hand:where(:not(.cine-fight-hand *)) { --card-w: calc(136px * var(--ui-scale, 1)); --card-h: calc(204px * var(--ui-scale, 1)); --ribbon-h: 1.125rem; }
   /* The rail stays inside the hand. It used to bleed 12px past each side
      (a negative margin), but the hand scrolls here (overflow-y below), and
      a box that scrolls one way scrolls the other too: the bleed gave the
@@ -532,7 +534,7 @@ html[data-theme="light"] .hand-wield[data-wield="in-hand"] { background: rgba(20
      the whole hand left so the notice under the cards lost its first
      letters (issue 668). The hand clipped the bleed anyway, so the cards
      sit where they did. */
-  .hand-fan {
+  .hand-fan:where(:not(.cine-fight-hand *)) {
     justify-content: flex-start;
     gap: 9px;
     height: auto;
@@ -544,38 +546,41 @@ html[data-theme="light"] .hand-wield[data-wield="in-hand"] { background: rgba(20
     scrollbar-width: none;
     perspective: none;
   }
-  .hand-fan::-webkit-scrollbar { display: none; }
+  .hand-fan:where(:not(.cine-fight-hand *))::-webkit-scrollbar { display: none; }
   /* A phone has room for the rail or for the aim bar, not both above a
      keyboard: the raised card is named in the bar, and Back brings the rail
      home. The same goes for the first-fight tutorial. The cap is the safety
      net, so the message box is never pushed under the tab bar. */
-  .hand { max-height: calc(100dvh - 21rem); overflow-y: auto; overscroll-behavior: contain; }
-  .hand-fan[data-aiming="true"],
-  .hand[data-tutorial="true"] .hand-fan { display: none; }
-  .hand-slot {
+  .hand:where(:not(.cine-fight-hand *)) { max-height: calc(100dvh - 21rem); overflow-y: auto; overscroll-behavior: contain; }
+  .hand-fan[data-aiming="true"]:where(:not(.cine-fight-hand *)),
+  .hand[data-tutorial="true"] .hand-fan:where(:not(.cine-fight-hand *)) { display: none; }
+  .hand-slot:where(:not(.cine-fight-hand *)) {
     flex: 0 0 var(--card-w);
     height: var(--card-h);
     transform: none;
     scroll-snap-align: center;
     animation-name: hand-rail-in;
   }
-  .hand-slot:has(~ .hand-slot > .hand-card:is(:hover, :focus-visible)),
-  .hand-slot:has(> .hand-card:is(:hover, :focus-visible)) ~ .hand-slot { --spread: 0px; }
-  .hand-card { left: 0; margin-left: 0; border-radius: 12px; }
-  .hand-card.motion-card:is(:hover, :focus-visible),
-  .hand-card.motion-card:active { --lift: 0px; --grow: 1; }
-  .hand-card.motion-card:active { --grow: 0.97; }
-  .hand-card.motion-card[data-picked="true"],
-  .hand-card.motion-card[data-picked="true"]:is(:hover, :focus-visible) { --lift: -6px; --grow: 1; }
-  .hand-card-frame, .hand-card-foil, .hand-card-sheen { border-radius: 12px; }
-  .hand-card-ribbon { border-radius: 12px 12px 0 0; }
-  .hand-card-body { gap: 4px; padding: 7px 9px 8px; }
-  .hand-art { flex-basis: calc(40px * var(--ui-scale, 1)); border-radius: 7px; }
-  .hand-name { font-size: 12.5px; line-height: 1.15; }
-  .hand-rules { line-height: 1.28; }
-  .hand-preview { display: none; }
-  .hand-fan[data-more="true"] { padding-right: 0; }
-  .hand-more {
+  .hand-slot:has(~ .hand-slot > .hand-card:is(:hover, :focus-visible)):where(:not(.cine-fight-hand *)),
+  .hand-slot:has(> .hand-card:is(:hover, :focus-visible)) ~ .hand-slot:where(:not(.cine-fight-hand *)) { --spread: 0px; }
+  .hand-card:where(:not(.cine-fight-hand *)) { left: 0; margin-left: 0; border-radius: 12px; }
+  .hand-card.motion-card:is(:hover, :focus-visible):where(:not(.cine-fight-hand *)),
+  /* A card that cannot be played lost its top under the rail's edge: it
+     lifted by a rule of its own. */
+  .hand-card.motion-card[aria-disabled="true"]:is(:hover, :focus-visible):where(:not(.cine-fight-hand *)),
+  .hand-card.motion-card:active:where(:not(.cine-fight-hand *)) { --lift: 0px; --grow: 1; }
+  .hand-card.motion-card:active:where(:not(.cine-fight-hand *)) { --grow: 0.97; }
+  .hand-card.motion-card[data-picked="true"]:where(:not(.cine-fight-hand *)),
+  .hand-card.motion-card[data-picked="true"]:is(:hover, :focus-visible):where(:not(.cine-fight-hand *)) { --lift: -6px; --grow: 1; }
+  .hand-card-frame:where(:not(.cine-fight-hand *)), .hand-card-foil:where(:not(.cine-fight-hand *)), .hand-card-sheen:where(:not(.cine-fight-hand *)) { border-radius: 12px; }
+  .hand-card-ribbon:where(:not(.cine-fight-hand *)) { border-radius: 12px 12px 0 0; }
+  .hand-card-body:where(:not(.cine-fight-hand *)) { gap: 4px; padding: 7px 9px 8px; }
+  .hand-art:where(:not(.cine-fight-hand *)) { flex-basis: calc(40px * var(--ui-scale, 1)); border-radius: 7px; }
+  .hand-name:where(:not(.cine-fight-hand *)) { font-size: 12.5px; line-height: 1.15; }
+  .hand-rules:where(:not(.cine-fight-hand *)) { line-height: 1.28; }
+  .hand-preview:where(:not(.cine-fight-hand *)) { display: none; }
+  .hand-fan[data-more="true"]:where(:not(.cine-fight-hand *)) { padding-right: 0; }
+  .hand-more:where(:not(.cine-fight-hand *)) {
     position: static;
     flex: 0 0 44px;
     width: 44px;
@@ -684,6 +689,31 @@ html[data-theme="light"] .hand-wield[data-wield="in-hand"] { background: rgba(20
   .theme-table.cine-stage:has(.session-desk[data-keyboard]) .cine-header,
   .theme-table.cine-stage:has(.session-desk[data-keyboard]) .session-compose-support { display: none; }
 }
+
+/* A keyboard up for any field of the table (SoftKeyboardWatch.tsx), as
+   above for the message box: the tab bar gives its room. It stayed
+   for a die's face typed in, in a page too short for the roll's card, and lay
+   over the dice and their plus and minus keys. */
+@media (max-width: 639px), (max-width: 63.98rem) and (max-height: 500px) {
+  .theme-table.cine-stage:has(> [data-soft-keyboard]) .cine-bottombar { display: none; }
+  /* Rolls taller than the room, two of them waiting say, scroll in the desk:
+     it never gave way, and the page slid up under its own frame. */
+  .session-desk:has(.check-card):not(:has(.hand)) { flex: 0 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+}
+/* What is being answered has what is left: the header, the message box, the
+   Hand and the strips over them stand down. The die's picture leaves its
+   column to the words, so the dice and Submit share the screen with them. They
+   all stay mounted, so a draft is kept. The message box and an open Ask have
+   rules of their own. Whichever of them holds the field stays: the Hand has a
+   spellbook's search and a readied action's trigger, and a field hidden under
+   its writer loses the focus, and the keyboard with it. */
+@media (max-width: 63.98rem) and (max-height: 500px) {
+  main.theme-table.cine-stage:has(> [data-soft-keyboard]) header.cine-header.cine-header.cine-header:not(:has(:focus)) { display: none; }
+  .cine-stage:has(> [data-soft-keyboard]) .session-desk:not([data-keyboard]) :is(.session-compose-entry, .session-compose-hand):not(:has(:focus)),
+  .cine-stage:has(> [data-soft-keyboard]) .session-compose-support:not(:has([data-ask-dock][data-open], :focus)) { display: none; }
+  .cine-stage:has(> [data-soft-keyboard]) .session-desk:not([data-keyboard]) { padding-block: 4px; }
+  .cine-stage:has(> [data-soft-keyboard]) .session-desk:not([data-keyboard]) .check-card .check-well:has(.check-die-body) { display: none; }
+}
 /* Where the Hand at its name is not enough (a 360 by 640 phone with an offer
    over the box, or any phone with large text), the box still never goes under
    the tab bar, where Send and the X-card could not be pressed: the round and
@@ -707,6 +737,8 @@ html[data-theme="light"] .hand-wield[data-wield="in-hand"] { background: rgba(20
   .hand-head-side > * { order: 1; margin-block: -0.625rem; }
   .hand-head-side > :first-child:not(.hand-pip), .hand-head-side > .hand-pip + :not(.hand-pip) { margin-left: auto; }
   .hand-head-side > .hand-pip { order: 3; margin-block: 0; }
+  /* Suggest on your turn keeps that line as low as the others do. */
+  .hand-head > .hand-suggest-ask { height: 2rem; margin-block: -0.125rem; }
 }
 /* On a short phone the round and its buttons share a line, the order cut
    short: a row of their own hid End turn under the Hand's name. */

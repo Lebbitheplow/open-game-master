@@ -224,10 +224,10 @@ export function PendingRollCard({
       });
       if (!response.ok) {
         const data = await response.json().catch(() => ({}));
-        setError(data.error || "Could not use that.");
+        setError(data.error || t("Could not use that."));
       }
     } catch {
-      setError("Could not reach the server.");
+      setError(t("Could not reach the server.", { context: "creator.error.unreachable" }));
     } finally {
       setBusy(false);
     }
@@ -322,8 +322,8 @@ export function PendingRollCard({
             </button>
           ) : null}
           {beforeChoices.length ? (
-            <div role="group" aria-label="Before you roll" className="mt-1.5 flex flex-wrap items-center gap-1.5">
-              <span className="text-xs">Before you roll:</span>
+            <div role="group" aria-label={t("Before you roll")} className="mt-1.5 flex flex-wrap items-center gap-1.5">
+              <span className="text-xs">{t("Before you roll:")}</span>
               {beforeChoices.map((choice) => (
                 <button
                   key={choice.id}

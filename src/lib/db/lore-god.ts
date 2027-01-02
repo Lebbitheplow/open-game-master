@@ -190,6 +190,8 @@ export function godFromLore(campaignId: string, ref: string, join = ""): EntityR
       // A culture's usual company does not become a god's: a god keeps none
       // (src/lib/worldforge/company.ts keepsCompany).
       company: undefined,
+      tactics: undefined,
+      leadWays: undefined,
       bindings: [...before.bindings, ...entity.entry.bindings.filter((binding) => !before.bindings.some((own) => own.kind === binding.kind && own.ref === binding.ref))],
     });
     // Everything that pointed at the lore entry points at the god: links both

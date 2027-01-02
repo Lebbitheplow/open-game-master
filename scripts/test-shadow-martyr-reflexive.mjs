@@ -335,5 +335,26 @@ await test("An area asks the echo standing in it for its knight's save: failed, 
   assert.ok(!world.enemies()[0].conditions.includes("charmed"), "the wizard's Fireball ends the charm the arrow laid for them");
 });
 
+await test("A cast at the creature that is refused leaves the caster's Beguiling Arrow charm; one that is cast ends it.", async () => {
+  const wizard = hero("wizard", "School of Evocation");
+  const [enemy] = await stage(knight, friend);
+  world.patch(wizard.id, { spellcasting: { ability: "int", slots: { 1: { max: 4, used: 0 }, 2: { max: 3, used: 0 } }, prepared: ["Hold Person"], known: [], cantrips: ["Sacred Flame"], spellbook: ["Hold Person"] }, equipment: [{ name: "Component pouch", qty: 1 }] });
+  kit.place(wizard.id, 6, 5);
+  kit.place(enemy.id, 8, 5);
+  kit.setEnemy(enemy.id, { stats: { ...enemy.stats, type: "beast" }, conditions: ["charmed"], conditionMeta: { charmed: { source: wizard.id, [BEGUILED]: true } } });
+  kit.giveTurn(wizard.id);
+  const charmed = () => world.enemies()[0].conditions.includes("charmed");
+  // Hold Person holds only humanoids: nothing is cast, so nobody was harmed.
+  const refused = await world.invoke("cast_at_enemy", { characterId: wizard.id, enemyId: enemy.id, spell: "Hold Person" });
+  assert.equal(refused.ok, false);
+  assert.match(refused.error, /Nothing was spent/);
+  assert.ok(charmed(), "a refused cast harms nobody");
+  world.dice(1, 1, 1, 1, 1, 1, 1);
+  const out = await world.invoke("cast_at_enemy", { characterId: wizard.id, enemyId: enemy.id, spell: "Sacred Flame" });
+  world.clearDice();
+  assert.equal(out.ok, true, out.error);
+  assert.ok(!charmed(), "the save it forced ends the charm");
+});
+
 world.close();
 finish();

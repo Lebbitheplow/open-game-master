@@ -8,15 +8,22 @@
 // a fight that is left out, or a name nobody ever said, is sent back once,
 // and a fight still missing is told by the server itself.
 //
-// Read from names and stems in the table's language, never from words for
-// fighting. Pure: recap-record.ts reads the records and asks the model.
+// And who killed whom. The last arrow of a fight on a ship's deck was told in
+// the next turn's record as another hero's spell, the summary, the act's
+// ending and the plan of the next act all took it from there, and the kill
+// stayed hers (full campaign of 2027-01-01). The fight's own record names
+// each fall, and a sentence that gives it to somebody else is put right.
+//
+// Read from names and stems in the table's language; the verbs of a killing
+// blow are the only words for fighting among them (story-words.ts). Pure: recap-record.ts reads the records and asks the model.
 
 import { stems } from "../language/language.ts";
-import { containsPhrase, textKey } from "../language/text-logic.ts";
+import { containsPhrase, textKey, words } from "../language/text-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { unnumbered } from "./encounter-logic.ts";
 import { parseJsonLeniently } from "./lenient-json.ts";
 import { findQuote, jsonValues, mendCopiedLines } from "./story-evidence-logic.ts";
+import { isStruckBy, saysFelled } from "./story-words.ts";
 
 export type RecordedFight = {
   // The foes as the board named them, one entry each.
@@ -24,7 +31,13 @@ export type RecordedFight = {
   rounds: number;
   slain: number;
   fled: number;
+  // Where the party was on record when it began, or "".
+  place: string;
+  falls: readonly Fall[];
 };
+
+// One of the dead, with who killed it and with what; "" where no record says.
+export type Fall = { foe: string; by: string; with: string };
 
 // "Ash Raider 3, spear" is an Ash Raider.
 export const kindOf = (name: string) => unnumbered(name).base;
@@ -38,8 +51,12 @@ export function foeList(foes: readonly string[]): string {
   return [...counts].map(([name, count]) => (count > 1 ? `${name} (${count})` : name)).join(", ");
 }
 
-const fightFact = (fight: RecordedFight) =>
-  `A fight of ${fight.rounds} round${fight.rounds === 1 ? "" : "s"} with ${foeList(fight.foes)}: ${fight.slain} slain, ${fight.fled} driven off, ${Math.max(0, fight.foes.length - fight.slain - fight.fled)} still standing or spared at its end.`;
+export const fallFact = (fall: Fall) => `${fall.by} killed ${fall.foe}${fall.with ? ` with ${fall.with}` : ""}`;
+
+const fightFact = (fight: RecordedFight) => {
+  const killed = fight.falls.filter((fall) => fall.by);
+  return `A fight of ${fight.rounds} round${fight.rounds === 1 ? "" : "s"}${fight.place ? ` at ${fight.place}` : ""} with ${foeList(fight.foes)}: ${fight.slain} slain, ${fight.fled} driven off, ${Math.max(0, fight.foes.length - fight.slain - fight.fled)} still standing or spared at its end.${killed.length ? ` ${killed.map(fallFact).join("; ")}.` : ""}`;
+};
 
 export type StretchRecord = { fights: readonly RecordedFight[]; met: readonly string[]; deeds: readonly string[] };
 
@@ -73,6 +90,60 @@ export function untoldFights(text: string, fights: readonly RecordedFight[], tol
     const named = fight.foes.filter((foe) => saysFoe(told, foe, language));
     return named.length > 0 && !named.some((foe) => saysFoe(text, foe, language));
   });
+}
+
+// The fights a stretch of play speaks of, by their foes' names.
+export function fightsIn(text: string, fights: readonly RecordedFight[], language: TableLanguage): RecordedFight[] {
+  return fights.filter((fight) => fight.foes.some((foe) => saysFoe(text, foe, language)));
+}
+
+// A hero is called by any part of their name that is long enough to be one.
+const isNamed = (text: string, name: string) => containsPhrase(text, name) || name.split(/\s+/).some((part) => part.length >= 3 && containsPhrase(text, part));
+
+// Whether a clause has `hero` strike and `foe` fall: the hero is named first,
+// or behind a "by", and the foe is not the one behind it. "The agent killed
+// Vesper" and "her brother was killed by the agent" are no claim of hers.
+function strikes(clause: string, hero: string, foe: string, language: TableLanguage): boolean {
+  const said = words(clause);
+  const at = (names: readonly string[]) => said.findIndex((word) => stems(word, language).some((stem) => names.includes(stem)));
+  const heroAt = at(stems(hero, language));
+  const foeAt = at(stems(kindOf(foe), language));
+  const behindBy = (index: number) => said.slice(Math.max(0, index - 2), index).some(isStruckBy);
+  return heroAt >= 0 && foeAt >= 0 && !behindBy(foeAt) && (heroAt < foeAt || behindBy(heroAt));
+}
+
+// The sentences that give a kill to somebody other than who dealt it, each
+// with what the record holds. Read clause by clause where a clause says it
+// all, so "Hedda held the rail while Fen killed the agent, Vesper behind him"
+// is Fen's. A kind of foe several heroes killed is anybody's of them, and one
+// whose killer is on no record is nobody's to correct.
+export function wrongKills(text: string, falls: readonly Fall[], heroes: readonly string[], language: TableLanguage): Array<{ wrong: string; falls: Fall[] }> {
+  const unknown = new Set(falls.filter((fall) => !fall.by).map((fall) => textKey(kindOf(fall.foe))));
+  const known = falls.filter((fall) => !unknown.has(textKey(kindOf(fall.foe))));
+  // A list of deeds set apart by semicolons is put right one at a time.
+  return sentences(text).flatMap((sentence) => sentence.match(/[^;]+;?/g) ?? []).flatMap((sentence) => {
+    if (!saysFelled(sentence, language)) {
+      return [];
+    }
+    const clauses = [...sentence.split(/[,;:\u2013\u2014]+/).filter((clause) => saysFelled(clause, language)), sentence];
+    for (const clause of clauses) {
+      const about = known.filter((fall) => saysFoe(clause, fall.foe, language));
+      const named = heroes.filter((hero) => isNamed(clause, hero));
+      if (about.length && named.length) {
+        const rightly = about.some((fall) => isNamed(clause, fall.by));
+        return !rightly && named.some((hero) => about.some((fall) => strikes(clause, hero, fall.foe, language))) ? [{ wrong: sentence.trim(), falls: about }] : [];
+      }
+    }
+    return [];
+  });
+}
+
+// The sentences of a text that stand whole in what it was written from. An
+// act's ending was three of a chapter summary's sentences with one of its own.
+const COPIED_WORDS = 8;
+export function copiedSentences(text: string, sources: string): string[] {
+  const from = textKey(sources);
+  return sentences(text).map((sentence) => sentence.trim()).filter((sentence) => words(sentence).length >= COPIED_WORDS && from.includes(textKey(sentence)));
 }
 
 // An act's recap is a few sentences, so it owes the act's biggest fight only.
@@ -121,11 +192,12 @@ export function parseRecapFaults(raw: string, text: string, sources: string): Re
   }).slice(0, 6);
 }
 
-export function correctionLines(missing: readonly RecordedFight[], faults: readonly RecapFault[], strangers: readonly string[]): string {
+export function correctionLines(missing: readonly RecordedFight[], faults: readonly RecapFault[], strangers: readonly string[], copied: readonly string[] = []): string {
   return [
     ...missing.map((fight) => `- Missing: ${fightFact(fight)}`),
     ...faults.map((fault) => `- Wrong: "${fault.wrong}". What happened: "${fault.shown}"`),
     ...strangers.map((name) => `- Wrong: ${name}. Nothing in the story has that name.`),
+    ...copied.map((sentence) => `- Copied: "${sentence}". Tell it in words of your own, shorter.`),
   ].join("\n");
 }
 

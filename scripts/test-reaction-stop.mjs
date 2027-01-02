@@ -7,11 +7,11 @@
 // The engine keeps each hit open for a reaction (last-hit.ts), but nothing
 // held the GM back: a model turn rolled the goblin's hit and then the next
 // goblin's swing in the same reply, and the player read the first hit only
-// once the second had landed. Now the call after a hit that a player's
-// reaction could still answer stops on a card for that player
-// (reaction-stop.ts): they pick the reaction, which resolves first, or let the
-// hit stand, and the held call goes on. The same holds before a creature's
-// spell that a player could Counterspell.
+// once the second had landed. Now the attack stops on a card for that player as
+// it hits, before its damage is rolled (reaction-at-hit.ts; the rules of it are
+// test-reaction-at-hit.mjs's): they pick the reaction, which resolves first, or
+// let the hit stand, and the attack goes on. The same holds before a creature's
+// spell that a player could Counterspell (reaction-stop.ts).
 //
 // Dice forced; every check reads a card, a sheet, the encounter, a stored roll
 // or what the model was told.
@@ -121,22 +121,22 @@ async function bothSwing(target = mira) {
 
 await test("A hit a player's Shield could answer stops the model's reply before the next goblin swings.", async () => {
   await stage();
-  // The first goblin: 10 + 4 = 14 hits AC 12, and 3 + 2 damage.
-  world.dice(10, 3);
+  // The first goblin: 10 + 4 = 14 hits AC 12. Its damage is not rolled yet.
+  world.dice(10);
   const turnId = await bothSwing();
   const [stop] = stops();
   assert.ok(stop, "the second goblin swung before Mira's player could answer the first hit");
   assert.equal(publicPendingRoll(stop).watch.power, "reaction");
   assert.equal(stop.characterId, mira.id);
   assert.ok(publicPendingRoll(stop).watch.choices.some((choice) => choice.name === "Shield"), JSON.stringify(publicPendingRoll(stop).watch));
-  // A hit's line is the Hand card's prompt: no fields, the English line (watch-line.ts).
-  assert.equal(publicPendingRoll(stop).watch.say, undefined);
-  assert.equal(attacksSince().length, 1, "the second goblin's attack was rolled while the stop was open");
+  // The roll is told, in fields a French reader's card words, and no damage.
+  assert.deepEqual(publicPendingRoll(stop).watch.say, { text: "{who}'s {attack} hits {target} ({total} to hit).", vars: { who: goblins[0].displayName, attack: DUMMY.attacks[0].name, target: "Mira", total: 14 } });
+  assert.equal(attacksSince().length, 0, "an attack went on record while the stop was open");
   assert.equal(getDmTurn(turnId).status, "awaiting_rolls");
-  assert.equal(hp(mira), 35);
-  // Shield: 14 against AC 17 misses, and the damage comes back. The second
-  // goblin then rolls 11 + 4 = 15, a miss against AC 17 too.
-  world.dice(11, 4);
+  assert.equal(hp(mira), 40, "the hit landed before Mira's player could answer it");
+  // Shield: 14 against AC 17 misses. The second goblin then rolls 11 + 4 = 15,
+  // a miss against AC 17 too.
+  world.dice(11);
   const index = publicPendingRoll(stop).watch.choices.findIndex((choice) => choice.name === "Shield");
   assert.equal((await answer(stop, { shift: true, choice: index })).status, 200);
   world.clearDice();
@@ -144,7 +144,7 @@ await test("A hit a player's Shield could answer stops the model's reply before 
   assert.equal(hp(mira), 40, "Shield did not turn the first hit");
   assert.equal(attacksSince().length, 2, "the second goblin never swung after the answer");
   assert.equal(getDmTurn(turnId).status, "done", "the turn never went on");
-  assert.ok(toolAnswers().some((told) => /Shield/.test(JSON.stringify(told.reactedFirst ?? ""))), `the model was never told of the reaction: ${JSON.stringify(toolAnswers())}`);
+  assert.ok(toolAnswers().some((told) => told.swings?.some((swing) => swing.hit === false && swing.reactions?.[0].reaction === "Shield")), `the model was never told of the reaction: ${JSON.stringify(toolAnswers())}`);
 });
 
 await test("Letting the hit stand runs the held swing and spends nothing; the same hit is not asked about twice.", async () => {
@@ -216,10 +216,10 @@ await test("A Shield played from the Hand while the stop waits answers it: the r
   await bothSwing();
   const [stop] = stops();
   assert.ok(stop);
-  const [hit] = openHits(world.campaignId, mira.id);
+  assert.equal(openHits(world.campaignId, mira.id).length, 0, "a hit still being answered is on record");
   world.dice(11, 4);
   world.signIn(miraUser);
-  const out = await call(actions, "POST", { kind: "do", content: "Mira casts Shield.", characterId: mira.id, intent: { card: "reaction", feature: "Shield", spell: "Shield", slotLevel: 1, hit: hit.id } }, { campaignId: world.campaignId });
+  const out = await call(actions, "POST", { kind: "do", content: "Mira casts Shield.", characterId: mira.id, intent: { card: "reaction", feature: "Shield", spell: "Shield", slotLevel: 1 } }, { campaignId: world.campaignId });
   await settleQueue(world.campaignId);
   world.clearDice();
   assert.ok(out.status < 300, `the card was refused: ${JSON.stringify(out.body)}`);
@@ -276,8 +276,8 @@ await test("A reaction stop with no clock is still open after a restart: nothing
   world.dice(11, 4);
   await restart();
   assert.deepEqual(stops().map((open) => open.id), [stop.id], "the restart answered the stop for a player it was waiting on");
-  assert.equal(attacksSince().length, 1, "the second goblin swung at boot, before Mira's player answered the first hit");
-  assert.equal(hp(mira), 35);
+  assert.equal(attacksSince().length, 0, "the goblins swung at boot, before Mira's player answered the first hit");
+  assert.equal(hp(mira), 40);
   assert.equal(getDmTurn(turnId).status, "awaiting_rolls");
   assert.equal(getDmStatus(world.campaignId), "awaiting_rolls", "the table does not read as waiting on Mira's player");
   assert.equal(model.served(), served, "the boot called the model");
@@ -289,7 +289,7 @@ await test("A reaction stop with no clock is still open after a restart: nothing
   assert.equal(hp(mira), 40, "Shield did not turn the first hit");
   assert.equal(attacksSince().length, 2, "the second goblin never swung after the answer");
   assert.equal(getDmTurn(turnId).status, "done", "the turn never went on");
-  assert.ok(toolAnswers().some((told) => /Shield/.test(JSON.stringify(told.reactedFirst ?? ""))), `the model was never told of the reaction: ${JSON.stringify(toolAnswers())}`);
+  assert.ok(toolAnswers().some((told) => told.swings?.some((swing) => swing.hit === false && swing.reactions?.[0].reaction === "Shield")), `the model was never told of the reaction: ${JSON.stringify(toolAnswers())}`);
   // With nothing left open, a restart runs nothing again.
   const told = model.served();
   await restart();
@@ -311,7 +311,7 @@ await test("A reaction stop on a clock keeps the time it had left across a resta
   await restart();
   assert.deepEqual(stops().map((open) => open.id), [stop.id], "the restart answered a stop that still had time on its clock");
   assert.equal(publicPendingRoll(stops()[0]).watch.deadline, deadline, "the restart gave the stop a different clock");
-  assert.equal(attacksSince().length, 1, "the second goblin swung at boot");
+  assert.equal(attacksSince().length, 0, "the goblins swung at boot");
   // A little over a second is left when the server goes down again: the
   // clock armed at boot is what lets the hit stand.
   setPendingWatch(stop.id, { ...stops()[0].watch, deadline: new Date(Date.now() + 1200).toISOString() });

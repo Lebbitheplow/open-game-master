@@ -28,6 +28,8 @@ const conscienceDb = await import("../src/lib/db/companion-conscience.ts");
 const pactsDb = await import("../src/lib/db/pacts.ts");
 const sheetsDb = await import("../src/lib/db/sheets.ts");
 const factions = await import("../src/lib/db/factions.ts");
+const locations = await import("../src/lib/db/locations.ts");
+const { getWorldDoc, saveWorldDoc } = await import("../src/lib/db/world-forge.ts");
 const { getClock } = await import("../src/lib/db/clock.ts");
 const { getParty } = await import("../src/lib/db/party.ts");
 const { CONTENT } = await import("../src/lib/dm/conscience-logic.ts");
@@ -362,6 +364,40 @@ await test("denouncing moves reputation: the leader reports the party to the pow
   await longRest(t.world, []);
   assert.equal(getParty(t.world.campaignId).reputation[faction.id], -2, "the party's standing fell");
   assert.match(messages.listRecentMessages(t.world.campaignId, 12).map((message) => message.content).join("\n"), /Thorne left to report the party to The Temple/);
+});
+
+// The factions design, step 2: the law a pact denounces the party to is the
+// ruler of where the party stands (src/lib/world/law.ts lawFor), as it is
+// for a lone companion at her breaking point.
+async function denounceUnder({ rulerPower }) {
+  const t = await table({ thorne: { class: "cleric" } });
+  const { campaignId } = t.world;
+  const league = factions.insertFaction(campaignId, { name: "The League", power: 5 });
+  const temple = factions.insertFaction(campaignId, { name: "The Temple", power: rulerPower });
+  const town = locations.upsertCurrentLocation({ campaignId, name: "Marrowgate" });
+  const doc = getWorldDoc(campaignId);
+  saveWorldDoc(campaignId, { ...doc, links: [...doc.links, { id: "l_rule", from: `location:${town.id}`, to: `faction:${temple.id}`, label: "ruled by", veracity: "known", oneway: false, rank: "" }] });
+  t.axes("Thorne", { drive: 2 });
+  t.rung("Seren", 2);
+  t.rung("Thorne", 2);
+  assert.equal(formPact(t, ["Thorne", "Seren"]).tactic, "denounce");
+  await longRest(t.world, []);
+  const said = messages.listRecentMessages(campaignId, 12).map((message) => message.content).join("\n");
+  return { standing: getParty(campaignId).reputation, league, temple, said };
+}
+
+await test("a denouncing pact goes to the ruler of where the party stands, however weak beside the strongest", async () => {
+  const { standing, league, temple, said } = await denounceUnder({ rulerPower: 1 });
+  assert.equal(standing[temple.id], -2, "the ruler heard it");
+  assert.equal(standing[league.id] ?? 0, 0, "the strongest power did not");
+  assert.match(said, /Thorne left to report the party to The Temple/);
+});
+
+await test("a fallen ruler takes no denouncing, and nobody else is told in its place", async () => {
+  const { standing, league, temple, said } = await denounceUnder({ rulerPower: 0 });
+  assert.equal(standing[temple.id] ?? 0, 0);
+  assert.equal(standing[league.id] ?? 0, 0, "no fall back to the strongest where a ruler is set");
+  assert.doesNotMatch(said, /to report the party/);
 });
 
 await test("Talk tables never recruit; a companion talked back to content leaves its pact", async () => {

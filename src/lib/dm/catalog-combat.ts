@@ -91,7 +91,7 @@ export const COMBAT_ADJUDICATIONS: CatalogEntry[] = [
         name: "absent",
         label: "Not at this fight",
         kind: "characters",
-        help: "Leave empty when everyone is near. Pick those too far away to reach it within a few rounds, or who do not know of it: they roll no initiative and have no token until you ask for their initiative. Someone behind a door is still in the fight.",
+        help: "Leave empty when everyone is near. Pick those too far away to reach it within a few rounds, who do not know of it, or who are shut off with no way through, such as a barred door: they roll no initiative and have no token until you ask for their initiative. Someone who can open a door to join in is in the fight.",
         host: { feature: "fightAbsent" },
       },
       {
@@ -352,7 +352,7 @@ export const COMBAT_ADJUDICATIONS: CatalogEntry[] = [
       { name: "spell", label: "Spell", kind: "text", required: true },
       { name: "targetCharacterIds", label: "Targets", kind: "characters", help: "Empty targets the caster." },
       { name: "level", label: "Slot level", kind: "number", min: 1, max: 9, help: "Empty for a cantrip or the spell's own level." },
-      { name: "targetEnemyId", label: "Enemy", kind: "enemy", help: "Hunter's Mark and Hex: the quarry. Dispel Magic: whose spells end. Polymorph and True Polymorph: the creature to turn into the form below. Other buffs refuse an enemy." },
+      { name: "targetEnemyId", label: "Enemy", kind: "enemy", help: "Hunter's Mark and Hex: the quarry. Dispel Magic: whose spells end. Polymorph and True Polymorph: the creature to turn into the form below. Enlarge/Reduce: the creature it is cast at. Other buffs refuse an enemy." },
       {
         name: "variant",
         label: "Choice",
@@ -463,6 +463,8 @@ export const COMBAT_ADJUDICATIONS: CatalogEntry[] = [
           // An enemy's alone, with Enemy acting (issue 1501, rally.ts). An
           // older host refuses it (capabilities.ts enemyRally).
           { value: "rally", label: "Rally the broken (an enemy calls its side back)", host: "enemyRally" },
+          // An older host refuses it (capabilities.ts steadyAim).
+          { value: "steady_aim", label: "Steady Aim (a rogue's bonus action, before moving)", host: "steadyAim" },
         ],
       },
       { name: "bonus", label: "As a bonus action", kind: "boolean", help: "Cunning Action, Step of the Wind, Patient Defense." },
@@ -553,7 +555,7 @@ export const COMBAT_ADJUDICATIONS: CatalogEntry[] = [
         name: "enemyId",
         label: "Enemy acting",
         kind: "enemy",
-        help: "Instead of a character: an enemy taking Dash, Disengage, Dodge, Escape from a grapple or a spell's hold (Web, Entangle, Maze, Irresistible Dance), Wake for an ally beside it, Rally for the broken on its side, Search for a hidden character, or Use an Object with Manacles on an Ally. It spends the enemy's action; move it afterward with Move a token.",
+        help: "Instead of a character: an enemy taking Dash, Disengage, Dodge, Escape from a grapple or a spell's hold (Web, Entangle, Maze, Irresistible Dance), Wake for an ally beside it, Help for another enemy's attack (the friend in Enemy, the character attacked in Ally), Rally for the broken on its side, Search for a hidden character, or Use an Object with Manacles on an Ally. It spends the enemy's action; move it afterward with Move a token.",
         // Sent under the name that server reads: it knows escapingEnemyId,
         // and dropped enemyId, so an escape from the console failed there.
         host: {

@@ -1,12 +1,13 @@
 import type { Campaign } from "@/lib/db/campaigns";
 import { getTemplateSetup, listEncounterTemplates, setTemplateCued, type EncounterTemplate } from "@/lib/db/encounter-templates";
 import { layFightSetup } from "@/lib/workshop/fight-setup";
-import { getActiveEncounter, getEncounterNote, listEnemies } from "@/lib/db/encounters";
+import { getActiveEncounter, getEncounterNote, getEncounterSource, listEnemies } from "@/lib/db/encounters";
+import { fightPrep, sourceTacticsLine } from "@/lib/dm/fight-prep-logic";
 import { listRemovals } from "@/lib/db/fight-removals";
+import { listNpcs } from "@/lib/db/npcs";
 import { getPreparedMap } from "@/lib/db/prepared-maps";
-import { tacticsLine } from "@/lib/dm/tactics-logic";
 import { describeExtras, fightNoteLine, formatRoster, rosterSummary, savedMapNote } from "@/lib/dm/encounter-template-logic";
-import { preparedFit } from "@/lib/dm/prepared-fit";
+import { preparedFit, withoutDoubles } from "@/lib/dm/prepared-fit";
 import { fightingParty } from "@/lib/dm/party-budget";
 import { atTheFight, resolveAwayNames, withFollowers } from "@/lib/dm/fight-away-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -89,8 +90,9 @@ export const runPreparedEncounterTool: ToolDef = {
         absent: {
           type: "array",
           items: { type: "string" },
-          description: "Those not at it, as for start_encounter.",
+          description: "Those not at it, as for start_encounter; [] if none.",
         },
+        behindDoor: { type: "array", items: { type: "string" } },
         // The ground, lair and edge when the fight has none of its own (WAVE1
         // ruling R9). Measured: the three cost 46 tokens of the compact set
         // (331 to 377 for this tool, scripts/test-prompt-window.mjs and
@@ -105,11 +107,12 @@ export const runPreparedEncounterTool: ToolDef = {
           properties: {
             enemySide: { type: "string", enum: [...BUILDING_SIDES] },
             openings: { type: "integer", maximum: MAX_OPENINGS },
+            outside: { type: "array", items: { type: "string" } },
           },
           required: ["enemySide"],
         },
       },
-      required: ["name"],
+      required: ["name", "absent", "behindDoor"],
     },
   },
 };
@@ -127,10 +130,11 @@ export function preparedFightsBlock(campaign: Campaign): string {
   const encounter = getActiveEncounter(campaign.id);
   if (encounter) {
     const note = getEncounterNote(encounter.id);
-    // One text of prep, from the nearest source (issue 1500): the fight's
-    // own notes, or with none what its creatures say of themselves
-    // (tactics-logic.ts), of those still standing.
-    const prep = note ? fightNoteLine(note) : tacticsLine(listEnemies(encounter.id).filter((enemy) => enemy.status === "alive"));
+    // One text of prep, from the nearest source (issue 1500,
+    // fight-prep-logic.ts): the fight's own notes; with none what its
+    // creatures say of themselves, of those still standing; with none of
+    // that either, how the faction or culture the fight names fights.
+    const prep = fightPrep(note, listEnemies(encounter.id).filter((enemy) => enemy.status === "alive"), getEncounterSource(encounter.id)).line;
     return [prep, firedEventsBlock(campaign.id), takenOutLine(encounter.id)].filter(Boolean).join("\n\n");
   }
   const ready = readyTemplates(campaign.id);
@@ -159,9 +163,9 @@ function takenOutLine(encounterId: string): string {
 // The sheets an `absent` names with what goes with them, read as
 // start_encounter reads it; none when it names nobody it can place, which
 // start_encounter then refuses.
-function awayIdsAsked(absent: unknown, party: CharacterSheet[]): string[] {
+function awayIdsAsked(campaign: Campaign, absent: unknown, party: CharacterSheet[]): string[] {
   const names = typeof absent === "string" ? [absent] : Array.isArray(absent) ? absent.filter((name): name is string => typeof name === "string") : [];
-  const away = names.length ? resolveAwayNames(names, party) : null;
+  const away = names.length ? resolveAwayNames(names, party, listNpcs(campaign.id)) : null;
   return away && "ids" in away ? withFollowers(away.ids, party) : [];
 }
 
@@ -207,8 +211,12 @@ export function runPreparedEncounter(
   // is to who is at the fight: measured against someone away, it ran whole
   // and start_encounter refused it as too deadly, which this tool cannot cut.
   const party = fightingParty(campaign);
-  const here = atTheFight({ awayIds: awayIdsAsked(args.absent, party) }, party);
-  const fit = here.length ? preparedFit(campaign, template.enemies, here.map((sheet) => sheet.level)) : ({ kind: "fits" } as const);
+  const here = atTheFight({ awayIds: awayIdsAsked(campaign, args.absent, party) }, party);
+  // Somebody of the roster who has joined the party since stays out of it as
+  // a foe. A fight that was only them is start_encounter's to refuse, by name.
+  const joined = withoutDoubles(campaign, template.enemies);
+  const written = joined.rows.length ? joined.rows : template.enemies;
+  const fit = here.length ? preparedFit(campaign, written, here.map((sheet) => sheet.level)) : ({ kind: "fits" } as const);
   if (fit.kind === "unknown" || fit.kind === "held") {
     setTemplateCued(template.id, false);
     return {
@@ -219,7 +227,7 @@ export function runPreparedEncounter(
       retry: true,
     };
   }
-  const roster = fit.kind === "scaled" ? fit.rows : template.enemies;
+  const roster = fit.kind === "scaled" ? fit.rows : written;
   // The opening options start_encounter takes, read as every door that
   // opens a fight reads them (fight-opening.ts): who is away (issue 740),
   // who lay in wait or is surprised, how far off, the ground, the lair, the
@@ -264,13 +272,21 @@ export function runPreparedEncounter(
   const note = fight ? getEncounterNote(fight.id) : "";
   // The fight's own notes are the nearer prep: with them, what its creatures
   // say of themselves (the start's own `tactics`) is not read as well.
+  // With neither, how the faction or culture it names fights
+  // (fight-prep-logic.ts): the same one text the game state will hold.
   const { tactics, ...begun } = asFielded(started, fight?.id);
+  const named = fight && !note && !tactics ? getEncounterSource(fight.id) : null;
+  // A people named only for how it is led says nothing here.
+  const source = named?.tactics ? named : null;
   return {
     ...begun,
     prepared: template.name,
-    ...(note ? { notes: fightNoteLine(note) } : tactics ? { tactics } : {}),
+    ...(note ? { notes: fightNoteLine(note) } : tactics ? { tactics } : source ? { tactics: sourceTacticsLine(source) } : {}),
     ...(fit.kind === "scaled"
       ? { scaled: `As prepared it is beyond the party as it stands, so it runs without ${rosterSummary(fit.dropped)}. Narrate the fight that is here.` }
+      : {}),
+    ...(joined.here.length
+      ? { leftOut: `The fight runs without ${rosterSummary(joined.here)}: somebody of that name has a place of their own at this table already, on a character sheet or beside its owner.` }
       : {}),
     ...(plan.length ? { plan } : {}),
     ...(opened.length ? { fightEvents: firedEventsNote(opened) } : {}),

@@ -11,6 +11,7 @@ import {
   CHARACTER_EVENT_KINDS,
 } from "@/lib/db/character-events";
 import { fightOwnsFloor } from "@/lib/dm/encounter-tools";
+import { killOnRecord } from "@/lib/dm/recap-record";
 import { heroFell } from "@/lib/characters/fallen-logic";
 
 // request_player_input: hands the floor to named players and waits for them.
@@ -68,6 +69,12 @@ export function handleRecordEvent(
   if (!summary) {
     return { error: "record_event needs a one-sentence summary.", retry: true };
   }
+  // What is recorded here is read back as what happened: by the chapter's
+  // summary, the act's ending and the plan of the next act.
+  const killed = killOnRecord(campaign, summary);
+  if (killed) {
+    return { error: `The fight's record has it otherwise: ${killed}. Nothing was recorded. Send it again as it happened, for the one who did it.`, retry: true };
+  }
   if (hasRecentIdenticalEvent(sheet.id, summary)) {
     return { ok: true, note: "Already recorded." };
   }
@@ -123,18 +130,59 @@ export function parseSpotlightSheets(
   return { sheets: named, prompt: String(parsed?.prompt ?? ""), left: left.length ? `Not asked: ${left.join("; ")}.` : "" };
 }
 
+export const NOTHING_READ_YET =
+  "The players have read nothing from you this turn; anything you only thought out is not on their screen.";
+const WHOLE_PASSAGE = "what their actions led to, what they see and hear, what is said to them, up to this question.";
+
+// A passage this short after a question sent with no prose is its closing
+// line and not the passage: the ones that lost their scene ran 57 to 180
+// characters, and the shortest whole one 420. A letter of Chinese, Japanese
+// or Korean counts for more, since it says more.
+const CLOSING_LINE_CHARS = 280;
+
+export function closingLineOnly(narration: string): boolean {
+  const text = narration.replace(/\s+/gu, " ").trim();
+  const dense = text.replace(/[^\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/gu, "").length;
+  return Boolean(text) && text.length + dense * 1.5 < CLOSING_LINE_CHARS;
+}
+
+// Whether a question went out this turn before anything was told, so the
+// passage it ends is still owed. Read from the answer the call was given,
+// which is kept with the turn: a turn that waited for a player's dice in
+// between goes on with it.
+export function askedBeforeTelling(conversation: ReadonlyArray<{ role: string; content?: unknown }>): boolean {
+  return conversation.some((message) => message.role === "tool" && String(message.content ?? "").includes(NOTHING_READ_YET));
+}
+
+// Sent once when that happens, with the closing line held back.
+export const CLOSING_LINE_NOTE =
+  " Your last reply gave the players only the end of the passage, and it was taken back: they have not read what comes before it. Write the whole passage from its beginning, the end included. If that reply truly was all there is to tell, write it again as it was.";
+
 // What request_player_input reports back. Only a spotlight hands the floor
 // over and shows its prompt; in a fight the initiative order keeps the
 // floor, and a call naming no player's character hands it to nobody. In
 // both of those the question reaches the table only if the narration asks it.
+//
+// A call that came with no prose is answered with what the table has read:
+// nothing. An agent program thinks its passage out where nobody sees it, asks
+// the question it ends on, and, told only to "narrate the moment", wrote the
+// closing line alone: the scene the question belongs to never reached the
+// players (three times in one evening's play). "after" is a question sent
+// beside calls whose results the passage waits for.
 // `named`: who the call asked for, so that whoever was not asked is said.
 export function playerInputResult(
   spotlightSet: boolean,
   inFight: boolean,
-  narrateNow: boolean,
+  narrateNow: boolean | "after",
   named: SpotlightNamed | null = null,
+  // The question went back with the passage beside it, which a check held.
+  takenBack = false,
 ): { ok: boolean; note: string } {
-  const stop = narrateNow ? " Narrate the moment and stop." : "";
+  const stop = !narrateNow
+    ? ""
+    : narrateNow === "after"
+      ? ` ${NOTHING_READ_YET} Once your other calls are answered, write the whole passage: ${WHOLE_PASSAGE}`
+      : ` ${NOTHING_READ_YET} Write the whole passage now: ${WHOLE_PASSAGE} Then stop.`;
   const left = named?.left ? ` ${named.left}` : "";
   if (spotlightSet && (!named || named.sheets.length)) {
     const asked = named ? `The floor is theirs: ${named.sheets.map((sheet) => sheet.name).join(" and ")}.` : "The floor is theirs.";
@@ -144,6 +192,14 @@ export function playerInputResult(
     return {
       ok: true,
       note: `The initiative order keeps the floor and nobody sees this prompt: put the question in your narration.${stop}`,
+    };
+  }
+  // Told that nobody was named where four were, a model dropped its question
+  // and the turn ended asking nothing (full epic run 2027-01-01, A7).
+  if (takenBack && named?.sheets.length) {
+    return {
+      ok: false,
+      note: `Nobody has read this question: it went back with the passage beside it, which is to be put right first. ${named.sheets.map((sheet) => sheet.name).join(" and ")} ${named.sheets.length > 1 ? "were" : "was"} named rightly. Ask it again beside the corrected passage.${stop}`,
     };
   }
   return {

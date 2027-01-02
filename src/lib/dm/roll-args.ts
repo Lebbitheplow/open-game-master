@@ -11,6 +11,8 @@ import { ADVANTAGE_SOURCES } from "@/lib/dm/pc-attack-options";
 import { fittedText } from "@/lib/dm/fitted-text";
 import { textKey } from "@/lib/language/text-logic";
 import { findSkill } from "@/lib/srd";
+import { ABILITIES } from "@/lib/schemas/abilities";
+import { ABILITY_NAMES } from "@/lib/srd/legality/types";
 
 // A check: what it is about, for the features keyed to it (Favored Enemy,
 // Stonecunning, Stone Camouflage, Actor, Dungeon Delver...): the
@@ -138,6 +140,42 @@ export type RollArgs = z.infer<typeof rollArgsSchema> & { school?: string };
 export function saveNamingSkill(args: RollArgs): RollArgs {
   const skill = args.kind === "saving_throw" && args.skill ? findSkill(textKey(args.skill).replace(/[\s-]+/g, "_")) : null;
   return skill ? { ...args, kind: "skill_check" } : args;
+}
+
+// The roll an AI GM's call means where its kind and its fields do not fit
+// together (epic run 2027-01-01, S4). Each was sent back with nothing rolled,
+// though the sheet and the call between them already said what to roll:
+//   - a skill_check that names no skill and an ability ("ability": "str"), or
+//     an ability where the skill goes, is that ability's check; an
+//     ability_check that names only a skill is the skill's;
+//   - a custom roll for a character that names a skill or an ability is their
+//     check, rolled from the sheet and not with a modifier made up for it;
+//   - a custom roll with a difficulty and no dice is a d20 against it;
+//   - only a check is contested, so the creature on any other roll is left out.
+// `note` says what was read, for the answer.
+export function rollMeant(args: RollArgs): { args: RollArgs; note: string | null } {
+  const skill = args.skill ? (findSkill(textKey(args.skill).replace(/[\s-]+/g, "_")) ?? null) : null;
+  const inSkill = args.skill && !skill ? ABILITIES.find((id) => id === normalizeAbility(args.skill)) : undefined;
+  const ability = args.ability ?? inSkill;
+  const asSkill = () => ({ args: { ...args, kind: "skill_check" as const, expression: undefined }, note: `Rolled as the ${skill!.name} check it names.` });
+  const asAbility = () => ({ args: { ...args, kind: "ability_check" as const, skill: undefined, ability, expression: undefined }, note: `Rolled as the ${ABILITY_NAMES[ability!]} check it names: no skill was named.` });
+  if (args.kind === "skill_check" && !skill && ability) {
+    return asAbility();
+  }
+  if (args.kind === "ability_check" && !ability && skill) {
+    return asSkill();
+  }
+  const dice = args.expression?.trim() ?? "";
+  if (args.kind === "custom" && args.characterId?.trim() && (!dice || /d20(?!\d)/i.test(dice)) && (skill || ability)) {
+    return skill ? asSkill() : asAbility();
+  }
+  const contested = Boolean(args.againstEnemyId || args.againstMonster) && (args.kind === "custom" || args.kind === "saving_throw" || args.kind === "initiative");
+  const alone = contested ? { ...args, againstEnemyId: undefined, againstMonster: undefined, contestSkill: undefined } : args;
+  const left = contested ? "Nobody rolled against it: only a skill_check or an ability_check is contested." : null;
+  if (args.kind === "custom" && !dice && args.dc !== undefined) {
+    return { args: { ...alone, expression: "1d20" }, note: [`No dice were named, so a plain d20 was rolled against DC ${args.dc} with nothing added: name a skill or an ability for a character's own bonus.`, left].filter(Boolean).join(" ") };
+  }
+  return { args: alone, note: left };
 }
 
 // The DC of a request_roll at this table. A named difficulty moves with the

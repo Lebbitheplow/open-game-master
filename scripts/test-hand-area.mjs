@@ -10,7 +10,7 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { forPlayers } = await import("../src/lib/language/player-text.ts");
+const { forPlayers, withoutFieldNotes } = await import("../src/lib/language/player-text.ts");
 const { deriveHand, FRESH_TURN } = await import("../src/lib/battlemap/hand.ts");
 const { composeSentence, intentBody } = await import("../src/lib/battlemap/hand-play.ts");
 const area = await import("../src/lib/battlemap/hand-area.ts");
@@ -357,6 +357,32 @@ test("a character held by Maze, Irresistible Dance or Web gets an Escape card na
   assert.equal(composeSentence(maze, {}, null), "I try to break free of Maze.");
   // A grapple is still the grapple's escape.
   assert.equal(escapeOf(["grappled", "mazed"], { mazed: { spell: "Maze" } }).name, "Escape");
+});
+
+// A move's card does not go without its square (issue 1773), so every board
+// that can hold the pick has to take it: a GM's own hero, and a keyboard.
+test("the GM's board takes a move's square and still no spell's area; the arrow keys walk the square and stay on the board", () => {
+  const move = { spell: "Shadow Walk", pick: "point", move: true };
+  const blast = { spell: "Fireball", pick: "point" };
+  assert.equal(area.boardAimOf(move, true), move);
+  assert.equal(area.boardAimOf(blast, true), null);
+  assert.equal(area.boardAimOf(blast, false), blast);
+  assert.equal(area.boardAimOf(undefined, false), null);
+  const board = { width: 10, height: 6 };
+  assert.deepEqual(area.arrowSquare("ArrowLeft", { x: 3, y: 3 }, board), { x: 2, y: 3 });
+  assert.deepEqual(area.arrowSquare("ArrowDown", { x: 3, y: 3 }, board), { x: 3, y: 4 });
+  assert.deepEqual(area.arrowSquare("ArrowRight", { x: 9, y: 3 }, board), { x: 9, y: 3 }, "off the right edge");
+  assert.deepEqual(area.arrowSquare("ArrowUp", { x: 0, y: 0 }, board), { x: 0, y: 0 }, "off the top");
+  assert.equal(area.arrowSquare("Enter", { x: 3, y: 3 }, board), null);
+  assert.equal(area.arrowSquare("toString", { x: 3, y: 3 }, board), null);
+});
+
+test("a bracket that only names a tool call's field leaves the card, in any language; one with a rule in it stays", () => {
+  assert.equal(withoutFieldNotes("It can bring one willing creature along (targetCharacterId)."), "It can bring one willing creature along.");
+  assert.equal(withoutFieldNotes("Swap places within 30 feet (name it in targetCharacterId). Also recharges."), "Swap places within 30 feet. Also recharges.");
+  assert.equal(withoutFieldNotes("в пределах 30 футов (укажите его в targetCharacterId)."), "в пределах 30 футов.");
+  const rule = "Command a foe (targetEnemyId within 60 feet: frightened on a failed save).";
+  assert.equal(withoutFieldNotes(rule), rule);
 });
 
 console.log(`hand-area: ${passed} tests passed`);

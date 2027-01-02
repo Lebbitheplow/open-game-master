@@ -23,7 +23,7 @@ const { handCardArtwork } = await import("../src/lib/battlemap/card-art.ts");
 const { iconCandidates } = await import("../src/lib/icons.ts");
 const { textKey } = await import("../src/lib/language/text-logic.ts");
 
-const { SPELL_GLYPHS, spellGlyph, glyphFromMech, spellGlyphSrc, spellTargetWords, targetLines, spellGlyphLabel } = glyphs;
+const { CARD_GLYPHS, SPELL_GLYPHS, spellGlyph, glyphFromMech, spellGlyphSrc, spellTargetWords, targetLines, spellGlyphLabel } = glyphs;
 
 let passed = 0;
 function test(name, fn) {
@@ -44,13 +44,18 @@ test("every spell in the manifest wears a glyph without the content pack", () =>
   assert.ok(MANIFEST.length >= 500, `${MANIFEST.length} spells`);
   const unknown = MANIFEST.filter((spell) => namedSpellGlyph(spell.n) === "unknown").map((spell) => spell.n);
   assert.deepEqual(unknown, []);
-  for (const spell of MANIFEST) assert.ok(SPELL_GLYPHS.includes(namedSpellGlyph(spell.n)), spell.n);
+  for (const spell of MANIFEST) assert.ok(CARD_GLYPHS.includes(namedSpellGlyph(spell.n)), spell.n);
 });
 
 test("the glyphs players will meet most read as the council chose them", () => {
   const expected = {
     Fireball: "fire",
     "Fire Bolt": "fire",
+    "Catapult": "bludgeoning",
+    "Wall of Thorns": "piercing",
+    "Cloud of Daggers": "slashing",
+    "Conjure Volley": "physical",
+    "Conjure Barrage": "physical",
     "Ray of Frost": "cold",
     "Magic Missile": "force",
     "Eldritch Blast": "force",
@@ -80,6 +85,12 @@ test("the glyphs players will meet most read as the council chose them", () => {
     Bane: "debuff",
     "Hold Person": "debuff",
     Sleep: "debuff",
+    Fear: "fear",
+    Invisibility: "stealth",
+    Polymorph: "transform",
+    Fly: "move",
+    Command: "command",
+    Entangle: "restrain",
     "Find Familiar": "summon",
     "Conjure Animals": "summon",
     "Misty Step": "teleport",
@@ -103,7 +114,7 @@ test("the name table holds only what the rows do not already say, each spell onc
   const seen = new Map();
   const problems = [];
   for (const [glyph, names] of Object.entries(SPELL_GLYPH_NAMES)) {
-    assert.ok(SPELL_GLYPHS.includes(glyph), glyph);
+    assert.ok(CARD_GLYPHS.includes(glyph), glyph);
     for (const name of names) {
       if (!manifest.has(textKey(name))) problems.push(`${name} is not a manifest spell`);
       if (seen.has(textKey(name))) problems.push(`${name} is under ${seen.get(textKey(name))} and ${glyph}`);
@@ -117,13 +128,13 @@ test("the name table holds only what the rows do not already say, each spell onc
 
 test("a row is read by its damage first, then by what it does", () => {
   assert.equal(glyphFromMech({ resolution: "save", damageType: "fire" }), "fire");
-  assert.equal(glyphFromMech({ resolution: "attack", damageType: "Piercing" }), "physical");
+  assert.equal(glyphFromMech({ resolution: "attack", damageType: "Piercing" }), "piercing");
   assert.equal(glyphFromMech({ resolution: "attack", damageType: "cold", condition: { name: "slowed" } }), "cold", "damage leads a hold");
   assert.equal(glyphFromMech({ resolution: "heal" }), "heal");
   assert.equal(glyphFromMech({ resolution: "utility", revive: { hp: "one", withinMinutes: 1 } }), "heal");
   assert.equal(glyphFromMech({ resolution: "utility", cures: { all: false, conditions: ["poisoned"] } }), "restore");
   assert.equal(glyphFromMech({ resolution: "summon" }), "summon");
-  assert.equal(glyphFromMech({ resolution: "save", condition: { name: "frightened" } }), "debuff");
+  assert.equal(glyphFromMech({ resolution: "save", condition: { name: "frightened" } }), "fear");
   assert.equal(glyphFromMech({ resolution: "buff", buff: { condition: "blessed", target: "allies", rounds: 10 } }), "buff");
   assert.equal(glyphFromMech({ resolution: "utility" }), null);
   assert.equal(glyphFromMech({ resolution: "save", damageType: "sonic" }), null, "a type with no painting says nothing");
@@ -145,7 +156,7 @@ test("every glyph is a painting that ships, under the square budget, and only th
   const dir = path.join(ROOT, "public/assets/icons/glyph");
   const shipped = readdirSync(dir).filter((file) => file.startsWith("spell-")).sort();
   assert.deepEqual(shipped, SPELL_GLYPHS.map((glyph) => `spell-${glyph}.webp`).sort());
-  for (const glyph of SPELL_GLYPHS) {
+  for (const glyph of CARD_GLYPHS) {
     const file = path.join(ROOT, "public", spellGlyphSrc(glyph));
     assert.ok(existsSync(file), glyph);
     assert.ok(statSync(file).size <= 48 * 1024, `${glyph} is over 48 KiB`);
@@ -158,6 +169,9 @@ test("every glyph is a painting that ships, under the square budget, and only th
 
 test("a screen reader hears the glyph in words", () => {
   assert.equal(spellGlyphLabel("fire"), "fire damage");
+  for (const type of ["bludgeoning", "piercing", "slashing"]) {
+    assert.equal(spellGlyphLabel(type), type + " damage");
+  }
   assert.equal(spellGlyphLabel("physical"), "weapon damage");
   assert.equal(spellGlyphLabel("choice"), "damage type of your choice");
   // An effect is said in plain words, as the card's own lines are: "buff"
@@ -232,7 +246,7 @@ test("a dealt spell card carries its glyph and the words for what it takes", () 
   };
   assert.deepEqual(face("Fireball"), ["fire", "20-ft sphere"]);
   assert.deepEqual(face("Cone of Cold"), ["cold", "60-ft cone"]);
-  assert.deepEqual(face("Web"), ["debuff", "20-ft cube"]);
+  assert.deepEqual(face("Web"), ["restrain", "20-ft cube"]);
   assert.deepEqual(face("Magic Missile"), ["force", "3 darts"]);
   assert.deepEqual(face("Fire Bolt"), ["fire", "1 creature"]);
   assert.deepEqual(face("Mage Hand"), ["utility", ""]);
@@ -284,6 +298,7 @@ test("a workshop spell away from the Hand wears the glyph of the spell it runs a
   assert.equal(listedSpellGlyph("Frostfire Orb", "Ice Storm"), "cold");
   assert.equal(listedSpellGlyph("Frostfire Orb"), "unknown");
   assert.equal(listedSpellGlyph("Cure Wounds", "Fireball"), "heal", "a published name keeps its own glyph");
+  assert.deepEqual(iconCandidates(spellGlyphIcon("Fear")), [spellGlyphSrc("fear")]);
   assert.deepEqual(iconCandidates(spellGlyphIcon("Shield")), [spellGlyphSrc("guard")]);
 });
 

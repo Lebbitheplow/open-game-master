@@ -68,6 +68,8 @@ export function previewAdvantage(
   // disadvantage; the board says whether one is.
   if (edge?.hostileBeside && !melee) sources.push("disadvantage");
   if (range === "long") sources.push("disadvantage");
+  // A gale blows a weapon's shot off its line, never a spell's.
+  if (edge?.gale && !melee && card.intent?.card === "attack") sources.push("disadvantage");
   return { advantage: mergeAdvantage(sources), melee, range };
 }
 
@@ -97,8 +99,20 @@ export function attackOddsWithDice(input: { attackBonus: number; dice: string; a
   return { hit: sum.hit / totals.length, crit: sum.crit / totals.length, miss: sum.miss / totals.length };
 }
 
-// The card as aimed: the options that hang on the aim judged against it.
-export function aimedCard(card: HandCard, aim: HandAim | null, attackerConditions: string[], t: T = enT): HandCard {
+// A card for a friend or a foe, aimed at a foe: the save it makes is shown, as
+// on any card that asks one, and its choice starts on what harms it
+// (Enlarge/Reduce on Reduce; it started on Enlarge, the boon).
+function cardAtFoe(card: HandCard): HandCard {
+  const foe = card.eitherSide;
+  if (!foe) return card;
+  const fallback = card.choice?.options.find((option) => option.value === foe.choice)?.value;
+  return { ...card, save: foe.save, ...(card.choice && fallback ? { choice: { ...card.choice, fallback } } : {}) };
+}
+
+// The card as aimed: the options that hang on the aim judged against it, and
+// what a card for either side is to a foe.
+export function aimedCard(raised: HandCard, aim: HandAim | null, attackerConditions: string[], t: T = enT): HandCard {
+  const card = aim?.kind === "enemy" ? cardAtFoe(raised) : raised;
   if (!card.options?.some((option) => option.needsAdvantage)) return card;
   const enemy = aim?.kind === "enemy" ? aim : null;
   const advantage = enemy ? previewAdvantage(card, enemy, attackerConditions).advantage : "none";

@@ -493,6 +493,8 @@ export type SheetDerived = {
   abilityMods: Record<Ability, number>;
   saves: Record<Ability, number>;
   skills: Record<string, number>;
+  saveProficiencies: string[];
+  skillProficiencies: string[];
   // Skills a feature trains only while a condition holds, and whether it does.
   conditionalTraining: Array<{ skill: string; by: string; while: string; active: boolean }>;
   initiative: number;
@@ -605,6 +607,8 @@ export function computeSheetDerived(
   });
   const formSaves: string[] = shape?.kind === "wildshape" ? (shape.saves ?? []) : [];
   const formSkills: Record<string, number> = shape?.kind === "wildshape" ? (shape.skills ?? {}) : {};
+  // Include proficiencies lent by a feature or a form in the sheet diamonds.
+  const saveProficiencies = [...new Set([...sheet.proficiencies.saves, ...featureSaves, ...formSaves])];
   const saveParts = Object.fromEntries(
     (Object.keys(abilities) as Ability[]).map((ability) => [
       ability,
@@ -614,8 +618,7 @@ export function computeSheetDerived(
           label: "proficiency",
           // Wild Shape: "You also retain all of your skill and saving throw
           // proficiencies, in addition to gaining those of the creature."
-          value:
-            sheet.proficiencies.saves.includes(ability) || featureSaves.includes(ability) || formSaves.includes(ability) ? pb : 0,
+          value: saveProficiencies.includes(ability) ? pb : 0,
         },
         // Aura of Protection, the one feature save bonus: an unconscious
         // paladin grants it to nobody, themselves included.
@@ -655,11 +658,14 @@ export function computeSheetDerived(
     ...borrowedProficiencies(sheet.conditions).skills,
     ...conditionalTraining.filter((entry) => entry.active).map((entry) => entry.skill),
   ];
+  const skillProficiencies = [...new Set([
+    ...sheet.proficiencies.skills, ...expertise, ...featureSkills, ...Object.keys(formSkills),
+  ])];
   const skillParts = Object.fromEntries(
     SRD_SKILLS.map((skill) => {
       const trained = expertise.includes(skill.id)
         ? { label: "expertise", value: pb * 2 }
-        : sheet.proficiencies.skills.includes(skill.id) || featureSkills.includes(skill.id) || formSkills[skill.id] !== undefined
+        : skillProficiencies.includes(skill.id)
           ? { label: "proficiency", value: pb }
           : halfOf(skill.ability) > 0
             ? { label: "half proficiency", value: halfOf(skill.ability) }
@@ -725,6 +731,8 @@ export function computeSheetDerived(
     abilityMods,
     saves,
     skills,
+    saveProficiencies,
+    skillProficiencies,
     conditionalTraining,
     initiative: sumParts(initiativeParts),
     passivePerception: sumParts(passiveParts),

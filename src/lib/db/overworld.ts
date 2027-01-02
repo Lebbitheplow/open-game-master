@@ -1,4 +1,5 @@
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
+import { listFactions } from "@/lib/db/factions";
 import { listLocations, type CampaignLocation } from "@/lib/db/locations";
 import {
   DEFAULT_OVERWORLD_PARAMS,
@@ -30,6 +31,8 @@ import {
   fitKingdoms,
   nameKingdom,
   normalizeKingdoms,
+  ruleKingdom,
+  carryRulers,
   paintKingdoms,
   type KingdomStroke,
   type OverworldKingdoms,
@@ -365,7 +368,8 @@ export function regenerateOverworld(
 export function replaceOverworldTerrain(
   campaignId: string,
   // `kingdoms` is null when the file says nothing of them: the ones drawn
-  // here stay, as the labels do.
+  // here stay, as the labels do. Where it does, one of a name already here
+  // keeps its ruler.
   input: { terrain: string; width: number; height: number; paths: OverworldPath[]; kingdoms: OverworldKingdoms | null },
   realmId: string = HOME_REALM,
 ): OverworldMap | { error: string } {
@@ -382,7 +386,8 @@ export function replaceOverworldTerrain(
     size,
     input.terrain,
   );
-  const kingdoms = input.kingdoms ?? (previous ? fitKingdoms(previous.kingdoms, previous, fresh) : EMPTY_KINGDOMS);
+  const kept = previous ? fitKingdoms(previous.kingdoms, previous, fresh) : EMPTY_KINGDOMS;
+  const kingdoms = input.kingdoms ? carryRulers(kept, input.kingdoms) : kept;
   carryAuthoring(campaignId, fresh.realmId, previous ?? { ...fresh, paths: [] }, fresh, input.paths, kingdoms);
   return getOverworld(campaignId, fresh.realmId);
 }
@@ -529,6 +534,39 @@ export function setOverworldKingdom(
     : { error: "drop" in input || input.id ? "That kingdom is no longer on this map." : "This map holds no more kingdoms." };
 }
 
+// Who rules a kingdom's land (the factions design, step 2): a faction of this
+// table, or "" for nobody said. A god rules nothing (src/lib/world/ruler-logic.ts).
+// Setting a new ruler is all a coup is here: nothing else follows by itself.
+export function setOverworldKingdomRuler(
+  campaignId: string,
+  input: { id: string; ruler: string },
+  realmId: string = HOME_REALM,
+): OverworldMap | { error: string } {
+  const map = getOverworld(campaignId, realmId);
+  if (input.ruler && !listFactions(campaignId).some((faction) => faction.id === input.ruler && faction.kind === "faction")) {
+    return { error: "That is not a faction of this world." };
+  }
+  const next = ruleKingdom(map.kingdoms, input.id, input.ruler);
+  return next ? saveKingdoms(campaignId, map, next) : { error: "That kingdom is no longer on this map." };
+}
+
+// The kingdoms as a screen is sent them: each ruler by name beside its id.
+// A player is sent no ruler the party has not heard of, and nobody one that
+// is no longer a faction here.
+function kingdomsShown(campaignId: string, kingdoms: OverworldKingdoms, secrets: boolean): OverworldKingdoms {
+  if (!kingdoms.list.some((kingdom) => kingdom.ruler)) {
+    return kingdoms;
+  }
+  const factions = new Map(listFactions(campaignId).map((faction) => [faction.id, faction]));
+  return {
+    ...kingdoms,
+    list: kingdoms.list.map(({ ruler, ...kingdom }) => {
+      const faction = ruler ? factions.get(ruler) : undefined;
+      return faction && faction.kind === "faction" && (secrets || !faction.hidden) ? { ...kingdom, ruler: faction.id, rulerName: faction.name } : kingdom;
+    }),
+  };
+}
+
 export function paintOverworldKingdoms(
   campaignId: string,
   input: { strokes: KingdomStroke[]; sea?: boolean },
@@ -627,7 +665,7 @@ export function overworldView(campaignId: string, secrets: boolean, realmId?: st
       params: map.params,
       paths: map.paths,
       labels: map.labels,
-      kingdoms: map.kingdoms,
+      kingdoms: kingdomsShown(campaignId, map.kingdoms, secrets),
       backdropPath: map.backdropPath,
       ...(secrets ? { notes: map.notes } : {}),
     },
@@ -640,6 +678,12 @@ export function overworldView(campaignId: string, secrets: boolean, realmId?: st
       name: realmName(map.realmId),
       kind: realms.find((realm) => realm.id === map.realmId)?.kind ?? "realm",
     },
+    // Who may be named a kingdom's ruler: the factions of this table, gods
+    // left out. Whoever runs the story only: a player names no ruler, and
+    // the list would name the factions the party has not heard of.
+    ...(secrets
+      ? { rulerChoices: listFactions(campaignId).filter((faction) => faction.kind === "faction").map((faction) => ({ id: faction.id, name: faction.name })) }
+      : {}),
     partyRealm: shownIds.has(here) ? here : null,
     realms: shown.map((realm) => ({
       id: realm.id,

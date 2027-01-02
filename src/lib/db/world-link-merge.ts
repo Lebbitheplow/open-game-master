@@ -20,6 +20,11 @@ import { LIMITS, linkFingerprint, withoutPartyMark, type WorldLink } from "@/lib
 // stands through every later import (it is no part of linkFingerprint, so
 // it is neither a change to report nor one to overwrite).
 //
+// A source link that comes under another id than before is the same link when
+// its ends and its words are, as they stand here or as they came in: a WorldForge file has no ids for links, so one
+// is made for each, and a second link between the same two entries changes
+// the first one's (worldforge/format.ts linksApart).
+//
 // A link imported before links carried their source is matched by its ends
 // and label, and the source's reading wins (nobody can tell it was edited).
 // Pure: the callers write the document.
@@ -43,25 +48,33 @@ export function mergeImportedLinks(
   let updated = 0;
   let removed = 0;
   const describe = (link: WorldLink) => `${nameOf(link.from)} ${link.label} ${nameOf(link.to)}`;
-  const seen = new Set<string>();
+  const sources = [source, ...formerly];
+  const seen = new Set(incoming.map((theirs) => `${source}:${theirs.id}`));
+  const known = new Set(incoming.flatMap((theirs) => sources.map((name) => `${name}:${theirs.id}`)));
+  const renamed = (link: WorldLink) => sources.some((name) => link.importedFrom?.startsWith(`${name}:`)) && !known.has(link.importedFrom!);
   for (const theirs of incoming) {
     const from = `${source}:${theirs.id}`;
-    seen.add(from);
     const print = linkFingerprint(theirs);
     const mine =
       links.find((link) => link.importedFrom === from) ??
       links.find((link) => formerly.some((name) => link.importedFrom === `${name}:${theirs.id}`)) ??
+      links.find((link) => renamed(link) && (keyOf(link) === keyOf(theirs) || link.importedAs?.startsWith(`${keyOf(theirs)}|`))) ??
       links.find((link) => !link.importedFrom && keyOf(link) === keyOf(theirs));
+    // Its id now, so a local edit the source never answered is not taken
+    // for a link the source dropped.
+    if (mine) mine.importedFrom = from;
     if (!mine) {
       if (links.length >= LIMITS.links) continue;
-      links.push({ ...withoutPartyMark(theirs), id: links.some((link) => link.id === theirs.id) ? `${theirs.id}-${links.length}` : theirs.id, importedFrom: from, importedAs: print });
+      // Cut first: an id is held to 80 letters, and one cut back to a taken
+      // id is a row the document drops.
+      links.push({ ...withoutPartyMark(theirs), id: links.some((link) => link.id === theirs.id) ? `${theirs.id.slice(0, 70)}-${links.length}` : theirs.id, importedFrom: from, importedAs: print });
       added += 1;
       continue;
     }
     const local = linkFingerprint(mine);
     const untouched = !mine.importedAs || local === mine.importedAs;
     if (local === print) {
-      Object.assign(mine, { importedFrom: from, importedAs: print });
+      mine.importedAs = print;
     } else if (untouched) {
       Object.assign(mine, {
         from: theirs.from,
@@ -70,14 +83,19 @@ export function mergeImportedLinks(
         veracity: theirs.veracity,
         oneway: theirs.oneway,
         rank: theirs.rank,
-        importedFrom: from,
         importedAs: print,
       });
+      // Served first, as the source now says (group-ties.ts): a mark, so it
+      // is set or gone, never false.
+      if (theirs.first) mine.first = true;
+      else delete mine.first;
+      // And a past tie's years and note (formerly.ts), the same way.
+      if (theirs.past) mine.past = { ...theirs.past };
+      else delete mine.past;
       updated += 1;
     } else if (mine.importedAs !== print) {
       // Changed here and at the source: the local edit stands, said aloud.
       conflicts.push(`${describe(mine)}: changed here and in the import (which says ${theirs.veracity}${theirs.rank ? `, ${theirs.rank}` : ""}${theirs.oneway ? ", one way" : ""}); yours was kept.`);
-      Object.assign(mine, { importedFrom: from });
     }
   }
   // What the source no longer has.

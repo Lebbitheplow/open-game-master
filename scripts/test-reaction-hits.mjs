@@ -230,6 +230,24 @@ await test("Shield taken against the first hit re-checks every open hit after it
   assert.ok(hitsOn(world, mira).every((hit) => hit.answered.includes("shield")));
 });
 
+await test("Shield's card says when +5 AC turns none of the blows, and is still the player's to play", async () => {
+  const shieldCard = async (rolls) => {
+    const table = await stage();
+    const { world, mira } = table;
+    await oneReply(table, mira, rolls);
+    const encounter = activePublicEncounter(world.campaignId);
+    return reactionCards(mira, turnFromEncounter(encounter, mira, { myTurn: false }), encounter.lastHits, world.sheets()).find((card) => card.name === "Shield");
+  };
+  // 13 + 4 = 17 meets the AC of 17 that Shield would make, and so lands.
+  const lost = await shieldCard([[13, 3], [20, 4]]);
+  assert.match(lost.rules, /^This lands all the same: \+5 AC does not turn it\./);
+  assert.equal(lost.disabled, null, "the bonus to come may be worth it: nothing is taken away");
+  const worth = await shieldCard([[13, 3], [12, 4]]);
+  assert.match(worth.rules, /every swing the \+5 beats misses/, "one of the two it turns");
+  const turned = await shieldCard([[12, 3], [1, 4]]);
+  assert.match(turned.rules, /^\+5 AC against the attack that hit/);
+});
+
 await test("Shield taken against the later hit leaves the earlier one standing", async () => {
   const table = await stage();
   const { world, mira } = table;

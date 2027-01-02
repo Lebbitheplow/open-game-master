@@ -21,7 +21,8 @@ import type { HeldMote } from "@/lib/dm/authored-mote";
 import { applyPendingDamageRoll, sideLines } from "@/lib/dm/enemy-blow";
 import type { AttackPlan } from "@/lib/dm/pc-attack-plan";
 import { serverBlow, shiftedThrow, type Strike } from "@/lib/dm/pc-attack-resolve";
-import { allyChoicesFor, reactionFreeFor, rollsCanWait } from "@/lib/dm/after-roll";
+import { allyChoicesFor, rollsCanWait } from "@/lib/dm/after-roll";
+import { canReactNow } from "@/lib/dm/chronal-shift";
 import { gmOf, gmSettles } from "@/lib/dm/situational-auto";
 import { afterRollDeadline, armAfterRollKeep } from "@/lib/dm/after-roll-timer";
 import { afterAttackOptions, gmSituationalOptions } from "@/lib/dm/after-roll-logic";
@@ -91,7 +92,7 @@ export function throwForChoice(plan: AttackPlan, strike: Strike, toolCallId: str
   const critRange = record.critRange ?? 20;
   const thrown = shiftedThrow(plan, strike, ac, critRange);
   const options = gm ? gmSituationalOptions(fresh, { kind: "attack", outcome: thrown, ac, spent: [] }) : [
-    ...afterAttackOptions(fresh, { outcome: thrown, ac, critRange, spent: record.luck ? ["lucky"] : [], reactionFree: reactionFreeFor(campaign.id, fresh.id), melee: record.melee === true && record.ranged !== true, weapon: record.weaponAttack === true, spell: record.kind === "spell", wrathDice: rollsWrathDice(record.damageExpression, record.damageType, record.riders), swing: swingFacts(campaign.id, fresh, record) }),
+    ...afterAttackOptions(fresh, { outcome: thrown, ac, critRange, spent: record.luck ? ["lucky"] : [], reactionFree: canReactNow(campaign.id, fresh), melee: record.melee === true && record.ranged !== true, weapon: record.weaponAttack === true, spell: record.kind === "spell", wrathDice: rollsWrathDice(record.damageExpression, record.damageType, record.riders), swing: swingFacts(campaign.id, fresh, record) }),
     // A wizard or a War cleric beside them may answer the miss, a
     // graviturgist a weapon's hit (after-roll.ts).
     ...allyChoicesFor(campaign.id, fresh, { kind: "attack", outcome: thrown, ac, critRange, weapon: record.weaponAttack === true }),
@@ -252,9 +253,12 @@ export function resolvePendingPcDamage(pending: PendingRoll, roll: StoredRoll): 
     return `${stored.attacker}'s target is no longer in the fight; the damage was NOT applied. Narrate around it.`;
   }
   const { scene, record } = found;
-  const toHit = record.toHitRollId ? (getRoll(record.toHitRollId)?.breakdown ?? null) : null;
+  const attackRoll = record.toHitRollId ? getRoll(record.toHitRollId) : null;
+  const toHit = attackRoll?.breakdown ?? null;
   const notes: string[] = [];
-  const out = landSwingBlow(scene, record, ask, roll, toHit, pending.visibility, notes);
+  // A public damage card cannot disclose the identity behind a private d20.
+  const visibleRecord = attackRoll?.visibility === "public" ? record : { ...record, fxSpell: undefined };
+  const out = landSwingBlow(scene, visibleRecord, ask, roll, toHit, pending.visibility, notes);
   if ("error" in out && typeof out.warning !== "string") {
     return null;
   }

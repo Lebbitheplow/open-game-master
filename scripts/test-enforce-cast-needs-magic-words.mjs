@@ -51,7 +51,7 @@ await test("A search read as Detect Thoughts stands as written: no correction ca
 
 await test("A cast told in words of casting is still caught", async () => {
   const cast = "Sera wirkt einen Zauber und lauscht den Gedanken des Goblins.";
-  const rewrite = "Sera lauscht an der Tür, doch hinter dem Holz bleibt alles still, und der Goblin schläft weiter in seiner Ecke." + AFTER;
+  const rewrite = "Sera lauscht an der Tür, doch hinter dem Holz bleibt alles still, und der Goblin schläft weiter in seiner Ecke. Erst als der Docht knistert und zu rußen beginnt, zieht sie den Umhang enger und lässt die Klinke wieder los.";
   const { message, served } = await turn(cast + AFTER, [{ kind: "cast", caster: sera.id, spell: "Detect Thoughts", quote: cast }], rewrite);
   assert.equal(served, 2, "no correction call was made");
   assert.equal(message?.content, rewrite);
@@ -62,7 +62,7 @@ await test("A cast told in words of casting is still caught", async () => {
 // told: only the English name was read.
 await test("A cast told by the spell's own name in the table's language is still caught", async () => {
   const cast = "Sera legt Schlaf über die beiden Wachen am Tor, und sie sinken lautlos zu Boden.";
-  const rewrite = "Sera mustert die beiden Wachen am Tor aus dem Schatten heraus, doch keiner von ihnen wendet den Blick von der Straße ab." + AFTER;
+  const rewrite = "Sera mustert die beiden Wachen am Tor aus dem Schatten heraus, doch keiner von ihnen wendet den Blick von der Straße ab. Ein Karren rollt vorbei, schwer mit Rüben beladen, und der Fuhrmann hebt müde die Hand zum Gruß.";
   const { message, served } = await turn(cast + AFTER, [{ kind: "cast", caster: sera.id, spell: "Sleep", quote: cast }], rewrite);
   assert.equal(served, 2, "a Sleep nothing paid for stood as told");
   assert.equal(message?.content, rewrite);

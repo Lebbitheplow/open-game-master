@@ -10,6 +10,26 @@
       "Tasha's Caustic Brew",
       "Vitriolic Sphere"
     ],
+    "bludgeoning": [
+      "Black Tentacles",
+      "Bones of the Earth",
+      "Catapult",
+      "Control Water",
+      "Dust Devil",
+      "Earth Tremor",
+      "Earthen Grasp",
+      "Erupting Earth",
+      "Evard's Black Tentacles",
+      "Investiture of Wind",
+      "Maelstrom",
+      "Magic Stone",
+      "Maximilian's Earthen Grasp",
+      "Tidal Wave",
+      "Tsunami",
+      "Whirlwind",
+      "Wind Wall",
+      "Wrath of Nature"
+    ],
     "cold": [
       "Binding Ice",
       "Cone of Cold",
@@ -110,35 +130,16 @@
       "Vampiric Touch"
     ],
     "physical": [
-      "Black Tentacles",
-      "Blade Barrier",
-      "Bones of the Earth",
-      "Catapult",
-      "Cloud of Daggers",
       "Conjure Barrage",
-      "Conjure Volley",
-      "Control Water",
+      "Conjure Volley"
+    ],
+    "piercing": [
       "Cordon of Arrows",
-      "Dust Devil",
-      "Earth Tremor",
-      "Earthen Grasp",
-      "Erupting Earth",
-      "Evard's Black Tentacles",
       "Hail of Thorns",
       "Insect Plague",
-      "Investiture of Wind",
-      "Maelstrom",
-      "Magic Stone",
-      "Maximilian's Earthen Grasp",
       "Spike Growth",
-      "Spray of Cards",
       "Thorn Whip",
-      "Tidal Wave",
-      "Tsunami",
-      "Wall of Thorns",
-      "Whirlwind",
-      "Wind Wall",
-      "Wrath of Nature"
+      "Wall of Thorns"
     ],
     "poison": [
       "Cloudkill",
@@ -185,6 +186,11 @@
       "Sunburst",
       "Wall of Light",
       "Word of Radiance"
+    ],
+    "slashing": [
+      "Blade Barrier",
+      "Cloud of Daggers",
+      "Spray of Cards"
     ],
     "thunder": [
       "Booming Blade",
@@ -263,7 +269,6 @@
       "Mordenkainen's Private Sanctum",
       "Nondetection",
       "Otiluke's Resilient Sphere",
-      "Pass without Trace",
       "Platinum Shield",
       "Primordial Ward",
       "Prismatic Wall",
@@ -291,8 +296,6 @@
       "Dispel Magic"
     ],
     "buff": [
-      "Alter Self",
-      "Animal Shapes",
       "Awaken",
       "Beast Bond",
       "Bless",
@@ -301,33 +304,23 @@
       "Darkvision",
       "Enhance Ability",
       "Enlarge/Reduce",
-      "Expeditious Retreat",
       "False Life",
-      "Fly",
       "Foresight",
       "Fortune's Favor",
       "Friends",
-      "Gaseous Form",
       "Gift of Alacrity",
       "Glibness",
-      "Greater Invisibility",
       "Guardian of Nature",
       "Guidance",
       "Haste",
       "Heroes' Feast",
       "Heroism",
-      "Invisibility",
-      "Jump",
       "Kinetic Jaunt",
-      "Longstrider",
       "Magic Weapon",
-      "Mass Polymorph",
       "Mirror Image",
       "Otherworldly Guise",
-      "Polymorph",
       "Rary's Telepathic Bond",
       "Seeming",
-      "Shapechange",
       "Shillelagh",
       "Skill Empowerment",
       "Spider Climb",
@@ -336,25 +329,20 @@
       "Tasha's Otherworldly Guise",
       "Telepathic Bond",
       "Tongues",
-      "True Polymorph",
       "True Strike",
       "Water Breathing",
-      "Water Walk",
-      "Wind Walk"
+      "Water Walk"
     ],
     "debuff": [
       "Animal Friendship",
-      "Antipathy/Sympathy",
       "Bane",
       "Banishment",
       "Bestow Curse",
       "Blindness/Deafness",
       "Calm Emotions",
-      "Cause Fear",
       "Charm Monster",
       "Charm Person",
       "Color Spray",
-      "Command",
       "Compelled Duel",
       "Compulsion",
       "Confusion",
@@ -368,22 +356,14 @@
       "Dominate Person",
       "Draconic Mischief",
       "Earthbind",
-      "Earthquake",
       "Elemental Bane",
       "Enemies Abound",
       "Ensnaring Strike",
-      "Entangle",
       "Enthrall",
       "Eyebite",
       "Faerie Fire",
-      "Fear",
-      "Flesh to Stone",
       "Forcecage",
       "Geas",
-      "Grasping Vine",
-      "Grease",
-      "Gust",
-      "Gust of Wind",
       "Hideous Laughter",
       "Hold Monster",
       "Hold Person",
@@ -410,23 +390,18 @@
       "Reality Break",
       "Reverse Gravity",
       "Silence",
-      "Silvery Barbs",
       "Sleep",
-      "Sleet Storm",
       "Slow",
-      "Snare",
       "Soul Cage",
       "Stinking Cloud",
       "Suggestion",
       "Symbol",
       "Tasha's Hideous Laughter",
-      "Telekinesis",
       "Temporal Shunt",
       "Time Stop",
       "Transmute Rock",
       "Wall of Sand",
       "Watery Sphere",
-      "Web",
       "Zone of Truth"
     ],
     "summon": [
@@ -590,6 +565,55 @@
       "Glyph of Warding",
       "Prismatic Spray",
       "Spirit Shroud"
+    ],
+    "command": [
+      "Command"
+    ],
+    "fear": [
+      "Antipathy/Sympathy",
+      "Cause Fear",
+      "Fear"
+    ],
+    "knockdown": [
+      "Earthquake",
+      "Grease",
+      "Sleet Storm"
+    ],
+    "move": [
+      "Expeditious Retreat",
+      "Fly",
+      "Jump",
+      "Longstrider",
+      "Wind Walk"
+    ],
+    "push": [
+      "Grasping Vine",
+      "Gust",
+      "Gust of Wind",
+      "Telekinesis"
+    ],
+    "reroll": [
+      "Silvery Barbs"
+    ],
+    "restrain": [
+      "Entangle",
+      "Flesh to Stone",
+      "Snare",
+      "Web"
+    ],
+    "stealth": [
+      "Greater Invisibility",
+      "Invisibility",
+      "Pass without Trace"
+    ],
+    "transform": [
+      "Alter Self",
+      "Animal Shapes",
+      "Gaseous Form",
+      "Mass Polymorph",
+      "Polymorph",
+      "Shapechange",
+      "True Polymorph"
     ]
   }
 }

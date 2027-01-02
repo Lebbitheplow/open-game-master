@@ -20,7 +20,7 @@ import { inspirationProblem, strokeOfLuckProblem, swingBasis } from "@/lib/dm/at
 import { weaponAttackProfile, type AttackProfile } from "@/lib/dm/attack-logic";
 import { dmgWithType } from "@/lib/battlemap/hand";
 import { handsRuling, longRangeTilesOf } from "@/lib/dm/attack-rules";
-import { hasFastHands, kiLeft } from "@/lib/dm/bonus-routes";
+import { hasFastHands, holdsSteadyAim, kiLeft } from "@/lib/dm/bonus-routes";
 import { checkAttackOptions, martialArtsApplies, type AnyBonusAttack } from "@/lib/dm/pc-attack-options";
 import { heldInspiration } from "@/lib/dm/roll-riders";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -183,9 +183,11 @@ export function attackOptionsFor(
   if ((holds(sheet, "reckless attack") || glory) && melee) {
     options.push({
       id: "reckless",
-      label: glory ? "Death or Glory" : t("Reckless"),
+      label: glory ? t("Death or Glory") : t("Reckless"),
       note: glory
-        ? `Advantage on your melee attacks this turn${holds(sheet, "ride eternal") ? "" : "; attacks against you have advantage until your next turn"}.`
+        ? holds(sheet, "ride eternal")
+          ? t("Advantage on your melee attacks this turn.")
+          : t("Advantage on your melee attacks this turn; attacks against you have advantage until your next turn.")
         : t("Advantage on your Strength melee attacks this turn; attacks against you have advantage until your next turn."),
       disabled: optionRefusal(sheet, turn, profile, derived, { reckless: true }),
     });
@@ -283,7 +285,9 @@ export function bonusStrikeCards(
       ...(notes.length ? { description: [rules, ...notes].join(" ") } : {}),
       resource: "",
       condition: "",
-      icon: srd ? { kind: "item", key: srd.name, family: "item-weapon" } : { kind: "action", key: "unarmed-strike" },
+      // A bonus strike is dealt by the ability that grants it. Ordinary
+      // weapon and unarmed strikes keep their own artwork in hand.ts.
+      icon: { kind: feat ? "feat" : "feature", key: engineFeature ?? bonusAttack },
       target: "enemy",
       toHit: rolled.toHit,
       ...(rolled.toHitDice ? { toHitDice: rolled.toHitDice } : {}),
@@ -409,7 +413,7 @@ export function fastHandsCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT
     rules: `${t("Drink, pull, light, throw: say what.")} ${t("Fast Hands: a bonus action.")}`,
     resource: "",
     condition: "",
-    icon: { kind: "action", key: "use-object" },
+    icon: { kind: "feature", key: "Fast Hands" },
     target: "none",
     toHit: null,
     damage: null,
@@ -422,7 +426,39 @@ export function fastHandsCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT
     compose: true,
     intent: { card: "basic", action: "use-object", bonus: true },
   };
-  return [gated(card, standingGate(sheet, turn, "bonus", t), costGate("bonus", turn, sheet, "Fast Hands (Use an Object)", t))];
+  return [gated(card, standingGate(sheet, turn, "bonus", t), costGate("bonus", turn, sheet, "Fast Hands (Use an Object)", t, card.engineName ? card.name : undefined))];
+}
+
+// Steady Aim (rogue 3, take_action steady_aim): shut once the board says they
+// have walked this turn, as the engine refuses it then.
+export function steadyAimCards(sheet: CharacterSheet, turn: HandTurn, moved: boolean, t: T = enT): HandCard[] {
+  if (!holdsSteadyAim(sheet)) return [];
+  const card: HandCard = {
+    id: "basic:steady-aim",
+    type: "basic",
+    name: t("Steady Aim"),
+    cost: "bonus",
+    range: t("Self", { context: "table.hand.range.self" }),
+    dice: "",
+    roll: t("no roll", { context: "table.hand.roll.none" }),
+    rules: t("A bonus action, before you move: advantage on your next attack this turn, and your speed is 0 until the turn ends."),
+    resource: "",
+    condition: "",
+    icon: { kind: "feature", key: "Steady Aim", family: "class-rogue" },
+    target: "none",
+    toHit: null,
+    damage: null,
+    damageType: "",
+    heals: false,
+    save: null,
+    melee: false,
+    disabled: null,
+    spent: false,
+    compose: false,
+    intent: { card: "basic", action: "steady-aim" },
+  };
+  const walked = moved ? { reason: t("{name} has already moved this turn. Steady Aim is only for a turn spent standing still.", { name: sheet.name }), spent: false } : null;
+  return [gated(card, standingGate(sheet, turn, "bonus", t), costGate("bonus", turn, sheet, "Steady Aim", t, t("Steady Aim")), walked)];
 }
 
 // Flurry of Blows: 1 ki and the bonus action, after the Attack action, for
@@ -530,7 +566,7 @@ function kiFeatureCards(sheet: CharacterSheet, turn: HandTurn, like: HandCard, k
         make("Diamond Soul", "diamond-soul", 1, { cost: "free", rules: t("Reroll a saving throw you just failed and take the second result.") }),
         rerollGate(sheet, turn, t),
         kiGate("Diamond Soul", 1),
-        failedSaveGate("Diamond Soul", turn),
+        failedSaveGate(t("Diamond Soul"), turn, t),
       ),
     );
   }
@@ -540,7 +576,7 @@ function kiFeatureCards(sheet: CharacterSheet, turn: HandTurn, like: HandCard, k
         make("Empty Body", "empty-body", 4, { type: "ward", cost: "action", target: "self", condition: "invisible", rules: t("Invisible for 1 minute, with resistance to all damage but force.") }),
         standingGate(sheet, turn, "action", t),
         kiGate("Empty Body", 4),
-        costGate("action", turn, sheet, "Empty Body", t),
+        costGate("action", turn, sheet, "Empty Body", t, t("Empty Body")),
       ),
     );
   }
@@ -584,7 +620,7 @@ function kiFeatureCards(sheet: CharacterSheet, turn: HandTurn, like: HandCard, k
             intent: { card: "feature", resourceId: palm },
           }),
           standingGate(sheet, turn, "action", t),
-          costGate("action", turn, sheet, palm, t),
+          costGate("action", turn, sheet, palm, t, t(palm)),
         ),
       );
     }

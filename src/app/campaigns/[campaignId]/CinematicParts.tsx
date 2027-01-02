@@ -2,13 +2,12 @@
 
 import { isOocAnswer } from "@/lib/dm/ooc-question";
 import { CardReturnedNote } from "@/app/campaigns/[campaignId]/CardReturnedNote";
-import type { playerLineWords as PlayerLineWords, translateSystemNote as TranslateSystemNote } from "@/app/campaigns/[campaignId]/MessageParts";
 import { extraTurnTag, litOrderRows, pointerOrderIndex, ribbonName } from "@/lib/battlemap/initiative-rows";
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { EyeOff } from "lucide-react";
 import { GameIcon } from "@/components/ui/GameIcon";
 import type { CampaignMember } from "@/lib/campaign-types";
-import type { InputKind } from "@/lib/campaign-types";
+import { JOIN_NOTE_PREFIX, LEAD_NOTE_PREFIX, type InputKind } from "@/lib/campaign-types";
 import { MODE_GLYPHS } from "@/app/campaigns/[campaignId]/sessionGlyphs";
 import { cn } from "@/lib/cn";
 import { campaignPlaceholder, characterPlaceholder, npcPlaceholder } from "@/lib/placeholders";
@@ -28,7 +27,8 @@ import { useLocale, useT, useTp } from "@/lib/locale";
 import { TokenFace } from "@/app/campaigns/[campaignId]/BoardChrome";
 import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
-import { rollChronicleLead, rollKindLabel, rollToastLead } from "@/lib/roll-labels";
+import { companionSpeechWords } from "@/lib/i18n/line-readers";
+import { personsNoteWords, rollChronicleLead, rollKindLabel, rollToastLead } from "@/lib/roll-labels";
 import { LengthNote } from "@/components/ui/LengthNote";
 import { atBottom, chronicleSignature, chronicleSystemLine, chronicleWindow } from "@/lib/chronicle-logic";
 import { textLength } from "@/lib/text-limits";
@@ -623,22 +623,28 @@ export function TabletopChronicle({
   const locale = useLocale();
   // Lazy-load MessageParts so its transcript dependencies stay out of the
   // table route's first-load JS bundle (scripts/bundle-budget.json).
-  const [translateNote, setTranslateNote] = useState<typeof TranslateSystemNote | null>(null);
-  const [playerWords, setPlayerWords] = useState<typeof PlayerLineWords | null>(null);
+  const [words, setWords] = useState<typeof import("@/app/campaigns/[campaignId]/MessageParts") | null>(null);
   useEffect(() => {
     if (locale === "en") return;
     let cancelled = false;
     void import("@/app/campaigns/[campaignId]/MessageParts").then((mod) => {
-      if (cancelled) return;
-      setTranslateNote(() => mod.translateSystemNote);
-      setPlayerWords(() => mod.playerLineWords);
+      if (!cancelled) setWords(mod);
     });
     return () => {
       cancelled = true;
     };
   }, [locale]);
-  const formatSystem = (raw: string) => (translateNote ? translateNote(t, raw) : raw);
   const rollsById = useMemo(() => new Map(rolls.map((roll) => [roll.id, roll])), [rolls]);
+  // The transcript's own reading of a system line. What the lead wrote is
+  // nobody's to translate, and a note whose rolls are all here is read from
+  // them first, for the names in its details.
+  const formatSystem = ({ content, rollIds }: CampaignMessage) => {
+    const raw = chronicleSystemLine(content, t);
+    if (!words || content.startsWith(LEAD_NOTE_PREFIX)) return raw;
+    const held = (rollIds ?? []).flatMap((id) => rollsById.get(id) ?? []);
+    const note = held.length && held.length === rollIds?.length ? personsNoteWords(t, raw, held, (id) => sheets.find((sheet) => sheet.id === id)?.name) : raw;
+    return words.translateSystemNote(t, words.translatePartyNote(t, note, content.startsWith(JOIN_NOTE_PREFIX)));
+  };
   const { recent, earlier } = useMemo(() => chronicleWindow(messages), [messages]);
   const signature = useMemo(() => chronicleSignature(recent, rolls.length), [recent, rolls.length]);
   const { logRef, flowRef, onScroll, away, unseen, jump } = useFollowBottom(signature);
@@ -682,7 +688,7 @@ export function TabletopChronicle({
               );
             }
             if (message.authorType === "dm") {
-              const parts = message.content.split(ROLL_MARKER);
+              const parts = companionSpeechWords(t, { text: message.content, lines: message.speech }).text.split(ROLL_MARKER);
               const dropcap = message.id === firstPassageId;
               return (
                 <div key={message.id} className="cine-chronicle-passage">
@@ -707,7 +713,7 @@ export function TabletopChronicle({
             if (message.authorType === "player") {
               const line = (
                 <p key={message.id} className="cine-chronicle-line">
-                  {t("{name}: “{content}”", { name: nameOf(message), content: withoutOwnQuotes((playerWords ? playerWords(t, locale, message) : message.content).trim()) })}
+                  {t("{name}: “{content}”", { name: nameOf(message), content: withoutOwnQuotes((words ? words.playerLineWords(t, locale, message) : message.content).trim()) })}
                 </p>
               );
               // A card the GM never carried out says so here too (issue 570).
@@ -729,13 +735,13 @@ export function TabletopChronicle({
                     const roll = rollsById.get(id);
                     return roll ? <ChronicleRoll key={roll.id} roll={roll} sheets={sheets} /> : null;
                   })}
-                  <p className="cine-chronicle-system">{formatSystem(chronicleSystemLine(message.content))}</p>
+                  <p className="cine-chronicle-system">{formatSystem(message)}</p>
                 </div>
               );
             }
             return (
               <p key={message.id} className="cine-chronicle-system">
-                {formatSystem(chronicleSystemLine(message.content))}
+                {formatSystem(message)}
               </p>
             );
           })}

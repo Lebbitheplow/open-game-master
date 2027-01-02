@@ -285,7 +285,7 @@ function countingRows(equipment: CarriedItem[] | undefined): CheckRiderRow[] {
 
 // What a worn item reads from a check's call, as a roll key: the gloves'
 // lock bonus rides a raw Dexterity check (a thieves' tools check) about
-// 'locks', so an AI GM's call that leaves `about` unnamed is asked for it
+// 'locks', so an AI GM's call that leaves `about` unnamed has it taken
 // (src/lib/dm/roll-feature-riders.ts unnamedTraitFields) and GAME STATE
 // names it. `rawCheck`: a skill check is never asked (Sleight of Hand takes
 // the +5 already).

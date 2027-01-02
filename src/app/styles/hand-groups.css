@@ -182,6 +182,11 @@ html[data-theme="light"] .hand-group-clear { color: #6b4f0e; border-color: rgba(
   .hand-group-bar + .hand-fan[data-group-open="true"] { margin-top: -28px; pointer-events: none; }
   .hand-group-bar + .hand-fan[data-group-open="true"] > * { pointer-events: auto; }
 }
+/* On the board the fan is the fan in a low window too (useDocked.ts). */
+@media (min-width: 64rem) and (max-height: 719px) {
+  .cine-fight-hand .hand-group-bar + .hand-fan[data-group-open="true"] { margin-top: -28px; pointer-events: none; }
+  .cine-fight-hand .hand-group-bar + .hand-fan[data-group-open="true"] > * { pointer-events: auto; }
+}
 /* A short window: the bar's rows a little tighter. */
 @media (min-width: 640px) and (max-height: 960px) {
   .hand-group-tab { min-height: 34px; padding: 1px 9px; }
@@ -224,21 +229,21 @@ html[data-theme="light"] .hand-back { background: linear-gradient(180deg, #fbf5e
 
 @media (max-width: 639px), (max-height: 719px) {
   /* Flush with the hand, as the rail is (hand.css, issue 668). */
-  .hand-fan[data-group-open="true"] { padding-left: 0; }
-  .hand-back {
+  .hand-fan[data-group-open="true"]:where(:not(.cine-fight-hand *)) { padding-left: 0; }
+  .hand-back:where(:not(.cine-fight-hand *)) {
     position: static;
     flex: 0 0 44px;
     width: 44px;
     height: var(--card-h);
     scroll-snap-align: start;
   }
-  .hand-group-art-leaf { width: 32px; height: 32px; margin: -16px 0 0 -16px; }
-  .hand-group-art-leaf[data-of="3"][data-at="0"] { transform: translateX(-18px) rotate(-11deg); }
-  .hand-group-art-leaf[data-of="3"][data-at="2"] { transform: translateX(18px) rotate(11deg); }
-  .hand-group-under { border-radius: 12px; }
-  .hand-group-tab { min-height: 40px; }
-  .hand-search { min-height: 40px; max-width: none; }
-  .hand-group-clear { min-height: 40px; }
+  .hand-group-art-leaf:where(:not(.cine-fight-hand *)) { width: 32px; height: 32px; margin: -16px 0 0 -16px; }
+  .hand-group-art-leaf[data-of="3"][data-at="0"]:where(:not(.cine-fight-hand *)) { transform: translateX(-18px) rotate(-11deg); }
+  .hand-group-art-leaf[data-of="3"][data-at="2"]:where(:not(.cine-fight-hand *)) { transform: translateX(18px) rotate(11deg); }
+  .hand-group-under:where(:not(.cine-fight-hand *)) { border-radius: 12px; }
+  .hand-group-tab:where(:not(.cine-fight-hand *)) { min-height: 40px; }
+  .hand-search:where(:not(.cine-fight-hand *)) { min-height: 40px; max-width: none; }
+  .hand-group-clear:where(:not(.cine-fight-hand *)) { min-height: 40px; }
 }
 
 /* ---- the More sheet's group sections ---- */

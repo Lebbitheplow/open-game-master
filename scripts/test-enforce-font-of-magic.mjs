@@ -102,6 +102,28 @@ await test("a slot costs what it costs: one point short is refused, the exact pr
   }
 });
 
+// Vesper Ilmarin at 2nd level, two points, a 1st-level slot wanted for
+// Shield: the call sent the points (2) where the level belongs, and was told
+// only that a level-2 slot costs 3 (arc run acts I to III, S5).
+await test("the points sent where the level belongs are told apart from a slot too dear", async () => {
+  const vesper = sorcerer(2, { 1: [3, 0] });
+  const mixed = await refusedUnchanged(world, vesper.id, () => create(vesper.id, 2));
+  assert.equal(mixed.retry, true, JSON.stringify(mixed));
+  assert.match(mixed.error, /^Creating a level-2 slot costs 3 sorcery points; .* has 2\/2 left\. The amount is the slot's level, not the points: 2 points make a level-1 slot, so for that one send amount 1\. Nothing was spent\.$/);
+  assert.equal((await create(vesper.id, 1)).ok, true);
+  // Seven points for a 5th-level slot, where 7 is no slot Font of Magic makes.
+  const high = sorcerer(20, SLOTS_20);
+  const seventh = await refusedUnchanged(world, high.id, () => create(high.id, 7));
+  assert.equal(seventh.retry, true);
+  assert.match(seventh.error, /7 points make a level-5 slot, so for that one send amount 5/);
+  // A level nobody's points buy stays a plain refusal.
+  const short = sorcerer(20, SLOTS_20);
+  setUsed(world, short.id, { sorcery_points: 19 });
+  const dear = await refusedUnchanged(world, short.id, () => create(short.id, 3));
+  assert.equal(dear.refused, "rules", JSON.stringify(dear));
+  assert.doesNotMatch(dear.error, /not the points/);
+});
+
 await test("a sorcerer's points are their level from 2nd level, and a 1st level sorcerer converts nothing", async () => {
   const first = sorcerer(1, { 1: [2, 0] });
   assert.equal(first.resources.sorcery_points, undefined);

@@ -17,7 +17,7 @@ import { formulaMods } from "@/lib/srd/proficiency";
 import { activeAuthored, resolveFormula } from "@/lib/srd/authored-effects";
 import { effectiveMaxHp, incapacitatedBy, removeConditionInstances, removeConditions, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { hurtEnemy } from "@/lib/dm/spell-aura";
-import { withinFeet } from "@/lib/dm/authored-saves";
+import { unseenByConditions, withinFeet } from "@/lib/dm/authored-saves";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { sheetAttacker, wordedCard } from "@/lib/dm/roll-card";
 import { textKey } from "@/lib/language/text-logic";
@@ -254,7 +254,11 @@ export function authoredRestTempHp(campaign: Campaign, restedIds: string[]): str
         const each = Number(resolveFormula(effect.allies.formula, held.level, mods)) || 0;
         // "up to five creatures of your choice": who, when more rested than
         // the feature reaches, is the ruling in ar-wbf-warlock-rest-logic.ts.
-        const { chosen, passedOver } = restAlliesChosen(rested.filter((entry) => entry.id !== holder.id), effect.allies.count);
+        // "creatures of your choice you can see": an invisible friend and a
+        // blinded warlock's whole company are left out before the choice.
+        const others = rested.filter((entry) => entry.id !== holder.id);
+        const unseen = others.filter((entry) => unseenByConditions(null, holder, entry, { hidden: false }));
+        const { chosen, passedOver } = restAlliesChosen(others.filter((entry) => !unseen.includes(entry)), effect.allies.count);
         for (const ally of chosen) {
           if (setTempHp(campaign, getSheetById(ally.id) ?? ally, each)) {
             lines.push(`${held.feature}: ${ally.name} gains ${each} temporary hit points.`);
@@ -263,6 +267,9 @@ export function authoredRestTempHp(campaign: Campaign, restedIds: string[]): str
         const without = passedOverLine(held.feature, holder.name, effect.allies.count, chosen, passedOver);
         if (without) {
           lines.push(without);
+        }
+        if (unseen.length) {
+          lines.push(`${held.feature}: ${holder.name} cannot see ${unseen.map((entry) => entry.name).join(", ")}, so they gain none.`);
         }
       }
     }

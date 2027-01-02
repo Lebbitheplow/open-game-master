@@ -230,7 +230,7 @@ test("the passive defs are the ones something else spends", () => {
   // (src/lib/srd/genre-b-post-apocalyptic.ts). Rapid Adaptation and Hardened
   // Mutation answer a blow as it lands
   // (src/lib/dm/genre-b-post-apocalyptic-blows.ts paDamaged).
-  assert.deepEqual(passive.filter((id) => /^(mystery|post_apocalyptic|steampunk)_/.test(id)), ["mystery_hard_to_kill", "post_apocalyptic_hardened_mutation", "post_apocalyptic_pack_endurance", "post_apocalyptic_rapid_adaptation", "post_apocalyptic_stand_at_the_dawn", "post_apocalyptic_the_pack_provides"]);
+  assert.deepEqual(passive.filter((id) => /^(mystery|post_apocalyptic|steampunk)_/.test(id)), ["mystery_hard_to_kill", "post_apocalyptic_hardened_mutation", "post_apocalyptic_pack_endurance", "post_apocalyptic_rapid_adaptation", "post_apocalyptic_stand_at_the_dawn", "post_apocalyptic_the_pack_provides", "post_apocalyptic_witnessed"]);
 });
 
 test("Relentless Endurance spends once, then refuses", () => {

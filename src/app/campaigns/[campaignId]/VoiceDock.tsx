@@ -10,6 +10,7 @@ import { useVoiceCall } from "@/app/campaigns/[campaignId]/VoiceCall";
 import { headerButtonClass } from "@/app/campaigns/[campaignId]/headerButton";
 import { HeaderGlyph } from "@/app/campaigns/[campaignId]/SessionGlyph";
 import { useVoiceSpeaking } from "@/app/campaigns/[campaignId]/liveStore";
+import { speaksToTable } from "@/lib/voice/speaking-logic";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { useT, useTp } from "@/lib/locale";
 
@@ -96,7 +97,7 @@ export function VoiceDock() {
   // and already rides the campaign stream.
   const onCall = Boolean(table.roster?.some((peer) => peer.userId === meUserId));
   const count = table.roster?.length ?? 0;
-  const someoneSpeaking = Boolean(speaking?.userId);
+  const someoneSpeaking = onCall && Boolean(table.roster?.some((peer) => speaksToTable(peer, speaking)));
   const tip = onCall
     ? tp("Voice chat: you are on the call with {count} person", "Voice chat: you are on the call with {count} people", { count })
     : count
@@ -121,9 +122,10 @@ export function VoiceDock() {
             // Emerald while on the call so the header says so at a glance,
             // without stealing the gold that marks an open menu.
             !open && onCall && "session-hbtn-call",
+            someoneSpeaking && "session-hbtn-speaking",
           )}
         >
-          <HeaderGlyph glyph="ui-voice" className={cn(onCall && someoneSpeaking && "animate-pulse")} />
+          <HeaderGlyph glyph="ui-voice" />
           <span className="session-hword hidden text-sm md:inline">{t("Voice", { context: "voice.voice" })}</span>
           {count ? (
             <span

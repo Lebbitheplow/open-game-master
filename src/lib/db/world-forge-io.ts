@@ -3,7 +3,8 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { getDatabase } from "@/lib/db/core";
 import { getCampaignById } from "@/lib/db/campaigns";
-import { updateFaction } from "@/lib/db/factions";
+import { getFaction, updateFaction } from "@/lib/db/factions";
+import { normalizeReach } from "@/lib/dm/faction-logic";
 import { landScenes, planBoardExport } from "@/lib/db/world-forge-scenes";
 import { sceneLossLines, type SceneLoss } from "@/lib/worldforge/scenes";
 import { aspectOfBytes, importBridge } from "@/lib/db/atlas-region";
@@ -15,7 +16,8 @@ import type { ForgeApplied } from "@/lib/worldforge/forge";
 import { FORGE_APPLY } from "@/lib/worldforge/forge-reading";
 import { appendLine } from "@/lib/worldforge/session-proposals-logic";
 import { accountInRow } from "@/lib/worldforge/account";
-import { companyOf } from "@/lib/worldforge/company";
+import { companyOf, companyTacticsOf } from "@/lib/worldforge/company";
+import { standingSaved } from "@/lib/world/standing-logic";
 import { sayOf } from "@/lib/worldforge/say";
 import { firstSentence, readWorldForge, writeWorldForge, type ExportRecord, type WorldImport } from "@/lib/worldforge/format";
 import { GOD_TYPE_ID, LIMITS, LINK_LABELS, isPlaceBinding, newId, parseRef, readEntry, refOf, remapDoc, settleGodName, withoutTableMarks, type Binding, type Entry, type PlaceBindingKind, type WorldDoc, type WorldType } from "@/lib/worldforge/model";
@@ -143,6 +145,10 @@ function overlayValues(entry: Entry): Values {
     image: entry.image,
     bindings: entry.bindings,
     company: companyOf(entry),
+    tactics: companyTacticsOf(entry),
+    // Absent while nothing is said, which reads as blank; an empty object
+    // would read as an edit and refuse the source's answers.
+    leadWays: entry.leadWays,
     ...fieldValues(entry.fields),
   };
 }
@@ -163,6 +169,8 @@ function recordValues(entity: WorldEntity): Values {
     hiddenTruth: entity.entry.hiddenTruth,
     notes: entity.entry.notes,
     say: sayOf(entity.entry),
+    tactics: companyTacticsOf(entity.entry),
+    leadWays: entity.entry.leadWays,
     ...fieldValues(entity.entry.fields),
     ...(entity.shelf === "lore" ? { dmOnly: entity.table.visibility === "dm" } : {}),
     ...(entity.shelf === "faction" ? { dmOnly: entity.table.unheard === true, god: entity.table.god === true } : {}),
@@ -189,9 +197,11 @@ function entryPatch(entry: Entry | undefined, take: Values, portrait: string | u
   const own = entry ?? readEntry({});
   const fields = applyOverlay(own, Object.fromEntries(Object.entries(take).filter(([key]) => key.startsWith("fields.")))).fields;
   const picked = Object.fromEntries(
-    (["typeId", "folderId", "canon", "article", "hiddenTruth", "notes", "say", "aliases", "tags"] as const).filter((key) => key in take).map((key) => [key, take[key]]),
+    (["typeId", "folderId", "canon", "article", "hiddenTruth", "notes", "say", "tactics", "aliases", "tags"] as const).filter((key) => key in take).map((key) => [key, take[key]]),
   );
-  return { ...picked, ...(portrait !== undefined ? { portrait } : {}), fields };
+  // Answers the file took back are none, where a missing key is no word on them.
+  const leads = "leadWays" in take ? { leadWays: (take.leadWays ?? {}) as Entry["leadWays"] } : {};
+  return { ...picked, ...leads, ...(portrait !== undefined ? { portrait } : {}), fields };
 }
 
 // Folders and calendars point at no entry, and entries point at them: they
@@ -309,6 +319,8 @@ export function applyWorldImport(campaignId: string, account: UploadAccount, par
           hiddenTruth: entry.hiddenTruth,
           notes: entry.notes,
           say: sayOf(entry),
+          tactics: companyTacticsOf(entry),
+          leadWays: entry.leadWays,
           ...fieldValues(entry.fields),
           ...(record.shelf === "lore" || record.shelf === "faction" ? { dmOnly: Boolean(record.dmOnly) } : {}),
           ...(record.shelf === "faction" ? { god: Boolean(record.god) } : {}),
@@ -367,7 +379,9 @@ export function applyWorldImport(campaignId: string, account: UploadAccount, par
           getDatabase().prepare(`UPDATE lore_entries SET visibility = ? WHERE id = ?`).run(take.dmOnly ? "dm" : "party", row.id);
         }
         if (row?.shelf === "faction" && !fresh.has(ref)) {
-          updateFaction(row.id, { ...("dmOnly" in take ? { hidden: take.dmOnly === true } : {}), ...("god" in take ? { kind: take.god ? "deity" : "faction" } : {}) });
+          // A reach the file says is taken where nobody here has said one:
+          // an import only adds.
+          updateFaction(row.id, { ...("dmOnly" in take ? { hidden: take.dmOnly === true } : {}), ...("god" in take ? { kind: take.god ? "deity" : "faction" } : {}), ...(record.reach && !getFaction(row.id)?.reach ? { reach: record.reach } : {}) });
         }
       });
       const after = new Map(worldEntities(campaignId, doc).map((entity) => [entity.ref, recordValues(entity)]));
@@ -465,6 +479,7 @@ export function exportWorldForge(campaignId: string): Record<string, unknown> {
     createdAt: entity.createdAt,
     ...(entity.table.visibility === "dm" || entity.table.unheard === true ? { dmOnly: true } : {}),
     ...(entity.table.god === true ? { god: true } : {}),
+    ...(normalizeReach(entity.table.reach) ? { reach: normalizeReach(entity.table.reach) } : {}),
   }));
   const mapImages: Record<string, string> = {};
   for (const atlas of doc.maps) {
@@ -719,7 +734,11 @@ export function applyForge(campaignId: string, input: { entities: unknown; links
       continue;
     }
     known.add(`${from}|${to}|${label}`);
-    doc.links.push({ id: newId("l"), from, to, label: label!, veracity: "known", oneway: false, rank: "" });
+    // A new word between two groups ends the old one, as in the link editor:
+    // kept beside it, "allied with" taken from a session would lose to the
+    // "enemy of" it replaces (src/lib/world/standing-logic.ts standingTies).
+    const link = { id: newId("l"), from, to, label: label!, veracity: "known" as const, oneway: false, rank: "" };
+    doc.links = standingSaved([...doc.links, link], link);
     linked += 1;
   }
   const stubNames = new Set(doc.stubs.map((stub) => textKey(stub.name)));

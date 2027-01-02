@@ -51,8 +51,10 @@ export function loadCatalog(locale: Locale): Promise<void> {
     loading.set(locale, pending);
     return pending;
   }
-  pending = FETCH[locale]()
-    .then((catalog) => {
+  // The readers of the engine's notes come with the first language that needs
+  // them (line-readers.ts), and are in before the catalog's arrival re-renders.
+  pending = Promise.all([FETCH[locale](), import("./line-readers-install.ts")])
+    .then(([catalog]) => {
       installCatalog(locale, (catalog as { default?: unknown }).default ?? catalog);
     })
     .catch((error) => {

@@ -1,0 +1,199 @@
+{
+  "source": "Built-in image_gen. Original illustrations. Themes uses Workshop references. The items use the approved November inventory paintings.",
+  "references": {
+    "themes": [
+      "workshop",
+      "homebrew",
+      "tables",
+      "plugin"
+    ],
+    "items": [
+      "gear-poison-basic-vial",
+      "magic-bottle",
+      "magic-boots",
+      "magic-robe",
+      "magic-ring",
+      "magic-amulet",
+      "magic-lantern",
+      "magic-deck"
+    ]
+  },
+  "encoding": "WebP. Workshop 704 x 308 quality 79. Item icons 160 x 160 quality 80 with alpha quality 80.",
+  "records": [
+    {
+      "name": "Potion of Invisibility",
+      "id": "potion-of-invisibility",
+      "prompt": "Create one original fantasy inventory painting isolated on true transparency. The image is a reference only for hand painted rendering, light and believable materials. Invent a distinct new silhouette for this magical item. Potion of Invisibility. An almost vanishing round crystal vial with a cork, pale misty blue fluid and a moon charm. Translucent with glinting pearly rim. Very clear flask silhouette. Distinct neck, natural cork and visible liquid level. No skull decoration unless specified in the item description. Make the defining magical feature large and clear even at 24px. Strong value contrast at the edges. Bold simple shapes. Keep any magical light concentrated inside the item. Paint authentic weathered materials with texture, soft realistic modeling and warm directional light from upper left like the reference, subtle reflected color, a single rich focal color. Keep edges painterly, no ink outlines. Avoid cartoon, plastic, excess gold or glossy mobile-game styling. Square, centered, one complete isolated item filling 88 percent of frame, all parts inside with clear margins. No ground, shadows outside object, particles, lettering, UI, frame, people or watermark.",
+      "sourceSha256": "e7ebbecf6b202a30127bc5f1034adac01562d53349d95b70af13333de9d294c9",
+      "export": {
+        "src": "/assets/icons/item/potion-of-invisibility.webp",
+        "sha256": "9ba620495d390763f10d061f01c0f1e311293ba0244d4e6235b6bd1bb4c7cd48",
+        "bytes": 5338,
+        "width": 160,
+        "height": 160
+      },
+      "previousSha256": "1066179b87afb1a390955e807fa0376b67d6d62b20de3912dc56a76ef8b40d1e",
+      "reference": [
+        "gear-poison-basic-vial"
+      ],
+      "scale": 0.9848
+    },
+    {
+      "name": "Potion of Flying",
+      "id": "potion-of-flying",
+      "prompt": "Create one original fantasy inventory painting isolated on true transparency. The image is a reference only for hand painted rendering, light and believable materials. Invent a distinct new silhouette for this magical item. Potion of Flying. Round blue corked flask with sky blue liquid and one tiny white cloud INSIDE the glass. Two physical ivory feathered wings mounted at the bottle shoulders. Crisp alpha. Transparent air around each wing and between wings and stopper. All colors and clouds must stay inside the object. Completely transparent outside. Make the defining magical feature large and clear even at 24px. Strong value contrast at the edges. Bold simple shapes. Keep any magical light concentrated inside the item. Paint authentic weathered materials with texture, soft realistic modeling and warm directional light from upper left like the reference, subtle reflected color, a single rich focal color. Keep edges painterly, no ink outlines. Avoid cartoon, plastic, excess gold or glossy mobile-game styling. Square, centered, one complete isolated item filling 88 percent of frame, all parts inside with clear margins. No ground, shadows outside object, particles, lettering, UI, frame, people or watermark.",
+      "sourceSha256": "db638cdcdef893d4a91db72d617538cfc355d33e92702e4b568ef5f0c3920c33",
+      "export": {
+        "src": "/assets/icons/item/potion-of-flying.webp",
+        "sha256": "611f7890e2796c01df6d594d0c6b495ff23915e557c33b1dd8c9d716b6ccb2dc",
+        "bytes": 8462,
+        "width": 160,
+        "height": 160
+      },
+      "previousSha256": "9a6e4f5c3b23bc151cd81207a46ceaae7ec4b93f04c2060e8a887015efc57b3a",
+      "reference": [
+        "magic-bottle"
+      ],
+      "scale": 0.8011
+    },
+    {
+      "name": "Potion of Speed",
+      "id": "potion-of-speed",
+      "prompt": "Create one original fantasy inventory painting isolated on true transparency. The image is a reference only for hand painted rendering, light and believable materials. Invent a distinct new silhouette for this magical item. Potion of Speed. A faceted squat amber potion flask with a silver lightning bolt visible inside fiery liquid. Very clear flask silhouette. Distinct neck, natural cork and visible liquid level. No skull decoration unless specified in the item description. Make the defining magical feature large and clear even at 24px. Strong value contrast at the edges. Bold simple shapes. Keep any magical light concentrated inside the item. Paint authentic weathered materials with texture, soft realistic modeling and warm directional light from upper left like the reference, subtle reflected color, a single rich focal color. Keep edges painterly, no ink outlines. Avoid cartoon, plastic, excess gold or glossy mobile-game styling. Square, centered, one complete isolated item filling 88 percent of frame, all parts inside with clear margins. No ground, shadows outside object, particles, lettering, UI, frame, people or watermark.",
+      "sourceSha256": "0470f45c1926900a898ff2e6892cd693643ccc52a7a9c783299baba24976e24b",
+      "export": {
+        "src": "/assets/icons/item/potion-of-speed.webp",
+        "sha256": "dac132cb283d663371f35d6e0b06f7bc77ec213640d9c39188b16ed2b667d6e8",
+        "bytes": 6050,
+        "width": 160,
+        "height": 160
+      },
+      "previousSha256": "43da1cb9fe61886733fdb468c2975dde03157290ea2ad070f7482c9fd0cc45a5",
+      "reference": [
+        "gear-poison-basic-vial"
+      ],
+      "scale": 0.9627
+    },
+    {
+      "name": "Winged Boots",
+      "id": "winged-boots",
+      "prompt": "Create one original fantasy inventory painting isolated on true transparency. The image is a reference only for hand painted rendering, light and believable materials. Invent a distinct new silhouette for this magical item. Winged Boots. Pair of worn cobalt blue leather ankle boots with patinated buckles and large white feathered wings. Make the defining magical feature large and clear even at 24px. Strong value contrast at the edges. Bold simple shapes. Keep any magical light concentrated inside the item. Paint authentic weathered materials with texture, soft realistic modeling and warm directional light from upper left like the reference, subtle reflected color, a single rich focal color. Keep edges painterly, no ink outlines. Avoid cartoon, plastic, excess gold or glossy mobile-game styling. Square, centered, one complete isolated item filling 88 percent of frame, all parts inside with clear margins. No ground, shadows outside object, particles, lettering, UI, frame, people or watermark.",
+      "sourceSha256": "a53524d77d56f321fd9f4e53b7a63f45131f0e8f78bb23bffd6e2d8bde2844e3",
+      "export": {
+        "src": "/assets/icons/item/winged-boots.webp",
+        "sha256": "02bdb0d99c271ddd0ad13dbab4198a222dba3ccc18f9aabc7e6a00de6a766a5e",
+        "bytes": 7882,
+        "width": 160,
+        "height": 160
+      },
+      "previousSha256": "37d6348e695039538b6dbd8526e131debf1fc15228af19620024e15b388806a1",
+      "reference": [
+        "magic-boots"
+      ],
+      "scale": 0.7545
+    },
+    {
+      "name": "Robe of Stars",
+      "id": "robe-of-stars",
+      "prompt": "Create one original fantasy inventory painting isolated on true transparency. The image is a reference only for hand painted rendering, light and believable materials. Invent a distinct new silhouette for this magical item. Robe of Stars. Empty long hooded midnight blue silk robe embroidered with large silver eight-pointed stars. Make the defining magical feature large and clear even at 24px. Strong value contrast at the edges. Bold simple shapes. Keep any magical light concentrated inside the item. Paint authentic weathered materials with texture, soft realistic modeling and warm directional light from upper left like the reference, subtle reflected color, a single rich focal color. Keep edges painterly, no ink outlines. Avoid cartoon, plastic, excess gold or glossy mobile-game styling. Square, centered, one complete isolated item filling 88 percent of frame, all parts inside with clear margins. No ground, shadows outside object, particles, lettering, UI, frame, people or watermark.",
+      "sourceSha256": "cdbff8ed36734e331898f2f33fe834451b9afa4787432ff973fcd91ee384874d",
+      "export": {
+        "src": "/assets/icons/item/robe-of-stars.webp",
+        "sha256": "a2082db426561425bfa2c6a6f12e35395482dc8076fab4bbcf8991f6f2ab772c",
+        "bytes": 7038,
+        "width": 160,
+        "height": 160
+      },
+      "previousSha256": "b25907e0008920646593cb060cfa8c75ed3146bb70fc73e79396717efb13c457",
+      "reference": [
+        "magic-robe"
+      ],
+      "scale": 0.8483
+    },
+    {
+      "name": "Ring of the Ram",
+      "id": "ring-of-the-ram",
+      "prompt": "Create one original fantasy inventory painting isolated on true transparency. The image is a reference only for hand painted rendering, light and believable materials. Invent a distinct new silhouette for this magical item. One heavy antique gold ring with a bold curly-horned ram’s head in chased silver, two red garnet eyes. Realistic brushed metal. Three-quarter view showing ring opening. No glow or haze. Fully transparent clean background. Make the defining magical feature large and clear even at 24px. Strong value contrast at the edges. Bold simple shapes. Keep any magical light concentrated inside the item. Paint authentic weathered materials with texture, soft realistic modeling and warm directional light from upper left like the reference, subtle reflected color, a single rich focal color. Keep edges painterly, no ink outlines. Avoid cartoon, plastic, excess gold or glossy mobile-game styling. Square, centered, one complete isolated item filling 88 percent of frame, all parts inside with clear margins. No ground, shadows outside object, particles, lettering, UI, frame, people or watermark.",
+      "sourceSha256": "25baac1ddc705dd2a309c3ac0fd33b5884e75cbf96f9506d7ad40ae598865725",
+      "export": {
+        "src": "/assets/icons/item/ring-of-the-ram.webp",
+        "sha256": "0c7452b980248b7a1da74eac157f7f850486228ae105833a2ed4cf01c5d78edb",
+        "bytes": 8172,
+        "width": 160,
+        "height": 160
+      },
+      "previousSha256": "d9c198d22377414037f48e13d12792288877cd35052379f97096f39008c78585",
+      "reference": [
+        "magic-ring"
+      ],
+      "scale": 0.862
+    },
+    {
+      "name": "Amulet of the Planes",
+      "id": "amulet-of-the-planes",
+      "prompt": "Create one original fantasy inventory painting isolated on true transparency. The image is a reference only for hand painted rendering, light and believable materials. Invent a distinct new silhouette for this magical item. Amulet of the Planes. Antiqued brass astrolabe pendant enclosing a luminous spiral of violet stars, a tilted orbit and short hanging chain. Make the defining magical feature large and clear even at 24px. Strong value contrast at the edges. Bold simple shapes. Keep any magical light concentrated inside the item. Paint authentic weathered materials with texture, soft realistic modeling and warm directional light from upper left like the reference, subtle reflected color, a single rich focal color. Keep edges painterly, no ink outlines. Avoid cartoon, plastic, excess gold or glossy mobile-game styling. Square, centered, one complete isolated item filling 88 percent of frame, all parts inside with clear margins. No ground, shadows outside object, particles, lettering, UI, frame, people or watermark.",
+      "sourceSha256": "566f82e1ecdf7a074eceebfc2324d98225c8151dc73a1feab70db3940bf650ce",
+      "export": {
+        "src": "/assets/icons/item/amulet-of-the-planes.webp",
+        "sha256": "7757add4d40769c7d3befeb90f731eab525b201e521c91e47165feae5c6cd11e",
+        "bytes": 7462,
+        "width": 160,
+        "height": 160
+      },
+      "previousSha256": "10649d481c2e4084e9cc57bf7ba7f27de4244fef3aba57f9f9f0543e498a2bde",
+      "reference": [
+        "magic-amulet"
+      ],
+      "scale": 0.8851
+    },
+    {
+      "name": "Apparatus of the Crab",
+      "id": "apparatus-of-the-crab",
+      "prompt": "Create one original fantasy inventory painting isolated on true transparency. The image is a reference only for hand painted rendering, light and believable materials. Invent a distinct new silhouette for this magical item. Apparatus of the Crab. Small brass mechanical crab-shaped submarine. Riveted patinated barrel body, turquoise round porthole, two hinged pincers and articulated squat legs. Make the defining magical feature large and clear even at 24px. Strong value contrast at the edges. Bold simple shapes. Keep any magical light concentrated inside the item. Paint authentic weathered materials with texture, soft realistic modeling and warm directional light from upper left like the reference, subtle reflected color, a single rich focal color. Keep edges painterly, no ink outlines. Avoid cartoon, plastic, excess gold or glossy mobile-game styling. Square, centered, one complete isolated item filling 88 percent of frame, all parts inside with clear margins. No ground, shadows outside object, particles, lettering, UI, frame, people or watermark.",
+      "sourceSha256": "637305aae475672194dabeaffb672d5a3ff9319298456f015de0e5c37b69ac87",
+      "export": {
+        "src": "/assets/icons/item/apparatus-of-the-crab.webp",
+        "sha256": "a09332939dfe29601e53d853d6c5759fd397558a360b5208a7a178b4b16cabca",
+        "bytes": 8602,
+        "width": 160,
+        "height": 160
+      },
+      "previousSha256": "c3e88cbc813d7424dea09a70ca0056f80492256a4ffa69a8098aef630cba802d",
+      "reference": [
+        "magic-lantern"
+      ],
+      "scale": 0.7826
+    },
+    {
+      "name": "Deck of Illusions",
+      "id": "deck-of-illusions",
+      "prompt": "Create one original fantasy inventory painting isolated on true transparency. The image is a reference only for hand painted rendering, light and believable materials. Invent a distinct new silhouette for this magical item. Deck of Illusions. A slightly fanned deck of purple playing cards. A single mysterious engraved eye in gold leaf on the frontmost card. Make the defining magical feature large and clear even at 24px. Strong value contrast at the edges. Bold simple shapes. Keep any magical light concentrated inside the item. Paint authentic weathered materials with texture, soft realistic modeling and warm directional light from upper left like the reference, subtle reflected color, a single rich focal color. Keep edges painterly, no ink outlines. Avoid cartoon, plastic, excess gold or glossy mobile-game styling. Square, centered, one complete isolated item filling 88 percent of frame, all parts inside with clear margins. No ground, shadows outside object, particles, lettering, UI, frame, people or watermark.",
+      "sourceSha256": "bbc5dc47f178b81789a33bcd6664e0c0119dd1e9018e118502a22ba051844995",
+      "export": {
+        "src": "/assets/icons/item/deck-of-illusions.webp",
+        "sha256": "638fed3ea18d728b801072170f2a471eb6361fcae0b64927bcde7ae174efffbe",
+        "bytes": 7468,
+        "width": 160,
+        "height": 160
+      },
+      "previousSha256": "1930fed199899af6395af3e22739a09c8776a621f4e56c3d7b6d6c0fca06890a",
+      "reference": [
+        "magic-deck"
+      ],
+      "scale": 0.8426
+    },
+    {
+      "name": "Themes",
+      "id": "themes",
+      "prompt": "Create one new original ultra-wide landscape illustration, aspect 16:7, edge to edge, for the Themes workshop thumbnail of a fantasy tabletop game. Match the accompanying workshop plates in detailed high-fantasy realism, tactile materials, luminous magic and rich shadow, cinematic painterly lighting. The hero is an instantly recognizable kidney-shaped wooden artist's palette with a clearly cut thumb hole and 5 lavish thick daubs of jewel-toned oil paint (vermilion, gold, emerald, turquoise, ultramarine) in the foreground on an old dark oak studio desk. A single large, beautifully crafted long-handled paintbrush with a chased brass ferrule lies diagonally across the palette pointing up toward the right. From its bristle tip one broad luminous, visibly bristled stroke of turquoise and gold paint curls upward and sweeps across a landscape painting, transforming a sepia sketch of mountains and a slender distant spire into a vivid twilight aurora landscape, the same mountain contours continuing seamlessly between the two. A subtle dim candle and studio details at the far edge. Close-up, striking simple silhouette of palette and brush centered, strong contrast even when seen at 150 pixels wide. Keep key action inside the central horizontal band for a very wide crop. No text, letters, branding, frames, borders, icons, hands, people or interface.",
+      "sourceSha256": "69533b85d66bc5caee3f94557d6147c67e0bb8bc2eafcf5797cb34c85abf2b04",
+      "export": {
+        "src": "/assets/placeholders/workshop/themes.webp",
+        "sha256": "508b19123411795bc395a1cd8c9debfee471d3d378f578cbf7740958b9953e08",
+        "bytes": 61814,
+        "width": 704,
+        "height": 308
+      }
+    }
+  ]
+}

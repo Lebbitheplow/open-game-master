@@ -10,9 +10,12 @@
 // applyEncounterCall, mutations.ts applyDmMutation), so no other request's
 // call can run while it is set.
 
-export type ActingParty = { kind: "sheet" | "enemy"; ref: string };
+// `using`: what they act with, where the call names it: a weapon, a spell, an
+// item. Kept on a foe they fell (db/encounters.ts patchEnemyHp).
+export type ActingParty = { kind: "sheet" | "enemy"; ref: string; using?: string };
 
 let acting: ActingParty | null = null;
+let means = "";
 
 // How many engine calls are running one inside another: a tool's handler is
 // the first, and a call it makes of another tool (an attack applying its
@@ -32,7 +35,10 @@ export function withActor<T>(party: ActingParty | null, run: () => T): T {
   const before = acting;
   const outermost = depth === 0;
   const strikerBefore = striker;
+  const meansBefore = means;
   acting = party ?? before;
+  // Another's answer inside a blow is not dealt with the blow's weapon.
+  means = party?.using ?? (outermost || (party && party.ref !== before?.ref) ? "" : means);
   // A tool call reached from outside starts knowing nothing of what struck.
   // One called inside it shares its caller's: cast_at_enemy pays for an
   // item's action through the cast guard's own call, and the damage lands
@@ -43,6 +49,7 @@ export function withActor<T>(party: ActingParty | null, run: () => T): T {
     return run();
   } finally {
     acting = before;
+    means = meansBefore;
     if (outermost) striker = strikerBefore;
     depth -= 1;
   }
@@ -130,6 +137,23 @@ export function currentActor(): ActingParty | null {
   return acting;
 }
 
+// Damage that lands under a name of its own, whoever it is credited to: a
+// running spell, a feature's lasting harm.
+export function withMeans<T>(name: string, run: () => T): T {
+  const before = means;
+  means = name || before;
+  try {
+    return run();
+  } finally {
+    means = before;
+  }
+}
+
+// What the blow landing now is dealt with, or "" where nothing says.
+export function currentMeans(): string {
+  return means || striker?.item || "";
+}
+
 // Whose turn the engine is working through when the fight's own state does
 // not say it: a creature's turn ends as the pointer moves on past the
 // character after it (turn-end.ts), so the mark that burns as its turn ends
@@ -169,6 +193,9 @@ const ENEMY_FIELDS: Record<string, string> = {
   take_action: "enemyId",
 };
 
+// What a call says it is done with.
+const MEANS_FIELDS = ["spell", "weapon", "attack", "item"];
+
 // Read before the tool validates its arguments, so anything JSON can hold
 // (null, an array, a number) names no one here and the tool's own schema
 // refuses it.
@@ -188,10 +215,12 @@ export function actorOfCall(name: string, rawArguments: string, sheetIdOf: (ref:
   }
   const args = parsed as Record<string, unknown>;
   const text = (field: string | undefined) => (field && typeof args[field] === "string" && (args[field] as string).trim() ? (args[field] as string).trim() : null);
+  const said = MEANS_FIELDS.map((field) => text(field)).find(Boolean);
+  const using = said ? { using: said.slice(0, 80) } : {};
   const sheet = text(SHEET_FIELDS[name]);
   if (sheet) {
-    return { kind: "sheet", ref: sheetIdOf(sheet) ?? sheet };
+    return { kind: "sheet", ref: sheetIdOf(sheet) ?? sheet, ...using };
   }
   const enemy = text(ENEMY_FIELDS[name]);
-  return enemy ? { kind: "enemy", ref: enemy } : null;
+  return enemy ? { kind: "enemy", ref: enemy, ...using } : null;
 }

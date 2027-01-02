@@ -1,13 +1,18 @@
 "use client";
 
-import type { CSSProperties, ReactNode } from "react";
+import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
+import { Dialog } from "@/components/ui/Dialog";
+import { Tooltip } from "@/components/ui/Tooltip";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { useLanguageBooks } from "@/components/language-books";
 import { GameTerm } from "@/components/ui/GameTerm";
 import { InfoChipList } from "@/components/ui/InfoDialog";
 import { CountPop } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
+import { abilityIcon } from "@/lib/battlemap/ability-glyphs";
+import { heldEntries, type EffectHolder } from "@/lib/srd/workshop-effects";
+import { featureActionTableOf } from "@/lib/srd/workshop-actions-registry";
 import { conditionIconKey } from "@/lib/battlemap/condition-glyphs";
 import { describeConditionDuration } from "@/lib/dm/condition-logic";
 import { backgroundFeatureReference, contentSlug, describeFeature, speciesTraitReference } from "@/lib/help";
@@ -25,7 +30,6 @@ import { rowName, srdNameWithBonus } from "@/lib/srd/item-row";
 import { carriedItemLabel } from "@/lib/content/item-labels";
 import { backgroundFeatureName, classFeatureName, contentName, speciesTraitName } from "@/lib/content/names";
 import { matchWeapon } from "@/lib/srd/weapons";
-import { cardArtwork } from "@/lib/battlemap/card-art";
 import { ITEM_CATEGORY_LABEL, itemCategory, itemToneStyle, type CategoryItem } from "@/lib/srd/item-category-logic";
 import { inventoryItemIcon } from "@/lib/inventory-art-logic";
 
@@ -157,6 +161,7 @@ export function AbilityTiles({
               >
                 <span className={cn("sheet-pip", proficient && "sheet-pip-on")} aria-hidden="true" />
                 {t("Save {mod}", { mod: formatModifier(saves[ability]) })}
+                <span className="sr-only">{proficient ? t("Proficient") : t("Not proficient")}</span>
               </p>
             ) : null}
           </div>
@@ -340,6 +345,24 @@ export function TrainingLines({
   );
 }
 
+export function ProficiencyLegend() {
+  const t = useT();
+  return (
+    <span className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 px-1 text-xs text-stone-300">
+      <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+        <span className="sheet-pip sheet-pip-on" aria-hidden="true" />
+        {t("Proficient")}
+      </span>
+      <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+        <span className="sheet-pip" aria-hidden="true" />
+        {t("Not proficient")}
+      </span>
+    </span>
+  );
+}
+
+type SheetSkill = (typeof SRD_SKILLS)[number];
+
 export function SkillRows({
   skills,
   proficient,
@@ -352,20 +375,72 @@ export function SkillRows({
   // The skill's name follows the reader's language; the glyph stays keyed by
   // the English name, which is what the art is filed under.
   const locale = useLocale();
+  const t = useT();
+  // The skill last opened stays named while its dialog closes, or the panel
+  // would empty and shrink in front of the reader as it leaves.
+  const [selected, setSelected] = useState<SheetSkill | null>(null);
+  const [open, setOpen] = useState(false);
+
+  // Returning focus from the dialog must not reopen the hover preview.
+  const returningTo = useRef<SheetSkill | null>(null);
+
+  function details(skill: SheetSkill, expanded = false) {
+    const bonus = formatModifier(skills[skill.id] ?? 0);
+    return (
+      <span className="flex flex-col items-center gap-2 py-2 text-center text-stone-200">
+        <GameIcon icon={{ kind: "glyph", key: `skill-${skill.name}` }} size={expanded ? "size-28" : "size-20"} />
+        {!expanded && <strong className="text-sm text-amber-200">{skillLabel(skill.id, locale)}</strong>}
+        <span>{t(skill.description)}</span>
+        <span className="w-full border-t border-stone-600/40 pt-2 text-amber-200">
+          {t(ABILITY_KEYS[skill.ability])} · {bonus}
+          {explain && <span className="mt-0.5 block text-xs text-stone-300">{explain(skill.id)}</span>}
+        </span>
+      </span>
+    );
+  }
+
   return (
-    <div className="stagger-up grid grid-cols-1 gap-x-3 gap-y-0.5 min-[420px]:grid-cols-2">
-      {SRD_SKILLS.map((skill) => {
-        const on = proficient.includes(skill.id);
-        return (
-          <span key={skill.id} className={cn("sheet-skill", on && "sheet-skill-on")} title={explain?.(skill.id)}>
-            <GameIcon icon={{ kind: "glyph", key: `skill-${skill.name}` }} size="size-5" />
-            <span className="grow truncate">{skillLabel(skill.id, locale)}</span>
-            <span className={cn("sheet-pip", on && "sheet-pip-on")} aria-hidden="true" />
-            <span className="w-7 text-right font-mono">{formatModifier(skills[skill.id] ?? 0)}</span>
-          </span>
-        );
-      })}
-    </div>
+    <>
+      <div className="stagger-up grid grid-cols-1 gap-x-3 gap-y-0.5 min-[420px]:grid-cols-2">
+        {SRD_SKILLS.map((skill) => {
+          const on = proficient.includes(skill.id);
+          return (
+            <Tooltip key={skill.id} content={details(skill)} side="right">
+              <button
+                type="button"
+                className={cn("sheet-skill", on && "sheet-skill-on")}
+                aria-haspopup="dialog"
+                onFocus={(event) => {
+                  if (returningTo.current === skill) event.preventDefault();
+                  returningTo.current = null;
+                }}
+                onClick={() => {
+                  setSelected(skill);
+                  setOpen(true);
+                }}
+              >
+                <GameIcon icon={{ kind: "glyph", key: `skill-${skill.name}` }} size="size-5" />
+                <span className="grow truncate">{skillLabel(skill.id, locale)}</span>
+                <span className={cn("sheet-pip", on && "sheet-pip-on")} aria-hidden="true" />
+                <span className="sr-only">{on ? t("Proficient") : t("Not proficient")}</span>
+                <span className="w-7 text-right font-mono">{formatModifier(skills[skill.id] ?? 0)}</span>
+              </button>
+            </Tooltip>
+          );
+        })}
+      </div>
+      <Dialog
+        open={open}
+        onOpenChange={(next) => {
+          if (!next) returningTo.current = selected;
+          setOpen(next);
+        }}
+        title={selected && skillLabel(selected.id, locale)}
+        width="w-[min(92vw,22rem)]"
+      >
+        {selected && details(selected, true)}
+      </Dialog>
+    </>
   );
 }
 
@@ -401,12 +476,13 @@ export function EquipmentChips({
     <InfoChipList
       items={equipment.map((item, index) => {
         const category = itemCategory(item);
+        const icon = inventoryItemIcon(item);
         return {
           id: item.name,
           grab: grab?.(index) ?? false,
           name: `${carriedItemLabel(item, locale)}${item.qty > 1 ? ` x${item.qty}` : ""}`,
-          icon: cardArtwork({ kind: "item" as const, key: item.name, family: "item-gear" }),
-          lead: { icon: inventoryItemIcon(item), label: ITEM_CATEGORY_LABEL[category], tone: category, style: itemToneStyle(category, "chip") },
+          icon,
+          lead: { icon, label: ITEM_CATEGORY_LABEL[category], tone: category, style: itemToneStyle(category, "chip") },
           note:
             [
               wornNote(item),
@@ -426,13 +502,21 @@ export function EquipmentChips({
   );
 }
 
+function sheetAbilityIcon(holder: EffectHolder, kind: "feature" | "feat", name: string, family?: string) {
+  const table = holder.campaignId ? featureActionTableOf(holder.campaignId) : null;
+  const actions = table?.size ? heldEntries(table, holder, name, kind === "feat").flatMap(({ entry }) => entry.actions) : [];
+  return abilityIcon(kind, name, actions, family);
+}
+
 export function FeatureChips({
+  holder,
   features,
   classId,
   subclass,
   background,
   raceId,
 }: {
+  holder: EffectHolder;
   features: Array<{ name: string; source?: string; level?: number; classId?: string }>;
   classId: string;
   subclass?: string | null;
@@ -460,7 +544,7 @@ export function FeatureChips({
               : feature.source === "background"
                 ? backgroundFeatureName(feature.name, locale)
                 : classFeatureName(feature.classId ?? classId, feature.name, locale),
-        icon: { kind: "feature" as const, key: feature.name, family: `class-${classId.toLowerCase()}` },
+        icon: sheetAbilityIcon(holder, "feature", feature.name, `class-${classId.toLowerCase()}`),
         note: feature.source === "story" ? t("(story)") : undefined,
         meta: feature.level ? t("Level {level}", { level: feature.level }) : undefined,
         text: describeFeature(classId, subclass ?? "", feature.name, locale) ?? undefined,
@@ -476,11 +560,13 @@ export function FeatureChips({
 }
 
 export function FeatChips({
+  holder,
   feats,
   extraFeats,
   classId,
   subclass,
 }: {
+  holder: EffectHolder;
   feats: string[];
   // The ones beyond what the character earned (issue 1542): each says on its
   // chip who gave it.
@@ -504,7 +590,7 @@ export function FeatChips({
         // The stored English name reads in the reader's language (the
         // official maps); the reference lookup stays the stored name.
         name: contentName("feats", feat, locale),
-        icon: { kind: "feat" as const, key: feat },
+        icon: sheetAbilityIcon(holder, "feat", feat),
         note: giftOf[index] ? `(${giftWords(giftOf[index], t)})` : undefined,
         meta: giftOf[index] ? giftWords(giftOf[index], t) : undefined,
         text: describeFeature(classId, subclass ?? "", feat, locale) ?? undefined,

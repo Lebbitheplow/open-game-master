@@ -242,14 +242,15 @@ await test("A monk's Touch of Death, a different feature, opens nothing.", async
   assert.equal(open().length, 0);
 });
 
-await test("It is not a card in the Hand, and use_resource still takes it for a roll that cannot wait.", async () => {
+await test("It is not a card in the Hand, and a use_resource call of its own is refused with nothing spent.", async () => {
   await kit.endFight();
   world.patch(hero.id, TOUCH);
   const names = deriveHand(world.sheet(hero.id), FRESH_TURN, {}).map((card) => card.name);
   assert.ok(!names.includes("Touch of Death"), names.join(", "));
   const out = await world.invoke("use_resource", { characterId: hero.id, resource: "Channel Divinity", variant: "touch of death" });
-  assert.equal(out.ok, true, out.error);
-  assert.equal(used(), 1);
+  assert.equal(out.retry, true);
+  assert.match(out.error, /offered on the card after the roll\. Nothing was spent\./);
+  assert.equal(used(), 0);
 });
 
 world.close();

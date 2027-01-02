@@ -1,17 +1,18 @@
 "use client";
 
 import { SheetFaith } from "./SheetFaith";
-import { owedChoices } from "@/lib/srd/owed-choices";
 import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { returnFocus } from "@/components/ui/return-focus";
+import { derivedAsRolled } from "@/lib/srd/derived-as-rolled";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { FileDown, Minus, Plus, PawPrint, Share2, Wrench, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { localizeAcParts } from "@/app/characters/builder/derivedReasons";
 import { useT, useTp } from "@/lib/locale";
 import { CharacterPortrait, ui } from "@/lib/ui";
-import { characterSheetPdfBlob, downloadCharacterSheetPdf } from "@/lib/pdf/download";
+import { characterSheetPdf, characterSheetPdfBlob } from "@/lib/pdf/download";
+import { usePdfPreview } from "@/components/pdf/usePdfPreview";
 import { useShare } from "@/components/share/useShare";
 import { useShareCampaign } from "@/components/share/share-context";
 import { characterCard, deathCard } from "@/lib/share/specs-logic";
@@ -20,7 +21,6 @@ import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import {
   acBreakdownFor,
-  computeSheetDerived,
   formatModifier,
   sheetSize,
   type DerivedPart,
@@ -44,6 +44,7 @@ import {
   HpBar,
   PortraitMedallion,
   SheetBlock,
+  ProficiencyLegend,
   SkillRows,
   VitalTiles, TrainingLines } from "@/components/sheet/SheetParts";
 import { SheetSpells } from "@/components/sheet/SheetSpells";
@@ -99,7 +100,7 @@ const resourceHelp = (id: string, sheet: CharacterSheet) => sheetResourceDef(id,
 // those controls are drawn only for the DM and the party lead, on any sheet.
 // Notes stay private to the sheet's owner.
 // Every derived number's working, the way AC has always shown its own.
-// computeSheetDerived returns the parts it summed, so a hover can say where a
+// derivedAsRolled returns the parts it summed, so a hover can say where a
 // +7 came from without this file knowing a single rule.
 function explainParts(t: (key: string, vars?: Record<string, string | number>) => string, parts: DerivedPart[]): string {
   // The parts' own labels are the math's English words; the reader's words
@@ -162,7 +163,7 @@ export function CharacterSheetDialog({
   const backgroundShown = sheet.background
     ? contentName("backgrounds", sheet.backgroundLabel ?? titleCase(sheet.background), locale)
     : "";
-  const derived = computeSheetDerived(sheet);
+  const derived = derivedAsRolled(sheet);
   const armor = acBreakdownFor(sheet);
   const attunedCount = sheet.equipment.filter((item) => item.attuned).length;
   // Items that grow and enhancements (src/components/sheet/SheetItemMagic.tsx),
@@ -200,7 +201,7 @@ export function CharacterSheetDialog({
   });
   const speedNote = speedState.notes.length ? speedState.notes.join(" ") : t("Their walking speed.", { context: "table.sheet.walkingSpeed" });
   const [busy, setBusy] = useState(false);
-  const [pdfBusy, setPdfBusy] = useState(false);
+  const { preview, dialog: pdfDialog } = usePdfPreview();
   const { share, dialog: shareDialog } = useShare();
   const where = useShareCampaign();
   // The Carried tile's breakdown (issue #206), drawn from the same sheet and
@@ -221,6 +222,10 @@ export function CharacterSheetDialog({
   // The usage route's own refusal for a dead character's spend.
   const deadNote = dead && !corrects ? t("{name} is dead and spends nothing.", { name: sheet.name }) : null;
 
+  // A character with no portrait shows the plate the sheet shows for them, on
+  // a card and on the PDF.
+  const plate = portraitFallback || characterPlaceholder({ race: sheet.race, class: sheet.class, gender: sheet.gender });
+
   // What the sheet looks like to everyone at the table: the private notes and
   // hopes never reach a card.
   function shareCharacter() {
@@ -228,8 +233,7 @@ export function CharacterSheetDialog({
       ? classAndSubclassWords(sheet, classShown, (classId, subclass) => subclassName(classId, subclass, locale))
       : `${classShown(sheet.class)}${subclassShown ? ` (${subclassShown === sheet.subclass ? titleCase(sheet.subclass) : subclassShown})` : ""}`;
     const hook = sheet.persona?.trait || sheet.backstory || "";
-    // A character with no portrait shows the plate the sheet shows for them.
-    const portraitUrl = sheet.portrait?.url || portraitFallback || characterPlaceholder({ race: sheet.race, class: sheet.class, gender: sheet.gender });
+    const portraitUrl = sheet.portrait?.url || plate;
     const spec = sheet.deathSaves?.dead
       ? deathCard({ t, name: sheet.name, level: sheet.level, epitaph: hook, portraitUrl, campaignName: where?.campaignName })
       : characterCard({
@@ -249,15 +253,6 @@ export function CharacterSheetDialog({
           campaignName: where?.campaignName,
         });
     share({ kind: "card", label: sheet.name, spec, sources: portraitUrl ? { portrait: portraitUrl } : {}, campaignId: where?.campaignId });
-  }
-
-  async function handleDownloadPdf() {
-    setPdfBusy(true);
-    try {
-      await downloadCharacterSheetPdf(sheet);
-    } finally {
-      setPdfBusy(false);
-    }
   }
 
   // Fire-and-forget: the sheet_updated SSE event refreshes the sheet prop,
@@ -496,15 +491,15 @@ export function CharacterSheetDialog({
               abilities={sheet.abilities}
               mods={derived.abilityMods}
               saves={derived.saves}
-              saveProficiencies={sheet.proficiencies.saves}
+              saveProficiencies={derived.saveProficiencies}
               explainSave={(ability) => explainParts(t, derived.parts.saves[ability])}
             />
           </SheetBlock>
 
-          <SheetBlock className="mt-4" title={<GameTerm id="skill">{t("Skills")}</GameTerm>}>
+          <SheetBlock className="mt-4" title={<GameTerm id="skill">{t("Skills")}</GameTerm>} aside={<ProficiencyLegend />}>
             <SkillRows
               skills={derived.skills}
-              proficient={sheet.proficiencies.skills}
+              proficient={derived.skillProficiencies}
               explain={(skillId) => explainParts(t, derived.parts.skills[skillId])}
             />
           </SheetBlock>
@@ -757,14 +752,11 @@ export function CharacterSheetDialog({
 
           {evolvingItems ? <SheetItemMagic sheet={sheet} steersStory={steersStory} className="mt-4" /> : null}
 
-          {owedChoices(sheet).length ? (
-            <SheetBlock className="mt-4" title={t("Choices owed")}>
-              <OwedPicks sheet={sheet} mine={mine} />
-            </SheetBlock>
-          ) : null}
+          <OwedPicks sheet={sheet} mine={mine} />
           {sheet.features.length ? (
             <SheetBlock className="mt-4" title={t("Features and traits")}>
               <FeatureChips
+                holder={sheet}
                 features={sheet.features}
                 classId={sheet.class}
                 subclass={sheet.subclass}
@@ -777,7 +769,7 @@ export function CharacterSheetDialog({
 
           {sheet.feats.length ? (
             <SheetBlock className="mt-4" title={t("Feats")}>
-              <FeatChips feats={sheet.feats} extraFeats={sheet.extraFeats} classId={sheet.class} subclass={sheet.subclass} />
+              <FeatChips holder={sheet} feats={sheet.feats} extraFeats={sheet.extraFeats} classId={sheet.class} subclass={sheet.subclass} />
             </SheetBlock>
           ) : null}
 
@@ -820,7 +812,7 @@ export function CharacterSheetDialog({
                   kind: "file",
                   label: sheet.name,
                   extension: "pdf",
-                  make: () => characterSheetPdfBlob(sheet),
+                  make: () => characterSheetPdfBlob(sheet, { t, locale, face: plate }),
                   campaignId: where?.campaignId,
                 })
               }
@@ -831,12 +823,11 @@ export function CharacterSheetDialog({
             </button>
             <button
               type="button"
-              onClick={handleDownloadPdf}
-              disabled={pdfBusy}
+              onClick={() => preview(sheet.name, () => characterSheetPdf(sheet, { t, locale, face: plate }))}
               className={ui.btnSmall}
               title={t("Download this character sheet as a fillable PDF")}
             >
-              <FileDown className="size-3.5" /> {pdfBusy ? t("Preparing...") : t("Download PDF", { context: "table.sheet.pdf" })}
+              <FileDown className="size-3.5" /> {t("Download PDF", { context: "table.sheet.pdf" })}
             </button>
             {steersStory && onAdjust ? (
               <button
@@ -850,6 +841,7 @@ export function CharacterSheetDialog({
             ) : null}
           </div>
           {shareDialog}
+          {pdfDialog}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

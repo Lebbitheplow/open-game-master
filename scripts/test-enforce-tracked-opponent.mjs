@@ -58,7 +58,7 @@ await test("F27: request_roll Insight against a tracked person rolls her Decepti
   const rolled = await world.invoke("request_roll", { kind: "skill_check", skill: "insight", characterId: pip.id, againstMonster: "Marla Ashcombe", reason: "Pip reads Marla's face" });
   world.clearDice();
   assert.equal(rolled.ok, true, JSON.stringify(rolled));
-  assert.match(rolled.result.contest, /^Marla Ashcombe rolled Deception \d+; a tie goes to the character\.$/);
+  assert.match(rolled.result.contest, /^Marla Ashcombe rolled Deception \d+; the character must beat it: on a tie they cannot tell\.$/);
   assert.equal(typeof rolled.result.success, "boolean");
 });
 
@@ -92,6 +92,85 @@ await test("A name that is neither a creature nor a tracked person is refused wi
   assert.match(refused.error, /Marla Ashcombe/);
   assert.match(refused.error, /a commoner, guard, noble or spy for a person/);
   assert.equal(unknownOpponent(world.campaign(), "The Wardenless").retry, true);
+});
+
+// ---- #25: what a tie tells, and who there is to see through ----
+
+const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
+const { dispatchAdjudication } = await import("../src/lib/dm/invoke-dispatch.ts");
+const { normalizeStoryArc } = await import("../src/lib/dm/arc-logic.ts");
+const { setStoryArc } = await import("../src/lib/db/campaigns.ts");
+const relationships = await import("../src/lib/db/relationships.ts");
+const { getNpcByName } = await import("../src/lib/db/npcs.ts");
+const passives = await import("../src/lib/dm/check-tools.ts");
+
+// The storyteller's own call, through the turn loop's dispatch.
+async function ai(name, args) {
+  world.say("player", "I watch their face while they answer.", pip);
+  const turn = createDmTurn(world.campaignId, []);
+  const sheets = world.sheets();
+  return dispatchAdjudication(name, JSON.stringify(args), { campaign: world.campaign(), turn, sheets, sheetsById: new Map(sheets.map((sheet) => [sheet.id, sheet])), realDiceUserIds: new Set(), aiCall: true });
+}
+const read = (who, more = {}) => ai("request_roll", { kind: "skill_check", skill: "insight", characterId: pip.id, againstMonster: who, reason: "whether they mean what they say", ...more });
+// The d20 that makes Pip's Insight this total, and a person's Deception that one.
+const insight = (total) => total - 1;
+const deception = (who, total) => total - trackedOpponent(world.campaign(), who).stats.skills.deception;
+
+await world.invoke("set_npc", { name: "Muriella Vance", attitude: "friendly", gender: "Female", trait: "keeps the lamp at the Candlewick" });
+setStoryArc(world.campaignId, normalizeStoryArc({
+  version: 3,
+  premise: "The ledger is a list of the drowned.",
+  beats: [{ text: "Find the ledger", status: "pending", act: 1 }, { text: "Read it", status: "pending", act: 1 }],
+  acts: 1, finale: "", saga: null, events: [], subArcs: [], worldArcs: [], updatedAt: "2026-10-23T00:00:00.000Z",
+  cast: [{ id: "np1", name: "Muriella Vance", role: "the lamp keeper", agenda: "sell the party's road to the customs men", stance: "ally", status: "active" }],
+}));
+assert.equal(world.campaign().storyArc?.cast?.[0]?.name, "Muriella Vance", "the plan holds her");
+
+await test("#25: Insight that ties a liar's Deception tells the hero nothing; one more sees through it.", async () => {
+  world.dice(deception("Muriella Vance", 10), insight(10));
+  const tied = await read("Muriella Vance");
+  world.clearDice();
+  assert.match(tied.contest, /^Muriella Vance rolled Deception 10; the character must beat it: on a tie they cannot tell\.$/);
+  assert.equal(tied.total, 10, JSON.stringify(tied));
+  assert.equal(tied.dc, 11);
+  assert.equal(tied.success, false);
+  assert.match(tied.means, /cannot tell what this person is about/);
+  world.dice(deception("Muriella Vance", 10), insight(11));
+  const beaten = await read("Muriella Vance");
+  world.clearDice();
+  assert.equal(beaten.success, true, JSON.stringify(beaten));
+});
+
+await test("#25: someone with nothing on record to hide is read against a plain DC, which a total that meets it makes; the answer says how to call them a liar.", async () => {
+  world.dice(insight(15));
+  const plain = await read("Sergeant Holt");
+  world.clearDice();
+  assert.equal(plain.contest, undefined, "nobody rolled Deception");
+  assert.deepEqual([plain.dc, plain.total, plain.success], [15, 15, true], "a total that meets a fixed DC succeeds");
+  assert.match(plain.againstNote, /^Nothing on record says Sergeant Holt hides anything, so this was read against DC 15, with no Deception rolled\. If they are lying now, send contestSkill "deception"\.$/);
+  const easy = await read("Sergeant Holt", { difficulty: "easy" });
+  assert.equal(easy.dc <= 10, true, "the difficulty sent is the one used");
+});
+
+await test("#25: the same person lies once the storyteller says so, or while an act of theirs is running.", async () => {
+  assert.match((await read("Sergeant Holt", { contestSkill: "deception" })).contest, /^Sergeant Holt rolled Deception/);
+  const pair = relationships.ensureRelationship({ campaignId: world.campaignId, characterId: pip.id, characterName: pip.name, subjectKind: "npc", subjectId: getNpcByName(world.campaignId, "Sergeant Holt").id, subjectName: "Sergeant Holt" });
+  relationships.patchRelationship(pair.id, { pretense: { motive: "paid to watch them", shown: 20, started: "2026-10-23T00:00:00.000Z", exposedTo: [], revealed: false } });
+  assert.match((await read("Sergeant Holt")).contest, /^Sergeant Holt rolled Deception/);
+});
+
+await test("#25: a lie whose Deception meets a passive Insight holds, and one under it is noticed.", async () => {
+  const passive = passives.passiveScore(world.campaign(), world.sheet(pip.id), "insight");
+  const notice = async (total) => {
+    world.dice(deception("Muriella Vance", total));
+    const out = await ai("check_notice", { sense: "insight", againstMonster: "Muriella Vance", characterIds: [pip.id], reason: "she says she told nobody" });
+    world.clearDice();
+    return out;
+  };
+  const met = await notice(passive);
+  assert.equal(met.anyNoticed, false, JSON.stringify(met));
+  assert.match(met.contest, /a tie tells them nothing, so the DC is/);
+  assert.equal((await notice(passive - 1)).anyNoticed, true);
 });
 
 await finish();

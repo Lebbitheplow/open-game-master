@@ -7,8 +7,12 @@ import type { TemplateEnemy, TemplateJob } from "@/lib/dm/encounter-template-log
 import { partyLevelsFor } from "@/lib/dm/party-budget";
 import { fillFromCompany } from "@/lib/workshop/company-logic";
 import type { FitWant } from "@/lib/workshop/fit-fight-logic";
-import { companyOf, keepsCompany } from "@/lib/worldforge/company";
+import { companyLeadWaysOf, companyOf, companyTacticsOf, keepsCompany } from "@/lib/worldforge/company";
+import { readFightSource, type FightSource } from "@/lib/dm/fight-prep-logic";
 import { parseRef } from "@/lib/worldforge/model";
+import { servesChain } from "@/lib/worldforge/group-ties";
+import { cultureOfLine } from "@/lib/worldforge/culture-ties";
+import { nearestLeadWays } from "@/lib/dm/lead-ways-logic";
 import { byName } from "@/lib/language/text-logic";
 
 // "Fill from faction" on a prepared fight (issue #1500, part 2): the
@@ -32,6 +36,39 @@ function sourceOf(campaignId: string, ref: string): CompanySource | null {
     return lore && lore.campaignId === campaignId && keepsCompany("lore", { category: lore.category }) ? { ref, name: lore.title, kind: "culture" } : null;
   }
   return null;
+}
+
+// Whose fight a prepared fight says it is (its plan's `source`), with how
+// they fight: null when the ref names no faction or culture of this table
+// any more, or one that says nothing of how it fights or is led.
+export function fightSource(campaignId: string, ref: string): FightSource | null {
+  if (!ref || !hasWorldDoc(campaignId)) return null;
+  const source = sourceOf(campaignId, ref);
+  if (!source) return null;
+  // A group's own word first, then that of the groups it serves, nearest
+  // first (the factions design, step 1: "Fighting style is inherited, and a
+  // group's own always wins"), one fact at a time: the text of how they
+  // fight, and each of the three answers on how they are led. A hidden tie
+  // passes it down as a known one does: nobody is shown where it came from,
+  // and the line the storyteller reads still names the fight's own group.
+  // A god in the chain keeps no style and gives none; the chain goes on
+  // through it. A culture serves nobody.
+  // Last, the culture (step 5: "then the faction, then the culture"): the
+  // first culture of the nearest group in that line that names one. A fight
+  // that names a culture as its own reads that culture, as it always has.
+  const doc = getWorldDoc(campaignId);
+  const nameOf = (other: string) => sourceOf(campaignId, other)?.name ?? getFaction(parseRef(other)?.id ?? "")?.name ?? other;
+  // A link to a group deleted since stays in the document until the world is
+  // next saved. It is no tie, here as on the shelf: the next one served leads.
+  const here = (link: { to: string }) => getFaction(parseRef(link.to)?.id ?? "")?.campaignId === campaignId;
+  const groups = [ref, ...(source.kind === "faction" ? servesChain(doc.links, ref, nameOf, here).filter((other) => sourceOf(campaignId, other)) : [])];
+  const culture = source.kind === "faction" ? cultureOfLine(doc.links, groups, nameOf, (other) => sourceOf(campaignId, other)?.kind === "culture") : null;
+  const line = [...groups, ...(culture ? [culture] : [])].map((other) => doc.entries[other]);
+  return readFightSource({
+    name: source.name,
+    tactics: line.map(companyTacticsOf).find(Boolean) ?? "",
+    leadWays: nearestLeadWays(line.map(companyLeadWaysOf)),
+  });
 }
 
 export function companySources(campaignId: string): CompanySource[] {

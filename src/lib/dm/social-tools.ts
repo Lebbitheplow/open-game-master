@@ -23,6 +23,7 @@ import {
   patchNpcAgency,
   setNpcAttitude,
   setNpcPlace,
+  setNpcStatBlock,
   setNpcState,
   upsertNpc,
   type Attitude,
@@ -56,20 +57,25 @@ import {
   reactionAttitude,
   resolveSocialCheck,
   socialCheckDc,
+  ATTITUDE_SHOWS,
 } from "@/lib/dm/social";
 import { resolvedAdvantage, resolveRollExpression, resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
 import { heldDieWaits, rollExtrasFor, spendRollCarriers } from "@/lib/dm/forced-save";
 import { rollCharacterD20 } from "@/lib/dm/character-roll";
-import { npcCreature } from "@/lib/dm/npc-creature";
+import { publishEncounter } from "@/lib/dm/enemy-damage";
+import { blockNow, creatureBlockOf, creatureCalled, npcCreature } from "@/lib/dm/npc-creature";
 import type { RollArgs } from "@/lib/dm/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { waypointProperty } from "@/lib/dm/waypoint-logic";
-import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
+import { badArguments, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { containsPhrase, textKey } from "@/lib/language/text-logic";
 import { nameList } from "@/lib/dm/party-split-logic";
 import { stepTakenThisExchange } from "@/lib/dm/step-exchange";
 import { fittedText } from "@/lib/dm/fitted-text";
 import { cowedWords, keptByParty, npcCowedBy, npcStateKeepsInView, npcStateWords } from "@/lib/dm/npc-state-logic";
+import { getClock } from "@/lib/db/clock";
+import { mindsNow } from "@/lib/dm/mind-hold";
+import { attitudeUnder, beyondWords, charmFor, knownWords, mindWords, warmerThan, type MindHold } from "@/lib/dm/mind-hold-logic";
 import { noteBelievedLie, socialEdge } from "@/lib/dm/genre-b-mystery-dossier";
 
 // The social-interaction engine: NPC disposition was pure narration with no
@@ -127,11 +133,11 @@ export const socialTools: ToolDef[] = [
           goal: {
             type: "string",
             description:
-              "What they are working toward right now (a scheme, an errand, a hunt). The server advances it between chapters.",
+              "Something they mean to get done now (a scheme, an errand, a hunt), never a daily duty. The server advances it between chapters.",
           },
           ambition: {
             type: "string",
-            description: "Their long-term defining want, if the story has revealed one.",
+            description: "Their long-term defining want, once revealed.",
           },
         },
         required: ["name"],
@@ -196,7 +202,7 @@ export const socialTools: ToolDef[] = [
 // The plan's person somebody is, or undefined: by the same name, by a name the
 // row already answers to, or by the row's name with a title beside it that the
 // row's own words bear out.
-function plannedPerson(campaign: Pick<Campaign, "storyArc">, person: { name: string; aliases: readonly string[]; described: string }): ArcNpc | undefined {
+export function plannedPerson(campaign: Pick<Campaign, "storyArc">, person: { name: string; aliases: readonly string[]; described: string }): ArcNpc | undefined {
   // A planned name's note that they are dead is no part of the name
   // (entity-logic.ts withoutDeadNote).
   const answersTo = new Set([person.name, ...person.aliases].map((name) => textKey(withoutDeadNote(name).name)));
@@ -304,10 +310,20 @@ export function handleSetNpc(campaign: Campaign, rawArguments: string): ToolResu
   // registration free to forget it: the result then asks, never refuses.
   const before = getNpcByName(campaign.id, args.name, args.trait ?? "");
   const untold = !args.gender && !before;
+  // A friend by a spell is not written down as one: the spell's end would leave
+  // them the party's friend for good (epic run 2027-01-01, #13).
+  const charmed = before?.state.minds?.length ? mindsNow(campaign.id, before).find((hold) => hold.kind === "friend" || hold.kind === "indifferent") : undefined;
+  const spellbound = charmed && before && args.attitude && warmerThan(args.attitude, before.attitude) ? charmed : undefined;
+  if (spellbound) {
+    args = { ...args, attitude: undefined };
+  }
   // A race the SRD list does not have is left unrecorded and said so, never
-  // refused: registering the NPC matters more than their face.
-  const unknownRace = unreadRace(args.race);
-  const registered = bootstrapAgency(
+  // refused: registering the NPC matters more than their face. One who is no
+  // person has a stat block instead of a race (issue 1785).
+  const unread = unreadRace(args.race);
+  const creature = unread ? creatureCalled(campaign, args.race ?? "") : null;
+  const unknownRace = unread && !creature;
+  const recorded = bootstrapAgency(
     campaign,
     upsertNpc({
       campaignId: campaign.id,
@@ -324,6 +340,14 @@ export function handleSetNpc(campaign: Campaign, rawArguments: string): ToolResu
     }),
     { goal: args.goal, ambition: args.ambition },
   );
+  // A block an author gave them stays: the story's word fills a blank.
+  const registered = creature && !recorded.statBlock ? (setNpcStatBlock(recorded.id, creature.slug) ?? recorded) : recorded;
+  // Told what an ally is once the fight is on, their row is it from here.
+  const stands = creatureBlockOf(campaign, registered);
+  const inFight = stands !== null && blockNow(campaign, registered.id, stands);
+  if (inFight) {
+    publishEncounter(campaign.id);
+  }
   // The story bringing someone already registered into the party's dealings
   // (issue 580): an attitude it shifts, or one given for someone the party
   // has not met yet (the patron a bundle prepared as friendly, now
@@ -353,9 +377,13 @@ export function handleSetNpc(campaign: Campaign, rawArguments: string): ToolResu
     npc: npc.name,
     attitude: npc.attitude,
     ...(npc.agency.goals.session ? { goal: npc.agency.goals.session.text } : {}),
-    note: `${npc.name} is tracked as ${npc.attitude}. Their attitude persists until the story or a social_check changes it.${parted}${
+    note: `${npc.name} is tracked as ${npc.attitude}. Their attitude persists until the story or a social_check changes it.${
+      spellbound ? ` The warmer attitude was not written down: ${npc.name} is ${mindWords(spellbound, getClock(campaign.id).instant)}. Their own attitude comes back when it ends.` : ""
+    }${parted}${
       shifted ? ` The party has met them now, and how ${npc.name} feels about each character is tracked from here.` : ""
     }${before ? "" : keptForNote(campaign.storyArc, npc.name)}${untold ? " Their gender is not recorded: pass gender on a set_npc for them (Unknown if the story has not shown it)." : ""}${
+      creature ? ` They are a creature (${creature.name}) and fight with its own stat block, on whichever side they stand.` : ""
+    }${inFight ? ` ${npc.name} is the ${stands?.name} in this fight too, from now on.` : ""}${
       unknownRace ? ` "${args.race}" is not a race the server knows, so none is recorded; give one of the SRD races (human, elf, dwarf, half-orc...) or omit it.` : ""
     }`,
   };
@@ -441,7 +469,7 @@ export function handleNpcReaction(
       rolled: false,
       note: known.metAt
         ? `${npc.name} already knows the party and is ${npc.attitude}; a first impression is not rolled twice. Narrate them true to it: a social_check, or set_npc when the story itself changes how they feel, moves it.`
-        : `${npc.name}'s attitude was already set before this meeting: ${npc.attitude}. Narrate the greeting in that light: a social_check, or set_npc when the story itself changes how they feel, moves it.`,
+        : `${npc.name}'s attitude was already set before this meeting: ${npc.attitude}. ${ATTITUDE_SHOWS[npc.attitude]} Narrate the greeting in that light: a social_check, or set_npc when the story itself changes how they feel, moves it.`,
     };
   }
   // Somebody the plan already knows is not a stranger to be rolled for.
@@ -458,7 +486,7 @@ export function handleNpcReaction(
       npc: npc.name,
       attitude,
       rolled: false,
-      note: `${npc.name} is one of the story's own people${planned.role ? ` (${planned.role})` : ""}, so nothing was rolled: the plan starts them ${attitude} toward the party.${planned.agenda ? ` Secret, what they want: ${planned.agenda.replace(/[.\s]+$/, "")}.` : ""} Narrate the greeting true to that, and give none of the secret away.`,
+      note: `${npc.name} is one of the story's own people${planned.role ? ` (${planned.role})` : ""}, so nothing was rolled: the plan starts them ${attitude} toward the party. ${ATTITUDE_SHOWS[attitude]}${planned.agenda ? ` Secret, what they want: ${planned.agenda.replace(/[.\s]+$/, "")}.` : ""} Narrate the greeting true to that, and give none of the secret away.`,
     };
   }
   const modifier = args.modifier ?? 0;
@@ -497,7 +525,7 @@ export function handleNpcReaction(
     npc: npc.name,
     roll: outcome.total,
     attitude,
-    note: `${npc.name} reacts as ${attitude} (2d6${modifier ? ` with ${modifier >= 0 ? "+" : ""}${modifier}` : ""} = ${outcome.total}). Narrate the greeting in that light.`,
+    note: `${npc.name} reacts as ${attitude} (2d6${modifier ? ` with ${modifier >= 0 ? "+" : ""}${modifier}` : ""} = ${outcome.total}), which outranks the trait you gave them. ${ATTITUDE_SHOWS[attitude]} Narrate the greeting in that light.`,
   };
 }
 
@@ -559,12 +587,21 @@ export function handleSocialCheck(
   const factionOffset = order && order.campaignId === campaign.id ? reputationDcOffset(standingWith(campaign.id, order, sheet.id)) : 0;
   // The files a mystery character keeps on this person (genre-b-mystery-dossier.ts).
   const edge = socialEdge(campaign.id, sheet, npc.name, args.approach);
-  const dc = Math.max(5, socialCheckDc(npc.attitude) + factionOffset + edge.dcShift);
+  // What a spell has made of them (mind-hold.ts): nobody talks a sleeper round,
+  // one who obeys needs no talking, and the charmer finds a friend.
+  const minds = mindsNow(campaign.id, npc);
+  const spell = mindsAtCheck(npc.name, npc.attitude, minds, sheet, getClock(campaign.id).instant);
+  if ("error" in spell) {
+    return spell;
+  }
+  const facing = spell.attitude;
+  const reasons = [...(edge.advantage ? [edge.notes[0]] : []), ...(spell.advantage ? [spell.advantage] : [])];
+  const dc = Math.max(5, socialCheckDc(facing) + factionOffset + edge.dcShift);
   const waits = heldDieWaits(sheet, dc);
   // The check is made with them, so what rides a check with their kind
   // rides it (a Belt of Dwarvenkind with a dwarf, issue #1416).
   const resolved = resolveRollExpression(
-    { kind: "skill_check", skill, creature: npcCreature(campaign, npc), ...(edge.advantage ? { advantage: "advantage", advantageReason: edge.notes[0] } : {}) } as unknown as RollArgs,
+    { kind: "skill_check", skill, creature: npcCreature(campaign, npc), ...(reasons.length ? { advantage: "advantage", advantageReason: reasons[0] } : {}) } as unknown as RollArgs,
     sheet,
     { ...rollExtrasFor(campaign, sheet, "skill_check"), keepHeldDie: waits },
   );
@@ -585,7 +622,8 @@ export function handleSocialCheck(
   });
   // An NPC keeping up an act is swayed as the warmth they show would be
   // (src/lib/dm/scheme-logic.ts): the roll's modifier is on the table.
-  const standingModifier = approvalRollModifier(outwardApproval(relationship));
+  const standing = approvalRollModifier(outwardApproval(relationship));
+  const standingModifier = spell.befriended ? Math.max(0, standing) : standing;
   // "Aria: persuasion on Mira", said in fields.
   const parts = saidCheckParts(resolved.parts ?? checkParts({ skill }), checkSaid("sway", { of: npcTarget(npc) }), sheetTarget(sheet));
   // The player's own d20 (src/lib/dm/character-roll.ts): on physical dice
@@ -617,7 +655,7 @@ export function handleSocialCheck(
     publishRelationshipsUpdated(campaign.id);
   }
 
-  const outcome = resolveSocialCheck(rolled.total - edge.dcShift, npc.attitude, skill);
+  const outcome = resolveSocialCheck(rolled.total - edge.dcShift, facing, skill);
   if (outcome.success && args.approach === "deceive") {
     noteBelievedLie(campaign, sheet, npc);
   }
@@ -628,10 +666,13 @@ export function handleSocialCheck(
   // moved them all the way; there the shift holds until the GM's next
   // narration (issue 638's guard, src/lib/dm/step-exchange.ts).
   const alreadyShifted = stepTakenThisExchange(campaign.id, npc.lastShiftTurn, turn);
-  let finalAttitude = npc.attitude;
+  let finalAttitude = facing;
   let shifted = false;
   let approval = relationship.approval;
-  if (outcome.shifted && !alreadyShifted) {
+  if (spell.borrowed) {
+    // How they take it is the spell's doing, and is over when the spell is:
+    // nothing of it is written down as their own.
+  } else if (outcome.shifted && !alreadyShifted) {
     const updated = setNpcAttitude(npc.id, outcome.attitude, turn.id);
     if (updated) {
       finalAttitude = updated.attitude;
@@ -706,13 +747,43 @@ export function handleSocialCheck(
     ...(standingModifier !== 0 ? { standingModifier } : {}),
     dc,
     success: outcome.success,
-    startingAttitude: npc.attitude,
+    startingAttitude: facing,
     attitude: finalAttitude,
     attitudeShifted: shifted ? outcome.direction : null,
     ...(outcome.complies ? { complies: true } : {}),
     standing: friendshipTier(approval),
-    ...(edge.notes.length ? { features: edge.notes } : {}),
-    note: buildSocialNote(sheet.name, npc.name, outcome.success, shifted, finalAttitude, outcome.direction, alreadyShifted && outcome.shifted, approval, turn.actor === "human_dm", outcome.complies),
+    ...(edge.notes.length || spell.advantage ? { features: [...edge.notes, ...(spell.advantage ? [spell.advantage] : [])] } : {}),
+    note: buildSocialNote(sheet.name, npc.name, outcome.success, shifted, finalAttitude, outcome.direction, !spell.borrowed && alreadyShifted && outcome.shifted, approval, turn.actor === "human_dm", outcome.complies) + spell.note,
+  };
+}
+
+// How a spell on their mind meets this hero's check: refused, or the attitude
+// they meet them with, the charmer's advantage, and what the note adds.
+function mindsAtCheck(
+  name: string,
+  attitude: Attitude,
+  minds: readonly MindHold[],
+  sheet: CharacterSheet,
+  now: number,
+): ToolError | { attitude: Attitude; advantage: string | null; befriended: boolean; borrowed: boolean; note: string } {
+  const deaf = beyondWords(minds);
+  if (deaf) {
+    return { error: `${name} is ${mindWords(deaf, now)}, so there is nobody to talk round. Nothing was rolled.`, refused: "rules" };
+  }
+  const ordered = minds.find((hold) => hold.kind === "obeys" && hold.byId === sheet.id);
+  if (ordered) {
+    return { error: `${name} is under ${sheet.name}'s ${ordered.spell} and does as ordered: no check is made for it. Tell what they do. Nothing was rolled.`, refused: "rules" };
+  }
+  const charm = charmFor(minds, sheet.id);
+  const facing = attitudeUnder(attitude, minds, sheet.id);
+  const befriended = charm?.kind === "friend";
+  const borrowed = befriended || facing !== attitude;
+  return {
+    attitude: facing,
+    advantage: charm ? `${name} is charmed by ${sheet.name} (${charm.spell}): advantage on social checks` : null,
+    befriended,
+    borrowed,
+    note: borrowed ? ` That is the spell's doing: ${name}'s own attitude toward the party is still ${attitude}, and comes back when it ends.` : "",
   };
 }
 
@@ -780,6 +851,7 @@ export function npcRosterForPrompt(campaignId: string, options: { romance?: bool
   // While the party is split up, who each group elsewhere is, by its place:
   // an NPC who travels with the party and stands there is with them, and not
   // in the scene (npc-state-logic.ts npcStateWords).
+  const now = getClock(campaignId).instant;
   const names = sheetNamesById(campaignId);
   const groups = getParty(campaignId).away.map((group) => ({ place: textKey(group.place), who: nameList(group.ids.flatMap((id) => names.get(id) ?? [])) }));
   const apartFrom = (npc: Npc) => (npc.state.withParty && npc.location.trim() ? (groups.find((group) => group.place && group.who && group.place === textKey(npc.location))?.who ?? "") : "");
@@ -815,7 +887,7 @@ export function npcRosterForPrompt(campaignId: string, options: { romance?: bool
     // Prisoner, bound, down, with the party (npc_state): said every turn, so
     // nobody forgets the man tied on the cart (src/lib/dm/npc-state-logic.ts).
     // And cowed, while the threat that cowed them holds.
-    state: [npcStateWords(npc.state, apartFrom(npc)), ...[npcCowedBy(npc.state, partyPlace, (a, b) => textKey(a) === textKey(b))].flatMap((by) => (by ? [cowedWords(by)] : []))].filter(Boolean).join(", "),
+    state: [npcStateWords(npc.state, apartFrom(npc)), ...[npcCowedBy(npc.state, partyPlace, (a, b) => textKey(a) === textKey(b))].flatMap((by) => (by ? [cowedWords(by)] : [])), ...mindsNow(campaignId, npc).map((hold) => mindWords(hold, now)), ...(npc.state.known ? [knownWords(npc.state.known)] : [])].filter(Boolean).join(", "),
     inView: npcStateKeepsInView(npc.state),
     met: Boolean(npc.metAt) || npcStateKeepsInView(npc.state) || Boolean(npc.location && here.has(textKey(npc.location))),
   }));

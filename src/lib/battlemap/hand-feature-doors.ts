@@ -38,7 +38,8 @@ import { bundledSpellFacts } from "@/lib/srd/spell-facts";
 import { spellMechFor } from "@/lib/srd/spell-mechanics";
 import { bakedSpellMech } from "@/lib/content/baked-spells";
 import { SRD_WEAPONS, SRD_WEAPON_WEIGHT_LB } from "@/lib/srd/weapons";
-import { translate } from "@/lib/messages-logic";
+import { translate, type Locale } from "@/lib/messages-logic";
+import { contentName } from "@/lib/content/names";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
 const enT: T = (key, vars) => translate("en", key, vars);
@@ -99,6 +100,9 @@ const usesLine = (sheet: CharacterSheet, counter: string, t: T) => {
 
 const spellLevel = (name: string) => bundledSpellFacts(name)?.level ?? null;
 
+// A spell's name as the reader reads it; the value sent stays the engine's.
+const spellWord = (name: string, t: T) => contentName("spells", name, (t as { locale?: Locale }).locale ?? "en");
+
 // ---- Pact of the Blade ----
 
 // The rows the pact made or bonded (src/lib/srd/pact-weapon.ts reads the same
@@ -136,7 +140,7 @@ function pactCards(sheet: CharacterSheet, turn: HandTurn, t: T): HandCard[] {
           },
         }),
   });
-  const cards = [gated(create, standingGate(sheet, turn, "action", t), costGate("action", turn, sheet, PACT, t))];
+  const cards = [gated(create, standingGate(sheet, turn, "action", t), costGate("action", turn, sheet, PACT, t, t(PACT)))];
   // "if you dismiss the weapon (no action required)": open while one is out.
   if (conjured || bonded?.pact === "bonded") {
     cards.push(
@@ -174,13 +178,13 @@ function warCasterCards(sheet: CharacterSheet, turn: HandTurn, t: T): HandCard[]
     id: "feature:war-caster",
     ...named(t, "War Caster"),
     cost: "free",
-    dice: current ? t("Opportunity: {spell}", { spell: current }) : t("Opportunity: weapon"),
+    dice: current ? t("Opportunity: {spell}", { spell: spellWord(current, t) }) : t("Opportunity: weapon"),
     rules: t("Choose the spell your opportunity attacks cast: one action, one creature. It stays chosen until you choose again."),
     intent: { card: "feature", resourceId: "War Caster" },
     choice: {
       arg: "variant",
       label: t("Opportunity attack"),
-      options: [{ value: "weapon", label: t("Weapon") }, ...spells.map((name) => ({ value: name, label: name }))],
+      options: [{ value: "weapon", label: t("Weapon") }, ...spells.map((name) => ({ value: name, label: spellWord(name, t) }))],
       fallback: current ?? "weapon",
     },
   });
@@ -212,7 +216,7 @@ function telekineticCards(sheet: CharacterSheet, turn: HandTurn, t: T): HandCard
         intent: { card: "feature", resourceId: "Telekinetic" },
       }),
       standingGate(sheet, turn, "bonus", t),
-      costGate("bonus", turn, sheet, "Telekinetic", t),
+      costGate("bonus", turn, sheet, "Telekinetic", t, t("Telekinetic")),
       away,
     );
   return [shove("enemy"), shove("ally")];
@@ -245,7 +249,7 @@ function abeyanceCards(sheet: CharacterSheet, turn: HandTurn, spells: HandCard[]
     resource: usesLine(sheet, ABEYANCE_COUNTER, t),
     pool: ABEYANCE_COUNTER,
     intent: { card: "feature", resourceId: BEAD_SLOT },
-    choice: { arg: "variant", label: t("Spell"), options: (open.length ? open : names).map((name) => ({ value: name, label: name, note: t("level {level}", { level: spellLevel(name) ?? 0 }) })) },
+    choice: { arg: "variant", label: t("Spell"), options: (open.length ? open : names).map((name) => ({ value: name, label: spellWord(name, t), note: t("level {level}", { level: spellLevel(name) ?? 0 }) })) },
   });
   return [
     gated(
@@ -253,7 +257,7 @@ function abeyanceCards(sheet: CharacterSheet, turn: HandTurn, spells: HandCard[]
       usesGate(sheet, ABEYANCE_COUNTER, "Arcane Abeyance", t),
       open.length ? null : { reason: shut?.disabled ?? t("{name} can cast none of these spells now.", { name: sheet.name }), spent: shut?.spent ?? false },
       standingGate(sheet, turn, cost === "bonus" ? "bonus" : cost === "reaction" ? "reaction" : "action", t),
-      costGate(cost, turn, sheet, "Arcane Abeyance", t),
+      costGate(cost, turn, sheet, "Arcane Abeyance", t, t("Arcane Abeyance")),
     ),
   ];
 }
@@ -270,7 +274,7 @@ function scrivenerCards(sheet: CharacterSheet, turn: HandTurn, t: T): HandCard[]
     resource: usesLine(sheet, SCRIVENER_COUNTER, t),
     pool: SCRIVENER_COUNTER,
     intent: { card: "feature", resourceId: SCRIVENER },
-    choice: { arg: "variant", label: t("Spell"), options: spells.map((name) => ({ value: name, label: name, note: t("level {level}", { level: spellLevel(name) ?? 0 }) })) },
+    choice: { arg: "variant", label: t("Spell"), options: spells.map((name) => ({ value: name, label: spellWord(name, t), note: t("level {level}", { level: spellLevel(name) ?? 0 }) })) },
   });
   return [
     gated(

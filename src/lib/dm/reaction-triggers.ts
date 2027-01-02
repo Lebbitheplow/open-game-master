@@ -15,10 +15,12 @@ import { actionTriggerSpec } from "@/lib/srd/feature-actions";
 import { getActiveEncounter, listEnemies, orderEntryId, type Encounter } from "@/lib/db/encounters";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
+import { footprintDistance } from "@/lib/battlemap/footprint";
+import { tokenFootprint } from "@/lib/dm/board-reach";
 import { ACTION_SURGED, RAGE_ENTERED, WEAPON_HIT, WIND_STEP } from "@/lib/dm/action-budget";
 import { withinFeet } from "@/lib/dm/authored-saves";
 import { attackerFoeId, hitIdOf, openHits, type LastHit } from "@/lib/dm/last-hit";
-import { answerSave, CALM_KINDS, calmTrigger, kindOf, openTriggers, type LastSave, type RecordedKind } from "@/lib/dm/last-save";
+import { answerSave, CALM_KINDS, calmTrigger, deathSpaceOf, kindOf, openTriggers, type LastSave, type RecordedKind } from "@/lib/dm/last-save";
 import { eventOfRecord, nothingToAnswer, openFor, quarryOf, triggerSpecFor, type TriggerEvent, type TriggerSpec } from "@/lib/srd/trigger-table";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolError } from "@/lib/dm/tool-errors";
@@ -91,6 +93,18 @@ function unplaced(encounterId: string, a: string, b: string): boolean {
   return !map || !getTokenByRef(map.id, a) || !getTokenByRef(map.id, b);
 }
 
+// A creature that died is measured from the square it died on, which its
+// death record keeps (enemy-damage.ts): "a humanoid that dies within 10 feet"
+// was taken 50 feet off, since a creature with no token was near to everyone.
+// Null where there is nothing to measure (the creature still stands, the
+// reactor has no token, or the death kept no square): the caller's rule decides.
+function nearWhereItDied(campaignId: string, encounterId: string, reactorId: string, id: string, feet: number): boolean | null {
+  const map = getBattleMapForEncounter(encounterId);
+  const from = map && !getTokenByRef(map.id, id) ? getTokenByRef(map.id, reactorId) : null;
+  const space = from ? deathSpaceOf(campaignId, id) : null;
+  return from && space ? footprintDistance(from, tokenFootprint(from), space, space.footprint) <= Math.floor(feet / 5) : null;
+}
+
 // The creature under the holder's mark (Slayer's Prey), as a trigger row reads
 // it: named on their own condition, or carrying the mark with them as its source.
 export function quarryFor(encounterId: string, holder: CharacterSheet, mark: string): string | null {
@@ -137,9 +151,10 @@ export function openTriggersFor(ask: TriggerAsk, spec: TriggerSpec, anywhere = f
   return openFor(spec, triggerEvents(ask.campaignId), {
     holderId: reactor.id,
     featureHolderId: ask.holder?.id,
-    // A creature with no token on the board (one that died, a fight with no
-    // board) is measured by nobody: the trigger stands and the GM judges it.
-    near: (id, feet) => anywhere || unplaced(encounter.id, reactor.id, id) || withinFeet(encounter.id, reactor.id, id, feet),
+    // A creature that died is measured from where it died. Any other with no
+    // token on the board (a fight with no board, a death that kept no square)
+    // is measured by nobody: the trigger stands and the GM judges it.
+    near: (id, feet) => anywhere || (nearWhereItDied(ask.campaignId, encounter.id, reactor.id, id, feet) ?? (unplaced(encounter.id, reactor.id, id) || withinFeet(encounter.id, reactor.id, id, feet))),
     // The creature under the holder's mark: named on their own condition, or
     // carrying the mark itself with them as its source (Slayer's Prey).
     quarry: (mark) => quarryOf(reactor, mark) ?? markedBy(encounter.id, reactor.id, mark),

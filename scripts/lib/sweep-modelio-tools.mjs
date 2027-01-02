@@ -23,6 +23,9 @@ export function everythingOn(campaign) {
     storyArc: campaign.storyArc ?? { title: "Arc", beats: [] },
     gameSettings: {
       ...campaign.gameSettings,
+      // Off, so the call that opens a fight has the fields a narrator says who
+      // is not there in (src/lib/dm/fight-placement.ts appPlacesFighters).
+      narrationGuard: false,
       worldSimulation: true,
       ambienceEnabled: true,
       companions: "full",

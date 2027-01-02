@@ -7,6 +7,8 @@
 // offered for a spend use_resource would refuse for want of the feature.
 //
 // Pure; scripts/test-hand-engine.mjs drives it.
+import { paidMoveAim } from "@/lib/battlemap/hand-paid-move";
+import { spendPaidMove } from "@/lib/srd/paid-move-rows";
 import { hasMessage, type Locale } from "@/lib/i18n/translate";
 import { attunedItems } from "@/lib/dm/soul-of-artifice";
 import { SNEAK_HIT, WEAPON_HIT } from "@/lib/dm/action-budget";
@@ -17,6 +19,7 @@ import { pendingSurge, surgeOf } from "@/lib/srd/mt-fb-surge-state";
 import { BOW_HIT, NO_ROLL, shotsKnown } from "@/lib/srd/mt-fb-arcane-shot";
 import { spellHurt } from "@/lib/dm/spell-damage-logic";
 import { chaosFaces, WILD_SURGE_TABLE } from "@/lib/srd/ar-ws-wild-surge-table";
+import { conditionWord } from "@/lib/battlemap/hand-display";
 import { castFirstReason, levelledCastThisTurn } from "@/lib/dm/ar-ws-tempest-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { translate } from "@/lib/messages-logic";
@@ -35,6 +38,7 @@ import { holdsFeature } from "@/lib/srd/trait-rules";
 import {
   CHOSEN_CREATURES,
   costGate,
+  featureArtKey,
   gated,
   primaryClass,
   standingGate,
@@ -52,7 +56,6 @@ import { mrCardGate } from "@/lib/battlemap/mt-mr-hand";
 import { textKey } from "@/lib/language/text-logic";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 import { DISARMED, freeSpendKey } from "@/lib/srd/genre-b-steampunk-attacks";
-import { iconPath, isPainted } from "@/lib/icons";
 import { inFightOf } from "@/lib/battlemap/hand-counters";
 import { TRIGGERED_COUNTERS } from "@/lib/srd/trigger-table";
 import { dealtByTrigger } from "@/lib/battlemap/hand-react-triggers";
@@ -131,6 +134,16 @@ const VICTIM: HandShares = { count: 2, unit: "creature", stack: false, min: 2, a
 
 // The kinds the engine resolves only on a creature in a fight.
 const FIGHT_ONLY = new Set<SpendDoes["kind"]>(["save_effect", "die_damage", "flourish", "swarm_push", "insight_contest", "reveal_defenses", "strip_memory"]);
+// The effects that read their feature's own choice (Storm Aura's environment,
+// src/lib/dm/authored-spend-effects.ts stormAura): with nothing chosen the
+// engine refuses them, so their card is shut until the choice is made. A
+// spend beside a choice it does not read (Bottled Respite beside the genie's
+// kind) is taken either way and stays open.
+const READS_CHOICE = new Set<SpendDoes["kind"]>(["storm_aura"]);
+
+// The summons built out of a fight only: the steel defender is made as a long
+// rest ends, or rebuilt after the fight (src/lib/dm/summon-defender.ts).
+const BUILT_OUT_OF_A_FIGHT = [textKey("Steel Defender")];
 
 // The option an aim plays, or the spend's own.
 function aimDoes(does: SpendDoes, variant: string | undefined): SpendDoes {
@@ -251,9 +264,11 @@ export function subclassSpendCards(sheet: CharacterSheet, turn: HandTurn, taken:
 // The cards of the spend a counter of its own name stands for, dealt in the
 // counter's place among the feature cards (hand-spells.ts featureCards): dealt
 // after every other feature, a level 20 paladin's capstone went behind More.
-export function counterSpendCards(sheet: CharacterSheet, turn: HandTurn, name: string, t: T = enT): HandCard[] {
+export function counterSpendCards(sheet: CharacterSheet, turn: HandTurn, name: string, t: T = enT, board?: HandBoardFacts): HandCard[] {
   const found = authoredSpendFor(sheet, name);
-  return found ? spendCards(sheet, turn, found.held, found.spend, undefined, t) : [];
+  // Only who a move reaches is passed on (hand-paid-move.ts): these cards
+  // were dealt with no other fact of the board, and still are.
+  return found ? spendCards(sheet, turn, found.held, found.spend, board?.moves ? { moves: board.moves } : undefined, t) : [];
 }
 
 // The ways a spend aims, each its own card: one, or for a spend that either
@@ -366,9 +381,7 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
       ...(counter ? { description: resourceGuidance(counter.id, locale) ?? counter.guidance } : {}),
       resource: counter && state && left !== null ? t("Uses {left}/{max}", { left, max: state.max }) : state && left !== null ? `${poolLabel(pool!.id)} ${left}/${state.max}` : "",
       condition: lines.condition,
-      // A shared pool's option with no painting of its own wears the pool's, as
-      // its option card did (hand-options.ts).
-      icon: { kind: "feature", key: pool && !isPainted(iconPath("feature", spend.name)) && isPainted(iconPath("feature", resourceName(pool.id))) ? resourceName(pool.id) : spend.name, family: `class-${primaryClass(sheet)}` },
+      icon: { kind: "feature", key: featureArtKey(spend.name, pool?.id), family: `class-${primaryClass(sheet)}` },
       target: aim.target,
       toHit: null,
       damage: null,
@@ -394,13 +407,30 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
       // offers the charmed alone, and the engine judges whose charm it is.
       ...(does.kind === "strip_memory" ? { aimHolds: "charmed" } : {}),
     };
+    // A spend that moves a creature picks it and its square on a live board
+    // (hand-paid-move.ts).
+    // The option played: the card's own, else the one a choice made elsewhere
+    // fixes (Lunar Phenomenon releases the phase Lunar Embodiment is in).
+    const played = aim.variant ?? (does.kind === "variants" && fixed ? Object.keys(does.options).find((option) => textKey(option) === textKey(fixed)) : undefined);
+    // One option of a card that picks among several (Hidden Paths' touch,
+    // beside the option that moves the druid) asks for its creature only
+    // while that option is the pick: `when`. Its own option goes with no
+    // square picked, as it did.
+    const picks: Array<[string | undefined, SpendDoes]> = played || does.kind !== "variants" ? [[played, aimDoes(does, played)]] : Object.entries(does.options).map(([variant, option]) => [variant, option.does]);
+    for (const [variant, moved] of picks) {
+      const move = spendPaidMove(moved);
+      if (move && action !== "reaction" && !(move.alone && variant && !played)) {
+        Object.assign(card, paidMoveAim(move, { name: spend.name, variant, ...(variant && !played ? { when: variant } : {}) }, board, t));
+        break;
+      }
+    }
     // Controlled Chaos picks one of the two wild magic rolls the surge left.
     if (does.kind === "chaos_pick") {
-      card.choice = { arg: "variant", label: "Surge", options: chaosFaces(sheet).map((face) => ({ value: String(face), label: `${face}: ${WILD_SURGE_TABLE[face - 1]?.name ?? "?"}` })) };
+      card.choice = { arg: "variant", label: t("Surge", { context: "table.hand.pick.surge" }), options: chaosFaces(sheet).map((face) => ({ value: String(face), label: `${face}: ${WILD_SURGE_TABLE[face - 1]?.name ?? "?"}` })) };
     }
     // Soul of Artifice readies one of the items attuned.
     if (does.kind === "soul_ready") {
-      card.choice = { arg: "variant", label: "Attunement to end", options: attunedItems(sheet).map((name) => ({ value: name, label: name })) };
+      card.choice = { arg: "variant", label: t("Attunement to end"), options: attunedItems(sheet).map((name) => ({ value: name, label: name })) };
     }
     if (does.kind === "buff" && does.variants) {
       // One pick per outcome: Adjust Density's "halve" is another word for "lighter".
@@ -419,6 +449,10 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
         options: Object.entries(does.options)
           .filter(([, option]) => option.does.kind !== "wild_surge" || !option.does.pick || (pendingSurge(sheet) ?? []).includes(option.does.pick) || !pendingSurge(sheet))
           .filter(([, option]) => option.does.kind !== "arcane_shot" || shotsKnown(sheet.features).includes(option.does.option))
+          // The option a choice made elsewhere fixes is the only one the
+          // engine takes (Lunar Phenomenon's phase): the card offered all
+          // three, and sent the first whatever the phase was.
+          .filter(([value]) => !played || value === played)
           .map(([value]) => pickOption(value, t)),
       };
     }
@@ -429,30 +463,45 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
       (aim.afterWeaponHit ?? spend.afterWeaponHit) && turn.myTurn && !(turn.marks ?? []).some((mark) => mark.startsWith(WEAPON_HIT))
         ? { reason: t("{name} rides a weapon hit: land one this turn first.", { name: spend.name }), spent: false }
         : null,
+      // What brings a pool back waits for the pool to be short, as the engine
+      // does (authored-spend-effects.ts restore): Psionic Recovery with every
+      // die in hand has nothing to regain.
+      (() => {
+        const aimed = aimDoes(does, aim.variant);
+        const back = aimed.kind === "restore" ? sheet.resources[aimed.pool] : undefined;
+        return aimed.kind === "restore" && back && back.used <= 0
+          ? { reason: t("{name}'s {pool} is full: {feature} has nothing to bring back.", { name: sheet.name, pool: poolLabel(aimed.pool), feature: spend.name }), spent: false }
+          : null;
+      })(),
       // Cauterizing Flames answers a creature in one of the druid's flames.
       does.kind === "chaos_pick" && !chaosFaces(sheet).length
-        ? { reason: `${spend.name} picks between two wild magic rolls a surge has just made, and none is waiting.`, spent: false }
+        ? { reason: t("{name} picks between two wild magic rolls a surge has just made, and none is waiting.", { name: spend.name }), spent: false }
         : null,
       does.kind === "soul_ready" && !attunedItems(sheet).length
-        ? { reason: `${spend.name} ends an attunement, and ${sheet.name} is attuned to nothing.`, spent: false }
+        ? { reason: t("{feature} ends an attunement, and {name} is attuned to nothing.", { feature: spend.name, name: sheet.name }), spent: false }
         : null,
       aimDoes(does, aim.variant).kind === "cauterizing" && !heldFlames(sheet).length
-        ? { reason: `${spend.name} answers a creature entering a spectral flame, and none burns for ${sheet.name} now.`, spent: false }
+        ? { reason: t("{feature} answers a creature entering a spectral flame, and none burns for {name} now.", { feature: spend.name, name: sheet.name }), spent: false }
         : null,
       // Inspiring Smite comes right after a Divine Smite (authored-spend-divine.ts).
       aimDoes(does, aim.variant).kind === "smite_temp_hp" && !(turn.marks ?? []).includes(DIVINE_SMITE_LANDED)
-        ? { reason: `${spend.name} comes right after a Divine Smite: land one this turn first.`, spent: false }
+        ? { reason: t("{name} comes right after a Divine Smite: land one this turn first.", { name: spend.name }), spent: false }
         : null,
       // What rides a natural weapon's hit waits for one, and what ends a
       // condition waits for the condition, as the engine does
       // (src/lib/dm/mt-fb-charge.ts naturalHitRefusal, mt-fb-spend.ts cleanse).
+      // Mantle of Inspiration with nobody the bard can see in reach, as the
+      // spend refuses it (authored-spend-effects.ts temp_hp).
+      board?.alone?.includes(spend.name)
+        ? { reason: t("{feature} takes creatures {name} can see, and there is none in reach.", { feature: spend.name, name: sheet.name }), spent: false }
+        : null,
       spend.afterNaturalHit && turn.myTurn && !(turn.marks ?? []).some((mark) => mark.startsWith(NATURAL_HIT))
-        ? { reason: `${spend.name} rides a hit of a natural weapon (bite, claws or tail): land one this turn first.`, spent: false }
+        ? { reason: t("{name} rides a hit of a natural weapon (bite, claws or tail): land one this turn first.", { name: spend.name }), spent: false }
         : null,
       (() => {
         const aimed = aimDoes(does, aim.variant);
         return aimed.kind === "cleanse" && !sheet.conditions.some((entry) => aimed.conditions.some((name) => isConditionNamed(entry, name)))
-          ? { reason: `${spend.name} ends being ${aimed.conditions.join(" or ")}, and ${sheet.name} is neither.`, spent: false }
+          ? { reason: t("{feature} ends being {conditions}, and {name} is neither.", { feature: spend.name, conditions: aimed.conditions.map((name) => conditionWord(name, t, (t as { locale?: Locale }).locale ?? "en")).join(t(" or ")), name: sheet.name }), spent: false }
           : null;
       })(),
       // An Arcane Shot goes with an option the archer knows, on an arrow that
@@ -464,25 +513,25 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
         }
         const known = shotsKnown(sheet.features);
         if (!known.length) {
-          return { reason: `${spend.name} needs its options chosen on the sheet first.`, spent: false };
+          return { reason: t("{name} needs its options chosen on the sheet first.", { name: spend.name }), spent: false };
         }
         const rides = (turn.marks ?? []).some((mark) => mark.startsWith(BOW_HIT));
         return turn.myTurn && !rides && !known.some((shot) => NO_ROLL.includes(shot))
-          ? { reason: `${spend.name} rides an arrow from a shortbow or longbow that hit this turn: land one first.`, spent: false }
+          ? { reason: t("{name} rides an arrow from a shortbow or longbow that hit this turn: land one first.", { name: spend.name }), spent: false }
           : null;
       })(),
       // A Wild Surge's choice waits for two rolls, and its repeat for its
       // effect to be the surge in force (src/lib/srd/mt-fb-surge-state.ts).
       does.kind === "variants" && Object.values(does.options).some((option) => option.does.kind === "wild_surge") && !pendingSurge(sheet)
-        ? { reason: `${spend.name} chooses between two Wild Surge rolls, and none is waiting.`, spent: false }
+        ? { reason: t("{name} chooses between two Wild Surge rolls, and none is waiting.", { name: spend.name }), spent: false }
         : null,
       does.kind === "wild_surge" && does.again && surgeOf(sheet) !== does.again
-        ? { reason: `${spend.name} repeats Wild Surge's effect ${does.again}, which is not the surge in force.`, spent: false }
+        ? { reason: t("{name} repeats Wild Surge's effect {effect}, which is not the surge in force.", { name: spend.name, effect: does.again }), spent: false }
         : null,
       // A spend that rides a charge waits for the run, as the engine does
       // (src/lib/dm/mt-fb-charge.ts).
       spend.chargeFeet && turn.myTurn && chargedFeet(turn.marks) < spend.chargeFeet
-        ? { reason: `${spend.name} follows a run of at least ${spend.chargeFeet} feet straight at the creature, then a hit on it.`, spent: false }
+        ? { reason: t("{name} follows a run of at least {feet} feet straight at the creature, then a hit on it.", { name: spend.name, feet: spend.chargeFeet }), spent: false }
         : null,
       // What answers a Sneak Attack waits for the hit that dealt it, as the
       // engine does (src/lib/dm/sneak-answer.ts).
@@ -490,16 +539,16 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
         const aimed = aimDoes(does, aim.variant);
         return aimed.kind === "die_damage" && aimed.afterSneak && turn.myTurn && !(turn.marks ?? []).some((mark) => mark.startsWith(SNEAK_HIT));
       })()
-        ? { reason: `${spend.name} answers a Sneak Attack: land one this turn first.`, spent: false }
+        ? { reason: t("{name} answers a Sneak Attack: land one this turn first.", { name: spend.name }), spent: false }
         : null,
       // An attack added to the Attack action waits for that action to begin,
       // as the engine does (turn-budget.ts grantActionAttack).
       aimDoes(does, aim.variant).kind === "action_attack" && (!turn.myTurn || turn.attacksMade <= 0 || turn.castThisAction === true)
-        ? { reason: `${spend.name} adds an attack to the Attack action: make its first attack first.`, spent: false }
+        ? { reason: t("{name} adds an attack to the Attack action: make its first attack first.", { name: spend.name }), spent: false }
         : null,
       // Power Surge: after a wizard spell of this turn hurt a creature.
       spend.afterSpellDamage && turn.myTurn && !spellHurt(turn.marks).length
-        ? { reason: `${spend.name} rides a wizard spell's damage: hurt a creature with one this turn first.`, spent: false }
+        ? { reason: t("{name} rides a wizard spell's damage: hurt a creature with one this turn first.", { name: spend.name }), spent: false }
         : null,
       // Tempestuous Magic: in a fight, after a spell of 1st level or higher
       // cast this turn (out of one no turn is kept, and the engine takes it).
@@ -507,17 +556,29 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
         ? { reason: castFirstReason(spend.name, sheet.name), spent: false }
         : null,
       // Aimed at a creature of the fight (the engine answers "there is no
-      // fight" out of one): shut until a fight is on.
-      inFightOf(turn) === false && (aim.afterWeaponHit || spend.afterWeaponHit || spend.afterSpellDamage || FIGHT_ONLY.has(aimDoes(does, aim.variant).kind))
+      // fight" out of one): shut until a fight is on. So is a spend whose own
+      // counter's row says it is used only in a fight (ResourceDef.fightOnly,
+      // the flag the counter's plain card reads: The Crown Descends).
+      inFightOf(turn) === false && (aim.afterWeaponHit || spend.afterWeaponHit || spend.afterSpellDamage || FIGHT_ONLY.has(aimDoes(does, aim.variant).kind) || counter?.fightOnly)
         ? { reason: t("{name} is used in a fight, on a creature in it.", { name: spend.name }), spent: false }
         : null,
+      // Built out of a fight (the engine answers "it cannot be made in the
+      // middle of one"): shut while a fight is on.
+      does.kind === "summon" && BUILT_OUT_OF_A_FIGHT.includes(textKey(does.form)) && inFightOf(turn) === true
+        ? { reason: t("{name} is built at the end of a long rest, or rebuilt after the fight: not in the middle of one.", { name: spend.name }), spent: false }
+        : null,
+      // Nothing chosen yet for an effect that reads its feature's choice.
+      (() => {
+        const choice = READS_CHOICE.has(does.kind) && !held.choice ? held.entry.spends?.find((other) => other.does.kind === "choose") : undefined;
+        return choice ? { reason: t("{feature} takes {name}'s {choice}, and none is chosen yet.", { feature: spend.name, name: sheet.name, choice: choice.name }), spent: false } : null;
+      })(),
       // "A creature you can see": none while the holder is blinded.
       sightBound(aimDoes(does, aim.variant)) && sheet.conditions.some((entry) => isConditionNamed(entry, "blinded"))
         ? { reason: t("{name} takes a creature {who} can see, and they are blinded.", { name: spend.name, who: sheet.name }), spent: false }
         : null,
-      mrCardGate(sheet, turn, spend, board),
+      mrCardGate(sheet, turn, spend, board, t),
       aimCost === "free" ? null : costGate(aimCost, turn, sheet, spend.name, t),
-      does.kind === "reroll_save" ? failedSaveGate(spend.name, turn) : null,
+      does.kind === "reroll_save" ? failedSaveGate(spend.name, turn, t) : null,
     );
   });
 }

@@ -882,7 +882,9 @@ export type WatchStop = {
   shift?: boolean;
   // The hit a Cloud Rune stop holds (cloud-rune.ts): who attacked whom, and
   // which swing of the call it was.
-  hit?: { attackerId: string; struckId: string; swing: number };
+  // `rolled` and `read` are a reaction's (reaction-at-hit.ts): the roll it
+  // answers, and that the run which reached the hit again has read the answer.
+  hit?: { attackerId: string; struckId: string; swing: number; rolled?: number; read?: true };
 };
 
 // The choice a stop's answer stands on: the one picked, or the only one.
@@ -909,6 +911,16 @@ export function setPendingWatch(id: string, watch: WatchStop): PendingRoll | nul
   ensureParkColumn();
   const result = getDatabase().prepare(`UPDATE pending_rolls SET watch_json = ? WHERE id = ? AND status = 'pending'`).run(JSON.stringify(watch), id);
   return result.changes > 0 ? getPendingRoll(id) : null;
+}
+
+// The run that reached a stop's hit again has read its answer
+// (reaction-at-hit.ts), so no later attack of the turn reads it too. Written in
+// the run's own transaction: a run rolled back leaves the answer to read.
+export function markHitAnswerRead(id: string) {
+  const pending = getPendingRoll(id);
+  if (pending?.watch?.hit) {
+    getDatabase().prepare(`UPDATE pending_rolls SET watch_json = ? WHERE id = ?`).run(JSON.stringify({ ...pending.watch, hit: { ...pending.watch.hit, read: true } }), id);
+  }
 }
 
 // The watcher's answer closes the stop: no roll is written against it, and the

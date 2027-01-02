@@ -1,6 +1,7 @@
 import { listLocations } from "@/lib/db/locations";
 import { getOverworld, setOverworldAnchor, setOverworldBackdrop } from "@/lib/db/overworld";
 import { getRealm, partyRealm } from "@/lib/db/realms";
+import { placeTree } from "@/lib/overworld/places";
 import { HOME_REALM } from "@/lib/realms/realm-logic";
 import { getWorldDoc, saveWorldDoc } from "@/lib/db/world-forge";
 import { imageSize } from "@/lib/image-format";
@@ -79,10 +80,26 @@ export const PICTURE_ONLY =
 const gridOf = (region: { width: number; height: number }): GridSize => ({ width: region.width, height: region.height });
 const sameCell = (a: Cell | null | undefined, b: Cell | null | undefined) => Boolean(a && b && a.x === b.x && a.y === b.y);
 
-// The places of one realm, by id, with their names.
-function placeNames(campaignId: string, realmId: string): Map<string, string> {
-  return new Map(listLocations(campaignId).filter((location) => (location.realmId ?? HOME_REALM) === realmId).map((location) => [location.id, location.name]));
+// The places of one realm that have a marker on its Region, by id, with
+// their names; and the parts of a bigger place, each with the name of the
+// place whose dot stands for it. The Region draws a part no marker of its
+// own (src/lib/overworld/places.ts), so there is nothing a pin could move: a
+// part was said to be placed, and never showed.
+function placesOf(campaignId: string, realmId: string): { names: Map<string, string>; parts: Map<string, { name: string; within: string }> } {
+  const places = listLocations(campaignId).filter((location) => (location.realmId ?? HOME_REALM) === realmId);
+  const tree = placeTree(places);
+  const byId = new Map(places.map((place) => [place.id, place.name]));
+  const names = new Map<string, string>();
+  const parts = new Map<string, { name: string; within: string }>();
+  for (const place of places) {
+    const top = tree.topOf(place.id);
+    if (top === place.id) names.set(place.id, place.name);
+    else parts.set(place.id, { name: place.name, within: byId.get(top) ?? "" });
+  }
+  return { names, parts };
 }
+
+const placeNames = (campaignId: string, realmId: string) => placesOf(campaignId, realmId).names;
 
 // A realm a route was asked for: absent means the home realm, which is all
 // a client from before realms knows; a realm the campaign does not have is
@@ -114,6 +131,10 @@ export type RegionBridge = {
   backdropIsMap: boolean;
   grid: GridSize;
   pins: Array<{ pinId: string; pin: string; locationId: string; name: string; anchor: Cell | null; expected: Cell; inStep: boolean }>;
+  // Bound pins whose place has no marker on this Region now, so nothing
+  // moves with them: a part of `within`, or ("") a place of another realm.
+  // The binding is kept for when the place stands on its own here again.
+  idle: Array<{ pinId: string; name: string; within: string }>;
   notes: string[];
 };
 
@@ -121,15 +142,19 @@ export function regionBridge(campaignId: string, realmId: string = HOME_REALM): 
   const doc = getWorldDoc(campaignId);
   const region = getOverworld(campaignId, realmId);
   const atlas = regionMapOf(doc, realmId);
-  const names = placeNames(campaignId, realmId);
+  const { names, parts } = placesOf(campaignId, realmId);
   const frame = frameOf(atlas);
+  const bound = boundPins(doc, realmId);
   return {
     realmId,
     map: atlas ? { id: atlas.id, name: atlas.name, image: atlas.image, frame } : null,
     backdropPath: region.backdropPath,
     backdropIsMap: Boolean(atlas?.image && atlas.image === region.backdropPath),
     grid: gridOf(region),
-    pins: boundPins(doc, realmId).flatMap((pin) => {
+    idle: bound
+      .filter((pin) => !names.has(placeIdOf(pin)))
+      .map((pin) => ({ pinId: pin.id, name: parts.get(placeIdOf(pin))?.name ?? pin.name, within: parts.get(placeIdOf(pin))?.within ?? "" })),
+    pins: bound.flatMap((pin) => {
       const locationId = placeIdOf(pin);
       if (!names.has(locationId)) return [];
       const expected = pinToRegion(frame, pin, gridOf(region)).cell;
@@ -280,15 +305,19 @@ export function placeInRegion(campaignId: string, pinIds: string[] | null, apply
     return { error: "No Atlas map stands over the Region yet. Use one as the Region backdrop first.", status: 409 };
   }
   const region = getOverworld(campaignId, realmId);
-  const names = placeNames(campaignId, realmId);
+  const { names, parts } = placesOf(campaignId, realmId);
   const elsewhere = new Set(listLocations(campaignId).map((location) => location.id));
   const frame = frameOf(atlas);
   const wanted = pinIds ? new Set(pinIds) : null;
   const skipped: PlacePlan["skipped"] = [];
-  for (const id of wanted ?? []) {
+  // A part is named whether it was asked for or not: "Place every pinned
+  // place" would otherwise leave it out without a word.
+  for (const id of wanted ?? doc.pins.filter((pin) => pin.mapId === atlas.id && parts.has(placeIdOf(pin))).map((pin) => pin.id)) {
     const pin = doc.pins.find((entry) => entry.id === id);
+    const part = pin && parts.get(placeIdOf(pin));
     if (!pin) skipped.push({ pinId: id, reason: "There is no such pin." });
     else if (pin.mapId !== atlas.id) skipped.push({ pinId: id, reason: `It is not on ${atlas.name}, the map over the Region.` });
+    else if (part) skipped.push({ pinId: id, reason: `${part.name} is part of ${part.within}, and the Region shows the two as one dot. Place ${part.within} instead, or make ${part.name} a place of its own on the Region map first.` });
     else if (!names.has(placeIdOf(pin))) skipped.push({ pinId: id, reason: elsewhere.has(placeIdOf(pin)) ? "It names a place in another realm." : "It does not name a place." });
   }
   const chosen = doc.pins.filter((pin) => pin.mapId === atlas.id && names.has(placeIdOf(pin)) && (!wanted || wanted.has(pin.id)));

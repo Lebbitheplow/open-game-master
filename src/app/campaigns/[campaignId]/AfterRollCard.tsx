@@ -9,7 +9,8 @@ import { pendingReason, rollKindLabel } from "@/lib/roll-labels";
 import { AFTER_ROLL_SECONDS } from "@/lib/dm/after-roll-logic";
 import { useT } from "@/lib/locale";
 import { textKey } from "@/lib/language/text-logic";
-import { afterRollRow } from "@/lib/dm/after-roll-table";
+import { afterRollRow, type AfterRollId } from "@/lib/dm/after-roll-table";
+import { compileLine } from "@/lib/i18n/line-patterns";
 
 const STEP_IN_AFTER_MS = 3 * 60 * 1000;
 
@@ -25,7 +26,37 @@ const WHAT_KEY: Record<string, string> = {
   roll: "roll",
 };
 
-function afterRollText(option: { id: string; label: string; note: string; by?: string }, t: ReturnType<typeof useT>) {
+// {what} as after-roll-table.ts fillWords writes it, and the word the reader's
+// rulebook has for it.
+const TABLE_WHAT: Record<string, string> = { save: "saving throw", check: "ability check", "attack roll": "attack roll", roll: "roll" };
+
+// The name before a bonus ends at its amount: an author's condition may hold
+// the words of another of these sentences.
+const SHAPES = { what: Object.keys(TABLE_WHAT).join("|"), source: "(?:(?!: \\+).)+", amount: "[^ ]*?" };
+
+// A row's own sentence, filled in by fillWords, read back to its template,
+// whose translation is the reader's. Words the row does not know (a card dealt
+// before an update) stay as they came.
+function fromRow(templates: readonly (string | undefined)[], said: string, t: ReturnType<typeof useT>): string {
+  for (const template of templates) {
+    const found = template ? compileLine(template, SHAPES).re.exec(said) : null;
+    if (!template || !found) continue;
+    const { what, ...words } = found.groups ?? {};
+    return t(template, { ...words, ...(what ? { what: t(TABLE_WHAT[what]) } : {}) });
+  }
+  return said;
+}
+
+// A homebrew bonus its author gave a condition (situational-bonus.ts): the
+// condition and the name are the author's words, shown as written.
+const SITUATIONAL_NOTES = [
+  "{source}: +{amount} to attack rolls when {when}. Take it only if that holds now.",
+  "{source}: +{amount} to damage when {when}. Take it only if that holds now.",
+  "{source}: +{amount} to saving throws when {when}. Take it only if that holds now.",
+  "{source}: +{amount} to ability checks when {when}. Take it only if that holds now.",
+];
+
+export function afterRollText(option: { id: string; label: string; note: string; by?: string }, t: ReturnType<typeof useT>) {
   const what = (raw: string | undefined) => {
     const k = textKey(raw ?? "") || "roll";
     return t(WHAT_KEY[k] ?? "roll");
@@ -79,8 +110,15 @@ function afterRollText(option: { id: string; label: string; note: string; by?: s
     }
     case "destructive_wrath":
       return { label: t("Destructive Wrath: maximum lightning and thunder"), note: t("Spend a use of Channel Divinity: this hit's lightning and thunder dice are dealt at their maximum instead of rolled.") };
-    default:
-      return { label: option.label, note: option.note };
+    case "situational":
+    case "situational_hit":
+      return { label: fromRow(["{when}? +{amount}"], option.label, t), note: fromRow(SITUATIONAL_NOTES, option.note, t) };
+    default: {
+      // The engine's own words on the English screen.
+      if (t.locale === "en") return { label: option.label, note: option.note };
+      const row = afterRollRow(option.id as AfterRollId);
+      return { label: fromRow([row?.label, row?.otherLabel], option.label, t), note: fromRow([row?.note, row?.otherNote], option.note, t) };
+    }
   }
 }
 

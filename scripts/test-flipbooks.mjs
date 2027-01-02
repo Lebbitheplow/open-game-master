@@ -5,6 +5,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { register } from "node:module";
+import sharp from "sharp";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
@@ -54,6 +55,28 @@ if (existsSync(manifestPath)) {
       assert.ok(sheet.frames > 0 && sheet.columns > 0 && sheet.frame > 0 && sheet.fps > 0, id);
     }
   });
+
+  // The board adds a sheet's light to the map, so light at the edge of a frame
+  // stands there as a lit square: a kill showed a pink box.
+  await (async () => {
+    for (const sheet of [...sheets.values()].filter((entry) => entry.family === "burst")) {
+      const { data, info } = await sharp(path.join(ROOT, "public", sheet.src)).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+      const light = (x, y) => Math.max(...data.subarray((y * info.width + x) * info.channels, (y * info.width + x) * info.channels + 3));
+      const mean = (points) => points.reduce((sum, [x, y]) => sum + light(x, y), 0) / points.length;
+      for (let index = 0; index < sheet.frames; index += 1) {
+        const left = (index % sheet.columns) * sheet.frame;
+        const top = Math.floor(index / sheet.columns) * sheet.frame;
+        const far = sheet.frame - 2;
+        const edge = Array.from({ length: sheet.frame }, (_, step) => [[left + step, top + 1], [left + step, top + far], [left + 1, top + step], [left + far, top + step]]).flat();
+        assert.ok(mean(edge) < 8, `${sheet.id} frame ${index} is lit at its edge`);
+        if (index === sheet.frames - 1) {
+          const middle = Array.from({ length: sheet.frame }, (_, step) => [left + step, top + sheet.frame / 2]);
+          assert.ok(mean(middle) < 8, `${sheet.id} is still lit when its clip ends`);
+        }
+      }
+    }
+    passed += 1;
+  })();
 
   test("the manifest lists no sheet whose file is gone", () => {
     assert.deepEqual([...sheets.values()].filter((s) => !existsSync(path.join(ROOT, "public", s.src))).map((s) => s.id), []);

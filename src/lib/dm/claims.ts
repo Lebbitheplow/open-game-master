@@ -41,6 +41,7 @@ import { namedPeople } from "@/lib/dm/story-moves-logic";
 import {
   checkClaims,
   claimKindsFor,
+  shortRefs,
   englishEndsTurn,
   englishKeepsTurn,
   englishOnlyDeclares,
@@ -54,6 +55,7 @@ import {
   type ReaderGate,
   type RitualReadingHint,
 } from "@/lib/dm/claims-logic";
+import { FAITH_KINDS, faithKindsFor, type FaithContext, type FaithKind } from "@/lib/dm/story-faith-logic";
 
 // The claims reader's rim: one utility-model call that reads a passage of
 // narration, in any language, into the claims src/lib/dm/claims-logic.ts
@@ -455,6 +457,8 @@ export async function readClaims(
     location?: string;
     // The party character the narration's "you" means (readMissedDeeds).
     you?: string;
+    // The checks and the questions the passage is held to (story-faith.ts).
+    faith?: FaithContext;
   },
 ): Promise<NarrationClaim[]> {
   if (!input.kinds.length || !input.text.trim()) {
@@ -496,16 +500,22 @@ export async function readClaims(
   const named = namedSpeakers(input.text, speakers);
   // A bond only of a passage that names someone tracked (issue 641).
   const bonds = input.kinds.includes("bond") ? bondRefs(campaign, input.sheets, input.text, input.words ?? [], Boolean(input.outcomes.liveFight)) : null;
+  const faithAsked = faithKindsFor(input.faith);
   const kinds = input.kinds.filter(
-    (kind) => (kind !== "speaker" || named.size > 0 || hasQuotedLine(input.text)) && (kind !== "bond" || bonds !== null) && (kind !== "arrived" || Boolean(input.location)),
+    (kind) =>
+      (kind !== "speaker" || named.size > 0 || hasQuotedLine(input.text)) &&
+      (kind !== "bond" || bonds !== null) &&
+      (kind !== "arrived" || Boolean(input.location)) &&
+      (!(FAITH_KINDS as readonly string[]).includes(kind) || faithAsked.includes(kind as FaithKind)),
   );
   if (!kinds.length) {
     return [];
   }
+  const refs = shortRefs(party.keys(), named.keys());
   const reading = [
     {
       role: "system" as const,
-      content: readerSystem(SKILL_IDS, kinds.includes("speaker"), kinds.length > 1, bonds?.mode ?? null, kinds.includes("settled"), kinds.includes("arrived"), kinds.includes("elapsed")),
+      content: readerSystem(SKILL_IDS, kinds.includes("speaker"), kinds.length > 1, bonds?.mode ?? null, kinds.includes("settled"), kinds.includes("arrived"), kinds.includes("elapsed"), faithAsked.filter((kind) => kinds.includes(kind))),
     },
     {
       role: "user" as const,
@@ -513,17 +523,18 @@ export async function readClaims(
         kinds,
         {
           creatures: [...targets].map(([ref, display]) => ({ ref, display })),
-          party: [...party].map(([ref, name]) => ({ ref, name })),
-          speakers: [...named].map(([ref, speaker]) => ({ ref, name: speaker.name, aliases: speaker.aliases })),
+          party: [...party].map(([id, name]) => ({ ref: refs.of(id), name })),
+          speakers: [...named].map(([id, speaker]) => ({ ref: refs.of(id), name: speaker.name, aliases: speaker.aliases })),
           spent,
           people: bonds ? [...bonds.people].map(([ref, name]) => ({ ref, name })) : [],
           location: input.location,
-          ...(input.you && party.has(input.you) ? { you: { ref: input.you, name: party.get(input.you) as string } } : {}),
+          ...(input.faith ? { checks: input.faith.checks, questions: input.faith.questions, before: input.faith.before } : {}),
+          ...(input.you && party.has(input.you) ? { you: { ref: refs.of(input.you), name: party.get(input.you) as string } } : {}),
         },
         input.text,
         input.heading,
         bonds?.words ?? "",
-        input.ritual,
+        input.ritual ? { ...input.ritual, casterId: refs.of(input.ritual.casterId) } : undefined,
       ),
     },
   ];
@@ -568,7 +579,7 @@ export async function readClaims(
     input.onUnread?.();
     return [];
   }
-  const claims = checkClaims(raw, {
+  const claims = checkClaims(refs.expand(raw), {
     kinds,
     text: input.text,
     attackRefs: new Set(input.outcomes.attacks.keys()),
@@ -582,6 +593,7 @@ export async function readClaims(
     speakers: named,
     ...(bonds ? { companions: bonds.companions, people: bonds.people, words: input.words ?? [] } : {}),
     ...(input.location ? { location: input.location } : {}),
+    ...(input.faith ? { faith: input.faith } : {}),
   });
   if (process.env.DM_DEBUG) {
     console.log(`[dm-debug] claims ${input.label}: asked ${kinds.join(",")}; ${JSON.stringify(claims)}`);
@@ -641,6 +653,7 @@ export async function readReply(
     arrival?: string;
     clock?: boolean;
     hours?: boolean;
+    faith?: FaithContext;
   },
 ): Promise<PartRead & { outcomes: ResolvedOutcomes }> {
   const outcomes = guardOutcomes(turn.conversation, liveStateFor(campaign.id), campaign.gameSettings.tableLanguage);
@@ -658,6 +671,7 @@ export async function readReply(
     arrival: !state.inEncounter && Boolean(state.arrival),
     clock: !state.inEncounter && Boolean(state.clock),
     hours: !state.inEncounter && Boolean(state.hours),
+    faith: !state.inEncounter && Boolean(state.faith),
   });
   let unread = false;
   const claims = await readClaims(campaign, {
@@ -672,6 +686,7 @@ export async function readReply(
     onUnread: () => {
       unread = true;
     },
+    ...(state.faith ? { faith: state.faith } : {}),
     ...(kinds.includes("bond") ? { words: exchangeWords(campaign.id, sheets, turn.createdAt) } : {}),
   });
   // The wide read can miss an otherwise explicit hit in a busy exchange.

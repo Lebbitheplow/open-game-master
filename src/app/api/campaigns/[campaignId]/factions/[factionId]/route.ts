@@ -81,6 +81,7 @@ export async function PATCH(
     ...(raw.ranks ? { ranks: raw.ranks } : {}),
     ...(raw.values ? { values: raw.values } : {}),
     ...(raw.hidden !== undefined ? { hidden: raw.hidden } : {}),
+    ...(raw.reach !== undefined ? { reach: raw.reach } : {}),
   });
   if (updated && found.faction.hidden && !updated.hidden && found.campaign.kind !== "workshop") {
     factionsShown(campaignId, [updated]);

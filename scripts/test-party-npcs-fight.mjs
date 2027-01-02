@@ -4,7 +4,7 @@
 // prisoners stood around the fire: they shouted orders, nobody could strike
 // them, and none of them took a turn.
 import assert from "node:assert/strict";
-import { openWorld } from "./lib/enforce-world.mjs";
+import { clearDice, dice, openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 
 const { test, finish } = suite("test-party-npcs-fight");
@@ -63,6 +63,7 @@ await test("what the fight did to an ally is what their record says after it", (
   assert.equal(logic.stateAfterFight(up, { status: "dead", currentHp: 0 }).condition, "dead");
   assert.equal(logic.stateAfterFight(up, { status: "alive", currentHp: 0 }).condition, "unconscious");
   assert.equal(logic.stateAfterFight(up, { status: "alive", currentHp: 4 }), up);
+  assert.equal(logic.stateAfterFight({ ...up, condition: "unconscious" }, { status: "alive", currentHp: 4 }).condition, "up", "healed in the fight");
 });
 
 await test("the NPCs who travel with the party open a fight beside the heroes, not on a spawn spot across the board", async () => {
@@ -128,8 +129,17 @@ await test("a turn of the captain's nobody played is a plain attack on the wolf;
   const rows = encounters.listEnemies(fight.id);
   const mara = rows.find((row) => row.displayName === "Capitana Mara");
   // Arc run 2026-12-28: three allies held back in every round of every fight.
+  // Side by side with the wolf: the board is drawn from the fight's own id,
+  // and on some a wall hides the wolf from anywhere she can walk to this turn.
+  const tokenOf = (row) => listTokens(getBattleMapForEncounter(fight.id).id).find((token) => token.refId === row.id);
+  moveToken(tokenOf(mara).id, 8, 8, 0);
+  moveToken(tokenOf(rows.find((row) => row.slug === "wolf")).id, 9, 8, 0);
   const sheets = world.sheets();
+  // Her d20: a miss, so the wolf is alive for the next case. A hard enough
+  // hit kills it and the fight is over.
+  dice(2);
   onPersonsTurn(world.campaign(), (turn) => tools.autoActSkippedEnemies(world.campaign(), turn, world.encounter(), [mara.id], sheets, new Map(sheets.map((sheet) => [sheet.id, sheet]))));
+  assert.equal(clearDice(), 0, "her attack took the die");
   const { listRecentMessages } = await import("../src/lib/db/messages.ts");
   const note = listRecentMessages(world.campaignId, 5).map((message) => message.content).find((content) => /resolve automatically/.test(content)) ?? "";
   assert.match(note, /Capitana Mara attacks Wolf with /, note);
@@ -314,7 +324,7 @@ await test("issue 1544: captives handed to a watch nobody tracks are at neither 
     const live = encounters.getActiveEncounter(world.campaignId);
     const dace = rows.find((row) => row.displayName === "Dace");
     const pell = rows.find((row) => row.displayName === "Pell");
-    assert.ok(live.order.some((entry) => entry.enemyId === dace.id), "one senseless with the party keeps a place in the order");
+    assert.ok(!live.order.some((entry) => [dace.id, pell.id].includes(entry.enemyId)), "one bound or senseless with the party has no place in the order (issue 1786)");
     assert.ok(dace.conditions.includes("unconscious") && dace.currentHp === 0);
     // Two rounds walk past the two who cannot act: each is said once.
     const sheets = world.sheets();
@@ -367,7 +377,9 @@ await test("a friend the scene has beside the party has a token on its side; one
   assert.match(started.result.alliesNote, /Mother Quill keeps out of the fighting until you play them/, started.result.alliesNote);
   assert.match(started.result.alliesNote, /Sergeant Bly takes part|and Sergeant Bly take part|Sergeant Bly and .* take part/, started.result.alliesNote);
   // She is no fighter: owed no turn, and nobody is woken for one.
-  assert.deepEqual(fight.legendary.aside, [row("Mother Quill").id]);
+  assert.ok(fight.legendary.aside.includes(row("Mother Quill").id));
+  assert.ok(!fight.legendary.helpless?.includes(row("Mother Quill").id));
+  assert.ok(!fight.order.some((entry) => entry.enemyId === row("Mother Quill").id), "nor a place in the order she never uses");
   const { holdForEnemies } = await import("../src/lib/dm/enemies-due.ts");
   assert.deepEqual(holdForEnemies(world.campaign(), world.encounter(), [row("Mother Quill").id]), []);
   // Nor does the wolf the server plays go for her, close as she is, while a
@@ -375,7 +387,9 @@ await test("a friend the scene has beside the party has a token on its side; one
   const { rankFoes } = await import("../src/lib/dm/wits-turn.ts");
   const { standingOn } = await import("../src/lib/dm/combatant.ts");
   const ranked = rankFoes(world.campaign(), world.encounter(), row("Wolf"), standingOn(world.campaignId, world.encounter(), "party")).map((aim) => aim.id);
-  assert.equal(ranked.at(-1), row("Mother Quill").id, "she is the last it would go for");
+  // Behind everyone who fights: only those with no turn at all share the end.
+  const outOfIt = new Set(world.encounter().legendary.aside);
+  assert.ok(ranked.slice(ranked.indexOf(row("Mother Quill").id)).every((id) => outOfIt.has(id)), "nobody who fights is ranked after her");
   assert.ok(ranked.length > 1);
   // Until the GM has her strike: from then on she takes her turns.
   const tokenOf = (name) => listTokens(getBattleMapForEncounter(fight.id).id).find((token) => token.refId === row(name).id);
@@ -383,8 +397,73 @@ await test("a friend the scene has beside the party has a token on its side; one
   moveToken(tokenOf("Wolf").id, 9, 8, 0);
   const struck = await world.invoke("enemy_attack", { enemyId: row("Mother Quill").id, targetCharacterId: row("Wolf").id });
   assert.ok(struck.ok, JSON.stringify(struck));
-  assert.equal(world.encounter().legendary.aside, undefined);
+  assert.ok(!world.encounter().legendary.aside?.includes(row("Mother Quill").id));
+  assert.ok(world.encounter().order.some((entry) => entry.enemyId === row("Mother Quill").id), "she takes her place in the order with it");
   encounters.patchEnemyHp(row("Wolf").id, 0, "dead");
+  assert.ok((await world.invoke("end_encounter", { outcome: "victory" })).ok);
+});
+
+// Issue 1786: a bound prisoner held a place in the order, "lost their turn"
+// round after round, and was the nearest and the weakest mark on the board.
+await test("issue 1786: a bound prisoner is on the board with no turn, no foe goes for them, and the table is told why; cut loose, they take their place", async () => {
+  const { listRecentMessages } = await import("../src/lib/db/messages.ts");
+  const { rankFoes } = await import("../src/lib/dm/wits-turn.ts");
+  assert.ok((await world.invoke("move_party", { name: "The Old Mill" })).ok);
+  upsertNpc({ campaignId: world.campaignId, name: "Rugo", location: "The Old Mill" });
+  assert.ok(state({ name: "Rugo", custody: "captive", heldBy: "Brakk", restraint: "bound", withParty: true }).ok);
+  const started = await world.invoke("start_encounter", { enemies: [{ monster: "wolf" }], summary: "A wolf at the mill" });
+  assert.ok(started.ok, JSON.stringify(started));
+  assert.match(started.result.alliesNote, /Rugo \(bound\)/);
+  assert.match(started.result.alliesNote, /only when the story gives that foe a reason/);
+  if (!world.encounter().orderReady) {
+    await world.rollInitiative?.();
+  }
+  const row = (name) => encounters.listEnemies(world.encounter().id).find((each) => each.displayName === name);
+  const seated = (name) => world.encounter().order.some((entry) => entry.enemyId === row(name).id);
+  assert.ok(!seated("Rugo"), "no place in the order");
+  assert.ok(listTokens(getBattleMapForEncounter(world.encounter().id).id).some((token) => token.refId === row("Rugo").id), "and still on the board");
+  const said = () => listRecentMessages(world.campaignId, 40).map((message) => message.content).join("\n");
+  assert.match(said(), /Rugo is bound and takes no turns\./, "the table reads why");
+  // The nearest and the most hurt, and still the last a foe would go for.
+  const tokenOf = (id) => listTokens(getBattleMapForEncounter(world.encounter().id).id).find((token) => token.refId === id);
+  moveToken(tokenOf(row("Rugo").id).id, 8, 8, 0);
+  moveToken(tokenOf(row("Wolf").id).id, 9, 8, 0);
+  encounters.patchEnemyHp(row("Rugo").id, 1, "alive");
+  const ranked = rankFoes(world.campaign(), world.encounter(), row("Wolf"), standingOn(world.campaignId, world.encounter(), "party")).map((aim) => aim.id);
+  assert.ok(ranked.indexOf(row("Rugo").id) > ranked.indexOf(brakk.id), "the wolf goes for the one who fights");
+  // Reinforcements are weighed against the party, not against who stands with it.
+  const freed = state({ name: "Rugo", custody: "free", withParty: true });
+  assert.match(freed.note, /takes a place in the order/, freed.note);
+  assert.ok(seated("Rugo") && !row("Rugo").conditions.includes("restrained"), JSON.stringify(row("Rugo").conditions));
+  const tied = state({ name: "Rugo", custody: "captive", heldBy: "Brakk", restraint: "bound" });
+  assert.match(tied.note, /no turn and no place in the order/, tied.note);
+  assert.ok(!seated("Rugo") && row("Rugo").conditions.includes("incapacitated"));
+  // Cut loose on the board alone (a condition taken off), and the record says
+  // so after the fight.
+  encounters.patchEnemyConditions(row("Rugo").id, []);
+  encounters.patchEnemyHp(row("Wolf").id, 0, "dead");
+  assert.ok((await world.invoke("end_encounter", { outcome: "victory" })).ok);
+  assert.equal(getNpcByName(world.campaignId, "Rugo").state.restraint, "none", "no longer bound after the fight");
+});
+
+// Beside 1786: the party's own people were counted among the foes when
+// reinforcements were weighed.
+await test("issue 1786: allies are weighed as nobody's foes when reinforcements come", async () => {
+  assert.ok((await world.invoke("move_party", { name: "The Pass" })).ok);
+  for (const name of ["Vesh", "Orla", "Tamm", "Ruk"]) {
+    upsertNpc({ campaignId: world.campaignId, name, location: "The Pass" });
+    assert.ok(state({ name, withParty: true }).ok);
+  }
+  const started = await world.invoke("start_encounter", { enemies: [{ monster: "rat" }], summary: "Rats" });
+  assert.ok(started.ok, JSON.stringify(started));
+  const rows = () => encounters.listEnemies(world.encounter().id);
+  const allies = rows().filter((row) => world.encounter().sides[row.id] === "party");
+  assert.ok(allies.length >= 4, `${allies.length} allies`);
+  const more = await world.invoke("add_enemies", { enemies: [{ monster: "rat" }] });
+  assert.ok(more.ok, `one more rat beside one rat: ${JSON.stringify(more)}`);
+  for (const row of rows().filter((each) => !allies.some((ally) => ally.id === each.id))) {
+    encounters.patchEnemyHp(row.id, 0, "dead");
+  }
   assert.ok((await world.invoke("end_encounter", { outcome: "victory" })).ok);
 });
 

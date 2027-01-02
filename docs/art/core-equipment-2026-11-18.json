@@ -5,19 +5,21 @@
       "id": "gear-abacus",
       "label": "Abacus",
       "source": "Built-in image_gen",
-      "subjectBasis": "Original illustration of ordinary equipment or a natural animal; no outside image reference.",
-      "sourceSha256": "397edc487fd3ccbb4dad9b166bbe92c27dffe8ccc54dd8dbd76fd210c4d97637",
-      "prompt": "Use case: stylized-concept. Create ONE premium painted medieval RPG inventory icon: an ABACUS, a compact rectangular honey-oak counting frame with five parallel rods, chunky ivory and russet wooden beads grouped unevenly, brass corner fittings. Front three-quarter view, the complete standalone object. Match a cohesive sculptural hand-painted RPG equipment collection: warm ivory highlights, natural rich brown leather where appropriate, honey wood and restrained aged brass, convincing construction, clean broad silhouette readable at 32px. Square canvas, TRUE TRANSPARENT background. Center the entire object within a circle occupying 82% of the canvas. No painted circle, border, text, numbers, glow, fog, backdrop, external shadow, character or hands. Do not crop any part.",
+      "subjectBasis": "Redrawn from the previous inventory painting.",
+      "sourceSha256": "9249d0245a886c7ae6a4207068cc67bbe85c89715c710021bf36f0ae74e89536",
+      "prompt": "Edit the provided inventory painting to create a single corrected, high-quality transparent RPG game item illustration. The item must be isolated on TRUE transparent alpha, ample clear margins, whole silhouette fully visible. NO floor, no cast shadow, no glow outside the object, no background, text, logo, labels or border. Center it in the frame, fill most of the canvas. Match the original set: richly hand-painted realistic materials, soft warm light from upper left, deep umber occlusion, luminous worn metal edges, subtle visible brushwork, medium contrast, no black ink outline, no photorealism. Bold, simplified, readable at tiny scale. Correct the counting frame with exact arithmetic. Front view, absolutely square upright wooden frame with corner brass caps, EXACTLY FOUR parallel horizontal brass wire rods with generous vertical spacing. EVERY row must have exactly FIVE chunky beads, left group of TWO red beads, gap with bare wire, right group of THREE ivory beads. FOUR identical rows of two red plus three ivory each. Repeat same positions aligned in vertical columns. No extra bead, no varying the pattern, no extra rod. Make the beads large, carved warm polished wood. Square canvas.",
       "export": {
         "src": "/assets/icons/inventory/gear-abacus.webp",
-        "sha256": "5dac866e2fb56e0333b28a30989b06a35280bfa00ea32fe8b33499faec62a8f9",
-        "bytes": 17872,
+        "sha256": "4930a92b53356a289976fc9ea1a9ed35d89c3cf3603027aafea01cfb8b1ab282",
+        "bytes": 18026,
         "width": 256,
         "height": 256,
-        "previousSha256": "439c071a3a1d3bcad0bf57ee9922a293079929869e8cba6a7a116780555d5c97",
-        "previousBytes": 28924
+        "previousSha256": "5dac866e2fb56e0333b28a30989b06a35280bfa00ea32fe8b33499faec62a8f9",
+        "previousBytes": 17872
       },
-      "scale": 0.8497
+      "scale": 0.9361,
+      "previousSha256": "5dac866e2fb56e0333b28a30989b06a35280bfa00ea32fe8b33499faec62a8f9",
+      "rotationDegrees": 0
     },
     {
       "id": "gear-alchemists-supplies",
@@ -131,19 +133,21 @@
       "id": "gear-bell",
       "label": "Bell",
       "source": "Built-in image_gen",
-      "subjectBasis": "Original illustration of ordinary equipment or a natural animal; no outside image reference.",
-      "sourceSha256": "511f31f7a22505f82fc5d936015d6d4a5a0ab488a82c436c6494745b7e282c8f",
-      "prompt": "Use case: stylized-concept. ONE premium hand-painted medieval RPG inventory asset. Warm ivory highlights, rich natural browns, honey wood and restrained aged brass where appropriate, tactile believable materials, sculptural brushwork and clean broad silhouettes readable at 32px. Square canvas with TRUE TRANSPARENT alpha background. Center the COMPLETE object or compact kit within a circle occupying 82% of the canvas; generous clear margin, every part inside frame. No painted circle, border, label, text, numbers, glow, fog, backdrop, external shadow, hands or people. No unrelated decoration. Subject: A single brass handbell with flared mouth and short carved walnut handle, visible clapper. Tilted slightly to show its hollow bell.",
+      "subjectBasis": "Redrawn from the previous Bell inventory painting.",
+      "sourceSha256": "75f1fc0f21a9511468686579f925d25da96b89f2d6c110646964289422dcfad0",
+      "prompt": "Edit the single supplied game inventory painting. Make a beautiful faithful production replacement. IMPORTANT change its pose to exactly UPRIGHT, centered, long axis VERTICAL like a precise front elevation, top at 12 o'clock, bottom at 6 o'clock. It will be rotated later. Paint this as one single isolated item with clean transparent alpha, fully in frame, tall portrait, generous detail, modest clear margins, use nearly the whole height. Preserve the original identity, proportions, colors, materials and the OGM fantasy painted realism style. Rich hand-rendered brushwork with carved edge highlights, soft warm upper left key light, deep umber ambient occlusion, chunky simple readable shapes and dark contours that read well at 32 pixels. No drawn outline, no external glow, no lighting effects outside the silhouette, no ground or drop shadow, no border, no words, no guide lines, no background. Antique polished warm brass hand bell. Replace the crooked pose with exact bilateral symmetry viewed slightly from below. Straight upright turned walnut handle with carved leaf relief and brass cap at top, two narrow brass ridges on gently flared body. Bell mouth at bottom is a perfect LEVEL horizontal ellipse showing its dark inside and a single round golden clapper hanging dead center. Align centers of handle, cap, bell, lip, clapper along one precise vertical line. Keep broad flared rim, warm soft golden highlights and dark aged bronze hollows.",
       "export": {
         "src": "/assets/icons/inventory/gear-bell.webp",
-        "sha256": "38da272dd3474a65b2f00d438d333ade0e17eebbf7f19cfab759a4251b019b82",
-        "bytes": 7056,
+        "sha256": "a86a5788e33e8d9de79a32730f924dce963e4ee5b3a5f3332780c4049af8b83c",
+        "bytes": 9868,
         "width": 256,
         "height": 256,
-        "previousSha256": "1109cbcaa979745617e223442dc8faf37d646415e5c4e313fcc27c60e956322f",
-        "previousBytes": 11104
+        "previousSha256": "38da272dd3474a65b2f00d438d333ade0e17eebbf7f19cfab759a4251b019b82",
+        "previousBytes": 7056
       },
-      "scale": 0.9105
+      "scale": 0.9349,
+      "previousSha256": "38da272dd3474a65b2f00d438d333ade0e17eebbf7f19cfab759a4251b019b82",
+      "rotationDegrees": 30
     },
     {
       "id": "gear-bit-and-bridle",
@@ -877,19 +881,21 @@
       "id": "gear-flute",
       "label": "Flute",
       "source": "Built-in image_gen",
-      "subjectBasis": "Original illustration of ordinary equipment or a natural animal; no outside image reference.",
-      "sourceSha256": "ecdcc1db8bd2964597e3156c0bead4efdf6c95452f8611cae51be1af24c20b56",
-      "prompt": "Use case: stylized-concept. ONE premium hand-painted medieval RPG inventory asset. Warm ivory highlights, rich natural browns, honey wood and restrained aged brass where appropriate, tactile believable materials, sculptural brushwork and clean broad silhouettes readable at 32px. Square canvas with TRUE TRANSPARENT alpha background. Center the COMPLETE object or compact kit within a circle occupying 82% of the canvas; generous clear margin, every part inside frame. No painted circle, border, label, text, numbers, glow, fog, backdrop, external shadow, hands or people. No unrelated decoration. Subject: One complete medieval transverse flute of dark polished wood with brass rings, visible finger holes, diagonal composition; no player.",
+      "subjectBasis": "Redrawn from the previous inventory painting.",
+      "sourceSha256": "ff74e7b48e8a7aec0c3d6693c84db55bdc406df938549b0b2c0d322c48caeb62",
+      "prompt": "Edit the provided inventory painting to create a single corrected, high-quality transparent RPG game item illustration. The item must be isolated on TRUE transparent alpha, ample clear margins, whole silhouette fully visible. NO floor, no cast shadow, no glow outside the object, no background, text, logo, labels or border. Center it in the frame, fill most of the canvas. Match the original set: richly hand-painted realistic materials, soft warm light from upper left, deep umber occlusion, luminous worn metal edges, subtle visible brushwork, medium contrast, no black ink outline, no photorealism. Bold, simplified, readable at tiny scale. Beautiful simple wooden transverse medieval flute, perfectly straight VERTICAL. A single polished warm reddish boxwood cylinder with THREE wide gleaming golden brass ferrules: one near each end and one between the sections. A single large embouchure hole near top and six round black finger holes lower down in a straight line. Slight three-quarter view showing the bottom opening. Bright continuous cream reflection along one side of the warm wood. Thicker than reference for readability. About eight times as long as wide. Tall portrait format.",
       "export": {
         "src": "/assets/icons/inventory/gear-flute.webp",
-        "sha256": "083366a0eae6f09aeb6ab02df63117e6b452f7035ac6153fea6558a41d976959",
-        "bytes": 5274,
+        "sha256": "2199a8a9c2dc9be18eaa20b85d11dfb7e9d8ff8dc01235c0efce16daee7cb089",
+        "bytes": 5708,
         "width": 256,
         "height": 256,
-        "previousSha256": "640a88a3927a41dc23fd1e16a70f73f0de59c2c395ab33ffd2809deac987aee6",
-        "previousBytes": 7956
+        "previousSha256": "083366a0eae6f09aeb6ab02df63117e6b452f7035ac6153fea6558a41d976959",
+        "previousBytes": 5274
       },
-      "scale": 0.8077
+      "scale": 0.9348,
+      "previousSha256": "083366a0eae6f09aeb6ab02df63117e6b452f7035ac6153fea6558a41d976959",
+      "rotationDegrees": 44
     },
     {
       "id": "gear-forgery-kit",

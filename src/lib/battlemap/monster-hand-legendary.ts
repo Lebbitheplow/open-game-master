@@ -1,7 +1,9 @@
 // The legendary and lair cards of the GM's monsters' hand (issue 685 audit,
 // 4.G), split from monster-hand.ts, which deals them. Pure.
 
+import { listedAbilityGlyph, monsterEffectGlyph } from "@/lib/battlemap/ability-glyphs";
 import { signed, type HandCard } from "@/lib/battlemap/hand-core";
+import { listedSpellGlyph } from "@/lib/battlemap/spell-glyph-table";
 import type { PublicLairOption, PublicLegendaryActions, PublicLegendaryOption, PublicLegendaryRoute } from "@/lib/dm/enemy-actions-view";
 import { monsterAttackIcon } from "@/lib/battlemap/attack-art";
 import { BASE, cardKey, saveWord, type MonsterHandEnemy } from "@/lib/battlemap/monster-hand-parts";
@@ -60,6 +62,7 @@ export function legendaryCard(enemy: MonsterHandEnemy, legendary: PublicLegendar
       roll: t("{bonus} to hit", { bonus: `${signed(attack.toHit)}` }),
       condition: attack.onHit ?? "",
       icon: monsterAttackIcon(enemy.name, attack.name, Boolean(attack.spellAttack)),
+      ...(attack.spellAttack ? { glyph: monsterEffectGlyph(attack.type, attack.onHit) } : {}),
       toHit: attack.toHit,
       damage: attack.damage || null,
       damageType: attack.type.split("/")[0] ?? "",
@@ -76,6 +79,7 @@ export function legendaryCard(enemy: MonsterHandEnemy, legendary: PublicLegendar
       dice: ability.damage ? `${ability.damage} ${ability.damageType ?? ""}`.trim() : (ability.condition ?? ""),
       roll: t("{ability} save DC {dc}", { ability: saveWord(ability.save), dc: ability.dc, context: "table.hand.monster.saveRoll" }),
       condition: ability.condition ?? "",
+      glyph: monsterEffectGlyph(ability.damageType, ability.condition, true),
       icon: { kind: "action", key: "cast" },
       toHit: null,
       damage: ability.damage ?? null,
@@ -85,12 +89,15 @@ export function legendaryCard(enemy: MonsterHandEnemy, legendary: PublicLegendar
       intent,
     };
   }
+  // Detect, Teleport or Heal Self says by its own name what it does.
+  const named = listedAbilityGlyph(option.name);
   return {
     ...shared,
     type: route?.spells ? "spell" : "feature",
     range: route?.square ? t("{feet} ft", { feet: route.square.feet }) : "",
     dice: "",
     roll: t("no roll", { context: "table.hand.roll.none" }),
+    glyph: named !== "unknown" ? named : route?.square ? "move" : route?.spells?.length === 1 ? listedSpellGlyph(route.spells[0]) : "utility",
     icon: { kind: "action", key: route?.square ? "dash" : "cast" },
     toHit: null,
     damage: null,
@@ -129,6 +136,7 @@ export function lairCard(enemy: MonsterHandEnemy, option: PublicLairOption, t: T
     description: option.line,
     resource: t("Initiative 20"),
     condition: save?.condition ?? "",
+    glyph: monsterEffectGlyph(save?.type, save?.condition, Boolean(save)),
     icon: { kind: "action", key: "cast" },
     target: save ? "enemy" : "none",
     toHit: null,

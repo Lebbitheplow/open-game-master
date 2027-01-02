@@ -267,7 +267,7 @@ export function GameSettingsPanel({
             {settings.dmMode === "human" ? ` · ${t("human GM")}` : settings.dmMode === "steered" ? ` · ${t("AI narrates, a person steers")}` : ""}
             {settings.dmMode !== "human" && settings.aiStorySetup ? ` · ${t("AI story setup", { context: "table.settings.read.storySetup" })}` : ""}
             {settings.dmMode !== "human"
-              ? ` · ${t("{length} campaign", { length: ({ "tip": t("How far the GM plans the story ahead (acts, bosses, side quests). Changing it mid-campaign applies when the next saga is planned; any length continues with a sequel saga if you play past the finale."), "short": t("Short", { context: "table.settings.length.short" }), "standard": t("Standard"), "epic": t("Epic") } as Record<string, string>)[settings.campaignLength] ?? String(settings.campaignLength) })}`
+              ? ` · ${t("{length} campaign", { length: ({ "tip": t("How long the main story is. Epic is one main quest in up to four parts, against one villain, that ends near level 20. A change mid-campaign applies when the next story is planned. After a finale you can keep playing, and a new story is written."), "short": t("Short", { context: "table.settings.length.short" }), "standard": t("Standard"), "epic": t("Epic") } as Record<string, string>)[settings.campaignLength] ?? String(settings.campaignLength) })}`
               : ""}
           </span>
           <span className="flex items-center gap-1.5">

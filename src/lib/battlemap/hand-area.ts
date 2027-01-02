@@ -253,6 +253,24 @@ export function pickHint(
   }
 }
 
+// The raised card's area as this board takes it. The GM's board never took a
+// spell's area from the Hand: they cast with the square they name. A move's
+// square is another matter, since its card does not go without one, and a GM
+// who plays a character of their own could not have played it at all.
+export function boardAimOf(area: HandArea | null | undefined, canDirect: boolean): HandArea | null {
+  return area && (!canDirect || area.move) ? area : null;
+}
+
+const ARROWS: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+
+// The square an arrow key steps to while the board waits for one, kept on
+// the board; null for any other key.
+export function arrowSquare(key: string, from: { x: number; y: number }, board: { width: number; height: number }): { x: number; y: number } | null {
+  const step = Object.hasOwn(ARROWS, key) ? ARROWS[key] : null;
+  const clamp = (value: number, size: number) => Math.min(Math.max(value, 0), size - 1);
+  return step && { x: clamp(from.x + step[0], board.width), y: clamp(from.y + step[1], board.height) };
+}
+
 // ---- the window events that carry a pick between screens ----
 //
 // The Hand announces its raised card on HAND_AIM_EVENT (hand-play.ts), now

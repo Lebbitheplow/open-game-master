@@ -27,6 +27,7 @@ import { captureBoundarySnapshot } from "@/lib/db/snapshots";
 import { indexChapter } from "@/lib/dm/memory-index";
 import { currentAct, sagaIndexOf } from "@/lib/dm/arc-logic";
 import { arcUpkeepSteps } from "@/lib/dm/arc";
+import { roomBesidePlay } from "@/lib/dm/turn-warmup";
 import { checkQuests } from "@/lib/dm/quest-check";
 import { arcTextTimeoutMs, utilityContextTokens } from "@/lib/model-client";
 import { estimateTokens } from "@/lib/dm/context-budget";
@@ -40,8 +41,8 @@ import {
   spanTokensFor,
   transcriptBudgetTokens,
 } from "@/lib/dm/chapter-summary-logic";
-import { kindOf, recordBlock, type StretchRecord } from "@/lib/dm/recap-record-logic";
-import { fightTold, stretchRecord, trueToRecord } from "@/lib/dm/recap-record";
+import { fightsIn, kindOf, recordBlock, type StretchRecord } from "@/lib/dm/recap-record-logic";
+import { fightTold, killsPutRight, stretchRecord, trueToRecord } from "@/lib/dm/recap-record";
 import { passageLines, playSince } from "@/lib/dm/story-evidence";
 import { stripMilestoneBlock } from "@/lib/dm/compaction";
 import { extractStoryText } from "@/lib/story-prompt";
@@ -144,7 +145,7 @@ async function writeChapterSummary(
       campaign.settings,
       [
         { role: "system", content: withLanguage(SPAN_SYSTEM, language) },
-        { role: "user", content: span.join("\n\n") },
+        { role: "user", content: [recordBlock({ fights: fightsIn(span.join("\n"), record.fights, language), met: [], deeds: [] }), span.join("\n\n")].filter(Boolean).join("\n\n") },
       ],
       { timeoutMs: arcTextTimeoutMs(), thinking: false, maxOutputTokens: SPAN_REPLY_TOKENS, meta: { task: "chapter_span" } },
     );
@@ -179,10 +180,13 @@ async function writeChapterSummary(
     const passages = passageLines(foes, told.filter((line) => line.who === "GM"), campaign, { passageChars: 500, totalChars: 5_000, perStep: 4 });
     parsed.summary = await trueToRecord(campaign, parsed.summary, {
       owed: record.fights,
+      fights: record.fights,
       sources: [context, ...told.map((line) => line.content), ...play.lines, ...listSheets(campaignId).map((sheet) => sheet.name)].join("\n"),
       passages: passages.length ? `Passages of the play:\n${passages.join("\n")}` : "",
     });
   }
+  const falls = record.fights.flatMap((fight) => fight.falls);
+  parsed.highlights = parsed.highlights.map((line) => killsPutRight(campaign, line, falls));
   return { reply, parsed };
 }
 
@@ -413,12 +417,18 @@ function planFor(campaignId: string, owed: { chapter: Chapter; upkeep: "summary"
       }
     });
   }
-  steps.push(...arcUpkeepSteps(campaignId, closed, { endAnnounced: endsAct, since: chapter.createdAt }));
   // The quest log follows the story: steps the chapter finished are ticked
-  // and a job the party took on is written down (quest-check.ts).
-  steps.push(async () => {
+  // and a job the party took on is written down (quest-check.ts). Beside the
+  // arc's own work where the model server has the room, after it otherwise.
+  const quests = async () => {
     await checkQuests(campaignId, closed);
-  });
+  };
+  const settings = getCampaignById(campaignId)?.settings;
+  const room = Boolean(settings && roomBesidePlay(settings));
+  steps.push(...arcUpkeepSteps(campaignId, closed, { endAnnounced: endsAct, since: chapter.createdAt, ...(room ? { beside: quests } : {}) }));
+  if (!room) {
+    steps.push(quests);
+  }
   steps.push(async () => {
     seals.delete(chapter.id);
     finishUpkeep(campaignId, closed, endsAct);

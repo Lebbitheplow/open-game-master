@@ -34,6 +34,8 @@ import { magicItemBonus, rowName } from "@/lib/srd/item-row";
 import { contentName } from "@/lib/content/names";
 import { isCantripName } from "@/lib/srd/spell-lists";
 import { spellStyleFor } from "@/lib/srd/spell-prep";
+import { ritualBooksOf } from "@/lib/srd/ritual-book";
+import { tileRitual } from "@/components/sheet/SpellBook";
 import { priceText } from "@/lib/srd/currency";
 import ExtraFeatEditor from "@/app/characters/builder/ExtraFeatEditor";
 import MultiContentPicker from "@/app/characters/builder/MultiContentPicker";
@@ -98,6 +100,10 @@ export function LeadEditDialog({
   // dialog never offers a cleric a "known" list or a bard a "prepared" one.
   // Anything already on the sheet stays editable whatever the class says.
   const style = spellStyleFor(sheet.class);
+  // Another class's book holds rituals only, from any list or the feat's own
+  // (src/lib/srd/ritual-book.ts).
+  const ritualBook = style !== "spellbook";
+  const ritualBooks = ritualBook ? ritualBooksOf(sheet) : [];
   // The list and the level the pickers search: the class's own list (the
   // wizard's for a third caster) up to the highest slot the sheet stores.
   const listClass = spellListOf(sheet);
@@ -561,9 +567,9 @@ export function LeadEditDialog({
                 />
               </div>
               ) : null}
-              {style === "spellbook" || spellbook.length ? (
+              {style === "spellbook" || spellbook.length || ritualBooks.length ? (
                 <div className="space-y-1">
-                  <span className="eyebrow text-[10px] text-amber-400/80">{t("Spellbook")}</span>
+                  <span className="eyebrow text-[10px] text-amber-400/80">{ritualBook ? t("Ritual book") : t("Spellbook")}</span>
                   <ChipList
                     values={spellbook}
                     labelFor={spellLabel}
@@ -574,8 +580,9 @@ export function LeadEditDialog({
                   />
                   <MultiContentPicker
                     kind="spells"
-                    extraParams={{ class: listClass, level: topLevel }}
-                    placeholder={t("Search spells to write in the spellbook")}
+                    extraParams={ritualBook ? { ...(ritualBooks.length === 1 && ritualBooks[0].list ? { class: ritualBooks[0].list } : {}), level: String(Math.max(1, ...ritualBooks.map((book) => book.maxLevel))) } : { class: listClass, level: topLevel }}
+                    hide={ritualBook ? (entry) => !tileRitual(entry) : undefined}
+                    placeholder={ritualBook ? t("Search rituals to write in the ritual book") : t("Search spells to write in the spellbook")}
                     selectedNames={spellbook}
                     onAdd={(entries) => {
                       addCantrips(entries);

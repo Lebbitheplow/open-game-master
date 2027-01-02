@@ -25,7 +25,7 @@
 //   - a French table's card reads in French, a Spanish and a German one in
 //     theirs. A spell and an item read by their names in the reader's
 //     language where it has them ("Soins", "Potion de guérison"), a
-//     feature's name as written;
+//     feature too where it has one there, and as written where it has none;
 //   - dice a player rolled on a real table say so last, as before:
 //     "Potion of Healing on Tam (2d4+2) (physical)".
 //
@@ -318,7 +318,7 @@ async function enter(hero, faces) {
 
 // ---- dice said with what rolled them, and the dice after ----
 
-await test("Second Wind (use_resource): the d10 and the fighter's level is \"Second Wind (1d10+3)\", the feature and its dice, in the thirteenth version of the words, and reads the same at every table", async () => {
+await test("Second Wind (use_resource): the d10 and the fighter's level is \"Second Wind (1d10+3)\", the feature and its dice, in the thirteenth version of the words, which a French table reads \"Second souffle\"", async () => {
   reset([brakk]);
   const { made } = await rolled([4], () => spend(brakk, "Second Wind"));
   assert.equal(made.length, 1);
@@ -326,7 +326,7 @@ await test("Second Wind (use_resource): the d10 and the fighter's level is \"Sec
     before: "Second Wind (1d10+3)",
     parts: die({ say: "dice_after", from: feature("Second Wind"), dice: "1d10+3" }),
     sheet: brakk,
-    french: "Second Wind (1d10+3)",
+    french: "Second souffle (1d10+3)",
     spanish: "Second Wind (1d10+3)",
     german: "Second Wind (1d10+3)",
   });
@@ -585,7 +585,7 @@ await test("a maneuver's temporary hit points (use_resource Superiority Dice, ra
     before: "Rolf: Rally",
     parts: { die: { say: "plain", from: feature("Rally"), who: asSheet(rolf) }, worded: DICE_WORDS_VERSION },
     sheet: rolf,
-    french: "Rolf : Rally",
+    french: "Rolf : Ralliement",
     spanish: "Rolf: Rally",
     german: "Rolf: Rally",
   });
@@ -706,7 +706,7 @@ await test("a pool's temporary hit points for another (use_resource Inspiring Le
     before: "Inspiring Leader (temporary HP) on Tam (8)",
     parts: die({ say: "temporary_dice_on", from: feature("Inspiring Leader"), dice: "8" }, tam),
     sheet: lea,
-    french: "Inspiring Leader (PV temporaires) sur Tam (8)",
+    french: "Leader inspirant (PV temporaires) sur Tam (8)",
     spanish: "Inspiring Leader (PG temporales) sobre Tam (8)",
     german: "Inspiring Leader (temporäre TP) auf Tam (8)",
   });
@@ -829,9 +829,9 @@ await test("a garden's healing as a turn starts (use_resource Garden of Grief, t
     before: "Garden of Grief: Tam's hit points regained",
     parts: die({ say: "owner_regained", from: feature("Garden of Grief"), of: asSheet(tam) }),
     sheet: grav,
-    french: "Garden of Grief : points de vie récupérés par Tam",
-    spanish: "Garden of Grief: puntos de golpe recuperados por Tam",
-    german: "Garden of Grief: von Tam zurückgewonnene Trefferpunkte",
+    french: "Jardin du chagrin : points de vie récupérés par Tam",
+    spanish: "Jardín de la aflicción: puntos de golpe recuperados por Tam",
+    german: "Garten der Trauer: von Tam zurückgewonnene Trefferpunkte",
   });
 });
 

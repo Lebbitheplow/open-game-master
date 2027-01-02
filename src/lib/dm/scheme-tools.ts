@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { campaignSeats, type Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
-import { getNpcByName } from "@/lib/db/npcs";
+import { describedAs, getNpcByName } from "@/lib/db/npcs";
 import { listSheets } from "@/lib/db/sheets";
 import {
   getRelationship,
@@ -12,6 +12,8 @@ import {
 } from "@/lib/db/relationships";
 import type { Opponent } from "@/lib/dm/roll-gates";
 import { deliverWhisper } from "@/lib/dm/whispers";
+import { plannedPerson } from "@/lib/dm/social-tools";
+import { textKey } from "@/lib/language/text-logic";
 import { openToAdvanceNames, romanceSafetyBlock } from "@/lib/dm/advance-logic";
 import { NOTE_LIMIT_WORDS, parseToolArguments, relationshipNote } from "@/lib/dm/relationship-note";
 import { addMemory, demoteRomance, friendshipTier, TIER_LABEL } from "@/lib/dm/relationship-logic";
@@ -229,6 +231,20 @@ export function revealAct(campaign: Campaign, sheet: CharacterSheet, relationshi
 // answers instead.
 export function npcDeceiver(campaign: Campaign, rawName: string, sheets: CharacterSheet[]): Opponent | null {
   return trackedOpponent(campaign, rawName, sheets);
+}
+
+// Whether someone the story tracks has nothing on record to hide: no act
+// running toward anybody, and no secret aim of the plan's. Insight on them is
+// no contest (roll-gates.ts applyRollGates). False for a name nobody tracks,
+// of whom nothing is known.
+export function nothingHidden(campaign: Campaign, name: string): boolean {
+  const npc = getNpcByName(campaign.id, name);
+  const companion = npc ? null : listSheets(campaign.id).find((sheet) => sheet.isCompanion && textKey(sheet.name) === textKey(name));
+  if (!npc && !companion) {
+    return false;
+  }
+  const aim = npc ? plannedPerson(campaign, { name: npc.name, aliases: npc.aliases, described: describedAs(npc) })?.agenda : null;
+  return !aim?.trim() && !listRelationshipsForSubject(campaign.id, npc?.name ?? name).some((relationship) => actRunning(relationship.pretense));
 }
 
 // Who beat the act: every running act this NPC keeps up is seen through by

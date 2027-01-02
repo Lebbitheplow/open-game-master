@@ -25,26 +25,31 @@ import type { TableLanguage } from "../schemas/game-settings-options.ts";
 
 // One open step as the model is shown it: the number it answers with, and
 // the quest and objective it stands for.
-export type QuestStep = { questId: string; objectiveId: string; quest: string; text: string; pay?: string };
+// `since`: when the quest was made; what was told before is no answer to it.
+export type QuestStep = { questId: string; objectiveId: string; quest: string; text: string; since: string; pay?: string };
 
 // The open steps of the quests still in play, numbered in the order they are
 // listed. A quest with no step written is listed by its title, as its own
 // one step. Bounded: a log of forty quests is not read out whole.
 export const QUEST_CHECK_STEPS = 24;
 
-export function questSteps(quests: readonly Quest[]): QuestStep[] {
+// `sealed`: when the chapter that just closed did. The work behind a close
+// writes new quests and checks the log right after, and three of eleven were
+// closed by the very line that had just opened them (full campaign of
+// 2027-01-01): a quest made since then waits for the next close.
+export function questSteps(quests: readonly Quest[], sealed = ""): QuestStep[] {
   const steps: QuestStep[] = [];
   for (const quest of quests) {
-    if (quest.status !== "active") {
+    if (quest.status !== "active" || (sealed && quest.createdAt >= sealed)) {
       continue;
     }
     const pay = quest.reward?.copper ? { pay: rewardText(quest.reward) } : {};
     const open = quest.objectives.filter((objective) => !objective.done);
     if (!quest.objectives.length) {
-      steps.push({ questId: quest.id, objectiveId: "", quest: quest.title, text: quest.title, ...pay });
+      steps.push({ questId: quest.id, objectiveId: "", quest: quest.title, text: quest.title, since: quest.createdAt, ...pay });
     }
     for (const objective of open) {
-      steps.push({ questId: quest.id, objectiveId: objective.id, quest: quest.title, text: objective.text, ...pay });
+      steps.push({ questId: quest.id, objectiveId: objective.id, quest: quest.title, text: objective.text, since: quest.createdAt, ...pay });
     }
     if (steps.length >= QUEST_CHECK_STEPS) {
       break;
@@ -81,7 +86,7 @@ export type QuestCheck = {
 const TITLE_MAX = 120;
 const GOAL_MAX = 240;
 
-// The reply: {"done": [{"step", "quote"}], "taken": {"title", "goal", "pay"} | null,
+// The reply: {"done": [{"step", "quote", "answer"}], "taken": {"title", "goal", "pay"} | null,
 // "promised": [{"step", "pay"}]}.
 // Bare numbers are read as done with no words to show for it, which finishes
 // nothing (story-evidence-logic.ts). Anything else is nothing done and

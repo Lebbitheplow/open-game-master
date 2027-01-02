@@ -1,6 +1,7 @@
 "use client";
 
 import * as RadixTooltip from "@radix-ui/react-tooltip";
+import { TooltipRoot } from "@/components/ui/Tooltip";
 import { HandSuggestBadge, useSuggestionMark } from "@/app/campaigns/[campaignId]/HandSuggestMarks";
 import { memo, useId, useMemo } from "react";
 import type { CSSProperties } from "react";
@@ -9,9 +10,9 @@ import { cardArtwork } from "@/lib/battlemap/card-art";
 import type { HandCard, HandCardType, HandCost } from "@/lib/battlemap/hand";
 import { previewRows, type HandAim, type PreviewRow } from "@/lib/battlemap/hand-play";
 import { cardDisplayName, conditionWord } from "@/lib/battlemap/hand-display";
-import { castRefusalLine } from "@/lib/battlemap/cast-refusal-words";
+import { castRefusalLine } from "@/lib/i18n/line-readers";
 import { useLocale, useT } from "@/lib/locale";
-import { spellGlyphLabel, spellGlyphSrc, targetLines, type SpellGlyph } from "@/lib/battlemap/spell-glyph-logic";
+import { spellGlyphLabel, spellGlyphSrc, targetLines, type CardGlyph } from "@/lib/battlemap/spell-glyph-logic";
 import { WIELD_LABEL as SHEET_WIELD_LABEL } from "@/components/sheet/sheet-state";
 
 // One card of the Hand and the outcome preview that floats over it. Styles
@@ -74,9 +75,10 @@ export function typeTone(type: HandCardType): string {
   return TYPE_TONE[type];
 }
 
-function SpellGlyphArt({ glyph, words }: { glyph: SpellGlyph; words?: string }) {
+function SpellGlyphArt({ glyph, words }: { glyph: CardGlyph; words?: string }) {
   const lines = targetLines(words ?? "");
-  const longest = Math.max(0, ...lines.map((line) => line.length));
+  // A wide capital such as the W in Weapon needs two average letter widths.
+  const longest = Math.max(0, ...lines.map((line) => line.replace(/[WM]/g, "ww").length));
   return (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -215,8 +217,8 @@ function HandCardFaceInner({
       aria-pressed={card.type === "rider" ? attached : undefined}
       aria-label={
         card.disabled
-          ? t("{name}, {cost}. {reason}", { name: `${name}${card.wield ? `, ${WIELD_SPOKEN[card.wield]}` : ""}${spellAside(card)}`, cost, reason: castRefusalLine(card.disabled, t, locale) })
-          : t("{name}, {cost}", { name: `${name}${card.wield ? `, ${WIELD_SPOKEN[card.wield]}` : ""}${spellAside(card)}`, cost })
+          ? t("{name}, {cost}. {reason}", { name: `${name}${card.wield ? `, ${t(WIELD_SPOKEN[card.wield], { context: "table.hand.wield.spoken" })}` : ""}${spellAside(card)}`, cost, reason: castRefusalLine(card.disabled, t, locale) })
+          : t("{name}, {cost}", { name: `${name}${card.wield ? `, ${t(WIELD_SPOKEN[card.wield], { context: "table.hand.wield.spoken" })}` : ""}${spellAside(card)}`, cost })
       }
       onClick={() => onPick(card)}
     >
@@ -299,7 +301,7 @@ function HandCardFaceInner({
           its dim. Leaving the card is what closes it: with no content mounted
           there is nothing else to notice the pointer has gone. */}
       <RadixTooltip.Provider delayDuration={300}>
-        <RadixTooltip.Root disableHoverableContent>
+        <TooltipRoot disableHoverableContent>
           <RadixTooltip.Trigger asChild>{button}</RadixTooltip.Trigger>
           {card.disabled && !waiting ? (
             <RadixTooltip.Portal>
@@ -313,7 +315,7 @@ function HandCardFaceInner({
               </RadixTooltip.Content>
             </RadixTooltip.Portal>
           ) : null}
-        </RadixTooltip.Root>
+        </TooltipRoot>
       </RadixTooltip.Provider>
       {card.disabled && !waiting ? null : (
         <span className="hand-preview" aria-hidden="true">

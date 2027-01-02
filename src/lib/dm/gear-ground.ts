@@ -6,6 +6,7 @@ import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter, getEnemy, type Encounter } from "@/lib/db/encounters";
 import { getTokenByRef } from "@/lib/db/battle-maps";
+import { setEnemyKit } from "@/lib/db/enemy-form";
 import { getCurrentLocation } from "@/lib/db/locations";
 import { listRecentMessages } from "@/lib/db/messages";
 import { listRecentAudit } from "@/lib/db/sheet-audit";
@@ -23,6 +24,7 @@ import { tokenFootprint } from "@/lib/dm/board-reach";
 import type { TurnBudget } from "@/lib/dm/action-budget";
 import { hasFastHands } from "@/lib/dm/bonus-routes";
 import { canAct } from "@/lib/dm/can-act";
+import { withoutDropped } from "@/lib/dm/carried-logic";
 import { heldTurnRefusal } from "@/lib/dm/held-turn";
 import { resolveEnemyRef, unknownEnemyRef } from "@/lib/dm/enemy-damage";
 import { gearKindOf, holdIfFree, inHand, spendInteraction } from "@/lib/dm/gear-hands";
@@ -102,7 +104,16 @@ export function drop(
     item: handedOverRow(row, removal.removed, { from: sheet.id }),
     droppedBy: sheet.name,
   });
-  saveEquipment(campaign, turn, sheet, removal.equipment, "drop_item", { name: row.name, dropped: removal.removed }, reason || `Dropped ${row.name}`);
+  // The hand that held one is empty now, as after a throw (throwToGround): a
+  // second axe of the pair is drawn before it is used. Left "in hand", it
+  // kept a hero from her two-handed crossbow with nothing in her fists (arc
+  // run 2027-01-01).
+  const rest = lineNamed(removal.equipment, row.name);
+  const equipment =
+    kind === "weapon" && row.equipped === true && row.qty > removal.removed && rest >= 0
+      ? removal.equipment.map((item, at) => (at === rest ? { ...item, equipped: false } : item))
+      : removal.equipment;
+  saveEquipment(campaign, turn, sheet, equipment, "drop_item", { name: row.name, dropped: removal.removed }, reason || `Dropped ${row.name}`);
   if (map) {
     publishBattleMapUpdate(campaign.id);
   }
@@ -285,7 +296,22 @@ export function pickUp(
     budget = spent.budget;
     cost = spent.note ?? "";
   }
-  const taken = Math.min(qty, found.item.item.qty);
+  // The rest of what was asked for, from the same thing lying beside it: two
+  // axes dropped one at a time are two entries, and "both" took one and said
+  // it was done. In a fight, only from the square the hand is already at.
+  const more: Array<{ id: string; take: number }> = [];
+  let taken = Math.min(qty, found.item.item.qty);
+  for (const { item, apart } of candidates) {
+    if (taken >= qty) {
+      break;
+    }
+    const same = item.id !== found.item.id && item.ownerId === found.item.ownerId && textKey(item.item.name) === textKey(found.item.item.name);
+    if (same && (encounter ? apart !== null && apart <= 1 && item.x === found.item.x && item.y === found.item.y : true)) {
+      const take = Math.min(qty - taken, item.item.qty);
+      more.push({ id: item.id, take });
+      taken += take;
+    }
+  }
   const fresh = getSheetById(sheet.id) ?? sheet;
   // A row its owner let go of as they fell comes back still attuned
   // (fallen-gear.ts): letting go never ends an attunement; a hand-over does.
@@ -297,7 +323,10 @@ export function pickUp(
   if (tooHeavy) {
     return { ...tooHeavy, error: `${tooHeavy.error} It stays where it lies.` };
   }
-  takeFromDroppedItem(found.item.id, taken);
+  takeFromDroppedItem(found.item.id, taken - more.reduce((sum, entry) => sum + entry.take, 0));
+  for (const entry of more) {
+    takeFromDroppedItem(entry.id, entry.take);
+  }
   saveEquipment(campaign, turn, fresh, hold.equipment, "pick_up_item", { name: found.item.item.name, taken }, reason || `Picked up ${found.item.item.name}`);
   if (encounter && budget) {
     storeBudget(encounter, budget);
@@ -305,7 +334,7 @@ export function pickUp(
   publishBattleMapUpdate(campaign.id);
   return {
     ok: true,
-    applied: `${sheet.name} picks up ${taken > 1 ? `${taken} ` : ""}${found.item.item.name}${found.item.droppedBy && textKey(found.item.droppedBy) !== textKey(sheet.name) ? ` (dropped by ${found.item.droppedBy})` : ""}${hold.held ? "" : "; their hands are full, so it goes in the pack"}.`,
+    applied: `${sheet.name} picks up ${taken > 1 ? `${taken} ` : ""}${found.item.item.name}${found.item.droppedBy && textKey(found.item.droppedBy) !== textKey(sheet.name) ? ` (dropped by ${found.item.droppedBy})` : ""}${hold.held ? "" : "; their hands are full, so it goes in the pack"}.${taken < qty ? ` Only ${taken} lay there, not ${qty}.` : ""}`,
     ...(cost ? { cost } : {}),
   };
 }
@@ -356,13 +385,19 @@ export function enemyHandles(
     if (held) {
       moveDroppedItem(held.id, { mapId: map && token ? map.id : null, x: token?.x ?? null, y: token?.y ?? null, heldByEnemy: null });
     } else {
+      // Or a magic item it carries (carried-logic.ts, issue 1500): on the
+      // ground now, and not on it for the fight's end to tell again.
+      const own = withoutDropped(enemy.stats, itemName);
+      if (own) {
+        setEnemyKit(enemy.id, own.stats, enemy.displayName);
+      }
       insertDroppedItem({
         campaignId: campaign.id,
         mapId: map && token ? map.id : null,
         x: token?.x ?? null,
         y: token?.y ?? null,
         place: placeName(campaign.id),
-        item: { name: fitItemName(itemName), qty, ...facts },
+        item: own ? { name: fitItemName(own.item.name), qty: 1, ...(own.item.slug ? { slug: own.item.slug } : {}) } : { name: fitItemName(itemName), qty, ...facts },
         droppedBy: enemy.displayName,
       });
     }

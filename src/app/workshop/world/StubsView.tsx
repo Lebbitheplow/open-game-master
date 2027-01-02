@@ -54,7 +54,7 @@ export function StubsView({ api, world, onOpen }: { api: WorldApi; world: WorldS
     <div className="motion-pop mt-1.5 flex flex-wrap items-center gap-1">
       <span className="text-[11px] text-stone-500">{t("Write {name} as", { name })}</span>
       {doc.types.map((type) => (
-        <button key={type.id} type="button" onClick={() => write(name, type.id, stub)} className="rounded-md border px-1.5 py-0.5 text-[11px] motion-press" style={{ borderColor: tint(type.color, 0.45), color: type.color }}>
+        <button key={type.id} type="button" onClick={() => write(name, type.id, stub)} className="rounded-md border px-1.5 py-0.5 text-[11px] motion-press pointer-coarse:min-h-10 pointer-coarse:min-w-10" style={{ borderColor: tint(type.color, 0.45), color: type.color }}>
           {t(type.name)}
         </button>
       ))}
@@ -69,7 +69,7 @@ export function StubsView({ api, world, onOpen }: { api: WorldApi; world: WorldS
       <section className="flex flex-col gap-2" aria-label={t("Scan")}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="eyebrow text-[10px] text-amber-400/80">{t("Names with no entry")}</h3>
-          <KitButton tone="primary" className="shrink-0" onClick={scan} data-tour="world-scan">
+          <KitButton tone="primary" className="shrink-0 pointer-coarse:h-auto pointer-coarse:shrink pointer-coarse:whitespace-normal" onClick={scan} data-tour="world-scan">
             <ScanSearch className="size-3.5" /> {t("Read the world for them")}
           </KitButton>
         </div>
@@ -99,8 +99,8 @@ export function StubsView({ api, world, onOpen }: { api: WorldApi; world: WorldS
       <section className="flex flex-col gap-2" aria-label={t("To write")}>
         <h3 className="eyebrow text-[10px] text-amber-400/80">{t("To write ({count})", { count: open.length })}</h3>
         <form className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] gap-1.5" onSubmit={(event) => { event.preventDefault(); if (manual.name.trim()) { void keep([{ id: newId("stub"), name: manual.name.trim(), note: manual.note.trim(), source: "manual", status: "open" }]); setManual({ name: "", note: "" }); } }}>
-          <input className={cn(ui.input, "text-xs")} placeholder={t("Who built the wall?")} aria-label={t("A name or a question")} maxLength={120} value={manual.name} onChange={(event) => setManual({ ...manual, name: event.target.value })} />
-          <input className={cn(ui.input, "text-xs")} placeholder={t("Note (optional)")} aria-label={t("Note")} maxLength={400} value={manual.note} onChange={(event) => setManual({ ...manual, note: event.target.value })} />
+          <input className={cn(ui.input, "pk-tap text-xs")} placeholder={t("Who built the wall?")} aria-label={t("A name or a question")} maxLength={120} value={manual.name} onChange={(event) => setManual({ ...manual, name: event.target.value })} />
+          <input className={cn(ui.input, "pk-tap text-xs")} placeholder={t("Note (optional)")} aria-label={t("Note")} maxLength={400} value={manual.note} onChange={(event) => setManual({ ...manual, note: event.target.value })} />
           <KitButton tone="small" type="submit" disabled={!manual.name.trim()}><Plus className="size-3.5" /> {t("Jot")}</KitButton>
         </form>
         <ul className="flex flex-col gap-1.5">
@@ -111,7 +111,7 @@ export function StubsView({ api, world, onOpen }: { api: WorldApi; world: WorldS
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="text-sm text-stone-100">{stub.name}</span>
                   {done ? (
-                    <button type="button" onClick={() => onOpen(done.ref)} className="pk-chip motion-pop text-[11px] text-emerald-300">
+                    <button type="button" onClick={() => onOpen(done.ref)} className="pk-chip motion-pop text-[11px] text-emerald-300 pointer-coarse:min-h-10">
                       <Check className="size-3" /> {t("written")}
                     </button>
                   ) : null}
@@ -131,7 +131,7 @@ export function StubsView({ api, world, onOpen }: { api: WorldApi; world: WorldS
         </ul>
         {dismissed.length ? (
           <details className="text-xs text-stone-500">
-            <summary className="cursor-pointer">{t("{count} dismissed", { count: dismissed.length })}</summary>
+            <summary className="cursor-pointer pointer-coarse:py-3">{t("{count} dismissed", { count: dismissed.length })}</summary>
             <p className="mt-1">{dismissed.map((stub) => stub.name).join(", ")}</p>
             <KitButton tone="link" onClick={() => api.patch({ stubs: open })}>{t("Forget them all, so the scan may suggest them again")}</KitButton>
           </details>

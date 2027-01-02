@@ -140,9 +140,9 @@ await test("a magic weapon's riders, spells, checks and curse ride on the snapsh
   ]) {
     assert.ok("error" in normalizeHomebrewData("item", { itemKind: "magic_item", ...bad }, "Bad"), JSON.stringify(bad));
   }
-  // A bonus past the SRD's +3 is pulled to +3, not refused.
+  // A bonus past the published legends' +4 is pulled to it, not refused.
   const loud = normalizeHomebrewData("item", { itemKind: "magic_item", weaponRiders: { bonus: 9 } }, "Loud");
-  assert.equal(loud.data.weaponRiders.bonus, 3);
+  assert.equal(loud.data.weaponRiders.bonus, 4);
 });
 
 await test("a magic item carries its effects and attunement into the snapshot", () => {

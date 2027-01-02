@@ -124,10 +124,10 @@ function namesSubject(segment: string, names: readonly string[]): boolean {
 
 // The quotes that are one line with the one at `at`: each tag between them
 // carries the sentence on (speech-prose.ts tagCarriesOn).
-function splitLine(text: string, quotes: readonly RegExpMatchArray[], at: number): RegExpMatchArray[] {
+function splitLine(text: string, quotes: readonly RegExpMatchArray[], at: number, longest?: number): RegExpMatchArray[] {
   const joins = (one: number) => {
     const [before, after] = [quotes[one], quotes[one + 1]];
-    return Boolean(before && after) && tagCarriesOn(text.slice((before.index ?? 0) + before[0].length, after.index));
+    return Boolean(before && after) && tagCarriesOn(text.slice((before.index ?? 0) + before[0].length, after.index), longest);
   };
   let from = at;
   let to = at;
@@ -170,7 +170,11 @@ function splitLineCuts(text: string, line: readonly RegExpMatchArray[], names: r
 // first half stayed behind alone (issue 1686). It goes whole, or, when one
 // half is the player's own, not at all. `pieces` is empty for one: the whole
 // span goes.
-export function pcLineCuts(text: string, line: string, names: readonly string[], unsaid?: ReadonlySet<string>): { from: number; to: number; pieces: string[] } | null {
+// `silent`: their player wrote nothing at all this exchange, so what the tag
+// has them do is no more theirs than the line, and its length keeps nothing
+// (epic run 2027-01-01, #11: "Sable Cray's business, then," Jory says, walking
+// abreast of Vesper as the lane tightens, for a player who had not posted).
+export function pcLineCuts(text: string, line: string, names: readonly string[], unsaid?: ReadonlySet<string>, held: { silent?: boolean } = {}): { from: number; to: number; pieces: string[] } | null {
   const want = line.replace(/\s+/g, " ").trim();
   const quotes = [...text.matchAll(QUOTE)];
   for (const [at, match] of quotes.entries()) {
@@ -178,9 +182,9 @@ export function pcLineCuts(text: string, line: string, names: readonly string[],
     if (!want || !(quoted.includes(want) || want.includes(quoted))) {
       continue;
     }
-    const split = splitLine(text, quotes, at);
+    const split = splitLine(text, quotes, at, held.silent ? Infinity : undefined);
     if (split.length > 1) {
-      return splitLineCuts(text, split, names, unsaid);
+      return splitLineCuts(text, split, names, held.silent ? undefined : unsaid);
     }
     const start = match.index ?? 0;
     const end = start + match[0].length;
@@ -192,7 +196,7 @@ export function pcLineCuts(text: string, line: string, names: readonly string[],
     // tag opens on, as English writes it ('"We accept," Sera says.').
     const tag = quoted.endsWith(",") ? /^[ \t]*[^.!?\n]+[.!?]?/u : /^[ \t]*(?:[,:]|[\p{Ll}])[^.!?\n]*[.!?]?/u;
     const after = tag.exec(rest)?.[0] ?? "";
-    if (wordCount(after) > TAG_WORDS || wordCount(before) > TAG_WORDS) {
+    if (!held.silent && (wordCount(after) > TAG_WORDS || wordCount(before) > TAG_WORDS)) {
       return null;
     }
     if (after.trim()) {
@@ -205,4 +209,26 @@ export function pcLineCuts(text: string, line: string, names: readonly string[],
     return previous.trim() && names.includes(previous.trim().split(/\s+/)[0].replace(/[^\p{L}\p{M}'’-]/gu, "")) ? { from: start, to: end, pieces: [quoted] } : null;
   }
   return null;
+}
+
+// Words that are a hero's own voice where only the voice is named ("Fen's
+// voice comes out of the dark"). "Hedda's man on the stool" speaks for himself,
+// and what a hero reads out ("Vesper reads aloud, in a voice that carries:") is
+// the paper's words.
+const READS_OUT = /(?<!\p{L})reads?(?!\p{L})[^.!?]*$/u;
+const VOICE = "(?:\\p{L}+ )?(?:voice|whisper|answer|reply|words)";
+
+// The lines no cut can take out cleanly, in a paragraph whose prose has their
+// hero in it: these go back to the storyteller (story-faith-logic.ts). The
+// reader alone is not taken at its word: it gave a hero the answer of the man
+// she was asking.
+export function madeUpLines(text: string, unsaid: readonly SpokenLine[], silent: (characterId: string) => boolean): SpokenLine[] {
+  const lines = new Set(unsaid.map((entry) => entry.line));
+  return unsaid.filter((entry) => {
+    const name = entry.speaker.name.trim();
+    const first = name.split(/\s+/)[0];
+    const told = new RegExp(`(?<!\\p{L})${first.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:(?!\\p{L}|['’]\\p{L})|['’]s ${VOICE}(?!\\p{L}))`, "u");
+    const beside = text.split(/\n{2,}/).some((paragraph) => paragraph.includes(entry.line) && !READS_OUT.test(paragraph.slice(0, paragraph.indexOf(entry.line))) && told.test(paragraph.replace(QUOTE, " ")));
+    return beside && !pcLineCuts(text, entry.line, [name, first, ...(entry.speaker.aliases ?? [])].filter(Boolean), lines, { silent: silent(entry.speaker.id) });
+  });
 }

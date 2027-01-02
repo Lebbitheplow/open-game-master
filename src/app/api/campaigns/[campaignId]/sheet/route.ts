@@ -39,6 +39,7 @@ import {
   patchSheet,
 } from "@/lib/db/sheets";
 import { queueLibraryPortrait } from "@/lib/portrait";
+import { companionRepainted } from "@/lib/db/companion-npcs";
 import { createSheetSchema, fullPatchSheetSchema, patchSheetSchema } from "@/lib/schemas/sheet";
 import { ignoredField, unreadFields } from "@/lib/schemas/unread-fields-logic";
 import {
@@ -58,7 +59,7 @@ import { deleteCharacterRelationships, moveCharacterRelationships } from "@/lib/
 import { openJoinerBonds } from "@/lib/dm/party-bonds";
 import { afterLevelUp } from "@/lib/dm/level-up-followers";
 import { correctSheet } from "@/lib/dm/sheet-correction";
-import { requestProblem } from "@/lib/schemas/request-problem-logic";
+import { requestField, requestProblem } from "@/lib/schemas/request-problem-logic";
 
 // What a stored sheet's row holds that no edit writes: an app that sends a
 // whole sheet back sends these with it.
@@ -628,7 +629,7 @@ export async function PATCH(
   const parsed = patchSheetSchema.safeParse(body);
   if (!parsed.success) {
     return Response.json(
-      { error: requestProblem(parsed.error, body, t, t("Invalid sheet update.")) },
+      { error: requestProblem(parsed.error, body, t, t("Invalid sheet update.")), ...requestField(parsed.error) },
       { status: 400 },
     );
   }
@@ -727,7 +728,7 @@ export async function PATCH(
       },
     });
     if ("error" in built) {
-      return Response.json({ error: built.error }, { status: built.status ?? 400 });
+      return Response.json({ error: built.error, ...(built.field ? { field: built.field } : {}) }, { status: built.status ?? 400 });
     }
     const leveled = patchSheet(sheet.id, built.patch);
     publishPersisted(campaignId, "sheet_updated", { sheet: leveled });
@@ -749,6 +750,9 @@ export async function PATCH(
     ...(parsed.data.persona !== undefined ? { persona: parsed.data.persona } : {}),
   };
   const updated = patchSheet(sheet.id, cosmetic);
+  if (companionPortrait && updated) {
+    companionRepainted(updated);
+  }
   // Portraits are cosmetic, so unlike stats they mirror to the library
   // immediately instead of waiting for a campaign-end sync; /characters
   // shows the photo right after an in-game upload.

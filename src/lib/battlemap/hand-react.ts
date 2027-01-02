@@ -11,6 +11,7 @@
 // own refusals (can-act, the cast guard's rules, the reaction budget).
 //
 // Pure; scripts/test-hand-engine.mjs drives it.
+import { withAbilityGlyph } from "@/lib/battlemap/ability-glyphs";
 import { heldSituational, SITUATIONAL_AC } from "@/lib/srd/situational-bonus";
 import { petRef } from "@/lib/battlemap/pet-ref";
 import { zoneFeetKey } from "@/lib/battlemap/zone-feet";
@@ -49,6 +50,8 @@ import { LUCK_POINTS, resourceDef } from "@/lib/srd/class-resources";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { findNamed, textKey } from "@/lib/language/text-logic";
 import { vowedFoe } from "@/lib/srd/vow-of-enmity";
+import { defensiveDuelistBonus } from "@/lib/srd/feat-combat";
+import { proficiencyBonusOf } from "@/lib/srd/proficiency";
 import { choiceIn, holdsFeature, isConditionNamed, isNamed } from "@/lib/srd/feature-names";
 import { pluralOf, translate } from "@/lib/messages-logic";
 
@@ -176,7 +179,7 @@ function spellReaction(
     prompt,
     target,
     aimedIntent({ card: "reaction", feature: spell, spell, slotLevel: slot?.level ?? null }, hit),
-    { type: "spell", rules: typeof rules === "function" ? rules(level) : rules, resource: free?.free ? free.line : slot ? slotLine(slot, t) : t("No slots"), icon: { kind: "spell", key: spell, family: null }, ...spellFace(spell, target), ...(target !== "none" && facts?.range.kind === "feet" ? { range: reachLabel(facts.range.feet, t) } : {}), ...answering(hit) },
+    { type: "spell", rules: typeof rules === "function" ? rules(level) : rules, resource: free?.free ? free.line : slot ? slotLine(slot, t) : t("No slots"), icon: { kind: "spell", key: spell, family: null }, ...spellFace(spell, target, t), ...(target !== "none" && facts?.range.kind === "feet" ? { range: reachLabel(facts.range.feet, t) } : {}), ...answering(hit) },
   );
   const problem = (refusal: ToolError | null): Gate => (refusal ? { reason: refusal.error, spent: false } : null);
   const fallen = judgedAsStood(sheet, hit) && reactionTimingOf(published) === "answers";
@@ -195,8 +198,8 @@ function spellReaction(
 
 // A reaction spell card's glyph and the words beside it, as a spell card
 // from the fan wears them (issue 845).
-function spellFace(spell: string, target: HandTarget): Pick<HandCard, "glyph" | "targetWords"> {
-  const words = spellTargetWords({ target });
+function spellFace(spell: string, target: HandTarget, t: Translator): Pick<HandCard, "glyph" | "targetWords"> {
+  const words = spellTargetWords({ target }, t);
   return { glyph: namedSpellGlyph(spell), ...(words ? { targetWords: words } : {}) };
 }
 
@@ -235,7 +238,7 @@ function ringReactions(
             rules: typeof rules === "function" ? rules(entry.level) : rules,
             resource: t("Level {level}", { level: entry.level }),
             icon: { kind: "spell", key: spell, family: null },
-            ...spellFace(spell, target),
+            ...spellFace(spell, target, t),
             ...(target !== "none" && facts?.range.kind === "feet" ? { range: reachLabel(facts.range.feet, t) } : {}),
             ...answering(hit),
           },
@@ -363,7 +366,10 @@ export function reactionCards(
   const cards: HandCard[] = [];
   // By this holder, or by anyone on a key that names no holder (an older
   // record, or a host that sends names only).
+  // Or let go as it hit, before the damage was known (reaction-at-hit.ts):
+  // Cutting Words alone is still open then, for the damage.
   const answered = (hit: PublicLastHit, name: string) =>
+    (!isNamed(name, "cutting words") && wasAsked(sheet, hit, name)) ||
     (hit.answeredBy ?? hit.answered).some((entry) => textKey(entry) === textKey(name) || entry === `${textKey(name)}@${sheet.id}`);
   // A hit among several on its character tags its cards' ids; one hit keeps
   // the ids it always had.
@@ -427,13 +433,20 @@ export function reactionCards(
   // Shield answers an attack, and a Magic Missile aimed at them.
   const shieldable = mine.filter((hit) => (hit.source === "attack" || hit.source === "missile") && !answered(hit, "Shield"));
   if (shieldable.length) {
+    // The slot is the player's to spend, so a Shield that cannot turn the blow
+    // stays in the hand and says so (arc run 2027-01-01: a 20 against AC 15).
+    const shieldRules = shieldable.every((hit) => hit.pastShield)
+      ? t("This lands all the same: +5 AC does not turn it. The bonus holds until your next turn.")
+      : shieldable.length > 1
+        ? t("+5 AC against these attacks: every swing the +5 beats misses.")
+        : t("+5 AC against the attack that hit: a swing the +5 beats misses.");
     const shield = spellReaction(
       t,
       sheet,
       turn,
       "Shield",
       whatAll(t, shieldable, self),
-      shieldable.length > 1 ? t("+5 AC against these attacks: every swing the +5 beats misses.") : t("+5 AC against the attack that hit: a swing the +5 beats misses."),
+      shieldRules,
       "none",
       shieldable[0],
       "",
@@ -447,7 +460,7 @@ export function reactionCards(
         turn,
         "Shield",
         whatAll(t, shieldable, self),
-        shieldable.length > 1 ? t("+5 AC against these attacks: every swing the +5 beats misses.") : t("+5 AC against the attack that hit: a swing the +5 beats misses."),
+        shieldRules,
         "none",
         shieldable[0],
       ).map(coversLater),
@@ -458,7 +471,7 @@ export function reactionCards(
     // The words answer a roll against the bard as one against a friend: "a
     // creature that you can see within 60 feet of you".
     if (cutsWithWords(sheet, hit, unseenMap, feet)) {
-      feature(hit, "Cutting Words", prompt, cuttingRules(hit, t), "none", { range: reachLabel(CUTTING_WORDS_FT, t) });
+      feature(hit, "Cutting Words", prompt, cuttingRules(sheet, hit, t), "none", { range: reachLabel(CUTTING_WORDS_FT, t) });
     }
     if (hit.source === "attack") {
       if (holdsFeature(sheet, "uncanny dodge") && !hidden(unseenMap, hit.attackerId)) {
@@ -479,6 +492,12 @@ export function reactionCards(
             pickAny: 60,
           });
         }
+      }
+      // Defensive Duelist (feat-reactions.ts): a melee attack that hit them,
+      // with a finesse weapon in hand.
+      const duelist = hit.ranged ? null : defensiveDuelistBonus(sheet, proficiencyBonusOf(sheet));
+      if (duelist !== null) {
+        feature(hit, "Defensive Duelist", prompt, t("+{bonus} AC against the attack that hit: a swing the +{bonus} beats misses.", { bonus: duelist }));
       }
       // Lucky (src/lib/dm/feat-reactions.ts lucky): a luck point and no
       // reaction, so the card stays open once the reaction is spent.
@@ -543,6 +562,9 @@ export function reactionCards(
     for (const save of saveList.filter(madeMentalSave)) {
       const saver = save.characterId === sheet.id ? self : party.find((entry) => entry.id === save.characterId)?.name;
       if (!saver || (save.characterId !== sheet.id && !inReach(feet, save.characterId, held.rangeFt))) continue;
+      // "You or a creature you can see": none for a friend behind a wall, as
+      // authored-reactions.ts refuses it (savedAgainst).
+      if (held.seesSaver && save.characterId !== sheet.id && hidden(unseenMap, save.characterId)) continue;
       const id = `${textKey(held.name).replace(/\s+/g, "-")}:${save.id}`;
       const card = base(
         t,
@@ -623,7 +645,7 @@ export function reactionCards(
   // the engine gives the edge to the attacker whose turn it is
   // (src/lib/dm/spirit-totem-hawk.ts), judging the aura itself.
   if (sheet.conditions.some((entry) => textKey(choiceIn(entry, "spirit totem") ?? "") === "hawk")) {
-    const card = base(t, HAWK_CARD, "Spirit Totem (Hawk)", "The Hawk spirit watches its aura", "enemy", { card: "reaction", feature: "Spirit Totem (Hawk)" }, {
+    const card = base(t, HAWK_CARD, "Spirit Totem (Hawk)", t("The Hawk spirit watches its aura"), "enemy", { card: "reaction", feature: "Spirit Totem (Hawk)" }, {
       rules: t("Your reaction gives advantage to the attack roll about to be made against the creature you pick, if it stands in the spirit's aura."),
       range: t("30 ft aura"),
       icon: { kind: "feature", key: "Spirit Totem", family: null },
@@ -685,10 +707,11 @@ export function reactionCards(
   // turn's end, a save forced, damage, a cast (hand-react-triggers.ts).
   cards.push(...triggerCards(sheet, turn, hits, saveList, (id, reach) => inReach(feet, id, reach), unseen, t));
   // A ward of Bastion of Law the character carries, spent off an open blow (hand-ar-ws-ward.ts).
-  cards.push(...wardCards(sheet, turn, hits));
+  cards.push(...wardCards(sheet, turn, hits, t));
   // The move a Glamour bard's mantle lends (hand-feature-doors.ts).
   cards.push(...mantleStrideCards(sheet, turn, t));
-  return formOnly ? cards.filter((card) => card.intent?.card !== "reaction" || card.id === "reaction:commanders-strike" || card.id === "reaction:mantle-of-inspiration") : cards;
+  const visible = formOnly ? cards.filter((card) => card.intent?.card !== "reaction" || card.id === "reaction:commanders-strike" || card.id === "reaction:mantle-of-inspiration") : cards;
+  return visible.map((card) => withAbilityGlyph(card, t));
 }
 
 // A save made against a creature on Intelligence, Wisdom or Charisma, the one
@@ -734,8 +757,10 @@ function cutsWithWords(sheet: CharacterSheet, hit: PublicLastHit, unseen?: Unsee
   return holdsFeature(sheet, "cutting words") && (bardic?.max ?? 0) > (bardic?.used ?? 0) && Boolean(maker) && !hit.deafToWords && !hidden(unseen, maker ?? null) && inReach(feet, maker, CUTTING_WORDS_FT);
 }
 
-const cuttingRules = (hit: PublicLastHit, t: Translator) =>
-  hit.source === "attack" ? t("Spend a Bardic Inspiration die off the roll or the damage.") : t("Spend a Bardic Inspiration die off the damage.");
+const wasAsked = (sheet: CharacterSheet, hit: PublicLastHit, name: string) => Boolean(hit.asked?.includes(`${textKey(name)}@${sheet.id}`));
+
+const cuttingRules = (sheet: CharacterSheet, hit: PublicLastHit, t: Translator) =>
+  hit.source === "attack" && !wasAsked(sheet, hit, "Cutting Words") ? t("Spend a Bardic Inspiration die off the roll or the damage.") : t("Spend a Bardic Inspiration die off the damage.");
 
 // The reactions the character holds that answer a hit on an ally: Cutting
 // Words with a die left, Protection, and the subclass reactions for an ally.
@@ -746,7 +771,7 @@ export function allyReactions(asPlayed: CharacterSheet, hit: PublicLastHit, feet
   const sheet = formSees(asPlayed);
   if (formTakesFeatures(asPlayed)) return [];
   if (hit.characterId === sheet.id || !hit.hit) return [];
-  const words = cutsWithWords(sheet, hit, unseen, feet) ? [{ name: "Cutting Words", rules: cuttingRules(hit, t), range: reachLabel(CUTTING_WORDS_FT, t) }] : [];
+  const words = cutsWithWords(sheet, hit, unseen, feet) ? [{ name: "Cutting Words", rules: cuttingRules(sheet, hit, t), range: reachLabel(CUTTING_WORDS_FT, t) }] : [];
   if (hit.source !== "attack") return words;
   // Protection: "a creature you can see" attacks.
   const attackerSeen = !hidden(unseen, hit.attackerId);
@@ -803,13 +828,13 @@ function reachAt(range: number | Array<[number, number]> | undefined, level: num
 
 // The reactions the character holds that answer a save (Vigilant Rebuke),
 // with their reach and their line.
-function saveAnswers(sheet: CharacterSheet, t: Translator): Array<{ name: string; rangeFt: number | undefined; rules: string }> {
-  const out: Array<{ name: string; rangeFt: number | undefined; rules: string }> = [];
+function saveAnswers(sheet: CharacterSheet, t: Translator): Array<{ name: string; rangeFt: number | undefined; seesSaver: boolean; rules: string }> {
+  const out: Array<{ name: string; rangeFt: number | undefined; seesSaver: boolean; rules: string }> = [];
   for (const held of heldAuthored(sheet)) {
     for (const reaction of held.entry.reactions ?? []) {
       const does = reaction.does;
       if (does.kind !== "strike_back" || !does.afterSave || (reaction.usedBy ?? "holder") !== "holder" || !gateHolds(reaction.gate, sheet, held)) continue;
-      out.push({ name: reaction.name, rangeFt: does.rangeFt, rules: t("Strike back: {type} damage at the creature that forced the save.", { type: does.type }) });
+      out.push({ name: reaction.name, rangeFt: does.rangeFt, seesSaver: reaction.sees === "target", rules: t("Strike back: {type} damage at the creature that forced the save.", { type: does.type }) });
     }
   }
   return out;

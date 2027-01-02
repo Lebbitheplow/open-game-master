@@ -61,6 +61,7 @@ import { answerTriggers, openTriggersFor, triggerRefusal, triggerSpecOf, type Tr
 import { handlePcAttack } from "@/lib/dm/pc-attack";
 import { allyOf, noHit, settle, SPENT, spendReaction, type Ctx } from "@/lib/dm/reaction-tools";
 import { unseenRefusal, withinFeet } from "@/lib/dm/authored-saves";
+import { sizeRefusal } from "@/lib/dm/mt-fb-spend";
 import { reactionMove, resolveMoreReaction } from "@/lib/dm/authored-reactions-more";
 import { lastOneOut } from "@/lib/dm/genre-gh-last-one-out";
 import { bodyguardExtras } from "@/lib/dm/genre-b-mystery-enforcer";
@@ -348,12 +349,17 @@ function markEntropicEdge(ctx: Ctx, record: LastHit): string | null {
 // from the record: with none open the reaction is refused, as every other
 // trigger-shaped one is (reaction-triggers.ts); it was once taken on the GM's
 // word with any creature named, in a fight where nobody had saved.
-function savedAgainst(ctx: Ctx, name: string, rangeFt: number | undefined): { save: LastSave } | ToolError {
+function savedAgainst(ctx: Ctx, name: string, rangeFt: number | undefined, seen: boolean): { save: LastSave } | ToolError {
   const named = ctx.args.targetEnemyId?.trim();
   const open = openSaves(ctx.campaign.id).filter((save) => savedIt(save) && MENTAL.has(save.ability));
-  const near = open.filter(
+  const inReach = open.filter(
     (save) => save.characterId === ctx.sheet.id || !ctx.encounter || !rangeFt || withinFeet(ctx.encounter.id, ctx.sheet.id, save.characterId, rangeFt),
   );
+  // "You or a creature you can see": another's save answers only when the
+  // holder sees who made it.
+  const hidden = (save: LastSave) =>
+    seen && save.characterId !== ctx.sheet.id ? unseenRefusal(ctx.encounter?.id, ctx.sheet, { id: save.characterId, name: getSheetById(save.characterId)?.name ?? "that creature" }, name) : null;
+  const near = inReach.filter((save) => !hidden(save));
   const forcedBy = (save: LastSave) => {
     if (!named || !ctx.encounter) return true;
     return save.forcer.id === named || resolveTargetFoe(ctx.encounter.campaignId, ctx.encounter, named)?.id === save.forcer.id;
@@ -361,6 +367,10 @@ function savedAgainst(ctx: Ctx, name: string, rangeFt: number | undefined): { sa
   const save = near.filter(forcedBy).at(-1) ?? null;
   if (save) {
     return { save };
+  }
+  const unseen = inReach.filter(forcedBy).map(hidden).find(Boolean);
+  if (unseen) {
+    return unseen;
   }
   if (!open.length) {
     return { error: `${name} answers a successful INT, WIS or CHA save someone made against a creature, and the server has none on record this turn. Nothing was spent.`, refused: "rules" };
@@ -883,7 +893,7 @@ function resolve(ctx: Ctx, found: Found): ToolResult | ToolError {
     }
     case "strike_back": {
       // Vigilant Rebuke answers a save, not a hit (savedAgainst).
-      const saved = does.afterSave ? savedAgainst(ctx, reaction.name, does.rangeFt) : null;
+      const saved = does.afterSave ? savedAgainst(ctx, reaction.name, does.rangeFt, reaction.sees === "target") : null;
       if (saved && "error" in saved) return saved;
       // The open hit by the creature named, when one is.
       const record = does.afterSave
@@ -1058,6 +1068,9 @@ function resolve(ctx: Ctx, found: Found): ToolResult | ToolError {
       // "A creature you can see" (the Stone Rune): asked of the one it charms.
       const unseenFoe = reaction.sees === "attacker" ? unseenRefusal(encounter.id, ctx.sheet, { id: enemy.id, name: enemy.displayName }, reaction.name) : null;
       if (unseenFoe) return unseenFoe;
+      // "A Huge or smaller creature" (Perfected Armor's pull).
+      const tooBig = does.maxSize ? sizeRefusal(reaction.name, enemy, does.maxSize, holder.level) : null;
+      if (tooBig) return tooBig;
       // A reaction with variants takes the one named whole after its name
       // ("Raging Storm tundra"); a miss is refused before anything rolls.
       const variants = Object.entries(does.variants ?? {});
@@ -1102,6 +1115,13 @@ function resolve(ctx: Ctx, found: Found): ToolResult | ToolError {
       return failed;
     }
     case "gain_condition": {
+      // "When a creature you can see dies" (Tokens of the Departed): the one
+      // whose death is on record.
+      const ask: TriggerAsk = { campaignId: ctx.campaign.id, reactor: ctx.sheet, holder, name: reaction.name, targetEnemyId: ctx.args.targetEnemyId, label: answerKey(textKey(reaction.name), ctx.sheet.id) };
+      const spec = reaction.sees === "attacker" ? triggerSpecOf(ask) : null;
+      const died = spec ? openTriggersFor(ask, spec).at(-1) : undefined;
+      const unseenDeath = died ? unseenRefusal(getActiveEncounter(ctx.campaign.id)?.id, ctx.sheet, { id: died.creatureId ?? null, name: died.creatureName }, reaction.name) : null;
+      if (unseenDeath) return unseenDeath;
       // A soul trinket is counted, up to the proficiency bonus (mt-mr-trinkets.ts).
       if (textKey(does.condition) === SOUL_TRINKET) {
         return gainTrinket(ctx.campaign, ctx.sheet);

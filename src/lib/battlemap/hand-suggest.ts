@@ -26,6 +26,9 @@ export type AimPools<T extends HandAim> = {
   party: T[];
   // The dead of the holder's side, the only creatures some cards take.
   dead: T[];
+  // Every creature on a stat block, whichever side it is on: a feature that
+  // moves another creature takes an ally of the table's too.
+  rows?: T[];
   // Feet from the holder to each creature, where the board measures them.
   feet?: Record<string, number>;
 };
@@ -41,7 +44,14 @@ export function cardTargets<T extends HandAim>(card: HandCard, pools: AimPools<T
     return seenChips(card, reactionPicks(card, pickable, card.actor ? undefined : pools.feet));
   }
   if (card.target === "ally") {
-    return card.takesTheDead ? pools.dead : card.othersOnly ? pools.party.filter((target) => target.kind !== "self") : pools.party;
+    // A feature that moves another creature reaches those the server named,
+    // never its holder (hand-paid-move.ts): characters, and allies on a stat
+    // block.
+    if (card.moves) {
+      const among = card.moves.among;
+      return [...pools.party.filter((target) => target.kind !== "self"), ...(pools.rows ?? [])].filter((target) => among.includes(target.id));
+    }
+    return card.takesTheDead ? pools.dead : card.othersOnly ? pools.party.filter((target) => target.kind !== "self") : card.eitherSide ? [...pools.party, ...seenChips(card, pools.enemies)] : pools.party;
   }
   return [];
 }

@@ -42,7 +42,7 @@
    "ability": null,
    "proficiency": 2,
    "recharge": "long",
-   "guidance": "The shared pool behind every psionic feature of this subclass. Name the use in variant: Telekinetic Movement and Psychic Whispers take an action, Psychic Teleportation a bonus action; Psionic Strike and Psi-Bolstered Knack ride a hit or a check already made; Protective Field is a reaction (use_reaction). Every die returns on a long rest; once per short or long rest a bonus action regains one spent die (use_resource 'Psionic Recovery'). The die size grows with level: d6, then d8 at 5th, d10 at 11th and d12 at 17th.",
+   "guidance": "The shared pool behind every psionic feature of this subclass. Name the use in variant: Telekinetic Movement and Psychic Whispers take an action, Psychic Teleportation a bonus action; Psionic Strike rides a hit already made; Psi-Bolstered Knack and Homing Strikes are chosen on the card after the roll, never spent here; Protective Field is a reaction (use_reaction). Every die returns on a long rest; once per short or long rest a bonus action regains one spent die (use_resource 'Psionic Recovery'). The die size grows with level: d6, then d8 at 5th, d10 at 11th and d12 at 17th.",
    "passive": true,
    "options": true
   },
@@ -1036,7 +1036,7 @@
    "uses": 1,
    "ability": null,
    "recharge": "short",
-   "guidance": "Add 2d4 to a failed saving throw or a missed attack, possibly turning it into a success. A player's missed attack or failed request_roll save waits on a card that offers this, so do not spend it for them there. Use it here only for a roll that cannot wait (a forced save, an agent's seat), and narrate the result.",
+   "guidance": "Add 2d4 to a failed saving throw or a missed attack, possibly turning it into a success. A player's missed attack or failed request_roll save waits on a card that offers this, so do not spend it for them there. It is chosen there, never spent here.",
    "passive": true
   },
   {
@@ -1802,7 +1802,7 @@
    "uses": 1,
    "ability": null,
    "recharge": "short",
-   "guidance": "Reroll a missed attack, with advantage. A player's missed attack waits on a card that offers this, so do not spend it for them there. Use it here only for a roll that cannot wait (an agent's seat), and narrate the result.",
+   "guidance": "Reroll a missed attack, with advantage. A player's missed attack waits on a card that offers this, so do not spend it for them there. It is chosen there, never spent here.",
    "passive": true
   },
   {
@@ -2212,7 +2212,8 @@
    "uses": 1,
    "ability": "wis",
    "recharge": "long",
-   "guidance": "Casting an enchantment spell of 1st level or higher as a bonus action instead of an action. Spend it with use_resource on their turn; the next such spell they cast this turn then takes the bonus action."
+   "guidance": "Casting an enchantment spell of 1st level or higher as a bonus action instead of an action. Spend it with use_resource on their turn; the next such spell they cast this turn then takes the bonus action.",
+   "fightOnly": true
   },
   {
    "id": "sub_cauterizing_flames",
@@ -2248,7 +2249,7 @@
    "ability": null,
    "recharge": "short",
    "action": "action",
-   "guidance": "An action: move a Large or smaller loose object or a willing creature up to 30 feet with the mind. Free once per short rest; after that each use spends a Psionic Energy die. Spend it with use_resource \"Telekinetic Movement\": the server takes the free use first, then a die."
+   "guidance": "An action: move one loose object that is Large or smaller, or one willing creature other than yourself within 30 feet that you can see (any size), up to 30 feet with the mind. Free once per short rest; after that each use spends a Psionic Energy die. Spend it with use_resource \"Telekinetic Movement\": the server takes the free use first, then a die."
   },
   {
    "id": "sub_bulwark_of_force",

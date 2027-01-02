@@ -27,8 +27,7 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getSheetById, listSheets, patchSheet } from "@/lib/db/sheets";
-import { checkTask, ruleDc, settleCheck } from "@/lib/dm/check-memory";
-import { ladderReading } from "@/lib/dm/check-outcome-logic";
+import { assumedDc, checkTask, ruleDc, settleCheck } from "@/lib/dm/check-memory";
 import { strictnessShift } from "@/lib/dm/safety-logic";
 import { dcForDifficulty, type DifficultyTier } from "@/lib/srd/dc";
 import { publishPersisted } from "@/lib/events";
@@ -274,9 +273,12 @@ export function searchAction(
   // a 10 against a hard search a find (arc run 2026-12-28, #17). A repeated
   // search keeps the DC it had, as any check does (check-memory.ts).
   const shift = strictnessShift(campaign.gameSettings.gm?.strictness ?? "standard");
-  const task = asked.difficulty ? checkTask(campaign, listSheets(campaign.id).map((entry) => entry.name), { skill }, asked.reason) : null;
-  const sent = asked.difficulty ? dcForDifficulty(asked.difficulty, shift) : null;
-  const ruling = task && sent !== null && turn.actor === "ai" ? ruleDc(campaign, task, sent, undefined) : null;
+  const byAi = turn.actor === "ai";
+  const task = asked.difficulty || byAi ? checkTask(campaign, listSheets(campaign.id).map((entry) => entry.name), { skill }, asked.reason) : null;
+  // None sent: the bar stands before the dice are read (check-memory.ts).
+  const assumed = !asked.difficulty && byAi ? assumedDc(campaign, task) : null;
+  const sent = asked.difficulty ? dcForDifficulty(asked.difficulty, shift) : (assumed?.dc ?? null);
+  const ruling = task && sent !== null && byAi ? ruleDc(campaign, task, sent, undefined) : null;
   const dc = ruling?.dc ?? sent;
   const check = rollCharacterCheck(
     campaign,
@@ -303,7 +305,7 @@ export function searchAction(
     ...(check.autoFailed ? { autoFailed: true, success: false } : {}),
     ...(means ? { means } : {}),
     ...(ruling?.note ? { dcNote: ruling.note } : {}),
-    ...(dc === null && !check.autoFailed && turn.actor === "ai" ? { ladder: ladderReading(check.total, shift) } : {}),
+    ...(assumed ? { difficultyNote: assumed.note } : {}),
     ...(traps || parts.length ? { found: [traps, ...parts].filter(Boolean).join(" ") } : {}),
     ...(felt ? { felt } : {}),
     ...(check.notes.length ? { notes: check.notes } : {}),

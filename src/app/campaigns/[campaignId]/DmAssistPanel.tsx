@@ -22,6 +22,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { LengthNote } from "@/components/ui/LengthNote";
 import { QUESTION_MAX_CHARS, questionLength } from "@/lib/dm/ask-logic";
 import { useT } from "@/lib/locale";
+import { citationLabel } from "@/lib/dm/citation-words";
 
 // The DM's assist rail: read-only answers from engines that already exist.
 // Nothing here applies anything to the game. The one exception is the
@@ -364,7 +365,7 @@ function RulesLookup({ campaignId }: { campaignId: string }) {
             <ul className="reveal mt-1 space-y-0.5 text-[11px] text-stone-500">
               {answer.citations.map((citation) => (
                 <li key={`${citation.kind}:${citation.ref}`}>
-                  {citation.ref}: {citation.quote}
+                  {citationLabel(t, citation)}: {citation.quote}
                 </li>
               ))}
             </ul>

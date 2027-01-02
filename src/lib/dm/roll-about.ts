@@ -80,8 +80,8 @@ export const NATURAL_TERRAINS = ["arctic", "coast", "desert", "forest", "grassla
 export type NaturalTerrain = (typeof NATURAL_TERRAINS)[number];
 
 // What a call says when a check is about, or a save resists, none of the
-// listed values: asked for when a trait the roller holds would answer one
-// (src/lib/srd/roll-keys.ts unnamedRollKeys).
+// listed values: taken from the record when a trait the roller holds would read one
+// (src/lib/dm/roll-fields.ts).
 export const NONE = "none";
 export function named<T extends string>(value: T | typeof NONE | undefined): Exclude<T, typeof NONE> | undefined {
   return value === NONE ? undefined : (value as Exclude<T, typeof NONE>);

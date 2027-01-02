@@ -23,6 +23,7 @@ import { forgetEnemyTurns } from "@/lib/dm/enemy-turn-logic";
 import { FLEEING, TURNED, fearDistance } from "@/lib/dm/flee-logic";
 import { aggressiveSteps } from "@/lib/dm/enemy-aggressive";
 import { missileDeflection } from "@/lib/dm/zone-rules";
+import { duelRefusal } from "@/lib/dm/compelled-duel";
 import { zonesAfterMove } from "@/lib/dm/zone-triggers";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import type { AttackStop } from "@/lib/dm/turn-lines-logic";
@@ -300,6 +301,12 @@ export function approachTarget(
       cost = spot.cost;
       walked = route;
     }
+  }
+  // A walk out of a Compelled Duel takes its save, as move_token's does.
+  if (!options.dryRun && (landing.x !== origin.x || landing.y !== origin.y) && duelRefusal(campaign, map.id, walker.id, attacker, landing)) {
+    landing = origin;
+    walked = [];
+    cost = 0;
   }
   let provoked: string[] = [];
   let stoppedBySwing = false;

@@ -2,7 +2,7 @@
 // chip, where a person meets them. Each field shows on a host that offers it,
 // labelled, at its default (nothing picked, off or empty), a finger's height
 // on a phone, clean under axe and legible in the night and day themes:
-//   Learn a spell: "A wizard copies it from" (scrollCopy), a scroll or a book;
+//   Learn a spell: "Copied into their book from" (scrollCopy), a scroll or a book;
 //   Cast at a player: "Their pet" (petSaves);
 //   Hazard: "Enemies caught in it" (enemyHazards), "Frigid water" and its
 //   "Minutes in the water" (frigidWater), "Set it on the board" and its
@@ -26,7 +26,7 @@ const FORMS = [
     tab: "party",
     plate: "Learn a spell",
     anchor: { kind: "text", label: "Spell" },
-    fields: [{ kind: "select", label: "A wizard copies it from", empty: /^Not set$/, options: ["A spell scroll they carry", "Another spellbook or a teacher"] }],
+    fields: [{ kind: "select", label: "Copied into their book from", empty: /^Not set$/, options: ["A spell scroll they carry", "Another spellbook or a teacher"] }],
   },
   {
     key: "cast-at-player",

@@ -19,8 +19,11 @@
 
 import { textKey } from "../language/text-logic.ts";
 import { SILENCE_REFS_MAX, moveSilences, silenceOf, type Silence } from "./silence.ts";
-import { companySlot, type CompanyRow } from "./company.ts";
+import { companyLeadWaysSlot, companySlot, companyTacticsSlot, type CompanyRow } from "./company.ts";
+import type { LeadWays } from "../dm/lead-ways-logic.ts";
+import { normalizeReach, type FactionReach } from "../dm/faction-logic.ts";
 import { saySlot } from "./say.ts";
+import { liveWords, pastPrint, pastSlot, type PastMark } from "./formerly.ts";
 
 export const SHELVES = ["npc", "location", "faction", "lore"] as const;
 export type Shelf = (typeof SHELVES)[number];
@@ -62,7 +65,10 @@ export type FieldDef = { id: string; name: string; kind: FieldKind; options: str
 // `god` marks a type of the faction shelf whose entries are gods: factions of
 // kind "deity" (src/lib/dm/faction-ranks-logic.ts), which characters can
 // worship. Absent on every other type.
-export type WorldType = { id: string; name: string; color: string; shelf: Shelf; loreCategory: LoreCategory; fields: FieldDef[]; god?: true };
+// `reach`: on a type of the Factions shelf, the reach an entry made of it
+// starts with (the factions design, step 4: "types as presets"). A starting
+// point: the entry's own reach is the faction's, changed in Factions.
+export type WorldType = { id: string; name: string; color: string; shelf: Shelf; loreCategory: LoreCategory; fields: FieldDef[]; god?: true; reach?: Exclude<FactionReach, ""> };
 
 // A year in one of the world's calendars: the shape WorldForge gives events
 // and year fields alike, so one conversion serves both.
@@ -107,6 +113,12 @@ export type Entry = {
   // while there is none (src/lib/worldforge/company.ts). Only those two
   // keep one (src/lib/db/world-forge.ts nextEntry).
   company?: CompanyRow[];
+  // How that faction or culture fights, one short text, absent while there
+  // is none (src/lib/worldforge/company.ts COMPANY_TACTICS_MAX).
+  tactics?: string;
+  // How a side of theirs is led, as that people's default; absent while
+  // nothing is said (company.ts companyLeadWaysSlot).
+  leadWays?: LeadWays;
 };
 
 // A World entry's link to a playable record. The ref is the one the rest of
@@ -185,14 +197,28 @@ export type WorldLink = {
   // ends is not knowing the tie, so it is never worked out from them. A
   // link nobody marked has no such field, so its row reads as it always has.
   partyKnows?: true;
+  // Of the groups a group serves, the one it serves first: the one it sits
+  // under in the Factions tree and takes its fighting style from
+  // (src/lib/worldforge/group-ties.ts). And of someone's cultures, the first
+  // (src/lib/worldforge/culture-ties.ts). On a "serves" or a "culture is"
+  // link only, and absent unless its author marked it, so every other link
+  // reads as it always has.
+  first?: true;
+  // A tie that has ended ("formerly serves"): the years it held and a short
+  // note, each only when its author wrote it (src/lib/worldforge/
+  // formerly.ts). On a link whose words are past only, and absent otherwise.
+  past?: PastMark;
 };
 
 // What a link says, as one string: its ends, its label, whether it is true,
 // one-way, and its rank. Whether the party knows it is not what it says: two
 // links that differ only in that mark are the same link written twice, and a
 // table's mark is no change for an import to weigh (world-link-merge.ts).
-export function linkFingerprint(link: Pick<WorldLink, "from" | "to" | "label" | "veracity" | "oneway" | "rank">): string {
-  return [link.from, link.to, link.label.toLowerCase(), link.veracity, link.oneway ? "1" : "0", link.rank].join("|");
+// "Served first" is part of what it says, and so are a past tie's years and
+// note; each is written only when set, so the print of every link kept
+// before the marks existed still matches.
+export function linkFingerprint(link: Pick<WorldLink, "from" | "to" | "label" | "veracity" | "oneway" | "rank"> & { first?: true; past?: PastMark }): string {
+  return [link.from, link.to, link.label.toLowerCase(), link.veracity, link.oneway ? "1" : "0", link.rank, ...(link.first ? ["first"] : []), ...pastPrint(link.past)].join("|");
 }
 export type Folder = { id: string; name: string; parentId: string };
 export type Calendar = { id: string; name: string; abbrev: string; epochOffset: number; notes: string };
@@ -315,7 +341,7 @@ export function opensRealmValue(realmId: string): string {
 export type KeptValue = { theirs: unknown; mine?: unknown; taken?: true; reading?: string; landed?: "partly" | "not" };
 // The entry form's own values a reimport records (import-kept.ts); type
 // fields are recorded too, each as "fields.<id>".
-export const KEPT_KEYS = ["name", "tagline", "text", "article", "aliases", "tags", "typeId", "folderId", "canon", "hiddenTruth", "notes", "bindings", "say", "company"] as const;
+export const KEPT_KEYS = ["name", "tagline", "text", "article", "aliases", "tags", "typeId", "folderId", "canon", "hiddenTruth", "notes", "bindings", "say", "company", "tactics", "leadWays"] as const;
 export type Origin = { from: string; at: Record<string, string>; kept?: Record<string, KeptValue> };
 
 export type WorldDoc = {
@@ -376,10 +402,14 @@ export const LIMITS = {
 // build the family tree and the chart; "member of" carries a rank. Who
 // heads a thing is said from either end: a person "leads" a faction or
 // "rules" a realm, and the faction's or the realm's own page says "led by"
-// or "ruled by".
+// or "ruled by". "culture is" names a culture someone is of (culture-ties.ts)
+// and "homeland is" the land a Cast member is from (world/subject-logic.ts).
+// "allied with" and "enemy of" between two groups are how they stand
+// (world/standing-logic.ts), and "outlawed in" and "welcome in" say where a
+// group is outside the law or within it (world/outlaw-logic.ts).
 export const LINK_LABELS = [
   "allied with", "enemy of", "friend of", "rival of", "loves", "fears", "serves", "mentor of",
-  "member of", "leads", "led by", "rules", "ruled by", "lives in", "located in", "worships", "guards", "seeks", "created", "destroyed",
+  "member of", "leads", "led by", "rules", "ruled by", "outlawed in", "welcome in", "lives in", "located in", "culture is", "homeland is", "worships", "guards", "seeks", "created", "destroyed",
   "parent of", "child of", "spouse of", "sibling of", "descended from",
   "superior of", "reports to", "liege of", "vassal of",
 ] as const;
@@ -425,6 +455,19 @@ const CATEGORY_TYPES: WorldType[] = [
   { id: "t_religion", name: "Religion", color: "#c27c6a", shelf: "lore", loreCategory: "religion", fields: [] },
 ];
 
+// The default Location type's free-text field on how a place is ruled ("a
+// council of five", "by right of conquest"): the author's own words, shown
+// and told as they are, and read by no rule of the game. Until a place could
+// name its ruler it was labelled "Ruled by"; that label now belongs to the
+// tie the game reads (a "ruled by" link to a faction, or the kingdom painted
+// under the place: src/lib/world/ruler-logic.ts), so the field is "How it is
+// ruled". A world kept before the change still stores the old label: it is
+// read as the new one (readType), the id and every entry's text as they
+// were. A label its author changed is theirs and is left alone.
+export const RULE_FIELD_ID = "f_ruler";
+export const RULE_FIELD_NAME = "How it is ruled";
+const RULE_FIELD_NAME_BEFORE = "Ruled by";
+
 const field = (id: string, name: string, kind: FieldKind, extra: Partial<FieldDef> = {}): FieldDef => ({
   id, name, kind, options: [], authorOnly: false, role: "", ...extra,
 });
@@ -454,7 +497,7 @@ export const isLoreDeity = (type: Pick<WorldType, "id" | "name" | "shelf">): boo
 export function defaultTypes(): WorldType[] {
   return [
     { id: "t_character", name: "Character", color: "#c44444", shelf: "npc", loreCategory: "other", fields: [field("f_born", "Born", "year", { role: "birth" }), field("f_died", "Died", "year", { role: "death" }), field("f_species", "Species", "text")] },
-    { id: "t_location", name: "Location", color: "#3d9e9e", shelf: "location", loreCategory: "geography", fields: [field("f_population", "Population", "number"), field("f_ruler", "Ruled by", "text")] },
+    { id: "t_location", name: "Location", color: "#3d9e9e", shelf: "location", loreCategory: "geography", fields: [field("f_population", "Population", "number"), field(RULE_FIELD_ID, RULE_FIELD_NAME, "text")] },
     { id: "t_faction", name: "Faction", color: "#c9a84c", shelf: "faction", loreCategory: "factions", fields: [field("f_founded", "Founded", "year"), field("f_seat", "Seat of power", "text")] },
     godType(),
     { id: "t_artifact", name: "Artifact", color: "#a090e0", shelf: "lore", loreCategory: "magic", fields: [field("f_maker", "Made by", "text")] },
@@ -605,8 +648,11 @@ function readType(value: unknown): WorldType | null {
     color: color(raw.color),
     shelf,
     loreCategory: oneOf(raw.loreCategory, LORE_CATEGORIES, "other"),
-    fields: uniqueById(list(raw.fields, LIMITS.fieldsPerType).map(readField).filter((f): f is FieldDef => f !== null)),
+    fields: uniqueById(list(raw.fields, LIMITS.fieldsPerType).map(readField).filter((f): f is FieldDef => f !== null)).map((def) =>
+      shelf === "location" && def.id === RULE_FIELD_ID && def.name === RULE_FIELD_NAME_BEFORE ? { ...def, name: RULE_FIELD_NAME } : def,
+    ),
     ...(shelf === "faction" && raw.god === true ? { god: true as const } : {}),
+    ...(shelf === "faction" && raw.god !== true && normalizeReach(raw.reach) ? { reach: normalizeReach(raw.reach) as Exclude<FactionReach, ""> } : {}),
   };
 }
 
@@ -642,8 +688,15 @@ export function readEntry(value: unknown): Entry {
     bindings: readBindings(raw.bindings),
     ...saySlot(raw.say),
     ...companySlot(raw.company),
+    ...companyTacticsSlot(raw.tactics),
+    ...companyLeadWaysSlot(raw.leadWays),
   };
 }
+
+// The link words of which one may be marked first: the groups a group
+// serves (group-ties.ts SERVES) and someone's cultures (culture-ties.ts
+// CULTURE_IS). Said here, under both, because both read this file.
+const FIRST_WORDS: readonly string[] = ["serves", "culture is"];
 
 export function readLink(value: unknown): WorldLink | null {
   const raw = rec(value);
@@ -658,10 +711,12 @@ export function readLink(value: unknown): WorldLink | null {
     label,
     veracity: oneOf(raw.veracity, VERACITIES, "known"),
     oneway: raw.oneway === true,
-    rank: label === "member of" ? str(raw.rank, 60) : "",
+    rank: liveWords(label) === "member of" ? str(raw.rank, 60) : "",
     ...(str(raw.importedFrom, 160) ? { importedFrom: str(raw.importedFrom, 160) } : {}),
     ...(str(raw.importedAs, 600) ? { importedAs: str(raw.importedAs, 600) } : {}),
     ...(raw.partyKnows === true ? { partyKnows: true as const } : {}),
+    ...(raw.first === true && FIRST_WORDS.includes(textKey(label)) ? { first: true as const } : {}),
+    ...pastSlot(raw.past, label),
   };
 }
 

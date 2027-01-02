@@ -24,6 +24,7 @@ import type { ToolError } from "@/lib/dm/tool-errors";
 import { findNamed, textKey } from "@/lib/language/text-logic";
 import { hasItemTag } from "@/lib/srd/item-tags";
 import { matchWeapon } from "@/lib/srd/weapons";
+import { gearPriceCopper } from "@/lib/srd/adventuring-gear";
 import { weaponFitsSpell } from "@/lib/srd/weapon-spell";
 import type { ItemTag } from "@/lib/schemas/item-tags";
 import { subclassFocus } from "@/lib/dm/ar-wbf-bard-casting-logic";
@@ -271,10 +272,37 @@ const CLASS_FOCUS: Record<string, string[]> = {
 // no focus: a component pouch is theirs (focusProblem).
 const POUCH_ONLY = new Set(["ranger", "fighter", "rogue", "monk", "barbarian"]);
 
+// What a component pouch costs (SRD 5.1, Adventuring Gear).
+export const POUCH_GP = (gearPriceCopper("Component Pouch") ?? 25 * COPPER_PER_GOLD) / COPPER_PER_GOLD;
+
 // A material with no price needs a component pouch or the caster's focus.
 // The priced parts are the materialPlan's to find; an item's own spell (a
 // scroll, a wand) never asks (cast-guard.ts castFromItem).
-export function focusProblem(sheet: Pick<CharacterSheet, "name" | "class" | "classes" | "equipment"> & Partial<Pick<CharacterSheet, "features" | "feats" | "spellcasting">>, facts: SpellFacts | null): ToolError | null {
+export type FocusHolder = Pick<CharacterSheet, "name" | "class" | "classes" | "equipment"> & Partial<Pick<CharacterSheet, "features" | "feats" | "spellcasting">>;
+
+// The refusal a cast meets: what the caster lacks, and how to come by it. It
+// said only "Add one to the sheet", which no player can do, so a ranger who
+// learned Goodberry was refused it with no word of a pouch's price or where
+// one is sold (arc run acts I to III, finding 24). `noMarket` is the place
+// the caster stands at when nothing is sold there (market-here.ts).
+export function focusProblem(sheet: FocusHolder, facts: SpellFacts | null, noMarket: string | null = null): ToolError | null {
+  const missing = focusMissing(sheet, facts);
+  if (!facts || !missing) {
+    return null;
+  }
+  const buy = noMarket
+    ? `and nobody sells one at ${noMarket}: it waits for the next shop or town`
+    : "where adventuring gear is sold, in a shop or a town";
+  return {
+    error: `${facts.name} has a material component${facts.materialText ? ` (${facts.materialText.replace(/\.$/, "")})` : ""}: ${missing.words}. A component pouch costs ${POUCH_GP} gp, ${buy}. Nothing was spent.`,
+    refused: "rules",
+  };
+}
+
+// What a caster with neither a pouch nor a focus of theirs lacks for a
+// spell's unpriced material: the words of the refusal, and what would serve
+// beside a pouch (null where nothing else does). Null when they can cast it.
+export function focusMissing(sheet: FocusHolder, facts: SpellFacts | null): { words: string; other: string | null } | null {
   if (!facts?.material || materialComponents(facts).length) {
     return null;
   }
@@ -305,12 +333,12 @@ export function focusProblem(sheet: Pick<CharacterSheet, "name" | "class" | "cla
   if (genre?.kind === "cyberdeck") {
     return carriesCyberdeck(sheet.equipment) || sheet.equipment.some((item) => hasItemTag(item, "arcane_focus"))
       ? null
-      : { error: `${facts.name} has a material component${facts.materialText ? ` (${facts.materialText.replace(/\.$/, "")})` : ""}: ${sheet.name} needs their cyberdeck as the focus (${genre.feature}; a Cyberdeck or an arcane focus on the sheet) or a component pouch to cast it, and carries neither. Add one to the sheet. Nothing was spent.`, refused: "rules" };
+      : { words: `${sheet.name} needs their cyberdeck as the focus (${genre.feature}; a Cyberdeck or an arcane focus on the sheet) or a component pouch to cast it, and carries neither`, other: "a cyberdeck" };
   }
   if (genre?.kind === "kit") {
     return carriesDoctorKit(sheet.equipment)
       ? null
-      : { error: `${facts.name} has a material component${facts.materialText ? ` (${facts.materialText.replace(/\.$/, "")})` : ""}: ${sheet.name}'s focus is their kit and mask (${genre.feature}; a herbalism kit, a healer's kit or the beaked mask on the sheet) or a component pouch, and they carry neither. Add one to the sheet. Nothing was spent.`, refused: "rules" };
+      : { words: `${sheet.name}'s focus is their kit and mask (${genre.feature}; a herbalism kit, a healer's kit or the beaked mask on the sheet) or a component pouch, and they carry neither`, other: "a healer's kit" };
   }
   // The class the spell is cast as, where an entry per class lists it: a
   // focus serves its own class's spells (SRD 5.1, Druid: "a druidic focus as
@@ -331,7 +359,7 @@ export function focusProblem(sheet: Pick<CharacterSheet, "name" | "class" | "cla
       return null;
     }
     if (!kinds.length) {
-      return { error: `${facts.name} has a material component${facts.materialText ? ` (${facts.materialText.replace(/\.$/, "")})` : ""}: ${sheet.name} needs a component pouch or ${horror.map((rule) => `${rule.label} (${rule.feature})`).join(" or ")} to cast it, and carries neither. Add one to the sheet. Nothing was spent.`, refused: "rules" };
+      return { words: `${sheet.name} needs a component pouch or ${horror.map((rule) => `${rule.label} (${rule.feature})`).join(" or ")} to cast it, and carries neither`, other: horror.map((rule) => rule.label).join(" or ") };
     }
   }
   // SRD 5.1 names a focus for the classes above and no other: a ranger casts
@@ -343,12 +371,34 @@ export function focusProblem(sheet: Pick<CharacterSheet, "name" | "class" | "cla
   const pouchOnly = classIds.find((id) => POUCH_ONLY.has(id));
   if (!kinds.length && pouchOnly) {
     const who = pouchOnly === "ranger" ? "a ranger needs a component pouch; the SRD ranger has no spellcasting focus" : `a ${pouchOnly} who casts spells needs a component pouch; the class has no spellcasting focus`;
-    return { error: `${facts.name} has a material component${facts.materialText ? ` (${facts.materialText.replace(/\.$/, "")})` : ""}: ${who}, and ${sheet.name} carries none. Add one to the sheet. Nothing was spent.`, refused: "rules" };
+    return { words: `${who}, and ${sheet.name} carries none`, other: null };
   }
   const allowed = kinds.length ? kinds : Object.keys(FOCI);
   if (sheet.equipment.some((item) => allowed.some((kind) => hasItemTag(item, FOCI[kind])))) {
     return null;
   }
   const what = kinds.length ? kinds.map((kind) => (kind === "arcane" ? "an arcane focus" : kind === "holy" ? "a holy symbol" : kind === "druidic" ? "a druidic focus" : kind === "instrument" ? "a musical instrument" : "artisan's tools")).join(" or ") : "a spellcasting focus";
-  return { error: `${facts.name} has a material component${facts.materialText ? ` (${facts.materialText.replace(/\.$/, "")})` : ""}: ${sheet.name} needs a component pouch or ${what} to cast it, and carries neither. Add one to the sheet. Nothing was spent.`, refused: "rules" };
+  return { words: `${sheet.name} needs a component pouch or ${what} to cast it, and carries neither`, other: what };
+}
+
+// What a hero picking this spell does not have for it (the level-up, the
+// builder, the sheet's spell book): the pouch or focus every unpriced
+// material needs, or the priced components they carry none of. Null when
+// nothing is missing. The cast is judged on its own when it comes.
+export type MissingMaterial = { kind: "focus"; other: string | null; gp: number } | { kind: "priced"; what: string; gp: number; count: number; per?: MaterialComponent["per"]; consumed: boolean };
+
+export function missingMaterials(sheet: FocusHolder, facts: SpellFacts | null): MissingMaterial[] {
+  const focus = focusMissing(sheet, facts);
+  if (focus) {
+    return [{ kind: "focus", other: focus.other, gp: POUCH_GP }];
+  }
+  return materialComponents(facts).flatMap((component) => {
+    const words = materialWords(component.what);
+    const carried = sheet.equipment
+      .filter((item) => item.worth && (!words.length || words.some((word) => textKey(item.name).includes(word))))
+      .reduce((sum, item) => sum + (item.worth ?? 0) * Math.max(1, item.qty ?? 1), 0);
+    return carried >= component.gp * component.count
+      ? []
+      : [{ kind: "priced", what: component.what, gp: component.gp, count: component.count, ...(component.per ? { per: component.per } : {}), consumed: component.consumed } as const];
+  });
 }

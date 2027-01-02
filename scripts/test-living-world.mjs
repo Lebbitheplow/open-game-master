@@ -274,7 +274,7 @@ test("a walk across town hears only what is newer than the party's last news", (
 
 test("the table's line tells the news it counts", () => {
   const one = news.newsLineText('Off-screen, "The Pulling Tide" advanced: Three fishing boats fail to return');
-  assert.equal(one, '"The Pulling Tide" advanced: Three fishing boats fail to return.');
+  assert.equal(one, "Three fishing boats fail to return.");
   assert.equal(news.arrivalNewsLine("Harrowmere", [one]), `Word reaches you in Harrowmere: ${one}`);
   assert.equal(news.arrivalNewsLine("Harrowmere", [one, "Dried Cove is now abandoned."]), `Word reaches you in Harrowmere, 2 pieces of news: ${one} Dried Cove is now abandoned.`);
   assert.ok(news.newsLineText(`Off-screen, ${"word ".repeat(80)}`).length <= 241);

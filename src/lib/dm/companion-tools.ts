@@ -47,8 +47,10 @@ import { portraitStatus, queueCompanionPortrait } from "@/lib/portrait";
 import { settingClassIds } from "@/lib/classes";
 import { TOLD_GENDER_HELP, TOLD_GENDERS, toldGender } from "@/lib/gender";
 import { attractionFromTold, TOLD_ATTRACTION } from "@/lib/attraction";
-import { companionNpcFor, lastingCompanion, rememberDepartingSheet } from "@/lib/db/companion-npcs";
-import { getNpcByName, type Npc } from "@/lib/db/npcs";
+import { bringVoice, portraitOnFile, companionNpcFor, lastingCompanion, rememberDepartingSheet } from "@/lib/db/companion-npcs";
+import { getNpcByName, listNpcs, setNpcState, type Npc } from "@/lib/db/npcs";
+import { companionAlready, personNamed, standsInFight } from "@/lib/dm/one-body";
+import { stateAfterFight } from "@/lib/dm/party-npcs-fight-logic";
 import { returningCompanion, settleReturn } from "@/lib/dm/companion-return";
 import { rosterCompanion } from "@/lib/dm/authored-companion";
 import { presetFor, packFor } from "@/lib/worlds/preset";
@@ -67,6 +69,7 @@ import {
   type CreateSheetInput,
 } from "@/lib/schemas/sheet";
 import { badArguments, toolError, type ToolResult } from "@/lib/dm/tool-errors";
+import { creatureCalled, creatureDescribed } from "@/lib/dm/npc-creature";
 import { textKey } from "@/lib/language/text-logic";
 import { unknownSheetRef } from "@/lib/dm/rolls";
 import { goneSummon } from "@/lib/dm/summon-gone";
@@ -319,6 +322,43 @@ export function handleAddCompanion(
   }
   if (args.values?.some((held) => held.value === "faction_loyalty" && !held.faction)) {
     return { error: "A faction_loyalty value names its faction: send faction with it, or leave that value out. Nothing was added.", retry: true };
+  }
+
+  const already = companionAlready(campaign.id, args.name);
+  if (already) {
+    return {
+      error: `${already.name} is at this table already, on a sheet of their own (characterId=${already.id}). Nothing was added. ${
+        already.companionKind === "guest" && args.kind === "party" && mode === "full"
+          ? "To keep them on as a lasting member, send them off with dismiss_companion and add them again."
+          : "Somebody else of that name joins under one that tells the two apart."
+      }`,
+      retry: true,
+    };
+  }
+  // A sheet is a person's: a race, a class, a weapon in the hand. A manticore
+  // recruited here came out a human fighter with a sword (issue 1785). It
+  // joins as a tracked NPC, who fights beside the party as its own block.
+  const people = findRace(slugify(args.race ?? ""));
+  const creature =
+    (args.race && !people ? creatureCalled(campaign, args.race) : null) ??
+    creatureDescribed(campaign, { name: args.name, ...(people ? {} : { trait: args.personality }) });
+  // One who left the party, or whom the table's authors wrote, has a sheet.
+  const joinsAt = args.level ?? partyAverageLevel(sheets);
+  const written = creature && args.kind === "party" ? (returningCompanion(campaign, args.name, joinsAt) ?? rosterCompanion(campaign, args.name, joinsAt)) : null;
+  if (creature && !written) {
+    return {
+      error: `${args.name} is a creature (${creature.name}), and a companion's sheet is a person's: a race, a class and weapons. Nothing was added. Bring them along as what they are: set_npc {"name":${JSON.stringify(args.name)},"race":${JSON.stringify(creature.name)}}, then npc_state {"name":${JSON.stringify(args.name)},"withParty":true}. They go where the party goes and fight beside it with the ${creature.name}'s own stat block. If that is only what a person is called, send another name.`,
+      retry: true,
+    };
+  }
+  // Someone of the story who is in this fight already gets no second body in
+  // it: what has happened to them here stays on the one they have.
+  const standing = standsInFight(campaign, args.name);
+  if (standing) {
+    return {
+      error: `${standing.displayName} is already in this fight (enemyId=${standing.id}), so a sheet now would put a second one of them on the board. Nothing was added. Play them there with the enemy tools; they can join with a sheet once the fight is over.`,
+      retry: true,
+    };
   }
 
   const notes: string[] = [];
@@ -596,8 +636,15 @@ export function finalizeNewCompanion(
   formerSheetIds: readonly string[] = [],
 ): { sheet: CharacterSheet; hadEncounter: boolean } {
   const botUser = createCompanionUser(input.name);
-  const created = createSheet(campaign.id, botUser.id, level, input, libraryCharacterId, { companion: true });
+  // Someone the party already met keeps the face they were met with; a sheet
+  // that brings its own portrait keeps that one. One who comes back wears
+  // what the table saw of them last: away from the party that was their row's.
+  const knownFace = () => portraitOnFile(campaign.id, input.name, personality);
+  const portrait = formerSheetIds.length ? (knownFace() ?? input.portrait) : (input.portrait ?? knownFace());
+  const created = createSheet(campaign.id, botUser.id, level, { ...input, portrait }, libraryCharacterId, { companion: true });
   const marked = markSheetAsCompanion(created.id, kind, personality) ?? created;
+  // And the voice they were heard in.
+  bringVoice(created, personality);
   // The class features' picks it owes, a fighting style or invocations.
   settleCompanionPicks(campaign, marked.id);
   // At a one-player table the AI runs, a party companion follows that player
@@ -645,6 +692,7 @@ export function finalizeNewCompanion(
       // A GM-written companion's backstory is its brief, already the
       // personality; a built one's is its own.
       backstory: input.backstory && input.backstory !== personality ? input.backstory : undefined,
+      knownFace,
     });
   }
 
@@ -787,7 +835,15 @@ function removeCompanion(campaign: Campaign, sheet: CharacterSheet, reason?: str
   // companion's: it names the NPC again. A guest with no row of their own,
   // or a former companion back for one fight, is away again.
   rememberDepartingSheet(sheet);
-  const home = sheet.deathSaves?.dead ? null : npcBehindGuest(campaign, sheet);
+  const person = npcBehindGuest(campaign, sheet);
+  // What befell them as a guest is in their own record too, as it is for one
+  // who fought beside the party with no sheet (party-npcs-fight.ts): one who
+  // fell would walk into the party's next fight unhurt.
+  const after = person ? stateAfterFight(person.state, { status: sheet.deathSaves?.dead ? "dead" : "alive", currentHp: sheet.currentHp }) : null;
+  if (person && after && after.condition !== person.state.condition) {
+    setNpcState(person.id, after);
+  }
+  const home = sheet.deathSaves?.dead ? null : person;
   const bonds = sheet.deathSaves?.dead
     ? endRelationshipsWithSubject(campaign.id, sheet.name, (bond) => `${sheet.name}, who travelled with ${bond.characterName}, fell`)
     : home
@@ -819,7 +875,7 @@ function npcBehindGuest(campaign: Campaign, sheet: CharacterSheet): Npc | null {
   if (sheet.companionKind !== "guest") {
     return null;
   }
-  const npc = getNpcByName(campaign.id, sheet.name);
+  const npc = getNpcByName(campaign.id, sheet.name) ?? personNamed(listNpcs(campaign.id), sheet.name);
   return npc && !npc.companionSheetId ? npc : null;
 }
 

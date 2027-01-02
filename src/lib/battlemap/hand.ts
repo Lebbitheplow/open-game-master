@@ -6,9 +6,11 @@
 // a card never promises something pc_attack or the cast tools would refuse.
 // Pure and database-free: scripts/test-hand.mjs drives every branch. What a
 // card says once it is played lives next door in hand-play.ts.
+import { withAbilityGlyph } from "@/lib/battlemap/ability-glyphs";
 import { actionCards } from "@/lib/battlemap/hand-actions";
 import { hasMessage } from "@/lib/i18n/translate";
 import { racialNaturalWeapon } from "@/lib/srd/racial-weapons";
+import { contentName } from "@/lib/content/names";
 import { translate, type Locale } from "@/lib/messages-logic";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
@@ -22,7 +24,7 @@ import { magicWeaponOfRow, type WeaponGear } from "@/lib/dm/gear-attack";
 import { bonusRouteFor, kiLeft, usesLeft, type BonusRoute, type MoveAction } from "@/lib/dm/bonus-routes";
 import { slowedSpeed } from "@/lib/dm/vitals-logic";
 import { martialArtsApplies } from "@/lib/dm/pc-attack-options";
-import { attackOptionsFor, bonusStrikeCards, fastHandsCards, kiCards } from "@/lib/battlemap/hand-class";
+import { attackOptionsFor, bonusStrikeCards, fastHandsCards, kiCards, steadyAimCards } from "@/lib/battlemap/hand-class";
 import { featContestRoute } from "@/lib/battlemap/hand-feats";
 import { beastAttackIcon } from "@/lib/battlemap/attack-art";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -128,7 +130,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
   const profs = sheet.proficiencies.weapons;
   const allowed = Math.max(1 + riders.extraAttacks, turn.attacksAllowed ?? 0);
   const thirsting = thirstingBladeAttacks(sheet) > riders.extraAttacks;
-  const standing = standingGate(sheet, turn, "attack");
+  const standing = standingGate(sheet, turn, "attack", t);
   // Martial Arts only with no armor and no shield (the engine's own gate).
   const martialArts = martialArtsApplies(sheet);
   // A shield on the arm keeps a versatile weapon in one hand, whatever is
@@ -223,7 +225,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
     // Which weapon is out, on the card itself (held-default.ts): a player
     // could not tell, and asked for one they thought was drawn.
     const wield = natural ? undefined : wieldOf(sheet, name);
-    if (wield === "stowed") notes.push(guessDrawNote(sheet, name) ?? t("Packed away: the attack draws it with your free object interaction."));
+    if (wield === "stowed") notes.push(guessDrawNote(sheet, name, t) ?? t("Packed away: the attack draws it with your free object interaction."));
     // Thirsting Blade's second swing is the pact weapon's alone, and the
     // engine counts it only once the turn has a budget.
     const pact = srd !== null && !natural && isPactWeapon(sheet, name, !profile.ranged);
@@ -242,7 +244,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
       ? attackDamageLine({ sheet, turn, profile, riders, kind: "weapon", atRange: true }, t).damage
       : null;
     const thrownDamage = thrown && thrown !== damage ? thrown : null;
-    if (thrownDamage) notes.push(`Thrown at range: ${thrownDamage}, without the melee bonuses.`);
+    if (thrownDamage) notes.push(t("Thrown at range: {damage}, without the melee bonuses.", { damage: thrownDamage }));
     if (shillelagh) notes.push(`${shillelagh.note}.`);
     if (hexed) notes.push(`${hexed.note}.`);
     notes.push(...profile.riderNotes.map((note) => `${note}.`));
@@ -253,7 +255,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
       notes.push(profile.thrown ? t("Versatile: say two hands in melee for the bigger die.") : t("Versatile: say two hands for the bigger die."));
     }
     const ammoKind = srd?.properties?.includes("ammunition") ? ammoKindForWeapon(srd.name) : null;
-    const ammoPick = ammoKind && !offHand && options.magicAmmo !== false ? ammoChoice(sheet.equipment, srd?.name) : null;
+    const ammoPick = ammoKind && !offHand && options.magicAmmo !== false ? ammoChoice(sheet.equipment, srd?.name, t) : null;
     const ammo = ammoKind ? findAmmo(sheet.equipment, ammoKind) : null;
     const empty = ammoKind !== null && ammo === null;
     const ammoLabel = ammoKind ? t(AMMO_KEY[ammoKind]) : "";
@@ -317,7 +319,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
       const opened: Gate = rule
         ? { reason: offHandProblemReason(rule.error, name, sheet.name, shieldName, dualWielder, t), spent: false }
         : null;
-      return gated(card, standing, costGate("bonus", turn, sheet, `an off-hand attack with ${name}`, t), opened, undrawnGate(sheet, turn, name, t));
+      return gated(card, standing, costGate("bonus", turn, sheet, `an off-hand attack with ${name}`, t, t("an off-hand attack with {weapon}", { weapon: contentName("items", name, (t as { locale?: Locale }).locale ?? "en") })), opened, undrawnGate(sheet, turn, name, t));
     }
     // The Auto-Loader Harness's extra firearm attack keeps its card open
     // (src/lib/srd/genre-b-steampunk-attacks.ts, as pc_attack spends it).
@@ -436,7 +438,9 @@ function riderCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders,
             dice: use === "grapple" ? t("+{die} Athletics", { die }) : `+${die}`,
             rules: t(rules),
             resource: t("Dice {left}/{max}", { left, max: pool.max }),
-            icon: { kind: "feature", key: name, family: "class-fighter" },
+            icon: picks.length
+              ? { kind: "option", key: `Maneuver: ${name}`, family: "option-maneuver" }
+              : { kind: "feature", key: name, family: "class-fighter" },
             damage: use === "grapple" ? null : die,
             damageType: "",
             pool: "sub_superiority_dice",
@@ -518,11 +522,12 @@ const BASIC_RULE_KEY: Record<BasicActionId, string> = {
   mount: "Onto {mount}: half your speed.",
   wake: "An action: shake an ally within 5 ft out of Sleep or Hypnotic Pattern. They wake still prone.",
   study: "An action: an Insight check, DC {dc}, to tell who leads the enemy. A success marks the leader for the whole party.",
+  "steady-aim": "A bonus action, before you move: advantage on your next attack this turn, and your speed is 0 until the turn ends.",
 };
 
 // The basics' own words, keyed so a French reader's cards read like the
 // tutorial that promises them (SRD 5.1 FR print: Esquiver, Foncer,
-// Se désengager, Empoigner, Bousculer).
+// Se désengager, Agripper, Bousculer).
 const BASIC_NAME_KEYS: Record<BasicActionId, string> = {
   dodge: "Dodge",
   dash: "Dash",
@@ -542,6 +547,7 @@ const BASIC_NAME_KEYS: Record<BasicActionId, string> = {
   mount: "Mount",
   wake: "Wake",
   study: "Study",
+  "steady-aim": "Steady Aim",
 };
 
 function basicCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders, board: HandOptions["board"], t: T = enT): HandCard[] {
@@ -563,7 +569,7 @@ function basicCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders,
   const prone = sheet.conditions.some((entry) => entry.trim().toLowerCase() === "prone");
   // A spell's hold (Web, Maze, Irresistible Dance): take_action escape breaks
   // it when no grapple does (src/lib/dm/spell-escape.ts).
-  const hold = grappled ? null : spellHoldOf(sheet);
+  const hold = grappled ? null : spellHoldOf(sheet, t);
   const cards: HandCard[] = [];
   const athletics = derived.skills.athletics ?? derived.abilityMods.str;
   const make = (basic: (typeof BASICS)[number], route: BonusRoute | null): HandCard => {
@@ -639,8 +645,8 @@ function basicCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders,
     // (src/lib/dm/ar-ws-squeeze.ts): 5 feet of movement, so the card costs
     // no action and rolls nothing.
     if (basic.id === "escape" && squeezeSlips(sheet)) {
-      const slip: HandCard = { ...make(basic, null), cost: "free", dice: "", roll: "no roll", condition: "", rules: `${slipFeatureOf(sheet)?.name ?? "Your slip"}: you slip free for 5 feet of movement. No action, no roll.` };
-      cards.push(gated(slip, standingGate(sheet, turn, "move")));
+      const slip: HandCard = { ...make(basic, null), cost: "free", dice: "", roll: t("no roll", { context: "table.hand.roll.none" }), condition: "", rules: t("{feature}: you slip free for 5 feet of movement. No action, no roll.", { feature: slipFeatureOf(sheet)?.name ?? t("Your slip") }) };
+      cards.push(gated(slip, standingGate(sheet, turn, "move", t)));
       continue;
     }
     // Escape is only there to take while something holds you.
@@ -748,15 +754,15 @@ export function deriveHand(sheet: CharacterSheet, turn: HandTurn = FRESH_TURN, o
   const spells = spellCards(sheet, turn, riders, options, t, locale).map(swung);
   // Arcane Abeyance's and Master Scrivener's counters are the door cards'
   // (hand-feature-doors.ts), which name the spell their engines need.
-  const features = featureCards(sheet, turn, t, locale).filter((card) => !card.pool || !DOOR_COUNTERS.includes(card.pool)).map((card) => darkBound(card, options.board));
+  const features = featureCards(sheet, turn, t, locale, options.board).filter((card) => !card.pool || !DOOR_COUNTERS.includes(card.pool)).map((card) => darkBound(card, options.board));
   // By name, and by the spend a card plays (Arcane Jolt's two cards are one spend, and so are Cauterizing Flames' two reactions).
   const taken = new Set(features.flatMap((card) => [textKey(card.name), ...(card.intent.card === "reaction" ? [textKey(card.intent.feature)] : []), ...(card.intent.card === "feature" && card.intent.resourceId ? [textKey(card.intent.resourceId)] : [])]));
-  return [
+  const cards: HandCard[] = [
     ...attacks,
     ...riderCards(sheet, turn, riders, t),
     ...spells,
-    ...ringSpellCards(sheet, turn, riders, options).map(swung),
-    ...(options.items === false ? [] : itemSpellCards(sheet, turn, riders, options, t).map(swung)),
+    ...ringSpellCards(sheet, turn, riders, options, t, locale).map(swung),
+    ...(options.items === false ? [] : itemSpellCards(sheet, turn, riders, options, t, locale).map(swung)),
     ...features,
     // A workshop feature's actions (hand-actions.ts).
     ...actionCards(sheet, turn, options, t, locale).map(swung),
@@ -768,7 +774,9 @@ export function deriveHand(sheet: CharacterSheet, turn: HandTurn = FRESH_TURN, o
     ...basicCards(sheet, turn, riders, options.board, t).map((card) => (card.id === "basic:ready" ? withReadySpells(card, spells, t) : card)),
     ...gearCards(sheet, turn, options.gear, options.board?.walled, t, options.board?.silence?.by ?? null, options.kindles),
     ...fastHandsCards(sheet, turn, t),
+    ...(options.steadyAim === false ? [] : steadyAimCards(sheet, turn, options.board?.moved === true, t)),
   ];
+  return cards.map((card) => withAbilityGlyph(card, t));
 }
 
 // Ready commits to one action (SRD 5.1; src/lib/dm/readied-kinds.ts): an

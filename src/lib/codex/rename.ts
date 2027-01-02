@@ -12,6 +12,7 @@ import { forgetCodexScan } from "@/lib/codex/codex";
 import { getWorldDoc, hasWorldDoc } from "@/lib/db/world-forge";
 import { refOf } from "@/lib/worldforge/model";
 import { docTexts } from "@/lib/worldforge/rename-texts";
+import { toldFact, toldNewsLine } from "@/lib/world/news-told-logic";
 import { WORLD, worldSession, type WorldSession } from "@/lib/codex/rename-world";
 import type { CodexKind } from "@/lib/codex/codex-logic";
 import {
@@ -170,11 +171,14 @@ function cellsFor(campaignId: string, subject: Subject, viewer: RenameViewer): R
     add("notes", "campaign_notes", note.id, "title", note.title, note.title || "");
     add("notes", "campaign_notes", note.id, "body", note.body, note.title || "");
   }
-  for (const row of rows<{ id: string; subject: string; fact: string; known_by: string }>(
-    `SELECT id, subject, fact, known_by FROM world_facts WHERE campaign_id = ? AND status = 'active'`,
+  for (const row of rows<{ id: string; subject: string; fact: string; known_by: string; source: string }>(
+    `SELECT id, subject, fact, known_by, source FROM world_facts WHERE campaign_id = ? AND status = 'active'`,
     campaignId,
   )) {
-    const quiet = !viewer.storyteller && isStorytellerFact(parseKnownBy(row.known_by));
+    // News the party heard still holds the GM's note behind it: renamed with
+    // the rest, and counted, never quoted to a seat that plays.
+    const told = toldFact(row);
+    const quiet = !viewer.storyteller && (isStorytellerFact(parseKnownBy(row.known_by)) || told.fact !== row.fact || told.subject !== row.subject);
     for (const column of ["subject", "fact"] as const) {
       if (row[column]) {
         cells.push({ group: "facts", table: "world_facts", id: row.id, column, value: row[column], label: row.subject, ...(quiet ? { quiet } : {}), ...(column === "subject" ? { pointer: true } : {}) });
@@ -194,11 +198,15 @@ function cellsFor(campaignId: string, subject: Subject, viewer: RenameViewer): R
   // What the story said: the GM's and the system's lines (a player's own
   // words stay theirs), the GM's written beats, and the memory index's copy
   // of the transcript, so recall finds the new name.
-  for (const row of rows<{ id: string; seq: number; content: string; speech_json: string | null; speaker_json: string | null; variants_json: string | null; spoken_json: string | null }>(
-    `SELECT id, seq, content, speech_json, speaker_json, variants_json, spoken_json FROM campaign_messages WHERE campaign_id = ? AND author_type IN ('dm', 'system') ORDER BY seq`,
+  for (const row of rows<{ id: string; seq: number; author_type: string; content: string; speech_json: string | null; speaker_json: string | null; variants_json: string | null; spoken_json: string | null }>(
+    `SELECT id, seq, author_type, content, speech_json, speaker_json, variants_json, spoken_json FROM campaign_messages WHERE campaign_id = ? AND author_type IN ('dm', 'system') ORDER BY seq`,
     campaignId,
   )) {
-    add("story", "campaign_messages", row.id, "content", row.content, "");
+    if (row.content) {
+      // A news line from before the party was told less than the GM.
+      const quiet = !viewer.storyteller && row.author_type === "system" && toldNewsLine(row.content) !== row.content;
+      cells.push({ group: "story", table: "campaign_messages", id: row.id, column: "content", value: row.content, label: "", ...(quiet ? { quiet } : {}) });
+    }
     add("story", "campaign_messages", row.id, "speech_json", row.speech_json, "", true);
     add("story", "campaign_messages", row.id, "speaker_json", row.speaker_json, "", true);
     add("story", "campaign_messages", row.id, "variants_json", row.variants_json, "", true);

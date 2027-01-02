@@ -441,7 +441,10 @@ export async function openTestFight(input: {
     });
     publishWithSeq(campaign.id, seq, "message_added", { message: note });
 
-    const deployed = await deployTemplate(campaign, userId, fight);
+    // Whose fight it is, is read off the workshop's pages: the test table
+    // has none of its factions, and the fight's copy still names the
+    // workshop's.
+    const deployed = await deployTemplate(campaign, userId, fight, {}, workshop.id);
     if (!deployed.ok) {
       deleteCampaignWithFiles(campaign.id);
       return { ok: false, status: 409, error: `The fight would not start for that party: ${deployed.error}` };

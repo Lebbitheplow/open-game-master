@@ -33,7 +33,8 @@ import { spendCombatDie } from "@/lib/dm/ar-wbf-bard-dice";
 import { breakConcentration } from "@/lib/dm/concentration";
 import { critDamageExpression } from "@/lib/dm/encounter-logic";
 import { tryParry } from "@/lib/dm/enemy-reactions";
-import { publishFx, tokenPosition } from "@/lib/dm/fx";
+import { soundOffBoard, tokenPosition } from "@/lib/dm/fx";
+import { captureDirectFx, publishDirectFx } from "@/lib/dm/resolved-area-fx";
 import { gearHitWithoutDamage } from "@/lib/dm/gear-weapon-hit";
 import { claimHitRiders } from "@/lib/dm/pc-attack-damage";
 import { applyRiderCondition, clearHitSpent, openCurvingShot, spendOnHit } from "@/lib/dm/pc-attack-riders";
@@ -46,10 +47,13 @@ import { openLastHit } from "@/lib/dm/last-hit";
 import { chargedBudget } from "@/lib/dm/mt-fb-charge";
 import { growBeastForm } from "@/lib/dm/mt-fb-beast";
 import { beguilingBroken } from "@/lib/dm/mt-fb-arrow-riders";
+import { duelBroken } from "@/lib/dm/compelled-duel";
 import { NATURAL_HIT } from "@/lib/srd/mt-fb-run";
 import { BOW_HIT, isBow } from "@/lib/srd/mt-fb-arcane-shot";
 import { authoredNaturalWeapon } from "@/lib/srd/authored-effects-more";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
+import { weaponNamed } from "@/lib/srd/weapons";
+import { weaponSound, type BlowSound } from "@/lib/battlemap/blow-sound-logic";
 import { planAttackFx, type RollVisibility } from "@/lib/battlemap/fx-plan";
 import { GREAT_WEAPON_MASTER_READY, BRUTAL_ATTACK_USED, brutalAttackApplies, ORCISH_FURY, PIERCER_USED, SAVAGE_ATTACKER_USED, savageAttackerApplies } from "@/lib/srd/feat-combat";
 import { holdsFeat } from "@/lib/srd/feat-effects";
@@ -134,6 +138,11 @@ export function judgeSwing(scene: SwingScene, record: AttackRecord, toHit: RollR
   // A Beguiling Arrow's charm ends when the ally it charmed the creature by
   // attacks it (mt-fb-arrow-riders.ts).
   beguilingBroken(campaign.id, scene.sheet.id, record.targetEnemyId);
+  // An attack at anyone but the foe of their Compelled Duel ends it.
+  const duelEnded = duelBroken(campaign, null, scene.sheet.id, [record.targetEnemyId]);
+  if (duelEnded) {
+    notes.push(duelEnded);
+  }
   // The natural weapon a rage grows is the first one it attacks with (mt-fb-beast.ts).
   growBeastForm(campaign.id, scene.sheet.id, authoredNaturalWeapon(scene.sheet, record.weapon));
   const foeSlayer = turn && !turn.budget.oncePerTurn.includes(FOE_SLAYER) ? (record.extras?.foeSlayer ?? 0) : 0;
@@ -261,14 +270,15 @@ export function missSwing(scene: SwingScene, record: AttackRecord, judged: Judge
   if (curving) {
     notes.push(curving);
   }
-  emitAttackFx(campaign.id, attackStage(campaign.id, sheet, enemy), {
+  emitAttackFx(campaign, attackStage(campaign.id, sheet, enemy), {
     hit: false,
     crit: false,
     fumble: judged.natural1,
     ranged: record.ranged === true,
+    sound: blowSound(record),
     damageType: record.damageType ?? "",
     visibility,
-  });
+  }, record);
   const fresh = getFoe(enemy.id);
   // The half a miss deals is rolled too: a held Destructive Wrath takes it
   // when it is lightning or thunder.
@@ -316,7 +326,7 @@ export function hitSwing(scene: SwingScene, record: AttackRecord, judged: Judged
   // The net deals no damage: a hit restrains a creature that is Large or
   // smaller and can be restrained at all.
   if (record.special === "net") {
-    emitAttackFx(campaign.id, stage, { hit: true, crit: false, ranged: true, damageType: "", visibility });
+    emitAttackFx(campaign, stage, { hit: true, crit: false, ranged: true, damageType: "", visibility });
     // Its own source, so breaking or cutting the net ends this restraint
     // and no other (net-hold.ts).
     const held = applyRiderCondition(campaign, getFoe(enemy.id) ?? enemy, "restrained", { maxSize: "Large", meta: { source: NET_HOLD } });
@@ -358,7 +368,7 @@ export function hitSwing(scene: SwingScene, record: AttackRecord, judged: Judged
   // water on a creature neither fiend nor undead (gear-weapon-hit.ts).
   const markOnly = record.gearWeapon ? gearHitWithoutDamage(campaign, getFoe(enemy.id) ?? enemy, record.gearWeapon) : null;
   if (markOnly) {
-    emitAttackFx(campaign.id, stage, { hit: true, crit: false, ranged: record.ranged === true, damageType: record.damageType ?? "", visibility });
+    emitAttackFx(campaign, stage, { hit: true, crit: false, ranged: record.ranged === true, sound: blowSound(record), damageType: record.damageType ?? "", visibility });
     pushLine(notes, finishSwing(scene, record, { hit: true, damage: 0 }));
     return { done: { damage: 0, ...(record.damageType ? { damageType: record.damageType } : {}), note: markOnly } };
   }
@@ -538,15 +548,27 @@ export function attackStage(campaignId: string, sheet: CharacterSheet, enemy: En
   return { from: from.at, to: to.at, fromTokenId: from.tokenId, toTokenId: to.tokenId };
 }
 
+// What a sheet's attack sounds like: its spell, or the gun it fires.
+export function blowSound(record: AttackRecord): BlowSound | undefined {
+  return record.kind === "spell"
+    ? "spell"
+    : weaponSound({ ranged: record.ranged === true, firearm: weaponNamed(record.base ?? record.weapon)?.category === "firearm", names: [record.base, record.weapon] });
+}
+
 export function emitAttackFx(
-  campaignId: string,
+  campaign: Campaign,
   stage: AttackStage,
-  outcome: { hit: boolean; crit: boolean; fumble?: boolean; ranged: boolean; damage?: number; damageType?: string; visibility: RollVisibility },
+  outcome: { hit: boolean; crit: boolean; fumble?: boolean; ranged: boolean; sound?: BlowSound; damage?: number; damageType?: string; visibility: RollVisibility },
+  record?: AttackRecord,
 ) {
   if (!stage) {
+    soundOffBoard(campaign.id, (nowhere) => planAttackFx({ from: nowhere, to: nowhere, ...outcome }));
     return;
   }
   // Damage to an enemy is a DM secret; the client strips the number for seats
   // without real enemy numbers.
-  publishFx(campaignId, planAttackFx({ ...stage, ...outcome, secretNumbers: true }));
+  const direct = record?.kind === "spell" && outcome.visibility === "public" && record.attackerId && record.targetEnemyId
+    ? captureDirectFx(campaign, record.fxSpell, record.attackerId, record.targetEnemyId)
+    : undefined;
+  publishDirectFx(campaign.id, planAttackFx({ ...stage, ...outcome, spell: direct?.spell, secretNumbers: true }), direct);
 }

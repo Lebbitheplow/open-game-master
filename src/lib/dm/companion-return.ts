@@ -5,7 +5,7 @@ import { deleteCalendarEvent } from "@/lib/db/calendar-events";
 import { departedSheet, saveConscience, type DepartedSheet } from "@/lib/db/companion-conscience";
 import { CONTENT } from "@/lib/dm/conscience-logic";
 import { clearDeparture, companionDeparture, listDepartures, saveDeparture } from "@/lib/db/companion-departures";
-import { companionNpcFor, departedCompanion, forgetDepartedSheet } from "@/lib/db/companion-npcs";
+import { bringVoice, companionNpcFor, departedCompanion, forgetDepartedSheet } from "@/lib/db/companion-npcs";
 import { deleteEncounterTemplate } from "@/lib/db/encounter-templates";
 import type { EnemyStats } from "@/lib/bestiary/statblock";
 import { applyWear, sheetStatBlock, slotPools } from "@/lib/dm/companion-statblock";
@@ -230,6 +230,8 @@ export function fieldReturning(campaign: Campaign, npcId: string, name: string):
   if (npc) {
     setNpcAttitude(npc.id, "hostile", "");
   }
+  // The voice they left with, as the sheet they come back on is a new one.
+  bringVoice(sheet);
   if (back.gone.templateId) {
     deleteEncounterTemplate(back.gone.templateId);
   }

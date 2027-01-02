@@ -4,7 +4,6 @@ import { normalizeRollEntries } from "../dm/roll-table-logic.ts";
 import { evaluateEncounter } from "../srd/encounter-math.ts";
 import type {
   AdventureBook,
-  BookEntry,
   BookFight,
   BookImage,
   BookLead,
@@ -16,6 +15,8 @@ import type {
   BookStatBlock,
   BookTable,
 } from "./book-model.ts";
+import { entryOf } from "./book-entry-logic.ts";
+import { clocksOf, cluesByCard, looseSecrets, mapPictures, personWords, regionMaps, withArticle, worldText } from "./book-gather-logic.ts";
 
 // A workshop's prep, read in the order a stranger would read it as a book:
 // the backstory and the hooks first, then every other storyboard card as a
@@ -35,6 +36,11 @@ export type BookExtras = {
   creatureOf: (ref: string) => { name: string; xp: number; cr: number } | null;
   // Each pregen's portrait, by its place in the bundle's list.
   pregenPortraits: BookImage[];
+  // Each map's own id, by its place in the bundle's list: what its painted
+  // dressing is dealt from (book-gather-logic.ts mapPictures).
+  mapSeedKeys?: string[];
+  // What an entry's licence asks a copy to say, by its name.
+  creditOf?: (entry: WorkshopBundle["homebrew"][number]) => string[];
 };
 
 const INTRO_KINDS = new Set(["backstory", "hook"]);
@@ -162,23 +168,17 @@ export function pregenOf(raw: { name: string; level: number; sheet: unknown }, p
   };
 }
 
-// A shelf entry the adventure brings with it: a new item, spell or option,
-// with the one line a book prints under its name.
-export function entryOf(entry: { kind: string; name: string; data: unknown }): BookEntry {
-  const data = (entry.data ?? {}) as Record<string, unknown>;
-  const level = Number(data.level);
-  const line =
-    entry.kind === "spell"
-      ? [Number.isFinite(level) ? (level === 0 ? "cantrip" : `level ${level}`) : "", str(data.school)].filter(Boolean).join(" ")
-      : [str(data.type) || str(data.category), str(data.rarity), data.requires_attunement || data.attunement ? "requires attunement" : ""].filter(Boolean).join(", ");
-  return { name: entry.name, kind: entry.kind, line, text: str(data.desc) };
-}
+const castText = (trait: string, world: { article: string; truth: string }) => ({ trait, article: world.article, truth: world.truth });
+const factionText = (blurb: string, world: { article: string; truth: string }) => ({ blurb: withArticle(blurb, world.article), truth: world.truth });
 
 export function adventureBookOf(bundle: WorkshopBundle, extras: BookExtras): AdventureBook {
   const cards = bundle.storyboard;
   const order = readingOrder(cards);
   const numberOf = new Map(order.map((index, position) => [index, position + 1]));
-  const mapArt = (index: unknown) => at(bundle.maps, index)?.backdrop ?? "";
+  const battle = mapPictures(bundle, extras.mapSeedKeys ?? []);
+  const regions = regionMaps(bundle);
+  const clues = cluesByCard(bundle);
+  const mapArt = (index: unknown) => at(battle.pictures, index) ?? "";
   const shown = new Set<string>();
   // A picture is printed where it is first met, and not again in the
   // chapters; Appendix B has every map whole.
@@ -190,9 +190,12 @@ export function adventureBookOf(bundle: WorkshopBundle, extras: BookExtras): Adv
   const placeOf = (index: unknown): BookPlace | null => {
     const location = at(bundle.locations, index);
     if (!location) return null;
+    const world = worldText(bundle, "location", index as number, location.layoutDescription);
     return {
       name: location.name,
-      description: location.layoutDescription,
+      description: withArticle(location.layoutDescription, world.article),
+      truth: world.truth,
+      picture: world.picture,
       partOf: location.partOf ?? "",
       connections: location.connections,
       map: mapArt(location.map),
@@ -241,6 +244,7 @@ export function adventureBookOf(bundle: WorkshopBundle, extras: BookExtras): Adv
       fight,
       map: firstShowing(mapArt(card.links.map)),
       leads,
+      clues: clues.of(index),
     };
   };
   const intro = (kind: string) => cards.flatMap((card, index) => (card.kind === kind ? [sceneOf(index)] : []));
@@ -249,15 +253,17 @@ export function adventureBookOf(bundle: WorkshopBundle, extras: BookExtras): Adv
   const scenes = order.map(sceneOf);
 
   const lore = (visibility: "party" | "dm"): BookLore[] =>
-    bundle.lore
-      .filter((entry) => entry.visibility === visibility)
-      .map((entry) => ({ title: entry.title, category: entry.category, body: entry.body, image: entry.image, style: entry.style }));
+    bundle.lore.flatMap((entry, index) =>
+      entry.visibility === visibility
+        ? [{ title: entry.title, category: entry.category, body: entry.body, image: entry.image, style: entry.style, truth: worldText(bundle, "lore", index, entry.body).truth }]
+        : [],
+    );
 
-  // The region map has no name of its own: the book calls it one in the
-  // reader's language.
+  // The home region map often has no name of its own: the book calls it one
+  // in the reader's language.
   const maps = [
-    ...bundle.maps.filter((map) => map.backdrop).map((map) => ({ name: map.name, notes: map.notes, image: map.backdrop })),
-    ...(bundle.overworld?.backdrop ? [{ name: "", notes: bundle.overworld.notes, image: bundle.overworld.backdrop }] : []),
+    ...bundle.maps.flatMap((map, index) => (battle.pictures[index] ? [{ name: map.name, notes: map.notes, image: battle.pictures[index] }] : [])),
+    ...regions.maps,
   ];
 
   return {
@@ -287,29 +293,27 @@ export function adventureBookOf(bundle: WorkshopBundle, extras: BookExtras): Adv
       if (fight) fight.map = firstShowing(fight.map);
       return fight ? [fight] : [];
     }),
-    cast: bundle.npcs.map((npc) => ({
+    cast: bundle.npcs.map((npc, index) => ({
+      ...castText(npc.trait, worldText(bundle, "npc", index, npc.trait)),
       name: npc.name,
       role: npc.role,
       race: titleCase(npc.race ?? ""),
       gender: npc.gender ?? "",
       attitude: npc.attitude,
-      trait: npc.trait,
-      personality: npc.personality,
-      goals: npc.goals,
-      relations: npc.relations,
+      ...personWords(npc),
       portrait: npc.portrait,
       statBlock: npc.statBlock ? (extras.creatureOf(npc.statBlock)?.name ?? "") : "",
     })),
-    factions: bundle.factions.map((faction) => ({
+    factions: bundle.factions.map((faction, index) => ({
       name: faction.name,
-      blurb: faction.blurb,
+      ...factionText(faction.blurb, worldText(bundle, "faction", index, faction.blurb)),
       goal: faction.goal,
       attitude: faction.attitude,
       members: faction.members,
       portrait: faction.portrait,
     })),
     handouts: lore("party"),
-    gmLore: lore("dm"),
+    gmLore: [...lore("dm"), ...looseSecrets(bundle)],
     tables: bundle.tables.map((table) => tableOf(table.name, normalizeRollEntries(table.entries))),
     shops: bundle.shops.map((shop) => ({
       name: shop.name,
@@ -319,8 +323,11 @@ export function adventureBookOf(bundle: WorkshopBundle, extras: BookExtras): Adv
       stock: (shop.preparedStock ?? shop.stock).map((line) => ({ name: line.itemName, priceCp: line.priceCp })),
     })),
     creatures: extras.creatures,
-    entries: bundle.homebrew.map(entryOf).filter((entry) => entry.text),
+    entries: bundle.homebrew.map((entry) => entryOf(entry, extras.creditOf?.(entry) ?? [])),
     pregens: bundle.pregens.map((pregen, index) => pregenOf(pregen, extras.pregenPortraits[index] ?? "")),
     maps,
+    clues: clues.loose,
+    clocks: clocksOf(bundle),
+    drawn: { ...battle.drawn, ...regions.drawn },
   };
 }

@@ -34,18 +34,22 @@ export function turnLeft(campaignId: string): TurnLeft | null {
 }
 
 // The line a result carries, or null when the call spent nothing of the turn
-// or the turn has passed to somebody else.
+// or the turn has passed to somebody else. It is an order to the GM and no
+// sentence about the hero: "Fen has 1 attack left, bonus action, and 30 feet
+// of movement" was told to the table word for word, in the middle of the scene
+// (full epic run 2027-01-01, #43).
 export function leftAfter(before: TurnLeft | null, after: TurnLeft | null): string | null {
   if (!after || (before && before.characterId === after.characterId && spent(before) === spent(after))) {
     return null;
   }
   const { budget, feet, name } = after;
   const gone = [
-    ...(swingsOver(budget) ? ["no attack"] : []),
-    ...(budget.bonusUsed && !(budget.flurryStrikes ?? 0) ? ["no bonus action"] : []),
-    ...(feet !== null && feet <= 0 ? ["no movement"] : []),
+    ...(swingsOver(budget) ? ["attack"] : []),
+    ...(budget.bonusUsed && !(budget.flurryStrikes ?? 0) ? ["bonus action"] : []),
+    ...(feet !== null && feet <= 0 ? ["movement"] : []),
   ];
-  return `${name} ${describeBudget(budget)}${feet ? `, and ${feet} feet of movement` : ""}${gone.length ? `; ${gone.join(", ")} left this turn, so offer none` : ""}.`;
+  const open = describeBudget(budget).replace(/^has | remaining$/g, "");
+  return `For you, not for the story, and their screen shows it: ${name}'s turn still allows ${open}${feet ? `; move ${feet} ft` : ""}.${gone.length ? ` Offer no ${gone.join(" and no ")}.` : ""} Tell what happened and count nothing.`;
 }
 
 const spent = ({ budget, feet }: TurnLeft) => JSON.stringify([describeBudget(budget), attacksLeft(budget), budget.bonusUsed, feet]);

@@ -22,6 +22,7 @@ import {
   readBody,
 } from "@/lib/backend-fetch";
 import type { SamplingConfig } from "@/lib/dm/sampling-logic";
+import { hasApiVersion } from "@/lib/api-root-logic";
 import { responsesUsage, type TokenUsage } from "@/lib/usage/parse";
 import type {
   ChatMessage,
@@ -38,7 +39,7 @@ export function customChatEndpoint(baseUrl: string): string {
   if (base.endsWith("/chat/completions")) {
     return base;
   }
-  return `${base}${/\/v\d+$/.test(base) ? "" : "/v1"}/chat/completions`;
+  return `${hasApiVersion(base) ? base : `${base}/v1`}/chat/completions`;
 }
 
 // The sibling of customChatEndpoint: whatever the operator pasted, resolved
@@ -49,8 +50,7 @@ export function customResponsesEndpoint(baseUrl: string): string {
     .replace(/\/+$/, "")
     .replace(/\/chat\/completions$/, "");
   if (/\/responses$/.test(url)) return url;
-  if (/\/v\d+$/.test(url)) return `${url}/responses`;
-  return `${url}/v1/responses`;
+  return `${hasApiVersion(url) ? url : `${url}/v1`}/responses`;
 }
 
 type ResponsesItem = Record<string, unknown>;

@@ -71,8 +71,9 @@ await test("A line sent while the turn is still being set up is answered", async
   model.claims([]);
   model.script([reply({ text: "Avery leans over the well. Cold air rises from the dark." }), reply({ text: "Kara's rope holds, and the knot is sound." })]);
   const opening = model.holdParting();
-  send(avery, "I walk to the well and look down into it.");
-  // The turn has read the transcript and waits on the parting read.
+  send(avery, "I walk to the well alone and look down into it.");
+  // The turn has read the transcript and waits on the parting read, which only
+  // a post that speaks of parting asks for (parting-words.ts).
   await opening.reached;
   const late = send(kara, "I test the rope tied to the well's crank.");
   opening.release();

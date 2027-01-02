@@ -1,5 +1,6 @@
 import { isPetToken } from "@/lib/battlemap/pet-ref";
 import { petOfRef, petStandsAble } from "@/lib/dm/pet-on-board";
+import { placedByHand } from "@/lib/dm/pet-token";
 import { movePet } from "@/lib/dm/pet-walk";
 import { calledNames, copyNamed } from "@/lib/dm/encounter-logic";
 import { pushImmune } from "@/lib/srd/genre-b-steampunk-moves";
@@ -11,6 +12,7 @@ import { enemyMountMoved, forcedEnemyMove, movedWithMount, shovedFromSaddle } fr
 import { roadRaging } from "@/lib/dm/genre-gb-road-rage";
 import { readiedHeld } from "@/lib/dm/readied-kinds";
 import { boardLight } from "@/lib/dm/light-timers";
+import { foeLights, lightForFight, lightZones } from "@/lib/dm/fight-light";
 import { getClock } from "@/lib/db/clock";
 import { effectiveAmbient } from "@/lib/battlemap/daylight";
 import type { AmbientLight } from "@/lib/battlemap/types";
@@ -45,13 +47,13 @@ import {
 import { planTeleportFx } from "@/lib/battlemap/fx-plan";
 import { placeTeleported } from "@/lib/dm/teleport-place";
 import { publishFx } from "@/lib/dm/fx";
-import { buildingSkin, drawBuilding, holdsBuilding, type BuildingPlan } from "@/lib/battlemap/building";
-import { generateBattleMap, fnv1a, spotsBesideParty, spotsForTokens, tilesBetweenSides } from "@/lib/battlemap/generate";
+import { buildingSkin, drawBuilding, groundSkin, holdsBuilding, type BuildingPlan } from "@/lib/battlemap/building";
+import { boardForOpening, generateBattleMap, fnv1a, sceneTheme, spotAtDistance, spotOnTheirOwn, spotsBesideParty, spotsForTokens, tilesBetweenSides, type RoomSize } from "@/lib/battlemap/generate";
 import { findPath, squeezedAt, walkPathWithBudget } from "@/lib/battlemap/movement";
 import { coverBetweenSpaces, hasLineOfSightBetween } from "@/lib/battlemap/los";
 import { footprintLookup, occupiedTiles } from "@/lib/battlemap/view";
 import { seatBigFoes, seatMountedParty } from "@/lib/dm/mount-space";
-import { enemyFootprint, spaceRefusal } from "@/lib/battlemap/footprint";
+import { enemyFootprint, spaceRefusal, type Footprint } from "@/lib/battlemap/footprint";
 import { openSquaresBeside } from "@/lib/dm/companion-approach";
 import { aiPlaysSheet } from "@/lib/dm/companion-command";
 import { spaceOf, tilesApart, tokenFootprint } from "@/lib/dm/board-reach";
@@ -82,6 +84,7 @@ import { isConditionNamed } from "@/lib/srd/feature-names";
 import { canAct, canEnemyAct } from "@/lib/dm/can-act";
 import { heldTurnRefusal, ownTurnOf } from "@/lib/dm/held-turn";
 import { afterMoveLeashes, leashRefusal } from "@/lib/dm/condition-leash";
+import { duelRefusal } from "@/lib/dm/compelled-duel";
 import { auraMenaceAsk } from "@/lib/dm/aura-menace";
 import { awayFromFear, enemyMoveTraits, fearSourcesAt, standUpCost, standUpIfProne } from "@/lib/dm/enemy-approach";
 import { enemyMoveBudget } from "@/lib/dm/enemy-speed";
@@ -93,6 +96,7 @@ import { aggressiveSteps, approachSteps } from "@/lib/dm/enemy-aggressive";
 import { enemyTurnRefusal } from "@/lib/dm/enemy-turn-order";
 import { declaredThisTurn, walkHeld } from "@/lib/dm/player-word";
 import { featureTeleportFeet } from "@/lib/dm/feature-teleport";
+import { paidMoveRefusal, unaskedPiece } from "@/lib/dm/willing-move";
 import { featureLandingRefusal } from "@/lib/dm/mt-mr-spends";
 import { goesBetweenShadows, shadowsRefusal } from "@/lib/dm/ar-ws-shadow-light";
 import { horrorTeleportRefusal } from "@/lib/dm/genre-a-horror-wards";
@@ -107,6 +111,7 @@ import { longRangeTilesOf, pastNormalRange } from "@/lib/dm/attack-rules";
 import { dragLandings, draggedWords, enemyDrag, setDownDragged } from "@/lib/dm/drag-move";
 import { walkCostFactor } from "@/lib/dm/drag";
 import { flightOf, markSqueezing } from "@/lib/dm/token-state";
+import { friendInTheLine } from "@/lib/dm/walk-cover";
 import { livePurchase } from "@/lib/dm/legendary-logic";
 import { swallowRowWalk } from "@/lib/dm/swallow";
 import { badArguments, toolError, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
@@ -172,27 +177,87 @@ export function createBattleMapForEncounter(
   // Enemies whose tokens go down hidden from the players, written with the
   // board so no seat is shown them first (start_encounter's hidden).
   hiddenIds: ReadonlySet<string> = new Set(),
+  // Sheets and rows of the party's side who stand outside that building with
+  // the enemies (issue 1787): the walls are between them and the rest.
+  outsideIds: ReadonlySet<string> = new Set(),
+  // Heroes the story has farther from the enemies than the rest, in feet: an
+  // archer on the hill behind the ones at the ford.
+  fartherFeet: ReadonlyMap<string, number> = new Map(),
+  // How the words have the enemies lit (fight-placement-logic.ts).
+  foeLight: AmbientLight | null = null,
+  // A place the words make cramped or vast.
+  room?: RoomSize,
+  // Enemies the story has well behind the nearest ones, in feet from the
+  // nearest hero (foes-farther-logic.ts): the guards still out in the boat.
+  foesFartherFeet: ReadonlyMap<string, number> = new Map(),
+  // Whoever the story has away from the rest of the party, by sheet or fight
+  // row: feet from the nearest of the others, and from the nearest enemy.
+  ownPlaces: ReadonlyMap<string, { others: number | null; foes: number | null }> = new Map(),
 ): { map: BattleMap; formation: string; distance?: string; building?: string; features?: string; positions?: string } | null {
   const location = getCurrentLocation(campaign.id);
   const askedTiles = distanceFeet ? Math.max(1, Math.round(distanceFeet / TILE_FEET)) : undefined;
-  const ground = scene ?? location?.ambience?.bed ?? null;
+  const place = scene ?? location?.ambience?.bed ?? null;
+  // The place itself may be the building: an inn's own ambience would draw
+  // the yard as more inn, so the ground outside it is open ground.
+  const ground = building && !holdsBuilding(place) ? null : place;
+  const outsideSheets = building ? sheets.filter((sheet) => outsideIds.has(sheet.id)) : [];
+  const outsideAllies = building ? allies.filter((ally) => outsideIds.has(ally.id)) : [];
+  // Somebody has to be at the front for one to be behind it, and in a
+  // building the walls say who stands where.
+  const hangingBack = building ? [] : sheets.filter((sheet) => fartherFeet.has(sheet.id));
+  const backTiles = new Map(hangingBack.length < sheets.length ? hangingBack.map((sheet) => [sheet.id, Math.max(1, Math.round((fartherFeet.get(sheet.id) as number) / TILE_FEET))]) : []);
+  const withOthers = sheets.filter((sheet) => !outsideSheets.includes(sheet) && !backTiles.has(sheet.id));
+  // On their own, as long as a hero is left for them to be away from.
+  const alone = (id: string) => !building && ownPlaces.has(id) && withOthers.some((sheet) => !ownPlaces.has(sheet.id));
+  const together = withOthers.filter((sheet) => !alone(sheet.id));
+  const beside = allies.filter((ally) => !outsideAllies.includes(ally) && !alone(ally.id));
+  // A building's yard is laid out for everyone in it, and one enemy has to be
+  // near for another to be far.
+  const farFoes = building ? [] : enemies.filter((enemy) => foesFartherFeet.has(enemy.id));
+  const farTiles = new Map(farFoes.length < enemies.length ? farFoes.map((enemy) => [enemy.id, Math.max(1, Math.round((foesFartherFeet.get(enemy.id) as number) / TILE_FEET))]) : []);
+  const nearFoes = enemies.filter((enemy) => !farTiles.has(enemy.id));
+  // As big as the story's distance needs (battlemap/generate.ts): a shot from
+  // 120 feet off used to open at 65 to 85, the most the one size held.
+  const light = lightForFight(campaign.id, { theme: sceneTheme(ground), scene, building: Boolean(building), said: foeLight });
+  // Ground for whoever is on their own: past the enemies for one the words have
+  // near them, else behind the party.
+  const aside = [...withOthers, ...allies].filter((each) => alone(each.id)).map((each) => ownPlaces.get(each.id) as { others: number | null; foes: number | null });
+  const groundFor = (near: boolean) => aside.filter((each) => (each.foes !== null && each.others !== null) === near).map((each) => Math.round(((each.others ?? each.foes) as number) / TILE_FEET));
+  const bodies = [...enemies, ...allies.filter((ally) => !outsideAllies.includes(ally))].map((row) => enemyFootprint(row));
+  const board = boardForOpening(sceneTheme(ground), {
+    tiles: askedTiles,
+    dark: light.level === "dark" && !light.onFoes,
+    farther: Math.max(0, ...backTiles.values(), ...groundFor(false)),
+    foesFarther: Math.max(0, ...farTiles.values(), ...groundFor(true)),
+    close: ambush,
+    room,
+    squares: together.length + bodies.reduce((sum, side) => sum + side ** 2, 0),
+    largest: Math.max(1, ...bodies),
+    building: Boolean(building),
+    upright: building?.enemySide === "north" || building?.enemySide === "south",
+  });
   const drawn = generateBattleMap({
     seed: fnv1a(encounter.id),
-    // The place itself may be the building: an inn's own ambience would draw
-    // the yard as more inn, so the ground outside it is open ground.
-    scene: building && !holdsBuilding(ground) ? null : ground,
-    pcCount: sheets.length + allies.length,
-    enemyCount: enemies.length,
-    enemyDistanceTiles: askedTiles,
+    width: board.width,
+    height: board.height,
+    behindTiles: board.behind,
+    beyondTiles: board.beyond,
+    oneRoom: Boolean(room),
+    scene: ground,
+    ...(light.ambient ? { ambient: light.ambient } : {}),
+    pcCount: together.length + beside.length,
+    enemyCount: nearFoes.length,
+    enemyDistanceTiles: board.tiles,
     ambush,
   });
   const house = building
     ? drawBuilding(drawn, {
         plan: building,
         seed: fnv1a(encounter.id),
-        pcCount: sheets.length + allies.length,
+        pcCount: together.length + beside.length,
         enemyFootprints: enemies.map((enemy) => enemyFootprint(enemy)),
         enemyDistanceTiles: askedTiles,
+        outsideFootprints: [...outsideSheets.map((): Footprint => 1), ...outsideAllies.map((ally) => enemyFootprint(ally))],
       })
     : null;
   const base = house ?? drawn;
@@ -200,19 +265,27 @@ export function createBattleMapForEncounter(
   // place-features-logic.ts): the place's own ground only, never a scene the
   // GM named instead of it nor a building drawn around the party.
   const features = !scene && !house ? readPlaceFeatures(location?.layoutDescription ?? "", location?.name ?? "") : [];
-  const dressed = features.length ? dressBoard(base, features, fnv1a(encounter.id)) : null;
+  const dressed = features.length ? dressBoard({ ...base, enemyFootprints: nearFoes.map((enemy) => enemyFootprint(enemy)) }, features, fnv1a(encounter.id)) : null;
   const generated = dressed ? { ...base, terrain: dressed.terrain } : base;
   // Every token's tile is settled before anything is written, and the map and
   // its tokens are written together: a failure leaves no board without its
   // tokens (issue 741).
   const taken = new Set<number>();
-  const partySpots = spotsForTokens(generated, generated.pcSpawns, sheets.length + allies.length, taken);
+  const partySpots = spotsForTokens(generated, generated.pcSpawns, together.length + beside.length, taken);
   // The side's leader stands in front of its own or behind them, by its
   // kind (leader-stand.ts): a trade of squares within the side.
-  const enemySpots = leaderStoodSpots(encounter, enemies, spotsForTokens(generated, generated.enemySpawns, enemies.length, taken), partySpots, house !== null);
+  const nearSpots = leaderStoodSpots(encounter, nearFoes, spotsForTokens(generated, generated.enemySpawns, nearFoes.length, taken), partySpots, house !== null);
+  // And the ones well behind those, on the enemies' own side of the board.
+  const spotOfFoe = new Map(nearFoes.map((enemy, index) => [enemy.id, nearSpots[index]]));
+  for (const [id, tiles] of farTiles) {
+    const spot = spotAtDistance(generated, partySpots, nearSpots, tiles, taken) ?? nearSpots[0];
+    taken.add(tileIndex(generated.width, spot.x, spot.y));
+    spotOfFoe.set(id, spot);
+  }
+  const enemySpots = enemies.map((enemy) => spotOfFoe.get(enemy.id) as { x: number; y: number });
   // The party stands by its travel formation: the front of it nearest the
   // enemy, or the rear when they came from behind (formation-logic.ts).
-  const formation = placeByFormation(sheets, partySpots, enemySpots, getParty(campaign.id).marchingOrder, from);
+  const formation = placeByFormation(together, partySpots, enemySpots, getParty(campaign.id).marchingOrder, from);
   const heroSpots = new Set([...formation.spots.values()].map((spot) => `${spot.x},${spot.y}`));
   const leftOver = partySpots.filter((spot) => !heroSpots.has(`${spot.x},${spot.y}`));
   // The allies stand beside the heroes (generate.ts spotsBesideParty), not on
@@ -220,25 +293,49 @@ export function createBattleMapForEncounter(
   for (const spot of leftOver) {
     taken.delete(tileIndex(generated.width, spot.x, spot.y));
   }
-  const beside = spotsBesideParty(generated, [...formation.spots.values()], allies.map((ally) => enemyFootprint(ally)), taken);
-  const allySpots = beside.length ? beside : leftOver;
+  const nextTo = spotsBesideParty(generated, [...formation.spots.values()], beside.map((ally) => enemyFootprint(ally)), taken);
+  const besideSpots = nextTo.length ? nextTo : leftOver;
+  const outsideSpots = new Map([...outsideSheets, ...outsideAllies].map((each, index) => [each.id, house?.outsideSpawns[index]] as const));
+  const allySpots = allies.map((ally) => outsideSpots.get(ally.id) ?? besideSpots[beside.indexOf(ally)]);
   // Where each said they stand, on a board that now holds the thing they
   // named (battlemap/declared-positions-logic.ts): "behind the desk".
+  const backSpots = new Map<string, { x: number; y: number }>();
+  for (const [id, tiles] of backTiles) {
+    const spot = spotAtDistance(generated, enemySpots, partySpots, tiles, taken);
+    if (spot) {
+      taken.add(tileIndex(generated.width, spot.x, spot.y));
+      backSpots.set(id, spot);
+    }
+  }
+  const company = [...formation.spots.values(), ...besideSpots.slice(0, beside.length)];
+  const least = askedTiles ?? tilesBetweenSides(company, enemySpots);
+  const aloneSpots = new Map<string, { x: number; y: number }>();
+  for (const { id } of [...withOthers, ...allies].filter((each) => alone(each.id))) {
+    const { others, foes } = ownPlaces.get(id) as { others: number | null; foes: number | null };
+    const tilesOf = (feet: number | null) => (feet === null ? null : Math.max(1, Math.round(feet / TILE_FEET)));
+    const spot = spotOnTheirOwn(generated, enemySpots, company, { others: tilesOf(others), foes: tilesOf(foes), least }, taken);
+    if (spot) {
+      taken.add(tileIndex(generated.width, spot.x, spot.y));
+      aloneSpots.set(id, spot);
+    }
+  }
   const stood = new Map<string, { x: number; y: number }>();
   for (const sheet of sheets) {
-    const spot = formation.spots.get(sheet.id) ?? partySpots[0];
+    const spot = backSpots.get(sheet.id) ?? aloneSpots.get(sheet.id) ?? formation.spots.get(sheet.id) ?? partySpots[0];
     if (spot) {
       stood.set(sheet.name, spot);
     }
   }
   allies.forEach((ally, index) => {
-    const spot = allySpots[index] ?? partySpots[partySpots.length - 1];
+    const spot = aloneSpots.get(ally.id) ?? allySpots[index] ?? partySpots[partySpots.length - 1];
     if (spot) {
       stood.set(ally.displayName, spot);
     }
   });
   const declared = dressed ? declaredOpening(campaign.id, sheets, [...stood.keys()], dressed.placed.map((feature) => feature.label)) : [];
   const declaredAt = dressed && declared.length ? placeDeclared(declared, generated, dressed.placed, stood, enemySpots) : new Map<string, { x: number; y: number }>();
+  const labels = dressed?.labels.map((label) => ({ ...label, dmOnly: false })) ?? [];
+  const zones = lightZones(light, generated, house?.building);
   const map = getDatabase().transaction(() => {
     const created = createBattleMap({
       encounterId: encounter.id,
@@ -248,17 +345,18 @@ export function createBattleMapForEncounter(
       terrain: generated.terrain,
       ambient: generated.ambient,
       theme: generated.theme,
-      lights: generated.lights,
+      lights: [...generated.lights, ...foeLights(light, enemySpots, generated)],
+      ...(light.outdoors === false ? { outdoors: false } : {}),
       seed: fnv1a(encounter.id),
-      skin: house ? buildingSkin(campaign.gameSettings.genre, generated.theme) : undefined,
-      ...(dressed?.labels.length ? { scene: { labels: dressed.labels.map((label) => ({ ...label, dmOnly: false })) } } : {}),
+      skin: house ? buildingSkin(campaign.gameSettings.genre, generated.theme, ground) : groundSkin(campaign.gameSettings.genre, { scene: ground }),
+      ...(labels.length || zones.length ? { scene: { ...(labels.length ? { labels } : {}), ...(zones.length ? { zones } : {}) } } : {}),
     });
     placeTokens(created.id, campaign.id, [
       ...sheets.map((sheet) => ({
         kind: "pc" as const,
         refId: sheet.id,
         name: sheet.name,
-        spot: declaredAt.get(sheet.name) ?? formation.spots.get(sheet.id) ?? partySpots[0],
+        spot: backSpots.get(sheet.id) ?? aloneSpots.get(sheet.id) ?? declaredAt.get(sheet.name) ?? outsideSpots.get(sheet.id) ?? formation.spots.get(sheet.id) ?? partySpots[0],
         ...carriedLightFields(campaign.id, sheet, created),
       })),
       ...enemies.map((enemy, index) => ({
@@ -269,7 +367,7 @@ export function createBattleMapForEncounter(
         ...(hiddenIds.has(enemy.id) ? { hidden: true } : {}),
       })),
       ...allies.flatMap((ally, index) => {
-        const spot = declaredAt.get(ally.displayName) ?? allySpots[index] ?? partySpots[partySpots.length - 1];
+        const spot = aloneSpots.get(ally.id) ?? declaredAt.get(ally.displayName) ?? allySpots[index] ?? partySpots[partySpots.length - 1];
         return spot ? [{ kind: "enemy" as const, refId: ally.id, name: ally.displayName, spot }] : [];
       }),
     ]);
@@ -279,7 +377,7 @@ export function createBattleMapForEncounter(
   // a big creature its own.
   seatMountedParty(map.id);
   if (seatBigFoes(map.id)) {
-    restandLeader(encounter, map, new Set());
+    restandLeader(encounter, map, new Set(farTiles.keys()));
   }
   publishBattleMapUpdate(campaign.id);
   // The tool promises the board places them at the distance asked, so a
@@ -293,6 +391,22 @@ export function createBattleMapForEncounter(
     : house && askedTiles && apart !== undefined && apart > askedTiles
       ? `The building's wall stands between them, so the nearest enemy stands ${apart * TILE_FEET} feet from the party, not ${distanceFeet}. Range and movement go by the board, so narrate them that far off.`
       : undefined;
+  const hanging = sheets.flatMap((sheet) => {
+    const spot = backSpots.get(sheet.id);
+    return spot && seated.length ? [`${sheet.name} stands farther back, ${tilesBetweenSides([spot], seated) * TILE_FEET} feet from the nearest enemy.`] : [];
+  });
+  for (const [id, spot] of aloneSpots) {
+    const name = sheets.find((sheet) => sheet.id === id)?.name ?? allies.find((ally) => ally.id === id)?.displayName;
+    hanging.push(`${name} stands apart, ${tilesBetweenSides([spot], company) * TILE_FEET} feet from the nearest of the party and ${tilesBetweenSides([spot], seated) * TILE_FEET} feet from the nearest enemy.`);
+  }
+  // The far ones by the distance they were given on the board, each once.
+  const farOff = Map.groupBy(
+    enemies.filter((enemy) => farTiles.has(enemy.id)),
+    (enemy) => tilesBetweenSides(partySpots, seated.filter((token) => token.refId === enemy.id)) * TILE_FEET,
+  );
+  for (const [feet, group] of farOff) {
+    hanging.push(`${group.map((enemy) => enemy.displayName).join(" and ")} ${group.length === 1 ? "stands" : "stand"} farther off, ${feet} feet from the party.`);
+  }
   const featuresLine = dressed ? placedFeaturesLine(dressed.placed) : "";
   const positions = [...declaredAt].map(([name, spot]) => {
     const said = declared.find((entry) => entry.who === name);
@@ -301,8 +415,8 @@ export function createBattleMapForEncounter(
   return {
     map,
     formation: formation.line,
-    ...(distance ? { distance } : {}),
-    ...(house ? { building: house.building.line } : {}),
+    ...(distance || hanging.length ? { distance: [distance, ...hanging].filter(Boolean).join(" ") } : {}),
+    ...(house ? { building: `${house.building.line}${outsideSpots.size ? ` ${[...outsideSheets.map((sheet) => sheet.name), ...outsideAllies.map((ally) => ally.displayName)].join(" and ")} ${outsideSpots.size === 1 ? "stands" : "stand"} outside with the enemies: the walls are between them and those inside.` : ""}` } : {}),
     ...(featuresLine ? { features: featuresLine } : {}),
     ...(positions.length ? { positions: `Standing where they said: ${positions.join("; ")}.` } : {}),
   };
@@ -483,7 +597,15 @@ export function handleTeleportToken(
   }
   const distanceFeet = Math.max(Math.abs(args.x - token.x), Math.abs(args.y - token.y)) * TILE_FEET;
   const spender = args.spell && args.casterCharacterId ? resolveSheetRef(args.casterCharacterId, sheets, sheetsById) : null;
-  const featureFeet = spender && args.spell ? featureTeleportFeet(spender.id, args.spell) : null;
+  // The move a feature's spend paid for moves who the feature moves: its
+  // spender, or a willing creature (willing-move.ts). Refused, the credit
+  // waits for the right token. A person at the console moves pieces freely,
+  // and the table's own npc and prop pieces are the GM's call.
+  const notTheirs = turn?.actor === "ai" && spender && args.spell ? paidMoveRefusal(campaign.id, spender, args.spell, token) : null;
+  if (notTheirs) {
+    return { error: notTheirs, retry: true };
+  }
+  const featureFeet = spender && args.spell ? featureTeleportFeet(spender.id, args.spell, token.refId, turn?.actor !== "ai" || unaskedPiece(token)) : null;
   // Shadow Step lands in dim light or darkness (mt-mr-spends.ts).
   const landing = spender && args.spell && featureFeet !== null ? featureLandingRefusal(campaign.id, spender, args.spell, { x: args.x, y: args.y }) : null;
   if (landing) {
@@ -531,6 +653,11 @@ export function handleTeleportToken(
   const from = { x: token.x, y: token.y };
   // On record for what answers a teleport (teleport-place.ts).
   placeTeleported(campaign.id, token, { x: args.x, y: args.y });
+  // A pet carried off by a teleport stays where it lands: it is no walk its
+  // owner's next step calls back to heel (pet-walk.ts callToHeel).
+  if (isPetToken(token)) {
+    placedByHand(map, { ...token, x: args.x, y: args.y });
+  }
   publishBattleMapUpdate(campaign.id);
   publishFx(campaign.id, planTeleportFx({ from, to: { x: args.x, y: args.y }, tokenId: token.id }));
   return {
@@ -784,7 +911,8 @@ export function handleMoveToken(
       // opportunity attack (provoking-move-logic.ts); a companion it plays
       // is its own to risk.
       const askFirst = turn.actor === "ai" && !aiPlaysSheet(campaign, fresh) ? turn.id : undefined;
-      return walkCharacter(campaign, encounter, map, fresh, resolved.token, { x: args.x, y: args.y }, { drag: args.drag, careful: args.careful, ...(askFirst ? { askFirst } : {}) });
+      const walked = walkCharacter(campaign, encounter, map, fresh, resolved.token, { x: args.x, y: args.y }, { drag: args.drag, careful: args.careful, ...(askFirst ? { askFirst } : {}) });
+      return askFirst && !("error" in walked) ? { ...walked, ...friendInTheLine(campaign, encounter, map, fresh) } : walked;
     }
     // The move a character readied releases off their turn, by whoever runs
     // the table (readied-release.ts: their reaction, up to their speed).
@@ -1060,7 +1188,7 @@ export function handleMoveToken(
     clamped = !walk.reachedEnd || aggressiveCut || approachCut;
     // Its own walk keeps to a leash on it (condition-leash.ts): Champion
     // Challenge's "cannot move more than 30 feet away".
-    const leashed = !args.forced && resolved.enemy ? leashRefusal(map.id, resolved.enemy, resolved.token, landing) : null;
+    const leashed = !args.forced && resolved.enemy ? (leashRefusal(map.id, resolved.enemy, resolved.token, landing) ?? duelRefusal(campaign, map.id, resolved.enemy.id, resolved.token, landing)) : null;
     if (leashed) {
       return leashed;
     }

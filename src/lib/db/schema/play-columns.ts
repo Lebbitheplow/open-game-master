@@ -82,6 +82,14 @@ export function addPlayColumns(db: SqliteDatabase) {
     // running. Read and written only by getEncounterLeadWays and
     // setEncounterLeadWays; no client's view and no prompt carries it.
     ["lead_ways", `TEXT NOT NULL DEFAULT ''`],
+    // Whose fight it is, where its prepared fight named a faction or a
+    // culture that says how it fights (issue 1500, src/lib/dm/
+    // fight-prep-logic.ts): the name and the text as JSON, or '' for a fight
+    // that names none. Copied when the fight was deployed, as its notes are,
+    // and for the same reasons on the fight's own row. Read and written only
+    // by getEncounterSource and setEncounterSource; no client's view carries
+    // it, and the prompt only as the one text of prep.
+    ["prepared_source", `TEXT NOT NULL DEFAULT ''`],
     // Once-a-turn and once-a-round marks of features off the turn budget
     // (Grim Harvest, Keeper of Souls, Form of the Beast's bite), as
     // {key: stamp} (src/lib/dm/turn-marks.ts). In the database, so a restart
@@ -249,6 +257,11 @@ export function addPlayColumns(db: SqliteDatabase) {
     // filled from (issue 1500, part 2; src/lib/dm/template-apply.ts): one of
     // src/lib/worldforge/company.ts COMPANY_JOBS, or '' for none.
     ["company_job", `TEXT NOT NULL DEFAULT ''`],
+    // Who killed it, and with what: {"kind", "ref", "with"} as the blow that
+    // did it landed (src/lib/db/encounters.ts patchEnemyHp), or ''. What a
+    // summary, an act's ending or a recorded deed says of a kill is read
+    // against it (src/lib/dm/recap-record.ts).
+    ["felled_by", `TEXT NOT NULL DEFAULT ''`],
   ]);
   db.exec(`
     CREATE INDEX IF NOT EXISTS idx_encounter_enemies_npc ON encounter_enemies(campaign_id, npc_id);
@@ -445,6 +458,9 @@ export function addPlayColumns(db: SqliteDatabase) {
     ["values_json", `TEXT NOT NULL DEFAULT '{}'`],
     // The party has not heard of it yet (src/lib/dm/factions-heard.ts).
     ["hidden", `INTEGER NOT NULL DEFAULT 0`],
+    // How far it reaches (src/lib/dm/faction-logic.ts FACTION_REACHES); ''
+    // while nobody has said.
+    ["reach", `TEXT NOT NULL DEFAULT ''`],
   ]);
   addColumns("realms", [["pack_id", `TEXT NOT NULL DEFAULT ''`]]);
   // Every realm's own map mirrors overworld_maps above.

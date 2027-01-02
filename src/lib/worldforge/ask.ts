@@ -10,6 +10,11 @@ import { CITATION, citationNumbers, omittedLine, partWords, type AskOmitted, typ
 import type { DigestEntity } from "./forge.ts";
 import { splitPassages } from "../dm/passage.ts";
 import { computeIdf, fuseRanked, lexicalScore } from "../dm/fusion-logic.ts";
+import { normalizeReach, powerWords } from "../dm/faction-logic.ts";
+import { ruledSentence } from "../world/ruler-logic.ts";
+import { standingSentences } from "../world/standing-logic.ts";
+import { subjectSentence } from "../world/subject-logic.ts";
+import { pastSaid } from "./formerly.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 
 // WorldForge's Ask, the pure half (audit finding WF-15; the model call is
@@ -100,7 +105,7 @@ function cardTies(
   let room = ASK_CARD_TIES;
   let more = 0;
   const end = (link: WorldDoc["links"][number], other: string) =>
-    `${nameOf.get(other)}${tagOf.get(other)}${link.rank ? ` (${link.rank})` : ""}${link.veracity === "hidden" ? " (hidden)" : link.veracity === "believed" ? " (believed, untrue)" : ""}`;
+    `${nameOf.get(other)}${tagOf.get(other)}${link.rank ? ` (${link.rank})` : ""}${link.first ? " (first)" : ""}${pastSaid(link.past)}${link.veracity === "hidden" ? " (hidden)" : link.veracity === "believed" ? " (believed, untrue)" : ""}`;
   // The ends that still fit, in order; the others only counted.
   const fitted = <Item,>(items: Item[], say: (item: Item) => string): string => {
     const said = items.slice(0, room).map(say);
@@ -123,6 +128,28 @@ function cardTies(
   return { own, told: theirs, more };
 }
 
+// What play keeps of an entry that its fields and ties do not say: how far a
+// group its author sized reaches, and who rules a place through a bigger
+// place or the kingdom painted under it. A place's own ruler is among its
+// ties already. And whose subject a Cast member is (world/subject-logic.ts):
+// worked out from where they are from or live, so no tie says it. And how a
+// group stands with the others and where it is outlawed (world/standing-
+// logic.ts): its ties say what an author wrote, not what a one-way link
+// means for the other side, a war, or a ruler's enmity.
+function keptFacts(entity: DigestEntity): string {
+  const table = entity.table;
+  if (entity.shelf === "faction") {
+    const stands = standingSentences(table);
+    return [
+      table?.reach ? `Its power is ${powerWords({ power: Number(table.power), reach: normalizeReach(table.reach) }).slice("power ".length)}.` : "",
+      stands.open,
+      stands.secret ? `Secretly: ${stands.secret}` : "",
+    ].filter(Boolean).join(" ");
+  }
+  if (entity.shelf === "npc") return subjectSentence(table);
+  return entity.shelf === "location" && (table?.ruledWithin || table?.ruledOnMap) ? ruledSentence(table) : "";
+}
+
 function candidatesOf(doc: WorldDoc, entities: DigestEntity[], heroes: ReadonlyMap<string, string>): Candidate[] {
   const out: Candidate[] = [];
   // Settled entries first, so a tie in score goes to canon.
@@ -143,6 +170,7 @@ function candidatesOf(doc: WorldDoc, entities: DigestEntity[], heroes: ReadonlyM
       sayNote(entity.entry) ? `The name is ${sayNote(entity.entry)}.` : "",
       account === entity.tagline ? "" : flat(entity.tagline),
       fields ? `Facts: ${fields}.` : "",
+      keptFacts(entity),
       ties.own ? `Ties: ${ties.own}.` : "",
       ties.told ? `From other entries: ${ties.told}.` : "",
       ties.more ? `(${ties.more} more ${ties.more === 1 ? "link is" : "links are"} not listed.)` : "",

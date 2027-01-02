@@ -111,6 +111,14 @@ const CLAIMS: Array<{ says: RegExp; pack: boolean }> = [
   { says: /\bpack (?:tactics|hunter)\b/i, pack: true },
 ];
 
+// A claim that names nothing the server reads gives a creature nothing. Every
+// SRD 5.1 source of advantage on its attack is read from the board, the sheets
+// and its stat block (enemy-swing-odds.ts), so what is left was the narrator's
+// own reason for hitting a hero more often: "the fighter with a crowbar
+// standing in the open" rolled two dice at them (arc run 2027-01-01).
+export const UNREAD_ADVANTAGE =
+  "the advantage claimed was set aside: a creature has it only from what the server reads itself: conditions on either side, sight and hiding, its own traits, Help from another creature. A real circumstance goes on record first: set_condition (restrained, prone, blinded), then attack";
+
 // The AI's advantage claim on a creature's attack (pc-attack-options.ts
 // claimedAdvantage), and past it the claim that names a trait the server
 // judges itself: it counts for nothing beside the server's own answer, and one
@@ -127,9 +135,12 @@ export function creatureClaim(input: {
   pack: boolean;
 }): { requested: Advantage; note: string | null } {
   const claim = claimedAdvantage(input);
-  const named = input.byAi && claim.requested === "advantage" ? CLAIMS.find((entry) => entry.says.test(input.reason ?? "")) : undefined;
-  if (!named) {
+  if (!input.byAi || claim.requested !== "advantage") {
     return claim;
+  }
+  const named = CLAIMS.find((entry) => entry.says.test(input.reason ?? ""));
+  if (!named) {
+    return { requested: "none", note: UNREAD_ADVANTAGE };
   }
   if (named.pack ? input.pack : input.first) {
     return { requested: "none", note: null };

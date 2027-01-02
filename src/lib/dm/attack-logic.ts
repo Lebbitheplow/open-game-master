@@ -80,6 +80,8 @@ export type AttackProfile = {
   // another language by (src/lib/roll-parts.ts attackParts). Absent for a
   // name only a person or the model gave, which is shown as written.
   named?: RollRow;
+  // Canonical public spell confirmed by this attack's rules lookup.
+  fxSpell?: string;
   // The wielded item's material, for the resistances that name it
   // (damage-logic.ts weaponMaterial).
   material?: WeaponMaterial;
@@ -464,7 +466,9 @@ export function weaponAttackProfile(
   resolved: ResolvedWeapon,
   stance: AttackStance = {},
 ): AttackProfile {
-  const { srd } = resolved;
+  // A tool of the table that is no weapon (a crowbar) is an improvised one.
+  const tool = resolved.srd?.category === "improvised" ? resolved.srd : null;
+  const srd = tool ? null : resolved.srd;
   const riders = stance.riders;
   const notes: string[] = [];
   const martialArtsDie = stance.martialArts === false ? null : (riders?.martialArtsDie ?? null);

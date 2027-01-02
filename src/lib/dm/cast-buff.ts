@@ -31,6 +31,7 @@ import { attackSummary } from "@/lib/srd/creature-attacks";
 import { speedWords } from "@/lib/srd/srd-creatures";
 import { findFormFor, formDefenses, formsOf, shapedAbilities, shapedForm, shapeOffer, shapeProblem, shapeRuleFor } from "@/lib/srd/shape-rules";
 import { conditionEffectsFor } from "@/lib/srd/condition-effects";
+import { conditionMarksCreature } from "@/lib/srd/condition-effect-queries";
 import { applyDmMutation, castBarred } from "@/lib/dm/mutations";
 import { resolveTargetFoe } from "@/lib/dm/sheet-foe";
 import { unknownCombatantRef } from "@/lib/dm/combatant";
@@ -59,10 +60,13 @@ import { castShapeAtEnemy, enemyShapeSpellFor } from "@/lib/dm/enemy-polymorph";
 import { unnamedRecipients } from "@/lib/dm/buff-party";
 import { makeRoom } from "@/lib/dm/mount-space";
 import { allyRowRefusal, allyRowsOf, layBuffOnRows } from "@/lib/dm/cast-buff-allies";
-import { unwillingResist } from "@/lib/dm/hostile-buffs";
+import { unwillingFoe, unwillingResist } from "@/lib/dm/hostile-buffs";
+import { onThemselvesProblem } from "@/lib/dm/self-spell";
+import { asTakenWillingly } from "@/lib/srd/unwilling-saves";
 import { badArguments, holdingHint, invalidArguments, noneNamed, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { heldByCompanion } from "@/lib/dm/companion-question";
 import { zoneArgsSchema, zonePlacement } from "@/lib/dm/zone-args";
+import { moveMarkByCast } from "@/lib/dm/mark-move";
 import { textKey } from "@/lib/language/text-logic";
 import { isNamed, nameChoice } from "@/lib/srd/feature-names";
 import { castsSpells } from "@/lib/srd";
@@ -78,10 +82,8 @@ const VARIANT_TEMP_HP: Record<string, string> = {
   "enhance ability (bear's endurance)": "2d6",
 };
 
-// Spells that mark one creature: the extra die rides only against it.
 // More than any table seats.
 const ANY_NUMBER = 99;
-const MARKS = new Set(["hunter's mark", "hexing"]);
 
 const castBuffSchema = z.object({
   characterId: z.string(),
@@ -195,7 +197,12 @@ export function handleCastBuff(
   }
   const authors = spellAuthorsFor(campaign);
   const spellFacts = spellFactsFor(args.spell, authors);
-  const resolvedMech = spellMechanicsFor({ spell: args.spell, userIds: authors });
+  const known = spellMechanicsFor({ spell: args.spell, userIds: authors });
+  // Levitate and Resilient Sphere at a willing creature: the effect with no
+  // save (unwilling-saves.ts). At a foe they stay cast_at_enemy's, whose save
+  // it is; a character of the other side named here makes it all the same.
+  const willing = known && !args.targetEnemyId ? asTakenWillingly(known.runsAs ?? known.name, known.mech) : null;
+  const resolvedMech = known && willing ? { ...known, mech: willing } : known;
   // Asked as a ritual only of a spell that has the tag: a stray `ritual` on
   // Mage Armor stays the slot cast it always was.
   const asRitual = args.ritual === true && spellFacts?.ritual === true;
@@ -219,6 +226,14 @@ export function handleCastBuff(
     return applyDmMutation(campaign, turn.id, "use_spell_slot", JSON.stringify({
       characterId: sheet.id, spell: spellFacts.name, ...(args.level ? { level: args.level } : {}), ...(args.ritual ? { ritual: true } : {}), reason: (args.reason ?? "").slice(0, 200), ...placementArgs(args),
     }), sheets, sheetsById).result;
+  }
+  // A mark whose creature has fallen moves to the one named here, with no slot
+  // (mark-move.ts): asked before the slots are, which may all be spent.
+  const markedNow = args.targetEnemyId && conditionMarksCreature(resolvedMech?.mech.buff?.condition) ? getActiveEncounter(campaign.id) : null;
+  const newQuarry = markedNow && args.targetEnemyId ? resolveTargetFoe(campaign.id, markedNow, args.targetEnemyId) : null;
+  const markMoved = newQuarry?.status === "alive" && resolvedMech ? moveMarkByCast(campaign.id, sheet, resolvedMech.name, args.level, newQuarry) : null;
+  if (markMoved) {
+    return markMoved;
   }
   // The reason goes to the check too: a travel spell reads its plane there
   // (Plane Shift attunes a bare rod to the plane it names), and without it a
@@ -320,10 +335,18 @@ export function handleCastBuff(
   if (redirect) {
     return redirect;
   }
+  // A spell for a friend or a foe, with nobody named: on its caster only when
+  // that is all it reaches, and asked for otherwise.
+  if (willing && !args.targetCharacterIds?.length && !onThemselvesProblem(sheet, args.spell, resolvedMech.name, authors)) {
+    return {
+      error: `${resolvedMech.name} needs its creature: a willing one, the caster included, in targetCharacterIds, or a foe with cast_at_enemy, which saves. Ask the player which, unless they said. Nothing was spent.`,
+      retry: true,
+    };
+  }
   // Only a mark (Hunter's Mark, Hex) names an enemy here, or a creature on
   // the caster's side (cast-buff-allies.ts); any other buff given an enemy
   // would land on the caster instead, so it is refused unspent.
-  const marking = MARKS.has(resolvedMech.mech.buff?.condition ?? "");
+  const marking = conditionMarksCreature(resolvedMech.mech.buff?.condition);
   // A spell that makes something which strikes as it is cast (Spiritual
   // Weapon, Arcane Sword: `withActivation`) names the creature it strikes
   // here, and the strike is made with the casting below. Arc run F189: the
@@ -333,7 +356,21 @@ export function handleCastBuff(
   const strikes = strikeWith?.withActivation ? strikeWith : null;
   const fightNow = strikes && args.targetEnemyId ? getActiveEncounter(campaign.id) : null;
   const struck = fightNow && args.targetEnemyId ? resolveTargetFoe(campaign.id, fightNow, args.targetEnemyId) : null;
+  // A spell whose text lets an unwilling creature save (Enlarge/Reduce) may
+  // be cast at a creature of the other side: it lands on its row or sheet, and
+  // the creature saves below (hostile-buffs.ts).
+  const unwilling = args.targetEnemyId && !marking ? unwillingFoe(campaign.id, sheet, engine, args.targetEnemyId) : null;
+  if (unwilling && "error" in unwilling) {
+    return unwilling;
+  }
+  if (unwilling?.sheet) {
+    args = { ...args, targetCharacterIds: [...(args.targetCharacterIds ?? []), unwilling.sheet], targetEnemyId: undefined };
+  }
   const allies = allyRowsOf(campaign.id, sheet.id, marking ? [] : [...(args.targetCharacterIds ?? []), ...(args.targetEnemyId && !struck ? [args.targetEnemyId] : [])]);
+  if (unwilling?.row) {
+    allies.rows.push(unwilling.row);
+    allies.rest = allies.rest.filter((ref) => ref !== args.targetEnemyId);
+  }
   const sheetRefs = (marking ? (args.targetCharacterIds ?? []) : allies.rest).filter((ref) => ref !== args.targetEnemyId);
   if (args.targetEnemyId && !marking && allies.rest.includes(args.targetEnemyId)) {
     return {
@@ -388,10 +425,10 @@ export function handleCastBuff(
   // A marking spell names its quarry among the enemies.
   const encounterNow = getActiveEncounter(campaign.id);
   const quarry =
-    MARKS.has(buff.condition) && args.targetEnemyId && encounterNow
+    conditionMarksCreature(buff.condition) && args.targetEnemyId && encounterNow
       ? resolveTargetFoe(campaign.id, encounterNow, args.targetEnemyId)
       : null;
-  if (MARKS.has(buff.condition) && args.targetEnemyId && !quarry) {
+  if (conditionMarksCreature(buff.condition) && args.targetEnemyId && !quarry) {
     return encounterNow
       ? unknownCombatantRef(campaign.id, encounterNow, "targetEnemyId", args.targetEnemyId, "Nothing was spent.")
       : { error: "No fight is running: a mark's targetEnemyId names an enemy of a fight. Nothing was spent.", retry: true };
@@ -443,12 +480,10 @@ export function handleCastBuff(
   }
   // SRD 5.1, Armor of Shadows: "You can cast mage armor on yourself at
   // will": an invocation's self-only spell lands on the warlock alone.
-  const selfOnly = granted?.selfOnly;
-  if (selfOnly && (targetRows.length || targetSheets.some((target) => target.id !== sheet.id))) {
-    return {
-      error: `${sheet.name} casts ${resolvedMech.name} through ${granted?.source ?? "an invocation"} on themselves only; another creature takes it from a slot of a spell they know. Nothing was spent.`,
-      refused: "rules",
-    };
+  // So does an item that casts on its wearer (self-spell.ts).
+  const aside = targetRows.length || targetSheets.some((target) => target.id !== sheet.id) ? onThemselvesProblem(sheet, args.spell, resolvedMech.name, authors) : null;
+  if (aside) {
+    return aside;
   }
   const armored = targetSheets.find((target) => armorBarsBuff(condition, target.equipment ?? []));
   if (armored) {
@@ -510,7 +545,10 @@ export function handleCastBuff(
   if (encounterNow) {
     const named = [...targetSheets, ...targetRows.map((row) => ({ id: row.id, name: row.displayName }))];
     // Every creature named, in one answer (cast-reach.ts spellReachProblemAll).
-    const reach = spellReachProblemAll({ encounterId: encounterNow.id, casterId: sheet.id, casterName: sheet.name, facts, targets: named });
+    // A mark is laid on its caster and cast on its quarry, who has to be in
+    // range: Hunter's Mark was taken at 100 ft of its 90.
+    const aimedAt = quarry ? [...named, { id: quarry.id, name: quarry.displayName }] : named;
+    const reach = spellReachProblemAll({ encounterId: encounterNow.id, casterId: sheet.id, casterName: sheet.name, facts, targets: aimedAt });
     if (reach) {
       return reach;
     }
@@ -520,6 +558,11 @@ export function handleCastBuff(
       if (ward) {
         warded.set(target.id, ward);
       }
+    }
+    // A quarry no spell reaches: the mark its caster would carry is never laid.
+    const shielded = quarry ? spellWardOn({ encounterId: encounterNow.id, casterId: sheet.id, targetId: quarry.id, targetName: quarry.displayName, facts }) : null;
+    if (shielded) {
+      warded.set(sheet.id, shielded);
     }
   }
 
@@ -577,7 +620,7 @@ export function handleCastBuff(
   // answers a spell aimed at an ally (Voice of Authority) reads it.
   recordCast(campaign.id, { id: sheet.id, name: sheet.name }, resolvedMech.name, typeof cast.slotLevel === "number" ? cast.slotLevel : resolvedMech.spellLevel, targetSheets.map((target) => target.id));
   // A target fighting against the caster saves as an unwilling creature.
-  for (const [id, line] of unwillingResist(campaign, turn, sheet as CastingSheet<CharacterSheet>, { name: resolvedMech.name, engine }, targetSheets)) warded.set(id, line);
+  for (const [id, line] of unwillingResist(campaign, turn, sheet as CastingSheet<CharacterSheet>, { name: resolvedMech.name, engine }, targetSheets.filter((target) => !warded.has(target.id)), targetRows.filter((row) => !warded.has(row.id)))) warded.set(id, line);
   const slotLevel = typeof cast.slotLevel === "number" ? cast.slotLevel : null;
   const above = Math.max(0, (slotLevel ?? resolvedMech.spellLevel) - resolvedMech.spellLevel);
   if (buff.bySlot?.length) {

@@ -9,6 +9,7 @@ import { getWorldDoc, withPlayLearned, worldEntities } from "@/lib/db/world-forg
 import { publishEphemeral } from "@/lib/events";
 import { writtenIn } from "@/lib/language/table-dictionaries";
 import { placeStateForSeat } from "@/lib/world/place-state-logic";
+import { linksAsHeard } from "@/lib/world/war-ends";
 import type { WorldDoc } from "@/lib/worldforge/model";
 import { partyWebAnswer, type PartyWebAnswer } from "@/lib/worldforge/party-web";
 import { playerWorld, type PlayerWorld } from "@/lib/worldforge/player-view-logic";
@@ -43,9 +44,10 @@ export function ordinaryPlayerWorld(campaignId: string): PlayerWorld {
 // world's entries, the links marked as learned and the projection above. It
 // is the party's web, not one player's: an entry written for one player by
 // name is no part of it. `links`: the document's, or the ones it held before
-// a change.
+// a change. An alliance ended by a war the party has not heard of is drawn as
+// they knew it.
 export function partyWebFor(campaignId: string, links: WorldDoc["links"] = getWorldDoc(campaignId).links): PartyWebAnswer {
-  return partyWebAnswer({ entries: worldEntities(campaignId).map((entity) => entity.ref), links, world: ordinaryPlayerWorld(campaignId) });
+  return partyWebAnswer({ entries: worldEntities(campaignId).map((entity) => entity.ref), links: linksAsHeard(campaignId, links), world: ordinaryPlayerWorld(campaignId) });
 }
 
 // After a change to the world's links: tells every seat when the party's web

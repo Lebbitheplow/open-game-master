@@ -19,16 +19,25 @@ import {
 } from "@/lib/dm/attack-spatial";
 import { attackSenses, characterSenses, enemySenses } from "@/lib/dm/attack-light";
 import { attackSightVerdict } from "@/lib/dm/attack-sight";
+import { alliesSeen } from "@/lib/dm/allies-in-reach";
+import { markMovesFor } from "@/lib/dm/mark-move";
+import { movableNow } from "@/lib/dm/willing-move";
 import { unseenBecause } from "@/lib/dm/authored-saves";
+import { holdsSteadyAim } from "@/lib/dm/bonus-routes";
+import { walkedThisTurn } from "@/lib/dm/steady-aim";
 import type { PastSight } from "@/lib/dm/condition-logic";
 import { hideRefusal } from "@/lib/dm/hide-traits";
 import { silenceAround } from "@/lib/dm/zone-rules";
 import { brightSquare } from "@/lib/dm/one-with-shadows";
+import { getBattleMapForEncounter } from "@/lib/db/battle-maps";
 import { getCampaignById } from "@/lib/db/campaigns";
+import { getClock } from "@/lib/db/clock";
 import { getEnemy, type Encounter } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
 import { genreBAuraAttack } from "@/lib/dm/genre-b-auras";
 import type { HandBoardFacts } from "@/lib/battlemap/hand-core";
+import { heldAuthored } from "@/lib/srd/authored-effects";
+import { weatherRangedRider } from "@/lib/srd/weather";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
 export type TargetEdge = {
@@ -45,6 +54,9 @@ export type TargetEdge = {
   // pc_attack reads it (attack-light.ts attackSenses); absent when neither
   // side's reaches.
   senses?: { attacker: PastSight; target: PastSight };
+  // A gale blows over this board: a weapon's shot is at disadvantage
+  // (src/lib/srd/weather.ts). Absent when none does.
+  gale?: true;
 };
 
 // Sight as the roll reads it against one creature (attack-sight.ts): the
@@ -77,6 +89,8 @@ export function targetEdges(input: {
   const hostileBeside = characterShootsInMelee(encounterId, characterId, input.characterConditions);
   const edges: Record<string, TargetEdge> = {};
   const sheet = getSheetById(characterId);
+  // Strong wind over an outdoor board, as the roll reads it (weather.ts).
+  const gale = getBattleMapForEncounter(encounterId)?.outdoors === true && weatherRangedRider(getClock(input.campaignId).weather, { ranged: true, spell: false }).disadvantage;
   for (const enemyId of input.enemyIds) {
     const tiles = tilesBetween(encounterId, characterId, enemyId);
     if (tiles === null) {
@@ -90,6 +104,7 @@ export function targetEdges(input: {
       blocked: wallBetween(encounterId, characterId, enemyId),
       hostileBeside,
       feet: tiles * 5,
+      ...(gale ? { gale: true as const } : {}),
     };
     const enemy = getEnemy(enemyId);
     const senses = sheet && enemy ? attackSenses(encounterId, { refId: characterId, senses: characterSenses(sheet) }, { refId: enemyId, senses: enemySenses(enemy) }) : null;
@@ -145,5 +160,19 @@ export function ownSquareFacts(campaignId: string, encounter: Pick<Encounter, "i
   // creature only in a fight (shake-awake.ts reads the active fight).
   const walled = encounter.kind === "fight" ? wallsBeside(encounter.id, sheet.id) : [];
   if (walled.length) out.walled = walled;
+  // The spends that take the allies they can see, with none in reach.
+  const alone = heldAuthored(sheet)
+    .flatMap((held) => held.entry.spends ?? [])
+    .filter(({ does }) => does.kind === "temp_hp" && does.allies?.sight && !alliesSeen(campaignId, sheet, does.allies.rangeFt).seen.length)
+    .map((spend) => spend.name);
+  if (alone.length) out.alone = alone;
+  // Steady Aim is for a turn spent standing still (src/lib/dm/steady-aim.ts).
+  if (encounter.kind === "fight" && holdsSteadyAim(sheet) && walkedThisTurn(encounter.id, sheet.id)) out.moved = true;
+  // Who each feature that moves another creature reaches (willing-move.ts).
+  const moves = movableNow(campaignId, sheet);
+  if (Object.keys(moves).length) out.moves = moves;
+  // The marks on a fallen creature that may move to another now (mark-move.ts).
+  const markMoves = encounter.kind === "fight" ? markMovesFor(campaignId, sheet) : [];
+  if (markMoves.length) out.markMoves = markMoves;
   return out;
 }

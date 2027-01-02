@@ -23,7 +23,7 @@ import {
 import type { ObjectMaterial, ObjectSize } from "@/lib/srd/objects";
 import { damageObject, type ObjectOdds } from "@/lib/dm/object-damage";
 import { CONVEYANCES, forcedMarchSaveDc, forcedMarchSpan, NORMAL_TRAVEL_HOURS, paceEffect, sailsThroughTheNight, travelLeg, vesselMph, type TravelPace } from "@/lib/srd/travel";
-import { rollDisturbance, tickWorldTimeskip } from "@/lib/dm/world-tick";
+import { rollDisturbance, tickWorldTimeskip, whatFinds } from "@/lib/dm/world-tick";
 import { disturbanceNote } from "@/lib/dm/world-tick-logic";
 import { planRest } from "@/lib/dm/rest-until-logic";
 import { skyMomentOf } from "@/lib/dm/sun-logic";
@@ -42,7 +42,11 @@ import { advance, ADVANCE_UNITS, describeDuration, describeInstant, MINUTES_PER_
 import { longRestCountsFrom, passRestingDays, restingDaysLine, restingDaysResult } from "@/lib/dm/rest-benefits";
 import { handleTakeRest } from "@/lib/dm/rest-tools";
 import { insertCampaignMessage } from "@/lib/db/messages";
-import { marchedOn } from "@/lib/dm/march-place";
+import { arrivedThisTurn, marchedOn } from "@/lib/dm/march-place";
+import { journeyAsked } from "@/lib/dm/ways";
+import { continued, rememberRest } from "@/lib/dm/journey-rest";
+import { stoppedJourney } from "@/lib/dm/stopped-journey";
+import { getCurrentLocation } from "@/lib/db/locations";
 import { planCrossing, settleCrossing } from "@/lib/dm/realm-travel";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
@@ -747,6 +751,7 @@ export function handlePassTime(
   // A whole day waited out is a day slept through: each ends in the night's
   // long rest for the party (rest-benefits.ts), with no more time and no
   // second lifestyle. A night alone is take_rest.
+  const what = found !== null ? whatFinds(campaign.id, "wait") : "";
   const moved = passRestingDays(campaign, turnId, sheets, waited, { meal: Boolean(args.meal), lifestyle }, args.reason?.trim() || "the days waited out");
   if ("error" in moved) {
     return moved;
@@ -767,7 +772,7 @@ export function handlePassTime(
   const sky = refreshSky(campaign.id, { before, minutes: moved.minutes });
   tableNote(
     campaign,
-    `${describeDuration(moved.minutes)} ${passVerb(moved.minutes)}${args.reason?.trim() ? `: ${asSentence(args.reason)}` : "."} It is now ${describeInstant(moved.clock.calendar, moved.clock.instant)}.${restingDaysLine(moved.rests)}`,
+    `${describeDuration(moved.minutes)} ${passVerb(moved.minutes)}${args.reason?.trim() ? `: ${asSentence(args.reason)}` : "."} It is now ${describeInstant(moved.clock.calendar, moved.clock.instant)}.${restingDaysLine(moved.rests)}${foundLine(what)}`,
   );
   return {
     ok: true,
@@ -780,18 +785,26 @@ export function handlePassTime(
     ...(moved.deathSaves.length ? { deathSaves: moved.deathSaves } : {}),
     // A commanded undead's hourly save (ar-ws-command-hours.ts), rolled the same way.
     ...(moved.hourSaves.length ? { hourlySaves: moved.hourSaves } : {}),
+    // A charm that ran out in it (mind-hold.ts).
+    ...(moved.mindsFreed.length ? { spellsEnded: moved.mindsFreed } : {}),
     // Something found the party while the time passed (world-tick-logic.ts).
-    ...(found !== null ? { disturbed: disturbanceNote("wait", describeDuration(waited), waited < span.minutes ? describeDuration(span.minutes - waited) : null) } : {}),
+    ...(found !== null ? { disturbed: disturbanceNote("wait", describeDuration(waited), waited < span.minutes ? describeDuration(span.minutes - waited) : null, what) } : {}),
   };
 }
 
 // The journey's own line in the chronicle, as a rest and pass_time post
 // theirs. It goes last, after the death saves the hours rolled (settleDying
 // posts them inside advanceClock) and any forced-march saves.
-function journeyNote(campaign: Campaign, minutes: number | null, reason: string | undefined, now: string) {
+function journeyNote(campaign: Campaign, minutes: number | null, reason: string | undefined, now: string, what: string) {
   const length = minutes ? ` for ${describeDuration(minutes)}` : "";
   const why = reason?.trim() ? `: ${asSentence(reason)}` : ".";
-  tableNote(campaign, `The party travels${length}${why}${now ? ` It is now ${now}.` : ""}`);
+  tableNote(campaign, `The party travels${length}${why}${now ? ` It is now ${now}.` : ""}${foundLine(what)}`);
+}
+
+// What found them, where the table reads it (found-them-logic.ts): a journey
+// that stopped was told as a quiet one, and nobody could know.
+function foundLine(what: string): string {
+  return what ? ` Something finds them: ${what}.` : "";
 }
 
 export function handleTravel(
@@ -811,11 +824,31 @@ export function handleTravel(
   // Who travels, settled before anything moves. A forced march with no
   // traveller used to find out only after the clock, the world, the sky and
   // the water had moved, and its retry moved them all again.
-  const travellers = resolveTargets(args.characterIds, sheets, sheetsById);
+  let travellers = resolveTargets(args.characterIds, sheets, sheetsById);
   if (!travellers.length) {
     return args.characterIds?.length
       ? { error: "No traveller: characterIds names nobody at this table. Use characterIds from GAME STATE, or leave it out for the whole party. Nothing moved: the clock and the march are as they were.", retry: true }
       : { error: "Nobody at this table can travel: it has no characters yet. Nothing moved: the clock and the march are as they were.", refused: "rules" };
+  }
+  // What is left of a journey something stopped (stopped-journey.ts): with no
+  // length given the party goes on with it. What stopped it in this very reply
+  // has not been played yet. A person at the console decides that themselves.
+  const before = stoppedJourney(campaign.id);
+  if (turn.actor === "ai" && before?.what && before.turnId === turn.id) {
+    return {
+      error: `The journey has just stopped for this: ${before.what}. The table has read it. Nothing moved: the clock and the march are as they were. Tell it now and give the players their turn; the way goes on in a later reply, once it is played or has passed them by.`,
+      refused: "rules",
+    };
+  }
+  const goesOn = args.days === undefined && args.hours === undefined && args.miles === undefined && !args.to && before ? before : null;
+  if (goesOn) {
+    args = { ...travelSchema.parse(continued(goesOn, sheets)), ...args };
+    travellers = resolveTargets(args.characterIds, sheets, sheetsById);
+  } else if (turn.actor === "ai") {
+    const asked = journeyAsked(campaign.id, getCurrentLocation(campaign.id), args.reason ?? "", arrivedThisTurn(campaign.id) !== null);
+    if (asked) {
+      return asked;
+    }
   }
   if (args.days !== undefined && args.miles !== undefined) {
     return { error: "travel takes days (with hours, how long they walk each day), hours or miles. Nothing moved: the clock and the march are as they were.", retry: true };
@@ -850,10 +883,9 @@ export function handleTravel(
       note: `${typeof voyage.note === "string" ? `${voyage.note} ` : ""}${settled.note}`,
     };
   }
-  if (args.days !== undefined) {
-    return travelDays(campaign, turn, { ...args, days: args.days }, travellers, sheets, sheetsById);
-  }
-  return travelStretch(campaign, turn, args, travellers, sheets, sheetsById);
+  const gone = args.days !== undefined ? travelDays(campaign, turn, { ...args, days: args.days }, travellers, sheets, sheetsById) : travelStretch(campaign, turn, args, travellers, sheets, sheetsById);
+  const dayHours = args.days === undefined ? 0 : sailsThroughTheNight(args.aboard) ? dayOnTheRoad(campaign, args.aboard) : (args.hours ?? NORMAL_TRAVEL_HOURS);
+  return rememberRest(campaign.id, turn.id, { ...args, ids: args.characterIds ?? [] }, { before, goesOn: goesOn !== null, dayHours, gone });
 }
 
 // The rest a camp of the road holds: the long one, or a short where a long
@@ -981,7 +1013,7 @@ function travelDays(
     note: `${haltedLeg && !disturbed
       ? `The journey stopped on day ${legs.length} of ${args.days}: ${typeof haltedLeg.note === "string" ? haltedLeg.note : "a failed save halted the forced march."} The rest of the road is a new travel call once the players have chosen.`
       : disturbed
-      ? `The journey stopped after ${travelled} of ${args.days} whole days, ${nights.length} ${nights.length === 1 ? "night" : "nights"} in camp: something found the party (disturbed). Narrate what was travelled up to it, then play it out; the rest of the road is a new travel call afterwards.`
+      ? `The journey stopped after ${travelled} of ${args.days} whole days, ${nights.length} ${nights.length === 1 ? "night" : "nights"} in camp: something found the party (disturbed). Narrate what was travelled up to it, then play it out.`
       : typeof stopped?.error === "string"
         ? `The journey stopped after ${travelled} of ${args.days} days: ${stopped.error} Narrate what was travelled.`
         : sailing
@@ -1247,7 +1279,8 @@ function travelStretch(
     }
   }
   const cutShort = leg.minutes < wholeLeg.minutes && found !== null;
-  const disturbed = found === null ? null : disturbanceNote("journey", describeDuration(leg.minutes), cutShort ? describeDuration(wholeLeg.minutes - leg.minutes) : null);
+  const what = found === null ? "" : whatFinds(campaign.id, "journey", args.aboard);
+  const disturbed = found === null ? null : disturbanceNote("journey", describeDuration(leg.minutes), cutShort ? describeDuration(wholeLeg.minutes - leg.minutes) : null, what);
   // A journey is a timeskip: the off-screen world moves roughly once per
   // four hours on the road (world arcs, NPC goals; zero model calls).
   tickWorldTimeskip(campaign.id, Math.max(1, Math.round(legHours / 4)));
@@ -1340,6 +1373,10 @@ function travelStretch(
   if (!("error" in moved) && moved.deathSaves.length) {
     weatherOutcome.deathSaves = moved.deathSaves;
   }
+  // A charm that ran out on the road (mind-hold.ts).
+  if (!("error" in moved) && moved.mindsFreed.length) {
+    weatherOutcome.spellsEnded = moved.mindsFreed;
+  }
 
   // The pace holds until the party stops: check_notice reads it (a fast
   // pace is -5 to passive Perception) until a rest or pass_time ends the
@@ -1356,11 +1393,11 @@ function travelStretch(
   // Where the map has them after it, for the whole party's walk
   // (march-place.ts). A crossing between realms lands them itself.
   const afoot = listSheets(campaign.id).filter((sheet) => !sheet.summon);
-  const mapNote = !getClock(campaign.id).journey && afoot.every((sheet) => travellers.some((traveller) => traveller.id === sheet.id)) ? marchedOn(campaign.id, leg.miles) : "";
+  const mapNote = !getClock(campaign.id).journey && afoot.every((sheet) => travellers.some((traveller) => traveller.id === sheet.id)) ? marchedOn(campaign.id, leg.miles, leg.minutes, args.reason ?? "") : "";
 
   const minutesOnRoad = "error" in moved ? null : moved.minutes;
   if (extra <= 0) {
-    journeyNote(campaign, minutesOnRoad, args.reason, now);
+    journeyNote(campaign, minutesOnRoad, args.reason, now, what);
     return {
       ok: true,
       pace,
@@ -1371,7 +1408,7 @@ function travelStretch(
       passivePerceptionMod: effect.passivePerceptionMod,
       ...(now ? { now } : {}),
       ...weatherOutcome,
-      ...(disturbed ? { disturbed } : {}),
+      ...(disturbed ? { foundThem: what, disturbed } : {}),
       note: `${args.aboard ? `Riding aboard the ${args.aboard} is not marching: these hours add nothing to a forced march.` : "A day within 8 hours of marching; no exhaustion."} ${paceNote}${weatherNotes.length ? ` ${weatherNotes.join(" ")}` : ""}${mapNote}`,
     };
   }
@@ -1398,7 +1435,7 @@ function travelStretch(
   }
 
   const worn = results.filter((entry) => entry.failed).map((entry) => entry.name);
-  journeyNote(campaign, minutesOnRoad, args.reason, now);
+  journeyNote(campaign, minutesOnRoad, args.reason, now, what);
   // The same account of the road a day within 8 hours gives (the clock, the
   // weather and its exposure, the companions, the death saves the hours
   // rolled), with the forced march's saves on top: the GM narrates the march
@@ -1421,7 +1458,7 @@ function travelStretch(
     results,
     ...(now ? { now } : {}),
     ...weatherOutcome,
-    ...(disturbed ? { disturbed } : {}),
+    ...(disturbed ? { foundThem: what, disturbed } : {}),
     note:
       (halted
         ? `Forced march halted: at hour ${8 + forced.to} of the day's march (DC ${dc}) ${worn.join(", ")} failed the save and gained a level of exhaustion (server-applied).${exhaustionDeaths(results)} The march stopped there, after ${legHours} of the ${hoursAsked} hours asked for: ${left} hour${left === 1 ? "" : "s"} of the road ${left === 1 ? "is" : "are"} left. Narrate the march up to the halt, then ask the players whether they camp (take_rest) or push on; the choice is theirs, so end this reply on the question. Once they answer that they push on, send a new travel call with forcedMarch true.`

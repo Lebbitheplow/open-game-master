@@ -22,6 +22,7 @@ import { Select } from "@/components/ui/Select";
 import { VoiceRooms, VoiceSettings } from "@/app/campaigns/[campaignId]/VoicePanelParts";
 import { canRecordTranscript } from "@/app/campaigns/[campaignId]/transcript-capture";
 import { useVoiceCall } from "@/app/campaigns/[campaignId]/VoiceCall";
+import { speaksToTable } from "@/lib/voice/speaking-logic";
 import { useVoiceSpeaking } from "@/app/campaigns/[campaignId]/liveStore";
 import { VoicePeerRow } from "@/app/campaigns/[campaignId]/VoicePeerRow";
 import { useT } from "@/lib/locale";
@@ -118,11 +119,6 @@ export function VoicePanel({ compact = false }: { compact?: boolean }) {
       </div>
     );
   }
-
-  // The server draws both edges of this (src/lib/voice/room.ts): it sends a
-  // userId when somebody starts and an empty one when they stop, so there is
-  // no clock to run here.
-  const isSpeaking = (userId: string) => speaking?.userId === userId;
 
   // Mesh voice has no breakout rooms and no hand queue: the server holds no
   // room for either, so their controls are not offered there.
@@ -332,7 +328,7 @@ export function VoicePanel({ compact = false }: { compact?: boolean }) {
               key={peer.userId}
               peer={peer}
               isMe={peer.userId === meUserId}
-              speaking={isSpeaking(peer.userId)}
+              speaking={speaksToTable(peer, speaking)}
               volume={voice.peerVolume(peer.userId)}
               expanded={volumeFor === peer.userId}
               channels={sfu ? channels : []}

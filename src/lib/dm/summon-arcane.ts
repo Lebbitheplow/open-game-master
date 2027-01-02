@@ -22,6 +22,7 @@ import { publishPersisted } from "@/lib/events";
 import { computeSheetDerived } from "@/lib/srd";
 import { findSummonForm, type SummonForm } from "@/lib/srd/summon-forms";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
+import type { SummonPlace } from "@/lib/dm/summon-place";
 import { summonRecord } from "@/lib/dm/summon-rules";
 import { removeSummon, spawnSummons, summonsOf } from "@/lib/dm/summon-store";
 
@@ -51,9 +52,9 @@ export function dancingItemForm(sheet: CharacterSheet, bardLevel: number): Summo
   };
 }
 
-function spawnOne(campaign: Campaign, sheet: CharacterSheet, form: SummonForm, rounds: number | null): CharacterSheet | null {
+function spawnOne(campaign: Campaign, sheet: CharacterSheet, form: SummonForm, rounds: number | null, place: SummonPlace | null = null): CharacterSheet | null {
   const record = summonRecord(form, { spell: form.name, casterId: sheet.id, casterName: sheet.name, concentration: false, castId: randomUUID().slice(0, 8) });
-  const [made] = spawnSummons(campaign, sheet, { form, count: 1, record, rounds, slotLevel: null, initiative: "caster", overrides: { level: sheet.level } });
+  const [made] = spawnSummons(campaign, sheet, { form, count: 1, record, rounds, slotLevel: null, initiative: "caster", overrides: { level: sheet.level }, place });
   return made ?? null;
 }
 
@@ -74,7 +75,10 @@ export function summonDancingItem(campaign: Campaign, sheet: CharacterSheet, bar
   };
 }
 
-export function summonAccursedSpecter(campaign: Campaign, sheet: CharacterSheet, warlockLevel: number): { result: Record<string, unknown> } | { error: string; refused: "rules" } {
+// `corpse`: the square the humanoid died on ("in an unoccupied space near
+// the corpse"); the specter takes it, or the nearest open one. Beside the
+// warlock where the death kept no square.
+export function summonAccursedSpecter(campaign: Campaign, sheet: CharacterSheet, warlockLevel: number, corpse: { x: number; y: number } | null = null): { result: Record<string, unknown> } | { error: string; refused: "rules" } {
   const base = findSummonForm("Specter");
   if (!base) {
     return { error: "The SRD specter is not in the creature table, so Accursed Specter has nothing to raise. Nothing was spent.", refused: "rules" };
@@ -83,7 +87,7 @@ export function summonAccursedSpecter(campaign: Campaign, sheet: CharacterSheet,
   const form: SummonForm = { ...base, name: ACCURSED_SPECTER, attacks: base.attacks.map((attack) => ({ ...attack, toHit: attack.toHit + cha })) };
   // "Leaves at the end of your next long rest": the summon's own rounds do
   // not run out; the long rest that ends it is the GM's (the record names it).
-  const made = spawnOne(campaign, sheet, form, null);
+  const made = spawnOne(campaign, sheet, form, null, corpse ? { at: corpse, rangeSquares: null } : null);
   const temp = Math.floor(warlockLevel / 2);
   if (made && temp > 0) {
     const updated = patchSheet(made.id, { tempHp: temp });

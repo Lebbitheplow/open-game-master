@@ -28,9 +28,10 @@ export const SPEECH_WINDOW_WORDS = 8;
 // Whether the words between two quoted lines are a tag the sentence runs on
 // through: they end on a comma, are a few words, and stay in one paragraph
 // ("We ride at dawn," said Marla, "and not a moment later."). The two quotes
-// are then one line said by one person.
-export function tagCarriesOn(between: string): boolean {
-  return /,\s*$/.test(between) && wordCount(between) <= SPEECH_WINDOW_WORDS && !between.includes("\n");
+// are then one line said by one person. `longest`: a caller that knows whose
+// line it is lets the tag run on as far as its sentence does.
+export function tagCarriesOn(between: string, longest = SPEECH_WINDOW_WORDS): boolean {
+  return /,\s*$/.test(between) && wordCount(between) <= longest && !between.includes("\n") && (longest === SPEECH_WINDOW_WORDS || !/[.!?…]/u.test(between));
 }
 
 // Whether the words between two quoted lines are the first one's tag and

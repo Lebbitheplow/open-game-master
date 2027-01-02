@@ -2,6 +2,7 @@
 
 import { GameIcon } from "@/components/ui/GameIcon";
 import type { IconRef } from "@/lib/icons";
+import { abilityIcon } from "@/lib/battlemap/ability-glyphs";
 import { spellGlyphIcon } from "@/lib/battlemap/spell-glyph-table";
 import type { EditorKind } from "@/app/workshop/homebrew/types";
 import { readSpeciesPictures, speciesPictureFor } from "@/lib/homebrew/species-pictures-logic";
@@ -45,7 +46,7 @@ export function homebrewIcon(kind: string, name: string, data: Record<string, un
     return spellGlyphIcon(name, typeof data.runsAs === "string" ? data.runsAs : null, data.mech);
   }
   if (kind === "feat") {
-    return { kind: "feat", key: name };
+    return abilityIcon("feat", name, data.actions);
   }
   if (kind === "hazard" && HAZARD_GLYPHS[String(data.hazardKind)]) {
     return { kind: "glyph", key: HAZARD_GLYPHS[String(data.hazardKind)] };
@@ -68,8 +69,8 @@ export function HomebrewPlate({ kind, name, data }: { kind: string; name: string
   const icon = homebrewIcon(kind, name, data);
   return (
     <span className="relative grid size-12 shrink-0 place-items-center rounded-lg border border-amber-500/25 bg-stone-950/70">
-      {/* A spell's glyph always ships and is drawn on clear ground, so nothing sits under it. */}
-      {icon?.kind === "glyph" && kind === "spell" ? null : (
+      {/* Effect glyphs have transparent backgrounds. */}
+      {kind === "spell" || kind === "feat" ? null : (
         <GameIcon icon={{ kind: "glyph", key: KIND_GLYPHS[kind as EditorKind] ?? "system-homebrew" }} size="size-9" />
       )}
       {icon ? <GameIcon icon={icon} size="size-9" className="absolute" /> : null}

@@ -435,7 +435,7 @@ export function pcOpportunitySwing(input: {
     const sheets = listSheets(campaign.id);
     // What struck, for a kill's growth (src/lib/dm/item-growth.ts).
     // And who, for what a fall sets off: the call running is the walker's.
-    const applied = withActor({ kind: "sheet", ref: sheet.id }, () => withMeleeBlow(true, () => withStriker({ sheetId: sheet.id, item: kind === "natural" || textKey(profile.weapon) === "unarmed strike" ? null : profile.weapon }, () =>
+    const applied = withActor({ kind: "sheet", ref: sheet.id, using: profile.weapon }, () => withMeleeBlow(true, () => withStriker({ sheetId: sheet.id, item: kind === "natural" || textKey(profile.weapon) === "unarmed strike" ? null : profile.weapon }, () =>
       landBlow({
         campaign,
         turn,

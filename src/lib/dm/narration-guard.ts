@@ -31,6 +31,8 @@ import { localeOfTableLanguage } from "@/lib/i18n/locale";
 import type { TableLanguage } from "@/lib/schemas/game-settings-options";
 import { guardGate, liveStateFor, readClaims, readMissedDeeds, turnOverFor } from "@/lib/dm/claims";
 import { exchangeWords } from "@/lib/dm/story-moves";
+import { storyFaith } from "@/lib/dm/story-faith";
+import { FAITH_KINDS, type FaithClaim } from "@/lib/dm/story-faith-logic";
 import { lostBrackets } from "@/lib/language/spoken-words";
 import { noteUnmovedArrival } from "@/lib/dm/arrival-told";
 import { elsewhereBySheet, partingOwed } from "@/lib/dm/party-split";
@@ -92,7 +94,7 @@ async function readNarration(
   parts: readonly string[],
   partReads: ReadonlyMap<string, PartRead>,
   ritual?: RitualReadingHint,
-): Promise<{ contradictions: Contradiction[]; lines: SpokenLine[]; keptQuotes: string[]; deeds: DeedClaim[]; bonds: BondClaim[]; fight: FightClaim[]; arrival: ArrivalClaim | null; unread: boolean }> {
+): Promise<{ contradictions: Contradiction[]; lines: SpokenLine[]; keptQuotes: string[]; deeds: DeedClaim[]; bonds: BondClaim[]; fight: FightClaim[]; arrival: ArrivalClaim | null; faith: FaithClaim[]; postsRead: boolean; unread: boolean }> {
   const outcomes = guardOutcomes(turn.conversation, liveStateFor(campaign.id), campaign.gameSettings.tableLanguage);
   const kinds = guardKinds(campaign, outcomes, sheets);
   const waiting = turnOverFor(campaign.id, turn);
@@ -121,7 +123,13 @@ async function readNarration(
   // checked nothing: with kinds to rule on, the guard says so (issue #460).
   let failedRead = parts.some((part) => covered(part)?.unread);
   const words = exchangeWords(campaign.id, sheets, turn.createdAt);
-  const readKinds = [...new Set(unread.flatMap(wanted))];
+  // What the dice and the posts say of a passage is asked where a reading is
+  // made anyway, never for a reading of its own: every reply of the loop was
+  // asked it, and the turn's last reply is read here for who speaks in it.
+  const asking = unread.flatMap(wanted);
+  const last = parts[parts.length - 1];
+  const faith = asking.length && !outcomes.liveFight ? storyFaith(campaign, sheets, turn, { before: parts.slice(0, parts.indexOf(unread[0])).join("\n\n"), whole: unread.includes(last) }) : undefined;
+  const readKinds = [...new Set([...asking, ...(faith ? FAITH_KINDS : [])])];
   let readFailed = false;
   const read = await readClaims(campaign, {
     label: `turn ${turn.id}`,
@@ -135,6 +143,7 @@ async function readNarration(
     },
     words,
     ritual,
+    ...(faith ? { faith } : {}),
   });
   // A deed the wide read missed where a faction's member is named, as the
   // loop's reads do (claims.ts readMissedDeeds).
@@ -152,15 +161,18 @@ async function readNarration(
       ? getCurrentLocation(campaign.id)?.name
       : undefined;
   const unreadForArrival = here ? parts.filter((part) => !partReads.get(part)?.kinds.includes("arrived")) : [];
-  const arrivals = unreadForArrival.length
-    ? await readClaims(campaign, { label: `turn ${turn.id}`, text: unreadForArrival.join("\n\n"), kinds: ["arrived"], outcomes, sheets, location: here })
-    : [];
+  const arrivals = [
+    ...parts.flatMap((part) => partReads.get(part)?.claims ?? []),
+    ...(unreadForArrival.length ? await readClaims(campaign, { label: `turn ${turn.id}`, text: unreadForArrival.join("\n\n"), kinds: ["arrived"], outcomes, sheets, location: here }) : []),
+  ];
   // Words that tell the waiting character the turn is theirs ("It is your
   // turn.") hand nothing on and stay in the story (claims-logic.ts
   // englishOwnTurn).
   const waitingName = waiting ? (sheets.find((sheet) => sheet.id === waiting)?.name ?? "") : "";
   const english = campaign.gameSettings.tableLanguage === "english";
   const claims = [...known, ...read].filter((claim) => !(claim.kind === "turn_over" && english && englishOwnTurn(claim.quote, waitingName)));
+  const lastRead = covered(last);
+  const lastClaims = lastRead ? lastRead.claims : read;
   // turnOverFor only names a player-controlled turn: an AI handoff is not
   // a decision for that player, even when their last attack has resolved.
   // The actual end-turn tools/control and the player's own words are handled
@@ -168,7 +180,7 @@ async function readNarration(
   return {
     contradictions: [
       ...ruleClaims(
-        claims.filter((claim) => kinds.includes(claim.kind) && claim.kind !== "deed"),
+        claims.filter((claim) => claim.kind !== "deed" && claim.kind !== "unanswered" && kinds.includes(claim.kind)),
         outcomes,
       ),
       // A grapple the prose breaks while the board holds it: read from the
@@ -184,6 +196,10 @@ async function readNarration(
     // And the romantic moves and kindnesses (src/lib/dm/story-moves-settle.ts).
     bonds: claims.flatMap((claim) => (claim.kind === "bond" ? [claim] : [])),
     arrival: here ? unmovedArrival(arrivals) : null,
+    // A question is passed over by the whole telling, so only the reading of its
+    // last passage says so, with what was told before it in view.
+    faith: [...claims.filter((claim) => claim.kind === "check"), ...lastClaims.filter((claim) => claim.kind === "unanswered")],
+    postsRead: lastRead ? !lastRead.unread && lastRead.kinds.includes("question") : !readFailed && faith !== undefined,
     unread: failedRead && kinds.length > 0,
   };
 }
@@ -230,7 +246,9 @@ export type SlotlessCast = { rolled: boolean; ritual?: boolean } | { refused: st
 // guard itself did, for the turn's narrator quality row (issue #460,
 // src/lib/narrator-quality.ts GuardOutcome), rather than only a log line.
 // And what it told of the fight: an end, or a foe gone from it (issue 1316).
-export type GuardedNarration = { spoken: SpokenLine[]; deeds: DeedClaim[]; bonds?: BondClaim[]; fight?: FightClaim[]; guard: GuardReport };
+// And where it does not keep to the dice and the posts (story-faith-logic.ts);
+// `postsRead`: a reading was asked which questions it passes over.
+export type GuardedNarration = { spoken: SpokenLine[]; deeds: DeedClaim[]; bonds?: BondClaim[]; fight?: FightClaim[]; faith?: FaithClaim[]; postsRead?: boolean; guard: GuardReport };
 
 // The contradiction kinds found, and a line crossed, by name only.
 function kindsOf(contradictions: readonly Contradiction[], crossed: readonly string[]): GuardKind[] {
@@ -343,7 +361,7 @@ export async function enforceEngineBoundary(
   const narration = turn.narrationParts.join("\n\n").trim();
   const crossed = lineViolations(narration, lines, campaign.gameSettings.tableLanguage);
   const found = kindsOf([...read.contradictions, ...(campaign.gameSettings.narrationGuard ? returned.map(() => ({ kind: "card" as const, detail: "", clause: "" })) : [])], crossed);
-  const kept = (outcome: GuardOutcome): GuardedNarration => ({ spoken, deeds, bonds, fight: read.fight, guard: { outcome, kinds: found } });
+  const kept = (outcome: GuardOutcome): GuardedNarration => ({ spoken, deeds, bonds, fight: read.fight, faith: read.faith, postsRead: read.postsRead, guard: { outcome, kinds: found } });
   // A spell the prose cast with nothing behind it, which its player asked
   // for, is cast now rather than written out of the story (issue 570). The
   // rewrite then tells a rolled result as the dice fell; a cast that rolled

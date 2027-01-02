@@ -14,6 +14,7 @@ import { narratorIsAi } from "@/lib/dm/viewer";
 import { CAMPAIGN_DESCRIPTION_MAX, CAMPAIGN_DIFFICULTIES } from "@/lib/campaign-types";
 import { getGlobalConfig } from "@/lib/db/app-settings";
 import { requestT } from "@/lib/request-locale";
+import { requestField, requestProblem } from "@/lib/schemas/request-problem-logic";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -109,7 +110,8 @@ export async function POST(request: Request) {
   const raw = await request.json().catch(() => ({}));
   const parsed = createCampaignSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: requestT(request)("Invalid campaign settings.") }, { status: 400 });
+    const t = requestT(request);
+    return Response.json({ error: requestProblem(parsed.error, raw, t, t("Invalid campaign settings.")), ...requestField(parsed.error) }, { status: 400 });
   }
 
   // A create that says nothing about narration (an app shell's, a script's)

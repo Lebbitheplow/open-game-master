@@ -1296,24 +1296,50 @@ export function unpaidCast(claims: readonly NarrationClaim[], outcomes: Resolved
   return null;
 }
 
-// The first deed the reply settles for a party character whom no check of
-// this turn rolled: the hero's sneak back into the searched camp, let
+// The deeds the reply settles for a party character whom no check of this
+// turn rolled: the hero's sneak back into the searched camp, let
 // through with no Stealth roll (issue 1226). Any check the turn made for
 // that character counts as the one that decided it, whatever its skill, so
-// a reply that tells a roll's result is never sent back for it. A blow
-// struck out of a fight (issue 1687) is decided as well by a fight the turn
-// has fought (`fought`), whose dice the checks above are not.
-export function uncheckedAttempt(
+// a reply that tells a roll's result is never sent back for it. But only a
+// check that could decide it: a Perception roll cleared the same hero's climb
+// and a lore check the lie told beside it (epic run 2027-01-01, #6). A deed of
+// the body is decided by a check of the body, a tool's or a bare ability's;
+// a lie by a word's. `recent`: the checks of the last turns. A lie, a paper or
+// a disguise rolled once holds until something changes: what passed at the
+// gangway is not rolled again on the deck. A blow struck out of a fight (issue
+// 1687) is decided as well by a fight the turn has fought (`fought`), whose
+// dice the checks above are not. Each hero's first, and none told in the words
+// of one before it: a party that slips past together is sent back once.
+export function uncheckedAttempts(
   claims: readonly NarrationClaim[],
-  made: readonly Pick<MadeRoll, "characterId" | "kind">[],
+  made: readonly (Pick<MadeRoll, "characterId" | "kind"> & { skill?: string | null })[],
   fought = false,
-): Extract<NarrationClaim, { kind: "settled" }> | null {
+  recent: readonly { characterId: string; skill?: string | null }[] = [],
+): SettledDeed[] {
+  const owed: SettledDeed[] = [];
   for (const claim of claims) {
-    if (claim.kind === "settled" && !(claim.skill === "attack" && fought) && !made.some((roll) => roll.characterId === claim.character && roll.kind !== "initiative")) {
-      return claim;
+    if (
+      claim.kind === "settled" &&
+      !(claim.skill === "attack" && fought) &&
+      !made.some((roll) => roll.characterId === claim.character && roll.kind !== "initiative" && decides(roll.skill ?? null, claim.skill)) &&
+      !(claim.skill === "deception" && recent.some((roll) => roll.characterId === claim.character && roll.skill === "deception")) &&
+      !owed.some((other) => other.character === claim.character || other.quote === claim.quote)
+    ) {
+      owed.push(claim);
     }
   }
-  return null;
+  return owed;
+}
+
+type SettledDeed = Extract<NarrationClaim, { kind: "settled" }>;
+
+const WORD_SKILLS: ReadonlySet<string> = new Set(["deception", "persuasion", "intimidation", "performance"]);
+// The checks that settle nothing the body does: what someone notices, knows or
+// says.
+const MIND_SKILLS: ReadonlySet<string> = new Set(["perception", "investigation", "insight", "arcana", "history", "nature", "religion", "medicine", ...WORD_SKILLS]);
+
+function decides(rolled: string | null, deed: string): boolean {
+  return rolled === null || deed === "attack" || (deed === "deception" ? WORD_SKILLS.has(rolled) || rolled === "sleight_of_hand" : !MIND_SKILLS.has(rolled));
 }
 
 // The calls that hurt or bind someone by the engine's own rules: a blow told
@@ -1329,6 +1355,9 @@ export function struckByCall(conversation: readonly GuardMessage[]): boolean {
 export function uncheckedAttemptPrompt(attempt: Extract<NarrationClaim, { kind: "settled" }>): string {
   if (attempt.skill === "attack") {
     return `[System] Your narration settles ${attempt.name}'s attack ("${attempt.quote}") with no fight and no roll, so nothing has decided it yet. If the one attacked could fight back, dodge or get away, call start_encounter now with them as the enemy (ambush "party" when they never saw it coming), then resolve the attack with pc_attack for ${attempt.name} (characterId ${attempt.character}) when it is their turn, and narrate only what the results say. Keep to the attack the player declared: never make a killing blow a capture, or put words in their character's mouth. If their target truly could do nothing (bound, asleep, held fast at the blade), tell the moment again as it was.`;
+  }
+  if (attempt.skill === "deception") {
+    return `[System] Your narration settles ${attempt.name}'s deceit with no check this turn ("${attempt.quote}"), so nothing has decided it yet. If the one it was meant for could doubt it and something hangs on it, call social_check with characterId ${attempt.character}, that person and approach "deceive" (or request_roll for ${attempt.name} with the forgery or disguise kit as its tool, or skill deception, where nobody is tracked), then narrate what the check decides. It is rolled once: while nothing changes, the same story, paper or costume is not rolled again. If nobody had a reason to doubt it, tell the moment again as it was.`;
   }
   const watched = attempt.skill === "stealth" ? " with againstMonster naming who watches and no dc (the server rolls their Perception)" : " with a difficulty";
   return `[System] Your narration tells ${attempt.name}'s attempt with no check this turn ("${attempt.quote}"), so nothing has decided it yet. If it could go either way (someone could see or hear them, a fall, a lock or a foe could stop them), call request_roll for ${attempt.name}: characterId ${attempt.character}, kind skill_check, skill ${attempt.skill} (or the skill the try truly takes)${watched}, then narrate what the check decides. check_notice does not decide it: that tests what the party notices. If nothing could have stopped it, tell the moment again as it was.`;
@@ -1361,12 +1390,15 @@ export function unmovedArrivalPrompt(
   arrival: Extract<NarrationClaim, { kind: "arrived" }>,
   here: string,
   across: { place: string; realm: string } | null = null,
+  // Whether the telling stays on the table while the move is made (turn.ts
+  // `booking`), so that nothing is asked for but the call.
+  stands = false,
 ): string {
   if (across) {
     return `[System] Your narration has the party arrive at ${across.place} ("${arrival.quote}"), but nothing moved them: the map still has them at ${here}, and ${across.place} lies in ${across.realm}, another realm. move_party cannot take them there. If they set out, call travel with to "${across.place}", which runs the crossing's days and lands them only when it is done, then narrate from its result. If they are not there yet, tell the moment again as it is, without the arrival.`;
   }
   const named = arrival.place ? ` (${arrival.place})` : "";
-  return `[System] Your narration has the party arrive somewhere new ("${arrival.quote}"), but nothing moved them: the map still has them at ${here}, so the map and the story disagree. If they did get there, call move_party with the place's name${named} (characterIds for only those who went, when the party splits up), then narrate the arrival from its result. If they are not there yet (still on the way, held up, turned back), or the place is only a part of ${here}, tell the moment again as it is, without the arrival.`;
+  return `[System] Your narration has the party arrive somewhere new ("${arrival.quote}"), but nothing moved them: the map still has them at ${here}, so the map and the story disagree. If they did get there, call move_party with the place's name${named} (characterIds for only those who went, when the party splits up)${stands ? ": the table keeps your narration as it is, so write nothing beside the call" : ", then narrate the arrival from its result"}. If they are not there yet (still on the way, held up, turned back), or the place is only a part of ${here}, tell the moment again as it is, without the arrival.`;
 }
 
 // The send-back above needs a call with tools after it. An arrival the turn's

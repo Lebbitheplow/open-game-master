@@ -690,6 +690,29 @@ await test("the Hand reads the light on its square only from a host that offers 
     assert.equal(budget().bonusUsed, true);
     assert.equal(used(astral, "ki"), 1);
     assert.deepEqual([300 - foe(near).currentHp, 300 - foe(far).currentHp], [4, 0], `two rolls of the d10 (two 2s) to the creature 10 feet off, nothing 15 feet off: ${show(out)}`);
+    // "Each creature of your choice you can see": of two creatures 10 feet
+    // off, the invisible one is not caught, and the arms still appear.
+    const [seen, hidden] = await stage(astral, { enemies: 2 });
+    kit.place(seen.id, 7, 5);
+    kit.place(hidden.id, 5, 7);
+    kit.setEnemy(hidden.id, { conditions: ["invisible"], conditionMeta: { invisible: { rounds: 10 } } });
+    const partly = await spend(astral, "Arms of the Astral Self", {}, 2);
+    assert.equal(partly.ok, true, partly.error);
+    assert.deepEqual([300 - foe(seen).currentHp, 300 - foe(hidden).currentHp], [4, 0], `the burst caught a creature the monk cannot see (invisible): ${show(partly)}`);
+    assert.match(JSON.stringify(partly.result), /not seen by [^"]*, so not caught/, "the result does not say who was left out");
+    assert.ok(has(astral, "arms of the astral self"), "the arms did not appear");
+    // The Hand: the card names no creature, and stays open for a blinded
+    // monk, whose arms appear and whose burst catches nobody.
+    const { deriveHand, FRESH_TURN } = await import("../src/lib/battlemap/hand.ts");
+    const card = () => deriveHand(sheet(astral), FRESH_TURN, {}).find((entry) => entry.intent.card === "feature" && entry.intent.resourceId === "Arms of the Astral Self");
+    const [beside] = await stage(astral);
+    kit.place(beside.id, 7, 5);
+    world.patch(astral.id, { conditions: ["blinded"] });
+    assert.deepEqual([card().target, card().disabled], ["self", null]);
+    const blind = await spend(astral, "Arms of the Astral Self", {}, 2);
+    assert.equal(blind.ok, true, blind.error);
+    assert.equal(foe(beside).currentHp, 300, "a blinded monk's burst caught a creature");
+    world.patch(astral.id, { conditions: [] });
   });
   await probe("arms-of-the-astral-self-reach", async () => {
     const [enemy] = await stage(astral);

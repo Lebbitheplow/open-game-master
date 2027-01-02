@@ -22,7 +22,7 @@ export function writePacing(relationshipId: string, pacing: Pacing) {
 // offer and the console's exchange guard read as narration
 // (src/lib/db/messages.ts getLatestDmMessage), so an out-of-character answer
 // and a companion's own posted line are not replies.
-const NARRATION = `campaign_id = ? AND author_type = 'dm' AND content NOT LIKE '(ooc)%'
+const NARRATION = `campaign_id = ? AND author_type = 'dm' AND content NOT LIKE '(ooc)%' AND glyph IS NULL
   AND NOT COALESCE(user_id IS NULL AND dm_turn_id IS NULL AND json_array_length(speech_json) = 1 AND json_extract(speech_json, '$[0].speaker.kind') = 'pc', 0)`;
 
 export function latestNarrationSeq(campaignId: string): number {

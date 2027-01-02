@@ -10,8 +10,9 @@ import { useT } from "@/lib/locale";
 // src/lib/dm/lead-ways-logic.ts): three short pickers, each starting on "as
 // usual for its kind". One block for every form that describes a fighter: a
 // creature made in the Workshop, where it speaks of the side that creature
-// leads, and a prepared fight, where it speaks of that fight's side and is
-// read before the creature's own.
+// leads, a prepared fight, where it speaks of that fight's side and is
+// read before the creature's own, and a faction's or a culture's page, where
+// it is that people's default and is read after both.
 //
 // The engine plays by these and nobody is told: not the storyteller, not a
 // player. So the hint says what each answer changes at the table.
@@ -20,7 +21,7 @@ import { useT } from "@/lib/locale";
 const USUAL = "usual";
 type Pick<T extends string> = T | typeof USUAL;
 
-export function LeadWaysFields({ of, value, onChange }: { of: "creature" | "fight"; value: LeadWays | undefined; onChange: (next: LeadWays) => void }) {
+export function LeadWaysFields({ of, value, onChange, disabled }: { of: "creature" | "fight" | "people"; value: LeadWays | undefined; onChange: (next: LeadWays) => void; disabled?: boolean }) {
   const t = useT();
   const ways = value ?? {};
   // "As usual" takes the answer out, so a block that says nothing stores
@@ -49,17 +50,19 @@ export function LeadWaysFields({ of, value, onChange }: { of: "creature" | "figh
       <p className="text-[11px] leading-snug text-stone-500">
         {of === "creature"
           ? t("For a fight where this creature leads the others. The game plays by these itself: the storyteller is not told, and neither are the players. A prepared fight's own answers are read first.")
-          : t("For whoever leads this fight. The game plays by these itself: the storyteller is not told, and neither are the players. Left as usual, the leader's own creature answers.")}
+          : of === "people"
+            ? t("For whoever leads a prepared fight filled from this company. The game plays by these itself: the storyteller is not told, and neither are the players. The fight's own answers and the leader's own creature are read first.")
+            : t("For whoever leads this fight. The game plays by these itself: the storyteller is not told, and neither are the players. Left as usual, the leader's own creature answers.")}
       </p>
       <div className="grid gap-2 @lg:grid-cols-3">
         <Field label={t("Is the leader plain to see?")}>
-          <Select label={t("Is the leader plain to see?")} value={ways.shows ?? USUAL} onChange={(next) => set({ shows: next })} options={shows} />
+          <Select label={t("Is the leader plain to see?")} value={ways.shows ?? USUAL} onChange={(next) => set({ shows: next })} options={shows} disabled={disabled} />
         </Field>
         <Field label={t("Where does the leader stand?")}>
-          <Select label={t("Where does the leader stand?")} value={ways.stands ?? USUAL} onChange={(next) => set({ stands: next })} options={stands} />
+          <Select label={t("Where does the leader stand?")} value={ways.stands ?? USUAL} onChange={(next) => set({ stands: next })} options={stands} disabled={disabled} />
         </Field>
         <Field label={t("When the leader falls")}>
-          <Select label={t("When the leader falls")} value={ways.falls ?? USUAL} onChange={(next) => set({ falls: next })} options={falls} />
+          <Select label={t("When the leader falls")} value={ways.falls ?? USUAL} onChange={(next) => set({ falls: next })} options={falls} disabled={disabled} />
         </Field>
       </div>
     </div>

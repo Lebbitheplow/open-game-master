@@ -316,6 +316,16 @@ const BEDS: AmbienceCue[] = [
   sound("bed", "haunted_house", "Haunted house", "graveyard", "Slow creaks and approaching footsteps on the wind.", 0.4),
   sound("bed", "carriage", "Carriage", "travel", "Hoofbeats and the clatter of wheels with a voice in the distance.", 0.4),
   sound("bed", "snowstorm", "Snowstorm", "tundra", "Gusts rise in waves with a high, icy whistle.", 0.4),
+  sound("bed", "neon_city", "Neon city", "city", "Rain on a big city at night, far traffic under it.", 0.4),
+  sound("bed", "engine_room", "Engine room", "forge", "Turbines, fans and a deck that never stops humming.", 0.4),
+  sound("bed", "starship", "Starship", "arcane", "A hull humming around you, and nothing outside it.", 0.4),
+  sound("bed", "workshop", "Carpentry", "forge", "Planes, saws and somebody muttering at a clamp.", 0.4),
+  sound("bed", "kitchen", "Kitchen", "camp", "Pots on the boil and the clatter of a busy cook.", 0.4),
+  sound("bed", "train_car", "Train carriage", "travel", "Wheels over rail joints and a carriage that sways.", 0.4),
+  sound("bed", "stable", "Stables", "travel", "Horses eating, shifting and being brushed.", 0.4),
+  sound("bed", "wasteland", "Wasteland", "desert", "Wind through rusted metal and empty buildings.", 0.4),
+  sound("bed", "arena", "Arena", "crowd", "Thousands of people waiting for somebody to bleed.", 0.4),
+  sound("bed", "alchemy_lab", "Alchemy lab", "arcane", "Glass ringing, liquids bubbling, something about to boil over.", 0.4),
 ];
 
 // ---- music: what the scene is doing to them ----
@@ -552,14 +562,14 @@ const STINGS: AmbienceCue[] = [
     id: "hit_ranged",
     layer: "sting",
     label: "Arrow strikes",
-    blurb: "Small rush of air into a woody strike.",
+    blurb: "An arrow or a bolt finds its mark.",
     gain: 0.55,
   },
   {
     id: "hit_crit",
     layer: "sting",
     label: "Critical hit",
-    blurb: "Very short deep thump with a metallic edge.",
+    blurb: "A blow that lands harder than the rest.",
     gain: 0.7,
   },
   {
@@ -676,7 +686,7 @@ const STINGS: AmbienceCue[] = [
   sound("sting", "water_drip", "Water drip", "splash", "Two plinks hanging in a very long high echo.", 0.65),
   sound("sting", "parchment_unroll", "Parchment unroll", "library", "Paper-like shuffle and a light tap.", 0.65),
   sound("sting", "arrow_release", "Arrow released", "hit_ranged", "A short tight swish and tick.", 0.65),
-  sound("sting", "shield_block", "Shield block", "sword_clash", "One very clear metal blow with bright ring.", 0.65),
+  sound("sting", "shield_block", "Shield block", "sword_clash", "A weapon is stopped short by a shield.", 0.65),
   sound("sting", "blade_draw", "Blade draw", "sword_clash", "Bright metal scrape into a sharp ring.", 0.65),
   sound("sting", "armor_clatter", "Armor clatter", "chain", "Several clangs as metal hits the ground.", 0.65),
   sound("sting", "body_fall", "Body fall", "thud", "A heavy thump and a shuffle.", 0.65),
@@ -709,13 +719,24 @@ const STINGS: AmbienceCue[] = [
   sound("sting", "crowd_cheer", "Crowd cheer", "festive", "Clear audience applause with loud cheers and whistles.", 0.65),
   sound("sting", "crowd_panic", "Crowd panic", "crowd", "Distant shrieks in a wash of raised voices.", 0.65),
   sound("sting", "human_gasp", "Human gasp", "scream", "One long, breathy gasp.", 0.65),
+  sound("sting", "cannon", "Cannon", "thunder", "One heavy gun fires and the echo rolls away.", 0.65),
+  sound("sting", "toast", "A toast", "tavern", "Glasses and mugs knock together.", 0.65),
+  sound("sting", "drink", "Drinking a potion", "heal", "A cork comes out and somebody swallows.", 0.6),
+  sound("sting", "quill", "Pen on paper", "library", "A pen hurries across paper.", 0.6),
+  sound("sting", "dig", "Digging", "thud", "A shovel bites into earth.", 0.6),
+  sound("sting", "horse_gallop", "Gallop", "travel", "Hooves at full stretch over hard ground.", 0.6),
+  sound("sting", "anvil", "Anvil strike", "forge", "A hammer rings on an anvil.", 0.6),
+  sound("sting", "applause", "Applause", "festive", "A small audience claps.", 0.6),
 ];
 
 // Creature voices, movement and encounter cues. Apart from the rest because
-// the GM's tool does not list them (ambience-tools.ts): a fight hands the
-// storyteller the ones its creatures call for, and sixty-four more ids in
-// every call took a 48K local model's window below what the game needs.
+// a fight hands the storyteller the ones its creatures call for, by id
+// (encounter-spawn.ts arrivalSounds).
 const CREATURE_STINGS: AmbienceCue[] = [
+  // The guns are here too: an attack plays its own (battlemap/fx-plan.ts).
+  sound("sting", "gunshot", "Gunshot", "hit_ranged", "A single shot and its echo.", 0.55),
+  sound("sting", "energy_shot", "Energy weapon", "spell_thunder", "A charge leaves the barrel with a snap.", 0.55),
+  sound("sting", "gun_reload", "Gun reload", "chain", "Metal slides, clicks and locks.", 0.6),
   sound("sting", "arena_roar", "Arena roar", "crowd", "A stadium erupts in a single wave of cheering.", 0.49),
   sound("sting", "drone_pass", "Small drone pass", "chase", "A small quadcopter darts past with a brief rising whine.", 0.46),
   sound("sting", "heavy_drone", "Heavy drone flyby", "battle", "A deep rotor pulse swells beneath a passing jet.", 0.56),
@@ -801,12 +822,6 @@ export function cuesForLayer(layer: AmbienceLayer): AmbienceCue[] {
 // Ids only, for a zod enum or a tool's `enum` list.
 export function cueIds(layer: AmbienceLayer): string[] {
   return cuesForLayer(layer).map((cue) => cue.id);
-}
-
-// The one-shots a storyteller picks from at any moment, without the creature
-// cues a fight suggests by name.
-export function sceneStingIds(): string[] {
-  return STINGS.map((cue) => cue.id);
 }
 
 // `{ value, label }` options for a console select. The empty option is the

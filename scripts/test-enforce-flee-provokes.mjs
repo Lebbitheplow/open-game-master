@@ -312,19 +312,21 @@ await test("The opportunity attack keeps the attacker's own d20 rules: a halflin
 // (either natural or granted by magic) has disadvantage on the attack roll
 // unless the weapon is a dagger, javelin, shortsword, spear, or trident." An
 // opportunity attack is a melee attack; pc_attack and enemy_attack read the
-// rule, the two reaction doors did not.
-await test("Q02: a character standing in water swings a longsword's opportunity attack at disadvantage", async () => {
+// rule, the two reaction doors did not. They stand out in a lake: beside dry
+// ground a creature wades and swings as ever (src/lib/dm/underwater.ts).
+const LAKE = [3, 4, 5, 6, 7, 8].flatMap((x) => [5, 6, 7, 8, 9].map((y) => [x, y, "~"]));
+await test("Q02: a character out in deep water swings a longsword's opportunity attack at disadvantage", async () => {
   const [gnoll] = await stage(2);
-  kit.openField([[6, 7, "~"]]);
+  kit.openField(LAKE);
   kit.place(hero.id, 6, 7);
   kit.dice(15, 2);
   const out = await flee(gnoll);
   assert.match(out.result.opportunityAttacks?.[0] ?? "", /misses/, `the longsword swung from the water rolled one die: ${JSON.stringify(out.result.opportunityAttacks)}`);
 });
 
-await test("Q02: a creature with no swimming speed standing in water makes its opportunity attack at disadvantage", async () => {
+await test("Q02: a creature with no swimming speed out in deep water makes its opportunity attack at disadvantage", async () => {
   const [gnoll] = await stage(1);
-  kit.openField([[5, 7, "~"]]);
+  kit.openField(LAKE);
   kit.place(hero.id, 6, 7);
   kit.giveTurn(hero.id);
   kit.dice(15, 2);
@@ -339,6 +341,15 @@ await test("Q02: a creature with no swimming speed standing in water makes its o
   assert.equal(response.status, 200, JSON.stringify(body));
   assert.equal(kit.enemy(gnoll.id).status, "alive");
   assert.match(body.opportunityAttacks?.[0] ?? "", /miss/i, `the club swung from the water rolled one die: ${JSON.stringify(body.opportunityAttacks ?? body)}`);
+});
+
+await test("Q02: a character wading at the lake's edge swings a longsword as on dry ground", async () => {
+  const [gnoll] = await stage(2);
+  kit.openField([[6, 7, "~"]]);
+  kit.place(hero.id, 6, 7);
+  kit.dice(15, 2);
+  const out = await flee(gnoll);
+  assert.doesNotMatch(out.result.opportunityAttacks?.[0] ?? "misses", /misses/, JSON.stringify(out.result.opportunityAttacks));
 });
 
 await finish();

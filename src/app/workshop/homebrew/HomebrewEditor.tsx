@@ -110,7 +110,7 @@ export function HomebrewEditor({
   onSave: () => void;
   onDuplicate: () => void;
   onDelete: () => void;
-  // "Export for another tool" for this entry, as it was last saved.
+  // "Export" for this entry, as it was last saved.
   onExport?: () => void;
   // The author's own classes, for a subclass to sit under.
   workshopClasses?: Array<{ id: string; name: string; subclassLevel?: number }>;
@@ -274,7 +274,8 @@ export function HomebrewEditor({
             >
               <Copy className="size-3.5" /> {t("Duplicate")}
             </button>
-            {onExport && (draft.kind === "spell" || draft.kind === "item" || draft.kind === "feat") ? (
+            {/* A PDF holds every kind; the other tools' files only these three. */}
+            {onExport && (hostOffers(capabilities, "adventureBook") || draft.kind === "spell" || draft.kind === "item" || draft.kind === "feat") ? (
               <button type="button" disabled={busy} onClick={onExport} className={ui.btnSecondary} data-testid="homebrew-entry-export">
                 <FileOutput className="size-3.5" /> {t("Export")}
               </button>

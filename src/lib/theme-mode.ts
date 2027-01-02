@@ -120,6 +120,13 @@ export function readAppearanceChoice(): AppearanceChoice {
 // The website has one per origin; the apps enter several with one storage.
 let hereServer: string | null = null;
 
+// The theme of the table this page belongs to, whatever the reader wears
+// over it, for what leaves the page and goes to others (a PDF book,
+// src/lib/book/book-dress.ts). Away from a table, the one on screen.
+export function tableLook(): { theme: AppearanceTheme; made: CustomThemeLook | null } {
+  return currentTable ? { theme: currentCampaignTheme, made: currentCampaignLook } : { theme: readAppearance(), made: readCustomLook() };
+}
+
 // The reader's own custom theme. Read once per stored text, because every
 // subscriber asks and the answer must be the same object each time.
 let ownLookRead: { raw: string | null; server: string | null; look: CustomThemeLook | null } = { raw: null, server: null, look: null };

@@ -4,7 +4,7 @@
 // tracked NPC following the party takes the field on the party's side as an
 // enemy row (src/lib/dm/combat-sides-logic.ts lets any row stand there),
 // with a plain stat block; a prisoner in bonds is on the board, can be
-// struck, and does nothing. A friend the scene has beside the party is there
+// struck, and has no turn (turn-seats.ts). A friend the scene has beside the party is there
 // too: a fight around the woman the party came to free had no token for her
 // while a hero held her hand (arc run 2026-12-28). The other half is
 // src/lib/dm/party-npcs-fight.ts.
@@ -90,13 +90,22 @@ export function allyField(state: NpcState): AllyField | null {
 }
 
 // What the fight left an NPC who fought on the party's side as, for their
-// record (npc_state): killed, knocked out, or as they were.
-export function stateAfterFight(state: NpcState, row: { status: string; currentHp: number }): NpcState {
+// record (npc_state): killed, knocked out, back on their feet, or as they
+// were. Healed in the fight and still down in the record, they fell again as
+// the next one opened; cut loose in it, they were in bonds again.
+export function stateAfterFight(state: NpcState, row: { status: string; currentHp: number; conditions?: readonly string[] }): NpcState {
+  const bound = allyField(state)?.conditions.includes("restrained");
+  if (bound && row.status === "alive" && row.conditions && !row.conditions.includes("restrained")) {
+    return stateAfterFight({ ...state, restraint: "none" }, row);
+  }
   if (row.status === "dead") {
     return { ...state, condition: "dead" };
   }
   if (row.status === "alive" && row.currentHp <= 0) {
     return { ...state, condition: "unconscious" };
+  }
+  if (row.status === "alive" && state.condition === "unconscious") {
+    return { ...state, condition: "up" };
   }
   return state;
 }

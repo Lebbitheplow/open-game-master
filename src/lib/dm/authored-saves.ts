@@ -22,10 +22,12 @@
 import { castFromHiding } from "@/lib/dm/attack-marks";
 import { sideOf } from "@/lib/dm/combatant";
 import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
-import { getActiveEncounter, getEnemy, patchEnemyConditions, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
+import { getActiveEncounter, getEncounter, getEnemy, patchEnemyConditions, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { spaceOf, tilesApart } from "@/lib/dm/board-reach";
+import { footprintTiles } from "@/lib/battlemap/footprint";
 import { hasLineOfSightBetween } from "@/lib/battlemap/los";
+import { deathSpaceOf } from "@/lib/dm/last-save";
 import { sightTerrainFor } from "@/lib/dm/zone-rules";
 import { characterSenses, enemySenses, sensesReaching } from "@/lib/dm/attack-light";
 
@@ -73,11 +75,21 @@ export function withinFeet(encounterId: string, fromRef: string, toRef: string, 
 export function seesOnBoard(encounterId: string, fromRef: string, toRef: string): boolean {
   const placed = fromRef === toRef ? null : bothOnBoard(encounterId, fromRef, toRef);
   if (!placed) {
-    return true;
+    return seesWhereItDied(encounterId, fromRef, toRef);
   }
   const { map, from, to } = placed;
   // `self`: an area its own caster sees through does not stand in their way (zones.ts seenThroughBy).
   return hasLineOfSightBetween(sightTerrainFor(map, { self: fromRef }), map.width, spaceOf(from), spaceOf(to));
+}
+
+// A creature that has just died has no token: the line of sight is drawn to
+// where it died (last-save.ts deathSpaceOf, "a creature you can see dies
+// within 30 feet of you"). True where there is nothing to draw it to.
+function seesWhereItDied(encounterId: string, fromRef: string, toRef: string): boolean {
+  const map = getBattleMapForEncounter(encounterId);
+  const from = map && !getTokenByRef(map.id, toRef) ? getTokenByRef(map.id, fromRef) : null;
+  const space = from ? deathSpaceOf(getEncounter(encounterId)?.campaignId ?? "", toRef) : null;
+  return !map || !from || !space || hasLineOfSightBetween(sightTerrainFor(map, { self: fromRef }), map.width, spaceOf(from), footprintTiles(space, space.footprint));
 }
 
 // The board and both tokens, when both creatures stand on it; null when the

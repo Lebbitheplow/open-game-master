@@ -19,6 +19,8 @@ const NEAR: Record<string, string> = {
   beach: "coast", shore: "coast", lake: "river", stream: "river",
   boat: "ship", village: "town", street: "city", streets: "city", alley: "city", inn: "tavern",
   castle: "keep", fortress: "keep", cemetery: "graveyard", jail: "prison", docks: "harbour", wharf: "harbour", port: "harbour", harbor: "harbour",
+  laboratory: "alchemy_lab", lab: "alchemy_lab", stables: "stable", barn: "stable", kitchens: "kitchen", train: "train_car", railcar: "train_car",
+  spaceship: "starship", colosseum: "arena", coliseum: "arena", stadium: "arena", wastes: "wasteland", wastelands: "wasteland",
 };
 
 export type SceneRead = { scene: string | undefined; note: string | null };

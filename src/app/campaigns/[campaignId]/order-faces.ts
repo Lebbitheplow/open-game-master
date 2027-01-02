@@ -1,5 +1,5 @@
 import type { FaceLookup } from "@/app/campaigns/[campaignId]/BoardChrome";
-import { familyIconPath } from "@/lib/icons";
+import { familyIconPath } from "@/lib/icon-files";
 import { characterPlaceholder, npcPlaceholder } from "@/lib/placeholders";
 import { enemyFace } from "@/lib/enemy-face-logic";
 import { sheetFormFace } from "@/lib/form-face-logic";

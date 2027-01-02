@@ -109,12 +109,12 @@ const NAMED_CHECK = new RegExp(
 // "(history of the bell)", "(the Persuasion can wait)" and "(perception is
 // everything)" mark nothing. Out of a bracket the name must open the
 // sentence and be all of it, or be followed by a comma and its purpose.
-const AFTER_MARK = String.raw`(?:\s*[)\]},;:/]|\s+(?:checks?|rolls?|or|and|to|on|by|with|vs\.?|against|dc)(?!\p{L}))`;
+const AFTER_MARK = String.raw`(?:\s*[)\]},;:/.]|\s+(?:checks?|rolls?|or|and|to|on|by|with|vs\.?|against|dc)(?!\p{L}))`;
 const MARKED_CHECK = new RegExp(
   [
     String.raw`[(\[]\s*(?:(?:an?|my|the)\s+)?(?:${ANY_NAME})(?!\p{L})${AFTER_MARK}`,
     String.raw`[(\[][^()\[\]]{0,40}?(?<!\p{L})(?:or|and)\s+(?:${ANY_NAME})(?!\p{L})${AFTER_MARK}`,
-    String.raw`^[^\p{L}\p{N}]{0,3}(?:${ANY_NAME})(?!\p{L})\s*(?:[,:]\s*(?:to|for|with|on|by|vs\.?|against|dc)(?!\p{L})|[.!]?\s*$)`,
+    String.raw`^[^\p{L}\p{N}]{0,3}(?:${ANY_NAME})(?!\p{L})\s*(?:[,:]\s*(?:to|for|with|on|by|vs\.?|against|dc|and\s+(?:if|when|once|then))(?!\p{L})|[.!]?\s*$)`,
   ].join("|"),
   "iu",
 );
@@ -276,6 +276,43 @@ export function asksForCheck(text: string, skill?: string): boolean {
   return (id !== "" && named.has(id)) || (named.size === 0 && asksForDice(asking));
 }
 
+// Skills a GM picks among for one try: a check asked for by one of them is
+// answered by a roll of another. Every other skill answers for itself alone.
+const NEAR_SKILLS: ReadonlyArray<readonly string[]> = [
+  ["athletics", "acrobatics"],
+  ["stealth", "sleight_of_hand"],
+  ["perception", "investigation"],
+  ["arcana", "history", "nature", "religion", "medicine"],
+  ["persuasion", "deception", "intimidation", "performance"],
+  ["survival", "animal_handling", "nature"],
+];
+const answersSkill = (rolled: string | null, asked: string) => rolled === null || rolled === asked || NEAR_SKILLS.some((near) => near.includes(rolled) && near.includes(asked));
+
+// What makes a part of an ask wait on the rest of it: "(Perception, then
+// Sleight of Hand)", "(Perception, and Investigation if I get that far)".
+const LATER = /(?<!\p{L})(?:then|dann|puis|ensuite|luego|después)(?!\p{L})/iu;
+const WAITS = /(?<!\p{L})(?:if|once|when|unless|wenn|falls|sobald|si|quand|lorsque|cuando)(?!\p{L})/iu;
+const EITHER = /(?<!\p{L})(?:or|oder|ou|o)(?!\p{L})/iu;
+const BRACKETED = /[(\[]([^()\[\]]*)[)\]]/gu;
+
+// The checks a line asks for by name, each as the skills any one of which
+// answers it: "(Stealth and Athletics.)" asks for two, "(Stealth, or Survival
+// for the water)" for one of either. Empty where it names none outright ("Can
+// I roll for it?"): any roll answers that.
+function checksOwed(line: string): string[][] {
+  return requestSentences(line).filter(asksInSentence).flatMap((sentence) => {
+    const marked = [...sentence.matchAll(BRACKETED)].filter((found) => MARKED_CHECK.test(found[0])).map((found) => found[1]);
+    return (marked.length ? marked : [sentence]).flatMap((ask) => {
+      const due = ask.split(LATER)[0];
+      if (EITHER.test(due)) {
+        const named = [...skillsNamed(due)];
+        return named.length ? [named] : [];
+      }
+      return due.split(/[,;]|(?<!\p{L})(?:and|und|et|y)(?!\p{L})/iu).filter((part) => !WAITS.test(part)).flatMap((part) => [...skillsNamed(part)].map((skill) => [skill]));
+    });
+  });
+}
+
 // The tools whose call rolls or settles a check: once the turn made one, the
 // model answered the ask, with the dice or with the engine's ruling against
 // it (`refused`: a question that asks for no deed, a character who cannot
@@ -285,13 +322,16 @@ export function asksForCheck(text: string, skill?: string): boolean {
 // 2026-12-06 A10).
 export const CHECK_TOOLS: ReadonlySet<string> = new Set(["request_roll", "group_check", "check_notice", "social_check", "scene_check", "take_action", "npc_reaction"]);
 
-export type AskedCheck = { characterId: string; name: string; quote: string };
+// `skills`: the check still owed, by any one of these; left out where the ask
+// names none.
+export type AskedCheck = { characterId: string; name: string; quote: string; skills?: readonly string[] };
 
 // A call of the turn as the asks are held against it. `rolledFor`: the party
 // characters it rolls for, by id; null for a call that names nobody, which
 // is made for the whole party (group_check and check_notice with no
-// characterIds) or for nobody in particular (npc_reaction).
-export type CheckCall = { name: string; result: Record<string, unknown> | null; rolledFor?: readonly string[] | null };
+// characterIds) or for nobody in particular (npc_reaction). `skill`: the one
+// it names, where it names one.
+export type CheckCall = { name: string; result: Record<string, unknown> | null; rolledFor?: readonly string[] | null; skill?: string | null };
 
 // The checks the players asked for that nothing this turn rolled. Each ask
 // is held to its own character: it is answered by a check roll the turn
@@ -304,21 +344,32 @@ export type CheckCall = { name: string; result: Record<string, unknown> | null; 
 // Before, any die the turn rolled and any check's tool called for anyone
 // answered every ask at the table. Four players posted, Pip's Stealth was
 // rolled, and Tobin's "(Insight)" and Ilvane's "(Arcana)" were told with no
-// dice in the same reply (arc run 2026-12-26, F13).
+// dice in the same reply (arc run 2026-12-26, F13). And each is held to the
+// skill it names: "(Stealth and Athletics.)" was answered by the one, and a
+// roll made for something else the hero did answered "(Perception.)" (epic run
+// 2027-01-01, #6).
 export function checksAskedUnrolled(
   asked: readonly { characterId: string; name: string; lines: readonly string[] }[],
   calls: readonly CheckCall[],
-  rolledFor: readonly string[],
+  rolledFor: ReadonlyArray<{ characterId: string; skill?: string | null }>,
 ): AskedCheck[] {
-  const answered = (characterId: string) =>
-    rolledFor.includes(characterId) ||
-    calls.some((call) => CHECK_TOOLS.has(call.name) && call.result?.retry !== true && (!call.rolledFor || call.rolledFor.includes(characterId)));
   return asked.flatMap((entry) => {
-    if (answered(entry.characterId)) {
-      return [];
+    const rolled = [
+      ...rolledFor.filter((roll) => roll.characterId === entry.characterId).map((roll) => roll.skill ?? null),
+      ...calls.filter((call) => CHECK_TOOLS.has(call.name) && call.result?.retry !== true && (!call.rolledFor || call.rolledFor.includes(entry.characterId))).map((call) => call.skill ?? null),
+    ];
+    for (const line of entry.lines.filter(asksForDice)) {
+      const ask = { characterId: entry.characterId, name: entry.name, quote: askingPart(line) };
+      const named = checksOwed(line);
+      const owed = named.find((skills) => !rolled.some((skill) => skills.some((one) => answersSkill(skill, one))));
+      if (owed) {
+        return [{ ...ask, skills: owed }];
+      }
+      if (!named.length && !rolled.length) {
+        return [ask];
+      }
     }
-    const line = entry.lines.find(asksForDice);
-    return line ? [{ characterId: entry.characterId, name: entry.name, quote: askingPart(line) }] : [];
+    return [];
   });
 }
 
@@ -329,7 +380,7 @@ export function checksAskedUnrolled(
 // nothing here.
 export function askedCheckRolls(asked: readonly AskedCheck[]): { characterId: string; skill: string }[] {
   return asked.flatMap((entry) => {
-    const named = [...skillsNamed(entry.quote)];
+    const named = entry.skills ?? [...skillsNamed(entry.quote)];
     return named.length === 1 ? [{ characterId: entry.characterId, skill: named[0] }] : [];
   });
 }

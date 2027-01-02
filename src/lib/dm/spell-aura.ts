@@ -45,7 +45,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { effectiveMaxHp } from "@/lib/dm/condition-logic";
 import { castParts, foeTarget, hitterTarget, ownDieParts, saveSaid, sheetTarget, spellUsed } from "@/lib/roll-parts";
 import { textKey } from "@/lib/language/text-logic";
-import { withActor } from "@/lib/dm/acting-party";
+import { withActor, withMeans } from "@/lib/dm/acting-party";
 import { runningSpellKill } from "@/lib/dm/ar-ws-harvest";
 import { fallLines } from "@/lib/dm/foe-falls";
 import { runningItemSpell } from "@/lib/srd/item-cast-credit";
@@ -65,12 +65,14 @@ export function hurtEnemy(campaign: Campaign, encounter: Encounter, enemy: Encou
   const before = getEnemy(enemy.id) ?? enemy;
   const sheets = listSheets(campaign.id);
   const out = withOpportunityTurn(campaign.id, (turn) =>
-    applyEnemyDamage(campaign, turn, encounter, before, amount, sheets, new Map(sheets.map((sheet) => [sheet.id, sheet])), type || undefined, {
-      // Gear on the ground (caltrops) is no spell and no magic (zones-gear.ts).
-      magical: !mundane,
-      spell: !mundane,
-      holdVictory: true,
-    }),
+    withMeans(why, () =>
+      applyEnemyDamage(campaign, turn, encounter, before, amount, sheets, new Map(sheets.map((sheet) => [sheet.id, sheet])), type || undefined, {
+        // Gear on the ground (caltrops) is no spell and no magic (zones-gear.ts).
+        magical: !mundane,
+        spell: !mundane,
+        holdVictory: true,
+      }),
+    ),
   );
   if ("error" in out) {
     return `${before.displayName} takes no damage from ${why}.`;

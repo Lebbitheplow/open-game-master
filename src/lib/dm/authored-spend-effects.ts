@@ -41,6 +41,7 @@ import type { Ability, SpendDoes } from "@/lib/srd/authored-effects-types";
 import { STORM_AURA } from "@/lib/srd/authored-effects-data";
 import { optionKindOpenedBy } from "@/lib/srd/options";
 import { incapacitatedBy, likelierSave, removeConditions, type ConditionMetaMap } from "@/lib/dm/condition-logic";
+import { alliesInReach, alliesSeen } from "@/lib/dm/allies-in-reach";
 import { healArea } from "@/lib/dm/authored-heal-area";
 import { canRegain, regainHitPoints } from "@/lib/dm/regain";
 import { immuneToCondition } from "@/lib/dm/damage-logic";
@@ -72,6 +73,7 @@ import { namedOption, type ToolError } from "@/lib/dm/tool-errors";
 import { textKey, words } from "@/lib/language/text-logic";
 import { creatureTypeOf } from "@/lib/bestiary/creature-type";
 import { creditFeatureTeleport } from "@/lib/dm/feature-teleport";
+import { beyondFeature, namedToMove, unwillingBecause, willingWords } from "@/lib/dm/willing-move";
 import { arcaneShot } from "@/lib/dm/mt-fb-arcane-shot";
 import { echoSpend } from "@/lib/dm/mt-fb-echo";
 import { mindSpend } from "@/lib/dm/scribe-mind";
@@ -81,6 +83,8 @@ import { magicAwareness, unerringEye } from "@/lib/dm/sense-magic";
 import { isConditionNamed, isNamed, nameChoice } from "@/lib/srd/feature-names";
 import { swallowCoverBetween, swallowCoverError } from "@/lib/dm/swallow";
 import { resourceName } from "@/lib/srd/class-resources";
+import { featureOnPeople } from "@/lib/dm/story-saves";
+import { trackedOpponent } from "@/lib/dm/tracked-opponent";
 import { resolveCounterSave } from "@/lib/dm/counter-saves";
 import { regainSlot } from "@/lib/dm/authored-spend-counters";
 import { divineSpend } from "@/lib/dm/authored-spend-divine";
@@ -233,18 +237,6 @@ function sheetCondition(campaign: Campaign, target: CharacterSheet, condition: s
   }
 }
 
-// The allies in reach of the holder, the holder first when `withSelf`.
-function alliesInReach(ctx: SpendContext, rangeFt: number, withSelf: boolean): CharacterSheet[] {
-  const encounter = getActiveEncounter(ctx.campaign.id);
-  const party = listSheets(ctx.campaign.id)
-    .map((stale) => getSheetById(stale.id) ?? stale)
-    .filter((entry) => !entry.deathSaves?.dead && entry.id !== ctx.sheet.id)
-    .filter((entry) => !encounter || withinFeet(encounter.id, ctx.sheet.id, entry.id, rangeFt))
-    // Nobody across a swallower's wall is in reach (swallow.ts).
-    .filter((entry) => !swallowCoverBetween(ctx.sheet.id, entry.id));
-  return withSelf ? [ctx.sheet, ...party] : party;
-}
-
 function addUnits(base: string, per: string | undefined, units: number): string {
   if (!per || units <= 0) {
     return base;
@@ -361,7 +353,7 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
         if (named && namedUnseen) {
           return { error: `${sheet.name} cannot see ${named.name} (${namedUnseen}), and ${ctx.spend.name} takes creatures they can see. Nothing was spent.`, refused: "rules" };
         }
-        const reach = alliesInReach(ctx, does.rangeFt ?? 30, true);
+        const reach = alliesInReach(ctx.campaign.id, ctx.sheet, does.rangeFt ?? 30, true);
         const left = reach.filter((ally) => unseen(ally));
         const touched = reach.filter((ally) => !unseen(ally)).slice(0, count + 1);
         for (const ally of touched) {
@@ -466,7 +458,14 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
           lines.push(`${marked.displayName} is marked (${does.mark}).`);
         }
       }
-      if (does.teleportFeet) {
+      // With its square named the step is made here (Shadow Step from the Hand).
+      const step = does.teleportFeet ? jumpToSquare(ctx, { kind: "teleport", feet: does.teleportFeet }) : null;
+      if (step && "error" in step) {
+        return step;
+      }
+      if (step) {
+        lines.push(String(step.result.moved));
+      } else if (does.teleportFeet) {
         creditFeatureTeleport(sheet.id, ctx.spend.name, does.teleportFeet);
         lines.push(`${sheet.name} teleports up to ${does.teleportFeet} feet: move their token with move_token, teleport true, spell "${ctx.spend.name}" and casterCharacterId ${sheet.id}.`);
       }
@@ -489,6 +488,10 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
       return { patch, result: { applied: lines } };
     }
     case "save_effect": {
+      const aside = charmOnPeople(ctx, does, ctx.args.targetEnemyId ? [ctx.args.targetEnemyId] : []);
+      if (aside) {
+        return aside;
+      }
       const enemy = targetEnemy(ctx);
       if ("error" in enemy) {
         return enemy;
@@ -603,8 +606,8 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
     case "reroll_save":
       return rerollLastSave(ctx);
     case "temp_hp": {
-      const amount = Math.max(1, Number(rollOwnDice(campaign, sheet, tempHpParts(ctx.spend.name), formula(ctx, does.formula), { turn: ctx.turn }).total));
       if (!does.allies) {
+        const amount = Math.max(1, Number(rollOwnDice(campaign, sheet, tempHpParts(ctx.spend.name), formula(ctx, does.formula), { turn: ctx.turn }).total));
         return {
           patch: amount > sheet.tempHp ? { tempHp: amount } : {},
           result: { tempHp: amount > sheet.tempHp ? `${amount} temporary hit points to ${sheet.name}` : `${sheet.name} keeps their ${sheet.tempHp}` },
@@ -612,7 +615,23 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
       }
       const count = Number(formula(ctx, does.allies.count)) || 1;
       const given: string[] = [];
-      const chosen = alliesInReach(ctx, does.allies.rangeFt, false).slice(0, count);
+      // "Creatures you can see": one the holder cannot see is left out and
+      // named, as Watcher's Will leaves it. The one named in
+      // targetCharacterId comes first, then the nearest up to the count, as
+      // Call the Hunt chooses (allies-join.ts); with nobody the use is kept.
+      const { rangeFt, sight } = does.allies;
+      const { seen, leftOut } = sight ? alliesSeen(campaign.id, sheet, rangeFt) : { seen: alliesInReach(campaign.id, sheet, rangeFt, false), leftOut: [] };
+      const named = sight && ctx.args.targetCharacterId !== sheet.id ? ctx.args.targetCharacterId : undefined;
+      if (named && !seen.some((ally) => ally.id === named)) {
+        const who = getSheetById(named)?.name ?? named;
+        return { error: `${who} is not a creature ${sheet.name} can see within ${rangeFt} feet, and ${ctx.spend.name} takes only those. Nothing was spent.`, refused: "rules" };
+      }
+      if (sight && !seen.length) {
+        return { error: `${ctx.spend.name} takes creatures ${sheet.name} can see within ${rangeFt} feet, and there is none${leftOut.length ? ` (not seen: ${leftOut.map((entry) => entry.name).join(", ")})` : ""}. Nothing was spent.`, refused: "rules" };
+      }
+      const chosen = [...seen.filter((ally) => ally.id === named), ...seen.filter((ally) => ally.id !== named)].slice(0, count);
+      const passedOver = sight ? seen.filter((ally) => !chosen.includes(ally)) : [];
+      const amount = Math.max(1, Number(rollOwnDice(campaign, sheet, tempHpParts(ctx.spend.name), formula(ctx, does.formula), { turn: ctx.turn }).total));
       // Mantle of Inspiration: each may move with its reaction (ar-wbf-bard-mantle.ts).
       markMantleStride(campaign, sheet, ctx.spend.name, chosen);
       for (const ally of chosen) {
@@ -624,7 +643,13 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
           given.push(`${ally.name} ${amount}`);
         }
       }
-      return { result: { tempHp: given.length ? given : "nobody in reach gains more than they hold" } };
+      return {
+        result: {
+          tempHp: given.length ? given : "nobody in reach gains more than they hold",
+          ...(leftOut.length ? { leftOut: `${leftOut.map((entry) => entry.name).join(", ")}: not seen by ${sheet.name}, so left out.` } : {}),
+          ...(passedOver.length ? { passedOver: `${ctx.spend.name} takes ${count}: ${passedOver.map((entry) => entry.name).join(", ")} went without.` } : {}),
+        },
+      };
     }
     case "heal_area":
       return healArea(ctx, does);
@@ -655,36 +680,60 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
       return "error" in saved ? saved : { result: { area: does.area, ...saved.result } };
     }
     case "teleport": {
-      // "A willing creature you touch" (Hidden Paths): one named must stand
-      // within 5 feet, refused before the use is paid.
-      const touchedOne = does.touched && ctx.args.targetCharacterId ? getSheetById(ctx.args.targetCharacterId) : null;
-      if (touchedOne && touchedOne.id !== sheet.id && ctx.encounter && !withinFeet(ctx.encounter.id, sheet.id, touchedOne.id, 5)) {
-        return { error: `${touchedOne.name} is beyond ${sheet.name}'s touch (5 feet); ${ctx.spend.name} moves a creature they touch. Nothing was spent.`, refused: "rules" };
+      // "A willing creature you touch" (Hidden Paths) or one moved by the
+      // mind (Telekinetic Movement, within 30 feet and seen): the one named
+      // is asked for before the use is paid (willing-move.ts), and never the
+      // holder ("other than yourself"; Hidden Paths' own option moves them).
+      const reach = does.touched === true ? 5 : (does.withinFt ?? 0);
+      if (does.touched && ctx.args.targetCharacterId === sheet.id) {
+        return { error: `${ctx.spend.name} does not move ${sheet.name}; it moves ${willingWords(sheet)}. Nothing was spent.`, refused: "rules" };
+      }
+      const named = does.touched ? namedToMove(campaign.id, sheet, ctx.args) : null;
+      if (named && "error" in named) {
+        return named;
+      }
+      if (named) {
+        const unwilling = unwillingBecause(campaign.id, sheet, named.kind, named.id);
+        if (unwilling) {
+          return { error: `${unwilling}; ${ctx.spend.name} moves ${willingWords(sheet)}. Nothing was spent.`, refused: "rules" };
+        }
+        const beyond = beyondFeature(campaign.id, sheet, named.kind === "enemy" ? named.enemy : named.sheet, ctx.spend.name, { withinFt: reach, sight: does.sight });
+        if (beyond) {
+          return { error: `${beyond}. Nothing was spent.`, refused: "rules" };
+        }
       }
       // A willing creature within reach goes too (Crescent Moon), asked
       // before anything moves (ar-ws-lunar-phenomenon.ts).
-      const companion = does.companionFt ? companionOf(ctx, does.companionFt) : { sheet: null };
+      const companion = does.companionFt ? companionOf(ctx, does.companionFt) : { other: null };
       if ("error" in companion) {
         return companion;
       }
-      // With its square named the holder goes there now (ar-ws-shadow-walk.ts).
-      const jump = jumpToSquare(ctx, does);
+      // With its square named the holder goes there now, or the creature
+      // named does for a spend that moves one (ar-ws-shadow-walk.ts).
+      const jump = jumpToSquare(ctx, does, named);
       if (jump && "error" in jump) {
         return jump;
       }
       if (!jump) {
-        creditFeatureTeleport(sheet.id, ctx.spend.name, does.feet);
+        // The credit remembers who it moves (feature-teleport.ts): the one
+        // named, or with none named a willing creature in the feature's reach.
+        creditFeatureTeleport(
+          sheet.id,
+          ctx.spend.name,
+          does.feet,
+          does.touched ? { who: "other", ...(named ? { only: named.id } : {}), ...(reach ? { withinFt: reach } : {}), ...(does.sight ? { sight: true } : {}) } : undefined,
+        );
       }
       const move = `move_token, teleport true, spell "${ctx.spend.name}" and casterCharacterId ${sheet.id}`;
       const moved = jump
         ? jump.result
         : {
             teleport: does.touched
-              ? `A willing creature ${sheet.name} touches moves up to ${does.feet} feet${does.note ? `, ${does.note}` : ""}: if a battle map is live, move its token with ${move}.`
+              ? `${named ? named.name : `A willing creature (on ${sheet.name}'s side, not ${sheet.name}, not dead)`}${does.touched === "mind" ? ` moves up to ${does.feet} feet by ${sheet.name}'s mind alone, untouched` : `${named ? `, whom ${sheet.name} touches,` : ` ${sheet.name} touches`} moves up to ${does.feet} feet`}${does.note ? ` (${does.note})` : ""}: if a battle map is live, move its token with ${move}.`
               : `${sheet.name} moves up to ${does.feet} feet${does.note ? `, ${does.note}` : ""}: if a battle map is live, move their token with ${move}.`,
           };
-      const along = companion.sheet && does.companionFt ? { companion: companionGoes(ctx, companion.sheet, does.companionFt, does.feet) } : {};
-      const ward = does.ward ? layLunarWard(ctx, does.ward, companion.sheet) : null;
+      const along = companion.other && does.companionFt ? { companion: companionGoes(ctx, companion.other, does.companionFt, does.feet) } : {};
+      const ward = does.ward ? layLunarWard(ctx, does.ward, companion.other) : null;
       return { ...(ward?.patch ? { patch: ward.patch } : {}), result: { ...moved, ...along, ...(ward ? { ward: ward.line } : {}) } };
     }
     case "die_damage": {
@@ -998,6 +1047,11 @@ function burst(ctx: SpendContext, spec: NonNullable<Extract<SpendDoes, { kind: "
     (enemy): enemy is EncounterEnemy => Boolean(enemy && enemy.status === "alive" && !swallowCoverBetween(ctx.sheet.id, enemy.id)),
   );
   for (const enemy of enemies) {
+    // "Each creature ... you can see": one the holder cannot see is not caught.
+    if (spec.sight && unseenBecause(encounter.id, ctx.sheet, enemy)) {
+      lines.push(`${enemy.displayName}: not seen by ${ctx.sheet.name}, so not caught.`);
+      continue;
+    }
     const save = rollEnemySave(ctx.campaign.id, enemy, spec.save, dc, {
       resist: Boolean(spec.condition) && bindsWorthResisting([spec.condition ?? ""]),
       against: spec.condition,
@@ -1033,6 +1087,31 @@ function burst(ctx: SpendContext, spec: NonNullable<Extract<SpendDoes, { kind: "
   return lines;
 }
 
+// A feature that charms, used on people of the story with no fight on: each
+// named saves, and the charm is kept on those who fail (story-saves.ts). null
+// wherever the use is not that.
+function charmOnPeople(ctx: SpendContext, does: Extract<SpendDoes, { kind: "save_effect" | "save_area" }>, named: readonly string[]): { result: { applied: string[] } } | null {
+  const people = does.condition === "charmed" && !does.dice && !getActiveEncounter(ctx.campaign.id) ? named.flatMap((name) => trackedOpponent(ctx.campaign, name) ?? []) : [];
+  const fit = people.filter((person) => !does.types || does.types.includes(creatureTypeOf(person.stats)));
+  if (!fit.length) {
+    return null;
+  }
+  const endsOnDamage = "endsOnDamage" in does && does.endsOnDamage;
+  return {
+    result: {
+      applied: featureOnPeople(ctx.campaign, ctx.turnId, ctx.sheet, fit.map((person) => person.name), {
+        name: ctx.spend.name,
+        save: does.save,
+        dc: saveDc(ctx, does.dcAbility),
+        magical: true,
+        condition: does.condition,
+        ...(does.rounds ? { rounds: does.rounds } : {}),
+        ...(endsOnDamage ? { endsOnDamage } : {}),
+      }),
+    },
+  };
+}
+
 function saveArea(ctx: SpendContext, does: Extract<SpendDoes, { kind: "save_area" }>): Resolution {
   // What rides the saves (Lunar Phenomenon's healing and veil) is asked
   // first and given after them (ar-ws-lunar-phenomenon.ts).
@@ -1062,6 +1141,10 @@ function saveAreaSaves(ctx: SpendContext, does: Extract<SpendDoes, { kind: "save
   // GM narrates it (Charm Animals and Plants is used on a trail as often as in a
   // fight), as a buff aimed at a creature is.
   if (!encounter) {
+    const aside = charmOnPeople(ctx, does, ctx.args.targetEnemyIds?.length ? ctx.args.targetEnemyIds : ctx.args.targetEnemyId ? [ctx.args.targetEnemyId] : []);
+    if (aside) {
+      return aside;
+    }
     // A scene's board (a map with no fight on it) holds its darkness all the
     // same: Radiance of the Dawn ends what it reaches there, and says so of
     // any other only in the story.
@@ -1165,14 +1248,21 @@ function hasBoard(encounter: Encounter): boolean {
   return getBattleMapForEncounter(encounter.id) !== null;
 }
 
-// Storm Aura: the barbarian's environment, chosen by the variant.
+// Storm Aura: the barbarian's environment, the one on the sheet.
 function stormAura(ctx: SpendContext): Resolution {
-  const chosen = textKey(ctx.held.choice ?? "");
-  const kind = (["desert", "sea", "tundra"] as const).find(
-    (entry) => isNamed(ctx.args.variant ?? "", entry) || textKey(nameChoice(ctx.args.variant ?? "") ?? "") === entry || (!ctx.args.variant && chosen === entry),
-  );
+  const environments = ["desert", "sea", "tundra"] as const;
+  const kind = environments.find((entry) => entry === textKey(ctx.held.choice ?? ""));
+  // The choice is the player's and lasts ("changed when you gain a barbarian
+  // level"), so a variant never stands in for it: with none on the sheet the
+  // aura waits, as its card does (src/lib/battlemap/hand-subclass.ts
+  // READS_CHOICE). The sheet's owed picks take the choice at any time.
   if (!kind) {
-    return { error: "Storm Aura takes the environment as the variant: desert, sea or tundra, the one chosen when the barbarian took Storm Aura (use_resource 'Storm Environment' sets it on the sheet). Nothing was spent.", retry: true };
+    return { error: `${ctx.sheet.name}'s Storm Aura has no Storm Environment yet (desert, sea or tundra): the player chooses it on their sheet, among the picks it owes, which they can do during a fight. Nothing was spent.`, refused: "rules" };
+  }
+  // A variant that names another environment does not change it for a rage.
+  const asked = ctx.args.variant ? environments.find((entry) => isNamed(ctx.args.variant ?? "", entry) || textKey(nameChoice(ctx.args.variant ?? "") ?? "") === entry) : kind;
+  if (asked !== kind) {
+    return { error: `${ctx.sheet.name}'s ${ctx.held.feature} is ${ctx.held.choice}, and it changes only when they gain a ${ctx.held.classId} level: the level-up offers the change. Nothing was spent.`, refused: "rules" };
   }
   const encounter = getActiveEncounter(ctx.campaign.id);
   const amount = formula(ctx, STORM_AURA[kind]);
@@ -1199,7 +1289,7 @@ function stormAura(ctx: SpendContext): Resolution {
     // "Each other creature in it": an ally in the aura burns too. The aura is
     // written first, so Shielding Storm's shelter (pc-damage.ts
     // authoredAuraResistances reads the condition) already covers them.
-    const allies = alliesInReach(ctx, 10, false).filter((ally) => ally.currentHp > 0);
+    const allies = alliesInReach(ctx.campaign.id, ctx.sheet, 10, false).filter((ally) => ally.currentHp > 0);
     if (allies.length) {
       patchSheet(ctx.sheet.id, patch);
     }
@@ -1213,18 +1303,18 @@ function stormAura(ctx: SpendContext): Resolution {
     return { patch, result: { aura: condition, desert: lines.length ? lines : "no creature stands in the aura on the board" } };
   }
   // Raging Storm (14th): each activation of the tundra makes one creature
-  // in the aura save on Strength or have speed 0 until the barbarian's next
+  // they can see in the aura save on Strength or have speed 0 until the barbarian's next
   // turn.
   const frozen: Record<string, unknown> = {};
   if (ctx.args.targetEnemyId && ctx.sheet.features.some((feature) => textKey(feature.name) === "raging storm")) {
-    const resolved = resolveSpendEffect(ctx, { kind: "save_effect", save: "str", dcAbility: "con", condition: "raging storm (tundra)", rounds: 1, rangeFt: 10 });
+    const resolved = resolveSpendEffect(ctx, { kind: "save_effect", save: "str", dcAbility: "con", condition: "raging storm (tundra)", rounds: 1, rangeFt: 10, sight: true });
     if ("error" in resolved) {
       return resolved;
     }
     Object.assign(frozen, { ragingStorm: resolved.result });
   }
   const given: string[] = [];
-  for (const ally of alliesInReach(ctx, 10, false)) {
+  for (const ally of alliesInReach(ctx.campaign.id, ctx.sheet, 10, false)) {
     if (Number(amount) > ally.tempHp) {
       const updated = patchSheet(ally.id, { tempHp: Number(amount) });
       if (updated) {

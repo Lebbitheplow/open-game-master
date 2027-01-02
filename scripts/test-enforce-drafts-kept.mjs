@@ -34,29 +34,33 @@ const WAY_DOWN = [
 ].join("\n\n");
 const PAGE = "Ilvane tears the clean page from her book and hands it across to Tobin, who tucks it into his alms box.\n\nThe stair that goes down from this chamber, the one Vesh has just named, is the way they all stand looking at.";
 
-await test("Turn 51bb8b: sent back for a page handed over with no grant, the grant made, the last reply going on: the table reads the draft, then the reply.", async () => {
+await test("Turn 51bb8b: sent back for a page handed over with no grant, the grant made and the reply going on: the table reads the draft, then the reply, and no second telling is asked for.", async () => {
   const gains = { kind: "item", who: tobin.id, change: "gains", item: "a copy of the rite", quote: "and one copy for Tobin" };
-  model.script([reply({ text: WAY_DOWN }), reply({ calls: [call("grant_item", { characterId: tobin.id, items: [{ item: "A copy of the rite", tags: [] }] })] }), reply({ text: PAGE })]);
+  model.script([reply({ text: WAY_DOWN }), reply({ text: PAGE, calls: [call("grant_item", { characterId: tobin.id, items: [{ item: "A copy of the rite", tags: [] }] })] })]);
   model.claims([]);
   model.items([[gains], [gains], [gains], []]);
   const dm = await model.turn(world, "Ilvane writes the rite out, with a copy for Tobin.", ilvane.id, ilvane.userId);
   const told = dm?.content ?? "";
   assert.ok(told.includes("the anchor is at the bottom of the stair"), `Vesh naming the way down never reached the table: ${told}`);
   assert.ok(told.includes("the reading stumbles"), "Tobin's failed reading never reached the table");
+  assert.ok(told.includes("one copy for Tobin"), "the page handed over never reached the table");
   assert.ok(told.indexOf("Grusha's question lands") < told.indexOf("Ilvane tears the clean page"), "the draft does not stand before the reply that followed it");
+  assert.equal(once(told, "The stair that goes down from this chamber"), 1, "what the reply went on to was lost");
+  assert.equal(model.served(), 2);
   assert.equal(once(told, "Grusha's question lands"), 1);
   assert.ok(world.sheet(tobin.id).equipment.some((line) => /copy of the rite/i.test(line.name)), "the page was not granted");
 });
 
-await test("A reply that tells the draft again after the correction is the only telling.", async () => {
+await test("A draft told again beside the call that books it is not read: the first telling stands, once.", async () => {
   const gains = { kind: "item", who: pip.id, change: "gains", item: "a brass tag", quote: "Pip pockets the brass tag" };
   const first = "The drowned sailor's coat gives up a folded knife and three glass buttons. Pip pockets the brass tag of the Marrow's Lark, proof these men were crew.";
   const again = "The drowned sailor's coat gives up a folded knife and three glass buttons, and the brass tag of the Marrow's Lark goes into Pip's pocket: proof these men were crew.";
-  model.script([reply({ text: first }), reply({ calls: [call("grant_item", { characterId: pip.id, items: [{ item: "Brass tag of the Marrow's Lark", tags: [] }] })] }), reply({ text: again })]);
+  model.script([reply({ text: first }), reply({ text: again, calls: [call("grant_item", { characterId: pip.id, items: [{ item: "Brass tag of the Marrow's Lark", tags: [] }] })] })]);
   model.claims([]);
   model.items([[gains], [gains], [gains], []]);
   const dm = await model.turn(world, "Pip goes through the sailors' oilskins.", pip.id, pip.userId);
-  assert.equal(dm?.content.trim(), again);
+  assert.equal(dm?.content.trim(), first);
+  assert.ok(world.sheet(pip.id).equipment.some((line) => /brass tag/i.test(line.name)), "the tag was not granted");
 });
 
 await test("Turn 00940b: the telling of a roll already made, written beside the check that came next, reaches the table; the lead-in to that check and the set-up of the first roll do not.", async () => {

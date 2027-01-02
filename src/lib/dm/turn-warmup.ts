@@ -34,7 +34,7 @@ import { interactiveInFlight } from "@/lib/dm/inference-gate";
 import { requestDmMessage, storyRouteKey } from "@/lib/dm/model";
 import { turnRulesMessage } from "@/lib/dm/prompt";
 import { createHash } from "node:crypto";
-import { REUSED_AT_LEAST_TOKENS, SNAPSHOT_ACTION_TIMEOUT_MS, askPromptSlots, keepPromptAhead, keepPromptHead, keepsPromptSlots, keepsPromptSnapshots, notePromptForgotten, notePromptInReading, notePromptRead, notePromptReuse, promptHeadKey, promptInDoubt, readyPromptHead, storySnapshotKey, type NarratorAddress } from "@/lib/dm/prompt-snapshot";
+import { REUSED_AT_LEAST_TOKENS, SNAPSHOT_ACTION_TIMEOUT_MS, askPromptSlots, helperRoom, keepPromptAhead, keepPromptHead, keepsPromptSlots, keepsPromptSnapshots, notePromptForgotten, notePromptInReading, notePromptRead, notePromptReuse, promptHeadKey, promptInDoubt, readyPromptHead, storySnapshotKey, type NarratorAddress } from "@/lib/dm/prompt-snapshot";
 import { digestsOf, fightRulesOf, forgetTurnsAhead, noteSentAhead, opensOn, readAheadMarks, slotsAhead, storiesSaved, turnParted } from "@/lib/dm/turn-ahead";
 import { keepStateBuiltAhead } from "@/lib/dm/kept-state";
 import { getDmStatus } from "@/lib/dm/status";
@@ -128,6 +128,10 @@ function narratorAddress(settings: StorySettings): NarratorAddress {
   return { baseUrl: settings.customBaseUrl || "", model: knownCustomModel(settings.customBaseUrl || "", settings.customModel), apiKey: settings.customApiKey };
 }
 
+// Whether a table's work behind play may run two calls at once on its
+// narrator (side-by-side.ts).
+export const roomBesidePlay = (settings: StorySettings): boolean => helperRoom(narratorAddress(settings));
+
 // Before a turn's call with this first message, on a narrator that keeps
 // prompt snapshots (src/lib/dm/prompt-snapshot.ts): the slot the call is
 // pinned to, with the first message restored from its snapshot when the slot
@@ -186,8 +190,10 @@ export async function takeTurnHead(
   if (pinned) {
     // Where the slot was taken since the read-ahead (a helper call on a
     // server with one slot, another table, a restart), the story's file is
-    // put back when the prompt goes on from it, and the rules' otherwise.
-    const kept = opens ? storiesSaved().get(campaignId) : undefined;
+    // put back when the prompt goes on from it, and the rules' otherwise. So
+    // it is for a later call of the turn when the server lost the prompt in
+    // between (prompt-snapshot.ts Narrator.lost).
+    const kept = storiesSaved().get(campaignId);
     const story = kept && kept.key === key && opensOn(conversation, kept.digests) ? storySnapshotKey(key, campaignId) : undefined;
     head.slot = await readyTurnHead(settings, campaignId, key, opens, { ...(parted ? { parted } : {}), ...(story ? { story } : {}) });
     if (opens) {

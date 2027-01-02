@@ -1,6 +1,7 @@
 import type { WorkshopBundle } from "@/lib/workshop/bundle";
 import { VARIANT_RULE_LABELS } from "@/lib/rulesets/logic";
-import { companyOf } from "@/lib/worldforge/company";
+import { companyOf, companyTacticsOf } from "@/lib/worldforge/company";
+import { saysLeadWays } from "@/lib/dm/lead-ways-logic";
 import { typeFor, type BindingKind } from "@/lib/worldforge/model";
 import type { Carried } from "@/lib/workshop/to-pack";
 import type { BundleWorld } from "@/lib/workshop/to-pack-world";
@@ -137,10 +138,10 @@ export function packOmissions(bundle: WorkshopBundle, world: BundleWorld, carrie
     key: "faction-details",
     group: "world",
     label: "Faction details",
-    reason: "A pack's faction is a name and a line. What a faction wants, and its tags, stay in the workshop.",
+    reason: "A pack's faction is a name and a line. What a faction wants, how far it reaches, and its tags stay in the workshop.",
     assets: rows.faction.flatMap((row, index) => {
       const faction = bundle.factions[index];
-      return [...(faction.goal.trim() ? [`${row.name}: its goal`] : []), ...(faction.tags.length ? [`${row.name}: its tags`] : [])];
+      return [...(faction.goal.trim() ? [`${row.name}: its goal`] : []), ...(faction.reach ? [`${row.name}: its reach`] : []), ...(faction.tags.length ? [`${row.name}: its tags`] : [])];
     }),
   });
   add({
@@ -212,8 +213,12 @@ export function packOmissions(bundle: WorkshopBundle, world: BundleWorld, carrie
     key: "company",
     group: "scenario",
     label: "Usual companies",
-    reason: "Whom a faction or a culture brings to a fight names creatures by their stat blocks, which a pack does not carry. It stays in the workshop bundle.",
-    assets: all.filter((row) => companyOf(row.entry).length).map((row) => row.name),
+    reason: "Whom a faction or a culture brings to a fight names creatures by their stat blocks, which a pack does not carry. It stays in the workshop bundle, with how they fight and how their sides are led.",
+    assets: all.flatMap((row) => [
+      ...(companyOf(row.entry).length ? [row.name] : []),
+      ...(companyTacticsOf(row.entry) ? [`${row.name}: how they fight`] : []),
+      ...(saysLeadWays(row.entry.leadWays) ? [`${row.name}: how their sides are led`] : []),
+    ]),
   });
   add({
     key: "tables",

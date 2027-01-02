@@ -27,9 +27,11 @@ import { atTheFight } from "@/lib/dm/fight-away-logic";
 import { getBattleMapForEncounter, removeTokenByRef } from "@/lib/db/battle-maps";
 import { publishEphemeral, publishPersisted, publishWithSeq } from "@/lib/events";
 import { closeFallenFoes } from "@/lib/dm/party-bonds";
+import { searchedFoes } from "@/lib/dm/foe-return";
 import { searchesTheField } from "@/lib/srd/ammunition";
 import { leaveSpoils } from "@/lib/dm/hoard";
 import { prizeLine } from "@/lib/dm/kit-logic";
+import { carriedLine } from "@/lib/dm/carried-logic";
 import { recoverAmmo } from "@/lib/dm/ammo-tally";
 import { alliesTakeBack } from "@/lib/dm/ally-thrown";
 import { clearSpellConditionsByName } from "@/lib/dm/concentration";
@@ -55,7 +57,7 @@ import { settleFullThrottle } from "@/lib/dm/genre-b-steampunk-ends";
 import { applyDmMutation } from "@/lib/dm/mutations";
 import { publishBattleMapUpdate } from "@/lib/dm/map-tools";
 import { planDeathFx } from "@/lib/battlemap/fx-plan";
-import { publishFx, tokenPosition } from "@/lib/dm/fx";
+import { publishFx, soundOffBoard, tokenPosition } from "@/lib/dm/fx";
 import { dismissGuestCompanions } from "@/lib/dm/companion-tools";
 import { turncoatsAfterTheFight } from "@/lib/dm/departure";
 import { followCombatAmbience } from "@/lib/dm/ambience-tools";
@@ -74,6 +76,7 @@ import { finishCastingsAtFightEnd } from "@/lib/dm/long-casting";
 import { freeFromCorpse, noteBlowFromInside, swallowFightEnd } from "@/lib/dm/swallow";
 import { landWaits } from "@/lib/dm/retort-wait";
 import { projectionDreadHeal } from "@/lib/dm/spirit-projection";
+import { settleMindsAfterFight } from "@/lib/dm/mind-hold";
 import { partyNpcRows, settleFoeNpcs, settlePartyNpcs } from "@/lib/dm/party-npcs-fight";
 import { shiftEnemyPhase } from "@/lib/dm/enemy-phase";
 import { hostilesNotIn, outsiderRefusal, takenOutLine } from "@/lib/dm/cast-foes";
@@ -281,9 +284,13 @@ export function finishEncounter(
 
   // And the best weapon of a scavenged kit, if its holder is beaten and the
   // party holds the field (kit-logic.ts, issue 1500).
-  const prize = searchesTheField(outcome)
-    ? prizeLine(listEnemies(encounter.id).filter((enemy) => (enemy.status === "dead" || isKnockedOut(enemy)) && !allies.has(enemy.id)))
-    : null;
+  // Told again by GAME STATE until somebody is granted it (foe-return.ts
+  // leftOnTheField), and gone from one spared here when it comes back.
+  const searched = searchedFoes(encounter, outcome, allies);
+  const prize = prizeLine(searched);
+  // And what their author placed on the beaten (carried-logic.ts, issue
+  // 1500, magic items on enemies): theirs to take by the same rule.
+  const carried = carriedLine(searched);
 
   // What still holds each hero, as the sheets stand now: a foe's end reads
   // as the end of what it did (fight-end-conditions-logic.ts).
@@ -335,6 +342,7 @@ export function finishEncounter(
     ...(xpEach > 0 ? { xpAwarded: `${xpEach} XP each` } : {}),
     ...(treasure ? { treasure } : {}),
     ...(prize ? { prize } : {}),
+    ...(carried ? { carried } : {}),
     ...(typeof xpResult.levelUpAvailable !== "undefined"
       ? { levelUpAvailable: xpResult.levelUpAvailable }
       : {}),
@@ -411,6 +419,8 @@ export function afterTheFight(
   const npcsHurt = settlePartyNpcs(encounter, fought);
   // A tracked NPC killed on the other side is dead in their record as well.
   settleFoeNpcs(encounter, fought);
+  // A charm the fight broke is over, and one laid in it goes on (mind-hold.ts).
+  npcsHurt.push(...settleMindsAfterFight(campaign, fought));
   const foesMourned = closeFallenFoes(campaign, enemies.filter((enemy) => !allies.has(enemy.id)));
   if (foesMourned.length) {
     publishEphemeral(campaign.id, "relationships_updated", {});
@@ -856,6 +866,8 @@ export function applyEnemyDamage(
       }
       removeTokenByRef(map.id, enemy.id);
       publishBattleMapUpdate(campaign.id);
+    } else {
+      soundOffBoard(campaign.id, (nowhere) => planDeathFx({ to: nowhere, name: updated.displayName }));
     }
     Object.assign(base, options?.holdVictory ? {} : autoEndOnVictory(campaign, turn, encounter, sheets, sheetsById));
   }

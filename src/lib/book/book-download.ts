@@ -7,7 +7,9 @@
 import { downloadBlob } from "@/lib/download";
 import { slugOf } from "@/lib/language/text-logic";
 import type { Locale } from "@/lib/i18n/translate";
-import type { AdventureBook } from "./book-model";
+import { completeBook, type AdventureBook, type BookDrawnMap } from "./book-model";
+import type { WornTheme } from "./book-dress";
+import type { BookPick } from "./book-pick-logic";
 import type { BookAsset, BookFonts, Rasterizer } from "./book-pdf";
 import type { RGB } from "./book-type";
 import type { T } from "./book-style";
@@ -38,7 +40,8 @@ export async function fonts(t: T): Promise<BookFonts> {
   return Object.fromEntries(entries) as BookFonts;
 }
 
-// Every picture the book names, once.
+// Every picture the book names, once. The maps still to be painted are not
+// among them: they are drawn, not embedded.
 function picturesOf(book: AdventureBook): string[] {
   const found = new Set<string>();
   const walk = (value: unknown) => {
@@ -50,7 +53,7 @@ function picturesOf(book: AdventureBook): string[] {
       Object.values(value).forEach(walk);
     }
   };
-  walk(book);
+  walk({ ...book, drawn: null });
   return [...found];
 }
 
@@ -63,14 +66,23 @@ function hasTransparency(context: CanvasRenderingContext2D, width: number, heigh
   return false;
 }
 
+export function loadPicture(src: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const element = new Image();
+    element.onload = () => resolve(element);
+    element.onerror = () => reject(new Error("A picture could not be decoded."));
+    element.src = src;
+  });
+}
+
+export async function encoded(canvas: HTMLCanvasElement, format: "png" | "jpg"): Promise<BookAsset | null> {
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, format === "png" ? "image/png" : "image/jpeg", 0.86));
+  return blob ? { bytes: new Uint8Array(await blob.arrayBuffer()), format } : null;
+}
+
 export async function redraw(src: string): Promise<BookAsset | null> {
   try {
-    const image = await new Promise<HTMLImageElement>((resolve, reject) => {
-      const element = new Image();
-      element.onload = () => resolve(element);
-      element.onerror = () => reject(new Error("A picture could not be decoded."));
-      element.src = src;
-    });
+    const image = await loadPicture(src);
     const scale = Math.min(1, MAX_SIDE / Math.max(image.naturalWidth, image.naturalHeight));
     const width = Math.max(1, Math.round(image.naturalWidth * scale));
     const height = Math.max(1, Math.round(image.naturalHeight * scale));
@@ -83,8 +95,7 @@ export async function redraw(src: string): Promise<BookAsset | null> {
     // A cut-out portrait keeps its transparency as PNG; anything opaque is
     // a JPEG, a fraction of the size.
     const png = !src.startsWith("data:image/jpeg") && hasTransparency(context, width, height);
-    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, png ? "image/png" : "image/jpeg", 0.86));
-    return blob ? { bytes: new Uint8Array(await blob.arrayBuffer()), format: png ? "png" : "jpg" } : null;
+    return await encoded(canvas, png ? "png" : "jpg");
   } catch {
     // A picture is never worth the whole book: it is left out.
     return null;
@@ -132,42 +143,104 @@ export function systemRasterizer(): Rasterizer | undefined {
   };
 }
 
-export type BookDownload = { skippedImages: number };
+// Paints a map the book carries as squares (src/app/workshop/book/
+// paint-book-map.ts), at most `side` pixels along its longer side. Null when
+// this host has nothing to paint with.
+export type MapPainter = (map: BookDrawnMap, side: number) => Promise<HTMLCanvasElement | null>;
 
-export async function downloadAdventureBook(input: {
+// A map as it is printed: painted, else for a region its author's own
+// picture without the names on it.
+async function paintedMap(map: BookDrawnMap, paint: MapPainter): Promise<BookAsset | null> {
+  try {
+    const canvas = await paint(map, MAX_SIDE);
+    const asset = canvas ? await encoded(canvas, "jpg") : null;
+    if (asset) return asset;
+  } catch {
+    // Like a picture, a map is never worth the whole book.
+  }
+  const backdrop = map.kind === "region" ? map.map.backdrop : "";
+  return typeof backdrop === "string" && backdrop ? redraw(backdrop) : null;
+}
+
+// Letter where the app is read in English, A4 everywhere else.
+export const paperOf = (locale: Locale) => (locale === "en" ? "letter" : "a4");
+
+// A finished PDF, still in the page: what a preview shows and a download
+// saves, so nobody gets another file than the one they looked at.
+export type MadePdf = { name: string; bytes: Uint8Array };
+
+export const pdfNamed = (title: string, fallback: string) => `${slugOf(title).slice(0, 60) || fallback}.pdf`;
+
+export function savePdf(made: MadePdf): string {
+  downloadBlob(made.name, new Blob([made.bytes.slice()], { type: "application/pdf" }));
+  return made.name;
+}
+
+// A book with everything it prints fetched, redrawn and painted, to be set
+// in one theme after another without asking the host again.
+export type PreparedBook = {
+  // The theme the workshop is set to; "" from a host that does not say.
+  theme: string;
+  // Nothing was prepared in the workshop yet.
+  empty: boolean;
+  skippedImages: number;
+  unpaintedMaps: number;
+  pdf: (worn?: WornTheme) => Promise<MadePdf>;
+};
+
+const SHELVES = ["background", "hooks", "scenes", "places", "fights", "cast", "factions", "handouts", "gmLore", "tables", "shops", "entries", "pregens", "maps", "clues", "clocks"] as const;
+
+export async function prepareAdventureBook(input: {
   campaignId: string;
-  manifest: Record<string, unknown>;
+  // The Share form's name, line and credits; null for a quick book of the
+  // whole workshop, which has none.
+  manifest: Record<string, unknown> | null;
+  // What goes in; absent for the whole workshop.
+  only?: BookPick | null;
+  paint: MapPainter;
   t: T;
   locale: Locale;
   fallbackError: string;
-}): Promise<BookDownload> {
+}): Promise<PreparedBook> {
   const response = await fetch(`/api/campaigns/${input.campaignId}/dm/bundle/book`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ manifest: input.manifest }),
+    body: JSON.stringify(input.manifest ? { manifest: input.manifest, ...(input.only ? { only: input.only } : {}) } : { quick: true }),
   });
-  const data = (await response.json().catch(() => ({}))) as { book?: AdventureBook; skippedImages?: number; error?: string };
+  const data = (await response.json().catch(() => ({}))) as { book?: AdventureBook; skippedImages?: number; theme?: string; error?: string };
   if (!response.ok || !data.book) {
     throw new Error(data.error ?? input.fallbackError);
   }
-  const book = data.book;
-  // pdf-lib and the layout load only when somebody asks for a book.
-  const [{ buildAdventureBookPdf }, typefaces] = await Promise.all([import("./book-pdf"), fonts(input.t)]);
-  const images = new Map<string, BookAsset>();
+  const book = completeBook(data.book);
+  const pictures = new Map<string, BookAsset>();
   for (const src of picturesOf(book)) {
     const asset = await redraw(src);
-    if (asset) images.set(src, asset);
+    if (asset) pictures.set(src, asset);
   }
-  const bytes = await buildAdventureBookPdf(book, {
-    fonts: typefaces,
-    rasterizer: systemRasterizer(),
-    images,
-    t: input.t,
-    locale: input.locale,
-    // Letter where the app is read in English, A4 everywhere else.
-    pageSize: input.locale === "en" ? "letter" : "a4",
-  });
-  const blob = new Blob([bytes.slice()], { type: "application/pdf" });
-  downloadBlob(`${slugOf(book.title).slice(0, 60) || "adventure"}.pdf`, blob);
-  return { skippedImages: data.skippedImages ?? 0 };
+  let unpaintedMaps = 0;
+  for (const [token, map] of Object.entries(book.drawn)) {
+    const asset = await paintedMap(map, input.paint);
+    if (asset) pictures.set(token, asset);
+    else unpaintedMaps += 1;
+  }
+  return {
+    theme: data.theme ?? "",
+    empty: !book.premise.trim() && !book.houseRules.trim() && SHELVES.every((shelf) => !book[shelf].length),
+    skippedImages: data.skippedImages ?? 0,
+    unpaintedMaps,
+    async pdf(worn) {
+      // pdf-lib and the layout load only when somebody asks for a book.
+      const [{ buildAdventureBookPdf }, typefaces, dress] = await Promise.all([import("./book-pdf"), fonts(input.t), import("./book-dress").then((module) => module.bookDress("book", worn))]);
+      const bytes = await buildAdventureBookPdf(book, {
+        fonts: typefaces,
+        rasterizer: systemRasterizer(),
+        images: new Map([...dress.images, ...pictures]),
+        look: dress.look,
+        t: input.t,
+        locale: input.locale,
+        pageSize: paperOf(input.locale),
+      });
+      return { name: pdfNamed(book.title, "adventure"), bytes };
+    },
+  };
 }

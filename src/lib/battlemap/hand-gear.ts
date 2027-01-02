@@ -11,10 +11,13 @@
 // Dismounting costs half the rider's speed.
 //
 // Pure and database-free: scripts/test-hand-gear.mjs drives it.
-import { translate } from "@/lib/messages-logic";
+import { contentName } from "@/lib/content/names";
+import { translate, type Locale } from "@/lib/messages-logic";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
 const enT: T = (key, vars) => translate("en", key, vars);
+// An item as the reader names it, inside a sentence.
+const itemWord = (name: string, t: T) => contentName("items", name, (t as { locale?: Locale }).locale ?? "en");
 import { guessedRehand, guessStands, handsFullError, handsFullFor, rehandIsAChoice, spendInteraction, gearKindOf, inHand } from "@/lib/dm/gear-hands";
 import type { SpendResult } from "@/lib/dm/action-budget";
 import { dualWields } from "@/lib/dm/attack-rules";
@@ -188,7 +191,7 @@ export function gearCards(sheet: CharacterSheet, turn: HandTurn, context: HandGe
   const standing = standingGate(sheet, turn, "action", t);
   const free = standingGate(sheet, turn, "free", t);
   const interaction = interactionCost(sheet, turn, t);
-  const touch = { cost: interaction.cost, resource: interaction.cost === "free" ? "Interaction" : "", interaction: true };
+  const touch = { cost: interaction.cost, resource: interaction.cost === "free" ? t("Interaction", { context: "table.hand.gear.interaction" }) : "", interaction: true };
   const cards: HandCard[] = [];
   const equipment = sheet.equipment;
   const explicit = wearingIsExplicit(equipment);
@@ -199,7 +202,7 @@ export function gearCards(sheet: CharacterSheet, turn: HandTurn, context: HandGe
   // and a draw puts the guessed weapons in its way away (gear-hands.ts
   // guessedRehand), as handle_item charges it.
   const guess = guessStands(equipment);
-  const guessNote = "Free this once: nobody has said which weapon is out, so the first change from the game's pick costs nothing.";
+  const guessNote = t("Free this once: nobody has said which weapon is out, so the first change from the game's pick costs nothing.");
   const handle = guess ? { cost: "free" as const, resource: "", interaction: false } : touch;
 
   // The shield: on the arm or off it, an action either way.
@@ -219,7 +222,7 @@ export function gearCards(sheet: CharacterSheet, turn: HandTurn, context: HandGe
           t,
         ),
         standing,
-        costGate("action", turn, sheet, worn ? `taking off ${shield.name}` : `strapping on ${shield.name}`, t),
+        costGate("action", turn, sheet, worn ? `taking off ${shield.name}` : `strapping on ${shield.name}`, t, worn ? t("taking off {item}", { item: itemWord(shield.name, t) }) : t("strapping on {item}", { item: itemWord(shield.name, t) })),
       ),
     );
   }
@@ -331,7 +334,7 @@ export function gearCards(sheet: CharacterSheet, turn: HandTurn, context: HandGe
         ),
         mute ? { reason: mute, spent: false } : null,
         standingGate(sheet, turn, "bonus", t),
-        costGate("bonus", turn, sheet, "speaking a command word", t),
+        costGate("bonus", turn, sheet, "speaking a command word", t, t("speaking a command word")),
       ),
     );
   }
@@ -365,7 +368,7 @@ export function gearCards(sheet: CharacterSheet, turn: HandTurn, context: HandGe
           choice: pick(t("Item"), healers.map((item) => healPick(item, t))),
         }, t),
         standing,
-        costGate("action", turn, sheet, "using an item", t),
+        costGate("action", turn, sheet, "using an item", t, t("using an item")),
       ),
     );
   }
@@ -390,7 +393,7 @@ export function gearCards(sheet: CharacterSheet, turn: HandTurn, context: HandGe
           intent: { card: "basic", action: "stabilize" },
         },
         standing,
-        costGate("action", turn, sheet, "stabilizing", t),
+        costGate("action", turn, sheet, "stabilizing", t, t("stabilizing")),
       ),
     );
   }
@@ -418,7 +421,7 @@ export function gearCards(sheet: CharacterSheet, turn: HandTurn, context: HandGe
           intent: { card: "basic", action: "wake" },
         },
         standing,
-        costGate("action", turn, sheet, "shaking them awake", t),
+        costGate("action", turn, sheet, "shaking them awake", t, t("shaking them awake")),
       ),
     );
   }
@@ -444,7 +447,7 @@ export function gearCards(sheet: CharacterSheet, turn: HandTurn, context: HandGe
           intent: { card: "basic", action: "study" },
         },
         standing,
-        costGate("action", turn, sheet, "studying the enemy", t),
+        costGate("action", turn, sheet, "studying the enemy", t, t("studying the enemy")),
       ),
     );
   }
@@ -499,12 +502,13 @@ export function gearCards(sheet: CharacterSheet, turn: HandTurn, context: HandGe
 
 // What playing a packed weapon's card does while the hands are still the
 // engine's guess: the words for the card, or null when the normal draw holds.
-export function guessDrawNote(sheet: CharacterSheet, weapon: string): string | null {
+export function guessDrawNote(sheet: CharacterSheet, weapon: string, t: T = enT): string | null {
   const row = sheet.equipment.find((item) => textKey(item.name) === textKey(weapon));
   const guessed = row && row.equipped !== true ? guessedRehand(sheet.equipment, row) : null;
   if (!row || !guessed) return null;
-  const away = guessed.putAway.length ? `puts away ${guessed.putAway.join(" and ")} and ` : "";
-  return `Packed away: playing it ${away}takes it up, free this once, as nobody has said which weapon is out.`;
+  return guessed.putAway.length
+    ? t("Packed away: playing it puts away {items} and takes it up, free this once, as nobody has said which weapon is out.", { items: guessed.putAway.map((name) => itemWord(name, t)).join(t(" and ")) })
+    : t("Packed away: playing it takes it up, free this once, as nobody has said which weapon is out.");
 }
 
 // Where a carried weapon is, for its attack card: in hand, or packed away

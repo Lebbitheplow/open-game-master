@@ -172,6 +172,9 @@ export type DirectContext = {
   lasting?: { pick: "point" | "wall" | "direction" | "none" | "off"; catches?: boolean };
   // The spell's range is Self.
   selfOnly?: boolean;
+  // Its row is the save of an unwilling creature (Levitate, Resilient Sphere):
+  // cast_buff lays it on a willing one (src/lib/srd/unwilling-saves.ts).
+  willing?: boolean;
   // Dispel Magic: cast_buff resolves it against a target.
   dispel?: boolean;
   // Aimed at what the caster's held beam is connected to (Witch Bolt,
@@ -214,9 +217,9 @@ function blastLaid(intent: MessageIntent, blast: DirectContext["blast"]): boolea
   }
 }
 
-// The square a reaction's move goes to (Mantle of Inspiration's stride,
-// picked on the board as a point: hand-area.ts HandArea.move), under
-// use_reaction's own x and y.
+// The square a card's move goes to (Mantle of Inspiration's stride, a
+// feature that moves a creature: picked on the board as a point, hand-area.ts
+// HandArea.move), under the tool's own x and y.
 function moveSquare(intent: MessageIntent): Record<string, number> {
   return intent.atX !== undefined && intent.atY !== undefined ? { x: intent.atX, y: intent.atY } : {};
 }
@@ -331,6 +334,9 @@ export function directCardCall(intent: MessageIntent, characterId: string, conte
           return inFight && atEnemy(intent) && riderArgs(intent) ? { name: "pc_attack", args: { characterId, targetEnemyId: intent.targetId, spell, ...level, ...riderArgs(intent) } } : null;
         case "save":
         case "auto":
+          if (context.willing && onAlly(intent)) {
+            return { name: "cast_buff", args: { characterId, spell, targetCharacterIds: [intent.targetId], ...level } };
+          }
           return inFight && atEnemy(intent)
             ? { name: "cast_at_enemy", args: { characterId, targetEnemyId: intent.targetId, spell, ...level, ...variant, ...(intent.condition ? { condition: intent.condition } : {}) } }
             : null;
@@ -366,7 +372,9 @@ export function directCardCall(intent: MessageIntent, characterId: string, conte
         const { openHand } = intent.attack ?? {};
         return { name: "pc_attack", args: { characterId, attacks: strikes.map((targetEnemyId) => ({ targetEnemyId, feature: "Flurry of Blows", ...(openHand ? { openHand } : {}) })) } };
       }
-      return counter ? { name: "use_resource", args: { characterId, resource: counter.resource, ...(counter.variant ? { variant: counter.variant } : {}), ...targetArgs(intent) } } : null;
+      // The square a feature moves a creature to, picked on the card
+      // (hand-paid-move.ts), under use_resource's own x and y.
+      return counter ? { name: "use_resource", args: { characterId, resource: counter.resource, ...(counter.variant ? { variant: counter.variant } : {}), ...targetArgs(intent), ...moveSquare(intent) } } : null;
     }
     case "basic": {
       const bonus = intent.bonus ? { bonus: true } : {};
@@ -419,6 +427,8 @@ export function directCardCall(intent: MessageIntent, characterId: string, conte
           // Insight (issue 1501, step 5, leader.ts): the engine rolls it, and
           // it needs a fight. Out of one the GM hears the sentence.
           return inFight ? { name: "take_action", args: { characterId, action: "search", skill: "insight" } } : null;
+        case "steady-aim":
+          return inFight ? { name: "take_action", args: { characterId, action: "steady_aim" } } : null;
         case "dismount":
           return { name: "dismount", args: { characterId } };
         case "mount":

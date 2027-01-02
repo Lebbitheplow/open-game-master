@@ -16,7 +16,11 @@
 //   - a hit landed earlier in this same GM turn, on their character or on an
 //     ally a reaction of theirs covers: the choices are the Hand's own
 //     reaction cards for it (hand-react.ts), so the stop asks exactly when the
-//     strip would offer one; or
+//     strip would offer one. What answers the hit itself (Shield, Uncanny
+//     Dodge) was asked at the hit, before its damage (reaction-at-hit.ts,
+//     which takes its choices from hitChoices here), so this asks for what
+//     answers the damage (Hellish Rebuke, Parry), and for either after a hit no
+//     stop could be made at; or
 //   - the creature's spell this call is about to cast (a call that names
 //     casterEnemyId and spell), when their Counterspell could answer it
 //     (casting-answered.ts checkCasting, before anything is spent).
@@ -37,16 +41,17 @@
 // or on the bench: chronal-shift.ts stopReaches), a character who cannot react
 // now, a table a person runs (the person paces it), and use_reaction itself.
 
-import type { Campaign } from "@/lib/db/campaigns";
+import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import { listPendingForTurn, listOpenPendingRolls, setPendingWatch, type DmTurn, type HeldCall, type PendingRoll, type WatchChoice, type WatchStop } from "@/lib/db/dm-turns";
 import { getActiveEncounter, type Encounter } from "@/lib/db/encounters";
 import { activePublicEncounter } from "@/lib/db/encounter-view";
-import { listSheets } from "@/lib/db/sheets";
+import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { spellFactsFor } from "@/lib/content";
 import { lowestSlot } from "@/lib/battlemap/hand-core";
 import { offTurnReactionCards } from "@/lib/battlemap/hand-react";
 import { turnFromEncounter } from "@/lib/battlemap/hand-table";
 import { afterRollDeadline } from "@/lib/dm/after-roll-timer";
+import { askedKey, hitAnswer } from "@/lib/dm/at-the-hit";
 import { checkCasting } from "@/lib/dm/casting-answered";
 import { casterStateProblem, spellHeldProblem } from "@/lib/dm/cast-rules";
 import { canReactNow, stopReaches } from "@/lib/dm/chronal-shift";
@@ -61,6 +66,7 @@ import { reactionRefusal } from "@/lib/dm/reaction-gate";
 import type { ToolResult } from "@/lib/dm/tool-errors";
 import { sightForReaction } from "@/lib/dm/reaction-sight";
 import { textKey } from "@/lib/language/text-logic";
+import { isNamed } from "@/lib/srd/feature-names";
 import { storerHolding } from "@/lib/srd/spell-storing";
 import { says, WATCH_LINES, type WatchSay } from "@/lib/dm/watch-line";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -132,8 +138,11 @@ function turnedOnto(card: HandCard, calls: DirectCall[], view: PublicEncounter, 
 // player let stand: every later blow once brought the whole list back. Each is
 // one the server would take now: measured from where the watcher stands, and
 // what they can see from there (reaction-sight.ts).
-export function hitChoices(campaignId: string, turnId: string, watcher: CharacterSheet, sheets: CharacterSheet[], asked: Set<string>): Omit<Found, "watcher"> | null {
-  const struck = sheets.map((sheet) => ({ sheet, hits: openHits(campaignId, sheet.id).filter((hit) => hit.dmTurn === turnId) })).filter((entry) => entry.hits.length);
+//
+// `at`: the one hit whose damage is still to roll, and which reactions may be
+// taken to it then (reaction-at-hit.ts).
+export function hitChoices(campaignId: string, turnId: string, watcher: CharacterSheet, sheets: CharacterSheet[], asked: Set<string>, at?: { hitId: string; fits: (feature: string) => boolean }): Omit<Found, "watcher"> | null {
+  const struck = sheets.map((sheet) => ({ sheet, hits: openHits(campaignId, sheet.id).filter((hit) => (at ? hitIdOf(hit) === at.hitId : hit.dmTurn === turnId)) })).filter((entry) => entry.hits.length);
   if (!struck.length) return null;
   const thisTurn = new Set(struck.flatMap((entry) => entry.hits.map(hitIdOf)));
   const unasked = new Map(struck.map((entry) => [entry.sheet.id, entry.hits.filter((hit) => !asked.has(`${watcher.id}|hit:${hitIdOf(hit)}`))]));
@@ -141,6 +150,11 @@ export function hitChoices(campaignId: string, turnId: string, watcher: Characte
   if (!unaskedIds.size) return null;
   const view = activePublicEncounter(campaignId);
   if (!view) return null;
+  // Cutting Words keeps its card after the hit, for the damage roll: the bard
+  // let the blow go by once, and the card is there without the table waiting.
+  const words = askedKey("Cutting Words", watcher.id);
+  const letGo = new Set(struck.flatMap((entry) => entry.hits).filter((hit) => hit.swings.some((swing) => swing.asked?.includes(words))).map(hitIdOf));
+  const fits = (feature: string, hitId: string | undefined) => (at ? at.fits(feature) : !(letGo.has(hitId ?? "") && isNamed(feature, "cutting words")));
   const encounter = getActiveEncounter(campaignId);
   const foes = [...view.enemies.filter((enemy) => enemy.status === "alive"), ...sheets.filter((sheet) => sheet.id !== watcher.id)];
   const cards = offTurnReactionCards([{ sheet: watcher, turn: turnFromEncounter(view, watcher, { myTurn: false }), foes, ...(encounter ? sightForReaction(encounter, watcher) : {}) }], view.lastHits ?? [], sheets, view.lastSaves ?? [])
@@ -155,7 +169,7 @@ export function hitChoices(campaignId: string, turnId: string, watcher: Characte
       // server would let it land on (PublicLastHit.turnsOnto).
       return calls.length && card.pickOf ? turnedOnto(card, calls, view, sheets) : [{ card, name: card.name, calls }];
     })
-    .filter((entry) => entry.calls.length > 0);
+    .filter((entry) => entry.calls.length > 0 && fits(String(entry.calls.at(-1)?.args.feature ?? ""), entry.card.answers?.hitId));
   if (!cards.length) return null;
   const names = choiceNames(cards.map((entry) => ({ name: entry.name, answers: entry.card.answers })));
   const choices: WatchChoice[] = cards.map((entry, index) => ({ name: names[index], rolls: [], calls: entry.calls.map((one) => ({ name: one.name, args: one.args })) }));
@@ -234,9 +248,10 @@ export function reactionStopFor(campaign: Campaign, turn: DmTurn, call: HeldCall
 globalThis.__odmReactionStop = reactionStopFor;
 
 // The calls the watcher's pick runs, or none: they let it stand, it ran out,
-// or the stop is not a reaction's.
+// or the stop is not a reaction's. Nor at a hit whose damage is still to roll:
+// the held call reads that answer where it reaches the hit (reaction-at-hit.ts).
 export function reactionCallsOf(stop: WatchStop): Array<{ name: string; rawArguments: string }> {
-  if (stop.power !== REACTION_POWER || !stop.shift) return [];
+  if (stop.power !== REACTION_POWER || !stop.shift || stop.hit) return [];
   const picked = stop.choices?.[stop.chosen ?? 0];
   return (picked?.calls ?? []).map((one) => ({ name: one.name, rawArguments: JSON.stringify(one.args) }));
 }
@@ -281,11 +296,16 @@ export function carryReactionNote(turnId: string, note: Record<string, unknown> 
 // A reaction card played from the Hand while a stop waits on that very
 // character: it answers the stop, so the call held behind it goes on with the
 // reaction first rather than after it. The stop's id once answered, or null
-// when no stop waits on them or the card names nothing the engine can run.
+// when no stop waits on them or the card names nothing the engine can run. At a
+// hit whose damage is still to roll, only what answers that hit does: a card for
+// an earlier one (it names its hit), or for damage taken, is played on its own.
 export function answerReactionStopWithCard(campaignId: string, characterId: string, intent: MessageIntent, answer: (pendingId: string, chosen: number) => boolean): string | null {
   const pending = listOpenPendingRolls(campaignId).find((entry) => isReactionStop(entry) && entry.characterId === characterId);
   const calls = pending?.watch ? directCardCalls(intent, characterId) : null;
   if (!pending?.watch || !calls?.length) return null;
+  const campaign = pending.watch.hit ? getCampaignById(campaignId) : null;
+  const holder = getSheetById(characterId);
+  if (pending.watch.hit && (intent.hit || !campaign || !holder || !hitAnswer(campaign, holder, String(calls.at(-1)?.args.feature ?? "")))) return null;
   const choice: WatchChoice = { name: intent.feature ?? intent.spell ?? "Reaction", rolls: [], calls: calls.map((one) => ({ name: one.name, args: one.args })) };
   const choices = [...(pending.watch.choices ?? []), choice];
   if (!setPendingWatch(pending.id, { ...pending.watch, choices })) return null;

@@ -134,6 +134,14 @@ export function helperSlotFor(totalSlots: number, first?: { key: string; chars: 
   );
 }
 
+// The slot for a call of one of two pieces of work that run side by side
+// (side-by-side.ts): the last for the first, the one before it for the second,
+// and never a turn's. Null where the server has no second slot to spare.
+export function besideSlotFor(totalSlots: number, side: "first" | "second", turns?: number): number | null {
+  const total = Math.floor(totalSlots);
+  return total - (turns ?? turnSlots(total)) >= 2 ? total - (side === "first" ? 1 : 2) : null;
+}
+
 export function snapshotFileName(prefix: string, index: number): string {
   return `${prefix}-${index}.bin`;
 }

@@ -126,6 +126,8 @@ export type SaveTerms = {
   half?: boolean;
   rounds?: number;
   rangeFt?: number;
+  // Only creatures that can see the holder ("enemies who see you save").
+  seesHolder?: boolean;
   // The area opens as a cone from the holder (Drake's Breath): the creatures
   // named must fit one (src/lib/dm/cone-logic.ts).
   cone?: boolean;
@@ -210,8 +212,8 @@ export function resolveDiceFormula(
 }
 
 function saveTermsOf(fx: SaveTerms): SaveTerms {
-  const { dcAbility, type, typeFromVariant, half, rounds, rangeFt, cone, types, most, magical, saveEnds, pushFeet } = fx;
-  return Object.fromEntries(Object.entries({ dcAbility, type, typeFromVariant, half, rounds, rangeFt, cone, types, most, magical, saveEnds, pushFeet }).filter(([, value]) => value !== undefined)) as SaveTerms;
+  const { dcAbility, type, typeFromVariant, half, rounds, rangeFt, cone, types, most, magical, saveEnds, pushFeet, seesHolder } = fx;
+  return Object.fromEntries(Object.entries({ dcAbility, type, typeFromVariant, half, rounds, rangeFt, cone, types, most, magical, saveEnds, pushFeet, seesHolder }).filter(([, value]) => value !== undefined)) as SaveTerms;
 }
 
 // Lifts a JSON fx row into the executable effect shape.
@@ -741,7 +743,7 @@ const SRD_RESOURCE_DEFS: ResourceDef[] = [
     // Spent on the missed attack or failed check it turns (attack-swing.ts).
     passive: true,
     guidance:
-      "An attack that missed a target in range hits instead, or a failed ability check is treated as a 20 on the d20. A missed attack waits on a card that offers it; the server spends the use there.",
+      "An attack that missed a target in range hits instead, or a failed ability check is treated as a 20 on the d20. For an attack, set strokeOfLuck on the pc_attack entry before the roll: the server spends the use only on a miss. For a check, call use_resource right after the check fails.",
   },
   ...LATE_RESOURCE_DEFS,
   ...[6, 7, 8, 9].map(

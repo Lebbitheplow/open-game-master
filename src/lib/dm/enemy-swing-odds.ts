@@ -27,6 +27,7 @@ import { creatureClaim, firstStrike } from "@/lib/dm/first-strike";
 import { CHILL_TOUCH_DREAD } from "@/lib/dm/spell-attack-riders";
 import { cursedAgainst } from "@/lib/dm/spell-retort";
 import { inDirectSunlight } from "@/lib/dm/sunlight";
+import { foeHelped } from "@/lib/dm/enemy-help";
 import type { underwaterSwing } from "@/lib/dm/underwater";
 import { conditionsOf, PRONE, UNCONSCIOUS } from "@/lib/dm/vitals-logic";
 import type { ConditionRollRiders } from "@/lib/srd/condition-effects";
@@ -44,6 +45,8 @@ export function hasFeatureNamed(sheet: CharacterSheet, name: RegExp): boolean {
   return (sheet.features ?? []).some((feature) => name.test(feature.name.trim()));
 }
 
+const HELPED_NOTE = "helped by another creature: advantage";
+
 export function enemySwingOdds(input: {
   campaign: Campaign;
   turn: DmTurn;
@@ -58,6 +61,8 @@ export function enemySwingOdds(input: {
   distance: number | null;
   // Both tokens are on an outdoor board, where a gale reaches the shot.
   outdoorsOnMap: boolean;
+  // The attack is a spell attack, which no wind blows off its line.
+  spell: boolean;
   underwater: ReturnType<typeof underwaterSwing> | null;
   riders: ConditionRollRiders;
   // Multiattack Defense's +4 is already up.
@@ -112,10 +117,10 @@ export function enemySwingOdds(input: {
     requested: claim.requested,
     targetSeesAttacker: sight?.targetSees !== false,
   });
-  // A gale over an outdoor board: disadvantage on ranged attacks past 30
-  // ft, for the monsters exactly as for the party.
+  // A gale over an outdoor board: disadvantage on ranged weapon attacks, for
+  // the monsters exactly as for the party.
   const gale = input.outdoorsOnMap
-    ? weatherRangedRider(normalizeClock(campaign.clock).weather, ranged, distance ?? 0)
+    ? weatherRangedRider(normalizeClock(campaign.clock).weather, { ranged, spell: input.spell })
     : { disadvantage: false, note: null };
   // A shot with a character at the shooter's elbow, and the Flanking
   // variant, for the monsters exactly as for the party.
@@ -134,9 +139,12 @@ export function enemySwingOdds(input: {
   const { chilled, elusive, wildhunt } = marks;
   // Authored subclass features (Among the Dead, Fungal Body, a guardian's mark): authored-hooks.ts.
   const authored = authoredIncomingAttack({ campaignId: campaign.id, encounterId, attacker: standing, target: liveTarget });
+  // Another creature's Help against this target (enemy-help.ts).
+  const helped = foeHelped(standing.id, target.id);
   const sources: Advantage[] = [
     ...conditionContext.sources,
     ...light.sources,
+    ...(helped ? ["advantage" as const] : []),
     ...(gale.disadvantage ? ["disadvantage" as const] : []),
     ...(crowded ? ["disadvantage" as const] : []),
     ...(longRange ? ["disadvantage" as const] : []),
@@ -170,6 +178,7 @@ export function enemySwingOdds(input: {
     ...(worn ? [`exhaustion ${enemyExhaustion(standing.conditions)}: disadvantage on attack rolls`] : []),
     ...(flanking ? ["flanking: advantage"] : []),
     ...own.notes,
+    ...(helped ? [HELPED_NOTE] : []),
     ...(chilled ? ["Chill Touch: an undead attacks its caster at disadvantage"] : []),
     ...(goadedAway(standing, target.id) ? ["goaded: disadvantage on attacks at anyone but the one who goaded it"] : []),
     ...(underwater?.note ? [underwater.note] : []),
@@ -258,6 +267,8 @@ export function enemyRowSwingOdds(input: {
   longRange: boolean;
   distance: number | null;
   outdoorsOnMap: boolean;
+  // The attack is a spell attack, which no wind blows off its line.
+  spell: boolean;
   riders: ConditionRollRiders;
 }): { advantage: Advantage; notes: string[]; autoCrit: boolean; attackBonus: number } {
   const { campaign, encounterId, standing, target, ranged, distance } = input;
@@ -279,7 +290,7 @@ export function enemyRowSwingOdds(input: {
     requested: input.requested,
     targetSeesAttacker: sight?.targetSees !== false,
   });
-  const gale = input.outdoorsOnMap ? weatherRangedRider(normalizeClock(campaign.clock).weather, ranged, distance ?? 0) : { disadvantage: false, note: null };
+  const gale = input.outdoorsOnMap ? weatherRangedRider(normalizeClock(campaign.clock).weather, { ranged, spell: input.spell }) : { disadvantage: false, note: null };
   const crowded = ranged && enemyShootsInMelee(encounterId, standing.id, standing.conditions);
   const flanking = campaign.gameSettings.variantRules.flanking && !ranged && enemyFlanks(encounterId, standing.id, target.id);
   const own = creatureTraitOdds(campaign.id, encounterId, standing, target);

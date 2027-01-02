@@ -170,7 +170,7 @@ export function reachableTiles(
   const best = new Map<number, number>([[startIdx, 0]]);
   // Squares passed through but not stopped on (another creature's space).
   const passOnly = new Set<number>();
-  // Grid is tiny (<= 24x18); an array scan beats a heap here.
+  // Grid is tiny (<= 64x64); an array scan beats a heap here.
   const frontier: Array<{ x: number; y: number; cost: number }> = [{ ...from, cost: 0 }];
   while (frontier.length) {
     let bestAt = 0;

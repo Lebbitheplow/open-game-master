@@ -41,6 +41,7 @@ import type { PlayerMapView } from "@/lib/battlemap/view";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { sheetFormFace } from "@/lib/form-face-logic";
 import { textKey } from "@/lib/language/text-logic";
+import { useT } from "@/lib/locale";
 
 // The ground that moves is drawn by code of its own, fetched beside the board
 // rather than before it. The change player is mounted with every board: a
@@ -142,7 +143,9 @@ export const BattleMapGrid = memo(
     // its initial (docs/visual-overhaul-plan.md 5.1).
     faces?: Map<string, string>;
     onTileClick?: (x: number, y: number) => void;
-    onTileHover?: (x: number, y: number | null) => void;
+    // `tapped`: a finger's first tap, which shows the square and takes nothing:
+    // the next tap on it does.
+    onTileHover?: (x: number, y: number | null, tapped?: boolean) => void;
     onTokenClick?: (tokenId: string) => void;
     // The pointer came to rest on a figure, or left it: the hover plate.
     onTokenHover?: (tokenId: string | null) => void;
@@ -324,6 +327,7 @@ export const BattleMapGrid = memo(
     // BattleMapPanel: set while rendering because the prop changed. A board
     // just opened, or a new map, starts with none, so what the party found
     // before stands still instead of flashing.
+    const t = useT();
     const [reveal, setReveal] = useState({ mapId: view.mapId, terrain: view.terrain, found: NO_FOUND });
     if (reveal.mapId !== view.mapId || reveal.terrain !== view.terrain) {
       setReveal({
@@ -403,10 +407,12 @@ export const BattleMapGrid = memo(
         const previewed = touchPreviewRef.current;
         if (!previewed || previewed.x !== x || previewed.y !== y) {
           touchPreviewRef.current = { x, y };
-          hoverRef.current(x, y);
+          hoverRef.current(x, y, true);
           return;
         }
         touchPreviewRef.current = null;
+        // Taken now: the square is no longer one waiting for its second tap.
+        hoverRef.current(x, y);
       }
       clickRef.current?.(x, y);
     }
@@ -460,7 +466,7 @@ export const BattleMapGrid = memo(
           !isPainted && "bg-stone-950",
         )}
         role="img"
-        aria-label="Battle map"
+        aria-label={t("Battle map")}
         onClick={handleSvgClick}
         onPointerDown={(event) => {
           pointerTypeRef.current = event.pointerType;

@@ -5,11 +5,11 @@ import { readiedReleaseFor } from "@/lib/dm/readied-release";
 import { noteRun } from "@/lib/dm/mt-fb-charge";
 import { endShadowInvisibility } from "@/lib/dm/one-with-shadows";
 import { cloakIntoLight } from "@/lib/dm/mt-mr-spends";
-import { tokenSides } from "@/lib/dm/combatant";
+import { allyRowIds, tokenSides } from "@/lib/dm/combatant";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import type { Encounter } from "@/lib/db/encounters";
-import { getActiveEncounter, listEnemies } from "@/lib/db/encounters";
+import { getActiveEncounter, getEncounter, getEnemy, listEnemies } from "@/lib/db/encounters";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { getTokenByRef, listTokens, moveToken, type BattleMap } from "@/lib/db/battle-maps";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
@@ -42,7 +42,9 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { toolError, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { takeFeatureTeleport } from "@/lib/dm/feature-teleport";
+import { unaskedPiece } from "@/lib/dm/willing-move";
 import { unknownEnemyRef } from "@/lib/dm/enemy-damage";
+import { duelRefusal } from "@/lib/dm/compelled-duel";
 import { afterMoveLeashes } from "@/lib/dm/condition-leash";
 import { swallowWalk } from "@/lib/dm/swallow";
 
@@ -131,7 +133,7 @@ export function payForTeleport(
       return unknownSheetRef("casterCharacterId", args.casterCharacterId, sheets);
     }
     // A class feature's spend paid for it already (src/lib/dm/feature-teleport.ts).
-    if (takeFeatureTeleport(caster.id, spell)) {
+    if (takeFeatureTeleport(caster.id, spell, token.refId, unaskedPiece(token))) {
       return null;
     }
     const facts = spellFactsFor(spell);
@@ -175,11 +177,21 @@ export function payForTeleport(
   return { error: `${spell} needs its caster: casterCharacterId for a character, casterEnemyId for an enemy.`, retry: true };
 }
 
+// Everyone else's distance from a square, friends under "Allies" as GAME STATE
+// lists them: left out here, the party's own guide stood under "Enemies",
+// ADJACENT, in the result of every step (arc run 2027-01-01, A16).
+function rangesOf(tokens: BattleToken[], mover: BattleToken, at: XY): string {
+  const row = tokens.flatMap((token) => (token.kind === "enemy" ? [getEnemy(token.refId)] : [])).find(Boolean);
+  const encounter = row ? getEncounter(row.encounterId) : null;
+  const allies = encounter ? allyRowIds(encounter, listEnemies(encounter.id)) : undefined;
+  return describeDistances({ ...at, footprint: tokenFootprint(mover) }, tokens.filter((other) => other.id !== mover.id), tokenFootprint, allies);
+}
+
 // Fresh ranges from where a mover landed to everyone else on the board, so
 // the model narrates the new distances instead of remembering the pre-move
 // map.
 export function distancesFrom(tokens: BattleToken[], mover: BattleToken, at: XY): { distancesNow?: string } {
-  const distances = describeDistances({ ...at, footprint: tokenFootprint(mover) }, tokens.filter((other) => other.id !== mover.id), tokenFootprint);
+  const distances = rangesOf(tokens, mover, at);
   return distances ? { distancesNow: distances } : {};
 }
 
@@ -187,7 +199,7 @@ export function distancesFrom(tokens: BattleToken[], mover: BattleToken, at: XY)
 // to the refusal, so the reply reads the board's distances whether the walk
 // happened or not.
 export function stillAt(tokens: BattleToken[], mover: BattleToken): string {
-  const distances = describeDistances({ ...mover, footprint: tokenFootprint(mover) }, tokens.filter((other) => other.id !== mover.id), tokenFootprint);
+  const distances = rangesOf(tokens, mover, mover);
   return ` Still at (${mover.x},${mover.y})${distances ? `: ${distances}` : "."}`;
 }
 
@@ -342,6 +354,12 @@ export function walkCharacter(
   if (!carried) {
     return { error: `There is no room beside (${walk.at.x},${walk.at.y}) to set down the creature ${sheet.name} drags. Choose another square.`, retry: true };
   }
+  // A character fighting on the other side, held in a duel by one of the
+  // party, saves to walk away from them (compelled-duel.ts).
+  const dueled = here ? null : duelRefusal(campaign, map.id, sheet.id, token, walk.at);
+  if (dueled) {
+    return dueled;
+  }
   const spent = walk.spent * factor + standCost;
   moveToken(token.id, walk.at.x, walk.at.y, token.movedThisRound + (readied ? 0 : spent),
     token.movement === "walk" ? [origin, ...walkedSquares] : undefined);
@@ -363,7 +381,9 @@ export function walkCharacter(
   afterMoveLeashes(campaign);
   publishEphemeral(campaign.id, "battle_map_updated", {});
   if (prone) {
-    const stood = removeConditions(sheet.conditions, sheet.conditionMeta, [prone]);
+    // Read again: the walk may have written on the sheet (the duel's save).
+    const current = getSheetById(sheet.id) ?? sheet;
+    const stood = removeConditions(current.conditions, current.conditionMeta, [prone]);
     const updated = patchSheet(sheet.id, { conditions: stood.conditions, conditionMeta: stood.meta });
     if (updated) {
       publishPersisted(campaign.id, "sheet_updated", { sheet: updated });

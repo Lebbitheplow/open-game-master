@@ -33,7 +33,6 @@ import { hasItemTag, itemRow, type TaggedItem } from "../srd/item-tags.ts";
 import { FACT_MAX_CHARS } from "./fact-logic.ts";
 import type { ItemClaim } from "./item-read-logic.ts";
 import { declaringWords } from "./player-word-logic.ts";
-import { beatSpec } from "./relationship-logic.ts";
 import type { ToolError } from "./tool-errors.ts";
 
 // One call of the turn, as the turn reads its own calls (turn.ts turnCalls):
@@ -183,8 +182,17 @@ export function unrecordedItems(claims: readonly ItemClaim[], calls: readonly It
   const open: ItemClaim[] = [];
   // Named gains take their calls first, so a nameless match never spends the
   // call another claim names.
+  // A grant under another name answers a gain the story tells in its own
+  // words, unless the story names that granted thing as well: Fen took a brass
+  // whistle and a chalk tally, one grant_item gave the whistle, and it passed
+  // for the tally too (epic run 2027-01-01, #38).
+  const isAnother = (item: string, claim: ItemClaim) => {
+    const granted = told ? stems(item, told.language) : [];
+    const said = new Set(told ? stems(told.text, told.language) : []);
+    return granted.length > 0 && granted.every((stem) => said.has(stem)) && !stems(claim.item, told?.language ?? "english").some((stem) => granted.includes(stem));
+  };
   const gainOf = (claim: ItemClaim, named: boolean) =>
-    moves.find((move) => !spent.has(move) && move.way === "in" && !move.money && mine(move, claim) && (move.item === undefined || !named || textKey(move.item) === textKey(claim.item)));
+    moves.find((move) => !spent.has(move) && move.way === "in" && !move.money && mine(move, claim) && (move.item === undefined || (named ? textKey(move.item) === textKey(claim.item) : !isAnother(move.item, claim))));
   const unique = claims.filter((claim) => {
     const key = `${claim.character}|${claim.change === "gains" ? "in" : "out"}|${textKey(claim.item)}`;
     return seen.has(key) ? false : Boolean(seen.add(key));
@@ -291,113 +299,6 @@ export function writesNumber(text: string, value: number, language: TableLanguag
   }
   const own = NUMBER_WORDS[language]?.[value] ?? Object.entries(ROUND_WORDS[language] ?? {}).find(([, round]) => round === value)?.[0];
   return Boolean(own && said.includes(textKey(own)));
-}
-
-// A hand-off sent in the same reply as the roll that decides it (issue 1165).
-// A player offered an NPC a steel block; the narrator sent relationship_beat
-// gift, whose Persuasion roll failed, and remove_item beside it. The calls of
-// a reply run in the order sent, so the block left the pack before anyone had
-// read the roll, the NPC handed it back in the story, and nothing put it back.
-// A thing or coin a reply moves beside a check, a social roll or a charming
-// beat is held until the narrator has read the result: it is told nothing
-// changed, and sends the call again if the thing still changes hands. One it
-// then tells handed over without the call is still carried out at the end of
-// the turn, when the player's own words gave it (engineItemCall above).
-
-// The calls whose result decides whether a thing changes hands: a check, a
-// social roll, and a relationship beat that rolls (a gift, a flirt) or a
-// romance step the server answers. An attack, damage or a rest is not one:
-// a thrown dagger leaves the hand whatever the die says.
-export function decidesHandOff(call: Pick<ItemCall, "name" | "args">): boolean {
-  switch (call.name) {
-    case "request_roll":
-    case "group_check":
-    case "check_notice":
-    case "social_check":
-    case "npc_reaction":
-    case "romance_advance":
-      return true;
-    case "relationship_beat":
-      return rollingBeat(call.args.beat);
-    default:
-      return false;
-  }
-}
-
-// Whether a relationship beat rolls the character's own skill, so that what
-// it reports is decided by the dice (relationship-logic.ts RELATIONSHIP_BEATS).
-export function rollingBeat(beat: unknown): boolean {
-  return typeof beat === "string" && Boolean(beatSpec(beat)?.skill);
-}
-
-// The calls that move a thing or coin into or out of a pack by someone's
-// choice: what a roll can turn down. A thing dropped, used up or eaten is not
-// one, nor treasure rolled.
-function movesHands(call: Pick<ItemCall, "name" | "args">): boolean {
-  switch (call.name) {
-    case "grant_item":
-    case "remove_item":
-    case "modify_gold":
-    case "purchase":
-      return true;
-    case "handle_item":
-      return call.args.action === "hand" || call.args.action === "pick_up";
-    default:
-      return false;
-  }
-}
-
-// Who a value of a call names: a hero's id, or null for a value that names no
-// hero of the table. The turn hands in its own reading (turn.ts); by itself
-// a value is taken as written.
-export type WhoIs = (value: string) => string | null;
-const asWritten: WhoIs = (value) => textKey(value) || null;
-
-// The heroes a call is about, by the fields the tools name them in.
-function heroesOf(call: Pick<ItemCall, "args">, who: WhoIs): string[] {
-  const { characterId, characterIds, to, from } = call.args;
-  const named = [characterId, to, from, ...(Array.isArray(characterIds) ? characterIds : [characterIds])];
-  return named.flatMap((value) => (typeof value === "string" ? (who(value) ?? []) : []));
-}
-
-// Whether a roll can decide another call of the same reply. A roll decides
-// what its own hero gets or does. Sarnivax listening at a door held back the
-// medallion Isk took off a hook, twice, and a check among the lamp sellers
-// held back the potion Wren paid for elsewhere (arc run 2026-12-28, #23). So
-// a call about other heroes alone runs whatever this roll says. One that
-// names nobody is about the whole table, as is a roll that names no roller,
-// and there the roll holds. So does a social roll over a call that names the
-// same person: a quartermaster won over by one hero hands the key to another.
-export function rollDecides(roll: Pick<ItemCall, "name" | "args">, call: Pick<ItemCall, "name" | "args">, who: WhoIs = asWritten): boolean {
-  const rollers = heroesOf(roll, who);
-  const theirs = heroesOf(call, who);
-  if (!rollers.length || !theirs.length || theirs.some((hero) => rollers.includes(hero))) {
-    return true;
-  }
-  const person = roll.args.npc ?? roll.args.subject;
-  return typeof person === "string" && Object.values(call.args).some((value) => typeof value === "string" && containsPhrase(value, person));
-}
-
-// A call that waits for rolls of its own reply: which ones, by their place in
-// the reply, and what it is told when one of them does not come off.
-export type WaitingCall = { rolls: number[]; answer: ToolError };
-
-// The hand-offs of one reply that wait for a roll in it, by their place.
-export function handOffsBesideRolls(calls: ReadonlyArray<Pick<ItemCall, "name" | "args">>, who?: WhoIs): Map<number, WaitingCall> {
-  const held = new Map<number, WaitingCall>();
-  calls.forEach((call, at) => {
-    const rolls = movesHands(call) ? calls.flatMap((roll, place) => (decidesHandOff(roll) && rollDecides(roll, call, who) ? [place] : [])) : [];
-    if (rolls.length) {
-      held.set(at, {
-        rolls,
-        answer: {
-          error: `Nothing changed: ${call.name} was sent in the same reply as ${calls[rolls[0]].name}, whose result decides whether this happens, before that result was known. Narrate from the result; if the thing or the coin still changes hands, send ${call.name} again then.`,
-          retry: true,
-        },
-      });
-    }
-  });
-  return held;
 }
 
 // The answer a coin move gets when the same reply buys or sells for that
@@ -645,13 +546,22 @@ export function foundThing(claim: ItemClaim, carried: ReadonlyArray<{ name: stri
   return { name: "grant_item", args: { characterId: claim.character, items: [{ item: claim.item, ...(claim.qty && claim.qty > 1 ? { qty: claim.qty } : {}) }], reason: "Taken in the story" } };
 }
 
+// Whether a telling is true once these things are on the sheets, so that it
+// stands while the calls are made: all of it but for an amount of coin that is
+// not the amount that moved.
+export function tellingStands(open: readonly ItemClaim[]): boolean {
+  return open.every((claim) => claim.moved === undefined);
+}
+
 // What sends the narrator back, once a turn, for the claims the engine does
-// not settle itself. The reply that told them is withheld and told again from
-// the tools' results, as a spell cast in prose is (slotless-cast-logic.ts);
-// and as with a fight announced in prose (engine-boundary.ts
-// fakeEncounterPrompt) the narrator may answer that nothing changed hands: it
-// alone knows whether the ledger was taken or only held out.
-export function unrecordedItemsPrompt(open: readonly ItemClaim[]): string {
+// not settle itself. Asked for the calls alone where the telling stands (not
+// when it goes back for something else besides, story-round-logic.ts), and
+// else for the moment again from the tools' results, as a spell cast in prose
+// is (slotless-cast-logic.ts). As with a fight announced in prose
+// (engine-boundary.ts fakeEncounterPrompt) the narrator may answer that
+// nothing changed hands: it alone knows whether the ledger was taken or only
+// held out.
+export function unrecordedItemsPrompt(open: readonly ItemClaim[], stands = tellingStands(open)): string {
   // A copy written on a hero's own paper was sent back as that paper
   // changing hands, and granted as "a clean page of paper" (arc run
   // 2026-12-26, F136): the story's finished rite reached a pack as a shop
@@ -667,7 +577,7 @@ ${open
   .slice(0, 6)
   .map((claim) => `- ${claimLine(claim)}`)
   .join("\n")}
-Make each one real with its tool now, then narrate the moment again from the results: grant_item for a thing gained (a gift, loot, something picked up and kept); remove_item for a thing given to someone outside the party, taken or destroyed; handle_item with action hand for a thing passed to a party member; use_item for something eaten, drunk or used up; purchase for a sale or a buy, the goods and the coin in one call (never grant_item or remove_item beside modify_gold); modify_gold when only coins move.${made}${short} If nothing changed hands (it was only offered, shown or asked for), call no tool and give the same narration again.`;
+${stands ? "The table keeps your narration as it is. Make each one real with its tool now and write nothing beside the calls" : "Make each one real with its tool now, then narrate the moment again from the results"}: grant_item for a thing gained (a gift, loot, something picked up and kept); remove_item for a thing given to someone outside the party, taken or destroyed; handle_item with action hand for a thing passed to a party member; use_item for something eaten, drunk or used up; purchase for a sale or a buy, the goods and the coin in one call (never grant_item or remove_item beside modify_gold); modify_gold when only coins move.${made}${short} If nothing changed hands (it was only offered, shown or asked for), call no tool and ${stands ? "tell the moment again so that it says so" : "give the same narration again"}.`;
 }
 
 // The notes a turn leaves the GM for what is still open when it ends, as

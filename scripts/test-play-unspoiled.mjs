@@ -101,8 +101,10 @@ await test("what a lead must hear to keep the table running still reaches one wh
 
 await test("a player's secret roll is not said to reach a lead it does not reach", () => {
   const seat = { dmSeat: false, steersStory: false, aiTable: true };
-  assert.match(secretAudience(seat), /party lead/);
-  assert.doesNotMatch(secretAudience({ ...seat, leadReads: false }), /party lead/);
+  // The words as they are written, with no language chosen.
+  const plain = (text) => text;
+  assert.match(secretAudience(seat, plain), /party lead/);
+  assert.doesNotMatch(secretAudience({ ...seat, leadReads: false }, plain), /party lead/);
 });
 
 // ---- a table the AI runs ----
@@ -328,7 +330,7 @@ const SWEPT = ["ZQcabal", "ZQcabalgoal", "ZQquest", "ZQpremise", "ZQbeat", "ZQev
 const STEERS_ONLY = {
   "runs the table: turns, floors, dice, breaks and seats, all of them in view": [
     "dm-turn/retry", "dm-turn/stop", "floor", "safety/resume", "coordination", "disputes", "disputes/[disputeId]", "session", "table-break", "invite",
-    "schedule", "schedule/[sessionId]", "encounter", "encounter/take-out", "party/gather", "party/formation", "battle-map/ping", "voice/channels", "ambience",
+    "schedule", "schedule/[sessionId]", "encounter", "encounter/take-out", "party/gather", "party/place", "party/formation", "battle-map/ping", "voice/channels", "ambience",
     "pending-rolls/[pendingRollId]", "pending-rolls/[pendingRollId]/after-roll", "pending-rolls/[pendingRollId]/opportunity", "pending-rolls/[pendingRollId]/watch",
   ],
   "the table's settings and looks": ["settings", "story-settings", "theme", "cover", "discord", "rules"],

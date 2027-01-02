@@ -225,6 +225,123 @@ const d20sOf = (log) => log.filter((die) => die.sides === 20).map((die) => die.f
     world.patch(archer.id, { equipment: BOW.equipment });
   });
 
+  // "The creature hit and every other creature within 10 feet of it take 2d6
+  // force damage": foes and friends alike, and no one past 10 feet.
+  await test("Bursting Arrow bursts on every other creature within 10 feet of the one hit, friend or foe, and on none farther", async () => {
+    knows(archer, ["Bursting", "Piercing"]);
+    const foes = await stage(archer, { enemies: 4, cast: [[champion, 8, 6]] });
+    [[8, 5], [9, 5], [10, 5], [11, 5]].forEach(([x, y], at) => kit.place(foes[at].id, x, y));
+    assert.equal((await swing(archer, foes[0], [15, 4], { weapon: "Longbow" })).ok, true);
+    const before = [...foes.map((enemy) => foe(enemy).currentHp), sheet(champion).currentHp, sheet(archer).currentHp];
+    const out = await spend(archer, "Arcane Shot", { variant: "bursting", targetEnemyId: foes[0].id }, [3, 4]);
+    assert.equal(out.ok, true, out.error);
+    const after = [...foes.map((enemy) => foe(enemy).currentHp), sheet(champion).currentHp, sheet(archer).currentHp];
+    // The one hit, the foes 5 and 10 feet from it and the ally beside it; not the foe 15 feet from it, nor the archer 15 feet off.
+    assert.deepEqual(before.map((hp, at) => hp - after[at]), [7, 7, 7, 0, 7, 0], show(out));
+  });
+
+  // "The arrow flies in a line 30 feet long through everything. Each creature
+  // in it makes a Dexterity save."
+  await test("Piercing Arrow catches the creatures on its line out to 30 feet, none past it or beside it, and is not loosed at a creature named beyond the line", async () => {
+    knows(archer, ["Bursting", "Piercing"]);
+    world.patch(archer.id, { equipment: BOW.equipment });
+    const foes = await stage(archer, { enemies: 4 });
+    // The archer at (5, 5): the one named 15 feet off, one behind it at 25 feet, one at 35 feet, one off the line.
+    [[8, 5], [10, 5], [12, 5], [9, 7]].forEach(([x, y], at) => kit.place(foes[at].id, x, y));
+    const out = await spend(archer, "Arcane Shot", { variant: "piercing", targetEnemyId: foes[0].id }, 2);
+    assert.equal(out.ok, true, out.error);
+    assert.deepEqual(foes.map((enemy) => foe(enemy).currentHp < 300), [true, true, false, false], show(out));
+    // "Each creature in it": a friend on the line saves as the foes do, with
+    // their own save, and takes the arrow or half of it; a friend beside the
+    // line and the archer take none.
+    const beside = hero("fighter", "Champion", 7);
+    const mixed = await stage(archer, { enemies: 1, cast: [[champion, 7, 5], [beside, 7, 7]] });
+    kit.place(mixed[0].id, 8, 5);
+    const dex = srd.computeSheetDerived(sheet(archer)).abilityMods.dex;
+    const hpOf = () => [sheet(champion).currentHp, sheet(beside).currentHp, sheet(archer).currentHp];
+    let hp = hpOf();
+    // The arrow's 1d8 and the 1d6, the goblin's save, then the friend's: a 1 fails.
+    const failed = await spend(archer, "Arcane Shot", { variant: "piercing", targetEnemyId: mixed[0].id }, [5, 4, 1, 1]);
+    assert.equal(failed.ok, true, failed.error);
+    assert.deepEqual(hpOf().map((now, at) => hp[at] - now), [5 + dex + 4, 0, 0], `a friend on the line who failed the save: ${show(failed)}`);
+    assert.match(JSON.stringify(failed.result.struck), new RegExp(`${sheet(champion).name} fails the Dexterity save`), "the result does not name the friend caught");
+    kit.freshRound();
+    kit.giveTurn(archer.id);
+    hp = hpOf();
+    const made = await spend(archer, "Arcane Shot", { variant: "piercing", targetEnemyId: mixed[0].id }, [5, 4, 1, 20]);
+    assert.equal(made.ok, true, made.error);
+    assert.deepEqual(hpOf().map((now, at) => hp[at] - now), [Math.floor((5 + dex) / 2) + 2, 0, 0], `a friend on the line who made the save: ${show(made)}`);
+    world.patch(archer.id, { equipment: BOW.equipment.map((item) => (item.name === "Arrows" ? { ...item, qty: 19 } : item)) });
+    const far = await stage(archer, { enemies: 2 });
+    // The one named 40 feet off, another on the way to it at 15 feet.
+    [[13, 5], [8, 5]].forEach(([x, y], at) => kit.place(far[at].id, x, y));
+    const refused = await spend(archer, "Arcane Shot", { variant: "piercing", targetEnemyId: far[0].id }, 2);
+    assert.equal(refused.ok, false, `a Piercing Arrow reached a creature 40 feet off: ${show(refused)}`);
+    assert.match(refused.error ?? "", /a line 30 feet long.*stands 40 feet off.*Nothing was spent\./);
+    assert.equal(used(archer, "sub_arcane_shot"), 0, "the refusal spent a use");
+    assert.deepEqual(far.map((enemy) => foe(enemy).currentHp), [300, 300], "the refusal hurt a creature");
+    assert.equal(sheet(archer).equipment.find((item) => item.name === "Arrows")?.qty, 19, "the refusal took an arrow: one left the quiver for the shot before it");
+    assert.ok(!world.encounter().turnBudget?.attacksMade, "the refusal took an attack");
+  });
+
+  // The line and the burst take whoever stands there: a creature the size of a
+  // cart, one down at 0 hit points, a wolf out on its own; and not a wolf
+  // left behind by the friend the arrow caught.
+  await test("Piercing Arrow's line counts its 30 feet in squares on a diagonal, and takes every square a Large creature fills", async () => {
+    knows(archer, ["Bursting", "Piercing"]);
+    world.patch(archer.id, { equipment: BOW.equipment });
+    const foes = await stage(archer, { enemies: 3 });
+    kit.place(archer.id, 2, 2);
+    // 30 feet off on the diagonal, one 25 feet off before it, and a Large one
+    // whose far square alone is on the line.
+    [[8, 8], [7, 7], [4, 3]].forEach(([x, y], at) => kit.place(foes[at].id, x, y));
+    kit.setEnemy(foes[2].id, { stats: { size: "Large" } });
+    const near = await spend(archer, "Arcane Shot", { variant: "piercing", targetEnemyId: foes[2].id }, 2);
+    assert.equal(near.ok, true, near.error);
+    kit.freshRound();
+    kit.giveTurn(archer.id);
+    foes.forEach((enemy) => kit.setEnemy(enemy.id, { currentHp: 300 }));
+    const out = await spend(archer, "Arcane Shot", { variant: "piercing", targetEnemyId: foes[0].id }, 2);
+    assert.equal(out.ok, true, out.error);
+    assert.deepEqual(foes.map((enemy) => foe(enemy).currentHp < 300), [true, true, true], show(out));
+  });
+
+  await test("Piercing Arrow and Bursting Arrow take a friend down at 0 hit points and a pet on the square it stands in, and no pet left elsewhere", async () => {
+    const { petRef } = await import("../src/lib/battlemap/pet-ref.ts");
+    const wolf = (name) => ({ name, kind: "beast_companion", form: "wolf", hp: 60, maxHp: 60, ac: 13, speed: 40, attacks: [], notes: "" });
+    const pets = () => sheet(champion).pets.map((pet) => 60 - pet.hp);
+    knows(archer, ["Bursting", "Piercing"]);
+    world.patch(archer.id, { equipment: BOW.equipment });
+    const field = async () => {
+      world.patch(champion.id, { pets: [wolf("Ash"), wolf("Birch")] });
+      const [enemy] = await stage(archer, { enemies: 1, cast: [[champion, 7, 5]] });
+      kit.place(enemy.id, 8, 5);
+      kit.place(petRef(champion.id, "Ash"), 9, 5);
+      kit.place(petRef(champion.id, "Birch"), 7, 12);
+      world.patch(champion.id, { currentHp: 0, conditions: ["unconscious"], deathSaves: { successes: 0, failures: 0 } });
+      return enemy;
+    };
+    try {
+      const pierced = await spend(archer, "Arcane Shot", { variant: "piercing", targetEnemyId: (await field()).id }, 2);
+      assert.equal(pierced.ok, true, pierced.error);
+      assert.ok(sheet(champion).deathSaves.failures > 0, `the friend at 0 hit points: ${show(pierced)}`);
+      assert.ok(pets()[0] > 0, `the wolf on the line: ${show(pierced)}`);
+      assert.equal(pets()[1], 0, `the wolf 35 feet away: ${show(pierced)}`);
+      assert.match(JSON.stringify(pierced.result.struck), /Ash (fails|makes) the Dexterity save/);
+      const struck = await field();
+      assert.equal((await swing(archer, struck, [15, 4], { weapon: "Longbow" })).ok, true);
+      // The burst kills the creature it is loosed on, and still reaches the rest.
+      kit.setEnemy(struck.id, { currentHp: 1 });
+      const burst = await spend(archer, "Arcane Shot", { variant: "bursting", targetEnemyId: struck.id }, [3, 4]);
+      assert.equal(burst.ok, true, burst.error);
+      assert.equal(foe(struck).status, "dead");
+      assert.ok(sheet(champion).deathSaves.failures > 0, `the friend at 0 hit points: ${show(burst)}`);
+      assert.deepEqual(pets(), [7, 0], show(burst));
+    } finally {
+      world.patch(champion.id, { pets: [], currentHp: sheet(champion).maxHp, conditions: [], deathSaves: { successes: 0, failures: 0 } });
+    }
+  });
+
   await probe("arcane-shot-once-per-turn", async () => {
     knows(archer, ["Bursting", "Shadow"]);
     const [enemy] = await stage(archer);
@@ -893,6 +1010,89 @@ const d20sOf = (log) => log.filter((die) => die.sides === 20).map((die) => die.f
     assert.equal((await world.invoke("take_rest", { kind: "short" })).ok, true);
     assert.deepEqual([used(psi, "sub_telekinetic_movement"), used(psi, "sub_psionic_energy")], [0, 1]);
   });
+
+  // "One willing creature other than yourself, 30 feet with your mind" (issue
+  // 1773). The creature need not be touched, but is within 30 feet and seen;
+  // willing is on the psi warrior's side and not dead, a downed friend
+  // included, of any size; and the move the spend pays for is made with that
+  // creature's token and no other. Before this one named 20 feet off was
+  // refused as beyond touch, and the move went to any token: an enemy's too.
+  await probe("telekinetic-movement-willing-creature", async () => {
+    const { setEncounterSides } = await import("../src/lib/db/encounters.ts");
+    const { deriveHand } = await import("../src/lib/battlemap/hand.ts");
+    const { invokeAsAi } = await import("./lib/enforce-spell-kit.mjs");
+    const friend = hero("rogue", "Thief", 5);
+    // The model moves a character's piece on their player's word.
+    const said = () => Boolean(world.say("player", "I use it and move them.", psi)) || true;
+    const move = (token, x) => said() && invokeAsAi(world, "move_token", { token, x, y: token === friend.id ? 5 : 8, teleport: true, spell: "Telekinetic Movement", casterCharacterId: psi.id });
+    const refusedFree = async (args, why, label) => {
+      const before = used(psi, "sub_telekinetic_movement");
+      const out = await spend(psi, "Telekinetic Movement", args);
+      assert.match(String(out.error), why, label);
+      assert.match(String(out.error), /Nothing was spent/, label);
+      assert.equal(used(psi, "sub_telekinetic_movement"), before, `${label}: the use`);
+    };
+    // Named, 20 feet off, untouched.
+    const [enemy] = await stage(psi, { cast: [[friend, 9, 5]] });
+    kit.place(enemy.id, 5, 8);
+    const out = await spend(psi, "Telekinetic Movement", { targetCharacterId: friend.id });
+    assert.equal(out.ok, true, `a willing creature 20 feet off: ${out.error}`);
+    assert.equal(used(psi, "sub_telekinetic_movement"), 1);
+    assert.match(out.result.teleport, new RegExp(`^${sheet(friend).name} moves up to 30 feet by .*'s mind alone, untouched \\(or one loose object, Large or smaller, which the GM tells\\)`));
+    assert.doesNotMatch(out.result.teleport, /touches/);
+    // The move it paid for: not an enemy's, not the psi warrior's own.
+    const foe = await move(enemy.id, 6);
+    assert.match(String(foe.error), /is not on .*'s side, so is not willing\. Telekinetic Movement moves a willing creature other than /);
+    assert.equal(foe.retry, true);
+    assert.equal(kit.token(enemy.id).x, 5, "the enemy stays");
+    assert.match(String((said() && await invokeAsAi(world, "move_token", { token: psi.id, x: 5, y: 6, teleport: true, spell: "Telekinetic Movement", casterCharacterId: psi.id })).error), /Telekinetic Movement does not move /);
+    // The credit was kept through both refusals: the friend goes, 30 feet.
+    assert.match(String((await move(friend.id, 16)).error), /past the 30 ft range/);
+    assert.equal((await move(friend.id, 15)).ok, true, "30 feet");
+    assert.equal((await move(friend.id, 14)).ok, false, "one use, one move");
+    // Past 30 feet, unseen, the psi warrior themself, the dead: nothing spent.
+    await stage(psi, { cast: [[friend, 12, 5]] });
+    await refusedFree({ targetCharacterId: friend.id }, /is beyond 30 feet of .*; Telekinetic Movement moves a creature within 30 feet/, "35 feet off");
+    kit.place(friend.id, 9, 5);
+    world.patch(friend.id, { conditions: ["invisible"], conditionMeta: { invisible: { rounds: 10 } } });
+    await refusedFree({ targetCharacterId: friend.id }, /cannot see .*; Telekinetic Movement moves a creature they can see/, "an invisible friend");
+    world.patch(friend.id, { conditions: [], conditionMeta: {} });
+    await refusedFree({ targetCharacterId: psi.id }, /Telekinetic Movement does not move /, "the psi warrior themself");
+    world.patch(friend.id, { currentHp: 0, deathSaves: { successes: 0, failures: 3, dead: true } });
+    await refusedFree({ targetCharacterId: friend.id }, /is dead: a body is an object/, "a dead friend");
+    // A friend fighting on the other side, down or not, is refused by side.
+    world.patch(friend.id, { currentHp: 0, conditions: ["unconscious", "prone"], deathSaves: { successes: 1, failures: 1 } });
+    setEncounterSides(world.encounter().id, { ...world.encounter().sides, [friend.id]: "foe" });
+    await refusedFree({ targetCharacterId: friend.id }, /is not on .*'s side, so is not willing/, "a downed character of the other side");
+    setEncounterSides(world.encounter().id, {});
+    // A dying friend is pulled out: the square changes and nothing else.
+    const lying = () => { const now = sheet(friend); return { hp: now.currentHp, conditions: [...now.conditions].sort(), deathSaves: now.deathSaves }; };
+    const before = lying();
+    const pull = await spend(psi, "Telekinetic Movement", { targetCharacterId: friend.id });
+    assert.equal(pull.ok, true, `a dying friend: ${pull.error}`);
+    assert.equal((await move(friend.id, 3)).ok, true, "the dying friend is moved");
+    assert.equal(kit.token(friend.id).x, 3);
+    assert.deepEqual(lying(), before, "hit points, conditions and death saves as they were");
+    // None named: the move takes a willing creature then, within 30 feet. An
+    // ally on an enemy row counts, at 0 hit points and Huge as well (the
+    // size cap is the object's); an enemy does not.
+    const [ally, other] = await stage(psi, { enemies: 2, cast: [[friend, 9, 5]] });
+    kit.place(ally.id, 5, 8);
+    kit.place(other.id, 5, 11);
+    kit.setEnemy(ally.id, { currentHp: 0, stats: { ...kit.enemy(ally.id).stats, size: "Huge" } });
+    setEncounterSides(world.encounter().id, { ...world.encounter().sides, [ally.id]: "party" });
+    kit.freshTurn();
+    const bare = await spend(psi, "Telekinetic Movement");
+    assert.equal(bare.ok, true, bare.error);
+    assert.match(bare.result.teleport, /^A willing creature \(on .*'s side, not .*, not dead\) moves up to 30 feet/);
+    assert.match(String((said() && await invokeAsAi(world, "move_token", { token: other.id, x: 6, y: 11, teleport: true, spell: "Telekinetic Movement", casterCharacterId: psi.id })).error), /is not on .*'s side/);
+    const carried = await move(ally.id, 8);
+    assert.equal(carried.ok, true, `a Huge ally at 0 hit points: ${carried.error}`);
+    // The Hand deals the card aimed at nobody: it offers no creature the
+    // engine would refuse.
+    const card = deriveHand(sheet(psi), undefined, {}).find((entry) => entry.name === "Telekinetic Movement");
+    assert.equal(card?.target, "none", `the card's target: ${card?.target}`);
+  });
   // "As a bonus action you can regain one spent die."
   await probe("psionic-recovery", async () => {
     await stage(psi);
@@ -1387,6 +1587,130 @@ const d20sOf = (log) => log.filter((die) => die.sides === 20).map((die) => die.f
     const out = await spend(marshal, "Indomitable", {}, [19, 19, 19]);
     assert.equal(out.ok, true, out.error);
     assert.deepEqual([marshal, first, second].map((who) => sheet(who).conditions.includes("frightened")), [false, false, true], `the marshal and the ally within 60 feet shake it off: ${JSON.stringify(out.result).slice(0, 240)}`);
+  });
+}
+
+// ---- A move a feature paid for (issue 1773), past the clause itself ----
+{
+  const r = await openRig();
+  const { world, kit, hero, stage, spend, used, sheet } = r;
+  const encounters = await import("../src/lib/db/encounters.ts");
+  const { invokeAsAi } = await import("./lib/enforce-spell-kit.mjs");
+  const TM = "Telekinetic Movement";
+  const psi = hero("fighter", "Psi Warrior", 15);
+  const friend = hero("warlock", "The Fiend", 5, { spellcasting: { ability: "cha", slots: { 3: { max: 2, used: 0 } }, known: ["Find Familiar"], prepared: [], cantrips: [] } });
+  const spent = () => used(psi, "sub_telekinetic_movement");
+  // The model moves a character's piece on their player's word.
+  const move = (token, x, y) => {
+    world.say("player", "I use it and move them.", psi);
+    return invokeAsAi(world, "move_token", { token, x, y, teleport: true, spell: TM, casterCharacterId: psi.id });
+  };
+
+  await test("a creature the feature cannot reach or see is refused before the use is spent on a scene's board and with no board, as in a fight", async () => {
+    const { getDatabase } = await import("../src/lib/db/core.ts");
+    // The same squares under a scene in place of a fight.
+    await stage(psi, { cast: [[friend, 12, 5]] });
+    getDatabase().prepare("UPDATE encounters SET kind = 'scene' WHERE id = ?").run(world.encounter().id);
+    assert.equal(encounters.getActiveEncounter(world.campaignId), null, "no fight is on");
+    const far = await spend(psi, TM, { targetCharacterId: friend.id });
+    assert.match(String(far.error), /is beyond 30 feet of .*Nothing was spent/, "35 feet off in a scene");
+    assert.equal(spent(), 0);
+    await stage(psi, { cast: [[friend, 7, 6]] });
+    await kit.endFight();
+    world.patch(psi.id, { conditions: ["blinded"], conditionMeta: { blinded: { rounds: 10 } } });
+    const blind = await spend(psi, TM, { targetCharacterId: friend.id });
+    assert.match(String(blind.error), /cannot see .*blinded.*Nothing was spent/, "blinded, with no board");
+    assert.equal(spent(), 0);
+    world.patch(psi.id, { conditions: [], conditionMeta: {} });
+    assert.equal((await spend(psi, TM, { targetCharacterId: friend.id })).ok, true, "seen again");
+  });
+
+  await test("a pet is moved as the creature it is: on its owner's side, within reach and in sight, and it stays where it lands", async () => {
+    const { buildPet } = await import("../src/lib/dm/pet-build.ts");
+    const { petRef } = await import("../src/lib/battlemap/pet-ref.ts");
+    const { settleBoard } = await import("../src/lib/dm/board-settle.ts");
+    world.patch(friend.id, { features: [...sheet(friend).features, { name: "Pact Boon: Pact of the Chain", source: "class" }] });
+    world.patch(friend.id, { pets: [buildPet(sheet(friend), { kind: "familiar", form: "Imp", name: "Ledger" })] });
+    const ref = petRef(friend.id, "Ledger");
+    const setUp = async (x) => {
+      await stage(psi, { cast: [[friend, x, 5]] });
+      settleBoard(world.campaignId);
+      assert.ok(kit.token(ref), "the pet is on the board");
+      assert.equal((await spend(psi, TM)).ok, true);
+    };
+    await setUp(14);
+    assert.match(String((await move("Ledger", 16, 8)).error), /^Ledger is beyond 30 feet of /, "45 feet off");
+    await setUp(8);
+    encounters.setEncounterSides(world.encounter().id, { ...world.encounter().sides, [friend.id]: "foe" });
+    assert.match(String((await move("Ledger", 10, 8)).error), /^Ledger is not on .*'s side, so is not willing/, "a pet of the other side");
+    encounters.setEncounterSides(world.encounter().id, {});
+    const went = await move("Ledger", 11, 8);
+    assert.equal(went.ok, true, `the party's own pet: ${went.error}`);
+    kit.giveTurn(friend.id);
+    settleBoard(world.campaignId);
+    assert.deepEqual([kit.token(ref).x, kit.token(ref).y], [11, 8], "its owner's turn walked it straight back");
+    world.patch(friend.id, { pets: [] });
+  });
+
+  await test("an ally with no sheet is named by its enemyId, an enemy named there is refused before the use is spent, and a name with no sheet is told what to do", async () => {
+    let [other] = await stage(psi);
+    const foe = await spend(psi, TM, { targetEnemyId: other.id });
+    assert.match(String(foe.error), /is not on .*'s side, so is not willing.*Nothing was spent/);
+    assert.equal(spent(), 0);
+    [other] = await stage(psi);
+    encounters.setEncounterSides(world.encounter().id, { [other.id]: "party" });
+    const asSheet = await spend(psi, TM, { targetCharacterId: other.id });
+    assert.match(String(asSheet.error), /An ally with no sheet goes in targetEnemyId, by its enemyId\. For a pet, name nobody here, and once the use is spent move its token with move_token\. Nothing was spent\./);
+    kit.place(other.id, 12, 5);
+    assert.match(String((await spend(psi, TM, { targetEnemyId: other.id })).error), /is beyond 30 feet of .*Nothing was spent/);
+    assert.equal(spent(), 0);
+    kit.place(other.id, 9, 5);
+    const ally = await spend(psi, TM, { targetEnemyId: other.id });
+    assert.equal(ally.ok, true, ally.error);
+    assert.ok(ally.result.teleport.startsWith(`${kit.enemy(other.id).displayName} moves up to 30 feet by `), ally.result.teleport);
+    assert.equal((await move(other.id, 10, 8)).ok, true, "the ally goes");
+    encounters.setEncounterSides(world.encounter().id, {});
+  });
+
+  await test("a use given back by Revert this turn moves nobody, a reverted move is paid for still, and a rewound chapter leaves no move waiting", async () => {
+    const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
+    const { invokeEngine } = await import("../src/lib/dm/invoke.ts");
+    const { runInTurnScope } = await import("../src/lib/dm/job-control.ts");
+    const { revertTurn } = await import("./lib/sweep-lifecycle.mjs");
+    const teleports = await import("../src/lib/dm/feature-teleport.ts");
+    const asTurn = async (name, args) => {
+      const turn = createDmTurn(world.campaignId, []);
+      world.say("player", "I use Telekinetic Movement and move them.", psi);
+      const out = await runInTurnScope(turn.id, () => invokeEngine(world.campaign(), { kind: "ai", turnId: turn.id }, { name, args }));
+      assert.equal(out.ok, true, out.error);
+      return turn.id;
+    };
+    const waiting = () => teleports.featureCredits(psi.id, TM).length;
+    const pay = () => asTurn("use_resource", { characterId: psi.id, resource: TM, targetCharacterId: friend.id });
+    teleports.forgetFeatureTeleports([psi.id]);
+    await stage(psi, { cast: [[friend, 7, 6]] });
+    const paid = await pay();
+    assert.deepEqual([spent(), waiting()], [1, 1]);
+    await revertTurn(world, paid);
+    assert.deepEqual([spent(), waiting()], [0, 0], "[the use, the moves waiting] once the spend is reverted");
+    assert.equal((await move(friend.id, 10, 8)).ok, false, "the friend is not moved for nothing");
+    // The move alone reverted: the use stays spent, so the move is owed.
+    kit.freshTurn();
+    await pay();
+    const moved = await asTurn("move_token", { token: friend.id, x: 10, y: 8, teleport: true, spell: TM, casterCharacterId: psi.id });
+    assert.equal(waiting(), 0, "one use, one move");
+    await revertTurn(world, moved);
+    assert.deepEqual([spent(), waiting(), kit.token(friend.id).x], [1, 1, 7], "[the use, the moves waiting, the friend's square] once the move is reverted");
+    // A chapter rewound.
+    const { ensureOpenChapter } = await import("../src/lib/db/chapters.ts");
+    const { captureBoundarySnapshot } = await import("../src/lib/db/snapshots.ts");
+    const { latestSeq } = await import("../src/lib/db/campaigns.ts");
+    const { performRollback } = await import("../src/lib/dm/rollback.ts");
+    ensureOpenChapter(world.campaignId);
+    captureBoundarySnapshot(world.campaignId, 1, latestSeq(world.campaignId));
+    const back = await performRollback(world.campaignId, 1);
+    assert.equal(back.ok, true, back.error);
+    assert.equal(waiting(), 0, "a move waiting past the rewind");
   });
 }
 

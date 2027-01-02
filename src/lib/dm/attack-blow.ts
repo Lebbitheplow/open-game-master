@@ -22,7 +22,7 @@ import type { RollResult } from "@/lib/dice";
 import type { RollVisibility } from "@/lib/battlemap/fx-plan";
 import { hurlThroughHell, HURL_THROUGH_HELL, openHandOnHit, poisonOnHit, spendFeatureUse } from "@/lib/dm/attack-onhit";
 import type { AttackRecord, DamageAsk } from "@/lib/dm/attack-record";
-import { attackStage, attackTurn, emitAttackFx, finishSwing, markAttackTurn, PUSH_OWED, type SwingScene } from "@/lib/dm/attack-swing";
+import { attackStage, attackTurn, blowSound, emitAttackFx, finishSwing, markAttackTurn, PUSH_OWED, type SwingScene } from "@/lib/dm/attack-swing";
 import { spellBombardment } from "@/lib/dm/ar-ws-bombardment";
 import { authoredOnHit } from "@/lib/dm/authored-hooks";
 import { steampunkHitMarks } from "@/lib/dm/genre-b-steampunk-hits";
@@ -73,7 +73,8 @@ export function landSwingBlow(
   // What struck, for a kill's growth: real dice land here in a later request
   // than the attack's, so it is read from the record, not the call.
   // And who struck: the request that brings real dice is no tool call of theirs.
-  return withActor({ kind: "sheet", ref: scene.sheet.id }, () =>
+  const using = record.spell || record.weapon;
+  return withActor({ kind: "sheet", ref: scene.sheet.id, ...(using ? { using } : {}) }, () =>
     withStriker(strikerOfRecord(scene.sheet, record), () =>
       withMeleeBlow(record.ranged === false || record.melee === true, () => landSwing(scene, record, ask, roll, toHit, visibility, notes)),
     ),
@@ -158,7 +159,9 @@ function landSwing(
     notes.push("Enfeebled: a Strength weapon attack deals half damage");
   }
   const hitLog = isSheetFoe(enemy) ? openLastHit(campaign.id, enemy.id) : null;
-  emitAttackFx(campaign.id, attackStage(campaign.id, sheet, enemy), { hit: true, crit, ranged: record.ranged === true, damage: dealt, damageType: record.damageType ?? "", visibility });
+  emitAttackFx(campaign, attackStage(campaign.id, sheet, enemy), {
+    hit: true, crit, ranged: record.ranged === true, sound: blowSound(record), damage: dealt, damageType: record.damageType ?? "", visibility,
+  }, roll.visibility === "public" && toHit ? record : undefined);
   // Death Strike: a surprised creature's failed save doubles the blow.
   const doubled = deathStrikeDoubles({ campaignId: campaign.id, turn: scene.turn, encounter, sheet, enemy, notes });
   let applied = land(dealt, ask.riders, crit, critExtraDice, doubled);

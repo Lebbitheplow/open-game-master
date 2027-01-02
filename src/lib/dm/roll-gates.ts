@@ -28,7 +28,7 @@ import { wornOnChecks } from "@/lib/dm/monster-abilities";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getClock } from "@/lib/db/clock";
 import { stealthyAlone } from "@/lib/dm/mt-srd-ranger";
-import { getActiveEncounter, type EncounterEnemy } from "@/lib/db/encounters";
+import { getActiveEncounter, getEncounter, getEnemy, type EncounterEnemy } from "@/lib/db/encounters";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { d20Expression, rollExpression } from "@/lib/dice";
 import { resolveMonster } from "@/lib/bestiary";
@@ -39,6 +39,8 @@ import { unknownEnemyRef } from "@/lib/dm/enemy-damage";
 import { effectOutcome } from "@/lib/dm/effect-tools";
 import { findSkill } from "@/lib/srd";
 import type { ToolError } from "@/lib/dm/tool-errors";
+import { nothingHidden } from "@/lib/dm/scheme-tools";
+import { groundHere } from "@/lib/dm/roll-fields";
 import { strictnessShift } from "@/lib/dm/safety-logic";
 import { dcForDifficulty } from "@/lib/srd/dc";
 import { nearestOpponent, trackedOpponent, unknownOpponent } from "@/lib/dm/tracked-opponent";
@@ -60,27 +62,17 @@ const OPPOSED: Record<string, string> = {
   acrobatics: "athletics",
 };
 
-// Skills with which a character answers what a creature is trying: seeing
-// through its lie, noticing what it does. The creature is the one acting, so
-// a tie (nothing changes) goes the character's way.
-const ANSWERING = new Set(["insight", "perception", "investigation"]);
-
 const skillId = (text: string | undefined) => (text ?? "").trim().toLowerCase().replace(/[\s-]+/g, "_");
 
-// Whether a tie goes to the character. A Stealth contest is the exception to
-// ANSWERING: whoever hides stays hidden on a tie (SRD 5.1, Contests: "the
-// situation remains the same as it was before the contest"), as the Hide
-// action and the ambush read it (combat-actions.ts, encounter-open.ts), so a
-// creature's Stealth must be beaten and a character's Stealth only met. Before,
-// check_notice and a contested request_roll gave the tie to the watcher.
-function tieGoesToCharacter(mine: string | null, theirs: string | null, hiding = false): boolean {
-  if (theirs === "stealth") {
-    return false;
-  }
-  if (mine === "stealth") {
-    return true;
-  }
-  return hiding || (mine ? ANSWERING.has(mine) : false);
+// Whether a tie goes to the character. A tie leaves the situation as it was
+// (SRD 5.1, Contests), so whoever wants something from the contest has to
+// beat the other side: a lie is not seen through, a hider is not found, a
+// guard is not fooled. A character who hides is the one it leaves as they
+// are: hidden, as the Hide action and the ambush read it (combat-actions.ts,
+// encounter-open.ts). Insight was given the tie, and a 10 against a 10 told
+// the table what the person was keeping back (#25).
+function tieGoesToCharacter(mine: string | null): boolean {
+  return mine === "stealth";
 }
 
 // Whether the party's march forbids stealth right now: a normal or fast
@@ -100,7 +92,8 @@ export function marchStealthProblem(
   if (!pace || pace === "slow" || getActiveEncounter(campaignId)) {
     return null;
   }
-  if (pace === "normal" && alone && stealthyAlone(alone.roller, alone.terrain, clock.marched ?? [])) {
+  // The land is the place's when the call names none (roll-fields.ts).
+  if (pace === "normal" && alone && stealthyAlone(alone.roller, alone.terrain ?? groundHere(campaignId)?.terrain, clock.marched ?? [])) {
     return null;
   }
   // The Wolf's aspect moves stealthily at a normal pace (authored "travel").
@@ -184,8 +177,17 @@ export function contestedBy(
   ref: { againstEnemyId?: string; againstMonster?: string; dc?: number },
   byAi: boolean,
 ): { opponent?: Opponent; dc?: number; note?: string } | ToolError {
-  const name = ref.againstMonster?.trim() ?? "";
-  if (!byAi || ref.againstEnemyId || !name) {
+  // An enemy's id sent with no fight running names who it was in the fight
+  // that had them, and a name sent there is the name it is: with nobody of
+  // either on record the check is judged by its DC, as an unknown name is.
+  const id = ref.againstEnemyId?.trim() ?? "";
+  const inFight = Boolean(id && getActiveEncounter(campaign.id));
+  const met = byAi && id && !inFight ? getEnemy(id) : null;
+  if (met && getEncounter(met.encounterId)?.campaignId === campaign.id) {
+    return { opponent: { name: met.displayName, stats: met.stats, conditions: met.conditions } };
+  }
+  const name = ref.againstMonster?.trim() || (inFight ? "" : id);
+  if (!byAi || inFight || !name) {
     const opponent = contestOpponent(campaign, { enemyId: ref.againstEnemyId, monster: ref.againstMonster });
     return "error" in opponent ? opponent : { opponent };
   }
@@ -201,6 +203,14 @@ export function contestedBy(
 }
 
 export type ContestRoll = { name: string; skill: string; total: number; dc: number; answering: boolean };
+
+// What a tie in the contest leaves, in the words the answer gives it.
+export function tieMeans(contest: Pick<ContestRoll, "answering" | "skill">): string {
+  if (contest.answering) {
+    return "a tie goes to the character";
+  }
+  return contest.skill === "Deception" ? "the character must beat it: on a tie they cannot tell" : "the character must beat it";
+}
 
 // The character a contest is against, as charm reads them.
 // `class`, `classes` and `features`: what the roller holds that changes the
@@ -223,7 +233,7 @@ export function rollContest(
   const theirs = skillId(input.contestSkill) || (input.hiding ? "stealth" : mine ? OPPOSED[mine] ?? mine : null);
   const ability = ((theirs ? findSkill(theirs)?.ability : null) ?? input.ability ?? "str") as SaveAbility;
   const label = theirs ? (findSkill(theirs)?.name ?? theirs) : ability.toUpperCase();
-  const answering = tieGoesToCharacter(mine, theirs, input.hiding);
+  const answering = tieGoesToCharacter(mine);
   // "The charmer has advantage on any ability check to interact socially
   // with the creature" (SRD 5.1, Charmed): the opponent's Charisma side of
   // the contest, when it charmed the character it contests. Before, only
@@ -338,6 +348,16 @@ export function applyRollGates<A extends GatedArgs>(
   const found = contestedBy(campaign, args, byAi);
   if ("error" in found) {
     return found;
+  }
+  // Insight on someone who hides nothing is no contest: there is no lie to
+  // set a Deception against, and an honest person who rolled well was told as
+  // hiding something (#25). Read against the DC sent, moderate when none was.
+  if (byAi && found.opponent && !args.againstEnemyId && skillId(args.skill) === "insight" && !skillId(args.contestSkill) && nothingHidden(campaign, found.opponent.name)) {
+    const dc = args.dc ?? dcForDifficulty("moderate", strictnessShift(campaign.gameSettings.gm?.strictness ?? "standard"));
+    return {
+      args: { ...args, dc },
+      note: `Nothing on record says ${found.opponent.name} hides anything, so this was read against DC ${dc}, with no Deception rolled. If they are lying now, send contestSkill "deception".`,
+    };
   }
   return { args: found.dc !== undefined ? { ...args, dc: found.dc } : args, ...(found.opponent ? { opponent: found.opponent } : {}), ...(found.note ? { note: found.note } : {}) };
 }

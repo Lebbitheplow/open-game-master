@@ -117,14 +117,15 @@ test("obscurement: sixty feet in heavy rain, thirty in fog, none when clear", ()
   assert.equal(weatherObscurementTiles(null), Infinity);
 });
 
-test("a gale gives disadvantage on ranged attacks past 30 ft only", () => {
+test("a gale gives disadvantage on ranged weapon attacks at any distance, never on spells or blows", () => {
   const gale = { sky: "wind", temperature: "mild", wind: "gale", precipitation: 0 };
-  assert.equal(weatherRangedRider(gale, true, 7).disadvantage, true);
-  assert.equal(weatherRangedRider(gale, true, 6).disadvantage, false, "30 ft is fine");
-  assert.equal(weatherRangedRider(gale, false, 9).disadvantage, false, "melee is unaffected");
+  const arrow = { ranged: true, spell: false };
+  assert.equal(weatherRangedRider(gale, arrow).disadvantage, true);
+  assert.equal(weatherRangedRider(gale, { ranged: true, spell: true }).disadvantage, false, "a spell attack is no weapon");
+  assert.equal(weatherRangedRider(gale, { ranged: false, spell: false }).disadvantage, false, "melee is unaffected");
   const breeze = { ...gale, wind: "breeze" };
-  assert.equal(weatherRangedRider(breeze, true, 9).disadvantage, false);
-  assert.equal(weatherRangedRider(null, true, 9).disadvantage, false);
+  assert.equal(weatherRangedRider(breeze, arrow).disadvantage, false);
+  assert.equal(weatherRangedRider(null, arrow).disadvantage, false);
 });
 
 test("frigid and hot air are the exposure hazards; snow and storm slow a march", () => {

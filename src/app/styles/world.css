@@ -1197,6 +1197,13 @@ html[data-theme="light"] .ts-below .ts-ghost:hover { background: var(--color-sto
     translate: -50% 0;
     transition-delay: 0ms;
   }
+  /* The "Session N is over" and "On a break" banners float just under the
+     header (z 51, SessionHoldBanner.tsx, TableBreakBanner.tsx), where the
+     slider opens, and the slider cannot rise past its own header (z 10): it
+     opened under the banner, out of reach. While a slider is open the whole
+     header stands over the banners, and only then: at rest it stays under
+     the menus and dialogs it has always been under. */
+  .cine-stage .cine-header:has(.session-sound:is(:hover, :active, :has(:focus-visible))) { z-index: 52; }
   html[data-theme="light"] .cine-stage .cine-header .session-volume { background: #fbf6e9; border-color: rgba(138, 107, 28, 0.55); box-shadow: 0 8px 20px rgba(60, 40, 10, 0.25); }
 }
 /* With the ribbon lit, the banner over the composer says only the round
@@ -3079,13 +3086,10 @@ button.cine-chronicle-earlier:focus-visible { outline: 2px solid #f4e0a6; outlin
      Hand is held to the share and scrolls what is past it. The panel takes
      the pointer, so the wheel scrolls it and does not zoom the map under it. */
   .cine-fight-board[data-hand-on-board] > .cine-fight-hand .hand[data-aim] { max-height: calc(var(--hand-share) - 0.65rem); overflow-y: auto; overscroll-behavior: contain; }
-  /* A painted appearance holds every Hand to 28% of the window in a box that
-     scrolls (theme-session.css). On the board that box cut the cards' feet
-     and the details that rise over a card, and hid a picked card's buttons
-     under its scroll. On the board the share is the Hand's limit, and the
-     cards are never in a box that scrolls. An open group keeps the
-     appearance's box. */
-  .cine-fight-board[data-hand-on-board] > .cine-fight-hand .hand:not([data-aim], [data-group-open]) { max-height: none; overflow: visible; }
+  /* The cards are never in a box that scrolls: a raised one stands far over
+     the Hand's own top. A painted appearance once held every Hand to 28% of
+     the window in such a box, and a raised card of an open group was cut by up
+     to its whole height (scenario raised-card-whole). */
   .cine-fight-hand .hand-aim { pointer-events: auto; }
   /* Where the share is short (data-hand-share) the panel is laid in fewer
      rows. The Hand's heading gives way to the panel's own, which names the
@@ -3120,11 +3124,11 @@ button.cine-chronicle-earlier:focus-visible { outline: 2px solid #f4e0a6; outlin
      never reach the Hand's heading or a reaction offered over the cards;
      the panel scrolls what is past that, under its heading, which keeps
      Close in view. */
-  .cine-fight-board[data-hand-share] .hand[data-read]:not([data-group-open]) > .hand-read-seat { position: absolute; inset: auto 0 var(--hand-tuck, 0px); z-index: 3; display: flex; flex-direction: column; max-height: min(10.25rem, calc(var(--hand-share) - 2.5rem)); border-radius: 0.75rem; background: var(--hand-panel), var(--color-stone-950); }
-  .cine-fight-board[data-hand-share] .hand[data-read]:not([data-group-open]) .hand-read { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-top: 0; padding-top: 0; background: none; }
-  .cine-fight-board[data-hand-share] .hand[data-read]:not([data-group-open]) .hand-read-seat > p { flex: none; padding-bottom: 0.25rem; }
-  .cine-fight-board[data-hand-share] .hand[data-read]:not([data-group-open]) .hand-read-head { position: sticky; top: 0; z-index: 1; padding-block: 0.375rem 0.125rem; background: var(--hand-panel), var(--color-stone-950); }
-  .cine-fight-board[data-hand-share] .hand[data-read]:not([data-group-open]) .hand-full-text-body { max-height: none; overflow: visible; }
+  .cine-fight-board[data-hand-share] .hand[data-read] > .hand-read-seat { position: absolute; inset: auto 0 var(--hand-tuck, 0px); z-index: 3; display: flex; flex-direction: column; max-height: min(10.25rem, calc(var(--hand-share) - 2.5rem)); border-radius: 0.75rem; background: var(--hand-panel), var(--color-stone-950); }
+  .cine-fight-board[data-hand-share] .hand[data-read] .hand-read { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-top: 0; padding-top: 0; background: none; }
+  .cine-fight-board[data-hand-share] .hand[data-read] .hand-read-seat > p { flex: none; padding-bottom: 0.25rem; }
+  .cine-fight-board[data-hand-share] .hand[data-read] .hand-read-head { position: sticky; top: 0; z-index: 1; padding-block: 0.375rem 0.125rem; background: var(--hand-panel), var(--color-stone-950); }
+  .cine-fight-board[data-hand-share] .hand[data-read] .hand-full-text-body { max-height: none; overflow: visible; }
   /* The cards at rest show their tops: what a card is, what it costs and its
      name, with the head of its art. The rest is under the frame's lower edge
      (--hand-tuck), so the map keeps the room, and a card under the pointer
@@ -3146,7 +3150,7 @@ button.cine-chronicle-earlier:focus-visible { outline: 2px solid #f4e0a6; outlin
   }
   .cine-fight-board[data-hand-tuck] .hand-card.motion-card[data-played="true"]::before { pointer-events: none; }
   /* The card being read keeps the keyboard, and stays down behind its panel. */
-  .cine-fight-board[data-hand-share][data-hand-tuck] .hand[data-read]:not([data-group-open]) .hand-card.motion-card:is(:hover, :focus-visible) { --lift: 0px; --grow: 1; }
+  .cine-fight-board[data-hand-share][data-hand-tuck] .hand[data-read] .hand-card.motion-card:is(:hover, :focus-visible) { --lift: 0px; --grow: 1; }
   /* The raised card stands over the map with nothing under the frame's edge,
      so its details open beside it, on the side toward the middle of the fan:
      over it they ran off the top of the window. */
@@ -3162,6 +3166,10 @@ button.cine-chronicle-earlier:focus-visible { outline: 2px solid #f4e0a6; outlin
     left: auto;
     transform-origin: 100% 0;
   }
+  /* On a small window the details reach past the board: the column stands over
+     its neighbours while a card is raised, or the side panel, drawn after it,
+     covered the last word of every line. */
+  .tlay-slot > .cine-chat:has(.cine-fight-board[data-hand-tuck] .hand-card:is(:hover, :focus-visible)) { z-index: 5; }
   /* The strip is all that shows, so its cards stand clear of the group's
      chips and search box instead of over their feet. */
   .cine-fight-board[data-hand-tuck] .hand-group-bar + .hand-fan[data-group-open="true"] { margin-top: 0; }
@@ -3169,7 +3177,7 @@ button.cine-chronicle-earlier:focus-visible { outline: 2px solid #f4e0a6; outlin
      down the cards' whole side: most of that was under the edge, its word
      cut in half and its middle past reach. */
   .cine-fight-board[data-hand-tuck] .hand-back {
-    top: 34px;
+    top: min(34px, calc(100% - var(--hand-tuck) - 65px));
     bottom: calc(var(--hand-tuck) + 5px);
     width: 4.5rem;
     max-width: 76px;

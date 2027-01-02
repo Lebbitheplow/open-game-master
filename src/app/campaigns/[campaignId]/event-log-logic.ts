@@ -4,7 +4,11 @@ import type { ClockTurn } from "@/lib/db/clock-moves";
 import type { TurnChangeView } from "@/lib/db/turn-changes";
 import { fieldWords, quietTick } from "@/lib/sheet-audit-logic";
 import { contentName } from "@/lib/content/names";
+import { auditReasonWords } from "@/lib/i18n/line-readers";
 import { pluralOf, translate, type Locale } from "@/lib/messages-logic";
+import { textKey } from "@/lib/language/text-logic";
+import { matchResource } from "@/lib/srd/class-resources";
+import { resourceDisplayName } from "@/lib/srd/class-resources-fr";
 import { COPPER_PER_GOLD, formatPrice } from "@/lib/srd/currency";
 
 // What the event log lists and which turns it offers to revert. Pure, so a
@@ -154,6 +158,29 @@ function stashWords(lines: unknown, copper: unknown, t: Say): string {
   const coin = amount(copper) ?? 0;
   return [...things, ...(coin > 0 ? [formatPrice(coin, " ", locale)] : [])].join(", ");
 }
+// What a use was spent of, in the reader's language. A row holds the counter
+// as the call named it, its id ("bardic_inspiration") or its name, or the
+// feature, spell or roll the use went to. English reads the row as it is.
+function resourceWords(t: Say, name: string): string {
+  const locale: Locale = (t as { locale?: Locale }).locale ?? "en";
+  if (locale === "en") return name;
+  const def = matchResource(name);
+  // Only the counter itself: "Channel Divinity: Turn Undead" finds its pool
+  // too, and says more than the pool does.
+  if (def && [def.id, def.displayName].some((whole) => textKey(whole) === textKey(name))) {
+    return resourceDisplayName(def.id, locale) ?? auditReasonWords(t, def.displayName);
+  }
+  const read = auditReasonWords(t, name);
+  // A saving throw's several aids in one row (forced-save.ts).
+  return read !== name ? read : name.split(" and ").map((part) => auditReasonWords(t, part)).join(t(" and "));
+}
+
+// The fields a row changed. English keeps the keys the row stores.
+function changedFields(t: Say, keys: string[]): string {
+  const locale: Locale = (t as { locale?: Locale }).locale ?? "en";
+  return locale === "en" ? keys.join(", ") : [...new Set(keys.map((key) => t(fieldWords(key))))].join(", ");
+}
+
 const gold = (t: Say, copper: number) => t("{amount} gold", { amount: Math.round(copper) / 100 });
 
 function deathState(t: Say, name: string, delta: Delta): string {
@@ -204,7 +231,15 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
   const tp = pluralOf(t);
   const locale: Locale = (t as { locale?: Locale }).locale ?? "en";
   const itemName = (raw: string | null) => (raw ? contentName("items", raw, locale) : null);
-  const conditionName = (raw: string | null) => (raw ? contentName("conditions", raw, locale) : null);
+  const spellName = (raw: string | null) => (raw ? contentName("spells", raw, locale) : null);
+  // A condition stands inside the row's sentence, so it takes the catalog's
+  // bare word ("entravé"); the rulebook's print opens with a capital and is
+  // for a name on its own.
+  const conditionPrint = (raw: string) => {
+    const bare = t(raw);
+    return bare === raw ? contentName("conditions", raw, locale) : bare;
+  };
+  const conditionName = (raw: string | null) => (raw ? raw.split(", ").map(conditionPrint).join(", ") : null);
   const delta = entry.delta ?? {};
   const item = itemName(word(delta.name) ?? word(delta.item)) ?? t("an item");
   const qty = amount(delta.qty);
@@ -254,7 +289,8 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
     case "set_effect": {
       const max = amount(delta.maxHp);
       const hp = amount(delta.currentHp);
-      return max !== null ? `${name}'s hit point maximum is now ${max}${hp !== null ? ` (${hp} HP)` : ""}` : `${name}'s hit point maximum changes`;
+      if (max === null) return t("{name}'s hit point maximum changes", { name });
+      return hp !== null ? t("{name}'s hit point maximum is now {max} ({hp} HP)", { name, max, hp }) : t("{name}'s hit point maximum is now {max}", { name, max });
     }
     case "award_xp": {
       const xp = amount(delta.amount);
@@ -317,17 +353,18 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
     // Pact of the Blade (src/lib/dm/mt-srd-warlock.ts): the weapon made,
     // bonded, sent away, or its bond broken.
     case "pact_weapon": {
-      const created = word(delta.created);
-      const bonded = word(delta.bonded);
-      const unbonded = word(delta.unbonded);
-      if (created) return `${name} creates a pact weapon: ${created}`;
-      if (bonded) return `${name} bonds with ${bonded} as a pact weapon`;
-      if (unbonded) return `${name} breaks the pact bond with ${unbonded}`;
-      return `${name} dismisses ${word(delta.dismissed) ?? "the pact weapon"}`;
+      const created = itemName(word(delta.created));
+      const bonded = itemName(word(delta.bonded));
+      const unbonded = itemName(word(delta.unbonded));
+      const dismissed = itemName(word(delta.dismissed));
+      if (created) return t("{name} creates a pact weapon: {weapon}", { name, weapon: created });
+      if (bonded) return t("{name} bonds with {weapon} as a pact weapon", { name, weapon: bonded });
+      if (unbonded) return t("{name} breaks the pact bond with {weapon}", { name, weapon: unbonded });
+      return dismissed ? t("{name} dismisses {weapon}", { name, weapon: dismissed }) : t("{name} dismisses the pact weapon", { name });
     }
     // Pact of the Tome: a new book, the old one gone with it.
     case "book_of_shadows":
-      return delta.replaced === true ? `${name} makes a new Book of Shadows, and the old one is gone` : `${name} makes a Book of Shadows`;
+      return delta.replaced === true ? t("{name} makes a new Book of Shadows, and the old one is gone", { name }) : t("{name} makes a Book of Shadows", { name });
     case "hand_item": {
       const to = word(delta.to);
       const from = word(delta.from);
@@ -379,7 +416,7 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
       if (word(delta.condition) === "exhaustion" && level !== null) {
         return t("{name}'s exhaustion falls to level {level}", { name, level });
       }
-      const ended = conditionName(word(delta.condition)) ?? (words(delta.ended).map((c) => contentName("conditions", c, locale)).join(" or ") || null);
+      const ended = conditionName(word(delta.condition)) ?? (words(delta.ended).map(conditionPrint).join(t(" or ")) || null);
       return ended ? t("{name} is no longer {ended}", { name, ended }) : t("{name} is rid of a condition", { name });
     }
     case "exhaustion": {
@@ -393,15 +430,15 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
     // The once-a-turn mark of Spirit Projection's Form of Dread heal
     // (spirit-projection.ts), written apart from the heal itself.
     case "spirit_projection":
-      return `${name} draws on Form of Dread for this turn`;
+      return t("{name} draws on Form of Dread for this turn", { name });
     case "condition_clock": {
-      const ended = words(delta.ended).map((c) => contentName("conditions", c, locale));
-      return ended.length ? t("{name} is no longer {ended}", { name, ended: ended.join(" or ") }) : t("Time runs on {name}'s conditions", { name });
+      const ended = words(delta.ended).map(conditionPrint);
+      return ended.length ? t("{name} is no longer {ended}", { name, ended: ended.join(t(" or ")) }) : t("Time runs on {name}'s conditions", { name });
     }
     case "concentration_clock":
-      return t("Time runs on {name}'s {spell}", { name, spell: word(delta.spell) ?? t("spell") });
+      return t("Time runs on {name}'s {spell}", { name, spell: spellName(word(delta.spell)) ?? t("spell") });
     case "concentration": {
-      const spell = word(delta.concentratingOn);
+      const spell = spellName(word(delta.concentratingOn));
       return spell ? t("{name} concentrates on {spell}", { name, spell }) : t("{name} stops concentrating", { name });
     }
     case "supplies": {
@@ -416,20 +453,22 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
       const level = amount(delta.level);
       return level !== null ? t("{name} expends a level {level} spell slot", { name, level }) : t("{name} expends a spell slot", { name });
     }
-    // What a reaction itself did to the sheet (reaction-refund.ts reactionPatch).
+    // What a reaction itself did to the sheet (reaction-refund.ts
+    // reactionPatch): the engine's words, the same as the row's reason.
     case "reaction": {
       const what = word(delta.reaction);
-      return what ? `${name}: ${what}` : `${name} takes a reaction`;
+      return what ? t("{name}: {what}", { name, what: auditReasonWords(t, what) }) : t("{name} takes a reaction", { name });
     }
     case "use_resource": {
-      const resource = word(delta.resource) ?? t("a feature");
+      const spentOn = word(delta.resource);
+      const resource = spentOn ? resourceWords(t, spentOn) : t("a feature");
       const from = word(delta.from);
       if (from) return t("{name} receives {item}{times} from {from}", { name, item: resource, times: "", from });
       const spent = amount(delta.spent) ?? 1;
       return spent > 1 ? tp("{name} spends {count} use of {resource}", "{name} spends {count} uses of {resource}", { name, count: spent, resource }) : t("{name} spends {resource}", { name, resource });
     }
     case "learn_spell": {
-      const spell = word(delta.spell) ?? t("a spell");
+      const spell = spellName(word(delta.spell)) ?? t("a spell");
       return delta.action === "remove" ? t("{name} loses the spell {spell}", { name, spell }) : t("{name} learns the spell {spell}", { name, spell });
     }
     case "divine_intervention":
@@ -460,17 +499,17 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
       return t("{name} sets a sanctuary for Word of Recall", { name });
     case "update_sheet": {
       const changed = Object.keys(delta);
-      return t("The GM rewrites {name}'s sheet{fields}", { name, fields: changed.length ? t(" ({fields})", { fields: changed.join(", ") }) : "" });
+      return t("The GM rewrites {name}'s sheet{fields}", { name, fields: changed.length ? t(" ({fields})", { fields: changedFields(t, changed) }) : "" });
     }
     case "undo":
       return t("Party lead undid a change to {name}", { name });
     case "lead_edit": {
       const changed = Object.keys(delta).filter((key) => key !== "reason");
-      return t("Party lead corrected {name}{fields}", { name, fields: changed.length ? t(" ({fields})", { fields: [...new Set(changed.map(fieldWords))].join(", ") }) : "" });
+      return t("Party lead corrected {name}{fields}", { name, fields: changed.length ? t(" ({fields})", { fields: [...new Set(changed.map((key) => t(fieldWords(key))))].join(", ") }) : "" });
     }
     case "player_adjust": {
       const changed = Object.keys(delta);
-      return t("{name}'s player adjusted their counters{fields}", { name, fields: changed.length ? t(" ({fields})", { fields: changed.join(", ") }) : "" });
+      return t("{name}'s player adjusted their counters{fields}", { name, fields: changed.length ? t(" ({fields})", { fields: changedFields(t, changed) }) : "" });
     }
     default:
       return null;

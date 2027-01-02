@@ -3771,7 +3771,8 @@
         "kind": "enemy_save",
         "save": "wis",
         "condition": "frightened",
-        "rounds": 10
+        "rounds": 10,
+        "seesHolder": true
       }
     },
     {

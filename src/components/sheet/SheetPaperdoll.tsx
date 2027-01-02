@@ -225,7 +225,7 @@ function DollTileButton({
         drop === "over" && "border-solid border-amber-300 bg-amber-900/50 text-stone-100 ring-2 ring-amber-300",
       )}
     >
-      {first ? <GameIcon icon={inventoryItemIcon(first)} size="size-6" className="tone-rim" /> : null}
+      {first ? <GameIcon icon={inventoryItemIcon(first)} size="size-8" className="tone-rim" /> : null}
       <span className="min-w-0 grow">
         <span className={cn("block text-[10px] leading-tight", first ? "text-stone-400" : "text-stone-300")}>{t(tile.place.label)}</span>
         {/* Two lines before it is cut: beside the figure a phone's tile is about a hundred pixels wide, which cut "Cloak of Protection" at "Prote". */}

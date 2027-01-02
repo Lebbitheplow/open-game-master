@@ -1018,7 +1018,7 @@ test("a French table reads a save in French: the sentence, the ability's letters
   const quake = contentName("spells", "Earthquake", "fr");
   assert.notEqual(quake, "Earthquake");
   assert.equal(rollWords(fr, characterSave("con", saveSaid("keep_in", "Earthquake"), "concentration")), `jet de sauvegarde de CON pour maintenir la concentration dans ${quake}`);
-  assert.equal(rollWords(fr, characterSave("dex", saveSaid("fissure", "Earthquake"))), `jet de sauvegarde de DEX contre une fissure de ${quake}`);
+  assert.equal(rollWords(fr, characterSave("dex", saveSaid("fissure", "Earthquake"))), `jet de sauvegarde de DEX contre une crevasse de ${quake}`);
   assert.equal(rollWords(fr, characterSave("wis", saveSaid("violet_ray", "Prismatic Spray"))), `jet de sauvegarde de SAG contre le rayon violet de ${contentName("spells", "Prismatic Spray", "fr")}`);
   // Whose it is: the owner's name as written, the thing in French.
   assert.equal(rollWords(fr, creatureSave("wis", saveSaid("against", "Sanctuary", { of: ARIA_STRUCK }))), `Goblin : jet de sauvegarde de SAG contre ${contentName("spells", "Sanctuary", "fr")} de Aria`);
@@ -1362,7 +1362,7 @@ test("a French table reads the saves no cast forces in French", () => {
   assert.equal(read("enemy-damage.ts, a creature hurt while concentrating"), `Goblin : concentration sur ${bless} (jet de sauvegarde de ${con})`);
   assert.equal(read("enemy-damage.ts, by a Mage Slayer"), `Goblin : concentration sur ${bless} (jet de sauvegarde de ${con}, Mage Slayer : désavantage)`);
   assert.equal(read("enemy-damage.ts, Undead Fortitude"), `Goblin : Robustesse de la non-vie (jet de sauvegarde de ${con})`);
-  assert.equal(read("swallow.ts, a swallower hurt from inside"), `Goblin : garde ce qu’il a avalé (jet de sauvegarde de ${con})`);
+  assert.equal(read("swallow.ts, a swallower hurt from inside"), `Goblin : garde ce qu’il a englouti (jet de sauvegarde de ${con})`);
   assert.equal(read("ai-gate.ts, the save an AI GM's binding condition asks of a character"), `jet de sauvegarde de ${wis} pour ne pas être paralysé`);
   assert.equal(read("enemy-trap.ts, a trap sprung on a creature"), `Goblin : jet de sauvegarde de ${dex} contre Poison Needle`);
   assert.equal(read("mount-thrown.ts, a rider's save to stay mounted"), `Aria : jet de sauvegarde de ${dex} pour rester en selle`);
@@ -1602,10 +1602,10 @@ test("a French table reads the checks a tool rolls in French, a skill by the nam
   assert.equal(read("combat-actions.ts, hiding"), `Aria : ${skill("stealth")} pour se cacher : ${skill("stealth")}`);
   assert.equal(read("combat-actions.ts, a shove"), `Aria : ${skill("athletics")} pour bousculer Goblin : ${skill("athletics")}`);
   assert.equal(read("combat-actions.ts, a shove rolled again"), `Aria : ${skill("athletics")} pour bousculer Goblin, relancé : ${skill("athletics")}`);
-  assert.equal(read("combat-actions.ts, the creature's side of a grapple"), "Goblin : test opposé à l’empoignade");
-  assert.equal(read("grapple.ts, an escape against a creature's printed number"), `Aria : ${skill("acrobatics")} pour se libérer de l’empoignade de Goblin (DD 13) : ${skill("acrobatics")}`);
-  assert.equal(read("grapple.ts, a creature holding on, rolled again"), `Goblin : ${skill("athletics")} pour maintenir l’empoignade, relancé`);
-  assert.equal(read("grapple.ts, a creature's own escape"), "Goblin : se libérer de l’empoignade");
+  assert.equal(read("combat-actions.ts, the creature's side of a grapple"), "Goblin : test opposé à la lutte");
+  assert.equal(read("grapple.ts, an escape against a creature's printed number"), `Aria : ${skill("acrobatics")} pour se libérer de la lutte de Goblin (DD 13) : ${skill("acrobatics")}`);
+  assert.equal(read("grapple.ts, a creature holding on, rolled again"), `Goblin : ${skill("athletics")} pour maintenir la lutte, relancé`);
+  assert.equal(read("grapple.ts, a creature's own escape"), "Goblin : se libérer de la lutte");
   assert.equal(read("grappler-pin.ts, a pin"), `Aria : ${skill("athletics")} pour immobiliser Goblin : ${skill("athletics")}`);
   assert.equal(read("improvise.ts, by a bare ability"), `Aria : ${translate("fr", "Strength")} pour improviser : ${str}`);
   assert.equal(read("jump-move.ts, landing a jump"), `Aria : ${skill("acrobatics")} pour réussir la réception du saut (DD 10) : ${skill("acrobatics")}`);
@@ -1728,7 +1728,7 @@ test("the waiting card of a check a tool rolls is sent the fields that make its 
   assert.deepEqual(sent, { used: { kind: "skill", key: "athletics", name: "Athletics" }, check: { say: "escape_from", of: { kind: "enemy", name: "Goblin" }, who: { kind: "sheet", name: "Aria" }, dc: 13, tail: true }, worded: CHECK_WORDS_VERSION });
   const pending = { kind: "skill_check", detail: rollSentence({ parts: kept }), reason: rollSentence({ parts: kept }), parts: sent };
   assert.equal(pendingWords(en, pending), "Aria: athletics to escape Goblin's grapple (DC 13): athletics");
-  assert.equal(pendingWords(fr, pending), "Aria : Athlétisme pour se libérer de l’empoignade de Goblin (DD 13) : Athlétisme");
+  assert.equal(pendingWords(fr, pending), "Aria : Athlétisme pour se libérer de la lutte de Goblin (DD 13) : Athlétisme");
   assert.equal(pendingReason(fr, pending, true), "");
 });
 
@@ -3027,7 +3027,7 @@ test("a disease of the SRD's is the engine's own name by its id, and one of a ta
   assert.deepEqual(diseaseUsed(DISEASES.sewer_plague), { kind: "effect", key: "disease_sewer_plague", name: "Sewer Plague" });
   assert.deepEqual(diseaseUsed({ id: "sight_rot", name: "Sight Rot" }), { kind: "effect", key: "disease_sight_rot", name: "Sight Rot" });
   const READ = [
-    ["cackle_fever", "Aria: CON save vs Cackle Fever", "Aria : jet de sauvegarde de CON contre Fièvre gloussante", "Aria: salvación de CON contra Fiebre de la risa"],
+    ["cackle_fever", "Aria: CON save vs Cackle Fever", "Aria : jet de sauvegarde de CON contre Fièvre rieuse", "Aria: salvación de CON contra Fiebre de la risa"],
     ["sewer_plague", "Aria: CON save vs Sewer Plague", "Aria : jet de sauvegarde de CON contre Peste des égouts", "Aria: salvación de CON contra Peste de las cloacas"],
     ["sight_rot", "Aria: CON save vs Sight Rot", "Aria : jet de sauvegarde de CON contre Pourriture oculaire", "Aria: salvación de CON contra Podredumbre ocular"],
   ];
@@ -3049,7 +3049,7 @@ test("a disease of the SRD's is the engine's own name by its id, and one of a ta
   }
   // The dictionaries do hold some of those words: the key, not luck, keeps them.
   assert.equal(translate("fr", "madness"), "la folie");
-  assert.equal(translate("fr", "Cackle Fever"), "Fièvre gloussante");
+  assert.equal(translate("fr", "Cackle Fever"), "Fièvre rieuse");
   // An id that is none of the three's is no key.
   assert.deepEqual(diseaseUsed({ id: "homebrew:marsh-ague", name: "Marsh Ague" }), { kind: "effect", name: "Marsh Ague" });
   assert.deepEqual(diseaseUsed({ id: "toString", name: "Marsh Ague" }), { kind: "effect", name: "Marsh Ague" });
@@ -3062,13 +3062,13 @@ test("a French table reads the saves and checks the world asks for in French, ea
     "afflictions.ts, a disease of the table's own after a long rest": "Aria : jet de sauvegarde de SAG contre Marsh Ague après un repos long",
     // A disease of the SRD's, by its name where it is named alone and in
     // passing where a sentence goes on.
-    "afflictions.ts, Cackle Fever caught": "Aria : jet de sauvegarde de CON contre Fièvre gloussante",
+    "afflictions.ts, Cackle Fever caught": "Aria : jet de sauvegarde de CON contre Fièvre rieuse",
     "afflictions.ts, Sewer Plague caught": "Aria : jet de sauvegarde de CON contre Peste des égouts",
     "afflictions.ts, Sight Rot caught": "Aria : jet de sauvegarde de CON contre Pourriture oculaire",
     "afflictions.ts, a madness resisted": "Aria : jet de sauvegarde de SAG contre la folie",
-    "afflictions.ts, cackle fever after a long rest": "Aria : jet de sauvegarde de CON contre la fièvre gloussante après un repos long",
+    "afflictions.ts, cackle fever after a long rest": "Aria : jet de sauvegarde de CON contre la fièvre rieuse après un repos long",
     "afflictions.ts, sewer plague after a long rest": "Aria : jet de sauvegarde de CON contre la peste des égouts après un repos long",
-    "afflictions.ts, cackle fever's laughter": "Aria : jet de sauvegarde de CON contre le rire de la fièvre gloussante",
+    "afflictions.ts, cackle fever's laughter": "Aria : jet de sauvegarde de CON contre le rire de la fièvre rieuse",
     "afflictions.ts, a madness's confusion on a hit": "Aria : jet de sauvegarde de SAG contre la confusion de la folie",
     // A poison by the name it was written under.
     "affliction-poisons.ts, a poison's first save": "Aria : jet de sauvegarde de CON contre Serpent Venom",
@@ -3250,10 +3250,10 @@ test("a creature kept from the table that a save or a check the world asks for n
   const fever = row("afflictions.ts, Cackle Fever caught", ["Cackle Fever"]);
   assert.equal(fever.parts.save.from.key, "disease_cackle_fever");
   assert.equal(fever.detail, "Aria: CON save vs Cackle Fever");
-  assert.equal(rollWords(fr, fever.parts), "Aria : jet de sauvegarde de CON contre Fièvre gloussante");
+  assert.equal(rollWords(fr, fever.parts), "Aria : jet de sauvegarde de CON contre Fièvre rieuse");
   const passing = row("afflictions.ts, cackle fever after a long rest", ["Fever"]);
   assert.equal(passing.detail, "Aria: CON save vs cackle fever after a long rest");
-  assert.equal(rollWords(fr, passing.parts), "Aria : jet de sauvegarde de CON contre la fièvre gloussante après un repos long");
+  assert.equal(rollWords(fr, passing.parts), "Aria : jet de sauvegarde de CON contre la fièvre rieuse après un repos long");
   const march = row("world-tools.ts, a forced march", ["Forced March", "March"]);
   assert.equal(march.detail, "Aria: CON save vs forced march, hour 9");
   // So does how each is said, and the skill or the ability a check is: a
@@ -3953,16 +3953,16 @@ const DICE_READ = {
   "affliction-poisons.ts, the hours a poison lasts": ["Aria : heures de Torpor", "Aria: horas de Torpor"],
   "afflictions.ts, a disease of the table's own, hours until it shows": ["Marsh Ague : heures avant les symptômes", "Marsh Ague: horas hasta los síntomas"],
   "afflictions.ts, a disease of the table's own, days until it shows": ["Marsh Ague : jours avant les symptômes", "Marsh Ague: días hasta los síntomas"],
-  "afflictions.ts, Cackle Fever, hours until it shows": ["Fièvre gloussante : heures avant les symptômes", "Fiebre de la risa: horas hasta los síntomas"],
+  "afflictions.ts, Cackle Fever, hours until it shows": ["Fièvre rieuse : heures avant les symptômes", "Fiebre de la risa: horas hasta los síntomas"],
   "afflictions.ts, Sewer Plague, days until it shows": ["Peste des égouts : jours avant les symptômes", "Peste de las cloacas: días hasta los síntomas"],
   "afflictions.ts, a short madness": ["Aria : folie passagère", "Aria: locura a corto plazo"],
   "afflictions.ts, a long madness": ["Aria : folie persistante", "Aria: locura a largo plazo"],
-  "afflictions.ts, a indefinite madness": ["Aria : folie permanente", "Aria: locura indefinida"],
+  "afflictions.ts, a indefinite madness": ["Aria : folie à durée illimitée", "Aria: locura indefinida"],
   "afflictions.ts, a long madness that blinds or deafens": ["Aria : aveuglé sur un 1, assourdi sinon", "Aria: cegado con un 1, ensordecido en otro caso"],
   "afflictions.ts, the minutes of a short madness": ["Aria : minutes de folie passagère", "Aria: minutos de locura a corto plazo"],
   "afflictions.ts, the hours of a long madness": ["Aria : dizaines d’heures de folie persistante", "Aria: decenas de horas de locura a largo plazo"],
-  "afflictions.ts, cackle fever's number falling": ["Aria : baisse du DD de la fièvre gloussante", "Aria: baja la CD de la fiebre de la risa"],
-  "afflictions.ts, cackle fever's mad laughter": ["Aria : le fou rire de la fièvre gloussante", "Aria: la risa enloquecida de la fiebre de la risa"],
+  "afflictions.ts, cackle fever's number falling": ["Aria : baisse du DD de la fièvre rieuse", "Aria: baja la CD de la fiebre de la risa"],
+  "afflictions.ts, cackle fever's mad laughter": ["Aria : le fou rire de la fièvre rieuse", "Aria: la risa enloquecida de la fiebre de la risa"],
   "hit-disease.ts, the disease a creature's hit left eating the maximum": ["Aria : la maladie ronge le maximum de points de vie", "Aria: la enfermedad consume el máximo de puntos de golpe"],
   "gear-weapon-hit.ts, a creature burning with alchemist's fire": ["Goblin : le feu grégeois", "Goblin: el fuego de alquimista"],
   "gear-weapon-hit.ts, a character burning with it": ["Aria : le feu grégeois", "Aria: el fuego de alquimista"],
@@ -4374,8 +4374,8 @@ const SOURCED_READ = {
   "trap-run.ts, a trap's attack on a character": ["Attaque c/ Aria, CA 16", "Ataque contra Aria, CA 16"],
   "trap-run.ts, a fall into a pit trap": ["3 m dans Spiked Pit, 1d6 contondant sur Aria", "3 m en Spiked Pit, 1d6 contundente sobre Aria"],
   "trap-run.ts, what its hit deals a character": ["2d10 perforant sur Aria", "2d10 perforante sobre Aria"],
-  "zone-quake.ts, a creature falling into a fissure": ["15 m dans une fissure, 5d6 contondant sur Goblin", "15 m en una fisura, 5d6 contundente sobre Goblin"],
-  "zone-quake.ts, a character falling into one": ["15 m dans une fissure, 5d6 contondant sur Aria", "15 m en una fisura, 5d6 contundente sobre Aria"],
+  "zone-quake.ts, a creature falling into a fissure": ["15 m dans une crevasse, 5d6 contondant sur Goblin", "15 m en una fisura, 5d6 contundente sobre Goblin"],
+  "zone-quake.ts, a character falling into one": ["15 m dans une crevasse, 5d6 contondant sur Aria", "15 m en una fisura, 5d6 contundente sobre Aria"],
   "roll-card.ts castDamage, a spell a trap throws at a character": ["Mains brûlantes, 3d6 feu sur Aria", "Burning Hands, 3d6 fuego sobre Aria"],
   "roll-card.ts castDamage, a spell that is the source itself": ["3d6 feu sur Aria", "3d6 fuego sobre Aria"],
   "roll-card.ts castDamage, a hazard that names no spell, at a pet": ["2d6 sur Rex", "2d6 sobre Rex"],
@@ -5500,7 +5500,7 @@ const OWN_READ = {
   "spell-aura.ts, a confused creature's d10": ["Goblin : Confusion","Goblin: Confusion","Goblin: Confusion"],
   "spell-aura.ts, a confused character's d10": ["Aria : Confusion","Aria: Confusion","Aria: Confusion"],
   "spell-defenses.ts, Mirror Image's d20": ["Image miroir (8 ou plus détourne l’attaque)","Mirror Image (8 o más desvía el ataque)","Mirror Image (8 oder mehr lenkt den Angriff ab)"],
-  "spell-planes.ts, Blink's d20": ["Clignotement (11 ou plus : vers le plan éthéré)","Blink (11 o más: al Plano Etéreo)","Blink (11 oder mehr: auf die Ätherebene)"],
+  "spell-planes.ts, Blink's d20": ["Clignotement (11 ou plus : vers le Plan Éthéré)","Blink (11 o más: al Plano Etéreo)","Blink (11 oder mehr: auf die Ätherebene)"],
 };
 
 test("a French, a Spanish and a German table read a feature's own die in their language, each row of them", () => {

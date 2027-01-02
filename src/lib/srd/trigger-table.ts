@@ -76,6 +76,8 @@ export type TriggerEvent = {
   ability?: string;
   against?: string;
   creatureType?: string;
+  // The creature's size, for a reaction that takes "a Huge or smaller" one.
+  size?: string;
   killerId?: string | null;
   advantage?: string;
   petName?: string;
@@ -109,6 +111,7 @@ export type TriggerRecordView = {
   petName?: string;
   landed?: boolean;
   creatureType?: string;
+  size?: string;
   killerId?: string | null;
   spell?: string;
   level?: number;
@@ -134,6 +137,7 @@ export function eventOfRecord(record: TriggerRecordView): TriggerEvent {
     ability: record.ability,
     ...(record.against ? { against: record.against } : {}),
     ...(record.creatureType !== undefined ? { creatureType: record.creatureType } : {}),
+    ...(record.size ? { size: record.size } : {}),
     ...(record.killerId !== undefined ? { killerId: record.killerId } : {}),
     ...(record.petName ? { petName: record.petName } : {}),
     ...(record.landed ? { landed: true } : {}),

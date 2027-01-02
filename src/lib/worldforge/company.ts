@@ -11,6 +11,8 @@
 // how it is read from whatever arrives. Pure, no "@/" imports, so the
 // model's floor, the scripts and the browser all use the one reader.
 
+import { leadWays, saysLeadWays, type LeadWays } from "../dm/lead-ways-logic.ts";
+
 export const COMPANY_JOBS = ["line", "skirmisher", "ranged", "caster", "mounted", "leader"] as const;
 export type CompanyJob = (typeof COMPANY_JOBS)[number];
 
@@ -91,6 +93,51 @@ export function movedCompany(entry: Kept, move: (ref: string) => string | null):
 // the faction shelf (model.ts WorldType.god).
 export function keepsCompany(shelf: string, row: { deity?: boolean; category?: string }): boolean {
   return shelf === "faction" ? !row.deity : shelf === "lore" && row.category === "culture";
+}
+
+// How they fight (issue #1500, "which faction is in a fight"): one short
+// text beside the company, in the author's words. A prepared fight that
+// names this faction or culture as its own is played by it when neither the
+// fight's notes nor its creatures say how they fight (src/lib/dm/
+// fight-prep-logic.ts). The table's prep: the storyteller reads it during
+// such a fight and no player is shown it. As long as a creature's own
+// Tactics (src/lib/dm/tactics-logic.ts MONSTER_TACTICS_MAX), since it takes
+// that text's place in the prompt.
+export const COMPANY_TACTICS_MAX = 160;
+export const COMPANY_TACTICS_LABEL = "How they fight";
+
+// The text as it is kept: one line, within its cap; "" for anything else.
+export function readCompanyTactics(value: unknown): string {
+  return typeof value === "string" ? value.replace(/\s+/g, " ").trim().slice(0, COMPANY_TACTICS_MAX).trimEnd() : "";
+}
+
+// An entry's text, "" when it has none.
+export function companyTacticsOf(entry: { tactics?: string } | null | undefined): string {
+  return entry?.tactics ?? "";
+}
+
+// The entry's slot as a document keeps it: absent while empty, as a company is.
+export function companyTacticsSlot(value: unknown): { tactics?: string } {
+  const tactics = readCompanyTactics(value);
+  return tactics ? { tactics } : {};
+}
+
+// How a side of theirs is led (issue #1500, step 4's "faction and culture
+// pickers"): the same three answers a creature and a prepared fight give
+// (src/lib/dm/lead-ways-logic.ts), as this people's default. A fight that
+// names them as its own reads these after its own answers and its leader's
+// block (src/lib/dm/lead-ways.ts). The engine's alone: no prompt carries it.
+export const COMPANY_LEAD_LABEL = "Leader and nerve";
+
+// An entry's answers, none when it says none.
+export function companyLeadWaysOf(entry: { leadWays?: LeadWays } | null | undefined): LeadWays {
+  return entry?.leadWays ?? {};
+}
+
+// The entry's slot as a document keeps it: absent while nothing is said.
+export function companyLeadWaysSlot(value: unknown): { leadWays?: LeadWays } {
+  const ways = leadWays(value);
+  return saysLeadWays(ways) ? { leadWays: ways } : {};
 }
 
 // The section's name in the editor and in a clash.

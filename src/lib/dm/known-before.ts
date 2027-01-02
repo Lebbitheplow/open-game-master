@@ -27,10 +27,11 @@ import { textKey } from "@/lib/language/text-logic";
 // in mid-story does not rewrite what the table has played. A bond already
 // on file is never touched, so a second call opens nothing.
 
-// The story has started once the GM (a person or the AI) has narrated.
+// The story has started once the GM (a person or the AI) has narrated, which
+// the prologue, read before the first scene, is not (ooc-question.ts).
 export function storyUnderway(campaignId: string): boolean {
   return Boolean(
-    getDatabase().prepare(`SELECT 1 FROM campaign_messages WHERE campaign_id = ? AND author_type = 'dm' LIMIT 1`).get(campaignId),
+    getDatabase().prepare(`SELECT 1 FROM campaign_messages WHERE campaign_id = ? AND author_type = 'dm' AND glyph IS NULL LIMIT 1`).get(campaignId),
   );
 }
 

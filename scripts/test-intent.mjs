@@ -176,6 +176,17 @@ test("every band goes for the nearest: grid distance, then the straight line, th
   assert.deepEqual(rankAims(dim, { x: 0, y: 0 }, []), []);
 });
 
+test("the first of several says why it is first: the nearest, or already hurt; one alone needs no reason", () => {
+  const sharp = { stats: swordOnly, conditions: [], wits: "ordinary" };
+  const whys = (actor, from, aims) => rankAims(actor, from, aims).map((aim) => aim.why);
+  const near = at("near", 3, 0, { hp: 20, maxHp: 20 });
+  const cut = at("cut", 5, 0, { hp: 9, maxHp: 20 });
+  assert.deepEqual(whys(sharp, { x: 0, y: 0 }, [near, cut]), ["hurt", undefined]);
+  assert.deepEqual(whys({ ...sharp, wits: "animal" }, { x: 0, y: 0 }, [near, cut]), ["near", undefined]);
+  assert.deepEqual(whys(sharp, { x: 0, y: 0 }, [cut]), [undefined]);
+  assert.deepEqual(whys({ ...sharp, wits: "animal" }, null, [{ id: "a", at: null }, { id: "b", at: null }]), [undefined, undefined], "nothing says who is near with no board");
+});
+
 test("a creature of ordinary sense finishes the one already hurt that it can reach, the fewest hit points first", () => {
   const sharp = { stats: swordOnly, conditions: [], wits: "ordinary" };
   const near = at("near", 3, 0, { hp: 20, maxHp: 20 });

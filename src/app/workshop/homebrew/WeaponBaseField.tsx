@@ -45,7 +45,8 @@ export function WeaponBaseField({ weapon, onChange }: { weapon: Weapon; onChange
       placeholder={t("Start from an SRD weapon...")}
       options={[
         ...(base ? [{ value: "", label: t("None") }] : []),
-        ...SRD_WEAPONS.map((entry) => ({
+        // A tool swung as an improvised weapon is no weapon to build on.
+        ...SRD_WEAPONS.filter((entry) => entry.category !== "improvised").map((entry) => ({
           value: entry.name,
           label: entry.name,
           hint: entry.damage,

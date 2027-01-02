@@ -1,4 +1,4 @@
-import { gearDefFor, gearDefOfRow, gearRidersActive } from "@/lib/srd/magic-gear";
+import { gearDefFor, gearDefOfRow, gearRidersActive, type ArmorRiders } from "@/lib/srd/magic-gear";
 import { isDwarf, speciesRulesFor, type SpeciesRules } from "@/lib/srd/race-id";
 import { textKey } from "@/lib/language/text-logic";
 import { pluralForms } from "@/lib/srd/name-forms";
@@ -38,8 +38,9 @@ const byName = new Map<string, SrdArmor>();
 for (const pass of [(key: string) => [key], pluralForms]) {
   for (const armor of [...SRD_ARMOR, ...PACK_ARMOR]) {
     for (const form of [armor.name, ...(ARMOR_ALIASES[armor.name] ?? [])].flatMap((name) => pass(armorKey(name))).flatMap(around)) {
-      if (!byName.has(form)) {
-        byName.set(form, armor);
+      const key = armorKey(form);
+      if (!byName.has(key)) {
+        byName.set(key, armor);
       }
     }
   }
@@ -81,6 +82,19 @@ export function matchArmor(item: RowItem): SrdArmor | null {
 // armor either way.
 export type WornArmor = { armor: SrdArmor; bonus: number; proficientAnyway: boolean };
 
+// The suit as its magic leaves it. `riders` are the ones in force; what it is
+// built as (asLight) holds attuned or not, like the suit itself.
+function asMagicLeaves(base: SrdArmor, riders: ArmorRiders, built: ArmorRiders | undefined): SrdArmor {
+  const dexCap = base.category === "medium" || base.category === "heavy" ? riders.dexCap?.[base.category] : undefined;
+  return {
+    ...base,
+    ...(dexCap !== undefined ? { dexCap } : {}),
+    ...(built?.asLight ? { category: "light" as const, dexCap: undefined, stealthDisadvantage: false } : {}),
+    ...(riders.noStrength ? { strengthRequirement: undefined } : {}),
+    ...(riders.noStealthPenalty ? { stealthDisadvantage: false } : {}),
+  };
+}
+
 export function armorOfRow(item: WornItem): WornArmor | null {
   const named = magicItemBonus(item.name);
   if (item.gear?.armor) {
@@ -88,11 +102,7 @@ export function armorOfRow(item: WornItem): WornArmor | null {
     const own = gearDefOfRow(item);
     const riders = own?.base?.kind === "armor" && gearRidersActive(own, item) ? (own.armor ?? {}) : {};
     return {
-      armor: {
-        ...item.gear.armor,
-        ...(riders.noStrength ? { strengthRequirement: undefined } : {}),
-        ...(riders.noStealthPenalty ? { stealthDisadvantage: false } : {}),
-      },
+      armor: asMagicLeaves(item.gear.armor, riders, own?.armor),
       bonus: Math.max(named, riders.bonus ?? 0),
       proficientAnyway: riders.proficientAnyway === true,
     };
@@ -107,13 +117,8 @@ export function armorOfRow(item: WornItem): WornArmor | null {
     return null;
   }
   const riders = gearRidersActive(def, item) ? (def.armor ?? {}) : {};
-  const armor: SrdArmor = {
-    ...base,
-    ...(riders.noStrength ? { strengthRequirement: undefined } : {}),
-    ...(riders.noStealthPenalty ? { stealthDisadvantage: false } : {}),
-  };
   return {
-    armor,
+    armor: asMagicLeaves(base, riders, def.armor),
     bonus: Math.max(named, riders.bonus ?? 0),
     proficientAnyway: riders.proficientAnyway === true,
   };
@@ -223,10 +228,11 @@ export function isWorn(
 
 // How much of the Dexterity modifier a suit lets through. Heavy armor takes
 // none of it, in either direction: a clumsy wearer is not penalized (SRD 5.1,
-// Armor). Medium armor caps the bonus and passes a penalty on whole.
+// Armor), nor in a heavy suit whose magic lets some of a bonus in (Agile Armor,
+// "1, instead of 0"). Medium armor caps the bonus and passes a penalty on whole.
 function dexThrough(armor: SrdArmor, dexMod: number, mediumArmorMaster = false): number {
   if (armor.category === "heavy") {
-    return 0;
+    return Math.max(0, Math.min(dexMod, armor.dexCap ?? 0));
   }
   // Medium Armor Master: medium armor takes 3 of the modifier, not 2.
   const cap = armor.dexCap !== undefined && mediumArmorMaster && armor.category === "medium" ? Math.max(armor.dexCap, 3) : armor.dexCap;

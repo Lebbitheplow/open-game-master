@@ -13,6 +13,7 @@ import { Dices } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/cn";
 import { OptionalStepper } from "@/app/workshop/kit";
+import { useT } from "@/lib/locale";
 import { entryDice, entryRerollNotes, entryRerolls } from "@/lib/dice";
 import { resolveFaceSource, useDiceSources, type FaceSource } from "@/lib/dice/dice-sources";
 import { getConnectedPixels, getConnectedPixelsServer, onPixelRoll, onPixelsChanged } from "@/lib/dice/pixels-dice";
@@ -59,12 +60,13 @@ export type FaceEntry = ReturnType<typeof useFaceEntry>;
 // The faces of `expression` as the player enters them. `listening`: this
 // screen is the roller's, so a Pixels die landing fills its face here.
 export function useFaceEntry(expression: string, listening: boolean) {
+  const t = useT();
   const [values, setValues] = useState<Record<number, string>>({});
   // One field per die: a reroll the roll carries (a halfling's Lucky) is
   // made with the die in hand, and the face kept is the one entered.
   const faces = useMemo(() => read(() => entryDice(expression), []), [expression]);
   const rerolls = useMemo(() => read(() => entryRerolls(expression), []), [expression]);
-  const rerollNotes = useMemo(() => read(() => entryRerollNotes(expression), []), [expression]);
+  const rerollNotes = useMemo(() => read(() => entryRerollNotes(expression, t), []), [expression, t]);
   // Faces a Pixels die filled and then filled again for their reroll.
   const [rerolled, setRerolled] = useState<Record<number, boolean>>({});
 

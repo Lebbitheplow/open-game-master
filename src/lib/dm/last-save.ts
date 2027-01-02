@@ -22,9 +22,10 @@
 // is (requested-save.ts); on a character's own turn it has no forcer.
 import { randomUUID } from "node:crypto";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
-import { getActiveEncounter, listEnemies, orderEntryId, turnKey, type Encounter, type OrderEntry } from "@/lib/db/encounters";
+import { getActiveEncounter, getEnemy, listEnemies, orderEntryId, turnKey, type Encounter, type OrderEntry } from "@/lib/db/encounters";
 import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
 import { getSheetById } from "@/lib/db/sheets";
+import { enemyFootprint, type Footprint } from "@/lib/battlemap/footprint";
 import type { SheetPet } from "@/lib/schemas/sheet";
 import type { MountState } from "@/lib/srd/mounts";
 
@@ -188,6 +189,26 @@ export function openTriggers(campaignId: string): LastSave[] {
   const lastEnd = rows.filter((record) => kindOf(record) === "turn_end").at(-1);
   const endOpen = Boolean(lastEnd && lastEnd.turn !== key && !actedThisTurn(encounter));
   return rows.filter((record) => (kindOf(record) === "turn_end" ? record === lastEnd && endOpen : record.turn === key));
+}
+
+// The square a creature died on, from its open death record: its token has
+// left the board, so what is measured to it is measured to there. Null with
+// no board, or a death kept before squares were.
+export function deathSquareOf(campaignId: string, creatureId: string): { x: number; y: number } | null {
+  return openTriggers(campaignId).filter((record) => kindOf(record) === "death" && record.forcer.id === creatureId && record.square).at(-1)?.square ?? null;
+}
+
+// The creatures whose deaths may still be answered, by id.
+export function openDeaths(campaignId: string): string[] {
+  return openTriggers(campaignId).filter((record) => kindOf(record) === "death" && record.square).map((record) => record.forcer.id);
+}
+
+// The space a creature filled where it died, or null as above: a Large
+// ogre's death within 10 feet is measured to the nearest of its squares, as
+// it was while it stood.
+export function deathSpaceOf(campaignId: string, creatureId: string): { x: number; y: number; footprint: Footprint } | null {
+  const square = deathSquareOf(campaignId, creatureId);
+  return square ? { ...square, footprint: enemyFootprint(getEnemy(creatureId)) } : null;
 }
 
 // When the turn now running began: the moment the pointer left the one before

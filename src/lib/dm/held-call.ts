@@ -250,7 +250,8 @@ export function parkHeldCall(park: HeldPark, tapeAt = tapeMark()): never {
 }
 
 // A stop made inside the call after its dice have begun: a hit held before
-// its damage is rolled (the Cloud Rune, cloud-rune.ts), where a stop before
+// its damage is rolled (the Cloud Rune, cloud-rune.ts; any reaction to a hit,
+// reaction-at-hit.ts), where a stop before
 // the call's first d20 would come before anyone knows it hits. The faces
 // drawn so far go on the stop's tape, so the answered call throws them again
 // the same and reaches the same hit. Only inside a held call, and not once a
@@ -266,8 +267,9 @@ export function canStopAfterThrow(): boolean {
   return !armed.faces && !armed.shifts;
 }
 
-// Stops the call here for `stop.watcher` (canStopAfterThrow first). Never returns.
-export function stopAfterThrow(campaign: Campaign, turn: DmTurn, stop: OpenedStop, line: string): never {
+// Stops the call here for `stop.watcher` (canStopAfterThrow first). Never
+// returns. `say`: the line in fields, for a card in another language.
+export function stopAfterThrow(campaign: Campaign, turn: DmTurn, stop: OpenedStop, line: string, say?: WatchSay): never {
   const trial = globalThis.__odmHeldTrial;
   if (!trial || !canStopAfterThrow()) {
     throw new Error("stopAfterThrow where no stop can be made");
@@ -275,7 +277,7 @@ export function stopAfterThrow(campaign: Campaign, turn: DmTurn, stop: OpenedSto
   trial.watched = true;
   trial.watchStop = stop.watcher.id;
   trial.watchTapeAt = trial.drawn.length;
-  trial.reopen = (held) => globalThis.__odmOpenStop?.(campaign, turn.id, [held], stop, line) ?? null;
+  trial.reopen = (held) => globalThis.__odmOpenStop?.(campaign, turn.id, [held], stop, line, say) ?? null;
   throw new HeldRollParked("waiting on a watcher");
 }
 
@@ -456,7 +458,7 @@ function parkWatch(campaign: Campaign, turn: DmTurn, call: HeldCallSpec, trial: 
   const tape = trial.drawn.slice(0, trial.watchTapeAt ?? 0);
   const held = { ...(call.toolCallId ? { id: call.toolCallId } : {}), name: call.name, rawArguments: call.rawArguments, ...(tape.length ? { tape } : {}) };
   const stop = trial.reopen ? trial.reopen(held) : tag ? (globalThis.__odmWatchStop?.(campaign, turn, held, tag) ?? null) : null;
-  const answer: ToolResult = { ok: true, parked: true, note: "Waiting on a player watching for Portent before the roll." };
+  const answer: ToolResult = { ok: true, parked: true, note: trial.reopen ? "Waiting on a player's answer to the hit before its damage is rolled." : "Waiting on a player watching for Portent before the roll." };
   PARKED.add(answer);
   if (stop) {
     WATCHED.set(answer, stop);

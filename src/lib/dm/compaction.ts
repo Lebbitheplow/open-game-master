@@ -22,6 +22,7 @@ import { normalizeCandidate, SAID_IS_NOT_SHOWN, type FactCandidate } from "@/lib
 import { CONSOLIDATION_INSTRUCTIONS, consolidationRetirements } from "@/lib/dm/fact-consolidation-logic";
 import { factsOnFileFor } from "@/lib/dm/fact-consolidation";
 import { transcriptLine, type ChunkableMessage } from "@/lib/dm/scene-logic";
+import { deedPutRight } from "@/lib/dm/recap-record";
 import { requestUtilityMessage } from "@/lib/dm/model";
 import { trackUtilityCall } from "@/lib/dm/call-tracker";
 import { utilityContextTokens } from "@/lib/model-client";
@@ -361,7 +362,7 @@ async function extractCharacterEvents(campaign: Campaign, transcript: string, ba
     const name = textKey(String(entry.characterName ?? ""));
     const sheet = sheets.find((candidate) => textKey(candidate.name) === name);
     const kind = String(entry.kind ?? "story") as CharacterEventKind;
-    const summary = String(entry.summary ?? "").trim().slice(0, 300);
+    const summary = deedPutRight(campaign, String(entry.summary ?? "").trim()).slice(0, 300);
     if (!sheet || !summary || !CHARACTER_EVENT_KINDS.includes(kind)) {
       continue;
     }

@@ -9,7 +9,7 @@
 // under data/icon-src (which git ignores).
 //
 //   node scripts/generate-icons.mjs --dry-run
-//   node scripts/generate-icons.mjs --only spell            (a group: spell, item, feature, option, condition, action, feat, family, glyph)
+//   node scripts/generate-icons.mjs --only item             (a group: item, condition, action, family, glyph)
 //   node scripts/generate-icons.mjs --only fireball,cure-wounds
 //   node scripts/generate-icons.mjs --reencode
 //   node scripts/generate-icons.mjs --sheet
@@ -61,7 +61,10 @@ const seedOf = (e) => seedFor(e.id + seedSalt + (review.rejected[e.id] ?? ""));
 const shippedPath = (e) => path.join(OUT_DIR, e.group, `${e.id.slice(e.group.length + 1)}.webp`);
 
 if (dryRun) {
-  for (const e of selected) console.log(`\n# ${e.group}/${e.id}  "${e.label}"  ${e.model ?? "flux"}  seed ${seedOf(e)}\n  + ${e.prompt}`);
+  for (const e of selected) {
+    const method = e.externalArt ? "authored artwork" : `${e.model ?? "flux"}  seed ${seedOf(e)}`;
+    console.log(`\n# ${e.group}/${e.id}  "${e.label}"  ${method}\n  + ${e.prompt}`);
+  }
   console.log(`\n${selected.length} icon(s) of ${ALL.length}. Nothing rendered.`);
   process.exit(0);
 }
@@ -146,7 +149,7 @@ const failures = [];
 const startedAt = Date.now();
 for (const [index, e] of selected.entries()) {
   if (e.externalArt) {
-    if (!existsSync(shippedPath(e))) failures.push(`${e.id}: missing authored artwork; see docs/art/genre-action-cards.md`);
+    if (!existsSync(shippedPath(e))) failures.push(`${e.id}: missing authored artwork at ${shippedPath(e)}`);
     continue;
   }
   const srcDir = path.join(SRC_DIR, e.group);
@@ -196,10 +199,11 @@ for (const e of ALL) {
 mkdirSync(OUT_DIR, { recursive: true });
 writeFileSync(manifestPath, `${JSON.stringify({ px: SHIP_PX, icons }, null, 2)}\n`);
 // The slugs src/lib/icons.ts may ask for, so a screen never requests a
-// painting that was not made. Glyphs are named in code and not listed.
+// painting that was not made. Glyphs are named in code. The two equipment
+// folders already have a complete index in their framing metadata.
 const painted = {};
 for (const icon of icons) {
-  if (icon.group === "glyph") continue;
+  if (["glyph", "item", "inventory"].includes(icon.group)) continue;
   (painted[icon.group] ??= []).push(icon.src.split("/").pop().replace(/\.webp$/, ""));
 }
 for (const group of Object.keys(painted)) painted[group].sort();

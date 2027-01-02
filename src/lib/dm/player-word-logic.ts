@@ -44,8 +44,9 @@ export type WordLine = {
 // The utility model's reading of the words at a table in another language.
 // `declines`: they turn an action down, and `ends`: they end the turn, read
 // as englishDeclines and englishEndsTurn read English (absent from a reply
-// that left them out: then neither is said).
-export type WordReading = { acts: boolean; holds: boolean; declines?: boolean; ends?: boolean; looks?: boolean; moves?: boolean };
+// that left them out: then neither is said). `strikes`: a blow declared now,
+// out of a fight (hero-strike.ts).
+export type WordReading = { acts: boolean; holds: boolean; declines?: boolean; ends?: boolean; looks?: boolean; moves?: boolean; strikes?: boolean };
 
 export type PlayerWord = {
   // Any own line since the DM last spoke.

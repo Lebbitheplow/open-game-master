@@ -55,6 +55,29 @@ export function GuidedTour({
   // Which way the reader last moved, so a step whose target has gone is
   // skipped onward rather than bouncing them back.
   const direction = useRef<1 | -1>(1);
+  // The step whose target has been scrolled to, so one that comes late is
+  // still brought into view and one already shown is not pulled back.
+  const shown = useRef<ResolvedStep | null>(null);
+  // Whether the step's prepare has had its moment to draw (80 ms in).
+  const arrived = useRef(false);
+  // What held the keyboard before the card took it, to have it back.
+  const before = useRef<HTMLElement | null>(null);
+
+  // The host's two callbacks, as it last gave them. A host that declares
+  // them in its component body hands over new functions on every render (the
+  // two workshop pages did), and an effect that listed them ran again each
+  // time: the step's prepare was broadcast again, its target scrolled back
+  // into view, the focus taken back to Next and the card laid again for 600
+  // ms, whenever the page behind the tour drew itself. Read through a ref,
+  // the latest function is the one called and no effect waits on which
+  // function it is, so no host has to remember useCallback.
+  const hostClose = useRef(onClose);
+  const hostPrepare = useRef(onPrepare);
+  useLayoutEffect(() => {
+    hostClose.current = onClose;
+    hostPrepare.current = onPrepare;
+  });
+  const close = useCallback((how: TourEnd) => hostClose.current(how), []);
 
   // Which steps apply is decided against the page a moment after the tour
   // opens, once the table has laid itself out; before that the page may
@@ -76,10 +99,17 @@ export function GuidedTour({
   const total = resolved?.length ?? 0;
   const last = index >= total - 1;
 
-  // Lays the spotlight over the step's target and the card beside it.
+  // Lays the spotlight over the step's target and the card beside it. The
+  // first time the target is there it is scrolled into view: an editor a
+  // step opens is its own download, and on a slow phone it comes after the
+  // step's own measurements, off the screen with the light on nothing.
   const position = useCallback(() => {
     if (!current) return;
     const target = current.anchor ? findAnchor(current.anchor) : null;
+    if (target && arrived.current && shown.current !== current) {
+      shown.current = current;
+      target.scrollIntoView({ block: "center", inline: "nearest" });
+    }
     const rect = target?.getBoundingClientRect() ?? null;
     setSpot(
       rect
@@ -108,25 +138,44 @@ export function GuidedTour({
   // skipped rather than shown pointing at nothing.
   useEffect(() => {
     if (!current) return;
-    if (current.step.prepare) onPrepare?.(current.step.prepare);
+    arrived.current = false;
+    if (current.step.prepare) hostPrepare.current?.(current.step.prepare);
     const timers = [0, 80, 260, 600].map((delay) =>
       window.setTimeout(() => {
         if (delay === 260 && current.anchor && !current.step.lazy && !findAnchor(current.anchor)) {
           const next = skipVanished(index, direction.current, total);
-          if (next < 0) onClose("done");
+          if (next < 0) close("done");
           else setIndex(next);
           return;
         }
-        if (delay === 80) {
-          const target = current.anchor ? findAnchor(current.anchor) : null;
-          target?.scrollIntoView({ block: "center", inline: "nearest" });
-          nextRef.current?.focus({ preventScroll: true });
+        if (delay >= 80) {
+          // The Help window the tour was started from hands the keyboard back
+          // to its button as it finishes closing, which can be after the card
+          // has taken it: the card takes it again.
+          const held = document.activeElement;
+          const outside = !cardRef.current?.contains(held);
+          if (outside && held instanceof HTMLElement && held !== document.body) before.current = held;
+          if (outside || delay === 80) nextRef.current?.focus({ preventScroll: true });
+          arrived.current = true;
         }
         position();
       }, delay),
     );
     return () => timers.forEach((timer) => clearTimeout(timer));
-  }, [current, onPrepare, position, index, total, onClose]);
+  }, [current, position, index, total, close]);
+
+  // The keyboard goes back to what held it (Help's button, the message box a
+  // player was typing in when the tour opened by itself), unless the host or
+  // the reader has already put it somewhere. Closing left it on the page's
+  // body, and a keyboard or a screen reader started over from the top.
+  useEffect(() => {
+    if (!open) return;
+    return () => {
+      const back = before.current;
+      before.current = null;
+      if (back?.isConnected && (!document.activeElement || document.activeElement === document.body)) back.focus({ preventScroll: true });
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!current) return;
@@ -146,12 +195,12 @@ export function GuidedTour({
       direction.current = delta < 0 ? -1 : 1;
       const next = index + delta;
       if (next >= total) {
-        onClose("done");
+        close("done");
         return;
       }
       setIndex(Math.max(0, next));
     },
-    [index, total, onClose],
+    [index, total, close],
   );
 
   // Listening from a layout effect, so the keys are heard from the moment
@@ -161,9 +210,12 @@ export function GuidedTour({
   useLayoutEffect(() => {
     if (!current) return;
     const onKey = (event: KeyboardEvent) => {
+      // Enter on the card's own End the tour or Back is that button's press.
+      const on = event.target instanceof Element ? event.target.closest("button") : null;
+      if (event.key === "Enter" && on && on !== nextRef.current && cardRef.current?.contains(on)) return;
       if (event.key === "Escape") {
         event.preventDefault();
-        onClose("ended");
+        close("ended");
       } else if (event.key === "ArrowRight" || event.key === "Enter") {
         event.preventDefault();
         step(1);
@@ -174,7 +226,7 @@ export function GuidedTour({
     };
     document.addEventListener("keydown", onKey, true);
     return () => document.removeEventListener("keydown", onKey, true);
-  }, [current, step, onClose]);
+  }, [current, step, close]);
 
   if (!current) return null;
   const copy = tourCopy(current.step, locale, t);
@@ -191,7 +243,7 @@ export function GuidedTour({
       <div
         data-guided-tour
         className={cn("pointer-events-auto fixed inset-0 z-[80]", !spot && "bg-[#05030d]/75")}
-        onClick={() => onClose("ended")}
+        onClick={() => close("ended")}
         aria-hidden
       />
       {spot ? (
@@ -219,9 +271,9 @@ export function GuidedTour({
           </span>
           <button
             type="button"
-            onClick={() => onClose("ended")}
+            onClick={() => close("ended")}
             aria-label={t("End the tour")}
-            className="rounded-md p-1 text-stone-500 transition-colors hover:bg-stone-800 hover:text-stone-200"
+            className="tap-reach rounded-md p-1 text-stone-500 transition-colors hover:bg-stone-800 hover:text-stone-200"
           >
             <X className="size-4" />
           </button>
@@ -234,7 +286,7 @@ export function GuidedTour({
         </p>
         <div className="mt-3 flex justify-end gap-2">
           {index > 0 ? (
-            <button type="button" onClick={() => step(-1)} className={ui.btnSmall}>
+            <button type="button" onClick={() => step(-1)} className={cn(ui.btnSmall, "pointer-coarse:min-h-10")}>
               {t("Back")}
             </button>
           ) : null}
@@ -242,7 +294,7 @@ export function GuidedTour({
             ref={nextRef}
             type="button"
             onClick={() => step(1)}
-            className={cn(ui.btnPrimary, "h-9 px-3.5")}
+            className={cn(ui.btnPrimary, "h-9 px-3.5 pointer-coarse:h-10")}
           >
             {last ? t("Done", { context: "tour.done" }) : t("Next")}
             {last ? null : <ChevronRight className="size-4" />}

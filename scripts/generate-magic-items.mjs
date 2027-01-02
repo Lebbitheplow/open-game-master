@@ -29,6 +29,7 @@ import { ADDED, ALIASES, CHECKS_DROPPED, DROPPED, EXTRA, REPLACED, UNCHARGED } f
 import { parseCheckRiders } from "./lib/magic-item-checks.mjs";
 import { categoryBase, COUNTED_USES, DAILY_POWERS, GEAR_RIDERS, LAST_CHARGE_BECOMES, POWERS, SPEAKS_FOR_LESS, SPENT_ON_A_HIT } from "./lib/magic-item-riders.mjs";
 import { nameBase } from "./lib/name-base.mjs";
+import { PACK_BASES, PACK_RIDERS } from "./lib/pack-gear-bases.mjs";
 import { PLAYED_DOCUMENTS_SQL } from "../src/lib/content/edition.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -284,9 +285,19 @@ function parseEffects(desc, category) {
   return { effects, carried, read };
 }
 
+// The ways the other documents word a magic weapon's bonus: "+1 to attack and
+// damage rolls with this weapon", "+3 bonus to _attack and damage rolls_ made
+// with this silvered longsword". One given for a charge or against one foe
+// ("to the attack and damage rolls of that attack") is not the weapon's.
+const PACK_WEAPON_BONUS = /\b(?:you (?:gain|have)|grants) (?:a \+(\d)(?: magical)?(?: bonus)?|\+(\d) bonus) (?:on|to) attack and damage rolls(?: made)? (?:while wielding this|with (?:this|it\b))/i;
+
 // A magic weapon's or armor's flat bonus, in the words every such item uses.
-function gearBonus(desc, category) {
+function gearBonus(desc, category, srd) {
   if (/^weapon/i.test(category)) {
+    const pack = srd ? null : PACK_WEAPON_BONUS.exec(desc.replace(/_/g, ""));
+    if (pack) {
+      return Number(pack[1] ?? pack[2]);
+    }
     const weapon = /\+(\d) bonus to attack and damage rolls made with this (?:magic )?weapon/i.exec(desc);
     return weapon ? Number(weapon[1]) : 0;
   }
@@ -463,21 +474,23 @@ function wieldedAs(desc) {
 // magic-item-riders.mjs), a +N any magic weapon or armor states in the
 // standard words, and charges. Only the SRD's own rows take a base from the
 // category, which is the one the SRD wrote; another document's, whose
-// category names none ("weapon", "armor"), is read from its name
+// category names none ("weapon", "armor"), is in the table of them
+// (scripts/lib/pack-gear-bases.mjs) or read from its name
 // (scripts/lib/name-base.mjs).
 function gearOf(row, desc, match, rawDesc) {
   const out = {};
   const category = row.category || "";
   const srd = row.document_slug === "wotc-srd";
   const kind = /^weapon/i.test(category) ? "weapon" : /^armor/i.test(category) ? "armor" : null;
-  const named = !srd && kind ? nameBase(row.name, kind) : null;
+  const listed = !srd && kind ? PACK_BASES[row.slug] : undefined;
+  const named = !srd && kind && !listed ? nameBase(row.name, kind) : null;
   const wielded = kind ? null : wieldedAs(desc);
-  const base = wielded ? { kind: "weapon", name: wielded.name } : srd ? categoryBase(category) : named ? { kind, name: named } : null;
+  const base = wielded ? { kind: "weapon", name: wielded.name } : srd ? categoryBase(category) : listed ? { kind, name: listed[0], of: listed } : named ? { kind, name: named } : null;
   if (base) {
-    out.base = { kind: base.kind, name: base.name, ...(base.any ? { any: base.any } : {}) };
+    out.base = { kind: base.kind, name: base.name, ...(base.any ? { any: base.any } : {}), ...(base.of?.length > 1 ? { of: base.of } : {}) };
   }
-  const authored = srd ? GEAR_RIDERS[match] : undefined;
-  const bonus = gearBonus(desc, category);
+  const authored = srd ? GEAR_RIDERS[match] : PACK_RIDERS[row.slug];
+  const bonus = gearBonus(desc, category, srd);
   if (/^weapon/i.test(category) && (authored?.weapon || bonus)) {
     out.weapon = { ...(bonus ? { bonus } : {}), ...(authored?.weapon ?? {}) };
   }

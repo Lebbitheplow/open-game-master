@@ -63,6 +63,9 @@ export type OverworldData = {
   // switch to and the ways off this map (issue 1352). Absent from a server
   // from before realms.
   realm?: { id: string; name: string; kind: RealmKind };
+  // The factions a kingdom's ruler is picked from. Whoever runs the story is
+  // sent them; absent for a player and from an older host.
+  rulerChoices?: Array<{ id: string; name: string }>;
   partyRealm?: string | null;
   realms?: RealmEntry[];
   exits?: RealmExit[];

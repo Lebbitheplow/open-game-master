@@ -7,7 +7,7 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { attackLine, attackStopOf, standStillLine, stillFromStop, tableName } = await import("../src/lib/dm/turn-lines-logic.ts");
+const { aimLine, attackLine, attackStopOf, standStillLine, stillFromStop, tableName } = await import("../src/lib/dm/turn-lines-logic.ts");
 
 // Every reason reads as a sentence naming the creature, with no tool name in it.
 const reasons = [
@@ -32,6 +32,10 @@ for (const [still, line] of reasons) {
   assert.equal(standStillLine("Goblin 2", still), line);
   assert.doesNotMatch(line, /enemy_attack|take_action|move_token|retry|\u2014/);
 }
+
+// Why it went for this one (issue 1786).
+assert.equal(aimLine("Goblin 2", "Kara", "near"), "Goblin 2 goes for Kara, the nearest.");
+assert.equal(aimLine("Goblin 2", "Kara", "hurt"), "Goblin 2 goes for Kara, who is already hurt.");
 
 // A tag reads as its reason; anything else is no tag.
 assert.equal(attackStopOf("reach"), "reach");

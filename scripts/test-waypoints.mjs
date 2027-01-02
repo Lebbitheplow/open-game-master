@@ -377,7 +377,7 @@ test("a step that scripts what one hero does is dropped from the plan, and the b
   const withoutScriptedSteps = (arc, heroes) => repairPlannedBeats(arc, facts(heroes));
   const read = withoutScriptedSteps(planned, ["Kara", "Vex", "Sera"]);
   assert.deepEqual(read.beats[0].waypoints.map((waypoint) => waypoint.text), ["Elder Marlowe gives the quest", "Collect the miller's guard logs"]);
-  assert.equal(read.beats[1].waypoints, undefined, "a beat left with no steps is gated by none");
+  assert.deepEqual(read.beats[1].waypoints, [{ kind: "narrative", text: "The party visits the mill.", done: false }], "a beat left with no steps waits on itself: gated by none, it closed on the GM's bare word");
   // A person named for a hero, and someone whose name only opens the same way, stay.
   assert.deepEqual(read.beats[2].waypoints.map((waypoint) => waypoint.text), ["Kara's old captain is found", "Karatha the ferrywoman tells what she saw"]);
   // Nothing scripted, or nobody at the table: the plan as it was.

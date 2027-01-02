@@ -26,7 +26,10 @@ import { searchScenes } from "@/lib/dm/memory-index";
 import { scoreChaptersByKeywords } from "@/lib/dm/recall-logic";
 import { fitChaptersToBudget } from "@/lib/dm/chapter-lod";
 import { computeBudgets } from "@/lib/dm/context-budget";
-import { describeSheet } from "@/lib/dm/prompt";
+import { cutForRoom, describeSheet } from "@/lib/dm/prompt";
+import { askedTexts } from "@/lib/dm/named-rules";
+import { acBreakdownFor } from "@/lib/srd";
+import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { CHARS_PER_TOKEN } from "@/lib/dm/context-budget";
 import { chronicleSystemLine } from "@/lib/chronicle-logic";
 import type { CampaignMessage } from "@/lib/db/messages";
@@ -94,6 +97,8 @@ Answer only from the supplied record and general 5e knowledge where the record i
 The [premise] and [lore] lines are the campaign's background: what it is about and what happened before play. Where the record says the GM keeps background from the players, that background exists; asked about it, say there is one and the party has not learned it yet, never that there is none.
 
 The [recent] lines are the latest exchanges at the table, oldest first; the last one is what the player has just read. Where a line says "[... N ${OMITTED_MARK} ...]", Ask itself shortened that message for length: the text was there at the table. Never say something did not happen because it is missing from such a gap; say the part of the record you were given does not show it, and search the records if the tool is offered.
+
+The equipment and feats on the [sheet] line are short summaries. A [sheet:Name] line is that item's or feat's full text and settles what it does. Never say an item lacks a rule because its summary does not mention it: read its full text, and if that is not supplied say so. An item whose text says "while wearing" does nothing while it is only carried; the "Worn and in hand" line and the AC on the sheet are what counts now, so say both what it would do and whether it does it now.
 
 Hit points, damage and dice are settled by the [vitals] and [roll] lines: the server wrote those, and narration is only prose about them. A blow the narration describes that no [roll] line shows was never rolled and changed nothing, so when the two disagree say so and answer from the lines, however the question quotes the story.
 
@@ -283,7 +288,7 @@ async function retrieveArchive(campaignId: string, query: string, chapterBudget:
     const scenes = await searchScenes(campaignId, query);
     sceneLines = scenes.map(
       (scene) =>
-        `[scene:ch${scene.chapterIndex}@${scene.seqStart}] ${scene.text.slice(0, SCENE_CLIP)}`,
+        `[scene:ch${scene.chapterIndex}@${scene.seqStart}] ${cutForRoom(scene.text, SCENE_CLIP)}`,
     );
     chapterIndexes = [...new Set(scenes.map((scene) => scene.chapterIndex))];
   } catch (error) {
@@ -339,7 +344,7 @@ function backgroundRecord(request: AskRequest, everyone: boolean): string[] {
   const named = scored.filter((entry) => !pinned.includes(entry) && entry.score > 0).slice(0, LORE_NAMED);
   const lines = [
     // An entry's opening, not its best line: a backstory is asked for whole.
-    ...pinned.map((entry) => `[lore:${entry.title}] ${splitPassages(entry.body, LORE_PINNED_CHARS).join(" ").slice(0, LORE_PINNED_CHARS)}`),
+    ...pinned.map((entry) => `[lore:${entry.title}] ${cutForRoom(splitPassages(entry.body, LORE_PINNED_CHARS).join(" "), LORE_PINNED_CHARS)}`),
     ...named.map((entry) => `[lore:${entry.title}] ${bestPassage(entry.body, score, LORE_CHARS)}`),
   ];
   if (lines.length) evidence.push(`Background on the record:\n${lines.join("\n")}`);
@@ -373,8 +378,31 @@ async function assembleEvidence(
       evidence.push(
         `[sheet] Your character, exactly as the server has them:\n${describeSheet(sheet, "you", {
           encumbrance: campaign?.gameSettings.variantRules.encumbrance,
+          // The feats and items the table's own workshop wrote, with their
+          // rules, as the GM's turn has them.
+          authors: campaign ? spellAuthorsFor(campaign) : undefined,
         })}`,
       );
+    }
+  }
+
+  // For a rules question too, though it reads no sheet. The sheet above only
+  // sums an item up, and an answer given from the summary denied what the
+  // item's next sentence says (issue 1668).
+  const campaignNow = getCampaignById(campaignId);
+  if (campaignNow && (scope === "sheet" || scope === "rules" || scope === "auto")) {
+    const plan = request.scope === PLAN_SCOPE;
+    const before = listRecentAsksForThread(campaignId, request.userId, plan).map((ask) => ask.question);
+    const texts = askedTexts(campaignNow, getSheetForUser(campaignId, request.userId), [...before, question]);
+    // Where the number comes from, as the sheet's own window shows it: without
+    // it a model reckoned a carried suit into the AC to make the sum come out.
+    const own = getSheetForUser(campaignId, request.userId);
+    const counted = own && !own.acOverride && !own.wildShape ? acBreakdownFor({ ...own, campaignId }) : null;
+    if (own && counted && counted.ac === own.ac) {
+      evidence.push(`[sheet] Your Armor Class now, as the server counts it: ${counted.ac} = ${counted.parts.join(", ")}. Nothing else you carry is in it.`);
+    }
+    if (texts.length) {
+      evidence.push(`The full text of items and feats the question may be about, from the asker's sheet and the party's shared pack:\n${texts.map((entry) => `[sheet:${entry.name}] ${entry.held ? `(${entry.held}) ` : ""}${entry.text}`).join("\n")}`);
     }
   }
 
@@ -397,7 +425,10 @@ async function assembleEvidence(
       if (relevant.length) {
         evidence.push(
           `This table's house rules (these override the standard rules):\n${relevant
-            .map((entry) => `[rule:${entry.chunk.heading}] ${entry.chunk.text.slice(0, 600)}`)
+            // Whole: a chunk is cut to size when the rules are saved
+            // (rules-logic.ts), and its last lines hold the exception as often
+            // as its first hold the rule.
+            .map((entry) => `[rule:${entry.chunk.heading}] ${entry.chunk.text}`)
             .join("\n")}`,
         );
       }
@@ -452,7 +483,7 @@ async function assembleEvidence(
           .slice(0, 25)
           .map(
             (npc) =>
-              `[npc:${npc.name}] ${npc.name} — ${npc.attitude}${whereabouts(npc)}${npc.trait ? ` (${npc.trait.slice(0, 120)})` : ""}${npc.aliases.length ? ` [also called: ${npc.aliases.join(", ")}]` : ""}`,
+              `[npc:${npc.name}] ${npc.name} — ${npc.attitude}${whereabouts(npc)}${npc.trait ? ` (${cutForRoom(npc.trait, 120)})` : ""}${npc.aliases.length ? ` [also called: ${npc.aliases.join(", ")}]` : ""}`,
           )
           .join("\n")}`,
       );
@@ -462,7 +493,7 @@ async function assembleEvidence(
       evidence.push(
         `${everyone ? "Places of the story, known or not" : "Places the party knows"}:\n${locations
           .slice(0, 20)
-          .map((place) => `[place:${place.name}] ${place.name}: ${place.layoutDescription.slice(0, 200)}`)
+          .map((place) => `[place:${place.name}] ${place.name}: ${cutForRoom(place.layoutDescription, 200)}`)
           .join("\n")}`,
       );
     }

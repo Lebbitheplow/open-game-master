@@ -295,6 +295,9 @@ export type PublicTurn = {
   interactionUsed?: boolean;
 };
 
+// What the Shield spell adds to AC (SRD 5.1).
+const SHIELD_AC = 5;
+
 export type PublicLastHit = {
   // The hit's id, which a reaction card sends to answer this hit and no
   // other (use_reaction's `hit`). Absent from an older host, which kept one
@@ -324,6 +327,9 @@ export type PublicLastHit = {
   turnsOnto?: string[];
   // The hit named above was a spell's attack (ICE Pick answers no other).
   spell?: boolean;
+  // Every attack of it that hit hits all the same at 5 more AC (Shield's): a
+  // natural 20, or a total that clears it. Absent from an older host.
+  pastShield?: true;
   // Whether any swing hit, and how many did.
   hit: boolean;
   hits: number;
@@ -336,6 +342,10 @@ export type PublicLastHit = {
   // still offered it; an older host sends names only.
   answered: string[];
   answeredBy?: string[];
+  // Reactions their players were offered as every hit of it landed, before the
+  // damage was rolled (last-hit.ts SwingRecord.asked): no card comes again for
+  // them. Absent when nobody was, or from an older host.
+  asked?: string[];
   // How the character stood as it landed: up or already at 0, and their
   // conditions then. A reaction that answers the hit is asked of them as
   // they stood (src/lib/dm/reaction-gate.ts), so a card for one the hit
@@ -420,6 +430,8 @@ function lastHitView(encounter: Encounter, record: LastHit, hidden: Set<string>,
   const critical = record.swings[heaviestHit(record.swings, (swing) => critTurnsNormal(record, swing))];
   const holder = record.source === "attack" ? getSheetById(record.characterId) : null;
   const onto = holder && holdsRedirect(holder) ? redirectTakers(encounter.campaignId, encounter, holder, { id: attackerId, name: record.attacker.name }) : null;
+  const landed = record.swings.filter((swing) => swing.hit);
+  const asked = (landed[0]?.asked ?? []).filter((key) => landed.every((swing) => swing.asked?.includes(key)));
   return {
     id: hitIdOf(record),
     characterId: record.characterId,
@@ -437,12 +449,14 @@ function lastHitView(encounter: Encounter, record: LastHit, hidden: Set<string>,
     ...(maker && cuttingWordsImmunity(maker) ? { deafToWords: true as const } : {}),
     ...(answered?.advantage === "advantage" ? { advantaged: true as const } : {}),
     ...(onto ? { turnsOnto: onto.filter((id) => showNumbers || !hidden.has(id)) } : {}),
+    ...(record.source === "attack" && record.swings.some((swing) => swing.hit) && record.swings.every((swing) => !swing.hit || swing.natural === 20 || swing.total >= swing.vsAc + SHIELD_AC) ? { pastShield: true as const } : {}),
     hit: record.source === "fall" || record.source === "effect" || record.swings.some((swing) => swing.hit),
     hits: record.swings.filter((swing) => swing.hit).length,
     damage: answered?.raw ?? 0,
     ...(critical ? { crit: { attack: critical.attack ?? record.attack, damage: critical.raw } } : {}),
     answered: [...new Set(record.answered.map(answerLabel))],
     answeredBy: record.answered,
+    ...(asked.length ? { asked } : {}),
     stood: { up: record.before.currentHp > 0, conditions: record.before.conditions },
   };
 }
@@ -635,12 +649,15 @@ export function publicEncounter(
       : {}),
     ...sidesView(encounter, enemies, hidden, showNumbers),
     ...takenOutView(encounter.id, showNumbers),
-    ...savesView(options.lastSaves, hidden, showNumbers),
+    ...savesView(options.lastSaves, hidden, showNumbers, enemies),
   };
 }
 
-function savesView(saves: LastSave[] | undefined, hidden: Set<string>, showNumbers: boolean): { lastSaves?: PublicSave[] } {
+function savesView(saves: LastSave[] | undefined, hidden: Set<string>, showNumbers: boolean, enemies: EncounterEnemy[]): { lastSaves?: PublicSave[] } {
   const shown = (saves ?? []).filter((save) => showNumbers || !hidden.has(save.forcer.id));
+  // The space a foe fills is on the board already: its size keeps Perfected
+  // Armor's card off a Gargantuan one ending its turn.
+  const sizeOf = (save: LastSave) => (save.kind === "turn_end" ? enemies.find((enemy) => enemy.id === save.forcer.id)?.stats.size : undefined);
   return shown.length
     ? {
         lastSaves: shown.map((save) => ({
@@ -657,6 +674,7 @@ function savesView(saves: LastSave[] | undefined, hidden: Set<string>, showNumbe
           ...(save.petName ? { petName: save.petName } : {}),
           ...(save.gone?.landed ? { landed: true } : {}),
           ...(save.creatureType !== undefined ? { creatureType: save.creatureType } : {}),
+          ...(sizeOf(save) ? { size: sizeOf(save) } : {}),
           ...(save.killerId !== undefined ? { killerId: save.killerId } : {}),
           ...(save.spell ? { spell: save.spell } : {}),
           ...(save.enemy !== undefined ? { enemy: save.enemy } : {}),

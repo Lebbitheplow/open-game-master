@@ -2,10 +2,9 @@
 // a save, by skill or ability) and the value of each fixed choice it keys on
 // (src/lib/dm/roll-about.ts: about, creature, terrain, by, against,
 // magical). A rule applies when the roll fits its key (keyFits), and a
-// model's call that leaves a field the key reads unnamed is asked for it
-// (unnamedRollKeys): both read the same keys, built from the traits the
-// roller holds, so only a held trait is ever asked about and a roller who
-// holds none costs nothing.
+// field the key reads that a model's call leaves unnamed (unnamedRollKeys) is
+// taken from the record (src/lib/dm/roll-fields.ts): both read the same keys,
+// built from the traits the roller holds.
 //
 // Pure.
 
@@ -149,7 +148,7 @@ export function keyFits(key: RollKey, roll: KeyedRoll): boolean {
 }
 
 // The keys as GAME STATE lists them under the character, so a call names
-// the fields at once rather than being asked: the roll each rides and the
+// the fields at once rather than leaving them to the record: the roll each rides and the
 // values it reads. Null for a roller who holds none. A key read only with a
 // caster's type the engines name (Holy Nimbus) is left out.
 export function rollKeyCue(keys: readonly RollKey[]): string | null {

@@ -25,8 +25,8 @@ import { findTableMonster } from "@/lib/bestiary/homebrew-monsters";
 import { findShapeForm } from "@/lib/srd/beast-forms";
 import { findSkill, proficiencyBonus } from "@/lib/srd";
 import { mergeAdvantage, rollDerivation } from "@/lib/dm/condition-logic";
-import { ladderReading, outcomeMeans } from "@/lib/dm/check-outcome-logic";
-import { strictnessShift } from "@/lib/dm/safety-logic";
+import { assumedDc } from "@/lib/dm/check-memory";
+import { outcomeMeans } from "@/lib/dm/check-outcome-logic";
 import { creatureCheckMod, contestedBy, rollContest } from "@/lib/dm/roll-gates";
 import { drakeCheckMod } from "@/lib/dm/pet-save-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
@@ -109,6 +109,10 @@ export function rollPetCheck(campaign: Campaign, turn: DmTurn | null, owner: Cha
       contest = `${rolled.name}'s ${rolled.skill}: ${rolled.total}`;
     }
   }
+  // No difficulty sent: the bar stands before the dice are read, as for a
+  // hero's check (check-memory.ts assumedDc).
+  const assumed = dc === undefined && turn?.actor === "ai" ? assumedDc(campaign, null) : null;
+  dc = dc ?? assumed?.dc;
   // Its own keen senses (party-traits.ts): an owl's hearing and sight.
   const keen = skill === "perception" ? petKeen(campaign, owner, pet, named(args.by)) : null;
   const advantage = mergeAdvantage([...derivation.sources, ...(keen ? ["advantage" as const] : []), ...(args.advantage && args.advantage !== "none" ? [args.advantage] : [])]);
@@ -136,8 +140,7 @@ export function rollPetCheck(campaign: Campaign, turn: DmTurn | null, owner: Cha
     dice: outcome.terms,
     ...(dc !== undefined ? { dc, success: outcome.total >= dc } : {}),
     ...(means ? { means } : {}),
-    // Sent with no difficulty, it is read against the ladder, as a hero's is.
-    ...(dc === undefined && turn?.actor === "ai" ? { ladder: ladderReading(outcome.total, strictnessShift(campaign.gameSettings.gm?.strictness ?? "standard")) } : {}),
+    ...(assumed ? { difficultyNote: assumed.note } : {}),
     ...(contest ? { contest } : {}),
     ...(unknown ? { againstNote: unknown } : {}),
     ...(derivation.notes.length || keen ? { conditionEffects: [...derivation.notes, ...(keen ? [keen] : [])] } : {}),

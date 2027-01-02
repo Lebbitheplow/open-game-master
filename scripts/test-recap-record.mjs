@@ -23,7 +23,7 @@ const SUMMARY = "In the fog-choked yard of the Third Lamp garrison, Sarnivax neg
 const RECAP3 = "You left the Halfway Cistern eastward along the maker's road and arrived at the Tower of the Third Lamp, dark and silent, but alive with soldiers' fires and Sergeant Thessaly's burning holdout banner. After Sarnivax claimed the command cloak and issued his ultimatum, you brokered a parley through a shuttered window: wounded for wounded, herbs for safe passage, and a promise that Ibbeth would carry her witness to the binding. Wren gave the garrison her leftover herbs, Sennar Vok declared he would go to the Convergence regardless, and Ibbeth agreed to go east.";
 const RECAP2 = "You pulled Captain Ibbeth from the jars, not the caravan's, not even yours, but hers, and took her sword in return for her freedom. Underneath the Halfway Cistern you bound every voice in the chamber with a truth-oath, and Sennar Vok spoke plainly.";
 const CHAPTER4 = "The party entered the Third Lamp tower and found Captain Ibbeth alive in the glass-jar chamber, holding an empty lamp-niche open. She refused chains; Sarnivax took her sword on condition and allowed her to walk with them east. Beneath the Halfway Cistern Sarnivax cast a truth-oath, and Sennar Vok revealed his plan.";
-const YARD = { foes: ["Converted Garrison Soldier 1", "Converted Garrison Soldier 2", "Converted Garrison Soldier 3"], rounds: 6, slain: 2, fled: 0 };
+const YARD = { foes: ["Converted Garrison Soldier 1", "Converted Garrison Soldier 2", "Converted Garrison Soldier 3"], rounds: 6, slain: 2, fled: 0, place: "", falls: [] };
 const PLAY = "The converted garrison soldiers break from the fires and come at the gate. Two of them fall in the fog.";
 
 {
@@ -73,7 +73,7 @@ const PLAY = "The converted garrison soldiers break from the fires and come at t
 
 // ---- the writers, on the server ------------------------------------------------------------
 const requests = [];
-const script = { fix: "", check: [] };
+const script = { fix: "", check: [], recap: RECAP2 };
 const server = http.createServer((req, res) => {
   const chunks = [];
   req.on("data", (chunk) => chunks.push(chunk));
@@ -84,7 +84,7 @@ const server = http.createServer((req, res) => {
     const kind = kinds.find(([words]) => system.includes(words))?.[1] ?? "other";
     requests.push({ kind, user: String(body.messages?.[1]?.content ?? "") });
     const content = JSON.stringify(
-      { chapter: { title: "The Banner and the Bargain", summary: SUMMARY, highlights: ["The shutter stayed open."], facts: [] }, recap: { title: "Another Name", recap: RECAP2 }, check: script.check, fix: { text: script.fix } }[kind] ?? {},
+      { chapter: { title: "The Banner and the Bargain", summary: SUMMARY, highlights: ["The shutter stayed open."], facts: [] }, recap: { title: "Another Name", recap: script.recap }, check: script.check, fix: { text: script.fix } }[kind] ?? {},
     );
     if (body.stream) {
       res.writeHead(200, { "Content-Type": "text/event-stream" });
@@ -189,6 +189,20 @@ try {
   assert.match(recap, /^Underneath the Halfway Cistern/);
   assert.match(recap, /There was a fight with Converted Garrison Soldier \(3\)/);
   ok("an act's recap says who was where as the chapters do, and tells the act's biggest fight");
+
+  // A chapter's sentence pasted into the act's ending (full campaign of
+  // 2027-01-01): asked for once more in its own words, and else left out.
+  const pasted = SUMMARY.match(/[^.]+\./)[0];
+  const own = "You stood before a shuttered window and came away with a truce that neither side had looked for that morning.";
+  script.check = [];
+  script.recap = `${pasted} ${own}`;
+  game = await played({ arc });
+  assert.match(sent("fix")[0].user, /- Copied: "In the fog-choked yard[^\n]*"\. Tell it in words of your own, shorter\./);
+  assert.equal(getCampaignById(game.id).storyArc.actRecaps[0].recap, own);
+  script.fix = `In the fog you bargained with Sergeant Thessaly for a truce. ${own}`;
+  game = await played({ arc });
+  assert.equal(getCampaignById(game.id).storyArc.actRecaps[0].recap, script.fix);
+  ok("an act's ending carries no sentence copied whole from a chapter's summary");
 } finally {
   server.close();
   removeTempDir(dir);

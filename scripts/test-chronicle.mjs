@@ -154,6 +154,50 @@ test("the scroller stops with the line in its middle, inside what it can scroll"
   assert.equal(centeredTop({ ...view, lineTop: 1_600, lineHeight: 900 }), 2_484);
 });
 
+// The glow lasts 1.6 s and a smooth scroll from the far end of a long story
+// takes most of that, so it was over, or nearly, when the line came into
+// view: transcript-export failed on it in CI on a slow machine.
+const { onArrival } = await import("../src/lib/motion/replay.ts");
+test("the line glows once the scroll is there, not as it sets out", () => {
+  const real = { raf: globalThis.requestAnimationFrame, cancel: globalThis.cancelAnimationFrame, now: performance.now };
+  let clock = 0;
+  let waiting = null;
+  globalThis.requestAnimationFrame = (then) => ((waiting = then), 1);
+  globalThis.cancelAnimationFrame = () => (waiting = null);
+  performance.now = () => clock;
+  const frame = () => {
+    const then = waiting;
+    waiting = null;
+    then?.();
+  };
+  try {
+    let glows = 0;
+    const pane = { scrollTop: 9_000 };
+    onArrival(pane, 400, () => (glows += 1));
+    for (pane.scrollTop = 6_000; pane.scrollTop > 400; pane.scrollTop -= 700) {
+      frame();
+      assert.equal(glows, 0, `still on its way at ${pane.scrollTop}`);
+    }
+    pane.scrollTop = 400.5;
+    frame();
+    frame();
+    assert.equal(glows, 1);
+    onArrival(pane, 400, () => (glows += 1));
+    assert.equal(glows, 2, "already there");
+    // A hand on the wheel stops the scroll somewhere else.
+    onArrival({ scrollTop: 50 }, 400, () => (glows += 1));
+    clock += 10_000;
+    frame();
+    assert.equal(glows, 3);
+    onArrival({ scrollTop: 50 }, 400, () => (glows += 1))();
+    frame();
+    assert.equal(glows, 3, "another jump calls it off");
+  } finally {
+    Object.assign(globalThis, { requestAnimationFrame: real.raf, cancelAnimationFrame: real.cancel });
+    performance.now = real.now;
+  }
+});
+
 console.log(`test-chronicle: ${passed} passed`);
 
 test("a system line is shown whole, with the transcript's card prefixes as words", () => {

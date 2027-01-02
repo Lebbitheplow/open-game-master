@@ -3,9 +3,12 @@
 // An enemy's attack is rolled and its damage applied in one call
 // (src/lib/dm/enemy-attack.ts), so Shield, Uncanny Dodge, Deflect
 // Missiles, Cutting Words and Protection, which the rules resolve against
-// that attack, arrive after the damage has landed. Before this the tool text
-// told the model to "heal the difference" or "narrate accordingly", and the
-// sheet kept the full blow while the story said the attack missed.
+// that attack, can arrive after the damage has landed. Before this the tool
+// text told the model to "heal the difference" or "narrate accordingly", and
+// the sheet kept the full blow while the story said the attack missed. A
+// player at the table is asked earlier, at the hit and before its damage is
+// rolled (reaction-at-hit.ts), on a record laid for the asking alone
+// (`undecided`).
 //
 // The record holds what re-resolving needs: every swing's roll (its d20
 // faces, the total, the AC it met), the damage each hit rolled and its type,
@@ -135,6 +138,12 @@ export type SwingRecord = {
   // still turn this swing into a miss, landed when the hit is settled
   // (retort-wait.ts). Absent when none waits.
   waiting?: WaitingAnswer[];
+  // The reactions to the hit itself (Shield, Uncanny Dodge: at-the-hit.ts)
+  // their players were offered before its damage was rolled, as answerKey
+  // writes them (reaction-at-hit.ts). Taken or let go then, so not offered
+  // again once the damage is known. Absent where nobody could be asked: the
+  // hit is then answered after it lands.
+  asked?: string[];
 };
 
 export type CriticalRecipe = {
@@ -154,6 +163,11 @@ export type BlowCut = number | "half" | "half_up";
 
 function cutOf(raw: number, cut: BlowCut): number {
   return cut === "half" ? Math.floor(raw / 2) : cut === "half_up" ? Math.ceil(raw / 2) : Math.max(0, raw - cut);
+}
+
+// A blow's damage with the cuts reactions took off it, in the order taken.
+export function afterCuts(raw: number, cuts: readonly BlowCut[]): number {
+  return cuts.reduce(cutOf, raw);
 }
 
 // The swing with a reaction's cut taken off its damage, the cut kept with it.
@@ -216,6 +230,10 @@ export type LastHit = {
   // turn key alone does not change when their turn begins. Absent on
   // records written before it, read as false.
   enemyTurns?: boolean;
+  // A hit whose damage has not landed yet (reaction-at-hit.ts), on record only
+  // while a reaction answers it: the reaction corrects the swing, and there is
+  // nothing to give back (reaction-refund.ts settleHits).
+  undecided?: true;
   // Set once the next turn's creature has ended its turn
   // (closeHitsAtTurnEnd): the moment to answer it has gone by.
   closed?: true;
@@ -715,6 +733,16 @@ export function forgetTurnHits(campaignId: string, turnId: string) {
   dropHits(campaignId, (record) => record.dmTurn === turnId);
 }
 
+// Takes one hit off the record and hands it back as it stood: an undecided
+// hit, once the reaction that answered it is in (reaction-at-hit.ts).
+export function takeHit(campaignId: string, characterId: string, id: string): LastHit | null {
+  const found = readHits(campaignId, characterId).find((record) => hitIdOf(record) === id) ?? null;
+  if (found) {
+    dropHits(campaignId, (record) => record.characterId === characterId && hitIdOf(record) === id);
+  }
+  return found;
+}
+
 // The hits of a creature taken out of the fight go with it
 // (src/lib/dm/fight-removal.ts): nothing is left to answer them against.
 export function forgetHitsOf(campaignId: string, attackerId: string) {
@@ -825,6 +853,8 @@ export function openLastHit(campaignId: string, characterId: string) {
   const swings: SwingRecord[] = [];
   // The record as close() wrote it.
   let written: LastHit | null = null;
+  // The reactions that answered its swings before their damage landed.
+  const answered: string[] = [];
   // The concentration each swing found, and when the swing before it ended,
   // so a swing's own concentration save is read off the rolls since then.
   let concentrating = before?.concentratingOn ?? null;
@@ -871,8 +901,14 @@ export function openLastHit(campaignId: string, characterId: string) {
         standingAdvantage?: Advantage;
         critical?: CriticalRecipe;
         flags?: BlowFlags;
+        // What the reactions taken at the hit made of it (reaction-at-hit.ts):
+        // the roll as they left it, what they took off the blow with the
+        // blow's damage before that, who was asked, and the answers.
+        met?: { roll?: Pick<SwingRecord, "total" | "faces" | "natural" | "advantage">; cuts?: BlowCut[]; uncut?: number; asked?: string[]; labels?: string[] };
       },
     ) {
+      const met = result.met;
+      answered.push(...(met?.labels ?? []));
       const concentration = concentrationOf(result.hit, result.raw);
       const flags = Object.fromEntries(Object.entries(result.flags ?? {}).filter(([, value]) => value !== undefined && value !== false && !(Array.isArray(value) && !value.length)));
       swings.push({
@@ -881,6 +917,7 @@ export function openLastHit(campaignId: string, characterId: string) {
         faces: d20FacesOf(outcome),
         natural: outcome.natural ?? null,
         advantage: result.advantage,
+        ...(met?.roll ?? {}),
         vsAc,
         hit: result.hit,
         crit: result.crit,
@@ -889,12 +926,14 @@ export function openLastHit(campaignId: string, characterId: string) {
         ...(result.hit && result.parts?.length ? { parts: result.parts } : {}),
         ...(result.ranged !== undefined ? { ranged: result.ranged } : {}),
         ...(result.hit && result.ordinary ? { ordinary: result.ordinary } : {}),
-        ...(result.hit && result.crit && result.plain ? { plain: { ...result.plain, from: Math.max(0, result.raw) } } : {}),
+        ...(result.hit && result.crit && result.plain ? { plain: { ...result.plain, from: Math.max(0, met?.uncut ?? result.raw) } } : {}),
         ...(result.hit && result.crit && result.normal ? { normal: result.normal } : {}),
         ...(result.hit && result.standingAdvantage && result.standingAdvantage !== result.advantage ? { standingAdvantage: result.standingAdvantage } : {}),
         ...(result.hit && !result.crit && result.critical ? { critical: result.critical } : {}),
         ...(result.hit && Object.keys(flags).length ? { flags: flags as BlowFlags } : {}),
         ...(concentration ? { concentration } : {}),
+        ...(result.hit && met?.cuts?.length ? { cuts: met.cuts } : {}),
+        ...(met?.asked?.length ? { asked: met.asked } : {}),
       });
     },
     // What the swing just logged set off against the attacker, kept with it.
@@ -967,7 +1006,7 @@ export function openLastHit(campaignId: string, characterId: string) {
         swings,
         before,
         after: afterOf(now),
-        answered: [],
+        answered: [...new Set(answered)],
         startedAt,
         at: nowIso(),
         seqs: { open: openSeq, close: latestSeq(campaignId) },
@@ -975,6 +1014,24 @@ export function openLastHit(campaignId: string, characterId: string) {
       writeLastHit(campaignId, written);
     },
   };
+}
+
+// A hit put on record before its damage lands, for the reactions that answer
+// it (reaction-at-hit.ts). takeHit takes it off again.
+export function layUndecidedHit(
+  campaignId: string,
+  characterId: string,
+  swing: SwingRecord,
+  what: { attacker: LastHit["attacker"]; attack: string; used?: RollUsed; note?: RollNoteId; type: string; ranged: boolean; source?: LastHit["source"] },
+): LastHit | null {
+  openLastHit(campaignId, characterId).close(what);
+  const laid = readLastHit(campaignId, characterId);
+  if (!laid) {
+    return null;
+  }
+  const record: LastHit = { ...laid, swings: [swing], undecided: true };
+  writeLastHit(campaignId, record);
+  return record;
 }
 
 // Where a hit left the character.

@@ -10,7 +10,7 @@
 // voice, so the scenario wraps EventSource to hand the stream hook a live
 // passage, and stubs play() to record what starts instead of sounding it.
 import { request } from "playwright-core";
-import { check, eventually, sleep } from "../lib.mjs";
+import { check, eventually, sleep, slidersOverBanner } from "../lib.mjs";
 
 // A mono 8-bit WAV of silence, `seconds` long.
 function silence(seconds) {
@@ -121,6 +121,11 @@ export default {
       await sleep(1_000);
       check(/Paused for ([2-9]|\d\d) s/.test(await banner.innerText()), "the break clock stands still");
       await t.shot("paused");
+      // The break banner floats where the header's volume sliders open: the
+      // slider is the one on top (as under "Session N is over").
+      if (viewport !== "phone") {
+        await slidersOverBanner(t, banner, "paused-slider");
+      }
 
       // In character is refused; table talk goes through.
       const move = await api.post(`${base}/api/campaigns/${ids.quietId}/actions`, {
