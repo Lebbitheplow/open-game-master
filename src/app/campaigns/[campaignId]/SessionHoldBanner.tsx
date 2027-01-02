@@ -38,10 +38,12 @@ export type SessionControl = {
 // party or map tab sees it too, and it carries what the table needs until
 // it meets again: when that is, the RSVP (the lobby's schedule, which the
 // table had no way back to once play began), and for whoever may, Start.
-// The story, the sheets and table talk stay open underneath. Its buttons say
-// what they do on hover, in the header's own words where the header has the
-// same button (SessionHeader.tsx): a table read "Next session" as the way to
-// begin one, which is Start's.
+// The story, the sheets and table talk stay open underneath. The button to
+// the schedule wears the name of what it opens: it said "Next session", and a
+// table read that as the way to begin one, which is Start's. A finger has
+// only the label to go by; a mouse and the keyboard also get a line on each
+// button, in the header's own words where the header has the same one
+// (SessionHeader.tsx).
 export function SessionHoldBanner({
   hold,
   campaignId,
@@ -185,14 +187,14 @@ export function SessionHoldBanner({
                   {t("Recap", { context: "session.hold.recap" })}
                 </button>
               ) : null}
-              <Tooltip content={t("The schedule: when the table meets next, and whether everyone can make it.")} side="bottom">
+              <Tooltip content={t("When the table meets next, and whether everyone can make it.")} side="bottom">
                 <button
                   type="button"
                   onClick={() => setScheduleOpen(true)}
                   className={bannerButtonClass(!mayStart)}
                   data-session-schedule=""
                 >
-                  {t("Next session", { context: "session.hold.next" })}
+                  {t("The schedule")}
                 </button>
               </Tooltip>
               {onAddSession ? (

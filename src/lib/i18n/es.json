@@ -8087,7 +8087,7 @@
     "Session {n} is over": "La sesión {n} ha terminado",
     "The story waits where it stopped. Sheets, the chronicle and OOC table talk stay open.": "La historia espera donde se detuvo. Las hojas, la crónica y la charla de mesa fuera de personaje siguen abiertas.",
     "The schedule": "El calendario de sesiones",
-    "The schedule: when the table meets next, and whether everyone can make it.": "El calendario de sesiones: cuándo vuelve a reunirse la mesa y si todos pueden asistir.",
+    "When the table meets next, and whether everyone can make it.": "Cuándo vuelve a reunirse la mesa y si todos pueden asistir.",
     "No next session is set yet.": "Aún no hay próxima sesión fijada.",
     "Next session: {when} · {coming}": "Próxima sesión: {when} · {coming}",
     "Session {n} ends.": "La sesión {n} termina.",
@@ -19026,9 +19026,6 @@
       "board.hud.budget.actionReady": "lista",
       "board.hud.budget.reactionReady": "lista",
       "table.lobby.readyBadge": "ready"
-    },
-    "Next session": {
-      "session.hold.next": "Próxima sesión"
     },
     "Move": {
       "board.moveMode.title": "Mover"

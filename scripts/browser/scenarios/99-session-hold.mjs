@@ -79,11 +79,14 @@ export default {
       const day = await axeViolations(page, `${root}.session-hold-banner`);
       check(!day.length, `the banner passes axe in the day theme (${day.map((violation) => violation.id).join(", ")})`);
       await page.evaluate((mode) => (document.documentElement.dataset.theme = mode), theme);
-      // A mouse over a banner button reads what it does, as over the
-      // header's own: "Next session" was taken for the way to begin one.
+      // The schedule's button is named for what it opens, which is all a
+      // finger has to go by: "Next session" was taken for the way to begin
+      // one. A mouse over a banner button, or the keyboard on it, also reads
+      // what it does, as over the header's own.
+      check((await banner.locator("[data-session-schedule]").innerText()).trim() === "The schedule", "the button to the schedule says so");
       if (viewport !== "phone") {
         const says = [
-          ["[data-session-schedule]", /The schedule: when the table meets next/],
+          ["[data-session-schedule]", /When the table meets next/],
           ["[data-session-add]", /Bring in a session played somewhere else/],
           ["[data-session-start]", /Pick the story up where it stopped/],
         ];
@@ -102,6 +105,11 @@ export default {
           }
           await page.mouse.move(600, 700, { steps: 4 });
           await eventually(() => tip.count().then((count) => count === 0), { label: `the hover words of ${selector} leaving` });
+          await page.keyboard.press("Shift");
+          await button.focus();
+          await eventually(() => tip.count(), { label: `the words of ${selector} under the keyboard` });
+          await button.evaluate((element) => element.blur());
+          await eventually(() => tip.count().then((count) => count === 0), { label: `the keyboard's words of ${selector} leaving` });
         }
       }
       // The banner floats where the header's volume sliders open: the slider
