@@ -153,6 +153,16 @@ export function withTravellers(rawMove: string, travel: { characterIds?: unknown
   return some ? JSON.stringify({ ...args, characterIds: some.ids }) : rawMove;
 }
 
+// Who a move from the road takes. A small model lists the hero who spoke and
+// forgets the companion on the seat beside her, who was then alone on a road
+// hours from anywhere (live session, 2027-01-02).
+export function offTheRoad(campaign: Campaign, refs: unknown): unknown {
+  const scene = inTheScene(campaign);
+  const wanted = Array.isArray(refs) ? refs.map(String) : [];
+  const named = wanted.map((ref) => scene.find((sheet) => sheet.id === ref || textKey(sheet.name) === textKey(ref)));
+  return named.length && named.every((sheet) => sheet) && !someOfScene(campaign, named as CharacterSheet[]) ? scene.map((sheet) => sheet.id) : refs;
+}
+
 // The scene's travellers put on the road, or null where nobody is far enough
 // along, a fight holds them, or a crossing between realms lands them itself.
 // `told`: the seq of the narration that told them leaving, which answered

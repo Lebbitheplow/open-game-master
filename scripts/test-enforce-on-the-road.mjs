@@ -16,7 +16,7 @@ import { aiEngine, call, fakeModel, reply, settleQueue } from "./lib/enforce-nar
 
 const { test, finish } = suite("test-enforce-on-the-road");
 const { getParty } = await import("../src/lib/db/party.ts");
-const { getClock, setClockInstant } = await import("../src/lib/db/clock.ts");
+const { getClock, setClockInstant, setWays } = await import("../src/lib/db/clock.ts");
 const { getCurrentLocation, listLocations } = await import("../src/lib/db/locations.ts");
 const { getActiveEncounter } = await import("../src/lib/db/encounters.ts");
 const { getNpcByName, upsertNpc } = await import("../src/lib/db/npcs.ts");
@@ -303,6 +303,66 @@ await test("Boarded and off in one reply, the hours are the ride's; a moored shi
   model.script([reply({ calls: [ride(null)] }), reply({ text: "The coach rolls out." })]);
   await inn.say("We take the coach.");
   assert.deepEqual(getClock(inn.id).roads?.filter((road) => road.placeId === inn.place("The Coach House").id) ?? [], []);
+});
+
+await test("The town they reach is no part of the road, the companion on the next seat gets down too, and nobody is settled on a road.", async () => {
+  const { id, mira, bram, say, here, away, places, world } = await table();
+  const toll = world.addHero({ name: "Toll", class: "fighter", level: 2 });
+  getDatabase().prepare("UPDATE character_sheets SET is_companion = 1, companion_kind = 'party' WHERE id = ?").run(toll.id);
+  model.script([reply({ calls: [ride([mira.id, toll.id])] }), reply({ text: "The coach rolls out. Bram stays at the bar." })]);
+  await say("Toll and I take the coach.");
+  assert.equal(here(), ROAD);
+  model.script([
+    reply({ calls: [call("generate_settlement", { size: "town", terrain: "river" })] }),
+    reply({ calls: [move({ name: "Millbrook", scene: "town", partOf: ROAD, characterIds: [mira.id] })] }),
+    reply({ text: "Millbrook, at last." }),
+  ]);
+  await say("We get down in Millbrook.");
+  assert.match(state(-2), /nobody lives there\. Nothing was recorded/);
+  assert.equal(here(), "Millbrook");
+  assert.ok(!places().includes(ROAD), places().join(", "));
+  assert.deepEqual(away(), [[INN, [bram.id]]], "Toll is with her");
+  void id;
+});
+
+await test("Whoever rides after the others is there when the hours of the way have passed, and not in the minute they say so.", async () => {
+  const behind = async () => {
+    const made = await table();
+    model.script([reply({ calls: [ride([made.mira.id], { hours: 6 }), move({ name: "Millbrook", characterIds: [made.mira.id] })] }), reply({ text: "Millbrook by dusk. Bram stayed." })]);
+    await made.say("I take the coach to Millbrook.");
+    assert.deepEqual(made.away(), [[INN, [made.bram.id]]]);
+    return { ...made, out: getClock(made.id).instant };
+  };
+  // By his own words, before the turn.
+  const words = await behind();
+  model.script([reply({ text: "Bram comes in out of the dark, dusty to the knees." })]);
+  await words.say("I hire a horse and ride to Millbrook.", words.bram);
+  assert.deepEqual(words.away(), []);
+  const took = getClock(words.id).instant - words.out;
+  assert.ok(took >= 360 && took < 400, `${took} minutes`);
+  assert.ok(listRecentMessages(words.id, 8).some((message) => /^6 hours pass: The way to Millbrook\. It is now /.test(message.content)));
+  // By the storyteller's move.
+  const told = await behind();
+  model.script([reply({ calls: [move({ name: "Millbrook", layoutDescription: "", characterIds: [told.mira.id, told.bram.id] })] }), reply({ text: "And there is Bram, in the door." })]);
+  await told.say("I wait for Bram.");
+  assert.deepEqual(told.away(), []);
+  assert.match(state(), /had about 6 hours to come/);
+  const waited = getClock(told.id).instant - told.out;
+  assert.ok(waited >= 360 && waited < 400, `${waited} minutes`);
+  // What has passed since he was left is the ride already.
+  const late = await behind();
+  setClockInstant(late.id, late.out + 12 * 60);
+  model.script([reply({ text: "Bram is at the next table." })]);
+  await late.say("I ride to Millbrook after them.", late.bram);
+  assert.deepEqual(late.away(), []);
+  assert.ok(getClock(late.id).instant - late.out < 12 * 60 + 30);
+  // With nights on the way, his journey is played.
+  const far = await behind();
+  setWays(far.id, getClock(far.id).ways.map((way) => ({ ...way, minutes: 4 * 1440 })));
+  model.script([reply({ text: "The road runs on ahead of you." })]);
+  await far.say("I ride to Millbrook after them.", far.bram);
+  assert.equal(far.here(), INN);
+  assert.ok(getClock(far.id).instant - far.out < 60);
 });
 
 await test("An agent program's passage puts them on the road, and a person at the console is left to say where the party is.", async () => {

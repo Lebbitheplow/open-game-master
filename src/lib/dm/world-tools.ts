@@ -38,7 +38,7 @@ import { publishTitleCard } from "@/lib/dm/scene-state";
 import { handleApplyHazard } from "@/lib/dm/hazard-tools";
 import { describeWeather, weatherExposure, weatherTravelFactor } from "@/lib/srd/weather";
 import type { Weather } from "@/lib/scene/state";
-import { advance, ADVANCE_UNITS, describeDuration, describeInstant, MINUTES_PER_DAY, restMinutes, toldInstant } from "@/lib/dm/calendar";
+import { advance, ADVANCE_UNITS, describeDuration, describeInstant, MINUTES_PER_DAY, passVerb, restMinutes, toldInstant } from "@/lib/dm/calendar";
 import { longRestCountsFrom, passRestingDays, restingDaysLine, restingDaysResult } from "@/lib/dm/rest-benefits";
 import { handleTakeRest } from "@/lib/dm/rest-tools";
 import { insertCampaignMessage } from "@/lib/db/messages";
@@ -692,12 +692,6 @@ const passTimeSchema = z.object({
 // "Revert this turn" (audit/revert-turn): the turn's moves are kept
 // (src/lib/db/clock-moves.ts), and the revert puts the instant back with the
 // sheet changes the time made, all audited (issue #622).
-// "1 hour passes", "10 minutes pass", "3 hours 20 minutes pass": singular
-// only for one of one unit.
-function passVerb(minutes: number): string {
-  return [1, 60, MINUTES_PER_DAY, 7 * MINUTES_PER_DAY].some((unit) => unit === Math.round(minutes)) ? "passes" : "pass";
-}
-
 export function handlePassTime(
   campaign: Campaign,
   turnId: string,

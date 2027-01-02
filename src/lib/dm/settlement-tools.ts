@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getCurrentLocation } from "@/lib/db/locations";
+import { roadAt } from "@/lib/dm/march-place";
 import { populateSettlement } from "@/lib/dm/settlement";
 import { SETTLEMENT_SIZES, SETTLEMENT_TERRAINS } from "@/lib/overworld/settlement";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
@@ -46,6 +47,11 @@ export function handleGenerateSettlement(campaign: Campaign, rawArguments: strin
   const location = getCurrentLocation(campaign.id);
   if (!location) {
     return { error: "The party is nowhere yet; call move_party first.", retry: true };
+  }
+  // The town a coach had reached was peopled on the road itself: six people
+  // and two shops of "The Open Road" (live session, 2027-01-02).
+  if (roadAt(campaign.id, location.id)) {
+    return { error: `They are on the way still, at ${location.name}, and nobody lives there. Nothing was recorded. Where they have reached a town, call move_party with its name first, then this.`, retry: true };
   }
   const outcome = populateSettlement(campaign, location, { size: args.size, terrain: args.terrain });
   if ("error" in outcome) {
