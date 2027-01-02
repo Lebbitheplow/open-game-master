@@ -17,7 +17,7 @@ import { useT } from "@/lib/locale";
 // rendered with headings, lists and [[links]] instead of as a block of
 // text.
 
-const chip = cn(ui.btnSmall, "px-2.5 py-1.5");
+const chip = cn(ui.btnSmall, "px-2.5 py-1.5 pointer-coarse:min-h-10");
 
 export function VisibilitySelect({
   value,

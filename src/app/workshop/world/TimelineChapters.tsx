@@ -158,7 +158,7 @@ export function ClockYearsLine({ story, world }: { story: TimelineStory; world: 
         <p className="text-sm text-stone-200">{t("Which year of the world is year {year} on the table's clock?", { year: clock.year })}</p>
         <div className="grid gap-2 @lg:grid-cols-[8rem_12rem]">
           {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the form opens because the game master just asked to tie the clock */}
-          <input className={ui.input} type="number" aria-label={t("Year in the world's calendar")} placeholder={t("Year")} value={worldYear} onChange={(change) => setWorldYear(change.target.value)} autoFocus />
+          <input className={cn(ui.input, "pk-tap")} type="number" aria-label={t("Year in the world's calendar")} placeholder={t("Year")} value={worldYear} onChange={(change) => setWorldYear(change.target.value)} autoFocus />
           <Select label={t("Calendar")} value={calendarId} onChange={setCalendarId} options={doc.calendars.map((entry) => ({ value: entry.id, label: entry.abbrev || entry.name, hint: entry.name }))} />
         </div>
         <p className="text-[11px] text-stone-500">{t("Each chapter then stands among the world's events at the year it closed in. Nothing here moves the table's clock, and you can change or untie this at any time.")}</p>
@@ -212,7 +212,7 @@ export function ChapterCard({ row, when, story, world, onOpenEvent, onOpenChapte
   return (
     <div className={cn("panel rounded-lg p-2.5", year && "border-dashed")}>
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
-        <button type="button" aria-expanded={shown} disabled={!row.summary} onClick={() => setShown(!shown)} className="min-w-0 flex-1 basis-48 text-left motion-press">
+        <button type="button" aria-expanded={shown} disabled={!row.summary} onClick={() => setShown(!shown)} className="min-w-0 flex-1 basis-48 text-left motion-press pointer-coarse:min-h-10">
           {year ? (
             <span className="block">
               <span className="font-display text-sm text-amber-200">{year.primary}</span>

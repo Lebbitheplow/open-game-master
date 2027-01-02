@@ -120,9 +120,11 @@ export function LinkEditor({
         <span className="truncate font-medium text-amber-100">{from.name}</span>
         <ArrowRight className="size-3.5 shrink-0 text-stone-500" />
         {target ? (
-          <button type="button" onClick={() => setTo("")} className="flex min-w-0 items-center gap-1.5 rounded-md px-1 hover:bg-stone-800/70 motion-press" title={t("Pick someone else")}>
+          // pk-tap: 40 px for a finger (AGENTS.md). It also sets a button's
+          // type to the panels' 12 px, so the name states its own size.
+          <button type="button" onClick={() => setTo("")} className="pk-tap flex min-w-0 items-center gap-1.5 rounded-md px-1 hover:bg-stone-800/70 motion-press" title={t("Pick someone else")}>
             <EntityAvatar entity={target} type={typeOf(doc, target)} size="size-5" />
-            <span className="truncate text-amber-100">{target.name}</span>
+            <span className="truncate text-sm text-amber-100">{target.name}</span>
           </button>
         ) : (
           <span className="text-stone-500">{t("who or what?")}</span>
@@ -155,7 +157,7 @@ export function LinkEditor({
             />
             {custom ? (
               // eslint-disable-next-line jsx-a11y/no-autofocus -- the box appears because the author just chose to write their own words
-              <input className={cn(ui.input, "text-xs motion-pop")} maxLength={past ? PAST_WORDS_MAX : 60} placeholder={t("sworn to")} aria-label={t("Your own words")} value={words} onChange={(event) => setLabel(event.target.value)} autoFocus />
+              <input className={cn(ui.input, "pk-tap text-xs motion-pop")} maxLength={past ? PAST_WORDS_MAX : 60} placeholder={t("sworn to")} aria-label={t("Your own words")} value={words} onChange={(event) => setLabel(event.target.value)} autoFocus />
             ) : null}
           </div>
           <div className="flex flex-col gap-1">
@@ -169,7 +171,7 @@ export function LinkEditor({
                   aria-checked={veracity === value}
                   title={veracityLabel(t, value)}
                   onClick={() => setVeracity(value)}
-                  className={cn(ui.btnSmall, "px-2 py-1 text-xs", veracity === value && "border-amber-500/60 bg-amber-400/10 text-amber-100")}
+                  className={cn(ui.btnSmall, "px-2 py-1 text-xs pointer-coarse:min-h-10 pointer-coarse:min-w-10", veracity === value && "border-amber-500/60 bg-amber-400/10 text-amber-100")}
                 >
                   {t(VERACITY_KEYS[value])}
                 </button>
@@ -180,7 +182,7 @@ export function LinkEditor({
           {words === "member of" ? (
             <label className="flex flex-col gap-1 motion-pop">
               <span className="eyebrow text-[10px] text-stone-500">{t("Rank or title")}</span>
-              <input className={cn(ui.input, "text-xs")} maxLength={60} placeholder={t("Second Warden")} value={rank} onChange={(event) => setRank(event.target.value)} />
+              <input className={cn(ui.input, "pk-tap text-xs")} maxLength={60} placeholder={t("Second Warden")} value={rank} onChange={(event) => setRank(event.target.value)} />
             </label>
           ) : null}
           {/* What the link does, which changes with its words and with who

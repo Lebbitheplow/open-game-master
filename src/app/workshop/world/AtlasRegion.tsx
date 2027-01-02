@@ -320,7 +320,7 @@ export function RegionReview({ region }: { region: AtlasRegion }) {
         <>
           <p>{t("Every place stays where it is on the Region, and the pins stop moving them.")}</p>
           {step.clearable ? (
-            <label className="flex items-center gap-2">
+            <label className="flex items-center gap-2 pointer-coarse:min-h-10">
               <input type="checkbox" checked={clear} onChange={(event) => setClear(event.target.checked)} data-testid="atlas-region-clear" />
               {t("Also take the picture off the Region")}
             </label>

@@ -89,7 +89,7 @@ export function AtlasCard({
     <div className="panel motion-pop flex flex-col gap-2 rounded-lg p-3" data-tour="world-atlas-card">
       <div className="flex items-center gap-2">
         <span className="eyebrow text-[10px] text-amber-400/80">{pin ? t("Pin") : t("Region")}</span>
-        <input className={cn(ui.input, "py-1 text-sm")} aria-label={t("Name")} maxLength={80} placeholder={entity?.name ?? t("A name")} value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} onBlur={() => save({})} />
+        <input className={cn(ui.input, "pk-tap py-1 text-sm")} aria-label={t("Name")} maxLength={80} placeholder={entity?.name ?? t("A name")} value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} onBlur={() => save({})} />
         <KitButton tone="iconDanger" always aria-label={t("Delete")} onClick={() => (pin ? onDeletePin(pin) : region && onDeleteRegion(region))} data-testid="atlas-card-delete">
           <Trash2 className="size-4" />
         </KitButton>
@@ -98,7 +98,7 @@ export function AtlasCard({
         </KitButton>
       </div>
       {failed ? <NotSaved onRetry={() => void save(failed)} what={t("Your words")} /> : null}
-      <label className="flex items-center gap-1.5 text-[11px] text-stone-400">
+      <label className="flex items-center gap-1.5 text-[11px] text-stone-400 pointer-coarse:min-h-10">
         <input type="checkbox" checked={Boolean((pin ?? region)?.hidden)} onChange={(event) => void save({ hidden: event.target.checked ? true : undefined })} data-testid="atlas-card-hidden" />
         {t("Hidden from the party")}
         <span className="text-stone-600">{t("(players see a map only once you show it to them)")}</span>
@@ -108,10 +108,10 @@ export function AtlasCard({
         <span className="text-[11px] text-stone-500">{t("Stands for")}</span>
         {entity ? (
           <>
-            <button type="button" onClick={() => onOpenEntry(entity.ref)} className="pk-chip motion-pop text-[11px]">
+            <button type="button" onClick={() => onOpenEntry(entity.ref)} className="pk-chip motion-pop text-[11px] pointer-coarse:min-h-10">
               <EntityAvatar entity={entity} type={typeOf(doc, entity)} size="size-4" /> {entity.name} <ExternalLink className="size-3" />
             </button>
-            <button type="button" onClick={() => save({ ref: "" })} className="text-[11px] text-stone-500 hover:text-red-300">{t("unbind")}</button>
+            <button type="button" onClick={() => save({ ref: "" })} className="text-[11px] text-stone-500 hover:text-red-300 pointer-coarse:min-h-10 pointer-coarse:min-w-10">{t("unbind")}</button>
           </>
         ) : null}
         <KitButton tone="link" onClick={() => setPicking((value) => !value)}>{entity ? t("Change", { context: "workshop.world.atlasCard.change" }) : t("Pick an entry")}</KitButton>
@@ -120,9 +120,9 @@ export function AtlasCard({
         <EntityPicker doc={doc} entities={entities} chosen={[ref]} label={t("the entry it stands for")} onPick={(picked) => { save({ ref: picked.ref, name: draft.name || picked.name }); setDraft({ ...draft, name: draft.name || picked.name }); setPicking(false); }} />
       ) : null}
       {region ? (
-        <div className="flex items-center gap-1" role="radiogroup" aria-label={t("Colour")}>
+        <div className="flex items-center gap-1 pointer-coarse:flex-wrap" role="radiogroup" aria-label={t("Colour")}>
           {REGION_COLORS.map((color) => (
-            <button key={color} type="button" role="radio" aria-checked={region.color === color} aria-label={color} onClick={() => save({ color })} className={cn("size-5 rounded-full border-2 motion-press", region.color === color ? "border-amber-100" : "border-transparent")} style={{ background: color }} />
+            <button key={color} type="button" role="radio" aria-checked={region.color === color} aria-label={color} onClick={() => save({ color })} className={cn("size-5 pointer-coarse:size-10 rounded-full border-2 motion-press", region.color === color ? "border-amber-100" : "border-transparent")} style={{ background: color }} />
           ))}
         </div>
       ) : null}
@@ -133,7 +133,7 @@ export function AtlasCard({
           {linked ? (
             <>
               <KitButton tone="small" onClick={() => onOpenMap(linked.id)}><MapIcon className="size-3.5" /> {linked.name}</KitButton>
-              <button type="button" onClick={() => save({ linkedMapId: "" })} className="text-[11px] text-stone-500 hover:text-red-300">{t("unlink")}</button>
+              <button type="button" onClick={() => save({ linkedMapId: "" })} className="text-[11px] text-stone-500 hover:text-red-300 pointer-coarse:min-h-10 pointer-coarse:min-w-10">{t("unlink")}</button>
             </>
           ) : (
             <>
@@ -153,7 +153,7 @@ export function AtlasCard({
               <KitButton tone="small" onClick={() => onOpenRealm?.(opensRealm)} data-testid="atlas-card-realm-open">
                 <Globe2 className="size-3.5" /> {t("Opens the Region map of {realm}", { realm: realm ? realmLabel(realm, t) : t("a realm that is gone") })}
               </KitButton>
-              <button type="button" onClick={() => save({ opensRealm: undefined })} className="text-[11px] text-stone-500 hover:text-red-300">{t("unlink")}</button>
+              <button type="button" onClick={() => save({ opensRealm: undefined })} className="text-[11px] text-stone-500 hover:text-red-300 pointer-coarse:min-h-10 pointer-coarse:min-w-10">{t("unlink")}</button>
             </>
           ) : (
             <Select

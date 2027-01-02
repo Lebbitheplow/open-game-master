@@ -16,6 +16,10 @@ import type { WorldApi, WorldState } from "./useWorld";
 import { TypeChip, typeOf } from "./world-ui";
 import { useT } from "@/lib/locale";
 
+// A tick box on its own: for a finger, 40 px to press round it; for a mouse
+// the label adds nothing to the row (display: contents).
+const TICK = "contents pointer-coarse:flex pointer-coarse:size-10 pointer-coarse:shrink-0 pointer-coarse:items-center pointer-coarse:justify-center";
+
 // The forge, after WorldForge's: paste notes (a session recap, a page of a
 // setting, another tool's brainstorm) and the model lists what in them
 // deserves an entry and how those things stand with each other. Nothing is
@@ -35,7 +39,6 @@ import { useT } from "@/lib/locale";
 // A long text is read a part at a time and the list grows as it goes
 // (useForge.ts). What it says about an entry the world has is offered as a
 // note, put after the entry's own words when ticked.
-
 export function ForgeView({ api, forge: reader, world, onOpen }: { api: WorldApi; forge: ForgeApi; world: WorldState; onOpen: (ref: string) => void }) {
   const t = useT();
   const { doc, entities } = world;
@@ -115,7 +118,7 @@ export function ForgeView({ api, forge: reader, world, onOpen }: { api: WorldApi
         <>
           <textarea className={cn(ui.input, "min-h-36")} placeholder={t("The warden Ivo keeps the sea wall at Gullhaven. Nobody knows he sold the sluice codes to the Grey Lantern smugglers...")} aria-label={t("Notes to forge")} maxLength={longer ? undefined : 20_000} readOnly={reading !== null} value={text} onChange={(event) => reader.setText(event.target.value)} />
           <div className="flex flex-wrap items-center gap-2">
-            <input className={cn(ui.input, "max-w-md flex-1 text-xs")} placeholder={t("Steer it (optional): only the people, say")} aria-label={t("Steer the forge")} maxLength={300} value={hint} onChange={(event) => reader.setHint(event.target.value)} />
+            <input className={cn(ui.input, "pk-tap max-w-md flex-1 text-xs")} placeholder={t("Steer it (optional): only the people, say")} aria-label={t("Steer the forge")} maxLength={300} value={hint} onChange={(event) => reader.setHint(event.target.value)} />
             <KitButton tone="primary" busy={reading !== null} disabled={busy || !text.trim() || (left > 0 && reader.full)} onClick={forge} data-tour="world-forge">
               {reading ? null : <Sparkles className="size-3.5" />} {left > 0 && !reading ? t("Read the rest") : t("Forge")}
             </KitButton>
@@ -165,10 +168,12 @@ export function ForgeView({ api, forge: reader, world, onOpen }: { api: WorldApi
             {rows.map((row, index) => (
               <li key={row.key} className={cn("panel wf-rise flex flex-col gap-1.5 rounded-lg p-2.5", !row.keep && "opacity-60")} style={{ "--i": index } as React.CSSProperties}>
                 <div className="flex flex-wrap items-center gap-2">
-                  <input type="checkbox" className="accent-amber-400" aria-label={`Keep ${row.name}`} checked={row.keep} disabled={Boolean(row.existing)} onChange={(event) => set(index, { keep: event.target.checked })} />
-                  <input className={cn(ui.input, "w-48 py-1 text-sm")} aria-label="Name" maxLength={80} value={row.name} disabled={Boolean(row.existing)} onChange={(event) => set(index, { name: event.target.value })} />
+                  <label className={cn(TICK, "pointer-coarse:-ml-2.5")}>
+                    <input type="checkbox" className="accent-amber-400" aria-label={`Keep ${row.name}`} checked={row.keep} disabled={Boolean(row.existing)} onChange={(event) => set(index, { keep: event.target.checked })} />
+                  </label>
+                  <input className={cn(ui.input, "pk-tap w-48 py-1 text-sm")} aria-label="Name" maxLength={80} value={row.name} disabled={Boolean(row.existing)} onChange={(event) => set(index, { name: event.target.value })} />
                   {row.existing ? (
-                    <button type="button" onClick={() => onOpen(row.existing)} className="pk-chip text-[11px] text-stone-400">already in the world</button>
+                    <button type="button" onClick={() => onOpen(row.existing)} className="pk-chip text-[11px] text-stone-400 pointer-coarse:min-h-10">already in the world</button>
                   ) : (
                     <div className="w-44">
                       <Select label="Type" size="sm" value={row.typeId} onChange={(typeId) => set(index, { typeId })} options={doc.types.map((type) => ({ value: type.id, label: type.name }))} />
@@ -190,7 +195,9 @@ export function ForgeView({ api, forge: reader, world, onOpen }: { api: WorldApi
               <ul className="flex flex-col gap-1">
                 {links.map((link, index) => (
                   <li key={`${link.from}-${link.to}-${link.label}`} className="wf-rise flex items-center gap-2 text-sm text-stone-300" style={{ "--i": index } as React.CSSProperties}>
-                    <input type="checkbox" className="accent-amber-400" aria-label={`Keep ${nameOf(link.from)} ${link.label} ${nameOf(link.to)}`} checked={link.keep} onChange={(event) => reader.setList((current) => current && { ...current, links: current.links.map((entry, at) => (at === index ? { ...entry, keep: event.target.checked } : entry)) })} />
+                    <label className={TICK}>
+                      <input type="checkbox" className="accent-amber-400" aria-label={`Keep ${nameOf(link.from)} ${link.label} ${nameOf(link.to)}`} checked={link.keep} onChange={(event) => reader.setList((current) => current && { ...current, links: current.links.map((entry, at) => (at === index ? { ...entry, keep: event.target.checked } : entry)) })} />
+                    </label>
                     {nameOf(link.from)} <span className="text-stone-500">{link.label}</span> {nameOf(link.to)}
                   </li>
                 ))}
@@ -205,7 +212,9 @@ export function ForgeView({ api, forge: reader, world, onOpen }: { api: WorldApi
                 {notes.map((note, index) => (
                   <li key={index} className={cn("panel wf-rise flex flex-col gap-1.5 rounded-lg p-2.5", !note.keep && "opacity-60")} style={{ "--i": index } as React.CSSProperties} data-testid="forge-note">
                     <div className="flex flex-wrap items-center gap-2">
-                      <input type="checkbox" className="accent-amber-400" aria-label={t("Keep the note on {name}", { name: note.name })} checked={note.keep} onChange={(event) => setNote(index, { keep: event.target.checked })} />
+                      <label className={cn(TICK, "pointer-coarse:-ml-2.5")}>
+                        <input type="checkbox" className="accent-amber-400" aria-label={t("Keep the note on {name}", { name: note.name })} checked={note.keep} onChange={(event) => setNote(index, { keep: event.target.checked })} />
+                      </label>
                       <button type="button" onClick={() => onOpen(note.ref)} className="pk-chip pk-tap text-xs text-stone-200">{note.name}</button>
                       {note.secret ? <span className="text-xs text-red-300">{t("Goes to its hidden truth")}</span> : null}
                     </div>
@@ -216,7 +225,7 @@ export function ForgeView({ api, forge: reader, world, onOpen }: { api: WorldApi
               </ul>
             </section>
           ) : null}
-          <label className="flex items-center gap-2 text-xs text-stone-400">
+          <label className="flex items-center gap-2 text-xs text-stone-400 pointer-coarse:min-h-10">
             <input type="checkbox" className="accent-amber-400" checked={stubTheRest} onChange={(event) => setStubTheRest(event.target.checked)} />
             Keep the unticked names in To write
           </label>

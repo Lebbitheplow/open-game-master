@@ -286,7 +286,7 @@ export function EntityPage({
     ].filter(Boolean).join("; ");
   const chip = (link: WorldLink, other: WorldEntity, reverse: boolean) => (
     <span key={`${link.id}-${reverse}`} className="motion-pop group inline-flex items-center gap-1 rounded-lg border border-stone-700/70 bg-stone-900/60 py-0.5 pl-0.5 pr-1.5 text-xs">
-      <button type="button" onClick={() => onFocus(other.ref)} className="inline-flex items-center gap-1.5 text-stone-200 hover:text-amber-100 motion-press">
+      <button type="button" onClick={() => onFocus(other.ref)} className="pk-tap inline-flex min-w-0 flex-wrap items-center gap-x-1.5 text-left text-stone-200 hover:text-amber-100 motion-press">
         <EntityAvatar entity={other} type={typeOf(doc, other)} size="size-5" />
         {other.name}
         {link.rank ? <span className="text-stone-500">({link.rank})</span> : null}
@@ -299,10 +299,10 @@ export function EntityPage({
       {link.oneway ? <span className="text-[10px] text-stone-500" title={t("One way: how {name} sees it, not returned", { name: "" })}>{t("one way")}</span> : null}
       {!reverse ? (
         <>
-          <button type="button" aria-label={t("Edit the link to {name}", { name: other.name })} onClick={() => setLinking(link)} className="reveal-on-hover text-stone-500 hover:text-amber-200 motion-nudge">
+          <button type="button" aria-label={t("Edit the link to {name}", { name: other.name })} onClick={() => setLinking(link)} className="pk-tap reveal-on-hover inline-flex items-center justify-center text-stone-500 hover:text-amber-200 motion-nudge">
             <Pencil className="size-3" />
           </button>
-          <button type="button" aria-label={t("Remove the link to {name}", { name: other.name })} onClick={() => saveLinks(doc.links.filter((entry) => entry.id !== link.id))} className="reveal-on-hover text-stone-500 hover:text-red-300 motion-nudge">
+          <button type="button" aria-label={t("Remove the link to {name}", { name: other.name })} onClick={() => saveLinks(doc.links.filter((entry) => entry.id !== link.id))} className="pk-tap reveal-on-hover inline-flex items-center justify-center text-stone-500 hover:text-red-300 motion-nudge">
             <X className="size-3" />
           </button>
         </>
@@ -335,7 +335,7 @@ export function EntityPage({
   return (
     <article className="flex flex-col gap-4 animate-fade-up" data-tour="world-entry">
       <header className="flex flex-wrap items-start gap-3">
-        <button type="button" onClick={onBack} className="@2xl:hidden" aria-label={t("Back to the list")}>
+        <button type="button" onClick={onBack} className="tap-reach @2xl:hidden" aria-label={t("Back to the list")}>
           <ArrowLeft className="size-5 text-stone-400" />
         </button>
         <span key={entity.portrait} className="motion-pop">

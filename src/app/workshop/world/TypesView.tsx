@@ -59,7 +59,7 @@ export function TypesView({ api, world }: { api: WorldApi; world: WorldState }) 
             </li>
           ) : (
             <li key={type.id} className="panel wf-rise flex flex-col gap-1.5 rounded-lg p-3" style={{ "--i": index, borderColor: tint(type.color, 0.35) } as React.CSSProperties}>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 pointer-coarse:flex-wrap">
                 <span className="size-3 rounded-full" style={{ background: type.color }} />
                 <span className="font-display text-sm" style={{ color: type.color }}>{t(type.name)}</span>
                 <span className="text-[11px] text-stone-500">{t(SHELF_LABELS[type.shelf])}{type.shelf === "lore" ? `, ${t(LORE_CATEGORY_LABELS[type.loreCategory])}` : type.god ? `, ${t("gods characters can worship")}` : ""}, {tp("{count} entry", "{count} entries", { count: used(type) })}</span>
@@ -123,10 +123,10 @@ function TypeForm({ type, isNew, onSave, onCancel }: { type: WorldType; isNew: b
       ) : null}
       <div className="grid gap-2 @lg:grid-cols-[1fr_auto]">
         {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the form opens because the author just asked to add or edit a type */}
-        <input className={ui.input} placeholder={t("Deity, Ship, Noble House")} aria-label={t("Type name")} maxLength={40} value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} autoFocus />
-        <div className="flex items-center gap-1" role="radiogroup" aria-label={t("Colour")}>
+        <input className={cn(ui.input, "pk-tap")} placeholder={t("Deity, Ship, Noble House")} aria-label={t("Type name")} maxLength={40} value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} autoFocus />
+        <div className="flex items-center gap-1 pointer-coarse:flex-wrap" role="radiogroup" aria-label={t("Colour")}>
           {TYPE_COLORS.map((color) => (
-            <button key={color} type="button" role="radio" aria-checked={draft.color === color} aria-label={color} onClick={() => setDraft({ ...draft, color })} className={cn("size-5 rounded-full border-2 motion-press", draft.color === color ? "border-amber-100" : "border-transparent")} style={{ background: color }} />
+            <button key={color} type="button" role="radio" aria-checked={draft.color === color} aria-label={color} onClick={() => setDraft({ ...draft, color })} className={cn("size-5 pointer-coarse:size-10 rounded-full border-2 motion-press", draft.color === color ? "border-amber-100" : "border-transparent")} style={{ background: color }} />
           ))}
         </div>
       </div>
@@ -134,7 +134,7 @@ function TypeForm({ type, isNew, onSave, onCancel }: { type: WorldType; isNew: b
         <span className="eyebrow text-[10px] text-stone-500">{t("Lives in")}</span>
         {isNew ? (
           SHELVES.map((shelf) => (
-            <button key={shelf} type="button" onClick={() => setDraft({ ...draft, shelf })} className={cn(ui.btnSmall, "px-2 py-1 text-xs", draft.shelf === shelf && "border-amber-500/60 bg-amber-400/10 text-amber-100")}>
+            <button key={shelf} type="button" onClick={() => setDraft({ ...draft, shelf })} className={cn(ui.btnSmall, "px-2 py-1 text-xs pointer-coarse:min-h-10 pointer-coarse:min-w-10", draft.shelf === shelf && "border-amber-500/60 bg-amber-400/10 text-amber-100")}>
               {t(SHELF_LABELS[shelf])}
             </button>
           ))
@@ -161,14 +161,14 @@ function TypeForm({ type, isNew, onSave, onCancel }: { type: WorldType; isNew: b
         <span className="eyebrow text-[10px] text-stone-500">{t("Fields")}</span>
         {draft.fields.map((field) => (
           <div key={field.id} className="motion-pop grid items-center gap-1.5 @lg:grid-cols-[1fr_9rem_auto_auto_auto]">
-            <input className={cn(ui.input, "py-1 text-xs")} placeholder={t("Field name")} aria-label={t("Field name")} maxLength={60} value={field.name} onChange={(event) => setField(field.id, { name: event.target.value })} />
+            <input className={cn(ui.input, "pk-tap py-1 text-xs")} placeholder={t("Field name")} aria-label={t("Field name")} maxLength={60} value={field.name} onChange={(event) => setField(field.id, { name: event.target.value })} />
             <Select label={t("Kind")} size="sm" value={field.kind} onChange={(kind) => setField(field.id, { kind, role: kind === "year" ? field.role : "" })} options={FIELD_KINDS.map((kind) => ({ value: kind, label: t(FIELD_KIND_LABELS[kind]) }))} />
             {field.kind === "year" ? (
               <Select label={t("Marks")} size="sm" value={field.role || "none"} onChange={(role) => setField(field.id, { role: role === "none" ? "" : role })} options={[{ value: "none", label: t("No role") }, { value: "birth", label: t("Birth") }, { value: "death", label: t("Death") }]} />
             ) : (
               <span />
             )}
-            <label className="flex items-center gap-1 text-[11px] text-stone-400" title={t("Never shown outside the GM's own view")}>
+            <label className="flex items-center gap-1 text-[11px] text-stone-400 pointer-coarse:min-h-10" title={t("Never shown outside the GM's own view")}>
               <input type="checkbox" checked={field.authorOnly} onChange={(event) => setField(field.id, { authorOnly: event.target.checked })} className="accent-red-400" />
               {t("Author only")}
             </label>
@@ -177,7 +177,7 @@ function TypeForm({ type, isNew, onSave, onCancel }: { type: WorldType; isNew: b
             </KitButton>
             {field.kind === "select" ? (
               <input
-                className={cn(ui.input, "py-1 text-xs @lg:col-span-5")}
+                className={cn(ui.input, "pk-tap py-1 text-xs @lg:col-span-5")}
                 placeholder={t("The choices, separated by commas")}
                 aria-label={t("{name} choices", { name: field.name })}
                 value={field.options.join(", ")}

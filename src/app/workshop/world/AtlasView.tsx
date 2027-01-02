@@ -175,7 +175,7 @@ export function AtlasView({
     making ? (
       <form className="panel motion-pop flex flex-col gap-2 rounded-lg p-3" onSubmit={(event) => { event.preventDefault(); void makeMap(parentPin); }}>
         {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the form opens because the author just asked for a new map */}
-        <input className={ui.input} placeholder={parentPin ? t("Inside {name}", { name: parentPin.name || t("this pin") }) : t("The Saltmarch")} aria-label={t("Map name")} maxLength={80} value={making.name} onChange={(event) => setMaking({ ...making, name: event.target.value })} autoFocus />
+        <input className={cn(ui.input, "pk-tap")} placeholder={parentPin ? t("Inside {name}", { name: parentPin.name || t("this pin") }) : t("The Saltmarch")} aria-label={t("Map name")} maxLength={80} value={making.name} onChange={(event) => setMaking({ ...making, name: event.target.value })} autoFocus />
         <LoreImageField imagePath={making.image} onChange={(image) => setMaking({ ...making, image })} />
         {makeFailed ? <NotSaved onRetry={() => void makeMap(parentPin)} what={t("The name and picture")} /> : null}
         <div className="flex justify-end gap-1.5">
@@ -213,7 +213,7 @@ export function AtlasView({
       <aside className="flex flex-col gap-1" aria-label={t("Maps")}>
         <span className="eyebrow text-[10px] text-stone-500">{t("Maps")}</span>
         {mapTree(doc.maps, doc.pins).map(({ map: entry, depth }) => (
-          <button key={entry.id} type="button" onClick={() => { setMapId(entry.id); setSelected(null); setDrawing([]); }} className={cn("flex items-center gap-1.5 rounded-md px-1.5 py-1 text-left text-xs motion-press", entry.id === atlas.id ? "bg-amber-400/10 text-amber-100" : "text-stone-400 hover:text-stone-200")} style={{ paddingLeft: `${0.375 + depth * 0.75}rem` }}>
+          <button key={entry.id} type="button" onClick={() => { setMapId(entry.id); setSelected(null); setDrawing([]); }} className={cn("flex items-center gap-1.5 rounded-md px-1.5 py-1 text-left text-xs motion-press pointer-coarse:min-h-10", entry.id === atlas.id ? "bg-amber-400/10 text-amber-100" : "text-stone-400 hover:text-stone-200")} style={{ paddingLeft: `${0.375 + depth * 0.75}rem` }}>
             <MapIcon className="size-3.5 shrink-0" /> {entry.name}
             {entry.role === "region" ? (
               <Globe2
@@ -232,13 +232,13 @@ export function AtlasView({
             {trail.map((entry, index) => (
               <span key={entry.id} className="flex items-center gap-1">
                 {index ? <ChevronRight className="size-3.5 text-stone-600" /> : null}
-                <button type="button" onClick={() => setMapId(entry.id)} className={cn("motion-press", entry.id === atlas.id ? "text-amber-100" : "text-stone-400 hover:text-stone-200")}>{entry.name}</button>
+                <button type="button" onClick={() => setMapId(entry.id)} className={cn("motion-press pointer-coarse:min-h-10", entry.id === atlas.id ? "text-amber-100" : "text-stone-400 hover:text-stone-200")}>{entry.name}</button>
               </span>
             ))}
           </nav>
-          <div className="ml-auto flex gap-1" role="radiogroup" aria-label={t("What a click does")}>
+          <div className="ml-auto flex flex-wrap justify-end gap-1" role="radiogroup" aria-label={t("What a click does")}>
             {([["look", MousePointer2, t("Look", { context: "atlas.mode.look" })], ["pin", MapPin, t("Place a pin")], ["region", Hexagon, t("Draw a region")]] as const).map(([value, Icon, label]) => (
-              <button key={value} type="button" role="radio" aria-checked={mode === value} onClick={() => { setMode(value); setDrawing([]); }} className={cn(ui.btnSmall, "px-2 py-1 text-xs", mode === value && "border-amber-500/60 bg-amber-400/10 text-amber-100")}>
+              <button key={value} type="button" role="radio" aria-checked={mode === value} onClick={() => { setMode(value); setDrawing([]); }} className={cn(ui.btnSmall, "px-2 py-1 text-xs pointer-coarse:min-h-10 pointer-coarse:min-w-10", mode === value && "border-amber-500/60 bg-amber-400/10 text-amber-100")}>
                 <Icon className="size-3.5" /> {label}
               </button>
             ))}
@@ -251,18 +251,18 @@ export function AtlasView({
           </div>
         </div>
         {mode === "region" ? (
-          <p className="motion-pop text-xs text-stone-400">
-            Click the map to set each corner. {drawing.length >= 3 ? <button type="button" onClick={() => void finishRegion()} className="text-amber-200 underline underline-offset-2">Close the shape ({drawing.length} corners)</button> : `${3 - drawing.length} more to make a shape.`}{" "}
+          <p className="tap-row motion-pop text-xs text-stone-400">
+            Click the map to set each corner. {drawing.length >= 3 ? <button type="button" onClick={() => void finishRegion()} className="tap-reach text-amber-200 underline underline-offset-2">Close the shape ({drawing.length} corners)</button> : `${3 - drawing.length} more to make a shape.`}{" "}
             Or{" "}
-            <button type="button" onClick={() => void finishRegion([{ x: 0.4, y: 0.4 }, { x: 0.6, y: 0.4 }, { x: 0.5, y: 0.6 }])} className="text-amber-200 underline underline-offset-2" data-testid="atlas-region-by-numbers">
+            <button type="button" onClick={() => void finishRegion([{ x: 0.4, y: 0.4 }, { x: 0.6, y: 0.4 }, { x: 0.5, y: 0.6 }])} className="tap-reach text-amber-200 underline underline-offset-2" data-testid="atlas-region-by-numbers">
               start with three corners in the middle
             </button>{" "}
             and type where each goes.
           </p>
         ) : mode === "pin" ? (
-          <p className="motion-pop text-xs text-stone-400">
+          <p className="tap-row motion-pop text-xs text-stone-400">
             Click where the pin goes. Or{" "}
-            <button type="button" onClick={() => addPin({ x: 0.5, y: 0.5 })} className="text-amber-200 underline underline-offset-2" data-testid="atlas-pin-in-middle">
+            <button type="button" onClick={() => addPin({ x: 0.5, y: 0.5 })} className="tap-reach text-amber-200 underline underline-offset-2" data-testid="atlas-pin-in-middle">
               add one in the middle
             </button>{" "}
             and move it with the arrow keys or by numbers.
@@ -414,7 +414,7 @@ function InsidePlace({ place, onOpen, onOpenPrep }: { place: WorldEntity; onOpen
     <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-stone-700/60 px-2 py-1.5 text-xs text-stone-300" data-testid="atlas-inside-place">
       <span>
         {t("Inside")}{" "}
-        <button type="button" onClick={() => onOpen(place.ref)} className="text-amber-200 underline underline-offset-2">
+        <button type="button" onClick={() => onOpen(place.ref)} className="pointer-coarse:min-h-10 text-amber-200 underline underline-offset-2">
           {place.name}
         </button>
         .

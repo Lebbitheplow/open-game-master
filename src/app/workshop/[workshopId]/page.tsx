@@ -336,7 +336,9 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
     <WorkshopShareProvider value={share}>
     {/* Every picker in a shared workshop reads its shelf, the owner's (src/lib/content-scope.tsx). */}
     <ContentScopeProvider workshopId={shared ? workshop.id : null}>
-    <main className="mx-auto w-full max-w-5xl flex-1 p-4 sm:p-6">
+    {/* The server's QR button floats in the corner (ServerAddressButton.tsx):
+        on a phone the last control of a page can be scrolled up clear of it. */}
+    <main className="mx-auto w-full max-w-5xl flex-1 p-4 max-sm:pb-20 sm:p-6">
       {system ? null : (
         <WorkshopHeader
           workshop={workshop}

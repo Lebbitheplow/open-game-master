@@ -99,7 +99,7 @@ export function EntityPicker({
       <label className="relative block">
         <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-stone-500" />
         <input
-          className={cn(ui.input, "pl-8 text-xs")}
+          className={cn(ui.input, "pk-tap pl-8 text-xs")}
           placeholder={t("Find {label}", { label })}
           aria-label={t("Find {label}", { label })}
           value={query}
@@ -122,13 +122,16 @@ export function EntityPicker({
                 role="option"
                 aria-selected={chosen.includes(entity.ref)}
                 onClick={() => onPick(entity)}
+                // pk-tap: a row is 32 px for a mouse and 40 for a finger
+                // (AGENTS.md). It also sets a button's type to the panels'
+                // 12 px, so the name below states its own size.
                 className={cn(
-                  "flex w-full items-center gap-2 rounded-md px-1.5 py-1 text-left text-sm text-stone-300 hover:bg-stone-800/70 hover:text-amber-100 motion-press",
+                  "pk-tap flex w-full items-center gap-2 rounded-md px-1.5 py-1 text-left text-sm text-stone-300 hover:bg-stone-800/70 hover:text-amber-100 motion-press",
                   chosen.includes(entity.ref) && "bg-amber-400/10 text-amber-100",
                 )}
               >
                 <EntityAvatar entity={entity} type={type} size="size-6" />
-                <span className="truncate">{entity.name}</span>
+                <span className="truncate text-sm">{entity.name}</span>
               </button>
             ))}
           </div>

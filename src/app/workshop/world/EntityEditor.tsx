@@ -271,11 +271,11 @@ export function EntityEditor({
         </div>
       ) : null}
       <div className="grid gap-3 @lg:grid-cols-2">
-        {field(t("Name"), <input className={ui.input} maxLength={80} value={draft.name} onChange={(event) => set("name", event.target.value)} required />)}
+        {field(t("Name"), <input className={cn(ui.input, "pk-tap")} maxLength={80} value={draft.name} onChange={(event) => set("name", event.target.value)} required />)}
         {offersSay
           ? field(
               t(SAY_LABEL),
-              <input className={ui.input} maxLength={SAY_MAX} placeholder={t("shoo-LAN")} value={draft.say} onChange={(event) => set("say", event.target.value)} data-testid="entry-say-input" />,
+              <input className={cn(ui.input, "pk-tap")} maxLength={SAY_MAX} placeholder={t("shoo-LAN")} value={draft.say} onChange={(event) => set("say", event.target.value)} data-testid="entry-say-input" />,
               t("Optional. Shown small under the name on the entry's own page, and told to the GM for when someone asks."),
             )
           : null}
@@ -302,7 +302,7 @@ export function EntityEditor({
           t("Canon"),
           <div className="flex flex-wrap gap-1" role="radiogroup" aria-label={t("Canon")}>
             {CANON_STATES.map((state) => (
-              <button key={state} type="button" role="radio" aria-checked={draft.canon === state} onClick={() => set("canon", state)} className={cn(ui.btnSmall, "px-2 py-1 text-xs", draft.canon === state && "border-amber-500/60 bg-amber-400/10 text-amber-100")}>
+              <button key={state} type="button" role="radio" aria-checked={draft.canon === state} onClick={() => set("canon", state)} className={cn(ui.btnSmall, "px-2 py-1 text-xs pointer-coarse:min-h-10 pointer-coarse:min-w-10", draft.canon === state && "border-amber-500/60 bg-amber-400/10 text-amber-100")}>
                 {t(CANON_KEYS[state])}
               </button>
             ))}
@@ -318,7 +318,7 @@ export function EntityEditor({
       {shortRow
         ? field(
             entity.shelf === "npc" ? t("In one line (what the table sees in the Cast)") : t("In one line (the faction's blurb)"),
-            <input className={ui.input} maxLength={LINE_LIMIT[entity.shelf as "npc" | "faction"]} value={draft.tagline} onChange={(event) => set("tagline", event.target.value)} />,
+            <input className={cn(ui.input, "pk-tap")} maxLength={LINE_LIMIT[entity.shelf as "npc" | "faction"]} value={draft.tagline} onChange={(event) => set("tagline", event.target.value)} />,
           )
         : field(
             entity.shelf === "location" ? t("On arrival (what the GM reads when the party arrives)") : t("The entry"),
@@ -363,14 +363,14 @@ export function EntityEditor({
           <KitButton tone="small" busy={drafting} disabled={drafting} onClick={draftIt} data-tour="world-draft">
             {drafting ? null : <Sparkles className="size-3.5" />} {drafting ? t("Drafting") : t("Draft it")}
           </KitButton>
-          <input className={cn(ui.input, "max-w-sm flex-1 py-1 text-xs")} placeholder={t("Steer it (optional): grim, low magic, say")} aria-label={t("Steer the outline")} maxLength={300} value={draftHint} onChange={(event) => setDraftHint(event.target.value)} />
+          <input className={cn(ui.input, "pk-tap max-w-sm flex-1 py-1 text-xs")} placeholder={t("Steer it (optional): grim, low magic, say")} aria-label={t("Steer the outline")} maxLength={300} value={draftHint} onChange={(event) => setDraftHint(event.target.value)} />
           <span className="text-[11px] text-stone-500">{t("Fills the text above; nothing is kept until Save.")}</span>
         </div>
       ) : null}
 
       <div className="grid gap-3 @lg:grid-cols-2">
-        {field(t("Also called"), <input className={ui.input} placeholder={t("another name, a title")} value={draft.aliases} onChange={(event) => set("aliases", event.target.value)} />, t("Separated by commas."))}
-        {field(t("Tags"), <input className={ui.input} placeholder={t("harbour, smugglers")} value={draft.tags} onChange={(event) => set("tags", event.target.value)} />, t("Separated by commas."))}
+        {field(t("Also called"), <input className={cn(ui.input, "pk-tap")} placeholder={t("another name, a title")} value={draft.aliases} onChange={(event) => set("aliases", event.target.value)} />, t("Separated by commas."))}
+        {field(t("Tags"), <input className={cn(ui.input, "pk-tap")} placeholder={t("harbour, smugglers")} value={draft.tags} onChange={(event) => set("tags", event.target.value)} />, t("Separated by commas."))}
       </div>
 
       {chosenType.fields.length ? (
@@ -438,7 +438,7 @@ function FieldInput({ def, doc, value, onChange }: { def: FieldDef; doc: WorldDo
         {label}
         <div className="flex gap-1.5">
           <input
-            className={cn(ui.input, "w-24")}
+            className={cn(ui.input, "pk-tap w-24")}
             type="number"
             aria-label={`${def.name}, year`}
             value={year.yearNum ?? ""}
@@ -457,7 +457,7 @@ function FieldInput({ def, doc, value, onChange }: { def: FieldDef; doc: WorldDo
     <label className="flex flex-col gap-1">
       {label}
       <input
-        className={ui.input}
+        className={cn(ui.input, "pk-tap")}
         type={def.kind === "number" ? "number" : "text"}
         maxLength={400}
         value={value === undefined ? "" : String(value)}
