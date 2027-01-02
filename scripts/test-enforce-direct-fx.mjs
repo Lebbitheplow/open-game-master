@@ -7,7 +7,7 @@ import { caster, FIGHTER } from "./lib/enforce-spell-kit.mjs";
 import { castOnOwnTurn, fightDummies, layMap } from "./lib/enforce-spells.mjs";
 
 const { subscribe, listEventsSince } = await import("../src/lib/events.ts");
-const { getTokenByRef, setTokenHidden } = await import("../src/lib/db/battle-maps.ts");
+const { getTokenByRef, moveToken, setTokenHidden } = await import("../src/lib/db/battle-maps.ts");
 const { boardFx } = await import("../src/lib/addons/board-bridge.ts");
 const { tableFx } = await import("../src/lib/battlemap/tv-projection.ts");
 const { planAttackFx } = await import("../src/lib/battlemap/fx-plan.ts");
@@ -46,7 +46,7 @@ async function fight(check, options = {}) {
   const anonymous = listen(world);
   const streams = new AbortController();
   try {
-    await check({ world, mage, guest, enemy, other, token, streams, gm: gm.effects, owner: owner.effects, player: player.effects });
+    await check({ world, mage, guest, enemy, other, token, streams, gm: gm.effects, owner: owner.effects, player: player.effects, anonymous: anonymous.effects });
     assert.equal(anonymous.effects.some((effect) => effect.spell), false);
     assert.equal(listEventsSince(world.campaignId, 0).some((event) => event.type === "fx"), false);
     const rejoined = listen(world, guest.userId);
@@ -188,5 +188,84 @@ for (const options of [{ hideCaster: true }, { hideTarget: true }, { guestX: 18 
       if (options.guestX) assert.equal(only(gm, "spell").spell, "Magic Missile");
     }, options));
 }
+
+// A walk is committed before its reactions are resolved. The swing belongs
+// on the last square inside the enemy's reach, even if the walker survives.
+async function leaveReach(world, mage, token, faces) {
+  moveToken(token(mage).id, 5, 3, 0);
+  world.signIn({ id: mage.userId });
+  world.dice(...faces);
+  const { POST } = await world.route("campaigns/[campaignId]/battle-map/move");
+  const response = await POST(new Request("about:blank", {
+    method: "POST", body: JSON.stringify({ x: 4, y: 3 }),
+  }), { params: Promise.resolve({ campaignId: world.campaignId }) });
+  const result = await response.json();
+  assert.equal(response.status, 200, JSON.stringify(result));
+  assert.equal(result.opportunityAttacks?.length, 1);
+}
+
+await test("leaving reach shows the one blow on the step it struck, without spending the walker's turn", () =>
+  fight(async ({ world, mage, guest, enemy, token, streams, anonymous }) => {
+    const host = await stream(world, world.owner, streams.signal);
+    const walker = await stream(world, { id: mage.userId }, streams.signal);
+    const guestView = await stream(world, { id: guest.userId }, streams.signal);
+    const before = world.encounter();
+    const hp = world.sheet(mage.id).currentHp;
+    await leaveReach(world, mage, token, [18, 6]);
+    streams.abort();
+    assert.equal(world.sheet(mage.id).currentHp, hp - 8);
+    assert.equal(token(mage).x, 4);
+    assert.equal(token(mage).movedThisRound, 1);
+    assert.equal(world.encounter().turnIndex, before.turnIndex);
+    assert.deepEqual(world.encounter().reactionsUsed, [enemy.id]);
+    assert.equal(anonymous.some((fx) => fx.kind === "attack"), false);
+    const blow = only(await host(), "attack");
+    for (const feed of [walker, guestView]) {
+      const view = only(await feed(), "attack");
+      assert.equal(view.id, blow.id);
+      assert.equal(view.amount, 8);
+    }
+    assert.equal(blow.fromTokenId, token(enemy).id);
+    assert.equal(blow.toTokenId, token(mage).id);
+    assert.deepEqual(blow.from, { x: 6, y: 3 });
+    assert.deepEqual(blow.to, { x: 5, y: 3 });
+    assert.equal(blow.outcome, "hit");
+    assert.equal(blow.amount, 8);
+    assert.equal(blow.spell, undefined);
+  }));
+
+await test("an opportunity attack that drops the walker stops and shows it where the reach ends", () =>
+  fight(async ({ world, mage, token, gm, owner, player }) => {
+    world.patch(mage.id, { currentHp: 4 });
+    await leaveReach(world, mage, token, [20, 6, 6]);
+    assert.equal(world.sheet(mage.id).currentHp, 0);
+    assert.equal(token(mage).x, 5);
+    for (const seat of [gm, owner, player]) {
+      const fx = only(seat, "attack");
+      assert.equal(fx.outcome, "crit");
+      assert.equal(fx.amount, 14);
+      assert.deepEqual(fx.to, { x: 5, y: 3 });
+    }
+  }));
+
+await test("an opportunity miss has no damage and gives nothing away behind a wall", () =>
+  fight(async ({ world, mage, token, gm, owner, player }) => {
+    const hp = world.sheet(mage.id).currentHp;
+    await leaveReach(world, mage, token, [2]);
+    assert.equal(world.sheet(mage.id).currentHp, hp);
+    for (const seat of [gm, owner]) {
+      const fx = only(seat, "attack");
+      assert.equal(fx.outcome, "miss");
+      assert.equal(fx.amount, undefined);
+    }
+    assert.equal(player.some((fx) => fx.kind === "attack"), false);
+  }, { guestX: 18 }));
+
+await test("a GM-hidden reactor stays off player streams and the table display", () =>
+  fight(async ({ world, mage, token, gm, owner, player }) => {
+    await leaveReach(world, mage, token, [18, 6]);
+    for (const seat of [owner, player]) assert.equal(seat.some((fx) => fx.kind === "attack"), false);
+    assert.deepEqual(tableFx([only(gm, "attack")]), []);
+  }, { hideTarget: true }));
 
 finish();

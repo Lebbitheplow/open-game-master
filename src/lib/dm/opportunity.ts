@@ -20,6 +20,9 @@ import { getSheetById, listSheets, patchSheet } from "@/lib/db/sheets";
 import { recordRoll } from "@/lib/dm/roll-record";
 import { actionParts, actionUsed, sheetTarget } from "@/lib/roll-parts";
 import { enemyFootprint, type Footprint } from "@/lib/battlemap/footprint";
+import { planAttackFx } from "@/lib/battlemap/fx-plan";
+import { publishFx } from "@/lib/dm/fx";
+import { captureOpportunityFx } from "@/lib/dm/resolved-area-fx";
 import { characterFootprint } from "@/lib/dm/board-reach";
 
 import { d20Expression, rollExpression, type Advantage } from "@/lib/dice";
@@ -386,8 +389,15 @@ export function resolveOpportunityAttacks(
       notes.push(`${shownName(encounter.id, enemy.id, enemy.displayName)} takes an opportunity attack as ${sheet.name} pulls away: ${decoy}.`);
       continue;
     }
+    const pair = hitRoll.visibility === "public" ? captureOpportunityFx(campaign, enemy.id, sheet.id, leftFrom) : undefined;
+    const show = (hit: boolean, crit = false, damage?: number) => {
+      if (!pair) return;
+      const fx = planAttackFx({ ...pair, hit, crit, fumble: hitOutcome.crit === "nat1", damage, damageType: attack.type });
+      if (fx) publishFx(campaign.id, { ...fx, ...pair });
+    };
     const adjudicated = adjudicateHit(hitOutcome.total, hitOutcome.crit, targetAc);
     if (!adjudicated.hit) {
+      show(false);
       cards.set(notes.length, strikeCards([hitRoll.id]));
       notes.push(
         `${shownName(encounter.id, enemy.id, enemy.displayName)} takes an opportunity attack as ${sheet.name} pulls away and misses (${hitOutcome.total} vs AC ${targetAc}).`,
@@ -420,6 +430,7 @@ export function resolveOpportunityAttacks(
     const struck = getSheetById(sheet.id) ?? sheet;
     const acNow = met ? acWithEffects(campaign.id, struck, enemy) + cover : targetAc;
     if (met && !met.hit) {
+      show(false);
       cards.set(notes.length, strikeCards([hitRoll.id]));
       notes.push(`${shownName(encounter.id, enemy.id, enemy.displayName)} takes an opportunity attack as ${sheet.name} pulls away, and ${met.told.map((entry) => `${entry.by}'s ${entry.reaction}`).join(" and ")} turns it aside (${hitOutcome.total} to hit).`);
       continue;
@@ -509,6 +520,8 @@ export function resolveOpportunityAttacks(
       const answered = measureRetort(enemy.id, () => spellRetort(campaign, turn, enemy, sheet.id, true, reach <= 1, hitSheets, hitSheetsById, sheet.tempHp ?? 0, waits), (out) => out.by, (out) => out.shares);
       return { landed: applied, onHit: rider, answered, psychicBack, laid, waits };
     }, onTurn);
+    const dealt = typeof landed.damageApplied === "number" ? landed.damageApplied : rolled;
+    show(true, crit, damageRoll.visibility === "public" ? dealt : undefined);
     const updated = getSheetById(sheet.id);
     // A critical's normal figure, for Sentinel at Death's Door (last-hit.ts).
     const normalRoll = crit
