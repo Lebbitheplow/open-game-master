@@ -4173,6 +4173,7 @@
     "Show hand": "Mostrar mano",
     "{dice} {onHit}": "{dice} {onHit}",
     "Beam connected: free at its target. Others: new casting, beam ends.": "Haz conectado: gratis sobre su objetivo. Otros: nuevo lanzamiento, el haz termina.",
+    "The marked creature is down: the mark moves to another for a bonus action.": "La criatura marcada ha caído: la marca pasa a otra con una acción adicional.",
     "Out of {ring}, with no slot. It takes turns to cast: this begins it and holds your action each turn.": "Desde {ring}, sin espacio de conjuro. Se tarda varios turnos en lanzarlo: este lo empieza y retiene tu acción cada turno.",
     "Out of {ring}, with no slot.": "Desde {ring}, sin espacio de conjuro.",
     "No slot": "Sin espacio",

@@ -4210,6 +4210,7 @@
     "Show hand": "显示手牌",
     "{dice} {onHit}": "{dice} {onHit}",
     "Beam connected: free at its target. Others: new casting, beam ends.": "光束已接上：对其目标免费。其他情况：重新施放，光束结束。",
+    "The marked creature is down: the mark moves to another for a bonus action.": "被标记的生物已倒下：用一个附赠动作即可将标记转移给另一生物。",
     "Out of {ring}, with no slot. It takes turns to cast: this begins it and holds your action each turn.": "没有{ring}，也没有法术位。它需要多个回合施放：这会开始施法，并每回合占用你的动作。",
     "Out of {ring}, with no slot.": "没有{ring}，也没有法术位。",
     "No slot": "无法术位",

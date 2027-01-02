@@ -31,6 +31,7 @@ import { attackSummary } from "@/lib/srd/creature-attacks";
 import { speedWords } from "@/lib/srd/srd-creatures";
 import { findFormFor, formDefenses, formsOf, shapedAbilities, shapedForm, shapeOffer, shapeProblem, shapeRuleFor } from "@/lib/srd/shape-rules";
 import { conditionEffectsFor } from "@/lib/srd/condition-effects";
+import { conditionMarksCreature } from "@/lib/srd/condition-effect-queries";
 import { applyDmMutation, castBarred } from "@/lib/dm/mutations";
 import { resolveTargetFoe } from "@/lib/dm/sheet-foe";
 import { unknownCombatantRef } from "@/lib/dm/combatant";
@@ -63,6 +64,7 @@ import { unwillingResist } from "@/lib/dm/hostile-buffs";
 import { badArguments, holdingHint, invalidArguments, noneNamed, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { heldByCompanion } from "@/lib/dm/companion-question";
 import { zoneArgsSchema, zonePlacement } from "@/lib/dm/zone-args";
+import { moveMarkByCast } from "@/lib/dm/mark-move";
 import { textKey } from "@/lib/language/text-logic";
 import { isNamed, nameChoice } from "@/lib/srd/feature-names";
 import { castsSpells } from "@/lib/srd";
@@ -78,10 +80,8 @@ const VARIANT_TEMP_HP: Record<string, string> = {
   "enhance ability (bear's endurance)": "2d6",
 };
 
-// Spells that mark one creature: the extra die rides only against it.
 // More than any table seats.
 const ANY_NUMBER = 99;
-const MARKS = new Set(["hunter's mark", "hexing"]);
 
 const castBuffSchema = z.object({
   characterId: z.string(),
@@ -220,6 +220,14 @@ export function handleCastBuff(
       characterId: sheet.id, spell: spellFacts.name, ...(args.level ? { level: args.level } : {}), ...(args.ritual ? { ritual: true } : {}), reason: (args.reason ?? "").slice(0, 200), ...placementArgs(args),
     }), sheets, sheetsById).result;
   }
+  // A mark whose creature has fallen moves to the one named here, with no slot
+  // (mark-move.ts): asked before the slots are, which may all be spent.
+  const markedNow = args.targetEnemyId && conditionMarksCreature(resolvedMech?.mech.buff?.condition) ? getActiveEncounter(campaign.id) : null;
+  const newQuarry = markedNow && args.targetEnemyId ? resolveTargetFoe(campaign.id, markedNow, args.targetEnemyId) : null;
+  const markMoved = newQuarry?.status === "alive" && resolvedMech ? moveMarkByCast(campaign.id, sheet, resolvedMech.name, args.level, newQuarry) : null;
+  if (markMoved) {
+    return markMoved;
+  }
   // The reason goes to the check too: a travel spell reads its plane there
   // (Plane Shift attunes a bare rod to the plane it names), and without it a
   // live table's three casts naming the Plane of Fire were asked which plane.
@@ -323,7 +331,7 @@ export function handleCastBuff(
   // Only a mark (Hunter's Mark, Hex) names an enemy here, or a creature on
   // the caster's side (cast-buff-allies.ts); any other buff given an enemy
   // would land on the caster instead, so it is refused unspent.
-  const marking = MARKS.has(resolvedMech.mech.buff?.condition ?? "");
+  const marking = conditionMarksCreature(resolvedMech.mech.buff?.condition);
   // A spell that makes something which strikes as it is cast (Spiritual
   // Weapon, Arcane Sword: `withActivation`) names the creature it strikes
   // here, and the strike is made with the casting below. Arc run F189: the
@@ -388,10 +396,10 @@ export function handleCastBuff(
   // A marking spell names its quarry among the enemies.
   const encounterNow = getActiveEncounter(campaign.id);
   const quarry =
-    MARKS.has(buff.condition) && args.targetEnemyId && encounterNow
+    conditionMarksCreature(buff.condition) && args.targetEnemyId && encounterNow
       ? resolveTargetFoe(campaign.id, encounterNow, args.targetEnemyId)
       : null;
-  if (MARKS.has(buff.condition) && args.targetEnemyId && !quarry) {
+  if (conditionMarksCreature(buff.condition) && args.targetEnemyId && !quarry) {
     return encounterNow
       ? unknownCombatantRef(campaign.id, encounterNow, "targetEnemyId", args.targetEnemyId, "Nothing was spent.")
       : { error: "No fight is running: a mark's targetEnemyId names an enemy of a fight. Nothing was spent.", retry: true };
@@ -510,7 +518,10 @@ export function handleCastBuff(
   if (encounterNow) {
     const named = [...targetSheets, ...targetRows.map((row) => ({ id: row.id, name: row.displayName }))];
     // Every creature named, in one answer (cast-reach.ts spellReachProblemAll).
-    const reach = spellReachProblemAll({ encounterId: encounterNow.id, casterId: sheet.id, casterName: sheet.name, facts, targets: named });
+    // A mark is laid on its caster and cast on its quarry, who has to be in
+    // range: Hunter's Mark was taken at 100 ft of its 90.
+    const aimedAt = quarry ? [...named, { id: quarry.id, name: quarry.displayName }] : named;
+    const reach = spellReachProblemAll({ encounterId: encounterNow.id, casterId: sheet.id, casterName: sheet.name, facts, targets: aimedAt });
     if (reach) {
       return reach;
     }
@@ -520,6 +531,11 @@ export function handleCastBuff(
       if (ward) {
         warded.set(target.id, ward);
       }
+    }
+    // A quarry no spell reaches: the mark its caster would carry is never laid.
+    const shielded = quarry ? spellWardOn({ encounterId: encounterNow.id, casterId: sheet.id, targetId: quarry.id, targetName: quarry.displayName, facts }) : null;
+    if (shielded) {
+      warded.set(sheet.id, shielded);
     }
   }
 

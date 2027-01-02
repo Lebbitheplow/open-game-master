@@ -53,7 +53,7 @@ export const MARK_FELL = "mark-fell:";
 
 // The creature a mark is on: the quarry its meta keeps, or the creature its
 // "(note)" names by whole display name.
-function quarryOf(condition: string, meta: ConditionMetaMap, enemies: EncounterEnemy[]): string | null {
+export function quarryOf(condition: string, meta: ConditionMetaMap, enemies: EncounterEnemy[]): string | null {
   const kept = meta[condition]?.quarry ?? null;
   if (kept) {
     return kept;

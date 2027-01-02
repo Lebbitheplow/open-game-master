@@ -91,7 +91,7 @@ import { forPlayers, withoutFieldNotes } from "@/lib/language/player-text";
 import { INFUSE_COUNTER, infusionPicks } from "@/lib/srd/infusion-picks";
 import { countersSpentByActions } from "@/lib/srd/action-cost";
 import { heldFeatureActions } from "@/lib/srd/workshop-actions";
-import { conditionCantripsOnly } from "@/lib/srd/condition-effect-queries";
+import { conditionCantripsOnly, conditionMarksCreature } from "@/lib/srd/condition-effect-queries";
 
 // ---- spells ----
 
@@ -290,12 +290,15 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   // no roll. Aimed anywhere else it is a new casting (src/lib/dm/intent-logic.ts).
   // A ring's card of that spell is always a new casting.
   const beam = !stored && mech.repeatDice && sheet.concentratingOn && textKey(sheet.concentratingOn) === textKey(name) ? mech.repeatDice : null;
+  // Hunter's Mark or Hex once its creature has fallen: the card moves the mark,
+  // the same casting still (src/lib/dm/mark-move.ts).
+  const moving = !stored && Boolean(options.board?.markMoves?.includes(textKey(name)));
   // A spell the race gives, or a feat's free cast, is cast without a slot
   // while a use is left, as the cast guard spends it (issue #833): the card
   // shows those uses rather than a slot it would not spend. A ring's spell
   // spends neither.
-  const free = stored || beam || fact.level === 0 ? null : freeUseOf(sheet, name, fact.facts ?? bundledSpellFacts(name), t);
-  const slot = !stored && fact.level > 0 && !beam && !free?.free ? lowestSlot(sheet, fact.level) : null;
+  const free = stored || beam || moving || fact.level === 0 ? null : freeUseOf(sheet, name, fact.facts ?? bundledSpellFacts(name), t);
+  const slot = !stored && fact.level > 0 && !beam && !moving && !free?.free ? lowestSlot(sheet, fact.level) : null;
   const slotLevel = stored?.entry.level ?? slot?.level;
   // The level the dice are rolled at: the ring's, the slot's, or the free
   // cast's own (Infernal Legacy's hellish rebuke at 2nd, 3d10).
@@ -372,7 +375,11 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
     mech.resolution === "heal"
       ? "ally"
       : mech.resolution === "buff"
-        ? mech.buff?.target === "self" || selfOnly ? "self" : "ally"
+        ? // A mark (Hunter's Mark, Hex) is a condition its caster holds about
+          // one enemy: "self" in the row says who carries it, not whom the
+          // spell is cast on, and the card named the caster with no way to
+          // pick the creature.
+          conditionMarksCreature(mech.buff?.condition) ? "enemy" : mech.buff?.target === "self" || selfOnly ? "self" : "ally"
         : mech.resolution === "attack" || mech.resolution === "save" || mech.resolution === "auto"
           ? "enemy"
           : "none";
@@ -414,6 +421,9 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   if (beam) {
     notes.push(t("Beam connected: free at its target. Others: new casting, beam ends."));
   }
+  if (moving) {
+    notes.push(t("The marked creature is down: the mark moves to another for a bonus action."));
+  }
   if (fact.concentration && sheet.concentratingOn && textKey(sheet.concentratingOn) !== textKey(name)) {
     notes.push(t("Ends your concentration on {spell}.", { spell: sheet.concentratingOn }));
   }
@@ -440,7 +450,9 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   if (mech.stormDice && damage) {
     notes.push(t("+{dice} when cast outdoors in a storm.", { dice: mech.stormDice }));
   }
-  const note = mech.note ? t(forPlayers(mech.note)) : "";
+  // A mark's note tells the storyteller to name the creature, which the card
+  // has a chip for.
+  const note = mech.note && !conditionMarksCreature(mech.buff?.condition) ? t(forPlayers(mech.note)) : "";
   if (note) notes.push(note);
   if (slot && slot.level > fact.level) notes.push(t("Cast with a level {level} slot.", { level: slot.level }));
   if (free?.free && free.note) notes.push(free.note);
@@ -476,7 +488,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   const charge = turnCharge({
     who: sheet.name,
     // Not a casting: charged as cast-repeat.ts charges it.
-    facts: beam && facts ? { ...facts, level: 0 } : facts,
+    facts: (beam || moving) && facts ? { ...facts, level: 0 } : facts,
     spell: name,
     slotLevel: slotLevel ?? null,
     inFight: true,
@@ -495,7 +507,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   // cannot be made, and the points pay when no slot can
   // (src/lib/dm/ar-ws-points-offer.ts).
   const hushed = Boolean(options.board?.silence && components.facts?.verbal);
-  const byPoints = stored || beam ? null : pointsForCard(sheet, engine, facts, slotLevel, { components: Boolean(components.problem) || hushed || "error" in material, slot: Boolean(slotRefusal && "error" in slotRefusal) });
+  const byPoints = stored || beam || moving ? null : pointsForCard(sheet, engine, facts, slotLevel, { components: Boolean(components.problem) || hushed || "error" in material, slot: Boolean(slotRefusal && "error" in slotRefusal) });
   const bare = Boolean(byPoints?.bare);
   const melee = mech.resolution === "attack" && isMeleeSpellAttack(engine, spellReach.kind, fact.mech?.attack, spellReach.kind === "feet" ? spellReach.feet : undefined);
   const metamagic = stored
@@ -537,7 +549,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
     roll,
     rules: notes.slice(0, 2).join(" "),
     description: [fact.desc, fact.higherLevel ? t("At higher levels: {text}", { text: fact.higherLevel }) : "", ...notes.map((note) => (note === BEST_EFFORT_SHORT ? t(BEST_EFFORT_NOTE) : note))].filter(Boolean).join("\n\n"),
-    resource: beam ? t("No slot") : (stored?.item?.resource ?? (stored ? t("Level {level}", { level: stored.entry.level }) : fact.level === 0 ? t("Cantrip", { context: "table.hand.spell.cantrip" }) : free?.free ? free.line : byPoints ? t("Sorcery points {points}", { points: byPoints.points }) : slot ? [slotLine(slot, t), ...(once ? [t("Uses {left}/{max}", { left: once.left, max: once.max })] : [])].join(" · ") : t("Level {level} · no slots", { level: fact.level }))),
+    resource: beam || moving ? t("No slot") : (stored?.item?.resource ?? (stored ? t("Level {level}", { level: stored.entry.level }) : fact.level === 0 ? t("Cantrip", { context: "table.hand.spell.cantrip" }) : free?.free ? free.line : byPoints ? t("Sorcery points {points}", { points: byPoints.points }) : slot ? [slotLine(slot, t), ...(once ? [t("Uses {left}/{max}", { left: once.left, max: once.max })] : [])].join(" · ") : t("Level {level} · no slots", { level: fact.level }))),
     ...(stored ? { fromItem: stored.fromItem } : {}),
     condition: beam ? "" : mech.condition?.name ?? (fact.concentration ? t("Concentration") : ""),
     icon: { kind: "spell", key: name, family: fact.school ? `spell-${fact.school.toLowerCase()}` : null },
@@ -579,6 +591,10 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   // The beam asks only what its cost does: no slot, components or material.
   if (beam) {
     return gated(card, standingGate(sheet, turn, "action", t), chargeGate);
+  }
+  // Nor does a mark that moves: it is the casting already paid for.
+  if (moving) {
+    return gated(card, standingGate(sheet, turn, "bonus", t), chargeGate);
   }
   // Nothing to pick for a reaction, or for a casting that is only begun.
   const plain = cost === "reaction" || stored?.holds === true;
