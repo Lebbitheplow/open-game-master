@@ -73,6 +73,23 @@ async function test(name, fn) {
 
 // ---- which machine, which card ----------------------------------------------------
 
+await test("a host that will not list its network interfaces still gets its turns and pictures", () => {
+  // A locked-down container refuses the list, and the throw ended the turn
+  // that asked (a contributor's find, 2027-01-02).
+  const listed = os.networkInterfaces;
+  delete globalThis.__odmGpuShare;
+  os.networkInterfaces = () => {
+    throw new Error("uv_interface_addresses returned Unknown system error 1");
+  };
+  try {
+    assert.equal(share.onOneMachine("127.0.0.1", "http://localhost:8188"), true);
+    assert.equal(share.onOneMachine("192.168.7.20", "http://localhost:8188"), false);
+  } finally {
+    os.networkInterfaces = listed;
+    delete globalThis.__odmGpuShare;
+  }
+});
+
 await test("addresses on one machine are told from addresses on two", () => {
   assert.equal(logic.hostOfUrl("http://LocalHost:8080/v1"), "localhost");
   assert.equal(logic.hostOfUrl("127.0.0.1:8188"), "127.0.0.1");

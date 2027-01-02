@@ -484,7 +484,7 @@ export function handleTakeRest(
             longRestFrom:
               fromWhen === "now"
                 ? "A long rest begun from now on will count for them: take_rest long."
-                : `A long rest begun at ${fromWhen} or later will count for them (${describeDuration(countsFrom - nowAt)} from now). To wait until then and rest: pass_time {"until":"${clockTimeFrom(starts.calendar, nowAt, countsFrom, true)}"}, then take_rest long.`,
+                : `A long rest begun at ${fromWhen} or later will count for them (${describeDuration(countsFrom - nowAt)} from now). To wait until then and rest, in one call: take_rest {"kind":"long","until":"it counts"}.`,
           }
         : {}),
       ...(omens.length ? { omens } : {}),

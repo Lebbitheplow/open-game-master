@@ -433,7 +433,7 @@ export function SpellBook({
             const summary = tile.source ? [facts, tile.source].filter(Boolean).join(" · ") : facts;
             // What the server leaves to the DM, said before the spell is picked.
             const support = spellSupportFor(tile.name);
-            const described = tile.data ? describeContentEntry(tile.data) : null;
+            const described = tile.data ? describeContentEntry(tile.data, undefined, t) : null;
             return (
               <li
                 key={tile.name}

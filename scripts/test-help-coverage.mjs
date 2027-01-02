@@ -15,6 +15,7 @@ register("./lib/register-alias.mjs", import.meta.url);
 const {
   describeFeature,
   describeRace,
+  describeContentEntry,
   describeSkill,
   glossaryTerm,
   glossaryTerms,
@@ -270,6 +271,22 @@ test("spell summaries read correctly for cantrips and levelled spells", () => {
     /level 3 necromancy · concentration/,
   );
   assert.equal(spellSummary(undefined), "");
+});
+
+test("a spell's line says how long it lasts and what it takes, and its card what the M is and what a higher slot does", () => {
+  const invisibility = { level_int: 2, school: "Illusion", casting_time: "1 action", range: "Touch", duration: "Concentration, up to 1 hour", components: "V, S, M", material: "An eyelash encased in gum arabic.", concentration: "yes", desc: "A creature you touch becomes invisible.", higher_level: "You can target one additional creature for each slot level above 2nd." };
+  assert.equal(spellSummary(invisibility), "level 2 illusion · 1 action · Touch · Up to 1 hour · V, S, M · concentration");
+  const card = describeContentEntry(invisibility);
+  assert.match(card, /\*\*Components\.\*\* V, S, M \(an eyelash encased in gum arabic\)/);
+  assert.match(card, /\*\*At higher levels\.\*\* You can target one additional creature/);
+  // The material said inside the components goes to the card, not the line.
+  const named = { level: 0, school: "evocation", components: "S, M (a melee weapon worth at least 1 sp)", duration: "1 round", desc: "You strike." };
+  assert.equal(spellSummary(named), "evocation cantrip · 1 round · S, M");
+  assert.match(describeContentEntry(named), /S, M \(a melee weapon worth at least 1 sp\)/);
+  // Nothing is said of what a row leaves out, and nothing twice.
+  assert.equal(spellSummary({ level: 1, school: "abjuration", components: "None" }), "level 1 abjuration");
+  assert.doesNotMatch(describeContentEntry({ desc: "You strike.", components: "V, S" }), /Components|higher/);
+  assert.equal(describeContentEntry({ desc: "It burns. At Higher Levels. One more die.", higher_level: "At Higher Levels. One more die." }).match(/One more die/g).length, 1);
 });
 
 test("a pack row's \"no\" is no: Light is neither concentration nor a ritual", () => {
