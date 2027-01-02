@@ -134,6 +134,7 @@ export default {
       const held = () => page.evaluate(() => document.activeElement?.closest("[data-tour]")?.getAttribute("data-tour") ?? document.activeElement?.tagName);
       await eventually(() => card.evaluate((node) => node.contains(document.activeElement)), { timeoutMs: 5_000, label: "the card taking the keyboard" });
       await sleep(800);
+      check(await card.evaluate((node) => node.contains(document.activeElement)), `the card keeps the keyboard once the Help window has gone (on ${await held()})`);
       await card.locator('button[aria-label="End the tour"]').focus();
       await page.keyboard.press("Enter");
       await eventually(async () => (await card.count()) === 0, { timeoutMs: 5_000, label: "Enter on End the tour ending it" });

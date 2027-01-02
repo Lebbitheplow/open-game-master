@@ -148,11 +148,15 @@ export function GuidedTour({
           else setIndex(next);
           return;
         }
-        if (delay === 80) {
-          arrived.current = true;
+        if (delay >= 80) {
+          // The Help window the tour was started from hands the keyboard back
+          // to its button as it finishes closing, which can be after the card
+          // has taken it: the card takes it again.
           const held = document.activeElement;
-          if (held instanceof HTMLElement && held !== document.body && !cardRef.current?.contains(held)) before.current = held;
-          nextRef.current?.focus({ preventScroll: true });
+          const outside = !cardRef.current?.contains(held);
+          if (outside && held instanceof HTMLElement && held !== document.body) before.current = held;
+          if (outside || delay === 80) nextRef.current?.focus({ preventScroll: true });
+          arrived.current = true;
         }
         position();
       }, delay),
