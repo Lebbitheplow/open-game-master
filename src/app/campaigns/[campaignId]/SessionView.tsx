@@ -87,6 +87,7 @@ import {
 } from "@/app/campaigns/[campaignId]/SessionTabs";
 import { browseWares, type MarketRequest } from "@/lib/dm/table-tabs";
 import { SessionChatColumn } from "@/app/campaigns/[campaignId]/SessionChatColumn";
+import { SoftKeyboardWatch } from "@/app/campaigns/[campaignId]/SoftKeyboardWatch";
 import { AddonViewSwitch, boardViewKey, useBoardView, useBoardViewOptions } from "@/app/campaigns/[campaignId]/AddonViewSwitch";
 import { AddonBoardView } from "@/app/campaigns/[campaignId]/AddonBoardView";
 import { SessionHeader } from "@/app/campaigns/[campaignId]/SessionHeader";
@@ -1553,6 +1554,7 @@ export function SessionView({
       data-addon-theme={sessionTheme ? "" : undefined}
       style={sessionTheme ? { "--session-surface": sessionTheme.surface, "--session-accent": sessionTheme.accent } as CSSProperties : undefined}>
       <ThemeOrnaments surface="table" />
+      <SoftKeyboardWatch />
       {/* The cinematic frame ("ODM World Concepts" 3b): the scene's painting
           behind everything, the party down the left, the turn order along
           the top, the last roll as a pill. CinematicParts.tsx. */}
