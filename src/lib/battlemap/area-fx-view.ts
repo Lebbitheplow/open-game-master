@@ -1,4 +1,4 @@
-// Pure projection of resolved spell events. No terrain/rules/HP changes.
+// Pure projection of resolved board effects. No terrain/rules/HP changes.
 // Only previously authorized visible cells and token anchors survive.
 import { redactFx, type FxEvent } from "@/lib/battlemap/fx-plan";
 import type { PlayerMapView } from "@/lib/battlemap/view-types";
@@ -21,8 +21,8 @@ export type ResolvedAreaFx = FxEvent & {
   fromCaster?: boolean;
 };
 
-// Direct spells have a single source and target. Unlike an area, there is
-// no safe partial beam: a missing endpoint would give away its position.
+// A direct spell or opportunity attack needs both endpoints. A partial
+// effect would give away the missing party's position.
 export type ResolvedDirectFx = FxEvent & { seen: Record<string, AreaSight> };
 
 function visibleSquares(view: AreaSight) {
@@ -36,7 +36,8 @@ function visibleSquares(view: AreaSight) {
 export function projectDirectFx(resolved: ResolvedDirectFx, view: AreaSight | null | undefined, enemyNumbers: boolean): FxEvent | null {
   const fx: Partial<ResolvedDirectFx> & FxEvent = { ...resolved };
   delete fx.seen;
-  if (!view || !fx.mapId || view.mapId !== fx.mapId || !fx.spell || (fx.kind !== "spell" && fx.kind !== "attack")) return null;
+  if (!view || !fx.mapId || view.mapId !== fx.mapId) return null;
+  if (fx.kind !== "attack" && !(fx.kind === "spell" && fx.spell)) return null;
   const canSee = visibleSquares(view);
   const hasAnchor = (point: XY | undefined, id: string | undefined) =>
     point && id && canSee(point) && view.tokens.some((token) => token.id === id && token.x === point.x && token.y === point.y);

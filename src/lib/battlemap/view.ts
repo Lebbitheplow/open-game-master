@@ -317,7 +317,14 @@ export function buildPlayerMapView(
   // GM sees. The TV used to strip only the hidden tokens in the browser, so
   // a GM's TV showed every GM-only marker, secret door, unfound trap and
   // hidden aura to the room.
-  options: { fullVision?: boolean; enemyNumbers?: boolean; table?: boolean; readOnly?: boolean } = {},
+  options: {
+    fullVision?: boolean;
+    enemyNumbers?: boolean;
+    table?: boolean;
+    readOnly?: boolean;
+    // Sight as a reaction struck, even if the walk has already landed.
+    step?: Pick<BattleToken, "id" | "x" | "y">;
+  } = {},
 ): PlayerMapView | null {
   // The DM sees the whole board. Everything below that reads `visible` or
   // `explored` then falls through to the full tile set, so there is one
@@ -337,9 +344,14 @@ export function buildPlayerMapView(
   // "My" token follows the character acting now: on this player's own
   // character's turn that one, else the selected one (character-seat.ts).
   const sheet = actingSheetFor(campaignId, userId, undefined, encounter);
-  const tokens = listTokens(map.id);
+  const step = options.readOnly && options.step;
+  const atStep = (token: BattleToken) =>
+    step && token.id === step.id ? { ...token, x: step.x, y: step.y } : token;
+  const pieces = listTokens(map.id);
+  const tokens = step ? pieces.map(atStep) : pieces;
   const tileCount = map.width * map.height;
-  const myToken = sheet ? getTokenByRef(map.id, sheet.id) : null;
+  const own = sheet ? getTokenByRef(map.id, sheet.id) : null;
+  const myToken = own && atStep(own);
 
   // Under the sky, the clock and the weather decide the light and how far
   // anyone sees; under a roof, the author does (src/lib/battlemap/daylight.ts).

@@ -1,5 +1,5 @@
-// Capture the exact cast placement and stable token IDs before saves/damage
-// can remove or move them. Emit only after the engine has resolved the cast.
+// Capture placement and stable token IDs before saves or damage can remove
+// or move them. Emit only after the engine has resolved the effect.
 import { getBattleMapForEncounter, getTokenByRef, listTokens } from "@/lib/db/battle-maps";
 import { blastCells, blastTemplate } from "@/lib/battlemap/area-shape";
 import { spellAreaShape } from "@/lib/dm/aoe-shape";
@@ -26,13 +26,13 @@ type CapturedArea = {
 
 // What each seat sees of the board now. Read only: looking on behalf of an
 // effect is not a visit to the board, and adds to nobody's fog memory.
-function sightBySeat(campaign: Campaign, direct = false): Record<string, AreaSight> {
+function sightBySeat(campaign: Campaign, direct = false, step?: XY & { id: string }): Record<string, AreaSight> {
   const seen: Record<string, AreaSight> = {};
   for (const { userId } of listMembers(campaign.id)) {
     const caps = capsFor(campaign, userId);
-    const view = buildPlayerMapView(campaign.id, userId, { fullVision: caps.fullMap, enemyNumbers: caps.enemyNumbers, readOnly: true });
+    const view = buildPlayerMapView(campaign.id, userId, { fullVision: caps.fullMap, enemyNumbers: caps.enemyNumbers, readOnly: true, step });
     if (view) {
-      // Allies can appear on the board by position alone. A direct cast also
+      // Allies can appear on the board by position alone. A direct effect also
       // needs actual sight of both parties, including through invisibility.
       const unseen = direct && !caps.fullMap ? new Set(view.unseen) : null;
       seen[userId] = {
@@ -47,24 +47,34 @@ function sightBySeat(campaign: Campaign, direct = false): Record<string, AreaSig
   return seen;
 }
 
-// Capture before a killing blow can remove the target. Only the already
-// resolved spell path asks for this snapshot, never a weapon swing.
+// The walk can already be committed. Take sight at the step that drew the
+// attack, before any damage, without moving the token or adding to fog.
+export function captureOpportunityFx(campaign: Campaign, attackerId: string, walkerId: string, at: XY) {
+  return capturePair(campaign, attackerId, walkerId, at);
+}
+
 export function captureDirectFx(campaign: Campaign, spell: string | undefined, casterId: string, targetId: string) {
   if (!spell) return;
+  const pair = capturePair(campaign, casterId, targetId);
+  if (pair) return { ...pair, spell };
+}
+
+// Capture before a killing blow can remove the target.
+function capturePair(campaign: Campaign, casterId: string, targetId: string, at?: XY) {
   const map = getActiveBattleMap(campaign.id);
   if (!map) return;
   const caster = getTokenByRef(map.id, casterId);
   const target = getTokenByRef(map.id, targetId);
   if (!caster || !target) return;
   const tableHides = [caster, target].filter((token) => token.hidden).map((token) => token.id);
+  const to = at ?? target;
   return {
-    spell,
     mapId: map.id,
     from: { x: caster.x, y: caster.y },
-    to: { x: target.x, y: target.y },
+    to: { x: to.x, y: to.y },
     fromTokenId: caster.id,
     toTokenId: target.id,
-    seen: sightBySeat(campaign, true),
+    seen: sightBySeat(campaign, true, at && { id: target.id, x: at.x, y: at.y }),
     ...(tableHides.length ? { tableHides } : {}),
   };
 }
