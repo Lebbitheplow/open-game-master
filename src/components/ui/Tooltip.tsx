@@ -1,7 +1,17 @@
 "use client";
 
 import * as RadixTooltip from "@radix-ui/react-tooltip";
-import type { ReactNode } from "react";
+import { useState, type ComponentProps, type ReactNode } from "react";
+
+// Radix's root with its open state held here. Left to itself, Radix tells
+// every open tooltip to close from an effect after its own has opened; in the
+// apps, whose screens run these files on Preact, the new tooltip's words are
+// already listening by then, and every tooltip closed the moment it opened.
+// Held here, the word goes out before the words mount, in both.
+export function TooltipRoot(props: Omit<ComponentProps<typeof RadixTooltip.Root>, "open" | "onOpenChange">) {
+  const [open, setOpen] = useState(false);
+  return <RadixTooltip.Root {...props} open={open} onOpenChange={setOpen} />;
+}
 
 // Shared hover tooltip styled to match the dropdown/dialog surfaces. Wraps a
 // single interactive child (asChild), opens on hover and keyboard focus.
@@ -18,7 +28,7 @@ export function Tooltip({
 }) {
   return (
     <RadixTooltip.Provider delayDuration={300}>
-      <RadixTooltip.Root>
+      <TooltipRoot>
         <RadixTooltip.Trigger asChild>{children}</RadixTooltip.Trigger>
         <RadixTooltip.Portal>
           <RadixTooltip.Content
@@ -30,7 +40,7 @@ export function Tooltip({
             {content}
           </RadixTooltip.Content>
         </RadixTooltip.Portal>
-      </RadixTooltip.Root>
+      </TooltipRoot>
     </RadixTooltip.Provider>
   );
 }
