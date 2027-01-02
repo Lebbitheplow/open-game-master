@@ -132,6 +132,10 @@ test("the Hand's own reasons take the reader's language", () => {
     assert.equal(addToHand(full, { id: "spell:x", name: "Emberlash" }, t).error, expected(locale, "Your hand is full: all {count} seats are taken (End turn keeps the ninth). Move a card to More first, then add {card}.", { count: HAND_SEATS, card: "Emberlash" }));
     assert.equal(spellTargetWords({ target: "enemy" }, t), expected(locale, "1 creature"));
     assert.equal(spellTargetWords({ target: "enemy", shares: { count: 3, unit: "dart" } }, t), translatePlural(locale, "{count} dart", "{count} darts", { count: 3 }));
+    // Flurry of Blows lands two strikes, never two beams, in every language.
+    const strikes = spellTargetWords({ target: "enemy", shares: { count: 2, unit: "strike" } }, t);
+    assert.equal(strikes, translatePlural(locale, "{count} strike", "{count} strikes", { count: 2 }));
+    if (locale !== "en") assert.notEqual(strikes, "2 strikes", locale);
   }
 });
 

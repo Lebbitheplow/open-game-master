@@ -23862,6 +23862,10 @@
       "{count} Strahl",
       "{count} Strahlen"
     ],
+    "{count} strike\u0000{count} strikes": [
+      "{count} Schlag",
+      "{count} Schläge"
+    ],
     "{count} message\u0000{count} messages": [
       "{count} Nachricht",
       "{count} Nachrichten"
