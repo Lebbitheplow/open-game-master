@@ -1,9 +1,17 @@
+import { footprintDistance, nearestFootprintTile, type Footprint } from "@/lib/battlemap/footprint";
 import { hasLineOfSight } from "@/lib/battlemap/los";
 import { reachableTiles } from "@/lib/battlemap/movement";
 import { blocksMove, chebyshev, tileAt, tileIndex, type XY } from "@/lib/battlemap/types";
 
 // Tactical positioning helpers, pure like the rest of the battlemap engine
 // so scripts/test-battlemap-tactics.mjs can drive them directly.
+
+// Judge a possible shot from the same edges as the attack itself.
+export function firingLine(terrain: string, width: number, at: XY, mine: Footprint, target: XY, theirs: Footprint): boolean {
+  const to = nearestFootprintTile(target, theirs, at);
+  const from = nearestFootprintTile(at, mine, to);
+  return hasLineOfSight(terrain, width, from.x, from.y, to.x, to.y);
+}
 
 // Best tile a ranged attacker can reach this round to gain both range and
 // line of sight on the target: the cheapest qualifying reachable tile,
@@ -17,26 +25,21 @@ export function bestFiringPosition(
   target: XY,
   budget: number,
   rangeTiles: number,
+  mine: Footprint = 1,
+  theirs: Footprint = 1,
 ): { at: XY; cost: number } | null {
-  const reach = reachableTiles(terrain, width, height, occupied, from, budget);
+  const reach = reachableTiles(terrain, width, height, occupied, from, budget, mine);
   let best: { at: XY; cost: number } | null = null;
+  let closest = Infinity;
   for (const [idx, cost] of reach) {
-    const x = idx % width;
-    const y = Math.floor(idx / width);
-    if (chebyshev(x, y, target.x, target.y) > rangeTiles) {
+    const at = { x: idx % width, y: Math.floor(idx / width) };
+    const distance = footprintDistance(at, mine, target, theirs);
+    if (distance > rangeTiles || !firingLine(terrain, width, at, mine, target, theirs)) {
       continue;
     }
-    if (!hasLineOfSight(terrain, width, x, y, target.x, target.y)) {
-      continue;
-    }
-    if (
-      !best ||
-      cost < best.cost ||
-      (cost === best.cost &&
-        chebyshev(x, y, target.x, target.y) <
-          chebyshev(best.at.x, best.at.y, target.x, target.y))
-    ) {
-      best = { at: { x, y }, cost };
+    if (!best || cost < best.cost || (cost === best.cost && distance < closest)) {
+      best = { at, cost };
+      closest = distance;
     }
   }
   return best;
