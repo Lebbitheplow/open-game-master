@@ -19,6 +19,7 @@ const { getParty } = await import("../src/lib/db/party.ts");
 const { getClock, setClockInstant, setWays } = await import("../src/lib/db/clock.ts");
 const { getCurrentLocation, listLocations } = await import("../src/lib/db/locations.ts");
 const { getActiveEncounter } = await import("../src/lib/db/encounters.ts");
+const { listRealms } = await import("../src/lib/db/realms.ts");
 const { getNpcByName, upsertNpc } = await import("../src/lib/db/npcs.ts");
 const { getCampaignById, sceneSinceSeq } = await import("../src/lib/db/campaigns.ts");
 const { listRecentMessages } = await import("../src/lib/db/messages.ts");
@@ -385,6 +386,18 @@ await test("A coach told as a place a day out is a day's ride behind too, for th
   assert.deepEqual(away(), []);
   const took = getClock(id).instant - out;
   assert.ok(took >= 480 && took < 560, `${took} minutes`);
+});
+
+await test("A coach is no ship: a travel that gives the town they leave as the other land is a ride all the same.", async () => {
+  for (const realm of [INN, "The Eastmark"]) {
+    const { id, mira, bram, say, here, away } = await table();
+    model.script([reply({ calls: [ride([mira.id], { to: "Millbrook", realm })] }), reply({ text: "The coach rolls out of the yard, and Bram stays." })]);
+    await say("I take the mail coach to Millbrook.");
+    assert.equal(getClock(id).journey ?? null, null, realm);
+    assert.equal(listRealms(id).length, 1, realm);
+    assert.equal(here(), ROAD);
+    assert.deepEqual(away(), [[INN, [bram.id]]]);
+  }
 });
 
 await test("An agent program's passage puts them on the road, and a person at the console is left to say where the party is.", async () => {

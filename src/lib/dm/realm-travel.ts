@@ -131,6 +131,16 @@ function dailyMilesOf(campaign: Campaign, crossing: Crossing, vessel: Conveyance
   return paceSpeed(pace ?? "normal").milesPerDay;
 }
 
+// Whether `realm` is no other land but the country the party is in: a place on
+// record here, or a land nobody has heard of for which they board a coach. A
+// storyteller that filled the field with the town they set out from had a
+// day's ride to the next one charted as a sea voyage, and nobody was on the
+// road or left behind (live session, 2027-01-02).
+function inThisLand(campaignId: string, here: string, args: CrossingArgs): boolean {
+  const place = getLocationByName(campaignId, args.realm ?? "");
+  return (place !== null && place.realmId === here) || (!args.by && args.aboard !== undefined && !vesselMph(args.aboard));
+}
+
 // The crossing this travel call makes, or null when it is an ordinary
 // journey in the party's own realm (or no journey is asked of a crossing).
 // Charts a new route and pays a fare as it plans, so call it only once the
@@ -166,7 +176,7 @@ export function planCrossing(campaign: Campaign, args: CrossingArgs, travellers:
     const known = getRealmByName(campaign.id, args.realm);
     if (known) {
       destRealm = known.id;
-    } else {
+    } else if (!inThisLand(campaign.id, here, args)) {
       const made = createRealm(campaign.id, { name: args.realm, kind: "realm" });
       if ("error" in made) {
         return { error: `${made.error} ${NOTHING_MOVED}`, retry: true };
