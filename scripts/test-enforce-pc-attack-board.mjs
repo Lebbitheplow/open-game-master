@@ -28,6 +28,8 @@ const { getDatabase } = await import("../src/lib/db/core.ts");
 const maps = await import("../src/lib/db/battle-maps.ts");
 const encounters = await import("../src/lib/db/encounters.ts");
 const { clearLitTilesCache } = await import("../src/lib/battlemap/lit-cache.ts");
+const { visibleWalk } = await import("../src/lib/battlemap/confirmed-walk.ts");
+const { footprintTiles } = await import("../src/lib/battlemap/footprint.ts");
 const { resolveOpportunityAttacks, resolvePcOpportunityAttacks } = await import("../src/lib/dm/opportunity.ts");
 
 const human = world.addHero({
@@ -95,6 +97,32 @@ async function enemySwing(enemyId, characterId, faces) {
   world.clearDice();
   return { out, roll: newRoll(before) };
 }
+
+await test("a Huge shooter walks its whole space around a wall and fires from its near edge", async () => {
+  const [giant] = await stage(human);
+  kit.setEnemy(giant.id, { stats: {
+    size: "Huge", speed: "40 ft.",
+    attacks: [{ name: "Rock", toHit: 5, damage: "1d6", type: "bludgeoning", mode: "ranged", range: { normal: 20, long: 20 } }],
+  } });
+  const board = kit.openField([[7, 4, "#"], [8, 4, "#"]]);
+  kit.place(giant.id, 1, 3);
+  kit.place(human.id, 12, 4);
+  const { out, roll } = await enemySwing(giant.id, human.id, [18, 3]);
+  assert.equal(out.ok, true, out.error);
+  assert.ok(roll);
+  const token = kit.token(giant.id);
+  const path = visibleWalk(token, board.width, board.height, new Set(), true);
+  assert.ok(path);
+  // A one-square path to a legal destination still clips the wall on the way.
+  for (const step of path) {
+    for (const { x, y } of footprintTiles(step, 3)) {
+      assert.equal(board.terrain[y * board.width + x], ".", `blocked at (${x},${y})`);
+    }
+  }
+  assert.equal(token.x, 6); // The leading edge at x=8 is four tiles from the target.
+  assert.equal(token.movedThisRound, 5);
+  assert.equal(path.length, 6);
+});
 
 // ---- light ----
 

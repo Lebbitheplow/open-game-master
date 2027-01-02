@@ -5,11 +5,10 @@ import { enemyMoveTraits } from "@/lib/dm/enemy-move-traits";
 import { getEncounter, listEnemies, patchEnemyConditions, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { getBattleMapForEncounter, getTokenByRef, listTokens, moveToken, resetTurnBudgets } from "@/lib/db/battle-maps";
 import { findPath, reachableTiles, walkPathWithBudget } from "@/lib/battlemap/movement";
-import { hasLineOfSight } from "@/lib/battlemap/los";
-import { bestFiringPosition } from "@/lib/battlemap/tactics";
+import { bestFiringPosition, firingLine } from "@/lib/battlemap/tactics";
 import { occupiedTiles } from "@/lib/battlemap/view";
 import { crawlingTraits, type MoveTraits } from "@/lib/battlemap/types";
-import { footprintDistance, enemyFootprint, nearestFootprintTile, type Footprint } from "@/lib/battlemap/footprint";
+import { footprintDistance, enemyFootprint, type Footprint } from "@/lib/battlemap/footprint";
 import { tokenFootprint } from "@/lib/dm/board-reach";
 
 import { instancesOf, removeConditions, type ConditionMeta } from "@/lib/dm/condition-logic";
@@ -205,11 +204,7 @@ export function approachTarget(
   const mine = enemyFootprint(enemy);
   const theirs = tokenFootprint(target);
   const apart = (at: XY) => footprintDistance(at, mine, target, theirs);
-  const sightFrom = (at: XY) => {
-    const to = nearestFootprintTile(target, theirs, at);
-    const from = nearestFootprintTile(at, mine, to);
-    return hasLineOfSight(map.terrain, map.width, from.x, from.y, to.x, to.y);
-  };
+  const sightFrom = (at: XY) => firingLine(map.terrain, map.width, at, mine, target, theirs);
   const reachesFrom = (at: XY) => {
     const distance = apart(at);
     if (profile.melee && distance <= profile.reachTiles && (distance <= 1 || sightFrom(at))) {
@@ -286,17 +281,17 @@ export function approachTarget(
       walked = walkedPart(wanted, walk.at);
     }
   } else if (budget > 0 && profile.ranged) {
-    // A shooter out of range or sight steps to the nearest square with both.
-    const spot =
-      bestFiringPosition(map.terrain, map.width, map.height, occupied, attacker, target, budget, profile.rangeTiles) ??
-      bestFiringPosition(map.terrain, map.width, map.height, occupied, attacker, target, budget, profile.longRangeTiles);
+    // Both the firing position and every step to it must fit the shooter.
+    const position = (range: number) =>
+      bestFiringPosition(map.terrain, map.width, map.height, occupied, attacker, target, budget, range, mine, theirs);
+    const spot = position(profile.rangeTiles) ?? position(profile.longRangeTiles);
     const allowed =
       spot && fear.every((source) => fearDistance(spot.at, source) >= fearDistance(origin, source));
-    const route = spot && allowed ? (findPath(map.terrain, map.width, map.height, occupied, attacker, spot.at) ?? []) : [];
+    const route = spot && allowed ? findPath(map.terrain, map.width, map.height, occupied, attacker, spot.at, mine) : null;
     // A firing position Aggressive's speed would carry it away from a hostile to is not taken.
     const live = getEncounter(encounterId);
-    const rushed = live && route.length ? aggressiveSteps(live, map, enemy, attacker, route, enemyMoveTraits(map.width, listTokens(map.id), attacker, enemy.encounterId)) : null;
-    if (spot && allowed && !rushed?.cut) {
+    const rushed = live && route?.length ? aggressiveSteps(live, map, enemy, attacker, route, enemyMoveTraits(map.width, listTokens(map.id), attacker, enemy.encounterId)) : null;
+    if (spot && route?.length && !rushed?.cut) {
       landing = spot.at;
       cost = spot.cost;
       walked = route;

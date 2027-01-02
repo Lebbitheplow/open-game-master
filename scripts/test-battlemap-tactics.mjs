@@ -61,6 +61,27 @@ test("firing position routes around the pillar", () => {
   assert.equal(spot.cost, 1);
 });
 
+test("a one-square shooter can pass a gap that would put a Huge shooter off the board", () => {
+  const hall = makeMap(["...#....", "........", "........"]);
+  const shot = (size) => bestFiringPosition(
+    hall.terrain, hall.width, hall.height, new Set(), { x: 0, y: 0 }, { x: 7, y: 2 }, 6, 2, size,
+  );
+  assert.equal(shot().cost, 5);
+  assert.deepEqual(shot(1), shot());
+  assert.equal(shot(3), null);
+});
+
+test("another creature under the far corner also blocks the firing position", () => {
+  const taken = new Set([tileIndex(8, 3, 2)]);
+  assert.equal(bestFiringPosition(".".repeat(24), 8, 3, taken, { x: 0, y: 0 }, { x: 7, y: 2 }, 6, 2, 3), null);
+});
+
+test("a shot need only reach the near side of a large target", () => {
+  const spot = bestFiringPosition(".".repeat(24), 8, 3, new Set(), { x: 7, y: 2 }, { x: 0, y: 0 }, 3, 2, 1, 3);
+  assert.equal(spot.cost, 3);
+  assert.equal(spot.at.x, 4);
+});
+
 test("range limit is respected", () => {
   const spot = bestFiringPosition(
     room.terrain,
