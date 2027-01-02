@@ -642,7 +642,12 @@ function attackRoutine(
   // refused when the target is still out of reach or range.
   // A decision point inside the enemy's turn (issue 264): while a
   // character holds a readied action, an enemy out of reach stays put.
-  const spatial = approachTarget(campaign, encounter.id, enemy, struckRef, leadProfile(profiles), engine.stay ? { holder: enemy.displayName, trigger: "staying where it stands" } : readiedHolder(campaign.id));
+  // Only a melee blow knocks out: a guard told to spare the hero walks up to
+  // them with the spear it would have thrown, wherever it gets there.
+  const lead = leadProfile(profiles);
+  const handToHand = { ...lead, ranged: false };
+  const upClose = args.nonlethal === true && !engine.stay && lead.melee && lead.ranged && reachesThisTurn(campaign, encounter.id, enemy, struckRef, handToHand);
+  const spatial = approachTarget(campaign, encounter.id, enemy, struckRef, upClose ? handToHand : lead, engine.stay ? { holder: enemy.displayName, trigger: "staying where it stands" } : readiedHolder(campaign.id));
   if (spatial.blocked) {
     // Where the walk left it and what its walk drew: dropped here, the model
     // heard of neither though the token had moved (issue #666).
@@ -1178,6 +1183,9 @@ function attackRoutine(
       ...(args.nonlethal && !ranged ? { nonlethal: true } : {}),
       reason: `${enemy.displayName}'s ${attack.name}`,
     });
+    if (args.nonlethal && ranged && applied.dropped === true) {
+      notes.push(`${attack.name} was thrown or shot, and only a melee attack knocks out: ${target.name} is dying, not spared`);
+    }
     // Thought Shield: the psychic damage a warlock took goes back to the
     // creature, kept with the swing so a reaction that turns it into a miss
     // takes it back (spell-retort.ts measureRetort).

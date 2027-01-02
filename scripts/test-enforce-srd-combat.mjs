@@ -496,6 +496,30 @@ await test("CMB-07", async () => {
   assert.equal(after.deathSaves?.stable, true, "a melee blow meant to knock out left the character dying instead of stable");
 });
 
+// combat, Knocking a Creature Out again: only a melee attack does it. A guard
+// told to spare the fighter walks up with the spear it would have thrown; one
+// that cannot get there throws, and the GM hears that the choice was lost.
+await test("CMB-07: a guard sparing the fighter closes in with its spear, and a throw says it could not spare", async () => {
+  const spear = { name: "Spear", toHit: 20, damage: "1d6+2", type: "piercing", mode: "both", reach: 5, range: { normal: 20, long: 60 } };
+  for (const close of [true, false]) {
+    const [enemy] = await stage(fighter);
+    kit.setEnemy(enemy.id, { stats: { ...kit.enemy(enemy.id).stats, speed: 30, attacks: [spear], multiattack: undefined } });
+    kit.place(fighter.id, 5, 5);
+    kit.place(enemy.id, 5, 9);
+    world.patch(fighter.id, { currentHp: 2, ac: 10, acOverride: true });
+    if (!close) {
+      kit.setEnemy(enemy.id, { conditions: ["restrained"] });
+    }
+    const { out } = await forced([15, 15, 6], "enemy_attack", { enemyId: enemy.id, targetCharacterId: fighter.id, nonlethal: true });
+    assert.equal(out.ok, true, out.error);
+    const after = world.sheet(fighter.id);
+    world.patch(fighter.id, { currentHp: 44, deathSaves: null, conditions: [], conditionMeta: {}, ac: 12 });
+    assert.equal(after.currentHp, 0, "the blow did not drop the fighter");
+    assert.equal(after.deathSaves?.stable === true, close, JSON.stringify(out.result));
+    assert.equal(/only a melee attack knocks out/.test(JSON.stringify(out.result)), !close, JSON.stringify(out.result));
+  }
+});
+
 // ---- Mounted Combat ----
 
 // combat, Mounting and Dismounting: 'If your mount is knocked prone, you can use your reaction to dismount it as it falls and land on your feet. Otherwise, you are dismounted and fall prone in a space within 5 feet it.'
