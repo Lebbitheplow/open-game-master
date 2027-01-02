@@ -109,8 +109,9 @@ export function libraryToPdfCharacter(character: {
     features: s.features,
     spellcasting: s.spellcasting,
     portrait: s.portrait,
-    notes: s.notes,
-    backstory: s.backstory,
+    // A sheet saved before either was kept has neither.
+    notes: s.notes ?? "",
+    backstory: s.backstory ?? "",
     appearance: s.appearance,
     persona: s.persona,
     personality: personaLine(s.persona),

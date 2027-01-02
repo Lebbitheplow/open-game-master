@@ -366,7 +366,7 @@ function LibraryInstall({ ambience }: { ambience: AmbienceAudio }) {
   }, [landed, ambience]);
   return (
     <div className="sound-note">
-      <p>{t("This server has no sound library yet, so every cue is silence. The rooms, music and sounds are a download of about 75 MB, kept across updates and credited on the licenses page.")}</p>
+      <p>{t("This server has no sound library yet, so every cue is silence. The rooms, music and sounds are a download of about 97 MB, kept across updates and credited on the licenses page.")}</p>
       <div className="mt-2 flex flex-wrap items-center gap-2">
         <button type="button" onClick={() => install()} disabled={!status || installing} className={ui.btnSmall}>
           {installing ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}

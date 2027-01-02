@@ -54,6 +54,14 @@ await test("the purse prints all its coin, and a sheet with no copper prints its
   assert.ok(doc.getForm().getFields().some((field) => typeof field.getText === "function" && field.getText() === "50 gp"));
 });
 
+await test("a library character saved before backstory and notes were kept still prints", async () => {
+  const old = { ...sheet };
+  delete old.backstory;
+  delete old.notes;
+  const bytes = await buildCharacterSheetPdf(libraryToPdfCharacter({ name: sheet.name, race: sheet.race, class: sheet.class, subclass: "", background: "soldier", level: 1, sheet: old }));
+  assert.equal(Buffer.from(bytes.subarray(0, 5)).toString("latin1"), "%PDF-");
+});
+
 await test("a fighter builds to a PDF with a fillable form", async () => {
   const character = libraryToPdfCharacter({
     name: sheet.name,
