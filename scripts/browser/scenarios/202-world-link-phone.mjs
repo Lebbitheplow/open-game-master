@@ -10,7 +10,7 @@
 // Then every other view of WorldForge is walked with its forms open: the
 // wiki's folders and new entry, an entry's editor, the web, the timeline
 // with its calendars, the atlas with a pin, a region and the map's settings,
-// secrets, stubs, types and health. Before this, a calendar's pencil and
+// secrets, stubs, types and health, at the usual and the largest Text size. Before this, a calendar's pencil and
 // cross were 12 by 12 and a region's colours 20 by 20.
 import { check, eventually, untilStill } from "../lib.mjs";
 
@@ -46,7 +46,8 @@ const scenario = {
             if (seen.has(pressed) || pressed.matches(".wf-pin")) continue;
             seen.add(pressed);
             const box = pressed.getBoundingClientRect();
-            if (box.width === 0 || box.height === 0) continue;
+            // A folded <details> keeps its rows' boxes, unseen.
+            if (box.width === 0 || box.height === 0 || !pressed.checkVisibility()) continue;
             // In a list that scrolls on its own, a row out of sight is not
             // over what lies below the list.
             const list = pressed.closest('[data-testid="world-folders"]')?.getBoundingClientRect();
@@ -175,13 +176,8 @@ const scenario = {
       await fingerSized('[data-tour="world-link-editor"]', "a second culture");
       await shots("culture");
 
-      // ---- the largest Text size (src/lib/theme-mode.ts settle) ----
-      await page.evaluate(() => {
-        const top = document.documentElement;
-        top.style.setProperty("--ui-scale", "1.5");
-        top.style.fontSize = "150%";
-        top.dataset.textSize = "large";
-      });
+      // ---- the largest Text size ----
+      await textSize(page, 1.5);
       await untilStill(page).catch(() => undefined);
       await editor.scrollIntoViewIfNeeded();
       await fingerSized('[data-tour="world-link-editor"]', "a second culture at the largest text");
@@ -191,15 +187,28 @@ const scenario = {
       await fingerSized('section[aria-label="Links"]', "the entry's links at the largest text");
       await shots("links-large-text");
 
-      await everyView({ t, shop, id, fingerSized, shots, mira, folk, crown });
+      const world = { t, shop, id, fingerSized, shots, mira, folk, crown };
+      await everyView({ ...world, scale: 1 });
+      await everyView({ ...world, scale: 1.5 });
     } finally {
       await api.delete(`${base}/api/workshops/${id}`).catch(() => {});
     }
   },
 };
 
+// The reader's Text size, as src/lib/theme-mode.ts settles it.
+async function textSize(page, scale) {
+  await page.evaluate((scale) => {
+    const top = document.documentElement;
+    top.style.setProperty("--ui-scale", String(scale));
+    top.style.fontSize = scale === 1 ? "" : `${scale * 100}%`;
+    if (scale === 1) delete top.dataset.textSize;
+    else top.dataset.textSize = "large";
+  }, scale);
+}
+
 // The rest of the editor, view by view, each with the forms it opens.
-async function everyView({ t, shop, id, fingerSized, shots, mira, folk, crown }) {
+async function everyView({ t, shop, id, fingerSized, shots, mira, folk, crown, scale }) {
   const { page, api, root } = t;
   const seeded = await api.patch(`${shop}/world`, {
     data: {
@@ -223,6 +232,7 @@ async function everyView({ t, shop, id, fingerSized, shots, mira, folk, crown })
   const panel = page.locator(`${root}[data-world-at]`).locator("visible=true").first();
   const at = async (view, ready, where = "") => {
     await t.open(`/workshop/${id}?system=world&view=${view}${where}`);
+    await textSize(page, scale);
     await eventually(() => ready().isVisible(), { timeoutMs: 30_000, label: `the ${view} view` });
   };
   const press = async (button, opened, label) => {
@@ -232,8 +242,8 @@ async function everyView({ t, shop, id, fingerSized, shots, mira, folk, crown })
   };
   const button = (name, scope = panel) => scope.getByRole("button", { name }).locator("visible=true").first();
   const read = async (where, picture = false) => {
-    await fingerSized("[data-world-at]", where);
-    if (picture) await shots(where.replace(/[^a-z]+/gi, "-"));
+    await fingerSized("[data-world-at]", scale === 1 ? where : `${where} at the largest text`);
+    if (picture && scale === 1) await shots(where.replace(/[^a-z]+/gi, "-"));
   };
 
   // ---- the wiki: type filters, folders, a new entry ----
@@ -280,6 +290,7 @@ async function everyView({ t, shop, id, fingerSized, shots, mira, folk, crown })
   const box = await surface().boundingBox();
   await page.touchscreen.tap(box.x + box.width * 0.62, box.y + box.height * 0.82);
   await eventually(() => card().getByRole("radiogroup", { name: "Colour" }).isVisible(), { label: "the region's card" });
+  await press(card().getByText(/^Corners/), () => card().getByRole("button", { name: "Add a corner" }), "the region's corners");
   await read("a region's card", true);
   await t.tap(panel.getByRole("radio", { name: "Draw a region" }));
   await eventually(() => panel.locator('[data-testid="atlas-region-by-numbers"]').isVisible(), { label: "a region by hand" });
