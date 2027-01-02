@@ -34,7 +34,7 @@ import { readBookText } from "@/lib/pdf-import/book-text";
 // Every chip here is ui.btnSmall trimmed to chip size; the lit colours say
 // who reads the entry, so they stay per choice.
 // The rows that hold them carry text-xs: a button inherits its font here.
-const chip = cn(ui.btnSmall, "px-2.5 py-1.5");
+const chip = cn(ui.btnSmall, "px-2.5 py-1.5 pointer-coarse:min-h-10");
 const CATEGORY_OPTIONS = WORLD_LORE_CATEGORIES.map((category) => ({
   value: category,
   label: CATEGORY_LABELS[category],
