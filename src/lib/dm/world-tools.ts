@@ -38,11 +38,13 @@ import { publishTitleCard } from "@/lib/dm/scene-state";
 import { handleApplyHazard } from "@/lib/dm/hazard-tools";
 import { describeWeather, weatherExposure, weatherTravelFactor } from "@/lib/srd/weather";
 import type { Weather } from "@/lib/scene/state";
-import { advance, ADVANCE_UNITS, describeDuration, describeInstant, MINUTES_PER_DAY, restMinutes, toldInstant } from "@/lib/dm/calendar";
+import { advance, ADVANCE_UNITS, describeDuration, describeInstant, MINUTES_PER_DAY, passVerb, restMinutes, toldInstant } from "@/lib/dm/calendar";
 import { longRestCountsFrom, passRestingDays, restingDaysLine, restingDaysResult } from "@/lib/dm/rest-benefits";
 import { handleTakeRest } from "@/lib/dm/rest-tools";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { arrivedThisTurn, marchedOn } from "@/lib/dm/march-place";
+import { partingNote, ridingHere, setsOffWith, someOfScene } from "@/lib/dm/on-the-road";
+import { inTheScene } from "@/lib/dm/party-split";
 import { journeyAsked } from "@/lib/dm/ways";
 import { continued, rememberRest } from "@/lib/dm/journey-rest";
 import { stoppedJourney } from "@/lib/dm/stopped-journey";
@@ -690,12 +692,6 @@ const passTimeSchema = z.object({
 // "Revert this turn" (audit/revert-turn): the turn's moves are kept
 // (src/lib/db/clock-moves.ts), and the revert puts the instant back with the
 // sheet changes the time made, all audited (issue #622).
-// "1 hour passes", "10 minutes pass", "3 hours 20 minutes pass": singular
-// only for one of one unit.
-function passVerb(minutes: number): string {
-  return [1, 60, MINUTES_PER_DAY, 7 * MINUTES_PER_DAY].some((unit) => unit === Math.round(minutes)) ? "passes" : "pass";
-}
-
 export function handlePassTime(
   campaign: Campaign,
   turnId: string,
@@ -882,6 +878,10 @@ export function handleTravel(
       ...(settled.arriveAt ? { arriveAt: settled.arriveAt } : {}),
       note: `${typeof voyage.note === "string" ? `${voyage.note} ` : ""}${settled.note}`,
     };
+  }
+  if (turn.actor === "ai" && !args.aboard) {
+    const riding = ridingHere(campaign.id);
+    args = riding ? { ...args, aboard: riding } : args;
   }
   const gone = args.days !== undefined ? travelDays(campaign, turn, { ...args, days: args.days }, travellers, sheets, sheetsById) : travelStretch(campaign, turn, args, travellers, sheets, sheetsById);
   const dayHours = args.days === undefined ? 0 : sailsThroughTheNight(args.aboard) ? dayOnTheRoad(campaign, args.aboard) : (args.hours ?? NORMAL_TRAVEL_HOURS);
@@ -1390,10 +1390,13 @@ function travelStretch(
         ? "A slow pace lets the party travel stealthily if they wish."
         : "A normal pace carries no perception penalty, and like a fast one it allows no stealth: Stealth checks are refused until the march ends.";
 
-  // Where the map has them after it, for the whole party's walk
-  // (march-place.ts). A crossing between realms lands them itself.
-  const afoot = listSheets(campaign.id).filter((sheet) => !sheet.summon);
-  const mapNote = !getClock(campaign.id).journey && afoot.every((sheet) => travellers.some((traveller) => traveller.id === sheet.id)) ? marchedOn(campaign.id, leg.miles, leg.minutes, args.reason ?? "") : "";
+  // Where the map has them after it (march-place.ts): everyone in the scene,
+  // or those of them the storyteller sent. A crossing between realms lands
+  // a whole party itself, and a person at the console says who went with move_party.
+  const some = someOfScene(campaign, travellers);
+  const crossing = Boolean(getClock(campaign.id).journey);
+  const mapNote = (crossing && !some) || (some && turn.actor !== "ai") || !inTheScene(campaign).some((sheet) => !sheet.isCompanion && travellers.some((traveller) => traveller.id === sheet.id)) ? ""
+    : marchedOn(campaign.id, leg.miles, leg.minutes, args.reason ?? "", { aboard: args.aboard, ...(some ? { ids: some.ids } : { setsOff: setsOffWith(campaign, args.aboard, args.reason ?? "") }) }) + (some && !crossing ? partingNote(campaign, some.staying, args.aboard) : "");
 
   const minutesOnRoad = "error" in moved ? null : moved.minutes;
   if (extra <= 0) {

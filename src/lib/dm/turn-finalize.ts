@@ -69,9 +69,11 @@ import { fightNames, getActiveEncounter } from "@/lib/db/encounters";
 import { markToldLines } from "@/lib/dm/split-told";
 import { settleTableWait } from "@/lib/dm/table-wait";
 import { wakeDm } from "@/lib/dm/wake";
+import { heardFromAfar } from "@/lib/dm/presence";
 import { dmTurnTools, dmTurnTuning } from "@/lib/dm/turn-tools";
 import { handleLocationCall } from "@/lib/dm/turn-location";
 import { forgetToolsSent, playerLinesSinceDm, recentGmMessages, recentGmNarrations, tableSpelling, turnCalls, type TurnContext } from "@/lib/dm/turn-context";
+import { takeToTheRoad } from "@/lib/dm/on-the-road";
 
 // Whether a reply is owed to a group the scene is not with, once this one is
 // written: the turn that follows cuts to them.
@@ -300,9 +302,15 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
     // turn's tools.
     dmTurnId: turn.id,
     speech: modelTextLines(context.campaign, content, spoken),
+    afar: heardFromAfar(turn.id),
     ritualOutcomes,
   });
   publishWithSeq(campaignId, claimed === null ? seq : allocateSeq(campaignId), "message_added", { message });
+  // Told setting out and not arriving, they are on the way (on-the-road.ts):
+  // after the passage, whose speakers waved them off at the place they left.
+  if (turn.actor === "ai" && takeToTheRoad(context.campaign, { told: seq })) {
+    markToldLines(context.campaign, turn, content);
+  }
   if (questRead) {
     const reportSeq = allocateSeq(campaignId);
     const report = insertCampaignMessage({ campaignId, seq: reportSeq, authorType: "system", glyph: "system-party",

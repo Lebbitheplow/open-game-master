@@ -14,6 +14,7 @@ import { getParty, updateParty } from "@/lib/db/party";
 import { listSheets } from "@/lib/db/sheets";
 import { departureNote, departureOpenings } from "@/lib/dm/departure";
 import { currentTurnId } from "@/lib/dm/job-control";
+import { marchersThisTurn } from "@/lib/dm/march-place";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { fightingParty } from "@/lib/dm/party-budget";
 import { partingAsk, type PartingAsk } from "@/lib/dm/parting-ask-logic";
@@ -100,6 +101,11 @@ export function settledAway(campaign: Campaign, sheets?: CharacterSheet[]): Part
 // The sheets in the scene: all of them while the party is together.
 export function sceneSheets(campaignId: string, sheets: CharacterSheet[]): CharacterSheet[] {
   return inScene(getParty(campaignId).away, sheets);
+}
+
+// The party's own in the scene (members).
+export function inTheScene(campaign: Campaign): CharacterSheet[] {
+  return inScene(getParty(campaign.id).away, members(campaign));
 }
 
 // Who is elsewhere, by id, with the place: for GAME STATE's party lines and
@@ -340,6 +346,11 @@ function whoGoes(campaign: Campaign, party: readonly CharacterSheet[], refs: unk
   // The AI's move of "everyone", in a turn whose players parted the party
   // (readParting): a move of those who go.
   const unsaid = !byPerson && !said.length && !samePlaceName(to, from);
+  // And so is one that follows a travel of some of them (march-place.ts).
+  const marched = unsaid ? marchersThisTurn(campaign.id) : [];
+  if (marched.length && marched.every((id) => inTheScene(campaign).some((sheet) => sheet.id === id))) {
+    return { named: marched, all };
+  }
   const parting = unsaid ? partingNow(campaign) : null;
   return { named: parting ? parting.goes.map((sheet) => sheet.id) : unsaid ? othersOfThisTurn(campaign, to) : said, all };
 }
@@ -355,7 +366,9 @@ export function errandMove(campaign: Campaign, refs: unknown, to: { name: string
 
 // One move_party read against who is where, before the place changes. Null
 // when the whole party is together and stays so: nothing to keep.
-export function planPartyMove(campaign: Campaign, refs: unknown, to: string, from: string, byPerson: boolean): PartyMove | null {
+// `heard`: the newest line answered for those left behind, where it is not the
+// newest the GM wrote (on-the-road.ts).
+export function planPartyMove(campaign: Campaign, refs: unknown, to: string, from: string, byPerson: boolean, heard?: number): PartyMove | null {
   const party = members(campaign);
   const away = getParty(campaign.id).away;
   const { named, all } = whoGoes(campaign, party, refs, to, from, byPerson);
@@ -370,6 +383,7 @@ export function planPartyMove(campaign: Campaign, refs: unknown, to: string, fro
     to,
     named,
     ...heardSeqs(campaign.id, byPerson),
+    ...(heard === undefined ? {} : { heard, heardHere: heard }),
     now: getClock(campaign.id).instant,
     back: cameFrom(campaign.id),
     // Whoever is elsewhere and has written that they go to this very place

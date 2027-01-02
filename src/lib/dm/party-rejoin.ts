@@ -4,6 +4,7 @@ import { getCurrentLocation } from "@/lib/db/locations";
 import type { CampaignMessage } from "@/lib/db/messages";
 import { getParty } from "@/lib/db/party";
 import { listSheets } from "@/lib/db/sheets";
+import { minutesAway, minutesBehind, passTheWay, PLAYED_MINUTES } from "@/lib/dm/catch-up";
 import { saidAloud } from "@/lib/dm/ooc-question";
 import { fightingParty } from "@/lib/dm/party-budget";
 import { comingTo, parseRejoin, rejoinPlan, rejoinReading, waitingElsewhere, type Rejoined, type RejoinGroup } from "@/lib/dm/party-rejoin-logic";
@@ -72,11 +73,20 @@ export async function rejoinIfSaid(
   const now = settledAway(campaign, listSheets(campaign.id));
   const stillGone = new Set(now.flatMap((group) => group.ids));
   const plan = rejoinPlan({ here: party.map((sheet) => sheet.id).filter((id) => !stillGone.has(id)), away: now, named, read: found });
-  const place = getCurrentLocation(campaign.id)?.name ?? here;
+  const at = getCurrentLocation(campaign.id);
+  const place = at?.name ?? here;
+  // Nobody is there before the way is gone (catch-up.ts). One with nights on
+  // it is played: the scene cuts to those who set out, as to any who wait.
+  const way = !at ? 0 : plan.join.length ? minutesBehind(campaign.id, at.id, plan.join) : plan.goTo ? minutesAway(campaign.id, at.id, plan.goTo) : 0;
+  if (way > PLAYED_MINUTES) {
+    return false;
+  }
   if (plan.join.length) {
+    passTheWay(campaign, way, place);
     return !("error" in handleLocationCall(campaign, "move_party", JSON.stringify({ name: place, characterIds: plan.join }), false, true));
   }
   if (plan.goTo) {
+    passTheWay(campaign, way, plan.goTo);
     return !("error" in handleLocationCall(campaign, "move_party", JSON.stringify({ name: plan.goTo }), false, true));
   }
   return false;

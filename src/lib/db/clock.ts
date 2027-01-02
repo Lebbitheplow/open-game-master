@@ -368,6 +368,14 @@ export function setMarchSetOut(campaignId: string, setOut: CampaignClock["setOut
   setClock(campaignId, setOut ? { ...rest, setOut } : rest);
 }
 
+// The places that are only a stretch of road, while somebody is on one
+// (src/lib/dm/on-the-road.ts).
+export function setRoads(campaignId: string, roads: NonNullable<CampaignClock["roads"]>) {
+  const { roads: _was, ...rest } = getClock(campaignId);
+  void _was;
+  setClock(campaignId, roads.length ? { ...rest, roads } : rest);
+}
+
 // The ways gone between places (src/lib/dm/ways.ts).
 export function setWays(campaignId: string, ways: NonNullable<CampaignClock["ways"]>) {
   setClock(campaignId, { ...getClock(campaignId), ways });

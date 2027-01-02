@@ -1,9 +1,11 @@
 // The party moved or the place it stands in described: update_location and
 // move_party.
-import { noteMove } from "@/lib/dm/scene-time";
+import { noteMove, noteWait } from "@/lib/dm/scene-time";
 import { getClock, setArrival, setMarchSetOut, setTravelPace } from "@/lib/db/clock";
-import { arrivedAt, filedAtSetOut } from "@/lib/dm/march-place";
+import { arrivedAt, AWAY_MINUTES, filedAtSetOut, noteArrival, roadAt } from "@/lib/dm/march-place";
+import { leaveRoads, movedToRoad, offTheRoad, roadAboard, takeToTheRoad } from "@/lib/dm/on-the-road";
 import { arrivesTooSoon } from "@/lib/dm/stopped-journey";
+import { minutesBehind, PLAYED_MINUTES } from "@/lib/dm/catch-up";
 import { hoursLeftOut, moveAsked } from "@/lib/dm/ways";
 import { distanceOf } from "@/lib/dm/ways-logic";
 import { describeDuration } from "@/lib/dm/calendar";
@@ -24,6 +26,7 @@ import { ridingAboard } from "@/lib/dm/march-state";
 import { enqueueLocationMap } from "@/lib/dm/maps";
 import {
   getCurrentLocation,
+  getLocation,
   getLocationByName,
   setLocationLinks,
   updateCurrentLocationDetails,
@@ -36,6 +39,7 @@ import { filePlace } from "@/lib/dm/place-filing";
 import { normalizeDirection, normalizeDistance, type PlaceDirection } from "@/lib/overworld/places";
 import { sceneHoldsSettlement, villageTerrainOf } from "@/lib/overworld/settlement";
 import { hearNewsOnArrival } from "@/lib/world/news";
+import { textKey } from "@/lib/language/text-logic";
 import { sceneIds } from "@/lib/ambience/catalog";
 import { followSceneAmbience } from "@/lib/dm/ambience-tools";
 import { placeIsWritten, populateSettlement } from "@/lib/dm/settlement";
@@ -95,7 +99,7 @@ export function handleLocationCall(
   // lies from where the party set out. A direction or distance off the list
   // is no hint at all rather than a refusal: the arrival is the part that
   // matters.
-  const partOf = typeof args.partOf === "string" ? args.partOf.trim().slice(0, 80) : "";
+  let partOf = typeof args.partOf === "string" ? args.partOf.trim().slice(0, 80) : "";
   const direction = normalizeDirection(args.direction);
   const distance = normalizeDistance(args.distance);
   // A kind of place off the sound list is no sound rather than a refusal,
@@ -152,6 +156,8 @@ export function handleLocationCall(
   let carried = 0;
   // Hours the way took before and no travel has passed (ways.ts).
   let untold: { minutes: number; name: string } | null = null;
+  // Hours those who join the scene had to come (catch-up.ts).
+  let behind = 0;
   // And the minutes this move takes for it, over a way gone before.
   let takes = 0;
   // The way the party came, for where a new place lands on the region map.
@@ -165,8 +171,22 @@ export function handleLocationCall(
     if (!name) {
       return { error: "move_party needs a location name.", retry: true };
     }
-    const previous = getCurrentLocation(campaign.id);
+    // Those who set out this turn and are on the way still (on-the-road.ts).
+    const taken = byPerson ? null : movedToRoad(campaign, name, args.characterIds);
+    if (taken) {
+      return { ok: true, location: taken.name, note: "Recorded: they are on the way. Continue the scene." };
+    }
+    const stoodAt = getCurrentLocation(campaign.id);
+    let previous = stoodAt;
     const onRecord = getLocationByName(campaign.id, name);
+    // Nothing is part of a road, and no town of the coach they came in: taken
+    // for an errand beside it, the arrival moved nobody.
+    const under = stoodAt ? roadAt(campaign.id, stoodAt.id) : null;
+    const leavesRoad = Boolean(under) && !byPerson && args.aboard !== true && (!under?.named || (scene !== undefined && sceneHoldsSettlement(scene)));
+    if (leavesRoad && textKey(partOf) === textKey(stoodAt?.name ?? "")) {
+      partOf = "";
+    }
+    const who = leavesRoad ? offTheRoad(campaign, args.characterIds) : args.characterIds;
     // Who goes, read against who is where (src/lib/dm/party-split.ts), before
     // the place changes. A party that has not set out yet has not split: the
     // model's first move_party of a table names nobody left behind, whatever
@@ -178,12 +198,25 @@ export function handleLocationCall(
     // An errand in the same town, a room of the same house, a doorway: nobody
     // parts over it (same-site.ts). The scene stays and holds both, or goes
     // with everyone.
-    const errand = previous && !byPerson ? errandMove(campaign, args.characterIds, { name: onRecord?.name ?? name, partOf, distance, scene }, previous.name) : null;
+    // Nor is it an errand once some of them have been hours on the road.
+    const errand = stoodAt && !byPerson && !leavesRoad && getClock(campaign.id).setOut?.placeId !== stoodAt.id ? errandMove(campaign, who, { name: onRecord?.name ?? name, partOf, distance, scene }, stoodAt.name) : null;
     if (errand && !errand.goes) {
-      return { ok: true, location: previous?.name ?? name, note: `Recorded. ${errand.note}` };
+      return { ok: true, location: stoodAt?.name ?? name, note: `Recorded. ${errand.note}` };
     }
     oneScene = errand?.note ?? "";
-    const move = previous || byPerson ? planPartyMove(campaign, errand?.all ?? args.characterIds, name, previous?.name ?? "", byPerson) : null;
+    const plan = () => (previous || byPerson ? planPartyMove(campaign, errand?.all ?? who, name, previous?.name ?? "", byPerson) : null);
+    let move = plan();
+    // The scene leaves those who are on the way for the friends at the inn:
+    // they stay on the road, not at the place they set out from. Where the
+    // move names only some of those this turn's travel took, the rest never
+    // left: "the coach rolls out, and Bram stays" came as a travel of no names
+    // and an arrival of two.
+    const march = getClock(campaign.id).setOut;
+    if (previous && march && ((move && !move.outcome.followed) || (march.ids && onRecord?.id === previous.id)) && takeToTheRoad(campaign)) {
+      previous = getCurrentLocation(campaign.id);
+      move = plan();
+    }
+    const road = previous ? roadAt(campaign.id, previous.id) : null;
     cutTo = Boolean(move) && !move?.outcome.followed;
     // Another realm is reached by a crossing, never by a step (issue 1352):
     // a place across the sea or on another plane needs the arrival a
@@ -209,8 +242,8 @@ export function handleLocationCall(
     // Hours that have not passed (stopped-journey.ts, ways.ts): asked once,
     // before anything is recorded. Not of a cut to the others, of a spell that
     // carries them, or of a person at the console, who is told of it instead.
-    const offTheClock = previous && previous.id !== onRecord?.id && !cutTo && intoRealm === here && !getClock(campaign.id).passage && args.aboard !== true;
-    if (offTheClock) {
+    const offTheClock = previous?.id !== onRecord?.id && !cutTo && intoRealm === here && !getClock(campaign.id).passage && args.aboard !== true;
+    if (previous && offTheClock) {
       // A distance the call names is the storyteller's own word on the way.
       untold = distance || (byPerson && !onRecord) ? null : hoursLeftOut(campaign.id, previous.id, onRecord ? { id: onRecord.id, text: "" } : { text: `${name} ${partOf} ${layoutDescription ?? ""}` });
       const tooSoon = byPerson ? null : arrivesTooSoon(campaign.id, onRecord?.name ?? name) ?? (onRecord ? moveAsked(campaign.id, previous.id, onRecord, untold) : null);
@@ -221,6 +254,16 @@ export function handleLocationCall(
         takes = untold.minutes;
         untold = null;
       }
+    }
+    // Those who come from hours away are not here yet (catch-up.ts). A split
+    // taken back as a mistake is no journey.
+    const joining = previous && move && !byPerson && !cutTo && !move.undo ? Object.keys(move.outcome.arrived) : [];
+    behind = joining.length && previous ? minutesBehind(campaign.id, previous.id, joining) : 0;
+    if (behind > PLAYED_MINUTES) {
+      return {
+        error: `They are ${Number.isFinite(behind) ? `about ${describeDuration(behind)} away by the way the party went` : "in another land, a crossing away"}, so they cannot be here yet. Nothing was recorded. Let that time pass first (travel or pass_time), or go to where they are with move_party and play their journey.`,
+        retry: true,
+      };
     }
     // A new place made in another realm lies there: one a crossing or a
     // spell let the party into by name, or where a spell that lands "in or
@@ -243,7 +286,9 @@ export function handleLocationCall(
     }
     // A group that came from elsewhere set out from where it was.
     const cameFrom = cutTo && move?.outcome.origin ? getLocationByName(campaign.id, move.outcome.origin) : null;
-    setOutFrom = cutTo ? (cameFrom?.id ?? null) : (previous?.id ?? null);
+    const leftId = cutTo ? (cameFrom?.id ?? null) : (previous?.id ?? null);
+    // A road is where nobody set out from: the way began at its start.
+    setOutFrom = (leftId && roadAt(campaign.id, leftId)?.from) || leftId;
     movedToNewLocation = !previous || previous.id !== location.id;
     // Aboard a raft, a boat or a cart, what lies on its deck comes along: the
     // model says so, or the last leg was ridden aboard (travel's aboard) and
@@ -273,11 +318,12 @@ export function handleLocationCall(
     // up as a village of a hundred roofs with six people and two shops; so
     // was the stand-in place it left the others at (2026-12-12).
     wholeParty = !move || (!move.outcome.split && !move.outcome.wasSplit);
-    previousId = previous?.id ?? null;
+    previousId = road?.from ?? previous?.id ?? null;
     // Keep the old area linked to the new one so routes stay consistent. A
     // cut is no route: the two groups may be a day's ride apart.
-    if (previous && previous.id !== location.id && !cutTo) {
-      const merged = withNewNames(location.connections, [previous.name]);
+    const wayStart = road ? getLocation(road.from) : previous;
+    if (previous && previous.id !== location.id && !cutTo && wayStart && wayStart.id !== location.id) {
+      const merged = withNewNames(location.connections, [wayStart.name]);
       if (merged.length !== location.connections.length) {
         location =
           updateCurrentLocationDetails(campaign.id, { connections: merged }) ?? location;
@@ -301,13 +347,21 @@ export function handleLocationCall(
       // The walk takes its time (scene-time.ts): not a step below decks of a
       // vessel under way, whose hours are the journey's.
       const walked = args.aboard !== true ? noteMove(campaign, { from: previous, to: location, partOf, distance, byPerson, known: takes }) : 0;
-      if (!move?.outcome.stayed.length && previous.realmId === location.realmId) {
-        way = arrivedAt(campaign.id, previous.id, location.id, direction, walked);
+      if (previous.realmId === location.realmId) {
+        if (road && args.aboard === true && !move?.outcome.stayed.length) {
+          way = roadAboard(campaign, previous.id, location);
+        } else if (!move?.outcome.stayed.length || road || march?.placeId === previous.id || walked >= AWAY_MINUTES) {
+          way = arrivedAt(campaign.id, previous.id, location.id, direction, walked);
+        } else {
+          noteArrival(campaign.id, previous.id, location.id);
+        }
       }
     }
+    noteWait(campaign, behind);
     if (movedToNewLocation && getClock(campaign.id).setOut) {
       setMarchSetOut(campaign.id, null);
     }
+    leaveRoads(campaign);
   } else {
     previousLayout = getCurrentLocation(campaign.id)?.layoutDescription ?? "";
     location = updateCurrentLocationDetails(campaign.id, { layoutDescription, connections });
@@ -428,6 +482,7 @@ export function handleLocationCall(
       (split ? ` ${split}` : "") +
       (oneScene ? ` ${oneScene}` : "") +
       (takes ? ` The way here takes about ${describeDuration(takes)}, as it did before: the clock moves on by it as this reply ends, so tell the hours too.` : "") +
+      (behind ? ` Whoever joins them had about ${describeDuration(behind)} to come: the clock moves on by it as this reply ends, so tell the hours too.` : "") +
       (untold ? ` ${untold.name} was about ${describeDuration(untold.minutes)} from where they were, and the clock has not moved for it: if this is there, ${byPerson ? "move the clock for the way" : "call travel for the way before you tell of it"}.` : "") +
       (seenHere.length ? ` What has become of this place since they knew it, for them to see: ${seenHere.join(" ")}` : "") +
       (heardNews.length ? ` Word the party hears here (the table has read it; let the people of the place speak of it, without reading it out again): ${heardNews.join(" ")}` : "") +

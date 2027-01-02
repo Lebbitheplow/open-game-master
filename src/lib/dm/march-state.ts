@@ -15,6 +15,10 @@ import { WAYS_MAX, type Way } from "@/lib/dm/ways-logic";
 export const REST_GOES_ON_MINUTES = 60;
 const MINUTES_A_DAY = 24 * 60;
 
+// How far somebody has come: the miles, the minutes of them, the course made
+// good (ways-logic.ts) and what they ride aboard.
+export type RoadStretch = { miles: number; minutes?: number; course?: { x: number; y: number }; aboard?: string };
+
 export type MarchState = {
   // The pace the party is marching at, set by travel and cleared when they
   // stop (a rest, pass_time). check_notice reads it: a fast pace is -5 to
@@ -46,7 +50,14 @@ export type MarchState = {
   // the map still has them at until move_party names where the road ended
   // (march-place.ts), with the minutes of it and the course made good (ways-
   // logic.ts). Gone once they move.
-  setOut?: { placeId: string; miles: number; minutes?: number; course?: { x: number; y: number } };
+  // `ids`: only these of those in the scene walked it, and the rest are still
+  // there. `loop`: a walk out and home again, which ends where it began.
+  setOut?: RoadStretch & { placeId: string; ids?: string[]; loop?: true };
+  // The places the map has for those still on the way (on-the-road.ts): the
+  // place by its location id, where the way began, and how far along it.
+  // `named`: a place the storyteller named aboard what they ride ("The Mail
+  // Coach"), which stays on the map when they get down.
+  roads?: Array<RoadStretch & { placeId: string; from: string; named?: true }>;
   // The ways the party has gone between places, by location id, with the
   // bearing and the minutes of each (ways-logic.ts).
   ways?: Way[];
@@ -186,6 +197,21 @@ function normalizeStopped(raw: unknown): MarchState["stopped"] {
   };
 }
 
+const ROADS_MAX = 8;
+
+function normalizeStretch(raw: unknown): RoadStretch | null {
+  const entry = raw && typeof raw === "object" ? (raw as { miles?: unknown; minutes?: unknown; course?: { x?: unknown; y?: unknown } | null; aboard?: unknown }) : null;
+  if (!entry || !Number.isFinite(Number(entry.miles)) || Number(entry.miles) < 0) {
+    return null;
+  }
+  return {
+    miles: Math.min(100_000, Number(entry.miles)),
+    ...(Number(entry.minutes) > 0 ? { minutes: Math.min(1_000_000, Number(entry.minutes)) } : {}),
+    ...(Number.isFinite(entry.course?.x) && Number.isFinite(entry.course?.y) ? { course: { x: Number(entry.course?.x), y: Number(entry.course?.y) } } : {}),
+    ...(typeof entry.aboard === "string" && entry.aboard ? { aboard: entry.aboard.slice(0, 40) } : {}),
+  };
+}
+
 // The party is still aboard what it rode: the last leg on the road was ridden
 // aboard a wagon or a ship (travel's `aboard`) and the clock has not moved
 // since it ended. move_party then carries what lies on the deck along.
@@ -218,16 +244,19 @@ export function normalizeMarch(record: Record<string, unknown>): MarchState {
   const brokenAt = bounded(brokenRaw?.at, 0, Number.MAX_SAFE_INTEGER);
   const brokenLeft = bounded(brokenRaw?.left, 1, 14 * 24 * 60);
   const brokenRest = brokenAt !== undefined && brokenLeft !== undefined ? { at: brokenAt, left: brokenLeft } : undefined;
-  const setOutRaw = record.setOut as { placeId?: unknown; miles?: unknown; minutes?: unknown; course?: { x?: unknown; y?: unknown } } | null | undefined;
+  const id = (value: unknown) => (typeof value === "string" && value.length <= 80 ? value : "");
+  const setOutRaw = record.setOut as { placeId?: unknown; ids?: unknown; loop?: unknown } | null | undefined;
+  const walked = normalizeStretch(setOutRaw);
   const setOut =
-    typeof setOutRaw?.placeId === "string" && setOutRaw.placeId && setOutRaw.placeId.length <= 80 && Number(setOutRaw.miles) > 0
-      ? {
-          placeId: setOutRaw.placeId,
-          miles: Math.min(100_000, Number(setOutRaw.miles)),
-          ...(Number(setOutRaw.minutes) > 0 ? { minutes: Math.min(1_000_000, Number(setOutRaw.minutes)) } : {}),
-          ...(Number.isFinite(setOutRaw.course?.x) && Number.isFinite(setOutRaw.course?.y) ? { course: { x: Number(setOutRaw.course?.x), y: Number(setOutRaw.course?.y) } } : {}),
-        }
+    id(setOutRaw?.placeId) && walked && walked.miles > 0
+      ? { placeId: id(setOutRaw?.placeId), ...walked, ...(ids(setOutRaw?.ids).length ? { ids: ids(setOutRaw?.ids) } : {}), ...(setOutRaw?.loop === true ? { loop: true as const } : {}) }
       : undefined;
+  const roads = (Array.isArray(record.roads) ? record.roads : [])
+    .flatMap((raw: { placeId?: unknown; from?: unknown; named?: unknown } | null) => {
+      const stretch = normalizeStretch(raw);
+      return stretch && id(raw?.placeId) && id(raw?.from) ? [{ placeId: id(raw?.placeId), from: id(raw?.from), ...stretch, ...(raw?.named === true ? { named: true as const } : {}) }] : [];
+    })
+    .slice(-ROADS_MAX);
   const marched = (Array.isArray(record.marched) ? record.marched : [])
     .map((leg: { end?: unknown; minutes?: unknown; ids?: unknown; carried?: unknown } | null) => ({
       end: bounded(leg?.end, 0, Number.MAX_SAFE_INTEGER),
@@ -311,6 +340,7 @@ export function normalizeMarch(record: Record<string, unknown>): MarchState {
     ...(shortRest ? { shortRest } : {}),
     ...(brokenRest ? { brokenRest } : {}),
     ...(setOut ? { setOut } : {}),
+    ...(roads.length ? { roads } : {}),
     ...(objects ? { objects } : {}),
     ...(marched.length ? { marched } : {}),
     ...(heatEntries.length ? { heat: Object.fromEntries(heatEntries) } : {}),

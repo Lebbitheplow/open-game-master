@@ -3,7 +3,9 @@ import { isErrorResponse, requireDm } from "@/lib/campaign-api";
 import { consoleAdjudications } from "@/lib/dm/invoke-catalog";
 import { invokeEngine } from "@/lib/dm/invoke";
 import { agentTurnBegunBefore, agentTurnFor, isAgentRequest, recordAgentCall } from "@/lib/dm/agent-turn";
+import { openPresence } from "@/lib/dm/presence";
 import { refuseDuringBreak } from "@/lib/dm/table-break";
+import { listSheets } from "@/lib/db/sheets";
 import { enemyCallRefusal } from "@/lib/workshop/test-seats-logic";
 
 export const runtime = "nodejs";
@@ -107,6 +109,10 @@ export async function POST(
   // A connected agent program gets the AI's rails, not the console's
   // correction power (src/lib/dm/agent-turn.ts).
   const agent = agentCall ? agentTurnFor(campaignId) : null;
+  if (agent) {
+    // Who was elsewhere before its first call (src/lib/dm/presence.ts).
+    openPresence(campaign, agent.id, listSheets(campaignId));
+  }
   const outcome = await invokeEngine(
     campaign,
     agent ? { kind: "ai", turnId: agent.id } : { kind: "human", userId: user.id },

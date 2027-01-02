@@ -1,4 +1,4 @@
-import { GOES, goneAfter, leftBehind, staysAlong, type PostLine } from "@/lib/dm/parting-words";
+import { GOES, goneAfter, leftBehind, saidToStay, staysAlong, type PostLine } from "@/lib/dm/parting-words";
 import { SPOKEN_SPAN, spokenAside } from "@/lib/dm/spoken-aside";
 import { LIST_REF, SINGLE_REF } from "@/lib/dm/arg-coerce";
 import { containsPhrase, textKey, words as wordsOf } from "@/lib/language/text-logic";
@@ -784,6 +784,25 @@ const NO_PLACE_WORDS = new Set(
 export const GROUP_GOES =
   /\b(?:let['’]?s|let us)\s+(?:all\s+)?(?:go|get|head|move|leave|follow|be off|press on|make for|return|keep going|keep moving)\b|\b(?:take|takes|lead|leads|bring|brings|show|shows|guide|guides|get|gets|row|rows|ferry|ferries|carry|carries|walk|walks)\s+us\b|\b(?:come|comes|coming|walk|walks|go|goes)\s+with\s+us\b|\bwe(?:\s+all)?\s+(?:go|head|leave|follow|move|press on|make for|set off|set out|return|walk|ride|row|climb|cross|enter)\b|\b(?:take|takes|taking|took)\s+the\s+lead\b|\b(?:lead|leads|leading)\s+(?:the\s+)?(?:way|party|others|group|rest|them)\b|\b(?:all|everyone|everybody)\s+(?:together|go|goes|follow|follows)\b|\bnobody\s+stays\b|\bwait(?:s|ing)?\s+(?:up|for\s+(?:me|us|him|her|them|the\s+(?:others|rest)))\b/i;
 
+// A destination without how they get there: "Millbrook by mail coach", where
+// the players wrote "the mail coach to Millbrook", had a "by" nobody said and
+// so named no place, every time (live session, 2027-01-02). A place the
+// players wrote that way ("the mill by the river") keeps its name; in any
+// language a proper name ends where the reader's own words begin.
+function withoutTheRide(to: string, words: string, said: ReadonlySet<string>): string {
+  if (containsPhrase(words, to)) {
+    return to;
+  }
+  const ride = to.match(/^(.+?)\s+(?:by|via|aboard)\s/i)?.[1];
+  if (ride && containsPhrase(words, ride)) {
+    return ride;
+  }
+  const parts = to.trim().split(/\s+/);
+  const own = parts.findIndex((part) => wordsOf(part).some((word) => !said.has(textKey(word))));
+  const name = own > 0 ? parts.slice(0, own).join(" ") : "";
+  return name && /^\p{Lu}/u.test(parts[own - 1]) && containsPhrase(words, name) ? name : to;
+}
+
 // The part of a quote the players wrote as an act: what is left of it once
 // the words said aloud are set aside, and found in the players' own acts
 // (`acts`, a textKey of spokenAside). "" for a quote that is only spoken
@@ -865,18 +884,20 @@ export function parseParting(reply: string, party: readonly Named[], lines: read
   }
   const held = entries.filter((entry) => entry.held);
   const placed = [...held, ...entries.filter((entry) => !entry.held && held.some((other) => other.way === entry.way && other.id !== entry.id && containsPhrase(other.quote, entry.name)))];
-  // A line that makes the move everyone's parts nobody, whoever said it.
-  if (table.english && placed.some((entry) => GROUP_GOES.test(entry.quote))) {
+  // A line that makes the move everyone's parts nobody, whoever said it,
+  // unless a hero the reading has staying is plainly said to stay.
+  if (table.english && placed.some((entry) => GROUP_GOES.test(entry.quote)) && !placed.some((entry) => entry.way === 0 && saidToStay(lines, entry, GROUP_GOES))) {
     return null;
   }
   // Where a leaver goes, or "" when the reading names no place the players
   // did: words of the reader's own, the place they stand in, or no place.
   const destination = (entry: Placed): string => {
-    const named = wordsOf(entry.to).map(textKey);
-    if (!named.length || samePlace(entry.to, place) || named.some((word) => !saidWords.has(word))) {
+    const to = withoutTheRide(entry.to, words, saidWords);
+    const named = wordsOf(to).map(textKey);
+    if (!named.length || samePlace(to, place) || named.some((word) => !saidWords.has(word))) {
       return "";
     }
-    return table.english && named.every((word) => NO_PLACE_WORDS.has(word)) ? "" : entry.to;
+    return table.english && named.every((word) => NO_PLACE_WORDS.has(word)) ? "" : to;
   };
   // The ways somebody plainly leaves by: one of those the reading sends that
   // way acted (their quote is no line only spoken), names a place, and at an

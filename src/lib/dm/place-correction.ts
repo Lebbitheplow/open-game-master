@@ -34,6 +34,7 @@ import { awayIdsOf, correctionLine, placeAway } from "@/lib/dm/party-split-logic
 import { filePlace } from "@/lib/dm/place-filing";
 import { runningDmJob } from "@/lib/dm/queue";
 import { standInRealm } from "@/lib/dm/turn-location";
+import { leaveRoads } from "@/lib/dm/on-the-road";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
 import { textKey } from "@/lib/language/text-logic";
 import { HOME_REALM } from "@/lib/realms/realm-logic";
@@ -126,6 +127,7 @@ export function correctPartyPlace(campaign: Campaign, wanted: CorrectedPlace, ch
     // They stand somewhere, so they are on no march, and nobody has just
     // walked here from the place that was wrong.
     setMarchSetOut(campaign.id, null);
+    leaveRoads(campaign);
     setTravelPace(campaign.id, null);
     updateParty(campaign.id, (current) => ({ ...current, came: null }));
     setCampaignScene(campaign.id, at.name);

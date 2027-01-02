@@ -98,6 +98,7 @@ import { listSheets } from "@/lib/db/sheets";
 import { landWaits } from "@/lib/dm/retort-wait";
 import { settleBoard } from "@/lib/dm/board-settle";
 import { adoptPetName } from "@/lib/dm/pet-name";
+import { withTravellers } from "@/lib/dm/on-the-road";
 
 const MUTATIONS = new Set<string>(MUTATION_TOOL_NAMES);
 const ENCOUNTERS = new Set<string>(ENCOUNTER_TOOL_NAMES);
@@ -344,7 +345,8 @@ function engineCall(
       // move_party never leaves the party at sea, and none other can skip the
       // voyage.
       if (typeof travelled.arriveAt === "string" && typeof travelled.error !== "string") {
-        const landed = handleLocationCall(campaign, "move_party", JSON.stringify({ name: travelled.arriveAt, visionClear: false }), false);
+        // Only those who sailed: a friend left on the quay is on it still.
+        const landed = handleLocationCall(campaign, "move_party", withTravellers(JSON.stringify({ name: travelled.arriveAt, visionClear: false }), JSON.parse(rawArguments || "{}"), campaign), false);
         if (typeof landed.location === "string") {
           afterArrival(campaign, landed.location, sheets);
         }

@@ -222,6 +222,7 @@ import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { swallowTurnEnd } from "@/lib/dm/swallow";
 import { beamTurnEnd } from "@/lib/dm/witch-bolt";
 import { actorOfCall, withActor } from "@/lib/dm/acting-party";
+import { takeToTheRoad } from "@/lib/dm/on-the-road";
 
 // Server-authoritative combat: enemies spawn from real stat blocks, their
 // HP changes only through these tools, and the initiative pointer is moved
@@ -1927,6 +1928,10 @@ function encounterCall(
   }
   switch (toolName) {
     case "start_encounter": {
+      // What finds them on the way finds them there, not at the inn they left.
+      if (turn.actor === "ai") {
+        takeToTheRoad(campaign);
+      }
       const started = handleStartEncounter(campaign, rawArguments, sheets, turn.actor, callContext?.prepared, turn.conversation?.flatMap((message) => (message.role === "tool" ? [message.content] : [])));
       // Entering combat is great stress for cackle fever (afflictions.ts).
       const stress = "error" in started ? [] : afflictionsAtCombatStart(campaign, turn.id);

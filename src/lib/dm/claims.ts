@@ -55,6 +55,7 @@ import {
   type ReaderGate,
   type RitualReadingHint,
 } from "@/lib/dm/claims-logic";
+import { ABSENT_WORDS, ABSENT_WORDS_LONG, type Absent } from "@/lib/dm/presence-logic";
 import { FAITH_KINDS, faithKindsFor, type FaithContext, type FaithKind } from "@/lib/dm/story-faith-logic";
 
 // The claims reader's rim: one utility-model call that reads a passage of
@@ -406,6 +407,24 @@ function plannedTwin(roster: ReadonlyMap<string, Speaker>, name: string, role: s
   return twins.length === 1 ? twins[0][1] : undefined;
 }
 
+// Whom of those elsewhere a passage names outside its quoted lines.
+export function absentNamed(text: string, absent: readonly Absent[]): Absent[] {
+  if (!absent.length) {
+    return [];
+  }
+  const named = namedSpeakers(text, new Map(absent.map((one) => [one.id, { kind: one.kind === "party" ? "pc" : "npc", id: one.id, name: one.name, aliases: one.aliases } satisfies Speaker])));
+  return absent.filter((one) => named.has(one.id));
+}
+
+// The sentences of a passage that name one of them.
+function wordsNaming(text: string, one: Absent): string[] {
+  return (text.match(/[^.!?\n]+[.!?]*["”»’']*/gu) ?? [])
+    .map((sentence) => sentence.trim())
+    .filter((sentence) => absentNamed(sentence, [one]).length > 0)
+    .slice(0, ABSENT_WORDS)
+    .map((sentence) => sentence.slice(0, ABSENT_WORDS_LONG));
+}
+
 // Readings kept for a few minutes, a bounded handful (see readClaims).
 const READING_TTL_MS = 10 * 60_000;
 const READINGS_KEPT = 64;
@@ -459,6 +478,9 @@ export async function readClaims(
     you?: string;
     // The checks and the questions the passage is held to (story-faith.ts).
     faith?: FaithContext;
+    // Whom the record has elsewhere (presence.ts), for a passage that has one
+    // of them in the scene.
+    absent?: readonly Absent[];
   },
 ): Promise<NarrationClaim[]> {
   if (!input.kinds.length || !input.text.trim()) {
@@ -501,8 +523,10 @@ export async function readClaims(
   // A bond only of a passage that names someone tracked (issue 641).
   const bonds = input.kinds.includes("bond") ? bondRefs(campaign, input.sheets, input.text, input.words ?? [], Boolean(input.outcomes.liveFight)) : null;
   const faithAsked = faithKindsFor(input.faith);
+  const missing = input.kinds.includes("present") ? absentNamed(input.text, input.absent ?? []) : [];
   const kinds = input.kinds.filter(
     (kind) =>
+      (kind !== "present" || missing.length > 0) &&
       (kind !== "speaker" || named.size > 0 || hasQuotedLine(input.text)) &&
       (kind !== "bond" || bonds !== null) &&
       (kind !== "arrived" || Boolean(input.location)) &&
@@ -511,11 +535,11 @@ export async function readClaims(
   if (!kinds.length) {
     return [];
   }
-  const refs = shortRefs(party.keys(), named.keys());
+  const refs = shortRefs(party.keys(), [...named.keys(), ...missing.map((one) => one.id)]);
   const reading = [
     {
       role: "system" as const,
-      content: readerSystem(SKILL_IDS, kinds.includes("speaker"), kinds.length > 1, bonds?.mode ?? null, kinds.includes("settled"), kinds.includes("arrived"), kinds.includes("elapsed"), faithAsked.filter((kind) => kinds.includes(kind))),
+      content: readerSystem(SKILL_IDS, kinds.includes("speaker"), kinds.length > 1, bonds?.mode ?? null, kinds.includes("settled"), kinds.includes("arrived"), kinds.includes("elapsed"), faithAsked.filter((kind) => kinds.includes(kind)), kinds.includes("present")),
     },
     {
       role: "user" as const,
@@ -528,6 +552,7 @@ export async function readClaims(
           spent,
           people: bonds ? [...bonds.people].map(([ref, name]) => ({ ref, name })) : [],
           location: input.location,
+          absent: missing.map((one) => ({ ref: refs.of(one.id), name: one.name, place: one.place, words: wordsNaming(input.text, one) })),
           ...(input.faith ? { checks: input.faith.checks, questions: input.faith.questions, before: input.faith.before } : {}),
           ...(input.you && party.has(input.you) ? { you: { ref: refs.of(input.you), name: party.get(input.you) as string } } : {}),
         },
@@ -593,6 +618,7 @@ export async function readClaims(
     speakers: named,
     ...(bonds ? { companions: bonds.companions, people: bonds.people, words: input.words ?? [] } : {}),
     ...(input.location ? { location: input.location } : {}),
+    ...(missing.length ? { absent: new Map(missing.map((one) => [one.id, one.name])) } : {}),
     ...(input.faith ? { faith: input.faith } : {}),
   });
   if (process.env.DM_DEBUG) {
@@ -654,6 +680,8 @@ export async function readReply(
     clock?: boolean;
     hours?: boolean;
     faith?: FaithContext;
+    // Whom the record has elsewhere (presence.ts absentThrough).
+    absent?: readonly Absent[];
   },
 ): Promise<PartRead & { outcomes: ResolvedOutcomes }> {
   const outcomes = guardOutcomes(turn.conversation, liveStateFor(campaign.id), campaign.gameSettings.tableLanguage);
@@ -672,6 +700,7 @@ export async function readReply(
     clock: !state.inEncounter && Boolean(state.clock),
     hours: !state.inEncounter && Boolean(state.hours),
     faith: !state.inEncounter && Boolean(state.faith),
+    presence: absentNamed(text, state.absent ?? []).length > 0,
   });
   let unread = false;
   const claims = await readClaims(campaign, {
@@ -687,6 +716,7 @@ export async function readReply(
       unread = true;
     },
     ...(state.faith ? { faith: state.faith } : {}),
+    ...(state.absent ? { absent: state.absent } : {}),
     ...(kinds.includes("bond") ? { words: exchangeWords(campaign.id, sheets, turn.createdAt) } : {}),
   });
   // The wide read can miss an otherwise explicit hit in a busy exchange.
@@ -769,12 +799,15 @@ export async function readAsides(
   turn: Pick<DmTurn, "id" | "conversation">,
   text: string,
   heldToClock = false,
+  // Whom a take or a continuation may not have in the scene (presence.ts).
+  absent: readonly Absent[] = [],
 ): Promise<NarrationClaim[]> {
   const clock = heldToClock && clockStood(campaign.id, sheets, turn);
   return readClaims(campaign, {
     label: `turn ${turn.id}`,
     text,
-    kinds: clock ? ["aside", "rested", "elapsed"] : ["aside"],
+    kinds: [...(clock ? (["aside", "rested", "elapsed"] as const) : (["aside"] as const)), ...(absentNamed(text, absent).length ? (["present"] as const) : [])],
+    absent,
     outcomes: guardOutcomes(turn.conversation, liveStateFor(campaign.id), campaign.gameSettings.tableLanguage),
     sheets,
   });

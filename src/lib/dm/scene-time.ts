@@ -67,6 +67,15 @@ export function noteMove(
   return minutes;
 }
 
+// The hours those who joined the scene had to come (catch-up.ts), passed as
+// the turn ends like the walk of a move, and never twice beside one.
+export function noteWait(campaign: Campaign, minutes: number) {
+  const turnId = currentTurnId();
+  if (turnId && minutes > 0 && !getActiveEncounter(campaign.id)) {
+    walkedByTurn.set(turnId, Math.max(walkedByTurn.get(turnId) ?? 0, minutes));
+  }
+}
+
 type CallRead = { name: string; args: Record<string, unknown>; result: unknown };
 
 function succeeded(call: CallRead): boolean {

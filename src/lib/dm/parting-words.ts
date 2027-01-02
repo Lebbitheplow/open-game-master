@@ -19,16 +19,17 @@ import { says, spokenAside } from "@/lib/dm/spoken-aside";
 export type PostLine = { id: string | null; text: string };
 type Named = { id: string; name: string };
 
-// The plain English ways a character sets off.
+// The plain English ways a character sets off, taking a coach or a boat among
+// them.
 export const GOES =
-  /\b(?:go|goes|going|went|walk|walks|head|heads|heading|leave|leaves|leaving|slip|slips|sneak|sneaks|creep|creeps|steal|steals|scout|scouts|run|runs|ride|rides|row|rows|sail|sails|swim|swims|climb|climbs|cross|crosses|enter|enters|follow|follows|return|returns|hurry|hurries|dash|dashes|rush|rushes|march|marches|wander|wanders|depart|departs|travel|travels|come|comes|descend|descends|ascend|ascends|trail|trails|tail|tails|shadow|shadows|make for|makes for|set off|sets off|set out|sets out|duck out|ducks out)\b/i;
+  /\b(?:go|goes|going|went|walk|walks|head|heads|heading|leave|leaves|leaving|slip|slips|sneak|sneaks|creep|creeps|steal|steals|scout|scouts|run|runs|ride|rides|row|rows|sail|sails|swim|swims|climb|climbs|cross|crosses|enter|enters|follow|follows|return|returns|hurry|hurries|dash|dashes|rush|rushes|march|marches|wander|wanders|depart|departs|travel|travels|come|comes|descend|descends|ascend|ascends|trail|trails|tail|tails|shadow|shadows|make for|makes for|set off|sets off|set out|sets out|duck out|ducks out|(?:take|takes|catch|catches|board|boards)\s+(?:[a-z'’-]+\s+){1,3}?(?:coach|stagecoach|carriage|wagon|cart|ferry|boat|ship|barge|raft|skiff|horse|horses))\b/i;
 
 // A hero who stays where they are: "I stay with the boat", "waits here",
 // "hangs back by the bells". Staying close, low or behind someone is a way of
 // coming along, waiting for a moment or listening is no staying, and "anyone
-// waiting at the bottom" is somebody else.
+// waiting at the bottom" is somebody else: "I'm waiting here" is the hero.
 const STAYS =
-  /\b(?:(?:stay|stays|remain|remains|wait|waits)\s+(?:right\s+|back\s+)?(?:here|there|put|behind(?=\s*(?:[.,;!]|$|and\b|with\b|to\b|at\b|in\b|while\b))|back|outside|aboard|ashore|where\s+(?:i|we|they|he|she)\b|on\s+(?:the|deck|board|watch|guard)\b|(?:at|by|in|with)\s+(?!(?:[a-z'’]+\s+)?(?:shoulder|heels?|side|step|sight|reach|touch|guard|edge)\b)[a-z])|(?:hang|hangs)\s+back\b|(?:keep|keeps|stand|stands)\s+(?:watch|guard|lookout)\s+(?:here|there|at|by|on|over|outside|from)\b)/i;
+  /\b(?:(?:stay|stays|remain|remains|wait|waits|(?:i['’]?m|i\s+am)\s+(?:just\s+|still\s+)?(?:staying|remaining|waiting)|(?:is|are)\s+(?:staying|remaining))\s+(?:right\s+|back\s+)?(?:here|there|put|behind(?=\s*(?:[.,;!]|$|and\b|with\b|to\b|at\b|in\b|while\b))|back|outside|aboard|ashore|where\s+(?:i|we|they|he|she)\b|on\s+(?:the|deck|board|watch|guard)\b|(?:at|by|in|with)\s+(?!(?:[a-z'’]+\s+)?(?:shoulder|heels?|side|step|sight|reach|touch|guard|edge)\b)[a-z])|(?:hang|hangs)\s+back\b|(?:keep|keeps|stand|stands)\s+(?:watch|guard|lookout)\s+(?:here|there|at|by|on|over|outside|from)\b)/i;
 
 export function staysBehind(acts: string): boolean {
   return says(acts, STAYS);
@@ -43,11 +44,28 @@ function setsApart(acts: string, others: readonly Named[]): boolean {
   if (says(acts, APART)) {
     return true;
   }
-  // "Bram stays on the quay", said of him by the one who goes.
-  return others.some((other) => {
-    const first = other.name.trim().split(/\s+/)[0]?.replace(/[^\p{L}\p{N}'’-]/gu, "") ?? "";
-    return first.length >= 2 && says(acts, new RegExp(`\\b${first}(?:\\s+\\p{Lu}[\\p{L}'’-]*)?,?\\s+(?:stay|stays|wait|waits|remain|remains)\\b`, "iu"));
-  });
+  return others.some((other) => saysStays(acts, other));
+}
+
+// "Bram stays on the quay", said of him by the one who goes.
+function saysStays(acts: string, other: Named): boolean {
+  const first = other.name.trim().split(/\s+/)[0]?.replace(/[^\p{L}\p{N}'’-]/gu, "") ?? "";
+  return first.length >= 2 && says(acts, new RegExp(`\\b${first}(?:\\s+\\p{Lu}[\\p{L}'’-]*)?,?\\s+(?:stay|stays|wait|waits|remain|remains|is\\s+staying)\\b`, "iu"));
+}
+
+// Whether the players say in so many words that this hero stays: their own
+// post, or another's by name. Then a "we" beside it is those who go: "a seat
+// for me and Toll, and we climb aboard" took along the friend who had written
+// "I'm staying here", and whose place the reader had right each time (live
+// session, 2027-01-02). Staying in front or with the group is coming along,
+// and so is a post of their own that says the group goes (`together`).
+const STAYS_IN_STEP = /\b(?:in\s+(?:front|line|formation|the\s+(?:front|rear|back|middle|lead))|with\s+(?:you|us|them|the\s+(?:others|group|rest|party)))\b/i;
+export function saidToStay(lines: readonly PostLine[], hero: Named, together: RegExp): boolean {
+  const own = ownActs(lines, hero.id);
+  if (together.test(own) || STAYS_IN_STEP.test(own)) {
+    return false;
+  }
+  return staysBehind(own) || lines.some((line) => line.id !== hero.id && saysStays(spokenAside(line.text), hero));
 }
 
 // A hero whose own post comes along with one who goes is nobody left behind,

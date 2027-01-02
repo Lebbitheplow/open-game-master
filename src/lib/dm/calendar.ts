@@ -567,3 +567,9 @@ export function normalizeClock(raw: unknown): CampaignClock {
     ...normalizeBetween(record),
   };
 }
+
+// "1 hour passes", "10 minutes pass", "3 hours 20 minutes pass": singular
+// only for one of one unit.
+export function passVerb(minutes: number): string {
+  return [1, 60, MINUTES_PER_DAY, 7 * MINUTES_PER_DAY].some((unit) => unit === Math.round(minutes)) ? "passes" : "pass";
+}
