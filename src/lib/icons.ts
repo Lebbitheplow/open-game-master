@@ -18,9 +18,10 @@ export function resolvedIcon(icon: files.IconRef): files.IconRef {
   if (!files.needsEffect(icon)) return icon;
   if (icon.kind === "spell") return spellGlyphIcon(icon.key);
   const glyph = otherEffects.get(files.iconSlug(icon.key)) ?? listedAbilityGlyph(icon.key);
-  // Nobody listed a homebrew, plugin or story ability. Its class emblem, or
-  // the glyph every feat shares, says more than a question mark would.
-  if (glyph === "unknown" && icon.family) return { kind: "family", key: icon.family };
+  // Nobody listed a homebrew, plugin or story ability. Its class emblem, the
+  // glyph of its kind of choice (a maneuver, an invocation), or the one every
+  // feat shares says more than a question mark would.
+  if (glyph === "unknown" && icon.family) return resolvedIcon({ kind: "family", key: icon.family });
   if (glyph === "unknown" && icon.kind === "feat") return { kind: "glyph", key: "rest-inspiration" };
   return { kind: "glyph", key: glyphKey(glyph) };
 }
