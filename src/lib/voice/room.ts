@@ -1,5 +1,4 @@
 import type {
-  ActiveSpeakerObserver,
   Consumer,
   Producer,
   Router,
@@ -8,7 +7,6 @@ import type {
   WebRtcTransport,
   Worker,
 } from "mediasoup/types";
-import { publishEphemeral } from "@/lib/events";
 import type { AudibilityMatrix, SayRange } from "@/lib/voice/audibility";
 import { announcedAddressFor, networkSignature, voiceConfig } from "@/lib/voice/config";
 
@@ -69,27 +67,11 @@ export type VoiceRoom = {
   campaignId: string;
   router: Router;
   peers: Map<string, VoicePeer>;
-  // mediasoup's own dominant-speaker detection. This is the piece LiveKit
-  // gives you for free and mediasoup makes you wire up: it watches the audio
-  // levels of every producer added to it and names whoever is actually
-  // talking, which is what drives the speaking indicator and makes a
-  // turn-taking UI legible.
-  speakerObserver: ActiveSpeakerObserver | null;
-  // producerId -> userId, so a dominantspeaker event can be turned back into
-  // a person. Producers are mediasoup's identifiers and mean nothing to a
-  // client.
-  producerOwners: Map<string, string>;
   // Breakout rooms the DM has opened, beyond the always-present table.
   channels: VoiceChannel[];
   // The audibility matrix currently applied to the consumers, so the next
   // recompute can issue only the difference (src/lib/voice/apply.ts).
   audibility: AudibilityMatrix;
-  // Timer that publishes "nobody is talking". mediasoup's observer only ever
-  // says who STARTED, never who stopped, so somebody has to draw the falling
-  // edge. Doing it here rather than in the browser keeps the client purely
-  // reactive: it renders the last thing it was told instead of running its own
-  // clock, which is both simpler and impossible to get out of step.
-  speakerTimer: ReturnType<typeof setTimeout> | null;
 };
 
 type VoiceRuntime = {
@@ -121,10 +103,6 @@ function registry(): VoiceRegistry {
     rooms: new Map(),
   });
 }
-
-// How long somebody stays lit after the observer names them. Long enough that
-// the indicator tracks a conversation rather than strobing on each syllable.
-const SPEAKING_HOLD_MS = 1400;
 
 // Audio only. DTX stops sending during silence and inband FEC lets the
 // decoder rebuild a lost packet from the next one, which together matter far
@@ -243,38 +221,9 @@ export async function getOrCreateRoom(campaignId: string): Promise<VoiceRoom> {
     campaignId,
     router,
     peers: new Map(),
-    speakerObserver: null,
-    producerOwners: new Map(),
-    speakerTimer: null,
     channels: [{ id: TABLE_CHANNEL_ID, name: TABLE_CHANNEL_NAME }],
     audibility: new Map(),
   };
-
-  // 300ms is a deliberate compromise: fast enough that the indicator tracks
-  // conversation, slow enough that it does not strobe on every syllable.
-  try {
-    const observer = await router.createActiveSpeakerObserver({ interval: 300 });
-    observer.on("dominantspeaker", ({ producer }) => {
-      const userId = room.producerOwners.get(producer.id);
-      if (!userId) {
-        return;
-      }
-      // Ephemeral by nature: who is talking right now is meaningless a
-      // second later and must never be replayed to a reconnecting client.
-      publishEphemeral(campaignId, "voice_speaking", { userId });
-      if (room.speakerTimer) {
-        clearTimeout(room.speakerTimer);
-      }
-      room.speakerTimer = setTimeout(() => {
-        room.speakerTimer = null;
-        publishEphemeral(campaignId, "voice_speaking", { userId: "" });
-      }, SPEAKING_HOLD_MS);
-    });
-    room.speakerObserver = observer;
-  } catch {
-    // Speaker detection is a nicety. A room without it still carries audio,
-    // so a failure here must not stop people talking.
-  }
 
   current.rooms.set(campaignId, room);
   return room;
@@ -295,10 +244,6 @@ export function closeRoomIfEmpty(campaignId: string) {
   const room = current.rooms.get(campaignId);
   if (!room || room.peers.size > 0) {
     return;
-  }
-  if (room.speakerTimer) {
-    clearTimeout(room.speakerTimer);
-    room.speakerTimer = null;
   }
   room.router.close();
   current.rooms.delete(campaignId);

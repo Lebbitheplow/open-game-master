@@ -10,11 +10,12 @@
 //   node scripts/generate-vfx.mjs --dry-run
 //   node scripts/generate-vfx.mjs --only burst-fire,loop-torch
 //   node scripts/generate-vfx.mjs --model 13b          (the distilled 13B, slower, cleaner)
-//   node scripts/generate-vfx.mjs --resheet            (rebuild sheets from kept frames)
+//   node scripts/generate-vfx.mjs --resheet            (rebuild sheets from kept frames, else from the shipped sheet)
 //   node scripts/generate-vfx.mjs
 
 import { execFileSync } from "node:child_process";
-import { mkdirSync, existsSync, writeFileSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { mkdirSync, mkdtempSync, existsSync, rmSync, writeFileSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { VFX_LIST, SHEET } from "./vfx-set.mjs";
 import { seedFor, comfyReachable, requireNodes, DEFAULT_COMFY_URL } from "./lib/comfy-render.mjs";
@@ -103,13 +104,53 @@ async function renderFrames(v, seed) {
   }
 }
 
+// What a burst keeps of each frame: all of it inside FADE_FROM of the way from
+// the middle to the edge, nothing at the edge. The model paints past its own
+// frame (a ring that fills it, a splash that runs off it), and the board adds
+// the frame's light to the map, so whatever reached the edge stood there as a
+// lit square: a kill showed a pink box.
+const FADE_FROM = 0.62;
+// A burst's last frames go to nothing, so an effect that was still lit when
+// its clip ran out does not blink off.
+const TAIL_FRAMES = 8;
+// What a picture painted on black still holds of the model's grey, as a share
+// of full light; taken off, so the dark of the frame adds nothing.
+const FLOOR = 0.03;
+
+const edgeMask = path.join(tmpdir(), `odm-vfx-mask-${process.pid}.png`);
+function maskFile() {
+  if (!existsSync(edgeMask)) {
+    const half = SHEET.frame / 2;
+    // Distance from the middle in half frames, then a smooth fall to the edge.
+    const far = `min(1,max(0,(hypot(i+0.5-${half},j+0.5-${half})/${half}-${FADE_FROM})/${1 - FADE_FROM}))`;
+    execFileSync("magick", ["-size", `${SHEET.frame}x${SHEET.frame}`, "xc:white", "-colorspace", "Gray", "-fx", `1-(${far})^2*(3-2*(${far}))`, edgeMask]);
+  }
+  return edgeMask;
+}
+
+// A clip whose frames were not kept is cut back out of its shipped sheet.
+function framesOfSheet(v, target, known) {
+  const entry = known.get(v.id);
+  // One already faded would be faded twice, and its clip is all there is.
+  if (!entry || entry.faded || !existsSync(target)) return null;
+  const dir = mkdtempSync(path.join(tmpdir(), "odm-vfx-"));
+  execFileSync("magick", [target, "-crop", `${entry.frame}x${entry.frame}`, "+repage", path.join(dir, "%03d.png")]);
+  // The sheet's last row is padded with black.
+  for (const name of readdirSync(dir)) if (parseInt(name, 10) >= entry.frames) rmSync(path.join(dir, name));
+  return dir;
+}
+
 // The sheet: every frame to 128 px, 8 across. A burst is trimmed of the
 // trailing frames that are already black (the board holds the last frame
-// anyway), and `frames` in the manifest is what is left.
+// anyway), fades toward its edges and its end, and `frames` in the manifest is
+// what is left.
 function buildSheet(v, frameDir, target) {
   const files = readdirSync(frameDir).filter((f) => f.endsWith(".png")).sort().map((f) => path.join(frameDir, f));
+  // Only the model's own frames are turned round: a shipped sheet already is.
+  if (v.reverse && frameDir === path.join(SRC_DIR, v.id)) files.reverse();
   let kept = files;
-  if (!v.loop) {
+  // A clip turned round ends where the model began, so it has no black tail.
+  if (!v.loop && !v.reverse) {
     // Drop black tail frames: mean brightness under 1.5 per cent.
     let end = files.length;
     while (end > 8) {
@@ -119,12 +160,30 @@ function buildSheet(v, frameDir, target) {
     }
     kept = files.slice(0, end);
   }
-  const rows = Math.ceil(kept.length / SHEET.columns);
-  execFileSync("magick", [
-    "montage", ...kept, "-tile", `${SHEET.columns}x${rows}`, "-geometry", `${SHEET.frame}x${SHEET.frame}+0+0`, "-background", "black",
-    "-strip", "-quality", "80", "-define", "webp:method=6", target,
-  ]);
-  return { frames: kept.length, rows };
+  const cut = mkdtempSync(path.join(tmpdir(), "odm-vfx-"));
+  try {
+    if (v.family === "burst") {
+      kept = kept.map((file, index) => {
+        const out = path.join(cut, `${String(index).padStart(3, "0")}.png`);
+        const left = Math.min(1, (kept.length - 1 - index) / TAIL_FRAMES);
+        const size = Math.round(SHEET.frame * v.fit);
+        execFileSync("magick", [
+          file, "-resize", `${size}x${size}!`, "-level", `${FLOOR * 100}%,${v.white * 100}%`,
+          "-background", "black", "-gravity", "center", "-extent", `${SHEET.frame}x${SHEET.frame}`, maskFile(), "-compose", "Multiply", "-composite",
+          "-evaluate", "Multiply", left.toFixed(3), out,
+        ]);
+        return out;
+      });
+    }
+    const rows = Math.ceil(kept.length / SHEET.columns);
+    execFileSync("magick", [
+      "montage", ...kept, "-tile", `${SHEET.columns}x${rows}`, "-geometry", `${SHEET.frame}x${SHEET.frame}+0+0`, "-background", "black",
+      "-strip", "-quality", "80", "-define", "webp:method=6", target,
+    ]);
+    return { frames: kept.length, rows };
+  } finally {
+    rmSync(cut, { recursive: true, force: true });
+  }
 }
 
 if (!resheet) {
@@ -144,7 +203,7 @@ const failures = [];
 const startedAt = Date.now();
 
 for (const [index, v] of selected.entries()) {
-  const frameDir = path.join(SRC_DIR, v.id);
+  let frameDir = path.join(SRC_DIR, v.id);
   const target = path.join(OUT_DIR, `${v.id}.webp`);
   const label = `[${index + 1}/${selected.length}] ${v.family}/${v.id}`;
   try {
@@ -152,8 +211,12 @@ for (const [index, v] of selected.entries()) {
     if (have && (resheet || !force)) {
       // kept frames
     } else if (resheet) {
-      console.log(`${label} no frames to re-sheet, skipped`);
-      continue;
+      const cut = framesOfSheet(v, target, known);
+      if (!cut) {
+        console.log(`${label} no frames to re-sheet, skipped`);
+        continue;
+      }
+      frameDir = cut;
     } else {
       const frames = await renderFrames(v, seedOf(v));
       mkdirSync(frameDir, { recursive: true });
@@ -166,7 +229,7 @@ for (const [index, v] of selected.entries()) {
     const sheet = buildSheet(v, frameDir, target);
     known.set(v.id, {
       id: v.id, family: v.family, tone: v.tone, loop: v.loop, src: `/fx/${v.id}.webp`,
-      frame: SHEET.frame, columns: SHEET.columns, frames: sheet.frames, fps: 24, bytes: statSync(target).size, seed: seedOf(v), model: modelKey,
+      frame: SHEET.frame, columns: SHEET.columns, frames: sheet.frames, fps: 24, bytes: statSync(target).size, ...(v.family === "burst" ? { faded: true } : {}), ...(frameDir !== path.join(SRC_DIR, v.id) && known.get(v.id) ? { seed: known.get(v.id).seed, model: known.get(v.id).model } : { seed: seedOf(v), model: modelKey }),
     });
   } catch (error) {
     failures.push(`${v.id}: ${error.message}`);

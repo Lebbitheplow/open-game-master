@@ -271,9 +271,12 @@ export function furniture(
   page.drawLine({ start: { x: width / 2 - folioWidth / 2 - 26, y: 33 }, end: { x: width / 2 - folioWidth / 2 - 6, y: 33 }, thickness: 0.6, color: rule });
   page.drawLine({ start: { x: width / 2 + folioWidth / 2 + 6, y: 33 }, end: { x: width / 2 + folioWidth / 2 + 26, y: 33 }, thickness: 0.6, color: rule });
   if (sheet.head) {
-    const head = sheet.head.toUpperCase();
+    let head = sheet.head.toUpperCase();
     const size = 7;
     const headEdge = pieces.length ? 62 : 46;
+    // A long one stops short of the page number in the middle.
+    const room = width / 2 - 36 - headEdge;
+    while (head.length > 4 && display.widthOfTextAtSize(head, size) > room) head = `${head.replace(/\.{3}$/, "").slice(0, -1).trimEnd()}...`;
     const headWidth = display.widthOfTextAtSize(head, size);
     page.drawText(head, { x: left ? headEdge : width - headEdge - headWidth, y: 30, size, font: display, color: color(MUTED) });
   }

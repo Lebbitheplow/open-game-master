@@ -1,8 +1,7 @@
 {
-  "_note": "Effect clips rejected on review; the value is a seed salt. Round b (2026-09-18): nine clips that rendered black because their prompts asked for dark or dim content on a black backdrop.",
+  "_note": "Effect clips rejected on review; the value is a seed salt. Round b (2026-09-18): nine clips that rendered black because their prompts asked for dark or dim content on a black backdrop. death-collapse went back to its first take (2027-01-01): b painted past its frame, and the board drew it as a pink box.",
   "rejected": {
     "proj-magic": "b",
-    "teleport-out": "b",
-    "death-collapse": "b"
+    "teleport-out": "b"
   }
 }

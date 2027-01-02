@@ -21,6 +21,7 @@ import { traitParagraphs } from "@/lib/content/mechanics";
 import { speciesTraitName } from "@/lib/content/names";
 import { srdRaceFor } from "@/lib/content/race-options";
 import { normalizeRulesText } from "@/lib/help/rules-text";
+import { forPlayers } from "@/lib/language/player-text";
 import { findNamed, textKey } from "@/lib/language/text-logic";
 import { matchResource } from "@/lib/srd/class-resources";
 import { resourceGuidance } from "@/lib/srd/class-resources-fr";
@@ -54,6 +55,22 @@ const SRD_FEATURE_TEXT = (srdFeaturesJson as { features: Record<string, string> 
 const SRD_FEATURE_BY_CLASS = (
   srdFeaturesJson as { byClass: Record<string, Record<string, string>> }
 ).byClass;
+
+// A feature whose only words were the engine's notes to the GM model ("Call
+// pc_attack with smite set so the server spends the slot") has a line of its
+// own for the person who plays it.
+const PLAYER_LINES = new Map(Object.entries((srdFeaturesJson as { players: Record<string, string> }).players).map(([name, line]) => [textKey(name), line]));
+
+// Any other such note without what is said to the model: the tools it calls
+// and what the server does for it.
+function playersWords(text: string | null | undefined): string | null {
+  if (!text) return null;
+  const said = forPlayers(text.replace(/\s*\(the server [^)]*\)/gi, ""))
+    .split(/(?<=[.!?])\s+/)
+    .filter((sentence) => !/\bthe server\b/i.test(sentence))
+    .join(" ");
+  return said || null;
+}
 
 export function glossaryTerms(): GlossaryTerm[] {
   return TERMS;
@@ -91,10 +108,9 @@ function stripLeadingLabel(text: string | null, name: string): string | null {
   if (!text) {
     return text;
   }
-  const prefix = `${name.trim()}:`;
-  return text.trim().toLowerCase().startsWith(prefix.toLowerCase())
-    ? text.trim().slice(prefix.length).trim()
-    : text;
+  // "Fighting Style: Dueling" is led by its own half, "Dueling:".
+  const said = [name.trim(), name.trim().split(": ").at(-1)].map((label) => `${label}:`).find((prefix) => text.trim().toLowerCase().startsWith(prefix.toLowerCase()));
+  return said ? text.trim().slice(said.length).trim() : text;
 }
 
 // One line explaining a feature on a sheet. Resolution runs most specific
@@ -132,8 +148,10 @@ export function describeFeature(classId: string, subclass: string, name: string,
     // The background's feature sits on the sheet as "Shelter of the
     // Faithful (Acolyte)"; the bare name finds its text.
     describeBackgroundFeature(baseName(name)) ??
-    (resource ? resourceGuidance(resource.id, locale) ?? resource.guidance : null) ??
-    guidanceFor({ class: classId, features: [], feature: name }) ??
+    (resource ? resourceGuidance(resource.id, locale) : null) ??
+    PLAYER_LINES.get(textKey(name)) ??
+    PLAYER_LINES.get(textKey(baseName(name))) ??
+    playersWords(resource?.guidance ?? guidanceFor({ class: classId, features: [], feature: name })) ??
     looseSrdText(classId, name);
   const stripped = stripLeadingLabel(found, name);
   return stripped && locale !== "en" ? translate(locale, stripped) : stripped;

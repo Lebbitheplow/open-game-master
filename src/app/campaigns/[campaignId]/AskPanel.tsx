@@ -18,6 +18,7 @@ import { PLAN_SCOPE, approvalRequest, beatEditOf, type PlanProposal } from "@/li
 import { ui } from "@/lib/ui";
 import { useT } from "@/lib/locale";
 import type { CastMember } from "@/lib/dm/cast";
+import { citationLabel } from "@/lib/dm/citation-words";
 import type { CampaignState } from "@/app/campaigns/[campaignId]/useCampaignStream";
 import { NameMenu, useNameMenu } from "@/app/campaigns/[campaignId]/NameMenu";
 import { nameChoices } from "@/app/campaigns/[campaignId]/name-menu-logic";
@@ -273,8 +274,7 @@ function AskEntry({
               className="rounded-md border border-stone-700/50 bg-stone-950/60 p-1.5 text-[11px] leading-4 text-stone-400"
             >
               <span className="eyebrow mr-1 rounded bg-stone-800 px-1 text-(length:--text-caps) text-amber-300/80">
-                {citation.kind}
-                {citation.ref ? ` ${citation.ref}` : ""}
+                {citationLabel(t, citation)}
               </span>
               {citation.quote}
             </p>

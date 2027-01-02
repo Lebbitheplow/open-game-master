@@ -18400,7 +18400,26 @@
     "{pool}: {left} of {max} left": "{pool}：剩余 {left}/{max}",
     "Luck points": "幸运点",
     "their reaction is spent": "其反应已用掉",
-    "once a turn": "每回合一次"
+    "once a turn": "每回合一次",
+    "Recent scene": "近期场景",
+    "Speaking": "正在说话",
+    "1 bonus action": "1 个附赠动作",
+    "1 reaction": "1 个反应",
+    "Attacks": "攻击",
+    "Class and level": "职业与等级",
+    "Current": "当前",
+    "Darkvision": "黑暗视觉",
+    "Failures": "失败",
+    "Maximum": "最大",
+    "Passive Investigation": "被动调查",
+    "Proficiencies and languages": "熟练项与语言",
+    "Resources": "资源",
+    "Successes": "成功",
+    "Temporary": "临时",
+    "Tick a box when its slot is spent.": "法术位用掉后，勾选一个方框。",
+    "Unarmed strike": "徒手打击",
+    "Unlimited": "无限",
+    "{n} hr": "{n} 小时"
   },
   "contexts": {
     "this": {

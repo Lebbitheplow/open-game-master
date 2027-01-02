@@ -231,8 +231,6 @@ html[data-theme-ornaments="true"][data-theme] .theme-table .hand {
   --hand-face: var(--material-inset);
   --hand-edge: var(--material-edge);
   --hand-edge-quiet: var(--appearance-rule);
-  max-height: min(28dvh, 22rem);
-  overflow-y: auto;
 }
 @media (max-width: 1023px) {
   html[data-theme-ornaments="true"][data-theme] .theme-table { border-width: 4px; }
@@ -328,7 +326,7 @@ html[data-theme-ornaments="true"][data-theme] .theme-table [aria-label="How the 
 html[data-theme-ornaments="true"][data-theme] .theme-table .cine-chat { min-height: 0; }
 html[data-theme-ornaments="true"][data-theme] .theme-table .cine-fight-board .board-view { min-height: 160px; }
 @media (max-width: 639px), (max-height: 719px) {
-  html[data-theme-ornaments="true"][data-theme] .theme-table .hand {
+  html[data-theme-ornaments="true"][data-theme] .theme-table .hand:where(:not(.cine-fight-hand *)) {
     max-height: max(3rem, min(28dvh, calc(100dvh - 26rem)));
     overflow-y: auto;
   }

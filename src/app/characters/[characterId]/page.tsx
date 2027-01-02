@@ -68,6 +68,10 @@ type LibraryCharacter = {
 // never resolves the job.
 const PORTRAIT_POLL_LIMIT = 240;
 
+// A character with no portrait shows the plate the page shows for them, on a
+// card and on the PDF.
+const plateOf = (character: LibraryCharacter) => characterPlaceholder({ race: character.race, class: character.class, gender: character.sheet.gender });
+
 function titleCase(value: string) {
   return value.replace(/[-_]/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
@@ -118,8 +122,8 @@ export default function CharacterDetailPage({
     }
     preview(character.name, async () => {
       // The PDF builder (pdf-lib) loads on demand; see lib/pdf/download.
-      const { libraryToPdfCharacter } = await import("@/lib/pdf/character-sheet-pdf");
-      return characterSheetPdf(libraryToPdfCharacter(character));
+      const { libraryToPdfCharacter } = await import("@/lib/pdf/pdf-character");
+      return characterSheetPdf(libraryToPdfCharacter(character), { t, locale, face: plateOf(character) });
     });
   }
 
@@ -318,8 +322,7 @@ export default function CharacterDetailPage({
   // right-click or long press on the header. Each hint is the sentence the
   // old button carried as its tooltip.
   const shareCard = () => {
-    // A character with no portrait shows the plate the page shows for them.
-    const portraitUrl = sheet.portrait?.url || characterPlaceholder({ race: character.race, class: character.class, gender: sheet.gender });
+    const portraitUrl = sheet.portrait?.url || plateOf(character);
     share({
       kind: "card",
       label: character.name,
@@ -360,8 +363,8 @@ export default function CharacterDetailPage({
           label: character.name,
           extension: "pdf",
           make: async () => {
-            const { libraryToPdfCharacter } = await import("@/lib/pdf/character-sheet-pdf");
-            return characterSheetPdfBlob(libraryToPdfCharacter(character));
+            const { libraryToPdfCharacter } = await import("@/lib/pdf/pdf-character");
+            return characterSheetPdfBlob(libraryToPdfCharacter(character), { t, locale, face: plateOf(character) });
           },
         });
       },

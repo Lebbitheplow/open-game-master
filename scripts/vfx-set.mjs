@@ -22,7 +22,12 @@ const LOOP = "continuous, steady, looping motion, the effect stays centred";
 
 // [id, family, what happens, tone, options]
 //   family: burst | projectile | beam | state | ambient
-//   options: { loop, frames, seconds }
+//   options: { loop, frames, seconds, reverse, fit, white }
+//     reverse: the sheet plays the clip backwards. The model only ever paints
+//     a ring growing, and a death draws in.
+//     fit: how much of the frame the clip is drawn into, for one whose shape
+//     sits at the very edge, where a burst fades out.
+//     white: the share of full light that becomes full light, for a dim clip.
 // Not in this set, by decision on 2026-09-18: the physical hits (bludgeoning,
 // piercing, slashing, blood spray), the door dust puff and the shock ring.
 // The video model drifts to red fire for anything mundane (two rounds of
@@ -39,7 +44,7 @@ const CLIPS = [
   ["burst-radiant", "burst", "a bloom of warm golden white holy light with rising sparkles", "radiant", {}],
   ["burst-force", "burst", "a clean expanding ring of pale violet magical force with a soft shockwave", "force", {}],
   ["burst-psychic", "burst", "concentric expanding rings of magenta pink psychic energy with a ripple distortion", "psychic", {}],
-  ["burst-thunder", "burst", "one wide grey white shockwave ring with dust rushing outward", "thunder", {}],
+  ["burst-thunder", "burst", "one wide grey white shockwave ring with dust rushing outward", "thunder", { fit: 0.74, white: 0.55 }],
   // projectiles
   ["proj-fire", "projectile", "a glowing orange fireball with a long ember trail", "fire", {}],
   ["proj-cold", "projectile", "a spinning pale blue ice shard with a frost trail", "ice", {}],
@@ -54,7 +59,7 @@ const CLIPS = [
   ["heal-bloom", "burst", "a soft green and gold bloom of healing light with rising sparkles and small leaves", "heal", {}],
   ["teleport-out", "burst", "a large bright swirl of glowing violet and white mist collapsing inward to a bright point and vanishing", "teleport", {}],
   ["teleport-in", "burst", "a point of violet light expanding into a swirl of mist that fades away", "teleport", {}],
-  ["death-collapse", "burst", "a large bright ring of pale glowing dust collapsing inward with a vivid red pulse that fades out", "death", {}],
+  ["death-collapse", "burst", "a large bright ring of pale glowing dust collapsing inward with a vivid red pulse that fades out", "death", { reverse: true, white: 0.4 }],
   ["door-locked", "burst", "a brief red flash of a lock symbol shape with small sparks", "warn", {}],
   ["secret-found", "burst", "a shimmer of gold sparkles revealing and fading", "gold", {}],
   ["crit-flare", "burst", "a brilliant gold white flare exploding outward with radial rays and sparks", "gold", {}],
@@ -79,6 +84,9 @@ export const VFX_LIST = CLIPS.map(([id, family, detail, tone, options]) => ({
   detail,
   tone,
   loop: Boolean(options.loop),
+  reverse: Boolean(options.reverse),
+  fit: options.fit || 1,
+  white: options.white || 1,
   // 41 frames at 24 fps is 1.7 s, the longest beat the board plays; ambient
   // loops render 65 so the cycle is not obvious.
   frames: options.frames || (options.loop ? 65 : 41),

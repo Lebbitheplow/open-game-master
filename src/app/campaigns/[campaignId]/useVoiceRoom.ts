@@ -25,6 +25,8 @@ import {
 import { openMic, registerOutput, releaseOutput, withMicGain } from "@/lib/audio-devices";
 import { armLevels, setVoiceLevel } from "@/lib/media-level";
 import { micOpen } from "@/lib/voice/turn-logic";
+import { setVoiceSpeaking } from "@/app/campaigns/[campaignId]/liveStore";
+import { startSpeakingMeter, type SpeakingMeter } from "@/app/campaigns/[campaignId]/speaking-meter";
 import { startTranscriptCapture } from "@/app/campaigns/[campaignId]/transcript-capture";
 
 export type VoiceStatus = "idle" | "connecting" | "connected" | "error" | "reconnecting";
@@ -145,6 +147,9 @@ export function useVoiceRoom(
   // The transcript recorder and the stream it records, so it can follow a
   // swapped microphone.
   const captureRef = useRef<{ stream: MediaStream; stop: () => void } | null>(null);
+  // Who is talking, heard from the streams the call already has. It lives as
+  // long as the call does.
+  const meterRef = useRef<SpeakingMeter | null>(null);
   // Bumped by every join and every teardown. A join compares it after each
   // await, so one overtaken by a leave or by the table closing (the
   // permission prompt can outlast both) stops its capture and gives up its
@@ -186,6 +191,29 @@ export function useVoiceRoom(
     [campaignId],
   );
 
+  // A remote voice, whichever transport brought it: a detached element in the
+  // one map, so gains, sliders, deafen and the speaking light need no second
+  // code path.
+  const seatVoice = useCallback((userId: string, track: MediaStreamTrack) => {
+    const element = registerOutput(new Audio());
+    element.autoplay = true;
+    // Distance and walls arrive as a gain; 1 when no proximity rule is on.
+    // This listener's own slider for them multiplies in here rather than in
+    // a later pass, so somebody turned down before they joined is already
+    // quiet on their first word.
+    const prefs = readVolumePrefs();
+    const peer = prefs.peers[userId] ?? DEFAULT_PEER_VOLUME;
+    const stream = new MediaStream([track]);
+    element.srcObject = stream;
+    setVoiceLevel(element, effectiveVolume(gainsRef.current[userId] ?? 1, peer, prefs), silenced(peer, prefs.deafened));
+    // A rejected autoplay would otherwise surface as an unhandled rejection;
+    // the user gesture that opened the call normally satisfies the policy.
+    void element.play().catch(() => {});
+    retireVoice(audioElementsRef.current.get(userId));
+    audioElementsRef.current.set(userId, element);
+    meterRef.current?.listen(userId, stream);
+  }, []);
+
   // Pulls in everyone this client is not already hearing. Idempotent on the
   // server, so it is safe to call on every roster change.
   const syncConsumers = useCallback(async () => {
@@ -205,25 +233,7 @@ export function useVoiceRoom(
         kind: params.kind,
         rtpParameters: params.rtpParameters,
       });
-      const element = registerOutput(new Audio());
-      element.autoplay = true;
-      // Distance and walls arrive as a gain; 1 when no proximity rule is on.
-      // This listener's own slider for them multiplies in here rather than in
-      // a later pass, so somebody turned down before they joined is already
-      // quiet on their first word.
-      const prefs = readVolumePrefs();
-      const peer = prefs.peers[params.producerUserId] ?? DEFAULT_PEER_VOLUME;
-      element.srcObject = new MediaStream([consumer.track]);
-      setVoiceLevel(
-        element,
-        effectiveVolume(gainsRef.current[params.producerUserId] ?? 1, peer, prefs),
-        silenced(peer, prefs.deafened),
-      );
-      // A rejected autoplay would otherwise surface as an unhandled rejection;
-      // the user gesture that opened the call normally satisfies the policy.
-      void element.play().catch(() => {});
-      retireVoice(audioElementsRef.current.get(params.producerUserId));
-      audioElementsRef.current.set(params.producerUserId, element);
+      seatVoice(params.producerUserId, consumer.track);
       resumed.push(params.id);
     }
     if (resumed.length) {
@@ -231,7 +241,7 @@ export function useVoiceRoom(
       // before this client had them built.
       await post("resume", { consumerIds: resumed });
     }
-  }, [post]);
+  }, [post, seatVoice]);
 
   // Pulls this client's own row of the audibility matrix and applies it to the
   // audio elements already playing.
@@ -268,12 +278,16 @@ export function useVoiceRoom(
     }
   }, []);
 
-  // The transcript recorder follows the call, the live microphone and the
-  // table's switch, whichever moved: it records the stream actually being
+  // What listens to this player's own microphone follows the call and the live
+  // capture. The speaking light always does; the transcript recorder also
+  // follows the table's switch, whichever moved: it records the stream actually being
   // sent, starts on either transport, and stops the moment transcription is
   // turned off rather than at the end of the call.
   const reconcileCapture = useCallback(() => {
     const stream = joinedRef.current ? micStreamRef.current : null;
+    if (stream) {
+      meterRef.current?.listen(mePeerId, stream);
+    }
     const wanted = Boolean(stream && transcribeRef.current);
     const capture = captureRef.current;
     if (capture && (!wanted || capture.stream !== stream)) {
@@ -284,11 +298,13 @@ export function useVoiceRoom(
       const stop = startTranscriptCapture(campaignId, stream);
       captureRef.current = stop ? { stream, stop } : null;
     }
-  }, [campaignId]);
+  }, [campaignId, mePeerId]);
 
   const teardown = useCallback(() => {
     joinedRef.current = false;
     attemptRef.current += 1;
+    meterRef.current?.stop();
+    meterRef.current = null;
     captureRef.current?.stop();
     captureRef.current = null;
     micStreamRef.current?.getTracks().forEach((track) => track.stop());
@@ -312,21 +328,6 @@ export function useVoiceRoom(
   }, []);
 
   // ---- mesh transport ----
-
-  // A remote voice arriving over a peer connection plays exactly like one
-  // arriving from the SFU: a detached element in the same map, so gains,
-  // sliders and deafen need no second code path.
-  const attachRemoteTrack = useCallback((userId: string, track: MediaStreamTrack) => {
-    const element = registerOutput(new Audio());
-    element.autoplay = true;
-    const prefs = readVolumePrefs();
-    const peer = prefs.peers[userId] ?? DEFAULT_PEER_VOLUME;
-    element.srcObject = new MediaStream([track]);
-    setVoiceLevel(element, effectiveVolume(gainsRef.current[userId] ?? 1, peer, prefs), silenced(peer, prefs.deafened));
-    void element.play().catch(() => {});
-    retireVoice(audioElementsRef.current.get(userId));
-    audioElementsRef.current.set(userId, element);
-  }, []);
 
   const meshSend = useCallback(
     (to: string, data: unknown) => {
@@ -360,7 +361,7 @@ export function useVoiceRoom(
         pc.addTrack(track, micStreamRef.current as MediaStream);
       }
       pc.ontrack = (event) => {
-        attachRemoteTrack(userId, event.track);
+        seatVoice(userId, event.track);
       };
       pc.onnegotiationneeded = async () => {
         try {
@@ -390,7 +391,7 @@ export function useVoiceRoom(
       };
       return conn;
     },
-    [attachRemoteTrack, mePeerId, meshSend],
+    [mePeerId, meshSend, seatVoice],
   );
 
   const handleMeshSignal = useCallback(
@@ -538,6 +539,7 @@ export function useVoiceRoom(
       setStatus("error");
       return;
     }
+    meterRef.current ??= startSpeakingMeter(setVoiceSpeaking);
     if (modeRef.current === "mesh") {
       await joinMesh();
       return;
@@ -1018,6 +1020,7 @@ export function useVoiceRoom(
       if (!present.has(userId)) {
         conn.pc.close();
         meshConnsRef.current.delete(userId);
+        meterRef.current?.drop(userId);
         const element = audioElementsRef.current.get(userId);
         if (element) {
           element.pause();
