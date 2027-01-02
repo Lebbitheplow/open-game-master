@@ -22,6 +22,7 @@ import { revealNoticed } from "@/lib/dm/board-secrets";
 import { itemCheckRiders } from "@/lib/srd/item-check-riders";
 import { heldDieWaits, rollExtrasFor, spendRollCarriers } from "@/lib/dm/forced-save";
 import { rollCharacterD20 } from "@/lib/dm/character-roll";
+import { heroFell } from "@/lib/characters/fallen-logic";
 import { canAct } from "@/lib/dm/can-act";
 import { rollEffectExtras } from "@/lib/dm/effect-tools";
 import { exhaustionRollState, mergeAdvantage, rollDerivation, type AdvantageState } from "@/lib/dm/condition-logic";
@@ -203,7 +204,9 @@ function resolveTargets(
   sheetsById: Map<string, CharacterSheet>,
 ): CharacterSheet[] {
   if (!Array.isArray(ids) || !ids.length) {
-    return sheets;
+    // Nobody named is the party as it stands: the dead left behind are none of
+    // it (one the GM names by id still counts as a failure, below).
+    return sheets.filter((sheet) => !heroFell(sheet));
   }
   const resolved: CharacterSheet[] = [];
   const seen = new Set<string>();
