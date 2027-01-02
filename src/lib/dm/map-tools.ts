@@ -1134,7 +1134,7 @@ export function handleMoveToken(
     clamped = !walk.reachedEnd || aggressiveCut || approachCut;
     // Its own walk keeps to a leash on it (condition-leash.ts): Champion
     // Challenge's "cannot move more than 30 feet away".
-    const leashed = !args.forced && resolved.enemy ? (leashRefusal(map.id, resolved.enemy, resolved.token, landing) ?? duelRefusal(campaign, map.id, resolved.enemy, resolved.token, landing)) : null;
+    const leashed = !args.forced && resolved.enemy ? (leashRefusal(map.id, resolved.enemy, resolved.token, landing) ?? duelRefusal(campaign, map.id, resolved.enemy.id, resolved.token, landing)) : null;
     if (leashed) {
       return leashed;
     }

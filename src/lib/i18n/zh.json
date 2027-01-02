@@ -17824,6 +17824,8 @@
     "{name} rides {mount}, an independent mount: it moves on its own turn, as the GM plays it, and carries {name} with it. On their own turn {name} acts, or gets down, and does not move the pair.": "{name}骑乘着独立坐骑{mount}：它在自己的回合由 GM 操控移动，并载着{name}一同前进。在自己的回合，{name}可以行动或下坐骑，但不能移动这一对组合。",
     "Aggressive carries {name} only toward a hostile creature they can see: past their own {feet} feet of movement, every step must close on one. Move toward a foe, or stop within your own movement.": "进击只让{name}朝着看得见的敌对生物前进：超出自身 {feet} 尺移动力的部分，每一步都必须更接近某个敌人。请朝敌人移动，或在自身移动力范围内停下。",
     "Aggressive carries {name} only toward a hostile creature they can see, and they see none: only their own {feet} feet of movement is left to walk.": "进击只让{name}朝着看得见的敌对生物前进，但目前一个也看不见：只能走自身 {feet} 尺的移动力。",
+    "{name} is held in a duel by {caster} (Wisdom save {total}, DC {dc}) and cannot move more than {feet} feet from {caster} this turn. Move within {feet} feet, or stay.": "{name}被{caster}困在决斗中（感知豁免 {total}，DC {dc}），本回合不能移动到距{caster}超过 {feet} 尺处。请在 {feet} 尺内移动，或留在原地。",
+    "{name} is held in a duel by {caster} and cannot move more than {feet} feet from {caster} this turn. Move within {feet} feet, or stay.": "{name}被{caster}困在决斗中，本回合不能移动到距{caster}超过 {feet} 尺处。请在 {feet} 尺内移动，或留在原地。",
     "{name} is prone and cannot jump from the ground; they stand up first (half their speed).": "{name}处于倒地状态，不能从地上起跳；需先起身（消耗一半速度）。",
     "Mirthful Leaps rolled {rolled}: {name}'s jump covers {feet} feet, not a whole square. They stay where they are.": "欢腾跳跃掷出了 {rolled}：{name}的跳跃距离为 {feet} 尺，不足一整格。留在原地。",
     "{name} leaps into something unseen at ({x},{y}) and cannot jump that way.": "{name}跳向 ({x},{y}) 时撞上了看不见的东西，无法朝那个方向跳。",

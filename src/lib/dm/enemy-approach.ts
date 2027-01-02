@@ -303,7 +303,7 @@ export function approachTarget(
     }
   }
   // A walk out of a Compelled Duel takes its save, as move_token's does.
-  if (!options.dryRun && (landing.x !== origin.x || landing.y !== origin.y) && duelRefusal(campaign, map.id, walker, attacker, landing)) {
+  if (!options.dryRun && (landing.x !== origin.x || landing.y !== origin.y) && duelRefusal(campaign, map.id, walker.id, attacker, landing)) {
     landing = origin;
     walked = [];
     cost = 0;

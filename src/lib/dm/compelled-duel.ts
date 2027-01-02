@@ -8,7 +8,7 @@
 import { getTokenByRef } from "@/lib/db/battle-maps";
 import type { BattleToken } from "@/lib/battlemap/types";
 import type { Campaign } from "@/lib/db/campaigns";
-import { getActiveEncounter, getEnemy, listEnemies, patchEnemyConditions, type EncounterEnemy } from "@/lib/db/encounters";
+import { getActiveEncounter, listEnemies, patchEnemyConditions } from "@/lib/db/encounters";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { spellEngineName } from "@/lib/content";
 import { bothOnBoard } from "@/lib/dm/authored-saves";
@@ -17,8 +17,10 @@ import { breakConcentration } from "@/lib/dm/concentration";
 import { instancesOf, packInstances, type ConditionMeta, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { rollEnemySave } from "@/lib/dm/forced-save";
 import { GOADED } from "@/lib/dm/goaded";
+import { getFoe } from "@/lib/dm/sheet-foe";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
+import { saveSaid } from "@/lib/roll-parts";
 import { spellSaveDcFor, type CastingSheet } from "@/lib/srd";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 
@@ -87,13 +89,19 @@ export function duelTurnEnd(campaign: Campaign, combatantIds: readonly string[])
 // duel: more than 30 feet from the caster, and farther than it stands. It
 // makes its Wisdom save first; one that succeeds walks as it likes for the
 // rest of that turn, and the turn's one save stands however often it is asked.
-export function duelRefusal(campaign: Campaign, mapId: string, stale: EncounterEnemy, token: BattleToken, landing: { x: number; y: number }): ToolError | null {
+// The creature is an enemy row or a character fighting on the other side
+// (sheet-foe.ts), whose walk is a character's: every door one goes through
+// asks here (token-rules.ts walkCharacter, the board's move route, a jump).
+export function duelRefusal(campaign: Campaign, mapId: string, creatureId: string, token: BattleToken, landing: { x: number; y: number }): ToolError | null {
   const encounter = getActiveEncounter(campaign.id);
-  const enemy = getEnemy(stale.id) ?? stale;
-  for (const { name, entry } of duelsOn(enemy)) {
+  const foe = encounter ? getFoe(creatureId) : null;
+  if (!encounter || !foe) {
+    return null;
+  }
+  for (const { name, entry } of duelsOn(foe)) {
     const caster = getSheetById(entry.source!);
     const source = caster ? getTokenByRef(mapId, caster.id) : null;
-    if (!encounter || !caster || !source) {
+    if (!caster || !source) {
       continue;
     }
     const feet = tilesApart({ ...token, x: landing.x, y: landing.y }, source) * 5;
@@ -104,18 +112,18 @@ export function duelRefusal(campaign: Campaign, mapId: string, stale: EncounterE
     let rolled = "";
     if (freed === null) {
       const dc = spellSaveDcFor(caster as CastingSheet, entry.spell!);
-      const save = rollEnemySave(campaign.id, enemy, "wis", dc, { magical: true, resist: false, origin: { ref: caster.id } });
+      const save = rollEnemySave(campaign.id, foe, "wis", dc, { magical: true, resist: false, origin: { ref: caster.id }, record: { save: saveSaid("against", entry.spell!) } });
       freed = save.success;
       rolled = ` (WIS save ${save.total ?? "failed"} vs DC ${dc})`;
       const duelSave = { round: encounter.round, freed };
-      const now = getEnemy(enemy.id) ?? enemy;
+      const now = getFoe(foe.id) ?? foe;
       const meta = now.conditionMeta as ConditionMetaMap;
       const marked = packInstances(instancesOf(meta?.[name]).map((held) => (held.source === entry.source && isDuel(held.spell) ? { ...held, duelSave } : held)));
-      patchEnemyConditions(enemy.id, now.conditions, { ...meta, ...(marked ? { [name]: marked } : {}) } as typeof enemy.conditionMeta);
+      patchEnemyConditions(foe.id, now.conditions, { ...meta, ...(marked ? { [name]: marked } : {}) } as typeof foe.conditionMeta);
     }
     if (!freed) {
       return {
-        error: `${enemy.displayName} is held in a duel by ${caster.name}${rolled}: it cannot move more than ${DUEL_FEET} feet from ${caster.name} this turn, and (${landing.x},${landing.y}) is farther. It moves within ${DUEL_FEET} feet, or stays. Nothing was moved.`,
+        error: `${foe.displayName} is held in a duel by ${caster.name}${rolled} and cannot move more than ${DUEL_FEET} feet from ${caster.name} this turn; (${landing.x},${landing.y}) is farther. Move within ${DUEL_FEET} feet, or stay. Nothing was moved.`,
         refused: "rules",
       };
     }

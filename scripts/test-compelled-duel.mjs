@@ -16,11 +16,14 @@ const { deriveHand } = await import("../src/lib/battlemap/hand.ts");
 const { handReady, intentBody } = await import("../src/lib/battlemap/hand-play.ts");
 const { goadedAway } = await import("../src/lib/dm/goaded.ts");
 const { duelTurnEnd } = await import("../src/lib/dm/compelled-duel.ts");
+const { moveToSide } = await import("../src/lib/dm/combat-sides.ts");
+const { walkCharacter } = await import("../src/lib/dm/token-rules.ts");
+const moveRoute = await import("../src/app/api/campaigns/[campaignId]/battle-map/move/route.ts");
 const { breakConcentration } = await import("../src/lib/dm/concentration.ts");
 
 const paladin = world.addHero({
   name: "Perrin", class: "paladin", level: 5, maxHp: 44, abilities: { str: 16, cha: 16 }, proficiencies: TRAINED, equipment: [{ name: "Longsword", qty: 1, equipped: true }],
-  spellcasting: { ability: "cha", slots: { 1: { max: 10, used: 0 } }, known: [], prepared: ["Compelled Duel"], cantrips: [] },
+  spellcasting: { ability: "cha", slots: { 1: { max: 20, used: 0 } }, known: [], prepared: ["Compelled Duel"], cantrips: [] },
 });
 const friend = world.addHero({ name: "Wren", class: "rogue", level: 5, maxHp: 33 });
 const enemy = (id) => world.enemies().find((entry) => entry.id === id);
@@ -122,7 +125,7 @@ await test("the foe saves once a turn to walk more than 30 feet away: a failure 
   assert.match((await walk(13)).error ?? "", /held in a duel by Perrin \(WIS save/);
   assert.equal(at(), 10);
   world.dice(20);
-  assert.match((await walk(13)).error ?? "", /held in a duel by Perrin:/, "the turn's one save stands");
+  assert.match((await walk(13)).error ?? "", /held in a duel by Perrin and cannot/, "the turn's one save stands");
   assert.ok(!(await walk(11)).error, "within 30 feet it goes where it likes");
   const second = await duel();
   kit.enemyTurn(second[0].id);
@@ -131,6 +134,89 @@ await test("the foe saves once a turn to walk more than 30 feet away: a failure 
   const gone = await world.invoke("move_token", { token: second[0].id, x: 5, y: 13 });
   assert.ok(!gone.error, JSON.stringify(gone));
   assert.ok(enemy(second[0].id).conditions.includes("goaded"), "goaded all the same");
+});
+
+// A character fighting on the other side is held as a creature is, by
+// whichever door they walk through: their own turn on the board, a jump, and
+// the walk the GM makes for a companion.
+async function turncoatDuel(y = 10) {
+  await stage();
+  world.patch(friend.id, { conditions: [], conditionMeta: {}, currentHp: 33 });
+  moveToSide(world.campaign(), friend.id, "foe", { quiet: true });
+  world.dice(1);
+  const cast = await world.invoke("cast_at_enemy", { characterId: paladin.id, spell: "Compelled Duel", targetEnemyId: friend.id });
+  assert.ok(world.sheet(friend.id).conditions.includes("goaded"), JSON.stringify(cast));
+  kit.place(friend.id, 5, y);
+  kit.giveTurn(friend.id);
+  world.signIn({ id: world.sheet(friend.id).userId });
+}
+const onBoard = async (to) => {
+  const answer = await moveRoute.POST(
+    new Request(`http://ogm.test/api/campaigns/${world.campaignId}/battle-map/move`, { method: "POST", body: JSON.stringify(to) }),
+    { params: Promise.resolve({ campaignId: world.campaignId }) },
+  );
+  return { status: answer.status, ...(await answer.json()) };
+};
+const wrenAt = () => kit.token(friend.id).y;
+
+await test("a character fighting as a foe saves to walk out of the duel on the board: a failure keeps them, once for the turn", async () => {
+  await turncoatDuel();
+  world.dice(1);
+  const refused = await onBoard({ x: 5, y: 13 });
+  assert.equal(refused.status, 409);
+  assert.match(refused.error, /Wren is held in a duel by Perrin \(WIS save -?\d+ vs DC 14\) and cannot move more than 30 feet from Perrin this turn/);
+  assert.equal(wrenAt(), 10);
+  world.dice(20);
+  assert.match((await onBoard({ x: 5, y: 13 })).error, /held in a duel by Perrin and cannot/, "the turn's one save stands");
+  const jump = await onBoard({ x: 5, y: 12, jump: true });
+  assert.ok(!/duel/.test(jump.error ?? ""), "a jump within 30 feet is not the duel's business");
+  assert.equal((await onBoard({ x: 5, y: 11 })).status, 200, "within 30 feet they go where they like");
+});
+
+await test("one who makes the save walks away, goaded still", async () => {
+  await turncoatDuel();
+  world.dice(20);
+  const gone = await onBoard({ x: 5, y: 13 });
+  assert.equal(gone.status, 200, gone.error);
+  assert.equal(wrenAt(), 13);
+  assert.ok(world.sheet(friend.id).conditions.includes("goaded"));
+});
+
+await test("a jump away asks the same save", async () => {
+  await turncoatDuel(11);
+  world.dice(1);
+  const refused = await onBoard({ x: 5, y: 12, jump: true });
+  assert.match(refused.error, /held in a duel by Perrin/);
+  assert.equal(wrenAt(), 11);
+});
+
+await test("a walk the GM makes for them asks it, a walk only weighed up does not, and a push moves them regardless", async () => {
+  await turncoatDuel();
+  const walk = (options) => walkCharacter(world.campaign(), world.encounter(), kit.map(), world.sheet(friend.id), kit.token(friend.id), { x: 5, y: 13 }, options);
+  world.dice(1);
+  assert.ok(!walk({ dryRun: true }).error);
+  assert.equal(world.sheet(friend.id).conditionMeta.goaded.duelSave, undefined, "nothing rolled");
+  assert.match(walk({}).error, /held in a duel by Perrin \(WIS save/);
+  assert.equal(wrenAt(), 10);
+  kit.giveTurn(paladin.id);
+  const pushed = await world.invoke("move_token", { token: friend.id, x: 5, y: 13, forced: true });
+  assert.ok(!pushed.error && !pushed.result?.error, JSON.stringify(pushed));
+  assert.equal(wrenAt(), 13);
+});
+
+await test("their attack at anyone but the caster is made at disadvantage, and one at the caster is not", async () => {
+  await turncoatDuel(6);
+  const third = world.enemies()[0];
+  // The dummy has been won over to the party's side, for Wren to strike at.
+  moveToSide(world.campaign(), third.id, "party", { quiet: true });
+  kit.place(third.id, 6, 6);
+  world.dice(18, 2, 4);
+  const aside = await kit.attack(friend.id, third.id, {});
+  assert.match(JSON.stringify(aside), /goaded: disadvantage/);
+  kit.giveTurn(friend.id);
+  world.dice(18, 4);
+  const faced = await kit.attack(friend.id, paladin.id, {});
+  assert.ok(!/goaded: disadvantage/.test(JSON.stringify(faced)), JSON.stringify(faced));
 });
 
 model.close();

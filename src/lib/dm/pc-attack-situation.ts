@@ -5,6 +5,7 @@
 // the board, the conditions, the effects and the settings are looked at,
 // nothing is written and nothing is refused.
 
+import { goadedAway } from "@/lib/dm/goaded";
 import { cursedAgainst } from "@/lib/dm/spell-retort";
 import { attackRollExtras } from "@/lib/dm/attack-roll-extras";
 import { whisperedNameHolds } from "@/lib/dm/genre-gh-names";
@@ -282,6 +283,12 @@ export function attackSituation(input: {
   if (cursed) {
     conditionContext.notes.push(`${sheet.name} is cursed by ${enemy.displayName} (Bestow Curse): disadvantage on attack rolls against it`);
   }
+  // A character of the other side goaded by one of the party (goaded.ts):
+  // Compelled Duel, Goading Attack or Panache, as an enemy's own swing reads it.
+  const goaded = goadedAway(sheet, enemy.id) !== null;
+  if (goaded) {
+    conditionContext.notes.push(`${sheet.name} is goaded: disadvantage on attacks at anyone but the one who goaded them`);
+  }
   if (smallWithHeavy) {
     conditionContext.notes.push(
       `${profile.weapon} is a heavy weapon and ${sheet.name} is Small: disadvantage`,
@@ -337,6 +344,7 @@ export function attackSituation(input: {
     ...(input.attackEffect.disadvantage ? ["disadvantage" as const] : []),
     ...(helped ? ["advantage" as const] : []),
     ...(cursed ? ["disadvantage" as const] : []),
+    ...(goaded ? ["disadvantage" as const] : []),
     ...(flanking ? ["advantage" as const] : []),
     ...(packTactics ? ["advantage" as const] : []),
     ...(groveler ? ["advantage" as const] : []),

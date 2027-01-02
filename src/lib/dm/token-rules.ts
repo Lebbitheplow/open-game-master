@@ -44,6 +44,7 @@ import { textKey } from "@/lib/language/text-logic";
 import { takeFeatureTeleport } from "@/lib/dm/feature-teleport";
 import { unaskedPiece } from "@/lib/dm/willing-move";
 import { unknownEnemyRef } from "@/lib/dm/enemy-damage";
+import { duelRefusal } from "@/lib/dm/compelled-duel";
 import { afterMoveLeashes } from "@/lib/dm/condition-leash";
 import { swallowWalk } from "@/lib/dm/swallow";
 
@@ -343,6 +344,12 @@ export function walkCharacter(
   if (!carried) {
     return { error: `There is no room beside (${walk.at.x},${walk.at.y}) to set down the creature ${sheet.name} drags. Choose another square.`, retry: true };
   }
+  // A character fighting on the other side, held in a duel by one of the
+  // party, saves to walk away from them (compelled-duel.ts).
+  const dueled = here ? null : duelRefusal(campaign, map.id, sheet.id, token, walk.at);
+  if (dueled) {
+    return dueled;
+  }
   const spent = walk.spent * factor + standCost;
   moveToken(token.id, walk.at.x, walk.at.y, token.movedThisRound + (readied ? 0 : spent),
     token.movement === "walk" ? [origin, ...walkedSquares] : undefined);
@@ -364,7 +371,9 @@ export function walkCharacter(
   afterMoveLeashes(campaign);
   publishEphemeral(campaign.id, "battle_map_updated", {});
   if (prone) {
-    const stood = removeConditions(sheet.conditions, sheet.conditionMeta, [prone]);
+    // Read again: the walk may have written on the sheet (the duel's save).
+    const current = getSheetById(sheet.id) ?? sheet;
+    const stood = removeConditions(current.conditions, current.conditionMeta, [prone]);
     const updated = patchSheet(sheet.id, { conditions: stood.conditions, conditionMeta: stood.meta });
     if (updated) {
       publishPersisted(campaign.id, "sheet_updated", { sheet: updated });
