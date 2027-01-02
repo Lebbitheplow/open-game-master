@@ -106,7 +106,7 @@ function abilityCard(t: Translator, enemy: MonsterHandEnemy, actions: PublicEnem
     rules,
     resource: ability.resource,
     condition: ability.condition ?? "",
-    glyph: monsterEffectGlyph(ability.damageType, ability.condition),
+    glyph: monsterEffectGlyph(ability.damageType, ability.condition, true),
     icon: { kind: "action", key: "cast" },
     target: "enemy",
     toHit: null,

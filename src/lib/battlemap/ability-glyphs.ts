@@ -21,10 +21,12 @@ export function listedAbilityGlyph(name: string): CardGlyph {
 
 // A monster's save, spell attack or lair action carries its own mechanics.
 // It can hit everyone in an area, so never infer a count from its picker.
-export function monsterEffectGlyph(damageType?: string, condition?: string): CardGlyph {
+// A save with neither (a stone golem's Slow, a young gold dragon's Weakening
+// Breath) still hinders whoever fails it.
+export function monsterEffectGlyph(damageType?: string, condition?: string, save = false): CardGlyph {
   const damage = damageType && damageGlyph(damageType.split("/")[0]);
   if (damage) return damage;
-  return conditionGlyph(condition) ?? (condition ? "debuff" : "utility");
+  return conditionGlyph(condition) ?? (condition || save ? "debuff" : "utility");
 }
 
 // A Workshop action has its own ordered steps. Read the defining effect
