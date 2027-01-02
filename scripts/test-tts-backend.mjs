@@ -458,6 +458,28 @@ await test("a refusal is not retried", async () => {
 
 const speechInputs = (since) => seen.filter((entry) => entry.url === "/v1/audio/speech").slice(since).map((entry) => entry.body.input);
 
+// A companion's set speech is stored in English and shown in the reader's
+// language (src/lib/i18n/roll-note-lines.ts): a French table hears it in French.
+await test("a companion's set speech is spoken in the table's language, and as stored at an English one", async () => {
+  await import("../src/lib/i18n/fr-catalog.ts");
+  await import("../src/lib/i18n/line-readers-install.ts");
+  const { COMPANION_SPEECHES } = await import("../src/lib/i18n/roll-note-lines.ts");
+  const { translate } = await import("../src/lib/i18n/translate.ts");
+  mode = "ok";
+  const line = COMPANION_SPEECHES[0];
+  const french = translate("fr", line);
+  assert.notEqual(french, line);
+  const lines = [{ line, speaker: { kind: "pc", id: "ilse", name: "Ilse" } }];
+  for (const [tableLanguage, heard] of [["french", french], ["english", line]]) {
+    const from = speechCalls();
+    await enqueueNarrationAudio(CAMP, `msg-ilse-${tableLanguage}`, `Ilse: "${line}"`, lines, { ttsVoice: "narrator_one", tableLanguage });
+    const plain = (text) => text.replaceAll("\u2019", "'");
+    const asked = plain(speechInputs(from).join(" "));
+    // Said whole or in pieces: its first words are enough to tell the two.
+    assert.ok(asked.includes(plain(heard).split(/[,.]/)[0]), `${tableLanguage}: ${asked}`);
+  }
+});
+
 await test("every language's quotation marks are sent as the two plain ones, apostrophes kept inside their words", () => {
   assert.equal(plainSpeechMarks("\u201eПривет\u201c, сказал он."), '"Привет", сказал он.', "Russian low-high");
   assert.equal(plainSpeechMarks("«Привет», сказал он."), '"Привет", сказал он.', "Russian guillemets");
