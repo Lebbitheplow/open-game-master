@@ -401,6 +401,8 @@ await test("Of a reply that also told the players' open moves, the table reads t
   assert.match(answerAlone(TOLD_AFTER, true), /^Yes .*say the word in-fiction and it's yours\.$/s);
   assert.match(answerAlone(BELOW_A_RULE, true), /^You're right on the record.*bookkeeping on your side\.$/s);
   assert.match(answerAlone(ANSWERED_BOTH, true), /^Two things, Vesper\..*That is the proof\.$/s);
+  // The lead into the story goes with the story (live run 2027-01-01).
+  assert.equal(answerAlone("You are all level 1 with 30 XP each.\n\nNow back to the table:\n\nVesper's eyes rake the fog, and there is nothing to put to sleep.", true), "You are all level 1 with 30 XP each.");
   // Where the words of a table are not known, a line of speech ends the answer.
   for (const reply of [TOLD_FIRST, TOLD_AFTER, BELOW_A_RULE]) {
     assert.equal(answerAlone(reply, false), answerAlone(reply, true));
