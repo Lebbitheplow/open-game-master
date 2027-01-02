@@ -37,7 +37,7 @@ export const GROUP_SEARCH_OVER = 12;
 
 // The basic actions every character holds, as hand.ts deals them (the plain
 // card and a feature's bonus-action route, Cunning Action's Dash).
-const BASIC_ACTIONS = new Set(["dodge", "dash", "disengage", "help", "hide", "search", "ready", "grapple", "shove", "use-object"]);
+const BASIC_ACTIONS = new Set(["dodge", "dash", "disengage", "help", "hide", "search", "ready", "grapple", "shove", "use-object", "steady-aim"]);
 
 // A pool's name on its group card, and the short word its count is shown
 // in. Any other pool takes the resource table's own name.

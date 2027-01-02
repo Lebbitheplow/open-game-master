@@ -186,7 +186,7 @@ const HERO_ACTION_SETUP = {
 // form's other actions are checked to exist below, so a new one is noticed.
 // Rally is an enemy leader's: a character makes no check with it, and the
 // saves it rolls are the enemies' own (test-enforce-rally.mjs).
-const QUIET_ACTIONS = ["dodge", "dash", "disengage", "help", "ready", "use_object", "pin", "wake", "rally"];
+const QUIET_ACTIONS = ["dodge", "dash", "disengage", "help", "ready", "use_object", "pin", "wake", "rally", "steady_aim"];
 for (const action of Object.keys(HERO_ACTION)) {
   row(`take_action.hero_${action}`, "take_action", "hero", (c) => ({ characterId: c.karaId, action, reason: "the sweep", ...HERO_ACTION[action](c) }), { line: `I use my action to ${action}${action === "improvise" ? " by cutting the chandelier's rope so it falls on the goblin" : " the goblin"}.`, setup: HERO_ACTION_SETUP[action] });
 }

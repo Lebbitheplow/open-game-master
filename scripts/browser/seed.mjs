@@ -4745,6 +4745,66 @@ const opportunityTables = {};
   }
 }
 
+// A rogue's Steady Aim card (src/lib/dm/steady-aim.ts): a table the player
+// runs, in a fight on the lead's turn, a goblin down an open board from the
+// lead's rogue (scripts/browser/scenarios/205-steady-aim-card.mjs).
+const STEADY_AIM_TITLE = "Steady Table";
+const steadyAimTables = {};
+{
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  const { dice, clearDice } = await import("../lib/enforce-world.mjs");
+  const maps = await import("../../src/lib/db/battle-maps.ts");
+  const encounterRows = await import("../../src/lib/db/encounters.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(player.id, {
+      title: `${STEADY_AIM_TITLE} (${viewport})`,
+      description: "A long, quiet hall, and one shot at it.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human" },
+    });
+    const seated = campaigns.joinByInviteCode(world.owner.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) {
+      throw new Error(`could not seat the lead at the steady table: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    const hero = sheets.createSheet(table.id, world.owner.id, 3, heroInput({
+      name: "Vex Harrow", class: "rogue", level: 3, abilities: { str: 10, dex: 16, con: 12, int: 10, wis: 12, cha: 10 },
+      proficiencies: { saves: ["dex", "int"], skills: ["stealth"], expertise: [], languages: ["Common"], tools: [], armor: ["light"], weapons: ["simple", "martial"] },
+      equipment: [{ name: "Shortbow", qty: 1, equipped: true }, { name: "Arrow", qty: 20 }],
+    }));
+    // The goblin's initiative, then the rogue's.
+    clearDice();
+    dice(1, 18);
+    const started = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: player.id }, {
+      name: "start_encounter",
+      args: { enemies: [{ monster: "goblin", count: 1 }] },
+    });
+    clearDice();
+    if (!started.ok) {
+      throw new Error(`the steady table's fight did not start: ${started.error}`);
+    }
+    const encounter = encounterRows.getActiveEncounter(table.id);
+    encounterRows.saveEncounter({
+      ...encounter,
+      orderReady: true,
+      round: Math.max(1, encounter.round),
+      turnIndex: Math.max(0, encounter.order.findIndex((slot) => slot.characterId === hero.id)),
+      turnBudget: null,
+      legendary: { ...encounter.legendary, due: [] },
+    });
+    const board = maps.getBattleMapForEncounter(encounter.id);
+    maps.setBattleMapTerrain(board.id, ".".repeat(board.width * board.height));
+    getDatabase().prepare("UPDATE battle_maps SET doors_json = '{}' WHERE id = ?").run(board.id);
+    for (const token of maps.listTokens(board.id)) {
+      maps.moveToken(token.id, token.refId === hero.id ? 2 : 7, 6, 0);
+    }
+    steadyAimTables[viewport] = { id: table.id, hero: hero.id };
+  }
+}
+
 // Two names on a mounted pair's token (issue 1055, ruling 5): tables the
 // player runs, a goblin on a wolf beside the lead's fighter on an open board.
 // On `ride` it is the wolf's turn: the GM walks the pair away and the lead's
@@ -7983,6 +8043,7 @@ const ids = {
   chronalWatchTables,
   twoHandsTables,
   opportunityTables,
+  steadyAimTables,
   ridebyTables,
   damageStepTables,
   healingDiceTables,
@@ -8177,6 +8238,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(chronalWatchTables).map(([viewport, table]) => [table.id, `${CHRONAL_WATCH_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(twoHandsTables).map(([viewport, table]) => [table.id, `${TWO_HANDS_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(opportunityTables).map(([viewport, table]) => [table.id, `${OPPORTUNITY_TITLE} (${viewport})`])),
+    ...Object.fromEntries(Object.entries(steadyAimTables).map(([viewport, table]) => [table.id, `${STEADY_AIM_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(ridebyTables).flatMap(([viewport, parts]) => Object.entries(parts).map(([part, table]) => [table.id, `${RIDEBY_TITLE} (${viewport}, ${part})`]))),
     ...Object.fromEntries(Object.entries(damageStepTables).map(([viewport, table]) => [table.id, `${DAMAGE_STEPS_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(healingDiceTables).map(([viewport, table]) => [table.id, `${HEALING_DICE_TITLE} (${viewport})`])),

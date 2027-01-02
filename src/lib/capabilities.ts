@@ -214,6 +214,10 @@ export const SERVER_FEATURES = {
   // console's "Rally the broken" asks for it; an older host refuses the
   // action.
   enemyRally: true,
+  // take_action's steady_aim: a rogue who has not moved spends the bonus
+  // action for advantage on their next attack and a speed of 0. The Hand's
+  // Steady Aim card and the console ask for it; an older host refuses it.
+  steadyAim: true,
   // The Hand's Mount card (hand-mount-logic.ts): the "mount" action of a
   // basic card and the creature it names. An older host's actions route
   // refuses the message, so the card is not dealt there.

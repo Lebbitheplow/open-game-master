@@ -463,6 +463,8 @@ export const COMBAT_ADJUDICATIONS: CatalogEntry[] = [
           // An enemy's alone, with Enemy acting (issue 1501, rally.ts). An
           // older host refuses it (capabilities.ts enemyRally).
           { value: "rally", label: "Rally the broken (an enemy calls its side back)", host: "enemyRally" },
+          // An older host refuses it (capabilities.ts steadyAim).
+          { value: "steady_aim", label: "Steady Aim (a rogue's bonus action, before moving)", host: "steadyAim" },
         ],
       },
       { name: "bonus", label: "As a bonus action", kind: "boolean", help: "Cunning Action, Step of the Wind, Patient Defense." },

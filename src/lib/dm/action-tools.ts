@@ -52,6 +52,7 @@ import { badArguments, toolError, type ToolError, type ToolResult } from "@/lib/
 import { hasDestination, planActionWalk, walkActionPlan, type ActionWalk } from "@/lib/dm/action-walk";
 import { fittedText } from "@/lib/dm/fitted-text";
 import { shakeAwake } from "@/lib/dm/shake-awake";
+import { steadyAim } from "@/lib/dm/steady-aim";
 import { studyFoes } from "@/lib/dm/leader";
 import { conditionBlocksDash } from "@/lib/srd/condition-effect-queries";
 import { hitDiceLeft } from "@/lib/srd/hit-dice-left";
@@ -421,6 +422,11 @@ export function handleTakeAction(
   if (args.action === "rally") {
     return RALLY_IS_AN_ENEMYS;
   }
+  // A bonus action whether or not the call says `bonus`, and never one that
+  // is readied, so it asks its own questions of the turn.
+  if (args.action === "steady_aim") {
+    return steadyAim(campaign, sheet);
+  }
   const encounter = getActiveEncounter(campaign.id);
   // Revelation in Flesh's slip out of a grapple or a nonmagical restraint: 5
   // feet of movement, no action and no check (ar-ws-squeeze.ts).
@@ -645,6 +651,9 @@ export function handleTakeAction(
     case "rally":
       // Turned away above, before this character's turn was asked anything.
       return RALLY_IS_AN_ENEMYS;
+    case "steady_aim":
+      // Answered above, as a bonus action.
+      return steadyAim(campaign, sheet);
     case "improvise":
       return improviseAction(
         campaign,
