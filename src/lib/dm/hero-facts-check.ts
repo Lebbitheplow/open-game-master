@@ -50,6 +50,10 @@ export function checkedFacts(backstory: string, written: readonly string[], lang
 // The phrase it is known by (arc-plan-check.ts ASKED_ONLY).
 export const HOOK_RULE = "A hook adds nothing to what a hero did, owned or knew";
 
+// A word that only says when puts nothing into it: "the song is still sung by a
+// whistler" is the fact as it was told.
+const WHEN = new Set(["again", "ever", "now", "once", "still", "today", "yet"]);
+
 // A hook that tells a hero's own past with something put into it. "Vesper sold
 // shares in ships that did not exist" was planned as "shipping passes she once
 // sold shares against", and the GM told her past that way from then on. Read
@@ -68,7 +72,7 @@ export function hookProblems(hooks: ReadonlyArray<{ act: number; text: string }>
     const facts = sentences(hero.told).map((fact) => new Set(stems(fact, language).filter((stem) => !own.has(stem))));
     const all = new Set(facts.flatMap((fact) => [...fact]));
     const spliced = clauses.some((clause) => {
-      const said = stems(clause, language).filter((stem) => !own.has(stem));
+      const said = stems(clause, language).filter((stem) => !own.has(stem) && !WHEN.has(stem));
       return facts.some((fact) => {
         const shared = said.map((stem, at) => (fact.has(stem) ? at : -1)).filter((at) => at >= 0);
         return new Set(shared.map((at) => said[at])).size >= 3 && said.slice(shared[0], shared.at(-1)).filter((stem) => !all.has(stem)).length === 1;
