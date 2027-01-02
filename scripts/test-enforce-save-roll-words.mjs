@@ -751,7 +751,7 @@ await test("a swallower hurt from inside: its save at the turn's end says what i
     say: "swallowed",
     who: asEnemy(worm),
     worded: SAVE_WORDS_VERSION,
-    french: "Worm : garde ce qu’il a avalé (jet de sauvegarde de CON)",
+    french: "Worm : garde ce qu’il a englouti (jet de sauvegarde de CON)",
     spanish: "Worm: retiene lo que tragó (salvación de CON)",
   });
 });
@@ -785,7 +785,7 @@ await test("an AI GM's binding condition: the save rolled first says the conditi
   });
 });
 
-await test("a trap or a hazard sprung on a creature: its save is against the trap by the name its rolls carry in front, a bundled trap's or the GM's own words, shown as written in French too, in the third version of the words", async () => {
+await test("a trap or a hazard sprung on a creature: its save is against the trap by the name its rolls carry in front, a bundled trap's, read in French, or the GM's own words, shown as written there too, in the third version of the words", async () => {
   const { world, kit, heroes: [aria], foes: { Goblin: goblin } } = await table([fighter("Aria")], [{ name: "Goblin" }]);
   kit.place(aria.id, 5, 5);
   kit.place(goblin.id, 5, 7);
@@ -799,7 +799,7 @@ await test("a trap or a hazard sprung on a creature: its save is against the tra
     before: `${goblin.displayName}: ${"con".toUpperCase()} save against ${"Poison Needle"}`,
     ability: "con",
     turn: needle.out.turnId,
-    french: inFrontFr(goblin.displayName, sayFr("against", "con", "Poison Needle")),
+    french: inFrontFr(goblin.displayName, sayFr("against", "con", "Aiguille empoisonnée")),
   });
   // A hazard of the GM's own: the creature's d20, then its 2d6.
   const pipe = await rolled(world, [1, 3, 3], () => world.invoke("apply_hazard", { type: "generic", enemyIds: [goblin.id], saveAbility: "dex", dc: 13, damage: "2d6", damageType: "fire", reason: "a burst pipe" }));

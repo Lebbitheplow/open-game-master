@@ -11,6 +11,8 @@ import { FACT_CATEGORIES, isSecretFact, isStorytellerFact, type FactCategory } f
 import { KitButton, PanelError, RowMenu, panelField, panelRow } from "./PanelKit";
 import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
+import type { LineT } from "@/lib/i18n/line-readers";
+import { textKey } from "@/lib/language/text-logic";
 import { useT } from "@/lib/locale";
 import { newsWords } from "@/lib/world/news-words";
 
@@ -37,6 +39,14 @@ const CATEGORY_GLYPHS: Record<FactCategory, string> = {
   party: "tab-party",
   lore: "system-lore",
 };
+
+// A fact as this reader reads it. What a chapter's memory call wrote is the
+// model's and stays as written; one kept by hand is the engine's only if it
+// speaks of its own subject, as every sentence of the engine's does.
+function factText(t: LineT, fact: WorldFact): string {
+  const engines = fact.source === "simulation" || (fact.source === "manual" && Boolean(fact.subject) && textKey(fact.fact).includes(textKey(fact.subject)));
+  return engines ? newsWords(t, fact.fact) : fact.fact;
+}
 
 function FactCard({
   campaignId,
@@ -129,7 +139,7 @@ function FactCard({
             {fact.subject ? (
               <span className="font-medium text-amber-200">{fact.subject}: </span>
             ) : null}
-            {newsWords(t, fact.fact)}
+            {factText(t, fact)}
           </p>
           <div className="mt-1 flex min-h-6 items-center gap-2 text-[11px] text-stone-500">
             <span className={isSecretFact(fact.knownBy) ? "text-violet-300" : undefined}>

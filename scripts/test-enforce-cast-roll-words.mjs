@@ -614,7 +614,7 @@ await test("a standing zone at a turn's start: a character's save against the sp
   });
 });
 
-await test("a zone gear laid is no spell: a creature's save against caltrops says them as an item with no key, by the name the zone has, and a French table reads that name as written", async () => {
+await test("a zone gear laid is no spell: a creature's save against caltrops says them as an item with no key, by the name the zone has, and a French table reads \"Chausse-trappes\"", async () => {
   const { world, kit, heroes: [aria], foes: { Goblin: goblin } } = await table([fighter("Aria", { equipment: [...GEAR, { name: "Caltrops (bag of 20)", qty: 1 }] })], [{ name: "Goblin" }]);
   kit.place(aria.id, 5, 5);
   kit.place(goblin.id, 9, 5);
@@ -635,7 +635,7 @@ await test("a zone gear laid is no spell: a creature's save against caltrops say
     ability: "dex",
     from: { kind: "item", name: "Caltrops" },
     who: asEnemy(goblin),
-    french: inFrontFr(goblin.displayName, `${DEX_AGAINST} Caltrops`),
+    french: inFrontFr(goblin.displayName, `${DEX_AGAINST} Chausse-trappes`),
   });
 });
 
@@ -1087,7 +1087,7 @@ await test("a zone that shakes: the save against the quake, the save to keep a s
     const on = fall.characterId ? asSheet(aria) : asEnemy(goblin);
     assert.deepEqual(fall.parts, { thrown: { say: "fall_fissure", at: 10, dice: "1d6", type: "bludgeoning" }, targets: [on], aim: "on", worded: THROWN_WORDS_VERSION });
     assert.equal(rollSentence({ parts: fall.parts }), fall.detail);
-    assert.equal(rollCardLabel(fr, fall, fall.characterId ? aria.name : undefined), `La chute · Dégâts (3 m dans une fissure, 1d6 contondant sur ${on.name})`);
+    assert.equal(rollCardLabel(fr, fall, fall.characterId ? aria.name : undefined), `La chute · Dégâts (3 m dans une crevasse, 1d6 contondant sur ${on.name})`);
   }
 });
 

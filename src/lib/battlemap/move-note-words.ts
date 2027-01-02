@@ -9,7 +9,7 @@
 // added here.
 
 import type { WordsT } from "@/lib/battlemap/zone-words";
-import { translateZoneNote } from "@/lib/i18n/line-readers";
+import { landedWords, translateZoneNote } from "@/lib/i18n/line-readers";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
 
@@ -20,10 +20,11 @@ type T = (key: string, vars?: Record<string, string | number>) => string;
 // further sentences: what an area or a fall did reads in the language too
 // (zone-note-words.ts), the others stay as written.
 const OPPORTUNITY =
-  /^(.+?) takes an opportunity attack as (.+?) pulls away(?: with (.+?))?(?:: (a critical hit|hit) for (\d+) damage(?: \(([^()]*)\))?| and misses \((\d+) vs AC (\d+)\))\.(?= |$)/;
+  /^(.+?) takes an opportunity attack as (.+?) pulls away(?: with (.+?))?(?:: (a critical hit|hit) for (\d+) damage(?: \(((?:[^()]|\([^()]*\))*)\))?| and misses \((\d+) vs AC (\d+)\))\.(?= |$)/;
 
-function opportunityLead(t: T, m: RegExpExecArray): string {
-  const [, attacker, walker, owner, outcome, damage, detail, roll, ac] = m;
+function opportunityLead(t: WordsT, m: RegExpExecArray): string {
+  const [, attacker, walker, owner, outcome, damage, landed, roll, ac] = m;
+  const detail = landed === undefined ? undefined : landedWords(t, landed);
   if (roll !== undefined) {
     return owner
       ? t("{attacker} takes an opportunity attack as {walker} pulls away with {owner} and misses ({roll} vs AC {ac}).", { attacker, walker, owner, roll, ac })

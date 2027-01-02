@@ -20,8 +20,17 @@
 //                   renamed blade) are shown as written. A name is never
 //                   looked up as a word: "Log" is no "Journal". A carried
 //                   item is looked up the same way, in the tables a sheet's
-//                   gear is read from; a poison and a zone of gear have no
-//                   key;
+//                   gear is read from;
+//   a name with     where the parts say it is a class's or a species's
+//   no key          feature, a trap, an area, a poison or the effect a save
+//                   ends, by its whole name in the lists of those that come
+//                   with a language's catalog
+//                   (src/lib/i18n/roll-note-lines.ts), and as written where
+//                   they do not have it. An item with no key may be gear on
+//                   the ground, a poison or a workshop's own entry, and the
+//                   parts do not say which: only the names of the first two
+//                   are tried, never the items', so a workshop's "Potion of
+//                   Poison" stays as written;
 //   a creature's    by its name, in the creature attack names and then the
 //   own action      weapons and the spells (a goblin's "Scimitar" is the
 //                   weapon): a stat block wrote the name, and those tables
@@ -88,6 +97,7 @@
 
 import { contentName, type FrNamesTable } from "@/lib/content/names";
 import { UNSEEN_NAME } from "@/lib/hidden-names-logic";
+import { rollNameWords } from "@/lib/i18n/line-readers";
 import { interpolate, type Locale } from "@/lib/i18n/translate";
 import { textKey } from "@/lib/language/text-logic";
 import type { RollCheck, RollDie, RollNote, RollParts, RollSaid, RollSave, RollTarget, RollThrown, RollUsed, WordedParts } from "@/lib/roll-parts";
@@ -1085,7 +1095,9 @@ export function makesWords(parts: RollParts | null | undefined): parts is Worded
 
 // What was used, in the reader's language: its row's name where its key says
 // which row it is and it is carried under that name, else as written.
-function usedWords(t: RollTranslator, used: RollUsed): string {
+// `ending`: the save is one that ends it, so words of the GM's own for it
+// are an effect's name ("to end Bless"), where they are free text elsewhere.
+function usedWords(t: RollTranslator, used: RollUsed, ending = false): string {
   const table = KEY_TABLES[used.kind];
   const locale = t.locale ?? "en";
   if (used.kind === "ability" && used.key && Object.hasOwn(ABILITY_WORDS, used.key)) {
@@ -1106,7 +1118,10 @@ function usedWords(t: RollTranslator, used: RollUsed): string {
     // English too, so a creature called "Tendrils" kept from the table
     // leaves "the tendrils" alone. An id this build does not know reads as
     // it was stored, and so does what a person named in their own words.
-    return used.key && Object.hasOwn(ROLL_EFFECTS, used.key) ? t(ROLL_EFFECTS[used.key as RollEffectId]) : used.name;
+    if (used.key) {
+      return Object.hasOwn(ROLL_EFFECTS, used.key) ? t(ROLL_EFFECTS[used.key as RollEffectId]) : used.name;
+    }
+    return ending ? rollNameWords(t, used.kind, used.name) : used.name;
   }
   if (locale === "en") {
     return used.name;
@@ -1119,10 +1134,15 @@ function usedWords(t: RollTranslator, used: RollUsed): string {
     // alone: "poisoned" is, and "poisoned (1 hour)" is shown as written.
     return used.key && textKey(used.name) === used.key && (ROLL_CONDITIONS as readonly string[]).includes(used.key) ? t(used.key) : used.name;
   }
-  if (!table || !used.key || textKey(used.name) !== used.key) {
+  if (!used.key) {
+    return rollNameWords(t, used.kind, used.name);
+  }
+  if (!table || textKey(used.name) !== used.key) {
     return used.name;
   }
-  return contentName(table, used.name, locale);
+  const print = contentName(table, used.name, locale);
+  // An area is laid as a spell under a name no spell has ("Burning Web").
+  return print === used.name && used.kind === "spell" ? rollNameWords(t, used.kind, print) : print;
 }
 
 // A creature's action by its name, in the first table that has it; as
@@ -1206,8 +1226,8 @@ const opening = (words: string) => `${words.charAt(0).toLocaleUpperCase()}${word
 // What a save or a check is against, from what its sentence names: the
 // thing, whose it is ("Goblin's Web"), or a creature alone, which is then
 // the source itself ("to stay on Warhorse", "to shove Goblin").
-function sourceWords(t: RollTranslator, said: { from?: RollUsed; of?: RollTarget }): string {
-  const thing = said.from ? usedWords(t, said.from) : "";
+function sourceWords(t: RollTranslator, said: { from?: RollUsed; of?: RollTarget }, ending = false): string {
+  const thing = said.from ? usedWords(t, said.from, ending) : "";
   const owner = said.of ? targetWords(t, said.of) : "";
   return said.of ? (said.from ? t(OWNED_WORDS, { owner, thing }) : owner) : thing;
 }
@@ -1255,7 +1275,7 @@ function checkWords(t: RollTranslator, parts: RollWordParts, check: RollCheck, f
 // as written.
 function saveWords(t: RollTranslator, parts: RollWordParts, save: RollSave, front?: RollFront | null): string {
   const code = parts.used?.kind === "ability" && parts.used.key ? parts.used.key.toUpperCase() : "";
-  const source = sourceWords(t, save);
+  const source = sourceWords(t, save, save.say === "end");
   // An id this build does not know (a row a newer server stored) is said as
   // the plainest of them.
   const sentence = Object.hasOwn(SAVE_WORDS, save.say) ? SAVE_WORDS[save.say] : SAVE_WORDS.against;

@@ -634,7 +634,7 @@ await test("the daily save against a disease a creature's hit left (enemy_attack
 
 // ---- a poison ----
 
-await test("a poison's first save (afflict Serpent Venom, and a poison written in the workshop): \"Aria: CON save vs Serpent Venom\", the poison by its name with no key, since the items' rows hold no poison, in the third version of the words; a French and a Spanish table read the poison as written", async () => {
+await test("a poison's first save (afflict Serpent Venom, and a poison written in the workshop): \"Aria: CON save vs Serpent Venom\", the poison by its name with no key, since the items' rows hold no poison, in the third version of the words; a French and a Spanish table read the engine's poison by their own name for it and the workshop's as written", async () => {
   const { world, heroes: [aria] } = await table([fighter("Aria")]);
   // The d20 (a 2 fails DC 11), then the venom's 3d6.
   const { out, made } = await rolled(world, [2, 4, 4, 4], () => afflict(world, aria, { kind: "poison", name: "Serpent Venom" }));
@@ -648,8 +648,8 @@ await test("a poison's first save (afflict Serpent Venom, and a poison written i
     sheet: aria,
     dc: 11,
     turn: out.turnId,
-    french: "Aria : jet de sauvegarde de CON contre Serpent Venom",
-    spanish: "Aria: salvación de CON contra Serpent Venom",
+    french: "Aria : jet de sauvegarde de CON contre Venin de serpent",
+    spanish: "Aria: salvación de CON contra Ponzoña de serpiente",
   });
   assert.equal(made[0].parts.worded, 3);
   assert.equal("key" in made[0].parts.save.from, false, "a poison has a key");
@@ -679,17 +679,17 @@ await test("Burnt Othur Fumes, round by round (afflict Burnt Othur Fumes): the f
   assert.deepEqual(kinds(made), ["saving_throw", "saving_throw", "saving_throw", "custom", "saving_throw"]);
   const [first, ...later] = savesOf(made);
   const fumes = { from: poison("Burnt Othur Fumes"), who: asSheet(aria), resists: "poison", sheet: aria, dc: 13, turn: out.turnId };
-  holdsSave(first, { ...fumes, before: "Aria: CON save vs Burnt Othur Fumes", worded: CAST_WORDS_VERSION, french: "Aria : jet de sauvegarde de CON contre Burnt Othur Fumes" });
+  holdsSave(first, { ...fumes, before: "Aria: CON save vs Burnt Othur Fumes", worded: CAST_WORDS_VERSION, french: "Aria : jet de sauvegarde de CON contre Fumées d’othur" });
   holdsSave(later[0], {
     ...fumes,
     before: "Aria: CON save vs Burnt Othur Fumes, round 2",
     say: "at_round",
     at: 2,
-    french: "Aria : jet de sauvegarde de CON contre Burnt Othur Fumes, round 2",
-    spanish: "Aria: salvación de CON contra Burnt Othur Fumes, asalto 2",
+    french: "Aria : jet de sauvegarde de CON contre Fumées d’othur, round 2",
+    spanish: "Aria: salvación de CON contra Vapores de othur quemado, asalto 2",
   });
-  holdsSave(later[1], { ...fumes, before: "Aria: CON save vs Burnt Othur Fumes, round 3", say: "at_round", at: 3, french: "Aria : jet de sauvegarde de CON contre Burnt Othur Fumes, round 3" });
-  holdsSave(later[2], { ...fumes, before: "Aria: CON save vs Burnt Othur Fumes, round 4", say: "at_round", at: 4, french: "Aria : jet de sauvegarde de CON contre Burnt Othur Fumes, round 4" });
+  holdsSave(later[1], { ...fumes, before: "Aria: CON save vs Burnt Othur Fumes, round 3", say: "at_round", at: 3, french: "Aria : jet de sauvegarde de CON contre Fumées d’othur, round 3" });
+  holdsSave(later[2], { ...fumes, before: "Aria: CON save vs Burnt Othur Fumes, round 4", say: "at_round", at: 4, french: "Aria : jet de sauvegarde de CON contre Fumées d’othur, round 4" });
   assert.equal(later[0].parts.worded, 8);
 });
 
@@ -711,12 +711,12 @@ await test("Midnight Tears at midnight (afflict Midnight Tears in the morning, t
     sheet: aria,
     dc: 17,
     turn: out.turnId,
-    french: "Aria : jet de sauvegarde de CON contre Midnight Tears à minuit",
-    spanish: "Aria: salvación de CON contra Midnight Tears a medianoche",
+    french: "Aria : jet de sauvegarde de CON contre Larmes de minuit à minuit",
+    spanish: "Aria: salvación de CON contra Lágrimas de medianoche a medianoche",
   });
 });
 
-await test("Pale Tincture, day by day (afflict Pale Tincture, then pass_time a day in two halves): the first save is said as any poison's, and the one a day later is \"Aria: daily CON save vs Pale Tincture\", which a French table reads \"jet de sauvegarde quotidien de CON contre Pale Tincture\"", async () => {
+await test("Pale Tincture, day by day (afflict Pale Tincture, then pass_time a day in two halves): the first save is said as any poison's, and the one a day later is \"Aria: daily CON save vs Pale Tincture\", which a French table reads \"jet de sauvegarde quotidien de CON contre Teinture pâle\"", async () => {
   const { world, heroes: [aria] } = await table([fighter("Aria")]);
   await morning(world);
   // The d20 (a 2 fails DC 16), then the tincture's d6.
@@ -730,7 +730,7 @@ await test("Pale Tincture, day by day (afflict Pale Tincture, then pass_time a d
     sheet: aria,
     dc: 16,
     turn: first.out.turnId,
-    french: "Aria : jet de sauvegarde de CON contre Pale Tincture",
+    french: "Aria : jet de sauvegarde de CON contre Teinture pâle",
   });
   // Half a day at a time: a whole day waited out ends in a night's long
   // rest. The first half rolls nothing.
@@ -748,8 +748,8 @@ await test("Pale Tincture, day by day (afflict Pale Tincture, then pass_time a d
     sheet: aria,
     dc: 16,
     turn: out.turnId,
-    french: "Aria : jet de sauvegarde quotidien de CON contre Pale Tincture",
-    spanish: "Aria: salvación diaria de CON contra Pale Tincture",
+    french: "Aria : jet de sauvegarde quotidien de CON contre Teinture pâle",
+    spanish: "Aria: salvación diaria de CON contra Tintura pálida",
   });
 });
 
@@ -1212,7 +1212,7 @@ await test("a failed save of the world's rolled again by a feature (afflict Serp
     sheet: venom.heroes[0],
     dc: 11,
     turn: again.out.turnId,
-    french: "Aria : jet de sauvegarde de CON, relance de Indomitable",
+    french: "Aria : jet de sauvegarde de CON, relance de Inflexible",
   });
 
   const { world, heroes: [aria] } = await table([fighter("Aria", { level: 9 })]);
@@ -1233,7 +1233,7 @@ await test("a failed save of the world's rolled again by a feature (afflict Serp
     sheet: aria,
     dc: 10,
     turn: out.turnId,
-    french: "Aria : jet de sauvegarde de CON, relance de Indomitable",
+    french: "Aria : jet de sauvegarde de CON, relance de Inflexible",
   });
 });
 
@@ -1377,7 +1377,7 @@ await test("a poison's save on a seat that rolls its own dice (afflict Drow Pois
   // but the one the card is dealt to, who rolls: the card says whose it is,
   // and names them once, in front.
   assert.deepEqual(publicPendingRoll(card).parts.save, save);
-  assert.equal(rollCardLabel(fr, { kind: card.kind, detail: card.detail, attacker: null, characterId: card.characterId, parts: publicPendingRoll(card).parts }, aria.name), "Aria · Jet de sauvegarde (jet de sauvegarde de CON contre Drow Poison)");
+  assert.equal(rollCardLabel(fr, { kind: card.kind, detail: card.detail, attacker: null, characterId: card.characterId, parts: publicPendingRoll(card).parts }, aria.name), "Aria · Jet de sauvegarde (jet de sauvegarde de CON contre Poison drow)");
 
   // The player enters their d20: a 12, one short of DC 13.
   const roll = await enters(world, aria, card, 12);
@@ -1390,8 +1390,8 @@ await test("a poison's save on a seat that rolls its own dice (afflict Drow Pois
     sheet: aria,
     dc: 13,
     physical: true,
-    french: "Aria : jet de sauvegarde de CON contre Drow Poison",
-    spanish: "Aria: salvación de CON contra Drow Poison",
+    french: "Aria : jet de sauvegarde de CON contre Poison drow",
+    spanish: "Aria: salvación de CON contra Veneno de drow",
   });
   assert.equal(roll.detail, "Aria: CON save vs Drow Poison (physical)");
   assert.equal(roll.total, 12);

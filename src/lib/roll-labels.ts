@@ -16,6 +16,7 @@ import type { HazardKind, StoredRoll } from "@/lib/db/rolls";
 import { contentName } from "@/lib/content/names";
 import { textKey } from "@/lib/language/text-logic";
 import type { RollParts } from "@/lib/roll-parts";
+import { rollNameWords } from "@/lib/i18n/line-readers";
 import { storedSkillLabel, SRD_SKILLS, skillLabel } from "@/lib/srd/skill-labels";
 import { cardLine, makesWords, rollWords, type CardLine, type RollFront, type RollTranslator as T } from "@/lib/roll-words";
 import { rollsSentence } from "@/lib/dm/persons-record-logic";
@@ -36,16 +37,23 @@ export function personsNoteWords(t: T, raw: string, rolls: readonly (Worded & Pi
     const named = rollerName(roll, sheetName(roll.characterId));
     const who = named ?? t(roll.requestedBy === "dm" ? "The GM" : "A player");
     const detail = run.detail ? rollDetailWords(t, roll, rollFront(roll, sheetName(roll.characterId))) : "";
-    const kinds = run.kinds.map(kind => t(kind, { context: "roll.record.kind" })).join(t(" and "));
+    const kinds = rollKindsWords(t, run.kinds);
     return t("{who} rolls {kinds}{detail}.", { who, kinds, detail: detail ? ` (${detail})` : "" });
   });
   return reading + personsChangeWords(t, raw.slice(prefix.length));
 }
 
-// Only the suffix of a source-verified human-GM record reaches this reader.
+// The kinds of dice a record's sentence names ("to hit and damage").
+export function rollKindsWords(t: T, kinds: readonly string[]): string {
+  return kinds.map(kind => t(kind, { context: "roll.record.kind" })).join(t(" and "));
+}
+
+// Only the suffix of a source-verified human-GM record reaches this reader,
+// or what follows the rolls of a note read from its own words
+// (src/lib/i18n/roll-note-lines.ts).
 // Accept the complete closed changesLine grammar; any unknown clause leaves
 // the whole suffix literal. Names are copied, never declined or translated.
-function personsChangeWords(t: T, raw: string): string {
+export function personsChangeWords(t: T, raw: string): string {
   const patterns: Array<[RegExp, string, string[]]> = [
     [/^ ([^.!?\n]+?) takes (\d+) damage and regains (\d+) hit points \((\d+) HP\)\./, "{name} takes {damage} damage and regains {healed} hit points ({hp} HP).", ["name", "damage", "healed", "hp"]],
     [/^ ([^.!?\n]+?) regains (\d+) hit points \((\d+) HP\)\./, "{name} regains {healed} hit points ({hp} HP).", ["name", "healed", "hp"]],
@@ -64,7 +72,9 @@ function personsChangeWords(t: T, raw: string): string {
     for (const [pattern, key, fields] of patterns) {
       const match = pattern.exec(rest);
       if (!match) continue;
-      read.push(t(key, Object.fromEntries(fields.map((field, index) => [field, match[index + 1]]))));
+      // Several names are joined by the engine's own "and", the last one.
+      const several = /(?:fall|flee)\.$/.test(match[0]);
+      read.push(t(key, Object.fromEntries(fields.map((field, index) => [field, several ? match[index + 1].replace(/ and (?!.* and )/, () => t(" and ")) : match[index + 1]]))));
       rest = rest.slice(match[0].length);
       consumed = true;
       break;
@@ -223,7 +233,8 @@ export function rollerName(roll: Pick<StoredRoll, "attacker">, sheetName: string
   return by.kind === "hazard" ? (SERVER_NAMED[by.hazard] ?? by.name) : by.name;
 }
 
-// The same, as a seat reads it: the server's two are the dictionaries' words.
+// The same, as a seat reads it: the server's two are the dictionaries'
+// words, and a trap or an effect goes by the name its roll's words give it.
 function shownRoller(t: T, roll: Pick<StoredRoll, "attacker">, sheetName: string | undefined): string | undefined {
   const by = roll.attacker;
   if (by?.kind === "hazard" && by.hazard === "fall") {
@@ -231,6 +242,9 @@ function shownRoller(t: T, roll: Pick<StoredRoll, "attacker">, sheetName: string
   }
   if (by?.kind === "hazard" && by.hazard === "gm") {
     return t("The GM");
+  }
+  if (by?.kind === "hazard" && (by.hazard === "trap" || by.hazard === "effect")) {
+    return rollNameWords(t, by.hazard, by.name);
   }
   return rollerName(roll, sheetName);
 }

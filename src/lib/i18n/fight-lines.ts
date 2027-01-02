@@ -193,6 +193,12 @@ export const FIGHT_PHRASES = {
     "{spell} was cast, and it takes concentration",
     "{spell} ended: their action went on something else",
     "{item} no longer holds it",
+    // long-casting.ts, cast-guard.ts, item-use.ts
+    "casting {spell} took the concentration",
+    "{spell} took the concentration",
+    "their concentration on it was gone",
+    "{name} no longer carries {item}",
+    "{item} failed to cast it",
   ],
   why: [
     "{condition}: automatically fails {ability} saves",
@@ -260,8 +266,8 @@ let compiled: Tables | null = null;
 
 // The same pattern as compileLine's, for a sentence with others around it.
 function amongOthers(line: EngineLine, shapes = SHAPES): CompiledLine {
-  const { re, shows } = compileLine(line, shapes, NAME);
-  return { re: new RegExp(`(?<=^|\\s)${re.source.slice(1, -1)}(?=\\s|$)`, "gsu"), shows };
+  const { re, shows, needs } = compileLine(line, shapes, NAME);
+  return { re: new RegExp(`(?<=^|\\s)${re.source.slice(1, -1)}(?=\\s|$)`, "gsu"), shows, needs };
 }
 
 function tables(): Tables {
@@ -438,15 +444,19 @@ export function fightLine(t: T, raw: string): string | null {
   while (at < raw.length) {
     let next: { words: string; end: number } | null = null;
     SPECIAL.lastIndex = at;
-    const special = SPECIAL.exec(raw);
+    const special = raw.includes(" save DC ", at) ? SPECIAL.exec(raw) : null;
     if (special?.index === at) {
       const words = specialWords(special, t, locale);
       if (words) next = { words, end: SPECIAL.lastIndex };
     }
     ATTACK.lastIndex = at;
-    const attack = next ? null : ATTACK.exec(raw);
-    if (attack?.index === at) next = { words: attackWords(attack.groups!, t, locale), end: ATTACK.lastIndex };
+    const attack = next || !raw.includes(" attacks ", at) ? null : ATTACK.exec(raw);
+    if (attack?.index === at) {
+      const words = attackWords(attack.groups!, t, locale);
+      if (words) next = { words, end: ATTACK.lastIndex };
+    }
     for (const line of next ? [] : tables().all) {
+      if (!raw.includes(line.needs, at)) continue;
       line.re.lastIndex = at;
       const found = line.re.exec(raw);
       if (found?.index !== at) continue;
@@ -471,10 +481,11 @@ export function fightClauses(t: T, raw: string): string {
     .split(/(“[^”]*”|«[^»]*»)/)
     .map((part, index) => {
       if (index % 2) return part;
-      let out = part.replace(SPECIAL, (...m) => specialWords(m as unknown as RegExpExecArray, t, locale) ?? m[0]);
-      out = out.replace(ATTACK, (...m) => attackWords(m.at(-1) as Record<string, string>, t, locale));
+      let out = part;
+      if (out.includes(" save DC ")) out = out.replace(SPECIAL, (...m) => specialWords(m as unknown as RegExpExecArray, t, locale) ?? m[0]);
+      if (out.includes(" attacks ")) out = out.replace(ATTACK, (...m) => attackWords(m.at(-1) as Record<string, string>, t, locale) ?? m[0]);
       for (const line of tables().sure) {
-        out = out.replace(line.re, (...m) => shown(line, m.at(-1) as Record<string, string>, t, locale));
+        if (out.includes(line.needs)) out = out.replace(line.re, (...m) => shown(line, m.at(-1) as Record<string, string>, t, locale));
       }
       return out;
     })

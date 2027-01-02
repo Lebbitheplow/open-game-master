@@ -826,7 +826,7 @@ await test("a net: the Strength check that breaks it names its roller in front, 
   assert.equal(its.made[0].detail, "Goblin: STR check to break free of the net");
 });
 
-await test("a trap's hold: the check that breaks it says the trap by the name its rolls carry, shown as written in French too; a character's is on their sheet, a creature's on the GM's dice, and a character fighting the party makes it as the character they are, on their sheet and for the table", async () => {
+await test("a trap's hold: the check that breaks it says the trap by the name its rolls carry, which a French table reads \"Filet suspendu\"; a character's is on their sheet, a creature's on the GM's dice, and a character fighting the party makes it as the character they are, on their sheet and for the table", async () => {
   const { world, kit, heroes: [aria, aldric], foes: { Goblin: goblin } } = await table([fighter("Aria"), fighter("Aldric")], [{ name: "Goblin" }]);
   kit.place(aria.id, 5, 5);
   kit.place(goblin.id, 5, 7);
@@ -847,7 +847,7 @@ await test("a trap's hold: the check that breaks it says the trap by the name it
     who: asSheet(aria),
     sheet: aria,
     turn: own.out.turnId,
-    french: `Aria : test de ${codeFr("str")} pour se libérer de Falling Net : ${codeFr("str")}`,
+    french: `Aria : test de ${codeFr("str")} pour se libérer de Filet suspendu : ${codeFr("str")}`,
   });
 
   lay(kit, goblin, ...caught);
@@ -859,7 +859,7 @@ await test("a trap's hold: the check that breaks it says the trap by the name it
     before: `${goblin.displayName}: ${hold.ability.toUpperCase()} check to break free of the ${hold.trap}`,
     who: asEnemy(goblin),
     turn: its.out.turnId,
-    french: `Goblin : test de ${codeFr("str")} pour se libérer de Falling Net`,
+    french: `Goblin : test de ${codeFr("str")} pour se libérer de Filet suspendu`,
   });
 
   // A character turned against the party, caught in the same net. No tool
@@ -879,7 +879,7 @@ await test("a trap's hold: the check that breaks it says the trap by the name it
     who: asSheet(aldric),
     sheet: aldric,
     turn: turn.id,
-    french: `Aldric : test de ${codeFr("str")} pour se libérer de Falling Net : ${codeFr("str")}`,
+    french: `Aldric : test de ${codeFr("str")} pour se libérer de Filet suspendu : ${codeFr("str")}`,
   });
   assert.equal(theirs.made[0].detail, "Aldric: STR check to break free of the Falling Net: str");
 });

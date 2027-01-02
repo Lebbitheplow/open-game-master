@@ -18,6 +18,7 @@ import { SheetSpells } from "@/components/sheet/SheetSpells";
 import { speciesSpellsShown } from "@/lib/srd/species-spell-view";
 import { Ribbon } from "@/components/ui/Ribbon";
 import { cn } from "@/lib/cn";
+import { chronicleWords } from "@/lib/i18n/line-readers";
 import { useLocale, useT } from "@/lib/locale";
 import type { CreateSheetInput } from "@/lib/schemas/sheet";
 import { computeSheetDerived, formatModifier, speedFor, type DerivedPart,
@@ -253,7 +254,7 @@ export function StorySoFar({ events }: { events: CharacterEvent[] }) {
                   {new Date(event.createdAt).toLocaleDateString()}
                 </span>
               </div>
-              <p className="mt-1 text-stone-200">{event.summary}</p>
+              <p className="mt-1 text-stone-200">{chronicleWords(t, event.summary)}</p>
             </li>
           ))}
         </ol>

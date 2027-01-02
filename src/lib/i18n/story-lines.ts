@@ -4,10 +4,11 @@
 // are made, because the model reads the same lines on its next turn, and
 // MessageParts.tsx reads them here as it shows them.
 //
-// Many carry a person's or the model's own words: a dispute's reason, a news
-// item, a secret deed. Those are shown exactly as written and never read as a
-// line of the engine's, so a slot for them runs to the end of the note, or to
-// words only the engine writes. A note this file does not know stays as it is.
+// Many carry a person's or the model's own words: a dispute's reason, a secret
+// deed. Those are shown exactly as written and never read as a line of the
+// engine's, so a slot for them runs to the end of the note, or to words only
+// the engine writes. A piece of news is read by the world's own table
+// (world-fact-lines.ts). A note this file does not know stays as it is.
 //
 // scripts/test-story-lines.mjs checks each sentence against its producer.
 // Pure and database-free: the browser loads it.
@@ -15,6 +16,7 @@ import { contentName } from "@/lib/content/names";
 import { PLAN_WORDS, TACTIC_WORDS, TRIGGER_WORDS } from "@/lib/dm/pact-logic";
 import { translateHaltedReason } from "@/lib/halted-reason-logic";
 import { compileLine, type EngineLine } from "@/lib/i18n/line-patterns";
+import { factWords } from "@/lib/i18n/line-readers";
 import { hasMessage, hasPlural, translatePlural, type Locale, type TranslateVars } from "@/lib/i18n/translate";
 import { coinLabel } from "@/lib/srd/currency";
 
@@ -45,9 +47,6 @@ const WHOLE: EngineLine[] = [
   "Midnight: {poison} takes {name} ({hp} poison damage).",
   "The monsters act: {text}",
   "Lair action (initiative 20, round {n}): {text}",
-  "Word reaches you: {text}",
-  "Word reaches you in {place}, {count} pieces of news: {text}",
-  "Word reaches you in {place}: {text}",
   "Word spreads of what the party did at {place}.",
   "Word spreads of what {who} did at {place}.",
   "Word spreads that the party brought down {faction}.",
@@ -72,6 +71,8 @@ const WHOLE: EngineLine[] = [
   "The Game Master could not answer that out of character ({reason}). Ask again, or carry on.",
   "Act {act}, \"{title}\", begins: the saga of \"{saga}\".",
   "Act {act} begins: the saga of \"{saga}\".",
+  "Act {act}, \"{title}\", begins: part {part} of {parts} of \"{quest}\", \"{saga}\".",
+  "Act {act} begins: part {part} of {parts} of \"{quest}\", \"{saga}\".",
   "A goal in this fight, \"{title}\": {won} of {needed}.",
   "A goal in this fight, \"{title}\": {won} of {needed}, {lost} of {allowed} failures.",
   ...["Exploration", "Negotiation", "Chase", "Ritual or task"].map(
@@ -284,14 +285,38 @@ function disputeLine(t: T, raw: string): string | null {
   return [about, ruled, dice, next].filter(Boolean).join(" ");
 }
 
-// An act that ends its saga (arc.ts announceActs). The recap is the model's.
-const SAGA_ENDS = /^Act ([IVXLCDM\d]+)(?:, "([^"\n]+)",)? comes to a close, and with it the saga of "([^\n]+?)"\.(?= |$)/;
+// Word from elsewhere (news-logic.ts arrivalNewsLine, sharedNewsLine).
+const NEWS: EngineLine[] = [
+  "Word reaches you: {text}",
+  "Word reaches you in {place}, {count} pieces of news: {text}",
+  "Word reaches you in {place}: {text}",
+];
+
+// The pieces stand one after the other, each ending its sentence. When the
+// note breaks at more places than it has pieces, one of them holds several
+// sentences and nothing says which: then all stay as written.
+function newsLine(t: T, raw: string): string | null {
+  for (const { whole, shows } of patterns(NEWS)) {
+    const found = whole.exec(raw)?.groups;
+    if (!found) continue;
+    const { place = "", count = "1", text } = found;
+    const pieces = count === "1" ? [text] : text.split(/(?<=[.!?…]["”’)]?) /u);
+    const told = pieces.length === Number(count) ? pieces.map((piece) => factWords(t, piece)).join(" ") : text;
+    return say(t, shows, { place, count, text: told });
+  }
+  return null;
+}
+
+// An act that ends its saga, or a part of a long main quest (arc.ts
+// announceActs). The recap is the model's.
+const SAGA_ENDS = /^Act ([IVXLCDM\d]+)(?:, "([^"\n]+)",)? comes to a close, and with it (?:the saga of|part (\d+) of (\d+) of "([^\n]+?)":) "([^\n]+?)"\.(?= |$)/;
 
 function sagaLine(t: T, raw: string): string | null {
   const found = SAGA_ENDS.exec(raw);
   if (!found) return null;
-  const [lead, act, title, saga] = found;
-  const said = say(t, [`Act {act}${title ? ", \"{title}\"," : ""} comes to a close, and with it the saga of "{saga}".`], { act, title: title ?? "", saga });
+  const [lead, act, title = "", part = "", parts = "", quest = "", saga] = found;
+  const ends = part ? "part {part} of {parts} of \"{quest}\": \"{saga}\"" : "the saga of \"{saga}\"";
+  const said = say(t, [`Act {act}${title ? ", \"{title}\"," : ""} comes to a close, and with it ${ends}.`], { act, title, part, parts, quest, saga });
   return said === null ? null : `${said}${raw.slice(lead.length)}`;
 }
 
@@ -373,6 +398,7 @@ export function storyLine(t: T, raw: string): string | null {
   const text = raw.trimEnd();
   return (
     disputeLine(t, text) ??
+    newsLine(t, text) ??
     sagaLine(t, text) ??
     standingLine(t, text) ??
     planLines(t, text) ??

@@ -1,9 +1,9 @@
-import type { TranslateVars } from "@/lib/i18n/translate";
+import { factWords, type LineT } from "@/lib/i18n/line-readers";
 import { newsLineParts, sentencesOf, toldNewsLine } from "@/lib/world/news-told-logic";
 import type { PlaceStateKind } from "@/lib/world/place-state-logic";
 import { placeStateLabel } from "@/lib/world/place-state-words";
 
-type T = (english: string, vars?: TranslateVars) => string;
+type T = LineT;
 
 // The world's news in the reader's language. It is written once, in English,
 // where the storyteller reads it too, so a screen reads it here by its shape. A
@@ -45,17 +45,20 @@ function sentenceWords(t: T, sentence: string): string {
     const found = shape.exec(sentence);
     if (found) return say(t, found);
   }
-  return sentence;
+  return factWords(t, sentence);
 }
 
 // `t` carries its locale: English is shown as it was written.
-export function newsWords(t: T & { locale?: string }, text: string): string {
+export function newsWords(t: T, text: string): string {
   if (!t.locale || t.locale === "en") return text;
+  // A fact whose own words follow a colon is one piece, however many sentences.
+  const whole = factWords(t, text);
+  if (whole !== text && !PLACE_CHANGED.test(text) && !PLACE_AT_PEACE.test(text)) return whole;
   return sentencesOf(text).map((sentence) => sentenceWords(t, sentence)).join(" ");
 }
 
 // The chronicle's "Word reaches you ..." line; null for any other line.
-export function newsLineWords(t: T & { locale?: string }, content: string): string | null {
+export function newsLineWords(t: T, content: string): string | null {
   const told = toldNewsLine(content);
   const line = newsLineParts(told);
   if (!line) return null;

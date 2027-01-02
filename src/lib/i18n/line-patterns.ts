@@ -11,7 +11,11 @@
 // as another key, or as several joined by a space.
 export type EngineLine = string | { says: string; shows: string | readonly string[] };
 
-export type CompiledLine = { re: RegExp; shows: readonly string[] };
+// `needs` is the longest run of fixed words in the sentence. A text without it
+// cannot hold the sentence, and asking that first is what keeps a long note (an
+// act's recap) from being searched by every pattern of every table: read that
+// way, one took over a second.
+export type CompiledLine = { re: RegExp; shows: readonly string[]; needs: string };
 
 const ANYTHING = ".+?";
 
@@ -32,7 +36,8 @@ export function compileLine(line: EngineLine, shapes: Readonly<Record<string, st
       return `(?<${slot}>${shapes[slot] ?? anything})`;
     })
     .join("");
-  return { re: new RegExp(`^${source}$`, "su"), shows: typeof shows === "string" ? [shows] : shows };
+  const needs = says.split(/\{\w+\}/).reduce((longest, piece) => (piece.length > longest.length ? piece : longest), "");
+  return { re: new RegExp(`^${source}$`, "su"), shows: typeof shows === "string" ? [shows] : shows, needs };
 }
 
 // The first line of a table that fits the whole text, in the reader's
@@ -43,8 +48,8 @@ export function readLine(
   t: (english: string, vars?: Record<string, string | number>) => string,
   read: (slot: string, value: string) => string,
 ): string | null {
-  for (const { re, shows } of table) {
-    const found = re.exec(text);
+  for (const { re, shows, needs } of table) {
+    const found = text.includes(needs) ? re.exec(text) : null;
     if (!found) continue;
     const vars = Object.fromEntries(Object.entries(found.groups ?? {}).map(([slot, value]) => [slot, read(slot, value)]));
     return shows.map((key) => t(key, vars)).join(" ");

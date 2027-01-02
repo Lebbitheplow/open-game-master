@@ -72,10 +72,16 @@ export const TRANSLATED_BACKGROUND_FEATURE_NAMES_FR: Record<string, string> = {
   "urchin:city-secrets": "Secrets de la ville",
 };
 
+// Spells outside SRD 5.1 that the engine names itself.
+export const TRANSLATED_SPELL_NAMES_FR: Record<string, string> = {
+  "witch-bolt": "Trait ensorcelé",
+};
+
 export const FR_TRANSLATED_NAMES_BY_TABLE: Record<string, Record<string, string>> = {
   species: TRANSLATED_SPECIES_NAMES_FR,
   backgrounds: TRANSLATED_BACKGROUND_NAMES_FR,
   classes: TRANSLATED_CLASS_NAMES_FR,
   speciesTraits: TRANSLATED_SPECIES_TRAIT_NAMES_FR,
   backgroundFeatures: TRANSLATED_BACKGROUND_FEATURE_NAMES_FR,
+  spells: TRANSLATED_SPELL_NAMES_FR,
 };

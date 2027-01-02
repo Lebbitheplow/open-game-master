@@ -238,7 +238,7 @@ function holdsDie(roll, { before, die, sheet = null, seen = "public", turn, fren
 
 // ---- a poison ----
 
-await test("what a poison deals and the hours it lasts (afflict Serpent Venom, afflict Torpor): \"Aria: Serpent Venom\" and \"Aria: hours of Torpor\", the poison by its name with no key, which a French table reads \"heures de Torpor\"", async () => {
+await test("what a poison deals and the hours it lasts (afflict Serpent Venom, afflict Torpor): \"Aria: Serpent Venom\" and \"Aria: hours of Torpor\", the poison by its name with no key, which a French table reads \"heures de Torpeur\"", async () => {
   const { world, heroes: [aria] } = await table([fighter("Aria")]);
   // The d20 (a 2 fails DC 11), then the venom's 3d6.
   const venom = await rolled(world, [2, 4, 4, 4], () => afflict(world, aria, { kind: "poison", name: "Serpent Venom" }));
@@ -248,8 +248,8 @@ await test("what a poison deals and the hours it lasts (afflict Serpent Venom, a
     die: { say: "plain", from: poison("Serpent Venom"), who: asSheet(aria) },
     sheet: aria,
     turn: venom.out.turnId,
-    french: "Aria : Serpent Venom",
-    spanish: "Aria: Serpent Venom",
+    french: "Aria : Venin de serpent",
+    spanish: "Aria: Ponzoña de serpiente",
   });
   // The d20 (a 2 fails DC 15), then the 4d6 hours it lasts.
   const torpor = await rolled(world, [2, 3, 3, 3, 3], () => afflict(world, aria, { kind: "poison", name: "Torpor" }));
@@ -259,8 +259,8 @@ await test("what a poison deals and the hours it lasts (afflict Serpent Venom, a
     die: { say: "hours_of", from: poison("Torpor"), who: asSheet(aria) },
     sheet: aria,
     turn: torpor.out.turnId,
-    french: "Aria : heures de Torpor",
-    spanish: "Aria: horas de Torpor",
+    french: "Aria : heures de Torpeur",
+    spanish: "Aria: horas de Letargo",
   });
 });
 

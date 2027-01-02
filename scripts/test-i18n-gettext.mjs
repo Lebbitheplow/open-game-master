@@ -36,13 +36,15 @@ for (const locale of ["fr", "es", "de", "zh", "tr", "ru"]) {
 // that an English screen never uses. Imported where they are shown, they put
 // the table page over its budget.
 {
-  const LINE_READERS = ["i18n/fight-lines", "i18n/story-lines", "i18n/returned-lines", "battlemap/zone-note-words", "battlemap/cast-refusal-words", "i18n/line-readers-install"];
+  const LINE_READERS = ["i18n/fight-lines", "i18n/story-lines", "i18n/returned-lines", "battlemap/zone-note-words", "battlemap/cast-refusal-words", "i18n/turn-note-lines", "i18n/table-note-lines", "i18n/roll-note-lines", "i18n/audit-lines", "i18n/chronicle-lines", "i18n/world-fact-lines", "i18n/line-readers-install"];
   const MAY = ["src/lib/i18n/line-readers-install.ts", "src/lib/i18n/catalog-loader.ts", "src/lib/request-locale.ts", "src/app/layout.tsx", "src/instrumentation.ts"];
   const root = new URL("../", import.meta.url);
   const importers = fs.readdirSync(new URL("src/", root), { recursive: true })
     .map((file) => `src/${String(file).replaceAll("\\", "/")}`)
     // A route answers with them from the server, where their weight costs no page.
     .filter((file) => /\.tsx?$/.test(file) && !MAY.includes(file) && !file.startsWith("src/app/api/"))
+    // One reader may ask another: they load together.
+    .filter((file) => !LINE_READERS.some((module) => file === `src/lib/${module}.ts`))
     .filter((file) => {
       const text = fs.readFileSync(new URL(file.replaceAll("[", "%5B").replaceAll("]", "%5D"), root), "utf8");
       return LINE_READERS.some((module) => new RegExp(`from "(?:@/lib|\\.\\.?)/(?:[a-z0-9]+/)*${module.split("/").pop()}(?:\\.ts)?"`).test(text));

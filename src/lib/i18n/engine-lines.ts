@@ -252,7 +252,7 @@ const ENEMY_HP: EngineLine[] = [
 
 // The world and its entries (world-forge.ts, lore-god.ts, world-ai.ts,
 // world-paint-jobs.ts, play-fields.ts, locations.ts, npcs/forge.ts,
-// world-lore-logic.ts).
+// world-lore-logic.ts, place-changes.ts).
 const WORLD: EngineLine[] = [
   "No such entry.",
   "No such entry in this world.",
@@ -294,6 +294,7 @@ const WORLD: EngineLine[] = [
   "That link is a false belief, so play does not take it.",
   "That link is a hidden truth. Say to use the truth in play to apply it.",
   "That place is not in this campaign.",
+  "Whoever did it is not a character of this campaign. Pick again.",
   "There is no place called {name} yet.",
   "A place cannot be part of itself.",
   "{parent} is already part of {place}.",
