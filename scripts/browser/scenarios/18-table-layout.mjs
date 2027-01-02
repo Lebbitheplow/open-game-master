@@ -326,11 +326,18 @@ export default {
         const box = await boxOf(composer);
         return box && box.y + box.height <= 650;
       }, { label: "native input remaining visible in a short window" });
-      // The composer can fit a frame before the hand takes its short-window
-      // rule (the desk re-measures after the resize), so wait for both.
-      const handScrolls = () => page.locator(`${root}.hand`).evaluate(node => getComputedStyle(node).overflowY === "auto");
-      await eventually(handScrolls, { label: "the hand taking the short window's scroll" }).catch(() => {});
-      check(await handScrolls(), "native short-window hand still yields space to the input");
+      // The hand gives way in one of two places: under the board it scrolls
+      // inside its own cap, on the board (where a raised card is seen whole,
+      // so nothing is cut) it lies over the map and above the message box. The
+      // composer can fit a frame before the desk re-measures, so wait for both.
+      const handYields = () =>
+        page.locator(`${root}.hand`).evaluate((node) => {
+          if (getComputedStyle(node).overflowY === "auto") return true;
+          const board = node.closest(".cine-fight-hand")?.closest(".cine-fight-board");
+          return Boolean(board) && node.getBoundingClientRect().bottom <= board.getBoundingClientRect().bottom + 1;
+        });
+      await eventually(handYields, { label: "the hand giving way in a short window" }).catch(() => {});
+      check(await handYields(), "native short-window hand still yields space to the input");
       await page.setViewportSize(originalSize);
       await t.tap(addon);
       check((await slot("rail").count()) === 0, "a board-only addon leaves the native session layout alone");

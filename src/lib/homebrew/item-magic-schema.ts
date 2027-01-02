@@ -189,12 +189,13 @@ export const itemSpellSchema = z.preprocess(withoutEmptyDc, z.object({
   dc: int(1, 30).optional(),
   // The rest of a published item's cast (src/lib/srd/item-spells.ts): its
   // own attack bonus, a bonus action, an action whatever the spell's casting
-  // time, the cast that uses the item up, and the check it waits on, kept by
-  // a copy.
+  // time, the cast that uses the item up, the item that casts on its wearer
+  // alone (Boots of Levitation), and the check it waits on, kept by a copy.
   attackBonus: int(-5, 20).optional(),
   bonusAction: flag,
   asAction: flag,
   usesUp: flag,
+  selfOnly: flag,
   check: z.object({ ability: z.enum(["str", "dex", "con", "int", "wis", "cha"]), dc: int(1, 30) }).optional(),
 }));
 
