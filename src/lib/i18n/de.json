@@ -12233,6 +12233,7 @@
     "I cast {spell}{at} as a reaction{slot}.": "Ich wirke {spell}{at} als Reaktion{slot}.",
     "I use {feature}{at} as my reaction.": "Ich nutze {feature}{at} als meine Reaktion.",
     "I use {named}{where} for  {unit}.": "Ich nutze {named}{where} für  {unit}.",
+    "I use {named}{where} for {amount} {unit}.": "Ich nutze {named}{where} für {amount} {unit}.",
     "I use {named}{where}{how}.": "Ich nutze {named}{where}{how}.",
     "I use {rider} on my next hit.": "Ich nutze {rider} bei meinem nächsten Treffer.",
     "it": "ihn",

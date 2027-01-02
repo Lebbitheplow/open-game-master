@@ -1502,7 +1502,7 @@
     "lib/battlemap/hand-intent.ts#str-list": [["key",5,"hand action ids and fields (fixed choice)"]],
     "lib/battlemap/hand-options.ts#re-word": [["english-source",1,"the engine's own \"Maneuver:\" feature prefix (written by the builder)"]],
     "lib/battlemap/hand-options.ts#toLowerCase": [["key",1,"resource variant from an SRD option name (a tool argument)"]],
-    "lib/battlemap/played-sentence-words.ts#re-word": [["english-source",11,"the action line the Hand itself writes (hand-play.ts composeSentence), read back only beside the card that wrote it, to show it in the reader's words"]],
+    "lib/battlemap/played-sentence-words.ts#re-word": [["english-source",12,"the action line the Hand itself writes (hand-play.ts composeSentence), read back only beside the card that wrote it, to show it in the reader's words"]],
     "lib/battlemap/played-sentence-words.ts#str-eq": [["english-source",6,"the Hand's own fixed words in that line (\"around me\", \" as my reaction.\"), a share's unit and the card's own name"]],
     "lib/battlemap/played-sentence-words.ts#str-list": [["key",1,"the units a casting is shared by (hand-core.ts HandShares), dart, ray, beam and strike"]],
     "lib/battlemap/hand-play.ts#re-word": [["english-source",3,"the action line the hand itself writes (\"I attack X with ...\"), read back by the hand"]],

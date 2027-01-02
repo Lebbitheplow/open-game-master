@@ -24,6 +24,8 @@ const { test, finish } = suite("test-attached-card");
 const { setDmMode } = await import("../src/lib/db/campaigns.ts");
 const { countMessages, getCampaignMessage, listRecentMessages } = await import("../src/lib/db/messages.ts");
 const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
+const { createEncounter, endEncounter, getActiveEncounter, getActiveScene } = await import("../src/lib/db/encounters.ts");
+const { activePublicEncounter } = await import("../src/lib/db/encounter-view.ts");
 const { queuedIntents } = await import("../src/lib/dm/intent-queue.ts");
 const { isStoryText } = await import("../src/lib/story-language-logic.ts");
 
@@ -149,6 +151,27 @@ await test("Guidance cast beside words that ask for no check is still on its cas
   const check = model.requests.flatMap((request) => model.results(request)).find((entry) => !/^card_/.test(entry.id));
   assert.ok(check && !check.result.error, JSON.stringify(check));
   assert.match((check.result.conditionEffects ?? []).join(" "), /guidance: \+1d4 to the check/, "the next message's check carries the d4");
+});
+
+// A scene board is a map with nobody to fight (an encounters row of kind
+// "scene"). No fight is running on one, so the screen is sent no encounter
+// and shows the folded hand, and the route takes its cards.
+await test("On a scene board with no fight, a card still goes with the words: the board is no fight to the screen or to the route", async () => {
+  clear(sefa);
+  const scene = createEncounter(world.campaignId, "The quiet study, laid out on a board.", "scene");
+  assert.ok(scene && getActiveScene(world.campaignId), "the scene board stands");
+  assert.equal(getActiveEncounter(world.campaignId), null, "no fight is running");
+  assert.equal(activePublicEncounter(world.campaignId), null, "the screen is sent no encounter, so the fight Hand stays away and the folded hand shows");
+  try {
+    model.script([reply({ text: "Sefa murmurs the prayer and steps to the shelves." })]);
+    const sent = await act(sefa, { content: "I walk over to the shelves.", intent: guidance(sefa) });
+    assert.equal(sent.status, 202, JSON.stringify(sent.body));
+    await settleQueue(world.campaignId);
+    assert.ok(holds(sefa, "guidance"), "the card was cast on the scene board");
+    assert.equal(lastPlayerLine().content, "I walk over to the shelves.");
+  } finally {
+    endEncounter(scene.id, "the scene ended");
+  }
 });
 
 await test("A card with a number spends that number: Lay on Hands for 6 beside the words", async () => {

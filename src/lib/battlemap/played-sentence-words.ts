@@ -173,12 +173,10 @@ function featureWord(t: T, locale: Locale, name: string, resourceId: string | un
   return hasMessage(locale, name, "table.hand.action") ? t(name, { context: "table.hand.action" }) : wordIn(t, locale, name);
 }
 
-function featureSentence(t: T, locale: Locale, raw: string, intent: MessageIntent): string | null {
-  // The Open Hand rider chosen for a flurry closes the line.
-  const rider = / If it hits, Open Hand Technique [^.]+\.$/.exec(raw)?.[0] ?? "";
-  const whole = /^I use (.+?)( as a bonus action)?\.$/.exec(raw.slice(0, raw.length - rider.length));
-  if (!whole) return null;
-  let named = whole[1];
+// The feature and who it lands on, out of "Lay on Hands (Cure) on Bram":
+// the target is the card's own and stands last, the pick in brackets before it.
+function featureNamed(t: T, locale: Locale, text: string, intent: MessageIntent): { named: string; where: string } {
+  let named = text;
   let where = "";
   for (const [english, shown] of intent.targetKind === "self" && !intent.shares?.length ? [] : targetWords(intent, t)) {
     if (!named.endsWith(` on ${english}`)) continue;
@@ -190,8 +188,27 @@ function featureSentence(t: T, locale: Locale, raw: string, intent: MessageInten
   const pick = bracket > 0 ? takeBrackets(named.slice(bracket)) : null;
   const picked = pick?.inside && !pick.rest ? pick.inside : null;
   const name = picked ? named.slice(0, bracket) : named;
+  return { named: `${featureWord(t, locale, name, intent.resourceId)}${picked ? ` (${pickedWords(t, locale, picked, intent)})` : ""}`, where };
+}
+
+function featureSentence(t: T, locale: Locale, raw: string, intent: MessageIntent): string | null {
+  // A pool spent by amount from the folded hand (hand-out-of-fight-logic.ts
+  // attachedSentence): the number is the card's own, so the line is read
+  // only when it closes with that number. A number the player typed into a
+  // fight card's sentence is their words, and is left as stored.
+  if (intent.amount) {
+    const close = new RegExp(`^I use (.+) for ${intent.amount} ([^.]+)\\.$`).exec(raw);
+    if (!close) return null;
+    const spent = featureNamed(t, locale, close[1], intent);
+    return t("I use {named}{where} for {amount} {unit}.", { ...spent, amount: intent.amount, unit: wordIn(t, locale, close[2]) });
+  }
+  // The Open Hand rider chosen for a flurry closes the line.
+  const rider = / If it hits, Open Hand Technique [^.]+\.$/.exec(raw)?.[0] ?? "";
+  const whole = /^I use (.+?)( as a bonus action)?\.$/.exec(raw.slice(0, raw.length - rider.length));
+  if (!whole) return null;
+  const { named, where } = featureNamed(t, locale, whole[1], intent);
   return t("I use {named}{where}{how}.", {
-    named: `${featureWord(t, locale, name, intent.resourceId)}${picked ? ` (${pickedWords(t, locale, picked, intent)})` : ""}`,
+    named,
     where,
     how: whole[2] ? ` ${t("as a bonus action")}` : "",
   }) + (rider ? ` ${t(rider.trim())}` : "");

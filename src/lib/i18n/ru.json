@@ -4427,6 +4427,7 @@
     "I use my {item}.": "Я применяю свой предмет «{item}».",
     "I use {feature}{at} as my reaction.": "Я применяю {feature}{at} реакцией.",
     "I use {named}{where} for  {unit}.": "Я применяю {named}{where} на  {unit}.",
+    "I use {named}{where} for {amount} {unit}.": "Я применяю {named}{where} на {amount} {unit}.",
     "I use {named}{where}{how}.": "Я применяю {named}{where}{how}.",
     "I use {rider} on my next hit.": "Я применяю {rider} при следующем попадании.",
     "I use {rider} on this attack.": "Я применяю {rider} к этой атаке.",

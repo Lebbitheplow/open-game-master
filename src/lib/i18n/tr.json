@@ -12548,6 +12548,7 @@
     "I cast {spell}{at} as a reaction{slot}.": "Tepki olarak{at} {spell} büyüsünü yapıyorum{slot}.",
     "I use {feature}{at} as my reaction.": "Tepkim olarak{at} {feature} kullanıyorum.",
     "I use {named}{where} for  {unit}.": "{unit} için {named}{where} kullanıyorum.",
+    "I use {named}{where} for {amount} {unit}.": "{amount} {unit} için {named}{where} kullanıyorum.",
     "I use {named}{where}{how}.": "{named}{where}{how} kullanıyorum.",
     "I use {rider} on my next hit.": "Bir sonraki isabetimde {rider} kullanıyorum.",
     "it": "onu",

@@ -11907,6 +11907,7 @@
     "I cast {spell}{at} as a reaction{slot}.": "我作为反应施展 {spell}{at}{slot}。",
     "I use {feature}{at} as my reaction.": "我作为反应使用 {feature}{at}。",
     "I use {named}{where} for  {unit}.": "我使用 {named}{where}，用量 {unit}。",
+    "I use {named}{where} for {amount} {unit}.": "我使用 {named}{where}，用量 {amount} {unit}。",
     "I use {named}{where}{how}.": "我使用 {named}{where}{how}。",
     "I use {rider} on my next hit.": "我在下一次命中时使用 {rider}。",
     "it": "它",

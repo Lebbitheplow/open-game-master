@@ -4064,7 +4064,7 @@
     "app/workshop/homebrew/SpellListFields.tsx#whole": [["authoring",1,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
     "lib/dm/intent-logic.ts#switch": [["key",1,"a card's first tool call by name, to share a casting out (issue 570)"]],
     "lib/battlemap/played-sentence-words.ts#first": [["key",2,"the only one of a list just written out in words (display)"]],
-    "lib/battlemap/played-sentence-words.ts#partial": [["parse",25,"the sentence a played card wrote, taken apart at the names the card itself carries, to show it in the reader's words; a line that is not the card's whole sentence is shown as stored"]],
+    "lib/battlemap/played-sentence-words.ts#partial": [["parse",26,"the sentence a played card wrote, taken apart at the names the card itself carries, to show it in the reader's words; a line that is not the card's whole sentence is shown as stored"]],
     "lib/battlemap/played-sentence-words.ts#whole-single": [["key",2,"a card's English name against its own pool's, and the Hand's own \"it\" (display)"]],
     "lib/battlemap/hand-play.ts#first": [["key",1,"a creature's share of a casting, by its id (issue 570)"]],
     "lib/db/turn-rows.ts#keyed": [["key",2,"a kept row's columns by their own names, read and written back (field names)"]],

@@ -12203,6 +12203,7 @@
     "I cast {spell}{at} as a reaction{slot}.": "Lanzo {spell}{at} como reacción{slot}.",
     "I use {feature}{at} as my reaction.": "Uso {feature}{at} como mi reacción.",
     "I use {named}{where} for  {unit}.": "Uso {named}{where} durante  {unit}.",
+    "I use {named}{where} for {amount} {unit}.": "Uso {named}{where} por {amount} {unit}.",
     "I use {named}{where}{how}.": "Uso {named}{where}{how}.",
     "I use {rider} on my next hit.": "Uso {rider} en mi próximo impacto.",
     "it": "el objeto",
