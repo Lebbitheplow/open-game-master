@@ -2,7 +2,7 @@
 // move_party.
 import { noteMove, noteWait } from "@/lib/dm/scene-time";
 import { getClock, setArrival, setMarchSetOut, setTravelPace } from "@/lib/db/clock";
-import { arrivedAt, filedAtSetOut, noteArrival, roadAt } from "@/lib/dm/march-place";
+import { arrivedAt, AWAY_MINUTES, filedAtSetOut, noteArrival, roadAt } from "@/lib/dm/march-place";
 import { leaveRoads, movedToRoad, offTheRoad, roadAboard, takeToTheRoad } from "@/lib/dm/on-the-road";
 import { arrivesTooSoon } from "@/lib/dm/stopped-journey";
 import { minutesBehind, PLAYED_MINUTES } from "@/lib/dm/catch-up";
@@ -350,7 +350,7 @@ export function handleLocationCall(
       if (previous.realmId === location.realmId) {
         if (road && args.aboard === true && !move?.outcome.stayed.length) {
           way = roadAboard(campaign, previous.id, location);
-        } else if (!move?.outcome.stayed.length || road || march?.placeId === previous.id) {
+        } else if (!move?.outcome.stayed.length || road || march?.placeId === previous.id || walked >= AWAY_MINUTES) {
           way = arrivedAt(campaign.id, previous.id, location.id, direction, walked);
         } else {
           noteArrival(campaign.id, previous.id, location.id);

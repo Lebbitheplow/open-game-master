@@ -365,6 +365,28 @@ await test("Whoever rides after the others is there when the hours of the way ha
   assert.ok(getClock(far.id).instant - far.out < 60);
 });
 
+await test("A coach told as a place a day out is a day's ride behind too, for the friend who stayed.", async () => {
+  const { id, mira, bram, say, here, away } = await table();
+  model.script([reply({ calls: [move({ name: "The Millbrook Road", scene: "road", direction: "east", distance: "a day", characterIds: [mira.id] })] }), reply({ text: "The coach rolls out of the yard, and Bram stays." })]);
+  await say("I take the mail coach to Millbrook.");
+  assert.deepEqual(away(), [[INN, [bram.id]]]);
+  assert.match(wayLines(id, getCurrentLocation(id).id).join(" "), /The Salted Keel lies west, 8 hours away/);
+  model.script([reply({ calls: [move({ name: "Millbrook", scene: "town" })] }), reply({ text: "Millbrook, at last." })]);
+  await say("I stay aboard and get down in Millbrook.");
+  // He is at the inn that evening still, so the day was no ride of his.
+  model.script([reply({ text: "The ostler shakes his head." })]);
+  await say("I ask the ostler who else left this morning.", bram);
+  model.script([reply({ text: "The landlady wipes her hands." })]);
+  await say("I ask the landlady for a room.");
+  const out = getClock(id).instant;
+  model.script([reply({ text: "Bram comes in out of the dark, dusty to the knees." })]);
+  await say("I hire a horse and ride to Millbrook.", bram);
+  assert.equal(here(), "Millbrook");
+  assert.deepEqual(away(), []);
+  const took = getClock(id).instant - out;
+  assert.ok(took >= 480 && took < 560, `${took} minutes`);
+});
+
 await test("An agent program's passage puts them on the road, and a person at the console is left to say where the party is.", async () => {
   const { world, mira, bram, id, here, away } = await table();
   const ai = await aiEngine(world);

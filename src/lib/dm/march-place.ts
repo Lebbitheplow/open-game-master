@@ -22,7 +22,7 @@ import type { PlaceDirection } from "@/lib/overworld/places";
 const AWAY_MILES = 6;
 // And by the clock, for a boat that makes a mile and a half an hour. An
 // hour's walk out and home is the scene's own telling.
-const AWAY_MINUTES = 90;
+export const AWAY_MINUTES = 90;
 
 export function farEnough(stretch: RoadStretch): boolean {
   return stretch.miles >= AWAY_MILES || (stretch.minutes ?? 0) >= AWAY_MINUTES;
@@ -138,7 +138,7 @@ export function arrivedAt(campaignId: string, from: string, to: string, said: Pl
   const minutes = march?.minutes ?? 0;
   const direction = said ?? (march ? pointOf(march.course, minutes) : null);
   const start = road?.from ?? from;
-  recordWay(campaignId, { from: start, to, ...(direction && minutes >= AWAY_MINUTES ? { direction } : {}), minutes: minutes || walked });
+  recordWay(campaignId, { from: start, to, ...(direction && (minutes || walked) >= AWAY_MINUTES ? { direction } : {}), minutes: minutes || walked });
   // What they came in stands where they got down.
   if (road?.named) {
     recordWay(campaignId, { from, to, minutes: 0 });
