@@ -345,6 +345,16 @@ const arcOf = (more = {}) =>
   ]) {
     assert.deepEqual(hooked(hook), [], hook);
   }
+  // The live run of 2027-01-01: "still" puts nothing into the fact.
+  const JORYS = { name: "Jory Quill", told: "Jory wrote a mocking song about Harbourmaster Teague and it was sung in forty taverns. Teague hanged a man who was only whistling it." };
+  for (const hook of ["Jory's mocking song about Harbourmaster Teague is still sung by a whistler in a corner of the ferry station"]) {
+    assert.deepEqual(hookProblems([{ act: 1, text: hook }], [JORYS], "english"), [], hook);
+  }
+  for (const hook of [
+    "Hedda's old order to fire is known to the harbour guard",
+  ]) {
+    assert.deepEqual(hooked(hook), [], hook);
+  }
   assert.equal(planWeight(hooked("Vesper recognises Teague's seal on forged shipping passes she once sold shares against")), 1, "asked about, never held against a better plan");
 
   // Whose sister she is.
