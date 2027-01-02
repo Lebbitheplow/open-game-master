@@ -169,7 +169,7 @@ export async function readAgentNarration(campaign: Campaign, narration: string):
   const standing = [
     ...(arrival && firstStrayArrival(seat) ? [unmovedArrivalPrompt(arrival, here, across)] : []),
     ...elsewhere.map((entry) => misplacedPrompt(entry, here, Boolean(outcomes.liveFight))),
-  ].map((prompt) => prompt.replace("[System] ", ""));
+  ].map((prompt) => prompt.replace(/^\[System\] /, ""));
   toldElsewhere(seat, elsewhere.map((entry) => entry.who.id));
   if (!found.length && !standing.length) {
     // The narration stands: a deed it showed that no relationship_beat
