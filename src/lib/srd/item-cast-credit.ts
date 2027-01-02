@@ -49,6 +49,8 @@ export type ItemCast = {
   // The Ring of Spell Storing it comes from: it leaves the ring when it is
   // cast (src/lib/dm/item-casts.ts).
   storedIn?: string;
+  // The item casts it on its user alone (item-spells.ts selfOnly).
+  selfOnly?: boolean;
   // What use_item spent for this cast, to put back if the cast never happens
   // (src/lib/dm/item-use.ts takeBackItemCast): the row as it stood, and the
   // charges it gave. A ring's spell is not spent until it is cast, and a die
@@ -144,7 +146,7 @@ export function takeItemCast(
     }
     store().write(sheetId, list);
   }
-  return { spell: credit.spell, level: credit.level, item: credit.item, saveDc: credit.saveDc, attackBonus: credit.attackBonus, abilityMod: credit.abilityMod, storedIn: credit.storedIn, paid: credit.paid, turnId: credit.turnId };
+  return { spell: credit.spell, level: credit.level, item: credit.item, saveDc: credit.saveDc, attackBonus: credit.attackBonus, abilityMod: credit.abilityMod, storedIn: credit.storedIn, ...(credit.selfOnly ? { selfOnly: true } : {}), paid: credit.paid, turnId: credit.turnId };
 }
 
 // The cast that took this spell's credit used its item up, so no row can carry

@@ -172,6 +172,9 @@ export type DirectContext = {
   lasting?: { pick: "point" | "wall" | "direction" | "none" | "off"; catches?: boolean };
   // The spell's range is Self.
   selfOnly?: boolean;
+  // Its row is the save of an unwilling creature (Levitate, Resilient Sphere):
+  // cast_buff lays it on a willing one (src/lib/srd/unwilling-saves.ts).
+  willing?: boolean;
   // Dispel Magic: cast_buff resolves it against a target.
   dispel?: boolean;
   // Aimed at what the caster's held beam is connected to (Witch Bolt,
@@ -331,6 +334,9 @@ export function directCardCall(intent: MessageIntent, characterId: string, conte
           return inFight && atEnemy(intent) && riderArgs(intent) ? { name: "pc_attack", args: { characterId, targetEnemyId: intent.targetId, spell, ...level, ...riderArgs(intent) } } : null;
         case "save":
         case "auto":
+          if (context.willing && onAlly(intent)) {
+            return { name: "cast_buff", args: { characterId, spell, targetCharacterIds: [intent.targetId], ...level } };
+          }
           return inFight && atEnemy(intent)
             ? { name: "cast_at_enemy", args: { characterId, targetEnemyId: intent.targetId, spell, ...level, ...variant, ...(intent.condition ? { condition: intent.condition } : {}) } }
             : null;

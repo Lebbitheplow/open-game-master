@@ -1,8 +1,9 @@
 // Casts and item moves the server makes itself, for what a player asked and
 // the story told with no call behind it.
-import { spellFactsFor, spellMechanicsFor } from "@/lib/content";
+import { spellEngineName, spellFactsFor, spellMechanicsFor } from "@/lib/content";
 import { contentName } from "@/lib/content/names";
 import { allSpellNames } from "@/lib/srd/spell-lists";
+import { asTakenWillingly } from "@/lib/srd/unwilling-saves";
 import type { Campaign } from "@/lib/db/campaigns";
 import { saveDmTurn, type DmTurn } from "@/lib/db/dm-turns";
 import type { CampaignMessage } from "@/lib/db/messages";
@@ -135,7 +136,7 @@ export function castSlotlessFor(context: TurnContext, turn: DmTurn): (cast: { ca
     const target = named ?? (reading?.casts ? aimedAt(reading.on, sheet, creatures, pets, context.campaign.gameSettings.tableLanguage) : null);
     const call = ritual
       ? { name: "use_spell_slot", args: { characterId: sheet.id, spell: ritual, ritual: true } }
-      : slotlessCastCall(mech, sheet.id, cast.spell, target, castFillsArea(context.campaign, cast.spell, mech));
+      : slotlessCastCall((mech && target?.kind !== "enemy" && asTakenWillingly(spellEngineName(cast.spell, authors), mech)) || mech, sheet.id, cast.spell, target, castFillsArea(context.campaign, cast.spell, mech));
     if (!call || (castRolled(call.name) && call.name !== "cast_at_enemy" && sheet.userId && context.realDiceUserIds.has(sheet.userId))) {
       return { owed: true };
     }

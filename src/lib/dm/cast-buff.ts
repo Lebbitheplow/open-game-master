@@ -60,6 +60,8 @@ import { unnamedRecipients } from "@/lib/dm/buff-party";
 import { makeRoom } from "@/lib/dm/mount-space";
 import { allyRowRefusal, allyRowsOf, layBuffOnRows } from "@/lib/dm/cast-buff-allies";
 import { unwillingFoe, unwillingResist } from "@/lib/dm/hostile-buffs";
+import { onThemselvesProblem } from "@/lib/dm/self-spell";
+import { asTakenWillingly } from "@/lib/srd/unwilling-saves";
 import { badArguments, holdingHint, invalidArguments, noneNamed, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { heldByCompanion } from "@/lib/dm/companion-question";
 import { zoneArgsSchema, zonePlacement } from "@/lib/dm/zone-args";
@@ -195,7 +197,12 @@ export function handleCastBuff(
   }
   const authors = spellAuthorsFor(campaign);
   const spellFacts = spellFactsFor(args.spell, authors);
-  const resolvedMech = spellMechanicsFor({ spell: args.spell, userIds: authors });
+  const known = spellMechanicsFor({ spell: args.spell, userIds: authors });
+  // Levitate and Resilient Sphere at a willing creature: the effect with no
+  // save (unwilling-saves.ts). At a foe they stay cast_at_enemy's, whose save
+  // it is; a character of the other side named here makes it all the same.
+  const willing = known && !args.targetEnemyId ? asTakenWillingly(known.runsAs ?? known.name, known.mech) : null;
+  const resolvedMech = known && willing ? { ...known, mech: willing } : known;
   // Asked as a ritual only of a spell that has the tag: a stray `ritual` on
   // Mage Armor stays the slot cast it always was.
   const asRitual = args.ritual === true && spellFacts?.ritual === true;
@@ -319,6 +326,14 @@ export function handleCastBuff(
   const redirect = castRedirect(resolvedMech, "buff");
   if (redirect) {
     return redirect;
+  }
+  // A spell for a friend or a foe, with nobody named: on its caster only when
+  // that is all it reaches, and asked for otherwise.
+  if (willing && !args.targetCharacterIds?.length && !onThemselvesProblem(sheet, args.spell, resolvedMech.name, authors)) {
+    return {
+      error: `${resolvedMech.name} needs its creature: a willing one, the caster included, in targetCharacterIds, or a foe with cast_at_enemy, which saves. Ask the player which, unless they said. Nothing was spent.`,
+      retry: true,
+    };
   }
   // Only a mark (Hunter's Mark, Hex) names an enemy here, or a creature on
   // the caster's side (cast-buff-allies.ts); any other buff given an enemy
@@ -457,12 +472,10 @@ export function handleCastBuff(
   }
   // SRD 5.1, Armor of Shadows: "You can cast mage armor on yourself at
   // will": an invocation's self-only spell lands on the warlock alone.
-  const selfOnly = granted?.selfOnly;
-  if (selfOnly && (targetRows.length || targetSheets.some((target) => target.id !== sheet.id))) {
-    return {
-      error: `${sheet.name} casts ${resolvedMech.name} through ${granted?.source ?? "an invocation"} on themselves only; another creature takes it from a slot of a spell they know. Nothing was spent.`,
-      refused: "rules",
-    };
+  // So does an item that casts on its wearer (self-spell.ts).
+  const aside = targetRows.length || targetSheets.some((target) => target.id !== sheet.id) ? onThemselvesProblem(sheet, args.spell, resolvedMech.name, authors) : null;
+  if (aside) {
+    return aside;
   }
   const armored = targetSheets.find((target) => armorBarsBuff(condition, target.equipment ?? []));
   if (armored) {

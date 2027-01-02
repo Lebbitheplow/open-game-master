@@ -214,6 +214,7 @@ export function itemSpellCards(sheet: CharacterSheet, turn: HandTurn, riders: Co
         name: scroll ? t("Scroll: {spell}", { spell: entry.spell }) : t("{item}: {spell}", { item: item.name, spell: entry.spell }),
         cost,
         resource: resourceLine(row, t),
+        ...(entry.selfOnly ? { selfOnly: true } : {}),
         note: `${paying(sheet, row, factsOf, t)}${long && turn.table && !done ? t(" It takes turns to cast: this begins it and holds your action each turn, and the item pays when it is done.") : ""}`,
       },
       fromItem: scroll
