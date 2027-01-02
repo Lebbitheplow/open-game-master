@@ -308,6 +308,16 @@ async function everyView({ t, shop, id, fingerSized, shots, mira, folk, crown, s
   await read("the types");
   await press(button("New type"), () => button("Cancel"), "the type's form");
   await read("a type's form", true);
+  // The floating QR button's corner is clear once the page is at its end.
+  check(
+    await page.evaluate(() => {
+      window.scrollTo(0, document.documentElement.scrollHeight);
+      const dock = document.querySelector(".server-address-dock button")?.getBoundingClientRect();
+      const ends = [...document.querySelectorAll("main button, main input, main textarea")].filter((node) => node.checkVisibility()).map((node) => node.getBoundingClientRect().bottom);
+      return !dock || Math.max(...ends) <= dock.top;
+    }),
+    "the last control of the page scrolls clear of the floating QR button",
+  );
   await at("health", () => panel.locator('[data-tour="world-view-health"]'));
   await read("the world's health");
 }

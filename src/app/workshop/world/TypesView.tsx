@@ -59,7 +59,7 @@ export function TypesView({ api, world }: { api: WorldApi; world: WorldState }) 
             </li>
           ) : (
             <li key={type.id} className="panel wf-rise flex flex-col gap-1.5 rounded-lg p-3" style={{ "--i": index, borderColor: tint(type.color, 0.35) } as React.CSSProperties}>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 pointer-coarse:flex-wrap">
                 <span className="size-3 rounded-full" style={{ background: type.color }} />
                 <span className="font-display text-sm" style={{ color: type.color }}>{t(type.name)}</span>
                 <span className="text-[11px] text-stone-500">{t(SHELF_LABELS[type.shelf])}{type.shelf === "lore" ? `, ${t(LORE_CATEGORY_LABELS[type.loreCategory])}` : type.god ? `, ${t("gods characters can worship")}` : ""}, {tp("{count} entry", "{count} entries", { count: used(type) })}</span>

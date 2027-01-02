@@ -69,7 +69,7 @@ export function StubsView({ api, world, onOpen }: { api: WorldApi; world: WorldS
       <section className="flex flex-col gap-2" aria-label={t("Scan")}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="eyebrow text-[10px] text-amber-400/80">{t("Names with no entry")}</h3>
-          <KitButton tone="primary" className="shrink-0" onClick={scan} data-tour="world-scan">
+          <KitButton tone="primary" className="shrink-0 pointer-coarse:h-auto pointer-coarse:shrink" onClick={scan} data-tour="world-scan">
             <ScanSearch className="size-3.5" /> {t("Read the world for them")}
           </KitButton>
         </div>
