@@ -1744,6 +1744,7 @@
     "lib/dm/arc-logic.ts#toLowerCase": [["key",1,"event kind (tool-argument enum)"],["key",1,"the course check's listed answers (reply enum)"],["key",1,"waypoint kind (reply enum)"]],
     "lib/dm/arc-relevance.ts#str-eq": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/hero-kin-logic.ts#re-affix": [["english-extra",1,"OWNER: an English possessive beside a word for kin (\"Muriella's daughter\"); in another language the kin word's own neighbours are read, and a miss asks nothing"]],
+    "lib/dm/hero-facts-check.ts#str-list": [["english-extra",1,"WHEN: English words that only say when (still, once, now), left out of what a hook is taken to have put into a hero's own past; in another language such a word counts as put in, and the planner is asked once more at most"]],
     "lib/dm/hero-facts-check.ts#re-affix": [["english-extra",1,"an English possessive cut from a name's end before it is looked for in the backstory it came from; another language's ending stays, and the fact is then kept only as the backstory writes it"]],
     "lib/dm/act-ground-logic.ts#str-eq": [["key",3,"an attitude, a step's kind and a quest's status (stored ids)"]],
     "lib/dm/person-name-logic.ts#re-affix": [["english-extra",1,"OWNER: an English possessive at a word's end (\"Teague's clerk\" is the clerk); a language that says it otherwise reads the name as the person, and its planner is asked once more at most"]],
