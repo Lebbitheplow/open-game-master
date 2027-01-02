@@ -43,7 +43,7 @@ import { longRestCountsFrom, passRestingDays, restingDaysLine, restingDaysResult
 import { handleTakeRest } from "@/lib/dm/rest-tools";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { arrivedThisTurn, marchedOn } from "@/lib/dm/march-place";
-import { partingNote, someOfScene } from "@/lib/dm/on-the-road";
+import { partingNote, ridingHere, setsOffWith, someOfScene } from "@/lib/dm/on-the-road";
 import { inTheScene } from "@/lib/dm/party-split";
 import { journeyAsked } from "@/lib/dm/ways";
 import { continued, rememberRest } from "@/lib/dm/journey-rest";
@@ -885,6 +885,10 @@ export function handleTravel(
       note: `${typeof voyage.note === "string" ? `${voyage.note} ` : ""}${settled.note}`,
     };
   }
+  if (turn.actor === "ai" && !args.aboard) {
+    const riding = ridingHere(campaign.id);
+    args = riding ? { ...args, aboard: riding } : args;
+  }
   const gone = args.days !== undefined ? travelDays(campaign, turn, { ...args, days: args.days }, travellers, sheets, sheetsById) : travelStretch(campaign, turn, args, travellers, sheets, sheetsById);
   const dayHours = args.days === undefined ? 0 : sailsThroughTheNight(args.aboard) ? dayOnTheRoad(campaign, args.aboard) : (args.hours ?? NORMAL_TRAVEL_HOURS);
   return rememberRest(campaign.id, turn.id, { ...args, ids: args.characterIds ?? [] }, { before, goesOn: goesOn !== null, dayHours, gone });
@@ -1397,7 +1401,7 @@ function travelStretch(
   // them itself, and a person at the console says who went with move_party.
   const some = someOfScene(campaign, travellers);
   const mapNote = getClock(campaign.id).journey || (some && turn.actor !== "ai") || !inTheScene(campaign).some((sheet) => !sheet.isCompanion && travellers.some((traveller) => traveller.id === sheet.id)) ? ""
-    : marchedOn(campaign.id, leg.miles, leg.minutes, args.reason ?? "", { aboard: args.aboard, ...(some ? { ids: some.ids } : {}) }) + (some ? partingNote(campaign, some.staying, args.aboard) : "");
+    : marchedOn(campaign.id, leg.miles, leg.minutes, args.reason ?? "", { aboard: args.aboard, ...(some ? { ids: some.ids } : { setsOff: setsOffWith(campaign, args.aboard, args.reason ?? "") }) }) + (some ? partingNote(campaign, some.staying, args.aboard) : "");
 
   const minutesOnRoad = "error" in moved ? null : moved.minutes;
   if (extra <= 0) {

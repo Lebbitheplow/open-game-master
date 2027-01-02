@@ -61,6 +61,12 @@ export function recordWay(campaignId: string, way: Way) {
   setWays(campaignId, withWay(ways, from === to ? way : { ...way, from, to }));
 }
 
+// Every way to a place that is under way itself, a coach or a ship: where it
+// stood before is no nearer to it for that.
+export function forgetWays(campaignId: string, placeId: string) {
+  setWays(campaignId, (getClock(campaignId).ways ?? []).filter((way) => way.from !== placeId && way.to !== placeId));
+}
+
 // Each place a way leads to from here, or from the bigger place this is part of.
 function fromHere(campaignId: string, hereId: string) {
   const { byId, tree } = endsOf(campaignId);

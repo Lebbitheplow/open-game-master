@@ -261,6 +261,50 @@ await test("What they ride may have a name of its own: a coach the storyteller n
   assert.equal(sea.here(), "The Gull");
 });
 
+await test("A coach boarded as a place of its own is the road they are on, whether or not the travel says what they ride.", async () => {
+  const { id, mira, bram, say, here, away, places, place } = await table();
+  model.script([reply({ calls: [move({ name: "Millbrook Mail Coach", scene: "carriage", aboard: true, characterIds: [mira.id] })] }), reply({ text: "You climb up. Bram stays at the bar." }), reply({ text: "The bar is quiet." })]);
+  await say("I take the mail coach. Bram stays.");
+  model.script([reply({ calls: [call("travel", { hours: 6, pace: "normal", reason: "Mira rides the mail coach east toward Millbrook" })] }), reply({ text: "The afternoon goes by." })]);
+  await say("I ride on.");
+  assert.equal(here(), "Millbrook Mail Coach");
+  assert.ok(!places().includes(ROAD), places().join(", "));
+  assert.deepEqual(away(), [[INN, [bram.id]]]);
+  assert.match(wayLines(id, place("Millbrook Mail Coach").id).join("\n"), /under way aboard the carriage: 6 hours and 18 miles out of The Salted Keel, which lies west/);
+  assert.equal(minutesFromHere(id, place("Millbrook Mail Coach").id).get(place(INN).id), 360);
+  // Hours inside a coach are no march: the evening's ride is not refused as
+  // a forced one.
+  model.script([reply({ calls: [call("travel", { miles: 18, pace: "normal", reason: "the last stretch" })] }), reply({ text: "Dusk, and the lanterns lit." })]);
+  await say("I stay aboard.");
+  assert.doesNotMatch(state(), /forced march: the travellers/);
+  model.script([reply({ calls: [move({ name: "Millbrook" })] }), reply({ text: "Millbrook, at last." })]);
+  await say("I get down.");
+  assert.deepEqual(away(), [[INN, [bram.id]]]);
+  const from = minutesFromHere(id, place("Millbrook").id);
+  assert.equal(from.get(place(INN).id), 720);
+  assert.ok(!from.get(place("Millbrook Mail Coach").id), "the coach stands in the yard");
+});
+
+await test("Boarded and off in one reply, the hours are the ride's; a moored ship stays where she lies, and an inn called the Coach House goes nowhere.", async () => {
+  const coach = await table();
+  model.script([reply({ calls: [move({ name: "The Mail Coach", scene: "carriage" }), ride(null)] }), reply({ text: "Off it goes." })]);
+  await coach.say("We take the coach.");
+  assert.equal(coach.here(), "The Mail Coach");
+  assert.match(wayLines(coach.id, coach.place("The Mail Coach").id).join("\n"), /4 hours and \d+ miles out of The Salted Keel/);
+  const sea = await table();
+  model.script([reply({ calls: [move({ name: "The Gull", scene: "ship" })] }), reply({ text: "The planks give under your boots." })]);
+  await sea.say("We look her over.");
+  model.script([reply({ calls: [call("travel", { hours: 6, reason: "inland on foot" })] }), reply({ text: "Six hours of white road." })]);
+  await sea.say("We walk inland.");
+  assert.equal(sea.here(), ROAD);
+  const inn = await table();
+  model.script([reply({ calls: [move({ name: "The Coach House" })] }), reply({ text: "A low door." })]);
+  await inn.say("We go in.");
+  model.script([reply({ calls: [ride(null)] }), reply({ text: "The coach rolls out." })]);
+  await inn.say("We take the coach.");
+  assert.deepEqual(getClock(inn.id).roads?.filter((road) => road.placeId === inn.place("The Coach House").id) ?? [], []);
+});
+
 await test("An agent program's passage puts them on the road, and a person at the console is left to say where the party is.", async () => {
   const { world, mira, bram, id, here, away } = await table();
   const ai = await aiEngine(world);

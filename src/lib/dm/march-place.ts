@@ -84,8 +84,9 @@ const sameWalkers = (one: readonly string[] | undefined, other: readonly string[
 // Everyone in the scene has walked `miles` more, in `minutes`, on a journey
 // told in `reason`; or only those of them `ids` names. Returns what the travel
 // result says of the map, "" while they are still near the place they set out
-// from.
-export function marchedOn(campaignId: string, miles: number, minutes: number, reason: string, by: { aboard?: string; ids?: string[] } = {}): string {
+// from. `setsOff`: the place they boarded this turn leaves with them, and the
+// travel beside that move is its own (on-the-road.ts).
+export function marchedOn(campaignId: string, miles: number, minutes: number, reason: string, by: { aboard?: string; ids?: string[]; setsOff?: boolean } = {}): string {
   const here = getCurrentLocation(campaignId);
   if (!here || miles <= 0) {
     return "";
@@ -97,7 +98,7 @@ export function marchedOn(campaignId: string, miles: number, minutes: number, re
   // The travel of the reply that arrived is the way here, if it names no other
   // place: read as a march on, it had the party on the road out of the town it
   // had just reached.
-  if (came && (bound === here.name || (!bound && came.beside))) {
+  if (came && !by.setsOff && (bound === here.name || (!bound && came.beside))) {
     const direction = pointOf(heading, 1);
     came.minutes += minutes;
     recordWay(campaignId, { from: came.from, to: came.to, ...(direction ? { direction } : {}), minutes: came.minutes });
@@ -138,6 +139,10 @@ export function arrivedAt(campaignId: string, from: string, to: string, said: Pl
   const direction = said ?? (march ? pointOf(march.course, minutes) : null);
   const start = road?.from ?? from;
   recordWay(campaignId, { from: start, to, ...(direction && minutes >= AWAY_MINUTES ? { direction } : {}), minutes: minutes || walked });
+  // What they came in stands where they got down.
+  if (road?.named) {
+    recordWay(campaignId, { from, to, minutes: 0 });
+  }
   noteArrival(campaignId, start, to, minutes);
   return { direction, minutes };
 }

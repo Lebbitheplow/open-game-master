@@ -12,7 +12,7 @@ import { campaignLanguage, markSceneStart, setCampaignScene, type Campaign } fro
 import { getClock, setMarchSetOut, setRoads } from "@/lib/db/clock";
 import { listDroppedItems } from "@/lib/db/dropped-items";
 import { getActiveEncounter } from "@/lib/db/encounters";
-import { getCurrentLocation, getLocation, getLocationByName, setLocationLinks, upsertCurrentLocation, type CampaignLocation } from "@/lib/db/locations";
+import { getCurrentLocation, getLocation, getLocationByName, setLocationLinks, setLocationParent, upsertCurrentLocation, type CampaignLocation } from "@/lib/db/locations";
 import { listRecentMessages } from "@/lib/db/messages";
 import { listNpcs, setNpcPlace } from "@/lib/db/npcs";
 import { placeArrival } from "@/lib/db/overworld-arrival";
@@ -22,8 +22,8 @@ import { tableT } from "@/lib/dm/lend-character";
 import { farEnough, joined, roadAt } from "@/lib/dm/march-place";
 import type { RoadStretch } from "@/lib/dm/march-state";
 import { followersOf, inTheScene, noteWalk, planPartyMove, settlePartyMove, unmakePlaces } from "@/lib/dm/party-split";
-import { recordWay } from "@/lib/dm/ways";
-import { distanceOf, pointOf } from "@/lib/dm/ways-logic";
+import { forgetWays, recordWay } from "@/lib/dm/ways";
+import { distanceOf, pointOf, roundTrip } from "@/lib/dm/ways-logic";
 import { publishPersisted } from "@/lib/events";
 import { textKey } from "@/lib/language/text-logic";
 import type { PlaceDirection } from "@/lib/overworld/places";
@@ -34,12 +34,64 @@ const onWater = (aboard: string | undefined) => Boolean(vesselMph(CONVEYANCES.fi
 
 // A place on record that is itself what they ride, a ship or a wagon, goes
 // with them: nobody aboard her has left it. Told by its sound at any table,
-// and by its name too where that is English.
+// and by its name too where that is English. A carriage needs no more than
+// that: a live table boarded "Millbrook Mail Coach" and rode on with a travel
+// that left out `aboard` (2027-01-02). A ship does, for she may lie moored
+// while they walk inland.
 const VEHICLE_BEDS: ReadonlySet<string> = new Set(["ship", "carriage", "starship"]);
-const VEHICLE_NAME = /\b(?:ship|boat|raft|barge|ferry|deck|cabin|hold|wagons?|coach|carriage|caravan|cart|sledge?)\b/i;
+const VEHICLE = "(?:ship|boat|raft|barge|ferry|deck|cabin|hold|wagons?|coach|carriage|caravan|cart|sledge?)";
+const VEHICLE_NAME = new RegExp(`\\b${VEHICLE}\\b`, "i");
+// "Millbrook Mail Coach" is one, and "The Coach House" an inn.
+const VEHICLE_ITSELF = new RegExp(`\\b${VEHICLE}$`, "i");
 
-function rides(campaign: Campaign, here: CampaignLocation, aboard: string | undefined): boolean {
-  return Boolean(aboard) && (VEHICLE_BEDS.has(here.ambience?.bed ?? "") || (campaignLanguage(campaign.id) === "english" && VEHICLE_NAME.test(here.name)));
+function rides(campaign: Campaign, here: CampaignLocation, aboard: string | undefined, name = VEHICLE_NAME): boolean {
+  const bed = here.ambience?.bed ?? "";
+  return bed === "carriage" || (Boolean(aboard) && (VEHICLE_BEDS.has(bed) || (campaignLanguage(campaign.id) === "english" && name.test(here.name))));
+}
+
+// What they boarded as a place of its own leaves with them: from here on it is
+// the road they are on, counted from where they boarded it. False where the
+// place is no such thing, is under way already, or nobody knows where it stood.
+export function setsOffWith(campaign: Campaign, aboard: string | undefined, reason: string): boolean {
+  const here = getCurrentLocation(campaign.id);
+  const bed = here?.ambience?.bed ?? "";
+  if (!here || !rides(campaign, here, aboard, VEHICLE_ITSELF) || (bed && !VEHICLE_BEDS.has(bed)) || roadAt(campaign.id, here.id)) {
+    return false;
+  }
+  // A cabin of hers is where they sleep: the ship is what sails.
+  const whole = here.parentName ? getLocationByName(campaign.id, here.parentName) : null;
+  if ((whole && rides(campaign, whole, aboard, VEHICLE_ITSELF)) || (campaignLanguage(campaign.id) === "english" && roundTrip(reason))) {
+    return false;
+  }
+  const from = boardedAt(campaign.id, here);
+  if (!from) {
+    return false;
+  }
+  forgetWays(campaign.id, here.id);
+  if (whole) {
+    setLocationParent(campaign.id, here.id, "");
+  }
+  const kind = aboard ?? (bed === "carriage" ? bed : undefined);
+  setRoads(campaign.id, [...(getClock(campaign.id).roads ?? []), { placeId: here.id, from, miles: 0, ...(kind ? { aboard: kind } : {}), named: true }]);
+  return true;
+}
+
+// What they ride where a travel does not say: aboard a coach that is the place
+// they are in, they ride her on. Read as a march, an afternoon inside had the
+// evening's ride refused as a forced one (live session, 2027-01-02). On the
+// open road they may have got down.
+export function ridingHere(campaignId: string): (typeof CONVEYANCES)[number] | undefined {
+  const here = getCurrentLocation(campaignId);
+  const road = here ? roadAt(campaignId, here.id) : null;
+  const aboard = road?.named ? road.aboard : !road && here?.ambience?.bed === "carriage" ? "carriage" : undefined;
+  return CONVEYANCES.find((kind) => kind === aboard);
+}
+
+// The last way to it, or the place its routes name where only some of them
+// went aboard: no way is kept of that.
+function boardedAt(campaignId: string, here: CampaignLocation): string | null {
+  const way = (getClock(campaignId).ways ?? []).findLast((entry) => entry.from === here.id || entry.to === here.id);
+  return way ? (way.from === here.id ? way.to : way.from) : (here.connections.map((name) => getLocationByName(campaignId, name)?.id).findLast((id) => id && id !== here.id) ?? null);
 }
 
 // Named without the place they left: many a record is read by the place names
@@ -150,6 +202,7 @@ export function roadAboard(campaign: Campaign, fromId: string, to: CampaignLocat
     return null;
   }
   const own = { ...road, placeId: to.id, named: true as const };
+  forgetWays(campaign.id, to.id);
   setRoads(campaign.id, [...(getClock(campaign.id).roads ?? []).filter((entry) => entry.placeId !== fromId && entry.placeId !== to.id), own]);
   if (!road.named) {
     unmakePlaces(campaign, [fromId]);
