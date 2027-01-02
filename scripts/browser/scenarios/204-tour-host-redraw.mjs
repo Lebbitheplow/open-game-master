@@ -7,6 +7,12 @@
 // made to draw three times (its address's query changes, which the page
 // reads), and none of the three happens; then Escape still ends the tour, so
 // the page's own onClose is the one that is called.
+//
+// Then the same tour once more, for three faults of the same card: a step
+// whose target comes late (the editor a step opens is its own download) is
+// scrolled to when it comes, and once; Enter on End the tour ends the tour
+// where it went on to the next step; and the keyboard goes back to Help,
+// which it was taken from.
 import { check, eventually, sleep, upTo } from "../lib.mjs";
 
 const TOUR = '[role="dialog"][aria-label="Guided tour"]';
@@ -77,6 +83,61 @@ export default {
       // The page's onClose, as it is now, is the one called.
       await page.keyboard.press("Escape");
       await eventually(async () => (await card.count()) === 0, { timeoutMs: 5_000, label: "Escape ending the tour" });
+
+      // A target that comes late: the editor's parts answer to no name until
+      // a second and a half after the step asked for them.
+      await t.open(`/workshop/${id}?system=encounters`);
+      await eventually(() => help.isVisible(), { timeoutMs: 30_000, label: "Help again" });
+      await help.click();
+      await eventually(() => start.isVisible(), { timeoutMs: 10_000, label: "the Tour Encounters button again" });
+      await start.click();
+      await eventually(() => card.count(), { timeoutMs: 15_000, label: "the Encounters tour opening again" });
+      await page.evaluate(() => {
+        const late = { until: Infinity, scrolled: 0 };
+        window.__late = late;
+        const all = Document.prototype.querySelectorAll;
+        Document.prototype.querySelectorAll = function querySelectorAll(selector) {
+          const card = all.call(document, '[aria-label="Guided tour"]')[0];
+          const waits = card?.getAttribute("data-tour-step") === "picker" && performance.now() < late.until;
+          return all.call(this, waits && selector.startsWith("[data-tour=") ? "[data-late-target]" : selector);
+        };
+        const scroll = Element.prototype.scrollIntoView;
+        Element.prototype.scrollIntoView = function scrollIntoView(...args) {
+          if (this.hasAttribute("data-tour") && all.call(document, '[data-tour-step="picker"]').length) late.scrolled += 1;
+          return scroll.apply(this, args);
+        };
+      });
+      for (let guard = 0; guard < 20 && (await stepOf()) !== "picker"; guard += 1) {
+        const was = await stepOf();
+        await page.keyboard.press("ArrowRight");
+        await upTo(async () => (await stepOf()) !== was, 1_000);
+      }
+      check((await stepOf()) === "picker", `the tour reached the roster step again (at ${await stepOf()})`);
+      await sleep(1_500);
+      check((await page.evaluate(() => window.__late.scrolled)) === 0, "nothing to scroll to before the target is there");
+      await page.evaluate(() => (window.__late.until = 0));
+      await eventually(() => page.evaluate(() => window.__late.scrolled === 1), { timeoutMs: 3_000, label: "the late target scrolled to" });
+      const spot = page.locator("[data-tour-spot]");
+      await eventually(() => spot.evaluate((lit) => ((box) => box.bottom > 0 && box.top < window.innerHeight)(lit.getBoundingClientRect())), { timeoutMs: 3_000, label: "the light on it, on the screen" });
+      await sleep(1_000);
+      check((await page.evaluate(() => window.__late.scrolled)) === 1, "and it is scrolled to once");
+      await page.keyboard.press("Escape");
+      await eventually(async () => (await card.count()) === 0, { timeoutMs: 5_000, label: "Escape ending the second tour" });
+
+      // Enter on End the tour, and the keyboard back on Help.
+      await t.open(`/workshop/${id}?system=encounters`);
+      await eventually(() => help.isVisible(), { timeoutMs: 30_000, label: "Help a third time" });
+      await help.click();
+      await eventually(() => start.isVisible(), { timeoutMs: 10_000, label: "the Tour Encounters button a third time" });
+      await start.click();
+      await eventually(() => card.count(), { timeoutMs: 15_000, label: "the Encounters tour opening a third time" });
+      const held = () => page.evaluate(() => document.activeElement?.closest("[data-tour]")?.getAttribute("data-tour") ?? document.activeElement?.tagName);
+      await eventually(() => card.evaluate((node) => node.contains(document.activeElement)), { timeoutMs: 5_000, label: "the card taking the keyboard" });
+      await sleep(800);
+      await card.locator('button[aria-label="End the tour"]').focus();
+      await page.keyboard.press("Enter");
+      await eventually(async () => (await card.count()) === 0, { timeoutMs: 5_000, label: "Enter on End the tour ending it" });
+      check((await held()) === "system-help", `the keyboard is back on Help (on ${await held()})`);
     } finally {
       await api.delete(`${base}/api/workshops/${id}`).catch(() => {});
     }
