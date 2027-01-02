@@ -24838,6 +24838,10 @@
       "{count} rayon",
       "{count} rayons"
     ],
+    "{count} strike\u0000{count} strikes": [
+      "{count} attaque",
+      "{count} attaques"
+    ],
     "{count} message\u0000{count} messages": [
       "{count} message",
       "{count} messages"

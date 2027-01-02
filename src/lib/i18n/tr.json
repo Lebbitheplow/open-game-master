@@ -24845,6 +24845,10 @@
       "{count} demet",
       "{count} demet"
     ],
+    "{count} strike\u0000{count} strikes": [
+      "{count} vuruş",
+      "{count} vuruş"
+    ],
     "{count} more on the list\u0000{count} more on the list": [
       "Listede {count} tane daha",
       "Listede {count} tane daha"

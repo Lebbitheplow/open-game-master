@@ -24837,6 +24837,10 @@
       "{count} haz",
       "{count} haces"
     ],
+    "{count} strike\u0000{count} strikes": [
+      "{count} golpe",
+      "{count} golpes"
+    ],
     "{count} message\u0000{count} messages": [
       "{count} mensaje",
       "{count} mensajes"

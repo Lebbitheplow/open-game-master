@@ -197,6 +197,7 @@ export function spellTargetWords(card: Pick<HandCard, "target" | "area" | "share
     const tp = pluralOf(t);
     if (shares.unit === "dart") return tp("{count} dart", "{count} darts", { count: shares.count });
     if (shares.unit === "ray") return tp("{count} ray", "{count} rays", { count: shares.count });
+    if (shares.unit === "strike") return tp("{count} strike", "{count} strikes", { count: shares.count });
     return tp("{count} beam", "{count} beams", { count: shares.count });
   }
   if (card.target === "self") return t("You");

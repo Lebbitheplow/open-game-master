@@ -38552,6 +38552,12 @@
       "many": "{count} лучей",
       "other": "{count} луча"
     },
+    "{count} strike\u0000{count} strikes": {
+      "one": "{count} удар",
+      "few": "{count} удара",
+      "many": "{count} ударов",
+      "other": "{count} удара"
+    },
     "Rename ({count} change)\u0000Rename ({count} changes)": {
       "one": "Переименовать ({count} изменение)",
       "few": "Переименовать ({count} изменения)",
