@@ -62,6 +62,7 @@ const REGISTRY = {
   "manual-ticks.ts:ticks": { kind: "ruling", what: "\"A restart forgets them, which costs only the old behaviour (the cast spends).\"" },
   "ways.ts:asked": { kind: "ruling", what: "\"A restart forgets the question, and it is asked once more, which costs the turn one call.\"" },
   "stopped-journey.ts:asked": { kind: "ruling", what: "\"A restart forgets the question, and it is asked once more.\" What is left of the journey is on the clock." },
+  "presence.ts:turns": { kind: "plumbing", what: "who was elsewhere as a running turn began, and whom its storyteller was told of; a restart gives the turn up, and the next one reads the record anew" },
   "march-place.ts:cameThisTurn": { kind: "plumbing", what: "where the running turn's own move came from; a restart gives the turn up" },
   "party-split.ts:leftThisTurn": { kind: "plumbing", what: "who the running turn's own move left behind; a restart gives the turn up" },
   "party-split.ts:unread": { kind: "plumbing", what: "the running turn's posts whose parting is not read yet; a restart gives the turn up" },
