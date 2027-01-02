@@ -116,8 +116,8 @@ const SHAPES: Readonly<Record<string, string>> = {
 // compileLine anchors a sentence to the whole text; here it ends where the
 // next one begins.
 const TABLE = LINES.map((line) => {
-  const { re, shows } = compileLine(line, SHAPES);
-  return { re: new RegExp(`${re.source.slice(0, -1)}(?= |$)`, "su"), shows };
+  const { re, shows, needs } = compileLine(line, SHAPES);
+  return { re: new RegExp(`${re.source.slice(0, -1)}(?= |$)`, "su"), shows, needs };
 });
 
 function readSlot(t: WordsT, slot: string, value: string): string {

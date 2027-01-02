@@ -327,8 +327,8 @@ let compiled: Tables | null = null;
 
 function amongOthers(line: EngineLine, shapes = SHAPES, before = "", into?: string): Sentence {
   const { says, shows } = typeof line === "string" ? { says: line, shows: line } : line;
-  const { re } = compileLine(`${before}${says}`, shapes, NAME);
-  return { re: new RegExp(`(?<=^|\\s)${re.source.slice(1, -1)}(?=\\s|$)`, "gsu"), shows: typeof shows === "string" ? [shows] : shows, into };
+  const { re, needs } = compileLine(`${before}${says}`, shapes, NAME);
+  return { re: new RegExp(`(?<=^|\\s)${re.source.slice(1, -1)}(?=\\s|$)`, "gsu"), shows: typeof shows === "string" ? [shows] : shows, needs, into };
 }
 
 const capital = (words: string) => `${words.charAt(0).toUpperCase()}${words.slice(1)}`;
@@ -603,22 +603,24 @@ function caughtAt(raw: string, found: RegExpExecArray, t: LineT, locale: Locale)
 }
 
 // The blows are read by hand: their brackets hold a list.
-const BLOWS: readonly { re: RegExp; read: (raw: string, found: RegExpExecArray, t: LineT, locale: Locale) => Read | null }[] = [
-  { re: ATTACK, read: attackAt },
-  { re: CAUGHT, read: caughtAt },
+const BLOWS: readonly { re: RegExp; needs: string; read: (raw: string, found: RegExpExecArray, t: LineT, locale: Locale) => Read | null }[] = [
+  { re: ATTACK, needs: " attacks ", read: attackAt },
+  { re: CAUGHT, needs: " with an opportunity attack as it breaks away: ", read: caughtAt },
 ];
 
 // ---- a note ----
 
 // The sentence of `lines` (or the blow) that opens at `at`.
 function readAt(raw: string, at: number, lines: readonly Sentence[], t: LineT, locale: Locale): Read | null {
-  for (const { re, read } of BLOWS) {
+  for (const { re, needs, read } of BLOWS) {
+    if (!raw.includes(needs, at)) continue;
     re.lastIndex = at;
     const found = re.exec(raw);
     const blow = found?.index === at ? read(raw, found, t, locale) : null;
     if (blow) return blow;
   }
   for (const line of lines) {
+    if (!raw.includes(line.needs, at)) continue;
     line.re.lastIndex = at;
     const found = line.re.exec(raw);
     if (found?.index !== at) continue;
@@ -733,7 +735,8 @@ export function tableNoteClauses(t: LineT, raw: string): string {
     .map((part, index) => {
       if (index % 2) return part;
       let out = part;
-      for (const { re, read } of BLOWS) {
+      for (const { re, needs, read } of BLOWS) {
+        if (!out.includes(needs)) continue;
         const from = out;
         let at = 0;
         out = "";
@@ -747,7 +750,7 @@ export function tableNoteClauses(t: LineT, raw: string): string {
         out += from.slice(at);
       }
       for (const line of tables().sure) {
-        out = out.replace(line.re, (...m) => shown(line, m.at(-1) as Record<string, string>, t, locale) ?? m[0]);
+        if (out.includes(line.needs)) out = out.replace(line.re, (...m) => shown(line, m.at(-1) as Record<string, string>, t, locale) ?? m[0]);
       }
       return out;
     })

@@ -19,6 +19,8 @@ const NAME = "(?!(?:The )?\\p{Ll})(?:(?!(?<!(?<!\\p{L})\\p{Lu}\\p{L}?)\\. |: )[^
 // A thing from a pack, by its name and its count. "Acquired the deed to the
 // tavern." is the model's sentence, not an item's name.
 const ITEM = "(?!(?:the|a|an|his|her|their|its|some) )[^\\n]+?";
+// A spell opens on a capital: "Learned the spell of binding." is the model's.
+const SPELL = "(?!\\p{Ll})[^\\n]+?";
 const PRICE = "\\d+ (?:gp|sp|cp)(?: \\d+ (?:sp|cp))*";
 // One side of a trade: the engine ends that line without a full stop, which
 // tells it from a sentence of the model's.
@@ -27,7 +29,7 @@ const SIDE = "[^\\n]*?[^\\n.!?]";
 // Saltmere"), so the name ends the search for them.
 const PARTNER = "(?!(?:The )?\\p{Ll})(?:(?! to | for |: )[^\\n])+?";
 const FREE = "[^]+";
-const SHAPES = { level: "\\d+", item: ITEM, price: PRICE, spell: "[^\\n]+?", shop: "[^\\n]+?", partner: PARTNER, give: SIDE, want: SIDE, put: SIDE, took: SIDE, things: SIDE, cause: FREE, reason: FREE, note: FREE };
+const SHAPES = { level: "\\d+", item: ITEM, price: PRICE, spell: SPELL, shop: "[^\\n]+?", partner: PARTNER, give: SIDE, want: SIDE, put: SIDE, took: SIDE, things: SIDE, cause: FREE, reason: FREE, note: FREE };
 
 // How a companion went, as the party saw it (departure-logic.ts departureHow,
 // departure.ts, turncoat.ts): the chat's own sentences for it.

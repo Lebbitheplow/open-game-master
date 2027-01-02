@@ -219,8 +219,8 @@ let compiled: CompiledLine[] | null = null;
 
 // The same pattern as compileLine's, for a sentence with others around it.
 function amongOthers(line: EngineLine, shapes = SHAPES): CompiledLine {
-  const { re, shows } = compileLine(line, shapes, NAME);
-  return { re: new RegExp(`(?<=^|\\s)${re.source.slice(1, -1)}(?=\\s|$)`, "gsu"), shows };
+  const { re, shows, needs } = compileLine(line, shapes, NAME);
+  return { re: new RegExp(`(?<=^|\\s)${re.source.slice(1, -1)}(?=\\s|$)`, "gsu"), shows, needs };
 }
 
 function tables(): CompiledLine[] {
@@ -281,6 +281,7 @@ type Read = { words: string; end: number };
 // This file's sentence at `at`, if one stands there.
 function ownSentence(t: LineT, raw: string, at: number, locale: Locale): Read | null {
   for (const line of tables()) {
+    if (!raw.includes(line.needs, at)) continue;
     line.re.lastIndex = at;
     const found = line.re.exec(raw);
     if (found?.index === at) return { words: shown(line, found.groups, t, locale), end: line.re.lastIndex };
@@ -310,7 +311,7 @@ export function turnNoteLine(t: LineT, raw: string): string | null {
   const locale = t.locale ?? "en";
   if (locale === "en" || !raw) return null;
   // Most notes are not a turn's: none of its sentences, nothing to ask others.
-  if (!tables().some((line) => raw.search(line.re) >= 0)) return null;
+  if (!tables().some((line) => raw.includes(line.needs) && raw.search(line.re) >= 0)) return null;
   const areaFirst = translateZoneNote(t, raw, true) !== raw;
   let said = "";
   let own = false;
@@ -340,7 +341,7 @@ export function turnNoteClauses(t: LineT, raw: string): string {
   return raw
     .split(/(“[^”]*”|«[^»]*»)/)
     .map((part, index) =>
-      index % 2 ? part : tables().reduce((out, line) => out.replace(line.re, (...m) => shown(line, m.at(-1) as Record<string, string>, t, locale)), part),
+      index % 2 ? part : tables().reduce((out, line) => (out.includes(line.needs) ? out.replace(line.re, (...m) => shown(line, m.at(-1) as Record<string, string>, t, locale)) : out), part),
     )
     .join("");
 }

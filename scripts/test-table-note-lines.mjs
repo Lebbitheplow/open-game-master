@@ -553,4 +553,15 @@ test("what a person wrote is not read as the engine's", () => {
   assert.equal(alone(fr, `Sera turns against the party. ${clue}`), `${expected("fr", "{name} turns against the party.", { name: "Sera" })} ${clue}`);
 });
 
+// Every pattern of every table used to search the whole of a note: an act's
+// recap of 1,400 characters took over a second, and longer on a phone. The
+// bound is a hundred times what it takes now, for a busy machine.
+test("a long recap is shown at once", () => {
+  const recap = `Act II, "The Grey Passage", comes to a close. ${"You followed the sailors down to the quay and asked each of them by name what they had seen in the fog that night; none would say. ".repeat(20)}`.trim();
+  const from = performance.now();
+  for (const locale of LOCALES) assert.ok(translateSystemNote(tFor(locale), recap).includes("none would say."));
+  const took = performance.now() - from;
+  assert.ok(took < 6000, `${Math.round(took)} ms`);
+});
+
 console.log(`test-table-note-lines: ${passed} passed`);

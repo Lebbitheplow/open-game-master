@@ -159,6 +159,7 @@ test("what the model or a person wrote stays as written", () => {
   for (const words of [
     "Mira stood before the queen and refused her crown.",
     "Acquired the deed to the tavern.",
+    "Learned the spell of binding from the hermit.",
     "Bought a horse for 50 gp.",
     "Mira offers her sword to the queen for peace.",
     "The old duke betrayed Mira",

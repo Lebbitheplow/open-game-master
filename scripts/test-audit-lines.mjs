@@ -143,6 +143,9 @@ test("an attack is read last, and only with a weapon a table knows", () => {
       }
     }
   }
+  // A creature may be called by its article; "The mayor" below is a description.
+  assert.equal(auditLine(fr, "The Grey Agent's Longsword"), expected("fr", "{who}'s {weapon}", { who: "The Grey Agent", weapon: contentName("items", "Longsword", "fr") }));
+  assert.equal(auditLine(fr, "The mayor's Longsword"), "The mayor's Longsword");
   assert.equal(auditLine(fr, "Goblin 1's Bite"), expected("fr", "{who}'s {weapon}", { who: "Goblin 1", weapon: contentName("actions", "Bite", "fr") }));
   assert.equal(auditLine(fr, "a healer's kit"), expected("fr", "a healer's kit"));
   assert.equal(auditLine(fr, "the spell's duration ran out"), expected("fr", "the spell's duration ran out"));
@@ -171,6 +174,12 @@ test("what a person or the model typed stays as typed", () => {
     "Bram fell. Goblin 1's Longsword",
   ]) {
     for (const locale of LOCALES) assert.equal(auditLine(tFor(locale), raw), raw, `${locale}: ${raw}`);
+  }
+});
+
+test("how a fight ended is told in words, never by the engine's id", () => {
+  for (const outcome of ["enemies_fled", "truce", "party_fled"]) {
+    for (const locale of LOCALES) assert.ok(!auditLine(tFor(locale), `encounter ended: ${outcome}`).includes(outcome), `${locale}: ${outcome}`);
   }
 });
 

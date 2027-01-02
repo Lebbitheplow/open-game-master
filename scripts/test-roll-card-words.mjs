@@ -211,6 +211,8 @@ test("a companion's set speech reads in every language, and only a whole one", (
   assert.deepEqual([...COMPANION_SPEECHES], fixed);
   for (const line of fixed) {
     for (const locale of LOCALES) assert.deepEqual(companionSpeechWords(tFor(locale), spoken(line)), { ...spoken(expected(locale, line)), open: spoken(expected(locale, line)).text, isTable: false }, `${locale} ${line}`);
+    // The message puts the quotation marks around it.
+    for (const locale of LOCALES) assert.doesNotMatch(expected(locale, line), /["\u201c\u201d\u201e«»「」]/, `${locale} ${line}`);
     assert.deepEqual(companionSpeechWords(en, spoken(line)), spoken(line));
     assert.deepEqual(companionSpeechLine(fr, { ...spoken(line), text: `The door shuts. Ilse: "${line}"` }).lines, spoken(line).lines);
   }

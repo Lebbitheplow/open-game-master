@@ -18293,7 +18293,7 @@
     "{name} starts its turn bleeding and takes {damage} necrotic damage (Sword of Wounding).": "{name} sırasına kanayarak başlar ve {damage} nekrotik hasar alır (Sword of Wounding).",
     "{name} makes the DC {dc} Constitution save ({roll}): its wounds close.": "{name} ZS {dc} Dayanıklılık kurtarışını başarır ({roll}): yaraları kapanır.",
     "{name} fails the DC {dc} Constitution save ({roll}): the wounds stay open.": "{name} ZS {dc} Dayanıklılık kurtarışında başarısız olur ({roll}): yaralar açık kalır.",
-    "{name} starts its turn in sunlight and takes {damage} radiant damage (Sunlight Hypersensitivity).": "{name} sırasına gün ışığında başlar ve {damage} ışıltılı hasar alır (Sunlight Hypersensitivity).",
+    "{name} starts its turn in sunlight and takes {damage} radiant damage (Sunlight Hypersensitivity).": "{name} sırasına gün ışığında başlar ve {damage} ışıltılı hasar alır (Güneş Işığına Aşırı Duyarlılık).",
     "{name} starts its turn at 0 hit points and cannot regenerate: it dies.": "{name} sırasına 0 can puanında başlar ve yenilenemez: ölür.",
     "{name} regenerates {hp} hit points and stirs from 0; it is still prone until it stands.": "{name} {hp} can puanı yeniler ve 0'dan kıpırdanır; ayağa kalkana kadar hâlâ yere düşmüş durumda.",
     "{name} does not regenerate this turn.": "{name} bu sırada yenilenmiyor.",

@@ -549,8 +549,9 @@ const looksNamed = (value: string) =>
 const STAND_INS = new Set(["the captors", "its holder", "what swallowed them", "healing", "this character", "bite", "claws", "tail"]);
 
 // A possessive's holder may be a creature the GM named in small letters
-// ("goblin 1's Scimitar"), but not a thing somebody describes.
-const DESCRIBED = /^(?:the|an?|his|her|their|its|my|your|our|this|that|some)\s/i;
+// ("goblin 1's Scimitar"), but not a thing somebody describes ("the clerk",
+// "The old man"). "The Grey Agent" is a name.
+const DESCRIBED = /^(?:(?:the|an?|his|her|their|its|my|your|our|this|that|some)\s|(?:The|An?|His|Her|Their|Its|My|Your|Our|This|That|Some)\s(?!\p{Lu}))/u;
 
 // ---- slots ----
 
@@ -672,7 +673,7 @@ function tables() {
 
 function readRows(rows: readonly Row[], reason: string, t: LineT, locale: Locale): string | null {
   for (const { line, open, wide } of rows) {
-    const found = line.re.exec(reason);
+    const found = reason.includes(line.needs) ? line.re.exec(reason) : null;
     if (!found) continue;
     const slots = Object.entries(found.groups ?? {});
     if (!open && !slots.every(([slot, value]) => fits(slot, value, wide, t, locale))) continue;
