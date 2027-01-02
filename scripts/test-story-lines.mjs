@@ -253,15 +253,18 @@ test("scenes counted in successes", () => {
 });
 
 test("acts, chapters and shared experience", () => {
-  const act = { act: 1, title: "The Drowned Bell", saga: "The Salt Crown" };
+  const act = { act: 1, title: "The Drowned Bell", saga: "The Salt Crown", part: 1, parts: 3, quest: "The Winter Throne" };
   own('Act {act}, "{title}", begins: the saga of "{saga}".', act);
   own('Act {act} begins: the saga of "{saga}".', act);
+  // A long main quest opens and ends a part at a time (campaign length Epic).
+  own('Act {act}, "{title}", begins: part {part} of {parts} of "{quest}", "{saga}".', act);
+  own('Act {act} begins: part {part} of {parts} of "{quest}", "{saga}".', act);
   const recap = " Bram walked out on the party.";
-  for (const key of ['Act {act}, "{title}", comes to a close, and with it the saga of "{saga}".', 'Act {act} comes to a close, and with it the saga of "{saga}".']) {
+  for (const key of ["the saga of", 'part {part} of {parts} of "{quest}":'].flatMap((ends) => ['Act {act}, "{title}",', "Act {act}"].map((head) => `${head} comes to a close, and with it ${ends} "{saga}".`))) {
     own(key, act);
     for (const locale of LOCALES) assert.equal(storyLine(tFor(locale), fill(key, act) + recap), expected(locale, key, act) + recap);
   }
-  holds("src/lib/dm/arc.ts", "and with it the saga of", "the saga of ");
+  holds("src/lib/dm/arc.ts", "and with it the saga of", "the saga of ", "and with it part ", ": part ${began.part.part} of ");
   own("The story rewinds to the start of Chapter {n}.", { n: 4 });
   own("The party divides {xp} experience between {names}.", { xp: 300, names: "Mira, Bram, Tovin" });
   own("The Game Master could not answer that out of character. Ask again, or carry on.");

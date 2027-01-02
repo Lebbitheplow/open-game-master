@@ -71,6 +71,8 @@ const WHOLE: EngineLine[] = [
   "The Game Master could not answer that out of character ({reason}). Ask again, or carry on.",
   "Act {act}, \"{title}\", begins: the saga of \"{saga}\".",
   "Act {act} begins: the saga of \"{saga}\".",
+  "Act {act}, \"{title}\", begins: part {part} of {parts} of \"{quest}\", \"{saga}\".",
+  "Act {act} begins: part {part} of {parts} of \"{quest}\", \"{saga}\".",
   "A goal in this fight, \"{title}\": {won} of {needed}.",
   "A goal in this fight, \"{title}\": {won} of {needed}, {lost} of {allowed} failures.",
   ...["Exploration", "Negotiation", "Chase", "Ritual or task"].map(
@@ -305,14 +307,16 @@ function newsLine(t: T, raw: string): string | null {
   return null;
 }
 
-// An act that ends its saga (arc.ts announceActs). The recap is the model's.
-const SAGA_ENDS = /^Act ([IVXLCDM\d]+)(?:, "([^"\n]+)",)? comes to a close, and with it the saga of "([^\n]+?)"\.(?= |$)/;
+// An act that ends its saga, or a part of a long main quest (arc.ts
+// announceActs). The recap is the model's.
+const SAGA_ENDS = /^Act ([IVXLCDM\d]+)(?:, "([^"\n]+)",)? comes to a close, and with it (?:the saga of|part (\d+) of (\d+) of "([^\n]+?)":) "([^\n]+?)"\.(?= |$)/;
 
 function sagaLine(t: T, raw: string): string | null {
   const found = SAGA_ENDS.exec(raw);
   if (!found) return null;
-  const [lead, act, title, saga] = found;
-  const said = say(t, [`Act {act}${title ? ", \"{title}\"," : ""} comes to a close, and with it the saga of "{saga}".`], { act, title: title ?? "", saga });
+  const [lead, act, title = "", part = "", parts = "", quest = "", saga] = found;
+  const ends = part ? "part {part} of {parts} of \"{quest}\": \"{saga}\"" : "the saga of \"{saga}\"";
+  const said = say(t, [`Act {act}${title ? ", \"{title}\"," : ""} comes to a close, and with it ${ends}.`], { act, title, part, parts, quest, saga });
   return said === null ? null : `${said}${raw.slice(lead.length)}`;
 }
 
