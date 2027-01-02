@@ -762,7 +762,6 @@
     "app/api/campaigns/[campaignId]/route.ts": [
       "Campaign has already started.",
       "Invalid update.",
-      "Invalid update.",
       "Max players cannot drop below the current party size.",
       "Only the campaign owner can delete it.",
       "Only the campaign owner or the GM can do that.",
@@ -877,7 +876,6 @@
     "app/api/campaigns/[campaignId]/settings/route.ts": [
       "Campaign not found.",
       "Campaign not found.",
-      "Invalid game settings.",
       "Only the Game Master can hand the game to someone else or to the AI.",
       "That theme is not one of this campaign's."
     ],
