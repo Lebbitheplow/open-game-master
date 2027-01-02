@@ -22,12 +22,18 @@ export function leaderStands(creature: { kind: string | null }): LeaderStand {
 
 type XY = { x: number; y: number };
 
-// How far a square is from the party: tiles to its nearest hero, a diagonal
-// counting as one, as the board measures.
-function tilesToParty(spot: XY, party: readonly XY[]): number {
+// How far a body is from the party: tiles from its nearest square to the
+// nearest hero, a diagonal counting as one, as the board measures. `size`:
+// the squares along its side, its token kept at the corner `spot`. A big
+// creature is measured by the square of it that is nearest: a dire wolf
+// whose corner is twelve squares off reaches a square nearer on the side its
+// body lies.
+export function tilesToParty(spot: XY, party: readonly XY[], size = 1): number {
   let nearest = Number.POSITIVE_INFINITY;
   for (const hero of party) {
-    nearest = Math.min(nearest, Math.max(Math.abs(hero.x - spot.x), Math.abs(hero.y - spot.y)));
+    const across = hero.x < spot.x ? spot.x - hero.x : Math.max(0, hero.x - (spot.x + size - 1));
+    const down = hero.y < spot.y ? spot.y - hero.y : Math.max(0, hero.y - (spot.y + size - 1));
+    nearest = Math.min(nearest, Math.max(across, down));
   }
   return nearest;
 }
@@ -39,12 +45,15 @@ function tilesToParty(spot: XY, party: readonly XY[]): number {
 // side, and of its own size where the squares were picked to fit each body. A leader already there, a side with nobody
 // to trade with and a board with no party on it are left as they were, and a
 // tie keeps the leader where it is, so nothing moves without a reason.
+// `sizes[i]`: creature i's body on a board where each holds its whole space
+// (tilesToParty); left out where the squares are one a creature.
 export function standLeader<Spot extends XY>(
   spots: readonly Spot[],
   leaderIndex: number,
   stand: LeaderStand,
   party: readonly XY[],
   trades: readonly boolean[],
+  sizes: readonly number[] = [],
 ): Spot[] {
   const placed = [...spots];
   const own = placed[leaderIndex];
@@ -53,12 +62,12 @@ export function standLeader<Spot extends XY>(
   }
   const better = (a: number, b: number) => (stand === "front" ? a < b : a > b);
   let pick = leaderIndex;
-  let best = tilesToParty(own, party);
+  let best = tilesToParty(own, party, sizes[leaderIndex]);
   placed.forEach((spot, index) => {
     if (index === leaderIndex || !trades[index]) {
       return;
     }
-    const tiles = tilesToParty(spot, party);
+    const tiles = tilesToParty(spot, party, sizes[index]);
     if (better(tiles, best)) {
       best = tiles;
       pick = index;

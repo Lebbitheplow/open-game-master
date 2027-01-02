@@ -6,7 +6,7 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { leaderStands, standLeader } = await import("../src/lib/dm/leader-stand-logic.ts");
+const { leaderStands, standLeader, tilesToParty } = await import("../src/lib/dm/leader-stand-logic.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -67,6 +67,27 @@ test("distance is to the nearest hero, a diagonal counting as one", () => {
   const spots = [{ x: 8, y: 9 }, { x: 9, y: 1 }];
   const party = [{ x: 1, y: 9 }, { x: 6, y: 1 }];
   assert.deepEqual(key(standLeader(spots, 1, "behind", party, [true, true])), ["9,1", "8,9"]);
+});
+
+test("a big body is measured from its nearest square, not its token's corner", () => {
+  const left = [{ x: 1, y: 5 }];
+  const right = [{ x: 24, y: 5 }];
+  // A Large creature's token is kept at the corner 12,5: it fills 12-13 by 5-6.
+  assert.equal(tilesToParty({ x: 12, y: 5 }, left, 2), 11);
+  assert.equal(tilesToParty({ x: 12, y: 5 }, right, 2), 11, "a square nearer than its corner on the side its body lies");
+  assert.equal(tilesToParty({ x: 12, y: 5 }, right), 12);
+  assert.equal(tilesToParty({ x: 12, y: 5 }, [{ x: 13, y: 6 }], 2), 0, "a hero inside its space");
+  assert.equal(tilesToParty({ x: 12, y: 2 }, [{ x: 12, y: 9 }], 3), 5, "a Huge body reaches two squares down");
+});
+
+test("on a seated board a Large leader level with its side by its body is not moved", () => {
+  // The party on the right: the dire wolf's corner is a square farther than
+  // the wolves', its body as near as they are.
+  const spots = [{ x: 9, y: 2 }, { x: 10, y: 6 }, { x: 10, y: 8 }];
+  const party = [{ x: 22, y: 6 }];
+  assert.deepEqual(key(standLeader(spots, 0, "front", party, [true, true, true], [2, 1, 1])), key(spots));
+  // Read by its corner alone it would trade with a wolf, and stand a square nearer than the story told.
+  assert.deepEqual(key(standLeader(spots, 0, "front", party, [true, true, true])), ["10,6", "9,2", "10,8"]);
 });
 
 test("no party on the board, or a leader with no square: nothing moves", () => {

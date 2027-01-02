@@ -10,6 +10,7 @@ import type { BattleToken, XY } from "@/lib/battlemap/types";
 import { footprintLookup, occupiedTiles } from "@/lib/battlemap/view";
 import { getBattleMap, getBattleMapForEncounter, getTokenByRef, listTokens, placeToken, type BattleMap } from "@/lib/db/battle-maps";
 import { getActiveBoard, listEnemies } from "@/lib/db/encounters";
+import { tilesToParty } from "@/lib/dm/leader-stand-logic";
 import { mountingAnchor, noRoomToMount, seatRiders } from "@/lib/dm/mount-space-logic";
 import { settlePetTokens } from "@/lib/dm/pet-token";
 import type { ToolError } from "@/lib/dm/tool-errors";
@@ -98,38 +99,71 @@ export function seatMountedParty(mapId: string) {
   settlePetTokens(map);
 }
 
-// The nearest anchor where this whole space is free and, above being near,
-// as far from the party as the creature stood: the side opens at the
-// distance the story gave, with the same ones in front. Where it stands when
-// that holds it, and when no ground on the board does.
-function seatNear(map: BattleMap, at: XY, footprint: Footprint, taken: ReadonlySet<number>, party: readonly XY[]): XY {
-  if (spaceRefusal(map, taken, at, footprint) === null) {
+// How far a creature is carried from the square it was given to stand at
+// exactly the distance told, in squares counted straight across the board
+// (the longer of the two offsets, not a walking path). Rooms and caves leave
+// a big body little ground on that line, and the only spot on it may be the
+// far end of the hall.
+const STEP_ASIDE_REACH = 6;
+
+// Where a creature takes its whole space, `told` squares from the party: the
+// body is set down with its nearest square exactly that far off, where it
+// stands when that holds it there, and otherwise on the ground at that
+// distance nearest to where it stood, within STEP_ASIDE_REACH of it: the
+// side opens at the distance the story gave, with the same ones in front.
+// With no such ground in reach it stands farther off on ground that is in
+// reach, as little farther and as near its square as may be, so it opens a
+// little behind its own before it crosses the board to keep the distance.
+// Past that reach it takes the like ground wherever the board has it, and
+// nearer only when the board has no other ground at all: a creature that
+// steps aside never opens nearer than it was told to, so never in front of
+// the one that leads its side from there. The square it was given when
+// nothing holds it.
+export function seatNear(map: BattleMap, at: XY, footprint: Footprint, taken: ReadonlySet<number>, party: readonly XY[], told: number): XY {
+  const off = (spot: XY) => (party.length ? tilesToParty(spot, party, footprint) - told : 0);
+  if (off(at) === 0 && spaceRefusal(map, taken, at, footprint) === null) {
     return at;
   }
   const apart = (a: XY, b: XY) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
-  const away = (spot: XY) => (party.length ? Math.min(...party.map((hero) => apart(hero, spot))) : 0);
-  const stood = away(at);
-  let best = { spot: at, cost: Number.POSITIVE_INFINITY };
+  let best: { spot: XY; rank: number; cost: number } | null = null;
   for (let y = 0; y < map.height; y += 1) {
     for (let x = 0; x < map.width; x += 1) {
       const spot = { x, y };
-      const cost = apart(at, spot) + 4 * Math.abs(away(spot) - stood);
-      if (cost < best.cost && spaceRefusal(map, taken, spot, footprint) === null) {
-        best = { spot, cost };
+      const by = off(spot);
+      const rank = by < 0 ? 3 : apart(at, spot) > STEP_ASIDE_REACH ? 2 : by === 0 ? 0 : 1;
+      const cost = apart(at, spot) + 4 * Math.abs(by);
+      if (best && (rank !== best.rank ? rank > best.rank : cost >= best.cost)) {
+        continue;
+      }
+      if (spaceRefusal(map, taken, spot, footprint) === null) {
+        best = { spot, rank, cost };
       }
     }
   }
-  return best.spot;
+  return best?.spot ?? at;
 }
 
-// The fight's creatures on a board just laid, each in its whole space: the
-// squares were picked one a creature, so a giant opened half in the rock or
-// on top of its own wolves. The big ones are seated first, where they stand
-// when that holds them and on the nearest ground that does when it does not,
-// and a smaller one under them steps aside. `fixed`: those a prepared fight
-// stands on a square of their own, seated before the rest. A side with
+// The fight's creatures on a board, each in its whole space: a board picks
+// one square a creature, so a giant opened half in the rock or on top of its
+// own wolves. The big ones are seated first and a smaller one under them
+// steps aside (seatNear). A token is kept at one corner of its body, so what
+// a token's square means depends on who put it there, and the caller says:
+// - `picked`: the board has just picked every square, one a creature (a
+//   fight's opening, a map drawn again with its sides formed anew). The
+//   square is the distance the story gave, and the body is measured from
+//   there on: a dire wolf given a square twelve off stands with its nearest
+//   square twelve off, not its token's corner.
+// - otherwise the tokens stand where bodies stood (a stored map or a plan
+//   laid under a fight already opened). There is no distance told then, only
+//   where each stands: a body keeps its own distance, so one that still fits
+//   does not move, and one the new ground pushed out stands as far off as it
+//   was. This is the reading when nothing is said, since the other one, on
+//   a board seated before, sets every big body back by what its corner lies
+//   behind it, again on each call.
+// `fixed`: those a prepared fight stands on a square of their own, seated
+// before the rest and kept there when the square holds them. A side with
 // nobody bigger than its square is left as it was laid. True when any moved.
-export function seatBigFoes(mapId: string, fixed: ReadonlySet<string> = new Set()): boolean {
+export function seatBigFoes(mapId: string, { fixed = new Set(), picked = false }: { fixed?: ReadonlySet<string>; picked?: boolean } = {}): boolean {
   const map = getBattleMap(mapId);
   if (!map) {
     return false;
@@ -145,12 +179,14 @@ export function seatBigFoes(mapId: string, fixed: ReadonlySet<string> = new Set(
   const party = tokens.filter((token) => token.kind === "pc");
   const order = [...foes].sort((a, b) => Number(fixed.has(b.refId)) - Number(fixed.has(a.refId)) || footprint(b) - footprint(a));
   for (const token of order) {
-    const spot = seatNear(map, token, footprint(token), taken, party);
+    const size = footprint(token);
+    const told = party.length ? tilesToParty(token, party, picked && !fixed.has(token.refId) ? 1 : size) : 0;
+    const spot = seatNear(map, token, size, taken, party, told);
     if (spot.x !== token.x || spot.y !== token.y) {
       placeToken(token.id, spot.x, spot.y);
       moved = true;
     }
-    for (const index of footprintIndexes(map.width, spot, footprint(token))) {
+    for (const index of footprintIndexes(map.width, spot, size)) {
       taken.add(index);
     }
   }

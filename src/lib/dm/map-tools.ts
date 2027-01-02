@@ -376,7 +376,7 @@ export function createBattleMapForEncounter(
   // A rider needs the mount's space, not the one square they were given, and
   // a big creature its own.
   seatMountedParty(map.id);
-  if (seatBigFoes(map.id)) {
+  if (seatBigFoes(map.id, { picked: true })) {
     restandLeader(encounter, map, new Set(farTiles.keys()));
   }
   publishBattleMapUpdate(campaign.id);

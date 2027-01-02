@@ -468,6 +468,8 @@ export function deployPreparedMap(campaign: Campaign, mapId: string): LibraryOut
   // Everyone was restood on one square; a rider needs the mount's space on
   // the new ground, as on a scene opened on a prepared map (issue 1055).
   seatMountedParty(live.id);
+  // That square is where each already stood, a big body's corner among them,
+  // so nobody was told a distance: a body that still fits stays (mount-space.ts).
   seatBigFoes(live.id);
   // Fog memory is a memory of a map that no longer exists.
   clearExplored(live.id);
