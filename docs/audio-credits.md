@@ -12,6 +12,72 @@ For the complete library including music, see [the source catalogue](../src/lib/
 
 - [`metal_falling_01.ogg`](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) by rubberduck · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
+## alchemy_lab
+
+[alchemy_lab.opus](../public/ambience/alchemy_lab.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`SCIENTIFIC LABORATORY AMBIENCE`](https://freesound.org/people/Elenalostale/sounds/648662/) by Elenalostale · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## alchemy_lab-2
+
+[alchemy_lab-2.opus](../public/ambience/alchemy_lab-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Boiling Liquid 1`](https://freesound.org/people/Yoyodaman234/sounds/334671/) by Yoyodaman234 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## anvil
+
+[anvil.opus](../public/ambience/anvil.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Anvil Hit 2`](https://freesound.org/people/michorvath/sounds/270588/) by michorvath · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## anvil-2
+
+[anvil-2.opus](../public/ambience/anvil-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Anvil Hit 1`](https://freesound.org/people/michorvath/sounds/270589/) by michorvath · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## anvil-3
+
+[anvil-3.opus](../public/ambience/anvil-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Metal Plate Hit 6`](https://freesound.org/people/loganzsound/sounds/784157/) by loganzsound · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## applause
+
+[applause.opus](../public/ambience/applause.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Small applause`](https://freesound.org/people/Breviceps/sounds/462362/) by Breviceps · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## applause-2
+
+[applause-2.opus](../public/ambience/applause-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Cheer 1 short.wav`](https://freesound.org/people/jayfrosting/sounds/333405/) by jayfrosting · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## applause-3
+
+[applause-3.opus](../public/ambience/applause-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`smallcrowd.wav`](https://freesound.org/people/moxobna/sounds/32260/) by moxobna · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## arena
+
+[arena.opus](../public/ambience/arena.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`CRWDReac-SOCCER_Millerntor Stadium Crowd Reaction General Ambience 01_PHILIPP FEIT_FCSP 29.546_Sound Of Sankt Pauli`](https://freesound.org/people/itmightgetloud/sounds/829454/) by itmightgetloud · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## arena-2
+
+[arena-2.opus](../public/ambience/arena-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`noise#01.aif`](https://freesound.org/people/huubjeroen/sounds/39733/) by huubjeroen · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## arena-3
+
+[arena-3.opus](../public/ambience/arena-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Norwegian football match / soccer game ambience XY to ORTF, AB and Binaural`](https://freesound.org/people/Vogyik/sounds/868982/) by Vogyik · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
 ## arrow_release
 
 [arrow_release.opus](../public/ambience/arrow_release.opus) · mix · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
@@ -102,6 +168,18 @@ For the complete library including music, see [the source catalogue](../src/lib/
 
 - [`Nature Sounds Pack/Foliage/Foliage02.wav`](https://opengameart.org/content/nature-sounds-pack) by Antoinemax · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
+## cannon
+
+[cannon.opus](../public/ambience/cannon.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Cannon shot`](https://freesound.org/people/SamsterBirdies/sounds/467883/) by SamsterBirdies · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## cannon-2
+
+[cannon-2.opus](../public/ambience/cannon-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Gun Cannon`](https://freesound.org/people/SamsterBirdies/sounds/581597/) by SamsterBirdies · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
 ## carriage
 
 [carriage.opus](../public/ambience/carriage.opus) · loop · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
@@ -168,6 +246,30 @@ For the complete library including music, see [the source catalogue](../src/lib/
 
 - [`Ambience_Campsite_Night`](https://freesound.org/people/LizzBitzz/sounds/766127/) by LizzBitzz · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
+## dig
+
+[dig.opus](../public/ambience/dig.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Digging in wet course sand (1)`](https://freesound.org/people/f3bbbo/sounds/651292/) by f3bbbo · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## dig-2
+
+[dig-2.opus](../public/ambience/dig-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Digging dirt (and grass) loop`](https://freesound.org/people/modusmogulus/sounds/787925/) by modusmogulus · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## dig-3
+
+[dig-3.opus](../public/ambience/dig-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`shoveling-dirt`](https://freesound.org/people/JeffPearson/sounds/849840/) by JeffPearson · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## dig-4
+
+[dig-4.opus](../public/ambience/dig-4.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`S04-30 Digging with shovel; poking ground.wav`](https://freesound.org/people/craigsmith/sounds/675977/) by craigsmith · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
 ## divine_presence
 
 [divine_presence.opus](../public/ambience/divine_presence.opus) · mix · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
@@ -201,6 +303,24 @@ For the complete library including music, see [the source catalogue](../src/lib/
 - [`Monsters or Beasts/Beast Growl 2.wav`](https://opengameart.org/content/monster-or-beast-sounds) by pauliuw · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 - [`Lions screaming during the night`](https://freesound.org/people/felix.blume/sounds/405211/) by felix.blume · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
+## drink
+
+[drink.opus](../public/ambience/drink.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Drink / Drinking liquid`](https://freesound.org/people/Breviceps/sounds/445970/) by Breviceps · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## drink-2
+
+[drink-2.opus](../public/ambience/drink-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Champagne Cork`](https://freesound.org/people/KenRT/sounds/392624/) by KenRT · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## drink-3
+
+[drink-3.opus](../public/ambience/drink-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`bottle_open.flac`](https://freesound.org/people/drummy/sounds/458886/) by drummy · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
 ## earth_rumble
 
 [earth_rumble.opus](../public/ambience/earth_rumble.opus) · excerpt · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
@@ -218,6 +338,48 @@ For the complete library including music, see [the source catalogue](../src/lib/
 [enchanted_forest.opus](../public/ambience/enchanted_forest.opus) · loop · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 - [`Nature Sounds Pack/Stream/StreamAndBirds03.wav`](https://opengameart.org/content/nature-sounds-pack) by Antoinemax · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+## energy_shot
+
+[energy_shot.opus](../public/ambience/energy_shot.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Projectile Shoot`](https://freesound.org/people/unfa/sounds/193427/) by unfa · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## energy_shot-2
+
+[energy_shot-2.opus](../public/ambience/energy_shot-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`PlasmaCannon.wav`](https://freesound.org/people/BigDino1995/sounds/567308/) by BigDino1995 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## energy_shot-3
+
+[energy_shot-3.opus](../public/ambience/energy_shot-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`SciFi Gun - Plasma Slinger`](https://freesound.org/people/dpren/sounds/440146/) by dpren · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## engine_room
+
+[engine_room.opus](../public/ambience/engine_room.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Industrial/Factory Fans`](https://freesound.org/people/IanStarGem/sounds/269594/) by IanStarGem · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## engine_room-2
+
+[engine_room-2.opus](../public/ambience/engine_room-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Engine room (Engine Order telegraph or chadbourn).mp3`](https://freesound.org/people/Lewooz/sounds/508821/) by Lewooz · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## engine_room-3
+
+[engine_room-3.opus](../public/ambience/engine_room-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`EnginesTurbinesOne.wav`](https://freesound.org/people/pushkin/sounds/100403/) by pushkin · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## engine_room-4
+
+[engine_room-4.opus](../public/ambience/engine_room-4.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Ferry Boat Ambience`](https://freesound.org/people/Sotiris_Laskaris/sounds/578477/) by Sotiris_Laskaris · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 ## evil_laugh
 
@@ -270,6 +432,48 @@ For the complete library including music, see [the source catalogue](../src/lib/
 - [`Battlecry.wav`](https://freesound.org/people/spookymodem/sounds/249807/) by spookymodem · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 - [`Monsters or Beasts/Spirit Shout.wav`](https://opengameart.org/content/monster-or-beast-sounds) by pauliuw · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
+## gun_reload
+
+[gun_reload.opus](../public/ambience/gun_reload.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Revolver Cocking.wav`](https://freesound.org/people/ajoyce86/sounds/240698/) by ajoyce86 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## gun_reload-2
+
+[gun_reload-2.opus](../public/ambience/gun_reload-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Mag reload`](https://freesound.org/people/SamsterBirdies/sounds/363167/) by SamsterBirdies · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## gun_reload-3
+
+[gun_reload-3.opus](../public/ambience/gun_reload-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`GunRack2.mp3`](https://freesound.org/people/AKkingStudio/sounds/679877/) by AKkingStudio · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## gunshot
+
+[gunshot.opus](../public/ambience/gunshot.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Single Pistol Gunshot 3.wav`](https://freesound.org/people/morganpurkis/sounds/385811/) by morganpurkis · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## gunshot-2
+
+[gunshot-2.opus](../public/ambience/gunshot-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Single Pistol Gunshot 3.3.wav`](https://freesound.org/people/morganpurkis/sounds/392229/) by morganpurkis · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## gunshot-3
+
+[gunshot-3.opus](../public/ambience/gunshot-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Gunshot.wav`](https://freesound.org/people/Cloud-10/sounds/632821/) by Cloud-10 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## gunshot-4
+
+[gunshot-4.opus](../public/ambience/gunshot-4.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`357 Magnum Revolver Gunshot with Tail`](https://freesound.org/people/Shark_Anthony/sounds/683175/) by Shark_Anthony · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
 ## harbour
 
 [harbour.opus](../public/ambience/harbour.opus) · loop · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
@@ -299,25 +503,99 @@ For the complete library including music, see [the source catalogue](../src/lib/
 
 ## hit_crit
 
-[hit_crit.opus](../public/ambience/hit_crit.opus) · mix · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+[hit_crit.opus](../public/ambience/hit_crit.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
-- [`sfx100v2_hit_01.ogg`](https://opengameart.org/content/100-cc0-sfx-2) by rubberduck · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
-- [`Synthesized Explosion`](https://freesound.org/people/Qvantor/sounds/879282/) by Qvantor · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
-- [`Fantasy SFX Pack Vol 1/Single_Fantasy SFX Pack Vol 1_Heavy Sword_Hit_Metal_01.wav`](https://opengameart.org/content/jc-sounds-fantasy-sfx-pack-vol-1) by JC Sounds · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [`slashkut.wav`](https://freesound.org/people/Abyssmal/sounds/35213/) by Abyssmal · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## hit_crit-2
+
+[hit_crit-2.opus](../public/ambience/hit_crit-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`samurai slash`](https://freesound.org/people/nekoninja/sounds/370204/) by nekoninja · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## hit_crit-3
+
+[hit_crit-3.opus](../public/ambience/hit_crit-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Pound of Flesh 1`](https://freesound.org/people/magnuswaker/sounds/522091/) by magnuswaker · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## hit_crit-4
+
+[hit_crit-4.opus](../public/ambience/hit_crit-4.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Hard Candy / Bone Crunch`](https://freesound.org/people/clif_creates/sounds/392883/) by clif_creates · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## hit_melee
+
+[hit_melee.opus](../public/ambience/hit_melee.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Hit Impact Sword 3`](https://freesound.org/people/CogFireStudios/sounds/547042/) by CogFireStudios · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## hit_melee-2
+
+[hit_melee-2.opus](../public/ambience/hit_melee-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Hit Swing Sword Small 3`](https://freesound.org/people/CogFireStudios/sounds/547041/) by CogFireStudios · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## hit_melee-3
+
+[hit_melee-3.opus](../public/ambience/hit_melee-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Sword Impact`](https://freesound.org/people/TheBuilder15/sounds/434896/) by TheBuilder15 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## hit_melee-4
+
+[hit_melee-4.opus](../public/ambience/hit_melee-4.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Slash1.ogg`](https://freesound.org/people/Wenpire/sounds/574821/) by Wenpire · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## hit_melee-5
+
+[hit_melee-5.opus](../public/ambience/hit_melee-5.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`body_hit.wav`](https://freesound.org/people/insanity54/sounds/276600/) by insanity54 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 ## hit_ranged
 
-[hit_ranged.opus](../public/ambience/hit_ranged.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+[hit_ranged.opus](../public/ambience/hit_ranged.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
-- [`Large Wings / Superhero Cape Foley`](https://freesound.org/people/Cultureshock007/sounds/711122/) by Cultureshock007 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
-- [`BodyFall.wav`](https://freesound.org/people/000600/sounds/187136/) by 000600 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 - [`Arrow Impact 1`](https://freesound.org/people/Ali_6868/sounds/384914/) by Ali_6868 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## hit_ranged-2
+
+[hit_ranged-2.opus](../public/ambience/hit_ranged-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Arrow Impact 4`](https://freesound.org/people/Ali_6868/sounds/384911/) by Ali_6868 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## hit_ranged-3
+
+[hit_ranged-3.opus](../public/ambience/hit_ranged-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Arrow.mp3`](https://freesound.org/people/thecrow_br/sounds/574044/) by thecrow_br · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 ## horror_sting
 
 [horror_sting.opus](../public/ambience/horror_sting.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 - [`ghostbreath.flac`](https://opengameart.org/content/ghost-breath) by qubodup · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## horse_gallop
+
+[horse_gallop.opus](../public/ambience/horse_gallop.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Horse Galloping.wav`](https://freesound.org/people/Max_Headroom/sounds/175356/) by Max_Headroom · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## horse_gallop-2
+
+[horse_gallop-2.opus](../public/ambience/horse_gallop-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Horse Gallop - Loopable.mp3`](https://freesound.org/people/HebronTheatre/sounds/197212/) by HebronTheatre · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## horse_gallop-3
+
+[horse_gallop-3.opus](../public/ambience/horse_gallop-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`HorseGallop1.wav`](https://freesound.org/people/gbnelso/sounds/684446/) by gbnelso · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 ## horse_neigh
 
@@ -349,6 +627,18 @@ For the complete library including music, see [the source catalogue](../src/lib/
 
 - [`fire.wav`](https://opengameart.org/content/fireplace-sound-loop) by PagDev · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
+## kitchen
+
+[kitchen.opus](../public/ambience/kitchen.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Bubbling Cauldron, A Witch Cooking`](https://freesound.org/people/LilMati/sounds/506505/) by LilMati · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## kitchen-2
+
+[kitchen-2.opus](../public/ambience/kitchen-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Kitchen Ambience`](https://freesound.org/people/brunoboselli/sounds/512511/) by brunoboselli · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
 ## laughter_creepy
 
 [laughter_creepy.opus](../public/ambience/laughter_creepy.opus) · excerpt · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
@@ -360,6 +650,24 @@ For the complete library including music, see [the source catalogue](../src/lib/
 [lock_unlock.opus](../public/ambience/lock_unlock.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 - [`Key Turning in Lock.wav`](https://freesound.org/people/Solar01/sounds/662888/) by Solar01 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## magic_cast
+
+[magic_cast.opus](../public/ambience/magic_cast.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Magic SFX for Games`](https://freesound.org/people/suntemple/sounds/241809/) by suntemple · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## magic_cast-2
+
+[magic_cast-2.opus](../public/ambience/magic_cast-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Teleport - Rpg`](https://freesound.org/people/colorsCrimsonTears/sounds/563542/) by colorsCrimsonTears · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## magic_cast-3
+
+[magic_cast-3.opus](../public/ambience/magic_cast-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`rpgPowerup.wav`](https://freesound.org/people/colorsCrimsonTears/sounds/577965/) by colorsCrimsonTears · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 ## magic_pulse
 
@@ -394,6 +702,24 @@ For the complete library including music, see [the source catalogue](../src/lib/
 [mountain.opus](../public/ambience/mountain.opus) · loop · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 
 - [`ambient_mountains_forest_river_waterfall_wind/amb_mountains.flac`](https://opengameart.org/content/ambient-mountain-river-wind-and-forest-and-waterfall) by Blender Foundation · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+
+## neon_city
+
+[neon_city.opus](../public/ambience/neon_city.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`steady rain in the city.wav`](https://freesound.org/people/roofusj/sounds/217236/) by roofusj · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## neon_city-2
+
+[neon_city-2.opus](../public/ambience/neon_city-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Cyberpunk Atmosphere`](https://freesound.org/people/lindseysewell/sounds/512918/) by lindseysewell · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## neon_city-3
+
+[neon_city-3.opus](../public/ambience/neon_city-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Outside an urban rave`](https://freesound.org/people/OSFX/sounds/410592/) by OSFX · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 ## ominous_boom
 
@@ -433,6 +759,30 @@ For the complete library including music, see [the source catalogue](../src/lib/
 - [`Horror Sound Library/Wav/Gate_Open_00.wav`](https://opengameart.org/content/horror-sound-effects-library) by Little Robot Sound Factory · www.littlerobotsoundfactory.com · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 - [`Footsteps_Hallway.wav`](https://freesound.org/people/georgisound/sounds/368834/) by georgisound · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
+## quill
+
+[quill.opus](../public/ambience/quill.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Pencil Writing on Paper`](https://freesound.org/people/elliotlp/sounds/277312/) by elliotlp · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## quill-2
+
+[quill-2.opus](../public/ambience/quill-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Signing document, writing quickly`](https://freesound.org/people/UnderASpell/sounds/611719/) by UnderASpell · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## quill-3
+
+[quill-3.opus](../public/ambience/quill-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Pencil writing on paper (4 strokes)`](https://freesound.org/people/ani_music/sounds/632477/) by ani_music · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## quill-4
+
+[quill-4.opus](../public/ambience/quill-4.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`PEN SIGNATURE SIGNING 2.wav`](https://freesound.org/people/ListenTonyBoy/sounds/326961/) by ListenTonyBoy · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
 ## river
 
 [river.opus](../public/ambience/river.opus) · loop · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
@@ -468,9 +818,21 @@ For the complete library including music, see [the source catalogue](../src/lib/
 
 ## shield_block
 
-[shield_block.opus](../public/ambience/shield_block.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+[shield_block.opus](../public/ambience/shield_block.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
-- [`Sword hit (low metal)`](https://freesound.org/people/xkeril/sounds/815763/) by xkeril · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Block - [Rpg] 1`](https://freesound.org/people/colorsCrimsonTears/sounds/641896/) by colorsCrimsonTears · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## shield_block-2
+
+[shield_block-2.opus](../public/ambience/shield_block-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Attack Blocked.wav`](https://freesound.org/people/LilMati/sounds/523760/) by LilMati · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## shield_block-3
+
+[shield_block-3.opus](../public/ambience/shield_block-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`block3.wav`](https://freesound.org/people/Empiremonkey/sounds/616493/) by Empiremonkey · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 ## snowstorm
 
@@ -486,6 +848,30 @@ For the complete library including music, see [the source catalogue](../src/lib/
 
 - [`Sizzle / Acid Burn`](https://freesound.org/people/bottles/sounds/382313/) by bottles · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
+## spell_cold
+
+[spell_cold.opus](../public/ambience/spell_cold.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Ice Magic Arrow_type 01`](https://freesound.org/people/lotteria001/sounds/709888/) by lotteria001 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## spell_cold-2
+
+[spell_cold-2.opus](../public/ambience/spell_cold-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`iceSpell.wav`](https://freesound.org/people/Relenzo2/sounds/160420/) by Relenzo2 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## spell_cold-3
+
+[spell_cold-3.opus](../public/ambience/spell_cold-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Freeze`](https://freesound.org/people/lori.mortimer/sounds/723875/) by lori.mortimer · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## spell_cold-4
+
+[spell_cold-4.opus](../public/ambience/spell_cold-4.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`ICEBrk_Break04_InMotionAudio_FREESampleSunday`](https://freesound.org/people/InMotionAudio/sounds/719973/) by InMotionAudio · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
 ## spell_dark
 
 [spell_dark.opus](../public/ambience/spell_dark.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
@@ -499,6 +885,30 @@ For the complete library including music, see [the source catalogue](../src/lib/
 - [`Magic Portal Open`](https://freesound.org/people/Qvantor/sounds/880774/) by Qvantor · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 - [`Large Wings / Superhero Cape Foley`](https://freesound.org/people/Cultureshock007/sounds/711122/) by Cultureshock007 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 - [`Steam.wav`](https://freesound.org/people/SukritSen/sounds/398077/) by SukritSen · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## spell_fire
+
+[spell_fire.opus](../public/ambience/spell_fire.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Short-Fireball-Woosh.flac`](https://freesound.org/people/wjl/sounds/267887/) by wjl · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## spell_fire-2
+
+[spell_fire-2.opus](../public/ambience/spell_fire-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Fireball Explosion.wav`](https://freesound.org/people/Blankened/sounds/431174/) by Blankened · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## spell_fire-3
+
+[spell_fire-3.opus](../public/ambience/spell_fire-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Fire Burst Flash`](https://freesound.org/people/Za-Games/sounds/539972/) by Za-Games · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## spell_fire-4
+
+[spell_fire-4.opus](../public/ambience/spell_fire-4.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Fire 2 - Rpg`](https://freesound.org/people/colorsCrimsonTears/sounds/563540/) by colorsCrimsonTears · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 ## spell_poison
 
@@ -526,6 +936,30 @@ For the complete library including music, see [the source catalogue](../src/lib/
 - [`Cinematic Boom, Deep Synth Hit Stab`](https://freesound.org/people/DanJFilms/sounds/845165/) by DanJFilms · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 - [`Whoosh Magic Sparkle`](https://freesound.org/people/Qvantor/sounds/877981/) by Qvantor · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
+## spell_thunder
+
+[spell_thunder.opus](../public/ambience/spell_thunder.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`ELECTRIC_ZAP_001.wav`](https://freesound.org/people/JoelAudio/sounds/136542/) by JoelAudio · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## spell_thunder-2
+
+[spell_thunder-2.opus](../public/ambience/spell_thunder-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`thunder3.ogg`](https://freesound.org/people/Josh74000MC/sounds/475094/) by Josh74000MC · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## spell_thunder-3
+
+[spell_thunder-3.opus](../public/ambience/spell_thunder-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Electricity 4`](https://freesound.org/people/PureAudioNinja/sounds/341612/) by PureAudioNinja · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## spell_thunder-4
+
+[spell_thunder-4.opus](../public/ambience/spell_thunder-4.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`strike 3 sec.wav`](https://freesound.org/people/Littlebrojay/sounds/195439/) by Littlebrojay · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
 ## spell_transform
 
 [spell_transform.opus](../public/ambience/spell_transform.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
@@ -533,6 +967,36 @@ For the complete library including music, see [the source catalogue](../src/lib/
 - [`water_boiling.ogg`](https://opengameart.org/content/30-cc0-sfx-loops) by rubberduck · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 - [`Lions screaming during the night`](https://freesound.org/people/felix.blume/sounds/405211/) by felix.blume · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 - [`Creature Snarl`](https://freesound.org/people/ChuckChuckGoof/sounds/743297/) by ChuckChuckGoof · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## stable
+
+[stable.opus](../public/ambience/stable.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`20149317_horse-being-brushed-while-shes-eating_ore-e-refineries_cool1_48000-16bit-mono_xxx_e-1-a_hevoslinja_aud.wav`](https://freesound.org/people/ldezem/sounds/223358/) by ldezem · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## stable-2
+
+[stable-2.opus](../public/ambience/stable-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`S15-16 Horse trots in stable; movement in background.wav`](https://freesound.org/people/craigsmith/sounds/675423/) by craigsmith · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## starship
+
+[starship.opus](../public/ambience/starship.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Spaceship Ambience`](https://freesound.org/people/nick121087/sounds/234316/) by nick121087 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## starship-2
+
+[starship-2.opus](../public/ambience/starship-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`deep_space_cargo_bay.wav`](https://freesound.org/people/JetSmith88/sounds/206070/) by JetSmith88 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## starship-3
+
+[starship-3.opus](../public/ambience/starship-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Energy shield`](https://freesound.org/people/Eevan/sounds/254378/) by Eevan · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 ## stone_collapse
 
@@ -542,6 +1006,48 @@ For the complete library including music, see [the source catalogue](../src/lib/
 - [`Rattling Bones.wav`](https://freesound.org/people/spookymodem/sounds/202102/) by spookymodem · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 - [`explosion_5.ogg`](https://opengameart.org/content/rpg-sound-effect-pack) by Delta12 Studio · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 - [`stones_01.ogg`](https://opengameart.org/content/80-cc0-rpg-sfx) by rubberduck · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## swing_miss
+
+[swing_miss.opus](../public/ambience/swing_miss.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Swosh Sword Swing`](https://freesound.org/people/qubodup/sounds/59992/) by qubodup · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## swing_miss-2
+
+[swing_miss-2.opus](../public/ambience/swing_miss-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Woosh 2.mp3`](https://freesound.org/people/XxChr0nosxX/sounds/268226/) by XxChr0nosxX · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## swing_miss-3
+
+[swing_miss-3.opus](../public/ambience/swing_miss-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Loud Swosh 16`](https://freesound.org/people/qubodup/sounds/60003/) by qubodup · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## swing_miss-4
+
+[swing_miss-4.opus](../public/ambience/swing_miss-4.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`swing.mp3`](https://freesound.org/people/GaussTheWizard/sounds/367182/) by GaussTheWizard · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## sword_clash
+
+[sword_clash.opus](../public/ambience/sword_clash.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Sword Clash`](https://freesound.org/people/loudernoises/sounds/334169/) by loudernoises · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## sword_clash-2
+
+[sword_clash-2.opus](../public/ambience/sword_clash-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Sword_Clash (7).wav`](https://freesound.org/people/JohnBuhr/sounds/326868/) by JohnBuhr · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## sword_clash-3
+
+[sword_clash-3.opus](../public/ambience/sword_clash-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Sword_Clash (20).wav`](https://freesound.org/people/JohnBuhr/sounds/326840/) by JohnBuhr · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 ## tavern
 
@@ -565,6 +1071,48 @@ For the complete library including music, see [the source catalogue](../src/lib/
 
 - [`Whoosh Magic Sparkle`](https://freesound.org/people/Qvantor/sounds/877981/) by Qvantor · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
+## toast
+
+[toast.opus](../public/ambience/toast.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Cheers!.wav`](https://freesound.org/people/dazza007/sounds/433721/) by dazza007 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## toast-2
+
+[toast-2.opus](../public/ambience/toast-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`glasses clinking`](https://freesound.org/people/waheegle/sounds/738633/) by waheegle · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## toast-3
+
+[toast-3.opus](../public/ambience/toast-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Glass Ding / Toast with champagne glasses`](https://freesound.org/people/Breviceps/sounds/458408/) by Breviceps · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## toast-4
+
+[toast-4.opus](../public/ambience/toast-4.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`GLASS CLINK.wav`](https://freesound.org/people/trexlasso/sounds/629997/) by trexlasso · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## train_car
+
+[train_car.opus](../public/ambience/train_car.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Steam Train Interior.MP3`](https://freesound.org/people/allh/sounds/133099/) by allh · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## train_car-2
+
+[train_car-2.opus](../public/ambience/train_car-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Interieur_train`](https://freesound.org/people/FloLogramm/sounds/347425/) by FloLogramm · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## train_car-3
+
+[train_car-3.opus](../public/ambience/train_car-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`train interior ambience 1a`](https://freesound.org/people/Yoyodaman234/sounds/341208/) by Yoyodaman234 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
 ## trap_trigger
 
 [trap_trigger.opus](../public/ambience/trap_trigger.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
@@ -583,6 +1131,30 @@ For the complete library including music, see [the source catalogue](../src/lib/
 
 - [`cooking_without_cover_01_0.ogg`](https://opengameart.org/content/boiling-water-loops) by TinyWorlds · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 - [`Earthquake Rumble, Low Frequency`](https://freesound.org/people/CHallSmith/sounds/870683/) by CHallSmith · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## wasteland
+
+[wasteland.opus](../public/ambience/wasteland.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Dystopian Winds`](https://freesound.org/people/Alien_I_Trust/sounds/785818/) by Alien_I_Trust · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## wasteland-2
+
+[wasteland-2.opus](../public/ambience/wasteland-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Inside an old factory in the ghost town of Humberstone (Chile).`](https://freesound.org/people/felix.blume/sounds/147863/) by felix.blume · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## wasteland-3
+
+[wasteland-3.opus](../public/ambience/wasteland-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`wind_howling_02.wav`](https://freesound.org/people/Fasolt/sounds/113174/) by Fasolt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## wasteland-4
+
+[wasteland-4.opus](../public/ambience/wasteland-4.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`creaky boxcars.wav`](https://freesound.org/people/cognito perceptu/sounds/18367/) by cognito perceptu · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 ## water_drip
 
@@ -795,6 +1367,24 @@ For the complete library including music, see [the source catalogue](../src/lib/
 
 - [`insectoid monster clicking`](https://freesound.org/people/LucasDuff/sounds/467700/) by LucasDuff · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 - [`Dog Teeth Clattering Clicking`](https://freesound.org/people/qubodup/sounds/841350/) by qubodup · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## workshop
+
+[workshop.opus](../public/ambience/workshop.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Woodshop sawing planing.wav`](https://freesound.org/people/BitsyMcNics/sounds/251645/) by BitsyMcNics · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## workshop-2
+
+[workshop-2.opus](../public/ambience/workshop-2.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Old Mechanism`](https://freesound.org/people/qubodup/sounds/187853/) by qubodup · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## workshop-3
+
+[workshop-3.opus](../public/ambience/workshop-3.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Artists Workshop.wav`](https://freesound.org/people/Alex_hears_things/sounds/636866/) by Alex_hears_things · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 ## wrappings_drag
 

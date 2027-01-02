@@ -162,6 +162,7 @@ export const OUTDOOR_BEDS = new Set([
   "river", "waterfall", "coast", "ship", "camp", "graveyard", "ruins", "wind", "rain",
   "storm", "snowstorm", "night", "market", "crowd", "town", "city",
   "harbour", "enchanted_forest", "battlefield", "battlefield_aftermath", "volcano",
+  "neon_city", "wasteland", "arena",
 ]);
 
 function skyStale(playing: string | null, skyBed: string | null): boolean {

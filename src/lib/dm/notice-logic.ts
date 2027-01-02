@@ -47,6 +47,16 @@ export const PLACE_KIND_OF_SCENE: Readonly<Record<string, PlaceKind | null>> = {
   keep: "indoors",
   library: "indoors",
   forge: "indoors",
+  workshop: "indoors",
+  kitchen: "indoors",
+  stable: "indoors",
+  alchemy_lab: "indoors",
+  engine_room: "indoors",
+  starship: "indoors",
+  train_car: "indoors",
+  neon_city: "outdoors",
+  wasteland: "outdoors",
+  arena: "outdoors",
   ruins: "outdoors",
   forest: "outdoors",
   deep_forest: "outdoors",
@@ -105,7 +115,7 @@ export function englishPlaceKind(text: string): PlaceKind | null {
 // lamp-lit room the night sky's darkness, and a search of it failed with no
 // dice in front of the table (arc run 2026-12-26, #18). For these the
 // place's own words are read first, where the table's language lets them be.
-const SETTLED_SCENES: ReadonlySet<string> = new Set(["town", "city", "market", "harbour"]);
+const SETTLED_SCENES: ReadonlySet<string> = new Set(["town", "city", "neon_city", "market", "harbour"]);
 
 // An indoor place nobody keeps lit, by its own words at an English table: the
 // name of somewhere left to itself, or a layout that says no light burns.

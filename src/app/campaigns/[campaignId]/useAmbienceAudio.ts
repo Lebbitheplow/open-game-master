@@ -317,7 +317,7 @@ export function useAmbienceAudio(
     }
     stingAtRef.current = sting.at;
     if (enabled) {
-      playerRef.current?.sting(sting.cue);
+      playerRef.current?.sting(sting.cue, sting.at);
     }
   }, [sting, enabled]);
 

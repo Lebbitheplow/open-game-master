@@ -54,6 +54,9 @@ export const UNSETTLED_SCENES: readonly string[] = [
   "battlefield_aftermath",
   "haunted_house",
   "carriage",
+  "train_car",
+  "starship",
+  "engine_room",
   "enchanted_forest",
   "volcano",
   "infernal",
@@ -70,6 +73,7 @@ export const UNSETTLED_SCENES: readonly string[] = [
   "mountain",
   "tundra",
   "plains",
+  "wasteland",
   // Water.
   "river",
   "waterfall",
@@ -101,11 +105,11 @@ const VILLAGE_TERRAIN: Readonly<Record<string, SettlementTerrain>> = {
 // rooms. A temple, a keep or a library may stand in a town or alone under a
 // lake, so those say nothing by themselves. The run of 2026-12-26 heard the
 // fishing fleet's news in a drowned chapel filed as a temple.
-export const GATHERING_SCENES: readonly string[] = ["town", "city", "market", "crowd", "harbour", "tavern", "tavern_quiet"];
+export const GATHERING_SCENES: readonly string[] = ["town", "city", "neon_city", "market", "crowd", "harbour", "tavern", "tavern_quiet"];
 
 // The kinds that are one building: a settlement may hold it, and it is never
 // a settlement by itself (settlementSeat below).
-export const BUILDING_SCENES: readonly string[] = ["tavern", "tavern_quiet", "temple", "keep", "castle_hall", "library", "forge", "prison", "arcane"];
+export const BUILDING_SCENES: readonly string[] = ["tavern", "tavern_quiet", "temple", "keep", "castle_hall", "library", "forge", "prison", "arcane", "arena", "workshop", "kitchen", "stable", "alchemy_lab"];
 
 // Where a settlement is built (the generate_settlement tool, the console's
 // Populate, the world simulation's own peopling): on the bigger place the

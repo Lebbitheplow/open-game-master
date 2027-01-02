@@ -89,8 +89,7 @@ function LayerRow({ layer, ambience, steering }: { layer: AmbienceLayerName; amb
   const level = layer === "bed" ? ambience.bedLevel : ambience.musicLevel;
   const setLevel = layer === "bed" ? ambience.setBedLevel : ambience.setMusicLevel;
   // Repeat only matters where there is another take to move on to: a cue
-  // with one take loops it already (issue 1262). Every shipped room has one
-  // take, so the Room row shows it only where a table added room takes.
+  // with one take loops it already (issue 1262), as most shipped rooms do.
   // Where the table is on one song, the person steering turns Repeat and Next
   // for everybody; anybody else's are for their own ears.
   const together = Boolean(ambience.state.songs?.[layer]);

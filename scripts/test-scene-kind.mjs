@@ -346,8 +346,8 @@ await test("Every kind that rules a settlement out is one of the game's kinds of
   assert.deepEqual(
     kinds.filter((id) => sceneHoldsSettlement(id)).sort(),
     [
-      "arcane", "castle_hall", "city", "crowd", "forge", "harbour", "keep", "library", "market", "prison",
-      "tavern", "tavern_quiet", "temple", "town",
+      "alchemy_lab", "arcane", "arena", "castle_hall", "city", "crowd", "forge", "harbour", "keep", "kitchen",
+      "library", "market", "neon_city", "prison", "stable", "tavern", "tavern_quiet", "temple", "town", "workshop",
     ],
     "a new kind of place has to be put on one side: wild or underground (UNSETTLED_SCENES), or somewhere a settlement may stand",
   );

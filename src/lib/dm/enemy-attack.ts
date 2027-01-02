@@ -45,6 +45,7 @@ import { getSheetById } from "@/lib/db/sheets";
 import { d20Expression, rollExpression } from "@/lib/dice";
 import { synthesizeStats } from "@/lib/bestiary/synthesize";
 import type { EnemyAttack } from "@/lib/bestiary/statblock";
+import { weaponSound } from "@/lib/battlemap/blow-sound-logic";
 import { planAttackFx } from "@/lib/battlemap/fx-plan";
 import { acWithEffects } from "@/lib/dm/ac-effects";
 import { coverFor } from "@/lib/dm/attack-spatial";
@@ -1053,6 +1054,7 @@ function attackRoutine(
             crit: false,
             fumble: hitOutcome.crit === "nat1",
             ranged,
+            sound: weaponSound({ ranged, names: [attack.name] }),
             damageType: attack.type,
             visibility: hitRoll.visibility,
           }),
@@ -1284,6 +1286,7 @@ function attackRoutine(
           hit: true,
           crit,
           ranged,
+          sound: weaponSound({ ranged, names: [attack.name] }),
           damage: dealt,
           damageType: attack.type,
           visibility: hitRoll.visibility,

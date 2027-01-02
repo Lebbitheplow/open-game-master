@@ -121,7 +121,7 @@ function shippedCredits(): AmbienceLock {
     const credits: AmbienceLock = {};
     for (const [file, value] of Object.entries(shippedPins())) {
       if (parseTrackFile(file) && value && typeof value === "object") {
-        const { sha256: _bytes, ...credit } = value;
+        const { sha256: _bytes, tune: _tune, ...credit } = value;
         credits[file] = { ...credit, origin: "fetched" };
       }
     }
@@ -131,8 +131,9 @@ function shippedCredits(): AmbienceLock {
   }
 }
 
-export function shippedPins(): Record<string, TrackCredit & { sha256?: string }> {
-  return shippedSources as Record<string, TrackCredit & { sha256?: string }>;
+// `tune`: this recording is music, in a room whose others are not.
+export function shippedPins(): Record<string, TrackCredit & { sha256?: string; tune?: boolean }> {
+  return shippedSources as Record<string, TrackCredit & { sha256?: string; tune?: boolean }>;
 }
 
 // A file's bytes, hashed once per size and time it was written: readLock
@@ -189,8 +190,8 @@ function ownTags(file: string, credit: TrackCredit | undefined): { title: string
 export function carriesTune(track: Pick<InstalledTrack, "cueId" | "file">): boolean {
   const cue = cueById(track.cueId);
   if (cue?.layer !== "bed") return false;
-  if (cue.tune) return true;
   const pin = shippedPins()[track.file];
+  if (cue.tune || pin?.tune) return true;
   if (pin?.sha256) return fileSha256(track.file) !== pin.sha256;
   // The project's own scripts make and take only room tone for a bed
   // (scripts/lib/ambience-gate.mjs, ambience-prompts.mjs).

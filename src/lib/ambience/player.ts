@@ -139,6 +139,8 @@ function clamp(value: number): number {
 // scare on such a table would play nothing at all.
 const OLDER_PACK_STING: Record<string, string> = {
   spell_acid: "spell_dark",
+  gunshot: "hit_ranged",
+  energy_shot: "hit_ranged",
   spell_poison: "spell_dark",
   spell_psychic: "magic_cast",
   teleport: "magic_cast",
@@ -275,19 +277,24 @@ export class AmbiencePlayer {
   // together the second one is simply the one you hear. A few elements are
   // reused rather than one made per sound, because each stays registered
   // with the output router for as long as it exists.
-  sting(cueId: string) {
+  //
+  // A cue with several recordings plays another from one blow to the next.
+  // `at` is the moment the server gave the event, so every device in the room
+  // picks the same one.
+  sting(cueId: string, at = 0) {
     // An older pack can still play the cue this event used before the
     // specialised effects shipped. A missing manual effect stays silent.
     if (!this.tracks[cueId]?.length) {
       cueId = OLDER_PACK_STING[cueId] ?? cueId;
     }
-    const url = this.tracks[cueId]?.[0];
-    if (!url || !this.unlocked || this.levels.muted) {
+    const takes = this.tracks[cueId] ?? [];
+    if (!takes.length || !this.unlocked || this.levels.muted) {
       return;
     }
     const idle = (entry: { audio: AudioLike }) => entry.audio.paused || entry.audio.ended;
-    let sting = this.stings.find((entry) => entry.ready === url && idle(entry));
+    let sting = this.stings.find((entry) => takes.includes(entry.ready) && idle(entry));
     const primed = Boolean(sting);
+    const url = sting?.ready || takes[Math.abs(Math.trunc(at)) % takes.length];
     // Another sound leaves a primed element for its own sting while the
     // pool has room, and takes it only when it does not.
     sting ??= this.stings.find((entry) => !entry.ready && idle(entry));

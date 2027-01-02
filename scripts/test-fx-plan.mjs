@@ -20,6 +20,8 @@ const {
   planTeleportFx,
   redactFx,
 } = await import("../src/lib/battlemap/fx-plan.ts");
+const { weaponSound } = await import("../src/lib/battlemap/blow-sound-logic.ts");
+const { sceneStingIds } = await import("../src/lib/ambience/catalog.ts");
 const { damageTone, DAMAGE_PALETTE } = await import("../src/lib/battlemap/damage-palette.ts");
 const { STING_CUES } = await import("../src/lib/ambience/catalog.ts");
 const { tableFx } = await import("../src/lib/battlemap/tv-projection.ts");
@@ -76,6 +78,50 @@ test("melee and ranged hits pick their own sting and flag", () => {
   const ranged = planAttackFx({ from: A, to: B, hit: true, crit: false, damage: 5, ranged: true });
   assert.equal(ranged.ranged, true);
   assert.equal(ranged.sting, "hit_ranged");
+});
+
+// A pistol, a plasma rifle and a Fire Bolt all landed as an arrow.
+test("a gun goes off, an energy weapon discharges, and an attack spell sounds of its damage", () => {
+  const shot = { from: A, to: B, crit: false, ranged: true };
+  for (const hit of [true, false]) {
+    assert.equal(planAttackFx({ ...shot, hit, sound: "gun" }).sting, "gunshot");
+    assert.equal(planAttackFx({ ...shot, hit, sound: "energy" }).sting, "energy_shot");
+  }
+  assert.equal(planAttackFx({ ...shot, hit: true, crit: true, sound: "gun" }).sting, "gunshot");
+  assert.equal(planAttackFx({ ...shot, hit: true, sound: "spell", damageType: "fire" }).sting, "spell_fire");
+  for (const id of ["gunshot", "energy_shot"]) assert.ok(stingIds.has(id), id);
+});
+
+// Every id listed for the storyteller costs a local model window room, and
+// these would be heard twice. A spell outside a fight plays nothing by itself,
+// so its sounds stay on the list.
+test("the storyteller is offered a spell's sounds, and not the ones a weapon plays by itself", () => {
+  const offered = new Set(sceneStingIds());
+  const blow = { from: A, to: B, crit: false };
+  const weapon = [
+    planAttackFx({ ...blow, hit: true, ranged: false }),
+    planAttackFx({ ...blow, hit: true, ranged: true }),
+    planAttackFx({ ...blow, hit: false, ranged: false }),
+    planAttackFx({ ...blow, hit: true, crit: true, ranged: false }),
+  ].map((plan) => plan.sting);
+  assert.equal(new Set(weapon).size, 4);
+  assert.deepEqual(weapon.filter((id) => offered.has(id)), []);
+  for (const id of ["spell_fire", "spell_cold", "spell_acid", "magic_cast", "heal", "death", "teleport"]) assert.ok(offered.has(id), id);
+});
+
+test("a weapon is a gun by its row or its name, and a bow never is", () => {
+  const sound = (...names) => weaponSound({ ranged: true, names });
+  for (const name of ["Pistol", "Hunting Rifle", "Sawed-off Scattergun", "Hand Cannon", "Musket", "Service Revolver", "Twin Machine Guns", "SMG Burst"]) {
+    assert.equal(sound(name), "gun", name);
+  }
+  for (const name of ["Laser Rifle", "Plasma Cutter", "Railgun", "Arc Pistol", "Blasters"]) {
+    assert.equal(sound(name), "energy", name);
+  }
+  for (const name of ["Longbow", "Blowgun", "Pistol Crossbow", "Net Gun", "Rock", "Spine", "Gunnar's Spear"]) {
+    assert.equal(sound(name), undefined, name);
+  }
+  assert.equal(weaponSound({ ranged: true, firearm: true, names: ["Old Faithful"] }), "gun", "a named gun is known by its row");
+  assert.equal(weaponSound({ ranged: false, firearm: true, names: ["Pistol"] }), undefined, "a pistol whip is a blow");
 });
 
 test("a fire spell plans fire: ember tone, fire sting", () => {

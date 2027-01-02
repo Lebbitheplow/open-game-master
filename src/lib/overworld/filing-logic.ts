@@ -12,10 +12,10 @@ import { resolveParents } from "./places.ts";
 
 // Country that lies open: a land to cross, with room for whole places in it.
 // A camp, a ruin or a cave is a spot, and a spot may lie in open country.
-export const OPEN_COUNTRY_SCENES: readonly string[] = ["forest", "deep_forest", "enchanted_forest", "jungle", "swamp", "desert", "mountain", "volcano", "tundra", "plains", "coast", "river"];
+export const OPEN_COUNTRY_SCENES: readonly string[] = ["forest", "deep_forest", "enchanted_forest", "jungle", "swamp", "desert", "mountain", "volcano", "tundra", "plains", "wasteland", "coast", "river"];
 
 // The kinds that are a whole settlement, never a corner of the wild.
-const SETTLEMENT_SCENES: readonly string[] = ["town", "city", "harbour"];
+const SETTLEMENT_SCENES: readonly string[] = ["town", "city", "neon_city", "harbour"];
 
 // Of open country, the kinds that are as readily a strip at a town's edge: a
 // beach below the harbour, a ford by the mill.

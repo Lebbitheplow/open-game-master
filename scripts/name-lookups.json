@@ -1691,6 +1691,7 @@
     "lib/battlemap/scene.ts#partial": [["key",4,"door keys and terrain codes"],["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/battlemap/scene.ts#whole": [["key",3,"scene record kinds"]],
     "lib/battlemap/serialize.ts#partial": [["key",2,"terrain codes"]],
+    "lib/battlemap/blow-sound-logic.ts#partial": [["pattern",3,"fixed patterns over an attack's name for the sound it makes; reads no record's name"]],
     "lib/battlemap/skins.ts#fallback": [["key",1,"a board skin by id, else the first"]],
     "lib/battlemap/skins.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/battlemap/skins.ts#whole": [["key",1,"material ids"]],
