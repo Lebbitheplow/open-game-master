@@ -477,7 +477,7 @@ export default {
       check(/3 legendary/.test(chipWords) && /lair/.test(chipWords), `the chip says 3 legendary and the lair (${chipWords})`);
       await t.tap(chip);
       const cards = monsters.getByRole("group", { name: "Gynosphinx's cards" });
-      const legendary = (name) => cards.getByRole("button", { name: new RegExp(`^${name}, Legendary`) }).first();
+      const legendary = (name) => cards.getByRole("button", { name: new RegExp(`^${name}, (?:.*, )?Legendary`) }).first();
       await eventually(() => legendary("Teleport").isVisible(), { timeoutMs: 20_000, label: "the Teleport card" });
       check(/Costs 2\s+3\/3 left/.test(await legendary("Teleport").innerText()), `Teleport says its cost and what is left (${await legendary("Teleport").innerText()})`);
       check(/Costs 3\s+3\/3 left/.test(await legendary("Cast a Spell").innerText()), `Cast a Spell says its cost and what is left (${await legendary("Cast a Spell").innerText()})`);

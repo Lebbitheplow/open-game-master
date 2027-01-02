@@ -48,10 +48,14 @@ export function actionGlyph(steps: unknown): CardGlyph {
 
 // A feature with several actions can only have one chip. Use a shared
 // effect when they agree, or the neutral utility glyph for mixed effects.
-export function abilityIcon(kind: "feat" | "feature", name: string, actions?: unknown): IconRef {
-  if (!Array.isArray(actions) || !actions.length) return { kind, key: name };
+// An action nobody can read yet leaves the ability to its name, then to its
+// family's emblem.
+export function abilityIcon(kind: "feat" | "feature", name: string, actions?: unknown, family?: string): IconRef {
+  const named: IconRef = { kind, key: name, ...(family ? { family } : {}) };
+  if (!Array.isArray(actions) || !actions.length) return named;
   const glyphs = actions.map((action) => actionGlyph(action?.steps));
   const glyph = glyphs.every((g) => g === glyphs[0]) ? glyphs[0] : "utility";
+  if (glyph === "unknown") return named;
   return { kind: "glyph", key: glyphKey(glyph) };
 }
 
@@ -107,10 +111,11 @@ function abilityWords(card: HandCard, t: T): string {
 // Spells and workshop actions already carry the result of their own
 // mechanics. Never replace it with a name lookup or change a card's aim.
 export function withAbilityGlyph(card: HandCard, t: T): HandCard {
-  if (card.glyph) return card;
+  if (card.glyph && card.glyph !== "unknown") return card;
   const { kind, key } = card.icon;
   if (kind !== "feature" && kind !== "option" && kind !== "feat" && kind !== "spell") return card;
   const glyph = kind === "spell" ? listedSpellGlyph(key) : listedAbilityGlyph(key);
+  if (glyph === "unknown" && kind !== "spell" && card.icon.family) return { ...card, glyph: undefined };
   const words = card.targetWords ?? abilityWords(card, t);
   return { ...card, glyph, ...(words ? { targetWords: words } : {}) };
 }
