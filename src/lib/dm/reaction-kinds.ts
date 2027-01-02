@@ -66,6 +66,46 @@ export function spendsNoReaction(name: string): boolean {
   return isNamed(name, "lucky", "fortunate", "luck point", "luck points");
 }
 
+// The reactions whose trigger is the hit itself and not the damage it deals:
+// Shield "when you are hit by an attack", Uncanny Dodge "when an attacker that
+// you can see hits you with an attack", Deflect Missiles "when you are hit by a
+// ranged weapon attack". SRD 5.1, Reactions: "an instant response to a
+// trigger", so they are chosen once the hit is known and before its damage is
+// rolled (reaction-at-hit.ts). A reaction to the damage (Hellish Rebuke, Absorb
+// Elements, Stone's Endurance, Parry) waits for it.
+const AT_THE_HIT = ["shield", "uncanny dodge", "deflect missiles", "deflect missile", "defensive duelist", "protection", "warding maneuver", "cutting words"];
+
+// By name, a spell by the one it runs as. An authored reaction is asked by
+// what it does (atTheHitDoes). Read both through at-the-hit.ts hitAnswer.
+export function atTheHit(name: string): boolean {
+  return isNamed(name, ...AT_THE_HIT);
+}
+
+// Of those, the ones that act on the blow and not on the roll: chosen with the
+// rest, and worked out on the damage once it is rolled, before it lands.
+export function onTheBlow(name: string): boolean {
+  return isNamed(name, "uncanny dodge", "deflect missiles", "deflect missile");
+}
+
+// The authored reactions that act on the attack roll, or on whether it hit. A
+// "redirect" turns a blow with its damage, so it waits for it (the Cloud Rune,
+// which turns the hit before it, is asked by cloud-rune.ts).
+export function atTheHitDoes(does: ReactionDoes): boolean {
+  switch (does.kind) {
+    case "ac_vs_hit":
+    case "disadv_vs_hit":
+    case "reroll_hit":
+    case "force_miss":
+    case "chance_miss":
+    case "uncrit":
+    case "echo_takes_hit":
+    case "attack_penalty":
+      return true;
+    default:
+      return false;
+  }
+}
+
 // By the reaction's whole name (src/lib/srd/feature-names.ts): Shield of
 // Faith is no Shield.
 export function reactionTimingOf(name: string): ReactionTiming {

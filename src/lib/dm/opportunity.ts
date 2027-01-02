@@ -41,6 +41,8 @@ import { combatRiders } from "@/lib/srd/feature-effects";
 import { conditionBlocksReactions } from "@/lib/srd/condition-effects";
 import { critDamageExpression, ordinaryOfCritical } from "@/lib/dm/encounter-logic";
 
+import { heldCallTurn } from "@/lib/dm/held-call";
+import { reactionsAtHit } from "@/lib/dm/reaction-at-hit";
 import { openLastHit } from "@/lib/dm/last-hit";
 import {
   DODGING,
@@ -392,7 +394,38 @@ export function resolveOpportunityAttacks(
       );
       continue;
     }
-    const crit = (adjudicated.crit || context.autoCrit) && !wards.noCrit;
+    // The reactions to the hit, before its damage is rolled (reaction-at-hit.ts),
+    // where a GM's call walks the leaver: one their own player drags across the
+    // board has no call to stop, and the hit is answered after it lands.
+    const onCall = heldCallTurn();
+    const met = onCall
+      ? reactionsAtHit({
+          campaign,
+          turn: onCall,
+          encounter,
+          struck: sheet,
+          attacker: { kind: "enemy", id: enemy.id, name: enemy.displayName },
+          attack: attack.name,
+          used: actionUsed(attack),
+          note: "opportunity",
+          type: attack.type,
+          ranged: false,
+          flags: wards.flags,
+          roll: { outcome: hitOutcome, vsAc: targetAc, advantage, crit: (adjudicated.crit || context.autoCrit) && !wards.noCrit, critOnTwenty: !wards.noCrit && !context.autoCrit },
+          swing: 0,
+        })
+      : null;
+    const took = () => (met?.told ?? []).map((entry) => ` ${entry.by} used ${entry.reaction}: ${entry.outcome}.`).join("");
+    // As the reaction left them: Shield raised, a slot spent.
+    const struck = getSheetById(sheet.id) ?? sheet;
+    const acNow = met ? acWithEffects(campaign.id, struck, enemy) + cover : targetAc;
+    if (met && !met.hit) {
+      cards.set(notes.length, strikeCards([hitRoll.id]));
+      notes.push(`${shownName(encounter.id, enemy.id, enemy.displayName)} takes an opportunity attack as ${sheet.name} pulls away, and ${met.told.map((entry) => `${entry.by}'s ${entry.reaction}`).join(" and ")} turns it aside (${hitOutcome.total} to hit).`);
+      continue;
+    }
+    const crit = met ? met.crit : (adjudicated.crit || context.autoCrit) && !wards.noCrit;
+    const twenty = met?.log.roll ? met.log.roll.natural === 20 : adjudicated.crit;
 
     const rolledDamage = crit
       ? critDamageExpression(attack.damage, 0, {
@@ -431,10 +464,11 @@ export function resolveOpportunityAttacks(
     // ending at 0, the death engine, and the concentration save.
     const blow = blowByType(attack, damageOutcome, crit);
     const warded = opportunityBlow(encounter.id, enemy, sheet, wards, enfeebledBlow(enemy, attack, false, Math.max(sized.floor, blow.amount)));
-    const rolled = warded.amount;
+    // What a reaction to the hit takes off the blow before it lands.
+    const rolled = met ? met.landed({ amount: warded.amount, type: blow.type, parts: blow.parts ? scaledParts(blow.parts, warded.amount) : undefined }) : warded.amount;
     // The blow without its critical dice when the natural 20 alone made it one,
     // for a reaction that rolls the attack again (last-hit.ts plainOfReroll).
-    const plainRoll = adjudicated.crit && !context.autoCrit
+    const plainRoll = crit && twenty && !context.autoCrit
       ? ordinaryOfCritical(damageOutcome, damageEffect > 0 ? `${attack.damage}+${damageEffect}` : damageEffect < 0 ? `${attack.damage}-${-damageEffect}` : attack.damage, { multiplyNumeric: campaign.gameSettings.variantRules.criticalDamageMods })
       : null;
     const plainBlow = plainRoll ? blowByType(attack, plainRoll, false) : null;
@@ -445,7 +479,7 @@ export function resolveOpportunityAttacks(
       const hitSheetsById = new Map(hitSheets.map((entry) => [entry.id, entry]));
       const applied: Record<string, unknown> =
         rolled > 0
-          ? applyPcDamage(campaign, turn.id, sheet, {
+          ? applyPcDamage(campaign, turn.id, getSheetById(sheet.id) ?? struck, {
               amount: rolled,
               ...(blow.type ? { type: blow.type } : {}),
               ...(blow.parts ? { parts: scaledParts(blow.parts, rolled) } : {}),
@@ -463,7 +497,7 @@ export function resolveOpportunityAttacks(
       // miss takes it back (spell-retort.ts measureRetort).
       // An answer that would slay it waits on a reaction that could still
       // turn this swing into a miss (retort-wait.ts).
-      const waits = reactionCouldTurn(campaign.id, sheet, { total: hitOutcome.total, natural20: hitOutcome.crit === "nat20", vsAc: targetAc, melee: true, attackerId: enemy.id });
+      const waits = reactionCouldTurn(campaign.id, sheet, { total: met?.log.roll?.total ?? hitOutcome.total, natural20: twenty, vsAc: acNow, melee: true, attackerId: enemy.id, asked: met?.log.asked });
       const psychicBack = measureRetort(enemy.id, () => (rolled > 0 ? thoughtShieldBack(campaign, turn, sheet, enemy.id, { amount: rolled, type: blow.type, parts: blow.parts ? scaledParts(blow.parts, rolled) : undefined, flags: magical ? { magical: true } : {} }, hitSheets, hitSheetsById, waits) : {}), (back) => (back.thoughtShield && !back.waiting ? ["Thought Shield"] : []));
       const unridden = getSheetById(sheet.id);
       const grips = attack.onHit?.swallow ? gripsHeldBy(campaign.id, sheet.id) : null;
@@ -482,8 +516,8 @@ export function resolveOpportunityAttacks(
       : null;
     const normalBlow = normalRoll ? blowByType(attack, normalRoll, false) : null;
     const normalRaw = normalBlow ? enfeebledBlow(enemy, attack, false, Math.max(0, normalBlow.amount)) : 0;
-    const normal = normalBlow ? { raw: normalRaw, type: normalBlow.type ?? "", ...(normalBlow.parts ? { parts: scaledParts(normalBlow.parts, normalRaw) } : {}), from: rolled } : undefined;
-    hitLog.swing(hitOutcome, targetAc, { hit: true, crit, raw: rolled, advantage, ...(blow.type ? { type: blow.type } : {}), ...(blow.parts ? { parts: scaledParts(blow.parts, rolled) } : {}), ...(plain ? { plain } : {}), ...(normal ? { normal } : {}), flags: wards.flags });
+    const normal = normalBlow ? { raw: normalRaw, type: normalBlow.type ?? "", ...(normalBlow.parts ? { parts: scaledParts(normalBlow.parts, normalRaw) } : {}), from: warded.amount } : undefined;
+    hitLog.swing(hitOutcome, acNow, { hit: true, crit, raw: rolled, advantage, ...(blow.type ? { type: blow.type } : {}), ...(blow.parts ? { parts: scaledParts(blow.parts, rolled) } : {}), ...(plain ? { plain } : {}), ...(normal ? { normal } : {}), flags: wards.flags, ...(met ? { met: met.log } : {}) });
     hitLog.retort(joinRetorts(psychicBack.retort, answered.retort));
     hitLog.laid(laid);
     hitLog.waiting([...(psychicBack.result.waiting ? [psychicBack.result.waiting] : []), ...answered.result.waiting]);
@@ -505,7 +539,7 @@ export function resolveOpportunityAttacks(
     notes.push(
       `${shownName(encounter.id, enemy.id, enemy.displayName)} takes an opportunity attack as ${sheet.name} pulls away: ${
         crit ? "a critical hit for " : "hit for "
-      }${rolled} damage${byType}.${riderNote}${answers.length ? ` ${answers.join(" ")}` : ""}`,
+      }${rolled} damage${byType}.${took()}${riderNote}${answers.length ? ` ${answers.join(" ")}` : ""}`,
     );
     if (downed) {
       break;

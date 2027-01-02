@@ -323,6 +323,14 @@ export function settleHits(
   if (!sheet) {
     return { given: 0, hp: "", notes };
   }
+  // A hit whose damage has not landed (reaction-at-hit.ts): the swing is
+  // corrected, and there is nothing of it to give back.
+  if (answers.every((answer) => answer.record.undecided)) {
+    for (const { record, corrected } of answers) {
+      writeLastHit(campaign.id, { ...record, swings: corrected, answered: [...record.answered, label] });
+    }
+    return { given: 0, hp: `${sheet.currentHp}/${effectiveMaxHp(sheet)}`, notes };
+  }
   const chain = chainFrom(campaign.id, answers);
   const correctedOf = new Map(answers.map((answer) => [hitIdOf(answer.record), answer.corrected]));
   const swingsOf = (record: LastHit) => correctedOf.get(hitIdOf(record)) ?? record.swings;
