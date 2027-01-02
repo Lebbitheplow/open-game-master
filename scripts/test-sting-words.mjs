@@ -32,6 +32,14 @@ test("an id still plays its own sound, as a fight's optionalStings name them", (
   assert.equal(heard("turn"), null);
 });
 
+// A startling sound sent with a picture makes it a pop scare (scare.ts), so
+// every one has to stay within reach of plain words.
+test("the sounds a scare lands with are found in words", () => {
+  const startling = (ask) => cueById(heard(ask))?.startle === true;
+  const asks = ["jump scare", "sudden scream", "a piercing scream right in the ear", "shrieking violins", "violin shriek", "orchestral stab", "startling sting", "monster screech", "inhuman shriek", "ghostly wail", "a guttural snarl", "sudden roar", "dragon roar"];
+  assert.deepEqual(asks.filter((ask) => !startling(ask)), []);
+});
+
 test("a sound is found however it is worded", () => {
   check({
     bell: ["bell", "a bell tolls", "the distant toll of a temple bell", "church bells ringing", "alarm bells"],

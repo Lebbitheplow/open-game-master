@@ -87,7 +87,10 @@ export const CROSSFADE_MS = 1500;
 // How far the room drops while the DM's narration is being read aloud. Not
 // silence: the room should still be there behind the voice.
 export const DUCK = 0.3;
-const STING_POOL = 3;
+// Three sounds can start together (sting-queue-logic.ts), and the fourth is
+// for a longer one they land on, such as a scare's scream, which they would
+// otherwise cut off.
+const STING_POOL = 4;
 
 type Sting = { audio: AudioLike; gain: number; ready: string; starting: Promise<void> | null };
 

@@ -531,6 +531,15 @@ await (async () => {
   passed += 1;
 })();
 
+test("three sounds on top of a scare's scream do not cut it off", () => {
+  const { player, fake } = makePlayer();
+  player.setUnlocked(true);
+  player.setTracks({ scream: ["scream.opus"], drink: ["drink.opus"], heal: ["heal.opus"], coin: ["coin.opus"] });
+  player.prime("scream");
+  for (const cue of ["scream", "drink", "heal", "coin"]) player.sting(cue);
+  assert.deepEqual(fake.made.map((audio) => audio.src), ["scream.opus", "drink.opus", "heal.opus", "coin.opus"]);
+});
+
 // The neon city has a street in the rain and two pieces of music.
 test("a shipped recording marked as music counts as a tune, and its neighbours do not", () => {
   assert.deepEqual(["neon_city.opus", "neon_city-2.opus", "neon_city-3.opus"].map((file) => carriesTune({ cueId: "neon_city", file })), [false, true, true]);
@@ -541,11 +550,13 @@ test("a library installed before the creature calls still answers a scare", () =
   player.setUnlocked(true);
   player.setLevels({ master: 1, bed: 1, music: 1, muted: false, ducked: false });
   player.setTracks({ roar: ["roar.opus"], scream_close: ["close.opus"], scream: ["scream.opus"] });
-  for (const cue of ["beast_roar", "dragon_roar", "monster_snarl", "monster_screech", "horror_sting", "banshee_wail"]) {
+  const older = { beast_roar: "roar", dragon_roar: "roar", monster_snarl: "roar", monster_screech: "roar", horror_sting: "close", banshee_wail: "scream" };
+  for (const [cue, file] of Object.entries(older)) {
     assert.equal(cueById(cue)?.startle, true, `${cue} is offered to the scare reader`);
     player.sting(cue);
+    fake.made.forEach((audio) => (audio.heard = [...(audio.heard ?? []), audio.src]));
+    assert.ok(fake.made.some((audio) => audio.heard.includes(`${file}.opus`)), cue);
   }
-  assert.deepEqual(fake.made.map((audio) => audio.src).sort(), ["close.opus", "roar.opus", "scream.opus"]);
 });
 
 await (async () => {
@@ -762,22 +773,19 @@ await (async () => {
   player.setTracks({ thunder: ["/ambience/thunder.ogg"] });
   player.setLevels({ master: 1, bed: 1, music: 1, muted: false, ducked: false });
   player.setUnlocked(true);
-  player.sting("thunder");
-  player.sting("thunder");
-  player.sting("thunder");
-  player.sting("thunder");
+  for (let n = 0; n < 5; n += 1) player.sting("thunder");
   await flush();
-  assert.equal(fake.made.length, 3, "stings share a pool of three elements");
+  assert.equal(fake.made.length, 4, "stings share a pool of four elements");
   player.setLevels({ muted: true });
   assert.ok(fake.made.every((audio) => audio.volume === 0), "mute silences stings already playing");
   player.sting("thunder");
-  assert.equal(fake.made.length, 3, "a muted listener hears no sting");
+  assert.equal(fake.made.length, 4, "a muted listener hears no sting");
   player.setLevels({ muted: false, master: 0.25 });
   assert.ok(fake.made.every((audio) => audio.volume === 0.25 * cueById("thunder").gain), "active stings follow the master slider");
   player.setLevels({ master: 0 });
   assert.ok(fake.made.every((audio) => audio.volume === 0), "zero master volume silences active stings");
   player.dispose();
-  assert.equal(fake.released.length, 3);
+  assert.equal(fake.released.length, 4);
   passed += 1;
 })();
 

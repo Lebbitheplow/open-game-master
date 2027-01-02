@@ -46,6 +46,16 @@ test("a chime by a wrong clock silences nothing, and is not silenced", () => {
   assert.deepEqual(cues(dueStings(withSting(queue({ cue: "bell", at: T }), { cue: "turn", at: T - 3_600_000, own: true }), heard)), ["turn"]);
 });
 
+// The scream is a pop scare's: it starts with the picture or it scares nobody.
+test("a scare's scream starts on its moment, whatever else lands with it", () => {
+  const crowd = ["drink", "heal", "coin", "thud"].map((cue) => ({ cue, at: T }));
+  for (const order of [[...crowd, { cue: "scream_close", at: T, own: true }], [{ cue: "scream_close", at: T, own: true }, ...crowd]]) {
+    const due = dueStings(queue(...order), START);
+    assert.deepEqual(cues(due), ["scream_close", "coin", "thud"]);
+    assert.equal(due.play[0].wait, 0);
+  }
+});
+
 test("the queue stays short however long the table plays", () => {
   let kept = [];
   for (let n = 0; n < 100; n += 1) kept = withSting(kept, { cue: "bell", at: T + n });
