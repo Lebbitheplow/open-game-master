@@ -1373,6 +1373,10 @@ function travelStretch(
   if (!("error" in moved) && moved.deathSaves.length) {
     weatherOutcome.deathSaves = moved.deathSaves;
   }
+  // A charm that ran out on the road (mind-hold.ts).
+  if (!("error" in moved) && moved.mindsFreed.length) {
+    weatherOutcome.spellsEnded = moved.mindsFreed;
+  }
 
   // The pace holds until the party stops: check_notice reads it (a fast
   // pace is -5 to passive Perception) until a rest or pass_time ends the

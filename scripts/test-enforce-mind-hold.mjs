@@ -105,6 +105,15 @@ await test("The hour ends it, and not a minute before: he knows who charmed him 
   assert.equal(line(world), "knows Fen Oakapple used Charm Person on them");
 });
 
+await test("It runs out on the road as well, and the journey's answer says so.", async () => {
+  const { world, fen } = await scene(PEEN);
+  await charm(world, fen);
+  const road = await world.invoke("travel", { hours: 2 });
+  assert.equal(road.ok, true, road.error);
+  assert.match(road.result.spellsEnded[0], /no longer holds Aldous Peen/);
+  assert.equal(line(world), "knows Fen Oakapple used Charm Person on them");
+});
+
 await test("Harm ends it at once.", async () => {
   const { world, fen } = await scene(PEEN);
   await charm(world, fen);
