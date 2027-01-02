@@ -38,6 +38,7 @@ await test("The party, those it leads and a list of names are a group, in any ta
 });
 
 const world = await openWorld();
+const GUARD = world.hasPack ? 11 : 9;
 const vesper = world.addHero({ name: "Vesper Ilmarin", class: "rogue", level: 3, abilities: { dex: 18 } });
 const hedda = world.addHero({ name: "Hedda Karrow", class: "fighter", level: 3, abilities: { dex: 10 } });
 const fen = world.addHero({ name: "Fen Oakapple", class: "ranger", level: 3, abilities: { dex: 10 } });
@@ -53,7 +54,7 @@ async function ai(args, { said = "I go.", conversation = [] } = {}) {
 
 await test("The rogue's Stealth for everyone is rolled by everyone, against one roll of the guard's, and half of them is enough.", async () => {
   const before = rolls().length;
-  // The guard 9 (+2), then Vesper, Hedda, Fen.
+  // The guard 9 (+2 from the content pack, nothing without it), then Vesper, Hedda, Fen.
   world.dice(9, 15, 2, 12);
   const out = await ai({ againstMonster: "Guard", reason: "Crossing the lane unseen by the squad" }, { said: "I lead us round the back in the shadows." });
   world.clearDice();
@@ -61,8 +62,8 @@ await test("The rogue's Stealth for everyone is rolled by everyone, against one 
   assert.deepEqual(out.results.map((entry) => entry.name), ["Vesper Ilmarin", "Hedda Karrow", "Fen Oakapple"]);
   assert.equal(out.passed, true, JSON.stringify(out));
   assert.equal(out.successes, 2);
-  assert.equal(out.dc, 11, "the guard's own total: a tie leaves them hidden");
-  assert.match(out.contest, /Guard rolled Perception 11; a tie goes to the character/);
+  assert.equal(out.dc, GUARD, "the guard's own total: a tie leaves them hidden");
+  assert.ok(out.contest.includes(`Guard rolled Perception ${GUARD}; a tie goes to the character`), out.contest);
   assert.match(out.groupNote, /sneak together/);
   assert.equal(rolls().length - before, 4, "one roll for the guard and one for each of them");
 });

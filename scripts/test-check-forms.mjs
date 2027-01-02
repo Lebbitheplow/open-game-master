@@ -104,7 +104,8 @@ await test("A contest named by an enemy's id with no fight running is against wh
   world.dice(9, 15);
   const named = await ai("request_roll", { kind: "skill_check", characterId: hedda.id, skill: "stealth", againstEnemyId: "Guard", reason: "Hedda edges past" });
   world.clearDice();
-  assert.match(named.contest, /^Guard rolled Perception 11/, JSON.stringify(named));
+  // +2 from the content pack's Guard, nothing from the built-in one.
+  assert.ok(named.contest.startsWith(`Guard rolled Perception ${world.hasPack ? 11 : 9}`), JSON.stringify(named));
   const nobody = await ai("request_roll", { kind: "skill_check", characterId: hedda.id, skill: "stealth", againstEnemyId: "the night-walker", reason: "Hedda edges past again" });
   assert.equal(nobody.ok, true, nobody.error);
   assert.match(nobody.againstNote, /Nobody known is called/);
