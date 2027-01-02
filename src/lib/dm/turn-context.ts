@@ -19,6 +19,7 @@ import { collectExchanges } from "@/lib/dm/engine-boundary";
 import { REPEAT_LOOKBACK } from "@/lib/dm/narration-tidy-logic";
 import { companionQuestionOnly } from "@/lib/dm/dialogue-turn-logic";
 import type { TurnCall } from "@/lib/dm/intent-logic";
+import { cardAlone } from "@/lib/dm/typed-words-logic";
 import { elsewhereBySheet } from "@/lib/dm/party-split";
 import { MUTATION_TOOL_NAMES } from "@/lib/dm/mutations";
 import { playerLinesSinceDm } from "@/lib/dm/player-lines";
@@ -91,13 +92,14 @@ export function turnCalls(conversation: DmTurn["conversation"], pending: readonl
 
 // What each character's player wrote in character this turn, before it
 // began, under the character's name, and whether it was said aloud
-// (left-out-logic.ts). Table talk is no move, and a card is the engine's to
-// answer.
+// (left-out-logic.ts). Table talk is no move, and a card played alone is the
+// engine's to answer; the words typed beside an attached card are a move
+// (typed-words-logic.ts).
 export function turnLines(context: TurnContext, turn: DmTurn): TurnLine[] {
   const began = Date.parse(turn.createdAt);
   return playerLinesSinceDm(context.campaign.id).flatMap((message) => {
     const sheet = message.characterId ? context.sheetsById.get(message.characterId) : undefined;
-    return sheet && !message.intent && !isOocAnswer(message.content) && Date.parse(message.createdAt) <= began
+    return sheet && !cardAlone(message.intent) && !isOocAnswer(message.content) && Date.parse(message.createdAt) <= began
       ? [{ name: sheet.name, content: message.content, spoken: saidAloud(message.content) }]
       : [];
   });

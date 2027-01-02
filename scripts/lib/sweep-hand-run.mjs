@@ -20,7 +20,12 @@
 //       holder's own "(you)" chip on an ally card, a foe that cannot be seen);
 //   P6  the hit-odds preview carries the advantage the roll got;
 //   P7  what the engine takes from this character has a card (a counter with
-//       uses left, an authored spend).
+//       uses left, an authored spend);
+//   P8  a card the folded hand keeps outside a fight (discussion 1762,
+//       src/lib/battlemap/hand-out-of-fight-logic.ts) is one the actions
+//       route lets ride with a message: its intent with `attached` parses,
+//       and the route's own gate (typed-words-logic.ts attachedCardProblem)
+//       finds nothing against it. Asked of the fresh state alone.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { suite } from "./enforce-harness.mjs";
@@ -269,6 +274,19 @@ export async function walkBuilds(group, builds, { states = STATES, baseline = nu
   const rig = await handRig();
   const { heldAuthored, gateHolds } = await rig.src("lib/srd/authored-effects.ts");
   const { resourceDef } = await rig.src("lib/srd/class-resources.ts");
+  const { leftOut } = await rig.src("lib/battlemap/hand-out-of-fight-logic.ts");
+  const { attachedCardProblem } = await rig.src("lib/dm/typed-words-logic.ts");
+  const { intentBody } = await rig.src("lib/battlemap/hand-play.ts");
+  const { messageIntentSchema } = await rig.src("lib/dm/intent-logic.ts");
+  // P8: the screen's filter and the server's gate agree on a kept card.
+  const rides = (card, heroId) => {
+    const aim = card.target === "ally" || card.target === "self" ? { id: heroId, name: "the holder", kind: "self" } : null;
+    const intent = { ...intentBody(card, aim, [], {}), attached: "The card's own sentence." };
+    const parsed = messageIntentSchema.safeParse(intent);
+    if (!parsed.success) return { prop: "P8", ok: false, msg: `the folded hand keeps it, and its intent does not parse: ${short(parsed.error.message)}` };
+    const problem = attachedCardProblem(intent, { kind: "do", inFight: false });
+    return problem ? { prop: "P8", ok: false, msg: `the folded hand keeps it, and the route refuses it beside a message (${problem})` } : { prop: "P8", ok: true };
+  };
   const rows = [];
   const started = Date.now();
   const classId = group;
@@ -304,6 +322,7 @@ export async function walkBuilds(group, builds, { states = STATES, baseline = nu
         const attackCard = dealt.cards.find((card) => card.intent.card === "attack" && !card.intent.offHand && !card.disabled && card.melee && card.cost === "action");
         for (const card of dealt.cards) {
           if (!added(state, card)) continue;
+          if (state === "fresh" && leftOut(card) === null) push(state, card, "", rides(card, table.hero.id));
           if (card.intent.card === "rider") {
             // A rider goes with a swing: the first open melee attack card.
             if (!attackCard) {

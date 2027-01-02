@@ -51,6 +51,7 @@ import { PACT_REVEAL_PREFIX } from "@/lib/dm/pact-logic";
 import { translateHaltedReason } from "@/lib/halted-reason-logic";
 import { kitButtonClass } from "@/app/campaigns/[campaignId]/PanelKit";
 import { CardReturnedNote } from "@/app/campaigns/[campaignId]/CardReturnedNote";
+import { cardAlone } from "@/lib/dm/typed-words-logic";
 import { variantUrl } from "@/lib/image-variant-url";
 import { TranslationNote, useShownWords } from "@/app/campaigns/[campaignId]/translated-words";
 
@@ -528,7 +529,19 @@ export function translateSystemNote(t: T, raw: string, calendar?: CalendarDefini
 // the player typed stay theirs.
 export function playerLineWords(t: T, locale: Locale, message: Pick<CampaignMessage, "content" | "intent">): string {
   if (message.content.startsWith("(ooc)")) return message.content;
-  return playedSentenceWords(t, locale, message.content, message.intent) ?? translatePlayerAction(t, locale, message.content);
+  // Beside an attached card the words are the player's own (typed-words-logic.ts).
+  return playedSentenceWords(t, locale, message.content, cardAlone(message.intent)) ?? translatePlayerAction(t, locale, message.content);
+}
+
+// The card that went with a player's typed words (discussion 1762): its own
+// sentence, in the reader's language, shown under the words. Null for a
+// line with no card beside it.
+export function attachedCardWords(t: T, locale: Locale, message: Pick<CampaignMessage, "intent">): string | null {
+  const intent = message.intent;
+  const sentence = intent?.attached;
+  if (!intent || !sentence) return null;
+  const card = { ...intent, attached: undefined };
+  return playedSentenceWords(t, locale, sentence, card) ?? translatePlayerAction(t, locale, sentence);
 }
 
 // Translates engine-bound English sentences emitted by `composeSentence` at
@@ -745,6 +758,7 @@ export function PlayerMessage({
   // The table's own words are put into the reader's language by rule
   // (playerLineWords); a line the server already translated is shown as it is.
   const body = ooc || !shown.isTable ? shown.text : playerLineWords(t, locale, message);
+  const cardLine = attachedCardWords(t, locale, message);
   const sheet: TranscriptSheet | undefined = message.characterId
     ? sheetsById.get(message.characterId)
     : message.userId
@@ -815,6 +829,11 @@ export function PlayerMessage({
         </p>
         <div className={cn("session-bubble", ooc && "session-bubble-ooc")}>
           <p className="whitespace-pre-wrap text-pretty">{body}</p>
+          {cardLine ? (
+            <p data-attached-line className="mt-1.5 border-t border-current/15 pt-1.5 text-xs opacity-80">
+              {t("Card: {sentence}", { sentence: cardLine })}
+            </p>
+          ) : null}
         </div>
         <TranslationNote message={message} shown={shown} className="justify-end" />
         {message.cardReturned ? <CardReturnedNote message={message} mine={mine} name={sheet?.name ?? t("the player")} /> : null}

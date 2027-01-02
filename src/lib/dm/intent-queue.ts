@@ -8,7 +8,8 @@
 // after the last DM passage that answered the party. A beat is a DM passage
 // that records play rather than answering it, so it answers nothing. A card
 // the GM resolved as played (issue 685, src/lib/dm/resolve-card.ts) is
-// answered too.
+// answered too, unless it rode with typed words (discussion 1762): the card
+// is resolved and the words wait on, so the row stays until the GM narrates.
 //
 // Pure, for scripts/test-intent-queue.mjs.
 
@@ -26,7 +27,9 @@ type MessageLike = {
   cardResolvedAt?: string;
   // A line said out of turn in a fight (fight-aside-logic.ts) is nothing to
   // adjudicate: it never joins the GM's list.
-  intent?: { aside?: boolean } | null;
+  // The words typed beside an attached card (discussion 1762) still wait
+  // once the card is resolved: only the GM's narration answers them.
+  intent?: { aside?: boolean; attached?: string } | null;
 };
 
 export function queuedIntents(messages: MessageLike[], beatMessageIds: Iterable<string>): QueuedIntent[] {
@@ -41,7 +44,7 @@ export function queuedIntents(messages: MessageLike[], beatMessageIds: Iterable<
       (message) =>
         message.authorType === "player" &&
         message.seq > answered &&
-        !message.cardResolvedAt &&
+        (!message.cardResolvedAt || Boolean(message.intent?.attached)) &&
         !message.intent?.aside &&
         !message.content.startsWith("(ooc) "),
     )

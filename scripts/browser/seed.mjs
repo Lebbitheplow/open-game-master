@@ -3902,6 +3902,42 @@ const noticeTables = {};
   }
 }
 
+// The folded hand outside a fight (scenario out-of-fight-hand, discussion
+// 1762): a quiet table a person runs (the player's seat), no fight on, with
+// the lead's cleric holding Guidance and Cure Wounds beside cantrips that
+// stay out of the folded hand. One per viewport: each run posts its lines.
+const ATTACH_TITLE = "Quiet Study";
+const attachTables = {};
+for (const viewport of ["desktop", "phone"]) {
+  const table = campaigns.createCampaign(player.id, {
+    title: `${ATTACH_TITLE} (${viewport})`,
+    description: "A study, a desk, and nobody to fight.",
+    theme: "high-fantasy",
+    maxPlayers: 6,
+    startingLevel: 3,
+    difficulty: "normal",
+    gameSettings: { ttsEnabled: false, dmMode: "human" },
+  });
+  const seated = campaigns.joinByInviteCode(world.owner.id, campaigns.getCampaignById(table.id).inviteCode);
+  if ("error" in seated) {
+    throw new Error(`could not seat the lead at the quiet study: ${seated.error}`);
+  }
+  campaigns.setCampaignStatus(table.id, "active");
+  const hero = sheets.createSheet(
+    table.id,
+    world.owner.id,
+    3,
+    heroInput({
+      name: "Sister Wren",
+      class: "cleric",
+      level: 3,
+      equipment: [{ name: "Mace", qty: 1, equipped: true }],
+      spellcasting: { ability: "wis", slots: { 1: { max: 4, used: 0 }, 2: { max: 2, used: 0 } }, cantrips: ["Guidance", "Sacred Flame"], prepared: ["Cure Wounds", "Guiding Bolt"], known: [] },
+    }),
+  );
+  attachTables[viewport] = { id: table.id, hero: hero.id };
+}
+
 // Suggest (scenario suggest, issue 1410): a fight at a table a person runs
 // (the player's seat) with the lead's fighter up and a goblin beside them,
 // and a quiet table the AI narrates with the lead's rogue in a tavern, one
@@ -8019,6 +8055,7 @@ const ids = {
   paidMoveTables,
   speciesSpells,
   noticeTables,
+  attachTables,
   suggestTables,
   wieldTables,
   guessTables,

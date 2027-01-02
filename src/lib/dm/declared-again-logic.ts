@@ -8,10 +8,11 @@
 // the reply before it did not carry the declaration out. Pure.
 
 import { textKey, words } from "../language/text-logic.ts";
+import { cardAlone } from "./typed-words-logic.ts";
 import { spokenWords } from "./conversation-logic.ts";
 import { isNarration } from "./ooc-question.ts";
 
-export type DeclaredMessage = { authorType: string; content: string; characterId?: string | null; intent?: unknown };
+export type DeclaredMessage = { authorType: string; content: string; characterId?: string | null; intent?: { attached?: string } | null };
 
 export type DeclaredAgain = { name: string; line: string };
 
@@ -52,9 +53,10 @@ export function sameDeclaration(a: string, b: string): boolean {
 
 // What a line has to be to count: a deed in the player's own words. Words said
 // aloud and questions belong to the talk (conversation-logic.ts), a card from
-// the Hand is resolved by its tool, and table talk declares nothing.
+// the Hand is resolved by its tool (the words typed beside an attached one
+// are a deed all the same), and table talk declares nothing.
 function declares(message: DeclaredMessage): boolean {
-  return message.authorType === "player" && Boolean(message.characterId) && !message.intent && !message.content.startsWith("(ooc)") && !spokenWords(message.content);
+  return message.authorType === "player" && Boolean(message.characterId) && !cardAlone(message.intent) && !message.content.startsWith("(ooc)") && !spokenWords(message.content);
 }
 
 // The characters whose players declared, since the last narration, what their

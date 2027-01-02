@@ -65,6 +65,8 @@ import type { TourEnd } from "@/lib/tours/account-logic";
 import { DM_TOUR, DM_TOUR_ID, FIRST_TURN_TOUR, PLAYER_TOUR, PLAYER_TOUR_ID } from "@/lib/tours/table";
 import { finishTour, useTourFinished } from "@/lib/tours/tour-store";
 import { Composer, type InputKind } from "@/app/campaigns/[campaignId]/Composer";
+import { waitLine } from "@/app/campaigns/[campaignId]/OutOfFightHand";
+import { attachWait, attachedPost, numberLeft, type AttachedCard } from "@/lib/battlemap/hand-out-of-fight-logic";
 import { composerGate } from "@/app/campaigns/[campaignId]/composerGate";
 import { ASIDE_MAX_CHARS } from "@/lib/dm/fight-aside-logic";
 import { DiceOverlay, type OverlayRoll } from "@/app/campaigns/[campaignId]/DiceOverlay";
@@ -354,6 +356,10 @@ export function SessionView({
   const [askOpen, setAskOpen] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  // The card picked from the folded hand to go with the next message
+  // (discussion 1762, OutOfFightHand.tsx), kept with the hero it was picked
+  // for: it is nobody else's, and a fight puts it away.
+  const [attachedCard, setAttachedCard] = useState<(AttachedCard & { forId: string }) | null>(null);
   // A pin or a fact saves into a panel that may be closed: a few seconds'
   // word above the composer says it took.
   const [confirmation, setConfirmation] = useState<{ glyph: string; text: string; at: number } | null>(null);
@@ -1022,13 +1028,41 @@ export function SessionView({
     });
   }, [campaignId, floor]);
 
+  const attached = attachedCard && !state.encounter && attachedCard.forId === actingSheet?.id ? attachedCard : null;
+  const attachCard = useCallback(
+    (next: AttachedCard | null) => {
+      setAttachedCard(next && actingSheet ? { ...next, forId: actingSheet.id } : null);
+      // A card goes with Do: picking one says so.
+      if (next) setKind("do");
+      setError("");
+    },
+    [actingSheet],
+  );
+
   const submit = useCallback(
     async (event: FormEvent) => {
       event.preventDefault();
       const content = input.trim();
+      // The card by the box rides with an action of the hero it was picked
+      // for; a direction, a narration and a typed reaction carry none.
+      const card = attached && kind !== "narrate" && kind !== "lead" && !speakingAs ? attached : null;
       // Over the mode's limit the box says so and keeps the draft (issue 207).
-      if (!content || sending || gate.inputBlocked || silenced || textLength(content) > lineLimit) {
+      // A card may go on its own, with no words beside it.
+      if ((!content && !card) || sending || gate.inputBlocked || silenced || textLength(content) > lineLimit) {
         return;
+      }
+      if (card) {
+        // Said here as the server would say it, before anything is sent.
+        if (kind !== "do") {
+          setError(t("A card goes with an action: send it with Do, or take the card off first."));
+          return;
+        }
+        const left = actingSheet ? numberLeft(card.card, actingSheet) : null;
+        const wait = attachWait(card, left);
+        if (wait) {
+          setError(waitLine(t, wait, left));
+          return;
+        }
       }
       setSending(true);
       setError("");
@@ -1046,7 +1080,9 @@ export function SessionView({
                 : ["lead-note", { content }]
               : kind === "do" && speakingAs
                 ? ["actions", { content, kind, characterId: speakingAs.id, reaction: true }]
-                : ["actions", { content, kind, characterId: (kind === "ooc" ? mySheet : actingSheet)?.id }];
+                : card
+                  ? ["actions", { ...attachedPost(card, content), kind, characterId: actingSheet?.id }]
+                  : ["actions", { content, kind, characterId: (kind === "ooc" ? mySheet : actingSheet)?.id }];
         const send = (extra: Record<string, unknown> = {}) =>
           fetch(`/api/campaigns/${campaignId}/${route}`, {
             method: "POST",
@@ -1075,6 +1111,8 @@ export function SessionView({
           }
         }
         setInput("");
+        // The card went with it: the box holds none until another is picked.
+        if (card) setAttachedCard(null);
         // One line for the hero answering a hit: the box speaks for the hero
         // whose turn it is again, and that hero's reaction waits on the GM.
         if (kind === "do" && speakingAs) markReactionSent(speakingAs.id);
@@ -1085,7 +1123,7 @@ export function SessionView({
         setSending(false);
       }
     },
-    [campaignId, input, sending, gate.inputBlocked, silenced, kind, leadPrivate, lineLimit, speaker, mySheet, actingSheet, speakingAs, setReactAs, markReactionSent, t],
+    [campaignId, input, sending, gate.inputBlocked, silenced, kind, leadPrivate, lineLimit, speaker, mySheet, actingSheet, speakingAs, setReactAs, markReactionSent, attached, t],
   );
 
   const clearChatTarget = useCallback(() => setChatTarget(null), []);
@@ -1802,6 +1840,9 @@ export function SessionView({
                     onCaptureStory={openStoryCapture}
                     onSnoozeStory={snoozeStory}
                     onSubmit={submit}
+                    attached={attached}
+                    onAttach={attachCard}
+                    attachSheet={actingSheet ?? undefined}
                     speakingAs={reactAsPicker}
                     playAs={playAsPicker}
                     reactionsSent={reactionsSent}

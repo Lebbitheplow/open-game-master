@@ -43,6 +43,16 @@ export const messageIntentSchema = z.object({
   targetName: text(120).optional(),
   targetKind: z.enum(["enemy", "ally", "self"]).optional(),
   riders: z.array(text(80)).max(6).optional(),
+  // A card that rides with a message the player typed, outside a fight
+  // (discussion 1762): the card's own sentence, as the Hand wrote it. The
+  // message's content is then the player's words, which every reader of
+  // them asks for through src/lib/dm/typed-words-logic.ts. Absent on a card
+  // played alone, whose content is that sentence.
+  attached: text(400).optional(),
+  // How much a card spent by amount takes from its pool (Lay on Hands' hit
+  // points), use_resource's `amount`. Only a card attached to a message
+  // carries one: in a fight the player finishes that sentence in the box.
+  amount: z.number().int().min(1).max(999).optional(),
   // A line said out of turn in a fight (fight-aside-logic.ts): set by the
   // actions route only, never read from a client's card.
   aside: z.literal(true).optional(),
@@ -356,7 +366,8 @@ export function directCardCall(intent: MessageIntent, characterId: string, conte
     }
     case "feature": {
       // A feature spent by amount (Lay on Hands) is finished in the composer
-      // and posts no card, so a card here carries every choice.
+      // in a fight and posts no card; attached to a message outside one, its
+      // card carries the amount. Either way a card here carries every choice.
       // Arcane Abeyance's card names the spell for the bead: the casting that
       // fills it is use_spell_slot's, so the cast guard prices it as any
       // casting (src/lib/dm/ar-ws-abeyance.ts).
@@ -374,7 +385,7 @@ export function directCardCall(intent: MessageIntent, characterId: string, conte
       }
       // The square a feature moves a creature to, picked on the card
       // (hand-paid-move.ts), under use_resource's own x and y.
-      return counter ? { name: "use_resource", args: { characterId, resource: counter.resource, ...(counter.variant ? { variant: counter.variant } : {}), ...targetArgs(intent), ...moveSquare(intent) } } : null;
+      return counter ? { name: "use_resource", args: { characterId, resource: counter.resource, ...(counter.variant ? { variant: counter.variant } : {}), ...targetArgs(intent), ...moveSquare(intent), ...(intent.amount ? { amount: intent.amount } : {}) } } : null;
     }
     case "basic": {
       const bonus = intent.bonus ? { bonus: true } : {};
@@ -545,6 +556,9 @@ function drawFirst(intent: MessageIntent): string {
 
 export const ENGINE_RESOLVED = "The engine has resolved it: its call and result are in this conversation. Narrate from that result and do not call the tool again.]";
 
+const ATTACHED_WORDS = "[The player's words above were typed beside the card and are their own action: answer them after the card, with the card's effect in place, as any typed action.]";
+const ATTACHED_WORDS_STAND = "[The player's words above still stand: answer them as any typed action, without the card.]";
+
 // The line the model reads under the player's words. For a card the engine
 // resolved before the model was asked (turn.ts directCards), the line says
 // so instead of asking for the call: the call and its result stand above in
@@ -559,16 +573,22 @@ export function describeIntent(intent: MessageIntent, characterId: string | null
   if (isTypedReaction(intent)) {
     return `[A reaction${who}, in their player's words above: if it is one the rules give them against an open hit in GAME STATE, resolve it with use_reaction. It is no action on their own turn.]`;
   }
-  const card = `[Card played${who}: ${what(intent)}${describeHandExtras(intent)}.`;
+  const card = `[Card played${who}: ${what(intent)}${intent.amount ? ` (amount=${intent.amount})` : ""}${describeHandExtras(intent)}.`;
+  // A card attached to a typed message (discussion 1762): the words above it
+  // are a deed of the player's own, which the card's line must not swallow.
+  // "Narrate from that result" alone left the search the player typed
+  // unanswered, and "do not narrate it" for a card given back took the
+  // words with it.
+  const words = intent.attached ? ` ${options.returned ? ATTACHED_WORDS_STAND : ATTACHED_WORDS}` : "";
   if (options.resolved) {
-    return `${card} ${ENGINE_RESOLVED}`;
+    return `${card} ${ENGINE_RESOLVED}${words}`;
   }
   // A card given back (a halted turn's, once the fight moved on: issue 931)
   // asked for its tool here, and a later turn rolled it again.
   if (options.returned) {
-    return `${card} It went back to the player's hand unplayed: it did not happen. Do not resolve it or narrate it.]`;
+    return `${card} It went back to the player's hand unplayed: it did not happen. Do not resolve it or narrate it.]${words}`;
   }
-  return `${card} Resolve it with ${drawFirst(intent)}${tools.length > 1 ? `the spell's tool (${tools.join(", ")})` : tools[0]}.]`;
+  return `${card} Resolve it with ${drawFirst(intent)}${tools.length > 1 ? `the spell's tool (${tools.join(", ")})` : tools[0]}.]${words}`;
 }
 
 // The card a turn answers, with how its spell resolves when the content

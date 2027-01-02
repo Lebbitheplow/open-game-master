@@ -19,6 +19,8 @@ import { ElsewhereNotice, SplitPartyBanner } from "@/app/campaigns/[campaignId]/
 import type { PartyState } from "@/lib/dm/party-logic";
 import { TableWaitBanner } from "@/app/campaigns/[campaignId]/TableWaitBanner";
 import { Hand as CombatHand } from "@/app/campaigns/[campaignId]/Hand";
+import { OutOfFightHand } from "@/app/campaigns/[campaignId]/OutOfFightHand";
+import { attachWait, numberLeft, type AttachedCard } from "@/lib/battlemap/hand-out-of-fight-logic";
 import { MonsterHand } from "@/app/campaigns/[campaignId]/MonsterHand";
 import { commandedCharacters, companionReactors, gmTurnCompanion, gmTurnDominated, selectedCharacter } from "@/lib/player-characters";
 import { heroFell } from "@/lib/characters/fallen-logic";
@@ -130,6 +132,9 @@ function ComposerInner({
   onCaptureStory,
   onSnoozeStory,
   onSubmit,
+  attached = null,
+  onAttach,
+  attachSheet,
   speakingAs,
   playAs,
   reactionsSent,
@@ -245,6 +250,12 @@ function ComposerInner({
   // call that adds one (the Hand holds their reaction cards meanwhile).
   reactionsSent?: readonly string[];
   onReactionSent?: (characterId: string) => void;
+  // The folded hand outside a fight (discussion 1762, OutOfFightHand.tsx):
+  // the card picked to go with the next message, the call that picks or
+  // drops one, and the hero the box speaks for. Absent, no button shows.
+  attached?: AttachedCard | null;
+  onAttach?: (attached: AttachedCard | null) => void;
+  attachSheet?: CampaignState["sheets"][number];
   // The chronicle's last line, by id: the moment Suggest's scene ideas are
   // for (SceneSuggest.tsx). They go when the story moves on.
   sceneStamp?: string;
@@ -252,6 +263,7 @@ function ComposerInner({
   const t = useT();
   // The Hand outlives the fight by one beat so its fold-away can play.
   const hand = useLingeringEncounter(encounter);
+  const cardReady = Boolean(attached && attachSheet && kind === "do" && !attachWait(attached, numberLeft(attached.card, attachSheet)));
   // A DM who plays characters too (a test fight a person runs, issue 553):
   // on one of theirs the party's Hand and its Do and Say, on every other turn
   // the monsters'. At any other table the DM holds no character, so this is
@@ -632,6 +644,14 @@ function ComposerInner({
             </Tooltip>
           </div>
         ) : null}
+        {/* Outside a fight, the cards that help the hero or the party: one
+            folded button, on a host that takes a card beside typed words
+            (src/lib/capabilities.ts attachedCards). With Say or table talk
+            it shows only while a card is attached, so the card can be taken
+            off. */}
+        {attachSheet && onAttach && !hand.encounter && !speakingAs?.value && (kind === "do" || (attached && kind !== "lead" && kind !== "narrate")) && hostOffers(capabilities, "attachedCards") ? (
+          <OutOfFightHand sheet={attachSheet} sheets={sheets} attached={attached} onAttach={onAttach} blocked={inputBlocked} composerRef={composerRef} />
+        ) : null}
         <div
           ref={wellRef}
           data-tour="composer-input"
@@ -695,7 +715,8 @@ function ComposerInner({
           />
           <button
             type="submit"
-            disabled={sending || !input.trim() || inputBlocked || tooLong}
+            // A card that is ready may go on its own, with no words typed.
+            disabled={sending || (!input.trim() && !cardReady) || inputBlocked || tooLong}
             aria-label={t("Send")}
             className={cn(ui.btnPrimary, "session-deskbtn cine-send")}
           >

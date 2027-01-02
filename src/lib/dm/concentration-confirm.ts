@@ -33,7 +33,12 @@ export function concentrationSwapFor(
   const same = (name: string) => textKey(name) === textKey(current);
   if (action.intent) {
     const spell = action.intent.card === "spell" ? (action.intent.spell ?? "").trim() : "";
-    return spell && !same(spell) && concentrates(spell) ? { characterId: sheet.id, current, next: spell } : null;
+    const swap = spell && !same(spell) && concentrates(spell) ? { characterId: sheet.id, current, next: spell } : null;
+    // The words typed beside an attached card (discussion 1762) may cast a
+    // spell of their own: they are read below as any typed line is.
+    if (swap || !action.intent.attached) {
+      return swap;
+    }
   }
   const named = spellsNamedIn(action.content, spellNames(sheet as CharacterSheet)).filter((name) => !same(name));
   const next = named.find(concentrates);

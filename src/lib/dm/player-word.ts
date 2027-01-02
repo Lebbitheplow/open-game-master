@@ -41,6 +41,7 @@ import { LEAD_NOTE_PREFIX } from "@/lib/campaign-types";
 import { ENGLISH_ENDS_TURN, englishEndsTurn } from "@/lib/dm/claims-logic";
 import { onlyEndsTurn, turnEndInWords } from "@/lib/dm/turn-end-words-logic";
 import { textKey, words as wordsOf } from "@/lib/language/text-logic";
+import { cardAlone } from "@/lib/dm/typed-words-logic";
 
 // The character's own words since the DM last spoke, table talk and
 // reactions aside. A reaction card answers a hit in somebody else's turn
@@ -147,7 +148,7 @@ export function playerWord(campaignId: string, characterId: string, until?: stri
     ...(fight ? listEnemies(fight.id).filter((enemy) => enemy.status === "alive").flatMap((enemy) => calledNames(enemy.displayName)) : []),
     ...(sheet?.spellcasting ? [...sheet.spellcasting.prepared, ...sheet.spellcasting.known, ...sheet.spellcasting.cantrips] : []),
   ];
-  const text = lines.filter((line) => !line.intent?.card).map((line) => line.content).join("\n\n");
+  const text = lines.filter((line) => !cardAlone(line.intent)?.card).map((line) => line.content).join("\n\n");
   const read = !english && campaign && text.trim() ? keptWordReading(campaign, text) : null;
   return readPlayerWord(
     lines.map((line) => ({ content: line.content, createdAt: line.createdAt, card: line.intent?.card ?? null })),
@@ -462,7 +463,7 @@ export async function prepareWordFor(campaign: Campaign, actor: Pick<DmTurn, "ac
   if (name === "start_encounter") {
     const said = new Map<string, string[]>();
     for (const line of wordsSinceDm(campaign.id)) {
-      if (line.characterId && !line.intent?.card) {
+      if (line.characterId && !cardAlone(line.intent)?.card) {
         said.set(line.characterId, [...(said.get(line.characterId) ?? []), line.content]);
       }
     }
@@ -489,7 +490,7 @@ export async function prepareWordFor(campaign: Campaign, actor: Pick<DmTurn, "ac
     return;
   }
   const text = ownWordsNow(campaign.id, sheet.id)
-    .filter((line) => !line.intent?.card)
+    .filter((line) => !cardAlone(line.intent)?.card)
     .map((line) => line.content)
     .join("\n\n");
   if (text.trim()) {
@@ -550,7 +551,7 @@ export function playerEndsTurnInWords(campaign: Campaign, sheet: Pick<CharacterS
     return decided;
   }
   const text = ownWordsSinceDm(campaign.id, sheet.id)
-    .filter((line) => !line.intent?.card)
+    .filter((line) => !cardAlone(line.intent)?.card)
     .map((line) => line.content)
     .join("\n\n");
   return Boolean(text.trim() && keptWordReading(campaign, text)?.ends);

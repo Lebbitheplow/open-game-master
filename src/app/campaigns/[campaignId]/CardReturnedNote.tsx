@@ -53,10 +53,12 @@ export function CardReturnedNote({ message, mine, name }: { message: CampaignMes
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          content: message.content,
+          // A card that went beside typed words is played again on its
+          // own, under its own sentence: the words were answered already.
+          content: message.intent?.attached ?? message.content,
           kind: "do",
           characterId: message.characterId ?? undefined,
-          intent: message.intent,
+          intent: { ...message.intent, attached: undefined },
           ...(concentrationAck ? { concentrationAck } : {}),
         }),
       });
@@ -91,7 +93,13 @@ export function CardReturnedNote({ message, mine, name }: { message: CampaignMes
       <p className="inline-flex items-start gap-1.5 text-amber-200/90">
         <Undo2 className="mt-0.5 size-3.5 shrink-0" aria-hidden />
         <span>
-          {mine ? t("This did not happen. It is back in your hand.") : t("This did not happen. It went back to {name}'s hand.", { name })}
+          {message.intent?.attached
+            ? mine
+              ? t("The card did not happen and is back in your hand. Your words still stand.")
+              : t("The card did not happen and went back to {name}'s hand. The words still stand.", { name })
+            : mine
+              ? t("This did not happen. It is back in your hand.")
+              : t("This did not happen. It went back to {name}'s hand.", { name })}
           {message.cardReturned ? <span className="block text-stone-400">{translateCardReturnedReason(t, message.cardReturned)}</span> : null}
         </span>
       </p>
