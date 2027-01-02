@@ -21,13 +21,8 @@ import type { TourEnd } from "@/lib/tours/account-logic";
 import { finishTour, useTourFinished } from "@/lib/tours/tour-store";
 import { draftCount, worldPackDraftSchema } from "@/lib/worlds/draft";
 import { requestTourPrepare, useToolOpenRequests } from "@/lib/tours/prepare";
-import type { TourStep } from "@/lib/tours/logic";
 import { HUB_TOUR, HUB_TOUR_ID, SYSTEM_TOURS, systemTourId } from "@/lib/tours/workshop";
 import type { HelpTour } from "@/components/WorkshopHelpDialog";
-
-// One empty list for every render: a tour reads its steps afresh when it is
-// handed a new one (GuidedTour.tsx).
-const NO_STEPS: readonly TourStep[] = [];
 
 // The guide and the tour load the first time they are opened, and stay
 // mounted after so they animate closed.
@@ -319,7 +314,7 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
   const shared = access === "coauthor" || Boolean(workshop?.coauthors);
   const share: WorkshopShare | null = useMemo(() => (workshop ? { workshopId: workshop.id, access, shared } : null), [workshop, access, shared]);
 
-  const tourSteps = tour === HUB_TOUR_ID ? HUB_TOUR : tour ? SYSTEM_TOURS[tour.replace(/^workshop-/, "")] ?? NO_STEPS : NO_STEPS;
+  const tourSteps = tour === HUB_TOUR_ID ? HUB_TOUR : tour ? SYSTEM_TOURS[tour.replace(/^workshop-/, "")] ?? [] : [];
 
   if (loading) {
     return (
