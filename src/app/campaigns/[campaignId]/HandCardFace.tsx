@@ -4,6 +4,7 @@ import * as RadixTooltip from "@radix-ui/react-tooltip";
 import { HandSuggestBadge, useSuggestionMark } from "@/app/campaigns/[campaignId]/HandSuggestMarks";
 import { memo, useId, useMemo } from "react";
 import type { CSSProperties } from "react";
+import { TooltipRoot } from "@/components/ui/Tooltip";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { cardArtwork } from "@/lib/battlemap/card-art";
 import type { HandCard, HandCardType, HandCost } from "@/lib/battlemap/hand";
@@ -300,7 +301,7 @@ function HandCardFaceInner({
           its dim. Leaving the card is what closes it: with no content mounted
           there is nothing else to notice the pointer has gone. */}
       <RadixTooltip.Provider delayDuration={300}>
-        <RadixTooltip.Root disableHoverableContent>
+        <TooltipRoot disableHoverableContent>
           <RadixTooltip.Trigger asChild>{button}</RadixTooltip.Trigger>
           {card.disabled && !waiting ? (
             <RadixTooltip.Portal>
@@ -314,7 +315,7 @@ function HandCardFaceInner({
               </RadixTooltip.Content>
             </RadixTooltip.Portal>
           ) : null}
-        </RadixTooltip.Root>
+        </TooltipRoot>
       </RadixTooltip.Provider>
       {card.disabled && !waiting ? null : (
         <span className="hand-preview" aria-hidden="true">
