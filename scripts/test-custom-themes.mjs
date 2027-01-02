@@ -26,7 +26,7 @@ const { APPEARANCE_THEME_IDS, appearanceDefinition } = await import("../src/lib/
 const { contrastOf, themePalette, accentClash, READABLE } = await import("../src/lib/custom-themes/palette.ts");
 const { customThemeDefinitionSchema } = await import("../src/lib/custom-themes/definition.ts");
 const { customThemeArt, customThemeLook, customThemeStyle } = await import("../src/lib/custom-themes/look.ts");
-const { customThemeChoice, isCustomThemeChoice, parseStoredLook } = await import("../src/lib/custom-themes/client.ts");
+const { customThemeChoice, hasThemeOrnaments, isCustomThemeChoice, parseStoredLook } = await import("../src/lib/custom-themes/client.ts");
 const { backgroundOf, colorsFrom, cutOut, prepareCorner, prepareFrame } = await import("../src/lib/custom-themes/picture.ts");
 const { gameSettingsSchema } = await import("../src/lib/schemas/game-settings.ts");
 const { mayReadMedia } = await import("../src/lib/media-access.ts");
@@ -122,6 +122,35 @@ test("a player's own corner takes all four places, from a theme with lower corne
   assert.match(css, /\[data-theme-own~="corner"\][^{]*\.theme-ornaments\[data-surface\] \{\s*--theme-corner-lower-image: inherit;/);
 });
 
+test("separate bottom corners stay upright, with the right painting for each brightness", () => {
+  for (const base of ["arcane", "gaslight", "meltdown"]) {
+    const art = { corner: "/uploads/top.webp", cornerLower: "/uploads/base.webp" };
+    const definition = { ...plain(base), art, artDay: { cornerLower: "/uploads/sun.webp" } };
+    for (const mode of ["dark", "light"]) {
+      const style = customThemeStyle(definition, mode);
+      assert.ok(style["--theme-art-corner"].includes(art.corner));
+      assert.ok(style["--theme-corner-lower-image"].includes(mode === "dark" ? art.cornerLower : definition.artDay.cornerLower));
+      assert.equal(style["--theme-corner-lower-flip"], "1");
+      assert.equal(style["--theme-art-corner-lower-lobby"], "none");
+    }
+    const mirrored = withPicture(definition, "art", "cornerLower", "none", true);
+    assert.equal(customThemeStyle(mirrored.definition, "dark")["--theme-corner-lower-flip"], "-1");
+  }
+});
+
+test("a bottom piece alone keeps the top, reaches a wide lobby and can be reset", () => {
+  const original = plain("meltdown");
+  const lower = withPicture(original, "art", "cornerLower", { url: "/uploads/base.webp" }, true);
+  const style = customThemeStyle(lower.definition, "light");
+  assert.equal(style["--theme-art-corner"], customThemeStyle(original, "light")["--theme-art-corner"]);
+  assert.equal(style["--theme-art-corner-lower-lobby"], style["--theme-corner-lower-image"]);
+  const reset = withPicture(lower.definition, "art", "cornerLower", null, true);
+  assert.deepEqual(reset.definition, original);
+  const bare = { ...original, art: { frame: "none", corner: "none" } };
+  assert.equal(hasThemeOrnaments(customThemeStyle(bare, "dark")), false);
+  assert.ok(hasThemeOrnaments(customThemeStyle({ ...bare, art: { ...bare.art, cornerLower: "/uploads/base.webp" } }, "dark")));
+});
+
 test("every variable a look writes is handed down to the apps' game root", () => {
   const css = readFileSync(new URL("../src/app/styles/custom-themes.css", import.meta.url), "utf8");
   const handed = new Set([...css.matchAll(/^ {2}(--[\w-]+): inherit;$/gm)].map((match) => match[1]));
@@ -183,6 +212,7 @@ test("only two plain colours and this server's uploads are accepted", () => {
   }
   for (const picture of ["https://example.com/a.webp", "//example.com/a.webp", "/uploads/../key", "/assets/a.webp", 'x") ; }', "data:image/png;base64,AAAA"]) {
     assert.ok(!accepts({ art: { texture: picture } }), picture);
+    assert.ok(!accepts({ artDay: { cornerLower: picture } }), picture);
   }
   assert.ok(!accepts({ base: "no-such-theme" }));
 });
@@ -256,6 +286,17 @@ test("a picture that cannot be used is refused for its own reason", () => {
   assert.equal(backgroundOf(canvas(60, () => IRON)), "painted");
 });
 
+test("a bottom fitting sits flush at the bottom left and keeps the top right clear", () => {
+  const lower = canvas(160, (x, y) => (x >= 0.05 && y < 0.9 && (x < 0.18 || y > 0.76) ? IRON : GREEN));
+  assert.equal(prepareCorner(lower).problem, "corner");
+  const { picture } = prepareCorner(lower, true);
+  assert.equal(picture.width, picture.height);
+  assert.deepEqual([...picture.data.slice(-4)], IRON);
+  assert.equal(picture.data[3], 0, "padding belongs above a wide piece");
+  const top = canvas(160, (x, y) => (x < 0.15 || y < 0.15 ? IRON : CLEAR));
+  assert.equal(prepareCorner(top, true).problem, "corner");
+});
+
 test("colours offered from a picture are its ground and its strongest hue", () => {
   const { surface, accent } = colorsFrom(canvas(100, (x) => (x < 0.85 ? [30, 34, 48, 255] : [214, 120, 30, 255])));
   const [r, , b] = [1, 3, 5].map((at) => parseInt(accent.slice(at, at + 2), 16));
@@ -281,7 +322,7 @@ writeFileSync(wrote[0], PIXEL);
 
 try {
   const colors = { surface: "#203040", accent: "#4a7fd4" };
-  const made = insertCustomTheme(workshop.id, "Harbour", { base: "tide", colors, art: { backdrop: upload, corner: "none" }, artDay: {} });
+  const made = insertCustomTheme(workshop.id, "Harbour", { base: "tide", colors, art: { backdrop: upload, corner: "none", cornerLower: upload }, artDay: { cornerLower: upload } });
 
   test("a table wears its own copy, which the workshop cannot take away", () => {
     const campaign = table("Saltmarch");
@@ -362,6 +403,8 @@ try {
     const [sent] = exported.bundle.themes;
     assert.match(sent.art.backdrop, /^data:image\/png;base64,/);
     assert.equal(sent.art.corner, "none");
+    assert.equal(sent.art.cornerLower, sent.art.backdrop);
+    assert.equal(sent.artDay.cornerLower, sent.art.backdrop);
     const arrived = importWorkshopBundle(userId, JSON.parse(JSON.stringify(exported.bundle)));
     assert.ok(!("error" in arrived), arrived.error);
     const id = arrived.workshop?.id ?? arrived.id ?? arrived.workshopId;
@@ -371,6 +414,13 @@ try {
     assert.equal(theme.definition.art.corner, "none");
     assert.match(theme.definition.art.backdrop, /^\/uploads\//);
     assert.notEqual(theme.definition.art.backdrop, upload);
+    for (const pathOnServer of [theme.definition.art.cornerLower, theme.definition.artDay.cornerLower]) {
+      assert.match(pathOnServer, /^\/uploads\//);
+      assert.notEqual(pathOnServer, upload);
+      const file = path.join(process.cwd(), "public", pathOnServer);
+      wrote.push(file);
+      assert.deepEqual(readFileSync(file), PIXEL);
+    }
     const landed = path.join(process.cwd(), "public", theme.definition.art.backdrop);
     wrote.push(landed);
     assert.deepEqual(readFileSync(landed), PIXEL);

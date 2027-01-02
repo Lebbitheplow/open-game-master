@@ -79,8 +79,9 @@ export async function keepThemePicture(slot: CustomThemeSlot, file: File, unreac
   let colors: ThemeColors | null;
   try {
     const bitmap = await createImageBitmap(file);
-    if (slot === "frame" || slot === "corner") {
-      const prepared = (slot === "frame" ? prepareFrame : prepareCorner)(pixelsOf(bitmap, WORK_SIDE));
+    if (slot === "frame" || slot === "corner" || slot === "cornerLower") {
+      const pixels = pixelsOf(bitmap, WORK_SIDE);
+      const prepared = slot === "frame" ? prepareFrame(pixels) : prepareCorner(pixels, slot === "cornerLower");
       if ("problem" in prepared) return { problem: prepared.problem };
       canvas = canvasFrom(prepared.picture, PIECE_SIDE, PIECE_SIDE);
       frameSlice = prepared.frameSlice;

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { appearanceDefinition, campaignAppearance, isAppearanceTheme, resolveAppearance, themeArtStyle, type AppearanceChoice, type AppearanceTheme, type CampaignAppearance } from "@/lib/appearance-themes";
-import { customThemeChoice, customThemeIdOf, isCustomThemeChoice, lookKey, parseStoredLook } from "@/lib/custom-themes/client";
+import { customThemeChoice, customThemeIdOf, hasThemeOrnaments, isCustomThemeChoice, lookKey, parseStoredLook } from "@/lib/custom-themes/client";
 import type { CustomThemeLook } from "@/lib/custom-themes/look";
 import { layMotionRoot } from "@/lib/effects-mode";
 
@@ -303,7 +303,7 @@ function layLook({ appearance, mode, custom }: Look) {
     delete root.dataset.themeRecolored;
     delete root.dataset.themeOwn;
   }
-  root.dataset.themeOrnaments = String(art["--theme-art-frame"] !== "none" || art["--theme-art-corner"] !== "none");
+  root.dataset.themeOrnaments = String(hasThemeOrnaments(art));
   root.style.colorScheme = mode;
 }
 

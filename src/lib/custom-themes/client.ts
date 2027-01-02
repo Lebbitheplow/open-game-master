@@ -10,6 +10,11 @@ export const isCustomThemeChoice = (value: unknown): value is CustomThemeChoice 
 export const customThemeChoice = (id: string): CustomThemeChoice => `custom:${id}`;
 export const customThemeIdOf = (choice: CustomThemeChoice) => choice.slice("custom:".length);
 
+// A bottom piece can be the only ornament left after removing the frame.
+export function hasThemeOrnaments(style: Record<string, string>): boolean {
+  return ["--theme-art-frame", "--theme-art-corner", "--theme-art-corner-lower"].some((key) => style[key] && style[key] !== "none");
+}
+
 // Which look is on, for telling a change from a repeat.
 export const lookKey = (look: CustomThemeLook | null) => (look ? `${look.id}@${look.version}` : "");
 

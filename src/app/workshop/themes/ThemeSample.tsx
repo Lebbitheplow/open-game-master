@@ -1,6 +1,7 @@
 import { ThemeIcon } from "@/components/ThemeIcon";
 import { ThemeOrnaments } from "@/components/ThemeOrnaments";
 import { appearanceDefinition, type ThemeBrightness } from "@/lib/appearance-themes";
+import { hasThemeOrnaments } from "@/lib/custom-themes/client";
 import type { CustomThemeLook } from "@/lib/custom-themes/look";
 import { useT } from "@/lib/locale";
 
@@ -19,7 +20,7 @@ export function ThemeSample({ look, mode, phone }: { look: CustomThemeLook; mode
       data-size={phone ? "phone" : "desktop"}
       data-appearance={look.base}
       data-theme={mode}
-      data-theme-ornaments={style["--theme-art-frame"] !== "none" || style["--theme-art-corner"] !== "none"}
+      data-theme-ornaments={hasThemeOrnaments(style)}
       data-theme-recolored={look.recolored}
       data-theme-own={look.own}
       style={style}

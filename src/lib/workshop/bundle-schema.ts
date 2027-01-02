@@ -367,7 +367,7 @@ const shopSchema = z.object({
 // a plain word, so a bundle naming a built-in theme this server does not have
 // still opens.
 const themePicture = z.union([z.literal("none"), bundleImageSchema]);
-const themePictures = z.object({ texture: themePicture, frame: themePicture, backdrop: themePicture, corner: themePicture }).partial().default({});
+const themePictures = z.object({ texture: themePicture, frame: themePicture, backdrop: themePicture, corner: themePicture, cornerLower: themePicture }).partial().default({});
 const themeColor = z.string().regex(/^#[0-9a-f]{6}$/);
 const themeSchema = z.object({
   name: z.string().trim().min(1).max(60),

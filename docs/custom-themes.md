@@ -13,7 +13,8 @@ Use any image generator, or paint your own. Copy a prompt below and replace the 
 | Surface | Square | 1024 x 1024 | Filled edge to edge | Behind panels, buttons and the page |
 | Frame | Square | 1024 x 1024 or larger | Flat green, or transparent | Around the table, the lobby and the big map |
 | Scene | Wide, anywhere from 3:2 to 3:1 | 1280 wide or more | Filled edge to edge | Behind the lobby and the table when a campaign has no art of its own |
-| Corner (optional) | Square | 1024 x 1024 | Flat green, or transparent | Over the four corners of the frame |
+| Corner (optional) | Square | 1024 x 1024 | Flat green, or transparent | Over all four corners unless you add a bottom piece |
+| Bottom corner (optional) | Square | 1024 x 1024 | Flat green, or transparent | Over the two bottom corners |
 
 PNG, JPEG and WebP all work. JPEG is fine with a flat green background. It cannot store a transparent one, so use PNG or WebP for that.
 
@@ -75,7 +76,7 @@ If your generator does not offer 3:1, use the widest shape it has and keep the r
 
 Skip this if your frame already has corners you like.
 
-Paint the top left corner only. The app mirrors it into the other three, so the lower two appear upside down. Choose a design with no right way up, such as a round boss or a knot.
+Paint the top left corner only. By default the app mirrors it into the other three. A round boss or knot looks right either way up.
 
 - An L shape, with arms along the top and left edges only.
 - Each arm stays within the outer 18 percent.
@@ -84,6 +85,14 @@ Paint the top left corner only. The app mirrors it into the other three, so the 
 
 ```text
 One square image of a single L-shaped corner fitting for a game interface, seen straight on, no perspective. It is the TOP LEFT corner: one arm runs along the top edge and one along the left edge, and there is no right or bottom side. Made of [the same material as the frame]. At the joint, [a round detail, such as a copper compass rose]. Each arm stays within the outer 18 percent of the image. The joint stays within the top left 35 percent. The design is symmetric across the diagonal, so it reads the same when flipped. Hand-painted realistic game art with bold shapes. Everything else is perfectly flat, uniform pure green #00FF00, with no texture, no shadow and no gradient. No green in the fitting itself. No words, letters, numbers, symbols, logos or watermark.
+```
+
+## Bottom corner piece (optional)
+
+For a lantern that should stand upright, or a different design below, open **More pictures** and upload the bottom left piece. The app mirrors it left to right. Leave the top right clear for text. **Mirror the top** removes the separate bottom piece. **Back to the original** undoes your change to that slot.
+
+```text
+One square image of a single L-shaped fitting for the BOTTOM LEFT corner of a game interface, seen straight on. One arm runs right along the bottom edge and one runs up the left edge. At the joint, [an upright detail, such as a standing lantern]. Match [the material of the frame]. Each arm stays within the outer 18 percent. Keep the joint within the bottom left 35 percent. Leave the top right empty. Hand-painted game art with bold shapes. Everything else is flat pure green #00FF00, with no shadow or gradient. No green in the fitting. No words, letters, numbers, logos or watermark.
 ```
 
 ## Day and night
@@ -104,7 +113,7 @@ For a matching day scene, attach your night scene and ask for the same place in 
 | --- | --- |
 | The centre is not empty | Make the rails narrower and leave the centre flat green |
 | The background could not be removed | Use one flat, pure colour with no shadow or gradient |
-| The corner fills too much | Paint only the top left L and leave the lower right empty |
+| The corner fills too much | Leave the opposite corner empty, at the top right for a bottom piece or the bottom right for a top piece |
 | The frame is missing a side | Ask for a complete frame with all four sides. A corner piece goes under **More pictures** |
 | The frame is not square | Ask for a square picture with the frame nearly filling it |
 | The surface or scene has see-through parts | Ask for a picture that fills the canvas edge to edge |

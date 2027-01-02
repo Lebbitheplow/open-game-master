@@ -1,5 +1,6 @@
 import { ThemeIcon } from "@/components/ThemeIcon";
 import { appearanceDefinition, themeArtStyle, type AppearanceTheme, type ThemeBrightness } from "@/lib/appearance-themes";
+import { hasThemeOrnaments } from "@/lib/custom-themes/client";
 import type { CustomThemeLook } from "@/lib/custom-themes/look";
 import { useT } from "@/lib/locale";
 
@@ -13,7 +14,7 @@ export function ThemePreview({ theme, look, mode }: { theme: AppearanceTheme; lo
       className="appearance-preview"
       data-appearance={theme}
       data-theme={mode}
-      data-theme-ornaments={style["--theme-art-frame"] !== "none" || style["--theme-art-corner"] !== "none"}
+      data-theme-ornaments={hasThemeOrnaments(style)}
       data-theme-recolored={look?.recolored}
       data-theme-own={look?.own}
       style={style}

@@ -80,6 +80,7 @@ export const SERVER_FEATURES = {
   codex: true,
   // Themes players make in a workshop (src/lib/db/custom-themes.ts).
   customThemes: true,
+  customThemeLowerCorners: true,
   // Extra feats (issue 1542): `gifts` on PATCH /sheets/[id], which an older
   // host drops unread, and /api/characters/[id]/feats, which it answers with a
   // 404. There the lead's editor writes bare feat names as it always did.
