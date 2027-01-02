@@ -16,6 +16,7 @@ import { agentTurnBegunBefore, closeAgentTurn, isAgentRequest, readAgentNarratio
 import { refuseDuringBreak } from "@/lib/dm/table-break";
 import { narratedLines } from "@/lib/dm/speech-lines";
 import { withoutOrphanClosers } from "@/lib/dm/narration-tidy-logic";
+import { takeToTheRoad } from "@/lib/dm/on-the-road";
 import { NARRATION_MAX_CHARS, formatCount, textLength } from "@/lib/text-limits";
 import { requestT } from "@/lib/request-locale";
 
@@ -139,6 +140,11 @@ export async function POST(
     afar: read?.afar,
   });
   publishWithSeq(campaignId, seq, "message_added", { message });
+  // Those an agent's passage told on the way stand on the road
+  // (on-the-road.ts), as the storyteller's do.
+  if (agent) {
+    takeToTheRoad(campaign, { told: seq });
+  }
   // Whoever spoke to the party in it, or the person narrated as, has met
   // them (issue 580).
   if (meetSpeakers(campaign, message.speech ?? [], speaker)) {

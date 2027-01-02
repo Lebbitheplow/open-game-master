@@ -5,14 +5,15 @@
 // (full arc run 2026-12-28, #31). The clock keeps where the march set out and
 // how far it has come; the first call that would file somewhere new under the
 // old place's name is asked about once, before anything is recorded.
-import { getClock, setMarchSetOut } from "@/lib/db/clock";
-import { getCurrentLocation, getLocationByName } from "@/lib/db/locations";
+import { getClock, setMarchSetOut, setRoads } from "@/lib/db/clock";
+import { getCurrentLocation, getLocation, getLocationByName, listLocations } from "@/lib/db/locations";
 import { describeDuration } from "@/lib/dm/calendar";
 import { campaignLanguage } from "@/lib/db/campaigns";
 import { currentTurnId } from "@/lib/dm/job-control";
+import type { RoadStretch } from "@/lib/dm/march-state";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { recordWay } from "@/lib/dm/ways";
-import { goesBack, goingTo, headingIn, pointOf, type Heading } from "@/lib/dm/ways-logic";
+import { goesBack, goingTo, headingIn, pointOf, roundTrip, type Heading } from "@/lib/dm/ways-logic";
 import { textKey } from "@/lib/language/text-logic";
 import type { PlaceDirection } from "@/lib/overworld/places";
 
@@ -23,27 +24,68 @@ const AWAY_MILES = 6;
 // hour's walk out and home is the scene's own telling.
 const AWAY_MINUTES = 90;
 
+export function farEnough(stretch: RoadStretch): boolean {
+  return stretch.miles >= AWAY_MILES || (stretch.minutes ?? 0) >= AWAY_MINUTES;
+}
+
+// The stretch of road a place stands for, or null for any other place
+// (on-the-road.ts).
+export function roadAt(campaignId: string, placeId: string) {
+  return getClock(campaignId).roads?.find((road) => road.placeId === placeId) ?? null;
+}
+
+// Two stretches of one way, walked one after the other.
+export function joined(first: RoadStretch | null, then: RoadStretch): RoadStretch {
+  const aboard = then.aboard ?? first?.aboard;
+  const minutes = (first?.minutes ?? 0) + (then.minutes ?? 0);
+  const course = first?.course || then.course ? { x: (first?.course?.x ?? 0) + (then.course?.x ?? 0), y: (first?.course?.y ?? 0) + (then.course?.y ?? 0) } : undefined;
+  return { miles: Math.round(((first?.miles ?? 0) + then.miles) * 10) / 10, minutes, ...(course ? { course } : {}), ...(aboard ? { aboard } : {}) };
+}
+
 // Where the running turn's own move_party brought the party from: a reply's
 // move runs before its travel (turn.ts), and that travel is the way it came.
-// A restart gives the turn up, and its arrival with it.
-const cameThisTurn = new Map<string, { turnId: string; from: string; to: string }>();
+// `minutes` is what the way has taken so far, and `beside` that the travel of
+// the same reply is still to run. A restart gives the turn up, and its arrival with it.
+const cameThisTurn = new Map<string, { turnId: string; from: string; to: string; minutes: number; beside?: true }>();
 
-export function noteArrival(campaignId: string, from: string, to: string) {
+export function noteArrival(campaignId: string, from: string, to: string, minutes = 0) {
   const turnId = currentTurnId();
   if (turnId) {
-    cameThisTurn.set(campaignId, { turnId, from, to });
+    cameThisTurn.set(campaignId, { turnId, from, to, minutes });
   }
 }
 
-export function arrivedThisTurn(campaignId: string): { from: string; to: string } | null {
+// A reply's travel beside the move that has just run: every stretch of it is
+// the way here, whatever its note says. Once the reply is done (`false`) the
+// next travel goes on from where they stand.
+export function travelBeside(campaignId: string, beside: boolean) {
+  const came = arrivedThisTurn(campaignId);
+  if (came) {
+    cameThisTurn.set(campaignId, { ...came, beside: beside || undefined });
+  }
+}
+
+// Who the running turn's travel took, when it was only some of the scene: the
+// move_party that follows and names nobody is theirs (party-split.ts whoGoes).
+const marchedThisTurn = new Map<string, { turnId: string; placeId: string; ids: string[] }>();
+
+export function marchersThisTurn(campaignId: string): string[] {
+  const march = marchedThisTurn.get(campaignId);
+  return march && march.turnId === currentTurnId() && march.placeId === getCurrentLocation(campaignId)?.id ? march.ids : [];
+}
+
+export function arrivedThisTurn(campaignId: string): { turnId: string; from: string; to: string; minutes: number; beside?: true } | null {
   const came = cameThisTurn.get(campaignId);
   return came && came.turnId === currentTurnId() && came.to === getCurrentLocation(campaignId)?.id ? came : null;
 }
 
-// The whole party has walked `miles` more, in `minutes`, on a journey told in
-// `reason`. Returns what the travel result says of the map, "" while they are
-// still near the place they set out from.
-export function marchedOn(campaignId: string, miles: number, minutes: number, reason: string): string {
+const sameWalkers = (one: readonly string[] | undefined, other: readonly string[] | undefined) => (one ?? []).length === (other ?? []).length && (one ?? []).every((id) => other?.includes(id));
+
+// Everyone in the scene has walked `miles` more, in `minutes`, on a journey
+// told in `reason`; or only those of them `ids` names. Returns what the travel
+// result says of the map, "" while they are still near the place they set out
+// from.
+export function marchedOn(campaignId: string, miles: number, minutes: number, reason: string, by: { aboard?: string; ids?: string[] } = {}): string {
   const here = getCurrentLocation(campaignId);
   if (!here || miles <= 0) {
     return "";
@@ -51,32 +93,52 @@ export function marchedOn(campaignId: string, miles: number, minutes: number, re
   const english = campaignLanguage(campaignId) === "english";
   const heading = english ? headingIn(reason) : null;
   const came = arrivedThisTurn(campaignId);
-  if (came && english && goingTo(reason, [here.name])) {
+  const bound = came && english ? goingTo(reason, listLocations(campaignId).map((place) => place.name)) : null;
+  // The travel of the reply that arrived is the way here, if it names no other
+  // place: read as a march on, it had the party on the road out of the town it
+  // had just reached.
+  if (came && (bound === here.name || (!bound && came.beside))) {
     const direction = pointOf(heading, 1);
-    recordWay(campaignId, { from: came.from, to: came.to, ...(direction ? { direction } : {}), minutes });
+    came.minutes += minutes;
+    recordWay(campaignId, { from: came.from, to: came.to, ...(direction ? { direction } : {}), minutes: came.minutes });
     return "";
   }
+  const road = roadAt(campaignId, here.id);
   const stood = getClock(campaignId).setOut;
-  const before = stood?.placeId === here.id ? stood : null;
+  const before = road && !by.ids ? road : stood?.placeId === here.id && sameWalkers(stood.ids, by.ids) ? stood : null;
+  const start = (road && getLocation(road.from)?.name) || here.name;
   // The way back is taken off the way out.
-  const back = Boolean(before) && english && (goingTo(reason, [here.name]) !== null || goesBack(reason));
+  const back = Boolean(before) && english && (goingTo(reason, [start]) !== null || goesBack(reason));
   const walked = Math.max(0, Math.round(((before?.miles ?? 0) + (back ? -miles : miles)) * 10) / 10);
   const course: Heading | undefined = heading || before?.course ? { x: (before?.course?.x ?? 0) + (heading?.x ?? 0) * minutes, y: (before?.course?.y ?? 0) + (heading?.y ?? 0) * minutes } : undefined;
-  setMarchSetOut(campaignId, walked > 0 ? { placeId: here.id, miles: walked, minutes: Math.max(0, (before?.minutes ?? 0) + (back ? -minutes : minutes)), ...(course ? { course } : {}) } : null);
-  return walked >= AWAY_MILES ? ` The map still has them at ${here.name}, ${walked} miles back: where they stop now is another place, with a name of its own (move_party).` : "";
+  const aboard = by.aboard ?? before?.aboard;
+  const stretch: RoadStretch = { miles: walked, minutes: Math.max(0, (before?.minutes ?? 0) + (back ? -minutes : minutes)), ...(course ? { course } : {}), ...(aboard ? { aboard } : {}) };
+  if (road && !by.ids) {
+    setRoads(campaignId, (getClock(campaignId).roads ?? []).map((entry) => (entry === road || entry.placeId === road.placeId ? { placeId: road.placeId, from: road.from, ...stretch, ...(road.named ? { named: true as const } : {}) } : entry)));
+    return walked > 0 ? ` They are on the way still, ${walked} miles from ${start}: where they stop is a place with a name of its own (move_party).` : ` They are back at ${start}: move_party says so.`;
+  }
+  const loop = english && roundTrip(reason);
+  setMarchSetOut(campaignId, walked > 0 ? { placeId: here.id, ...stretch, ...(by.ids ? { ids: by.ids } : {}), ...(loop ? { loop: true as const } : {}) } : null);
+  const turnId = currentTurnId();
+  if (by.ids && turnId && !loop) {
+    marchedThisTurn.set(campaignId, { turnId, placeId: here.id, ids: by.ids });
+  }
+  return walked >= AWAY_MILES && !by.ids ? ` The map still has them at ${here.name}, ${walked} miles back: where they stop now is another place, with a name of its own (move_party).` : "";
 }
 
-// The whole party stands in another place than it did: the way there is kept,
+// Those in the scene stand in another place than they did: the way there is kept,
 // with its hours (or `walked`, the scene's own minutes of a near move) and its
 // bearing, the one move_party named or else the course the journey was told
 // with. Returns both for the region map, which puts a new place there.
 export function arrivedAt(campaignId: string, from: string, to: string, said: PlaceDirection | null, walked: number): { direction: PlaceDirection | null; minutes: number } {
   const setOut = getClock(campaignId).setOut;
-  const march = setOut?.placeId === from ? setOut : null;
+  const road = roadAt(campaignId, from);
+  const march = setOut?.placeId === from ? joined(road, setOut) : road;
   const minutes = march?.minutes ?? 0;
   const direction = said ?? (march ? pointOf(march.course, minutes) : null);
-  recordWay(campaignId, { from, to, ...(direction && minutes >= AWAY_MINUTES ? { direction } : {}), minutes: minutes || walked });
-  noteArrival(campaignId, from, to);
+  const start = road?.from ?? from;
+  recordWay(campaignId, { from: start, to, ...(direction && minutes >= AWAY_MINUTES ? { direction } : {}), minutes: minutes || walked });
+  noteArrival(campaignId, start, to, minutes);
   return { direction, minutes };
 }
 
@@ -85,7 +147,8 @@ export function arrivedAt(campaignId: string, from: string, to: string, said: Pl
 export function filedAtSetOut(campaignId: string, call: { tool: string; name: string; layout: string }): ToolError | null {
   const setOut = getClock(campaignId).setOut;
   const here = setOut ? getCurrentLocation(campaignId) : null;
-  if (!setOut || !here || here.id !== setOut.placeId || (setOut.miles < AWAY_MILES && (setOut.minutes ?? 0) < AWAY_MINUTES)) {
+  // Where only some of them walked on, the rest are at the place it names.
+  if (!setOut || !here || setOut.ids || here.id !== setOut.placeId || !farEnough(setOut)) {
     return null;
   }
   const returns = call.tool === "move_party" && getLocationByName(campaignId, call.name)?.id === here.id;

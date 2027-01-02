@@ -43,6 +43,8 @@ import { longRestCountsFrom, passRestingDays, restingDaysLine, restingDaysResult
 import { handleTakeRest } from "@/lib/dm/rest-tools";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { arrivedThisTurn, marchedOn } from "@/lib/dm/march-place";
+import { partingNote, someOfScene } from "@/lib/dm/on-the-road";
+import { inTheScene } from "@/lib/dm/party-split";
 import { journeyAsked } from "@/lib/dm/ways";
 import { continued, rememberRest } from "@/lib/dm/journey-rest";
 import { stoppedJourney } from "@/lib/dm/stopped-journey";
@@ -1390,10 +1392,12 @@ function travelStretch(
         ? "A slow pace lets the party travel stealthily if they wish."
         : "A normal pace carries no perception penalty, and like a fast one it allows no stealth: Stealth checks are refused until the march ends.";
 
-  // Where the map has them after it, for the whole party's walk
-  // (march-place.ts). A crossing between realms lands them itself.
-  const afoot = listSheets(campaign.id).filter((sheet) => !sheet.summon);
-  const mapNote = !getClock(campaign.id).journey && afoot.every((sheet) => travellers.some((traveller) => traveller.id === sheet.id)) ? marchedOn(campaign.id, leg.miles, leg.minutes, args.reason ?? "") : "";
+  // Where the map has them after it (march-place.ts): everyone in the scene,
+  // or those of them the storyteller sent. A crossing between realms lands
+  // them itself, and a person at the console says who went with move_party.
+  const some = someOfScene(campaign, travellers);
+  const mapNote = getClock(campaign.id).journey || (some && turn.actor !== "ai") || !inTheScene(campaign).some((sheet) => !sheet.isCompanion && travellers.some((traveller) => traveller.id === sheet.id)) ? ""
+    : marchedOn(campaign.id, leg.miles, leg.minutes, args.reason ?? "", { aboard: args.aboard, ...(some ? { ids: some.ids } : {}) }) + (some ? partingNote(campaign, some.staying, args.aboard) : "");
 
   const minutesOnRoad = "error" in moved ? null : moved.minutes;
   if (extra <= 0) {

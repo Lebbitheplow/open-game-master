@@ -167,6 +167,8 @@ import { noteUnrecordedDeeds } from "@/lib/dm/deed-claims";
 import { namesPlaceBeyond, strayArrival } from "@/lib/dm/arrival-told";
 import { absentThrough, openPresence, toldElsewhere } from "@/lib/dm/presence";
 import { misplaced, misplacedPrompt } from "@/lib/dm/presence-logic";
+import { withTravellers } from "@/lib/dm/on-the-road";
+import { travelBeside } from "@/lib/dm/march-place";
 import { recordDeclaredDeeds, settleStoryMoves } from "@/lib/dm/story-moves-settle";
 import { itemsReadable, openItems, readItemMoves, settleItemClaims, standingClaims } from "@/lib/dm/item-claims";
 import { awardAlreadyPaid } from "@/lib/dm/ai-gate";
@@ -1938,13 +1940,15 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
               .some((sent) => !RAN_BY_LOOP.has(sent.name) && !heldAfterRoll.has(sent) && offersTool(catalogue, sent.name)),
           ),
     );
+    const travel = toolCalls.find((toolCall) => toolCall.name === "travel");
     const runLocationCall = (locationCall: (typeof toolCalls)[number]): ToolResult => {
       // Through the argument door every other call passes (play-test
       // 2026-12-19): a who-goes id cut short in its middle reached
       // planPartyMove, which reads a ref naming nobody as no ref, and the
       // move answered ok.
       const door = modelCallArguments(campaign, locationCall.name, locationCall.rawArguments, sheets);
-      const rawArguments = "refusal" in door ? "" : door.rawArguments;
+      const sentMove = "refusal" in door ? "" : door.rawArguments;
+      const rawArguments = travel && locationCall.name === "move_party" && sentMove ? withTravellers(sentMove, argsObject(travel.rawArguments), campaign) : sentMove;
       // A move_party lands where a travel spell cast earlier takes it, and
       // one sent beside that spell's cast waits for it (issue 1352,
       // src/lib/dm/magic-arrival.ts).
@@ -1983,6 +1987,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       }
       runLocationCall(locationCall);
     }
+    travelBeside(campaign.id, Boolean(travel) && locationCalls.some((locationCall) => locationCall.name === "move_party" && accepted.has(locationCall)));
     const moreToolsResults = new Map<string, ToolResult>();
     for (const moreCall of toolCalls.filter((toolCall) => toolCall.name === MORE_TOOLS)) {
       moreToolsResults.set(moreCall.id ?? MORE_TOOLS, handleMoreTools(campaign, turn, imageEnabled, moreCall.rawArguments));
