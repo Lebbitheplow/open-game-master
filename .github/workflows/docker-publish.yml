@@ -13,7 +13,9 @@ name: Publish Docker image
 #
 # A failed release run is retried with "Re-run jobs", which replays its
 # release event and so its channel. Also runnable by hand against any tag or
-# branch, which publishes that version's tag (or :edge) and nothing else.
+# branch, which publishes that version's tag (or :edge) and nothing else. With
+# "trial" ticked it builds and starts the image and publishes nothing: run that
+# on the release branch before the release goes out.
 #
 # GHCR needs no setup: it authenticates with the built-in GITHUB_TOKEN.
 #
@@ -40,6 +42,11 @@ on:
         description: "Image tag to publish (defaults to the ref name)"
         required: false
         type: string
+      trial:
+        description: "Build and start the image, publish nothing"
+        required: false
+        type: boolean
+        default: false
 
 env:
   DOCKERHUB_IMAGE: lebbi/open-game-master
@@ -191,6 +198,18 @@ jobs:
             echo "describe=${short}" >> "$GITHUB_OUTPUT"
           fi
 
+      # The Next.js build alone takes 14 of the machine's 16 GB; with room to
+      # spill, a little more of the app does not end a release half published.
+      - name: Give the build more swap
+        if: ${{ steps.channel.outputs.mode == 'build' }}
+        run: |
+          sudo fallocate -l 6G /swap-build
+          sudo chmod 600 /swap-build
+          sudo mkswap /swap-build
+          sudo swapon /swap-build
+          free -h
+          df -h /
+
       - name: Build and push
         if: ${{ steps.channel.outputs.mode == 'build' }}
         uses: docker/build-push-action@v6
@@ -202,7 +221,8 @@ jobs:
           # --build); next.config.ts and the Dockerfile keep that host's
           # onnxruntime binding, so embeddings work there too (issue #39).
           platforms: linux/amd64
-          push: true
+          push: ${{ !inputs.trial }}
+          load: ${{ inputs.trial == true }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           # The build context has no .git: the About dialog is told which
@@ -218,20 +238,20 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      - name: Smoke test the published image
+      - name: Smoke test the image
         run: |
           tag=$(printf '%s' '${{ steps.meta.outputs.tags }}' | head -1)
-          echo "Pulling and starting $tag"
+          echo "Starting $tag"
           docker run -d --name odm-smoke -p 3005:3005 "$tag"
           for _ in $(seq 1 30); do
             if curl -sf http://127.0.0.1:3005/api/health > /dev/null; then
-              echo "Published image answers /api/health."
+              echo "The image answers /api/health."
               docker rm -f odm-smoke
               exit 0
             fi
             sleep 2
           done
-          echo "Published image never became healthy."
+          echo "The image never became healthy."
           docker logs odm-smoke
           docker rm -f odm-smoke
           exit 1
