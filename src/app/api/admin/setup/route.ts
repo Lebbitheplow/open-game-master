@@ -94,6 +94,8 @@ export async function POST(request: Request) {
   });
   const listing = await listModels(baseUrl, key);
   if (!listing.ok) {
+    // The admin's Server log is where someone stuck on this step looks next.
+    console.warn(`[setup] could not list the models at ${baseUrl || "a blank address"}: ${listing.error}`);
     return Response.json(listing);
   }
   // The models that can narrate, with the catalog's window and deprecations

@@ -90,6 +90,40 @@ test("Test backend plays the test turn for the storyteller only", async () => {
     assert.equal(utility.trial, undefined, "a utility model is not sent a storyteller's turn");
     assert.equal(turnCalls.length, 0, "and nothing of it is spent");
   } finally {
+    vi.restoreAllMocks();
+  }
+});
+
+// A player whose own server would not connect opened the Server log and found
+// it empty: the page said why once, and nothing wrote it down.
+test("a backend that is turned down says so in the server's log, and never its key", async () => {
+  const warned = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+  const healthy = globalThis.fetch;
+  const said = () => warned.mock.calls.flat().join("\n");
+  try {
+    globalThis.fetch = async () => Response.json({ error: { message: "missing or wrong API key" } }, { status: 401 });
+    assert.equal((await (await probe("story")).json()).ok, false);
+    assert.match(said(), /\[backend-probe\] route-model at https:\/\/route\.test\/v1: .*401/);
+
+    warned.mockClear();
+    globalThis.fetch = async (url, init) => (JSON.parse(init.body).stream ? healthy(url, init) : Response.json({ choices: [{ message: { role: "assistant", content: "7" } }] }));
+    assert.equal((await (await probe("story")).json()).ok, false);
+    assert.match(said(), /did not call the test tool as asked/);
+
+    warned.mockClear();
+    globalThis.fetch = async () => { throw new TypeError("fetch failed"); };
+    const { POST: setup } = await import("../src/app/api/admin/setup/route.ts");
+    const listed = await (await setup(new Request("http://localhost/api/admin/setup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "models", baseUrl: "http://192.168.1.20:8080", apiKey: "my-own-secret" }),
+    }))).json();
+    assert.equal(listed.ok, false);
+    assert.match(said(), /\[setup\] could not list the models at http:\/\/192\.168\.1\.20:8080\/v1: Nothing answered/);
+    assert.doesNotMatch(said(), /my-own-secret/);
+  } finally {
+    globalThis.fetch = healthy;
+    vi.restoreAllMocks();
     removeTempDir(dir);
   }
 });
