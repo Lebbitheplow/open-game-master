@@ -597,6 +597,7 @@
     "lib/dm/asked-check-logic.ts#str-key": [["key",1,"SKILL_NAMES read by a skill's id from skills.json (engine vocabulary)"]],
     "lib/dm/player-word.ts#str-list": [["key",1,"the tool argument names that carry the acting character (characterId, casterId, casterCharacterId, healerId, token)"]],
     "lib/srd/chosen-element.ts#str-eq": [["key",1,"a feature's source, the sheet schema's enum"]],
+    "lib/srd/derived-as-rolled.ts#str-eq": [["key",2,"the part labels \"expertise\" and \"proficiency\" srd/derived.ts itself writes (engine vocabulary), translated only when drawn"]],
     "lib/srd/subclass-choice-picks.ts#str-eq": [["key",4,"a feature's source (the sheet schema's enum) and the workshop's choice and option ids"]],
     "lib/content/subclass-choices.ts#toUpperCase": [["display",1,"a damage type and a skill's words capitalised for a feature name and a summary"]],
     "lib/content/subclass-choices.ts#str-eq": [["key",1,"a skill id's own \"of\", kept lower case in its shown name"]],

@@ -53,7 +53,8 @@ import type { CampaignMember } from "@/lib/campaign-types";
 import type { Note } from "@/lib/db/notes";
 import type { Genre, LastingCompanionBlock } from "@/lib/schemas/game-settings";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { computeSheetDerived, formatModifier } from "@/lib/srd";
+import { formatModifier } from "@/lib/srd";
+import { derivedAsRolled } from "@/lib/srd/derived-as-rolled";
 import { resourceDisplayName } from "@/lib/srd/class-resources-fr";
 import { sheetResourceName } from "@/lib/srd/class-resources";
 import { conditionWord } from "@/lib/battlemap/hand-display";
@@ -498,7 +499,7 @@ export function PartyPanel({
         onReset={order.reset}
       />
       {order.ordered.map((sheet, cardIndex) => {
-        const derived = computeSheetDerived(sheet);
+        const derived = derivedAsRolled(sheet);
         const mine = sheet.userId === meUserId;
         // Companions belong to nobody at the table, so their portrait is
         // whoever runs the story's to set (uploaded, since the render that

@@ -21,7 +21,8 @@ import { Ribbon } from "@/components/ui/Ribbon";
 import { cn } from "@/lib/cn";
 import { useLocale, useT } from "@/lib/locale";
 import type { CreateSheetInput } from "@/lib/schemas/sheet";
-import { computeSheetDerived, formatModifier, speedFor, type DerivedPart,
+import { derivedAsRolled } from "@/lib/srd/derived-as-rolled";
+import { formatModifier, speedFor, type DerivedPart,
   mathPartLabel,
 } from "@/lib/srd";
 import { formatPrice, purseCopper } from "@/lib/srd/currency";
@@ -88,7 +89,7 @@ export function SheetSections({
   const locale = useLocale();
   // The same working the session sheet shows, from the same function, so a
   // library character reads its saves and skills before it ever sits down.
-  const derived = computeSheetDerived({
+  const derived = derivedAsRolled({
     abilities: sheet.abilities,
     level,
     proficiencies: sheet.proficiencies,

@@ -5,6 +5,7 @@ import { owedChoices } from "@/lib/srd/owed-choices";
 import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { returnFocus } from "@/components/ui/return-focus";
+import { derivedAsRolled } from "@/lib/srd/derived-as-rolled";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { FileDown, Minus, Plus, PawPrint, Share2, Wrench, X } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -21,7 +22,6 @@ import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import {
   acBreakdownFor,
-  computeSheetDerived,
   formatModifier,
   sheetSize,
   type DerivedPart,
@@ -101,7 +101,7 @@ const resourceHelp = (id: string, sheet: CharacterSheet) => sheetResourceDef(id,
 // those controls are drawn only for the DM and the party lead, on any sheet.
 // Notes stay private to the sheet's owner.
 // Every derived number's working, the way AC has always shown its own.
-// computeSheetDerived returns the parts it summed, so a hover can say where a
+// derivedAsRolled returns the parts it summed, so a hover can say where a
 // +7 came from without this file knowing a single rule.
 function explainParts(t: (key: string, vars?: Record<string, string | number>) => string, parts: DerivedPart[]): string {
   // The parts' own labels are the math's English words; the reader's words
@@ -164,7 +164,7 @@ export function CharacterSheetDialog({
   const backgroundShown = sheet.background
     ? contentName("backgrounds", sheet.backgroundLabel ?? titleCase(sheet.background), locale)
     : "";
-  const derived = computeSheetDerived(sheet);
+  const derived = derivedAsRolled(sheet);
   const armor = acBreakdownFor(sheet);
   const attunedCount = sheet.equipment.filter((item) => item.attuned).length;
   // Items that grow and enhancements (src/components/sheet/SheetItemMagic.tsx),

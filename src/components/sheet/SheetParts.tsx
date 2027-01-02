@@ -376,7 +376,10 @@ export function SkillRows({
   // the English name, which is what the art is filed under.
   const locale = useLocale();
   const t = useT();
+  // The skill last opened stays named while its dialog closes, or the panel
+  // would empty and shrink in front of the reader as it leaves.
   const [selected, setSelected] = useState<SheetSkill | null>(null);
+  const [open, setOpen] = useState(false);
 
   // Returning focus from the dialog must not reopen the hover preview.
   const returningTo = useRef<SheetSkill | null>(null);
@@ -411,7 +414,10 @@ export function SkillRows({
                   if (returningTo.current === skill) event.preventDefault();
                   returningTo.current = null;
                 }}
-                onClick={() => setSelected(skill)}
+                onClick={() => {
+                  setSelected(skill);
+                  setOpen(true);
+                }}
               >
                 <GameIcon icon={{ kind: "glyph", key: `skill-${skill.name}` }} size="size-5" />
                 <span className="grow truncate">{skillLabel(skill.id, locale)}</span>
@@ -424,12 +430,10 @@ export function SkillRows({
         })}
       </div>
       <Dialog
-        open={!!selected}
-        onOpenChange={(open) => {
-          if (!open) {
-            returningTo.current = selected;
-            setSelected(null);
-          }
+        open={open}
+        onOpenChange={(next) => {
+          if (!next) returningTo.current = selected;
+          setOpen(next);
         }}
         title={selected && skillLabel(selected.id, locale)}
         width="w-[min(92vw,22rem)]"
