@@ -68,6 +68,21 @@ await test("The rogue's Stealth for everyone is rolled by everyone, against one 
   assert.equal(rolls().length - before, 4, "one roll for the guard and one for each of them");
 });
 
+await test("A dead hero left behind is no failure of the three who sneak, nor of a group nobody was named for.", async () => {
+  const before = world.sheet(fen.id);
+  world.patch(fen.id, { currentHp: 0, conditions: ["unconscious", "prone"], deathSaves: { successes: 0, failures: 3, stable: false, dead: true } });
+  world.dice(9, 15, 2);
+  const out = await ai({ againstMonster: "Guard", reason: "Vesper leads the party past the guard" }, { said: "I lead us past in the shadows." });
+  world.clearDice();
+  assert.deepEqual(out.results?.map((entry) => entry.name), ["Vesper Ilmarin", "Hedda Karrow"], JSON.stringify(out));
+  assert.equal(out.passed, true, "one of two is half of them");
+  const turn = createDmTurn(world.campaignId, []);
+  const sheets = listSheets(world.campaignId);
+  const all = await dispatchAdjudication("group_check", JSON.stringify({ skill: "athletics", difficulty: "easy", reason: "Hauling the boat up" }), { campaign: world.campaign(), turn, sheets, sheetsById: new Map(sheets.map((sheet) => [sheet.id, sheet])), realDiceUserIds: new Set(), aiCall: false });
+  assert.equal(all.total, 2, JSON.stringify(all));
+  world.patch(fen.id, { currentHp: before.currentHp, conditions: [], deathSaves: null });
+});
+
 await test("A hero who goes alone rolls alone, and the answer says whom it hides.", async () => {
   world.dice(15);
   const out = await ai({ difficulty: "moderate", reason: "Vesper creeps up the dark alley to the window" }, { said: "I creep up to the window. Wait here." });

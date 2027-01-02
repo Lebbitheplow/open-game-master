@@ -2,6 +2,7 @@
 // (src/lib/dm/group-sneak-logic.ts says what makes a group).
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
+import { canAct } from "@/lib/dm/can-act";
 import { collectExchanges } from "@/lib/dm/engine-boundary";
 import { sneaksTogether } from "@/lib/dm/group-sneak-logic";
 import { sceneSheets } from "@/lib/dm/party-split";
@@ -28,9 +29,12 @@ function rollingStealth(turn: DmTurn, heroes: CharacterSheet[]): Set<string> {
 }
 
 // A summoned creature stays by its caster and rolls for itself when the GM
-// asks it to: the group is the heroes.
+// asks it to: the group is the heroes. One who is dead, or lies senseless, is
+// carried or left behind and hides nobody: Vesper, dead at the inn, was a
+// failure against the three who crept past the guard (live table of
+// 2027-01-01).
 export function sneakingGroup(campaign: Campaign, turn: DmTurn, roller: CharacterSheet, sheets: CharacterSheet[], reason: string): { group: CharacterSheet[]; beside: CharacterSheet[] } {
-  const heroes = sceneSheets(campaign.id, sheets).filter((sheet) => !sheet.summon);
+  const heroes = sceneSheets(campaign.id, sheets).filter((sheet) => !sheet.summon && canAct({ sheet, encounter: null, kind: "action" }).ok);
   const rolling = rollingStealth(turn, heroes);
   const together = sneaksTogether({
     roller,
