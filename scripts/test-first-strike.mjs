@@ -59,6 +59,52 @@ test("A blow said in the present at somebody there is a strike.", () => {
   }
 });
 
+test("A sneak attack is a strike, however the player puts it.", () => {
+  const CAMP = "Two bandits crouch by a small fire, their backs to the treeline. One of them is counting coins.";
+  for (const line of [
+    "I sneak attack the bandit.",
+    "I try to sneak attack one of the bandits.",
+    "I use sneak attack on the bandit.",
+    "I'm using sneak attack on the one counting coins.",
+    "I make a sneak attack on the nearest bandit.",
+    "I want to start with a sneak attack.",
+    "I creep up on them and sneak attack.",
+    "I attempt a sneak attack with my dagger.",
+    "I do a sneak attack against the bandit with my shortbow.",
+    "I surprise attack the bandits.",
+    "Bram uses sneak attack on the bandit.",
+    "I make an attack with my axe.",
+    "Sneak attack!",
+    "Sneak attack on the bandit with my dagger!",
+  ]) {
+    strikes(line, CAMP);
+  }
+  for (const line of [
+    "Can I sneak attack the bandit?",
+    "I think about a sneak attack on the bandit.",
+    "If he turns, I sneak attack him.",
+    "Sneak attack when he turns.",
+    "Sneak attack damage is 2d6.",
+    "I prepare a sneak attack on the bandits.",
+    "I don't sneak attack the bandit.",
+    "We keep watch for a sneak attack.",
+    "I warn Cora of a sneak attack.",
+    "I sneak past the bandits.",
+    "I use the attack as a distraction.",
+    "I make a deal with the bandit.",
+  ]) {
+    leaves(line, CAMP);
+  }
+  // Somebody has to be there for it.
+  leaves("Sneak attack!", "The road bends through the pines. Smoke rises somewhere ahead.");
+  // The correction sends them in unseen, and nobody who said nothing of it.
+  assert.match(unopenedStrikePrompt("Bram", { quote: "I sneak attack the bandit.", target: "bandits" }), /unseen \["Bram"\]/);
+  assert.doesNotMatch(unopenedStrikePrompt("Bram", { quote: "I attack the bandit.", target: "bandits" }), /unseen/);
+  for (const [line, language] of [["Ich mache einen Schleichangriff auf den Räuber.", "german"], ["Hago un ataque furtivo al bandido.", "spanish"], ["Faço um ataque furtivo.", "portuguese"], ["Ik doe een sluipaanval.", "dutch"], ["Jag gör en smygattack.", "swedish"]]) {
+    assert.ok(mayStrike(line, language), line);
+  }
+});
+
 test("Threats, drawn weapons and aim taken without loosing open nothing.", () => {
   for (const line of [
     "I draw my sword.",

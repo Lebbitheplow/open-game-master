@@ -318,6 +318,16 @@ export function describeContentEntry(data: Record<string, unknown> | undefined, 
         .join("\n")}`,
     );
   }
+  // A spell's row keeps what the M in "V, S, M" is, and what a higher slot
+  // does, beside its text: the card of a spell showed neither.
+  const material = spellMaterial(data);
+  if (material) {
+    parts.push(`**${t ? t("Components") : "Components"}.** ${material}`);
+  }
+  const higher = textOf(data.higher_level).trim();
+  if (higher && !parts.join("\n").includes(higher.slice(0, 60))) {
+    parts.push(`**${t ? t("At higher levels") : "At higher levels"}.** ${higher}`);
+  }
   // A background's feature is a field of its own.
   const feature = typeof data.feature === "string" ? data.feature.trim() : "";
   const featureText = textOf(data.feature_desc).trim();
@@ -368,8 +378,31 @@ export function spellRowConcentrates(data: Record<string, unknown> | undefined):
   return Boolean(data && flagged(data.concentration));
 }
 
-// The one-line summary shown under a spell's name in a picker: level, school
-// and the flags that change how it is cast.
+// How long a spell lasts, as its row says it. "Concentration, up to 1 minute"
+// says in one line what the flag beside it marks.
+export function spellDuration(data: Record<string, unknown>): string {
+  const said = String(data.duration ?? "").trim().replace(/^concentration,?\s*/i, "");
+  return said.charAt(0).toUpperCase() + said.slice(1);
+}
+
+// "V, S, M (a pinch of sand)": nothing for a spell that takes no material, or
+// whose row does not say which.
+function spellMaterial(data: Record<string, unknown>): string {
+  const components = spellComponents(data);
+  const inside = /\(([^]+)\)\s*$/.exec(String(data.components ?? ""))?.[1];
+  const material = (inside ?? (typeof data.material === "string" ? data.material : "")).trim().replace(/\.$/, "");
+  return material && /\bM\b/.test(components) ? `${components} (${material.charAt(0).toLowerCase()}${material.slice(1)})` : "";
+}
+
+// V, S and M, without what the M is: that is in the spell's own text.
+export function spellComponents(data: Record<string, unknown>): string {
+  const said = String(data.components ?? "").replace(/\s*\(.*$/, "").trim();
+  return /^none$/i.test(said) ? "" : said;
+}
+
+// The one-line summary shown under a spell's name in a picker: level, school,
+// how it is cast, how long it lasts, what it takes, and the flags that change
+// how it is cast.
 export function spellSummary(data: Record<string, unknown> | undefined, t?: ((key: string, vars?: Record<string, string | number>) => string) & { locale?: Locale }): string {
   if (!data) {
     return "";
@@ -382,12 +415,15 @@ export function spellSummary(data: Record<string, unknown> | undefined, t?: ((ke
     const schoolName = t(school.charAt(0).toUpperCase() + school.slice(1));
     return [level === 0 ? t("{school} cantrip", { school: schoolName }) : t("level {level} {school}", { level, school: schoolName }),
       ...["casting_time", "range"].map(field => translateContext(t.locale!, String(data[field] ?? ""), field === "range" ? "spell.metadata.range" : "spell.metadata.casting_time")),
+      translateContext(t.locale, spellDuration(data), "spell.metadata.duration"), spellComponents(data),
       flagged(data.concentration) ? t("Concentration") : "", flagged(data.ritual) ? t("Ritual") : ""].filter(Boolean).join(" · ");
   }
   const parts = [
     level === 0 ? `${school} cantrip` : `level ${level} ${school}`.trim(),
     String(data.casting_time ?? ""),
     String(data.range ?? ""),
+    spellDuration(data),
+    spellComponents(data),
     flagged(data.concentration) ? "concentration" : "",
     flagged(data.ritual) ? "ritual" : "",
   ].filter(Boolean);

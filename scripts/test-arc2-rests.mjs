@@ -11,7 +11,7 @@ import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { call, fakeModel, reply } from "./lib/enforce-narrator.mjs";
 
-const { asksForRest, planRest, restsUntilDaybreak, restUntilOf } = await import("../src/lib/dm/rest-until-logic.ts");
+const { asksForRest, planRest, restsUntilDaybreak, restUntilOf, untilItCounts, waitsUntilItCounts } = await import("../src/lib/dm/rest-until-logic.ts");
 const { getClock, setClockInstant } = await import("../src/lib/db/clock.ts");
 const { listRecentMessages } = await import("../src/lib/db/messages.ts");
 const { describeDuration } = await import("../src/lib/dm/calendar.ts");
@@ -48,6 +48,27 @@ await test("whether the newest posts ask for a rest at all", () => {
     assert.equal(asksForRest(no, "english"), false, no);
   }
   assert.equal(asksForRest("Riposiamo qui.", "italian"), null, "a language not read here is nobody's no");
+});
+
+await test("words that wait for the hour a long rest counts again", () => {
+  for (const [yes, language] of [
+    ["We wait until we can long rest.", "english"],
+    ["Let's just wait here till we're able to take a long rest again.", "english"],
+    ["We stay until a long rest is possible.", "english"],
+    ["Wait until then, then rest.", "english"],
+    ["Wir warten, bis wir wieder eine lange Rast machen können.", "german"],
+    ["On attend jusqu'à ce qu'on puisse prendre un repos long.", "french"],
+    ["Esperamos hasta que podamos hacer un descanso largo.", "spanish"],
+  ]) {
+    assert.equal(waitsUntilItCounts(yes, language), true, yes);
+  }
+  for (const no of ["We can rest here.", "We wait until dawn.", "We don't wait until we can rest, we go on.", "I keep watch until the others can see me."]) {
+    assert.equal(waitsUntilItCounts(no, "english"), false, no);
+  }
+  for (const field of ["it counts", "until it counts", "when a long rest counts", "until we can long rest"]) {
+    assert.equal(untilItCounts(field), true, field);
+  }
+  assert.equal(untilItCounts("when the moon is up"), false);
 });
 
 await test("the plan: wait first, sleep in a little to make it count, never a second day", () => {
@@ -105,7 +126,7 @@ await test("a clock time in the field is kept, and one that is none is asked for
   const before = now();
   const junk = await world.invoke("take_rest", { kind: "long", until: "when the moon is up" });
   assert.equal(junk.ok, false);
-  assert.match(junk.error, /a clock time such as "06:00", or "first light"/);
+  assert.match(junk.error, /a clock time such as "06:00", "first light", or "it counts"/);
   assert.equal(now(), before);
 });
 
@@ -144,6 +165,27 @@ await test("asked for by the players it is taken: waited out in camp when that i
   assert.equal(clockAt(), "07:30");
   assert.equal(world.sheet(isk.id).currentHp, 30);
   assert.match(rest.note, /Begun sooner it would not have counted/);
+});
+
+await test("'wait until we can long rest' is one call, however far off that hour is", async () => {
+  // Last night ended at 07:30, and it is 09:00: a long rest begun at 23:30
+  // will count.
+  for (const [line, args] of [
+    ["We wait here until we can long rest, then sleep.", { kind: "long" }],
+    ["All right, we wait for that and sleep.", { kind: "long", until: "it counts" }],
+  ]) {
+    setHour(0, 9);
+    world.patch(isk.id, { currentHp: 4 });
+    const before = now();
+    model.script([reply({ calls: [call("take_rest", args)] }), reply({ text: "The day goes by, and then the night." })]);
+    await model.turn(world, line, isk.id, isk.userId);
+    const rest = restOf(model.requests[1]);
+    assert.equal(rest?.ok, true, JSON.stringify(rest));
+    assert.equal(clockAt(), "07:30", line);
+    assert.ok(now() - before < 1440, "a day at the most");
+    assert.equal(world.sheet(isk.id).currentHp, 30, "the rest counted");
+    assert.match(rest.note, /They spent 14 hours 30 minutes in camp first, then rested 8 hours\./);
+  }
 });
 
 await test("a person running the table rests the party when they say so", async () => {

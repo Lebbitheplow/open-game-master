@@ -129,7 +129,7 @@ await test("a long rest too soon after the last counts as a short rest, and says
   // eight hours. The first ended at `started - 120`.
   const countsFrom = started - 120 + 1440 - 480;
   assert.match(out.longRestFrom ?? "", new RegExp(`A long rest begun at ${hourOf(countsFrom)} or later will count for them`));
-  assert.match(out.longRestFrom ?? "", new RegExp(`pass_time \\{"until":"${hourOf(countsFrom)}"\\}, then take_rest long`));
+  assert.match(out.longRestFrom ?? "", /in one call: take_rest \{"kind":"long","until":"it counts"\}/);
   longRestFrom = hourOf(countsFrom);
   // No "Dawn" card over a rest that was no new day for anyone.
   assert.equal(cards.length, 1, `a rest too soon showed a card: ${JSON.stringify(cards)}`);

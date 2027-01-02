@@ -28,6 +28,9 @@ type RestWords = {
   night: string;
   // Resting at all: what the newest posts are read for.
   rest: string;
+  // Waiting for the hour a long rest can be had again: "until we can long
+  // rest", "until a long rest counts".
+  counts: string;
   // What turns the words after it into their opposite, and whether it may
   // stand behind the verb ("wir rasten nicht").
   not: string;
@@ -42,6 +45,8 @@ const WORDS: Partial<Record<TableLanguage, RestWords>> = {
     until: "until|till|til|'til|through\\s+to",
     night: "(?:for|through|out)\\s+the\\s+night(?!['’])|overnight|the\\s+night\\s+through|(?:a|the)\\s+(?:full\\s+|whole\\s+|good\\s+)?night'?s\\s+(?:rest|sleep|camp)|sleep\\s+the\\s+night",
     rest: "rest|rests|rested|resting|sleep|sleeps|sleeping|camp|camps|camping|bed|beds|bedding|bedrolls?|nap|naps|breather|turn(?:s|ing)?\\s+in(?=\\s*(?:[.,;!?]|$)|\\s+(?:for|early|now))|overnight|lie\\s+down|lay\\s+down",
+    counts:
+      "(?:until|till|til|'til)\\s+(?:then|it\\s+counts|it's\\s+possible)|(?:until|till|til|'til)\\s+(?:[\\p{L}'’]+\\s+){0,4}?(?:can|could|able|may|allowed|ready)\\s+(?:[\\p{L}'’]+\\s+){0,4}?(?:rest|sleep|camp)|(?:until|till|til|'til)\\s+(?:(?:a|the|our|another|next)\\s+){0,2}(?:long\\s+)?rest\\s+(?:[\\p{L}'’]+\\s+){0,3}?(?:possible|counts?|available|allowed|ready|works?)",
     not: "not|never|no|cannot|can't|don't|won't|without|instead\\s+of|rather\\s+than",
   },
   german: {
@@ -49,6 +54,8 @@ const WORDS: Partial<Record<TableLanguage, RestWords>> = {
     until: "bis",
     night: "(?:für|über|durch)\\s+die\\s+nacht|die\\s+nacht\\s+(?:über|durch)|die\\s+ganze\\s+nacht|nachtlager|nachtruhe",
     rest: "rast\\p{L}*|ruh\\p{L}*|schlaf\\p{L}*|schläf\\p{L}*|lager\\p{L}*|nachtlager|nachtruhe|ausruhen|übernacht\\p{L}*|pause",
+    counts:
+      "bis\\s+dahin|bis\\s+(?:[\\p{L}]+\\s+){0,5}?(?:rasten|ruhen|schlafen|rast\\s+(?:machen|einlegen))\\s+(?:können|dürfen|kann|darf)|bis\\s+(?:[\\p{L}]+\\s+){0,3}?rast\\s+(?:[\\p{L}]+\\s+){0,2}?(?:möglich|zählt|erlaubt|geht)",
     not: "nicht|nie|kein\\p{L}*|ohne|statt",
     notAfter: true,
   },
@@ -57,6 +64,8 @@ const WORDS: Partial<Record<TableLanguage, RestWords>> = {
     until: "jusqu['’]?(?:à|au|aux|en)?",
     night: "(?:pour|toute)\\s+la\\s+nuit|une\\s+(?:bonne\\s+)?nuit\\s+de\\s+(?:repos|sommeil)|passer\\s+la\\s+nuit|passons\\s+la\\s+nuit",
     rest: "repos\\p{L}*|dor\\p{L}*|camp\\p{L}*|sommeil|bivoua\\p{L}*|nuit|pause",
+    counts:
+      "jusque[- ]là|jusqu['’]à\\s+(?:ce\\s+(?:que|qu['’])\\s*|pouvoir\\s+)(?:[\\p{L}'’]+\\s+){0,5}?(?:repos\\p{L}*|dormir)|(?:jusqu['’]à\\s+ce\\s+qu['’]un|avant\\s+qu['’]un)\\s+(?:long\\s+)?repos\\s+(?:long\\s+)?(?:[\\p{L}'’]+\\s+){0,2}?(?:possible|compte)",
     not: "ne|n'|pas|jamais|sans",
   },
   spanish: {
@@ -64,6 +73,8 @@ const WORDS: Partial<Record<TableLanguage, RestWords>> = {
     until: "hasta",
     night: "(?:por|toda)\\s+la\\s+noche|pasar\\s+la\\s+noche|pasamos\\s+la\\s+noche",
     rest: "descans\\p{L}*|dorm\\p{L}*|duerm\\p{L}*|acamp\\p{L}*|campamento|noche|siesta|pausa",
+    counts:
+      "hasta\\s+entonces|hasta\\s+(?:que\\s+)?(?:[\\p{L}]+\\s+){0,3}?(?:podamos|pueda|puedan|poder)\\s+(?:[\\p{L}]+\\s+){0,4}?(?:descans\\p{L}*|dormir|acampar)|hasta\\s+que\\s+(?:un\\s+|el\\s+)?descanso\\s+(?:[\\p{L}]+\\s+){0,3}?(?:posible|cuente)",
     not: "no|nunca|sin",
   },
 };
@@ -103,6 +114,18 @@ export function restsUntilDaybreak(text: string, language: TableLanguage): boole
       (words) => says(sentence, `(?:${words.until})\\s+(?:${words.daybreak})`, words) || (says(sentence, words.night, words) && says(sentence, words.rest, words)),
     ),
   );
+}
+
+// Whether words ask to wait out the hours until a long rest counts again: "we
+// wait until we can long rest" (a player's report, 2027-01-02: it took the
+// storyteller a wait, then a rest, and often only one of them came).
+export function waitsUntilItCounts(text: string, language: TableLanguage): boolean {
+  return sentences(text).some((sentence) => readable(language).some((words) => says(sentence, words.counts, words)));
+}
+
+// take_rest's `until` sent as that same hour: "it counts".
+export function untilItCounts(said: string): boolean {
+  return /\bcounts?\b/i.test(said) || Object.values(WORDS).some((words) => at(words.counts).test(said) || at(words.counts).test(`until ${said}`));
 }
 
 // Whether the players' words ask for a rest at all. At a table whose language

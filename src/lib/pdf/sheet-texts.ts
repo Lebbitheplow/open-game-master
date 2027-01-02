@@ -4,7 +4,7 @@ import { classListFor } from "@/lib/srd/multiclass";
 import { loadClassFeatureText } from "@/lib/classes/feature-text";
 import { contentReadingData } from "@/lib/content/published-reading-logic";
 import { scopeQuery } from "@/lib/content-scope";
-import { contentSlug, describeContentEntry, describeFeature, spellRowConcentrates } from "@/lib/help";
+import { contentSlug, describeContentEntry, describeFeature, spellComponents, spellDuration, spellRowConcentrates } from "@/lib/help";
 import { buildItemSheet } from "@/lib/help/item-sheet";
 import { bundledSpellFacts } from "@/lib/srd/spell-facts";
 import { textKey } from "@/lib/language/text-logic";
@@ -85,15 +85,12 @@ export async function sheetTexts(c: PdfCharacter, { t, locale }: { t: T; locale:
 const word = (value: unknown) => (typeof value === "string" ? value.trim() : typeof value === "number" ? String(value) : "");
 
 function lineOf(name: string, data: Record<string, unknown>, t: T): SpellLine {
-  // "Concentration, up to 1 minute" says in one column what the table marks
-  // in another.
-  const duration = word(data.duration).replace(/^concentration,?\s*/i, "");
-  const said = duration.charAt(0).toUpperCase() + duration.slice(1);
+  const said = spellDuration(data);
   return {
     level: Number(data.level_int ?? data.level ?? bundledSpellFacts(name)?.level ?? 0) || 0,
     time: word(data.casting_time),
     range: word(data.range),
-    components: word(data.components).replace(/\s*\(.*$/, ""),
+    components: spellComponents(data),
     duration: said ? t(said, { context: "spell.metadata.duration" }) : "",
     concentration: spellRowConcentrates(data),
     ritual: /^(yes|true)$/i.test(word(data.ritual)) || data.ritual === true,

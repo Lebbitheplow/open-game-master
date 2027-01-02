@@ -127,7 +127,11 @@ const OUT_OF_CHARACTER = /^\s*(?:\(|\[|\/\/|ooc\b)/i;
 const QUOTED = /["“«„][^"“”«»„]*["”»“]?|(?<![\p{L}])['‘][^'’\n]{2,}[.,!?…]['’](?![\p{L}])/gu;
 
 // Verbs of a blow at somebody. `bare`: may stand with no target said.
-const BARE = "attack|lunge|charge|strike|fight|shoot|fire|swing|stab|slash";
+// A blow called by its name in the rules is the same blow: "I sneak attack the
+// bandit" and "I use sneak attack on him" opened nothing (a player's report,
+// 2027-01-02).
+const NAMED = "(?:sneak|surprise)[- ]?attack";
+const BARE = `${NAMED}|attack|lunge|charge|strike|fight|shoot|fire|swing|stab|slash`;
 const STRUCK = `${BARE}|hit|punch|kick|cut|slice|thrust|smash|bash|smite|backstab|ambush|pounce|cleave|headbutt|behead|kill|slay|murder|assassinate|rush|tackle|stamp|stomp`;
 const WEAPON = "axe|handaxe|hatchet|dagger|knife|knives|spear|javelin|dart|hammer|trident|arrow|bolt|sword|shortsword|longsword|blade|mace|rapier|scimitar|club|staff|stone|rock|star|stars";
 // "I", "we", or the hero by name; then only words of manner before the verb.
@@ -160,7 +164,7 @@ function aimOf(after: string, bare: boolean, foes: Scene): Aim {
     return { target: null };
   }
   const rest = after.replace(/^\s+/, "").replace(/^(?:right|straight|back|out|wildly|hard|again|a (?:sneak )?(?:attack|blow|punch|kick|shot|arrow|strike)|an arrow|(?:my|the) \w+)\s+(?=(?:at|into|against)\s)/i, "").replace(/^(?:at|into|against|on|for)\s+/i, "");
-  const plain = new RegExp(String.raw`^(?:him|her|them|it|one of them|both(?: of them)?|all of them|one|the one|the ones)(?=\s*[.,;:!]|\s*$|\s+(?:${STOPS})\b)`, "i").exec(rest);
+  const plain = new RegExp(String.raw`^(?:him|her|them|it|one of them|both(?: of them)?|all of them|one|the ones?(?=\s+\w+ing\b)|the one|the ones)(?=\s*[.,;:!]|\s*$|\s+(?:${STOPS}|\w+ing)\b)`, "i").exec(rest);
   if (plain) {
     return /^it$/i.test(plain[0]) && !/^\s*(?:at\s+)?it/i.test(after) ? null : { target: null };
   }
@@ -200,6 +204,9 @@ function strikeIn(sentence: string, foes: Scene, name: string): Aim {
     // "I attack", "I raise my shield and attack": the first verb of the
     // sentence or a later one of the same "I".
     { pattern: new RegExp(String.raw`(?:${subject}(?:\s+|(?=['’]))|[,;]\s*(?:and\s+|then\s+|and then\s+)?|\b(?:and|then)\s+)${MANNER}${MEANS_TO}${MANNER}(${STRUCK})(?:e?s)?\b`, "gi"), bare: true },
+    // "I use sneak attack on him", "I want to start with a sneak attack", "I
+    // make an attack with my bow": the blow said as a thing that is done.
+    { pattern: new RegExp(String.raw`(?:${subject}(?:\s+|(?=['’]))|[,;]\s*(?:and\s+|then\s+|and then\s+)?|\b(?:and|then)\s+)${MANNER}${MEANS_TO}${MANNER}(?:(?:['’]m|['’]re|am|are|is)\s+)?(?:us(?:e|ing)|mak(?:e|ing)|do(?:ing)?|attempt(?:ing)?|try(?:ing)?|perform(?:ing)?|go(?:ing)? for|(?:start|open|begin)(?:ing)?(?: off)?(?: with)?|launch(?:ing)?|tries|goes for)(?:e?s)?\s+(?:(?:my|an?|the)\s+)?(${NAMED}|(?<=\b(?:my|an?)\s+)(?:(?:first|quick|melee|ranged|stealth|dagger|sword|bow)\s+)?attack)\b`, "gi"), bare: true },
     // "I throw my axe", "I loose a sneak attack at": a weapon sent at somebody.
     { pattern: new RegExp(String.raw`(?:${subject}(?:\s+|(?=['’]))|[,;]\s*(?:and\s+|then\s+|and then\s+)?|\b(?:and|then)\s+)${MANNER}${MEANS_TO}${MANNER}(throw|hurl|fling|loose|launch|cast)(?:e?s)?\s+(?:(?:my|an|a|the|another|one)\s+(?:\w+\s+)?(?:${WEAPON}|attack|shot)\b)?`, "gi"), bare: false },
     // "I draw my shortsword to fight them", "I meet them with my blade".
@@ -210,13 +217,16 @@ function strikeIn(sentence: string, foes: Scene, name: string): Aim {
   ];
   const starts = new RegExp(String.raw`(?:^|[,;:]\s*|\b(?:so|and|then|but)\s+)${subject}(?:\s|['’])`, "i").exec(sentence);
   if (!starts) {
-    return null;
+    // "Sneak attack!" is a whole sentence of a player's, with no "I" in it.
+    const called = new RegExp(`^(?:an?\\s+)?${NAMED}\\b`, "i").exec(sentence);
+    const after = sentence.slice(called?.[0].length ?? 0);
+    return called && !WEIGHED_BEFORE.test(after) && !WEIGHED_AFTER.test(after) ? aimOf(after, true, foes) : null;
   }
   for (const { pattern, bare } of verbs) {
     for (const match of sentence.matchAll(pattern)) {
       const before = sentence.slice(0, match.index);
       const after = sentence.slice(match.index + match[0].length);
-      if (match.index < starts.index || WEIGHED_BEFORE.test(before.slice(Math.max(0, starts.index))) || /\b(?:if|when|unless)\b/i.test(before) || WEIGHED_BEFORE.test(match[0].replace(/would like to/i, "")) || WEIGHED_AFTER.test(after) || NO_BLOW.some(([verb, rest]) => verb.test(match[1]) && rest.test(after))) {
+      if (match.index < starts.index || WEIGHED_BEFORE.test(before.slice(Math.max(0, starts.index))) || /\b(?:if|when|unless)\b/i.test(before) || WEIGHED_BEFORE.test(match[0].replace(/would like to|\bmak(?:es?|ing)\b/gi, "")) || WEIGHED_AFTER.test(after) || NO_BLOW.some(([verb, rest]) => verb.test(match[1]) && rest.test(after))) {
         continue;
       }
       // A weapon thrown with nothing more said goes at whoever is there; one
@@ -342,29 +352,33 @@ function mentions(quote: string, target: string): boolean {
 // correction as for a fight told with no start_encounter, and the same way
 // out (engine-boundary.ts fakeEncounterPrompt).
 export function unopenedStrikePrompt(name: string, strike: Strike): string {
-  return `[System] Your narration leaves ${name}'s attack ("${strike.quote}") with no start_encounter and no roll, so it has not happened. If it is aimed at anyone who could fight back${strike.target ? ` (the ${strike.target})` : ""}, call start_encounter now with them as the enemies, then narrate the fight breaking out from the tool results. Something they named and do not carry costs them only that: they strike with what they have. If there is nobody to fight (they are gone, out of reach, a friend, or it is no creature), call no tool and give the same narration again.`;
+  // Struck from hiding, as they said it: the tool's own word for that is
+  // `unseen`, and without it the fight opens with them in plain sight.
+  const sneaks = /\b(?:sneak|creep|crept|steal(?:th)?|surprise|hid(?:e|den|ing))\w*\b/i.test(strike.quote);
+  return `[System] Your narration leaves ${name}'s attack ("${strike.quote}") with no start_encounter and no roll, so it has not happened. If it is aimed at anyone who could fight back${strike.target ? ` (the ${strike.target})` : ""}, call start_encounter now with them as the enemies, then narrate the fight breaking out from the tool results.${sneaks ? ` They strike from hiding: send unseen ["${name}"] unless the foe already sees them.` : ""} Something they named and do not carry costs them only that: they strike with what they have. If there is nobody to fight (they are gone, out of reach, a friend, or it is no creature), call no tool and give the same narration again.`;
 }
 
 // ---- other languages ------------------------------------------------------------------
 
 // The stems of attacking, shooting, striking and throwing at every other
-// table: a word of one of them sends the line to the word reader, and a line
+// table, a sneak attack's own noun with them ("ich mache einen
+// Schleichangriff" holds no verb of a blow): a word of one of them sends the line to the word reader, and a line
 // with none is never read, so an ordinary turn costs nothing.
 const STRIKE_STEMS: Partial<Record<TableLanguage, string>> = {
-  danish: "angrib|slår|hugger|stikker|skyder|kaster|kæmper",
-  dutch: "aanval|val\\p{L}* .{0,30}aan|sla|steek|schiet|gooi|werp|hak|vecht",
-  finnish: "hyökkä|lyö|isken|ammun|heitän|pist|taistel",
+  danish: "angrib|angreb|snigangreb|slår|hugger|stikker|skyder|kaster|kæmper",
+  dutch: "aanval|sluipaanval|val\\p{L}* .{0,30}aan|sla|steek|schiet|gooi|werp|hak|vecht",
+  finnish: "hyökkä|salahyökkä|yllätyshyökkä|lyö|isken|ammun|heitän|pist|taistel",
   french: "attaqu|frapp|tire|tirons|lance|poignard|charge|fonce|cogne|bats|battons|fends|assène|tranche",
-  german: "greif\\p{L}*|attackier|schlag|schläg|stech|stich|stoß|schieß|schiess|werf|wirf|hau(?!pt|s)|kämpf|stürm|stürz",
-  hungarian: "támad|üt|vág|szúr|lő|lövö|dob|harcol",
+  german: "greif\\p{L}*|angriff|schleichangriff|überraschungsangriff|attackier|schlag|schläg|stech|stich|stoß|schieß|schiess|werf|wirf|hau(?!pt|s)|kämpf|stürm|stürz",
+  hungarian: "támad|orvtámad|üt|vág|szúr|lő|lövö|dob|harcol",
   indonesian: "serang|menyerang|pukul|memukul|tusuk|menusuk|tembak|menembak|lempar|melempar|tebas|menebas|bertarung",
   irish: "ionsa|ionsai|buail|sáigh|sáim|scaoil|caith|troid",
   italian: "attacc|colpis|tiro|lanci|pugnal|trafig|scocc|caric|combatt|affond|fendent|assal|picchi",
-  norwegian: "angrip|slår|hugger|stikker|skyter|kaster|kjemper",
-  portuguese: "atac|ataco|golpe|atir|dispar|lanço|lanc|apunhal|invist|luto|acerto|esfaque|bato",
+  norwegian: "angrip|angrep|snikangrep|slår|hugger|stikker|skyter|kaster|kjemper",
+  portuguese: "atac|ataco|ataque|golpe|atir|dispar|lanço|lanc|apunhal|invist|luto|acerto|esfaque|bato",
   russian: "атак|напада|бью|удар|стреля|выстрел|броса|мета|руб|кол[юе]|сража|вонза|дерусь|броша",
-  spanish: "atac|golpe|dispar|lanz|apuñal|carg|luch|embist|arremet|clav|pele|pego",
-  swedish: "angrip|anfall|slår|hugger|sticker|skjuter|kastar|strider",
+  spanish: "atac|ataque|golpe|dispar|lanz|apuñal|carg|luch|embist|arremet|clav|pele|pego",
+  swedish: "angrip|attack|smygattack|anfall|slår|hugger|sticker|skjuter|kastar|strider",
   turkish: "saldır|vur|saplı|fırlat|ateş|savur|dövüş|atıyorum|okumu",
 };
 

@@ -1,5 +1,5 @@
-import os from "node:os";
 import { MAX_UPKEEP_WAIT_MS, hostOfUrl, quietCheck, sameMachine } from "@/lib/gpu-share-logic";
+import { safeNetworkInterfaces } from "@/lib/network-interfaces";
 import { serverEnv } from "@/lib/server-env";
 
 // Who is using the machine the storyteller and ComfyUI share (issue 1403,
@@ -36,7 +36,7 @@ const OWN_TTL_MS = 60_000;
 function ownAddresses(): string[] {
   const kept = state().own;
   if (kept && Date.now() - kept.at < OWN_TTL_MS) return kept.addresses;
-  const addresses = Object.values(os.networkInterfaces())
+  const addresses = Object.values(safeNetworkInterfaces())
     .flatMap((list) => list ?? [])
     .map((entry) => entry.address.toLowerCase().replace(/%.*$/, ""));
   state().own = { at: Date.now(), addresses };
