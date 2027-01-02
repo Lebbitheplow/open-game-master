@@ -6,11 +6,38 @@
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { insertFact, listActiveFacts, setFactStatus } from "@/lib/db/facts";
-import { getCurrentLocation } from "@/lib/db/locations";
+import { getCurrentLocation, listLocations } from "@/lib/db/locations";
 import type { NarrationClaim } from "@/lib/dm/claims-logic";
-import { UNMOVED_ARRIVAL, unmovedArrivalNote } from "@/lib/dm/engine-boundary";
+import { UNMOVED_ARRIVAL, unmovedArrival, unmovedArrivalNote } from "@/lib/dm/engine-boundary";
 import { normalizeSubject } from "@/lib/dm/fact-logic";
+import { arrivedThisTurn } from "@/lib/dm/march-place";
 import { publishEphemeral } from "@/lib/events";
+import { containsPhrase } from "@/lib/language/text-logic";
+import { placeTree } from "@/lib/overworld/places";
+
+type ArrivalClaim = Extract<NarrationClaim, { kind: "arrived" }>;
+
+// Whether words name a place on record that is neither where the party is,
+// nor any part of it, nor where this turn brought it from: what an arrival
+// must name to be told beside a move. The move's own arrival is the map's,
+// and so is the road between, which is told in a dozen vague ways.
+export function namesPlaceBeyond(campaignId: string, text: string): boolean {
+  const here = getCurrentLocation(campaignId);
+  if (!here) {
+    return false;
+  }
+  const places = listLocations(campaignId);
+  const tree = placeTree(places);
+  const from = arrivedThisTurn(campaignId)?.from;
+  const known = new Set([here.id, ...(from ? [from] : [])].map((id) => tree.topOf(id)));
+  return places.some((place) => !known.has(tree.topOf(place.id)) && [place.name, ...place.aliases].some((name) => containsPhrase(text, name)));
+}
+
+// The arrival of a reading that nothing made: any, for a turn that moved
+// nobody, and one at another place on record beside a move.
+export function strayArrival(campaignId: string, claims: readonly NarrationClaim[], moved: boolean): ArrivalClaim | null {
+  return unmovedArrival(moved ? claims.filter((claim) => claim.kind !== "arrived" || namesPlaceBeyond(campaignId, claim.place)) : claims);
+}
 
 const subjectFor = (here: string) => normalizeSubject(`${UNMOVED_ARRIVAL} ${here}`);
 

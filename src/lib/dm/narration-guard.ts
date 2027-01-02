@@ -18,7 +18,6 @@ import {
   guardOutcomes,
   movedParty,
   ruleClaims,
-  unmovedArrival,
   type Contradiction,
   type ResolvedOutcomes,
 } from "@/lib/dm/engine-boundary";
@@ -29,13 +28,14 @@ import { castInWords } from "@/lib/dm/cast-words-logic";
 import { contentName } from "@/lib/content/names";
 import { localeOfTableLanguage } from "@/lib/i18n/locale";
 import type { TableLanguage } from "@/lib/schemas/game-settings-options";
-import { guardGate, liveStateFor, readClaims, readMissedDeeds, turnOverFor } from "@/lib/dm/claims";
+import { absentNamed, guardGate, liveStateFor, readClaims, readMissedDeeds, turnOverFor } from "@/lib/dm/claims";
 import { exchangeWords } from "@/lib/dm/story-moves";
 import { storyFaith } from "@/lib/dm/story-faith";
 import { FAITH_KINDS, type FaithClaim } from "@/lib/dm/story-faith-logic";
 import { lostBrackets } from "@/lib/language/spoken-words";
-import { noteUnmovedArrival } from "@/lib/dm/arrival-told";
-import { elsewhereBySheet, partingOwed } from "@/lib/dm/party-split";
+import { namesPlaceBeyond, noteUnmovedArrival, strayArrival } from "@/lib/dm/arrival-told";
+import { absentThrough, settlePresence } from "@/lib/dm/presence";
+import { partingOwed } from "@/lib/dm/party-split";
 import { getCurrentLocation } from "@/lib/db/locations";
 import type { GuardKind, GuardOutcome, GuardReport } from "@/lib/narrator-quality";
 
@@ -94,7 +94,7 @@ async function readNarration(
   parts: readonly string[],
   partReads: ReadonlyMap<string, PartRead>,
   ritual?: RitualReadingHint,
-): Promise<{ contradictions: Contradiction[]; lines: SpokenLine[]; keptQuotes: string[]; deeds: DeedClaim[]; bonds: BondClaim[]; fight: FightClaim[]; arrival: ArrivalClaim | null; faith: FaithClaim[]; postsRead: boolean; unread: boolean }> {
+): Promise<{ contradictions: Contradiction[]; lines: SpokenLine[]; keptQuotes: string[]; deeds: DeedClaim[]; bonds: BondClaim[]; fight: FightClaim[]; arrival: ArrivalClaim | null; misplaced: string[]; faith: FaithClaim[]; postsRead: boolean; unread: boolean }> {
   const outcomes = guardOutcomes(turn.conversation, liveStateFor(campaign.id), campaign.gameSettings.tableLanguage);
   const kinds = guardKinds(campaign, outcomes, sheets);
   const waiting = turnOverFor(campaign.id, turn);
@@ -109,7 +109,10 @@ async function readNarration(
   // the fight the party had just won.
   const fightKinds: ClaimKind[] = outcomes.liveFight ? ["fight_end", "flees"] : !foughtThisTurn(campaign.id, turn) && fightStartOwed(turn.conversation) ? ["fight_start"] : [];
   const asked: ClaimKind[] = [...kinds, ...fightKinds, ...(waiting ? (["turn_over"] as const) : [])];
-  const wanted = (part: string): ClaimKind[] => (hasQuotedLine(part) ? [...asked, "speaker"] : asked);
+  // Whom the record has elsewhere, and which of them a part names
+  // (presence.ts).
+  const absent = absentThrough(campaign, turn.id, sheets);
+  const wanted = (part: string): ClaimKind[] => [...asked, ...(hasQuotedLine(part) ? (["speaker"] as const) : []), ...(absentNamed(part, absent).length ? (["present"] as const) : [])];
   // A part read before this turn's outcomes gave the guard more to check (an
   // attack resolved after its prose was read) was never asked those kinds,
   // so it is read again with all of them, and that read replaces its own.
@@ -143,6 +146,7 @@ async function readNarration(
     },
     words,
     ritual,
+    absent,
     ...(faith ? { faith } : {}),
   });
   // A deed the wide read missed where a faction's member is named, as the
@@ -154,13 +158,14 @@ async function readNarration(
   // the loop was asked it of: the turn's last reply, which no correction can
   // follow, and what was told after the one correction was spent. One narrow
   // read, made only then; the next turn's GM reads a note for it
-  // (arrival-told.ts). Never in a fight, beside a move, or while the party is
-  // apart, where each scene has its own place.
-  const here =
-    !outcomes.liveFight && !movedParty(turn.conversation) && !partingOwed(campaign) && !elsewhereBySheet(campaign.id, sheets).size
-      ? getCurrentLocation(campaign.id)?.name
-      : undefined;
-  const unreadForArrival = here ? parts.filter((part) => !partReads.get(part)?.kinds.includes("arrived")) : [];
+  // (arrival-told.ts). Never in a fight, and beside a move only where another
+  // place on record is named. A party split up is read as well: its scene has
+  // a place of its own, which is the map's current one, and with no reading
+  // here one half of a party was told into another town (a player's report,
+  // 2027-01-02).
+  const here = !outcomes.liveFight && !partingOwed(campaign) ? getCurrentLocation(campaign.id)?.name : undefined;
+  const moved = movedParty(turn.conversation);
+  const unreadForArrival = here ? parts.filter((part) => !partReads.get(part)?.kinds.includes("arrived") && (!moved || namesPlaceBeyond(campaign.id, part))) : [];
   const arrivals = [
     ...parts.flatMap((part) => partReads.get(part)?.claims ?? []),
     ...(unreadForArrival.length ? await readClaims(campaign, { label: `turn ${turn.id}`, text: unreadForArrival.join("\n\n"), kinds: ["arrived"], outcomes, sheets, location: here }) : []),
@@ -195,7 +200,9 @@ async function readNarration(
     fight: claims.flatMap((claim) => (claim.kind === "fight_end" || claim.kind === "flees" || (claim.kind === "fight_start" && fightKinds.includes("fight_start")) ? [claim] : [])),
     // And the romantic moves and kindnesses (src/lib/dm/story-moves-settle.ts).
     bonds: claims.flatMap((claim) => (claim.kind === "bond" ? [claim] : [])),
-    arrival: here ? unmovedArrival(arrivals) : null,
+    arrival: here ? strayArrival(campaign.id, arrivals, moved) : null,
+    // Somebody of the party told where they are not, whom only a move brings.
+    misplaced: failedRead ? [] : settlePresence(campaign, turn.id, claims, absentNamed(parts.join("\n\n"), absent)),
     // A question is passed over by the whole telling, so only the reading of its
     // last passage says so, with what was told before it in view.
     faith: [...claims.filter((claim) => claim.kind === "check"), ...lastClaims.filter((claim) => claim.kind === "unanswered")],
@@ -271,7 +278,7 @@ type BondClaim = Extract<NarrationClaim, { kind: "bond" }>;
 // attacker was out of reach, and kept it when asked to fix it). Cut only when
 // enough of the story is left to read; otherwise the original stands, as
 // before.
-function cutContradictions(turn: DmTurn, contradictions: readonly Contradiction[], summary: string): void {
+function cutContradictions(turn: DmTurn, contradictions: ReadonlyArray<Pick<Contradiction, "clause">>, summary: string): void {
   const quotes = contradictions.map((entry) => entry.clause).filter(Boolean);
   if (!quotes.length) {
     return;
@@ -285,6 +292,13 @@ function cutContradictions(turn: DmTurn, contradictions: readonly Contradiction[
   turn.narrationParts.length = 0;
   turn.narrationParts.push(...parts);
   console.warn(`[engine-boundary] turn ${turn.id}: cut the sentences the correction left contradicting (${summary})`);
+}
+
+// One of the party told where they are not (presence.ts). No call of its own
+// for it: the turn's one correction has said where they are, or the turn had
+// no call left to say it in.
+function cutMisplaced(turn: DmTurn, quotes: readonly string[]): void {
+  cutContradictions(turn, quotes.map((clause) => ({ clause })), "one of the party told in two places");
 }
 
 // How long the turn's model calls may have taken before a rewrite is only made
@@ -357,6 +371,7 @@ export async function enforceEngineBoundary(
   const { lines: spoken, deeds, bonds, unread } = read;
   noteUnmovedArrival(campaign, turn, read.arrival);
   cutHandOff(turn, read.keptQuotes);
+  cutMisplaced(turn, read.misplaced);
   // What the table will read, and what a rewrite is asked to mend.
   const narration = turn.narrationParts.join("\n\n").trim();
   const crossed = lineViolations(narration, lines, campaign.gameSettings.tableLanguage);
@@ -519,9 +534,11 @@ export async function enforceEngineBoundary(
       paragraphs[paragraphs.length - 1],
     );
     cutHandOff(turn, rekept);
+    cutMisplaced(turn, retold.misplaced);
     return { spoken: allSpoken, ...told, fight: refight, guard: { outcome: "rewritten", kinds: found } };
   }
   turn.narrationParts.push(whole);
   cutHandOff(turn, rekept);
+  cutMisplaced(turn, retold.misplaced);
   return { spoken: allSpoken, ...told, fight: refight, guard: { outcome: "rewritten", kinds: found } };
 }

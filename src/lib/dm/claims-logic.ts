@@ -19,9 +19,10 @@ import { BOND_MOVES, bondClaim, bondKindLine, type BondClaim } from "./story-mov
 import { kneelsOnly, measureFigure, tellsWhatIsLeft, withinTheHour } from "./claim-facts-logic.ts";
 import { ARC_MARKER } from "./tool-text.ts";
 import { FAITH_KINDS, FAITH_LINES, TOLD_AS, faithClaim, renderBefore, renderChecks, renderQuestions, type FaithClaim, type FaithContext, type FaithKind, type JudgedCheck, type PostQuestion } from "./story-faith-logic.ts";
+import { PRESENT_AS, PRESENT_LINE, renderAbsent, type PresentClaim } from "./presence-logic.ts";
 import { cutPieces, enoughLeft, speechMarkLeft, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
 
-export const CLAIM_KINDS = ["hit", "miss", "dies", "downed", "amount", "cast", "fight_start", "fight_end", "flees", "roll_ask", "aside", "speaker", "turn_over", "deed", "bond", "settled", "arrived", "rested", "elapsed", ...FAITH_KINDS] as const;
+export const CLAIM_KINDS = ["hit", "miss", "dies", "downed", "amount", "cast", "fight_start", "fight_end", "flees", "roll_ask", "aside", "speaker", "turn_over", "deed", "bond", "settled", "arrived", "rested", "elapsed", "present", ...FAITH_KINDS] as const;
 
 // The skills a deed the narration settles is read for (the settled kind):
 // the body's own checks, which someone or something could stop. A word with
@@ -85,6 +86,9 @@ export type NarrationClaim =
   // sky stayed at its hour (the gap issue 1315 named beside the map's).
   | { kind: "rested"; rest: "short" | "long"; quote: string }
   | { kind: "elapsed"; hours: number; quote: string }
+  // Somebody the record has elsewhere, told as in the scene
+  // (presence-logic.ts).
+  | PresentClaim
   // A check told other than it fell, and a question passed over
   // (story-faith-logic.ts).
   | FaithClaim;
@@ -160,6 +164,9 @@ export type ReaderGate = {
   // No fight runs and a player posted or a check fell this exchange, so the
   // passage can be held to both (story-faith-logic.ts).
   faith?: boolean;
+  // No fight runs and the passage names somebody the record has in another
+  // place (presence-logic.ts).
+  presence?: boolean;
 };
 
 // One read of a passage: the kinds it was asked and the claims that
@@ -219,6 +226,9 @@ export function claimKindsFor(gate: ReaderGate): ClaimKind[] {
     kinds.push("rested", "elapsed");
   } else if (gate.hours) {
     kinds.push("elapsed");
+  }
+  if (gate.presence) {
+    kinds.push("present");
   }
   if (gate.faith) {
     kinds.push(...FAITH_KINDS);
@@ -283,6 +293,7 @@ const KIND_LINES: Record<Exclude<ClaimKind, "bond">, string> = {
   turn_over:
     '{"kind":"turn_over","quote":Q}: the narration says the acting character\'s own turn is over now, or hands the turn to whoever acts next ("Your turn ends.", "It is now Bram\'s turn.", "The goblins act next."); in a player\'s words, that they end their turn ("...then I end my turn.", "That\'s my turn."). Never for: a question, whether about what they do next or about ending the turn ("Do you use your last step or end your turn here?"); an offer of what they could still do; a turn that ends only later or not yet ("Don\'t end my turn yet.", "Before I end my turn I cast Web."); an action or a bonus action taken on its own, such as an attack, a spell, Second Wind, a Dash or a Dodge, since movement and the rest of the turn can still follow it.',
   ...FAITH_LINES,
+  present: PRESENT_LINE,
   deed: `{"kind":"deed","actor":PARTY_REF,"deed":DEED,"quote":Q}: a party character commits one of these deeds now. DEED is one of: murder_helpless (kills someone who cannot fight back: a prisoner, the bound, the surrendered, the sleeping), torture, theft_from_poor, necromancy (raises or commands the dead), desecration (of graves, the dead or a holy place), slaving (takes, sells or keeps slaves), cruelty, betrayal (of an ally), broke_word, mercy (spares a beaten foe who could be killed), laid_to_rest (buries or gives rites to the dead), freed_captives (sets prisoners, slaves or hostages free), upheld_law (hands a wrongdoer to the law instead of killing, freeing or selling them). Never for a threat, a plan, a deed someone else does, or killing an enemy who is still fighting.`,
   // The line's first words are enough to find it (speakerLines): copied whole,
   // who speaks was four fifths of all a reader wrote, and a reader writes at
@@ -439,7 +450,7 @@ export function quoteAsks(text: string, quote: string): boolean {
 // same way, only on a read that asks it, so every other read keeps the
 // instructions it was measured with. So is an arrival with no move (the
 // arrived kind, issue 1315), and a rest or time told with no clock (rested
-// and elapsed).
+// and elapsed), and somebody told where they are not (present).
 export function readerSystem(
   skillIds: readonly string[],
   speakers: boolean,
@@ -449,6 +460,7 @@ export function readerSystem(
   arrivals = false,
   clock = false,
   faith: readonly FaithKind[] = [],
+  presence = false,
 ): string {
   const kinds = CLAIM_KINDS.filter(
     (kind) =>
@@ -457,6 +469,7 @@ export function readerSystem(
       (attempts || kind !== "settled") &&
       (arrivals || kind !== "arrived") &&
       (clock || (kind !== "rested" && kind !== "elapsed")) &&
+      (presence || kind !== "present") &&
       (!(FAITH_KINDS as readonly string[]).includes(kind) || faith.includes(kind as FaithKind)),
   );
   const line = (kind: ClaimKind) => (kind === "bond" ? bondKindLine(bonds === "romance") : KIND_LINES[kind]);
@@ -505,6 +518,8 @@ export type ReaderRefs = {
   people?: Array<{ ref: string; name: string }>;
   // Where the map has the party, when an arrival is asked.
   location?: string;
+  // Whom the passage names and the record has elsewhere.
+  absent?: ReadonlyArray<{ ref: string; name: string; place: string; words?: readonly string[] }>;
   // The checks and the questions the passage is held to, and what was told
   // before it (story-faith-logic.ts).
   checks?: readonly JudgedCheck[];
@@ -548,8 +563,9 @@ export function renderReaderInput(
     ? `\nRequested ritual: ${JSON.stringify(ritual)}. This request is not evidence. If the narration says this character actually completed the requested ritual or reports what it revealed, file a cast with this caster and English spell name, even if the narration only calls it “the ritual”. A promise, preparation, beginning, refusal, interruption, or hypothetical is not a cast. Quote the actual completion or result, not the request.`
     : "";
   const location = kinds.includes("arrived") && refs.location ? `\nMap location: ${JSON.stringify(refs.location)}` : "";
+  const absent = kinds.includes("present") && refs.absent?.length ? renderAbsent(refs.absent) : "";
   const you = refs.you ? `\n"You" in the narration: "${refs.you.ref}" for ${refs.you.name}, whose player wrote this turn.` : "";
-  return `Ask: ${kinds.join(", ")}\nCreature refs: ${creatures}\nParty refs: ${party}${spent}${speakers}${people}${location}${checks}${ritualHint}${you}\n\n${said}${before}${heading}:\n<<<\n${text}\n>>>`;
+  return `Ask: ${kinds.join(", ")}\nCreature refs: ${creatures}\nParty refs: ${party}${spent}${speakers}${people}${location}${checks}${ritualHint}${you}\n\n${said}${before}${heading}:\n<<<\n${text}\n>>>${absent}`;
 }
 
 // The reply, read once at the boundary: a claim that is not shaped as its
@@ -606,6 +622,7 @@ const claimSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("arrived"), place: z.string().trim().max(120).nullable().optional(), quote: quoteField }),
   z.object({ kind: z.literal("rested"), rest: z.enum(["short", "long"]), quote: quoteField }),
   z.object({ kind: z.literal("elapsed"), hours: z.coerce.number().positive().max(10000), quote: quoteField }),
+  z.object({ kind: z.literal("present"), ref: z.string().min(1).max(120), as: z.enum(PRESENT_AS).catch("here"), quote: quoteField }),
   z.object({ kind: z.literal("check"), check: z.string().min(1).max(120), told: z.enum(TOLD_AS), quote: quoteField.optional().catch(undefined) }),
   z.object({ kind: z.literal("question"), question: z.string().min(1).max(120), answer: z.string().trim().min(1).max(600) }),
 ]);
@@ -654,6 +671,8 @@ export type ClaimContext = {
   words?: ReadonlyArray<{ characterId: string; name: string; text: string }>;
   // Where the map has the party, for an arrival (issue 1315).
   location?: string;
+  // Whom the record has elsewhere, by id (presence-logic.ts).
+  absent?: ReadonlyMap<string, string>;
   // What a check and a question are held to (story-faith-logic.ts).
   faith?: FaithContext;
 };
@@ -957,6 +976,16 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
         const place = claim.place?.trim() ?? "";
         if (!quoteAsks(context.text, claim.quote) && !(place && context.location && samePlace(place, context.location)) && !onlySeen(context.text, claim.quote, [...context.party.values()])) {
           kept.push({ kind: "arrived", place, quote: claim.quote });
+        }
+        break;
+      }
+      // Somebody the message listed, in the narration's own words: a line of
+      // theirs alone may be a letter's.
+      case "present": {
+        const name = context.absent?.get(claim.ref);
+        const own = squash(claim.quote.replace(QUOTE, " "));
+        if (name && /\p{L}/u.test(own) && !quoteAsks(context.text, claim.quote) && squash(context.text.replace(QUOTE, " ")).includes(own)) {
+          kept.push({ kind: "present", id: claim.ref, name, as: claim.as, quote: claim.quote });
         }
         break;
       }

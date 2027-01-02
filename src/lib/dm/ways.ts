@@ -104,6 +104,18 @@ export function journeyAsked(campaignId: string, here: { id: string; name: strin
   return null;
 }
 
+// The minutes the ways the party has gone take from here to each place on
+// record, by id: a part of a town is as far as the town.
+export function minutesFromHere(campaignId: string, hereId: string): Map<string, number> {
+  const ways = getClock(campaignId).ways ?? [];
+  const { places, tree } = endsOf(campaignId);
+  const far = minutesFrom(ways, tree.topOf(hereId));
+  return new Map(places.flatMap((place) => {
+    const minutes = far.get(tree.topOf(place.id));
+    return minutes ? [[place.id, minutes] as const] : [];
+  }));
+}
+
 // The hours a move would leave out: the way from here to a place on record
 // took them, and no travel has passed them since the party came here.
 export function hoursLeftOut(campaignId: string, hereId: string, to: { id?: string; text: string }): { minutes: number; name: string } | null {

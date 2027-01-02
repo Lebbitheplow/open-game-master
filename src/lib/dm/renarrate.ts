@@ -15,6 +15,8 @@ import { fightNames } from "@/lib/db/encounters";
 import { tableNarrationParts, withoutCombatBookkeeping, withoutForeignScript, withoutOrphanClosers, withoutRepeatedSentences, withoutToolTalk } from "@/lib/dm/narration-tidy-logic";
 import { readAsides } from "@/lib/dm/claims";
 import { tableSpelling } from "@/lib/dm/turn-context";
+import { absentFromTake, withoutMisplaced } from "@/lib/dm/presence";
+import { misplaced } from "@/lib/dm/presence-logic";
 import { enqueueDmJob } from "@/lib/dm/queue";
 import { requestDmMessage } from "@/lib/dm/model";
 import { setDmStatus } from "@/lib/dm/status";
@@ -170,7 +172,11 @@ export async function runRenarrate(input: {
   if (narration) {
     // So are the rests and hours it tells over a turn that moved no clock:
     // a take has no tools to rest or pass time with.
-    const read = await readAsides(campaign, listSheets(campaign.id), turn, narration, true);
+    // So is somebody the record has in another place (presence.ts).
+    const sheets = listSheets(campaign.id);
+    const absent = absentFromTake(campaign, message, turn, sheets);
+    const read = await readAsides(campaign, sheets, turn, narration, true, absent);
+    narration = withoutMisplaced(narration, misplaced(read, absent).flatMap((entry) => entry.quotes));
     narration = withoutUntoldTime(withoutAsides(narration, read, language), read);
     // And the fight's bookkeeping and tool talk, as a turn's own parts lose
     // them before the table reads them (turn.ts, narration-tidy-logic.ts),

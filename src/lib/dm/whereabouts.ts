@@ -27,9 +27,11 @@ export function alreadyThere(recorded: string, place: Pick<CampaignLocation, "id
 // A GM's passage was told: the people it gives a line to are where it was
 // told. Not somebody held elsewhere, nor the dead, whose voices come from
 // somewhere else than their mouths; and whoever a speaker holds prisoner is
-// where the speaker is.
-export function noteWhereabouts(campaignId: string, speech: readonly SpokenLine[], placeId: string | null): void {
-  const speakers = new Set(speech.flatMap(({ speaker }) => (speaker.kind === "npc" && speaker.id ? [speaker.id] : [])));
+// where the speaker is. Nor anyone `afar`: read as elsewhere while they were
+// given the line, in a letter or a sending (presence.ts), which moved them to
+// the party's town and lost where they really were.
+export function noteWhereabouts(campaignId: string, speech: readonly SpokenLine[], placeId: string | null, afar: ReadonlySet<string> = new Set()): void {
+  const speakers = new Set(speech.flatMap(({ speaker }) => (speaker.kind === "npc" && speaker.id && !afar.has(speaker.id) ? [speaker.id] : [])));
   const place = speakers.size ? ((placeId ? getLocation(placeId) : null) ?? getCurrentLocation(campaignId)) : null;
   if (!place) {
     return;
