@@ -247,13 +247,14 @@ function cornerToClear(frame: HTMLElement | null): { width: number; height: numb
 
 // The camera's own buttons, in the frame's bottom right corner. With the Hand
 // over the board they ride on its top edge, which moves as the cards come and
-// go, so the resting view only reckons with them where they stand still.
+// go: only the column they ride in stands still, so a board rests beside it
+// (top 0) and never above it.
 function controlsToClear(frame: HTMLElement | null): { left: number; top: number } | null {
   const buttons = frame?.querySelector<HTMLElement>(CONTROLS_SELECTOR);
-  if (!frame || !buttons?.offsetWidth || footToClear(frame) > 0) return null;
+  if (!frame || !buttons?.offsetWidth) return null;
   const around = frame.getBoundingClientRect();
   const box = buttons.getBoundingClientRect();
-  return { left: box.left - around.left - CLEAR_GAP, top: box.top - around.top - CLEAR_GAP };
+  return { left: box.left - around.left - CLEAR_GAP, top: footToClear(frame) > 0 ? 0 : box.top - around.top - CLEAR_GAP };
 }
 
 export function useBoardCamera(

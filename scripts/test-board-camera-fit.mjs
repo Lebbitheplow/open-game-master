@@ -132,6 +132,16 @@ test("a long board rests clear of the camera's buttons, both its ends on screen"
   assert.ok(!hidden(aside, gm) && aside.x >= 0 && aside.y >= 0, JSON.stringify(aside));
 });
 
+test("with the Hand over a long board its right end rests beside the buttons' column", () => {
+  // The column rides up and down with the cards, so no height is clear of it.
+  const desk = { width: 1020, height: 560 };
+  const shot = { width: 32, height: 13 };
+  const fit = fitCamera(desk, shot);
+  const aside = clearOfControls(fit, desk, shot, { left: 980, top: 0 });
+  assert.ok(aside.zoom > 0.9 && aside.zoom < fit.zoom, JSON.stringify(aside));
+  assert.ok(aside.x + desk.width * aside.zoom <= 980.01 && aside.y >= 0, JSON.stringify(aside));
+});
+
 test("an ordinary board, and one with no room worth having, keep their fit beside the buttons", () => {
   const plain = { width: 20, height: 15 };
   const fit = fitCamera(phone, plain);
