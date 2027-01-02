@@ -173,6 +173,8 @@ export function insertCampaignMessage(
     content: string;
     imageRequest?: ImageRequest;
     locationId?: string;
+    // People given a line in it from somewhere else (dm/presence.ts).
+    afar?: ReadonlySet<string>;
     dmTurnId?: string;
     speaker?: Speaker | null;
     intent?: MessageIntent | null;
@@ -236,7 +238,7 @@ export function insertCampaignMessage(
   }
   namesHeardIn(message);
   if (message.authorType === "dm") {
-    noteWhereabouts(message.campaignId, message.speech.filter((spoken) => message.content.includes(spoken.line)), message.locationId ?? null);
+    noteWhereabouts(message.campaignId, message.speech.filter((spoken) => message.content.includes(spoken.line)), message.locationId ?? null, input.afar);
   }
   return message;
 }

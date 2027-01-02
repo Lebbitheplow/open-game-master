@@ -541,6 +541,8 @@
     "lib/dm/turn-seats.ts#str-list": [["key",1,"the conditions a binding puts on a row, as stored (engine vocabulary)"]],
     "lib/dm/party-npcs-fight-logic.ts#str-eq": [["key",5,"an NPC's custody, restraint and condition values and an enemy row's status (engine vocabulary)"]],
     "lib/dm/npc-state-logic.ts#str-list": [["key",3,"an NPC's custody, restraint and condition values (engine vocabulary)"],["table-language",2,"a prisoner's keeper read for the party's own names (issue 1466): its textKey words cut at the joining words of the table languages (and, e, y, et), each part held whole against a word of a character's name; a miss leaves the prisoner where they are and npc_state's note says how to take them along"]],
+    "lib/dm/presence-logic.ts#str-list": [["key",1,"the two ways a claim has somebody in the scene, our own fixed choice"]],
+    "lib/dm/presence-logic.ts#str-eq": [["key",1,"the same fixed choice"]],
     "components/T.tsx#\\w": [["key",1,"message template slot pattern: the {slot} names in a translated line"]],
     "components/ui/LobbyIcon.tsx#str-key": [["key",1,"fixed heading-glyph keys select decorative fittings"]],
     "lib/appearance-themes.ts#str-list": [["key",1,"registered icon keys define the checked picker and lobby symbol vocabulary, not player-written text"]],

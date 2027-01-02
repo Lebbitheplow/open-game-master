@@ -100,7 +100,6 @@ import {
   uncheckedAttempts,
   uncheckedAttemptPrompt,
   movedParty,
-  unmovedArrival,
   unmovedArrivalPrompt,
   passedTime,
   untoldTime,
@@ -165,6 +164,9 @@ import { mostlyEnglishNarration, textKey } from "@/lib/language/text-logic";
 import { partingOwed, readParting, readPartingAtEnd, readPartingForMove, sceneCutDue, sceneHistory } from "@/lib/dm/party-split";
 import { rejoinIfSaid } from "@/lib/dm/party-rejoin";
 import { noteUnrecordedDeeds } from "@/lib/dm/deed-claims";
+import { namesPlaceBeyond, strayArrival } from "@/lib/dm/arrival-told";
+import { absentThrough, openPresence, toldElsewhere } from "@/lib/dm/presence";
+import { misplaced, misplacedPrompt } from "@/lib/dm/presence-logic";
 import { recordDeclaredDeeds, settleStoryMoves } from "@/lib/dm/story-moves-settle";
 import { itemsReadable, openItems, readItemMoves, settleItemClaims, standingClaims } from "@/lib/dm/item-claims";
 import { awardAlreadyPaid } from "@/lib/dm/ai-gate";
@@ -1300,6 +1302,8 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         tableLine(campaign, unheldLine(campaign, spell));
       }
     }
+    // Who is somewhere else as the turn begins (presence.ts).
+    openPresence(campaign, turn.id, sheets);
     // A strike that could be lost to something small (a shield nobody
     // carries, "I lunge" with nobody named): the narrator hears that it goes
     // ahead, and whom it can only mean, before it rules (hero-strike.ts).
@@ -1612,10 +1616,17 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // the server makes at the end of the turn, and a call is left to move in.
     // Read after the correction too, for the note the next turn's GM reads
     // (narration-guard.ts): asked here it costs no reading of its own.
+    // A turn that did move them is read only where the words name yet another
+    // place on record (arrival-told.ts namesPlaceBeyond): one move excused
+    // every arrival told after it.
+    const moved = movedParty(turn.conversation);
     const here =
-      replyRead && !inEncounter && turn.callIndex < MAX_MODEL_CALLS - 1 && !movedParty(turn.conversation, structuredCalls) && !partingOwed(campaign)
+      replyRead && !inEncounter && turn.callIndex < MAX_MODEL_CALLS - 1 && !movedParty([], structuredCalls) && (!moved || namesPlaceBeyond(campaignId, salvage.text)) && !partingOwed(campaign)
         ? getCurrentLocation(campaignId)?.name
         : undefined;
+    // And whom the record has in another place (presence.ts), for a passage
+    // that has one of them in the scene.
+    const absent = replyRead && !inEncounter ? absentThrough(campaign, turn.id, sheets, structuredCalls) : [];
     // And whether a rest or hours told with no clock can still be sent back
     // to take_rest or pass_time: nothing passed an hour this turn (or passes
     // time in this reply), the party is not waking from a rest the clock has
@@ -1647,6 +1658,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
           // sent with no tools, so a roll asked of it is never made.
           attempts: !roundSpent() && turn.callIndex < MAX_MODEL_CALLS - 1,
           arrival: here,
+          absent,
           clock: clockOpen,
           hours: hoursPassed,
           // The checks and the questions the reply is held to (story-faith.ts).
@@ -2290,6 +2302,8 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     //   - the party told arriving somewhere with nothing moving them: the map
     //     kept them at the signpost while the story stood them at the
     //     pasture's blue bench (issue 1315);
+    //   - somebody in the scene whom the record has in another place
+    //     (presence-logic.ts);
     //   - a rest or hours told while the clock stood still, asked again after
     //     this reply's calls ran, since one that moved the clock an hour told
     //     its time on it. Hours told beside an arrival are the journey's, which
@@ -2306,7 +2320,10 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       const asks = toolsLeft && !askedCheckNudged ? askedUnrolled(sent) : [];
       askedCheckNudged ||= asks.length > 0;
       const unrolled = asks.filter((ask) => !deeds.some((deed) => deed.character === ask.characterId));
-      const arrival = open && here && toolsLeft ? unmovedArrival(claims) : null;
+      const arrival = open && here && toolsLeft ? strayArrival(campaignId, claims, moved) : null;
+      // Asked of the record again: this reply's own calls may have brought them.
+      const elsewhere = open && absent.length ? misplaced(claims, absentThrough(campaign, turn.id, sheets)) : [];
+      toldElsewhere(turn.id, elsewhere.map((entry) => entry.who.id));
       const across = arrival ? placeAcrossRealms(campaignId, arrival.place) : null;
       const told = open && clockOpen && toolsLeft && turnClockMinutes(campaignId, turn.id) < 60 ? untoldTime(claims) : null;
       const untold = arrival && told?.kind === "elapsed" ? null : told;
@@ -2324,6 +2341,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
               aside: { quotes: [arrival.quote], rests: true, mends: ["move_party"] },
             }]
           : []),
+        ...elsewhere.map((entry) => ({ prompt: misplacedPrompt(entry, getCurrentLocation(campaignId)?.name ?? ""), aside: { quotes: entry.quotes } })),
         ...(untold ? [{ prompt: untoldTimePrompt(untold), aside: { quotes: [untold.quote], rests: true } }] : []),
         ...(short ? [{ prompt: timeShortPrompt(short), aside: { quotes: [short.quote], rests: true } }] : []),
         ...(misread.length || madeUp.length ? [{ prompt: faithPrompt(faithFaults(misread, madeUp, toolsLeft)), aside: { quotes: faithCuts(misread) } }] : []),

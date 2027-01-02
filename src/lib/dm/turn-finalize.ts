@@ -69,6 +69,7 @@ import { fightNames, getActiveEncounter } from "@/lib/db/encounters";
 import { markToldLines } from "@/lib/dm/split-told";
 import { settleTableWait } from "@/lib/dm/table-wait";
 import { wakeDm } from "@/lib/dm/wake";
+import { heardFromAfar } from "@/lib/dm/presence";
 import { dmTurnTools, dmTurnTuning } from "@/lib/dm/turn-tools";
 import { handleLocationCall } from "@/lib/dm/turn-location";
 import { forgetToolsSent, playerLinesSinceDm, recentGmMessages, recentGmNarrations, tableSpelling, turnCalls, type TurnContext } from "@/lib/dm/turn-context";
@@ -300,6 +301,7 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
     // turn's tools.
     dmTurnId: turn.id,
     speech: modelTextLines(context.campaign, content, spoken),
+    afar: heardFromAfar(turn.id),
     ritualOutcomes,
   });
   publishWithSeq(campaignId, claimed === null ? seq : allocateSeq(campaignId), "message_added", { message });
