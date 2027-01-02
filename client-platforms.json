@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "label": "platforms",
+  "message": "Windows | macOS | Linux | Android",
+  "color": "d4ab3a",
+  "labelColor": "151229",
+  "style": "flat-square"
+}
