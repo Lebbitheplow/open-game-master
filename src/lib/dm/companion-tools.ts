@@ -47,7 +47,7 @@ import { portraitStatus, queueCompanionPortrait } from "@/lib/portrait";
 import { settingClassIds } from "@/lib/classes";
 import { TOLD_GENDER_HELP, TOLD_GENDERS, toldGender } from "@/lib/gender";
 import { attractionFromTold, TOLD_ATTRACTION } from "@/lib/attraction";
-import { companionNpcFor, lastingCompanion, rememberDepartingSheet } from "@/lib/db/companion-npcs";
+import { bringVoice, portraitOnFile, companionNpcFor, lastingCompanion, rememberDepartingSheet } from "@/lib/db/companion-npcs";
 import { getNpcByName, listNpcs, setNpcState, type Npc } from "@/lib/db/npcs";
 import { companionAlready, personNamed, standsInFight } from "@/lib/dm/one-body";
 import { stateAfterFight } from "@/lib/dm/party-npcs-fight-logic";
@@ -636,8 +636,15 @@ export function finalizeNewCompanion(
   formerSheetIds: readonly string[] = [],
 ): { sheet: CharacterSheet; hadEncounter: boolean } {
   const botUser = createCompanionUser(input.name);
-  const created = createSheet(campaign.id, botUser.id, level, input, libraryCharacterId, { companion: true });
+  // Someone the party already met keeps the face they were met with; a sheet
+  // that brings its own portrait keeps that one. One who comes back wears
+  // what the table saw of them last: away from the party that was their row's.
+  const knownFace = () => portraitOnFile(campaign.id, input.name, personality);
+  const portrait = formerSheetIds.length ? (knownFace() ?? input.portrait) : (input.portrait ?? knownFace());
+  const created = createSheet(campaign.id, botUser.id, level, { ...input, portrait }, libraryCharacterId, { companion: true });
   const marked = markSheetAsCompanion(created.id, kind, personality) ?? created;
+  // And the voice they were heard in.
+  bringVoice(created, personality);
   // The class features' picks it owes, a fighting style or invocations.
   settleCompanionPicks(campaign, marked.id);
   // At a one-player table the AI runs, a party companion follows that player
@@ -685,6 +692,7 @@ export function finalizeNewCompanion(
       // A GM-written companion's backstory is its brief, already the
       // personality; a built one's is its own.
       backstory: input.backstory && input.backstory !== personality ? input.backstory : undefined,
+      knownFace,
     });
   }
 

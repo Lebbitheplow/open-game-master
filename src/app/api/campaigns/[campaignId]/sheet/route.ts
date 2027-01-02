@@ -39,6 +39,7 @@ import {
   patchSheet,
 } from "@/lib/db/sheets";
 import { queueLibraryPortrait } from "@/lib/portrait";
+import { companionRepainted } from "@/lib/db/companion-npcs";
 import { createSheetSchema, fullPatchSheetSchema, patchSheetSchema } from "@/lib/schemas/sheet";
 import { ignoredField, unreadFields } from "@/lib/schemas/unread-fields-logic";
 import {
@@ -749,6 +750,9 @@ export async function PATCH(
     ...(parsed.data.persona !== undefined ? { persona: parsed.data.persona } : {}),
   };
   const updated = patchSheet(sheet.id, cosmetic);
+  if (companionPortrait && updated) {
+    companionRepainted(updated);
+  }
   // Portraits are cosmetic, so unlike stats they mirror to the library
   // immediately instead of waiting for a campaign-end sync; /characters
   // shows the photo right after an in-game upload.

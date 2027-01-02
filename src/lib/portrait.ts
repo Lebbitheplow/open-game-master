@@ -7,6 +7,7 @@ import type { LibraryCharacter } from "@/lib/db/characters";
 import { getCharacter, updateCharacterPortrait } from "@/lib/db/characters";
 import { listSheetsForLibraryCharacter, patchSheet } from "@/lib/db/sheets";
 import { setNpcPortrait } from "@/lib/db/npcs";
+import { companionRepainted } from "@/lib/db/companion-npcs";
 import { publishPersisted } from "@/lib/events";
 import { enqueueMediaJob } from "@/lib/media-queue";
 import { recordsChanged } from "@/lib/workshop/record-events";
@@ -112,6 +113,10 @@ export type CompanionPortraitSource = {
   // A built companion's own backstory, painted as a hero's is. None for a
   // companion the GM wrote: its brief is its personality, painted below.
   backstory?: string;
+  // The face they were met with, asked for when their turn at the painter
+  // comes: someone who joins while their portrait as an NPC is still being
+  // painted wears that one. Left out where a new face is what was asked for.
+  knownFace?: () => SheetAttachment | null;
 };
 
 // A companion as a face: the same fields a player's character is painted
@@ -191,6 +196,15 @@ export function queueCompanionPortrait(
     return enqueueMediaJob(`portrait ${sheet.id}`, async () => {
     map.set(sheet.id, "generating");
     try {
+      const known = source.knownFace?.();
+      if (known) {
+        const wearing = patchSheet(sheet.id, { portrait: known });
+        if (wearing) {
+          publishPersisted(campaign.id, "sheet_updated", { sheet: wearing });
+        }
+        map.delete(sheet.id);
+        return;
+      }
       const direction = faceDirection(campaign);
       const words = await toEnglishForImage(campaign, { appearance: look.appearance, speciesLooks: look.speciesLooks ?? "", backstory: look.backstory, look: lookToRewrite(direction) });
       const prompt = characterPortraitPrompt({ ...look, appearance: words.appearance, speciesLooks: words.speciesLooks, backstory: words.backstory }, lookFrom(direction, words.look), direction);
@@ -210,6 +224,7 @@ export function queueCompanionPortrait(
       const updated = patchSheet(sheet.id, { portrait });
       if (updated) {
         publishPersisted(campaign.id, "sheet_updated", { sheet: updated });
+        companionRepainted(updated);
       }
       // A companion kept in its builder's library wears the same face there,
       // until somebody gives the entry one of its own.
