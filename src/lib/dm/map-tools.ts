@@ -84,6 +84,7 @@ import { isConditionNamed } from "@/lib/srd/feature-names";
 import { canAct, canEnemyAct } from "@/lib/dm/can-act";
 import { heldTurnRefusal, ownTurnOf } from "@/lib/dm/held-turn";
 import { afterMoveLeashes, leashRefusal } from "@/lib/dm/condition-leash";
+import { duelRefusal } from "@/lib/dm/compelled-duel";
 import { auraMenaceAsk } from "@/lib/dm/aura-menace";
 import { awayFromFear, enemyMoveTraits, fearSourcesAt, standUpCost, standUpIfProne } from "@/lib/dm/enemy-approach";
 import { enemyMoveBudget } from "@/lib/dm/enemy-speed";
@@ -1187,7 +1188,7 @@ export function handleMoveToken(
     clamped = !walk.reachedEnd || aggressiveCut || approachCut;
     // Its own walk keeps to a leash on it (condition-leash.ts): Champion
     // Challenge's "cannot move more than 30 feet away".
-    const leashed = !args.forced && resolved.enemy ? leashRefusal(map.id, resolved.enemy, resolved.token, landing) : null;
+    const leashed = !args.forced && resolved.enemy ? (leashRefusal(map.id, resolved.enemy, resolved.token, landing) ?? duelRefusal(campaign, map.id, resolved.enemy.id, resolved.token, landing)) : null;
     if (leashed) {
       return leashed;
     }

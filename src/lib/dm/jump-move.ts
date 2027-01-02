@@ -20,6 +20,7 @@ import { footprintLookup, occupiedTiles } from "@/lib/battlemap/view";
 import type { BattleToken, XY } from "@/lib/battlemap/types";
 import { landingWithin, longJumpFeet, planLongJump } from "@/lib/srd/jump";
 import { TERRAIN, chebyshev, tileIndex } from "@/lib/battlemap/types";
+import { duelRefusal } from "@/lib/dm/compelled-duel";
 import { rollOwnDice } from "@/lib/dm/character-roll";
 import { jumpReach, windStepOn } from "@/lib/dm/jump-reach";
 import { runUpTiles } from "@/lib/srd/feat-moves";
@@ -124,6 +125,12 @@ export function jumpMove(input: {
       return { error: `${bumpNote} and cannot jump that way.`, status: 409 };
     }
     landing = met.stop;
+  }
+  // Held in a duel by one of the party, a jump away asks the save a walk does
+  // (compelled-duel.ts).
+  const dueled = scene ? null : duelRefusal(campaign, map.id, sheet.id, token, landing);
+  if (dueled) {
+    return { error: dueled.error, status: 409 };
   }
   const spent = met.bumped ? plan.path.indexOf(landing) + 1 : plan.cost;
   addFound(map.id, met.felt);

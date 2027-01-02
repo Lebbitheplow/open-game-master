@@ -43,6 +43,7 @@ import { removeConditions, type ConditionMeta } from "@/lib/dm/condition-logic";
 import { awayFromFear, fearSourcesAt } from "@/lib/dm/enemy-approach";
 import { publishPersisted } from "@/lib/events";
 import { releaseGrapplesOutOfReach } from "@/lib/dm/grapple";
+import { duelRefusal } from "@/lib/dm/compelled-duel";
 import { afterMoveLeashes } from "@/lib/dm/condition-leash";
 import { withZoneSteps } from "@/lib/dm/zone-rules";
 import { zonesAfterMove } from "@/lib/dm/zone-triggers";
@@ -550,6 +551,13 @@ export async function POST(
       return Response.json({ error: t("There is no room beside ({x},{y}) to set down the creature {name} drags. Choose another square.", { x, y, name: sheet.name }) }, { status: 400 });
     }
     carried = placed;
+  }
+  // A character fighting on the other side, held in a duel by one of the
+  // party, saves to walk away from them (src/lib/dm/compelled-duel.ts). Last
+  // of the refusals: it rolls, and the turn's one save stands.
+  const dueled = campaign && !scene ? duelRefusal(campaign, map.id, sheet.id, token, { x, y }) : null;
+  if (dueled) {
+    return Response.json({ error: engineLine(dueled.error, t) }, { status: 409 });
   }
   moveToken(token.id, x, y, scene ? 0 : token.movedThisRound + (readied ? 0 : spend),
     path && token.movement === "walk" ? [from, ...path] : undefined);

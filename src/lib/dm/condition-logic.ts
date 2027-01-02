@@ -98,6 +98,9 @@ export type ConditionMeta = {
   leashFeet?: number;
   // The leash only ends the condition past its feet; the creature may walk off (Panache).
   leashEnds?: boolean;
+  // Compelled Duel: the round its creature last saved to walk out of the
+  // duel, and whether it may (src/lib/dm/compelled-duel.ts).
+  duelSave?: { round: number; freed: boolean };
   // Lasts while this barbarian rages: "until the rage ends" (Call the Hunt,
   // Ancestral Protectors), src/lib/dm/rage-bound.ts.
   whileRagingOf?: string;

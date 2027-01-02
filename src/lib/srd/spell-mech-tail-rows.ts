@@ -33,12 +33,11 @@ const TABLE_MAGIC = [
   "wall of stone",
   // A save whose failure is a compulsion or a pull the engine keeps no
   // state for: Compulsion (SRD 5.1, "moves in a direction of your choice"),
-  // and the subclass spells Compelled Duel and Grasping Vine
-  // (authored-spells.json, no mechanics row of their own). Read as a save
+  // and the subclass spell Grasping Vine
+  // (authored-spells.json, no mechanics row of its own). Read as a save
   // with no damage and no condition, their cards were sent to cast_at_enemy,
   // which answered that nothing would happen and cast nothing.
   "compulsion",
-  "compelled duel",
   "grasping vine",
 ];
 
@@ -108,6 +107,18 @@ export const SRD_TAIL_ROWS: Record<string, SpellMech> = {
     repeat: "bonus",
     riders: { gripSave: "con" },
     note: "The damage is automatic. The holder makes a CON save or drops a held object; one that keeps it (armor it wears: pass condition \"armor\") has disadvantage on attacks and checks until the caster's next turn. The server rolls it. Each later turn a bonus action repeats the damage with no slot.",
+  },
+  // Compelled Duel: on a failed save the creature is goaded, which its attack
+  // rolls read (src/lib/dm/goaded.ts). It stood among the spells the table
+  // narrates, so its card asked for nobody and the save was never rolled. The
+  // 30 feet it saves to leave, and what the caster does to end it, are the
+  // server's too (src/lib/dm/compelled-duel.ts).
+  "compelled duel": {
+    resolution: "save",
+    save: "wis",
+    condition: { name: "goaded", rounds: MINUTE },
+    noDamage: true,
+    note: "Goaded for a minute: disadvantage on attacks at anyone but the caster, and a Wisdom save to move more than 30 feet from them. It ends if the caster attacks or casts a harmful spell at anyone else, or ends a turn more than 30 feet away. The server rolls the save and ends the spell.",
   },
   "charm person": {
     resolution: "save",
