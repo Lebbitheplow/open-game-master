@@ -76,7 +76,9 @@ export default {
       check(/Bram Near/.test(names[0]) && !names.some((name) => /Odo Far/.test(name)), `${row}: the chips offered: ${JSON.stringify(names)}`);
       const commit = aimBar().first().locator("button").filter({ hasText: new RegExp(`^\\s*${label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`) }).last();
       check(await commit.isDisabled(), `${row}: the card went with nothing picked`);
-      await page.mouse.move(1, 1);
+      // Off the cards for the picture. A phone has no mouse, and one left here
+      // would take the pointer back from the board after every tap.
+      if (!t.touch) await page.mouse.move(1, 1);
       await untilStill(page);
       await t.shot(`${row}-raised`);
       const theme = await page.evaluate(() => document.documentElement.dataset.theme ?? "");
@@ -112,8 +114,13 @@ export default {
           // A finger's first tap shows the square and its second takes it
           // (BattleMapGrid.tsx); the website's run clicks with a mouse.
           if (t.touch && t.app) {
+            // It says so, or the card looks as if it did nothing.
+            const again = `Tap (${to[0]},${to[1]}) again to confirm.`;
+            await eventually(() => visible(page.locator(`${root}p`).filter({ hasText: again })).count(), { label: `${row}: the board asks for the second tap` });
+            await t.shot(`${row}-again`);
             await sleep(700);
             await t.tap(square);
+            await eventually(async () => !(await visible(page.locator(`${root}p`).filter({ hasText: again })).count()), { label: `${row}: and stops asking once it is taken` });
           }
         }
         await sleep(500);

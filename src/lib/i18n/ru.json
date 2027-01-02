@@ -9300,6 +9300,7 @@
     "Tap a tile to put the label there; tap a labelled tile to take it away. Players see the ones not marked for you, and only where they have been.": "Нажмите на клетку, чтобы разместить подпись; нажмите повторно, чтобы удалить её. Игроки видят подписи, не помеченные как личные, и лишь в исследованных местах.",
     "Tap again to send it back to the tray": "Нажмите ещё раз, чтобы вернуть в набор",
     "Tap again to start the wall over.": "Нажмите ещё раз, чтобы задать стену заново.",
+    "Tap ({x},{y}) again to confirm.": "Нажмите на ({x},{y}) ещё раз, чтобы подтвердить.",
     "Tap another square to go there instead.": "Нажмите на другую клетку, чтобы вместо этого пойти туда.",
     "Tap another square to move it.": "Нажмите другую клетку, чтобы переместить область.",
     "Tap another square to turn it.": "Нажмите другую клетку, чтобы повернуть область.",

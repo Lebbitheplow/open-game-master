@@ -91,6 +91,8 @@ export type RulerInput = {
   canRule: (factionId: string) => boolean;
   // The kingdom painted where the place stands on its region map.
   kingdom: { name: string; ruler?: string } | null;
+  // Only a ruler the world knows of: a hidden tie is passed over too.
+  openOnly?: true;
 };
 
 export function rulerOf(input: RulerInput): Ruler | null {
@@ -99,7 +101,7 @@ export function rulerOf(input: RulerInput): Ruler | null {
   // A loop of places (a hand-edited world) ends at the place met twice.
   while (at && !seen.has(at)) {
     seen.add(at);
-    const tie = input.ties.get(at)?.find((entry) => input.canRule(entry.factionId));
+    const tie = input.ties.get(at)?.find((entry) => input.canRule(entry.factionId) && (entry.open || !input.openOnly));
     if (tie) {
       return { factionId: tie.factionId, from: at === input.placeId ? "place" : "above", placeId: at, kingdom: "", open: tie.open };
     }

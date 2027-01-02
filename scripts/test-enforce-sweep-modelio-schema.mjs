@@ -2064,8 +2064,10 @@ for (const table of TABLES) {
       readLink({ id: "l_foe", from: group(ruler), to: group(holder), label: "enemy of" }),
       readLink({ id: "l_friend", from: group(ruler), to: group(named), label: "allied with" }),
       readLink({ id: "l_warrant", from: group(3), to: `location:${town.id}`, label: "outlawed in" }),
-      readLink({ id: "l_quiet", from: group(4), to: `location:${land.id}`, label: "outlawed in", veracity: "hidden" }),
-      readLink({ id: "l_old_warrant", from: group(5), to: `location:${land.id}`, label: "outlawed in" }),
+      readLink({ id: "l_quiet", from: group(4), to: `location:${town.id}`, label: "outlawed in", veracity: "hidden" }),
+      readLink({ id: "l_old_warrant", from: group(5), to: `location:${town.id}`, label: "outlawed in" }),
+      // The land's own warrant: it waits outside a town somebody occupies.
+      readLink({ id: "l_land_warrant", from: group(6), to: `location:${land.id}`, label: "outlawed in" }),
     ],
   });
   const block = factionsBlockFor(campaignId);
@@ -2100,6 +2102,7 @@ for (const table of TABLES) {
     assert.ok(lineOf(3).endsWith(" | outlawed here"), lineOf(3));
     assert.ok(lineOf(5).endsWith(" | outlawed here"), lineOf(5));
     assert.ok(lineOf(4).endsWith(" | outlawed here (secretly)"), lineOf(4));
+    assert.ok(lineOf(6) && !lineOf(6).includes("outlawed"), lineOf(6));
     assert.equal(lineOf(3).includes("GOAL (GM-only)"), false, "a group off the scene keeps its short line under the mark");
     assert.deepEqual(fields, [], "allies, enemies and outlaws are no tool and no field of one");
     assert.equal(sent.split(inJson(block)).length, 2, "the block is in the first call of the turn, once");

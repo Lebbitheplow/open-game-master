@@ -31,7 +31,7 @@ import { getSheetById } from "@/lib/db/sheets";
 import { parkReasonFor } from "@/lib/dice/held-rolls";
 import { afterAttackOptions, afterRollOptions, gmSituationalOptions, luckRodeThrow, type AfterRollOption } from "@/lib/dm/after-roll-logic";
 import { afterRollRow } from "@/lib/dm/after-roll-table";
-import { allyChoicesFor, reactionFreeFor, rollsCanWait } from "@/lib/dm/after-roll";
+import { allyChoicesFor, rollsCanWait } from "@/lib/dm/after-roll";
 import { gmOf, gmSettles } from "@/lib/dm/situational-auto";
 import { afterRollDeadline } from "@/lib/dm/after-roll-timer";
 import { heldDieWaits, settleAttackDie, settleHeldDie } from "@/lib/dm/forced-save";
@@ -39,7 +39,7 @@ import { settleRows } from "@/lib/dm/after-roll-settle";
 import { foretoldLeft } from "@/lib/dm/foretold-logic";
 import { inHeldCall, parkHeldCall, takeDecided, tapeMark } from "@/lib/dm/held-call";
 import { settleAllyHelp } from "@/lib/dm/ally-settle";
-import { noteShift, shiftArmedFor, takeSaveHelp, takeShift } from "@/lib/dm/chronal-shift";
+import { canReactNow, noteShift, shiftArmedFor, takeSaveHelp, takeShift } from "@/lib/dm/chronal-shift";
 import { takeFate } from "@/lib/dm/fate-turn";
 import { takeLineage } from "@/lib/dm/lineage-watch";
 import { tranceFloored } from "@/lib/dm/ar-ws-trance-floor";
@@ -110,7 +110,7 @@ function seatParks(campaign: Campaign, sheet: CharacterSheet, kind: string): "re
 type SaidRoll = Omit<CharacterRoll, "parts"> & { detail: string; parts?: RollParts };
 
 function choicesFor(campaign: Campaign, sheet: CharacterSheet, roll: SaidRoll, outcome: RollResult): AfterRollOption[] {
-  const reactionFree = reactionFreeFor(campaign.id, sheet.id);
+  const reactionFree = canReactNow(campaign.id, sheet);
   if (roll.attack) {
     const critRange = roll.attack.critRange ?? 20;
     // A hit's choices (Touch of Death, Combat Inspiration, Violent
@@ -264,7 +264,7 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
   // Portent replaces the d20 before it is thrown: a wizard holding a number
   // decides here, as on a requested check (invoke-roll.ts). So does a druid's
   // Weal or a sorcerer's Restore Balance (before-roll-logic.ts, issue #908).
-  const beforeOwn = waits && !roll.attack ? ownBeforeRollChoices(sheet, { kind: roll.kind, expression: roll.expression, reactionFree: reactionFreeFor(campaign.id, sheet.id) }) : [];
+  const beforeOwn = waits && !roll.attack ? ownBeforeRollChoices(sheet, { kind: roll.kind, expression: roll.expression, reactionFree: canReactNow(campaign.id, sheet) }) : [];
   if (waits && !roll.attack && roll.kind !== "initiative" && (foretoldLeft(sheet).length > 0 || beforeOwn.length > 0)) {
     parkHeldCall({ ...card, parkedFor: "foretold", note: `Waiting on ${sheet.name} to roll or to use ${beforeRollWords(sheet, beforeOwn)}.` });
   }

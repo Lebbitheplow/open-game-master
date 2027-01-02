@@ -143,7 +143,9 @@ export const BattleMapGrid = memo(
     // its initial (docs/visual-overhaul-plan.md 5.1).
     faces?: Map<string, string>;
     onTileClick?: (x: number, y: number) => void;
-    onTileHover?: (x: number, y: number | null) => void;
+    // `tapped`: a finger's first tap, which shows the square and takes nothing:
+    // the next tap on it does.
+    onTileHover?: (x: number, y: number | null, tapped?: boolean) => void;
     onTokenClick?: (tokenId: string) => void;
     // The pointer came to rest on a figure, or left it: the hover plate.
     onTokenHover?: (tokenId: string | null) => void;
@@ -405,10 +407,12 @@ export const BattleMapGrid = memo(
         const previewed = touchPreviewRef.current;
         if (!previewed || previewed.x !== x || previewed.y !== y) {
           touchPreviewRef.current = { x, y };
-          hoverRef.current(x, y);
+          hoverRef.current(x, y, true);
           return;
         }
         touchPreviewRef.current = null;
+        // Taken now: the square is no longer one waiting for its second tap.
+        hoverRef.current(x, y);
       }
       clickRef.current?.(x, y);
     }

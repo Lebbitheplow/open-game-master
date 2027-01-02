@@ -165,10 +165,14 @@ export function changePlace(campaignId: string, request: PlaceChangeRequest): Pl
   });
   const campaign = cause && byTheParty(cause) ? getCampaignById(campaignId) : null;
   // A garrison set or sent home is between the ruler and its own people: the
-  // ruler neither lost the town to them nor won it back from them.
+  // ruler neither lost the town to them nor won it back from them. What befalls
+  // one by any other hand befalls its ruler: driving it out is an act against
+  // the ruler too, and lifting a siege off it a kindness.
   const holder = checked.change.kind === "held" ? faction.id : checked.change.kind === null && record.state?.kind === "held" ? record.state.factionId : "";
   const garrisonOf = Boolean(holder && ruler && book.garrison(holder, ruler.id));
-  const standing = campaign && cause ? creditPlaceChange(campaign, { place: location.name, before: record.state, history: record.history, change: checked.change, cause, ruler: garrisonOf ? null : ruler }) : [];
+  const ownHand = checked.change.kind === "held" && Boolean(ruler && (faction.id === ruler.id || (faction.id && book.garrison(faction.id, ruler.id))));
+  const keptFor = ruler && owner?.id && owner.id !== ruler.id && !ownHand && book.serves(owner.id, ruler.id) ? ruler : null;
+  const standing = campaign && cause ? creditPlaceChange(campaign, { place: location.name, before: record.state, history: record.history, change: checked.change, cause, ruler: garrisonOf ? null : ruler, keptFor }) : [];
   announce(campaignId);
   if (ended.endedTies.length) tiesMoved(campaignId);
   return { record: getPlaceRecord(campaignId, location.id)!, news, changed: true, standing: [...standing, ...ended.said] };

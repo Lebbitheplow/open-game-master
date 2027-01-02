@@ -377,7 +377,7 @@ export function BattleMapPanel({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [pointing, setPointing] = useState(false);
-  const [hover, setHover] = useState<{ x: number; y: number } | null>(null);
+  const [hover, setHover] = useState<{ x: number; y: number; tapped?: boolean } | null>(null);
   const [handledPing, setHandledPing] = useState<number | null>(null);
   const [expiredPing, setExpiredPing] = useState<number | null>(null);
   // A spell's area being aimed from the Hand or a console form, and the
@@ -1621,7 +1621,7 @@ export function BattleMapPanel({
           onTileClick={canDirect || canMove || pointing || areaAim.active ? handleTile : undefined}
           onTileHover={
             canMove || held || areaAim.active
-              ? (x, y) => setHover(y === null ? null : { x, y })
+              ? (x, y, tapped) => setHover(y === null ? null : { x, y, tapped })
               : undefined
           }
           onTokenClick={handleToken}

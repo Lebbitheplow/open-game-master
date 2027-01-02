@@ -12158,6 +12158,7 @@
     "Spells on them change it from {ac}.": "Los conjuros que la afectan la cambian respecto a {ac}.",
     "only out of the caster's sight; off the board, after its first turn": "solo fuera de la vista del lanzador; fuera del tablero, tras su primer turno",
     "to {square}": "hacia {square}",
+    "Tap ({x},{y}) again to confirm.": "Toca ({x},{y}) otra vez para confirmar.",
     "Tap another square to go there instead.": "Toca otra casilla para ir allí en su lugar.",
     "Arrow keys on the board pick a square, Enter takes it.": "Las flechas eligen una casilla en el tablero y Intro la confirma.",
     "Tap the square to move to.": "Toca la casilla a la que moverte.",

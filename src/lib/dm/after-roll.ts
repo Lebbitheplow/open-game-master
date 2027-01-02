@@ -161,7 +161,7 @@ export function optionsForPending(
   if (!sheet || !rollsCanWait(sheet)) {
     return [];
   }
-  const reactionFree = reactionFreeFor(pending.campaignId, sheet.id);
+  const reactionFree = canReactNow(pending.campaignId, sheet);
   if (pending.attack) {
     const record = pending.attack as AttackRecord;
     // Its turn is over: the roll will not land, so nothing is spent on it.
@@ -274,12 +274,8 @@ function heldDieFor(row: AfterRollRow, sheet: CharacterSheet): string | null {
 // spent then.
 function payRow(campaign: Campaign, row: AfterRollRow, giver: CharacterSheet): boolean {
   const encounter = row.reaction ? getActiveEncounter(campaign.id) : null;
-  if (row.reaction) {
-    // Chronal Shift on the wizard's own roll asks only that the reaction is
-    // free this round, as it always has; the others that the character could
-    // take a reaction at all.
-    const able = row.effect === "reroll" ? !encounter?.reactionsUsed.includes(giver.id) : canReactNow(campaign.id, giver);
-    if (!able) return false;
+  if (row.reaction && !canReactNow(campaign.id, giver)) {
+    return false;
   }
   if (row.cost === "luck_point") {
     if (luckPointsLeft(giver.resources) < 1) return false;

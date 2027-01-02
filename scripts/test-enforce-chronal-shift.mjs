@@ -234,5 +234,39 @@ await test("With the reaction spent this round, or no use left, the card has no 
   assert.ok(!noUse || !noUse.thrown.options.some((option) => option.id === "chronal_shift"), "no use left");
 });
 
+// "An incapacitated creature can't take actions or reactions" (SRD 5.1), and
+// the unconscious are incapacitated: the card asked only whether the reaction
+// was spent this round, so a stunned or dying wizard was offered it.
+await test("A stunned or a dying wizard is offered no Chronal Shift on their own save, and a card already out refuses it with nothing spent.", async () => {
+  await stage();
+  world.patch(wizard.id, { conditions: ["stunned"] });
+  const stunned = await ownSave(3);
+  assert.ok(!stunned || !stunned.thrown.options.some((option) => option.id === "chronal_shift"), "stunned");
+  // Stunned between the throw and the tap.
+  await stage();
+  const out = await ownSave(3);
+  assert.ok(out?.thrown.options.some((option) => option.id === "chronal_shift"));
+  world.patch(wizard.id, { conditions: ["stunned"] });
+  world.signIn(world.owner);
+  const late = await call(afterRoll, "POST", { use: "chronal_shift" }, { campaignId: world.campaignId, pendingRollId: out.id });
+  assert.equal(late.status, 409);
+  assert.equal(used(), 0);
+  assert.ok(reactionKept());
+  await call(afterRoll, "POST", { keep: true }, { campaignId: world.campaignId, pendingRollId: out.id });
+  // Dying, out of a fight: the save is the clock's.
+  await kit.endFight();
+  const dying = async (patch) => {
+    world.patch(wizard.id, { currentHp: 0, conditions: ["unconscious"], deathSaves: { successes: 0, failures: 0, stable: false, dead: false }, ...patch });
+    world.dice(4, 12, 12, 12, 2);
+    const passed = await world.invoke("pass_time", { amount: 1, unit: "minutes" });
+    world.clearDice();
+    assert.equal(passed.ok, true, passed.error);
+    return listOpenPendingRolls(world.campaignId).filter((pending) => pending.characterId === wizard.id).flatMap((pending) => pending.thrown?.options.map((option) => option.id) ?? []);
+  };
+  assert.deepEqual(await dying({}), [], "the reaction is not theirs to take");
+  assert.equal(used(), 0);
+  assert.deepEqual(await dying({ conditions: ["unconscious", "bardic inspiration (d6)"] }), ["bardic"], "what costs no reaction is still offered");
+});
+
 world.close();
 finish();

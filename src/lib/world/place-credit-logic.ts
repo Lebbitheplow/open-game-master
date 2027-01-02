@@ -68,6 +68,9 @@ const other = (faction: Named | null, than: Named | null): Named | null => (fact
 //                            ruler's again (+2)
 //                            besieged by B before: B (-1), its owner (+2)
 //                            anything else before: its owner has it back (+1)
+//
+// A garrison keeps a place for the one it serves, so whatever its people gain
+// or lose there that ruler does too (`keptFor`).
 export function placeStakes(
   place: string,
   before: PlaceState | null,
@@ -75,6 +78,22 @@ export function placeStakes(
   change: { kind: PlaceStateKind | null; factionId?: string; factionName?: string },
   // Who openly rules the place: its owner while nobody holds it.
   ruler: Named | null = null,
+  // The ruler the owner keeps the place for, where the owner is its garrison
+  // and not the one who has it now.
+  keptFor: Named | null = null,
+): Stake[] {
+  const stakes = ownStakes(place, before, history, change, ruler);
+  const theirs = keptFor && keptFor.id !== change.factionId ? stakes.find((entry) => entry.factionId === placeOwner(before, history, ruler)?.id) : undefined;
+  if (!keptFor || !theirs || stakes.some((entry) => entry.factionId === keptFor.id)) return stakes;
+  return [...stakes, { ...theirs, factionId: keptFor.id, why: change.kind === null && before?.kind === "held" ? `drove their garrison out of ${place}` : theirs.why }];
+}
+
+function ownStakes(
+  place: string,
+  before: PlaceState | null,
+  history: readonly PlaceHistoryEntry[],
+  change: { kind: PlaceStateKind | null; factionId?: string; factionName?: string },
+  ruler: Named | null,
 ): Stake[] {
   const owner = placeOwner(before, history, ruler);
   const behind: Named | null = change.factionId ? { id: change.factionId, name: change.factionName ?? "" } : null;

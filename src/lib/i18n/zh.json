@@ -11862,6 +11862,7 @@
     "Spells on them change it from {ac}.": "它们身上的法术会改变原本的 {ac}。",
     "only out of the caster's sight; off the board, after its first turn": "只能在施法者视线之外；离开棋盘，且在其第一个回合之后",
     "to {square}": "到 {square}",
+    "Tap ({x},{y}) again to confirm.": "再次点按 ({x},{y}) 以确认。",
     "Tap another square to go there instead.": "点按另一个格子，改去那里。",
     "Arrow keys on the board pick a square, Enter takes it.": "在棋盘上用方向键选择格子，按回车键确认。",
     "Tap the square to move to.": "点按要移动到的格子。",
