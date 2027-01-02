@@ -14,7 +14,7 @@ const { test, finish } = suite("test-enforce-leader-stand");
 const world = await openWorld({ campaign: { maxPlayers: 4 } });
 const kit = await combatKit(world);
 const { getBattleMapForEncounter, listTokens, placeToken, replaceBattleMapTerrain } = await import("../src/lib/db/battle-maps.ts");
-const { seatBigFoes } = await import("../src/lib/dm/mount-space.ts");
+const { seatBigFoes, seatNear } = await import("../src/lib/dm/mount-space.ts");
 const { restandLeader } = await import("../src/lib/dm/leader-stand.ts");
 const { leaderOf } = await import("../src/lib/dm/morale-logic.ts");
 
@@ -22,8 +22,10 @@ const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templa
 const { deployTemplate } = await import("../src/lib/dm/encounter-templates.ts");
 const { enemyFootprint, footprintIndexes, spaceRefusal } = await import("../src/lib/battlemap/footprint.ts");
 
+// Seasoned enough that a hill giant with its goblins, or an elephant with
+// its wolves, is a fight the table allows them.
 const heroes = ["Kara", "Orin"].map((name) =>
-  world.addHero({ name, class: "fighter", level: 5, maxHp: 80, proficiencies: TRAINED, equipment: [{ name: "Longsword", qty: 1, equipped: true }] }),
+  world.addHero({ name, class: "fighter", level: 14, maxHp: 80, proficiencies: TRAINED, equipment: [{ name: "Longsword", qty: 1, equipped: true }] }),
 );
 const BOARDS = 8;
 
@@ -156,25 +158,141 @@ const LAID = [
   },
 ];
 
+// A prepared fight, as the workshop saves one.
+const prepared = (more) => ({
+  campaignId: world.campaignId, battlefield: "", notes: "", createdByUserId: world.owner.id,
+  enemies: [{ monster: "ogre", count: 1 }, { monster: "goblin", count: 2 }, { monster: "wolf", count: 2 }],
+  map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null }, extras: {}, ...more,
+});
+
+// The fight now open, laid again on a kept board: its ground, and the one
+// square the board picked each creature. Then the opening's own two steps
+// (map-tools.ts): every body takes its whole space, and the leader stands
+// where it leads from.
+function relaid(board) {
+  const encounter = world.encounter();
+  const map = getBattleMapForEncounter(encounter.id);
+  replaceBattleMapTerrain(map.id, { width: board.terrain[0].length, height: board.terrain.length, terrain: board.terrain.join(""), ambient: map.ambient, theme: map.theme, lights: [], seed: map.seed });
+  const tokens = listTokens(map.id);
+  tokens.filter((token) => token.kind === "pc").forEach((token, index) => placeToken(token.id, board.party[index].x, board.party[index].y));
+  for (const token of tokens.filter((each) => each.kind === "enemy")) {
+    assert.ok(board.foes[token.name], `no square kept for ${token.name}`);
+    placeToken(token.id, board.foes[token.name].x, board.foes[token.name].y);
+  }
+  seatBigFoes(map.id);
+  restandLeader(encounter, getBattleMapForEncounter(encounter.id), new Set());
+  return standing();
+}
+const OPEN = ["##############################", ...new Array(13).fill("#............................#"), "##############################"];
+
 await test("two boards that opened a pack wrongly, laid again square for square", async () => {
   for (const board of LAID) {
-    await kit.endFight();
-    await world.beginFight(PACK, { heroFaces: Object.fromEntries(heroes.map((hero) => [hero.id, 20])) });
-    const encounter = world.encounter();
-    const map = getBattleMapForEncounter(encounter.id);
-    replaceBattleMapTerrain(map.id, { width: board.terrain[0].length, height: board.terrain.length, terrain: board.terrain.join(""), ambient: map.ambient, theme: map.theme, lights: [], seed: map.seed });
-    const tokens = listTokens(map.id);
-    tokens.filter((token) => token.kind === "pc").forEach((token, index) => placeToken(token.id, board.party[index].x, board.party[index].y));
-    for (const token of tokens.filter((each) => each.kind === "enemy")) {
-      placeToken(token.id, board.foes[token.name].x, board.foes[token.name].y);
-    }
-    // The opening's own two steps (map-tools.ts): every body takes its whole
-    // space, then the leader stands where it leads from.
-    seatBigFoes(map.id);
-    restandLeader(encounter, getBattleMapForEncounter(encounter.id), new Set());
-    const fight = standing();
+    await opened(PACK);
+    const fight = relaid(board);
     assert.deepEqual([...fight.far.values()], [12, 12, 12, 12, 12], board.name);
     assert.deepEqual(unseated(), [], board.name);
+  }
+});
+
+// A board a fight drew with a hill giant on it, kept as it was laid: the
+// giant took its space, two goblins under it stepped aside and one found no
+// ground left at twelve tiles, so the giant, who leads from behind, traded
+// with it. The goblin was set on the giant's token corner, which lies two
+// squares behind the giant's body on this side, and opened behind its leader.
+await test("a goblin that trades with a Huge leader is set as far off as the leader's body stood, not on its corner", async () => {
+  await kit.endFight();
+  const template = insertEncounterTemplate(prepared({ name: "The giant's own", enemies: [{ monster: "hill-giant", count: 1 }, { monster: "goblin", count: 4 }], map: { ...prepared().map, theme: "field", seed: 1 } }));
+  const out = await deployTemplate(world.campaign(), world.owner.id, template);
+  assert.ok(!out.error, out.error);
+  const fight = relaid({
+    terrain: [
+      "##############################",
+      "#............................#",
+      "#..#........#................#",
+      "#........|...........#,......#",
+      "#........|,..................#",
+      "#........|...............,...#",
+      "#.#.....##...........,.......#",
+      "#.......##.......#...........#",
+      "#........|...................#",
+      "#........|.........,,........#",
+      "#........|..#......,,........#",
+      "#..............#...........###",
+      "#..........,#..............###",
+      "#..........##................#",
+      "##############################",
+    ],
+    party: [{ x: 21, y: 7 }, { x: 21, y: 12 }],
+    foes: { "Hill Giant": { x: 9, y: 12 }, "Goblin 1": { x: 9, y: 1 }, "Goblin 2": { x: 9, y: 11 }, "Goblin 3": { x: 9, y: 2 }, "Goblin 4": { x: 9, y: 13 } },
+  });
+  assert.equal(Math.min(...fight.far.values()), 12);
+  assert.equal(fight.far.get(fight.leaderId), Math.max(...fight.far.values()), "somebody stands behind the giant");
+  assert.deepEqual(unseated(), []);
+});
+
+await test("a Large beast that trades with a smaller leader is set as far off as the leader stood, not on its square", async () => {
+  // The captain the nearest, twelve tiles off, and the party on the side the
+  // dire wolf's body lies: on the captain's square it would reach eleven.
+  await opened([{ monster: "bandit-captain", count: 1 }, { monster: "dire-wolf", count: 1 }]);
+  const fight = relaid({ terrain: OPEN, party: [{ x: 24, y: 7 }, { x: 24, y: 8 }], foes: { "Bandit Captain": { x: 12, y: 7 }, "Dire Wolf": { x: 10, y: 4 } } });
+  assert.equal(Math.min(...fight.far.values()), 12, "the side opens as far off as it was laid");
+  assert.equal(fight.far.get(fight.leaderId), 14, "and the captain stands where the dire wolf's body stood");
+  assert.deepEqual(unseated(), []);
+});
+
+await test("a board seated once is left as it stands by a second pass that is told so", async () => {
+  for (let board = 0; board < BOARDS; board += 1) {
+    const before = await opened(board % 2 ? PACK : [{ monster: "ogre", count: 1 }, { monster: "wolf", count: 4 }]);
+    const encounter = world.encounter();
+    const map = getBattleMapForEncounter(encounter.id);
+    assert.equal(seatBigFoes(map.id, new Set(), true), false, `board ${board}`);
+    assert.equal(restandLeader(encounter, getBattleMapForEncounter(encounter.id), new Set()), false, `board ${board}: the leader trades again`);
+    assert.deepEqual([...standing().squares].sort(), [...before.squares].sort(), `board ${board}`);
+  }
+  // Why it must be told: a token is kept at its body's corner, and read as
+  // the one square a fresh board picks, the corner lies a square farther
+  // than the body on this side, so the body would be set back to it.
+  await opened([{ monster: "bandit-captain", count: 1 }, { monster: "dire-wolf", count: 1 }]);
+  relaid({ terrain: OPEN, party: [{ x: 24, y: 7 }, { x: 24, y: 8 }], foes: { "Bandit Captain": { x: 12, y: 2 }, "Dire Wolf": { x: 12, y: 10 } } });
+  const map = getBattleMapForEncounter(world.encounter().id);
+  const wolf = () => listTokens(map.id).find((token) => token.name === "Dire Wolf");
+  assert.equal(wolf().x, 11, "its body twelve tiles off");
+  assert.equal(seatBigFoes(map.id, new Set(), true), false);
+  assert.equal(seatBigFoes(map.id), true, "untold, it reads the corner as the square picked");
+  assert.equal(wolf().x, 10);
+});
+
+await test("a big creature with no ground at the distance told within six squares opens a little farther off, not across the board", async () => {
+  await opened(PACK);
+  const party = [{ x: 24, y: 7 }];
+  // A wall down the line twelve tiles off, from the top to `rows` down, and
+  // a dire wolf given the square at its head.
+  const walled = (rows) => {
+    const map = getBattleMapForEncounter(world.encounter().id);
+    const terrain = OPEN.map((row, y) => (y >= 1 && y <= rows ? `${row.slice(0, 12)}#${row.slice(13)}` : row));
+    replaceBattleMapTerrain(map.id, { width: 30, height: 15, terrain: terrain.join(""), ambient: map.ambient, theme: map.theme, lights: [], seed: map.seed });
+    return seatNear(getBattleMapForEncounter(world.encounter().id), { x: 12, y: 1 }, 2, new Set(), party, 12);
+  };
+  assert.deepEqual(walled(5), { x: 11, y: 6 }, "five squares along the line, it keeps the distance");
+  assert.deepEqual(walled(9), { x: 10, y: 1 }, "nine squares along, it stands a square farther beside where it was");
+});
+
+await test("a Huge beast opens in its whole space with its side as far off as the story told", async () => {
+  for (let board = 0; board < BOARDS; board += 1) {
+    const fight = await opened([{ monster: "elephant", count: 1 }, { monster: "wolf", count: 2 }]);
+    assert.equal(enemyFootprint(fight.side.find((enemy) => enemy.id === fight.leaderId)), 3, "the elephant leads, three squares a side");
+    assert.equal(Math.min(...fight.far.values()), 12, `board ${board}`);
+    assert.deepEqual(unseated(), [], `board ${board}`);
+  }
+});
+
+await test("indoors and underground a big leader and its side open in their whole spaces, no nearer than the board laid them", async () => {
+  for (const scene of ["tavern", "castle_hall", "dungeon"]) {
+    for (let board = 0; board < BOARDS / 2; board += 1) {
+      const fight = await opened(board % 2 ? PACK : [{ monster: "ogre", count: 1 }, { monster: "wolf", count: 4 }], { scene, distanceFeet: 30 });
+      assert.deepEqual(unseated(), [], `${scene}, board ${board}`);
+      assert.ok(Math.min(...fight.far.values()) >= 6, `${scene}, board ${board}: ${Math.min(...fight.far.values())} tiles`);
+    }
   }
 });
 
@@ -203,11 +321,6 @@ function unseated() {
     return refused ? [`${token.name} at ${token.x},${token.y}: ${refused}`] : [];
   });
 }
-const prepared = (more) => ({
-  campaignId: world.campaignId, battlefield: "", notes: "", createdByUserId: world.owner.id,
-  enemies: [{ monster: "ogre", count: 1 }, { monster: "goblin", count: 2 }, { monster: "wolf", count: 2 }],
-  map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null }, extras: {}, ...more,
-});
 
 await test("an ogre that leads opens in its whole space, on every kind of ground and wherever it leads from", async () => {
   let seed = 0;

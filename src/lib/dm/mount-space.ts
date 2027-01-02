@@ -99,16 +99,26 @@ export function seatMountedParty(mapId: string) {
   settlePetTokens(map);
 }
 
+// How far a creature is carried from the square it was given to stand at
+// exactly the distance told, in squares counted straight across the board
+// (the longer of the two offsets, not a walking path). Rooms and caves leave
+// a big body little ground on that line, and the only spot on it may be the
+// far end of the hall.
+const STEP_ASIDE_REACH = 6;
+
 // Where a creature takes its whole space, `told` squares from the party: the
 // body is set down with its nearest square exactly that far off, where it
 // stands when that holds it there, and otherwise on the ground at that
-// distance nearest to where it stood, however far along the line that is:
-// the side opens at the distance the story gave, with the same ones in
-// front. With no such ground on the board it stands farther off, as little
-// farther and as near its square as may be, and nearer only when the board
-// has no other ground at all: a creature that steps aside never opens nearer
-// than it was told to, so never in front of the one that leads its side from
-// there. The square it was given when nothing holds it.
+// distance nearest to where it stood, within STEP_ASIDE_REACH of it: the
+// side opens at the distance the story gave, with the same ones in front.
+// With no such ground in reach it stands farther off on ground that is in
+// reach, as little farther and as near its square as may be, so it opens a
+// little behind its own before it crosses the board to keep the distance.
+// Past that reach it takes the like ground wherever the board has it, and
+// nearer only when the board has no other ground at all: a creature that
+// steps aside never opens nearer than it was told to, so never in front of
+// the one that leads its side from there. The square it was given when
+// nothing holds it.
 export function seatNear(map: BattleMap, at: XY, footprint: Footprint, taken: ReadonlySet<number>, party: readonly XY[], told: number): XY {
   const off = (spot: XY) => (party.length ? tilesToParty(spot, party, footprint) - told : 0);
   if (off(at) === 0 && spaceRefusal(map, taken, at, footprint) === null) {
@@ -120,7 +130,7 @@ export function seatNear(map: BattleMap, at: XY, footprint: Footprint, taken: Re
     for (let x = 0; x < map.width; x += 1) {
       const spot = { x, y };
       const by = off(spot);
-      const rank = by === 0 ? 0 : by > 0 ? 1 : 2;
+      const rank = by < 0 ? 3 : apart(at, spot) > STEP_ASIDE_REACH ? 2 : by === 0 ? 0 : 1;
       const cost = apart(at, spot) + 4 * Math.abs(by);
       if (best && (rank !== best.rank ? rank > best.rank : cost >= best.cost)) {
         continue;
@@ -143,7 +153,9 @@ export function seatNear(map: BattleMap, at: XY, footprint: Footprint, taken: Re
 // on a square of their own, seated before the rest and kept there when the
 // square holds them. `seated`: the board was seated once already (a plan
 // laid over a fight that had opened), so each token's corner is a body's and
-// the body's own distance is the one it keeps. A side with nobody bigger
+// the body's own distance is the one it keeps. A second pass that is not
+// told so reads each corner as the one square a fresh board picks and sets
+// the body back by what the corner lies behind it. A side with nobody bigger
 // than its square is left as it was laid. True when any moved.
 export function seatBigFoes(mapId: string, fixed: ReadonlySet<string> = new Set(), seated = false): boolean {
   const map = getBattleMap(mapId);

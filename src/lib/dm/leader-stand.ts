@@ -54,8 +54,8 @@ export function leaderStoodSpots<Spot extends XY>(
 // it fell and a captain on a saved map in front of its own. `fixed`: the
 // enemies the plan stands on a square of their own, which stay there, the
 // leader included. Every body is measured whole (leader-stand-logic.ts
-// tilesToParty), and the two trade only where each has room (`comes`). True
-// when they traded.
+// tilesToParty), and two of different sizes trade distances, not squares,
+// only where each has ground for its body (`comes`). True when they traded.
 export function restandLeader(encounter: Pick<Encounter, "id" | "sides">, map: BattleMap, fixed: ReadonlySet<string>): boolean {
   const side = new Map(foeRows(encounter, listEnemies(encounter.id)).map((enemy) => [enemy.id, enemy]));
   const leaderId = leaderOf([...side.values()].map((enemy) => ({ id: enemy.id, cr: enemy.cr, leads: enemy.leads === true })));
@@ -76,17 +76,22 @@ export function restandLeader(encounter: Pick<Encounter, "id" | "sides">, map: B
   const party = tokens.filter((token) => token.kind === "pc");
   const size = enemyFootprint(leader);
   const spaceOf = (token: { x: number; y: number }, enemy: EncounterEnemy) => footprintIndexes(map.width, token, enemyFootprint(enemy));
-  // Where the leader would stand if it traded with this one, null when the
-  // two cannot trade. One of its own size gives it its square. One of
-  // another size gives it its distance: the leader's body is set down as far
-  // from the party as that one's stood, on the nearest ground that holds it
-  // (mount-space.ts seatNear), since a big leader set on a small one's
-  // square reaches a square nearer on the side its body lies and the side
-  // would open nearer than the story told. The other takes the leader's
-  // corner, which is never nearer than the leader's body was.
-  const comes = ({ token, enemy }: (typeof held)[number]): { x: number; y: number } | null => {
-    if (enemyFootprint(enemy) === size) {
-      return { x: token.x, y: token.y };
+  const stand = sideLeadWays(encounter, [...side.values()]).stands ?? leaderStands({ kind: normalizeCreatureType(leader.stats.type) });
+  // Where the two would stand if the leader traded with this one, null when
+  // they cannot trade. Two of one size trade squares. Two of different sizes
+  // trade distances, each set down on the ground nearest the other's square
+  // that holds its body as far from the party as the other's stood
+  // (mount-space.ts seatNear): a token is kept at one corner of its space, so
+  // a big body set on a small one's square reaches a square nearer on the
+  // side it lies, and a small one set on a big one's corner stands up to two
+  // squares farther than that body did, behind the leader it made room for.
+  // Neither ever lands nearer than the distance it takes. With no ground at
+  // it, a leader that stands behind takes ground farther off, and the other
+  // may stand farther than the leader did so long as it is not behind it.
+  const comes = ({ token, enemy }: (typeof held)[number]): { leader: { x: number; y: number }; other: { x: number; y: number } } | null => {
+    const theirs = enemyFootprint(enemy);
+    if (theirs === size) {
+      return { leader: { x: token.x, y: token.y }, other: { x: own.token.x, y: own.token.y } };
     }
     const others = new Set(
       tokens.flatMap((entry) => {
@@ -97,29 +102,38 @@ export function restandLeader(encounter: Pick<Encounter, "id" | "sides">, map: B
         return row ? spaceOf(entry, row) : footprintIndexes(map.width, entry, 1);
       }),
     );
-    if (spaceRefusal(map, others, own.token, enemyFootprint(enemy))) {
+    const far = tilesToParty(token, party, theirs);
+    const led = tilesToParty(own.token, party, size);
+    const leaderSpot = seatNear(map, token, size, others, party, far);
+    const leaderFar = tilesToParty(leaderSpot, party, size);
+    if (spaceRefusal(map, others, leaderSpot, size) || (stand === "behind" ? leaderFar < far : leaderFar !== far)) {
       return null;
     }
-    const told = tilesToParty(token, party, enemyFootprint(enemy));
-    const spot = seatNear(map, token, size, new Set([...others, ...spaceOf(own.token, enemy)]), party, told);
-    return tilesToParty(spot, party, size) === told && !spaceRefusal(map, new Set([...others, ...spaceOf(own.token, enemy)]), spot, size) ? spot : null;
+    const taken = new Set([...others, ...footprintIndexes(map.width, leaderSpot, size)]);
+    const otherSpot = seatNear(map, own.token, theirs, taken, party, led);
+    const otherFar = tilesToParty(otherSpot, party, theirs);
+    if (spaceRefusal(map, taken, otherSpot, theirs) || otherFar < led || (stand === "behind" && otherFar > leaderFar)) {
+      return null;
+    }
+    return { leader: leaderSpot, other: otherSpot };
   };
   const spots = held.map(({ token }) => ({ x: token.x, y: token.y }));
   const trade = held.map((entry, index) => (index === at || fixed.has(entry.enemy.id) ? null : comes(entry)));
   const placed = standLeader(
     spots,
     at,
-    sideLeadWays(encounter, [...side.values()]).stands ?? leaderStands({ kind: normalizeCreatureType(leader.stats.type) }),
+    stand,
     party,
     trade.map((spot) => spot !== null),
     held.map((entry) => enemyFootprint(entry.enemy)),
   );
-  // The one that took the leader's corner is the one it traded with, and the
-  // leader stands where that trade sets it.
+  // The one standLeader moved is the one the leader trades with, and the two
+  // stand where that trade sets them.
   const other = placed.findIndex((spot, index) => index !== at && (spot.x !== spots[index].x || spot.y !== spots[index].y));
   const stands = other >= 0 ? trade[other] : null;
   if (stands) {
-    placed[at] = stands;
+    placed[at] = stands.leader;
+    placed[other] = stands.other;
   }
   const moved = held.filter((_, index) => placed[index].x !== spots[index].x || placed[index].y !== spots[index].y);
   held.forEach(({ token }, index) => {
