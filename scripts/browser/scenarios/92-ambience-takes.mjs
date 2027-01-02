@@ -227,6 +227,23 @@ export default {
         { timeoutMs: 20_000, label: "the bell sounding a second time" },
       );
 
+      // Two sounds in one instant, as a potion is drunk and heals: both are
+      // heard. The second used to take the first one's place.
+      // An element is used again for the next sound, so each is looked for by
+      // the address it is on while it runs.
+      await Promise.all([steer({ sting: "drink" }), steer({ sting: "heal" })]);
+      const both = new Set();
+      await eventually(
+        async () => {
+          for (const entry of await media()) {
+            const name = /\/ambience\/(drink|heal)(-\d+)?\.opus/.exec(entry.asked)?.[1];
+            if (name && entry.playing > 0 && entry.time > 0) both.add(name);
+          }
+          return both.size === 2;
+        },
+        { timeoutMs: 20_000, label: "the drink and the healing both heard" },
+      );
+
       // A sound with several recordings does not repeat the same one: the
       // server's time picks, so a few shots in a row draw at least two.
       const shots = new Set();

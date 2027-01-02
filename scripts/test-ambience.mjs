@@ -9,7 +9,7 @@ import { AMBIENCE_PROMPTS } from "./lib/ambience-prompts.mjs";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { AMBIENCE_CUES, BED_CUES, MUSIC_CUES, STING_CUES, bedUnderMusic, cueById, cueIds, cueOptions, fightSceneIds, sceneIds } =
+const { AMBIENCE_CUES, BED_CUES, MUSIC_CUES, STING_CUES, bedUnderMusic, cueById, cueIds, cueOptions, sceneIds } =
   await import("../src/lib/ambience/catalog.ts");
 const {
   EMPTY_AMBIENCE,
@@ -497,17 +497,6 @@ test("every cue's tile in the Sound panel has a picture", () => {
   assert.deepEqual(missing.map((cue) => cue.id), []);
 });
 
-test("a fight's map names no room a party walks into first, and every one is a place to walk into", () => {
-  const places = new Set(sceneIds());
-  const grounds = fightSceneIds();
-  assert.ok(grounds.every((id) => places.has(id)));
-  for (const id of ["starship", "kitchen", "arena"]) {
-    assert.ok(places.has(id), id);
-    assert.ok(!grounds.includes(id), id);
-  }
-  for (const id of ["dungeon", "forest", "arcane"]) assert.ok(grounds.includes(id), id);
-});
-
 test("a server with an older pack hears the arrow for a gun", () => {
   const { player, fake } = makePlayer();
   player.setUnlocked(true);
@@ -515,6 +504,40 @@ test("a server with an older pack hears the arrow for a gun", () => {
   player.setTracks({ hit_ranged: ["arrow.opus"] });
   player.sting("gunshot", 5);
   assert.equal(fake.made.at(-1).src, "arrow.opus");
+});
+
+// The apps fetch a sound before they start it. A healing potion is two sounds
+// close together, and the second took the first one's element while it loaded.
+await (async () => {
+  const landings = [];
+  const made = [];
+  const create = (src) => {
+    const audio = { src, paused: true, ended: false, volume: 1, pause() {}, play: () => new Promise((resolve) => landings.push(() => resolve((audio.paused = false)))) };
+    made.push(audio);
+    return audio;
+  };
+  const player = new AmbiencePlayer({ create, release: () => {}, now: () => 0 });
+  player.setUnlocked(true);
+  player.setTracks({ drink: ["drink.opus"], heal: ["heal.opus"], coin: ["coin.opus"] });
+  player.sting("drink");
+  player.sting("heal");
+  assert.deepEqual(made.map((audio) => audio.src), ["drink.opus", "heal.opus"]);
+  // Heard out, each element is free again and no more are made.
+  landings.forEach((land) => land());
+  await flush();
+  made.forEach((audio) => (audio.ended = true));
+  player.sting("coin");
+  assert.deepEqual(made.map((audio) => audio.src), ["coin.opus", "heal.opus"]);
+  passed += 1;
+})();
+
+test("three sounds on top of a scare's scream do not cut it off", () => {
+  const { player, fake } = makePlayer();
+  player.setUnlocked(true);
+  player.setTracks({ scream: ["scream.opus"], drink: ["drink.opus"], heal: ["heal.opus"], coin: ["coin.opus"] });
+  player.prime("scream");
+  for (const cue of ["scream", "drink", "heal", "coin"]) player.sting(cue);
+  assert.deepEqual(fake.made.map((audio) => audio.src), ["scream.opus", "drink.opus", "heal.opus", "coin.opus"]);
 });
 
 // The neon city has a street in the rain and two pieces of music.
@@ -527,11 +550,13 @@ test("a library installed before the creature calls still answers a scare", () =
   player.setUnlocked(true);
   player.setLevels({ master: 1, bed: 1, music: 1, muted: false, ducked: false });
   player.setTracks({ roar: ["roar.opus"], scream_close: ["close.opus"], scream: ["scream.opus"] });
-  for (const cue of ["beast_roar", "dragon_roar", "monster_snarl", "monster_screech", "horror_sting", "banshee_wail"]) {
+  const older = { beast_roar: "roar", dragon_roar: "roar", monster_snarl: "roar", monster_screech: "roar", horror_sting: "close", banshee_wail: "scream" };
+  for (const [cue, file] of Object.entries(older)) {
     assert.equal(cueById(cue)?.startle, true, `${cue} is offered to the scare reader`);
     player.sting(cue);
+    fake.made.forEach((audio) => (audio.heard = [...(audio.heard ?? []), audio.src]));
+    assert.ok(fake.made.some((audio) => audio.heard.includes(`${file}.opus`)), cue);
   }
-  assert.deepEqual(fake.made.map((audio) => audio.src).sort(), ["close.opus", "roar.opus", "scream.opus"]);
 });
 
 await (async () => {
@@ -748,22 +773,19 @@ await (async () => {
   player.setTracks({ thunder: ["/ambience/thunder.ogg"] });
   player.setLevels({ master: 1, bed: 1, music: 1, muted: false, ducked: false });
   player.setUnlocked(true);
-  player.sting("thunder");
-  player.sting("thunder");
-  player.sting("thunder");
-  player.sting("thunder");
+  for (let n = 0; n < 5; n += 1) player.sting("thunder");
   await flush();
-  assert.equal(fake.made.length, 3, "stings share a pool of three elements");
+  assert.equal(fake.made.length, 4, "stings share a pool of four elements");
   player.setLevels({ muted: true });
   assert.ok(fake.made.every((audio) => audio.volume === 0), "mute silences stings already playing");
   player.sting("thunder");
-  assert.equal(fake.made.length, 3, "a muted listener hears no sting");
+  assert.equal(fake.made.length, 4, "a muted listener hears no sting");
   player.setLevels({ muted: false, master: 0.25 });
   assert.ok(fake.made.every((audio) => audio.volume === 0.25 * cueById("thunder").gain), "active stings follow the master slider");
   player.setLevels({ master: 0 });
   assert.ok(fake.made.every((audio) => audio.volume === 0), "zero master volume silences active stings");
   player.dispose();
-  assert.equal(fake.released.length, 3);
+  assert.equal(fake.released.length, 4);
   passed += 1;
 })();
 

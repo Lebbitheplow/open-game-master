@@ -87,7 +87,16 @@ export const CROSSFADE_MS = 1500;
 // How far the room drops while the DM's narration is being read aloud. Not
 // silence: the room should still be there behind the voice.
 export const DUCK = 0.3;
-const STING_POOL = 3;
+// Three sounds can start together (sting-queue-logic.ts), and the fourth is
+// for a longer one they land on, such as a scare's scream, which they would
+// otherwise cut off.
+const STING_POOL = 4;
+
+type Sting = { audio: AudioLike; gain: number; ready: string; starting: Promise<void> | null };
+
+// Free for another sound. One still loading is not: taken, its own sound
+// would never be heard.
+const idle = (entry: Sting) => !entry.starting && (entry.audio.paused || entry.audio.ended);
 
 type Voice = {
   audio: AudioLike;
@@ -173,7 +182,9 @@ export class AmbiencePlayer {
   private levels: Levels = { master: 0.6, bed: 1, music: 1, muted: false, ducked: false };
   private unlocked = false;
   // `ready` is the file an idle element was handed ahead of its sting.
-  private stings: { audio: AudioLike; gain: number; ready: string }[] = [];
+  // `starting` is a play() still unanswered: the apps fetch a sound before
+  // they start it, and until then its element looks paused.
+  private stings: Sting[] = [];
   private listeners = new Set<() => void>();
   private disposed = false;
 
@@ -291,7 +302,6 @@ export class AmbiencePlayer {
     if (!takes.length || !this.unlocked || this.levels.muted) {
       return;
     }
-    const idle = (entry: { audio: AudioLike }) => entry.audio.paused || entry.audio.ended;
     let sting = this.stings.find((entry) => takes.includes(entry.ready) && idle(entry));
     const primed = Boolean(sting);
     const url = sting?.ready || takes[Math.abs(Math.trunc(at)) % takes.length];
@@ -303,7 +313,7 @@ export class AmbiencePlayer {
     }
     if (!sting) {
       if (this.stings.length < STING_POOL) {
-        sting = { audio: this.deps.create(url), gain: 0, ready: "" };
+        sting = { audio: this.deps.create(url), gain: 0, ready: "", starting: null };
         this.stings.push(sting);
       } else {
         sting = this.stings[0];
@@ -317,7 +327,15 @@ export class AmbiencePlayer {
     sting.ready = "";
     sting.gain = cueById(cueId)?.gain ?? 0.7;
     this.setLevel(sting.audio, clamp(this.levels.master * sting.gain));
-    void sting.audio.play().catch(() => {});
+    const entry = sting;
+    const starting = entry.audio.play();
+    entry.starting = starting;
+    const answered = () => {
+      if (entry.starting === starting) {
+        entry.starting = null;
+      }
+    };
+    starting.then(answered, answered);
   }
 
   // A sting the table is about to hear at a set moment (a pop scare's):
@@ -330,7 +348,6 @@ export class AmbiencePlayer {
     if (!url || this.levels.muted) {
       return;
     }
-    const idle = (entry: { audio: AudioLike }) => entry.audio.paused || entry.audio.ended;
     if (this.stings.some((entry) => entry.ready === url && idle(entry))) {
       return;
     }
@@ -339,7 +356,7 @@ export class AmbiencePlayer {
       if (this.stings.length >= STING_POOL) {
         return;
       }
-      sting = { audio: this.deps.create(url), gain: 0, ready: "" };
+      sting = { audio: this.deps.create(url), gain: 0, ready: "", starting: null };
       this.stings.push(sting);
     }
     sting.audio.preload = "auto";

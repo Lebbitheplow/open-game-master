@@ -2,7 +2,7 @@
 // descriptions and argument schemas. Split from encounter-tools.ts, which
 // offers them (encounterTools) and handles every call.
 
-import { fightSceneIds } from "@/lib/ambience/catalog";
+import { sceneIds } from "@/lib/ambience/catalog";
 import { BUILDING_SIDES, MAX_OPENINGS } from "@/lib/battlemap/building";
 import { GENDERS } from "@/lib/gender";
 import { ENCOUNTER_OUTCOMES } from "@/lib/dm/encounter-logic";
@@ -81,15 +81,15 @@ export const startEncounterTool: ToolDef = {
         },
         scene: {
           type: "string",
-          enum: fightSceneIds(),
+          enum: sceneIds(),
           description:
-            "The map's ground, only if not the place's own, such as the road outside town for an ambush.",
+            "The map's ground, if not the place's own. Such as the road outside town for an ambush. Omit it and the map follows the place.",
         },
         distanceFeet: {
           type: "integer",
           minimum: 5,
           description:
-            "Feet to the nearest enemy at the start, when the story says. 5 for a foe at arm's length, 10 for one two paces off, 30 across a room. The battle map places them there, or as far off as it holds. Omit it and an ambush or a fight indoors opens 30 feet apart, anything else across the field.",
+            "Feet to the nearest enemy at the start, when the story says. 5 for a foe at arm's length, 10 for one two paces off, 30 across a room. The battle map places them there, or as far off as it holds and the result says so. Omit it and an ambush or a fight indoors opens 30 feet apart, anything else across the field.",
         },
         lair: {
           type: "boolean",

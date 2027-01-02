@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { toneBedBias } from "@/lib/dm/safety-logic";
-import { cueById, cueIds, sceneStingIds } from "@/lib/ambience/catalog";
+import { cueById, cueIds, cuesForLayer } from "@/lib/ambience/catalog";
+import { stingForWords } from "@/lib/ambience/sting-words-logic";
 import {
   applyAuto,
   arrivalBed,
@@ -16,11 +17,14 @@ import { nextTableSong, SONG_LAYERS, withTableSongs, type SongLayer } from "@/li
 import { getAmbience, setAmbience } from "@/lib/db/ambience";
 import { getClock } from "@/lib/db/clock";
 import { getCurrentLocation } from "@/lib/db/locations";
+import { getActiveEncounter } from "@/lib/db/encounters";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getUserSettings } from "@/lib/db/users";
 import { weatherBedCue } from "@/lib/srd/weather";
 import type { Weather } from "@/lib/scene/state";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
+import { appPlayed, playSound } from "@/lib/dm/table-sounds";
+import type { DmTurn } from "@/lib/db/dm-turns";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
 
 // Sound at the table: the engine rim around src/lib/ambience/logic.ts.
@@ -70,7 +74,7 @@ export const ambienceTools: ToolDef[] = [
           hold: {
             type: "boolean",
             description:
-              "Keep it until you change this layer.",
+              "Stop automatic changes until you change this layer.",
           },
         },
       },
@@ -81,19 +85,18 @@ export const ambienceTools: ToolDef[] = [
     function: {
       name: "play_sting",
       description:
-        "One sound over the scene. Combat already plays hits and spells.",
+        "Play a sound your passage tells of: a bell rung, thunder, a scream, a heavy door. Blows, spells, traps, potions and coins already sound by themselves.",
       parameters: {
         type: "object",
         additionalProperties: false,
         properties: {
           cue: {
             type: "string",
-            // Listed and not an enum: a cue a fight suggests is no part of the
-            // list, and a backend that holds arguments to an enum could never
-            // send one. handlePlaySting checks the id either way.
-            // Two sentences: a small window's compact set keeps the first
-            // (tool-profiles.ts firstSentence), which has to hold cues it can use.
-            description: `An optionalStings cue, or: ${sceneStingIds().slice(0, 8).join(", ")}. Or: ${sceneStingIds().slice(8).join(", ")}. roar is an eldritch moan.`,
+            // Words and not a list: ninety ids in every call cost a local
+            // model's window more than the tool was worth, and each new sound
+            // cost more. handlePlaySting finds the recording
+            // (sting-words-logic.ts), or plays nothing.
+            description: "What is heard, in two or three plain English words: bell tolling, glass breaking. Or an optionalStings id.",
           },
         },
         required: ["cue"],
@@ -267,9 +270,22 @@ export function handleSetAmbience(
   };
 }
 
+// What the storyteller's model asked for and did not hear, told so that it
+// tells its story and does not try again.
+const unheard = (note: string): ToolResult => ({ ok: true, played: "nothing", note });
+
+// A blow's own sounds, which every attack of a fight plays by itself.
+const BLOWS = new Set(["hit_melee", "hit_ranged", "hit_crit", "swing_miss"]);
+
+// A card a player pressed is settled before the turn that tells of it begins.
+const BEFORE_TURN_MS = 30_000;
+
 export function handlePlaySting(
   campaign: Campaign,
   rawArguments: string,
+  // The model's turn. Absent for a person at the sound panel: theirs is a
+  // press of a button, which always plays and is told when it cannot.
+  turn?: DmTurn,
   // A pop scare that takes this sting to land with its picture
   // (src/lib/dm/scare.ts takeStartleSting): it plays then, not now.
   takenByScare?: (cueId: string) => boolean,
@@ -283,16 +299,26 @@ export function handlePlaySting(
   } catch (error) {
     return badArguments("Invalid arguments: play_sting needs a cue.", error, rawArguments);
   }
-  const cue = cueById(args.cue);
-  if (!cue || cue.layer !== "sting") {
-    return { error: `"${args.cue}" is not a sting. Use one of ${sceneStingIds().join(", ")}, or a cue optionalStings named.`, retry: true };
+  const model = turn?.actor === "ai";
+  const named = cueById(args.cue);
+  const cue = model ? stingForWords(args.cue) : named?.layer === "sting" ? named : null;
+  if (!cue) {
+    return model
+      ? unheard("The library has no such sound. Go on with the story.")
+      : { error: `"${args.cue}" is not a sting. Use one of ${cuesForLayer("sting").map((entry) => entry.id).join(", ")}.`, retry: true };
+  }
+  if (model && turn) {
+    const encounter = getActiveEncounter(campaign.id);
+    const fighting = Boolean(encounter && (encounter.kind ?? "fight") === "fight");
+    // What the app has played for this turn is not heard a second time.
+    if ((fighting && BLOWS.has(cue.id)) || appPlayed(campaign.id, cue.id, Date.parse(turn.createdAt) - BEFORE_TURN_MS)) {
+      return unheard("The table has heard that already. Go on with the story.");
+    }
   }
   if (takenByScare?.(cue.id)) {
     return { ok: true, played: cue.label };
   }
-  // Ephemeral by nature: a sting is only true while it is happening, so a
-  // client that reconnects a minute later must not be made to jump.
-  publishEphemeral(campaign.id, "ambience_sting", { cue: cue.id, at: Date.now() });
+  playSound(campaign.id, cue.id, "gm");
   return { ok: true, played: cue.label };
 }
 

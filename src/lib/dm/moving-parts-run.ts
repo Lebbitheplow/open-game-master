@@ -41,6 +41,8 @@ import { fightOnSceneBoard } from "@/lib/dm/moving-parts-fight";
 import { partySight } from "@/lib/dm/party-sight";
 import { placeArrivals } from "@/lib/dm/place-arrivals";
 import { springTrapOn } from "@/lib/dm/trap-run";
+import { playMoment } from "@/lib/dm/table-sounds";
+import { partSound } from "@/lib/ambience/moment-sounds-logic";
 import { saveSaid, trapUsed } from "@/lib/roll-parts";
 import { trapAt } from "@/lib/srd/table-hazards";
 import { textKey } from "@/lib/language/text-logic";
@@ -255,6 +257,11 @@ function springTrap(campaign: Campaign, encounter: Encounter, map: BattleMap, pa
     victims.set(by.id, by.kind);
   }
   const lines = [`${part.name}: the ${found.name.toLowerCase()} goes off.`];
+  // Before the harm it does. Caught on nobody of the party, it is heard only
+  // where they can see it (firePart).
+  if ([...victims.values()].includes("pc")) {
+    playMoment(campaign, "trap_trigger");
+  }
   const from = { fromX: part.tiles[0].x, fromY: part.tiles[0].y };
   const sheets = listSheets(campaign.id).map((sheet) => getSheetById(sheet.id) ?? sheet);
   const sheetsById = new Map(sheets.map((sheet) => [sheet.id, sheet]));
@@ -335,6 +342,11 @@ export function firePart(campaign: Campaign, partId: string, cause: Cause = {}, 
   const after = mapNow(campaign);
   const changed = after?.map.movingParts.find((entry) => entry.id === part.id);
   const open = Boolean(after && after.map.id !== map.id) || partSquares(changed ?? part, map.width).some((index) => sight.has(index));
+  // Only what the party can see: a wall that slides behind a closed door is
+  // the GM's to tell.
+  if (open) {
+    playMoment(campaign, partSound(part.does, part.style));
+  }
   if (after) {
     savePart(after.map.id, part.id, (state, all) => ({
       on: true,
@@ -376,6 +388,9 @@ export function restorePart(campaign: Campaign, partId: string, turn?: DmTurn): 
   // As it was drawn, ready to go off again from the start.
   savePart(map.id, part.id, (_, all) => ({ on: false, fired: 0, back: null, due: null, waiting: [], squares: [], doors: {}, prop: null, lastRound: encounter.round, turn: turnAfter(all) }));
   const fell = settleDrops(campaign, turn);
+  if (open && part.does.kind !== "trap") {
+    playMoment(campaign, partSound(part.does, part.style));
+  }
   publishBattleMapUpdate(campaign.id);
   return { lines: [`${part.name}: ${part.does.kind === "move" ? "it slides back." : "it goes back to how it was."}`, ...fell], open };
 }

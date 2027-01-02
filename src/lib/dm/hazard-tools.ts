@@ -7,7 +7,7 @@ import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { getClock, setClock } from "@/lib/db/clock";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { planHazardFx } from "@/lib/battlemap/fx-plan";
-import { publishFx, tokenPosition } from "@/lib/dm/fx";
+import { publishFx, soundOffBoard, tokenPosition } from "@/lib/dm/fx";
 import { publishPersisted } from "@/lib/events";
 import { applyPcDamage } from "@/lib/dm/pc-damage";
 import { openFall } from "@/lib/dm/last-hit";
@@ -38,6 +38,7 @@ import type { Ability, CharacterSheet } from "@/lib/schemas/sheet";
 import { sourceDamage } from "@/lib/dm/roll-card";
 import { castSource, fallSource } from "@/lib/roll-sources";
 import { springTrapOn } from "@/lib/dm/trap-run";
+import { playMoment } from "@/lib/dm/table-sounds";
 import { setTrapAt } from "@/lib/dm/set-traps";
 import { partNamed, workPartAsGm } from "@/lib/dm/moving-parts-worked";
 import { rollExpression } from "@/lib/dice";
@@ -394,6 +395,8 @@ function resolveHazard(
             amount: rolled.total,
           }),
         );
+      } else {
+        soundOffBoard(campaign.id, (nowhere) => planHazardFx({ to: nowhere, hazard: "falling", damageType }));
       }
       // How bad the landing was, in words, as an enemy's blow says it
       // (blow-weight-logic.ts): the figures are never restated.
@@ -581,6 +584,7 @@ function resolveHazard(
     // creatures named, each missile its own attack, hit and save (SRD 5.1
     // Traps; issue #570, EQP-20: one dart per victim was all that flew).
     const volley = found.trap.volley ?? 0;
+    playMoment(campaign, "trap_trigger");
     // Characters and enemies alike, each by their own engine (an enemy's
     // save from its stat block: enemy-trap.ts).
     const victims = [...targets, ...enemies];
@@ -608,6 +612,9 @@ function resolveHazard(
   // shared cast_at_player engine, so conditions, resistances, and the save
   // roll are all handled the same way as a monster's breath weapon.
   const halfOnSave = args.halfOnSave ?? true;
+  if (args.type === "trap") {
+    playMoment(campaign, "trap_trigger");
+  }
   const perTarget = targets.map((sheet) => {
     let saveAbility: string;
     let dc: number;

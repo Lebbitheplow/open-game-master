@@ -114,7 +114,7 @@ function attackSting(outcome: FxOutcome, ranged: boolean, sound: BlowSound | und
   return ranged ? "hit_ranged" : "hit_melee";
 }
 
-function spellSting(damageType: string | undefined): string {
+export function spellSting(damageType: string | undefined): string {
   switch (damageType) {
     case "fire":
       return "spell_fire";
@@ -208,7 +208,25 @@ export type SpellPlan = {
   damageType?: string;
   visibility?: RollVisibility;
   secretNumbers?: boolean;
+  // A trap's or a hazard's harm, which is no spell: a dart strikes as an
+  // arrow does, where a spell of the same type would sound of magic.
+  hazard?: boolean;
 };
+
+// Blades, points and blows that no magic made. An element sounds of itself
+// whatever made it.
+function hazardSting(damageType: string | undefined): string {
+  switch (damageType) {
+    case "piercing":
+      return "hit_ranged";
+    case "slashing":
+      return "hit_melee";
+    case "bludgeoning":
+      return "heavy_impact";
+    default:
+      return spellSting(damageType);
+  }
+}
 
 // A single-target spell: beam in the damage colour, burst at the target.
 export function planSpellFx(input: SpellPlan): FxEvent | null {
@@ -236,7 +254,7 @@ export function planSpellFx(input: SpellPlan): FxEvent | null {
     ranged: true,
     ...(landed && input.damage ? { amount: input.damage } : {}),
     ...(input.damageType ? { damageType: input.damageType } : {}),
-    sting: spellSting(input.damageType),
+    sting: input.hazard ? hazardSting(input.damageType) : spellSting(input.damageType),
     numbers: input.secretNumbers ? "dm" : "all",
     at: Date.now(),
   };

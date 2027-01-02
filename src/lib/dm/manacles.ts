@@ -52,6 +52,7 @@ import { resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
 import { toolError, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { abilityMod, sheetSize } from "@/lib/srd";
 import { itemRow } from "@/lib/srd/item-tags";
+import { playMoment } from "@/lib/dm/table-sounds";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 import type { CharacterSheet, EquipmentItem } from "@/lib/schemas/sheet";
 
@@ -347,6 +348,7 @@ function bind(campaign: Campaign, turn: DmTurn, hands: Hands, bound: Bound, item
   if (hands.kind === "pc") {
     giveSet(campaign, turn, hands.sheet, -1, `Put manacles on ${name}`);
   }
+  playMoment(campaign, "chain");
   const key = foes ? `${handsName(hands)}'s key` : "the key";
   return {
     ok: true,
@@ -373,6 +375,7 @@ function pickLock(campaign: Campaign, turn: DmTurn, sheet: CharacterSheet, bound
   const check = rollCharacterCheck(campaign, sheet, { ability: "dex", dc: PICK_DC, tool: THIEVES_TOOLS_ROW, about: "locks" }, checkSaid("pick_manacles", { of: bound.kind === "enemy" ? foeTarget(bound.enemy) : sheetTarget(bound.sheet), named: true }), turn);
   const picked = !check.autoFailed && check.total >= PICK_DC;
   if (picked) {
+    playMoment(campaign, "lock_unlock");
     release(campaign, bound);
     giveSet(campaign, turn, sheet, 1, `Picked the manacles off ${name}`);
   }

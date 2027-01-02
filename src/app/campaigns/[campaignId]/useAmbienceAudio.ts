@@ -1,5 +1,6 @@
 "use client";
 
+import { dueStings, type HeardTo, type Sting } from "@/lib/ambience/sting-queue-logic";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { readStored } from "@/lib/safe-storage";
 import type { AmbienceState } from "@/lib/ambience/logic";
@@ -112,7 +113,7 @@ const SILENT: PlayerSnapshot = {
 
 export function useAmbienceAudio(
   ambience: AmbienceState,
-  sting: { cue: string; at: number } | null,
+  stings: readonly Sting[],
   enabled: boolean,
   // A sting about to sound at a set moment, "" for none (a pop scare's).
   soon = "",
@@ -131,8 +132,9 @@ export function useAmbienceAudio(
   const [counts, setCounts] = useState<AmbienceCounts | null>(null);
   const [playing, setPlaying] = useState<PlayerSnapshot>(SILENT);
   const playerRef = useRef<AmbiencePlayer | null>(null);
-  // The last sting timestamp acted on, so a re-render never sounds it twice.
-  const stingAtRef = useRef(0);
+  // How far through the stings this device is, so a re-render never sounds
+  // one twice.
+  const heardRef = useRef<HeardTo>({ n: 0, at: 0 });
   const { campaignId, steers } = table;
   const campaignRef = useRef(campaignId);
   useEffect(() => {
@@ -312,14 +314,19 @@ export function useAmbienceAudio(
   }, [enabled, unlock]);
 
   useEffect(() => {
-    if (!sting || sting.at <= stingAtRef.current) {
+    const due = dueStings(stings, heardRef.current);
+    heardRef.current = due.heard;
+    if (!enabled) {
       return;
     }
-    stingAtRef.current = sting.at;
-    if (enabled) {
-      playerRef.current?.sting(sting.cue, sting.at);
+    for (const { cue, at, wait } of due.play) {
+      if (wait) {
+        window.setTimeout(() => playerRef.current?.sting(cue, at), wait);
+      } else {
+        playerRef.current?.sting(cue, at);
+      }
     }
-  }, [sting, enabled]);
+  }, [stings, enabled]);
 
   // Fetched ahead, once the list of files is in, so it starts on its moment.
   useEffect(() => {

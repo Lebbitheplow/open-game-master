@@ -37,6 +37,8 @@ import { SET_TRAP } from "@/lib/battlemap/zones-gear";
 import { liveZones, publishZones, saveZones } from "@/lib/dm/zone-store";
 import { trapAt } from "@/lib/srd/table-hazards";
 import { springTrapOn } from "@/lib/dm/trap-run";
+import { playMoment } from "@/lib/dm/table-sounds";
+import { tokenPosition } from "@/lib/dm/fx";
 import { springOnEnemy } from "@/lib/dm/enemy-trap";
 import { passiveScore } from "@/lib/dm/check-tools";
 import { effectiveSpeed } from "@/lib/dm/condition-logic";
@@ -184,6 +186,10 @@ export function enterSetTrap(
   }
   const from = { fromX: zone.origin.x, fromY: zone.origin.y };
   const enemy = mover.kind === "enemy" ? getEnemy(mover.id) : null;
+  // Not for a creature the table cannot see: the sound would say it is there.
+  if (sheet || (enemy?.status === "alive" && !tokenPosition(campaign.id, enemy.id)?.hidden)) {
+    playMoment(campaign, "trap_trigger");
+  }
   const outcome = sheet
     ? springTrapOn(campaign, turn, sheet, found.name, found.trap, sheets, sheetsById, from)
     : enemy && enemy.status === "alive"

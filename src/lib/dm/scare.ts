@@ -3,6 +3,7 @@ import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getCurrentLocation } from "@/lib/db/locations";
 import { getCampaignMessage, listMessagesBefore, setMessageImageRequest } from "@/lib/db/messages";
+import { playSound } from "@/lib/dm/table-sounds";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { calmPicture, scareReady, scaresOn } from "@/lib/dm/scare-logic";
 import type { GeneratedImage, ImageRequest } from "@/lib/types";
@@ -152,5 +153,5 @@ export function publishScare(
 // A sting a scare took and then could not use (the spacing ran out between
 // the call and the turn's end): it plays now, as play_sting would have.
 export function playHeldSting(campaignId: string, cueId: string) {
-  publishEphemeral(campaignId, "ambience_sting", { cue: cueId, at: Date.now() });
+  playSound(campaignId, cueId, "gm");
 }

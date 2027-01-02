@@ -47,6 +47,8 @@ import { breakManacles, MANACLES_AC, MANACLES_HP, manaclesKey, manaclesObject } 
 import { freeFromHold, heldId, holdObject } from "@/lib/dm/creature-hold";
 import { damageAdjust } from "@/lib/dm/damage-logic";
 import { vesselObject } from "@/lib/dm/genie-vessel";
+import { playMoment } from "@/lib/dm/table-sounds";
+import { breakSound } from "@/lib/ambience/moment-sounds-logic";
 
 export const OBJECT_MATERIALS: ObjectMaterial[] = [
   "cloth", "paper", "rope", "crystal", "glass", "ice", "wood", "bone", "stone", "iron", "steel", "mithral", "adamantine",
@@ -334,6 +336,10 @@ export function damageObject(
   // fixes its numbers for the blows after it.
   if (campaign && kept && (dealt !== null || !record)) {
     recordObject(campaign.id, kept, { taken: broken ? hp : taken, ac, hp, ...(threshold ? { threshold } : {}), ...(broken ? { broken: true } : {}) });
+  }
+  // A net cut and webbing torn make no noise worth one; manacles are iron.
+  if (campaign && broken && !net && !web) {
+    playMoment(campaign, breakSound(section ? "ice" : shackle ? "iron" : (args.material ?? "wood")));
   }
   // What it does to the board: a smashed door is a way through, a smashed
   // chain drops the bridge (moving-parts-worked.ts).

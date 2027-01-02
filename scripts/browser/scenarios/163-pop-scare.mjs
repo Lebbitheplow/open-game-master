@@ -6,7 +6,8 @@
 // Switched on, a scare on its way shows no "Illustrating the scene..." under
 // its passage, and when its picture arrives the player's screen cuts to it,
 // full size, and it is gone again within a few seconds, leaving the picture
-// under its passage. The phone runs with reduced motion: nothing covers the
+// under its passage. Its scream starts with it, even when a potion and a purse
+// are heard in the same instant. The phone runs with reduced motion: nothing covers the
 // screen there at all, and the picture is simply under its passage.
 //
 // A scare that changes, where pictures can be changed: the server's OpenAI
@@ -67,6 +68,24 @@ async function fakePainter(port) {
   return { asked, close: () => new Promise((resolve) => server.close(resolve)) };
 }
 
+// When the scare covered the screen, and when each sound really started.
+function watchScare() {
+  if (window.__odmScare) return;
+  const seen = { stage: 0, sounds: [] };
+  window.__odmScare = seen;
+  const play = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function (...args) {
+    if (!this.__odmTimed) {
+      this.__odmTimed = true;
+      this.addEventListener("playing", () => seen.sounds.push({ asked: this.getAttribute("data-odm-src") || this.currentSrc, at: performance.now(), element: this }));
+    }
+    return play.apply(this, args);
+  };
+  new MutationObserver(() => {
+    if (!seen.stage && document.querySelector(".scare-stage")) seen.stage = performance.now();
+  }).observe(document, { childList: true, subtree: true });
+}
+
 export default {
   name: "pop-scare",
   viewports: ["desktop", "phone"],
@@ -102,6 +121,13 @@ export default {
     try {
       check(before.popScares === false, "a table starts with pop scares off");
       await save({ imageGenerationEnabled: true, popScares: false }, "pictures on, scares off");
+      const plant = () => window.localStorage.setItem("odm_ambience_muted", "0");
+      await page.context().addInitScript(plant);
+      await page.context().addInitScript(watchScare);
+      if (t.app) {
+        await page.evaluate(plant);
+        await page.evaluate(watchScare);
+      }
       await t.open(`/campaigns/${table.id}`);
 
       // Off: asking for one is refused, in words that say where the switch is.
@@ -109,11 +135,14 @@ export default {
       const refused = await invoke({ prompt: "a pale face under the water, looking up", scare: true });
       check(refused.status === 409 && /Pop scares are off/.test(refused.body.error ?? ""), `a scare at a table that has them off is refused: ${JSON.stringify(refused)}`);
 
+      // The gesture the browser wants before sound.
+      await page.keyboard.press("Escape");
+
       // On. The scare is asked for, and nothing under the passage says so.
       await save({ popScares: true }, "scares on");
       const passage = await narrate("Something under the ferry knocks, three times.");
       await eventually(() => page.getByText("Something under the ferry knocks, three times.").count(), { label: "the passage on the player's screen" });
-      const asked = await invoke({ prompt: "a pale face under the water, looking up", scare: true });
+      const asked = await invoke({ prompt: "a pale face under the water, looking up", scare: true, sting: "scream_close" });
       check(asked.status === 200 && asked.body.result?.illustrating === passage, `the scare was asked for: ${JSON.stringify(asked)}`);
       // Time is the check: a placeholder would show within this while.
       await sleep(1_500);
@@ -124,7 +153,11 @@ export default {
       // would have): the screen cuts to it, or under reduced motion does not.
       const uploaded = await gm.post(`${base}/api/upload`, { data: { dataUrl: pngDataUrl(640, 480), name: "face.png", type: "image/png" } });
       check(uploaded.ok(), `the picture uploaded: ${uploaded.status()}`);
-      const hung = await gm.post(`${campaign}/dm/messages/${passage}/image`, { data: { url: (await uploaded.json()).url } });
+      const face = (await uploaded.json()).url;
+      const [hung] = await Promise.all([
+        gm.post(`${campaign}/dm/messages/${passage}/image`, { data: { url: face } }),
+        ...["drink", "heal", "coin"].map((sting) => gm.post(`${campaign}/ambience`, { data: { sting } })),
+      ]);
       check(hung.ok(), `the picture was hung: ${hung.status()}`);
       const inline = page.locator(`${root}button[aria-label^="Enlarge image"]`).locator("visible=true");
       if (reduced) {
@@ -139,9 +172,18 @@ export default {
         const size = page.viewportSize();
         check(box && box.width >= size.width - 1 && box.height >= size.height - 1, `the scare covers the screen: ${JSON.stringify(box)}`);
         check((await stage.getAttribute("aria-label")) === "Close the picture", "and says how to close it");
+        const scream = () =>
+          page.evaluate(() => {
+            const { stage: shown, sounds } = window.__odmScare;
+            const found = sounds.find((entry) => entry.asked.includes("/scream_close"));
+            return found ? { late: Math.round(found.at - shown), still: found.element.getAttribute("data-odm-src") || found.element.currentSrc, sounds: sounds.length } : null;
+          });
+        const heard = await eventually(scream, { timeoutMs: 5_000, every: 50, label: "the scream heard" });
+        check(heard.late < 250, `the scream starts with the picture, not ${heard.late} ms after it`);
         await t.shot("scare");
         await eventually(async () => (await stage.count()) === 0, { timeoutMs: 8_000, label: "the scare gone on its own" });
         await eventually(() => inline.count(), { label: "the picture left under its passage" });
+        check((await scream()).still.includes("/scream_close"), "no other sound took the scream's place while it was heard");
       }
 
       // A second picture, not asked for as a scare, is an ordinary one.
