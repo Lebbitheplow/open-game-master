@@ -98,9 +98,8 @@ export const builtInArtHeaders = [{ key: "Cache-Control", value: "public, max-ag
 
 const nextConfig: NextConfig = {
   // The image build leaves the type check out: CI runs it on the same commit
-  // before a release (dead-code in linux-smoke.yml), and in the image it took
-  // more memory than the runner that publishes it has, which killed 0.54.0's
-  // first publish.
+  // before a release (dead-code in linux-smoke.yml), and in the image it only
+  // adds minutes and memory to a machine short of both (experimental, below).
   ...(dockerBuild ? { typescript: { ignoreBuildErrors: true } } : {}),
   env: {
     ODM_BUILD_COMMIT: buildCommit,
@@ -141,6 +140,13 @@ const nextConfig: NextConfig = {
     root: process.cwd(),
   },
   experimental: {
+    // The image build runs once on a machine with 16 GB and keeps nothing for
+    // the next one. Writing Turbopack's disk cache for a build that never
+    // comes held its whole graph in memory (15 GB) while three workers loaded
+    // every route, and the publishing machine killed the build there for
+    // 0.54.0 and 0.54.1. Without the cache and with one worker it stays at
+    // 14 GB, in the same time.
+    ...(dockerBuild ? { turbopackFileSystemCacheForBuild: false, cpus: 1 } : {}),
     // Every /api request passes the proxy (src/proxy.ts: app CORS, portal
     // mode, body budgets), and Next copies the body of each into memory up
     // to this size, then hands the route only that much without an error.

@@ -160,3 +160,14 @@ that moment is the first stable one; the next nightly bumps the minor.
 | A release is published straight as stable | builds it with all of those tags | moves to the tag |
 
 A failed Docker run is retried with "Re-run jobs", which replays its release event.
+
+The image is tried on GitHub's own machine before a release goes out, since that
+machine has far less memory than a desktop. On the release branch:
+
+```bash
+gh workflow run docker-publish.yml --ref <branch> -f trial=true
+```
+
+It builds the image, starts it and publishes nothing. The client's `release.yml`, run by
+hand with `server_ref` set to the same branch, tries the same build for the apps. Both
+pass before the server is tagged.
