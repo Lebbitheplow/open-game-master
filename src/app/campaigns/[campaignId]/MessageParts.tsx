@@ -1,4 +1,5 @@
 "use client";
+import { newsLineWords } from "@/lib/world/news-words";
 import { hasPlural, hasMessage } from "@/lib/i18n/translate";
 import { useShare } from "@/components/share/useShare";
 import { useShareCampaign } from "@/components/share/share-context";
@@ -208,6 +209,8 @@ export function translateSystemNote(t: T, raw: string, calendar?: CalendarDefini
     const session = /^Session (\d+) (begins|ends)\.$/.exec(raw);
     if (session) return t(session[2] === "begins" ? "Session {n} begins." : "Session {n} ends.", { n: session[1] });
   }
+  const news = newsLineWords(t, raw);
+  if (news !== null) return news;
   // A halted turn's notice once its Retry was taken (HaltedTurnBanner shows
   // it before): the lead, and the reason where the catalog carries it.
   const halted = haltedTurnPrefix(raw);

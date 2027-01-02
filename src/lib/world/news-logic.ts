@@ -1,4 +1,5 @@
 import { asSentence, clipText, containsPhrase, textKey } from "../language/text-logic.ts";
+import { toldNews } from "./news-told-logic.ts";
 import { GATHERING_SCENES, UNSETTLED_SCENES } from "../overworld/settlement.ts";
 
 // Word around town (the living world, Dec 2026): the news the party has
@@ -217,9 +218,10 @@ export function freshNews(facts: readonly NewsFact[]): NewsFact[] {
   return facts.filter((fact) => untoldNews(fact) && fact.createdAt > lastHeard);
 }
 
-// One piece as the table's line and the storyteller's note carry it.
+// One piece as the table's line and the storyteller's note carry it: what word
+// tells, without the GM's note behind it (news-told-logic.ts).
 export function newsLineText(fact: string): string {
-  return asSentence(clipText(newsText(fact), 240));
+  return asSentence(clipText(newsText(toldNews(fact).text), 240));
 }
 
 // The one chronicle line an arrival writes when the party heard something:

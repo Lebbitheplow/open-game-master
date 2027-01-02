@@ -9,6 +9,7 @@ import { readWrite } from "@/lib/load-state";
 import { useT } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { lately as latelyOf, type NewsItem, type NewsKind } from "@/lib/world/news-logic";
+import { newsWords } from "@/lib/world/news-words";
 import { KitButton, PanelError } from "./PanelKit";
 
 // Word around town (src/lib/world/news-logic.ts): what the party has heard of
@@ -106,13 +107,13 @@ export function WorldNewsPanel({ campaignId, refreshKey }: { campaignId: string;
                   {kindWords[item.kind]}
                   {item.subject ? <span className="ml-1 font-semibold text-stone-300">{item.subject}</span> : null}
                 </p>
-                <p className="leading-5 text-stone-200">{item.text}</p>
+                <p className="leading-5 text-stone-200">{newsWords(t, item.text)}</p>
                 {!item.heard ? (
                   <div className="mt-1 flex flex-wrap items-center gap-2">
                     <span className="flex items-center gap-1 text-[11px] text-violet-300">
                       <EyeOff className="size-3" aria-hidden="true" /> {t("The party has not heard this.")}
                     </span>
-                    <KitButton onClick={() => void share(item)} disabled={busyId !== null} busy={busyId === item.id} className="min-h-10" aria-label={t("Let the party hear: {text}", { text: item.text })}>
+                    <KitButton onClick={() => void share(item)} disabled={busyId !== null} busy={busyId === item.id} className="min-h-10" aria-label={t("Let the party hear: {text}", { text: newsWords(t, item.text) })}>
                       {busyId === item.id ? null : <Megaphone className="size-3.5" aria-hidden="true" />} {t("Let the party hear it")}
                     </KitButton>
                   </div>
@@ -144,7 +145,7 @@ export function NpcLately({ items, names }: { items: NewsItem[] | null | undefin
       <ul className="mt-0.5 space-y-0.5">
         {lately.map((item) => (
           <li key={item.id} className="live-in leading-5 text-stone-300">
-            {item.text}
+            {newsWords(t, item.text)}
             {!item.heard ? <span className="ml-1 text-[11px] text-violet-300">{t("(only you know)")}</span> : null}
           </li>
         ))}

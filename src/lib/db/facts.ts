@@ -2,6 +2,7 @@ import { latestSeq } from "@/lib/db/campaigns";
 import { parseWitnesses, serializeWitnesses } from "@/lib/dm/witness-logic";
 import { getDatabase, nowIso } from "@/lib/db/core";
 import { noteFactionsHeard } from "@/lib/dm/factions-heard";
+import { toldFact } from "@/lib/world/news-told-logic";
 import { realmTagFor } from "@/lib/realms/realm-here";
 import {
   classifyCandidate,
@@ -71,7 +72,14 @@ type WorldFactRow = {
   updated_at: string;
 };
 
+// A fact as everything outside this file reads it: news the party has heard is
+// what word told them, not the GM's note it was written from
+// (src/lib/world/news-told-logic.ts). The row keeps the note.
 function mapFact(row: WorldFactRow): WorldFact {
+  return { ...storedFact(row), ...toldFact(row) };
+}
+
+function storedFact(row: WorldFactRow): WorldFact {
   return {
     id: row.id,
     campaignId: row.campaign_id,
@@ -103,7 +111,11 @@ export function getFactById(factId: string): WorldFact | null {
 
 // Active facts newest-first; the prompt renderer applies pinning and caps.
 export function listActiveFacts(campaignId: string, limit = 200): WorldFact[] {
-  const rows = getDatabase()
+  return activeRows(campaignId, limit).map(mapFact);
+}
+
+function activeRows(campaignId: string, limit = 200): WorldFactRow[] {
+  return getDatabase()
     .prepare(
       `
         SELECT ${FACT_COLUMNS} FROM world_facts
@@ -113,7 +125,6 @@ export function listActiveFacts(campaignId: string, limit = 200): WorldFact[] {
       `,
     )
     .all(campaignId, limit) as WorldFactRow[];
-  return rows.map(mapFact);
 }
 
 // NULL until embedded (src/lib/dm/memory-index.ts embedPendingFacts).
@@ -274,17 +285,23 @@ export function updateFactText(
   factId: string,
   patch: { fact?: string; subject?: string; category?: FactCategory },
 ): WorldFact | null {
-  const fact = getFactById(factId);
-  if (!fact) {
+  const row = getDatabase().prepare(`SELECT ${FACT_COLUMNS} FROM world_facts WHERE id = ?`).get(factId) as WorldFactRow | undefined;
+  if (!row) {
     return null;
   }
+  // What the edit leaves alone is kept as stored. The form sends back the
+  // words it was shown, and for news the party has heard those are not the
+  // GM's note: saved unchanged, they would write over it.
+  const fact = storedFact(row);
+  const shown = mapFact(row);
+  const edited = (next: string | undefined, seen: string, kept: string) => (next === undefined || next === seen ? kept : next);
   getDatabase()
     .prepare(
       `UPDATE world_facts SET fact = ?, subject = ?, category = ?, updated_at = ? WHERE id = ?`,
     )
     .run(
-      (patch.fact ?? fact.fact).slice(0, FACT_MAX_CHARS),
-      normalizeSubject(patch.subject ?? fact.subject),
+      edited(patch.fact, shown.fact, fact.fact).slice(0, FACT_MAX_CHARS),
+      normalizeSubject(edited(patch.subject, shown.subject, fact.subject)),
       patch.category ?? fact.category,
       nowIso(),
       factId,
@@ -327,7 +344,8 @@ export function recordExtractedFacts(
 ): WorldFact[] {
   const inserted: WorldFact[] = [];
   for (const candidate of candidates) {
-    const existing = listActiveFacts(campaignId);
+    // As stored, so an arc's next rung still replaces the last one heard.
+    const existing = activeRows(campaignId).map(storedFact);
     const verdict = classifyCandidate(candidate, existing);
     if (verdict === "duplicate") {
       continue;

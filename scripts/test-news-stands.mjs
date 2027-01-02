@@ -11,7 +11,7 @@ const { test, finish } = suite("test-news-stands");
 const { setStoryArc } = await import("../src/lib/db/campaigns.ts");
 const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
 const { ensureOpenChapter } = await import("../src/lib/db/chapters.ts");
-const { upsertNpc, getNpcById, patchNpcAgency, setNpcState } = await import("../src/lib/db/npcs.ts");
+const { upsertNpc, getNpcById, markNpcMet, patchNpcAgency, setNpcState } = await import("../src/lib/db/npcs.ts");
 const { DEFAULT_NPC_STATE } = await import("../src/lib/dm/npc-state-logic.ts");
 const { insertFact, listNewsFacts } = await import("../src/lib/db/facts.ts");
 const { upsertCurrentLocation } = await import("../src/lib/db/locations.ts");
@@ -110,7 +110,8 @@ await test("Written news is weighed again when it is heard: what the played scen
   const tell = (category, subject, fact) => insertFact({ campaignId: world.campaignId, category, subject, fact, knownBy: "dm", source: "simulation", news: true });
   const reed = person("Brother Reed", "");
   const dorn = person("Dead Dorn", "");
-  person("Goodwife Amsel", "");
+  // Someone the table knows: news of a stranger waits (test-news-told).
+  markNpcMet(person("Goodwife Amsel", "").id);
   tell("npc", "Brother Reed", `Off-screen, Brother Reed achieved what they were working toward: ${GOAL}.`);
   tell("npc", "Dead Dorn", "Off-screen, Dead Dorn grew bolder.");
   tell("npc", "Goodwife Amsel", "Off-screen, Goodwife Amsel bought back the mill.");

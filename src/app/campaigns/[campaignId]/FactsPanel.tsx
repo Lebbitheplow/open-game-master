@@ -12,6 +12,7 @@ import { KitButton, PanelError, RowMenu, panelField, panelRow } from "./PanelKit
 import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
 import { useT } from "@/lib/locale";
+import { newsWords } from "@/lib/world/news-words";
 
 // The world-state fact sheet: server-tracked canon extracted at chapter
 // close (plus manual pins). Everyone sees party-known facts; the lead can
@@ -128,7 +129,7 @@ function FactCard({
             {fact.subject ? (
               <span className="font-medium text-amber-200">{fact.subject}: </span>
             ) : null}
-            {fact.fact}
+            {newsWords(t, fact.fact)}
           </p>
           <div className="mt-1 flex min-h-6 items-center gap-2 text-[11px] text-stone-500">
             <span className={isSecretFact(fact.knownBy) ? "text-violet-300" : undefined}>
