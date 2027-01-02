@@ -7,7 +7,7 @@ import { listedAbilityGlyph } from "@/lib/battlemap/ability-glyphs";
 import { spellGlyphIcon } from "@/lib/battlemap/spell-glyph-table";
 import * as files from "@/lib/icon-files";
 
-export { iconSlug, isPainted, itemArtSlug, itemArtScales, type IconKind, type IconRef } from "@/lib/icon-files";
+export { iconSlug, isPainted, type IconKind, type IconRef } from "@/lib/icon-files";
 
 const otherEffects = new Map<string, CardGlyph>();
 for (const glyph of Object.keys(table) as Array<keyof typeof table>) {
@@ -18,6 +18,10 @@ export function resolvedIcon(icon: files.IconRef): files.IconRef {
   if (!files.needsEffect(icon)) return icon;
   if (icon.kind === "spell") return spellGlyphIcon(icon.key);
   const glyph = otherEffects.get(files.iconSlug(icon.key)) ?? listedAbilityGlyph(icon.key);
+  // Nobody listed a homebrew, plugin or story ability. Its class emblem, or
+  // the glyph every feat shares, says more than a question mark would.
+  if (glyph === "unknown" && icon.family) return { kind: "family", key: icon.family };
+  if (glyph === "unknown" && icon.kind === "feat") return { kind: "glyph", key: "rest-inspiration" };
   return { kind: "glyph", key: glyphKey(glyph) };
 }
 
