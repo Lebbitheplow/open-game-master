@@ -97,6 +97,11 @@ export const BUILT_IN_ART_SOURCE = "/assets/:file(.*\\.(?:webp|png|jpg))";
 export const builtInArtHeaders = [{ key: "Cache-Control", value: "public, max-age=3600" }];
 
 const nextConfig: NextConfig = {
+  // The image build leaves the type check out: CI runs it on the same commit
+  // before a release (dead-code in linux-smoke.yml), and in the image it took
+  // more memory than the runner that publishes it has, which killed 0.54.0's
+  // first publish.
+  ...(dockerBuild ? { typescript: { ignoreBuildErrors: true } } : {}),
   env: {
     ODM_BUILD_COMMIT: buildCommit,
     ODM_BUILD_DESCRIBE: buildDescribe,
