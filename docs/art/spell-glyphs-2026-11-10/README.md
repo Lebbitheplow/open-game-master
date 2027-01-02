@@ -5,9 +5,11 @@ instead of a painting per spell (issue
 [#845](https://github.com/Lebbitheplow/open-game-master/issues/845)). The
 glyph is the spell's lead damage type, or else its effect:
 
-- **Damage (11):** acid, cold, fire, force, lightning, necrotic, physical
-  (a sword: bludgeoning, piercing and slashing), poison, psychic, radiant,
-  thunder.
+- **Damage (14)** includes acid, bludgeoning (hammer), cold, fire, force,
+  lightning, necrotic, physical (straight sword), piercing (arrow), poison,
+  psychic, radiant, slashing (curved blade) and thunder. Conjure Barrage and
+  Conjure Volley use the sword because the weapon or ammunition determines
+  the type.
 - **Effect (10):** heal, restore (ends a condition or a curse), guard,
   dispel (ends a spell), buff, debuff, summon, teleport, detection, utility.
 - **choice:** the caster, or a die, picks the damage type as the spell is
@@ -22,11 +24,11 @@ not settle). `scripts/test-spell-glyphs.mjs` holds both.
 
 ## Files
 
-The 23 glyphs ship as `public/assets/icons/glyph/spell-<glyph>.webp`.
+The 26 glyphs ship as `public/assets/icons/glyph/spell-<glyph>.webp`.
 [provenance.json](provenance.json) records, for each one, who drew it,
-where the approved file came from, its SHA-256 before and after (they
-match: every file ships byte for byte as approved), its size, and the Codex
-prompt and style references where one was used.
+the source and shipped hashes, and the size. The original set had 23 glyphs.
+The three dedicated physical damage glyphs were added after comparing two
+paintings per type at 16, 20, 28 and 40 pixels in both themes.
 
 - **grokbot** drew the first set (acid, cold, fire, force, lightning,
   radiant, thunder, buff, and the shield that became guard). His originals,

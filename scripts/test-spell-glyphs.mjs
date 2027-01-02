@@ -51,6 +51,11 @@ test("the glyphs players will meet most read as the council chose them", () => {
   const expected = {
     Fireball: "fire",
     "Fire Bolt": "fire",
+    "Catapult": "bludgeoning",
+    "Wall of Thorns": "piercing",
+    "Cloud of Daggers": "slashing",
+    "Conjure Volley": "physical",
+    "Conjure Barrage": "physical",
     "Ray of Frost": "cold",
     "Magic Missile": "force",
     "Eldritch Blast": "force",
@@ -123,7 +128,7 @@ test("the name table holds only what the rows do not already say, each spell onc
 
 test("a row is read by its damage first, then by what it does", () => {
   assert.equal(glyphFromMech({ resolution: "save", damageType: "fire" }), "fire");
-  assert.equal(glyphFromMech({ resolution: "attack", damageType: "Piercing" }), "physical");
+  assert.equal(glyphFromMech({ resolution: "attack", damageType: "Piercing" }), "piercing");
   assert.equal(glyphFromMech({ resolution: "attack", damageType: "cold", condition: { name: "slowed" } }), "cold", "damage leads a hold");
   assert.equal(glyphFromMech({ resolution: "heal" }), "heal");
   assert.equal(glyphFromMech({ resolution: "utility", revive: { hp: "one", withinMinutes: 1 } }), "heal");
@@ -164,6 +169,9 @@ test("every glyph is a painting that ships, under the square budget, and only th
 
 test("a screen reader hears the glyph in words", () => {
   assert.equal(spellGlyphLabel("fire"), "fire damage");
+  for (const type of ["bludgeoning", "piercing", "slashing"]) {
+    assert.equal(spellGlyphLabel(type), type + " damage");
+  }
   assert.equal(spellGlyphLabel("physical"), "weapon damage");
   assert.equal(spellGlyphLabel("choice"), "damage type of your choice");
   // An effect is said in plain words, as the card's own lines are: "buff"

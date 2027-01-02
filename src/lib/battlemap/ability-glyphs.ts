@@ -110,13 +110,21 @@ function abilityWords(card: HandCard, t: T): string {
   }
 }
 
+const WEAPON_GLYPHS = new Set<CardGlyph>(["physical", "bludgeoning", "piercing", "slashing"]);
+
 // Spells and workshop actions already carry the result of their own
 // mechanics. Never replace it with a name lookup or change a card's aim.
 export function withAbilityGlyph(card: HandCard, t: T): HandCard {
-  if (card.glyph && card.glyph !== "unknown") return card;
+  const given = card.glyph && card.glyph !== "unknown" ? card.glyph : undefined;
+  if (given && given !== "physical") return card;
   const { kind, key } = card.icon;
   if (kind !== "feature" && kind !== "option" && kind !== "feat" && kind !== "spell") return card;
-  const glyph = kind === "spell" ? listedSpellGlyph(key) : listedAbilityGlyph(key);
+  const listed = given ?? (kind === "spell" ? listedSpellGlyph(key) : listedAbilityGlyph(key));
+  // A move made with a weapon or a fist takes the type it is dealt with, so a
+  // monk striking with claws or with force never wears the hammer. Tactical
+  // glyphs (Trip Attack, for example) stay even when the hit has damage.
+  const glyph = WEAPON_GLYPHS.has(listed) && card.damageType ? damageGlyph(card.damageType) ?? listed : listed;
+  if (given) return glyph === given ? card : { ...card, glyph };
   if (glyph === "unknown" && kind !== "spell" && card.icon.family) return { ...card, glyph: undefined };
   const words = card.targetWords ?? abilityWords(card, t);
   return { ...card, glyph, ...(words ? { targetWords: words } : {}) };

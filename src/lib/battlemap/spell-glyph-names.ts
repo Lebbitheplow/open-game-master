@@ -96,12 +96,14 @@ export const SPELL_GLYPH_NAMES: Partial<Record<SpellGlyph, string[]>> = {
     "Arms of Hadar", "Enervation", "Hex", "Horrid Wilting", "Negative Energy Flood", "Sapping Sting",
     "Shadow of Moil", "Time Ravage", "Toll the Dead",
   ],
-  physical: [
-    "Bones of the Earth", "Catapult", "Conjure Barrage", "Conjure Volley", "Cordon of Arrows", "Dust Devil",
-    "Earth Tremor", "Earthen Grasp", "Erupting Earth", "Hail of Thorns", "Investiture of Wind", "Maelstrom",
-    "Magic Stone", "Spike Growth", "Spray of Cards", "Thorn Whip", "Tidal Wave", "Tsunami", "Whirlwind",
-    "Wrath of Nature",
+  bludgeoning: [
+    "Bones of the Earth", "Catapult", "Dust Devil", "Earth Tremor", "Earthen Grasp", "Erupting Earth",
+    "Investiture of Wind", "Maelstrom", "Magic Stone", "Tidal Wave", "Tsunami", "Whirlwind", "Wrath of Nature",
   ],
+  // These copy the damage type of the ammunition or weapon used to cast them.
+  physical: ["Conjure Barrage", "Conjure Volley"],
+  piercing: ["Cordon of Arrows", "Hail of Thorns", "Spike Growth", "Thorn Whip"],
+  slashing: ["Spray of Cards"],
   poison: [
     "Infestation", "Ray of Sickness",
   ],

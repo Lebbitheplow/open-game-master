@@ -6,6 +6,14 @@
     "etching-acid",
     "universal-solvent"
   ],
+  "bludgeoning": [
+    "genie-kind-dao",
+    "hooves-1d4-bludgeoning-unarmed-strike",
+    "piston-barrage",
+    "piston-strike",
+    "ram-1d4-bludgeoning-unarmed-strike",
+    "totem-attunement-elk"
+  ],
   "buff": [
     "a-new-face",
     "acolyte-of-nature",
@@ -993,23 +1001,15 @@
     "virulent-strain"
   ],
   "physical": [
-    "arcane-shot-piercing-arrow",
-    "battlerager-armor",
-    "bite-1d6-piercing-unarmed-strike",
     "brutal-attack",
     "brutal-critical",
     "brutal-critical-1-die",
     "brutal-critical-2-dice",
     "brutal-critical-3-dice",
-    "chimeric-limb",
-    "claws-1d4-slashing-unarmed-strike",
     "colossus-slayer",
     "eye-for-weakness",
     "fury-of-the-small-extra-damage-equal-to-your-level-once-per-short-rest-against-a-larger-creature",
-    "genie-kind-dao",
-    "hooves-1d4-bludgeoning-unarmed-strike",
     "horde-breaker",
-    "hungry-jaws-a-bonus-action-bite-granting-temporary-hit-points-1-short-rest",
     "hunter-multiattack-volley",
     "hunter-multiattack-whirlwind-attack",
     "hunters-prey-colossus-slayer",
@@ -1017,25 +1017,25 @@
     "multiattack",
     "option-hunter-multiattack",
     "pact-boon-pact-of-the-blade",
-    "piercer",
-    "piercing-arrow",
-    "piston-barrage",
-    "piston-strike",
     "quick-toss",
-    "ram-1d4-bludgeoning-unarmed-strike",
     "savage-attacks",
     "sharpshooter-attack",
-    "slasher",
     "sneak-attack",
-    "spiked-retribution",
     "superiority-die-attack",
     "surprise-attack-2d6-extra-damage-on-a-surprised-creature-in-the-first-round",
     "sweeping-attack",
-    "talons-1d4-slashing-unarmed-strike",
     "tavern-brawler",
-    "totem-attunement-elk",
     "volley",
     "whirlwind-attack"
+  ],
+  "piercing": [
+    "arcane-shot-piercing-arrow",
+    "battlerager-armor",
+    "bite-1d6-piercing-unarmed-strike",
+    "hungry-jaws-a-bonus-action-bite-granting-temporary-hit-points-1-short-rest",
+    "piercer",
+    "piercing-arrow",
+    "spiked-retribution"
   ],
   "poison": [
     "cloak-of-flies",
@@ -1158,6 +1158,12 @@
     "invocation-chains-of-carceri",
     "natures-wrath",
     "rune-fire-rune"
+  ],
+  "slashing": [
+    "chimeric-limb",
+    "claws-1d4-slashing-unarmed-strike",
+    "slasher",
+    "talons-1d4-slashing-unarmed-strike"
   ],
   "stealth": [
     "ambush",

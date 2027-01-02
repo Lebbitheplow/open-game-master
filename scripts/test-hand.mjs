@@ -181,7 +181,10 @@ test("rage adds its damage to Strength melee and shuts spellcasting", () => {
   const barbarian = sheet({ class: "barbarian", equipment: [item("Greataxe"), item("Longbow"), item("Arrows", 5)], conditions: ["raging"] });
   const cards = deriveHand(barbarian);
   assert.equal(byId(cards, "attack:greataxe").dice, "1d12+3+2 slashing");
-  assert.equal(byId(cards, "attack:longbow").dice, "1d8+2 piercing");
+  const bow = byId(cards, "attack:longbow");
+  assert.equal(bow.dice, "1d8+2 piercing");
+  assert.equal(bow.damageType, "piercing");
+  assert.equal(bow.glyph, undefined, "an ordinary weapon keeps its illustration");
   const ragingCaster = deriveHand(caster({ conditions: ["raging"] }), FRESH_TURN, { spells: FACTS });
   assert.match(byId(ragingCaster, "spell:fire bolt").disabled, /raging/);
 });
@@ -350,7 +353,7 @@ test("bonus strikes show the granting ability, while an ordinary unarmed strike 
   ]) {
     const cards = deriveHand(sheet({ class: className, features: [{ name: feature, source: "class" }] }));
     assert.equal(byId(cards, "attack:unarmed strike").icon.key, "unarmed-strike");
-    assert.equal(byId(cards, id).glyph, feature === "Frenzy" ? "extra" : "physical");
+    assert.equal(byId(cards, id).glyph, feature === "Frenzy" ? "extra" : "bludgeoning");
     assert.equal(byId(cards, id).icon.kind, "feature");
     assert.equal(iconCandidates(byId(cards, id).icon).length, 1);
   }

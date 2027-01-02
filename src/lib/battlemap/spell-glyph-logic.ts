@@ -28,15 +28,18 @@ const SHAPE_KEYS: Record<string, string> = { cone: "cone", cube: "cube", line: "
 
 export const DAMAGE_GLYPHS = [
   "acid",
+  "bludgeoning",
   "cold",
   "fire",
   "force",
   "lightning",
   "necrotic",
   "physical",
+  "piercing",
   "poison",
   "psychic",
   "radiant",
+  "slashing",
   "thunder",
 ] as const;
 
@@ -104,12 +107,11 @@ const BY_NAME = new Map<string, SpellGlyph>(
   Object.entries(SPELL_GLYPH_NAMES).flatMap(([glyph, names]) => (names ?? []).map((name) => [textKey(name), glyph as SpellGlyph] as const)),
 );
 
-const PHYSICAL = new Set(["slashing", "piercing", "bludgeoning", "physical"]);
 const DAMAGE = new Set<string>(DAMAGE_GLYPHS);
 
 export function damageGlyph(damageType: string): SpellGlyph | null {
   const type = textKey(damageType);
-  return PHYSICAL.has(type) ? "physical" : DAMAGE.has(type) ? (type as SpellGlyph) : null;
+  return DAMAGE.has(type) ? (type as SpellGlyph) : null;
 }
 
 // The same condition glyph on a spell, workshop action or monster ability.
