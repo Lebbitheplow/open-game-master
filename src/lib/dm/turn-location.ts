@@ -194,11 +194,13 @@ export function handleLocationCall(
     oneScene = errand?.note ?? "";
     const plan = () => (previous || byPerson ? planPartyMove(campaign, errand?.all ?? args.characterIds, name, previous?.name ?? "", byPerson) : null);
     let move = plan();
-    // The scene leaves those who are on the way, for the friends at the inn or
-    // with only some of them going on: they stay on the road, not at the place
-    // they set out from.
+    // The scene leaves those who are on the way for the friends at the inn:
+    // they stay on the road, not at the place they set out from. Where the
+    // move names only some of those this turn's travel took, the rest never
+    // left: "the coach rolls out, and Bram stays" came as a travel of no names
+    // and an arrival of two.
     const march = getClock(campaign.id).setOut;
-    if (previous && march && ((move && (!move.outcome.followed || (!march.ids && move.outcome.stayed.length))) || (march.ids && onRecord?.id === previous.id)) && takeToTheRoad(campaign)) {
+    if (previous && march && ((move && !move.outcome.followed) || (march.ids && onRecord?.id === previous.id)) && takeToTheRoad(campaign)) {
       previous = getCurrentLocation(campaign.id);
       move = plan();
     }

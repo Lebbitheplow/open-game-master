@@ -107,6 +107,16 @@ await test("Travel and arrival in one reply: the move that names nobody is the t
   }
 });
 
+await test("A travel of no names and an arrival that names two: the third never left the inn.", async () => {
+  const { world, mira, bram, id, say, here, away, place } = await table();
+  const toll = world.addHero({ name: "Toll", class: "fighter", level: 2, maxHp: 20 });
+  model.script([reply({ calls: [ride(null, { hours: 7 })] }), reply({ calls: [move({ name: "Millbrook", characterIds: [mira.id, toll.id] })] }), reply({ text: "Bram waves from the yard. By dusk the coach sets you down in Millbrook." })]);
+  await say("Toll and I take the mail coach to Millbrook.");
+  assert.equal(here(), "Millbrook");
+  assert.deepEqual(away(), [[INN, [bram.id]]]);
+  assert.equal(minutesFromHere(id, place("Millbrook").id).get(place(INN).id), 7 * 60);
+});
+
 await test("The whole party on the way is on the road together, with no word of a split.", async () => {
   const { id, say, here, away, places } = await table();
   model.script([reply({ calls: [ride(null, { aboard: undefined, hours: 6, reason: "east on foot" })] }), reply({ text: "Six hours of white road." })]);
