@@ -5,7 +5,6 @@ import { TooltipRoot } from "@/components/ui/Tooltip";
 import { HandSuggestBadge, useSuggestionMark } from "@/app/campaigns/[campaignId]/HandSuggestMarks";
 import { memo, useId, useMemo } from "react";
 import type { CSSProperties } from "react";
-import { TooltipRoot } from "@/components/ui/Tooltip";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { cardArtwork } from "@/lib/battlemap/card-art";
 import type { HandCard, HandCardType, HandCost } from "@/lib/battlemap/hand";
