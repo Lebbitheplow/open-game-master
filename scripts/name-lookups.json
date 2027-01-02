@@ -58,8 +58,6 @@
     "lib/dm/spoken-aside.ts#partial": [["pattern",4,"the quoted speech taken out of a post and the words that take a deed back (not, never, if) just before it (spoken-aside.ts): only holds back what the English lists of light-words.ts and parting-words.ts find, at an English table"]],
     "lib/dm/stopped-journey.ts#helper": [["search",1,"the name move_party gives sought as whole words in the stopped journey's own note, in any language, to ask once whether the way there is done; the same call again stands"]],
     "lib/dm/ways-logic.ts#keyed": [["key",2,"the four compass words, the engine's own, as keys of their vectors"]],
-    "lib/dm/catch-up.ts#partial": [["key",1,"which groups of the party hold the characters who join the scene, by character id"]],
-    "lib/dm/catch-up.ts#keyed": [["identity",1,"the minutes of the way to a group's place, by the place's own id, for the whole name the record keeps the group at"]],
     "lib/dm/turn-location.ts#whole-single": [["identity",1,"a move_party's partOf against the name of the road or the coach the party is on, whole through textKey: no town is part of it"]],
     "lib/dm/on-the-road.ts#partial": [["key",1,"whether a group of the party is at a road, by its place's whole name through textKey, and a place's sound among the vehicles'"],["pattern",1,"the English words for a vehicle in the name of the place the scene is at; no record is chosen by it"]],
     "lib/dm/on-the-road.ts#whole-single": [["identity",1,"the name a move_party gives against the road's own name, whole through textKey: those who set out this turn are on the way still"]],
