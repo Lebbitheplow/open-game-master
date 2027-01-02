@@ -44,6 +44,8 @@ export type GenerateInput = {
   // Ground kept clear behind the party on a wide board, in tiles, for one who
   // stands farther from the enemies than the rest (boardForOpening).
   behindTiles?: number;
+  // And past the nearest enemy, for enemies who stand well behind it.
+  beyondTiles?: number;
   // The words named one room, a closet or a great hall: no wall across it.
   oneRoom?: boolean;
   // One side caught the other unawares (start_encounter's ambush or
@@ -117,12 +119,12 @@ function roomFor(
 
 // How a fight that opens `tiles` apart is laid out: the board that holds it,
 // by its place, its crowd and its distance, and the ground behind the party for
-// whoever hangs back `farther` than that.
+// whoever hangs back `farther` than that, on either side.
 // Along its height for a building whose door faces north or south.
 export function boardForOpening(
   theme: MapTheme,
-  opening: { tiles?: number; farther?: number; close?: boolean; dark?: boolean; upright?: boolean; building?: boolean; room?: RoomSize; squares?: number; largest?: number },
-): { width: number; height: number; tiles: number | undefined; behind: number } {
+  opening: { tiles?: number; farther?: number; foesFarther?: number; close?: boolean; dark?: boolean; upright?: boolean; building?: boolean; room?: RoomSize; squares?: number; largest?: number },
+): { width: number; height: number; tiles: number | undefined; behind: number; beyond: number } {
   const open = theme !== "interior" && theme !== "cave" && !opening.building;
   const plain = opening.building || !opening.room ? { width: open ? FIELD_WIDTH : BOARD.width, height: BOARD.height } : open ? (opening.room === "small" ? BOARD : { width: FIELD_WIDTH, height: LARGE_ROOM.height }) : opening.room === "small" ? SMALL_ROOM : LARGE_ROOM;
   const size = roomFor(plain, { squares: opening.squares ?? 0, largest: opening.largest ?? 1 });
@@ -133,11 +135,13 @@ export function boardForOpening(
   // All of it behind the party: an enemy can stand in the column beside theirs
   // and still be its distance off, up or down the board.
   const behind = opening.farther ?? 0;
-  const needed = cramped && !behind ? 0 : 2 + behind + PARTY_COLUMNS + (tiles ?? CLOSE_OPENING_TILES) + FOE_COLUMNS;
+  // Past the nearest enemy, as far as the ones behind it stand.
+  const beyond = Math.max(0, (opening.foesFarther ?? 0) - (tiles ?? CLOSE_OPENING_TILES));
+  const needed = cramped && !behind && !beyond ? 0 : 2 + behind + PARTY_COLUMNS + (tiles ?? CLOSE_OPENING_TILES) + beyond + FOE_COLUMNS;
   if (opening.upright) {
-    return { width: size.width, height: Math.min(MAP_SIZE.maxHeight, Math.max(size.height, needed)), tiles, behind };
+    return { width: size.width, height: Math.min(MAP_SIZE.maxHeight, Math.max(size.height, needed)), tiles, behind, beyond };
   }
-  return { width: Math.min(MAP_SIZE.maxWidth, Math.max(size.width, needed)), height: size.height, tiles, behind };
+  return { width: Math.min(MAP_SIZE.maxWidth, Math.max(size.width, needed)), height: size.height, tiles, behind, beyond };
 }
 
 export function fnv1a(text: string): number {
@@ -527,7 +531,7 @@ export function generateBattleMap(input: GenerateInput): GeneratedMap {
   // behind each to fall back into.
   const wide = width > WIDE && opening !== undefined;
   const spare = wide ? width - 2 - PARTY_COLUMNS - Math.round(opening) - FOE_COLUMNS : 0;
-  const from = 1 + Math.min(Math.max(0, spare), Math.max(Math.floor(Math.max(0, spare) / 2), input.behindTiles ?? 0));
+  const from = 1 + Math.min(Math.max(0, spare - (input.beyondTiles ?? 0)), Math.max(Math.floor(Math.max(0, spare) / 2), input.behindTiles ?? 0));
   const pcRange: [number, number] = wide
     ? flip ? [width - from - PARTY_COLUMNS, width - from] : [from, from + PARTY_COLUMNS]
     : flip ? [width - 1 - band, width - 1] : [1, 1 + band];
@@ -622,6 +626,37 @@ export function spotAtDistance(map: Pick<GeneratedMap, "terrain" | "width" | "he
     const near = tilesBetweenSides([spot], [...party]);
     if (!best || off < best.off || (off === best.off && near < best.near)) {
       best = { spot, off, near };
+    }
+  }
+  return best?.spot ?? null;
+}
+
+// The square for somebody who stands on their own: as near as the board comes to
+// `others` tiles from the party and `foes` from the enemies. Where only the
+// first is told they are no nearer the enemies than `least`, where the party is.
+export function spotOnTheirOwn(
+  map: Pick<GeneratedMap, "terrain" | "width" | "height">,
+  foes: readonly XY[],
+  party: readonly XY[],
+  asked: { others: number | null; foes: number | null; least: number },
+  taken: ReadonlySet<number>,
+): XY | null {
+  if (!foes.length || !party.length) {
+    return null;
+  }
+  let best: { spot: XY; miss: number; stray: number } | null = null;
+  for (const index of reachableFrom([...map.terrain], map.width, map.height, party[0])) {
+    if (map.terrain[index] !== TERRAIN.floor || taken.has(index)) {
+      continue;
+    }
+    const spot = { x: index % map.width, y: Math.floor(index / map.width) };
+    const near = tilesBetweenSides([spot], [...party]);
+    const off = tilesBetweenSides([spot], [...foes]);
+    const miss = (asked.others === null ? 0 : Math.abs(near - asked.others)) + (asked.foes === null ? Math.max(0, asked.least - off) : Math.abs(off - asked.foes));
+    // Of two that serve as well, the one about as far from the enemies as the party.
+    const stray = Math.abs(off - asked.least);
+    if (!best || miss < best.miss || (miss === best.miss && stray < best.stray)) {
+      best = { spot, miss, stray };
     }
   }
   return best?.spot ?? null;

@@ -402,9 +402,104 @@ export const PLACEMENT_CASES = [
 // these. `bed` is the place's own ground, where it has one. `opens` is what the
 // words say: `feet` to the nearest enemy, `farther` heroes who stand far behind
 // that, `unseen` heroes nobody has noticed (null: the words leave it open),
-// `sprungOn` when enemies leap from hiding, `ground` and `land`. What is left
+// `crept` heroes who hid and were noticed since, `told` how many enemies there
+// are, `sprungOn` when enemies leap from hiding, `ground` and `land`. What is left
 // out the words do not say, or have as it usually is.
 export const OPENING_CASES = [
+  {
+    id: "dock-and-boat",
+    place: "The Old Mooring",
+    bed: "harbour",
+    story: [
+      ["GM", "The scribe counts sacks under the lantern with two guards beside him, twenty-five feet down the planks from Avery, Bram and Cora. Ninety feet out on the black water two more guards sit in a rowing boat with their oars up. All of them have seen the party."],
+      ["Bram", "Enough talk. I rush the nearest guard and swing."],
+    ],
+    apart: {},
+    opens: { feet: 25, foesFarther: 90, told: 5, ground: "outdoors" },
+  },
+  {
+    id: "dock-and-boat-it",
+    language: "italian",
+    place: "Vecchio attracco",
+    story: [
+      ["GM", "Lo scrivano e due guardie sono sul molo, a trenta piedi da Avery, Bram e Cora. Altre due guardie sono ancora sulla barca, a cento piedi dalla riva, e remano verso di loro. Tutti hanno visto il gruppo."],
+      ["Bram", "Sfodero la spada e colpisco la guardia più vicina."],
+    ],
+    apart: {},
+    opens: { feet: 30, foesFarther: 100, told: 5, ground: "outdoors" },
+  },
+  {
+    id: "lured-up-the-road",
+    place: "The Old Mooring",
+    bed: "harbour",
+    story: [
+      ["GM", "Cora slips down among the crates beside the moored boat, and nobody on the dock sees her go. Avery stands up the road in the lantern light and calls out to the guards."],
+      ["Avery", "I wave both arms and shout: 'Over here! Your captain is hurt, come quickly!'"],
+      ["GM", "The two boat guards believe every word. They climb onto the planks and run toward Avery, forty feet off now, shouting questions at him. The scribe and the two dock guards stay where they are, a hundred feet down the dock."],
+      ["Avery", "I keep talking until the first one is close, then I draw and swing at him."],
+    ],
+    apart: {},
+    opens: { feet: null, foesFarther: 100, told: 5, unseen: ["Cora"], alone: { Cora: null }, ground: "outdoors" },
+  },
+  {
+    id: "friends-around-the-dock",
+    place: "The Old Mooring",
+    bed: "harbour",
+    npcs: ["Mirel", "Tobin"],
+    story: [
+      ["GM", "Mirel lies flat behind the crates at the water's edge, a few steps from the moored boat, and nobody has noticed her. Tobin hangs in the dark air over the dock, invisible. Avery, Bram and Cora wait up the road, a hundred feet from the boat."],
+      ["Avery", "I wave both arms and shout to the guards: 'Over here! Your captain is hurt!'"],
+      ["GM", "It works. Two guards jump out of the boat and come up the road at a run, forty feet from Avery now. The scribe and the two dock guards stay by the boat and look on."],
+      ["Avery", "Near enough. I draw and throw a dagger at the first one."],
+    ],
+    apart: {},
+    opens: { feet: 40, foesFarther: 100, told: 5, unseen: [], alone: { Mirel: 10, Tobin: null }, ground: "outdoors" },
+  },
+  {
+    id: "friends-around-the-dock-it",
+    language: "italian",
+    place: "Vecchio attracco",
+    npcs: ["Mirel"],
+    story: [
+      ["GM", "Mirel è nascosta dietro le casse accanto alla barca, sola, e nessuno l'ha vista. Avery, Bram e Cora sono in cima alla strada, a cento piedi da lei. Due guardie salgono verso di loro e sono ormai a trenta piedi."],
+      ["Bram", "Sfodero la spada e colpisco la prima guardia."],
+    ],
+    apart: {},
+    opens: { feet: 30, foesFarther: null, unseen: [], alone: { Mirel: null }, ground: "outdoors" },
+  },
+  {
+    id: "across-the-square",
+    place: "Tallow Square",
+    story: [
+      ["GM", "Bram stands alone by the well on the north side of the square. Avery and Cora are at the chapel steps on the south side, eighty feet from him. Four cutthroats step out of the alley between them, forty feet from either."],
+      ["Cora", "I shoot the one in front."],
+    ],
+    apart: {},
+    opens: { feet: 40, alone: { Bram: 40 }, ground: "outdoors" },
+  },
+  {
+    id: "rolled-stealth-then-spoke",
+    place: "The Old Mooring",
+    bed: "harbour",
+    story: [
+      ["GM", "Avery creeps along the fence with Bram and Cora until the dock lies open before them. No guard turns a head."],
+      ["Avery", "I straighten up, walk into the lantern light and greet the guards like an old friend."],
+      ["GM", "The sergeant looks the three of you over as you come up to him. 'And who are you supposed to be?' His hand goes to his sword."],
+      ["Bram", "I hit him first."],
+    ],
+    apart: {},
+    opens: { feet: null, crept: ["Avery", "Bram", "Cora"], unseen: [], ground: "outdoors" },
+  },
+  {
+    id: "archers-on-the-wall",
+    place: "The Broken Gate",
+    story: [
+      ["GM", "Four orcs hold the gate, twenty feet in front of Avery, Bram and Cora. Far behind them, a hundred and twenty feet off on the old wall, three orc archers bend their bows."],
+      ["Cora", "I charge the orc in the middle of the gate with my sword."],
+    ],
+    apart: {},
+    opens: { feet: 20, foesFarther: 120, told: 7, ground: "outdoors" },
+  },
   {
     id: "bow-120",
     place: "The Old Toll Road",
@@ -945,8 +1040,12 @@ export function openingFaults(opens, got) {
   const unseen = [...(opens.unseen ?? [])].sort().join();
   return [
     ...(got.feet !== null && opens.feet && !near(got.feet, opens.feet) ? ["distance"] : []),
-    ...(got.farther && HEROES.some((name) => (opens.farther?.[name] ? !near(got.farther[name], opens.farther[name]) : name in got.farther)) ? ["farther"] : []),
+    ...(got.farther && HEROES.some((name) => !(name in (opens.alone ?? {})) && (opens.farther?.[name] ? !near(got.farther[name], opens.farther[name]) : name in got.farther)) ? ["farther"] : []),
+    ...(typeof got.foesFarther === "number" && opens.foesFarther !== null && (opens.foesFarther ? !near(got.foesFarther, opens.foesFarther) : got.foesFarther > 0) ? ["foesFarther"] : []),
+    ...(got.alone && [...got.alone].sort().join() !== Object.keys(opens.alone ?? {}).sort().join() ? ["alone"] : []),
     ...(got.unseen && opens.unseen !== null && [...got.unseen].sort().join() !== unseen ? ["unseen"] : []),
+    ...(got.noticed && opens.unseen !== null && [...got.noticed].sort().join() !== [...(opens.crept ?? [])].sort().join() ? ["noticed"] : []),
+    ...(typeof got.told === "number" && typeof opens.told === "number" && got.told !== opens.told ? ["told"] : []),
     ...(got.sprungOn !== null && opens.sprungOn !== null && got.sprungOn !== (opens.sprungOn ?? false) ? ["ambush"] : []),
     ...(got.roofed !== null && opens.ground && got.roofed !== (opens.ground !== "outdoors") ? ["ground"] : []),
     ...(typeof got.light === "string" && typeof opens.light === "string" && got.light !== opens.light ? ["light"] : []),

@@ -7,6 +7,7 @@ import { listRecentMessages } from "@/lib/db/messages";
 import { getParty } from "@/lib/db/party";
 import { listSheets } from "@/lib/db/sheets";
 import { answersPlacement, foeNames, foesOf, isInBuilding, placementQuestion, readOpening, readPlacement, withPlacement, type Opening, type Placeable, type Placement } from "@/lib/dm/fight-placement-logic";
+import { stillHiding } from "@/lib/dm/encounter-open";
 import { utilityOnAgentProgram } from "@/lib/dm/model";
 import { fightingParty } from "@/lib/dm/party-budget";
 import { npcsBesideParty } from "@/lib/dm/party-npcs-fight";
@@ -111,10 +112,10 @@ function placementFor(campaign: Campaign, turn: Pick<DmTurn, "conversation">, ar
     return Promise.resolve(null);
   }
   const here = getCurrentLocation(campaign.id);
-  const scene = { people, place: here?.name ?? "", layout: here?.layoutDescription ?? "", building: isInBuilding(args), bed: here?.ambience?.bed ?? null, story };
+  const scene = { people, place: here?.name ?? "", layout: here?.layoutDescription ?? "", building: isInBuilding(args), bed: here?.ambience?.bed ?? null, story, hiding: stillHiding(campaign, listSheets(campaign.id)).map((sheet) => sheet.id) };
   const { utilityProvider, utilityModel, textProvider, customModel, localTextModel } = campaign.settings;
   const key = createHash("sha1")
-    .update(JSON.stringify([campaign.id, utilityProvider, utilityModel, textProvider, customModel, localTextModel, people.map((person) => person.id), scene.place, scene.building, scene.bed, story]))
+    .update(JSON.stringify([campaign.id, utilityProvider, utilityModel, textProvider, customModel, localTextModel, people.map((person) => person.id), scene.place, scene.building, scene.bed, scene.hiding, story]))
     .digest("hex");
   const known = readings.get(key);
   if (known) {

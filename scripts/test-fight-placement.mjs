@@ -29,6 +29,7 @@ import { HEROES, kitOf, OPENING_CASES, PLACEMENT_CASES } from "./lib/placement-c
 
 const { test, finish } = suite("test-fight-placement");
 const logic = await import("../src/lib/dm/fight-placement-logic.ts");
+const { foesFartherOff } = await import("../src/lib/dm/foes-farther-logic.ts");
 const { placementQuestion, readOpening, readPlacement, saidInStory, storyThatFits, withPlacement, saysWhoIsApart, foesOf, STORY_CHARS, PLACEMENT_PROMPT_START } = logic;
 
 const catalog = await import("../src/lib/ambience/catalog.ts");
@@ -140,12 +141,13 @@ await test("The call: what was read goes in the fields a person fills in, and on
 
 const QUOTED = "the trapdoor drops shut behind them";
 const opening = (said, over = {}, placement = NOBODY) => readOpening(JSON.stringify({ apart: [], ...said }), scene(over), placement);
-const STILL = { feet: null, farther: [], unseen: [], allUnseen: false, sprungOn: false, light: null, room: null, scene: null };
+const STILL = { feet: null, farther: [], onTheirOwn: [], foesFarther: [], unseen: [], noticed: [], foeGroups: [], allUnseen: false, sprungOn: false, light: null, room: null, scene: null };
+const byName = (names, quote) => Object.fromEntries(names.map((name) => [name, quote]));
 const each = (...list) => list.map(([name, feet]) => ({ name, ...(feet ? { feet } : {}), quote: QUOTED }));
 
 await test("The question asks how the fight opens too, and an answer without it changes nothing.", () => {
   const [system] = placementQuestion(scene());
-  for (const field of ["distance", "farther", "unseen", "ambush", "ground", "land"]) assert.match(system.content, new RegExp(`- "${field}": [\\s\\S]*"${field}":`));
+  for (const field of ["distance", "farther", "to_others", "on_their_own", "enemy_groups", "unseen", "ambush", "ground", "land"]) assert.match(system.content, new RegExp(`- "${field}": [\\s\\S]*"${field}":`));
   assert.deepEqual(opening({}), STILL);
   assert.deepEqual(opening({ distance: null, farther: null, unseen: "Bram", ambush: null, ground: 4, land: null }), STILL);
   assert.deepEqual(readOpening("no idea", scene(), NOBODY), STILL);
@@ -167,12 +169,54 @@ await test("The distance: the words' own, in feet; an archer's is the archer's; 
   assert.deepEqual([all.feet, all.farther], [100, [{ who: "cora", feet: 180 }]]);
 });
 
+await test("A second group of enemies: well behind the nearest, in the story's words, and never without them.", () => {
+  const boat = (feet, over = {}) => ({ who: "the guards in the boat", count: 2, feet, quote: QUOTED, ...over });
+  const read = (list, feet = 25) => opening({ distance: { feet, quote: QUOTED }, enemy_groups: list }).foesFarther;
+  assert.deepEqual(read([boat(90)]), [{ who: "the guards in the boat", count: 2, feet: 90 }]);
+  assert.deepEqual(read([boat(90, { count: null })]), [{ who: "the guards in the boat", feet: 90 }]);
+  assert.deepEqual(read([boat(40), boat(90, { quote: "a boat nobody told of anywhere" }), boat(null), boat(90, { who: 3 }), null]), [], "a few steps behind, made up, or no answer");
+  assert.equal(opening({ distance: { feet: 90, quote: QUOTED }, enemy_groups: [boat(90)] }).feet, 90, "the only group told keeps its distance");
+  assert.deepEqual(withPlacement({}, NOBODY, opening({ distance: { feet: 25, quote: QUOTED }, enemy_groups: [boat(90)] })).foesFarther, [{ who: "the guards in the boat", count: 2, feet: 90 }]);
+});
+
+await test("Somebody on their own: a hero or an NPC beside them, well away, and never with nobody left to be away from.", () => {
+  const people = [...scene().people, { id: "mirel", name: "Mirel", hero: false }];
+  const read = (extra, feet = 40) => readOpening(JSON.stringify({ apart: [], distance: { feet, quote: QUOTED }, ...extra }), scene({ people }), NOBODY);
+  const own = (name, others, foes = null, quote = QUOTED) => ({ name, from_others: others, from_enemies: foes, quote });
+  const list = (...entries) => read({ on_their_own: entries }).onTheirOwn;
+  assert.deepEqual(list(own("Mirel", 100, 10), own("Bram", 80)), [{ who: "mirel", others: 100, foes: 10 }, { who: "bram", others: 80, foes: null }]);
+  assert.deepEqual(list(own("Mirel", 15), own("Cora", 90, 10, "words that nobody ever wrote"), own("Nobody", 90), null), [], "a few steps, made up, a stranger");
+  assert.deepEqual(list(own("Bram", null)), [{ who: "bram", others: 50, foes: null }], "away, with no number told");
+  assert.deepEqual(list(...HEROES.map((name) => own(name, 80))).map((each) => each.who).length, HEROES.length - 1, "one of them is who the rest are away from");
+  const roof = read({ farther: [{ name: "Mirel", feet: 150, quote: QUOTED }, { name: "Bram", feet: 120, quote: QUOTED }], on_their_own: [own("Bram", 90)] });
+  assert.deepEqual([roof.farther, roof.onTheirOwn], [[{ who: "bram", feet: 120 }], [{ who: "mirel", others: null, foes: 150 }]], "farther back is farther back, for an NPC as well");
+  assert.equal(read({ on_their_own: [own("Mirel", 100, 5)] }, 5).feet, null, "five feet is how near she is to them, and the party is a hundred from her");
+  assert.equal(read({ on_their_own: [own("Bram", 80, 40)] }, 40).feet, 40, "forty feet from either");
+  const archer = read({ on_their_own: [own("Bram", 140, 150)] }, 10);
+  assert.deepEqual([archer.farther, archer.onTheirOwn], [[{ who: "bram", feet: 150 }], []], "a hero alone far behind the rest is the archer on the roof");
+  const beside = read({ on_their_own: [own("Mirel", 100, 10)], farther: HEROES.map((name) => ({ name, feet: 100, quote: QUOTED })) }, 10);
+  assert.deepEqual([beside.feet, beside.farther], [100, []], "the party's distance is its own, not that of the one by the enemies");
+  assert.deepEqual(withPlacement({ absent: ["bram"] }, NOBODY, read({ on_their_own: [own("Mirel", 100, 10), own("Bram", 80)] })).onTheirOwn, [{ who: "mirel", others: 100, foes: 10 }]);
+});
+
+await test("Which creatures that group is: by the words of their names, the last of the list when nothing else tells, and never all of them.", () => {
+  const rows = (...names) => names.map((name, index) => ({ id: String(index), names: [name, "guard"] }));
+  const far = (list, ...groups) => [...foesFartherOff(list, groups)];
+  const two = { who: "the two guards in the boat", count: 2, feet: 90 };
+  assert.deepEqual(far(rows("Dock Guard 1", "Dock Guard 2", "Boat Guard 1", "Boat Guard 2"), two), [["2", 90], ["3", 90]]);
+  assert.deepEqual(far(rows("Boat Guard 1", "Boat Guard 2", "Scribe"), two), [["0", 90], ["1", 90]], "wherever they stand in the list");
+  assert.deepEqual(far(rows("Guard 1", "Guard 2", "Guard 3", "Guard 4"), two), [["2", 90], ["3", 90]]);
+  assert.deepEqual(far(rows("Guardia della barca 1", "Scrivano"), { who: "le guardie sulla barca", feet: 60 }), [["0", 60]]);
+  assert.deepEqual(far(rows("Guard 1", "Guard 2"), two), [], "all of them far off is nobody farther");
+  assert.deepEqual(far([{ id: "a", names: ["Ogre"] }, { id: "b", names: ["Wolf"] }], two), [], "nobody of that name");
+});
+
 await test("Unseen: only heroes at the fight, all of them or some; enemies who spring on them have seen them.", () => {
-  assert.deepEqual(opening({ unseen: each(["Avery"], ["Avery"], ["Mira"]) }), { ...STILL, unseen: ["avery"] });
-  assert.equal(opening({ unseen: each(["Avery"], ["Bram"], ["Cora"]) }).allUnseen, true);
+  assert.deepEqual(opening({ unseen: { ...byName(["Avery", "Mira"], QUOTED), Bram: null, Cora: "words that nobody ever wrote" } }), { ...STILL, unseen: ["avery"] });
+  assert.equal(opening({ unseen: byName(HEROES, QUOTED) }).allUnseen, true);
   const below = { ...NOBODY, door: ["bram"] };
-  assert.deepEqual(opening({ unseen: each(["Avery"], ["Bram"], ["Cora"]) }, {}, below), { ...STILL, unseen: ["avery", "cora"], allUnseen: true });
-  for (const ambush of [{ quote: QUOTED }, QUOTED]) assert.deepEqual(opening({ ambush, unseen: each(["Avery"]) }), { ...STILL, sprungOn: true });
+  assert.deepEqual(opening({ unseen: byName(HEROES, QUOTED) }, {}, below), { ...STILL, unseen: ["avery", "cora"], allUnseen: true });
+  for (const ambush of [{ quote: QUOTED }, QUOTED]) assert.deepEqual(opening({ ambush, unseen: byName(["Avery"], QUOTED) }), { ...STILL, sprungOn: true });
   assert.equal(opening({ ambush: { quote: "goblins leap from the thatch" } }).sprungOn, false);
 });
 
@@ -224,6 +268,7 @@ await test("The call as it goes on: what it says itself stands, and one hero hid
 const world = await openWorld({ campaign: { maxPlayers: 12 }, gameSettings: { ttsEnabled: false } });
 const kit = await combatKit(world);
 const { placeFighters, appPlacesFighters, startPlacing } = await import("../src/lib/dm/fight-placement.ts");
+const { getActiveEncounter } = await import("../src/lib/db/encounters.ts");
 const { createDmTurn, getDmTurn, getLatestDmTurnId } = await import("../src/lib/db/dm-turns.ts");
 const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
 const { allocateSeq, updateGameSettings } = await import("../src/lib/db/campaigns.ts");
@@ -369,21 +414,22 @@ const board = () => {
 const isHidden = (hero) => world.sheet(hero.id).conditions.includes("hidden");
 // Opened by an agent's own door, which stops as the fight opens: a whole turn
 // plays on, and the board with it.
-const openedWith = async (said, call_ = { name: "start_encounter", args: OPENS }) => {
+// `answered`: what this turn's calls were told before this one.
+const openedWith = async (said, call_ = { name: "start_encounter", args: OPENS }, { answered = [], refused = false } = {}) => {
   await kit.endFight();
   fresh();
   model.placement([said]);
   world.dice(...Array(30).fill(18));
-  const out = await invokeEngine(world.campaign(), { kind: "ai", turnId: aiTurn().id }, call_);
+  const out = await invokeEngine(world.campaign(), { kind: "ai", turnId: aiTurn(answered.map((content) => ({ role: "tool", tool_call_id: "c", content }))).id }, call_);
   world.clearDice();
-  assert.notEqual(out.ok, false, JSON.stringify(out));
-  return out.result;
+  assert.equal(out.ok === false, refused, JSON.stringify(out));
+  return refused ? out : out.result;
 };
 
 await test("The player's own opening: a sneak from 120 feet in the open. The board holds it, the sneak counts, and one roll decides it.", async () => {
   upsertCurrentLocation({ campaignId: world.campaignId, name: "The Hill Shrine" });
   setLocationLinks(getCurrentLocation(world.campaignId).id, { ambience: { bed: "temple", music: "" } });
-  const everyone = HEROES.map((name) => ({ name, quote: QUOTE }));
+  const everyone = byName(HEROES, QUOTE);
   const told = await openedWith({ distance: { feet: 120, quote: QUOTE }, unseen: everyone, ground: "outdoors", land: "field" });
   const { map, feetOf } = board();
   assert.equal(Math.min(...[avery, bram, cora].map(feetOf)), 120);
@@ -395,7 +441,7 @@ await test("The player's own opening: a sneak from 120 feet in the open. The boa
 });
 
 await test("One archer far behind and unnoticed, the others face to face: each stands at their own distance, and only the archer is hidden.", async () => {
-  const told = await openedWith({ distance: { feet: 10, quote: QUOTE }, farther: [{ name: "Avery", feet: 150, quote: QUOTE }], unseen: [{ name: "Avery", quote: QUOTE }], ground: "outdoors", land: "field" }, { name: "start_encounter", args: { ...OPENS, ambush: "party" } });
+  const told = await openedWith({ distance: { feet: 10, quote: QUOTE }, farther: [{ name: "Avery", feet: 150, quote: QUOTE }], unseen: byName(["Avery"], QUOTE), ground: "outdoors", land: "field" }, { name: "start_encounter", args: { ...OPENS, ambush: "party" } });
   const { feetOf } = board();
   assert.equal(feetOf(avery), 150);
   assert.equal(Math.min(feetOf(bram), feetOf(cora)), 10);
@@ -403,6 +449,25 @@ await test("One archer far behind and unnoticed, the others face to face: each s
   assert.match(told.distance, /Avery stands farther back, 150 feet from the nearest enemy/);
   assert.deepEqual([avery, bram, cora].map(isHidden), [true, false, false]);
   assert.match(told.startsHidden, /Avery starts the fight hidden/);
+});
+
+await test("Guards on the dock and guards still out in the boat: each group at its own distance, in the open, in the dark and under a roof, whatever the seed.", async () => {
+  const roster = { enemies: [{ monster: "guard", name: "Boat Guard", count: 2 }, { monster: "commoner", name: "Scribe" }, { monster: "guard", name: "Dock Guard", count: 2 }], summary: "Steel on the dock" };
+  const boat = { who: "the two guards in the boat", count: 2, quote: QUOTE };
+  for (const [near, off, extra] of [[25, 90, { ground: "outdoors", land: "shore" }], [10, 200, { ground: "outdoors", light: { level: "dark", quote: QUOTE } }], [15, 60, { ground: "indoors" }], [25, 90, { ground: "outdoors", farther: [{ name: "Avery", feet: 120, quote: QUOTE }] }]]) {
+    for (let seed = 0; seed < 4; seed += 1) {
+      const told = await openedWith({ distance: { feet: near, quote: QUOTE }, enemy_groups: [{ ...boat, feet: off }], ...extra }, { name: "start_encounter", args: roster });
+      const tokens = listTokens(getBattleMapForEncounter(world.encounter().id).id);
+      const heroes = tokens.filter((token) => token.kind === "pc" && !(extra.farther && token.refId === avery.id));
+      const feetTo = (name) => tokens.filter((token) => token.kind === "enemy" && token.name.startsWith(name)).map((token) => tilesBetweenSides(heroes, [token]) * 5);
+      const where = `${near}/${off} ${JSON.stringify(extra)} ${feetTo("Boat")} ${feetTo("Dock")} ${feetTo("Scribe")}`;
+      assert.equal(Math.min(...feetTo("Dock"), ...feetTo("Scribe")), near, where);
+      assert.equal(feetTo("Boat").length, 2);
+      assert.ok(feetTo("Boat").every((feet) => Math.abs(feet - off) <= 5), where);
+      assert.equal(new Set(tokens.map((token) => `${token.x},${token.y}`)).size, tokens.length, "one square each");
+      assert.match(told.distance, /Boat Guard 1.* stands? farther off, \d+ feet from the party/);
+    }
+  }
 });
 
 await test("A weak model's flat call opens as the words say as well.", async () => {
@@ -427,7 +492,7 @@ await test("A prepared fight, and a connected agent's door, are placed the same 
 });
 
 await test("A hero behind a shut door is no part of the party's ambush: only those who lie in wait roll Stealth for it.", async () => {
-  const told = await openedWith({ apart: [{ name: "Bram", how: "door", quote: QUOTE }], unseen: ["Avery", "Cora"].map((name) => ({ name, quote: QUOTE })) });
+  const told = await openedWith({ apart: [{ name: "Bram", how: "door", quote: QUOTE }], unseen: byName(["Avery", "Cora"], QUOTE) });
   assert.match(told.ambush, /^The party's Stealth: \d+, \d+\./);
 });
 
@@ -438,6 +503,79 @@ await test("The log of a long fight does not push the story out of the question:
   }
   await openedWith({ apart: [{ name: "Bram", how: "door", quote: QUOTE }] });
   assert.ok(model.placementRequests[0].messages[1].content.includes(QUOTE));
+});
+
+await test("A hero who crept up and then walked out and greeted the guards does not open the fight hidden; one still in hiding does.", async () => {
+  const sneak = async () => {
+    await kit.endFight();
+    world.dice(18);
+    assert.equal((await world.invoke("request_roll", { kind: "skill_check", skill: "stealth", characterId: avery.id })).ok, true);
+    world.clearDice();
+  };
+  const open = { distance: { feet: 30, quote: QUOTE }, ground: "outdoors", land: "field" };
+  tell(`It is as it was: ${QUOTE}.`);
+  await openedWith(open);
+  assert.doesNotMatch(model.placementRequests[0].messages[0].content, /"noticed"/, "asked with nobody in hiding");
+  await sneak();
+  await openedWith(open);
+  assert.match(model.placementRequests[0].messages[0].content, /- "noticed": Avery hid or crept/);
+  assert.equal(isHidden(avery), true, "nothing says she was seen");
+  await sneak();
+  await openedWith({ ...open, noticed: { Avery: QUOTE, Bram: null }, unseen: byName(["Avery"], QUOTE) });
+  assert.equal(isHidden(avery), false, "she stepped into the light");
+  await sneak();
+  await openedWith({ ...open, noticed: { Avery: "words that nobody ever wrote" } });
+  assert.equal(isHidden(avery), true, "made up");
+});
+
+await test("Enemies the story has and the call leaves out are asked for once, and nobody else is stood in their place.", async () => {
+  const roster = (...enemies) => ({ name: "start_encounter", args: { enemies, summary: "Steel on the dock" } });
+  const scribe = { monster: "commoner", name: "Scribe" };
+  const said = { distance: { feet: 25, quote: QUOTE }, ground: "outdoors", land: "shore", enemy_groups: [{ who: "the scribe and two guards", count: 3, feet: 25, quote: QUOTE }, { who: "two guards in the boat", count: 2, feet: 90, quote: QUOTE }] };
+  const few = roster(scribe, { monster: "guard", name: "Dock Guard", count: 2 });
+  const sent = await openedWith(said, few, { refused: true });
+  const again = { answered: [JSON.stringify(sent)] };
+  assert.match(JSON.stringify(sent), /more enemies here than this call fields: the scribe and two guards \(3\); two guards in the boat \(2\)\. That is 5, and the call has 3\. No fight was started/);
+  assert.equal(getActiveEncounter(world.campaignId), null);
+  const short = await openedWith(said, few, again);
+  assert.match(short.leftOut, /The story has 5 enemies here .* 3 are in the fight\. Say where the others are/, "sent again, it stands");
+  assert.equal(short.distance, undefined, "the dock guards stand on the dock");
+  const guards = { monster: "guard", name: "Boat Guard", count: 2 };
+  const near = await openedWith(said, roster(scribe, guards), again);
+  assert.match(near.distance, /Boat Guard 1 and Boat Guard 2 stand farther off/, "told by name, they are the far ones all the same");
+  const dragons = roster({ monster: "ogre", name: "Dock Brute" });
+  assert.match((await openedWith({ ...said, enemy_groups: [{ who: "six brutes", count: 6, feet: 25, quote: QUOTE }] }, dragons)).leftOut, /The story has 6 enemies here .* 1 is in the fight/, "six would be too deadly to ask for");
+  const all = await openedWith(said, roster(scribe, { monster: "guard", name: "Dock Guard", count: 2 }, { monster: "guard", name: "Boat Guard", count: 2 }));
+  assert.equal(all.leftOut, undefined);
+  const unsure = await openedWith({ ...said, enemy_groups: [{ who: "the raiders", count: null, feet: 25, quote: QUOTE }, { who: "a whole army", count: 400, feet: 25, quote: QUOTE }, { who: "two more", count: 2, feet: 25, quote: "words that nobody ever wrote" }] }, roster(scribe));
+  assert.equal(unsure.leftOut, undefined, "no number told, or no roster's number");
+});
+
+await test("An NPC by the enemies' boat and a hero across the square start there, not beside the party; told nothing, both stand with it.", async () => {
+  upsertNpc({ campaignId: world.campaignId, name: "Mirel Ost", attitude: "friendly" });
+  handleNpcState(world.campaign(), JSON.stringify({ name: "Mirel Ost", withParty: true }));
+  const stand = () => {
+    const tokens = listTokens(getBattleMapForEncounter(world.encounter().id).id);
+    const friend = tokens.find((token) => token.name === "Mirel Ost");
+    const foes = tokens.filter((token) => token.kind === "enemy" && token !== friend);
+    const hero = (one) => tokens.find((token) => token.refId === one.id);
+    const feet = (one, others) => tilesBetweenSides([one], others) * 5;
+    assert.equal(new Set(tokens.map((token) => `${token.x},${token.y}`)).size, tokens.length, "one square each");
+    return { friend: [feet(friend, [hero(avery), hero(cora)]), feet(friend, foes)], bram: [feet(hero(bram), [hero(avery), hero(cora)]), feet(hero(bram), foes)], party: feet(hero(avery), foes) < feet(hero(cora), foes) ? feet(hero(avery), foes) : feet(hero(cora), foes) };
+  };
+  const open = { distance: { feet: 60, quote: QUOTE }, ground: "outdoors", land: "field" };
+  for (let seed = 0; seed < 4; seed += 1) {
+    tell(`It is as it was: ${QUOTE}.`);
+    await openedWith(open);
+    assert.ok(stand().friend[0] <= 10, `with the party: ${stand().friend}`);
+    const told = await openedWith({ ...open, on_their_own: [{ name: "Mirel Ost", from_others: 60, from_enemies: 10, quote: QUOTE }, { name: "Bram", from_others: 50, from_enemies: null, quote: QUOTE }] });
+    const { friend, bram: alone, party } = stand();
+    assert.equal(party, 60);
+    assert.ok(Math.abs(friend[0] - 60) <= 10 && Math.abs(friend[1] - 10) <= 10, `by the boat: ${friend}`);
+    assert.ok(Math.abs(alone[0] - 50) <= 10 && alone[1] >= 50, `across the square: ${alone}`);
+    assert.match(told.distance, /Mirel Ost stands apart, \d+ feet from the nearest of the party and \d+ feet from the nearest enemy\./);
+  }
+  handleNpcState(world.campaign(), JSON.stringify({ name: "Mirel Ost", withParty: false }));
 });
 
 // ---- what the narrator is sent ------------------------------------------------------
@@ -489,7 +627,9 @@ await test("The scorer scores the fight the engine holds, the question asked whi
     return {
       distance: opens.feet ? { feet: opens.feet, quote } : null,
       farther: Object.entries(opens.farther ?? {}).map(([name, feet]) => ({ name, feet, quote })),
-      unseen: (opens.unseen ?? []).map((name) => ({ name, quote })),
+      enemy_groups: opens.foesFarther ? [{ who: "the first", count: opens.told - 2, feet: opens.feet ?? 5, quote }, { who: "the others", count: 2, feet: opens.foesFarther, quote }] : [],
+      on_their_own: Object.entries(opens.alone ?? {}).map(([name, feet]) => ({ name, from_others: 80, from_enemies: feet, quote })),
+      unseen: byName(opens.unseen ?? [], quote),
       ambush: opens.sprungOn ? { quote } : null,
       light: opens.light ? { level: opens.light, quote } : null,
       size: opens.size || null,
@@ -516,7 +656,7 @@ await test("The scorer scores the fight the engine holds, the question asked whi
         return void res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(entry ? { apart, ...says(entry) } : { claims: [] }) } }] }));
       }
       res.writeHead(200, { "Content-Type": "text/event-stream" });
-      const delta = { tool_calls: [{ index: 0, id: "c1", type: "function", function: { name: "start_encounter", arguments: JSON.stringify({ enemies: [{ monster: "bandit", count: 2 }] }) } }] };
+      const delta = { tool_calls: [{ index: 0, id: "c1", type: "function", function: { name: "start_encounter", arguments: JSON.stringify({ enemies: [{ monster: "bandit", count: byStory(text)?.opens?.told ?? 2 }] }) } }] };
       const asked = new Promise((resolve) => { askedNow = resolve; setTimeout(resolve, 5_000, false); });
       res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta, finish_reason: null }] })}\n\n`);
       if (!(await asked)) late += 1;

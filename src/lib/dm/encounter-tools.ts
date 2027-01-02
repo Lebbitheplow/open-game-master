@@ -97,6 +97,7 @@ import { releaseGrapplesHeldByAny } from "@/lib/dm/grapple";
 import { hasHumanDm } from "@/lib/dm/viewer";
 import { talkingFeet } from "@/lib/dm/talking-distance";
 import { leavesBe } from "@/lib/dm/wits";
+import { askedForTheRest, foesFartherOff, foesLeftOut, leftOutNote, leftOutRefusal } from "@/lib/dm/foes-farther-logic";
 import { carryHides, decideAmbush, heroesInHiding, readyForTheFight, rollOpeningInitiative, rollUnseen } from "@/lib/dm/encounter-open";
 import { textKey } from "@/lib/language/text-logic";
 import { sceneFromWord } from "@/lib/dm/scene-word-logic";
@@ -315,6 +316,13 @@ const startArgsSchema = z.object({
   // withPlacement), and in no tool's definition.
   unseen: z.array(z.string()).max(40).optional().catch(undefined),
   farther: z.array(z.object({ who: z.string(), feet: z.number().min(5).max(600) })).max(40).optional().catch(undefined),
+  // Heroes noticed since they hid, and the enemies as the story counts them.
+  noticed: z.array(z.string()).max(40).optional().catch(undefined),
+  foeGroups: z.array(z.object({ who: z.string(), count: z.number().int().min(1).max(20) })).max(6).optional().catch(undefined),
+  // Whoever stands away from the rest of the party, a hero or an NPC beside it.
+  onTheirOwn: z.array(z.object({ who: z.string(), others: z.number().min(5).max(600).nullable(), foes: z.number().min(5).max(600).nullable() })).max(40).optional().catch(undefined),
+  // And enemies well behind the nearest ones (foes-farther-logic.ts).
+  foesFarther: z.array(z.object({ who: z.string(), count: z.number().int().min(1).optional(), feet: z.number().min(5).max(600) })).max(6).optional().catch(undefined),
   // How the words have the enemies lit (fight-light.ts).
   foeLight: z.enum(["bright", "dim", "dark"]).optional().catch(undefined),
   // A place the words make cramped or vast (battlemap/generate.ts boardForOpening).
@@ -380,6 +388,8 @@ function handleStartEncounter(
   // A fight a person prepared (prepared-encounter-tool.ts): its roster is
   // theirs, and is never taken for the last wave come again.
   prepared = false,
+  // What the calls of this turn have been answered so far.
+  answered: readonly unknown[] = [],
 ): ToolResult {
   const parsed = parseStartArgs(rawArguments);
   if (!("args" in parsed)) {
@@ -527,6 +537,14 @@ function handleStartEncounter(
       error: `Too deadly for this party: adjusted XP ${stagedXp} vs an allowed ceiling of ${ceiling} (difficulty ${campaign.difficulty}). Use fewer or weaker enemies.${fitWords(partyLevels, ceiling, { asked: standingRoster.filter((entry) => !entry.led).length })}${keepThePeople(campaign, partyLevels, standingRoster)}${smaller || ` Good picks for this world: ${suggestionLines(campaign, sheets)}.`}`,
       retry: true,
     };
+  }
+
+  // Fewer than the story has here. Sent back once, when all of them would fit
+  // (foes-farther-logic.ts). A prepared roster is its author's.
+  const fielded = standingRoster.length;
+  const leftOut = actor === "ai" && !prepared ? foesLeftOut(args.foeGroups ?? [], fielded) : null;
+  if (leftOut && leftOut.told <= MAX_COMBATANTS && (stagedXp / fielded) * leftOut.told <= ceiling && !askedForTheRest(answered)) {
+    return { error: leftOutRefusal(leftOut, fielded), retry: true };
   }
 
   const encounter = createEncounter(campaign.id, args.summary ?? "");
@@ -686,7 +704,9 @@ function handleStartEncounter(
     const hiddenFoes = new Set(made.flatMap((enemy, index) => (rows[index].hidden ? [enemy.id] : [])));
     enterHidden(enemies, hiddenFoes);
     const farther = new Map(sheets.flatMap((sheet) => (args.farther ?? []).filter((each) => [textKey(sheet.id), textKey(sheet.name)].includes(textKey(each.who))).map((each) => [sheet.id, each.feet] as const)));
-    placed = createBattleMapForEncounter(campaign, encounter, onOwnToken(enemies), onFoot(campaign.id, sheets.filter((sheet) => !isBehind(sheet))), apart, args.scene, args.from, caughtUnawares, args.building, allies.filter((ally) => !isBehind(ally)), hiddenFoes, new Set([...outsideIds, ...allies.flatMap((ally) => (ally.npcId && outsideIds.has(ally.npcId) ? [ally.id] : []))]), farther, args.foeLight ?? null, args.room);
+    const ownPlaces = new Map([...sheets.map((sheet) => [sheet.id, sheet.id] as const), ...allies.map((ally) => [ally.id, ally.npcId ?? ""] as const)].flatMap(([id, who]) => (args.onTheirOwn ?? []).filter((each) => each.who === who).map((each) => [id, each] as const)));
+    const foesBack = foesFartherOff(onOwnToken(enemies).map((enemy) => ({ id: enemy.id, names: [enemy.displayName, enemy.slug] })), args.foesFarther ?? [], leftOut !== null);
+    placed = createBattleMapForEncounter(campaign, encounter, onOwnToken(enemies), onFoot(campaign.id, sheets.filter((sheet) => !isBehind(sheet))), apart, args.scene, args.from, caughtUnawares, args.building, allies.filter((ally) => !isBehind(ally)), hiddenFoes, new Set([...outsideIds, ...allies.flatMap((ally) => (ally.npcId && outsideIds.has(ally.npcId) ? [ally.id] : []))]), farther, args.foeLight ?? null, args.room, foesBack, ownPlaces);
   } catch (error) {
     endEncounter(encounter.id, "the board could not be set");
     throw error;
@@ -734,7 +754,7 @@ function handleStartEncounter(
   // What the heroes did before the fight carries into it (encounter-open.ts):
   // a hide that beats the foes' passive Perception, and a readied action,
   // which is advantage on the initiative rolled below.
-  const startsHidden = carryHides(campaign, enemies.filter((enemy) => !isKnockedOut(enemy)), sheets, encounter.surprisedIds, new Set(unseenHeroes.map((sheet) => sheet.id)));
+  const startsHidden = carryHides(campaign, enemies.filter((enemy) => !isKnockedOut(enemy)), sheets.filter((sheet) => !args.noticed?.includes(sheet.id)), encounter.surprisedIds, new Set(unseenHeroes.map((sheet) => sheet.id)));
   const readyRefs = new Set((args.readied ?? []).map((ref) => textKey(ref)));
   // Named on the call (the console's field), or ready already by a Ready
   // taken before the fight (object-actions.ts readyAction).
@@ -810,6 +830,7 @@ function handleStartEncounter(
     // the game state of this turn was built before the fight existed, and
     // the enemies may act in it.
     ...(tacticsLine(enemies) ? { tactics: tacticsLine(enemies) } : {}),
+    ...(leftOut ? { leftOut: leftOutNote(leftOut, fielded) } : {}),
     // Hostile, here, and left out of the roster: said while the opening is
     // still to be told (issue 1567).
     ...(outside.length ? { notInThisFight: notInFightLine(outside) } : {}),
@@ -1906,7 +1927,7 @@ function encounterCall(
   }
   switch (toolName) {
     case "start_encounter": {
-      const started = handleStartEncounter(campaign, rawArguments, sheets, turn.actor, callContext?.prepared);
+      const started = handleStartEncounter(campaign, rawArguments, sheets, turn.actor, callContext?.prepared, turn.conversation?.flatMap((message) => (message.role === "tool" ? [message.content] : [])));
       // Entering combat is great stress for cackle fever (afflictions.ts).
       const stress = "error" in started ? [] : afflictionsAtCombatStart(campaign, turn.id);
       return { result: stress.length ? { ...started, afflictions: stress } : started };

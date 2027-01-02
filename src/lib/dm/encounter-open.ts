@@ -299,6 +299,11 @@ function standingHide(campaign: Campaign, characterId: string, sure = false): St
   return since.length > (sure ? SURE_NARRATIONS : HIDE_NARRATIONS) ? null : last;
 }
 
+// The heroes among these who would open a fight on a hide made before it.
+export function stillHiding(campaign: Campaign, heroes: readonly CharacterSheet[]): CharacterSheet[] {
+  return heroes.filter((sheet) => standingHide(campaign, sheet.id) !== null);
+}
+
 // A hide made before the fight carries into it (arc run F41, F184): Pip hid
 // behind the shelves with a Stealth of 17, the fight opened on the next
 // turn, and his first shot was rolled as from plain sight, with no advantage

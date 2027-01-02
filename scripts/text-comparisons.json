@@ -36,6 +36,7 @@
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
+    "lib/dm/one-body.ts#str-list": [["english-extra",1,"English titles that open a name (Captain Hale), passed over to find the first name: a title missing here, or one in another language, costs the GM one more ask for a name that tells two people apart"]],
     "lib/dm/hero-facts-check.ts#str-list": [["english-extra",1,"WHEN: English words that only say when (still, once, now), left out of what a hook is taken to have put into a hero's own past; in another language such a word counts as put in, and the planner is asked once more at most"]],
     "lib/dm/mind-hold-logic.ts#str-eq": [["key",1,"a condition id of the spell's own row"]],
     "lib/dm/mind-hold-logic.ts#str-list": [["key",1,"the kinds of hold, stored by the server"]],

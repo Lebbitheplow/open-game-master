@@ -36,6 +36,12 @@ export const openingOptionsSchema = z.object({
   // from the story (fight-placement-logic.ts withPlacement).
   unseen: z.array(z.string().max(80)).max(12).optional(),
   farther: z.array(z.object({ who: z.string().max(80), feet: z.number().int().min(5).max(600) })).max(12).optional(),
+  // Heroes noticed since they hid, and the enemies as the story counts them.
+  noticed: z.array(z.string()).max(40).optional(),
+  foeGroups: z.array(z.object({ who: z.string(), count: z.number().int().min(1).max(20) })).max(6).optional(),
+  onTheirOwn: z.array(z.object({ who: z.string().max(80), others: z.number().int().min(5).max(600).nullable(), foes: z.number().int().min(5).max(600).nullable() })).max(12).optional(),
+  // Enemies well behind the nearest ones (foes-farther-logic.ts).
+  foesFarther: z.array(z.object({ who: z.string().max(80), count: z.number().int().min(1).optional(), feet: z.number().int().min(5).max(600) })).max(6).optional(),
   foeLight: z.enum(["bright", "dim", "dark"]).optional(),
   room: z.enum(["small", "large"]).optional(),
   ambush: z.enum(["enemies", "party"]).optional(),
