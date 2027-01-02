@@ -55,7 +55,7 @@ import {
   type ReaderGate,
   type RitualReadingHint,
 } from "@/lib/dm/claims-logic";
-import type { Absent } from "@/lib/dm/presence-logic";
+import { ABSENT_WORDS, ABSENT_WORDS_LONG, type Absent } from "@/lib/dm/presence-logic";
 import { FAITH_KINDS, faithKindsFor, type FaithContext, type FaithKind } from "@/lib/dm/story-faith-logic";
 
 // The claims reader's rim: one utility-model call that reads a passage of
@@ -416,6 +416,15 @@ export function absentNamed(text: string, absent: readonly Absent[]): Absent[] {
   return absent.filter((one) => named.has(one.id));
 }
 
+// The sentences of a passage that name one of them.
+function wordsNaming(text: string, one: Absent): string[] {
+  return (text.match(/[^.!?\n]+[.!?]*["”»’']*/gu) ?? [])
+    .map((sentence) => sentence.trim())
+    .filter((sentence) => absentNamed(sentence, [one]).length > 0)
+    .slice(0, ABSENT_WORDS)
+    .map((sentence) => sentence.slice(0, ABSENT_WORDS_LONG));
+}
+
 // Readings kept for a few minutes, a bounded handful (see readClaims).
 const READING_TTL_MS = 10 * 60_000;
 const READINGS_KEPT = 64;
@@ -543,7 +552,7 @@ export async function readClaims(
           spent,
           people: bonds ? [...bonds.people].map(([ref, name]) => ({ ref, name })) : [],
           location: input.location,
-          absent: missing.map((one) => ({ ref: refs.of(one.id), name: one.name, place: one.place })),
+          absent: missing.map((one) => ({ ref: refs.of(one.id), name: one.name, place: one.place, words: wordsNaming(input.text, one) })),
           ...(input.faith ? { checks: input.faith.checks, questions: input.faith.questions, before: input.faith.before } : {}),
           ...(input.you && party.has(input.you) ? { you: { ref: refs.of(input.you), name: party.get(input.you) as string } } : {}),
         },
@@ -691,7 +700,7 @@ export async function readReply(
     clock: !state.inEncounter && Boolean(state.clock),
     hours: !state.inEncounter && Boolean(state.hours),
     faith: !state.inEncounter && Boolean(state.faith),
-    presence: !state.inEncounter && absentNamed(text, state.absent ?? []).length > 0,
+    presence: absentNamed(text, state.absent ?? []).length > 0,
   });
   let unread = false;
   const claims = await readClaims(campaign, {
@@ -790,12 +799,15 @@ export async function readAsides(
   turn: Pick<DmTurn, "id" | "conversation">,
   text: string,
   heldToClock = false,
+  // Whom a take or a continuation may not have in the scene (presence.ts).
+  absent: readonly Absent[] = [],
 ): Promise<NarrationClaim[]> {
   const clock = heldToClock && clockStood(campaign.id, sheets, turn);
   return readClaims(campaign, {
     label: `turn ${turn.id}`,
     text,
-    kinds: clock ? ["aside", "rested", "elapsed"] : ["aside"],
+    kinds: [...(clock ? (["aside", "rested", "elapsed"] as const) : (["aside"] as const)), ...(absentNamed(text, absent).length ? (["present"] as const) : [])],
+    absent,
     outcomes: guardOutcomes(turn.conversation, liveStateFor(campaign.id), campaign.gameSettings.tableLanguage),
     sheets,
   });

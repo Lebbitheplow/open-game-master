@@ -3,16 +3,19 @@
 import type { Campaign } from "@/lib/db/campaigns";
 import { getClock } from "@/lib/db/clock";
 import { instantAt } from "@/lib/db/clock-moves";
+import { getActiveEncounter } from "@/lib/db/encounters";
 import { getCurrentLocation, listLocations } from "@/lib/db/locations";
-import { listRecentMessages } from "@/lib/db/messages";
+import { getLatestDmMessage, listRecentMessages } from "@/lib/db/messages";
 import { listNpcs, setNpcPlace } from "@/lib/db/npcs";
 import { getParty } from "@/lib/db/party";
 import { MINUTES_PER_DAY } from "@/lib/dm/calendar";
 import { elsewhereBySheet, isUnnamedPlace } from "@/lib/dm/party-split";
 import { groupsComingTo } from "@/lib/dm/party-rejoin-logic";
 import { registeringNames } from "@/lib/dm/claims";
-import type { NarrationClaim } from "@/lib/dm/claims-logic";
+import { withoutSentences, type NarrationClaim } from "@/lib/dm/claims-logic";
+import { movedParty, type GuardMessage } from "@/lib/dm/engine-boundary";
 import { misplaced, type Absent } from "@/lib/dm/presence-logic";
+import { enoughLeft, withoutOrphans } from "@/lib/dm/quote-logic";
 import { minutesFromHere } from "@/lib/dm/ways";
 import { alreadyThere } from "@/lib/dm/whereabouts";
 import { containsPhrase, textKey } from "@/lib/language/text-logic";
@@ -26,7 +29,10 @@ export function absentNow(campaign: Campaign, sheets: readonly CharacterSheet[])
   if (!here) {
     return [];
   }
-  return [...partyElsewhere(campaign, sheets, here.name), ...peopleElsewhere(campaign, here)];
+  // In a fight only the party's own: they join it by their initiative roll,
+  // which takes them off the record's other place (fight-away.ts), and who of
+  // the story runs in is the board's to say.
+  return [...partyElsewhere(campaign, sheets, here.name), ...(getActiveEncounter(campaign.id) ? [] : peopleElsewhere(campaign, here))];
 }
 
 // The heroes and companions of a party split up, but for those whose own
@@ -72,7 +78,7 @@ function peopleElsewhere(campaign: Campaign, here: { id: string }): Absent[] {
 // What a turn knows of it: who was elsewhere as it began, whom its
 // storyteller was told is elsewhere, and whose lines in it were heard from
 // there. In memory: a restart tells the turn anew.
-const turns = new Map<string, { absent: Absent[]; told: Set<string>; afar: Set<string> }>();
+const turns = new Map<string, { absent: Absent[]; told: Set<string>; afar: Set<string>; arrival?: true }>();
 const TURNS_KEPT = 32;
 
 // Only with the table's outcome check on, which this is a part of.
@@ -106,6 +112,21 @@ export function toldElsewhere(turnId: string, ids: readonly string[]) {
   ids.forEach((id) => turns.get(turnId)?.told.add(id));
 }
 
+export function toldTwice(turnId: string, id: string): boolean {
+  return turns.get(turnId)?.told.has(id) ?? false;
+}
+
+// Whether an arrival nothing made is this turn's first: an agent program is
+// told of it once (agent-turn.ts), as the storyteller is.
+export function firstStrayArrival(turnId: string): boolean {
+  const turn = turns.get(turnId);
+  if (!turn || turn.arrival) {
+    return false;
+  }
+  turn.arrival = true;
+  return true;
+}
+
 // The narration that stands, settled against the record. Returns the words
 // that have one of the party where they are not, which are cut: only a move
 // brings them, and the record would have them in both places from here on.
@@ -133,4 +154,23 @@ export function settlePresence(campaign: Campaign, turnId: string, claims: reado
 
 export function heardFromAfar(turnId: string): ReadonlySet<string> {
   return turns.get(turnId)?.afar ?? new Set();
+}
+
+// Whom a reroll's take or a continuation of a narration may not have in the
+// scene. Either is told with no tools, so nothing in it brings anyone. Only
+// of the newest narration: where the scene was for an older one is not on
+// record any more.
+export function absentFromTake(campaign: Campaign, message: { id: string }, turn: { id: string; conversation: readonly GuardMessage[] }, sheets: readonly CharacterSheet[]): Absent[] {
+  if (!campaign.gameSettings.narrationGuard || getLatestDmMessage(campaign.id)?.id !== message.id) {
+    return [];
+  }
+  // Who parted in the turn itself may well be told saying goodbye.
+  return movedParty(turn.conversation) ? absentThrough(campaign, turn.id, sheets) : absentNow(campaign, sheets);
+}
+
+// A telling less the sentences that have somebody where they are not, as far
+// as enough of it is left to read.
+export function withoutMisplaced(text: string, quotes: readonly string[]): string {
+  const cut = quotes.length ? withoutOrphans(text, withoutSentences(text, quotes)).trim() : text;
+  return enoughLeft(text, cut) ? cut : text;
 }

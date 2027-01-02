@@ -34,10 +34,17 @@ export const PRESENT_LINE = `{"kind":"present","ref":ABSENT_REF,"as":"here"|"com
 // of the passage, the question was lost among the lines of a long scene: four of
 // twelve who plainly stood in it were found, and eight once it came last
 // (one narrator's model over a recorded story, 2027-01-02).
-export function renderAbsent(absent: ReadonlyArray<{ ref: string; name: string; place: string }>): string {
+// `words`: the sentences that name them, set beside the question, since the
+// one that counts stood among ten others.
+export function renderAbsent(absent: ReadonlyArray<{ ref: string; name: string; place: string; words?: readonly string[] }>): string {
   const who = absent.map((one) => `"${one.ref}" for ${one.name}${one.place ? ` (at ${one.place})` : ""}`).join(", ");
-  return `\n\nAbsent refs: ${who}. Go through them one by one before you answer: each of them who does, holds, feels or says anything in this scene, or stands in it, is a "present" claim, filed first.`;
+  const named = absent.flatMap((one) => (one.words?.length ? [`\n${one.ref}, ${one.name}: ${one.words.map((words) => JSON.stringify(words)).join(" ")}`] : [])).join("");
+  return `\n\nAbsent refs: ${who}. Go through them one by one before you answer: each of them who does, holds, feels or says anything in this scene, or stands in it, in the flesh, is a "present" claim of their own, filed first; a voice that comes out of a letter, a stone or a spell is none.${named ? ` The sentences that name them:${named}` : ""}`;
 }
+
+// As many sentences of each, and as long, as the question needs.
+export const ABSENT_WORDS = 4;
+export const ABSENT_WORDS_LONG = 200;
 
 // What of a reading cannot be: a hero or a companion of the other group, here
 // or walking in, since either way the record still has them there; and a
@@ -54,10 +61,11 @@ export function misplaced(claims: readonly { kind: string }[], absent: readonly 
 
 // What goes back for one of them: where they are, and the call that brings
 // them here when the story means it.
-export function misplacedPrompt({ who, quotes }: { who: Absent; quotes: readonly string[] }, here: string): string {
+export function misplacedPrompt({ who, quotes }: { who: Absent; quotes: readonly string[] }, here: string, fighting = false): string {
   const far = who.minutes ? `, about ${describeDuration(who.minutes)} away by the way the party went` : "";
-  const bring =
-    who.kind === "party"
+  const bring = fighting
+    ? `If ${who.name} has truly reached this fight, roll their initiative first (request_roll kind=initiative) and narrate from its result.`
+    : who.kind === "party"
       ? `If ${who.name} has truly reached this scene, with the time that takes, call move_party with name "${here}" and characterIds ["${who.name}"] and narrate from its result.`
       : `If ${who.name} came along or has followed, call set_npc with name "${who.name}" and location "${here}", and say in a few words how they come to be here.`;
   return `[System] Your narration has ${who.name} in this scene ("${quotes[0]}"), but the record has ${who.name} at ${who.place || "another place"}${far}, and this scene is at ${here}. Nobody is in two places. ${bring} If not, tell the moment again without ${who.name} in it: they can be thought of or spoken of, and someone who is here can do or say what is needed.`;

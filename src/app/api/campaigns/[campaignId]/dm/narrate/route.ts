@@ -108,16 +108,17 @@ export async function POST(
   // closers nobody opened, as the storyteller's does (issue 744). A person's
   // passage is stored as they typed it.
   const agent = isAgentRequest(request);
-  const content = agent ? withoutOrphanClosers(parsed.data.content).trim() : parsed.data.content;
-  if (!content) {
+  const sent = agent ? withoutOrphanClosers(parsed.data.content).trim() : parsed.data.content;
+  if (!sent) {
     return Response.json({ error: t("Write something to narrate.") }, { status: 400 });
   }
   // The agent's prose is checked like the storyteller's, and a contradiction
   // comes back to it as the rewrite prompt.
-  const read = agent ? await readAgentNarration(campaign, content) : null;
+  const read = agent ? await readAgentNarration(campaign, sent) : null;
   if (read?.problem) {
     return Response.json({ error: read.problem }, { status: 409 });
   }
+  const content = read?.text ?? sent;
   if (agent) {
     closeAgentTurn(campaignId);
   }
@@ -135,6 +136,7 @@ export async function POST(
     content,
     speaker,
     speech: narratedLines(campaign, content, { speaker, agentLines: read?.lines ?? null }),
+    afar: read?.afar,
   });
   publishWithSeq(campaignId, seq, "message_added", { message });
   // Whoever spoke to the party in it, or the person narrated as, has met

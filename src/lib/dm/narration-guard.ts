@@ -110,8 +110,8 @@ async function readNarration(
   const fightKinds: ClaimKind[] = outcomes.liveFight ? ["fight_end", "flees"] : !foughtThisTurn(campaign.id, turn) && fightStartOwed(turn.conversation) ? ["fight_start"] : [];
   const asked: ClaimKind[] = [...kinds, ...fightKinds, ...(waiting ? (["turn_over"] as const) : [])];
   // Whom the record has elsewhere, and which of them a part names
-  // (presence.ts). Not while a fight runs, whose own absentees are its own.
-  const absent = outcomes.liveFight ? [] : absentThrough(campaign, turn.id, sheets);
+  // (presence.ts).
+  const absent = absentThrough(campaign, turn.id, sheets);
   const wanted = (part: string): ClaimKind[] => [...asked, ...(hasQuotedLine(part) ? (["speaker"] as const) : []), ...(absentNamed(part, absent).length ? (["present"] as const) : [])];
   // A part read before this turn's outcomes gave the guard more to check (an
   // attack resolved after its prose was read) was never asked those kinds,

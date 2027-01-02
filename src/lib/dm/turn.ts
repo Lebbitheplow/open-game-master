@@ -1625,8 +1625,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         ? getCurrentLocation(campaignId)?.name
         : undefined;
     // And whom the record has in another place (presence.ts), for a passage
-    // that has one of them in the scene.
-    const absent = replyRead && !inEncounter ? absentThrough(campaign, turn.id, sheets, structuredCalls) : [];
+    // that has one of them in the scene. In a fight it is read for the cut
+    // alone (narration-guard.ts cutMisplaced): a call there is a foe's turn.
+    const absent = replyRead ? absentThrough(campaign, turn.id, sheets, structuredCalls) : [];
     // And whether a rest or hours told with no clock can still be sent back
     // to take_rest or pass_time: nothing passed an hour this turn (or passes
     // time in this reply), the party is not waking from a rest the clock has

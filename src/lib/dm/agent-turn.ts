@@ -15,8 +15,12 @@ import { getDatabase } from "@/lib/db/core";
 import { createDmTurn, getDmTurn, saveDmTurn, type DmTurn } from "@/lib/db/dm-turns";
 import { listSheets } from "@/lib/db/sheets";
 import type { Campaign } from "@/lib/db/campaigns";
-import { guardOutcomes, ruleClaims } from "@/lib/dm/engine-boundary";
-import { liveStateFor, readClaims, readMissedDeeds } from "@/lib/dm/claims";
+import { getCurrentLocation } from "@/lib/db/locations";
+import { guardOutcomes, movedParty, ruleClaims, unmovedArrivalPrompt } from "@/lib/dm/engine-boundary";
+import { absentNamed, liveStateFor, readClaims, readMissedDeeds } from "@/lib/dm/claims";
+import { namesPlaceBeyond, noteUnmovedArrival, strayArrival } from "@/lib/dm/arrival-told";
+import { absentThrough, firstStrayArrival, heardFromAfar, openPresence, settlePresence, toldElsewhere, toldTwice, withoutMisplaced } from "@/lib/dm/presence";
+import { misplaced, misplacedPrompt } from "@/lib/dm/presence-logic";
 import type { ClaimKind } from "@/lib/dm/claims-logic";
 import { castUntold, guardKinds } from "@/lib/dm/narration-guard";
 import { castAsked } from "@/lib/dm/cast-asked";
@@ -27,6 +31,7 @@ import { noteUnrecordedDeeds } from "@/lib/dm/deed-claims";
 import { exchangeWords } from "@/lib/dm/story-moves";
 import { settleStoryMoves } from "@/lib/dm/story-moves-settle";
 import { withOpenQuotes } from "@/lib/language/spoken-words";
+import { placeAcrossRealms } from "@/lib/realms/realm-here";
 import { itemsReadable, readItemMoves, settleItemClaims } from "@/lib/dm/item-claims";
 
 // Every request an agent program sends carries this header
@@ -110,19 +115,34 @@ export function recordAgentCall(
 // the refusal, or null (nothing, with the guard switched off at the table),
 // and who speaks its quoted lines. The narration is read by the same claims
 // reader as the storyteller's (src/lib/dm/claims.ts), in the table's
-// language.
-export async function readAgentNarration(
-  campaign: Campaign,
-  narration: string,
-): Promise<{ problem: string | null; lines: SpokenLine[] }> {
+// language. `text` is what stands of it, and `afar` whose lines in it were
+// heard from another place (presence.ts).
+export type AgentReading = { problem: string | null; lines: SpokenLine[]; text: string; afar: ReadonlySet<string> };
+
+export async function readAgentNarration(campaign: Campaign, narration: string): Promise<AgentReading> {
   const turn = findAgentTurn(campaign.id);
   const sheets = listSheets(campaign.id);
   const outcomes = guardOutcomes(turn?.conversation ?? [], liveStateFor(campaign.id), campaign.gameSettings.tableLanguage);
   const guarded = guardKinds(campaign, outcomes, sheets);
-  const kinds: ClaimKind[] = hasQuotedLine(narration) ? [...guarded, "speaker"] : guarded;
+  // Who the record has elsewhere, and where the map has the party: held to
+  // both as the storyteller is (turn.ts), each told once a turn. A passage
+  // with nothing adjudicated before it opens its turn here, which posting it
+  // closes.
+  const seat = agentTurnFor(campaign.id).id;
+  openPresence(campaign, seat, sheets);
+  const absent = absentNamed(narration, absentThrough(campaign, seat, sheets));
+  const moved = movedParty(turn?.conversation ?? []);
+  const here = getCurrentLocation(campaign.id)?.name ?? "";
+  const arrives = campaign.gameSettings.narrationGuard && !outcomes.liveFight && Boolean(here) && (!moved || namesPlaceBeyond(campaign.id, narration));
+  const kinds: ClaimKind[] = [
+    ...guarded,
+    ...(hasQuotedLine(narration) ? (["speaker"] as const) : []),
+    ...(arrives ? (["arrived"] as const) : []),
+    ...(absent.length ? (["present"] as const) : []),
+  ];
   const words = exchangeWords(campaign.id, sheets);
   const label = `agent turn ${turn?.id ?? "(none yet)"}`;
-  const claims = await readClaims(campaign, { label, text: narration, kinds, outcomes, sheets, words });
+  const claims = await readClaims(campaign, { label, text: narration, kinds, outcomes, sheets, words, location: arrives ? here : undefined, absent });
   claims.push(...(await readMissedDeeds(campaign, sheets, { label, text: narration, kinds, claims, outcomes, words })));
   const lines = modelTextLines(
     campaign,
@@ -143,7 +163,15 @@ export async function readAgentNarration(
       found.push(entry);
     }
   }
-  if (!found.length) {
+  const arrival = arrives ? strayArrival(campaign.id, claims, moved) : null;
+  const across = arrival ? placeAcrossRealms(campaign.id, arrival.place) : null;
+  const elsewhere = misplaced(claims, absent).filter((entry) => !toldTwice(seat, entry.who.id));
+  const standing = [
+    ...(arrival && firstStrayArrival(seat) ? [unmovedArrivalPrompt(arrival, here, across)] : []),
+    ...elsewhere.map((entry) => misplacedPrompt(entry, here, Boolean(outcomes.liveFight))),
+  ].map((prompt) => prompt.replace("[System] ", ""));
+  toldElsewhere(seat, elsewhere.map((entry) => entry.who.id));
+  if (!found.length && !standing.length) {
     // The narration stands: a deed it showed that no relationship_beat
     // recorded is noted for the agent, as for the storyteller (issue 503,
     // which this read dropped), and so is a romantic move or a kindness,
@@ -155,16 +183,30 @@ export async function readAgentNarration(
     // And a thing or money it moved that no adjudication recorded (issue
     // 1097): the program is the GM, so it is told, never done for it.
     const said = exchangeWords(campaign.id, sheets);
-    const moved = itemsReadable(campaign, sheets, said) ? await readItemMoves(campaign, { label: `agent turn ${turn?.id ?? "(none yet)"}`, text: narration, sheets, words: said }) : [];
-    await settleItemClaims(campaign, { turn, sheets, claims: moved });
-    return { problem: null, lines };
+    const itemMoves = itemsReadable(campaign, sheets, said) ? await readItemMoves(campaign, { label: `agent turn ${turn?.id ?? "(none yet)"}`, text: narration, sheets, words: said }) : [];
+    await settleItemClaims(campaign, { turn, sheets, claims: itemMoves });
+    // What it was told once and tells again is settled as the storyteller's
+    // is: one of the party is cut, a person of the story has come, and an
+    // arrival nothing made is a note for the next passage.
+    noteUnmovedArrival(campaign, { id: seat }, arrival);
+    const text = withoutMisplaced(narration, settlePresence(campaign, seat, claims, absent));
+    return { problem: null, lines: lines.filter(({ line }) => text.includes(line)), text, afar: heardFromAfar(seat) };
   }
   return {
-    problem: `The narration contradicts what the engine resolved: ${found
-      .slice(0, 4)
-      .map((entry) => `${entry.detail} ("${entry.clause}")`)
-      .join("; ")}. Rewrite it to match the results, or resolve the action with its tool first.`,
+    problem: [
+      ...(found.length
+        ? [
+            `The narration contradicts what the engine resolved: ${found
+              .slice(0, 4)
+              .map((entry) => `${entry.detail} ("${entry.clause}")`)
+              .join("; ")}. Rewrite it to match the results, or resolve the action with its tool first.`,
+          ]
+        : []),
+      ...standing,
+    ].join(" "),
     lines,
+    text: narration,
+    afar: new Set(),
   };
 }
 

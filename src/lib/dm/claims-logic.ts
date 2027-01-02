@@ -519,7 +519,7 @@ export type ReaderRefs = {
   // Where the map has the party, when an arrival is asked.
   location?: string;
   // Whom the passage names and the record has elsewhere.
-  absent?: ReadonlyArray<{ ref: string; name: string; place: string }>;
+  absent?: ReadonlyArray<{ ref: string; name: string; place: string; words?: readonly string[] }>;
   // The checks and the questions the passage is held to, and what was told
   // before it (story-faith-logic.ts).
   checks?: readonly JudgedCheck[];

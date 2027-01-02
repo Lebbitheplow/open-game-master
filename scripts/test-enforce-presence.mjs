@@ -7,6 +7,9 @@
 //     told, or told arriving, they have come and the record follows;
 //   - a letter's line moves nobody, and a name nobody elsewhere bears costs
 //     nothing;
+//   - an agent program in the GM's seat is refused with the same words, a
+//     reroll's take and a continuation lose the sentence, and so does a
+//     narration in a fight the hero has not joined;
 //   - one half of a split party told into another town is sent back, and so is
 //     a second arrival beside a move.
 import assert from "node:assert/strict";
@@ -19,6 +22,10 @@ const { getParty } = await import("../src/lib/db/party.ts");
 const { getCurrentLocation, insertKnownLocation, listLocations } = await import("../src/lib/db/locations.ts");
 const { getNpcByName, upsertNpc } = await import("../src/lib/db/npcs.ts");
 const { recordWay } = await import("../src/lib/dm/ways.ts");
+const { agentTurnFor, closeAgentTurn, readAgentNarration } = await import("../src/lib/dm/agent-turn.ts");
+const { runRenarrate } = await import("../src/lib/dm/renarrate.ts");
+const { runContinueScene } = await import("../src/lib/dm/continue-scene.ts");
+const { listActiveFacts } = await import("../src/lib/db/facts.ts");
 const model = await fakeModel();
 
 // Kael and Mira at the Old Mill, Bram at the Docks; Sela in Greywater, eight
@@ -55,6 +62,7 @@ await test("The reported turn: a hero who is at the docks told in the mill sends
   model.claims([{ for: wrong, claims: [present(bram.id, "Bram leans on the millstone")] }]);
   const dm = await say("I look around the mill.");
   assert.match(askedPresent()[0] ?? "", /\nAbsent refs: "[^"]+" for Bram \(at The Docks\)/, readings().join("\n---\n"));
+  assert.ok((askedPresent()[0] ?? "").endsWith(`\n${/Absent refs: "([^"]+)"/.exec(askedPresent()[0])[1]}, Bram: ${JSON.stringify(wrong)}`), "the sentence that names him stands beside the question");
   assert.match(correction(1), /Your narration has Bram in this scene \("Bram leans on the millstone"\), but the record has Bram at The Docks, and this scene is at The Old Mill/);
   assert.equal(model.served(), 2);
   assert.doesNotMatch(dm.content, /Bram/);
@@ -163,6 +171,91 @@ await test("A move excuses its own arrival, and not one at yet another place.", 
   model.claims([]);
   await say("Back to the mill.");
   assert.equal(model.served(), 2);
+});
+
+await test("An agent program in the GM's seat is told where they are, and what it keeps telling is settled the same way.", async () => {
+  const { world, bram, sela, at } = await table();
+  const wrong = "Bram leans on the millstone and grins at you.";
+  model.claims([{ for: wrong, claims: [present(bram.id, "Bram leans on the millstone")] }]);
+  const first = await readAgentNarration(world.campaign(), `${REST} ${wrong}`);
+  assert.match(first.problem ?? "", /^Your narration has Bram in this scene \("Bram leans on the millstone"\), but the record has Bram at The Docks/);
+  assert.doesNotMatch(first.problem, /\[System\]/);
+  const again = `${REST} Still, ${wrong}`;
+  model.claims([{ for: wrong, claims: [present(bram.id, "Bram leans on the millstone")] }]);
+  const second = await readAgentNarration(world.campaign(), again);
+  assert.equal(second.problem, null, "told once a turn, so a misread never stops the table");
+  assert.doesNotMatch(second.text, /Bram/);
+  assert.match(second.text, /The wheel turns once/);
+  closeAgentTurn(world.campaignId);
+
+  const line = "Do not trust the miller";
+  const letter = `${REST} You break the seal on Sela's letter. "${line}," it says.`;
+  model.claims([{ for: line, claims: [{ kind: "speaker", ref: sela.id, line, quote: line }] }]);
+  const read = await readAgentNarration(world.campaign(), letter);
+  assert.equal(read.problem, null);
+  assert.equal(read.text, letter);
+  assert.deepEqual([...read.afar], [sela.id], "heard from afar, so the letter moves nobody");
+  assert.equal(at(), "Greywater");
+  closeAgentTurn(world.campaignId);
+});
+
+await test("An agent program that tells an arrival nothing made is sent to move_party once, and a move of its own is believed.", async () => {
+  const { world } = await table({ split: false });
+  const told = "By dusk you walk through the gates of Greywater.";
+  const claims = [{ kind: "arrived", place: "Greywater", quote: "you walk through the gates of Greywater" }];
+  model.claims([{ for: told, claims }]);
+  assert.match((await readAgentNarration(world.campaign(), `${REST} ${told}`)).problem ?? "", /call move_party with the place's name \(Greywater\)/);
+  model.claims([{ for: told, claims }]);
+  assert.equal((await readAgentNarration(world.campaign(), `${told} ${REST}`)).problem, null);
+  assert.ok(listActiveFacts(world.campaignId).some((fact) => /had the party reach Greywater/.test(fact.fact)), "the next passage is told of it");
+  closeAgentTurn(world.campaignId);
+
+  const turn = agentTurnFor(world.campaignId);
+  const { recordAgentCall } = await import("../src/lib/dm/agent-turn.ts");
+  recordAgentCall(turn.id, "move_party", { name: "The Docks" }, { ok: true });
+  await world.invoke("move_party", { name: "The Docks", visionClear: false });
+  model.claims([]);
+  assert.equal((await readAgentNarration(world.campaign(), `You walk down to the docks as the lamps are lit. ${REST}`)).problem, null);
+});
+
+await test("A reroll's take and a continuation bring nobody: the sentence that has them there is cut.", async () => {
+  const { world, bram, say } = await table();
+  const WALK = "Mira paces the length of the loft, and the boards complain under every step she takes, and the dust comes down in long slow threads between the beams.";
+  model.script([reply({ text: REST })]);
+  model.claims([]);
+  const dm = await say("I look around the mill.");
+  const wrong = "Bram sits on the sill and whistles.";
+  const claims = [present(bram.id, "Bram sits on the sill")];
+  model.script([reply({ text: `${WALK} ${wrong}` })]);
+  model.claims([{ for: wrong, claims }]);
+  const take = await runRenarrate({ campaignId: world.campaignId, messageId: dm.id, guidance: "" });
+  assert.equal(take.error, undefined, take.error);
+  assert.match(take.message.content, /Mira paces the length/);
+  assert.doesNotMatch(take.message.content, /Bram/);
+
+  const more = "A rat noses along the wall and is gone. The light goes out of the doorway by inches, and somewhere below, the water finds a new way through the race.";
+  const late = "Bram claps you on the back.";
+  model.script([reply({ text: `${more} ${late}` })]);
+  model.claims([{ for: late, claims: [present(bram.id, "Bram claps you on the back")] }]);
+  const grown = await runContinueScene({ campaignId: world.campaignId, messageId: dm.id });
+  assert.equal(grown.error, undefined, grown.error);
+  assert.match(grown.message.content, /A rat noses along the wall/);
+  assert.doesNotMatch(grown.message.content, /Bram/);
+});
+
+await test("In a fight, a hero who has not joined it is cut from the telling, with no call spent on it.", async () => {
+  const { world, bram, say } = await table();
+  const fight = await world.invoke("start_encounter", { enemies: [{ monster: "goblin", name: "Goblin" }] });
+  assert.equal(fight.ok, true, fight.error);
+  const wrong = "Bram bars the door with his shoulder.";
+  const claims = [present(bram.id, "Bram bars the door with his shoulder")];
+  const narrations = Array.from({ length: 6 }, () => reply({ text: `${REST} ${wrong}` }));
+  model.script(narrations);
+  model.claims(narrations.map(() => ({ for: wrong, claims })));
+  const dm = await say("I circle left and keep my shield up.");
+  assert.doesNotMatch(dm.content, /Bram/);
+  assert.match(dm.content, /The wheel turns once/);
+  assert.equal(model.requests.some((request) => (request.messages ?? []).some((message) => /Nobody is in two places/.test(String(message.content ?? "")))), false, "no correction in a fight");
 });
 
 model.close();
