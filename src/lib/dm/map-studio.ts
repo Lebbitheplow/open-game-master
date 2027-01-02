@@ -187,7 +187,7 @@ export function applyStudioMap(campaign: Campaign, settings: StudioSettings): St
   // Everyone was restood on one square; a rider needs the mount's space on
   // the new ground (issue 1055), and a big creature its own.
   seatMountedParty(map.id);
-  seatBigFoes(map.id);
+  seatBigFoes(map.id, { picked: true });
   clearExplored(map.id);
   publishBattleMapUpdate(campaign.id);
   return { ok: true, seed };

@@ -20,6 +20,8 @@ const { leaderOf } = await import("../src/lib/dm/morale-logic.ts");
 
 const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
 const { deployTemplate } = await import("../src/lib/dm/encounter-templates.ts");
+const { createPreparedMap } = await import("../src/lib/db/prepared-maps.ts");
+const { deployPreparedMap } = await import("../src/lib/dm/map-library.ts");
 const { enemyFootprint, footprintIndexes, spaceRefusal } = await import("../src/lib/battlemap/footprint.ts");
 
 // Seasoned enough that a hill giant with its goblins, or an elephant with
@@ -179,7 +181,7 @@ function relaid(board) {
     assert.ok(board.foes[token.name], `no square kept for ${token.name}`);
     placeToken(token.id, board.foes[token.name].x, board.foes[token.name].y);
   }
-  seatBigFoes(map.id);
+  seatBigFoes(map.id, { picked: true });
   restandLeader(encounter, getBattleMapForEncounter(encounter.id), new Set());
   return standing();
 }
@@ -240,26 +242,47 @@ await test("a Large beast that trades with a smaller leader is set as far off as
   assert.deepEqual(unseated(), []);
 });
 
-await test("a board seated once is left as it stands by a second pass that is told so", async () => {
+await test("a board seated once is left as it stands by a second pass, unless the pass is told its squares were just picked", async () => {
   for (let board = 0; board < BOARDS; board += 1) {
     const before = await opened(board % 2 ? PACK : [{ monster: "ogre", count: 1 }, { monster: "wolf", count: 4 }]);
     const encounter = world.encounter();
     const map = getBattleMapForEncounter(encounter.id);
-    assert.equal(seatBigFoes(map.id, new Set(), true), false, `board ${board}`);
+    assert.equal(seatBigFoes(map.id), false, `board ${board}`);
     assert.equal(restandLeader(encounter, getBattleMapForEncounter(encounter.id), new Set()), false, `board ${board}: the leader trades again`);
     assert.deepEqual([...standing().squares].sort(), [...before.squares].sort(), `board ${board}`);
   }
-  // Why it must be told: a token is kept at its body's corner, and read as
-  // the one square a fresh board picks, the corner lies a square farther
-  // than the body on this side, so the body would be set back to it.
+  // Why a pass must not take a seated board for a fresh one: a token is kept
+  // at its body's corner, and read as the one square a fresh board picks,
+  // the corner lies a square farther than the body on this side, so the
+  // body is set back to it.
   await opened([{ monster: "bandit-captain", count: 1 }, { monster: "dire-wolf", count: 1 }]);
   relaid({ terrain: OPEN, party: [{ x: 24, y: 7 }, { x: 24, y: 8 }], foes: { "Bandit Captain": { x: 12, y: 2 }, "Dire Wolf": { x: 12, y: 10 } } });
   const map = getBattleMapForEncounter(world.encounter().id);
   const wolf = () => listTokens(map.id).find((token) => token.name === "Dire Wolf");
   assert.equal(wolf().x, 11, "its body twelve tiles off");
-  assert.equal(seatBigFoes(map.id, new Set(), true), false);
-  assert.equal(seatBigFoes(map.id), true, "untold, it reads the corner as the square picked");
+  assert.equal(seatBigFoes(map.id), false);
+  assert.equal(seatBigFoes(map.id, { picked: true }), true, "told the squares were picked, it reads the corner as one");
   assert.equal(wolf().x, 10);
+});
+
+await test("a stored map laid under a running fight leaves big enemies in melee where they stand, however often it is laid", async () => {
+  await opened([{ monster: "ogre", count: 1 }, { monster: "dire-wolf", count: 1 }, { monster: "hill-giant", count: 1 }]);
+  const map = getBattleMapForEncounter(world.encounter().id);
+  replaceBattleMapTerrain(map.id, { width: 30, height: 15, terrain: OPEN.join(""), ambient: map.ambient, theme: map.theme, lights: [], seed: map.seed });
+  // Each beside a hero, the party on a different side of each body.
+  const melee = { Kara: { x: 14, y: 7 }, Orin: { x: 14, y: 8 }, Ogre: { x: 15, y: 5 }, "Dire Wolf": { x: 12, y: 8 }, "Hill Giant": { x: 14, y: 9 } };
+  for (const token of listTokens(map.id)) {
+    assert.ok(melee[token.name], `no square for ${token.name}`);
+    placeToken(token.id, melee[token.name].x, melee[token.name].y);
+  }
+  const stored = createPreparedMap({ campaignId: world.campaignId, name: "The same field", width: 30, height: 15, terrain: OPEN.join(""), ambient: "bright", theme: "field", seed: 1 });
+  for (let laid = 1; laid <= 3; laid += 1) {
+    const out = deployPreparedMap(world.campaign(), stored.id);
+    assert.equal(out.ok, true, out.error);
+    for (const token of listTokens(map.id).filter((each) => melee[each.name])) {
+      assert.deepEqual({ x: token.x, y: token.y }, melee[token.name], `laid ${laid} times: ${token.name}`);
+    }
+  }
 });
 
 await test("a big creature with no ground at the distance told within six squares opens a little farther off, not across the board", async () => {

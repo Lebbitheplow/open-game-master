@@ -143,21 +143,27 @@ export function seatNear(map: BattleMap, at: XY, footprint: Footprint, taken: Re
   return best?.spot ?? at;
 }
 
-// The fight's creatures on a board just laid, each in its whole space: the
-// squares were picked one a creature, so a giant opened half in the rock or
-// on top of its own wolves. The big ones are seated first and a smaller one
-// under them steps aside (seatNear). The square a creature was picked is the
-// distance the story gave it, and its body is what is measured from there
-// on: a dire wolf given a square twelve off stands with its nearest square
-// twelve off, not its token's corner. `fixed`: those a prepared fight stands
-// on a square of their own, seated before the rest and kept there when the
-// square holds them. `seated`: the board was seated once already (a plan
-// laid over a fight that had opened), so each token's corner is a body's and
-// the body's own distance is the one it keeps. A second pass that is not
-// told so reads each corner as the one square a fresh board picks and sets
-// the body back by what the corner lies behind it. A side with nobody bigger
-// than its square is left as it was laid. True when any moved.
-export function seatBigFoes(mapId: string, fixed: ReadonlySet<string> = new Set(), seated = false): boolean {
+// The fight's creatures on a board, each in its whole space: a board picks
+// one square a creature, so a giant opened half in the rock or on top of its
+// own wolves. The big ones are seated first and a smaller one under them
+// steps aside (seatNear). A token is kept at one corner of its body, so what
+// a token's square means depends on who put it there, and the caller says:
+// - `picked`: the board has just picked every square, one a creature (a
+//   fight's opening, a map drawn again with its sides formed anew). The
+//   square is the distance the story gave, and the body is measured from
+//   there on: a dire wolf given a square twelve off stands with its nearest
+//   square twelve off, not its token's corner.
+// - otherwise the tokens stand where bodies stood (a stored map or a plan
+//   laid under a fight already opened). There is no distance told then, only
+//   where each stands: a body keeps its own distance, so one that still fits
+//   does not move, and one the new ground pushed out stands as far off as it
+//   was. This is the reading when nothing is said, since the other one, on
+//   a board seated before, sets every big body back by what its corner lies
+//   behind it, again on each call.
+// `fixed`: those a prepared fight stands on a square of their own, seated
+// before the rest and kept there when the square holds them. A side with
+// nobody bigger than its square is left as it was laid. True when any moved.
+export function seatBigFoes(mapId: string, { fixed = new Set(), picked = false }: { fixed?: ReadonlySet<string>; picked?: boolean } = {}): boolean {
   const map = getBattleMap(mapId);
   if (!map) {
     return false;
@@ -174,7 +180,7 @@ export function seatBigFoes(mapId: string, fixed: ReadonlySet<string> = new Set(
   const order = [...foes].sort((a, b) => Number(fixed.has(b.refId)) - Number(fixed.has(a.refId)) || footprint(b) - footprint(a));
   for (const token of order) {
     const size = footprint(token);
-    const told = party.length ? tilesToParty(token, party, seated || fixed.has(token.refId) ? size : 1) : 0;
+    const told = party.length ? tilesToParty(token, party, picked && !fixed.has(token.refId) ? 1 : size) : 0;
     const spot = seatNear(map, token, size, taken, party, told);
     if (spot.x !== token.x || spot.y !== token.y) {
       placeToken(token.id, spot.x, spot.y);
