@@ -9,12 +9,13 @@
 // creature within 5 feet of it." Range 60 feet; a spell's point needs a
 // clear path from its caster.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
 const { conjuredStrikeSpot } = await import("../src/lib/dm/conjured-strike-logic.ts");
-const { forPlayers } = await import("../src/lib/language/player-text.ts");
+const { forPlayers, withoutFieldNotes } = await import("../src/lib/language/player-text.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -113,6 +114,36 @@ test("Players read a rules line without the GM's tool directions", () => {
   );
   assert.equal(forPlayers("Spiritual Weapon: strikes a creature within 5 feet. Resolve it with pc_attack, weapon 'Spiritual Weapon'."), "Spiritual Weapon: strikes a creature within 5 feet.");
   assert.equal(forPlayers("Bless: +1d4 to attack rolls and saving throws."), "Bless: +1d4 to attack rolls and saving throws.");
+});
+
+test("Players are told to choose, never to pass an argument, and the rule stays", () => {
+  assert.equal(forPlayers("Pass variant with the damage type: acid or cold."), "Choose the damage type: acid or cold.");
+  assert.equal(forPlayers("Name the word in condition: grovel drops it prone."), "Choose the word: grovel drops it prone.");
+  assert.equal(forPlayers("The caster chooses blinded or deafened (pass condition); the target saves again."), "The caster chooses blinded or deafened; the target saves again.");
+  assert.equal(forPlayers("one that keeps it (armor it wears: pass condition \"armor\") has disadvantage."), "one that keeps it (armor it wears) has disadvantage.");
+  assert.equal(forPlayers("Attackers must first pass a WIS save."), "Attackers must first pass a WIS save.");
+});
+
+const ROWS = Object.assign(
+  {},
+  (await import("../src/lib/srd/spell-mech-last-rows.ts")).SRD_LAST_ROWS,
+  (await import("../src/lib/srd/spell-mech-rows.ts")).SRD_EFFECT_ROWS,
+  (await import("../src/lib/srd/spell-mech-tail-rows.ts")).SRD_TAIL_ROWS,
+  (await import("../src/lib/srd/spell-mech-overrides.ts")).MECH_OVERRIDES,
+);
+
+test("No spell's card names an argument of the GM's tools, and every language has the line it shows", () => {
+  const shown = Object.entries(ROWS).flatMap(([spell, mech]) => (mech.note && forPlayers(mech.note) ? [[spell, mech.note, withoutFieldNotes(forPlayers(mech.note))]] : []));
+  assert.ok(shown.length > 50);
+  for (const [spell, , line] of shown) {
+    assert.doesNotMatch(line, /\bvariant\b|\b[Pp]ass condition\b|\bin condition\b|[a-z][A-Z]|_/, `${spell}: ${line}`);
+  }
+  for (const locale of ["de", "es", "fr", "ru", "tr", "zh"]) {
+    const { messages } = JSON.parse(readFileSync(new URL(`../src/lib/i18n/${locale}.json`, import.meta.url), "utf8"));
+    for (const [spell, note] of shown.filter(([, written]) => written !== forPlayers(written))) {
+      assert.ok(messages[forPlayers(note)], `${locale} ${spell}: ${forPlayers(note)}`);
+    }
+  }
 });
 
 console.log(`test-conjured-strike-logic: ${passed} passed`);

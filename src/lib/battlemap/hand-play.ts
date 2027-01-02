@@ -271,7 +271,9 @@ export function previewRows(
   const rolled = thrownNow ? card.thrownDamage! : card.damage;
   const damage = rolled && trade ? `${rolled}+${trade.damage}` : rolled;
   if (card.dice) {
-    const dice = thrownNow ? `${card.thrownDamage} ${card.damageType}`.trim() : card.dice;
+    const foe = card.eitherSide;
+    const effect = foe?.effect && chosenValue(card, choices) === foe.choice ? foe.effect : card.dice;
+    const dice = thrownNow ? `${card.thrownDamage} ${card.damageType}`.trim() : effect;
     rows.push({ key: card.heals ? t("Restores") : card.damage ? t("Damage", { context: "table.hand.preview.damage" }) : t("Effect"), value: trade ? `${dice} +${trade.damage}` : dice, tone: card.heals ? "heal" : card.damage ? "damage" : "plain" });
   }
   if (damage) {

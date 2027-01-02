@@ -599,11 +599,11 @@ function HandInner({
   // The options, trigger, choice and area the card carries; the board hears
   // of the raised card from here too (useHandChoices.ts).
   const { choices, resetChoices, barProps } = useHandChoices(raised, aim);
-  const sentence = picked ? composeSentence(picked, aim, attachedRiders, choices) : "";
-  const displaySentence = picked ? composeDisplaySentence(picked, aim, attachedRiders, choices, t, locale) : "";
+  const sentence = raised ? composeSentence(raised, aim, attachedRiders, choices) : "";
+  const displaySentence = raised ? composeDisplaySentence(raised, aim, attachedRiders, choices, t, locale) : "";
   const rows = useMemo(
-    () => (picked ? previewRows(picked, aim ?? (picked.target === "enemy" ? defaultAim : null), conditions, choices, t, locale) : []),
-    [picked, aim, defaultAim, conditions, choices, t, locale],
+    () => (raised ? previewRows(raised, aim ?? (raised.target === "enemy" ? defaultAim : null), conditions, choices, t, locale) : []),
+    [raised, aim, defaultAim, conditions, choices, t, locale],
   );
 
   // Where there is no room for both (a phone, a fight on the stage) the aim
@@ -989,7 +989,7 @@ function HandInner({
       ...(offered.length ? [{ id: "hand-target" as const, label: t("Target"), value: aim?.id, disabled: null, options: offered.map(target => option(target.id, `${target.name}${target.note ? ` · ${target.note}` : ""}`)) }] : []),
       ...(barProps.options.length ? [{ id: "hand-option" as const, label: t("Attack options (choose to toggle)"), disabled: null, options: barProps.options.map(entry => option(entry.id, `${barProps.chosen.includes(entry.id) ? "✓ " : ""}${entry.label}`, entry.disabled ?? null)) }] : []),
       ...((picked.intent.card === "attack" || picked.ridden) && cards.some(card => card.type === "rider" && (!picked.ridden || card.id === "rider:divine smite")) ? [{ id: "hand-rider" as const, label: t("Riders (choose to toggle)"), disabled: null, options: cards.filter(card => card.type === "rider" && (!picked.ridden || card.id === "rider:divine smite")).map(card => option(card.id, `${attachedRiders.some(rider => rider.id === card.id) ? "✓ " : ""}${cardDisplayName(card, locale)}`, card.disabled)) }] : []),
-      ...(picked.choice && !picked.summon?.mix ? [{ id: "hand-choice" as const, label: picked.choice.label, value: barProps.choice ?? picked.choice.fallback ?? picked.choice.options[0]?.value, disabled: null, options: picked.choice.options.map(entry => option(entry.value, entry.label)) }] : []),
+      ...(picked.choice && !picked.summon?.mix ? [{ id: "hand-choice" as const, label: picked.choice.label, value: barProps.choice ?? raised?.choice?.fallback ?? picked.choice.options[0]?.value, disabled: null, options: picked.choice.options.map(entry => option(entry.value, entry.label)) }] : []),
       // A summoning card's number and each target's form (issue 685).
       ...summonBoardControls(picked, { form: barProps.choice, ...(barProps.count !== null ? { count: barProps.count } : {}), mix: barProps.mix }, t),
       ...(splits && picked.shares && aim && offered.some(target => target.id !== aim.id) ? [shareControl(t, picked, aim, offered, barProps.shares)] : []),
@@ -1000,7 +1000,7 @@ function HandInner({
     ] };
   // `t` is bound to the locale (locale.tsx useT), so it stands for both:
   // listing the two left the React Compiler unable to keep this memo.
-  }, [t, boardNative, boardSwap, boardChoices, cards, picked, rows, displaySentence, offered, aim, attachedRiders, barProps.options, barProps.chosen, barProps.choice, barProps.count, barProps.mix, barProps.trigger, barProps.areaPick, barProps.shares, splits, notice, inputBlocked, blockedReason]);
+  }, [t, boardNative, boardSwap, boardChoices, cards, picked, raised, rows, displaySentence, offered, aim, attachedRiders, barProps.options, barProps.chosen, barProps.choice, barProps.count, barProps.mix, barProps.trigger, barProps.areaPick, barProps.shares, splits, notice, inputBlocked, blockedReason]);
   const nativeSignature = JSON.stringify([campaignId, sheet?.id, signature, nativePanel, sending && !boardSwap]);
   useEffect(() => {
     if (swapReply.current && swapTurn.current !== `${campaignId}:${sheet?.id}:${signature}`) {
@@ -1428,7 +1428,7 @@ function HandInner({
           {played ? <HandPlayedCard key={played.seq} card={played.card} t={t} /> : null}
           {picked && !boardNative ? (
             <HandAimBar
-              card={picked}
+              card={raised ?? picked}
               targets={offered}
               aim={aim}
               onAim={(target) => {

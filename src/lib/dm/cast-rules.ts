@@ -216,16 +216,21 @@ export function grantedCastOf(sheet: Caster, spell: string, facts: SpellFacts | 
   // feat's free cast is (issue #833: the class's slot was always spent, and
   // the free use never was). The class's slots cast it once the use is gone.
   const grant = grantedCastFor(grantSheet(sheet), names);
-  const uses = grant ? grantUses(sheet.resources, grant) : null;
-  if (grant?.slot === "free" && !uses && !grant.ritualOnly && !grant.note && (facts?.level ?? 0) > 0) {
-    // "at will, without expending a spell slot": an invocation's spell the
-    // warlock has on a list as well (a multiclass wizard's mage armor) cost
-    // them a slot every time. "On yourself" holds the free casting alone: the
-    // slot still casts it on anyone.
-    const { selfOnly, ...free } = grant;
-    return { ...free, slotsToo: true, ...(selfOnly ? { freeLimit: { selfOnly: true, words: "on themselves" } } : {}) };
+  if (grant?.slot !== "free") {
+    return null;
   }
-  return grant?.slot === "free" && uses && uses.left > 0 ? { ...grant, slotsToo: true } : null;
+  const uses = grantUses(sheet.resources, grant);
+  // "at will, without expending a spell slot": an invocation's spell the
+  // warlock has on a list as well (a multiclass wizard's mage armor) cost
+  // them a slot every time.
+  const atWill = !uses && !grant.ritualOnly && !grant.note && (facts?.level ?? 0) > 0;
+  if (!atWill && !(uses && uses.left > 0)) {
+    return null;
+  }
+  // "On yourself" holds the free casting alone, at will or counted: the slot
+  // still casts it on anyone (a monk of Ride the Wind who prepares fly).
+  const { selfOnly, ...free } = grant;
+  return { ...free, slotsToo: true, ...(selfOnly ? { freeLimit: { words: "on themselves", ...grant.freeLimit, selfOnly: true } } : {}) };
 }
 
 // A grant whose uses are spent: Infernal Legacy's hellish rebuke cast

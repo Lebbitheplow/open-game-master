@@ -16,6 +16,24 @@ const VIA_TOOL = /\s+(?:via|with|through)\s+[a-z]+(?:_[a-z]+)+\b/g;
 // The model's argument for the attack, "weapon 'Spiritual Weapon'".
 const WEAPON_ARG = /^weapon\s+["'].*["']$/i;
 
+// The argument of a cast call that carries the caster's choice, as a spell's
+// note names it for the model ("Pass variant with the beast form", "Name the
+// word in condition:"). The player makes that choice on the card, so to them
+// the line says to choose, and the argument's name goes. A note that only
+// says which argument holds it, "(variant)", loses the bracket.
+const CHOICES: Array<[RegExp, string]> = [
+  [/\bPass variant with the chosen /g, "Choose the "],
+  [/\bPass variant with /g, "Choose "],
+  [/\bPass condition:/g, "Choose one:"],
+  [/\bName the (word|curse) in condition:/g, "Choose the $1:"],
+  [/\(name it in variant:/g, "(choose which:"],
+  [/ \(pass variant\)/g, " (choose one)"],
+  [/ \((?:variant|pass condition)\)/g, ""],
+  [/: pass condition "[^"]*"/g, ""],
+  // A square of the board, by the call's own arguments (Forcecage).
+  [/ at atX\/atY \(else [^()]*\)/g, ""],
+];
+
 function bracketed(inner: string): string {
   const items = inner
     .replace(VIA_TOOL, "")
@@ -25,7 +43,8 @@ function bracketed(inner: string): string {
   return items.join(", ");
 }
 
-export function forPlayers(text: string): string {
+export function forPlayers(written: string): string {
+  const text = CHOICES.reduce((line, [argument, said]) => line.replace(argument, said), written);
   if (!TOOL.test(text)) {
     return text;
   }

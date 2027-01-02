@@ -6,6 +6,7 @@ import { counterPaidMove } from "@/lib/srd/paid-move-rows";
 import { nameTables } from "@/lib/i18n/fr-tables";
 import { cardMetamagic } from "@/lib/dm/mt-srd-metamagic-logic";
 import { takesTheDead } from "@/lib/srd/dead-targets";
+import { asTakenWillingly, unwillingChoiceFor, unwillingSaveFor } from "@/lib/srd/unwilling-saves";
 import { BEST_EFFORT_NOTE, BEST_EFFORT_SHORT } from "@/lib/content/reading-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { signatureCounter } from "@/lib/dm/slotless-casts-logic";
@@ -243,7 +244,7 @@ export type StoredCard = {
   holds: boolean;
   free: boolean;
   gates: Gate[];
-  item?: { id: string; name: string; cost: HandCost; resource: string; note: string };
+  item?: { id: string; name: string; cost: HandCost; resource: string; note: string; selfOnly?: boolean };
   fromItem: NonNullable<HandCard["fromItem"]>;
 };
 
@@ -282,10 +283,14 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   // or of the spell it runs as: the order the cast tools read them in.
   const engine = fact.runsAs ?? name;
   const row = fact.mech ?? spellMechFor([name, ...(fact.runsAs ? [fact.runsAs] : [])]);
-  const mech: SpellMech =
+  const printed: SpellMech =
     row ??
     (fact.desc ? parseSpellMech({ desc: fact.desc, higherLevel: fact.higherLevel }) : bakedSpellMech(name)) ??
     { resolution: "utility" };
+  // Levitate and Resilient Sphere, whose row is the save of the unwilling,
+  // are drawn as a willing creature takes them, which makes none; aimed at a
+  // foe the card shows the save (eitherSide below).
+  const mech = asTakenWillingly(engine, printed) ?? printed;
   // Witch Bolt's beam while it holds: the card is its strike, with no slot and
   // no roll. Aimed anywhere else it is a new casting (src/lib/dm/intent-logic.ts).
   // A ring's card of that spell is always a new casting.
@@ -367,7 +372,8 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   // Enlarge/Reduce and Invisibility) offers no other target: cast_buff
   // refuses one (cast-buff.ts selfOnly).
   const grant = stored ? null : grantedCastOf(sheet, name, facts);
-  const selfOnly = grant?.selfOnly === true;
+  // So does an item that casts on its wearer (Boots of Levitation).
+  const selfOnly = grant?.selfOnly === true || stored?.item?.selfOnly === true;
   // An invocation's spell cast from a warlock slot once a long rest (Thief of
   // Five Fates' bane): the slot pays, and the card says the one use as well.
   const once = grant?.slot === "slot" ? grantUses(sheet.resources, grant) : null;
@@ -517,7 +523,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
         slotLevel: slotLevel ?? null,
         rolls: Boolean(damage) && !heals,
         saves: Boolean(save) && Boolean(mech.area || mech.areaFeet),
-        forcesSave: Boolean(save),
+        forcesSave: Boolean(save) || printed.resolution === "save",
         type: mech.damageType,
         rounds: () => mech.buff?.rounds ?? mech.condition?.rounds ?? bakedSpellDuration(name),
       });
@@ -539,6 +545,10 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
     if (facts?.range.kind === "feet") return t("{feet} ft", { feet: facts.range.feet });
     return feet(fact.range, t);
   })();
+  const unwilling = unwillingSaveFor(engine);
+  // What the unwilling get of a spell with two ways: Reduce, which takes from
+  // a weapon's damage the die Enlarge adds.
+  const foeChoice = unwilling ? unwillingChoiceFor(engine) : null;
   const card: HandCard = {
     id: stored?.item?.id ?? (stored ? `spell:ring:${textKey(stored.ring)}:${textKey(name)}` : `spell:${textKey(name)}`),
     type,
@@ -559,6 +569,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
     target,
     // Revivify and the rest return the dead: their card is aimed at them.
     ...(takesTheDead({ revives: mech.revive }) ? { takesTheDead: true } : {}),
+    ...(target === "ally" && unwilling ? { eitherSide: { save: { ability: SAVE_LABEL[unwilling] ?? unwilling.toUpperCase(), dc: stored?.entry.saveDc ?? spellSaveDcFor(sheet, name) ?? 0 }, choice: foeChoice, ...(foeChoice ? { effect: `${conditionWord(foeChoice, t, locale, name)}${rolled ? `, -${rolled.dice}` : ""}` } : {}) } } : {}),
     toHit: struck ? struck.toHit : toHit,
     ...(struck?.toHitDice ? { toHitDice: struck.toHitDice } : {}),
     ...(struck?.rollAdvantage ? { rollAdvantage: struck.rollAdvantage } : {}),

@@ -42,8 +42,9 @@ import type { DmTurn } from "@/lib/db/dm-turns";
 import { isValidExpression } from "@/lib/dice";
 import { spellSaveDcFor, castsSpells } from "@/lib/srd";
 import { spellDamageFor, spellFactsFor, spellMechanicsFor } from "@/lib/content";
+import { asTakenWillingly, unwillingSaveFor } from "@/lib/srd/unwilling-saves";
 import { castRedirect } from "@/lib/dm/cast-redirect";
-import { CAST_ON_THEMSELF, selfSpellRefusal } from "@/lib/dm/self-spell";
+import { CAST_ON_THEMSELF, onThemselvesProblem, selfSpellRefusal } from "@/lib/dm/self-spell";
 import { castInStorm } from "@/lib/dm/cast-storm";
 import { beamHeld, beamProblem, noteBeamAction } from "@/lib/dm/witch-bolt";
 
@@ -205,7 +206,18 @@ export function handleCastAtEnemy(
     return { error: `${inside} Nothing was spent.`, refused: "rules" };
   }
   if (isSheetFoe(enemy) && !hostileTo(encounter, { kind: "sheet", id: sheet.id }, { kind: "sheet", id: enemy.id })) {
+    // Levitate or Resilient Sphere at a friend, who is willing: cast_buff lays
+    // it with no save (unwilling-saves.ts).
+    const known = spellMechanicsFor({ spell: args.spell, userIds: spellAuthorsFor(campaign) });
+    if (known && asTakenWillingly(known.runsAs ?? known.name, known.mech)) {
+      return handleCastBuff(campaign, turn, JSON.stringify({ characterId: sheet.id, spell: args.spell, targetCharacterIds: [enemy.id], level: args.level, reason: args.reason }), sheets, sheetsById);
+    }
     return { error: `${enemy.displayName} fights on ${sheet.name}'s side: cast_at_enemy does not aim at an ally. Nothing was spent.`, refused: "rules" };
+  }
+  // A casting that reaches its caster alone (Ascendant Step, Boots of Levitation).
+  const aside = onThemselvesProblem(sheet, args.spell, args.spell, spellAuthorsFor(campaign));
+  if (aside) {
+    return aside;
   }
   // Imprisonment's component is priced by the Hit Dice of the creature it is
   // cast at, which its own block or sheet tells.
@@ -269,6 +281,12 @@ export function handleCastAtEnemy(
       beguilingBroken(campaign.id, sheet.id, enemy.id);
     }
     return shaped;
+  }
+  // Enlarge/Reduce at a creature on a stat block: cast_buff lays it, with the
+  // creature's save (hostile-buffs.ts).
+  if (resolvedMech?.mech.buff && unwillingSaveFor(resolvedMech.runsAs ?? resolvedMech.name)) {
+    const asBuff = { characterId: sheet.id, spell: args.spell, targetEnemyId: enemy.id, variant: args.variant ?? args.condition, level: args.level, reason: args.reason };
+    return handleCastBuff(campaign, turn, JSON.stringify(asBuff), sheets, sheetsById);
   }
   const redirect = castRedirect(resolvedMech, "save");
   if (redirect) {

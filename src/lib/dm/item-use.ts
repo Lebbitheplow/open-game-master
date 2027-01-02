@@ -459,6 +459,7 @@ export function chargedItemUse(
       ...own,
       ...(casts.dc ? { saveDc: casts.dc } : {}),
       ...(casts.attackBonus ? { attackBonus: casts.attackBonus } : {}),
+      ...(casts.selfOnly ? { selfOnly: true } : {}),
       ...(fellToDie || !(given > 0 || destroyed) ? {} : { paid: { row: carried, ...(destroyed ? {} : { charges: given }) } }),
       turnId,
     });

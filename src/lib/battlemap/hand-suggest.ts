@@ -51,7 +51,7 @@ export function cardTargets<T extends HandAim>(card: HandCard, pools: AimPools<T
       const among = card.moves.among;
       return [...pools.party.filter((target) => target.kind !== "self"), ...(pools.rows ?? [])].filter((target) => among.includes(target.id));
     }
-    return card.takesTheDead ? pools.dead : card.othersOnly ? pools.party.filter((target) => target.kind !== "self") : pools.party;
+    return card.takesTheDead ? pools.dead : card.othersOnly ? pools.party.filter((target) => target.kind !== "self") : card.eitherSide ? [...pools.party, ...seenChips(card, pools.enemies)] : pools.party;
   }
   return [];
 }

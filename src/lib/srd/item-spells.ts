@@ -49,6 +49,9 @@ export type ItemSpell = {
   // spell of a minute or more takes its minute: SRD 5.1, Magic Items, Spells,
   // "The spell uses its normal casting time".
   asAction?: boolean;
+  // The item casts it on its user and nobody else (Boots of Levitation:
+  // "cast the levitate spell on yourself at will").
+  selfOnly?: boolean;
   // The cast uses the item up (Elemental Gem: "an elemental is summoned as if
   // you had cast the conjure elemental spell, and the gem's magic is lost").
   usesUp?: boolean;
@@ -206,11 +209,11 @@ function WONDROUS_ROWS(): ItemSpellRow[] {
     // "cast the disguise self spell from it at will"
     { item: /^hat of disguise$/i, spells: [{ spell: "Disguise Self", charges: 0, level: 1 }] },
     // "cast the levitate spell on yourself at will"
-    { item: /^boots of levitation$/i, spells: [{ spell: "Levitate", charges: 0, level: 2 }] },
+    { item: /^boots of levitation$/i, spells: [{ spell: "Levitate", charges: 0, level: 2, selfOnly: true }] },
     // "cast the comprehend languages spell from it at will"
     { item: /^helm of comprehending languages$/i, spells: [{ spell: "Comprehend Languages", charges: 0, level: 1 }] },
     // "cast the jump spell from it as a bonus action at will, but can target only yourself"
-    { item: /^ring of jumping$/i, spells: [{ spell: "Jump", charges: 0, level: 1, bonusAction: true }] },
+    { item: /^ring of jumping$/i, spells: [{ spell: "Jump", charges: 0, level: 1, bonusAction: true, selfOnly: true }] },
     // "cast the telekinesis spell at will, but you can target only objects that aren't being worn or carried"
     { item: /^ring of telekinesis$/i, spells: [{ spell: "Telekinesis", charges: 0, level: 5 }] },
     // "cast one of the following spells from it: detect evil and good, detect
@@ -245,7 +248,7 @@ function WONDROUS_ROWS(): ItemSpellRow[] {
     { item: /^cloak of arachnida$/i, spells: [{ spell: "Web", charges: 1, level: 2, dc: 13 }] },
     // "cast polymorph on yourself, transforming into a bat ... The cloak
     // can't be used this way again until the next dawn."
-    { item: /^cloak of the bat$/i, spells: [{ spell: "Polymorph", charges: 1, level: 4 }] },
+    { item: /^cloak of the bat$/i, spells: [{ spell: "Polymorph", charges: 1, level: 4, selfOnly: true }] },
     // "summon a water elemental, as if you had cast the conjure elemental
     // spell. The bowl can't be used this way again until the next dawn."
     { item: /^bowl of commanding water elementals$/i, spells: conjure },
@@ -357,7 +360,7 @@ export function itemSpellsOfRow(item: RowItem & { gear?: unknown }): ItemSpell[]
 
 // What casting `spell` from this item costs for `charges` spent (the fewest
 // it takes when none are named), or an error sentence.
-export type ItemSpellCast = Pick<ItemSpell, "spell" | "charges" | "level" | "dc" | "attackBonus" | "bonusAction" | "asAction" | "usesUp" | "check">;
+export type ItemSpellCast = Pick<ItemSpell, "spell" | "charges" | "level" | "dc" | "attackBonus" | "bonusAction" | "asAction" | "usesUp" | "check" | "selfOnly">;
 
 export function itemSpellCast(
   item: string | (RowItem & { gear?: unknown }),
@@ -395,6 +398,7 @@ export function itemSpellCast(
     ...(row.bonusAction ? { bonusAction: true } : {}),
     ...(row.asAction ? { asAction: true } : {}),
     ...(row.usesUp ? { usesUp: true } : {}),
+    ...(row.selfOnly ? { selfOnly: true } : {}),
     ...(row.check ? { check: row.check } : {}),
   };
 }

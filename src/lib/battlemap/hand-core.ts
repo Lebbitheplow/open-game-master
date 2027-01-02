@@ -167,6 +167,12 @@ export type HandCard = {
   // An ally card the holder cannot aim at themselves (Blessing of the
   // Trickster's "other than yourself"): the aim bar leaves out their chip.
   othersOnly?: boolean;
+  // A card for an ally that a creature of the other side may be picked for
+  // too, which then saves (Polymorph, Enlarge/Reduce): the save it makes and
+  // the choice the card starts on, both shown once it is aimed at one
+  // (hand-odds.ts aimedCard). `effect` is what that choice does, which the
+  // preview shows in place of the other's while it is the one picked.
+  eitherSide?: { save: NonNullable<HandCard["save"]>; choice: string | null; effect?: string };
   // An ally card whose engine takes the dead, never the living (Revivify,
   // Hand of Ultimate Mercy: src/lib/srd/dead-targets.ts): the aim bar offers
   // the dead allies' chips and no others.
