@@ -37,7 +37,7 @@ const GROUPS: CreateGroup[] = ["world", "playable", "picture"];
 export function CreateButton({ onClick, className }: { onClick: () => void; className?: string }) {
   const t = useT();
   return (
-    <button type="button" onClick={onClick} className={cn(ui.btnSmall, className)} data-testid="create-open" data-tour="workshop-create">
+    <button type="button" onClick={onClick} className={cn(ui.btnSmall, "pointer-coarse:min-h-10", className)} data-testid="create-open" data-tour="workshop-create">
       <Plus className="size-4" /> {t("Create")}
     </button>
   );

@@ -164,16 +164,17 @@ export function LinkEditor({
             <span className="eyebrow text-[10px] text-stone-500">{t("Who knows it")}</span>
             <div className="flex flex-wrap gap-1" role="radiogroup" aria-label={t("Who knows it")}>
               {VERACITIES.map((value) => (
-                <KitButton
+                <button
                   key={value}
+                  type="button"
                   role="radio"
                   aria-checked={veracity === value}
                   title={veracityLabel(t, value)}
                   onClick={() => setVeracity(value)}
-                  className={cn("px-2", veracity === value && "border-amber-500/60 bg-amber-400/10 text-amber-100")}
+                  className={cn(ui.btnSmall, "px-2 py-1 text-xs pointer-coarse:min-h-10 pointer-coarse:min-w-10", veracity === value && "border-amber-500/60 bg-amber-400/10 text-amber-100")}
                 >
                   {t(VERACITY_KEYS[value])}
-                </KitButton>
+                </button>
               ))}
             </div>
             <p className="text-[11px] text-stone-500">{veracityLabel(t, veracity)}</p>

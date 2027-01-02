@@ -93,7 +93,7 @@ export function AskView({ api, forge, world, onOpen, onForge }: { api: WorldApi;
         />
       ) : null}
       <form className="flex flex-wrap gap-2" onSubmit={(event) => { event.preventDefault(); void ask(); }}>
-        <input className={cn(ui.input, "min-w-0 flex-1")} placeholder={build ? t("Gullhaven needs a rival harbour. Who runs it?") : t("Who in Gullhaven could have sold the sluice codes?")} aria-label={build ? t("What you want to add to the world") : t("A question about the world")} maxLength={1_000} value={question} onChange={(event) => setQuestion(event.target.value)} />
+        <input className={cn(ui.input, "pk-tap min-w-0 flex-1")} placeholder={build ? t("Gullhaven needs a rival harbour. Who runs it?") : t("Who in Gullhaven could have sold the sluice codes?")} aria-label={build ? t("What you want to add to the world") : t("A question about the world")} maxLength={1_000} value={question} onChange={(event) => setQuestion(event.target.value)} />
         <KitButton tone="primary" type="submit" busy={busy} disabled={busy || !question.trim()} data-tour="world-ask">
           {busy ? null : build ? <Hammer className="size-3.5" /> : <MessageCircleQuestion className="size-3.5" />} {build ? t("Suggest") : t("Ask")}
         </KitButton>
@@ -221,7 +221,7 @@ function PassageCard({ passage, onOpen }: { passage: AskPassage; onOpen: (ref: s
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
         <span className="font-mono text-[11px] text-amber-200/80">[{passage.n}]</span>
         {passage.ref ? (
-          <button type="button" onClick={() => onOpen(passage.ref)} className="min-h-6 text-left text-amber-200 underline decoration-amber-500/40 underline-offset-2 hover:text-amber-100">
+          <button type="button" onClick={() => onOpen(passage.ref)} className="min-h-6 pointer-coarse:min-h-10 text-left text-amber-200 underline decoration-amber-500/40 underline-offset-2 hover:text-amber-100">
             {passage.name}
           </button>
         ) : (

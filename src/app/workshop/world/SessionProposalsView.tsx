@@ -278,7 +278,7 @@ function ProposalRow({
         </label>
         {proposal.kind === "new" ? (
           <>
-            <input className={cn(ui.input, "w-48 py-1 text-sm")} aria-label={t("Name")} maxLength={80} value={edit.name ?? proposal.name} onChange={(event) => onEdit({ name: event.target.value })} />
+            <input className={cn(ui.input, "pk-tap w-48 py-1 text-sm")} aria-label={t("Name")} maxLength={80} value={edit.name ?? proposal.name} onChange={(event) => onEdit({ name: event.target.value })} />
             <div className="w-44">
               <Select label={t("Type")} size="sm" value={edit.typeId ?? proposal.typeId} onChange={(typeId) => onEdit({ typeId })} options={world.doc.types.map((type) => ({ value: type.id, label: type.name }))} />
             </div>

@@ -86,7 +86,7 @@ export function SecretsView({
   const person = (ref: string) => {
     const entity = byRef.get(ref);
     return entity ? (
-      <button key={ref} type="button" onClick={() => onOpen(ref)} className="pk-chip motion-press text-[11px]">
+      <button key={ref} type="button" onClick={() => onOpen(ref)} className="pk-chip motion-press text-[11px] pointer-coarse:min-h-10">
         <EntityAvatar entity={entity} type={typeOf(doc, entity)} size="size-4" /> {entity.name}
       </button>
     ) : null;
@@ -113,7 +113,7 @@ export function SecretsView({
             role="switch"
             aria-checked={secret.partyKnows}
             onClick={() => save({ ...secret, partyKnows: !secret.partyKnows })}
-            className={cn(ui.btnSmall, "px-2 py-1 text-xs", secret.partyKnows && "border-emerald-600/50 text-emerald-200")}
+            className={cn(ui.btnSmall, "px-2 py-1 text-xs pointer-coarse:min-h-10 pointer-coarse:min-w-10", secret.partyKnows && "border-emerald-600/50 text-emerald-200")}
             title={secret.partyKnows ? t("The party has learned it") : t("The party does not know it yet")}
           >
             {secret.partyKnows ? <Eye className="size-3.5" /> : <EyeOff className="size-3.5" />}
@@ -148,7 +148,7 @@ export function SecretsView({
                 : t("Told to the party {date}", { date: new Date(secret.revealedAt).toLocaleDateString() })}
             </span>
             {secret.revealedAs && byRef.get(secret.revealedAs) ? (
-              <button type="button" onClick={() => onOpen(secret.revealedAs!)} className="pk-chip motion-press text-[11px]" title={t("The lore entry the players read")}>
+              <button type="button" onClick={() => onOpen(secret.revealedAs!)} className="pk-chip motion-press text-[11px] pointer-coarse:min-h-10" title={t("The lore entry the players read")}>
                 <BookOpenText className="size-3" /> {byRef.get(secret.revealedAs)!.name}
               </button>
             ) : (
@@ -178,7 +178,7 @@ export function SecretsView({
                   key={hero.id}
                   type="button"
                   disabled={api.saving}
-                  className="pk-chip motion-press text-[11px]"
+                  className="pk-chip motion-press text-[11px] pointer-coarse:min-h-10"
                   data-testid="secret-tell-one"
                   title={t("Tell {name} too", { name: hero.name })}
                   onClick={async () => {
@@ -251,14 +251,14 @@ function SecretForm({ secret, world, onSave, onCancel }: { secret: Secret; world
   const [picking, setPicking] = useState<"subject" | "keepers" | null>(null);
   const subject = entities.find((entity) => entity.ref === draft.subject);
   const chip = (entity: WorldEntity, onRemove: () => void) => (
-    <button key={entity.ref} type="button" onClick={onRemove} className="pk-chip motion-pop text-[11px]" aria-label={t("Take {name} off", { name: entity.name })}>
+    <button key={entity.ref} type="button" onClick={onRemove} className="pk-chip motion-pop text-[11px] pointer-coarse:min-h-10" aria-label={t("Take {name} off", { name: entity.name })}>
       <EntityAvatar entity={entity} type={typeOf(doc, entity)} size="size-4" /> {entity.name} <X className="size-3" />
     </button>
   );
   return (
     <form className="panel motion-pop flex flex-col gap-2 rounded-lg p-3" onSubmit={(event) => { event.preventDefault(); if (draft.title.trim()) onSave(draft); }}>
       {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the form opens because the author just asked to add or edit a secret */}
-      <input className={ui.input} placeholder={t("The warden sold the codes")} aria-label={t("The secret")} maxLength={120} value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value })} autoFocus />
+      <input className={cn(ui.input, "pk-tap")} placeholder={t("The warden sold the codes")} aria-label={t("The secret")} maxLength={120} value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value })} autoFocus />
       <textarea className={cn(ui.input, "min-h-16")} placeholder={t("What it means, and how it might come out")} aria-label={t("More about it")} maxLength={4_000} value={draft.notes} onChange={(event) => setDraft({ ...draft, notes: event.target.value })} />
       <div className="flex flex-wrap items-center gap-1">
         <span className="eyebrow w-16 text-[10px] text-stone-500">{t("About", { context: "workshop.world.secrets.aboutLabel" })}</span>
@@ -346,11 +346,11 @@ function RevealForm({
           : t("Every player will read this in their lore. Write it as they learn it; the notes above stay yours.")}
       </p>
       {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the form opens because the author just asked to reveal this secret */}
-      <input className={ui.input} aria-label={t("What the party learns, as a title")} maxLength={120} value={title} onChange={(event) => setTitle(event.target.value)} autoFocus />
+      <input className={cn(ui.input, "pk-tap")} aria-label={t("What the party learns, as a title")} maxLength={120} value={title} onChange={(event) => setTitle(event.target.value)} autoFocus />
       <textarea className={cn(ui.input, "min-h-20")} aria-label={t("What the party reads")} maxLength={4_000} value={body} onChange={(event) => setBody(event.target.value)} />
       {/* A handout is for every screen; a secret for some is read in their lore. */}
       {canShowHandouts && !only.length ? (
-        <label className="flex items-center gap-2 text-xs text-stone-300">
+        <label className="flex items-center gap-2 text-xs text-stone-300 pointer-coarse:min-h-10">
           <input type="checkbox" checked={show} onChange={(event) => setShow(event.target.checked)} />
           {t("Show it on every screen now, as a handout")}
         </label>

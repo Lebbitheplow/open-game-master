@@ -48,7 +48,7 @@ export function PointFields({ at, label, onCommit }: { at: XY; label: string; on
     <label className="flex items-center gap-1 text-[11px] text-stone-500">
       {name}
       <input
-        className={cn(ui.input, "w-16 py-0.5 text-xs")}
+        className={cn(ui.input, "pk-tap w-16 py-0.5 text-xs")}
         type="number"
         min={0}
         max={100}
@@ -85,7 +85,7 @@ export function CornerEditor({ points, onSave }: { points: XY[]; onSave: (points
   };
   return (
     <details className="text-xs text-stone-300" data-testid="region-corners">
-      <summary className="cursor-pointer text-[11px] text-stone-500">Corners ({points.length}), as numbers</summary>
+      <summary className="cursor-pointer text-[11px] text-stone-500 pointer-coarse:py-3">Corners ({points.length}), as numbers</summary>
       <ol className="mt-1 flex flex-col gap-1">
         {points.map((point, index) => (
           <li key={index} className="flex flex-wrap items-center gap-1.5">
@@ -184,7 +184,7 @@ export function MapSettings({ api, atlas, region, onClose }: { api: WorldApi; at
           void saveText();
         }}
       >
-        <input className={ui.input} aria-label="Map name" maxLength={80} value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} />
+        <input className={cn(ui.input, "pk-tap")} aria-label="Map name" maxLength={80} value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} />
         <LoreImageField imagePath={draft.image} onChange={(image) => setDraft({ ...draft, image })} />
         {draft.image !== atlas.image && atlas.role === "region" ? (
           <p className="text-[11px] text-stone-400">The Region keeps showing the old picture until you use this map as the Region backdrop again.</p>
@@ -206,36 +206,36 @@ export function MapSettings({ api, atlas, region, onClose }: { api: WorldApi; at
               ["contain", "Show the whole picture"],
             ] as const
           ).map(([value, label]) => (
-            <label key={value} className="flex items-center gap-1.5">
+            <label key={value} className="flex items-center gap-1.5 pointer-coarse:min-h-10">
               <input type="radio" name={`fit-${atlas.id}`} checked={fit === value} onChange={() => { setFit(value); setPlan(null); }} /> {label}
             </label>
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-3" role="radiogroup" aria-label="The box's shape">
-          <label className="flex items-center gap-1.5">
+          <label className="flex items-center gap-1.5 pointer-coarse:min-h-10">
             <input type="radio" name={`shape-${atlas.id}`} checked={shape === "wide"} onChange={() => { setShape("wide"); setPlan(null); }} /> Wide, 16:10
           </label>
           {uploaded ? (
-            <label className="flex items-center gap-1.5">
+            <label className="flex items-center gap-1.5 pointer-coarse:min-h-10">
               <input type="radio" name={`shape-${atlas.id}`} checked={shape === "picture"} onChange={() => { setShape("picture"); setPlan(null); }} data-testid="atlas-shape-picture" /> The picture&apos;s own shape
             </label>
           ) : null}
-          <label className="flex items-center gap-1.5">
+          <label className="flex items-center gap-1.5 pointer-coarse:min-h-10">
             <input type="radio" name={`shape-${atlas.id}`} checked={shape === "custom"} onChange={() => { setShape("custom"); setPlan(null); }} /> Width to height
           </label>
           {shape === "custom" ? (
             <span className="flex items-center gap-1">
-              <input className={cn(ui.input, "w-16 py-0.5 text-xs")} type="number" min={0.1} step={0.1} aria-label="Box width" value={ratio.w} onChange={(event) => { setRatio({ ...ratio, w: event.target.value }); setPlan(null); }} />
+              <input className={cn(ui.input, "pk-tap w-16 py-0.5 text-xs")} type="number" min={0.1} step={0.1} aria-label="Box width" value={ratio.w} onChange={(event) => { setRatio({ ...ratio, w: event.target.value }); setPlan(null); }} />
               :
-              <input className={cn(ui.input, "w-16 py-0.5 text-xs")} type="number" min={0.1} step={0.1} aria-label="Box height" value={ratio.h} onChange={(event) => { setRatio({ ...ratio, h: event.target.value }); setPlan(null); }} />
+              <input className={cn(ui.input, "pk-tap w-16 py-0.5 text-xs")} type="number" min={0.1} step={0.1} aria-label="Box height" value={ratio.h} onChange={(event) => { setRatio({ ...ratio, h: event.target.value }); setPlan(null); }} />
             </span>
           ) : null}
         </div>
         <div className="flex flex-col gap-1" role="radiogroup" aria-label="What the pins do">
-          <label className="flex items-center gap-1.5">
+          <label className="flex items-center gap-1.5 pointer-coarse:min-h-10">
             <input type="radio" name={`carry-${atlas.id}`} checked={carry} onChange={() => { setCarry(true); setPlan(null); }} /> Pins and regions stay on the same spots of the picture
           </label>
-          <label className="flex items-center gap-1.5">
+          <label className="flex items-center gap-1.5 pointer-coarse:min-h-10">
             <input type="radio" name={`carry-${atlas.id}`} checked={!carry} onChange={() => { setCarry(false); setPlan(null); }} /> They stay where they are in the box
           </label>
         </div>

@@ -134,20 +134,20 @@ export function WebView({
       <div className="flex flex-wrap items-center gap-2">
         <div className="flex flex-wrap gap-1" role="tablist" aria-label={t("Kind of chart")}>
           {MODES.map((entry) => (
-            <button key={entry.id} type="button" role="tab" aria-selected={mode === entry.id} onClick={() => setMode(entry.id)} className={cn(ui.btnSmall, "px-2.5 py-1 text-xs", mode === entry.id && "border-amber-500/60 bg-amber-400/10 text-amber-100")}>
+            <button key={entry.id} type="button" role="tab" aria-selected={mode === entry.id} onClick={() => setMode(entry.id)} className={cn(ui.btnSmall, "px-2.5 py-1 text-xs pointer-coarse:min-h-10", mode === entry.id && "border-amber-500/60 bg-amber-400/10 text-amber-100")}>
               <entry.icon className="size-3.5" /> {t(entry.label)}
             </button>
           ))}
         </div>
         <div className="flex flex-wrap gap-1" role="radiogroup" aria-label={t("Which links")}>
           {VIEWS.map((entry) => (
-            <button key={entry.id} type="button" role="radio" aria-checked={view === entry.id} onClick={() => setView(entry.id)} className={cn("rounded-md border border-stone-700 px-2 py-1 text-[11px] motion-press", view === entry.id ? "bg-stone-800 text-amber-100" : "text-stone-400")}>
+            <button key={entry.id} type="button" role="radio" aria-checked={view === entry.id} onClick={() => setView(entry.id)} className={cn("rounded-md border border-stone-700 px-2 py-1 text-[11px] motion-press pointer-coarse:min-h-10", view === entry.id ? "bg-stone-800 text-amber-100" : "text-stone-400")}>
               {t(entry.label)}
             </button>
           ))}
         </div>
         {partyOf ? (
-          <button type="button" aria-pressed={party} onClick={() => setParty(!party)} className={cn(ui.btnSmall, "px-2.5 py-1 text-xs", party && "border-sky-600 bg-sky-950/50 text-sky-100")} data-testid="web-party-switch">
+          <button type="button" aria-pressed={party} onClick={() => setParty(!party)} className={cn(ui.btnSmall, "px-2.5 py-1 text-xs pointer-coarse:min-h-10", party && "border-sky-600 bg-sky-950/50 text-sky-100")} data-testid="web-party-switch">
             <Eye className="size-3.5" aria-hidden="true" /> {t("What the party knows")}
           </button>
         ) : null}
@@ -155,12 +155,12 @@ export function WebView({
           <div className="motion-pop flex items-center gap-1.5 text-xs text-stone-400">
             Around {byRef.get(around)?.name}, within
             {[1, 2, 3].map((count) => (
-              <button key={count} type="button" onClick={() => setHops(count)} className={cn("rounded px-1.5 motion-press", hops === count ? "bg-amber-400/15 text-amber-100" : "hover:text-stone-200")}>
+              <button key={count} type="button" onClick={() => setHops(count)} className={cn("rounded px-1.5 motion-press pointer-coarse:min-h-10 pointer-coarse:min-w-10", hops === count ? "bg-amber-400/15 text-amber-100" : "hover:text-stone-200")}>
                 {count}
               </button>
             ))}
             links
-            <button type="button" onClick={() => setCenter("")} className="ml-1 underline decoration-stone-600 underline-offset-2 hover:text-stone-200">
+            <button type="button" onClick={() => setCenter("")} className="ml-1 pointer-coarse:min-h-10 underline decoration-stone-600 underline-offset-2 hover:text-stone-200">
               whole world
             </button>
           </div>
@@ -247,7 +247,7 @@ export function WebView({
               <ul className="flex max-h-32 w-full flex-col gap-1 overflow-y-auto border-t border-stone-800/80 pt-2" aria-label={t("The party knows this link")} data-testid="web-party-links">
                 {tickable.map((link) => (
                   <li key={link.id}>
-                    <label className="flex items-center gap-2 text-xs text-stone-300">
+                    <label className="flex items-center gap-2 text-xs text-stone-300 pointer-coarse:min-h-10">
                       <input type="checkbox" checked={link.partyKnows === true} onChange={(event) => onMark?.(link, event.target.checked)} className="accent-sky-400" />
                       <span>
                         {byRef.get(link.from)?.name} <span className="text-stone-500">{link.rank ? `${link.label} (${link.rank})` : link.label}</span> {byRef.get(link.to)?.name}

@@ -163,7 +163,7 @@ export function PartyAtlasPanel({ campaignId, refreshKey = 0 }: { campaignId: st
       {atlas.maps.length > 1 ? (
         <div className="flex flex-wrap gap-1" role="tablist" aria-label={t("Maps")}>
           {atlas.maps.map((entry) => (
-            <button key={entry.id} type="button" role="tab" aria-selected={entry.id === current.id} onClick={() => setMapId(entry.id)} className={cn("pk-chip text-[11px]", entry.id === current.id && "border-amber-500/60 text-amber-100")}>
+            <button key={entry.id} type="button" role="tab" aria-selected={entry.id === current.id} onClick={() => setMapId(entry.id)} className={cn("pk-chip text-[11px] pointer-coarse:min-h-10", entry.id === current.id && "border-amber-500/60 text-amber-100")}>
               <MapIcon className="size-3" /> {entry.name}
             </button>
           ))}

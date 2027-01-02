@@ -335,7 +335,7 @@ export function EntityPage({
   return (
     <article className="flex flex-col gap-4 animate-fade-up" data-tour="world-entry">
       <header className="flex flex-wrap items-start gap-3">
-        <button type="button" onClick={onBack} className="@2xl:hidden" aria-label={t("Back to the list")}>
+        <button type="button" onClick={onBack} className="tap-reach @2xl:hidden" aria-label={t("Back to the list")}>
           <ArrowLeft className="size-5 text-stone-400" />
         </button>
         <span key={entity.portrait} className="motion-pop">

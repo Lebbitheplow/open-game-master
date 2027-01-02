@@ -358,7 +358,7 @@ export function WorldForgePanel({
         {/* The book's people, places, factions, lore, ties and story, laid
             into this world; its review card opens below the row. */}
         <div className="w-full">
-          <PdfImportButton campaignId={campaignId} className={ui.btnSmall} label={hostOffers(capabilities, "documentImport") ? t("Add an adventure or notes to this world") : t("Add an adventure PDF to this world")} onImported={refresh} />
+          <PdfImportButton campaignId={campaignId} className={`${ui.btnSmall} pointer-coarse:min-h-10`} label={hostOffers(capabilities, "documentImport") ? t("Add an adventure or notes to this world") : t("Add an adventure PDF to this world")} onImported={refresh} />
         </div>
       </div>
       )}
