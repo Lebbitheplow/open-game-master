@@ -64,7 +64,7 @@ export default {
         window.skillDetailsLeaving = [];
         const look = () => {
           if (!node.isConnected) return;
-          window.skillDetailsLeaving.push(node.textContent.includes("narrow ledge"));
+          window.skillDetailsLeaving.push({ whole: node.textContent.includes("narrow ledge"), moving: node.dataset.state === "closed" && node.getAnimations().length > 0 });
           requestAnimationFrame(look);
         };
         look();
@@ -72,7 +72,8 @@ export default {
       await page.keyboard.press("Escape");
       await eventually(async () => (await page.locator("[data-skill-details]").count()) === 0, { label: `${where}: the details closed` });
       const leaving = await page.evaluate(() => window.skillDetailsLeaving);
-      check(leaving.length > 3 && leaving.every(Boolean), `${where}: the details stay whole as they leave (${leaving.filter((whole) => !whole).length} of ${leaving.length} frames empty)`);
+      check(leaving.every((frame) => frame.whole), `${where}: the details stay whole as they leave (${leaving.filter((frame) => !frame.whole).length} of ${leaving.length} frames empty)`);
+      check(leaving.some((frame) => frame.moving), `${where}: the details ease out (${leaving.length} frames)`);
       check(await row.evaluate((node) => node === document.activeElement), `${where}: the row has its focus back`);
       await sleep(500);
       if (!t.touch) check((await page.getByRole("tooltip").count()) === 0 || (await row.evaluate((node) => node.matches(":hover"))), `${where}: closing opens no preview`);
