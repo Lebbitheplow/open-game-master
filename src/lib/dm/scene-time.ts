@@ -16,6 +16,8 @@ import { moveMinutes, sceneMinutes } from "@/lib/dm/scene-time-logic";
 import { turnClockMinutes } from "@/lib/db/clock-moves";
 import { refreshSky } from "@/lib/dm/sky";
 import type { ClockSpare } from "@/lib/dm/condition-tick";
+import { settleDying } from "@/lib/dm/death";
+import { isDying } from "@/lib/dm/death-logic";
 import { textKey } from "@/lib/language/text-logic";
 import type { PlaceDistance } from "@/lib/overworld/places";
 import type { TableLanguage } from "@/lib/schemas/game-settings-options";
@@ -124,6 +126,17 @@ export function passSceneTime(campaign: Campaign, turn: { id: string; createdAt:
   // The storyteller set the time, or something in the turn took its own (a
   // ritual's ten minutes, armour put on): that is the scene's time, told.
   if (scene === null || turnClockMinutes(campaign.id, turn.id) > 0) {
+    return 0;
+  }
+  // Somebody lies dying: the table is counting rounds, as it did in the fight,
+  // and a turn of the story is one of them. Charged its minutes, the first
+  // word anyone said rolled every save left, and the hero was dead before a
+  // friend could kneel.
+  const dying = walked > 0 ? [] : listSheets(campaign.id).filter((sheet) => isDying(sheet));
+  if (dying.length) {
+    for (const sheet of dying) {
+      settleDying(campaign, sheet.id, 1);
+    }
     return 0;
   }
   const minutes = walked + scene;
