@@ -400,6 +400,37 @@ await test("A coach is no ship: a travel that gives the town they leave as the o
   }
 });
 
+await test("A friend who stays on the quay is not landed across the sea with those who sailed.", async () => {
+  const sail = (made, more) => call("travel", { to: "Vey Harbor", realm: "The Isle of Vey", aboard: "sailing ship", reason: "over the sea", characterIds: [made.mira.id], ...more });
+  const made = await table();
+  made.world.patch(made.mira.id, { gold: 500 });
+  model.script([reply({ calls: [sail(made, { days: 2 })] }), reply({ text: "The harbour drops away behind the ship. Bram waves from the quay." })]);
+  await made.say("I take ship for the Isle of Vey.");
+  assert.ok(getClock(made.id).journey?.milesLeft > 0);
+  assert.equal(made.here(), "The Open Water");
+  assert.deepEqual(made.away(), [[INN, [made.bram.id]]]);
+  model.script([reply({ calls: [sail(made, { characterIds: undefined })] }), reply({ text: "Land, at last." })]);
+  await made.say("We sail on.");
+  assert.equal(made.here(), "Vey Harbor");
+  assert.deepEqual(made.away(), [[INN, [made.bram.id]]]);
+  assert.ok(!made.places().includes("The Open Water"), made.places().join(", "));
+  // Nor does he cross the sea on a word, his own or the storyteller's.
+  model.script([reply({ calls: [move({ name: "Vey Harbor", layoutDescription: "", characterIds: [made.mira.id, made.bram.id] })] }), reply({ text: "The harbour is busy." })]);
+  await made.say("I look for Bram.");
+  assert.match(state(), /in another land, a crossing away, so they cannot be here yet/);
+  assert.deepEqual(made.away(), [[INN, [made.bram.id]]]);
+  model.script([reply({ text: "The quay is empty at this hour." })]);
+  await made.say("I go to Vey Harbor to join Mira.", made.bram);
+  assert.equal(made.here(), INN, "his own way there is played");
+  // The whole way in one call.
+  const once = await table();
+  once.world.patch(once.mira.id, { gold: 500 });
+  model.script([reply({ calls: [sail(once, {})] }), reply({ text: "Land, at last." })]);
+  await once.say("I take ship for the Isle of Vey.");
+  assert.equal(once.here(), "Vey Harbor");
+  assert.deepEqual(once.away(), [[INN, [once.bram.id]]]);
+});
+
 await test("An agent program's passage puts them on the road, and a person at the console is left to say where the party is.", async () => {
   const { world, mira, bram, id, here, away } = await table();
   const ai = await aiEngine(world);

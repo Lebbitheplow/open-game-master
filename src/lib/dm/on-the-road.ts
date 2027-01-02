@@ -111,12 +111,14 @@ function freeName(campaign: Campaign, aboard: string | undefined): string {
   return free;
 }
 
-// The journey the scene is on and the map does not show yet, or null.
+// The journey the scene is on and the map does not show yet, or null. A whole
+// party crossing between realms is landed by the crossing itself; where a
+// friend stayed on the quay, those at sea are at sea.
 function unfiled(campaign: Campaign) {
   const clock = getClock(campaign.id);
   const here = getCurrentLocation(campaign.id);
   const setOut = clock.setOut;
-  return here && setOut?.placeId === here.id && !setOut.loop && !clock.journey && farEnough(setOut) && !rides(campaign, here, setOut.aboard) ? { here, setOut } : null;
+  return here && setOut?.placeId === here.id && !setOut.loop && (!clock.journey || setOut.ids) && farEnough(setOut) && !rides(campaign, here, setOut.aboard) ? { here, setOut } : null;
 }
 
 // Those of the scene a travel call names, where it leaves a hero of it

@@ -1392,10 +1392,11 @@ function travelStretch(
 
   // Where the map has them after it (march-place.ts): everyone in the scene,
   // or those of them the storyteller sent. A crossing between realms lands
-  // them itself, and a person at the console says who went with move_party.
+  // a whole party itself, and a person at the console says who went with move_party.
   const some = someOfScene(campaign, travellers);
-  const mapNote = getClock(campaign.id).journey || (some && turn.actor !== "ai") || !inTheScene(campaign).some((sheet) => !sheet.isCompanion && travellers.some((traveller) => traveller.id === sheet.id)) ? ""
-    : marchedOn(campaign.id, leg.miles, leg.minutes, args.reason ?? "", { aboard: args.aboard, ...(some ? { ids: some.ids } : { setsOff: setsOffWith(campaign, args.aboard, args.reason ?? "") }) }) + (some ? partingNote(campaign, some.staying, args.aboard) : "");
+  const crossing = Boolean(getClock(campaign.id).journey);
+  const mapNote = (crossing && !some) || (some && turn.actor !== "ai") || !inTheScene(campaign).some((sheet) => !sheet.isCompanion && travellers.some((traveller) => traveller.id === sheet.id)) ? ""
+    : marchedOn(campaign.id, leg.miles, leg.minutes, args.reason ?? "", { aboard: args.aboard, ...(some ? { ids: some.ids } : { setsOff: setsOffWith(campaign, args.aboard, args.reason ?? "") }) }) + (some && !crossing ? partingNote(campaign, some.staying, args.aboard) : "");
 
   const minutesOnRoad = "error" in moved ? null : moved.minutes;
   if (extra <= 0) {

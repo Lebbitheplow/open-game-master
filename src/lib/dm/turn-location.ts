@@ -261,7 +261,7 @@ export function handleLocationCall(
     behind = joining.length && previous ? minutesBehind(campaign.id, previous.id, joining) : 0;
     if (behind > PLAYED_MINUTES) {
       return {
-        error: `They are about ${describeDuration(behind)} away by the way the party went, so they cannot be here yet. Nothing was recorded. Let that time pass first (travel or pass_time), or go to where they are with move_party and play their journey.`,
+        error: `They are ${Number.isFinite(behind) ? `about ${describeDuration(behind)} away by the way the party went` : "in another land, a crossing away"}, so they cannot be here yet. Nothing was recorded. Let that time pass first (travel or pass_time), or go to where they are with move_party and play their journey.`,
         retry: true,
       };
     }
