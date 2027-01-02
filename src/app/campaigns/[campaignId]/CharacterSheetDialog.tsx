@@ -4,6 +4,7 @@ import { SheetFaith } from "./SheetFaith";
 import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { returnFocus } from "@/components/ui/return-focus";
+import { derivedAsRolled } from "@/lib/srd/derived-as-rolled";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { FileDown, Minus, Plus, PawPrint, Share2, Wrench, X } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -20,7 +21,6 @@ import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import {
   acBreakdownFor,
-  computeSheetDerived,
   formatModifier,
   sheetSize,
   type DerivedPart,
@@ -44,6 +44,7 @@ import {
   HpBar,
   PortraitMedallion,
   SheetBlock,
+  ProficiencyLegend,
   SkillRows,
   VitalTiles, TrainingLines } from "@/components/sheet/SheetParts";
 import { SheetSpells } from "@/components/sheet/SheetSpells";
@@ -99,7 +100,7 @@ const resourceHelp = (id: string, sheet: CharacterSheet) => sheetResourceDef(id,
 // those controls are drawn only for the DM and the party lead, on any sheet.
 // Notes stay private to the sheet's owner.
 // Every derived number's working, the way AC has always shown its own.
-// computeSheetDerived returns the parts it summed, so a hover can say where a
+// derivedAsRolled returns the parts it summed, so a hover can say where a
 // +7 came from without this file knowing a single rule.
 function explainParts(t: (key: string, vars?: Record<string, string | number>) => string, parts: DerivedPart[]): string {
   // The parts' own labels are the math's English words; the reader's words
@@ -162,7 +163,7 @@ export function CharacterSheetDialog({
   const backgroundShown = sheet.background
     ? contentName("backgrounds", sheet.backgroundLabel ?? titleCase(sheet.background), locale)
     : "";
-  const derived = computeSheetDerived(sheet);
+  const derived = derivedAsRolled(sheet);
   const armor = acBreakdownFor(sheet);
   const attunedCount = sheet.equipment.filter((item) => item.attuned).length;
   // Items that grow and enhancements (src/components/sheet/SheetItemMagic.tsx),
@@ -490,15 +491,15 @@ export function CharacterSheetDialog({
               abilities={sheet.abilities}
               mods={derived.abilityMods}
               saves={derived.saves}
-              saveProficiencies={sheet.proficiencies.saves}
+              saveProficiencies={derived.saveProficiencies}
               explainSave={(ability) => explainParts(t, derived.parts.saves[ability])}
             />
           </SheetBlock>
 
-          <SheetBlock className="mt-4" title={<GameTerm id="skill">{t("Skills")}</GameTerm>}>
+          <SheetBlock className="mt-4" title={<GameTerm id="skill">{t("Skills")}</GameTerm>} aside={<ProficiencyLegend />}>
             <SkillRows
               skills={derived.skills}
-              proficient={sheet.proficiencies.skills}
+              proficient={derived.skillProficiencies}
               explain={(skillId) => explainParts(t, derived.parts.skills[skillId])}
             />
           </SheetBlock>

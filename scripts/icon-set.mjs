@@ -359,8 +359,18 @@ export async function buildIconList() {
   const replaced = new Set(Object.keys(readJson("src/lib/legacy-inventory-art.json")).map(key => key.replace("/", "-")));
   for (let at = list.length - 1; at >= 0; at -= 1) if (replaced.has(list[at].id)) list.splice(at, 1);
 
+  // The same key can occur in several groups (for example item-gear).
+  // Only the fully qualified ids with authored art bypass the generator.
+  const identities = readJson("docs/art/identity-icons/prompts.json");
   const ids = new Set();
   for (const e of list) {
+    const subject = identities.subjects[e.id];
+    if (subject) {
+      e.subject = subject;
+      e.prompt = identities.style + subject;
+      e.externalArt = true;
+      e.width = e.height = 128;
+    }
     if (ids.has(e.id)) throw new Error(`duplicate icon id ${e.id}`);
     ids.add(e.id);
   }

@@ -61,7 +61,10 @@ const seedOf = (e) => seedFor(e.id + seedSalt + (review.rejected[e.id] ?? ""));
 const shippedPath = (e) => path.join(OUT_DIR, e.group, `${e.id.slice(e.group.length + 1)}.webp`);
 
 if (dryRun) {
-  for (const e of selected) console.log(`\n# ${e.group}/${e.id}  "${e.label}"  ${e.model ?? "flux"}  seed ${seedOf(e)}\n  + ${e.prompt}`);
+  for (const e of selected) {
+    const method = e.externalArt ? "authored artwork" : `${e.model ?? "flux"}  seed ${seedOf(e)}`;
+    console.log(`\n# ${e.group}/${e.id}  "${e.label}"  ${method}\n  + ${e.prompt}`);
+  }
   console.log(`\n${selected.length} icon(s) of ${ALL.length}. Nothing rendered.`);
   process.exit(0);
 }
@@ -146,7 +149,7 @@ const failures = [];
 const startedAt = Date.now();
 for (const [index, e] of selected.entries()) {
   if (e.externalArt) {
-    if (!existsSync(shippedPath(e))) failures.push(`${e.id}: missing authored artwork; see docs/art/genre-action-cards.md`);
+    if (!existsSync(shippedPath(e))) failures.push(`${e.id}: missing authored artwork at ${shippedPath(e)}`);
     continue;
   }
   const srcDir = path.join(SRC_DIR, e.group);

@@ -1462,7 +1462,7 @@
     "components/sheet/useSpellPool.ts#whole": [["identity",1,"spells by whole name; class lists by slug"]],
     "components/ui/DateTimePicker.tsx#number": [["key",5,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
     "components/ui/DateTimePicker.tsx#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
-    "components/ui/GameIcon.tsx#partial": [["key",1,"the selected asset path's action folder determines rectangular framing, including the original card after a genre variant fails"],["key",2,"fixed inventory and item asset paths extract painting ids for circular-image sizing"]],
+    "components/ui/GameIcon.tsx#partial": [["key",1,"the selected asset path's action folder determines rectangular framing, including the original card after a genre variant fails"],["key",2,"fixed inventory and item asset paths extract painting ids for circular-image sizing"],["key",2,"fixed family and glyph paths identify school colors and badges that already fit the plate"]],
     "components/ui/HostSvgImage.tsx#partial": [["pattern",2,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "components/ui/ImageLightbox.tsx#normalizer": [["key",1,"slugs, hosts, file names, ids, env values, display text, throttle keys, model ids (src/: every site read)"]],
     "components/ui/ImageLightbox.tsx#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],

@@ -148,7 +148,7 @@
     width: 0.4rem;
     height: 0.4rem;
     transform: rotate(45deg);
-    border: 1px solid rgba(160, 140, 190, 0.5);
+    border: 1px solid rgba(160, 140, 190, 0.8);
   }
   .sheet-pip-on {
     border-color: rgba(212, 171, 58, 0.9);
@@ -278,6 +278,9 @@
   /* ---- skills ---- */
   .sheet-skill {
     display: flex;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
     align-items: center;
     gap: 0.4rem;
     min-width: 0;
@@ -287,7 +290,14 @@
     color: var(--color-stone-300);
     transition: background-color 160ms ease-out;
   }
-  .sheet-skill:hover { background: rgba(212, 171, 58, 0.07); }
+  @media (pointer: coarse), (max-width: 640px) {
+    .sheet-skill { min-height: 40px; }
+  }
+  .sheet-skill:focus-visible {
+    outline: 2px solid var(--color-amber-400);
+    outline-offset: 1px;
+  }
+  .sheet-skill:hover, .sheet-skill:focus-visible { background: rgba(212, 171, 58, 0.07); }
   .sheet-skill-on { color: var(--color-amber-200); }
 
   /* ---- conditions ---- */
@@ -423,6 +433,10 @@ html[data-theme="light"] .sheet-medallion-emblem { background: #f6efdc; }
    state already sets, and the state lines get day inks of their own; the
    night ones were pale on cream and a chosen spell read as switched off. */
 html[data-theme="light"] .spell-tile { background: rgba(255, 252, 244, 0.75); border-color: rgba(120, 96, 40, 0.3); }
+/* A hollow diamond says "not proficient" in the key beside Skills, so its
+   outline has to be seen on the day's cream too. */
+html[data-theme="light"] .sheet-pip:not(.sheet-pip-on) { border-color: #7d6f96; }
+html[data-theme="light"] .sheet-pip-on { border-color: #8f6b12; }
 html[data-theme="light"] .spell-tile[data-state="ready"] { background: rgba(212, 171, 58, 0.16); border-color: rgba(166, 132, 42, 0.75); }
 html[data-theme="light"] .spell-tile[data-state="granted"] { border-color: rgba(198, 90, 36, 0.55); }
 html[data-theme="light"] .spell-tile[data-state="ready"] .spell-tile-state { color: #7a5c12; }

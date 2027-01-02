@@ -12,6 +12,7 @@ import {
   EquipmentChips,
   FeatChips,
   FeatureChips,
+  ProficiencyLegend,
   SkillRows,
   VitalTiles, TrainingLines } from "@/components/sheet/SheetParts";
 import { SheetSpells } from "@/components/sheet/SheetSpells";
@@ -21,7 +22,8 @@ import { cn } from "@/lib/cn";
 import { chronicleWords } from "@/lib/i18n/line-readers";
 import { useLocale, useT } from "@/lib/locale";
 import type { CreateSheetInput } from "@/lib/schemas/sheet";
-import { computeSheetDerived, formatModifier, speedFor, type DerivedPart,
+import { derivedAsRolled } from "@/lib/srd/derived-as-rolled";
+import { formatModifier, speedFor, type DerivedPart,
   mathPartLabel,
 } from "@/lib/srd";
 import { formatPrice, purseCopper } from "@/lib/srd/currency";
@@ -51,16 +53,21 @@ const KIND_LABELS: Record<string, string> = {
 // reads like the wizard that made it.
 function SheetPanel({
   title,
+  aside,
   children,
   className,
 }: {
   title: ReactNode;
+  aside?: ReactNode;
   children: ReactNode;
   className?: string;
 }) {
   return (
     <section className={cn(ui.card, "p-4", className)}>
-      <Ribbon className="mb-3">{title}</Ribbon>
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        <Ribbon className="grow">{title}</Ribbon>
+        {aside}
+      </div>
       {children}
     </section>
   );
@@ -83,7 +90,7 @@ export function SheetSections({
   const locale = useLocale();
   // The same working the session sheet shows, from the same function, so a
   // library character reads its saves and skills before it ever sits down.
-  const derived = computeSheetDerived({
+  const derived = derivedAsRolled({
     abilities: sheet.abilities,
     level,
     proficiencies: sheet.proficiencies,
@@ -101,7 +108,7 @@ export function SheetSections({
           abilities={sheet.abilities}
           mods={derived.abilityMods}
           saves={derived.saves}
-          saveProficiencies={sheet.proficiencies.saves}
+          saveProficiencies={derived.saveProficiencies}
           explainSave={(ability) => explain(derived.parts.saves[ability])}
         />
         <div className="mt-3">
@@ -139,10 +146,10 @@ export function SheetSections({
         </div>
       </SheetPanel>
 
-      <SheetPanel title={<GameTerm id="skill">Skills</GameTerm>}>
+      <SheetPanel title={<GameTerm id="skill">Skills</GameTerm>} aside={<ProficiencyLegend />}>
         <SkillRows
           skills={derived.skills}
-          proficient={sheet.proficiencies.skills}
+          proficient={derived.skillProficiencies}
           explain={(skillId) => explain(derived.parts.skills[skillId])}
         />
       </SheetPanel>
