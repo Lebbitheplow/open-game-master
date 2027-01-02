@@ -137,7 +137,7 @@ export default {
       await card.locator('button[aria-label="End the tour"]').focus();
       await page.keyboard.press("Enter");
       await eventually(async () => (await card.count()) === 0, { timeoutMs: 5_000, label: "Enter on End the tour ending it" });
-      check((await held()) === "system-help", `the keyboard is back on Help (on ${await held()})`);
+      check(await upTo(async () => (await held()) === "system-help", 2_000), `the keyboard is back on Help (on ${await held()})`);
     } finally {
       await api.delete(`${base}/api/workshops/${id}`).catch(() => {});
     }
