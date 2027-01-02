@@ -3,6 +3,7 @@
 // read at all). Used twice in a turn (turn.ts): before the story, for the one
 // line that tells the narrator whom a bare "I lunge" can only mean and what a
 // hero does not carry, and after it, when the strike opened nothing.
+import { cardAlone } from "@/lib/dm/typed-words-logic";
 import { carriedWeapons } from "@/lib/battlemap/hand";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { CampaignMessage } from "@/lib/db/messages";
@@ -26,7 +27,7 @@ type Struck = { sheet: CharacterSheet; line: CampaignMessage };
 function typedLines(campaign: Campaign, sheetsById: ReadonlyMap<string, CharacterSheet>, began: string): Struck[] {
   return playerLinesSinceDm(campaign.id).flatMap((line) => {
     const sheet = line.characterId ? sheetsById.get(line.characterId) : undefined;
-    return sheet && !line.intent && !isOocAnswer(line.content) && Date.parse(line.createdAt) <= Date.parse(began) ? [{ sheet, line }] : [];
+    return sheet && !cardAlone(line.intent) && !isOocAnswer(line.content) && Date.parse(line.createdAt) <= Date.parse(began) ? [{ sheet, line }] : [];
   });
 }
 

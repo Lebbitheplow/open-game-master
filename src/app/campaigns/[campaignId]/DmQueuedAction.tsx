@@ -7,7 +7,7 @@ import { ui } from "@/lib/ui";
 import { GameIcon } from "@/components/ui/GameIcon";
 import type { CampaignMessage } from "@/lib/db/messages";
 import { useLocale, useT } from "@/lib/locale";
-import { playerLineWords } from "@/app/campaigns/[campaignId]/MessageParts";
+import { attachedCardWords, playerLineWords } from "@/app/campaigns/[campaignId]/MessageParts";
 import { useShownWords } from "@/app/campaigns/[campaignId]/translated-words";
 
 // One row of the GM console's "Waiting on you" list: a player's action the
@@ -66,6 +66,10 @@ export function QueuedAction({
   const shown = useShownWords(message);
   // A played card's sentence reads as the chat shows it.
   const words = shown.isTable ? playerLineWords(t, locale, message) : shown.text;
+  // The card sent beside typed words (discussion 1762): both wait together,
+  // and once the card is resolved the words still wait for the GM.
+  const cardLine = attachedCardWords(t, locale, message);
+  const cardDone = Boolean(cardLine && message.cardResolvedAt);
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");
   const hintId = useId();
@@ -101,6 +105,11 @@ export function QueuedAction({
     <>
       <p className="font-display text-[11px] tracking-[0.12em] text-amber-200/90">{name}</p>
       <p className="whitespace-pre-wrap text-sm text-stone-200">{words}</p>
+      {cardLine ? (
+        <p data-attached-line className="mt-0.5 text-xs text-stone-400">
+          {t("Card: {sentence}", { sentence: cardLine })}
+        </p>
+      ) : null}
       <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
         <button
           type="button"
@@ -110,7 +119,7 @@ export function QueuedAction({
           <GameIcon icon={{ kind: "glyph", key: "die-d20" }} size="size-5" />
           {t("What should I press?")}
         </button>
-        {resolvable && state !== "done" ? (
+        {resolvable && state !== "done" && !cardDone ? (
           <button
             type="button"
             onClick={() => void resolve()}
@@ -123,7 +132,11 @@ export function QueuedAction({
             {t("Resolve as played")}
           </button>
         ) : null}
-        {state === "done" ? (
+        {cardDone ? (
+          <span role="status" className="motion-pop text-xs text-stone-400">
+            {t("Card resolved. The words still wait for you.")}
+          </span>
+        ) : state === "done" ? (
           <span role="status" className="motion-pop text-xs text-stone-400">
             {t("Resolved.")}
           </span>

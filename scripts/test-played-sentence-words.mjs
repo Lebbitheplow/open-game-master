@@ -123,6 +123,28 @@ test("a line a player typed is shown as they wrote it", () => {
   for (const intent of intents) assert.equal(playerLineWords(tFor("fr"), "fr", { content: "(ooc) I cast Fire Bolt at Goblin 1.", intent }), "(ooc) I cast Fire Bolt at Goblin 1.");
 });
 
+// Discussion 1762: outside a fight a pool spent by amount carries its number
+// in the card (intent.amount), and its sentence closes with that number.
+test("a number card from the folded hand reads in six languages, with its number", () => {
+  const hands = card("feature:lay_on_hands", "Lay on Hands", { card: "feature", resourceId: "lay_on_hands" }, { target: "ally", compose: true, heals: true });
+  for (const [aim, amount] of [[kara, 5], [self, 12]]) {
+    const content = composeSentence(hands, aim).replace("  ", ` ${amount} `);
+    const intent = parseMessageIntent(JSON.parse(JSON.stringify({ ...intentBody(hands, aim), amount })));
+    assert.ok(intent?.amount === amount, "the number survives the schema");
+    for (const locale of LOCALES) {
+      const shown = playedSentenceWords(tFor(locale), locale, content, intent);
+      assert.ok(shown, `${locale} reads "${content}"`);
+      assert.notEqual(shown, content, `${locale} left "${content}" in English`);
+      assert.ok(shown.includes(String(amount)), `${locale} keeps the number`);
+      assert.ok(shown.includes(catalogs[locale]["hit points"]), `${locale} names the unit in its own words`);
+      assert.ok(aim === self || shown.includes("Kara"), `${locale} keeps who it is for`);
+      assert.ok(!/ for \d| on Kara/.test(shown), `${locale} leaves no English joint: ${shown}`);
+    }
+    // A number the card does not carry is the player's own: left as stored.
+    for (const locale of LOCALES) assert.equal(playedSentenceWords(tFor(locale), locale, content.replace(String(amount), "3"), intent), null);
+  }
+});
+
 test("a Ready's trigger stays in the player's own words", () => {
   const message = posted(PLAYS.find(([played]) => played.id === "basic:ready"));
   for (const locale of LOCALES) assert.match(playerLineWords(tFor(locale), locale, message), /the ogre steps through the door/);

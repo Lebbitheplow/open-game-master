@@ -24,7 +24,8 @@ import {
   type SpotlightFloor,
 } from "@/lib/db/campaigns";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { countMessages, insertCampaignMessage, listRecentMessages } from "@/lib/db/messages";
+import { claimCardResolution, countMessages, getCampaignMessage, insertCampaignMessage, listRecentMessages } from "@/lib/db/messages";
+import { amountOverPool, attachedCardProblem, cardAlone, isAttachedCard } from "@/lib/dm/typed-words-logic";
 import { borrows } from "@/lib/lent-character-logic";
 import { getSheetById, getSheetForUser, listSheets } from "@/lib/db/sheets";
 import { aiTurnNamedBySeat, commandedSheet, dominatedRefusal, gmCompanionReactor, gmCompanionTurn } from "@/lib/dm/companion-command";
@@ -50,7 +51,7 @@ import { runResumeRecap } from "@/lib/dm/recap";
 import { RECAP_AFTER_MS } from "@/lib/dm/session-hold-logic";
 import { sessionHoldOn } from "@/lib/dm/session-hold";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
-import { TYPED_REACTION, directCardCalls, drawStopsCast, isStoredCast, isTypedReaction, parseMessageIntent, type MessageIntent } from "@/lib/dm/intent-logic";
+import { TYPED_REACTION, cardCounter, directCardCalls, drawStopsCast, isStoredCast, isTypedReaction, parseMessageIntent, type MessageIntent } from "@/lib/dm/intent-logic";
 import { takeBackItemCast } from "@/lib/dm/item-use";
 import { refusedPartsLine } from "@/lib/dm/action-parts-logic";
 import { directContextFor } from "@/lib/dm/direct-context";
@@ -273,16 +274,19 @@ function actorErrorKey(error: string, t: T): string {
 // language has the line put into the table's here, once, before anything
 // reads it: the engine, the GM and every check go by the table's words, and
 // theirs stay beside them (src/lib/dm/story-translation.ts). First of all,
-// since everything from the floor on must run without a pause. A Hand card's
-// sentence is the server's own, and a secret action is never posted: both
-// are left alone, and so is a post the checks below refuse.
+// since everything from the floor on must run without a pause. The sentence
+// of a Hand card played alone is the Hand's, in the engine's English, and a
+// secret action is never posted: both are left alone, and so is a post the
+// checks below refuse.
 async function typedLine(campaign: Campaign, userId: string, raw: unknown): Promise<Awaited<ReturnType<typeof lineForTable>>> {
   const parsed = isSecretActionBody(raw) ? null : actionSchema.safeParse(raw);
   if (!parsed?.success) {
     return { content: "", original: null };
   }
   const { content, kind } = parsed.data;
-  const card = kind === "do" ? parseMessageIntent(parsed.data.intent) : null;
+  // The words typed beside an attached card are the player's own
+  // (typed-words-logic.ts), and are put into the table's language as any are.
+  const card = kind === "do" ? cardAlone(parseMessageIntent(parsed.data.intent)) : null;
   if ((card && !isTypedReaction(card)) || textLength(content) > ACTION_MAX_CHARS) {
     return { content, original: null };
   }
@@ -401,6 +405,21 @@ export async function POST(
   const held = kind === "ooc" || playsCompanion ? null : dominatedRefusal(campaignId, acting);
   if (held) {
     return Response.json({ error: dominatedKey(held, acting.name, t), dominated: true }, { status: 409 });
+  }
+  // A card that rides with a typed message (discussion 1762) is held to what
+  // the folded hand deals, whatever screen sent it. With Say or table talk it
+  // used to be dropped without a word while the line still went.
+  const riding = attachedCardProblem(parseMessageIntent(parsed.data.intent), { kind, inFight: Boolean(getActiveEncounter(campaignId)) });
+  if (riding) {
+    const error =
+      riding === "kind"
+        ? t("A card goes with an action: send it with Do, or take the card off first.")
+        : riding === "reaction"
+          ? t("A reaction is played on its own, when something calls for it. Take the card off and send your words.")
+          : riding === "fight"
+            ? t("In a fight a card is played on its own from your hand. Take the card off and send your words.")
+            : t("Only a card that helps you or a party member goes with a message. Take the card off and say it in words.");
+    return Response.json({ error }, { status: 409 });
   }
   const played = kind === "do" ? parseMessageIntent(parsed.data.intent) : null;
   // Words typed as a reaction carry the reaction mark a card carries, and a
@@ -599,6 +618,16 @@ export async function POST(
   // engine's sentences are carried into the reader's words at the boundary
   // above (engineRefusalKey); unknown wording keeps the engine's English.
   if (intent) {
+    // A card spent by amount (Lay on Hands) asks for no more than its pool
+    // has left: said here, before the words beside it are posted.
+    const counter = intent.amount ? cardCounter(intent) : null;
+    const over = counter ? amountOverPool(intent, sheet.resources[counter.resource]) : null;
+    if (over) {
+      return Response.json(
+        { error: t("{name} has {left} left to spend there, and {asked} is more. Lower the number and send it again.", { name: sheet.name, left: over.left, asked: over.asked }) },
+        { status: 409 },
+      );
+    }
     const refusal = intentRefusal(campaign, sheet, intent);
     if (refusal) {
       return Response.json(
@@ -647,6 +676,7 @@ export async function POST(
   // A co-GM adjudicates as the GM does (isDmSeat), and plays a companion's
   // turn as the GM may (gmCompanionTurn): their cards resolve the same way.
   const dmSeats = campaignSeats(campaign);
+  let resolvedHere: { refused?: string } | null = null;
   const direct =
     intent && kind === "do" && hasHumanDm(dmSeats) && isDmSeat(dmSeats, user.id)
       ? directCardCalls(intent, sheet.id, directContextFor(campaignId, intent, tableAuthors(campaignId), sheet.id))
@@ -682,7 +712,13 @@ export async function POST(
         break;
       }
     }
-    return Response.json({ resolved: true, ...(refused.length ? { refused: refused.join(" ") } : {}) });
+    // A card played alone is answered. One that rode with words is resolved,
+    // and the words go on to be posted below: dropped here, what the GM typed
+    // beside their own card was never on the table.
+    if (!isAttachedCard(intent)) {
+      return Response.json({ resolved: true, ...(refused.length ? { refused: refused.join(" ") } : {}) });
+    }
+    resolvedHere = { ...(refused.length ? { refused: refused.join(" ") } : {}) };
   }
   const spotlightStillWaiting = kind !== "ooc" && answerSpotlight(campaignId, floor, user.id, sheet.id);
 
@@ -724,7 +760,7 @@ export async function POST(
   // narration claims the seq before this one (src/lib/dm/narration-slot.ts).
   claimNarrationSeq(campaignId);
   const seq = allocateSeq(campaignId);
-  const message = insertCampaignMessage({
+  const posted = insertCampaignMessage({
     campaignId,
     seq,
     authorType: "player",
@@ -737,6 +773,10 @@ export async function POST(
     // it (issue 931, direct-card-logic.ts cardStillDue).
     intent: intent ? { ...intent, declared: cardMoment(campaignId) } : intent,
   });
+  // The GM's own attached card was resolved above: its line says so from
+  // the start, so nobody resolves it a second time (messages.ts
+  // claimCardResolution) and no turn plays it again.
+  const message = resolvedHere && claimCardResolution(posted.id) ? (getCampaignMessage(posted.id) ?? posted) : posted;
   publishWithSeq(campaignId, seq, "message_added", { message });
 
   // OOC table talk does not wake the DM; everything else requests a
@@ -783,7 +823,7 @@ export async function POST(
     }
   }
 
-  return Response.json({ messageId: message.id }, { status: 202 });
+  return Response.json({ messageId: message.id, ...(resolvedHere ? { resolved: true, ...resolvedHere } : {}) }, { status: 202 });
 }
 
 // Who a spotlight still waits on, by their heroes' names: the living ones it

@@ -384,6 +384,12 @@ export const SERVER_FEATURES = {
   // GET and POST /api/campaigns/[id]/dm/resolve-card and the message's
   // `cardResolvedAt`. An older host has neither, so the button stays hidden.
   resolveAsPlayed: true,
+  // A card that rides with a typed message outside a fight (discussion
+  // 1762): the actions route takes the intent's `attached` and `amount`,
+  // resolves the card first and still reads the words. An older host would
+  // take the card and treat the words as its sentence, so the folded hand
+  // by the message box stays hidden there.
+  attachedCards: true,
   // The GM's table timer and standby screen: /dm/timer, /dm/curtain, the
   // snapshot's tableTimer and curtain, and their events
   // (src/lib/dm/table-timer.ts, table-curtain.ts). An older host has neither

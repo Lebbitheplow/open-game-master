@@ -7,6 +7,7 @@
 //
 // The names are read in English, as sheets and the content store hold them,
 // after the English word or, at another table, wherever the line casts it.
+import { cardAlone } from "@/lib/dm/typed-words-logic";
 import { spellFactsFor } from "@/lib/content";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { CampaignMessage } from "@/lib/db/messages";
@@ -44,7 +45,7 @@ export function unheldSpells(campaign: Campaign, sheetsById: ReadonlyMap<string,
   const found: UnheldSpell[] = [];
   for (const line of lines) {
     const sheet = line.characterId ? sheetsById.get(line.characterId) : undefined;
-    if (!sheet || line.intent || isOocAnswer(line.content) || onlyAsksOrListens(line.content)) {
+    if (!sheet || cardAlone(line.intent) || isOocAnswer(line.content) || onlyAsksOrListens(line.content)) {
       continue;
     }
     for (const spell of new Set(namedAfterCast(line.content, authors))) {

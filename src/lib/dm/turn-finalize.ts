@@ -1,5 +1,6 @@
 // A turn's end: its narration stored and told, its bookkeeping written, and
 // the next turn's prompt warmed.
+import { cardAlone } from "@/lib/dm/typed-words-logic";
 import { questLogReadback } from "@/lib/dm/quest-logic";
 import { saidAloud } from "@/lib/dm/ooc-question";
 import { withoutUnconfirmedArrival } from "@/lib/dm/confirmed-travel-arrival";
@@ -225,7 +226,7 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
   markToldLines(context.campaign, turn, content);
 
   const lastPlayerInput = playerLinesSinceDm(campaignId).findLast((line) => claimed === null || line.seq < claimed);
-  const questRead = lastPlayerInput && !lastPlayerInput.intent && !saidAloud(lastPlayerInput.content) && !lastPlayerInput.content.startsWith("(ooc)")
+  const questRead = lastPlayerInput && !cardAlone(lastPlayerInput.intent) && !saidAloud(lastPlayerInput.content) && !lastPlayerInput.content.startsWith("(ooc)")
     ? separateQuestLogTail(lastPlayerInput.content)
     : null;
   // Persist the arrival only once the map agrees. Check after both a normal

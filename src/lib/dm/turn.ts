@@ -252,6 +252,7 @@ import { finalize, warmNextTurnFor } from "@/lib/dm/turn-finalize";
 import { handleLocationCall } from "@/lib/dm/turn-location";
 import { CLOSING_LINE_NOTE, askedBeforeTelling, closingLineOnly, handleRecordEvent, parseSpotlightSheets, playerInputResult } from "@/lib/dm/turn-player-tools";
 import { cardsAtFightStart } from "@/lib/dm/direct-card-logic";
+import { cardAlone } from "@/lib/dm/typed-words-logic";
 
 // World, party, scene, mount and gear calls: each one sends the turn to the
 // follow-up branch, where it runs.
@@ -1685,7 +1686,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
           .map((sheet) => ({
             characterId: sheet.id,
             name: sheet.name,
-            lines: linesOf(context, turn, sheet.id).filter((line) => !line.intent?.card).map((line) => line.content),
+            lines: linesOf(context, turn, sheet.id).filter((line) => !cardAlone(line.intent)?.card).map((line) => line.content),
           })),
         turnCalls(turn.conversation, sent).map((made) => {
           const refs = [made.args.characterId, ...(Array.isArray(made.args.characterIds) ? made.args.characterIds : [])].filter((ref): ref is string => typeof ref === "string" && ref.trim() !== "");
@@ -1716,7 +1717,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // follows is the wolf's (form-told.ts).
     const askedForms: ParsedToolCall[] =
       !finalCall && toolsLeft
-        ? formsAsked(campaign, turnCalls(turn.conversation, structuredCalls), (id) => linesOf(context, turn, id).filter((line) => !line.intent?.card).map((line) => line.content)).map((asked, at) => ({
+        ? formsAsked(campaign, turnCalls(turn.conversation, structuredCalls), (id) => linesOf(context, turn, id).filter((line) => !cardAlone(line.intent)?.card).map((line) => line.content)).map((asked, at) => ({
             id: `asked-form-${turn.callIndex}-${at}`,
             name: "use_resource",
             rawArguments: JSON.stringify({ characterId: asked.characterId, resource: "Wild Shape", form: asked.form }),

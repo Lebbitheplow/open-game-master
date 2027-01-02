@@ -11,6 +11,7 @@
 // scripts/test-story-language.mjs loads it under plain Node.
 
 import { QUOTE, quotedText } from "./dm/quote-logic.ts";
+import { cardAlone } from "./dm/typed-words-logic.ts";
 import { languageFromLocale } from "./language/server-language.ts";
 import { isLocale, type Locale } from "./i18n/translate.ts";
 import type { TableLanguage } from "./schemas/game-settings-options.ts";
@@ -121,7 +122,7 @@ type Worded = {
   // table's; `content` then holds them in the table's.
   original?: { content: string; locale: Locale };
   translation?: MessageTranslation;
-  intent?: { card: string; feature?: string; spell?: string };
+  intent?: { card: string; feature?: string; spell?: string; attached?: string };
 };
 
 export type ShownWords = {
@@ -156,12 +157,13 @@ export function shownWords(message: Worded, seat: { locale: Locale | null; userI
 // Whether a message is story a reader of another language is owed a
 // translation of: what the GM says and what players say. The table's own
 // notices are the server's sentences, which the menus already translate, and
-// so is the sentence a Hand card writes.
+// so is the sentence a Hand card writes when the card is the whole line.
 export function isStoryText(message: Pick<Worded, "authorType" | "content" | "intent">): boolean {
   if (message.authorType === "system" || !/[\p{L}]/u.test(message.content.replace(ROLL_MARKERS, "").replace(OOC_PREFIX, ""))) {
     return false;
   }
-  const card = message.intent;
+  // The words typed beside an attached card are the player's (discussion 1762).
+  const card = cardAlone(message.intent);
   return !card || (card.card === "reaction" && !card.feature && !card.spell);
 }
 

@@ -1,3 +1,4 @@
+import { cardAlone } from "@/lib/dm/typed-words-logic";
 import { ritualBooksOf } from "@/lib/srd/ritual-book";
 import { dragonAncestorType } from "@/lib/srd/dragon-ancestor";
 import { subclassChoicePickDescription } from "@/lib/srd/subclass-choice-picks";
@@ -2700,7 +2701,7 @@ export function buildDmMessages(
     const name = message.characterId
       ? sheetsById.get(message.characterId)?.name ?? "Unknown"
       : "Unknown";
-    const inWorldAttempt = message.authorType === "player" && !message.intent && !saidAloud(message.content) && !message.content.startsWith("(ooc)")
+    const inWorldAttempt = message.authorType === "player" && !cardAlone(message.intent) && !saidAloud(message.content) && !message.content.startsWith("(ooc)")
       ? separateQuestLogTail(message.content)?.action ?? message.content
       : message.content;
     const content =

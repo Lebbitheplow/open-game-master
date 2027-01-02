@@ -1,5 +1,6 @@
 // One of the model's calls carried out: its arguments read, the gates asked,
 // the handler run, and the turn parked where a player's dice are owed.
+import { cardAlone } from "@/lib/dm/typed-words-logic";
 import { settleBoard } from "@/lib/dm/board-settle";
 import { adoptPetName } from "@/lib/dm/pet-name";
 import { saidAloud } from "@/lib/dm/ooc-question";
@@ -285,7 +286,7 @@ export async function resolveModelCall(
       const proposed = parseJson<{ characterId?: string; reason?: string }>(gated.args, {});
       if (proposed?.characterId && typeof proposed.reason === "string") {
         const last = linesOf(context, turn, proposed.characterId).at(-1);
-        if (last && !last.intent && !saidAloud(last.content) && !last.content.startsWith("(ooc)")
+        if (last && !cardAlone(last.intent) && !saidAloud(last.content) && !last.content.startsWith("(ooc)")
             && refusesVoluntaryItemHandoff(last.content, proposed.reason, campaign.gameSettings.tableLanguage)) {
           return { error: "The player explicitly declined to hand anything over. Do not remove the item or narrate a handoff.", refused: "rules" };
         }

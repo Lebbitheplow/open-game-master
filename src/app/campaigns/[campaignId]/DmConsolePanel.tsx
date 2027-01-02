@@ -231,13 +231,14 @@ export function DmConsolePanel({
     () => new Map(messages.map((message) => [message.id, message])),
     [messages],
   );
-  // A card the GM resolved as played is answered (issue 685).
+  // A card the GM resolved as played is answered (issue 685); one that went
+  // beside typed words leaves its row up, since the words still wait.
   const queue = useMemo(
     () =>
       intents
         .flatMap((intent) => {
           const message = messagesById.get(intent.messageId);
-          return message && !message.cardResolvedAt ? [{ intent, message, name: sheetsById.get(intent.characterId)?.name ?? t("Someone") }] : [];
+          return message && (!message.cardResolvedAt || message.intent?.attached) ? [{ intent, message, name: sheetsById.get(intent.characterId)?.name ?? t("Someone") }] : [];
         })
         .sort((a, b) => a.intent.seq - b.intent.seq),
     [intents, messagesById, sheetsById],
