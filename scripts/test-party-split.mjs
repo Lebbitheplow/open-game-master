@@ -604,6 +604,29 @@ test("the real partings still part: an act, a place the players named, and nobod
   assert.deepEqual(parseParting(reading([goes("Kael", "Kael walks to the temple", "the temple"), goes("Bram", "Let me see the docks", "the docks", { way: 2 }), stays("Tovin", "stays on the quay")]), party, mixed, "The Quay", english), { ids: ["t"], to: "The temple" });
 });
 
+test("a 'we' that names who goes leaves the one who says they stay", () => {
+  const english = { english: true };
+  const buys = "I buy seats on the mail coach to Millbrook for me and Tovin, and we climb aboard and set off.";
+  const keeps = "I'm staying here at the Salted Keel to keep an eye on Corvin. Safe travels, you two.";
+  const coach = (own, quote = own) => parseParting(reading([goes("Kael", buys, "Millbrook"), goes("Tovin", buys, "Millbrook"), stays("Bram", quote)]), party, [post("k", buys), post("b", own)], "The Salted Keel", english);
+  assert.deepEqual(coach(keeps), { ids: ["b"], to: "Millbrook" });
+  assert.deepEqual(coach("I stay here with Corvin."), { ids: ["b"], to: "Millbrook" });
+  // How they travel is no part of the place, in any language.
+  const ride = (to, own, english) => parseParting(reading([goes("Kael", own, to), stays("Bram", "Bram stays on the quay")]), party, [post("k", `${own}. Bram stays on the quay`)], "The Quay", { english })?.to ?? null;
+  assert.equal(ride("Millbrook by mail coach", "I take the mail coach to Millbrook", true), "Millbrook");
+  assert.equal(ride("the mill by wagon", "I ride the wagon to the mill", true), "The mill");
+  assert.equal(ride("the mill by the river", "I ride to the mill by the river", true), "The mill by the river");
+  assert.equal(ride("Millbrook mit der Postkutsche", "Ich nehme die Kutsche nach Millbrook", false), "Millbrook");
+  assert.equal(ride("the old chapel", "I ride to the mill", true), null);
+  // Nobody says they stay: "we" is everyone.
+  assert.equal(coach("I wave to Corvin and check my pack."), null);
+  // In front, with the group, or only said aloud: that is coming along.
+  assert.equal(coach("I stay in front with my shield up."), null);
+  assert.equal(coach("I'm staying with the others, close to the door."), null);
+  assert.equal(coach("I stay by the door until all are in, then we go.", "I stay by the door until all are in"), null);
+  assert.equal(coach('"Corvin says he is staying here," I tell them.'), null);
+});
+
 // The two partings of the epic run of 2027-01-01, both wrong, as the reader
 // wrote them and as the players did.
 const run = ["Hedda Karrow", "Fen Oakapple", "Vesper Ilmarin", "Jory Quill"].map((name) => ({ id: name[0].toLowerCase(), name }));
