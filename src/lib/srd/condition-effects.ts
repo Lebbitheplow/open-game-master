@@ -1024,9 +1024,11 @@ export function conditionRollRiders(
         riders.notes.push(`${condition}: +${bonus.bonus} to ${bonus.skill}`);
       }
     }
-    if (kind === "check" && row.checkDie) {
+    // Initiative is a Dexterity check (matchesRollKind, below), so a die on
+    // any ability check rides it too: Guidance, Bolstering Magic.
+    if ((kind === "check" || kind === "initiative") && row.checkDie) {
       riders.diceSuffix += `+${row.checkDie}`;
-      riders.notes.push(`${condition}: +${row.checkDie} to the check`);
+      riders.notes.push(`${condition}: +${row.checkDie} to ${kind === "check" ? "the check" : "initiative"}`);
       used = true;
     }
     for (const grant of row.advantageOn ?? []) {
@@ -1044,7 +1046,7 @@ export function conditionRollRiders(
         riders.notes.push(`${condition}: disadvantage`);
       }
     }
-    if (used && row.consumedBy === kind) {
+    if (used && (row.consumedBy === kind || (row.consumedBy === "check" && kind === "initiative"))) {
       riders.spent.push(condition);
       riders.notes.push(`${condition} is spent by this roll`);
     }

@@ -148,6 +148,7 @@ import {
 } from "@/lib/dm/turn-warmup";
 import { askedCheckPrompt, askedCheckRolls, checksAskedUnrolled } from "@/lib/dm/asked-check-logic";
 import { formsAsked, formUnmade } from "@/lib/dm/form-told";
+import { castsBeforeChecks } from "@/lib/dm/check-cast";
 import { formToldPrompt } from "@/lib/dm/form-told-logic";
 import { castToolHint, storedCastHint, unpaidCastPrompt } from "@/lib/dm/slotless-cast-logic";
 import { storerHolding } from "@/lib/srd/spell-storing";
@@ -1724,17 +1725,31 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         : [];
     const salvagedCalls = [...askedForms, ...xmlSalvage.calls, ...writtenSalvage.calls, ...jsonSalvage.calls, ...salvage.calls, ...proseRolls.calls, ...askedRolls];
     const visibleText = proseRolls.text;
-    const echoedToolCalls = salvagedCalls.length
+    // Guidance the players asked for goes in front of the check it is for,
+    // whatever order the model sent them in, and where it sent none
+    // (check-cast.ts).
+    const inOrder = [...askedForms, ...extractToolCalls(message?.tool_calls), ...salvagedCalls.slice(askedForms.length)];
+    const checkCasts = finalCall
+      ? { calls: inOrder, added: [] }
+      : castsBeforeChecks(campaign, inOrder, {
+          sheets,
+          sheetsById,
+          linesOf: (id) => linesOf(context, turn, id).filter((line) => !line.intent?.card && !isOocAnswer(line.content)).map((line) => line.content),
+          made: turnCalls(turn.conversation, []),
+          callIndex: turn.callIndex,
+        });
+    const toolCalls = checkCasts.calls;
+    const serverCalls = [...salvagedCalls, ...checkCasts.added];
+    const echoedToolCalls = serverCalls.length
       ? [
           ...(Array.isArray(message?.tool_calls) ? message.tool_calls : []),
-          ...salvagedCalls.map((call) => ({
+          ...serverCalls.map((call) => ({
             id: call.id,
             type: "function",
             function: { name: call.name, arguments: call.rawArguments },
           })),
         ]
       : message?.tool_calls;
-    const toolCalls = [...askedForms, ...extractToolCalls(message?.tool_calls), ...salvagedCalls.slice(askedForms.length)];
     // Only an action this table's turn can be offered is run. The lists
     // below sort calls by name alone, so without this a model could reach a
     // tool the table's settings had taken off its list (pictures switched
