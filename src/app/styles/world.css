@@ -1197,6 +1197,13 @@ html[data-theme="light"] .ts-below .ts-ghost:hover { background: var(--color-sto
     translate: -50% 0;
     transition-delay: 0ms;
   }
+  /* The "Session N is over" and "On a break" banners float just under the
+     header (z 51, SessionHoldBanner.tsx, TableBreakBanner.tsx), where the
+     slider opens, and the slider cannot rise past its own header (z 10): it
+     opened under the banner, out of reach. While a slider is open the whole
+     header stands over the banners, and only then: at rest it stays under
+     the menus and dialogs it has always been under. */
+  .cine-stage .cine-header:has(.session-sound:is(:hover, :active, :has(:focus-visible))) { z-index: 52; }
   html[data-theme="light"] .cine-stage .cine-header .session-volume { background: #fbf6e9; border-color: rgba(138, 107, 28, 0.55); box-shadow: 0 8px 20px rgba(60, 40, 10, 0.25); }
 }
 /* With the ribbon lit, the banner over the composer says only the round

@@ -10116,6 +10116,7 @@
     "The scene somebody has been waiting for. Becomes an arc beat.": "Сцена, которой кто-то давно ждал. Превращается в этап сюжетной арки.",
     "The scene will leave this alone until you change it.": "Сцена не будет менять этот слой, пока вы сами его не измените.",
     "The schedule": "Расписание",
+    "When the table meets next, and whether everyone can make it.": "Когда стол соберётся в следующий раз и все ли смогут прийти.",
     "The scribe dips the quill…": "Писец обмакивает перо…",
     "The secret": "Секрет",
     "The seed is a whole number from 0 to {max}, or empty for random dice.": "Начальное число должно быть целым от 0 до {max}; пустое поле — случайные броски.",
@@ -27900,9 +27901,6 @@
     },
     "New entry": {
       "table.lore.newEntry": "Новая запись"
-    },
-    "Next session": {
-      "session.hold.next": "Следующая сессия"
     },
     "Nightmares of a battle long past still keep me up.": {
       "builder.persona.suggestion": "Кошмары давно минувшей битвы всё ещё не дают мне спать."
