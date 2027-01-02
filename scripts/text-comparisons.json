@@ -1128,7 +1128,7 @@
     "components/sheet/SheetDollDrag.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/sheet/SheetParts.tsx#[a-z]": [["display",1,"an id shown title-cased"]],
     "components/sheet/SheetParts.tsx#str-eq": [["key",4,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
-    "components/sheet/SheetParts.tsx#toLowerCase": [["key",2,"class icon key"]],
+    "components/sheet/SheetParts.tsx#toLowerCase": [["key",3,"class icon key"]],
     "components/sheet/SheetParts.tsx#toUpperCase": [["display",2,"an id shown title-cased"]],
     "components/sheet/SheetSpells.tsx#toUpperCase": [["display",1,"an id shown title-cased"]],
     "components/sheet/SpellBook.tsx#str-eq": [["key",4,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],

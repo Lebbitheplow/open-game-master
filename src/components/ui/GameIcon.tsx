@@ -55,8 +55,10 @@ type IconProps = { icon: IconRef; size?: string; className?: string };
 // Sheets can refer to hundreds of passive traits. Keep their index out of
 // the initial bundle and reserve the plate while the first sheet opens.
 const NamedIcon = lazy(async () => {
-  const { resolvedIcon } = await import("@/lib/icons");
-  return { default: (props: IconProps) => <FileIcon {...props} icon={resolvedIcon(props.icon)} /> };
+  // A page left open over an update can ask for a chunk that is gone. Draw
+  // the family's emblem or nothing then, never an error in place of the sheet.
+  const index = await import("@/lib/icons").catch(() => null);
+  return { default: (props: IconProps) => <FileIcon {...props} icon={index ? index.resolvedIcon(props.icon) : props.icon} /> };
 });
 
 export function GameIcon(props: IconProps) {

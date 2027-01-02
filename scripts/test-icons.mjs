@@ -156,7 +156,50 @@ test("retired spell and ability paintings stay out of the app and its indexes", 
   assert.deepEqual(iconCandidates({ kind: "feature", key: "Chef's Treats" }), ["/assets/icons/glyph/spell-guard.webp"]);
   assert.equal(iconPath("feature", "Second Wind"), iconPath("spell", "Cure Wounds"));
   assert.equal(iconPath("option", "Maneuver: Trip Attack"), iconPath("feature", "Trip Attack"));
-  assert.equal(iconPath("feat", "An unwritten feat"), iconPath("glyph", "spell-unknown"));
+});
+
+test("a name nobody listed keeps its class emblem or a feat's own glyph, never a question mark", () => {
+  const emblem = "/assets/icons/family/class-cleric.webp";
+  assert.deepEqual(iconCandidates({ kind: "feature", key: "A Gift From the Story", family: "class-cleric" }), [emblem]);
+  assert.deepEqual(iconCandidates(abilityIcon("feature", "A Gift From the Story", [], "class-cleric")), [emblem]);
+  assert.deepEqual(iconCandidates(abilityIcon("feature", "A Gift From the Story", [{ steps: [] }], "class-cleric")), [emblem], "an action still being written");
+  assert.equal(iconPath("feat", "An unwritten feat"), "/assets/icons/glyph/rest-inspiration.webp");
+  assert.ok(existsSync(path.join(ROOT, "public", iconPath("feat", "An unwritten feat"))));
+  assert.equal(iconPath("feature", "An unwritten feature"), iconPath("glyph", "spell-unknown"));
+  const card = { icon: { kind: "feature", key: "A Gift From the Story", family: "class-cleric" } };
+  assert.equal(withAbilityGlyph(card, (s) => s).glyph, undefined, "its card keeps the emblem too");
+  assert.equal(withAbilityGlyph({ ...card, glyph: "unknown" }, (s) => s).glyph, undefined);
+});
+
+test("an icon kept from an older version, by name or by the old file's own id, still draws a picture", () => {
+  for (const [kind, key] of [["feature", "sneak-attack"], ["feature", "Sneak Attack"], ["option", "maneuver-trip-attack"], ["feat", "athletic"], ["spell", "fireball"], ["spell", "heroes-feast"], ["family", "option-maneuver"]]) {
+    const [src] = iconCandidates({ kind, key });
+    assert.ok(src?.startsWith("/assets/icons/glyph/"), `${kind}/${key}: ${src}`);
+    assert.ok(existsSync(path.join(ROOT, "public", src)), src);
+    assert.notEqual(src, iconPath("glyph", "spell-unknown"), `${kind}/${key}`);
+  }
+});
+
+// What the SRD 5.1 text of each does, so a later sort of the table by eye
+// cannot quietly swap them.
+test("SRD abilities wear the glyph of what their text does", () => {
+  for (const [glyph, names] of Object.entries({
+    guard: ["Danger Sense", "Steel Will", "Aura of Courage", "Aura of Devotion", "Relentless Rage", "Divine Health", "Purity of Body", "Purity of Spirit", "Tranquility", "Mindless Rage", "Elusive", "Slippery Mind", "Fey Ancestry", "Countercharm", "Sculpt Spells", "Metamagic: Careful Spell", "Evasion", "Uncanny Dodge"],
+    move: ["Natural Explorer", "Land's Stride", "Fast Movement"],
+    stealth: ["Empty Body", "Hide in Plain Sight", "Vanish"],
+    detection: ["Feral Senses", "Divine Sense"],
+    buff: ["Feral Instinct", "Favored Enemy", "Foe Slayer", "Stroke of Luck", "Jack of All Trades", "Remarkable Athlete", "Primal Champion", "Overchannel", "Empowered Evocation", "Bardic Inspiration"],
+    heal: ["Survivor", "Lay on Hands", "Second Wind"],
+    recover: ["Superior Inspiration", "Sorcerous Restoration", "Arcane Recovery", "Natural Recovery"],
+    reroll: ["Indomitable"],
+    extra: ["Action Surge", "Extra Attack"],
+    transform: ["Wild Shape", "Circle Forms", "Archdruid"],
+    turn: ["Channel Divinity: Turn Undead", "Destroy Undead (CR 1/2)"],
+    knockdown: ["Open Hand Technique"],
+    choice: ["Draconic Ancestry"],
+  })) {
+    for (const name of names) assert.equal(iconPath("feature", name), spellGlyphSrc(glyph), name);
+  }
 });
 
 test("every published ability has a unique key, an accessible effect and a shipped glyph", () => {

@@ -17,7 +17,7 @@ These browser captures use the game's card faces in a fixed preview layout. The 
 - `src/lib/battlemap/hand-glyph-table.json` contains the names needed when dealing cards. `ability-glyph-table.json` holds all other feature, feat, option and trait names. The first named icon loads this second index on demand. Put each slug in just one file. Use the canonical catalog slug. Include both the full option name and its short form when both appear in the game. The two tables were seeded from the class, option, resource and authored effect catalogs, then adjusted for the effect each ability is known for. They are maintained independently of the artwork generator.
 - An ability's defining effect takes priority over incidental damage. For example, Trip Attack uses knockdown. The roll and damage fields retain the rules.
 - A Workshop action uses its own steps. A feature with several actions shows their common glyph or utility if the actions differ. Each individual card shows its own effect.
-- Monster spells, save abilities and lair actions read the damage or condition supplied by the encounter. An unknown name without rules gets the unknown glyph. Ordinary actions, weapon attacks, class emblems, school badges and equipment retain their own art.
+- Monster spells, save abilities and lair actions read the damage or condition supplied by the encounter. A save with no damage and no condition is a hindrance, and a legendary action such as Detect is read by its own name. A feature nobody listed (a story gift, homebrew, a plugin) keeps its class emblem, an unlisted feat gets the feat glyph, and only a name with neither gets the unknown glyph. Ordinary actions, weapon attacks, class emblems, school badges and equipment retain their own art.
 
 ## Assets
 

@@ -502,10 +502,10 @@ export function EquipmentChips({
   );
 }
 
-function sheetAbilityIcon(holder: EffectHolder, kind: "feature" | "feat", name: string) {
+function sheetAbilityIcon(holder: EffectHolder, kind: "feature" | "feat", name: string, family?: string) {
   const table = holder.campaignId ? featureActionTableOf(holder.campaignId) : null;
   const actions = table?.size ? heldEntries(table, holder, name, kind === "feat").flatMap(({ entry }) => entry.actions) : [];
-  return abilityIcon(kind, name, actions);
+  return abilityIcon(kind, name, actions, family);
 }
 
 export function FeatureChips({
@@ -544,7 +544,7 @@ export function FeatureChips({
               : feature.source === "background"
                 ? backgroundFeatureName(feature.name, locale)
                 : classFeatureName(feature.classId ?? classId, feature.name, locale),
-        icon: sheetAbilityIcon(holder, "feature", feature.name),
+        icon: sheetAbilityIcon(holder, "feature", feature.name, `class-${classId.toLowerCase()}`),
         note: feature.source === "story" ? t("(story)") : undefined,
         meta: feature.level ? t("Level {level}", { level: feature.level }) : undefined,
         text: describeFeature(classId, subclass ?? "", feature.name, locale) ?? undefined,
