@@ -179,6 +179,10 @@ export function answerAlone(reply: string, english: boolean): string {
       kept.push(paragraph);
     }
   }
+  // "Now back to the table:" with the story below it cut leads to nothing.
+  while (kept.length > 1 && /^[^.!?\n]{1,80}[:\u2026]$/u.test(kept.at(-1) ?? "")) {
+    kept.pop();
+  }
   return kept.join("\n\n").replace(OOC_OWN_LABEL, "").replace(/^\p{Ll}/u, (letter) => letter.toUpperCase());
 }
 
