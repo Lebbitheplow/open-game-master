@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { HandoutShown } from "@/lib/scene/state";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getLoreEntry, listLoreEntries } from "@/lib/db/lore";
@@ -9,6 +10,7 @@ import { editQuest } from "@/lib/db/quest-arc";
 import { publishEphemeral } from "@/lib/events";
 import { DM_ONLY_MARK, garbledObjectives, normalizeObjectives, tickObjective, type Quest, type QuestObjective, type QuestStatus } from "@/lib/dm/quest-logic";
 import { dismissHandout, publishHandout } from "@/lib/dm/scene-state";
+import { playMoment } from "@/lib/dm/table-sounds";
 import { isUploadedImagePath } from "@/lib/uploads";
 import type { WorldLoreEntry } from "@/lib/dm/world-lore-logic";
 import { badArguments, noneNamed, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
@@ -128,6 +130,14 @@ function loreEntryFor(campaignId: string, args: z.infer<typeof handoutSchema>): 
   );
 }
 
+// A paper laid before the whole table is heard. One handed to some players is
+// not: its sound would tell the others of it.
+function unrolled(campaign: Campaign, handout: HandoutShown) {
+  if (handout.audience === null && handout.style !== "image") {
+    playMoment(campaign, "parchment_unroll");
+  }
+}
+
 // A person may show anything they can read; the model may show only what
 // the party may read, so a secret never lands on the table by mistake.
 export function handleShowHandout(campaign: Campaign, turn: DmTurn | null, rawArguments: string): ToolResult {
@@ -139,7 +149,7 @@ export function handleShowHandout(campaign: Campaign, turn: DmTurn | null, rawAr
   }
   const human = turn?.actor === "human_dm";
   if (args.world) {
-    return showWorldEntry(campaign.id, args.world, args.caption, human);
+    return showWorldEntry(campaign, args.world, args.caption, human);
   }
   const entry = loreEntryFor(campaign.id, args);
   if (entry) {
@@ -160,6 +170,7 @@ export function handleShowHandout(campaign: Campaign, turn: DmTurn | null, rawAr
       style: entry.style === "plain" ? (entry.imagePath && !entry.body.trim() ? "image" : "parchment") : entry.style,
       audience: entry.visibility === "dm" ? [] : entry.audience,
     });
+    unrolled(campaign, handout);
     const reads = whoReads(campaign.id, entry.body);
     return { ok: true, shown: entry.title, handoutId: handout.id, ...(reads ? { note: reads } : {}) };
   }
@@ -185,7 +196,8 @@ export function handleShowHandout(campaign: Campaign, turn: DmTurn | null, rawAr
 // author keeps never reach a player, whatever the page that asked holds. An
 // entry for the GM's eyes alone is refused, and a draft too unless a person
 // shows it, as with lore.
-function showWorldEntry(campaignId: string, ref: string, caption: string | undefined, human: boolean): ToolResult {
+function showWorldEntry(campaign: Campaign, ref: string, caption: string | undefined, human: boolean): ToolResult {
+  const campaignId = campaign.id;
   const world = worldView(campaignId);
   const entity = world.entities.find((candidate) => candidate.ref === ref);
   if (!entity) {
@@ -218,6 +230,7 @@ function showWorldEntry(campaignId: string, ref: string, caption: string | undef
     style: "parchment",
     audience: entry?.audience ?? null,
   });
+  unrolled(campaign, handout);
   return { ok: true, shown: entity.name, handoutId: handout.id, ...(reads ? { note: reads } : {}) };
 }
 

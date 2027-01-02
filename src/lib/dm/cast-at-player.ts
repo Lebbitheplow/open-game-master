@@ -38,7 +38,7 @@ import { castDamage, enemyAttacker } from "@/lib/dm/roll-card";
 import type { RollSource } from "@/lib/db/rolls";
 import { castSource, effectSource } from "@/lib/roll-sources";
 import { asPartOfAHit } from "@/lib/dm/acting-party";
-import { publishFx, tokenPosition } from "@/lib/dm/fx";
+import { publishFx, soundOffBoard, tokenPosition } from "@/lib/dm/fx";
 import { applyDmMutation, canonicalCondition } from "@/lib/dm/mutations";
 import { resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
 import { saveDamageTaken } from "@/lib/srd/trait-rules";
@@ -839,12 +839,15 @@ function castAtPlayer(
           to: to.at,
           toTokenId: to.tokenId,
           resolution: "save",
+          ...(use ? {} : { hazard: Boolean(args.hazard) }),
           saved,
           halfOnSave,
           ...(typeof base.damage === "number" && base.damage > 0 ? { damage: base.damage } : {}),
           ...(damageType ? { damageType } : {}),
         }),
       );
+    } else {
+      soundOffBoard(campaign.id, (nowhere) => planSpellFx({ to: nowhere, resolution: "save", hazard: !use && Boolean(args.hazard), saved, halfOnSave, ...(damageType ? { damageType } : {}) }));
     }
   }
 

@@ -5,11 +5,11 @@ import { blastCells, blastTemplate } from "@/lib/battlemap/area-shape";
 import { spellAreaShape } from "@/lib/dm/aoe-shape";
 import { footprintTiles } from "@/lib/battlemap/footprint";
 import { tokenFootprint } from "@/lib/dm/board-reach";
-import { planAreaFx, type AreaTarget, type FxEvent, type FxShape } from "@/lib/battlemap/fx-plan";
+import { planAreaFx, planSpellFx, type AreaTarget, type FxEvent, type FxShape } from "@/lib/battlemap/fx-plan";
 import type { AreaSight, ResolvedAreaFx } from "@/lib/battlemap/area-fx-view";
 import { buildPlayerMapView, getActiveBattleMap } from "@/lib/battlemap/view";
 import { capsFor, listMembers, type Campaign } from "@/lib/db/campaigns";
-import { publishFx } from "@/lib/dm/fx";
+import { publishFx, soundOffBoard } from "@/lib/dm/fx";
 import type { XY } from "@/lib/battlemap/types";
 
 type CapturedArea = {
@@ -138,7 +138,10 @@ export function publishResolvedAreaFx(
   halfOnSave: boolean,
   damageType?: string,
 ) {
-  if (!captured) return;
+  if (!captured) {
+    if (results.length) soundOffBoard(campaignId, (nowhere) => planSpellFx({ to: nowhere, resolution: "save", saved: false, halfOnSave, ...(damageType ? { damageType } : {}) }));
+    return;
+  }
   const targets: AreaTarget[] = captured.targets.flatMap(({ index, at, tokenId }) => {
     const row = results[index];
     if (!row || typeof row.success !== "boolean") return [];

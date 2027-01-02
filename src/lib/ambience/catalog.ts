@@ -730,9 +730,8 @@ const STINGS: AmbienceCue[] = [
 ];
 
 // Creature voices, movement and encounter cues. Apart from the rest because
-// the GM's tool does not list them (ambience-tools.ts): a fight hands the
-// storyteller the ones its creatures call for, and sixty-four more ids in
-// every call took a 48K local model's window below what the game needs.
+// a fight hands the storyteller the ones its creatures call for, by id
+// (encounter-spawn.ts arrivalSounds).
 const CREATURE_STINGS: AmbienceCue[] = [
   // The guns are here too: an attack plays its own (battlemap/fx-plan.ts).
   sound("sting", "gunshot", "Gunshot", "hit_ranged", "A single shot and its echo.", 0.55),
@@ -825,21 +824,6 @@ export function cueIds(layer: AmbienceLayer): string[] {
   return cuesForLayer(layer).map((cue) => cue.id);
 }
 
-// A weapon's own sounds and the next turn's chime, which play by themselves
-// (battlemap/fx-plan.ts, SessionView.tsx): offered as well, they were heard
-// twice. The second line is the host's panel's alone, because every id listed
-// costs a local model's window room.
-const NOT_LISTED = new Set([
-  "hit_melee", "hit_ranged", "hit_crit", "swing_miss", "turn",
-  "cannon", "toast", "drink", "quill", "dig", "horse_gallop", "anvil", "applause",
-]);
-
-// The one-shots a storyteller picks from at any moment, without the creature
-// cues a fight suggests by name.
-export function sceneStingIds(): string[] {
-  return STINGS.map((cue) => cue.id).filter((id) => !NOT_LISTED.has(id));
-}
-
 // `{ value, label }` options for a console select. The empty option is the
 // caller's business: silence means different things per layer.
 export function cueOptions(layer: AmbienceLayer): Array<{ value: string; label: string }> {
@@ -865,18 +849,6 @@ export function bedUnderMusic(tune: boolean, musicId: string | null): number {
 
 export function sceneIds(): string[] {
   return cueIds("bed").filter((id) => !NOT_PLACES.has(id));
-}
-
-// The ground a fight may name for its map, when it is not the place's own.
-// These are left out: a party walks into one first (move_party has them all),
-// the map follows the place they stand in, and a second full list cost a 48K
-// window its room.
-const WALKED_INTO = new Set([
-  "neon_city", "engine_room", "starship", "workshop", "kitchen", "train_car", "stable", "wasteland", "arena", "alchemy_lab",
-]);
-
-export function fightSceneIds(): string[] {
-  return sceneIds().filter((id) => !WALKED_INTO.has(id));
 }
 
 export function sceneOptions(): Array<{ value: string; label: string }> {

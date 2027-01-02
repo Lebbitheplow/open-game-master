@@ -53,7 +53,7 @@ import { jobSwing } from "@/lib/dm/job-swing";
 import { alternativeBlow, attackNamed, enemyAttackProfile, pastRangedLimit, plannedSwings, swingMode, type EnemyAttackProfile } from "@/lib/dm/enemy-profile";
 import { critDamageExpression } from "@/lib/dm/encounter-logic";
 import { thrownWeaponUse } from "@/lib/dm/ally-thrown";
-import { publishFx, tokenPosition } from "@/lib/dm/fx";
+import { publishFx, soundOffBoard, tokenPosition } from "@/lib/dm/fx";
 import { hasTrait } from "@/lib/dm/monster-abilities";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { noneNamed, type ToolResult } from "@/lib/dm/tool-errors";
@@ -262,6 +262,8 @@ export function enemyStrikesEnemy(
     const crit = natCrit || (hit && odds.autoCrit);
     if (attackerPos && targetPos && !attackerPos.hidden) {
       publishFx(campaign.id, planAttackFx({ from: attackerPos.at, to: targetPos.at, fromTokenId: attackerPos.tokenId, toTokenId: targetPos.tokenId, hit, crit, ranged: mode.ranged, sound: weaponSound({ ranged: mode.ranged, names: [attack.name] }), damageType: attack.type, visibility: hitRoll.visibility }));
+    } else {
+      soundOffBoard(campaign.id, (nowhere) => planAttackFx({ from: nowhere, to: nowhere, hit, crit, ranged: mode.ranged, sound: weaponSound({ ranged: mode.ranged, names: [attack.name] }), damageType: attack.type, visibility: hitRoll.visibility }));
     }
     if (!hit) {
       swings.push({ attack: attack.name, rolled: toHit.total, hit: false, ...(toHit.crit === "nat1" ? { fumble: true } : {}), ...(parry ? { reaction: parry.note } : {}) });

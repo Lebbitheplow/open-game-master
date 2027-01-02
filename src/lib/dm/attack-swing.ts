@@ -33,7 +33,7 @@ import { spendCombatDie } from "@/lib/dm/ar-wbf-bard-dice";
 import { breakConcentration } from "@/lib/dm/concentration";
 import { critDamageExpression } from "@/lib/dm/encounter-logic";
 import { tryParry } from "@/lib/dm/enemy-reactions";
-import { tokenPosition } from "@/lib/dm/fx";
+import { soundOffBoard, tokenPosition } from "@/lib/dm/fx";
 import { captureDirectFx, publishDirectFx } from "@/lib/dm/resolved-area-fx";
 import { gearHitWithoutDamage } from "@/lib/dm/gear-weapon-hit";
 import { claimHitRiders } from "@/lib/dm/pc-attack-damage";
@@ -556,6 +556,7 @@ export function emitAttackFx(
   record?: AttackRecord,
 ) {
   if (!stage) {
+    soundOffBoard(campaign.id, (nowhere) => planAttackFx({ from: nowhere, to: nowhere, ...outcome }));
     return;
   }
   // Damage to an enemy is a DM secret; the client strips the number for seats

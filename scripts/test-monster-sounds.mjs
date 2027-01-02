@@ -32,12 +32,11 @@ try {
   assert.ok(world.enemies().some((enemy) => enemy.slug === "guard" && enemy.conditions.includes("hidden")));
   assert.deepEqual(added.optionalStings, [{ name: "Skeleton", movement: "bones_rattle" }]);
 
-  // A suggested cue is no part of the tool's own list, which every call pays
-  // for, so the list says where else one comes from and the tool plays it.
+  // A suggested cue's own id plays, and the tool says that it may be sent: what
+  // is heard is otherwise asked for in words (test-sting-words.mjs).
   const sting = ambienceTools.find((tool) => tool.function.name === "play_sting").function.parameters.properties.cue;
   assert.equal(sting.enum, undefined, "an enum would keep a strict backend from sending a suggested cue");
   assert.match(sting.description, /optionalStings/);
-  assert.match(sting.description, /\bthunder\b/);
   assert.doesNotMatch(sting.description, /paws_running/);
   assert.equal(handlePlaySting(campaign, JSON.stringify({ cue: "paws_running" })).ok, true);
   assert.equal(handlePlaySting(campaign, JSON.stringify({ cue: "dungeon" })).retry, true);

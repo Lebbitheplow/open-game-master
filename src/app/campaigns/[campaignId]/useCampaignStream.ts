@@ -1,5 +1,6 @@
 "use client";
 
+import { withSting, type Sting } from "@/lib/ambience/sting-queue-logic";
 import type { ThrownRoll } from "@/lib/dm/after-roll-logic";
 import type { WatchPower } from "@/lib/dm/after-roll-table";
 import type { WatchSay } from "@/lib/dm/watch-line";
@@ -383,7 +384,7 @@ export type CampaignState = {
   // The last one-shot sting. Ephemeral by nature, like a map ping: a sting
   // is only true while it is happening, so it is never replayed and the
   // player hook drops it once it has sounded.
-  ambienceSting: { cue: string; at: number } | null;
+  ambienceStings: Sting[];
   // Effects the board has yet to play, newest last. Ephemeral like a ping:
   // planned on the server from a resolved outcome (src/lib/battlemap/
   // fx-plan.ts), never replayed, dropped by the renderer once played.
@@ -549,7 +550,7 @@ const initialState: CampaignState = {
   battleMap: null,
   mapPing: null,
   ambience: EMPTY_AMBIENCE,
-  ambienceSting: null,
+  ambienceStings: [],
   fx: [],
   scene: null,
   titleCard: null,
@@ -694,7 +695,7 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
     case "mapPing":
       return { ...state, mapPing: action.ping };
     case "sting":
-      return { ...state, ambienceSting: { cue: action.cue, at: Date.now() } };
+      return { ...state, ambienceStings: withSting(state.ambienceStings, { cue: action.cue, at: Date.now(), own: true }) };
     case "fxPlayed": {
       const played = new Set(action.ids);
       return { ...state, fx: state.fx.filter((entry) => !played.has(entry.id)) };
@@ -869,10 +870,10 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
           next.ambience = payload.ambience as AmbienceState;
           return next;
         case "ambience_sting":
-          next.ambienceSting = {
+          next.ambienceStings = withSting(state.ambienceStings, {
             cue: String(payload.cue ?? ""),
             at: Number(payload.at ?? Date.now()),
-          };
+          });
           return next;
         case "fx": {
           const raw = payload as unknown as FxEvent;
@@ -886,7 +887,7 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
           // no longer a moment, so it is dropped rather than replayed late.
           next.fx = [...state.fx.slice(-11), fx];
           if (fx.sting) {
-            next.ambienceSting = { cue: fx.sting, at: fx.at };
+            next.ambienceStings = withSting(state.ambienceStings, { cue: fx.sting, at: fx.at });
           }
           return next;
         }
@@ -903,7 +904,7 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
             next.titleCard = card;
           }
           if (card.sting) {
-            next.ambienceSting = { cue: card.sting, at: card.at };
+            next.ambienceStings = withSting(state.ambienceStings, { cue: card.sting, at: card.at });
           }
           return next;
         }

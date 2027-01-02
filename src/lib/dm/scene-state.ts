@@ -3,6 +3,7 @@
 // lands in the log; camera moves are ephemeral because "look here" is only
 // true while somebody is saying it (like a map ping).
 import { publishEphemeral, publishPersisted } from "@/lib/events";
+import { noteSound } from "@/lib/dm/table-sounds";
 import type { CameraEvent, HandoutShown, SceneState, TitleCard } from "@/lib/scene/state";
 
 export function publishSceneState(campaignId: string, scene: SceneState) {
@@ -24,6 +25,9 @@ export function publishTitleCard(
     ...(card.sting ? { sting: card.sting } : {}),
     at: Date.now(),
   };
+  if (full.sting) {
+    noteSound(campaignId, full.sting);
+  }
   publishPersisted(campaignId, "title_card", full);
   return full;
 }

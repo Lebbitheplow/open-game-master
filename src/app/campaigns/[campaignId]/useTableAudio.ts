@@ -16,7 +16,7 @@ export function useTableAudio(state: CampaignState) {
   const narration = useNarrationAudio(state.tableBreak !== null);
   const ambience = useAmbienceAudio(
     state.ambience,
-    state.ambienceSting,
+    state.ambienceStings,
     Boolean(state.campaign?.gameSettings?.ambienceEnabled),
     state.scare?.sting ?? "",
     { campaignId: state.campaign?.id ?? "", steers: state.caps.steersStory },

@@ -74,7 +74,7 @@ import { hateAuraDamage } from "@/lib/dm/divine-auras";
 import { preferredSwing } from "@/lib/dm/preferred-attack";
 import { jobSwing } from "@/lib/dm/job-swing";
 import { alternativeBlow, attackNamed, charmedBy, enemyAttackProfile, pastRangedLimit, plannedSwings, swingMode, type EnemyAttackProfile } from "@/lib/dm/enemy-profile";
-import { publishFx, tokenPosition } from "@/lib/dm/fx";
+import { publishFx, soundOffBoard, tokenPosition } from "@/lib/dm/fx";
 import { hasTrait, multiattackAbilities } from "@/lib/dm/monster-abilities";
 import { creatureTraitOdds, enemySwingOdds, hasFeatureNamed } from "@/lib/dm/enemy-swing-odds";
 import { creatureClaim } from "@/lib/dm/first-strike";
@@ -1040,6 +1040,8 @@ function attackRoutine(
             visibility: hitRoll.visibility,
           }),
         );
+      } else {
+        soundOffBoard(campaign.id, (nowhere) => planAttackFx({ from: nowhere, to: nowhere, hit: false, crit: false, fumble: hitOutcome.crit === "nat1", ranged, sound: weaponSound({ ranged, names: [attack.name] }), damageType: attack.type, visibility: hitRoll.visibility }));
       }
       return;
     }
@@ -1242,6 +1244,8 @@ function attackRoutine(
           visibility: hitRoll.visibility,
         }),
       );
+    } else {
+      soundOffBoard(campaign.id, (nowhere) => planAttackFx({ from: nowhere, to: nowhere, hit: true, crit, ranged, sound: weaponSound({ ranged, names: [attack.name] }), damageType: attack.type, visibility: hitRoll.visibility }));
     }
     if (typeof applied.hp === "string") {
       targetHp = applied.hp;

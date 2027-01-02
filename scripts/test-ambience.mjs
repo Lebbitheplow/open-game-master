@@ -9,7 +9,7 @@ import { AMBIENCE_PROMPTS } from "./lib/ambience-prompts.mjs";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { AMBIENCE_CUES, BED_CUES, MUSIC_CUES, STING_CUES, bedUnderMusic, cueById, cueIds, cueOptions, fightSceneIds, sceneIds } =
+const { AMBIENCE_CUES, BED_CUES, MUSIC_CUES, STING_CUES, bedUnderMusic, cueById, cueIds, cueOptions, sceneIds } =
   await import("../src/lib/ambience/catalog.ts");
 const {
   EMPTY_AMBIENCE,
@@ -497,17 +497,6 @@ test("every cue's tile in the Sound panel has a picture", () => {
   assert.deepEqual(missing.map((cue) => cue.id), []);
 });
 
-test("a fight's map names no room a party walks into first, and every one is a place to walk into", () => {
-  const places = new Set(sceneIds());
-  const grounds = fightSceneIds();
-  assert.ok(grounds.every((id) => places.has(id)));
-  for (const id of ["starship", "kitchen", "arena"]) {
-    assert.ok(places.has(id), id);
-    assert.ok(!grounds.includes(id), id);
-  }
-  for (const id of ["dungeon", "forest", "arcane"]) assert.ok(grounds.includes(id), id);
-});
-
 test("a server with an older pack hears the arrow for a gun", () => {
   const { player, fake } = makePlayer();
   player.setUnlocked(true);
@@ -516,6 +505,31 @@ test("a server with an older pack hears the arrow for a gun", () => {
   player.sting("gunshot", 5);
   assert.equal(fake.made.at(-1).src, "arrow.opus");
 });
+
+// The apps fetch a sound before they start it. A healing potion is two sounds
+// close together, and the second took the first one's element while it loaded.
+await (async () => {
+  const landings = [];
+  const made = [];
+  const create = (src) => {
+    const audio = { src, paused: true, ended: false, volume: 1, pause() {}, play: () => new Promise((resolve) => landings.push(() => resolve((audio.paused = false)))) };
+    made.push(audio);
+    return audio;
+  };
+  const player = new AmbiencePlayer({ create, release: () => {}, now: () => 0 });
+  player.setUnlocked(true);
+  player.setTracks({ drink: ["drink.opus"], heal: ["heal.opus"], coin: ["coin.opus"] });
+  player.sting("drink");
+  player.sting("heal");
+  assert.deepEqual(made.map((audio) => audio.src), ["drink.opus", "heal.opus"]);
+  // Heard out, each element is free again and no more are made.
+  landings.forEach((land) => land());
+  await flush();
+  made.forEach((audio) => (audio.ended = true));
+  player.sting("coin");
+  assert.deepEqual(made.map((audio) => audio.src), ["coin.opus", "heal.opus"]);
+  passed += 1;
+})();
 
 // The neon city has a street in the rain and two pieces of music.
 test("a shipped recording marked as music counts as a tune, and its neighbours do not", () => {

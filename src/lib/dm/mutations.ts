@@ -128,7 +128,7 @@ import {
 import { dicedParts, featureUsed } from "@/lib/roll-parts";
 import { resourceTools } from "@/lib/dm/resource-tool-defs";
 import { applyDamageTool, clearConditionTool, setConditionTool } from "@/lib/dm/merged-tool-defs";
-import { searchSpells, spellFactsFor, spellNameMatches, spellSchoolFor } from "@/lib/content";
+import { searchSpells, spellFactsFor, spellMechanicsFor, spellNameMatches, spellSchoolFor } from "@/lib/content";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { featFactsFor } from "@/lib/characters/catalog";
 import { withGifts } from "@/lib/characters/extra-feats";
@@ -137,7 +137,9 @@ import { suggestedSpellCount } from "@/lib/content/mechanics";
 import { abilityMod } from "@/lib/srd";
 import { spellRulesClassFor } from "@/lib/classes";
 import { planHealFx } from "@/lib/battlemap/fx-plan";
-import { publishFx, tokenPosition } from "@/lib/dm/fx";
+import { publishFx, soundOffBoard, tokenPosition } from "@/lib/dm/fx";
+import { playMoment } from "@/lib/dm/table-sounds";
+import { castSound, usedSound } from "@/lib/ambience/moment-sounds-logic";
 import { checklistClassSpell, isCantripName, spellsAgainstLimit } from "@/lib/srd/spell-lists";
 import { goesInRitualBook, writeRitual } from "@/lib/dm/ritual-copy";
 import { arcanumSplit, casterViewsOf, countingScores, mysticArcanumLevels, spellCapOf, spellbookOf, withCasterViews } from "@/lib/srd/spell-prep";
@@ -1266,6 +1268,8 @@ function dmMutation(
             campaign.id,
             planHealFx({ to: pos.at, toTokenId: pos.tokenId, amount: restored }),
           );
+        } else if (restored > 0) {
+          soundOffBoard(campaign.id, (nowhere) => planHealFx({ to: nowhere, amount: restored }));
         }
       }
       // Any healing ends the dying state.
@@ -1335,6 +1339,9 @@ function dmMutation(
         { gold: change.purse.gold, copper: change.purse.copper },
       );
       publishSheet(campaign, sheet.id);
+      if (change.applied) {
+        playMoment(campaign, "coin");
+      }
       return {
         result: {
           ok: true,
@@ -1571,6 +1578,7 @@ function dmMutation(
       }
       patchSheet(sheet.id, outcome.patch);
       Object.assign(outcome.result, objectCharge.commit());
+      playMoment(campaign, usedSound(findCarriedItem(sheet.equipment, itemName)));
       // What the potion or scroll does, applied by the engine.
       const used = String(outcome.result.used ?? itemName);
       Object.assign(outcome.result, applyConsumable(campaign, turnId, sheet, target, sheet.equipment.find((item) => item.name === used) ?? { name: used }) ?? {});
@@ -1653,6 +1661,7 @@ function dmMutation(
         outcome.patch,
       );
       publishSheet(campaign, sheet.id);
+      playMoment(campaign, "coin");
       if (outcome.event) {
         insertCharacterEvent({
           libraryCharacterId: sheet.libraryCharacterId,
@@ -2204,6 +2213,11 @@ function dmMutation(
             publish: () => publishSheet(campaign, sheet.id),
           },
         );
+      // Heard as it is cast; what strikes or heals is heard where it lands.
+      if (spell && typeof cast.error !== "string" && !cast.casting && !args.dryRun && ["slot", "buff", "reaction"].includes(args.via ?? "slot")) {
+        const named = spellMechanicsFor({ spell, userIds: spellAuthorsFor(campaign) });
+        playMoment(campaign, castSound(spellFactsFor(spell, spellAuthorsFor(campaign))?.runsAs ?? named?.name ?? spell, named?.mech ?? null, Boolean(getActiveEncounter(campaign.id))));
+      }
       if (story && typeof cast.error !== "string" && !cast.casting) {
         // What the tables leave to the GM is said again only while nothing is rolled.
         const { manual, ...paid } = cast;

@@ -21,7 +21,6 @@ const {
   redactFx,
 } = await import("../src/lib/battlemap/fx-plan.ts");
 const { weaponSound } = await import("../src/lib/battlemap/blow-sound-logic.ts");
-const { sceneStingIds } = await import("../src/lib/ambience/catalog.ts");
 const { damageTone, DAMAGE_PALETTE } = await import("../src/lib/battlemap/damage-palette.ts");
 const { STING_CUES } = await import("../src/lib/ambience/catalog.ts");
 const { tableFx } = await import("../src/lib/battlemap/tv-projection.ts");
@@ -92,21 +91,14 @@ test("a gun goes off, an energy weapon discharges, and an attack spell sounds of
   for (const id of ["gunshot", "energy_shot"]) assert.ok(stingIds.has(id), id);
 });
 
-// Every id listed for the storyteller costs a local model window room, and
-// these would be heard twice. A spell outside a fight plays nothing by itself,
-// so its sounds stay on the list.
-test("the storyteller is offered a spell's sounds, and not the ones a weapon plays by itself", () => {
-  const offered = new Set(sceneStingIds());
-  const blow = { from: A, to: B, crit: false };
-  const weapon = [
-    planAttackFx({ ...blow, hit: true, ranged: false }),
-    planAttackFx({ ...blow, hit: true, ranged: true }),
-    planAttackFx({ ...blow, hit: false, ranged: false }),
-    planAttackFx({ ...blow, hit: true, crit: true, ranged: false }),
-  ].map((plan) => plan.sting);
-  assert.equal(new Set(weapon).size, 4);
-  assert.deepEqual(weapon.filter((id) => offered.has(id)), []);
-  for (const id of ["spell_fire", "spell_cold", "spell_acid", "magic_cast", "heal", "death", "teleport"]) assert.ok(offered.has(id), id);
+// A dart from a wall was heard as magic.
+test("a trap's points, blades and blows are not heard as a spell; its fire is fire", () => {
+  const sting = (damageType, hazard = true) => planSpellFx({ to: B, resolution: "save", saved: false, halfOnSave: true, damageType, hazard }).sting;
+  assert.equal(sting("piercing"), "hit_ranged");
+  assert.equal(sting("slashing"), "hit_melee");
+  assert.equal(sting("bludgeoning"), "heavy_impact");
+  assert.equal(sting("fire"), "spell_fire");
+  assert.equal(sting("piercing", false), "magic_cast", "a spell's spikes are a spell's");
 });
 
 test("a weapon is a gun by its row or its name, and a bow never is", () => {

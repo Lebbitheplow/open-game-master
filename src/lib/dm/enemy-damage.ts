@@ -57,7 +57,7 @@ import { settleFullThrottle } from "@/lib/dm/genre-b-steampunk-ends";
 import { applyDmMutation } from "@/lib/dm/mutations";
 import { publishBattleMapUpdate } from "@/lib/dm/map-tools";
 import { planDeathFx } from "@/lib/battlemap/fx-plan";
-import { publishFx, tokenPosition } from "@/lib/dm/fx";
+import { publishFx, soundOffBoard, tokenPosition } from "@/lib/dm/fx";
 import { dismissGuestCompanions } from "@/lib/dm/companion-tools";
 import { turncoatsAfterTheFight } from "@/lib/dm/departure";
 import { followCombatAmbience } from "@/lib/dm/ambience-tools";
@@ -863,6 +863,8 @@ export function applyEnemyDamage(
       }
       removeTokenByRef(map.id, enemy.id);
       publishBattleMapUpdate(campaign.id);
+    } else {
+      soundOffBoard(campaign.id, (nowhere) => planDeathFx({ to: nowhere, name: updated.displayName }));
     }
     Object.assign(base, options?.holdVictory ? {} : autoEndOnVictory(campaign, turn, encounter, sheets, sheetsById));
   }

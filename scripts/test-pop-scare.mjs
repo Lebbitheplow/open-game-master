@@ -220,14 +220,14 @@ try {
 
   // ---- a Game Master model's scare: a picture and a startling sting ----
   campaign = set({}, { ambienceEnabled: true, safety: { ...campaign.gameSettings.safety, boundaries: "standard" } });
-  const aiTurn = (id, imageArgs) => ({ id, actor: "ai", imageArgs });
+  const aiTurn = (id, imageArgs) => ({ id, actor: "ai", createdAt: new Date().toISOString(), imageArgs });
   const stings = () => seen.filter((event) => event.type === "ambience_sting");
   {
     // The picture held on the turn, the scream sent with it: the scream is
     // the scare's, and plays when the picture lands, not now.
     seen.length = 0;
     const turn = aiTurn("t-model", { prompt: "a face at the glass" });
-    const played = handlePlaySting(campaign, JSON.stringify({ cue: "scream" }), (cueId) => takeStartleSting(campaign, turn, cueId));
+    const played = handlePlaySting(campaign, JSON.stringify({ cue: "scream" }), turn, (cueId) => takeStartleSting(campaign, turn, cueId));
     assert.deepEqual(played, { ok: true, played: "Scream" }, "the model hears it played, as any sting");
     assert.equal(stings().length, 0, "not now: with the picture");
     assert.deepEqual(turn.imageArgs, { prompt: "a face at the glass", scare: true, sting: "scream" });

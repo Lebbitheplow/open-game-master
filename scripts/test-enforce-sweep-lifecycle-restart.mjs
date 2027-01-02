@@ -70,6 +70,7 @@ const REGISTRY = {
   "arc.ts:schemaFailed": { kind: PLUMBING, what: "the storytellers that failed a planner call sent with a reply schema: empty, the next plan is asked with one once more and falls back the same way" },
   "arc.ts:unanswered": { kind: PLUMBING, what: "one planning pass's scratch: whether its last call was answered at all, read by the failure note that follows it" },
   "arc-planning.ts:__odmArcPlanningFailures": { kind: PLUMBING, what: "the notice that a story plan could not be written: empty, the next chapter close plans again and says so again if it fails" },
+  "table-sounds.ts:__odmSoundsHeard": { kind: PLUMBING, what: "the sounds a table heard in the last quarter of an hour: empty, one may be heard a second time" },
   "call-tracker.ts:__odmUtilityCalls": { kind: PLUMBING, what: "model calls in flight" },
   "cast.ts:__odmCastSent": { kind: PLUMBING, what: "digests of the cast last sent: empty, the next write sends it again" },
   "cast.ts:__odmCastPending": { kind: PLUMBING, what: "a send already queued this tick" },

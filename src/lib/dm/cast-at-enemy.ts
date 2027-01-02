@@ -59,7 +59,7 @@ import { resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
 import { normalizeAbility } from "@/lib/dm/arg-coerce";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { planSpellFx } from "@/lib/battlemap/fx-plan";
-import { tokenPosition } from "@/lib/dm/fx";
+import { soundOffBoard, tokenPosition } from "@/lib/dm/fx";
 import { captureDirectFx, publishDirectFx } from "@/lib/dm/resolved-area-fx";
 import { rollEnemySave, settleFailedSave } from "@/lib/dm/forced-save";
 import { charmedBy } from "@/lib/dm/enemy-profile";
@@ -722,6 +722,8 @@ export function handleCastAtEnemy(
         }),
         direct,
       );
+    } else if (!stage) {
+      soundOffBoard(campaign.id, (nowhere) => planSpellFx({ to: nowhere, resolution: autoHit ? "auto" : "save", saved, halfOnSave, ...(damageType ? { damageType } : {}) }));
     }
   }
 

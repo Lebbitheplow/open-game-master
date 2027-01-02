@@ -403,7 +403,7 @@ function engineCall(
     case "set_ambience":
       return handleSetAmbience(campaign, rawArguments);
     case "play_sting":
-      return handlePlaySting(campaign, rawArguments, (cueId) => takeStartleSting(campaign, turn, cueId));
+      return handlePlaySting(campaign, rawArguments, turn, (cueId) => takeStartleSting(campaign, turn, cueId));
     case "mount_up":
       return handleMountUp(campaign, rawArguments, sheets, sheetsById, turn);
     case "dismount":
