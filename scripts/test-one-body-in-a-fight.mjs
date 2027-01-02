@@ -139,6 +139,31 @@ await test("two different people of one first name both take the field", async (
 
 const start = (world, enemies) => world.invoke("start_encounter", { enemies });
 
+await test("nor is one of the party fielded as a foe by a first name alone", async () => {
+  const { world, recruit } = await table({ npc: false });
+  assert.ok((await recruit("Corwin Hale", "party")).ok);
+  assert.ok((await recruit("Captain Osmund Vray")).ok);
+  world.addHero({ name: "Durgan Ironvale", level: 3 });
+  for (const [name, whole] of [["Corwin", "Corwin Hale"], ["durgan", "Durgan Ironvale"], ["Osmund", "Captain Osmund Vray"]]) {
+    const opened = await start(world, [{ monster: "wolf" }, { monster: "guard", name }]);
+    assert.ok((opened.error ?? "").startsWith(whole), `${name}: ${opened.error}`);
+    assert.equal(world.encounter(), null);
+  }
+  const opened = await start(world, [{ monster: "wolf" }, { monster: "guard", name: "Captain" }, { monster: "guard", name: "Corwin Marsh" }, { monster: "guard", name: "Hale" }, { monster: "bandit", name: "Durgan", count: 2 }]);
+  assert.ok(opened.ok, `a title, a whole name of their own, a family name and a group are nobody of the party: ${opened.error}`);
+  const added = await world.invoke("add_enemies", { enemies: [{ monster: "guard", name: "Corwin" }] });
+  assert.equal(added.ok, false, "nor as the fight goes on");
+});
+
+await test("someone the Cast knows by that first name alone is a person of their own", async () => {
+  const { world, recruit, bodies } = await table({ npc: false });
+  assert.ok((await recruit("Corwin Hale")).ok);
+  upsertNpc({ campaignId: world.campaignId, name: "Corwin", attitude: "hostile" });
+  const opened = await start(world, [{ monster: "guard", name: "Corwin" }]);
+  assert.ok(opened.ok, opened.error);
+  assert.deepEqual(bodies("Corwin").tokens.sort(), ["enemy", "pc"]);
+});
+
 await test("he is found under the other ways a roster can name him: as the monster, and as the row he fought on before", async () => {
   const { world, recruit, wolvesDie } = await table({ withParty: false });
   await world.beginFight([{ monster: "wolf" }, { monster: "guard", name: NAME }]);

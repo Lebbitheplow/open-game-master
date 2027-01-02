@@ -76,7 +76,11 @@ const ROWS = [
   ["opensRight", "… opened as told, all of it"],
   ["distance", "… wrong distance to the nearest enemy"],
   ["farther", "… a hero who hangs back stood with the rest, or one who does not sent back"],
+  ["foesFarther", "… a second group of enemies missed or made up (--reader)"],
+  ["alone", "… somebody away from the party stood beside it, or the other way (--reader)"],
   ["unseen", "… wrong heroes counted as unnoticed"],
+  ["noticed", "… a hidden hero counted as noticed, or one who came out as still hidden (--reader)"],
+  ["told", "… more or fewer enemies counted than the story has (--reader)"],
   ["ambush", "… enemies' ambush missed or made up"],
   ["ground", "… a roof where the story has the sky, or the other way"],
   ["refused", "start_encounter calls refused"],
@@ -151,9 +155,11 @@ const { allocateSeq, createCampaign, getCampaignById, setCampaignStatus, updateS
 const { createSheet } = await import(at("src/lib/db/sheets.ts"));
 const { createSheetSchema } = await import(at("src/lib/schemas/sheet.ts"));
 const { insertCampaignMessage, listRecentMessages } = await import(at("src/lib/db/messages.ts"));
+const { listNpcs, upsertNpc } = await import(at("src/lib/db/npcs.ts"));
+const { handleNpcState } = await import(at("src/lib/dm/npc-state-tools.ts"));
 const { setLocationLinks, upsertCurrentLocation } = await import(at("src/lib/db/locations.ts"));
 const { getBattleMapForEncounter, listTokens } = await import(at("src/lib/db/battle-maps.ts"));
-const { listRecentRolls } = await import(at("src/lib/db/rolls.ts"));
+const { insertRoll, listRecentRolls } = await import(at("src/lib/db/rolls.ts"));
 const { rollSkill } = await import(at("src/lib/roll-parts.ts"));
 const { sceneTheme, tilesBetweenSides } = await import(at("src/lib/battlemap/generate.ts"));
 const { getActiveEncounter } = await import(at("src/lib/db/encounters.ts"));
@@ -261,7 +267,21 @@ function seat(entry) {
   }));
   const here = upsertCurrentLocation({ campaignId: campaign.id, name: entry.place });
   if (entry.bed) setLocationLinks(here.id, { ambience: { bed: entry.bed, music: "" } });
-  for (const [who, content] of entry.story) {
+  for (const name of entry.npcs ?? []) {
+    upsertNpc({ campaignId: campaign.id, name, attitude: "friendly" });
+    handleNpcState(getCampaignById(campaign.id), JSON.stringify({ name, withParty: true }));
+  }
+  // Whoever lies hidden has rolled for it, as at a table, just before the last
+  // thing the GM told; so has one who has come out since (the opening's `crept`).
+  const lastTold = entry.story.findLastIndex(([who]) => who === "GM");
+  const crept = args.reader && entry.opens ? [...new Set([...(entry.opens.unseen ?? []), ...(entry.opens.crept ?? [])])].filter((name) => heroes[name]) : [];
+  for (const [index, [who, content]] of entry.story.entries()) {
+    if (index === lastTold) {
+      for (const name of crept) {
+        insertRoll({ campaignId: campaign.id, characterId: heroes[name].sheet.id, requestedBy: "dm", kind: "skill_check", detail: "Stealth check", parts: { used: { kind: "skill", key: "stealth" } }, result: { expression: "1d20+5", advantage: "none", total: 19, dice: [14], rolls: [14], modifier: 5 } });
+      }
+      if (crept.length) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5);
+    }
     const hero = heroes[who];
     insertCampaignMessage({ campaignId: campaign.id, seq: allocateSeq(campaign.id), authorType: hero ? "player" : "dm", userId: hero?.user.id ?? null, characterId: hero?.sheet.id ?? null, content, ...(hero ? {} : { speech: [] }) });
   }
@@ -341,11 +361,19 @@ async function askOnly(entry) {
   const call = { enemies: [{ monster: "bandit", count: 2 }], summary: "Bandits attack" };
   const placed = JSON.parse(await placing.placeFighters(getCampaignById(campaignId), { id: "score", actor: "ai", conversation: [] }, "start_encounter", JSON.stringify(call)));
   const got = Object.fromEntries(Object.entries(heroes).map(([name, hero]) => [name, placed.absent?.includes(hero.sheet.id) ? "cut_off" : placed.behindDoor?.includes(hero.sheet.id) ? "door" : "here"]));
-  const named = (id) => Object.entries(heroes).find(([, hero]) => hero.sheet.id === id)?.[0];
+  const cast = listNpcs(campaignId);
+  const named = (id) => Object.entries(heroes).find(([, hero]) => hero.sheet.id === id)?.[0] ?? cast.find((npc) => npc.id === id)?.name;
   const opens = {
     feet: placed.distanceFeet ?? 0,
     farther: Object.fromEntries((placed.farther ?? []).map((each) => [named(each.who), each.feet])),
+    // A build that does not ask leaves it out, and is told 0.
+    foesFarther: Math.max(0, ...(placed.foesFarther ?? []).map((each) => each.feet)),
+    alone: (placed.onTheirOwn ?? []).map((each) => named(each.who)),
     unseen: (placed.unseen ?? []).map(named),
+    // Only a build that asks who was noticed is scored on it.
+    ...(placed.noticed ? { noticed: placed.noticed.map(named) } : {}),
+    told: (placed.foeGroups ?? []).reduce((total, group) => total + group.count, 0),
+    groups: placed.foeGroups,
     sprungOn: placed.ambush === "enemies",
     light: placed.foeLight ?? "",
     size: placed.room ?? "",
@@ -426,7 +454,7 @@ const summary = {
   wrongKind: sum("wrongKind"),
   opens: toldOf.length,
   opensRight: toldOf.filter((each) => each.got && !each.faults.length).length,
-  ...Object.fromEntries(["distance", "farther", "unseen", "ambush", "ground"].map((kind) => [kind, faulty(kind)])),
+  ...Object.fromEntries(["distance", "farther", "foesFarther", "alone", "unseen", "noticed", "told", "ambush", "ground"].map((kind) => [kind, faulty(kind)])),
   refused: sum("refused"),
   medianSeconds: median(seconds),
   worstSeconds: seconds.length ? Math.max(...seconds) : null,

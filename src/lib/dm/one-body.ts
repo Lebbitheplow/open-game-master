@@ -19,7 +19,7 @@ import { listNpcs } from "@/lib/db/npcs";
 import { listSheets } from "@/lib/db/sheets";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import type { ToolError } from "@/lib/dm/tool-errors";
-import { textKey } from "@/lib/language/text-logic";
+import { textKey, words } from "@/lib/language/text-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
 type Person = { id: string; name: string; aliases: string[] };
@@ -84,6 +84,17 @@ function setAgainstParty(sheet: CharacterSheet): boolean {
   return Boolean(departure?.turned || departure?.gone);
 }
 
+// Words that open a name without being anybody's own: "Captain" is no Captain
+// Hale in particular, and "Hale" is.
+const TITLES = new Set(["the", "old", "young", "sir", "dame", "lord", "lady", "master", "mistress", "captain", "sergeant", "commander", "brother", "sister", "father", "mother", "king", "queen", "prince", "princess", "baron", "baroness", "duke", "duchess", "count", "countess", "doctor", "guard"]);
+
+// What somebody of more names than one is called for short: "Corwin" for
+// Corwin Hale. Empty for one who has a single name.
+function calledShort(name: string): string {
+  const own = words(name).map(textKey);
+  return own.length > 1 ? (own.find((word) => !TITLES.has(word)) ?? "") : "";
+}
+
 type RosterEntry = { slug: string; name: string; npcId?: string; group?: number; sheetFoe?: unknown };
 
 // A roster that names as one of its creatures somebody a sheet already puts on
@@ -92,6 +103,12 @@ type RosterEntry = { slug: string; name: string; npcId?: string; group?: number;
 // row back from an earlier fight are all found. Refused before anything is
 // created; null when it names none. A group under a shared label is nobody in
 // particular.
+//
+// A first name alone counts too: "Durgan" among the enemies, beside the
+// party's own Durgan Ironvale, was a second one of him on the board, and both
+// read "Durgan" in the turn order (player report, discussion 1819). Somebody
+// the Cast has under that very name is another person who shares it, and two
+// who give their names in full are told apart.
 export function doubleInRoster(
   campaign: Campaign,
   outcome: { resolved: readonly RosterEntry[] } | { unknownMonster: string } | { unknownReturning: string } | { badMount: string },
@@ -112,7 +129,9 @@ export function doubleInRoster(
       continue;
     }
     const wanted = textKey(entry.name);
-    const found = standing.find((one) => textKey(one.name) === wanted) ?? byPerson.get(entry.npcId ?? personNamed(cast, entry.name)?.id ?? "");
+    const person = entry.npcId ?? personNamed(cast, entry.name)?.id;
+    const found =
+      standing.find((one) => textKey(one.name) === wanted) ?? (person ? byPerson.get(person) : standing.find((one) => wanted !== "" && calledShort(one.name) === wanted));
     if (found && !namedForKind(campaign, entry)) {
       return {
         error: `${found.told}, so a creature under their name would be a second one of them. Send the list again without it; somebody who only looks like them goes under a name that tells the two apart. Nobody was fielded.`,

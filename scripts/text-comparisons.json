@@ -2563,6 +2563,7 @@
     "lib/dm/tool-profiles.ts#str-eq": [["key",1,"tool names, tool group ids and schema keys"]],
     "lib/dm/tool-profiles.ts#str-list": [["key",2,"tool names, tool group ids and schema keys"],["key",2,"the argument names a table whose app places people is not offered (PLACEMENT_FIELDS)"]],
     "lib/dm/fight-placement-logic.ts#str-key": [["key",1,"the kind of country the app's own question names, to the scene it is drawn as"]],
+    "lib/dm/one-body.ts#str-list": [["english-extra",1,"English titles that open a name (Captain Hale), passed over to find the first name: a title missing here, or one in another language, costs the GM one more ask for a name that tells two people apart"]],
     "lib/dm/fight-placement-logic.ts#str-eq": [["key",17,"the values the app's own question names for how somebody is apart (door, cut_off, outside), how the enemies are lit (bright, dim, dark), how big the place is (small, large) and what a fight is on (indoors, underground, outdoors), the board themes, and the start_encounter arguments ambush and surprised"]],
     "lib/dm/tool-profiles.ts#str-key": [["key",1,"a schema's argument names against the fixed list a compact call to a table with no pet leaves off (COMPACT_PET_FIELDS)"],["key",1,"a schema's argument names in the fixed list the compact set leaves off a tool (COMPACT_OMITS: where an enemy steps down, issue 1091)"]],
     "lib/dm/tool-profiles.ts#toLowerCase": [["key",2,"tool group id (tool argument)"]],
