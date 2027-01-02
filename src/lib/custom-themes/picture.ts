@@ -101,7 +101,7 @@ export function paintedBox({ data, width, height }: Pixels): Box | null {
 export function crop(picture: Pixels, box: Box): Pixels {
   const data = new Uint8ClampedArray(box.width * box.height * 4);
   const run = Math.min(box.width, picture.width - box.left) * 4;
-  for (let y = 0; y < Math.min(box.height, picture.height - box.top); y += 1) {
+  for (let y = Math.max(0, -box.top); y < Math.min(box.height, picture.height - box.top); y += 1) {
     const start = ((y + box.top) * picture.width + box.left) * 4;
     data.set(picture.data.subarray(start, start + run), y * box.width * 4);
   }
@@ -157,20 +157,23 @@ export function prepareFrame(source: Pixels): PreparedPicture {
   return { picture: trimmed, frameSlice: Math.min(35, Math.max(8, Math.ceil((Math.max(rail, corner) + 0.01) * 100))) };
 }
 
-// The top-left corner piece, moved up into its corner so its arms meet the
+// A left corner piece, moved into its corner so its arms meet the
 // rails, on a square that keeps the rest of the picture clear.
-export function prepareCorner(source: Pixels): PreparedPicture {
+export function prepareCorner(source: Pixels, lower = false): PreparedPicture {
   const picture = cleared(source);
   if (!picture) return { problem: "background" };
   const box = paintedBox(picture);
   if (!box || box.width < 32 || box.height < 32) return { problem: "empty" };
-  const side = Math.max(picture.width - box.left, picture.height - box.top, box.width, box.height);
-  const square = crop(picture, { left: box.left, top: box.top, width: side, height: side });
-  // The lower right is over the page itself: the app's text is there.
+  const bottom = box.top + box.height;
+  const side = Math.max(picture.width - box.left, lower ? bottom : picture.height - box.top);
+  // A wide lower fitting needs transparent padding above it, never below.
+  const square = crop(picture, { left: box.left, top: lower ? bottom - side : box.top, width: side, height: side });
+  // The opposite corner sits over the page's text.
   let covered = 0;
   const from = Math.floor(side * 0.6);
   for (let y = from; y < side; y += 1) {
-    for (let x = from; x < side; x += 1) if (square.data[(y * side + x) * 4 + 3] > 64) covered += 1;
+    const row = lower ? side - 1 - y : y;
+    for (let x = from; x < side; x += 1) if (square.data[(row * side + x) * 4 + 3] > 64) covered += 1;
   }
   if (covered / (side - from) ** 2 > 0.05) return { problem: "corner" };
   return { picture: square };

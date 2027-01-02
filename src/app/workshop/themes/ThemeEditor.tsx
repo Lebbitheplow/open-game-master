@@ -21,6 +21,7 @@ import { readWrite } from "@/lib/load-state";
 import { useT } from "@/lib/locale";
 import { readAppearanceChoice, setThemePanelOpen, useThemePrefs, wearCustomTheme } from "@/lib/theme-mode";
 import { ui } from "@/lib/ui";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
 const ART_GUIDE = "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/custom-themes.md";
 
@@ -29,6 +30,7 @@ const ART_GUIDE = "https://github.com/Lebbitheplow/open-game-master/blob/main/do
 // itself, and nothing reaches a table until Save.
 export function ThemeEditor({ workshopId, theme, onBack, onSaved }: { workshopId: string; theme: EditorTheme; onBack: () => void; onSaved: (theme: EditorTheme) => void }) {
   const t = useT();
+  const lowerCorners = hostOffers(useCapabilities(), "customThemeLowerCorners");
   const { mode: pageMode } = useThemePrefs();
   const [name, setName] = useState(theme.name);
   const [definition, setDefinition] = useState<CustomThemeDefinition>(theme.definition);
@@ -121,6 +123,10 @@ export function ThemeEditor({ workshopId, theme, onBack, onSaved }: { workshopId
     { slot: "frame", name: t("Frame", { context: "workshop.themes.slot" }), hint: t("Runs around the table. A square frame with an empty middle, on flat green or see-through.") },
     { slot: "backdrop", name: t("Scene", { context: "workshop.themes.slot" }), hint: t("Behind the lobby and the table when a campaign has no art of its own. A wide picture, calm on the left.") },
   ];
+  const corners: typeof SLOTS = [
+    { slot: "corner", name: t("Corner piece"), hint: t("Paint the top left corner as an L. It fills all four corners by default.") },
+  ];
+  if (lowerCorners) corners.push({ slot: "cornerLower", name: t("Bottom corner piece"), hint: t("Paint the bottom left corner. It stays upright and mirrors across to the right. Skip it to keep the current corners.") });
   const countUpload = (on: boolean) => setUploads((now) => now + (on ? 1 : -1));
   const slotFor = ({ slot, name: label, hint }: (typeof SLOTS)[number]) => (
     <PictureSlot key={slot} slot={slot} name={label} hint={hint} shown={pieces.art?.[slot]} changed={Boolean(definition.art[slot])} onChange={(picture) => setPicture("art", slot, picture)} onUploading={countUpload} />
@@ -183,7 +189,7 @@ export function ThemeEditor({ workshopId, theme, onBack, onSaved }: { workshopId
             <details className="rounded-lg border border-stone-700/60 px-3">
               <summary className="flex min-h-11 cursor-pointer items-center text-sm text-stone-300">{t("More pictures: corners and daytime")}</summary>
               <div className="space-y-2 pb-3">
-                {slotFor({ slot: "corner", name: t("Corner piece"), hint: t("The top left corner only, as an L. It is mirrored into the other three. Skip it if your frame has corners you like.") })}
+                {corners.map(slotFor)}
                 {SLOTS.filter(({ slot }) => slot !== "frame").map(({ slot, name: label }) => (
                   <PictureSlot
                     key={`day-${slot}`}

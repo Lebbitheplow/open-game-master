@@ -38,6 +38,13 @@ const draw = (page, kind) =>
         pen.arc(x, y, 34, 0, Math.PI * 2);
         pen.fill();
       }
+    } else if (what === "top" || what === "bottom") {
+      pen.fillStyle = what === "top" ? "#e0b060" : "#46b5cc";
+      pen.fillRect(0, 0, 48, 512);
+      pen.fillRect(0, what === "top" ? 0 : 464, 512, 48);
+      pen.beginPath();
+      pen.arc(76, what === "top" ? 76 : 436, 70, 0, Math.PI * 2);
+      pen.fill();
     } else if (what === "checker") {
       for (let y = 0; y < 16; y += 1) for (let x = 0; x < 16; x += 1) {
         pen.fillStyle = (x + y) % 2 ? "#c8c8c8" : "#ffffff";
@@ -137,6 +144,32 @@ export default {
       await eventually(async () => (await sampleVariable("--theme-art-texture")).includes("/assets/themes/arcane/"), { label: "the original's surface back" });
       check((await sampleVariable("--theme-art-frame")).match(UPLOADED), "putting one part back undid another");
 
+      await t.tap(editor.locator("summary"));
+      const top = slot("Corner piece");
+      const bottom = slot("Bottom corner piece");
+      await top.locator('input[type="file"]').setInputFiles(await draw(page, "top"));
+      await eventually(async () => UPLOADED.test(await sampleVariable("--theme-art-corner")), { label: "the top fitting" });
+      check(await sampleVariable("--theme-corner-lower-flip") === "-1", "a lone fitting mirrors to the bottom");
+      for (const brightness of ["dark", "light"]) {
+        await page.evaluate((value) => { document.documentElement.dataset.theme = value; }, brightness);
+        await bottom.evaluate((node) => node.scrollIntoView({ block: "center" }));
+        await sleep(350);
+        await t.shot("corners-" + brightness);
+      }
+      await page.evaluate(() => { document.documentElement.dataset.theme = "dark"; });
+      const picking = page.waitForEvent("filechooser", { timeout: 15_000 });
+      await bottom.getByRole("button", { name: /Upload a picture/ }).focus();
+      await page.keyboard.press("Enter");
+      await (await picking).setFiles(await draw(page, "bottom"));
+      await eventually(async () => UPLOADED.test(await sampleVariable("--theme-art-corner-lower")), { label: "the bottom fitting" });
+      const transforms = await sample.locator(".theme-ornaments > span").evaluateAll((nodes) =>
+        nodes.slice(2).map((node) => {
+          const style = getComputedStyle(node);
+          const matrix = new DOMMatrix(style.transform);
+          return [matrix.a, matrix.d, style.backgroundImage];
+        }));
+      check(transforms[0][0] === -1 && transforms[1][0] === 1 && transforms.every(([, y, image]) => y === 1 && UPLOADED.test(image)), "both bottom fittings stand upright and face each other");
+
       for (const [brightness, label] of [["dark", "Night"], ["light", "Day"]]) {
         await t.tap(editor.getByRole("radio", { name: label, exact: true }));
         await eventually(async () => (await sample.getAttribute("data-theme")) === brightness, { label: `the sample by ${label}` });
@@ -191,7 +224,7 @@ export default {
       await page.keyboard.press("Enter");
       await eventually(async () => (await saved())[0]?.name === name, { label: "the theme, saved" });
       const [theme] = await saved();
-      check(theme.definition.art.corner === "none" && !theme.definition.art.texture, "what was saved is not what was shown");
+      check(UPLOADED.test(theme.definition.art.corner) && UPLOADED.test(theme.definition.art.cornerLower) && !theme.definition.art.texture, "what was saved is not what was shown");
 
       // This screen.
       await t.tap(editor.getByRole("button", { name: "Theme panel" }));
@@ -243,6 +276,8 @@ export default {
       await eventually(async () => (await variable(page, "--theme-art-frame")).match(UPLOADED), { timeoutMs: 20_000, label: "the lobby wearing the table's theme" });
       await eventually(async () => (await card.getAttribute("aria-pressed")) === "true", { label: "the card saying it is the table's" });
       check(await loads(page, await variable(page, "--theme-art-frame")), "the table's frame does not load");
+      check(await loads(page, await variable(page, "--theme-corner-lower-image")), "the bottom fitting does not load in the lobby");
+      check(await variable(page, "--theme-corner-lower-flip") === "1", "the lobby inverted the bottom fitting");
       const worn = await customOn(page);
       check((await drawn("--color-amber-400")) === (await variable(page, "--color-amber-400")).toLowerCase(), "the table's colours stop short of the page itself");
       check(!worn.startsWith(theme.id), "the table wears the workshop's own row, not a copy");

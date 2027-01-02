@@ -8,14 +8,14 @@ import { isThemeColor } from "@/lib/custom-themes/palette";
 // original's, and a slot left out means the original's picture. Only two
 // colours and files this server stored are ever accepted, never styling code.
 
-export const CUSTOM_THEME_SLOTS = ["texture", "frame", "backdrop", "corner"] as const;
+export const CUSTOM_THEME_SLOTS = ["texture", "frame", "backdrop", "corner", "cornerLower"] as const;
 export type CustomThemeSlot = (typeof CUSTOM_THEME_SLOTS)[number];
 export const NO_PICTURE = "none";
 export const MAX_THEMES_PER_WORKSHOP = 40;
 
 const color = z.string().trim().toLowerCase().refine(isThemeColor);
 const picture = z.union([z.literal(NO_PICTURE), z.string().refine(isUploadedImagePath)]);
-const pictures = z.object({ texture: picture, frame: picture, backdrop: picture, corner: picture }).partial();
+const pictures = z.object({ texture: picture, frame: picture, backdrop: picture, corner: picture, cornerLower: picture }).partial();
 
 export const customThemeDefinitionSchema = z.object({
   base: z.enum(APPEARANCE_THEME_IDS),

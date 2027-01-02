@@ -47,6 +47,13 @@ export function customThemeArt(definition: CustomThemeDefinition): Pick<Appearan
   const put = (into: ThemeArt, slot: keyof ThemeArt, path: string) => {
     into[slot] = path === NO_PICTURE ? undefined : path;
   };
+  const ownCorner = Boolean(definition.art.corner || definition.artDay.corner);
+  if (ownCorner) {
+    for (const set of [art, artDay]) {
+      delete set.cornerLower;
+      delete set.cornerLowerLobby;
+    }
+  }
   for (const slot of CUSTOM_THEME_SLOTS) {
     const night = definition.art[slot];
     if (night) {
@@ -55,13 +62,6 @@ export function customThemeArt(definition: CustomThemeDefinition): Pick<Appearan
     }
     const day = definition.artDay[slot];
     if (day) put(artDay, slot, day);
-  }
-  const ownCorner = Boolean(definition.art.corner || definition.artDay.corner);
-  if (ownCorner) {
-    for (const set of [art, artDay]) {
-      delete set.cornerLower;
-      delete set.cornerLowerLobby;
-    }
   }
   return {
     art,
@@ -81,6 +81,11 @@ const ownPieces = ({ art, artDay }: CustomThemeDefinition) => (["frame", "corner
 export function customThemeStyle(definition: CustomThemeDefinition, mode: ThemeBrightness): Record<string, string> {
   const pieces = customThemeArt(definition);
   const style: Record<string, string> = { ...definitionArtStyle(pieces, modeArt(pieces, mode)) };
+  // When only the bottom changes, keep the original upper fittings and sizes.
+  // A wide Meltdown lobby otherwise paints its downspout over the new piece.
+  if (pieces.art?.cornerLowerLobby && (definition.art.cornerLower || (mode === "light" && definition.artDay.cornerLower))) {
+    style["--theme-art-corner-lower-lobby"] = style["--theme-corner-lower-image"];
+  }
   // "initial" hands a size back to the shared stylesheet's own default.
   if (ownPieces(definition).includes("frame")) {
     for (const size of FRAME_SIZES) style[size] = "initial";

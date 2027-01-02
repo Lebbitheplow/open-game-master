@@ -48,7 +48,9 @@ export function PictureSlot({
     shape: t("The frame has to be close to square. Ask for a square picture with the frame nearly filling it."),
     sides: t("The frame is missing a side. All four sides have to be painted, around an empty middle."),
     middle: t("The frame reaches too far into the middle, which has to stay empty. Ask for narrower rails and smaller corners."),
-    corner: t("The corner piece covers the lower right, which has to stay empty. Ask for only the top left corner, as an L."),
+    corner: slot === "cornerLower"
+      ? t("Leave the top right empty. Paint only the bottom and left arms of the corner.")
+      : t("The corner piece covers the lower right, which has to stay empty. Ask for only the top left corner, as an L."),
   };
 
   async function upload(file: File | undefined) {
@@ -70,7 +72,7 @@ export function PictureSlot({
   const button = cn(ui.btnSmall, "px-2 py-1.5 text-xs pointer-coarse:min-h-10");
   return (
     <div role="group" aria-label={name} className="flex gap-3 rounded-lg border border-stone-700/60 bg-stone-950/40 p-3">
-      <span className={cn("theme-slot-picture", (slot === "frame" || slot === "corner") && "bg-contain")} style={shown ? { backgroundImage: `url("${variantUrl(shown, 256)}")` } : undefined} aria-hidden="true">
+      <span className={cn("theme-slot-picture", (slot === "frame" || slot === "corner" || slot === "cornerLower") && "bg-contain")} style={shown ? { backgroundImage: `url("${variantUrl(shown, 256)}")` } : undefined} aria-hidden="true">
         {shown ? null : t("None", { context: "workshop.themes.picture" })}
       </span>
       <div className="min-w-0 flex-1 space-y-1.5">
@@ -89,8 +91,8 @@ export function PictureSlot({
             <ClipboardCopy className="size-3.5" aria-hidden="true" /> {t("Copy a prompt")}
           </button>
           {shown ? (
-            <button type="button" className={button} disabled={busy} aria-label={t("No picture: {name}", { name })} onClick={() => choose(NO_PICTURE)}>
-              <X className="size-3.5" aria-hidden="true" /> {t("No picture")}
+            <button type="button" className={button} disabled={busy} aria-label={slot === "cornerLower" ? t("Mirror the top for {name}", { name }) : t("No picture: {name}", { name })} onClick={() => choose(NO_PICTURE)}>
+              <X className="size-3.5" aria-hidden="true" /> {slot === "cornerLower" ? t("Mirror the top") : t("No picture")}
             </button>
           ) : null}
           {changed ? (
