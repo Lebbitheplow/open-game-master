@@ -274,4 +274,41 @@ await test("Reverting the GM turn that moved the pointer puts back what the move
   world.close();
 });
 
+// The fight over, one "I use Second Wind" passed two minutes of scene and with
+// them every save Vesper had left: dead before a friend could kneel (live
+// table of 2027-01-01).
+await test("With a hero dying and no fight running, a turn of the story is one round: one save, no minutes, and a friend still has their turn to help", async () => {
+  const world = await openWorld({ campaign: { maxPlayers: 8 }, gameSettings: { ttsEnabled: false } });
+  const model = await fakeModel();
+  model.pointAt(world);
+  const { getClock } = await import("../src/lib/db/clock.ts");
+  const kara = world.addHero({ name: "Kara", class: "fighter", level: 1, abilities: { str: 16, dex: 10, con: 14, wis: 10 } });
+  const bram = world.addHero({ name: "Bram", class: "fighter", level: 1, abilities: { str: 16, dex: 10, con: 14, wis: 14 } });
+  const bramUser = world.sheet(bram.id).userId;
+  world.patch(kara.id, { currentHp: 0, conditions: ["unconscious", "prone"], deathSaves: { successes: 0, failures: 1, stable: false, dead: false } });
+  const from = getClock(world.campaignId).instant;
+
+  world.dice(9);
+  model.script([reply({ text: "Bram gets his breath back. Kara lies still on the boards beside him." })]);
+  assert.equal((await act(world, bramUser, "I catch my breath.")).status, 202);
+  assert.equal(world.clearDice(), 0, "nobody rolled for the dying");
+  assert.equal(world.sheet(kara.id).deathSaves?.failures, 2, "one turn of the story is one round and one save");
+  assert.equal(getClock(world.campaignId).instant, from, "minutes passed over a dying hero");
+
+  // Bram's check is made before the round is out, and nothing is rolled for a
+  // creature that is stable.
+  world.dice(15);
+  model.script([
+    reply({ calls: [call("stabilize", { characterId: kara.id, healerId: bram.id, method: "check" })] }),
+    reply({ text: "Bram ties the wound off and Kara's breathing steadies." }),
+  ]);
+  assert.equal((await act(world, bramUser, "I kneel by Kara and bind the wound.")).status, 202);
+  assert.equal(world.clearDice(), 0);
+  assert.equal(world.sheet(kara.id).deathSaves?.stable, true, JSON.stringify(world.sheet(kara.id).deathSaves));
+  assert.ok(getClock(world.campaignId).instant > from, "with nobody dying a scene takes its minutes again");
+
+  model.close();
+  world.close();
+});
+
 finish();
